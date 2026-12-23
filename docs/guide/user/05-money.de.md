@@ -100,13 +100,14 @@ Sie haben per Überweisung, bar oder auf anderem Weg bezahlt und möchten, dass 
 
 1. Öffnen Sie [Meine Finanzen](app:/money), wählen Sie **Zahlungen** und tippen Sie auf **Zahlung erfassen**.
 2. Geben Sie den **Betrag** ein.
-3. Tippen Sie auf die Zahlungsart: **Überweisung**, **Bar**, **PayPal**, **TWINT**, **Karte**, **Wero**, **Lydia**, **Wise** oder **Sonstiges**. Tippen Sie erneut darauf, um die Auswahl aufzuheben.
+3. Tippen Sie auf die Zahlungsart: **Überweisung**, **Bar**, **PayPal**, **TWINT**, **Karte**, **Wero**, **Lydia**, **Wise**, **Scheck** oder **Sonstiges**. Tippen Sie erneut darauf, um die Auswahl aufzuheben.
 4. Prüfen Sie **Zahlungsdatum** und **Gilt für**, den Monat, den diese Zahlung begleicht.
 5. Fügen Sie eine **Notiz (optional)** hinzu und tippen Sie auf **Zur Bestätigung einreichen**.
 
 **Gut zu wissen**
 
 - Ihre Zahlung ist beim Absenden noch nicht endgültig. Sie wartet als „wartet auf Bestätigung“, bis die vom Workspace bestimmten Personen sie bestätigen, wie in den [Validierungsregeln](help:user.validation.overview) festgelegt. Erst dann begleicht sie Ihren Saldo.
+- Haben Sie mehr bezahlt, als eine Rechnung verlangte, kann das Unternehmen den Rest als Ihr Guthaben behalten. Solange das auf eine Freigabe wartet, steht das Guthaben in Ihrem Saldo, bezahlt aber nichts; wird die Zahlung abgelehnt, fällt das Guthaben weg. Nach der Freigabe weist das Unternehmen es einer Ihrer Rechnungen zu.
 - Solange Ihre Zahlung wartet, steht dort **Wartet auf:** mit den Namen. Sind Sie Inhaber und kann sonst niemand entscheiden, bietet sie **Selbst entscheiden** an, und die Entscheidung wird als allein getroffen festgehalten.
 - Ihr Zahlungsdatum darf nicht in der Zukunft liegen. **Gilt für** reicht bis einen Monat voraus, um im Voraus zu bezahlen.
 
@@ -132,7 +133,7 @@ Sie möchten eine Rechnung finden, sehen, ob sie bezahlt ist, und ihr PDF erhalt
 
 **Gut zu wissen**
 
-- Die Status sind **Offen**, **Wartet auf Bestätigung**, **Bezahlt**, **Teilweise bezahlt**, **Teilweise bezahlt · Restbetrag storniert** und **Erstattet**. Eine offene Rechnung nennt ihre Fälligkeit oder die Zahl der Tage, die sie überfällig ist, und wie viele Erinnerungen Sie erhalten haben.
+- Die Status sind **Offen**, **Wartet auf Bestätigung**, **Bezahlt**, **Teilweise bezahlt**, **Teilweise bezahlt · Restbetrag storniert** und **Erstattet**. Eine offene Rechnung nennt ihre Fälligkeit oder die Zahl der Tage, die sie überfällig ist, und wie viele Erinnerungen Sie erhalten haben. Am Fälligkeitstag selbst steht dort **Heute fällig**; überfällig ist sie ab dem Tag danach.
 - Tippen Sie bei einer offenen Rechnung auf das Zahlungssymbol, um zu **Zahlungen** zu gelangen.
 - Eine offene Rechnung in Euro lässt sich ohne Abtippen überweisen: Tippen Sie auf **Zahlungsdaten kopieren**, oder scannen Sie den Code mit Ihrer Banking-App. Der Code steht auch auf der Rechnung und auf einer Mahnung und verlangt, was noch zu zahlen ist.
 - Ist die Liste leer, hat der Workspace Ihnen noch nichts in Rechnung gestellt; er stellt einen Monat nach dem Abschluss in Rechnung.
@@ -322,7 +323,7 @@ Eine Ausgabe wartet, und Sie entscheiden, ob der Workspace sie bezahlt.
 **Schritte**
 
 1. Öffnen Sie [Ereignisse](app:/events) oder tippen Sie in [Meine Finanzen](app:/money) auf **Finanzmeldungen**.
-2. Suchen Sie unter **Wartet auf Ihre Bestätigung** die Zeile mit dem Betrag und dem Mitglied.
+2. Suchen Sie unter **Zu entscheiden** die Zeile mit dem Betrag und dem Mitglied.
 3. Tippen Sie auf **Annehmen**, um sie zu bestätigen, oder auf das Kreuz, um sie **Ablehnen**.
 
 **Gut zu wissen**
@@ -586,11 +587,13 @@ Der Raum mietet Räume bei einem Vermieter, und Mitglieder sollen sie nur währe
 2. Öffnen Sie [Einkauf](app:/money/purchases), tippen Sie auf **Gemietete Räume** und bei einem Raum auf **Diesen Raum mieten**.
 3. Wählen Sie den **Vermieter**, den **Erster Tag** und, wenn die Miete endet, den **Letzter Tag (optional)**. Geben Sie die **Monatliche Kosten für den Space** und die **Gebühr pro Halbtag für ein Mitglied (optional)** ein.
 4. Wählen Sie, wer buchen darf: **Für alle Mitglieder offen**, oder **Zusätzlich offen für diese Mitglieder**, **Zusätzlich offen für diese Rollen** oder **Zusätzlich offen für diese Tarife**, jeweils mit eigener Gebühr, wenn Sie möchten.
-5. Setzen Sie den **Status** auf **Aktiv: buchbar** und tippen Sie auf **Speichern**.
+5. Um den Raum an Ihre Kunden zu vermieten, schalten Sie **An Kunden vermieten** ein. Der Schalter ist da, wenn der Space Plätze an Kunden vermietet. Prüfen Sie zuerst Ihren Mietvertrag: Ob der Vermieter das erlaubt, regelt der Vertrag.
+6. Setzen Sie den **Status** auf **Aktiv: buchbar** und tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
 - Ein gemieteter Raum ist nur während seiner Mietzeit buchbar, und nur für die gewählten Personen. Sonst sieht ihn niemand.
+- **An Kunden vermieten** zeigt den Raum niemandem und lässt niemanden selbst buchen: Nur wer Plätze vermietet, bucht ihn für einen Kunden, innerhalb der Mietzeit. Schalten Sie es wieder aus, bleiben die schon gebuchten Vermietungen; neue werden abgelehnt.
 - Solange der Status **Entwurf: nicht buchbar** ist, kann niemand buchen. Ist die Miete **Beendet**, ist der Raum bis zu einer neuen Miete nicht buchbar.
 - Die monatlichen Kosten erscheinen unter **Fälligkeiten**, um sie den Rechnungen des Vermieters zuzuordnen.
 - Gemietete Räume zu verwalten braucht **Standorte verwalten und den Grundriss bearbeiten**; der Raum muss **Gemietete Räume** eingeschaltet haben.
@@ -952,6 +955,7 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 - Beträge und Steuer berechnet immer der Server, nie der Bildschirm; der Preis steht in der Währung des Betriebs.
 - Ihr Entwurf bleibt beim Ändern der Fenstergröße oder nach einer abgelehnten Prüfung erhalten. Kommt die Antwort auf **Rechnung ausstellen** nicht an, stellt dieselbe Bestätigung nie eine zweite Rechnung aus: Suchen Sie sie erneut.
 - Spätere Änderungen an Katalog oder Kunde ändern eine ausgestellte Rechnung nie.
+- Zahlt der Kunde, öffnen Sie die Rechnung und tippen Sie auf **Zahlung erhalten**: siehe [Eine Rechnung verfolgen](help:user.invoicing.open).
 - Eine Zeile aus dem Bestand beginnt in der Verkaufseinheit des Artikels: die Auswahl **Einheit** bietet die Einheiten, in die der Artikel umrechnet (seine Verkaufs-, Einkaufs- und Bestandseinheit und die mit einer Umrechnung darauf), dieselben, die die Rechnung annimmt. Eine Zeile ohne Artikel oder mit einem Artikel ohne Bestandsführung bietet die Einheiten des Betriebs. Dieselbe Auswahl und dieselbe Regel gelten für Verkäufe, Angebote, Einkäufe, Wareneingänge und Einsätze Für eine Einheit, in die der Artikel noch nicht umrechnet, hat ein Mitglied, das den Artikel bearbeiten darf, am Ende der Liste **Umrechnung hinzufügen…**: Einheit wählen, angeben, wie viele Einheiten des Artikels sie enthält (1 Karton = 12 Stück), und die Zeile übernimmt sie. Die Einheiten selbst werden auf der Seite Stammdaten angelegt..
 - Fehlt die Adresse, die Antwort zur Umsatzsteuer oder eine Nummer Ihres Unternehmens, öffnet **Jetzt eintragen** das Blatt **Was Ihre Rechnungen angeben müssen**. Es fragt nur danach; tippen Sie auf **Speichern**, und Sie sind wieder in der Rechnung.
 
@@ -1091,7 +1095,7 @@ Ein bestätigter Auftrag ändert sich nie. Unter **Korrekturen** öffnet **Ände
 
 **Wie er bezahlt wird.** Ein Kunde kann eine übliche Zahlungsart haben: Wählen Sie sie unter **Übliche Zahlungsart** im Editor des Kunden (angezeigt, solange Kundenaufträge eingeschaltet sind). Ein neuer Auftrag dieses Kunden zeigt sie unter **Zahlungsart** und übernimmt sie, außer Sie wählen eine andere Zahlungsart oder **Keine**. Der Auftrag behält seine Zahlungsart, wenn sich die des Kunden später ändert, und ist der Auftrag bestätigt, steht seine Zahlungsart mit ihm fest; eine Änderung behält sie. Der Auftrag und seine gedruckte Bestätigung nennen **Zahlungsart:** neben den Zahlungsbedingungen. Ist der Auftrag berechnet, sagen der Auftrag und die Liste, ob seine Rechnung **Unbezahlt**, **Teilweise bezahlt** mit dem noch offenen Betrag oder **Bezahlt** ist: Das wird an der Rechnung und ihren Zahlungen abgelesen, sodass eine zurückgenommene Zahlung sie wieder öffnet. Eine stornierte Rechnung zeigt **Rechnung storniert**, und auf sie ist nichts offen; der Auftrag bleibt berechnet. Eine Gutschrift senkt den offenen Betrag, und eine ganz gutgeschriebene Rechnung zeigt **Gutgeschrieben**. Vor der Rechnung wird nichts angezeigt. Die Rechnung des Auftrags übernimmt die Zahlungsart: Sie druckt dieselbe Angabe **Zahlungsart:** neben ihren Zahlungsbedingungen, und auch ihre elektronische Form nennt sie, Ihr Konto dabei nur bei einer Überweisung. Eine Rechnung ohne Auftrag oder eine früher ausgestellte nennt keine Zahlungsart. Die Zahlungsart ist eine Angabe: Sie löst keine Gebühr und keine Zahlung aus.
 
-**Im Voraus bezahlt.** Kommt Geld vor der Rechnung an, öffnen Sie den bestätigten Auftrag und wählen **Zahlung erfassen**: Der Kunde ist der des Auftrags, die Zahlungsart die dort vereinbarte und der Betrag der Rest seiner Summe; ändern Sie, was abweicht. Die Zahlungen eines Auftrags übersteigen nie seine Summe. Wie jede Zahlung, die Sie für jemand anderen erfassen, wartet sie auf ihre Bestätigung, und bis dahin sagt der Auftrag, dass der Betrag darauf wartet. Ein Kunde ohne Konto kann sie nicht bestätigen, das tun Ihre Prüfer: jemand anderes als Sie, oder Sie als Inhaber, wenn in der Validierungsregel für Zahlungen **Die Inhaberschaft darf das Eigene freigeben** eingeschaltet ist. Danach sagt der Auftrag, wie viel im Voraus erhalten wurde, und das Geld ist ein Guthaben auf dem Konto des Kunden. Sie ist keine Rechnung, und es wird keine Umsatzsteuer darauf berechnet: Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern. Ist der Auftrag abgerechnet, schlägt er **… dieser Rechnung zuordnen** vor; das öffnet die Zahlung mit den offenen Rechnungen des Kunden, nichts wird von selbst zugeordnet. Stornieren Sie den Auftrag, bleibt das Guthaben auf dem Konto des Kunden. Auch die Seite der Rechnung des Auftrags hat **Zahlung erfassen**, mit derselben Zahlungsart und dem noch offenen Betrag.
+**Im Voraus bezahlt.** Kommt Geld vor der Rechnung an, öffnen Sie den bestätigten Auftrag und wählen **Zahlung erfassen**: Der Kunde ist der des Auftrags, die Zahlungsart die dort vereinbarte und der Betrag der Rest seiner Summe; ändern Sie, was abweicht. Die Zahlungen eines Auftrags übersteigen nie seine Summe. Wie jede Zahlung, die Sie für jemand anderen erfassen, wartet sie auf ihre Bestätigung, und bis dahin sagt der Auftrag, dass der Betrag darauf wartet. Ein Kunde ohne Konto kann sie nicht bestätigen, das tun Ihre Prüfer: jemand anderes als Sie, oder Sie als Inhaber, wenn in der Validierungsregel für Zahlungen **Die Inhaberschaft darf das Eigene freigeben** eingeschaltet ist. Danach sagt der Auftrag, wie viel im Voraus erhalten wurde, und das Geld ist ein Guthaben auf dem Konto des Kunden. Sie ist keine Rechnung, und es wird keine Umsatzsteuer darauf berechnet: Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern. Ist der Auftrag abgerechnet, schlägt er **… dieser Rechnung zuordnen** vor; das öffnet die Zahlung mit den offenen Rechnungen des Kunden, nichts wird von selbst zugeordnet. Stornieren Sie den Auftrag, bleibt das Guthaben auf dem Konto des Kunden. Ist der Auftrag berechnet, wird eine Zahlung auf seiner Rechnung erfasst, wie auf jeder anderen: Öffnen Sie sie und tippen Sie auf **Zahlung erhalten**; dieselbe Zahlungsart und der noch offene Betrag sind schon eingetragen, siehe [Eine Rechnung verfolgen](help:user.invoicing.open).
 
 **Ein Rabatt auf den Auftrag.** Unter **Auftragsrabatt** im Editor geben Sie einen Prozentsatz von 0 bis 100 auf den ganzen Auftrag. Jede Position, die etwas aus Ihrem Katalog verkauft, kostet dann ihren Listenpreis abzüglich dieses Prozentsatzes und zeigt **Auftragsrabatt** mit dem Listenpreis und dem Prozentsatz daneben. Er tritt an die Stelle dessen, was mit dem Kunden vereinbart ist, und einer Aktion, auch wenn diese niedriger sind: Neben der Position lesen Sie weiterhin, was der **verhandelte Preis wäre**. Von Hand eingegebene Preise bleiben, ebenso Positionen, die nichts aus dem Katalog verkaufen, etwa eine Lieferpauschale, und Artikel ohne Listenpreis. Der Rabatt wird immer vom Listenpreis abgezogen und zählt daher einmal, so oft Sie auch speichern. Leeren Sie das Feld und speichern Sie, nehmen die Positionen wieder ihre hinterlegten Preise. Eine Änderung behält den Rabatt und die bestätigten Preise; ändern Sie dort den Rabatt, werden seine Positionen neu berechnet. Der höchste erlaubte Rabatt ist die Einstellung **Höchster Rabatt auf einen Auftrag (%)**. Ein Angebot hat keinen solchen Rabatt.
 

@@ -11,6 +11,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/data/retry.dart';
 import '../domain/session_change_set.dart';
 import '../domain/session_timetable.dart';
+import '../domain/timetable_course.dart';
 
 class SupabaseSessionChangeSets implements SessionChangeSetPort {
   SupabaseSessionChangeSets(this._client);
@@ -86,6 +87,10 @@ PlanChange _changeOf(JsonReader item) {
         practitionerId: e.string('practitioner_id'),
         roomId: e.stringOrNull('room_id'),
         courseSeriesId: e.stringOrNull('course_series_id'),
+        course: switch (e.raw('course')) {
+          null => null,
+          final course => TimetableCourse.fromRow(course),
+        },
         weekday: e.integer('weekday'),
         startMinute: _minuteOf(e.string('starts_local')),
         durationMinutes: e.integer('duration_minutes'),

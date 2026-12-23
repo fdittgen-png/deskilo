@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/ui/print_or_retry.dart';
 import '../domain/accounting_format.dart';
 import 'accounting_export_run.dart';
+import 'sent_invoice.dart';
 
 /// THE ACCOUNTING EXPORT (0074, extended by #669).
 ///
@@ -27,11 +28,15 @@ import 'accounting_export_run.dart';
 Future<void> exportAccountingFile(
   BuildContext context,
   WidgetRef ref,
-  List<Invoice> invoices, {
+  List<Invoice> shown, {
   required String label,
   AccountingFormat? format,
-}) {
-  final run = AccountingExportRun(context, ref, invoices, label: label, asked: format);
-  return printOrRetry(context, 'accounting export', run.start,
-      refresh: run.refreshSources);
+}) async {
+  // an export is a file, not a page: it carries the true customers while the app is being filmed too
+  final invoices = await SentInvoice(context, ref).all(shown);
+  if (invoices == null || !context.mounted) return;
+  // each try is a run of its own: a run keeps what it read, and reads it once
+  return printOrRetry(context, 'accounting export',
+      () => AccountingExportRun(context, ref, invoices, label: label, asked: format).start(),
+      refresh: () => AccountingExportRun.refreshSources(ref));
 }

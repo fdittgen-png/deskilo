@@ -85,11 +85,12 @@ You want the app to match your business before you set anything up. The first st
 **Good to know**
 
 - Nothing changes until **Save**. Choosing a kind later proposes again and never switches anything silently.
-- **Coworking space** proposes nothing: the space keeps everything as it was.
+- **Coworking space** proposes its places and what its first day needs. What a business already has is not proposed again.
 - A feature not yet reviewed as stable is switched on only if you tick it; otherwise switch it on later in **Features**.
-- Today a business without places gets its services with prices, invoices, online payment, messages and its public page.
-- A **Studio**, a **Practice** and a **Salon** also propose **Classes and appointments** and **Session passes**. A studio offers its services as classes first, a practice or a salon as appointments ([Offered as a session](User-Guide#offered-as-a-session)).
-- With **Classes and appointments** on, members book the classes of the timetable ([Classes](User-Guide#classes)); booking a single appointment is not part of this version. With **Session passes** on, the till sells passes, trials and single sessions ([Passes and memberships](User-Guide#passes-and-memberships)); selling them on an invoice or paying them online is not part of this version.
+- Every kind gets what its first day needs: services with categories and prices, **Billing customers**, monthly invoices and **Standalone invoices**, **Credit notes for invoices**, **VAT management**, **Purchases** and **Supplies from expenses**. A **Studio**, a **Practice**, a **Salon** and a **Service business** also get online payment, messages and a public page.
+- A **Studio**, a **Practice** and a **Salon** also propose **Classes and appointments**, **Session passes**, **Appointments** and **Session notices**; a studio **Classes on request** and **Room reservations** too. A studio offers its services as classes first, a practice or a salon as appointments ([Offered as a session](User-Guide#offered-as-a-session)).
+- With **Classes and appointments** on, members book the classes of the timetable ([Classes](User-Guide#classes)), whole courses, each with its title, its number of sessions and its price ([A course on the timetable](User-Guide#a-course-on-the-timetable)), and, with **Appointments** on, a free time ([Appointments](User-Guide#book-an-appointment)); you can also book for a client ([Book for a client](User-Guide#book-for-a-client)). With **Session passes** on, you sell passes, trials and single sessions with their invoice ([Passes and memberships](User-Guide#passes-and-memberships)).
+- A **Freelancer** and a **Service business** also propose **Customer quotes** and **Service fulfilment**. A **Shop** proposes its stock, its orders and its till. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till.
 
 **See also:** [What kind of business is it? (User Guide)](User-Guide#what-kind-of-business-is-it) · [Switch features on and off](User-Guide#switch-whole-processes-on-or-off)
 
@@ -941,7 +942,7 @@ You want one place that says, for the main features, what members get, what it n
 
 | Feature | What it adds for members | What it needs | Who configures |
 |---|---|---|---|
-| **Sites** | Several addresses, each with its own registration. | At least one site | Owner |
+| **Sites** | Several addresses, each with its own registration, with or without places. | At least one site | Owner |
 | **Delete spaces with history** | Owners can delete a place that has past bookings. | | Nobody |
 | **Admins can block seats** | Seats marked not reservable for maintenance. | | Owner |
 | **Working hours** | The working day and exact-hours booking. | | Owner |
@@ -1376,7 +1377,7 @@ You want to be sure that every request you create a rule for can be answered. A 
 1. Open [Validation rules](https://fdittgen-png.github.io/deskilo/#/validation) and read each customised card: "All admins — any 2" means two people.
 2. Open [Members & plans](https://fdittgen-png.github.io/deskilo/#/members). Count the active owners and administrators. Paused and exited people do not count.
 3. Open **Setting up this space** in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings). The area **Roles and who validates requests** says "A policy asks for more validators than this space has" when it counts too few. The area then becomes required, whatever the kind of request, and [What needs you](User-Guide#what-needs-you) raises it.
-4. Open [Events](https://fdittgen-png.github.io/deskilo/#/events). **Waiting for your confirmation** shows what is waiting, and a row shows "1/2 validations".
+4. Open [Events](https://fdittgen-png.github.io/deskilo/#/events). **To decide** shows what is waiting, and a row shows "1/2 validations".
 
 **Good to know**
 
@@ -1676,7 +1677,7 @@ You decide how late is late, and who does the chasing.
 **Steps**
 
 1. Switch on **Payment reminders** in [Features](User-Guide#a-feature-switch). It sits under **Invoices**.
-2. Set the number of levels and the delays in [Reminder rules](User-Guide#reminder-rules): days until the first reminder, days between reminders.
+2. Set the number of levels and the delays in [Reminder rules](User-Guide#reminder-rules): days to pay before the first reminder, days between reminders.
 3. Decide whether reminders leave on their own: switch **Automatic reminders** on in the same dialog (see [Automatic reminders](User-Guide#automatic-reminders)); the feature **Automatic payment reminders** must be on too.
 
 **Good to know**
@@ -1836,8 +1837,9 @@ Push is sent only for the five lines marked "push" below. Every other event (a b
 
 | Source | Event | Who is told | Channel | What the member can change |
 |---|---|---|---|---|
-| Validation rules | A request needs a confirmation | The people the rule names (feed, **Waiting for your confirmation**); the push goes only to the member the request is about, never to the person who made it, so validators are pushed only when they are that member. Text: "Someone needs your confirmation." | Feed, bell; push | Switch push off on the device |
-| Reservations | An administrator removes or overrules a booking | The member displaced, and every active administrator and owner except the one who acted. Text: "A reservation was removed by an admin." | Feed; push | Switch push off on the device |
+| Validation rules | A request needs a confirmation | The people the rule names (feed, **To decide**); the push goes only to the member the request is about, never to the person who made it, so validators are pushed only when they are that member. Text: "Someone needs your confirmation." | Feed, bell; push | Switch push off on the device |
+| Reservations | An administrator cancels somebody else's booking | The member displaced, and every active administrator and owner except the one who acted. Text: "A reservation was removed by an admin." | Feed; push | Switch push off on the device |
+| Reservations | Whoever manages reservations changes the place or the times of somebody else's booking | The member who holds it. Text: "One of your bookings was changed." | Feed; push | Switch push off on the device |
 | Payment reminders | An invoice is past its term and a reminder level falls due | The member the invoice is for. An owner's own invoice reaches the owner. Text: "A payment reminder is waiting for you." | Feed alert; push | Switch push off on the device |
 | Member notifications | A new message | Direct message: the recipient. Group: the participants except the sender. A conversation muted by a member stays silent for that member. Text: "You have a new message." | Messages, bell; push | Mute, pin or archive a conversation; switch push off |
 | Message mentions | A group message names someone | The people named, even in a muted conversation. Text: "You were mentioned in a conversation." | Messages; push | Switch push off |
@@ -1945,7 +1947,7 @@ Do this in a test space (see [a safe dry run](#a-safe-dry-run-in-a-test-space)).
 
 1. Message: from the member account, write to the owner in [Messages](https://fdittgen-png.github.io/deskilo/#/me?tab=messages). On the owner account, the bell counts it and the conversation shows unread. Open it: the member's message shows a read receipt.
 2. Mention: in a group conversation, name the owner (the mentions feature of messaging must be on). If push is set up, the owner's phone shows "You were mentioned in a conversation."
-3. Decision: as the member, ask to delete a past booking (the **Booking deletion requests** feature must be on). The owner sees it under **Waiting for your confirmation** in [Events](https://fdittgen-png.github.io/deskilo/#/events); answer it and watch the member's feed change.
+3. Decision: as the member, ask to delete a past booking (the **Booking deletion requests** feature must be on). The owner sees it under **To decide** in [Events](https://fdittgen-png.github.io/deskilo/#/events); answer it and watch the member's feed change.
 4. Removal: as the owner, remove a future booking of the member. The member's feed shows it, and a phone with push shows "A reservation was removed by an admin."
 5. Reminder: as the member, book a place that starts in about 20 minutes (a booking starting in under 15 minutes gets no reminder). About 15 minutes before it starts, the member's phone shows the check-in reminder.
 6. Payment reminder: with **Payment reminders** on, switch **Automatic reminders** on in the reminder rules with a short first-reminder delay, issue a trial invoice that has a payment term, wait past the delay, then open Finances as an owner or co-owner; the member's feed shows the alert.
@@ -2362,7 +2364,7 @@ You want a short habit that keeps the space coherent, in ten minutes at month-en
 **Steps**
 
 1. Open **Setting up this space**. Every area still reads **Ready**, or **Not needed here**, or is set aside on purpose.
-2. Open [Events](https://fdittgen-png.github.io/deskilo/#/events). **Waiting for your confirmation** is empty or small, and no member has been **Pending** for more than a day or two.
+2. Open [Events](https://fdittgen-png.github.io/deskilo/#/events). **To decide** is empty or small, and no member has been **Pending** for more than a day or two.
 3. Recount the team. Anyone who left or was paused can leave a rule short. See [Avoid requests that wait for ever](#avoid-requests-that-wait-for-ever).
 4. Close the month: closure days are entered, the month-close wizard is run, payment reminders have gone out (automatically each morning, or on opening Finances where the database has no scheduler). See [The month-close wizard](User-Guide#the-month-close-wizard).
 5. Take the data export, and open **Features** to check that no process needs attention after the changes of the month.

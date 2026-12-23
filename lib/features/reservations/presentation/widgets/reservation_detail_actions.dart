@@ -20,11 +20,14 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../plan/providers/plan_focus_controller.dart';
 import '../../application/change_reservation.dart';
+import '../../application/rental_invoiced_move.dart';
 import '../../domain/reservation.dart';
 import '../../domain/reservation_repository.dart';
 import '../booking_error_text.dart';
 // The plan's and the workspace's providers and types, through the seat actions' one door to the other features.
-import '../seat_tap/seat_tap_features.dart' show BookingGranularity, HalfDayWindow, HalfDayWindows;
+import '../seat_tap/seat_tap_features.dart' show BookingGranularity, HalfDayWindow, HalfDayWindows, myMemberProvider;
+import 'cancel_question.dart';
+import 'rental_invoiced_dialog.dart';
 import 'reservation_detail_sheet.dart';
 import 'reservation_edit_pickers.dart';
 import 'reservation_end_edges.dart';
@@ -113,6 +116,19 @@ class ReservationDetailActions {
     say == null ? AppSnack.error(context, refusal) : say(refusal);
   }
 
+  /// Says why a change was refused with [error]: a rental that is on an invoice names it and leads there; any other
+  /// refusal is said in the server's own reason ([stepMinutes] is the grid it may name).
+  Future<void> _changeRefused(BuildContext context, Object error, {int? stepMinutes}) async {
+    if (rentalInvoicedMoveOf(error) case final billed?) return showRentalInvoicedDialog(context, billed);
+    final l10n = context.l10n;
+    _refused(
+      context,
+      error is StaleReservationContext
+          ? l10n.reservationContextChanged
+          : bookingErrorText(l10n, error, l10n.reserveBookingFailed, stepMinutes: stepMinutes),
+    );
+  }
+
   /// The question before an action: a phone sheet, or a short task.
   Future<T?> _ask<T>(BuildContext context, WidgetBuilder builder) => inPane
       ? showTask<T>(context, size: TaskSize.short, builder: builder)
@@ -138,44 +154,20 @@ class ReservationDetailActions {
   // ── cancel ──
 
   /// Same choice flow as the calendar's menu (#118): a single booking
-  /// offers one cancel action; a series adds "this and following".
+  /// offers one cancel action; a series adds "this and following". A rental on
+  /// an invoice is asked about once, with the invoice named. The dates after
+  /// it are offered to the booking's own member alone: the server cancels a
+  /// series for nobody else.
   Future<void> cancel(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     final r = reservation;
-    final choice = await _ask<CancelScope>(
-      context,
-      (sheetContext) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              key: const ValueKey(
-                'reservation-detail-sheet-plan-cancel-reservation-button',
-              ),
-              leading: const Icon(Icons.event_busy_outlined),
-              title: Text(
-                r.seriesId == null
-                    ? (l10n.planCancelReservationButton)
-                    : (l10n.calendarCancelOccurrence),
-              ),
-              onTap: () => Navigator.of(sheetContext).pop(CancelScope.thisOne),
-            ),
-            if (r.seriesId != null)
-              ListTile(
-                key: const ValueKey(
-                  'reservation-detail-sheet-calendar-cancel-following',
-                ),
-                leading: const Icon(Icons.fast_forward_outlined),
-                title: Text(l10n.calendarCancelFollowing),
-                onTap: () =>
-                    Navigator.of(sheetContext)
-                        .pop(CancelScope.thisAndFollowing),
-              ),
-            const SizedBox(height: AppSpacing.sm),
-          ],
-        ),
-      ),
-    );
+    final goAhead = await askBeforeCancelling(context, r);
+    if (goAhead == null || !context.mounted) return;
+    final question = cancelQuestion(context, ref, r);
+    final repeats = r.seriesId != null && r.memberId == ref.read(myMemberProvider).value?.id;
+    final choice = goAhead.asked && !repeats
+        ? CancelScope.thisOne
+        : await _askScope(context, repeats: repeats, question: question);
     if (choice == null || !context.mounted) return;
     try {
       // #1234 — which occurrences a cancellation touches is a decision,
@@ -201,9 +193,49 @@ class ReservationDetailActions {
     // #4157 — a late answer is not the new context's to refresh or announce.
     if (!await _stillHere()) return;
     refresh();
-    if (!context.mounted) return;
-    _close(context);
-    AppSnack.success(context, l10n.reservationCancelledSnack);
+    if (context.mounted) {
+      _close(context);
+      AppSnack.success(context, l10n.reservationCancelledSnack);
+    }
+    goAhead.cancelled();
+  }
+
+  /// Asks what to cancel: this booking, or when it [repeats] also those after it.
+  Future<CancelScope?> _askScope(BuildContext context, {required bool repeats, required String question}) {
+    final l10n = context.l10n;
+    return _ask<CancelScope>(
+      context,
+      (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(title: Text(question, key: const ValueKey('reservation-cancel-question'))),
+            ListTile(
+              key: const ValueKey(
+                'reservation-detail-sheet-plan-cancel-reservation-button',
+              ),
+              leading: const Icon(Icons.event_busy_outlined),
+              title: Text(
+                repeats ? l10n.calendarCancelOccurrence : l10n.planCancelReservationButton,
+              ),
+              onTap: () => Navigator.of(sheetContext).pop(CancelScope.thisOne),
+            ),
+            if (repeats)
+              ListTile(
+                key: const ValueKey(
+                  'reservation-detail-sheet-calendar-cancel-following',
+                ),
+                leading: const Icon(Icons.fast_forward_outlined),
+                title: Text(l10n.calendarCancelFollowing),
+                onTap: () =>
+                    Navigator.of(sheetContext)
+                        .pop(CancelScope.thisAndFollowing),
+              ),
+            const SizedBox(height: AppSpacing.sm),
+          ],
+        ),
+      ),
+    );
   }
 
   // ── edit ──
@@ -250,7 +282,9 @@ class ReservationDetailActions {
     // series here. Only offered when the workspace enables series and
     // this isn't already a series instance (changing a series' pattern
     // is out of scope — cancel + rebook for that).
-    final canRepeat = r.seriesId == null && seriesAllowed();
+    // The desk changes the one booking: only its own member makes a series of it.
+    final canRepeat =
+        r.seriesId == null && seriesAllowed() && r.memberId == ref.read(myMemberProvider).value?.id;
     SeriesPattern? pattern;
     if (canRepeat) {
       pattern = await pickSeriesPattern(context, l10n, anchor: anchor);
@@ -292,18 +326,7 @@ class ReservationDetailActions {
       if (!context.mounted) return;
       // #574 — the server's own reason (granularity, one-place, quota),
       // not a generic "taken": the edit flow used to swallow it.
-      _refused(
-        context,
-        e is StaleReservationContext
-            ? l10n.reservationContextChanged
-            : bookingErrorText(
-                l10n,
-                e,
-                l10n.reserveBookingFailed,
-                stepMinutes: granularity.stepMinutes,
-              ),
-      );
-      return;
+      return _changeRefused(context, e, stepMinutes: granularity.stepMinutes);
     }
     // #4157 — a late answer is not the new context's to refresh or announce.
     if (!await _stillHere()) return;
@@ -425,7 +448,7 @@ class ReservationDetailActions {
   }
 
   /// Runs one change [command] ([what] names it in the trace) on the opened
-  /// context. A refusal goes through [bookingErrorText] like every
+  /// context. A refusal goes through [_changeRefused] like every
   /// neighbouring action ([stepMinutes] the grid it may name); success
   /// refreshes the screens, pops the sheet and says [done].
   Future<void> _write(
@@ -435,7 +458,6 @@ class ReservationDetailActions {
     int? stepMinutes,
     required String done,
   }) async {
-    final l10n = context.l10n;
     try {
       await _run(command);
     } on Object catch (e, st) {
@@ -446,18 +468,7 @@ class ReservationDetailActions {
         stackTrace: st,
       );
       if (!context.mounted) return;
-      _refused(
-        context,
-        e is StaleReservationContext
-            ? l10n.reservationContextChanged
-            : bookingErrorText(
-                l10n,
-                e,
-                l10n.reserveBookingFailed,
-                stepMinutes: stepMinutes,
-              ),
-      );
-      return;
+      return _changeRefused(context, e, stepMinutes: stepMinutes);
     }
     // #4157 — a late answer is not the new context's to refresh or announce.
     if (!await _stillHere()) return;

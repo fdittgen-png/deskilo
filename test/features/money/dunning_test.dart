@@ -30,7 +30,7 @@ void main() {
         dueReminderLevel(
           issuedAt: issued,
           reminderCount: 0,
-          lastReminderAt: null,
+          lastReminderOn: null,
           rules: rules,
           at: (now: issued.add(const Duration(days: 13)), today: _day(issued.add(const Duration(days: 13)))),
         ),
@@ -38,17 +38,31 @@ void main() {
       );
     });
 
-    test('level 1 becomes due after first_after_days', () {
+    test('level 1 becomes due the day after the term ends', () {
       expect(
         dueReminderLevel(
           issuedAt: issued,
           reminderCount: 0,
-          lastReminderAt: null,
+          lastReminderOn: null,
           rules: rules,
-          at: (now: issued.add(const Duration(days: 14)), today: _day(issued.add(const Duration(days: 14)))),
+          at: (now: issued.add(const Duration(days: 15)), today: _day(issued.add(const Duration(days: 15)))),
         ),
         1,
       );
+    });
+
+    test('on the frozen due day no reminder is due; the day after, level 1', () {
+      final due = _day(issued.add(const Duration(days: 10)));
+      int? level(DateTime today) => dueReminderLevel(
+        issuedAt: issued,
+        reminderCount: 0,
+        lastReminderOn: null,
+        rules: rules,
+        dueOn: due,
+        at: (now: today, today: today),
+      );
+      expect(level(due), isNull);
+      expect(level(DateTime(due.year, due.month, due.day + 1)), 1);
     });
 
     test('the next level waits between_days after the LAST reminder', () {
@@ -57,7 +71,7 @@ void main() {
         dueReminderLevel(
           issuedAt: issued,
           reminderCount: 1,
-          lastReminderAt: last,
+          lastReminderOn: last,
           rules: rules,
           at: (now: last.add(const Duration(days: 6)), today: _day(last.add(const Duration(days: 6)))),
         ),
@@ -67,7 +81,7 @@ void main() {
         dueReminderLevel(
           issuedAt: issued,
           reminderCount: 1,
-          lastReminderAt: last,
+          lastReminderOn: last,
           rules: rules,
           at: (now: last.add(const Duration(days: 7)), today: _day(last.add(const Duration(days: 7)))),
         ),
@@ -81,7 +95,7 @@ void main() {
         dueReminderLevel(
           issuedAt: issued,
           reminderCount: 2,
-          lastReminderAt: issued.add(const Duration(days: 60)),
+          lastReminderOn: issued.add(const Duration(days: 60)),
           rules: rules,
           at: (now: issued.add(const Duration(days: 365)), today: _day(issued.add(const Duration(days: 365)))),
         ),
@@ -140,8 +154,13 @@ void main() {
     await openInvoice(tester, invoice.id);
     expect(
       tester.widget(find.byKey(const ValueKey('invoice-page-remind'))),
+      isA<OutlinedButton>(),
+      reason: 'the due reminder comes second',
+    );
+    expect(
+      tester.widget(find.byKey(const ValueKey('invoice-page-receive'))),
       isA<KitActionButton>(),
-      reason: 'the due reminder is the expected move',
+      reason: 'the payment comes first',
     );
     expect(find.text('Share reminder 1'), findsOneWidget);
 

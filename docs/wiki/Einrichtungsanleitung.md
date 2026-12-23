@@ -85,11 +85,12 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 **Gut zu wissen**
 
 - Bis **Speichern** ändert sich nichts. Eine später gewählte Art schlägt neu vor und schaltet nie etwas stillschweigend um.
-- **Coworking-Space** schlägt nichts vor: Der Space behält alles, wie es war.
+- **Coworking-Space** schlägt seine Plätze vor und was der erste Tag braucht. Was ein Unternehmen schon hat, wird nicht noch einmal vorgeschlagen.
 - Eine Funktion, die noch nicht als stabil geprüft ist, wird nur eingeschaltet, wenn Sie sie ankreuzen; sonst schalten Sie sie später unter **Funktionen** ein.
-- Heute erhält ein Unternehmen ohne Plätze seine Leistungen mit Preisen, Rechnungen, Online-Zahlung, Nachrichten und seine öffentliche Seite.
-- Ein **Studio**, eine **Praxis** und ein **Salon** schlagen außerdem **Kurse und Termine** und **Sitzungskarten** vor. Ein Studio bietet seine Leistungen zuerst als Kurse an, eine Praxis oder ein Salon als Termine ([Als Sitzung angeboten](Benutzerhandbuch#als-sitzung-angeboten)).
-- Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](Benutzerhandbuch#kurse)); die Buchung eines einzelnen Termins ist nicht Teil dieser Version. Mit **Sitzungskarten** verkauft die Kasse Mehrfachkarten, Probestunden und Einzeltermine ([Karten und Mitgliedschaften](Benutzerhandbuch#karten-und-mitgliedschaften)); sie auf Rechnung zu verkaufen oder online zu bezahlen ist nicht Teil dieser Version.
+- Jede Art erhält, was ihr erster Tag braucht: Leistungen mit Kategorien und Preisen, **Rechnungskunden**, Monatsrechnungen und **Einzelrechnungen**, **Gutschriften zu Rechnungen**, **USt-Verwaltung**, **Einkäufe** und **Vorräte aus Ausgaben**. **Studio**, **Praxis**, **Salon** und **Dienstleistungsunternehmen** erhalten außerdem Online-Zahlung, Nachrichten und eine öffentliche Seite.
+- **Studio**, **Praxis** und **Salon** schlagen außerdem **Kurse und Termine**, **Sitzungskarten**, **Termine** und **Hinweise zu Einheiten** vor; ein Studio dazu **Kurse auf Anfrage** und **Raumreservierungen**. Ein Studio bietet seine Leistungen zuerst als Kurse an, eine Praxis oder ein Salon als Termine ([Als Sitzung angeboten](Benutzerhandbuch#als-sitzung-angeboten)).
+- Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](Benutzerhandbuch#kurse)), ganze Kursreihen, jede mit ihrem Titel, der Anzahl ihrer Termine und ihrem Preis ([Eine Kursreihe im Stundenplan](Benutzerhandbuch#eine-kursreihe-im-stundenplan)), und mit **Termine** eine freie Zeit ([Termine](Benutzerhandbuch#termin-buchen)); Sie können auch für einen Kunden buchen ([Für einen Kunden buchen](Benutzerhandbuch#für-einen-kunden-buchen)). Mit **Sitzungskarten** verkaufen Sie Mehrfachkarten, Probestunden und Einzeltermine mit ihrer Rechnung ([Karten und Mitgliedschaften](Benutzerhandbuch#karten-und-mitgliedschaften)).
+- **Freiberufler:in** und **Dienstleistungsunternehmen** schlagen außerdem **Kundenangebote** und **Leistungsverfolgung** vor. **Laden** schlägt das Lager, die Bestellungen und die Kasse vor. Die Kasse (**Kassenbelege**, **Kassensitzungen und Tagesabschluss**) wird jedem Laden vorgeschlagen und in Frankreich, Deutschland und Spanien eingeschaltet, den Ländern, für die die App eine Kasse hat.
 
 **Siehe auch:** [Was für ein Unternehmen ist es? (Benutzerhandbuch)](Benutzerhandbuch#was-für-ein-unternehmen-ist-es) · [Ganze Prozesse ein- oder ausschalten](Benutzerhandbuch#ganze-prozesse-ein--oder-ausschalten)
 
@@ -941,7 +942,7 @@ Sie möchten einen Ort, der für die wichtigsten Funktionen sagt, was Mitglieder
 
 | Funktion | Was sie Mitgliedern bringt | Was sie braucht | Wer richtet sie ein |
 |---|---|---|---|
-| **Standorte** | Mehrere Adressen, jede mit eigener Registrierung. | Mindestens ein Standort | Inhaber |
+| **Standorte** | Mehrere Adressen, jede mit eigener Registrierung, mit oder ohne Plätze. | Mindestens ein Standort | Inhaber |
 | **Räume mit Historie löschen** | Inhaber können einen Platz löschen, der vergangene Buchungen hat. | | Niemand |
 | **Admins können Plätze sperren** | Plätze, die für Wartung als nicht buchbar markiert sind. | | Inhaber |
 | **Arbeitszeiten** | Der Arbeitstag und die Buchung auf genaue Uhrzeiten. | | Inhaber |
@@ -1376,7 +1377,7 @@ Sie möchten sicher sein, dass jede Anfrage, für die Sie eine Regel anlegen, be
 1. Öffnen Sie [Freigaberegeln](https://fdittgen-png.github.io/deskilo/#/validation) und lesen Sie jede angepasste Karte: „Alle Admins — beliebige 2“ bedeutet zwei Personen.
 2. Öffnen Sie [Mitglieder & Tarife](https://fdittgen-png.github.io/deskilo/#/members). Zählen Sie die aktiven Inhaber und Administratoren. Pausierte und ausgetretene Personen zählen nicht.
 3. Öffnen Sie **Einrichtung dieses Workspace** unter [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings). Der Bereich **Rollen und wer Anfragen bestätigt** sagt „Eine Regel verlangt mehr Prüfer, als dieser Bereich hat“, wenn zu wenige gezählt werden. Der Bereich wird dann erforderlich, gleich welche Art von Anfrage, und [Was auf Sie wartet](Benutzerhandbuch#was-auf-sie-wartet) meldet ihn.
-4. Öffnen Sie [Ereignisse](https://fdittgen-png.github.io/deskilo/#/events). **Wartet auf Ihre Bestätigung** zeigt, was wartet, und eine Zeile zeigt „1/2 Validierungen“.
+4. Öffnen Sie [Ereignisse](https://fdittgen-png.github.io/deskilo/#/events). **Zu entscheiden** zeigt, was wartet, und eine Zeile zeigt „1/2 Validierungen“.
 
 **Gut zu wissen**
 
@@ -1676,7 +1677,7 @@ Sie bestimmen, ab wann eine Zahlung überfällig ist und wer nachfasst.
 **Schritte**
 
 1. Schalten Sie **Mahnwesen** unter [Funktionen](Benutzerhandbuch#ein-funktionsschalter) ein. Es liegt unter **Rechnungen**.
-2. Legen Sie in den [Mahnregeln](Benutzerhandbuch#mahnregeln) die Zahl der Stufen und die Fristen fest: Tage bis zur ersten Mahnung, Tage zwischen den Mahnungen.
+2. Legen Sie in den [Mahnregeln](Benutzerhandbuch#mahnregeln) die Zahl der Stufen und die Fristen fest: Tage zum Bezahlen vor der ersten Mahnung, Tage zwischen den Mahnungen.
 3. Entscheiden Sie, ob Mahnungen von selbst hinausgehen: Schalten Sie im selben Dialog **Automatische Mahnungen** ein (siehe [Automatische Mahnungen](Benutzerhandbuch#automatische-mahnungen)); auch die Funktion **Automatische Zahlungserinnerungen** muss eingeschaltet sein.
 
 **Gut zu wissen**
@@ -1836,8 +1837,9 @@ Push wird nur für die fünf unten mit „Push“ gekennzeichneten Zeilen gesend
 
 | Quelle | Ereignis | Wer wird informiert | Kanal | Was das Mitglied ändern kann |
 |---|---|---|---|---|
-| Validierungsregeln | Eine Anfrage braucht eine Bestätigung | Die Personen, die die Regel nennt (Feed, **Wartet auf Ihre Bestätigung**); der Push geht nur an das Mitglied, um das es in der Anfrage geht, nie an die Person, die sie gestellt hat; Validierer erhalten also nur dann einen Push, wenn sie dieses Mitglied sind. Text: „Jemand braucht Ihre Bestätigung.“ | Feed, Glocke; Push | Push auf dem Gerät ausschalten |
-| Reservierungen | Ein Administrator entfernt eine Buchung oder setzt sich darüber hinweg | Das verdrängte Mitglied sowie jeder aktive Administrator und Inhaber außer der handelnden Person. Text: „Eine Reservierung wurde von einem Administrator entfernt.“ | Feed; Push | Push auf dem Gerät ausschalten |
+| Validierungsregeln | Eine Anfrage braucht eine Bestätigung | Die Personen, die die Regel nennt (Feed, **Zu entscheiden**); der Push geht nur an das Mitglied, um das es in der Anfrage geht, nie an die Person, die sie gestellt hat; Validierer erhalten also nur dann einen Push, wenn sie dieses Mitglied sind. Text: „Jemand braucht Ihre Bestätigung.“ | Feed, Glocke; Push | Push auf dem Gerät ausschalten |
+| Reservierungen | Ein Administrator storniert die Buchung eines anderen | Das verdrängte Mitglied sowie jeder aktive Administrator und Inhaber außer der handelnden Person. Text: „Eine Reservierung wurde von einem Administrator entfernt.“ | Feed; Push | Push auf dem Gerät ausschalten |
+| Reservierungen | Wer Reservierungen verwaltet, ändert den Platz oder die Zeiten der Buchung eines anderen | Das Mitglied, dem die Buchung gehört. Text: „Eine Ihrer Buchungen wurde geändert.“ | Feed; Push | Push auf dem Gerät ausschalten |
 | Zahlungserinnerungen | Eine Rechnung ist über das Zahlungsziel hinaus, und eine Mahnstufe wird fällig | Das Mitglied, für das die Rechnung ausgestellt ist. Die eigene Rechnung eines Inhabers erreicht den Inhaber. Text: „Eine Zahlungserinnerung wartet auf Sie.“ | Hinweis im Feed; Push | Push auf dem Gerät ausschalten |
 | Mitglieder-Benachrichtigungen | Eine neue Nachricht | Direktnachricht: der Empfänger. Gruppe: die Teilnehmenden außer dem Absender. Eine von einem Mitglied stummgeschaltete Unterhaltung bleibt für dieses Mitglied still. Text: „Sie haben eine neue Nachricht.“ | Nachrichten, Glocke; Push | Unterhaltung stummschalten, anheften oder archivieren; Push ausschalten |
 | Erwähnungen in Nachrichten | Eine Gruppennachricht nennt jemanden | Die genannten Personen, auch in einer stummgeschalteten Unterhaltung. Text: „Sie wurden in einer Unterhaltung erwähnt.“ | Nachrichten; Push | Push ausschalten |
@@ -1945,7 +1947,7 @@ Tun Sie das in einem Test-Space (siehe [einen gefahrlosen Probelauf](#ein-gefahr
 
 1. Nachricht: Schreiben Sie vom Mitgliedskonto aus in [Nachrichten](https://fdittgen-png.github.io/deskilo/#/me?tab=messages) an den Inhaber. Im Inhaberkonto zählt die Glocke sie, und die Unterhaltung erscheint ungelesen. Öffnen Sie sie: Die Nachricht des Mitglieds zeigt eine Lesebestätigung.
 2. Erwähnung: Nennen Sie in einer Gruppenunterhaltung den Inhaber (die Erwähnungsfunktion des Nachrichtendienstes muss an sein). Ist Push eingerichtet, zeigt das Handy des Inhabers „Sie wurden in einer Unterhaltung erwähnt.“
-3. Entscheidung: Beantragen Sie als Mitglied das Löschen einer vergangenen Buchung (die Funktion **Lösch-Anträge für Buchungen** muss an sein). Der Inhaber sieht den Antrag unter **Wartet auf Ihre Bestätigung** in [Ereignisse](https://fdittgen-png.github.io/deskilo/#/events); beantworten Sie ihn und beobachten Sie, wie sich der Feed des Mitglieds ändert.
+3. Entscheidung: Beantragen Sie als Mitglied das Löschen einer vergangenen Buchung (die Funktion **Lösch-Anträge für Buchungen** muss an sein). Der Inhaber sieht den Antrag unter **Zu entscheiden** in [Ereignisse](https://fdittgen-png.github.io/deskilo/#/events); beantworten Sie ihn und beobachten Sie, wie sich der Feed des Mitglieds ändert.
 4. Entfernung: Entfernen Sie als Inhaber eine künftige Buchung des Mitglieds. Der Feed des Mitglieds zeigt es, und ein Handy mit Push zeigt „Eine Reservierung wurde von einem Administrator entfernt.“
 5. Erinnerung: Buchen Sie als Mitglied einen Platz, der in etwa 20 Minuten beginnt (eine Buchung, die in weniger als 15 Minuten beginnt, erhält keine Erinnerung). Etwa 15 Minuten vor Beginn zeigt das Handy des Mitglieds die Check-in-Erinnerung.
 6. Zahlungserinnerung: Schalten Sie bei eingeschaltetem **Mahnwesen** in den Mahnregeln **Automatische Mahnungen** mit einer kurzen Frist bis zur ersten Mahnung ein, stellen Sie eine Probe-Rechnung mit Zahlungsziel aus, warten Sie die Frist ab und öffnen Sie dann als Inhaber oder Mitinhaber die Finanzen; der Feed des Mitglieds zeigt den Hinweis.
@@ -2362,7 +2364,7 @@ Sie möchten eine kurze Gewohnheit, die den Space stimmig hält, in zehn Minuten
 **Schritte**
 
 1. Öffnen Sie **Einrichtung dieses Workspace**. Jeder Bereich steht weiter auf **Bereit** oder **Hier nicht nötig** oder wurde bewusst beiseitegelegt.
-2. Öffnen Sie [Ereignisse](https://fdittgen-png.github.io/deskilo/#/events). **Wartet auf Ihre Bestätigung** ist leer oder klein, und kein Mitglied ist länger als ein, zwei Tage **Ausstehend**.
+2. Öffnen Sie [Ereignisse](https://fdittgen-png.github.io/deskilo/#/events). **Zu entscheiden** ist leer oder klein, und kein Mitglied ist länger als ein, zwei Tage **Ausstehend**.
 3. Zählen Sie das Team neu. Wer gegangen ist oder pausiert, kann eine Regel zu knapp machen. Siehe [Anfragen vermeiden, die ewig warten](#anfragen-vermeiden-die-ewig-warten).
 4. Schließen Sie den Monat: Schließtage sind eingetragen, der Monatsabschluss-Assistent ist durchgelaufen, Zahlungserinnerungen sind hinausgegangen (automatisch jeden Morgen oder beim Öffnen der Finanzen, wo die Datenbank keinen Scheduler hat). Siehe [Der Monatsabschluss-Assistent](Benutzerhandbuch#der-monatsabschluss-assistent).
 5. Ziehen Sie den Datenexport und öffnen Sie **Funktionen**, um zu prüfen, dass nach den Änderungen des Monats kein Prozess Aufmerksamkeit braucht.

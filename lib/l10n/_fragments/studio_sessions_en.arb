@@ -329,7 +329,7 @@
   "@refusalSessionAppointmentNotTimetabled": {
     "description": "#3631 a refusal of the timetable: refusalSessionAppointmentNotTimetabled"
   },
-  "refusalSessionCourseSeriesRequired": "A course is put on the timetable as its series.",
+  "refusalSessionCourseSeriesRequired": "A course needs its title and its number of sessions.",
   "@refusalSessionCourseSeriesRequired": {
     "description": "#3631 a refusal of the timetable: refusalSessionCourseSeriesRequired"
   },
@@ -812,6 +812,10 @@
   },
   "@sessionPlannerOnline": {
     "description": "#3636 the week planner at the desk"
+  },
+  "sessionPlannerLoading": "Loading the classes…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
   },
   "sessionPlannerEmpty": "No rooms or practitioners to plan with yet.",
   "@sessionPlannerEmpty": {

@@ -16,6 +16,7 @@ import '../../../../core/backend/operation_context.dart' show WorkspaceTarget;
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
@@ -74,6 +75,7 @@ class BusinessDetailSheet extends ConsumerWidget {
     final l10n = context.l10n;
     final money = personalFormatOf(context).moneyNamed(detail.currency);
     final format = personalFormatOf(context);
+    final filming = ref.watch(recordingPrivacyProvider);
     final title = '${detail.name} · ${detail.currency}';
     return DraggableScrollableSheet(
       expand: false,
@@ -91,7 +93,8 @@ class BusinessDetailSheet extends ConsumerWidget {
             child: Text(title, style: Theme.of(context).textTheme.titleMedium),
           ),
           Expanded(
-            child: switch (detail) {
+            // the rows already read are the ones of before: when recording is switched they are read again
+            child: KeyedSubtree(key: ValueKey(filming), child: switch (detail) {
               final ReceivablesDetail d => _PagedRows<ReceivableInvoiceRow, ReceivablesCursor>(
                 key: ValueKey('business-detail-${d.target.financeKey}-${d.currency}-${d.state?.wire}'),
                 scroll: scroll,
@@ -146,7 +149,7 @@ class BusinessDetailSheet extends ConsumerWidget {
                   },
                 ),
               ),
-            },
+            }),
           ),
         ],
       ),

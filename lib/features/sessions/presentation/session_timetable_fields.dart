@@ -10,6 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/lexicon.dart';
+import '../../../core/state/keeps_shown_people.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/time/work_hours.dart';
 import '../../../core/ui/async_read_body.dart';
@@ -24,8 +26,9 @@ import '../../workspace/providers/workspace_providers.dart' show readyWorkspaceC
 import '../domain/session_timetable.dart';
 import '../providers/session_providers.dart';
 import 'session_teacher_name_ask.dart';
+import 'session_timetable_course_fields.dart';
 
-/// The fields of an entry's sheet: the class, who gives it and where, the day and time, the duration and places, the first
+/// The fields of an entry's sheet: the class or the course, who gives it and where, the day and time, the duration and places, the first
 /// and last day, and what a clock change does.
 class TimetableEntryFields extends StatelessWidget {
   const TimetableEntryFields({
@@ -56,10 +59,10 @@ class _WhoAndWhere extends ConsumerWidget {
 
   final TimetableEntryFields f;
 
-  /// The classes the entry may be of: those offered as a class, and the one it holds.
+  /// The services the entry may be of: those offered as a class or a course, and the one it holds.
   static List<ServiceItem> _classes(List<ServiceItem> all, String held) => [
     for (final s in all)
-      if ((s.active && s.session.offeredAs == ServiceOffer.klass) ||
+      if ((s.active && (s.session.offeredAs == ServiceOffer.klass || s.session.offeredAs == ServiceOffer.course)) ||
           s.id == held)
         s,
   ]..sort((a, b) => compareNames(a.name, b.name));
@@ -89,7 +92,7 @@ class _WhoAndWhere extends ConsumerWidget {
         value: ref.watch(allServicesProvider),
         onRetry: () => ref.invalidate(allServicesProvider),
         data: (serviceList) => AsyncReadBody<List<SessionPractitioner>>.part(
-          value: ref.watch(sessionPractitionersProvider(f.workspaceId)),
+          value: ref.watch(sessionPractitionersProvider(f.workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
           onRetry: () =>
               ref.invalidate(sessionPractitionersProvider(f.workspaceId)),
           data: (practitionerList) => AsyncReadBody<List<SessionRoom>>.part(
@@ -112,6 +115,7 @@ class _WhoAndWhere extends ConsumerWidget {
     final services = _classes(all, draft.serviceId);
     // #4804 -- the room's capacity, which the places may not pass
     draft.roomCapacity = rooms.where((r) => r.id == draft.roomId).firstOrNull?.capacity;
+    draft.readService(services.where((s) => s.id == draft.serviceId).firstOrNull);
     // #4804 -- only the practitioners who give the class chosen (and the one the entry holds)
     final giving = [
       for (final p in practitioners)
@@ -139,6 +143,7 @@ class _WhoAndWhere extends ConsumerWidget {
           onSelected: (id) => _pick(services.firstWhere((s) => s.id == id), services, practitioners),
           refresh: f.refresh,
         ),
+        if (draft.course.given) TimetableCourseFields(draft: draft.course, fields: f.fields),
         const FormGap(),
         _ChipGroup(
           key: const ValueKey('session-timetable-practitioner-group'),
@@ -366,7 +371,7 @@ int timetableDayStart(WidgetRef ref) =>
 /// The entry as the timetable's sheet holds it while it is open.
 class TimetableSheetDraft {
   /// #4803 -- a new entry starts on [today]'s weekday at [dayStartMinute], when the business's working day starts.
-  TimetableSheetDraft.of(TimetableEntry? held, DateTime today, {required int dayStartMinute})
+  TimetableSheetDraft.of(TimetableEntry? held, DateTime today, {required int dayStartMinute, required this.course})
     : serviceId = held?.serviceId ?? '',
       practitionerId = held?.practitionerId ?? '',
       roomId = held?.roomId,
@@ -379,6 +384,9 @@ class TimetableSheetDraft {
       _held = held;
 
   final TimetableEntry? _held;
+
+  /// The course part of the sheet.
+  final TimetableCourseDraft course;
   String serviceId;
   String practitionerId;
   String? roomId;
@@ -396,6 +404,15 @@ class TimetableSheetDraft {
   /// under their fields, never a date kept from before or an entry without an end.
   DateInputProblem? fromProblem, untilProblem;
   bool fromMissing = false;
+
+  /// The entry's course, while the entry is still of the service the course belongs to.
+  String? get _courseSeriesId => serviceId == _held?.serviceId ? _held?.courseSeriesId : null;
+
+  /// Reads what [service], the one chosen, says of a course: that it is offered as one, and what it costs. An entry that
+  /// has a course keeps its fields, however the service is offered since.
+  void readService(ServiceItem? service) => course
+    ..given = service?.session.offeredAs == ServiceOffer.course || _courseSeriesId != null
+    ..servicePriceMinor = service?.priceCents ?? 0;
 
   void readFrom(DateRead read) {
     fromProblem = read.problem;
@@ -420,6 +437,7 @@ class TimetableSheetDraft {
       if (untilProblem case final p?) 'until': dateInputProblemText(l10n, p),
       if (problems.contains(TimetableProblem.serviceMissing))
         'service': l10n.sessionTimetableChooseService,
+      ...course.problems(fields, l10n),
       if (problems.contains(TimetableProblem.practitionerMissing))
         'practitioner': l10n.sessionTimetableChoosePractitioner,
       if (problems.contains(TimetableProblem.roomMissing))
@@ -444,7 +462,8 @@ class TimetableSheetDraft {
     serviceId: serviceId,
     practitionerId: practitionerId,
     roomId: roomNeeded ? roomId : null,
-    courseSeriesId: _held?.courseSeriesId,
+    courseSeriesId: _courseSeriesId,
+    course: course.build(fields),
     weekday: weekday,
     startMinute: startMinute,
     durationMinutes: int.tryParse(fields.text('entryDuration')) ?? 0,

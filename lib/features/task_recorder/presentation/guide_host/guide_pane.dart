@@ -8,6 +8,7 @@ class _Pane extends ConsumerWidget {
     required this.run,
     required this.blocked,
     required this.targetMissing,
+    required this.recordClosed,
     required this.showSteps,
     required this.onToggleSteps,
     required this.onShowMe,
@@ -20,12 +21,30 @@ class _Pane extends ConsumerWidget {
   final GuideRun run;
   final bool blocked;
   final bool targetMissing;
+
+  /// The step speaks about a record that is not open.
+  final bool recordClosed;
   final bool showSteps;
   final VoidCallback onToggleSteps;
   final VoidCallback? onShowMe;
   final ValueChanged<GuideStep> onOpenStep;
   final bool canOpenPage;
   final VoidCallback onMinimize;
+
+  /// Why the guide waits, and where it goes on.
+  String _pausedText(AppLocalizations l10n) => switch (session) {
+    GuideSessionState(pauseReason: GuidePauseReason.featureOff) =>
+      l10n.guideHostPausedFeature,
+    GuideSessionState(
+      pauseReason: GuidePauseReason.businessChanged,
+      :final business?,
+      :final elsewhere,
+    ) =>
+      elsewhere == null
+          ? l10n.guideHostPausedBack(business)
+          : l10n.guideHostPausedBusiness(business, elsewhere),
+    _ => l10n.guideHostPausedScope,
+  };
 
   List<Widget> _notices(
     BuildContext context,
@@ -40,16 +59,17 @@ class _Pane extends ConsumerWidget {
       if (ended)
         _Notice(
           'guide-host-${run.state.name}',
-          run.state == GuideRunState.completed
-              ? (l10n.guideHostCompleted)
-              : (l10n.guideHostStopped),
+          switch (run) {
+            GuideRun(state: GuideRunState.stopped) => l10n.guideHostStopped,
+            GuideRun(:final leftOut) when leftOut > 0 =>
+              l10n.guideHostGoneThrough(leftOut),
+            _ => l10n.guideHostCompleted,
+          },
         )
       else if (run.state == GuideRunState.paused)
         _Notice(
           'guide-host-paused-${session.pauseReason?.name ?? 'other'}',
-          session.pauseReason == GuidePauseReason.featureOff
-              ? (l10n.guideHostPausedFeature)
-              : (l10n.guideHostPausedScope),
+          _pausedText(l10n),
         )
       else if (blocked)
         _Notice('guide-host-blocked', l10n.guideHostBlocked),
@@ -65,10 +85,22 @@ class _Pane extends ConsumerWidget {
         if (run.uncertain)
           _Notice('guide-host-uncertain', l10n.guideHostUncertain),
         if (waiting) _Notice('guide-host-waiting', l10n.guideHostWaiting),
-        if (targetMissing && !waiting)
+        if (recordClosed && !waiting && step?.destination != null)
+          _Notice(
+            'guide-host-open-record',
+            guideOpenRecordText(l10n, step!.destination!),
+          )
+        else if (targetMissing && !waiting)
           _Notice('guide-host-not-on-screen', l10n.guideHostNotOnScreen),
       ],
     ];
+  }
+
+  /// The page that the button of [step] opens: its own, or the list to
+  /// choose the record from while that is not open.
+  String? _entry(List<GuideStep> steps, GuideStep step) {
+    final route = guideStepRoute(steps, step);
+    return route != null && recordClosed ? guideEntryOf(route) : route;
   }
 
   Widget _header(
@@ -130,13 +162,14 @@ class _Pane extends ConsumerWidget {
       runSpacing: AppSpacing.xs,
       alignment: WrapAlignment.end,
       children: [
-        if (run.state == GuideRunState.paused)
-          FilledButton(
-            key: const ValueKey('guide-host-resume'),
-            onPressed: notifier.resume,
-            child: Text(l10n.guideHostResume),
-          )
-        else ...[
+        if (run.state == GuideRunState.paused) ...[
+          if (session.canResume)
+            FilledButton(
+              key: const ValueKey('guide-host-resume'),
+              onPressed: notifier.resume,
+              child: Text(l10n.guideHostResume),
+            ),
+        ] else ...[
           TextButton(
             key: const ValueKey('guide-host-back'),
             onPressed: mainIndex > 0 && !waiting
@@ -148,7 +181,7 @@ class _Pane extends ConsumerWidget {
             TextButton(
               key: const ValueKey('guide-host-skip'),
               onPressed: notifier.skip,
-              child: Text(l10n.guideHostSkip),
+              child: Text(guideSkipLabel(l10n, step)),
             ),
           if (!blocked)
             FilledButton.icon(
@@ -237,7 +270,7 @@ class _Pane extends ConsumerWidget {
             if (step != null &&
                 !ended &&
                 canOpenPage &&
-                guideStepRoute(steps, step) != null)
+                _entry(steps, step) != null)
               TextButton.icon(
                 key: const ValueKey('guide-host-go-to-page'),
                 onPressed: blocked || run.state != GuideRunState.running
@@ -245,7 +278,7 @@ class _Pane extends ConsumerWidget {
                     : () => onOpenStep(step),
                 icon: const Icon(Icons.open_in_new, size: 16),
                 label: Text(
-                  guideDestinationLabel(l10n, guideStepRoute(steps, step)!),
+                  guideDestinationLabel(l10n, _entry(steps, step)!),
                 ),
               ),
             for (final n in notices) ...[
@@ -327,6 +360,7 @@ class _StepList extends StatelessWidget {
       GuideStepStatus.done => l10n.guideHostStatusDone,
       GuideStepStatus.acknowledged => l10n.guideHostStatusAcknowledged,
       GuideStepStatus.skipped => l10n.guideHostStatusSkipped,
+      GuideStepStatus.passed => l10n.guideHostStatusPassed,
     };
     final current = run.current?.id;
     return ConstrainedBox(

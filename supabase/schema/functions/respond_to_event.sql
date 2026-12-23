@@ -78,7 +78,12 @@ begin
                     and (cardinality(v_policy.eligible_admin_ids) = 0
                          or v_caller.id = any(v_policy.eligible_admin_ids))))
     and (v_caller.id <> v_event.subject_member_id
-         or (not v_subject_decides and v_pool_size = 0))
+         or (not v_subject_decides and v_pool_size = 0)
+         -- "Owner may validate their own": what the owner asked about themselves is theirs to decide, also while somebody
+         -- else could. An assistant acting for them, and a rule that asks one person after another, stay as they were.
+         or (v_caller.is_owner and v_caller.id = v_event.actor_member_id
+             and coalesce(v_policy.owner_may_self_validate, false) and not coalesce(v_policy.sequential, false)
+             and not public.mcp_is_delegated()))
     and (v_caller.id <> v_event.actor_member_id or (v_caller.is_owner and coalesce(v_policy.owner_may_self_validate, false)));
   if v_pool_size = 0
      and (v_caller.id <> v_event.actor_member_id or (v_caller.is_owner and coalesce(v_policy.owner_may_self_validate, false)))

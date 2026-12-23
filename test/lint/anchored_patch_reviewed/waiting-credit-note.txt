@@ -1,0 +1,11 @@
+# patches ledger_entries_append_only, match_invoice_part, apply_payment_to_invoices, move_payment_credit_v1 and
+# sweep_pending_events at asserted anchors: a credit whose match waits for its approval pays nothing and goes when the
+# match is rejected, and a request that cannot be released stays waiting. Restates release_invoice_payment and
+# invoice_lines_for whole from their snapshots (supabase/schema/functions), which carry the earlier patches; against
+# the snapshot of invoice_lines_for two lines are new. pgTAP 972 runs every changed branch.
+apply_payment_to_invoices@1319
+invoice_lines_for@1319
+ledger_entries_append_only@1319
+match_invoice_part@1319
+move_payment_credit_v1@1319
+sweep_pending_events@1319

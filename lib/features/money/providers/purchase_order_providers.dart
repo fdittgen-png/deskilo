@@ -4,29 +4,66 @@
 // the demonstration) and the space's list.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/privacy/recording_providers.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../application/purchase_bill_match.dart';
 import '../data/supabase_purchase_order_repository.dart';
 import '../domain/purchase_match.dart';
 import '../domain/purchase_order.dart';
 import '../domain/purchase_order_receipt.dart';
 import 'credit_providers.dart';
+import 'recorded_purchases.dart';
+import 'supplier_providers.dart' show recordedSupplierKeysProvider, shownWithSuppliers;
 
 final purchaseOrderRepositoryProvider = Provider<PurchaseOrderRepository>(
   (ref) => SupabasePurchaseOrderRepository(ref.watch(moneyClientProvider)),
 );
 
-/// The space's purchase orders, the latest first.
+/// The space's purchase orders, the latest first, as the pages show them: their suppliers are invented while the app is
+/// filmed.
 final purchaseOrdersProvider = FutureProvider.autoDispose
     .family<List<PurchaseOrder>, String>(
-      (ref, workspaceId) =>
-          ref.watch(purchaseOrderRepositoryProvider).fetchOrders(workspaceId),
+      (ref, workspaceId) => shownWithSuppliers(
+        ref,
+        workspaceId,
+        ref.watch(purchaseOrderRepositoryProvider).fetchOrders(workspaceId),
+        (orders, keys) => [for (final o in orders) recordingPurchaseOrder(o, keys)],
+      ),
     );
 
-/// #3307 — the space's e-mail attempts, the latest first.
+/// The purchase orders as the server sent them, for what is no page: a printed order and its mail carry the true
+/// supplier while the app is being filmed too.
+final purchaseOrdersAsSentProvider = FutureProvider.autoDispose.family<List<PurchaseOrder>, String>((ref, workspaceId) {
+  // not filming, the pages hold the server's own words: nothing is read twice; filming, the true orders are read again
+  // with those of the page
+  final read = ref.watch(purchaseOrdersProvider(workspaceId).future);
+  if (!ref.watch(recordingPrivacyProvider)) return read;
+  read.ignore();
+  return ref.watch(purchaseOrderRepositoryProvider).fetchOrders(workspaceId);
+});
+
+/// #3307 — the space's e-mail attempts, the latest first, as the pages show them: while the app is filmed each names
+/// the invented address of its order.
 final purchaseOrderSendsProvider = FutureProvider.autoDispose
     .family<List<PurchaseOrderSend>, String>(
-      (ref, workspaceId) =>
-          ref.watch(purchaseOrderRepositoryProvider).fetchSends(workspaceId),
+      (ref, workspaceId) async {
+        final sends = ref.watch(purchaseOrderRepositoryProvider).fetchSends(workspaceId);
+        if (!ref.watch(recordingPrivacyProvider)) return sends;
+        // an attempt names its order only; the order names the supplier
+        final orders = ref.watch(purchaseOrdersProvider(workspaceId).future);
+        final suppliers = orders.then(
+          (all) => {for (final o in all) o.id: o.supplierId},
+          // orders that cannot be read leave each attempt under its own key: the address is invented all the same
+          onError: (Object e, StackTrace st) {
+            TraceLogger.instance.warn('money', 'the orders behind the e-mails were not read', error: e, stackTrace: st);
+            return const <String, String>{};
+          },
+        );
+        final keys = ref.watch(recordedSupplierKeysProvider(workspaceId).future);
+        final shown = await sends;
+        final (of, by) = (await suppliers, await keys);
+        return [for (final s in shown) recordingPurchaseOrderSend(s, of, by)];
+      },
     );
 
 /// #3307 — how the space e-mails its orders; null before it is configured.

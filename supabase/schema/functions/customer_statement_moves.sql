@@ -61,11 +61,18 @@ AS $function$
       from moved m
       left join public.invoices i on m.kind = 'invoice' and i.id = m.id
       left join public.ledger_entries le on m.kind = 'credit' and le.id = m.id
+  ),
+  -- the credit notes used up by an invoice written off at this moment: part of its line, not a line of their own
+  used_up as (
+    select x.id, w.id as invoice_id, x.na - x.pa as cents
+      from named x
+      join public.invoices c on x.kind = 'invoice' and x.what = 'paid' and c.id = x.id and c.total_cents < 0
+      join named w on w.kind = 'invoice' and w.what = 'written_off' and w.id = c.credit_of_invoice_id
   )
   select coalesce(jsonb_agg(jsonb_build_object(
            'at', p_at, 'decided_on', (p_at at time zone p_tz)::date, 'own_on', n.own_on,
            'currency', n.currency, 'kind', n.kind, 'item_id', n.id, 'label', n.label,
-           'what', n.what, 'amount_cents', n.na - n.pa)
+           'what', n.what, 'amount_cents', n.na - n.pa + coalesce((select sum(u.cents) from used_up u where u.invoice_id = n.id), 0))
            order by n.kind desc, n.label, n.id), '[]'::jsonb)
-    from named n;
+    from named n where not exists (select 1 from used_up u where u.id = n.id);
 $function$

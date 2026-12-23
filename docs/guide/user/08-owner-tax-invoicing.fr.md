@@ -175,7 +175,7 @@ Vous indiquez quand les factures sont dues.
 
 - Laissé vide, les factures impriment « Règlement à réception. »
 - Un membre peut avoir ses propres modalités de règlement ; elles s'impriment alors sur ses documents à la place.
-- Les relances ne lisent pas ce texte : elles comptent à partir de la date de la facture plus **Jours avant la première relance** dans les règles de relance. Les conditions de paiement sont seulement ce que le document imprime.
+- Les relances ne lisent pas ce texte : elles comptent à partir de la date de la facture plus **Jours pour payer avant la première relance** dans les règles de relance. Les conditions de paiement sont seulement ce que le document imprime. La première est due le lendemain.
 
 **Voir aussi:** [Règles de relance](help:user.money.reminders.rules)
 
@@ -957,10 +957,13 @@ Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire 
 
 **Bon à savoir**
 
+- Un client dont des locations jusqu’à aujourd’hui ne sont sur aucune facture a sa propre entrée sous **À faire** : son nom, le nombre de locations, le montant et **Facturer**. Le bouton ouvre une nouvelle facture avec ces locations ; la page du client montre la même ligne. Les dates suivantes d’une location répétée attendent que leur jour soit venu.
 - Un avoir que l'entreprise doit n'est jamais compté dans ce qu'on vous doit : il attend dans **Rembourser les avoirs**.
-- Chaque statut est un mot autant qu'une couleur : **Échéance aujourd’hui**, **Paiement reçu · à rapprocher**, **En attente de la confirmation du client**, **Suspendue**.
+- Chaque statut est un mot autant qu'une couleur : **Échéance aujourd’hui**, **Paiement reçu · à rapprocher**, **En attente de la confirmation du client**, **Suspendue**. Une facture est en retard à partir du lendemain de son échéance : c’est seulement alors qu’elle compte les jours de retard et qu’une relance est proposée.
 - Vos propres factures sont dans vos finances, sous **Mes propres factures**.
 - Une facture ne se modifie ni ne se supprime : une facture fausse est corrigée par une facture de remplacement.
+- Tant que la liste est en cours de lecture, elle indique **Tout n’est pas encore lu.** au lieu d'un nombre ; elle compte quand tout est là.
+- Dans le menu, le nombre à côté de **Factures** compte ce qui vous attend dans les factures de l'entreprise. Celui à côté de **Mes finances** ne concerne que votre propre argent.
 
 **Voir aussi:** [Facturer le mois](help:user.invoicing.month) · [Suivre une facture](help:user.invoicing.open)
 
@@ -1080,16 +1083,22 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 
 1. Dans [Facturation](app:/invoices), touchez un client, puis la facture (ou touchez-la dans la liste par **Factures**).
 2. Lisez le haut : ce qui reste dû sur le total et l'échéance, ou **Payée en totalité**.
-3. Lisez **Ce qui s’est passé** : l'émission, l'échéance, chaque relance, un paiement déclaré par le client, le paiement.
-4. Utilisez l'action du bas : **Partager la relance** avec son niveau, **Confirmer le paiement**, **Rapprocher le paiement** ou **Rembourser**.
+3. Lisez **Ce qui s’est passé** : l'émission, si et quand elle a été envoyée par e-mail, l'échéance, chaque relance, un paiement déclaré par le client, le paiement.
+4. Utilisez l'action du bas : **Paiement reçu**, **Partager la relance** avec son niveau, **Confirmer le paiement**, **Rapprocher le paiement** ou **Rembourser**.
 5. Touchez **Plus** pour le PDF (**Voir le PDF**, **Télécharger le PDF**, **Partager le PDF**), **Suspendre les relances**, **Rapprocher un paiement** et les **Corrections** : **Corriger par une facture de remplacement**, **Annuler cette facture, émise par erreur**, **Passer le reste en perte**.
+
+**Enregistrer un paiement.** Le client paie au comptoir ou l'argent est sur votre compte : touchez **Paiement reçu** sur la facture. Le **Montant** est ce qui reste dû, le **Jour** est aujourd'hui ; modifiez l'un ou l'autre s'il était différent, mais le jour n'est jamais après aujourd'hui. Choisissez le **Mode de paiement** : **Espèces**, **Carte**, **Virement**, **Chèque** ou un autre ; celui convenu sur la facture, ou le dernier utilisé, est déjà choisi. **Ajouter une note** si besoin, puis touchez **Enregistrer**. La facture d'une commande se paie de la même façon, sur sa propre page.
+
+**Une partie, ou plus que le montant dû.** Avant d'enregistrer, le formulaire dit à quoi mène le montant : **La facture est payée**, combien reste à payer, ou combien reste en crédit pour le client. Après une partie, **Paiement reçu** reste sur la page pour le reste. Un crédit paie une autre facture dès que vous l'en rapprochez.
+
+**Quand le paiement attend.** Sans règle de validation pour les paiements, un paiement que vous enregistrez pour un client compte tout de suite. Avec une règle, il peut attendre : la page indique alors **En attente de la confirmation du client** ou, si le client n'a pas d'accès, **Attend une seconde validation**. La seconde personne le trouve sous **En attente de votre confirmation**, voir [Accepter ou refuser une demande](help:user.collaborate.accept). Un paiement sur votre propre facture attend quelqu'un d'autre, qui touche **Confirmer le paiement** ou **Non reçu** sur la facture ; si vous êtes propriétaire et que la règle dit **Le propriétaire peut valider le sien** et ne demande qu'une personne, ou si personne d'autre ne peut décider, il compte tout de suite. Tant qu'un paiement attend, aucun autre ne peut être enregistré sur cette facture.
 
 **Bon à savoir**
 
 - **Par e-mail** envoie la facture à l'e-mail de contact du client, et **Renvoyer** l'envoie une fois de plus. Un e-mail accepté par le fournisseur ne prouve pas qu'il a été lu.
 - Suspendue, aucune relance ne part tant que vous ne la levez pas.
 - Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, **Passer le reste en perte** dès qu'une partie a été payée. Une facture ne se modifie jamais.
-- Un client qui dit avoir payé attend votre réponse : vérifiez votre banque, puis **Confirmer le paiement** ou **Non reçu**.
+- Un client qui dit avoir payé attend votre réponse : vérifiez votre banque, puis **Confirmer le paiement** ou **Non reçu**. Seule une personne qui peut en décider maintenant a ces boutons ; les autres lisent **Attend une seconde validation**.
 - **Règles fiscales appliquées**, replié sous les montants, nomme les règles fiscales datées selon lesquelles la facture ou l'avoir a été établi : la règle, le jour où sa version commence et le jour auquel elle a été lue. Un avoir nomme celles de la facture qu'il corrige. Un document plus ancien n'a pas cette partie. Pour imprimer ces lignes, placez le champ `tax_rules` dans votre modèle de facture ; aucun modèle prêt à l'emploi ne les imprime.
 
 **Voir aussi:** [Partager les relances](help:user.invoicing.reminders) · [Rapprocher un paiement reçu](help:user.invoicing.payments)
@@ -1125,6 +1134,7 @@ Dans votre espace, les relances se partagent à la main, et certaines sont dues.
 - Une relance n'est enregistrée sur sa facture que si elle a vraiment été partagée ou envoyée. Un partage que vous avez fermé n'enregistre rien.
 - Si de l'argent reçu n'est pas encore affecté, la file vous demande de le vérifier d'abord (**À vérifier d'abord : argent reçu et non affecté**) : le client a peut-être payé.
 - Quand les relances partent d'elles-mêmes, cette entrée n'est pas dans **À faire** ; **Règles** dit comment elles fonctionnent.
+- **Rapprocher** ouvre les paiements de ce client dans une page au-dessus des relances ; Retour y ramène, telles que vous les avez laissées.
 
 **Voir aussi:** [Règles de relance](help:user.money.reminders.rules) · [Relances automatiques](help:user.money.reminders.automatic)
 
@@ -1133,7 +1143,7 @@ Dans votre espace, les relances se partagent à la main, et certaines sont dues.
 
 **Public:** Propriétaire · Administrateur·rice facturation
 
-Un paiement est arrivé sur le compte et vous dites quelles factures il paie.
+Un paiement est déjà sur le compte du client, par exemple depuis le relevé bancaire, et vous dites quelles factures il paie. Pour enregistrer l'argent reçu pour une facture, utilisez **Paiement reçu** sur la facture : voir [Suivre une facture](help:user.invoicing.open).
 
 <p><img src="images/user-invoicing-payments--payment.en.jpg" width="280"></p>
 
@@ -1161,8 +1171,10 @@ Un paiement est arrivé sur le compte et vous dites quelles factures il paie.
 
 - Ce qui reste du paiement reste en avoir pour le client, et la feuille dit combien.
 - Une facture payée en partie demande une note.
-- Un rapprochement peut attendre une seconde approbation quand une règle le demande.
+- Un rapprochement peut attendre une seconde approbation quand une règle le demande. D'ici là, un avoir gardé d'un trop-perçu figure dans le solde du client mais ne paie rien. Rejeter le paiement reprend cet avoir et rouvre la facture.
+- Une fois l'approbation donnée, une personne affecte cet avoir à une facture ; aucune facture mensuelle ne le déduit d'elle-même. Un paiement dont l'avoir paie déjà une facture ne peut pas être rejeté tant que cela n'est pas annulé.
 - Rien n'est enregistré si quelque chose a changé entre-temps : la page relit le paiement et dit pourquoi.
+- **Paiements à rapprocher** est une page avec sa propre adresse : Retour ramène d'où vous venez. Après le dernier paiement, elle reste ouverte et dit qu'il n'y a plus rien à rapprocher.
 
 **Voir aussi:** [Suivre une facture](help:user.invoicing.open) · [La page d'un client et son relevé](help:user.invoicing.customer)
 
@@ -1315,7 +1327,7 @@ Vous décidez quand et à quelle fréquence une facture en retard est relancée.
 **Étapes**
 
 1. Dans [Facturation](app:/invoices), touchez **Plus** puis **Règles de relance**.
-2. Réglez **Nombre de niveaux de relance**, **Jours avant la première relance** et **Jours entre les relances**.
+2. Réglez **Nombre de niveaux de relance**, **Jours pour payer avant la première relance** et **Jours entre les relances**.
 3. Touchez **Enregistrer**.
 
 **Bon à savoir**
@@ -1418,6 +1430,7 @@ Vous remettez à votre comptable les factures et les paiements de l'année.
 - DesKilo ne tient pas de grand livre en partie double : les fichiers sont reconstruits à partir des factures et des paiements, et votre comptable les complète.
 - Un fichier est bloqué tant que les problèmes de la source ne sont pas corrigés.
 - Certains formats précisent que DesKilo n'est pas un logiciel certifié dans votre pays.
+- Les documents de l'archive de l'exercice sont imprimés avec votre propre modèle de facture. Si le modèle ne peut pas être lu, aucune archive n'est enregistrée, et **Réessayer** recommence.
 
 **Voir aussi:** [Compte de TVA](help:user.money.vat.account) · [Le registre des factures](help:user.invoicing.register)
 

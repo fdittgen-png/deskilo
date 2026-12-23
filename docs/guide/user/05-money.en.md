@@ -100,13 +100,14 @@ You paid by transfer, cash or another way and you want the workspace to know.
 
 1. Open [My finances](app:/money), choose **Payments** and tap **Record a payment**.
 2. Enter the **Amount**.
-3. Tap how you paid: **Bank transfer**, **Cash**, **PayPal**, **TWINT**, **Card**, **Wero**, **Lydia**, **Wise** or **Other**. Tap it again to clear it.
+3. Tap how you paid: **Bank transfer**, **Cash**, **PayPal**, **TWINT**, **Card**, **Wero**, **Lydia**, **Wise**, **Cheque** or **Other**. Tap it again to clear it.
 4. Check **Payment date** and **Applies to**, the month this payment settles.
 5. Add a **Note (optional)**, then tap **Submit for confirmation**.
 
 **Good to know**
 
 - Your payment is not final when you send it. It waits as "pending validation" until the people the workspace has chosen confirm it, as set in [Validation rules](help:user.validation.overview). Only then does it settle your balance.
+- If you paid more than an invoice asked for, the business may keep the rest as your credit. While that waits for an approval, the credit is in your balance but pays nothing; if the payment is rejected, the credit is taken back. Once approved, the business assigns it to one of your invoices.
 - While your payment waits, it says **Waiting for:** with the names. If you are the owner and nobody else can decide, it offers **Decide it yourself**, and the decision is recorded as taken alone.
 - Your payment date cannot be in the future. **Applies to** can reach one month ahead, to pay in advance.
 
@@ -132,7 +133,7 @@ You want to find an invoice, see whether it is paid and get its PDF.
 
 **Good to know**
 
-- The statuses are **Open**, **Awaiting validation**, **Paid**, **Partially paid**, **Partially paid · remainder cancelled** and **Refunded**. An open invoice says when it is due or how many days it is overdue, and how many reminders you have received.
+- The statuses are **Open**, **Awaiting validation**, **Paid**, **Partially paid**, **Partially paid · remainder cancelled** and **Refunded**. An open invoice says when it is due or how many days it is overdue, and how many reminders you have received. On the due day itself it says **Due today**; it is overdue from the day after.
 - Tap the payment icon on an open invoice to go to **Payments**.
 - An open invoice in euros can be paid by bank transfer without typing: tap **Copy payment details**, or scan the code with your bank app. The code is also on the invoice and on a reminder, and asks for what is still to pay.
 - If the list is empty, the workspace has not invoiced you yet; it invoices a month once it closes.
@@ -322,7 +323,7 @@ An expense is waiting and you decide whether the workspace pays it.
 **Steps**
 
 1. Open [Events](app:/events), or tap **Finance alerts** in [My finances](app:/money).
-2. Look under **Waiting for your confirmation** for the line naming the amount and the member.
+2. Look under **To decide** for the line naming the amount and the member.
 3. Tap **Accept** to confirm it, or the cross to **Decline** it.
 
 **Good to know**
@@ -586,11 +587,13 @@ The space rents rooms from a lessor, and you want members to book them only whil
 2. Open [Purchases](app:/money/purchases), tap **Rented rooms**, and tap **Rent this room** on a room.
 3. Choose the **Lessor**, the **First day** and, if it ends, the **Last day (optional)**. Enter the **Cost to the space per month** and the **Fee per half day for a member (optional)**.
 4. Choose who may book: **Open to every member**, or **Also open to these members**, **Also open to these roles** or **Also open to these plans**, each with its own fee if you wish.
-5. Set the **Status** to **Active: bookable** and tap **Save**.
+5. To rent the room on to your customers, switch on **Rent out to customers**. The switch is there when the space rents places out to customers. Check your lease first: whether the lessor allows it is a matter of the lease.
+6. Set the **Status** to **Active: bookable** and tap **Save**.
 
 **Good to know**
 
 - A rented room can be booked only inside its rental period, and only by the people you chose. Nobody else sees it.
+- **Rent out to customers** shows the room to nobody and lets nobody book it themselves: only whoever rents places out books it for a customer, inside the rental period. Switched off again, the rentals already booked stay; new ones are refused.
 - While the status is **Draft: not bookable**, nobody can book it. Once the rental **Ended**, the room is not bookable again until a new rental starts.
 - The monthly cost appears in **Commitments**, to be matched to the lessor's bills.
 - Managing rented rooms needs **Manage sites and edit the floor plan**; the space must have **Rented rooms** switched on.
@@ -952,6 +955,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 - Amounts and tax are always computed by the server, never taken from the screen; the price is in the business's currency.
 - Your draft stays as it is when you resize the window or a check is refused. If an answer to **Issue the invoice** does not arrive, the same confirmation never issues a second invoice: look it up again.
 - Changing the catalogue or the customer afterwards never changes an issued invoice.
+- When the customer pays, open the invoice and tap **Payment received**: see [Follow one invoice](help:user.invoicing.open).
 - A line sold from stock starts in the item's sale unit: the **Unit** picker offers the units the item converts from (its sale, purchase and inventory units and those with a conversion to them), the same units the invoice will accept. A line with no item, or an item that is not kept in stock, offers the business's units. The same picker and the same rule serve sales, quotes, purchases, receipts and engagements For a unit the item does not convert from yet, a member who may edit the item has **Add a conversion…** at the end of the list: choose the unit, say how many of the item's unit it holds (1 box = 12 pieces), and the line takes it. Units themselves are made on the Master data page..
 - When your business's address, answer about VAT or number is missing, **Enter it now** opens **What your invoices must state**. It asks only that; tap **Save** and you are back in the invoice.
 
@@ -1091,7 +1095,7 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 **How it is paid.** A customer can have a usual payment method: choose it under **Usual payment method** in the customer's editor (shown while sales orders are on). A new order of that customer shows it under **Payment method** and takes it, unless you choose another method or **None**. The order keeps its method when the customer's changes later, and once the order is confirmed its method is fixed with it; an amendment keeps it. The order and its printed confirmation say **Payment method:** beside the payment terms. Once the order is invoiced, the order and the list say whether its invoice is **Unpaid**, **Partly paid** with what is still open, or **Paid**: this is read from the invoice and its payments, so a payment taken back makes it open again. An invoice you cancelled reads **Invoice cancelled** and owes nothing; the order stays invoiced. A credit note lowers what is open, and an invoice credited in full reads **Credited**. Before the invoice nothing is shown. The invoice of the order takes the method with it: it prints the same **Payment method:** beside its payment terms, and its electronic form states it too, with your account for a bank transfer only. An invoice without an order, or one issued before this existed, states no method. The method is information: it charges no fee and starts no payment.
 
-**Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. The page of the order's invoice has **Record a payment** too, with the same method and what is still open.
+**Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. Once the order is invoiced, a payment is recorded on its invoice, like on any other: open it and tap **Payment received**, with the same method and what is still due already filled in; see [Follow one invoice](help:user.invoicing.open).
 
 **A discount on the order.** Under **Order discount** in the editor, give a percentage from 0 to 100 on the whole order. Each line that sells something of your catalogue then costs its list price less that percentage, and reads **Order discount** with the list price and the percentage beside it. It stands in place of what was agreed with the customer and of a promotion, also when those are lower: beside the line you still read what the **negotiated price would be**. Prices entered by hand stay, and so do lines that sell nothing of the catalogue, a delivery charge for example, and items without a list price. The discount is always taken from the list price, so it counts once however often you save. Empty the field and save, and the lines take their configured prices again. An amendment keeps the discount and the confirmed prices; change the discount there and its lines are priced again. The largest discount allowed is the setting **Largest discount on an order (%)**. A quotation has no such discount.
 

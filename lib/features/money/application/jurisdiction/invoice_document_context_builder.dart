@@ -35,6 +35,7 @@ DocumentPaymentMeans? _paymentMeans(String method) => switch (PaymentMeans.ofMet
   PaymentMeans.creditTransfer => DocumentPaymentMeans.creditTransfer,
   PaymentMeans.card => DocumentPaymentMeans.card,
   PaymentMeans.cash => DocumentPaymentMeans.cash,
+  PaymentMeans.cheque => DocumentPaymentMeans.cheque,
   PaymentMeans.onlineService => DocumentPaymentMeans.onlineService,
   null => null,
 };

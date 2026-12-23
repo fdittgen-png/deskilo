@@ -40,9 +40,51 @@ void main() {
   testWidgets('without a controller it still reports what is typed', (tester) async {
     String? last;
     await _pump(tester, AppSearchField(hint: 'Find', onChanged: (v) => last = v));
-    await tester.enterText(find.byType(TextField), 'a');
-    expect(last, 'a');
+    final semantics = tester.ensureSemantics();
+    String name() => tester.getSemantics(find.byType(EditableText)).label;
+    expect(name(), 'Find');
     expect(find.byType(IconButton), findsNothing);
+    await tester.enterText(find.byType(TextField), 'a');
+    await tester.pumpAndSettle();
+    expect(last, 'a');
+    // the hint went away with the first letter, the name did not
+    expect(name(), 'Find');
+    await tester.tap(find.byTooltip('Clear the text'));
+    await tester.pump();
+    expect(last, '');
+    semantics.dispose();
+  });
+
+  testWidgets('the field stays the same one while a person types', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final typed = TextEditingController();
+    addTearDown(typed.dispose);
+    await _pump(
+      tester,
+      Column(
+        children: [
+          AppSearchField(key: const ValueKey('hint'), hint: 'Filter', onChanged: (_) {}),
+          AppSearchField(key: const ValueKey('label'), label: 'Search', onChanged: (_) {}),
+          NamedByHint(
+            key: const ValueKey('plain'),
+            controller: typed,
+            name: 'Find a place',
+            child: TextField(controller: typed, decoration: const InputDecoration(hintText: 'Find a place')),
+          ),
+        ],
+      ),
+    );
+    for (final (key, name) in const [('hint', 'Filter'), ('label', 'Search'), ('plain', 'Find a place')]) {
+      final field = find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(EditableText));
+      final empty = tester.getSemantics(field).id;
+      expect(tester.getSemantics(field).label, name);
+      await tester.enterText(field, 'rent');
+      await tester.pumpAndSettle();
+      // With a screen reader the browser makes a new, empty field for a new node: what was typed would be gone.
+      expect(tester.getSemantics(field).id, empty, reason: 'the field "$name" was replaced by another one');
+      expect(tester.getSemantics(field).label, name);
+    }
+    semantics.dispose();
   });
 
   testWidgets('an action sits at its end; bare has no border and no icon', (tester) async {

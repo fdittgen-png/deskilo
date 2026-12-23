@@ -28,6 +28,21 @@ class FakeReservationRepository extends DemoReservationBook with ReadsLeaveNothi
   /// Called with the id of a booking once it was cancelled: its waiting request ends with it.
   void Function(String reservationId)? onCancelled;
 
+  /// Asked before a booking gets another time or place: throws when something outside the bookings forbids it, as a
+  /// rental that is on an invoice.
+  void Function(String reservationId)? refuseMove;
+
+  /// Asked before a booking gets another place or the times [startsAt] to [endsAt]: throws when a decision about it forbids
+  /// that, one that waits or one that more time would need.
+  void Function(Reservation booking, {DateTime? startsAt, DateTime? endsAt})? refuseUndecided;
+
+  /// Asks both before a change of the booking [reservationId].
+  void _askChange(String reservationId, {DateTime? startsAt, DateTime? endsAt}) {
+    refuseMove?.call(reservationId);
+    final booking = reservations.where((r) => r.id == reservationId).firstOrNull;
+    if (booking != null) refuseUndecided?.call(booking, startsAt: startsAt, endsAt: endsAt);
+  }
+
   // ── the reads (reservations/demo_reservation_reads.dart) ──
 
   @override
@@ -101,8 +116,10 @@ class FakeReservationRepository extends DemoReservationBook with ReadsLeaveNothi
   }
 
   @override
-  Future<void> updateTimes(String reservationId, {required DateTime startsAt, required DateTime endsAt}) async =>
-      _presence.updateTimes(reservationId, startsAt, endsAt);
+  Future<void> updateTimes(String reservationId, {required DateTime startsAt, required DateTime endsAt}) async {
+    _askChange(reservationId, startsAt: startsAt, endsAt: endsAt);
+    _presence.updateTimes(reservationId, startsAt, endsAt);
+  }
 
   @override
   Future<void> movePlace(
@@ -110,12 +127,10 @@ class FakeReservationRepository extends DemoReservationBook with ReadsLeaveNothi
     required String seatId,
     DateTime? startsAt,
     DateTime? endsAt,
-  }) async => _presence.movePlace(
-    reservationId,
-    seatId: seatId,
-    startsAt: startsAt,
-    endsAt: endsAt,
-  );
+  }) async {
+    _askChange(reservationId);
+    _presence.movePlace(reservationId, seatId: seatId, startsAt: startsAt, endsAt: endsAt);
+  }
 
   // ── the wall device (reservations/demo_reservation_kiosk.dart) ──
 

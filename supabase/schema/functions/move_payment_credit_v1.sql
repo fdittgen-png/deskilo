@@ -39,6 +39,7 @@ begin
       'credit_id', v_done.to_credit_id, 'replayed', true);
   end if;
   if v_reason = '' then raise exception 'a reason is required' using errcode = '22023'; end if;
+  perform public.refuse_waiting_match_credit(p_credit_id);
   if v_credit.kind <> 'credit' or v_credit.category <> 'payment' then
     raise exception 'only a payment credit is moved' using errcode = '22023';
   end if;

@@ -88,5 +88,41 @@
   "recordsSelectRow": "Select this row",
   "@recordsSelectRow": {
     "description": "#3606 records table"
+  },
+  "recordsMoreActionsFor": "More actions for {name}",
+  "@recordsMoreActionsFor": {
+    "description": "a records table or a search field",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsShownFiltered": "{count, plural, one{{shown} of 1 shown} other{{shown} of {count} shown}} · filter: {filter} ·",
+  "@recordsShownFiltered": {
+    "description": "a records table: how many rows the filter leaves of all of them [not a count: shown]",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsNotAllRead": "Not everything is read yet.",
+  "@recordsNotAllRead": {
+    "description": "a list in the place of its count, while something its rows are read from has not answered"
+  },
+  "recordsShowAll": "Show all",
+  "@recordsShowAll": {
+    "description": "a records table or a search field"
+  },
+  "searchTextClear": "Clear the text",
+  "@searchTextClear": {
+    "description": "a records table or a search field"
   }
 }

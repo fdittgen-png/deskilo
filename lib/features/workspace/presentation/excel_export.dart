@@ -82,7 +82,7 @@ Future<void> exportWorkspaceExcel(
         levels: levels,
         plansByLevel: plans,
         people: (members: members, profilesByUserId: profilesByUserId, paymentTermProfiles: await _memberTermProfiles(ref, workspace.id)),
-        reservations: bookings.rows,
+        bookings: (rows: bookings.rows, rentInvoices: await _rentInvoices(ref, workspace.id, bookings.rows.map((b) => b.id).toList())),
         ledger: ledger,
         pendingEvents: [
           for (final e in events)
@@ -241,4 +241,14 @@ Future<Map<String, String>> _memberTermProfiles(WidgetRef ref, String workspaceI
   final repository = ref.read(paymentTermProfileRepositoryProvider);
   final codes = {for (final p in await repository.profiles(workspaceId)) p.id: p.code};
   return {for (final e in (await repository.memberProfiles(workspaceId)).entries) e.key: ?codes[e.value]};
+}
+
+/// The number of the invoice the rent of each of the [bookingIds] stands on, by booking; a credited one is no longer named.
+Future<Map<String, String>> _rentInvoices(WidgetRef ref, String workspaceId, List<String> bookingIds) async {
+  if (bookingIds.isEmpty) return const {};
+  final rents = await ref.read(rentalChargeRepositoryProvider).onInvoice(workspaceId, reservationIds: bookingIds);
+  return {
+    for (final rent in rents)
+      if (rent.reservationId case final booking? when !rent.credited) booking: rent.invoiceNumber,
+  };
 }

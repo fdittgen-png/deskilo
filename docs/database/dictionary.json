@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 440,
-            "columns": 7031,
+            "columns": 7048,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1195
+            "foreignKeys": 1196
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "7add13b42b8b2b22ee5dce75481282d08da5befbd5eaa9faf07f8eea51a4168a",
+        "checksum": "908fe988f30499141464d460886740891ffdf5fa4e90bbef9c46bf446588b0ec",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1316,
+        "schemaMarker": 1325,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -13336,6 +13336,14 @@
                     "default": "false",
                     "notNull": true,
                     "position": 18
+                },
+                {
+                    "name": "receipts_summed",
+                    "type": "boolean",
+                    "comment": "True for a period closed while an invoice booked the sum of its payments on the day of the last one: its receipts keep those amounts. Never set on a period closed later.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 19
                 }
             ],
             "indexes": [
@@ -36732,7 +36740,7 @@
                 {
                     "name": "category",
                     "type": "text",
-                    "notNull": true,
+                    "notNull": false,
                     "position": 5
                 },
                 {
@@ -68845,6 +68853,12 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 19
+                },
+                {
+                    "name": "cost_net",
+                    "type": "numeric(12,2)",
+                    "notNull": false,
+                    "position": 20
                 }
             ],
             "indexes": [
@@ -68912,19 +68926,6 @@
                     "definition": "CHECK (((kind <> ALL (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NOT NULL)))"
                 },
                 {
-                    "name": "project_entries_check2",
-                    "type": "check",
-                    "columns": [
-                        "kind",
-                        "supplier",
-                        "cost"
-                    ],
-                    "inherited": false,
-                    "validated": true,
-                    "deferrable": false,
-                    "definition": "CHECK (((kind <> ALL (ARRAY['Purchase'::text, 'Time'::text, 'Sale'::text])) OR ((supplier IS NULL) = (cost IS NULL))))"
-                },
-                {
                     "name": "project_entries_check3",
                     "type": "check",
                     "columns": [
@@ -68971,6 +68972,17 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((cost > (0)::numeric))"
+                },
+                {
+                    "name": "project_entries_cost_net_check",
+                    "type": "check",
+                    "columns": [
+                        "cost_net"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((cost_net > (0)::numeric))"
                 },
                 {
                     "name": "project_entries_invoice_fkey",
@@ -69027,6 +69039,32 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((minutes >= 1) AND (minutes <= 525600)))"
+                },
+                {
+                    "name": "project_entries_no_cost",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "cost_net"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Event'::text])) OR (cost_net IS NULL)))"
+                },
+                {
+                    "name": "project_entries_one_cost",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "cost",
+                        "cost_net",
+                        "supplier"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((kind <> ALL (ARRAY['Purchase'::text, 'Time'::text, 'Sale'::text])) OR (num_nonnulls(cost, cost_net) =\nCASE\n    WHEN (supplier IS NULL) THEN 0\n    ELSE 1\nEND)))"
                 },
                 {
                     "name": "project_entries_pkey",
@@ -81594,6 +81632,14 @@
                     "default": "false",
                     "notNull": true,
                     "position": 20
+                },
+                {
+                    "name": "open_to_customers",
+                    "type": "boolean",
+                    "comment": "Whether the business may rent the room on to a billing customer. It lets nobody see or book the room themselves.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 21
                 }
             ],
             "indexes": [
@@ -86033,6 +86079,13 @@
             ],
             "indexes": [
                 {
+                    "name": "session_bookings_enrolment",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX session_bookings_enrolment ON public.session_bookings USING btree (enrolment_id) WHERE (enrolment_id IS NOT NULL)"
+                },
+                {
                     "name": "session_bookings_one_live",
                     "valid": true,
                     "unique": true,
@@ -86724,6 +86777,12 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 11
+                },
+                {
+                    "name": "price_minor",
+                    "type": "bigint",
+                    "notNull": false,
+                    "position": 12
                 }
             ],
             "indexes": [
@@ -86764,6 +86823,17 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "session_course_series_price_minor_check",
+                    "type": "check",
+                    "columns": [
+                        "price_minor"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((price_minor >= 0))"
                 },
                 {
                     "name": "session_course_series_title_check",
@@ -87642,9 +87712,88 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 11
+                },
+                {
+                    "name": "price_minor",
+                    "type": "bigint",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "currency",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "rule_version",
+                    "type": "integer",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "cancel_deadline",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "first_starts_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "cancelled_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "cancelled_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 18
+                },
+                {
+                    "name": "cancelled_late",
+                    "type": "boolean",
+                    "notNull": false,
+                    "position": 19
+                },
+                {
+                    "name": "cancelled_side",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "price_kept",
+                    "type": "boolean",
+                    "notNull": false,
+                    "position": 21
+                },
+                {
+                    "name": "paid_kind",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 22
+                },
+                {
+                    "name": "paid_ref",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 23
                 }
             ],
             "indexes": [
+                {
+                    "name": "session_enrolments_member",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX session_enrolments_member ON public.session_enrolments USING btree (workspace_id, member_id, course_series_id)"
+                },
                 {
                     "name": "session_enrolments_pkey",
                     "valid": true,
@@ -87662,6 +87811,89 @@
             ],
             "constraints": [
                 {
+                    "name": "session_enrolments_cancelled_by_member",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "cancelled_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, cancelled_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (cancelled_by)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "cancelled_by"
+                    ]
+                },
+                {
+                    "name": "session_enrolments_cancelled_side_check",
+                    "type": "check",
+                    "columns": [
+                        "cancelled_side"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((cancelled_side = ANY (ARRAY['person'::text, 'business'::text])))"
+                },
+                {
+                    "name": "session_enrolments_cancelled_whole",
+                    "type": "check",
+                    "columns": [
+                        "cancelled_at",
+                        "state"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((cancelled_at IS NULL) OR (state = 'cancelled'::text)))"
+                },
+                {
+                    "name": "session_enrolments_currency_check",
+                    "type": "check",
+                    "columns": [
+                        "currency"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((currency ~ '^[A-Z]{3}$'::text))"
+                },
+                {
+                    "name": "session_enrolments_paid_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "paid_kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((char_length(paid_kind) >= 1) AND (char_length(paid_kind) <= 40)))"
+                },
+                {
+                    "name": "session_enrolments_paid_whole",
+                    "type": "check",
+                    "columns": [
+                        "paid_kind",
+                        "paid_ref"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((paid_kind IS NULL) = (paid_ref IS NULL)))"
+                },
+                {
                     "name": "session_enrolments_pkey",
                     "type": "primary key",
                     "columns": [
@@ -87671,6 +87903,29 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "session_enrolments_price_minor_check",
+                    "type": "check",
+                    "columns": [
+                        "price_minor"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((price_minor >= 0))"
+                },
+                {
+                    "name": "session_enrolments_price_whole",
+                    "type": "check",
+                    "columns": [
+                        "price_minor",
+                        "currency"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((price_minor IS NULL) = (currency IS NULL)))"
                 },
                 {
                     "name": "session_enrolments_state_check",
@@ -99096,6 +99351,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 32
+                },
+                {
+                    "name": "left_course_booked",
+                    "type": "boolean",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 33
                 }
             ],
             "indexes": [

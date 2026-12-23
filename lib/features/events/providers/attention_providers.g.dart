@@ -290,7 +290,7 @@ final class AttentionReadingProvider
   }
 }
 
-String _$attentionReadingHash() => r'f008b06d4d90ab72a0f84f165eed64a832ce612b';
+String _$attentionReadingHash() => r'e2f976d4dd580c46d3ba478c19a036ad2f66e64e';
 
 /// What the inbox shows: a source that is loading or failed counts as empty.
 
@@ -339,6 +339,114 @@ final class WorkspaceAttentionProvider
 
 String _$workspaceAttentionHash() =>
     r'a9f5d8aa3d485e41e0a384de334d97632a49c95c';
+
+/// Whether the Alerts are on the screen now. The page says so itself.
+
+@ProviderFor(AlertsOnScreen)
+final alertsOnScreenProvider = AlertsOnScreenProvider._();
+
+/// Whether the Alerts are on the screen now. The page says so itself.
+final class AlertsOnScreenProvider
+    extends $NotifierProvider<AlertsOnScreen, bool> {
+  /// Whether the Alerts are on the screen now. The page says so itself.
+  AlertsOnScreenProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'alertsOnScreenProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$alertsOnScreenHash();
+
+  @$internal
+  @override
+  AlertsOnScreen create() => AlertsOnScreen();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$alertsOnScreenHash() => r'2c6594477e12d9c598bf374a5f50157d789dc709';
+
+/// Whether the Alerts are on the screen now. The page says so itself.
+
+abstract class _$AlertsOnScreen extends $Notifier<bool> {
+  bool build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<bool, bool>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<bool, bool>,
+              bool,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+/// The counts the shell and the Alerts page both write down. Opening the page marks its rows as read at once, for the app
+/// icon and the next visit; while the page stands there its rows still read as new, so the shell counts them too.
+
+@ProviderFor(shownAttention)
+final shownAttentionProvider = ShownAttentionProvider._();
+
+/// The counts the shell and the Alerts page both write down. Opening the page marks its rows as read at once, for the app
+/// icon and the next visit; while the page stands there its rows still read as new, so the shell counts them too.
+
+final class ShownAttentionProvider
+    extends
+        $FunctionalProvider<AttentionCounts, AttentionCounts, AttentionCounts>
+    with $Provider<AttentionCounts> {
+  /// The counts the shell and the Alerts page both write down. Opening the page marks its rows as read at once, for the app
+  /// icon and the next visit; while the page stands there its rows still read as new, so the shell counts them too.
+  ShownAttentionProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'shownAttentionProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$shownAttentionHash();
+
+  @$internal
+  @override
+  $ProviderElement<AttentionCounts> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AttentionCounts create(Ref ref) {
+    return shownAttention(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AttentionCounts value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AttentionCounts>(value),
+    );
+  }
+}
+
+String _$shownAttentionHash() => r'4bc8cdd88d905f7436a979707a4c7e14832b92a4';
 
 /// #5193 — the app icon's number: the inbox's total, but only once every
 /// source it reads was read. A loading source is [AsyncLoading], a failed

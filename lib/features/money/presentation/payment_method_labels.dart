@@ -17,5 +17,6 @@ String paymentMethodLabel(AppLocalizations l10n, PaymentMethod method) {
     PaymentMethod.wero => l10n.paymentMethodWero,
     PaymentMethod.lydia => l10n.paymentMethodLydia,
     PaymentMethod.wise => l10n.paymentMethodWise,
+    PaymentMethod.cheque => l10n.paymentMethodCheque,
   };
 }

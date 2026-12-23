@@ -25,6 +25,8 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -47,6 +49,7 @@ import '../quotes/quote_conversion_sheet.dart';
 import '../quotes/quote_decision_sheet.dart';
 import '../quotes/quote_page_parts.dart';
 import '../quotes/quote_text.dart';
+import '../sent_invoice.dart';
 import '../widgets/seller_facts_way.dart';
 import 'money_view_data.dart';
 
@@ -381,7 +384,7 @@ class _Content extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final names = quoteCustomerNames(
-      ref.watch(billingCustomersProvider(workspaceId)).value ?? const [], // empty-ok: the name only labels the quote
+      ref.watch(billingCustomersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ?? const [], // empty-ok: the name only labels the quote
     );
     final shown = quote.shown;
     return ListView(
@@ -422,7 +425,8 @@ class _Content extends ConsumerWidget {
             // #4623 SO4 -- a quote with an order that stands delivers through its order
             canDeliver: canIssue && quote.status == QuoteStatus.accepted && !quote.invoicedFromOrder,
             sourceNumber: quote.reference ?? '',
-            customer: (name: names[quote.subjectId] ?? '', address: ''),
+            customer: () => SentInvoice(context, ref)
+                .customerNamed(workspaceId, quote.subjectId, names[quote.subjectId] ?? ''),
             destinations: lineDestinations(shown.header.handover, shown.lines),
             canTrack: canIssue && MoneyViewData.gates(ref).salesOrdersOn,
           ),

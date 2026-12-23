@@ -5,11 +5,12 @@
 -- and the feature off are refused; a second rental of the same time is refused by the place; a repeated request is
 -- answered once; the customer rents a second place at the same time (one place at a time is a member's own rule, not
 -- a customer's). A place on a rented floor is refused with one code and a reason for each cause, and is rented out once
--- the floor is the business's own. A series rents the same place out weekly or monthly in one request: the taken dates are
+-- the floor is the business's own, or once the lease says the room is open to customers, which shows and books it to nobody
+-- else. A series rents the same place out weekly or monthly in one request: the taken dates are
 -- left out and answered, any other refusal books nothing and names its date; a class or a practitioner's reservation of a
 -- room on the place takes a date like a booking does. Rolled back.
 begin;
-select plan(60);
+select plan(94);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00004690' || lpad(n::text, 4, '0'))::uuid;
@@ -104,15 +105,16 @@ insert into public.offices (id, workspace_id, level_id, name, x, y, w, h) values
   (pg_temp.u(312), pg_temp.u(101), pg_temp.u(311), 'Parking1', 0, 0, 10, 10);
 insert into public.suppliers (id, workspace_id, supplier_number, name) values (pg_temp.u(313), pg_temp.u(101), '1', 'Landlord SA');
 
--- The owner rents the room, or the whole floor when level is set, to the customer on a day of 2027 from 10 to 12:
+-- The owner rents the room, or the whole floor when level is set, to a customer on a day of 2027 from 10 to 12:
 -- 'booked', or the code, the reason, the date and the words of the refusal.
-create function pg_temp.rented_floor(req int, day text, office int, level int default null) returns text language plpgsql as $f$
+create function pg_temp.rented_floor(req int, day text, office int, level int default null, customer int default 204) returns text language plpgsql as $f$
 declare v_detail text;
 begin
   perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(1), 'role', 'authenticated')::text, true);
   set local role authenticated;
   perform public.space_rental_book_v1(('00000000-0000-4000-8000-000046900101')::uuid,
-    ('00000000-0000-4000-8000-00004690' || lpad(req::text, 4, '0'))::uuid, '00000000-0000-4000-8000-000046900204',
+    ('00000000-0000-4000-8000-00004690' || lpad(req::text, 4, '0'))::uuid,
+    ('00000000-0000-4000-8000-00004690' || lpad(customer::text, 4, '0'))::uuid,
     ('00000000-0000-4000-8000-00004690' || lpad(office::text, 4, '0'))::uuid,
     ('00000000-0000-4000-8000-00004690' || lpad(level::text, 4, '0'))::uuid,
     (day || ' 10:00+02')::timestamptz, (day || ' 12:00+02')::timestamptz);
@@ -319,6 +321,125 @@ select is((select count(*)::int from public.reservations r where r.office_id = p
           'and the dates before it are not booked either');
 select is(pg_temp.series(1, 511, 301, '2027-07-06 10:00+02', '2027-07-06 12:00+02', 'weekly', '2027-07-20') ->> 'refused', 'DKK41',
           'a place that is not one of this business is refused');
+
+-- ── a rented room the business opened to its customers: whoever rents places out books it for a customer, nobody else more ──
+-- a member with an account who is billed as a business and is in no room's audience
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+values (pg_temp.u(4), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'rental4690-4@example.test', '',
+        now(), now(), now());
+insert into public.members (id, workspace_id, user_id, status, joined_at) values
+  (pg_temp.u(206), pg_temp.u(101), pg_temp.u(4), 'active', '2026-01-01');
+insert into public.billing_parties (member_id, workspace_id, company) values (pg_temp.u(206), pg_temp.u(101), 'Billed Member SARL');
+update public.workspaces set feature_flags = feature_flags || '{"externalRooms": true, "levelBooking": true}' where id = pg_temp.u(101);
+update public.room_rentals set audience_all = false where id = pg_temp.u(314);
+
+-- Person n saves the lease of the room with its days unchanged: whether it is open to customers and its status, or the words
+-- of the refusal. An app that does not know the switch sends no word of it: open is null then.
+create function pg_temp.lease(n int, open boolean default null, state text default 'active') returns text language plpgsql as $f$
+declare v jsonb; v_rev int := (select revision from public.room_rentals where office_id = pg_temp.u(312));
+begin
+  perform set_config('request.jwt.claims',
+    json_build_object('sub', '00000000-0000-4000-8000-00004690' || lpad(n::text, 4, '0'), 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  if open is null then
+    v := public.save_room_rental_v1(p_workspace_id => '00000000-0000-4000-8000-000046900101',
+      p_office_id => '00000000-0000-4000-8000-000046900312', p_supplier_id => '00000000-0000-4000-8000-000046900313',
+      p_available_from => '2027-04-10', p_available_until => '2027-05-31', p_cost_kind => 'fixed_per_period', p_cost_cents => 0,
+      p_period => 'month', p_status => state, p_document_id => null, p_revision => v_rev, p_audience_all => false);
+  else
+    v := public.save_room_rental_v1(p_workspace_id => '00000000-0000-4000-8000-000046900101',
+      p_office_id => '00000000-0000-4000-8000-000046900312', p_supplier_id => '00000000-0000-4000-8000-000046900313',
+      p_available_from => '2027-04-10', p_available_until => '2027-05-31', p_cost_kind => 'fixed_per_period', p_cost_cents => 0,
+      p_period => 'month', p_status => state, p_document_id => null, p_revision => v_rev, p_audience_all => false,
+      p_open_to_customers => open);
+  end if;
+  reset role;
+  return concat_ws(' ', v ->> 'open_to_customers', v ->> 'status');
+exception when others then
+  reset role;
+  return sqlerrm;
+end $f$;
+-- What a statement run past every login answers: '' or the words of the refusal.
+create function pg_temp.tried(p_sql text) returns text language plpgsql as $f$
+begin
+  execute p_sql;
+  return '';
+exception when others then
+  return sqlerrm;
+end $f$;
+
+select is(pg_temp.lease(1), 'false active', 'a lease is closed to customers until the business says otherwise');
+select is(pg_temp.rented_floor(601, '2027-04-14', 312), 'DKK48 | not_open_to_customer | that room is not open to you',
+          'and its room is refused to a customer as before');
+select is(pg_temp.lease(1, true), 'true active', 'the owner opens the room to customers');
+select is(pg_temp.rented_floor(602, '2027-04-14', 312), 'booked', 'and rents it to a customer inside the lease');
+select is((select c.amount_cents from public.reservation_charges c join public.reservations r on r.id = c.reservation_id
+            where r.office_id = pg_temp.u(312) and r.member_id = pg_temp.u(204) and r.rented and c.reversed_at is null
+              and r.starts_at = '2027-04-14 10:00+02'), 2000, 'at the room''s rental price');
+
+-- the other rules of the lease stay as they are
+select is(pg_temp.rented_floor(603, '2027-04-09', 312),
+          'DKK48 | not_yet_available | 2027-04-10 | that room is available from 2027-04-10',
+          'the day before the lease is still refused');
+select is(pg_temp.rented_floor(604, '2027-06-01', 312),
+          'DKK48 | no_longer_available | 2027-05-31 | that room is available until 2027-05-31', 'and the day after it');
+select is(pg_temp.rented_floor(605, '2027-04-15', null, 311),
+          'DKK48 | whole_level | a rented room is booked room by room, not as a whole level', 'and the whole floor');
+select is(pg_temp.lease(1, true, 'draft'), 'true draft', 'the lease goes back to a draft, still open to customers');
+select is(pg_temp.rented_floor(606, '2027-04-15', 312), 'DKK48 | not_leased | that room is not rented',
+          'and a draft lease is still not an active one');
+select is(pg_temp.lease(1), 'true active', 'saved by an app that does not know the switch, the lease stays open to customers');
+
+-- nobody else sees or books more than before
+select is(pg_temp.rented_floor(607, '2027-04-15', 312, customer => 206),
+          'DKK48 | not_open_to_customer | that room is not open to you', 'a member who may not book the room still may not');
+select is(pg_temp.q(4, format('select count(*)::text from public.offices where id = %L', pg_temp.u(312))), '0',
+          'a customer with an account does not see the room');
+select is(pg_temp.q(4, format('select count(*)::text from public.levels where id = %L', pg_temp.u(311))), '0', 'nor its floor');
+-- the two readers no app calls itself, asked as the person of the line above
+select is(array[public.place_visible_to(pg_temp.u(206), pg_temp.u(312), null), public.room_visible(pg_temp.u(312))],
+          array[false, false], 'nor is it told that the room is there');
+select is(pg_temp.q(4, format('select public.room_offer_v1(%L, %L)::text', pg_temp.u(101), pg_temp.u(312))), 'ERR P0001',
+          'nor is it offered the room');
+select matches(pg_temp.q(4, format('select public.create_reservation(%L, null, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(312),
+          '2027-04-15 10:00+02', '2027-04-15 12:00+02')), '^ERR ', 'and cannot book it');
+select is(pg_temp.tried(format('insert into public.reservations (workspace_id, member_id, office_id, starts_at, ends_at, status)
+          values (%L, %L, %L, %L, %L, %L)', pg_temp.u(101), pg_temp.u(206), pg_temp.u(312), '2027-04-15 10:00+02',
+          '2027-04-15 12:00+02', 'reserved')), 'that room is not open to you', 'not on any other way either');
+select isnt(pg_temp.tried(format('insert into public.reservations (workspace_id, member_id, office_id, starts_at, ends_at, status)
+          values (%L, %L, %L, %L, %L, %L)', pg_temp.u(101), pg_temp.u(204), pg_temp.u(312), '2027-04-15 10:00+02',
+          '2027-04-15 12:00+02', 'reserved')), '', 'a booking for a customer that is no rental is refused');
+select is(pg_temp.tried(format('update public.members set user_id = %L where id = %L', pg_temp.u(3), pg_temp.u(204))),
+          'a billing customer has no login', 'and a customer''s own record never has an account');
+select is(pg_temp.lease(2, false), 'you may not manage rented rooms', 'a person without the right does not change the switch');
+select is((select open_to_customers from public.room_rentals where office_id = pg_temp.u(312)), true, 'and it stays as it was');
+
+-- a series and a move follow the same rule
+select is(jsonb_array_length(pg_temp.series(1, 608, 312, '2027-04-21 10:00+02', '2027-04-21 12:00+02', 'weekly', '2027-04-28')
+            -> 'reservations'), 2, 'a series is rented to a customer inside the lease');
+select is(pg_temp.series(1, 609, 312, '2027-05-26 10:00+02', '2027-05-26 12:00+02', 'weekly', '2027-06-02') ->> 'refused',
+          'DKK48 | 2027-06-02 | no_longer_available', 'and refused with the date the lease does not cover');
+create function pg_temp.moved(from_day text, to_day text) returns text language sql as $$
+  select pg_temp.tried(format('update public.reservations set starts_at = %L, ends_at = %L where office_id = %L and rented
+    and starts_at = %L', to_day || ' 10:00+02', to_day || ' 12:00+02', pg_temp.u(312), from_day || ' 10:00+02'));
+$$;
+select is(pg_temp.moved('2027-04-28', '2027-06-02'), 'that room is available until 2027-05-31', 'a rental does not move past the lease');
+select is(pg_temp.moved('2027-04-28', '2027-04-29'), '', 'and moves inside it');
+
+-- the switch off again: what is booked stays, nothing new is booked and nothing moves
+select is(pg_temp.lease(1, false), 'false active', 'the owner closes the room to customers again');
+select is(pg_temp.rentals(312), 4, 'the rentals already booked stay');
+select is(pg_temp.rented_floor(610, '2027-04-15', 312), 'DKK48 | not_open_to_customer | that room is not open to you',
+          'a new one is refused');
+select is(pg_temp.series(1, 611, 312, '2027-05-05 10:00+02', '2027-05-05 12:00+02', 'weekly', '2027-05-12') ->> 'refused',
+          'DKK48 | 2027-05-05 | not_open_to_customer', 'so is a new series');
+select is(pg_temp.moved('2027-04-29', '2027-04-30'), 'that room is not open to you', 'and a booked one does not move');
+select is(pg_temp.tried(format('update public.reservations set status = %L, checked_in_at = now() where office_id = %L and rented
+          and starts_at = %L', 'checked_in', pg_temp.u(312), '2027-04-14 10:00+02')), '', 'but its customer is checked in');
+select is(pg_temp.tried(format('update public.reservations set status = %L where office_id = %L and rented and starts_at = %L',
+          'cancelled', pg_temp.u(312), '2027-04-29 10:00+02')), '', 'and it is cancelled like any other');
+select is(pg_temp.tried(format('update public.reservations set status = %L where office_id = %L and rented and starts_at = %L',
+          'reserved', pg_temp.u(312), '2027-04-29 10:00+02')), 'that room is not open to you', 'a cancelled one does not come back');
 
 select * from finish();
 rollback;

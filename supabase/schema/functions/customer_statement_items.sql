@@ -28,7 +28,9 @@ AS $function$
     ),
     due as (
       select d.*,
-             case
+             -- a credit note is no credit for what its written-off invoice used up of it
+             case when d.total_cents < 0 and not d.closed then public.credit_note_used_up_cents(d.id, p_cutoff) else 0 end
+             + case
                when d.closed then 0
                when m.id is null then d.total_cents
                when m.status = 'pending' then d.total_cents

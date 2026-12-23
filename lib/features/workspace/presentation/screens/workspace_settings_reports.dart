@@ -161,7 +161,7 @@ class WorkspaceSettingsReports {
               colors: DeskiloTheme.light().colorScheme);
           final plans = printed.levels;
           final members = await ref.read(workspaceMembersProvider.future);
-          final names = await ref.read(memberNamesProvider.future);
+          final names = await ref.read(memberNamesAsSentProvider);
           final granularity = await ref.read(bookingGranularityProvider.future);
           final features = await ref.read(enabledFeaturesProvider.future);
           final openWeekdays = await ref.read(openWeekdaysProvider.future);

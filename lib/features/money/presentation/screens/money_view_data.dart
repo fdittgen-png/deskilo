@@ -56,7 +56,7 @@ class MoneyViewData {
   factory MoneyViewData.watch(WidgetRef ref, String period) {
     final member = ref.watch(myMemberProvider).value;
     final statementAsync = ref.watch(myStatementProvider(period));
-    final invoices = ref.watch(invoicesProvider);
+    final invoices = ref.watch(shownInvoicesProvider);
     final matches = ref.watch(invoiceMatchesProvider);
     final ledger = ref.watch(myLedgerProvider);
     final events = ref.watch(eventsProvider);

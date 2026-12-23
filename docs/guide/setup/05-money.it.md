@@ -256,7 +256,7 @@ Decide quando un pagamento è in ritardo e chi si occupa di sollecitare.
 **Passaggi**
 
 1. Attivi **Solleciti di pagamento** in [Funzionalità](help:user.features.switch). Si trova sotto **Fatture**.
-2. Imposti il numero di livelli e i tempi nelle [Regole di sollecito](help:user.money.reminders.rules): giorni fino al primo sollecito, giorni tra un sollecito e l'altro.
+2. Imposti il numero di livelli e i tempi nelle [Regole di sollecito](help:user.money.reminders.rules): giorni per pagare prima del primo sollecito, giorni tra un sollecito e l'altro.
 3. Decida se i solleciti partono da soli: attivi **Solleciti automatici** nella stessa finestra (vedi [Solleciti automatici](help:user.money.reminders.automatic)); deve essere attiva anche la funzione **Solleciti di pagamento automatici**.
 
 **Da sapere**

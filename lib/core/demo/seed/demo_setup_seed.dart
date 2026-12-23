@@ -6,7 +6,6 @@
 // the evidence of its step (`data/demo_setup_repository.dart`), so Pézenas
 // holds every step that applies to it.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
-import '../../../features/money/domain/dunning.dart';
 import '../../../features/money/domain/invoice_pdf_template.dart';
 import '../data/demo_money.dart';
 
@@ -18,7 +17,7 @@ void seedDemoInvoiceSettings(DemoMoney money) {
           'Atelier du Marché · 4 place du Marché, 34120 Pézenas · '
           'SIRET 812 345 678 00017',
     )
-    ..dunningRules = const DunningRules(betweenDays: 10);
+    ..dunningRules = money.dunningRules.copyWith(betweenDays: 10);
 }
 
 /// The books the space keeps itself, from January three years back: the

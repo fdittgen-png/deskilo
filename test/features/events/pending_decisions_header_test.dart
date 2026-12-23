@@ -3,10 +3,15 @@
 // #3286 — the approvals waiting on a member are a section of their own with
 // a header a screen reader can jump to, wherever it is shown (the events
 // page, or the calendar when the events bell is off).
+import 'dart:convert';
+
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/presentation/widgets/pending_decisions_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
@@ -41,10 +46,45 @@ void main() {
     );
     await tester.pumpAndSettle();
     final node = tester.getSemantics(
-      find.text('Waiting for your confirmation'),
+      find.text('To decide'),
     );
     expect(node.flagsCollection.isHeader, isTrue);
-    expect(node.label, 'Waiting for your confirmation');
+    expect(node.label, 'To decide');
     handle.dispose();
+  });
+
+  testWidgets('a payment whose credit is in use is not rejected: the screen says '
+      'which invoice uses it', (tester) async {
+    final request = WorkspaceEvent(
+      id: 'invpay-1',
+      workspaceId: 'ws-1',
+      type: EventType.invoicePayment,
+      action: EventAction.created,
+      status: EventStatus.pending,
+      actorMemberId: 'member-2',
+      subjectMemberId: 'member-2',
+      payload: const {'invoice_id': 'inv-1', 'paid_cents': 1000},
+      createdAt: kTestNow.subtract(const Duration(minutes: 1)),
+    );
+    final events = FakeEventRepository()
+      ..events.add(request)
+      ..beforeRejecting = (_) => throw PostgrestException(
+        message: 'the credit of this payment already pays an invoice: undo that first',
+        code: DkCode.dki13,
+        details: jsonEncode({'number': 'INV-7'}),
+      );
+    await pumpApp(
+      tester,
+      Scaffold(body: SingleChildScrollView(child: PendingDecisionsSection(pending: [request]))),
+      overrides: standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace(), events: events),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('pending-decisions-section-event-reject-invpay-1')));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('This payment cannot be rejected: the credit it left already pays invoice INV-7. Undo that first.'),
+      findsOneWidget,
+    );
+    expect(events.events.single.isPending, isTrue);
   });
 }

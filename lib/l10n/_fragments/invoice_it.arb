@@ -149,7 +149,7 @@
   "invoiceMatchAction": "Segna come pagata",
   "invoiceMatchNoteLabel": "Nota",
   "invoiceMatchNoteRequired": "È richiesta una nota.",
-  "invoiceMatchOver": "Il membro ha pagato {excess} in più.",
+  "invoiceMatchOver": "Il cliente ha pagato {excess} in più.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -159,7 +159,7 @@
   },
   "invoiceMatchCreditNote": "Crea una nota di credito per l'eccedenza",
   "invoiceMatchForce": "Accetta comunque (motivare)",
-  "invoiceMatchUnder": "Il membro ha pagato {missing} in meno — accettare richiede una nota.",
+  "invoiceMatchUnder": "Il cliente ha pagato {missing} in meno — accettare richiede una nota.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -426,7 +426,7 @@
   "reminderPdfClosing": "Se ha già pagato, ignori questa lettera.",
   "dunningSettingsTitle": "Regole di sollecito",
   "dunningLevels": "Numero di livelli di sollecito",
-  "dunningFirstAfterDays": "Giorni fino al primo promemoria",
+  "dunningFirstAfterDays": "Giorni per pagare prima del primo promemoria",
   "dunningBetweenDays": "Giorni tra i solleciti",
   "dunningSaved": "Regole di sollecito salvate.",
   "dunningDueChip": "Sollecito {level} da inviare",
@@ -768,6 +768,7 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "In attesa del pagamento di {name}: {amount} — scade oggi",
   "journeyIssuerMemberPaysOverdue": "{days, plural, one{{name} deve {amount} — in ritardo di {days} giorno} other{{name} deve {amount} — in ritardo di {days} giorni}}",
   "@journeyIssuerMemberPaysOverdue": {
     "placeholders": {
@@ -849,6 +850,7 @@
       }
     }
   },
+  "journeyMemberPaysToday": "Tocca a Lei: paghi {amount} — scade oggi",
   "journeyMemberPaysOverdue": "{days, plural, one{Tocca a Lei: paghi {amount} — in ritardo di {days} giorno} other{Tocca a Lei: paghi {amount} — in ritardo di {days} giorni}}",
   "@journeyMemberPaysOverdue": {
     "placeholders": {
@@ -1106,7 +1108,7 @@
   "wizardPaymentsNone": "Nessun pagamento dichiarato attende la sua decisione.",
   "wizardPaymentAccept": "Conferma",
   "wizardPaymentReject": "Rifiuta",
-  "wizardMatchHint": "Una fattura è pagata quando le viene abbinato un pagamento reale. Le righe con credito sul conto del membro sono pronte.",
+  "wizardMatchHint": "Una fattura è pagata quando le viene abbinato un pagamento reale. Le righe con credito sul conto del cliente sono pronte.",
   "wizardMatchNone": "Tutte le fatture sono pagate o chiuse.",
   "wizardMatchPending": "In attesa di convalida",
   "wizardMatchCredit": "Credito disponibile: {amount}",
@@ -1118,7 +1120,7 @@
     }
   },
   "wizardMatchNoCredit": "Nessun pagamento sul conto per ora",
-  "wizardCloseHint": "Un membro con più fatture aperte può pagarne UNA; a una fattura pagata in parte si può stralciare il resto; una nota di credito viene rimborsata. Ognuna passa dalla convalida.",
+  "wizardCloseHint": "Un cliente con più fatture aperte può pagarne UNA; a una fattura pagata in parte si può stralciare il resto; una nota di credito viene rimborsata. Ognuna passa dalla convalida.",
   "wizardCloseNone": "Niente da raggruppare, stralciare o rimborsare.",
   "wizardSettle": "Raggruppa {count}",
   "@wizardSettle": {

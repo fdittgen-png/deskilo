@@ -19,6 +19,7 @@ import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import 'demo_booking_refusal.dart';
 import 'reservation_repository.dart';
+import 'reservations/demo_reservation_create.dart';
 import 'workspace_repository.dart';
 
 class RightsCheckedReservationRepository extends FakeReservationRepository {
@@ -148,14 +149,36 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
     );
   }
 
-  @override
-  Future<void> cancel(String reservationId) async {
+  /// Refuses a change of somebody else's booking by who does not run the desk, as the server does.
+  void _ownOrDesk(String reservationId) {
     final own = reservations
         .any((r) => r.id == reservationId && r.memberId == myMemberId);
     if (!own && !mayActForOthers()) {
       throw demoBookingRefusal(message: 'not your reservation', code: DkCode.dkk29);
     }
+  }
+
+  @override
+  Future<void> cancel(String reservationId) async {
+    _ownOrDesk(reservationId);
     return super.cancel(reservationId);
+  }
+
+  @override
+  Future<void> updateTimes(String reservationId, {required DateTime startsAt, required DateTime endsAt}) async {
+    _ownOrDesk(reservationId);
+    return super.updateTimes(reservationId, startsAt: startsAt, endsAt: endsAt);
+  }
+
+  @override
+  Future<void> movePlace(
+    String reservationId, {
+    required String seatId,
+    DateTime? startsAt,
+    DateTime? endsAt,
+  }) async {
+    _ownOrDesk(reservationId);
+    return super.movePlace(reservationId, seatId: seatId, startsAt: startsAt, endsAt: endsAt);
   }
 
   /// The kiosk books for the badge's member; the sentinel token models a
@@ -186,8 +209,8 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
     );
   }
 
-  /// #4690, #4720 -- a place rented out (a level, an office, a table or a seat, by the one id [place] gives): booked as
-  /// the business's own booking of the place, then held for the billing customer [customerId], who is no member. A refused
+  /// #4690, #4720 -- a place rented out (a level, an office, a table or a seat, by the one id [place] gives), held for
+  /// the billing customer [customerId], who is no member. A refused
   /// booking is raised as the server's rental does, with its code: a place taken then by the exclusion's own.
   Future<String> rentPlace(
     String workspaceId,
@@ -196,9 +219,8 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
     DateTime startsAt,
     DateTime endsAt,
   ) async {
-    final String id;
     try {
-      id = await super.create(
+      return DemoReservationCreate(this).create((
         workspaceId: workspaceId,
         levelId: place.levelId,
         officeId: place.officeId,
@@ -206,7 +228,9 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
         seatId: place.seatId,
         startsAt: startsAt,
         endsAt: endsAt,
-      );
+        checkIn: false,
+        requestId: null,
+      ), rentedFor: customerId);
     } on ReservationRefused catch (e, st) {
       Error.throwWithStackTrace(
         PostgrestException(message: '$e', code: e.refusal.code ?? PgCode.exclusionViolation),
@@ -216,7 +240,5 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
       // the Demo's bookings raise a place taken at that time as a state error, the server as the exclusion
       Error.throwWithStackTrace(PostgrestException(message: e.message, code: PgCode.exclusionViolation), st);
     }
-    reservations[reservations.length - 1] = reservations.last.copyWith(memberId: customerId, rented: true);
-    return id;
   }
 }

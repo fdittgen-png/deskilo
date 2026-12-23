@@ -44,12 +44,54 @@ import 'me_adapters.dart';
 import 'purchase_routes.dart';
 import 'till_route.dart' show tillRoutes;
 
+/// The part of an address that names the record a page is about.
+const _idParam = 'id';
+
 /// Routes of the money feature.
 List<RouteBase> moneyRoutes(RouteEnv env) => [
   ..._invoicingRoutes(env),
   ...purchaseRoutes(env),
   ..._financeRoutes(env),
 ];
+
+/// The invoices with the pages under their address: an invoice, a customer
+/// and a customer's payments to match.
+GoRoute _invoicesRoute(RouteEnv env) => GoRoute(
+  path: '/invoices',
+  redirect: env.guard(
+    const RouteAccess(features: [WorkspaceFeature.invoicing], to: '/money'),
+  ),
+  builder: (context, state) => const InvoicesScreen(),
+  // #3607 — an open invoice's address: beside the list on a large
+  // window, a page of its own otherwise.
+  routes: [
+    // #3614 — a customer's address, the same way.
+    GoRoute(
+      path: 'customer/:id',
+      pageBuilder: (context, state) => recordPage(
+        context,
+        state,
+        (id) => CustomerRecord(customerId: id),
+      ),
+    ),
+    // The payments of a customer that wait for an invoice: a page of its
+    // own at every width.
+    GoRoute(
+      path: 'to-match/:id',
+      builder: (context, state) => CustomerPaymentsToMatch(
+        customerId: state.pathParameters[_idParam] ?? '',
+      ),
+    ),
+    GoRoute(
+      path: ':id',
+      pageBuilder: (context, state) => recordPage(
+        context,
+        state,
+        (id) => InvoicePage(invoiceId: id),
+      ),
+    ),
+  ],
+);
 
 List<RouteBase> _invoicingRoutes(RouteEnv env) {
   return [
@@ -76,34 +118,7 @@ List<RouteBase> _invoicingRoutes(RouteEnv env) {
       builder: (context, state) => const BillingScreen(),
     ),
     ...tillRoutes(env),
-    GoRoute(
-      path: '/invoices',
-      redirect: env.guard(
-        const RouteAccess(features: [WorkspaceFeature.invoicing], to: '/money'),
-      ),
-      builder: (context, state) => const InvoicesScreen(),
-      // #3607 — an open invoice's address: beside the list on a large
-      // window, a page of its own otherwise.
-      routes: [
-        // #3614 — a customer's address, the same way.
-        GoRoute(
-          path: 'customer/:id',
-          pageBuilder: (context, state) => recordPage(
-            context,
-            state,
-            (id) => CustomerRecord(customerId: id),
-          ),
-        ),
-        GoRoute(
-          path: ':id',
-          pageBuilder: (context, state) => recordPage(
-            context,
-            state,
-            (id) => InvoicePage(invoiceId: id),
-          ),
-        ),
-      ],
-    ),
+    _invoicesRoute(env),
     // The sortable register (0072): every member reads their own, an
     // issuer the whole workspace's.
     GoRoute(
@@ -158,7 +173,7 @@ List<RouteBase> _invoicingRoutes(RouteEnv env) {
           to: '/money',
         ),
       ),
-      builder: (context, state) => StandaloneInvoiceScreen(engagementId: state.uri.queryParameters[StandaloneInvoiceScreen.engagementQuery]), // #4636
+      builder: (context, state) => StandaloneInvoiceScreen.at(state.uri),
     ),
     // #822 — the report editor as a full-screen designer.
     GoRoute(
@@ -291,7 +306,7 @@ List<RouteBase> _financeRoutes(RouteEnv env) {
         GoRoute(
           path: ':id',
           builder: (context, state) =>
-              VatReturnPage(declarationId: state.pathParameters['id'] ?? ''),
+              VatReturnPage(declarationId: state.pathParameters[_idParam] ?? ''),
         ),
       ],
     ),

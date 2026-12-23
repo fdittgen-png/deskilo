@@ -5,18 +5,17 @@
 // unit a length was chosen in, else the cheapest unit; the band that holds the count. A booking for the rental is made
 // through [book] when the Demo wires one, so the place reads as taken. [seedOneOfEachKind] prices and rents the Demo's
 // places, one of each kind, in the space's own clock.
-import 'dart:async';
 import 'dart:convert';
 
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
-import '../../../features/money/domain/price_units.dart';
-import '../../../features/money/domain/space_rental.dart';
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../../data/app_failure_from.dart';
 import '../../failure/app_failure.dart';
+import 'demo_rental_charges.dart';
+import 'demo_rentals_domain.dart';
 
 /// The server's refusals of a rental, each with its code and its words: a customer not billed here, a place without a price
 /// for the length, and of a whole site a request without a range or prices, floors that are not the site's any more, an
@@ -72,6 +71,9 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
   /// rented floors, when wired.
   final void Function(RentalPlace place, DateTime startsAt, DateTime endsAt)? refuse;
 
+  /// Keeps what each rental is charged, for the invoices; the Demo's, when wired.
+  DemoRentalCharges? charges;
+
   /// The place [place] belongs to (a seat's table, a table's office, an office's level); null for a level.
   final RentalPlace? Function(RentalPlace place)? parentOf;
 
@@ -114,7 +116,10 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
     RentalPlace place,
     List<PriceRuleLine> lines, {
     String? practitionerId,
-  }) async {
+  }) async => _keepLines(workspaceId, place, lines, practitionerId: practitionerId);
+
+  /// Makes [lines] the prices of [place]: what [setLines] does, in one step.
+  void _keepLines(String workspaceId, RentalPlace place, List<PriceRuleLine> lines, {String? practitionerId}) {
     if (rateCardProblem(lines) == RateCardProblem.overlap) {
       throw const PostgrestException(message: 'the bands of one place and unit overlap', code: DkCode.dkk42);
     }
@@ -165,7 +170,10 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
     DateTime from,
     DateTime to, {
     PriceUnit? unit,
-  }) async {
+  }) async => _priceOf(workspaceId, place, from, to, unit: unit);
+
+  /// The lowest price of [place] from [from] to [to]: what [quote] answers, in one step.
+  RentalQuote? _priceOf(String workspaceId, RentalPlace place, DateTime from, DateTime to, {PriceUnit? unit}) {
     RentalQuote? best;
     for (final l in _effective(workspaceId, place)) {
       if (unit != null && l.unit != unit) continue;
@@ -205,7 +213,7 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
       throw rentalCustomerUnknown;
     }
     refuse?.call(ask.place, ask.startsAt, end);
-    final q = await quote(workspaceId, ask.place, ask.startsAt, end, unit: unit);
+    final q = _priceOf(workspaceId, ask.place, ask.startsAt, end, unit: unit);
     if (q == null) {
       throw rentalWithoutPrice;
     }
@@ -232,22 +240,44 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
       endsAt: end,
       amountCents: q.amountMinor,
     ));
+    charge(workspaceId, ask, id, end, q);
     return (reservationId: id, endsAt: end, amountCents: q.amountMinor);
   }
+
+  /// The VAT inside a rental's amount, in percent: none, unless the space says otherwise.
+  double get chargedVatPercent => 0;
+
+  /// Keeps the charge of the rental [ask], booked as [reservationId] until [end] at the price [quote].
+  void charge(String workspaceId, SpaceRentalAsk ask, String reservationId, DateTime end, RentalQuote quote) =>
+      charges?.charges.add((
+        chargeId: 'charge-${ask.requestId}',
+        workspaceId: workspaceId,
+        reservationId: reservationId,
+        memberId: ask.customerId,
+        place: ask.place,
+        startsAt: ask.startsAt,
+        endsAt: end,
+        quote: quote,
+        vatPercent: chargedVatPercent,
+      ));
 
   /// #4720 -- the Demo's rate cards and rentals: one place of each kind rented to [customerId], each by its own rate
   /// card, and the second seat taking its table's prices; every time in the space's clock, from [today].
   ///   the level   by the day, 1–4 days €600 each, from 5 days €500 each; one day, the Monday after next
   ///   the office  by the hour €35, the half day €90, the day €160; next Saturday 9:00–17:00, as picked
   ///               (the day is cheaper than eight hours or two halves)
-  ///   the table   by the day €45, by the week €200; three days, Tuesday to Thursday next week
+  ///   the table   by the day €45, by the week €200; the first three free days from next Tuesday
   ///   a seat      by the hour €6; three hours next Monday from 9:00
   ///   the other   no prices of its own: it takes the table's
+  /// All of it stands when this returns, so that nothing read afterwards changes. A place that is [taken] then leaves its
+  /// rental out; [lay] keeps the booking of the others under the name of the rental.
   void seedOneOfEachKind(
     String workspaceId,
     DateTime today, {
     required String customerId,
     required ({String level, String office, String desk, List<String> seats}) places,
+    required bool Function(RentalPlace place, DateTime startsAt, DateTime endsAt) taken,
+    required void Function(String id, RentalPlace place, DateTime startsAt, DateTime endsAt) lay,
   }) {
     final lv = (kind: RentalPlaceKind.level, id: places.level);
     final of = (kind: RentalPlaceKind.office, id: places.office);
@@ -261,31 +291,46 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
     DateTime day(int ahead, int hour) => tz.TZDateTime(location, t.year, t.month, t.day + ahead, hour).toUtc();
     final toSaturday = (DateTime.saturday - t.weekday) % 7;
     final toMonday = (DateTime.monday - t.weekday + 6) % 7 + 1;
-    Future<void> rentOne(String request, RentalPlace place, DateTime start, {DateTime? end, PriceUnit? unit, int? n}) =>
-        rent(workspaceId, (
-          requestId: request,
-          customerId: customerId,
-          place: place,
-          startsAt: start,
-          endsAt: end,
-          unit: unit,
-          units: n,
-        ));
-    unawaited(() async {
-      await setLines(workspaceId, lv, [line(lv, PriceUnit.day, 60000, to: 4), line(lv, PriceUnit.day, 50000, from: 5)]);
-      await setLines(workspaceId, of, [
-        line(of, PriceUnit.hour, 3500),
-        line(of, PriceUnit.halfDay, 9000),
-        line(of, PriceUnit.day, 16000),
-      ]);
-      await setLines(workspaceId, dk, [line(dk, PriceUnit.day, 4500), line(dk, PriceUnit.week, 20000)]);
-      await setLines(workspaceId, s1, [line(s1, PriceUnit.hour, 600)]);
-      await setFallback(workspaceId, s2, on: true);
-      await rentOne('demo-rental-saturday', of, day(toSaturday, 9), end: day(toSaturday, 17));
-      await rentOne('demo-rental-seat', s1, day(toMonday, 9), unit: PriceUnit.hour, n: 3);
-      await rentOne('demo-rental-desk', dk, day(toMonday + 1, 9), unit: PriceUnit.day, n: 3);
-      await rentOne('demo-rental-level', lv, day(toMonday + 7, 9), unit: PriceUnit.day, n: 1);
-    }());
+    bool rentOne(String id, RentalPlace place, DateTime start, {DateTime? until, PriceUnit? unit, int? n}) {
+      final end = until ?? priceUnitSpanEnd(unit!.wire, start, n!, location, rules)!;
+      if (taken(place, start, end)) return false;
+      final price = _priceOf(workspaceId, place, start, end, unit: unit)!;
+      lay(id, place, start, end);
+      rentals.add((
+        requestId: id,
+        customerId: customerId,
+        place: place,
+        startsAt: start,
+        endsAt: end,
+        amountCents: price.amountMinor,
+      ));
+      final ask = (
+        requestId: id,
+        customerId: customerId,
+        place: place,
+        startsAt: start,
+        endsAt: until,
+        unit: unit,
+        units: n,
+      );
+      charge(workspaceId, ask, id, end, price);
+      return true;
+    }
+
+    _keepLines(workspaceId, lv, [line(lv, PriceUnit.day, 60000, to: 4), line(lv, PriceUnit.day, 50000, from: 5)]);
+    _keepLines(workspaceId, of, [
+      line(of, PriceUnit.hour, 3500),
+      line(of, PriceUnit.halfDay, 9000),
+      line(of, PriceUnit.day, 16000),
+    ]);
+    _keepLines(workspaceId, dk, [line(dk, PriceUnit.day, 4500), line(dk, PriceUnit.week, 20000)]);
+    _keepLines(workspaceId, s1, [line(s1, PriceUnit.hour, 600)]);
+    takesParent.add((workspaceId: workspaceId, placeId: s2.id));
+    rentOne('demo-rental-saturday', of, day(toSaturday, 9), until: day(toSaturday, 17));
+    rentOne('demo-rental-seat', s1, day(toMonday, 9), unit: PriceUnit.hour, n: 3);
+    rentOne('demo-rental-level', lv, day(toMonday + 7, 9), unit: PriceUnit.day, n: 1);
+    // the seats at the table have bookings of their own every week: the rental starts on the first day with three free ones
+    for (var d = 1; d < 15 && !rentOne('demo-rental-desk', dk, day(toMonday + d, 9), unit: PriceUnit.day, n: 3); d++) {}
   }
 }
 
@@ -310,6 +355,9 @@ class FakeRentalSeriesRepository extends FakeSpaceRentalRepository implements Re
   /// The space's bookings and VAT, when the Demo wires them. Without them the rentals of the place itself say what is taken,
   /// and no VAT is charged.
   final DemoRentalSpace? space;
+
+  @override
+  double get chargedVatPercent => space?.vatPercent() ?? 0;
 
   final _answered = <String, ({RentalSeriesAsk ask, String customerId, RentalSeriesBooked answer})>{};
 
@@ -401,6 +449,7 @@ class FakeRentalSeriesRepository extends FakeSpaceRentalRepository implements Re
       );
     }
     var amount = 0;
+    final reservations = <RentalSeriesDateBooked>[];
     for (final (i, w) in free.indexed) {
       final rented = await rent(ask.workspaceId, (
         requestId: '$requestId/$i',
@@ -412,9 +461,11 @@ class FakeRentalSeriesRepository extends FakeSpaceRentalRepository implements Re
         units: ask.units,
       ));
       amount += rented.amountCents;
+      reservations.add((reservationId: rented.reservationId, startsAt: w.startsAt));
     }
     final answer = (
       booked: free.length,
+      reservations: reservations,
       taken: [
         for (final w in windows)
           if (!free.contains(w)) w.day,

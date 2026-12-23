@@ -6,5 +6,12 @@
   "pushUpdateBody": "Tiene una novedad.",
   "pushAllowAction": "Permitir",
   "pushStatusPermissionNeeded": "Las notificaciones no están permitidas en este dispositivo",
-  "pushStatusPermissionNeededHint": "Toque Permitir para recibirlas. En cualquier caso, todo sigue disponible en la aplicación."
+  "pushStatusPermissionNeededHint": "Toque Permitir para recibirlas. En cualquier caso, todo sigue disponible en la aplicación.",
+  "notificationsOffBrowser": "Este navegador no muestra las notificaciones de DesKilo",
+  "notificationsOffBrowserAsk": "Toque Permitir; el navegador le preguntará entonces una vez.",
+  "notificationsOffBrowserRefused": "El navegador recibió un no y no vuelve a preguntar. Abra los ajustes de esta página, junto a su dirección, y permita allí las notificaciones.",
+  "notificationsOffIphone": "Este iPhone o iPad no muestra las notificaciones de DesKilo",
+  "notificationsOffIphoneHint": "Permítalas en Ajustes → Notificaciones → DesKilo.",
+  "notificationsOffDesktop": "Este ordenador no muestra las notificaciones de DesKilo",
+  "notificationsOffDesktopHint": "Si DesKilo aparece en los ajustes de notificaciones de este ordenador, permítalo allí. Todo sigue disponible en la app."
 }

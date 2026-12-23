@@ -117,6 +117,29 @@ void main() {
     await expectLater(pay('b', cents: 1000), refused(DkCode.dki06));
   });
 
+  group('a rule with a limit of 100.00', () {
+    setUp(() {
+      note = note.copyWith(totalCents: -11000);
+      money.invoices
+        ..clear()
+        ..add(note);
+      money
+        ..refundPolicyConfigured = true
+        ..refundPolicyMinCents = 10000;
+    });
+
+    test('a payout below it is paid at once', () async {
+      await pay('a', cents: 4000);
+      expect(due(), 7000);
+    });
+
+    test('a second part waits when both together reach it', () async {
+      await pay('a', cents: 4000);
+      await expectLater(pay('b', cents: 7000), throwsA(isA<PendingValidationException>()));
+      expect(due(), 7000);
+    });
+  });
+
   group('the decision of the second person', () {
     late FakeEventRepository events;
 

@@ -289,6 +289,7 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.purchaseAnalytics,
       WorkspaceFeature.foreignCurrencyPurchases,
       WorkspaceFeature.purchaseOrders,
+      WorkspaceFeature.sessionFreelanceFees,
     ]),
     WorkspaceSubprocess('tax', [
       WorkspaceFeature.accountingBook,

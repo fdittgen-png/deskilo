@@ -11,8 +11,11 @@ import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_order_report.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
+import 'package:deskilo/features/money/presentation/report_defaults.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:liquify/liquify.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 const _alpha = Supplier(
@@ -269,6 +272,21 @@ void main() {
       );
     },
   );
+
+  test('the shipped design names the supplier, their address and the number of the order', () async {
+    final o = await _repo().save('ws', 'r1', _draft());
+    final data = purchaseOrderReportData(
+      o,
+      supplier: _alpha,
+      format: (money: (m) => '$m', date: (d) => '${d.day}/${d.month}/${d.year}', quantity: (q) => '$q'),
+      issued: (on: DateTime(2026, 11, 4), by: 'Atelier'),
+      letterhead: const {'workspace': 'Atelier', 'workspace_address': '2 place Haute'},
+    );
+    final header = Template.parse(defaultBandsForDoc('purchase_order', AppLocalizationsEn()).header, data: data).render();
+    for (final part in ['Atelier', 'Alpha Supplies', '1 rue du Port', '2026-0001', '1/12/2026']) {
+      expect(header, contains(part));
+    }
+  });
 
   test('a draft comes to its lines before VAT, its VAT and both (#3608)', () {
     const draft = PurchaseOrderDraft(

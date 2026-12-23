@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -354,7 +356,7 @@ class _PurchaseDetailView extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final detail = approval?.detail ??
-        ref.watch(purchaseDetailProvider((workspaceId: workspaceId, purchaseId: purchaseId))).value;
+        ref.watch(purchaseDetailProvider((workspaceId: workspaceId, purchaseId: purchaseId))).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value;
     if (detail == null) {
       return SheetShell(
         title: l10n.purchasesTitle,

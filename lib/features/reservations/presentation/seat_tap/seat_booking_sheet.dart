@@ -5,11 +5,14 @@
 // the gate asked before the sheet opens (#814), the stay capped by the next
 // booking on the seat, and the walk-up offered or started (#687, #2016). What
 // the member chose goes to [submitSeatBooking].
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/work_hours.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/booking_gate.dart';
 import '../../domain/seat_state_logic.dart';
 import '../../domain/series_preview.dart';
@@ -20,6 +23,7 @@ import '../booking_gate_scope.dart';
 import '../booking_trace_points.dart';
 import '../screens/reserve_window_rules.dart';
 import '../widgets/booking_sheet.dart';
+import '../widgets/reservation_detail_sheet.dart';
 import 'seat_action_scope.dart';
 import 'seat_booking_submit.dart';
 import 'seat_tap_features.dart';
@@ -97,66 +101,71 @@ Future<void> openSeatBookingSheet(
     offerWalkUp: offerWalkUp,
   );
 
+  // Read before it opens: the hub may be built again under the open sheet.
+  final place = _resourceContext(scope, workspace.name, seatPlan, seat);
+  final candidates = scope.bookingCandidates;
+  final blocksSeats = scope.managesSeatBlocks;
+  var opensNext = false;
   final choice = await showAppSheet<BookingChoice>(
     context: context,
     isScrollControlled: true,
-    builder: (context) => BookingSheet(
-      seatId: seat.id,
-      seatName: seat.name,
-      timezone: workspace.timezone,
-      resourceContext: _resourceContext(scope, workspace.name, seatPlan, seat),
-      start: booked.start,
-      initialEnd: opening.end,
-      cap: next?.startsAt,
-      capped: opening.capped,
-      granularity: effective,
-      walkUp: walkUp,
-      walkUpOption: opening.walkUpOption,
-      liveWindow: liveWindow,
-      // #2016 — the check-in-right-away switch follows the window the member
-      // edits, not the one the hub browsed.
-      now: ref.read(clockProvider).now(),
-      overlaps: _overlapsOf(seatPlan, at, myMemberId),
-      fixedEnd: effective.isDayBased,
-      members: scope.bookingCandidates,
-      myMemberId: myMemberId,
-      allowSeries: ref
-          .read(enabledFeaturesSyncProvider)
-          .contains(WorkspaceFeature.seriesBooking),
-      maxSeriesDays: ref.read(bookingPoliciesProvider).value?.maxSeriesDays,
-      previewSeries: _seriesPreviewOf(scope, workspace.id, seat.id),
-      // #687 — blocking a free seat for maintenance (#161) came with the Plan
-      // tab's job.
-      allowBlocking: scope.managesSeatBlocks,
-      // #814 — the sheet re-asks the gate for every window the member picks,
-      // so the Reserve button never offers a refused window.
-      refusalOf: gate == null
-          ? null
-          : (start, end, {required walkUp}) => gate.refusalFor(
-              start: start,
-              end: end,
-              walkUp: walkUp,
-              seat: seat,
-            ),
-      refusalTextOf: gate == null
-          ? null
-          : (refusal) => bookingRefusalText(
-              l10n,
-              refusal,
-              policies: gate.policies,
-              stepMinutes: effective.stepMinutes,
-            ),
-      // #1865 — which field was committed, for the task recorder.
-      onFieldCommitted: (field) => recordTaskStep(
-        ref,
-        RecorderActions.changeBookingField,
-        target: field,
+    builder: (context) => Consumer(
+      builder: (context, ref, _) => BookingSheet(
+        seatId: seat.id,
+        seatName: seat.name,
+        timezone: workspace.timezone,
+        resourceContext: place,
+        start: booked.start,
+        initialEnd: opening.end,
+        cap: next?.startsAt,
+        capped: opening.capped,
+        nextBooking: next,
+        onOpenNext: () => opensNext = true,
+        granularity: effective,
+        walkUp: walkUp,
+        walkUpOption: opening.walkUpOption,
+        liveWindow: liveWindow,
+        // #2016 — the check-in-right-away switch follows the window the member
+        // edits, not the one the hub browsed.
+        now: ref.read(clockProvider).now(),
+        overlaps: _overlapsOf(seatPlan, at, myMemberId),
+        fixedEnd: effective.isDayBased,
+        members: candidates,
+        myMemberId: myMemberId,
+        allowSeries: ref
+            .read(enabledFeaturesSyncProvider)
+            .contains(WorkspaceFeature.seriesBooking),
+        maxSeriesDays: ref.read(bookingPoliciesProvider).value?.maxSeriesDays,
+        previewSeries: _seriesPreviewOf(ref, workspace.id, seat.id),
+        // #687 — blocking a free seat for maintenance (#161) came with the Plan
+        // tab's job.
+        allowBlocking: blocksSeats,
+        // #814 — the sheet re-asks the gate for every window the member picks,
+        // so the Reserve button never offers a refused window.
+        refusalOf: gate == null
+            ? null
+            : (start, end, {required walkUp}) => gate.refusalFor(
+                start: start,
+                end: end,
+                walkUp: walkUp,
+                seat: seat,
+              ),
+        refusalTextOf: gate == null
+            ? null
+            : (refusal) => _refusalText(l10n, refusal, gate, effective),
+        // #1865 — which field was committed, for the task recorder.
+        onFieldCommitted: (field) => recordTaskStep(
+          ref,
+          RecorderActions.changeBookingField,
+          target: field,
+        ),
       ),
     ),
   );
   if (choice == null && context.mounted) {
     recordTaskStep(ref, RecorderActions.cancelReview); // #1865
   }
+  if (opensNext && context.mounted) return showReservationDetail(context, ref, next!);
   if (choice == null || !context.mounted) return;
   // #2016 T08, #4157 — the choice belongs to the context the sheet opened for
   // (installation, workspace, account, epochs): after a switch it is dropped,
@@ -171,12 +180,12 @@ Future<void> openSeatBookingSheet(
 }
 
 /// #5232 — a repeat's dates on [seatId], from the same run the submission
-/// makes, rolled back.
+/// makes, rolled back; read through [ref], the open sheet's.
 SeriesPreviewOf _seriesPreviewOf(
-  SeatActionScope scope,
+  WidgetRef ref,
   String workspaceId,
   String seatId,
-) => (draft) => scope.ref.read(seriesPreviewerProvider).preview(
+) => (draft) => ref.read(seriesPreviewerProvider).preview(
   SeriesAsk(
     workspaceId: workspaceId,
     seatId: seatId,
@@ -257,13 +266,21 @@ bool _gateRefuses(
   final context = scope.context;
   AppSnack.info(
     context,
-    bookingRefusalText(
-      context.l10n,
-      refusal,
-      policies: gate.policies,
-      stepMinutes: ask.effective.stepMinutes,
-    ),
+    _refusalText(context.l10n, refusal, gate, ask.effective),
     replace: true,
   );
   return true;
 }
+
+/// Why [gate] refuses a window of [granularity], in words.
+String _refusalText(
+  AppLocalizations l10n,
+  BookingRefusal refusal,
+  BookingGate gate,
+  BookingGranularity granularity,
+) => bookingRefusalText(
+  l10n,
+  refusal,
+  policies: gate.policies,
+  stepMinutes: granularity.stepMinutes,
+);

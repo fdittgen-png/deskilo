@@ -136,11 +136,12 @@ class _LevelCommands {
 
   Future<void> delete(Level level) async {
     final l10n = context.l10n;
+    final question = deleteLevelConfirmText(ref, l10n);
     final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.commonDelete),
-        content: Text(deleteLevelConfirmText(ref, l10n)),
+        content: Text(question),
         actions: [
           TextButton(
             key: const ValueKey('editor-delete-cancel'),
@@ -245,6 +246,7 @@ class _LevelsTable extends StatelessWidget {
       error: read.error,
       onRetry: () => commands.ref.invalidate(levelsProvider),
       keyOf: (l) => l.id,
+      nameOf: (l) => l.name,
       searchText: (l) => l.name,
       onOpen: (l) => context.push(Routes.editorLevel(l.id)),
       empty: Center(

@@ -52,6 +52,9 @@ const _manages = {WorkspacePermission.viewRoster, WorkspacePermission.manageServ
 /// Emil's hire goes on the invoices of Brandt Yoga.
 const _linked = {'emil': 'c-yoga'};
 
+/// Every feature but the mode for filming, which shows invented names for the customers.
+final _features = WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy);
+
 final _berlin = workspaceLocationOf('Europe/Berlin');
 
 /// The day [days] from today at [hour] on the business's clock.
@@ -175,7 +178,7 @@ Future<void> _start(WidgetTester tester, _Business business, Size size, Set<Work
       ),
       billingCustomerRepositoryProvider.overrideWithValue(FakeBillingCustomerRepository()
         ..seed('ws-1', const BillingParty(subjectId: 'c-yoga', revision: 1, draft: BillingPartyDraft(company: 'Brandt Yoga')))),
-      enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+      enabledFeaturesSyncProvider.overrideWithValue(_features),
       myPermissionsProvider.overrideWithValue(permissions),
       // a phone's browser: the menu is the drawer
       webShellProvider.overrideWithValue(true),

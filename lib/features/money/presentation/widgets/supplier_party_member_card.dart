@@ -14,6 +14,8 @@ import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/privacy/recording_privacy.dart';
 import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -58,7 +60,7 @@ class SupplierPartyMemberCard extends ConsumerWidget {
     // the one-time customers too: a link may name one, though none is offered
     final customers = !mayReadCustomers
         ? const <BillingParty>[]
-        : ref.watch(billingCustomersWithOneTimeProvider(workspaceId)).value ?? const <BillingParty>[]; // empty-ok: an unread customer is left unnamed and not offered
+        : partiesForForm(ref.watch(billingCustomersWithOneTimeProvider(workspaceId)), filming: ref.watch(recordingPrivacyProvider)).value ?? const <BillingParty>[]; // empty-ok: an unread customer is left unnamed and not offered
     if (links == null) return const SizedBox.shrink();
     final mine = [for (final l in links) if (l.supplierId == supplier.id) l];
     final Widget tile;
@@ -176,7 +178,7 @@ class SupplierRoleTile extends ConsumerWidget {
     if (!gates.supplierRecordOn) return const SizedBox.shrink();
     final l10n = context.l10n;
     final links = ref.watch(supplierPartyMembersProvider(workspaceId)).value;
-    final suppliers = ref.watch(suppliersProvider(workspaceId)).value;
+    final suppliers = ref.watch(suppliersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value;
     // a failed read draws no role line
     if (links == null || suppliers == null) return const SizedBox.shrink();
     final party = customer;

@@ -141,6 +141,7 @@ class _Accounts extends ConsumerWidget {
       error: read.error,
       onRetry: () => ref.invalidate(bankAccountsProvider(workspaceId)),
       keyOf: (a) => a.id,
+      nameOf: (a) => a.name,
       searchText: (a) => '${a.name} ${a.iban} ${a.currency}',
       onOpen: open,
       empty: Center(child: Text(l10n.bankAccountsNone, key: const ValueKey('bank-accounts-none'))),

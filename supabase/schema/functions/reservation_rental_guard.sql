@@ -15,6 +15,7 @@ declare
   v_tz text;
   v_first date;
   v_last date;
+  v_booked boolean;
 begin
   if new.status not in ('reserved', 'checked_in') then return new; end if;
 
@@ -52,7 +53,16 @@ begin
       using errcode = 'DKK48',
             detail = jsonb_build_object('reason', 'no_longer_available', 'date', v_rental.available_until)::text;
   end if;
-  if not public.room_audience_has(v_rental.id, new.member_id) then
+  -- a rental that is booked already: the same customer, place and times, only its status changes (the customer is checked in)
+  v_booked := tg_op = 'UPDATE' and old.rented and old.status in ('reserved', 'checked_in')
+    and (old.member_id, old.seat_id, old.desk_id, old.office_id, old.level_id, old.starts_at, old.ends_at)
+        is not distinct from
+        (new.member_id, new.seat_id, new.desk_id, new.office_id, new.level_id, new.starts_at, new.ends_at);
+  -- the switch counts for a rental to a billing customer alone; it is asked here and not in room_audience_has, which also
+  -- decides who sees the room
+  if not public.room_audience_has(v_rental.id, new.member_id)
+     and not (new.rented and (v_rental.open_to_customers or v_booked)
+              and exists (select 1 from public.members m where m.id = new.member_id and m.status = 'customer')) then
     raise exception 'that room is not open to you'
       using errcode = 'DKK48', detail = jsonb_build_object('reason', 'not_open_to_customer')::text;
   end if;

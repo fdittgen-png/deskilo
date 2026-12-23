@@ -166,6 +166,9 @@ abstract class MyReservationActions {
     MyReservationItem item,
   );
 
+  /// The number of the invoice the rent of the booking stands on, as its host names it; null when it stands on none.
+  Future<String?> invoiceOf(MyReservationsSource source, MyReservationItem item);
+
   /// Cancels the booking on its host.
   Future<void> cancel(MyReservationsSource source, MyReservationItem item);
 

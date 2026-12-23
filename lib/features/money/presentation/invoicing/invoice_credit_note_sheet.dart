@@ -68,17 +68,21 @@ String? _quantityError(
 
 /// The credit note of [invoice], against the [invoices] already read: what was
 /// entered, the figures of the check, and the attempt whose answer did not come,
-/// sent again as it was.
+/// sent again as it was. The line [wholeLineId], when named, starts with
+/// everything left of it; the others start empty.
 class InvoiceCreditNoteSheet {
   InvoiceCreditNoteSheet(
     BuildContext context,
-    WidgetRef ref,
     this.invoice,
-    Iterable<Invoice> invoices,
-  ) : l10n = context.l10n,
-      lines = creditableLines(invoice, invoices),
-      _navigator = Navigator.of(context, rootNavigator: true),
-      _outstanding = ref.read(outstandingCreditNotesProvider);
+    Iterable<Invoice> invoices, {
+    String? wholeLineId,
+  }) : l10n = context.l10n,
+       lines = creditableLines(invoice, invoices),
+       _navigator = Navigator.of(context, rootNavigator: true),
+       // not through a widget's own ref: the opener may be gone by now, as the sheet of a booking just cancelled is
+       _outstanding = ProviderScope.containerOf(context, listen: false).read(outstandingCreditNotesProvider) {
+    _typed = {for (final l in lines) l.lineId: l.lineId == wholeLineId ? l.left.text : ''};
+  }
 
   /// Opens both steps. The page that asked for the credit note may be built
   /// again under an open step (the window changes size), so nothing after the
@@ -94,7 +98,7 @@ class InvoiceCreditNoteSheet {
   CreditNoteChoices choices = CreditNoteChoices();
 
   /// What was typed per line, kept while the person goes back and forth.
-  late Map<String, String> _typed = {for (final l in lines) l.lineId: ''};
+  late Map<String, String> _typed;
   late FormControllers _fields;
 
   /// The lines asked for, once the first step is complete.

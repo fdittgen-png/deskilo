@@ -63,6 +63,13 @@ void main() {
       final nothing = knownRefusalText(l10n, _refused(DkCode.dki11));
       expect(nothing, l10n.refusalNothingToRefund, reason: language);
       expect(nothing, isNotEmpty, reason: language);
+      final waits = knownRefusalText(l10n, _refused(DkCode.dki12));
+      expect(waits, l10n.refusalCreditAwaitsApproval, reason: language);
+      final used = knownRefusalText(l10n, _refused(DkCode.dki13, details: '{"number": "INV-7"}'));
+      expect(used, l10n.refusalCreditAlreadyUsed('INV-7'), reason: language);
+      expect(used, contains('INV-7'), reason: language);
+      // Without the number there is no sentence to say: the caller keeps its own.
+      expect(knownRefusalText(l10n, _refused(DkCode.dki13)), isNull, reason: language);
     }
   });
 

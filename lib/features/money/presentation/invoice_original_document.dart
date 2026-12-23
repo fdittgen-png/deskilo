@@ -36,6 +36,7 @@ import 'invoice_factur_x_xml.dart';
 import 'invoice_pdf_actions.dart' show invoiceShareOptions, savePdfToDownloads;
 import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
+import 'sent_invoice.dart';
 import 'widgets/report_image_picker.dart' show showReportImagePicker;
 
 /// An invoice's document as a screen hands it over, from [context] and [ref].
@@ -271,9 +272,11 @@ class InvoiceDocumentFlow {
   /// Today's copy of [invoice] with its payment status: rendered now, stamped
   /// as a copy and with the paid stamp, saved for the person who asks. It is
   /// never stored or sent as the original.
-  Future<void> copyWithPaymentStatus(Invoice invoice) async {
+  Future<void> copyWithPaymentStatus(Invoice shown) async {
     await readDocumentPolicies(ref);
     if (!context.mounted) return;
+    final invoice = await SentInvoice(context, ref).of(shown);
+    if (invoice == null || !context.mounted) return;
     final made = await buildInvoicePdfFile(
       context,
       invoice,

@@ -9,7 +9,8 @@
 // says "not sent yet" (and offers nothing else until it is sent), and a check-in delivered after the close says "needs
 // review" until someone has seen it. #5253 -- the session's logistical note stands above its people. A booked place
 // still to come may be cancelled for the business by whoever manages the bookings or the services. The session's way to
-// join and its requests waiting for a decision stand under the note.
+// join and its requests waiting for a decision stand under the note. The courses given up and still owed stand below the
+// people.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -19,6 +20,8 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/lexicon.dart';
+import '../../../core/state/keeps_shown_people.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
@@ -35,6 +38,7 @@ import '../domain/session_roster.dart';
 import '../providers/session_roster_providers.dart';
 import 'business_cancel_sheet.dart';
 import 'roster_command_notice.dart';
+import 'roster_course_owed.dart';
 import 'roster_place_payment.dart';
 import 'session_add_client_sheet.dart';
 import 'session_join_requests_panel.dart';
@@ -90,7 +94,7 @@ class SessionRosterView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final key = (workspaceId: workspaceId, sessionId: sessionId);
     return AsyncReadBody<SessionRoster>.part(
-      value: ref.watch(sessionRosterProvider(key)),
+      value: ref.watch(sessionRosterProvider(key)).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
       onRetry: () => ref.invalidate(sessionRosterProvider(key)),
       data: (roster) => _Places(roster: roster, workspaceId: workspaceId),
     );
@@ -206,6 +210,7 @@ class _Places extends ConsumerWidget {
               sessionId: roster.sessionId,
               queued: queued[p.bookingId],
             ),
+        RosterCourseOwed(roster: roster, workspaceId: workspaceId),
       ],
     );
   }

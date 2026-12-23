@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/search_field.dart';
 import '../../../../core/ui/open_modal.dart';
 import 'me_tokens.dart';
 
@@ -135,16 +136,20 @@ class _BarState extends State<_Bar> {
                   child: Padding(
                     padding: const EdgeInsets.all(MeSpace.s3),
                     // the form kit's field: its label is the hint, what the bar finds
-                    child: AppTextField(
-                      key: const ValueKey('me-command-field'),
+                    child: NamedByHint(
                       controller: _query,
-                      label: '',
-                      hint: widget.hint,
-                      autofocus: true,
-                      textInputAction: TextInputAction.go,
-                      prefixIcon: Icon(Icons.search, color: t.accent),
-                      onChanged: _search,
-                      onSubmitted: (_) => _do(),
+                      name: widget.hint,
+                      child: AppTextField(
+                        key: const ValueKey('me-command-field'),
+                        controller: _query,
+                        label: '',
+                        hint: widget.hint,
+                        autofocus: true,
+                        textInputAction: TextInputAction.go,
+                        prefixIcon: Icon(Icons.search, color: t.accent),
+                        onChanged: _search,
+                        onSubmitted: (_) => _do(),
+                      ),
                     ),
                   ),
                 ),

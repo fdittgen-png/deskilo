@@ -5,7 +5,9 @@ import 'package:path_provider/path_provider.dart';
 
 import '../data/server_error.dart';
 import '../files/pdf_glyph_gap_notice.dart';
+import 'redaction.dart';
 import 'trace_logger.dart';
+import 'trace_place.dart';
 
 /// Builds the app's file-backed [TraceLogger]: entries persist to
 /// `<application support>/deskilo-trace.log` (#144).
@@ -27,24 +29,50 @@ TraceLogger createAppTraceLogger() => TraceLogger(
 /// and put the app in a zone other than the binding's, which Flutter reports
 /// as a zone mismatch. Work run on another isolate reports through
 /// `tracedCompute` (traced_compute.dart).
-void installGlobalTraceHooks(TraceLogger logger) {
+///
+/// A framework error is kept with where it happened: the library that reports
+/// it, what it was doing, and the pattern of the page ([TracePlace]).
+///
+/// In a [release] build Flutter's own console output is no help after the
+/// first error: it prints "Another exception was thrown: " and the name of a
+/// class. So the text of the error itself goes to [console] there. A debug
+/// build prints it in full already. An error Flutter marks as silent (an image
+/// that did not load) stays silent on the console; the trace keeps it.
+void installGlobalTraceHooks(
+  TraceLogger logger, {
+  bool release = kReleaseMode,
+  void Function(String line)? console,
+}) {
   // Installed with the error hooks so every PDF made after start-up is
   // covered, whichever screen or tool renders it.
   installPdfGlyphGapTrace(logger);
   final previous = FlutterError.onError;
   FlutterError.onError = (details) {
+    final text = _withPlace(details.exceptionAsString(), [
+      ?details.library,
+      // The words of the line; printed as a node it is the name of its class in a release build.
+      ?details.context?.toDescription(),
+    ]);
     logger.error(
       'flutter',
-      details.exceptionAsString(),
+      text,
       error: details.exception,
       stackTrace: details.stack,
     );
+    // Masked like the exported log: a console is read over the shoulder.
+    if (release && !details.silent) (console ?? debugPrint)(redactTraceLine(text));
     previous?.call(details);
   };
   PlatformDispatcher.instance.onError = (error, stack) {
-    logger.error('platform', error.toString(), error: error, stackTrace: stack);
+    logger.error('platform', _withPlace(error.toString(), const []), error: error, stackTrace: stack);
     return false;
   };
+}
+
+/// [text] with where it happened behind it: the [parts] that are known and the pattern of the page.
+String _withPlace(String text, List<String> parts) {
+  final place = [...parts, if (TracePlace.pattern?.call() case final page?) 'on $page'].join(', ');
+  return place.isEmpty ? text : '$text | $place';
 }
 
 /// Routes the PDF package's report of an undrawable character to [logger] as

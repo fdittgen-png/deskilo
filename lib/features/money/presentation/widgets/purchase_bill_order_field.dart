@@ -10,6 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/purchase_order.dart';
 import '../../providers/purchase_order_providers.dart';
@@ -47,7 +49,7 @@ class PurchaseBillOrderField extends ConsumerWidget {
     final l10n = context.l10n;
     final orders = [
       for (final o
-          in ref.watch(purchaseOrdersProvider(workspaceId)).value ??
+          in ref.watch(purchaseOrdersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ??
               const <PurchaseOrder>[])
         if (_charged(o) && (supplierId == null || o.supplierId == supplierId))
           o,

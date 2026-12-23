@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3631 (studio S2) -- the sheet of a timetable entry: the class, who gives it, in which room (none for an online class),
+// #3631 (studio S2) -- the sheet of a timetable entry: the class or the course, who gives it, in which room (none for an online class),
 // the day and the time, the duration and the places, the first and the last day, and what the session does on a day the
 // clock changes. Saved from the revision read; what the server refused is said in its own words, with the day a clash falls
 // on. And the sheet of how many weeks ahead the sessions are made.
@@ -19,8 +19,10 @@ import '../../../l10n/app_localizations.dart';
 import '../../money/providers/business_day_provider.dart';
 import '../application/session_timetable_commands.dart';
 import '../domain/session_timetable.dart';
+import '../providers/session_course_providers.dart' show sessionCoursesProvider;
 import '../providers/session_providers.dart';
 import 'session_timetable_booked_note.dart';
+import 'session_timetable_course_fields.dart';
 import 'session_timetable_fields.dart';
 
 /// What the timetable's page does: the sheet of an entry, retiring one, and the weeks ahead.
@@ -32,7 +34,10 @@ abstract final class TimetableEditor {
     String workspaceId,
     TimetableSaved saved,
   ) {
-    ref.invalidate(sessionTimetableProvider(workspaceId));
+    ref
+      ..invalidate(sessionTimetableProvider(workspaceId))
+      // a course is read with its title, its dates and its price as they are now
+      ..invalidate(sessionCoursesProvider);
     if (context.mounted) {
       AppSnack.success(
         context,
@@ -58,7 +63,8 @@ abstract final class TimetableEditor {
         FeatureRefusals.wordsFor(l10n, refusal?.code ?? '', refusal?.details) ??
         l10n.sessionSaveFailed;
     return switch (refusal?.day) {
-      final day? when day.isNotEmpty => l10n.sessionTimetableRefusedOn(
+      // the hint of a course that has more sessions already is their number
+      final day? when day.isNotEmpty && int.tryParse(day) == null => l10n.sessionTimetableRefusedOn(
         words,
         day,
       ),
@@ -145,7 +151,9 @@ abstract final class TimetableEditor {
   }) async {
     final l10n = context.l10n;
     final today = ref.read(businessDayProvider);
-    final draft = TimetableSheetDraft.of(held, today, dayStartMinute: timetableDayStart(ref));
+    final format = appFormatOf(context);
+    final course = TimetableCourseDraft.on(context, ref);
+    final draft = TimetableSheetDraft.of(held, today, dayStartMinute: timetableDayStart(ref), course: course);
     if (held == null && at != null) {
       draft
         ..weekday = at.weekday
@@ -154,14 +162,15 @@ abstract final class TimetableEditor {
     final fields = FormControllers({
       'entryDuration': held == null ? '' : '${held.durationMinutes}',
       'entryCapacity': held == null ? '' : '${held.capacity}',
+      ...course.texts(held?.course),
     });
-    final format = appFormatOf(context);
     final first = weekStartOf(format);
     final days = [
       for (final (i, h) in weekdayHeaders(format).indexed)
         (weekday: (first - 1 + i) % 7 + 1, name: h.full),
     ];
     TimetableSaved? done;
+    TimetableRefusal? refused;
     await showScopedFormSheet(
       context,
       (ref) => AppFormSheet(
@@ -172,6 +181,8 @@ abstract final class TimetableEditor {
         submitKey: const ValueKey('session-timetable-save'),
         onDispose: fields.dispose,
         validate: () => draft.problems(fields, l10n),
+        // a refusal about the course is said beside its field
+        refusedFields: () => TimetableCourseDraft.refused(refused, l10n),
         onSubmit: () async {
           final outcome = await ref
               .read(sessionTimetableCommandsProvider)
@@ -185,7 +196,8 @@ abstract final class TimetableEditor {
             done = saved;
             return null;
           }
-          return _refusalWords(l10n, outcome.refusal);
+          refused = outcome.refusal;
+          return _refusalWords(l10n, refused);
         },
         builder: (context, refresh) => [
           if (held != null) TimetableBookedNote(workspaceId: workspaceId, entryId: held.id),

@@ -8,20 +8,26 @@
 // credited. An accepted request for extra half-days records the month's
 // extension (#4843), which the statement and what the member holds count.
 // A payout of a credit note is paid when it is approved, and can be asked
-// for again when it is refused.
+// for again when it is refused. A payment matched to an invoice counts when it
+// is approved, and goes with the credit it kept when it is refused.
 // A decided price deal applies or ends, and one taken back ends (0137).
 // Effects the Demo does not hold a store for stay the request's status,
 // named in the audit.
+import 'dart:math';
+
 import 'package:deskilo/features/events/domain/workspace_event.dart';
-import 'package:deskilo/features/money/domain/invoice_commands.dart' show PaymentAllocation;
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../codes/dk_code.dart';
+import 'demo_booking_refusal.dart';
 import 'demo_money.dart';
 import 'event_repository.dart';
 import 'money/demo_credit_note_refund.dart';
+import 'money/demo_payment_apply.dart' show demoStillDue;
+import 'money/demo_waiting_match.dart';
 import 'reservation_repository.dart';
 import 'workspace_repository.dart';
 
@@ -91,13 +97,18 @@ void wireDecisionEffects(
     _refundDecided(money, e, accepted: false);
     money.claims.remove(e.id);
   };
-  reservations.onCancelled = events.endBookingRequest;
+  reservations
+    ..onCancelled = events.endBookingRequest
+    ..refuseUndecided = _refuseUndecided(events);
 
   int intOf(Object? v) => (v as num?)?.toInt() ?? 0;
 
-  events.onDecided = (e, {required accepted}) async {
+  events
+    ..beforeRejecting = ((e) => demoRefuseTakenCredit(money, e))
+    ..onDecided = (e, {required accepted}) async {
     endDemoDeal(e, money, accepted: accepted);
     _refundDecided(money, e, accepted: accepted);
+    demoMatchDecided(money, e, accepted: accepted);
     if (!accepted) {
       // A refusal frees what the request held, and ends a waiting join.
       cancel(e.reservationId, const {ReservationStatus.reserved, ReservationStatus.checkedIn});
@@ -119,7 +130,7 @@ void wireDecisionEffects(
         final note = e.payload['note'] as String? ?? '';
         final credit = ledger(e, LedgerKind.credit, LedgerCategory.payment, intOf(e.payload['amount_cents']),
             note, occurredOn: DateTime.tryParse(e.payload['paid_on'] as String? ?? ''));
-        await _applyDeclared(money, e, credit, note);
+        await _applyDeclared(money, e, credit, note, intOf(e.payload['amount_cents']));
       case EventType.expense:
         ledger(e, LedgerKind.credit, LedgerCategory.expense, intOf(e.payload['amount_cents']), _expenseNote(e));
       case EventType.quota:
@@ -196,21 +207,29 @@ Future<void> _applyDeclared(
   WorkspaceEvent e,
   String ledgerId,
   String note,
+  int amountCents,
 ) async {
   final claim = money.claims.remove(e.id);
   if (claim == null) return;
-  int paid(String id) => money.invoiceMatchesStore[id]?.paidCents ?? 0;
-  final parts = <PaymentAllocation>[
-    for (final inv in money.invoices)
-      if (claim.contains(inv.id) && inv.totalCents - paid(inv.id) > 0)
-        (invoiceId: inv.id, amountCents: inv.totalCents - paid(inv.id)),
-  ];
+  // Each invoice takes what is due on it, as far as the payment goes: a part leaves the last one open.
+  var left = amountCents;
+  var isPart = false;
+  final parts = <({String invoiceId, int amountCents})>[];
+  for (final inv in money.invoices) {
+    if (!claim.contains(inv.id)) continue;
+    final due = demoStillDue(money, inv);
+    final part = min(due, left);
+    if (part <= 0) continue;
+    parts.add((invoiceId: inv.id, amountCents: part));
+    left -= part;
+    isPart = isPart || part < due;
+  }
   if (parts.isEmpty) return;
   await money.invoiceCommands.applyPaymentToInvoices(
     workspaceId: e.workspaceId,
     paymentLedgerId: ledgerId,
     allocations: parts,
-    note: note,
+    note: isPart && note.isEmpty ? 'part of a claimed payment' : note,
   );
 }
 
@@ -226,3 +245,26 @@ void _grantExtraHalfDays(WorkspaceEvent e, DemoMoney money, DateTime at) {
     lineId: null,
   ));
 }
+
+/// What update_reservation and move_reservation refuse for a decision's sake: a booking that waits for one keeps its place
+/// and times, and a whole space whose bookings need an approval gets shorter but does not grow.
+void Function(Reservation, {DateTime? startsAt, DateTime? endsAt}) _refuseUndecided(FakeEventRepository events) =>
+    (booking, {startsAt, endsAt}) {
+      if (events.events.any((e) => e.reservationId == booking.id && e.isPending)) {
+        throw demoBookingRefusal(
+          message: 'a booking awaiting a decision keeps its place and times',
+          code: DkCode.dkk44,
+        );
+      }
+      final grows = (startsAt?.isBefore(booking.startsAt) ?? false) || (endsAt?.isAfter(booking.endsAt) ?? false);
+      if (booking.seatId == null &&
+          grows &&
+          events.policies.any(
+            (p) => p.workspaceId == booking.workspaceId && p.eventType == EventType.spaceReservation.dbName,
+          )) {
+        throw demoBookingRefusal(
+          message: 'a whole space that needs an approval does not grow',
+          code: DkCode.dkk45,
+        );
+      }
+    };

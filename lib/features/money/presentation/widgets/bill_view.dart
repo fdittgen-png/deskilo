@@ -17,6 +17,7 @@ import '../../domain/bill_sections.dart';
 import '../../domain/money_face.dart';
 import '../../domain/statement.dart';
 import '../invoice_status.dart';
+import 'bill_invoiced_card.dart';
 import 'bill_view_cards.dart';
 import 'how_to_pay_tiles.dart';
 
@@ -119,6 +120,8 @@ class BillView extends StatelessWidget {
           _OpenPositionsCard(positions: sections.openPositions, money: currency.formatMinor),
         if (sections.creditEntries.isNotEmpty)
           _CreditsCard(entries: sections.creditEntries, money: currency.formatMinor),
+        if (sections.invoicedEntries.isNotEmpty)
+          BillInvoicedCard(entries: sections.invoicedEntries, money: currency.formatMinor),
         if (settlement != null)
           BillInvoiceCard(settlement: settlement!, money: currency.formatMinor),
       ],

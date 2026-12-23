@@ -100,13 +100,14 @@ Ha pagato con bonifico, in contanti o in un altro modo e vuole che lo spazio lo 
 
 1. Apra [Le mie finanze](app:/money), scelga **Pagamenti** e tocchi **Registra un pagamento**.
 2. Inserisca l'**Importo**.
-3. Tocchi il modo in cui ha pagato: **Bonifico**, **Contanti**, **PayPal**, **TWINT**, **Carta**, **Wero**, **Lydia**, **Wise** o **Altro**. Lo tocchi di nuovo per deselezionarlo.
+3. Tocchi il modo in cui ha pagato: **Bonifico**, **Contanti**, **PayPal**, **TWINT**, **Carta**, **Wero**, **Lydia**, **Wise**, **Assegno** o **Altro**. Lo tocchi di nuovo per deselezionarlo.
 4. Controlli la **Data del pagamento** e **Si applica a**, il mese che questo pagamento salda.
 5. Aggiunga una **Nota (facoltativa)**, poi tocchi **Invia per conferma**.
 
 **Da sapere**
 
 - Il pagamento non è definitivo quando lo invia. Resta «in attesa di convalida» finché le persone scelte dallo spazio non lo confermano, secondo le [Regole di convalida](help:user.validation.overview). Solo allora salda il Suo saldo.
+- Se ha pagato più di quanto chiedeva una fattura, l'azienda può tenere il resto come Suo credito. Finché questo attende un'approvazione, il credito è nel Suo saldo ma non paga nulla; se il pagamento è rifiutato, il credito viene tolto. Dopo l'approvazione, l'azienda lo assegna a una delle Sue fatture.
 - Finché il pagamento attende, dice **In attesa di:** con i nomi. Se Lei è il proprietario e nessun altro può decidere, offre **Decidere da sé**, e la decisione viene registrata come presa da soli.
 - La data del pagamento non può essere nel futuro. **Si applica a** può arrivare fino a un mese avanti, per pagare in anticipo.
 
@@ -132,7 +133,7 @@ Vuole trovare una fattura, vedere se è pagata e ottenerne il PDF.
 
 **Da sapere**
 
-- Gli stati sono **Aperta**, **In attesa di convalida**, **Pagata**, **Parzialmente pagata**, **Parzialmente pagata · saldo annullato** e **Rimborsata**. Una fattura aperta indica la scadenza o i giorni di ritardo e quanti solleciti ha ricevuto.
+- Gli stati sono **Aperta**, **In attesa di convalida**, **Pagata**, **Parzialmente pagata**, **Parzialmente pagata · saldo annullato** e **Rimborsata**. Una fattura aperta indica la scadenza o i giorni di ritardo e quanti solleciti ha ricevuto. Il giorno stesso della scadenza indica **Scade oggi**; è in ritardo dal giorno dopo.
 - Tocchi l'icona del pagamento su una fattura aperta per passare a **Pagamenti**.
 - Una fattura aperta in euro si paga con bonifico senza digitare nulla: tocchi **Copia i dati di pagamento** oppure scansioni il codice con l’app della Sua banca. Il codice è anche sulla fattura e su un sollecito, e chiede quanto resta da pagare.
 - Se l'elenco è vuoto, lo spazio non Le ha ancora fatturato nulla; fattura un mese solo dopo la sua chiusura.
@@ -322,7 +323,7 @@ Una spesa è in attesa e Lei decide se lo spazio la paga.
 **Passaggi**
 
 1. Apra [Eventi](app:/events), oppure tocchi **Avvisi finanziari** in [Le mie finanze](app:/money).
-2. Cerchi sotto **In attesa della sua conferma** la riga che indica l'importo e il membro.
+2. Cerchi sotto **Da decidere** la riga che indica l'importo e il membro.
 3. Tocchi **Accetta** per confermarla, oppure la croce per **Rifiuta**.
 
 **Da sapere**
@@ -586,11 +587,13 @@ Lo spazio prende in affitto sale da un locatore, e vuole che i membri le prenoti
 2. Apra [Acquisti](app:/money/purchases), tocchi **Sale in affitto** e poi **Affittare questa sala** su una sala.
 3. Scelga il **Locatore**, il **Primo giorno** e, se l'affitto termina, l'**Ultimo giorno (facoltativo)**. Inserisca il **Costo mensile per lo spazio** e la **Tariffa per mezza giornata per un membro (facoltativa)**.
 4. Scelga chi può prenotare: **Aperta a tutti i membri**, oppure **Aperta anche a questi membri**, **Aperta anche a questi ruoli** o **Aperta anche a questi piani**, ciascuno con la propria tariffa se vuole.
-5. Metta lo **Stato** su **Attivo: prenotabile** e tocchi **Salva**.
+5. Per affittare la sala ai Suoi clienti, attivi **Affittare ai clienti**. L'opzione c'è quando lo spazio affitta posti ai clienti. Controlli prima il Suo contratto: è il contratto a dire se il locatore lo permette.
+6. Metta lo **Stato** su **Attivo: prenotabile** e tocchi **Salva**.
 
 **Da sapere**
 
 - Una sala in affitto si prenota solo nel periodo dell'affitto, e solo dalle persone scelte. Nessun altro la vede.
+- **Affittare ai clienti** non mostra la sala a nessuno e non permette a nessuno di prenotarla da sé: solo chi affitta i posti la prenota per un cliente, nel periodo dell'affitto. Se la disattiva, gli affitti già prenotati restano; i nuovi sono rifiutati.
 - Finché lo stato è **Bozza: non prenotabile**, nessuno può prenotarla. Una volta **Terminato** l'affitto, la sala non è prenotabile fino a un nuovo affitto.
 - Il costo mensile compare in **Scadenze**, da abbinare alle fatture del locatore.
 - Gestire le sale in affitto richiede **Gestire sedi e modificare la planimetria**; lo spazio deve avere attivato **Sale in affitto**.
@@ -952,6 +955,7 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 - Importi e imposta li calcola sempre il server, mai presi dalla schermata; il prezzo è nella valuta dell'attività.
 - La bozza resta com'è quando si ridimensiona la finestra o una verifica viene rifiutata. Se la risposta a **Emettere la fattura** non arriva, la stessa conferma non emette mai una seconda fattura: la si cerchi di nuovo.
 - Modificare poi il catalogo o il cliente non cambia mai una fattura emessa.
+- Quando il cliente paga, apra la fattura e tocchi **Pagamento ricevuto**: vedere [Seguire una fattura](help:user.invoicing.open).
 - Una riga venduta dalle scorte parte nell’unità di vendita dell’articolo: il selettore **Unità** offre le unità in cui l’articolo si converte (le sue unità di vendita, di acquisto e di giacenza e quelle che si convertono in esse), le stesse che la fattura accetterà. Una riga senza articolo, o un articolo senza gestione delle scorte, offre le unità dell’attività. Lo stesso selettore e la stessa regola servono vendite, preventivi, acquisti, ricezioni e incarichi Per un’unità in cui l’articolo non si converte ancora, un membro che può modificare l’articolo trova **Aggiungi una conversione…** in fondo all’elenco: scelga l’unità, indichi quante unità dell’articolo contiene (1 scatola = 12 pezzi) e la riga la prende. Le unità si creano nella pagina Dati anagrafici..
 - Quando manca l'indirizzo, la risposta sull'IVA o un numero della Sua impresa, **Inserirlo ora** apre **Che cosa devono indicare le Sue fatture**. Viene chiesto solo quello; tocchi **Salva** e tornerà alla fattura.
 
@@ -1091,7 +1095,7 @@ Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'alt
 
 **Come viene pagato.** Un cliente può avere un metodo di pagamento abituale: sceglietelo in **Metodo di pagamento abituale** nell'editor del cliente (mostrato finché gli ordini dei clienti sono attivi). Un nuovo ordine di quel cliente lo mostra in **Metodo di pagamento** e lo prende, salvo che scegliate un altro metodo o **Nessuno**. L'ordine tiene il suo metodo quando quello del cliente cambia dopo, e una volta confermato l'ordine il suo metodo è fissato con esso; una modifica lo tiene. L'ordine e la sua conferma stampata indicano **Metodo di pagamento:** accanto alle condizioni di pagamento. Una volta fatturato l'ordine, l'ordine e l'elenco dicono se la sua fattura è **Non pagata**, **Pagata in parte** con ciò che resta da pagare, o **Pagata**: si legge dalla fattura e dai suoi pagamenti, così un pagamento annullato la riapre. Una fattura che avete annullato mostra **Fattura annullata** e non deve più nulla; l'ordine resta fatturato. Una nota di credito riduce ciò che resta da pagare, e una fattura accreditata per intero mostra **Accreditata**. Prima della fattura non si mostra nulla. La fattura dell'ordine riprende il metodo: stampa la stessa indicazione **Metodo di pagamento:** accanto alle sue condizioni di pagamento, e anche la sua forma elettronica lo indica, con il vostro conto solo per un bonifico. Una fattura senza ordine, o emessa prima, non indica alcun metodo. Il metodo è un'informazione: non aggiunge spese e non avvia alcun pagamento.
 
-**Pagato in anticipo.** Quando il denaro arriva prima della fattura, apra l'ordine confermato e scelga **Registra un pagamento**: il cliente è quello dell'ordine, il metodo quello concordato e l'importo ciò che resta del suo totale; cambi ciò che è diverso. I pagamenti di un ordine non superano mai il suo totale. Come ogni pagamento che registra per qualcun altro, attende la sua conferma, e fino ad allora l'ordine dice che l'importo la attende. Un cliente senza account non può confermarlo, lo fanno i suoi validatori: qualcuno diverso da Lei, oppure Lei come proprietario se la regola di convalida dei pagamenti dice **La proprietà può convalidare il proprio**. Poi l'ordine dice quanto è stato ricevuto in anticipo, e il denaro è un credito sul conto del cliente. Non è una fattura e non vi si calcola IVA: a seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria. Una volta fatturato, l'ordine propone **Assegna … a questa fattura**, che apre il pagamento con le fatture aperte del cliente; nulla viene assegnato da solo. Se annulla l'ordine, il credito resta sul conto del cliente. Anche la pagina della fattura dell'ordine ha **Registra un pagamento**, con lo stesso metodo e ciò che resta aperto.
+**Pagato in anticipo.** Quando il denaro arriva prima della fattura, apra l'ordine confermato e scelga **Registra un pagamento**: il cliente è quello dell'ordine, il metodo quello concordato e l'importo ciò che resta del suo totale; cambi ciò che è diverso. I pagamenti di un ordine non superano mai il suo totale. Come ogni pagamento che registra per qualcun altro, attende la sua conferma, e fino ad allora l'ordine dice che l'importo la attende. Un cliente senza account non può confermarlo, lo fanno i suoi validatori: qualcuno diverso da Lei, oppure Lei come proprietario se la regola di convalida dei pagamenti dice **La proprietà può convalidare il proprio**. Poi l'ordine dice quanto è stato ricevuto in anticipo, e il denaro è un credito sul conto del cliente. Non è una fattura e non vi si calcola IVA: a seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria. Una volta fatturato, l'ordine propone **Assegna … a questa fattura**, che apre il pagamento con le fatture aperte del cliente; nulla viene assegnato da solo. Se annulla l'ordine, il credito resta sul conto del cliente. Quando l'ordine è fatturato, un pagamento si registra sulla sua fattura, come su ogni altra: la apra e tocchi **Pagamento ricevuto**; lo stesso metodo e ciò che resta da pagare sono già compilati, vedere [Seguire una fattura](help:user.invoicing.open).
 
 **Uno sconto sull'ordine.** In **Sconto sull'ordine**, nell'editor, indicare una percentuale da 0 a 100 sull'intero ordine. Ogni riga che vende qualcosa del catalogo costa allora il suo prezzo di listino meno quella percentuale, e mostra **Sconto sull'ordine** con il prezzo di listino e la percentuale accanto. Prende il posto di quanto concordato con il cliente e di una promozione, anche quando sono più bassi: accanto alla riga si legge comunque quale **sarebbe il prezzo negoziato**. I prezzi inseriti a mano restano, come le righe che non vendono nulla del catalogo, per esempio le spese di consegna, e gli articoli senza prezzo di listino. Lo sconto è sempre tolto dal prezzo di listino, quindi conta una volta sola, per quante volte si salvi. Svuotando il campo e salvando, le righe riprendono i prezzi configurati. Una modifica mantiene lo sconto e i prezzi confermati; cambiando lì lo sconto, le sue righe sono ricalcolate. Lo sconto massimo consentito è l'impostazione **Sconto massimo su un ordine (%)**. Un preventivo non ha questo sconto.
 

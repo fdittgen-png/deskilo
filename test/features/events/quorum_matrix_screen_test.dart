@@ -16,6 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/fake_event_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
+import '../../helpers/screens/events.dart' show openWaitingForOthers;
 
 WorkspaceEvent expenseEvent({
   String id = 'evt-exp',
@@ -120,7 +121,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(repo.events.single.status, EventStatus.confirmed);
-    expect(find.text('Waiting for your confirmation'), findsNothing);
+    expect(find.text('To decide'), findsNothing);
     expect(find.textContaining('Validated by Flo'), findsOneWidget);
     expect(find.textContaining('Validated by Bo'), findsOneWidget);
   });
@@ -142,7 +143,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(repo.events.single.status, EventStatus.rejected);
-    expect(find.text('Waiting for your confirmation'), findsNothing);
+    expect(find.text('To decide'), findsNothing);
     expect(find.text('Accept'), findsNothing);
   });
 
@@ -160,7 +161,7 @@ void main() {
     );
 
     expect(repo.events.single.status, EventStatus.pending);
-    expect(find.text('Waiting for your confirmation'), findsOneWidget);
+    expect(find.text('To decide'), findsOneWidget);
     expect(find.text('Accept'), findsOneWidget);
     expect(find.textContaining('Validated by Bo'), findsOneWidget);
     expect(find.textContaining('1/2 validations'), findsOneWidget);
@@ -179,9 +180,10 @@ void main() {
       viewerIsOwner: false,
     );
 
-    expect(find.text('Waiting for your confirmation'), findsNothing);
+    expect(find.text('To decide'), findsNothing);
     expect(find.text('Accept'), findsNothing);
-    // Still audited in the feed, marked pending.
+    // Still audited, among what waits for others.
+    await openWaitingForOthers(tester);
     expect(find.textContaining('Ana submitted an expense'), findsOneWidget);
     expect(find.byIcon(Icons.hourglass_top), findsOneWidget);
   });

@@ -1,43 +1,41 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/trace/trace_logger.dart';
 import '../../workspace/domain/member.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../domain/invoice_queries.dart' show InvoicePreview, monthPreviewBatch;
 import '../domain/invoicing_wizard.dart';
 import 'money_providers.dart';
 
 part 'invoicing_wizard_providers.g.dart';
 
 /// #827 — what every active member would be invoiced for [period], ALL
-/// kinds (the wizard narrows to its run's kind). A member whose preview
-/// fails is left out and traced, never a blocked run.
+/// kinds (the wizard narrows to its run's kind), asked [monthPreviewBatch]
+/// people at a time. A member whose bill failed is left out and traced, never
+/// a blocked run; a request that fails is the failure of the read, which the
+/// wizard says with Try again.
 @riverpod
-Future<Map<String, ({List<InvoiceLine> lines, int totalCents})>>
-    wizardPreviews(Ref ref, String period) async {
+Future<Map<String, InvoicePreview>> wizardPreviews(Ref ref, String period) async {
   final repo = ref.watch(invoiceQueriesProvider);
   final membersAnswer = ref.watch(workspaceMembersProvider.future)..ignore();
   final workspaceId = await currentWorkspaceId(ref);
   if (workspaceId == null) return const {};
-  final members = await membersAnswer;
-  final out = <String, ({List<InvoiceLine> lines, int totalCents})>{};
-  await Future.wait([
-    for (final m in members)
-      if (m.status == MemberStatus.active && !m.isKiosk)
-        () async {
-          try {
-            out[m.id] = await repo.previewInvoice(
-              workspaceId: workspaceId,
-              memberId: m.id,
-              period: period,
-            );
-          } on Object catch (e, st) {
-            TraceLogger.instance.warn('money', 'wizard preview failed',
-                error: e, stackTrace: st);
-          }
-        }(),
-  ]);
+  final ids = [
+    for (final m in await membersAnswer)
+      if (m.status == MemberStatus.active && !m.isKiosk) m.id,
+  ];
+  final out = <String, InvoicePreview>{};
+  for (var at = 0; at < ids.length; at += monthPreviewBatch) {
+    final batch = ids.skip(at).take(monthPreviewBatch).toList();
+    final month = await repo.previewMonth(workspaceId: workspaceId, period: period, memberIds: batch);
+    if (month.failed.isNotEmpty) {
+      TraceLogger.instance.warn('money', 'wizard: ${month.failed.length} of ${batch.length} bills failed');
+    }
+    for (final id in batch) {
+      if (!month.failed.contains(id)) out[id] = month.bills[id] ?? (lines: const [], totalCents: 0);
+    }
+  }
   return out;
 }
 

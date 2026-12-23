@@ -17,6 +17,15 @@ import '../../../../core/ui/inline_banner.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/supplier_prefill.dart';
 
+/// How a message names a supplier that is already there.
+typedef SupplierLabel = String Function(Supplier supplier);
+
+/// The suppliers a draft is compared with, and how a message names one of them.
+typedef SuppliersCompared = ({List<Supplier> existing, SupplierLabel labelOf});
+
+/// The number and the name [supplier] itself holds.
+String supplierOwnLabel(Supplier supplier) => '${supplier.number} · ${supplier.name}';
+
 /// What the save step shows, as one value: a change replaces it whole.
 class SupplierSaveState {
   const SupplierSaveState({
@@ -54,11 +63,15 @@ class SupplierSaveStep extends ValueNotifier<SupplierSaveState> {
     required this.existing,
     required this.onSave,
     required this.reference,
+    this.labelOf = supplierOwnLabel,
   })
     : super(const SupplierSaveState());
 
   /// The workspace's suppliers, which the duplicate checks read.
   final List<Supplier> existing;
+
+  /// How the message about a duplicate names it.
+  final SupplierLabel labelOf;
 
   /// Saves a draft: the id saved, or null when nothing was sent.
   final Future<String?> Function(SupplierDraft draft) onSave;
@@ -128,9 +141,7 @@ class SupplierSaveStep extends ValueNotifier<SupplierSaveState> {
     final duplicate = supplierDuplicateOf(existing, draft, reference: reference);
     if (duplicate != null) {
       show(
-        problem: l10n.supplierLookupDuplicate(
-          '${duplicate.number} · ${duplicate.name}',
-        ),
+        problem: l10n.supplierLookupDuplicate(labelOf(duplicate)),
         duplicate: duplicate,
       );
       return null;
@@ -161,10 +172,14 @@ class SupplierSaveStatus extends StatelessWidget {
   const SupplierSaveStatus({
     required this.state,
     required this.onOpen,
+    this.labelOf = supplierOwnLabel,
     super.key,
   });
 
   final SupplierSaveState state;
+
+  /// How the caution about a same name names the other supplier.
+  final SupplierLabel labelOf;
 
   /// Open a supplier already there instead of saving another.
   final ValueChanged<Supplier> onOpen;
@@ -200,9 +215,7 @@ class SupplierSaveStatus extends StatelessWidget {
             key: const ValueKey('supplier-similar-name'),
             icon: Icons.people_outline,
             severity: InlineBannerSeverity.info,
-            text: l10n.supplierSimilarName(
-              '${similar.number} · ${similar.name}',
-            ),
+            text: l10n.supplierSimilarName(labelOf(similar)),
             actionLabel: l10n.supplierLookupOpenExisting,
             onAction: () => onOpen(similar),
           ),

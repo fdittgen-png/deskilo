@@ -9,7 +9,7 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/time/clock.dart';
-import '../../../events/providers/event_providers.dart';
+import '../../../events/providers/decidable_requests_provider.dart';
 import '../../application/receivables.dart';
 import '../../application/unassigned_money.dart';
 import '../../domain/customer_statement.dart';
@@ -22,6 +22,7 @@ import '../../providers/credit_move_providers.dart';
 import '../../providers/customer_statement_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/pay_back_providers.dart';
+import '../../providers/rental_charge_providers.dart';
 import '../widgets/invoice_journey_view.dart';
 import 'invoicing_home.dart' show InvoicingSource;
 import 'receivables_adapter.dart';
@@ -29,6 +30,7 @@ import 'receivables_adapter.dart';
 /// The reader of the invoices as receivables, now.
 final invoicingReaderProvider = Provider.autoDispose<ReceivablesReader>((ref) {
   final payBacks = ref.watch(payBackReadProvider);
+  final decidable = ref.watch(decidableRequestIdsProvider);
   return ReceivablesReader(
     matches:
         ref.watch(invoiceMatchesProvider).value ??
@@ -46,6 +48,7 @@ final invoicingReaderProvider = Provider.autoDispose<ReceivablesReader>((ref) {
         const {}, // empty-ok: no receivable is built before it answered (below)
     held: {...?ref.watch(dunningHoldsProvider).value?.keys},
     payBackWaits: (id) => payBacks.waitOf(id) == PayBackWait.waiting,
+    mayDecide: decidable.contains,
     fold: ref
         .watch(enabledFeaturesSyncProvider)
         .contains(WorkspaceFeature.settlementFold),
@@ -70,7 +73,7 @@ final invoicingReceivablesProvider = Provider.autoDispose<List<Receivable>?>((
     ref.watch(dunningRulesProvider),
   ];
   if (statuses.any((r) => !r.hasValue)) return null;
-  return switch (ref.watch(invoicesProvider).value) {
+  return switch (ref.watch(shownInvoicesProvider).value) {
     final invoices? => ref.watch(invoicingReaderProvider).read(invoices),
     null => null,
   };
@@ -83,7 +86,7 @@ final invoicingFailedSourcesProvider =
     Provider.autoDispose<Set<InvoicingSource>>(
       (ref) => {
         // #4414 kept: the failed sources, each named by the source banner
-        if (ref.watch(invoicesProvider).hasError) InvoicingSource.invoices,
+        if (ref.watch(shownInvoicesProvider).hasError) InvoicingSource.invoices,
         // #4414 kept: as above
         if (ref.watch(invoiceMatchesProvider).hasError) InvoicingSource.matches,
         // #4414 kept: as above
@@ -116,6 +119,21 @@ final invoicingStatusesWaitingProvider = Provider.autoDispose<bool>(
   ].any((r) => !r.hasValue && !r.hasError), // #4414 kept: still reading
 );
 
+/// Whether the list of the invoices and of their customers may be counted: every source of [InvoicingSource.statuses]
+/// answered, and none is being read again. While one is, a customer may still join the list or leave it.
+final invoicingListReadProvider = Provider.autoDispose<bool>(
+  (ref) => [
+    ref.watch(shownInvoicesProvider),
+    ref.watch(invoiceMatchesProvider),
+    ref.watch(invoiceRemindersProvider),
+    ref.watch(dunningHoldsProvider),
+    ref.watch(invoiceTransmissionsProvider),
+    ref.watch(unassignedMoneyProvider),
+    ref.watch(eventsProvider),
+    ref.watch(dunningRulesProvider),
+  ].every((r) => !r.isLoading),
+);
+
 /// Reads [source] again.
 void retryInvoicingSource(WidgetRef ref, InvoicingSource source) =>
     switch (source) {
@@ -129,6 +147,7 @@ void retryInvoicingSource(WidgetRef ref, InvoicingSource source) =>
       InvoicingSource.credits => ref.invalidate(unassignedMoneyProvider),
       InvoicingSource.declarations => ref.invalidate(eventsProvider),
       InvoicingSource.rules => ref.invalidate(dunningRulesProvider),
+      InvoicingSource.rentals => ref.invalidate(rentalsToInvoiceProvider),
       InvoicingSource.payments || InvoicingSource.toInvoice => null,
     };
 
@@ -181,7 +200,7 @@ final unassignedMoneyProvider = FutureProvider.autoDispose<UnassignedMoney>((
   // Every dependency is registered before the first await: a read that
   // registers one after it fails for good when the business changes while
   // it waits (its ref is gone), and nothing reads it again.
-  final invoicesRead = ref.watch(invoicesProvider.future);
+  final invoicesRead = ref.watch(shownInvoicesReadProvider);
   // A match writes junction rows: it refreshes this answer.
   final matchesRead = ref.watch(invoiceMatchesProvider.future);
   final invoices = await invoicesRead;
@@ -231,9 +250,12 @@ final customerStatementProvider = FutureProvider.autoDispose
       final business = ref.watch(invoicingBusinessProvider);
       final today = statementDayOf(business, ref.watch(clockProvider).now());
       // A match or a new invoice changes the statement: read it again.
-      await ref.watch(invoicesProvider.future);
+      await ref.watch(shownInvoicesReadProvider);
       await ref.watch(invoiceMatchesProvider.future);
       return ref
           .watch(customerStatementReaderProvider)
           .read(business.id, customerId, today);
     });
+
+/// The ways of paying the payment form of an invoice looks at for its proposal, the newest first.
+final paymentFormWaysProvider = Provider.autoDispose<List<String?>>((ref) => ref.watch(usedPaymentWaysProvider));

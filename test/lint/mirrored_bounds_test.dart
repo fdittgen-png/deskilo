@@ -212,6 +212,13 @@ const _mirrors = <Mirror>[
       r'duration_minutes int not null check \(duration_minutes between (\d+) and \d+\)', migration: '1074'),
   Mirror('TimetableLimits.maxDurationMinutes (1074)', _timetable, 'maxDurationMinutes',
       r'duration_minutes int not null check \(duration_minutes between \d+ and (\d+)\)', migration: '1074'),
+  // a course of a timetable entry: the checks of 1323
+  Mirror('TimetableCourseLimits.maxTitle (1323)', _course, 'maxTitle',
+      r'coalesce\(char_length\(v_title\), 0\) not between 1 and (\d+)', migration: '1323'),
+  Mirror('TimetableCourseLimits.minOccurrences (1323)', _course, 'minOccurrences',
+      r'coalesce\(v_occurrences, 0\) not between (\d+) and \d+', migration: '1323'),
+  Mirror('TimetableCourseLimits.maxOccurrences (1323)', _course, 'maxOccurrences',
+      r'coalesce\(v_occurrences, 0\) not between \d+ and (\d+)', migration: '1323'),
   Mirror('PurchaseOrderLimits.maxLines (0681)', _order, 'maxLines',
       r"jsonb_array_length\(p_payload -> 'lines'\) not between 1 and (\d+)"),
   Mirror('PurchaseOrderLimits.maxQuantity (0681)', _order, 'maxQuantity',
@@ -232,6 +239,7 @@ const _sessions = 'lib/features/sessions/domain/session_resources.dart';
 const _serviceSession = 'lib/features/money/domain/service_session_facts.dart';
 const _serviceOffer = 'lib/features/money/domain/service_offer_terms.dart';
 const _timetable = 'lib/features/sessions/domain/session_timetable.dart';
+const _course = 'lib/features/sessions/domain/timetable_course.dart';
 
 final _tsBound = RegExp(r'^\s*(?:export\s+)?const\s+(MAX_\w+|\w+_LIMIT)\s*=\s*[0-9]');
 

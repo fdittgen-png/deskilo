@@ -9,6 +9,17 @@ import 'reminder_evidence.dart';
 /// instant, so no zone moves it), else the instant it was booked.
 typedef ReceiptDay = ({DateTime? occurredOn, DateTime createdAt});
 
+/// What one person would be invoiced for a month: the lines and their total.
+typedef InvoicePreview = ({List<InvoiceLine> lines, int totalCents});
+
+/// The bills of a month for the people asked together: [bills] by member id, of whoever has something in the month, and
+/// [failed], the people whose bill could not be computed or read. Whoever is in neither has nothing in the month.
+typedef MonthPreviews = ({Map<String, InvoicePreview> bills, Set<String> failed});
+
+/// How many people one [InvoiceQueries.previewMonth] asks for: enough for a small business in one request, few enough
+/// that the request of a large one ends within the server's time limit.
+const monthPreviewBatch = 50;
+
 /// #2591 C1 — the read side of the invoice archive and the invoice
 /// lifecycle: the register, the preview, the readiness check, the matches,
 /// the instalments, the reminders. Nothing here writes, so a consumer that
@@ -31,6 +42,13 @@ abstract interface class InvoiceQueries {
   /// left of a payment.
   Future<List<(String, int)>> fetchConsumedPaymentIds(String workspaceId);
 
+  /// The account credits kept by a match that still waits for its approval:
+  /// each is on the account and pays nothing until then. The match's request
+  /// says whether it waits; for a person who may not read that request its
+  /// credit is not named here and counts as free. The server then refuses its
+  /// use (DKI12), which the app says in a sentence.
+  Future<Set<String>> fetchWaitingCreditIds(String workspaceId);
+
   /// The day the money of account credit [creditLedgerId] was received: of
   /// the payment whose match made it, followed back through any credit in
   /// between. Null when no match made the credit.
@@ -45,6 +63,14 @@ abstract interface class InvoiceQueries {
     required String workspaceId,
     required String memberId,
     required String period,
+  });
+
+  /// The same as [previewInvoice] for several people in one request, at most [monthPreviewBatch] of them (RPC
+  /// `preview_invoices_v1`). Only for whoever may see the bills of others.
+  Future<MonthPreviews> previewMonth({
+    required String workspaceId,
+    required String period,
+    required List<String> memberIds,
   });
 
   /// What stops [createInvoice] from issuing for [period] (RPC

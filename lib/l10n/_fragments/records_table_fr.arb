@@ -13,5 +13,10 @@
   "recordsSortBy": "Trier par {column}",
   "recordsFailed": "La liste n’a pas pu être lue.",
   "recordsTryAgain": "Réessayer",
-  "recordsSelectRow": "Sélectionner cette ligne"
+  "recordsSelectRow": "Sélectionner cette ligne",
+  "recordsMoreActionsFor": "Plus d’actions pour {name}",
+  "recordsShownFiltered": "{count, plural, one{{shown} sur {count} affiché} other{{shown} sur {count} affichés}} · filtre : {filter} ·",
+  "recordsNotAllRead": "Tout n’est pas encore lu.",
+  "recordsShowAll": "Tout afficher",
+  "searchTextClear": "Effacer le texte"
 }

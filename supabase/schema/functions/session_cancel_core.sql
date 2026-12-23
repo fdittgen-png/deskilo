@@ -54,6 +54,7 @@ begin
   if v_b.state in ('booked', 'held', 'offered') then
     v_promoted := public.session_promote_first(p_workspace_id, v_s.id);
   end if;
+  perform public.session_enrolment_follow(v_b.enrolment_id, v_side);
   return public.session_request_end(p_workspace_id, p_request_id, jsonb_build_object('booking_id', v_b.id,
     'state', 'cancelled', 'late', v_late, 'side', v_side, 'promoted', v_promoted, 'replayed', false));
 end;

@@ -46,7 +46,15 @@ class BillPdfStrings {
     this.credited = '',
     this.unverified = '',
     this.incomplete = '',
+    this.invoicedSeparately = '',
+    this.onInvoice = '{number}',
   });
+
+  /// Section title for the charges that are on an invoice of their own.
+  final String invoicedSeparately;
+
+  /// Which invoice such a charge is on, as ONE message with `{number}`.
+  final String onInvoice;
 
   /// #3652 -- the strip on pages 2+ as ONE message with `{workspace}`,
   /// `{title}`, `{member}` and `{period}`.
@@ -187,6 +195,7 @@ InvoiceReport buildBillReport(BillDocument bill) {
       ...rows.credits(),
       const ReportDivider(),
       ...rows.balance(),
+      ...rows.invoicedSeparately(),
     ],
     footer: const [],
   );
@@ -286,6 +295,20 @@ class _BillRows {
               '${entry.description.isEmpty ? _creditFallback(strings, entry) : entry.description} '
                   '(${dateFormat.format(businessDateOf(entry.on, bill.timezone))})',
               credit(entry.amountCents),
+            ]),
+        ],
+      ];
+
+  /// The charges that are on an invoice of their own, below the balance
+  /// because it does not count them: each with its invoice, and no sign.
+  List<ReportBlock> invoicedSeparately() => [
+        if (sections.invoicedEntries.isNotEmpty) ...[
+          ReportSubheading(strings.invoicedSeparately),
+          for (final entry in sections.invoicedEntries)
+            ReportTableRow([
+              '${entry.description.isEmpty ? strings.serviceFallback : entry.description} · '
+                  '${strings.onInvoice.replaceFirst('{number}', entry.ownInvoiceNumber ?? '')}',
+              currency.formatMinor(entry.amountCents),
             ]),
         ],
       ];

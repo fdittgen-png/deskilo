@@ -12,6 +12,8 @@ import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -101,7 +103,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     _gross.text = centsToMajor(p.grossCents);
     _description.text = p.description;
     _invoiceDate = (date: p.day, problem: null);
-    unawaited(ref.read(suppliersProvider(widget.workspaceId).future).then((all) { // the one supplier the payee names
+    unawaited(ref.read(suppliersAsSentProvider(widget.workspaceId).future).then((all) { // the one supplier the payee names
       final id = p.supplierAmong([for (final s in all) if (s.isActive) (id: s.id, name: s.name)]);
       if (mounted && id != null && _supplierId == null) _pickSupplier(id);
     }));
@@ -344,7 +346,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     final l10n = context.l10n;
     final suppliers = [
       for (final s
-          in ref.watch(suppliersProvider(widget.workspaceId)).value ??
+          in ref.watch(suppliersProvider(widget.workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ??
               const <Supplier>[])
         if (s.isActive) s,
     ];

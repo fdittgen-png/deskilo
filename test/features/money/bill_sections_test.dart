@@ -241,5 +241,30 @@ void main() {
         ['service'],
       );
     });
+
+    test('a charge on an invoice of its own is apart from the month, in no total', () {
+      final coffee = entry(id: 'coffee', kind: LedgerKind.charge, category: LedgerCategory.service, amountCents: 250);
+      final rental = entry(id: 'rental', kind: LedgerKind.charge, category: LedgerCategory.service, amountCents: 4800);
+      BillSections of(List<LedgerEntry> ledger) => buildBillSections(
+        period: '2026-07',
+        memberId: 'member-1',
+        nowPeriod: '2026-07',
+        pendingEvents: const [],
+        ledger: ledger,
+      );
+      final invoiced = of([
+        coffee,
+        rental.copyWith(ownInvoiceNumber: 'F-12'),
+        rental.copyWith(id: 'june', period: '2026-06', ownInvoiceNumber: 'F-11'),
+      ]);
+      expect(invoiced.serviceEntries.map((e) => e.id), ['coffee']);
+      expect(invoiced.servicesTotalCents, 250);
+      expect(invoiced.invoicedEntries.map((e) => (e.id, e.ownInvoiceNumber)), [('rental', 'F-12')]);
+
+      // the invoice was voided: the charge is the month's again
+      final freed = of([coffee, rental]);
+      expect(freed.servicesTotalCents, 5050);
+      expect(freed.invoicedEntries, isEmpty);
+    });
   });
 }

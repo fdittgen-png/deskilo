@@ -13,6 +13,7 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../providers/money_providers.dart' show invoicesProvider;
+import '../../providers/recorded_invoices.dart';
 
 /// A line an engagement may be linked to.
 typedef LinkableLine = ({String invoiceId, String number, String lineId, String label});
@@ -51,7 +52,7 @@ class _EngagementLinkDialog extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final read = ref.watch(invoicesProvider);
+    final read = ref.watch(shownInvoicesProvider);
     return Padding(
       padding: const EdgeInsets.all(AppSpacing.md),
       child: Column(

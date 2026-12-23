@@ -23,6 +23,7 @@ declare
   w record;
   s public.sessions;
   v_booked boolean;
+  v_series uuid;
   v_made int := 0;
   v_changed int := 0;
   v_cancelled int := 0;
@@ -47,6 +48,17 @@ begin
     select cs.occurrences into v_cap from public.session_course_series cs where cs.id = e.course_series_id;
   end if;
 
+  -- the sessions of a course are locked first and by their start, as booking the course locks them: neither waits for the other
+  -- while it holds what the other needs
+  perform 1 from public.sessions t
+   where t.workspace_id = e.workspace_id and t.state = 'scheduled' and t.starts_at > now()
+     and ((t.entry_id = e.id and t.course_series_id is not null) or t.course_series_id = e.course_series_id)
+   order by t.starts_at, t.id for update;
+  -- a course ends after its sessions and the closed days it steps over; the loop below stops at its last session
+  p_until := greatest(p_until,
+    (select max(t.recurrence_date) from public.sessions t where t.entry_id = e.id and t.state = 'scheduled'),
+    case when v_cap is not null then e.valid_from + 7 * (v_cap + (select count(*)::int from public.closure_days c
+      where c.workspace_id = e.workspace_id and c.day >= e.valid_from)) end);
   if e.retired_at is null then
     -- the first recurrence date to look at: today for a weekly entry (the past is left as it is), the first day for a course,
     -- whose sessions are counted from it (at most as many as its series holds, so the walk stays short)
@@ -94,6 +106,8 @@ begin
           v_practitioner := coalesce(x.practitioner_id, e.practitioner_id);
           v_room := coalesce(x.room_id, e.room_id);
           select * into w from public.session_wall_instant(v_on, v_at, v_zone, e.dst_policy);
+          -- the course follows the entry as the service does; a session that has begun stays in what it was given as
+          v_series := case when greatest(s.starts_at, w.instant) > now() then e.course_series_id else s.course_series_id end;
           begin
             if s.id is null then
               insert into public.sessions (workspace_id, service_id, practitioner_id, room_id, course_series_id, starts_at,
@@ -111,8 +125,12 @@ begin
                  or s.ends_at is distinct from w.instant + make_interval(mins => e.duration_minutes)
                  or s.practitioner_id is distinct from v_practitioner or s.room_id is distinct from v_room
                  or s.service_id is distinct from e.service_id or s.capacity is distinct from e.capacity
+                 or s.course_series_id is distinct from v_series
                  or s.buffer_before_minutes is distinct from e.buffer_before_minutes
                  or s.buffer_after_minutes is distinct from e.buffer_after_minutes or s.state <> 'scheduled' then
+                -- a booking under way is waited for, then seen: whether somebody is booked decides what happens here
+                perform 1 from public.sessions t where t.id = s.id for update;
+                v_booked := exists (select 1 from public.session_bookings b where b.session_id = s.id and b.state <> 'cancelled');
                 if v_booked and p_booked = 'keep' then
                   v_affected := v_affected || s.id;
                 else
@@ -125,8 +143,10 @@ begin
                      set service_id = e.service_id, practitioner_id = v_practitioner, room_id = v_room,
                          starts_at = w.instant, ends_at = w.instant + make_interval(mins => e.duration_minutes),
                          buffer_before_minutes = e.buffer_before_minutes, buffer_after_minutes = e.buffer_after_minutes,
-                         capacity = e.capacity, state = 'scheduled', state_reason = null, entry_revision = e.revision,
-                         wall_note = w.note, revision = revision + 1
+                         capacity = e.capacity, course_series_id = v_series,
+                         left_course_booked = v_series is null and (left_course_booked or (course_series_id is not null and v_booked)),
+                         state = 'scheduled', state_reason = null,
+                         entry_revision = e.revision, wall_note = w.note, revision = revision + 1
                    where id = s.id
                   returning * into s;
                   -- #3636 move: the people booked keep their place and are told of the session as it now stands
@@ -174,6 +194,21 @@ begin
     update public.sessions set state = 'cancelled', state_reason = 'entry_changed' where id = s.id;
     v_cancelled := v_cancelled + 1;
   end loop;
+
+  -- a course is booked whole: a session in it that nobody booked loses the price it had as a class. Each is locked first, as
+  -- a booking locks it, and asked for its bookings again: a booking under way keeps the price it was made at
+  if e.course_series_id is not null then
+    for s in
+      select * from public.sessions t
+       where t.entry_id = e.id and t.course_series_id is not null and t.state = 'scheduled' and t.starts_at > now()
+         and t.offered_price_minor is not null
+       order by t.id for update
+    loop
+      update public.sessions t set offered_price_minor = null, currency = null
+       where t.id = s.id
+         and not exists (select 1 from public.session_bookings b where b.session_id = t.id and b.state <> 'cancelled');
+    end loop;
+  end if;
 
   -- the sessions made, changed or freed above cost what the service costs now; a price alone is not told as a change
   perform public.session_prices_follow(e.workspace_id, e.service_id, e.id);

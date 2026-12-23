@@ -354,7 +354,10 @@ class FakeBankStatementRepository
       note: note,
     );
     demoRecordMatchPayment(money, invoiceId, before);
-    final pending = money.invoiceMatchesStore[invoiceId]?.pending ?? false;
+    final pending = [
+      ?money.invoiceMatchesStore[invoiceId],
+      ...?money.invoiceMatchPaymentsStore[invoiceId],
+    ].any((p) => p.pending && p.paymentLedgerId == payment);
     // As `bank_line_status`: pending while a part waits, matched once the
     // parts add up to the line, recorded while part of it is still free.
     final used = money.usedPaymentCents[payment] ?? 0;

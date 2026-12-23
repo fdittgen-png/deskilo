@@ -216,6 +216,10 @@
   "@paymentMethodLydia": {
     "description": "Payment-method chip/label: Lydia — brand name, identical in every locale (#192)."
   },
+  "paymentMethodCheque": "Cheque",
+  "@paymentMethodCheque": {
+    "description": "Payment-method chip/label: a cheque handed over or sent."
+  },
   "paymentMethodWise": "Wise",
   "@paymentMethodWise": {
     "description": "Payment-method chip/label: Wise — brand name, identical in every locale (#192)."
@@ -467,7 +471,7 @@
   },
   "moneyOpenInvoicesSummary": "{count, plural, one{1 open} other{{count} open}} · {amount} due",
   "moneyDueIn": "{days, plural, one{Due in 1 day} other{Due in {days} days}}",
-  "moneyOverdueBy": "{days, plural, =0{Due today} one{Overdue by 1 day} other{Overdue by {days} days}}",
+  "moneyOverdueBy": "{days, plural, one{Overdue by 1 day} other{Overdue by {days} days}}",
   "moneyNothingOpen": "Nothing open — you are up to date.",
   "@moneyNothingOpen": {
     "description": "Shown as a text in invoice overview (money)."
@@ -612,6 +616,10 @@
   "negotiationProposed": "Deal proposed — waiting for validation.",
   "@negotiationProposed": {
     "description": "Shown as a text in negotiation card (money)."
+  },
+  "negotiationNotProposed": "The proposal was not sent. What was agreed before still applies.",
+  "@negotiationNotProposed": {
+    "description": "Shown as a message when a proposed price could not be sent (money)."
   },
   "negotiationPendingBadge": "awaiting validation",
   "@negotiationPendingBadge": {

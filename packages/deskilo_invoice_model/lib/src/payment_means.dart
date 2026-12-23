@@ -8,6 +8,7 @@ enum PaymentMeans {
   creditTransfer('30'),
   card('48'),
   cash('10'),
+  cheque('20'),
 
   /// Through an online payment service: a wallet of any provider.
   onlineService('68');
@@ -26,6 +27,7 @@ enum PaymentMeans {
     'bank_transfer' => creditTransfer,
     'card' => card,
     'cash' => cash,
+    'cheque' => cheque,
     _ when _services.containsKey(method) => onlineService,
     _ => null,
   };

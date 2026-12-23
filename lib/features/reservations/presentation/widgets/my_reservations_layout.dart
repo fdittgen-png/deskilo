@@ -17,6 +17,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/my_reservations.dart';
 import '../../domain/my_reservations_composition.dart';
 import '../../domain/reservation.dart';
+import '../seat_tap/seat_tap_features.dart' show waitingBookingIdsProvider;
 
 /// #2553 C4 -- how My reservations lays its rows out at a content width: a
 /// card with the #2551 compact or expanded padding, or, from a medium
@@ -175,7 +176,8 @@ class MyReservationTableRow extends ConsumerWidget {
                 cell(
                   3,
                   Text(
-                    myReservationStatusWords(l10n, item.status),
+                    myReservationStatusWords(l10n, item.status,
+                        waiting: ref.watch(waitingBookingIdsProvider).contains(item.id)),
                     key: ValueKey('my-reservation-status-${item.id}'),
                     style: theme.textTheme.labelLarge,
                   ),
@@ -221,8 +223,11 @@ String myReservationKindWords(
 /// Where a booking stands, in words.
 String myReservationStatusWords(
   AppLocalizations l10n,
-  ReservationStatus status,
-) => switch (status) {
+  ReservationStatus status, {
+  bool waiting = false,
+}) => switch (status) {
+  // a decision is pending on it: it is not simply reserved
+  ReservationStatus.reserved when waiting => l10n.eventOutcomePending,
   ReservationStatus.reserved => l10n.myReservationsStatusReserved,
   ReservationStatus.checkedIn => l10n.myReservationsStatusCheckedIn,
   ReservationStatus.completed => l10n.myReservationsStatusCompleted,

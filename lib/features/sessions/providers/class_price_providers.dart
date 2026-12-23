@@ -7,7 +7,7 @@ import '../../../core/time/clock.dart';
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../data/supabase_class_prices.dart';
 import '../domain/class_price.dart';
-import 'session_providers.dart' show sessionWeeksAheadProvider;
+import 'session_resource_providers.dart' show sessionWeeksAheadProvider;
 
 export '../data/in_memory_class_prices.dart' show InMemoryClassPrices;
 export '../domain/class_price.dart';

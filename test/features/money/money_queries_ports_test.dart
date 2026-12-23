@@ -43,6 +43,9 @@ class _InvoiceReads implements InvoiceQueries {
   ) async => const [];
 
   @override
+  Future<Set<String>> fetchWaitingCreditIds(String workspaceId) async => const {};
+
+  @override
   Future<({List<InvoiceLine> lines, int totalCents})> previewInvoice({
     required String workspaceId,
     required String memberId,
@@ -50,6 +53,16 @@ class _InvoiceReads implements InvoiceQueries {
   }) async {
     calls.add('preview:$memberId:$period');
     return (lines: const <InvoiceLine>[], totalCents: 0);
+  }
+
+  @override
+  Future<MonthPreviews> previewMonth({
+    required String workspaceId,
+    required String period,
+    required List<String> memberIds,
+  }) async {
+    calls.add('month:${memberIds.join(',')}:$period');
+    return (bills: const <String, InvoicePreview>{}, failed: const <String>{});
   }
 
   @override

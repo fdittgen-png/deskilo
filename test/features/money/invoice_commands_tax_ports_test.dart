@@ -78,11 +78,21 @@ class _Reads implements InvoiceQueries {
   ) async => const [];
 
   @override
+  Future<Set<String>> fetchWaitingCreditIds(String workspaceId) async => const {};
+
+  @override
   Future<({List<InvoiceLine> lines, int totalCents})> previewInvoice({
     required String workspaceId,
     required String memberId,
     required String period,
   }) async => (lines: const <InvoiceLine>[], totalCents: 0);
+
+  @override
+  Future<MonthPreviews> previewMonth({
+    required String workspaceId,
+    required String period,
+    required List<String> memberIds,
+  }) async => (bills: const <String, InvoicePreview>{}, failed: const <String>{});
 
   @override
   Future<List<String>> invoiceIssueReadiness({

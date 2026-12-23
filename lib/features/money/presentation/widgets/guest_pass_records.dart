@@ -81,7 +81,7 @@ class GuestPassRecords extends ConsumerWidget {
     final rows = read.value ?? const <GuestPassRecord>[]; // empty-ok: the table shows loading or failed while it is not read
     String holder(GuestPassRecord p) => names[p.memberId] ?? '';
     // #3837 — the business's invoices, read beside the passes.
-    final invoices = ref.watch(invoicesProvider).value ?? const []; // empty-ok: an invoice not read leaves the pass's money unsaid
+    final invoices = ref.watch(shownInvoicesProvider).value ?? const []; // empty-ok: an invoice not read leaves the pass's money unsaid
     PassInvoice invoiceOf(GuestPassRecord p) => passInvoiceOf(p, invoices);
     void openInvoice(String id) => openRecordFrom(context, '/invoices/$id');
     bool uncorrected(GuestPassRecord p) => p.revoked && invoiceOf(p).state == PassInvoiceState.notCorrected;
@@ -96,6 +96,7 @@ class GuestPassRecords extends ConsumerWidget {
       onRetry: () => ref.invalidate(guestPassesSoldProvider(workspaceId)),
       rows: rows,
       keyOf: (p) => p.id,
+      nameOf: holder,
       searchText: (p) => '${holder(p)} ${offerNames[p.offerId] ?? ''}',
       // The guest's invoice is where the pass is read in full.
       onOpen: (p) {

@@ -160,10 +160,10 @@ export default {
     await createBusiness(owner, t, BUSINESS, { country: t('countryNameFR') });
     // each feature is switched on in the list itself, so this page has no button that ends it
     await owner.measure('Features', { fill: (app) => findFeature(app, t, t('featureInputVatTitle')) });
-    // Without "Standalone invoices" an accepted quote cannot be invoiced, and only the sheet of that invoice says so.
-    await switchOn(owner, t, ['featureBillingCustomersTitle', 'featureCustomerQuotesTitle',
-      'featureStandaloneInvoicingTitle', 'featureInputVatTitle', 'featureAccountingBookTitle', 'featureBankImportTitle',
-      'featurePurchasesTitle', 'featureSupplyExpensesTitle', 'featureWorkspaceOverviewTitle']);
+    // The quotes bring "Standalone invoices" along, which makes the invoice of an accepted quote.
+    await switchOn(owner, t, ['featureBillingCustomersTitle', 'featureCustomerQuotesTitle', 'featureInputVatTitle',
+      'featureAccountingBookTitle', 'featureBankImportTitle', 'featurePurchasesTitle', 'featureSupplyExpensesTitle',
+      'featureWorkspaceOverviewTitle']);
     await owner.measure('Legal identity', { fill: (app) => typeIdentity(app, t), button: t('commonSave') });
     await registerForVat(owner, t);
     await addCustomer(owner, t, {

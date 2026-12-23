@@ -135,7 +135,7 @@ Future<(InMemorySessionEngagements, InMemoryPractitionerEngagements)> _pump(
         ),
         enabledFeaturesSyncProvider.overrideWithValue({
           ...WorkspaceFeature.values,
-        }),
+        }..remove(WorkspaceFeature.recordingPrivacy)),
       ],
       child: const DeskiloApp(),
     ),

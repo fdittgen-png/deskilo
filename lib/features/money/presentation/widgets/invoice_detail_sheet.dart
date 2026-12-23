@@ -27,6 +27,7 @@ import '../invoice_journey.dart';
 import '../invoice_status.dart';
 import '../period_label.dart';
 import '../screens/money_view_data.dart';
+import '../sent_invoice.dart';
 import 'invoice_detail_sections.dart';
 import 'invoice_journey_view.dart';
 import 'invoice_payment_code_card.dart';
@@ -245,7 +246,7 @@ class _InvoiceDetailBody extends ConsumerWidget {
     final status = invoiceLifecycleOf(
       invoice,
       match,
-      all: ref.watch(invoicesProvider).settled ?? const [], // empty-ok: as the balance below
+      all: ref.watch(shownInvoicesProvider).settled ?? const [], // empty-ok: as the balance below
       matches: ref.watch(invoiceMatchesProvider).settled ?? const {}, // empty-ok: as the balance below
     );
     final isEu = _liveIsEu(ref);
@@ -259,7 +260,7 @@ class _InvoiceDetailBody extends ConsumerWidget {
       transmission: transmission,
       journey: journey,
       balance: invoiceBalanceOf(invoice, match,
-          all: ref.watch(invoicesProvider).settled ?? const [], // empty-ok: no credit note read yet credits nothing
+          all: ref.watch(shownInvoicesProvider).settled ?? const [], // empty-ok: no credit note read yet credits nothing
           matches: ref.watch(invoiceMatchesProvider).settled ?? const {}), // empty-ok: nor anything paid back
     );
     return SafeArea(
@@ -295,7 +296,7 @@ class _InvoiceDetailBody extends ConsumerWidget {
                   lines: goodsLinesOf(invoice.lines),
                   canDeliver: true,
                   sourceNumber: invoice.number,
-                  customer: (name: invoice.memberName, address: invoice.memberAddress),
+                  customer: () => SentInvoice(context, ref).customerOf(invoice),
                   canTrack: MoneyViewData.gates(ref).salesOrdersOn,
                 ),
 

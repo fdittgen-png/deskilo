@@ -87,6 +87,7 @@ class _GroupsTable extends ConsumerWidget {
       error: read.error,
       onRetry: () => ref.invalidate(customerGroupsProvider(workspaceId)),
       keyOf: (g) => g.id,
+      nameOf: (g) => g.name,
       searchText: (g) => '${g.code} ${g.name}',
       onOpen: (g) {
         if (canManage) unawaited(showCustomerGroupSheet(context, workspaceId: workspaceId, group: g));

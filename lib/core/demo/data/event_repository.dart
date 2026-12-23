@@ -66,6 +66,10 @@ class FakeEventRepository implements EventRepository {
   /// the effects respond_to_event applies (0101); none for the suite.
   Future<void> Function(WorkspaceEvent decided, {required bool accepted})? onDecided;
 
+  /// Asked before a rejection is recorded: it throws the server's refusal when
+  /// what the request holds cannot be undone, and the request keeps waiting.
+  void Function(WorkspaceEvent request)? beforeRejecting;
+
   /// What the space's other stores drop when a request is taken back.
   void Function(WorkspaceEvent withdrawn)? onWithdrawn;
   final policies = <ValidationPolicy>[];
@@ -178,6 +182,7 @@ class FakeEventRepository implements EventRepository {
         code: PgCode.insufficientPrivilege,
       );
     }
+    if (!accept) beforeRejecting?.call(event);
     _addDecision(eventId, respondingMemberId, accept: accept);
     if (alone) _recordAlone(event, accept: accept);
     if (!accept) {
@@ -236,6 +241,44 @@ class FakeEventRepository implements EventRepository {
       ?.call()
       .where((p) => p.member.id == respondingMemberId && p.member.status == MemberStatus.active)
       .firstOrNull;
+
+  /// The payment the signed-in person records on an invoice of [customerId], not filed yet.
+  WorkspaceEvent invoicePayment({
+    required String id,
+    required String customerId,
+    required Map<String, Object?> payload,
+  }) => WorkspaceEvent(
+    id: id,
+    workspaceId: workspaceId,
+    type: EventType.payment,
+    action: EventAction.created,
+    actorMemberId: respondingMemberId,
+    subjectMemberId: customerId,
+    payload: payload,
+    status: EventStatus.pending,
+    createdAt: _clock(),
+  );
+
+  /// Files [event] as decided now; whoever calls books what it stands for.
+  void recordConfirmed(WorkspaceEvent event) =>
+      events.add(event.copyWith(status: EventStatus.confirmed, decidedAt: _clock()));
+
+  /// Whether [payment], just recorded on an invoice, waits for a second person, as take_invoice_payment_v1 decides:
+  /// by a rule for payments, or on one's own invoice unless the owner is alone or their rule lets them validate their
+  /// own.
+  bool invoicePaymentWaits(WorkspaceEvent payment) {
+    final rules = _rules;
+    if (payment.actorMemberId != payment.subjectMemberId) {
+      return rules.hasRule(payment) && !rules.settlesWhenRecorded(payment);
+    }
+    final rule = policyFor(payment.type.dbName, policies);
+    final validatesOwn = (decider?.call()?.isOwner ?? false) &&
+        rules.hasRule(payment) &&
+        rule.ownerMaySelfValidate &&
+        rule.requiredCount <= 1 &&
+        !rule.sequential;
+    return !rules.alone(payment, payment.actorMemberId) && !validatesOwn;
+  }
 
   /// Files [event], a charge or payment just recorded; for a person without an account it stands at once where it may.
   Future<void> record(WorkspaceEvent event) async {

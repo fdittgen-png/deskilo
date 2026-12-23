@@ -20,10 +20,10 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <table><tbody>
 <tr><th>Source</th><td>PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay</td></tr>
 <tr><th>Application schema</th><td>public</td></tr>
-<tr><th>Schema marker (last migration)</th><td>1316</td></tr>
+<tr><th>Schema marker (last migration)</th><td>1325</td></tr>
 <tr><th>PostgreSQL major version</th><td>17</td></tr>
-<tr><th>Counts</th><td>0 enums, 0 views, 440 tables, 7031 columns, 0 domains, 0 partitions, 1195 foreignKeys</td></tr>
-<tr><th>Catalogue checksum (sha-256)</th><td>7add13b42b8b2b22ee5dce75481282d08da5befbd5eaa9faf07f8eea51a4168a</td></tr>
+<tr><th>Counts</th><td>0 enums, 0 views, 440 tables, 7048 columns, 0 domains, 0 partitions, 1196 foreignKeys</td></tr>
+<tr><th>Catalogue checksum (sha-256)</th><td>908fe988f30499141464d460886740891ffdf5fa4e90bbef9c46bf446588b0ec</td></tr>
 <tr><th>Not in this document</th><td>pg_catalog; information_schema; pg_toast; objects owned by an extension; managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations; row values, function bodies, view definitions</td></tr>
 </tbody></table>
 <input id="q" type="search" placeholder="Search tables and columns" aria-label="Search tables and columns"></header><main>
@@ -2536,7 +2536,7 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="124" viewBox="0 0 720 124" aria-label="Relations of public.book_mappings"><rect x="245.0" y="50.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="67.0" font-size="12" fill="currentColor">public.book_mappings</text><a href="#t-public__book_accounts"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.book_accounts</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__sites"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.sites</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspaces"><rect x="485.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="93.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="88.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
-<section class="obj" id="t-public__book_periods" data-s="public.book_periods table  id uuid workspace_id uuid period_from date period_to date reason text closed_by_member_id uuid closed_at timestamp with time zone reopened_by_member_id uuid reopened_at timestamp with time zone reopen_reason text created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid days_in_utc boolean issuer_missing boolean">
+<section class="obj" id="t-public__book_periods" data-s="public.book_periods table  id uuid workspace_id uuid period_from date period_to date reason text closed_by_member_id uuid closed_at timestamp with time zone reopened_by_member_id uuid reopened_at timestamp with time zone reopen_reason text created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid days_in_utc boolean issuer_missing boolean receipts_summed boolean">
 <h2>public.book_periods <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
 <tr id="c-public__book_periods__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code>gen_random_uuid()</code></td><td></td></tr>
@@ -2557,6 +2557,7 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <tr id="c-public__book_periods__modified_by_user"><td>16</td><td><code>modified_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__book_periods__days_in_utc"><td>17</td><td><code>days_in_utc</code></td><td>boolean</td><td>NOT NULL</td><td><code>false</code></td><td>Closed while the journal still counted days in UTC: its documents keep their UTC day, so a second export equals the first.</td></tr>
 <tr id="c-public__book_periods__issuer_missing"><td>18</td><td><code>issuer_missing</code></td><td>boolean</td><td>NOT NULL</td><td><code>false</code></td><td>Closed and exported while the business had sites but no default one: documents without a site stay out until it is reopened, and are named.</td></tr>
+<tr id="c-public__book_periods__receipts_summed"><td>19</td><td><code>receipts_summed</code></td><td>boolean</td><td>NOT NULL</td><td><code>false</code></td><td>True for a period closed while an invoice booked the sum of its payments on the day of the last one: its receipts keep those amounts. Never set on a period closed later.</td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
 <tr><td><code>book_periods_check</code></td><td>check</td><td><code>CHECK ((period_to &gt;= period_from))</code></td></tr>
@@ -6352,7 +6353,7 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <tr id="c-public__freelance_projects__workspace_id"><td>2</td><td><code>workspace_id</code></td><td>uuid</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
 <tr id="c-public__freelance_projects__customer"><td>3</td><td><code>customer</code></td><td>uuid</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
 <tr id="c-public__freelance_projects__title"><td>4</td><td><code>title</code></td><td>text</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
-<tr id="c-public__freelance_projects__category"><td>5</td><td><code>category</code></td><td>text</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__freelance_projects__category"><td>5</td><td><code>category</code></td><td>text</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__freelance_projects__starts"><td>6</td><td><code>starts</code></td><td>date</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
 <tr id="c-public__freelance_projects__ends"><td>7</td><td><code>ends</code></td><td>date</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__freelance_projects__hours"><td>8</td><td><code>hours</code></td><td>numeric(10,2)</td><td>null</td><td><code></code></td><td></td></tr>
@@ -9968,6 +9969,7 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__session_bookings">public.session_bookings</a> (workspace_id, cancelled_by)</td><td><a href="#t-public__members">public.members</a> (workspace_id, id)</td><td>SET NULL (cancelled_by)</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__session_bookings">public.session_bookings</a> (workspace_id, member_id)</td><td><a href="#t-public__members">public.members</a> (workspace_id, id)</td><td>NO ACTION</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__session_deposits">public.session_deposits</a> (workspace_id, reconciled_by)</td><td><a href="#t-public__members">public.members</a> (workspace_id, id)</td><td>SET NULL (reconciled_by)</td></tr>
+<tr class="defined"><td>foreign key</td><td><a href="#t-public__session_enrolments">public.session_enrolments</a> (workspace_id, cancelled_by)</td><td><a href="#t-public__members">public.members</a> (workspace_id, id)</td><td>SET NULL (cancelled_by)</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__session_enrolments">public.session_enrolments</a> (workspace_id, member_id)</td><td><a href="#t-public__members">public.members</a> (workspace_id, id)</td><td>NO ACTION</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__session_entitlement_freezes">public.session_entitlement_freezes</a> (workspace_id, frozen_by_member_id)</td><td><a href="#t-public__members">public.members</a> (workspace_id, id)</td><td>NO ACTION</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__session_entitlement_uses">public.session_entitlement_uses</a> (workspace_id, given_back_by_member_id)</td><td><a href="#t-public__members">public.members</a> (workspace_id, id)</td><td>NO ACTION</td></tr>
@@ -11865,7 +11867,7 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="124" viewBox="0 0 720 124" aria-label="Relations of public.profiles"><rect x="245.0" y="50.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="67.0" font-size="12" fill="currentColor">public.profiles</text><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">auth.users</text><line x1="485.0" y1="32.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__directory_people"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.directory_people</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspaces"><rect x="485.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="93.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="88.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
-<section class="obj" id="t-public__project_entries" data-s="public.project_entries table  id uuid workspace_id uuid project uuid kind text label text supplier uuid day date at_time timestamp with time zone minutes integer sell numeric(12,2) cost numeric(12,2) invoice uuid bill uuid created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid">
+<section class="obj" id="t-public__project_entries" data-s="public.project_entries table  id uuid workspace_id uuid project uuid kind text label text supplier uuid day date at_time timestamp with time zone minutes integer sell numeric(12,2) cost numeric(12,2) invoice uuid bill uuid created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid cost_net numeric(12,2)">
 <h2>public.project_entries <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
 <tr id="c-public__project_entries__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
@@ -11887,20 +11889,27 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <tr id="c-public__project_entries__site_id"><td>17</td><td><code>site_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__project_entries__created_by_user"><td>18</td><td><code>created_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__project_entries__modified_by_user"><td>19</td><td><code>modified_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__project_entries__cost_net"><td>20</td><td><code>cost_net</code></td><td>numeric(12,2)</td><td>null</td><td><code></code></td><td></td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
 <tr><td><code>project_entries_bill_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (bill) REFERENCES purchase_documents(id)</code></td></tr>
 <tr><td><code>project_entries_check</code></td><td>check</td><td><code>CHECK (((kind &lt;&gt; ALL (ARRAY['Partner'::text, 'Purchase'::text])) OR (supplier IS NOT NULL)))</code></td></tr>
 <tr><td><code>project_entries_check1</code></td><td>check</td><td><code>CHECK (((kind &lt;&gt; ALL (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NOT NULL)))</code></td></tr>
-<tr><td><code>project_entries_check2</code></td><td>check</td><td><code>CHECK (((kind &lt;&gt; ALL (ARRAY['Purchase'::text, 'Time'::text, 'Sale'::text])) OR ((supplier IS NULL) = (cost IS NULL))))</code></td></tr>
 <tr><td><code>project_entries_check3</code></td><td>check</td><td><code>CHECK (((kind &lt;&gt; 'Event'::text) OR ((at_time IS NOT NULL) AND (supplier IS NULL))))</code></td></tr>
 <tr><td><code>project_entries_check4</code></td><td>check</td><td><code>CHECK (((kind = ANY (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NULL)))</code></td></tr>
 <tr><td><code>project_entries_check5</code></td><td>check</td><td><code>CHECK (((kind &lt;&gt; ALL (ARRAY['Partner'::text, 'Event'::text])) OR (cost IS NULL)))</code></td></tr>
 <tr><td><code>project_entries_cost_check</code></td><td>check</td><td><code>CHECK ((cost &gt; (0)::numeric))</code></td></tr>
+<tr><td><code>project_entries_cost_net_check</code></td><td>check</td><td><code>CHECK ((cost_net &gt; (0)::numeric))</code></td></tr>
 <tr><td><code>project_entries_invoice_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (invoice) REFERENCES standalone_invoice_drafts(id)</code></td></tr>
 <tr><td><code>project_entries_kind_check</code></td><td>check</td><td><code>CHECK ((kind = ANY (ARRAY['Time'::text, 'Sale'::text, 'Purchase'::text, 'Event'::text, 'Partner'::text])))</code></td></tr>
 <tr><td><code>project_entries_label_check</code></td><td>check</td><td><code>CHECK (((length(TRIM(BOTH FROM label)) &gt;= 1) AND (length(TRIM(BOTH FROM label)) &lt;= 180)))</code></td></tr>
 <tr><td><code>project_entries_minutes_check</code></td><td>check</td><td><code>CHECK (((minutes &gt;= 1) AND (minutes &lt;= 525600)))</code></td></tr>
+<tr><td><code>project_entries_no_cost</code></td><td>check</td><td><code>CHECK (((kind &lt;&gt; ALL (ARRAY['Partner'::text, 'Event'::text])) OR (cost_net IS NULL)))</code></td></tr>
+<tr><td><code>project_entries_one_cost</code></td><td>check</td><td><code>CHECK (((kind &lt;&gt; ALL (ARRAY['Purchase'::text, 'Time'::text, 'Sale'::text])) OR (num_nonnulls(cost, cost_net) =
+CASE
+    WHEN (supplier IS NULL) THEN 0
+    ELSE 1
+END)))</code></td></tr>
 <tr><td><code>project_entries_pkey</code></td><td>primary key</td><td><code>PRIMARY KEY (id)</code></td></tr>
 <tr><td><code>project_entries_sell_check</code></td><td>check</td><td><code>CHECK ((sell &gt; (0)::numeric))</code></td></tr>
 <tr><td><code>project_entries_workspace_id_project_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id, project) REFERENCES freelance_projects(workspace_id, id)</code></td></tr>
@@ -13897,7 +13906,7 @@ END) = 1) OR ((seat_id IS NULL) AND (desk_id IS NULL) AND (office_id IS NULL) AN
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="180" viewBox="0 0 720 180" aria-label="Relations of public.room_rental_fees"><rect x="245.0" y="78.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="95.0" font-size="12" fill="currentColor">public.room_rental_fees</text><a href="#t-public__members"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.members</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="90.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__plans"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.plans</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="90.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__room_rentals"><rect x="485.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="93.0" font-size="12" fill="currentColor">public.room_rentals</text></a><line x1="485.0" y1="88.0" x2="475.0" y2="90.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspace_roles"><rect x="485.0" y="104.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="121.0" font-size="12" fill="currentColor">public.workspace_roles</text></a><line x1="485.0" y1="116.0" x2="475.0" y2="90.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspaces"><rect x="485.0" y="132.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="149.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="144.0" x2="475.0" y2="90.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
-<section class="obj" id="t-public__room_rentals" data-s="public.room_rentals table  id uuid workspace_id uuid office_id uuid supplier_id uuid available_from date available_until date cost_kind text cost_cents bigint period text currency text status text document_id uuid revision integer created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid audience_all boolean">
+<section class="obj" id="t-public__room_rentals" data-s="public.room_rentals table  id uuid workspace_id uuid office_id uuid supplier_id uuid available_from date available_until date cost_kind text cost_cents bigint period text currency text status text document_id uuid revision integer created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid audience_all boolean open_to_customers boolean">
 <h2>public.room_rentals <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
 <tr id="c-public__room_rentals__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code>gen_random_uuid()</code></td><td></td></tr>
@@ -13920,6 +13929,7 @@ END) = 1) OR ((seat_id IS NULL) AND (desk_id IS NULL) AND (office_id IS NULL) AN
 <tr id="c-public__room_rentals__created_by_user"><td>18</td><td><code>created_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__room_rentals__modified_by_user"><td>19</td><td><code>modified_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__room_rentals__audience_all"><td>20</td><td><code>audience_all</code></td><td>boolean</td><td>NOT NULL</td><td><code>false</code></td><td></td></tr>
+<tr id="c-public__room_rentals__open_to_customers"><td>21</td><td><code>open_to_customers</code></td><td>boolean</td><td>NOT NULL</td><td><code>false</code></td><td>Whether the business may rent the room on to a billing customer. It lets nobody see or book the room themselves.</td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
 <tr><td><code>room_rentals_check</code></td><td>check</td><td><code>CHECK (((available_until IS NULL) OR (available_until &gt;= available_from)))</code></td></tr>
@@ -14645,6 +14655,7 @@ END) = 1) OR ((seat_id IS NULL) AND (desk_id IS NULL) AND (office_id IS NULL) AN
 <tr><td><code>system_company_present</code></td><td>check</td><td><code>CHECK ((company_id IS NOT NULL))</code></td></tr>
 </tbody></table>
 <h3>Indexes</h3><table><tbody>
+<tr><td><code>session_bookings_enrolment</code></td><td><code>CREATE INDEX session_bookings_enrolment ON public.session_bookings USING btree (enrolment_id) WHERE (enrolment_id IS NOT NULL)</code></td></tr>
 <tr><td><code>session_bookings_one_live</code></td><td><code>CREATE UNIQUE INDEX session_bookings_one_live ON public.session_bookings USING btree (session_id, member_id) WHERE (state &lt;&gt; 'cancelled'::text)</code></td></tr>
 <tr><td><code>session_bookings_pkey</code></td><td><code>CREATE UNIQUE INDEX session_bookings_pkey ON public.session_bookings USING btree (id)</code></td></tr>
 <tr><td><code>session_bookings_workspace_id_id_key</code></td><td><code>CREATE UNIQUE INDEX session_bookings_workspace_id_id_key ON public.session_bookings USING btree (workspace_id, id)</code></td></tr>
@@ -14706,7 +14717,7 @@ END) = 1) OR ((seat_id IS NULL) AND (desk_id IS NULL) AND (office_id IS NULL) AN
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="68" viewBox="0 0 720 68" aria-label="Relations of public.session_change_sets"><rect x="245.0" y="22.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="39.0" font-size="12" fill="currentColor">public.session_change_sets</text><a href="#t-public__workspaces"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="34.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
-<section class="obj" id="t-public__session_course_series" data-s="public.session_course_series table  id uuid workspace_id uuid service_id uuid title text occurrences integer created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid">
+<section class="obj" id="t-public__session_course_series" data-s="public.session_course_series table  id uuid workspace_id uuid service_id uuid title text occurrences integer created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid price_minor bigint">
 <h2>public.session_course_series <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
 <tr id="c-public__session_course_series__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code>gen_random_uuid()</code></td><td></td></tr>
@@ -14720,10 +14731,12 @@ END) = 1) OR ((seat_id IS NULL) AND (desk_id IS NULL) AND (office_id IS NULL) AN
 <tr id="c-public__session_course_series__site_id"><td>9</td><td><code>site_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__session_course_series__created_by_user"><td>10</td><td><code>created_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__session_course_series__modified_by_user"><td>11</td><td><code>modified_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_course_series__price_minor"><td>12</td><td><code>price_minor</code></td><td>bigint</td><td>null</td><td><code></code></td><td></td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
 <tr><td><code>session_course_series_occurrences_check</code></td><td>check</td><td><code>CHECK (((occurrences &gt;= 1) AND (occurrences &lt;= 200)))</code></td></tr>
 <tr><td><code>session_course_series_pkey</code></td><td>primary key</td><td><code>PRIMARY KEY (id)</code></td></tr>
+<tr><td><code>session_course_series_price_minor_check</code></td><td>check</td><td><code>CHECK ((price_minor &gt;= 0))</code></td></tr>
 <tr><td><code>session_course_series_title_check</code></td><td>check</td><td><code>CHECK (((char_length(btrim(title)) &gt;= 1) AND (char_length(btrim(title)) &lt;= 120)))</code></td></tr>
 <tr><td><code>session_course_series_workspace_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE</code></td></tr>
 <tr><td><code>session_course_series_workspace_id_id_key</code></td><td>unique</td><td><code>UNIQUE (workspace_id, id)</code></td></tr>
@@ -14833,7 +14846,7 @@ END) = 1) OR ((seat_id IS NULL) AND (desk_id IS NULL) AND (office_id IS NULL) AN
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="180" viewBox="0 0 720 180" aria-label="Relations of public.session_deposits"><rect x="245.0" y="78.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="95.0" font-size="12" fill="currentColor">public.session_deposits</text><a href="#t-public__invoices"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.invoices</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="90.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__members"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.members</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="90.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__session_bookings"><rect x="485.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="93.0" font-size="12" fill="currentColor">public.session_bookings</text></a><line x1="485.0" y1="88.0" x2="475.0" y2="90.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__sessions"><rect x="485.0" y="104.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="121.0" font-size="12" fill="currentColor">public.sessions</text></a><line x1="485.0" y1="116.0" x2="475.0" y2="90.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspaces"><rect x="485.0" y="132.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="149.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="144.0" x2="475.0" y2="90.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
-<section class="obj" id="t-public__session_enrolments" data-s="public.session_enrolments table  id uuid workspace_id uuid course_series_id uuid member_id uuid state text created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid">
+<section class="obj" id="t-public__session_enrolments" data-s="public.session_enrolments table  id uuid workspace_id uuid course_series_id uuid member_id uuid state text created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid price_minor bigint currency text rule_version integer cancel_deadline timestamp with time zone first_starts_at timestamp with time zone cancelled_at timestamp with time zone cancelled_by uuid cancelled_late boolean cancelled_side text price_kept boolean paid_kind text paid_ref uuid">
 <h2>public.session_enrolments <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
 <tr id="c-public__session_enrolments__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code>gen_random_uuid()</code></td><td></td></tr>
@@ -14847,9 +14860,29 @@ END) = 1) OR ((seat_id IS NULL) AND (desk_id IS NULL) AND (office_id IS NULL) AN
 <tr id="c-public__session_enrolments__site_id"><td>9</td><td><code>site_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__session_enrolments__created_by_user"><td>10</td><td><code>created_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__session_enrolments__modified_by_user"><td>11</td><td><code>modified_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_enrolments__price_minor"><td>12</td><td><code>price_minor</code></td><td>bigint</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_enrolments__currency"><td>13</td><td><code>currency</code></td><td>text</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_enrolments__rule_version"><td>14</td><td><code>rule_version</code></td><td>integer</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_enrolments__cancel_deadline"><td>15</td><td><code>cancel_deadline</code></td><td>timestamp with time zone</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_enrolments__first_starts_at"><td>16</td><td><code>first_starts_at</code></td><td>timestamp with time zone</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_enrolments__cancelled_at"><td>17</td><td><code>cancelled_at</code></td><td>timestamp with time zone</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_enrolments__cancelled_by"><td>18</td><td><code>cancelled_by</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_enrolments__cancelled_late"><td>19</td><td><code>cancelled_late</code></td><td>boolean</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_enrolments__cancelled_side"><td>20</td><td><code>cancelled_side</code></td><td>text</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_enrolments__price_kept"><td>21</td><td><code>price_kept</code></td><td>boolean</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_enrolments__paid_kind"><td>22</td><td><code>paid_kind</code></td><td>text</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_enrolments__paid_ref"><td>23</td><td><code>paid_ref</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
+<tr><td><code>session_enrolments_cancelled_by_member</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id, cancelled_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (cancelled_by)</code></td></tr>
+<tr><td><code>session_enrolments_cancelled_side_check</code></td><td>check</td><td><code>CHECK ((cancelled_side = ANY (ARRAY['person'::text, 'business'::text])))</code></td></tr>
+<tr><td><code>session_enrolments_cancelled_whole</code></td><td>check</td><td><code>CHECK (((cancelled_at IS NULL) OR (state = 'cancelled'::text)))</code></td></tr>
+<tr><td><code>session_enrolments_currency_check</code></td><td>check</td><td><code>CHECK ((currency ~ '^[A-Z]{3}$'::text))</code></td></tr>
+<tr><td><code>session_enrolments_paid_kind_check</code></td><td>check</td><td><code>CHECK (((char_length(paid_kind) &gt;= 1) AND (char_length(paid_kind) &lt;= 40)))</code></td></tr>
+<tr><td><code>session_enrolments_paid_whole</code></td><td>check</td><td><code>CHECK (((paid_kind IS NULL) = (paid_ref IS NULL)))</code></td></tr>
 <tr><td><code>session_enrolments_pkey</code></td><td>primary key</td><td><code>PRIMARY KEY (id)</code></td></tr>
+<tr><td><code>session_enrolments_price_minor_check</code></td><td>check</td><td><code>CHECK ((price_minor &gt;= 0))</code></td></tr>
+<tr><td><code>session_enrolments_price_whole</code></td><td>check</td><td><code>CHECK (((price_minor IS NULL) = (currency IS NULL)))</code></td></tr>
 <tr><td><code>session_enrolments_state_check</code></td><td>check</td><td><code>CHECK ((state = ANY (ARRAY['active'::text, 'cancelled'::text])))</code></td></tr>
 <tr><td><code>session_enrolments_workspace_id_course_series_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id, course_series_id) REFERENCES session_course_series(workspace_id, id)</code></td></tr>
 <tr><td><code>session_enrolments_workspace_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE</code></td></tr>
@@ -14859,10 +14892,12 @@ END) = 1) OR ((seat_id IS NULL) AND (desk_id IS NULL) AND (office_id IS NULL) AN
 <tr><td><code>system_company_present</code></td><td>check</td><td><code>CHECK ((company_id IS NOT NULL))</code></td></tr>
 </tbody></table>
 <h3>Indexes</h3><table><tbody>
+<tr><td><code>session_enrolments_member</code></td><td><code>CREATE INDEX session_enrolments_member ON public.session_enrolments USING btree (workspace_id, member_id, course_series_id)</code></td></tr>
 <tr><td><code>session_enrolments_pkey</code></td><td><code>CREATE UNIQUE INDEX session_enrolments_pkey ON public.session_enrolments USING btree (id)</code></td></tr>
 <tr><td><code>session_enrolments_workspace_id_id_key</code></td><td><code>CREATE UNIQUE INDEX session_enrolments_workspace_id_id_key ON public.session_enrolments USING btree (workspace_id, id)</code></td></tr>
 </tbody></table>
 <h3>Relationships</h3><table><thead><tr><th>Kind</th><th>From</th><th>To</th><th>On delete</th></tr></thead><tbody>
+<tr class="defined"><td>foreign key</td><td><a href="#t-public__session_enrolments">public.session_enrolments</a> (workspace_id, cancelled_by)</td><td><a href="#t-public__members">public.members</a> (workspace_id, id)</td><td>SET NULL (cancelled_by)</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__session_enrolments">public.session_enrolments</a> (workspace_id, course_series_id)</td><td><a href="#t-public__session_course_series">public.session_course_series</a> (workspace_id, id)</td><td>NO ACTION</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__session_enrolments">public.session_enrolments</a> (workspace_id)</td><td><a href="#t-public__workspaces">public.workspaces</a> (id)</td><td>CASCADE</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__session_enrolments">public.session_enrolments</a> (workspace_id, member_id)</td><td><a href="#t-public__members">public.members</a> (workspace_id, id)</td><td>NO ACTION</td></tr>
@@ -16536,7 +16571,7 @@ END))</code></td></tr>
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="152" viewBox="0 0 720 152" aria-label="Relations of public.session_withdrawal_steps"><rect x="245.0" y="64.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="81.0" font-size="12" fill="currentColor">public.session_withdrawal_steps</text><a href="#t-public__invoices"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.invoices</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="76.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__members"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.members</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="76.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__session_withdrawal_notices"><rect x="485.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="93.0" font-size="12" fill="currentColor">public.session_withdrawal_notices</text></a><line x1="485.0" y1="88.0" x2="475.0" y2="76.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspaces"><rect x="485.0" y="104.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="121.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="116.0" x2="475.0" y2="76.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
-<section class="obj" id="t-public__sessions" data-s="public.sessions table  id uuid workspace_id uuid service_id uuid practitioner_id uuid room_id uuid course_series_id uuid starts_at timestamp with time zone ends_at timestamp with time zone buffer_before_minutes integer buffer_after_minutes integer occupied tstzrange capacity integer origin text state text state_reason text hold_until timestamp with time zone offered_price_minor bigint currency text revision integer created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid entry_id uuid recurrence_date date occurrence_index integer entry_revision integer wall_note text join_mode text engagement_id uuid">
+<section class="obj" id="t-public__sessions" data-s="public.sessions table  id uuid workspace_id uuid service_id uuid practitioner_id uuid room_id uuid course_series_id uuid starts_at timestamp with time zone ends_at timestamp with time zone buffer_before_minutes integer buffer_after_minutes integer occupied tstzrange capacity integer origin text state text state_reason text hold_until timestamp with time zone offered_price_minor bigint currency text revision integer created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid entry_id uuid recurrence_date date occurrence_index integer entry_revision integer wall_note text join_mode text engagement_id uuid left_course_booked boolean">
 <h2>public.sessions <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
 <tr id="c-public__sessions__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code>gen_random_uuid()</code></td><td></td></tr>
@@ -16571,6 +16606,7 @@ END))</code></td></tr>
 <tr id="c-public__sessions__wall_note"><td>30</td><td><code>wall_note</code></td><td>text</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__sessions__join_mode"><td>31</td><td><code>join_mode</code></td><td>text</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__sessions__engagement_id"><td>32</td><td><code>engagement_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__sessions__left_course_booked"><td>33</td><td><code>left_course_booked</code></td><td>boolean</td><td>NOT NULL</td><td><code>false</code></td><td></td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
 <tr><td><code>sessions_buffer_after_minutes_check</code></td><td>check</td><td><code>CHECK (((buffer_after_minutes &gt;= 0) AND (buffer_after_minutes &lt;= 240)))</code></td></tr>

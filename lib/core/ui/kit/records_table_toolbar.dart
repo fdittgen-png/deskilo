@@ -11,6 +11,7 @@ import '../../l10n/context_l10n.dart';
 import '../../theme/app_spacing.dart';
 import '../edge_fade_scroll.dart';
 import 'records_table_cells.dart';
+import 'records_table_controller.dart';
 import 'records_table_model.dart';
 
 class RecordsToolbar<T> extends StatelessWidget {
@@ -20,6 +21,7 @@ class RecordsToolbar<T> extends StatelessWidget {
     required this.columns,
     required this.onToggleColumn,
     required this.compact,
+    this.counted = true,
     this.fieldKey,
     this.hint,
     super.key,
@@ -35,6 +37,9 @@ class RecordsToolbar<T> extends StatelessWidget {
 
   /// A phone: the chips on one sideways row, no column choice.
   final bool compact;
+
+  /// Whether the chips say how many rows they keep ([RecordsTable.counted]).
+  final bool counted;
   final Key? fieldKey;
   final String? hint;
 
@@ -58,7 +63,7 @@ class RecordsToolbar<T> extends StatelessWidget {
       for (final chip in c.chips)
         FilterChip(
           key: ValueKey('records-chip-${chip.id}'),
-          label: Text('${chip.label} ${counts[chip.id] ?? 0}'),
+          label: Text(counted ? '${chip.label} ${counts[chip.id] ?? 0}' : chip.label),
           selected: c.query.chip == chip.id,
           onSelected: (on) =>
               c.setQuery(c.query.copyWith(chip: () => on ? chip.id : null)),

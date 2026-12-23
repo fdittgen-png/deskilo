@@ -46,7 +46,7 @@ class AccountingExportsScreen extends ConsumerWidget {
     final read = workspaceId.isEmpty
         ? null
         : ref.watch(bookPeriodsProvider(workspaceId));
-    final invoices = ref.watch(invoicesProvider);
+    final invoices = ref.watch(shownInvoicesProvider);
     final names = ref.watch(memberLabelsProvider);
     final format = appFormatOf(context);
     final dates = format.dates(DateShape.date);

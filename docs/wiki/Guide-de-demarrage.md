@@ -85,11 +85,12 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 **Bon à savoir**
 
 - Rien ne change avant **Enregistrer**. Choisir un genre plus tard propose de nouveau et ne change jamais rien en silence.
-- **Espace de coworking** ne propose rien : l’espace garde tout comme avant.
+- **Espace de coworking** propose ses places et ce qu’il faut pour son premier jour. Ce qu’une activité a déjà n’est pas proposé de nouveau.
 - Une fonction pas encore revue comme stable n’est activée que si vous la cochez ; sinon, activez-la plus tard dans **Fonctions**.
-- Aujourd’hui, une activité sans places reçoit ses prestations avec leurs prix, les factures, le paiement en ligne, les messages et sa page publique.
-- Un **Studio**, un **Cabinet** et un **Salon** proposent aussi **Cours et rendez-vous** et **Cartes de séances**. Un studio propose ses prestations d’abord en cours collectifs, un cabinet ou un salon en rendez-vous ([Proposée en séance](Guide-utilisateur#proposée-en-séance)).
-- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](Guide-utilisateur#cours)) ; la réservation d’un rendez-vous seul ne fait pas partie de cette version. Avec **Cartes de séances**, la caisse vend les cartes, les essais et les séances uniques ([Cartes et abonnements](Guide-utilisateur#cartes-et-abonnements)) ; les vendre sur facture ou les payer en ligne ne fait pas partie de cette version.
+- Chaque genre reçoit ce qu’il faut pour son premier jour : les prestations avec leurs catégories et leurs prix, **Clients facturés**, les factures du mois et **Factures ponctuelles**, **Avoirs sur factures**, **Gestion de la TVA**, **Achats** et **Fournitures via les dépenses**. **Studio**, **Cabinet**, **Salon** et **Entreprise de services** reçoivent aussi le paiement en ligne, les messages et une page publique.
+- **Studio**, **Cabinet** et **Salon** proposent aussi **Cours et rendez-vous**, **Cartes de séances**, **Rendez-vous** et **Avis de séance** ; un studio, en plus, **Cours sur demande** et **Réservations de salles**. Un studio propose ses prestations d’abord en cours collectifs, un cabinet ou un salon en rendez-vous ([Proposée en séance](Guide-utilisateur#proposée-en-séance)).
+- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](Guide-utilisateur#cours)), des cycles entiers, chacun avec son titre, son nombre de séances et son prix ([Un cycle dans l’emploi du temps](Guide-utilisateur#un-cycle-dans-lemploi-du-temps)), et, avec **Rendez-vous**, une heure libre ([Rendez-vous](Guide-utilisateur#prendre-rendez-vous)) ; vous pouvez aussi réserver pour un client ([Réserver pour un client](Guide-utilisateur#réserver-pour-un-client)). Avec **Cartes de séances**, vous vendez les cartes, les essais et les séances uniques avec leur facture ([Cartes et abonnements](Guide-utilisateur#cartes-et-abonnements)).
+- **Indépendant·e** et **Entreprise de services** proposent aussi **Devis clients** et **Suivi des prestations**. **Commerce** propose son stock, ses commandes et sa caisse. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse.
 
 **Voir aussi :** [Quel genre d’activité est-ce ? (Guide utilisateur)](Guide-utilisateur#quel-genre-dactivité-est-ce) · [Activer et désactiver des fonctions](Guide-utilisateur#activer-ou-désactiver-des-processus-entiers)
 
@@ -941,7 +942,7 @@ Vous voulez un seul endroit qui dise, pour les principales fonctionnalités, ce 
 
 | Fonctionnalité | Ce qu’elle apporte aux membres | Ce qu’il faut | Qui configure |
 |---|---|---|---|
-| **Sites** | Plusieurs adresses, chacune avec son propre enregistrement. | Au moins un site | Propriétaire |
+| **Sites** | Plusieurs adresses, chacune avec son propre enregistrement, avec ou sans places. | Au moins un site | Propriétaire |
 | **Supprimer des espaces avec historique** | Les propriétaires peuvent supprimer un lieu qui a des réservations passées. | | Personne |
 | **Les admins peuvent bloquer des places** | Des places marquées non réservables pour maintenance. | | Propriétaire |
 | **Horaires de travail** | La journée de travail et la réservation à l’heure exacte. | | Propriétaire |
@@ -1376,7 +1377,7 @@ Vous voulez être sûr que chaque demande pour laquelle vous créez une règle p
 1. Ouvrez [Règles de validation](https://fdittgen-png.github.io/deskilo/#/validation) et lisez chaque carte personnalisée : « Tous les admins — n’importe lesquels 2 » veut dire deux personnes.
 2. Ouvrez [Membres et forfaits](https://fdittgen-png.github.io/deskilo/#/members). Comptez les propriétaires et administrateurs actifs. Les personnes en pause ou sorties ne comptent pas.
 3. Ouvrez **Mise en place de cet espace** dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings). Le domaine **Rôles et validation des demandes** dit « Une règle demande plus de validateurs que cet espace n’en compte » quand il en compte trop peu. Le domaine devient alors obligatoire, quel que soit le type de demande, et [Ce qui vous attend](Guide-utilisateur#ce-qui-vous-attend) le signale.
-4. Ouvrez [Événements](https://fdittgen-png.github.io/deskilo/#/events). **En attente de votre confirmation** montre ce qui attend, et une ligne affiche « 1/2 validations ».
+4. Ouvrez [Événements](https://fdittgen-png.github.io/deskilo/#/events). **À décider** montre ce qui attend, et une ligne affiche « 1/2 validations ».
 
 **Bon à savoir**
 
@@ -1676,7 +1677,7 @@ Vous décidez à partir de quand un paiement est en retard, et qui relance.
 **Étapes**
 
 1. Activez **Relances de paiement** dans [Fonctionnalités](Guide-utilisateur#un-interrupteur-de-fonctionnalité). Elle se trouve sous **Factures**.
-2. Réglez le nombre de niveaux et les délais dans [Règles de relance](Guide-utilisateur#règles-de-relance) : jours avant la première relance, jours entre deux relances.
+2. Réglez le nombre de niveaux et les délais dans [Règles de relance](Guide-utilisateur#règles-de-relance) : jours pour payer avant la première relance, jours entre deux relances.
 3. Décidez si les relances partent toutes seules : activez **Relances automatiques** dans la même fenêtre (voir [Relances automatiques](Guide-utilisateur#relances-automatiques)) ; la fonction **Relances de paiement automatiques** doit aussi être activée.
 
 **Bon à savoir**
@@ -1836,8 +1837,9 @@ Le push n'est envoyé que pour les cinq lignes marquées « push » ci-dessous. 
 
 | Source | Événement | Qui est prévenu | Canal | Ce que le membre peut modifier |
 |---|---|---|---|---|
-| Règles de validation | Une demande attend une confirmation | Les personnes que la règle désigne (fil, **En attente de votre confirmation**) ; le push va seulement au membre concerné par la demande, jamais à celui qui l'a faite, donc les validateurs ne reçoivent un push que s'ils sont ce membre. Texte : « Quelqu'un attend votre confirmation. » | Fil, cloche ; push | Désactiver le push sur l'appareil |
-| Réservations | Un administrateur supprime ou écrase une réservation | Le membre déplacé, et chaque administrateur et propriétaire actif sauf celui qui a agi. Texte : « Une réservation a été retirée par un admin. » | Fil ; push | Désactiver le push sur l'appareil |
+| Règles de validation | Une demande attend une confirmation | Les personnes que la règle désigne (fil, **À décider**) ; le push va seulement au membre concerné par la demande, jamais à celui qui l'a faite, donc les validateurs ne reçoivent un push que s'ils sont ce membre. Texte : « Quelqu'un attend votre confirmation. » | Fil, cloche ; push | Désactiver le push sur l'appareil |
+| Réservations | Un administrateur annule la réservation de quelqu'un d'autre | Le membre déplacé, et chaque administrateur et propriétaire actif sauf celui qui a agi. Texte : « Une réservation a été retirée par un admin. » | Fil ; push | Désactiver le push sur l'appareil |
+| Réservations | La personne qui gère les réservations change la place ou les horaires de la réservation de quelqu'un d'autre | Le membre qui la détient. Texte : « Une de vos réservations a été modifiée. » | Fil ; push | Désactiver le push sur l'appareil |
 | Relances de paiement | Une facture a dépassé son échéance et un niveau de relance arrive à terme | Le membre concerné par la facture. La facture d'un propriétaire revient au propriétaire. Texte : « Une relance de paiement vous attend. » | Alerte dans le fil ; push | Désactiver le push sur l'appareil |
 | Notifications entre membres | Un nouveau message | Message direct : le destinataire. Groupe : les participants sauf l'expéditeur. Une conversation mise en sourdine par un membre reste silencieuse pour lui. Texte : « Vous avez un nouveau message. » | Messages, cloche ; push | Couper, épingler ou archiver une conversation ; désactiver le push |
 | Mentions dans les messages | Un message de groupe nomme quelqu'un | Les personnes nommées, même dans une conversation en sourdine. Texte : « Vous avez été mentionné·e dans une conversation. » | Messages ; push | Désactiver le push |
@@ -1945,7 +1947,7 @@ Faites-le dans un espace de test (voir [une répétition sans risque](#une-rép�
 
 1. Message : depuis le compte membre, écrivez au propriétaire dans [Messages](https://fdittgen-png.github.io/deskilo/#/me?tab=messages). Sur le compte propriétaire, la cloche le compte et la conversation apparaît comme non lue. Ouvrez-la : le message du membre affiche un accusé de lecture.
 2. Mention : dans une conversation de groupe, nommez le propriétaire (la fonction de mentions de la messagerie doit être activée). Si le push est configuré, le téléphone du propriétaire affiche « Vous avez été mentionné·e dans une conversation. »
-3. Décision : en tant que membre, demandez la suppression d'une réservation passée (la fonction **Demandes de suppression de réservation** doit être activée). Le propriétaire la voit sous **En attente de votre confirmation** dans [Événements](https://fdittgen-png.github.io/deskilo/#/events) ; répondez-y et regardez le fil du membre changer.
+3. Décision : en tant que membre, demandez la suppression d'une réservation passée (la fonction **Demandes de suppression de réservation** doit être activée). Le propriétaire la voit sous **À décider** dans [Événements](https://fdittgen-png.github.io/deskilo/#/events) ; répondez-y et regardez le fil du membre changer.
 4. Retrait : en tant que propriétaire, retirez une réservation à venir du membre. Le fil du membre l'affiche, et un téléphone avec push affiche « Une réservation a été retirée par un admin. »
 5. Rappel : en tant que membre, réservez une place qui commence dans environ 20 minutes (une réservation qui commence dans moins de 15 minutes n'a pas de rappel). Environ 15 minutes avant le début, le téléphone du membre affiche le rappel d'enregistrement.
 6. Relance de paiement : avec **Relances de paiement** activé, activez **Relances automatiques** dans les règles de relance avec un délai court avant la première relance, émettez une facture d'essai qui a un délai de paiement, attendez que le délai passe, puis ouvrez les Finances en tant que propriétaire ou copropriétaire ; le fil du membre affiche l'alerte.
@@ -2362,7 +2364,7 @@ Vous voulez une courte habitude qui garde l'espace cohérent, en dix minutes à 
 **Étapes**
 
 1. Ouvrez **Mise en place de cet espace**. Chaque domaine indique toujours **Prêt**, ou **Sans objet ici**, ou est mis de côté volontairement.
-2. Ouvrez [Événements](https://fdittgen-png.github.io/deskilo/#/events). **En attente de votre confirmation** est vide ou presque, et aucun membre n'est resté **En attente** plus d'un jour ou deux.
+2. Ouvrez [Événements](https://fdittgen-png.github.io/deskilo/#/events). **À décider** est vide ou presque, et aucun membre n'est resté **En attente** plus d'un jour ou deux.
 3. Recomptez l'équipe. Une personne partie ou mise en pause peut laisser une règle sans assez de validateurs. Voir [Éviter les demandes qui attendent pour toujours](#éviter-les-demandes-qui-attendent-pour-toujours).
 4. Clôturez le mois : les jours de fermeture sont saisis, l'assistant de clôture du mois est passé, les relances de paiement sont parties (automatiquement chaque matin, ou à l'ouverture des Finances là où la base n'a pas de planificateur). Voir [L'assistant de clôture du mois](Guide-utilisateur#lassistant-de-clôture).
 5. Faites l'export des données, et ouvrez **Fonctionnalités** pour vérifier qu'aucun processus ne demande d'attention après les changements du mois.

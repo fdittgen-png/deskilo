@@ -14,44 +14,103 @@ open_pr() { # $1 = batch
   local k=$1 h body
   git fetch -q origin --prune
   git rev-parse -q --verify "origin/int/v3-r$k" >/dev/null || { log "no int/v3-r$k"; return 1; }
-  if git diff --quiet origin/master "origin/int/v3-r$k"; then log "int/v3-r$k is empty; waiting for a READY"; return 1; fi
+  if [ -z "$(git diff --name-only origin/master..."origin/int/v3-r$k" | grep -v '^supabase/APPLIED.sha256$')" ]; then log "int/v3-r$k is empty; waiting for a READY"; return 1; fi
+  # 14 Dec (owner): fewer, fuller batches. The PR opens at >=5 items in int or 75 min after its first item,
+  # whichever comes first; migrations do not force an early batch. BATCH_MIN_ITEMS / BATCH_MAX_MIN override.
+  local items first age
+  items=$(grep -cE "MERGED .* → r$k " "$S/merge_queue.log")
+  first=$(grep -m1 -E "MERGED .* → r$k " "$S/merge_queue.log" | cut -c1-11)
+  age=0; [ -n "$first" ] && age=$(( ( $(date +%s) - $(date -j -f "%Y-%m-%d %H:%M" "$(date +%Y)-$first" +%s 2>/dev/null || date +%s) ) / 60 ))
+  # 14 Dec (owner deadline): a batch holding a PRIORITY_ITEMS item opens at once
+  local prio=0; [ -s "$S/PRIORITY_ITEMS" ] && grep -E "MERGED .* → r$k " "$S/merge_queue.log" | awk '{print $4}' | grep -qE -f "$S/PRIORITY_ITEMS" && prio=1
+  # 21 Dec 12:43 (coordinator): when the queue is idle (no refs/ready, no train in flight) nothing more is coming soon,
+  # so the batch opens after BATCH_IDLE_MIN (45) instead of BATCH_MAX_MIN (75)
+  local maxm=${BATCH_MAX_MIN:-75} idle=""
+  if [ -z "$(git ls-remote origin 'refs/ready/*' | head -1)" ] && ! awk -F'\t' '$4 ~ /^(running|dbcheck|dbgreen|dbpar)$/' "$S/trains.tsv" | grep -q .; then
+    maxm=${BATCH_IDLE_MIN:-45}; idle=" (queue idle)"; fi
+  if [ $prio = 0 ] && [ "$items" -lt "${BATCH_MIN_ITEMS:-5}" ] && [ "$age" -lt "$maxm" ]; then
+    log "batch $k holds $items item(s), first ${age} min ago: waits for ${BATCH_MIN_ITEMS:-5} items or $maxm min$idle"; return 1
+  fi
   h=$(git rev-parse "origin/int/v3-r$k")
   body=$S/pr_v3_r$k.md
+  # #4765: master holds earlier batches only as squashes, so origin/master..h listed every earlier batch's commits.
+  # The base is the previous batch's merged PR head: everything in it shipped before this batch.
+  local base=origin/master prevpr
+  prevpr=$(cat "$S/autopilot_pr_r$((k-1))" 2>/dev/null) && base=$(gh pr view "$prevpr" --json headRefOid --jq .headRefOid 2>/dev/null || echo origin/master)
+  git cat-file -e "$base^{commit}" 2>/dev/null || base=origin/master
   if [ ! -s "$body" ]; then
+    # The squash of the previous batch reaches r(N+1) through the bridge, and its body carries every Closes it
+    # shipped, so it would close those issues again (a reopened one too) and the list grew every batch.
+    # Only this batch's own commits count: a "v3 batch N:" subject is the squash of an earlier batch.
+    local own; own=$(git log --no-merges --format='%H %s' "$base".."$h" | grep -vE '^[0-9a-f]+ v3 batch [0-9]+:' | cut -d' ' -f1)
     { echo "v3 batch $k."; echo;
-      git log --no-merges --format='- %s' origin/master.."$h" | grep -vE '^- (Merge|chore\(int\)|record applied)' | sort -u | head -40
-      echo; git log --no-merges --format='%b' origin/master.."$h" | grep -oE '(Closes|Refs) #[0-9]+' | sort -u | tr '\n' ' '
+      [ -n "$own" ] && git log --no-walk=unsorted --format='- %s' $own | grep -vE '^- (Merge|chore\(int\)|record applied)' | sort -u | head -40
+      echo; [ -n "$own" ] && git log --no-walk=unsorted --format='%b' $own | grep -oE '(Closes|Refs) #[0-9]+' | sort -u | tr '\n' ' '
       echo; echo; echo "The lanes ran their quick rule checks and touched tests; CI runs the whole suite."; } > "$body"
+  fi
+  # 13 Dec (owner): a batch's squash must never revert what landed on master meanwhile (direct README commits did):
+  # merge master into the batch first; a conflict stops and is logged for the Lead
+  if ! git merge-base --is-ancestor origin/master "$h"; then
+    local W; W=$(mktemp -d "${TMPDIR:-/tmp}/ap_sync.XXXX"); rmdir "$W"; git worktree add -q --detach "$W" "$h" || return 2
+    if (cd "$W" && git merge -q --no-edit origin/master -m "merge master into batch $k before its PR" >/dev/null 2>&1); then
+      h=$(git -C "$W" rev-parse HEAD); git push -q origin "${h}:refs/heads/int/v3-r$k" && log "batch $k: master merged in before the PR (${h:0:10})"
+    else log "batch $k: master does not merge cleanly into the batch; Lead resolves"; git -C "$W" merge --abort 2>/dev/null; git worktree remove --force "$W"; return 2; fi
+    git worktree remove --force "$W"
+    [ -z "$(git diff --name-only origin/master..."$h" | grep -v '^supabase/APPLIED.sha256$')" ] && { log "batch $k: nothing of its own once master is in; waiting for a READY"; return 1; }
   fi
   git push -q origin "${h}:refs/heads/milestone/v3-r$k" 2>/dev/null
   PR=$(gh pr create --base master --head "milestone/v3-r$k" --title "v3 batch $k: $(head -1 "$body" | sed 's/^v3 batch [0-9]*: *//' | cut -c1-200)" --body-file "$body" | tail -1 | grep -oE '[0-9]+$')
   [ -n "$PR" ] || { log "PR create failed for r$k"; return 2; }
   git ls-remote --exit-code -q origin "refs/heads/int/v3-r$((k+1))" >/dev/null || git push -q origin "${h}:refs/heads/int/v3-r$((k+1))" 2>/dev/null
   log "OPENED batch $k PR #$PR at ${h:0:10}; int/v3-r$((k+1)) started"
+  # 23 Dec (coordinator): a browser walk of this batch, beside the PR; nothing waits for it. Its last line says GREEN or RED
+  bash "$S/walk_batch.sh" "$k" "$h" >> "$S/walk_batch.log" 2>&1 &
   echo "$PR" > "$S/autopilot_pr_r$k"
 }
 while :; do
   PR=$(gh pr list --state open --head "milestone/v3-r$N" --json number,isCrossRepository --jq '[.[]|select(.isCrossRepository|not)][0].number // empty')
-  if [ -z "$PR" ]; then open_pr "$N" || { sleep 300; continue; }; PR=$(cat "$S/autopilot_pr_r$N"); fi
+  if [ -z "$PR" ]; then open_pr "$N" || { sleep 120; continue; }; PR=$(cat "$S/autopilot_pr_r$N"); fi
   head=$(gh pr view "$PR" --json headRefOid --jq .headRefOid)
   # only a same-repository PR whose head is this batch's own int head is merged
   git fetch -q origin
   trusted=$(git rev-parse -q --verify "origin/int/v3-r$N")
   meta=$(gh pr view "$PR" --json isCrossRepository,headRepositoryOwner --jq '"\(.isCrossRepository) \(.headRepositoryOwner.login)"')
   owner=$(gh repo view --json owner --jq .owner.login)
+  # 13 Dec: a queue merge can land on int in the moment the PR opens; when the PR head is an ancestor of int (a pure
+  # fast-forward of the same batch), move the milestone to int's head instead of stopping
+  if [ "$meta" = "false $owner" ] && [ "$head" != "$trusted" ] && git merge-base --is-ancestor "$head" "$trusted"; then
+    git push -q origin "${trusted}:refs/heads/milestone/v3-r$N" && log "batch $N PR #$PR: int moved ahead (${head:0:10} → ${trusted:0:10}), milestone fast-forwarded"
+    sleep 20; continue
+  fi
   [ "$meta" = "false $owner" ] && [ "$head" = "$trusted" ] || { log "UNTRUSTED batch $N PR #$PR: $meta, head ${head:0:10}, int ${trusted:0:10}"; exit 1; }
   log "watching batch $N PR #$PR at ${head:0:10}"
   bash "$S/watch_pr.sh" "$PR" > "$S/autopilot_watch_r$N.log" 2>&1; w=$?
   if [ "$w" = 1 ] && [ ! -e "$S/autopilot_rerun_r$N" ]; then
     run=$(gh pr checks "$PR" --json link,state --jq '[.[]|select(.state=="FAILURE")|.link]|first' | grep -oE "runs/[0-9]+" | cut -d/ -f2)
-    if [ -n "$run" ] && gh run view "$run" --log-failed 2>/dev/null | grep -q "did not finish (cancelled"; then
-      touch "$S/autopilot_rerun_r$N"; gh run rerun "$run" --failed && { log "batch $N: a job hit its time limit; rerun once"; sleep 120; continue; }
+    # 9 Dec: the runner's Docker port clash (address already in use / container networking) is infrastructure, too
+    # --log-failed misses the Docker start error; read each failed job's own log through the API
+    infra=0; for j in $(gh run view "$run" --json jobs --jq '.jobs[]|select(.conclusion=="failure")|.databaseId' 2>/dev/null); do
+      gh api "repos/{owner}/{repo}/actions/jobs/$j/logs" 2>/dev/null | grep -qE "did not finish \(cancelled|address already in use|failed to set up container networking|runner has received a shutdown signal" && infra=1; done
+    if [ -n "$run" ] && { [ $infra = 1 ] || gh run view "$run" --log-failed 2>/dev/null | grep -q "did not finish (cancelled"; }; then
+      touch "$S/autopilot_rerun_r$N"; gh run rerun "$run" --failed && { log "batch $N: a job hit its time limit or a runner's Docker port clash; rerun once"; sleep 120; continue; }
     fi
   fi
-  [ "$w" = 0 ] || { log "RED batch $N PR #$PR (watch exit $w)"; tail -8 "$S/autopilot_watch_r$N.log"; exit 1; }
+  # 9 Dec (strategy): a red no longer stops the pipeline. Log it, then wait for the Lead's fix (a new head) and watch
+  # again; the process never needs a restart.
+  if [ "$w" != 0 ]; then
+    log "RED batch $N PR #$PR at ${head:0:10} (watch exit $w); waiting for a new head"; tail -8 "$S/autopilot_watch_r$N.log"
+    # wake on a new head OR on a rerun (a check goes back to pending/queued on the same head)
+    while [ "$(gh pr view "$PR" --json headRefOid --jq .headRefOid 2>/dev/null)" = "$head" ] \
+      && [ "$(gh pr checks "$PR" --json state --jq '[.[]|select(.state=="PENDING" or .state=="QUEUED" or .state=="IN_PROGRESS")]|length' 2>/dev/null)" = 0 ]; do sleep 90; done
+    log "batch $N head moved or a rerun started; watching again"; continue
+  fi
   now=$(gh pr view "$PR" --json headRefOid --jq .headRefOid)
   [ "$now" = "$head" ] || { log "head moved during checks; watching again"; continue; }
-  gh pr merge "$PR" --squash --match-head-commit "$head" || { log "MERGE FAILED #$PR"; exit 1; }
+  # The squash commit text is the curated PR body, not GitHub's default (every commit message):
+  # a reverted item's own "Closes #N" rode in through its commit text and closed its issue anyway.
+  bf="$S/autopilot_squash_body_r$N.md"; gh pr view "$PR" --json body --jq .body > "$bf" 2>/dev/null
+  [ -s "$bf" ] || { log "EMPTY PR BODY #$PR: not merging without the curated body"; exit 1; }
+  gh pr merge "$PR" --squash --match-head-commit "$head" --body-file "$bf" || { log "MERGE FAILED #$PR"; exit 1; }
   log "MERGED batch $N PR #$PR"
   ALLOW_OTHER=1 MS=v3 bash "$S/after_merge.sh" "$N" "$PR" > "$S/autopilot_after_r$N.log" 2>&1 || { log "AFTER_MERGE $N stopped"; tail -6 "$S/autopilot_after_r$N.log"; exit 1; }
   grep -q "AFTER_MERGE $N DONE" "$S/autopilot_after_r$N.log" || { log "AFTER_MERGE $N incomplete"; tail -6 "$S/autopilot_after_r$N.log"; exit 1; }

@@ -1,9 +1,10 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #3550 (0709): a kind proposes features through its profile. Coworking
--- proposes nothing; the four other kinds switch the places off. A profile
+-- proposes its places; the six other kinds switch them off. A profile
 -- names registered flags only, each with a boolean: a typo or a non-boolean
 -- is refused when written. Every key of every seeded profile is registered.
--- Rolled back.
+-- What a profile holds beside the places is proved by the first day of each
+-- kind (975) and by the file the Demo reads. Rolled back.
 begin;
 select plan(7);
 
@@ -16,8 +17,8 @@ exception when others then return sqlerrm;
 end;
 $$;
 
-select is((select feature_profile from public.business_kinds where code = 'coworking'),
-          '{"placeBooking": true}'::jsonb, 'coworking proposes its places: switching back to it restores them (1076, #4619)');
+select is((select feature_profile -> 'placeBooking' from public.business_kinds where code = 'coworking'),
+          'true'::jsonb, 'coworking proposes its places: switching back to it restores them (1076, #4619)');
 select is((select count(*)::int from public.business_kinds
             where code in ('studio', 'practice', 'salon', 'freelancer', 'shop', 'service')
               and feature_profile -> 'placeBooking' = 'false'::jsonb),

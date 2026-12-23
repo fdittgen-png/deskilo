@@ -44,6 +44,7 @@ const _newLine = StandaloneLine(description: '', quantity: '', unitCode: lineUni
 class StandaloneLineForm {
   StandaloneLineForm({StandaloneLine? from})
     : _from = from,
+      rental = from != null && from.isRental ? from : null,
       lineId = from?.lineId,
       unit = (from ?? _newLine).unitCode,
       gross = (from ?? _newLine).grossPrice,
@@ -66,6 +67,9 @@ class StandaloneLineForm {
 
   /// The line this form was opened with: what it does not edit (the supply kind, the base quantity) is kept as it was.
   final StandaloneLine? _from;
+
+  /// The line of a rental, which is shown as the server wrote it and has no field; null for a line a person writes.
+  StandaloneLine? rental;
 
   /// #4442 -- the business's own units the line may also be sold in (kilometres, a drum of cable): set by the editor that shows them.
   List<LineUnit> offered = const [];
@@ -169,6 +173,10 @@ class StandaloneLineForm {
   /// Whether the line sells something of the catalogue, which may have a configured price.
   bool get sells => itemId != null || serviceId != null;
 
+  /// Whether nobody wrote anything in the line: the empty one a document starts with.
+  bool get isUntouched =>
+      rental == null && !sells && [description, quantityField, price].every((field) => field.text.trim().isEmpty);
+
   /// The price in the field as decimal text, typed in [locale]; what was typed when it is no number.
   String priceText(String locale) => decimalTextFromInput(price.text, locale: locale) ?? price.text.trim();
 
@@ -209,7 +217,9 @@ class StandaloneLineForm {
     lineNo.dispose();
   }
 
+  /// The line as the fields say it; the line of a rental as it was read, under the identity it has now.
   StandaloneLine toLine(BuildContext context) {
+    if (rental case final read?) return read.withLineId(lineId);
     final locale = appFormatOf(context).locale;
     final from = _from;
     final chosen = units.where((u) => u.code == unit).firstOrNull ?? LineUnit(code: unit);
@@ -240,6 +250,8 @@ bool attachLineIds(List<StandaloneLineForm> forms, List<StandaloneLine> answered
   if (answered.length != forms.length) return false;
   for (final (i, line) in answered.indexed) {
     forms[i].lineId = line.lineId;
+    // the server wrote the line of a rental anew: what it says now is what is shown
+    if (forms[i].rental != null && line.isRental) forms[i].rental = line;
   }
   return true;
 }

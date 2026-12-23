@@ -44,6 +44,7 @@ import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
 import 'invoice_original_document.dart';
 import 'invoice_pdf_actions.dart';
+import 'sent_invoice.dart';
 import 'widgets/e_invoice_sheet.dart';
 import 'widgets/einvoice_environment_picker.dart';
 import 'widgets/einvoice_today_values.dart';
@@ -168,13 +169,15 @@ Future<({List<int> bytes, String fileName})> _channelXmlFile(
 Future<void> exportEInvoice(
   BuildContext context,
   WidgetRef ref,
-  Invoice invoice, {
+  Invoice shown, {
   required String countryCode,
 }) =>
     // #3742 — the document's policies are read first, under the print guard.
     printOrRetry(context, 'einvoice export', () async {
       await readDocumentPolicies(ref);
       if (!context.mounted) return;
+    final invoice = await SentInvoice(context, ref).of(shown);
+    if (invoice == null || !context.mounted) return;
     // Read once, before the sheet opens: the readiness verdict and the route
     // state this reference; without it the person is told, not left with a
     // dead tap (#3403).

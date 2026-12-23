@@ -122,6 +122,8 @@ class InvoiceSummaryCard extends StatelessWidget {
               StatusChip(
                 label: statusWordsOf(l, format, r, status, today),
                 tone: statusToneOf(status.kind),
+                // Due today with a part paid is long: it wraps, never cut.
+                whole: true,
               ),
             ],
           ),
@@ -158,6 +160,19 @@ class InvoiceLinesCard extends StatelessWidget {
 
   final Invoice invoice;
 
+  /// Says that the amounts shown include the tax, in the word of the invoice's
+  /// own tax; null when no line shows more than its price before tax.
+  String? _taxInside(AppLocalizations l) {
+    final inside = invoice.lines.any(
+      (line) => line.amountCents != (line.netCents ?? line.authoritativeNetCents),
+    );
+    if (!inside) return null;
+    // Only a sales-tax document keeps the price before tax on its lines.
+    return invoice.lines.any((line) => line.netCents != null)
+        ? l.invoicePageAmountsWithSalesTax
+        : l.invoicePageAmountsWithVat;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -171,6 +186,12 @@ class InvoiceLinesCard extends StatelessWidget {
         spacing: AppSpacing.sm,
         children: [
           KitLabel(l.invoicePageInvoiced),
+          if (_taxInside(l) case final words?)
+            Text(
+              words,
+              key: const ValueKey('invoice-page-tax-inside'),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           for (final line in invoice.lines)
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -376,7 +397,7 @@ class InvoiceMoreMenu extends ConsumerWidget {
     final r = receivable;
     final matches = ref.watch(invoiceMatchesProvider).value;
     final match = matches?[invoice.id];
-    final all = ref.watch(invoicesProvider).value;
+    final all = ref.watch(shownInvoicesProvider).value;
     final open =
         r != null &&
         r.stage == ReceivableStage.open &&
@@ -436,7 +457,7 @@ class InvoiceMoreMenu extends ConsumerWidget {
   }) async {
     if (!on && !(await ref.read(creditNotesSwitchOnProvider)?.call(context, ref) ?? false)) return;
     if (!context.mounted) return;
-    await InvoiceCreditNoteSheet(context, ref, invoice, all).show();
+    await InvoiceCreditNoteSheet(context, invoice, all).show();
   }
 
   /// The entries in their worded sections; a header has no action.

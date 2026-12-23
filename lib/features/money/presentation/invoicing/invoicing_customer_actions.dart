@@ -9,15 +9,21 @@
 // The customer's one action (remind, match, confirm) runs on the reads as
 // they are when it is pressed, from the home's row and from the customer's
 // page alike.
+//
+// The payments of a customer that wait for an invoice are a page too,
+// `/invoices/to-match/<id>`, at every width: its two panes need the whole
+// work area, so it is never drawn beside the list.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
-import '../../../../core/ui/app_dialog.dart';
+import '../../../../core/navigation/page_spec.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
-import '../../../../core/ui/open_modal.dart';
+import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/scoped_messenger.dart';
 import '../../application/receivables.dart';
 import '../../providers/money_providers.dart';
@@ -59,20 +65,10 @@ class CustomerActions {
   final BuildContext context;
   final WidgetRef ref;
 
-  /// The payments [customerId] made that no invoice has taken, each with the
-  /// open invoices of the business's currency it could settle; full screen,
-  /// with its own messenger.
-  Future<void> paymentsToMatch(String customerId) => showAppDialog<void>(
-    context: context,
-    builder: (_) => AppDialog.fullscreen(
-      child: ScopedMessenger(
-        child: PaymentsToMatchScreen(
-          currency: ref.read(invoicingBusinessProvider).currency,
-          customerId: customerId,
-        ),
-      ),
-    ),
-  );
+  /// The payments [customerId] made that no invoice has taken, at their
+  /// address; ends when the person comes back.
+  Future<void> paymentsToMatch(String customerId) =>
+      context.push<void>(Routes.paymentsToMatch(Uri.encodeComponent(customerId)));
 
   /// Runs [customerId]'s [action] on their oldest invoice it concerns.
   /// Nobody is reminded while who holds money is not known; money held
@@ -92,7 +88,7 @@ class CustomerActions {
         ? ReminderMode.automatic
         : ReminderMode.byHand;
     final id = _oldestConcerned(receivables, customerId, action, mode);
-    final invoices = ref.read(invoicesProvider).value ?? const []; // empty-ok: the receivables above were read from these invoices
+    final invoices = ref.read(shownInvoicesProvider).value ?? const []; // empty-ok: the receivables above were read from these invoices
     final invoice = invoices.where((i) => i.id == id).firstOrNull;
     if (invoice == null || !context.mounted) return;
     switch (action) {
@@ -107,6 +103,72 @@ class CustomerActions {
   }
 }
 
+/// The payments of the customer [customerId] that wait for an invoice, on the
+/// current reads: what `/invoices/to-match/<id>` shows.
+class CustomerPaymentsToMatch extends ConsumerWidget {
+  const CustomerPaymentsToMatch({super.key, required this.customerId});
+
+  final String customerId;
+
+  /// Opens the page over the full-screen task [task] stands in (the reminder
+  /// queue), which has no address: Back returns to it as it was left. What
+  /// the page says is said there and goes with it.
+  static Future<void> openOver(BuildContext task, String customerId) =>
+      openOverTask<void>(
+        task,
+        (_) => ScopedMessenger(
+          child: CustomerPaymentsToMatch(customerId: customerId),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final title = context.l10n.paymentMatchTitle;
+    final business = ref.watch(invoicingBusinessProvider);
+    // A reload of the address is here before the business is read.
+    if (business.id.isEmpty) {
+      return Scaffold(
+        appBar: pageBar(context, title: title),
+        body: const LoadingView(),
+      );
+    }
+    if (!_customerKnown(ref, customerId)) {
+      return _Unreadable(bar: pageBar(context, title: title));
+    }
+    return PaymentsToMatchScreen(
+      currency: business.currency,
+      customerId: customerId,
+    );
+  }
+}
+
+/// Whether the reader has an invoice of [customerId]; true while the invoices
+/// are not read, so that nobody is called unknown too early.
+bool _customerKnown(WidgetRef ref, String customerId) =>
+    ref
+        .watch(invoicingReceivablesProvider)
+        ?.any((r) => r.customerId == customerId) ??
+    true;
+
+/// The page of an address whose customer does not exist or may not be read:
+/// it says so under its [bar].
+class _Unreadable extends StatelessWidget {
+  const _Unreadable({required this.bar});
+
+  final PreferredSizeWidget bar;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: bar,
+    body: Center(
+      child: Text(
+        context.l10n.searchRecordUnreadable,
+        key: const ValueKey('search-record-unreadable'),
+      ),
+    ),
+  );
+}
+
 /// The customer [customerId] at their address, on the current reads.
 class CustomerRecord extends ConsumerWidget {
   const CustomerRecord({super.key, required this.customerId, this.onClose});
@@ -118,22 +180,12 @@ class CustomerRecord extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final receivables = ref.watch(invoicingReceivablesProvider);
-    final known =
-        receivables == null ||
-        receivables.any((r) => r.customerId == customerId);
-    if (!known) {
-      return Scaffold(
-        appBar: switch (onClose) {
+    if (!_customerKnown(ref, customerId)) {
+      return _Unreadable(
+        bar: switch (onClose) {
           final close? => recordPaneBar(context, title: context.l10n.featureInvoicing, onClose: close, closeKey: const ValueKey('customer-page-close')),
           null => pageBar(context, title: context.l10n.featureInvoicing),
         },
-        body: Center(
-          child: Text(
-            context.l10n.searchRecordUnreadable,
-            key: const ValueKey('search-record-unreadable'),
-          ),
-        ),
       );
     }
     return LiveCustomerPage(

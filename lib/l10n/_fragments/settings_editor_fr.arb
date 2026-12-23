@@ -28,11 +28,11 @@
   "@settingGroupDunning": {
     "description": "#2484 settings: Settings group title."
   },
-  "settingLabelDunningFirstAfterDays": "Jours avant une première relance",
+  "settingLabelDunningFirstAfterDays": "Jours pour payer avant la première relance",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
-  "settingHintDunningFirstAfterDays": "Jours après l'émission avant qu'une première relance soit proposée, et avant l'échéance d'une facture sans conditions de paiement.",
+  "settingHintDunningFirstAfterDays": "Jours après l'émission au bout desquels une facture sans conditions de paiement arrive à échéance. La première relance est proposée le lendemain.",
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },

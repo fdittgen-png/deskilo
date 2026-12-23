@@ -40,7 +40,7 @@ void main() {
       expect(off.copyWith(automatic: false).hashCode, off.hashCode);
     });
 
-    test('dueReminderLevel is the sweep\'s clock: first delay from issue, '
+    test('dueReminderLevel is the sweep\'s clock: the day after the term, '
         'then between-days from the previous reminder, never past levels',
         () {
       const rules = DunningRules(levels: 2, betweenDays: 7);
@@ -49,17 +49,18 @@ void main() {
           dueReminderLevel(
             issuedAt: issued,
             reminderCount: count,
-            lastReminderAt: last,
+            lastReminderOn: last,
             rules: rules,
             at: (now: now, today: _day(now)),
           );
-      expect(due(DateTime(2026, 8, 14)), isNull);
-      expect(due(DateTime(2026, 8, 15)), 1);
-      expect(due(DateTime(2026, 8, 20), count: 1, last: DateTime(2026, 8, 15)),
+      // The term of 14 days ends on the 15th: due today, no reminder.
+      expect(due(DateTime(2026, 8, 15)), isNull);
+      expect(due(DateTime(2026, 8, 16)), 1);
+      expect(due(DateTime(2026, 8, 21), count: 1, last: DateTime(2026, 8, 16)),
           isNull);
-      expect(due(DateTime(2026, 8, 22), count: 1, last: DateTime(2026, 8, 15)),
+      expect(due(DateTime(2026, 8, 23), count: 1, last: DateTime(2026, 8, 16)),
           2);
-      expect(due(DateTime(2026, 9, 30), count: 2, last: DateTime(2026, 8, 22)),
+      expect(due(DateTime(2026, 9, 30), count: 2, last: DateTime(2026, 8, 23)),
           isNull);
     });
   });

@@ -439,6 +439,7 @@ extension DictionaryLabels on AppLocalizations {
   String setupNotificationsEvent(String event) => switch (event) {
     'pending_request' => setupNotificationsEventPendingRequest,
     'reservation_cancelled' => setupNotificationsEventReservationCancelled,
+    'reservation_changed' => setupNotificationsEventReservationChanged,
     'check_in' => setupNotificationsEventCheckIn,
     'member_note' => setupNotificationsEventMemberNote,
     'member_mention' => setupNotificationsEventMemberMention,

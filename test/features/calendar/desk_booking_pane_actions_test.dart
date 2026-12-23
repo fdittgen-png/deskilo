@@ -92,13 +92,14 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('someone else\'s booking has no actions row in the pane', (
+  testWidgets('someone else\'s booking that has begun gets a later end or is cancelled in the '
+      'pane by the desk', (
     tester,
   ) async {
     await _open(tester, _theirs);
     expect(find.byKey(const ValueKey('desk-pane-edit')), findsNothing);
-    expect(_cancel, findsNothing);
-    expect(find.byKey(const ValueKey('desk-pane-extend')), findsNothing);
+    expect(_cancel, findsOneWidget);
+    expect(find.byKey(const ValueKey('desk-pane-extend')), findsOneWidget);
   });
 
   testWidgets('#4054 — the own booking\'s actions stand each as a button, '
@@ -113,8 +114,8 @@ void main() {
     expect(find.text('Change, cancel or show on plan'), findsNothing);
   });
 
-  testWidgets('#4054 — someone else\'s booking offers one button: Show on '
-      'plan', (tester) async {
+  testWidgets('#4054 — someone else\'s booking offers the desk Cancel, another '
+      'end and Show on plan', (tester) async {
     await _open(tester, _theirs);
     final buttons = find.descendant(
       of: find.byType(DeskBookingPane),
@@ -124,7 +125,7 @@ void main() {
     );
     expect(
       [for (final e in buttons.evaluate()) (e.widget.key! as ValueKey<String>).value],
-      ['desk-pane-show-on-plan'],
+      ['desk-pane-cancel', 'desk-pane-extend', 'desk-pane-end-early', 'desk-pane-show-on-plan'],
     );
   });
 

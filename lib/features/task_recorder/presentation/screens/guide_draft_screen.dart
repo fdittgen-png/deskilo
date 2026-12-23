@@ -147,7 +147,9 @@ class _GuideDraftScreenState extends ConsumerState<GuideDraftScreen> {
         ? null
         : guideStepRoute(_steps, at ?? _steps.first);
     Navigator.of(context).popUntil((route) => route.isFirst);
-    if (router != null && route != null) router.go(route);
+    // Of a record page the list opens: the reader chooses the record.
+    final entry = route == null ? null : guideEntryOf(route);
+    if (router != null && entry != null) router.go(entry);
   }
 
   /// Puts the draft in the library: a new guide, or the changes of the

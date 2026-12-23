@@ -18,7 +18,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/l10n/context_l10n.dart';
 import '../core/navigation/list_detail_route.dart';
-import '../features/money/providers/money_providers.dart';
+import '../features/money/providers/recorded_invoices.dart';
 import '../features/money/providers/supplier_providers.dart';
 import '../features/search/domain/search_result.dart';
 import '../features/search/presentation/search_palette.dart';
@@ -250,7 +250,7 @@ class _InvoiceSource implements SearchSource {
 
   @override
   Future<List<SearchResult>> search(String query) async => [
-    for (final i in await _ref.read(invoicesProvider.future))
+    for (final i in await _ref.read(shownInvoicesReadProvider))
       if (searchMatches(query, [i.number, i.clientName]))
         SearchResult(
           id: 'invoice:${i.id}',
@@ -278,7 +278,7 @@ class _CustomerSource implements SearchSource {
   Future<List<SearchResult>> search(String query) async {
     final seen = <String>{};
     return [
-      for (final i in await _ref.read(invoicesProvider.future))
+      for (final i in await _ref.read(shownInvoicesReadProvider))
         if (seen.add(i.memberId) && searchMatches(query, [i.clientName]))
           SearchResult(
             id: 'customer:${i.memberId}',

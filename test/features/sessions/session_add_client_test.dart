@@ -16,6 +16,7 @@ import 'package:deskilo/features/sessions/domain/session_roster.dart';
 import 'package:deskilo/features/sessions/presentation/session_add_client_sheet.dart';
 import 'package:deskilo/features/sessions/providers/client_booking_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_booking_providers.dart' show sessionClientsPortProvider;
+import 'package:deskilo/features/sessions/providers/session_course_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -25,6 +26,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import 'course_screen_kit.dart';
 
 const _yin = 'yin';
 const _phone = Size(390, 844);
@@ -113,6 +115,7 @@ Future<_Stage> _pump(
   int price = 1800,
   int passes = 0,
   Set<WorkspacePermission>? held,
+  FakeCourses? courses,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -141,10 +144,11 @@ Future<_Stage> _pump(
     ProviderScope(
       overrides: [
         ...standardTestOverrides(sessionRoster: s.roster),
-        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy)),
         sessionClientsPortProvider.overrideWithValue(_Clients()),
         clientBookingPortProvider.overrideWithValue(s.desk),
         if (held != null) myPermissionsProvider.overrideWithValue(held),
+        if (courses != null) sessionCoursePortProvider.overrideWithValue(courses),
       ],
       child: const DeskiloApp(),
     ),
@@ -203,6 +207,21 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('a date of a course: the client is booked into the whole course, or added to this date alone', (tester) async {
+    final courses = FakeCourses(testCourse(first: _yin), const [
+      CourseBooked(enrolmentId: 'e1', sessions: 6, currency: 'GBP'),
+    ]);
+    final s = await _pump(tester, courses: courses);
+    await _choose(tester);
+    expect(_submit, findsOneWidget, reason: 'one evening alone stays possible');
+    await _tap(tester, _key('add-client-course'));
+    expect(_line(tester, 'course-for'), 'For Camille Roux');
+    await _tap(tester, _key('course-submit'));
+    expect((courses.booked.single.member, courses.booked.single.minor), ('camille', 9000));
+    expect(_submit, findsNothing, reason: 'nothing is left to add');
+    expect(s.places, isEmpty);
+  });
 
   testWidgets('with the check-in open it books and checks in now', (tester) async {
     final s = await _pump(tester, ahead: const Duration(minutes: 10));

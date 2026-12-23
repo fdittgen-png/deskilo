@@ -6,6 +6,7 @@
 // server's own refusals (a stale revision, no right) come back as a closed
 // outcome of the command and are worded here, the sheet staying open.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/failure/problem_report.dart';
@@ -31,8 +32,8 @@ import 'billing_party_fields.dart';
 /// `paymentMethod` how the customer usually pays, which only an order reads
 /// (sales orders on), `partialDelivery` whether orders may be delivered to it in parts (goods deliveries on too), and
 /// `groups` the customer groups of the business, or why they could not be read. A new customer starts in the
-/// country of [business], the person's own. [heard] is told of a record refused as changed or gone, and of the subject
-/// id of the customer as soon as the server keeps it. Returns true when something was saved.
+/// country of [business], the person's own. [heard] is told of a record refused as changed or gone, with the scope of
+/// the open sheet to read it again through, and of the subject id of the customer as soon as the server keeps it. Returns true when something was saved.
 Future<bool> showBillingCustomerSheet(
   BuildContext context, {
   required BillingCustomerCommands commands,
@@ -46,7 +47,7 @@ Future<bool> showBillingCustomerSheet(
     bool partialDelivery,
     OfferedCustomerGroups groups,
   }) may,
-  ({VoidCallback onStale, ValueChanged<String> onSaved})? heard,
+  ({ValueChanged<WidgetRef> onStale, ValueChanged<String> onSaved})? heard,
 }) async {
   final l10n = context.l10n;
   final workspaceId = business.id;
@@ -65,18 +66,19 @@ Future<bool> showBillingCustomerSheet(
     onSaved: heard?.onSaved,
     readOnly: readOnly,
   );
-  final done = await showAppFormSheet(
+  final submitLabel = readOnly ? MaterialLocalizations.of(context).closeButtonLabel : l10n.commonSave;
+  final done = await showScopedFormSheet(
     context,
-    AppFormSheet(
+    (ref) => AppFormSheet(
       title: existing == null
           ? l10n.billingCustomerNewTitle
           : l10n.billingCustomerEditTitle,
-      submitLabel: readOnly ? MaterialLocalizations.of(context).closeButtonLabel : l10n.commonSave,
+      submitLabel: submitLabel,
       submitKey: ValueKey(readOnly ? 'billing-customer-read' : 'billing-customer-save'),
       onDispose: form.party.dispose,
       // the party's own problems, worded as the one identity form words them
       validate: readOnly ? null : () => form.party.problems(l10n),
-      onSubmit: readOnly ? () async => null : () => form.submit(l10n, commands, workspaceId),
+      onSubmit: readOnly ? () async => null : () => form.submit(ref, l10n, commands, workspaceId),
       builder: (context, refresh) => form.widgets(context, l10n, refresh),
     ),
   );
@@ -144,13 +146,15 @@ class _BillingCustomerForm {
   /// #4639 -- told when the server says the record changed or is gone: whoever
   /// opened the sheet reads the customers again, so opening it again shows
   /// the current record, not the one that was refused.
-  final VoidCallback? onStale;
+  final ValueChanged<WidgetRef>? onStale;
 
   /// Hears the subject id of the customer once the server keeps it.
   final ValueChanged<String>? onSaved;
 
-  /// Sends the draft; null when saved, else the sentence to show.
+  /// Sends the draft of the sheet open in [ref]; null when saved, else the
+  /// sentence to show.
   Future<String?> submit(
+    WidgetRef ref,
     AppLocalizations l10n,
     BillingCustomerCommands commands,
     String workspaceId,
@@ -165,7 +169,7 @@ class _BillingCustomerForm {
         cause: BillingCustomerRefusal(kind: BillingCustomerRefusalKind.stale || BillingCustomerRefusalKind.unknownCustomer),
       ),
     )) {
-      onStale?.call();
+      onStale?.call(ref);
     }
     if (outcome case CommandDone(value: final subjectId)) onSaved?.call(subjectId);
     // the usual method is its own command: sent once the identity is saved, for the customer it was saved as

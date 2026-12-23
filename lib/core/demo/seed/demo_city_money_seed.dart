@@ -48,14 +48,16 @@ String _memberAddress(String currency) => switch (currency) {
 };
 
 /// [words]: a coworking space's when not given (#3863: a practice names its
-/// own services).
+/// own services). [newcomer] is a member of last month, for whom no invoice of
+/// the years before is made.
 void seedCityMoney(
   DemoMoney money,
   FakeWorkspaceRepository workspace,
   CityMoneySpec spec, {
   CityMoneyWords? words,
   int priceLevelPercent = 100,
-}) => _CityMoney(money, workspace, spec, words, priceLevelPercent)..seed().._series();
+  String? newcomer,
+}) => _CityMoney(money, workspace, spec, words, priceLevelPercent, newcomer)..seed().._series();
 
 class _CityMoney {
   _CityMoney(
@@ -64,11 +66,15 @@ class _CityMoney {
     this.spec,
     this.words,
     this.priceLevelPercent,
+    this.newcomer,
   );
   final DemoMoney money;
   final FakeWorkspaceRepository workspace;
   final CityMoneySpec spec;
   final CityMoneyWords? words;
+
+  /// The member of last month, left out of the invoices made here.
+  final String? newcomer;
 
   /// #4130 -- the town's price level against the catalogue's base prices.
   final int priceLevelPercent;
@@ -112,7 +118,9 @@ class _CityMoney {
       ]);
     final members = [
       if (words?.billsOwner ?? true) workspace.myMember,
-      ...workspace.otherMembers,
+      // a client who came last month has no years of invoices behind them
+      for (final m in workspace.otherMembers)
+        if (m.id != newcomer) m,
     ];
     final hours = <(String, String), int>{};
     for (final booking in hourlyBookings) {
