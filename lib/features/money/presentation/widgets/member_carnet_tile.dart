@@ -24,7 +24,13 @@ class MemberCarnetTile extends ConsumerWidget {
   /// Asks which carnet, with its amount on the button, then sells it.
   Future<void> _sell(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
-    final productId = await showCarnetSale(context, ref);
+    final currency = ref.read(spaceCurrencyProvider);
+    if (currency == null) return;
+    final productId = await showCarnetSale(
+      context,
+      currency: currency,
+      chargesVat: ref.read(businessChargesVatProvider),
+    );
     if (productId == null || !context.mounted) return;
     if (await runGuarded(
       context,

@@ -2,10 +2,9 @@
 //
 // What a booking uses before it is made, against the rules the server counts and charges by.
 import 'package:deskilo/core/time/work_hours.dart';
+import 'package:deskilo/core/time/workspace_calendar.dart';
 import 'package:deskilo/features/money/domain/statement.dart';
 import 'package:deskilo/features/reservations/domain/booking_use.dart';
-import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
-import 'package:deskilo/features/workspace/domain/booking_policies.dart';
 import 'package:deskilo/features/workspace/domain/overage_policy.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -32,25 +31,30 @@ Statement _month({
   grantedHalfDays: granted,
 );
 
-/// A booking on 14 May 2026 of a place that uses half-days.
+/// A business in Paris that opens from 8 to 18.
+final _calendar = WorkspaceCalendar(
+  timezone: 'Europe/Paris',
+  openWeekdays: const [1, 2, 3, 4, 5],
+  workHours: const WorkHours(
+    startMinutes: 480,
+    halfBoundaryMinutes: 720,
+    endMinutes: 1080,
+    halfDayHours: 4,
+    fullDayHours: 8,
+  ),
+  closures: const [],
+);
+
+/// A booking on 14 May 2026, on the clock of the business, of a place that uses half-days.
 CountedBooking _at(int from, int to, {bool usesHalfDays = true}) =>
-    (start: DateTime(2026, 5, 14, from), end: DateTime(2026, 5, 14, to), usesHalfDays: usesHalfDays);
+    (start: _calendar.at(2026, 5, 14, from), end: _calendar.at(2026, 5, 14, to), usesHalfDays: usesHalfDays);
 
 void main() {
-  HalfDayCount count(BookingGranularity granularity, [OutsideHoursMode outside = OutsideHoursMode.charged]) => HalfDayCount(
-    granularity: granularity,
-    hours: const WorkHours(
-      startMinutes: 480,
-      halfBoundaryMinutes: 720,
-      endMinutes: 1080,
-      halfDayHours: 4,
-      fullDayHours: 8,
-    ),
-    outside: outside,
-  );
+  HalfDayCount count({required bool byTheHour, bool outsideIsFree = false}) =>
+      HalfDayCount(calendar: _calendar, byTheHour: byTheHour, outsideIsFree: outsideIsFree);
 
   test('a second booking of the same morning uses no further half-day', () {
-    final byHalf = count(BookingGranularity.halfDay);
+    final byHalf = count(byTheHour: false);
     expect(byHalf.added(_at(8, 12), const []), 1);
     expect(byHalf.added(_at(10, 11), [_at(8, 9)]), 0);
     expect(byHalf.added(_at(13, 17), [_at(8, 12)]), 1);
@@ -58,7 +62,7 @@ void main() {
   });
 
   test('by the hour a day counts its hours, two half-days at most', () {
-    final byHour = count(BookingGranularity.hours);
+    final byHour = count(byTheHour: true);
     expect(byHour.added(_at(8, 11), const []), 1);
     expect(byHour.added(_at(12, 13), [_at(8, 11)]), 0);
     expect(byHour.added(_at(8, 13), const []), 2);
@@ -66,9 +70,9 @@ void main() {
   });
 
   test('outside the working hours a booking counts by the rule of the business', () {
-    expect(count(BookingGranularity.flexible, OutsideHoursMode.free).added(_at(19, 20), const []), 0);
-    expect(count(BookingGranularity.flexible).added(_at(19, 20), const []), 1);
-    expect(count(BookingGranularity.flexible).added(_at(19, 20), [_at(8, 9)]), 0, reason: 'the day is used already');
+    expect(count(byTheHour: false, outsideIsFree: true).added(_at(19, 20), const []), 0);
+    expect(count(byTheHour: false).added(_at(19, 20), const []), 1);
+    expect(count(byTheHour: false).added(_at(19, 20), [_at(8, 9)]), 0, reason: 'the day is used already');
   });
 
   test('the plan first, with this booking counted in', () {

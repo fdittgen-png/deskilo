@@ -8616,14 +8616,20 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count demi-journées au-delà du plan',
-      one: '1 demi-journée au-delà du plan',
+      one: '$count demi-journée au-delà du plan',
     );
     return '$_temp0';
   }
 
   @override
   String bookingUseCarnet(int count, int left) {
-    return 'Utilise $count des $left demi-journées du carnet';
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left demi-journées du carnet',
+      one: '$left demi-journée du carnet',
+    );
+    return 'Utilise $count sur $_temp0';
   }
 
   @override
@@ -8633,7 +8639,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String bookingUseGranted(int count, int left) {
-    return 'Utilise $count des $left demi-journées supplémentaires';
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left demi-journées supplémentaires',
+      one: '$left demi-journée supplémentaire',
+    );
+    return 'Utilise $count sur $_temp0';
   }
 
   @override
@@ -8641,7 +8653,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String bookingUsePlan(int used, int included) {
-    return 'Dans le plan : $used demi-journées utilisées sur $included';
+    String _temp0 = intl.Intl.pluralLogic(
+      included,
+      locale: localeName,
+      other: '$included demi-journées',
+      one: '$included demi-journée',
+    );
+    return 'Dans le plan : $used sur $_temp0';
   }
 
   @override
@@ -10859,9 +10877,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get consumptionChooseService => 'Choisissez un service';
-
-  @override
-  String get consumptionMonth => 'Mois';
 
   @override
   String get consumptionNoServices => 'Aucun service actif à enregistrer.';
@@ -33007,9 +33022,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String negotiationActiveSince(String month) {
     return 'Vos conditions s\'appliquent depuis $month.';
   }
-
-  @override
-  String get negotiationAdd => 'Ajouter';
 
   @override
   String get negotiationAddService => 'Ajouter un service';

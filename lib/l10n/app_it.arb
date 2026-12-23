@@ -4492,11 +4492,11 @@
     }
   },
   "bookingUseBeyond": "{count, plural, one{1 mezza giornata oltre il piano} other{{count} mezze giornate oltre il piano}}",
-  "bookingUseCarnet": "Usa {count} di {left} mezze giornate del carnet",
+  "bookingUseCarnet": "Usa {count} di {left, plural, one{{left} mezza giornata del carnet} other{{left} mezze giornate del carnet}}",
   "bookingUseCharged": "Fuori dal piano: {amount}",
-  "bookingUseGranted": "Usa {count} di {left} mezze giornate extra",
+  "bookingUseGranted": "Usa {count} di {left, plural, one{{left} mezza giornata extra} other{{left} mezze giornate extra}}",
   "bookingUseNone": "Non usa altre mezze giornate",
-  "bookingUsePlan": "Nel piano: {used} di {included} mezze giornate usate",
+  "bookingUsePlan": "Nel piano: {used} di {included, plural, one{{included} mezza giornata usata} other{{included} mezze giornate usate}}",
   "bookingUseRefusedOfMember": "Quota mensile di mezze giornate raggiunta. Altre mezze giornate arrivano da un carnet o da un piano più grande, sulla pagina del socio.",
   "bookingWalkUpTodayError": "Un check-in spontaneo deve iniziare oggi.",
   "booksApplyFrom": "Applicare i conti dal {day}",
@@ -5595,7 +5595,6 @@
   "consumptionAddFor": "Aggiungi {price}",
   "consumptionAddForMember": "Aggiungi servizio per {name}",
   "consumptionChooseService": "Scelga un servizio",
-  "consumptionMonth": "Mese",
   "consumptionNoServices": "Nessun servizio attivo da registrare.",
   "consumptionOtherMonth": "Un altro mese",
   "consumptionRecorded": "Consumo registrato — in attesa di conferma.",
@@ -18079,10 +18078,6 @@
     "description": "#969 navigation style: navigationTitle"
   },
   "negotiationActiveSince": "Le sue condizioni si applicano da {month}.",
-  "negotiationAdd": "Aggiungi",
-  "@negotiationAdd": {
-    "description": "price table of a proposal: brings a row for the half-day beyond the plan or the discount"
-  },
   "negotiationAddService": "Aggiungi un servizio",
   "@negotiationAddService": {
     "description": "price table of a proposal: brings a row for a service or a package"

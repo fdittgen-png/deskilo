@@ -12844,10 +12844,10 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 half-day beyond the plan} other{{count} half-days beyond the plan}}'**
   String bookingUseBeyond(int count);
 
-  /// under a booking not made yet: what it takes of the half-days left on the carnets
+  /// under a booking not made yet: what it takes of the half-days left on the carnets; count is the share taken, the noun agrees with left [not a count: count]
   ///
   /// In en, this message translates to:
-  /// **'Uses {count} of {left} carnet half-days'**
+  /// **'Uses {count} of {left, plural, one{{left} carnet half-day} other{{left} carnet half-days}}'**
   String bookingUseCarnet(int count, int left);
 
   /// under a booking not made yet: what the half-days beyond the plan cost; amount arrives formatted, with the word on VAT
@@ -12856,10 +12856,10 @@ abstract class AppLocalizations {
   /// **'Outside the plan: {amount}'**
   String bookingUseCharged(String amount);
 
-  /// under a booking not made yet: what it takes of the extra half-days granted for the month
+  /// under a booking not made yet: what it takes of the extra half-days granted for the month; count is the share taken, the noun agrees with left [not a count: count]
   ///
   /// In en, this message translates to:
-  /// **'Uses {count} of {left} extra half-days'**
+  /// **'Uses {count} of {left, plural, one{{left} extra half-day} other{{left} extra half-days}}'**
   String bookingUseGranted(int count, int left);
 
   /// under a booking not made yet: its half-day is already used by another booking of the person
@@ -12868,10 +12868,10 @@ abstract class AppLocalizations {
   /// **'Uses no further half-day'**
   String get bookingUseNone;
 
-  /// under a booking not made yet: the half-days of the plan used this month with this booking
+  /// under a booking not made yet: the half-days of the plan used this month with this booking; used is the share taken, the noun agrees with included [not a count: used]
   ///
   /// In en, this message translates to:
-  /// **'Within the plan: {used} of {included} half-days used'**
+  /// **'Within the plan: {used} of {included, plural, one{{included} half-day used} other{{included} half-days used}}'**
   String bookingUsePlan(int used, int included);
 
   /// under a booking the desk is about to make: the plan of the member refuses it, and what to do next
@@ -16164,12 +16164,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a service'**
   String get consumptionChooseService;
-
-  /// Label of the line that names the month whose bill a service goes on.
-  ///
-  /// In en, this message translates to:
-  /// **'Month'**
-  String get consumptionMonth;
 
   /// Snackbar when the workspace offers no active services
   ///
@@ -50822,12 +50816,6 @@ abstract class AppLocalizations {
   /// **'Your deal applies since {month}.'**
   String negotiationActiveSince(String month);
 
-  /// price table of a proposal: brings a row for the half-day beyond the plan or the discount
-  ///
-  /// In en, this message translates to:
-  /// **'Add'**
-  String get negotiationAdd;
-
   /// price table of a proposal: brings a row for a service or a package
   ///
   /// In en, this message translates to:
@@ -50966,7 +50954,7 @@ abstract class AppLocalizations {
   /// **'Propose for validation'**
   String get negotiationSubmit;
 
-  /// price table of a proposal: the price of the tariff, where the deal of today has another
+  /// price table of a proposal: the price of the tariff, where the deal of today has another; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Tariff {amount}'**

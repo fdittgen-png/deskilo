@@ -8588,7 +8588,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String bookingUseCarnet(int count, int left) {
-    return 'Usa $count de $left medias jornadas del bono';
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left medias jornadas del bono',
+      one: '$left media jornada del bono',
+    );
+    return 'Usa $count de $_temp0';
   }
 
   @override
@@ -8598,7 +8604,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String bookingUseGranted(int count, int left) {
-    return 'Usa $count de $left medias jornadas extra';
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left medias jornadas extra',
+      one: '$left media jornada extra',
+    );
+    return 'Usa $count de $_temp0';
   }
 
   @override
@@ -8606,7 +8618,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String bookingUsePlan(int used, int included) {
-    return 'Dentro del plan: $used de $included medias jornadas usadas';
+    String _temp0 = intl.Intl.pluralLogic(
+      included,
+      locale: localeName,
+      other: '$included medias jornadas usadas',
+      one: '$included media jornada usada',
+    );
+    return 'Dentro del plan: $used de $_temp0';
   }
 
   @override
@@ -10805,9 +10823,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get consumptionChooseService => 'Elija un servicio';
-
-  @override
-  String get consumptionMonth => 'Mes';
 
   @override
   String get consumptionNoServices => 'No hay servicios activos que registrar.';
@@ -32849,9 +32864,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String negotiationActiveSince(String month) {
     return 'Sus condiciones se aplican desde $month.';
   }
-
-  @override
-  String get negotiationAdd => 'Añadir';
 
   @override
   String get negotiationAddService => 'Añadir un servicio';

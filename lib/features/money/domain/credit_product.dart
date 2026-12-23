@@ -32,17 +32,6 @@ class CreditProduct implements SystemStamped {
 
   /// The VAT rate its sale is charged with; empty for the default rate of the business.
   final String vatRateId;
-
-  factory CreditProduct.fromRow(Map<String, dynamic> row) => CreditProduct(
-        system: SystemColumns.fromRow(row),
-        id: row['id'] as String,
-        name: row['name'] as String? ?? '',
-        halfDays: (row['half_days'] as num).toInt(),
-        priceCents: (row['price_cents'] as num?)?.toInt() ?? 0,
-        validityMonths: (row['validity_months'] as num?)?.toInt(),
-        active: row['active'] as bool? ?? true,
-        vatRateId: row['vat_rate_id'] as String? ?? '',
-      );
 }
 
 /// The seam over carnets. The server decides who may sell and read: the

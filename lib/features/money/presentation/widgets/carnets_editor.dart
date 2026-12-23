@@ -17,11 +17,9 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/records_in_section.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/carnets.dart';
 import '../../domain/credit_product.dart';
 import '../../providers/credit_providers.dart';
-import '../vat_price_label.dart';
 
 /// #1279 — the carnet catalogue in Billing: what the workspace sells, each
 /// with its switch, and a form to add one. A carnet already sold is
@@ -47,7 +45,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
   bool _showOff = false;
 
   /// Whether the business charges VAT: only then does the price field speak of it.
-  bool get _chargesVat => chargesVatOf(ref.read(currentWorkspaceProvider).value?.vatRegime ?? '');
+  bool get _chargesVat => ref.read(businessChargesVatProvider);
 
   Future<void> _edit(CreditProduct p) => _showCarnetSheet(
     context,

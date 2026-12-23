@@ -8,6 +8,5 @@
   "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
   "consumptionAddFor": "Añadir {price}",
   "consumptionChooseService": "Elija un servicio",
-  "consumptionMonth": "Mes",
   "consumptionOtherMonth": "Otro mes"
 }

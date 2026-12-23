@@ -35,6 +35,9 @@ enum BookingGranularity {
   /// number lives (#2486). The step itself is `booking_rules.granularity`.
   static const int defaultStepMinutes = 15;
 
+  /// Whether places are booked by real hours, and a day's use is their sum.
+  bool get isByTheHour => this == hours;
+
   /// The step the window chips snap to: the grid's own, else the UI default.
   int get snapStepMinutes => stepMinutes ?? defaultStepMinutes;
 

@@ -419,10 +419,6 @@
   "@negotiationAddService": {
     "description": "price table of a proposal: brings a row for a service or a package"
   },
-  "negotiationAdd": "Añadir",
-  "@negotiationAdd": {
-    "description": "price table of a proposal: brings a row for the half-day beyond the plan or the discount"
-  },
   "negotiationNothingDiffers": "Todavía nada difiere de la tarifa.",
   "@negotiationNothingDiffers": {
     "description": "price table of a proposal: why the button waits"

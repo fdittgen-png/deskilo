@@ -239,7 +239,7 @@ class _ConsumptionFormState extends ConsumerState<_ConsumptionForm> {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(
-              l10n.labelWithValue(l10n.consumptionMonth, appFormatOf(context).dates(DateShape.monthYear).format(_month)),
+              l10n.labelWithValue(l10n.reserveMonthView, appFormatOf(context).dates(DateShape.monthYear).format(_month)),
               key: const ValueKey('consumption-month'),
             ),
             TextButton(

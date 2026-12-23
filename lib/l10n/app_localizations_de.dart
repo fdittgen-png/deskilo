@@ -8616,7 +8616,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String bookingUseCarnet(int count, int left) {
-    return 'Nutzt $count von $left halben Tagen der Mehrfachkarte';
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left halben Tagen der Mehrfachkarte',
+      one: '$left halben Tag der Mehrfachkarte',
+    );
+    return 'Nutzt $count von $_temp0';
   }
 
   @override
@@ -8626,7 +8632,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String bookingUseGranted(int count, int left) {
-    return 'Nutzt $count von $left zusätzlichen halben Tagen';
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left zusätzlichen halben Tagen',
+      one: '$left zusätzlichen halben Tag',
+    );
+    return 'Nutzt $count von $_temp0';
   }
 
   @override
@@ -8634,7 +8646,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String bookingUsePlan(int used, int included) {
-    return 'Im Tarif: $used von $included halben Tagen genutzt';
+    String _temp0 = intl.Intl.pluralLogic(
+      included,
+      locale: localeName,
+      other: '$included halben Tagen genutzt',
+      one: '$included halben Tag genutzt',
+    );
+    return 'Im Tarif: $used von $_temp0';
   }
 
   @override
@@ -10849,9 +10867,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get consumptionChooseService => 'Leistung wählen';
-
-  @override
-  String get consumptionMonth => 'Monat';
 
   @override
   String get consumptionNoServices => 'Keine aktiven Leistungen vorhanden.';
@@ -32958,9 +32973,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String negotiationActiveSince(String month) {
     return 'Ihre Konditionen gelten seit $month.';
   }
-
-  @override
-  String get negotiationAdd => 'Hinzufügen';
 
   @override
   String get negotiationAddService => 'Leistung hinzufügen';

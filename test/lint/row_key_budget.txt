@@ -105,7 +105,6 @@
 2 lib/features/money/domain/bill_sections.dart
 3 lib/features/money/domain/billing_customer.dart
 7 lib/features/money/domain/book_chart.dart
-6 lib/features/money/domain/credit_product.dart
 24 lib/features/money/domain/einvoice_gateway.dart
 8 lib/features/money/domain/einvoice_sent_from_stored.dart
 30 lib/features/money/domain/expense_schedule.dart

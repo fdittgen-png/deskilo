@@ -4492,11 +4492,11 @@
     }
   },
   "bookingUseBeyond": "{count, plural, one{1 halber Tag über den Tarif hinaus} other{{count} halbe Tage über den Tarif hinaus}}",
-  "bookingUseCarnet": "Nutzt {count} von {left} halben Tagen der Mehrfachkarte",
+  "bookingUseCarnet": "Nutzt {count} von {left, plural, one{{left} halben Tag der Mehrfachkarte} other{{left} halben Tagen der Mehrfachkarte}}",
   "bookingUseCharged": "Außerhalb des Tarifs: {amount}",
-  "bookingUseGranted": "Nutzt {count} von {left} zusätzlichen halben Tagen",
+  "bookingUseGranted": "Nutzt {count} von {left, plural, one{{left} zusätzlichen halben Tag} other{{left} zusätzlichen halben Tagen}}",
   "bookingUseNone": "Nutzt keinen weiteren halben Tag",
-  "bookingUsePlan": "Im Tarif: {used} von {included} halben Tagen genutzt",
+  "bookingUsePlan": "Im Tarif: {used} von {included, plural, one{{included} halben Tag genutzt} other{{included} halben Tagen genutzt}}",
   "bookingUseRefusedOfMember": "Monatliches Halbtage-Kontingent erreicht. Weitere halbe Tage gibt es mit einer Mehrfachkarte oder einem größeren Tarif, auf der Seite des Mitglieds.",
   "bookingWalkUpTodayError": "Ein spontaner Check-in muss heute beginnen.",
   "booksApplyFrom": "Konten ab {day} anwenden",
@@ -5595,7 +5595,6 @@
   "consumptionAddFor": "{price} hinzufügen",
   "consumptionAddForMember": "Leistung für {name} erfassen",
   "consumptionChooseService": "Leistung wählen",
-  "consumptionMonth": "Monat",
   "consumptionNoServices": "Keine aktiven Leistungen vorhanden.",
   "consumptionOtherMonth": "Anderer Monat",
   "consumptionRecorded": "Verbrauch erfasst — wartet auf Bestätigung.",
@@ -18079,10 +18078,6 @@
     "description": "#969 navigation style: navigationTitle"
   },
   "negotiationActiveSince": "Ihre Konditionen gelten seit {month}.",
-  "negotiationAdd": "Hinzufügen",
-  "@negotiationAdd": {
-    "description": "price table of a proposal: brings a row for the half-day beyond the plan or the discount"
-  },
   "negotiationAddService": "Leistung hinzufügen",
   "@negotiationAddService": {
     "description": "price table of a proposal: brings a row for a service or a package"

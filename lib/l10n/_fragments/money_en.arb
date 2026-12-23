@@ -1000,7 +1000,7 @@
   },
   "negotiationTariff": "Tariff {amount}",
   "@negotiationTariff": {
-    "description": "price table of a proposal: the price of the tariff, where the deal of today has another",
+    "description": "price table of a proposal: the price of the tariff, where the deal of today has another; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -1018,10 +1018,6 @@
   "negotiationAddService": "Add a service",
   "@negotiationAddService": {
     "description": "price table of a proposal: brings a row for a service or a package"
-  },
-  "negotiationAdd": "Add",
-  "@negotiationAdd": {
-    "description": "price table of a proposal: brings a row for the half-day beyond the plan or the discount"
   },
   "negotiationNothingDiffers": "Nothing differs from the tariff yet.",
   "@negotiationNothingDiffers": {

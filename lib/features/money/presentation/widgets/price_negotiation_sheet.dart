@@ -19,9 +19,8 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/choice_menu.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/providers/workspace_providers.dart';
+import '../../providers/credit_providers.dart';
 import '../../providers/money_providers.dart';
-import '../vat_price_label.dart';
 
 /// What the sheet proposes; a null field keeps the tariff.
 typedef _Deal = ({
@@ -32,6 +31,30 @@ typedef _Deal = ({
   String note,
   Map<String, Map<String, int>> items,
 });
+
+/// What a row of the table prices, with the word its keys carry.
+enum _Part {
+  fee('fee'),
+  service('services'),
+  package('packages'),
+  overage('overage'),
+  discount('discount');
+
+  const _Part(this.word);
+
+  /// For a service and a package also the kind the deal files its price under.
+  final String word;
+}
+
+/// What tells one row from another: its part, and the id of the service or package (empty for the others).
+typedef _RowId = ({_Part part, String id});
+
+const _RowId _fee = (part: _Part.fee, id: '');
+const _RowId _overage = (part: _Part.overage, id: '');
+const _RowId _discount = (part: _Part.discount, id: '');
+
+/// The end of the widget keys of the row [id].
+String _keyOf(_RowId id) => id.id.isEmpty ? id.part.word : 'item-${id.part.word}-${id.id}';
 
 /// Whether [deal] keeps the tariff in everything.
 bool _proposesNothing(_Deal deal) =>
@@ -113,19 +136,19 @@ class _PriceFormState extends State<_PriceForm> {
 
   late final _note = TextEditingController(text: _current.active?.note ?? '');
 
-  /// The rows of the table, by the key of their field: the monthly fee always, the others when the deal of today holds
+  /// The rows of the table: the monthly fee always, the others when the deal of today holds
   /// them or once they are added.
-  final _rows = <String, _PriceRow>{};
+  final _rows = <_RowId, _PriceRow>{};
 
   @override
   void initState() {
     super.initState();
     final deal = _current.active;
-    _addRow('fee', deal?.feeCents);
-    if (deal?.overageFeeCents case final cents?) _addRow('overage', cents);
-    if (deal?.discountPercent case final percent?) _addRow('discount', percent);
+    _addRow(_fee, deal?.feeCents);
+    if (deal?.overageFeeCents case final cents?) _addRow(_overage, cents);
+    if (deal?.discountPercent case final percent?) _addRow(_discount, percent);
     for (final (key, _, _) in _items) {
-      if (_dealPriceOf(key) case final cents?) _addRow(key, cents);
+      if (deal?.itemPrice(key.part.word, key.id) case final cents?) _addRow(key, cents);
     }
   }
 
@@ -138,75 +161,63 @@ class _PriceFormState extends State<_PriceForm> {
     super.dispose();
   }
 
-  /// Every service and package with its row's key, its name and its price of the catalogue.
-  Iterable<(String key, String name, int cents)> get _items => [
-    for (final s in _services) ('item-services-${s.id}', s.name, s.priceCents),
-    for (final p in _packages) ('item-packages-${p.id}', p.name, p.priceCents),
+  /// Every service and package with its row, its name and its price of the catalogue.
+  Iterable<(_RowId key, String name, int cents)> get _items => [
+    for (final s in _services) ((part: _Part.service, id: s.id), s.name, s.priceCents),
+    for (final p in _packages) ((part: _Part.package, id: p.id), p.name, p.priceCents),
   ];
-
-  /// The kind and the id a service's or package's row [key] is made of.
-  static (String kind, String id) _itemOf(String key) {
-    final kind = key.split('-')[1];
-    return (kind, key.substring('item-$kind-'.length));
-  }
-
-  /// The price the deal of today gives the item of [key]; null when it keeps the catalogue's.
-  int? _dealPriceOf(String key) {
-    final (kind, id) = _itemOf(key);
-    return _current.active?.itemPrice(kind, id);
-  }
 
   /// What the tariff says for the row [key]: cents, or a percentage for the discount. Null when it cannot be read: the
   /// fee of another occupation while the fee bands are unread.
-  num? _tariffOf(String key) => switch (key) {
-    'fee' => _tariffFee,
-    'overage' => _current.defaultOverageFeeCents,
-    'discount' => 0,
-    _ => _items.where((item) => item.$1 == key).firstOrNull?.$3,
+  num? _tariffOf(_RowId key) => switch (key.part) {
+    _Part.fee => _tariffFee,
+    _Part.overage => _current.defaultOverageFeeCents,
+    _Part.discount => 0,
+    _Part.service || _Part.package => _items.where((item) => item.$1 == key).firstOrNull?.$3,
   };
 
   /// The tariff's monthly fee for the occupation chosen: today's, or the fee band's of another one.
   int? get _tariffFee {
     final pct = _pct;
     if (pct == null || pct == _current.active?.subscriptionPct) return _current.defaultFeeCents;
-    final bands = widget.ref.read(feeBandsProvider).value ?? const [];
-    return bands.where((band) => band.fromPct < pct && pct <= band.toPct).firstOrNull?.feeCents;
+    final bands = widget.ref.read(feeBandsProvider).value;
+    return bands?.where((band) => band.fromPct < pct && pct <= band.toPct).firstOrNull?.feeCents;
   }
 
   /// Brings the row [key], filled with what the deal [held] or else with the tariff.
-  void _addRow(String key, num? held) {
+  void _addRow(_RowId key, num? held) {
     final value = held ?? _tariffOf(key);
     _rows[key] = _PriceRow(held: held, field: TextEditingController(text: _typed(key, value)));
   }
 
   /// [value] of the row [key] as it is typed.
-  static String _typed(String key, num? value) => switch (value) {
+  static String _typed(_RowId key, num? value) => switch (value) {
     null => '',
-    _ when key != 'discount' => centsToMajor(value.toInt()),
+    _ when key != _discount => centsToMajor(value.toInt()),
     _ when value == value.roundToDouble() => '${value.toInt()}',
     _ => value.toStringAsFixed(1),
   };
 
   /// What the row [key] says now; null when it is not there or cannot be read as a number.
-  num? _valueOf(String key) {
+  num? _valueOf(_RowId key) {
     final text = _rows[key]?.field.text.trim() ?? '';
     if (text.isEmpty) return null;
     // #1140 — the currency's own minor digits, never a literal 100.
-    return key == 'discount' ? parseDecimalInput(text, grouping: false) : appFormatOf(context).parseMinor(text);
+    return key == _discount ? parseDecimalInput(text, grouping: false) : appFormatOf(context).parseMinor(text);
   }
 
   /// What the row [key] proposes; null when it is equal to the tariff.
-  num? _proposed(String key) {
+  num? _proposed(_RowId key) {
     final value = _valueOf(key);
     return value == _tariffOf(key) ? null : value;
   }
 
   /// Takes another occupation: a fee that was the tariff's stays the tariff's.
   void _occupy(int? pct) => setState(() {
-    final fee = _rows['fee']!.field;
-    final wasTariff = fee.text.trim().isEmpty || _proposed('fee') == null;
+    final fee = _rows[_fee]!.field;
+    final wasTariff = fee.text.trim().isEmpty || _proposed(_fee) == null;
     _pct = pct;
-    if (wasTariff) fee.text = _typed('fee', _tariffFee);
+    if (wasTariff) fee.text = _typed(_fee, _tariffFee);
   });
 
   /// What the table says now.
@@ -214,14 +225,13 @@ class _PriceFormState extends State<_PriceForm> {
     final items = <String, Map<String, int>>{};
     for (final (key, _, _) in _items) {
       if (_proposed(key) case final cents?) {
-        final (kind, id) = _itemOf(key);
-        (items[kind] ??= {})[id] = cents.toInt();
+        (items[key.part.word] ??= {})[key.id] = cents.toInt();
       }
     }
     return (
-      feeCents: _proposed('fee')?.toInt(),
-      overageCents: _proposed('overage')?.toInt(),
-      discountPercent: _proposed('discount')?.toDouble(),
+      feeCents: _proposed(_fee)?.toInt(),
+      overageCents: _proposed(_overage)?.toInt(),
+      discountPercent: _proposed(_discount)?.toDouble(),
       subscriptionPct: _pct,
       note: _note.text.trim(),
       items: items,
@@ -229,9 +239,9 @@ class _PriceFormState extends State<_PriceForm> {
   }
 
   /// The menu behind [button]: each line of [choices] brings its row.
-  Widget _adder(String button, String label, IconData icon, List<(String key, String name)> choices) => Builder(
+  Widget _adder(String button, String label, IconData icon, List<(_RowId key, String name)> choices) => Builder(
     builder: (anchor) => TextButton.icon(
-      key: ValueKey(button),
+      key: ValueKey<String>(button),
       style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
       icon: Icon(icon),
       label: Text(label),
@@ -240,7 +250,7 @@ class _PriceFormState extends State<_PriceForm> {
           : () => showChoiceMenu<void>(context, anchor: anchor, [
               for (final (key, name) in choices)
                 MenuChoice(
-                  key: ValueKey('negotiation-add-${key.replaceFirst('item-', '')}'),
+                  key: ValueKey('negotiation-add-${_keyOf(key).replaceFirst('item-', '')}'),
                   label: name,
                   onChosen: () => setState(() => _addRow(key, null)),
                 ),
@@ -249,10 +259,7 @@ class _PriceFormState extends State<_PriceForm> {
   );
 
   /// Whether amounts carry the word on VAT.
-  bool get _chargesVat {
-    final workspace = widget.ref.watch(currentWorkspaceProvider).value;
-    return workspace != null && chargesVatOf(workspace.vatRegime);
-  }
+  bool get _chargesVat => widget.ref.watch(businessChargesVatProvider);
 
   /// [cents] as they are read, with the word on VAT where the business charges it.
   String _price(num cents) {
@@ -261,23 +268,23 @@ class _PriceFormState extends State<_PriceForm> {
   }
 
   /// The name of each row, in the order of the table.
-  Map<String, String> _names(AppLocalizations l10n) => {
-    'fee': l10n.negotiationFee,
+  Map<_RowId, String> _names(AppLocalizations l10n) => {
+    _fee: l10n.negotiationFee,
     for (final (key, name, _) in _items) key: name,
-    'overage': l10n.negotiationOverage,
-    'discount': l10n.negotiationDiscount,
+    _overage: l10n.negotiationOverage,
+    _discount: l10n.negotiationDiscount,
   };
 
   /// The row [key] of the table, with the price of now beside the new one.
-  Widget _tile(AppLocalizations l10n, String key, String name, _PriceRow row) {
-    final percent = key == 'discount';
+  Widget _tile(AppLocalizations l10n, _RowId key, String name, _PriceRow row) {
+    final percent = key == _discount;
     String said(num value) => percent ? appFormatOf(context).ratePercent(value) : _price(value);
     final tariff = _tariffOf(key);
-    final now = row.held ?? (key == 'fee' ? _current.defaultFeeCents : tariff ?? 0);
+    final now = row.held ?? (key == _fee ? _current.defaultFeeCents : tariff ?? 0);
     final newPrice = _chargesVat ? l10n.rosterPriceVat(l10n.negotiationNewPrice) : l10n.negotiationNewPrice;
     return _PriceRowTile(
-      key: ValueKey('negotiation-row-form-$key'),
-      fieldKey: ValueKey('negotiation-$key'),
+      key: ValueKey('negotiation-row-form-${_keyOf(key)}'),
+      fieldKey: ValueKey('negotiation-${_keyOf(key)}'),
       name: name,
       now: l10n.negotiationNow(said(now)),
       tariff: tariff == null || row.held == null || row.held == tariff ? null : l10n.negotiationTariff(said(tariff)),
@@ -290,7 +297,7 @@ class _PriceFormState extends State<_PriceForm> {
   }
 
   /// The two menus that bring a row.
-  Widget _adders(AppLocalizations l10n, Map<String, String> names) => Wrap(
+  Widget _adders(AppLocalizations l10n, Map<_RowId, String> names) => Wrap(
     spacing: AppSpacing.sm,
     children: [
       if (_items.isNotEmpty)
@@ -298,8 +305,8 @@ class _PriceFormState extends State<_PriceForm> {
           for (final (key, name, _) in _items)
             if (!_rows.containsKey(key)) (key, name),
         ]),
-      _adder('negotiation-add', l10n.negotiationAdd, Icons.add, [
-        for (final key in const ['overage', 'discount'])
+      _adder('negotiation-add', l10n.sessionTimetableAddShort, Icons.add, [
+        for (final key in const [_overage, _discount])
           if (!_rows.containsKey(key)) (key, names[key]!),
       ]),
     ],
@@ -307,7 +314,7 @@ class _PriceFormState extends State<_PriceForm> {
 
   /// The new monthly fee and the button under it.
   List<Widget> _closing(AppLocalizations l10n) {
-    final fee = _valueOf('fee') ?? _tariffFee;
+    final fee = _valueOf(_fee) ?? _tariffFee;
     final proposesNothing = _proposesNothing(_deal());
     return [
       if (fee != null)
@@ -414,7 +421,7 @@ class _PriceRowTile extends StatelessWidget {
   final bool readOnly;
   final VoidCallback onChanged;
 
-  /// The least width that holds the old and the new price side by side.
+  // content-fit: the price of now and the field of the new one stand side by side without a wrapped amount
   static const _sideBySide = 400.0;
 
   @override

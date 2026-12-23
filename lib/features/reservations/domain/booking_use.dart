@@ -5,25 +5,24 @@
 // rebalance_member_credits); no figure is invented here, only counted from what the statement and the carnets answer.
 import 'dart:math' as math;
 
-import '../../../core/time/work_hours.dart';
-import '../../../core/time/workspace_time.dart';
+import '../../../core/time/workspace_calendar.dart';
 import '../../money/domain/statement.dart';
-import '../../workspace/domain/booking_granularity.dart';
-import '../../workspace/domain/booking_policies.dart';
-import '../../workspace/domain/overage_policy.dart';
 
 /// A booking as the half-days are counted: its times, and whether its place uses half-days at all (a room does not).
 typedef CountedBooking = ({DateTime start, DateTime end, bool usesHalfDays});
 
 /// How a business counts half-days.
 class HalfDayCount {
-  const HalfDayCount({required this.granularity, required this.hours, required this.outside});
+  const HalfDayCount({required this.calendar, required this.byTheHour, required this.outsideIsFree});
 
-  final BookingGranularity granularity;
-  final WorkHours hours;
+  /// The clock and the working hours of the business.
+  final WorkspaceCalendar calendar;
 
-  /// What a booking wholly outside the working hours counts.
-  final OutsideHoursMode outside;
+  /// Whether places are booked by the hour: then the hours of a day are added up, else its halves are counted.
+  final bool byTheHour;
+
+  /// Whether a booking wholly outside the working hours counts nothing.
+  final bool outsideIsFree;
 
   /// The half-days [booking] adds to its day, beside the [others] the same person holds: a second booking of a morning
   /// adds none, and by the hour a day never counts more than two.
@@ -32,34 +31,42 @@ class HalfDayCount {
 
   /// The half-days of the day [of] starts on.
   int _unitsOf(List<CountedBooking> held, CountedBooking of) {
-    final day = WorkspaceTime.dateOf(of.start);
+    final hours = calendar.workHours;
+    final day = calendar.dateOf(of.start);
     final counted = [
       for (final b in held)
-        if (b.usesHalfDays && WorkspaceTime.dateOf(b.start) == day && _counts(b, held)) b,
+        if (b.usesHalfDays && calendar.dateOf(b.start) == day && _counts(b, held)) b,
     ];
     if (counted.isEmpty) return 0;
-    if (granularity != BookingGranularity.hours) {
-      return {for (final b in counted) WorkspaceTime.minutesOfDay(b.start) < hours.halfBoundaryMinutes}.length;
+    if (!byTheHour) {
+      return {for (final b in counted) _minuteOfDay(b.start) < hours.halfBoundaryMinutes}.length;
     }
     final minutes = counted.fold(0, (sum, b) => sum + b.end.difference(b.start).inMinutes);
     return (minutes / (hours.halfDayHours * 60)).ceil().clamp(1, 2);
   }
 
+  /// The minute of its day [instant] falls on, on the clock of the business.
+  int _minuteOfDay(DateTime instant) {
+    final wall = calendar.wall(instant);
+    return wall.hour * 60 + wall.minute;
+  }
+
   /// Whether [b] counts: always when it touches the working hours; outside them never where such bookings are free, and
   /// otherwise only when the person has no other booking in the hours of that day.
   bool _counts(CountedBooking b, List<CountedBooking> held) {
-    final last = WorkspaceTime.dateOf(b.end.subtract(const Duration(seconds: 1)));
-    for (var day = WorkspaceTime.dateOf(b.start); !day.isAfter(last); day = DateTime(day.year, day.month, day.day + 1)) {
+    final last = calendar.dateOf(b.end.subtract(const Duration(seconds: 1)));
+    for (var day = calendar.dateOf(b.start); !day.isAfter(last); day = DateTime(day.year, day.month, day.day + 1)) {
       if (_touchesHours(b, day)) return true;
     }
-    if (outside == OutsideHoursMode.free) return false;
-    final day = WorkspaceTime.dateOf(b.start);
+    if (outsideIsFree) return false;
+    final day = calendar.dateOf(b.start);
     return !held.any((other) => _touchesHours(other, day));
   }
 
   /// Whether [b] overlaps the working hours of [day].
   bool _touchesHours(CountedBooking b, DateTime day) {
-    DateTime at(int minutes) => WorkspaceTime.at(day.year, day.month, day.day, minutes ~/ 60, minutes % 60);
+    final hours = calendar.workHours;
+    DateTime at(int minutes) => calendar.at(day.year, day.month, day.day, minutes ~/ 60, minutes % 60);
     return b.start.isBefore(at(hours.endMinutes)) && b.end.isAfter(at(hours.startMinutes));
   }
 }
@@ -86,7 +93,7 @@ class BookingUse {
     int part(int from, int to) => math.max(0, math.min(after, to) - math.max(before, from));
     final inPlan = part(0, included);
     final inGranted = part(included, cap);
-    final payg = month.overagePolicy == OveragePolicy.payg;
+    final payg = month.chargesOverage;
     // Pay-as-you-go never draws on a carnet: each half-day beyond is charged. For everybody else the carnets must hold
     // what the month is short of, less what they already gave to it.
     final given = math.max(0, before - included) - month.extraHalfDays;

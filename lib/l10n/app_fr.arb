@@ -4491,12 +4491,12 @@
       }
     }
   },
-  "bookingUseBeyond": "{count, plural, one{1 demi-journée au-delà du plan} other{{count} demi-journées au-delà du plan}}",
-  "bookingUseCarnet": "Utilise {count} des {left} demi-journées du carnet",
+  "bookingUseBeyond": "{count, plural, one{{count} demi-journée au-delà du plan} other{{count} demi-journées au-delà du plan}}",
+  "bookingUseCarnet": "Utilise {count} sur {left, plural, one{{left} demi-journée du carnet} other{{left} demi-journées du carnet}}",
   "bookingUseCharged": "Hors plan : {amount}",
-  "bookingUseGranted": "Utilise {count} des {left} demi-journées supplémentaires",
+  "bookingUseGranted": "Utilise {count} sur {left, plural, one{{left} demi-journée supplémentaire} other{{left} demi-journées supplémentaires}}",
   "bookingUseNone": "N’utilise pas de demi-journée de plus",
-  "bookingUsePlan": "Dans le plan : {used} demi-journées utilisées sur {included}",
+  "bookingUsePlan": "Dans le plan : {used} sur {included, plural, one{{included} demi-journée} other{{included} demi-journées}}",
   "bookingUseRefusedOfMember": "Quota mensuel de demi-journées atteint. D’autres demi-journées viennent d’un carnet ou d’un plan plus grand, sur la page du membre.",
   "bookingWalkUpTodayError": "Un check-in spontané doit commencer aujourd'hui.",
   "booksApplyFrom": "Appliquer les comptes dès le {day}",
@@ -5595,7 +5595,6 @@
   "consumptionAddFor": "Ajouter {price}",
   "consumptionAddForMember": "Ajouter un service pour {name}",
   "consumptionChooseService": "Choisissez un service",
-  "consumptionMonth": "Mois",
   "consumptionNoServices": "Aucun service actif à enregistrer.",
   "consumptionOtherMonth": "Un autre mois",
   "consumptionRecorded": "Consommation enregistrée — en attente de confirmation.",
@@ -18079,10 +18078,6 @@
     "description": "#969 navigation style: navigationTitle"
   },
   "negotiationActiveSince": "Vos conditions s'appliquent depuis {month}.",
-  "negotiationAdd": "Ajouter",
-  "@negotiationAdd": {
-    "description": "price table of a proposal: brings a row for the half-day beyond the plan or the discount"
-  },
   "negotiationAddService": "Ajouter un service",
   "@negotiationAddService": {
     "description": "price table of a proposal: brings a row for a service or a package"

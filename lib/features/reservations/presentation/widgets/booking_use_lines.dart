@@ -5,15 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../money/presentation/vat_price_label.dart';
-import '../../../workspace/domain/workspace.dart';
-import '../../../workspace/providers/workspace_providers.dart';
+import '../../../money/providers/credit_providers.dart';
 import '../../domain/booking_use.dart';
 import '../../providers/booking_use_provider.dart';
 
 /// The words for what a booking uses, one for each part: the one place that makes them, for a single booking and for the
 /// months of a repeat. [name] is the person's when somebody else books for them.
-List<String> bookingUseWords(
+List<String> _bookingUseWords(
   AppLocalizations l10n,
   BookingUse use, {
   required String Function(int cents) price,
@@ -37,11 +35,15 @@ List<String> bookingUseWords(
   return name == null ? lines : [for (final line in lines) l10n.titleDashDetail(name, line)];
 }
 
-/// How an amount of [workspace] reads beside a booking, with the word on VAT where the business charges it.
-String Function(int cents) _priceOf(BuildContext context, Workspace? workspace) => (cents) {
-  final amount = appFormatOf(context).money(cents, currency: workspace?.currencyCode);
-  return workspace != null && chargesVatOf(workspace.vatRegime) ? context.l10n.rosterPriceVat(amount) : amount;
-};
+/// How an amount reads beside a booking, in the currency of the business and with the word on VAT where it charges it.
+String Function(int cents) _priceOf(BuildContext context, WidgetRef ref) {
+  final currency = ref.watch(spaceCurrencyProvider);
+  final chargesVat = ref.watch(businessChargesVatProvider);
+  return (cents) {
+    final amount = appFormatOf(context).money(cents, currency: currency);
+    return chargesVat ? context.l10n.rosterPriceVat(amount) : amount;
+  };
+}
 
 /// What the booking under review uses, a line for each part; where that is not the whole answer, how it is settled.
 class BookingUseLines extends ConsumerWidget {
@@ -57,12 +59,12 @@ class BookingUseLines extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final uses = ask == null ? null : ref.watch(bookingUseProvider(ask!));
     if (uses == null) return const BookingChargePending();
-    final price = _priceOf(context, ref.watch(currentWorkspaceProvider).value);
+    final price = _priceOf(context, ref);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final use in uses)
-          for (final (i, line) in bookingUseWords(context.l10n, use, price: price, name: name).indexed)
+          for (final (i, line) in _bookingUseWords(context.l10n, use, price: price, name: name).indexed)
             Text(
               line,
               key: ValueKey('booking-use-$i'),
@@ -87,7 +89,7 @@ class BookingUseMonths extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final uses = ref.watch(bookingUseProvider(ask));
     if (uses == null) return const BookingChargePending();
-    final price = _priceOf(context, ref.watch(currentWorkspaceProvider).value);
+    final price = _priceOf(context, ref);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -95,7 +97,7 @@ class BookingUseMonths extends ConsumerWidget {
           Text(
             context.l10n.titleDashDetail(
               monthLabels[use.period] ?? use.period,
-              bookingUseWords(context.l10n, use, price: price).join(' · '),
+              _bookingUseWords(context.l10n, use, price: price).join(' · '),
             ),
             key: ValueKey('booking-series-use-${use.period}'),
             style: use.refused ? TextStyle(color: Theme.of(context).colorScheme.error) : null,

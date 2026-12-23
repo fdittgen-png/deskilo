@@ -8530,7 +8530,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String bookingUseCarnet(int count, int left) {
-    return 'Uses $count of $left carnet half-days';
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left carnet half-days',
+      one: '$left carnet half-day',
+    );
+    return 'Uses $count of $_temp0';
   }
 
   @override
@@ -8540,7 +8546,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String bookingUseGranted(int count, int left) {
-    return 'Uses $count of $left extra half-days';
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left extra half-days',
+      one: '$left extra half-day',
+    );
+    return 'Uses $count of $_temp0';
   }
 
   @override
@@ -8548,7 +8560,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String bookingUsePlan(int used, int included) {
-    return 'Within the plan: $used of $included half-days used';
+    String _temp0 = intl.Intl.pluralLogic(
+      included,
+      locale: localeName,
+      other: '$included half-days used',
+      one: '$included half-day used',
+    );
+    return 'Within the plan: $used of $_temp0';
   }
 
   @override
@@ -10739,9 +10757,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get consumptionChooseService => 'Choose a service';
-
-  @override
-  String get consumptionMonth => 'Month';
 
   @override
   String get consumptionNoServices => 'No active services to record.';
@@ -32626,9 +32641,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String negotiationActiveSince(String month) {
     return 'Your deal applies since $month.';
   }
-
-  @override
-  String get negotiationAdd => 'Add';
 
   @override
   String get negotiationAddService => 'Add a service';

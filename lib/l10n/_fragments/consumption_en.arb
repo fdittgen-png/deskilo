@@ -53,10 +53,6 @@
   "@consumptionChooseService": {
     "description": "The button of the sheet that adds a service, switched off, while none is chosen; also the hint in the list of services."
   },
-  "consumptionMonth": "Month",
-  "@consumptionMonth": {
-    "description": "Label of the line that names the month whose bill a service goes on."
-  },
   "consumptionOtherMonth": "Another month",
   "@consumptionOtherMonth": {
     "description": "Button beside the month a service is billed in: shows arrows to choose an earlier month."

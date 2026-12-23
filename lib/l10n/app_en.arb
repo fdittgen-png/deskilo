@@ -11179,9 +11179,9 @@
       }
     }
   },
-  "bookingUseCarnet": "Uses {count} of {left} carnet half-days",
+  "bookingUseCarnet": "Uses {count} of {left, plural, one{{left} carnet half-day} other{{left} carnet half-days}}",
   "@bookingUseCarnet": {
-    "description": "under a booking not made yet: what it takes of the half-days left on the carnets",
+    "description": "under a booking not made yet: what it takes of the half-days left on the carnets; count is the share taken, the noun agrees with left [not a count: count]",
     "placeholders": {
       "count": {
         "type": "int"
@@ -11200,9 +11200,9 @@
       }
     }
   },
-  "bookingUseGranted": "Uses {count} of {left} extra half-days",
+  "bookingUseGranted": "Uses {count} of {left, plural, one{{left} extra half-day} other{{left} extra half-days}}",
   "@bookingUseGranted": {
-    "description": "under a booking not made yet: what it takes of the extra half-days granted for the month",
+    "description": "under a booking not made yet: what it takes of the extra half-days granted for the month; count is the share taken, the noun agrees with left [not a count: count]",
     "placeholders": {
       "count": {
         "type": "int"
@@ -11216,9 +11216,9 @@
   "@bookingUseNone": {
     "description": "under a booking not made yet: its half-day is already used by another booking of the person"
   },
-  "bookingUsePlan": "Within the plan: {used} of {included} half-days used",
+  "bookingUsePlan": "Within the plan: {used} of {included, plural, one{{included} half-day used} other{{included} half-days used}}",
   "@bookingUsePlan": {
-    "description": "under a booking not made yet: the half-days of the plan used this month with this booking",
+    "description": "under a booking not made yet: the half-days of the plan used this month with this booking; used is the share taken, the noun agrees with included [not a count: used]",
     "placeholders": {
       "used": {
         "type": "int"
@@ -14069,10 +14069,6 @@
   "consumptionChooseService": "Choose a service",
   "@consumptionChooseService": {
     "description": "The button of the sheet that adds a service, switched off, while none is chosen; also the hint in the list of services."
-  },
-  "consumptionMonth": "Month",
-  "@consumptionMonth": {
-    "description": "Label of the line that names the month whose bill a service goes on."
   },
   "consumptionNoServices": "No active services to record.",
   "@consumptionNoServices": {
@@ -43270,10 +43266,6 @@
       }
     }
   },
-  "negotiationAdd": "Add",
-  "@negotiationAdd": {
-    "description": "price table of a proposal: brings a row for the half-day beyond the plan or the discount"
-  },
   "negotiationAddService": "Add a service",
   "@negotiationAddService": {
     "description": "price table of a proposal: brings a row for a service or a package"
@@ -43373,7 +43365,7 @@
   },
   "negotiationTariff": "Tariff {amount}",
   "@negotiationTariff": {
-    "description": "price table of a proposal: the price of the tariff, where the deal of today has another",
+    "description": "price table of a proposal: the price of the tariff, where the deal of today has another; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"

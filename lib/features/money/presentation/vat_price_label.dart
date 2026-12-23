@@ -23,9 +23,6 @@ String? vatRateSuffix({
   return format.ratePercent(rate.percent);
 }
 
-/// Whether a business under [regime] (as the workspace keeps it) charges VAT: only then does a price speak of it.
-bool chargesVatOf(String regime) => vatRegimeFromWire(regime) == VatRegime.vatRegistered;
-
 /// A gross [amount] with the VAT inside it: the rate of the item ([vatRateId]), else the default rate, as the invoice
 /// line gets it. The amount alone where the business charges no VAT or the rate is zero; "incl. VAT" without a rate where
 /// none can be named.
