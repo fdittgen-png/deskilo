@@ -27,7 +27,6 @@ const NET = 11500;
 const VAT = 2300;
 const INVOICE = 13800;
 
-const FINDS_RENT = 'finds the rent that is not invoiced yet';
 // What the invoices are to say of rent that is on no invoice yet: "Atelier Plume · 2 rentals · €138.00 incl. VAT".
 const OPEN_RENT = '2 rentals';
 
@@ -113,7 +112,7 @@ async function rentOut(owner, t, { place, entry, unit, count, price, rent, net }
 async function invoiceRent(owner, t) {
   await startOver(owner, t); // the invoices may have been read before the rent was charged
   const invoices = (app) => open(app, [t('uxNavSales')], t('featureInvoicing'));
-  await owner.step(FINDS_RENT, async (app) => {
+  await owner.step('finds the rent that is not invoiced yet', async (app) => {
     await invoices(app);
     await app.see(OPEN_RENT);
   });
@@ -139,9 +138,6 @@ async function invoiceRent(owner, t) {
 export default {
   name: 'rent',
   people: ['owner'],
-  // The rent is charged to the customer's account, and no page of the invoices offers it.
-  expectedToFail: 5467,
-  failsAt: FINDS_RENT,
   async run({ owner, t }) {
     const month = t('spaceRentalUnitMonth');
     const hour = t('roomOfferUnitHour');
