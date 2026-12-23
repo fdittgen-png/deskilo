@@ -10,5 +10,38 @@
         "type": "String"
       }
     }
+  },
+  "purchaseOrderAlreadyHere": "Ya está aquí",
+  "@purchaseOrderAlreadyHere": {
+    "description": "Order form: the button beside Save, for goods bought and already here (purchaseOrderAlreadyHere)"
+  },
+  "purchaseOrderLastPaid": "Último pago: {amount} el {date}",
+  "@purchaseOrderLastPaid": {
+    "description": "Under the price of an order line: the net price per unit on the supplier's latest bill (purchaseOrderLastPaid)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderRemember": "Recordar para este proveedor",
+  "@purchaseOrderRemember": {
+    "description": "Order line: a tick that keeps the new price as the supplier's article (purchaseOrderRemember)"
+  },
+  "purchaseOrderRememberFailed": "El pedido está enviado. No se pudo recordar el precio de estos artículos para el proveedor: {items}. Introdúzcalo en el artículo del proveedor.",
+  "@purchaseOrderRememberFailed": {
+    "description": "After an order was sent: the supplier articles that could not be written (purchaseOrderRememberFailed)",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderHereNotSent": "El pedido está guardado, pero no se marcó como enviado. Márquelo aquí como enviado y registre después la entrega.",
+  "@purchaseOrderHereNotSent": {
+    "description": "Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)"
   }
 }

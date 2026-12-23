@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/trace/guarded.dart';
@@ -26,10 +27,14 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../application/purchase_order_commands.dart';
 import '../../domain/purchase_order.dart';
+import '../../providers/agreed_articles_provider.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/purchase_order_providers.dart';
 import '../../providers/supplier_providers.dart';
+import '../widgets/purchase_order_fields.dart';
 import '../widgets/purchase_order_form.dart';
+import '../widgets/purchase_order_totals.dart';
+import '../widgets/remember_agreed_articles.dart';
 import '../widgets/supplier_order_defaults.dart';
 import 'money_view_data.dart';
 
@@ -174,14 +179,16 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
         format.locale,
         workspaceId: workspaceId,
       );
+      if (order != null) _readArticles(order.id);
     }
     final form = _form!;
     final locale = appFormatOf(context).locale;
-    final summary = form.summary(l10n);
+    final summary = PurchaseOrderTotals(form: form);
     return LongTaskPage(
       key: const ValueKey('purchase-order-form'),
       title: title,
       fallbackAddress: _ordersAddress,
+      wideForm: true,
       summary: summary,
       form: AppFormSheet(
         title: title,
@@ -189,26 +196,82 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
         submitKey: const ValueKey('purchase-order-save'),
         summary: summary,
         validate: () => form.errors(l10n, locale),
-        onSubmit: () async {
-          final draft = form.draft(locale);
-          final requestId = form.requestFor(draft);
-          final ok = await runGuarded(
-            context,
-            domain: 'money',
-            message: 'purchase order save failed',
-            requestId: requestId,
-            errorText: l10n.purchaseOrderRefused,
-            action: () async {
-              await ref
-                  .read(purchaseOrderCommandsProvider)
-                  .save(workspaceId, requestId, draft);
-            },
-          );
-          return ok ? null : l10n.purchaseOrderRefused;
+        alternative: (
+          label: l10n.purchaseOrderAlreadyHere,
+          key: const ValueKey('purchase-order-here'),
+          onSubmit: () => _alreadyHere(form, workspaceId, locale),
+        ),
+        onSubmit: () async => await _save(form, workspaceId, locale) == null ? l10n.purchaseOrderRefused : null,
+        builder: (context, refresh) {
+          form.watch(ref);
+          return [
+            PurchaseOrderFields(
+              form: form,
+              suppliers: _suppliers,
+              onNewSupplier: () => _nameSuppliers(workspaceId, filming: ref.read(recordingPrivacyProvider)),
+              refresh: refresh,
+            ),
+          ];
         },
-        builder: (context, refresh) =>
-            form.build(context, ref, l10n, _suppliers, refresh),
       ),
     );
+  }
+
+  /// Reads what the supplier's articles say of the lines of the stored order [orderId], once its form is shown.
+  void _readArticles(String orderId) => WidgetsBinding.instance.addPostFrameCallback((_) async {
+    final form = _form;
+    if (!mounted || form == null) return;
+    await form.readArticles(ref, ref.read(agreedArticlesProvider)[orderId]?.declined ?? const {});
+    if (mounted) setState(() {});
+  });
+
+  /// Saves the order as it is typed and keeps what is to be remembered of it until it is sent; null when it was refused, which is
+  /// told.
+  Future<PurchaseOrder?> _save(PurchaseOrderForm form, String workspaceId, String locale) async {
+    final draft = form.draft(locale);
+    final agreement = form.agreement(locale);
+    final requestId = form.requestFor(draft);
+    PurchaseOrder? saved;
+    await runGuarded(
+      context,
+      domain: 'money',
+      message: 'purchase order save failed',
+      requestId: requestId,
+      errorText: context.l10n.purchaseOrderRefused,
+      action: () async => saved = await ref.read(purchaseOrderCommandsProvider).save(workspaceId, requestId, draft),
+    );
+    if (saved case final order? when mounted) ref.read(agreedArticlesProvider.notifier).keep(order.id, agreement);
+    return saved;
+  }
+
+  /// The goods are here already: the order is saved and marked as sent, without a mail, and its page opens the form of the delivery.
+  /// Once the order is saved the person goes to its page whatever comes next, so it is never made a second time.
+  Future<String?> _alreadyHere(PurchaseOrderForm form, String workspaceId, String locale) async {
+    final l10n = context.l10n;
+    final router = GoRouter.of(context);
+    final order = await _save(form, workspaceId, locale);
+    if (order == null) return l10n.purchaseOrderRefused;
+    if (!mounted) return null;
+    final requestId = newRequestId();
+    final sent = await runGuarded(
+      context,
+      domain: 'money',
+      message: 'an order whose goods are here was not marked as sent',
+      requestId: requestId,
+      errorText: l10n.purchaseOrderHereNotSent,
+      action: () async {
+        await ref.read(purchaseOrderCommandsProvider).markSent(workspaceId, order, requestId);
+      },
+    );
+    if (!mounted) return null;
+    if (sent) {
+      ref.read(orderAlreadyHereProvider.notifier).announce(order.id);
+      await rememberAgreedArticles(context, ref, workspaceId: workspaceId, orderId: order.id);
+    } else {
+      ref.invalidate(purchaseOrdersProvider(workspaceId)); // the answer may be lost and the order sent: its page shows how it stands
+    }
+    // the form closes its page first
+    WidgetsBinding.instance.addPostFrameCallback((_) => router.go('$_ordersAddress/order/${Uri.encodeComponent(order.id)}'));
+    return null;
   }
 }

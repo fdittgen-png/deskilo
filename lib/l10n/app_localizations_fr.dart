@@ -38847,6 +38847,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseOrderAddLine => 'Ajouter une ligne';
 
   @override
+  String get purchaseOrderAlreadyHere => 'Déjà là';
+
+  @override
   String get purchaseOrderBadEmail =>
       'Une adresse e-mail, ou laissez vide pour imprimer';
 
@@ -38912,7 +38915,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseOrderFreeText => 'Texte libre';
 
   @override
+  String get purchaseOrderHereNotSent =>
+      'La commande est enregistrée, mais elle n\'est pas marquée comme envoyée. Marquez-la comme envoyée ici, puis enregistrez la livraison.';
+
+  @override
   String get purchaseOrderItem => 'Article du catalogue';
+
+  @override
+  String purchaseOrderLastPaid(String amount, String date) {
+    return 'Dernier prix payé : $amount le $date';
+  }
 
   @override
   String purchaseOrderLine(String n) {
@@ -39073,6 +39085,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get purchaseOrderRefused =>
       'La commande n’a pas été modifiée. Vérifiez les saisies et réessayez.';
+
+  @override
+  String get purchaseOrderRemember => 'Retenir pour ce fournisseur';
+
+  @override
+  String purchaseOrderRememberFailed(String items) {
+    return 'La commande est envoyée. Le prix de ces articles n\'a pas pu être retenu pour le fournisseur : $items. Saisissez-le dans l\'article du fournisseur.';
+  }
 
   @override
   String get purchaseOrderRemoveLine => 'Retirer la ligne';

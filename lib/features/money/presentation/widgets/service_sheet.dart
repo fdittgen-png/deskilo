@@ -42,7 +42,8 @@ import 'vat_rate_field.dart';
 abstract final class ServiceEditor {
   /// Edits [service], or creates one when it is null, in the current
   /// workspace; its category is picked among the business's own (#4529).
-  static Future<void> open(
+  /// Answers the id of what was saved; null when the sheet was left or refused.
+  static Future<String?> open(
     BuildContext context,
     WidgetRef ref, {
     required String workspaceId,
@@ -65,7 +66,8 @@ abstract final class ServiceEditor {
     );
     final picked = saleUnit.value;
     saleUnit.dispose();
-    if (draft == null || !context.mounted) return;
+    if (draft == null || !context.mounted) return null;
+    ServiceItem? saved;
     // #3552 — one write, from here and from the setup guide's step alike.
     if (!await runGuarded(
       context,
@@ -73,16 +75,16 @@ abstract final class ServiceEditor {
       message: 'service save failed',
       requestId: requestId,
       errorText: l10n.servicesSaveFailed,
-      action: () => ref
+      action: () async => saved = await ref
           .read(saveServiceProvider)
           .save(workspaceId, draft, serviceId: service?.id, requestId: requestId),
     )) {
-      return;
+      return null;
     }
     final saver = ref.read(serviceSaleUnitSaverProvider);
     final id = service?.id;
     if (picked != null && saver != null && id != null) {
-      if (!context.mounted) return;
+      if (!context.mounted) return saved?.id;
       await runGuarded(
         context,
         domain: 'money',
@@ -94,6 +96,7 @@ abstract final class ServiceEditor {
     ref
       ..invalidate(allServicesProvider)
       ..invalidate(servicesProvider);
+    return saved?.id;
   }
 }
 

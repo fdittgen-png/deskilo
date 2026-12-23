@@ -23,6 +23,7 @@ import '../../providers/purchase_order_providers.dart';
 import '../mail_refusal_text.dart';
 import '../purchase_order_print.dart';
 import '../sent_purchase_order.dart';
+import 'remember_agreed_articles.dart';
 
 class PurchaseOrderSendActions extends ConsumerWidget {
   const PurchaseOrderSendActions({
@@ -92,6 +93,7 @@ class PurchaseOrderSendActions extends ConsumerWidget {
           context,
           l10n.purchaseOrderSentTo(ref.read(recordingPrivacyProvider) ? order.recipientEmail : sent!.recipient),
         );
+        await rememberAgreedArticles(context, ref, workspaceId: workspaceId, orderId: order.id);
       case PurchaseOrderSend(state: PurchaseOrderSendState.refused):
         AppSnack.error(
           context,
@@ -109,15 +111,18 @@ class PurchaseOrderSendActions extends ConsumerWidget {
     WidgetRef ref,
     PurchaseOrderSend send, {
     required bool delivered,
-  }) => runGuarded(
-    context,
-    domain: 'money',
-    message: 'purchase order send decision failed',
-    errorText: context.l10n.purchaseOrderRefused,
-    action: () => ref
-        .read(purchaseOrderCommandsProvider)
-        .resolveSend(workspaceId, send.id, delivered: delivered),
-  );
+  }) async {
+    final decided = await runGuarded(
+      context,
+      domain: 'money',
+      message: 'purchase order send decision failed',
+      errorText: context.l10n.purchaseOrderRefused,
+      action: () => ref
+          .read(purchaseOrderCommandsProvider)
+          .resolveSend(workspaceId, send.id, delivered: delivered),
+    );
+    if (decided && delivered && context.mounted) await rememberAgreedArticles(context, ref, workspaceId: workspaceId, orderId: order.id);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
