@@ -10,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
+import '../domain/session_fee_port.dart';
 import '../domain/session_fee_refusal.dart';
 import '../domain/session_fee_rules.dart';
 import '../domain/session_fee_statements.dart';
@@ -311,7 +312,12 @@ class InMemorySessionFees implements SessionFeePort {
   /// Makes the bill of [s] and sends it to approval.
   Future<String> _makeBill(KeptFeeStatement s) async {
     if (!books.supplierNamed(s.supplierId)!.active) throw _refused(SessionFeeRefusalReason.supplierArchived);
-    return books.bills.make(supplierId: s.supplierId, grossMinor: s.totalMinor, currency: books.currency, from: s.periodStart);
+    return books.bills.make(
+      supplierId: s.supplierId,
+      grossMinor: s.totalMinor,
+      currency: books.currency,
+      from: s.periodStart,
+    );
   }
 
   @override

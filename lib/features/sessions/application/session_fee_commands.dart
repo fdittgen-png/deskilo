@@ -12,6 +12,7 @@ import '../../../core/data/app_failure_from.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../domain/session_fee_port.dart';
 import '../domain/session_fee_rules.dart';
 import '../domain/session_fee_statements.dart';
 
@@ -69,11 +70,8 @@ class SessionFeeCommands {
   );
 
   /// Takes back the rule [ruleId], which paid nothing yet.
-  Future<FeeOutcome<void>> removeRule(String workspaceId, String ruleId) => _run(
-    'remove:$workspaceId:$ruleId',
-    0,
-    (sent) => _port.removeRule(workspaceId, ruleId, requestId: sent.id),
-  );
+  Future<FeeOutcome<void>> removeRule(String workspaceId, String ruleId) =>
+      _run('remove:$workspaceId:$ruleId', 0, (sent) => _port.removeRule(workspaceId, ruleId, requestId: sent.id));
 
   /// Proposes the statement of [supplierId] for the month that starts on [month], or brings it up to date.
   Future<FeeOutcome<FeeAnswer>> propose(String workspaceId, {required String supplierId, required DateTime month}) =>

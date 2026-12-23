@@ -15,8 +15,8 @@ import 'session_fee_words.dart';
 /// The bill, the invoice and the differences of [statement]. [unlinked] counts the supplier's bills that belong to no
 /// statement; [onLink] links one, [onOpenBill] opens a bill, and [onMakeAgain] makes the bill again after a rejection (null
 /// where the invoice is awaited instead).
-class SessionFeeOwedCard extends StatelessWidget {
-  const SessionFeeOwedCard({
+class SessionFeeDocument extends StatelessWidget {
+  const SessionFeeDocument({
     super.key,
     required this.statement,
     required this.unlinked,
@@ -35,27 +35,19 @@ class SessionFeeOwedCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    String money(int minor) =>
-        format.money(minor, currency: statement.currency);
+    String amount(int minor) => format.money(minor, currency: statement.currency);
     final standing = FeeStanding.of(statement);
     final document = statement.document;
     final invoice = statement.invoice;
     final open = statement.openDifferenceMinor;
     // the invoice takes no other bill's place once it is what is owed, unless it was rejected
-    final links =
-        document == null ||
-        document.dead ||
-        (statement.generated && invoice == null);
-    String number(SessionFeeBill bill) =>
-        bill.reference.isEmpty ? l10n.sessionFeeBillNoNumber : bill.reference;
+    final links = document == null || document.dead || (statement.generated && invoice == null);
+    String number(SessionFeeBill bill) => bill.reference.isEmpty ? l10n.sessionFeeBillNoNumber : bill.reference;
     return Column(
       key: const ValueKey('fee-owed'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.sessionFeeBillTitle,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
+        Text(l10n.sessionFeeBillTitle, style: Theme.of(context).textTheme.titleMedium),
         const FormGap.small(),
         Align(
           alignment: AlignmentDirectional.centerStart,
@@ -70,33 +62,22 @@ class SessionFeeOwedCard extends StatelessWidget {
           const FormGap.small(),
           Text(
             statement.generated
-                ? l10n.sessionFeeBillGenerated(money(document.grossMinor))
-                : l10n.sessionFeeBillInvoice(
-                    number(document),
-                    money(document.grossMinor),
-                  ),
+                ? l10n.sessionFeeBillGenerated(amount(document.grossMinor))
+                : l10n.sessionFeeBillInvoice(number(document), amount(document.grossMinor)),
             key: const ValueKey('fee-document'),
           ),
-          if (statement.generated && invoice != null)
-            Text(l10n.sessionFeeBillEvidence(number(invoice))),
+          if (statement.generated && invoice != null) Text(l10n.sessionFeeBillEvidence(number(invoice))),
         ],
         if (open != null && invoice != null) ...[
           const FormGap.small(),
           InlineBanner(
             key: const ValueKey('fee-difference-open'),
             icon: Icons.difference_outlined,
-            text: l10n.sessionFeeDifferenceOpen(
-              money(invoice.grossMinor),
-              money(statement.totalMinor),
-              money(open),
-            ),
+            text: l10n.sessionFeeDifferenceOpen(amount(invoice.grossMinor), amount(statement.totalMinor), amount(open)),
           ),
         ] else if (statement.acceptedDifferenceMinor case final accepted?) ...[
           const FormGap.small(),
-          Text(
-            l10n.sessionFeeDifferenceAccepted(money(accepted)),
-            key: const ValueKey('fee-difference-accepted'),
-          ),
+          Text(l10n.sessionFeeDifferenceAccepted(amount(accepted)), key: const ValueKey('fee-difference-accepted')),
         ],
         if (statement.billRejected && onMakeAgain == null) ...[
           const FormGap.small(),
@@ -104,10 +85,7 @@ class SessionFeeOwedCard extends StatelessWidget {
         ],
         if (links && unlinked > 0) ...[
           const FormGap.small(),
-          Text(
-            l10n.sessionFeeUnlinked(unlinked),
-            key: const ValueKey('fee-unlinked'),
-          ),
+          Text(l10n.sessionFeeUnlinked(unlinked), key: const ValueKey('fee-unlinked')),
         ],
         const FormGap.small(),
         Wrap(
@@ -121,11 +99,7 @@ class SessionFeeOwedCard extends StatelessWidget {
                 child: Text(l10n.sessionFeeBillOpen),
               ),
             if (links)
-              OutlinedButton(
-                key: const ValueKey('fee-link'),
-                onPressed: onLink,
-                child: Text(l10n.sessionFeeLink),
-              ),
+              OutlinedButton(key: const ValueKey('fee-link'), onPressed: onLink, child: Text(l10n.sessionFeeLink)),
             if (statement.billRejected && onMakeAgain != null)
               FilledButton(
                 key: const ValueKey('fee-bill-again'),

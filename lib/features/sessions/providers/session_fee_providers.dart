@@ -13,12 +13,14 @@ import '../../workspace/providers/settings_providers.dart' show settingsSetProvi
 import '../../workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider, myPermissionsProvider;
 import '../application/session_fee_commands.dart';
 import '../data/supabase_session_fees.dart';
+import '../domain/session_fee_port.dart';
 import '../domain/session_fee_rules.dart';
 import '../domain/session_fee_statements.dart';
 import '../domain/studio_pages.dart' show feePageFeatures, mayManageFees;
 
 export '../data/in_memory_fee_books.dart' show FeeBills, FeeBooks, GivenSession, GivenSessionState, InMemoryFeeBills;
 export '../data/in_memory_session_fees.dart' show InMemorySessionFees;
+export '../domain/session_fee_port.dart';
 export '../domain/session_fee_rules.dart';
 export '../domain/session_fee_statements.dart';
 
@@ -60,9 +62,7 @@ final supplierFeesProvider = FutureProvider.autoDispose
 /// `from` on, the first day of the month the fees are of, since an invoice for them does not come before it.
 final unlinkedFeeBillsProvider = FutureProvider.autoDispose
     .family<List<PurchaseSummary>, ({String workspaceId, String supplierId, DateTime from})>((ref, key) async {
-      final fees = ref.watch(
-        supplierFeesProvider((workspaceId: key.workspaceId, supplierId: key.supplierId)).future,
-      );
+      final fees = ref.watch(supplierFeesProvider((workspaceId: key.workspaceId, supplierId: key.supplierId)).future);
       final bills = await ref.watch(purchasesProvider(key.workspaceId).future);
       final linked = {
         for (final s in (await fees).statements) ...[?s.document?.purchaseId, ?s.invoice?.purchaseId],

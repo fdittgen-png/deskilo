@@ -18,8 +18,7 @@ const _start = 'feeStart';
 const _end = 'feeEnd';
 
 /// The day before or after [day] by [days]: a rule keeps the first day it no longer runs, a person names the last it does.
-DateTime? _shifted(DateTime? day, int days) =>
-    day == null ? null : DateTime(day.year, day.month, day.day + days);
+DateTime? _shifted(DateTime? day, int days) => day == null ? null : DateTime(day.year, day.month, day.day + days);
 
 /// The engagement a fee is for, and what a new fee starts from.
 class FeeRuleTarget {
@@ -45,17 +44,11 @@ class FeeRuleTarget {
 }
 
 /// Opens a new fee for [target], or [rule] to change or end. Answers whether it was saved.
-Future<bool> showSessionFeeRuleSheet(
-  BuildContext context,
-  FeeRuleTarget target, {
-  SessionFeeRule? rule,
-}) {
+Future<bool> showSessionFeeRuleSheet(BuildContext context, FeeRuleTarget target, {SessionFeeRule? rule}) {
   final l10n = context.l10n;
+  final save = MaterialLocalizations.of(context).saveButtonLabel;
   final edit = _FeeRuleEdit(l10n, appFormatOf(context), target, rule);
-  final key = (
-    workspaceId: target.workspaceId,
-    practitionerId: target.practitionerId,
-  );
+  final key = (workspaceId: target.workspaceId, practitionerId: target.practitionerId);
   return showScopedFormSheet(
     context,
     (ref) => AppFormSheet(
@@ -64,16 +57,15 @@ Future<bool> showSessionFeeRuleSheet(
           : edit.locked
           ? l10n.sessionFeeEnd
           : l10n.sessionFeeChange,
-      submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+      submitLabel: save,
       submitKey: const ValueKey('fee-rule-save'),
       onDispose: edit.fields.dispose,
       validate: () => edit.problems(
-        ref.read(sessionFeeRulesProvider(key)).value ?? const [], // empty-ok: an overlap the sheet cannot see is refused by the server
+        ref.read(sessionFeeRulesProvider(key)).value ??
+            const [], // empty-ok: an overlap the sheet cannot see is refused by the server
       ),
       onSubmit: () async {
-        final outcome = await ref
-            .read(sessionFeeCommandsProvider)
-            .saveRule(target.workspaceId, edit.draft());
+        final outcome = await ref.read(sessionFeeCommandsProvider).saveRule(target.workspaceId, edit.draft());
         refreshFees(ref.invalidate, target.workspaceId);
         return feeOutcomeText(l10n, outcome);
       },
@@ -90,13 +82,7 @@ Future<bool> showSessionFeeRuleSheet(
 class _FeeRuleEdit {
   _FeeRuleEdit(this.l10n, this.format, this.target, this.rule)
     : fields = FormControllers({
-        _amount: rule == null
-            ? ''
-            : amountInputText(
-                rule.amountMinor,
-                currency: rule.currency,
-                locale: format.locale,
-              ),
+        _amount: rule == null ? '' : amountInputText(rule.amountMinor, currency: rule.currency, locale: format.locale),
       }),
       basis = rule == null ? FeeBasis.session : rule.basis,
       service = rule?.serviceId,
@@ -133,9 +119,7 @@ class _FeeRuleEdit {
   int? get _typed {
     final raw = fields.text(_amount);
     if (raw.trim().isEmpty) return null;
-    return format
-        .readAmount(raw, currency: currency, allowNegative: false)
-        .minor;
+    return format.readAmount(raw, currency: currency, allowNegative: false).minor;
   }
 
   /// The rule as the sheet says it.
@@ -151,21 +135,17 @@ class _FeeRuleEdit {
   );
 
   /// What keeps the rule from being saved beside those [held], by field.
-  Map<String, String> problems(List<SessionFeeRule> held) =>
-      switch (feeRuleProblem(draft(), held)) {
-        FeeRuleProblem.amount => {_amount: l10n.sessionFeeCorrectFeeMissing},
-        FeeRuleProblem.start => {_start: l10n.sessionFeeRuleStart},
-        FeeRuleProblem.end => {_end: l10n.sessionFeeRuleEnd},
-        FeeRuleProblem.overlap => {_start: l10n.refusalSessionFeeRuleOverlap},
-        null => const {},
-      };
+  Map<String, String> problems(List<SessionFeeRule> held) => switch (feeRuleProblem(draft(), held)) {
+    FeeRuleProblem.amount => {_amount: l10n.sessionFeeCorrectFeeMissing},
+    FeeRuleProblem.start => {_start: l10n.sessionFeeRuleStart},
+    FeeRuleProblem.end => {_end: l10n.sessionFeeRuleEnd},
+    FeeRuleProblem.overlap => {_start: l10n.refusalSessionFeeRuleOverlap},
+    null => const {},
+  };
 
   /// What a rule that paid says instead of its fields.
   List<Widget> paid() => [
-    Text(
-      l10n.sessionFeeEndHint(format.calendarDay(rule!.usedUntil!)),
-      key: const ValueKey('fee-rule-used'),
-    ),
+    Text(l10n.sessionFeeEndHint(format.calendarDay(rule!.usedUntil!)), key: const ValueKey('fee-rule-used')),
     const FormGap.small(),
     Text(feeRateWords(l10n, format, rule!.amountMinor, currency, rule!.basis)),
   ];
@@ -176,11 +156,7 @@ class _FeeRuleEdit {
       key: const ValueKey('fee-rule-basis'),
       choices: [
         for (final b in FeeBasis.values)
-          AppChoice(
-            value: b,
-            label: feeBasisWord(l10n, b),
-            key: ValueKey('fee-rule-basis-${b.wire}'),
-          ),
+          AppChoice(value: b, label: feeBasisWord(l10n, b), key: ValueKey('fee-rule-basis-${b.wire}')),
       ],
       selected: basis,
       onSelected: (b) {
@@ -203,7 +179,7 @@ class _FeeRuleEdit {
       const FormGap(),
       AppDropdownField<String>(
         key: const ValueKey('fee-rule-service'),
-        label: l10n.sessionFeeService,
+        label: l10n.houseKindService,
         value: service ?? '',
         items: [('', l10n.sessionFeeEveryService), ..._services],
         itemKey: (id) => ValueKey('fee-rule-service-$id'),
@@ -217,7 +193,7 @@ class _FeeRuleEdit {
     AppDateField(
       key: const ValueKey('fee-rule-from'),
       fieldKey: _start,
-      label: l10n.sessionFeeFirstDay,
+      label: l10n.sessionTimetableFrom,
       value: first,
       isRequired: true,
       onChanged: (read) {
@@ -232,7 +208,7 @@ class _FeeRuleEdit {
   Widget lastDay(VoidCallback refresh) => AppDateField(
     key: const ValueKey('fee-rule-until'),
     fieldKey: _end,
-    label: l10n.sessionFeeLastDay,
+    label: l10n.bookPeriodsTo,
     helper: l10n.sessionFeeLastDayHint,
     value: last,
     onChanged: (read) {

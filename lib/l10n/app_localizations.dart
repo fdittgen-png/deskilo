@@ -70711,7 +70711,7 @@ abstract class AppLocalizations {
   /// how many of the people booked on a session came
   ///
   /// In en, this message translates to:
-  /// **'{attended} of {booked} came'**
+  /// **'{attended, plural, one{{attended} person came} other{{attended} people came}} · {booked, plural, one{{booked} place booked} other{{booked} places booked}}'**
   String sessionFeeAttendance(int attended, int booked);
 
   /// a choice: the fee is counted per hour
@@ -70732,7 +70732,7 @@ abstract class AppLocalizations {
   /// **'Make the bill again'**
   String get sessionFeeBillAgain;
 
-  /// the supplier’s invoice filed beside an approved bill; number is its number
+  /// the supplier’s invoice filed beside an approved bill; number is a reference, the invoice's own number as printed on it
   ///
   /// In en, this message translates to:
   /// **'The supplier’s invoice {number} is filed with it.'**
@@ -70958,12 +70958,6 @@ abstract class AppLocalizations {
   /// **'Every service'**
   String get sessionFeeEveryService;
 
-  /// field: the first day a fee applies
-  ///
-  /// In en, this message translates to:
-  /// **'First day'**
-  String get sessionFeeFirstDay;
-
   /// since when a fee applies; day arrives formatted
   ///
   /// In en, this message translates to:
@@ -70987,12 +70981,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Say what it is for.'**
   String get sessionFeeLabelMissing;
-
-  /// field: the last day a fee applies, may stay empty
-  ///
-  /// In en, this message translates to:
-  /// **'Last day'**
-  String get sessionFeeLastDay;
 
   /// below the last day of a fee
   ///
@@ -71120,12 +71108,6 @@ abstract class AppLocalizations {
   /// **'Fee'**
   String get sessionFeeRulesTitle;
 
-  /// field: the service a fee is for
-  ///
-  /// In en, this message translates to:
-  /// **'Service'**
-  String get sessionFeeService;
-
   /// button and title: sets a fee
   ///
   /// In en, this message translates to:
@@ -71251,12 +71233,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Teacher'**
   String get sessionFeeTeacher;
-
-  /// the label of the total of a fee statement
-  ///
-  /// In en, this message translates to:
-  /// **'Total'**
-  String get sessionFeeTotal;
 
   /// a command about fees whose answer did not come
   ///

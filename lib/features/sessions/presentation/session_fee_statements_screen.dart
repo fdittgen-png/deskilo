@@ -19,20 +19,17 @@ import '../../../core/ui/calendar/period_button.dart';
 import '../../../core/ui/kit/master_list_page.dart';
 import '../../../core/ui/kit/records_table.dart';
 import '../../../core/ui/kit/status_chip.dart';
-import '../../money/providers/business_day_provider.dart'
-    show businessDayProvider;
-import '../../workspace/providers/workspace_providers.dart'
-    show currentWorkspaceProvider;
+import '../../money/providers/business_day_provider.dart' show businessDayProvider;
+import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../providers/session_fee_providers.dart';
 import 'session_fee_words.dart';
 
-/// The month a page of fees opens on: the one [asked] lies in, or the last that is over on [today], the one to confirm.
-DateTime feeMonthOf(DateTime? asked, DateTime today) => asked == null
-    ? DateTime(today.year, today.month - 1)
-    : DateTime(asked.year, asked.month);
+/// The month a page of fees opens on: the one [asked] lies in, or the last that is over on [businessDay], the one to confirm.
+DateTime feeMonthOf(DateTime? asked, DateTime businessDay) =>
+    asked == null ? DateTime(businessDay.year, businessDay.month - 1) : DateTime(asked.year, asked.month);
 
 /// The address of the statement of [supplierId] for the month that starts on [month].
-String sessionFeeStatementLocation(String supplierId, DateTime month) => Uri(
+String _statementLocation(String supplierId, DateTime month) => Uri(
   path: '${Routes.moneyFeeStatements}/${Uri.encodeComponent(supplierId)}',
   queryParameters: {SessionFeeStatementsScreen.monthQuery: isoDay(month)},
 ).toString();
@@ -48,24 +45,18 @@ class SessionFeeStatementsScreen extends ConsumerStatefulWidget {
   final DateTime? month;
 
   @override
-  ConsumerState<SessionFeeStatementsScreen> createState() =>
-      _SessionFeeStatementsScreenState();
+  ConsumerState<SessionFeeStatementsScreen> createState() => _SessionFeeStatementsScreenState();
 }
 
-class _SessionFeeStatementsScreenState
-    extends ConsumerState<SessionFeeStatementsScreen> {
-  late DateTime _month = feeMonthOf(
-    widget.month,
-    ref.read(businessDayProvider),
-  );
+class _SessionFeeStatementsScreenState extends ConsumerState<SessionFeeStatementsScreen> {
+  late DateTime _month = feeMonthOf(widget.month, ref.read(businessDayProvider));
 
   /// Shows the month [day] lies in.
-  void _show(DateTime day) =>
-      setState(() => _month = DateTime(day.year, day.month));
+  void _show(DateTime day) => setState(() => _month = DateTime(day.year, day.month));
 
   /// Opens the statement of [supplier], and reads the month again on the way back.
   Future<void> _open(String workspaceId, FeeSupplier supplier) async {
-    await context.push<void>(sessionFeeStatementLocation(supplier.id, _month));
+    await context.push<void>(_statementLocation(supplier.id, _month));
     if (mounted) refreshFees(ref.invalidate, workspaceId);
   }
 
@@ -95,9 +86,7 @@ class _SessionFeeStatementsScreenState
                   day: _month,
                   onPick: _show,
                   child: Text(
-                    appFormatOf(context)
-                        .dates(DateShape.monthYear)
-                        .format(_month),
+                    appFormatOf(context).dates(DateShape.monthYear).format(_month),
                     key: const ValueKey('fees-month'),
                   ),
                 ),
@@ -114,13 +103,8 @@ class _SessionFeeStatementsScreenState
           Expanded(
             child: workspaceId == null
                 ? const SizedBox.shrink()
-                : SessionFeeSuppliersTable(
-                    read: ref.watch(
-                      sessionFeeMonthProvider((
-                        workspaceId: workspaceId,
-                        month: _month,
-                      )),
-                    ),
+                : _SuppliersTable(
+                    read: ref.watch(sessionFeeMonthProvider((workspaceId: workspaceId, month: _month))),
                     onRetry: () => ref.invalidate(sessionFeeMonthProvider),
                     onOpen: (s) => unawaited(_open(workspaceId, s)),
                   ),
@@ -132,13 +116,8 @@ class _SessionFeeStatementsScreenState
 }
 
 /// The suppliers of a month as a records table, cards on a phone.
-class SessionFeeSuppliersTable extends StatelessWidget {
-  const SessionFeeSuppliersTable({
-    super.key,
-    required this.read,
-    required this.onRetry,
-    required this.onOpen,
-  });
+class _SuppliersTable extends StatelessWidget {
+  const _SuppliersTable({required this.read, required this.onRetry, required this.onOpen});
 
   final AsyncValue<FeeStatementsRead> read;
   final VoidCallback onRetry;
@@ -169,9 +148,7 @@ class SessionFeeSuppliersTable extends StatelessWidget {
       nameOf: (s) => s.name,
       searchText: (s) => [s.name, ...s.teachers].join(' '),
       onOpen: onOpen,
-      empty: Center(
-        child: Text(l10n.sessionFeesEmpty, key: const ValueKey('fees-empty')),
-      ),
+      empty: Center(child: Text(l10n.sessionFeesEmpty, key: const ValueKey('fees-empty'))),
       initialQuery: const RecordsQuery(sortColumn: 'supplier'),
       columns: [
         RecordColumn(
@@ -187,18 +164,14 @@ class SessionFeeSuppliersTable extends StatelessWidget {
           label: l10n.sessionFeesTeachers,
           flex: 3,
           sortKey: (s) => s.teachers.join(', '),
-          cell: (_, s) =>
-              Text(s.teachers.join(', '), overflow: TextOverflow.ellipsis),
+          cell: (_, s) => Text(s.teachers.join(', '), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(
           id: 'state',
           label: l10n.sessionFeesState,
           flex: 3,
           sortKey: (s) => standing(s).index,
-          cell: (_, s) => StatusChip(
-            label: feeStandingWord(l10n, standing(s)),
-            tone: feeStandingTone(standing(s)),
-          ),
+          cell: (_, s) => StatusChip(label: feeStandingWord(l10n, standing(s)), tone: feeStandingTone(standing(s))),
         ),
         RecordColumn(
           id: 'open',
@@ -210,7 +183,7 @@ class SessionFeeSuppliersTable extends StatelessWidget {
         ),
         RecordColumn(
           id: 'total',
-          label: l10n.sessionFeeTotal,
+          label: l10n.counterSaleTotalLabel,
           numeric: true,
           flex: 2,
           sortKey: (s) => of(s)?.totalMinor ?? 0,
@@ -220,12 +193,7 @@ class SessionFeeSuppliersTable extends StatelessWidget {
       cardBuilder: (context, s) => ListTile(
         key: ValueKey('fees-supplier-${s.id}'),
         title: Text(s.name, overflow: TextOverflow.ellipsis),
-        subtitle: Text(
-          [
-            feeStandingWord(l10n, standing(s)),
-            if (of(s) != null) total(s),
-          ].join(' · '),
-        ),
+        subtitle: Text([feeStandingWord(l10n, standing(s)), if (of(s) != null) total(s)].join(' · ')),
       ),
     );
   }

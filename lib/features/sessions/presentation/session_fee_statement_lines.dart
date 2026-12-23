@@ -33,8 +33,7 @@ class SessionFeeLines extends StatelessWidget {
     final theme = Theme.of(context);
     final teachers = {
       for (final l in lines)
-        if (l.practitionerId != null)
-          l.practitionerId: l.practitionerName ?? '',
+        if (l.practitionerId != null) l.practitionerId: l.practitionerName ?? '',
     };
     Widget group(String? id, String name) {
       final own = [
@@ -51,10 +50,7 @@ class SessionFeeLines extends StatelessWidget {
               key: ValueKey('fee-line-${line.id}'),
               line: line,
               currency: currency,
-              onTakeBack:
-                  onTakeBack == null ||
-                      line.kind == FeeLineKind.session ||
-                      line.kind == FeeLineKind.other
+              onTakeBack: onTakeBack == null || line.kind == FeeLineKind.session || line.kind == FeeLineKind.other
                   ? null
                   : () => onTakeBack!(line),
             ),
@@ -66,13 +62,11 @@ class SessionFeeLines extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final MapEntry(key: id, value: name) in teachers.entries)
-          group(id, name),
-        if (lines.any((l) => l.practitionerId == null))
-          group(null, l10n.sessionFeeSupplierLines),
+        for (final MapEntry(key: id, value: name) in teachers.entries) group(id, name),
+        if (lines.any((l) => l.practitionerId == null)) group(null, l10n.sessionFeeSupplierLines),
         const Divider(),
         _AmountRow(
-          name: Text(l10n.sessionFeeTotal, style: theme.textTheme.titleMedium),
+          name: Text(l10n.counterSaleTotalLabel, style: theme.textTheme.titleMedium),
           amount: Text(
             format.money(totalMinor, currency: currency),
             key: const ValueKey('fee-total'),
@@ -101,12 +95,7 @@ class _AmountRow extends StatelessWidget {
 
 /// One line: its name, what it says below, its fee, and taking it back.
 class _FeeLineRow extends StatelessWidget {
-  const _FeeLineRow({
-    super.key,
-    required this.line,
-    required this.currency,
-    this.onTakeBack,
-  });
+  const _FeeLineRow({super.key, required this.line, required this.currency, this.onTakeBack});
 
   final SessionFeeLine line;
   final String currency;

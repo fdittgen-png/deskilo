@@ -11,8 +11,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
-import '../../money/providers/business_day_provider.dart'
-    show businessDayProvider;
+import '../../money/providers/business_day_provider.dart' show businessDayProvider;
 import '../domain/practitioner_engagements.dart';
 import '../providers/session_fee_providers.dart';
 import 'session_fee_rule_sheet.dart';
@@ -20,12 +19,7 @@ import 'session_fee_words.dart';
 
 /// The fees of [engagement]; nothing for one that earns none, or for a person who does not set fees.
 class PractitionerFeeRules extends ConsumerWidget {
-  const PractitionerFeeRules({
-    super.key,
-    required this.workspaceId,
-    required this.engagement,
-    required this.services,
-  });
+  const PractitionerFeeRules({super.key, required this.workspaceId, required this.engagement, required this.services});
 
   final String workspaceId;
   final PractitionerEngagement engagement;
@@ -34,13 +28,9 @@ class PractitionerFeeRules extends ConsumerWidget {
   final List<(String, String)> services;
 
   /// Opens the sheet of [rule], or of a new one.
-  Future<bool> _open(
-    BuildContext context,
-    DateTime today,
-    SessionFeeRule? rule,
-  ) {
+  Future<bool> _open(BuildContext context, DateTime businessDay, SessionFeeRule? rule) {
     final starts = engagement.validFrom;
-    final month = DateTime(today.year, today.month);
+    final month = DateTime(businessDay.year, businessDay.month);
     return showSessionFeeRuleSheet(
       context,
       FeeRuleTarget(
@@ -57,15 +47,9 @@ class PractitionerFeeRules extends ConsumerWidget {
   }
 
   /// Takes back [rule], which paid nothing yet.
-  Future<void> _remove(
-    BuildContext context,
-    WidgetRef ref,
-    SessionFeeRule rule,
-  ) async {
+  Future<void> _remove(BuildContext context, WidgetRef ref, SessionFeeRule rule) async {
     final l10n = context.l10n;
-    final outcome = await ref
-        .read(sessionFeeCommandsProvider)
-        .removeRule(workspaceId, rule.id);
+    final outcome = await ref.read(sessionFeeCommandsProvider).removeRule(workspaceId, rule.id);
     if (!context.mounted) return;
     refreshFees(ref.invalidate, workspaceId);
     if (feeOutcomeText(l10n, outcome) case final text?) {
@@ -79,10 +63,7 @@ class PractitionerFeeRules extends ConsumerWidget {
       return const SizedBox.shrink();
     }
     final l10n = context.l10n;
-    final key = (
-      workspaceId: workspaceId,
-      practitionerId: engagement.practitionerId,
-    );
+    final key = (workspaceId: workspaceId, practitionerId: engagement.practitionerId);
     final today = ref.watch(businessDayProvider);
     return Column(
       key: ValueKey('practitioner-fees-${engagement.id}'),
@@ -90,12 +71,7 @@ class PractitionerFeeRules extends ConsumerWidget {
       children: [
         Row(
           children: [
-            Expanded(
-              child: Text(
-                l10n.sessionFeeRulesTitle,
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
-            ),
+            Expanded(child: Text(l10n.sessionFeeRulesTitle, style: Theme.of(context).textTheme.labelLarge)),
             HelpDot(l10n.sessionFeeRulesTitle, anchor: HelpAnchor.sessionFees),
           ],
         ),
@@ -110,19 +86,13 @@ class PractitionerFeeRules extends ConsumerWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (rules.isEmpty)
-                  Text(
-                    l10n.sessionFeeRulesNone,
-                    key: ValueKey('fee-rules-none-${engagement.id}'),
-                  ),
+                if (rules.isEmpty) Text(l10n.sessionFeeRulesNone, key: ValueKey('fee-rules-none-${engagement.id}')),
                 for (final r in rules)
                   _RuleLine(
                     key: ValueKey('fee-rule-${r.id}'),
                     rule: r,
                     onOpen: () => _open(context, today, r),
-                    onRemove: r.usedUntil != null
-                        ? null
-                        : () => _remove(context, ref, r),
+                    onRemove: r.usedUntil != null ? null : () => _remove(context, ref, r),
                   ),
               ],
             );
@@ -144,12 +114,7 @@ class PractitionerFeeRules extends ConsumerWidget {
 
 /// One fee: its rate, the service and the days it is for, and what may be done with it.
 class _RuleLine extends StatelessWidget {
-  const _RuleLine({
-    super.key,
-    required this.rule,
-    required this.onOpen,
-    required this.onRemove,
-  });
+  const _RuleLine({super.key, required this.rule, required this.onOpen, required this.onRemove});
 
   final SessionFeeRule rule;
   final VoidCallback onOpen;
@@ -165,21 +130,14 @@ class _RuleLine extends StatelessWidget {
     final from = format.calendarDay(rule.validFrom);
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      title: Text(
-        feeRateWords(l10n, format, rule.amountMinor, rule.currency, rule.basis),
-      ),
+      title: Text(feeRateWords(l10n, format, rule.amountMinor, rule.currency, rule.basis)),
       subtitle: Text(
         [
           rule.serviceName ?? l10n.sessionFeeEveryService,
           if (until == null)
             l10n.sessionFeeFrom(from)
           else
-            l10n.sessionFeeFromTo(
-              from,
-              format.calendarDay(
-                DateTime(until.year, until.month, until.day - 1),
-              ),
-            ),
+            l10n.sessionFeeFromTo(from, format.calendarDay(DateTime(until.year, until.month, until.day - 1))),
         ].join(' · '),
       ),
       trailing: Row(
@@ -187,14 +145,8 @@ class _RuleLine extends StatelessWidget {
         children: [
           IconButton(
             key: ValueKey('fee-rule-open-${rule.id}'),
-            tooltip: rule.usedUntil == null
-                ? l10n.sessionFeeChange
-                : l10n.sessionFeeEnd,
-            icon: Icon(
-              rule.usedUntil == null
-                  ? Icons.edit_outlined
-                  : Icons.event_busy_outlined,
-            ),
+            tooltip: rule.usedUntil == null ? l10n.sessionFeeChange : l10n.sessionFeeEnd,
+            icon: Icon(rule.usedUntil == null ? Icons.edit_outlined : Icons.event_busy_outlined),
             // a basis this app does not know is not written back
             onPressed: rule.basis == null ? null : onOpen,
           ),

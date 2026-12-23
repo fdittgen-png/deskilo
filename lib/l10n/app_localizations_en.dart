@@ -45370,7 +45370,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String sessionFeeAttendance(int attended, int booked) {
-    return '$attended of $booked came';
+    String _temp0 = intl.Intl.pluralLogic(
+      attended,
+      locale: localeName,
+      other: '$attended people came',
+      one: '$attended person came',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      booked,
+      locale: localeName,
+      other: '$booked places booked',
+      one: '$booked place booked',
+    );
+    return '$_temp0 · $_temp1';
   }
 
   @override
@@ -45534,9 +45546,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionFeeEveryService => 'Every service';
 
   @override
-  String get sessionFeeFirstDay => 'First day';
-
-  @override
   String sessionFeeFrom(String day) {
     return 'from $day';
   }
@@ -45551,9 +45560,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionFeeLabelMissing => 'Say what it is for.';
-
-  @override
-  String get sessionFeeLastDay => 'Last day';
 
   @override
   String get sessionFeeLastDayHint => 'Leave it empty while the fee goes on.';
@@ -45647,9 +45653,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionFeeRulesTitle => 'Fee';
 
   @override
-  String get sessionFeeService => 'Service';
-
-  @override
   String get sessionFeeSet => 'Set a fee';
 
   @override
@@ -45720,9 +45723,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionFeeTeacher => 'Teacher';
-
-  @override
-  String get sessionFeeTotal => 'Total';
 
   @override
   String get sessionFeeUnanswered =>

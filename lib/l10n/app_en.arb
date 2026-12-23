@@ -59627,7 +59627,7 @@
   "@sessionFeeAmountMissing": {
     "description": "under the field: an adjustment is not zero"
   },
-  "sessionFeeAttendance": "{attended} of {booked} came",
+  "sessionFeeAttendance": "{attended, plural, one{{attended} person came} other{{attended} people came}} · {booked, plural, one{{booked} place booked} other{{booked} places booked}}",
   "@sessionFeeAttendance": {
     "description": "how many of the people booked on a session came",
     "placeholders": {
@@ -59653,7 +59653,7 @@
   },
   "sessionFeeBillEvidence": "The supplier’s invoice {number} is filed with it.",
   "@sessionFeeBillEvidence": {
-    "description": "the supplier’s invoice filed beside an approved bill; number is its number",
+    "description": "the supplier’s invoice filed beside an approved bill; number is a reference, the invoice's own number as printed on it",
     "placeholders": {
       "number": {
         "type": "String"
@@ -59873,10 +59873,6 @@
   "@sessionFeeEveryService": {
     "description": "the services a fee is for: all of them"
   },
-  "sessionFeeFirstDay": "First day",
-  "@sessionFeeFirstDay": {
-    "description": "field: the first day a fee applies"
-  },
   "sessionFeeFrom": "from {day}",
   "@sessionFeeFrom": {
     "description": "since when a fee applies; day arrives formatted",
@@ -59905,10 +59901,6 @@
   "sessionFeeLabelMissing": "Say what it is for.",
   "@sessionFeeLabelMissing": {
     "description": "under the field: an adjustment or a correction needs a name"
-  },
-  "sessionFeeLastDay": "Last day",
-  "@sessionFeeLastDay": {
-    "description": "field: the last day a fee applies, may stay empty"
   },
   "sessionFeeLastDayHint": "Leave it empty while the fee goes on.",
   "@sessionFeeLastDayHint": {
@@ -60042,10 +60034,6 @@
   "@sessionFeeRulesTitle": {
     "description": "heading beside an engagement: what the teacher earns under it"
   },
-  "sessionFeeService": "Service",
-  "@sessionFeeService": {
-    "description": "field: the service a fee is for"
-  },
   "sessionFeeSet": "Set a fee",
   "@sessionFeeSet": {
     "description": "button and title: sets a fee"
@@ -60142,10 +60130,6 @@
   "sessionFeeTeacher": "Teacher",
   "@sessionFeeTeacher": {
     "description": "field: the teacher an adjustment is about"
-  },
-  "sessionFeeTotal": "Total",
-  "@sessionFeeTotal": {
-    "description": "the label of the total of a fee statement"
   },
   "sessionFeeUnanswered": "No answer came. Try again: nothing is done twice.",
   "@sessionFeeUnanswered": {

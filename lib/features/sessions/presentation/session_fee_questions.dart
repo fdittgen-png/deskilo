@@ -31,10 +31,7 @@ Future<FeeConfirmAnswer?> showFeeConfirmQuestion(
   builder: (context) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    final total = format.money(
-      statement.totalMinor,
-      currency: statement.currency,
-    );
+    final total = format.money(statement.totalMinor, currency: statement.currency);
     final linked = statement.document;
     // an invoice already linked is the bill, so another one cannot be owed beside it
     final warns = linked == null && statement.totalMinor > 0;
@@ -48,9 +45,7 @@ Future<FeeConfirmAnswer?> showFeeConfirmQuestion(
         children: [
           Text(
             linked != null
-                ? l10n.sessionFeeConfirmLinked(
-                    format.money(linked.grossMinor, currency: linked.currency),
-                  )
+                ? l10n.sessionFeeConfirmLinked(format.money(linked.grossMinor, currency: linked.currency))
                 : statement.totalMinor == 0
                 ? l10n.sessionFeeConfirmNothing
                 : makesBill
@@ -60,17 +55,12 @@ Future<FeeConfirmAnswer?> showFeeConfirmQuestion(
           ),
           if (statement.toSettle.isNotEmpty) ...[
             const FormGap.small(),
-            Text(
-              l10n.sessionFeeConfirmOpen(statement.toSettle.length),
-              key: const ValueKey('fee-confirm-open'),
-            ),
+            Text(l10n.sessionFeeConfirmOpen(statement.toSettle.length), key: const ValueKey('fee-confirm-open')),
           ],
           if (warns && unlinked != 0) ...[
             const FormGap.small(),
             Text(
-              unlinked == null
-                  ? l10n.sessionFeeUnlinkedUnread
-                  : l10n.sessionFeeUnlinked(unlinked),
+              unlinked == null ? l10n.sessionFeeUnlinkedUnread : l10n.sessionFeeUnlinked(unlinked),
               key: const ValueKey('fee-confirm-unlinked'),
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
@@ -88,8 +78,7 @@ Future<FeeConfirmAnswer?> showFeeConfirmQuestion(
         if (warns && (unlinked ?? 0) > 0)
           TextButton(
             key: const ValueKey('fee-confirm-link'),
-            onPressed: () =>
-                Navigator.of(context).pop(FeeConfirmAnswer.linkFirst),
+            onPressed: () => Navigator.of(context).pop(FeeConfirmAnswer.linkFirst),
             child: Text(l10n.sessionFeeLink),
           ),
         FilledButton(
@@ -103,10 +92,7 @@ Future<FeeConfirmAnswer?> showFeeConfirmQuestion(
 );
 
 /// Asks which of [bills] is the supplier's invoice for the statement, and answers its id; null when none was chosen.
-Future<String?> showFeeInvoiceChoice(
-  BuildContext context,
-  List<PurchaseSummary> bills,
-) => showAppDialog<String>(
+Future<String?> showFeeInvoiceChoice(BuildContext context, List<PurchaseSummary> bills) => showAppDialog<String>(
   context: context,
   builder: (context) {
     final l10n = context.l10n;
@@ -119,18 +105,12 @@ Future<String?> showFeeInvoiceChoice(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (bills.isEmpty)
-            Text(
-              l10n.sessionFeeLinkNone,
-              key: const ValueKey('fee-invoice-none'),
-            ),
+          if (bills.isEmpty) Text(l10n.sessionFeeLinkNone, key: const ValueKey('fee-invoice-none')),
           for (final b in bills)
             ListTile(
               key: ValueKey('fee-invoice-${b.id}'),
               contentPadding: EdgeInsets.zero,
-              title: Text(
-                b.reference.isEmpty ? l10n.sessionFeeBillNoNumber : b.reference,
-              ),
+              title: Text(b.reference.isEmpty ? l10n.sessionFeeBillNoNumber : b.reference),
               subtitle: Text(
                 [
                   if (b.dated case final day?) format.calendarDay(day),
@@ -143,6 +123,7 @@ Future<String?> showFeeInvoiceChoice(
       ),
       actions: [
         TextButton(
+          key: const ValueKey('fee-invoice-cancel'),
           onPressed: () => Navigator.of(context).pop(),
           child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
         ),
@@ -152,17 +133,13 @@ Future<String?> showFeeInvoiceChoice(
 );
 
 /// Shows that an invoice is not of the amount of its statement, and asks whether exactly that difference is accepted.
-Future<bool> showFeeDifferenceQuestion(
-  BuildContext context,
-  FeeDifference difference,
-) async =>
+Future<bool> showFeeDifferenceQuestion(BuildContext context, FeeDifference difference) async =>
     await showAppDialog<bool>(
       context: context,
       builder: (context) {
         final l10n = context.l10n;
         final format = appFormatOf(context);
-        String money(int minor) =>
-            format.money(minor, currency: difference.invoice.currency);
+        String amount(int minor) => format.money(minor, currency: difference.invoice.currency);
         return AlertDialog(
           key: const ValueKey('fee-difference'),
           title: Text(l10n.sessionFeeDifferenceTitle),
@@ -172,27 +149,15 @@ Future<bool> showFeeDifferenceQuestion(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (final (id, name, minor) in [
-                (
-                  'statement',
-                  l10n.sessionFeeDifferenceStatement,
-                  difference.statementMinor,
-                ),
-                (
-                  'invoice',
-                  l10n.sessionFeeDifferenceInvoice,
-                  difference.invoice.grossMinor,
-                ),
-                (
-                  'amount',
-                  l10n.sessionFeeDifferenceAmount,
-                  difference.differenceMinor,
-                ),
+                ('statement', l10n.sessionFeeDifferenceStatement, difference.statementMinor),
+                ('invoice', l10n.sessionFeeDifferenceInvoice, difference.invoice.grossMinor),
+                ('amount', l10n.sessionFeeDifferenceAmount, difference.differenceMinor),
               ])
                 Wrap(
                   alignment: WrapAlignment.spaceBetween,
                   children: [
                     Text(name),
-                    Text(money(minor), key: ValueKey('fee-difference-$id')),
+                    Text(amount(minor), key: ValueKey('fee-difference-$id')),
                   ],
                 ),
               const FormGap.small(),
@@ -208,11 +173,7 @@ Future<bool> showFeeDifferenceQuestion(
             FilledButton(
               key: const ValueKey('fee-difference-accept'),
               onPressed: () => Navigator.of(context).pop(true),
-              child: Text(
-                l10n.sessionFeeDifferenceAccept(
-                  money(difference.differenceMinor),
-                ),
-              ),
+              child: Text(l10n.sessionFeeDifferenceAccept(amount(difference.differenceMinor))),
             ),
           ],
         );

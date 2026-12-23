@@ -141,5 +141,4 @@ The budget line of `test/lint/file_length_test.dart`. A file here is not necessa
 - `lib/core/demo/data/event_repository.dart`
 - `lib/core/demo/data/fake_customer_orders.dart`
 - `lib/core/demo/seed/demo_session_seed.dart`
-- `lib/features/sessions/domain/session_fee_statements.dart`
 

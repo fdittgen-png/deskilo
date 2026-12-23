@@ -12,11 +12,7 @@ import 'session_fee_words.dart';
 
 /// The total before and after, and each line that came, left or says something else.
 class FeeMovedBanner extends StatelessWidget {
-  const FeeMovedBanner({
-    super.key,
-    required this.changes,
-    required this.currency,
-  });
+  const FeeMovedBanner({super.key, required this.changes, required this.currency});
 
   final FeeStatementChanges changes;
   final String currency;
@@ -25,17 +21,13 @@ class FeeMovedBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    String money(int minor) => format.money(minor, currency: currency);
-    String line(SessionFeeLine l) =>
-        [feeLineName(l10n, format, l), money(l.feeMinor)].join(' · ');
+    String amount(int minor) => format.money(minor, currency: currency);
+    String line(SessionFeeLine l) => [feeLineName(l10n, format, l), amount(l.feeMinor)].join(' · ');
     return InlineBanner(
       icon: Icons.sync_problem_outlined,
       severity: InlineBannerSeverity.info,
       text: [
-        l10n.sessionFeeMoved(
-          money(changes.beforeMinor),
-          money(changes.afterMinor),
-        ),
+        l10n.sessionFeeMoved(amount(changes.beforeMinor), amount(changes.afterMinor)),
         for (final l in changes.added) l10n.sessionFeeMovedAdded(line(l)),
         for (final l in changes.gone) l10n.sessionFeeMovedGone(line(l)),
         for (final l in changes.changed) l10n.sessionFeeMovedChanged(line(l)),

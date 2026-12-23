@@ -9,6 +9,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../domain/session_fee_changes.dart';
+import '../domain/session_fee_port.dart';
 import '../domain/session_fee_statements.dart';
 import 'session_fee_moved.dart';
 import 'session_fee_words.dart';
@@ -27,28 +28,22 @@ Future<bool> showFeeAdjustmentSheet(
   required FeeStatementChanges? Function() moved,
 }) {
   final l10n = context.l10n;
+  final save = MaterialLocalizations.of(context).saveButtonLabel;
   final format = appFormatOf(context);
   final fields = FormControllers({_label: '', _amount: ''});
   var teacher = '';
   int? minor() => fields.text(_amount).trim().isEmpty
       ? null
-      : format
-            .readAmount(
-              fields.text(_amount),
-              currency: currency,
-              allowNegative: true,
-            )
-            .minor;
+      : format.readAmount(fields.text(_amount), currency: currency, allowNegative: true).minor;
   return showScopedFormSheet(
     context,
     (ref) => AppFormSheet(
       title: l10n.sessionFeeAddAdjustment,
-      submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+      submitLabel: save,
       submitKey: const ValueKey('fee-adjust-save'),
       onDispose: fields.dispose,
       validate: () => {
-        if (fields.text(_label).trim().isEmpty)
-          _label: l10n.sessionFeeLabelMissing,
+        if (fields.text(_label).trim().isEmpty) _label: l10n.sessionFeeLabelMissing,
         if ((minor() ?? 0) == 0) _amount: l10n.sessionFeeAmountMissing,
       },
       onSubmit: () => write(
@@ -59,10 +54,7 @@ Future<bool> showFeeAdjustmentSheet(
         ),
       ),
       builder: (context, refresh) => [
-        if (moved() case final changes?) ...[
-          FeeMovedBanner(changes: changes, currency: currency),
-          const FormGap(),
-        ],
+        if (moved() case final changes?) ...[FeeMovedBanner(changes: changes, currency: currency), const FormGap()],
         AppTextField(
           key: const ValueKey('fee-adjust-label'),
           controller: fields[_label],
@@ -112,48 +104,30 @@ Future<bool> showFeeCorrectionSheet(
   required FeeStatementChanges? Function() moved,
 }) {
   final l10n = context.l10n;
+  final save = MaterialLocalizations.of(context).saveButtonLabel;
   final format = appFormatOf(context);
   final fields = FormControllers({_label: '', _amount: ''});
   String? line;
   int? minor() => fields.text(_amount).trim().isEmpty
       ? null
-      : format
-            .readAmount(
-              fields.text(_amount),
-              currency: currency,
-              allowNegative: false,
-            )
-            .minor;
-  String named(SessionFeeLine l) => [
-    feeLineName(l10n, format, l),
-    ?l.practitionerName,
-    format.money(l.feeMinor, currency: currency),
-  ].join(' · ');
+      : format.readAmount(fields.text(_amount), currency: currency, allowNegative: false).minor;
+  String named(SessionFeeLine l) =>
+      [feeLineName(l10n, format, l), ?l.practitionerName, format.money(l.feeMinor, currency: currency)].join(' · ');
   return showScopedFormSheet(
     context,
     (ref) => AppFormSheet(
       title: l10n.sessionFeeCorrect,
-      submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+      submitLabel: save,
       submitKey: const ValueKey('fee-correct-save'),
       onDispose: fields.dispose,
       validate: () => {
         if (line == null) _session: l10n.sessionFeeCorrectSessionMissing,
         if (minor() == null) _amount: l10n.sessionFeeCorrectFeeMissing,
-        if (fields.text(_label).trim().isEmpty)
-          _label: l10n.sessionFeeLabelMissing,
+        if (fields.text(_label).trim().isEmpty) _label: l10n.sessionFeeLabelMissing,
       },
-      onSubmit: () => write(
-        CorrectionChange(
-          lineId: line!,
-          feeMinor: minor()!,
-          label: fields.text(_label).trim(),
-        ),
-      ),
+      onSubmit: () => write(CorrectionChange(lineId: line!, feeMinor: minor()!, label: fields.text(_label).trim())),
       builder: (context, refresh) => [
-        if (moved() case final changes?) ...[
-          FeeMovedBanner(changes: changes, currency: currency),
-          const FormGap(),
-        ],
+        if (moved() case final changes?) ...[FeeMovedBanner(changes: changes, currency: currency), const FormGap()],
         Text(l10n.sessionFeeCorrectHint),
         const FormGap(),
         AppDropdownField<String>(

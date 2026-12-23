@@ -89,10 +89,6 @@
       }
     }
   },
-  "sessionFeeTotal": "Total",
-  "@sessionFeeTotal": {
-    "description": "the label of the total of a fee statement"
-  },
   "sessionFeeMinutes": "{minutes} min",
   "@sessionFeeMinutes": {
     "description": "how long a session took",
@@ -102,7 +98,7 @@
       }
     }
   },
-  "sessionFeeAttendance": "{attended} of {booked} came",
+  "sessionFeeAttendance": "{attended, plural, one{{attended} person came} other{{attended} people came}} · {booked, plural, one{{booked} place booked} other{{booked} places booked}}",
   "@sessionFeeAttendance": {
     "description": "how many of the people booked on a session came",
     "placeholders": {
@@ -449,7 +445,7 @@
   },
   "sessionFeeBillEvidence": "The supplier’s invoice {number} is filed with it.",
   "@sessionFeeBillEvidence": {
-    "description": "the supplier’s invoice filed beside an approved bill; number is its number",
+    "description": "the supplier’s invoice filed beside an approved bill; number is a reference, the invoice's own number as printed on it",
     "placeholders": {
       "number": {
         "type": "String"
@@ -564,18 +560,6 @@
         "type": "String"
       }
     }
-  },
-  "sessionFeeService": "Service",
-  "@sessionFeeService": {
-    "description": "field: the service a fee is for"
-  },
-  "sessionFeeFirstDay": "First day",
-  "@sessionFeeFirstDay": {
-    "description": "field: the first day a fee applies"
-  },
-  "sessionFeeLastDay": "Last day",
-  "@sessionFeeLastDay": {
-    "description": "field: the last day a fee applies, may stay empty"
   },
   "sessionFeeLastDayHint": "Leave it empty while the fee goes on.",
   "@sessionFeeLastDayHint": {

@@ -45891,7 +45891,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String sessionFeeAttendance(int attended, int booked) {
-    return '$attended sur $booked présents';
+    String _temp0 = intl.Intl.pluralLogic(
+      attended,
+      locale: localeName,
+      other: '$attended présents',
+      one: '$attended présent',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      booked,
+      locale: localeName,
+      other: '$booked inscrits',
+      one: '$booked inscrit',
+    );
+    return '$_temp0 · $_temp1';
   }
 
   @override
@@ -45970,7 +45982,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count séances restent à régler et figureront sur le prochain relevé.',
-      one: '1 séance reste à régler et figurera sur le prochain relevé.',
+      one: '$count séance reste à régler et figurera sur le prochain relevé.',
     );
     return '$_temp0';
   }
@@ -46058,9 +46070,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionFeeEveryService => 'Tous les services';
 
   @override
-  String get sessionFeeFirstDay => 'Premier jour';
-
-  @override
   String sessionFeeFrom(String day) {
     return 'à partir du $day';
   }
@@ -46077,9 +46086,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionFeeLabelMissing => 'Indiquez le motif.';
 
   @override
-  String get sessionFeeLastDay => 'Dernier jour';
-
-  @override
   String get sessionFeeLastDayHint =>
       'Laissez vide tant que les honoraires s’appliquent.';
 
@@ -46089,7 +46095,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count annulations tardives',
-      one: '1 annulation tardive',
+      one: '$count annulation tardive',
     );
     return '$_temp0';
   }
@@ -46172,9 +46178,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionFeeRulesTitle => 'Honoraires';
 
   @override
-  String get sessionFeeService => 'Service';
-
-  @override
   String get sessionFeeSet => 'Fixer des honoraires';
 
   @override
@@ -46246,9 +46249,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionFeeTeacher => 'Intervenant';
-
-  @override
-  String get sessionFeeTotal => 'Total';
 
   @override
   String get sessionFeeUnanswered =>
