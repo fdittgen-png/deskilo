@@ -272,6 +272,14 @@ void main() {
     expect(sent(), draft);
   });
 
+  test('a shorter name never stands in for the longer one it begins', () {
+    const shownOf = {'ana': 'Zoé', 'ana lima': 'Ugo Petit'};
+    const draft = '@ana lima can you ask Bea\n@ana lima, please\n@ana, please';
+    final shown = recordedMentionsIn(draft, shownOf);
+    expect(shown.text.split('\n'), [matches(r'^@…+$'), '@Ugo Petit, please', '@Zoé, please']);
+    expect(shown.stored.values, containsAll(['@ana lima can you ask Bea', '@ana lima', '@ana']));
+  });
+
   testWidgets('two people with one invented name are each mentioned as themselves', (tester) async {
     final recorder = recordingSwitch(start: true);
     final invented = recordingName('m-1', 'Ana Lima');

@@ -44,12 +44,15 @@ final RegExp _nameEnds = RegExp(
 /// shown with the one it stands for.
 ({String text, Map<String, String> stored}) recordedMentionsIn(String body, Map<String, String>? shownOf) {
   final stored = <String, String>{};
-  // the longest name first, so that a name is not cut by a shorter one it begins with; one that may go
-  // on is the start of a longer name nobody here has, and is left to the mask
+  // The longest name that stands there is the only one tried: the look-ahead settles it, so that a shorter name it begins
+  // with never takes its place. Where even that one may go on, the whole mention is left to the mask.
   final names = [...?shownOf?.keys]..sort((a, b) => b.length.compareTo(a.length));
   final known = names.isEmpty
       ? null
-      : RegExp('(?<![\\p{L}\\d])@(?:${names.map(RegExp.escape).join('|')})${_nameEnds.pattern}', unicode: true);
+      : RegExp(
+          '(?<![\\p{L}\\d])@(?=(${names.map(RegExp.escape).join('|')})(?![\\p{L}\\p{M}\\d]))\\1${_nameEnds.pattern}',
+          unicode: true,
+        );
   // an ellipsis stands for one text only: the next text gets a longer one
   String unknown(String mention) {
     var shown = '@…';
