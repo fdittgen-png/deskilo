@@ -141,7 +141,10 @@ Future<_Page> _pump(
     ProviderScope(
       overrides: [
         ...standardTestOverrides(money: money, sessionResources: resources, sessionTimetable: timetable),
-        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+        enabledFeaturesSyncProvider.overrideWithValue(
+          // filming is off: these pages are read with the true names
+          WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy),
+        ),
         sessionMaxLeadersProvider.overrideWith((ref, _) => max),
       ],
       child: const DeskiloApp(),

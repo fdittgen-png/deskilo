@@ -165,7 +165,10 @@ Future<void> _pump(WidgetTester tester, String? me, String route, {double textSc
           InMemorySessionNotes(roster, rights: const {WorkspacePermission.viewRoster}),
         ),
         sessionSubstitutePortProvider.overrideWithValue(InMemorySessionSubstitute(roster)),
-        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+        enabledFeaturesSyncProvider.overrideWithValue(
+          // filming is off: these pages are read with the true names
+          WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy),
+        ),
       ],
       child: const DeskiloApp(),
     ),
