@@ -208,14 +208,19 @@ select pg_temp.u(710 + n), pg_temp.u(101), pg_temp.u(301), pg_temp.u(501), pg_te
        date_trunc('hour', now()) + make_interval(days => 7 + n), date_trunc('hour', now()) + make_interval(days => 7 + n, hours => 1),
        case when n = 3 then 1 else 5 end, 'single', 'scheduled'
   from generate_series(1, 3) n;
-select pg_temp.book(4, 1029, 713, 204);
+-- the staff book one evening alone; a person books the course
+select pg_temp.book(1, 1029, 713, 204);
 select is(pg_temp.run_as(2, format('select public.book_course_once(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(1030),
-          pg_temp.u(801), pg_temp.u(202))), 'ERR DKO08 {"reason": "full"}', 'a course whose last session is full is refused');
+          pg_temp.u(801), pg_temp.u(202))),
+          'ERR DKO08 ' || (select jsonb_build_object('reason', 'full', 'starts_at', s.starts_at)::text from public.sessions s where s.id = pg_temp.u(713)),
+          'a course whose last session is full is refused, with its date');
 select is((select count(*)::int from public.session_bookings where member_id = pg_temp.u(202)
                                                               and session_id in (pg_temp.u(711), pg_temp.u(712), pg_temp.u(713))), 0,
           'and none of its sessions is booked');
 select is(pg_temp.f(pg_temp.run_as(3, format('select public.book_course_once(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(1031),
-          pg_temp.u(801), pg_temp.u(203))), 'sessions'), 'ERR DKO08 {"reason": "full"}', 'the same for anyone while it is full');
+          pg_temp.u(801), pg_temp.u(203))), 'sessions'),
+          'ERR DKO08 ' || (select jsonb_build_object('reason', 'full', 'starts_at', s.starts_at)::text from public.sessions s where s.id = pg_temp.u(713)),
+          'the same for anyone while it is full');
 
 -- ── a person's own sessions are in their data export (1080) ──
 select is(pg_temp.run_as(3, format('select (select count(*) from jsonb_array_elements(public.export_my_data(%L) -> ''session_bookings''))::text', pg_temp.u(101))),

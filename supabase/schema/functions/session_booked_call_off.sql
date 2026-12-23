@@ -20,6 +20,10 @@ begin
            cancelled_at = now(), cancelled_late = false
      where id = v_b.id;
     perform public.session_entitlement_give_back(p_s.workspace_id, v_b.id);
+    perform public.session_enrolment_follow(v_b.enrolment_id, 'business');
+    if public.session_course_keeps_invoice(v_b.id) then
+      v_b.paid_kind := null;
+    end if;
     -- the booking as it was: the notice says whether what paid for it comes back; none with the notices off
     if v_tell then
       perform public.session_notice(v_b, 'session_called_off', p_s.id::text);
