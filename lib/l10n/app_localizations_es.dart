@@ -2234,8 +2234,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count plazas de clase pendientes de cobro, $amount',
-      one: '$count plaza de clase pendiente de cobro, $amount',
+      other: '$count plazas de clase o de curso pendientes de cobro, $amount',
+      one: '$count plaza de clase o de curso pendiente de cobro, $amount',
     );
     return '$_temp0';
   }
@@ -43951,6 +43951,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String rosterCharged(String person, String number, String amount) {
     return '$person: factura $number emitida, $amount.';
   }
+
+  @override
+  String rosterCourseCannotInvoice(String what) {
+    return 'Este curso aún no se puede facturar. Falta: $what.';
+  }
+
+  @override
+  String get rosterCourseCharge => 'Cobrar este curso';
+
+  @override
+  String rosterCourseOpen(String course, String price) {
+    return 'Curso: $course · $price pendiente por el curso completo';
+  }
+
+  @override
+  String get rosterCourseOwedTitle => 'Cursos cancelados, aún pendientes';
+
+  @override
+  String rosterCoursePaid(String course, String paid) {
+    return 'Curso: $course · $paid';
+  }
+
+  @override
+  String get rosterCourseSettleLost =>
+      'La respuesta no ha llegado: no se sabe si este curso está pagado. Puede volver a intentarlo, nada se cobra dos veces.';
 
   @override
   String rosterOpenNoPass(String price) {

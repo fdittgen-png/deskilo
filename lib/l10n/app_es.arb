@@ -1023,7 +1023,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
-  "attentionSettleClassPlaces": "{count, plural, one{{count} plaza de clase pendiente de cobro, {amount}} other{{count} plazas de clase pendientes de cobro, {amount}}}",
+  "attentionSettleClassPlaces": "{count, plural, one{{count} plaza de clase o de curso pendiente de cobro, {amount}} other{{count} plazas de clase o de curso pendientes de cobro, {amount}}}",
   "attentionShareReminders": "{count, plural, one{Enviar 1 recordatorio a mano} other{Enviar {count} recordatorios a mano}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -24457,6 +24457,12 @@
   "rosterCannotInvoice": "Esta clase aún no se puede facturar. Falta: {what}.",
   "rosterCharge": "Cobrar esta clase",
   "rosterCharged": "{person}: factura {number} emitida, {amount}.",
+  "rosterCourseCannotInvoice": "Este curso aún no se puede facturar. Falta: {what}.",
+  "rosterCourseCharge": "Cobrar este curso",
+  "rosterCourseOpen": "Curso: {course} · {price} pendiente por el curso completo",
+  "rosterCourseOwedTitle": "Cursos cancelados, aún pendientes",
+  "rosterCoursePaid": "Curso: {course} · {paid}",
+  "rosterCourseSettleLost": "La respuesta no ha llegado: no se sabe si este curso está pagado. Puede volver a intentarlo, nada se cobra dos veces.",
   "rosterOpenNoPass": "Sin bono · {price} pendiente",
   "rosterOpenTotal": "{count, plural, one{{count} pendiente} other{{count} pendientes}} · {amount}",
   "rosterOpenUnpaid": "Sin pagar · {price} pendiente",

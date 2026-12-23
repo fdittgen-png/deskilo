@@ -773,6 +773,23 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 
 **Voir aussi:** [Intervenants](help:user.sessions.practitioners) · [Salles des séances](help:user.sessions.rooms)
 
+<!-- anchor: user.sessions.timetable.course -->
+#### Un cycle dans l'emploi du temps
+
+Un cycle est une suite de séances que l'on réserve et que l'on règle comme un tout : six lundis soir pour un seul prix, par exemple.
+
+1. Proposez la prestation en **Un cycle** (voir [Proposée en séance](help:user.money.services.session)).
+2. Dans **Emploi du temps**, touchez **Ajouter un cours à la semaine** et choisissez cette prestation. Le formulaire demande alors aussi le cycle.
+3. Remplissez **Titre du cycle** et **Nombre de séances**.
+4. Dans **Prix de ce cycle**, indiquez ce que coûte le cycle entier. Laissé vide, il coûte ce que coûte sa prestation.
+5. Réglez le jour, l'heure et le **Premier jour**, puis enregistrez.
+
+- Le cycle a une séance par semaine à partir de son premier jour. Un jour de fermeture est sauté : le cycle garde son nombre de séances.
+- Le cycle compte au moins autant de séances qu'il y en a déjà eu ou qu'il y en a de réservées.
+- Un nouveau prix vaut pour qui réserve ensuite. Qui a réservé garde le montant accepté.
+
+**Voir aussi:** [Réserver un cycle](help:user.sessions.course) · [Liste d'appel](help:user.sessions.roster)
+
 <!-- anchor: user.sessions.products -->
 ### Cartes et abonnements
 
@@ -821,7 +838,30 @@ Vous réservez une place dans les cours des prochaines semaines (8, sauf si l'en
 - Si la réponse n'arrive pas, **Renvoyer** est sans risque : rien n'est réservé deux fois.
 - **Annuler la réservation** et **Quitter la liste** demandent d'abord et nomment le cours ; **Garder ma place** ne change rien.
 - Avec un lecteur d'écran, chaque bouton nomme son cours : son jour, son heure, sa salle et son intervenant.
-- Un cycle se réserve en entier : toutes ses séances, ou aucune.
+- Un cycle se réserve en entier : toutes ses séances, ou aucune ([Réserver un cycle](help:user.sessions.course)).
+
+<!-- anchor: user.sessions.course -->
+### Réserver un cycle
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Vous réservez un cycle comme un tout : un seul bouton vous donne une place à chaque date à venir, pour un seul prix.
+
+**Étapes**
+
+1. Ouvrez **Cours** et trouvez une séance du cycle. Son bouton est **Réserver le cycle**.
+2. Touchez-le. La fenêtre nomme le cycle, chaque date à venir et le prix du cycle entier.
+3. Touchez **Réserver le cycle** dans la fenêtre : chaque date est réservée. Un cycle sur demande propose **Demander le cycle**, qui envoie une seule demande pour toutes ses dates.
+4. Pour renoncer au cycle, touchez **Annuler le cycle**.
+
+**Bon à savoir**
+
+- Une séance d'un cycle se réserve avec le cycle, pas seule. Quand une date est complète, le message la nomme et le cycle n'est pas réservé : il faut une place à chaque date. Un cycle n'a pas de liste d'attente.
+- Le prix est dû une fois, pour le cycle entier, et le studio le règle avec vous par une seule facture. Une carte ne paie pas un cycle. Si le cycle a déjà commencé, vous réservez les dates encore à venir au prix entier.
+- Vous pouvez annuler jusqu'au délai de la première séance réservée avec le cycle : vous ne devez alors rien, et une facture déjà émise fait l'objet d'un avoir. Après ce délai, la règle de l'entreprise pour les annulations tardives décide du montant entier ; une fois cette première séance commencée, vos places à venir sont libérées et le montant reste dû.
+- Renoncer à un seul soir libère votre place ce soir-là et ne change aucun montant. Si l'entreprise annule un soir parmi plusieurs, elle règle cela avec vous.
+
+**Voir aussi:** [Cours](help:user.sessions.booking) · [Demander à participer à un cours](help:user.sessions.requests)
 
 <!-- anchor: user.sessions.requests -->
 ### Demander à participer à un cours
@@ -842,7 +882,7 @@ Certains cours se rejoignent sur demande : vous demandez, et le studio accepte o
 - Les demandes se clôturent 24 heures avant le début, sauf réglage contraire (**Cours : clôture des demandes avant le début**) ; une demande encore en attente expire alors.
 - Le message contient au plus 280 caractères, sauf réglage contraire (**Cours : longueur du message d’une demande**) ; à 0, aucun message n’est proposé.
 - Une demande non acceptée l’indique sur le cours, avec le motif s’il a été donné ; vous pouvez demander à nouveau.
-- Un cycle se demande une fois, pour toutes ses séances.
+- Un cycle se demande une fois, pour toutes ses séances, avec **Demander le cycle** ([Réserver un cycle](help:user.sessions.course)).
 - Si la réponse n’arrive pas, envoyez à nouveau : la demande n’est jamais envoyée deux fois.
 
 **Voir aussi:** [Cours](help:user.sessions.booking)
@@ -989,7 +1029,8 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 - Le mot pour les personnes suit le type d'entreprise (participants, ou clients pour un cabinet ou un salon) et peut être renommé dans **Vocabulaire**.
 - Une personne sans réservation prend une place de la séance, et l'absence de carte n'arrête personne à la porte : une séance payante prend ce que la personne possède et, s'il n'y a rien à prendre, la place reste **à régler**. Il en va de même quand vous réservez une séance pour quelqu'un d'autre. Une personne qui réserve ou s'ajoute elle-même a besoin d'une carte, comme avant, de même que toute personne ajoutée par votre assistant.
 - Qui gère la facturation ou les services lit sous chaque nom ce qui a payé, **Carte · 9 restantes** ou **Abonnement**, ou bien **Sans carte · 20,00 € TTC à régler**, et au-dessus des personnes combien de places restent à régler et pour quel montant. Les autres ne voient aucun montant ni rien sur le paiement. Une place à régler se règle de trois façons, dans le menu de la ligne sur un téléphone : **Utiliser une carte** quand la personne en a une, **Vendre une carte**, dont la facture doit être payée avant que la carte compte, ou **Facturer cette séance**, qui émet une seule facture de la séance à son prix TTC et demande le droit d'émettre des factures. Une place n'est jamais facturée deux fois. Annuler la facture rend la place à régler ; un avoir ne le fait pas. Une place annulée à temps ne doit rien, et une facture déjà émise pour elle fait l'objet d'un avoir ; une place annulée tard sans carte ne doit rien non plus. Qui n'est pas venu doit la séance, sauf si vos règles disent qu'une absence ne coûte rien. Les places réservées avant que la séance ait un prix restent gratuites.
-- Qui gère la facturation et voit les listes d'appel trouve aussi les places à régler dans **Ce qui vous attend** : combien il y en a et ce qu'elles doivent ensemble, TVA comprise, celles des jours passés aussi. La ligne ouvre le cours qui attend depuis le plus longtemps et disparaît quand chaque place est réglée.
+- Une place d'un cycle nomme le cycle et son montant unique, **Cycle : Breathwork · 90,00 £ à régler pour le cycle entier**. **Facturer ce cycle** émet une seule facture du cycle entier ; réglé depuis un soir, il est payé sur tous. Une carte ne paie pas un cycle. Un cycle que quelqu'un a annulé et doit encore figure sous les personnes de sa première séance, sous **Cycles annulés, encore à régler**, et s'y facture.
+- Qui gère la facturation et voit les listes d'appel trouve aussi les places à régler dans **Ce qui vous attend** : combien il y en a et ce qu'elles doivent ensemble, TVA comprise, celles des jours passés aussi. La ligne ouvre le cours qui attend depuis le plus longtemps et disparaît quand chaque place est réglée. Un cycle compte une fois, avec son montant entier.
 - Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion. Deux clients du même nom restent deux personnes : choisissez celui qui a été trouvé avant d'en ajouter un nouveau.
 - Si la connexion tombe, touchez à nouveau **Ajouter et pointer** : la personne n'est jamais ajoutée deux fois.
 

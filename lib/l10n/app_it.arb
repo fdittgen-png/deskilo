@@ -1023,7 +1023,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
-  "attentionSettleClassPlaces": "{count, plural, one{{count} posto a lezione da pagare, {amount}} other{{count} posti a lezione da pagare, {amount}}}",
+  "attentionSettleClassPlaces": "{count, plural, one{{count} posto a lezione o corso da pagare, {amount}} other{{count} posti a lezione o corso da pagare, {amount}}}",
   "attentionShareReminders": "{count, plural, one{Inviare 1 sollecito a mano} other{Inviare {count} solleciti a mano}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -24457,6 +24457,12 @@
   "rosterCannotInvoice": "Questa lezione non può ancora essere fatturata. Manca: {what}.",
   "rosterCharge": "Addebita questa lezione",
   "rosterCharged": "{person}: fattura {number} emessa, {amount}.",
+  "rosterCourseCannotInvoice": "Questo corso non può ancora essere fatturato. Manca: {what}.",
+  "rosterCourseCharge": "Addebita questo corso",
+  "rosterCourseOpen": "Corso: {course} · {price} da pagare per l'intero corso",
+  "rosterCourseOwedTitle": "Corsi annullati, ancora da pagare",
+  "rosterCoursePaid": "Corso: {course} · {paid}",
+  "rosterCourseSettleLost": "La risposta non è arrivata: non si sa se questo corso è pagato. Può riprovare, nulla viene addebitato due volte.",
   "rosterOpenNoPass": "Nessuna tessera · {price} da pagare",
   "rosterOpenTotal": "{count, plural, one{{count} da pagare} other{{count} da pagare}} · {amount}",
   "rosterOpenUnpaid": "Non pagato · {price} da pagare",

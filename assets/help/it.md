@@ -4871,6 +4871,22 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
 
+#### Un corso nell'orario
+
+Un corso è una serie di sessioni che si prenotano e si pagano come una cosa sola: sei lunedì sera a un solo prezzo, per esempio.
+
+1. Offri il servizio come **Un corso** (vedi [Offerto come sessione](help:user.money.services.session)).
+2. In **Orario**, tocca **Aggiungi una lezione alla settimana** e scegli quel servizio. Il modulo chiede allora anche il corso.
+3. Compila **Titolo del corso** e **Numero di sessioni**.
+4. In **Prezzo di questo corso**, scrivi quanto costa l'intero corso. Se vuoto, costa quanto il suo servizio.
+5. Imposta il giorno, l'ora e il **Primo giorno**, poi salva.
+
+- Il corso ha una sessione alla settimana dal suo primo giorno. Un giorno di chiusura si salta: il corso mantiene il suo numero di sessioni.
+- Il corso ha almeno tante sessioni quante si sono già tenute o sono prenotate.
+- Un nuovo prezzo vale per chi prenota da allora in poi. Chi ha prenotato mantiene l'importo accettato.
+
+**Vedi anche:** [Prenotare un corso](help:user.sessions.course) · [Elenco presenze](help:user.sessions.roster)
+
 ### Carnet e abbonamenti
 
 **Destinatari:** Amministratore · Proprietario
@@ -4917,7 +4933,29 @@ Prenota un posto nelle lezioni delle prossime settimane (8, se l'attività non i
 - Se la risposta non arriva, **Invia di nuovo** è sicuro: niente viene prenotato due volte.
 - **Annullare la prenotazione** e **Lasciare la lista** chiedono prima e indicano la lezione; **Tenere il posto** non cambia nulla.
 - Con un lettore di schermo, ogni pulsante indica la sua lezione: giorno, ora, sala e professionista.
-- Un corso si prenota intero: tutte le sue sessioni, o nessuna.
+- Un corso si prenota intero: tutte le sue sessioni, o nessuna ([Prenotare un corso](help:user.sessions.course)).
+
+### Prenotare un corso
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Prenota un corso come una cosa sola: un pulsante le dà un posto in ogni data futura, a un solo prezzo.
+
+**Passaggi**
+
+1. Apra **Lezioni** e trovi una sessione del corso. Il suo pulsante è **Prenota il corso**.
+2. Lo tocchi. La finestra indica il corso, ogni data futura e il prezzo dell'intero corso.
+3. Tocchi **Prenota il corso** nella finestra: ogni data è prenotata. Un corso su richiesta ha invece **Richiedi il corso**, che invia una sola richiesta per tutte le sue date.
+4. Per rinunciare al corso, tocchi **Annulla il corso**.
+
+**Da sapere**
+
+- Una sessione di un corso si prenota con il corso, non da sola. Quando una data è al completo, il messaggio la indica e il corso non viene prenotato: serve un posto in ogni data. Un corso non ha lista d'attesa.
+- Il prezzo è dovuto una volta, per l'intero corso, e lo studio lo salda con lei con una sola fattura. Una tessera non paga un corso. Se il corso è già iniziato, prenota le date che restano al prezzo intero.
+- Può annullare fino al termine della prima sessione prenotata con il corso: allora non deve nulla, e una fattura già emessa viene stornata con una nota di credito. Dopo, la regola dell'attività per gli annullamenti tardivi decide sull'intero importo; una volta iniziata quella prima sessione, i suoi posti futuri si liberano e l'importo resta.
+- Rinunciare a una sola sera libera il suo posto quella sera e non cambia alcun importo. Se l'attività annulla una sera su più sere, lo regola con lei.
+
+**Vedi anche:** [Lezioni](help:user.sessions.booking) · [Chiedere di partecipare a una lezione](help:user.sessions.requests)
 
 ### Chiedere di partecipare a una lezione
 
@@ -4937,7 +4975,7 @@ Ad alcune lezioni si partecipa su richiesta: lei chiede, e lo studio accetta o r
 - Le richieste si chiudono 24 ore prima dell’inizio, salvo diversa impostazione (**Corsi: chiusura delle richieste prima dell’inizio**); una richiesta ancora in attesa scade allora.
 - Il messaggio contiene al massimo 280 caratteri, salvo diversa impostazione (**Corsi: lunghezza del messaggio di una richiesta**); con 0 non è offerto alcun messaggio.
 - Una richiesta non accettata lo indica sulla lezione, con il motivo se è stato dato; può chiedere di nuovo.
-- Un corso si chiede una volta, per tutte le sue sessioni.
+- Un corso si chiede una volta, per tutte le sue sessioni, con **Richiedi il corso** ([Prenotare un corso](help:user.sessions.course)).
 - Se la risposta non arriva, invii di nuovo: la richiesta non è mai inviata due volte.
 
 **Vedi anche:** [Lezioni](help:user.sessions.booking)
@@ -5078,7 +5116,8 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - La parola per le persone segue il tipo di attività (partecipanti, oppure clienti per uno studio o un salone) e può essere rinominata in **Terminologia**.
 - Una persona senza prenotazione occupa un posto della sessione, e una tessera mancante non ferma nessuno alla porta: un corso a pagamento usa ciò che la persona possiede e, se non c'è nulla da usare, il posto resta **da pagare**. Lo stesso vale quando Lei prenota un corso per qualcun altro. Chi prenota per sé o si aggiunge da sé ha bisogno di una tessera, come prima, e così ogni persona aggiunta dal Suo assistente.
 - Chi gestisce la fatturazione o i servizi legge sotto ogni nome che cosa ha pagato, **Tessera · 9 rimaste** o **Abbonamento**, oppure **Nessuna tessera · 20,00 € IVA inclusa da pagare**, e sopra le persone quanti posti sono da pagare e per quale importo. Gli altri non vedono alcun importo né nulla sul pagamento. Un posto da pagare si salda in tre modi, nel menu della riga su un telefono: **Usa una tessera** quando la persona ne possiede una, **Vendere una tessera**, la cui fattura deve essere pagata prima che la tessera valga, oppure **Addebita questa lezione**, che emette una sola fattura della lezione al suo prezzo IVA inclusa e richiede il diritto di emettere fatture. Un posto non viene mai addebitato due volte. Annullare la fattura rende il posto di nuovo da pagare; una nota di credito no. Un posto annullato in tempo non deve nulla, e una fattura già emessa per esso viene stornata con una nota di credito; uno annullato tardi senza tessera non deve nulla. Chi non è venuto deve la lezione, a meno che le Sue regole dicano che un'assenza non costa nulla. I posti prenotati prima che il corso avesse un prezzo restano gratuiti.
-- Chi gestisce la fatturazione e vede gli elenchi presenze trova i posti da pagare anche in **Cosa la aspetta**: quanti sono e quanto devono in tutto, IVA inclusa, anche quelli dei giorni passati. La riga apre la lezione che attende da più tempo e scompare quando ogni posto è saldato.
+- Un posto di un corso indica il corso e il suo unico importo, **Corso: Breathwork · 90,00 £ da pagare per l'intero corso**. **Addebita questo corso** emette una sola fattura dell'intero corso; saldato da una sera, è pagato in tutte. Una tessera non paga un corso. Un corso che qualcuno ha annullato e deve ancora sta sotto le persone della sua prima sessione, in **Corsi annullati, ancora da pagare**, e si addebita lì.
+- Chi gestisce la fatturazione e vede gli elenchi presenze trova i posti da pagare anche in **Cosa la aspetta**: quanti sono e quanto devono in tutto, IVA inclusa, anche quelli dei giorni passati. La riga apre la lezione che attende da più tempo e scompare quando ogni posto è saldato. Un corso conta una volta, con il suo intero importo.
 - Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo.
 - Se la connessione cade, tocchi di nuovo **Aggiungere e registrare la presenza**: la persona non viene mai aggiunta due volte.
 
@@ -8926,7 +8965,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 - Una funzione non ancora esaminata come stabile viene attivata solo se la spunta; altrimenti la attivi più tardi in **Funzioni**.
 - Oggi un’attività senza posti ha i suoi servizi con i prezzi, le fatture, il pagamento online, i messaggi e la sua pagina pubblica.
 - Uno **Studio**, un **Ambulatorio** e un **Salone** propongono anche **Lezioni e appuntamenti** e **Carnet di sessioni**. Uno studio offre i suoi servizi prima come lezioni, un ambulatorio o un salone come appuntamenti ([Offerto come sessione](help:user.money.services.session)).
-- Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)); la prenotazione di un singolo appuntamento non fa parte di questa versione. Con **Carnet di sessioni**, la cassa vende carnet, prove e sessioni singole ([Carnet e abbonamenti](help:user.sessions.products)); venderli in fattura o pagarli online non fa parte di questa versione.
+- Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)) e corsi interi, ognuno con il suo titolo, il suo numero di sessioni e il suo prezzo ([Un corso nell’orario](help:user.sessions.timetable.course)); la prenotazione di un singolo appuntamento non fa parte di questa versione. Con **Carnet di sessioni**, la cassa vende carnet, prove e sessioni singole ([Carnet e abbonamenti](help:user.sessions.products)); venderli in fattura o pagarli online non fa parte di questa versione.
 
 **Vedi anche:** [Che tipo di attività è? (Guida utente)](help:user.workspace.settings.business-kind) · [Attivare o disattivare interi processi](help:user.features.processes)
 

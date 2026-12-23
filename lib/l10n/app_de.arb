@@ -1023,7 +1023,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
-  "attentionSettleClassPlaces": "{count, plural, one{{count} offener Kursplatz, {amount}} other{{count} offene Kursplätze, {amount}}}",
+  "attentionSettleClassPlaces": "{count, plural, one{{count} offener Platz in Kurs oder Kursreihe, {amount}} other{{count} offene Plätze in Kursen oder Kursreihen, {amount}}}",
   "attentionShareReminders": "{count, plural, one{1 Mahnung von Hand versenden} other{{count} Mahnungen von Hand versenden}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -24457,6 +24457,12 @@
   "rosterCannotInvoice": "Diese Stunde kann noch nicht berechnet werden. Es fehlt: {what}.",
   "rosterCharge": "Diese Stunde berechnen",
   "rosterCharged": "{person}: Rechnung {number} ausgestellt, {amount}.",
+  "rosterCourseCannotInvoice": "Diese Kursreihe kann noch nicht berechnet werden. Es fehlt: {what}.",
+  "rosterCourseCharge": "Diese Kursreihe berechnen",
+  "rosterCourseOpen": "Kursreihe: {course} · {price} offen für die ganze Kursreihe",
+  "rosterCourseOwedTitle": "Stornierte Kursreihen, noch offen",
+  "rosterCoursePaid": "Kursreihe: {course} · {paid}",
+  "rosterCourseSettleLost": "Die Antwort ist nicht angekommen: Es ist nicht bekannt, ob diese Kursreihe bezahlt ist. Sie können es gefahrlos erneut versuchen, nichts wird doppelt berechnet.",
   "rosterOpenNoPass": "Keine Karte · {price} offen",
   "rosterOpenTotal": "{count, plural, one{{count} offen} other{{count} offen}} · {amount}",
   "rosterOpenUnpaid": "Nicht bezahlt · {price} offen",

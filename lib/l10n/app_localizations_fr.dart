@@ -2245,8 +2245,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count places de cours à régler, $amount',
-      one: '$count place de cours à régler, $amount',
+      other: '$count places de cours ou de cycle à régler, $amount',
+      one: '$count place de cours ou de cycle à régler, $amount',
     );
     return '$_temp0';
   }
@@ -44147,6 +44147,31 @@ class AppLocalizationsFr extends AppLocalizations {
   String rosterCharged(String person, String number, String amount) {
     return '$person : facture $number émise, $amount.';
   }
+
+  @override
+  String rosterCourseCannotInvoice(String what) {
+    return 'Ce cycle ne peut pas encore être facturé. Il manque : $what.';
+  }
+
+  @override
+  String get rosterCourseCharge => 'Facturer ce cycle';
+
+  @override
+  String rosterCourseOpen(String course, String price) {
+    return 'Cycle : $course · $price à régler pour le cycle entier';
+  }
+
+  @override
+  String get rosterCourseOwedTitle => 'Cycles annulés, encore à régler';
+
+  @override
+  String rosterCoursePaid(String course, String paid) {
+    return 'Cycle : $course · $paid';
+  }
+
+  @override
+  String get rosterCourseSettleLost =>
+      'La réponse n\'est pas arrivée : on ne sait pas si ce cycle est réglé. Vous pouvez réessayer, rien n\'est facturé deux fois.';
 
   @override
   String rosterOpenNoPass(String price) {

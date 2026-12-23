@@ -497,9 +497,14 @@ void main() {
         isNull,
         reason: 'the studio is registered for no VAT',
       );
-      final before = (await demo.read(openPlacesPortProvider).open(_ws))
-          .singleWhere((o) => o.currency == 'GBP');
-      expect((before.places, before.openMinor), (1, 9000));
+      // three places of its classes are owed too, 53.00 together, in the same currency
+      Future<(int, int)> open() async {
+        final all = (await demo.read(openPlacesPortProvider).open(_ws)).single;
+        expect(all.currency, 'GBP');
+        return (all.places, all.openMinor);
+      }
+
+      expect(await open(), (4, 14300));
 
       final done = await demo
           .read(sessionCourseCommandsProvider)
@@ -522,9 +527,7 @@ void main() {
             how: SettleHow.invoice,
           );
       expect(paid.number, isNot(anyOf(isNull, demoStudioCourseInvoiceNumber)));
-      final after = (await demo.read(openPlacesPortProvider).open(_ws))
-          .singleWhere((o) => o.currency == 'GBP');
-      expect((after.places, after.openMinor), (1, 9000));
+      expect(await open(), (4, 14300));
       final timetable = demo.read(sessionTimetableRepositoryProvider);
       final entry = (await timetable.entries(_ws))
           .singleWhere((e) => e.id == demoStudioCourseEntryId);
@@ -569,11 +572,7 @@ void main() {
             bookingId: priya.bookingId,
             how: SettleHow.invoice,
           );
-      expect(
-        (await demo.read(openPlacesPortProvider).open(_ws))
-            .where((o) => o.currency == 'GBP'),
-        isEmpty,
-      );
+      expect(await open(), (3, 5300), reason: 'its classes alone');
       expect(tester.takeException(), isNull);
     },
   );

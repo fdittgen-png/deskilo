@@ -234,6 +234,13 @@ class SessionRoster {
   /// The courses given up and still owed whose first session this is.
   final List<CourseOwed> courseOwed;
 
+  /// Everything that can be settled from this roster: the open places, a place of a course standing for the whole course,
+  /// and the courses given up that are still owed.
+  List<PlacePayment> get openPayments => [
+    for (final p in openPlaces) p.payment!,
+    for (final o in courseOwed) o.payment,
+  ];
+
   /// Attendance is closed: nobody is checked in or marked any more.
   bool get closed => state == RosterSessionState.completed;
 

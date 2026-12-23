@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/codes/dk_code.dart';
 import '../../../core/format/amount_input.dart';
+import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/form_kit.dart';
@@ -124,7 +126,7 @@ String _occurrencesText(AppLocalizations l10n) => l10n.refusalCourseOccurrences(
 );
 
 /// The three fields of a course: its title, how many sessions, and its own price, whose helper names the price of the
-/// service that an empty one stands for.
+/// service that an empty one stands for. Each has the help symbol of the guide's section on courses.
 class TimetableCourseFields extends StatelessWidget {
   const TimetableCourseFields({
     super.key,
@@ -149,6 +151,7 @@ class TimetableCourseFields extends StatelessWidget {
           label: l10n.courseFormTitle,
           maxLength: TimetableCourseLimits.maxTitle,
           textCapitalization: TextCapitalization.sentences,
+          help: HelpDot(l10n.courseFormTitle, anchor: HelpAnchor.sessionTimetableCourse),
         ),
         const FormGap(),
         AppTextField(
@@ -158,6 +161,7 @@ class TimetableCourseFields extends StatelessWidget {
           label: l10n.courseFormOccurrences,
           keyboardType: TextInputType.number,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          help: HelpDot(l10n.courseFormOccurrences, anchor: HelpAnchor.sessionTimetableCourse),
         ),
         const FormGap(),
         AppAmountField(
@@ -173,6 +177,7 @@ class TimetableCourseFields extends StatelessWidget {
                 ),
           currency: draft.currency,
           allowNegative: false,
+          help: HelpDot(l10n.courseFormPrice, anchor: HelpAnchor.sessionTimetableCourse),
         ),
       ],
     );
