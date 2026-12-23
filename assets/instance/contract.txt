@@ -4690,7 +4690,7 @@ routine public.app_availability_v1() -> jsonb | function | definer | stable | ex
 routine public.app_floor_raise_check(p_number integer) -> void | function | definer | stable | exec:service_role | body:5d46e8d8ca34
 routine public.app_floor_raise_earliest(p_number integer) -> date | function | definer | stable | exec:service_role | body:b2a1cab0b46f
 routine public.app_promised_channels() -> text[] | function | definer | stable | exec:service_role | body:fd210957288b
-routine public.apply_business_kind_v1(p_workspace uuid, p_request_id uuid, p_kind text, p_more_kinds text, p_reviewed_version integer, p_reviewed_digest text, p_flags jsonb, p_expected jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9a45eb8d38ff
+routine public.apply_business_kind_v1(p_workspace uuid, p_request_id uuid, p_kind text, p_more_kinds text, p_reviewed_version integer, p_reviewed_digest text, p_flags jsonb, p_expected jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f3b2ae684a68
 routine public.apply_declared_payment_claim() -> trigger | function | definer | volatile | exec:service_role | body:77ed10671be0
 routine public.apply_due_member_term_changes(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:7d7ca9ea50b9
 routine public.apply_expense_occurrence_decision() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:7345bbfc47c5
@@ -5097,6 +5097,7 @@ routine public.counter_tse_vat_rate(p_percent numeric) -> text | function | invo
 routine public.country_code_normalised() -> trigger | function | invoker | volatile | exec:service_role | body:10bfd5bc91e2
 routine public.country_code_ok(p_code text, p_allow_empty boolean) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:79a78296b7cd
 routine public.country_codes_ok(p_codes text[]) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:0350c732d705
+routine public.country_has_till(p_country text) -> boolean | function | definer | stable | exec:service_role | body:39b94e1377b4
 routine public.country_known(p_code text, p_list text) -> boolean | function | invoker | stable | exec:service_role | body:449def2800a5
 routine public.country_papers(p_country text, p_on date) -> jsonb | function | definer | stable | exec:service_role | body:e88ec4f4583e
 routine public.country_values_audit() -> TABLE(table_name text, column_name text, non_conforming bigint) | function | definer | stable | exec:authenticated,service_role | body:6141509d855d
@@ -7226,7 +7227,7 @@ routine public.supplier_contact_roles_seed(p_workspace_id uuid) -> void | functi
 routine public.supplier_contact_roles_seed_trigger() -> trigger | function | definer | volatile | exec:service_role | body:7773b89042d3
 routine public.supplier_contact_save_v1(p_workspace_id uuid, p_request_id uuid, p_contact jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c0caf8a095fd
 routine public.supplier_contacts_need_suppliers(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:f3a8125d583b
-routine public.supplier_guard(p_workspace_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:bc6e9123a7cd
+routine public.supplier_guard(p_workspace_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:656fd338dcd0
 routine public.supplier_iban_check(p_iban text) -> text | function | invoker | immutable | exec:authenticated,service_role | body:0e83b912b0b2
 routine public.supplier_item_terms_v1(p_workspace_id uuid, p_supplier_id uuid, p_item_id uuid, p_variant_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:978b20e2694b
 routine public.supplier_link_source(p_source_table text, p_source_id uuid) -> text | function | definer | volatile | exec:service_role | body:94484303da4f
