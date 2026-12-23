@@ -28,6 +28,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/real_async.dart';
 import '../../helpers/recording_switch.dart';
 import '../../helpers/screens/purchase_orders_app.dart';
 
@@ -370,11 +371,8 @@ void main() {
     final reference = b.orders.orders.single.reference;
     await openOrder(tester, reference);
     await tester.tap(find.byKey(ValueKey('purchase-order-email-$reference')));
-    for (var i = 0; i < 100 && b.orders.mailed == null; i++) {
-      // the document reads its fonts from the disk, which the clock of the test does not wait for
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
-      await tester.pump(const Duration(milliseconds: 100));
-    }
+    // the document reads its fonts from the disk, which the clock of the test does not wait for
+    await untilRealAndPumped(tester, () => b.orders.mailed != null, what: 'the mail of the order');
     await _settle(tester);
     expect(b.orders.mailed!.text, contains(_contact.name));
     expect(b.orders.mailed!.text, isNot(contains(recordingPersonFor(_key(b)).fullName)));

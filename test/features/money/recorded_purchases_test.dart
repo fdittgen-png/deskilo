@@ -28,6 +28,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pdf_text.dart';
+import '../../helpers/real_async.dart';
 import '../../helpers/recording_switch.dart';
 import '../../helpers/screens/purchase_orders_app.dart';
 
@@ -216,11 +217,8 @@ void main() {
     final (repo, suppliers, order) = await _withOrder();
     await _openFilmed(tester, repo, suppliers);
     await tester.tap(find.byKey(ValueKey('purchase-order-email-${order.reference}')));
-    for (var i = 0; i < 100 && repo.handedOver == null; i++) {
-      // the document reads its fonts from the disk, which the clock of the test does not wait for
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
-      await tester.pump(const Duration(milliseconds: 100));
-    }
+    // the document reads its fonts from the disk, which the clock of the test does not wait for
+    await untilRealAndPumped(tester, () => repo.handedOver != null, what: 'the mail of the order');
     await _settle(tester);
     final (sent, mail) = repo.handedOver!;
     expect((sent.recipientEmail, sent.supplierName), (_address, _supplier));

@@ -69,7 +69,7 @@ final eInvoiceCandidatesProvider = Provider<Future<List<InboxCandidate>> Functio
 final eInvoiceReceivedProvider = Provider.autoDispose
     .family<({String number, String supplier}) Function(InboundEInvoice invoice), String>((ref, workspaceId) {
       if (!ref.watch(recordingPrivacyProvider)) return (i) => (number: i.number, supplier: i.supplierName);
-      final parties = ref.watch(recordedSupplierPartiesProvider(workspaceId)).value ?? const {};
+      final parties = ref.watch(recordedSupplierPartiesProvider(workspaceId)).value ?? const {}; // empty-ok: a sender no supplier is known for gets an invented name of its own
       return (i) => (
         number: recordingReference(i.number),
         supplier: recordingName(recordingPartyKey(parties, i.supplierName), i.supplierName),
