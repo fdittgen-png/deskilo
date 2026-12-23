@@ -20,9 +20,10 @@ final courseStart = DateTime.utc(
   30,
 );
 
-/// A course of [count] weekly dates.
+/// A course of [count] weekly dates, the session [first] the first of them.
 SessionCourse testCourse({
   int count = 6,
+  String first = 'd0',
   int price = 9000,
   int deduct = 0,
   int places = 8,
@@ -43,7 +44,7 @@ SessionCourse testCourse({
   dates: [
     for (var n = 0; n < count; n++)
       CourseDate(
-        sessionId: 'd$n',
+        sessionId: n == 0 ? first : 'd$n',
         startsAt: courseStart.add(Duration(days: 7 * n)),
         endsAt: courseStart.add(Duration(days: 7 * n, hours: 1)),
         placesLeft: places,

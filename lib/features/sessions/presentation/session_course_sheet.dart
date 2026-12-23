@@ -147,7 +147,9 @@ class _CourseSheetState extends ConsumerState<_CourseSheet> {
     if (!course.bookable) return null;
     if (_asks(course)) return l10n.courseAsk;
     return course.owedMinor > 0
-        ? l10n.courseBookFor(_money(course.owedMinor, course))
+        ? l10n.courseBookFor(
+            CourseClock.of(context).amount(course.owedMinor, course.currency),
+          )
         : l10n.courseBook;
   }
 
@@ -183,10 +185,6 @@ class _CourseSheetState extends ConsumerState<_CourseSheet> {
     ),
   ];
 
-  /// [minor] in the currency of [course].
-  String _money(int minor, SessionCourse course) =>
-      CourseClock.of(context).format.money(minor, currency: course.currency);
-
   /// What booking [course] means: why it cannot be booked, else what it costs, what is owed and until when it can be given
   /// up.
   List<Widget> _lines(SessionCourse course, bool asks) {
@@ -218,12 +216,17 @@ class _CourseSheetState extends ConsumerState<_CourseSheet> {
         ),
         if (course.deductMinor > 0) ...[
           Text(
-            l10n.courseDeducted(_money(course.deductMinor, course)),
+            l10n.courseDeducted(
+              CourseClock.of(context)
+                  .amount(course.deductMinor, course.currency),
+            ),
             key: const ValueKey('course-deducted'),
           ),
           Text(
             owed > 0
-                ? l10n.courseOwed(_money(owed, course))
+                ? l10n.courseOwed(
+                    CourseClock.of(context).amount(owed, course.currency),
+                  )
                 : l10n.courseCovered,
             key: const ValueKey('course-owed'),
           ),

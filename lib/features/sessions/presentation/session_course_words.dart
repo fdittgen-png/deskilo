@@ -39,6 +39,10 @@ class CourseClock {
   /// The time of [at].
   String time(DateTime at) => format.wallTime(wall(at));
 
+  /// [minor] of [currency] as the reader writes an amount.
+  String amount(int minor, String currency) =>
+      format.money(minor, currency: currency);
+
   /// The weekday, the date and the time of [at].
   String when(DateTime at) => '${day(at)}, ${time(at)}';
 }

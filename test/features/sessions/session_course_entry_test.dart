@@ -85,13 +85,23 @@ Future<(FakeCourses, List<bool>)> _pump(
   return (port, done);
 }
 
+/// Brings [finder] into view.
+Future<void> _show(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+}
+
+/// Taps [finder] and lets what it opens settle.
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
 /// Presses "Cancel the course", and answers what it says; confirms it.
 Future<String> _cancel(WidgetTester tester) async {
-  await tester.tap(find.byKey(const ValueKey('course-cancel-c1')));
-  await tester.pumpAndSettle();
+  await _tap(tester, find.byKey(const ValueKey('course-cancel-c1')));
   final question = textAt(tester, 'course-cancel-question')!;
-  await tester.tap(find.byKey(const ValueKey('course-cancel-confirm')));
-  await tester.pumpAndSettle();
+  await _tap(tester, find.byKey(const ValueKey('course-cancel-confirm')));
   return question;
 }
 
@@ -104,8 +114,7 @@ void main() {
       expect(textAt(tester, 'course-next-c1'), startsWith('Next: '));
       expect(textAt(tester, 'course-money-c1'), '£90.00 open');
       expect(find.byKey(const ValueKey('course-date-d0')), findsNothing);
-      await tester.tap(find.text('6 dates to come'));
-      await tester.pumpAndSettle();
+      await _tap(tester, find.text('6 dates to come'));
       expect(find.byKey(const ValueKey('course-date-d5')), findsOneWidget);
     },
   );
@@ -129,10 +138,8 @@ void main() {
 
   testWidgets('kept: nothing is sent', (tester) async {
     final (port, _) = await _pump(tester, _enrolment(deadline: _inTime));
-    await tester.tap(find.byKey(const ValueKey('course-cancel-c1')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('course-cancel-keep')));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('course-cancel-c1')));
+    await _tap(tester, find.byKey(const ValueKey('course-cancel-keep')));
     expect(port.cancelled, isEmpty);
   });
 
@@ -223,8 +230,7 @@ void main() {
     );
     await _cancel(tester);
     expect(done, isEmpty);
-    await tester.tap(find.byKey(const ValueKey('course-cancel-again')));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('course-cancel-again')));
     expect(port.cancelled.map((c) => c.id).toSet(), hasLength(1));
     expect(done, [true]);
   });
@@ -258,18 +264,10 @@ void main() {
             size: Size(width, 844),
             textScale: scale,
           );
-          await tester.tap(find.text('20 dates to come'));
-          await tester.pumpAndSettle();
-          await tester.ensureVisible(
-            find.byKey(const ValueKey('course-date-d19')),
-          );
-          await tester.pumpAndSettle();
-          await tester.ensureVisible(
-            find.byKey(const ValueKey('course-cancel-c1')),
-          );
-          await tester.pumpAndSettle();
-          await tester.tap(find.byKey(const ValueKey('course-cancel-c1')));
-          await tester.pumpAndSettle();
+          await _tap(tester, find.text('20 dates to come'));
+          await _show(tester, find.byKey(const ValueKey('course-date-d19')));
+          await _show(tester, find.byKey(const ValueKey('course-cancel-c1')));
+          await _tap(tester, find.byKey(const ValueKey('course-cancel-c1')));
           expect(
             find.byKey(const ValueKey('course-cancel-confirm')).hitTestable(),
             findsOneWidget,

@@ -5,8 +5,10 @@
 import 'dart:io' show SocketException;
 
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:deskilo/features/sessions/domain/session_courses.dart';
 import 'package:deskilo/features/sessions/domain/session_join_requests.dart';
+import 'package:deskilo/features/sessions/presentation/session_booking_act.dart';
 import 'package:deskilo/features/sessions/presentation/session_course_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -88,6 +90,28 @@ PostgrestException _refusal(String details) => PostgrestException(
 );
 
 void main() {
+  test('a session of a course is booked or asked for with its course; what the person holds in it comes first', () {
+    final session = BookableSession(
+      id: 'd0',
+      serviceName: 'Breathwork',
+      startsAt: courseStart,
+      endsAt: courseStart.add(const Duration(hours: 1)),
+      capacity: 8,
+      courseSeriesId: 'c1',
+    );
+    const mine = MySessionBooking(
+      id: 'b1',
+      sessionId: 'd0',
+      state: SessionBookingState.booked,
+    );
+    expect(SessionActKind.of(session, null), SessionActKind.bookCourse);
+    expect(
+      SessionActKind.of(session, null, onRequest: true),
+      SessionActKind.askCourse,
+    );
+    expect(SessionActKind.of(session, mine), SessionActKind.cancel);
+  });
+
   testWidgets(
     'it says the price, the deadline and every date, and sends the amount shown',
     (tester) async {
