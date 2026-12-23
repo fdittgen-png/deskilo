@@ -1,0 +1,91 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.my_waiting_v1()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_requests jsonb;
+  v_joins jsonb;
+  v_links jsonb;
+  v_invoices jsonb;
+begin
+  if auth.uid() is null or public.mcp_is_delegated() then
+    return '[]'::jsonb;
+  end if;
+
+  -- each kind is one statement over all the businesses; one that fails leaves its variable null and the others stand
+  begin
+    select coalesce(jsonb_object_agg(x.ws, x.said) filter (where not x.joining), '{}'::jsonb),
+           coalesce(jsonb_object_agg(x.ws, x.said) filter (where x.joining), '{}'::jsonb)
+      into v_requests, v_joins
+      from (select e.workspace_id as ws, e.type = 'member_join' as joining,
+                   jsonb_build_object('count', count(*), 'since', min(e.created_at)) as said
+              from public.members me
+              join public.events e on e.workspace_id = me.workspace_id and e.status = 'pending'
+             where me.user_id = auth.uid() and me.status = 'active'
+               -- an older one is settled by sweep_pending_events the moment its business opens: nobody would find it there
+               and e.created_at >= now() - interval '7 days'
+               and public.event_type_waits_for_decision(e.type) is true
+               and not exists (select 1 from public.event_decisions d where d.event_id = e.id and d.member_id = me.id)
+               and public.booking_event_visible(e.workspace_id, e.reservation_id)
+               and (exists (select 1 from public.request_deciders(e) d where d.member_id = me.id)
+                    or public.request_decided_alone(e, me.id)
+                    -- the owner decides what they did to somebody else where the rule of the business lets them
+                    or (me.is_owner and e.actor_member_id = me.id and e.subject_member_id <> me.id
+                        and coalesce((select vp.owner_may_self_validate
+                                        from public.effective_validation_policy(e.workspace_id, e.type) vp), false)))
+             group by 1, 2) x;
+  exception when others then
+    v_requests := null;
+    v_joins := null;
+  end;
+
+  begin
+    select coalesce(jsonb_object_agg(x.ws, x.said), '{}'::jsonb) into v_links
+      from (select l.target_workspace_id as ws, jsonb_build_object('count', count(*), 'since', min(l.requested_at)) as said
+              from (select b.target_workspace_id, b.requested_at from public.billing_party_links b where b.state = 'requested'
+                    union all
+                    select p.target_workspace_id, p.requested_at from public.party_links p where p.state = 'requested') l
+              join public.members me on me.workspace_id = l.target_workspace_id
+             where me.user_id = auth.uid() and me.status = 'active'
+             group by 1) x;
+  exception when others then
+    v_links := null;
+  end;
+
+  begin
+    select coalesce(jsonb_object_agg(x.ws, x.said), '{}'::jsonb) into v_invoices
+      from (select i.workspace_id as ws, jsonb_build_object('count', count(*), 'since', min(i.created_datetime)) as said
+              from public.members me
+              join public.einvoice_inbox i on i.workspace_id = me.workspace_id and i.status = 'received'
+             where me.user_id = auth.uid() and me.status = 'active'
+             group by 1) x;
+  exception when others then
+    v_invoices := null;
+  end;
+
+  -- the rights decide here, once per business, what of the above leaves the server
+  return coalesce((
+    select jsonb_agg(jsonb_build_object('workspace_id', b.id, 'failed', (
+               select coalesce(jsonb_agg(k.kind order by k.at), '[]'::jsonb)
+                 from (values (1, 'requests', true, v_requests), (2, 'joins', true, v_joins),
+                              (3, 'links', b.links, v_links), (4, 'invoices', b.invoices, v_invoices)) k(at, kind, mine, read)
+                where k.mine and k.read is null))
+             || (select coalesce(jsonb_object_agg(k.kind, coalesce(k.read -> b.id::text, '{"count": 0}'::jsonb)), '{}'::jsonb)
+                   from (values ('requests', true, v_requests), ('joins', true, v_joins),
+                                ('links', b.links, v_links), ('invoices', b.invoices, v_invoices)) k(kind, mine, read)
+                  where k.mine and k.read is not null)
+             order by b.id)
+      from (select me.workspace_id as id,
+                   (me.is_admin or me.is_owner) and public.has_permission(me.workspace_id, 'manageMembers') as links,
+                   public.has_permission(me.workspace_id, 'manageIntegrations')
+                     and public.has_permission(me.workspace_id, 'viewFinances')
+                     and public.feature_effective(me.workspace_id, 'invoicing')
+                     and public.feature_effective(me.workspace_id, 'einvoiceCustomerDelivery') as invoices
+              from public.members me
+             where me.user_id = auth.uid() and me.status = 'active') b), '[]'::jsonb);
+end;
+$function$
