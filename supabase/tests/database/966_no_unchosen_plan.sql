@@ -4,7 +4,7 @@
 -- without a plan takes the business's places. The plans nobody chose before this rule are listed with what they cost, and
 -- end only when somebody who saw the list says so; a month that is invoiced stays. Rolled back.
 begin;
-select plan(48);
+select plan(57);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00546196' || lpad(n::text, 4, '0'))::uuid $$;
@@ -125,10 +125,11 @@ select is(pg_temp.owes(1, pg_temp.p('Lena')), '0|0|0', 'Lena, created in the stu
 select is(pg_temp.terms(pg_temp.p('Half')), '50/blocked', 'the desk picks a plan: the person has it');
 select is(pg_temp.owes(1, pg_temp.p('Half')), '50|15000|-15000', 'and it costs what the level costs');
 select is(pg_temp.terms(pg_temp.p('Nobody')), '0/blocked', 'the desk picks none: no plan, also where places are booked');
-select is((select from_pct || '>' || to_pct || ' ' || state from public.member_term_changes where member_id = pg_temp.p('Half')),
-  '0>50 applied', 'the pick is on record as a choice');
+select is((select string_agg((payload ->> 'before') || '>' || (payload ->> 'after') || ' ' || status, ',') from public.events
+            where type = 'subscription_change' and subject_member_id = pg_temp.p('Half')),
+  '0>50 applied', 'the pick is on record once, as any change of plan');
 select is(pg_temp.run_as(1, format('select public.create_managed_member(%L, ''{"first_name": "X"}'', ''{}'', 101)', pg_temp.b('cowork'))),
-  'ERR 22023', 'a share above the whole month is refused');
+  'ERR DKN02', 'a share above the whole month is refused');
 
 -- ── who joins by themselves ──
 create function pg_temp.joins(n int, p text) returns text language sql as $$
@@ -153,7 +154,7 @@ select is(pg_temp.terms(pg_temp.p('Desk')), '0/blocked',
 select is(pg_temp.run_as(1, format('select public.set_billing_rule(%L, ''new_member_defaults'', ''{"subscription_pct": 0, "overage_policy": "payg"}'') is not null', pg_temp.b('cowork'))),
   'true', '"No plan" can be the default');
 select is(pg_temp.run_as(1, format('select public.set_billing_rule(%L, ''new_member_defaults'', ''{"subscription_pct": -1}'')::text', pg_temp.b('cowork'))),
-  'ERR P0001', 'less than none cannot');
+  'ERR DKN02', 'less than none cannot');
 select is(pg_temp.run_as(1, format('select public.set_billing_rules(%L, ''{"new_member_defaults": {"subscription_pct": 0, "overage_policy": "payg"}}'')::text', pg_temp.b('cowork'))),
   '', 'the writer of all rules takes it too');
 do $$ begin perform pg_temp.joins(4, 'cowork'); end $$;
@@ -163,6 +164,44 @@ update public.members set status = 'active' where id = pg_temp.m('cowork', 3);
 update public.members set status = 'exited' where id = pg_temp.m('cowork', 3);
 do $$ begin perform pg_temp.joins(3, 'cowork'); end $$;
 select is(pg_temp.terms(pg_temp.m('cowork', 3)), '0/blocked', 'whoever comes back starts as a new member does');
+
+-- ── a plan picked at creation follows the rule for plan changes ──
+do $$ begin
+  perform pg_temp.must(1, format('select public.set_billing_rule(%L, ''new_member_defaults'', ''{"subscription_pct": 0, "overage_policy": "payg"}'')::text', pg_temp.b('cowork')));
+  perform pg_temp.person(1, 'cowork', 'At once', ', 50');
+end $$;
+select is(pg_temp.terms(pg_temp.p('At once')), '50/payg', 'without a rule the plan holds at once, with the configured answer beyond it');
+update public.members set status = 'active', is_admin = true where id = pg_temp.m('cowork', 4);
+insert into public.validation_policies (workspace_id, event_type, required_count, admins_may_validate, validator_scope)
+values (pg_temp.b('cowork'), 'subscription_change', 1, true, 'admins');
+do $$ begin
+  perform pg_temp.person(1, 'cowork', 'Asked', ', 50');
+  perform pg_temp.person(1, 'cowork', 'Refused', ', 100');
+  perform pg_temp.person(1, 'cowork', 'Zero', ', 0');
+  perform pg_temp.person(1, 'cowork', 'Unsaid');
+end $$;
+-- the request about a person: how many, the share asked for, its status
+create function pg_temp.asked(p_key text) returns text language sql as $$
+  select count(*) || ' ' || coalesce(string_agg((payload ->> 'after') || ' ' || status, ','), '-') from public.events
+   where type = 'subscription_change' and subject_member_id = pg_temp.p(p_key) $$;
+create function pg_temp.decides(n int, p_key text, p_yes boolean) returns text language sql as $$
+  select pg_temp.run_as(n, format('select public.respond_to_event(%L, %L)::text', (select id from public.events
+    where type = 'subscription_change' and subject_member_id = pg_temp.p(p_key)), p_yes)) $$;
+select is(pg_temp.terms(pg_temp.p('Asked')) || ' ' || pg_temp.asked('Asked'), '0/blocked 1 50 pending',
+  'with a rule the person has no plan and one request waits');
+select is(pg_temp.owes(1, pg_temp.p('Asked')), '0|0|0', 'and nothing is on the statement');
+select is(pg_temp.asked('Zero') || ' ' || pg_temp.asked('Unsaid'), '0 - 0 -', 'no plan asks for nothing');
+select is(pg_temp.decides(4, 'Asked', true), '', 'another administrator accepts');
+select is(pg_temp.terms(pg_temp.p('Asked')), '50/blocked', 'then the person has the plan');
+do $$ begin perform pg_temp.decides(4, 'Refused', false); end $$;
+select is(pg_temp.terms(pg_temp.p('Refused')) || ' ' || pg_temp.asked('Refused'), '0/blocked 1 100 rejected', 'declined, there is none');
+select is(pg_temp.in_list('cowork', pg_temp.p('Half')) or pg_temp.in_list('cowork', pg_temp.p('Whole')), false,
+  'a plan picked at creation is not in the list of plans nobody chose');
+do $$ begin perform pg_temp.person(1, 'cowork', 'Agreed whole', ', 100'); perform pg_temp.decides(4, 'Agreed whole', true); end $$;
+select is(pg_temp.terms(pg_temp.p('Agreed whole')) || ' ' || pg_temp.in_list('cowork', pg_temp.p('Agreed whole')), '100/blocked false',
+  'nor is one accepted later');
+delete from public.validation_policies where workspace_id = pg_temp.b('cowork') and event_type = 'subscription_change';
+update public.members set is_admin = false, status = 'pending' where id = pg_temp.m('cowork', 4);
 
 -- ── an owner without a plan takes their own places ──
 update public.workspaces

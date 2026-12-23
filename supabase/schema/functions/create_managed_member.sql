@@ -11,16 +11,16 @@ declare
   v_id uuid;
   v_share int := coalesce(p_share, 0);
 begin
-  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if auth.uid() is null then raise exception 'not authenticated' using errcode = 'DKN01'; end if;
   if not public.has_permission(p_workspace_id, 'manageMembers') then
     raise exception 'only admins may add managed profiles' using errcode = 'DKN01';
   end if;
   if v_share < 0 or v_share > 100 then
-    raise exception 'pct out of range' using errcode = '22023';
+    raise exception 'pct out of range' using errcode = 'DKN02', detail = 'share';
   end if;
   v_identity := public.managed_identity_clean(p_identity);
   if public.managed_identity_name(v_identity) = '' then
-    raise exception 'a managed profile needs a name';
+    raise exception 'a managed profile needs a name' using errcode = 'DKN02', detail = 'name';
   end if;
   -- `delegated` is stamped HERE, when the admin creates the row, not
   -- when the person claims it. Somebody handed a profile still reads as
@@ -33,24 +33,20 @@ begin
           public.managed_identity_public(v_identity), auth.uid(),
           coalesce(p_access, '{}'::jsonb),
           public.managed_identity_name(v_identity), 'delegated',
-          v_share, public.new_member_overage(p_workspace_id, v_share))
+          0, public.new_member_overage(p_workspace_id, 0))
   returning id into v_id;
   update public.members set member_number = public.next_document_number(p_workspace_id, 'member')
     where id = v_id and member_number = '';
-  -- a plan somebody picked for this person is on record as a choice, like any later change of the share
-  if v_share > 0 then
-    insert into public.member_term_changes (workspace_id, member_id, kind, to_pct, from_pct, due_on, applied_on, state,
-      source, requested_by)
-    select p_workspace_id, v_id, 'share', v_share, 0, public.member_first_open_period(v_id, d.today), d.today, 'applied',
-           'immediate', (public.my_active_member(p_workspace_id)).id
-      from (select public.workspace_today(p_workspace_id) as today) d;
-  end if;
   insert into public.managed_identities (member_id, workspace_id, identity)
   values (v_id, p_workspace_id, v_identity);
   insert into public.data_access_log
     (workspace_id, actor_member_id, subject_member_id, category)
   select p_workspace_id, me.id, v_id, 'profile' from public.members me
    where me.workspace_id = p_workspace_id and me.user_id = auth.uid();
+  -- the plan picked, through the one way a plan changes; "pay as they go" is only given with a plan that holds
+  if v_share > 0 and not (public.request_subscription_change(v_id, v_share) ->> 'pending')::boolean then
+    update public.members set overage_policy = public.new_member_overage(p_workspace_id, subscription_pct) where id = v_id;
+  end if;
   return v_id;
 end;
 $function$

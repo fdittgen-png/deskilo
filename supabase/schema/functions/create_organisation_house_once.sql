@@ -35,7 +35,7 @@ begin
   perform public.organisation_owner_check(v_head.id);
   perform public.organisation_feature_check(v_head.id);
   if nullif(btrim(p_language), '') is not null and not public.document_language_supported(btrim(p_language)) then
-    raise exception 'the language is one of en, fr, de, es, it' using errcode = '22023';
+    raise exception 'the language is one of en, fr, de, es, it' using errcode = 'DKN02', detail = 'language';
   end if;
 
   -- a request id answers one house: one the caller already used for another
@@ -43,7 +43,7 @@ begin
   select r.created_workspace_id into v_prior from public.workspace_creation_requests r
    where r.created_by = auth.uid() and r.client_request_id = p_client_request_id;
   if found and not exists (select 1 from public.organisation_houses h where h.workspace_id = v_prior) then
-    raise exception 'this request id already created another business' using errcode = '22023';
+    raise exception 'this request id already created another business' using errcode = 'DKN02', detail = 'request_id';
   end if;
 
   -- the business, as any the caller creates; the same request answers the same house

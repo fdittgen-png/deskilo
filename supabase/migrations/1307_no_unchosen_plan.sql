@@ -8,7 +8,7 @@
 --
 --   * new_member_share says which share somebody gets who joins by themselves: what the business configured; without a
 --     configured share 100 where places are booked, and none in a business without places.
---   * A person the desk creates has no plan unless the desk picks one, and that pick is on record.
+--   * A person the desk creates has no plan unless the desk picks one. That pick follows the rule for changes of plan.
 --   * Whoever founds a business, its twin or an organisation's house owes it nothing, and an owner without a plan takes
 --     the business's places without an allowance.
 --   * unchosen_plans_v1 lists the people whose plan nobody chose, and unchosen_plans_clear_v1 takes those plans away
@@ -201,6 +201,7 @@ CREATE OR REPLACE FUNCTION public.request_house_membership(p_house uuid)
  SET search_path TO 'public'
 AS $function$
 declare
+  v_me uuid := auth.uid();
   v_house public.workspaces;
   v_from public.workspaces;
   v_member public.members;
@@ -210,13 +211,13 @@ declare
   v_id uuid;
   v_status text;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() then
-    raise exception 'only a person asks to join a house' using errcode = '42501';
+  if v_me is null or public.mcp_is_delegated() then
+    raise exception 'only a person asks to join a house' using errcode = 'DKN01';
   end if;
   select * into v_house from public.workspaces where id = p_house;
   if v_house.id is null or v_house.organisation_id is null
      or (v_house.pair_id is not null and v_house.environment <> 'prod') then
-    raise exception 'this business is no house of an organisation' using errcode = '22023';
+    raise exception 'this business is no house of an organisation' using errcode = 'DKN02', detail = 'house';
   end if;
   select o.head_workspace_id into v_head from public.organisations o where o.id = v_house.organisation_id;
   v_welcome := public.house_welcomes_members(p_house);
@@ -229,7 +230,7 @@ begin
    order by w.id = v_head desc, lower(w.name), w.id
    limit 1;
   if v_from.id is null then
-    raise exception 'only a member of a house of this organisation asks to join another' using errcode = '42501';
+    raise exception 'only a member of a house of this organisation asks to join another' using errcode = 'DKN01';
   end if;
 
   select * into v_member from public.members where workspace_id = p_house and user_id = auth.uid();
@@ -330,21 +331,21 @@ begin
     raise exception 'only workspace settings managers may change the billing rules' using errcode = 'DKN01';
   end if;
   if p_key !~ '^[a-z][a-z0-9_]{0,63}$' then
-    raise exception 'unknown billing rule %', p_key;
+    raise exception 'unknown billing rule %', p_key using errcode = 'DKN02', detail = 'billing_rule';
   end if;
   -- 0 is "No plan", as members_subscription_pct_check allows it
   if p_key = 'new_member_defaults'
      and (p_value->>'subscription_pct') is not null
      and ((p_value->>'subscription_pct')::int < 0
           or (p_value->>'subscription_pct')::int > 100) then
-    raise exception 'a new member''s subscription is a percentage between 0 and 100';
+    raise exception 'a new member''s subscription is a percentage between 0 and 100' using errcode = 'DKN02', detail = 'share';
   end if;
   update public.workspaces
      set billing_rules = jsonb_set(
            coalesce(billing_rules, '{}'::jsonb), array[p_key], p_value, true)
    where id = p_workspace_id
   returning billing_rules into v_rules;
-  if v_rules is null then raise exception 'unknown workspace'; end if;
+  if v_rules is null then raise exception 'unknown workspace' using errcode = 'DKN02', detail = 'workspace'; end if;
   return v_rules;
 end $function$;
 revoke execute on function public.set_billing_rule(uuid, text, jsonb) from public, anon;
@@ -359,14 +360,14 @@ CREATE OR REPLACE FUNCTION public.set_billing_rules(p_workspace_id uuid, p_rules
 AS $function$
 begin
   if not (public.has_permission(p_workspace_id, 'workspaceSettings') or public.has_permission(p_workspace_id, 'manageBilling')) then
-    raise exception 'not allowed to change the workspace settings';
+    raise exception 'not allowed to change the workspace settings' using errcode = 'DKN01';
   end if;
   -- 0 is "No plan", as members_subscription_pct_check allows it
   if p_rules ? 'new_member_defaults' then
     if (p_rules->'new_member_defaults'->>'subscription_pct') is not null
        and ((p_rules->'new_member_defaults'->>'subscription_pct')::int < 0
             or (p_rules->'new_member_defaults'->>'subscription_pct')::int > 100) then
-      raise exception 'a new member''s subscription is a percentage between 0 and 100';
+      raise exception 'a new member''s subscription is a percentage between 0 and 100' using errcode = 'DKN02', detail = 'share';
     end if;
   end if;
   update public.workspaces set billing_rules = coalesce(p_rules, '{}'::jsonb)
@@ -378,6 +379,7 @@ revoke execute on function public.set_billing_rules(uuid, jsonb) from public, an
 -- ── 2. a person the desk creates ─────────────────────────────────────────────────────────────────────────────────────
 drop function if exists public.create_managed_member(uuid, jsonb, jsonb);
 -- Creates a person without an account, run by the desk. [p_share] is the plan the desk picked; not given means no plan.
+-- A picked plan is asked for as any later change of plan: it holds at once, or waits where the business has a rule for it.
 -- The business's default for new members is not used here: it is for people who join by themselves and see it first.
 CREATE FUNCTION public.create_managed_member(p_workspace_id uuid, p_identity jsonb, p_access jsonb DEFAULT '{}'::jsonb, p_share integer DEFAULT NULL::integer)
  RETURNS uuid
@@ -390,16 +392,16 @@ declare
   v_id uuid;
   v_share int := coalesce(p_share, 0);
 begin
-  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if auth.uid() is null then raise exception 'not authenticated' using errcode = 'DKN01'; end if;
   if not public.has_permission(p_workspace_id, 'manageMembers') then
     raise exception 'only admins may add managed profiles' using errcode = 'DKN01';
   end if;
   if v_share < 0 or v_share > 100 then
-    raise exception 'pct out of range' using errcode = '22023';
+    raise exception 'pct out of range' using errcode = 'DKN02', detail = 'share';
   end if;
   v_identity := public.managed_identity_clean(p_identity);
   if public.managed_identity_name(v_identity) = '' then
-    raise exception 'a managed profile needs a name';
+    raise exception 'a managed profile needs a name' using errcode = 'DKN02', detail = 'name';
   end if;
   -- `delegated` is stamped HERE, when the admin creates the row, not
   -- when the person claims it. Somebody handed a profile still reads as
@@ -412,24 +414,20 @@ begin
           public.managed_identity_public(v_identity), auth.uid(),
           coalesce(p_access, '{}'::jsonb),
           public.managed_identity_name(v_identity), 'delegated',
-          v_share, public.new_member_overage(p_workspace_id, v_share))
+          0, public.new_member_overage(p_workspace_id, 0))
   returning id into v_id;
   update public.members set member_number = public.next_document_number(p_workspace_id, 'member')
     where id = v_id and member_number = '';
-  -- a plan somebody picked for this person is on record as a choice, like any later change of the share
-  if v_share > 0 then
-    insert into public.member_term_changes (workspace_id, member_id, kind, to_pct, from_pct, due_on, applied_on, state,
-      source, requested_by)
-    select p_workspace_id, v_id, 'share', v_share, 0, public.member_first_open_period(v_id, d.today), d.today, 'applied',
-           'immediate', (public.my_active_member(p_workspace_id)).id
-      from (select public.workspace_today(p_workspace_id) as today) d;
-  end if;
   insert into public.managed_identities (member_id, workspace_id, identity)
   values (v_id, p_workspace_id, v_identity);
   insert into public.data_access_log
     (workspace_id, actor_member_id, subject_member_id, category)
   select p_workspace_id, me.id, v_id, 'profile' from public.members me
    where me.workspace_id = p_workspace_id and me.user_id = auth.uid();
+  -- the plan picked, through the one way a plan changes; "pay as they go" is only given with a plan that holds
+  if v_share > 0 and not (public.request_subscription_change(v_id, v_share) ->> 'pending')::boolean then
+    update public.members set overage_policy = public.new_member_overage(p_workspace_id, subscription_pct) where id = v_id;
+  end if;
   return v_id;
 end;
 $function$;
@@ -577,7 +575,7 @@ begin
   perform public.organisation_owner_check(v_head.id);
   perform public.organisation_feature_check(v_head.id);
   if nullif(btrim(p_language), '') is not null and not public.document_language_supported(btrim(p_language)) then
-    raise exception 'the language is one of en, fr, de, es, it' using errcode = '22023';
+    raise exception 'the language is one of en, fr, de, es, it' using errcode = 'DKN02', detail = 'language';
   end if;
 
   -- a request id answers one house: one the caller already used for another
@@ -585,7 +583,7 @@ begin
   select r.created_workspace_id into v_prior from public.workspace_creation_requests r
    where r.created_by = auth.uid() and r.client_request_id = p_client_request_id;
   if found and not exists (select 1 from public.organisation_houses h where h.workspace_id = v_prior) then
-    raise exception 'this request id already created another business' using errcode = '22023';
+    raise exception 'this request id already created another business' using errcode = 'DKN02', detail = 'request_id';
   end if;
 
   -- the business, as any the caller creates; the same request answers the same house
