@@ -297,9 +297,13 @@
       }
     }
   },
-  "spaceRentalRoomMembersOnly": "{place} is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.",
-  "@spaceRentalRoomMembersOnly": {
-    "description": "Refusal: a room of a rented floor is open to members, never to a billing customer",
+  "spaceRentalOpenRentedRooms": "Open the rented rooms",
+  "@spaceRentalOpenRentedRooms": {
+    "description": "Button after a refusal: opens the rented rooms, where a lease is opened to customers"
+  },
+  "spaceRentalRoomNotOpen": "{place} is on a floor you rent from someone else, and it is not open to this customer. Whoever manages the rented rooms can change that.",
+  "@spaceRentalRoomNotOpen": {
+    "description": "Refusal: the lease of a rented floor's room does not open it to the person or customer it is rented to",
     "placeholders": {
       "place": {
         "type": "String"

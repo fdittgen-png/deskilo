@@ -11,6 +11,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
+import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_page.dart';
 import 'package:deskilo/features/money/presentation/screens/suppliers_desk.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -60,6 +61,7 @@ Future<_App> _pump(
   FakeSupplierRepository? suppliers,
   String path = '/invoices',
   bool menu = false,
+  bool filmed = false,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -70,7 +72,11 @@ Future<_App> _pump(
     memberId: 'member-1',
     period: kTestPeriod,
   );
-  final features = WorkspaceFeature.values.toSet();
+  // Everything is on but the recording, which shows invented names: a test asks for that one by itself.
+  final features = {
+    for (final f in WorkspaceFeature.values)
+      if (filmed || f != WorkspaceFeature.recordingPrivacy) f,
+  };
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -259,6 +265,32 @@ void main() {
     app.router.go('/money/suppliers/nobody');
     await tester.pumpAndSettle();
     expect(_k('search-record-unreadable'), findsOneWidget);
+  });
+
+  testWidgets('while the app is being filmed the search knows a customer and a supplier by the invented name '
+      'their pages show, and by no other', (tester) async {
+    final suppliers = FakeSupplierRepository();
+    final id = await suppliers.save('ws-1', const SupplierDraft(name: 'ACME'));
+    final app = await _pump(tester, suppliers: suppliers, filmed: true);
+    final invoice = (await app.c.read(invoicesProvider.future)).single;
+    final customer = _k('search-result-customer:${invoice.memberId}');
+    final supplier = _k('search-result-supplier:$id');
+    final shown = (await app.c.read(suppliersProvider('ws-1').future)).single;
+    expect(shown.name, isNot('ACME'));
+
+    await _ctrlK(tester);
+    await _type(tester, invoice.clientName);
+    expect(customer, findsNothing);
+    await _type(tester, 'acme');
+    expect(supplier, findsNothing);
+
+    await _type(tester, recordingName(invoice.memberId, invoice.clientName));
+    expect(customer, findsOneWidget);
+    await _type(tester, shown.name);
+    expect(supplier, findsOneWidget);
+    await tester.tap(supplier);
+    await tester.pumpAndSettle();
+    expect(_at(app.router), '/money/suppliers/$id');
   });
 
   testWidgets('#3617 — the search finds every report the person may open, '

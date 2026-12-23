@@ -115,7 +115,7 @@ class _InboxMessageMatchesState extends ConsumerState<InboxMessageMatches> {
             key: ValueKey('inbox-message-match-${note.id}'),
             leading: const Icon(Icons.chat_bubble_outline),
             // #821 -- labels, never raw reference tokens.
-            title: Text(notePlainText(note.body), maxLines: 2, overflow: TextOverflow.ellipsis),
+            title: Text(notePlainText(note.body, words: ref.watch(noteWordsShownProvider)), maxLines: 2, overflow: TextOverflow.ellipsis),
             subtitle: Text(
               '${names?[note.fromMemberId] ?? ''} · '
               '${format.dates(DateShape.date).format(format.wall(note.createdAt))}',

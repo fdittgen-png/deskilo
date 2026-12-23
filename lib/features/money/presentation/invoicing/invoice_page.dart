@@ -127,7 +127,7 @@ class InvoicePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final read = ref.watch(invoicesProvider);
+    final read = ref.watch(shownInvoicesProvider);
     final invoices = read.value;
     final invoice = invoices?.where((i) => i.id == invoiceId).firstOrNull;
     // #3680 — the status is stated once the match is read (a failed read is

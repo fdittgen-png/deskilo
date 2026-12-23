@@ -66,6 +66,7 @@ import 'package:deskilo/features/workspace/domain/setup_status.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/attention_lines.dart';
+import 'package:deskilo/features/workspace/providers/attention_changes.dart';
 import 'package:deskilo/features/workspace/providers/attention_providers.dart';
 import 'package:deskilo/features/workspace/providers/attention_sources.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -941,6 +942,25 @@ class _Refusals extends ClosedPageNotices {
 void main() {
   test('every registered source has a fixture, and every fixture a source', () {
     expect({for (final s in _registered()) s.id}, _fixtures.keys.toSet());
+  });
+
+  test('a change on another device reaches every source, or the source is named here as one without', () {
+    final container = ProviderContainer(overrides: standardTestOverrides());
+    addTearDown(container.dispose);
+    // The app hears nothing when these change elsewhere, so the number in the menu is up to five minutes behind for
+    // them. A new source belongs into _attentionTables (lib/app/attention_wiring.dart) when a table does report on it.
+    expect(container.read(unheardSourcesProvider), {
+      'settlementReviews',
+      'eInvoiceInbox',
+      'accountingConnections',
+      'stockCounts',
+      'stockCountTasks',
+      'stockTransfers',
+      'rightsRequests',
+      'linkRequests',
+      'assistantAccess',
+      'lostBookings',
+    });
   });
 
   for (final source in _registered()) {

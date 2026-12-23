@@ -123,6 +123,7 @@ Future<void> _pump(
   WidgetTester tester,
   _Mail mail, {
   bool emailOn = true,
+  bool filming = false,
   required Future<void> Function(BuildContext, WidgetRef) onTap,
 }) async {
   await tester.pumpWidget(
@@ -131,6 +132,7 @@ Future<void> _pump(
         reminderMailProvider.overrideWithValue(mail),
         enabledFeatureKeysProvider.overrideWithValue({
           if (emailOn) reminderEmailKey,
+          if (filming) recordingPrivacyKey,
         }),
       ],
       child: MaterialApp(
@@ -193,6 +195,28 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('reminder-channel-email')));
     await tester.pumpAndSettle();
     expect(chosen, ReminderChannel.email);
+  });
+
+  testWidgets('filmed: the page shows an invented address, and the letter leaves for the invoice as ever', (
+    tester,
+  ) async {
+    final mail = _Mail();
+    await _pump(
+      tester,
+      mail,
+      filming: true,
+      onTap: (c, r) async {
+        await ReminderEmailFlow(c, r).choose(_invoice);
+        if (c.mounted) await ReminderEmailFlow(c, r).email(_invoice, level: 2, owedCents: 4500, pdf: _pdf);
+      },
+    );
+    expect(find.textContaining('ana@customer.test'), findsNothing);
+    expect(find.textContaining('@example.test'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('reminder-channel-email')));
+    await tester.pumpAndSettle();
+    expect(mail.sent, hasLength(1));
+    expect(find.textContaining('ana@customer.test'), findsNothing);
+    expect(find.textContaining('@example.test'), findsOneWidget);
   });
 
   for (final (reason, words) in [

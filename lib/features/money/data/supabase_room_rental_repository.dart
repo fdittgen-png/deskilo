@@ -76,6 +76,8 @@ class SupabaseRoomRentalRepository implements RoomRentalRepository {
         'p_document_id': null,
         'p_revision': command.revision,
         'p_audience_all': command.audienceAll,
+        // null is "not asked": the server keeps what it has
+        'p_open_to_customers': command.openToCustomers,
       },
     );
     final id = RoomRental.fromJson(saved).id;

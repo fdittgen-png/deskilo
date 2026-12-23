@@ -13,6 +13,7 @@ declare
   v_kind text;
   v_before boolean;
   v_invoice uuid;
+  v_e public.session_enrolments;
 begin
   -- the rights before any replay: a person who lost them learns nothing from a request they sent before
   if not public.feature_effective(p_workspace_id, 'sessions') or public.mcp_is_delegated()
@@ -29,10 +30,32 @@ begin
   if v_done is not null then
     return v_done;
   end if;
-  -- the order a booking and a cancellation take: the person, the session, the place
+  -- the order a booking and a cancellation take: the person, the session, the place, the enrolment
   perform pg_advisory_xact_lock(hashtextextended('session_member:' || v_b.member_id::text, 0));
   perform 1 from public.sessions s where s.workspace_id = p_workspace_id and s.id = v_b.session_id for update;
-  perform 1 from public.session_bookings b where b.id = v_b.id for update;
+  -- read again under the locks: the person may have booked the course of this session meanwhile
+  select * into v_b from public.session_bookings b where b.id = v_b.id for update;
+  select * into v_e from public.session_enrolments e
+   where e.workspace_id = p_workspace_id and e.id = v_b.enrolment_id and e.price_minor is not null for update;
+  if v_e.id is not null then
+    -- a place of a course: the course is owed and settled as one thing, from whichever of its sessions the desk opens
+    if p_how = 'pass' then
+      perform public.refuse('DKO14', jsonb_build_object('reason', 'course_no_pass', 'course',
+        (select c.title from public.session_course_series c where c.id = v_e.course_series_id)), 'a course is settled by an invoice');
+    end if;
+    v_paid := public.session_enrolment_paid_by(v_e.id);
+    v_before := v_paid is not null;
+    if not v_before then
+      if public.session_enrolment_open_minor(v_e.id) is null then
+        perform public.refuse('DKO14', '{"reason": "nothing_open"}'::jsonb, 'this course owes nothing');
+      end if;
+      v_invoice := public.session_enrolment_invoice(p_workspace_id, p_request_id, v_e.id);
+      update public.session_enrolments set paid_kind = 'invoice', paid_ref = v_invoice where id = v_e.id;
+      v_paid := public.session_enrolment_paid_by(v_e.id);
+    end if;
+    return public.session_request_end(p_workspace_id, p_request_id, jsonb_build_object('booking_id', v_b.id,
+      'enrolment_id', v_e.id, 'paid_by', v_paid, 'replayed', v_before));
+  end if;
   v_paid := public.session_place_paid_by(v_b.id);
   v_kind := v_paid ->> 'kind';
   v_before := v_paid is not null;

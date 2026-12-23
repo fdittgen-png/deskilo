@@ -54,7 +54,7 @@ class ShellScreen extends ConsumerWidget {
     // different kinds of "something needs you" told nobody which.
     final unreadMessages = ref.watch(unreadMessagesProvider);
     final pendingEvents = ref.watch(myPendingEventCountProvider).value ?? 0;
-    final attention = ref.watch(workspaceAttentionProvider);
+    final attention = ref.watch(shownAttentionProvider);
     final calendarBadge =
         decisionSignalOnCalendar(features) ? pendingEvents : 0;
     // #1306 / #3551 — the one destination table the bar and the drawer

@@ -170,8 +170,8 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
   final _repeat = RentOutRepeat();
   BillingParty? _customer;
 
-  /// Whether the last answer was that the place's floor is rented and the place has no active lease.
-  bool _leaseMissing = false;
+  /// The rule of the rented floor that refused the last answer, or null when none did.
+  RentedFloorRule? _floorRefused;
 
   /// The reservations made that an invoice made right away bills; of a repeat those of its first month.
   List<String> _toInvoice = const [];
@@ -300,7 +300,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
         });
         return null;
       case CommandRefused(:final refusal):
-        setState(() => _leaseMissing = rentedFloorRefusalOf(refusal)?.rule == RentedFloorRule.notLeased);
+        setState(() => _floorRefused = rentedFloorRefusalOf(refusal)?.rule);
         return rentalRefusalText(l10n, refusal, place: target.name, format: format);
       case CommandHeld():
         return l10n.bookChartRefused;
@@ -331,7 +331,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
       case CommandRefused(:final refusal):
         // what was listed may have changed since
         ref.invalidate(rentalSeriesDatesProvider(series));
-        setState(() => _leaseMissing = rentedFloorRefusalOf(refusal)?.rule == RentedFloorRule.notLeased);
+        setState(() => _floorRefused = rentedFloorRefusalOf(refusal)?.rule);
         final why = switch (refusal.code) {
           PgCode.exclusionViolation => l10n.spaceRentalAllTaken,
           DkCode.dkk34 => rentalSeriesProblemText(l10n, RentalSeriesProblem.tooMany),
@@ -362,7 +362,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     prices: {for (final q in price.quotes) q.place.id: q.quote!.amountMinor},
   ));
 
-  /// The price above the buttons, or what is still missing for one; after a refusal for want of a lease, the ways on.
+  /// The price above the buttons, or what is still missing for one; after a rented floor's refusal, the ways on.
   Widget _priceBar(AppLocalizations l10n) {
     final ask = _ask;
     return Column(
@@ -377,7 +377,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
           RentalSeriesPriceLine(ask: series, currency: widget.business.currency)
         else
           RentalPriceLine(ask: ask, currency: widget.business.currency, floors: _target?.site?.floors),
-        if (_leaseMissing) RentedFloorActions(workspaceId: widget.business.id),
+        if (_floorRefused case final rule?) RentedFloorActions(workspaceId: widget.business.id, rule: rule),
       ],
     );
   }
@@ -408,7 +408,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
         void changed(VoidCallback change) {
           setState(() {
             change();
-            _leaseMissing = false;
+            _floorRefused = null;
           });
           refresh();
         }

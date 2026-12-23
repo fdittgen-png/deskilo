@@ -130,7 +130,7 @@ class AccountingExportRun {
   InvoiceQueries get invoiceQueries => ref.read(invoiceQueriesProvider);
   DocumentNumbering get repo => ref.read(documentNumberingProvider);
 
-  void refreshSources() => ref.invalidate(memberNamesProvider); // #3680 Retry
+  static void refreshSources(WidgetRef ref) => memberNameReads.forEach(ref.invalidate); // what Retry asks again
 
   /// True while the space this run exports is still the selected one.
   bool get stillTheSelectedSpace => ref.read(currentWorkspaceProvider).value?.id == workspace.id;
@@ -206,7 +206,7 @@ class AccountingExportRun {
     reference: taxReference, dayOf: workspaceDayOf,
   );
   // #3680 — an export waits for every name; a failed read fails the run.
-  memberNames = await ref.read(memberNamesProvider.future);
+  memberNames = await ref.read(memberNamesAsSentProvider);
   if (!context.mounted) return;
   noteDevelopmentBooks(context, development: development);
   await _perform();

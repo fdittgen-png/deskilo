@@ -346,6 +346,7 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
                 onQuote: (quoted) => setState(() {
                   _quoted = (
                     id: quoted.id,
+                    // sent with the reply, so with the stored names; the composer shows it masked
                     preview: notePreview(quoted.body, max: 80),
                   );
                 }),

@@ -9288,9 +9288,13 @@
   "eventValidatedBy": "Validado por {name} · {when}",
   "eventValidationStage": "Validación {stage} de {required} solicitada",
   "eventValidations": "{current}/{required, plural, one{1 validación} other{{required} validaciones}}",
+  "eventsDecisionsHidden": "{count, plural, one{{count} decisión más, oculta por el filtro. Mostrar todo} other{{count} decisiones más, ocultas por el filtro. Mostrar todo}}",
   "eventsEmpty": "Aún no hay eventos.",
   "eventsFilterAll": "Todos",
-  "eventsPendingHeader": "Esperando su confirmación",
+  "eventsFilterButton": "{count, plural, =0{Filtrar} one{Filtrar ({count})} other{Filtrar ({count})}}",
+  "eventsNewCount": "{count, plural, one{{count} novedad} other{{count} novedades}}",
+  "eventsPendingHeader": "Por decidir",
+  "eventsWaitingForOthers": "{count, plural, one{A la espera de otras personas ({count})} other{A la espera de otras personas ({count})}}",
   "expenseCategoriesEmpty": "Todavía no hay ninguna categoría.",
   "@expenseCategoriesEmpty": {
     "description": "#4512 expense categories: expenseCategoriesEmpty"
@@ -18140,6 +18144,13 @@
   "notifGroupByUser": "Miembro",
   "notifSortByDate": "Ordenar por fecha",
   "notifUngroup": "Desagrupar",
+  "notificationsOffBrowser": "Este navegador no muestra las notificaciones de DesKilo",
+  "notificationsOffBrowserAsk": "Toque Permitir; el navegador le preguntará entonces una vez.",
+  "notificationsOffBrowserRefused": "El navegador recibió un no y no vuelve a preguntar. Abra los ajustes de esta página, junto a su dirección, y permita allí las notificaciones.",
+  "notificationsOffDesktop": "Este ordenador no muestra las notificaciones de DesKilo",
+  "notificationsOffDesktopHint": "Si DesKilo aparece en los ajustes de notificaciones de este ordenador, permítalo allí. Todo sigue disponible en la app.",
+  "notificationsOffIphone": "Este iPhone o iPad no muestra las notificaciones de DesKilo",
+  "notificationsOffIphoneHint": "Permítalas en Ajustes → Notificaciones → DesKilo.",
   "notificationsSystemOff": "Android está bloqueando las notificaciones de DesKilo",
   "notificationsSystemOffHint": "Permítalas en Ajustes del sistema → Aplicaciones → DesKilo → Notificaciones — la insignia del icono las necesita.",
   "numberSequenceCreditNoteUnsaved": "Aún sin guardar: mientras esta serie no se guarde, los abonos toman números de factura.",
@@ -21687,6 +21698,10 @@
   "@recordingPrivacyBadgeHint": {
     "description": "#1514 recording privacy: recordingPrivacyBadgeHint"
   },
+  "recordingPrivacyDocumentRefused": "No mientras el modo grabación esté activo: el documento muestra los datos reales de la persona. Descárguelo o compártalo, o desactive antes el modo grabación.",
+  "@recordingPrivacyDocumentRefused": {
+    "description": "Shown when a document would open on the screen while filming mode is on"
+  },
   "recordingPrivacyWriteRefused": "No mientras el modo grabación esté activo: este formulario muestra una persona inventada, y guardarlo sobrescribiría los datos reales de alguien. Desactive antes el modo grabación.",
   "@recordingPrivacyWriteRefused": {
     "description": "#1514 recording privacy: recordingPrivacyWriteRefused"
@@ -21706,11 +21721,14 @@
   "recordsLocationTitle": "Dónde se conservan los registros",
   "recordsLocationUndeclared": "No declarado por el operador de esta instalación: la aplicación no indica ningún lugar",
   "recordsMoreActions": "Más acciones",
+  "recordsMoreActionsFor": "Más acciones para {name}",
   "recordsPartlyRead": "{loaded, plural, one{1 cargado — aún no se ha leído todo} other{{loaded} cargados — aún no se ha leído todo}}",
   "recordsSelectRow": "Seleccionar esta fila",
   "recordsSelectShown": "{count, plural, one{Seleccionar el único mostrado} other{Seleccionar los {count} mostrados}}",
   "recordsSelected": "{count, plural, one{1 seleccionado} other{{count} seleccionados}}",
+  "recordsShowAll": "Mostrar todo",
   "recordsShown": "{count, plural, one{1 mostrado} other{{count} mostrados}}",
+  "recordsShownFiltered": "{count, plural, one{{shown} de {count} mostrado} other{{shown} de {count} mostrados}} · filtro: {filter} ·",
   "recordsSortBy": "Ordenar por {column}",
   "recordsTotalOfSelection": "Total de la selección",
   "recordsTotalOfShown": "Total de las filas mostradas",
@@ -24253,6 +24271,7 @@
       }
     }
   },
+  "roomRentCustomersOpen": "Se puede alquilar a clientes",
   "roomRentEdit": "Cambiar el alquiler",
   "@roomRentEdit": {
     "description": "#2568 rented rooms"
@@ -24278,6 +24297,8 @@
   "@roomRentFieldCost": {
     "description": "#2568 rented rooms"
   },
+  "roomRentFieldCustomers": "Alquilar a clientes",
+  "roomRentFieldCustomersHelp": "Entonces puede alquilar esta sala a sus clientes. Revise antes su contrato: es el contrato el que dice si el arrendador lo permite. Esta opción no muestra la sala a nadie ni permite que nadie la reserve por su cuenta.",
   "roomRentFieldEntryFee": "Tarifa por media jornada para {name} (vacío: la tarifa general)",
   "roomRentFieldFee": "Tarifa por media jornada para un miembro (opcional)",
   "@roomRentFieldFee": {
@@ -24613,6 +24634,7 @@
   "searchNothing": "No se encontró nada para «{query}».",
   "searchRecent": "Recientes",
   "searchRecordUnreadable": "Este registro no se puede abrir: no existe o no puede leerlo.",
+  "searchTextClear": "Borrar el texto",
   "seatDayAhead": "Por venir",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"
@@ -27910,6 +27932,7 @@
   "spaceRentalNoMatch": "Ningún espacio con este nombre.",
   "spaceRentalNoPlaces": "Todavía no tiene ningún espacio para alquilar. Añada primero una planta a su plano.",
   "spaceRentalOff": "El alquiler de espacios está desactivado en esta empresa.",
+  "spaceRentalOpenRentedRooms": "Abrir las salas alquiladas",
   "spaceRentalOwnFloor": "La planta es nuestra",
   "spaceRentalPageHint": "Alquile un espacio, una planta o una sede completa a un cliente y vea el precio antes de confirmar.",
   "spaceRentalPageTitle": "Espacios y alquileres",
@@ -27935,7 +27958,7 @@
   "spaceRentalRepeatTooMany": "{count, plural, one{Se puede alquilar como máximo {count} fecha a la vez.} other{Se pueden alquilar como máximo {count} fechas a la vez.}} Elija un último día anterior.",
   "spaceRentalRepeatUntil": "Último día",
   "spaceRentalRepeats": "Se repite",
-  "spaceRentalRoomMembersOnly": "{place} está en una planta que usted alquila a otra persona, y solo los miembros pueden reservar este espacio. No se puede alquilar a un cliente.",
+  "spaceRentalRoomNotOpen": "{place} está en una planta que usted alquila a otra persona, y no está abierto a este cliente. Quien gestiona las salas alquiladas puede cambiarlo.",
   "spaceRentalSeriesDone": "{count, plural, one{{count} fecha alquilada} other{{count} fechas alquiladas}} a {customer}; el precio de cada una se carga en su cuenta.",
   "spaceRentalSeriesLeftOut": "No reservadas, el espacio está ocupado: {dates}",
   "spaceRentalSeriesRefused": "{date}: {reason} No se reservó ninguna fecha.",
@@ -33329,7 +33352,7 @@
   "useCatalogueValidMonths": "válido {count, plural, one{{count} mes} other{{count} meses}}",
   "uxAdvancedSection": "Avanzado",
   "uxAlertsFilterEmpty": "Ninguna actualización coincide con estos filtros.",
-  "uxAttentionSummary": "{updates, plural, one{1 novedad} other{{updates} novedades}} · {pending, plural, one{1 decisión pendiente} other{{pending} decisiones pendientes}}",
+  "uxAttentionSummary": "{pending, plural, one{{pending} por decidir} other{{pending} por decidir}}, {updates, plural, one{{updates} novedad} other{{updates} novedades}}",
   "@uxAttentionSummary": {
     "placeholders": {
       "updates": {
@@ -34307,6 +34330,7 @@
   "@vatRateNameRequired": {
     "description": "#4659 a VAT rate saved without a name, said under its name field"
   },
+  "vatRateOnDocuments": "En los documentos: {name}",
   "vatRatePercentField": "Tipo %",
   "vatRateRemoveTooltip": "Quitar",
   "vatRateRowName": "Tipo de IVA {name}",
@@ -34846,14 +34870,16 @@
     }
   },
   "wizardStepClose": "Cerrar",
-  "wizardStepCompleted": "Completado",
+  "wizardStepCompleted": "completado",
   "wizardStepIssue": "Emitir",
+  "wizardStepOpen": "abierto ahora",
+  "wizardStepOpensAfter": "se abre después del paso {number}",
+  "wizardStepPlace": "{step}, paso {number} de {total}",
   "wizardStepRemind": "Recordar",
   "wizardStepReview": "Revisión",
   "wizardStepSend": "Enviar",
-  "wizardStepSkipped": "Omitido — ajustes sugeridos",
+  "wizardStepSkipped": "omitido, ajustes sugeridos",
   "wizardStepSummary": "Resumen",
-  "wizardStepUnavailable": "Aún no disponible",
   "wizardSubmitting": "Enviando",
   "wizardSummaryHint": "Lo que hizo esta pasada",
   "wizardTallyDecided": "Pagos confirmados o rechazados",

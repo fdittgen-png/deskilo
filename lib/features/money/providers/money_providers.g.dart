@@ -331,11 +331,17 @@ final class RepartitionRuleProvider
 String _$repartitionRuleHash() => r'bcaf8fac49b5674314ddea50bb745cd7267bed9a';
 
 /// member id -> name, for the lists that name a member (the To-pay claims).
+///
+/// When recording is switched on, the names read before it stay until the new ones are there: each is shown as the
+/// invented one at once, which is the same one the read then brings.
 
 @ProviderFor(memberLabels)
 final memberLabelsProvider = MemberLabelsProvider._();
 
 /// member id -> name, for the lists that name a member (the To-pay claims).
+///
+/// When recording is switched on, the names read before it stay until the new ones are there: each is shown as the
+/// invented one at once, which is the same one the read then brings.
 
 final class MemberLabelsProvider
     extends
@@ -346,6 +352,9 @@ final class MemberLabelsProvider
         >
     with $Provider<Map<String, String>> {
   /// member id -> name, for the lists that name a member (the To-pay claims).
+  ///
+  /// When recording is switched on, the names read before it stay until the new ones are there: each is shown as the
+  /// invented one at once, which is the same one the read then brings.
   MemberLabelsProvider._()
     : super(
         from: null,
@@ -380,4 +389,4 @@ final class MemberLabelsProvider
   }
 }
 
-String _$memberLabelsHash() => r'76c59132996a9bc5143d82741228e6e02cbc7eed';
+String _$memberLabelsHash() => r'fa154a61b1a13d26e033b4eefd6fa1af2348ff73';

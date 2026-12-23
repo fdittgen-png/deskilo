@@ -98,6 +98,7 @@ class _DeskTable extends StatelessWidget {
       keyOf: (r) => r.invoiceId,
       onShown: onShown,
       initialQuery: RecordsQuery(chip: filter.name, sortColumn: 'due'),
+      nameOf: (r) => r.number,
       searchText: (r) => '${r.customerName} ${r.number}',
       onOpen: (r) => actions.openInvoice(r.invoiceId),
       empty: Center(child: Text(l.invoicingNothingHere)),

@@ -16,6 +16,8 @@ import '../../../../core/backend/operation_context.dart' show WorkspaceTarget;
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_privacy.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
@@ -74,6 +76,7 @@ class BusinessDetailSheet extends ConsumerWidget {
     final l10n = context.l10n;
     final money = personalFormatOf(context).moneyNamed(detail.currency);
     final format = personalFormatOf(context);
+    final filming = ref.watch(recordingPrivacyProvider);
     final title = '${detail.name} · ${detail.currency}';
     return DraggableScrollableSheet(
       expand: false,
@@ -107,7 +110,8 @@ class BusinessDetailSheet extends ConsumerWidget {
                 isRefusal: (e) => e is BusinessReceivablesRefusal,
                 rowBuilder: (r) => ListTile(
                   key: ValueKey('business-detail-row-${r.invoiceId}'),
-                  title: Text('${r.number} · ${r.memberName}'),
+                  // the row says no id of its customer: the name itself is the key, so one customer keeps one invented name
+                  title: Text('${r.number} · ${filming ? recordingName(r.memberName, r.memberName) : r.memberName}'),
                   subtitle: Text(l10n.myBusinessIssued(format.dates(DateShape.date).format(format.wall(r.issuedAt)))),
                   trailing: Text(
                     money.formatMinor(r.stillDueCents + r.awaitingCents),

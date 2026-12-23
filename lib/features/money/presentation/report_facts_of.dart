@@ -228,7 +228,7 @@ InvoicePrintPeople invoicePrintPeopleOf(WidgetRef ref, Invoice invoice) {
   if (members == null) return const InvoicePrintPeople(); // unread: nobody is named
   final issuer = members.where((m) => m.id == invoice.issuerMemberId).firstOrNull;
   return InvoicePrintPeople(
-    issuedBy: ref.read(memberProfilesProvider).value?[issuer?.userId]?.identity.personName ?? '',
+    issuedBy: ref.read(memberProfilesReadAsSentProvider).value?[issuer?.userId]?.identity.personName ?? '',
     // the members of the business leave out its customers, who are billed only
     customerIsMember: members.any((m) => m.id == invoice.memberId),
   );

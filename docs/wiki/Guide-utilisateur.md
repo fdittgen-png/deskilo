@@ -1111,7 +1111,7 @@ Vous voulez voir une semaine ou un mois d'un coup d'œil. Le Calendrier offre tr
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-On vous a demandé de confirmer quelque chose. Quand une réponse de votre part est nécessaire, elle est épinglée en haut du Calendrier, sous **En attente de votre confirmation**.
+On vous a demandé de confirmer quelque chose. Quand une réponse de votre part est nécessaire, elle est épinglée en haut du Calendrier, sous **À décider**.
 
 <p><img src="images/user-reserve-calendar-decisions.fr.b8fa17aa9.jpg" width="280"></p>
 
@@ -1210,7 +1210,7 @@ Vous voulez voir qui fait partie de votre espace, qui est là aujourd'hui et qui
 **Bon à savoir**
 
 - Seuls les membres actifs sont listés, par ordre alphabétique.
-- Les administrateurs et les propriétaires voient aussi l'adresse e-mail de chaque personne sous son nom. Les membres, non : entre membres, le contact reste facultatif.
+- La liste ne montre aucune adresse e-mail. Les administrateurs et les propriétaires trouvent une personne par son adresse et la lisent sur la page de cette personne. Les membres ne voient aucune adresse : entre membres, le contact reste facultatif.
 - Si votre propriétaire a configuré un groupe WhatsApp, une ligne **Ouvrir le groupe WhatsApp** se trouve au-dessus de la liste.
 
 **Voir aussi:** [La page d'un membre](#la-page-dun-membre) · [Écrire à un membre](#écrire-à-un-membre)
@@ -1274,17 +1274,17 @@ Vous voulez voir ce qui s'est passé dans l'espace, et ce qui attend une répons
 **Étapes**
 
 1. Touchez **Événements** dans la barre du haut (l'icône de plateau avec un nombre), ou ouvrez [Événements](https://fdittgen-png.github.io/deskilo/#/events) depuis le menu. La page s'ouvre sur **Alertes**.
-2. Lisez **En attente de votre confirmation** en haut : les demandes qui ont besoin de vous.
+2. Lisez **À décider** en haut : les demandes qui ont besoin de vous. Ce qui attend quelqu'un d'autre est replié sous **En attente d'autres personnes** ; touchez-le pour voir qui.
 3. Lisez le fil en dessous. Chaque ligne dit ce qui s'est passé ; un sablier signifie en attente, une coche verte signifie confirmé. Les lignes d'argent indiquent qui les a validées et quand.
-4. Réduisez le fil avec les pastilles : **Tous**, **Messages**, **Réservation**, **Check-ins**, **Finances**, **Membres**, puis **Non lus** ou **Lus**.
+4. Touchez **Filtrer** et réduisez le fil avec les pastilles : **Tous**, **Messages**, **Réservation**, **Check-ins**, **Finances**, **Membres**, puis **Non lus** ou **Lus**.
 5. Touchez **Type**, **Date** ou **Membre** à côté de **Regrouper par** pour replier le fil en groupes ; touchez le symbole de groupe pour revenir à la liste à plat.
 
 **Bon à savoir**
 
 - Un événement est créé chaque fois que quelque chose est réservé, modifié ou annulé, qu'un paiement ou une dépense est enregistré, que des demi-journées supplémentaires ou une suppression sont demandées, qu'un rôle change ou que quelqu'un rejoint l'espace.
 - Les membres voient leurs propres événements ; les administrateurs et les propriétaires voient ceux de tout le monde.
-- Votre filtre est mémorisé. Le nombre sur le bouton Événements compte les nouveautés et les décisions qui vous attendent.
-- **Ouvrir ma messagerie**, en haut, vous mène à vos [conversations](#messages).
+- Votre filtre est mémorisé. Le bouton Filtrer dit combien de pastilles sont actives. Le nombre sur le bouton Événements est ce que vous avez à décider plus ce qui est nouveau ; la page affiche le même nombre.
+- **Ouvrir ma messagerie**, à côté du filtre, vous mène à vos [conversations](#messages).
 
 **Voir aussi:** [Accepter ou refuser une demande](#accepter-ou-refuser-une-demande) · [Règles de validation](#règles-de-validation-domaine-par-domaine)
 
@@ -1300,7 +1300,7 @@ Quelqu'un vous a demandé de confirmer quelque chose, et vous voulez répondre.
 **Étapes**
 
 1. Ouvrez [Événements](https://fdittgen-png.github.io/deskilo/#/events).
-2. Trouvez la demande sous **En attente de votre confirmation**.
+2. Trouvez la demande sous **À décider**.
 3. Touchez **Accepter**, ou la croix rouge pour **Refuser**.
 
 **Bon à savoir**
@@ -1638,7 +1638,7 @@ Vous voulez savoir ce qui vous alerte, et couper les alertes sur cet appareil si
 - Vous êtes alerté des demandes qui attendent votre confirmation et des messages : dans le fil et sur la cloche, par push si votre installation a configuré le push et, dans l'application installée (pas dans le navigateur), par un rappel sur votre appareil 15 minutes avant une réservation pour laquelle vous ne vous êtes pas encore enregistré.
 - DesKilo n'envoie aucun e-mail de lui-même : les seuls e-mails sont ceux de votre compte (confirmation d'inscription, réinitialisation du mot de passe).
 - La cloche et l'icône de l'application affichent le même nombre : vos confirmations en attente, les nouveautés que vous n'avez pas encore ouvertes et les messages non lus adressés à tout l'espace. Les messages directs sont comptés dans [Messages](https://fdittgen-png.github.io/deskilo/#/me?tab=messages).
-- Désactivé, l'application continue de fonctionner ; rien n'est envoyé à cet appareil. Il n'y a pas d'interrupteurs séparés par catégorie. Si votre système bloque les notifications de l'application, autorisez-les dans les réglages du système.
+- Désactivé, l'application continue de fonctionner ; rien n'est envoyé à cet appareil. Il n'y a pas d'interrupteurs séparés par catégorie. Si votre système bloque les notifications de l'application, autorisez-les dans les réglages du système. Un navigateur qui a reçu un non ne pose plus la question : autorisez-les dans les réglages de la page, à côté de son adresse.
 
 **Voir aussi:** [Événements et confirmations](#événements-et-confirmations) · [Vos données, vos droits](#vos-données-vos-droits)
 
@@ -2810,7 +2810,7 @@ Une dépense attend et vous décidez si l'espace la paie.
 **Étapes**
 
 1. Ouvrez [Événements](https://fdittgen-png.github.io/deskilo/#/events), ou touchez **Alertes financières** dans [Mes finances](https://fdittgen-png.github.io/deskilo/#/money).
-2. Cherchez sous **En attente de votre confirmation** la ligne qui indique le montant et le membre.
+2. Cherchez sous **À décider** la ligne qui indique le montant et le membre.
 3. Touchez **Accepter** pour la confirmer, ou la croix pour **Refuser**.
 
 **Bon à savoir**
@@ -3074,11 +3074,13 @@ L'espace loue des salles à un bailleur, et vous voulez que les membres ne les r
 2. Ouvrez [Achats](https://fdittgen-png.github.io/deskilo/#/money/purchases), touchez **Salles louées**, puis **Louer cette salle** sur une salle.
 3. Choisissez le **Bailleur**, le **Premier jour** et, si la location se termine, le **Dernier jour (facultatif)**. Saisissez le **Coût mensuel pour l'espace** et le **Tarif par demi-journée pour un membre (facultatif)**.
 4. Choisissez qui peut réserver : **Ouverte à tous les membres**, ou **Aussi ouverte à ces membres**, **Aussi ouverte à ces rôles** ou **Aussi ouverte à ces formules**, chacun avec son propre tarif si vous le souhaitez.
-5. Mettez l'**État** sur **Active : réservable** et touchez **Enregistrer**.
+5. Pour louer la salle à vos clients, activez **Louer à des clients**. Le réglage est là quand l'espace loue des lieux à des clients. Vérifiez d'abord votre bail : c'est lui qui dit si le bailleur le permet.
+6. Mettez l'**État** sur **Active : réservable** et touchez **Enregistrer**.
 
 **Bon à savoir**
 
 - Une salle louée ne se réserve que pendant sa période de location, et seulement par les personnes choisies. Personne d'autre ne la voit.
+- **Louer à des clients** ne montre la salle à personne et ne permet à personne de la réserver soi-même : seule la personne qui met les lieux en location la réserve pour un client, pendant la période de location. Si vous le désactivez, les locations déjà réservées restent ; les nouvelles sont refusées.
 - Tant que l'état est **Brouillon : non réservable**, personne ne peut la réserver. Une fois la location **Terminée**, la salle n'est plus réservable jusqu'à une nouvelle location.
 - Le coût mensuel apparaît dans **Échéances**, à rapprocher des factures du bailleur.
 - Gérer les salles louées demande **Gérer les sites et modifier le plan** ; l'espace doit avoir activé **Salles louées**.
@@ -4484,7 +4486,7 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 - Les tranches d’une même unité ne se chevauchent pas ; la grille le signale avant l’enregistrement.
 - La location est une réservation de l’espace pour le client : personne d’autre ne le réserve à ce moment (un niveau loué bloque tout ce qu’il contient), et un cours qui s’y tient refuse ce créneau.
 - Le client est facturé sur son compte ; annuler la réservation reprend le montant. Si la location est déjà sur une facture, cette facture reste telle quelle : la question avant l’annulation la nomme, et **Faire un avoir** ouvre un avoir pour cette seule location. Un espace sans tarif pour cette durée ne peut pas être loué : la tâche le dit, et **Fixer le tarif** ouvre ses tarifs de location.
-- Un espace situé à un étage que vous louez à quelqu’un d’autre est réservé aux membres et ne peut pas être loué à un client. Quand aucun bail actif n’est enregistré, la tâche le dit ; qui peut gérer les locaux loués poursuit avec **Enregistrer le bail**, ou avec **Cet étage est à nous** pour indiquer que l’étage est le vôtre, ce qui rend l’espace louable.
+- Un espace situé à un étage que vous louez à quelqu’un d’autre n’est loué à un client que si son bail le dit, avec **Louer à des clients**. Sinon, la tâche le dit, et qui peut gérer les salles louées poursuit avec **Ouvrir les salles louées**. Quand aucun bail actif n’est enregistré, la tâche le dit ; qui peut gérer les locaux loués poursuit avec **Enregistrer le bail**, ou avec **Cet étage est à nous** pour indiquer que l’étage est le vôtre, ce qui rend l’espace louable.
 - Une location répétée compte 60 dates au plus. Chacune garde son heure et est une réservation facturée à part : en annuler une laisse les autres. Un mois sans ce jour prend son dernier jour.
 - Seules les dates déjà prises sont laissées de côté. Si une date est refusée pour une autre raison, par exemple un tarif manquant, aucune date n’est réservée et le formulaire la nomme. Un site entier ne se répète pas.
 - Avec **Louer et facturer**, la facture d’une location répétée prend les dates du mois de la première. Les dates suivantes attendent : une fois leur jour venu, le client figure sous **À faire** dans la [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices).
@@ -6294,7 +6296,7 @@ Vous voulez voir qui fait partie de votre espace, avec quelle formule, et ouvrir
 **Étapes**
 
 1. Ouvrez [Membres et forfaits](https://fdittgen-png.github.io/deskilo/#/members) depuis le menu.
-2. Lisez chaque ligne : l'e-mail, la part de la formule (ou **Sans abonnement**), le rôle, et un état quand il sort de l'ordinaire : **En attente**, **En pause** ou **Parti**.
+2. Lisez chaque ligne : le nom, la part de la formule (ou **Sans abonnement**), le rôle, et un état quand il sort de l'ordinaire : **En attente**, **En pause** ou **Parti**.
 3. Touchez une ligne pour ouvrir la [page du membre](#la-page-du-membre).
 
 **Bon à savoir**
@@ -6302,6 +6304,7 @@ Vous voulez voir qui fait partie de votre espace, avec quelle formule, et ouvrir
 - Quand des personnes ont une formule complète que personne n'a choisie, une ligne au-dessus de la liste indique leur nombre et le coût mensuel de ces formules. **Les voir** les nomme ; **Retirer ces formules** met fin aux formules. Les mois déjà facturés restent inchangés.
 - Quand des prestations ou des paiements d'une personne sans compte n'ont jamais été comptabilisés, une carte au-dessus de la liste indique leur nombre, la personne et le montant. **Tout comptabiliser** comptabilise exactement ce montant ; **Tout abandonner** ne comptabilise rien. Ce qu'une de vos règles de validation laisse à quelqu'un d'autre reste en attente, et un message dit de qui. Si quelque chose a changé depuis l'ouverture de la page, rien n'est comptabilisé et la carte affiche le nouveau montant.
 - Une ligne affiche aussi des pastilles **max** et **à la fois** quand vous avez fixé une [limite de réservations](#limite-de-réservations) ou plus d'une [réservation simultanée](#réservations-simultanées).
+- La liste ne montre aucune adresse e-mail ; vous trouvez une personne par son adresse et la lisez sur sa page. Sur un ordinateur, **Colonnes** au-dessus du tableau ajoute la colonne de l'e-mail, pour vous seul.
 - Une tablette murale connectée en kiosque porte la mention **Appareil**, et une entreprise que vous gérez comme profil géré la mention **Entreprise**. Les filtres **Personnes**, **Appareils** et **Entreprises** au-dessus de la liste n'en montrent qu'une sorte à la fois.
 - Selon les fonctionnalités activées, la barre du haut (des boutons-icônes avec info-bulle) propose **Notifier tous les admins**, **Ajouter un profil géré** et, pour les propriétaires, **Inviter un membre** et **Facturation**.
 - Les administrateurs accèdent aussi à cet écran ; les commandes qui touchent à l'argent ou aux rôles restent au propriétaire.

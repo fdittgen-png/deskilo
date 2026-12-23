@@ -1066,7 +1066,7 @@ You want to see a week or a month at a glance. The Calendar offers three ways to
 
 **Audience:** Member · Administrator · Owner
 
-You were asked to confirm something. When something needs your answer, it is pinned at the top of the Calendar, under **Waiting for your confirmation**.
+You were asked to confirm something. When something needs your answer, it is pinned at the top of the Calendar, under **To decide**.
 
 ![](assets/help/images/user-reserve-calendar-decisions.en.b8fa17aa9.jpg)
 
@@ -1161,7 +1161,7 @@ You want to see who is in your workspace, who is here today and who is about to 
 **Good to know**
 
 - Only active members are listed, in alphabetical order.
-- Administrators and owners also see each person's e-mail address under the name. Members do not: between members, contact stays opt-in.
+- No e-mail address stands in the list. Administrators and owners find a person by their address and read it on the person's own page. Members see no address: between members, contact stays opt-in.
 - If your owner set up a WhatsApp group, a **Open WhatsApp group** line sits above the list.
 
 **See also:** [A member's page](help:user.collaborate.member-page) · [Writing to a member](help:user.collaborate.contact)
@@ -1222,17 +1222,17 @@ You want to see what happened in the workspace, and what is waiting for an answe
 **Steps**
 
 1. Tap **Events** in the top bar (the tray icon with a number), or open [Events](app:/events) from the menu. The page opens on **Alerts**.
-2. Read **Waiting for your confirmation** at the top: requests that need you.
+2. Read **To decide** at the top: requests that need you. What waits for somebody else is folded under **Waiting for others**; tap it to see for whom.
 3. Read the feed below. Each row says what happened; an hourglass means pending, a green check means confirmed. Money rows show who validated them and when.
-4. Narrow the feed with the chips: **All**, **Messages**, **Reservation**, **Check-ins**, **Money**, **Members**, then **Unread** or **Read**.
+4. Tap **Filter** and narrow the feed with the chips: **All**, **Messages**, **Reservation**, **Check-ins**, **Money**, **Members**, then **Unread** or **Read**.
 5. Tap **Type**, **Date** or **Member** next to **Group by** to fold the feed into groups; tap the group symbol to go back to the flat list.
 
 **Good to know**
 
 - An event is created whenever something is booked, changed or cancelled, a payment or an expense is recorded, extra half-days or a deletion are requested, a role changes or someone joins.
 - Members see their own events; administrators and owners see everyone's.
-- Your filter is remembered. The number on the Events button counts new updates and decisions waiting for you.
-- **Open my messenger** at the top takes you to your [conversations](help:user.collaborate.messages).
+- Your filter is remembered. The Filter button says how many chips are on. The number on the Events button is what you have to decide plus what is new; the page shows the same number.
+- **Open my messenger**, beside the filter, takes you to your [conversations](help:user.collaborate.messages).
 
 **See also:** [Accept or decline a request](help:user.collaborate.accept) · [Validation rules](help:user.validation.overview)
 
@@ -1247,7 +1247,7 @@ Somebody asked you to confirm something, and you want to answer.
 **Steps**
 
 1. Open [Events](app:/events).
-2. Find the request under **Waiting for your confirmation**.
+2. Find the request under **To decide**.
 3. Tap **Accept**, or the red cross to **Decline**.
 
 **Good to know**
@@ -1571,7 +1571,7 @@ You want to know what alerts you, and to switch alerts off on this device if you
 - You are alerted to requests waiting for your confirmation and to messages: in the feed and on the bell, by push when your installation has push set up, and, in the installed app (not in the browser), by a reminder on your device 15 minutes before a booking you have not checked in to yet.
 - DesKilo sends no e-mail of its own: the only e-mails are your account's (sign-up confirmation, password reset).
 - The bell and the app icon show the same number: your pending confirmations, the updates you have not opened yet and unread messages to the whole space. Direct messages are counted in [Messages](app:/me?tab=messages).
-- Off, the app keeps working; nothing is sent to this device. There are no separate switches per category. If your system blocks the app's notifications, allow them in the system settings.
+- Off, the app keeps working; nothing is sent to this device. There are no separate switches per category. If your system blocks the app's notifications, allow them in the system settings. A browser that was told no does not ask again: allow them in the settings of the page, beside its address.
 
 **See also:** [Events & confirmations](help:user.collaborate.events) · [Your data, your rights](help:user.privacy.consent)
 
@@ -2693,7 +2693,7 @@ An expense is waiting and you decide whether the workspace pays it.
 **Steps**
 
 1. Open [Events](app:/events), or tap **Finance alerts** in [My finances](app:/money).
-2. Look under **Waiting for your confirmation** for the line naming the amount and the member.
+2. Look under **To decide** for the line naming the amount and the member.
 3. Tap **Accept** to confirm it, or the cross to **Decline** it.
 
 **Good to know**
@@ -2940,11 +2940,13 @@ The space rents rooms from a lessor, and you want members to book them only whil
 2. Open [Purchases](app:/money/purchases), tap **Rented rooms**, and tap **Rent this room** on a room.
 3. Choose the **Lessor**, the **First day** and, if it ends, the **Last day (optional)**. Enter the **Cost to the space per month** and the **Fee per half day for a member (optional)**.
 4. Choose who may book: **Open to every member**, or **Also open to these members**, **Also open to these roles** or **Also open to these plans**, each with its own fee if you wish.
-5. Set the **Status** to **Active: bookable** and tap **Save**.
+5. To rent the room on to your customers, switch on **Rent out to customers**. The switch is there when the space rents places out to customers. Check your lease first: whether the lessor allows it is a matter of the lease.
+6. Set the **Status** to **Active: bookable** and tap **Save**.
 
 **Good to know**
 
 - A rented room can be booked only inside its rental period, and only by the people you chose. Nobody else sees it.
+- **Rent out to customers** shows the room to nobody and lets nobody book it themselves: only whoever rents places out books it for a customer, inside the rental period. Switched off again, the rentals already booked stay; new ones are refused.
 - While the status is **Draft: not bookable**, nobody can book it. Once the rental **Ended**, the room is not bookable again until a new rental starts.
 - The monthly cost appears in **Commitments**, to be matched to the lessor's bills.
 - Managing rented rooms needs **Manage sites and edit the floor plan**; the space must have **Rented rooms** switched on.
@@ -4270,7 +4272,7 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - The bands of one unit must not overlap; the rate card says so before it is saved.
 - The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.
 - The customer is charged on their account; cancelling the booking takes the charge back. When the rental is already on an invoice, that invoice stays as it is: the question before cancelling names it, and **Credit the invoice** opens a credit note for this rental alone. A place without a price for that length cannot be rented out: the task says so, and **Set the price** opens its rental prices.
-- A place on a floor you rent from someone else is for members only and cannot be rented to a customer. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with **Record the lease**, or with **It is our own floor** to mark the floor as yours, which makes the place rentable.
+- A place on a floor you rent from someone else is rented to a customer only when its lease says so, with **Rent out to customers**. If it does not, the task says so, and whoever may manage the rented rooms goes on with **Open the rented rooms**. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with **Record the lease**, or with **It is our own floor** to mark the floor as yours, which makes the place rentable.
 - A repeated rental holds at most 60 dates. Each keeps its time of day and is a booking with its own charge: cancelling one leaves the others. A month without that day takes its last day.
 - Only dates that are taken are left out. When a date is refused for another reason, such as a missing price, no date is booked and the form names it. A whole site does not repeat.
 - With **Rent out and invoice**, the invoice of a repeated rental takes the dates in the month of the first one. Later dates wait: once their day has come, the customer is under **To do** in [Invoicing](app:/invoices).
@@ -5995,7 +5997,7 @@ You want to see who is in your space, on which plan, and open anyone to change t
 **Steps**
 
 1. Open [Members & plans](app:/members) from the menu.
-2. Read each row: the e-mail, the plan share (or **No subscription**), the role, and a status when it is not the usual one: **Pending**, **Paused** or **Exited**.
+2. Read each row: the name, the plan share (or **No subscription**), the role, and a status when it is not the usual one: **Pending**, **Paused** or **Exited**.
 3. Tap a row to open that person's [member page](help:user.members.page).
 
 **Good to know**
@@ -6003,6 +6005,7 @@ You want to see who is in your space, on which plan, and open anyone to change t
 - When people have a full plan that nobody chose, a line above the list says how many they are and what these plans cost a month. **See them** names them; **Take these plans away** ends the plans. Months already invoiced stay as they are.
 - When charges or payments of a person without an account were never booked, a card above the list says how many, for whom and the amount. **Book them** books exactly that amount; **Drop them** books nothing. What one of your validation rules leaves to somebody else stays, and a message says whom it waits for. If something changed since you opened the page, nothing is booked and the card shows the new amount.
 - A row also shows **max** and **at once** chips when you set a [reservation limit](help:user.members.reservation-limit) or more than one [simultaneous reservation](help:user.members.simultaneous).
+- No e-mail address stands in the list; you find a person by their address and read it on their page. On a computer, **Columns** above the table adds the e-mail column, for you alone.
 - A wall tablet signed in as a kiosk is marked **Device**, and a company you run as a managed profile **Company**. The **People**, **Devices** and **Companies** filters above the list show one kind at a time.
 - Depending on the features switched on, the top bar (icon buttons with tooltips) offers **Notify all admins**, **Add a managed profile** and, for owners, **Invite a member** and **Billing**.
 - Administrators reach this screen too; the controls that change money or roles stay with the owner.
@@ -10175,7 +10178,7 @@ You want to be sure that every request you create a rule for can be answered. A 
 1. Open [Validation rules](app:/validation) and read each customised card: "All admins — any 2" means two people.
 2. Open [Members & plans](app:/members). Count the active owners and administrators. Paused and exited people do not count.
 3. Open **Setting up this space** in [Workspace](app:/workspace-settings). The area **Roles and who validates requests** says "A policy asks for more validators than this space has" when it counts too few. The area then becomes required, whatever the kind of request, and [What needs you](help:user.collaborate.attention) raises it.
-4. Open [Events](app:/events). **Waiting for your confirmation** shows what is waiting, and a row shows "1/2 validations".
+4. Open [Events](app:/events). **To decide** shows what is waiting, and a row shows "1/2 validations".
 
 **Good to know**
 
@@ -10618,7 +10621,7 @@ Push is sent only for the five lines marked "push" below. Every other event (a b
 
 | Source | Event | Who is told | Channel | What the member can change |
 |---|---|---|---|---|
-| Validation rules | A request needs a confirmation | The people the rule names (feed, **Waiting for your confirmation**); the push goes only to the member the request is about, never to the person who made it, so validators are pushed only when they are that member. Text: "Someone needs your confirmation." | Feed, bell; push | Switch push off on the device |
+| Validation rules | A request needs a confirmation | The people the rule names (feed, **To decide**); the push goes only to the member the request is about, never to the person who made it, so validators are pushed only when they are that member. Text: "Someone needs your confirmation." | Feed, bell; push | Switch push off on the device |
 | Reservations | An administrator removes or overrules a booking | The member displaced, and every active administrator and owner except the one who acted. Text: "A reservation was removed by an admin." | Feed; push | Switch push off on the device |
 | Payment reminders | An invoice is past its term and a reminder level falls due | The member the invoice is for. An owner's own invoice reaches the owner. Text: "A payment reminder is waiting for you." | Feed alert; push | Switch push off on the device |
 | Member notifications | A new message | Direct message: the recipient. Group: the participants except the sender. A conversation muted by a member stays silent for that member. Text: "You have a new message." | Messages, bell; push | Mute, pin or archive a conversation; switch push off |
@@ -10723,7 +10726,7 @@ Do this in a test space (see [a safe dry run](help:setup.money.dry-run)). You ne
 
 1. Message: from the member account, write to the owner in [Messages](app:/me?tab=messages). On the owner account, the bell counts it and the conversation shows unread. Open it: the member's message shows a read receipt.
 2. Mention: in a group conversation, name the owner (the mentions feature of messaging must be on). If push is set up, the owner's phone shows "You were mentioned in a conversation."
-3. Decision: as the member, ask to delete a past booking (the **Booking deletion requests** feature must be on). The owner sees it under **Waiting for your confirmation** in [Events](app:/events); answer it and watch the member's feed change.
+3. Decision: as the member, ask to delete a past booking (the **Booking deletion requests** feature must be on). The owner sees it under **To decide** in [Events](app:/events); answer it and watch the member's feed change.
 4. Removal: as the owner, remove a future booking of the member. The member's feed shows it, and a phone with push shows "A reservation was removed by an admin."
 5. Reminder: as the member, book a place that starts in about 20 minutes (a booking starting in under 15 minutes gets no reminder). About 15 minutes before it starts, the member's phone shows the check-in reminder.
 6. Payment reminder: with **Payment reminders** on, switch **Automatic reminders** on in the reminder rules with a short first-reminder delay, issue a trial invoice that has a payment term, wait past the delay, then open Finances as an owner or co-owner; the member's feed shows the alert.
@@ -11126,7 +11129,7 @@ You want a short habit that keeps the space coherent, in ten minutes at month-en
 **Steps**
 
 1. Open **Setting up this space**. Every area still reads **Ready**, or **Not needed here**, or is set aside on purpose.
-2. Open [Events](app:/events). **Waiting for your confirmation** is empty or small, and no member has been **Pending** for more than a day or two.
+2. Open [Events](app:/events). **To decide** is empty or small, and no member has been **Pending** for more than a day or two.
 3. Recount the team. Anyone who left or was paused can leave a rule short. See [Avoid requests that wait for ever](help:setup.people.stuck).
 4. Close the month: closure days are entered, the month-close wizard is run, payment reminders have gone out (automatically each morning, or on opening Finances where the database has no scheduler). See [The month-close wizard](help:user.invoicing.wizard).
 5. Take the data export, and open **Features** to check that no process needs attention after the changes of the month.

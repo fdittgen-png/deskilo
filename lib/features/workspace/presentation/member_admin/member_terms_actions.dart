@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/share/file_sharer.dart';
 import '../../../money/presentation/money_letters.dart'; // #4766 money's printing door
 import '../../application/set_member_subscription.dart';
@@ -76,7 +77,12 @@ Future<void> sendMemberAgreement(
       final facts = await readAgreementFacts(ref); // #3680 — as read, awaited
       if (!context.mounted) return;
       // #496 — the agreement prints in the MEMBER's language.
-      final profile = ref.read(memberProfilesProvider).value?[member.userId];
+      final profile = (await ref.read(memberProfilesAsSentProvider))[member.userId];
+      // the page may call the member by an invented name: the agreement carries the true one
+      final sentName = ref.read(recordingPrivacyProvider)
+          ? (await ref.read(memberNamesAsSentProvider))[member.id] ?? ''
+          : name;
+      if (!context.mounted) return;
       final language = resolveMemberReportLanguage(
         ref,
         memberLocale:
@@ -86,7 +92,7 @@ Future<void> sendMemberAgreement(
       final data = agreementReportData(
         reportStringsFor(context, l10n: docL10n, localeName: language),
         facts,
-        memberName: name,
+        memberName: sentName,
         subscriptionPct: member.subscriptionPct,
         reference: requireWorkspaceTaxReference(ref),
         memberTerms: memberTermsFor(ref, member.id),
@@ -104,7 +110,7 @@ Future<void> sendMemberAgreement(
         report: report,
         letter: PrintedLetter(
           kind: 'agreement',
-          title: '${docL10n.reportDocAgreement} $name',
+          title: '${docL10n.reportDocAgreement} $sentName',
         ),
         layoutXml: letterLayoutXml(ref, docId: 'agreement', language: language),
         data: data,

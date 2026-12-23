@@ -10,6 +10,7 @@ import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../workspace/domain/member_note_refs.dart';
+import '../../../workspace/providers/recorded_note_words.dart';
 import '../../providers/message_marks_providers.dart';
 
 /// My bookmarked messages, across every conversation (0382).
@@ -44,7 +45,7 @@ class StarredMessagesScreen extends ConsumerWidget {
                       child: ListTile(
                         leading: const Icon(Icons.star, size: 20),
                         title: Text(
-                          notePreview(m.body, max: 200),
+                          notePreview(m.body, max: 200, words: ref.watch(noteWordsShownProvider)),
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
                         ),

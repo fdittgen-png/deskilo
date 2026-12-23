@@ -191,7 +191,6 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
                       card: DirectoryCard(
                         member: member,
                         name: names[member.id] ?? '',
-                        email: emails[member.id] ?? '',
                         isSelf: member.id == myMemberId,
                         profile: profiles[member.userId],
                         presence: resolveDirectoryPresence(
@@ -302,9 +301,9 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
   }
 
   Future<void> _refresh(WidgetRef ref) async {
+    memberNameReads.forEach(ref.invalidate);
     ref
       ..invalidate(workspaceMembersProvider)
-      ..invalidate(memberNamesProvider)
       ..invalidate(memberEmailsProvider)
       ..invalidate(memberProfilesProvider)
       ..invalidate(reservationsForMonthProvider)

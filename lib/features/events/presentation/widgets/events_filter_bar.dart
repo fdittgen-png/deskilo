@@ -11,6 +11,7 @@ import '../../domain/notification_feed.dart';
 import '../../domain/workspace_event.dart';
 import '../../providers/notification_filter_providers.dart';
 import '../event_labels.dart';
+import 'event_feed_facts.dart';
 
 /// #598 -- the symbol of a grouping axis; it fronts both the chip and every
 /// group header (where tapping it ungroups).
@@ -73,20 +74,132 @@ Widget? eventOutcomeMark(BuildContext context, EventStatus status) {
   };
 }
 
+/// The one button in front of the chips. It says how many of them are on, so a filter set days ago is not forgotten.
+class _FilterToggle extends StatelessWidget {
+  const _FilterToggle({required this.chosen, required this.open, required this.toggle});
+
+  final int chosen;
+  final bool open;
+  final VoidCallback toggle;
+
+  @override
+  Widget build(BuildContext context) => MergeSemantics(
+    child: Semantics(
+      expanded: open,
+      child: TextButton.icon(
+        key: const ValueKey('events-filter-toggle'),
+        onPressed: toggle,
+        icon: Icon(open ? Icons.expand_more : Icons.filter_list),
+        label: Text(context.l10n.eventsFilterButton(chosen)),
+      ),
+    ),
+  );
+}
+
+/// The filter and the links at the right of the feed: the chips unfold under their button, the links follow.
+class EventsFilterColumn extends StatefulWidget {
+  const EventsFilterColumn({super.key, required this.facts, required this.links});
+
+  final EventFeedFacts facts;
+  final List<Widget> links;
+
+  @override
+  State<EventsFilterColumn> createState() => _EventsFilterColumnState();
+}
+
+class _EventsFilterColumnState extends State<EventsFilterColumn> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(AppSpacing.sm),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: _FilterToggle(
+            chosen: widget.facts.chosenFilters,
+            open: _open,
+            toggle: () => setState(() => _open = !_open),
+          ),
+        ),
+        if (_open) _EventsFilterLines.of(widget.facts),
+        Wrap(spacing: AppSpacing.xs, children: widget.links),
+      ],
+    ),
+  );
+}
+
+/// The filter and the links on one line under the feed, for a narrow room; the chips unfold above the line. [facts] is
+/// null while there is no feed to filter: the links stand there alone.
+class EventsFilterLine extends StatefulWidget {
+  const EventsFilterLine({super.key, required this.facts, required this.links, required this.room});
+
+  final EventFeedFacts? facts;
+  final List<Widget> links;
+
+  /// The height of the page. The open chips take at most half of it, so the feed they steer stays in sight.
+  final double room;
+
+  @override
+  State<EventsFilterLine> createState() => _EventsFilterLineState();
+}
+
+class _EventsFilterLineState extends State<EventsFilterLine> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final facts = widget.facts;
+    return SafeArea(
+      top: false,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Divider(height: 1),
+          if (_open && facts != null)
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: widget.room / 2),
+              child: SingleChildScrollView(primary: false, child: _EventsFilterLines.of(facts)),
+            ),
+          Row(
+            children: [
+              if (facts != null)
+                _FilterToggle(
+                  chosen: facts.chosenFilters,
+                  open: _open,
+                  toggle: () => setState(() => _open = !_open),
+                ),
+              Expanded(child: EdgeFadeScroll(child: Row(children: widget.links))),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// The feed's filter lines (#581): categories, read state with the sort
 /// toggle, and -- when regrouping is on (#598) -- the grouping axis. Every
 /// choice persists through the filter notifier. #3999 — the controls a
 /// filter bar holds, not the kit's FilterBar (the bar's frame).
-class EventsFilterLines extends ConsumerWidget {
-  const EventsFilterLines({
-    super.key,
+class _EventsFilterLines extends ConsumerWidget {
+  const _EventsFilterLines({
     required this.filter,
-    required this.unreadCount,
+    required this.attentionCount,
     required this.groupingOn,
   });
 
+  /// The lines for what the page shows now.
+  _EventsFilterLines.of(EventFeedFacts facts)
+    : this(filter: facts.filter, attentionCount: facts.attentionCount, groupingOn: facts.groupingOn);
+
   final NotificationFilterState filter;
-  final int unreadCount;
+
+  /// What the button in the bar shows: the chip of what is unread names the same number.
+  final int attentionCount;
   final bool groupingOn;
 
   @override
@@ -146,9 +259,9 @@ class EventsFilterLines extends ConsumerWidget {
                       FilterChip(
                         key: const ValueKey('notes-filter-unread'),
                         label: Text(
-                          unreadCount == 0
+                          attentionCount == 0
                               ? l10n.notesFilterUnread
-                              : l10n.notesFilterUnreadCount(unreadCount),
+                              : l10n.notesFilterUnreadCount(attentionCount),
                         ),
                         selected: filter.read == ReadFilter.unread,
                         visualDensity: VisualDensity.compact,
