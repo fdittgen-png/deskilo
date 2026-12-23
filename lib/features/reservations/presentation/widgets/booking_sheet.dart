@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/customer_name_text.dart';
 import '../../../../core/l10n/lexicon.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/calendar_days.dart';
@@ -407,7 +408,7 @@ class _BookingSheetState extends State<BookingSheet> {
                 key: const ValueKey('booking-for-member'),
                 label: lexiconText(context, key: 'planBookForLabel', fallback: l10n.planBookForLabel),
                 value: _forMemberId,
-                items: [for (final m in widget.members) (m.id, m.name)],
+                items: [for (final m in widget.members) (m.id, customerNameText(l10n, m.name))],
                 onChanged: (id) {
                   // #2016 — a walk-up is the actor sitting down; booking
                   // for someone else is a reservation.

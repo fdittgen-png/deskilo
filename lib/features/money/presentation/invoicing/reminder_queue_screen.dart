@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/share/file_sharer.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -149,9 +150,10 @@ class _ReminderQueueScreenState extends ConsumerState<ReminderQueueScreen> {
     final money = ref.read(appFormatProvider).moneyIn(invoice.currency);
     final owed = invoiceRemainingCents(
       invoice,
-      ref.read(invoiceMatchesProvider).value?[invoice.id],
+      ref.read(invoiceMatchesProvider).settled?[invoice.id],
       // #4892 — less what its credit notes took off.
       all: ref.read(invoicesProvider).requireValue,
+      matches: ref.read(invoiceMatchesProvider).settled ?? const {}, // empty-ok: no match read, nothing paid back
     );
     final message =
         l10n.invoiceReminderMessage(invoice.number, money.formatMinor(owed));

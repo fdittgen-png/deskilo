@@ -22,5 +22,7 @@
     "lib/features/reservations/presentation/widgets/space_scan.dart::showAppSheet>_SpaceSheet": 1,
     "lib/features/reservations/presentation/widgets/week_grid_cell_sheet.dart::showAppSheet>_WeekGridCellSheet": 1
   },
-  "excluded": {}
+  "excluded": {
+    "lib/features/reservations/presentation/widgets/rent_out_time_fields.dart::showAppTimePicker>inline": "the platform's time picker; rent_out_form_test.dart picks both times with it"
+  }
 }

@@ -57,7 +57,7 @@ Quiere saber qué cifra debe tener en cuenta cuando el espacio le ha enviado la 
 **Conviene saber**
 
 - Una vez facturado el mes, es la factura la que decide si está saldado. El pago que lo cierra suele llegar en un mes posterior, de modo que el saldo del propio mes ya no es la referencia.
-- Una factura rectificativa dice «El espacio le debe este importe»: usted no tiene nada que pagar.
+- Una factura rectificativa dice «El espacio le debe este importe»: usted no tiene nada que pagar. Si solo redujo una factura que usted no había pagado del todo, dice que no hay nada que devolver.
 
 **Véase también:** [Sus facturas](help:user.money.invoices)
 
@@ -984,6 +984,9 @@ Una factura rectificativa corrige una factura sin mes emitida con razón: el cli
 
 - Una rectificativa o marcar como errónea. **Marcar como errónea** dice que la factura nunca debió emitirse, y le sigue una factura de sustitución. Una rectificativa mantiene la factura tal como estaba y corrige una parte o el total. En cuanto una factura tiene una rectificativa, la corrigen sus rectificativas: ya no puede marcarse también como errónea, y **Anular esta factura, emitida por error** deja de ofrecerse.
 - Nunca más de lo facturado. Una línea puede abonarse en varias rectificativas, pero nunca más allá de su cantidad facturada; la rectificativa que toma lo último de una línea toma exactamente lo que queda de su importe.
+- Reduce la factura una sola vez. Lo que descuenta la rectificativa ya no se pide: ni en la factura, ni en un recordatorio, ni al conciliar un pago. Una factura saldada por ambos dice, por ejemplo, **Saldada: 3559,20 € pagados, 177,60 € acreditados**, y su rectificativa **Descontada de la factura**.
+- Solo se devuelve lo que el cliente pagó de más. **Pagar reembolsos** en **Pendiente** cita una rectificativa solo mientras quede algo por devolver, y el cliente muestra entonces **Usted debe** con el importe.
+- Dónde encontrarla. El filtro **Facturas rectificativas** sobre la lista de facturas las muestra todas, cada una con su nombre y un importe negativo; reducen la cifra **Facturado** de su mes. En **Lo que pasó**, la factura nombra sus rectificativas y la rectificativa su factura: toque una para abrirla. Debajo están el motivo, si se registró, y lo que se devolvió y cuándo.
 - Los bienes vuelven. Los bienes que abona una rectificativa vuelven al lugar del que salieron, registrados como devolución del cliente de la rectificativa, y nunca más de lo que sigue en manos del cliente: cuentan los bienes ya devueltos por el stock.
 - La factura electrónica cita la factura. La factura electrónica de una rectificativa (UBL, o el CII dentro del Factur-X) indica el número y la fecha de la factura que abona. Si esa factura no se puede leer, la factura electrónica no se genera y se le avisa.
 - Si la respuesta a **Emitir la rectificativa** no llega, búsquela primero. Hasta conocerla, las líneas quedan como se enviaron, y enviarlas de nuevo nunca abona dos veces.

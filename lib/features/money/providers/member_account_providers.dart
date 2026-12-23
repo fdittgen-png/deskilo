@@ -45,10 +45,11 @@ Future<List<LedgerEntry>> myLedger(Ref ref) async {
 @riverpod
 Future<List<PaymentIntent>> myPaymentIntents(Ref ref) async {
   final repository = ref.watch(paymentGatewayRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  final member = await ref.watch(myMemberProvider.future);
-  if (workspace == null || member == null) return const [];
-  final intents = await repository.fetchPaymentIntents(workspace.id);
+  final memberAnswer = ref.watch(myMemberProvider.future)..ignore();
+  final workspaceId = await currentWorkspaceId(ref);
+  final member = await memberAnswer;
+  if (workspaceId == null || member == null) return const [];
+  final intents = await repository.fetchPaymentIntents(workspaceId);
   return [
     for (final i in intents)
       if (i.memberId == member.id) i,

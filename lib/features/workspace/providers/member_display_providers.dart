@@ -24,20 +24,20 @@ import 'workspace_providers.dart';
 
 part 'member_display_providers.g.dart';
 
-/// The sources of names the features add for members whose own row carries none (each is given the open business and
-/// answers member id → name), wired by the app; none until it does.
-final memberNameSourcesProvider = Provider<List<Future<Map<String, String>> Function(Ref ref, String workspaceId)>>(
+/// Where names come from for members whose own row carries none: the sources the features add, wired by the app; none
+/// until it does. Each is called with the ref before anything is waited for, so what the names depend on is heard from
+/// the start; the reader it gives back answers member id → name for a business.
+final memberNameSourcesProvider = Provider<List<Future<Map<String, String>> Function(String workspaceId) Function(Ref ref)>>(
   (ref) => const [],
 );
 
-/// What [source] answers for [workspaceId]; nothing, and a trace, when it cannot be read: the members keep their names.
+/// What [read] answers for [workspaceId]; nothing, and a trace, when it cannot be read: the members keep their names.
 Future<Map<String, String>> _namesFrom(
-  Future<Map<String, String>> Function(Ref ref, String workspaceId) source,
-  Ref ref,
+  Future<Map<String, String>> Function(String workspaceId) read,
   String workspaceId,
 ) async {
   try {
-    return await source(ref, workspaceId);
+    return await read(workspaceId);
   } on Object catch (e, st) {
     TraceLogger.instance.warn('members', 'a source of member names could not be read', error: e, stackTrace: st);
     return const {};
@@ -52,17 +52,15 @@ Future<Map<String, String>> memberNames(Ref ref) async {
   // and the kiosk print comes through here, so while filming mode is on
   // none of them can print a real one. Watched BEFORE the gap (#1218).
   final recording = ref.watch(recordingPrivacyProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const {};
+  final readers = [for (final source in ref.watch(memberNameSourcesProvider)) source(ref)];
+  final repository = ref.watch(workspaceRepositoryProvider);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null || !ref.mounted) return const {};
   // asked beside the members, not after them: the names wait for the slower read only
   final added = [
-    for (final source in ref.watch(memberNameSourcesProvider)) _namesFrom(source, ref, workspace.id),
+    for (final read in readers) _namesFrom(read, workspaceId),
   ];
-  final names = {
-    ...await ref
-        .watch(workspaceRepositoryProvider)
-        .fetchMemberNames(workspace.id),
-  };
+  final names = {...await repository.fetchMemberNames(workspaceId)};
   for (final more in await Future.wait(added)) {
     for (final MapEntry(:key, :value) in more.entries) {
       // a source fills a gap; the name a member goes by stands

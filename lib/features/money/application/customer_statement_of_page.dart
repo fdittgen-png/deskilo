@@ -36,7 +36,11 @@ CustomerStatement customerStatementOfPage({
     if (r.customerId != customerId || openMinor == 0) continue;
     final state = switch (r.stage) {
       ReceivableStage.refundOwed ||
+      ReceivableStage.takenOff ||
       ReceivableStage.refunded => StatementLineState.creditNote,
+      // Its credit note stands beside it: the line keeps what was not paid.
+      ReceivableStage.credited =>
+        r.paidMinor > 0 ? StatementLineState.partlyPaid : StatementLineState.open,
       ReceivableStage.open when r.awaitingSecondApproval =>
         StatementLineState.awaitingApproval,
       ReceivableStage.open => StatementLineState.open,

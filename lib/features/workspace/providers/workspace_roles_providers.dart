@@ -34,11 +34,11 @@ Future<List<WorkspaceRole>> workspaceRoles(Ref ref) async {
       .watch(enabledFeaturesSyncProvider)
       .contains(WorkspaceFeature.roleAssignment);
   if (!customOn && !rolesOn) return const [];
-  final pending = ref.watch(currentWorkspaceProvider.future);
+  final pending = currentWorkspaceId(ref);
   final repository = ref.watch(workspaceRolesRepositoryProvider);
-  final workspace = await pending;
-  if (workspace == null) return const [];
-  final roles = await repository.fetchRoles(workspace.id);
+  final workspaceId = await pending;
+  if (workspaceId == null) return const [];
+  final roles = await repository.fetchRoles(workspaceId);
   return orderedRoles([
     for (final role in roles)
       if (role.builtin || customOn) role,
@@ -63,11 +63,11 @@ Future<Map<String, Set<String>>> workspaceRoleAssignments(Ref ref) async {
       .contains(WorkspaceFeature.customRoles)) {
     return const {};
   }
-  final pending = ref.watch(currentWorkspaceProvider.future);
+  final pending = currentWorkspaceId(ref);
   final repository = ref.watch(workspaceRolesRepositoryProvider);
-  final workspace = await pending;
-  if (workspace == null) return const {};
-  return repository.fetchAssignments(workspace.id);
+  final workspaceId = await pending;
+  if (workspaceId == null) return const {};
+  return repository.fetchAssignments(workspaceId);
 }
 
 /// #2085 — what the roles I hold add to my permissions.

@@ -94,9 +94,9 @@ Future<SettingsCapture?> currentSettingsCapture(Ref ref) async {
   final installation = ref.watch(bootedBackendUrlProvider);
   final platform = ref.watch(platformSettingsReaderProvider);
   final principalAnswer = ref.watch(authStateProvider.future);
-  final workspaceAnswer = ref.watch(currentWorkspaceProvider.future);
+  final workspaceAnswer = currentWorkspaceId(ref);
   final principal = await principalAnswer;
-  final workspace = (await workspaceAnswer)?.id;
+  final workspace = await workspaceAnswer;
   if (principal == null) return null;
   // #2561 L3 -- no workspace (a personal home hosts none): the personal
   // home's own platform scope, never a dummy workspace or another host.

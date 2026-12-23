@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../application/invoice_detail_facts.dart';
@@ -38,7 +39,7 @@ class InvoiceDetailsSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final match = ref.watch(invoiceMatchesProvider).value?[invoice.id];
+    final match = ref.watch(invoiceMatchesProvider).settled?[invoice.id];
     final facts = InvoiceDetailFacts.of(
       invoice,
       match,
@@ -54,7 +55,8 @@ class InvoiceDetailsSection extends ConsumerWidget {
       transmission: ref.watch(invoiceTransmissionsProvider).value?[invoice.id],
       journey: null,
       balance: invoiceBalanceOf(invoice, match,
-          all: ref.watch(invoicesProvider).value ?? const []), // empty-ok: no credit note read yet credits nothing
+          all: ref.watch(invoicesProvider).settled ?? const [], // empty-ok: no credit note read yet credits nothing
+          matches: ref.watch(invoiceMatchesProvider).settled ?? const {}), // empty-ok: nor anything paid back
     );
     final association = invoice.sellerIsAssociationOr(
       ref.watch(sellerIsAssociationProvider),

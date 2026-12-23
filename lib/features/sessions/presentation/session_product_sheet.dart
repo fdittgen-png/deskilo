@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/format/amount_input.dart' show readAmountInput;
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
@@ -43,7 +44,7 @@ abstract final class SessionProductSheet {
       product,
       currency: product?.currency ?? currency,
       locale: appFormatOf(context).locale,
-      like: SessionProductRules.like(ref.read(sessionProductsProvider(workspaceId)).value ?? const []), // empty-ok: unread, the fields start empty and the sheet asks
+      like: SessionProductRules.like(ref.read(sessionProductsProvider(workspaceId)).settled ?? const []), // empty-ok: unread, the fields start empty and the sheet asks
     );
     await showScopedFormSheet(
       context,

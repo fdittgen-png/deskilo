@@ -30,7 +30,7 @@ bool _offered(WidgetRef ref) {
 /// All the dated work, or with [memberId] (another member's calendar) the work that member recorded: the entry
 /// carries the account that filed it, and the member names theirs.
 AsyncValue<List<CalendarItem>> _items(WidgetRef ref, DateTime from, DateTime to, {String? memberId}) {
-  final workspace = ref.watch(currentWorkspaceProvider).value?.id;
+  final workspace = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
   if (workspace == null) return const AsyncData([]);
   final book = ref.watch(projectBookProvider(workspace));
   if (memberId == null) return book.whenData((book) => projectCalendarItems(book, from, to));

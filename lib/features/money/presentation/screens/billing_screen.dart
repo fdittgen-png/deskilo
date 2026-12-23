@@ -10,6 +10,7 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/workspace_currency.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -342,7 +343,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
         'vat_registered') {
       return null;
     }
-    final rates = ref.read(vatRatesProvider).value ?? const <VatRate>[]; // empty-ok: an unread rate shows no "incl. VAT" helper, never a wrong one
+    final rates = ref.read(vatRatesProvider).settled ?? const <VatRate>[]; // empty-ok: an unread rate shows no "incl. VAT" helper, never a wrong one
     final chosen = _tariffVatRateId;
     // An inactive/unknown chosen rate falls back to the default — the
     // services resolution, mirrored server-side (0109).

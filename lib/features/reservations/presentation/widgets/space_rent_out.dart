@@ -1,46 +1,49 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4690, #4720 -- "Rent out" from a place's booking flow (a level, an office, a table or a seat): the start is picked as
-// any booking's, then a task names the billing customer and the length -- as picked, or a number of hours, half days,
-// days, weeks, months or years -- shows where it ends and what it is charged by which line, and rents it out. The
-// server books the place for the customer and charges the quote; a refusal is said in words and keeps what was chosen.
-// Offered to who manages billing, with the rental and the billing customers on.
+// Renting a place out to a customer is one form, opened from a place's own sheet or from the page of renting out: the
+// customer, the place or the whole site, the day, until when or for how long, and the price with its VAT above the button
+// that rents it out. The server books the place for the customer and charges the price; a refusal is said in words and keeps
+// what was chosen. Offered to who manages billing, with the rental and the billing customers on.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../../core/codes/dk_code.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
-import '../../../../core/i18n/money_format.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/business_day.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/work_hours.dart';
+import '../../../../core/time/workspace_calendar.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
-import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../money/domain/billing_customer.dart';
 import '../../../money/domain/price_units.dart';
+import '../../../money/domain/rental_price.dart';
+import '../../../money/domain/rented_floor_refusal_from_json.dart';
 import '../../../money/domain/space_rental.dart';
+import '../../../money/presentation/rental/rental_customer_field.dart';
 import '../../../money/presentation/rental/rental_words.dart';
-import '../../../money/providers/billing_customer_providers.dart';
 import '../../../money/providers/space_rental_providers.dart';
+import '../../domain/rent_out_places.dart';
+import '../../domain/rent_out_time.dart';
 import 'booking_range_text.dart';
-import 'booking_sheet.dart';
+import 'rent_out_help.dart';
+import 'rent_out_place_field.dart';
+import 'rent_out_time_fields.dart';
 
 /// The business a place is in: its id, name, time zone and currency, and how it counts a length: its booking
 /// granularity (by its wire name) and its working day.
 typedef RentalBusiness = ({String id, String name, String timezone, String currency, String? granularity, WorkHours hours});
 
 /// The "Rent out" button of a place's sheet; nothing where renting out is not offered.
-class SpaceRentOutButton extends ConsumerWidget {
+class SpaceRentOutButton extends StatelessWidget {
   const SpaceRentOutButton({
     super.key,
     required this.place,
@@ -53,6 +56,8 @@ class SpaceRentOutButton extends ConsumerWidget {
   /// The place rented out; null while the sheet does not know it.
   final RentalPlace? place;
   final String title;
+
+  /// The time the form starts with.
   final ({DateTime start, DateTime end}) initial;
   final RentalBusiness business;
 
@@ -60,7 +65,7 @@ class SpaceRentOutButton extends ConsumerWidget {
   final bool offered;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final target = place;
     if (!offered || target == null) return const SizedBox.shrink();
     return Align(
@@ -69,64 +74,35 @@ class SpaceRentOutButton extends ConsumerWidget {
         key: const ValueKey('space-rent-out'),
         icon: const Icon(Icons.key_outlined),
         label: Text(context.l10n.spaceRentalRentOut),
-        onPressed: () => unawaited(_start(context, ref, target)),
+        onPressed: () => unawaited(
+          RentOutTask(
+            business: business,
+            place: target,
+            title: title,
+            startsAt: initial.start,
+            endsAt: initial.end,
+          ).open(context),
+        ),
       ),
     );
-  }
-
-  Future<void> _start(BuildContext context, WidgetRef ref, RentalPlace place) async {
-    final choice = await showAppSheet<BookingChoice>(
-      context: context,
-      isScrollControlled: true,
-      builder: (context) => BookingSheet(
-        seatName: title,
-        now: ref.read(clockProvider).now(),
-        timezone: business.timezone,
-        resourceContext: [business.name],
-        start: initial.start,
-        initialEnd: initial.end,
-        cap: null,
-        capped: false,
-        walkUp: false,
-        allowSeries: false,
-      ),
-    );
-    if (choice == null || !context.mounted) return;
-    await RentOutTask(
-      business: business,
-      place: place,
-      title: title,
-      startsAt: choice.start,
-      endsAt: choice.end,
-    ).open(context);
   }
 }
 
-/// The units a length is chosen in.
-final _lengthUnits = [
-  for (final u in PriceUnit.values)
-    if (u.hasLength) u,
-];
-
-/// The rental of one place: the customer, the length, where it ends and what it is charged, Rent out.
+/// The one form that rents out a place, or a whole site, to a customer.
 class RentOutTask extends ConsumerStatefulWidget {
-  const RentOutTask({
-    super.key,
-    required this.business,
-    required this.place,
-    required this.title,
-    required this.startsAt,
-    required this.endsAt,
-  });
+  const RentOutTask({super.key, required this.business, this.place, this.title, this.startsAt, this.endsAt});
 
   final RentalBusiness business;
-  final RentalPlace place;
-  final String title;
-  final DateTime startsAt;
 
-  /// The end picked: the rental's end while no length is chosen.
-  final DateTime endsAt;
+  /// The place it opens with, by its name [title]; null: it is chosen in the form.
+  final RentalPlace? place;
+  final String? title;
 
+  /// The time it opens with; null: the next full hour.
+  final DateTime? startsAt;
+  final DateTime? endsAt;
+
+  /// Opens the form: a sheet on a phone, a dialog on a tablet, beside the page at the desk. True once a place was rented.
   Future<bool> open(BuildContext context) async =>
       await showTask<bool>(context, size: TaskSize.standard, builder: (_) => this) ?? false;
 
@@ -135,163 +111,199 @@ class RentOutTask extends ConsumerStatefulWidget {
 }
 
 class _RentOutTaskState extends ConsumerState<RentOutTask> {
+  static const _customerKey = 'customer';
+  static const _placeKey = 'place';
+
   /// One request for this rental: a retry after a lost answer is answered once.
   final _requestId = newRequestId();
   final _count = TextEditingController(text: '1');
-  String? _customer;
+  /// The business's own clock; the universal one where its zone is not known, never the device's.
+  late final tz.Location _location = _today == null ? tz.UTC : workspaceLocationOf(widget.business.timezone);
+  late final RentOutTime _time = switch ((widget.startsAt, widget.endsAt)) {
+    (final start?, final end?) => RentOutTime.of(start, end, _location),
+    _ => RentOutTime.nextHour(ref.read(clockProvider).now(), _location),
+  };
+  late RentOutTarget? _target = switch (widget.place) {
+    final place? => (name: widget.title ?? '', place: place, site: null),
+    null => null,
+  };
+  BillingParty? _customer;
 
-  /// The unit a length is chosen in; null: the time as picked.
-  PriceUnit? _unit;
+  /// Whether the last answer was that the place's floor is rented and the place has no active lease.
+  bool _leaseMissing = false;
 
-  int? get _units => _unit == null ? null : int.tryParse(_count.text.trim());
+  PriceUnitRules get _rules => PriceUnitRules(
+    granularity: widget.business.granularity,
+    halfBoundaryMinutes: widget.business.hours.halfBoundaryMinutes,
+    halfDayHours: widget.business.hours.halfDayHours,
+  );
 
-  /// Where the rental ends: as picked, or after the length chosen, by the business's own clock and rules.
-  DateTime? _end() {
-    final unit = _unit;
-    if (unit == null) return widget.endsAt;
-    final n = _units;
-    if (n == null) return null;
-    final hours = widget.business.hours;
-    final rules = PriceUnitRules(
-      granularity: widget.business.granularity,
-      halfBoundaryMinutes: hours.halfBoundaryMinutes,
-      halfDayHours: hours.halfDayHours,
-    );
-    final location = tz.timeZoneDatabase.locations[widget.business.timezone] ?? tz.UTC;
-    return priceUnitSpanEnd(unit.wire, widget.startsAt, n, location, rules);
+  /// The business's day now, the first a place is rented out for; null when its calendar is not known.
+  DateTime? get _today => businessTodayAt(ref.read(clockProvider).now(), widget.business.timezone).date;
+
+  /// The time chosen, or null while it is none that can be rented.
+  ({DateTime from, DateTime to})? get _span {
+    if (_time.problem(_location, _rules, today: _today) != null) return null;
+    return (from: _time.start(_location)!, to: _time.end(_location, _rules)!);
   }
 
+  /// What the price is asked for; null while the place or the time is missing. A whole site is booked by its start and its
+  /// end alone, so its floors are priced without the unit.
+  RentalPriceAsk? get _ask => switch ((_target, _span)) {
+    (final target?, (:final from, :final to)) => RentalPriceAsk(
+      workspaceId: widget.business.id,
+      timezone: widget.business.timezone,
+      places: switch (target.site) {
+        final site? => [for (final id in site.floors.keys) (kind: RentalPlaceKind.level, id: id)],
+        null => [target.place!],
+      },
+      from: from,
+      to: to,
+      unit: target.site == null ? _time.unit : null,
+    ),
+    _ => null,
+  };
+
+  FieldErrors _problems() {
+    final l10n = context.l10n;
+    return {
+      if (_customer == null) _customerKey: l10n.quoteChooseCustomer,
+      if (_target == null) _placeKey: l10n.spaceRentalChoosePlace,
+      ...RentOutTimeKeys.errorsOf(l10n, _time.problem(_location, _rules, today: _today)),
+    };
+  }
+
+  /// Rents the place or the site; null once done, else why not.
   Future<String?> _rent() async {
     final l10n = context.l10n;
-    final customer = _customer!;
-    final outcome = await ref.read(spaceRentalsProvider).rent(widget.business.id, (
-      requestId: _requestId,
-      customerId: customer,
-      place: widget.place,
-      startsAt: widget.startsAt,
-      endsAt: _unit == null ? widget.endsAt : null,
-      unit: _unit,
-      units: _units,
-    ));
+    final format = businessClockFormatOf(context);
+    final (target, customer) = (_target!, _customer!);
+    final CommandOutcome<Object?> outcome;
+    if (target.site case final site?) {
+      final ask = _ask!;
+      final price = await ref.read(rentalPriceProvider(ask).future);
+      if (price.unpriced.firstOrNull case final floor?) return l10n.spaceRentalFloorNoPrice(site.floors[floor.id] ?? '');
+      outcome = await _rentSite(ask, site, customer, price);
+      // the server compares the amounts shown with its own: one that differs changed since they were read
+      if (mounted && outcome is CommandRefused<Object?> && outcome.refusal.code == DkCode.dkk38) {
+        readRentalPriceAgain(ref, ask);
+        return l10n.spaceRentalPriceChanged;
+      }
+    } else {
+      outcome = await ref.read(spaceRentalsProvider).rent(widget.business.id, (
+        requestId: _requestId,
+        customerId: customer.subjectId,
+        place: target.place!,
+        startsAt: _time.start(_location)!,
+        endsAt: _time.unit == null ? _time.end(_location, _rules) : null,
+        unit: _time.unit,
+        units: _time.unit == null ? null : _time.units,
+      ));
+    }
+    if (!mounted) return null;
     switch (outcome) {
       case CommandDone():
-        final name = (ref.read(billingCustomersProvider(widget.business.id)).value ?? const <BillingParty>[]) // empty-ok: words the snack only
-            .where((c) => c.subjectId == customer)
-            .map((c) => c.displayName)
-            .firstOrNull;
-        if (mounted) AppSnack.success(context, l10n.spaceRentalDone(name ?? ''));
+        AppSnack.success(context, l10n.spaceRentalDone(customer.displayName));
         return null;
       case CommandRefused(:final refusal):
-        return rentalRefusalText(l10n, refusal);
+        setState(() => _leaseMissing = rentedFloorRefusalOf(refusal)?.rule == RentedFloorRule.notLeased);
+        return rentalRefusalText(l10n, refusal, place: target.name, format: format);
       case CommandHeld() || CommandUnreached():
         return l10n.bookChartRefused;
     }
   }
 
-  /// "€360.00: 3 × day · €120.00" (a price in all: "3 × day"), and whose prices they are when a parent's.
-  String _chargedText(AppLocalizations l10n, MoneyFormat money, RentalQuote q) {
-    final unit = priceUnitLabel(l10n, q.unit);
-    final line = switch (q.mode) {
-      PriceLineMode.perUnit => '${q.units} × $unit · ${money.formatMinor(q.unitPriceMinor)}',
-      PriceLineMode.flat => '${q.units} × $unit',
-    };
-    final amount = money.formatMinor(q.amountMinor);
-    return q.owner.id == widget.place.id
-        ? l10n.spaceRentalCharged(amount, line)
-        : l10n.spaceRentalChargedOf(amount, line);
+  /// Rents every floor of [site] in one booking, at the amounts [price] shows.
+  Future<CommandOutcome<void>> _rentSite(
+    RentalPriceAsk ask,
+    RentalSite site,
+    BillingParty customer,
+    RentalPrice price,
+  ) => ref.read(spaceRentalsProvider).rentSite((
+    workspaceId: ask.workspaceId,
+    requestId: _requestId,
+    customerId: customer.subjectId,
+    siteId: site.id,
+    from: ask.from,
+    to: ask.to,
+    prices: {for (final q in price.quotes) q.place.id: q.quote!.amountMinor},
+  ));
+
+  /// The price above the buttons, or what is still missing for one; after a refusal for want of a lease, the ways on.
+  Widget _priceBar(AppLocalizations l10n) {
+    final ask = _ask;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (ask == null)
+          Text(l10n.spaceRentalPriceWaits, key: const ValueKey('space-rent-out-price-waits'))
+        else
+          RentalPriceLine(ask: ask, currency: widget.business.currency, floors: _target?.site?.floors),
+        if (_leaseMissing) RentedFloorActions(workspaceId: widget.business.id),
+      ],
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final format = appFormatOf(context);
-    final money = format.moneyIn(widget.business.currency);
-    final customers = [
-      for (final c in ref.watch(billingCustomersProvider(widget.business.id)).value ?? const <BillingParty>[]) // empty-ok: none sent
-        if (!c.archived) c,
-    ];
-    final end = _end();
-    final quote = end == null || !end.isAfter(widget.startsAt)
-        ? null
-        : ref.watch(
-            rentalQuoteProvider((
-              workspaceId: widget.business.id,
-              place: widget.place,
-              from: widget.startsAt,
-              to: end,
-              unit: _unit,
-            )),
-          );
     return AppFormSheet(
-      title: l10n.spaceRentalTaskTitle(widget.title),
+      title: switch (_target?.name) {
+        final name? when name.isNotEmpty => l10n.spaceRentalTaskTitle(name),
+        _ => l10n.spaceRentalRentOut,
+      },
       submitLabel: l10n.spaceRentalRentOut,
       submitKey: const ValueKey('space-rent-out-confirm'),
-      validate: () => {
-        if (_customer == null) 'customer': l10n.spaceRentalCustomerGone,
-        if (_unit != null && end == null) 'count': l10n.spaceRentalBadPlace,
-      },
+      validate: _problems,
       onDispose: _count.dispose,
       onSubmit: _rent,
-      builder: (context, refresh) => [
-        Text(
-          bookingRangeText(context, format, l10n, widget.startsAt, end ?? widget.endsAt),
-          key: const ValueKey('space-rent-out-period'),
-        ),
-        const FormGap(),
-        AppDropdownField<String>(
-          key: const ValueKey('space-rent-out-customer'),
-          fieldKey: 'customer',
-          label: l10n.billingCustomersTitle,
-          value: _customer,
-          items: [for (final c in customers) (c.subjectId, c.displayName)],
-          onChanged: (id) {
-            _customer = id;
-            refresh();
-          },
-        ),
-        const FormGap(),
-        Row(
-          children: [
-            Expanded(
-              flex: 2,
-              child: AppDropdownField<PriceUnit?>(
-                key: const ValueKey('space-rent-out-unit'),
-                label: l10n.spaceRentalLength,
-                value: _unit,
-                items: [
-                  (null, l10n.spaceRentalLengthAsPicked),
-                  for (final u in _lengthUnits) (u, priceUnitLabel(l10n, u)),
-                ],
-                onChanged: (u) => setState(() => _unit = u),
+      pinned: (context) => _priceBar(l10n),
+      builder: (context, refresh) {
+        // the title and what was refused belong to this form: both are drawn again with the fields
+        void changed(VoidCallback change) {
+          setState(() {
+            change();
+            _leaseMissing = false;
+          });
+          refresh();
+        }
+
+        return [
+          RentalCustomerField(
+            workspaceId: widget.business.id,
+            value: _customer?.subjectId,
+            fieldKey: _customerKey,
+            onChanged: (party) => changed(() => _customer = party),
+          ),
+          RentOutPlaceField(
+            workspaceId: widget.business.id,
+            value: _target,
+            fieldKey: _placeKey,
+            onChanged: (target) => changed(() => _target = target),
+          ),
+          RentOutTimeFields(
+            time: _time,
+            count: _count,
+            today: _today,
+            // recorder-key-exempt: each of its fields carries its own key
+            onChanged: () => changed(() {}),
+          ),
+          if (_span case (:final from, :final to))
+            Text(
+              bookingDayAndRangeText(
+                context,
+                businessClockFormatOf(context),
+                l10n,
+                day: businessClockFormatOf(context).shortDate(from),
+                start: from,
+                end: to,
               ),
+              key: const ValueKey('space-rent-out-period'),
             ),
-            if (_unit != null) ...[
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: AppTextField(
-                  key: const ValueKey('space-rent-out-count'),
-                  controller: _count,
-                  fieldKey: 'count',
-                  label: l10n.spaceRentalLengthCount,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  onChanged: (_) => setState(() {}),
-                ),
-              ),
-            ],
-          ],
-        ),
-        const FormGap(),
-        Text(
-          switch (quote) {
-            null => l10n.spaceRentalNoFee,
-            AsyncValue(isLoading: true, hasValue: false) => '',
-            AsyncValue(:final value, hasValue: true) when value != null => _chargedText(l10n, money, value),
-            _ => l10n.spaceRentalNoFee,
-          },
-          key: const ValueKey('space-rent-out-quote'),
-        ),
-      ],
+          if ((_ask, _target?.site) case (final ask?, final site?))
+            RentalFloorPrices(ask: ask, currency: widget.business.currency, floors: site.floors),
+        ];
+      },
     );
   }
 }

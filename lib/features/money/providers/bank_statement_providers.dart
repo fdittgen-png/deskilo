@@ -24,7 +24,7 @@ import 'recorded_bank_lines.dart';
 // Shared workspace context needed by bank report consumers.
 export '../../workspace/domain/workspace_feature.dart' show WorkspaceFeature;
 export '../../workspace/providers/workspace_providers.dart'
-    show currentWorkspaceProvider, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider, mayManageBillingProvider,
+    show currentWorkspaceId, currentWorkspaceProvider, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider, mayManageBillingProvider,
         myMemberProvider, myPermissionsProvider, readyWorkspaceContextProvider;
 
 part 'bank_statement_providers.g.dart';

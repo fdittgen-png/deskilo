@@ -36,9 +36,9 @@ mixin FakeRolePermissions on FakeWorkspaceState
     );
   }
 
-  /// #1089 — mirrors `set_role_permission`: ONE permission, merged into
-  /// the list as it stands. A fake that recomputed the whole list would
-  /// pass a test the server would fail, which is how the defect survived.
+  /// Mirrors `set_role_permission`: one permission, merged into the list
+  /// as it stands, or into the role's usual rights while nothing is stored
+  /// for it. The role's other rights stay as they are.
   @override
   Future<void> setRolePermission(
     String workspaceId,
@@ -58,8 +58,14 @@ mixin FakeRolePermissions on FakeWorkspaceState
     // rolePermissions is Map<String, dynamic>; strict-casts (#1060)
     // refuses to spread a dynamic, and the stored value is a JSON list.
     final stored = workspaces[i].rolePermissions[role] as List<Object?>?;
-    final current = <String>[for (final p in stored ?? const <Object?>[]) '$p']
-      ..remove(permission);
+    final current = <String>[
+      if (stored != null)
+        for (final p in stored) '$p'
+      else
+        for (final r in PermissionRole.values)
+          if (r.wireName == role)
+            for (final p in defaultPermissionsFor(r)) p.wireName,
+    ]..remove(permission);
     if (enabled) current.add(permission);
     current.sort();
     workspaces[i] = workspaces[i].copyWith(

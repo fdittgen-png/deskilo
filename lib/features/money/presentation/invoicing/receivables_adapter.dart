@@ -78,8 +78,9 @@ class ReceivablesReader {
       rules: rules,
       at: (now: now, today: dayOf(now)),
       // #4892 — what the invoice's credit notes took off is not owed.
-      facts: withCredits(facts?.journey ?? noJourneyFacts, all),
+      facts: withCredits(facts?.journey ?? noJourneyFacts, all, matches),
     );
+    final balance = invoiceBalanceOf(invoice, match, all: all, matches: matches);
     final folded = fold && invoice.isFolded;
     final stage = folded
         ? ReceivableStage.regrouped
@@ -106,6 +107,8 @@ class ReceivablesReader {
       declaredOn: declaration == null ? null : dayOf(declaration.paidOn),
       awaitingCustomerConfirmation: move == InvoiceMove.memberConfirmsPayment,
       amountUnknown: journey.lifecycle == InvoiceLifecycle.unverified,
+      paidMinor: balance.paidCents,
+      creditedMinor: balance.creditedCents,
       paymentToMatch: move == InvoiceMove.issuerMatchesPayment,
       awaitingSecondApproval:
           move == InvoiceMove.validatorsConfirmPayment ||
@@ -126,17 +129,19 @@ class ReceivablesReader {
   }
 }
 
-/// The stage of a document in [lifecycle]; a [credit] note owes a refund
-/// until it is paid out.
+/// The stage of a document in [lifecycle]; a [credit] note that is not taken
+/// off its invoice owes a refund until it is paid out.
 ReceivableStage _stageOf(InvoiceLifecycle lifecycle, {required bool credit}) =>
     switch (lifecycle) {
       InvoiceLifecycle.erroneous ||
       InvoiceLifecycle.remainderCancelled => ReceivableStage.cancelled,
       InvoiceLifecycle.refunded => ReceivableStage.refunded,
+      InvoiceLifecycle.takenOffInvoice => ReceivableStage.takenOff,
       _ when credit => ReceivableStage.refundOwed,
       InvoiceLifecycle.open ||
       InvoiceLifecycle.awaitingValidation ||
       InvoiceLifecycle.unverified => ReceivableStage.open, // #4959 never paid
       InvoiceLifecycle.partiallyPaid => ReceivableStage.partlyPaid,
-      InvoiceLifecycle.paid => ReceivableStage.paid,
+      InvoiceLifecycle.paid || InvoiceLifecycle.settledWithCredit => ReceivableStage.paid,
+      InvoiceLifecycle.credited => ReceivableStage.credited,
     };

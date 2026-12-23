@@ -28,13 +28,13 @@ enum ReceivableStage {
   /// Issued, part of it paid, the rest still owed.
   partlyPaid,
 
-  /// Paid in full.
+  /// Paid in full, or settled by its payments and its credit notes together.
   paid,
 
   /// Cancelled (issued by mistake, or its remainder written off).
   cancelled,
 
-  /// Answered by a credit note.
+  /// Taken back whole by its credit notes.
   credited,
 
   /// Folded into a settlement that is chased instead ([Receivable.regroupedInto]).
@@ -42,6 +42,9 @@ enum ReceivableStage {
 
   /// A credit note: the business owes the customer a refund.
   refundOwed,
+
+  /// A credit note that lowered what its invoice owes: no refund.
+  takenOff,
 
   /// A credit note whose refund is paid out.
   refunded,
@@ -76,6 +79,8 @@ class Receivable {
     this.paidOn,
     this.regroupedInto = '',
     this.amountUnknown = false,
+    this.paidMinor = 0,
+    this.creditedMinor = 0,
   });
 
   /// This invoice with [open] as what is still due on it: the server's
@@ -105,6 +110,8 @@ class Receivable {
     paidOn: paidOn,
     regroupedInto: regroupedInto,
     amountUnknown: amountUnknown,
+    paidMinor: paidMinor,
+    creditedMinor: creditedMinor,
     openMinor: open,
   );
 
@@ -182,6 +189,22 @@ class Receivable {
   /// The number of the settlement it was folded into; '' otherwise.
   final String regroupedInto;
 
+  /// What standing payments paid of it; on a credit note, what was paid back.
+  final int paidMinor;
+
+  /// What its credit notes took off it, less what was paid back on them.
+  final int creditedMinor;
+
+  /// Whether it is a credit note: a document below zero.
+  bool get isCreditNote => totalMinor < 0;
+
+  /// What is still owed with its sign: below zero, the business owes it.
+  int get signedOpenMinor => isCreditNote ? -openMinor : openMinor;
+
+  /// Settled by its payments and its credit notes together, neither alone.
+  bool get settledWithCredit =>
+      stage == ReceivableStage.paid && creditedMinor > 0 && paidMinor < totalMinor;
+
   bool get isOutstanding =>
       stage == ReceivableStage.open || stage == ReceivableStage.partlyPaid;
 
@@ -226,16 +249,24 @@ enum InvoiceStatusKind {
   /// Part paid: [InvoiceStatus.number] is the open amount, in minor units.
   partlyPaid,
   paid,
+
+  /// Settled by payment and credit note: [InvoiceStatus.number] is what was
+  /// paid, [InvoiceStatus.level] what was credited, in minor units.
+  settledWithCredit,
   cancelled,
   credited,
   regrouped,
   refundOwed,
+
+  /// A credit note taken off its invoice: nothing is paid back on it.
+  takenOff,
   refunded,
 }
 
 /// An invoice's status: its kind, the number its sentence names (days for
-/// dueIn and the late kinds, the open amount for partlyPaid; 0 otherwise)
-/// and the reminder level for [InvoiceStatusKind.lateReminderSent].
+/// dueIn and the late kinds, the open amount for partlyPaid, the paid one for
+/// settledWithCredit; 0 otherwise) and the reminder level for
+/// [InvoiceStatusKind.lateReminderSent].
 @immutable
 class InvoiceStatus {
   const InvoiceStatus(this.kind, [this.number = 0, this.level = 0]);
@@ -266,6 +297,7 @@ InvoiceStatusKind? _endedKind(ReceivableStage stage) => switch (stage) {
   ReceivableStage.credited => InvoiceStatusKind.credited,
   ReceivableStage.regrouped => InvoiceStatusKind.regrouped,
   ReceivableStage.refundOwed => InvoiceStatusKind.refundOwed,
+  ReceivableStage.takenOff => InvoiceStatusKind.takenOff,
   ReceivableStage.refunded => InvoiceStatusKind.refunded,
   ReceivableStage.open || ReceivableStage.partlyPaid => null,
 };
@@ -276,6 +308,13 @@ InvoiceStatusKind? _endedKind(ReceivableStage stage) => switch (stage) {
 /// of payment outranks a hold; then on hold; then lateness and its
 /// reminders; then a part paid; then the calendar.
 InvoiceStatus invoiceStatusOf(Receivable r, DateTime today) {
+  if (r.settledWithCredit) {
+    return InvoiceStatus(InvoiceStatusKind.settledWithCredit, r.paidMinor, r.creditedMinor);
+  }
+  // A refund that is recorded waits for its approval, not to be paid out again.
+  if (r.stage == ReceivableStage.refundOwed && r.awaitingSecondApproval) {
+    return const InvoiceStatus(InvoiceStatusKind.awaitingSecondApproval);
+  }
   final ended = _endedKind(r.stage);
   if (ended != null) return InvoiceStatus(ended);
   if (r.eInvoiceRejected) {

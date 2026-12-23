@@ -12,14 +12,15 @@ begin
     raise exception 'only role managers may edit permissions' using errcode = 'DKN01';
   end if;
   if p_role not in ('co_owner','admin','member') then
-    raise exception 'unknown role';
+    raise exception 'unknown role' using errcode = 'DKN02', detail = 'role';
   end if;
   if not (p_permission = any(public.role_permission_catalog())) then
-    raise exception 'unknown permission %', p_permission;
+    raise exception 'unknown permission %', p_permission using errcode = 'DKN02', detail = 'permission';
   end if;
 
   -- The read and the write are ONE statement against the live row, so a
-  -- concurrent flip of a DIFFERENT permission survives this one.
+  -- concurrent flip of a DIFFERENT permission survives this one. A role
+  -- nothing is stored for starts from its usual rights.
   update public.workspaces w
      set role_permissions = jsonb_set(
            coalesce(w.role_permissions, '{}'::jsonb),
@@ -29,7 +30,7 @@ begin
                from (
                  select value
                    from jsonb_array_elements_text(
-                          coalesce(w.role_permissions->p_role, '[]'::jsonb))
+                          coalesce(w.role_permissions->p_role, to_jsonb(public.role_default_permissions(p_role))))
                   where value <> p_permission
                  union
                  select p_permission where p_enabled
@@ -38,6 +39,6 @@ begin
            true)
    where w.id = p_workspace_id
   returning w.role_permissions into v_next;
-  if v_next is null then raise exception 'unknown workspace'; end if;
+  if v_next is null then raise exception 'unknown workspace' using errcode = 'DKN04'; end if;
   return v_next;
 end $function$

@@ -212,7 +212,7 @@ class _InvoicingHomeState extends State<InvoicingHome> {
               onShown: widget.onDeskOrder,
               byCustomer:
                   _view == InvoicingView.customers &&
-                  filter != InvoicingFilter.paid,
+                  !filter.documentsOnly,
               onView: (v) => setState(() => _view = v),
             );
           }

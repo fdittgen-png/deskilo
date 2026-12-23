@@ -114,6 +114,7 @@ final Map<String, _Words> _words = {
   DkCode.dkk44: (l, _, _, _) => l.bookingAwaitingDecisionKeepsPlace,
   DkCode.dkk45: (l, _, _, _) => l.bookingSpaceNeedsApprovalNotMoved,
   DkCode.dkk46: (l, _, _, _) => l.bookingRentedKeepsPlace,
+  DkCode.dkk48: (l, _, _, _) => l.bookingRentedFloorClosed,
 };
 
 /// #814 — the SAME sentences, for a refusal the client foresaw. A

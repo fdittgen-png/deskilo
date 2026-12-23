@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../application/generic_journal_export.dart';
 import '../../providers/book_profile_providers.dart';
@@ -34,10 +35,15 @@ class BookExportStep extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final standIn = readsStandIn(ref, [invoicesProvider, bookProfilesProvider, bookYearCheckProvider(workspaceId)]);
+    // settled: a file of the books never holds the invoices of the business open before
+    final standIn = readsStandIn(
+      ref,
+      [invoicesProvider, bookProfilesProvider, bookYearCheckProvider(workspaceId)],
+      settled: true,
+    );
     if (standIn != null) return standIn;
     final reference = watchWorkspaceTaxReference(ref);
-    final invoices = ref.watch(invoicesProvider).requireValue;
+    final invoices = ref.watch(invoicesProvider).settled!;
     if (invoices.isEmpty) {
       return Text(l10n.invoiceAccountingExportEmpty, key: const ValueKey('books-export-empty'));
     }
@@ -46,9 +52,9 @@ class BookExportStep extends ConsumerWidget {
     final formats = exportFormatsOf(ref, country, reference: reference);
     final refusals = formatRefusals(
       formats,
-      journalRefusalOf(context, ref.watch(bookYearCheckProvider(workspaceId)).requireValue),
+      journalRefusalOf(context, ref.watch(bookYearCheckProvider(workspaceId)).settled),
       country: country,
-      hasLocalBook: localBookOf(ref.watch(bookProfilesProvider).requireValue, year) != null,
+      hasLocalBook: localBookOf(ref.watch(bookProfilesProvider).settled!, year) != null,
     );
     return ListView(
       children: [

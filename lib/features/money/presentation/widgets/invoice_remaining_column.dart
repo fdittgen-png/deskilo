@@ -19,7 +19,7 @@ RecordColumn<Invoice> invoiceRemainingColumn(
   required Map<String, InvoiceMatch> matches,
 }) {
   int remaining(Invoice i) =>
-      invoiceBalanceOf(i, matches[i.id], all: all).remainingCents;
+      invoiceBalanceOf(i, matches[i.id], all: all, matches: matches).remainingCents;
   return RecordColumn(
     id: 'remaining',
     label: context.l10n.billInvoiceRemaining,

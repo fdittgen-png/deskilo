@@ -3,7 +3,10 @@
 // Walks test businesses through the built web app against a local database, and compares every figure with one worked
 // out by hand. How to run it and how to add a journey: tool/web/walk/README.md.
 //
-//   node tool/web/walk/run.mjs [--web build/web] [--only start] [--out build/walk]
+//   node tool/web/walk/run.mjs [--web build/web] [--only start] [--out build/walk] [--go-on]
+//
+// --go-on is for journeys that no longer fit the app: a failed step is reported and the journey takes the next one, so
+// that one run shows more than the first difference. The verdict stays that of the first failure.
 //
 // The server comes from "supabase status"; --api, --anon and --service name another one. It is refused unless it is
 // this machine. Exit 1: a journey failed. Exit 2: nothing was started.
@@ -13,8 +16,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { appDriver, serve } from '../app_driver.mjs';
-import { assertLocal, stackOf } from './guard.mjs';
+import { assertLocal, failureReport, stackOf, verdictOf, wordsFrom } from './guard.mjs';
 import { Person, StepFailure } from './person.mjs';
+import { enterBusiness } from './ways.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../../..');
@@ -63,30 +67,76 @@ async function open(browser, stack, base, { who, journey }) {
   return { person, context, page };
 }
 
-/** Walks one journey. On a failure the trace, the last picture, the calls and the step stay in [out]. */
-async function walk(browser, stack, base, journey, words, out) {
+/** How many steps may fail before a journey that goes on after a failure ends all the same. */
+const ENOUGH = 12;
+
+/**
+ * Goes on after a failed step of [person]: [report] is told and the next step starts on the page as it is. When that
+ * one fails too, the page may be covered or another one: it is loaded again and the step taken once more. When that
+ * fails as well both reasons are told: the first attempt may have done half of it, and then the second fails for that.
+ */
+function goingOn(person, t, report) {
+  let last = 0;
+  return async (failure, again) => {
+    const inARow = person.taken === last + 1;
+    last = person.taken;
+    if (!inARow) return report(failure);
+    await person.app.reload().catch(() => {});
+    await enterBusiness(person.app, t, { timeout: 8000 }).catch(() => {}); // who is in no business stays where they are
+    try {
+      const result = await again();
+      last = 0;
+      return result;
+    } catch (e) {
+      if (e.message !== failure.message) failure.message += '; once more on the page loaded again, ' + e.message;
+      return report(failure);
+    }
+  };
+}
+
+/**
+ * Walks one journey and answers how it ended (verdictOf). On a failure the trace, the last picture, the calls, the step
+ * and the words of every page stay in [out]; with [goOn] those of every step that failed, and the verdict's [later]
+ * says which ones.
+ */
+async function walk(browser, stack, base, journey, words, { out, goOn }) {
   const opened = [];
-  let failure = null;
+  const failures = [];
+  const dir = path.join(out, journey.name);
+  /** Keeps what every page shows at this failure; the first is "failure.txt", the next "failure-2.txt". */
+  const report = async (e) => {
+    failures.push(e instanceof StepFailure
+      ? { step: e.step, text: e.message }
+      : { text: 'the walk itself failed: ' + (e.stack ?? e) });
+    const nth = failures.length > 1 ? '-' + failures.length : '';
+    fs.mkdirSync(dir, { recursive: true });
+    const pages = [];
+    for (const { person, page } of opened) {
+      const { app, who } = person;
+      // a page that crashed says nothing and has no picture
+      pages.push({ who, words: await app.words().catch(() => []), unseen: await app.unseen().catch(() => []) });
+      await page.screenshot({ path: path.join(dir, who + nth + '.png') }).catch(() => {});
+    }
+    fs.writeFileSync(path.join(dir, 'failure' + nth + '.txt'), failureReport(journey.name, failures.at(-1).text, pages));
+    if (failures.length === ENOUGH) throw new Error('enough steps failed');
+  };
   try {
     for (const who of journey.people) opened.push(await open(browser, stack, base, { who, journey: journey.name }));
-    await journey.run({ t: words, ...Object.fromEntries(opened.map((o) => [o.person.who, o.person])) });
+    if (goOn) for (const { person } of opened) person.goOn = goingOn(person, words, report);
+    await journey.run({ t: words, live: stack.live, ...Object.fromEntries(opened.map((o) => [o.person.who, o.person])) });
   } catch (e) {
-    failure = e instanceof StepFailure ? e.message : 'the walk itself failed: ' + (e.stack ?? e);
+    if (failures.length < ENOUGH) await report(e);
   }
-  const dir = path.join(out, journey.name);
-  if (failure) {
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'failure.txt'), journey.name + ': ' + failure + '\n');
-  }
-  for (const { person, context, page } of opened) {
-    if (failure) {
-      await page.screenshot({ path: path.join(dir, person.who + '.png') }).catch(() => {}); // a page that crashed has no picture
+  const failed = failures.length > 0;
+  for (const { person, context } of opened) {
+    if (failed) {
+      if (person.traces.length) fs.writeFileSync(path.join(dir, person.who + '.errors.txt'), person.traces.join('\n\n') + '\n');
       fs.writeFileSync(path.join(dir, person.who + '.calls.json'), JSON.stringify(person.calls, null, 1) + '\n');
     }
-    await context.tracing.stop(failure ? { path: path.join(dir, person.who + '.trace.zip') } : {});
+    await context.tracing.stop(failed ? { path: path.join(dir, person.who + '.trace.zip') } : {});
     await context.close();
   }
-  return failure;
+  return { ...verdictOf(journey, failures[0] ?? null), later: failures.slice(1).map((f) => f.text) };
 }
 
 async function main() {
@@ -105,11 +155,7 @@ async function main() {
     if (!only.length || only.includes(path.basename(f, '.mjs'))) journeys.push((await import('./journeys/' + f)).default);
   }
   const arb = JSON.parse(fs.readFileSync(path.join(repo, 'lib/l10n/app_en.arb'), 'utf8'));
-  // The English words of the app by their key, {placeholders} filled from [values].
-  const words = (key, values = {}) => {
-    if (typeof arb[key] !== 'string') throw new Error('the app has no words "' + key + '"');
-    return Object.entries(values).reduce((s, [k, v]) => s.replaceAll('{' + k + '}', v), arb[key]);
-  };
+  const words = wordsFrom(arb);
 
   // Loaded only now: a refused server or a missing build is said without a browser installed.
   const { chromium } = await import('playwright');
@@ -122,10 +168,11 @@ async function main() {
   let failed = 0;
   for (const journey of journeys) {
     const from = Date.now();
-    const failure = await walk(browser, stack, 'http://localhost:' + host.port + '/', journey, words, out);
+    const end = await walk(browser, stack, 'http://localhost:' + host.port + '/', journey, words, { out, goOn: argv.includes('--go-on') });
     const took = Math.round((Date.now() - from) / 1000) + ' s';
-    if (failure) failed++;
-    console.log(failure ? 'FAIL ' + journey.name + ' (' + took + ') ' + failure : 'ok   ' + journey.name + ' (' + took + ')');
+    if (end.red) failed++;
+    console.log((end.word + ' ' + journey.name + ' (' + took + ') ' + end.note).trimEnd());
+    for (const text of end.later) console.log('     then: ' + text.split('\n')[0]);
   }
   await browser.close();
   host.close();

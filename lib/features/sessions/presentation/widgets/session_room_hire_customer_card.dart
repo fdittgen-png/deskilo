@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/customer_name_text.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/refusal_text.dart';
@@ -135,7 +136,7 @@ class SessionRoomHireCustomerCard extends ConsumerWidget {
             key: const ValueKey('room-hire-customer-field'),
             label: l10n.invoicingColCustomer,
             value: chosen,
-            items: [(_nobody, l10n.sessionRoomHireCustomerNobody), for (final c in offered) (c.subjectId, c.displayName)],
+            items: [(_nobody, l10n.sessionRoomHireCustomerNobody), for (final c in offered) (c.subjectId, customerNameText(l10n, c.displayName))],
             itemKey: (id) => ValueKey('room-hire-customer-${id == _nobody ? 'nobody' : id}'),
             onChanged: (id) {
               chosen = id ?? _nobody;
