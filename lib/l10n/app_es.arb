@@ -17233,9 +17233,43 @@
   "@memberMoneySettled": {
     "description": "#704 - the money section of a member profile"
   },
+  "memberMonthHalfDays": "{used} de {included, plural, one{1 media jornada usada} other{{included} medias jornadas usadas}}",
+  "@memberMonthHalfDays": {
+    "description": "Member page, the running month: the half-days used of those the plan and the grants give",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "included": {
+        "type": "int"
+      }
+    }
+  },
+  "memberMonthInCredit": "{amount} a favor",
+  "@memberMonthInCredit": {
+    "description": "Member page, the running month: more was paid than is owed, the rest is the person's",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "memberMonthInProgress": "Este mes",
   "@memberMonthInProgress": {
     "description": "#704 - the money section of a member profile"
+  },
+  "memberMonthNothingToPay": "Nada que pagar",
+  "@memberMonthNothingToPay": {
+    "description": "Member page, the running month: the person owes nothing and has no credit"
+  },
+  "memberMonthToPay": "{amount} por pagar",
+  "@memberMonthToPay": {
+    "description": "Member page, the running month: what the person owes so far",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "memberMoreInvoices": "{count, plural, one{+1 más} other{+{count} más}}",
   "@memberMoreInvoices": {
@@ -17304,6 +17338,10 @@
   "memberPageGroupBooking": "Reglas de reserva",
   "memberPageGroupMembership": "Membresía",
   "memberPageLevelTitle": "Reservas de un espacio entero",
+  "memberPageLoading": "Cargando la persona…",
+  "@memberPageLoading": {
+    "description": "Member page: read aloud while the person is read and grey shapes stand for the name and the picture"
+  },
   "memberPageManageHeading": "Gestionar",
   "memberPageNeverSeen": "Nunca visto",
   "memberPageNext": "Próxima: {label}",

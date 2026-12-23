@@ -207,6 +207,40 @@
   "@memberMonthInProgress": {
     "description": "#704 - the money section of a member profile"
   },
+  "memberMonthHalfDays": "{used} of {included, plural, one{1 half-day} other{{included} half-days}} used",
+  "@memberMonthHalfDays": {
+    "description": "Member page, the running month: the half-days used of those the plan and the grants give",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "included": {
+        "type": "int"
+      }
+    }
+  },
+  "memberMonthToPay": "{amount} to pay",
+  "@memberMonthToPay": {
+    "description": "Member page, the running month: what the person owes so far",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "memberMonthNothingToPay": "Nothing to pay",
+  "@memberMonthNothingToPay": {
+    "description": "Member page, the running month: the person owes nothing and has no credit"
+  },
+  "memberMonthInCredit": "{amount} in credit",
+  "@memberMonthInCredit": {
+    "description": "Member page, the running month: more was paid than is owed, the rest is the person's",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "memberInvoiceOpen": "{amount} open",
   "@memberInvoiceOpen": {
     "description": "#704 - the money section of a member profile",

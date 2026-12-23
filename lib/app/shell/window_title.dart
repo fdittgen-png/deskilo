@@ -51,15 +51,18 @@ class _Title extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final chrome = chromeOf(path);
+    // A name still read is empty: the window keeps the place's until it is known.
+    final told = PageNameScope.nameOf(context);
+    final pageName = told == null || told.isEmpty ? null : told;
     // A page of the business is named by its place in the navigation; an account page (#4795 row 13) by its own
     // name, as its bar shows it. A public page keeps the app's name alone.
     final place = switch (chrome) {
       // #3789 — the window's title is the breadcrumb's last crumb.
       RouteChrome.desk => withPageName(
         deskPlaceOf(context, ref, GoRouter.of(context), path).crumbs,
-        PageNameScope.nameOf(context),
+        pageName,
       ).lastOrNull?.label,
-      RouteChrome.account => PageNameScope.nameOf(context),
+      RouteChrome.account => pageName,
       _ => null,
     };
     // the account is the person's, not the business's: its pages name no business

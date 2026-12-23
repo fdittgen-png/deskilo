@@ -11,14 +11,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
+import '../../core/state/settled_value.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock.dart';
 import '../../core/ui/app_tab_bar.dart';
+import '../../core/ui/kit/bar_title.dart';
 import '../../core/ui/kit/form_scroll.dart';
 import '../../core/ui/kit/record_pane_bar.dart';
 import '../../features/members/presentation/screens/member_page.dart';
 import '../../features/members/presentation/widgets/client_records_tab.dart';
 import '../../features/members/presentation/widgets/member_money_card.dart';
+import '../../features/members/presentation/widgets/member_page_skeleton.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/reservations/domain/reservation.dart';
 import '../../features/reservations/presentation/widgets/reservation_detail_sheet.dart';
@@ -45,13 +48,15 @@ class MemberRecord extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final members = ref.watch(workspaceMembersProvider).value;
-    final member = members?.where((m) => m.id == memberId).firstOrNull;
+    final membersAsync = ref.watch(workspaceMembersProvider);
+    final member = membersAsync.settled
+        ?.where((m) => m.id == memberId)
+        .firstOrNull;
     final me = ref.watch(myMemberProvider).value;
     final rights = membersDeskRights(me, ref.watch(myPermissionsProvider));
     final isSelf = me?.id == memberId;
     final features = ref.watch(enabledFeaturesSyncProvider);
-    final name = ref.watch(memberNamesProvider).value?[memberId] ?? '';
+    final name = shownMemberName(context, ref, memberId);
     final notes =
         member != null &&
         !isSelf &&
@@ -82,7 +87,7 @@ class MemberRecord extends ConsumerWidget {
             ),
           ),
         if (notes)
-          ('notes', l.membersTabNotes, _Notes(member: member, name: name)),
+          ('notes', l.membersTabNotes, _Notes(member: member, name: name ?? '')),
         // #4182 -- the client record, for whoever holds one of its rights; the server decides this customer
         if (clientRecordsShown(
           featureOn: features.contains(WorkspaceFeature.clientRecords),
@@ -100,9 +105,9 @@ class MemberRecord extends ConsumerWidget {
       ],
     ];
     // #4795 -- the kit's record-pane header
-    final bar = recordPaneBar(
+    final bar = titledRecordPaneBar(
       context,
-      title: name,
+      title: name == null ? const BarTitle.loading() : BarTitle(name),
       onClose: onClose,
       closeKey: const ValueKey('member-close'),
       bottom: AppTabBar.bottom(
@@ -134,7 +139,7 @@ class MemberRecord extends ConsumerWidget {
         // words; nothing is shown as if it were theirs.
         body: FocusTraversalOrder(
           order: const NumericFocusOrder(2),
-          child: members != null && member == null
+          child: member == null && !membersAsync.isLoading
               ? Center(
                   child: Text(
                     l.searchRecordUnreadable,

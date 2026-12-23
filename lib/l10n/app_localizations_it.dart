@@ -30624,7 +30624,31 @@ class AppLocalizationsIt extends AppLocalizations {
   String get memberMoneySettled => 'Nulla in sospeso.';
 
   @override
+  String memberMonthHalfDays(int used, int included) {
+    String _temp0 = intl.Intl.pluralLogic(
+      included,
+      locale: localeName,
+      other: '$included mezze giornate usate',
+      one: '1 mezza giornata usata',
+    );
+    return '$used su $_temp0';
+  }
+
+  @override
+  String memberMonthInCredit(String amount) {
+    return '$amount a credito';
+  }
+
+  @override
   String get memberMonthInProgress => 'Questo mese';
+
+  @override
+  String get memberMonthNothingToPay => 'Niente da pagare';
+
+  @override
+  String memberMonthToPay(String amount) {
+    return '$amount da pagare';
+  }
 
   @override
   String memberMoreInvoices(int count) {
@@ -30766,6 +30790,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get memberPageLevelTitle => 'Prenotazioni di uno spazio intero';
+
+  @override
+  String get memberPageLoading => 'Caricamento della persona…';
 
   @override
   String get memberPageManageHeading => 'Gestisci';
