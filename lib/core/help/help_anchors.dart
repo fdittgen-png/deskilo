@@ -321,6 +321,8 @@ abstract final class HelpAnchor {
   static const sessionTimetable = 'user.sessions.timetable';
   /// A course put on the timetable: its title, its number of sessions and its price.
   static const sessionTimetableCourse = 'user.sessions.timetable.course';
+  /// Who leads a class, on the timetable and on one date, and how many places that date has.
+  static const sessionTimetableLeaders = 'user.sessions.timetable.leaders';
   /// A course booked whole by the person who comes.
   static const sessionCourse = 'user.sessions.course';
 

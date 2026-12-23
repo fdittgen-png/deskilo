@@ -9,6 +9,8 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/help/help_anchors.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/members/data/in_memory_client_records.dart';
@@ -16,10 +18,10 @@ import 'package:deskilo/features/members/domain/client_record.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_note.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_substitute.dart';
 import 'package:deskilo/features/sessions/domain/class_feed_from_json.dart';
-import 'package:deskilo/features/sessions/domain/session_leaders.dart';
 import 'package:deskilo/features/sessions/presentation/class_booked_dialog.dart';
 import 'package:deskilo/features/sessions/presentation/class_directory_panel.dart';
 import 'package:deskilo/features/sessions/presentation/session_leader_words.dart';
+import 'package:deskilo/features/sessions/presentation/session_leaders_field.dart';
 import 'package:deskilo/features/sessions/providers/session_note_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_roster_providers.dart';
@@ -427,6 +429,29 @@ void main() {
     await _pump(tester, 'p-zoe', Routes.sessionRosterOf(_led));
     expect(find.text('Claire'), findsOneWidget);
     expect(_key('session-note'), findsNothing);
+  });
+
+  testWidgets('the leaders of a class are edited beside the help that explains them', (tester) async {
+    await pumpApp(
+      tester,
+      Scaffold(
+        body: SingleChildScrollView(
+          child: SessionLeadersField(
+            leaders: const [_ana, _zoe],
+            practitioners: const [SessionPractitioner(id: 'p-ana', displayName: 'Ana', serviceIds: {'yoga'})],
+            serviceId: 'yoga',
+            max: 6,
+            onChanged: (_) {},
+            fieldKey: 'leaders',
+            keyPrefix: 'form',
+          ),
+        ),
+      ),
+    );
+    final help = tester.widget<HelpDot>(find.byType(HelpDot));
+    expect((help.topic, help.anchor), ('Teachers and organisers', HelpAnchor.sessionTimetableLeaders));
+    final title = find.text('Teachers and organisers');
+    expect(tester.getCenter(title).dy, closeTo(tester.getCenter(find.byType(HelpDot)).dy, 1));
   });
 
   testWidgets('the day and the roster hold on a phone 390 wide with large text', (tester) async {

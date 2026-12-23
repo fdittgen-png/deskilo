@@ -4,6 +4,8 @@
 // sheet and the form of one date share it.
 import 'package:flutter/material.dart';
 
+import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
@@ -65,7 +67,12 @@ class SessionLeadersField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.sessionLeadersTitle, style: theme.textTheme.titleSmall),
+        Row(
+          children: [
+            Expanded(child: Text(l10n.sessionLeadersTitle, style: theme.textTheme.titleSmall)),
+            HelpDot(l10n.sessionLeadersTitle, anchor: HelpAnchor.sessionTimetableLeaders),
+          ],
+        ),
         for (final (i, leader) in leaders.indexed)
           _LeaderRow(
             // the row, and the button that has the focus in it, follow the person when the order changes

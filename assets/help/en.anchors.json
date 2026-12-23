@@ -240,6 +240,7 @@
   "user.sessions.practitioners.waiting": "Sessions waiting for an engagement",
   "user.sessions.timetable": "Timetable",
   "user.sessions.timetable.course": "A course on the timetable",
+  "user.sessions.timetable.leaders": "Teachers and organisers",
   "user.sessions.products": "Passes and memberships",
   "user.sessions.booking": "Classes",
   "user.sessions.course": "Book a course",

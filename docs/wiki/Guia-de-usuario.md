@@ -5099,7 +5099,7 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 **Pasos**
 
 1. Abra **Datos maestros** y toque **Horario**.
-2. Toque **Añadir una clase a la semana**, elija la **Clase**, el **Profesional**, la **Sala** y el **Día**, y la hora.
+2. Toque **Añadir una clase a la semana**, elija la **Clase**, los **Docentes y organizadores** (o el **Profesional**, cuando una sola persona dirige cada clase), la **Sala** y el **Día**, y la hora.
 3. Revise **Duración en minutos** y **Plazas** (tomadas de la clase) y el **Primer día**, y guarde: la página dice cuántas sesiones se crearon.
 
 **Conviene saber**
@@ -5138,6 +5138,23 @@ Un curso es una serie de sesiones que se reservan y se pagan como una sola cosa:
 - Un precio nuevo vale para quien reserve después. Quien ya reservó conserva el importe que aceptó.
 
 **Véase también:** [Reservar un curso](#reservar-un-curso) · [Lista de asistencia](#lista-de-asistencia)
+
+<!-- anchor: user.sessions.timetable.leaders -->
+#### Docentes y organizadores
+
+Varias personas pueden dirigir una clase juntas: docentes, que la dan, y organizadores, que reciben a las personas y registran su llegada.
+
+1. En **Horario**, abra la clase y vaya a **Docentes y organizadores**.
+2. En **Añadir**, toque a la persona. Quien da esta clase entra como docente, cualquier otra persona como organizador.
+3. Elija **Docente** u **Organizador** junto a cada nombre y ponga el orden con las flechas. En primer lugar va un docente: **Dirige la clase**.
+4. Guarde.
+
+- Quien reserva lee los nombres en este orden, los de quienes aceptaron ser nombrados.
+- Un organizador encuentra la clase entre las suyas, lee su lista de asistencia y registra las llegadas. La nota de la clase y las fichas de los clientes quedan para los docentes.
+- Una fecha puede tener sus propias personas y plazas: toque la clase en el **Planificador semanal**, cambie **Docentes y organizadores** o **Plazas**, toque **Añadir al borrador** y luego **Publicar**. **Usar los docentes y organizadores del horario** y **Usar las plazas del horario** devuelven a la fecha lo que dice el horario.
+- Para cerrar una fecha a las reservas, ponga en **Plazas** el número de las ya reservadas. Nadie más puede reservar, y quien lo pida espera una plaza.
+
+**Véase también:** [Profesionales](#profesionales) · [Lista de asistencia](#lista-de-asistencia)
 
 <!-- anchor: user.sessions.products -->
 ### Bonos y membresías

@@ -750,7 +750,7 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 **Schritte**
 
 1. Öffnen Sie **Stammdaten** und tippen Sie auf **Stundenplan**.
-2. Tippen Sie auf **Kurs zur Woche hinzufügen**, wählen Sie **Kurs**, **Fachkraft**, **Raum** und **Tag** und stellen Sie die Uhrzeit ein.
+2. Tippen Sie auf **Kurs zur Woche hinzufügen**, wählen Sie **Kurs**, **Lehrende und Organisierende** (oder die **Fachkraft**, wenn eine Person jeden Kurs leitet), **Raum** und **Tag** und stellen Sie die Uhrzeit ein.
 3. Prüfen Sie **Dauer in Minuten** und **Plätze** (aus dem Kurs übernommen) und den **Erster Tag**, dann speichern: Die Seite sagt, wie viele Sitzungen angelegt wurden.
 
 **Gut zu wissen**
@@ -789,6 +789,23 @@ Eine Kursreihe ist eine Folge von Terminen, die man als Ganzes bucht und bezahlt
 - Ein neuer Preis gilt für alle, die danach buchen. Wer gebucht hat, behält den vereinbarten Betrag.
 
 **Siehe auch:** [Eine Kursreihe buchen](help:user.sessions.course) · [Teilnehmerliste](help:user.sessions.roster)
+
+<!-- anchor: user.sessions.timetable.leaders -->
+#### Lehrende und Organisierende
+
+Einen Kurs können mehrere Personen gemeinsam leiten: Lehrende, die ihn geben, und Organisierende, die die Teilnehmenden empfangen und einchecken.
+
+1. Öffnen Sie im **Stundenplan** den Kurs und gehen Sie zu **Lehrende und Organisierende**.
+2. Tippen Sie unter **Hinzufügen** auf die Person. Wer diesen Kurs gibt, kommt als Lehrperson dazu, alle anderen für die Organisation.
+3. Wählen Sie neben jedem Namen **Lehrperson** oder **Organisation** und legen Sie mit den Pfeilen die Reihenfolge fest. An erster Stelle steht eine Lehrperson: Sie **Leitet den Kurs**.
+4. Speichern Sie.
+
+- Wer bucht, liest die Namen in dieser Reihenfolge, von allen, die ihrer Nennung zugestimmt haben.
+- Wer organisiert, findet den Kurs unter den eigenen, liest die Teilnehmerliste und checkt die Personen ein. Die Notiz zum Kurs und die Akten der Kundschaft bleiben bei den Lehrenden.
+- Ein einzelner Termin kann eigene Personen und Plätze haben: Tippen Sie in der **Wochenplanung** auf den Kurs, ändern Sie **Lehrende und Organisierende** oder **Plätze**, tippen Sie auf **Zum Entwurf hinzufügen** und dann auf **Veröffentlichen**. **Lehrende und Organisierende des Stundenplans übernehmen** und **Plätze des Stundenplans übernehmen** geben dem Termin zurück, was der Stundenplan sagt.
+- Um einen Termin für Buchungen zu schließen, setzen Sie seine **Plätze** auf die Zahl der schon gebuchten. Niemand kann mehr buchen, und wer anfragt, wartet auf einen Platz.
+
+**Siehe auch:** [Fachkräfte](help:user.sessions.practitioners) · [Teilnehmerliste](help:user.sessions.roster)
 
 <!-- anchor: user.sessions.products -->
 ### Karten und Mitgliedschaften
