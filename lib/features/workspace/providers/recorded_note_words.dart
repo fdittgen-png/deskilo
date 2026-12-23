@@ -28,19 +28,21 @@ String recordingNoteWords(NoteSegment segment) => switch (segment) {
 /// before the sign and is left alone.
 final RegExp _plainMention = RegExp(r"(?<![\p{L}\d])@\p{L}[\p{L}'’.-]*(?: \p{Lu}[\p{L}'’.-]*){0,3}", unicode: true);
 
-/// Everything from the sign of a mention to the end of the line, for the moment before the true names are read.
+/// Everything from the sign of a mention to the end of the line: where a name ends is not known when nobody known has it.
 final RegExp _mentionToLineEnd = RegExp(r'(?<![\p{L}\d])@[^\n]*', unicode: true);
 
 /// [body], a message being written, with every mention that stands in it as plain text changed: a true name of [shownOf]
-/// becomes the name shown for it, somebody unknown an ellipsis. Beside it, each mention shown with the one it stands for.
-/// [shownOf] is null while the true names are not read yet: then the rest of the line after the sign is left out.
+/// becomes the name shown for it. After any other sign the rest of the line is left out, because a true name has more than
+/// one spelling; so is it for all of them while [shownOf] is null, the true names not being read. Beside it, each mention
+/// shown with the one it stands for.
 ({String text, Map<String, String> stored}) recordedMentionsIn(String body, Map<String, String>? shownOf) {
   final stored = <String, String>{};
-  // the longest name first, so that a name is not cut by a shorter one it begins with
+  // the longest name first, so that a name is not cut by a shorter one it begins with; one that a word with a capital
+  // follows may be the start of a longer name nobody here has, and is left to the mask
   final names = [...?shownOf?.keys]..sort((a, b) => b.length.compareTo(a.length));
   final known = names.isEmpty
       ? null
-      : RegExp('(?<![\\p{L}\\d])@(?:${names.map(RegExp.escape).join('|')})(?![\\p{L}\\d])', unicode: true);
+      : RegExp('(?<![\\p{L}\\d])@(?:${names.map(RegExp.escape).join('|')})(?![\\p{L}\\d]| \\p{Lu})', unicode: true);
   // an ellipsis stands for one text only: the next text gets a longer one
   String unknown(String mention) {
     var shown = '@…';
@@ -52,7 +54,7 @@ final RegExp _mentionToLineEnd = RegExp(r'(?<![\p{L}\d])@[^\n]*', unicode: true)
   }
 
   String rest(String text) =>
-      text.replaceAllMapped(shownOf == null ? _mentionToLineEnd : _plainMention, (match) => unknown(match.group(0)!));
+      text.replaceAllMapped(_mentionToLineEnd, (match) => unknown(match.group(0)!));
 
   String masked(String text) => known == null
       ? rest(text)

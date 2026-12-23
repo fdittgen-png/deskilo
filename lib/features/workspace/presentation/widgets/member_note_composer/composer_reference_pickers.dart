@@ -63,14 +63,25 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
   Future<String?> _trueNameOf(({String id, String name}) picked) async {
     if (!ref.read(recordingPrivacyProvider)) return picked.name;
     final names = await ref.read(memberNamesAsSentProvider);
-    if (names[picked.id] case final name?) return name;
-    final members = await ref.read(workspaceMembersProvider.future);
-    final memberId = members.where((m) => m.userId == picked.id).firstOrNull?.id;
-    if (names[memberId] case final name?) return name;
+    final memberId = await _memberIdOf(picked.id);
+    for (final id in [picked.id, ?memberId]) {
+      // an empty name says nobody
+      if (names[id] case final name? when name.trim().isNotEmpty) return name;
+    }
     // a group across businesses may name its people itself, untouched by the recording
-    final invented = {for (final id in [picked.id, ?memberId]) recordingName(id, picked.name)};
-    return invented.contains(picked.name) ? null : picked.name;
+    return _inventedFor(picked, memberId) ? null : picked.name;
   }
+
+  /// The member the account [id] is in this business; null when it is none, or [id] is a member's already.
+  Future<String?> _memberIdOf(String id) async {
+    final members = await ref.read(workspaceMembersProvider.future);
+    return members.where((m) => m.userId == id).firstOrNull?.id;
+  }
+
+  /// Whether the page's name of [person], who is [memberId] here, is the invented one. It is recognised by itself: the
+  /// true name has more than one spelling, so being another than the one that is sent proves nothing.
+  bool _inventedFor(({String id, String name}) person, String? memberId) =>
+      [person.id, ?memberId].any((id) => recordingName(id, person.name) == person.name);
 
   /// Everybody who can be mentioned, each under a name of their own: two people may be given one invented name, and a
   /// mention stored as plain text could not tell them apart. While nobody films, the names are the page's.
@@ -80,24 +91,24 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
       return [for (final c in candidates) (id: c.id, name: c.name, stored: c.name)];
     }
     final stored = <String?>[];
+    final shown = <String>[];
     for (final candidate in candidates) {
       String? name;
+      // the page's name is kept only when it is known to be invented
+      var invented = recordingName(candidate.id, candidate.name);
       try {
+        if (mounted && _inventedFor(candidate, await _memberIdOf(candidate.id))) invented = candidate.name;
         name = mounted ? await _trueNameOf(candidate) : null;
       } on Object catch (e, st) {
         TraceLogger.instance.error('workspace', 'names for a mention read failed', error: e, stackTrace: st);
       }
       stored.add(name);
+      shown.add(invented);
     }
     final taken = {...stored.nonNulls};
     return [
       for (final (i, c) in candidates.indexed)
-        (
-          id: c.id,
-          // the page's name is kept only when it is known to be another than the true one: the page may still hold that
-          name: _taking(taken, stored[i] != null && c.name != stored[i] ? c.name : recordingName(c.id, c.name)),
-          stored: stored[i],
-        ),
+        (id: c.id, name: _taking(taken, shown[i]), stored: stored[i]),
     ];
   }
 

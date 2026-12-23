@@ -2,6 +2,7 @@
 //
 // A message while the app is being filmed: the page shows no true name, in a list, in the message itself, in a quote and
 // in the field it is written in; what is sent and kept as a draft carries the true names.
+import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/features/workspace/domain/member_note_refs.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/member_note_body.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/member_note_composer.dart';
@@ -131,7 +132,7 @@ void main() {
         ),
       ),
       overrides: [
-        ...standardTestOverrides(),
+        ...standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace()),
         recorder.override,
         memberNamesAsSentProvider.overrideWith(
           (ref) async => names ?? (throw StateError('the names cannot be read')),
@@ -144,13 +145,14 @@ void main() {
 
   testWidgets('a group without tokens: a draft names nobody while filming and is sent as it was written', (tester) async {
     final recorder = recordingSwitch(start: true);
-    const draft = 'ask @Ana Maria, then @Ana or @Ana Maria and @Bea Ruiz; mail ana@example.test';
+    const draft = 'ask @Ana Maria, then @Ana or @Ana Maria and @Bea Ruiz\nmail ana@example.test';
+    final shown = recordingName('m-2', 'Ana Maria');
     final sent = await pumpGroup(
       tester,
       recorder,
       draft: draft,
       // the page may hold a true name still, or an invented one already
-      people: [(id: 'm-1', name: 'Ana'), (id: 'm-2', name: 'Hugo COSTA')],
+      people: [(id: 'm-1', name: 'Ana'), (id: 'm-2', name: shown)],
       names: {'m-1': 'Ana', 'm-2': 'Ana Maria'},
     );
     final field = tester.widget<EditableText>(find.byType(EditableText).first).controller;
@@ -158,8 +160,8 @@ void main() {
 
     void namesNobody() {
       expect(field.text, isNot(matches('Ana|Maria|Bea|Ruiz')));
-      expect('@Hugo COSTA'.allMatches(field.text), hasLength(2));
-      expect(field.text, endsWith('; mail ana@example.test'));
+      expect('@$shown'.allMatches(field.text), hasLength(2));
+      expect(field.text, endsWith('\nmail ana@example.test'));
     }
 
     Future<void> sendsTheDraft() async {
@@ -215,21 +217,55 @@ void main() {
     expect(sent(), '$draft!');
   });
 
-  testWidgets('two people with one invented name are each mentioned as themselves', (tester) async {
+  testWidgets('a name in another spelling than the one that is sent is masked as well', (tester) async {
     final recorder = recordingSwitch(start: true);
+    const draft = 'ask @Ana Lima today\nor @Ana de Lima';
+    String? kept;
+    final account = (await FakeWorkspaceRepository.withWorkspace().fetchMembers('ws-1')).first;
     final sent = await pumpGroup(
       tester,
       recorder,
-      people: [(id: 'm-1', name: 'Hugo COSTA'), (id: 'm-2', name: 'Hugo COSTA')],
-      names: {'m-1': 'Ana Lima', 'm-2': 'Bea Ruiz'},
+      draft: draft,
+      people: [(id: account.userId, name: 'Ana Lima')],
+      names: {account.id: 'Ana LIMA'},
+      onChanged: (text) => kept = text,
     );
-    for (final shown in ['Hugo COSTA (2)', 'Hugo COSTA']) {
+    final spelled = find.textContaining(RegExp('lima', caseSensitive: false), findRichText: true);
+    final field = tester.widget<EditableText>(find.byType(EditableText).first).controller;
+    expect(field.text, isNot(matches(RegExp('lima', caseSensitive: false))));
+    await tester.enterText(find.byType(EditableText).first, '${field.text}!');
+    expect(kept, '$draft!');
+
+    await tester.tap(find.byKey(const ValueKey('member-note-mention')));
+    await tester.pumpAndSettle();
+    expect(find.text(recordingName(account.userId, 'Ana Lima')), findsOneWidget);
+    expect(spelled, findsNothing);
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('member-note-send')));
+    await tester.pumpAndSettle();
+    expect(sent(), '$draft!');
+  });
+
+  testWidgets('two people with one invented name are each mentioned as themselves', (tester) async {
+    final recorder = recordingSwitch(start: true);
+    final invented = recordingName('m-1', 'Ana Lima');
+    // somebody else who is given the same name
+    final other = [for (var n = 2; n < 9999; n++) 'm-$n'].firstWhere((id) => recordingName(id, 'Bea Ruiz') == invented);
+    final sent = await pumpGroup(
+      tester,
+      recorder,
+      people: [(id: 'm-1', name: invented), (id: other, name: invented)],
+      names: {'m-1': 'Ana Lima', other: 'Bea Ruiz'},
+    );
+    for (final shown in ['$invented (2)', invented]) {
       await tester.tap(find.byKey(const ValueKey('member-note-mention')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(ValueKey('mention-$shown')));
       await tester.pumpAndSettle();
     }
-    expect(find.textContaining('Hugo COSTA (2)'), findsOneWidget);
+    expect(find.textContaining('$invented (2)'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('member-note-send')));
     await tester.pumpAndSettle();
     expect(sent(), '@Bea Ruiz @Ana Lima');
