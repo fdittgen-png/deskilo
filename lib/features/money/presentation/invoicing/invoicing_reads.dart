@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/time/clock.dart';
+import '../../../events/providers/decidable_requests_provider.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../application/receivables.dart';
 import '../../application/unassigned_money.dart';
@@ -31,6 +32,7 @@ import 'receivables_adapter.dart';
 /// The reader of the invoices as receivables, now.
 final invoicingReaderProvider = Provider.autoDispose<ReceivablesReader>((ref) {
   final payBacks = ref.watch(payBackReadProvider);
+  final decidable = ref.watch(decidableRequestIdsProvider);
   return ReceivablesReader(
     matches:
         ref.watch(invoiceMatchesProvider).value ??
@@ -48,6 +50,7 @@ final invoicingReaderProvider = Provider.autoDispose<ReceivablesReader>((ref) {
         const {}, // empty-ok: no receivable is built before it answered (below)
     held: {...?ref.watch(dunningHoldsProvider).value?.keys},
     payBackWaits: (id) => payBacks.waitOf(id) == PayBackWait.waiting,
+    mayDecide: decidable.contains,
     fold: ref
         .watch(enabledFeaturesSyncProvider)
         .contains(WorkspaceFeature.settlementFold),

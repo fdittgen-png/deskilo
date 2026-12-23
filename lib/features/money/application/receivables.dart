@@ -144,8 +144,8 @@ class Receivable {
   /// leave the invoice to the owner ("Set a due date").
   final bool dueDateSet;
 
-  /// The customer said they paid (a pending payment event they recorded);
-  /// another administrator confirms it or says it was not received.
+  /// The customer said they paid (a pending payment event they recorded), and
+  /// the person reading confirms it or says it was not received.
   final bool paymentDeclared;
 
   /// That declaration's event, which Confirm and Not received decide.
@@ -161,7 +161,8 @@ class Receivable {
   /// this invoice: the issuer matches it.
   final bool paymentToMatch;
 
-  /// A match or a write-off waits for its second approval (its quorum).
+  /// A payment, a match or a write-off waits for a second person, and the
+  /// person reading is not the one asked for it here.
   final bool awaitingSecondApproval;
 
   /// #4959 -- its payment was matched under a resolution this app does not know: what it still owes is not known, so

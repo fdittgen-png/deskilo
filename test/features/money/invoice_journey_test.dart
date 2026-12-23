@@ -356,6 +356,7 @@ void main() {
       Map<String, dynamic> flags = const {},
       bool hub = true,
       double width = 800,
+      bool asAnotherOwner = false,
     }) async {
       tester.view.physicalSize = Size(width, 1600);
       tester.view.devicePixelRatio = 1.0;
@@ -363,6 +364,13 @@ void main() {
       events ??= FakeEventRepository();
       final workspace =
           FakeWorkspaceRepository.withWorkspace(featureFlags: flags);
+      // By default the customer of these invoices is who reads them.
+      if (asAnotherOwner) {
+        final customer = workspace.myMember;
+        workspace
+          ..myMember = customer.copyWith(id: 'owner-2', isOwner: true)
+          ..otherMembers.add(customer.copyWith(userId: 'user-9', isAdmin: false, isOwner: false));
+      }
       await tester.pumpWidget(
         ProviderScope(
           overrides: standardTestOverrides(
@@ -482,7 +490,8 @@ void main() {
       final id = await openInvoice(money);
       final events = FakeEventRepository()
         ..events.add(_payment(id: 'e1', status: EventStatus.pending));
-      await pump(tester, money: money, events: events);
+      // Nobody confirms the payment they declared: another owner reads it.
+      await pump(tester, money: money, events: events, asAnotherOwner: true);
       // #3587 — the owed card's To confirm in place of the strip's.
       expect(owedBucketShown(tester, 'toConfirm'), isTrue);
 
