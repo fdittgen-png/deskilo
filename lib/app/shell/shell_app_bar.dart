@@ -13,6 +13,7 @@ import '../../core/l10n/lexicon.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/shortcuts/shortcut_scope.dart';
 import '../../core/ui/kit/row_menu.dart';
+import '../../features/events/presentation/attention_words.dart';
 import '../../features/events/providers/attention_providers.dart';
 import '../../features/reservations/presentation/widgets/space_scan.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
@@ -87,7 +88,7 @@ List<ShellBarControl> shellBarControls(
 }) {
   final l10n = context.l10n;
   final features = ref.watch(enabledFeaturesSyncProvider);
-  final attention = ref.watch(workspaceAttentionProvider);
+  final attention = ref.watch(shownAttentionProvider);
   final isOwner = ref.watch(myMemberProvider).value?.actsAsOwner ?? false;
   // #1598 — a member who administers nothing meets My account where the
   // gear was. WATCHED, not read: a delegation or a workspace switch
@@ -169,7 +170,7 @@ List<ShellBarControl> shellBarControls(
       () {
         final label = l10n.titleDashDetail(
           lexiconText(context, key: 'tabEvents', fallback: l10n.tabEvents),
-          l10n.uxAttentionSummary(attention.updates, attention.pending),
+          attentionWords(l10n, attention),
         );
         // The /events path lands on the alerts (the calendar's Alerts view
         // when the hub holds them).

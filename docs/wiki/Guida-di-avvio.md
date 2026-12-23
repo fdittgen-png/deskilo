@@ -85,11 +85,12 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 **Da sapere**
 
 - Nulla cambia prima di **Salva**. Scegliere un tipo più tardi propone di nuovo e non cambia mai nulla in silenzio.
-- **Spazio di coworking** non propone nulla: lo spazio resta com’era.
+- **Spazio di coworking** propone i suoi posti e ciò che serve al primo giorno. Ciò che un’attività ha già non viene proposto di nuovo.
 - Una funzione non ancora esaminata come stabile viene attivata solo se la spunta; altrimenti la attivi più tardi in **Funzioni**.
-- Oggi un’attività senza posti ha i suoi servizi con i prezzi, le fatture, il pagamento online, i messaggi e la sua pagina pubblica.
-- Uno **Studio**, un **Ambulatorio** e un **Salone** propongono anche **Lezioni e appuntamenti** e **Carnet di sessioni**. Uno studio offre i suoi servizi prima come lezioni, un ambulatorio o un salone come appuntamenti ([Offerto come sessione](Guida-utente#offerto-come-sessione)).
-- Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](Guida-utente#lezioni)); la prenotazione di un singolo appuntamento non fa parte di questa versione. Con **Carnet di sessioni**, la cassa vende carnet, prove e sessioni singole ([Carnet e abbonamenti](Guida-utente#carnet-e-abbonamenti)); venderli in fattura o pagarli online non fa parte di questa versione.
+- Ogni tipo ha ciò che serve al primo giorno: servizi con categorie e prezzi, **Clienti fatturati**, fatture del mese e **Fatture singole**, **Note di credito sulle fatture**, **Gestione IVA**, **Acquisti** e **Scorte dalle spese**. **Studio**, **Ambulatorio**, **Salone** e **Impresa di servizi** hanno anche il pagamento online, i messaggi e una pagina pubblica.
+- **Studio**, **Ambulatorio** e **Salone** propongono anche **Lezioni e appuntamenti**, **Carnet di sessioni**, **Appuntamenti** e **Avvisi di sessione**; uno studio, inoltre, **Corsi su richiesta** e **Prenotazioni delle sale**. Uno studio offre i suoi servizi prima come lezioni, un ambulatorio o un salone come appuntamenti ([Offerto come sessione](Guida-utente#offerto-come-sessione)).
+- Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](Guida-utente#lezioni)), corsi interi, ognuno con il suo titolo, il suo numero di sessioni e il suo prezzo ([Un corso nell’orario](Guida-utente#un-corso-nellorario)), e, con **Appuntamenti**, un’ora libera ([Appuntamenti](Guida-utente#prenota-un-appuntamento)); può anche prenotare per un cliente ([Prenotare per un cliente](Guida-utente#prenotare-per-un-cliente)). Con **Carnet di sessioni**, vende carnet, prove e sessioni singole con la loro fattura ([Carnet e abbonamenti](Guida-utente#carnet-e-abbonamenti)).
+- **Libero professionista** e **Impresa di servizi** propongono anche **Preventivi ai clienti** e **Avanzamento dei servizi**. **Negozio** propone il magazzino, gli ordini e la cassa. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa.
 
 **Vedi anche:** [Che tipo di attività è? (Guida utente)](Guida-utente#che-tipo-di-attività-è) · [Attivare o disattivare interi processi](Guida-utente#attivare-o-disattivare-interi-processi)
 
@@ -145,7 +146,7 @@ Vuole vedere una configurazione intera per un’attività senza posti, dal tipo 
 **Da sapere**
 
 - L’ambulatorio dimostrativo mostra il risultato: tre anni di fatture mensili per i propri servizi, in euro con IVA tedesca, e una planimetria vuota.
-- Emettere fatture dentro DesKilo oggi funziona solo per Francia e Germania, e l’ambulatorio è in Germania.
+- Emettere fatture dentro DesKilo funziona per gli Stati membri dell’Unione europea, il Regno Unito, la Svizzera e il Canada, e l’ambulatorio è in Germania.
 - Nessun passo di questo elenco aspetta un posto: l’ambulatorio può fatturare dal primo giorno.
 
 **Vedi anche:** [Denaro e imposte](#denaro-e-imposte) · [Fatturare a mano o in automatico](#fatturare-a-mano-o-in-automatico)
@@ -391,7 +392,7 @@ Vuole che lo spazio sappia dove si trova. Queste quattro scelte determinano più
 
 **Da sapere**
 
-- L’app elenca molti paesi, ma l’emissione di fatture dentro DesKilo oggi funziona solo per la Francia e la Germania. Altrove conserva gli estratti conto ed emette le fatture fuori dall’app.
+- L’app elenca molti paesi, ma l’emissione di fatture dentro DesKilo funziona per gli Stati membri dell’Unione europea, il Regno Unito, la Svizzera e il Canada. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. Altrove conserva qui gli estratti conto ed emette le fatture fuori dall’app.
 - Ciò che ogni paese consente in questa versione, operazione per operazione (dichiarazione IVA, fatture elettroniche, la cassa), è nella [tabella di copertura per paese](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Una sede in un altro paese con la valuta dello spazio resta una sede di questo spazio; un’altra valuta la rende una casa, un’impresa a sé con le regole del suo paese: usi **Aggiungere una casa all’estero** (vedi [Organizzazione](Guida-utente#organizzazione-1)).
 - La lingua dello spazio non è la lingua della sua app, che si trova nelle sue impostazioni personali.
 
@@ -750,7 +751,7 @@ Fa 45 − 4 + 4 = 45 funzionalità attive. Il modello non porta alcuna identità
 
 **Destinatari:** Proprietario
 
-Affitta scrivanie ai membri e invia loro fatture ogni mese, in Francia o in Germania. Non esiste un modello già pronto, quindi questo profilo è un elenco di ciò che aggiungere all’insieme Essenziale, in quest’ordine. Tutto dipende a catena da **Scheda Finanze** e **Fatture**, che sono già attive.
+Affitta scrivanie ai membri e invia loro fatture ogni mese, in un paese per cui l’app emette fatture. Non esiste un modello già pronto, quindi questo profilo è un elenco di ciò che aggiungere all’insieme Essenziale, in quest’ordine. Tutto dipende a catena da **Scheda Finanze** e **Fatture**, che sono già attive.
 
 | N. | Attivi | Perché | Richiede |
 |---|---|---|---|
@@ -776,7 +777,7 @@ Poi aggiunga solo ciò che la riguarda:
 **Da sapere**
 
 - Prima della prima fattura, completi la sua identità legale e l’IVA. Veda [Identità legale e fatturazione](#la-sua-identità-legale-e-che-cosa-chiedere-al-commercialista).
-- L’emissione qui funziona solo per gli spazi in Francia e in Germania.
+- L’emissione qui funziona per gli spazi negli Stati membri dell’Unione europea, nel Regno Unito, in Svizzera e in Canada. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. Altrove conservi qui gli estratti conto ed emetta le fatture fuori dall’app.
 - Attivi queste funzionalità una alla volta ed emetta prima una fattura di prova in uno spazio di prova. Veda [L’ordine in cui attivare le cose](#lordine-in-cui-attivare-le-cose).
 
 **Vedi anche:** [Denaro e fatturazione](#denaro-e-imposte) · [Partire da un modello o da zero](#partire-da-un-modello-o-da-zero)
@@ -888,7 +889,7 @@ L’app ha dei controlli per alcune contraddizioni e nessuno per altre. Nella ta
 | Se ha… | Controllo nell’app | Lacuna che resta |
 |---|---|---|
 | **Fatture** attive, nessuna identità legale | L’emissione viene rifiutata, con **Completi questi dati prima dell'emissione** che elenca l’indirizzo mancante, il numero di partita IVA e così via. La necessità compare anche in **Configurazione di questo spazio**, come **L'identità legale e l'indirizzo dello spazio**, **Necessario prima di fatturare**, e nella Sua posta. | La funzionalità è attiva dal primo giorno, quindi nulla impedisce di invitare i membri e di gestire un mese prima che esista l’identità. |
-| Un paese diverso da Francia o Germania | L’emissione dice che il paese «deve essere Francia o Germania per emettere qui». | Nulla la avvisa quando sceglie il paese o attiva la fatturazione. |
+| Un paese fuori dall’Unione europea, dal Regno Unito, dalla Svizzera e dal Canada | L’emissione dice che il paese «deve essere uno Stato membro dell’Unione europea, il Regno Unito, la Svizzera o il Canada per emettere qui». Conservi qui gli estratti conto ed emetta le fatture fuori dall’app. | Nulla la avvisa quando sceglie il paese o attiva la fatturazione. |
 | Registrato ai fini IVA, nessuna aliquota in vigore | L’emissione viene rifiutata finché non è in vigore un’aliquota predefinita. La descrizione di **Gestione IVA** e l’avviso nella schermata dell’identità legale lo dicono. | Con **Gestione IVA** disattivata, la configurazione è nascosta mentre le aliquote memorizzate continuano ad applicarsi. Controlli le aliquote dopo averla disattivata. |
 | **Pagamenti online** attivi, nessun fornitore | Un nuovo pagamento online viene rifiutato quando la funzionalità è disattivata; il fornitore mancante compare in **Configurazione di questo spazio**. | Può attivarla senza un fornitore. Lo colleghi prima: [Fornitore di pagamenti](Guida-utente#il-fornitore-di-pagamento). |
 | **Modalità chiosco** attiva, nessun badge e nessun membro chiosco | **Badge RFID / NFC**, **Badge QR**, **Foto dei membri al chiosco** e **Accedi con un badge** non possono essere attivi senza di essa. | Nulla verifica che esista un membro chiosco o che sia stato emesso un badge. Veda [Gestire un tablet a muro](Guida-utente#modalità-chiosco-un-tablet-a-muro-per-il-check-in). |
@@ -941,7 +942,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 
 | Funzionalità | Che cosa aggiunge per i membri | Di che cosa ha bisogno | Chi configura |
 |---|---|---|---|
-| **Sedi** | Più indirizzi, ciascuno con la propria registrazione. | Almeno una sede | Proprietario |
+| **Sedi** | Più indirizzi, ciascuno con la propria registrazione, con o senza posti. | Almeno una sede | Proprietario |
 | **Eliminare spazi con cronologia** | I proprietari possono eliminare un posto che ha prenotazioni passate. | | Nessuno |
 | **Gli admin possono bloccare i posti** | Posti segnati come non prenotabili per manutenzione. | | Proprietario |
 | **Orari di lavoro** | La giornata lavorativa e la prenotazione a orario esatto. | | Proprietario |
@@ -1133,6 +1134,8 @@ Vuole che ogni ruolo detenga ciò che gli serve e nient’altro. È il principio
 | Persone | **Gestire i membri**, **Consultare i dati personali dei membri** |
 | Prenotazioni e luogo | **Gestire le prenotazioni degli altri**, **Operare il chiosco e i badge**, **Gestire sedi e modificare la planimetria** |
 | Denaro, lettura e approvazione | **Consultare le finanze dello spazio**, **Approvare le spese**, **Gestire servizi e pacchetti**, **Consultare gli accordi commerciali**, **Gestire gli accordi commerciali**, **Richiedere modifiche alle condizioni di pagamento**, **Esportare contabilità e dati** |
+| La cassa | **Organizzare le casse**, **Modificare un prezzo alla cassa**, **Approvare uno sconto oltre il limite alla cassa** |
+| Lezioni | **Vedere gli elenchi dei partecipanti delle lezioni**, **Registrare le presenze alle lezioni** |
 | Documenti e dati | **Gestire la libreria dei documenti**, **Consultare i dati dello spazio** |
 | I due lati di uno spazio | **Distribuire in sviluppo**, **Entrare nello spazio di produzione** |
 
@@ -1374,7 +1377,7 @@ Vuole essere certo che ogni richiesta per cui crea una regola possa ricevere una
 1. Apra [Regole di convalida](https://fdittgen-png.github.io/deskilo/#/validation) e legga ogni scheda personalizzata: «Tutti gli admin — qualsiasi 2» significa due persone.
 2. Apra [Membri e piani](https://fdittgen-png.github.io/deskilo/#/members). Conti i proprietari e gli amministratori attivi. Le persone in pausa o uscite non contano.
 3. Apra **Configurazione di questo spazio** in [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings). L’area **Ruoli e chi convalida le richieste** dice «Una regola richiede più validatori di quanti ne abbia questo spazio» quando ne conta troppo pochi. L’area diventa allora obbligatoria, qualunque sia il tipo di richiesta, e [Che cosa richiede la Sua attenzione](Guida-utente#cosa-ti-aspetta) la segnala.
-4. Apra [Eventi](https://fdittgen-png.github.io/deskilo/#/events). **In attesa della sua conferma** mostra ciò che attende, e una riga mostra «1/2 validazioni».
+4. Apra [Eventi](https://fdittgen-png.github.io/deskilo/#/events). **Da decidere** mostra ciò che attende, e una riga mostra «1/2 validazioni».
 
 **Da sapere**
 
@@ -1448,7 +1451,7 @@ Risponda a due domande: i membri Le pagano lo spazio e vuole che le fatture lega
 |---|---|---|
 | 1. Nessun denaro | Lo spazio è gratuito, oppure i membri sono amici che dividono l'affitto fuori dall'app | Lascia spente le funzioni economiche. I membri prenotano; nessuno riceve una fattura. |
 | 2. Estratti conto e pagamenti, fatture all'esterno | Ha già un commercialista o uno strumento di fatturazione, oppure lavora in un paese per cui DesKilo non può emettere fatture | I membri hanno un estratto conto mensile, Lei registra i pagamenti ricevuti ed esporta le cifre per il commercialista. Le fatture legali vengono prodotte altrove. |
-| 3. Fatture emesse da DesKilo | Si trova in Francia o in Germania ed sa se addebita l'IVA | DesKilo produce fatture firmate e numerate a partire dalle prenotazioni, con la Sua identità legale stampata. |
+| 3. Fatture emesse da DesKilo | Si trova nell'Unione europea, nel Regno Unito, in Svizzera o in Canada e sa se addebita l'IVA | DesKilo produce fatture firmate e numerate a partire dalle prenotazioni, con la Sua identità legale stampata. |
 
 **Passaggi**
 
@@ -1458,7 +1461,7 @@ Risponda a due domande: i membri Le pagano lo spazio e vuole che le fatture lega
 
 **Da sapere**
 
-- L'emissione di fatture nell'app esiste oggi per uno spazio in **Francia** o in **Germania**. In qualsiasi altro paese usi il percorso 2: gli estratti conto restano disponibili.
+- L'app emette fatture per uno spazio in uno Stato membro dell'**Unione europea**, nel **Regno Unito**, in **Svizzera** o in **Canada**. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. In qualsiasi altro paese usi il percorso 2: gli estratti conto restano disponibili e Lei emette le fatture fuori dall'app.
 - Il server rifiuta di emettere, e l'elenco **Completi questi dati prima dell'emissione** ne spiega il motivo, quando manca un dato o quando il trattamento non è gestito da DesKilo: vendite transfrontaliere, inversione contabile ed esportazioni vanno verificate ed emesse fuori dall'app con il Suo commercialista.
 - Anche una piccola impresa che non addebita l'IVA (franchise en base, Kleinunternehmer) emette qui le sue fatture: al posto dell'IVA riportano la dicitura prevista dalla legge.
 - Spegnere una funzione ferma le nuove operazioni di quel tipo; non cancella nulla.
@@ -1674,7 +1677,7 @@ Decide quando un pagamento è in ritardo e chi si occupa di sollecitare.
 **Passaggi**
 
 1. Attivi **Solleciti di pagamento** in [Funzionalità](Guida-utente#un-interruttore-di-funzionalità). Si trova sotto **Fatture**.
-2. Imposti il numero di livelli e i tempi nelle [Regole di sollecito](Guida-utente#regole-di-sollecito): giorni fino al primo sollecito, giorni tra un sollecito e l'altro.
+2. Imposti il numero di livelli e i tempi nelle [Regole di sollecito](Guida-utente#regole-di-sollecito): giorni per pagare prima del primo sollecito, giorni tra un sollecito e l'altro.
 3. Decida se i solleciti partono da soli: attivi **Solleciti automatici** nella stessa finestra (vedi [Solleciti automatici](Guida-utente#solleciti-automatici)); deve essere attiva anche la funzione **Solleciti di pagamento automatici**.
 
 **Da sapere**
@@ -1834,8 +1837,9 @@ La notifica push viene inviata solo per le cinque righe contrassegnate «push» 
 
 | Fonte | Evento | Chi viene informato | Canale | Che cosa può cambiare il membro |
 |---|---|---|---|---|
-| Regole di convalida | Una richiesta ha bisogno di una conferma | Le persone indicate dalla regola (flusso, **In attesa della sua conferma**); la push va solo al membro a cui la richiesta si riferisce, mai a chi l'ha fatta, quindi i convalidatori ricevono la push solo se sono quel membro. Testo: «Someone needs your confirmation.» | Flusso, campanella; push | Spegnere la push sul dispositivo |
-| Prenotazioni | Un amministratore rimuove o annulla una prenotazione | Il membro spostato e ogni amministratore e proprietario attivo, tranne chi ha agito. Testo: «A reservation was removed by an admin.» | Flusso; push | Spegnere la push sul dispositivo |
+| Regole di convalida | Una richiesta ha bisogno di una conferma | Le persone indicate dalla regola (flusso, **Da decidere**); la push va solo al membro a cui la richiesta si riferisce, mai a chi l'ha fatta, quindi i convalidatori ricevono la push solo se sono quel membro. Testo: «Someone needs your confirmation.» | Flusso, campanella; push | Spegnere la push sul dispositivo |
+| Prenotazioni | Un amministratore annulla la prenotazione di un'altra persona | Il membro spostato e ogni amministratore e proprietario attivo, tranne chi ha agito. Testo: «A reservation was removed by an admin.» | Flusso; push | Spegnere la push sul dispositivo |
+| Prenotazioni | Chi gestisce le prenotazioni cambia il posto o gli orari della prenotazione di un'altra persona | Il membro che la detiene. Testo: «Una delle sue prenotazioni è stata modificata.» | Flusso; push | Spegnere la push sul dispositivo |
 | Solleciti di pagamento | Una fattura è scaduta e scatta un livello di sollecito | Il membro a cui è intestata la fattura. La fattura di un proprietario arriva al proprietario stesso. Testo: «A payment reminder is waiting for you.» | Avviso nel flusso; push | Spegnere la push sul dispositivo |
 | Notifiche tra membri | Un nuovo messaggio | Messaggio diretto: il destinatario. Gruppo: i partecipanti tranne il mittente. Una conversazione silenziata da un membro resta muta per quel membro. Testo: «You have a new message.» | Messaggi, campanella; push | Silenziare, fissare o archiviare una conversazione; spegnere la push |
 | Menzioni nei messaggi | Un messaggio di gruppo nomina qualcuno | Le persone nominate, anche in una conversazione silenziata. Testo: «You were mentioned in a conversation.» | Messaggi; push | Spegnere la push |
@@ -1900,7 +1904,7 @@ Le notifiche push non arrivano con l'app da sole. Se gestisce il Suo spazio sull
 - Senza i passaggi da 1 a 4 non viene inviata alcuna push, qualunque cosa dicano gli interruttori. Il flusso, la campanella e i messaggi funzionano comunque.
 - L'elenco dettagliato è per l'operatore: vedi [Piattaforme](Guida-utente#deskilo-sui-suoi-dispositivi) e [Il Suo server](Guida-utente#gestire-il-proprio-server).
 - Il testo della push non contiene mai un nome né un orario: è voluto, per la riservatezza.
-- Associare il segreto push su ogni installazione: salvare prima lo stesso valore casuale privato in Vault come `deskilo_push_shared_secret`, poi come `PUSH_SHARED_SECRET` per la funzione push. Provare un messaggio e un sollecito dopo l’associazione. Senza il segreto, la funzione push accetta solo la credenziale di servizio: messaggi e solleciti non partono finché il segreto non è associato. Non copiare mai il segreto nell’app o nel file XML di configurazione.
+- Associare il segreto push su ogni installazione: salvare prima lo stesso valore casuale privato in Vault come `deskilo_push_shared_secret`, poi come `PUSH_SHARED_SECRET` per la funzione push. Provare un messaggio e un sollecito dopo l’associazione. Senza il segreto, la funzione push accetta solo la credenziale di servizio: la copia push di un messaggio o di un sollecito non parte finché il segreto non è associato. I messaggi e i solleciti stessi arrivano nel flusso, nella campanella e nell’elenco dei messaggi. Non copiare mai il segreto nell’app o nel file XML di configurazione.
 
 **Vedi anche:** [Notifiche push su questo dispositivo](Guida-utente#notifiche-push-su-questo-dispositivo)
 
@@ -1943,7 +1947,7 @@ Lo faccia in uno spazio di prova (vedi [una prova sicura](#una-prova-sicura-in-u
 
 1. Messaggio: dall'account del membro, scriva al proprietario in [Messaggi](https://fdittgen-png.github.io/deskilo/#/me?tab=messages). Sull'account del proprietario la campanella lo conta e la conversazione risulta non letta. La apra: il messaggio del membro mostra una conferma di lettura.
 2. Menzione: in una conversazione di gruppo, nomini il proprietario (la funzione di menzione della messaggistica deve essere attiva). Se la push è configurata, il telefono del proprietario mostra «You were mentioned in a conversation.»
-3. Decisione: come membro, chieda di eliminare una prenotazione passata (la funzione **Richieste di eliminazione prenotazioni** deve essere attiva). Il proprietario la vede sotto **In attesa della sua conferma** in [Eventi](https://fdittgen-png.github.io/deskilo/#/events); risponda e osservi come cambia il flusso del membro.
+3. Decisione: come membro, chieda di eliminare una prenotazione passata (la funzione **Richieste di eliminazione prenotazioni** deve essere attiva). Il proprietario la vede sotto **Da decidere** in [Eventi](https://fdittgen-png.github.io/deskilo/#/events); risponda e osservi come cambia il flusso del membro.
 4. Rimozione: come proprietario, rimuova una prenotazione futura del membro. Il flusso del membro la mostra e un telefono con la push mostra «A reservation was removed by an admin.»
 5. Promemoria: come membro, prenoti un posto che inizia fra circa 20 minuti (una prenotazione che inizia fra meno di 15 minuti non riceve alcun promemoria). Circa 15 minuti prima dell'inizio, il telefono del membro mostra il promemoria di check-in.
 6. Sollecito di pagamento: con **Solleciti di pagamento** attivi, attivi **Solleciti automatici** nelle regole di sollecito con un breve ritardo per il primo sollecito, emetta una fattura di prova con un termine di pagamento, attenda che il ritardo passi, poi apra Finanze come proprietario o comproprietario; il flusso del membro mostra l'avviso.
@@ -2239,7 +2243,7 @@ Vuole sapere quali Suoi errori l'app Le segnalerà e dove lo farà, così da gua
 | La riga che blocca una prima prenotazione | Le aree che l'elenco segna **Necessario per una prima prenotazione**: un fuso orario, una valuta, un giorno della settimana aperto, un posto, membri che possiedono **Prenotare e usare le prenotazioni** (un nuovo spazio non concede loro nulla) e, quando una regola di convalida di qualsiasi tipo chiede più convalidatori di quanti ce ne siano, quei convalidatori. Il resto è facoltativo e si può mettere da parte con **Più avanti**. | **Prima che qualcuno possa prenotare qui**, nella scheda Primi passi di [Prenota](https://fdittgen-png.github.io/deskilo/#/reserve) |
 | La riga che blocca una prima fattura | Con **Fatture** attiva, l'identità legale e l'indirizzo dello spazio. Senza di essi non si può emettere alcuna fattura, quindi l'area non si può mettere da parte. | **Configurazione di questo spazio**: l'area **L'identità legale e l'indirizzo dello spazio**, segnata **Necessario prima di fatturare**; finché è il passo successivo, il titolo della scheda dice «Prima di fatturare: …» |
 | Ciò che le Sue funzioni richiedono ancora in locale | Dati bancari, un fornitore di pagamenti online, un account di fatturazione elettronica, una sede. L'identità legale non compare qui: con **Fatture** attiva è un'area a sé (sopra). | La stessa scheda, area **Dati richiesti dalle funzioni (identità, banca, piattaforme)**, con **Configura** e **Consigliato** |
-| La protezione delle fatture | Una fattura viene rifiutata finché non è completa: l'indirizzo dello spazio, la sua partita IVA, un paese tra Francia e Germania, una base giuridica per un'esenzione, nome, indirizzo e partita IVA del membro quando si applica l'inversione contabile, un'aliquota IVA in vigore, una spiegazione per ogni riga fatturata allo 0 %. Le fatture transfrontaliere, con inversione contabile, di esportazione ed esenti vengono rifiutate: le emetta fuori dall'app. | **Completi questi dati prima dell'emissione**, con l'elenco delle voci mancanti |
+| La protezione delle fatture | Una fattura viene rifiutata finché non è completa: l'indirizzo dello spazio, la sua partita IVA, un paese per cui l'app emette fatture, una base giuridica per un'esenzione, nome, indirizzo e partita IVA del membro quando si applica l'inversione contabile, un'aliquota IVA in vigore, una spiegazione per ogni riga fatturata allo 0 %. Le fatture transfrontaliere, con inversione contabile, di esportazione ed esenti vengono rifiutate: le emetta fuori dall'app. | **Completi questi dati prima dell'emissione**, con l'elenco delle voci mancanti |
 | La protezione dei pagamenti online | Con **Pagamenti online** spento, il server rifiuta un nuovo pagamento online. Uno già aperto si conclude comunque. | Le schermate dei pagamenti (la riga della funzione non riporta alcuna nota in proposito) |
 | La protezione delle convalide | **Validazioni richieste** in numero superiore alle persone disponibili, per qualsiasi tipo di richiesta. | **Validatori idonei insufficienti.** nell'editor della regola; «Una regola richiede più validatori di quanti ne abbia questo spazio» nell'elenco di prontezza, dove **Ruoli e chi convalida le richieste** diventa allora obbligatoria |
 | Il blocco di valuta e paese | Quando lo spazio ha emesso un documento o registrato denaro, il server rifiuta qualsiasi cambio di **Valuta** o **Paese**, dal modulo delle impostazioni, da un'importazione o da qualsiasi altro punto. Il fuso orario non è bloccato. | «La valuta e il paese sono fissati non appena lo spazio ha emesso un documento o registrato denaro. Non è stato salvato nulla.» quando salva [Spazio](https://fdittgen-png.github.io/deskilo/#/workspace-settings) |
@@ -2266,7 +2270,7 @@ Vuole l'elenco onesto di ciò che resta a Suo carico. Sono configurazioni che l'
 
 | Errore | Perché nulla lo ferma | Come evitarlo |
 |---|---|---|
-| Scegliere un paese diverso da Francia o Germania e aspettarsi delle fatture | L'app offre molti paesi e aliquote IVA, ma emette fatture solo per Francia e Germania. Nulla lo dice quando sceglie il paese. | Deciderlo prima di promettere una fattura ai membri. Altrove, tenga gli estratti conto nell'app ed emetta le fatture all'esterno. |
+| Scegliere un paese fuori dall'Unione europea, dal Regno Unito, dalla Svizzera e dal Canada e aspettarsi delle fatture | L'app offre più paesi e aliquote IVA di quelli per cui emette fatture. In Spagna, Italia, Polonia e Romania emette quando la piattaforma nazionale di fatturazione è aperta per la Sua impresa. Nulla lo dice quando sceglie il paese. | Deciderlo prima di promettere una fattura ai membri. Altrove, tenga gli estratti conto nell'app ed emetta le fatture all'esterno. |
 | Essere soggetti a IVA senza alcuna aliquota in vigore | L'emissione viene rifiutata, ma solo alla prima fattura. La descrizione di **Gestione IVA** e l'avviso nella schermata dell'identità legale lo dicono; nulla La ferma prima. Con **Gestione IVA** spenta, la configurazione è nascosta ma le aliquote memorizzate continuano ad applicarsi. | Aggiungere l'aliquota in [IVA](https://fdittgen-png.github.io/deskilo/#/vat) prima della prima chiusura mensile ed eseguire una fattura di prova. |
 | **Pagamenti online** attivi senza fornitore | Può attivarli; il fornitore mancante compare solo come voce nell'elenco di prontezza. | Collegare prima il fornitore, poi attivare. |
 | **Fatture** attive senza identità legale | La funzione è attiva fin dal primo giorno. L'elenco di prontezza segna l'identità **Necessario prima di fatturare** e la Sua posta la segnala, ma nulla Le impedisce di invitare membri e far girare un mese; il rifiuto arriva al momento dell'emissione. | Compilare l'identità prima di dire ai membri che verranno fatturati. |
@@ -2360,7 +2364,7 @@ Vuole un'abitudine breve che mantenga coerente lo spazio, in dieci minuti a fine
 **Passaggi**
 
 1. Apra **Configurazione di questo spazio**. Ogni area indica ancora **Pronto**, oppure **Non necessario qui**, oppure è messa da parte di proposito.
-2. Apra [Eventi](https://fdittgen-png.github.io/deskilo/#/events). **In attesa della sua conferma** è vuoto o piccolo, e nessun membro è **In attesa** da più di un giorno o due.
+2. Apra [Eventi](https://fdittgen-png.github.io/deskilo/#/events). **Da decidere** è vuoto o piccolo, e nessun membro è **In attesa** da più di un giorno o due.
 3. Riconti la squadra. Chi se n'è andato o è stato sospeso può lasciare una regola scoperta. Vedi [Evitare richieste che attendono per sempre](#evitare-richieste-che-attendono-per-sempre).
 4. Chiuda il mese: i giorni di chiusura sono inseriti, l'assistente di chiusura mensile è stato eseguito, i solleciti di pagamento sono partiti (in automatico ogni mattina, oppure all'apertura di Finanze dove il database non ha lo scheduler). Vedi [L'assistente di chiusura mensile](Guida-utente#lassistente-di-chiusura-mensile).
 5. Faccia l'esportazione dei dati e apra **Funzionalità** per verificare che, dopo le modifiche del mese, nessun processo richieda attenzione.
@@ -2585,7 +2589,7 @@ Fa la prima fattura, in due lingue, nello spazio di prova, con il commercialista
 
 **Da sapere**
 
-- L'app emette fatture solo per Francia e Germania. Rifiuta di emettere quando manca un elemento essenziale e indica che cosa manca.
+- L'app emette fatture negli Stati membri dell'Unione europea, nel Regno Unito, in Svizzera e in Canada; altrove conservi qui gli estratti conto ed emetta le fatture fuori dall'app. Rifiuta di emettere quando manca un elemento essenziale e indica che cosa manca.
 - Le fatture in uno spazio di prova portano una filigrana che lo dichiara.
 
 > **Attenzione** Dopo la prima fattura emessa nello spazio reale, la fattura è congelata, il suo numero non può essere riutilizzato e quel mese è bloccato per il membro. Le correzioni passano da un annullamento, una nota di credito o un rimborso.

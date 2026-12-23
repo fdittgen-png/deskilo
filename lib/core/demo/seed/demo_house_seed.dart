@@ -33,7 +33,7 @@ Map<String, bool> _houseFlags() {
   return {
     ...fresh,
     ...proposalFor(
-      profile: demoNoPlacesProfile,
+      profile: demoKindProfile('service'),
       raw: resolveEnabledFeatures(fresh),
       country: demoHouseCountry,
     ).flags,

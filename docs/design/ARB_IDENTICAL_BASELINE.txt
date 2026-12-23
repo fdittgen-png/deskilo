@@ -247,6 +247,7 @@ es myBusinessesFacePersonal
 es payFieldClientId
 es paymentBicLabel
 es paymentInstructionsIbanTitle
+es paymentMethodCheque
 es paymentMethodLydia
 es paymentMethodPaypal
 es paymentMethodTwint

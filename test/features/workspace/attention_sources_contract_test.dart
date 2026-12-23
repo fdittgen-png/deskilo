@@ -33,16 +33,20 @@ import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
+import 'package:deskilo/features/money/domain/price_units.dart';
 import 'package:deskilo/features/money/domain/purchase_approval_reads.dart';
+import 'package:deskilo/features/money/domain/rental_charges.dart';
 import 'package:deskilo/features/money/domain/settlement_fetch.dart';
 import 'package:deskilo/features/money/providers/accounting_connection_providers.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart'
     show bankStatementsProvider;
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
+import 'package:deskilo/features/money/providers/customer_rentals_providers.dart';
 import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
 import 'package:deskilo/features/money/providers/finance_overview_provider.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
+import 'package:deskilo/features/money/providers/rental_charge_providers.dart';
 import 'package:deskilo/features/money/providers/settlement_review_providers.dart';
 import 'package:deskilo/features/money/providers/vat_declaration_providers.dart';
 import 'package:deskilo/features/profile/application/privacy_admin.dart';
@@ -62,6 +66,7 @@ import 'package:deskilo/features/workspace/domain/setup_status.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/attention_lines.dart';
+import 'package:deskilo/features/workspace/providers/attention_changes.dart';
 import 'package:deskilo/features/workspace/providers/attention_providers.dart';
 import 'package:deskilo/features/workspace/providers/attention_sources.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -111,6 +116,23 @@ class _Fixture {
   /// How many things wait in the "waiting" case.
   int get n => shape == _Shape.single ? 1 : 3;
 }
+
+/// A rental of the customer number [i] that no invoice has taken, for two hours from [startsAt].
+RentalToInvoice _rental(int i, DateTime startsAt) => RentalToInvoice(
+  chargeId: 'charge-$i',
+  reservationId: 'rental-$i',
+  memberId: 'customer-$i',
+  customer: 'Customer $i',
+  place: 'Room 1',
+  startsAt: startsAt,
+  endsAt: startsAt.add(const Duration(hours: 2)),
+  unit: PriceUnit.hour,
+  units: 2,
+  unitFeeCents: 600,
+  amountCents: 1200,
+  vatPercent: 20,
+  currency: 'EUR',
+);
 
 final _fixtures = <String, _Fixture>{
   'events': _Fixture(
@@ -237,6 +259,24 @@ final _fixtures = <String, _Fixture>{
           open: const <OpenInvoiceEntry>[],
           unchecked: const <String>{},
         ),
+      ),
+    ],
+  ),
+  'rentals': _Fixture(
+    _Shape.count,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+        clock: FixedClock(_now),
+      ),
+      mayInvoiceRentalsProvider.overrideWithValue(true),
+      rentalsToInvoiceProvider.overrideWith(
+        (ref, id) async => [
+          for (var i = 0; i < n; i++) _rental(i, _since(i)),
+          // still to come: not waiting
+          if (n == 0) _rental(n, _now.add(const Duration(days: 3))),
+        ],
       ),
     ],
   ),
@@ -902,6 +942,25 @@ class _Refusals extends ClosedPageNotices {
 void main() {
   test('every registered source has a fixture, and every fixture a source', () {
     expect({for (final s in _registered()) s.id}, _fixtures.keys.toSet());
+  });
+
+  test('a change on another device reaches every source, or the source is named here as one without', () {
+    final container = ProviderContainer(overrides: standardTestOverrides());
+    addTearDown(container.dispose);
+    // The app hears nothing when these change elsewhere, so the number in the menu is up to five minutes behind for
+    // them. A new source belongs into _attentionTables (lib/app/attention_wiring.dart) when a table does report on it.
+    expect(container.read(unheardSourcesProvider), {
+      'settlementReviews',
+      'eInvoiceInbox',
+      'accountingConnections',
+      'stockCounts',
+      'stockCountTasks',
+      'stockTransfers',
+      'rightsRequests',
+      'linkRequests',
+      'assistantAccess',
+      'lostBookings',
+    });
   });
 
   for (final source in _registered()) {

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// On a practitioner's record: the customer the rooms they hire for their own clients are invoiced to, and the way to
-// choose another. Shown to whoever issues invoices while rooms are hired out; without a customer the practitioner cannot
+// On a practitioner's record, and in the details of a room they hire: the customer the rooms they hire for their own
+// clients are invoiced to, and the way to choose another. Shown to whoever issues invoices while rooms are hired out; without a customer the practitioner cannot
 // reserve a room for their own clients, and the card says so.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +10,8 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/customer_name_text.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/refusal_text.dart';
@@ -44,7 +46,7 @@ class SessionRoomHireCustomerCard extends ConsumerWidget {
     }
     final l10n = context.l10n;
     final links = ref.watch(roomHireCustomersProvider(workspaceId));
-    final customers = ref.watch(billingCustomersProvider(workspaceId));
+    final customers = ref.watch(billingCustomersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     return Card(
       key: ValueKey('room-hire-customer-$practitionerId'),
       child: Padding(

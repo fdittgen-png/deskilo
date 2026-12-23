@@ -12,10 +12,11 @@
 //
 // "Today" is the issuing business's calendar day (#3285's decision): the
 // caller passes the business zone's wall clock, and lateness is #3285's one
-// rule — the due day itself is late (`calendarDaysBetween(today, due) <= 0`).
+// rule — late from the day after the due day (`invoice_due.dart`).
 import 'package:meta/meta.dart';
 
 import '../../../core/time/calendar_days.dart';
+import '../domain/invoice_due.dart';
 
 /// Where an invoice stands, as the server and the journey have it.
 enum ReceivableStage {
@@ -143,8 +144,8 @@ class Receivable {
   /// leave the invoice to the owner ("Set a due date").
   final bool dueDateSet;
 
-  /// The customer said they paid (a pending payment event they recorded);
-  /// another administrator confirms it or says it was not received.
+  /// The customer said they paid (a pending payment event they recorded), and
+  /// the person reading confirms it or says it was not received.
   final bool paymentDeclared;
 
   /// That declaration's event, which Confirm and Not received decide.
@@ -160,7 +161,8 @@ class Receivable {
   /// this invoice: the issuer matches it.
   final bool paymentToMatch;
 
-  /// A match or a write-off waits for its second approval (its quorum).
+  /// A payment, a match or a write-off waits for a second person, and the
+  /// person reading is not the one asked for it here.
   final bool awaitingSecondApproval;
 
   /// #4959 -- its payment was matched under a resolution this app does not know: what it still owes is not known, so
@@ -217,12 +219,10 @@ class Receivable {
   int? daysToDue(DateTime today) =>
       dueOn == null ? null : calendarDaysBetween(today, dueOn!);
 
-  /// Outstanding and its due day reached on [today] (#3285: the due day
-  /// itself is late).
-  bool isLateOn(DateTime today) {
-    final days = daysToDue(today);
-    return isOutstanding && days != null && days <= 0;
-  }
+  /// Outstanding and past its due day on [today]; the due day itself is not
+  /// late.
+  bool isLateOn(DateTime today) =>
+      isOutstanding && dueOn != null && isOverdueOn(dueOn!, today);
 }
 
 /// The words an invoice's status is said in (#3587's final list; the screen
@@ -264,8 +264,8 @@ enum InvoiceStatusKind {
 }
 
 /// An invoice's status: its kind, the number its sentence names (days for
-/// dueIn and the late kinds, the open amount for partlyPaid, the paid one for
-/// settledWithCredit; 0 otherwise) and the reminder level for
+/// dueIn and the late kinds, the open amount for partlyPaid and for a partly
+/// paid dueToday, the paid one for settledWithCredit; 0 otherwise) and the reminder level for
 /// [InvoiceStatusKind.lateReminderSent].
 @immutable
 class InvoiceStatus {
@@ -334,7 +334,8 @@ InvoiceStatus invoiceStatusOf(Receivable r, DateTime today) {
   }
   if (r.onHold) return const InvoiceStatus(InvoiceStatusKind.onHold);
   final days = r.daysToDue(today);
-  if (days != null && days <= 0) {
+  final due = days == null ? null : dueStateOf(days);
+  if (days != null && due == DueState.late) {
     if (r.remindersExhausted) {
       return InvoiceStatus(InvoiceStatusKind.lateEveryReminderSent, -days);
     }
@@ -347,14 +348,21 @@ InvoiceStatus invoiceStatusOf(Receivable r, DateTime today) {
     }
     return InvoiceStatus(InvoiceStatusKind.late, -days);
   }
+  // Said before "partly paid", as lateness is: today is the last day in time.
+  // What is left of a partly paid one goes with it, so the words say both.
+  if (due == DueState.dueToday && r.dueDateSet) {
+    return InvoiceStatus(
+      InvoiceStatusKind.dueToday,
+      r.stage == ReceivableStage.partlyPaid ? r.openMinor : 0,
+    );
+  }
   if (r.stage == ReceivableStage.partlyPaid) {
     return InvoiceStatus(InvoiceStatusKind.partlyPaid, r.openMinor);
   }
   if (days == null || !r.dueDateSet) {
     return const InvoiceStatus(InvoiceStatusKind.noDueDate);
   }
-  if (days > 0) return InvoiceStatus(InvoiceStatusKind.dueIn, days);
-  return const InvoiceStatus(InvoiceStatusKind.dueToday);
+  return InvoiceStatus(InvoiceStatusKind.dueIn, days);
 }
 
 /// The one action a document's line offers.
@@ -366,6 +374,9 @@ enum InvoiceAction {
   match,
   payOutRefund,
   fix,
+
+  /// A payment of the invoice is recorded on its page.
+  receivePayment,
 }
 
 /// Whether reminders go out by themselves or are shared by hand
@@ -383,7 +394,9 @@ bool reminderToShare(Receivable r, ReminderMode mode) =>
     !r.awaitingCustomerConfirmation &&
     !r.remindersExhausted;
 
-/// The one action of [r] on [today] (everything else is under "More").
+/// The one action of [r] on [today] (everything else is under "More"); the
+/// page adds the payment and the reminder to it, [pageActionsOf].
+@visibleForTesting
 InvoiceAction actionOf(Receivable r, DateTime today, ReminderMode mode) {
   final status = invoiceStatusOf(r, today);
   return switch (status.kind) {
@@ -395,6 +408,30 @@ InvoiceAction actionOf(Receivable r, DateTime today, ReminderMode mode) {
     _ when reminderToShare(r, mode) => InvoiceAction.shareReminder,
     _ => InvoiceAction.open,
   };
+}
+
+/// The buttons of [r]'s page on [today], the main one first. What came in or
+/// was refused is dealt with first; then a payment is received while something
+/// is due and none waits; the reminder comes last and only once it is late.
+/// [mayIssue] is the right to issue invoices, which records payments too.
+List<InvoiceAction> pageActionsOf(
+  Receivable r,
+  DateTime today,
+  ReminderMode mode, {
+  required bool mayIssue,
+}) {
+  final first = switch (actionOf(r, today, mode)) {
+    // The last two are placed below; an open document has no button of its own.
+    InvoiceAction.issue || InvoiceAction.open || InvoiceAction.shareReminder => null,
+    final action => action,
+  };
+  // A payment to match does not wait for anybody: another one may come in.
+  final waits = r.paymentDeclared || r.awaitingSecondApproval || r.awaitingCustomerConfirmation;
+  return [
+    ?first,
+    if (mayIssue && r.isOutstanding && r.openMinor > 0 && !waits) InvoiceAction.receivePayment,
+    if (first == null && reminderToShare(r, mode) && r.isLateOn(today)) InvoiceAction.shareReminder,
+  ];
 }
 
 /// Amounts per currency and how many invoices they come from.

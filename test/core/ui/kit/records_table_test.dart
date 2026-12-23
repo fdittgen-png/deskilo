@@ -84,6 +84,7 @@ class _HostState extends State<_Host> {
       ),
     ],
     searchText: (r) => r.name,
+    nameOf: (r) => r.name,
     chips: [RecordChip(id: 'late', label: 'Late', keeps: (r) => r.late)],
     amountOf: (r) => (currency: r.currency, minor: r.cents),
     formatAmount: (c, m) => '$m $c',
@@ -124,6 +125,12 @@ Future<void> _pump(
 }) async {
   SharedPreferences.setMockInitialValues({});
   await pumpApp(tester, Scaffold(body: host), size: size);
+  await tester.pumpAndSettle();
+}
+
+/// Waits for the table to settle after the person's [act].
+Future<void> _settled(WidgetTester tester, Future<void> act) async {
+  await act;
   await tester.pumpAndSettle();
 }
 
@@ -398,6 +405,79 @@ void main() {
     expect(_k('records-empty'), findsOneWidget);
   });
 
+  testWidgets('a row\'s menu says whose actions it holds', (tester) async {
+    await _pump(tester, const _Host(rows: [_a, _b]));
+    expect(find.byTooltip('More actions for Ada'), findsOneWidget);
+    expect(find.byTooltip('More actions for Bruno'), findsOneWidget);
+  });
+
+  testWidgets('the first action is always there for a finger', (tester) async {
+    _Rec? reminded;
+    await _pump(
+      tester,
+      _Host(rows: const [_a, _b], onAction: (r) => reminded = r),
+    );
+    expect(find.byTooltip('Remind'), findsNWidgets(2));
+    await _settled(tester, tester.tap(find.byTooltip('Remind').last));
+    expect(reminded, _b);
+  });
+
+  testWidgets('with a mouse the first action comes with the hover', (
+    tester,
+  ) async {
+    final mouse = await connectMouse(tester);
+    await _pump(tester, const _Host(rows: [_a, _b]));
+    expect(find.byTooltip('Remind'), findsNothing);
+    await hoverOver(tester, mouse, _k('records-row-a'));
+    expect(find.byTooltip('Remind'), findsOneWidget);
+  });
+
+  testWidgets('the filter keeps its name with text in it, and a button '
+      'clears it', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await _pump(tester, const _Host(rows: [_a, _b, _c]));
+    String name() => tester
+        .getSemantics(
+          find.descendant(
+            of: _k('records-filter'),
+            matching: find.byType(EditableText),
+          ),
+        )
+        .label;
+    expect(name(), 'Filter');
+    expect(_k('records-filter-clear'), findsNothing);
+    await _settled(tester, tester.enterText(_k('records-filter'), 'chi'));
+    expect(name(), 'Filter');
+    expect(_order(tester), ['Chiara']);
+    await _settled(tester, tester.tap(find.byTooltip('Clear the text')));
+    expect(_order(tester), ['Ada', 'Bruno', 'Chiara']);
+    semantics.dispose();
+  });
+
+  testWidgets('the footer of a filtered table names the filter, and Show all '
+      'takes it away', (tester) async {
+    await _pump(tester, const _Host(rows: [_a, _b, _c]));
+    expect(find.text('3 shown'), findsOneWidget);
+    expect(find.text('Show all'), findsNothing);
+    await _settled(tester, tester.enterText(_k('records-filter'), 'ada'));
+    expect(find.text('1 of 3 shown · filter: ada ·'), findsOneWidget);
+    await _settled(tester, tester.tap(find.text('Show all')));
+    expect(_order(tester), ['Ada', 'Bruno', 'Chiara']);
+    expect(find.text('3 shown'), findsOneWidget);
+
+    // A chip hides rows as well: the footer names it, and Show all lifts it.
+    await _settled(tester, tester.tap(_k('records-chip-late')));
+    expect(find.text('2 of 3 shown · filter: Late ·'), findsOneWidget);
+    await _settled(tester, tester.tap(find.text('Show all')));
+    expect(find.text('3 shown'), findsOneWidget);
+
+    // Both names have an a: nothing is hidden, so nothing is offered back.
+    await _pump(tester, const _Host(rows: [_a, _c]));
+    await _settled(tester, tester.enterText(_k('records-filter'), 'a'));
+    expect(find.text('2 shown'), findsOneWidget);
+    expect(find.text('Show all'), findsNothing);
+  });
+
   testWidgets('at 390 the same rows are cards', (tester) async {
     await _pump(
       tester,
@@ -435,8 +515,7 @@ void main() {
     await _pump(tester, const _Host(rows: [_a]));
     double height() => tester.getSize(_k('records-row-a')).height;
     expect(height(), lessThan(kMinInteractiveDimension));
-    await tester.tap(_k('records-row-a'));
-    await tester.pumpAndSettle();
+    await _settled(tester, tester.tap(_k('records-row-a')));
     expect(height(), greaterThanOrEqualTo(kMinInteractiveDimension));
   });
 

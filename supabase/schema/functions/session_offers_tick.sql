@@ -49,6 +49,10 @@ begin
              cancelled_at = now(), cancelled_late = false
        where id = v_b.id;
       perform public.session_entitlement_give_back(v_s.workspace_id, v_b.id);
+      perform public.session_enrolment_follow(v_b.enrolment_id, 'business');
+      if public.session_course_keeps_invoice(v_b.id) then
+        v_b.paid_kind := null;
+      end if;
       perform public.session_notice(v_b, 'session_called_off', v_s.id::text);
     end loop;
     v_called := v_called + 1;

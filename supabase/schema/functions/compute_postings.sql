@@ -168,11 +168,29 @@ begin
       select inv.id, inv.number, inv.currency, inv.total_cents, inv.vat_totals,
              (case when x.resolution = 'refunded' and inv.total_cents < 0 and x.paid_cents > 0
                    then -x.paid_cents else x.paid_cents end)::bigint as paid,
+             (case when x.resolution = 'refunded' and inv.total_cents < 0
+                   then least(coalesce((select sum(r.amount_cents) from public.credit_note_refunds r
+                                         where r.invoice_id = inv.id and r.status = 'confirmed'), 0) - abs(x.paid_cents), 0)
+                   when inv.total_cents < 0 then x.paid_cents - public.invoice_paid_from_kept_credit_cents(inv.id)
+                   else 0 end)::bigint as bank, -- its receipts are rows of their own, below
+             x.writeoff_cents,
              x.matched_at, x.writeoff_at,
              public.provider_receipt_split(inv.id, x.payment_ledger_id, x.paid_cents) as clearing
         from public.invoices inv
         join public.invoice_matches x on x.invoice_id = inv.id and x.status = 'confirmed'
        where inv.workspace_id = p_workspace_id
+         and (inv.site_id = p_issuer_site_id or (inv.site_id is null and v_default))
+         and inv.voided_at is null and coalesce(inv.kind, '') <> 'settlement'
+    ), refunds as (
+      select inv.id, inv.number, inv.currency, inv.total_cents, inv.vat_totals, -r.amount_cents::bigint as paid,
+             -r.amount_cents::bigint as bank, null::bigint as writeoff_cents,
+             r.paid_at as matched_at, null::timestamptz as writeoff_at, '[]'::jsonb as clearing,
+             -- numbered as they were recorded, so a later part with an earlier day leaves the others their numbers
+             row_number() over (partition by r.invoice_id order by r.created_datetime, r.id) as part
+        from public.credit_note_refunds r
+        join public.invoices inv on inv.id = r.invoice_id
+        join public.invoice_matches x on x.invoice_id = inv.id and x.status = 'confirmed' and x.resolution = 'refunded'
+       where r.workspace_id = p_workspace_id and r.status = 'confirmed' and r.way is distinct from 'credit'
          and (inv.site_id = p_issuer_site_id or (inv.site_id is null and v_default))
          and inv.voided_at is null and coalesce(inv.kind, '') <> 'settlement'
     ), alloc as (
@@ -181,6 +199,7 @@ begin
                             x.paid_cents - coalesce(sum(s.total) over (
                               partition by st.id order by s.n rows between unbounded preceding and 1 preceding), 0)),
                       0)::bigint as paid,
+             0::bigint as bank, null::bigint as writeoff_cents,
              x.matched_at, x.writeoff_at, '[]'::jsonb as clearing
         from public.invoices st
         join public.invoice_matches x on x.invoice_id = st.id and x.status = 'confirmed'
@@ -190,16 +209,31 @@ begin
         join public.invoices src on src.id = s.invoice_id
        where st.workspace_id = p_workspace_id and st.kind = 'settlement' and st.voided_at is null
     )
-    select * from own union all select * from alloc where paid > 0
+    , receipts as (
+      -- one receipt per payment that moved money, on its day; a grouping's are spread over its invoices
+      select inv.id, inv.number, inv.currency, inv.total_cents, inv.vat_totals, r.cents as paid, r.cents as bank, 0::bigint as writeoff_cents,
+             r.paid_at as matched_at, null::timestamptz as writeoff_at, r.clearing, r.part, r.facts
+        from public.invoice_receipts(p_workspace_id, p_from, p_to) r
+        join public.invoices inv on inv.id = r.invoice_id
+       where r.cents <> 0
+         and (r.grouped or (inv.total_cents >= 0 and (inv.site_id = p_issuer_site_id or (inv.site_id is null and v_default))))
+    )
+    select own.*, 1::bigint as part, null::jsonb as facts from own union all select refunds.*, null::jsonb from refunds union all select * from receipts
+    union all select alloc.*, 1::bigint, null::jsonb from alloc where paid > 0
   loop
     v_day := public.posting_day(m.matched_at, v_tz, v_utc_days);
-    if v_day between p_from and p_to and m.paid <> 0 then
-      v_postings := v_postings || public.posting_bank_entry(p_workspace_id, m.id, public.posting_entry('bank',
-        case when m.paid < 0 then 'refund' else 'receipt' end, v_day, m.id, m.number, m.currency,
-        public.provider_clearing_lines(p_issuer_site_id, v_day, m.paid, m.clearing)
-        || public.posting_line(p_issuer_site_id, 'customers', null, v_day, m.paid, false)));
+    if v_day between p_from and p_to and m.bank <> 0 then
+      v_postings := v_postings || (select case when m.facts is null then public.posting_bank_entry(p_workspace_id, m.id, y.entry)
+                                               else jsonb_build_array((y.entry -> 0) || m.facts) end from (select public.posting_entry('bank',
+        case when m.bank < 0 then 'refund' else 'receipt' end, v_day, m.id, m.number, m.currency,
+        public.provider_clearing_lines(p_issuer_site_id, v_day, m.bank, m.clearing)
+        || public.posting_line(p_issuer_site_id, 'customers', null, v_day, m.bank, false)) as entry) y);
+      -- a further part says which one it is; every other entry stays as it was
+      if m.part > 1 then
+        v_postings := jsonb_set(v_postings, '{-1,part}', to_jsonb(m.part));
+      end if;
     end if;
-    v_rest := m.total_cents - m.paid;
+    v_rest := coalesce(m.writeoff_cents, m.total_cents - m.paid);
     v_day := public.posting_day(m.writeoff_at, v_tz, v_utc_days);
     if v_day between p_from and p_to and v_rest > 0 then
       v_lines := '[]'::jsonb;
@@ -435,7 +469,7 @@ begin
                select jsonb_agg(l order by n) from jsonb_array_elements(p -> 'lines') with ordinality z(l, n)
                 where not l ? 'blocked'), '[]'::jsonb))
              order by (p ->> 'date'), array_position(array['sales', 'bank', 'purchases', 'other'], p ->> 'journal'),
-                      (p ->> 'document_number'))
+                      (p ->> 'document_number'), coalesce((p ->> 'part')::bigint, 1))
         from jsonb_array_elements(v_postings) p), '[]'::jsonb),
     'blockers', coalesce((select jsonb_agg(v order by k) from jsonb_each(v_blockers) e(k, v)), '[]'::jsonb));
 end;

@@ -16,6 +16,7 @@ import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/trace/trace_logger.dart';
 import '../../core/ui/app_snack.dart';
+import '../../core/ui/kit/skeleton.dart';
 import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/domain/session_timetable.dart';
@@ -210,6 +211,34 @@ class PlannerDraftPanel extends ConsumerWidget {
             child: Text(l10n.sessionPlannerDiscard),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The place of the draft's line below the grid while what it says is read: as high as [PlannerDraftPanel] without
+/// changes, with nothing to press.
+class PlannerDraftWaiting extends StatelessWidget {
+  const PlannerDraftWaiting({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Material(
+      key: const ValueKey('planner-draft-waiting'),
+      color: theme.colorScheme.surfaceContainerLow,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
+        child: Row(children: [
+          Icon(Icons.edit_calendar_outlined, color: theme.colorScheme.onSurfaceVariant),
+          const SizedBox(width: AppSpacing.sm),
+          const Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: SkeletonLine())),
+          OutlinedButton.icon(
+            icon: const Icon(Icons.copy_all_outlined),
+            label: Text(context.l10n.sessionPlannerCopyWeek),
+            onPressed: null,
+          ),
+        ]),
       ),
     );
   }

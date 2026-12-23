@@ -27,7 +27,6 @@ const NET = 11500;
 const VAT = 2300;
 const INVOICE = 13800;
 
-const FINDS_RENT = 'finds the rent that is not invoiced yet';
 // What the invoices are to say of rent that is on no invoice yet: "Atelier Plume · 2 rentals · €138.00 incl. VAT".
 const OPEN_RENT = '2 rentals';
 
@@ -48,10 +47,10 @@ async function addParking(owner, t) {
   });
 }
 
-/** Opens the rental prices. */
-async function openPrices(app, t) {
-  await open(app, [t('uxNavSales'), t('navLevelSetup')], t('spaceRentalFeesTitle'));
-  await app.see(PARKING);
+/** Opens the page of rooms and rentals: the button to rent out, the rentals to come and the places with their prices. */
+async function openRentals(app, t) {
+  await open(app, [t('uxNavSales'), t('navLevelSetup')], t('spaceRentalPageTitle'));
+  await app.see(PARKING); // the places come last on it
 }
 
 /** Types the one price of [place] on that page: [price] for each [unit], VAT included. */
@@ -73,9 +72,9 @@ async function setPrice(owner, t, { place, unit, price }) {
 }
 
 /**
- * Fills in, from the page of the prices, that the customer rents [place] for [count] times [unit]. [entry] is its line in
- * the form's list, which stands under the name of its floor. The start stays as offered, the next full hour, and the end
- * is a length: so it works at any hour, past midnight too.
+ * Fills in, from the page of rooms and rentals, that the customer rents [place] for [count] times [unit]. [entry] is its
+ * line in the form's list, which stands under the name of its floor. The start stays as offered, the next full hour, and
+ * the end is a length: so it works at any hour, past midnight too.
  */
 async function typeRental(app, t, { place, entry, unit, count }) {
   await app.tap(t('spaceRentalRentOut'));
@@ -84,7 +83,7 @@ async function typeRental(app, t, { place, entry, unit, count }) {
   await app.choose(t('invoicingColCustomer'), TENANT);
   await app.tap(t('spaceRentalPlaceToRent'));
   await app.see(t('spaceRentalPlaceSearch')); // the list has opened under the field
-  await app.tap(entry);
+  await app.tap(entry, { exact: true }); // the page beside the form names the same place, with its floor before it
   await app.see(t('spaceRentalTaskTitle', { place }));
   await app.choose(t('spaceRentalLength'), unit);
   await app.fill(t('spaceRentalLengthCount'), String(count));
@@ -104,7 +103,7 @@ async function rentOut(owner, t, { place, entry, unit, count, price, rent, net }
   await owner.expectAmount(counted + ' =', rent);
   await owner.expectAmount(t('spaceRentalAmountVat').split('{rate}')[1].split('{net}')[0].trim(), net);
   await owner.step('rents out "' + place + '"', async (app) => {
-    await app.tap(t('spaceRentalRentOut'), { nth: -1 }); // the page behind the form has the same button
+    await app.tap(t('spaceRentalRentOut'), { nth: -1 }); // the page beside the form has the same button
     await app.see(t('spaceRentalDone', { customer: TENANT }));
   });
 }
@@ -113,7 +112,7 @@ async function rentOut(owner, t, { place, entry, unit, count, price, rent, net }
 async function invoiceRent(owner, t) {
   await startOver(owner, t); // the invoices may have been read before the rent was charged
   const invoices = (app) => open(app, [t('uxNavSales')], t('featureInvoicing'));
-  await owner.step(FINDS_RENT, async (app) => {
+  await owner.step('finds the rent that is not invoiced yet', async (app) => {
     await invoices(app);
     await app.see(OPEN_RENT);
   });
@@ -139,9 +138,6 @@ async function invoiceRent(owner, t) {
 export default {
   name: 'rent',
   people: ['owner'],
-  // The rent is charged to the customer's account, and no page of the invoices offers it.
-  expectedToFail: 5467,
-  failsAt: FINDS_RENT,
   async run({ owner, t }) {
     const month = t('spaceRentalUnitMonth');
     const hour = t('roomOfferUnitHour');
@@ -156,21 +152,16 @@ export default {
     await addParking(owner, t);
     const parking = { place: PARKING, unit: month, price: PARKING_PRICE };
     await owner.measure('Rental price', {
-      fill: async (app) => { await openPrices(app, t); await typePrice(app, t, parking); }, button: t('commonSave'),
+      fill: async (app) => { await openRentals(app, t); await typePrice(app, t, parking); }, button: t('commonSave'),
     });
-    await owner.step('opens the rental prices', (app) => openPrices(app, t));
+    await owner.step('opens the page of rooms and rentals', (app) => openRentals(app, t));
     await setPrice(owner, t, parking);
     await setPrice(owner, t, { place: ROOM, unit: hour, price: ROOM_PRICE });
-    const openRentals = async (app) => {
-      await app.tap(t('spaceRentalRentOut'));
-      await app.see(t('spaceRentalPageHint'));
-    };
     const rental = { place: PARKING, entry: t('spaceRentalWholeFloor'), unit: month, count: 1 };
     await owner.measure('Rental', {
-      fill: async (app) => { await openPrices(app, t); await openRentals(app); await typeRental(app, t, rental); },
+      fill: async (app) => { await openRentals(app, t); await typeRental(app, t, rental); },
       button: t('spaceRentalRentOut'), nth: -1,
     });
-    await owner.step('goes on to renting out', openRentals);
     await rentOut(owner, t, { ...rental, price: PARKING_PRICE, rent: PARKING_RENT, net: PARKING_NET });
     await rentOut(owner, t, {
       place: ROOM, entry: ROOM.split(' › ')[1], unit: hour, count: 2, price: ROOM_PRICE, rent: ROOM_RENT, net: ROOM_NET,

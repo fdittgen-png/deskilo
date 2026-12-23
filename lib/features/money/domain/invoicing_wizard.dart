@@ -305,7 +305,11 @@ class WizardCloseGroup {
   }
   final refunds = [
     for (final i in invoices)
-      if (matches[i.id] == null && creditNoteRefundDueCents(i, all: invoices, matches: matches) > 0) i,
+      if (switch (matches[i.id]) {
+            null => true,
+            final m => m.settles == MatchResolution.refunded && !m.pending,
+          } &&
+          creditNoteRefundDueCents(i, all: invoices, matches: matches) > 0) i,
   ];
   final groups = byMember.values
       .where((g) => g.canSettle || g.partial.isNotEmpty)

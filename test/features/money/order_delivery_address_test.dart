@@ -234,7 +234,8 @@ Future<void> _pump(WidgetTester tester, Widget page, _Space space, {bool deliver
       customerQuoteRepositoryProvider.overrideWithValue(space.quotes),
       enabledFeaturesSyncProvider.overrideWithValue({
         for (final f in WorkspaceFeature.values)
-          if (deliveries || f != WorkspaceFeature.goodsDelivery) f,
+          // the pages are read with their true words, so nothing is filmed here
+          if (f != WorkspaceFeature.recordingPrivacy && (deliveries || f != WorkspaceFeature.goodsDelivery)) f,
       }),
     ],
   );

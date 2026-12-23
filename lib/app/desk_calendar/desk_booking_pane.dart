@@ -26,6 +26,7 @@ import '../../core/ui/inline_banner.dart';
 import '../../core/ui/kit/record_pane_bar.dart';
 import '../../core/ui/loading_view.dart';
 import '../../features/events/providers/event_providers.dart' show invalidateBookingData;
+import '../../features/events/providers/waiting_bookings.dart';
 import '../../features/reservations/domain/reservation.dart';
 import '../../features/reservations/domain/reservation_repository.dart' show ReservationUnreadable;
 import '../../features/reservations/presentation/widgets/booking_range_text.dart';
@@ -33,16 +34,17 @@ import '../../features/reservations/presentation/widgets/calendar_file_button.da
 import '../../features/reservations/presentation/widgets/my_reservations_layout.dart' show myReservationStatusWords;
 import '../../features/reservations/presentation/widgets/reservation_detail_sheet.dart'
     show
+        BookingHeldNote,
         BoundReservation,
+        bookingOffers,
         captureBoundReservation,
-        ownBookingOffers,
         removalRequestLabel,
         reservationActionsOf,
         watchReservationPlace;
 import '../../features/reservations/presentation/widgets/reservation_status_note.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/providers/workspace_providers.dart'
-    show enabledFeaturesSyncProvider, myMemberProvider;
+    show actsForReservationsProvider, enabledFeaturesSyncProvider, myMemberProvider;
 import 'desk_calendar.dart';
 import 'desk_calendar_providers.dart';
 
@@ -142,6 +144,7 @@ class _DeskBookingPaneState extends ConsumerState<DeskBookingPane> {
   Widget _body(BuildContext context, Reservation r) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
+    final waiting = ref.watch(waitingBookingIdsProvider).contains(r.id);
     final place = widget.placeNames[bookingTargetId(r)] ?? r.spaceLabel ?? '';
     final date = format
         .dates(DateShape.weekdayMonthDay)
@@ -166,8 +169,8 @@ class _DeskBookingPaneState extends ConsumerState<DeskBookingPane> {
           ),
           subtitle: Text(
             r.seriesId == null
-                ? myReservationStatusWords(l10n, r.status)
-                : '${myReservationStatusWords(l10n, r.status)} · '
+                ? myReservationStatusWords(l10n, r.status, waiting: waiting)
+                : '${myReservationStatusWords(l10n, r.status, waiting: waiting)} · '
                       '${repeatLabelText(l10n, r.seriesPattern)}',
           ),
         ),
@@ -217,7 +220,7 @@ class _DeskBookingPaneState extends ConsumerState<DeskBookingPane> {
       },
     );
     final mine = r.memberId == ref.watch(myMemberProvider).value?.id;
-    final offered = ownBookingOffers(ref, r, actions, mine: mine);
+    final offered = bookingOffers(ref, r, actions, mine: mine, manages: ref.watch(actsForReservationsProvider));
     Widget button(
       String key,
       IconData icon,
@@ -286,6 +289,7 @@ class _DeskBookingPaneState extends ConsumerState<DeskBookingPane> {
           icon: Icons.error_outline,
           text: refusal,
         ),
+      BookingHeldNote(held: offered.held),
       if (row.isNotEmpty) ...[
         Wrap(
           spacing: AppSpacing.sm,

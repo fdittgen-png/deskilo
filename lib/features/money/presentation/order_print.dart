@@ -12,7 +12,9 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/ui/print_or_retry.dart';
+import '../domain/billing_customer.dart';
 import '../domain/customer_order.dart';
 import '../domain/order_report.dart';
 import '../domain/quote_report.dart';
@@ -20,6 +22,7 @@ import '../domain/report_data.dart' show legalMentionData;
 import '../providers/bank_statement_providers.dart'
     show currentWorkspaceProvider;
 import '../providers/billing_customer_providers.dart';
+import '../providers/recorded_billing_customers.dart';
 import 'invoice_actions.dart' show workspaceTaxReference;
 import 'invoice_documents.dart';
 import 'orders/order_text.dart' show orderDocumentKind, orderDocumentTitle;
@@ -35,6 +38,19 @@ import 'widgets/document_handover_lines.dart' show handoverPrintWords;
 /// The revision an order confirmation prints: the one in force, once the order was confirmed.
 OrderRevision? orderDocumentRevision(CustomerOrder order) =>
     order.current ?? order.revisions.where((r) => r.confirmed).lastOrNull;
+
+/// The address the share of an order says it is meant for: the one of the contact [header] names, else of the customer
+/// [party]; invented while the app is filmed. It is only shown, the person sharing chooses whom to write to.
+@visibleForTesting
+String? shownOrderShareAddress(WidgetRef ref, CustomerOrderHeader header, BillingParty? party) {
+  final filming = ref.read(recordingPrivacyProvider);
+  final shown = switch (header.contact) {
+    final contact? when filming => header.withContact(recordingOrderContact(contact)),
+    _ => header,
+  };
+  final customer = party != null && filming ? recordingBillingParty(party) : party;
+  return orderShareAddress(shown, customerEmail: customer?.draft.email ?? '');
+}
 
 /// Prints an order of the business.
 class OrderPrint {
@@ -53,7 +69,7 @@ class OrderPrint {
     await readDocumentPolicies(ref); // #3742 — the template and rules, read
     final customers = await ref.read(
       // the order may be of a customer met once, whom the customer list leaves out
-      billingCustomersWithOneTimeProvider(workspaceId).future,
+      billingCustomersAsSentProvider((workspaceId: workspaceId, oneTime: true)).future,
     );
     if (!context.mounted) return;
     // A customer has no language here: the order is written in the business's document language and its country's
@@ -111,7 +127,7 @@ class OrderPrint {
       keyPrefix: 'order-print',
       logMessage: 'order pdf failed',
       // the order's contact first: the person the order says to talk to, else the customer's own address
-      shareTo: orderShareAddress(revision.header, customerEmail: party?.draft.email ?? ''),
+      shareTo: shownOrderShareAddress(ref, revision.header, party),
       render: () => rendered,
       buildPdf: () async {
         final pdf = await letterPdfOf(

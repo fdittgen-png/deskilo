@@ -168,13 +168,23 @@ class LocalNotificationService implements NotificationService {
     }
   }
 
+  /// Android and Apple devices take the question every time; one that was refused for good answers without a prompt, and
+  /// the text beside the button names the setting.
+  @override
+  Future<bool> canAskForPermission() async => true;
+
   @override
   Future<bool?> notificationsEnabled() async {
     try {
-      return await _plugin
-          .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>()
-          ?.areNotificationsEnabled();
+      final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+      if (android != null) return await android.areNotificationsEnabled();
+      final apple = await (_plugin
+              .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()
+              ?.checkPermissions() ??
+          _plugin
+              .resolvePlatformSpecificImplementation<MacOSFlutterLocalNotificationsPlugin>()
+              ?.checkPermissions());
+      return apple?.isEnabled;
     } on Object catch (e, st) {
       debugPrint('notifications-enabled probe failed: $e\n$st');
       TraceLogger.instance.warn(

@@ -17,10 +17,12 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/attention_sources.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import 'invoicing_todo_attention_source.dart';
+import 'rentals_to_invoice_attention_source.dart';
 
 /// Money's sources, in the order lib/app registers them.
 final moneyAttentionSources = [
   invoicingTodoAttention,
+  rentalsToInvoiceAttention,
   _reversalsAttention,
   _openClassPlacesAttention,
 ];

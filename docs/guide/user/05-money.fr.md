@@ -100,13 +100,14 @@ Vous avez payé par virement, en espèces ou autrement, et vous voulez que l'esp
 
 1. Ouvrez [Mes finances](app:/money), choisissez **Paiements** et touchez **Enregistrer un paiement**.
 2. Saisissez le **Montant**.
-3. Touchez le moyen utilisé : **Virement**, **Espèces**, **PayPal**, **TWINT**, **Carte**, **Wero**, **Lydia**, **Wise** ou **Autre**. Touchez-le à nouveau pour l'effacer.
+3. Touchez le moyen utilisé : **Virement**, **Espèces**, **PayPal**, **TWINT**, **Carte**, **Wero**, **Lydia**, **Wise**, **Chèque** ou **Autre**. Touchez-le à nouveau pour l'effacer.
 4. Vérifiez **Date du paiement** et **S’applique à**, le mois que ce paiement règle.
 5. Ajoutez une **Note (facultatif)**, puis touchez **Soumettre pour confirmation**.
 
 **Bon à savoir**
 
 - Votre paiement n'est pas définitif à l'envoi. Il reste « en attente de validation » jusqu'à ce que les personnes choisies par l'espace le confirment, selon les [Règles de validation](help:user.validation.overview). Alors seulement, il règle votre solde.
+- Si vous avez payé plus que ce qu'une facture demandait, l'entreprise peut garder le reste comme avoir à votre nom. Tant que cela attend une approbation, l'avoir figure dans votre solde mais ne paie rien ; si le paiement est rejeté, l'avoir est repris. Une fois l'approbation donnée, l'entreprise l'affecte à l'une de vos factures.
 - Tant que votre paiement attend, il indique **En attente de :** avec les noms. Si vous êtes le propriétaire et que personne d'autre ne peut décider, il propose **Décider vous-même**, et la décision est enregistrée comme prise seul.
 - La date de votre paiement ne peut pas être dans le futur. **S’applique à** peut aller jusqu'à un mois plus tard, pour payer d'avance.
 
@@ -132,7 +133,7 @@ Vous voulez retrouver une facture, voir si elle est payée et obtenir son PDF.
 
 **Bon à savoir**
 
-- Les états sont **En cours**, **En attente de validation**, **Payée**, **Partiellement payée**, **Partiellement payée · solde annulé** et **Remboursée**. Une facture en cours indique son échéance ou son nombre de jours de retard, et combien de rappels vous avez reçus.
+- Les états sont **En cours**, **En attente de validation**, **Payée**, **Partiellement payée**, **Partiellement payée · solde annulé** et **Remboursée**. Une facture en cours indique son échéance ou son nombre de jours de retard, et combien de rappels vous avez reçus. Le jour même de l’échéance, elle indique **Échéance aujourd’hui** ; elle est en retard à partir du lendemain.
 - Touchez l'icône de paiement sur une facture en cours pour aller à **Paiements**.
 - Si la liste est vide, l'espace ne vous a pas encore facturé ; il facture un mois une fois celui-ci clôturé.
 - Les factures ne se modifient pas. Une facture erronée est marquée **Erronée** et remplacée par une nouvelle, et l'erronée disparaît de votre liste. Quand des factures sont regroupées en une seule, la facture regroupée les remplace dans votre liste.
@@ -321,7 +322,7 @@ Une dépense attend et vous décidez si l'espace la paie.
 **Étapes**
 
 1. Ouvrez [Événements](app:/events), ou touchez **Alertes financières** dans [Mes finances](app:/money).
-2. Cherchez sous **En attente de votre confirmation** la ligne qui indique le montant et le membre.
+2. Cherchez sous **À décider** la ligne qui indique le montant et le membre.
 3. Touchez **Accepter** pour la confirmer, ou la croix pour **Refuser**.
 
 **Bon à savoir**
@@ -585,11 +586,13 @@ L'espace loue des salles à un bailleur, et vous voulez que les membres ne les r
 2. Ouvrez [Achats](app:/money/purchases), touchez **Salles louées**, puis **Louer cette salle** sur une salle.
 3. Choisissez le **Bailleur**, le **Premier jour** et, si la location se termine, le **Dernier jour (facultatif)**. Saisissez le **Coût mensuel pour l'espace** et le **Tarif par demi-journée pour un membre (facultatif)**.
 4. Choisissez qui peut réserver : **Ouverte à tous les membres**, ou **Aussi ouverte à ces membres**, **Aussi ouverte à ces rôles** ou **Aussi ouverte à ces formules**, chacun avec son propre tarif si vous le souhaitez.
-5. Mettez l'**État** sur **Active : réservable** et touchez **Enregistrer**.
+5. Pour louer la salle à vos clients, activez **Louer à des clients**. Le réglage est là quand l'espace loue des lieux à des clients. Vérifiez d'abord votre bail : c'est lui qui dit si le bailleur le permet.
+6. Mettez l'**État** sur **Active : réservable** et touchez **Enregistrer**.
 
 **Bon à savoir**
 
 - Une salle louée ne se réserve que pendant sa période de location, et seulement par les personnes choisies. Personne d'autre ne la voit.
+- **Louer à des clients** ne montre la salle à personne et ne permet à personne de la réserver soi-même : seule la personne qui met les lieux en location la réserve pour un client, pendant la période de location. Si vous le désactivez, les locations déjà réservées restent ; les nouvelles sont refusées.
 - Tant que l'état est **Brouillon : non réservable**, personne ne peut la réserver. Une fois la location **Terminée**, la salle n'est plus réservable jusqu'à une nouvelle location.
 - Le coût mensuel apparaît dans **Échéances**, à rapprocher des factures du bailleur.
 - Gérer les salles louées demande **Gérer les sites et modifier le plan** ; l'espace doit avoir activé **Salles louées**.
@@ -951,6 +954,7 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 - Les montants et la taxe sont toujours calculés par le serveur, jamais repris de l'écran ; le prix est dans la devise de l'établissement.
 - Votre brouillon reste tel quel quand vous redimensionnez la fenêtre ou qu'une vérification est refusée. Si la réponse à **Émettre la facture** n'arrive pas, la même confirmation n'émet jamais une seconde facture : cherchez-la à nouveau.
 - Modifier ensuite le catalogue ou le client ne change jamais une facture émise.
+- Quand le client paie, ouvrez la facture et touchez **Paiement reçu** : voir [Suivre une facture](help:user.invoicing.open).
 - Une ligne vendue depuis le stock démarre dans l’unité de vente de l’article : le sélecteur **Unité** propose les unités dont l’article se convertit (ses unités de vente, d’achat et de stock et celles qui s’y convertissent), les mêmes que la facture acceptera. Une ligne sans article, ou un article non suivi en stock, propose les unités de l’entreprise. Le même sélecteur et la même règle servent les ventes, devis, achats, réceptions et missions Pour une unité dont l’article ne se convertit pas encore, un membre qui peut modifier l’article a **Ajouter une conversion…** en fin de liste : choisissez l’unité, indiquez combien d’unités de l’article elle contient (1 carton = 12 pièces), et la ligne la prend. Les unités se créent dans la page Données de référence..
 - Quand il manque l'adresse, la réponse sur la TVA ou un numéro de votre entreprise, **Le saisir maintenant** ouvre **Ce que vos factures doivent indiquer**. Rien d'autre n'est demandé ; touchez **Enregistrer** et vous revenez à la facture.
 
@@ -983,7 +987,10 @@ Un avoir corrige une facture sans mois émise à bon droit : le client rend deux
 
 1. Ouvrez la facture et choisissez **Plus** → **Corrections** → **Émettre un avoir**.
 2. Indiquez, ligne par ligne, la quantité à créditer. Chaque ligne dit ce qui reste à créditer ; **Tout créditer** les remplit toutes.
-3. Choisissez **Émettre l'avoir**. Il prend son numéro dans la série des avoirs et apparaît dans la liste des factures.
+3. Choisissez le **Motif** : **Endommagé**, **Mauvais article**, **Prix convenu après coup**, ou **Autre motif** pour l'écrire avec vos propres mots.
+4. Si la facture contient des marchandises, choisissez sous **Où vont les marchandises ?** : **Retour à leur emplacement**, **Un autre emplacement** ou **Le client les garde**.
+5. Touchez **Vérifier les montants** et lisez **HT**, **TVA** et **Total**. En dessous figure **Reste à payer ensuite** ou **À rembourser**. **Modifier la saisie** ramène en arrière, et ce que vous avez saisi est gardé.
+6. Choisissez **Émettre l’avoir**. Il prend son numéro dans la série des avoirs et apparaît dans la liste des factures.
 
 **Bon à savoir**
 
@@ -992,11 +999,60 @@ Un avoir corrige une facture sans mois émise à bon droit : le client rend deux
 - Il réduit la facture une seule fois. Ce que l'avoir déduit n'est plus demandé : ni sur la facture, ni dans une relance, ni au rapprochement d'un paiement. Une facture soldée par les deux indique par exemple **Soldée : 3 559,20 € payés, 177,60 € crédités**, et son avoir **Déduit de la facture**.
 - Seul ce que le client a payé en trop est remboursé. **Rembourser les avoirs** sous **À faire** ne cite un avoir que tant qu'il reste quelque chose à rembourser, et le client porte alors **Vous devez** avec le montant.
 - Où le trouver. Le filtre **Avoirs** au-dessus de la liste des factures les montre tous, chacun nommé et avec un montant négatif ; ils réduisent le chiffre **Facturé** de leur mois. Sous **Ce qui s’est passé**, la facture nomme ses avoirs et l'avoir sa facture : touchez l'un pour l'ouvrir. Dessous figurent le motif, s'il a été enregistré, et ce qui a été remboursé et quand.
-- Les biens reviennent. Les biens qu'un avoir crédite reviennent au lieu d'où ils sont partis, enregistrés comme un retour client de l'avoir, et jamais plus que ce qui est encore chez le client : les biens déjà rendus par le stock comptent.
+- Les marchandises vont où vous le choisissez. Pour des marchandises endommagées, **Le client les garde** est proposé, sinon **Retour à leur emplacement**. Celles qui reviennent sont enregistrées comme un retour client de l'avoir, jamais plus que ce qui est encore chez le client : les biens déjà rendus par le stock comptent.
+- Ce qui est imprimé. Le client lit la facture corrigée, les lignes créditées avec leur TVA et le motif.
+- Avoirs désactivés. **Plus** montre alors **Émettre un avoir (désactivé)**. Touchez-le et choisissez **Activer et continuer**. Il faut pour cela le droit **Modifier les réglages de l'espace** ; sans lui, vous lisez qui peut le faire.
+- Un passage en perte prend le montant qui reste dû après les avoirs.
 - La facture électronique cite la facture. La facture électronique d'un avoir (UBL, ou le CII contenu dans le Factur-X) indique le numéro et la date de la facture qu'il crédite. Si cette facture ne peut pas être lue, la facture électronique n'est pas produite et vous en êtes averti.
-- Si la réponse à **Émettre l'avoir** n'arrive pas, cherchez-le d'abord. Tant qu'elle n'est pas connue, les lignes restent telles qu'envoyées, et les renvoyer ne crédite jamais deux fois.
+- Si la réponse à **Émettre l’avoir** n'arrive pas, cherchez-le d'abord. Tant qu'elle n'est pas connue, les données restent telles qu'envoyées, et les renvoyer ne crédite jamais deux fois.
 
-**Voir aussi:** [Une facture client sans mois](help:user.money.invoices.standalone) · [Des biens sur une facture](help:user.money.invoices.goods)
+**Voir aussi:** [Rembourser un avoir au client](help:user.money.invoices.pay-back) · [Une facture client sans mois](help:user.money.invoices.standalone) · [Des biens sur une facture](help:user.money.invoices.goods)
+
+<!-- anchor: user.money.invoices.pay-back -->
+### Rembourser un avoir au client
+
+**Public:** Administrateur·rice · Propriétaire
+
+L'entreprise doit de l'argent à un client sur un avoir. Vous enregistrez combien est remboursé, quel jour et de quelle façon, en une fois ou en plusieurs parties.
+
+**Étapes**
+
+1. Ouvrez l'avoir et touchez **Rembourser**. Vous le trouvez aussi sous **À faire**, dans **Rembourser les avoirs**.
+2. Vérifiez le **Montant**. Tout ce qui est dû est proposé ; saisissez moins pour rembourser une partie.
+3. Choisissez le **Jour** : du jour de l'avoir à aujourd'hui.
+4. Choisissez le **Mode de remboursement** : **Espèces**, **Virement**, **Carte** ou **Autre**. Pour ne pas verser d'argent, [gardez le montant en crédit](help:user.money.invoices.keep-credit).
+5. Lisez la ligne du bas : elle dit ce qui restera à rembourser. Touchez **Rembourser**.
+
+**Bon à savoir**
+
+- Le reste demeure ouvert. L'avoir reste dans **Rembourser les avoirs** jusqu'à ce que tout soit remboursé. Sa page cite chaque partie avec son montant, son jour et son mode.
+- DesKilo enregistre le remboursement, mais n'envoie pas l'argent. Faites le virement auprès de votre banque.
+- Une seconde personne doit parfois valider, selon la règle pour **Remboursement** dans les [Règles de validation](help:user.validation.overview). Le remboursement compte dès qu'il est validé ; d'ici là, aucun autre ne peut être saisi pour cet avoir.
+- Le seuil **Seulement au-delà de ce montant** compte toutes les parties d'un avoir ensemble. Même une petite partie demande donc la validation dès que les parties atteignent le seuil.
+
+**Voir aussi:** [Avoirs](help:user.money.invoices.credit-note) · [Garder le montant en crédit](help:user.money.invoices.keep-credit)
+
+<!-- anchor: user.money.invoices.keep-credit -->
+### Garder le montant en crédit
+
+**Public:** Administrateur·rice · Propriétaire
+
+Le client achètera de nouveau et accepte d'utiliser le montant d'un avoir pour la prochaine facture.
+
+**Étapes**
+
+1. Ouvrez l'avoir et touchez **Rembourser**.
+2. Saisissez le **Montant** : la totalité ou une partie.
+3. Sous **Mode de remboursement**, choisissez **Garder en crédit pour la prochaine facture**, puis touchez **Garder en crédit**.
+4. Une fois la prochaine facture émise, ouvrez-la, choisissez **Plus** → **Rapprocher un paiement**, puis le crédit.
+
+**Bon à savoir**
+
+- Aucun argent ne sort. Le montant ne compte ni comme versé ni, quand il paie la prochaine facture, comme encaissé.
+- Vous choisissez la facture. Le crédit n'est pas déduit d'une facture de lui-même.
+- Pour la seconde personne, les règles sont les mêmes que pour un remboursement.
+
+**Voir aussi:** [Rembourser un avoir au client](help:user.money.invoices.pay-back) · [Rapprocher un paiement reçu](help:user.invoicing.payments)
 
 <!-- anchor: user.money.quotes -->
 ### Devis
@@ -1038,7 +1094,7 @@ Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouv
 
 **Comment elle est payée.** Un client peut avoir un moyen de paiement habituel : choisissez-le sous **Moyen de paiement habituel** dans l'éditeur du client (affiché tant que les commandes clients sont activées). Une nouvelle commande de ce client l'affiche sous **Moyen de paiement** et le prend, sauf si vous choisissez un autre moyen ou **Aucun**. La commande garde son moyen quand celui du client change ensuite, et une fois la commande confirmée son moyen est fixé avec elle ; une modification le garde. La commande et sa confirmation imprimée indiquent **Moyen de paiement :** à côté des conditions de paiement. Une fois la commande facturée, la commande et la liste disent si sa facture est **Non payée**, **Payée en partie** avec ce qui reste, ou **Payée** : c'est lu sur la facture et ses paiements, si bien qu'un paiement repris la rouvre. Une facture que vous avez annulée affiche **Facture annulée** et ne doit plus rien ; la commande reste facturée. Un avoir réduit ce qui reste à payer, et une facture entièrement créditée affiche **Créditée**. Avant la facture rien n'est affiché. La facture de la commande reprend le moyen : elle imprime la même mention **Moyen de paiement :** à côté de ses conditions de paiement, et sa forme électronique l'indique aussi, avec votre compte pour un virement seulement. Une facture sans commande, ou émise auparavant, n'indique aucun moyen. Le moyen est une information : il n'ajoute aucuns frais et ne déclenche aucun paiement.
 
-**Payée d'avance.** Quand de l'argent arrive avant la facture, ouvrez la commande confirmée et choisissez **Enregistrer un paiement** : le client est celui de la commande, le moyen de paiement celui qui y est convenu, et le montant ce qui reste de son total ; changez ce qui diffère. Les paiements d'une commande ne dépassent jamais son total. Comme tout paiement que vous enregistrez pour quelqu'un d'autre, il attend sa confirmation, et d'ici là la commande dit que le montant l'attend. Un client sans compte ne peut pas le confirmer, vos valideurs le font : quelqu'un d'autre que vous, ou vous en tant que propriétaire si la règle de validation des paiements dit **Le propriétaire peut valider le sien**. Ensuite la commande dit combien a été reçu d'avance, et l'argent est un crédit sur le compte du client. Ce n'est pas une facture et aucune TVA n'y est calculée : selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture. Une fois la commande facturée, elle propose **Affecter … à cette facture**, qui ouvre le paiement avec les factures ouvertes du client ; rien n'est affecté tout seul. Si vous annulez la commande, le crédit reste sur le compte du client. La page de la facture de la commande a aussi **Enregistrer un paiement**, avec le même moyen de paiement et ce qui reste ouvert.
+**Payée d'avance.** Quand de l'argent arrive avant la facture, ouvrez la commande confirmée et choisissez **Enregistrer un paiement** : le client est celui de la commande, le moyen de paiement celui qui y est convenu, et le montant ce qui reste de son total ; changez ce qui diffère. Les paiements d'une commande ne dépassent jamais son total. Comme tout paiement que vous enregistrez pour quelqu'un d'autre, il attend sa confirmation, et d'ici là la commande dit que le montant l'attend. Un client sans compte ne peut pas le confirmer, vos valideurs le font : quelqu'un d'autre que vous, ou vous en tant que propriétaire si la règle de validation des paiements dit **Le propriétaire peut valider le sien**. Ensuite la commande dit combien a été reçu d'avance, et l'argent est un crédit sur le compte du client. Ce n'est pas une facture et aucune TVA n'y est calculée : selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture. Une fois la commande facturée, elle propose **Affecter … à cette facture**, qui ouvre le paiement avec les factures ouvertes du client ; rien n'est affecté tout seul. Si vous annulez la commande, le crédit reste sur le compte du client. Une fois la commande facturée, un paiement s'enregistre sur sa facture, comme sur toute autre : ouvrez-la et touchez **Paiement reçu** ; le même moyen de paiement et ce qui reste dû sont déjà remplis, voir [Suivre une facture](help:user.invoicing.open).
 
 **Une remise sur la commande.** Sous **Remise sur la commande** dans l'éditeur, donnez un pourcentage de 0 à 100 sur toute la commande. Chaque ligne qui vend un élément de votre catalogue coûte alors son prix catalogue moins ce pourcentage, et affiche **Remise sur la commande** avec le prix catalogue et le pourcentage à côté. Elle remplace ce qui est convenu avec le client et une promotion, même quand ceux-ci sont plus bas : à côté de la ligne, vous lisez toujours ce que **le prix négocié serait**. Les prix saisis à la main restent, tout comme les lignes qui ne vendent rien du catalogue, des frais de livraison par exemple, et les articles sans prix catalogue. La remise est toujours déduite du prix catalogue : elle compte une seule fois, quel que soit le nombre d'enregistrements. Videz le champ et enregistrez : les lignes reprennent leurs prix configurés. Une modification garde la remise et les prix confirmés ; changez-y la remise et ses lignes sont recalculées. La remise maximale autorisée est le réglage **Remise maximale sur une commande (%)**. Un devis n'a pas de telle remise.
 

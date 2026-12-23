@@ -131,7 +131,7 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 4. Scelga il **Cliente**, o tocchi **Nuovo cliente** per aggiungerne uno, e lo **Spazio da affittare**: uno spazio, un piano o un’intera sede. L’elenco mostra ciò che ha una tariffa; **Mostrare gli spazi senza tariffa** mostra il resto.
 5. Scelga il **Giorno**, **Dalle** e **Fino alle**; oppure in **Durata** un’unità e quante, per esempio 1 mese. Il modulo mostra l’orario e il prezzo con la sua IVA, per esempio «2 × ora · 24,00 € = 48,00 € IVA 20% inclusa (netto 40,00 €)».
 6. Per affittare di nuovo lo spazio ogni settimana o ogni mese, scelga **Ogni settimana** o **Ogni mese** in **Si ripete**, e l’**Ultimo giorno**. Il modulo nomina le date occupate, per esempio «3 date su 24 sono occupate: …», e mostra il prezzo delle altre insieme.
-7. Tocchi **Affitta**.
+7. Tocchi **Affitta**. Con **Affitta e fattura** lo spazio è affittato allo stesso modo e si apre una nuova fattura per questo cliente con l’affitto.
 
 **Da sapere**
 
@@ -139,11 +139,12 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 - Una durata è addebitata nella sua unità, dalla riga la cui fascia contiene il numero; un affitto fino a un orario, al totale più basso delle righe dello spazio.
 - Le fasce di una stessa unità non si sovrappongono; il listino lo dice prima di salvare.
 - L’affitto è una prenotazione dello spazio per il cliente: nessun altro lo prenota in quel momento (un piano affittato occupa tutto ciò che contiene), e un corso che vi si tiene rifiuta quell’orario.
-- L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Uno spazio senza tariffa per quella durata non può essere affittato: l’attività lo dice, e **Fissare la tariffa** apre le sue tariffe d’affitto.
-- Uno spazio su un piano che Lei prende in affitto da altri è solo per i membri e non può essere affittato a un cliente. Quando non è registrato alcun contratto attivo, l’attività lo dice; chi può gestire i locali affittati prosegue con **Registrare il contratto**, o con **Il piano è nostro** per indicare che il piano è Suo, il che rende lo spazio affittabile.
-- Un affitto ripetuto ha al massimo 60 date. Ognuna mantiene il suo orario ed è una prenotazione con il proprio addebito: spostarne o annullarne una lascia le altre. Un mese senza quel giorno prende il suo ultimo giorno.
+- L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Se l’affitto è già su una fattura, quella fattura resta com’è: la domanda prima dell’annullamento la nomina, e **Stornare la fattura** apre una nota di credito solo per questo affitto. Uno spazio senza tariffa per quella durata non può essere affittato: l’attività lo dice, e **Fissare la tariffa** apre le sue tariffe d’affitto.
+- Uno spazio su un piano che Lei prende in affitto da altri è affittato a un cliente solo quando il suo contratto lo dice, con **Affittare ai clienti**. Altrimenti l’attività lo dice, e chi può gestire le sale in affitto prosegue con **Aprire le sale in affitto**. Quando non è registrato alcun contratto attivo, l’attività lo dice; chi può gestire i locali affittati prosegue con **Registrare il contratto**, o con **Il piano è nostro** per indicare che il piano è Suo, il che rende lo spazio affittabile.
+- Un affitto ripetuto ha al massimo 60 date. Ognuna mantiene il suo orario ed è una prenotazione con il proprio addebito: annullarne una lascia le altre. Un mese senza quel giorno prende il suo ultimo giorno.
 - Sono escluse solo le date occupate. Se una data è rifiutata per un altro motivo, per esempio una tariffa mancante, non viene prenotata alcuna data e il modulo la nomina. Una sede intera non si ripete.
-- **Affitti in arrivo** mostra gli spazi affittati da ora in poi; ne tocchi uno per spostarlo o annullarlo. **Prendiamo in affitto**, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.
+- Con **Affitta e fattura**, la fattura di un affitto ripetuto prende le date del mese della prima. Le date successive aspettano: quando arriva il loro giorno, il cliente è sotto **Da fare** in [Fatturazione](app:/invoices).
+- **Affitti in arrivo** mostra gli spazi affittati da ora in poi; ne tocchi uno per annullarlo. Per un altro orario o un altro spazio, lo annulli e affitti di nuovo lo spazio. **Prendiamo in affitto**, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.
 
 <!-- anchor: user.space.editor.seat -->
 ### Configurare un posto
@@ -525,15 +526,15 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 **Da sapere**
 
-- Oggi ha: i suoi servizi con i prezzi, le fatture, il pagamento online, i messaggi e la sua pagina pubblica.
-- Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)); la prenotazione di un singolo appuntamento non fa parte di questa versione. Con **Carnet di sessioni**, la cassa vende carnet, prove e sessioni singole ([Carnet e abbonamenti](help:user.sessions.products)); venderli in fattura o pagarli online non fa parte di questa versione.
+- Ogni tipo ha ciò che serve al primo giorno: servizi con categorie e prezzi, **Clienti fatturati**, fatture del mese e **Fatture singole**, **Note di credito sulle fatture**, **Gestione IVA**, **Acquisti** e **Scorte dalle spese**. **Studio**, **Ambulatorio**, **Salone** e **Impresa di servizi** hanno anche il pagamento online, i messaggi e una pagina pubblica.
+- Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)) e, con **Appuntamenti**, un’ora libera ([Appuntamenti](help:user.sessions.appointments)); può anche prenotare per un cliente ([Prenotare per un cliente](help:user.sessions.book-for-client)). Con **Carnet di sessioni**, vende carnet, prove e sessioni singole con la loro fattura ([Carnet e abbonamenti](help:user.sessions.products)).
 - Un tipo senza posti disattiva tutto ciò che riguarda i posti — sedute, planimetria, chiosco, sale. **Mostra tutto** elenca ogni funzione.
 - Nulla cambia prima di **Salva**; **Annulla** lascia tutto com’è. Scegliere un tipo più tardi propone di nuovo e non cambia mai nulla in silenzio.
 - Una funzione non ancora stabile si attiva solo se la spunta; altrimenti la attivi più tardi in **Funzioni**.
-- Il coworking non propone nulla, e disattivare i posti non cancella nulla: li riattivi e planimetria e prenotazioni tornano.
+- Il coworking propone i suoi posti, e disattivare i posti non cancella nulla: li riattivi e planimetria e prenotazioni tornano.
 
-- **Libero professionista** è per una persona che vende servizi ai clienti: tiene disattivati i luoghi e attiva la fatturazione, i clienti di fatturazione, i preventivi e gli acquisti, mai un fornitore, i messaggi o una pagina pubblica. È un tipo a sé: **Servizio** resta com’era.
-- **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista o negozio di quartiere: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La vendita al banco verrà proposta quando esisterà; i tag RFID sono offerti, mai proposti.
+- **Libero professionista** è per una persona che vende servizi ai clienti: tiene disattivati i luoghi e attiva la fatturazione, i clienti di fatturazione, i preventivi e gli acquisti, mai un fornitore, i messaggi o una pagina pubblica.
+- **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista o negozio di quartiere: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.
 - Me indica il tipo che ciascuna delle sue attività ha scelto, accanto al paese e alla valuta.
 
 **Vedi anche:** [Funzioni](help:user.features.processes)
@@ -772,6 +773,23 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
 
+<!-- anchor: user.sessions.timetable.course -->
+#### Un corso nell'orario
+
+Un corso è una serie di sessioni che si prenotano e si pagano come una cosa sola: sei lunedì sera a un solo prezzo, per esempio.
+
+1. Offri il servizio come **Un corso** (vedi [Offerto come sessione](help:user.money.services.session)).
+2. In **Orario**, tocca **Aggiungi una lezione alla settimana** e scegli quel servizio. Il modulo chiede allora anche il corso.
+3. Compila **Titolo del corso** e **Numero di sessioni**.
+4. In **Prezzo di questo corso**, scrivi quanto costa l'intero corso. Se vuoto, costa quanto il suo servizio.
+5. Imposta il giorno, l'ora e il **Primo giorno**, poi salva.
+
+- Il corso ha una sessione alla settimana dal suo primo giorno. Un giorno di chiusura si salta: il corso mantiene il suo numero di sessioni.
+- Il corso ha almeno tante sessioni quante si sono già tenute o sono prenotate.
+- Un nuovo prezzo vale per chi prenota da allora in poi. Chi ha prenotato mantiene l'importo accettato.
+
+**Vedi anche:** [Prenotare un corso](help:user.sessions.course) · [Elenco presenze](help:user.sessions.roster)
+
 <!-- anchor: user.sessions.products -->
 ### Carnet e abbonamenti
 
@@ -820,7 +838,30 @@ Prenota un posto nelle lezioni delle prossime settimane (8, se l'attività non i
 - Se la risposta non arriva, **Invia di nuovo** è sicuro: niente viene prenotato due volte.
 - **Annullare la prenotazione** e **Lasciare la lista** chiedono prima e indicano la lezione; **Tenere il posto** non cambia nulla.
 - Con un lettore di schermo, ogni pulsante indica la sua lezione: giorno, ora, sala e professionista.
-- Un corso si prenota intero: tutte le sue sessioni, o nessuna.
+- Un corso si prenota intero: tutte le sue sessioni, o nessuna ([Prenotare un corso](help:user.sessions.course)).
+
+<!-- anchor: user.sessions.course -->
+### Prenotare un corso
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Prenota un corso come una cosa sola: un pulsante le dà un posto in ogni data futura, a un solo prezzo.
+
+**Passaggi**
+
+1. Apra **Lezioni** e trovi una sessione del corso. Il suo pulsante è **Prenota il corso**.
+2. Lo tocchi. La finestra indica il corso, ogni data futura e il prezzo dell'intero corso.
+3. Tocchi **Prenota il corso** nella finestra: ogni data è prenotata. Un corso su richiesta ha invece **Richiedi il corso**, che invia una sola richiesta per tutte le sue date.
+4. Per rinunciare al corso, tocchi **Annulla il corso**.
+
+**Da sapere**
+
+- Una sessione di un corso si prenota con il corso, non da sola. Quando una data è al completo, il messaggio la indica e il corso non viene prenotato: serve un posto in ogni data. Un corso non ha lista d'attesa.
+- Il prezzo è dovuto una volta, per l'intero corso, e lo studio lo salda con lei con una sola fattura. Una tessera non paga un corso. Se il corso è già iniziato, prenota le date che restano al prezzo intero.
+- Può annullare fino al termine della prima sessione prenotata con il corso: allora non deve nulla, e una fattura già emessa viene stornata con una nota di credito. Dopo, la regola dell'attività per gli annullamenti tardivi decide sull'intero importo; una volta iniziata quella prima sessione, i suoi posti futuri si liberano e l'importo resta.
+- Rinunciare a una sola sera libera il suo posto quella sera e non cambia alcun importo. Se l'attività annulla una sera su più sere, lo regola con lei.
+
+**Vedi anche:** [Lezioni](help:user.sessions.booking) · [Chiedere di partecipare a una lezione](help:user.sessions.requests)
 
 <!-- anchor: user.sessions.requests -->
 ### Chiedere di partecipare a una lezione
@@ -841,7 +882,7 @@ Ad alcune lezioni si partecipa su richiesta: lei chiede, e lo studio accetta o r
 - Le richieste si chiudono 24 ore prima dell’inizio, salvo diversa impostazione (**Corsi: chiusura delle richieste prima dell’inizio**); una richiesta ancora in attesa scade allora.
 - Il messaggio contiene al massimo 280 caratteri, salvo diversa impostazione (**Corsi: lunghezza del messaggio di una richiesta**); con 0 non è offerto alcun messaggio.
 - Una richiesta non accettata lo indica sulla lezione, con il motivo se è stato dato; può chiedere di nuovo.
-- Un corso si chiede una volta, per tutte le sue sessioni.
+- Un corso si chiede una volta, per tutte le sue sessioni, con **Richiedi il corso** ([Prenotare un corso](help:user.sessions.course)).
 - Se la risposta non arriva, invii di nuovo: la richiesta non è mai inviata due volte.
 
 **Vedi anche:** [Lezioni](help:user.sessions.booking)
@@ -988,7 +1029,8 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - La parola per le persone segue il tipo di attività (partecipanti, oppure clienti per uno studio o un salone) e può essere rinominata in **Terminologia**.
 - Una persona senza prenotazione occupa un posto della sessione, e una tessera mancante non ferma nessuno alla porta: un corso a pagamento usa ciò che la persona possiede e, se non c'è nulla da usare, il posto resta **da pagare**. Lo stesso vale quando Lei prenota un corso per qualcun altro. Chi prenota per sé o si aggiunge da sé ha bisogno di una tessera, come prima, e così ogni persona aggiunta dal Suo assistente.
 - Chi gestisce la fatturazione o i servizi legge sotto ogni nome che cosa ha pagato, **Tessera · 9 rimaste** o **Abbonamento**, oppure **Nessuna tessera · 20,00 € IVA inclusa da pagare**, e sopra le persone quanti posti sono da pagare e per quale importo. Gli altri non vedono alcun importo né nulla sul pagamento. Un posto da pagare si salda in tre modi, nel menu della riga su un telefono: **Usa una tessera** quando la persona ne possiede una, **Vendere una tessera**, la cui fattura deve essere pagata prima che la tessera valga, oppure **Addebita questa lezione**, che emette una sola fattura della lezione al suo prezzo IVA inclusa e richiede il diritto di emettere fatture. Un posto non viene mai addebitato due volte. Annullare la fattura rende il posto di nuovo da pagare; una nota di credito no. Un posto annullato in tempo non deve nulla, e una fattura già emessa per esso viene stornata con una nota di credito; uno annullato tardi senza tessera non deve nulla. Chi non è venuto deve la lezione, a meno che le Sue regole dicano che un'assenza non costa nulla. I posti prenotati prima che il corso avesse un prezzo restano gratuiti.
-- Chi gestisce la fatturazione e vede gli elenchi presenze trova i posti da pagare anche in **Cosa la aspetta**: quanti sono e quanto devono in tutto, IVA inclusa, anche quelli dei giorni passati. La riga apre la lezione che attende da più tempo e scompare quando ogni posto è saldato.
+- Un posto di un corso indica il corso e il suo unico importo, **Corso: Breathwork · 90,00 £ da pagare per l'intero corso**. **Addebita questo corso** emette una sola fattura dell'intero corso; saldato da una sera, è pagato in tutte. Una tessera non paga un corso. Un corso che qualcuno ha annullato e deve ancora sta sotto le persone della sua prima sessione, in **Corsi annullati, ancora da pagare**, e si addebita lì.
+- Chi gestisce la fatturazione e vede gli elenchi presenze trova i posti da pagare anche in **Cosa la aspetta**: quanti sono e quanto devono in tutto, IVA inclusa, anche quelli dei giorni passati. La riga apre la lezione che attende da più tempo e scompare quando ogni posto è saldato. Un corso conta una volta, con il suo intero importo.
 - Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo.
 - Se la connessione cade, tocchi di nuovo **Aggiungere e registrare la presenza**: la persona non viene mai aggiunta due volte.
 
@@ -1034,6 +1076,7 @@ Un professionista che prenota una sala per i propri clienti ne paga il prezzo. L
 3. Quando un professionista prenota una sala per **Clienti propri del professionista**, il modulo mostra il prezzo, come si calcola e fino a quando l'annullamento è gratuito. Nulla viene inviato prima che il prezzo sia letto.
 4. Tocchi la prenotazione per leggere il prezzo, l'importo addebitato e la fattura. **Annulla la prenotazione** dice prima quanto costa annullare.
 5. Un professionista che non vede l'elenco presenze apre **Le mie sale** dal menu o dal calendario di **Io**.
+6. Chi emette le fatture apre **Sale prenotate** dal menu, sceglie il giorno e tocca la sala noleggiata. **Scegli il cliente** stabilisce lì chi paga. Dopo l'uso della sala, **Fattura ora** crea subito la fattura invece che al momento abituale; il suo numero appare allora lì, e **Apri la fattura** la apre.
 
 **Da sapere**
 
@@ -1041,6 +1084,8 @@ Un professionista che prenota una sala per i propri clienti ne paga il prezzo. L
 - Il prezzo è conservato alla prenotazione: cambiare i prezzi dopo non lo cambia. Se cambia mentre il modulo è aperto, guardi prima quello nuovo.
 - Annullare troppo tardi costa la quota fissata dall'attività. Non costa nulla quando annulla l'attività, o quando è stata lei a prenotare o spostare la sala.
 - Quando l'attività prenota una sala per un professionista o sposta la sua prenotazione, lui viene avvisato. L'avviso nomina la sala e l'ora, non il prezzo, e apre la prenotazione.
+- Chi emette solo le fatture legge di una sala noleggiata il professionista, l'ora e se è fatturata, non la nota. Ogni altra prenotazione dice **Occupata**. Questa persona non sposta e non annulla nulla.
+- Ciò che trattiene una fattura è detto sotto **Fattura ora**: nessun cliente scelto, nessun servizio nell'impostazione **Noleggio sale: servizio in fattura**, o il prezzo concordato in un'altra valuta. Lo corregga e tocchi di nuovo: una fattura non viene mai creata due volte.
 
 **Vedi anche:** [Prenotare una sala](#prenotare-una-sala)
 
@@ -1918,6 +1963,7 @@ Gestisce più di un indirizzo e vuole che ogni piano e ogni membro appartengano 
 
 **Da sapere**
 
+- **Sedi** non ha bisogno di posti: anche uno studio o un negozio con un secondo indirizzo la attiva. Solo un’attività con posti ha livelli da scegliere.
 - La sede predefinita porta l'indirizzo dello spazio di lavoro. La sede di un membro è l'indirizzo che compare sui suoi documenti.
 - **Elimina questa sede** riporta i suoi piani e i suoi membri alla sede predefinita.
 - Una sede che è una persona giuridica a sé può avere la propria registrazione e la propria partita IVA.

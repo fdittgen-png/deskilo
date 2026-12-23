@@ -149,7 +149,7 @@ def check():
     if not git('pack.windowmemory') or not git('pack.threads'): bad.append('git packs without a memory limit: set pack.windowMemory 256m and pack.threads 2')
     for line in out('ps', '-axo', 'pid=,rss=,args=').splitlines():
         pid, rss, args = line.split(None, 2)
-        if int(rss) > 2_000_000 and re.search(r'\bgit\b.*(pack-objects|repack|maintenance|gc)', args): bad.append(f'git process {pid} holds {int(rss) // 1024} MB: {args[:90]}')
+        if int(rss) > 2_000_000 and re.match(r'(\S*/)?git(-\S+)?\s(.*\s)?-*(pack-objects|repack|maintenance|gc)\b', args): bad.append(f'git process {pid} holds {int(rss) // 1024} MB: {args[:90]}')
     if level() < 25: bad.append(f'only {level()} % of the memory is left')
     disk = os.statvfs('/System/Volumes/Data'); gb = disk.f_bavail * disk.f_frsize / 1e9
     if gb < 14: bad.append(f'{gb:.0f} GB of disk left')

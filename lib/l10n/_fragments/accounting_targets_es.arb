@@ -56,7 +56,6 @@
   "acctMapRemoteName": "Nombre en el sistema (opcional)",
   "acctKindCreditNote": "Factura rectificativa",
   "acctKindReceipt": "Cobro",
-  "acctKindRefund": "Reembolso",
   "acctKindWriteOff": "Cancelación por incobrable",
   "acctKindExpense": "Gasto",
   "acctKindSupplierBill": "Factura de proveedor",

@@ -1,18 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart';
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
+import '../bank_unmatch_in.dart' show demoRecordMatchPayment;
 import '../demo_money.dart';
+import 'demo_credit_note_refund.dart';
+import 'demo_invoice_payment.dart';
 import 'demo_issuing.dart';
 import 'demo_payment_apply.dart';
+import 'demo_waiting_match.dart';
 
 /// #2591 — what a person does to an invoice, in the demo: answered from one
 /// space's in-memory money store ([DemoMoney]); every other port of
@@ -206,41 +208,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
   Future<void> settleCreditInvoice(String invoiceId, {String note = ''}) async {
     final invoice = _m.invoices.where((i) => i.id == invoiceId).firstOrNull;
     if (invoice == null) throw StateError('unknown invoice');
-    if (invoice.totalCents >= 0) throw StateError('not a credit note');
-    if (_m.invoiceMatchesStore.containsKey(invoiceId)) {
-      throw const PostgrestException(message: 'invoice already matched', code: DkCode.dki06);
-    }
-    final cents = demoRefundDue(_m, invoice);
-    if (cents <= 0) {
-      throw const PostgrestException(
-        message: 'nothing is to be paid back on this credit note',
-        code: DkCode.dki11,
-      );
-    }
-    final trimmed = note.trim();
-    _m.ledger.add(
-      LedgerEntry(
-        id: 'ledger-refund-${_m.ledger.length + 1}',
-        memberId: invoice.memberId,
-        kind: LedgerKind.charge,
-        category: LedgerCategory.refund,
-        amountCents: cents,
-        description:
-            'Refund ${invoice.number}'
-            '${trimmed.isEmpty ? '' : ' — $trimmed'}',
-        period: yearMonth(_m.clock().year, _m.clock().month),
-        createdAt: _m.clock(),
-      ),
-    );
-    _m.invoiceMatchesStore[invoiceId] = InvoiceMatch(
-      invoiceId: invoiceId,
-      paidCents: cents,
-      resolution: MatchResolution.refunded.wire,
-      note: trimmed,
-      status: (_m.matchPolicyConfigured ? MatchStatus.pending : MatchStatus.confirmed).wire,
-      matchedAt: _m.clock(),
-      byName: demoActorOf(_m),
-    );
+    demoRefundPay(_m, invoice, text: note);
   }
 
   @override
@@ -398,8 +366,9 @@ class DemoInvoiceCommands implements InvoiceCommands {
         )
         .firstOrNull;
     if (payment == null) throw StateError('unknown payment');
-    // #512 — a credit baked into an issued invoice was spent there.
-    if (_m.invoices.any(
+    demoRefuseWaitingCredit(_m, payment.id);
+    // #512 — a credit baked into an issued invoice was spent there; one a person assigns is no line of any.
+    if (payment.allocationMode == 'legacy' && _m.invoices.any(
       (i) =>
           i.memberId == invoice.memberId &&
           !i.isVoided &&
@@ -419,24 +388,11 @@ class DemoInvoiceCommands implements InvoiceCommands {
     final trimmed = note.trim();
     resolution = _recordedAs(invoice, resolution, paidCents: paidCents, dueCents: dueCents, noted: trimmed.isNotEmpty);
     if (resolution == MatchResolution.overCreditNote) {
-      _creditTheRest(invoice, paymentLedgerId, paidCents - dueCents, trimmed);
+      demoCreditTheRest(_m, invoice, payment, paidCents - dueCents, trimmed);
     }
     _m.usePayment(paymentLedgerId, paidCents);
-    if (additional) {
-      // #506 — the aggregate grows; full settlement flips the state.
-      _m.invoiceMatchesStore[invoiceId] = InvoiceMatch(
-        invoiceId: invoiceId,
-        paidCents: existing.paidCents + paidCents,
-        resolution: resolution.wire,
-        note: trimmed.isEmpty ? existing.note : trimmed,
-        paymentLedgerId: paymentLedgerId,
-        matchedAt: _m.clock(),
-        byName: demoActorOf(_m),
-      );
-      return;
-    }
-    final eventId = _governedEvent(invoice, paidCents, resolution);
-    _m.invoiceMatchesStore[invoiceId] = InvoiceMatch(
+    final eventId = demoAskForMatch(_m, invoice, paidCents, resolution);
+    final part = InvoiceMatch(
       invoiceId: invoiceId,
       paidCents: paidCents,
       resolution: resolution.wire,
@@ -447,54 +403,30 @@ class DemoInvoiceCommands implements InvoiceCommands {
       byName: demoActorOf(_m),
       eventId: eventId,
     );
+    if (additional) {
+      if (part.pending) return demoAddWaitingPart(_m, existing, part);
+      // #506 — the aggregate grows; full settlement flips the state.
+      _m.invoiceMatchesStore[invoiceId] = InvoiceMatch(
+        invoiceId: invoiceId,
+        paidCents: existing.paidCents + paidCents,
+        resolution: resolution.wire,
+        note: trimmed.isEmpty ? existing.note : trimmed,
+        paymentLedgerId: paymentLedgerId,
+        matchedAt: _m.clock(),
+        byName: demoActorOf(_m),
+      );
+      // The books and the tax return need each payment on its own day, not only their sum.
+      demoRecordMatchPayment(_m, invoiceId, existing);
+      return;
+    }
+    _m.invoiceMatchesStore[invoiceId] = part;
   }
 
-  /// The credit note of [cents], what [paymentId] paid above what [invoice] owed; it remembers both, as the server's
-  /// match row does.
-  void _creditTheRest(Invoice invoice, String paymentId, int cents, String note) {
-    final id = 'ledger-credit-${_m.ledger.length + 1}';
-    _m.creditsMade[id] = (paymentId: paymentId, invoiceId: invoice.id);
-    _m.ledger.add(
-      LedgerEntry(
-        id: id,
-        memberId: invoice.memberId,
-        kind: LedgerKind.credit,
-        category: LedgerCategory.adjustment,
-        amountCents: cents,
-        description: 'Credit note ${invoice.number}${note.isEmpty ? '' : ' — $note'}',
-        period: yearMonth(_m.clock().year, _m.clock().month),
-        createdAt: _m.clock(),
-      ),
-    );
-  }
+  late final _payments = DemoInvoicePayments(_m);
 
-  /// #841 — a governed match carries the event that has to be validated,
-  /// exactly as invoice_matches.event_id does on the server, so the document
-  /// can show who released it. Null when no policy governs matches.
-  String? _governedEvent(Invoice invoice, int paidCents, MatchResolution resolution) {
-    final eventRepository = _m.eventRepository;
-    if (!_m.matchPolicyConfigured || eventRepository == null) return null;
-    final eventId = 'invpay-${eventRepository.events.length + 1}';
-    eventRepository.events.add(
-      WorkspaceEvent(
-        id: eventId,
-        workspaceId: invoice.workspaceId,
-        type: EventType.invoicePayment,
-        action: EventAction.created,
-        // #3293 — whoever recorded the match, not the first member.
-        actorMemberId: eventRepository.respondingMemberId,
-        subjectMemberId: invoice.memberId,
-        payload: {
-          'invoice_id': invoice.id,
-          'paid_cents': paidCents,
-          'resolution': resolution.wire,
-        },
-        status: EventStatus.pending,
-        createdAt: _m.clock(),
-      ),
-    );
-    return eventId;
-  }
+  /// A payment recorded on its invoice in one step (`demo_invoice_payment.dart`).
+  @override
+  Future<InvoicePaymentTaken> takeInvoicePayment(InvoicePaymentRequest payment) => _payments.take(payment);
 
   /// #3671 — one payment over several invoices (`demo_payment_apply.dart`).
   @override

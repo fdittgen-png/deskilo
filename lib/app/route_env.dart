@@ -92,6 +92,10 @@ class RouteEnv implements AccessContext {
   /// #3926 — `/money/cash`: refused without the money tab; at the desk,
   /// where its doors are the Cash group's entries, the first one the person
   /// may open ([cashDeskLanding]). A phone keeps the page.
+  ///
+  /// Only who arrives is sent on. A page that changes under an open form takes
+  /// the form with it, so a cash page opened before the window became the
+  /// desk's stays when the router asks about it again.
   String? cashRedirect(BuildContext context, GoRouterState state) {
     if (!ref.mounted) return null;
     const access = RouteAccess(features: [WorkspaceFeature.moneyTab]);
@@ -99,8 +103,14 @@ class RouteEnv implements AccessContext {
     if (refused != null) {
       return closed(refused, feature: access.switchedOffFor(this));
     }
+    if (_stands(context, state.matchedLocation)) return null;
     return deskShownAt(context, '/money/cash', inBusiness: true)
         ? cashDeskLanding(this)
         : null;
   }
+
+  /// Whether the page of [location] is open now, on top or beneath another.
+  bool _stands(BuildContext context, String location) =>
+      GoRouter.maybeOf(context)?.routerDelegate.currentConfiguration.matches.any((page) => page.matchedLocation == location) ??
+      false;
 }

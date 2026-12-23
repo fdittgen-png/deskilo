@@ -17,18 +17,9 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'lint_sources.dart';
 
-/// The repository reads that answer with a person.
-const Map<String, String> _personalReads = {
-  'fetchMemberNames': 'member id → display name, for every map and grid',
-  'fetchMyProfile': 'my own name, address, telephone number and identity',
-  'fetchProfiles': 'the directory: names, status lines, numbers, photos',
-  'fetchAvatarBytes': 'a photograph identifies as well as a name',
-  'managedIdentityOf': 'the whole contact block of a managed member',
-  'fetchMembers': 'the addressee line and the managed identity on a row',
-  'fetchMyMember': 'the same two, on my own row',
-};
+import 'lint_sources.dart';
+import 'recorded_reads.dart';
 
 /// A file has been through the seam when it names it. The seam is a
 /// handful of pure functions, so naming one is naming the thing.
@@ -36,14 +27,17 @@ const List<String> _seamMarkers = [
   'recordingName',
   'recordingIdentity',
   'recordingProfile',
+  'recordingPractitioner',
   'recordingPrivacyProvider',
   '_recordingOn',
+  'shownWithSuppliers',
+  'shownWithSupplierNames',
 ];
 
 /// Files that read a person and deliberately do NOT substitute.
 ///
-/// Each one is a deliberate answer, not an oversight. Both of these
-/// write a FILE rather than a frame, and an export taken while filming
+/// Each one is a deliberate answer, not an oversight. An export
+/// writes a FILE rather than a frame, and an export taken while filming
 /// mode is on must carry the truth: an accounting export or a data
 /// portability answer made of invented people would be a data bug
 /// wearing a privacy feature.
@@ -52,9 +46,44 @@ const Map<String, String> _exempt = {
       'captures only the member id for an owned command; renders no personal fields',
   'lib/core/demo/demo_finance_commands.dart':
       'captures only the synthetic member id for a Demo command; renders no personal fields',
+  'lib/features/money/application/einvoice_purchase_draft.dart':
+      'a command: the draft it saves carries the true supplier',
+  'lib/features/money/application/expected_bill_match.dart':
+      'compares the lines of a bill with a payment; shows no name',
+  'lib/features/workspace/providers/data_report_sources.dart':
+      'fills a workbook that is saved, not a frame',
   'lib/features/workspace/presentation/excel_export.dart':
       'writes a spreadsheet, not a frame — an export must be true',
 };
+
+/// The files of the pages' folders that read the invoices as the server sent them, each with what it makes of them.
+const Map<String, String> _trueInvoices = {
+  'note_money_records_of_money.dart': 'the customer a stored note names',
+  'sent_invoice.dart': 'the start of every action: finds the true invoice behind the shown one',
+  'recapitulative_actions.dart': 'the statement to the tax office',
+  'document_policies.dart': 'waits for the archive a document is made from',
+  'invoice_original_document.dart': 'keeps the originals',
+  'vat_report_actions.dart': 'the VAT report',
+  'invoice_factur_x_xml.dart': 'an e-invoice',
+  'invoice_einvoice_actions.dart': 'an e-invoice',
+  'report_facts_of.dart': 'the facts of a printed document',
+  'customer_statement_period_print.dart': 'a printed statement',
+  'customer_statement_print.dart': 'a printed statement',
+  'invoice_documents.dart': 'a printed invoice',
+  'invoice_pdf_actions.dart': 'a printed invoice',
+  'invoice_followup_actions.dart': 'reminders and payments: works on the true invoice',
+  'invoice_email_actions.dart': 'an e-mail',
+  'screens/money_member_documents.dart': 'a printed document of a member',
+  'invoicing/invoice_payment_sheet.dart': 'what is still due on the invoice being paid; it shows no name',
+  'invoicing/reminder_queue_screen.dart': 'the letters of the queue; its list is drawn from the receivables',
+  'invoicing/reminder_queue_mail.dart': 'the e-mails of the queue',
+  'widgets/template_live_data.dart': 'the printed example of a template',
+  'widgets/invoice_template_editor_actions.dart': 'the printed example of a template',
+  'widgets/bank_import_preview_flow.dart': 'matches the words of the bank with the true names',
+};
+
+/// A read of the archive itself; asking for it again ([invalidate]) shows nobody.
+final RegExp _archiveRead = RegExp(r'(read|watch|listen|listenManual|readPolicy)\(\s*(_?ref,\s*)?invoicesProvider\b');
 
 Iterable<File> _sources() => handWrittenDartFiles('lib')
     // The in-memory repositories ARE the reads; they implement them.
@@ -71,7 +100,7 @@ void main() {
       final path = file.path;
       final text = file.readAsStringSync();
       final reads = [
-        for (final entry in _personalReads.entries)
+        for (final entry in personalReads.entries)
           if (text.contains('.${entry.key}(')) entry.key,
       ];
       if (reads.isEmpty) continue;
@@ -98,7 +127,7 @@ void main() {
           reason: '${entry.key} is exempt but gone — delete the exemption');
       final text = file.readAsStringSync();
       expect(
-        _personalReads.keys.any((r) => text.contains('.$r(')),
+        personalReads.keys.any((r) => text.contains('.$r(')),
         isTrue,
         reason: '${entry.key} no longer reads a person: an exemption that '
             'cannot fire is a gate nothing can trip',
@@ -106,11 +135,41 @@ void main() {
     }
   });
 
+  test('a page reads the shown invoices; only the named files read the archive', () {
+    const money = 'lib/features/money/presentation/';
+    final reading = {
+      for (final file in handWrittenDartFiles('lib'))
+        if (file.path.contains('/presentation/') && _archiveRead.hasMatch(file.readAsStringSync()))
+          if (file.path.startsWith(money)) file.path.substring(money.length) else file.path,
+    };
+    expect(reading.difference(_trueInvoices.keys.toSet()), isEmpty,
+        reason: 'a page reads shownInvoicesProvider; what prints, sends or exports is named in _trueInvoices');
+    expect(_trueInvoices.keys.toSet().difference(reading), isEmpty, reason: 'named, but reads the archive no more');
+    expect(_archiveRead.hasMatch('ref.watch(\n  invoicesProvider)'), isTrue);
+    expect(_archiveRead.hasMatch('ref.invalidate(invoicesProvider)'), isFalse);
+  });
+
+  test('a page shows a message in the words of recording mode; only the named files take the stored ones', () {
+    const stored = {
+      'message_actions_sheet.dart': 'the clipboard: a copy leaves the app',
+      'conversation_thread.dart': 'the quote sent with a reply',
+    };
+    // a call and its arguments, up to two brackets deep
+    final call = RegExp(r'note(?:PlainText|Preview)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)');
+    final unmasked = {
+      for (final file in handWrittenDartFiles('lib'))
+        if (file.path.contains('/presentation/') &&
+            call.allMatches(file.readAsStringSync()).any((m) => !m.group(0)!.contains('words:')))
+          file.path.split('/').last,
+    };
+    expect(unmasked, stored.keys.toSet());
+  });
+
   test('the rule is capable of failing', () {
     // The check applied to a file that reads a person and names no seam.
     const sample = 'final names = await repo.fetchMemberNames(id);';
     final reads = [
-      for (final read in _personalReads.keys)
+      for (final read in personalReads.keys)
         if (sample.contains('.$read(')) read,
     ];
     expect(reads, isNotEmpty);

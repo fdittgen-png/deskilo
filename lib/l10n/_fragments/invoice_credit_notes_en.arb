@@ -3,7 +3,7 @@
   "@featureInvoiceCreditNotesTitle": {
     "description": "#4558 feature switch: featureInvoiceCreditNotesTitle"
   },
-  "featureInvoiceCreditNotesDesc": "Correct an issued invoice without a month with a credit note: a numbered document that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. Goods it credits come back to the place they left, never more than is still at the customer. Off: an issued invoice can only be marked erroneous.",
+  "featureInvoiceCreditNotesDesc": "Correct an issued invoice without a month with a credit note: a numbered document that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. Goods it credits go back to the stock or stay with the customer, never more than is still at the customer. Off: an issued invoice can only be marked erroneous.",
   "@featureInvoiceCreditNotesDesc": {
     "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
   },
@@ -20,7 +20,7 @@
       }
     }
   },
-  "invoiceCreditNoteIntro": "Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT, and the goods it credits come back to stock.",
+  "invoiceCreditNoteIntro": "Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"
   },
@@ -90,7 +90,7 @@
   "@invoiceCreditNoteRefusedOff": {
     "description": "#4558 the credit note of an issued invoice"
   },
-  "invoiceCreditNoteRefusedOther": "This invoice can no longer be credited.",
+  "invoiceCreditNoteRefusedOther": "Nothing was recorded for this credit note.",
   "@invoiceCreditNoteRefusedOther": {
     "description": "#4558 the credit note of an issued invoice"
   },

@@ -11,6 +11,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -166,7 +169,9 @@ class _SupplierContactsDialog extends ConsumerWidget {
       children: [
         if (contacts.isEmpty) Text(l10n.supplierContactsNone, key: const ValueKey('supplier-contacts-none')),
         for (final c in contacts) _tile(context, ref, c, roles),
-        if (contacts.isEmpty && supplier.contact.trim().isNotEmpty && roles.isNotEmpty) _fromText(context, ref, roles),
+        // the text becomes a contact as it stands: while filming it is invented, and nothing invented is saved
+        if (contacts.isEmpty && supplier.contact.trim().isNotEmpty && roles.isNotEmpty && !ref.watch(recordingPrivacyProvider))
+          _fromText(context, ref, roles),
         TextButton.icon(
           key: const ValueKey('supplier-contact-add'),
           onPressed: roles.isEmpty ? null : () => _edit(context, ref, null, roles),
@@ -192,7 +197,8 @@ class _SupplierContactsDialog extends ConsumerWidget {
         if (c.preferred) l10n.supplierContactPreferredMark,
         if (c.retired) l10n.supplierContactRetiredMark,
       ].where((p) => p.isNotEmpty).join(' · ')),
-      onTap: () => _edit(context, ref, c, roles),
+      // the form would save what the tile shows, which is invented while filming
+      onTap: ref.watch(recordingPrivacyProvider) ? null : () => _edit(context, ref, c, roles),
       trailing: TextButton(
         key: ValueKey('supplier-contact-retire-${c.id}'),
         onPressed: () async {
@@ -238,7 +244,7 @@ class _SupplierContactsDialog extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               AsyncReadBody<List<SupplierContact>>.part(
-                value: ref.watch(supplierContactsProvider(_key)),
+                value: ref.watch(supplierContactsProvider(_key)).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
                 onRetry: () => ref.invalidate(supplierContactsProvider(_key)),
                 data: (contacts) => _list(context, ref, contacts, roles),
               ),

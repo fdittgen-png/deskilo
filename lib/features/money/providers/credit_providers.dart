@@ -92,6 +92,9 @@ final businessNoVatProvider = Provider.autoDispose<({bool exempt, String wording
   return (exempt: regime == VatRegime.exempt, wording: workspace.taxExemptionReason.trim());
 });
 
+/// The business that is open, as far as it is known now; a provider that asks does not run again when it changes.
+String? openBusinessId(Ref ref) => ref.read(currentWorkspaceProvider).value?.id;
+
 /// #3587 — the [InvoicingBusiness] in scope.
 final invoicingBusinessProvider = Provider.autoDispose<InvoicingBusiness>((
   ref,

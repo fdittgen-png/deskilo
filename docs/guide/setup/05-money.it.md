@@ -30,7 +30,7 @@ Risponda a due domande: i membri Le pagano lo spazio e vuole che le fatture lega
 |---|---|---|
 | 1. Nessun denaro | Lo spazio è gratuito, oppure i membri sono amici che dividono l'affitto fuori dall'app | Lascia spente le funzioni economiche. I membri prenotano; nessuno riceve una fattura. |
 | 2. Estratti conto e pagamenti, fatture all'esterno | Ha già un commercialista o uno strumento di fatturazione, oppure lavora in un paese per cui DesKilo non può emettere fatture | I membri hanno un estratto conto mensile, Lei registra i pagamenti ricevuti ed esporta le cifre per il commercialista. Le fatture legali vengono prodotte altrove. |
-| 3. Fatture emesse da DesKilo | Si trova in Francia o in Germania ed sa se addebita l'IVA | DesKilo produce fatture firmate e numerate a partire dalle prenotazioni, con la Sua identità legale stampata. |
+| 3. Fatture emesse da DesKilo | Si trova nell'Unione europea, nel Regno Unito, in Svizzera o in Canada e sa se addebita l'IVA | DesKilo produce fatture firmate e numerate a partire dalle prenotazioni, con la Sua identità legale stampata. |
 
 **Passaggi**
 
@@ -40,7 +40,7 @@ Risponda a due domande: i membri Le pagano lo spazio e vuole che le fatture lega
 
 **Da sapere**
 
-- L'emissione di fatture nell'app esiste oggi per uno spazio in **Francia** o in **Germania**. In qualsiasi altro paese usi il percorso 2: gli estratti conto restano disponibili.
+- L'app emette fatture per uno spazio in uno Stato membro dell'**Unione europea**, nel **Regno Unito**, in **Svizzera** o in **Canada**. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. In qualsiasi altro paese usi il percorso 2: gli estratti conto restano disponibili e Lei emette le fatture fuori dall'app.
 - Il server rifiuta di emettere, e l'elenco **Completi questi dati prima dell'emissione** ne spiega il motivo, quando manca un dato o quando il trattamento non è gestito da DesKilo: vendite transfrontaliere, inversione contabile ed esportazioni vanno verificate ed emesse fuori dall'app con il Suo commercialista.
 - Anche una piccola impresa che non addebita l'IVA (franchise en base, Kleinunternehmer) emette qui le sue fatture: al posto dell'IVA riportano la dicitura prevista dalla legge.
 - Spegnere una funzione ferma le nuove operazioni di quel tipo; non cancella nulla.
@@ -256,7 +256,7 @@ Decide quando un pagamento è in ritardo e chi si occupa di sollecitare.
 **Passaggi**
 
 1. Attivi **Solleciti di pagamento** in [Funzionalità](help:user.features.switch). Si trova sotto **Fatture**.
-2. Imposti il numero di livelli e i tempi nelle [Regole di sollecito](help:user.money.reminders.rules): giorni fino al primo sollecito, giorni tra un sollecito e l'altro.
+2. Imposti il numero di livelli e i tempi nelle [Regole di sollecito](help:user.money.reminders.rules): giorni per pagare prima del primo sollecito, giorni tra un sollecito e l'altro.
 3. Decida se i solleciti partono da soli: attivi **Solleciti automatici** nella stessa finestra (vedi [Solleciti automatici](help:user.money.reminders.automatic)); deve essere attiva anche la funzione **Solleciti di pagamento automatici**.
 
 **Da sapere**

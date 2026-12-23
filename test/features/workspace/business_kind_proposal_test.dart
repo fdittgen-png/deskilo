@@ -105,4 +105,33 @@ void main() {
     expect(joined['invoicing'], isTrue);
     expect(combinedProfile(coworking, [studio])['placeBooking'], isTrue, reason: 'a further kind\'s off changes nothing');
   });
+
+  group('a till is proposed where the country has one', () {
+    const till = [WorkspaceFeature.counterReceipts, WorkspaceFeature.counterTillSessions];
+    const shop = {'placeBooking': false, 'invoicing': true, 'standaloneInvoicing': true, 'counterReceipts': true, 'counterTillSessions': true};
+
+    test('in Portugal it is named as not available, and neither shown as switched on nor written', () {
+      final p = proposalFor(profile: shop, raw: _fresh, country: 'PT');
+      expect(p.notInCountry, till);
+      expect(p.switchesOn, isNot(anyOf(contains(till.first), contains(till.last))));
+      expect(p.flags.keys, isNot(anyOf(contains('counterReceipts'), contains('counterTillSessions'))));
+      expect(p.flags['standaloneInvoicing'], isTrue, reason: 'only the till is left out');
+      expect(p.applicable, isTrue, reason: 'the rest can be confirmed');
+    });
+
+    test('in France, and where the country is not known, it is switched on', () {
+      for (final country in ['FR', 'fr ', '', null]) {
+        final p = proposalFor(profile: shop, raw: _fresh, country: country);
+        expect(p.notInCountry, isEmpty, reason: '$country');
+        expect(p.switchesOn, containsAll(till), reason: '$country');
+        expect(p.flags['counterTillSessions'], isTrue, reason: '$country');
+      }
+    });
+
+    test('a kind that switches the till off is written in every country', () {
+      final p = proposalFor(profile: const {'counterReceipts': false}, raw: {..._fresh, ...till}, country: 'PT');
+      expect(p.notInCountry, isEmpty);
+      expect(p.flags['counterReceipts'], isFalse);
+    });
+  });
 }

@@ -21,6 +21,7 @@ import '../../domain/reservation.dart';
 import '../../providers/reservation_providers.dart';
 // The plan's and the workspace's providers and types, through the seat actions' one door to the other features.
 import '../seat_tap/seat_tap_features.dart';
+import 'booking_desk_acts.dart';
 import 'booking_range_text.dart';
 import 'calendar_file_button.dart';
 import 'own_booking_offers.dart';
@@ -30,7 +31,10 @@ import 'reservation_status_note.dart';
 
 export '../../application/bound_reservation.dart'
     show BoundReservation, StaleReservationContext;
-export 'own_booking_offers.dart' show OwnBookingOffers, ownBookingOffers;
+export '../seat_tap/seat_tap_features.dart' show waitingBookingIdsProvider;
+export 'booking_desk_acts.dart' show BookingDeskAct, BookingHeldNote;
+export 'invoiced_rental_cancel.dart' show askBeforeCancelling;
+export 'own_booking_offers.dart' show BookingHeld, BookingOffers, bookingOffers;
 export 'reservation_deletion_dialog.dart' show removalRequestLabel; // #4815
 
 /// #4157 — the reservation commands of the workspace context on screen now,
@@ -64,9 +68,12 @@ BoundReservation? captureBoundReservation(WidgetRef ref) {
 /// the caller then signals the plan tab and navigates.
 @visibleForTesting
 class ReservationDetailSheet extends ConsumerStatefulWidget {
-  const ReservationDetailSheet({super.key, required this.reservation});
+  const ReservationDetailSheet({super.key, required this.reservation, this.deskActs = const []});
 
   final Reservation reservation;
+
+  /// What else the place it was opened from offers on it.
+  final List<BookingDeskAct> deskActs;
 
   @override
   ConsumerState<ReservationDetailSheet> createState() =>
@@ -100,7 +107,7 @@ class _ReservationDetailSheetState
     // check-in forgotten, or was the booking unused?).
     final now = ref.read(clockProvider).now();
     final mine = r.memberId == myMemberId;
-    final offered = ownBookingOffers(ref, r, actions, mine: mine);
+    final offered = bookingOffers(ref, r, actions, mine: mine, manages: ref.watch(actsForReservationsProvider));
     // #1643 — MY booking, in my own calendar: any state, since a
     // cancelled one exports as cancelled rather than being hidden.
     final calendarFile = mine &&
@@ -149,6 +156,7 @@ class _ReservationDetailSheetState
               ),
               subtitle: _subtitle(context, r, target),
             ),
+            if (!mine) BookingHolderLine(memberId: r.memberId),
             ReservationStatusNote(reservation: r, now: now),
             if (seatId != null) SeatAccessoryRow(seatId: seatId),
             const SizedBox(height: AppSpacing.lg),
@@ -160,6 +168,11 @@ class _ReservationDetailSheetState
                   : () => Navigator.of(context).pop(target),
               label: Text(l10n.calendarShowOnPlan),
             ),
+            BookingHeldNote(held: offered.held),
+            for (final act in widget.deskActs) ...[
+              const SizedBox(height: AppSpacing.sm),
+              BookingDeskActButton(act: act),
+            ],
             ..._ownActions(context, ref, actions, offered),
             if (calendarFile) ...[
               const SizedBox(height: AppSpacing.sm),
@@ -253,12 +266,12 @@ class _ReservationDetailSheetState
                     );
   }
 
-  /// What I may still do with my own booking (the sheet's build decides).
+  /// What may still be done with the booking (the sheet's build decides).
   List<Widget> _ownActions(
     BuildContext context,
     WidgetRef ref,
     ReservationDetailActions actions,
-    OwnBookingOffers offered,
+    BookingOffers offered,
   ) {
     final l10n = context.l10n;
     return [
@@ -352,16 +365,19 @@ class _ReservationDetailSheetState
 /// sheet through here — a caller that discards the result silently
 /// breaks the button, which is exactly how the directory shipped it
 /// (field bug #422, pasted-consumer drift across calendar and hub).
+///
+/// [deskActs] are what the place it is opened from offers besides: the plan's check-in for somebody and its message.
 Future<void> showReservationDetail(
   BuildContext context,
   WidgetRef ref,
-  Reservation reservation,
-) async {
+  Reservation reservation, {
+  List<BookingDeskAct> deskActs = const [],
+}) async {
   recordTaskStep(ref, RecorderActions.viewDetails); // #1865
   final target = await showAppSheet<SeatContext>(
     context: context,
     isScrollControlled: true,
-    builder: (_) => ReservationDetailSheet(reservation: reservation),
+    builder: (_) => ReservationDetailSheet(reservation: reservation, deskActs: deskActs),
   );
   if (target == null && context.mounted) {
     recordTaskStep(ref, RecorderActions.back); // #1865

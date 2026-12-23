@@ -284,6 +284,7 @@ Vuole un solo posto che mostri chi è e tutti gli spazi a cui appartiene. **Io**
 - Uno spazio ancora **In attesa di approvazione** mostra questa indicazione al posto del suo ruolo.
 - Uno spazio che si trova su un altro server mostra **Apri su** e il nome di quel server; aprirlo cambia server e Le chiede di accedere lì.
 - **In arrivo** mostra anche una lezione prenotata, non solo un posto. Finché l'attività apre le presenze, **Check-in** La registra alla lezione; se rifiuta (troppo presto, o il personale L'ha segnata come assente), il messaggio dice perché.
+- Se fa parte di più attività, **La aspetta** nomina anche ciascuna di quelle in cui qualcosa La aspetta: quante cose ci sono da decidere e da quando. **Apri** porta all'elenco di quell'attività. Un'attività di prova è indicata come tale e viene per ultima.
 
 **Vedi anche:** [Tenere in ordine i propri spazi](help:user.me.organise) · [Profili: un account, più spazi](help:user.profile.profiles)
 
@@ -308,6 +309,7 @@ Appartiene a più spazi e vuole un ordine tutto suo. Cuori, gruppi, stelle e ord
 
 **Da sapere**
 
+- Finché non ha spostato alcuna scheda, gli spazi usati per ultimi sono in cima. Il Suo primo spostamento mantiene l'ordine che vede e lo trasforma in **Il mio ordine**.
 - In **Il mio ordine**, tenga premuta una scheda per un secondo per trascinarla, oppure usi **Sposta su** e **Sposta giù**.
 - Tocchi il nome di un gruppo per comprimerlo. I gruppi che ha creato possono essere rinominati o eliminati dal loro menu; **Preferiti** e **Altri** ci sono sempre.
 - **Lascia questo spazio** si trova nello stesso menu. Smette di essere membro; prenotazioni, fatture e messaggi restano allo spazio. I proprietari cedono prima lo spazio.

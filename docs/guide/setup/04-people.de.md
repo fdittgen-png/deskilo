@@ -81,6 +81,8 @@ Sie möchten, dass jede Rolle hat, was sie braucht, und sonst nichts. Das ist da
 | Personen | **Mitglieder verwalten**, **Persönliche Daten der Mitglieder lesen** |
 | Buchungen und der Ort | **Reservierungen anderer verwalten**, **Kiosk und Badges bedienen**, **Standorte verwalten und den Grundriss bearbeiten** |
 | Geld, lesen und genehmigen | **Workspace-Finanzen einsehen**, **Ausgaben genehmigen**, **Services & Pakete verwalten**, **Geschäftsvereinbarungen einsehen**, **Geschäftsvereinbarungen verwalten**, **Änderung der Zahlungsbedingungen beantragen**, **Buchhaltung und Daten exportieren** |
+| Die Kasse | **Kassen gestalten**, **Preis an der Kasse ändern**, **Rabatt über der Grenze an der Kasse freigeben** |
+| Kurse | **Teilnehmerlisten der Kurse sehen**, **Anwesenheit in Kursen erfassen** |
 | Dokumente und Kennzahlen | **Dokumentbibliothek verwalten**, **Kennzahlen des Arbeitsbereichs lesen** |
 | Zwei Seiten eines Spaces | **In die Entwicklung ausrollen**, **Den Produktionsraum betreten** |
 
@@ -322,7 +324,7 @@ Sie möchten sicher sein, dass jede Anfrage, für die Sie eine Regel anlegen, be
 1. Öffnen Sie [Freigaberegeln](app:/validation) und lesen Sie jede angepasste Karte: „Alle Admins — beliebige 2“ bedeutet zwei Personen.
 2. Öffnen Sie [Mitglieder & Tarife](app:/members). Zählen Sie die aktiven Inhaber und Administratoren. Pausierte und ausgetretene Personen zählen nicht.
 3. Öffnen Sie **Einrichtung dieses Workspace** unter [Workspace](app:/workspace-settings). Der Bereich **Rollen und wer Anfragen bestätigt** sagt „Eine Regel verlangt mehr Prüfer, als dieser Bereich hat“, wenn zu wenige gezählt werden. Der Bereich wird dann erforderlich, gleich welche Art von Anfrage, und [Was auf Sie wartet](help:user.collaborate.attention) meldet ihn.
-4. Öffnen Sie [Ereignisse](app:/events). **Wartet auf Ihre Bestätigung** zeigt, was wartet, und eine Zeile zeigt „1/2 Validierungen“.
+4. Öffnen Sie [Ereignisse](app:/events). **Zu entscheiden** zeigt, was wartet, und eine Zeile zeigt „1/2 Validierungen“.
 
 **Gut zu wissen**
 

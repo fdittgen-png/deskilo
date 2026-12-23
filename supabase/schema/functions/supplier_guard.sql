@@ -11,10 +11,11 @@ declare
 begin
   if auth.uid() is null or not (public.has_permission(p_workspace_id, 'manageBilling')
                                          or public.has_permission(p_workspace_id, 'managePurchases')) then
-    raise exception 'not allowed to manage suppliers';
+    raise exception 'not allowed to manage suppliers' using errcode = 'DKN01';
   end if;
-  if not public.feature_effective(p_workspace_id, 'supplyExpenses') then
-    raise exception 'supplier management is switched off in this space';
+  -- whoever orders needs the suppliers as whoever records an expense does
+  if not (public.feature_effective(p_workspace_id, 'supplyExpenses') or public.feature_effective(p_workspace_id, 'purchases')) then
+    raise exception 'supplier management is switched off in this space' using errcode = 'DKN01';
   end if;
   select id into v_member from public.members
    where workspace_id = p_workspace_id and user_id = auth.uid() and status = 'active';

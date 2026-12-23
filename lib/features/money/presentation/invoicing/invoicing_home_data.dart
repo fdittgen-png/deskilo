@@ -4,6 +4,7 @@
 // invoicing_home.dart).
 import 'package:flutter/material.dart';
 
+import '../../application/customer_rentals.dart';
 import '../../application/receivables.dart';
 import '../../application/receivables_answers.dart';
 import 'invoicing_home.dart' show InvoicingSource;
@@ -26,7 +27,9 @@ class InvoicingHomeData {
     this.failed = const {},
     this.holdsUnassigned = const {},
     this.creditsKnown = true,
+    this.listRead = true,
     this.originalsToKeep = 0,
+    this.rentals = const [],
   });
 
   final List<Receivable> receivables;
@@ -56,9 +59,22 @@ class InvoicingHomeData {
   /// hand" says it is checking the received payments.
   final bool creditsKnown;
 
+  /// Whether everything the list is read from has answered: only then are its customers and invoices counted.
+  final bool listRead;
+
   /// #3853 — how many issued invoices wait for their original to be kept,
   /// for someone who may keep them.
   final int originalsToKeep;
+
+  /// The customers with rentals to invoice, each one entry of "To do"; empty also while they could not be read
+  /// ([rentalsUnread]).
+  final List<CustomerRentals> rentals;
+
+  /// Whether the rentals to invoice could not be read: "To do" is then never said to be done.
+  bool get rentalsUnread => failed.contains(InvoicingSource.rentals);
+
+  /// How many entries "To do" holds: the kinds of work and the customers with rentals to invoice.
+  int get todoCount => todos.length + rentals.length;
 
   /// The "To do" entries of the home, as its To do card counts them: the
   /// month's members read so far beside a named gap, none of them when the

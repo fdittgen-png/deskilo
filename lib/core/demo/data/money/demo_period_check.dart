@@ -19,7 +19,7 @@ import '../book_period_repository.dart';
 import '../book_profile_repository.dart';
 import '../demo_money.dart';
 import '../workspace_repository.dart';
-import 'demo_payment_apply.dart' show demoAccountLeft, demoKeptCredit;
+import 'demo_payment_apply.dart' show demoAccountLeft, demoCreditUsedUp, demoKeptCredit;
 
 /// One figure at the start of a period, what moved it by the server's names, and the figure at its end.
 class _Balance {
@@ -129,13 +129,16 @@ class DemoPeriodCheckReader implements PeriodCheckReader {
     final groupedAt = {for (final i in invoices) i.id: i.issuedAt};
     for (final i in invoices) {
       final table = owed.putIfAbsent(i.currency, _Balance.new);
-      final opening = _leftAt(i, matches[i.id], groupedAt, start);
-      final closing = _leftAt(i, matches[i.id], groupedAt, end);
+      int usedUp(DateTime at) => _usedUpAt(i, invoices, matches, groupedAt, at);
+      final opening = _leftAt(i, matches[i.id], groupedAt, start) + usedUp(start);
+      final closing = _leftAt(i, matches[i.id], groupedAt, end) + usedUp(end);
       table
         ..opening += opening
         ..closing += closing;
       var moved = 0;
-      for (final (what, cents, at) in _movesOf(i, matches[i.id], groupedAt)) {
+      final moves = _movesOf(i, matches[i.id], groupedAt)
+          .followedBy(_usedUpMoves(i, matches[i.creditOfInvoiceId]?.writeoffAt, groupedAt, usedUp));
+      for (final (what, cents, at) in moves) {
         if (at.isBefore(start) || !at.isBefore(end)) continue;
         table.move(what, cents);
         moved += cents;
@@ -181,6 +184,12 @@ class DemoPeriodCheckReader implements PeriodCheckReader {
         before(groupedAt[i.settledByInvoiceId])) {
       return 0;
     }
+    final parts = _partsOf(i);
+    if (parts.isNotEmpty) {
+      return parts
+          .where((p) => before(_countedAt(p)))
+          .fold(i.totalCents, (left, p) => left + p.amountCents);
+    }
     final paid = before(match?.matchedAt) ? match : null;
     return demoAccountLeft(
       i,
@@ -188,6 +197,50 @@ class DemoPeriodCheckReader implements PeriodCheckReader {
       kept: demoKeptCredit(_money, i.id, before: before),
     );
   }
+
+  /// What the written-off invoice of credit note [i] had used up of it just before [at]; nothing for another document.
+  int _usedUpAt(
+    Invoice i,
+    List<Invoice> invoices,
+    Map<String, InvoiceMatch> matches,
+    Map<String, DateTime> groupedAt,
+    DateTime at,
+  ) {
+    final match = matches[i.creditOfInvoiceId];
+    if (!(match?.writeoffAt?.isBefore(at) ?? false)) return 0;
+    return demoCreditUsedUp(
+      i,
+      documents: invoices,
+      match: match,
+      openOf: (note) => -_leftAt(note, matches[note.id], groupedAt, at),
+    );
+  }
+
+  /// The movements of what its invoice used up of credit note [i]: with the write-off at [off], or when the credit note
+  /// was issued after it. One cancelled or grouped later gives it back.
+  static Iterable<(String, int, DateTime)> _usedUpMoves(
+    Invoice i,
+    DateTime? off,
+    Map<String, DateTime> groupedAt,
+    int Function(DateTime at) usedUp,
+  ) sync* {
+    if (off == null || !i.isCreditNote) return;
+    final since = off.isAfter(i.issuedAt) ? off : i.issuedAt;
+    final gone = i.voidedAt ?? groupedAt[i.settledByInvoiceId];
+    if (gone != null && !gone.isAfter(since)) return;
+    final cents = usedUp(gone ?? since.add(const Duration(microseconds: 1)));
+    yield ('written_off', cents, since);
+    if (gone != null) yield (i.voidedAt != null ? 'voided' : 'grouped', -cents, gone);
+  }
+
+  /// The parts in which credit note [i] was paid back or kept as credit, those that stand; none for any other document.
+  List<CreditNoteRefund> _partsOf(Invoice i) => [
+    for (final p in _money.creditNoteRefundsStore[i.id] ?? const <CreditNoteRefund>[])
+      if (!p.pending) p,
+  ];
+
+  /// When [part] began to count on the customer's account, which can be after the day it is booked on.
+  static DateTime _countedAt(CreditNoteRefund part) => part.recordedAt ?? part.paidAt;
 
   /// Everything that moved what is owed on [i]: the movement by the server's name, its amount and its moment.
   Iterable<(String, int, DateTime)> _movesOf(
@@ -202,7 +255,13 @@ class DemoPeriodCheckReader implements PeriodCheckReader {
         : 'invoiced';
     yield (issued, i.totalCents, i.issuedAt);
     var left = i.totalCents;
-    if (match != null && !match.pending) {
+    final parts = _partsOf(i);
+    if (parts.isNotEmpty) {
+      for (final p in parts) {
+        yield ('refunded', p.amountCents, _countedAt(p));
+        left += p.amountCents;
+      }
+    } else if (match != null && !match.pending) {
       if (i.isCreditNote) {
         // paid back, or taken off an invoice: either way this much of it is used up
         final used = match.settles == MatchResolution.refunded
@@ -261,7 +320,10 @@ class DemoPeriodCheckReader implements PeriodCheckReader {
       balance
         ..opening += opening
         ..closing += closing
-        ..move('received', received)
+        ..move(
+          _money.keptRefundCredits.contains(e.id) ? 'credited' : 'received',
+          received,
+        )
         ..move('applied', closing - opening - received);
     }
     return balance;
@@ -347,10 +409,13 @@ class DemoPeriodCheckReader implements PeriodCheckReader {
     DateTime end,
   ) {
     final confirmed = match != null && !match.pending ? match : null;
+    final parts = _partsOf(i);
     final open = [
       for (final (day, at) in [
         (i.issuedAt, i.voidedAt ?? i.issuedAt),
-        if (confirmed != null) (confirmed.matchedAt, confirmed.matchedAt),
+        for (final p in parts) (p.paidAt, _countedAt(p)),
+        if (confirmed != null && parts.isEmpty)
+          (confirmed.matchedAt, confirmed.matchedAt),
         if (confirmed?.writeoffAt case final off?) (off, off),
       ])
         if (!day.isBefore(start) && day.isBefore(end))

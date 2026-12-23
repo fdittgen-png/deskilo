@@ -5,12 +5,17 @@
 // reservations for the customer, so the plan and the calendars read it as taken.
 import 'package:timezone/timezone.dart' as tz;
 
-import '../../features/money/domain/space_rental.dart';
+import '../codes/dk_code.dart';
 import '../trace/trace_logger.dart';
+import 'data/demo_booking_refusal.dart';
+import 'data/demo_rental_charges.dart';
+import 'data/demo_rentals_domain.dart';
 import 'data/floor_plan_repository.dart';
+import 'data/money/standalone/demo_rental_lines.dart' show demoRentalInvoiced;
 import 'data/reservations/demo_reservation_create.dart';
 import 'data/space_rental_repository.dart';
 import 'demo_fixture.dart';
+import 'demo_past_rentals.dart';
 import 'demo_space_ids.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_session_facts.dart' show demoStudioARoomId, demoTreatmentRoomId;
@@ -92,6 +97,69 @@ double _vatOf(DemoFixture fixture, DemoSpaceKey key) =>
     ? fixture.space(key).money.defaultVatPercent
     : 0;
 
+/// What the charges of [key]'s rentals are read against: the space's own invoices, bookings and names.
+DemoRentalBooks _booksOf(DemoFixture fixture, DemoSpaceKey key) => (
+  invoices: () => fixture.spaceMoney.at(key).invoices,
+  booking: (id) => fixture.spaceReservations.at(key).reservations.where((r) => r.id == id).firstOrNull,
+  customer: (id) {
+    final known = fixture.stores.at(key).billingCustomers.of(key.id);
+    return known.where((c) => c.subjectId == id).firstOrNull?.displayName ?? '';
+  },
+  place: (place) => _nameOf(fixture.space(key).floorPlan, place),
+  local: (at) => tz.TZDateTime.from(at, _location),
+  currency: key.currency,
+);
+
+/// The name of [place] on [plan]; empty for one that is not on it.
+String _nameOf(FakeFloorPlanRepository plan, RentalPlace place) =>
+    switch (place.kind) {
+      RentalPlaceKind.level => plan.levels.where((l) => l.id == place.id).firstOrNull?.name,
+      RentalPlaceKind.office => plan.offices.where((o) => o.id == place.id).firstOrNull?.name,
+      RentalPlaceKind.desk => plan.desks.where((d) => d.id == place.id).firstOrNull?.name,
+      RentalPlaceKind.seat => plan.seats.where((s) => s.id == place.id).firstOrNull?.name,
+      RentalPlaceKind.sessionRoom => null,
+    } ??
+    '';
+
+/// Refuses to move a booking whose rental is on an invoice, as the server does: the invoice names its time and place; and
+/// for the desk every rented one.
+void Function(String) _refuseMoveOf(DemoRentalCharges rentals, {required bool Function(String memberId) isMe}) =>
+    (reservationId) {
+  for (final charge in rentals.charges) {
+    if (charge.reservationId != reservationId || !rentals.counts(charge)) continue;
+    if (rentals.billedOn(charge.chargeId) case (:final invoice, line: _)) {
+      final refused = demoRentalInvoiced(rentals, charge, id: invoice.id, number: invoice.number);
+      throw demoBookingRefusal(
+        message: refused.message,
+        code: refused.code,
+        details: refused.details,
+        cause: refused,
+      );
+    }
+    // only its holder moves a rented booking: its rent is priced for the place and the time
+    if (!isMe(charge.memberId)) {
+      throw demoBookingRefusal(message: 'a rented booking keeps its place', code: DkCode.dkk46);
+    }
+  }
+};
+
+/// The charges of the rentals of [key]'s space in [fixture]'s session.
+DemoRentalCharges demoRentalCharges(DemoFixture fixture, DemoSpaceKey key) =>
+    demoSpaceRentals(fixture, key).charges ?? DemoRentalCharges(_booksOf(fixture, key));
+
+/// The charges of [key]'s space as far as its rentals were laid down; null before. A read that only passes by, as a ledger,
+/// asks this one: laying the rentals down books places, which a read must not do.
+DemoRentalCharges? demoRentalChargesMade(DemoFixture fixture, DemoSpaceKey key) => _made[fixture]?[key]?.charges;
+
+/// The number of the invoice the rent of [reservationId] stands on in the space [workspaceId]; null when it is on none.
+Future<String?> demoRentInvoiceOf(DemoFixture fixture, String workspaceId, String reservationId) async {
+  for (final key in DemoSpaceKey.values) {
+    final rents = await demoRentalChargesMade(fixture, key)?.onInvoice(workspaceId, reservationIds: [reservationId]);
+    if (rents != null && rents.isNotEmpty) return rents.first.invoiceNumber;
+  }
+  return null;
+}
+
 /// The rentals of [key]'s space in [fixture]'s session.
 FakeRentalSeriesRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key) =>
     (_made[fixture] ??= {}).putIfAbsent(key, () {
@@ -101,7 +169,7 @@ FakeRentalSeriesRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey ke
           .billingCustomers
           .of(workspaceId)
           .any((c) => c.subjectId == customerId && !c.archived);
-      final rentals = key == DemoSpaceKey.home
+      final rentals = (key == DemoSpaceKey.home
           ? _HomeRentals(
               fixture,
               book: bookings.rentPlace,
@@ -116,7 +184,11 @@ FakeRentalSeriesRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey ke
               refuse: _refusalsOf(fixture, key),
               location: _location,
               space: (taken: _bookedIn(fixture, key), vatPercent: () => _vatOf(fixture, key)),
-            );
+            ))
+        ..charges = DemoRentalCharges(_booksOf(fixture, key));
+      if (rentals.charges case final charges?) {
+        bookings.refuseMove = _refuseMoveOf(charges, isMe: (id) => id == bookings.myMemberId);
+      }
       if (key == DemoSpaceKey.home) {
         rentals.seedOneOfEachKind(
           key.id,
@@ -128,7 +200,16 @@ FakeRentalSeriesRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey ke
             desk: DemoSpace.teamDesk,
             seats: DemoSpace.studioSeats,
           ),
+          taken: _bookedIn(fixture, key),
+          lay: (id, place, startsAt, endsAt) => layRentalBooking(
+            fixture,
+            id,
+            place,
+            customerId: 'demo-customer-lumi',
+            held: (startsAt: startsAt, endsAt: endsAt),
+          ),
         );
+        layPastRentals(fixture, rentals, customerId: 'demo-customer-lumi', location: _location);
       }
       if (key.id == demoStudioSpaceId) {
         // the rooms the studio hires out to the practitioners who give their own classes there
@@ -157,27 +238,31 @@ class _HomeRentals extends FakeRentalSeriesRepository implements SiteRentalRepos
   final DemoFixture fixture;
   final _completed = <String, SiteRental>{};
 
+  /// The reservations each site rental made, by its request: a retry is answered with the same ones.
+  final _reservationsOf = <String, List<String>>{};
+
   @override
-  Future<void> rentSite(SiteRental ask) async {
+  Future<List<String>> rentSite(SiteRental ask) async {
     final targets = await fixture.floorPlan.fetchTargetLevels(ask.workspaceId);
-    final amounts = <String, int>{};
+    final quotes = <String, RentalQuote>{};
     for (final id in ask.prices.keys) {
       final result = await quote(ask.workspaceId, (kind: RentalPlaceKind.level, id: id), ask.from, ask.to);
-      if (result != null) amounts[id] = result.amountMinor;
+      if (result != null) quotes[id] = result;
     }
     // No yield below this point. A retry or competing request sees the entire
     // batch, and even a refusal on the last floor leaves no earlier booking.
     final site = _siteOf(ask);
     if (_completed[ask.requestId] case final previous?) {
-      if (_sameAsk(previous, ask)) return;
+      if (_sameAsk(previous, ask)) return _reservationsOf[ask.requestId]!;
       throw rentalRequestUsed;
     }
     final floors = _floorsOf(ask, site);
     for (final id in floors) {
-      _refuseFloor(ask, id, amounts[id], targets);
+      _refuseFloor(ask, id, quotes[id]?.amountMinor, targets);
     }
-    _book(ask, floors);
-    _record(ask, floors, amounts);
+    final bookings = _book(ask, floors);
+    _record(ask, bookings, quotes);
+    return _reservationsOf[ask.requestId] = [...bookings.values];
   }
 
   /// Whether [b] asks exactly what [a] asked: the same request id again is answered, never booked twice.
@@ -238,14 +323,16 @@ class _HomeRentals extends FakeRentalSeriesRepository implements SiteRentalRepos
     }
   }
 
-  /// Books every floor for the customer, or none: a refusal on one floor takes back the floors booked before it.
-  void _book(SiteRental ask, Set<String> floors) {
+  /// Books every floor for the customer, or none: a refusal on one floor takes back the floors booked before it. The
+  /// answer is each floor's booking.
+  Map<String, String> _book(SiteRental ask, Set<String> floors) {
     final rows = fixture.reservations.reservations;
     final before = rows.length;
     final create = DemoReservationCreate(fixture.reservations);
+    final bookings = <String, String>{};
     try {
       for (final id in floors) {
-        create.create((
+        bookings[id] = create.create((
           workspaceId: ask.workspaceId,
           levelId: id,
           officeId: null,
@@ -255,9 +342,9 @@ class _HomeRentals extends FakeRentalSeriesRepository implements SiteRentalRepos
           endsAt: ask.to,
           requestId: null,
           checkIn: false,
-        ));
-        rows.last = rows.last.copyWith(memberId: ask.customerId);
+        ), rentedFor: ask.customerId);
       }
+      return bookings;
     } on Object catch (e, st) {
       TraceLogger.instance.log(
         TraceLevel.info,
@@ -271,17 +358,29 @@ class _HomeRentals extends FakeRentalSeriesRepository implements SiteRentalRepos
     }
   }
 
-  /// Records each floor's rental at its quoted amount, and the request as answered.
-  void _record(SiteRental ask, Set<String> floors, Map<String, int> amounts) {
-    for (final id in floors) {
+  /// Records each floor's rental and its charge at the amount quoted, by its booking of [bookings], and the request as
+  /// answered.
+  void _record(SiteRental ask, Map<String, String> bookings, Map<String, RentalQuote> quotes) {
+    for (final MapEntry(key: id, value: booking) in bookings.entries) {
+      final quote = quotes[id]!;
       rentals.add((
         requestId: '${ask.requestId}/$id',
         customerId: ask.customerId,
         place: (kind: RentalPlaceKind.level, id: id),
         startsAt: ask.from,
         endsAt: ask.to,
-        amountCents: amounts[id]!,
+        amountCents: quote.amountMinor,
       ));
+      final floor = (
+        requestId: '${ask.requestId}/$id',
+        customerId: ask.customerId,
+        place: (kind: RentalPlaceKind.level, id: id),
+        startsAt: ask.from,
+        endsAt: ask.to,
+        unit: null,
+        units: null,
+      );
+      charge(ask.workspaceId, floor, booking, ask.to, quote);
     }
     _completed[ask.requestId] = (
       workspaceId: ask.workspaceId,

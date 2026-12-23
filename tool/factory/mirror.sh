@@ -12,7 +12,7 @@ copy() { # <installed name> <name here>
   else { echo "$licence"; cat "$from/$1"; } > "$to/$2"; fi
 }
 for f in analyze.sh anchor_check.py check.sh contract_merge.py db.py first_tests.txt lane_map.txt lane_map_picks.py merge_int.sh \
-  red.py regen.sh rules.py rules_first.txt rules_seconds.txt snapshot_check.py sql_check.sh sql_parse_check.py tests.sh tool_picks.py; do
+  red.py regen.sh rules.py rules_first.txt rules_seconds.txt snapshot_check.py sql_check.sh sql_parse_check.py tests.sh tool_picks.py word_picks.py; do
   copy "$f" "$f"
 done
 copy preview_parts.sh preview.sh
@@ -23,4 +23,11 @@ mkdir -p "$to/pg/extension"
 cp "$from"/pg/*.mjs "$from/pg/platform.sql" "$to/pg/"
 cp "$from"/pg/extension/* "$to/pg/extension/"
 chmod +x "$to"/*.sh "$to"/db.py
-git status --short "$to"
+# the two scripts of the batches: they name the checkout by FACTORY_ROOT here
+lead=${LEAD_TOOLS:-$HOME/.claude/lead-tools}
+for f in autopilot.sh walk_batch.sh; do
+  { head -1 "$lead/$f"; echo "$licence"; tail -n +2 "$lead/$f" | sed -E -e 's#^cd ~/orgcowrk #cd "${FACTORY_ROOT:-$HOME/orgcowrk}" #' \
+    -e 's#\{REPO_DIR:-#{FACTORY_ROOT:-#' -e 's/ via Fable//; s/Fable, //; s/\(Fable\)/(owner)/'; } > "tool/factory/lead/$f"
+  chmod +x "tool/factory/lead/$f"
+done
+git status --short "$to" tool/factory/lead

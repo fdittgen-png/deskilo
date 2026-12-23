@@ -106,9 +106,8 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
     if (!mounted) return;
     setState(() => _saving = false);
     if (!ok) return;
-    ref
-      ..invalidate(workspaceMembersProvider)
-      ..invalidate(memberNamesProvider);
+    ref.invalidate(workspaceMembersProvider);
+    memberNameReads.forEach(ref.invalidate);
     // #1561 — and the identity itself, or the member page it returns to
     // keeps printing the address that was just replaced.
     if (editing != null) ref.invalidate(managedIdentityProvider(editing));

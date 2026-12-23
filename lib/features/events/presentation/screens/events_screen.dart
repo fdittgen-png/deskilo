@@ -34,15 +34,15 @@ import '../widgets/events_filter_bar.dart';
 import '../widgets/note_row.dart';
 import '../widgets/pending_decisions_section.dart';
 
-/// The Events space (spec §8.1): pending confirmations pinned on top,
-/// ONE mixed date-sorted feed below (#581) — messages and workspace
-/// events interleaved chronologically, filtered by category × read
-/// state, and the filter choice persists across app restarts. Server
-/// RLS scopes workers to their own events and admins to everything.
-/// Since #230 it is no longer a shell tab but a pushed route behind the
-/// app-bar bell, so it carries its own Scaffold and app bar.
+/// The alerts of a space, in the order a person needs them: what they have to decide, over the whole width; what waits
+/// for somebody else, folded; then ONE feed of messages and events by date. The filters and [links] come after it: at the
+/// right of the feed at the desk, on a line of their own under it in a narrow room, always in reach. The filter choice
+/// persists across app restarts. The server decides which events a person receives.
 class EventsScreen extends ConsumerStatefulWidget {
-  const EventsScreen({super.key});
+  const EventsScreen({super.key, this.links = const []});
+
+  /// The ways out of this page, given by the page that holds it.
+  final List<Widget> links;
 
   @override
   ConsumerState<EventsScreen> createState() => _EventsScreenState();
@@ -58,6 +58,17 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
   }
 
   final _seenThisShowing = <NotificationCategory>{};
+
+  /// Kept from the start: a widget that goes away may not ask for a provider any more.
+  late final AlertsOnScreen _onScreen = ref.read(alertsOnScreenProvider.notifier);
+
+  @override
+  void dispose() {
+    // after this frame: no provider may change while the tree is taken down
+    final onScreen = _onScreen;
+    WidgetsBinding.instance.addPostFrameCallback((_) => onScreen.show(showing: false));
+    super.dispose();
+  }
 
   @override
   void didChangeDependencies() {
@@ -81,7 +92,9 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
 
   void _markSeenIfShowing() {
     if (!mounted) return;
-    if (!TickerMode.valuesOf(context).enabled) {
+    final showing = TickerMode.valuesOf(context).enabled;
+    _onScreen.show(showing: showing);
+    if (!showing) {
       _seenThisShowing.clear();
       return;
     }
@@ -166,6 +179,7 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
                         title: l10n.eventsEmpty,
                       ),
                     ),
+                    _hint,
                   ],
                 ),
               );
@@ -183,34 +197,50 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
                       EventFeedTile(event: event, unread: unread, count: count, facts: facts),
                   };
 
-  /// What steers the feed: the decisions waiting for me and the filter lines.
-  List<Widget> _controls(EventFeedFacts facts, {required bool beside}) => [
-    // #546 — the bell's unread filter narrows the whole screen to what is
-    // new; the pending decisions step aside while it is on.
-    if (!facts.unreadOnly && facts.matchingPending.isNotEmpty) ...[
-      // #1306 — the same section the calendar shows when the bell is
-      // switched off.
-      PendingDecisionsSection(pending: facts.matchingPending),
-      if (!beside) const Divider(),
-    ],
-    EventsFilterLines(
-      filter: facts.filter,
-      unreadCount: facts.unreadCount,
-      groupingOn: facts.groupingOn,
-    ),
+  /// The feed's own how-to; it stays away by itself where tips are off.
+  static const _hint = HelpHint(HelpHintId.events);
+
+  /// What I have to decide; nothing at all while there is nothing. A category filter narrows the decisions as well, and
+  /// then says how many it leaves out, so none is lost behind a filter set days ago.
+  List<Widget> _decisions(AppLocalizations l10n, EventFeedFacts facts) => [
+    if (facts.matchingPending.isNotEmpty) PendingDecisionsSection(pending: facts.matchingPending),
+    if (facts.hiddenPending > 0)
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton.icon(
+          key: const ValueKey('events-decisions-hidden'),
+          onPressed: () => ref.read(notificationFilterProvider.notifier).clearCategories(),
+          icon: const Icon(Icons.filter_list_off),
+          label: Text(l10n.eventsDecisionsHidden(facts.hiddenPending)),
+        ),
+      ),
   ];
+
+  /// The requests that wait for somebody else, closed at first: the title says so in words, how many there are, and
+  /// under it how many of them are new, because the number in the bar counts them.
+  Widget _waitingForOthers(BuildContext context, AppLocalizations l10n, EventFeedFacts facts) {
+    final fresh = facts.waiting.where((item) => item.unread).length;
+    return ExpansionTile(
+      key: const ValueKey('events-waiting'),
+      leading: const Icon(Icons.schedule_outlined),
+      title: Text(l10n.eventsWaitingForOthers(facts.waiting.length)),
+      subtitle: fresh == 0 ? null : Text(l10n.eventsNewCount(fresh)),
+      children: [for (final item in facts.waiting) _feedRow(context, l10n, item, facts)],
+    );
+  }
 
   /// The MIXED feed (#581): notes and events interleaved, date-sorted under
   /// the user's direction of choice — optionally folded into groups (#598).
   List<Widget> _entries(BuildContext context, AppLocalizations l10n, EventFeedFacts facts) {
     final grouping = facts.grouping;
     return [
+      if (facts.waiting.isNotEmpty) _waitingForOthers(context, l10n, facts),
       for (final group in groupFeed(facts.feed, grouping, dayOf: ref.watch(businessDateOfProvider))) ...[
         if (grouping != FeedGrouping.none)
           _groupHeader(context, l10n, grouping, group, facts.names),
         for (final item in group.items) _feedRow(context, l10n, item, facts),
       ],
-      if (facts.feed.isEmpty)
+      if (facts.feed.isEmpty && facts.filter.narrows)
         Padding(
           padding: AppSpacing.lgAll,
           child: Text(
@@ -220,6 +250,12 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
           ),
         ),
     ];
+  }
+
+  /// The requests that still wait, apart from what has happened. Mine to decide are not in the feed any more here.
+  static (List<FeedItem>, List<FeedItem>) _split(List<FeedItem> feed) {
+    bool waits(FeedItem item) => item is EventFeedItem && item.event.isPending;
+    return (feed.where(waits).toList(), feed.where((item) => !waits(item)).toList());
   }
 
   Widget _refreshable(List<Widget> children) => RefreshIndicator(
@@ -283,14 +319,17 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
         seenForCategory: scope == null ? null : ref.watch(updatesSeenProvider(scope)).value?.visitFor,
         filter: filter,
       );
+      final (waiting, happened) = _split(feed);
       final matchingPending = pendingForMe.where((event) => filter.categories.isEmpty ||
           filter.categories.contains(categoryOfEvent(event))).toList();
       facts = EventFeedFacts(
         filter: filter,
         groupingOn: groupingOn,
-        feed: feed,
+        feed: happened,
+        waiting: waiting,
         matchingPending: matchingPending,
-        unreadCount: inboxAttentionCount(pending: matchingPending.length, feed: feed),
+        hiddenPending: pendingForMe.length - matchingPending.length,
+        attentionCount: ref.watch(shownAttentionProvider).total,
         names: names,
         targets: targets,
         currency: currency,
@@ -308,24 +347,26 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
     // unread action was a DUPLICATE of the chip sitting inches away —
     // it existed because the bell used to land you here with the chips
     // possibly scrolled off, and the bell is gone.
-    //
-    // #606 — the feed's contextual how-to; gated inside the widget.
-    // #4795 — at the desk the how-to, the decisions and the filters stand
-    // in their own column beside the feed; on a phone they head its one
-    // column.
-    const hint = HelpHint(HelpHintId.events);
     return LayoutBuilder(
       builder: (context, box) {
         final shown = facts;
         if (shown != null && ControlsBesideMetrics.fits(box)) {
-          return ControlsBeside(
-            id: 'events',
-            controls: [hint, ..._controls(shown, beside: true)],
-            content: _refreshable(_entries(context, l10n, shown)),
+          return ControlsFeedBody(
+            controls: _decisions(l10n, shown),
+            feed: ControlsBeside(
+              id: 'events',
+              atEnd: true,
+              controls: [EventsFilterColumn(facts: shown, links: widget.links), _hint],
+              content: _refreshable(_entries(context, l10n, shown)),
+            ),
           );
         }
         final body = switch (eventsAsync) {
-          _ when shown != null => _refreshable([..._controls(shown, beside: false), ..._entries(context, l10n, shown)]),
+          _ when shown != null => _refreshable([
+            ..._decisions(l10n, shown),
+            ..._entries(context, l10n, shown),
+            _hint,
+          ]),
           AsyncData() => _emptyFeed(l10n),
           // #4017 — what failed is said, with Retry.
           AsyncError(:final error) => Center(
@@ -336,7 +377,13 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
             ),
           _ => const LoadingView(),
         };
-        return ControlsFeedBody(controls: const [hint], feed: body);
+        // Under the feed and not at its end: a long feed would put the filter out of reach.
+        return Column(
+          children: [
+            Expanded(child: MediaQuery.removePadding(context: context, removeBottom: true, child: body)),
+            EventsFilterLine(facts: shown, links: widget.links, room: box.maxHeight),
+          ],
+        );
       },
     );
   }

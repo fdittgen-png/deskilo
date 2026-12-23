@@ -28,14 +28,17 @@ import '../../../../core/ui/loading_view.dart';
 import '../../application/issue_attempt.dart';
 import '../../application/issue_standalone_invoice.dart';
 import '../../domain/payment_term_profile.dart';
+import '../../domain/rental_invoice_request.dart';
+import '../../domain/rental_invoiced_refusal_from_json.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/invoice_line_price_provider.dart';
 import '../../providers/money_providers.dart'
-    show invoicingBusinessProvider;
+    show invoicesProvider, invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart'
     show InvoiceTermsKey, invoiceTermsInForceProvider, paymentTermProfilesOnProvider;
+import '../../providers/rental_charge_providers.dart' show rentalsToInvoiceProvider;
 import '../../providers/service_fulfilment_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
@@ -45,16 +48,29 @@ import 'document_composer.dart';
 import 'line_pricing.dart';
 import 'line_unit_text.dart';
 import 'previewed_document_card.dart';
+import 'rental_invoiced_banner.dart';
+import 'rental_offer.dart';
+import 'rental_take_over.dart';
 import 'standalone_line_form.dart';
 import 'standalone_missing_text.dart';
 
 class StandaloneInvoiceScreen extends ConsumerStatefulWidget {
-  const StandaloneInvoiceScreen({super.key, this.engagementId, this.projectDraft});
+  const StandaloneInvoiceScreen({super.key, this.engagementId, this.projectDraft, this.rentals});
+
+  /// The invoice the address [uri] asks for. Another address is another invoice, also when this page is already open.
+  StandaloneInvoiceScreen.at(Uri uri)
+    : engagementId = uri.queryParameters[engagementQuery],
+      rentals = RentalInvoiceRequest.of(uri.queryParametersAll),
+      projectDraft = null,
+      super(key: ValueKey(uri.query));
   final Map<String, Object?>? projectDraft;
 
   /// #4636 -- the direct engagement this invoice bills: its customer and its line are written in, and the issued line is
   /// linked to it.
   final String? engagementId;
+
+  /// The rentals this invoice is opened for: it is a finished draft of them once they are read. Null: an empty invoice.
+  final RentalInvoiceRequest? rentals;
 
   /// The query parameter that names [engagementId] in the page's address.
   static const engagementQuery = 'engagement';
@@ -68,12 +84,25 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
   final _doc = CommercialDocumentDraft();
 
   /// The one issue attempt: the checked invoice, what is missing, the request, an answer that did not come.
-  late final _attempt = IssueAttempt<StandaloneSaved, StandaloneIssued>(
+  late final IssueAttempt<StandaloneSaved, StandaloneIssued> _attempt = IssueAttempt(
     // recorder-key-exempt: a repaint callback of a state holder, not a control
     onChanged: () {
-      if (mounted) setState(() {});
+      if (!mounted) return;
+      setState(() {});
+      _rentals.arrived();
     },
     keysOf: standaloneRefusalKeys,
+  );
+
+  /// The open rentals of the customer: those the invoice is opened for, or those offered once a customer is chosen.
+  late final RentalTakeOver _rentals = RentalTakeOver(
+    ref: ref,
+    draft: _doc,
+    locked: () => _attempt.busy || _attempt.isUnknown,
+    repaint: _attempt.onChanged,
+    edited: _edited,
+    // recorder-key-exempt: a callback of a state holder, not a control
+    filled: () => unawaited(_check(ref.read(invoicingBusinessProvider).id)),
   );
 
   /// #4636 -- the engagement being invoiced, once read, and the line written from it.
@@ -120,7 +149,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
       return;
     }
     final id = widget.engagementId;
-    if (id == null) return;
+    if (id == null) return _rentals.start(widget.rentals);
     _waiting = true;
     final workspaceId = ref.read(invoicingBusinessProvider).id;
     ref.listenManual(serviceFulfilmentProvider((workspaceId: workspaceId, fulfilmentId: id)), (_, next) {
@@ -153,6 +182,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
         ),
       ]);
     _billing = _doc.lines.first;
+    _rentals.start(null);
   }
 
   @override
@@ -165,6 +195,8 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
   /// Takes an edit: the prices are asked again when the customer or the service date changed, and the checked invoice
   /// is dropped.
   void _edited() {
+    // a saved draft keeps the lines it was saved with: nothing is offered there
+    if (widget.projectDraft == null) _rentals.customerSeen();
     _prices.documentChanged(_doc.lines);
     _attempt.edited();
   }
@@ -243,6 +275,10 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     if (!mounted || outcome == null) return;
     switch (outcome) {
       case CommandDone(:final value):
+        // The page that opens next looks the invoice up in this list, which the menu's count keeps from before.
+        ref
+          ..invalidate(invoicesProvider)
+          ..invalidate(rentalsToInvoiceProvider);
         final e = _engagement;
         final lineId = _doc.lines.contains(_billing) ? _billing?.lineId : null;
         if (e == null || lineId == null) {
@@ -305,8 +341,10 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
       body: ListView(
         padding: AppSpacing.lgAll,
         children: [
-          if (_waiting)
+          if (_waiting || _rentals.opening)
             const LoadingView()
+          else if (_rentals.failure case final error?)
+            RentalsUnread(error: error, onRetry: () => unawaited(_rentals.open()))
           else
             _composer(context, workspaceId, locked),
           ..._status(context, workspaceId),
@@ -360,46 +398,60 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
       onChanged: _edited,
       onReferenceChanged: _attempt.edited,
       pricing: _prices,
+      linesLead: RentalOffer(rentals: _rentals, workspaceId: workspaceId, customer: _doc.subject, enabled: !locked),
       priceFacts: (line) =>
           _prices.facts(l, line, key: 'standalone-line-${_doc.lines.indexOf(line)}-price-source'),
     );
   }
 
-  /// The banner (unknown answer, or what is missing) and the checked invoice.
-  List<Widget> _status(BuildContext context, String workspaceId) {
+  /// What stands in the way: an answer that did not come, a rental another invoice bills, a server too slow, or what is
+  /// missing. Null when nothing does.
+  Widget? _trouble(BuildContext context, String workspaceId) {
     final l = context.l10n;
-    final preview = _attempt.document;
     // Once the business's facts are entered, the same draft is checked again.
     final way = sellerFactsWayOf(context, ref, _attempt.missing, onFilled: () {
       if (mounted) unawaited(_check(workspaceId));
     });
+    if (_attempt.isUnknown) {
+      return InlineBanner(
+        key: const ValueKey('standalone-unknown'),
+        icon: Icons.help_outline,
+        text: l.standaloneInvoiceUnknown,
+        actionLabel: l.standaloneInvoiceLookAgain,
+        onAction: _attempt.busy ? null : _look,
+      );
+    }
+    if (_attempt.refusal case final refusal?) {
+      if (rentalInvoicedRefusalOf(refusal) case final billed?) {
+        return RentalInvoicedBanner(billed);
+      }
+    }
+    if (_attempt.stopped) {
+      return InlineBanner(
+        key: const ValueKey('standalone-stopped'),
+        icon: Icons.error_outline,
+        text: l.failureServerTooSlow,
+      );
+    }
+    if (!_attempt.refused && !_attempt.checkUnreached) return null;
+    return InlineBanner(
+      key: const ValueKey('standalone-missing'),
+      icon: Icons.error_outline,
+      text: [
+        if (_attempt.missing.isEmpty) l.standaloneInvoiceRefused else standaloneMissingSentence(l, _attempt.missing),
+        ?way.note,
+      ].join('\n'),
+      actionLabel: way.label,
+      onAction: way.open,
+    );
+  }
+
+  /// The banner about the attempt, if there is something to say, and the checked invoice.
+  List<Widget> _status(BuildContext context, String workspaceId) {
+    final preview = _attempt.document;
     return [
       const FormGap(),
-      if (_attempt.isUnknown)
-        InlineBanner(
-          key: const ValueKey('standalone-unknown'),
-          icon: Icons.help_outline,
-          text: l.standaloneInvoiceUnknown,
-          actionLabel: l.standaloneInvoiceLookAgain,
-          onAction: _attempt.busy ? null : _look,
-        )
-      else if (_attempt.stopped)
-        InlineBanner(
-          key: const ValueKey('standalone-stopped'),
-          icon: Icons.error_outline,
-          text: l.failureServerTooSlow,
-        )
-      else if (_attempt.refused || _attempt.checkUnreached)
-        InlineBanner(
-          key: const ValueKey('standalone-missing'),
-          icon: Icons.error_outline,
-          text: [
-            if (_attempt.missing.isEmpty) l.standaloneInvoiceRefused else standaloneMissingSentence(l, _attempt.missing),
-            ?way.note,
-          ].join('\n'),
-          actionLabel: way.label,
-          onAction: way.open,
-        ),
+      ?_trouble(context, workspaceId),
       if (preview != null && preview.ready)
         PreviewedDocumentCard(
           key: const ValueKey('standalone-preview'),

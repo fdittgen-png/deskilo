@@ -25,6 +25,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../helpers/content_range.dart';
 import '../helpers/installation_auth_storage.dart' show MemorySecrets;
 import '../helpers/native_federation_flow.dart' show session, user;
 
@@ -73,8 +74,7 @@ class _Host {
             request: r,
           );
         }
-        // a list read pages until an empty page (#4446): the workspace is the first page
-        body = (int.tryParse(r.url.queryParameters['offset'] ?? '') ?? 0) > 0 ? const <Object?>[] : [
+        body = [
           {
             'id': _ws,
             'name': business,
@@ -101,7 +101,10 @@ class _Host {
     return http.Response(
       jsonEncode(body),
       200,
-      headers: {'content-type': 'application/json'},
+      headers: {
+        'content-type': 'application/json',
+        if (body is List) ...contentRange(body.length),
+      },
       request: r,
     );
   }

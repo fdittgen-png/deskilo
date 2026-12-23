@@ -38,11 +38,12 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 **Gut zu wissen**
 
 - Bis **Speichern** ändert sich nichts. Eine später gewählte Art schlägt neu vor und schaltet nie etwas stillschweigend um.
-- **Coworking-Space** schlägt nichts vor: Der Space behält alles, wie es war.
+- **Coworking-Space** schlägt seine Plätze vor und was der erste Tag braucht. Was ein Unternehmen schon hat, wird nicht noch einmal vorgeschlagen.
 - Eine Funktion, die noch nicht als stabil geprüft ist, wird nur eingeschaltet, wenn Sie sie ankreuzen; sonst schalten Sie sie später unter **Funktionen** ein.
-- Heute erhält ein Unternehmen ohne Plätze seine Leistungen mit Preisen, Rechnungen, Online-Zahlung, Nachrichten und seine öffentliche Seite.
-- Ein **Studio**, eine **Praxis** und ein **Salon** schlagen außerdem **Kurse und Termine** und **Sitzungskarten** vor. Ein Studio bietet seine Leistungen zuerst als Kurse an, eine Praxis oder ein Salon als Termine ([Als Sitzung angeboten](help:user.money.services.session)).
-- Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](help:user.sessions.booking)); die Buchung eines einzelnen Termins ist nicht Teil dieser Version. Mit **Sitzungskarten** verkauft die Kasse Mehrfachkarten, Probestunden und Einzeltermine ([Karten und Mitgliedschaften](help:user.sessions.products)); sie auf Rechnung zu verkaufen oder online zu bezahlen ist nicht Teil dieser Version.
+- Jede Art erhält, was ihr erster Tag braucht: Leistungen mit Kategorien und Preisen, **Rechnungskunden**, Monatsrechnungen und **Einzelrechnungen**, **Gutschriften zu Rechnungen**, **USt-Verwaltung**, **Einkäufe** und **Vorräte aus Ausgaben**. **Studio**, **Praxis**, **Salon** und **Dienstleistungsunternehmen** erhalten außerdem Online-Zahlung, Nachrichten und eine öffentliche Seite.
+- **Studio**, **Praxis** und **Salon** schlagen außerdem **Kurse und Termine**, **Sitzungskarten**, **Termine** und **Hinweise zu Einheiten** vor; ein Studio dazu **Kurse auf Anfrage** und **Raumreservierungen**. Ein Studio bietet seine Leistungen zuerst als Kurse an, eine Praxis oder ein Salon als Termine ([Als Sitzung angeboten](help:user.money.services.session)).
+- Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](help:user.sessions.booking)), ganze Kursreihen, jede mit ihrem Titel, der Anzahl ihrer Termine und ihrem Preis ([Eine Kursreihe im Stundenplan](help:user.sessions.timetable.course)), und mit **Termine** eine freie Zeit ([Termine](help:user.sessions.appointments)); Sie können auch für einen Kunden buchen ([Für einen Kunden buchen](help:user.sessions.book-for-client)). Mit **Sitzungskarten** verkaufen Sie Mehrfachkarten, Probestunden und Einzeltermine mit ihrer Rechnung ([Karten und Mitgliedschaften](help:user.sessions.products)).
+- **Freiberufler:in** und **Dienstleistungsunternehmen** schlagen außerdem **Kundenangebote** und **Leistungsverfolgung** vor. **Laden** schlägt das Lager, die Bestellungen und die Kasse vor. Die Kasse (**Kassenbelege**, **Kassensitzungen und Tagesabschluss**) wird jedem Laden vorgeschlagen und in Frankreich, Deutschland und Spanien eingeschaltet, den Ländern, für die die App eine Kasse hat.
 
 **Siehe auch:** [Was für ein Unternehmen ist es? (Benutzerhandbuch)](help:user.workspace.settings.business-kind) · [Ganze Prozesse ein- oder ausschalten](help:user.features.processes)
 
@@ -98,7 +99,7 @@ Sie möchten eine ganze Einrichtung für ein Unternehmen ohne Plätze sehen, von
 **Gut zu wissen**
 
 - Die Demo-Praxis zeigt das Ergebnis: drei Jahre monatlicher Rechnungen für ihre eigenen Leistungen, in Euro mit deutscher Umsatzsteuer, und einen leeren Raumplan.
-- Rechnungen in DesKilo auszustellen funktioniert heute nur für Frankreich und Deutschland, und die Praxis liegt in Deutschland.
+- Rechnungen in DesKilo auszustellen funktioniert für die Mitgliedstaaten der Europäischen Union, das Vereinigte Königreich, die Schweiz und Kanada, und die Praxis liegt in Deutschland.
 - Kein Schritt dieser Liste wartet auf einen Platz: Die Praxis kann am ersten Tag Rechnungen stellen.
 
 **Siehe auch:** [Geld und Steuern](help:setup.money.overview) · [Rechnungen von Hand oder automatisch](help:setup.money.invoicing)

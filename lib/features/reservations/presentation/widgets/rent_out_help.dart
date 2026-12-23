@@ -14,6 +14,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../money/domain/rental_price.dart';
+import '../../../money/domain/rented_floor_refusal_from_json.dart';
 import '../../../money/domain/space_rental.dart';
 import '../../../money/presentation/rental/rental_words.dart';
 import '../../../money/providers/space_rental_providers.dart';
@@ -127,36 +128,41 @@ class RentalFloorPrices extends ConsumerWidget {
   };
 }
 
-/// The two ways on after a room of a rented floor was refused for want of a lease: record it, or say the floor is the
-/// business's own. Both are done in the rented rooms, where the floor's switch and the room's lease stand together; shown
-/// only to someone who may change them.
+/// The ways on after a place of a rented floor was refused by [rule]: without a lease, record it or say the floor is the
+/// business's own; not open to the customer, open the rented rooms. All are done in the rented rooms, where the floor's
+/// switch and the room's lease stand together, and are shown only to someone who may change them. The other rules have none:
+/// another day or another place is chosen in the form itself.
 class RentedFloorActions extends ConsumerWidget {
-  const RentedFloorActions({required this.workspaceId, super.key});
+  const RentedFloorActions({required this.workspaceId, required this.rule, super.key});
 
   final String workspaceId;
+  final RentedFloorRule rule;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final way = ref.watch(openRentedRoomsProvider);
-    if (way == null) return const SizedBox.shrink();
     final l10n = context.l10n;
-    void open() => unawaited(way(context, workspaceId));
+    final actions = switch (rule) {
+      RentedFloorRule.notLeased => [
+        (const ValueKey('space-rent-out-record-lease'), l10n.spaceRentalRecordLease),
+        (const ValueKey('space-rent-out-own-floor'), l10n.spaceRentalOwnFloor),
+      ],
+      RentedFloorRule.notOpenToCustomer => [
+        (const ValueKey('space-rent-out-open-rooms'), l10n.spaceRentalOpenRentedRooms),
+      ],
+      RentedFloorRule.wholeLevel ||
+      RentedFloorRule.notYetAvailable ||
+      RentedFloorRule.noLongerAvailable => const <(ValueKey<String>, String)>[],
+    };
+    if (way == null || actions.isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.sm),
       child: Wrap(
         spacing: AppSpacing.sm,
         runSpacing: AppSpacing.sm,
         children: [
-          OutlinedButton(
-            key: const ValueKey('space-rent-out-record-lease'),
-            onPressed: open,
-            child: Text(l10n.spaceRentalRecordLease),
-          ),
-          OutlinedButton(
-            key: const ValueKey('space-rent-out-own-floor'),
-            onPressed: open,
-            child: Text(l10n.spaceRentalOwnFloor),
-          ),
+          for (final (key, label) in actions)
+            OutlinedButton(key: key, onPressed: () => unawaited(way(context, workspaceId)), child: Text(label)),
         ],
       ),
     );

@@ -225,6 +225,7 @@
         "serviceFulfilment": false,
         "services": true,
         "sessionAppointments": false,
+        "sessionFreelanceFees": false,
         "sessionNotices": false,
         "sessionPasses": false,
         "sessionRequests": false,

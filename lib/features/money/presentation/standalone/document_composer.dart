@@ -28,6 +28,7 @@ import 'document_terms_field.dart';
 import 'line_facts.dart';
 import 'line_pricing.dart';
 import 'numbered_lines.dart';
+import 'rental_line_card.dart';
 import 'standalone_line_form.dart';
 
 /// What a commercial document holds while it is composed. The dates are what the person set: null until they do, so a screen
@@ -53,6 +54,9 @@ class CommercialDocumentDraft {
 
   /// #4996 -- the lines the last insert or move renumbered to make room: each one's number before and after.
   List<({String from, String to})> renumbered = const [];
+
+  /// How many rentals the last change of the customer took off the document (`rental_line_card.dart`).
+  int rentalsTakenOff = 0;
 
   /// The first date as shown: the one set, else [today].
   DateTime startOn(DateTime today) => startDate ?? today;
@@ -80,6 +84,12 @@ class CommercialDocumentDraft {
     lines
       ..clear()
       ..addAll([for (final line in from) StandaloneLineForm(from: line), if (from.isEmpty) StandaloneLineForm()]);
+  }
+
+  /// Takes line [index] out; a document always keeps one line to write in.
+  void removeLine(int index) {
+    lines.removeAt(index).dispose();
+    if (lines.isEmpty) lines.add(StandaloneLineForm());
   }
 
   /// Gives every line [day], the document's own day wanted, as the server stores them while it is set; null changes
@@ -159,6 +169,7 @@ class DocumentComposer extends ConsumerWidget {
     this.pricing,
     this.priceFacts,
     this.dateField,
+    this.linesLead,
   });
 
   final String workspaceId;
@@ -202,6 +213,9 @@ class DocumentComposer extends ConsumerWidget {
   /// none.
   final Widget? dateField;
 
+  /// Shown above the lines, for what a screen offers to put on them (an invoice's open rentals); null: nothing.
+  final Widget? linesLead;
+
   /// The VAT rates a line may pick: those in force, and a switched-off one a line already charges. A business that charges
   /// no VAT has none to pick, since the server would drop it.
   List<VatRate> _ratesOffered(WidgetRef ref) {
@@ -230,7 +244,9 @@ class DocumentComposer extends ConsumerWidget {
       locked: locked,
       // recorder-key-exempt: its own controls carry the keys of the prefix
       onChanged: (id) {
-        draft.subject = id;
+        draft
+          ..takeRentalsOff(id)
+          ..subject = id;
         onChanged();
       },
       onRecordChanged: onChanged,
@@ -327,9 +343,22 @@ class DocumentComposer extends ConsumerWidget {
         const FormGap.large(),
         section(Icons.format_list_numbered, l.standaloneInvoiceLines),
         const FormGap.small(),
+        if (draft.rentalsTakenOff > 0) RentalsTakenOffNote(count: draft.rentalsTakenOff),
+        ?linesLead,
         for (final (i, line) in draft.lines.indexed) ...[
           _lineHead(i, line),
-          StandaloneLineEditor(
+          if (line.rental case final rental?)
+            RentalLineCard(
+              key: ValueKey('$p-line-rental-$i'),
+              index: i,
+              line: rental,
+              enabled: !locked,
+              onRemove: () {
+                draft.removeLine(i);
+                onChanged();
+              },
+            )
+          else StandaloneLineEditor(
             key: ValueKey('$p-line-editor-$i'),
             index: i,
             form: line,
@@ -346,7 +375,7 @@ class DocumentComposer extends ConsumerWidget {
             onChanged: onChanged,
             onRemove: draft.lines.length > 1
                 ? () {
-                    draft.lines.removeAt(i).dispose();
+                    draft.removeLine(i);
                     onChanged();
                   }
                 : null,

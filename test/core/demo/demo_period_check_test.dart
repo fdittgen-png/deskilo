@@ -2,23 +2,28 @@
 //
 // The Demo's check of a period, from its own rows: the month before last was sent and adds up; the month after it holds
 // the late credit note and was not sent yet. What is owed at the end of a month is owed at the start of the next.
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/money/demo_period_check.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_pick.dart';
 import 'package:deskilo/features/money/domain/period_check.dart';
 import 'package:deskilo/features/money/providers/period_check_providers.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// The check of the month [months] before that of [now], in the space [key].
+/// The check of the month [months] before that of [now], in the space [key], after [arrange] changed its money.
 Future<PeriodCheck> _check(
   DateTime now, {
   required int months,
   DemoSpaceKey key = DemoSpaceKey.home,
+  void Function(DemoMoney money)? arrange,
 }) async {
   final fixture = DemoFixture.build(now: now);
   final space = fixture.space(key);
+  arrange?.call(space.money);
   final stores = fixture.stores.at(key);
   final workspace = space.workspaces.workspaces.first;
   final sites = await space.workspaces.fetchSites(workspace.id);
@@ -104,6 +109,75 @@ void main() {
       );
     },
   );
+
+  test('a credit note paid back in parts counts part by part, each in its month', () async {
+    void inParts(DemoMoney money) {
+      CreditNoteRefund part(int cents, DateTime at) => CreditNoteRefund(
+        invoiceId: 'demo-credit-ada',
+        amountCents: cents,
+        paidAt: at,
+        recordedAt: at,
+        way: RefundWay.cash,
+      );
+      final last = DateTime(2026, 6, 10, 9);
+      money.creditNoteRefundsStore['demo-credit-ada'] = [
+        part(500, DateTime(2026, 5, 31, 9)),
+        part(700, last),
+      ];
+      money.invoiceMatchesStore['demo-credit-ada'] = InvoiceMatch(
+        invoiceId: 'demo-credit-ada',
+        paidCents: 1200,
+        resolution: MatchResolution.refunded.wire,
+        matchedAt: last,
+      );
+    }
+
+    final may = await _check(now, months: 1, arrange: inParts);
+    final june = await _check(now, months: 0, arrange: inParts);
+    PeriodCheckSection owed(PeriodCheck month) => month.section(PeriodCheckPart.receivables);
+    int paidBack(PeriodCheck month) => owed(month).currencies.single.owed.movements
+        .singleWhere((m) => m.move == PeriodCheckMove.refunded)
+        .cents;
+    expect((paidBack(may), paidBack(june)), (500, 700));
+    expect((owed(may).state, owed(june).state), (PeriodCheckState.clean, PeriodCheckState.clean));
+    expect(owed(june).currencies.single.owed.openingCents, owed(may).currencies.single.owed.closingCents);
+  });
+
+  test('the book holds each payment of an invoice in the month of its own day', () async {
+    final fixture = DemoFixture.build(now: now);
+    final space = fixture.space(DemoSpaceKey.home);
+    final money = space.money;
+    final (id, match) = [
+      for (final e in money.invoiceMatchesStore.entries)
+        if (!e.value.pending &&
+            e.value.writeoffAt == null &&
+            money.invoiceMatchPaymentsStore[e.key] == null &&
+            money.invoices.any((i) => i.id == e.key && !i.isVoided && i.totalCents == e.value.paidCents))
+          (e.key, e.value),
+    ].first;
+    final first = match.copyWith(paidCents: 1000, matchedAt: DateTime(2026, 4, 20, 12));
+    final last = match.copyWith(paidCents: match.paidCents - 1000, matchedAt: DateTime(2026, 5, 6, 12));
+    money.invoiceMatchesStore[id] = last.copyWith(paidCents: match.paidCents);
+    money.invoiceMatchPaymentsStore[id] = [first, last];
+
+    final workspace = space.workspaces.workspaces.first;
+    final sites = await space.workspaces.fetchSites(workspace.id);
+    Future<List<int>> received(int month) async {
+      final book = await fixture.stores
+          .at(DemoSpaceKey.home)
+          .books
+          .fetchPostings(workspace.id, sites.first.id, DateTime(2026, month), DateTime(2026, month + 1, 0, 23, 59, 59));
+      return [
+        for (final p in book.postings)
+          if (p.documentId == id && p.kind == PostingKind.receipt)
+            p.lines.fold(0, (sum, l) => sum + l.debit.minor),
+      ];
+    }
+
+    expect(await received(4), [1000]);
+    expect(await received(5), [match.paidCents - 1000]);
+    expect(await received(6), isEmpty);
+  });
 
   test('the end of a month is the start of the next, in every space', () async {
     for (final key in DemoSpaceKey.values) {

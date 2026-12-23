@@ -9,6 +9,7 @@
 #   a screen, the app shell or a route -> the cross-cutting folders (test/ux, test/a11y, ...; listed in the workflow)
 #   a changed test file -> that file        tool/** or scripts/** -> the tests that import or name the file (tool_picks.py)
 #   what lane_map.txt adds, e.g. the five flag-ritual tests for a new feature flag
+#   an English text that changed -> the tests that still hold its old words, wherever they stand (word_picks.py)
 # The source rules (270 files of test/lint and test/i18n that need no Flutter) also run here, on plain Dart beside the steps
 # below, in two to three minutes and without the test slot (rules.py): red, nothing is dispatched or the run is stopped.
 # Usage, in the lane's worktree, work committed:   ~/.claude/lane-tools/preview.sh       (three to four minutes; timeout 8)
@@ -38,6 +39,7 @@ areas=$( {
   done < "$work/changed"
   python3 "$T/lane_map_picks.py" "$T/lane_map.txt" "$work/changed"
   python3 "$T/tool_picks.py" "$work/changed"
+  python3 "$T/word_picks.py" "$work/changed" "$mb" | tee "$work/words"
 } | awk 'NF' | sort -u | while read -r p; do [ -e "$p" ] && echo "$p"; done)
 cross=false; also=""
 if git diff --name-only "$mb" HEAD | grep -qE '^(lib/.+/presentation/|lib/app/|lib/core/ui/|lib/.*route[^/]*[.]dart$)'; then
@@ -93,13 +95,13 @@ fi
 if gl=$(command -v gitleaks); then
   # 22 Dec: the item's own commits only (0.1 s). The scan of the whole tree took 37 s and four cores before every check, for
   # files int has had scanned already; CI still scans the whole tree of every item.
-  "$gl" git . --config .gitleaks.toml --redact=100 --no-banner --ignore-gitleaks-allow --log-opts="--text $mb..$sha" > "$work/secrets" 2>&1 \
+  "$gl" git . --config .gitleaks.toml --redact=100 --no-banner --ignore-gitleaks-allow --log-opts="--text --remerge-diff $mb..$sha" > "$work/secrets" 2>&1 \
     || { echo "preview: the secret scan found something; nothing dispatched:" >&2; grep -vE '^[[:space:]]*$' "$work/secrets" | tail -15 >&2; exit 3; }
 fi
 # After regen.sh: the test tool leaves a folder in the worktree while it runs, which regen.sh would count as a change.
 # A provider changed without a build_runner run has a stale hash, which neither regen.sh nor the source rules see (#5430).
 lists=$( { while read -r f; do case "$f" in (lib/*.dart) grep -q '^@[rR]iverpod' "$f" 2>/dev/null && { echo test/lint/riverpod_hash_test.dart; break; } ;; esac; done < "$work/changed"
-  python3 "$T/lane_map_picks.py" "$T/first_tests.txt" "$work/changed"; } | while read -r p; do [ -e "$p" ] && echo "$p"; done | head -5)
+  python3 "$T/lane_map_picks.py" "$T/first_tests.txt" "$work/changed"; cat "$work/words"; } | while read -r p; do [ -e "$p" ] && echo "$p"; done | head -5)
 # shellcheck disable=SC2086 # one word per path
 if [ -n "$lists" ]; then bash "$T/tests.sh" $lists > "$work/first" 2>&1 & first=$!; fi
 if [ -z "$first" ] && ! kill -0 $rules 2>/dev/null && rules_red; then

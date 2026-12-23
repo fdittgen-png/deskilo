@@ -81,6 +81,8 @@ Vous voulez que chaque rôle détienne ce dont il a besoin, et rien d’autre. C
 | Personnes | **Gérer les membres**, **Consulter les données personnelles des membres** |
 | Réservations et lieu | **Gérer les réservations des autres**, **Opérer le kiosque et les badges**, **Gérer les sites et modifier le plan** |
 | Argent : lire et approuver | **Consulter les finances de l'espace**, **Approuver les dépenses**, **Gérer les services et forfaits**, **Consulter les accords commerciaux**, **Gérer les accords commerciaux**, **Demander un changement de conditions de paiement**, **Exporter la comptabilité et les données** |
+| La caisse | **Disposer les caisses**, **Modifier un prix à la caisse**, **Accorder une remise au-delà de la limite à la caisse** |
+| Cours | **Voir les listes de présence des cours**, **Pointer les présences aux cours** |
 | Documents et chiffres | **Gérer la bibliothèque de documents**, **Consulter les chiffres de l'espace** |
 | Les deux côtés d’un espace | **Déployer en développement**, **Entrer dans l'espace de production** |
 
@@ -322,7 +324,7 @@ Vous voulez être sûr que chaque demande pour laquelle vous créez une règle p
 1. Ouvrez [Règles de validation](app:/validation) et lisez chaque carte personnalisée : « Tous les admins — n’importe lesquels 2 » veut dire deux personnes.
 2. Ouvrez [Membres et forfaits](app:/members). Comptez les propriétaires et administrateurs actifs. Les personnes en pause ou sorties ne comptent pas.
 3. Ouvrez **Mise en place de cet espace** dans [Espace](app:/workspace-settings). Le domaine **Rôles et validation des demandes** dit « Une règle demande plus de validateurs que cet espace n’en compte » quand il en compte trop peu. Le domaine devient alors obligatoire, quel que soit le type de demande, et [Ce qui vous attend](help:user.collaborate.attention) le signale.
-4. Ouvrez [Événements](app:/events). **En attente de votre confirmation** montre ce qui attend, et une ligne affiche « 1/2 validations ».
+4. Ouvrez [Événements](app:/events). **À décider** montre ce qui attend, et une ligne affiche « 1/2 validations ».
 
 **Bon à savoir**
 

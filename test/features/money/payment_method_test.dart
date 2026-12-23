@@ -20,6 +20,7 @@ void main() {
     expect(PaymentMethod.wero.wireName, 'wero');
     expect(PaymentMethod.lydia.wireName, 'lydia');
     expect(PaymentMethod.wise.wireName, 'wise');
+    expect(PaymentMethod.cheque.wireName, 'cheque');
     // Server-side constraint on record_payment (migration 0019).
     for (final method in PaymentMethod.values) {
       expect(method.wireName.length, lessThanOrEqualTo(32));

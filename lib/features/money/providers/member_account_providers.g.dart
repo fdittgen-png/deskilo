@@ -558,7 +558,7 @@ final class MemberInvoicesProvider
   }
 }
 
-String _$memberInvoicesHash() => r'bec838c23641a5703b8eda87491646ea0b92ea1c';
+String _$memberInvoicesHash() => r'0bb230a5ceed10c20f4772995dd6ab99c8cbd3bd';
 
 /// One member's invoices, newest first.
 ///

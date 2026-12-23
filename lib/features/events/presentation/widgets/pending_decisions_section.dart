@@ -8,6 +8,7 @@ import '../../../../core/navigation/event_sources.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/status_colors.dart';
 import '../../../../core/time/clock.dart' show clockProvider;
+import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
@@ -23,8 +24,8 @@ import '../event_when.dart';
 import 'validation_trail.dart';
 import 'waiting_request.dart';
 
-/// "Waiting for your confirmation": the decisions pinned for this member,
-/// one compact row each, deciding in one tap (#440).
+/// "To decide": the decisions pinned for this member, one compact row each,
+/// deciding in one tap.
 ///
 /// #1306 — extracted from the events face so the calendar can carry the
 /// same section when a workspace switches the events bell off: the
@@ -51,7 +52,14 @@ class PendingDecisionsSection extends ConsumerWidget {
         ? recordTaskAttempt(ref, RecorderActions.decideEvent,
             payload: {'decision': accept ? 'accept' : 'decline'})
         : null;
-    final reason = await decideEvent(ref, event.id, accept: accept);
+    // A refusal the app knows is said in its own sentence, such as the invoice that already uses a payment's credit.
+    String? sentence;
+    final reason = await decideEvent(
+      ref,
+      event.id,
+      accept: accept,
+      onRefused: (e) => sentence = knownRefusalText(l10n, e),
+    );
     attempt?.resolve(reason == null
         ? RecorderOutcomes.eventDecided
         : RecorderOutcomes.eventNotConfirmed);
@@ -62,7 +70,7 @@ class PendingDecisionsSection extends ConsumerWidget {
       return;
     }
     final base = l10n.workspaceGenericError;
-    AppSnack.error(context, reason.isEmpty ? base : '$base\n$reason');
+    AppSnack.error(context, sentence ?? (reason.isEmpty ? base : '$base\n$reason'));
   }
 
   /// #2573 — the record the request was filed as (an expense's purchase
@@ -127,10 +135,8 @@ class PendingDecisionsSection extends ConsumerWidget {
               AppSpacing.md, AppSpacing.sm, AppSpacing.xs,
               AppSpacing.sm,
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
+            child: _DecisionRow(
+              text: Column(
                     crossAxisAlignment:
                         CrossAxisAlignment.start,
                     children: [
@@ -171,7 +177,7 @@ class PendingDecisionsSection extends ConsumerWidget {
                       ),
                     ],
                   ),
-                ),
+              buttons: [
                 // #196 semantic colors kept: decline red,
                 // accept green. Decline is an icon (48dp,
                 // tooltip); Accept keeps its word — a money
@@ -225,4 +231,31 @@ class PendingDecisionsSection extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// One request and its buttons: at the end of the row where the row is wide enough, under the text on a phone, so the
+/// sentence keeps the whole width. The room of the row decides, not the window: the calendar shows it in a column.
+class _DecisionRow extends StatelessWidget {
+  const _DecisionRow({required this.text, required this.buttons});
+
+  final Widget text;
+  final List<Widget> buttons;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => WindowClass.ofWidth(box.maxWidth) == WindowClass.compact
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              text,
+              Wrap(
+                alignment: WrapAlignment.end,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: buttons,
+              ),
+            ],
+          )
+        : Row(children: [Expanded(child: text), ...buttons]),
+  );
 }

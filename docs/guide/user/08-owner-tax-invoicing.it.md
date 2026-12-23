@@ -24,7 +24,7 @@ Vuole sapere, prima di affidarsi, quali fatture DesKilo emette da sé e quali co
 
 | Situazione | Nell'app | Fuori dall'app |
 |---|---|---|
-| Uno spazio in Francia o in Germania, soggetto a IVA o fuori dal campo dell'IVA | Fatture emesse, numerate, inviate e seguite | — |
+| Uno spazio nell'Unione europea, nel Regno Unito, in Svizzera o in Canada, soggetto a IVA o fuori dal campo dell'IVA | Fatture emesse, numerate, inviate e seguite | — |
 | Una postazione, un ufficio o una sala, qualunque sia il cliente, anche all'estero | Emesse con la Sua IVA: il luogo della prestazione è l'edificio | — |
 | Uno spazio in un altro paese | Prenotazioni, estratti e pagamenti | Le fatture, con il Suo commercialista |
 | Il regime esente da IVA | — | Le fatture, con il Suo commercialista |
@@ -175,7 +175,7 @@ Indica entro quando le fatture sono da pagare.
 
 - Lasciato vuoto, le fatture stampano «Pagamento al ricevimento.»
 - Un membro può avere condizioni di pagamento proprie; queste vengono stampate sui documenti di quel membro.
-- I solleciti non leggono questo testo: contano dalla data della fattura più **Giorni fino al primo promemoria** nelle regole di sollecito. Le condizioni di pagamento sono solo ciò che il documento stampa.
+- I solleciti non leggono questo testo: contano dalla data della fattura più **Giorni per pagare prima del primo promemoria** nelle regole di sollecito. Le condizioni di pagamento sono solo ciò che il documento stampa. Il primo è previsto il giorno dopo.
 
 **Vedi anche:** [Regole di sollecito](help:user.money.reminders.rules)
 
@@ -308,7 +308,7 @@ Dichiara la posizione della Sua organizzazione ai fini dell'IVA. La scelta stabi
 - Fuori dal campo di applicazione dell'IVA: non viene stampata alcuna partita IVA; La identifica il numero di registrazione.
 - Sotto il limite delle piccole imprese: la partita IVA se ne ha una, altrimenti il numero di registrazione. Se addebita l'IVA, viene richiesta la partita IVA.
 - Scegliere il regime è una decisione fiscale, non un'impostazione del software. La confermi con il Suo commercialista prima di emettere fatture.
-- In questa versione l'app emette direttamente le fatture per gli spazi in Francia o in Germania, a clienti nazionali, qualunque sia la Sua risposta tra le tre.
+- In questa versione l'app emette direttamente le fatture per gli spazi negli Stati membri dell'Unione europea, nel Regno Unito, in Svizzera e in Canada, a clienti nazionali, qualunque sia la Sua risposta tra le tre. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. Altrove conservi qui gli estratti conto ed emetta le fatture fuori dall'app.
 
 **Vedi anche:** [Partita IVA](help:user.money.vat.number) · [Numero di registrazione](help:user.money.legal.legal-id)
 
@@ -957,10 +957,13 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 
 **Da sapere**
 
+- Un cliente con affitti fino a oggi che non sono su nessuna fattura ha una propria voce sotto **Da fare**: il nome, il numero di affitti, l’importo e **Fattura**. Il pulsante apre una nuova fattura con questi affitti; la pagina del cliente mostra la stessa riga. Le date successive di un affitto ripetuto aspettano che arrivi il loro giorno.
 - Una nota di credito che l'attività deve non conta mai in ciò che le è dovuto: attende in **Pagare i rimborsi**.
-- Ogni stato è una parola oltre che un colore: **Scade oggi**, **Pagamento ricevuto · da abbinare**, **In attesa della conferma del cliente**, **Sospesa**.
+- Ogni stato è una parola oltre che un colore: **Scade oggi**, **Pagamento ricevuto · da abbinare**, **In attesa della conferma del cliente**, **Sospesa**. Una fattura è in ritardo dal giorno dopo la scadenza: solo allora conta i giorni di ritardo e solo allora viene proposto un sollecito.
 - Le sue fatture sono nelle sue finanze, in **Le mie fatture**.
 - Una fattura non si modifica né si cancella: una sbagliata si corregge con una fattura sostitutiva.
+- Finché l'elenco è ancora in lettura, indica **Non è ancora stato letto tutto.** al posto di un numero; conta quando c'è tutto.
+- Nel menu, il numero accanto a **Fatture** conta ciò che la attende nelle fatture dell'attività. Il numero accanto a **Le mie finanze** riguarda solo il suo denaro.
 
 **Vedi anche:** [Fatturare il mese](help:user.invoicing.month) · [Seguire una fattura](help:user.invoicing.open)
 
@@ -1019,33 +1022,40 @@ Fattura un mese a un membro.
 
 - Le fatture derivano dai dati rilevati e non si possono comporre a mano. L'ultima riga è il **Saldo**.
 - Un mese si può fatturare una sola volta per membro e un mese ancora in corso Le segnala che le posizioni potrebbero cambiare.
-- Se manca un dato obbligatorio, **Completi questi dati prima dell'emissione** lo elenca (indirizzo, partita IVA, fondamento dell'esenzione, aliquota IVA; anche il Paese dello spazio, che deve essere la Francia o la Germania).
-- In questa versione l'emissione nell'app è disponibile per gli spazi in Francia o in Germania, anche per clienti all'estero: una postazione, un ufficio o una sala porta la Sua IVA ovunque viva il cliente. Le fatture all'esportazione o a un acquirente esente, e un'inversione contabile senza verifica VIES valida, si emettono fuori dall'app con il Suo commercialista, e un servizio generico a un cliente estero richiede prima la sua qualità (professionista o consumatore).
+- Se manca un dato obbligatorio, **Completi questi dati prima dell'emissione** lo elenca (indirizzo, partita IVA, fondamento dell'esenzione, aliquota IVA; anche il Paese dello spazio, che deve essere uno Stato membro dell'Unione europea, il Regno Unito, la Svizzera o il Canada).
+- In questa versione l'emissione nell'app è disponibile per gli spazi negli Stati membri dell'Unione europea, nel Regno Unito, in Svizzera e in Canada, anche per clienti all'estero: una postazione, un ufficio o una sala porta la Sua IVA ovunque viva il cliente. Le fatture all'esportazione o a un acquirente esente, e un'inversione contabile senza verifica VIES valida, si emettono fuori dall'app con il Suo commercialista, e un servizio generico a un cliente estero richiede prima la sua qualità (professionista o consumatore).
 - Una fattura emessa è firmata e immutabile.
 
 **Vedi anche:** [L'assistente di chiusura mensile](help:user.invoicing.wizard)
 
 <!-- anchor: user.invoicing.projects -->
-### Raggruppare un progetto in una categoria di servizi
+### Seguire un progetto cliente
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
-Classificate un progetto cliente in una delle vostre categorie di servizi, così progetti e servizi sono raggruppati allo stesso modo.
+Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto rende e quanto costa.
 
 **Passaggi**
 
 1. In **Vendite e incassi**, aprire [Progetti](app:/money/projects) e toccare **Nuovo progetto**.
-2. Scegliere la **Categoria** tra le vostre categorie di servizi, poi il cliente e le date.
+2. Inserire il **Nome** e scegliere il **Cliente**. Un cliente che non è ancora nell'elenco si crea con **Nuovo cliente**, alla fine dell'elenco. Il resto è facoltativo.
 3. Toccare **Salva**.
 
 **Da sapere**
 
+- L'**Inizio** è oggi finché non lo si cambia. Indicare la **Fine** o una **Durata** in giorni, settimane o mesi: vale l'ultima inserita e calcola l'altra. Un nuovo inizio lascia la fine dov'è; una fine prima dell'inizio è segnalata sotto il campo.
+- Con le **Ore previste** e il **Budget IVA esclusa** si misura il progetto.
+- La categoria si trova sotto **Altro**. **Nuova categoria** ne crea una da lì, per chi può modificare le impostazioni dell'azienda. Senza categoria il progetto semplicemente non è raggruppato.
+- Nel progetto aperto toccare **+ Tempo**, **+ Vendita**, **+ Acquisto**, **+ Persona** o **+ Evento**. Il progetto è già scelto.
+- Scrivere un tempo come lo si dice: «2 g», «7,5 h», «1:30» o «90 min». Un giorno vale otto ore, e il campo mostra come lo ha letto, per esempio «2 giorni = 16 h». Un numero da solo indica le ore.
+- Quando il lavoro è svolto da un libero professionista, scegliere il fornitore e inserire il **Costo IVA esclusa / h** accanto al prezzo. Il campo parte da quanto quel fornitore ha chiesto l'ultima volta in questo progetto, altrimenti in un altro. La voce mostra poi come nascono i due importi: «16 h × 80,00 € = 1.280,00 € · costo 840,00 € (Atelier Plume)».
+- La fattura del fornitore creata da una voce aggiunge l'IVA, all'aliquota dell'ultima fattura di quel fornitore, altrimenti alla Sua aliquota ordinaria. Confrontarla con il documento prima di inviarla. Una voce precedente con «IVA inclusa» mantiene il suo importo.
 - L'elenco è il vostro: aprire **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di servizi** per aggiungerne o rinominarne una. Un nuovo nome compare su ogni progetto raggruppato in essa.
 - Una categoria ritirata non è proposta per un nuovo progetto.
 - Un progetto creato prima della scelta delle categorie conserva le parole che gli sono state date. Quando quelle parole sono il nome di una delle vostre categorie, il progetto vi è raggruppato; altrimenti mostra le sue parole seguite da «non è una categoria».
 - Per modificare un progetto, aprirlo e toccare **Modifica progetto**: si apre il modulo con cui è stato creato, compilato con nome, cliente, categoria, date e limiti. Parole che non sono una categoria compaiono sotto il selettore seguite da «non è una categoria» finché non se ne sceglie una; salvato senza scelta, il progetto conserva le sue parole.
 - Se la modifica viene rifiutata, per esempio perché un nuovo periodo lascerebbe fuori lavoro registrato, il modulo resta aperto con quanto inserito e lo dice.
-- Se le categorie non possono essere lette, il selettore lo dice e il progetto non può essere salvato finché non sono lette.
+- Se le categorie, i clienti o i fornitori non possono essere letti, il modulo dice perché e propone **Riprova**; quanto inserito resta.
 - I progetti stanno in **Vendite e incassi**, accanto ai preventivi e agli ordini. Su uno schermo ampio un progetto si apre accanto all'elenco.
 - Per fatturare un progetto, aprirlo e toccare **Fatturare tempo e vendite**. Il tempo registrato (le ore alla tariffa oraria) e le vendite (un'unità ciascuna al suo prezzo) entrano in una bozza di fattura, ogni riga con il nome del progetto, prima il tempo. La bozza si apre per essere verificata ed emessa come ogni fattura. Ogni voce indica poi quella bozza, così nulla viene fatturato due volte; un evento pianificato non viene fatturato. Il pulsante compare finché il progetto ha tempo o vendite non ancora fatturati.
 
@@ -1073,16 +1083,22 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 
 1. In [Fatturazione](app:/invoices), tocchi un cliente e poi la fattura (oppure la tocchi nell'elenco per **Fatture**).
 2. Legga in alto cosa resta da pagare sul totale e la scadenza, oppure **Pagata per intero**.
-3. Legga **Cosa è successo**: l'emissione, la scadenza, ogni sollecito, un pagamento dichiarato dal cliente, il pagamento.
-4. Usi l'azione in basso: condividere il sollecito con il suo livello, **Conferma il pagamento**, **Abbina il pagamento** o **Registra il rimborso**.
+3. Legga **Cosa è successo**: l'emissione, se e quando è stata inviata per e-mail, la scadenza, ogni sollecito, un pagamento dichiarato dal cliente, il pagamento.
+4. Usi l'azione in basso: **Pagamento ricevuto**, condividere il sollecito con il suo livello, **Conferma il pagamento**, **Abbina il pagamento** o **Rimborsare**.
 5. Tocchi **Altro** per il PDF (**Vedi il PDF**, **Scarica il PDF**, **Condividi il PDF**), **Sospendi i solleciti**, **Abbina un pagamento** e le **Correzioni**: **Correggi con una fattura sostitutiva**, **Annulla questa fattura, emessa per errore**, **Stralcia il resto**.
+
+**Registrare un pagamento.** Il cliente paga al banco o il denaro è sul suo conto: tocchi **Pagamento ricevuto** sulla fattura. L'**Importo** è ciò che resta da pagare, il **Giorno** è oggi; li cambi se era diverso, ma il giorno non è mai dopo oggi. Scelga la **Modalità di pagamento**: **Contanti**, **Carta**, **Bonifico**, **Assegno** o un'altra; quella concordata sulla fattura, o l'ultima usata, è già scelta. Tocchi **Aggiungi una nota** se serve, poi **Salva**. La fattura di un ordine si paga allo stesso modo, sulla sua pagina.
+
+**Una parte, o più del dovuto.** Prima di salvare, il modulo dice a che cosa porta l'importo: **La fattura è pagata**, quanto resta da pagare o quanto resta come credito del cliente. Dopo una parte, **Pagamento ricevuto** resta sulla pagina per il resto. Un credito paga un'altra fattura quando lei lo abbina.
+
+**Quando il pagamento attende.** Senza una regola di convalida per i pagamenti, un pagamento che lei registra per un cliente conta subito. Con una regola può attendere: la pagina dice allora **In attesa della conferma del cliente** oppure, se il cliente non ha un accesso, **Attende una seconda approvazione**. La seconda persona lo trova sotto **In attesa della sua conferma**, vedere [Accettare o rifiutare una richiesta](help:user.collaborate.accept). Un pagamento sulla sua propria fattura attende qualcun altro, che tocca **Conferma il pagamento** o **Non ricevuto** sulla fattura; se lei è proprietario e la regola dice **La proprietà può convalidare il proprio** e chiede una sola persona, o se nessun altro può decidere, conta subito. Finché un pagamento attende, su quella fattura non se ne può registrare un altro.
 
 **Da sapere**
 
 - **Via e-mail** invia la fattura all'e-mail di contatto del cliente, e **Invia di nuovo** la invia ancora una volta. Un'e-mail accettata dal fornitore non prova che sia stata letta.
 - Sospesa, nessun sollecito parte finché non la riattiva.
 - La sostituzione o l'annullamento sono proposti finché niente è abbinato alla fattura, **Stralcia il resto** appena una parte è stata pagata. Una fattura non si modifica mai.
-- Un cliente che dice di aver pagato attende la sua risposta: controlli la banca, poi **Conferma il pagamento** o **Non ricevuto**.
+- Un cliente che dice di aver pagato attende la sua risposta: controlli la banca, poi **Conferma il pagamento** o **Non ricevuto**. Solo chi può deciderlo adesso ha questi pulsanti; gli altri leggono **Attende una seconda approvazione**.
 - **Regole fiscali applicate**, ripiegato sotto gli importi, nomina le regole fiscali datate con cui è stata fatta la fattura o la nota di credito: la regola, il giorno in cui inizia la sua versione e il giorno per cui è stata letta. Una nota di credito nomina quelle della fattura che corregge. Un documento più vecchio non ha questa parte. Per stampare le righe, metta il campo `tax_rules` nel suo modello di fattura; nessun modello pronto le stampa.
 
 **Vedi anche:** [Condividere i solleciti](help:user.invoicing.reminders) · [Abbinare un pagamento ricevuto](help:user.invoicing.payments)
@@ -1118,6 +1134,7 @@ Nel suo spazio i solleciti si condividono a mano, e alcuni sono dovuti.
 - Un sollecito è registrato sulla sua fattura solo quando è stato davvero condiviso o inviato. Una condivisione chiusa non registra niente.
 - Se del denaro ricevuto non è ancora assegnato, l'elenco le chiede di verificarlo prima (**Da verificare prima: denaro ricevuto e non assegnato**): il cliente potrebbe aver pagato.
 - Quando i solleciti partono da soli, questa voce non è in **Da fare**; **Regole** stabilisce come funzionano.
+- **Abbina** apre i pagamenti di quel cliente come pagina sopra i solleciti; Indietro torna a questi, come li ha lasciati.
 
 **Vedi anche:** [Regole di sollecito](help:user.money.reminders.rules) · [Solleciti automatici](help:user.money.reminders.automatic)
 
@@ -1126,7 +1143,7 @@ Nel suo spazio i solleciti si condividono a mano, e alcuni sono dovuti.
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
-Un pagamento è arrivato sul conto e lei indica quali fatture paga.
+Un pagamento è già sul conto del cliente, per esempio dall'estratto conto, e lei indica quali fatture paga. Per registrare il denaro che arriva per una fattura, usi **Pagamento ricevuto** sulla fattura: vedere [Seguire una fattura](help:user.invoicing.open).
 
 <p><img src="images/user-invoicing-payments--payment.en.jpg" width="280"></p>
 
@@ -1154,8 +1171,10 @@ Un pagamento è arrivato sul conto e lei indica quali fatture paga.
 
 - Ciò che resta del pagamento rimane come credito del cliente, e il foglio dice quanto.
 - Una fattura pagata in parte richiede una nota.
-- Un abbinamento può attendere una seconda approvazione quando una regola lo chiede.
+- Un abbinamento può attendere una seconda approvazione quando una regola lo chiede. Fino ad allora, un credito tenuto da un pagamento in eccesso è nel saldo del cliente ma non paga nulla. Rifiutare il pagamento toglie quel credito e riapre la fattura.
+- Dopo l'approvazione, una persona assegna quel credito a una fattura; nessuna fattura mensile lo detrae da sola. Un pagamento il cui credito paga già una fattura non si può rifiutare finché questo non è annullato.
 - Se nel frattempo qualcosa è cambiato, non si registra niente: la pagina rilegge il pagamento e dice perché.
+- **Pagamenti da abbinare** è una pagina con un proprio indirizzo: Indietro riporta al punto di partenza. Dopo l'ultimo pagamento resta aperta e dice che non c'è più niente da abbinare.
 
 **Vedi anche:** [Seguire una fattura](help:user.invoicing.open) · [La pagina di un cliente e il suo estratto conto](help:user.invoicing.customer)
 
@@ -1181,12 +1200,12 @@ L'attività deve del denaro a un cliente per una nota di credito, e lei registra
 
 1. In [Fatturazione](app:/invoices), trovi **Pagare i rimborsi** in **Da fare** e tocchi **Vedi**.
 2. Tocchi il cliente e poi la nota di credito: indica **Rimborso dovuto** e **L’attività deve questo rimborso**.
-3. Rimborsi il cliente, poi tocchi **Registra il rimborso** e confermi.
+3. Tocchi **Rimborsare**, controlli importo, giorno e modalità, poi tocchi **Rimborsare**. [Rimborsare una nota di credito](help:user.money.invoices.pay-back) spiega il modulo.
 
 **Da sapere**
 
 - Una nota di credito non conta mai in **Da incassare**.
-- Una volta registrata, la nota di credito indica **Rimborsata** e lascia **Da fare**.
+- Una volta rimborsato tutto, la nota di credito indica **Rimborsata** e lascia **Da fare**.
 
 **Vedi anche:** [Fatturare il mese](help:user.invoicing.month)
 
@@ -1308,7 +1327,7 @@ Decide quando e con quale frequenza si sollecita una fattura scaduta.
 **Passaggi**
 
 1. In [Fatturazione](app:/invoices), tocchi **Altro** e **Regole di sollecito**.
-2. Imposti **Numero di livelli di sollecito**, **Giorni fino al primo promemoria** e **Giorni tra i solleciti**.
+2. Imposti **Numero di livelli di sollecito**, **Giorni per pagare prima del primo promemoria** e **Giorni tra i solleciti**.
 3. Tocchi **Salva**.
 
 **Da sapere**
@@ -1411,6 +1430,7 @@ Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 - DesKilo non tiene una contabilità in partita doppia: i file sono ricostruiti dalle fatture e dai pagamenti e il Suo commercialista li completa.
 - Un file è bloccato finché non si risolvono i problemi nella fonte.
 - Alcuni formati ricordano che DesKilo non è un software certificato nel Suo Paese.
+- I documenti dell'archivio dell'esercizio sono stampati con il suo modello di fattura. Se il modello non si può leggere, nessun archivio viene salvato, e **Riprova** ricomincia.
 
 **Vedi anche:** [Conto IVA](help:user.money.vat.account) · [Il registro fatture](help:user.invoicing.register)
 
@@ -1433,6 +1453,8 @@ Prima che le cifre arrivino al Suo commercialista, vede se un periodo quadra: qu
 - **Non controllato** significa che una parte non è stata letta. Non significa mai che sia giusta. Ripeta il controllo o scelga un periodo più breve.
 - **Noto e corretto** mostra ciò che sembra insolito ed è giusto, come un'imposta che appartiene a un altro mese.
 - **Non registrato** accanto a **Inviato al commercialista** significa che i periodi contabili e i sistemi contabili sono disattivati. È un'impostazione, non un errore.
+- Il controllo nomina anche una fattura quando un periodo chiuso contiene un altro importo incassato rispetto ai pagamenti di quei giorni. Decide Lei: riapra il periodo con un motivo e lo esporti di nuovo, oppure faccia registrare la differenza dal Suo commercialista in un periodo aperto. Troppo nel periodo chiuso: clienti in dare, banca in avere. Troppo poco: il contrario.
+- Un pagamento che approva dopo la chiusura del suo mese è registrato il giorno dell'approvazione. Il suo testo nei libri nomina il giorno in cui è arrivato il denaro.
 - Il controllo mostra soltanto. Non corregge nulla e non registra nulla.
 - Con più sedi, le registrazioni e le esportazioni riguardano solo la sede scelta. Le altre parti riguardano tutta l'attività.
 

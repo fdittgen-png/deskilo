@@ -24,7 +24,7 @@ You want to know, before you rely on it, which invoices DesKilo issues itself an
 
 | Situation | In the app | Outside the app |
 |---|---|---|
-| A space in France or Germany, VAT-registered or outside the scope of VAT | Invoices issued, numbered, sent and followed up | — |
+| A space in the European Union, the United Kingdom, Switzerland or Canada, VAT-registered or outside the scope of VAT | Invoices issued, numbered, sent and followed up | — |
 | A desk, an office or a room, whoever the customer is, also abroad | Issued with your VAT: the place of supply is the building | — |
 | A space in another country | Bookings, statements and payments | The invoices, with your accountant |
 | The VAT-exempt regime | — | The invoices, with your accountant |
@@ -175,7 +175,7 @@ You state when invoices are due.
 
 - Left empty, invoices print "Payment on receipt."
 - A member can have their own payment terms; those print on that member's documents instead.
-- Reminders do not read this text: they count from the invoice date plus **Days until the first reminder** in the reminder rules. The payment terms are only what the document prints.
+- Reminders do not read this text: they count from the invoice date plus **Days to pay before the first reminder** in the reminder rules. The payment terms are only what the document prints. The first one is due the day after that.
 
 **See also:** [Reminder rules](help:user.money.reminders.rules)
 
@@ -308,7 +308,7 @@ You declare how your organisation stands with VAT. The choice decides which numb
 - Outside the scope of VAT: no VAT number is printed; the company registration number identifies you.
 - Below the limit for small businesses: your VAT number if you have one, otherwise your registration number. If you charge VAT, your VAT number is asked for.
 - Choosing the regime is a tax decision, not a software setting. Confirm it with your accountant before you issue invoices.
-- In this version the app issues invoices itself for workspaces in France or Germany, to domestic customers, whichever of the three answers you give.
+- In this version the app issues invoices itself for workspaces in the member states of the European Union, the United Kingdom, Switzerland and Canada, to domestic customers, whichever of the three answers you give. In Spain, Italy, Poland and Romania the national invoicing platform must be open for your business first. Elsewhere, keep statements here and issue invoices outside the app.
 
 **See also:** [VAT number](help:user.money.vat.number) · [Company registration number](help:user.money.legal.legal-id)
 
@@ -957,10 +957,13 @@ You open Invoicing and see what you are owed, what to do next and every customer
 
 **Good to know**
 
+- A customer with rentals up to today that are on no invoice has an entry of their own under **To do**: their name, the number of rentals, the amount and **Invoice**. The button opens a new invoice with these rentals; the customer's page shows the same line. Later dates of a repeated rental wait until their day has come.
 - A credit note the business owes is never counted as owed to you: it waits in **Pay out refunds**.
-- Every status is a word as well as a colour: **Due today**, **Payment received · to match**, **Waiting for the customer to confirm**, **On hold**.
+- Every status is a word as well as a colour: **Due today**, **Payment received · to match**, **Waiting for the customer to confirm**, **On hold**. An invoice is late from the day after its due day: only then does it count the days late, and only then is a reminder offered.
 - Your own invoices are in your finances, under **My own invoices**.
 - Invoices are never edited or deleted: a wrong one is corrected with a replacement.
+- While the list is still being read it says **Not everything is read yet.** instead of a number, and it counts when all of it is there.
+- In the menu, the number beside **Invoices** counts what waits for you in the invoices of the business. The number beside **My finances** is about your own money only.
 
 **See also:** [Invoice the month](help:user.invoicing.month) · [Follow one invoice](help:user.invoicing.open)
 
@@ -1019,33 +1022,40 @@ You invoice a member for a month.
 
 - Invoices are derived from tracked data and cannot be composed by hand. The bottom line is the **Balance due**.
 - A month can only be invoiced once per member, and a month still running warns you that positions may change.
-- If a required detail is missing, **Complete these details before issuing** lists it (address, VAT number, exemption basis, VAT rate; also the workspace country, which must be France or Germany).
-- In this version, issuing in the app is available for workspaces in France or Germany, including for customers abroad: a desk, an office or a room carries your VAT wherever the customer lives. Export and exempt-buyer invoices, and a reverse charge without a valid VIES check, are issued outside the app with your accountant, and a general service to a customer abroad needs the customer's capacity (business or consumer) first.
+- If a required detail is missing, **Complete these details before issuing** lists it (address, VAT number, exemption basis, VAT rate; also the workspace country, which must be a member state of the European Union, the United Kingdom, Switzerland or Canada).
+- In this version, issuing in the app is available for workspaces in the member states of the European Union, the United Kingdom, Switzerland and Canada, including for customers abroad: a desk, an office or a room carries your VAT wherever the customer lives. Export and exempt-buyer invoices, and a reverse charge without a valid VIES check, are issued outside the app with your accountant, and a general service to a customer abroad needs the customer's capacity (business or consumer) first.
 - An issued invoice is signed and immutable.
 
 **See also:** [Month-close wizard](help:user.invoicing.wizard)
 
 <!-- anchor: user.invoicing.projects -->
-### Group a project under a service category
+### Run a customer project
 
 **Audience:** Owner · Billing administrator
 
-You file a customer project under one of your service categories, so projects and services are grouped the same way.
+You make a project for a customer, record the work done on it, and see what it sells for and what it costs.
 
 **Steps**
 
 1. In **Sales & collections**, open [Projects](app:/money/projects) and tap **New project**.
-2. Pick the **Category** among your service categories, then the customer and the dates.
+2. Enter the **Name** and pick the **Customer**. A customer who is not in the list yet is made with **New customer**, at its end. The rest is optional.
 3. Tap **Save**.
 
 **Good to know**
 
+- **Start** is today until you change it. Give the **End** or a **Duration** in days, weeks or months: the one you typed last counts and works out the other. A new start leaves the end where it is; an end before the start is said under its field.
+- **Planned hours** and **Budget before VAT** are what the project is measured against.
+- The category stands under **More**. **New category** makes one from there, for whoever may change the settings of the business. Without a category the project is simply not grouped.
+- On the open project tap **+ Time**, **+ Sale**, **+ Purchase**, **+ Person** or **+ Event**. The project is already chosen.
+- Type a time as you say it: "2 d", "7.5 h", "1:30" or "90 min". A day is eight hours, and the field shows how it was read, for example "2 days = 16 h". A number alone is hours.
+- When a freelancer does the work, pick the supplier and enter the **Cost before VAT / h** beside your price. It starts at what this supplier asked last on this project, else on any. The entry then says how both amounts come about: "16 h × €80.00 = €1,280.00 · cost €840.00 (Atelier Plume)".
+- The supplier's bill made from an entry adds the VAT, at the rate of that supplier's last bill, else at your own standard rate. Check it against the paper before you submit it. An entry from before that says "incl. VAT" keeps its amount.
 - The list is your own: open **Settings**, then **Master data**, then **Service categories** to add or rename one. A rename shows on every project grouped under it.
 - A retired category is not offered for a new project.
 - A project created before categories were picked keeps the words it was given. When those words are the name of one of your categories, the project is grouped under it; otherwise the project shows its words followed by "not a category".
 - To change a project, open it and tap **Edit project**: the form it was created with opens, filled with its name, customer, category, dates and limits. Words that are not a category show under the picker followed by "not a category" until you pick one; saved without a pick, the project keeps its words.
 - If the change is refused, for example because a new period would leave recorded work outside it, the form stays open with what you typed and says so.
-- If the categories cannot be read, the picker says so and the project cannot be saved until they are read.
+- If the categories, the customers or the suppliers cannot be read, the form says why and offers **Try again**; what you typed stays.
 - Projects stand in **Sales & collections**, beside the quotes and the orders. On a wide screen a project opens beside the list.
 - To invoice a project, open it and tap **Invoice time and sales**. Its recorded time (the hours at the hourly rate) and its sales (one each at their price) go into one invoice draft, each line named after the project, the time first. The draft opens to be checked and issued like any invoice. Each entry then names that draft, so nothing is invoiced twice; a scheduled event is not invoiced. The button shows while the project has time or sales not yet invoiced.
 
@@ -1073,16 +1083,22 @@ You open an invoice and see where it stands, what happened and the one thing to 
 
 1. In [Invoicing](app:/invoices), tap a customer, then the invoice (or tap it in the list by **Invoices**).
 2. Read the top: what is open of the total and when it is due, or **Paid in full**.
-3. Read **What happened**: issued, the due date, each reminder, a payment the customer declared, the payment.
-4. Use the action at the bottom: **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Record the refund**.
+3. Read **What happened**: issued, whether it was sent by e-mail and when, the due date, each reminder, a payment the customer declared, the payment.
+4. Use the action at the bottom: **Payment received**, **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Pay back**.
 5. Tap **More** for the PDF (**View the PDF**, **Download the PDF**, **Share the PDF**), **Hold reminders**, **Match a payment** and the **Corrections**: **Correct with a replacement**, **Cancel this invoice, issued by mistake**, **Write off the rest**.
+
+**Record a payment.** The customer pays at the counter or the money is on your account: tap **Payment received** on the invoice. The **Amount** is what is still due, the **Day** is today; change either when it differs, but the day is never later than today. Choose **How it was paid**: **Cash**, **Card**, **Bank transfer**, **Cheque** or another way; the way agreed on the invoice, or the one used last, is already chosen. **Add a note** if you need one, then tap **Save**. The invoice of an order is paid in the same way, on its own page.
+
+**A part of it, or more than is due.** Before you save, the form says what the amount leads to: **The invoice is paid**, how much stays due, or how much stays as a credit of the customer. After a part, **Payment received** stays on the page for the rest. A credit pays another invoice once you match it.
+
+**When the payment waits.** Without a validation rule for payments, a payment you record for a customer counts at once. With one, it can wait: the page then says **Waiting for the customer to confirm**, or **Waits for a second approval** when the customer has no login. The second person finds it under **Waiting for your confirmation**, see [Accept or decline a request](help:user.collaborate.accept). A payment on your own invoice waits for somebody else, who taps **Confirm payment** or **Not received** on the invoice; if you are an owner and the rule says **The owner may validate their own** and asks one person only, or nobody else can decide, it counts at once. While a payment waits, no other one can be recorded on that invoice.
 
 **Good to know**
 
 - **By e-mail** sends the invoice to the customer's contact e-mail, and **Send again** sends it once more. An e-mail the provider accepted is not proof it was read.
 - On hold, no reminder goes out until you release it.
 - A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited.
-- A customer who says they paid waits for you: check your bank, then **Confirm payment** or **Not received**.
+- A customer who says they paid waits for you: check your bank, then **Confirm payment** or **Not received**. Only a person who may decide it now has these buttons; everybody else reads **Waits for a second approval**.
 - **Tax rules applied**, folded under the amounts, names the dated tax rules the invoice or credit note was made under: the rule, the day its version starts and the day it was read on. A credit note names those of the invoice it corrects. An older document has no such part. To print the lines, put the `tax_rules` field in your invoice design; no ready-made design prints them.
 
 **See also:** [Share the reminders](help:user.invoicing.reminders) · [Match a payment received](help:user.invoicing.payments)
@@ -1118,6 +1134,7 @@ Reminders are shared by hand in your space, and some are due.
 - A reminder is recorded on its invoice only when it was really shared or sent. A share you closed records nothing.
 - If money received is not assigned yet, the queue asks you to check it first (**Check first: money received and not assigned**): the customer may have paid.
 - When reminders go out by themselves, this entry is not in **To do**; **Rules** sets how they work.
+- **Match** opens the payments of that customer as a page over the reminders; Back returns to them as you left them.
 
 **See also:** [Reminder rules](help:user.money.reminders.rules) · [Automatic reminders](help:user.money.reminders.automatic)
 
@@ -1126,7 +1143,7 @@ Reminders are shared by hand in your space, and some are due.
 
 **Audience:** Owner · Billing administrator
 
-A payment arrived on the account and you say which invoices it pays.
+A payment is already on the customer's account, for example from the bank statement, and you say which invoices it pays. To record money that comes in for one invoice, use **Payment received** on the invoice: see [Follow one invoice](help:user.invoicing.open).
 
 <p><img src="images/user-invoicing-payments--payment.en.jpg" width="280"></p>
 
@@ -1154,8 +1171,10 @@ A payment arrived on the account and you say which invoices it pays.
 
 - What is left of the payment stays as credit for the customer, and the sheet says how much.
 - An invoice paid in part needs a note.
-- A match may wait for a second approval when a rule asks for it.
+- A match may wait for a second approval when a rule asks for it. Until then, a credit it kept from an overpayment is in the customer's balance but pays nothing. Rejecting the payment takes that credit back and opens the invoice again.
+- Once approved, a person assigns that credit to an invoice; no monthly invoice deducts it by itself. A payment whose credit already pays an invoice cannot be rejected until that is undone.
 - Nothing is recorded when something changed meanwhile: the page reads the payment again and says why.
+- **Payments to match** is a page with its own address: Back returns to where you came from. After the last payment it stays open and says that nothing is left to match.
 
 **See also:** [Follow one invoice](help:user.invoicing.open) · [A customer's page and statement](help:user.invoicing.customer)
 
@@ -1181,12 +1200,12 @@ The business owes a customer money back on a credit note, and you record that it
 
 1. In [Invoicing](app:/invoices), find **Pay out refunds** in **To do** and tap **Review**.
 2. Tap the customer, then the credit note: it reads **Refund owed** and **The business owes this refund**.
-3. Pay the customer back, then tap **Record the refund** and confirm.
+3. Tap **Pay back**, check the amount, the day and the way, then tap **Pay back**. [Pay back a credit note](help:user.money.invoices.pay-back) explains the form.
 
 **Good to know**
 
 - A credit note is never counted in **Owed to you**.
-- Once recorded, the credit note reads **Refunded** and leaves **To do**.
+- Once everything is paid back, the credit note reads **Refunded** and leaves **To do**.
 
 **See also:** [Invoice the month](help:user.invoicing.month)
 
@@ -1308,7 +1327,7 @@ You decide when and how often an overdue invoice is chased.
 **Steps**
 
 1. In [Invoicing](app:/invoices), tap **More** and **Reminder rules**.
-2. Set **Number of reminder levels**, **Days until the first reminder** and **Days between reminders**.
+2. Set **Number of reminder levels**, **Days to pay before the first reminder** and **Days between reminders**.
 3. Tap **Save**.
 
 **Good to know**
@@ -1411,6 +1430,7 @@ You hand the year's invoices and payments to your accountant.
 - DesKilo keeps no double-entry ledger: the files are rebuilt from invoices and payments, and your accountant completes them.
 - A file is blocked until problems in the source are fixed.
 - Some formats note that DesKilo is not certified software in your country.
+- The documents in the year archive are printed with your own invoice template. If the template cannot be read, no archive is saved, and **Try again** starts it once more.
 
 **See also:** [VAT account](help:user.money.vat.account) · [The invoice register](help:user.invoicing.register)
 
@@ -1433,6 +1453,8 @@ Before figures go to your accountant, you see whether a period adds up: what cus
 - **Not checked** means that a part could not be read. It never means that the part is right. Run the check again, or choose a shorter period.
 - **Known and correct** lists what looks unusual and is right, such as a tax that belongs to another month.
 - **Not recorded** beside **Sent to the accountant** means that accounting periods and accounting systems are both switched off. It is a setting, not an error.
+- The check also names an invoice when a closed period holds another amount received than the payments of those days. You decide: reopen the period with a reason and export it again, or have your accountant book the difference in an open period. Too much in the closed period: customers debit, bank credit. Too little: the other way round.
+- A payment you approve after its month was closed is booked on the day of the approval. Its text in the books names the day the money came in.
 - The check only shows. It repairs nothing and books nothing.
 - With several sites, the entries and the exports cover the chosen site only. The other parts cover the whole business.
 

@@ -3,7 +3,7 @@
   "@featureInvoiceCreditNotesTitle": {
     "description": "#4558 feature switch: featureInvoiceCreditNotesTitle"
   },
-  "featureInvoiceCreditNotesDesc": "Corrigez une facture sans mois déjà émise par un avoir : un document numéroté qui cite la facture et les lignes et quantités qu’il crédite, aux prix et à la TVA facturés. Les biens qu’il crédite reviennent au lieu d’où ils sont partis, jamais plus que ce qui est encore chez le client. Désactivé : une facture émise ne peut qu’être marquée comme erronée.",
+  "featureInvoiceCreditNotesDesc": "Corrigez une facture sans mois déjà émise par un avoir : un document numéroté qui cite la facture et les lignes et quantités qu’il crédite, aux prix et à la TVA facturés. Les biens qu’il crédite reviennent en stock ou restent chez le client, jamais plus que ce qui est encore chez le client. Désactivé : une facture émise ne peut qu’être marquée comme erronée.",
   "@featureInvoiceCreditNotesDesc": {
     "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
   },
@@ -20,7 +20,7 @@
       }
     }
   },
-  "invoiceCreditNoteIntro": "Indiquez la quantité à créditer sur chaque ligne. La facture reste telle qu’émise : l’avoir la corrige, à ses prix et à sa TVA, et les biens crédités reviennent en stock.",
+  "invoiceCreditNoteIntro": "Indiquez la quantité à créditer sur chaque ligne. La facture reste telle qu’émise : l’avoir la corrige, à ses prix et à sa TVA.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"
   },
@@ -90,7 +90,7 @@
   "@invoiceCreditNoteRefusedOff": {
     "description": "#4558 the credit note of an issued invoice"
   },
-  "invoiceCreditNoteRefusedOther": "Cette facture ne peut plus être créditée.",
+  "invoiceCreditNoteRefusedOther": "Rien n’a été enregistré pour cet avoir.",
   "@invoiceCreditNoteRefusedOther": {
     "description": "#4558 the credit note of an issued invoice"
   },

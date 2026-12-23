@@ -149,7 +149,7 @@
   "invoiceMatchAction": "Marcar como pagada",
   "invoiceMatchNoteLabel": "Nota",
   "invoiceMatchNoteRequired": "Se requiere una nota.",
-  "invoiceMatchOver": "El miembro pagó {excess} de más.",
+  "invoiceMatchOver": "El cliente pagó {excess} de más.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -159,7 +159,7 @@
   },
   "invoiceMatchCreditNote": "Crear una nota de crédito por el exceso",
   "invoiceMatchForce": "Aceptar de todos modos (justificar)",
-  "invoiceMatchUnder": "El miembro pagó {missing} de menos — aceptar requiere una nota.",
+  "invoiceMatchUnder": "El cliente pagó {missing} de menos — aceptar requiere una nota.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -426,7 +426,7 @@
   "reminderPdfClosing": "Si ya ha pagado, ignore esta carta.",
   "dunningSettingsTitle": "Reglas de recordatorio",
   "dunningLevels": "Número de niveles de recordatorio",
-  "dunningFirstAfterDays": "Días hasta el primer recordatorio",
+  "dunningFirstAfterDays": "Días para pagar antes del primer recordatorio",
   "dunningBetweenDays": "Días entre recordatorios",
   "dunningSaved": "Reglas de recordatorio guardadas.",
   "dunningDueChip": "Recordatorio {level} pendiente",
@@ -724,27 +724,6 @@
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
   },
-  "invoiceRefundLabel": "A reembolsar",
-  "@invoiceRefundLabel": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundButton": "Registrar el reembolso",
-  "@invoiceRefundButton": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundExplain": "Esta nota de crédito significa que el ESPACIO debe {amount} al miembro. Registre el reembolso pagado — el importe se imputa al saldo del miembro y el documento se cierra como Reembolsada.",
-  "@invoiceRefundExplain": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "invoiceRefunded": "Reembolso registrado.",
-  "@invoiceRefunded": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
   "invoiceSummaryToRefund": "{count} por reembolsar · {amount}",
   "@invoiceSummaryToRefund": {
     "description": "Summary strip: open credit notes the workspace still owes (#508/#510)",
@@ -789,6 +768,7 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "Esperando el pago de {name}: {amount} — vence hoy",
   "journeyIssuerMemberPaysOverdue": "{days, plural, one{{name} debe {amount} — {days} día de retraso} other{{name} debe {amount} — {days} días de retraso}}",
   "@journeyIssuerMemberPaysOverdue": {
     "placeholders": {
@@ -870,6 +850,7 @@
       }
     }
   },
+  "journeyMemberPaysToday": "Le toca: pague {amount} — vence hoy",
   "journeyMemberPaysOverdue": "{days, plural, one{Le toca: pague {amount} — {days} día de retraso} other{Le toca: pague {amount} — {days} días de retraso}}",
   "@journeyMemberPaysOverdue": {
     "placeholders": {
@@ -1127,7 +1108,7 @@
   "wizardPaymentsNone": "Ningún pago declarado espera su decisión.",
   "wizardPaymentAccept": "Confirmar",
   "wizardPaymentReject": "Rechazar",
-  "wizardMatchHint": "Una factura está pagada cuando se le concilia un pago real. Las filas con crédito en la cuenta del socio están listas.",
+  "wizardMatchHint": "Una factura está pagada cuando se le concilia un pago real. Las filas con crédito en la cuenta del cliente están listas.",
   "wizardMatchNone": "Todas las facturas están pagadas o cerradas.",
   "wizardMatchPending": "Pendiente de validación",
   "wizardMatchCredit": "Crédito disponible: {amount}",
@@ -1139,7 +1120,7 @@
     }
   },
   "wizardMatchNoCredit": "Aún no hay pago en la cuenta",
-  "wizardCloseHint": "Un socio con varias facturas abiertas puede pagar UNA; a una factura pagada en parte se le puede anular el resto; una nota de crédito se reembolsa. Cada una pasa por la validación.",
+  "wizardCloseHint": "Un cliente con varias facturas abiertas puede pagar UNA; a una factura pagada en parte se le puede anular el resto; una nota de crédito se reembolsa. Cada una pasa por la validación.",
   "wizardCloseNone": "Nada que reagrupar, anular o reembolsar.",
   "wizardSettle": "Reagrupar {count}",
   "@wizardSettle": {
@@ -1150,7 +1131,6 @@
     }
   },
   "wizardWriteoff": "Anular",
-  "wizardRefund": "Reembolsar",
   "wizardSummaryHint": "Lo que hizo esta pasada",
   "wizardTallyIssued": "Facturas emitidas",
   "wizardTallyShared": "PDF compartidos o descargados",

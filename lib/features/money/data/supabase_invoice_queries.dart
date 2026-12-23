@@ -3,7 +3,10 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/pg_code.dart';
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/server_error.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/billing_rules.dart';
 import '../domain/command_receipt.dart';
 import '../domain/invoice_match_row.dart';
@@ -16,6 +19,10 @@ import 'workspace_timezone_read.dart';
 
 /// The payment of a match row, read beside it: the row points at the ledger twice, so the key names which entry.
 const _partPayment = 'ledger_entries!invoice_match_payments_payment_ledger_id_fkey';
+
+/// The request a match row was made with, read beside it: a row without one, or whose request the reader may not see, is
+/// left out.
+const _partRequest = 'events!invoice_match_payments_event_id_fkey!inner';
 
 /// #2591 C1 — the invoice reads, with their own client. The bodies are the
 /// ones that lived in the money repository's part files.
@@ -73,6 +80,22 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
       for (final row in rows)
         (row['payment_ledger_id'] as String, (row['amount_cents'] as num).toInt()),
     ];
+  }
+
+  @override
+  Future<Set<String>> fetchWaitingCreditIds(String workspaceId) async {
+    // Paged to the end: a list cut at the server's cap would offer a credit that waits.
+    final rows = await fetchAllPages(
+      table: 'invoice_match_payments',
+      build: () => _client
+          .from('invoice_match_payments')
+          .select('id, credit_ledger_id, request:$_partRequest(status)')
+          .eq('workspace_id', workspaceId)
+          .not('credit_ledger_id', 'is', null)
+          .eq('request.status', 'pending')
+          .order('id', ascending: true),
+    );
+    return {for (final row in rows) row['credit_ledger_id'] as String};
   }
 
   @override
@@ -149,6 +172,19 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
   }
 
   @override
+  Future<Map<String, List<CreditNoteRefund>>> fetchCreditNoteRefunds(String workspaceId) async => creditNoteRefundsByNote([
+    for (final row in await fetchAllPages(
+      table: 'credit_note_refunds',
+      build: () => _client
+          .from('credit_note_refunds')
+          .select('id, invoice_id, amount_cents, paid_at, created_datetime, way, note, status, by_name')
+          .eq('workspace_id', workspaceId)
+          .order('id', ascending: true),
+    ))
+      creditNoteRefundOf(JsonReader(row, context: 'credit_note_refunds')),
+  ]);
+
+  @override
   Future<Map<String, List<TaxPointPayment>>> fetchInvoiceInstalments(
     String workspaceId,
   ) async {
@@ -196,6 +232,46 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
       },
     );
     return decodeInvoicePreview(raw);
+  }
+
+  @override
+  Future<MonthPreviews> previewMonth({
+    required String workspaceId,
+    required String period,
+    required List<String> memberIds,
+  }) async {
+    final Object? raw;
+    try {
+      raw = await _client.rpc<Object?>(
+        'preview_invoices_v1',
+        params: {
+          'p_workspace_id': workspaceId,
+          'p_period': period,
+          'p_member_ids': memberIds,
+        },
+      );
+    } catch (e, st) {
+      if (serverErrorCode(e) != PgCode.pgrstFunctionNotFound) rethrow;
+      TraceLogger.instance.warn('invoicing', 'this server computes the bills of a month one by one', error: e, stackTrace: st);
+      return _previewOneByOne(workspaceId, period, memberIds);
+    }
+    return decodeMonthPreviews(raw);
+  }
+
+  /// The bills of [memberIds] on an installation that is not updated yet: one request after the other, so that a large
+  /// business does not send all of them at the same moment.
+  Future<MonthPreviews> _previewOneByOne(String workspaceId, String period, List<String> memberIds) async {
+    final bills = <String, InvoicePreview>{};
+    final failed = <String>{};
+    for (final id in memberIds) {
+      try {
+        bills[id] = await previewInvoice(workspaceId: workspaceId, memberId: id, period: period);
+      } on Object catch (e, st) {
+        TraceLogger.instance.warn('invoicing', 'a bill of the month failed', error: e, stackTrace: st);
+        failed.add(id);
+      }
+    }
+    return (bills: bills, failed: failed);
   }
 
   @override

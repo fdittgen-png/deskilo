@@ -28,6 +28,7 @@ import '../invoice_proforma.dart';
 import '../invoice_status.dart';
 import '../report_strings_l10n.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
+import 'credit_notes_off_seam.dart';
 import 'invoice_credit_note_sheet.dart';
 import 'invoice_original_line.dart';
 import 'invoicing_words.dart';
@@ -121,6 +122,8 @@ class InvoiceSummaryCard extends StatelessWidget {
               StatusChip(
                 label: statusWordsOf(l, format, r, status, today),
                 tone: statusToneOf(status.kind),
+                // Due today with a part paid is long: it wraps, never cut.
+                whole: true,
               ),
             ],
           ),
@@ -157,6 +160,19 @@ class InvoiceLinesCard extends StatelessWidget {
 
   final Invoice invoice;
 
+  /// Says that the amounts shown include the tax, in the word of the invoice's
+  /// own tax; null when no line shows more than its price before tax.
+  String? _taxInside(AppLocalizations l) {
+    final inside = invoice.lines.any(
+      (line) => line.amountCents != (line.netCents ?? line.authoritativeNetCents),
+    );
+    if (!inside) return null;
+    // Only a sales-tax document keeps the price before tax on its lines.
+    return invoice.lines.any((line) => line.netCents != null)
+        ? l.invoicePageAmountsWithSalesTax
+        : l.invoicePageAmountsWithVat;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -170,6 +186,12 @@ class InvoiceLinesCard extends StatelessWidget {
         spacing: AppSpacing.sm,
         children: [
           KitLabel(l.invoicePageInvoiced),
+          if (_taxInside(l) case final words?)
+            Text(
+              words,
+              key: const ValueKey('invoice-page-tax-inside'),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           for (final line in invoice.lines)
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -375,7 +397,7 @@ class InvoiceMoreMenu extends ConsumerWidget {
     final r = receivable;
     final matches = ref.watch(invoiceMatchesProvider).value;
     final match = matches?[invoice.id];
-    final all = ref.watch(invoicesProvider).value;
+    final all = ref.watch(shownInvoicesProvider).value;
     final open =
         r != null &&
         r.stage == ReceivableStage.open &&
@@ -386,9 +408,8 @@ class InvoiceMoreMenu extends ConsumerWidget {
     // #4558 -- a credit note corrects an issued standalone invoice while a line has something left; an invoice its
     // credit notes correct is never also cancelled. Until the invoices are read no credit note is offered on a guess,
     // and Cancel stays as before: the server refuses a credited invoice in words.
-    final credit = all != null &&
-        ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoiceCreditNotes) &&
-        creditableLines(invoice, all).isNotEmpty;
+    final credit = all != null && creditableLines(invoice, all).isNotEmpty;
+    final creditOn = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoiceCreditNotes);
     final cancel = open && (all == null || creditNotesOf(invoice, all).isEmpty);
     if (!(open || partly || awaitsReplacement || credit)) return const [];
     return [
@@ -402,8 +423,8 @@ class InvoiceMoreMenu extends ConsumerWidget {
       if (credit)
         (
           'invoice-more-credit-note',
-          l.invoiceCreditNoteAction,
-          () => InvoiceCreditNoteSheet(context, ref, invoice, all).show(),
+          creditOn ? l.invoiceCreditNoteAction : l.creditOffEntry,
+          () => _creditNote(context, ref, all, on: creditOn),
         ),
       if (cancel) ...[
         (
@@ -424,6 +445,19 @@ class InvoiceMoreMenu extends ConsumerWidget {
           () => requestInvoiceWriteoffDialog(context, ref, invoice),
         ),
     ];
+  }
+
+  /// Opens the credit note against [all]; while credit notes are not [on],
+  /// after they were switched on right here.
+  Future<void> _creditNote(
+    BuildContext context,
+    WidgetRef ref,
+    Iterable<Invoice> all, {
+    required bool on,
+  }) async {
+    if (!on && !(await ref.read(creditNotesSwitchOnProvider)?.call(context, ref) ?? false)) return;
+    if (!context.mounted) return;
+    await InvoiceCreditNoteSheet(context, invoice, all).show();
   }
 
   /// The entries in their worded sections; a header has no action.

@@ -359,7 +359,6 @@
   "acctKindMemberReceipt": "Beleg eines Mitglieds",
   "acctKindOther": "Andere Buchung",
   "acctKindReceipt": "Zahlungseingang",
-  "acctKindRefund": "Erstattung",
   "acctKindReimbursement": "Erstattung an ein Mitglied",
   "acctKindSupplierBill": "Lieferantenrechnung",
   "acctKindSupplierCreditNote": "Lieferantengutschrift",
@@ -947,6 +946,7 @@
   "@attentionFileVatReturns": {
     "description": "What needs you: the line for VAT returns saved and not filed"
   },
+  "attentionInvoiceRentals": "{count, plural, one{Die Vermietungen von {count} Kunden abrechnen} other{Die Vermietungen von {count} Kunden abrechnen}}",
   "attentionIssue": "{count, plural, one{Den Monat für 1 Mitglied abrechnen} other{Den Monat für {count} Mitglieder abrechnen}}",
   "@attentionIssue": {
     "description": "#2326: attentionIssue"
@@ -1005,6 +1005,7 @@
   "@attentionRenewAssistantAccess": {
     "description": "What needs you: the line saying my approved assistant access ends soon and should be asked for again"
   },
+  "attentionRentalsUnread": "Die abzurechnenden Vermietungen konnten nicht gelesen werden",
   "attentionReorderStock": "{count, plural, one{{count} Artikel am Meldebestand bestellen} other{{count} Artikel am Meldebestand bestellen}}",
   "@attentionReorderStock": {
     "description": "What needs you: the line for goods at or below their reorder point, to order"
@@ -1022,7 +1023,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
-  "attentionSettleClassPlaces": "{count, plural, one{{count} offener Kursplatz, {amount}} other{{count} offene Kursplätze, {amount}}}",
+  "attentionSettleClassPlaces": "{count, plural, one{{count} offener Platz in Kurs oder Kursreihe, {amount}} other{{count} offene Plätze in Kursen oder Kursreihen, {amount}}}",
   "attentionShareReminders": "{count, plural, one{1 Mahnung von Hand versenden} other{{count} Mahnungen von Hand versenden}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -3645,6 +3646,8 @@
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
   },
+  "billInvoicedSeparately": "Separat in Rechnung gestellt",
+  "billInvoicedSeparatelyHint": "Diese Beträge stehen auf einer eigenen Rechnung. Sie gehören nicht zum Saldo dieses Monats.",
   "billMonthDocuments": "Belege dieses Monats",
   "@billMonthDocuments": {
     "description": "Bill invoice card title when several documents charge the month (#4957)"
@@ -3657,6 +3660,7 @@
   "@billNoPlan": {
     "description": "My finances: said to a member who has no plan"
   },
+  "billOnInvoiceNumber": "Auf Rechnung {number}",
   "billOpenPositions": "Offene Posten",
   "billOutstanding": "Offen",
   "billOverage": "{extra, plural, one{{extra} zusätzlicher halber Tag} other{{extra} zusätzliche halbe Tage}}",
@@ -4252,7 +4256,7 @@
   "@bookingAdminNoLevel": {
     "description": "#3810 booking refusal DKK35: an admin may not assign a whole level here"
   },
-  "bookingAwaitingDecisionKeepsPlace": "Über diese Buchung steht eine Entscheidung aus, daher lässt sich ihr Platz noch nicht ändern.",
+  "bookingAwaitingDecisionKeepsPlace": "Über diese Buchung steht eine Entscheidung aus, daher lassen sich ihr Platz und ihre Zeiten noch nicht ändern.",
   "bookingCheckedInAtUntil": "Auf {space} eingecheckt bis {until}.",
   "@bookingCheckedInAtUntil": {
     "description": "#663 - check-in confirmation naming the space",
@@ -4292,6 +4296,7 @@
   "bookingModeCheckInNow": "Jetzt einchecken",
   "bookingModeReserveAhead": "Zeit reservieren",
   "bookingMoreOptions": "Weitere Optionen",
+  "bookingNextFrom": "Ab {time}: {name}",
   "bookingNoLongerCheckedIn": "Diese Reservierung ist nicht mehr eingecheckt — sie wurde inzwischen ausgecheckt oder abgeschlossen.",
   "bookingNoLongerReserved": "Diese Buchung ist nicht mehr reserviert; ein Check-in ist nicht möglich.",
   "@bookingNoLongerReserved": {
@@ -4468,7 +4473,7 @@
   },
   "bookingSimultaneousLimit": "{count, plural, one{Sie haben in diesem Zeitraum bereits eine Buchung — ein Platz zur Zeit.} other{Sie dürfen {count} Buchungen gleichzeitig halten, und in diesem Zeitraum haben Sie bereits {count}.}}",
   "bookingSpaceChainTaken": "Dieser Platz oder ein Bereich, zu dem er gehört, ist in diesem Zeitraum bereits reserviert.",
-  "bookingSpaceNeedsApprovalNotMoved": "Dieser Raum braucht eine Freigabe: Buchen Sie ihn, statt eine Buchung dorthin zu verlegen.",
+  "bookingSpaceNeedsApprovalNotMoved": "Dieser Raum braucht eine Freigabe: Buchen Sie neu für einen anderen Platz oder für mehr Zeit.",
   "bookingStartedKeepsPlace": "Eine begonnene Buchung behält ihren Platz.",
   "bookingTooLongError": "{minutes, plural, one{Zu lang — eine Buchung dauert höchstens {minutes} Minute.} other{Zu lang — eine Buchung dauert höchstens {minutes} Minuten.}}",
   "@bookingTooLongError": {
@@ -5834,6 +5839,46 @@
   "countryNameUS": "Vereinigte Staaten",
   "countryUnknownRecovery": "Das Land dieses Workspace ({code}) steht nicht in der Liste der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte wählen Sie das Land in den Workspace-Einstellungen.",
   "countryUnsupportedRecovery": "Das Land dieses Workspace ({code}) erfordert eine neuere Version der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte aktualisieren Sie die App.",
+  "courseAsk": "Kursreihe anfragen",
+  "courseAskNote": "Der Betrieb nimmt Ihre Anfrage an oder lehnt sie ab. Nach der Annahme haben Sie an jedem Termin einen Platz.",
+  "courseBook": "Kursreihe buchen",
+  "courseBookFor": "Kursreihe buchen: {amount}",
+  "courseBooked": "Die Kursreihe ist gebucht.",
+  "courseCancel": "Kursreihe stornieren",
+  "courseCancelBody": "Alle noch offenen Termine von {course} werden aufgegeben.",
+  "courseCancelInTime": "Dafür wird nichts geschuldet.",
+  "courseCancelLate": "Nach den Regeln des Betriebs kann der Betrag von {amount} geschuldet bleiben. Hat die Kursreihe begonnen, bleibt er geschuldet.",
+  "courseCancelLatePaid": "Nach den Regeln des Betriebs können die bezahlten {amount} bei ihm bleiben. Hat die Kursreihe begonnen, bleiben sie dort.",
+  "courseCancelPassed": "Die Frist für eine Stornierung ohne Kosten ist abgelaufen: {date}.",
+  "courseCancelUntil": "Bis {date} kann die Kursreihe storniert werden, ohne dass etwas geschuldet wird.",
+  "courseCancelled": "Die Kursreihe ist storniert.",
+  "courseCancelledCredit": "Die Kursreihe ist storniert. Der Betrieb muss das Bezahlte noch zurückgeben.",
+  "courseCancelledKept": "Die Kursreihe ist storniert. Das Bezahlte bleibt beim Betrieb.",
+  "courseCancelledNothing": "Die Kursreihe ist storniert. Dafür wird nichts geschuldet.",
+  "courseCancelledOpen": "Die Kursreihe ist storniert. {amount} bleibt offen, bis der Betrag am Empfang beglichen ist.",
+  "courseCovered": "Was für einzelne Termine bezahlt wurde, deckt die Kursreihe. Mehr ist nicht zu zahlen.",
+  "courseDatesToCome": "{count, plural, one{{count} Termin noch offen} other{{count} Termine noch offen}}",
+  "courseDeducted": "Für einzelne Termine schon bezahlt: {amount}",
+  "courseEvening": "Nur dieser Termin wird aufgegeben. Der Betrag der Kursreihe ändert sich nicht.",
+  "courseForClient": "Für {name}",
+  "courseFormOccurrences": "Anzahl der Termine",
+  "courseFormPrice": "Preis dieser Kursreihe",
+  "courseFormPriceFree": "Für die ganze Kursreihe. Leer gelassen kostet sie nichts, wie ihre Leistung.",
+  "courseFormPriceHelper": "Für die ganze Kursreihe. Leer gelassen kostet sie {price}, den Preis der Leistung.",
+  "courseFormTitle": "Titel der Kursreihe",
+  "courseFormTitleMissing": "Geben Sie der Kursreihe einen Titel.",
+  "courseFree": "Diese Kursreihe kostet nichts.",
+  "courseGivenUp": "Storniert, Betrag noch offen",
+  "courseJoined": "Ein Platz in dieser Kursreihe ist schon vorhanden.",
+  "courseKeep": "Kursreihe behalten",
+  "courseLook": "Kursreihe ansehen",
+  "courseNext": "Nächster Termin: {date}",
+  "courseNoneToCome": "Diese Kursreihe hat keine Termine mehr.",
+  "courseOpen": "{amount} offen",
+  "courseOwed": "Danach offen: {amount}",
+  "courseOwedNote": "Der Betrag wird dem Betrieb geschuldet und bleibt offen, bis er am Empfang beglichen ist.",
+  "coursePaid": "Bezahlt",
+  "coursePriceLine": "Preis der Kursreihe: {amount}",
   "courtesyHint": "Wird auf Dokumenten vor Ihrem Namen gedruckt. „Keine“ druckt nur den Namen.",
   "@courtesyHint": {
     "description": "#912 courtesy title: courtesyHint"
@@ -6065,6 +6110,22 @@
   "createHostUnreadable": "Diese Version kann den Zustand dieses Hosts nicht lesen. Aktualisieren Sie die App und wählen Sie ihn dann erneut.",
   "createHostUnverified": "Ihre Identität kann dort nicht bestätigt werden",
   "createOnHostBanner": "Dieser Space wird auf {host} angelegt.",
+  "creditCheckAction": "Beträge prüfen",
+  "creditCheckAgain": "Es wurde noch nichts ausgestellt. Bitte prüfen Sie die Beträge noch einmal.",
+  "creditCheckChange": "Angaben ändern",
+  "creditCheckChanged": "Die Beträge haben sich inzwischen geändert, es wurde nichts ausgestellt. Bitte prüfen Sie sie erneut.",
+  "creditCheckFailed": "Die Beträge konnten nicht gelesen werden, daher kann noch nichts ausgestellt werden. Bitte versuchen Sie es erneut.",
+  "creditCheckGoodsBack": "Die Ware geht zurück an {places}",
+  "creditCheckGoodsKept": "Der Kunde behält die Ware",
+  "creditCheckGoodsTo": "Die Ware geht an {place}",
+  "creditCheckLines": "Was gutgeschrieben wird",
+  "creditCheckPayBack": "Zurückzuzahlen",
+  "creditCheckStillDue": "Danach noch zu zahlen",
+  "creditCheckTitle": "Gutschrift zu {number} prüfen",
+  "creditGoodsCustomer": "Der Kunde behält sie",
+  "creditGoodsLabel": "Wohin geht die Ware?",
+  "creditGoodsOrigin": "Zurück an ihren Lagerort",
+  "creditGoodsPlace": "Anderer Lagerort",
   "creditMoveAction": "Zu einem anderen Mitglied verschieben",
   "@creditMoveAction": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
@@ -6105,8 +6166,36 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditOffAsk": "Eine Gutschrift berichtigt eine ausgestellte Rechnung und senkt den offenen Betrag. Gutschriften für Ihr Unternehmen einschalten und fortfahren?",
+  "creditOffEntry": "Gutschrift ausstellen (ausgeschaltet)",
+  "creditOffSwitch": "Einschalten und fortfahren",
+  "creditOffTitle": "Gutschriften sind ausgeschaltet",
+  "creditOffWho": "Einschalten kann Gutschriften der Inhaber des Unternehmens oder eine Person mit dem Recht „{right}“.",
+  "creditReasonDamaged": "Beschädigt",
+  "creditReasonHelper": "Der Kunde liest ihn auf der Gutschrift.",
+  "creditReasonHint": "Grund wählen",
+  "creditReasonLabel": "Grund",
+  "creditReasonNote": "Ihr Grund",
+  "creditReasonNoteMissing": "Schreiben Sie den Grund in eigenen Worten.",
+  "creditReasonOther": "Anderer Grund",
+  "creditReasonPriceAgreed": "Preis nachträglich vereinbart",
+  "creditReasonPrinted": "Grund der Gutschrift: {reason}",
+  "creditReasonWrongItem": "Falscher Artikel",
+  "creditRefusedAmount": "Geben Sie einen Betrag über null ein.",
+  "creditRefusedApproval": "Eine zweite Person muss diese Rückzahlung zuerst freigeben.",
+  "creditRefusedBeyond": "Das ist mehr, als noch zurückzuzahlen ist. Prüfen Sie den Betrag erneut.",
+  "creditRefusedClosed": "Dieser Tag liegt in einem abgeschlossenen Zeitraum der Bücher. Wählen Sie einen Tag im offenen Zeitraum.",
+  "creditRefusedDayBefore": "Der Tag der Rückzahlung darf nicht vor der Gutschrift liegen.",
+  "creditRefusedDayFuture": "Der Tag der Rückzahlung darf nicht in der Zukunft liegen.",
+  "creditRefusedGoods": "Wählen Sie, wohin die Ware geht.",
+  "creditRefusedPlace": "Dieser Lagerort nimmt keine Ware auf. Wählen Sie einen anderen aktiven Lagerort.",
+  "creditRefusedReasonLong": "Der Grund ist zu lang. Verwenden Sie höchstens {max} Zeichen.",
+  "creditRefusedWaits": "Eine Rückzahlung dieser Gutschrift wartet bereits auf die Freigabe, oder alles ist zurückgezahlt.",
+  "creditRefusedWay": "Wählen Sie, wie das Geld zurückgezahlt wird.",
   "creditStoryCredited": "Gutschrift {number}: {amount}",
   "creditStoryInvoice": "Zur Rechnung {number}",
+  "creditStoryKeepWaits": "{amount} als Guthaben zu behalten, wartet auf die zweite Freigabe",
+  "creditStoryKept": "{amount} als Guthaben behalten",
   "creditStoryPaidBack": "{amount} zurückgezahlt",
   "creditStoryPayBackWaits": "{amount} zurückzuzahlen, wartet auf die zweite Freigabe",
   "creditStoryToPayBack": "{amount} zurückzuzahlen",
@@ -6578,6 +6667,8 @@
   "demoExampleCoworkingWho": "Als Mitglied eines Coworking-Space",
   "demoExamplePersonal": "Ihre eigenen Buchungen und Rechnungen, in jedem Bereich",
   "demoExamplePersonalWho": "Als Mitglied mehrerer Betriebe",
+  "demoExamplePilates": "Sehen, was ein gemieteter Raum einbringt und kostet",
+  "demoExamplePilatesWho": "Als Buchhalter eines Pilateslehrers",
   "demoExamplePractice": "Die Termine des Tages sehen",
   "demoExamplePracticeWho": "Als Inhaber einer Praxis",
   "demoExampleShop": "Den Bestand finden und zählen",
@@ -7661,7 +7752,7 @@
   "dunningAutomaticHint": "Einmal täglich erhalten Rechnungen, deren erfasste Zahlungsfrist abgelaufen ist, von selbst die nächste Mahnstufe — für den noch offenen Betrag, nie während eine Zahlung geprüft wird oder die Rechnung angehalten ist. Rechnungen ohne erfasste Frist bleiben Ihnen überlassen. Aus: Sie versenden jede Mahnung selbst.",
   "dunningBetweenDays": "Tage zwischen den Mahnungen",
   "dunningDueChip": "Mahnstufe {level} fällig",
-  "dunningFirstAfterDays": "Tage bis zur ersten Erinnerung",
+  "dunningFirstAfterDays": "Tage zum Bezahlen vor der ersten Erinnerung",
   "dunningLevels": "Anzahl der Mahnstufen",
   "dunningSaved": "Mahnregeln gespeichert.",
   "dunningSettingsTitle": "Mahnregeln",
@@ -9050,6 +9141,7 @@
     "description": "Reservation deletion requests (#492)"
   },
   "eventReservationModified": "{actor} hat die Reservierung von {target} geändert",
+  "eventReservationMovedBy": "{actor} hat eine Buchung geändert: {before} ist jetzt {after}",
   "eventRoleDemote": "{actor} beantragt, die Rolle Administrator:in zu entziehen",
   "eventRoleGiven": "{actor} gibt {member} die Rolle {role}",
   "@eventRoleGiven": {
@@ -9242,9 +9334,13 @@
   "eventValidatedBy": "Bestätigt von {name} · {when}",
   "eventValidationStage": "Freigabe {stage} von {required} angefragt",
   "eventValidations": "{current}/{required, plural, one{1 Bestätigung} other{{required} Bestätigungen}}",
+  "eventsDecisionsHidden": "{count, plural, one{{count} weitere Entscheidung, vom Filter verborgen. Alle zeigen} other{{count} weitere Entscheidungen, vom Filter verborgen. Alle zeigen}}",
   "eventsEmpty": "Noch keine Ereignisse.",
   "eventsFilterAll": "Alle",
-  "eventsPendingHeader": "Wartet auf Ihre Bestätigung",
+  "eventsFilterButton": "{count, plural, =0{Filter} one{Filter ({count})} other{Filter ({count})}}",
+  "eventsNewCount": "{count, plural, one{{count} neu} other{{count} neu}}",
+  "eventsPendingHeader": "Zu entscheiden",
+  "eventsWaitingForOthers": "{count, plural, one{Wartet auf andere ({count})} other{Wartet auf andere ({count})}}",
   "expenseCategoriesEmpty": "Noch keine Kategorie.",
   "@expenseCategoriesEmpty": {
     "description": "#4512 expense categories: expenseCategoriesEmpty"
@@ -10051,7 +10147,7 @@
   "@featureInvoiceAddressWindowDesc": {
     "description": "Features screen description for the #869 window-envelope address placement flag"
   },
-  "featureInvoiceCreditNotesDesc": "Korrigieren Sie eine ausgestellte Rechnung ohne Monat mit einer Gutschrift: einem nummerierten Beleg, der die Rechnung und die gutgeschriebenen Zeilen und Mengen nennt, zu den berechneten Preisen und der berechneten Umsatzsteuer. Gutgeschriebene Waren kommen an den Ort zurück, von dem sie abgingen, nie mehr als noch beim Kunden ist. Aus: Eine ausgestellte Rechnung kann nur als fehlerhaft markiert werden.",
+  "featureInvoiceCreditNotesDesc": "Korrigieren Sie eine ausgestellte Rechnung ohne Monat mit einer Gutschrift: einem nummerierten Beleg, der die Rechnung und die gutgeschriebenen Zeilen und Mengen nennt, zu den berechneten Preisen und der berechneten Umsatzsteuer. Gutgeschriebene Waren kommen ins Lager zurück oder bleiben beim Kunden, nie mehr als noch beim Kunden ist. Aus: Eine ausgestellte Rechnung kann nur als fehlerhaft markiert werden.",
   "@featureInvoiceCreditNotesDesc": {
     "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
   },
@@ -10489,6 +10585,8 @@
   "featureServicesDesc": "Leistungskatalog und Verbrauchserfassung.",
   "featureSessionAppointmentsDesc": "Eine Person bucht einen Termin: eine Leistung, eine behandelnde Person oder egal wer, einen Tag und eine der freien Zeiten, berechnet aus den Arbeitszeiten abzüglich dessen, was schon gebucht ist, mit der davor und danach freigehaltenen Zeit. Fragen zwei Personen nach derselben Zeit, bekommt eine sie, der anderen werden die nächsten freien Zeiten angeboten.",
   "featureSessionAppointmentsTitle": "Termine",
+  "featureSessionFreelanceFeesDesc": "Legen Sie fest, was eine freie Lehrkraft je Termin oder je Stunde verdient. Jeden Monat bestätigen Sie eine Abrechnung je Lieferant, und sie wird genau einmal geschuldet, ob die Rechnung vorher oder nachher kommt. Setzt die Lieferantenrechnungen voraus.",
+  "featureSessionFreelanceFeesTitle": "Honorare freier Lehrkräfte",
   "featureSessionNoticesDesc": "Wer eine Einheit gebucht hat, wird im eigenen Konto und per Push informiert: gebucht, eine Erinnerung vor dem Beginn, ein von der Warteliste freigehaltener Platz, eine abgesagte Einheit. Jede Person wählt, ob sie die Buchungsbestätigung und die Erinnerung erhält. Wer eine Einheit leitet, wird informiert, wenn jemand nach der Stornofrist bucht oder storniert und wenn sie mangels Buchungen abgesagt wird.",
   "featureSessionNoticesTitle": "Hinweise zu Einheiten",
   "featureSessionPassesDesc": "Was eine Sitzung bezahlt: Karten, Probestunden, Einzelstunden und Mitgliedschaften, die eine Person hält, von der Buchung in der Reihenfolge verbraucht, die der Betrieb festlegt; eine Karte kann für Daten eingefroren werden.",
@@ -10525,7 +10623,7 @@
   "featureSpaceQrCodesDesc": "Druckbare QR-Karten je Platz, Tisch, Büro und Etage — scannen zum Reservieren oder Einchecken.",
   "featureSpaceRentalDesc": "Vermieten Sie eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unternehmens an einen Rechnungskunden, für eine Dauer in Stunden, Halbtagen, Tagen, Wochen, Monaten oder Jahren oder für eine freie Zeit. Die Buchung hält den Platz, und sein Preis aus der Preisliste des Platzes wird dem Kunden berechnet.",
   "featureSpaceRentalTitle": "Vermietung von Räumen",
-  "featureStandaloneInvoicingDesc": "Einem benannten Kunden noch heute eine erbrachte Leistung oder ein vereinbartes Ergebnis berechnen, mit einzelnen Positionen und ausdrücklichen Daten, ohne Buchung, Abo oder Monat dahinter. Der Server berechnet jeden Betrag; Sie bestätigen eine Vorschau und stellen die Rechnung aus. Aus: Rechnungen werden wie bisher je Mitglied und Monat ausgestellt.",
+  "featureStandaloneInvoicingDesc": "Einem benannten Kunden noch heute eine erbrachte Leistung oder ein vereinbartes Ergebnis berechnen, mit einzelnen Positionen und ausdrücklichen Daten, ohne Buchung, Abo oder Monat dahinter. Damit öffnen Sie auch die Projekte: Zeiten, Verkäufe und Einkäufe der Arbeit für einen Kunden. Der Server berechnet jeden Betrag; Sie bestätigen eine Vorschau und stellen die Rechnung aus. Aus: Rechnungen werden wie bisher je Mitglied und Monat ausgestellt.",
   "@featureStandaloneInvoicingDesc": {
     "description": "#4165 feature switch: featureStandaloneInvoicingDesc"
   },
@@ -11652,6 +11750,16 @@
   "guideHostDone": "Erledigt",
   "guideHostFillField": "Füllen Sie das hervorgehobene Feld aus und verlassen Sie es.",
   "guideHostFillLabel": "Füllen Sie „{label}“ aus und verlassen Sie dann das Feld.",
+  "guideHostGoOnWithout": "Ohne diesen Schritt weiter",
+  "guideHostGoneThrough": "{count, plural, one{Durchgegangen, {count} Schritt ausgelassen.} other{Durchgegangen, {count} Schritte ausgelassen.}}",
+  "@guideHostGoneThrough": {
+    "description": "The end of a guide of which some steps were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guideHostInstruction": "Lesen Sie dies und markieren Sie es als erledigt.",
   "guideHostManual": "Erledigen Sie diesen Schritt selbst und markieren Sie ihn als erledigt.",
   "guideHostManualAt": "Führen Sie diesen Schritt auf „{form}“ aus und markieren Sie ihn dann als erledigt.",
@@ -11670,7 +11778,37 @@
   },
   "guideHostNotOnScreen": "Öffnen Sie die Seite des Schritts und folgen Sie den vorherigen Schritten, um dieses Bedienelement anzuzeigen.",
   "guideHostOpenLabel": "Öffnen Sie „{label}“.",
+  "guideHostOpenRecord": "{kind, select, bill{Öffnen Sie die gemeinte Rechnung.} booking{Öffnen Sie die gemeinte Buchung.} conversation{Öffnen Sie die gemeinte Unterhaltung.} count{Öffnen Sie die gemeinte Zählung.} customer{Öffnen Sie den gemeinten Kunden.} engagement{Öffnen Sie den gemeinten Auftrag.} invoice{Öffnen Sie die gemeinte Rechnung.} item{Öffnen Sie den gemeinten Artikel.} level{Öffnen Sie die gemeinte Etage.} member{Öffnen Sie das gemeinte Mitglied.} movement{Öffnen Sie die gemeinte Bewegung.} order{Öffnen Sie die gemeinte Bestellung.} organisation{Öffnen Sie die gemeinte Organisation.} place{Öffnen Sie den gemeinten Platz.} plan{Öffnen Sie den gemeinten Tarif.} project{Öffnen Sie das gemeinte Projekt.} purchaseOrder{Öffnen Sie die gemeinte Bestellung.} quote{Öffnen Sie das gemeinte Angebot.} report{Öffnen Sie den gemeinten Bericht.} request{Öffnen Sie die gemeinte Anfrage.} session{Öffnen Sie den gemeinten Termin.} step{Öffnen Sie den gemeinten Schritt.} supplier{Öffnen Sie den gemeinten Lieferanten.} till{Öffnen Sie die gemeinte Kasse.} vatReturn{Öffnen Sie die gemeinte Umsatzsteuererklärung.} other{Öffnen Sie den gemeinten Eintrag.}}",
+  "@guideHostOpenRecord": {
+    "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostOpenScreen": "Öffnen Sie den nächsten Bildschirm.",
+  "guideHostPausedBack": "Pausiert: Sie sind wieder in „{business}“. Die Anleitung kann weitergehen.",
+  "@guideHostPausedBack": {
+    "description": "A paused guide, back in the business it belongs to.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "guideHostPausedBusiness": "Pausiert: Diese Anleitung gehört zu „{business}“, Sie sind jetzt in „{current}“. Gehen Sie zurück zu „{business}“, um fortzufahren.",
+  "@guideHostPausedBusiness": {
+    "description": "A guide is paused because another business was opened; both are named.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostPausedFeature": "Pausiert: Der Aufgabenrekorder ist in diesem Workspace ausgeschaltet.",
   "guideHostPausedScope": "Pausiert: Konto oder Workspace hat sich geändert. Die Anleitung geht nur dort weiter, wo sie begann.",
   "guideHostRecovery": "Das wurde abgelehnt. Folgen Sie diesen Schritten und versuchen Sie es dann erneut.",
@@ -11691,6 +11829,7 @@
   "guideHostSkip": "Überspringen",
   "guideHostStatusAcknowledged": "Bestätigt",
   "guideHostStatusDone": "Erledigt",
+  "guideHostStatusPassed": "Nicht gesehen",
   "guideHostStatusPending": "Offen",
   "guideHostStatusSkipped": "Übersprungen",
   "guideHostStatusWaiting": "Wartet",
@@ -11703,9 +11842,51 @@
   "guideHostTitle": "Geführte Aufgabe",
   "guideHostUncertain": "Die Antwort kam nicht an. Prüfen Sie, ob es geklappt hat, bevor Sie es erneut versuchen.",
   "guideHostWaiting": "Auf das Ergebnis wird gewartet …",
+  "guideRecordKind": "{kind, select, bill{Rechnung} booking{Buchung} conversation{Unterhaltung} count{Zählung} customer{Kunde} engagement{Auftrag} invoice{Rechnung} item{Artikel} level{Etage} member{Mitglied} movement{Bewegung} order{Bestellung} organisation{Organisation} place{Platz} plan{Tarif} project{Projekt} purchaseOrder{Bestellung} quote{Angebot} report{Bericht} request{Anfrage} session{Termin} step{Schritt} supplier{Lieferant} till{Kasse} vatReturn{Umsatzsteuererklärung} other{Eintrag}}",
+  "@guideRecordKind": {
+    "description": "The page of one record, named after the kind of record it shows.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "guideStart": "Anleitung starten",
   "guideStartNotRunnable": "Diese Anleitung enthält Schritte, die diese App-Version nicht kennt; sie kann gelesen, aber nicht befolgt werden.",
   "guideStartRefused": "Diese Anleitung kann hier nicht starten: Melden Sie sich an und schalten Sie den Aufgabenrekorder in diesem Workspace ein.",
+  "guideStepsChooseTitle": "Schritte auswählen",
+  "@guideStepsChooseTitle": {
+    "description": "Title of the choice of steps for a guide from a long recording."
+  },
+  "guideStepsChosen": "{chosen, plural, one{{chosen} Schritt ausgewählt} other{{chosen} Schritte ausgewählt}}",
+  "@guideStepsChosen": {
+    "description": "How many steps are chosen for the guide.",
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      }
+    }
+  },
+  "guideStepsNone": "Keine auswählen",
+  "@guideStepsNone": {
+    "description": "Button that clears the choice of steps."
+  },
+  "guideStepsTake": "Anleitung erstellen",
+  "@guideStepsTake": {
+    "description": "Button that makes the guide from the chosen steps."
+  },
+  "guideStepsTooMany": "Diese Aufnahme hat {count, plural, one{{count} Schritt} other{{count} Schritte}}, eine Anleitung nimmt höchstens {max, plural, one{{max} Schritt} other{{max} Schritte}} auf. Wählen Sie aus, welche sie enthält. Die Aufnahme behält alle.",
+  "@guideStepsTooMany": {
+    "description": "Why the steps of a long recording have to be chosen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "handoffAcceptDifferences": "Ich habe die Abweichungen gesehen und sende die Datei damit.",
   "handoffAcceptUnchecked": "Die Datei ohne vollständige Prüfung senden. In der Datei steht das.",
   "handoffAmountOutOfRange": "{number}: eine Summe, die zu groß ist, um exakt übertragen zu werden",
@@ -12677,7 +12858,7 @@
       }
     }
   },
-  "invoiceCreditNoteIntro": "Geben Sie an, wie viel jeder Position gutgeschrieben wird. Die Rechnung bleibt, wie sie ausgestellt wurde: Die Gutschrift korrigiert sie zu ihren Preisen und ihrer Umsatzsteuer, und gutgeschriebene Waren kommen ins Lager zurück.",
+  "invoiceCreditNoteIntro": "Geben Sie an, wie viel jeder Position gutgeschrieben wird. Die Rechnung bleibt, wie sie ausgestellt wurde: Die Gutschrift korrigiert sie zu ihren Preisen und ihrer Umsatzsteuer.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"
   },
@@ -12718,7 +12899,7 @@
   "@invoiceCreditNoteRefusedOff": {
     "description": "#4558 the credit note of an issued invoice"
   },
-  "invoiceCreditNoteRefusedOther": "Diese Rechnung kann nicht mehr gutgeschrieben werden.",
+  "invoiceCreditNoteRefusedOther": "Zu dieser Gutschrift wurde nichts gespeichert.",
   "@invoiceCreditNoteRefusedOther": {
     "description": "#4558 the credit note of an issued invoice"
   },
@@ -13227,13 +13408,13 @@
     }
   },
   "invoiceMatchAction": "Als bezahlt markieren",
-  "invoiceMatchCreditMoved": "Diese Zahlung wurde einem anderen Mitglied zugeordnet und kann diese Rechnung nicht begleichen. Neu laden und eine andere wählen.",
+  "invoiceMatchCreditMoved": "Diese Zahlung wurde einem anderen Kunden zugeordnet und kann diese Rechnung nicht begleichen. Neu laden und eine andere wählen.",
   "invoiceMatchCreditNote": "Gutschrift über den Überschuss erstellen",
   "invoiceMatchForce": "Trotzdem akzeptieren (mit Begründung)",
   "invoiceMatchNoPayments": "Keine registrierte Zahlung zum Abgleich — zuerst erfassen oder bestätigen.",
   "invoiceMatchNoteLabel": "Notiz",
   "invoiceMatchNoteRequired": "Eine Notiz ist erforderlich.",
-  "invoiceMatchOver": "Das Mitglied hat {excess} mehr gezahlt.",
+  "invoiceMatchOver": "Der Kunde hat {excess} mehr gezahlt.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -13254,7 +13435,7 @@
       }
     }
   },
-  "invoiceMatchUnder": "Das Mitglied hat {missing} weniger gezahlt — Akzeptieren erfordert eine Notiz.",
+  "invoiceMatchUnder": "Der Kunde hat {missing} weniger gezahlt — Akzeptieren erfordert eine Notiz.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -13434,6 +13615,14 @@
   "invoiceOriginalsKeeping": "{total, plural, one{Original wird aufbewahrt: {done} von {total}} other{Originale werden aufbewahrt: {done} von {total}}}",
   "invoiceOriginalsKeptNow": "{count, plural, one{Das Original von {count} Rechnung ist aufbewahrt.} other{Die Originale von {count} Rechnungen sind aufbewahrt.}}",
   "invoiceOriginalsNotKeptNow": "{count, plural, one{Das Original einer Rechnung wurde noch nicht aufbewahrt. Die Rechnung ist ausgestellt; ihr Original wird später aufbewahrt.} other{Die Originale von {count} Rechnungen wurden noch nicht aufbewahrt. Die Rechnungen sind ausgestellt; ihre Originale werden später aufbewahrt.}}",
+  "invoicePageAmountsWithSalesTax": "Beträge inkl. Sales Tax",
+  "@invoicePageAmountsWithSalesTax": {
+    "description": "Invoice page, above the lines: the amounts shown include the sales tax of the United States"
+  },
+  "invoicePageAmountsWithVat": "Beträge inkl. MwSt.",
+  "@invoicePageAmountsWithVat": {
+    "description": "Invoice page, above the lines: the amounts shown include the VAT"
+  },
   "invoicePageApprovalRecorded": "Ihre Zustimmung ist erfasst; sie wartet auf die anderen.",
   "@invoicePageApprovalRecorded": {
     "description": "#3587 message after Confirm when the declared payment still waits for other approvers"
@@ -13655,10 +13844,6 @@
   "@invoicePagePdfHint": {
     "description": "#3587 R1-d the document card's line"
   },
-  "invoicePageRefund": "Erstattung erfassen",
-  "@invoicePageRefund": {
-    "description": "#3587 R1-d bottom bar on a credit note"
-  },
   "invoicePageRemainderWrittenOff": "Abgeschlossen · Rest von {amount} abgeschrieben",
   "@invoicePageRemainderWrittenOff": {
     "description": "#3587 R1-d summary of an invoice whose remainder was written off",
@@ -13686,6 +13871,15 @@
       }
     }
   },
+  "invoicePageStoryAccount": "Im Konto von {name}",
+  "@invoicePageStoryAccount": {
+    "description": "Invoice page, story line: the customer has an account and finds the invoice there",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "invoicePageStoryDeclared": "{customer} meldet sie als bezahlt",
   "@invoicePageStoryDeclared": {
     "description": "#3587 R1-d story line",
@@ -13699,9 +13893,17 @@
   "@invoicePageStoryDue": {
     "description": "#3587 R1-d story line"
   },
-  "invoicePageStoryIssued": "Ausgestellt · der Kunde sieht sie in seinem Konto",
-  "@invoicePageStoryIssued": {
-    "description": "#3587 R1-d story line; no e-mail is sent in release 1"
+  "invoicePageStoryMailed": "Per E-Mail gesendet",
+  "@invoicePageStoryMailed": {
+    "description": "Invoice page, story line: the first e-mail with the invoice left"
+  },
+  "invoicePageStoryMailedAgain": "Erneut per E-Mail gesendet",
+  "@invoicePageStoryMailedAgain": {
+    "description": "Invoice page, story line: the last e-mail with the invoice left, after an earlier one"
+  },
+  "invoicePageStoryNotMailed": "Ausgestellt, noch nicht per E-Mail gesendet",
+  "@invoicePageStoryNotMailed": {
+    "description": "Invoice page, first line of the story: issued, and no e-mail left for a customer without an account"
   },
   "invoicePageStoryPaid": "Bezahlt",
   "@invoicePageStoryPaid": {
@@ -13741,6 +13943,20 @@
   "@invoicePageWhatHappened": {
     "description": "#3587 R1-d the story card's label"
   },
+  "invoicePaymentAmount": "Betrag",
+  "invoicePaymentCredit": "{amount} bleibt als Guthaben des Kunden",
+  "invoicePaymentDay": "Tag",
+  "invoicePaymentDayRange": "Wählen Sie einen Tag bis heute.",
+  "invoicePaymentLeaves": "{amount} bleibt offen",
+  "invoicePaymentNote": "Notiz (optional)",
+  "invoicePaymentPaysAll": "Die Rechnung ist bezahlt",
+  "invoicePaymentReceived": "Zahlung erhalten",
+  "invoicePaymentRecorded": "Zahlung erfasst",
+  "invoicePaymentRefused": "Die Zahlung wurde nicht erfasst.",
+  "invoicePaymentTitle": "Zahlung zu {number} erhalten",
+  "invoicePaymentUnknown": "Die Antwort ist nicht angekommen, die Zahlung kann also schon erfasst sein. Speichern Sie sie unverändert erneut: Sie wird nur einmal erfasst.",
+  "invoicePaymentWaits": "Die Zahlung ist erfasst und wartet: Eine zweite Person muss sie noch bestätigen.",
+  "invoicePaymentWay": "Zahlungsart",
   "invoicePdfActivity": "Buchungen & Zahlungen",
   "invoicePdfAnnex": "Anhang — Details",
   "invoicePdfAttendance": "Check-ins",
@@ -13819,27 +14035,6 @@
     "description": "#922 chorus pro: invoicePurchaseOrderHint"
   },
   "invoiceQuickViewIsPreview": "Vorschau — das Original ist das heruntergeladene PDF.",
-  "invoiceRefundButton": "Erstattung erfassen",
-  "@invoiceRefundButton": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundExplain": "Diese Gutschrift bedeutet: der ARBEITSBEREICH schuldet dem Mitglied {amount}. Erfassen Sie die ausgezahlte Erstattung — der Betrag wird gegen das Mitgliedskonto gebucht und das Dokument schließt als Erstattet.",
-  "@invoiceRefundExplain": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "invoiceRefundLabel": "Zu erstatten",
-  "@invoiceRefundLabel": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefunded": "Erstattung erfasst.",
-  "@invoiceRefunded": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
   "invoiceRegisterAllYears": "Alle Jahre",
   "invoiceRegisterAmount": "Betrag",
   "invoiceRegisterCurrency": "Währung",
@@ -14321,6 +14516,7 @@
   "@invoicingSourceReminders": {
     "description": "#3587 a source name"
   },
+  "invoicingSourceRentals": "Die Liste der abzurechnenden Vermietungen",
   "invoicingSourceToInvoice": "Der abzurechnende Monat",
   "@invoicingSourceToInvoice": {
     "description": "#3587 a source name"
@@ -14441,6 +14637,7 @@
     "description": "#3587 status"
   },
   "invoicingSummaryToReview": "{count, plural, =0{nichts zu prüfen} one{1 zu prüfen} other{{count} zu prüfen}}",
+  "invoicingSummaryUnread": "nicht alles gelesen",
   "invoicingTodo": "Zu tun",
   "@invoicingTodo": {
     "description": "#3587 the To do card's heading"
@@ -14803,6 +15000,7 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "Warten auf die Zahlung von {name}: {amount} — heute fällig",
   "journeyIssuerRefunds": "Gutschrift — {amount} an {name} erstatten und erfassen",
   "@journeyIssuerRefunds": {
     "placeholders": {
@@ -14861,6 +15059,7 @@
       }
     }
   },
+  "journeyMemberPaysToday": "Sie sind dran: {amount} zahlen — heute fällig",
   "journeyMemberRefund": "Der Space schuldet Ihnen {amount} — nichts zu zahlen",
   "@journeyMemberRefund": {
     "placeholders": {
@@ -16992,6 +17191,13 @@
   "meMoneyToReceive": "Zu erhalten",
   "meMoneyUnavailable": "Nicht verfügbar: {names}",
   "meMySpaces": "Meine Orte",
+  "meNeedsBusinessesCount": "{count, plural, one{{count} zu entscheiden} other{{count} zu entscheiden}}",
+  "meNeedsBusinessesPartial": "{count, plural, one{Nicht alles, was in {business} wartet, konnte gelesen werden.} other{In {count} Ihrer Unternehmen konnte nicht alles gelesen werden, was wartet.}}",
+  "meNeedsBusinessesSince": "seit {date}",
+  "meNeedsBusinessesToday": "seit heute",
+  "meNeedsBusinessesUnavailable": "Was in Ihren Unternehmen wartet, konnte nicht gelesen werden.",
+  "meNeedsBusinessesYesterday": "seit gestern",
+  "meNeedsVerbOpen": "Öffnen",
   "meNeedsVerbPay": "Bezahlen",
   "meNeedsVerbReply": "Antworten",
   "meNeedsVerbView": "Ansehen",
@@ -17285,9 +17491,31 @@
   "@memberMoneySettled": {
     "description": "#704 - the money section of a member profile"
   },
+  "memberMonthInCredit": "{amount} Guthaben",
+  "@memberMonthInCredit": {
+    "description": "Member page, the running month: more was paid than is owed, the rest is the person's; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "memberMonthInProgress": "Dieser Monat",
   "@memberMonthInProgress": {
     "description": "#704 - the money section of a member profile"
+  },
+  "memberMonthNothingToPay": "Nichts zu zahlen",
+  "@memberMonthNothingToPay": {
+    "description": "Member page, the running month: the person owes nothing and has no credit"
+  },
+  "memberMonthToPay": "{amount} zu zahlen",
+  "@memberMonthToPay": {
+    "description": "Member page, the running month: what the person owes so far; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "memberMoreInvoices": "{count, plural, one{+1 weitere} other{+{count} weitere}}",
   "@memberMoreInvoices": {
@@ -17356,6 +17584,10 @@
   "memberPageGroupBooking": "Buchungsregeln",
   "memberPageGroupMembership": "Mitgliedschaft",
   "memberPageLevelTitle": "Buchungen ganzer Bereiche",
+  "memberPageLoading": "Person wird geladen …",
+  "@memberPageLoading": {
+    "description": "Member page: read aloud while the person is read and grey shapes stand for the name and the picture"
+  },
   "memberPageManageHeading": "Verwalten",
   "memberPageNeverSeen": "Noch nie gesehen",
   "memberPageNext": "Nächste: {label}",
@@ -17695,7 +17927,7 @@
   "moneyOpenInvoicesTitle": "Offene Rechnungen",
   "moneyOverage": "{count, plural, one{Mehrnutzung (1 zusätzlicher halber Tag)} other{Mehrnutzung ({count} zusätzliche halbe Tage)}}",
   "moneyOverdueBanner": "{count, plural, one{1 überfällig} other{{count} überfällig}} — {amount} zu begleichen",
-  "moneyOverdueBy": "{days, plural, =0{Heute fällig} one{Überfällig seit 1 Tag} other{Überfällig seit {days} Tagen}}",
+  "moneyOverdueBy": "{days, plural, one{Überfällig seit 1 Tag} other{Überfällig seit {days} Tagen}}",
   "moneyPayNow": "Jetzt zahlen",
   "moneyPaymentDateLabel": "Zahlungsdatum",
   "moneyPaymentPending": "Zahlung eingereicht — wartet auf Bestätigung.",
@@ -17906,6 +18138,7 @@
   "negotiationItemsHint": "Ein Stückpreis für dieses Mitglied; leer behält den Katalog.",
   "negotiationKeepCurrent": "Aktuelle behalten",
   "negotiationMineColumn": "Meine",
+  "negotiationNotProposed": "Der Vorschlag wurde nicht gesendet. Es gilt weiter, was vereinbart war.",
   "negotiationOccupation": "Auslastung",
   "negotiationOccupationHint": "Der Anteil der Öffnungstage, der monatlich enthalten ist; nach Prüfung auf das Mitglied angewendet.",
   "negotiationOnTariff": "Sie sind auf dem Tarif des Workspace.",
@@ -18041,7 +18274,6 @@
   "noteRefPickInvoice": "Welche Rechnung?",
   "noteRefPickPayment": "Welche Zahlung?",
   "noteRefPickValidation": "Welche Freigabe?",
-  "noteRefRefund": "Erstattung",
   "noteRefReservation": "Reservierung verknüpfen",
   "@noteRefReservation": {
     "description": "Composer chip inserting a reservation reference (#523)"
@@ -18073,6 +18305,13 @@
   "notifGroupByUser": "Mitglied",
   "notifSortByDate": "Nach Datum sortieren",
   "notifUngroup": "Gruppierung aufheben",
+  "notificationsOffBrowser": "Dieser Browser zeigt keine Benachrichtigungen von DesKilo",
+  "notificationsOffBrowserAsk": "Tippen Sie auf Erlauben; der Browser fragt Sie dann einmal.",
+  "notificationsOffBrowserRefused": "Der Browser hat ein Nein bekommen und fragt nicht noch einmal. Öffnen Sie die Einstellungen dieser Seite neben ihrer Adresse und erlauben Sie dort Benachrichtigungen.",
+  "notificationsOffDesktop": "Dieser Computer zeigt keine Benachrichtigungen von DesKilo",
+  "notificationsOffDesktopHint": "Steht DesKilo in den Benachrichtigungs-Einstellungen dieses Computers, erlauben Sie es dort. In der App bleibt alles verfügbar.",
+  "notificationsOffIphone": "Dieses iPhone oder iPad zeigt keine Benachrichtigungen von DesKilo",
+  "notificationsOffIphoneHint": "Erlauben Sie sie unter Einstellungen → Mitteilungen → DesKilo.",
   "notificationsSystemOff": "Android blockiert DesKilo-Benachrichtigungen",
   "notificationsSystemOffHint": "Erlauben Sie sie unter System-Einstellungen → Apps → DesKilo → Benachrichtigungen — das Icon-Badge braucht sie.",
   "numberSequenceCreditNoteUnsaved": "Noch nicht gespeichert: Bis diese Serie gespeichert ist, erhalten Gutschriften Rechnungsnummern.",
@@ -18711,6 +18950,29 @@
   "partyLinkShareHours": "Gehaltene Kurse und ihre Stunden mit {business} teilen",
   "partyLinkTitle": "Eigenes Unternehmen",
   "partyLinksAskedTitle": "Lehrkräfte und Lieferanten",
+  "payBackAccountUnconfirmed": "Es wurde nichts gesendet: Das Konto, das dieses Formular geöffnet hat, konnte nicht bestätigt werden. Schließen Sie das Formular und öffnen Sie es erneut.",
+  "payBackAction": "Zurückzahlen",
+  "payBackAmount": "Betrag",
+  "payBackAmountHelp": "Alles oder ein Teil",
+  "payBackAtMost": "Höchstens {amount} können zurückgezahlt werden.",
+  "payBackDay": "Tag",
+  "payBackDayRange": "Wählen Sie einen Tag vom {day} bis heute.",
+  "payBackDone": "Zurückgezahlt: {amount}",
+  "payBackIntro": "Das Unternehmen schuldet dem Kunden {amount} aus dieser Gutschrift.",
+  "payBackKeepAction": "Als Guthaben behalten",
+  "payBackKeepExplain": "Es fließt kein Geld. Der Betrag kann die nächste Rechnung des Kunden bezahlen.",
+  "payBackKept": "Als Guthaben behalten: {amount}",
+  "payBackLeft": "Danach sind noch {amount} zurückzuzahlen.",
+  "payBackNote": "Notiz (optional)",
+  "payBackNothingLeft": "Danach ist nichts mehr zurückzuzahlen.",
+  "payBackReading": "Die Rückzahlungen werden gelesen…",
+  "payBackRecorded": "{amount} sind erfasst. Ob noch eine zweite Person zustimmen muss, konnte nicht gelesen werden.",
+  "payBackTitle": "Gutschrift {number} zurückzahlen",
+  "payBackUnknown": "Die Antwort ist nicht angekommen, die Rückzahlung kann also schon erfasst sein. Senden Sie sie unverändert erneut: Sie wird nur einmal erfasst.",
+  "payBackUnread": "Was zurückgezahlt wurde und ob eine Rückzahlung auf eine zweite Person wartet, konnte nicht gelesen werden.",
+  "payBackWaits": "Diese Rückzahlung wartet auf eine zweite Person. Sie zählt, sobald sie freigegeben ist.",
+  "payBackWay": "Art der Rückzahlung",
+  "payBackWayCredit": "Als Guthaben für die nächste Rechnung behalten",
   "payConfigConfigured": "Eingerichtet",
   "payConfigIntro": "Geben Sie jeden Zahlungsanbieter ein, den Sie anbieten wollen. Schlüssel werden sicher auf dem Server gespeichert und nie wieder angezeigt.",
   "payConfigNotConfigured": "Nicht eingerichtet",
@@ -18818,6 +19080,7 @@
   "paymentMethodBankTransfer": "Überweisung",
   "paymentMethodCard": "Karte",
   "paymentMethodCash": "Bar",
+  "paymentMethodCheque": "Scheck",
   "paymentMethodLydia": "Lydia",
   "paymentMethodOther": "Sonstiges",
   "paymentMethodPaypal": "PayPal",
@@ -19121,6 +19384,8 @@
   "periodCheckChangedAfterSent": "{number} wurde am {date} geändert, nachdem es gesendet war.",
   "periodCheckClean": "Der Zeitraum geht auf.",
   "periodCheckCleanNotLogged": "Alles, was geprüft werden kann, geht auf. Was an die Buchhaltung ging, wird hier nicht festgehalten.",
+  "periodCheckClosedReceipt": "{number}: Im abgeschlossenen Zeitraum {from} bis {to} stehen {booked} als Zahlungseingang, die Zahlungen dieser Tage ergeben {paid}.",
+  "periodCheckClosedReceiptHelp": "Öffnen Sie diesen Zeitraum wieder und exportieren Sie ihn erneut, oder lassen Sie die Abweichung von {amount} von Ihrer Buchhaltung buchen.",
   "periodCheckClosing": "Offen am Ende",
   "periodCheckCreditDoesNotAddUp": "Geld eines Kunden: Die Bewegungen erklären nicht, was davon übrig ist. {amount} sind ungeklärt.",
   "periodCheckDifferences": "{count, plural, one{1 Abweichung zu klären} other{{count} Abweichungen zu klären}}",
@@ -19615,9 +19880,6 @@
   "planNowButton": "Jetzt",
   "planOccupiedBy": "Besetzt von {name}",
   "planOverageLabel": "Preis pro zusätzlichem Halbtag",
-  "planOverruleDone": "Reservierung entfernt — {name} wurde benachrichtigt.",
-  "planOverruleHint": "{name} und alle Admins werden benachrichtigt.",
-  "planOverruleRemove": "Reservierung entfernen (übersteuern)",
   "planRepeatLabel": "Wiederholen",
   "planReservationsEmpty": "Keine Reservierungen für diesen Tag.",
   "planReserveButton": "Reservieren",
@@ -20313,51 +20575,59 @@
   "projectsAmount": "Verwenden Sie einen positiven Betrag mit höchstens zwei Nachkommastellen",
   "projectsCategoryNotListed": "{category} · keine Kategorie",
   "projectsChangeRefused": "Änderungen konnten nicht bestätigt werden. Prüfen Sie Daten, Berechtigungen und Sätze und aktualisieren Sie dann.",
-  "projectsChooseCategory": "Wählen Sie eine Kategorie",
   "projectsChooseCustomer": "Wählen Sie einen Kunden",
   "projectsChooseProject": "Wählen Sie ein Projekt",
   "projectsChooseStart": "Startzeit wählen",
   "projectsChooseSupplier": "Wählen Sie einen Lieferanten",
   "projectsColPeriod": "Zeitraum",
   "projectsContactsPartial": "Einige Kontakte konnten nicht geladen werden.",
+  "projectsCostHelper": "Die Rechnung des Lieferanten rechnet die MwSt. hinzu.",
   "projectsCreateBothDrafts": "Beide Entwürfe erstellen",
   "projectsCreateDraft": "Entwurf erstellen",
+  "projectsCustomersLoading": "Kunden werden geladen…",
   "projectsDraftUnavailable": "Entwurf nicht verfügbar. Prüfen Sie die ausgestellten Rechnungen.",
   "projectsEditProject": "Projekt bearbeiten",
   "projectsEmpty": "Noch keine Projekte.",
-  "projectsEndHelper": "Optional: eine angegebene Dauer hat Vorrang.",
+  "projectsEndBeforeStart": "Das Ende liegt vor dem Beginn",
   "projectsEntriesOutside": "{count, plural, one{1 Eintrag liegt außerhalb der neuen Daten} other{{count} Einträge liegen außerhalb der neuen Daten}}: Verschieben Sie sie zuerst.",
-  "projectsEntryLine": "{day} {clock} · {minutes} Min.  {supplier}\nNettoverkauf {sale} · Bruttokosten {cost}",
+  "projectsEntryCost": "Kosten {amount}",
+  "projectsEntryCostGross": "Kosten {amount} inkl. MwSt.",
+  "projectsEntryCostOf": "{cost} ({supplier})",
+  "projectsEntrySale": "{time} × {price} = {total}",
   "projectsEntryTitle": "{kind} · {label}",
-  "projectsFieldBudget": "Nettoumsatzbudget (optional)",
-  "projectsFieldCost": "Lieferant brutto",
-  "projectsFieldCostHourly": "Lieferant brutto / h",
-  "projectsFieldDuration": "Dauer (optional)",
-  "projectsFieldDurationUnit": "Einheit der Dauer",
+  "projectsFieldBudget": "Budget ohne MwSt.",
+  "projectsFieldCost": "Kosten ohne MwSt.",
+  "projectsFieldCostHourly": "Kosten ohne MwSt. / h",
+  "projectsFieldDuration": "Dauer",
   "projectsFieldEnd": "Ende",
-  "projectsFieldMinutes": "Minuten",
+  "projectsFieldHours": "Geplante Stunden",
   "projectsFieldName": "Bezeichnung",
   "projectsFieldRole": "Rolle",
-  "projectsFieldSell": "Kunde netto",
-  "projectsFieldSellHourly": "Kunde netto / h",
+  "projectsFieldSell": "Preis ohne MwSt.",
+  "projectsFieldSellHourly": "Preis ohne MwSt. / h",
+  "projectsFieldStart": "Beginn",
   "projectsFieldSupplier": "Lieferant · Deskilo oder extern",
+  "projectsFieldTime": "Zeit",
   "projectsFieldWorkType": "Tätigkeit",
   "projectsGone": "Dieses Projekt existiert nicht mehr.",
-  "projectsHeaderLine": "{customer} · {category} · {starts} → {ends}",
+  "projectsHours": "{hours} h",
+  "projectsHoursMinutes": "{hours} h {minutes} min",
   "projectsInvoice": "Zeit und Verkäufe abrechnen",
   "projectsKindEvent": "Termin",
-  "projectsKindPartner": "Partnerbetrieb",
   "projectsKindProject": "Projekt",
   "projectsKindPurchase": "Einkauf",
   "projectsKindSale": "Verkauf",
   "projectsKindTime": "Zeit",
-  "projectsListLine": "{category} · {customer} · {starts} → {ends}",
   "projectsLogTime": "Als abrechenbare Zeit erfassen",
   "projectsMenu": "Projekte",
+  "projectsMinutes": "{minutes} min",
+  "projectsMore": "Mehr",
   "projectsNew": "Neues Projekt",
+  "projectsNewSupplier": "Neuer Lieferant",
   "projectsNoValue": "—",
   "projectsOpenEnd": "…",
   "projectsOwnWork": "Eigene Arbeit",
+  "projectsPeriod": "{starts} → {ends}",
   "projectsProgress": "Zeit {hours} / {plannedHours} h     Nettoumsatz {sales} / {budget}",
   "projectsRate": "{label} · {rate}/h",
   "projectsRefresh": "Projekte aktualisieren",
@@ -20367,12 +20637,16 @@
   "projectsRequired": "Erforderlich",
   "projectsReviewBill": "Lieferantenrechnung prüfen",
   "projectsReviewInvoice": "Rechnung prüfen",
-  "projectsScheduleEvent": "Termin planen",
+  "projectsScheduleEvent": "Neuer Termin",
   "projectsShowOnCalendar": "Im Kalender zeigen (optional)",
+  "projectsSuppliersLoading": "Lieferanten werden geladen…",
+  "projectsTimeHint": "Zum Beispiel 2 T, 7,5 h, 1:30 oder 90 min",
   "projectsTimeInvalid": "Wählen Sie eine gültige Ortszeit",
+  "projectsTimeRead": "= {time}",
+  "projectsTimeReadDays": "{count, plural, one{{days} Tag} other{{days} Tage}} = {time}",
+  "projectsTimeUnread": "Schreiben Sie die Zeit wie 2 T, 7,5 h, 1:30 oder 90 min",
   "projectsTitle": "Projekte · {currency}",
   "projectsUnavailable": "Projekte nicht verfügbar. Prüfen Sie die Aktualisierung des Bereichs und den Zugriff auf Rechnungen.",
-  "projectsUnitHours": "Stunden",
   "projectsUnitMonths": "Monate",
   "projectsUnitWeeks": "Wochen",
   "projectsUnlimited": "∞",
@@ -21160,6 +21434,7 @@
   "pushAllowAction": "Erlauben",
   "pushCancelledBody": "Eine Reservierung wurde von einem Admin entfernt.",
   "pushCancelledTitle": "Reservierung entfernt",
+  "pushChangedBody": "Eine Ihrer Buchungen wurde geändert.",
   "pushInvoiceIssuedBody": "Eine neue Rechnung wartet auf Sie.",
   "pushMentionBody": "Sie wurden in einer Unterhaltung erwähnt.",
   "pushMessageBody": "Sie haben eine neue Nachricht.",
@@ -21480,6 +21755,10 @@
   "@readStateOffline": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
   },
+  "readStateTooLong": "Dieser Teil hat zu lange gedauert",
+  "@readStateTooLong": {
+    "description": "A part of a page whose read was stopped at the time limit; the button Try again stands beside it"
+  },
   "readinessActor": "Wer: {who}",
   "readinessActorAdministrator": "Eine Datenbankadministration",
   "readinessActorOperator": "Der Serverbetreiber",
@@ -21582,6 +21861,10 @@
   "@recordingPrivacyBadgeHint": {
     "description": "#1514 recording privacy: recordingPrivacyBadgeHint"
   },
+  "recordingPrivacyDocumentRefused": "Nicht, solange der Aufnahmemodus aktiv ist: Das Dokument zeigt die echten Angaben der Person. Laden Sie es herunter, teilen Sie es oder schalten Sie den Aufnahmemodus zuerst aus.",
+  "@recordingPrivacyDocumentRefused": {
+    "description": "Shown when a document would open on the screen while filming mode is on"
+  },
   "recordingPrivacyWriteRefused": "Nicht, solange der Aufnahmemodus aktiv ist: Dieses Formular zeigt eine erfundene Person, und Speichern würde damit die echten Angaben einer Person überschreiben. Schalten Sie den Aufnahmemodus zuerst aus.",
   "@recordingPrivacyWriteRefused": {
     "description": "#1514 recording privacy: recordingPrivacyWriteRefused"
@@ -21601,11 +21884,15 @@
   "recordsLocationTitle": "Wo die Aufzeichnungen aufbewahrt werden",
   "recordsLocationUndeclared": "Vom Betreiber dieser Installation nicht erklärt: Die App nennt keinen Ort",
   "recordsMoreActions": "Weitere Aktionen",
+  "recordsMoreActionsFor": "Weitere Aktionen für {name}",
+  "recordsNotAllRead": "Noch nicht alles gelesen.",
   "recordsPartlyRead": "{loaded, plural, one{1 geladen — noch nicht alles gelesen} other{{loaded} geladen — noch nicht alles gelesen}}",
   "recordsSelectRow": "Diese Zeile auswählen",
   "recordsSelectShown": "{count, plural, one{Den 1 angezeigten auswählen} other{Die {count} angezeigten auswählen}}",
   "recordsSelected": "{count, plural, one{1 ausgewählt} other{{count} ausgewählt}}",
+  "recordsShowAll": "Alle anzeigen",
   "recordsShown": "{count, plural, one{1 angezeigt} other{{count} angezeigt}}",
+  "recordsShownFiltered": "{count, plural, one{{shown} von 1 angezeigt} other{{shown} von {count} angezeigt}} · Filter: {filter} ·",
   "recordsSortBy": "Nach {column} sortieren",
   "recordsTotalOfSelection": "Summe der Auswahl",
   "recordsTotalOfShown": "Summe der angezeigten Zeilen",
@@ -21715,6 +22002,35 @@
   "refusalCounterTenders": "Die Zahlungen begleichen diesen Verkauf nicht genau, oder eine davon wird hier nicht angenommen.",
   "refusalCounterTill": "Die Kasse ist dafür nicht bereit: Öffnen Sie sie zuerst, oder sie ist schon offen oder geschlossen.",
   "refusalCounterUnsupported": "Dieser Vorgang wird für Ihr Land in dem in den Einstellungen erklärten Fall nicht unterstützt: Es wurde nichts nummeriert und nichts angenommen.",
+  "refusalCourseDateFull": "{date} ist voll. Eine Kursreihe wird gebucht, wenn jeder Termin einen Platz hat.",
+  "refusalCourseHeld": "Es fanden schon mehr Termine statt oder sind gebucht.",
+  "refusalCourseHeldCount": "{count, plural, one{1 Termin fand schon statt oder ist gebucht} other{{count} Termine fanden schon statt oder sind gebucht}}: Die Kursreihe hat mindestens so viele.",
+  "refusalCourseMalformed": "Die Kursreihe konnte nicht gelesen werden. Öffnen Sie das Formular erneut.",
+  "refusalCourseNoPass": "Eine Kursreihe wird mit einer Rechnung beglichen, nicht mit einer Karte.",
+  "refusalCourseNotOffered": "Diese Leistung wird nicht als Kursreihe angeboten.",
+  "refusalCourseOccurrences": "Eine Kursreihe hat {min} bis {max, plural, one{{max} Termin} other{{max} Termine}}.",
+  "refusalCourseOfferGone": "Der für Sie am {date} gehaltene Platz wird nicht mehr gehalten.",
+  "refusalCourseOnly": "Dieser Termin wird mit der Kursreihe gebucht: {course}.",
+  "refusalCourseOnlyUnnamed": "Ein Termin einer Kursreihe wird mit der Kursreihe gebucht.",
+  "refusalCoursePrice": "Schreiben Sie den Preis als Betrag oder lassen Sie ihn leer.",
+  "refusalCoursePriceChanged": "Der Preis dieser Kursreihe hat sich geändert. Sehen Sie sie noch einmal an und buchen Sie dann.",
+  "refusalCoursePriceNow": "Diese Kursreihe kostet jetzt {price}. Sehen Sie sie noch einmal an und buchen Sie dann.",
+  "refusalCoursePurchaseRunning": "Ein Termin dieser Kursreihe wird gerade online bezahlt. Versuchen Sie es in ein paar Minuten erneut.",
+  "refusalCourseTitle": "Eine Kursreihe hat einen Titel mit höchstens {max, plural, one{{max} Zeichen} other{{max} Zeichen}}.",
+  "refusalCourseUnknown": "Diese Leistung hat keine solche Kursreihe. Laden Sie den Stundenplan neu.",
+  "refusalCreditAlreadyUsed": "Diese Zahlung kann nicht abgelehnt werden: Ihr Guthaben bezahlt bereits die Rechnung {number}. Machen Sie das zuerst rückgängig.",
+  "@refusalCreditAlreadyUsed": {
+    "description": "Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the reference of that invoice",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalCreditAwaitsApproval": "Dieses Guthaben wartet auf die Genehmigung seiner Zahlung. Genehmigen Sie diese Zahlung zuerst oder lehnen Sie sie ab.",
+  "@refusalCreditAwaitsApproval": {
+    "description": "Refusal DKI12: the credit is what a payment left above its invoice, and that payment still waits for its approval, so the credit pays nothing yet"
+  },
   "refusalCurrencyWithdrawn": "Diese Währung wurde abgeschafft und ist kein gesetzliches Zahlungsmittel mehr. Wählen Sie die heute gültige Währung.",
   "@refusalCurrencyWithdrawn": {
     "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
@@ -21848,7 +22164,7 @@
   "refusalSessionClosedDay": "Das Unternehmen ist an diesem Tag geschlossen.",
   "refusalSessionCompensation": "Eine Entschädigung wird nur auf bezahlte Arrhes gewährt, höchstens in ihrer Höhe, von jemandem, der Rechnungen ausstellt.",
   "refusalSessionConsent": "Nur die Fachkraft selbst kann zustimmen, auf der öffentlichen Seite zu erscheinen.",
-  "refusalSessionCourseSeriesRequired": "Eine Kursreihe kommt mit ihrer Reihe in den Stundenplan.",
+  "refusalSessionCourseSeriesRequired": "Ein Kurs braucht seinen Titel und die Anzahl seiner Termine.",
   "refusalSessionDepositPending": "Sie halten bereits {n, plural, one{1 Termin} other{{n} Termine}} mit unbezahlter Anzahlung. Bezahlen Sie eine Anzahlung oder warten Sie, bis ihre Reservierung endet, um einen weiteren zu buchen.",
   "refusalSessionDepositTooLate": "Diese Zeit ist zu nah, um die Anzahlung vor dem Ende der kostenlosen Stornierung zu bezahlen. Wählen Sie eine spätere Zeit.",
   "refusalSessionDepositUnsupported": "Dieser Termin verlangt eine Anzahlung, und hier kann keine Anzahlung in Rechnung gestellt werden. Buchen Sie eine Leistung ohne Anzahlung oder wenden Sie sich an das Unternehmen.",
@@ -21858,6 +22174,23 @@
   "refusalSessionEngagementNotInForce": "Dieses Tätigkeitsverhältnis ist beendet oder gehört nicht zu dieser Fachkraft",
   "refusalSessionEngagementOverlap": "Diese Person hat zu diesen Daten schon ein Tätigkeitsverhältnis dieser Art",
   "refusalSessionEntryChanged": "Dieser Eintrag des Stundenplans wurde inzwischen geändert: Öffnen Sie ihn erneut.",
+  "refusalSessionFeeBillApproved": "Der Beleg dieser Abrechnung ist bereits genehmigt. Erfassen Sie zuerst eine Gutschrift des Lieferanten dafür, dann verknüpfen Sie die Rechnung",
+  "refusalSessionFeeConfirmed": "Diese Abrechnung ist bestätigt. Berichtigen Sie sie auf der nächsten",
+  "refusalSessionFeeCorrectedElsewhere": "Eine andere offene Abrechnung berichtigt diesen Termin bereits",
+  "refusalSessionFeeEntry": "Prüfen Sie den Betrag, die Daten und den Text",
+  "refusalSessionFeeInvoice": "Wählen Sie eine offene, unbezahlte Rechnung dieses Lieferanten in derselben Währung, die keine andere Abrechnung verwendet",
+  "refusalSessionFeeInvoiceApproved": "Die genehmigte Rechnung dieser Abrechnung kann nicht ausgetauscht werden",
+  "refusalSessionFeeNegative": "Eine Abrechnung kann nicht unter null liegen. Behalten Sie den Abzug für eine spätere, oder bitten Sie den Lieferanten um eine Gutschrift",
+  "refusalSessionFeeNoTeacher": "Für diesen Lieferanten arbeitet keine freie Lehrkraft",
+  "refusalSessionFeeNotFreelance": "Nur freie oder gestellte Lehrkräfte erhalten ein Honorar, nicht Angestellte oder der Inhaber",
+  "refusalSessionFeeNothingToCorrect": "Dieser Termin wurde bereits mit diesem Honorar abgerechnet",
+  "refusalSessionFeeOther": "Das Honorar wurde abgelehnt",
+  "refusalSessionFeePeriod": "Dieser Zeitraum ist noch nicht vorbei",
+  "refusalSessionFeeRuleOverlap": "Eine andere Regel für dieselbe Arbeit gilt bereits an einem dieser Tage. Beenden Sie sie zuerst",
+  "refusalSessionFeeRuleUsed": "Mit dieser Regel wurde eine Abrechnung bestätigt. Beenden Sie sie und legen Sie eine neue an",
+  "refusalSessionFeeSupplierArchived": "Dieser Lieferant ist archiviert. Stellen Sie ihn zuerst wieder her",
+  "refusalSessionFeeToSettle": "Einige Termine dieses Zeitraums sind noch nicht abgeschlossen oder haben keinen Vertrag oder kein Honorar. Klären Sie sie, oder lassen Sie sie für eine spätere Abrechnung",
+  "refusalSessionFeeUnknown": "Das gibt es hier nicht mehr. Öffnen Sie die Honorare erneut und wählen Sie noch einmal",
   "refusalSessionFreezeOverlap": "Diese Daten überschneiden sich mit einer Pause derselben Karte.",
   "refusalSessionFreezePast": "Eine Pause beginnt heute oder später.",
   "refusalSessionFreezeRefused": "Diese Karte kann für diese Daten nicht pausiert werden.",
@@ -22359,6 +22692,22 @@
     "description": "#1922 reminder evidence: reminderStatusUnknown"
   },
   "reminderTitle": "Bald einchecken",
+  "rentOutAndInvoice": "Vermieten und abrechnen",
+  "rentalCancelCredit": "Rechnung gutschreiben",
+  "rentalCancelCreditHint": "Wenn Sie „Rechnung gutschreiben“ wählen, wird zuerst die Reservierung storniert. Danach öffnet sich die Gutschrift, in der diese Vermietung schon eingetragen ist.",
+  "rentalCancelOnInvoice": "Diese Reservierung steht auf Rechnung {number}. Wenn Sie sie stornieren, bleibt die Rechnung unverändert.",
+  "rentalCancelledOnInvoice": "Storniert, auf Rechnung {number}",
+  "rentalLineHint": "Diese Zeile kommt aus der Vermietung und lässt sich hier nicht ändern.",
+  "rentalLinesTakenOff": "{count, plural, one{Die Vermietung wurde vom Dokument genommen: Sie gehört zum vorherigen Kunden.} other{{count} Vermietungen wurden vom Dokument genommen: Sie gehören zum vorherigen Kunden.}}",
+  "rentalOnInvoiceRefused": "{place} vom {day} steht auf Rechnung {number}.",
+  "rentalsCancelledUnread": "Die stornierten Vermietungen, die noch auf einer Rechnung stehen, konnten nicht gelesen werden.",
+  "rentalsDueCount": "{count, plural, one{{count} Vermietung} other{{count} Vermietungen}}",
+  "rentalsDueInvoice": "Abrechnen",
+  "rentalsDueWithVat": "{amount} inkl. MwSt.",
+  "rentalsGone": "{count, plural, one{Eine Vermietung fehlt hier: Sie wurde inzwischen in Rechnung gestellt oder storniert.} other{{count} Vermietungen fehlen hier: Sie wurden inzwischen in Rechnung gestellt oder storniert.}}",
+  "rentalsNoneLeft": "Keine Vermietung wartet mehr auf eine Rechnung: Sie wurden inzwischen in Rechnung gestellt oder storniert.",
+  "rentalsTakeOver": "{count, plural, one{{amount} noch nicht in Rechnung gestellt (1 Vermietung): übernehmen} other{{amount} noch nicht in Rechnung gestellt ({count} Vermietungen): übernehmen}}",
+  "rentalsToInvoiceUnread": "Die noch nicht in Rechnung gestellten Vermietungen konnten nicht gelesen werden.",
   "repartitionAction": "Ausgabe verteilen",
   "repartitionAmount": "Gesamtbetrag",
   "repartitionAmountLabel": "Betrag",
@@ -23487,6 +23836,7 @@
   "@reservationCalendarFileWhen": {
     "description": "#1643 calendar file: reservationCalendarFileWhen"
   },
+  "reservationCancelQuestion": "{what} stornieren?",
   "reservationCancelledSnack": "Reservierung storniert.",
   "reservationChangePlace": "Platz ändern",
   "reservationContextChanged": "Der Arbeitsbereich oder das Konto hat gewechselt, während dies geöffnet war. Es wurde nichts gesendet: Öffnen Sie es erneut.",
@@ -24119,6 +24469,7 @@
       }
     }
   },
+  "roomRentCustomersOpen": "Kann an Kunden vermietet werden",
   "roomRentEdit": "Miete ändern",
   "@roomRentEdit": {
     "description": "#2568 rented rooms"
@@ -24144,6 +24495,8 @@
   "@roomRentFieldCost": {
     "description": "#2568 rented rooms"
   },
+  "roomRentFieldCustomers": "An Kunden vermieten",
+  "roomRentFieldCustomersHelp": "Sie können diesen Raum dann an Ihre Kunden vermieten. Prüfen Sie zuerst Ihren Mietvertrag: Ob der Vermieter das erlaubt, regelt der Vertrag. Der Schalter zeigt den Raum niemandem und lässt niemanden selbst buchen.",
   "roomRentFieldEntryFee": "Gebühr pro Halbtag für {name} (leer: die allgemeine Gebühr)",
   "roomRentFieldFee": "Gebühr pro Halbtag für ein Mitglied (optional)",
   "@roomRentFieldFee": {
@@ -24262,6 +24615,12 @@
   "rosterCannotInvoice": "Diese Stunde kann noch nicht berechnet werden. Es fehlt: {what}.",
   "rosterCharge": "Diese Stunde berechnen",
   "rosterCharged": "{person}: Rechnung {number} ausgestellt, {amount}.",
+  "rosterCourseCannotInvoice": "Diese Kursreihe kann noch nicht berechnet werden. Es fehlt: {what}.",
+  "rosterCourseCharge": "Diese Kursreihe berechnen",
+  "rosterCourseOpen": "Kursreihe: {course} · {price} offen für die ganze Kursreihe",
+  "rosterCourseOwedTitle": "Stornierte Kursreihen, noch offen",
+  "rosterCoursePaid": "Kursreihe: {course} · {paid}",
+  "rosterCourseSettleLost": "Die Antwort ist nicht angekommen: Es ist nicht bekannt, ob diese Kursreihe bezahlt ist. Sie können es gefahrlos erneut versuchen, nichts wird doppelt berechnet.",
   "rosterOpenNoPass": "Keine Karte · {price} offen",
   "rosterOpenTotal": "{count, plural, one{{count} offen} other{{count} offen}} · {amount}",
   "rosterOpenUnpaid": "Nicht bezahlt · {price} offen",
@@ -24479,6 +24838,7 @@
   "searchNothing": "Nichts gefunden für „{query}“.",
   "searchRecent": "Zuletzt geöffnet",
   "searchRecordUnreadable": "Dieser Eintrag lässt sich nicht öffnen: Es gibt ihn nicht, oder Sie dürfen ihn nicht lesen.",
+  "searchTextClear": "Text löschen",
   "seatDayAhead": "Später",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"
@@ -25163,6 +25523,10 @@
   "sessionPlannerEmpty": "Noch keine Räume oder Fachkräfte zum Planen.",
   "sessionPlannerKeptBody": "Jemand hat diese Termine gebucht, daher behalten sie ihre alte Uhrzeit, ihren Raum und ihre Fachkraft. Ändern Sie sie einzeln, wenn sie sich auch ändern sollen.",
   "sessionPlannerKeptTitle": "Gebuchte Termine unverändert",
+  "sessionPlannerLoading": "Die Kurse werden geladen…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerNew": "Neuer Kurs",
   "sessionPlannerNothingToCopy": "Die letzte Woche hat keinen Kurs, den ihr Stundenplan nicht ohnehin wiederbringt.",
   "sessionPlannerOnline": "Online-Kurse",
@@ -25379,6 +25743,24 @@
   "@sessionRoomHireFreeUntilStart": {
     "description": "a room is cancelled for nothing until its reservation starts"
   },
+  "sessionRoomHireHeldCurrency": "Der Preis wurde in einer anderen Währung vereinbart, als der Betrieb jetzt abrechnet. Stellen Sie die Währung des Betriebs zurück, dann rechnen Sie ab.",
+  "@sessionRoomHireHeldCurrency": {
+    "description": "the invoice of a hired room is held back: its price is in another currency"
+  },
+  "sessionRoomHireHeldCustomer": "Für diese Person ist kein Kunde gewählt. Wählen Sie oben den Kunden, dann rechnen Sie ab.",
+  "@sessionRoomHireHeldCustomer": {
+    "description": "the invoice of a hired room is held back: nobody to invoice it to"
+  },
+  "sessionRoomHireHeldService": "Es ist keine Leistung gewählt, als die Raummiete abgerechnet wird. Wählen Sie sie in den Einstellungen unter „{setting}“, dann rechnen Sie ab.",
+  "@sessionRoomHireHeldService": {
+    "description": "the invoice of a hired room is held back: no service; setting is the name of the setting",
+    "placeholders": {
+      "setting": {
+        "type": "String",
+        "description": "the name of the setting, as the settings show it"
+      }
+    }
+  },
   "sessionRoomHireHidden": "Es gilt ein Preis. Ihn lesen die Fachkraft und wer die Finanzen sehen darf.",
   "@sessionRoomHireHidden": {
     "description": "a price applies to a room, and its reader may not read which"
@@ -25415,9 +25797,33 @@
       }
     }
   },
+  "sessionRoomHireInvoiceFailed": "Die Rechnung konnte nicht erstellt werden. Versuchen Sie es noch einmal.",
+  "@sessionRoomHireInvoiceFailed": {
+    "description": "the invoice of a hired room was not made"
+  },
   "sessionRoomHireInvoiceHeld": "Die Rechnung wartet: Es fehlt etwas, das der Betrieb ergänzen muss.",
   "@sessionRoomHireInvoiceHeld": {
     "description": "the invoice of a hired room cannot be made until the business completes something"
+  },
+  "sessionRoomHireInvoiceLost": "Es ist noch nicht bekannt, ob die Rechnung erstellt wurde. Drücken Sie noch einmal „Jetzt abrechnen“: Sie wird nie doppelt erstellt.",
+  "@sessionRoomHireInvoiceLost": {
+    "description": "the answer about the invoice of a hired room never came"
+  },
+  "sessionRoomHireInvoiceNow": "Jetzt abrechnen",
+  "@sessionRoomHireInvoiceNow": {
+    "description": "button: make the invoice of a hired room at once"
+  },
+  "sessionRoomHireInvoiceNowHint": "Erstellt die Rechnung für diese Reservierung sofort.",
+  "@sessionRoomHireInvoiceNowHint": {
+    "description": "what the button Invoice now does"
+  },
+  "sessionRoomHireInvoiceOpen": "Rechnung öffnen",
+  "@sessionRoomHireInvoiceOpen": {
+    "description": "button: open the invoice a hired room is on"
+  },
+  "sessionRoomHireInvoiced": "Diese Reservierung steht auf einer Rechnung.",
+  "@sessionRoomHireInvoiced": {
+    "description": "a hired room is on an invoice whose number its reader is not told here"
   },
   "sessionRoomHireLateNow": "Für eine kostenlose Stornierung ist es zu spät: Stornieren kostet {percent} des Preises.",
   "@sessionRoomHireLateNow": {
@@ -25458,6 +25864,7 @@
   "sessionRoomHoldTaken": "Belegt",
   "sessionRoomHoldWaits": "Wartet auf eine Freigabe",
   "sessionRoomHoldsMine": "Meine Räume diese Woche",
+  "sessionRoomHoldsNone": "An diesem Tag ist kein Raum reserviert.",
   "sessionRoomHoldsTitle": "Reservierte Räume",
   "sessionRoomKind": "Raumart",
   "sessionRoomKindHint": "Wird mit der Raumart einer Leistung verglichen; leer für jede.",
@@ -25708,6 +26115,9 @@
   "settingChoiceCounterCommissioningModeWarn": "Nur warnen",
   "settingChoiceCounterFiscalObligationNone": "Keine Pflicht zu einer Fiskalkasse",
   "settingChoiceCounterFiscalObligationRegister": "Fiskalkasse vorgeschrieben",
+  "settingChoiceSessionsFeeOnConfirmAwait": "Auf die Rechnung der Lehrkraft warten",
+  "settingChoiceSessionsFeeOnConfirmGenerate": "Beleg zur Genehmigung anlegen",
+  "settingChoiceSessionsFeePeriodMonth": "Einen Monat",
   "settingChoiceSessionsJoinModeDirect": "Platz buchen",
   "settingChoiceSessionsJoinModeRequest": "Auf Anfrage",
   "settingChoiceSessionsKeptDepositTreatmentIndemnity": "Per Gutschrift storniert, mit einer nicht steuerbaren Stornoentschädigung",
@@ -25925,7 +26335,7 @@
   "@settingHintDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingHintDunningFirstAfterDays": "Tage nach der Ausstellung, bis eine erste Mahnung vorgeschlagen wird und bis eine Rechnung ohne Zahlungsfrist fällig wird.",
+  "settingHintDunningFirstAfterDays": "Tage nach der Ausstellung, nach denen eine Rechnung ohne Zahlungsfrist fällig ist. Die erste Mahnung wird am Tag danach vorgeschlagen.",
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },
@@ -26099,6 +26509,8 @@
   "settingHintSessionsCheckInOpensMinutes": "Wie viele Minuten vor einer Sitzung das Team und der Eingang Personen erfassen können.",
   "settingHintSessionsClassMaxUnpaidPurchases": "Wie viele Kursplätze mit unbezahlter Karte eine Person gleichzeitig halten darf. Ein weiterer wird abgelehnt, bis einer bezahlt ist oder seine Reservierung abläuft.",
   "settingHintSessionsClassReholdCooldownMinutes": "Wie lange eine Person wartet, bevor sie erneut einen Kurs hält, nachdem eine ihrer unbezahlten Reservierungen abgelaufen ist oder freigegeben wurde. 0 erlaubt es sofort.",
+  "settingHintSessionsFeeOnConfirm": "Sofort einen Beleg zur Genehmigung über den bestätigten Betrag anlegen, oder keinen anlegen und auf die Rechnung der Lehrkraft warten. In beiden Fällen wird das Honorar einmal geschuldet.",
+  "settingHintSessionsFeePeriod": "Der Zeitraum einer Honorarabrechnung. Ein Termin zählt in dem Zeitraum, in dem er nach der Ortszeit des Betriebs beginnt.",
   "settingHintSessionsGuestPurchases": "Jede angemeldete Person kann eine Karte für einen Kurs kaufen, der allen Konten offensteht. Sie bestätigt ihre Angaben für die Rechnung und wird Kunde des Unternehmens, nie Mitglied. Aus: nur Mitglieder.",
   "settingHintSessionsJoinMode": "Wie eine Person an einem Kurs oder einer Kursreihe teilnimmt, deren Leistung keine eigene Art festlegt: durch Buchen eines Platzes oder durch eine Anfrage, die Sie annehmen oder ablehnen. Eine Einheit kann ihre eigene festlegen.",
   "settingHintSessionsKeptDepositTreatment": "Wie eine bezahlte Anzahlung behandelt wird, wenn der Termin nach Ende der kostenlosen Stornierung abgesagt wird oder die Person nicht kommt: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Solange Sie nichts gewählt haben, wird sie erstattet. Stimmen Sie die Wahl mit Ihrer Steuerberatung ab.",
@@ -26179,7 +26591,7 @@
   "settingHintTraceTimingMinMs": "Ein Teil eines Formulars, der kürzer dauerte, wird nicht gespeichert. Die Zeit bis zur Anzeige des Formulars selbst wird immer behalten.",
   "settingHintTraceTimingsBatchMax": "Wie viele Zeiten eine Sendung höchstens enthalten darf. Eine größere Sendung wird verworfen; die App sendet in kleineren Paketen.",
   "settingHintTraceTimingsPerHour": "Wie viele Formularzeiten eine Person in einer Stunde an diese Installation senden darf, über alle ihre Geräte zusammen. Weitere in dieser Stunde werden verworfen, nie zurückgestellt. 0 schaltet Formularzeiten für alle ab.",
-  "settingHintTraceTimingsRetentionDays": "Wie viele Tage diese Installation Formularzeiten aufbewahrt. Ältere werden gelöscht, wenn neue eintreffen.",
+  "settingHintTraceTimingsRetentionDays": "Wie viele Tage diese Installation Formularzeiten aufbewahrt. Ältere werden einmal am Tag gelöscht.",
   "settingHintVatViesEvidenceDays": "Tage, die eine gültige Prüfung der USt-IdNr. aktuell genug bleibt, um auf einer neuen Rechnung als Nachweis zu dienen. Ein kürzerer Wert verlangt früher eine neue Prüfung; er beweist nicht, dass ein Geschäft gültig ist.",
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"
@@ -26303,7 +26715,7 @@
   "@settingLabelDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelDunningFirstAfterDays": "Tage bis zur ersten Mahnung",
+  "settingLabelDunningFirstAfterDays": "Tage zum Bezahlen vor der ersten Mahnung",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
@@ -26477,6 +26889,8 @@
   "settingLabelSessionsCheckInOpensMinutes": "Kurse: Erfassung öffnet (Minuten vorher)",
   "settingLabelSessionsClassMaxUnpaidPurchases": "Kurse: unbezahlte Plätze, die eine Person halten darf",
   "settingLabelSessionsClassReholdCooldownMinutes": "Kurse: Wartezeit, bevor erneut ein Kurs gehalten wird",
+  "settingLabelSessionsFeeOnConfirm": "Honorare: beim Bestätigen einer Abrechnung",
+  "settingLabelSessionsFeePeriod": "Honorare: eine Abrechnung für",
   "settingLabelSessionsGuestPurchases": "Kurse: Karten an Personen verkaufen, die keine Mitglieder sind",
   "settingLabelSessionsJoinMode": "Kurse: Art der Teilnahme",
   "settingLabelSessionsKeptDepositTreatment": "Termine: einbehaltene Anzahlung",
@@ -27011,7 +27425,7 @@
   "setupGrowNumberingNothingTaken": "Nur eine Vorschau: Eine Nummer wird erst beim Ausstellen einer Rechnung vergeben, nie vorher.",
   "setupGrowNumberingPreviewNote": "Ihre nächste Rechnung trägt die Nummer",
   "setupGrowRemindersAuto": "Die App sendet jede Erinnerung einmal täglich von selbst, über den noch offenen Betrag.",
-  "setupGrowRemindersFirst": "Erinnerung 1: {days} Tage nach der Rechnung, sobald ihre Zahlungsfrist abgelaufen ist.",
+  "setupGrowRemindersFirst": "Erinnerung 1: sobald die {days} Tage zum Bezahlen abgelaufen sind.",
   "setupGrowRemindersManual": "Sie senden jede Erinnerung selbst; die App zeigt, wann eine fällig ist.",
   "setupGrowRemindersNext": "Erinnerung {level}: {days} Tage nach der vorherigen.",
   "setupGrowRemindersNoTerms": "Es sind noch keine Zahlungsbedingungen erfasst: Das Schreiben nennt keine.",
@@ -27264,6 +27678,7 @@
   "setupNotificationsEventMemberNote": "Eine Nachricht oder eine Ankündigung",
   "setupNotificationsEventPendingRequest": "Eine Anfrage wartet auf eine Entscheidung",
   "setupNotificationsEventReservationCancelled": "Eine Buchung wurde von jemand anderem entfernt",
+  "setupNotificationsEventReservationChanged": "Eine Buchung wurde von jemand anderem geändert",
   "setupNotificationsLeadFixed": "Die Check-in-Erinnerung erscheint {lead} vor Beginn einer Buchung.",
   "setupNotificationsLineHow": "{audience}: {channels}",
   "setupNotificationsPreviewPlace": "Schreibtisch 4",
@@ -27733,6 +28148,7 @@
   "spaceRentalNoMatch": "Kein Mietobjekt mit diesem Namen.",
   "spaceRentalNoPlaces": "Sie haben noch nichts zu vermieten. Legen Sie zuerst eine Etage in Ihrem Plan an.",
   "spaceRentalOff": "Die Vermietung von Räumen ist in diesem Unternehmen ausgeschaltet.",
+  "spaceRentalOpenRentedRooms": "Gemietete Räume öffnen",
   "spaceRentalOwnFloor": "Es ist unsere eigene Etage",
   "spaceRentalPageHint": "Vermieten Sie einen Raum, eine Etage oder einen ganzen Standort an einen Kunden und sehen Sie den Preis, bevor Sie bestätigen.",
   "spaceRentalPageTitle": "Räume und Vermietung",
@@ -27758,7 +28174,7 @@
   "spaceRentalRepeatTooMany": "{count, plural, one{Höchstens {count} Termin lässt sich auf einmal vermieten.} other{Höchstens {count} Termine lassen sich auf einmal vermieten.}} Wählen Sie einen früheren letzten Tag.",
   "spaceRentalRepeatUntil": "Letzter Tag",
   "spaceRentalRepeats": "Wiederholt sich",
-  "spaceRentalRoomMembersOnly": "{place} liegt auf einer Etage, die Sie von jemand anderem mieten, und ist nur für Mitglieder buchbar. Eine Vermietung an Kunden ist nicht möglich.",
+  "spaceRentalRoomNotOpen": "{place} liegt auf einer Etage, die Sie von jemand anderem mieten, und ist für diesen Kunden nicht offen. Wer die gemieteten Räume verwaltet, kann das ändern.",
   "spaceRentalSeriesDone": "{count, plural, one{{count} Termin} other{{count} Termine}} an {customer} vermietet; der Preis wird je Termin dem Konto belastet.",
   "spaceRentalSeriesLeftOut": "Nicht gebucht, der Platz ist belegt: {dates}",
   "spaceRentalSeriesRefused": "{date}: {reason} Kein Termin wurde gebucht.",
@@ -27908,6 +28324,9 @@
   "@standaloneFieldQuantity": {
     "description": "#4165 standalone invoice composer: standaloneFieldQuantity"
   },
+  "standaloneFieldRental": "diese Vermietung gehört nicht zu diesem Kunden. Entfernen Sie die Zeile",
+  "standaloneFieldRentalCancelled": "diese Vermietung wurde storniert. Entfernen Sie die Zeile",
+  "standaloneFieldRentalTwice": "diese Vermietung steht auch in einer anderen Zeile. Entfernen Sie eine der beiden",
   "standaloneFieldService": "eine Leistung des Katalogs, die angeboten wird",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
@@ -28224,6 +28643,7 @@
       }
     }
   },
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} Halbtag} other{{count} Halbtage}}",
   "standaloneUnitHour": "Stunde",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
@@ -33148,7 +33568,7 @@
   "useCatalogueValidMonths": "gültig {count, plural, one{{count} Monat} other{{count} Monate}}",
   "uxAdvancedSection": "Erweitert",
   "uxAlertsFilterEmpty": "Keine Meldungen entsprechen diesen Filtern.",
-  "uxAttentionSummary": "{updates, plural, one{1 neue Meldung} other{{updates} neue Meldungen}} · {pending, plural, one{1 ausstehende Entscheidung} other{{pending} ausstehende Entscheidungen}}",
+  "uxAttentionSummary": "{pending, plural, one{{pending} zu entscheiden} other{{pending} zu entscheiden}}, {updates, plural, one{{updates} neu} other{{updates} neu}}",
   "@uxAttentionSummary": {
     "placeholders": {
       "updates": {
@@ -34126,6 +34546,7 @@
   "@vatRateNameRequired": {
     "description": "#4659 a VAT rate saved without a name, said under its name field"
   },
+  "vatRateOnDocuments": "Auf Dokumenten: {name}",
   "vatRatePercentField": "Satz %",
   "vatRateRemoveTooltip": "Entfernen",
   "vatRateRowName": "Umsatzsteuersatz {name}",
@@ -34570,7 +34991,7 @@
   "withdrawalsIntro": "Mitteilungen zu online gekauften Karten. Erstattungen laufen außerhalb der App; vermerken Sie hier, was mit dem Geld geschah.",
   "withdrawalsTitle": "Widerrufsmitteilungen",
   "wizardBack": "Zurück",
-  "wizardCloseHint": "Ein Mitglied mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.",
+  "wizardCloseHint": "Ein Kunde mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.",
   "wizardCloseNone": "Nichts zusammenzufassen, abzuschreiben oder zu erstatten.",
   "wizardFinish": "Fertig",
   "wizardIssueAll": "{count, plural, one{1 Rechnung ausstellen} other{{count} Rechnungen ausstellen}}",
@@ -34607,7 +35028,7 @@
       }
     }
   },
-  "wizardMatchHint": "Eine Rechnung ist bezahlt, sobald eine echte Zahlung zugeordnet ist. Zeilen mit Guthaben auf dem Mitgliedskonto sind bereit.",
+  "wizardMatchHint": "Eine Rechnung ist bezahlt, sobald eine echte Zahlung zugeordnet ist. Zeilen mit Guthaben auf dem Kundenkonto sind bereit.",
   "wizardMatchNoCredit": "Noch keine Zahlung auf dem Konto",
   "wizardMatchNone": "Jede Rechnung ist bezahlt oder abgeschlossen.",
   "wizardMatchPending": "Wartet auf Bestätigung",
@@ -34624,7 +35045,6 @@
       }
     }
   },
-  "wizardRefund": "Erstatten",
   "wizardRemindAll": "{count, plural, one{1 Mahnung senden} other{{count} Mahnungen senden}}",
   "@wizardRemindAll": {
     "placeholders": {
@@ -34666,14 +35086,16 @@
     }
   },
   "wizardStepClose": "Abschließen",
-  "wizardStepCompleted": "Abgeschlossen",
+  "wizardStepCompleted": "abgeschlossen",
   "wizardStepIssue": "Ausstellen",
+  "wizardStepOpen": "jetzt geöffnet",
+  "wizardStepOpensAfter": "öffnet sich nach Schritt {number}",
+  "wizardStepPlace": "{step}, Schritt {number} von {total}",
   "wizardStepRemind": "Mahnen",
   "wizardStepReview": "Prüfen",
   "wizardStepSend": "Versenden",
-  "wizardStepSkipped": "Übersprungen — vorgeschlagene Einstellungen",
+  "wizardStepSkipped": "übersprungen, vorgeschlagene Einstellungen",
   "wizardStepSummary": "Zusammenfassung",
-  "wizardStepUnavailable": "Noch nicht verfügbar",
   "wizardSubmitting": "Wird gesendet",
   "wizardSummaryHint": "Was dieser Lauf getan hat",
   "wizardTallyDecided": "Bestätigte oder abgelehnte Zahlungen",
@@ -34966,6 +35388,8 @@
   "workspaceXmlImportReservationsError": "Dieser Workspace hat bereits Reservierungen, daher kann sein Raumplan nicht ersetzt werden. Ein Import ist nur vor der ersten Buchung möglich.",
   "workspaceXmlImportSubtitle": "Einstellungen und Raumplan aus einer exportierten Datei wiederherstellen. Ersetzt den aktuellen Raumplan.",
   "workspaceXmlImportSuccess": "Workspace importiert.",
+  "writeoffAmountDue": "Noch offen, wird abgeschrieben: {amount}",
+  "writeoffAmountUnread": "Der offene Betrag konnte nicht gelesen werden, daher kann noch keine Abschreibung beantragt werden. Bitte versuchen Sie es erneut.",
   "xeroInvoiceAccountCode": "Code des Erlöskontos",
   "xeroInvoiceAccountsIntro": "Xero importiert diese Rechnungen als Entwürfe: Geben Sie sie in Xero frei. Erlöskonto und Steuersätze sind die Ihrer Organisation; übernehmen Sie deren Namen aus Xero.",
   "xeroInvoiceAccountsTitle": "Xero-Export",

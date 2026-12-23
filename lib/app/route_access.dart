@@ -125,6 +125,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/invoices/:id': {_P.viewMyMoney, _P.viewFinances, _P.issueInvoices},
   // #3614 — a customer's page is for who reads the finances or issues.
   '/invoices/customer/:id': {_P.viewFinances, _P.issueInvoices},
+  '/invoices/to-match/:id': {_P.viewFinances, _P.issueInvoices},
   '/invoice-register': {_P.viewMyMoney, _P.viewFinances, _P.issueInvoices},
   '/documents': {_P.viewDocuments, _P.manageDocuments},
   '/library': {_P.viewDocuments, _P.manageDocuments},

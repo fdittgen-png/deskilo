@@ -12,13 +12,11 @@
     "lib/features/money/presentation/customer_statement_print.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/dunning_hold_actions.dart::showTask>_DunningHoldDialog": 1,
     "lib/features/money/presentation/engagements/engagement_invoice_link.dart::showTask>_EngagementLinkDialog": 1,
-    "lib/features/money/presentation/invoice_actions.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/invoice_email_actions.dart::showAppDialog>inline": 2,
     "lib/features/money/presentation/invoice_followup_actions.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/invoice_followup_actions.dart::showTask>inline": 1,
     "lib/features/money/presentation/invoice_original_document.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/invoice_pdf_actions.dart::showAppDialog>inline": 1,
-    "lib/features/money/presentation/invoicing/invoice_credit_note_sheet.dart::showAppFormSheet>inline": 1,
     "lib/features/money/presentation/invoicing/invoicing_home_screen.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/invoicing/reminder_queue_mail.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/orders/order_page_parts.dart::showAppDialog>_CancelDialog": 1,
@@ -38,7 +36,6 @@
     "lib/features/money/presentation/screens/money_payment_sheets.dart::showTask>RecordPaymentSheet": 1,
     "lib/features/money/presentation/screens/payment_term_profiles_screen.dart::showScopedFormSheet>inline": 1,
     "lib/features/money/presentation/screens/purchase_approvals_desk.dart::showTask>_Outcomes": 1,
-    "lib/features/money/presentation/screens/service_categories_screen.dart::showScopedFormSheet>inline": 1,
     "lib/features/money/presentation/screens/service_fulfilment_screen.dart::showAppDialog>_ReasonDialog": 1,
     "lib/features/money/presentation/screens/supplier_contact_roles_screen.dart::showScopedFormSheet>inline": 1,
     "lib/features/money/presentation/screens/till_board_list.dart::showAppDialog>inline": 1,
@@ -56,7 +53,6 @@
     "lib/features/money/presentation/till_drawer/cash_entry_sheet.dart::showAppFormSheet>_EntryForm": 1,
     "lib/features/money/presentation/till_drawer/cash_reasons_screen.dart::showAppFormSheet>inline": 1,
     "lib/features/money/presentation/till_drawer/close_sheet.dart::showAppDialog>inline": 1,
-    "lib/features/money/presentation/till_drawer/close_sheet.dart::showAppFormSheet>inline": 1,
     "lib/features/money/presentation/till_drawer/day_report_view.dart::showAppDialog>DayReportA4Button": 1,
     "lib/features/money/presentation/till_drawer/open_sheet.dart::showAppFormSheet>DenominationFields": 1,
     "lib/features/money/presentation/till_drawer/till_categories_screen.dart::showAppFormSheet>inline": 1,
@@ -86,7 +82,6 @@
     "lib/features/money/presentation/widgets/asset_valuations_sheet.dart::showAppSheet>_RowsView": 1,
     "lib/features/money/presentation/widgets/bank_batch_dialog.dart::showAppDialog>_BankBatchDialog": 1,
     "lib/features/money/presentation/widgets/bank_batch_dialog.dart::showAppDialog>inline": 1,
-    "lib/features/money/presentation/widgets/bank_csv_mapping_sheet.dart::showAppFormSheet>inline": 1,
     "lib/features/money/presentation/widgets/bank_import_flow.dart::showAppDialog>_BankAccountDialog": 1,
     "lib/features/money/presentation/widgets/bank_import_flow.dart::showAppDialog>_BankFormatDialog": 1,
     "lib/features/money/presentation/widgets/bank_import_preview_flow.dart::showScopedFormSheet>inline": 1,
@@ -175,6 +170,8 @@
     "lib/features/money/presentation/widgets/vat_change_by_law_task.dart::showAppFormSheet>inline": 1
   },
   "excluded": {
+    "lib/features/money/presentation/invoicing/invoice_credit_note_sheet.dart::showScopedFormSheet>inline": "both steps are opened from the invoice's More menu and walked in test/features/money/invoice_credit_note_sheet_test.dart",
+    "lib/features/money/presentation/invoicing/invoice_payment_sheet.dart::showScopedFormSheet>inline": "opened from the invoice's main button Payment received and walked in test/features/money/invoice_payment_received_test.dart",
     "lib/features/money/presentation/widgets/period_check_panel.dart::showAppDateRangePicker>inline": "private to the panel and opened by its button: test/features/money/period_check_test.dart opens it, reads the period and the days it offers, closes it and runs the check"
   }
 }

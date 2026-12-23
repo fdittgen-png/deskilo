@@ -1,0 +1,9 @@
+{
+  "@@locale": "it",
+  "rosterCourseOpen": "Corso: {course} · {price} da pagare per l'intero corso",
+  "rosterCoursePaid": "Corso: {course} · {paid}",
+  "rosterCourseCharge": "Addebita questo corso",
+  "rosterCourseOwedTitle": "Corsi annullati, ancora da pagare",
+  "rosterCourseSettleLost": "La risposta non è arrivata: non si sa se questo corso è pagato. Può riprovare, nulla viene addebitato due volte.",
+  "rosterCourseCannotInvoice": "Questo corso non può ancora essere fatturato. Manca: {what}."
+}

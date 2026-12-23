@@ -42,6 +42,9 @@ abstract final class MoneyHelpAnchor {
   /// #4558 — the credit note of an issued invoice without a month, and how it differs from marking it erroneous.
   static const moneyInvoiceCreditNote = 'user.money.invoices.credit-note';
 
+  /// Paying a credit note back: whole, in parts, or kept as credit for the next invoice.
+  static const moneyPayBack = 'user.money.invoices.pay-back';
+
   /// #4166 — the customer quotes: an offer to a billing customer, sent and amended as revisions.
   static const moneyQuotes = 'user.money.quotes';
   static const moneyOrders = 'user.money.orders'; // #4623 — the sales orders: taken, confirmed, amended, never an invoice

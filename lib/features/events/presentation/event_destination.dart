@@ -2,6 +2,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/navigation/list_detail_route.dart';
+import '../../../core/navigation/record_addresses.dart';
 import '../../../core/navigation/routes.dart';
 import '../domain/party_roles_from_json.dart';
 import '../domain/session_notice_from_json.dart';
@@ -54,6 +56,7 @@ String? eventDestination(WorkspaceEvent event) =>
 /// What tapping the row of [event] does: opens [eventDestination], if any.
 VoidCallback? eventTap(BuildContext context, WorkspaceEvent event) =>
     switch (eventDestination(event)) {
+      final to? when namesRecord(to) => () => openRecordFrom(context, to),
       final to? => () => context.push(to),
       null => null,
     };

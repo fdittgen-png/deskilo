@@ -55,8 +55,9 @@ Push is sent only for the five lines marked "push" below. Every other event (a b
 
 | Source | Event | Who is told | Channel | What the member can change |
 |---|---|---|---|---|
-| Validation rules | A request needs a confirmation | The people the rule names (feed, **Waiting for your confirmation**); the push goes only to the member the request is about, never to the person who made it, so validators are pushed only when they are that member. Text: "Someone needs your confirmation." | Feed, bell; push | Switch push off on the device |
-| Reservations | An administrator removes or overrules a booking | The member displaced, and every active administrator and owner except the one who acted. Text: "A reservation was removed by an admin." | Feed; push | Switch push off on the device |
+| Validation rules | A request needs a confirmation | The people the rule names (feed, **To decide**); the push goes only to the member the request is about, never to the person who made it, so validators are pushed only when they are that member. Text: "Someone needs your confirmation." | Feed, bell; push | Switch push off on the device |
+| Reservations | An administrator cancels somebody else's booking | The member displaced, and every active administrator and owner except the one who acted. Text: "A reservation was removed by an admin." | Feed; push | Switch push off on the device |
+| Reservations | Whoever manages reservations changes the place or the times of somebody else's booking | The member who holds it. Text: "One of your bookings was changed." | Feed; push | Switch push off on the device |
 | Payment reminders | An invoice is past its term and a reminder level falls due | The member the invoice is for. An owner's own invoice reaches the owner. Text: "A payment reminder is waiting for you." | Feed alert; push | Switch push off on the device |
 | Member notifications | A new message | Direct message: the recipient. Group: the participants except the sender. A conversation muted by a member stays silent for that member. Text: "You have a new message." | Messages, bell; push | Mute, pin or archive a conversation; switch push off |
 | Message mentions | A group message names someone | The people named, even in a muted conversation. Text: "You were mentioned in a conversation." | Messages; push | Switch push off |
@@ -121,7 +122,7 @@ Push does not come with the app by itself. If you run your space on the shared r
 - Without steps 1 to 4, nothing is pushed, whatever the switches say. The feed, the bell and the messages still work.
 - The detailed checklist is for the operator: see [Platforms](help:user.advanced.platforms) and [Your own server](help:user.advanced.own-server).
 - Push text never carries a name or a time: this is deliberate, for privacy.
-- Pair the push secret on each installation: store the same private random value in Vault as `deskilo_push_shared_secret` first, then as `PUSH_SHARED_SECRET` for the push function. Test a message and a reminder after pairing. Without the secret, the push function accepts only the service credential, so messages and reminders are not sent until the secret is paired. Never copy the secret into the app or the setup XML.
+- Pair the push secret on each installation: store the same private random value in Vault as `deskilo_push_shared_secret` first, then as `PUSH_SHARED_SECRET` for the push function. Test a message and a reminder after pairing. Without the secret, the push function accepts only the service credential, so no push copy of a message or a reminder is sent until the secret is paired. The messages and reminders themselves arrive in the feed, the bell and the message list. Never copy the secret into the app or the setup XML.
 
 **See also:** [Push notifications on this device](help:user.privacy.push)
 
@@ -164,7 +165,7 @@ Do this in a test space (see [a safe dry run](help:setup.money.dry-run)). You ne
 
 1. Message: from the member account, write to the owner in [Messages](app:/me?tab=messages). On the owner account, the bell counts it and the conversation shows unread. Open it: the member's message shows a read receipt.
 2. Mention: in a group conversation, name the owner (the mentions feature of messaging must be on). If push is set up, the owner's phone shows "You were mentioned in a conversation."
-3. Decision: as the member, ask to delete a past booking (the **Booking deletion requests** feature must be on). The owner sees it under **Waiting for your confirmation** in [Events](app:/events); answer it and watch the member's feed change.
+3. Decision: as the member, ask to delete a past booking (the **Booking deletion requests** feature must be on). The owner sees it under **To decide** in [Events](app:/events); answer it and watch the member's feed change.
 4. Removal: as the owner, remove a future booking of the member. The member's feed shows it, and a phone with push shows "A reservation was removed by an admin."
 5. Reminder: as the member, book a place that starts in about 20 minutes (a booking starting in under 15 minutes gets no reminder). About 15 minutes before it starts, the member's phone shows the check-in reminder.
 6. Payment reminder: with **Payment reminders** on, switch **Automatic reminders** on in the reminder rules with a short first-reminder delay, issue a trial invoice that has a payment term, wait past the delay, then open Finances as an owner or co-owner; the member's feed shows the alert.

@@ -1,6 +1,6 @@
 {
   "@@locale": "fr",
-  "eventsPendingHeader": "En attente de votre confirmation",
+  "eventsPendingHeader": "À décider",
   "eventAccept": "Accepter",
   "eventReject": "Refuser",
   "eventDecidedAccepted": "Accepté : {what}",
@@ -13,6 +13,7 @@
   "eventTypeAdjustment": "Ajustement",
   "eventReservationCreated": "{actor} a réservé {target}",
   "eventReservationModified": "{actor} a modifié la réservation de {target}",
+  "eventReservationMovedBy": "{actor} a modifié une réservation : {before} devient {after}",
   "eventReservationCancelled": "{actor} a annulé la réservation de {target}",
   "eventPaymentSubmitted": "{actor} a enregistré un paiement de {amount}",
   "eventExpenseSubmitted": "{actor} a soumis une dépense de {amount}",
@@ -20,6 +21,7 @@
   "pushPendingBody": "Quelqu'un attend votre confirmation.",
   "pushCancelledTitle": "Réservation retirée",
   "pushCancelledBody": "Une réservation a été retirée par un admin.",
+  "pushChangedBody": "Une de vos réservations a été modifiée.",
   "eventTypeReservationDelete": "Suppression de réservation",
   "@eventTypeReservationDelete": {
     "description": "Reservation deletion requests (#492)"
@@ -130,5 +132,9 @@
   "eventOutcomeRejected": "Refusé",
   "eventOutcomeWithdrawn": "Retiré",
   "eventLineForSubject": "{line} pour {name}",
-  "eventLineRepeated": "{line} ×{count}"
+  "eventLineRepeated": "{line} ×{count}",
+  "eventsWaitingForOthers": "{count, plural, one{En attente d'autres personnes ({count})} other{En attente d'autres personnes ({count})}}",
+  "eventsNewCount": "{count, plural, one{{count} nouveauté} other{{count} nouveautés}}",
+  "eventsFilterButton": "{count, plural, =0{Filtrer} one{Filtrer ({count})} other{Filtrer ({count})}}",
+  "eventsDecisionsHidden": "{count, plural, one{{count} autre décision, masquée par le filtre. Tout afficher} other{{count} autres décisions, masquées par le filtre. Tout afficher}}"
 }

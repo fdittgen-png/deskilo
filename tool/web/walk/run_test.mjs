@@ -6,11 +6,12 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { amountText, appDriver, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
+import { askedOf, countOf, heaviest, together } from './calls.mjs';
 import { assertLocal, endOf, failureReport, faultsOf, fixedWords, messageIn, stackOf, verdictOf, wordsFrom } from './guard.mjs';
 import { Person } from './person.mjs';
 import { measureForm, sizeFaults, sizeLines, sizesVerdict } from './sizes.mjs';
 import { lineOf, redOf, resultIn, tableOf } from './summary.mjs';
-import { arrive, enterBusiness } from './ways.mjs';
+import { arrive, costOf, enterBusiness, visitOverview } from './ways.mjs';
 
 const run = path.join(path.dirname(fileURLToPath(import.meta.url)), 'run.mjs');
 let passed = 0;
@@ -237,6 +238,9 @@ await test('a control is found by its whole name first, by the name of a field w
   assert.deepEqual(controlOf(order.slice(0, 1), 'Deliver', { exact: true }), []);
   const talked = [node('Overview of Stock', 0, { role: 'cell' }), node('More', 0), node('Stock and its places', 50, { role: 'cell' }), node('More', 50)];
   assert.deepEqual(controlOf(talked, 'More', { beside: 'Stock' }).map((n) => n.y), [50]);
+  const listed = [node('Customers', 0, { role: 'switch' }), node('Customers', 0, { role: 'checkbox' }), node('Customers', 900)];
+  assert.deepEqual(controlOf(listed, 'Customers', { opens: true }).map((n) => n.y), [900]);
+  assert.deepEqual(controlOf(listed.slice(0, 2), 'Customers', { opens: true }), []);
   const tall = [node('Sales', 260, { role: 'cell', height: 105 }), node('More', 261, { height: 35 }), node('More', 370)];
   assert.deepEqual(controlOf(tall, 'More', { beside: 'Sales' }).map((n) => n.y), [261]);
 });
@@ -432,6 +436,22 @@ await test('after a choice the driver waits until the list has gone and the form
   assert.equal(now, 'form');
 });
 
+await test('a form that is still opening is waited for before the choice', async () => {
+  const menu = node('Billing customers', 700);
+  const nodesOf = { opening: [menu], form: [node('Customer', 100), menu], list: [node('Librairie Sillage', 300)] };
+  let now = 'opening';
+  let looks = 0;
+  const clicked = [];
+  const page = {
+    evaluate: async () => { if (now === 'opening' && ++looks > 3) now = 'form'; return nodesOf[now]; },
+    waitForTimeout: async () => {},
+    mouse: { click: async (x, y) => { clicked.push(y); now = now === 'form' ? 'list' : 'form'; } },
+  };
+  await appDriver(() => page).choose('Customer', 'Librairie Sillage');
+  const middle = (at) => at.y + at.height / 2;
+  assert.deepEqual(clicked, [middle(nodesOf.form[0]), middle(nodesOf.list[0])]);
+});
+
 await test('a button at work is known by what turns beside "Cancel", and a page that stands still is not at work', async () => {
   const clips = [];
   const page = (turns) => {
@@ -479,6 +499,43 @@ await test('the table of the night tells green, marked, unstable and red apart, 
   const table = tableOf([lineOf('start', small, small)], [small]);
   assert.match(table, /\| start \| red \| size of its forms \|/);
   assert.match(table, /- 390x844 outside the window: "Save" stands from 300 to 426 -- in "New &#124; room"/);
+});
+
+await test('the calls of a journey are kept by name with their times; one the time limit stopped is named with its step', () => {
+  const call = (path, ms, more = {}) => ({ step: 'saves the match', at: 0, ms, method: 'POST', path, status: 200, ...more });
+  const limit = { status: 500, says: 'canceling statement due to statement timeout' };
+  const owner = { who: 'owner', calls: [call('/rest/v1/rpc/book', 30), call('/rest/v1/members', 10), call('/rest/v1/rpc/match', 8000, limit)] };
+  const guest = { who: 'guest', calls: [call('/rest/v1/rpc/book', 50), call('/auth/v1/token', 5), call('/rest/v1/rpc/book', 30000, { staged: true })] };
+  const asked = askedOf([owner, guest]);
+  assert.deepEqual(asked, {
+    times: { 'rpc/book': [30, 50], members: [10], 'rpc/match': [8000], 'auth/token': [5] }, stopped: ['rpc/match, owner saves the match'],
+  });
+  assert.equal(countOf(asked), 5);
+  const night = together([asked, undefined, askedOf([guest])]);
+  assert.deepEqual([countOf(night), night.stopped.length], [7, 1]);
+  assert.deepEqual(heaviest(night, 2), [{ name: 'rpc/match', calls: 1, within: 8000, all: 8000 }, { name: 'rpc/book', calls: 3, within: 50, all: 130 }]);
+  const table = tableOf([], [{ asked }, resultIn('/nowhere', 'start')]);
+  assert.match(table, /5 calls, 1 stopped by the time limit/);
+  assert.match(table, /\| rpc\/match \| 1 \| 8\.0 s \| 8\.0 s \|/);
+  assert.match(table, /- stopped: rpc\/match, owner saves the match/);
+  assert.doesNotMatch(tableOf([], []), /Calls to the server/);
+});
+
+await test('a visit to the Overview is counted whole, and too many calls or none are a fault', async () => {
+  assert.deepEqual(costOf([]), { calls: 0, seconds: 0, asked: '' });
+  const [members, book] = ['/rest/v1/members', '/rest/v1/rpc/book'];
+  assert.deepEqual(costOf([{ at: 1000, ms: 300, path: members }, { at: 1200, ms: 2140, path: book }, { at: 1100, ms: 50, path: book }]),
+    { calls: 3, seconds: 2.3, asked: '2 book, members' });
+  const visit = async (made) => {
+    const person = { calls: [{ at: 0, ms: 9000 }], step: async (words, act) => {
+      if (words === 'opens the Overview') person.calls.push(...Array.from({ length: made }, (_, i) => ({ at: 10000 + i, ms: 5, path: '/rest/v1/rpc/book' })));
+      else await act();
+    } };
+    return visitOverview(person, (key) => key).then(() => 'well', (e) => e.message);
+  };
+  assert.equal(await visit(99), 'well');
+  assert.equal(await visit(100), 'expected from 1 to 99 calls, seen 100 calls');
+  assert.equal(await visit(0), 'expected from 1 to 99 calls, seen 0 calls');
 });
 
 console.log('browser walk: ' + passed + ' cases passed');

@@ -17,6 +17,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/content_range.dart';
+
 StockRpc _rpc(http.Response Function(http.Request) answer) => StockRpc(
   SupabaseClient(
     'http://localhost',
@@ -118,8 +120,8 @@ void main() {
   });
 
   // #4401 -- a configuration list is read page by page and refused past the cap, never cut; a list that grows with
-  // the business is read page by page to its end, however long; both end on an empty page, never on the server's
-  // own row cap.
+  // the business is read page by page to its end, however long; both end with the last row counted, never at the
+  // server's own row cap.
   SupabaseClient pagedClient(int total, {List<Uri>? asked}) => SupabaseClient(
     'http://localhost',
     'anon',
@@ -129,7 +131,7 @@ void main() {
       final limit = int.parse(request.url.queryParameters['limit']!);
       final n = (total - offset).clamp(0, limit);
       return http.Response(jsonEncode([for (var i = 0; i < n; i++) {'id': '${offset + i}'}]), 200,
-          headers: {'content-type': 'application/json'}, request: request);
+          headers: {'content-type': 'application/json', ...contentRange(n, offset: offset, total: total)}, request: request);
     }),
     authOptions: const AuthClientOptions(autoRefreshToken: false),
   );

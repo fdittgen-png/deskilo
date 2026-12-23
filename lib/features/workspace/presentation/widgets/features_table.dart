@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/kit/records_table.dart';
+import '../../../../core/ui/mouse_presence.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_process.dart';
@@ -25,6 +26,7 @@ class FeaturesTable extends StatelessWidget {
     this.schema,
     this.query = '',
     this.asked,
+    this.onQuery,
   });
 
   /// #4876 -- the search the table opens on: a feature's card names it.
@@ -33,6 +35,9 @@ class FeaturesTable extends StatelessWidget {
   /// The feature the page was opened for: listed even when the country does
   /// not offer it, so that its row says why.
   final WorkspaceFeature? asked;
+
+  /// Told what is typed into the table's search.
+  final ValueChanged<String>? onQuery;
 
   /// The stored set (a child's saved choice survives its parent's off).
   final Set<WorkspaceFeature> raw;
@@ -61,6 +66,7 @@ class FeaturesTable extends StatelessWidget {
       onOpen: (_) {},
       empty: Center(child: Text(l.featuresTitle)),
       initialQuery: RecordsQuery(sortColumn: 'feature', text: query),
+      onFiltered: onQuery,
       chips: [
         RecordChip(
           id: 'on',
@@ -98,8 +104,11 @@ class FeaturesTable extends StatelessWidget {
           label: l.featuresColState,
           flex: 2,
           sortKey: (e) => raw.contains(e.feature) ? 0 : 1,
-          cell: (_, e) => Text(
-            raw.contains(e.feature) ? l.processFeatureOn : l.processFeatureOff,
+          cell: (_, e) => _FeatureSwitch(
+            name: featureName(l, e.feature),
+            on: raw.contains(e.feature),
+            action: _action(l, e),
+            row: e,
           ),
         ),
         RecordColumn(
@@ -112,7 +121,8 @@ class FeaturesTable extends StatelessWidget {
           }),
         ),
       ],
-      // The switch is the row's action: the table's keyboard reaches it.
+      nameOf: (e) => featureName(l, e.feature),
+      // The switch is the row's action too: the table's keyboard reaches it.
       rowActions: (e) => [_action(l, e)],
       cardBuilder: (context, e) => ListTile(
         key: ValueKey('features-card-${e.feature.name}'),
@@ -139,10 +149,48 @@ class FeaturesTable extends StatelessWidget {
       id: 'switch',
       label: on ? l.processSwitchOff : l.processSwitchOn,
       icon: on ? Icons.toggle_on_outlined : Icons.toggle_off_outlined,
+      inRow: false,
       unavailable: available || on
           ? null
           : schemaNote ?? featureAvailableNote(l, e.availableIn!),
       onRun: (e) => onChanged(e.feature, value: !on),
     );
+  }
+}
+
+/// The switch of one feature in its row, named after the feature. It runs the
+/// row's own [action], so it keeps that action's guard and its question, and
+/// says on touch or hover why it cannot be switched.
+class _FeatureSwitch extends StatelessWidget {
+  const _FeatureSwitch({
+    required this.name,
+    required this.on,
+    required this.action,
+    required this.row,
+  });
+
+  final String name;
+  final bool on;
+  final RecordAction<FeatureManifestEntry> action;
+  final FeatureManifestEntry row;
+
+  @override
+  Widget build(BuildContext context) {
+    final reason = action.unavailable;
+    final control = MergeSemantics(
+      child: Semantics(
+        label: name,
+        child: Switch(
+          key: ValueKey('features-table-switch-${row.feature.name}'),
+          value: on,
+          // A mouse's rows are short; a finger keeps the full target.
+          materialTapTargetSize: MousePresence.connected
+              ? MaterialTapTargetSize.shrinkWrap
+              : MaterialTapTargetSize.padded,
+          onChanged: reason == null ? (_) => action.onRun(row) : null,
+        ),
+      ),
+    );
+    return reason == null ? control : Tooltip(message: reason, child: control);
   }
 }

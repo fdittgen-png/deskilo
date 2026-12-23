@@ -20,6 +20,8 @@ import 'package:deskilo/app/desk_calendar/desk_grid_rows.dart';
 import 'package:deskilo/app/desk_calendar/desk_new_booking.dart';
 import 'package:deskilo/app/desk_calendar/desk_week_grid.dart';
 import 'package:deskilo/core/demo/demo_clock.dart';
+import 'package:deskilo/core/ui/kit/records_table.dart';
+import 'package:deskilo/core/ui/kit/records_table_footer.dart';
 import 'package:deskilo/core/ui/kit/records_table_parts.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
@@ -31,6 +33,17 @@ import '../../helpers/screens/desk_calendar.dart';
 
 Iterable<DeskBookingChip> _chips(WidgetTester tester) =>
     tester.widgetList<DeskBookingChip>(find.byType(DeskBookingChip));
+
+/// On how many days of the Demo's current month [r] stands.
+int _daysThisMonth(Reservation r) {
+  final month = demoDateOf(demoSeedNow).month;
+  final last = demoDateOf(r.endsAt.subtract(const Duration(microseconds: 1)));
+  var days = 0;
+  for (var d = demoDateOf(r.startsAt); !d.isAfter(last); d = DateTime(d.year, d.month, d.day + 1)) {
+    if (d.month == month) days++;
+  }
+  return days;
+}
 
 void main() {
   testWidgets('the week at 1440: places down, days across, no sideways '
@@ -101,10 +114,10 @@ void main() {
       more += int.parse(RegExp(r'\d+').firstMatch(text)!.group(0)!);
     }
     await goTo(tester, '/calendar?view=month&day=${demoToday()}&mode=table');
-    expect(
-      tester.widget<RecordsFooter>(find.byType(RecordsFooter)).shown,
-      listed + more,
-    );
+    final rows = tester.widget<RecordsTable<Reservation>>(find.byType(RecordsTable<Reservation>)).rows;
+    expect(tester.widget<RecordsFooter>(find.byType(RecordsFooter)).shown, rows.length);
+    // the table has one row per booking, the month names it on every day it covers: a place rented for days
+    expect(listed + more, [for (final r in rows) _daysThisMonth(r)].fold<int>(0, (sum, days) => sum + days));
   });
 
   testWidgets('the keys: T today, arrows the period, D W M the view', (

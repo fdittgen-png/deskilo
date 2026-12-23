@@ -330,6 +330,7 @@ Vuole un solo posto che mostri chi è e tutti gli spazi a cui appartiene. **Io**
 - Uno spazio ancora **In attesa di approvazione** mostra questa indicazione al posto del suo ruolo.
 - Uno spazio che si trova su un altro server mostra **Apri su** e il nome di quel server; aprirlo cambia server e Le chiede di accedere lì.
 - **In arrivo** mostra anche una lezione prenotata, non solo un posto. Finché l'attività apre le presenze, **Check-in** La registra alla lezione; se rifiuta (troppo presto, o il personale L'ha segnata come assente), il messaggio dice perché.
+- Se fa parte di più attività, **La aspetta** nomina anche ciascuna di quelle in cui qualcosa La aspetta: quante cose ci sono da decidere e da quando. **Apri** porta all'elenco di quell'attività. Un'attività di prova è indicata come tale e viene per ultima.
 
 **Vedi anche:** [Tenere in ordine i propri spazi](help:user.me.organise) · [Profili: un account, più spazi](help:user.profile.profiles)
 
@@ -353,6 +354,7 @@ Appartiene a più spazi e vuole un ordine tutto suo. Cuori, gruppi, stelle e ord
 
 **Da sapere**
 
+- Finché non ha spostato alcuna scheda, gli spazi usati per ultimi sono in cima. Il Suo primo spostamento mantiene l'ordine che vede e lo trasforma in **Il mio ordine**.
 - In **Il mio ordine**, tenga premuta una scheda per un secondo per trascinarla, oppure usi **Sposta su** e **Sposta giù**.
 - Tocchi il nome di un gruppo per comprimerlo. I gruppi che ha creato possono essere rinominati o eliminati dal loro menu; **Preferiti** e **Altri** ci sono sempre.
 - **Lascia questo spazio** si trova nello stesso menu. Smette di essere membro; prenotazioni, fatture e messaggi restano allo spazio. I proprietari cedono prima lo spazio.
@@ -983,7 +985,10 @@ I suoi piani sono cambiati. Può spostare una prenotazione, accorciarla, prolung
 **Da sapere**
 
 - **Richiedi eliminazione** non elimina nulla: un proprietario o un amministratore decide se il check-in è stato solo dimenticato, nel qual caso la prenotazione resta, oppure se la prenotazione non è mai stata usata, nel qual caso viene rimossa.
-- Un amministratore può rimuovere la prenotazione di un'altra persona con **Rimuovi la prenotazione (scavalca)**; il membro e gli amministratori vengono avvisati.
+- Un amministratore, o chi ha il diritto di gestire le prenotazioni, fa lo stesso con la prenotazione di un'altra persona: dalla pianta, dal Calendario o dalla pagina del membro si apre la stessa scheda. Indica di chi è la prenotazione e offre **Modifica orario**, **Cambia posto** e **Annulla prenotazione**. Il membro viene avvisato. Una prenotazione in affitto si può così solo annullare.
+- Se l'affitto di una prenotazione è già su una fattura, l'app nomina quella fattura prima dell'annullamento.
+- Una prenotazione che attende una decisione conserva fino ad allora il suo posto e i suoi orari. Si può annullare.
+- Dove le prenotazioni di una scrivania intera, di una sala o di un piano richiedono un'approvazione, una prenotazione di questo tipo non riceve più tempo: fare una nuova prenotazione.
 - **Mostra sulla pianta** porta al posto sulla piantina.
 
 **Vedi anche:** [Check-in e check-out](help:user.reserve.check-in) · [Salvare una prenotazione nel proprio calendario](help:user.reserve.calendar-file) · [Ripetere una prenotazione](help:user.reserve.series)
@@ -996,7 +1001,7 @@ Una prenotazione o una richiesta indica **in attesa di conferma**. Non significa
 
 **Passaggi**
 
-1. Guardi che cosa è in attesa: il Calendario lo elenca con le parole **in attesa di conferma**, e una decisione che Le è destinata sta in cima.
+1. Guardi che cosa è in attesa: il Calendario lo elenca con le parole **in attesa di conferma**, e una decisione che Le è destinata sta in cima. La prenotazione stessa mostra **In attesa di una decisione** nel Calendario, nelle Sue prenotazioni e nella pagina del membro.
 2. Se spetta a Lei decidere, tocchi **Accetta** o la croce nel Calendario.
 3. Se sta aspettando qualcun altro, non Le serve fare nulla; la risposta arriva come notifica e nel Calendario.
 
@@ -1064,7 +1069,7 @@ Vuole vedere una settimana o un mese a colpo d'occhio. Il Calendario offre tre m
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Le è stato chiesto di confermare qualcosa. Quando qualcosa richiede la sua risposta, viene fissato in cima al Calendario, sotto **In attesa della sua conferma**.
+Le è stato chiesto di confermare qualcosa. Quando qualcosa richiede la sua risposta, viene fissato in cima al Calendario, sotto **Da decidere**.
 
 ![](assets/help/images/user-reserve-calendar-decisions.it.b8fa17aa9.jpg)
 
@@ -1159,7 +1164,7 @@ Vuole vedere chi c'è nel suo spazio di lavoro, chi è presente oggi e chi sta p
 **Da sapere**
 
 - Sono elencati solo i membri attivi, in ordine alfabetico.
-- Gli amministratori e i proprietari vedono anche l'indirizzo e-mail di ciascuno sotto il nome. I membri no: tra membri, il contatto resta su scelta.
+- L'elenco non mostra alcun indirizzo e-mail. Gli amministratori e i proprietari trovano una persona con il suo indirizzo e lo leggono nella pagina di quella persona. I membri non vedono alcun indirizzo: tra membri, il contatto resta su scelta.
 - Se il suo proprietario ha configurato un gruppo WhatsApp, una riga **Apri il gruppo WhatsApp** compare sopra l'elenco.
 
 **Vedi anche:** [La pagina di un membro](help:user.collaborate.member-page) · [Scrivere a un membro](help:user.collaborate.contact)
@@ -1220,17 +1225,17 @@ Vuole vedere che cosa è successo nello spazio di lavoro e che cosa attende una 
 **Passaggi**
 
 1. Tocchi **Eventi** nella barra in alto (l'icona del vassoio con un numero), oppure apra [Eventi](app:/events) dal menu. La pagina si apre su **Avvisi**.
-2. Legga **In attesa della sua conferma** in cima: le richieste che hanno bisogno di Lei.
+2. Legga **Da decidere** in cima: le richieste che hanno bisogno di Lei. Ciò che attende un'altra persona è ripiegato sotto **In attesa di altre persone**; lo tocchi per vedere chi.
 3. Legga il flusso sotto. Ogni riga dice che cosa è successo; una clessidra significa in sospeso, una spunta verde significa confermato. Le righe di denaro mostrano chi le ha convalidate e quando.
-4. Restringa il flusso con i chip: **Tutti**, **Messaggi**, **Prenotazione**, **Check-in**, **Denaro**, **Membri**, poi **Non letti** o **Letti**.
+4. Tocchi **Filtra** e restringa il flusso con i chip: **Tutti**, **Messaggi**, **Prenotazione**, **Check-in**, **Denaro**, **Membri**, poi **Non letti** o **Letti**.
 5. Tocchi **Tipo**, **Data** o **Membro** accanto a **Raggruppa per** per raccogliere il flusso in gruppi; tocchi il simbolo dei gruppi per tornare all'elenco semplice.
 
 **Da sapere**
 
 - Un evento viene creato ogni volta che qualcosa viene prenotato, modificato o annullato, che un pagamento o una spesa viene registrato, che vengono richieste mezze giornate extra o un'eliminazione, che un ruolo cambia o che qualcuno aderisce.
 - I membri vedono i propri eventi; gli amministratori e i proprietari vedono quelli di tutti.
-- Il suo filtro viene ricordato. Il numero sul pulsante Eventi conta i nuovi aggiornamenti e le decisioni che la aspettano.
-- **Apri i miei messaggi** in alto la porta alle sue [conversazioni](help:user.collaborate.messages).
+- Il suo filtro viene ricordato. Il pulsante Filtra dice quanti chip sono attivi. Il numero sul pulsante Eventi è ciò che Lei deve decidere più ciò che è nuovo; la pagina mostra lo stesso numero.
+- **Apri i miei messaggi**, accanto al filtro, la porta alle sue [conversazioni](help:user.collaborate.messages).
 
 **Vedi anche:** [Accettare o rifiutare una richiesta](help:user.collaborate.accept) · [Regole di convalida](help:user.validation.overview)
 
@@ -1245,7 +1250,7 @@ Qualcuno Le ha chiesto di confermare qualcosa e Lei vuole rispondere.
 **Passaggi**
 
 1. Apra [Eventi](app:/events).
-2. Trovi la richiesta sotto **In attesa della sua conferma**.
+2. Trovi la richiesta sotto **Da decidere**.
 3. Tocchi **Accetta**, oppure la croce rossa per **Rifiuta**.
 
 **Da sapere**
@@ -1569,7 +1574,7 @@ Vuole sapere che cosa la avvisa e, se preferisce, disattivare gli avvisi su ques
 - Viene avvisato delle richieste in attesa della sua conferma e dei messaggi: nel feed e sulla campanella, con una push quando la sua installazione ha configurato le push e, nell'app installata (non nel browser), con un promemoria sul suo dispositivo 15 minuti prima di una prenotazione per la quale non ha ancora fatto il check-in.
 - DesKilo non invia e-mail proprie: le sole e-mail sono quelle del suo account (conferma di iscrizione, reimpostazione della password).
 - La campanella e l'icona dell'app mostrano lo stesso numero: le sue conferme in sospeso, le novità che non ha ancora aperto e i messaggi non letti rivolti a tutto lo spazio. I messaggi diretti sono contati in [Messaggi](app:/me?tab=messages).
-- Disattivate, l'app continua a funzionare; nulla viene inviato a questo dispositivo. Non ci sono interruttori separati per categoria. Se il suo sistema blocca le notifiche dell'app, le consenta nelle impostazioni di sistema.
+- Disattivate, l'app continua a funzionare; nulla viene inviato a questo dispositivo. Non ci sono interruttori separati per categoria. Se il suo sistema blocca le notifiche dell'app, le consenta nelle impostazioni di sistema. Un browser che ha ricevuto un no non lo chiede più: le consenta nelle impostazioni della pagina, accanto al suo indirizzo.
 
 **Vedi anche:** [Eventi e conferme](help:user.collaborate.events) · [I suoi dati, i suoi diritti](help:user.privacy.consent)
 
@@ -2478,13 +2483,14 @@ Ha pagato con bonifico, in contanti o in un altro modo e vuole che lo spazio lo 
 
 1. Apra [Le mie finanze](app:/money), scelga **Pagamenti** e tocchi **Registra un pagamento**.
 2. Inserisca l'**Importo**.
-3. Tocchi il modo in cui ha pagato: **Bonifico**, **Contanti**, **PayPal**, **TWINT**, **Carta**, **Wero**, **Lydia**, **Wise** o **Altro**. Lo tocchi di nuovo per deselezionarlo.
+3. Tocchi il modo in cui ha pagato: **Bonifico**, **Contanti**, **PayPal**, **TWINT**, **Carta**, **Wero**, **Lydia**, **Wise**, **Assegno** o **Altro**. Lo tocchi di nuovo per deselezionarlo.
 4. Controlli la **Data del pagamento** e **Si applica a**, il mese che questo pagamento salda.
 5. Aggiunga una **Nota (facoltativa)**, poi tocchi **Invia per conferma**.
 
 **Da sapere**
 
 - Il pagamento non è definitivo quando lo invia. Resta «in attesa di convalida» finché le persone scelte dallo spazio non lo confermano, secondo le [Regole di convalida](help:user.validation.overview). Solo allora salda il Suo saldo.
+- Se ha pagato più di quanto chiedeva una fattura, l'azienda può tenere il resto come Suo credito. Finché questo attende un'approvazione, il credito è nel Suo saldo ma non paga nulla; se il pagamento è rifiutato, il credito viene tolto. Dopo l'approvazione, l'azienda lo assegna a una delle Sue fatture.
 - Finché il pagamento attende, dice **In attesa di:** con i nomi. Se Lei è il proprietario e nessun altro può decidere, offre **Decidere da sé**, e la decisione viene registrata come presa da soli.
 - La data del pagamento non può essere nel futuro. **Si applica a** può arrivare fino a un mese avanti, per pagare in anticipo.
 
@@ -2509,7 +2515,7 @@ Vuole trovare una fattura, vedere se è pagata e ottenerne il PDF.
 
 **Da sapere**
 
-- Gli stati sono **Aperta**, **In attesa di convalida**, **Pagata**, **Parzialmente pagata**, **Parzialmente pagata · saldo annullato** e **Rimborsata**. Una fattura aperta indica la scadenza o i giorni di ritardo e quanti solleciti ha ricevuto.
+- Gli stati sono **Aperta**, **In attesa di convalida**, **Pagata**, **Parzialmente pagata**, **Parzialmente pagata · saldo annullato** e **Rimborsata**. Una fattura aperta indica la scadenza o i giorni di ritardo e quanti solleciti ha ricevuto. Il giorno stesso della scadenza indica **Scade oggi**; è in ritardo dal giorno dopo.
 - Tocchi l'icona del pagamento su una fattura aperta per passare a **Pagamenti**.
 - Se l'elenco è vuoto, lo spazio non Le ha ancora fatturato nulla; fattura un mese solo dopo la sua chiusura.
 - Le fatture non si possono modificare. Una fattura sbagliata è contrassegnata come **Errata** e sostituita da una nuova, e quella errata scompare dal Suo elenco. Quando più fatture vengono raggruppate in una, la fattura raggruppata le sostituisce nel suo elenco.
@@ -2690,7 +2696,7 @@ Una spesa è in attesa e Lei decide se lo spazio la paga.
 **Passaggi**
 
 1. Apra [Eventi](app:/events), oppure tocchi **Avvisi finanziari** in [Le mie finanze](app:/money).
-2. Cerchi sotto **In attesa della sua conferma** la riga che indica l'importo e il membro.
+2. Cerchi sotto **Da decidere** la riga che indica l'importo e il membro.
 3. Tocchi **Accetta** per confermarla, oppure la croce per **Rifiuta**.
 
 **Da sapere**
@@ -2937,11 +2943,13 @@ Lo spazio prende in affitto sale da un locatore, e vuole che i membri le prenoti
 2. Apra [Acquisti](app:/money/purchases), tocchi **Sale in affitto** e poi **Affittare questa sala** su una sala.
 3. Scelga il **Locatore**, il **Primo giorno** e, se l'affitto termina, l'**Ultimo giorno (facoltativo)**. Inserisca il **Costo mensile per lo spazio** e la **Tariffa per mezza giornata per un membro (facoltativa)**.
 4. Scelga chi può prenotare: **Aperta a tutti i membri**, oppure **Aperta anche a questi membri**, **Aperta anche a questi ruoli** o **Aperta anche a questi piani**, ciascuno con la propria tariffa se vuole.
-5. Metta lo **Stato** su **Attivo: prenotabile** e tocchi **Salva**.
+5. Per affittare la sala ai Suoi clienti, attivi **Affittare ai clienti**. L'opzione c'è quando lo spazio affitta posti ai clienti. Controlli prima il Suo contratto: è il contratto a dire se il locatore lo permette.
+6. Metta lo **Stato** su **Attivo: prenotabile** e tocchi **Salva**.
 
 **Da sapere**
 
 - Una sala in affitto si prenota solo nel periodo dell'affitto, e solo dalle persone scelte. Nessun altro la vede.
+- **Affittare ai clienti** non mostra la sala a nessuno e non permette a nessuno di prenotarla da sé: solo chi affitta i posti la prenota per un cliente, nel periodo dell'affitto. Se la disattiva, gli affitti già prenotati restano; i nuovi sono rifiutati.
 - Finché lo stato è **Bozza: non prenotabile**, nessuno può prenotarla. Una volta **Terminato** l'affitto, la sala non è prenotabile fino a un nuovo affitto.
 - Il costo mensile compare in **Scadenze**, da abbinare alle fatture del locatore.
 - Gestire le sale in affitto richiede **Gestire sedi e modificare la planimetria**; lo spazio deve avere attivato **Sale in affitto**.
@@ -3288,6 +3296,7 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 - Importi e imposta li calcola sempre il server, mai presi dalla schermata; il prezzo è nella valuta dell'attività.
 - La bozza resta com'è quando si ridimensiona la finestra o una verifica viene rifiutata. Se la risposta a **Emettere la fattura** non arriva, la stessa conferma non emette mai una seconda fattura: la si cerchi di nuovo.
 - Modificare poi il catalogo o il cliente non cambia mai una fattura emessa.
+- Quando il cliente paga, apra la fattura e tocchi **Pagamento ricevuto**: vedere [Seguire una fattura](help:user.invoicing.open).
 - Una riga venduta dalle scorte parte nell’unità di vendita dell’articolo: il selettore **Unità** offre le unità in cui l’articolo si converte (le sue unità di vendita, di acquisto e di giacenza e quelle che si convertono in esse), le stesse che la fattura accetterà. Una riga senza articolo, o un articolo senza gestione delle scorte, offre le unità dell’attività. Lo stesso selettore e la stessa regola servono vendite, preventivi, acquisti, ricezioni e incarichi Per un’unità in cui l’articolo non si converte ancora, un membro che può modificare l’articolo trova **Aggiungi una conversione…** in fondo all’elenco: scelga l’unità, indichi quante unità dell’articolo contiene (1 scatola = 12 pezzi) e la riga la prende. Le unità si creano nella pagina Dati anagrafici..
 - Quando manca l'indirizzo, la risposta sull'IVA o un numero della Sua impresa, **Inserirlo ora** apre **Che cosa devono indicare le Sue fatture**. Viene chiesto solo quello; tocchi **Salva** e tornerà alla fattura.
 
@@ -3318,7 +3327,10 @@ Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente
 
 1. Apra la fattura e scelga **Altro** → **Correzioni** → **Emetta una nota di credito**.
 2. Indichi, riga per riga, quanto accreditare. Ogni riga dice quanto resta da accreditare; **Accrediti tutto il residuo** le compila tutte.
-3. Scelga **Emetta la nota di credito**. Prende il numero dalla serie delle note di credito e compare nell'elenco delle fatture.
+3. Scelga il **Motivo**: **Danneggiato**, **Articolo sbagliato**, **Prezzo concordato in seguito** o **Altro motivo** per scriverlo con parole Sue.
+4. Se la fattura contiene merce, scelga in **Dove va la merce?**: **Di nuovo alla sua ubicazione**, **Un’altra ubicazione** o **Il cliente la tiene**.
+5. Tocchi **Controllare gli importi** e legga **Netto**, **IVA** e **Totale**. Sotto sta **Ancora da pagare dopo** o **Da rimborsare**. **Modificare i dati** riporta indietro, e quanto ha indicato resta.
+6. Scelga **Emetta la nota di credito**. Prende il numero dalla serie delle note di credito e compare nell'elenco delle fatture.
 
 **Da sapere**
 
@@ -3327,11 +3339,58 @@ Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente
 - Riduce la fattura una sola volta. Quanto la nota di credito detrae non è più chiesto: né sulla fattura, né in un sollecito, né abbinando un pagamento. Una fattura saldata da entrambi riporta per esempio **Saldata: 3.559,20 € pagati, 177,60 € accreditati**, e la sua nota di credito **Detratta dalla fattura**.
 - Si rimborsa solo quanto il cliente ha pagato in più. **Pagare i rimborsi** in **Da fare** cita una nota di credito solo finché resta qualcosa da rimborsare, e il cliente riporta allora **Lei deve** con l'importo.
 - Dove trovarla. Il filtro **Note di credito** sopra l'elenco delle fatture le mostra tutte, ciascuna con il suo nome e un importo sotto zero; riducono la cifra **Fatturato** del loro mese. In **Cosa è successo** la fattura nomina le sue note di credito e la nota di credito la sua fattura: ne tocchi una per aprirla. Sotto stanno il motivo, se è stato registrato, e quanto è stato rimborsato e quando.
-- I beni tornano. I beni che una nota di credito accredita tornano al luogo da cui sono partiti, registrati come reso del cliente della nota di credito, e mai più di quanto è ancora presso il cliente: contano i beni già resi tramite il magazzino.
+- La merce va dove sceglie Lei. Per la merce danneggiata è proposto **Il cliente la tiene**, altrimenti **Di nuovo alla sua ubicazione**. La merce che torna è registrata come reso del cliente della nota di credito, mai più di quanto è ancora presso il cliente: contano i beni già resi tramite il magazzino.
+- Che cosa è stampato. Il cliente legge la fattura corretta, le righe accreditate con la loro IVA e il motivo.
+- Note di credito disattivate. **Altro** mostra allora **Emettere una nota di credito (disattivato)**. La tocchi e scelga **Attivare e continuare**. Serve il diritto **Modificare le impostazioni dello spazio**; senza, legge chi può farlo.
+- Uno stralcio prende l'importo ancora dovuto dopo le note di credito.
 - La fattura elettronica cita la fattura. La fattura elettronica di una nota di credito (UBL, o il CII contenuto nel Factur-X) indica numero e data della fattura che accredita. Se quella fattura non può essere letta, la fattura elettronica non viene prodotta e Le viene detto.
-- Se la risposta a **Emetta la nota di credito** non arriva, la cerchi prima. Finché non è nota, le righe restano come inviate, e inviarle di nuovo non accredita mai due volte.
+- Se la risposta a **Emetta la nota di credito** non arriva, la cerchi prima. Finché non è nota, i dati restano come inviati, e inviarli di nuovo non accredita mai due volte.
 
-**Vedi anche:** [Una fattura cliente senza mese](help:user.money.invoices.standalone) · [Beni su una fattura](help:user.money.invoices.goods)
+**Vedi anche:** [Rimborsare una nota di credito](help:user.money.invoices.pay-back) · [Una fattura cliente senza mese](help:user.money.invoices.standalone) · [Beni su una fattura](help:user.money.invoices.goods)
+
+### Rimborsare una nota di credito
+
+**Destinatari:** Amministratore · Proprietario
+
+L'azienda deve del denaro a un cliente per una nota di credito. Lei registra quanto è rimborsato, in quale giorno e in quale modo, tutto insieme o in parti.
+
+**Passaggi**
+
+1. Apra la nota di credito e tocchi **Rimborsare**. La trova anche in **Da fare**, sotto **Pagare i rimborsi**.
+2. Controlli l'**Importo**. È proposto tutto il dovuto; indichi meno per rimborsare una parte.
+3. Scelga il **Giorno**: dal giorno della nota di credito a oggi.
+4. Scelga la **Modalità di rimborso**: **Contanti**, **Bonifico**, **Carta** o **Altro**. Per non versare denaro, [tenga l'importo come credito](help:user.money.invoices.keep-credit).
+5. Legga la riga in basso: dice quanto resta poi da rimborsare. Tocchi **Rimborsare**.
+
+**Da sapere**
+
+- Il resto rimane aperto. La nota di credito resta in **Pagare i rimborsi** finché tutto è rimborsato. La sua pagina elenca ogni parte con importo, giorno e modalità.
+- DesKilo registra il rimborso, ma non invia il denaro. Faccia il bonifico presso la Sua banca.
+- Può servire l'approvazione di una seconda persona, secondo la regola per **Rimborso** nelle [Regole di validazione](help:user.validation.overview). Il rimborso conta quando è approvato; fino ad allora non se ne può indicare un altro per questa nota di credito.
+- Il limite **Solo oltre questo importo** conta insieme tutte le parti di una nota di credito. Anche una parte piccola richiede quindi l'approvazione appena le parti raggiungono il limite.
+
+**Vedi anche:** [Note di credito](help:user.money.invoices.credit-note) · [Tenere l'importo come credito](help:user.money.invoices.keep-credit)
+
+### Tenere l'importo come credito
+
+**Destinatari:** Amministratore · Proprietario
+
+Il cliente comprerà di nuovo e accetta di usare l'importo di una nota di credito per la prossima fattura.
+
+**Passaggi**
+
+1. Apra la nota di credito e tocchi **Rimborsare**.
+2. Indichi l'**Importo**: tutto o una parte.
+3. In **Modalità di rimborso** scelga **Tenere come credito per la prossima fattura**, poi tocchi **Tenere come credito**.
+4. Quando la prossima fattura è emessa, la apra, scelga **Altro** → **Abbina un pagamento** e poi il credito.
+
+**Da sapere**
+
+- Non esce denaro. L'importo non conta né come versato né, quando paga la prossima fattura, come incassato.
+- È Lei a scegliere la fattura. Il credito non è detratto da solo da una fattura.
+- Per la seconda persona valgono le stesse regole di un rimborso.
+
+**Vedi anche:** [Rimborsare una nota di credito](help:user.money.invoices.pay-back) · [Abbinare un pagamento ricevuto](help:user.invoicing.payments)
 
 ### Preventivi
 
@@ -3371,7 +3430,7 @@ Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'alt
 
 **Come viene pagato.** Un cliente può avere un metodo di pagamento abituale: sceglietelo in **Metodo di pagamento abituale** nell'editor del cliente (mostrato finché gli ordini dei clienti sono attivi). Un nuovo ordine di quel cliente lo mostra in **Metodo di pagamento** e lo prende, salvo che scegliate un altro metodo o **Nessuno**. L'ordine tiene il suo metodo quando quello del cliente cambia dopo, e una volta confermato l'ordine il suo metodo è fissato con esso; una modifica lo tiene. L'ordine e la sua conferma stampata indicano **Metodo di pagamento:** accanto alle condizioni di pagamento. Una volta fatturato l'ordine, l'ordine e l'elenco dicono se la sua fattura è **Non pagata**, **Pagata in parte** con ciò che resta da pagare, o **Pagata**: si legge dalla fattura e dai suoi pagamenti, così un pagamento annullato la riapre. Una fattura che avete annullato mostra **Fattura annullata** e non deve più nulla; l'ordine resta fatturato. Una nota di credito riduce ciò che resta da pagare, e una fattura accreditata per intero mostra **Accreditata**. Prima della fattura non si mostra nulla. La fattura dell'ordine riprende il metodo: stampa la stessa indicazione **Metodo di pagamento:** accanto alle sue condizioni di pagamento, e anche la sua forma elettronica lo indica, con il vostro conto solo per un bonifico. Una fattura senza ordine, o emessa prima, non indica alcun metodo. Il metodo è un'informazione: non aggiunge spese e non avvia alcun pagamento.
 
-**Pagato in anticipo.** Quando il denaro arriva prima della fattura, apra l'ordine confermato e scelga **Registra un pagamento**: il cliente è quello dell'ordine, il metodo quello concordato e l'importo ciò che resta del suo totale; cambi ciò che è diverso. I pagamenti di un ordine non superano mai il suo totale. Come ogni pagamento che registra per qualcun altro, attende la sua conferma, e fino ad allora l'ordine dice che l'importo la attende. Un cliente senza account non può confermarlo, lo fanno i suoi validatori: qualcuno diverso da Lei, oppure Lei come proprietario se la regola di convalida dei pagamenti dice **La proprietà può convalidare il proprio**. Poi l'ordine dice quanto è stato ricevuto in anticipo, e il denaro è un credito sul conto del cliente. Non è una fattura e non vi si calcola IVA: a seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria. Una volta fatturato, l'ordine propone **Assegna … a questa fattura**, che apre il pagamento con le fatture aperte del cliente; nulla viene assegnato da solo. Se annulla l'ordine, il credito resta sul conto del cliente. Anche la pagina della fattura dell'ordine ha **Registra un pagamento**, con lo stesso metodo e ciò che resta aperto.
+**Pagato in anticipo.** Quando il denaro arriva prima della fattura, apra l'ordine confermato e scelga **Registra un pagamento**: il cliente è quello dell'ordine, il metodo quello concordato e l'importo ciò che resta del suo totale; cambi ciò che è diverso. I pagamenti di un ordine non superano mai il suo totale. Come ogni pagamento che registra per qualcun altro, attende la sua conferma, e fino ad allora l'ordine dice che l'importo la attende. Un cliente senza account non può confermarlo, lo fanno i suoi validatori: qualcuno diverso da Lei, oppure Lei come proprietario se la regola di convalida dei pagamenti dice **La proprietà può convalidare il proprio**. Poi l'ordine dice quanto è stato ricevuto in anticipo, e il denaro è un credito sul conto del cliente. Non è una fattura e non vi si calcola IVA: a seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria. Una volta fatturato, l'ordine propone **Assegna … a questa fattura**, che apre il pagamento con le fatture aperte del cliente; nulla viene assegnato da solo. Se annulla l'ordine, il credito resta sul conto del cliente. Quando l'ordine è fatturato, un pagamento si registra sulla sua fattura, come su ogni altra: la apra e tocchi **Pagamento ricevuto**; lo stesso metodo e ciò che resta da pagare sono già compilati, vedere [Seguire una fattura](help:user.invoicing.open).
 
 **Uno sconto sull'ordine.** In **Sconto sull'ordine**, nell'editor, indicare una percentuale da 0 a 100 sull'intero ordine. Ogni riga che vende qualcosa del catalogo costa allora il suo prezzo di listino meno quella percentuale, e mostra **Sconto sull'ordine** con il prezzo di listino e la percentuale accanto. Prende il posto di quanto concordato con il cliente e di una promozione, anche quando sono più bassi: accanto alla riga si legge comunque quale **sarebbe il prezzo negoziato**. I prezzi inseriti a mano restano, come le righe che non vendono nulla del catalogo, per esempio le spese di consegna, e gli articoli senza prezzo di listino. Lo sconto è sempre tolto dal prezzo di listino, quindi conta una volta sola, per quante volte si salvi. Svuotando il campo e salvando, le righe riprendono i prezzi configurati. Una modifica mantiene lo sconto e i prezzi confermati; cambiando lì lo sconto, le sue righe sono ricalcolate. Lo sconto massimo consentito è l'impostazione **Sconto massimo su un ordine (%)**. Un preventivo non ha questo sconto.
 
@@ -4207,7 +4266,7 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 4. Scelga il **Cliente**, o tocchi **Nuovo cliente** per aggiungerne uno, e lo **Spazio da affittare**: uno spazio, un piano o un’intera sede. L’elenco mostra ciò che ha una tariffa; **Mostrare gli spazi senza tariffa** mostra il resto.
 5. Scelga il **Giorno**, **Dalle** e **Fino alle**; oppure in **Durata** un’unità e quante, per esempio 1 mese. Il modulo mostra l’orario e il prezzo con la sua IVA, per esempio «2 × ora · 24,00 € = 48,00 € IVA 20% inclusa (netto 40,00 €)».
 6. Per affittare di nuovo lo spazio ogni settimana o ogni mese, scelga **Ogni settimana** o **Ogni mese** in **Si ripete**, e l’**Ultimo giorno**. Il modulo nomina le date occupate, per esempio «3 date su 24 sono occupate: …», e mostra il prezzo delle altre insieme.
-7. Tocchi **Affitta**.
+7. Tocchi **Affitta**. Con **Affitta e fattura** lo spazio è affittato allo stesso modo e si apre una nuova fattura per questo cliente con l’affitto.
 
 **Da sapere**
 
@@ -4215,11 +4274,12 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 - Una durata è addebitata nella sua unità, dalla riga la cui fascia contiene il numero; un affitto fino a un orario, al totale più basso delle righe dello spazio.
 - Le fasce di una stessa unità non si sovrappongono; il listino lo dice prima di salvare.
 - L’affitto è una prenotazione dello spazio per il cliente: nessun altro lo prenota in quel momento (un piano affittato occupa tutto ciò che contiene), e un corso che vi si tiene rifiuta quell’orario.
-- L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Uno spazio senza tariffa per quella durata non può essere affittato: l’attività lo dice, e **Fissare la tariffa** apre le sue tariffe d’affitto.
-- Uno spazio su un piano che Lei prende in affitto da altri è solo per i membri e non può essere affittato a un cliente. Quando non è registrato alcun contratto attivo, l’attività lo dice; chi può gestire i locali affittati prosegue con **Registrare il contratto**, o con **Il piano è nostro** per indicare che il piano è Suo, il che rende lo spazio affittabile.
-- Un affitto ripetuto ha al massimo 60 date. Ognuna mantiene il suo orario ed è una prenotazione con il proprio addebito: spostarne o annullarne una lascia le altre. Un mese senza quel giorno prende il suo ultimo giorno.
+- L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Se l’affitto è già su una fattura, quella fattura resta com’è: la domanda prima dell’annullamento la nomina, e **Stornare la fattura** apre una nota di credito solo per questo affitto. Uno spazio senza tariffa per quella durata non può essere affittato: l’attività lo dice, e **Fissare la tariffa** apre le sue tariffe d’affitto.
+- Uno spazio su un piano che Lei prende in affitto da altri è affittato a un cliente solo quando il suo contratto lo dice, con **Affittare ai clienti**. Altrimenti l’attività lo dice, e chi può gestire le sale in affitto prosegue con **Aprire le sale in affitto**. Quando non è registrato alcun contratto attivo, l’attività lo dice; chi può gestire i locali affittati prosegue con **Registrare il contratto**, o con **Il piano è nostro** per indicare che il piano è Suo, il che rende lo spazio affittabile.
+- Un affitto ripetuto ha al massimo 60 date. Ognuna mantiene il suo orario ed è una prenotazione con il proprio addebito: annullarne una lascia le altre. Un mese senza quel giorno prende il suo ultimo giorno.
 - Sono escluse solo le date occupate. Se una data è rifiutata per un altro motivo, per esempio una tariffa mancante, non viene prenotata alcuna data e il modulo la nomina. Una sede intera non si ripete.
-- **Affitti in arrivo** mostra gli spazi affittati da ora in poi; ne tocchi uno per spostarlo o annullarlo. **Prendiamo in affitto**, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.
+- Con **Affitta e fattura**, la fattura di un affitto ripetuto prende le date del mese della prima. Le date successive aspettano: quando arriva il loro giorno, il cliente è sotto **Da fare** in [Fatturazione](app:/invoices).
+- **Affitti in arrivo** mostra gli spazi affittati da ora in poi; ne tocchi uno per annullarlo. Per un altro orario o un altro spazio, lo annulli e affitti di nuovo lo spazio. **Prendiamo in affitto**, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.
 
 ### Configurare un posto
 
@@ -4584,15 +4644,15 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 **Da sapere**
 
-- Oggi ha: i suoi servizi con i prezzi, le fatture, il pagamento online, i messaggi e la sua pagina pubblica.
-- Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)); la prenotazione di un singolo appuntamento non fa parte di questa versione. Con **Carnet di sessioni**, la cassa vende carnet, prove e sessioni singole ([Carnet e abbonamenti](help:user.sessions.products)); venderli in fattura o pagarli online non fa parte di questa versione.
+- Ogni tipo ha ciò che serve al primo giorno: servizi con categorie e prezzi, **Clienti fatturati**, fatture del mese e **Fatture singole**, **Note di credito sulle fatture**, **Gestione IVA**, **Acquisti** e **Scorte dalle spese**. **Studio**, **Ambulatorio**, **Salone** e **Impresa di servizi** hanno anche il pagamento online, i messaggi e una pagina pubblica.
+- Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)) e, con **Appuntamenti**, un’ora libera ([Appuntamenti](help:user.sessions.appointments)); può anche prenotare per un cliente ([Prenotare per un cliente](help:user.sessions.book-for-client)). Con **Carnet di sessioni**, vende carnet, prove e sessioni singole con la loro fattura ([Carnet e abbonamenti](help:user.sessions.products)).
 - Un tipo senza posti disattiva tutto ciò che riguarda i posti — sedute, planimetria, chiosco, sale. **Mostra tutto** elenca ogni funzione.
 - Nulla cambia prima di **Salva**; **Annulla** lascia tutto com’è. Scegliere un tipo più tardi propone di nuovo e non cambia mai nulla in silenzio.
 - Una funzione non ancora stabile si attiva solo se la spunta; altrimenti la attivi più tardi in **Funzioni**.
-- Il coworking non propone nulla, e disattivare i posti non cancella nulla: li riattivi e planimetria e prenotazioni tornano.
+- Il coworking propone i suoi posti, e disattivare i posti non cancella nulla: li riattivi e planimetria e prenotazioni tornano.
 
-- **Libero professionista** è per una persona che vende servizi ai clienti: tiene disattivati i luoghi e attiva la fatturazione, i clienti di fatturazione, i preventivi e gli acquisti, mai un fornitore, i messaggi o una pagina pubblica. È un tipo a sé: **Servizio** resta com’era.
-- **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista o negozio di quartiere: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La vendita al banco verrà proposta quando esisterà; i tag RFID sono offerti, mai proposti.
+- **Libero professionista** è per una persona che vende servizi ai clienti: tiene disattivati i luoghi e attiva la fatturazione, i clienti di fatturazione, i preventivi e gli acquisti, mai un fornitore, i messaggi o una pagina pubblica.
+- **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista o negozio di quartiere: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.
 - Me indica il tipo che ciascuna delle sue attività ha scelto, accanto al paese e alla valuta.
 
 **Vedi anche:** [Funzioni](help:user.features.processes)
@@ -4815,6 +4875,22 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
 
+#### Un corso nell'orario
+
+Un corso è una serie di sessioni che si prenotano e si pagano come una cosa sola: sei lunedì sera a un solo prezzo, per esempio.
+
+1. Offri il servizio come **Un corso** (vedi [Offerto come sessione](help:user.money.services.session)).
+2. In **Orario**, tocca **Aggiungi una lezione alla settimana** e scegli quel servizio. Il modulo chiede allora anche il corso.
+3. Compila **Titolo del corso** e **Numero di sessioni**.
+4. In **Prezzo di questo corso**, scrivi quanto costa l'intero corso. Se vuoto, costa quanto il suo servizio.
+5. Imposta il giorno, l'ora e il **Primo giorno**, poi salva.
+
+- Il corso ha una sessione alla settimana dal suo primo giorno. Un giorno di chiusura si salta: il corso mantiene il suo numero di sessioni.
+- Il corso ha almeno tante sessioni quante si sono già tenute o sono prenotate.
+- Un nuovo prezzo vale per chi prenota da allora in poi. Chi ha prenotato mantiene l'importo accettato.
+
+**Vedi anche:** [Prenotare un corso](help:user.sessions.course) · [Elenco presenze](help:user.sessions.roster)
+
 ### Carnet e abbonamenti
 
 **Destinatari:** Amministratore · Proprietario
@@ -4861,7 +4937,29 @@ Prenota un posto nelle lezioni delle prossime settimane (8, se l'attività non i
 - Se la risposta non arriva, **Invia di nuovo** è sicuro: niente viene prenotato due volte.
 - **Annullare la prenotazione** e **Lasciare la lista** chiedono prima e indicano la lezione; **Tenere il posto** non cambia nulla.
 - Con un lettore di schermo, ogni pulsante indica la sua lezione: giorno, ora, sala e professionista.
-- Un corso si prenota intero: tutte le sue sessioni, o nessuna.
+- Un corso si prenota intero: tutte le sue sessioni, o nessuna ([Prenotare un corso](help:user.sessions.course)).
+
+### Prenotare un corso
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Prenota un corso come una cosa sola: un pulsante le dà un posto in ogni data futura, a un solo prezzo.
+
+**Passaggi**
+
+1. Apra **Lezioni** e trovi una sessione del corso. Il suo pulsante è **Prenota il corso**.
+2. Lo tocchi. La finestra indica il corso, ogni data futura e il prezzo dell'intero corso.
+3. Tocchi **Prenota il corso** nella finestra: ogni data è prenotata. Un corso su richiesta ha invece **Richiedi il corso**, che invia una sola richiesta per tutte le sue date.
+4. Per rinunciare al corso, tocchi **Annulla il corso**.
+
+**Da sapere**
+
+- Una sessione di un corso si prenota con il corso, non da sola. Quando una data è al completo, il messaggio la indica e il corso non viene prenotato: serve un posto in ogni data. Un corso non ha lista d'attesa.
+- Il prezzo è dovuto una volta, per l'intero corso, e lo studio lo salda con lei con una sola fattura. Una tessera non paga un corso. Se il corso è già iniziato, prenota le date che restano al prezzo intero.
+- Può annullare fino al termine della prima sessione prenotata con il corso: allora non deve nulla, e una fattura già emessa viene stornata con una nota di credito. Dopo, la regola dell'attività per gli annullamenti tardivi decide sull'intero importo; una volta iniziata quella prima sessione, i suoi posti futuri si liberano e l'importo resta.
+- Rinunciare a una sola sera libera il suo posto quella sera e non cambia alcun importo. Se l'attività annulla una sera su più sere, lo regola con lei.
+
+**Vedi anche:** [Lezioni](help:user.sessions.booking) · [Chiedere di partecipare a una lezione](help:user.sessions.requests)
 
 ### Chiedere di partecipare a una lezione
 
@@ -4881,7 +4979,7 @@ Ad alcune lezioni si partecipa su richiesta: lei chiede, e lo studio accetta o r
 - Le richieste si chiudono 24 ore prima dell’inizio, salvo diversa impostazione (**Corsi: chiusura delle richieste prima dell’inizio**); una richiesta ancora in attesa scade allora.
 - Il messaggio contiene al massimo 280 caratteri, salvo diversa impostazione (**Corsi: lunghezza del messaggio di una richiesta**); con 0 non è offerto alcun messaggio.
 - Una richiesta non accettata lo indica sulla lezione, con il motivo se è stato dato; può chiedere di nuovo.
-- Un corso si chiede una volta, per tutte le sue sessioni.
+- Un corso si chiede una volta, per tutte le sue sessioni, con **Richiedi il corso** ([Prenotare un corso](help:user.sessions.course)).
 - Se la risposta non arriva, invii di nuovo: la richiesta non è mai inviata due volte.
 
 **Vedi anche:** [Lezioni](help:user.sessions.booking)
@@ -5022,7 +5120,8 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - La parola per le persone segue il tipo di attività (partecipanti, oppure clienti per uno studio o un salone) e può essere rinominata in **Terminologia**.
 - Una persona senza prenotazione occupa un posto della sessione, e una tessera mancante non ferma nessuno alla porta: un corso a pagamento usa ciò che la persona possiede e, se non c'è nulla da usare, il posto resta **da pagare**. Lo stesso vale quando Lei prenota un corso per qualcun altro. Chi prenota per sé o si aggiunge da sé ha bisogno di una tessera, come prima, e così ogni persona aggiunta dal Suo assistente.
 - Chi gestisce la fatturazione o i servizi legge sotto ogni nome che cosa ha pagato, **Tessera · 9 rimaste** o **Abbonamento**, oppure **Nessuna tessera · 20,00 € IVA inclusa da pagare**, e sopra le persone quanti posti sono da pagare e per quale importo. Gli altri non vedono alcun importo né nulla sul pagamento. Un posto da pagare si salda in tre modi, nel menu della riga su un telefono: **Usa una tessera** quando la persona ne possiede una, **Vendere una tessera**, la cui fattura deve essere pagata prima che la tessera valga, oppure **Addebita questa lezione**, che emette una sola fattura della lezione al suo prezzo IVA inclusa e richiede il diritto di emettere fatture. Un posto non viene mai addebitato due volte. Annullare la fattura rende il posto di nuovo da pagare; una nota di credito no. Un posto annullato in tempo non deve nulla, e una fattura già emessa per esso viene stornata con una nota di credito; uno annullato tardi senza tessera non deve nulla. Chi non è venuto deve la lezione, a meno che le Sue regole dicano che un'assenza non costa nulla. I posti prenotati prima che il corso avesse un prezzo restano gratuiti.
-- Chi gestisce la fatturazione e vede gli elenchi presenze trova i posti da pagare anche in **Cosa la aspetta**: quanti sono e quanto devono in tutto, IVA inclusa, anche quelli dei giorni passati. La riga apre la lezione che attende da più tempo e scompare quando ogni posto è saldato.
+- Un posto di un corso indica il corso e il suo unico importo, **Corso: Breathwork · 90,00 £ da pagare per l'intero corso**. **Addebita questo corso** emette una sola fattura dell'intero corso; saldato da una sera, è pagato in tutte. Una tessera non paga un corso. Un corso che qualcuno ha annullato e deve ancora sta sotto le persone della sua prima sessione, in **Corsi annullati, ancora da pagare**, e si addebita lì.
+- Chi gestisce la fatturazione e vede gli elenchi presenze trova i posti da pagare anche in **Cosa la aspetta**: quanti sono e quanto devono in tutto, IVA inclusa, anche quelli dei giorni passati. La riga apre la lezione che attende da più tempo e scompare quando ogni posto è saldato. Un corso conta una volta, con il suo intero importo.
 - Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo.
 - Se la connessione cade, tocchi di nuovo **Aggiungere e registrare la presenza**: la persona non viene mai aggiunta due volte.
 
@@ -5066,6 +5165,7 @@ Un professionista che prenota una sala per i propri clienti ne paga il prezzo. L
 3. Quando un professionista prenota una sala per **Clienti propri del professionista**, il modulo mostra il prezzo, come si calcola e fino a quando l'annullamento è gratuito. Nulla viene inviato prima che il prezzo sia letto.
 4. Tocchi la prenotazione per leggere il prezzo, l'importo addebitato e la fattura. **Annulla la prenotazione** dice prima quanto costa annullare.
 5. Un professionista che non vede l'elenco presenze apre **Le mie sale** dal menu o dal calendario di **Io**.
+6. Chi emette le fatture apre **Sale prenotate** dal menu, sceglie il giorno e tocca la sala noleggiata. **Scegli il cliente** stabilisce lì chi paga. Dopo l'uso della sala, **Fattura ora** crea subito la fattura invece che al momento abituale; il suo numero appare allora lì, e **Apri la fattura** la apre.
 
 **Da sapere**
 
@@ -5073,6 +5173,8 @@ Un professionista che prenota una sala per i propri clienti ne paga il prezzo. L
 - Il prezzo è conservato alla prenotazione: cambiare i prezzi dopo non lo cambia. Se cambia mentre il modulo è aperto, guardi prima quello nuovo.
 - Annullare troppo tardi costa la quota fissata dall'attività. Non costa nulla quando annulla l'attività, o quando è stata lei a prenotare o spostare la sala.
 - Quando l'attività prenota una sala per un professionista o sposta la sua prenotazione, lui viene avvisato. L'avviso nomina la sala e l'ora, non il prezzo, e apre la prenotazione.
+- Chi emette solo le fatture legge di una sala noleggiata il professionista, l'ora e se è fatturata, non la nota. Ogni altra prenotazione dice **Occupata**. Questa persona non sposta e non annulla nulla.
+- Ciò che trattiene una fattura è detto sotto **Fattura ora**: nessun cliente scelto, nessun servizio nell'impostazione **Noleggio sale: servizio in fattura**, o il prezzo concordato in un'altra valuta. Lo corregga e tocchi di nuovo: una fattura non viene mai creata due volte.
 
 **Vedi anche:** [Prenotare una sala](help:user.sessions.reserve-room)
 
@@ -5911,6 +6013,7 @@ Gestisce più di un indirizzo e vuole che ogni piano e ogni membro appartengano 
 
 **Da sapere**
 
+- **Sedi** non ha bisogno di posti: anche uno studio o un negozio con un secondo indirizzo la attiva. Solo un’attività con posti ha livelli da scegliere.
 - La sede predefinita porta l'indirizzo dello spazio di lavoro. La sede di un membro è l'indirizzo che compare sui suoi documenti.
 - **Elimina questa sede** riporta i suoi piani e i suoi membri alla sede predefinita.
 - Una sede che è una persona giuridica a sé può avere la propria registrazione e la propria partita IVA.
@@ -5937,7 +6040,7 @@ Vuole vedere chi fa parte del Suo spazio, con quale piano, e aprire chiunque per
 **Passaggi**
 
 1. Apra [Membri e piani](app:/members) dal menu.
-2. Legga ogni riga: l'e-mail, la quota del piano (oppure **Senza abbonamento**), il ruolo e uno stato quando non è quello abituale: **In attesa**, **In pausa** o **Uscito**.
+2. Legga ogni riga: il nome, la quota del piano (oppure **Senza abbonamento**), il ruolo e uno stato quando non è quello abituale: **In attesa**, **In pausa** o **Uscito**.
 3. Tocchi una riga per aprire la [pagina del membro](help:user.members.page) di quella persona.
 
 **Da sapere**
@@ -5945,6 +6048,7 @@ Vuole vedere chi fa parte del Suo spazio, con quale piano, e aprire chiunque per
 - Quando ci sono persone con un piano completo che nessuno ha scelto, una riga sopra l'elenco dice quante sono e quanto costano questi piani al mese. **Vederli** le nomina; **Togliere questi piani** mette fine ai piani. I mesi già fatturati restano invariati.
 - Quando addebiti o pagamenti di una persona senza account non sono mai stati registrati, una scheda sopra l'elenco dice quanti sono, di chi e l'importo. **Registrali** registra esattamente quell'importo; **Scartali** non registra nulla. Ciò che una delle sue regole di convalida lascia a qualcun altro resta in sospeso, e un messaggio dice chi si attende. Se qualcosa è cambiato da quando ha aperto la pagina, non viene registrato nulla e la scheda mostra il nuovo importo.
 - Una riga mostra anche gli indicatori **max** e **alla volta** quando ha impostato un [limite di prenotazioni](help:user.members.reservation-limit) o più di una [prenotazione simultanea](help:user.members.simultaneous).
+- L'elenco non mostra alcun indirizzo e-mail; può trovare una persona con il suo indirizzo e leggerlo nella sua pagina. Al computer, **Colonne** sopra la tabella aggiunge la colonna dell'e-mail, solo per Lei.
 - Un tablet a parete collegato come chiosco è contrassegnato con **Dispositivo**, e un'azienda che Lei gestisce come profilo gestito con **Azienda**. I filtri **Persone**, **Dispositivi** e **Aziende** sopra l'elenco mostrano un solo tipo alla volta.
 - In base alle funzioni attive, la barra in alto (pulsanti con icona e suggerimento) offre **Notifica tutti gli admin**, **Aggiungi un profilo gestito** e, per i proprietari, **Invita un membro** e **Fatturazione**.
 - Anche gli amministratori accedono a questa schermata; i comandi che cambiano il denaro o i ruoli restano al proprietario.
@@ -6579,7 +6683,7 @@ Vuole sapere, prima di affidarsi, quali fatture DesKilo emette da sé e quali co
 
 | Situazione | Nell'app | Fuori dall'app |
 |---|---|---|
-| Uno spazio in Francia o in Germania, soggetto a IVA o fuori dal campo dell'IVA | Fatture emesse, numerate, inviate e seguite | — |
+| Uno spazio nell'Unione europea, nel Regno Unito, in Svizzera o in Canada, soggetto a IVA o fuori dal campo dell'IVA | Fatture emesse, numerate, inviate e seguite | — |
 | Una postazione, un ufficio o una sala, qualunque sia il cliente, anche all'estero | Emesse con la Sua IVA: il luogo della prestazione è l'edificio | — |
 | Uno spazio in un altro paese | Prenotazioni, estratti e pagamenti | Le fatture, con il Suo commercialista |
 | Il regime esente da IVA | — | Le fatture, con il Suo commercialista |
@@ -6724,7 +6828,7 @@ Indica entro quando le fatture sono da pagare.
 
 - Lasciato vuoto, le fatture stampano «Pagamento al ricevimento.»
 - Un membro può avere condizioni di pagamento proprie; queste vengono stampate sui documenti di quel membro.
-- I solleciti non leggono questo testo: contano dalla data della fattura più **Giorni fino al primo promemoria** nelle regole di sollecito. Le condizioni di pagamento sono solo ciò che il documento stampa.
+- I solleciti non leggono questo testo: contano dalla data della fattura più **Giorni per pagare prima del primo promemoria** nelle regole di sollecito. Le condizioni di pagamento sono solo ciò che il documento stampa. Il primo è previsto il giorno dopo.
 
 **Vedi anche:** [Regole di sollecito](help:user.money.reminders.rules)
 
@@ -6851,7 +6955,7 @@ Dichiara la posizione della Sua organizzazione ai fini dell'IVA. La scelta stabi
 - Fuori dal campo di applicazione dell'IVA: non viene stampata alcuna partita IVA; La identifica il numero di registrazione.
 - Sotto il limite delle piccole imprese: la partita IVA se ne ha una, altrimenti il numero di registrazione. Se addebita l'IVA, viene richiesta la partita IVA.
 - Scegliere il regime è una decisione fiscale, non un'impostazione del software. La confermi con il Suo commercialista prima di emettere fatture.
-- In questa versione l'app emette direttamente le fatture per gli spazi in Francia o in Germania, a clienti nazionali, qualunque sia la Sua risposta tra le tre.
+- In questa versione l'app emette direttamente le fatture per gli spazi negli Stati membri dell'Unione europea, nel Regno Unito, in Svizzera e in Canada, a clienti nazionali, qualunque sia la Sua risposta tra le tre. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. Altrove conservi qui gli estratti conto ed emetta le fatture fuori dall'app.
 
 **Vedi anche:** [Partita IVA](help:user.money.vat.number) · [Numero di registrazione](help:user.money.legal.legal-id)
 
@@ -7465,10 +7569,13 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 
 **Da sapere**
 
+- Un cliente con affitti fino a oggi che non sono su nessuna fattura ha una propria voce sotto **Da fare**: il nome, il numero di affitti, l’importo e **Fattura**. Il pulsante apre una nuova fattura con questi affitti; la pagina del cliente mostra la stessa riga. Le date successive di un affitto ripetuto aspettano che arrivi il loro giorno.
 - Una nota di credito che l'attività deve non conta mai in ciò che le è dovuto: attende in **Pagare i rimborsi**.
-- Ogni stato è una parola oltre che un colore: **Scade oggi**, **Pagamento ricevuto · da abbinare**, **In attesa della conferma del cliente**, **Sospesa**.
+- Ogni stato è una parola oltre che un colore: **Scade oggi**, **Pagamento ricevuto · da abbinare**, **In attesa della conferma del cliente**, **Sospesa**. Una fattura è in ritardo dal giorno dopo la scadenza: solo allora conta i giorni di ritardo e solo allora viene proposto un sollecito.
 - Le sue fatture sono nelle sue finanze, in **Le mie fatture**.
 - Una fattura non si modifica né si cancella: una sbagliata si corregge con una fattura sostitutiva.
+- Finché l'elenco è ancora in lettura, indica **Non è ancora stato letto tutto.** al posto di un numero; conta quando c'è tutto.
+- Nel menu, il numero accanto a **Fatture** conta ciò che la attende nelle fatture dell'attività. Il numero accanto a **Le mie finanze** riguarda solo il suo denaro.
 
 **Vedi anche:** [Fatturare il mese](help:user.invoicing.month) · [Seguire una fattura](help:user.invoicing.open)
 
@@ -7518,32 +7625,39 @@ Fattura un mese a un membro.
 
 - Le fatture derivano dai dati rilevati e non si possono comporre a mano. L'ultima riga è il **Saldo**.
 - Un mese si può fatturare una sola volta per membro e un mese ancora in corso Le segnala che le posizioni potrebbero cambiare.
-- Se manca un dato obbligatorio, **Completi questi dati prima dell'emissione** lo elenca (indirizzo, partita IVA, fondamento dell'esenzione, aliquota IVA; anche il Paese dello spazio, che deve essere la Francia o la Germania).
-- In questa versione l'emissione nell'app è disponibile per gli spazi in Francia o in Germania, anche per clienti all'estero: una postazione, un ufficio o una sala porta la Sua IVA ovunque viva il cliente. Le fatture all'esportazione o a un acquirente esente, e un'inversione contabile senza verifica VIES valida, si emettono fuori dall'app con il Suo commercialista, e un servizio generico a un cliente estero richiede prima la sua qualità (professionista o consumatore).
+- Se manca un dato obbligatorio, **Completi questi dati prima dell'emissione** lo elenca (indirizzo, partita IVA, fondamento dell'esenzione, aliquota IVA; anche il Paese dello spazio, che deve essere uno Stato membro dell'Unione europea, il Regno Unito, la Svizzera o il Canada).
+- In questa versione l'emissione nell'app è disponibile per gli spazi negli Stati membri dell'Unione europea, nel Regno Unito, in Svizzera e in Canada, anche per clienti all'estero: una postazione, un ufficio o una sala porta la Sua IVA ovunque viva il cliente. Le fatture all'esportazione o a un acquirente esente, e un'inversione contabile senza verifica VIES valida, si emettono fuori dall'app con il Suo commercialista, e un servizio generico a un cliente estero richiede prima la sua qualità (professionista o consumatore).
 - Una fattura emessa è firmata e immutabile.
 
 **Vedi anche:** [L'assistente di chiusura mensile](help:user.invoicing.wizard)
 
-### Raggruppare un progetto in una categoria di servizi
+### Seguire un progetto cliente
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
-Classificate un progetto cliente in una delle vostre categorie di servizi, così progetti e servizi sono raggruppati allo stesso modo.
+Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto rende e quanto costa.
 
 **Passaggi**
 
 1. In **Vendite e incassi**, aprire [Progetti](app:/money/projects) e toccare **Nuovo progetto**.
-2. Scegliere la **Categoria** tra le vostre categorie di servizi, poi il cliente e le date.
+2. Inserire il **Nome** e scegliere il **Cliente**. Un cliente che non è ancora nell'elenco si crea con **Nuovo cliente**, alla fine dell'elenco. Il resto è facoltativo.
 3. Toccare **Salva**.
 
 **Da sapere**
 
+- L'**Inizio** è oggi finché non lo si cambia. Indicare la **Fine** o una **Durata** in giorni, settimane o mesi: vale l'ultima inserita e calcola l'altra. Un nuovo inizio lascia la fine dov'è; una fine prima dell'inizio è segnalata sotto il campo.
+- Con le **Ore previste** e il **Budget IVA esclusa** si misura il progetto.
+- La categoria si trova sotto **Altro**. **Nuova categoria** ne crea una da lì, per chi può modificare le impostazioni dell'azienda. Senza categoria il progetto semplicemente non è raggruppato.
+- Nel progetto aperto toccare **+ Tempo**, **+ Vendita**, **+ Acquisto**, **+ Persona** o **+ Evento**. Il progetto è già scelto.
+- Scrivere un tempo come lo si dice: «2 g», «7,5 h», «1:30» o «90 min». Un giorno vale otto ore, e il campo mostra come lo ha letto, per esempio «2 giorni = 16 h». Un numero da solo indica le ore.
+- Quando il lavoro è svolto da un libero professionista, scegliere il fornitore e inserire il **Costo IVA esclusa / h** accanto al prezzo. Il campo parte da quanto quel fornitore ha chiesto l'ultima volta in questo progetto, altrimenti in un altro. La voce mostra poi come nascono i due importi: «16 h × 80,00 € = 1.280,00 € · costo 840,00 € (Atelier Plume)».
+- La fattura del fornitore creata da una voce aggiunge l'IVA, all'aliquota dell'ultima fattura di quel fornitore, altrimenti alla Sua aliquota ordinaria. Confrontarla con il documento prima di inviarla. Una voce precedente con «IVA inclusa» mantiene il suo importo.
 - L'elenco è il vostro: aprire **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di servizi** per aggiungerne o rinominarne una. Un nuovo nome compare su ogni progetto raggruppato in essa.
 - Una categoria ritirata non è proposta per un nuovo progetto.
 - Un progetto creato prima della scelta delle categorie conserva le parole che gli sono state date. Quando quelle parole sono il nome di una delle vostre categorie, il progetto vi è raggruppato; altrimenti mostra le sue parole seguite da «non è una categoria».
 - Per modificare un progetto, aprirlo e toccare **Modifica progetto**: si apre il modulo con cui è stato creato, compilato con nome, cliente, categoria, date e limiti. Parole che non sono una categoria compaiono sotto il selettore seguite da «non è una categoria» finché non se ne sceglie una; salvato senza scelta, il progetto conserva le sue parole.
 - Se la modifica viene rifiutata, per esempio perché un nuovo periodo lascerebbe fuori lavoro registrato, il modulo resta aperto con quanto inserito e lo dice.
-- Se le categorie non possono essere lette, il selettore lo dice e il progetto non può essere salvato finché non sono lette.
+- Se le categorie, i clienti o i fornitori non possono essere letti, il modulo dice perché e propone **Riprova**; quanto inserito resta.
 - I progetti stanno in **Vendite e incassi**, accanto ai preventivi e agli ordini. Su uno schermo ampio un progetto si apre accanto all'elenco.
 - Per fatturare un progetto, aprirlo e toccare **Fatturare tempo e vendite**. Il tempo registrato (le ore alla tariffa oraria) e le vendite (un'unità ciascuna al suo prezzo) entrano in una bozza di fattura, ogni riga con il nome del progetto, prima il tempo. La bozza si apre per essere verificata ed emessa come ogni fattura. Ogni voce indica poi quella bozza, così nulla viene fatturato due volte; un evento pianificato non viene fatturato. Il pulsante compare finché il progetto ha tempo o vendite non ancora fatturati.
 
@@ -7563,16 +7677,22 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 
 1. In [Fatturazione](app:/invoices), tocchi un cliente e poi la fattura (oppure la tocchi nell'elenco per **Fatture**).
 2. Legga in alto cosa resta da pagare sul totale e la scadenza, oppure **Pagata per intero**.
-3. Legga **Cosa è successo**: l'emissione, la scadenza, ogni sollecito, un pagamento dichiarato dal cliente, il pagamento.
-4. Usi l'azione in basso: condividere il sollecito con il suo livello, **Conferma il pagamento**, **Abbina il pagamento** o **Registra il rimborso**.
+3. Legga **Cosa è successo**: l'emissione, se e quando è stata inviata per e-mail, la scadenza, ogni sollecito, un pagamento dichiarato dal cliente, il pagamento.
+4. Usi l'azione in basso: **Pagamento ricevuto**, condividere il sollecito con il suo livello, **Conferma il pagamento**, **Abbina il pagamento** o **Rimborsare**.
 5. Tocchi **Altro** per il PDF (**Vedi il PDF**, **Scarica il PDF**, **Condividi il PDF**), **Sospendi i solleciti**, **Abbina un pagamento** e le **Correzioni**: **Correggi con una fattura sostitutiva**, **Annulla questa fattura, emessa per errore**, **Stralcia il resto**.
+
+**Registrare un pagamento.** Il cliente paga al banco o il denaro è sul suo conto: tocchi **Pagamento ricevuto** sulla fattura. L'**Importo** è ciò che resta da pagare, il **Giorno** è oggi; li cambi se era diverso, ma il giorno non è mai dopo oggi. Scelga la **Modalità di pagamento**: **Contanti**, **Carta**, **Bonifico**, **Assegno** o un'altra; quella concordata sulla fattura, o l'ultima usata, è già scelta. Tocchi **Aggiungi una nota** se serve, poi **Salva**. La fattura di un ordine si paga allo stesso modo, sulla sua pagina.
+
+**Una parte, o più del dovuto.** Prima di salvare, il modulo dice a che cosa porta l'importo: **La fattura è pagata**, quanto resta da pagare o quanto resta come credito del cliente. Dopo una parte, **Pagamento ricevuto** resta sulla pagina per il resto. Un credito paga un'altra fattura quando lei lo abbina.
+
+**Quando il pagamento attende.** Senza una regola di convalida per i pagamenti, un pagamento che lei registra per un cliente conta subito. Con una regola può attendere: la pagina dice allora **In attesa della conferma del cliente** oppure, se il cliente non ha un accesso, **Attende una seconda approvazione**. La seconda persona lo trova sotto **In attesa della sua conferma**, vedere [Accettare o rifiutare una richiesta](help:user.collaborate.accept). Un pagamento sulla sua propria fattura attende qualcun altro, che tocca **Conferma il pagamento** o **Non ricevuto** sulla fattura; se lei è proprietario e la regola dice **La proprietà può convalidare il proprio** e chiede una sola persona, o se nessun altro può decidere, conta subito. Finché un pagamento attende, su quella fattura non se ne può registrare un altro.
 
 **Da sapere**
 
 - **Via e-mail** invia la fattura all'e-mail di contatto del cliente, e **Invia di nuovo** la invia ancora una volta. Un'e-mail accettata dal fornitore non prova che sia stata letta.
 - Sospesa, nessun sollecito parte finché non la riattiva.
 - La sostituzione o l'annullamento sono proposti finché niente è abbinato alla fattura, **Stralcia il resto** appena una parte è stata pagata. Una fattura non si modifica mai.
-- Un cliente che dice di aver pagato attende la sua risposta: controlli la banca, poi **Conferma il pagamento** o **Non ricevuto**.
+- Un cliente che dice di aver pagato attende la sua risposta: controlli la banca, poi **Conferma il pagamento** o **Non ricevuto**. Solo chi può deciderlo adesso ha questi pulsanti; gli altri leggono **Attende una seconda approvazione**.
 - **Regole fiscali applicate**, ripiegato sotto gli importi, nomina le regole fiscali datate con cui è stata fatta la fattura o la nota di credito: la regola, il giorno in cui inizia la sua versione e il giorno per cui è stata letta. Una nota di credito nomina quelle della fattura che corregge. Un documento più vecchio non ha questa parte. Per stampare le righe, metta il campo `tax_rules` nel suo modello di fattura; nessun modello pronto le stampa.
 
 **Vedi anche:** [Condividere i solleciti](help:user.invoicing.reminders) · [Abbinare un pagamento ricevuto](help:user.invoicing.payments)
@@ -7600,6 +7720,7 @@ Nel suo spazio i solleciti si condividono a mano, e alcuni sono dovuti.
 - Un sollecito è registrato sulla sua fattura solo quando è stato davvero condiviso o inviato. Una condivisione chiusa non registra niente.
 - Se del denaro ricevuto non è ancora assegnato, l'elenco le chiede di verificarlo prima (**Da verificare prima: denaro ricevuto e non assegnato**): il cliente potrebbe aver pagato.
 - Quando i solleciti partono da soli, questa voce non è in **Da fare**; **Regole** stabilisce come funzionano.
+- **Abbina** apre i pagamenti di quel cliente come pagina sopra i solleciti; Indietro torna a questi, come li ha lasciati.
 
 **Vedi anche:** [Regole di sollecito](help:user.money.reminders.rules) · [Solleciti automatici](help:user.money.reminders.automatic)
 
@@ -7607,7 +7728,7 @@ Nel suo spazio i solleciti si condividono a mano, e alcuni sono dovuti.
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
-Un pagamento è arrivato sul conto e lei indica quali fatture paga.
+Un pagamento è già sul conto del cliente, per esempio dall'estratto conto, e lei indica quali fatture paga. Per registrare il denaro che arriva per una fattura, usi **Pagamento ricevuto** sulla fattura: vedere [Seguire una fattura](help:user.invoicing.open).
 
 ![](assets/help/images/user-invoicing-payments--payment.en.b37e2c0fb.jpg)
 
@@ -7628,8 +7749,10 @@ Un pagamento è arrivato sul conto e lei indica quali fatture paga.
 
 - Ciò che resta del pagamento rimane come credito del cliente, e il foglio dice quanto.
 - Una fattura pagata in parte richiede una nota.
-- Un abbinamento può attendere una seconda approvazione quando una regola lo chiede.
+- Un abbinamento può attendere una seconda approvazione quando una regola lo chiede. Fino ad allora, un credito tenuto da un pagamento in eccesso è nel saldo del cliente ma non paga nulla. Rifiutare il pagamento toglie quel credito e riapre la fattura.
+- Dopo l'approvazione, una persona assegna quel credito a una fattura; nessuna fattura mensile lo detrae da sola. Un pagamento il cui credito paga già una fattura non si può rifiutare finché questo non è annullato.
 - Se nel frattempo qualcosa è cambiato, non si registra niente: la pagina rilegge il pagamento e dice perché.
+- **Pagamenti da abbinare** è una pagina con un proprio indirizzo: Indietro riporta al punto di partenza. Dopo l'ultimo pagamento resta aperta e dice che non c'è più niente da abbinare.
 
 **Vedi anche:** [Seguire una fattura](help:user.invoicing.open) · [La pagina di un cliente e il suo estratto conto](help:user.invoicing.customer)
 
@@ -7647,12 +7770,12 @@ L'attività deve del denaro a un cliente per una nota di credito, e lei registra
 
 1. In [Fatturazione](app:/invoices), trovi **Pagare i rimborsi** in **Da fare** e tocchi **Vedi**.
 2. Tocchi il cliente e poi la nota di credito: indica **Rimborso dovuto** e **L’attività deve questo rimborso**.
-3. Rimborsi il cliente, poi tocchi **Registra il rimborso** e confermi.
+3. Tocchi **Rimborsare**, controlli importo, giorno e modalità, poi tocchi **Rimborsare**. [Rimborsare una nota di credito](help:user.money.invoices.pay-back) spiega il modulo.
 
 **Da sapere**
 
 - Una nota di credito non conta mai in **Da incassare**.
-- Una volta registrata, la nota di credito indica **Rimborsata** e lascia **Da fare**.
+- Una volta rimborsato tutto, la nota di credito indica **Rimborsata** e lascia **Da fare**.
 
 **Vedi anche:** [Fatturare il mese](help:user.invoicing.month)
 
@@ -7762,7 +7885,7 @@ Decide quando e con quale frequenza si sollecita una fattura scaduta.
 **Passaggi**
 
 1. In [Fatturazione](app:/invoices), tocchi **Altro** e **Regole di sollecito**.
-2. Imposti **Numero di livelli di sollecito**, **Giorni fino al primo promemoria** e **Giorni tra i solleciti**.
+2. Imposti **Numero di livelli di sollecito**, **Giorni per pagare prima del primo promemoria** e **Giorni tra i solleciti**.
 3. Tocchi **Salva**.
 
 **Da sapere**
@@ -7861,6 +7984,7 @@ Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 - DesKilo non tiene una contabilità in partita doppia: i file sono ricostruiti dalle fatture e dai pagamenti e il Suo commercialista li completa.
 - Un file è bloccato finché non si risolvono i problemi nella fonte.
 - Alcuni formati ricordano che DesKilo non è un software certificato nel Suo Paese.
+- I documenti dell'archivio dell'esercizio sono stampati con il suo modello di fattura. Se il modello non si può leggere, nessun archivio viene salvato, e **Riprova** ricomincia.
 
 **Vedi anche:** [Conto IVA](help:user.money.vat.account) · [Il registro fatture](help:user.invoicing.register)
 
@@ -7882,6 +8006,8 @@ Prima che le cifre arrivino al Suo commercialista, vede se un periodo quadra: qu
 - **Non controllato** significa che una parte non è stata letta. Non significa mai che sia giusta. Ripeta il controllo o scelga un periodo più breve.
 - **Noto e corretto** mostra ciò che sembra insolito ed è giusto, come un'imposta che appartiene a un altro mese.
 - **Non registrato** accanto a **Inviato al commercialista** significa che i periodi contabili e i sistemi contabili sono disattivati. È un'impostazione, non un errore.
+- Il controllo nomina anche una fattura quando un periodo chiuso contiene un altro importo incassato rispetto ai pagamenti di quei giorni. Decide Lei: riapra il periodo con un motivo e lo esporti di nuovo, oppure faccia registrare la differenza dal Suo commercialista in un periodo aperto. Troppo nel periodo chiuso: clienti in dare, banca in avere. Troppo poco: il contrario.
+- Un pagamento che approva dopo la chiusura del suo mese è registrato il giorno dell'approvazione. Il suo testo nei libri nomina il giorno in cui è arrivato il denaro.
 - Il controllo mostra soltanto. Non corregge nulla e non registra nulla.
 - Con più sedi, le registrazioni e le esportazioni riguardano solo la sede scelta. Le altre parti riguardano tutta l'attività.
 
@@ -8449,6 +8575,7 @@ Vuole catturare ciò che fa, perché diventi un documento o una guida.
 - Ogni passaggio indica la schermata, l'azione e ciò che l'app ha risposto, come **Prenotato** o **Rifiutato**.
 - Accesso, pagamento, messaggi e altre schermate protette lasciano soltanto un segnaposto.
 - Se passa a un altro account o a un altro spazio, la registrazione termina.
+- Si registra anche la pagina di un preventivo, di un ordine, di un articolo o di una fattura. La registrazione dice che era aperto un preventivo, mai quale.
 
 **Vedi anche:** [Riservatezza delle registrazioni](help:user.advanced.recorder-privacy)
 
@@ -8490,6 +8617,8 @@ Vuole che altri seguano un'attività che ha registrato.
 **Da sapere**
 
 - La guida resta sul Suo dispositivo sotto **Guide**. Una guida si può modificare o eliminare: **Elimina questa guida** non tocca la sua registrazione.
+- Una guida contiene al massimo 100 passi. Se la registrazione ne ha di più, l'app dice quanti sono e Lei sceglie quelli da includere in **Scegliere i passi**. La registrazione li conserva tutti.
+- Se qualcosa è stato rifiutato e Lei lo ha ripetuto, la guida lo chiede una volta sola.
 - Un passaggio che prenota attende la risposta reale. Nulla viene fatto al posto del lettore.
 - **Salva la guida** la scrive in un file che può consegnare.
 
@@ -8511,9 +8640,12 @@ Vuole essere accompagnato in un'attività sulle schermate reali.
 **Da sapere**
 
 - Usi **Indietro** e **Salta**, e apra **Tutti i passi** per vedere ciascuno come **Da fare**, **In attesa**, **Fatto**, **Preso atto** o **Saltato**.
+- Un passaggio facoltativo offre **Salta**; ogni altro **Continua senza questo passo**. Può lavorare in un altro ordine: un passaggio che la guida non ha visto è **Non visto**, e alla fine si legge quanti ne sono stati tralasciati.
 - Un passaggio che prenota attende la risposta: **In attesa del risultato…**. Se viene rifiutato, la guida dice che cosa provare; se non è arrivata alcuna risposta, Le chiede di verificare prima di riprovare.
+- Un passaggio su un elemento preciso Le chiede di aprirlo, per esempio «Apra il preventivo desiderato.», e il suo pulsante apre l'elenco. Una volta aperto, la guida vi resta.
+- Se ha scritto qualcosa senza salvarlo, la guida chiede prima di aprire un'altra pagina.
 - **Interrompi la guida** la termina. Nulla viene annullato.
-- La guida si mette in pausa quando cambia l'account o lo spazio, oppure quando il registratore di attività viene disattivato.
+- La guida appartiene allo spazio in cui ha fatto il suo primo passaggio. In un altro si mette in pausa e li nomina entrambi; torni indietro e tocchi **Riprendi**. Si mette in pausa anche quando cambia l'account o quando il registratore di attività viene disattivato.
 
 **Vedi anche:** [Il menu circolare](help:user.advanced.guide-circle)
 
@@ -8851,11 +8983,12 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 **Da sapere**
 
 - Nulla cambia prima di **Salva**. Scegliere un tipo più tardi propone di nuovo e non cambia mai nulla in silenzio.
-- **Spazio di coworking** non propone nulla: lo spazio resta com’era.
+- **Spazio di coworking** propone i suoi posti e ciò che serve al primo giorno. Ciò che un’attività ha già non viene proposto di nuovo.
 - Una funzione non ancora esaminata come stabile viene attivata solo se la spunta; altrimenti la attivi più tardi in **Funzioni**.
-- Oggi un’attività senza posti ha i suoi servizi con i prezzi, le fatture, il pagamento online, i messaggi e la sua pagina pubblica.
-- Uno **Studio**, un **Ambulatorio** e un **Salone** propongono anche **Lezioni e appuntamenti** e **Carnet di sessioni**. Uno studio offre i suoi servizi prima come lezioni, un ambulatorio o un salone come appuntamenti ([Offerto come sessione](help:user.money.services.session)).
-- Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)); la prenotazione di un singolo appuntamento non fa parte di questa versione. Con **Carnet di sessioni**, la cassa vende carnet, prove e sessioni singole ([Carnet e abbonamenti](help:user.sessions.products)); venderli in fattura o pagarli online non fa parte di questa versione.
+- Ogni tipo ha ciò che serve al primo giorno: servizi con categorie e prezzi, **Clienti fatturati**, fatture del mese e **Fatture singole**, **Note di credito sulle fatture**, **Gestione IVA**, **Acquisti** e **Scorte dalle spese**. **Studio**, **Ambulatorio**, **Salone** e **Impresa di servizi** hanno anche il pagamento online, i messaggi e una pagina pubblica.
+- **Studio**, **Ambulatorio** e **Salone** propongono anche **Lezioni e appuntamenti**, **Carnet di sessioni**, **Appuntamenti** e **Avvisi di sessione**; uno studio, inoltre, **Corsi su richiesta** e **Prenotazioni delle sale**. Uno studio offre i suoi servizi prima come lezioni, un ambulatorio o un salone come appuntamenti ([Offerto come sessione](help:user.money.services.session)).
+- Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)), corsi interi, ognuno con il suo titolo, il suo numero di sessioni e il suo prezzo ([Un corso nell’orario](help:user.sessions.timetable.course)), e, con **Appuntamenti**, un’ora libera ([Appuntamenti](help:user.sessions.appointments)); può anche prenotare per un cliente ([Prenotare per un cliente](help:user.sessions.book-for-client)). Con **Carnet di sessioni**, vende carnet, prove e sessioni singole con la loro fattura ([Carnet e abbonamenti](help:user.sessions.products)).
+- **Libero professionista** e **Impresa di servizi** propongono anche **Preventivi ai clienti** e **Avanzamento dei servizi**. **Negozio** propone il magazzino, gli ordini e la cassa. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa.
 
 **Vedi anche:** [Che tipo di attività è? (Guida utente)](help:user.workspace.settings.business-kind) · [Attivare o disattivare interi processi](help:user.features.processes)
 
@@ -8909,7 +9042,7 @@ Vuole vedere una configurazione intera per un’attività senza posti, dal tipo 
 **Da sapere**
 
 - L’ambulatorio dimostrativo mostra il risultato: tre anni di fatture mensili per i propri servizi, in euro con IVA tedesca, e una planimetria vuota.
-- Emettere fatture dentro DesKilo oggi funziona solo per Francia e Germania, e l’ambulatorio è in Germania.
+- Emettere fatture dentro DesKilo funziona per gli Stati membri dell’Unione europea, il Regno Unito, la Svizzera e il Canada, e l’ambulatorio è in Germania.
 - Nessun passo di questo elenco aspetta un posto: l’ambulatorio può fatturare dal primo giorno.
 
 **Vedi anche:** [Denaro e imposte](help:setup.money.overview) · [Fatturare a mano o in automatico](help:setup.money.invoicing)
@@ -9145,7 +9278,7 @@ Vuole che lo spazio sappia dove si trova. Queste quattro scelte determinano più
 
 **Da sapere**
 
-- L’app elenca molti paesi, ma l’emissione di fatture dentro DesKilo oggi funziona solo per la Francia e la Germania. Altrove conserva gli estratti conto ed emette le fatture fuori dall’app.
+- L’app elenca molti paesi, ma l’emissione di fatture dentro DesKilo funziona per gli Stati membri dell’Unione europea, il Regno Unito, la Svizzera e il Canada. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. Altrove conserva qui gli estratti conto ed emette le fatture fuori dall’app.
 - Ciò che ogni paese consente in questa versione, operazione per operazione (dichiarazione IVA, fatture elettroniche, la cassa), è nella [tabella di copertura per paese](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Una sede in un altro paese con la valuta dello spazio resta una sede di questo spazio; un’altra valuta la rende una casa, un’impresa a sé con le regole del suo paese: usi **Aggiungere una casa all’estero** (vedi [Organizzazione](help:user.workspace.settings.organisation)).
 - La lingua dello spazio non è la lingua della sua app, che si trova nelle sue impostazioni personali.
 
@@ -9489,7 +9622,7 @@ Fa 45 − 4 + 4 = 45 funzionalità attive. Il modello non porta alcuna identità
 
 **Destinatari:** Proprietario
 
-Affitta scrivanie ai membri e invia loro fatture ogni mese, in Francia o in Germania. Non esiste un modello già pronto, quindi questo profilo è un elenco di ciò che aggiungere all’insieme Essenziale, in quest’ordine. Tutto dipende a catena da **Scheda Finanze** e **Fatture**, che sono già attive.
+Affitta scrivanie ai membri e invia loro fatture ogni mese, in un paese per cui l’app emette fatture. Non esiste un modello già pronto, quindi questo profilo è un elenco di ciò che aggiungere all’insieme Essenziale, in quest’ordine. Tutto dipende a catena da **Scheda Finanze** e **Fatture**, che sono già attive.
 
 | N. | Attivi | Perché | Richiede |
 |---|---|---|---|
@@ -9515,7 +9648,7 @@ Poi aggiunga solo ciò che la riguarda:
 **Da sapere**
 
 - Prima della prima fattura, completi la sua identità legale e l’IVA. Veda [Identità legale e fatturazione](help:setup.money.identity).
-- L’emissione qui funziona solo per gli spazi in Francia e in Germania.
+- L’emissione qui funziona per gli spazi negli Stati membri dell’Unione europea, nel Regno Unito, in Svizzera e in Canada. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. Altrove conservi qui gli estratti conto ed emetta le fatture fuori dall’app.
 - Attivi queste funzionalità una alla volta ed emetta prima una fattura di prova in uno spazio di prova. Veda [L’ordine in cui attivare le cose](help:setup.features.order).
 
 **Vedi anche:** [Denaro e fatturazione](help:setup.money.overview) · [Partire da un modello o da zero](help:setup.before.template)
@@ -9623,7 +9756,7 @@ L’app ha dei controlli per alcune contraddizioni e nessuno per altre. Nella ta
 | Se ha… | Controllo nell’app | Lacuna che resta |
 |---|---|---|
 | **Fatture** attive, nessuna identità legale | L’emissione viene rifiutata, con **Completi questi dati prima dell'emissione** che elenca l’indirizzo mancante, il numero di partita IVA e così via. La necessità compare anche in **Configurazione di questo spazio**, come **L'identità legale e l'indirizzo dello spazio**, **Necessario prima di fatturare**, e nella Sua posta. | La funzionalità è attiva dal primo giorno, quindi nulla impedisce di invitare i membri e di gestire un mese prima che esista l’identità. |
-| Un paese diverso da Francia o Germania | L’emissione dice che il paese «deve essere Francia o Germania per emettere qui». | Nulla la avvisa quando sceglie il paese o attiva la fatturazione. |
+| Un paese fuori dall’Unione europea, dal Regno Unito, dalla Svizzera e dal Canada | L’emissione dice che il paese «deve essere uno Stato membro dell’Unione europea, il Regno Unito, la Svizzera o il Canada per emettere qui». Conservi qui gli estratti conto ed emetta le fatture fuori dall’app. | Nulla la avvisa quando sceglie il paese o attiva la fatturazione. |
 | Registrato ai fini IVA, nessuna aliquota in vigore | L’emissione viene rifiutata finché non è in vigore un’aliquota predefinita. La descrizione di **Gestione IVA** e l’avviso nella schermata dell’identità legale lo dicono. | Con **Gestione IVA** disattivata, la configurazione è nascosta mentre le aliquote memorizzate continuano ad applicarsi. Controlli le aliquote dopo averla disattivata. |
 | **Pagamenti online** attivi, nessun fornitore | Un nuovo pagamento online viene rifiutato quando la funzionalità è disattivata; il fornitore mancante compare in **Configurazione di questo spazio**. | Può attivarla senza un fornitore. Lo colleghi prima: [Fornitore di pagamenti](help:user.money.payments.provider). |
 | **Modalità chiosco** attiva, nessun badge e nessun membro chiosco | **Badge RFID / NFC**, **Badge QR**, **Foto dei membri al chiosco** e **Accedi con un badge** non possono essere attivi senza di essa. | Nulla verifica che esista un membro chiosco o che sia stato emesso un badge. Veda [Gestire un tablet a muro](help:user.kiosk.mode). |
@@ -9675,7 +9808,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 
 | Funzionalità | Che cosa aggiunge per i membri | Di che cosa ha bisogno | Chi configura |
 |---|---|---|---|
-| **Sedi** | Più indirizzi, ciascuno con la propria registrazione. | Almeno una sede | Proprietario |
+| **Sedi** | Più indirizzi, ciascuno con la propria registrazione, con o senza posti. | Almeno una sede | Proprietario |
 | **Eliminare spazi con cronologia** | I proprietari possono eliminare un posto che ha prenotazioni passate. | | Nessuno |
 | **Gli admin possono bloccare i posti** | Posti segnati come non prenotabili per manutenzione. | | Proprietario |
 | **Orari di lavoro** | La giornata lavorativa e la prenotazione a orario esatto. | | Proprietario |
@@ -9864,6 +9997,8 @@ Vuole che ogni ruolo detenga ciò che gli serve e nient’altro. È il principio
 | Persone | **Gestire i membri**, **Consultare i dati personali dei membri** |
 | Prenotazioni e luogo | **Gestire le prenotazioni degli altri**, **Operare il chiosco e i badge**, **Gestire sedi e modificare la planimetria** |
 | Denaro, lettura e approvazione | **Consultare le finanze dello spazio**, **Approvare le spese**, **Gestire servizi e pacchetti**, **Consultare gli accordi commerciali**, **Gestire gli accordi commerciali**, **Richiedere modifiche alle condizioni di pagamento**, **Esportare contabilità e dati** |
+| La cassa | **Organizzare le casse**, **Modificare un prezzo alla cassa**, **Approvare uno sconto oltre il limite alla cassa** |
+| Lezioni | **Vedere gli elenchi dei partecipanti delle lezioni**, **Registrare le presenze alle lezioni** |
 | Documenti e dati | **Gestire la libreria dei documenti**, **Consultare i dati dello spazio** |
 | I due lati di uno spazio | **Distribuire in sviluppo**, **Entrare nello spazio di produzione** |
 
@@ -10098,7 +10233,7 @@ Vuole essere certo che ogni richiesta per cui crea una regola possa ricevere una
 1. Apra [Regole di convalida](app:/validation) e legga ogni scheda personalizzata: «Tutti gli admin — qualsiasi 2» significa due persone.
 2. Apra [Membri e piani](app:/members). Conti i proprietari e gli amministratori attivi. Le persone in pausa o uscite non contano.
 3. Apra **Configurazione di questo spazio** in [Spazio di lavoro](app:/workspace-settings). L’area **Ruoli e chi convalida le richieste** dice «Una regola richiede più validatori di quanti ne abbia questo spazio» quando ne conta troppo pochi. L’area diventa allora obbligatoria, qualunque sia il tipo di richiesta, e [Che cosa richiede la Sua attenzione](help:user.collaborate.attention) la segnala.
-4. Apra [Eventi](app:/events). **In attesa della sua conferma** mostra ciò che attende, e una riga mostra «1/2 validazioni».
+4. Apra [Eventi](app:/events). **Da decidere** mostra ciò che attende, e una riga mostra «1/2 validazioni».
 
 **Da sapere**
 
@@ -10169,7 +10304,7 @@ Risponda a due domande: i membri Le pagano lo spazio e vuole che le fatture lega
 |---|---|---|
 | 1. Nessun denaro | Lo spazio è gratuito, oppure i membri sono amici che dividono l'affitto fuori dall'app | Lascia spente le funzioni economiche. I membri prenotano; nessuno riceve una fattura. |
 | 2. Estratti conto e pagamenti, fatture all'esterno | Ha già un commercialista o uno strumento di fatturazione, oppure lavora in un paese per cui DesKilo non può emettere fatture | I membri hanno un estratto conto mensile, Lei registra i pagamenti ricevuti ed esporta le cifre per il commercialista. Le fatture legali vengono prodotte altrove. |
-| 3. Fatture emesse da DesKilo | Si trova in Francia o in Germania ed sa se addebita l'IVA | DesKilo produce fatture firmate e numerate a partire dalle prenotazioni, con la Sua identità legale stampata. |
+| 3. Fatture emesse da DesKilo | Si trova nell'Unione europea, nel Regno Unito, in Svizzera o in Canada e sa se addebita l'IVA | DesKilo produce fatture firmate e numerate a partire dalle prenotazioni, con la Sua identità legale stampata. |
 
 **Passaggi**
 
@@ -10179,7 +10314,7 @@ Risponda a due domande: i membri Le pagano lo spazio e vuole che le fatture lega
 
 **Da sapere**
 
-- L'emissione di fatture nell'app esiste oggi per uno spazio in **Francia** o in **Germania**. In qualsiasi altro paese usi il percorso 2: gli estratti conto restano disponibili.
+- L'app emette fatture per uno spazio in uno Stato membro dell'**Unione europea**, nel **Regno Unito**, in **Svizzera** o in **Canada**. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. In qualsiasi altro paese usi il percorso 2: gli estratti conto restano disponibili e Lei emette le fatture fuori dall'app.
 - Il server rifiuta di emettere, e l'elenco **Completi questi dati prima dell'emissione** ne spiega il motivo, quando manca un dato o quando il trattamento non è gestito da DesKilo: vendite transfrontaliere, inversione contabile ed esportazioni vanno verificate ed emesse fuori dall'app con il Suo commercialista.
 - Anche una piccola impresa che non addebita l'IVA (franchise en base, Kleinunternehmer) emette qui le sue fatture: al posto dell'IVA riportano la dicitura prevista dalla legge.
 - Spegnere una funzione ferma le nuove operazioni di quel tipo; non cancella nulla.
@@ -10387,7 +10522,7 @@ Decide quando un pagamento è in ritardo e chi si occupa di sollecitare.
 **Passaggi**
 
 1. Attivi **Solleciti di pagamento** in [Funzionalità](help:user.features.switch). Si trova sotto **Fatture**.
-2. Imposti il numero di livelli e i tempi nelle [Regole di sollecito](help:user.money.reminders.rules): giorni fino al primo sollecito, giorni tra un sollecito e l'altro.
+2. Imposti il numero di livelli e i tempi nelle [Regole di sollecito](help:user.money.reminders.rules): giorni per pagare prima del primo sollecito, giorni tra un sollecito e l'altro.
 3. Decida se i solleciti partono da soli: attivi **Solleciti automatici** nella stessa finestra (vedi [Solleciti automatici](help:user.money.reminders.automatic)); deve essere attiva anche la funzione **Solleciti di pagamento automatici**.
 
 **Da sapere**
@@ -10541,8 +10676,9 @@ La notifica push viene inviata solo per le cinque righe contrassegnate «push» 
 
 | Fonte | Evento | Chi viene informato | Canale | Che cosa può cambiare il membro |
 |---|---|---|---|---|
-| Regole di convalida | Una richiesta ha bisogno di una conferma | Le persone indicate dalla regola (flusso, **In attesa della sua conferma**); la push va solo al membro a cui la richiesta si riferisce, mai a chi l'ha fatta, quindi i convalidatori ricevono la push solo se sono quel membro. Testo: «Someone needs your confirmation.» | Flusso, campanella; push | Spegnere la push sul dispositivo |
-| Prenotazioni | Un amministratore rimuove o annulla una prenotazione | Il membro spostato e ogni amministratore e proprietario attivo, tranne chi ha agito. Testo: «A reservation was removed by an admin.» | Flusso; push | Spegnere la push sul dispositivo |
+| Regole di convalida | Una richiesta ha bisogno di una conferma | Le persone indicate dalla regola (flusso, **Da decidere**); la push va solo al membro a cui la richiesta si riferisce, mai a chi l'ha fatta, quindi i convalidatori ricevono la push solo se sono quel membro. Testo: «Someone needs your confirmation.» | Flusso, campanella; push | Spegnere la push sul dispositivo |
+| Prenotazioni | Un amministratore annulla la prenotazione di un'altra persona | Il membro spostato e ogni amministratore e proprietario attivo, tranne chi ha agito. Testo: «A reservation was removed by an admin.» | Flusso; push | Spegnere la push sul dispositivo |
+| Prenotazioni | Chi gestisce le prenotazioni cambia il posto o gli orari della prenotazione di un'altra persona | Il membro che la detiene. Testo: «Una delle sue prenotazioni è stata modificata.» | Flusso; push | Spegnere la push sul dispositivo |
 | Solleciti di pagamento | Una fattura è scaduta e scatta un livello di sollecito | Il membro a cui è intestata la fattura. La fattura di un proprietario arriva al proprietario stesso. Testo: «A payment reminder is waiting for you.» | Avviso nel flusso; push | Spegnere la push sul dispositivo |
 | Notifiche tra membri | Un nuovo messaggio | Messaggio diretto: il destinatario. Gruppo: i partecipanti tranne il mittente. Una conversazione silenziata da un membro resta muta per quel membro. Testo: «You have a new message.» | Messaggi, campanella; push | Silenziare, fissare o archiviare una conversazione; spegnere la push |
 | Menzioni nei messaggi | Un messaggio di gruppo nomina qualcuno | Le persone nominate, anche in una conversazione silenziata. Testo: «You were mentioned in a conversation.» | Messaggi; push | Spegnere la push |
@@ -10605,7 +10741,7 @@ Le notifiche push non arrivano con l'app da sole. Se gestisce il Suo spazio sull
 - Senza i passaggi da 1 a 4 non viene inviata alcuna push, qualunque cosa dicano gli interruttori. Il flusso, la campanella e i messaggi funzionano comunque.
 - L'elenco dettagliato è per l'operatore: vedi [Piattaforme](help:user.advanced.platforms) e [Il Suo server](help:user.advanced.own-server).
 - Il testo della push non contiene mai un nome né un orario: è voluto, per la riservatezza.
-- Associare il segreto push su ogni installazione: salvare prima lo stesso valore casuale privato in Vault come `deskilo_push_shared_secret`, poi come `PUSH_SHARED_SECRET` per la funzione push. Provare un messaggio e un sollecito dopo l’associazione. Senza il segreto, la funzione push accetta solo la credenziale di servizio: messaggi e solleciti non partono finché il segreto non è associato. Non copiare mai il segreto nell’app o nel file XML di configurazione.
+- Associare il segreto push su ogni installazione: salvare prima lo stesso valore casuale privato in Vault come `deskilo_push_shared_secret`, poi come `PUSH_SHARED_SECRET` per la funzione push. Provare un messaggio e un sollecito dopo l’associazione. Senza il segreto, la funzione push accetta solo la credenziale di servizio: la copia push di un messaggio o di un sollecito non parte finché il segreto non è associato. I messaggi e i solleciti stessi arrivano nel flusso, nella campanella e nell’elenco dei messaggi. Non copiare mai il segreto nell’app o nel file XML di configurazione.
 
 **Vedi anche:** [Notifiche push su questo dispositivo](help:user.privacy.push)
 
@@ -10646,7 +10782,7 @@ Lo faccia in uno spazio di prova (vedi [una prova sicura](help:setup.money.dry-r
 
 1. Messaggio: dall'account del membro, scriva al proprietario in [Messaggi](app:/me?tab=messages). Sull'account del proprietario la campanella lo conta e la conversazione risulta non letta. La apra: il messaggio del membro mostra una conferma di lettura.
 2. Menzione: in una conversazione di gruppo, nomini il proprietario (la funzione di menzione della messaggistica deve essere attiva). Se la push è configurata, il telefono del proprietario mostra «You were mentioned in a conversation.»
-3. Decisione: come membro, chieda di eliminare una prenotazione passata (la funzione **Richieste di eliminazione prenotazioni** deve essere attiva). Il proprietario la vede sotto **In attesa della sua conferma** in [Eventi](app:/events); risponda e osservi come cambia il flusso del membro.
+3. Decisione: come membro, chieda di eliminare una prenotazione passata (la funzione **Richieste di eliminazione prenotazioni** deve essere attiva). Il proprietario la vede sotto **Da decidere** in [Eventi](app:/events); risponda e osservi come cambia il flusso del membro.
 4. Rimozione: come proprietario, rimuova una prenotazione futura del membro. Il flusso del membro la mostra e un telefono con la push mostra «A reservation was removed by an admin.»
 5. Promemoria: come membro, prenoti un posto che inizia fra circa 20 minuti (una prenotazione che inizia fra meno di 15 minuti non riceve alcun promemoria). Circa 15 minuti prima dell'inizio, il telefono del membro mostra il promemoria di check-in.
 6. Sollecito di pagamento: con **Solleciti di pagamento** attivi, attivi **Solleciti automatici** nelle regole di sollecito con un breve ritardo per il primo sollecito, emetta una fattura di prova con un termine di pagamento, attenda che il ritardo passi, poi apra Finanze come proprietario o comproprietario; il flusso del membro mostra l'avviso.
@@ -10931,7 +11067,7 @@ Vuole sapere quali Suoi errori l'app Le segnalerà e dove lo farà, così da gua
 | La riga che blocca una prima prenotazione | Le aree che l'elenco segna **Necessario per una prima prenotazione**: un fuso orario, una valuta, un giorno della settimana aperto, un posto, membri che possiedono **Prenotare e usare le prenotazioni** (un nuovo spazio non concede loro nulla) e, quando una regola di convalida di qualsiasi tipo chiede più convalidatori di quanti ce ne siano, quei convalidatori. Il resto è facoltativo e si può mettere da parte con **Più avanti**. | **Prima che qualcuno possa prenotare qui**, nella scheda Primi passi di [Prenota](app:/reserve) |
 | La riga che blocca una prima fattura | Con **Fatture** attiva, l'identità legale e l'indirizzo dello spazio. Senza di essi non si può emettere alcuna fattura, quindi l'area non si può mettere da parte. | **Configurazione di questo spazio**: l'area **L'identità legale e l'indirizzo dello spazio**, segnata **Necessario prima di fatturare**; finché è il passo successivo, il titolo della scheda dice «Prima di fatturare: …» |
 | Ciò che le Sue funzioni richiedono ancora in locale | Dati bancari, un fornitore di pagamenti online, un account di fatturazione elettronica, una sede. L'identità legale non compare qui: con **Fatture** attiva è un'area a sé (sopra). | La stessa scheda, area **Dati richiesti dalle funzioni (identità, banca, piattaforme)**, con **Configura** e **Consigliato** |
-| La protezione delle fatture | Una fattura viene rifiutata finché non è completa: l'indirizzo dello spazio, la sua partita IVA, un paese tra Francia e Germania, una base giuridica per un'esenzione, nome, indirizzo e partita IVA del membro quando si applica l'inversione contabile, un'aliquota IVA in vigore, una spiegazione per ogni riga fatturata allo 0 %. Le fatture transfrontaliere, con inversione contabile, di esportazione ed esenti vengono rifiutate: le emetta fuori dall'app. | **Completi questi dati prima dell'emissione**, con l'elenco delle voci mancanti |
+| La protezione delle fatture | Una fattura viene rifiutata finché non è completa: l'indirizzo dello spazio, la sua partita IVA, un paese per cui l'app emette fatture, una base giuridica per un'esenzione, nome, indirizzo e partita IVA del membro quando si applica l'inversione contabile, un'aliquota IVA in vigore, una spiegazione per ogni riga fatturata allo 0 %. Le fatture transfrontaliere, con inversione contabile, di esportazione ed esenti vengono rifiutate: le emetta fuori dall'app. | **Completi questi dati prima dell'emissione**, con l'elenco delle voci mancanti |
 | La protezione dei pagamenti online | Con **Pagamenti online** spento, il server rifiuta un nuovo pagamento online. Uno già aperto si conclude comunque. | Le schermate dei pagamenti (la riga della funzione non riporta alcuna nota in proposito) |
 | La protezione delle convalide | **Validazioni richieste** in numero superiore alle persone disponibili, per qualsiasi tipo di richiesta. | **Validatori idonei insufficienti.** nell'editor della regola; «Una regola richiede più validatori di quanti ne abbia questo spazio» nell'elenco di prontezza, dove **Ruoli e chi convalida le richieste** diventa allora obbligatoria |
 | Il blocco di valuta e paese | Quando lo spazio ha emesso un documento o registrato denaro, il server rifiuta qualsiasi cambio di **Valuta** o **Paese**, dal modulo delle impostazioni, da un'importazione o da qualsiasi altro punto. Il fuso orario non è bloccato. | «La valuta e il paese sono fissati non appena lo spazio ha emesso un documento o registrato denaro. Non è stato salvato nulla.» quando salva [Spazio](app:/workspace-settings) |
@@ -10957,7 +11093,7 @@ Vuole l'elenco onesto di ciò che resta a Suo carico. Sono configurazioni che l'
 
 | Errore | Perché nulla lo ferma | Come evitarlo |
 |---|---|---|
-| Scegliere un paese diverso da Francia o Germania e aspettarsi delle fatture | L'app offre molti paesi e aliquote IVA, ma emette fatture solo per Francia e Germania. Nulla lo dice quando sceglie il paese. | Deciderlo prima di promettere una fattura ai membri. Altrove, tenga gli estratti conto nell'app ed emetta le fatture all'esterno. |
+| Scegliere un paese fuori dall'Unione europea, dal Regno Unito, dalla Svizzera e dal Canada e aspettarsi delle fatture | L'app offre più paesi e aliquote IVA di quelli per cui emette fatture. In Spagna, Italia, Polonia e Romania emette quando la piattaforma nazionale di fatturazione è aperta per la Sua impresa. Nulla lo dice quando sceglie il paese. | Deciderlo prima di promettere una fattura ai membri. Altrove, tenga gli estratti conto nell'app ed emetta le fatture all'esterno. |
 | Essere soggetti a IVA senza alcuna aliquota in vigore | L'emissione viene rifiutata, ma solo alla prima fattura. La descrizione di **Gestione IVA** e l'avviso nella schermata dell'identità legale lo dicono; nulla La ferma prima. Con **Gestione IVA** spenta, la configurazione è nascosta ma le aliquote memorizzate continuano ad applicarsi. | Aggiungere l'aliquota in [IVA](app:/vat) prima della prima chiusura mensile ed eseguire una fattura di prova. |
 | **Pagamenti online** attivi senza fornitore | Può attivarli; il fornitore mancante compare solo come voce nell'elenco di prontezza. | Collegare prima il fornitore, poi attivare. |
 | **Fatture** attive senza identità legale | La funzione è attiva fin dal primo giorno. L'elenco di prontezza segna l'identità **Necessario prima di fatturare** e la Sua posta la segnala, ma nulla Le impedisce di invitare membri e far girare un mese; il rifiuto arriva al momento dell'emissione. | Compilare l'identità prima di dire ai membri che verranno fatturati. |
@@ -11049,7 +11185,7 @@ Vuole un'abitudine breve che mantenga coerente lo spazio, in dieci minuti a fine
 **Passaggi**
 
 1. Apra **Configurazione di questo spazio**. Ogni area indica ancora **Pronto**, oppure **Non necessario qui**, oppure è messa da parte di proposito.
-2. Apra [Eventi](app:/events). **In attesa della sua conferma** è vuoto o piccolo, e nessun membro è **In attesa** da più di un giorno o due.
+2. Apra [Eventi](app:/events). **Da decidere** è vuoto o piccolo, e nessun membro è **In attesa** da più di un giorno o due.
 3. Riconti la squadra. Chi se n'è andato o è stato sospeso può lasciare una regola scoperta. Vedi [Evitare richieste che attendono per sempre](help:setup.people.stuck).
 4. Chiuda il mese: i giorni di chiusura sono inseriti, l'assistente di chiusura mensile è stato eseguito, i solleciti di pagamento sono partiti (in automatico ogni mattina, oppure all'apertura di Finanze dove il database non ha lo scheduler). Vedi [L'assistente di chiusura mensile](help:user.invoicing.wizard).
 5. Faccia l'esportazione dei dati e apra **Funzionalità** per verificare che, dopo le modifiche del mese, nessun processo richieda attenzione.
@@ -11267,7 +11403,7 @@ Fa la prima fattura, in due lingue, nello spazio di prova, con il commercialista
 
 **Da sapere**
 
-- L'app emette fatture solo per Francia e Germania. Rifiuta di emettere quando manca un elemento essenziale e indica che cosa manca.
+- L'app emette fatture negli Stati membri dell'Unione europea, nel Regno Unito, in Svizzera e in Canada; altrove conservi qui gli estratti conto ed emetta le fatture fuori dall'app. Rifiuta di emettere quando manca un elemento essenziale e indica che cosa manca.
 - Le fatture in uno spazio di prova portano una filigrana che lo dichiara.
 
 > **Attenzione** Dopo la prima fattura emessa nello spazio reale, la fattura è congelata, il suo numero non può essere riutilizzato e quel mese è bloccato per il membro. Le correzioni passano da un annullamento, una nota di credito o un rimborso.

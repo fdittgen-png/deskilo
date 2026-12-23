@@ -12,6 +12,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/invoice_due.dart';
 import '../../domain/money_face.dart';
 import '../../providers/money_face_controller.dart';
 import '../../providers/money_providers.dart';
@@ -54,7 +55,7 @@ class MyInvoicesList extends ConsumerWidget {
         .contains(WorkspaceFeature.settlementFold);
     // #3680 — "no invoices yet" is said of a list that was read; the
     // statuses wait for the matches and reminders.
-    final invoicesAsync = ref.watch(invoicesProvider);
+    final invoicesAsync = ref.watch(shownInvoicesProvider);
     final matchesAsync = ref.watch(invoiceMatchesProvider);
     final remindersAsync = ref.watch(invoiceRemindersProvider);
     final standIn = ReadsAnswer.of([invoicesAsync, matchesAsync, remindersAsync])
@@ -109,7 +110,7 @@ class MyInvoicesList extends ConsumerWidget {
     final now = ref.watch(clockProvider).now();
     final open = status == InvoiceLifecycle.open && invoice.totalCents > 0;
     final days = exposure.daysToTerm(invoice, now);
-    final overdue = open && days <= 0;
+    final overdue = open && dueStateOf(days) == DueState.late;
     // #812 — the journey: the bar and "your move" on the row itself; the
     // facts line keeps its due/overdue count (#726) beside them.
     final journey = watchInvoiceJourney(
@@ -122,6 +123,8 @@ class MyInvoicesList extends ConsumerWidget {
         ? null
         : overdue
             ? (l10n.moneyOverdueBy(-days))
+            : dueStateOf(days) == DueState.dueToday
+            ? l10n.invoicingStatusDueToday
             : (l10n.moneyDueIn(days));
     final facts = Text(
       [
@@ -188,7 +191,7 @@ class MyInvoicesList extends ConsumerWidget {
     );
     // #831 — the regrouped sources under their settlement, PDF only.
     if (invoice.settles.isEmpty) return card;
-    final all = ref.read(invoicesProvider).requireValue;
+    final all = ref.read(shownInvoicesProvider).requireValue;
     final currency = appFormatOf(context).moneyIn(invoice.currency);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -223,7 +226,7 @@ class MyInvoicesList extends ConsumerWidget {
         invoice: invoice,
         match: match,
         settledByNumber: settledByNumberOf(
-            invoice, ref.read(invoicesProvider).requireValue),
+            invoice, ref.read(shownInvoicesProvider).requireValue),
         canIssue: mayIssueInvoices(ref),
         isEu: workspaceIsEu(ref, country),
         payer: true,
@@ -266,7 +269,7 @@ class MyInvoicesTable extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final invoicesAsync = ref.watch(invoicesProvider);
+    final invoicesAsync = ref.watch(shownInvoicesProvider);
     final matchesAsync = ref.watch(invoiceMatchesProvider);
     final standIn = ReadsAnswer.of([invoicesAsync, matchesAsync]).standIn(
       onRetry: () => ref

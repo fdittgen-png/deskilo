@@ -133,7 +133,7 @@ const int _sageNominalLength = 8;
 
 /// The longest reference Sage 50 takes.
 const int sageReferenceLength = 30;
-const int _sageDetailsLength = 60;
+const int sageDetailsLength = 60;
 
 /// The Department Code of every row: no departmental analysis (sites carry
 /// no number yet), and Sage requires the column.
@@ -282,8 +282,8 @@ String _line(SageRow r) => [
   dmy(r.date),
   _cell(r.reference),
   _cell(
-    r.details.length > _sageDetailsLength
-        ? r.details.substring(0, _sageDetailsLength)
+    r.details.length > sageDetailsLength
+        ? r.details.substring(0, sageDetailsLength)
         : r.details,
   ),
   minorToText(r.netMinor, r.currency),

@@ -163,6 +163,28 @@
   "@memberMonthInProgress": {
     "description": "#704 - the money section of a member profile"
   },
+  "memberMonthToPay": "{amount} da pagare",
+  "@memberMonthToPay": {
+    "description": "Member page, the running month: what the person owes so far; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "memberMonthNothingToPay": "Niente da pagare",
+  "@memberMonthNothingToPay": {
+    "description": "Member page, the running month: the person owes nothing and has no credit"
+  },
+  "memberMonthInCredit": "{amount} a credito",
+  "@memberMonthInCredit": {
+    "description": "Member page, the running month: more was paid than is owed, the rest is the person's; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "memberInvoiceOpen": "{amount} da pagare",
   "@memberInvoiceOpen": {
     "description": "#704 - the money section of a member profile",
@@ -224,7 +246,6 @@
   "noteRefFilterEmpty": "Nessun risultato.",
   "noteRefAlert": "Avviso",
   "noteRefValidation": "Convalida",
-  "noteRefRefund": "Rimborso",
   "noteRefPickAlert": "Quale avviso?",
   "noteRefPickValidation": "Quale convalida?",
   "noteRefPickInvoice": "Quale fattura?",

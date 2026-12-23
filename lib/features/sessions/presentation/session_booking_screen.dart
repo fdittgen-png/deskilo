@@ -29,6 +29,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/state/keeps_shown_people.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/calendar_days.dart';
@@ -54,6 +55,7 @@ import 'class_day_chips.dart';
 import 'class_price_words.dart';
 import 'column_samples.dart';
 import 'session_booking_act.dart';
+import 'session_course_strip.dart';
 import 'session_join_request_acts.dart';
 import 'session_notices_dialog.dart';
 
@@ -169,7 +171,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
     final on = ref.watch(sessionRequestsOnProvider);
     if (!on) return const {};
     final business = ref.watch(sessionJoinSettingsProvider(workspaceId)).business;
-    final requests = ref.watch(myJoinRequestsProvider(workspaceId)).value ?? const <JoinRequest>[]; // empty-ok: see above
+    final requests = ref.watch(myJoinRequestsProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ?? const <JoinRequest>[]; // empty-ok: see above
     return {
       for (final s in sessions)
         s.id: (
@@ -239,6 +241,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
           ActionChip(key: const ValueKey('session-booking-all'), label: Text(l10n.calendarDeskAll), onPressed: () => setState(() => _focused = false))
         else if (weeks != null)
           Text(l10n.sessionBookingSubtitle(weeks)),
+        SessionCourseStrip(workspaceId: workspaceId, memberId: memberId, sessions: sessions, mine: mine),
         if (days.length > 1 && exact.isEmpty)
           ClassDayChips(
             key: const ValueKey('session-booking-days'),
@@ -265,6 +268,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
                 : sessions.where((s) => dateOf(s) == selected).toList(),
             chips: exact.isNotEmpty ? const [] : _chipsOf(sessions, teachers),
             keyOf: (s) => s.id,
+            nameOf: (s) => '${s.serviceName}, ${format.shortDate(s.startsAt)} ${format.time(s.startsAt)}',
             searchText: (s) => [
               format.shortDate(s.startsAt),
               format.time(s.startsAt),

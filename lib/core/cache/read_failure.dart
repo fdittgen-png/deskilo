@@ -59,6 +59,9 @@ ReadFailure classifyReadFailure(Object error) {
   return ReadFailure.other;
 }
 
+/// Whether [error] says that a read ran out of time: the server stopped it at its time limit, or the app stopped waiting.
+bool readTookTooLong(Object error) => error is TimeoutException || serverErrorCode(error) == PgCode.queryCanceled;
+
 /// A network answer that arrived intact but did not parse into the domain
 /// value. Never cached, never marked fresh, never answered from stale: a
 /// schema or contract failure must not hide behind an old copy.

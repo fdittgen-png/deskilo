@@ -44,7 +44,7 @@ class BookExportStep extends ConsumerWidget {
     );
     if (standIn != null) return standIn;
     final reference = watchWorkspaceTaxReference(ref);
-    final invoices = ref.watch(invoicesProvider).settled!;
+    final invoices = ref.watch(shownInvoicesProvider).settled!;
     if (invoices.isEmpty) {
       return Text(l10n.invoiceAccountingExportEmpty, key: const ValueKey('books-export-empty'));
     }

@@ -2,6 +2,7 @@
 // #4529 — Master data › Service categories on a phone and on a desk: a business starts with none; one is added through its sheet,
 // renamed, put in order, retired and brought back; a name is required and an active name is kept once; the refusal is said.
 import 'package:deskilo/features/money/presentation/screens/service_categories_screen.dart';
+import 'package:deskilo/features/money/presentation/widgets/service_category_sheet.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart' show currentWorkspaceProvider;
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
@@ -80,6 +81,30 @@ void main() {
         await _tap(tester, const ValueKey('service-category-add'));
         await _tap(tester, const ValueKey('service-category-save'));
         expect(find.text('Give the category a name.'), findsWidgets);
+      });
+
+      testWidgets('its form opens from any other page too and says whether one was saved', (tester) async {
+        final repo = InMemoryServiceCategories();
+        final saved = <bool>[];
+        await pumpApp(
+          tester,
+          Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () async => saved.add(await openServiceCategorySheet(context, 'ws-1', null)),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+          size: size,
+          overrides: [serviceCategoryRepositoryProvider.overrideWithValue(repo)],
+        );
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+        await _name(tester, 'Massages');
+        await _tap(tester, const ValueKey('service-category-save'));
+        expect(saved, [true]);
+        expect([for (final c in await repo.categories('ws-1')) c.label], ['Massages']);
       });
 
       testWidgets('one is renamed, put in order, retired and brought back', (tester) async {

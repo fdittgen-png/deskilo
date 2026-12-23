@@ -81,7 +81,7 @@ enum _HireRead { price, thatOneApplies, nothing }
 /// What the caller may read of the price of [hold]: all of it as its practitioner or with the finances, that there is one
 /// as whoever manages the services.
 _HireRead _hireRead(WidgetRef ref, RoomHold hold) {
-  if (hold.details?.purpose != RoomPurpose.ownWork) return _HireRead.nothing;
+  if (!(hold.details?.forHire ?? false)) return _HireRead.nothing;
   final held = ref.watch(myPermissionsProvider);
   if (hold.mine || held.contains(WorkspacePermission.viewFinances)) return _HireRead.price;
   return held.contains(WorkspacePermission.manageServices) && ref.watch(roomsHiredOutProvider)

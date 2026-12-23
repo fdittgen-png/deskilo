@@ -54,4 +54,4 @@ final class SpaceAttentionCountsProvider
 }
 
 String _$spaceAttentionCountsHash() =>
-    r'7651c0f9c01311743f823d89d0bc3e6ad46c6dc0';
+    r'a16755a1eecd04a898bcc5f717fa0e2efb6ce80f';

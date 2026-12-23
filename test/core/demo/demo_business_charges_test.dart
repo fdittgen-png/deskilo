@@ -23,11 +23,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The businesses without places the issue names, each with the persona who
-/// owns it in the Demo.
+/// owns it in the Demo or keeps its books.
 const _businesses = {
   DemoSpaceKey.shop: DemoPersona.member,
   DemoSpaceKey.freelancer: DemoPersona.member,
   DemoSpaceKey.studio: DemoPersona.owner,
+  DemoSpaceKey.pilates: DemoPersona.member,
 };
 
 /// The month before the Demo's clock, and one two years ahead no seed reaches.
@@ -91,6 +92,7 @@ void main() {
       final fixture = DemoFixture.build()..becomePersona(persona);
       // the studio stays out of every list until its link opens it (#3631)
       if (key == DemoSpaceKey.studio) fixture.revealStudio();
+      if (key == DemoSpaceKey.pilates) fixture.revealPilates();
       final space = fixture.space(key);
       final (period, _) = _months(space.money);
       final customer = _billable(space).firstWhere((m) => !m.isOwner && m.id != persona.memberId);

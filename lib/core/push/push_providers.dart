@@ -93,6 +93,7 @@ PushTexts _pushTexts(AppLocalizations l10n) => PushTexts(
       bodyOf: (kind) => switch (kind) {
         'pending_request' => l10n.pushPendingBody,
         'reservation_cancelled' => l10n.pushCancelledBody,
+        'reservation_changed' => l10n.pushChangedBody,
         'member_note' => l10n.pushMessageBody,
         'member_mention' => l10n.pushMentionBody,
         'invoice_reminder' => l10n.pushReminderBody,

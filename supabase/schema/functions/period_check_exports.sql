@@ -24,9 +24,13 @@ begin
       from public.invoice_match_payments p join docs d on d.id = p.invoice_id left join public.events e on e.id = p.event_id
      where p.workspace_id = p_workspace_id and e.status is distinct from 'pending'
     union all
-    -- the match: a payout of a credit note has no part of its own
+    select d.id, public.posting_day(r.paid_at, p_tz, p_utc_days), greatest(r.paid_at, e.decided_at)
+      from public.credit_note_refunds r join docs d on d.id = r.invoice_id left join public.events e on e.id = r.event_id
+     where r.workspace_id = p_workspace_id and r.status = 'confirmed'
+    union all
     select d.id, public.posting_day(m.matched_at, p_tz, p_utc_days), m.matched_at
       from public.invoice_matches m join docs d on d.id = m.invoice_id where m.workspace_id = p_workspace_id and m.status = 'confirmed'
+       and m.resolution is distinct from 'refunded'
     union all
     select d.id, public.posting_day(m.writeoff_at, p_tz, p_utc_days), m.writeoff_at
       from public.invoice_matches m join docs d on d.id = m.invoice_id where m.workspace_id = p_workspace_id and m.writeoff_at is not null

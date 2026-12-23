@@ -51,6 +51,7 @@ import 'seed/demo_house_seed.dart' show demoHouseCountry;
 import 'seed/demo_lease_seed.dart';
 import 'seed/demo_london_seed.dart';
 import 'seed/demo_main_books_seed.dart';
+import 'seed/demo_pilates_seed.dart';
 import 'seed/demo_practice_seed.dart' show demoPracticeCountry;
 import 'seed/demo_purchase_order_seed.dart';
 import 'seed/demo_purchase_seed.dart';
@@ -133,6 +134,11 @@ DemoSpaceStores buildDemoSpaceStores(DemoFixture fixture, DemoSpaceKey key) =>
       // #4352 -- the supplier Emil's own studio is, whom his engagement names
       DemoSpaceKey.studio => _withPurchases(fixture, key)
         ..buying.suppliers.suppliers.addAll([demoStudioEmilSupplier, demoStudioDaliaSupplier]),
+      DemoSpaceKey.pilates => _withPurchases(
+        fixture,
+        key,
+        seed: (purchases) => seedPilatesPurchases(purchases, fixture.seededAt),
+      ),
       DemoSpaceKey.twin => _twin(fixture),
     };
 
@@ -203,7 +209,11 @@ DemoSpaceStores _withPurchases(DemoFixture fixture, DemoSpaceKey key, {void Func
   final buying = DemoPurchasing(
     suppliers: FakeSupplierRepository(),
     inbox: FakeEInvoiceInboxRepository(),
-    purchases: FakePurchaseRepository(actor: () => fixture.activeMemberId, workspaceId: key.id),
+    purchases: FakePurchaseRepository(
+      actor: () => fixture.activeMemberId,
+      workspaceId: key.id,
+      functionalCurrency: key.currency,
+    ),
   );
   seed?.call(buying.purchases);
   final money = fixture.space(key).money;

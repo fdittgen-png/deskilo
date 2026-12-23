@@ -17,6 +17,8 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/list_detail_route.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/state/keeps_shown_people.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/storage/pane_width_store.dart';
 import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/kit/list_detail_scaffold.dart';
@@ -87,7 +89,7 @@ class _SessionCustomersScreenState extends ConsumerState<SessionCustomersScreen>
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
-    final read = workspaceId == null ? null : ref.watch(deskCustomersProvider(workspaceId));
+    final read = workspaceId == null ? null : ref.watch(deskCustomersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     final scope = read?.value?.scope;
     final open = scope == DeskCustomerScope.all
         ? read?.value?.customers.where((c) => c.memberId == _open).firstOrNull
@@ -196,6 +198,7 @@ class DeskCustomersTable extends ConsumerWidget {
       onRetry: onRetry,
       complete: read.value?.complete ?? true,
       keyOf: (c) => c.memberId,
+      nameOf: (c) => c.name,
       searchText: (c) => c.name,
       // a practitioner's row opens nothing: their own clients are a list to read
       onOpen: onOpen ?? (_) {},

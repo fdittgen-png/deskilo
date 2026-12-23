@@ -1,0 +1,9 @@
+# patches book_period_match_guard, compute_postings, accounting_source_snapshot_v1 and period_check_postings at asserted
+# anchors: the receipts of the books, the receipts of a match and the closed periods that keep a former amount. Restates
+# vat_return_amounts whole from its snapshot (supabase/schema/functions), which carries the earlier patches: the tax of
+# grouped invoices is what changes. pgTAP 970 and 971 run every changed branch.
+accounting_source_snapshot_v1@1317
+book_period_match_guard@1317
+compute_postings@1317
+period_check_postings@1317
+vat_return_amounts@1317

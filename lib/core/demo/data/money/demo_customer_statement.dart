@@ -15,7 +15,7 @@ import '../../../../features/money/presentation/invoicing/receivables_adapter.da
 import '../../../../features/money/providers/customer_statement_providers.dart';
 import '../../demo_fixture.dart';
 import '../../demo_space_pick.dart';
-import 'demo_payment_apply.dart' show demoAccountLeft, demoKeptCredit;
+import 'demo_payment_apply.dart' show demoAccountLeft, demoCreditUsedUp, demoKeptCredit;
 
 class _DemoCustomerStatementReader implements CustomerStatementReader {
   const _DemoCustomerStatementReader({
@@ -60,7 +60,12 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
     ];
     final matches = {
       for (final e in (await invoices.fetchInvoiceMatches(workspaceId)).entries)
-        if (before(e.value.matchedAt)) e.key: e.value,
+        if (before(e.value.matchedAt))
+          e.key: switch (e.value.writeoffAt) {
+            // a rest that is written off later was still owed
+            final off? when !before(off) => e.value.copyWith(writeoffAt: null),
+            _ => e.value,
+          },
     };
     final receivables = ReceivablesReader(
       matches: matches,
@@ -77,6 +82,8 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
       use: paymentUseOf(
         junction: await invoices.fetchConsumedPaymentIds(workspaceId),
         moved: const {},
+        // What waits for an approval is part of the balance, and a statement assigns nothing.
+        waiting: const {},
       ),
       invoices: all,
     );
@@ -92,15 +99,26 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
 
   /// What the statement keeps of each of [documents], as the server does: an
   /// invoice what its payments did not cover, covered or not by its own credit
-  /// notes, and a credit note what was not paid back.
+  /// notes, and a credit note what was neither paid back nor used up by an
+  /// invoice whose rest is written off.
   Map<String, StatementLeft> _left(
     Iterable<Invoice> documents,
     Map<String, InvoiceMatch> matches,
     bool Function(DateTime at) before,
   ) {
-    final cents = {
+    final unpaid = {
       for (final i in documents)
         if (!i.isVoided && !i.isFolded) i.id: demoAccountLeft(i, matches[i.id], kept: keptOf(i.id, before)),
+    };
+    int usedUp(Invoice i) => demoCreditUsedUp(
+      i,
+      documents: documents,
+      match: matches[i.creditOfInvoiceId],
+      openOf: (note) => -(unpaid[note.id] ?? 0),
+    );
+    final cents = {
+      for (final i in documents)
+        if (unpaid[i.id] case final left?) i.id: left + usedUp(i),
     };
     int creditOf(Invoice invoice) => documents
         .where((c) => c.creditOfInvoiceId == invoice.id && c.currency == invoice.currency && c.totalCents < 0)
@@ -127,10 +145,11 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
       for (final i in await invoices.fetchInvoices(workspaceId))
         if (i.memberId == memberId) i,
     ];
+    final matches = await invoices.fetchInvoiceMatches(workspaceId);
     final instants = <DateTime>{
       for (final i in theirs) i.issuedAt,
-      for (final m in (await invoices.fetchInvoiceMatches(workspaceId)).values)
-        if (theirs.any((i) => i.id == m.invoiceId)) m.matchedAt,
+      for (final m in matches.values)
+        if (theirs.any((i) => i.id == m.invoiceId)) ...[m.matchedAt, ?m.writeoffAt],
       for (final e in await ledgerOf(workspaceId))
         if (e.memberId == memberId) e.createdAt,
     }.where((t) => !t.isBefore(start) && t.isBefore(end)).toList()..sort();
@@ -144,6 +163,21 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
           (t, await _at(workspaceId, memberId, t, cutoff: t.add(micro))),
       ],
       closing: await _at(workspaceId, memberId, end, cutoff: end),
+      history: StatementHistory(
+        writeOffs: [
+          for (final i in theirs)
+            if (matches[i.id]?.writeoffAt case final at?)
+              (
+                at: at,
+                currency: i.currency,
+                invoiceId: i.id,
+                creditNoteIds: {
+                  for (final c in theirs)
+                    if (c.creditOfInvoiceId == i.id && c.totalCents < 0) c.id,
+                },
+              ),
+        ],
+      ),
     );
   }
 }

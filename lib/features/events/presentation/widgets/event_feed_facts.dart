@@ -12,8 +12,10 @@ class EventFeedFacts {
     required this.filter,
     required this.groupingOn,
     required this.feed,
+    required this.waiting,
     required this.matchingPending,
-    required this.unreadCount,
+    required this.hiddenPending,
+    required this.attentionCount,
     required this.names,
     required this.targets,
     required this.currency,
@@ -28,9 +30,17 @@ class EventFeedFacts {
   final bool groupingOn;
   final List<FeedItem> feed;
 
+  /// The requests that wait for somebody else, apart from what happened.
+  final List<FeedItem> waiting;
+
   /// The events awaiting my decision that the category filter keeps.
   final List<WorkspaceEvent> matchingPending;
-  final int unreadCount;
+
+  /// How many decisions of mine the category filter leaves out.
+  final int hiddenPending;
+
+  /// The number of the button in the bar: what is to decide plus what is new.
+  final int attentionCount;
   final Map<String, String> names;
   final Map<String, String> targets;
   final MoneyFormat currency;
@@ -38,6 +48,10 @@ class EventFeedFacts {
   final List<ValidationPolicy> policies;
   final String? myMemberId;
 
-  bool get unreadOnly => filter.read == ReadFilter.unread;
   FeedGrouping get grouping => groupingOn ? filter.grouping : FeedGrouping.none;
+
+  /// How many chips of the filter are on: each category, the read state and the grouping. The order of the dates is no
+  /// filter.
+  int get chosenFilters =>
+      filter.categories.length + (filter.read == ReadFilter.all ? 0 : 1) + (grouping == FeedGrouping.none ? 0 : 1);
 }

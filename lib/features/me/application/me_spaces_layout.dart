@@ -28,11 +28,12 @@ class MeSpacesLayout {
     required this.visible,
     required this.filtered,
     required this.canDrag,
+    required this.page,
   });
 
-  /// [spaces] in [prefs]' groups and order, filtered by [query]. Rows nobody
-  /// placed keep the order they come in, the last used one ([lastUsedId])
-  /// first. #4006 — the houses of each of [organisations] come first, as
+  /// [spaces] in [prefs]' groups and order, filtered by [query]. Rows the
+  /// person neither placed nor entered on this device keep the order they come
+  /// in, the last used one ([lastUsedId]) first. #4006 — the houses of each of [organisations] come first, as
   /// one group under the organisation's name, the head first and then by
   /// country; they are in none of the person's own groups.
   factory MeSpacesLayout.of({
@@ -72,8 +73,9 @@ class MeSpacesLayout {
       groups: groups,
       visible: visible,
       filtered: filtered,
-      // Holding a card moves it only in my own order, with nothing filtered.
-      canDrag: prefs.sort == SpaceSort.byHand && !filtered,
+      // Holding a card moves it only where my own order is kept or starts, with nothing filtered.
+      canDrag: prefs.movable && !filtered,
+      page: prefs.sorted([...rows.keys], nameOf),
     );
   }
 
@@ -120,6 +122,10 @@ class MeSpacesLayout {
 
   /// Whether a row may be dragged to a new place.
   final bool canDrag;
+
+  /// Every row in the order shown, whatever group it is in and whatever is
+  /// searched: what the person's first move keeps.
+  final List<String> page;
 
   /// The search found nothing at all.
   bool get noMatch => filtered && visible.isEmpty;

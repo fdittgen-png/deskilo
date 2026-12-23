@@ -149,7 +149,7 @@
   "invoiceMatchAction": "Als bezahlt markieren",
   "invoiceMatchNoteLabel": "Notiz",
   "invoiceMatchNoteRequired": "Eine Notiz ist erforderlich.",
-  "invoiceMatchOver": "Das Mitglied hat {excess} mehr gezahlt.",
+  "invoiceMatchOver": "Der Kunde hat {excess} mehr gezahlt.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -159,7 +159,7 @@
   },
   "invoiceMatchCreditNote": "Gutschrift über den Überschuss erstellen",
   "invoiceMatchForce": "Trotzdem akzeptieren (mit Begründung)",
-  "invoiceMatchUnder": "Das Mitglied hat {missing} weniger gezahlt — Akzeptieren erfordert eine Notiz.",
+  "invoiceMatchUnder": "Der Kunde hat {missing} weniger gezahlt — Akzeptieren erfordert eine Notiz.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -426,7 +426,7 @@
   "reminderPdfClosing": "Sollten Sie bereits gezahlt haben, betrachten Sie dieses Schreiben bitte als gegenstandslos.",
   "dunningSettingsTitle": "Mahnregeln",
   "dunningLevels": "Anzahl der Mahnstufen",
-  "dunningFirstAfterDays": "Tage bis zur ersten Erinnerung",
+  "dunningFirstAfterDays": "Tage zum Bezahlen vor der ersten Erinnerung",
   "dunningBetweenDays": "Tage zwischen den Mahnungen",
   "dunningSaved": "Mahnregeln gespeichert.",
   "dunningDueChip": "Mahnstufe {level} fällig",
@@ -724,27 +724,6 @@
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
   },
-  "invoiceRefundLabel": "Zu erstatten",
-  "@invoiceRefundLabel": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundButton": "Erstattung erfassen",
-  "@invoiceRefundButton": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundExplain": "Diese Gutschrift bedeutet: der ARBEITSBEREICH schuldet dem Mitglied {amount}. Erfassen Sie die ausgezahlte Erstattung — der Betrag wird gegen das Mitgliedskonto gebucht und das Dokument schließt als Erstattet.",
-  "@invoiceRefundExplain": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "invoiceRefunded": "Erstattung erfasst.",
-  "@invoiceRefunded": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
   "invoiceSummaryToRefund": "{count} zu erstatten · {amount}",
   "@invoiceSummaryToRefund": {
     "description": "Summary strip: open credit notes the workspace still owes (#508/#510)",
@@ -789,6 +768,7 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "Warten auf die Zahlung von {name}: {amount} — heute fällig",
   "journeyIssuerMemberPaysOverdue": "{days, plural, one{{name} schuldet {amount} — {days} Tag überfällig} other{{name} schuldet {amount} — {days} Tage überfällig}}",
   "@journeyIssuerMemberPaysOverdue": {
     "placeholders": {
@@ -870,6 +850,7 @@
       }
     }
   },
+  "journeyMemberPaysToday": "Sie sind dran: {amount} zahlen — heute fällig",
   "journeyMemberPaysOverdue": "{days, plural, one{Sie sind dran: {amount} zahlen — {days} Tag überfällig} other{Sie sind dran: {amount} zahlen — {days} Tage überfällig}}",
   "@journeyMemberPaysOverdue": {
     "placeholders": {
@@ -1127,7 +1108,7 @@
   "wizardPaymentsNone": "Keine gemeldete Zahlung wartet auf Sie.",
   "wizardPaymentAccept": "Bestätigen",
   "wizardPaymentReject": "Ablehnen",
-  "wizardMatchHint": "Eine Rechnung ist bezahlt, sobald eine echte Zahlung zugeordnet ist. Zeilen mit Guthaben auf dem Mitgliedskonto sind bereit.",
+  "wizardMatchHint": "Eine Rechnung ist bezahlt, sobald eine echte Zahlung zugeordnet ist. Zeilen mit Guthaben auf dem Kundenkonto sind bereit.",
   "wizardMatchNone": "Jede Rechnung ist bezahlt oder abgeschlossen.",
   "wizardMatchPending": "Wartet auf Bestätigung",
   "wizardMatchCredit": "Verfügbares Guthaben: {amount}",
@@ -1139,7 +1120,7 @@
     }
   },
   "wizardMatchNoCredit": "Noch keine Zahlung auf dem Konto",
-  "wizardCloseHint": "Ein Mitglied mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.",
+  "wizardCloseHint": "Ein Kunde mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.",
   "wizardCloseNone": "Nichts zusammenzufassen, abzuschreiben oder zu erstatten.",
   "wizardSettle": "{count} zusammenfassen",
   "@wizardSettle": {
@@ -1150,7 +1131,6 @@
     }
   },
   "wizardWriteoff": "Abschreiben",
-  "wizardRefund": "Erstatten",
   "wizardSummaryHint": "Was dieser Lauf getan hat",
   "wizardTallyIssued": "Ausgestellte Rechnungen",
   "wizardTallyShared": "Geteilte oder heruntergeladene PDFs",

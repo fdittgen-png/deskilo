@@ -85,11 +85,12 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 **Conviene saber**
 
 - Nada cambia hasta **Guardar**. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.
-- **Espacio de coworking** no propone nada: el espacio se queda como estaba.
+- **Espacio de coworking** propone sus plazas y lo que necesita su primer día. Lo que un negocio ya tiene no se propone de nuevo.
 - Una función aún no revisada como estable solo se activa si la marca; si no, actívela más tarde en **Funciones**.
-- Hoy un negocio sin plazas obtiene sus servicios con precios, facturas, pago en línea, mensajes y su página pública.
-- Un **Estudio**, una **Consulta** y un **Salón** proponen además **Clases y citas** y **Bonos de sesiones**. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas ([Ofrecido como sesión](Guia-de-usuario#ofrecido-como-sesión)).
-- Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](Guia-de-usuario#clases)); la reserva de una cita suelta no forma parte de esta versión. Con **Bonos de sesiones**, la caja vende bonos, pruebas y sesiones sueltas ([Bonos y membresías](Guia-de-usuario#bonos-y-membresías)); venderlos en factura o pagarlos en línea no forma parte de esta versión.
+- Cada tipo obtiene lo que necesita su primer día: servicios con categorías y precios, **Clientes facturados**, facturas del mes y **Facturas independientes**, **Facturas rectificativas**, **Gestión del IVA**, **Compras** y **Suministros desde gastos**. **Estudio**, **Consulta**, **Salón** y **Empresa de servicios** obtienen además pago en línea, mensajes y una página pública.
+- **Estudio**, **Consulta** y **Salón** proponen además **Clases y citas**, **Bonos de sesiones**, **Citas** y **Avisos de sesión**; un estudio, también **Clases bajo solicitud** y **Reservas de salas**. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas ([Ofrecido como sesión](Guia-de-usuario#ofrecido-como-sesión)).
+- Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](Guia-de-usuario#clases)), cursos completos, cada uno con su título, su número de sesiones y su precio ([Un curso en el horario](Guia-de-usuario#un-curso-en-el-horario)), y, con **Citas**, una hora libre ([Citas](Guia-de-usuario#reservar-una-cita)); también puede reservar para un cliente ([Reservar para un cliente](Guia-de-usuario#reservar-para-un-cliente)). Con **Bonos de sesiones**, vende bonos, pruebas y sesiones sueltas con su factura ([Bonos y membresías](Guia-de-usuario#bonos-y-membresías)).
+- **Profesional independiente** y **Empresa de servicios** proponen además **Presupuestos de clientes** y **Seguimiento de servicios**. **Tienda** propone su stock, sus pedidos y su caja. La caja (**Tickets de caja**, **Sesiones de caja y cierre del día**) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja.
 
 **Véase también:** [¿Qué tipo de negocio es? (Guía de usuario)](Guia-de-usuario#qué-tipo-de-negocio-es) · [Activar o desactivar procesos enteros](Guia-de-usuario#activar-o-desactivar-procesos-enteros)
 
@@ -145,7 +146,7 @@ Quiere ver una configuración entera para un negocio sin plazas, desde el tipo h
 **Conviene saber**
 
 - La consulta de demostración muestra el resultado: tres años de facturas mensuales por sus propios servicios, en euros con IVA alemán, y un plano vacío.
-- Emitir facturas dentro de DesKilo solo funciona hoy para Francia y Alemania, y la consulta está en Alemania.
+- Emitir facturas dentro de DesKilo funciona para los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá, y la consulta está en Alemania.
 - Ningún paso de esta lista espera a una plaza: la consulta puede facturar desde el primer día.
 
 **Véase también:** [Dinero e impuestos](#dinero-e-impuestos) · [Facturar a mano o automáticamente](#facturar-a-mano-o-automáticamente)
@@ -391,7 +392,7 @@ Usted quiere que el espacio sepa dónde vive. Estas cuatro elecciones determinan
 
 **Conviene saber**
 
-- La aplicación enumera muchos países, pero emitir facturas dentro de DesKilo solo funciona hoy para Francia y Alemania. En otros países conserva los estados de cuenta y emite las facturas fuera de la aplicación.
+- La aplicación enumera muchos países, pero emitir facturas dentro de DesKilo funciona para los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá. En España, Italia, Polonia y Rumanía, la plataforma nacional de facturación debe estar antes abierta para su empresa. En otros países conserva aquí los estados de cuenta y emite las facturas fuera de la aplicación.
 - Lo que cada país permite en esta versión, operación por operación (declaración de IVA, facturas electrónicas, la caja), está en la [tabla de cobertura por país](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Una sede en otro país con la moneda del espacio sigue siendo una sede de este espacio; otra moneda la convierte en una casa, una empresa propia con las reglas de su país: use **Añadir una casa en el extranjero** (véase [Organización](Guia-de-usuario#organización-1)).
 - El idioma del espacio no es el idioma de su aplicación, que está en sus ajustes personales.
 
@@ -750,7 +751,7 @@ Son 45 − 4 + 4 = 45 funciones activadas. La plantilla no trae identidad alguna
 
 **Público:** Propietario
 
-Usted alquila mesas a miembros y les envía facturas cada mes, en Francia o en Alemania. No hay plantilla lista para usar, así que este perfil es una lista de lo que hay que añadir al conjunto Esencial, en este orden. Todo cuelga de **Pestaña Finanzas** y **Facturas**, que ya están activadas.
+Usted alquila mesas a miembros y les envía facturas cada mes, en un país para el que la aplicación emite facturas. No hay plantilla lista para usar, así que este perfil es una lista de lo que hay que añadir al conjunto Esencial, en este orden. Todo cuelga de **Pestaña Finanzas** y **Facturas**, que ya están activadas.
 
 | # | Active | Por qué | Necesita |
 |---|---|---|---|
@@ -776,7 +777,7 @@ Después añada solo lo que le corresponda:
 **Conviene saber**
 
 - Antes de la primera factura, complete su identidad legal y el IVA. Véase [Identidad legal y facturación](#su-identidad-legal-y-qué-preguntar-a-su-gestor).
-- Emitir aquí solo funciona para espacios en Francia y Alemania.
+- Emitir aquí funciona para espacios en los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá. En España, Italia, Polonia y Rumanía, la plataforma nacional de facturación debe estar antes abierta para su empresa. En otros países, conserve aquí los estados de cuenta y emita las facturas fuera de la aplicación.
 - Active estas funciones de una en una y emita antes una factura de prueba en un espacio de prueba. Véase [El orden para activar las cosas](#el-orden-para-activar-las-cosas).
 
 **Véase también:** [Dinero y facturación](#dinero-e-impuestos) · [Partir de una plantilla o de cero](#partir-de-una-plantilla-o-de-cero)
@@ -888,7 +889,7 @@ La aplicación tiene salvaguardas para algunas contradicciones y ninguna para ot
 | Si tiene… | Salvaguarda de la aplicación | Laguna que queda |
 |---|---|---|
 | **Facturas** activadas, sin identidad legal | Se rechaza la emisión, con **Complete estos datos antes de emitir** listando la dirección, el número de IVA, etc. que faltan. La necesidad también aparece en **Configuración de este espacio**, como **La identidad legal y la dirección del espacio**, **Necesario antes de facturar**, y en Lo que le necesita. | La función está activada desde el primer día, así que nada impide invitar a los miembros y llevar un mes antes de que exista la identidad. |
-| Un país distinto de Francia o Alemania | Al emitir, dice que el país «debe ser Francia o Alemania para emitir aquí». | Nada avisa al elegir el país ni al activar la facturación. |
+| Un país fuera de la Unión Europea, el Reino Unido, Suiza y Canadá | Al emitir, dice que el país «debe ser un Estado miembro de la Unión Europea, el Reino Unido, Suiza o Canadá para emitir aquí». Conserve aquí los estados de cuenta y emita las facturas fuera de la aplicación. | Nada avisa al elegir el país ni al activar la facturación. |
 | Registrado a efectos del IVA, sin ningún tipo en vigor | Se rechaza la emisión hasta que haya un tipo por defecto en vigor. La descripción de **Gestión del IVA** y el aviso de la pantalla de identidad legal lo dicen. | Con **Gestión del IVA** desactivada, la configuración queda oculta mientras los tipos guardados siguen aplicándose. Compruebe los tipos tras desactivarla. |
 | **Pagos en línea** activados, sin proveedor | Se rechaza un pago en línea nuevo cuando la función está desactivada; el proveedor que falta aparece en **Configuración de este espacio**. | Puede activarla sin proveedor. Conéctelo antes: [Proveedor de pago](Guia-de-usuario#el-proveedor-de-pago). |
 | **Modo quiosco** activado, sin credenciales ni miembro de quiosco | **Credenciales RFID / NFC**, **Credenciales QR**, **Fotos de los miembros en el quiosco** e **Iniciar sesión con credencial** no pueden estar activadas sin él. | Nada comprueba que exista un miembro de quiosco ni que se haya emitido una credencial. Véase [Ponga en marcha una tableta de pared](Guia-de-usuario#modo-quiosco-una-tableta-de-pared-para-registrar-la-llegada). |
@@ -941,7 +942,7 @@ Usted quiere un lugar que diga, para las funciones principales, qué obtienen lo
 
 | Función | Qué aporta a los miembros | Qué necesita | Quién la configura |
 |---|---|---|---|
-| **Sedes** | Varias direcciones, cada una con su propio registro. | Al menos una sede | Propietario |
+| **Sedes** | Varias direcciones, cada una con su propio registro, con o sin plazas. | Al menos una sede | Propietario |
 | **Eliminar espacios con historial** | Los propietarios pueden eliminar un puesto que tiene reservas pasadas. | | Nadie |
 | **Los administradores pueden bloquear sitios** | Asientos marcados como no reservables por mantenimiento. | | Propietario |
 | **Horario de trabajo** | La jornada laboral y la reserva por horas exactas. | | Propietario |
@@ -1133,6 +1134,8 @@ Usted quiere que cada rol tenga lo que necesita y nada más. Es el principio del
 | Personas | **Gestionar miembros**, **Consultar los datos personales de los miembros** |
 | Reservas y el lugar | **Gestionar reservas de otros**, **Operar el quiosco y las tarjetas**, **Gestionar sedes y editar el plano** |
 | Dinero: lectura y aprobación | **Ver las finanzas del espacio**, **Aprobar gastos**, **Gestionar servicios y paquetes**, **Consultar los acuerdos comerciales**, **Gestionar los acuerdos comerciales**, **Solicitar cambios de condiciones de pago**, **Exportar contabilidad y datos** |
+| La caja | **Organizar las cajas**, **Cambiar un precio en la caja**, **Aprobar un descuento por encima del límite en la caja** |
+| Clases | **Ver las listas de asistencia de las clases**, **Registrar la asistencia a las clases** |
 | Documentos y cifras | **Gestionar la biblioteca de documentos**, **Consultar las cifras del espacio** |
 | Las dos caras de un espacio | **Desplegar en desarrollo**, **Entrar en el espacio de producción** |
 
@@ -1374,7 +1377,7 @@ Usted quiere estar seguro de que toda solicitud para la que crea una regla puede
 1. Abra [Reglas de validación](https://fdittgen-png.github.io/deskilo/#/validation) y lea cada tarjeta personalizada: «Todos los admins — 2 cualesquiera» significa dos personas.
 2. Abra [Miembros y planes](https://fdittgen-png.github.io/deskilo/#/members). Cuente los propietarios y administradores activos. Las personas en pausa o que han salido no cuentan.
 3. Abra **Configuración de este espacio** en [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings). El área **Roles y quién valida las solicitudes** dice «Una regla pide más validadores de los que tiene este espacio» cuando cuenta pocos. El área pasa entonces a ser obligatoria, sea cual sea el tipo de solicitud, y [Lo que le necesita](Guia-de-usuario#lo-que-te-espera) la muestra.
-4. Abra [Eventos](https://fdittgen-png.github.io/deskilo/#/events). **Esperando su confirmación** muestra lo que está esperando, y una fila muestra «1/2 validaciones».
+4. Abra [Eventos](https://fdittgen-png.github.io/deskilo/#/events). **Por decidir** muestra lo que está esperando, y una fila muestra «1/2 validaciones».
 
 **Conviene saber**
 
@@ -1448,7 +1451,7 @@ Responda a dos preguntas: ¿le pagan los miembros por el espacio?, ¿quiere que 
 |---|---|---|
 | 1. Sin dinero | El espacio es gratuito, o los miembros son amigos que reparten el alquiler fuera de la aplicación | Deja las funciones de dinero desactivadas. Los miembros reservan; nadie recibe facturas. |
 | 2. Extractos y pagos, facturas fuera | Ya tiene un gestor o una herramienta de facturación, o trabaja en un país para el que DesKilo no puede emitir facturas | Los miembros tienen un extracto mensual, usted registra los pagos que recibe y exporta las cifras para su gestor. Las facturas legales se producen en otro sitio. |
-| 3. Facturas emitidas por DesKilo | Está en Francia o en Alemania, y sabe si cobra IVA | DesKilo produce facturas firmadas y numeradas a partir de lo reservado, con su identidad legal impresa. |
+| 3. Facturas emitidas por DesKilo | Está en la Unión Europea, el Reino Unido, Suiza o Canadá, y sabe si cobra IVA | DesKilo produce facturas firmadas y numeradas a partir de lo reservado, con su identidad legal impresa. |
 
 **Pasos**
 
@@ -1458,7 +1461,7 @@ Responda a dos preguntas: ¿le pagan los miembros por el espacio?, ¿quiere que 
 
 **Conviene saber**
 
-- Hoy la emisión de facturas dentro de la aplicación existe para un espacio en **Francia** o **Alemania**. En cualquier otro país, use la vía 2: los extractos siguen disponibles.
+- La aplicación emite facturas para un espacio en un Estado miembro de la **Unión Europea**, el **Reino Unido**, **Suiza** o **Canadá**. En España, Italia, Polonia y Rumanía, la plataforma nacional de facturación debe estar antes abierta para su empresa. En cualquier otro país, use la vía 2: los extractos siguen disponibles y usted emite las facturas fuera de la aplicación.
 - El servidor se niega a emitir, y la lista **Complete estos datos antes de emitir** explica por qué, cuando falta un dato o cuando el tratamiento es uno que DesKilo no gestiona: las ventas transfronterizas, la inversión del sujeto pasivo y las exportaciones deben revisarse y emitirse fuera de la aplicación con su gestor.
 - Una pequeña empresa que no cobra IVA (franchise en base, Kleinunternehmer) también emite aquí sus facturas: en lugar del IVA llevan el texto que pide la ley.
 - Desactivar una función detiene la actividad nueva de ese tipo; no borra nada.
@@ -1674,7 +1677,7 @@ Usted decide cuándo se considera tarde y quién se encarga de reclamar.
 **Pasos**
 
 1. Active **Recordatorios de pago** en [Funciones](Guia-de-usuario#un-interruptor-de-función). Depende de **Facturas**.
-2. Fije el número de niveles y los plazos en [Reglas de recordatorio](Guia-de-usuario#reglas-de-recordatorio): días hasta el primer recordatorio y días entre recordatorios.
+2. Fije el número de niveles y los plazos en [Reglas de recordatorio](Guia-de-usuario#reglas-de-recordatorio): días para pagar antes del primer recordatorio y días entre recordatorios.
 3. Decida si los recordatorios salen solos: active **Recordatorios automáticos** en el mismo cuadro de diálogo (véase [Recordatorios automáticos](Guia-de-usuario#recordatorios-automáticos)); la función **Recordatorios de pago automáticos** también debe estar activada.
 
 **Conviene saber**
@@ -1834,8 +1837,9 @@ Solo se envía push en las cinco líneas marcadas con «push» más abajo. Cualq
 
 | Origen | Evento | A quién se avisa | Canal | Qué puede cambiar el miembro |
 |---|---|---|---|---|
-| Reglas de validación | Una solicitud necesita una confirmación | A las personas que nombra la regla (flujo, **Esperando su confirmación**); el push va solo al miembro al que se refiere la solicitud, nunca a quien la hizo, de modo que los validadores reciben el push solo cuando son ese miembro. Texto: «Alguien necesita tu confirmación.» | Flujo, campana; push | Desactivar el push en el dispositivo |
-| Reservas | Un administrador elimina o anula una reserva | Al miembro desplazado y a todos los administradores y propietarios activos excepto quien actuó. Texto: «Un administrador ha eliminado una reserva.» | Flujo; push | Desactivar el push en el dispositivo |
+| Reglas de validación | Una solicitud necesita una confirmación | A las personas que nombra la regla (flujo, **Por decidir**); el push va solo al miembro al que se refiere la solicitud, nunca a quien la hizo, de modo que los validadores reciben el push solo cuando son ese miembro. Texto: «Alguien necesita tu confirmación.» | Flujo, campana; push | Desactivar el push en el dispositivo |
+| Reservas | Un administrador cancela la reserva de otra persona | Al miembro desplazado y a todos los administradores y propietarios activos excepto quien actuó. Texto: «Un administrador ha eliminado una reserva.» | Flujo; push | Desactivar el push en el dispositivo |
+| Reservas | Quien gestiona las reservas cambia el lugar o el horario de la reserva de otra persona | Al miembro que la tiene. Texto: «Se ha cambiado una de sus reservas.» | Flujo; push | Desactivar el push en el dispositivo |
 | Recordatorios de pago | Una factura ha superado su plazo y vence un nivel de recordatorio | Al miembro destinatario de la factura. La factura de un propietario llega al propio propietario. Texto: «Tienes un recordatorio de pago.» | Alerta en el flujo; push | Desactivar el push en el dispositivo |
 | Notificaciones entre miembros | Un mensaje nuevo | Mensaje directo: el destinatario. Grupo: los participantes excepto el remitente. Una conversación silenciada por un miembro permanece en silencio para ese miembro. Texto: «Tienes un mensaje nuevo.» | Mensajes, campana; push | Silenciar, fijar o archivar una conversación; desactivar el push |
 | Menciones en mensajes | Un mensaje de grupo nombra a alguien | A las personas nombradas, incluso en una conversación silenciada. Texto: «Te han mencionado en una conversación.» | Mensajes; push | Desactivar el push |
@@ -1900,7 +1904,7 @@ El push no viene con la aplicación por sí solo. Si usted ejecuta su espacio en
 - Sin los pasos 1 a 4, no se envía ningún push, digan lo que digan los interruptores. El flujo, la campana y los mensajes siguen funcionando.
 - La lista de comprobación detallada es para el operador: véase [Plataformas](Guia-de-usuario#deskilo-en-sus-dispositivos) y [Su propio servidor](Guia-de-usuario#gestione-su-propio-servidor).
 - El texto del push nunca lleva un nombre ni una hora: es deliberado, por privacidad.
-- Empareje el secreto push en cada instalación: guarde primero el mismo valor aleatorio privado en Vault como `deskilo_push_shared_secret` y después como `PUSH_SHARED_SECRET` para la función push. Pruebe un mensaje y un recordatorio tras emparejarlo. Sin el secreto, la función push solo acepta la credencial de servicio: los mensajes y recordatorios no se envían hasta emparejar el secreto. Nunca copie el secreto en la aplicación ni en el XML de configuración.
+- Empareje el secreto push en cada instalación: guarde primero el mismo valor aleatorio privado en Vault como `deskilo_push_shared_secret` y después como `PUSH_SHARED_SECRET` para la función push. Pruebe un mensaje y un recordatorio tras emparejarlo. Sin el secreto, la función push solo acepta la credencial de servicio: la copia push de un mensaje o de un recordatorio no se envía hasta emparejar el secreto. Los mensajes y recordatorios mismos llegan al flujo, a la campana y a la lista de mensajes. Nunca copie el secreto en la aplicación ni en el XML de configuración.
 
 **Véase también:** [Notificaciones push en este dispositivo](Guia-de-usuario#notificaciones-push-en-este-dispositivo)
 
@@ -1943,7 +1947,7 @@ Hágalo en un espacio de prueba (véase [un ensayo seguro](#un-ensayo-seguro-en-
 
 1. Mensaje: desde la cuenta del miembro, escriba al propietario en [Mensajes](https://fdittgen-png.github.io/deskilo/#/me?tab=messages). En la cuenta del propietario, la campana lo cuenta y la conversación aparece como no leída. Ábrala: el mensaje del miembro muestra una confirmación de lectura.
 2. Mención: en una conversación de grupo, nombre al propietario (la función de menciones de la mensajería debe estar activada). Si el push está configurado, el teléfono del propietario muestra «Te han mencionado en una conversación.»
-3. Decisión: como miembro, pida eliminar una reserva pasada (la función **Solicitudes de eliminación de reservas** debe estar activada). El propietario la ve en **Esperando su confirmación** en [Eventos](https://fdittgen-png.github.io/deskilo/#/events); respóndala y observe cómo cambia el flujo del miembro.
+3. Decisión: como miembro, pida eliminar una reserva pasada (la función **Solicitudes de eliminación de reservas** debe estar activada). El propietario la ve en **Por decidir** en [Eventos](https://fdittgen-png.github.io/deskilo/#/events); respóndala y observe cómo cambia el flujo del miembro.
 4. Eliminación: como propietario, elimine una reserva futura del miembro. El flujo del miembro la muestra, y un teléfono con push muestra «Un administrador ha eliminado una reserva.»
 5. Recordatorio: como miembro, reserve un puesto que empiece dentro de unos 20 minutos (una reserva que empieza en menos de 15 minutos no recibe recordatorio). Unos 15 minutos antes del inicio, el teléfono del miembro muestra el recordatorio de registro de entrada.
 6. Recordatorio de pago: con **Recordatorios de pago** activado, active **Recordatorios automáticos** en las reglas de recordatorio con un plazo corto hasta el primer recordatorio, emita una factura de prueba que tenga un plazo de pago, espere a que pase el plazo y abra Finanzas como propietario o copropietario; el flujo del miembro muestra la alerta.
@@ -2239,7 +2243,7 @@ Quiere saber cuáles de sus errores señalará la aplicación y dónde lo hará,
 | La línea que impide una primera reserva | Los ámbitos que la lista marca como **Necesario para una primera reserva**: una zona horaria, una moneda, un día laborable abierto, un puesto, miembros que tengan **Reservar y usar las reservas** (un espacio nuevo no les concede nada) y, cuando una regla de validación de cualquier tipo pide más validadores de los que existen, esos validadores. Lo demás es opcional y se puede dejar a un lado con **Más adelante**. | *Antes de que nadie pueda reservar aquí*, en la tarjeta Primeros pasos de [Reservar](https://fdittgen-png.github.io/deskilo/#/reserve) |
 | La línea que impide una primera factura | Con **Facturas** activada, la identidad legal y la dirección del espacio. Sin ellas no se puede emitir ninguna factura, así que el ámbito no se puede dejar a un lado. | **Configuración de este espacio**: el ámbito **La identidad legal y la dirección del espacio**, marcado como **Necesario antes de facturar**; mientras es el paso siguiente, el titular de la tarjeta dice «Antes de facturar: …» |
 | Lo que sus funciones aún necesitan en local | Datos bancarios, un proveedor de pagos en línea, una cuenta de facturación electrónica, un sitio. La identidad legal no figura aquí: con **Facturas** activada es un ámbito propio (arriba). | La misma tarjeta, ámbito **Datos que necesitan sus funciones (identidad, banco, plataformas)**, con **Configurar** y **Recomendado** |
-| La protección de la factura | Una factura se rechaza hasta que está completa: la dirección del espacio, su número de IVA, un país que sea Francia o Alemania, un fundamento legal para una exención, el nombre, la dirección y el número de IVA del miembro cuando se aplica la inversión del sujeto pasivo, un tipo de IVA en vigor, una explicación para cada línea facturada al 0 %. Las facturas transfronterizas, con inversión del sujeto pasivo, de exportación o exentas se rechazan: emítalas fuera de la aplicación. | **Complete estos datos antes de emitir**, con los elementos que faltan |
+| La protección de la factura | Una factura se rechaza hasta que está completa: la dirección del espacio, su número de IVA, un país para el que la aplicación emite facturas, un fundamento legal para una exención, el nombre, la dirección y el número de IVA del miembro cuando se aplica la inversión del sujeto pasivo, un tipo de IVA en vigor, una explicación para cada línea facturada al 0 %. Las facturas transfronterizas, con inversión del sujeto pasivo, de exportación o exentas se rechazan: emítalas fuera de la aplicación. | **Complete estos datos antes de emitir**, con los elementos que faltan |
 | La protección del pago en línea | Con **Pagos en línea** desactivado, el servidor rechaza un pago en línea nuevo. Uno ya abierto aún se liquida. | Las pantallas de pago (la fila de la función no lleva ninguna nota al respecto) |
 | La protección de la validación | **Validaciones requeridas** por encima de las personas disponibles, para cualquier tipo de solicitud. | **No hay suficientes validadores elegibles.** en el editor de reglas; «Una regla pide más validadores de los que tiene este espacio» en la lista de preparación, donde **Roles y quién valida las solicitudes** pasa entonces a ser obligatorio |
 | El bloqueo de la moneda y el país | En cuanto el espacio ha emitido un documento o registrado dinero, el servidor rechaza cualquier cambio de **Moneda** o de **País**, desde el formulario de ajustes, una importación o cualquier otro sitio. La zona horaria no queda bloqueada. | «La moneda y el país quedan fijados en cuanto el espacio ha emitido un documento o registrado dinero. No se ha guardado nada.» al guardar [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings) |
@@ -2266,7 +2270,7 @@ Quiere la lista honesta de lo que sigue siendo responsabilidad suya. Son configu
 
 | Error | Por qué nada lo impide | Cómo evitarlo |
 |---|---|---|
-| Elegir un país distinto de Francia o Alemania y esperar facturas | La aplicación ofrece muchos países y tipos de IVA, pero solo emite facturas para Francia y Alemania. Nada lo dice al elegir el país. | Decidirlo antes de prometer una factura a los miembros. En otros países, mantenga los extractos en la aplicación y emita las facturas fuera de ella. |
+| Elegir un país fuera de la Unión Europea, el Reino Unido, Suiza y Canadá y esperar facturas | La aplicación ofrece más países y tipos de IVA que aquellos para los que emite facturas. En España, Italia, Polonia y Rumanía emite una vez que la plataforma nacional de facturación está abierta para su empresa. Nada lo dice al elegir el país. | Decidirlo antes de prometer una factura a los miembros. En otros países, mantenga los extractos en la aplicación y emita las facturas fuera de ella. |
 | Estar registrado en el IVA sin ningún tipo en vigor | Se rechaza la emisión, pero solo en la primera factura. La descripción de **Gestión del IVA** y el aviso de la pantalla de identidad legal lo dicen; nada se lo impide antes. Con **Gestión del IVA** desactivada, la configuración queda oculta pero los tipos guardados siguen aplicándose. | Añadir el tipo en [IVA](https://fdittgen-png.github.io/deskilo/#/vat) antes del primer cierre mensual y emitir una factura de prueba. |
 | **Pagos en línea** activados sin proveedor | Puede activarlos; la falta de proveedor solo aparece como un elemento de la lista de preparación. | Conectar primero el proveedor y activar después. |
 | **Facturas** activadas sin identidad legal | La función está activada desde el primer día. La lista de preparación marca la identidad como **Necesario antes de facturar** y Lo que le necesita la muestra, pero nada le impide invitar a miembros y llevar un mes entero; el rechazo llega en el momento de emitir. | Rellenar la identidad antes de decir a los miembros que se les facturará. |
@@ -2360,7 +2364,7 @@ Quiere un hábito breve que mantenga el espacio coherente, en diez minutos a fin
 **Pasos**
 
 1. Abra **Configuración de este espacio**. Cada ámbito sigue indicando **Listo**, o **No es necesario aquí**, o está dejado a un lado a propósito.
-2. Abra [Eventos](https://fdittgen-png.github.io/deskilo/#/events). **Esperando su confirmación** está vacío o es pequeño, y ningún miembro lleva **Pendiente** más de uno o dos días.
+2. Abra [Eventos](https://fdittgen-png.github.io/deskilo/#/events). **Por decidir** está vacío o es pequeño, y ningún miembro lleva **Pendiente** más de uno o dos días.
 3. Vuelva a contar el equipo. Quien se haya marchado o esté en pausa puede dejar una regla corta. Véase [Evite solicitudes que esperan para siempre](#evite-solicitudes-que-esperan-para-siempre).
 4. Cierre el mes: los días de cierre están introducidos, se ha ejecutado el asistente de cierre mensual y los recordatorios de pago han salido (automáticamente cada mañana, o al abrir Finanzas cuando la base de datos no tiene programador). Véase [El asistente de cierre mensual](Guia-de-usuario#el-asistente-de-cierre-mensual).
 5. Haga la exportación de datos y abra **Funciones** para comprobar que ningún proceso requiere atención tras los cambios del mes.
@@ -2585,7 +2589,7 @@ Hace la primera factura, en dos idiomas, en el espacio de prueba, con su gestor 
 
 **Conviene saber**
 
-- Hoy la aplicación emite facturas solo en Francia y Alemania. Se niega a emitir cuando falta un dato esencial y dice cuál falta.
+- La aplicación emite facturas en los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá; en otros países, conserve aquí los extractos y emita las facturas fuera de la aplicación. Se niega a emitir cuando falta un dato esencial y dice cuál falta.
 - Las facturas de un espacio de prueba llevan una marca de agua que lo indica.
 
 > **Atención** Tras la primera factura emitida en el espacio real, la factura queda congelada, su número no puede reutilizarse y ese mes queda bloqueado para el miembro. Las correcciones se hacen mediante una anulación, una factura rectificativa o un reembolso.

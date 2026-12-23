@@ -58,7 +58,10 @@ String _performText(AppLocalizations l10n, GuideStep step) {
           ? (l10n.guideHostFillLabel(label))
           : (l10n.guideHostFillField);
     case RecorderActions.uiOpenScreen:
-      final page = step.destination ?? guidePageForTarget(step.target);
+      final page = step.destination ?? guidePageOf(step.target);
+      if (page != null && isPagePattern(page)) {
+        return guideOpenRecordText(l10n, page);
+      }
       final name =
           label ?? (page == null ? null : guideDestinationLabel(l10n, page));
       return name != null
@@ -96,8 +99,8 @@ String? _seamAction(AppLocalizations l10n, String? action) => switch (action) {
 };
 
 /// The control a step points at: its recorded target when that names a
-/// control, else the existing key of a screen seam's own control. Null
-/// when the step happens anywhere (the host then only says it).
+/// control, else the existing key of a screen seam's own control, else the
+/// button its recorded command was started with. Null when the step happens anywhere (the host then only says it).
 String? guideStepAnchor(GuideStep step) {
   final target = step.target;
   if (target != null &&
@@ -112,12 +115,17 @@ String? guideStepAnchor(GuideStep step) {
     RecorderActions.confirmBooking => 'booking-confirm',
     RecorderActions.changeBookingField =>
       BookingField.fromWire(target)?.anchor,
-    _ => null,
+    _ => step.anchor,
   };
 }
 
 /// Reader-facing page names, including the personal tab within Me.
+/// A page of one record is named after the kind of record it shows.
 String guideDestinationLabel(AppLocalizations l10n, String route) {
+  if (isPagePattern(route)) {
+    final kind = l10n.guideRecordKind(recordKindOf(route)?.name ?? '');
+    return route.endsWith('/edit') ? '$kind · ${l10n.taskWizardEdit}' : kind;
+  }
   final uri = Uri.parse(route);
   if (uri.path == '/me') {
     final tab = switch (RecordedMeTab.of(uri.queryParameters['tab'])) {
@@ -153,3 +161,13 @@ String guideDestinationLabel(AppLocalizations l10n, String route) {
       })
       .join(' › ');
 }
+
+/// Asks the reader to open the record that a step on [page] means: a guide
+/// knows its kind and never which one.
+String guideOpenRecordText(AppLocalizations l10n, String page) =>
+    l10n.guideHostOpenRecord(recordKindOf(page)?.name ?? '');
+
+/// The words of the button that leaves [step] undone: skipping what is
+/// optional, or going on without what is not.
+String guideSkipLabel(AppLocalizations l10n, GuideStep step) =>
+    step.optional ? l10n.guideHostSkip : l10n.guideHostGoOnWithout;

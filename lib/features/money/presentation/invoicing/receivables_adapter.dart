@@ -36,6 +36,8 @@ class ReceivablesReader {
     this.eventFactsOf,
     this.transmissions = const {},
     this.held = const {},
+    this.payBackWaits,
+    this.mayDecide,
     this.fold = true,
   });
 
@@ -50,6 +52,15 @@ class ReceivablesReader {
 
   /// The invoices whose reminders are on hold (`dunningHoldsProvider`).
   final Set<String> held;
+
+  /// Whether a payout of a credit note, by its id, waits for a second person;
+  /// null: only its match tells.
+  final bool Function(String noteId)? payBackWaits;
+
+  /// Whether the person reading may decide the waiting payment of an event, by
+  /// its id, now; null: whoever reads is not asked for, and it counts as
+  /// declared for everybody.
+  final bool Function(String eventId)? mayDecide;
 
   /// Whether a source regrouped into a settlement reads as regrouped; with
   /// the flag off it stays a receivable of its own.
@@ -74,7 +85,7 @@ class ReceivablesReader {
     final journey = InvoiceJourney.of(
       invoice: invoice,
       match: match,
-      reminder: reminders[invoice.id],
+      reminder: reminderOnDay(reminders[invoice.id], dayOf),
       rules: rules,
       at: (now: now, today: dayOf(now)),
       // #4892 — what the invoice's credit notes took off is not owed.
@@ -88,8 +99,13 @@ class ReceivablesReader {
     final owed = stage == ReceivableStage.paid ? 0 : journey.remainingCents;
     // The payment's own step, in the journey's words (invoice_journey.dart).
     final move = journey.move;
-    final declared = move == InvoiceMove.adminConfirmsPayment;
-    final declaration = declared ? facts?.declaration : null;
+    final waiting = move == InvoiceMove.adminConfirmsPayment;
+    final waitingPayment = waiting ? facts?.declaration : null;
+    // "Check your bank, then confirm" is said only to who may confirm it: for
+    // everybody else the same payment waits for a second approval.
+    final declared =
+        waiting && (mayDecide == null || waitingPayment != null && mayDecide!(waitingPayment.eventId));
+    final declaration = declared ? waitingPayment : null;
     return Receivable(
       invoiceId: invoice.id,
       customerId: invoice.memberId,
@@ -111,9 +127,11 @@ class ReceivablesReader {
       creditedMinor: balance.creditedCents,
       paymentToMatch: move == InvoiceMove.issuerMatchesPayment,
       awaitingSecondApproval:
+          waiting && !declared ||
           move == InvoiceMove.validatorsConfirmPayment ||
           move == InvoiceMove.validatorsDecideMatch ||
-          move == InvoiceMove.validatorsDecideWriteoff,
+          move == InvoiceMove.validatorsDecideWriteoff ||
+          move == InvoiceMove.issuerRefunds && (payBackWaits?.call(invoice.id) ?? false),
       onHold: held.contains(invoice.id),
       eInvoiceRejected:
           transmissions[invoice.id]?.status ==

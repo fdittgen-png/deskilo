@@ -128,8 +128,11 @@ const _overMark = 'record-over';
 /// Opens the record at [address] as a page over the one the person is on, on a large window too: Back returns to
 /// that page as it was left. For a page that holds something its address does not say (an open record without an
 /// address of its own), which [openRecordFrom] would lose by leaving it.
-void openRecordOver(BuildContext context, String address) =>
-    unawaited(context.push(address, extra: _overMark));
+void openRecordOver(BuildContext context, String address) => unawaited(visitRecordOver(context, address));
+
+/// Opens the record as [openRecordOver] does, and ends when the person comes back from it: for a page that reads again
+/// what may have changed there.
+Future<void> visitRecordOver(BuildContext context, String address) => context.push<void>(address, extra: _overMark);
 
 /// Shows [id] instead of the record open now (the arrow keys): no new entry.
 void moveToRecord(BuildContext context, String listPath, String id) =>

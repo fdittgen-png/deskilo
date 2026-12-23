@@ -149,7 +149,7 @@
   "invoiceMatchAction": "Marquer comme payée",
   "invoiceMatchNoteLabel": "Note",
   "invoiceMatchNoteRequired": "Une note est obligatoire.",
-  "invoiceMatchOver": "Le membre a payé {excess} de plus.",
+  "invoiceMatchOver": "Le client a payé {excess} de plus.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -159,7 +159,7 @@
   },
   "invoiceMatchCreditNote": "Créer un avoir pour l'excédent",
   "invoiceMatchForce": "Accepter quand même (justifier)",
-  "invoiceMatchUnder": "Le membre a payé {missing} de moins — accepter exige une note.",
+  "invoiceMatchUnder": "Le client a payé {missing} de moins — accepter exige une note.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -426,7 +426,7 @@
   "reminderPdfClosing": "Si vous avez déjà payé, veuillez ne pas tenir compte de ce courrier.",
   "dunningSettingsTitle": "Règles de relance",
   "dunningLevels": "Nombre de niveaux de relance",
-  "dunningFirstAfterDays": "Jours avant la première relance",
+  "dunningFirstAfterDays": "Jours pour payer avant la première relance",
   "dunningBetweenDays": "Jours entre les relances",
   "dunningSaved": "Règles de relance enregistrées.",
   "dunningDueChip": "Relance {level} à envoyer",
@@ -724,27 +724,6 @@
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
   },
-  "invoiceRefundLabel": "À rembourser",
-  "@invoiceRefundLabel": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundButton": "Enregistrer le remboursement",
-  "@invoiceRefundButton": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundExplain": "Cet avoir signifie que L'ESPACE doit {amount} au membre. Enregistrez le remboursement versé — le montant est imputé au solde du membre et le document se clôt comme Remboursée.",
-  "@invoiceRefundExplain": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "invoiceRefunded": "Remboursement enregistré.",
-  "@invoiceRefunded": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
   "invoiceSummaryToRefund": "{count} à rembourser · {amount}",
   "@invoiceSummaryToRefund": {
     "description": "Summary strip: open credit notes the workspace still owes (#508/#510)",
@@ -789,6 +768,7 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "En attente du paiement de {name} : {amount} — échéance aujourd’hui",
   "journeyIssuerMemberPaysOverdue": "{days, plural, one{{name} doit {amount} — en retard de {days} jour} other{{name} doit {amount} — en retard de {days} jours}}",
   "@journeyIssuerMemberPaysOverdue": {
     "placeholders": {
@@ -870,6 +850,7 @@
       }
     }
   },
+  "journeyMemberPaysToday": "À vous : payez {amount} — échéance aujourd’hui",
   "journeyMemberPaysOverdue": "{days, plural, one{À vous : payez {amount} — en retard de {days} jour} other{À vous : payez {amount} — en retard de {days} jours}}",
   "@journeyMemberPaysOverdue": {
     "placeholders": {
@@ -1127,7 +1108,7 @@
   "wizardPaymentsNone": "Aucun paiement déclaré n'attend votre décision.",
   "wizardPaymentAccept": "Confirmer",
   "wizardPaymentReject": "Refuser",
-  "wizardMatchHint": "Une facture est payée lorsqu'un paiement réel lui est rapproché. Les lignes avec un crédit sur le compte du membre sont prêtes.",
+  "wizardMatchHint": "Une facture est payée lorsqu'un paiement réel lui est rapproché. Les lignes avec un crédit sur le compte du client sont prêtes.",
   "wizardMatchNone": "Toutes les factures sont payées ou clôturées.",
   "wizardMatchPending": "En attente de validation",
   "wizardMatchCredit": "Crédit disponible : {amount}",
@@ -1139,7 +1120,7 @@
     }
   },
   "wizardMatchNoCredit": "Aucun paiement sur le compte pour l'instant",
-  "wizardCloseHint": "Un membre avec plusieurs factures ouvertes peut n'en payer QU'UNE ; le reste d'une facture partiellement payée peut être abandonné ; un avoir est remboursé. Chacun passe par la validation.",
+  "wizardCloseHint": "Un client avec plusieurs factures ouvertes peut n'en payer QU'UNE ; le reste d'une facture partiellement payée peut être abandonné ; un avoir est remboursé. Chacun passe par la validation.",
   "wizardCloseNone": "Rien à regrouper, abandonner ou rembourser.",
   "wizardSettle": "Regrouper {count}",
   "@wizardSettle": {
@@ -1150,7 +1131,6 @@
     }
   },
   "wizardWriteoff": "Abandonner",
-  "wizardRefund": "Rembourser",
   "wizardSummaryHint": "Ce que cette passe a fait",
   "wizardTallyIssued": "Factures émises",
   "wizardTallyShared": "PDF partagés ou téléchargés",

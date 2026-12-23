@@ -242,7 +242,7 @@ That is 45 − 4 + 4 = 45 features on. The template carries no identity, so the 
 
 **Audience:** Owner
 
-You rent desks to members and send them invoices every month, in France or Germany. There is no ready-made template, so this profile is a list of what to add to the Core set, in this order. Everything in it chains from **Money tab** and **Invoices**, which are already on.
+You rent desks to members and send them invoices every month, in a country the app issues invoices for. There is no ready-made template, so this profile is a list of what to add to the Core set, in this order. Everything in it chains from **Money tab** and **Invoices**, which are already on.
 
 | # | Switch on | Why | Needs |
 |---|---|---|---|
@@ -268,7 +268,7 @@ Then add only what applies to you:
 **Good to know**
 
 - Before the first invoice, complete your legal identity and VAT. See [Legal identity and invoicing](help:setup.money.identity).
-- Issuing here works for spaces in France and Germany only.
+- Issuing here works for spaces in the member states of the European Union, the United Kingdom, Switzerland and Canada. In Spain, Italy, Poland and Romania the national invoicing platform must be open for your business first. Elsewhere, keep statements here and issue invoices outside the app.
 - Switch these on one at a time and issue a test invoice in a test space first. See [The order to switch things on](help:setup.features.order).
 
 **See also:** [Money and invoicing](help:setup.money.overview) · [Start from a template or from nothing](help:setup.before.template)
@@ -380,7 +380,7 @@ The app has guards for some contradictions and none for others. In the table, a 
 | If you have… | Guard in the app | Gap that remains |
 |---|---|---|
 | **Invoices** on, no legal identity | Issuing is refused, with **Complete these details before issuing** listing the missing address, VAT number and so on. The need also shows in **Setting up this space**, as **The space's legal identity and address**, **Needed before invoicing**, and in What needs you. | The feature is on from the first day, so nothing prevents inviting members and running a month before the identity exists. |
-| A country other than France or Germany | Issuing says the country "must be France or Germany for issuing here". | Nothing warns you when you choose the country or switch invoicing on. |
+| A country outside the European Union, the United Kingdom, Switzerland and Canada | Issuing says the country "must be a member state of the European Union, the United Kingdom, Switzerland or Canada for issuing here". Keep statements here and issue invoices outside the app. | Nothing warns you when you choose the country or switch invoicing on. |
 | Registered for VAT, no rate in force | Issuing is refused until a default rate is in force. The description of **VAT management** and the warning on the legal identity screen say so. | With **VAT management** off, the configuration is hidden while the stored rates keep applying. Check the rates after switching it off. |
 | **Online payments** on, no provider | A new online payment is refused when the feature is off; the missing provider shows in **Setting up this space**. | You can switch it on without a provider. Connect it first: [Payment provider](help:user.money.payments.provider). |
 | **Kiosk mode** on, no badges and no kiosk member | **RFID / NFC badges**, **QR badges**, **Member photos at the kiosk** and **Sign in with a badge** cannot be on without it. | Nothing checks that a kiosk member exists or that a badge has been issued. See [Run a wall tablet](help:user.kiosk.mode). |
@@ -433,7 +433,7 @@ You want one place that says, for the main features, what members get, what it n
 
 | Feature | What it adds for members | What it needs | Who configures |
 |---|---|---|---|
-| **Sites** | Several addresses, each with its own registration. | At least one site | Owner |
+| **Sites** | Several addresses, each with its own registration, with or without places. | At least one site | Owner |
 | **Delete spaces with history** | Owners can delete a place that has past bookings. | | Nobody |
 | **Admins can block seats** | Seats marked not reservable for maintenance. | | Owner |
 | **Working hours** | The working day and exact-hours booking. | | Owner |

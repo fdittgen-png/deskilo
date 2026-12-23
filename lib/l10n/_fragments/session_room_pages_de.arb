@@ -22,6 +22,7 @@
   "sessionRoomReserveLost": "Es kam keine Antwort. Tippen Sie noch einmal: Es wird nur einmal reserviert.",
   "sessionRoomReserveEarlier": "Ihre vorige Reservierung wurde doch gemacht: {when}. Tippen Sie erneut auf Reservieren, wenn Sie auch diese möchten.",
   "sessionRoomHoldsTitle": "Reservierte Räume",
+  "sessionRoomHoldsNone": "An diesem Tag ist kein Raum reserviert.",
   "sessionRoomHoldsMine": "Meine Räume diese Woche",
   "sessionRoomHoldTaken": "Belegt",
   "sessionRoomHoldWaits": "Wartet auf eine Freigabe",

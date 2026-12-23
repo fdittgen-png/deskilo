@@ -2,6 +2,7 @@
   "setupNotificationsWho": "Quién se entera de qué",
   "setupNotificationsEventPendingRequest": "Una solicitud espera una decisión",
   "setupNotificationsEventReservationCancelled": "Otra persona eliminó una reserva",
+  "setupNotificationsEventReservationChanged": "Otra persona cambió una reserva",
   "setupNotificationsEventCheckIn": "Una reserva está a punto de empezar: hora de registrarse",
   "setupNotificationsEventMemberNote": "Un mensaje o un anuncio",
   "setupNotificationsEventMemberMention": "Alguien lo menciona en una conversación",

@@ -1,8 +1,8 @@
 {
   "@@locale": "en",
-  "eventsPendingHeader": "Waiting for your confirmation",
+  "eventsPendingHeader": "To decide",
   "@eventsPendingHeader": {
-    "description": "Header above pinned pending-confirmation cards (spec §8)"
+    "description": "Header of the first section of the alerts: the requests this person has to decide"
   },
   "eventAccept": "Accept",
   "@eventAccept": {
@@ -78,6 +78,21 @@
       }
     }
   },
+  "eventReservationMovedBy": "{actor} changed a booking: {before} is now {after}",
+  "@eventReservationMovedBy": {
+    "description": "Feed line when the desk changed somebody's booking: before and after are each a place with its day and times",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
   "eventReservationCancelled": "{actor} cancelled the booking of {target}",
   "@eventReservationCancelled": {
     "description": "Feed line for a cancelled reservation",
@@ -129,6 +144,10 @@
   "pushCancelledBody": "A reservation was removed by an admin.",
   "@pushCancelledBody": {
     "description": "Push body for the removed-reservation ping — generic, no personal data (#424)"
+  },
+  "pushChangedBody": "One of your bookings was changed.",
+  "@pushChangedBody": {
+    "description": "Push text when the desk changed the place or the times of somebody's booking"
   },
   "eventTypeReservationDelete": "Booking deletion",
   "@eventTypeReservationDelete": {
@@ -389,6 +408,42 @@
       "line": {
         "type": "String"
       },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsWaitingForOthers": "{count, plural, one{Waiting for others ({count})} other{Waiting for others ({count})}}",
+  "@eventsWaitingForOthers": {
+    "description": "Title of the folded section of the alerts with the requests that wait for somebody else, and how many there are.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsNewCount": "{count, plural, one{{count} new} other{{count} new}}",
+  "@eventsNewCount": {
+    "description": "How many alerts are new to the reader: under the title of the folded section of requests that wait for others, and in the bar when there is nothing to decide.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsFilterButton": "{count, plural, =0{Filter} one{Filter ({count})} other{Filter ({count})}}",
+  "@eventsFilterButton": {
+    "description": "The button in front of the filter chips of the alerts; {count} is how many chips are on.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsDecisionsHidden": "{count, plural, one{{count} more to decide, hidden by the filter. Show all} other{{count} more to decide, hidden by the filter. Show all}}",
+  "@eventsDecisionsHidden": {
+    "description": "Button in the alerts when the category filter leaves out requests the reader has to decide; it lifts the filter.",
+    "placeholders": {
       "count": {
         "type": "int"
       }

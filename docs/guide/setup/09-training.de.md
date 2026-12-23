@@ -134,7 +134,7 @@ Sie stellen die erste Rechnung aus, in zwei Sprachen, im Test-Space, mit Ihrem S
 
 **Gut zu wissen**
 
-- Die App stellt heute nur in Frankreich und Deutschland Rechnungen aus. Sie lehnt die Ausstellung ab, wenn etwas Wesentliches fehlt, und nennt, was fehlt.
+- Die App stellt Rechnungen in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada aus; anderswo führen Sie die Kontoauszüge hier weiter und stellen Rechnungen außerhalb der App aus. Sie lehnt die Ausstellung ab, wenn etwas Wesentliches fehlt, und nennt, was fehlt.
 - Rechnungen in einem Test-Space tragen ein Wasserzeichen, das darauf hinweist.
 
 > **Achtung** Nach der ersten ausgestellten Rechnung im echten Space ist die Rechnung eingefroren, ihre Nummer kann nicht wiederverwendet werden, und der Monat ist für das Mitglied gesperrt. Korrekturen laufen über eine Stornierung, eine Gutschrift oder eine Erstattung.

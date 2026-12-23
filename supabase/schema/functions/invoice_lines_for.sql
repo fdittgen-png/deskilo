@@ -81,6 +81,7 @@ begin
 
   for v_row in
     select kind, category, description, text_facts,
+           (select rc.id from public.reservation_charges rc where rc.ledger_charge_id = le.id limit 1) as rental_charge,
            (amount_cents - case when le.kind = 'credit' and le.category = 'expense'
                                 then public.purchase_credit_paid(le.id) else 0 end
                      - case when le.kind = 'credit'
@@ -91,6 +92,9 @@ begin
      where le.member_id = p_member_id
        and le.period = p_period
        and (le.kind <> 'credit' or le.allocation_mode = 'legacy')
+       -- the credit of a match that waits for its approval pays nothing yet
+       and (le.kind <> 'credit' or not public.match_credit_waits(le.id))
+       and (le.kind <> 'charge' or public.ledger_charge_own_invoice(le.id) is null)
        and not exists (select 1 from public.ledger_credit_moves mv
                         where le.id in (mv.from_credit_id, mv.reversal_ledger_id))
        and ((le.kind = 'charge'
@@ -116,7 +120,9 @@ begin
                            else v_row.amount_cents end)
       -- #3809: the description as facts, frozen into the signed line.
       || case when v_row.text_facts is null then '{}'::jsonb
-              else jsonb_build_object('text', v_row.text_facts) end);
+              else jsonb_build_object('text', v_row.text_facts) end
+      || case when v_row.rental_charge is null then '{}'::jsonb
+              else jsonb_build_object('reservation_charge_id', v_row.rental_charge) end);
   end loop;
 
   return v_lines;

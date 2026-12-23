@@ -1,0 +1,175 @@
+{
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} half day} other{{count} half days}}",
+  "@standaloneUnitHalfDaysCount": {
+    "description": "A line's quantity in half days, as a person reads it and as the document prints it",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "rentalLineHint": "This line comes from the rental and cannot be changed here.",
+  "@rentalLineHint": {
+    "description": "Under the line of a rental on a document being composed: it has no fields"
+  },
+  "rentalLinesTakenOff": "{count, plural, one{The rental was taken off the document: it belongs to the previous customer.} other{{count} rentals were taken off the document: they belong to the previous customer.}}",
+  "@rentalLinesTakenOff": {
+    "description": "Note in the composer after the customer was changed: the rentals of the previous customer left the document",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "standaloneFieldRental": "this rental is not one of this customer's. Remove the line",
+  "@standaloneFieldRental": {
+    "description": "What is wrong with a line, after 'Line 2:': its rental is not this customer's"
+  },
+  "standaloneFieldRentalCancelled": "this rental was cancelled. Remove the line",
+  "@standaloneFieldRentalCancelled": {
+    "description": "What is wrong with a line, after 'Line 2:': its rental was cancelled"
+  },
+  "standaloneFieldRentalTwice": "this rental is on another line too. Remove one of the two",
+  "@standaloneFieldRentalTwice": {
+    "description": "What is wrong with a line, after 'Line 2:': its rental is on the document twice"
+  },
+  "rentalOnInvoiceRefused": "{place} of {day} is on invoice {number}.",
+  "@rentalOnInvoiceRefused": {
+    "description": "Why a rental cannot be invoiced again or moved: the place, the day of the rental (it arrives formatted) and the invoice it is on; number is the reference of the invoice, as F-2026-0012",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalCancelOnInvoice": "This reservation is on invoice {number}. Cancelling it does not change the invoice.",
+  "@rentalCancelOnInvoice": {
+    "description": "Asked before a rental is cancelled that is on an invoice; number is the reference of the invoice, as F-2026-0012",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalCancelCreditHint": "If you choose “Credit the invoice”, the reservation is cancelled first. Then the credit note opens with this rental filled in.",
+  "@rentalCancelCreditHint": {
+    "description": "Under the question before an invoiced rental is cancelled: what the button rentalCancelCredit does; its text is quoted here"
+  },
+  "rentalCancelCredit": "Credit the invoice",
+  "@rentalCancelCredit": {
+    "description": "Button: cancels the reservation, then opens the credit note of its invoice"
+  },
+  "rentalsTakeOver": "{count, plural, one{{amount} not invoiced yet (1 rental): take over} other{{amount} not invoiced yet ({count} rentals): take over}}",
+  "@rentalsTakeOver": {
+    "description": "Box above the lines of a new invoice, ticked: puts the customer's rentals that no invoice has taken yet on this one. The amount arrives formatted, with its currency",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalsGone": "{count, plural, one{One rental is missing here: it was invoiced or cancelled in the meantime.} other{{count} rentals are missing here: they were invoiced or cancelled in the meantime.}}",
+  "@rentalsGone": {
+    "description": "Note above the lines of a new invoice that was opened for named rentals: how many of them can no longer be invoiced",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rentalsNoneLeft": "No rental is waiting for an invoice any more: they were invoiced or cancelled in the meantime.",
+  "@rentalsNoneLeft": {
+    "description": "Note above the lines of a new invoice that was opened for a customer's rentals: none is left, so the invoice is empty"
+  },
+  "rentalsToInvoiceUnread": "The rentals that are not invoiced yet could not be read.",
+  "@rentalsToInvoiceUnread": {
+    "description": "On a new invoice, above a Try again button: the rentals of the customer could not be read"
+  },
+  "billInvoicedSeparately": "Invoiced separately",
+  "@billInvoicedSeparately": {
+    "description": "My finances and the printed bill: heading over the charges of the month that are on an invoice of their own"
+  },
+  "billInvoicedSeparatelyHint": "These amounts are on an invoice of their own. They are not part of this month’s balance.",
+  "@billInvoicedSeparatelyHint": {
+    "description": "Under that heading: why these amounts are not in the balance"
+  },
+  "billOnInvoiceNumber": "On invoice {number}",
+  "@billOnInvoiceNumber": {
+    "description": "My finances and the printed bill: which invoice a charge is on. number is the invoice's number, a reference such as F-2026-0012",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalCancelledOnInvoice": "Cancelled, on invoice {number}",
+  "@rentalCancelledOnInvoice": {
+    "description": "List of rentals: a cancelled rental whose invoice is not credited yet. number is the invoice's number, a reference such as F-2026-0012",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalsCancelledUnread": "The cancelled rentals that are still on an invoice could not be read.",
+  "@rentalsCancelledUnread": {
+    "description": "List of rentals: shown with a Try again button when the cancelled rentals on an invoice could not be read"
+  },
+  "rentalsDueCount": "{count, plural, one{{count} rental} other{{count} rentals}}",
+  "@rentalsDueCount": {
+    "description": "To do of the invoicing page and the customer's page: how many rentals of a customer are to be invoiced",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rentalsDueWithVat": "{amount} incl. VAT",
+  "@rentalsDueWithVat": {
+    "description": "What those rentals come to with their VAT; amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalsDueInvoice": "Invoice",
+  "@rentalsDueInvoice": {
+    "description": "Button beside a customer's rentals: opens a new invoice with them. A verb"
+  },
+  "invoicingSourceRentals": "The list of rentals to invoice",
+  "@invoicingSourceRentals": {
+    "description": "Names what could not be read, in the sentence invoicingSourceFailed ('… could not be read.')"
+  },
+  "invoicingSummaryUnread": "not everything was read",
+  "@invoicingSummaryUnread": {
+    "description": "Cell To do of the invoicing summary, in place of the count: a part of the to-dos could not be read and none is known"
+  },
+  "rentOutAndInvoice": "Rent out and invoice",
+  "@rentOutAndInvoice": {
+    "description": "Button of the form that rents out a place: rents it out, then opens a new invoice with the rental"
+  },
+  "attentionInvoiceRentals": "{count, plural, one{Invoice the rentals of {count} customer} other{Invoice the rentals of {count} customers}}",
+  "@attentionInvoiceRentals": {
+    "description": "What needs you: the line for customers whose rentals wait for an invoice",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionRentalsUnread": "The rentals to invoice could not be read",
+  "@attentionRentalsUnread": {
+    "description": "What needs you: the row that says the rentals to invoice could not be read"
+  }
+}

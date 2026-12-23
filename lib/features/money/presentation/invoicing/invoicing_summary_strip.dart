@@ -16,6 +16,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/kit_card.dart';
+import '../../../../core/ui/kit/owed_card.dart' show OwedFigure, SpokenFigure;
 import '../../application/receivables.dart';
 import '../../application/receivables_answers.dart';
 import 'invoicing_list.dart';
@@ -33,18 +34,22 @@ class InvoicingSummaryStrip extends StatefulWidget {
     required this.onFilter,
     required this.toDoCard,
     required this.monthFigures,
+    this.toDoUnread = false,
     super.key,
   });
 
   /// The month's figures (invoiced, and received when it was read), as the
   /// debt card says them: one plain line under the cells.
-  final List<({String label, List<String> values})> monthFigures;
+  final List<OwedFigure> monthFigures;
 
   /// What is owed, one entry per currency.
   final List<OwedInCurrency> owed;
 
   /// The to-dos waiting, counted.
   final int toDo;
+
+  /// Whether a part of the to-dos could not be read: with none known, the cell says that and not that nothing waits.
+  final bool toDoUnread;
 
   /// The list's filter now: its cell is marked.
   final InvoicingFilter filter;
@@ -134,7 +139,9 @@ class _InvoicingSummaryStripState extends State<InvoicingSummaryStrip> {
                       key: const ValueKey('invoicing-summary-review'),
                       id: 'review',
                       label: l.invoicingTodo,
-                      count: l.invoicingSummaryToReview(widget.toDo),
+                      count: widget.toDo == 0 && widget.toDoUnread
+                          ? l.invoicingSummaryUnread
+                          : l.invoicingSummaryToReview(widget.toDo),
                       selected: _toDoOpen,
                       onTap: widget.toDo == 0
                           ? null
@@ -170,28 +177,34 @@ class _InvoicingSummaryStripState extends State<InvoicingSummaryStrip> {
   }
 }
 
-/// The month's figures on one line that wraps rather than cuts, read by a
+/// The month's figures on one line that wraps rather than cuts, each heard by a
 /// screen reader as one sentence; not a control.
 class _MonthLine extends StatelessWidget {
   const _MonthLine({required this.figures});
 
-  final List<({String label, List<String> values})> figures;
+  final List<OwedFigure> figures;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return MergeSemantics(
-      child: Wrap(
-        key: const ValueKey('invoicing-summary-month'),
-        spacing: AppSpacing.sm,
-        runSpacing: AppSpacing.xs,
-        children: [
-          for (final f in figures) ...[
-            Text(f.label, style: theme.textTheme.bodySmall),
-            Text(f.values.join(' · '), style: theme.textTheme.labelLarge),
-          ],
-        ],
-      ),
+    return Wrap(
+      key: const ValueKey('invoicing-summary-month'),
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.xs,
+      children: [
+        for (final f in figures)
+          SpokenFigure(
+            figure: f,
+            child: Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
+              children: [
+                Text(f.label, style: theme.textTheme.bodySmall),
+                Text(f.values.join(' · '), style: theme.textTheme.labelLarge),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }

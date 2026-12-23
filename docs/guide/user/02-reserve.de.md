@@ -478,7 +478,10 @@ Ihre Pläne haben sich geändert. Sie können eine Buchung verschieben, verkürz
 **Gut zu wissen**
 
 - **Löschung beantragen** löscht nichts: Ein Inhaber oder Administrator entscheidet, ob das Einchecken nur vergessen wurde, dann bleibt die Buchung, oder ob die Buchung nie genutzt wurde, dann wird sie entfernt.
-- Ein Administrator kann die Buchung eines anderen mit **Reservierung entfernen (übersteuern)** entfernen; das Mitglied und die Administratoren werden informiert.
+- Ein Administrator, oder wer Reservierungen verwalten darf, kann dasselbe mit der Buchung eines anderen tun: Aus dem Plan, dem Kalender oder der Seite des Mitglieds öffnet sich dieselbe Ansicht. Sie nennt, wessen Buchung es ist, und bietet **Zeit ändern**, **Platz ändern** und **Reservierung stornieren**. Das Mitglied wird informiert. Eine gemietete Buchung kann so nur storniert werden.
+- Steht die Miete einer Buchung schon auf einer Rechnung, nennt die App diese Rechnung, bevor die Buchung storniert wird.
+- Eine Buchung, über die noch entschieden wird, behält bis dahin ihren Platz und ihre Zeiten. Stornieren lässt sie sich.
+- Wo Buchungen eines ganzen Tisches, Raums oder einer Etage eine Freigabe brauchen, bekommt eine solche Buchung nicht mehr Zeit: Buchen Sie dafür neu.
 - **Auf dem Plan anzeigen** springt zum Platz auf dem Plan.
 
 **Siehe auch:** [Ein- und Auschecken](help:user.reserve.check-in) · [Eine Buchung im eigenen Kalender speichern](help:user.reserve.calendar-file) · [Eine Buchung wiederholen](help:user.reserve.series)
@@ -492,7 +495,7 @@ Eine Buchung oder Anfrage lautet **wartet auf Bestätigung**. Das heißt nicht, 
 
 **Schritte**
 
-1. Sehen Sie nach, was wartet: Der Kalender listet es mit den Worten **wartet auf Bestätigung**, und eine an Sie gerichtete Entscheidung steht ganz oben.
+1. Sehen Sie nach, was wartet: Der Kalender listet es mit den Worten **wartet auf Bestätigung**, und eine an Sie gerichtete Entscheidung steht ganz oben. Die Buchung selbst zeigt **Wartet auf eine Entscheidung** im Kalender, in Ihren Buchungen und auf der Seite des Mitglieds.
 2. Ist es Ihre Entscheidung, tippen Sie im Kalender auf **Annehmen** oder auf das Kreuz.
 3. Warten Sie auf jemand anderen, ist von Ihnen nichts nötig; die Antwort kommt als Benachrichtigung und im Kalender.
 
@@ -563,7 +566,7 @@ Sie möchten eine Woche oder einen Monat auf einen Blick sehen. Der Kalender bie
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Sie wurden gebeten, etwas zu bestätigen. Braucht etwas Ihre Antwort, steht es oben im Kalender, unter **Wartet auf Ihre Bestätigung**.
+Sie wurden gebeten, etwas zu bestätigen. Braucht etwas Ihre Antwort, steht es oben im Kalender, unter **Zu entscheiden**.
 
 <p><img src="images/user-reserve-calendar-decisions.de.jpg" width="280"></p>
 

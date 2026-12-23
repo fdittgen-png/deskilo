@@ -17,6 +17,7 @@ import '../../helpers/fake_event_repository.dart';
 import '../../helpers/fake_floor_plan_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
+import '../../helpers/screens/events.dart';
 
 WorkspaceEvent _event(
   String id, {
@@ -71,6 +72,7 @@ Future<InMemoryNotificationFilterStore> pumpFeed(
   );
   await tester.pumpAndSettle();
   await openAlertsTab(tester);
+  await openAlertFilters(tester);
   return filters;
 }
 

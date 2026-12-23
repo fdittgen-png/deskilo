@@ -8,6 +8,7 @@ import 'price_units.dart';
 import 'rental_series.dart';
 
 export 'price_units.dart' show PriceUnit;
+export 'rental_charges.dart';
 export 'rental_series.dart';
 
 /// What a rate card prices: the four kinds of place a rental applies to, and a room of the studio, hired by the
@@ -173,5 +174,6 @@ typedef SiteRental = ({
 });
 
 abstract interface class SiteRentalRepository {
-  Future<void> rentSite(SiteRental ask);
+  /// Rents every floor of the site as [ask] says; answers the reservations made, one for each floor.
+  Future<List<String>> rentSite(SiteRental ask);
 }

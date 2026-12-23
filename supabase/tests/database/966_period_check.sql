@@ -8,7 +8,7 @@
 -- is due later. Then each damage prevents a clean answer and names its document: a payment gone from the ledger, one
 -- applied twice, a section that cannot be read, a change after the export. Rolled back.
 begin;
-select plan(50);
+select plan(54);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-0000539500%s', lpad(n::text, 2, '0'))::uuid
@@ -72,6 +72,7 @@ begin
   update public.invoice_match_payments set matched_at = p_at where workspace_id = pg_temp.u(10) and matched_at >= now();
   update public.invoice_matches set matched_at = p_at where workspace_id = pg_temp.u(10) and matched_at >= now();
   update public.invoice_matches set writeoff_at = p_at where workspace_id = pg_temp.u(10) and writeoff_at >= now();
+  update public.credit_note_refunds set paid_at = p_at where workspace_id = pg_temp.u(10) and paid_at >= now();
   update public.invoice_match_history set at = p_at where workspace_id = pg_temp.u(10) and at >= now();
   update public.events set created_at = p_at where workspace_id = pg_temp.u(10) and created_at >= now();
   update public.events set decided_at = p_at where workspace_id = pg_temp.u(10) and decided_at >= now();
@@ -225,6 +226,23 @@ begin
     '[{"percent": 20, "category": "S", "gross_cents": 1200, "net_cents": 1000, "vat_cents": 200}]');
 end
 $f$;
+-- a credit note paid back in three parts: one in August, whose file is made on 1 September, and two in September, one of
+-- them for a day in August, one kept as credit
+create or replace function pg_temp.paid_in_parts() returns void language plpgsql as $f$
+begin
+  perform pg_temp.bill('2026-08-01 10:00+02', 'Z', 10000, 13);
+  perform pg_temp.pay('2026-08-02 10:00+02', 'Z', 10000, 'exact', 13);
+  perform pg_temp.bill('2026-08-03 10:00+02', 'Z-C', -6000, 13, 'Z');
+  perform pg_temp.command(format('select public.settle_credit_invoice(%L, ''one'', 1000)::text', pg_temp.id('Z-C')));
+  perform pg_temp.dated('2026-08-20 10:00+02');
+  perform pg_temp.export('2026-08-01', '2026-08-31');
+  update public.book_exports set exported_at = '2026-09-01 09:00+02' where workspace_id = pg_temp.u(10) and period_from = '2026-08-01';
+  perform pg_temp.command(format('select public.settle_credit_invoice(%L, ''two'', 2000, ''2026-08-25'')::text', pg_temp.id('Z-C')));
+  perform pg_temp.dated('2026-09-05 10:00+02');
+  perform pg_temp.command(format('select public.settle_credit_invoice(%L, ''three'', 500, null, ''credit'')::text', pg_temp.id('Z-C')));
+  perform pg_temp.dated('2026-09-06 10:00+02');
+end
+$f$;
 create or replace function pg_temp.export(p_from date, p_to date) returns void language sql as $f$
   select pg_temp.command(format('select public.record_book_export_v1(%L, ''fec'', %L, %L, %L, 10, 1, 1)::text', pg_temp.u(10), p_from, p_to, repeat('a', 64)))
 $f$;
@@ -247,6 +265,17 @@ select ok((pg_temp.checked('2026-10-01', '2026-10-31')::jsonb ->> 'read_at')::ti
   'the answer says when it was read and carries its digest');
 
 -- ── everything else that moves an amount ──
+select is(pg_temp.after('select pg_temp.paid_in_parts()', $q$ select pg_temp.sums('2026-08-01', '2026-08-31', 'EUR') || ' | ' || pg_temp.sums('2026-09-01', '2026-09-30', 'EUR') $q$),
+  '0 credited -6000 invoiced 10000 paid -10000 refunded 1000 -5000 | -5000 invoiced 10000 refunded 2500 7500',
+  'a credit note paid back in parts: each part counts in the month in which it was paid back');
+select is(pg_temp.after('select pg_temp.paid_in_parts()', $q$ select pg_temp.sums('2026-09-01', '2026-09-30', 'EUR', 'unspent') $q$), '0 credited 500 500',
+  'the part kept as credit is a credit of the customer, not money received');
+select is(pg_temp.after('select pg_temp.paid_in_parts()', $q$ select concat_ws(' ', pg_temp.section('2026-08-01', '2026-08-31', 'receivables') ->> 'state',
+                                                                 pg_temp.section('2026-09-01', '2026-09-30', 'receivables') ->> 'state') $q$),
+  'clean clean', 'and both months add up');
+select is(pg_temp.after('select pg_temp.paid_in_parts()', $q$ select pg_temp.entries(pg_temp.checked('2026-08-01', '2026-08-31'), 'exports') || ' | '
+                                                                 || pg_temp.entries(pg_temp.checked('2026-09-01', '2026-09-05'), 'exports') $q$),
+  'changed_after_export Z-C | none', 'a part paid back later for a day in August changes August, not the month in which it was recorded');
 select is(pg_temp.sums('2026-11-01', '2026-11-30', 'EUR'),
   '14000 credited -3000 invoiced 20100 overpaid 100 paid -15800 refunded 1000 reopened 700 voided -500 16600',
   'November: a partial refund, a cancelled invoice, a payment undone, more paid than due; grouping two invoices moves nothing');

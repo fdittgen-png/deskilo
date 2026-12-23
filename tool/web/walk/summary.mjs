@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { countOf, heaviest, together } from './calls.mjs';
 import { sizeLines } from './sizes.mjs';
 
 // A job that ran out of time or never started leaves no result: that is not green.
@@ -44,7 +45,21 @@ export function lineOf(name, first, again) {
 /** Text that stays in its cell: no line break, no bar, and nothing GitHub would take for a tag or a person. */
 const cell = (text) => String(text).replace(/\s+/g, ' ').slice(0, 300).replace(/[|<>@`]/g, (c) => '&#' + c.charCodeAt(0) + ';');
 
-/** The whole summary as Markdown: the table, then the faults of size, each once with every form it shows in. */
+/** What the journeys asked of the server, as Markdown: what was stopped, and the calls that took the longest in all. */
+function askedTable(results, row) {
+  const asked = together(results.map((r) => r.asked));
+  if (!countOf(asked)) return [];
+  const seconds = (ms) => (ms / 1000).toFixed(1) + ' s';
+  return [
+    '', '### Calls to the server', '',
+    countOf(asked) + ' calls, ' + (asked.stopped.length || 'none') + ' stopped by the time limit. The ones that took the longest in all:', '',
+    row(['Call', 'Calls', '95 of 100 within', 'All together']), '| --- | --- | --- | --- |',
+    ...heaviest(asked).map((c) => row([c.name, c.calls, seconds(c.within), seconds(c.all)])),
+    ...asked.stopped.map((text) => '- stopped: ' + cell(text)),
+  ];
+}
+
+/** The whole summary as Markdown: the table, the faults of size, each once with every form it shows in, and the calls. */
 export function tableOf(lines, results) {
   const row = (cells) => '| ' + cells.map(cell).join(' | ') + ' |';
   const faults = results.flatMap((r) => r.sizes?.faults ?? []);
@@ -58,6 +73,7 @@ export function tableOf(lines, results) {
     ...list('Forms that do not fit', sizeLines(faults)),
     ...list('Forms that do not fit, with an open issue', sizeLines(open)),
     ...list('Marks that can go', [...new Set(over.map((m) => 'issue ' + m.issue + ': "' + m.what + '" in "' + m.form + '"'))]),
+    ...askedTable(results, row),
     '',
   ].join('\n');
 }

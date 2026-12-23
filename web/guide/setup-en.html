@@ -179,11 +179,12 @@
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>Nothing changes until <strong>Save</strong>. Choosing a kind later proposes again and never switches anything silently.</li>
-<li><strong>Coworking space</strong> proposes nothing: the space keeps everything as it was.</li>
+<li><strong>Coworking space</strong> proposes its places and what its first day needs. What a business already has is not proposed again.</li>
 <li>A feature not yet reviewed as stable is switched on only if you tick it; otherwise switch it on later in <strong>Features</strong>.</li>
-<li>Today a business without places gets its services with prices, invoices, online payment, messages and its public page.</li>
-<li>A <strong>Studio</strong>, a <strong>Practice</strong> and a <strong>Salon</strong> also propose <strong>Classes and appointments</strong> and <strong>Session passes</strong>. A studio offers its services as classes first, a practice or a salon as appointments (<a href="en.html#user.money.services.session">Offered as a session</a>).</li>
-<li>With <strong>Classes and appointments</strong> on, members book the classes of the timetable (<a href="en.html#user.sessions.booking">Classes</a>); booking a single appointment is not part of this version. With <strong>Session passes</strong> on, the till sells passes, trials and single sessions (<a href="en.html#user.sessions.products">Passes and memberships</a>); selling them on an invoice or paying them online is not part of this version.</li>
+<li>Every kind gets what its first day needs: services with categories and prices, <strong>Billing customers</strong>, monthly invoices and <strong>Standalone invoices</strong>, <strong>Credit notes for invoices</strong>, <strong>VAT management</strong>, <strong>Purchases</strong> and <strong>Supplies from expenses</strong>. A <strong>Studio</strong>, a <strong>Practice</strong>, a <strong>Salon</strong> and a <strong>Service business</strong> also get online payment, messages and a public page.</li>
+<li>A <strong>Studio</strong>, a <strong>Practice</strong> and a <strong>Salon</strong> also propose <strong>Classes and appointments</strong>, <strong>Session passes</strong>, <strong>Appointments</strong> and <strong>Session notices</strong>; a studio <strong>Classes on request</strong> and <strong>Room reservations</strong> too. A studio offers its services as classes first, a practice or a salon as appointments (<a href="en.html#user.money.services.session">Offered as a session</a>).</li>
+<li>With <strong>Classes and appointments</strong> on, members book the classes of the timetable (<a href="en.html#user.sessions.booking">Classes</a>), whole courses, each with its title, its number of sessions and its price (<a href="en.html#user.sessions.timetable.course">A course on the timetable</a>), and, with <strong>Appointments</strong> on, a free time (<a href="en.html#user.sessions.appointments">Appointments</a>); you can also book for a client (<a href="en.html#user.sessions.book-for-client">Book for a client</a>). With <strong>Session passes</strong> on, you sell passes, trials and single sessions with their invoice (<a href="en.html#user.sessions.products">Passes and memberships</a>).</li>
+<li>A <strong>Freelancer</strong> and a <strong>Service business</strong> also propose <strong>Customer quotes</strong> and <strong>Service fulfilment</strong>. A <strong>Shop</strong> proposes its stock, its orders and its till. The till (<strong>Counter receipts</strong>, <strong>Till sessions and day close</strong>) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="en.html#user.workspace.settings.business-kind">What kind of business is it? (User Guide)</a> · <a href="en.html#user.features.processes">Switch features on and off</a></p>
 </div></article><article class="section no-media" id="setup.kind.without-places" data-roles="owner coowner"><header><h3>What a business without places does not get <a class="permalink" href="#setup.kind.without-places" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-coowner">Co-owner</span></div></header><div class="body"><p>You run a practice, a studio, a salon, a freelancer's business or another service business, and want to know which steps are not for you. A kind without places switches off everything about places: seats, floor plan, kiosk, rooms.</p>
@@ -252,7 +253,7 @@
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>The demo practice shows the result: three years of monthly invoices for its own services, in euros with German VAT, and an empty floor plan.</li>
-<li>Issuing invoices inside DesKilo works for France and Germany only today, and the practice is in Germany.</li>
+<li>Issuing invoices inside DesKilo works for the member states of the European Union, the United Kingdom, Switzerland and Canada, and the practice is in Germany.</li>
 <li>No step of this list waits for a place: the practice can invoice on its first day.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#setup.money.overview">Money and tax</a> · <a href="#setup.money.invoicing">Invoice by hand or automatically</a></p>
@@ -568,7 +569,7 @@
 </blockquote>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
-<li>The app lists many countries, but issuing invoices inside DesKilo works for France and Germany only today. Elsewhere you keep statements and issue invoices outside the app.</li>
+<li>The app lists many countries, but issuing invoices inside DesKilo works for the member states of the European Union, the United Kingdom, Switzerland and Canada. In Spain, Italy, Poland and Romania the national invoicing platform must be open for your business first. Elsewhere you keep statements here and issue invoices outside the app.</li>
 <li>What each country can do in this build, operation by operation (VAT filing, e-invoices, the counter), is in the <a href="https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md">country coverage table</a>. A site in another country with the space's currency stays a site of this space; another currency makes it a house, a business of its own with its country's rules: use <strong>Add a house abroad</strong> (see <a href="en.html#user.workspace.settings.organisation">Organisation</a>).</li>
 <li>The workspace language is not your own app language, which is in your personal settings.</li>
 </ul>
@@ -951,7 +952,7 @@
 <li>Carnets is Beta and is switched on by the template without the question; that is the template's choice, and you can switch it off.</li>
 <li>The template leaves <strong>Invoices</strong> on from the Core set. An association that does not invoice can leave it.</li>
 </ul>
-</div></article><article class="section no-media" id="setup.features.profile-invoicing" data-roles="owner"><header><h3>A coworking that invoices <a class="permalink" href="#setup.features.profile-invoicing" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span></div></header><div class="body"><p>You rent desks to members and send them invoices every month, in France or Germany. There is no ready-made template, so this profile is a list of what to add to the Core set, in this order. Everything in it chains from <strong>Money tab</strong> and <strong>Invoices</strong>, which are already on.</p>
+</div></article><article class="section no-media" id="setup.features.profile-invoicing" data-roles="owner"><header><h3>A coworking that invoices <a class="permalink" href="#setup.features.profile-invoicing" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span></div></header><div class="body"><p>You rent desks to members and send them invoices every month, in a country the app issues invoices for. There is no ready-made template, so this profile is a list of what to add to the Core set, in this order. Everything in it chains from <strong>Money tab</strong> and <strong>Invoices</strong>, which are already on.</p>
 <table>
 <thead>
 <tr>
@@ -1035,7 +1036,7 @@
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>Before the first invoice, complete your legal identity and VAT. See <a href="#setup.money.identity">Legal identity and invoicing</a>.</li>
-<li>Issuing here works for spaces in France and Germany only.</li>
+<li>Issuing here works for spaces in the member states of the European Union, the United Kingdom, Switzerland and Canada. In Spain, Italy, Poland and Romania the national invoicing platform must be open for your business first. Elsewhere, keep statements here and issue invoices outside the app.</li>
 <li>Switch these on one at a time and issue a test invoice in a test space first. See <a href="#setup.features.order">The order to switch things on</a>.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#setup.money.overview">Money and invoicing</a> · <a href="#setup.before.template">Start from a template or from nothing</a></p>
@@ -1187,8 +1188,8 @@
 <td>The feature is on from the first day, so nothing prevents inviting members and running a month before the identity exists.</td>
 </tr>
 <tr>
-<td>A country other than France or Germany</td>
-<td>Issuing says the country &quot;must be France or Germany for issuing here&quot;.</td>
+<td>A country outside the European Union, the United Kingdom, Switzerland and Canada</td>
+<td>Issuing says the country &quot;must be a member state of the European Union, the United Kingdom, Switzerland or Canada for issuing here&quot;. Keep statements here and issue invoices outside the app.</td>
 <td>Nothing warns you when you choose the country or switch invoicing on.</td>
 </tr>
 <tr>
@@ -1378,7 +1379,7 @@
 <tbody>
 <tr>
 <td><strong>Sites</strong></td>
-<td>Several addresses, each with its own registration.</td>
+<td>Several addresses, each with its own registration, with or without places.</td>
 <td>At least one site</td>
 <td>Owner</td>
 </tr>
@@ -2002,6 +2003,14 @@
 <td><strong>View workspace finances</strong>, <strong>Approve expenses</strong>, <strong>Manage services &amp; packages</strong>, <strong>View commercial agreements</strong>, <strong>Manage commercial agreements</strong>, <strong>Request payment-condition changes</strong>, <strong>Export accounting and data</strong></td>
 </tr>
 <tr>
+<td>The till</td>
+<td><strong>Lay out the tills</strong>, <strong>Change a price at the till</strong>, <strong>Approve a discount above the limit at the till</strong></td>
+</tr>
+<tr>
+<td>Classes</td>
+<td><strong>See the rosters of classes</strong>, <strong>Check people in to classes</strong></td>
+</tr>
+<tr>
 <td>Documents and figures</td>
 <td><strong>Manage the document library</strong>, <strong>Read the workspace figures</strong></td>
 </tr>
@@ -2351,7 +2360,7 @@
 <li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/validation">Validation rules</a> and read each customised card: &quot;All admins — any 2&quot; means two people.</li>
 <li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/members">Members &amp; plans</a>. Count the active owners and administrators. Paused and exited people do not count.</li>
 <li>Open <strong>Setting up this space</strong> in <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/workspace-settings">Workspace</a>. The area <strong>Roles and who validates requests</strong> says &quot;A policy asks for more validators than this space has&quot; when it counts too few. The area then becomes required, whatever the kind of request, and <a href="en.html#user.collaborate.attention">What needs you</a> raises it.</li>
-<li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/events">Events</a>. <strong>Waiting for your confirmation</strong> shows what is waiting, and a row shows &quot;1/2 validations&quot;.</li>
+<li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/events">Events</a>. <strong>To decide</strong> shows what is waiting, and a row shows &quot;1/2 validations&quot;.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
@@ -2420,7 +2429,7 @@
 </tr>
 <tr>
 <td>3. Invoices issued by DesKilo</td>
-<td>You are in France or Germany, and you are settled on whether you charge VAT</td>
+<td>You are in the European Union, the United Kingdom, Switzerland or Canada, and you are settled on whether you charge VAT</td>
 <td>DesKilo produces signed, numbered invoices from what was booked, with your legal identity printed on them.</td>
 </tr>
 </tbody>
@@ -2433,7 +2442,7 @@
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
-<li>In-app invoice issuing exists today for a workspace in <strong>France</strong> or <strong>Germany</strong>. In any other country, use path 2: statements stay available.</li>
+<li>The app issues invoices for a workspace in a member state of the <strong>European Union</strong>, the <strong>United Kingdom</strong>, <strong>Switzerland</strong> or <strong>Canada</strong>. In Spain, Italy, Poland and Romania the national invoicing platform must be open for your business first. In any other country, use path 2: statements stay available, and you issue invoices outside the app.</li>
 <li>The server refuses to issue, and the list <strong>Complete these details before issuing</strong> says why, when a detail is missing or when the treatment is one DesKilo does not handle: cross-border sales, reverse charge and export must be reviewed and issued outside the app with your accountant.</li>
 <li>A small business that charges no VAT (franchise en base, Kleinunternehmer) issues its invoices here too: they print the wording of the law instead of VAT.</li>
 <li>Switching a feature off stops new business of that kind; it deletes nothing.</li>
@@ -2612,7 +2621,7 @@
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
 <li>Switch on <strong>Payment reminders</strong> in <a href="en.html#user.features.switch">Features</a>. It sits under <strong>Invoices</strong>.</li>
-<li>Set the number of levels and the delays in <a href="en.html#user.money.reminders.rules">Reminder rules</a>: days until the first reminder, days between reminders.</li>
+<li>Set the number of levels and the delays in <a href="en.html#user.money.reminders.rules">Reminder rules</a>: days to pay before the first reminder, days between reminders.</li>
 <li>Decide whether reminders leave on their own: switch <strong>Automatic reminders</strong> on in the same dialog (see <a href="en.html#user.money.reminders.automatic">Automatic reminders</a>); the feature <strong>Automatic payment reminders</strong> must be on too.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
@@ -2796,14 +2805,21 @@
 <tr>
 <td>Validation rules</td>
 <td>A request needs a confirmation</td>
-<td>The people the rule names (feed, <strong>Waiting for your confirmation</strong>); the push goes only to the member the request is about, never to the person who made it, so validators are pushed only when they are that member. Text: &quot;Someone needs your confirmation.&quot;</td>
+<td>The people the rule names (feed, <strong>To decide</strong>); the push goes only to the member the request is about, never to the person who made it, so validators are pushed only when they are that member. Text: &quot;Someone needs your confirmation.&quot;</td>
 <td>Feed, bell; push</td>
 <td>Switch push off on the device</td>
 </tr>
 <tr>
 <td>Reservations</td>
-<td>An administrator removes or overrules a booking</td>
+<td>An administrator cancels somebody else's booking</td>
 <td>The member displaced, and every active administrator and owner except the one who acted. Text: &quot;A reservation was removed by an admin.&quot;</td>
+<td>Feed; push</td>
+<td>Switch push off on the device</td>
+</tr>
+<tr>
+<td>Reservations</td>
+<td>Whoever manages reservations changes the place or the times of somebody else's booking</td>
+<td>The member who holds it. Text: &quot;One of your bookings was changed.&quot;</td>
 <td>Feed; push</td>
 <td>Switch push off on the device</td>
 </tr>
@@ -2885,7 +2901,7 @@
 <li>Without steps 1 to 4, nothing is pushed, whatever the switches say. The feed, the bell and the messages still work.</li>
 <li>The detailed checklist is for the operator: see <a href="en.html#user.advanced.platforms">Platforms</a> and <a href="en.html#user.advanced.own-server">Your own server</a>.</li>
 <li>Push text never carries a name or a time: this is deliberate, for privacy.</li>
-<li>Pair the push secret on each installation: store the same private random value in Vault as <code>deskilo_push_shared_secret</code> first, then as <code>PUSH_SHARED_SECRET</code> for the push function. Test a message and a reminder after pairing. Without the secret, the push function accepts only the service credential, so messages and reminders are not sent until the secret is paired. Never copy the secret into the app or the setup XML.</li>
+<li>Pair the push secret on each installation: store the same private random value in Vault as <code>deskilo_push_shared_secret</code> first, then as <code>PUSH_SHARED_SECRET</code> for the push function. Test a message and a reminder after pairing. Without the secret, the push function accepts only the service credential, so no push copy of a message or a reminder is sent until the secret is paired. The messages and reminders themselves arrive in the feed, the bell and the message list. Never copy the secret into the app or the setup XML.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="en.html#user.privacy.push">Push notifications on this device</a></p>
 </div></article><article class="section" id="setup.notify.members" data-roles="owner admin"><header><h3>What members control <a class="permalink" href="#setup.notify.members" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-admin">Administrator</span></div></header><div class="body"><p>You want to tell your members honestly what they can switch off.</p>
@@ -2911,7 +2927,7 @@
 <ol>
 <li>Message: from the member account, write to the owner in <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/me?tab=messages">Messages</a>. On the owner account, the bell counts it and the conversation shows unread. Open it: the member's message shows a read receipt.</li>
 <li>Mention: in a group conversation, name the owner (the mentions feature of messaging must be on). If push is set up, the owner's phone shows &quot;You were mentioned in a conversation.&quot;</li>
-<li>Decision: as the member, ask to delete a past booking (the <strong>Booking deletion requests</strong> feature must be on). The owner sees it under <strong>Waiting for your confirmation</strong> in <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/events">Events</a>; answer it and watch the member's feed change.</li>
+<li>Decision: as the member, ask to delete a past booking (the <strong>Booking deletion requests</strong> feature must be on). The owner sees it under <strong>To decide</strong> in <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/events">Events</a>; answer it and watch the member's feed change.</li>
 <li>Removal: as the owner, remove a future booking of the member. The member's feed shows it, and a phone with push shows &quot;A reservation was removed by an admin.&quot;</li>
 <li>Reminder: as the member, book a place that starts in about 20 minutes (a booking starting in under 15 minutes gets no reminder). About 15 minutes before it starts, the member's phone shows the check-in reminder.</li>
 <li>Payment reminder: with <strong>Payment reminders</strong> on, switch <strong>Automatic reminders</strong> on in the reminder rules with a short first-reminder delay, issue a trial invoice that has a payment term, wait past the delay, then open Finances as an owner or co-owner; the member's feed shows the alert.</li>
@@ -3277,7 +3293,7 @@
 </tr>
 <tr>
 <td>The invoice guard</td>
-<td>An invoice is refused until it is complete: the workspace address, its VAT number, a country France or Germany, a legal basis for an exemption, the member's name, address and VAT number when reverse charge applies, a VAT rate in force, an explanation for every line billed at 0 %. Cross-border, reverse-charge, export and exempt invoices are refused: issue them outside the app.</td>
+<td>An invoice is refused until it is complete: the workspace address, its VAT number, a country the app issues invoices for, a legal basis for an exemption, the member's name, address and VAT number when reverse charge applies, a VAT rate in force, an explanation for every line billed at 0 %. Cross-border, reverse-charge, export and exempt invoices are refused: issue them outside the app.</td>
 <td><strong>Complete these details before issuing</strong>, with the missing items listed</td>
 </tr>
 <tr>
@@ -3340,8 +3356,8 @@
 </thead>
 <tbody>
 <tr>
-<td>Choosing a country other than France or Germany and expecting invoices</td>
-<td>The app offers many countries and VAT rates, but issues invoices only for France and Germany. Nothing says so when you choose the country.</td>
+<td>Choosing a country outside the European Union, the United Kingdom, Switzerland and Canada and expecting invoices</td>
+<td>The app offers more countries and VAT rates than it issues invoices for. In Spain, Italy, Poland and Romania it issues once the national invoicing platform is open for your business. Nothing says so when you choose the country.</td>
 <td>Deciding before you promise members an invoice. Elsewhere, keep statements in the app and issue invoices outside it.</td>
 </tr>
 <tr>
@@ -3646,7 +3662,7 @@
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
 <li>Open <strong>Setting up this space</strong>. Every area still reads <strong>Ready</strong>, or <strong>Not needed here</strong>, or is set aside on purpose.</li>
-<li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/events">Events</a>. <strong>Waiting for your confirmation</strong> is empty or small, and no member has been <strong>Pending</strong> for more than a day or two.</li>
+<li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/events">Events</a>. <strong>To decide</strong> is empty or small, and no member has been <strong>Pending</strong> for more than a day or two.</li>
 <li>Recount the team. Anyone who left or was paused can leave a rule short. See <a href="#setup.people.stuck">Avoid requests that wait for ever</a>.</li>
 <li>Close the month: closure days are entered, the month-close wizard is run, payment reminders have gone out (automatically each morning, or on opening Finances where the database has no scheduler). See <a href="en.html#user.invoicing.wizard">The month-close wizard</a>.</li>
 <li>Take the data export, and open <strong>Features</strong> to check that no process needs attention after the changes of the month.</li>
@@ -3943,7 +3959,7 @@
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
-<li>The app issues invoices in France and Germany only today. It refuses to issue when an essential is missing and names what is missing.</li>
+<li>The app issues invoices in the member states of the European Union, the United Kingdom, Switzerland and Canada; elsewhere, keep statements here and issue invoices outside the app. It refuses to issue when an essential is missing and names what is missing.</li>
 <li>Invoices in a test space carry a watermark that says so.</li>
 </ul>
 <blockquote class="warn"><p><strong>Careful</strong> After the first issued invoice in the real space, the invoice is frozen, its number cannot be reused and that month is locked for the member. Corrections go through a void, a credit note or a refund.</p>

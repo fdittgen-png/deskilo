@@ -9,8 +9,10 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../seed/demo_frozen_capacity.dart';
 import '../demo_money.dart';
+import 'demo_book_matches.dart' show demoInvoiceInstalments;
 import 'demo_buyers.dart';
 import 'demo_member_statement.dart';
+import 'demo_waiting_match.dart';
 
 /// #2591 — the demo's invoice reads, answered from one space's in-memory
 /// money store ([DemoMoney]); every other port of that space reads
@@ -46,6 +48,12 @@ class DemoInvoiceQueries implements InvoiceQueries {
   ];
 
   @override
+  Future<Set<String>> fetchWaitingCreditIds(String workspaceId) async => {
+    for (final id in _m.creditsMade.keys)
+      if (demoCreditWaits(_m, id)) id,
+  };
+
+  @override
   Future<ReceiptDay?> creditReceiptDay({required String workspaceId, required String creditLedgerId}) async {
     var made = _m.creditsMade[creditLedgerId];
     String? paymentId;
@@ -74,6 +82,9 @@ class DemoInvoiceQueries implements InvoiceQueries {
     ...?buyers.missing?.call(memberId),
   ];
   Future<CommandReceipt> _outcome(String workspaceId, String requestId) async {
+    if (_m.pendingReceipts['$workspaceId|$requestId'] case final event?) {
+      return CommandReceipt(CommandReceiptState.pending, eventId: event);
+    }
     final id = _m.invoiceReceipts['$workspaceId|$requestId'];
     return id == null
         ? const CommandReceipt(CommandReceiptState.notObserved)
@@ -86,12 +97,13 @@ class DemoInvoiceQueries implements InvoiceQueries {
   ) async => Map.of(_m.invoiceMatchesStore);
 
   @override
+  Future<Map<String, List<CreditNoteRefund>>> fetchCreditNoteRefunds(String workspaceId) async =>
+      creditNoteRefundsByNote([for (final parts in _m.creditNoteRefundsStore.values) ...parts]);
+
+  @override
   Future<Map<String, List<TaxPointPayment>>> fetchInvoiceInstalments(
     String workspaceId,
-  ) async => {
-    for (final entry in _m.invoiceInstalmentsStore.entries)
-      entry.key: List.of(entry.value),
-  };
+  ) async => demoInvoiceInstalments(_m);
 
   /// #1922 — the demo sends by hand only, and its share sheet always
   /// completes: every reminder is the sender's declaration.
@@ -123,6 +135,21 @@ class DemoInvoiceQueries implements InvoiceQueries {
       lines: lines,
       totalCents: lines.fold(0, (sum, l) => sum + l.amountCents),
     );
+  }
+
+  /// The bills one by one, as [previewInvoice] derives them: whoever has no line is left out, as the server does.
+  @override
+  Future<MonthPreviews> previewMonth({
+    required String workspaceId,
+    required String period,
+    required List<String> memberIds,
+  }) async {
+    final bills = <String, InvoicePreview>{};
+    for (final id in memberIds) {
+      final bill = await previewInvoice(workspaceId: workspaceId, memberId: id, period: period);
+      if (bill.lines.isNotEmpty) bills[id] = bill;
+    }
+    return (bills: bills, failed: const <String>{});
   }
 
   @override
@@ -189,14 +216,16 @@ class DemoInvoiceQueries implements InvoiceQueries {
           label: '',
           amountCents: s.deskSupplementCents,
         ),
-      for (final entry in _m.ledger)
+      for (final entry in _m.ledger.followedBy(demoRentalsOfMonth(_m, memberId, period)))
         if (entry.memberId == memberId &&
             entry.period == period &&
             ((entry.kind == LedgerKind.charge &&
                     (entry.category == LedgerCategory.service ||
                         entry.category == LedgerCategory.package ||
                         entry.category == LedgerCategory.adjustment)) ||
+                // a credit a person assigns is no line of a month
                 (entry.kind == LedgerKind.credit &&
+                    entry.allocationMode == 'legacy' &&
                     (entry.category == LedgerCategory.payment ||
                         entry.category == LedgerCategory.expense ||
                         entry.category == LedgerCategory.adjustment))))

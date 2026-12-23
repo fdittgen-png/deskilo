@@ -221,25 +221,37 @@ List<({String currency, PeriodMovement movement})> _between(
   CustomerStatement before,
   CustomerStatement after,
   DateTime at,
+  Iterable<StatementWriteOff> writeOffs,
 ) {
   final p = _items(before);
   final n = _items(after);
+  int change(String key) => (n[key]?.cents ?? 0) - (p[key]?.cents ?? 0);
+  // What each write-off of this instant did to the credit notes its invoice used up: part of its line, none of their own.
+  final usedUp = <String, int>{};
+  final folded = <String>{};
+  for (final w in writeOffs) {
+    final notes = {for (final id in w.creditNoteIds) '${w.currency}|d|$id'};
+    folded.addAll(notes);
+    usedUp['${w.currency}|d|${w.invoiceId}'] = notes.fold(0, (sum, key) => sum + change(key));
+  }
   return [
     for (final key in {...p.keys, ...n.keys}.toList()..sort())
-      if ((p[key]?.cents ?? 0) != (n[key]?.cents ?? 0))
+      if (change(key) != 0 && !folded.contains(key))
         (
           currency: (n[key] ?? p[key])!.currency,
           movement: PeriodMovement(
             decidedOn: at,
             ownOn: (n[key] ?? p[key])!.on,
             label: (n[key] ?? p[key])!.label,
-            what: _what(
-              (n[key] ?? p[key])!,
-              p[key]?.cents ?? 0,
-              n[key]?.cents ?? 0,
-              at,
-            ),
-            amountCents: (n[key]?.cents ?? 0) - (p[key]?.cents ?? 0),
+            what: usedUp.containsKey(key)
+                ? PeriodMovementWhat.writtenOff
+                : _what(
+                    (n[key] ?? p[key])!,
+                    p[key]?.cents ?? 0,
+                    n[key]?.cents ?? 0,
+                    at,
+                  ),
+            amountCents: change(key) + (usedUp[key] ?? 0),
           ),
         ),
   ];
@@ -252,22 +264,49 @@ int _balance(CustomerStatement s, String currency) =>
         ?.balanceCents ??
     0;
 
+/// The rest of an invoice given up at an instant, with the credit notes of
+/// that invoice: what it used up of them is not given up.
+typedef StatementWriteOff = ({
+  DateTime at,
+  String currency,
+  String invoiceId,
+  Set<String> creditNoteIds,
+});
+
+/// What the records tell of the time before today.
+class StatementHistory {
+  const StatementHistory({this.from, this.writeOffs = const []});
+
+  /// The first instant they tell; null where they tell all of it.
+  final DateTime? from;
+
+  /// The invoices whose rest was given up, each at its instant.
+  final List<StatementWriteOff> writeOffs;
+}
+
 /// The period from [opening] (the open items at the start of [from]),
 /// through [steps] (the open items just after each instant at which
 /// something changed, in order), to [closing] (the end of [to]): the same
-/// construction as the server's, so opening + movements = closing.
+/// construction as the server's, so opening + movements = closing. A
+/// write-off of [history] is told by what was given up at that instant.
 CustomerStatementPeriod statementPeriodOf({
   required DateTime from,
   required DateTime to,
   required CustomerStatement opening,
   required List<(DateTime, CustomerStatement)> steps,
   required CustomerStatement closing,
-  DateTime? historyFrom,
+  StatementHistory history = const StatementHistory(),
 }) {
+  final historyFrom = history.from;
   final moves = <String, List<PeriodMovement>>{};
   var previous = opening;
   for (final (at, reading) in [...steps, (to, closing)]) {
-    for (final m in _between(previous, reading, at)) {
+    for (final m in _between(
+      previous,
+      reading,
+      at,
+      history.writeOffs.where((w) => w.at == at),
+    )) {
       (moves[m.currency] ??= []).add(m.movement);
     }
     previous = reading;

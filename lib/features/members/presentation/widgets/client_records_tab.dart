@@ -11,6 +11,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/app_dialog.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -94,7 +95,7 @@ class _RecordTile extends StatelessWidget {
       ].join(' · ')),
       onTap: () => showAppDialog<void>(
         context: context,
-        builder: (_) => Dialog(child: ClientRecordNotes(workspaceId: workspaceId, recordId: summary.id, canWrite: canWrite)),
+        builder: (_) => AppDialog(child: ClientRecordNotes(workspaceId: workspaceId, recordId: summary.id, canWrite: canWrite)),
       ),
     );
   }
@@ -200,5 +201,5 @@ Future<void> showClientRecordsSheet(
   required ClientRecordRights rights,
 }) => showAppDialog<void>(
   context: context,
-  builder: (_) => Dialog(child: ClientRecordsTab(workspaceId: workspaceId, memberId: memberId, rights: rights)),
+  builder: (_) => AppDialog(child: ClientRecordsTab(workspaceId: workspaceId, memberId: memberId, rights: rights)),
 );

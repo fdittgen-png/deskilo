@@ -129,6 +129,11 @@ Future<void> pumpProjects(
     WorkspacePermission.issueInvoices,
   },
   ServiceCategoryRepository? serviceCategories,
+  Future<List<Supplier>> Function()? suppliers,
+  Set<WorkspaceFeature> features = const {
+    WorkspaceFeature.standaloneInvoicing,
+    WorkspaceFeature.serviceCategories,
+  },
   Clock? clock,
 }) async {
   tester.view.physicalSize = size;
@@ -151,9 +156,19 @@ Future<void> pumpProjects(
         path: '/invoices/:id',
         builder: (_, s) => Text('invoice-${s.pathParameters['id']}'),
       ),
+      // the purchases as the app draws them: on a large window the list draws the open bill, the bill's page nothing
       GoRoute(
-        path: '/money/purchases/doc/:id',
-        builder: (_, s) => Text('bill-${s.pathParameters['id']}'),
+        path: '/money/purchases',
+        builder: (_, _) => OpenRecord(
+          listPath: '/money/purchases/doc',
+          builder: (context, id) => Text(id == null || !recordBesideList(context) ? 'purchases' : 'bill-$id'),
+        ),
+        routes: [
+          GoRoute(
+            path: 'doc/:id',
+            pageBuilder: (context, state) => recordPage(context, state, (id) => Text('bill-$id')),
+          ),
+        ],
       ),
     ],
   );
@@ -166,11 +181,9 @@ Future<void> pumpProjects(
         ...standardTestOverrides(serviceCategories: serviceCategories ?? categories(), clock: clock),
         projectCommandProvider.overrideWithValue(door.call),
         billingCustomersProvider.overrideWith((ref, w) async => [customer]),
-        suppliersProvider.overrideWith((ref, w) async => [supplier]),
+        suppliersProvider.overrideWith((ref, w) => suppliers?.call() ?? Future.value([supplier])),
         myPermissionsProvider.overrideWithValue(permissions),
-        enabledFeaturesSyncProvider.overrideWithValue({
-          WorkspaceFeature.standaloneInvoicing,
-        }),
+        enabledFeaturesSyncProvider.overrideWithValue(features),
       ],
       child: MaterialApp.router(
         locale: const Locale('en'),

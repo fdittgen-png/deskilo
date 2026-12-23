@@ -19,18 +19,23 @@ class GuideReplayFacts {
     required this.featureOn,
     required this.activeMember,
     required this.actsForReservations,
+    this.workspaceName,
   });
 
   /// The recorder scope's digest (account on this installation).
   final String accountDigest;
 
-  /// The active workspace; null in Me or while loading.
+  /// The active workspace; null when there is none or while it is loading.
   final String? workspaceId;
+
+  /// What people call that workspace, for the sentence of a paused guide.
+  final String? workspaceName;
 
   /// The workspace lets its people use the task recorder.
   final bool featureOn;
 
-  /// I am an active member of that workspace.
+  /// I am an active member of that workspace. False only when that is known
+  /// not to be so: a membership still loading refuses nobody.
   final bool activeMember;
 
   /// I act for reservations as staff (book for others).

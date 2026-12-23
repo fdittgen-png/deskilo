@@ -6,6 +6,7 @@
 // month's two figures under a hairline.
 import 'package:flutter/material.dart';
 
+import '../../l10n/context_l10n.dart';
 import '../../theme/app_typography.dart';
 import 'kit_card.dart';
 import 'kit_metrics.dart';
@@ -23,6 +24,26 @@ typedef OwedBlock = ({
 /// currency).
 typedef OwedFigure = ({String label, List<String> values});
 
+/// [figure] drawn as [child] and heard as one sentence: what it is, then its
+/// value in every currency. A reader that meets the label and the amounts as
+/// texts of their own cannot tell which amount belongs to which figure.
+class SpokenFigure extends StatelessWidget {
+  const SpokenFigure({super.key, required this.figure, required this.child});
+
+  final OwedFigure figure;
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    label: context.l10n.labelWithValue(figure.label, figure.values.join(', ')),
+    excludeSemantics: true,
+    child: child,
+  );
+}
+
+/// The debt card: what is owed, how it is split, and the month's figures.
 class OwedCard extends StatelessWidget {
   const OwedCard({
     super.key,
@@ -66,25 +87,28 @@ class OwedCard extends StatelessWidget {
               children: [
                 for (final f in figures)
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          f.label,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: scheme.onSurfaceVariant,
-                          ),
-                        ),
-                        for (final v in f.values)
+                    child: SpokenFigure(
+                      figure: f,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                           Text(
-                            v,
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontFeatures: const [
-                                FontFeature.tabularFigures(),
-                              ],
+                            f.label,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: scheme.onSurfaceVariant,
                             ),
                           ),
-                      ],
+                          for (final v in f.values)
+                            Text(
+                              v,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
               ],

@@ -10,6 +10,7 @@ declare
   v_books jsonb[] := '{}';
   v_from date := p_from;
   v_to date;
+  v_closed jsonb;
   v_unassigned boolean := public.period_check_takes_unassigned(p_workspace_id, p_issuer_site_id);
 begin
   -- The books are read in runs of days of about 250 documents and payments each. Every entry belongs to one day, so the
@@ -31,6 +32,24 @@ begin
     v_books := v_books || public.compute_postings(p_workspace_id, p_issuer_site_id, v_from, v_to);
     v_from := v_to + 1;
   end loop;
+
+  -- Whole closed periods are compared, also where the days asked for cover a part of one.
+  select jsonb_agg(jsonb_build_object('document_id', y.id, 'number', y.number, 'currency', y.currency, 'day', y.day,
+                                      'period_from', y.period_from, 'period_to', y.period_to,
+                                      'booked_cents', y.booked, 'paid_cents', y.own, 'difference_cents', y.booked - y.own)
+                   order by y.period_from, y.day, y.number, y.id)
+    into v_closed
+    from (select i.id, i.number, i.currency, bp.period_from, bp.period_to, sum(r.cents)::bigint as booked, sum(r.own_cents)::bigint as own,
+                 -- the day of the entry; without one, the day of the last payment it lacks
+                 coalesce(max(r.day) filter (where r.cents <> 0), max(r.day)) as day
+            from public.book_periods bp
+            cross join lateral public.invoice_receipts(p_workspace_id, bp.period_from, bp.period_to) r
+            join public.invoices i on i.id = r.invoice_id
+           where bp.workspace_id = p_workspace_id and bp.receipts_summed and bp.reopened_at is null
+             and bp.period_from <= p_to and bp.period_to >= p_from and r.period_id = bp.id
+             and (r.grouped or (i.total_cents >= 0 and (i.site_id = p_issuer_site_id or (i.site_id is null and v_unassigned))))
+           group by 1, 2, 3, 4, 5) y
+   where y.booked <> y.own;
 
   return (with entries as materialized (
     select x.* from unnest(v_books) b cross join lateral jsonb_to_recordset(b -> 'postings') x(kind text, document_id uuid, lines jsonb)
@@ -74,6 +93,7 @@ begin
   )
   select jsonb_build_object('state', case when exists (select 1 from differences) then 'differences' else 'clean' end,
     'differences', coalesce((select jsonb_agg(d.entry order by d.rank, d.at, d.entry ->> 'number', d.entry ->> 'subject') from differences d), '[]'::jsonb),
-    'known', coalesce((select jsonb_agg(k.entry order by k.rank, k.at, k.entry ->> 'number', k.entry ->> 'document_id') from known k), '[]'::jsonb)));
+    'known', coalesce((select jsonb_agg(k.entry order by k.rank, k.at, k.entry ->> 'number', k.entry ->> 'document_id') from known k), '[]'::jsonb))
+    || case when v_closed is null then '{}'::jsonb else jsonb_build_object('closed_receipts', v_closed) end);
 end
 $function$

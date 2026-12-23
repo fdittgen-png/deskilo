@@ -30,7 +30,7 @@ Responda a dos preguntas: ¿le pagan los miembros por el espacio?, ¿quiere que 
 |---|---|---|
 | 1. Sin dinero | El espacio es gratuito, o los miembros son amigos que reparten el alquiler fuera de la aplicación | Deja las funciones de dinero desactivadas. Los miembros reservan; nadie recibe facturas. |
 | 2. Extractos y pagos, facturas fuera | Ya tiene un gestor o una herramienta de facturación, o trabaja en un país para el que DesKilo no puede emitir facturas | Los miembros tienen un extracto mensual, usted registra los pagos que recibe y exporta las cifras para su gestor. Las facturas legales se producen en otro sitio. |
-| 3. Facturas emitidas por DesKilo | Está en Francia o en Alemania, y sabe si cobra IVA | DesKilo produce facturas firmadas y numeradas a partir de lo reservado, con su identidad legal impresa. |
+| 3. Facturas emitidas por DesKilo | Está en la Unión Europea, el Reino Unido, Suiza o Canadá, y sabe si cobra IVA | DesKilo produce facturas firmadas y numeradas a partir de lo reservado, con su identidad legal impresa. |
 
 **Pasos**
 
@@ -40,7 +40,7 @@ Responda a dos preguntas: ¿le pagan los miembros por el espacio?, ¿quiere que 
 
 **Conviene saber**
 
-- Hoy la emisión de facturas dentro de la aplicación existe para un espacio en **Francia** o **Alemania**. En cualquier otro país, use la vía 2: los extractos siguen disponibles.
+- La aplicación emite facturas para un espacio en un Estado miembro de la **Unión Europea**, el **Reino Unido**, **Suiza** o **Canadá**. En España, Italia, Polonia y Rumanía, la plataforma nacional de facturación debe estar antes abierta para su empresa. En cualquier otro país, use la vía 2: los extractos siguen disponibles y usted emite las facturas fuera de la aplicación.
 - El servidor se niega a emitir, y la lista **Complete estos datos antes de emitir** explica por qué, cuando falta un dato o cuando el tratamiento es uno que DesKilo no gestiona: las ventas transfronterizas, la inversión del sujeto pasivo y las exportaciones deben revisarse y emitirse fuera de la aplicación con su gestor.
 - Una pequeña empresa que no cobra IVA (franchise en base, Kleinunternehmer) también emite aquí sus facturas: en lugar del IVA llevan el texto que pide la ley.
 - Desactivar una función detiene la actividad nueva de ese tipo; no borra nada.
@@ -256,7 +256,7 @@ Usted decide cuándo se considera tarde y quién se encarga de reclamar.
 **Pasos**
 
 1. Active **Recordatorios de pago** en [Funciones](help:user.features.switch). Depende de **Facturas**.
-2. Fije el número de niveles y los plazos en [Reglas de recordatorio](help:user.money.reminders.rules): días hasta el primer recordatorio y días entre recordatorios.
+2. Fije el número de niveles y los plazos en [Reglas de recordatorio](help:user.money.reminders.rules): días para pagar antes del primer recordatorio y días entre recordatorios.
 3. Decida si los recordatorios salen solos: active **Recordatorios automáticos** en el mismo cuadro de diálogo (véase [Recordatorios automáticos](help:user.money.reminders.automatic)); la función **Recordatorios de pago automáticos** también debe estar activada.
 
 **Conviene saber**

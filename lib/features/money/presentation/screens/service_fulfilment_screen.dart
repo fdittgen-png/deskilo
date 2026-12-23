@@ -21,6 +21,8 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -34,7 +36,6 @@ import '../../providers/billing_customer_providers.dart';
 import '../../providers/service_fulfilment_providers.dart';
 import '../engagements/engagement_invoice_link.dart';
 import '../engagements/engagement_text.dart';
-import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
 import '../quotes/quote_text.dart';
 import '../standalone/standalone_invoice_screen.dart' show StandaloneInvoiceScreen;
 import 'money_view_data.dart';
@@ -218,7 +219,7 @@ class _Content extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final names = quoteCustomerNames(
-      ref.watch(billingCustomersProvider(workspaceId)).value ?? const [], // empty-ok: the name only labels the engagement
+      ref.watch(billingCustomersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ?? const [], // empty-ok: the name only labels the engagement
     );
     // #4795 -- a sectioned page: what the engagement is and where it stands above, its history and what it is billed
     // on as its sections
@@ -320,7 +321,7 @@ class _Content extends ConsumerWidget {
           dense: true,
           // #4636 -- the invoice opens
           trailing: const Icon(Icons.chevron_right),
-          onTap: () => context.push('$invoicesPath/${i.invoiceId}'),
+          onTap: () => openRecordFrom(context, Routes.invoice(i.invoiceId)),
           title: Text(i.number),
           subtitle: Text(
             l10n.engagementPaidOf(engagementAmount(context, i.paidCents, i.currency), engagementAmount(context, i.totalCents, i.currency)),

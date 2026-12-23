@@ -6,5 +6,12 @@
   "pushUpdateBody": "Vous avez du nouveau.",
   "pushAllowAction": "Autoriser",
   "pushStatusPermissionNeeded": "Les notifications ne sont pas autorisées sur cet appareil",
-  "pushStatusPermissionNeededHint": "Touchez Autoriser pour les recevoir. Tout reste disponible dans l'application dans tous les cas."
+  "pushStatusPermissionNeededHint": "Touchez Autoriser pour les recevoir. Tout reste disponible dans l'application dans tous les cas.",
+  "notificationsOffBrowser": "Ce navigateur n'affiche pas les notifications de DesKilo",
+  "notificationsOffBrowserAsk": "Touchez Autoriser ; le navigateur vous pose alors la question une fois.",
+  "notificationsOffBrowserRefused": "Le navigateur a reçu un non et ne pose plus la question. Ouvrez les réglages de cette page, à côté de son adresse, et autorisez-y les notifications.",
+  "notificationsOffIphone": "Cet iPhone ou iPad n'affiche pas les notifications de DesKilo",
+  "notificationsOffIphoneHint": "Autorisez-les dans Réglages → Notifications → DesKilo.",
+  "notificationsOffDesktop": "Cet ordinateur n'affiche pas les notifications de DesKilo",
+  "notificationsOffDesktopHint": "Si DesKilo figure dans les réglages de notifications de cet ordinateur, autorisez-le à cet endroit. Tout reste disponible dans l'application."
 }

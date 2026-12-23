@@ -29,6 +29,8 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/motion/motion.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/action_registry.dart';
 import '../../domain/recording_reference.dart';
 import '../../guide/guide_runner.dart';
@@ -38,6 +40,7 @@ import '../ui_label_words.dart' show uiLabelsReadyProvider;
 import 'guide_attention.dart';
 import 'guide_bubble.dart';
 import 'guide_bubble_menu.dart';
+import 'guide_page.dart';
 import 'guide_step_text.dart';
 
 part 'guide_pane.dart';
@@ -57,6 +60,9 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
   Timer? _poll;
   Rect? _target;
   bool _targetSearched = false;
+
+  /// What the pane last said about the step's record: that it is not open.
+  bool _closed = false;
   String? _anchor;
   bool _showSteps = false;
   // The wizard folded into a small circle the person can move.
@@ -69,7 +75,28 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
   Timer? _revealTimer;
 
   @override
+  void initState() {
+    super.initState();
+    widget.router?.routerDelegate.addListener(_onPage);
+  }
+
+  @override
+  void didUpdateWidget(GuideHostLayer old) {
+    super.didUpdateWidget(old);
+    if (identical(old.router, widget.router)) return;
+    old.router?.routerDelegate.removeListener(_onPage);
+    widget.router?.routerDelegate.addListener(_onPage);
+  }
+
+  /// Another page is open: whether the step's record is open is said anew.
+  void _onPage() {
+    if (ref.read(guideSessionProvider).run == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _locate());
+  }
+
+  @override
   void dispose() {
+    widget.router?.routerDelegate.removeListener(_onPage);
     _poll?.cancel();
     _revealTimer?.cancel();
     super.dispose();
@@ -92,15 +119,10 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
     final anchor = _anchor;
     final router = widget.router;
     final page = ref.read(guideSessionProvider).run?.current?.destination;
-    if (router != null && page != null) {
-      final destination = Uri.parse(page);
-      final here = router.state;
-      final sameForm = destination.path == '/me'
-          ? here.uri.path == '/me' &&
-                (here.uri.queryParameters['tab'] ?? 'home') ==
-                    (destination.queryParameters['tab'] ?? 'home')
-          : guidePageForTarget(here.fullPath) == page;
-      if (!sameForm) return null;
+    if (router != null &&
+        page != null &&
+        !showsGuidePage(router.state, page)) {
+      return null;
     }
     return anchor == null ? null : UiCapture.findControl(anchor);
   }
@@ -122,8 +144,10 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
       _revealTimer?.cancel();
       _revealTimer = null;
     }
-    if (rect != _target || !_targetSearched) {
+    final closed = _recordClosed(ref.read(guideSessionProvider).run?.current);
+    if (rect != _target || !_targetSearched || closed != _closed) {
       setState(() {
+        _closed = closed;
         _target = rect;
         _targetSearched = true;
       });
@@ -152,6 +176,16 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _locate());
   }
 
+  /// Whether [step] speaks about a record that is not open.
+  bool _recordClosed(GuideStep? step) {
+    final router = widget.router;
+    final page = step?.destination;
+    return router != null &&
+        page != null &&
+        router.routerDelegate.currentConfiguration.isNotEmpty &&
+        needsRecord(router.state, page);
+  }
+
   /// Open only a page. Form actions remain the person's actions. An already
   /// mounted dialog is preserved, and highlighting can be requested repeatedly.
   void _openStep(GuideStep step) {
@@ -178,25 +212,47 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
     });
     final router = widget.router;
     final route = guideStepRoute(run.guide.steps, step);
-    final controlOnOpenForm =
-        router != null &&
-        _element() != null &&
-        router.state.uri.path != '/me' &&
-        guidePageForTarget(router.state.fullPath) == route;
+    final here = router?.state;
     // Going to the same page preserves any dialog already open on it.
-    if (router != null &&
+    final controlOnOpenForm =
+        here != null &&
         route != null &&
-        !controlOnOpenForm &&
-        router.state.uri.toString() != route) {
-      router.go(route);
+        here.uri.path != '/me' &&
+        _element() != null &&
+        showsGuidePage(here, route);
+    final address = here == null || route == null || controlOnOpenForm
+        ? null
+        : guideAddressOf(here, route);
+    if (router == null || address == null) {
+      _afterOpening(step, route);
+      return;
     }
+    final typed = UiCapture.current?.typedText.unsaved ?? false;
+    unawaited(
+      LeaveGuards.leave(
+        () => router.go(address),
+        typedIn: typed
+            ? router.routerDelegate.navigatorKey.currentContext
+            : null,
+      ).then((left) {
+        if (left && mounted) _afterOpening(step, route);
+      }),
+    );
+  }
+
+  /// The page of [step], [route], is open or has just been asked for: it is
+  /// told to the guide, and its control is revealed.
+  void _afterOpening(GuideStep step, String? route) {
+    final router = widget.router;
+    final session = ref.read(guideSessionProvider.notifier);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       // A destination already open is still an observed navigation step.
       // Merely following a link never completes a field or a command.
       if (router != null &&
           route != null &&
-          router.state.uri.toString() == route &&
+          (router.state.uri.toString() == route ||
+              isPagePattern(route) && isOnGuidePage(router.state, route)) &&
           ref.read(guideSessionProvider).run?.current?.id == step.id) {
         if (step.action == RecorderActions.uiOpenScreen &&
             router.state.fullPath == step.target) {
@@ -226,6 +282,9 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
     final waiting =
         step != null && run.statusOf(step.id) == GuideStepStatus.waiting;
     final route = step == null ? null : guideStepRoute(steps, step);
+    final entry = route != null && _recordClosed(step)
+        ? guideEntryOf(route)
+        : route;
     return [
       GuideBubbleAction(
         id: 'open',
@@ -236,7 +295,8 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
         ),
         perform: () => setState(() => _minimized = false),
       ),
-      if (run.state == GuideRunState.paused)
+      if (run.state == GuideRunState.paused &&
+          ref.read(guideSessionProvider).canResume)
         GuideBubbleAction(
           id: 'resume',
           icon: Icons.play_arrow,
@@ -250,12 +310,12 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
           label: l10n.guideHostShowMe,
           perform: () => _openStep(step),
         ),
-      if (running && step != null && !blocked && route != null &&
+      if (running && step != null && !blocked && entry != null &&
           widget.router != null)
         GuideBubbleAction(
           id: 'go-to-page',
           icon: Icons.open_in_new,
-          label: guideDestinationLabel(l10n, route),
+          label: guideDestinationLabel(l10n, entry),
           perform: () => _openStep(step),
         ),
       if (running && step != null && step.kind != GuideStepKind.perform)
@@ -269,7 +329,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
         GuideBubbleAction(
           id: 'skip',
           icon: Icons.skip_next,
-          label: l10n.guideHostSkip,
+          label: guideSkipLabel(l10n, step),
           perform: notifier.skip,
         ),
       if (running && mainIndex > 0 && !waiting)
@@ -355,6 +415,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
                       blocked: blocked,
                       targetMissing:
                           _anchor != null && _targetSearched && target == null,
+                      recordClosed: _closed = _recordClosed(step),
                       showSteps: _showSteps,
                       onToggleSteps: () =>
                           setState(() => _showSteps = !_showSteps),

@@ -9,7 +9,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../domain/small_business_threshold.dart';
-import '../../providers/money_providers.dart';
+import '../../providers/recorded_invoices.dart';
 
 /// #2440 — on Invoicing, tells a seller on the small-business exemption
 /// (franchise, § 19 UStG) when its net turnover of the year nears or has
@@ -30,7 +30,7 @@ class SmallBusinessNotice extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final invoices = ref.watch(invoicesProvider).value;
+    final invoices = ref.watch(shownInvoicesProvider).value;
     if (!exempt || invoices == null) return const SizedBox.shrink();
     final now = ref.watch(clockProvider).now();
     final turnover = turnoverOfYear(invoices, now.year);

@@ -39,6 +39,8 @@ import '../domain/action_registry.dart';
 import '../guide/guide_session.dart';
 import 'guided_command.dart';
 import 'toggle_capture.dart';
+import 'ui_capture/guide_listener.dart';
+import 'ui_capture/typed_text.dart';
 import 'ui_capture/ui_key_names.dart';
 import 'ui_capture/ui_tree.dart';
 import 'ui_label_words.dart';
@@ -47,6 +49,14 @@ export 'ui_capture_observer.dart' show RecorderWindowObserver;
 /// The live capture, while the recorder's indicator is mounted.
 class UiCapture implements GuardedCommandWatcher {
   UiCapture({required this.controller, required this.protectedNow});
+
+  /// The text typed on the pages of the app and not saved yet.
+  final TypedText typedText = TypedText();
+
+  /// Tells a running guide of controls and fields, in its own way.
+  late final GuideListener guideListener = GuideListener(
+    protectedNow: protectedNow,
+  );
 
   /// The recorder, read when something happens (never kept warm).
   final RecorderController Function() controller;
@@ -83,12 +93,18 @@ class UiCapture implements GuardedCommandWatcher {
     current = this;
     guardedCommandWatcher = this;
     FocusManager.instance.addListener(_onFocus);
+    // The app is only just being built around this: look after the frame.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => typedText.focused(FocusManager.instance.primaryFocus),
+    );
+    guideListener.attach();
   }
 
   void detach() {
     if (identical(current, this)) current = null;
     if (identical(guardedCommandWatcher, this)) guardedCommandWatcher = null;
     FocusManager.instance.removeListener(_onFocus);
+    guideListener.detach();
   }
 
   // ── names ───────────────────────────────────────────────────────────
@@ -136,15 +152,12 @@ class UiCapture implements GuardedCommandWatcher {
           protectedNow()) {
         return;
       }
-      final tap = _resolveTap(e.position, e.viewId);
-      if (tap == null) return;
-      final guide = _guide;
-      if (guide != null) {
-        scheduleMicrotask(
-          () => guide.action(RecorderActions.uiTap, target: tap.target),
-        );
-      }
+      final hit = HitTestResult();
+      WidgetsBinding.instance.hitTestInView(hit, e.position, e.viewId);
+      guideListener.onPointer(hit);
       if (!_recording) return;
+      final tap = _resolveTap(hit);
+      if (tap == null) return;
       final c = controller();
       final before = c.status.stepCount;
       // After the tap's own handlers ran: a seam that noted the tap
@@ -190,18 +203,16 @@ class UiCapture implements GuardedCommandWatcher {
     }
   }
 
+  /// The control a recording notes for the pointer over [result].
   ({String target, String? label, Element? element})? _resolveTap(
-    Offset position,
-    int viewId,
+    HitTestResult result,
   ) {
-    final result = HitTestResult();
-    WidgetsBinding.instance.hitTestInView(result, position, viewId);
     // A switch, a checkbox or a chip has no tap detector of its own that
     // this finds; while a recording captures values their tap is noted too,
     // because their new state is exactly such a value.
     final element =
         tappedElement(result) ??
-        (_recording && controller().capturesValues
+        (controller().capturesValues
             ? toggleElementAt(result)
             : null);
     if (element == null) return null;
@@ -245,6 +256,7 @@ class UiCapture implements GuardedCommandWatcher {
       final page = _focusedPage;
       _focusedPage = _recording ? controller().currentPage : null;
       _focused = FocusManager.instance.primaryFocus;
+      typedText.focused(_focused);
       final context = left?.context;
       if (identical(left, _focused) || context == null || !context.mounted) {
         return;
@@ -253,6 +265,8 @@ class UiCapture implements GuardedCommandWatcher {
       final field = context.findAncestorWidgetOfExactType<EditableText>();
       if (field == null) return;
       final element = context as Element;
+      if (left != null) guideListener.onFieldLeft(left, element);
+      if (!_recording) return;
       final keyed = keyedAncestor(element, control: false);
       if (isRecorderControlKey(keyed?.key)) return;
       final decoration = context
@@ -260,11 +274,6 @@ class UiCapture implements GuardedCommandWatcher {
           ?.decoration;
       final label =
           labelKeyOf(decoration?.labelText) ?? labelKeyOf(decoration?.hintText);
-      _guide?.action(
-        RecorderActions.uiCommitField,
-        target: nameOfKey(keyed?.key),
-      );
-      if (!_recording) return;
       final c = controller();
       // What was typed — only when the person started this recording to
       // capture values, and never for a field that hides what is typed or
@@ -385,6 +394,7 @@ class UiCapture implements GuardedCommandWatcher {
   @override
   void ended(Object token, {Object? error, bool pending = false}) {
     try {
+      if (error == null) typedText.saved();
       final OperationToken? recorded;
       GuideEventSink? guide;
       Object? guideToken;

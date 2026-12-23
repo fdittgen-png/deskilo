@@ -87,17 +87,16 @@ final vatTaxPointsTodayProvider =
       final context = ref.watch(readyWorkspaceContextProvider);
       if (workspace == null || context == null) return const [];
       final reference = context.taxReference.set;
-      final view = accountingView(
-        await ref.watch(invoicesProvider.future),
-        await ref.watch(invoiceMatchesProvider.future),
-      );
+      final invoices = await ref.watch(invoicesProvider.future);
+      final matches = await ref.watch(invoiceMatchesProvider.future);
+      final view = accountingView(invoices, matches);
       final instalments = await ref
           .read(invoiceQueriesProvider)
           .fetchInvoiceInstalments(workspace.id);
       return vatTaxPointLedger(
         view.invoices,
-        matches: view.matches,
-        instalments: instalments,
+        matches: matchesWithRefunds(view.matches, await ref.watch(creditNoteRefundsProvider.future)),
+        instalments: accountingInstalments(invoices, matches, instalments),
         basis: taxPointBasisOf(
           InvoiceLegal.fromJson(workspace.invoiceLegal),
           workspace.countryCode,

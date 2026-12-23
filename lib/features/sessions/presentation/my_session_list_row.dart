@@ -47,12 +47,15 @@ String _stateWords(AppLocalizations l10n, AppFormat format, HostEntry<MySessionI
 }
 
 class MySessionListRow extends ConsumerStatefulWidget {
-  const MySessionListRow({super.key, required this.entry, required this.host, required this.afterChange});
+  const MySessionListRow({super.key, required this.entry, required this.host, required this.afterChange, this.inCourse = false});
 
   final HostEntry<MySessionItem> entry;
 
   /// The host the row was read from: its acts go there.
   final PersonalSource host;
+
+  /// The class is one date of a course the person is in: giving it up changes no amount and is never late.
+  final bool inCourse;
 
   /// Called once an act was done, so the classes are read again.
   final VoidCallback afterChange;
@@ -93,10 +96,11 @@ class _MySessionListRowState extends ConsumerState<MySessionListRow> {
   Future<bool> _ask(MySessionAct act) async {
     if (act == MySessionAct.take) return true;
     final l10n = context.l10n;
-    final late = act == MySessionAct.cancel && _late;
+    final late = act == MySessionAct.cancel && !widget.inCourse && _late;
     final question = act == MySessionAct.giveUp
         ? l10n.meWaitingGiveUpConfirm(_item.serviceName, _item.workspaceName, _when)
-        : [if (late) l10n.sessionBookingLateBody, '${_item.serviceName} · ${_item.workspaceName}', _when].join('\n');
+        : [if (late) l10n.sessionBookingLateBody, '${_item.serviceName} · ${_item.workspaceName}', _when,
+            if (widget.inCourse) l10n.courseEvening].join('\n');
     final agreed = await showAppDialog<bool>(
       context: context,
       builder: (_) => MySessionQuestion(
@@ -182,7 +186,7 @@ class _MySessionListRowState extends ConsumerState<MySessionListRow> {
               [item.practitionerName, item.roomName, item.workspaceName].where((p) => p.isNotEmpty).join(' · '),
               style: theme.textTheme.bodySmall,
             ),
-            if (item.state == SessionBookingState.booked && deadline != null && deadline.isAfter(now))
+            if (!widget.inCourse && item.state == SessionBookingState.booked && deadline != null && deadline.isAfter(now))
               Text(
                 l10n.meCommitmentCancelBy(format.wallTime(e.wall(deadline))),
                 key: ValueKey('my-session-cancel-by-$key'),

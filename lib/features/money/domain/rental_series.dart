@@ -143,5 +143,29 @@ class RentalSeriesDates {
   Set<double> get vatPercents => {for (final d in _charged) d.vatPercent};
 }
 
-/// A repeat booked: how many dates, the days left out because the place was taken, and what is charged in all.
-typedef RentalSeriesBooked = ({int booked, List<DateTime> taken, int amountCents});
+/// One booking of a repeat: its reservation and when it starts.
+typedef RentalSeriesDateBooked = ({String reservationId, DateTime startsAt});
+
+/// A repeat booked: how many dates, each date's booking, the days left out because the place was taken, and what is charged
+/// in all.
+typedef RentalSeriesBooked = ({
+  int booked,
+  List<RentalSeriesDateBooked> reservations,
+  List<DateTime> taken,
+  int amountCents,
+});
+
+/// The reservations of [dates] that an invoice made right away bills: those in the calendar month of the first date, where
+/// [location] is the business's. The later months wait until their day has come.
+List<String> reservationsOfFirstMonth(List<RentalSeriesDateBooked> dates, tz.Location location) {
+  final inOrder = [...dates]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
+  (int, int) monthOf(RentalSeriesDateBooked d) {
+    final local = tz.TZDateTime.from(d.startsAt, location);
+    return (local.year, local.month);
+  }
+
+  return [
+    for (final d in inOrder)
+      if (monthOf(d) == monthOf(inOrder.first)) d.reservationId,
+  ];
+}

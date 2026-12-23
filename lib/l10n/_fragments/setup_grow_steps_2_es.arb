@@ -20,7 +20,7 @@
   "setupGrowBooksCash": "Los ingresos cuentan al cobrarse.",
   "setupGrowBooksCurrency": "Los importes se llevan en {currency}.",
   "setupGrowRemindersPreviewNote": "El primer recordatorio que recibe un miembro, con la carta adjunta:",
-  "setupGrowRemindersFirst": "Recordatorio 1: {days} días después de la factura, una vez vencido su plazo de pago.",
+  "setupGrowRemindersFirst": "Recordatorio 1: una vez pasados los {days} días para pagar.",
   "setupGrowRemindersNext": "Recordatorio {level}: {days} días después del anterior.",
   "setupGrowRemindersAuto": "La aplicación envía cada recordatorio por sí misma una vez al día, por el importe aún adeudado.",
   "setupGrowRemindersManual": "Usted envía cada recordatorio; la aplicación indica cuándo corresponde uno.",

@@ -6,6 +6,7 @@
 // refunds, and a write-off journalled to the bad-debt nominal. The rows and
 // the file are `sage.dart`'s.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import 'document_booking.dart';
@@ -156,20 +157,26 @@ class _Document {
     // money the workspace has not agreed it received.
     if (match == null || match.pending) return;
     // #2365 — a refunded credit note is money OUT: SP, never a receipt.
-    final refund = refundedCents(invoice, match) > 0;
-    rows.add(
-      _row(
-        refund ? 'SP' : 'SR',
-        accounts.bank,
-        '${refund ? 'Refund' : 'Payment'} ${invoice.number}',
-        match.paidCents,
-        on: match.matchedAt,
-      ),
-    );
+    for (final money in moneyMovesOf(invoice, match)) {
+      rows.add(
+        _row(
+          money.out ? 'SP' : 'SR',
+          accounts.bank,
+          withReceivedOn(
+            '${money.out ? 'Refund' : 'Payment'} ${invoice.number}',
+            money.receipt?.receivedOn,
+            'received',
+            max: sageDetailsLength,
+          ),
+          money.cents,
+          on: money.on,
+        ),
+      );
+    }
     // The rest the owner gave up, journalled from the debtors control to
     // the bad-debt nominal on the write-off day. The VAT bad debt relief
     // is the accountant's.
-    final owed = invoice.totalCents - match.paidCents;
+    final owed = writtenOffCents(invoice, match);
     if (match.writeoffAt case final day? when owed > 0) {
       rows
         ..add(_journal('JD', accounts.writeOff, day, owed))

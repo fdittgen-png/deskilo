@@ -3,6 +3,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'document_booking.dart';
+import 'posted_entry_numbers.dart';
 
 /// The four accounts the derived postings book to (#669).
 ///
@@ -154,48 +155,27 @@ List<SafTLedgerTransaction> safTNettedReceipts(
 /// The bank journal's settlements. Dated when the money MOVED (0070), not
 /// when it was recorded, or the ledger disagrees with the bank statement it
 /// is reconciled against. #2365 -- a refunded credit note is money OUT: the
-/// receivable it opened is cleared against the bank, the other way round.
+/// receivable it opened is cleared against the bank, the other way round,
+/// one transaction per part paid back, and one per payment received, numbered as they were recorded.
 List<SafTLedgerTransaction> safTSettlements(
   Iterable<({Invoice invoice, InvoiceMatch match})> settled,
   SafTLedgerAccounts accounts,
 ) => [
   for (final e in settled)
-    SafTLedgerTransaction(
-      id: '${e.invoice.number}-P',
-      date: e.match.matchedAt,
-      description: refundedCents(e.invoice, e.match) > 0
-          ? 'Refund ${e.invoice.number}'
-          : 'Payment ${e.invoice.number}',
-      lines: refundedCents(e.invoice, e.match) > 0
-          ? [
-              SafTLedgerLine(
-                accounts.customers,
-                e.match.paidCents,
-                0,
-                e.invoice.number,
-              ),
-              SafTLedgerLine(
-                accounts.bank,
-                0,
-                e.match.paidCents,
-                e.invoice.number,
-              ),
-            ]
-          : [
-              SafTLedgerLine(
-                accounts.bank,
-                e.match.paidCents,
-                0,
-                e.invoice.number,
-              ),
-              SafTLedgerLine(
-                accounts.customers,
-                0,
-                e.match.paidCents,
-                e.invoice.number,
-              ),
-            ],
-    ),
+    for (final money in moneyMovesOf(e.invoice, e.match))
+      SafTLedgerTransaction(
+        id: '${e.invoice.number}-P${money.part == 1 ? '' : money.part}',
+        date: money.on,
+        description: withReceivedOn(
+          '${money.out ? 'Refund' : 'Payment'} ${e.invoice.number}',
+          money.receipt?.receivedOn,
+          'received',
+        ),
+        lines: [
+          SafTLedgerLine(money.out ? accounts.customers : accounts.bank, money.cents, 0, e.invoice.number),
+          SafTLedgerLine(money.out ? accounts.bank : accounts.customers, 0, money.cents, e.invoice.number),
+        ],
+      ),
 ];
 
 /// #2365 -- what the owner gave up of an invoice: the unpaid rest leaves the
@@ -207,14 +187,14 @@ List<SafTLedgerTransaction> safTWriteOffs(
 ) => [
   if (accounts.writeOff.isNotEmpty)
     for (final e in settled)
-      if (e.match.writeoffAt case final day? when e.invoice.totalCents > e.match.paidCents)
+      if (e.match.writeoffAt case final day? when writtenOffCents(e.invoice, e.match) > 0)
         SafTLedgerTransaction(
           id: '${e.invoice.number}-W',
           date: day,
           description: 'Write-off ${e.invoice.number}',
           lines: [
-            SafTLedgerLine(accounts.writeOff, e.invoice.totalCents - e.match.paidCents, 0, e.invoice.number),
-            SafTLedgerLine(accounts.customers, 0, e.invoice.totalCents - e.match.paidCents, e.invoice.number),
+            SafTLedgerLine(accounts.writeOff, writtenOffCents(e.invoice, e.match), 0, e.invoice.number),
+            SafTLedgerLine(accounts.customers, 0, writtenOffCents(e.invoice, e.match), e.invoice.number),
           ],
         ),
 ];
@@ -230,14 +210,22 @@ const safTJournalNames = {
 /// #2365 — a local book's postings (`compute_postings`) as SAF-T journals,
 /// in the engine's order: every journal it booked, one transaction per
 /// posting, its lines on the book's own accounts. A transaction is named by
-/// the document it books, `-2`, `-3`... for a second one in the journal.
+/// the document it books, `-2`, `-3`... for a second one in the journal
+/// ([postedEntryNumbers]).
 List<(String id, String name, List<SafTLedgerTransaction> transactions)>
 safTPostedJournals(
   List<Posting> postings, {
   String Function(PostingJournal journal)? journalCode,
 }) {
-  final seen = <String, int>{};
   String code(PostingJournal j) => journalCode?.call(j) ?? j.code;
+  final ids = postedEntryNumbers(
+    [
+      for (final journal in PostingJournal.values)
+        for (final p in postings)
+          if (p.journal == journal) p,
+    ],
+    (p) => '${code(p.journal)}-${p.documentNumber}',
+  );
   return [
     for (final journal in PostingJournal.values)
       if (postings.any((p) => p.journal == journal))
@@ -248,13 +236,9 @@ safTPostedJournals(
             for (final p in postings)
               if (p.journal == journal)
                 SafTLedgerTransaction(
-                  id: () {
-                    final base = '${code(journal)}-${p.documentNumber}';
-                    final n = seen[base] = (seen[base] ?? 0) + 1;
-                    return n == 1 ? base : '$base-$n';
-                  }(),
+                  id: ids[p]!,
                   date: p.date,
-                  description: '${p.kind.wire} ${p.documentNumber}',
+                  description: withReceivedOn('${p.kind.wire} ${p.documentNumber}', p.receivedOn, 'received'),
                   lines: [
                     for (final l in p.lines)
                       SafTLedgerLine(

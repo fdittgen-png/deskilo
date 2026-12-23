@@ -20,6 +20,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/content_range.dart';
+
 SupabaseClient _client(
   List<Map<String, Object?>> rows,
   List<Uri> seen, {
@@ -43,7 +45,10 @@ SupabaseClient _client(
     return http.Response(
       jsonEncode(page),
       200,
-      headers: {'content-type': 'application/json'},
+      headers: {
+        'content-type': 'application/json',
+        ...contentRange(page.length, offset: offset, total: rows.length),
+      },
       request: request,
     );
   }),

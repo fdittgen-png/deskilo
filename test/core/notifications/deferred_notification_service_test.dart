@@ -23,6 +23,9 @@ class _Recording implements NotificationService {
       shown.add(title);
   @override
   Future<bool?> notificationsEnabled() async => true;
+
+  @override
+  Future<bool> canAskForPermission() async => true;
   @override
   Future<bool?> requestPermission() async => true;
 }

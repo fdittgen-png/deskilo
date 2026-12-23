@@ -54,7 +54,6 @@ AS $function$
     select m.invoice_id, d.total, m.paid_cents::bigint as paid, m.writeoff_at, m.resolution,
            case when e.status = 'pending' then null else coalesce(e.decided_at, m.matched_at) end as at,
            exists (select 1 from money y where y.id = coalesce(m.payment_ledger_id, m.credit_ledger_id)) as has_payment,
-           exists (select 1 from public.ledger_entries l where l.id = m.credit_ledger_id) as has_payout,
            exists (select 1 from public.invoice_match_payments p where p.invoice_id = m.invoice_id) as has_parts
       from public.invoice_matches m join docs d on d.id = m.invoice_id left join public.events e on e.id = m.event_id
      where m.workspace_id = p_workspace_id and m.status = 'confirmed'
@@ -68,6 +67,13 @@ AS $function$
                greatest(coalesce(sum(b.amount - coalesce(b.kept, 0)) filter (where b.pays_at < p_b and (b.back_at is null or b.back_at >= p_b)), 0) - d.total, 0) as at_b
           from backed b where b.invoice_id = d.id) x
      where d.total > 0 and d.id in (select b.invoice_id from backed b where b.resolution = 'over_forced')
+  ), used_up as (
+    -- the part of a credit note its written-off invoice used up; a credit note cancelled or grouped later gives it back
+    select d.id, greatest(d.issued_at, m.writeoff_at) as at, case when d.voided_at is not null then 'voided' else 'grouped' end as gone,
+           coalesce(d.voided_at, d.grouped_at) as gone_at,
+           public.credit_note_used_up_cents(d.id, coalesce(d.voided_at, d.grouped_at, 'infinity')) as cents
+      from docs d join public.invoices c on c.id = d.id join matches m on m.invoice_id = c.credit_of_invoice_id
+     where d.total < 0 and m.writeoff_at is not null
   ), on_docs (id, what, at, amount) as (
     -- a grouping replaces its invoices by one of the same amount: both sides are 'grouped' and add up to nothing
     select d.id, case when d.grouping then 'grouped' when d.total < 0 then 'credited' else 'invoiced' end, d.issued_at, d.total from docs d
@@ -79,9 +85,14 @@ AS $function$
     -- a match older than its parts says itself what was paid, and named the payment as its credit
     union all select m.invoice_id, 'paid', m.at, -least(m.paid, m.total) from matches m where m.total > 0 and not m.has_parts and m.has_payment
     union all select m.invoice_id, 'written_off', m.writeoff_at, -greatest(m.total - m.paid, 0) from matches m where m.total > 0
+    union all select u.id, 'written_off', u.at, u.cents from used_up u
+    union all select u.id, u.gone, u.gone_at, -u.cents from used_up u
     -- a credit note is used up by what was paid back on it; one settled in another way is used up whole
-    union all select m.invoice_id, 'refunded', m.at, case when m.resolution = 'refunded' then least(abs(m.paid), -m.total) else -m.total end
-                from matches m where m.total < 0 and (m.resolution <> 'refunded' or m.has_payout)
+    union all select m.invoice_id, 'refunded', m.at, -m.total from matches m where m.total < 0 and m.resolution <> 'refunded'
+    union all select r.invoice_id, 'refunded', coalesce(e.decided_at, r.paid_at), least(r.amount_cents, -d.total)
+                from public.credit_note_refunds r join docs d on d.id = r.invoice_id left join public.events e on e.id = r.event_id
+               where r.workspace_id = p_workspace_id and r.status = 'confirmed' and d.total < 0
+                 and exists (select 1 from public.ledger_entries l where l.id = r.ledger_id)
   ), rests as (
     -- What is left of a customer's money at both instants, and whether it left the account as a whole by then: moved to
     -- another customer, reversed, or deducted on an invoice of its period (as payments were before they were assigned).
@@ -106,7 +117,8 @@ AS $function$
            and i.issued_at > m.created_at) x on true
      where m.created_at < p_b
   ), on_money (id, what, at, amount) as (
-    select m.id, case when m.id in (select b.kept_id from backed b) then 'credited' else 'received' end, m.created_at, m.amount from money m
+    select m.id, case when m.id in (select b.kept_id from backed b)
+                        or exists (select 1 from public.credit_note_refunds r where r.ledger_id = m.id and r.way = 'credit') then 'credited' else 'received' end, m.created_at, m.amount from money m
     union all select b.money_id, 'applied', b.taken_at, -b.amount from backed b
     union all select b.money_id, 'freed', b.back_at, b.amount from backed b
   )

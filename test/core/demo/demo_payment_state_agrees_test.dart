@@ -33,6 +33,7 @@ void main() {
       final money = fixture.space(key).money;
       final use = paymentUseOf(
         junction: await money.invoiceQueries.fetchConsumedPaymentIds(key.id),
+        waiting: await money.invoiceQueries.fetchWaitingCreditIds(key.id),
         moved: const {},
       );
       for (final e in money.ledger) {

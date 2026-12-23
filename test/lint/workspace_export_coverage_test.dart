@@ -686,7 +686,7 @@ Map<String, Set<String>> _writtenNames() {
       levels: const [],
       plansByLevel: const {},
       people: (members: const [], profilesByUserId: const {}, paymentTermProfiles: const {}),
-      reservations: const [],
+      bookings: (rows: const [], rentInvoices: const {}),
       ledger: const [],
       pendingEvents: const [],
       paymentIntents: const [],
@@ -789,6 +789,8 @@ const Map<String, Set<String>> _notExportedColumns = {
     // a fact of this installation's store, which the original's own record
     // states; the invoice's own facts are exported.
     'keeps_original',
+    // where the goods of a credit note go: the stock movements of its return, exported whole, say where they went
+    'credit_goods',
     // #4165 — the invoice source and its service and due dates: read by the
     // invoice reader and the workbook with the standalone composer (A2); the
     // lines, totals and parties of the invoice are exported.

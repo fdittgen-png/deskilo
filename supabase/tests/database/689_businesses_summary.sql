@@ -4,7 +4,7 @@
 -- business's own day; a business whose figures they may not read is named with the reason and no figures; a delegated
 -- assistant and an anonymous caller read nothing. Rolled back.
 begin;
-select plan(13);
+select plan(14);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004621' || lpad(n::text, 4, '0'))::uuid;
@@ -85,6 +85,8 @@ reset role;
 select is((select count(*) from information_schema.routine_privileges
             where routine_name = 'my_businesses_summary_v1' and grantee = 'anon'), 0::bigint,
           'an anonymous caller cannot run it');
+select is(pg_get_functiondef('public.my_businesses_summary_v1()'::regprocedure) ~* '57014|query_canceled', false,
+  'a call that is cancelled ends as a whole: only a business whose figures are refused is answered around');
 
 select * from finish();
 rollback;

@@ -31,6 +31,9 @@ import 'reservation_providers.dart' show myReservationsSourcesProvider;
 
 part 'my_reservations_providers.g.dart';
 
+/// How long the question before a cancelling waits for the invoice's number; after that it is asked without it.
+const _invoiceReadLimit = Duration(seconds: 5);
+
 // #2553 -- a person's own reservations across every workspace host their
 // account names. C1 read the selected workspace's host; C2 reads each
 // source with its own verified client, at most `personal.read_concurrency`
@@ -302,6 +305,23 @@ class MyReservationsComposer extends _$MyReservationsComposer {
         _place(generation, installationId, reservationId, null);
       }
       Error.throwWithStackTrace(e, st);
+    }
+  }
+
+  /// The invoice the rent of the row stands on, for the question before it is cancelled. Null when it stands on none, and
+  /// when its host does not say: not knowing it never keeps a booking from being cancelled.
+  Future<String?> invoiceOf(String installationId, String reservationId) async {
+    final (source, item) = _row(installationId, reservationId);
+    try {
+      return await ref.read(myReservationActionsProvider).invoiceOf(source, item).timeout(_invoiceReadLimit);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn(
+        'reservations',
+        'the invoice of a booking being cancelled was not read',
+        error: e,
+        stackTrace: st,
+      );
+      return null;
     }
   }
 

@@ -38,11 +38,12 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 **Bon à savoir**
 
 - Rien ne change avant **Enregistrer**. Choisir un genre plus tard propose de nouveau et ne change jamais rien en silence.
-- **Espace de coworking** ne propose rien : l’espace garde tout comme avant.
+- **Espace de coworking** propose ses places et ce qu’il faut pour son premier jour. Ce qu’une activité a déjà n’est pas proposé de nouveau.
 - Une fonction pas encore revue comme stable n’est activée que si vous la cochez ; sinon, activez-la plus tard dans **Fonctions**.
-- Aujourd’hui, une activité sans places reçoit ses prestations avec leurs prix, les factures, le paiement en ligne, les messages et sa page publique.
-- Un **Studio**, un **Cabinet** et un **Salon** proposent aussi **Cours et rendez-vous** et **Cartes de séances**. Un studio propose ses prestations d’abord en cours collectifs, un cabinet ou un salon en rendez-vous ([Proposée en séance](help:user.money.services.session)).
-- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](help:user.sessions.booking)) ; la réservation d’un rendez-vous seul ne fait pas partie de cette version. Avec **Cartes de séances**, la caisse vend les cartes, les essais et les séances uniques ([Cartes et abonnements](help:user.sessions.products)) ; les vendre sur facture ou les payer en ligne ne fait pas partie de cette version.
+- Chaque genre reçoit ce qu’il faut pour son premier jour : les prestations avec leurs catégories et leurs prix, **Clients facturés**, les factures du mois et **Factures ponctuelles**, **Avoirs sur factures**, **Gestion de la TVA**, **Achats** et **Fournitures via les dépenses**. **Studio**, **Cabinet**, **Salon** et **Entreprise de services** reçoivent aussi le paiement en ligne, les messages et une page publique.
+- **Studio**, **Cabinet** et **Salon** proposent aussi **Cours et rendez-vous**, **Cartes de séances**, **Rendez-vous** et **Avis de séance** ; un studio, en plus, **Cours sur demande** et **Réservations de salles**. Un studio propose ses prestations d’abord en cours collectifs, un cabinet ou un salon en rendez-vous ([Proposée en séance](help:user.money.services.session)).
+- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](help:user.sessions.booking)), des cycles entiers, chacun avec son titre, son nombre de séances et son prix ([Un cycle dans l’emploi du temps](help:user.sessions.timetable.course)), et, avec **Rendez-vous**, une heure libre ([Rendez-vous](help:user.sessions.appointments)) ; vous pouvez aussi réserver pour un client ([Réserver pour un client](help:user.sessions.book-for-client)). Avec **Cartes de séances**, vous vendez les cartes, les essais et les séances uniques avec leur facture ([Cartes et abonnements](help:user.sessions.products)).
+- **Indépendant·e** et **Entreprise de services** proposent aussi **Devis clients** et **Suivi des prestations**. **Commerce** propose son stock, ses commandes et sa caisse. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse.
 
 **Voir aussi :** [Quel genre d’activité est-ce ? (Guide utilisateur)](help:user.workspace.settings.business-kind) · [Activer et désactiver des fonctions](help:user.features.processes)
 
@@ -98,7 +99,7 @@ Vous voulez voir une configuration complète pour une activité sans places, du 
 **Bon à savoir**
 
 - Le cabinet de démonstration montre le résultat : trois ans de factures mensuelles pour ses propres services, en euros avec la TVA allemande, et un plan vide.
-- L’émission de factures dans DesKilo ne fonctionne aujourd’hui que pour la France et l’Allemagne, et le cabinet est en Allemagne.
+- L’émission de factures dans DesKilo fonctionne pour les États membres de l’Union européenne, le Royaume-Uni, la Suisse et le Canada, et le cabinet est en Allemagne.
 - Aucune étape de cette liste n’attend une place : le cabinet peut facturer dès le premier jour.
 
 **Voir aussi :** [Argent et fiscalité](help:setup.money.overview) · [Facturer à la main ou automatiquement](help:setup.money.invoicing)

@@ -5,8 +5,11 @@
 // change is refused for an unknown project or a period that would leave
 // entries outside it (DKG11, naming how many), leaving the project as it was.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_projects.dart';
+import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/features/money/domain/purchase_draft.dart';
 import 'package:deskilo/features/projects/application/project_period_refusal.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -21,6 +24,17 @@ Map<String, Object?> _project({String starts = '2026-11-01', String? ends}) => {
   'hours': 10,
   'budget': '1000',
 };
+
+/// The Demo's purchases, which keep the drafts they were given.
+class _Bills extends FakePurchaseRepository {
+  final drafts = <PurchaseDraft>[];
+
+  @override
+  Future<String> saveDraft(String workspaceId, String requestId, PurchaseDraft draft) {
+    drafts.add(draft);
+    return super.saveDraft(workspaceId, requestId, draft);
+  }
+}
 
 void main() {
   test('a change is filed; an unknown project or an entry left outside the '
@@ -70,5 +84,29 @@ void main() {
     final kept = (after['projects']! as List).single as Map<String, Object?>;
     expect(kept['starts'], '2026-11-01');
     expect(kept['title'], 'Website relaunch');
+  });
+
+  test('the bill of a cost before VAT states its VAT; a cost with VAT is the amount of the bill', () async {
+    final purchases = _Bills();
+    final door = demoProjects(
+      () => DemoMoney().standaloneInvoiceCommands,
+      () => purchases,
+      vatPercent: () => 20,
+    );
+    await door('w', 'create', {..._project(), 'category': null});
+    for (final (id, cost) in [('b-1', {'cost_net': '52.50'}), ('b-2', {'cost': '40'})]) {
+      await door('w', 'add', {
+        'id': id,
+        'project': 'p-1',
+        'kind': 'Purchase',
+        'label': 'Timber',
+        'day': '2026-11-10',
+        'minutes': 1,
+        'supplier': 's-1',
+        ...cost,
+      });
+      await door('w', 'bill', {'id': id, 'project': 'p-1'});
+    }
+    expect(purchases.drafts.cast<PurchaseBillDraft>().map((b) => (b.grossCents, b.taxCents)), [(6300, 1050), (4000, null)]);
   });
 }

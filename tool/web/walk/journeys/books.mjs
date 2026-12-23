@@ -4,7 +4,7 @@
 // and a supplier's bill typed by hand, whose VAT comes off what is due.
 import {
   addBankAccount, addCustomer, clock, createBusiness, expectVatReturn, findFeature, invoiceByQuote, invoiceNumber, open,
-  readStatement, reference, registerForVat, SAVE, signIn, startOver, switchOn, typeIdentity,
+  readStatement, reference, registerForVat, SAVE, signIn, startOver, switchOn, typeIdentity, visitOverview,
 } from '../ways.mjs';
 
 const BUSINESS = 'Cabinet Morel';
@@ -152,20 +152,18 @@ async function openReturn(owner, t) {
 export default {
   name: 'books',
   people: ['owner'],
-  // The page of the second invoice, just issued, looks for it in the list read before and says that it can no longer be
-  // read. Behind that waits 5440: the VAT of a supplier's bill typed by hand does not reach the return, whose line says
-  // 0.00; the mark is then that number, with failsAt 'reads "' + LINE_DEDUCTIBLE + '"'.
-  expectedToFail: 5432,
-  failsAt: 'reads "open of"',
+  // The VAT of a supplier's bill typed by hand does not reach the return, whose line says 0.00.
+  expectedToFail: 5440,
+  failsAt: 'reads "' + LINE_DEDUCTIBLE + '"',
   async run({ owner, t }) {
     await signIn(owner, t);
     await createBusiness(owner, t, BUSINESS, { country: t('countryNameFR') });
     // each feature is switched on in the list itself, so this page has no button that ends it
     await owner.measure('Features', { fill: (app) => findFeature(app, t, t('featureInputVatTitle')) });
-    // Without "Standalone invoices" an accepted quote cannot be invoiced, and only the sheet of that invoice says so.
-    await switchOn(owner, t, ['featureBillingCustomersTitle', 'featureCustomerQuotesTitle',
-      'featureStandaloneInvoicingTitle', 'featureInputVatTitle', 'featureAccountingBookTitle', 'featureBankImportTitle',
-      'featurePurchasesTitle', 'featureSupplyExpensesTitle']);
+    // The quotes bring "Standalone invoices" along, which makes the invoice of an accepted quote.
+    await switchOn(owner, t, ['featureBillingCustomersTitle', 'featureCustomerQuotesTitle', 'featureInputVatTitle',
+      'featureAccountingBookTitle', 'featureBankImportTitle', 'featurePurchasesTitle', 'featureSupplyExpensesTitle',
+      'featureWorkspaceOverviewTitle']);
     await owner.measure('Legal identity', { fill: (app) => typeIdentity(app, t), button: t('commonSave') });
     await registerForVat(owner, t);
     await addCustomer(owner, t, {
@@ -179,6 +177,7 @@ export default {
     // Read before the payment, which adds entries of its own, and before the bill.
     await readJournal(owner, t);
     await bePaid(owner, t);
+    await visitOverview(owner, t); // here the business has sales, a payment and books: the page has figures to read
     // In France VAT on services falls due when they are paid, so the return holds both invoices only now.
     await expectVatReturn(owner, t, { net: NET, vat: VAT });
     await recordBill(owner, t);

@@ -23,6 +23,7 @@ import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import '../../time/calendar_days.dart';
 import '../demo_names.dart';
 import '../demo_space_ids.dart';
+import '../seed/demo_studio_course.dart' show demoStudioCoursePriceMinor, demoStudioCourseServiceId;
 import 'event_repository.dart';
 import 'fixture_clock.dart';
 import 'money/demo_accounting_source_queries.dart';
@@ -120,6 +121,22 @@ const demoBrightonRoomHire = ServiceItem(
   name: 'Room hire',
   priceCents: 0,
   active: true,
+);
+
+/// The service of the studio's catalogue that is given as a course, its price that of the whole course.
+const demoBrightonCourse = ServiceItem(
+  id: demoStudioCourseServiceId,
+  workspaceId: demoStudioSpaceId,
+  name: 'Breathwork course',
+  priceCents: demoStudioCoursePriceMinor,
+  active: true,
+  durationMinutes: 60,
+  session: ServiceSessionFacts(
+    offeredAs: ServiceOffer.course,
+    usualCapacity: 8,
+    roomKind: 'Studio',
+    delivery: ServiceDelivery.onSite,
+  ),
 );
 
 /// Studio Brighton's two appointments, in pence, each an hour on the hour: a deep-tissue massage in the treatment room,
@@ -292,8 +309,21 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// is that payment's amount. The aggregate stays [invoiceMatchesStore].
   final invoiceMatchPaymentsStore = <String, List<InvoiceMatch>>{};
 
-  /// #2355 — the instalments recorded one by one; tests seed them here.
-  final invoiceInstalmentsStore = <String, List<TaxPointPayment>>{};
+  /// The parts in which each credit note was given back, as credit_note_refunds keeps them.
+  final creditNoteRefundsStore = <String, List<CreditNoteRefund>>{};
+
+  /// The account credits made by keeping a part of a credit note for the next invoice.
+  final keptRefundCredits = <String>{};
+
+  /// When true, a payout of a credit note waits for a second person.
+  bool refundPolicyConfigured = false;
+
+  /// From what amount in cents a payout waits, as the rule's min_amount_cents: what was already paid back on the credit
+  /// note counts too. Zero: every payout waits.
+  int refundPolicyMinCents = 0;
+
+  /// The requests that wait for a second person: workspace and request id, and the event that decides.
+  final pendingReceipts = <String, String>{};
 
   /// When true, matches land PENDING (a validation policy exists).
   bool matchPolicyConfigured = false;

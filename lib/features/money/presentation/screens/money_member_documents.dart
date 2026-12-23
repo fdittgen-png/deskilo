@@ -67,7 +67,8 @@ class MoneyMemberDocuments {
     await warmLetterDocProviders(_ref, docId);
     if (!_context.mounted) return;
     final me = _ref.read(myMemberProvider).value;
-    final names = await _ref.read(memberNamesProvider.future);
+    // the letter names the true person, whatever the pages show
+    final names = await _ref.read(memberNamesAsSentProvider);
     if (me == null || !_context.mounted) return;
     // #496 — MY documents print in MY language chain.
     final language = resolveMemberReportLanguage(_ref,
@@ -167,7 +168,8 @@ class MoneyMemberDocuments {
     required String nowPeriod,
   }) =>
       printOrRetry(_context, 'bill',
-          () => _exportBill(statement, month: month, nowPeriod: nowPeriod));
+          () => _exportBill(statement, month: month, nowPeriod: nowPeriod),
+          refresh: () => memberNameReads.forEach(_ref.invalidate));
 
   Future<void> _exportBill(
     Statement statement, {
@@ -189,9 +191,8 @@ class MoneyMemberDocuments {
     final settlement = settlementOfPeriod(statement.period, member.id,
         await _ref.read(invoicesProvider.future),
         await _ref.read(invoiceMatchesProvider.future), currency: workspace.currencyCode);
+    final memberName = (await _ref.read(memberNamesAsSentProvider))[member.id] ?? '';
     if (!context.mounted) return;
-    final memberName =
-        _ref.read(memberNamesProvider).value?[member.id] ?? '';
     final monthLabel = appFormatOf(context).dates(DateShape.monthYear).format(month);
 
     final strings = _billStrings(l10n, statement, locale, month);
@@ -260,6 +261,8 @@ class MoneyMemberDocuments {
         credited: l10n.billInvoiceCredited,
         unverified: l10n.invoiceStatusUnverified,
         incomplete: l10n.billBalanceIncomplete,
+        invoicedSeparately: l10n.billInvoicedSeparately,
+        onInvoice: l10n.billOnInvoiceNumber('{number}'),
         continuationLine: l10n.billPdfContinuation('{workspace}', '{title}', '{member}', '{period}'),
       );
 

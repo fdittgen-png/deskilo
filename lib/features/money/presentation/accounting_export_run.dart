@@ -131,7 +131,7 @@ class AccountingExportRun {
   InvoiceQueries get invoiceQueries => ref.read(invoiceQueriesProvider);
   DocumentNumbering get repo => ref.read(documentNumberingProvider);
 
-  void refreshSources() => ref.invalidate(memberNamesProvider); // #3680 Retry
+  static void refreshSources(WidgetRef ref) => memberNameReads.forEach(ref.invalidate); // what Retry asks again
 
   /// True while the space this run exports is still the selected one.
   bool get stillTheSelectedSpace => ref.read(currentWorkspaceProvider).value?.id == workspace.id;
@@ -163,11 +163,13 @@ class AccountingExportRun {
   final formats = exportFormatsOf(ref, country, reference: taxReference);
   final refusals = asked == null ? await _refusals(formats) : const <String, FormatRefusal>{};
   if (!context.mounted) return;
+  // The page may be built again under the open sheet, so a way out of it goes through the router.
+  final router = GoRouter.maybeOf(context);
   final chosen = asked ?? await showAccountingExportSheet(
     context,
     formats: formats,
     refusals: refusals,
-    onFix: (fix) => unawaited(context.push(fix.route!)),
+    onFix: (fix) => unawaited(router?.push(fix.route!)),
     notices: [if (registeredSystemsFor(country, reference: taxReference) case final s when s.isNotEmpty) l10n.exportDenmarkRegisteredSystem(s.join(', ')),
         ...importNotices(l10n, country, reference: taxReference)],
   );
@@ -215,7 +217,7 @@ class AccountingExportRun {
     reference: taxReference, dayOf: workspaceDayOf,
   );
   // #3680 — an export waits for every name; a failed read fails the run.
-  memberNames = await ref.read(memberNamesProvider.future);
+  memberNames = await ref.read(memberNamesAsSentProvider);
   if (!context.mounted) return;
   noteDevelopmentBooks(context, development: development);
   await _perform();

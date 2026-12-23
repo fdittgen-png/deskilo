@@ -30,7 +30,7 @@ Répondez à deux questions : les membres vous paient-ils pour l'espace, et voul
 |---|---|---|
 | 1. Pas d'argent | L'espace est gratuit, ou les membres sont des amis qui se partagent le loyer en dehors de l'app | Vous laissez désactivées les fonctions financières. Les membres réservent ; personne n'est facturé. |
 | 2. Relevés et paiements, factures à l'extérieur | Vous avez déjà un expert-comptable ou un outil de facturation, ou vous travaillez dans un pays pour lequel DesKilo ne peut pas émettre de factures | Les membres ont un relevé mensuel, vous enregistrez les paiements reçus, et vous exportez les chiffres pour votre expert-comptable. Les factures légales sont produites ailleurs. |
-| 3. Factures émises par DesKilo | Vous êtes en France ou en Allemagne, et vous savez si vous facturez la TVA | DesKilo produit des factures signées et numérotées à partir de ce qui a été réservé, avec votre identité légale imprimée dessus. |
+| 3. Factures émises par DesKilo | Vous êtes dans l'Union européenne, au Royaume-Uni, en Suisse ou au Canada, et vous savez si vous facturez la TVA | DesKilo produit des factures signées et numérotées à partir de ce qui a été réservé, avec votre identité légale imprimée dessus. |
 
 **Étapes**
 
@@ -40,7 +40,7 @@ Répondez à deux questions : les membres vous paient-ils pour l'espace, et voul
 
 **Bon à savoir**
 
-- L'émission de factures dans l'app existe aujourd'hui pour un espace situé en **France** ou en **Allemagne**. Dans tout autre pays, prenez la voie 2 : les relevés restent disponibles.
+- L'app émet des factures pour un espace situé dans un État membre de l'**Union européenne**, au **Royaume-Uni**, en **Suisse** ou au **Canada**. En Espagne, en Italie, en Pologne et en Roumanie, la plateforme nationale de facturation doit d'abord être ouverte pour votre entreprise. Dans tout autre pays, prenez la voie 2 : les relevés restent disponibles, et vous émettez les factures en dehors de l'app.
 - Le serveur refuse d'émettre, et la liste **Complétez ces informations avant d'émettre** vous dit pourquoi, quand une information manque ou quand le traitement n'est pas géré par DesKilo : ventes transfrontalières, autoliquidation et exportations doivent être examinées et émises hors de l'app, avec votre expert-comptable.
 - Une petite entreprise qui ne facture pas la TVA (franchise en base ; Kleinunternehmer en Allemagne) émet aussi ses factures ici : elles portent la mention prévue par la loi à la place de la TVA.
 - Désactiver une fonction arrête les nouvelles opérations de ce type ; rien n'est supprimé.
@@ -256,7 +256,7 @@ Vous décidez à partir de quand un paiement est en retard, et qui relance.
 **Étapes**
 
 1. Activez **Relances de paiement** dans [Fonctionnalités](help:user.features.switch). Elle se trouve sous **Factures**.
-2. Réglez le nombre de niveaux et les délais dans [Règles de relance](help:user.money.reminders.rules) : jours avant la première relance, jours entre deux relances.
+2. Réglez le nombre de niveaux et les délais dans [Règles de relance](help:user.money.reminders.rules) : jours pour payer avant la première relance, jours entre deux relances.
 3. Décidez si les relances partent toutes seules : activez **Relances automatiques** dans la même fenêtre (voir [Relances automatiques](help:user.money.reminders.automatic)) ; la fonction **Relances de paiement automatiques** doit aussi être activée.
 
 **Bon à savoir**

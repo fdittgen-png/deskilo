@@ -10,7 +10,6 @@ import 'dart:convert' show jsonEncode;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:timezone/timezone.dart' as tz;
 
-import '../../../features/sessions/providers/session_providers.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../../text/collation.dart';
@@ -23,8 +22,10 @@ import '../demo_names.dart';
 import '../demo_space_ids.dart';
 import '../demo_space_rentals.dart' show demoStudioRates;
 import 'demo_appointment_deposits.dart';
+import 'demo_course_features.dart';
 import 'demo_session_facts.dart';
 import 'demo_space_seed.dart' show DemoSpace;
+import 'demo_studio_course.dart';
 
 export 'demo_session_facts.dart'; // the booked dates, the setup evidence and whom the engagements name
 
@@ -89,7 +90,9 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
       linkedToMember: true,
       memberId: demoStudioDaliaMemberId,
       publicConsent: true, // #5348: named on the desk's appointments, a column of her own
-      serviceIds: {demoStudioYogaFlowId, demoStudioPilatesMatId, demoBrightonPrivateLessonId},
+      serviceIds: {
+        demoStudioYogaFlowId, demoStudioPilatesMatId, demoBrightonPrivateLessonId, demoStudioCourseServiceId,
+      },
       hours: [
         (weekday: DateTime.monday, startMinute: 17 * 60, endMinute: 20 * 60),
         (weekday: DateTime.wednesday, startMinute: 9 * 60, endMinute: 12 * 60),
@@ -130,7 +133,7 @@ final demoPractitionerEngagements = <String, List<PractitionerEngagement>>{
       validFrom: DateTime(2026),
       memberId: demoStudioDaliaMemberId,
       employed: true,
-      serviceIds: const {demoStudioYogaFlowId, demoStudioPilatesMatId},
+      serviceIds: const {demoStudioYogaFlowId, demoStudioPilatesMatId, demoStudioCourseServiceId},
     ),
     PractitionerEngagement(
       id: 'demo-studio-engagement-dalia-lessons',
@@ -196,6 +199,7 @@ Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today) {
         _studioClass(demoStudioYogaFlowId, day, 18 * 60, 60, 12, from),
       for (final day in [DateTime.tuesday, DateTime.thursday])
         _studioClass(demoStudioPilatesMatId, day, 12 * 60 + 30, 45, 8, from),
+      demoStudioCourseEntry(today),
     ],
   };
 }
@@ -265,8 +269,10 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
 /// (one person who checked themselves in from the app, one marked as not come, one still booked), a later class of the
 /// same practitioner, one of the other practitioner that only "All" lists, and an earlier class of theirs whose
 /// attendance is closed, with a no-show whose late check-in can be reported. [mine] holds the ids of the sessions of
-/// the practitioner the signed-in person is.
-({List<SessionRoster> sessions, Set<String> mine}) demoSessionRosters(DateTime now) {
+/// the practitioner the signed-in person is. What a place owes is in [currency], that of the business shown.
+({List<SessionRoster> sessions, Set<String> mine}) demoSessionRosters(DateTime now, {
+  String currency = _rosterCurrency,
+}) {
   // the same instant as [now], whatever the device's zone: the check-in opens and closes by it
   final minute = now.subtract(
     Duration(seconds: now.second, milliseconds: now.millisecond, microseconds: now.microsecond),
@@ -279,7 +285,7 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
         state: state,
         checkedInAt: at,
         checkedInVia: at == null ? null : via,
-        payment: _rosterPayment(id),
+        payment: _rosterPayment(id, currency),
       );
   SessionRoster session(
     String id,
@@ -655,6 +661,7 @@ DeskCustomersPort demoDeskCustomersPort(DateTime now, {
 // What the classes on the Demo's rosters of today cost and what paid their places, so the desk has something to settle:
 // in the class under way Camille's pass paid and Jade owes the class; the no-show is covered by a membership. In Barre
 // Emma owes the class and holds a pass that would pay it. In the closed class one place is owed and one is paid.
+/// The currency of the rosters where no business is named: that of the Demo's first one.
 const _rosterCurrency = 'EUR';
 
 const _yogaPrice = 1800, _pilatesPrice = 2200, _barrePrice = 2000, _inversionsPrice = 2500;
@@ -691,9 +698,9 @@ const _rosterPaid = {
 /// The places nobody paid yet, each with the class it is in.
 const _rosterOpen = {'jade': 'yoga', 'emma': 'barre', 'lea': 'stretch'};
 
-/// The payment of the place of [person] on the Demo's rosters: paid, owed, or nothing for a place still held.
-PlacePayment _rosterPayment(String person) => PlacePayment(
-  currency: _rosterCurrency,
+/// The payment of the place of [person] on the Demo's rosters, in [currency]: paid, owed, or nothing for a place still held.
+PlacePayment _rosterPayment(String person, String currency) => PlacePayment(
+  currency: currency,
   paidBy: _rosterPaid[person],
   openMinor: switch (_rosterOpen[person]) {
     final session? => _rosterPrices['demo-roster-session-$session'],
@@ -701,9 +708,9 @@ PlacePayment _rosterPayment(String person) => PlacePayment(
   },
 );
 
-/// The prices and the passes behind those places, for whoever walks in or is settled in the Demo.
-InMemoryPlacePayments demoRosterPayments() => InMemoryPlacePayments(
-  currency: _rosterCurrency,
+/// The prices, in [currency], and the passes behind those places, for whoever walks in or is settled in the Demo.
+InMemoryPlacePayments demoRosterPayments({String currency = _rosterCurrency}) => InMemoryPlacePayments(
+  currency: currency,
   prices: _rosterPrices,
   passes: {'demo-roster-member-camille': 9, 'demo-roster-member-emma': 5, 'demo-roster-member-max': 4},
 );
@@ -716,7 +723,7 @@ InMemoryPlacePayments demoRosterPayments() => InMemoryPlacePayments(
 
 const _emilsId = 'demo-studio-emil';
 const _treatmentHired = 'demo-room-hired-treatment', _studioHired = 'demo-room-hired-studio';
-const _invoiceNumber = 'SB-2026-0001';
+const _hireInvoiceId = 'demo-studio-room-hire-invoice', demoStudioHireInvoiceNumber = 'SB-2026-0001';
 
 /// The terms a Demo business hires its rooms out on, in its [currency] and on the clock of [zone]: the product's own
 /// settings.
@@ -794,7 +801,8 @@ RoomHireStore demoStudioHire(DateTime now) {
       late: false,
       amountMinor: store.prices[id]!.single.amountMinor,
       currency: 'GBP',
-      invoiceNumber: _invoiceNumber,
+      invoiceId: _hireInvoiceId,
+      invoiceNumber: demoStudioHireInvoiceNumber,
     );
   }
   return store;
@@ -809,10 +817,10 @@ void seedStudioRoomHire(DemoMoney money, DateTime today) {
   ];
   money.invoices.add(
     Invoice(
-      id: 'demo-studio-room-hire-invoice',
+      id: _hireInvoiceId,
       workspaceId: demoStudioSpaceId,
       memberId: demoStudioEmilMemberId,
-      number: _invoiceNumber,
+      number: demoStudioHireInvoiceNumber,
       issuedAt: DateTime(today.year, today.month),
       title: demoBrightonRoomHire.name,
       lines: lines,

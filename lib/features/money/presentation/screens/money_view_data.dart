@@ -56,7 +56,7 @@ class MoneyViewData {
   factory MoneyViewData.watch(WidgetRef ref, String period) {
     final member = ref.watch(myMemberProvider).value;
     final statementAsync = ref.watch(myStatementProvider(period));
-    final invoices = ref.watch(invoicesProvider);
+    final invoices = ref.watch(shownInvoicesProvider);
     final matches = ref.watch(invoiceMatchesProvider);
     final ledger = ref.watch(myLedgerProvider);
     final events = ref.watch(eventsProvider);
@@ -147,6 +147,12 @@ class MoneyViewData {
   /// #4643 -- the rights a money page asks, by their enum behind one door.
   static bool mayIssueInvoices(WidgetRef ref) => ref.watch(mayIssueInvoicesProvider);
   static bool mayManageBillingCustomers(WidgetRef ref) => ref.watch(mayManageBillingCustomersProvider);
+
+  /// Whether the person may add to the business's own lists: a service category, for one.
+  static bool mayChangeSettings(WidgetRef ref) => ref.watch(mayChangeSettingsProvider);
+
+  /// Whether the person may add a supplier.
+  static bool mayManagePurchases(WidgetRef ref) => ref.watch(mayManagePurchasesProvider);
 
   /// Whether the person may change the legal identity: the right its page asks at the door.
   static bool mayChangeLegalIdentity(WidgetRef ref) => ref.watch(mayChangeLegalIdentityProvider);

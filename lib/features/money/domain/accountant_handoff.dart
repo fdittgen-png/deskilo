@@ -476,7 +476,7 @@ String accountantSourceDigest(
         e.value.paidCents,
         e.value.status,
         e.value.matchedAt.toUtc().toIso8601String(),
-        e.value.writeoffAt?.toUtc().toIso8601String() ?? '',
+        e.value.writeoffAt?.toUtc().toIso8601String() ?? '', '${e.value.writeoffCents} ${e.value.keptCreditCents} ${[for (final r in e.value.refunds) '${r.paidAt.toUtc()} ${r.amountCents} ${r.way?.wire}']}${e.value.receipts == null ? '' : ' ${[for (final r in e.value.receipts!) '${r.invoiceId} ${r.day} ${r.cents} ${r.part} ${r.receivedOn}']}'}',
       ].join('|'),
   ]..sort();
   return sha256.convert(utf8.encode(rows.join('\n'))).toString();

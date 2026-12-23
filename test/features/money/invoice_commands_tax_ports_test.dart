@@ -78,11 +78,21 @@ class _Reads implements InvoiceQueries {
   ) async => const [];
 
   @override
+  Future<Set<String>> fetchWaitingCreditIds(String workspaceId) async => const {};
+
+  @override
   Future<({List<InvoiceLine> lines, int totalCents})> previewInvoice({
     required String workspaceId,
     required String memberId,
     required String period,
   }) async => (lines: const <InvoiceLine>[], totalCents: 0);
+
+  @override
+  Future<MonthPreviews> previewMonth({
+    required String workspaceId,
+    required String period,
+    required List<String> memberIds,
+  }) async => (bills: const <String, InvoicePreview>{}, failed: const <String>{});
 
   @override
   Future<List<String>> invoiceIssueReadiness({
@@ -103,6 +113,9 @@ class _Reads implements InvoiceQueries {
   Future<Map<String, ({int count, DateTime last})>> fetchInvoiceReminders(
     String workspaceId,
   ) async => const {};
+
+  @override
+  Future<Map<String, List<CreditNoteRefund>>> fetchCreditNoteRefunds(String workspaceId) async => const {};
 
   @override
   Future<Map<String, InvoiceMatch>> fetchInvoiceMatches(
@@ -146,6 +159,9 @@ class _Actions implements InvoiceActionCommands {
     String invoiceId, {
     required String requestId,
     String note = '',
+    int? amountCents,
+    DateTime? day,
+    RefundWay? way,
   }) async {}
 }
 

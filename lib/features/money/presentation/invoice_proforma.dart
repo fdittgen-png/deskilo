@@ -31,6 +31,7 @@ import 'report_actions.dart';
 import 'report_defaults.dart';
 import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
+import 'sent_invoice.dart';
 
 /// Renders the month as a PROFORMA and hands it to the share sheet — the
 /// quote an issuer sends before invoicing, and the payment request they
@@ -38,12 +39,15 @@ import 'report_layout_actions.dart';
 Future<void> shareProforma(
   BuildContext context,
   WidgetRef ref,
-  Invoice invoice,
+  Invoice shown,
 ) =>
     // #3742 — the document's policies are read first, under the print guard.
     printOrRetry(context, 'proforma', () async {
       await readDocumentPolicies(ref);
       if (!context.mounted) return;
+    // a month not invoiced yet has no id: proformaForMonth names its customer from the members as sent
+    final invoice = shown.id.isEmpty ? shown : await SentInvoice(context, ref).of(shown);
+    if (invoice == null || !context.mounted) return;
     final l10n = context.l10n;
     if (!invoice.lines.any((line) => line.amountCents > 0)) {
       AppSnack.info(
@@ -131,10 +135,10 @@ Future<Invoice?> proformaForMonth(
         period: period,
       );
   if (preview.lines.isEmpty) return null;
-  final names = await ref.read(memberNamesProvider.future);
+  final names = await ref.read(memberNamesAsSentProvider); // a document names the true customer
   final members = await ref.read(workspaceMembersProvider.future);
   final member = members.where((m) => m.id == memberId).firstOrNull;
-  final profiles = await ref.read(memberProfilesProvider.future);
+  final profiles = await ref.read(memberProfilesAsSentProvider);
   final profile = member == null || member.isManaged
       ? null
       : profiles[member.userId];

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'fec_accounts.dart';
 
@@ -46,9 +47,53 @@ typedef FecWrite = void Function({
   required DateTime validDate,
 });
 
+/// The payment that settled what an invoice left: bank debited, customers
+/// credited, one entry per receipt on its day. Only when something WAS left: a solde of
+/// zero was already covered by the credits the invoice netted. What was paid
+/// from a kept credit is no money and stays out.
+void bookFecSettlement(
+  FecWrite write,
+  Invoice invoice,
+  InvoiceMatch? match,
+  FecAccounts accounts,
+  String customersLabel,
+  String bankLabel,
+) {
+  if (invoice.totalCents <= 0) return;
+  for (final money in moneyMovesOf(invoice, match)) {
+    final text = withReceivedOn('Règlement ${invoice.number}', money.receipt?.receivedOn, 'reçu le');
+    for (final (account, accountLabel, debit) in [
+      (accounts.bank, bankLabel, true),
+      (accounts.customers, customersLabel, false),
+    ]) {
+      write(
+        journal: accounts.journals.bank.code,
+        journalLabel: accounts.journals.bank.label,
+        // One settling match per invoice (0067): the suffix is enough, and
+        // a further payment of it adds its count, -P2, -P3.
+        number: '${accounts.journals.bank.code}-${invoice.number}-P${money.part == 1 ? '' : money.part}',
+        date: money.on,
+        account: account,
+        accountLabel: accountLabel,
+        auxNumber: debit ? '' : invoice.memberId,
+        auxLabel: debit ? '' : invoice.memberName,
+        pieceRef: invoice.number,
+        pieceDate: invoice.issuedAt,
+        label: text,
+        debitCents: debit ? money.cents : 0,
+        creditCents: debit ? 0 : money.cents,
+        letter: invoice.number,
+        validDate: money.on,
+      );
+    }
+  }
+}
+
 /// #2365 — the refund of a credit note is money OUT, in the bank journal:
 /// the receivable the note opened is cleared (customers debited, bank
-/// credited), lettered with the note's own letter.
+/// credited), lettered with the note's own letter. Paid back in parts, each
+/// part is an entry on its own day, numbered -R, -R2, -R3 as the parts were
+/// recorded: a part given an earlier day later on leaves their numbers.
 ///
 /// #927 — an entry number is derived from the DOCUMENT it books, never from
 /// a per-file counter: a counter restarts at 1 on every export, so a
@@ -63,34 +108,33 @@ void bookFecRefund(
   String customersLabel,
   String bankLabel,
 ) {
-  final refund = refundedCents(invoice, match);
-  if (refund == 0) return;
-  final on = match!.matchedAt;
   final text = 'Remboursement ${invoice.number}';
   final letter = invoice.replacesNumber.isEmpty
       ? invoice.number
       : invoice.replacesNumber;
-  for (final (account, accountLabel, debit) in [
-    (accounts.customers, customersLabel, true),
-    (accounts.bank, bankLabel, false),
-  ]) {
-    write(
-      journal: accounts.journals.bank.code,
-      journalLabel: accounts.journals.bank.label,
-      number: '${accounts.journals.bank.code}-${invoice.number}-R',
-      date: on,
-      account: account,
-      accountLabel: accountLabel,
-      auxNumber: debit ? invoice.memberId : '',
-      auxLabel: debit ? invoice.memberName : '',
-      pieceRef: invoice.number,
-      pieceDate: invoice.issuedAt,
-      label: text,
-      debitCents: debit ? refund : 0,
-      creditCents: debit ? 0 : refund,
-      letter: letter,
-      validDate: on,
-    );
+  for (final money in moneyMovesOf(invoice, match).where((m) => m.out)) {
+    for (final (account, accountLabel, debit) in [
+      (accounts.customers, customersLabel, true),
+      (accounts.bank, bankLabel, false),
+    ]) {
+      write(
+        journal: accounts.journals.bank.code,
+        journalLabel: accounts.journals.bank.label,
+        number: '${accounts.journals.bank.code}-${invoice.number}-R${money.part == 1 ? '' : money.part}',
+        date: money.on,
+        account: account,
+        accountLabel: accountLabel,
+        auxNumber: debit ? invoice.memberId : '',
+        auxLabel: debit ? invoice.memberName : '',
+        pieceRef: invoice.number,
+        pieceDate: invoice.issuedAt,
+        label: text,
+        debitCents: debit ? money.cents : 0,
+        creditCents: debit ? 0 : money.cents,
+        letter: letter,
+        validDate: money.on,
+      );
+    }
   }
 }
 
@@ -109,7 +153,7 @@ void bookFecWriteOff(
 ) {
   final writtenOff = match?.writeoffAt;
   if (match == null || match.pending || writtenOff == null) return;
-  final owed = invoice.totalCents - match.paidCents;
+  final owed = writtenOffCents(invoice, match);
   if (owed <= 0) return;
   final entry = '${accounts.journals.misc.code}-${invoice.number}-W';
   final label = 'Créance irrécouvrable ${invoice.number}';

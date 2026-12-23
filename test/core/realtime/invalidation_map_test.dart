@@ -25,10 +25,10 @@ void main() {
     }
   });
 
-  test('the resync sweep loses nothing: iterating mappedTables reaches '
-      'every provider any single table reaches', () {
+  test('the resync sweep loses nothing: mappedTables and what is declared for '
+      'the signal itself reach every provider any single table reaches', () {
     final viaResync = {
-      for (final table in mappedTables)
+      for (final table in [...mappedTables, kResyncSignal])
         ...invalidationFor(table).providers,
     };
     for (final table in realtimeTables) {

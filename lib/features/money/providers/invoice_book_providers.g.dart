@@ -424,6 +424,52 @@ final class InvoiceMatchesProvider
 
 String _$invoiceMatchesHash() => r'f61789971e9a503b35a65006fa38f9af94ecd80f';
 
+/// The parts in which each credit note was given back, by credit note.
+
+@ProviderFor(creditNoteRefunds)
+final creditNoteRefundsProvider = CreditNoteRefundsProvider._();
+
+/// The parts in which each credit note was given back, by credit note.
+
+final class CreditNoteRefundsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Map<String, List<CreditNoteRefund>>>,
+          Map<String, List<CreditNoteRefund>>,
+          FutureOr<Map<String, List<CreditNoteRefund>>>
+        >
+    with
+        $FutureModifier<Map<String, List<CreditNoteRefund>>>,
+        $FutureProvider<Map<String, List<CreditNoteRefund>>> {
+  /// The parts in which each credit note was given back, by credit note.
+  CreditNoteRefundsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'creditNoteRefundsProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$creditNoteRefundsHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<Map<String, List<CreditNoteRefund>>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Map<String, List<CreditNoteRefund>>> create(Ref ref) {
+    return creditNoteRefunds(ref);
+  }
+}
+
+String _$creditNoteRefundsHash() => r'512b981967663180caa4a6efccc0dfe7d8df6453';
+
 /// invoiceId → reminder count + last instant (0066), for the archive
 /// badges.
 

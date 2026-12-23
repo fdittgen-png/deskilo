@@ -53,7 +53,7 @@ PreferredSizeWidget titledPageBar(
       !impliedBack;
   if (nothingToShow) return QuietPageBar(title: title.text);
   return AppBar(
-    title: PageTitle(title.text, whenCut: title.whenCut),
+    title: PageTitle(title.text, whenCut: title.whenCut, loading: title.loading),
     // #4618 -- a page reached by a link has a way back where nothing implies one
     leading: leading ?? (impliesBack ? PageBackButton.fallback(context) : null),
     // #4795 -- a page standing beside its list has its own close, never a back arrow

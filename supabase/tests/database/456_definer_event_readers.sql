@@ -39,11 +39,17 @@ insert into listed (sig, reason) values
   ('einvoice_match_candidates(uuid)',
    'expense rows only, to holders of approveExpenses, the expense''s reading right'),
   ('move_reservation(uuid,uuid,uuid,uuid,uuid,uuid,timestamp with time zone,timestamp with time zone)',
-   'writes or checks: returns nothing, or a refusal about the caller''s own booking (a pending decision on it refuses the move)'),
+   'writes or checks: returns nothing, or a refusal about a booking the caller may change (a pending decision on it refuses the move)'),
+  ('update_reservation(uuid,timestamp with time zone,timestamp with time zone)',
+   'writes or checks: returns nothing, or a refusal about a booking the caller may change'),
   ('financial_command_outcome_v1(uuid,uuid)',
    'returns only the caller''s own events, none of a restricted type'),
   ('invoice_payment_received(uuid)',
    'callable by the service role only'),
+  ('credit_note_refund_needs_approval(uuid,integer)',
+   'callable by the service role only'),
+  ('invoice_standing_payments(uuid)',
+   'callable by the service role only (the payments behind the receipts of the books: when a payment was decided, no event)'),
   ('invoice_still_due_cents(uuid)',
    'callable by the service role only'),
   ('join_workspace(text)',
@@ -114,6 +120,8 @@ insert into listed (sig, reason) values
    'callable by the service role only'),
   ('cancel_reservation(uuid)',
    'writes or checks: returns nothing, or a refusal about the booking the caller acts on'),
+  ('take_invoice_payment_v1(uuid,uuid,integer,text,date,text,uuid)',
+   'writes or checks: the payment it just recorded on the invoice, or the request that payment waits for; a repeat under the same request id returns the answer of the caller''s own first call'),
   ('settle_recorded_event(uuid)',
    'callable by the service role only: confirms the request a command just recorded, and says whether it did'),
   ('stuck_decision_events(uuid,uuid)',
@@ -150,7 +158,8 @@ select is((select string_agg(r.sig, ', ' order by r.sig) from pg_temp.readers() 
   || 'can_discuss_workspace_application(uuid), decision_waits_v1(uuid), export_my_data(uuid), mcp_read_v1(uuid,members,text,jsonb), '
   || 'mcp_target(uuid,text,jsonb), '
   || 'me_calendar_page(uuid,timestamp with time zone,timestamp with time zone,timestamp with time zone,text,integer), '
-  || 'my_workspace_applications(timestamp with time zone,uuid), purchase_sole_decisions(uuid,uuid), respond_to_event(uuid,boolean), '
+  || 'my_waiting_v1(), my_workspace_applications(timestamp with time zone,uuid), purchase_sole_decisions(uuid,uuid), '
+  || 'respond_to_event(uuid,boolean), '
   || 'session_late_check_in_v1(uuid,uuid,uuid), stuck_decisions_settle_v1(uuid,uuid,uuid,text,boolean)',
   'the readers that apply the rule');
 

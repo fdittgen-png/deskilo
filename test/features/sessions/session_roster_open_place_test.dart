@@ -107,7 +107,7 @@ Future<_Stage> _pump(
         deskTasksPortProvider.overrideWithValue(tasks),
         enabledFeaturesSyncProvider.overrideWithValue({
           for (final f in WorkspaceFeature.values)
-            if (passes || f != WorkspaceFeature.sessionPasses) f,
+            if (f != WorkspaceFeature.recordingPrivacy && (passes || f != WorkspaceFeature.sessionPasses)) f,
         }),
       ],
       child: const DeskiloApp(),

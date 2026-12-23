@@ -6,6 +6,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -155,14 +156,14 @@ class _MatchDialogState extends ConsumerState<_MatchDialog> {
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
     final money = appFormatOf(context).moneyIn(widget.currencyCode);
-    final billsRead = ref.watch(purchasesProvider(widget.workspaceId));
+    final billsRead = ref.watch(purchasesProvider(widget.workspaceId)).settledRead;
     final bills = switch (billsRead.value) {
       final all? => eligibleLeaseBills(all, currency: widget.currencyCode, lessorSupplierId: widget.lessorSupplierId),
       null => null,
     };
     final chosen = _purchaseId;
     final stale = chosen != null && bills != null && !bills.any((b) => b.id == chosen);
-    final detailRead = chosen == null || stale ? null : ref.watch(purchaseDetailProvider(_detailKey(chosen)));
+    final detailRead = chosen == null || stale ? null : ref.watch(purchaseDetailProvider(_detailKey(chosen))).settledRead;
     final detail = detailRead?.value;
     final lineNo = detail == null ? null : leaseMatchLine(detail.lines, _lineNo);
     final ready = detail != null && lineNo != null && !stale && !_saving;

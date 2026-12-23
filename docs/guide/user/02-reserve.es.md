@@ -478,7 +478,10 @@ Sus planes han cambiado. Puede mover una reserva, acortarla, alargarla o cancela
 **Conviene saber**
 
 - **Solicitar eliminación** no elimina nada: un propietario o un administrador decide si solo se olvidó el registro de llegada, en cuyo caso la reserva se mantiene, o si la reserva no se utilizó nunca, en cuyo caso se elimina.
-- Un administrador puede quitar la reserva de otra persona con **Quitar la reserva (anular)**; se avisa al miembro y a los administradores.
+- Un administrador, o quien tenga el derecho de gestionar las reservas, hace lo mismo con la reserva de otra persona: desde el plano, el Calendario o la página del miembro se abre la misma ficha. Indica de quién es la reserva y ofrece **Cambiar horario**, **Cambiar de lugar** y **Cancelar reserva**. Se avisa al miembro. Una reserva alquilada solo se puede cancelar así.
+- Si el alquiler de una reserva ya figura en una factura, la aplicación nombra esa factura antes de cancelar la reserva.
+- Una reserva que espera una decisión conserva hasta entonces su lugar y su horario. Se puede cancelar.
+- Donde las reservas de una mesa entera, una sala o una planta requieren una aprobación, una reserva así no recibe más tiempo: haga una nueva reserva.
 - **Ver en el plano** salta a la plaza en el plano.
 
 **Véase también:** [Registrar la llegada y la salida](help:user.reserve.check-in) · [Guardar una reserva en su propio calendario](help:user.reserve.calendar-file) · [Repetir una reserva](help:user.reserve.series)
@@ -492,7 +495,7 @@ Una reserva o una solicitud dice **pendiente de confirmación**. No significa qu
 
 **Pasos**
 
-1. Mire qué está esperando: el Calendario lo enumera con las palabras **pendiente de confirmación**, y una decisión dirigida a usted aparece arriba del todo.
+1. Mire qué está esperando: el Calendario lo enumera con las palabras **pendiente de confirmación**, y una decisión dirigida a usted aparece arriba del todo. La propia reserva muestra **A la espera de una decisión** en el Calendario, en sus reservas y en la página del miembro.
 2. Si le toca decidir a usted, toque **Aceptar** o la cruz en el Calendario.
 3. Si espera a otra persona, no tiene que hacer nada; la respuesta llega como notificación y en el Calendario.
 
@@ -563,7 +566,7 @@ Usted quiere ver una semana o un mes de un vistazo. El Calendario ofrece tres ma
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Se le ha pedido que confirme algo. Cuando algo necesita su respuesta, queda fijado arriba del todo en el Calendario, bajo **Esperando su confirmación**.
+Se le ha pedido que confirme algo. Cuando algo necesita su respuesta, queda fijado arriba del todo en el Calendario, bajo **Por decidir**.
 
 <p><img src="images/user-reserve-calendar-decisions.es.jpg" width="280"></p>
 

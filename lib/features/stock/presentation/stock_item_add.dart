@@ -52,15 +52,16 @@ class StockItemAdd {
     if (!context.mounted) return false;
     final held = _ref.read(myPermissionsProvider);
     final mayCreate = _ref.read(stockServiceCreatorProvider) != null && held.contains(WorkspacePermission.manageServices);
-    final chosen = await showAppDialog<_Choice>(context: context, builder: (dialog) => _dialog(dialog, context, candidates, mayCreate));
+    final chosen = await showAppDialog<_Choice>(context: context, builder: (dialog) => _dialog(dialog, candidates, mayCreate));
     if (chosen == null || !context.mounted) return false;
     final saved = chosen.brandNew ? await _newItem(context, workspaceId) : await _existing(context, workspaceId, chosen.service!);
     if (saved) _ref.invalidate(stockItemsProvider(workspaceId));
     return saved;
   }
 
-  Widget _dialog(BuildContext dialog, BuildContext page, List<StockItem> candidates, bool mayCreate) {
-    final l10n = page.l10n;
+  /// The ways to add an item, or where services are made when there is none.
+  Widget _dialog(BuildContext dialog, List<StockItem> candidates, bool mayCreate) {
+    final l10n = dialog.l10n;
     return SimpleDialog(
       key: const ValueKey('stock-item-add-dialog'),
       title: Text(l10n.stockItemAddTitle),
@@ -89,8 +90,9 @@ class StockItemAdd {
                 TextButton(
                   key: const ValueKey('stock-item-add-services'),
                   onPressed: () {
+                    final router = GoRouter.of(dialog);
                     Navigator.of(dialog).pop();
-                    unawaited(page.push('/services'));
+                    unawaited(router.push('/services'));
                   },
                   child: Text(l10n.stockItemAddOpenServices),
                 ),

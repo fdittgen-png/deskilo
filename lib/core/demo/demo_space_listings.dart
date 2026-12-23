@@ -10,6 +10,7 @@ import 'demo_house_space.dart';
 import 'demo_lazy_spaces.dart';
 import 'demo_london_space.dart';
 import 'demo_new_york_space.dart';
+import 'demo_pilates_space.dart';
 import 'demo_practice_space.dart';
 import 'demo_second_space.dart';
 import 'demo_shop_space.dart';
@@ -32,11 +33,12 @@ import 'seed/demo_trade_city_seed.dart';
     newYork: DemoNewYorkData.list(home: home),
     zurich: DemoTradeCityData.list(city: demoZurich, home: home),
     milan: DemoTradeCityData.list(city: demoMilan, home: home),
-    practice: DemoPracticeData.list(home: home),
+    practice: DemoPracticeData.list(home: home, now: today),
     house: DemoHouseData.list(home: home),
     freelancer: DemoFreelancerData.list(home: home),
     shop: DemoShopData.list(home: home),
     studio: DemoStudioData.list(home: home),
+    pilates: DemoPilatesData.list(home: home),
   );
   final twin = DemoTwinData.list(home: home, productionPlan: floorPlan, productionRoles: roles);
   for (final listing in [
@@ -50,6 +52,7 @@ import 'seed/demo_trade_city_seed.dart';
     listings.freelancer,
     listings.shop,
     listings.studio,
+    listings.pilates,
     twin.listing,
   ]) {
     listing.viewAs(memberId);

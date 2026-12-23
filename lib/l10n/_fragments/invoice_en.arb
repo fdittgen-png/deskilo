@@ -403,7 +403,7 @@
   "@invoiceMatchNoteRequired": {
     "description": "Match dialog inline error on the forced paths"
   },
-  "invoiceMatchOver": "The member paid {excess} more.",
+  "invoiceMatchOver": "The customer paid {excess} more.",
   "@invoiceMatchOver": {
     "description": "Match dialog: overpayment hint",
     "placeholders": {
@@ -420,7 +420,7 @@
   "@invoiceMatchForce": {
     "description": "Overpayment resolution: forced accept"
   },
-  "invoiceMatchUnder": "The member paid {missing} less — accepting requires a note.",
+  "invoiceMatchUnder": "The customer paid {missing} less — accepting requires a note.",
   "@invoiceMatchUnder": {
     "description": "Match dialog: underpayment hint",
     "placeholders": {
@@ -1084,7 +1084,7 @@
   "@dunningLevels": {
     "description": "Mahnwesen / reminder letters (#472)"
   },
-  "dunningFirstAfterDays": "Days until the first reminder",
+  "dunningFirstAfterDays": "Days to pay before the first reminder",
   "@dunningFirstAfterDays": {
     "description": "Mahnwesen / reminder letters (#472)"
   },
@@ -1460,27 +1460,6 @@
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
   },
-  "invoiceRefundLabel": "To refund",
-  "@invoiceRefundLabel": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundButton": "Record the refund",
-  "@invoiceRefundButton": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundExplain": "This credit note means the WORKSPACE owes the member {amount}. Record that the refund was paid out — the amount is booked against the member's balance and the document closes as Refunded.",
-  "@invoiceRefundExplain": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "invoiceRefunded": "Refund recorded.",
-  "@invoiceRefunded": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
   "invoiceSummaryToRefund": "{count} to refund · {amount}",
   "@invoiceSummaryToRefund": {
     "description": "Summary strip: open credit notes the workspace still owes (#508/#510). The number is not a count: it is a bare figure before a phrase that never changes with the number, so the sentence has no noun to inflect. [not a count: count]",
@@ -1595,6 +1574,14 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "Waiting for {name}'s payment of {amount} — due today",
+  "@journeyIssuerMemberPaysToday": {
+    "description": "Journey line for the business on the invoice's due day: whom it waits for and how much; the amount arrives formatted.",
+    "placeholders": {
+      "name": {"type": "String"},
+      "amount": {"type": "String"}
+    }
+  },
   "journeyIssuerMemberPaysOverdue": "{days, plural, one{{name} owes {amount} — overdue by {days} day} other{{name} owes {amount} — overdue by {days} days}}",
   "@journeyIssuerMemberPaysOverdue": {
     "description": "Shown as a text in invoice journey view (money). Placeholders: {name} (String), {amount} (String), {days} (int).",
@@ -1698,6 +1685,13 @@
       "date": {
         "type": "String"
       }
+    }
+  },
+  "journeyMemberPaysToday": "Your move: pay {amount} — due today",
+  "@journeyMemberPaysToday": {
+    "description": "Journey line for the customer on the invoice's due day: what to pay today; the amount arrives formatted.",
+    "placeholders": {
+      "amount": {"type": "String"}
     }
   },
   "journeyMemberPaysOverdue": "{days, plural, one{Your move: pay {amount} — overdue by {days} day} other{Your move: pay {amount} — overdue by {days} days}}",
@@ -2236,7 +2230,7 @@
   "@wizardPaymentReject": {
     "description": "Shown as a tooltip in wizard steps payments (money)."
   },
-  "wizardMatchHint": "An invoice is paid once a real payment is matched to it. Rows with credit on the member's account are ready.",
+  "wizardMatchHint": "An invoice is paid once a real payment is matched to it. Rows with credit on the customer's account are ready.",
   "@wizardMatchHint": {
     "description": "Shown as a text in wizard steps payments (money)."
   },
@@ -2261,7 +2255,7 @@
   "@wizardMatchNoCredit": {
     "description": "Shown as a text in wizard steps payments (money)."
   },
-  "wizardCloseHint": "A member with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.",
+  "wizardCloseHint": "A customer with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.",
   "@wizardCloseHint": {
     "description": "Shown as a text in wizard steps payments (money)."
   },
@@ -2280,10 +2274,6 @@
   },
   "wizardWriteoff": "Write off",
   "@wizardWriteoff": {
-    "description": "Shown as a text in wizard steps payments (money)."
-  },
-  "wizardRefund": "Refund",
-  "@wizardRefund": {
     "description": "Shown as a text in wizard steps payments (money)."
   },
   "wizardSummaryHint": "What this run did",

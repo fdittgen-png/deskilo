@@ -12,6 +12,10 @@
 
 import 'safe_payload.dart';
 
+/// Whether [page] is the pattern of one record's page ("/quotes/:id"): it
+/// says which kind of page was open, never which record.
+bool isPagePattern(String page) => page.contains('/:');
+
 /// The version of the action/outcome contract below. Bumped when an
 /// identifier is removed or changes meaning; adding one does not bump it.
 const int actionContractVersion = 1;

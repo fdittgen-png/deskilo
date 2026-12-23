@@ -6,12 +6,13 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/motion/motion.dart';
 import '../../../../core/settings/directory_windows.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/bar_title.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/loading_view.dart';
 import '../../../money/presentation/widgets/payment_terms_card.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
 import '../../../reservations/domain/reservation.dart';
@@ -33,7 +34,8 @@ import '../widgets/member_contact_card.dart';
 import '../widgets/member_header_cards.dart';
 import '../widgets/member_money_card.dart';
 import '../widgets/member_page_context.dart';
-
+import '../widgets/member_page_skeleton.dart';
+import '../widgets/shown_member_name.dart';
 
 /// #825 — ONE page per person (`/member/:id`): who they are and whether
 /// they are here, what they have booked, how to reach them, their money
@@ -55,19 +57,28 @@ class MemberPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final membersAsync = ref.watch(workspaceMembersProvider);
-    final member = membersAsync.value?.where((m) => m.id == memberId).firstOrNull;
-    if (member == null) {
-      return Scaffold(
-        appBar: untitledPageBar(context),
-        body: membersAsync.isLoading
-            ? const LoadingView()
-            : EmptyState(
-                icon: Icons.person_off_outlined,
-                title: l10n.workspaceGenericError,
-              ),
+    final member = membersAsync.settled
+        ?.where((m) => m.id == memberId)
+        .firstOrNull;
+    final name = shownMemberName(context, ref.watch(memberNamesProvider), memberId);
+    if (member == null && !membersAsync.isLoading) {
+      final body = EmptyState(
+        icon: Icons.person_off_outlined,
+        title: l10n.workspaceGenericError,
       );
+      return framed
+          ? Scaffold(appBar: untitledPageBar(context), body: body)
+          : body;
     }
-    final name = ref.watch(memberNamesProvider).value?[memberId] ?? '';
+    // The person and their name are two reads: the page waits for both.
+    if (member == null || name == null) {
+      return framed
+          ? Scaffold(
+              appBar: titledPageBar(context, title: const BarTitle.loading()),
+              body: const MemberPageSkeleton(),
+            )
+          : const MemberPageSkeleton();
+    }
     return _MemberPageBody(member: member, name: name, framed: framed);
   }
 }
@@ -222,11 +233,7 @@ class _MemberPageBody extends ConsumerWidget {
     final targets = ref.watch(targetNamesProvider).value ?? const {};
     final windows = ref.watch(directoryWindowsProvider);
     final presence = resolveDirectoryPresence(lastSeenAt: profile?.lastSeenAt, now: now, isSelf: isSelf, onlineWindow: windows.onlineWindow);
-    final info = resolveReservationInfo(memberId: member.id, reservations: reservations, now: now, upcomingWindow: windows.upcomingWindow);
-    final upcoming = [
-      for (final r in reservations)
-        if (r.memberId == member.id && r.endsAt.isAfter(now)) r,
-    ]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
+    final (:info, :upcoming) = memberBookingsOf(member.id, reservations, now);
 
     final (c, sections) = _facts(context, ref,
         me: me, isSelf: isSelf, whatsappProfileUri: profile?.whatsappUri);
@@ -276,6 +283,7 @@ class _MemberPageBody extends ConsumerWidget {
               MemberNowCard(
                 info: info,
                 upcoming: upcoming,
+                waiting: ref.watch(waitingBookingIdsProvider),
                 targets: targets,
                 onOpen: (r) => showReservationDetail(context, ref, r),
                 // The calendar, filtered to this member.

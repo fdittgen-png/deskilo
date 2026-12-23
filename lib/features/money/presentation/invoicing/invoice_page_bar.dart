@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3587 R1-d -- the invoice page's bottom bar: the one main action under
-// the thumb (Share reminder n, Confirm / Not received, Match the payment,
-// Record the refund, the e-invoice to fix). While one action runs, every
+// the thumb (Payment received, Confirm / Not received, Match the payment,
+// Pay back, the e-invoice to fix) and what may follow it (Share reminder n
+// once it is late). While one action runs, every
 // action of the bar waits: a second tap never sends a second call.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
@@ -13,15 +14,21 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/kit_action_button.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/confirmed_payment.dart';
 import '../../application/receivables.dart';
 import '../../application/unassigned_money.dart';
 import '../../providers/credit_move_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/money_workspace_seam.dart' show WorkspacePermission, myPermissionsProvider;
+import '../../providers/pay_back_providers.dart';
 import '../invoice_actions.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
 import '../widgets/invoice_journey_view.dart';
 import 'invoice_page_parts.dart';
+import 'invoice_payment_sheet.dart';
+import 'invoicing_reads.dart' show paymentFormWaysProvider;
+import 'pay_back_sheet.dart';
 
 class InvoicePageBar extends ConsumerStatefulWidget {
   const InvoicePageBar({
@@ -172,6 +179,20 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
     return outcomeOfMatch(now[invoice.id]);
   }
 
+  /// Paying [invoice], a credit note, back: at rest while what is due is read
+  /// again, and offered only once it is known that no other payout waits.
+  Widget? _payBack(AppLocalizations l, Invoice invoice) {
+    final read = ref.watch(payBackReadProvider);
+    if (read.waitOf(invoice.id) != PayBackWait.none) return null;
+    final rests = _busy || read.isRefreshing || ref.watch(shownInvoicesProvider).isLoading;
+    return KitActionButton(
+      key: const ValueKey('invoice-page-refund'),
+      label: l.payBackAction,
+      showProgress: false,
+      onPressed: rests ? null : () => _run(() => payBackCreditNote(context, ref, invoice)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -205,22 +226,41 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
         ],
       );
     }
-    final button = switch (actionOf(r, widget.today, widget.mode)) {
-      InvoiceAction.shareReminder => filled(
+    // One main button; what comes after it is outlined.
+    Widget button(String key, String label, Future<void> Function() action, {required bool main}) => main
+        ? filled(key, label, action)
+        : OutlinedButton(
+            key: ValueKey(key),
+            onPressed: guard(action),
+            child: Text(label, textAlign: TextAlign.center),
+          );
+    final actions = pageActionsOf(
+      r,
+      widget.today,
+      widget.mode,
+      mayIssue: ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices),
+    );
+    // Read here, so that the form can propose the way used last when it opens.
+    if (actions.contains(InvoiceAction.receivePayment)) ref.watch(paymentFormWaysProvider);
+    Widget? shown(InvoiceAction action, {required bool main}) => switch (action) {
+      InvoiceAction.receivePayment => button(
+        'invoice-page-receive',
+        l.invoicePaymentReceived,
+        () => InvoicePaymentForm.open(context, ref, invoice),
+        main: main,
+      ),
+      InvoiceAction.shareReminder => button(
         'invoice-page-remind',
         l.invoicePageShareReminder(r.reminderDueLevel ?? 1),
         () => remindInvoice(context, ref, invoice),
+        main: main,
       ),
       InvoiceAction.match => filled(
         'invoice-page-match',
         l.invoicePageMatch,
         () => matchInvoiceToPayment(context, ref, invoice),
       ),
-      InvoiceAction.payOutRefund => filled(
-        'invoice-page-refund',
-        l.invoicePageRefund,
-        () => settleCreditInvoiceDialog(context, ref, invoice),
-      ),
+      InvoiceAction.payOutRefund => _payBack(l, invoice),
       InvoiceAction.fix => filled(
         'invoice-page-einvoice',
         l.invoicePageMoreEInvoice,
@@ -233,8 +273,12 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
       ),
       _ => null,
     };
-    return button == null
+    final buttons = [
+      for (final (i, action) in actions.indexed) ?shown(action, main: i == 0),
+    ];
+    // The bar has its main button last, under the thumb.
+    return buttons.isEmpty
         ? const SizedBox.shrink()
-        : BottomActionBar(actions: [button]);
+        : BottomActionBar(actions: buttons.reversed.toList());
   }
 }

@@ -28,7 +28,9 @@ AS $function$
     ),
     due as (
       select d.*,
-             case
+             -- a credit note is no credit for what its written-off invoice used up of it
+             case when d.total_cents < 0 and not d.closed then public.credit_note_used_up_cents(d.id, p_cutoff) else 0 end
+             + case
                when d.closed then 0
                when m.id is null then d.total_cents
                when m.status = 'pending' then d.total_cents
@@ -71,6 +73,10 @@ AS $function$
        where le.workspace_id = p_workspace_id and le.member_id = p_member_id
          and le.kind = 'credit' and le.category in ('payment', 'adjustment')
          and le.created_at < p_cutoff
+         -- the credit of a cancelled rental whose charge no invoice took: the customer never owed it
+         and not exists (select 1 from public.reservation_charges rc
+                          where rc.ledger_reversal_id = le.id
+                            and public.reservation_charge_month_invoice(rc, p_cutoff) is null)
          and not exists (select 1 from public.ledger_credit_moves cm
                           where (cm.from_credit_id = le.id or cm.reversal_ledger_id = le.id)
                             and cm.created_datetime < p_cutoff)

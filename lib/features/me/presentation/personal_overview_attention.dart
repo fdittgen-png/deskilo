@@ -39,6 +39,7 @@ import 'kit/me_item_keys.dart';
 import 'kit/me_stagger.dart';
 import 'me_money_card.dart';
 import 'me_needs_actions.dart';
+import 'me_needs_businesses.dart';
 import 'personal_overview_sections.dart';
 
 /// How many items Needs attention lists before it says how many more wait:
@@ -91,6 +92,7 @@ List<AttentionItem>? attentionItemsOf(
           currency: d.currency,
           dueOn: d.dueOn,
           overdue: d.overdueAt(now),
+          dueToday: d.dueTodayAt(now),
         ),
     ],
     refs: refs,
@@ -141,6 +143,7 @@ class NeedsAttentionSection extends ConsumerWidget {
                   currency: d.currency,
                   dueOn: d.dueOn,
                   overdue: d.overdueAt(now),
+                  dueToday: d.dueTodayAt(now),
                 ),
             ],
       refs: refsOfCurrentAccount(refs),
@@ -150,7 +153,9 @@ class NeedsAttentionSection extends ConsumerWidget {
     final items = _notSnoozed(ref, all);
     // #4414 kept: each source's failure is named below (SourceUnavailable)
     bool failed(AsyncValue<Object?> a) => a.hasError && !a.isLoading;
-    final sources = [documents, refs, inbox];
+    final businesses = meNeedsBusinessesOf(context, ref);
+    final businessLines = businesses.lines(items.take(_attentionPreview).length);
+    final sources = [documents, refs, inbox, ?businesses.read];
     final (hostsReading, partialDocuments) = _hostsCoverage(ref);
     final reading =
         hostsReading || sources.any((a) => !a.hasValue && !failed(a));
@@ -204,9 +209,11 @@ class NeedsAttentionSection extends ConsumerWidget {
             l10n.meOverviewAttentionMore(items.length - _attentionPreview),
             key: const ValueKey('me-overview-attention-more'),
           ),
+        // the businesses in which something waits for me, after my own things and never cut from the list
+        ...businessLines,
         if (reading)
           const SectionLoading(key: ValueKey('me-overview-attention-loading'))
-        else if (settled && items.isEmpty && !partialDocuments && !partialInbox)
+        else if (settled && items.isEmpty && businessLines.isEmpty && !partialDocuments && !partialInbox)
           QuietLine(
             l10n.meOverviewAttentionNone,
             key: const ValueKey('me-overview-attention-none'),
@@ -238,9 +245,15 @@ class _AttentionRow extends ConsumerWidget {
                 ref.watch(personalFormatProvider).date(d.dueOn!),
               ),
         StatusChip(
-          tone: d.overdue ? StatusTone.due : StatusTone.warn,
+          tone: d.overdue
+              ? StatusTone.due
+              : d.dueToday
+              ? StatusTone.neutral
+              : StatusTone.warn,
           label: d.overdue
               ? l10n.meOverviewAttentionOverdue
+              : d.dueToday
+              ? l10n.invoicingStatusDueToday
               : l10n.meOverviewAttentionToPay,
         ),
         () => context.push(myFinancesRoute(workspaceId: d.workspaceId)),

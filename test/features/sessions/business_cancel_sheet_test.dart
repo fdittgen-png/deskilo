@@ -59,7 +59,7 @@ Future<InMemorySessionRoster> _pump(WidgetTester tester, {String session = _pila
     ProviderScope(
       overrides: [
         ...standardTestOverrides(sessionRoster: roster),
-        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy)),
         if (port != null) businessCancelPortProvider.overrideWithValue(port),
       ],
       child: const DeskiloApp(),

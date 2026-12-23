@@ -3,6 +3,7 @@ import 'package:deskilo/features/money/domain/accounting_source_queries.dart';
 import 'package:deskilo/features/money/domain/accounting_source_snapshot.dart';
 
 import '../demo_money.dart';
+import 'demo_book_matches.dart';
 
 /// #2591 — the one fiscal source an accounting export reads, in the demo:
 /// answered from one space's in-memory money store ([DemoMoney]);
@@ -28,13 +29,13 @@ class DemoAccountingSource implements AccountingSourceQueries {
           (id: i.id, number: i.number, totalCents: i.totalCents),
       ],
       matches: {
-        for (final e in _m.invoiceMatchesStore.entries)
+        for (final e in demoBookMatches(_m).entries)
           if (held.contains(e.key) || settlements.contains(e.key))
             e.key: e.value,
       },
       instalments: {
-        for (final e in _m.invoiceInstalmentsStore.entries)
-          if (held.contains(e.key)) e.key: List.of(e.value),
+        for (final e in demoInvoiceInstalments(_m).entries)
+          if (held.contains(e.key) || settlements.contains(e.key)) e.key: e.value,
       },
       ledger: [
         for (final e in _m.ledger)

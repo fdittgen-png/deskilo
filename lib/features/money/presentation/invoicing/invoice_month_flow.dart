@@ -43,7 +43,7 @@ import '../../application/issue_month_readiness.dart';
 import '../../domain/invoicing_wizard.dart';
 import '../../domain/seller_facts.dart';
 import '../../providers/money_providers.dart';
-import '../../providers/money_workspace_seam.dart' show memberEmailsProvider, memberNamesProvider;
+import '../../providers/money_workspace_seam.dart' show memberEmailsProvider, memberNameReads, memberNamesProvider;
 import '../invoice_original_document.dart';
 import '../invoice_proforma.dart';
 import '../issue_judgement.dart';
@@ -122,7 +122,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
 
   /// #4945 -- the names read again (after a repair): a customer still without one stays unticked and unissued.
   Future<void> _readNames() async {
-    ref.invalidate(memberNamesProvider);
+    memberNameReads.forEach(ref.invalidate);
     final names = await ref.read(memberNamesProvider.future);
     if (!mounted) return;
     _names = names;
@@ -199,19 +199,20 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
   }
 
   Future<void> _issue() async {
-    if (_state.selected.isEmpty || _state.busy) return;
-    if (!await _stillAsReviewed()) return;
+    // #4945, #4948 -- only named customers whose check answered ready, in the order the list shows them. Taken once, and
+    // the page is locked before the bills are read again: whoever is issued is whoever was read.
+    final going = {for (final e in widget.entries) if (_state.isSelected(e.memberId)) e.memberId: e.kind};
+    if (going.isEmpty || _state.busy) return;
     _state.started();
+    if (!await _stillAsReviewed([...going.keys])) {
+      if (mounted) _state.stopped();
+      return;
+    }
     final report = await issueMonth(
       issuance: _issuance,
       workspaceId: widget.workspaceId,
       period: widget.period,
-      // In the order the list shows them.
-      members: {
-        for (final e in widget.entries)
-          // #4945, #4948 -- checked again at submission: only a named customer whose check answered ready
-          if (_state.isSelected(e.memberId)) e.memberId: e.kind,
-      },
+      members: going,
       onProgress: _progress,
     );
     _finish(report);
@@ -220,11 +221,11 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
   /// #4949 -- the month is issued as it was reviewed, or not at all: the month to close is read again, and when it
   /// moved, or a ticked customer's amount or remaining part changed, nothing is issued and the person is told to read
   /// the month again. A read that fails issues nothing either, and says so with Try again.
-  Future<bool> _stillAsReviewed() async {
+  Future<bool> _stillAsReviewed(List<String> ticked) async {
     final l10n = context.l10n;
     final InvoicingOverview now;
     try {
-      now = await ref.refresh(invoicingOverviewProvider.future);
+      now = await overviewAtIssue(ref, widget.workspaceId, widget.period, ticked);
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'month review read failed', error: e, stackTrace: st);
       if (mounted) {
@@ -247,7 +248,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
       reviewed: {for (final e in widget.entries) e.memberId: line(e)},
       currentPeriod: now.period,
       current: {for (final e in now.toInvoice) e.memberId: line(e)},
-      ticked: [for (final e in widget.entries) if (_state.isSelected(e.memberId)) e.memberId],
+      ticked: ticked,
     );
     if (!change.periodMoved && change.changed.isEmpty) return true;
     AppSnack.error(context, l10n.invoiceMonthChangedSinceReview);

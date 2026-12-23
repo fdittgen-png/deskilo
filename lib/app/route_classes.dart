@@ -263,6 +263,13 @@ const List<RouteRule> routeRules = [
     place: 'drawer-invoices',
     measure: PageMeasure.work,
   ),
+  // The payments of a customer that wait for an invoice.
+  RouteRule(
+    '/invoices/to-match/:id',
+    RouteClass.workspace, namesRole: true,
+    place: 'drawer-invoices',
+    measure: PageMeasure.work,
+  ),
   RouteRule(
     '/invoices/:id',
     RouteClass.workspace, namesRole: true,

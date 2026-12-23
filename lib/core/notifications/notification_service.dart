@@ -42,6 +42,10 @@ abstract class NotificationService {
   /// (#436 diagnostics) — null when the platform cannot say.
   Future<bool?> notificationsEnabled();
 
+  /// Whether [requestPermission] can still raise a question. False where the answer is final (a browser that was told
+  /// no) or nobody can be asked; then only the device's own setting helps.
+  Future<bool> canAskForPermission();
+
   /// One ACTIVE notification per pending confirmation (#432): launchers
   /// that ignore app-set badge numbers (Samsung One UI) show the COUNT
   /// OF ACTIVE NOTIFICATIONS as the icon number — the Gmail-style

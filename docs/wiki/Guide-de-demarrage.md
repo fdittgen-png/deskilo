@@ -85,11 +85,12 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 **Bon à savoir**
 
 - Rien ne change avant **Enregistrer**. Choisir un genre plus tard propose de nouveau et ne change jamais rien en silence.
-- **Espace de coworking** ne propose rien : l’espace garde tout comme avant.
+- **Espace de coworking** propose ses places et ce qu’il faut pour son premier jour. Ce qu’une activité a déjà n’est pas proposé de nouveau.
 - Une fonction pas encore revue comme stable n’est activée que si vous la cochez ; sinon, activez-la plus tard dans **Fonctions**.
-- Aujourd’hui, une activité sans places reçoit ses prestations avec leurs prix, les factures, le paiement en ligne, les messages et sa page publique.
-- Un **Studio**, un **Cabinet** et un **Salon** proposent aussi **Cours et rendez-vous** et **Cartes de séances**. Un studio propose ses prestations d’abord en cours collectifs, un cabinet ou un salon en rendez-vous ([Proposée en séance](Guide-utilisateur#proposée-en-séance)).
-- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](Guide-utilisateur#cours)) ; la réservation d’un rendez-vous seul ne fait pas partie de cette version. Avec **Cartes de séances**, la caisse vend les cartes, les essais et les séances uniques ([Cartes et abonnements](Guide-utilisateur#cartes-et-abonnements)) ; les vendre sur facture ou les payer en ligne ne fait pas partie de cette version.
+- Chaque genre reçoit ce qu’il faut pour son premier jour : les prestations avec leurs catégories et leurs prix, **Clients facturés**, les factures du mois et **Factures ponctuelles**, **Avoirs sur factures**, **Gestion de la TVA**, **Achats** et **Fournitures via les dépenses**. **Studio**, **Cabinet**, **Salon** et **Entreprise de services** reçoivent aussi le paiement en ligne, les messages et une page publique.
+- **Studio**, **Cabinet** et **Salon** proposent aussi **Cours et rendez-vous**, **Cartes de séances**, **Rendez-vous** et **Avis de séance** ; un studio, en plus, **Cours sur demande** et **Réservations de salles**. Un studio propose ses prestations d’abord en cours collectifs, un cabinet ou un salon en rendez-vous ([Proposée en séance](Guide-utilisateur#proposée-en-séance)).
+- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](Guide-utilisateur#cours)), des cycles entiers, chacun avec son titre, son nombre de séances et son prix ([Un cycle dans l’emploi du temps](Guide-utilisateur#un-cycle-dans-lemploi-du-temps)), et, avec **Rendez-vous**, une heure libre ([Rendez-vous](Guide-utilisateur#prendre-rendez-vous)) ; vous pouvez aussi réserver pour un client ([Réserver pour un client](Guide-utilisateur#réserver-pour-un-client)). Avec **Cartes de séances**, vous vendez les cartes, les essais et les séances uniques avec leur facture ([Cartes et abonnements](Guide-utilisateur#cartes-et-abonnements)).
+- **Indépendant·e** et **Entreprise de services** proposent aussi **Devis clients** et **Suivi des prestations**. **Commerce** propose son stock, ses commandes et sa caisse. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse.
 
 **Voir aussi :** [Quel genre d’activité est-ce ? (Guide utilisateur)](Guide-utilisateur#quel-genre-dactivité-est-ce) · [Activer et désactiver des fonctions](Guide-utilisateur#activer-ou-désactiver-des-processus-entiers)
 
@@ -145,7 +146,7 @@ Vous voulez voir une configuration complète pour une activité sans places, du 
 **Bon à savoir**
 
 - Le cabinet de démonstration montre le résultat : trois ans de factures mensuelles pour ses propres services, en euros avec la TVA allemande, et un plan vide.
-- L’émission de factures dans DesKilo ne fonctionne aujourd’hui que pour la France et l’Allemagne, et le cabinet est en Allemagne.
+- L’émission de factures dans DesKilo fonctionne pour les États membres de l’Union européenne, le Royaume-Uni, la Suisse et le Canada, et le cabinet est en Allemagne.
 - Aucune étape de cette liste n’attend une place : le cabinet peut facturer dès le premier jour.
 
 **Voir aussi :** [Argent et fiscalité](#argent-et-fiscalité) · [Facturer à la main ou automatiquement](#facturer-à-la-main-ou-automatiquement)
@@ -391,7 +392,7 @@ Vous voulez que l’espace sache où il vit. Ces quatre choix pèsent plus qu’
 
 **Bon à savoir**
 
-- L’application liste de nombreux pays, mais l’émission de factures dans DesKilo ne fonctionne aujourd’hui que pour la France et l’Allemagne. Ailleurs, vous gardez les relevés et émettez les factures en dehors de l’application.
+- L’application liste de nombreux pays, mais l’émission de factures dans DesKilo fonctionne pour les États membres de l’Union européenne, le Royaume-Uni, la Suisse et le Canada. En Espagne, en Italie, en Pologne et en Roumanie, la plateforme nationale de facturation doit d’abord être ouverte pour votre entreprise. Ailleurs, vous gardez les relevés ici et émettez les factures en dehors de l’application.
 - Ce que chaque pays permet dans cette version, opération par opération (déclaration de TVA, factures électroniques, la caisse), figure dans le [tableau de couverture par pays](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Un site dans un autre pays avec la devise de l’espace reste un site de cet espace ; une autre devise en fait une maison, une entreprise à part entière avec les règles de son pays : utilisez **Ajouter une maison à l’étranger** (voir [Organisation](Guide-utilisateur#organisation-1)).
 - La langue de l’espace n’est pas la langue de votre propre application, qui se trouve dans vos réglages personnels.
 
@@ -750,7 +751,7 @@ Cela donne 45 − 4 + 4 = 45 fonctionnalités activées. Le modèle ne contient 
 
 **Public:** Propriétaire
 
-Vous louez des bureaux à des membres et leur envoyez des factures chaque mois, en France ou en Allemagne. Il n’existe pas de modèle prêt à l’emploi : ce profil est donc la liste de ce qu’il faut ajouter à l’ensemble Essentiel, dans cet ordre. Tout s’y enchaîne à partir de **Onglet Finances** et de **Factures**, qui sont déjà activés.
+Vous louez des bureaux à des membres et leur envoyez des factures chaque mois, dans un pays pour lequel l’application émet des factures. Il n’existe pas de modèle prêt à l’emploi : ce profil est donc la liste de ce qu’il faut ajouter à l’ensemble Essentiel, dans cet ordre. Tout s’y enchaîne à partir de **Onglet Finances** et de **Factures**, qui sont déjà activés.
 
 | N° | Activer | Pourquoi | Nécessite |
 |---|---|---|---|
@@ -776,7 +777,7 @@ Ajoutez ensuite seulement ce qui vous concerne :
 **Bon à savoir**
 
 - Avant la première facture, complétez votre identité légale et la TVA. Voir [Identité légale et facturation](#votre-identité-légale-et-ce-quil-faut-demander-à-votre-expert-comptable).
-- L’émission ici ne fonctionne que pour les espaces en France et en Allemagne.
+- L’émission ici fonctionne pour les espaces situés dans les États membres de l’Union européenne, au Royaume-Uni, en Suisse et au Canada. En Espagne, en Italie, en Pologne et en Roumanie, la plateforme nationale de facturation doit d’abord être ouverte pour votre entreprise. Ailleurs, gardez les relevés ici et émettez les factures en dehors de l’application.
 - Activez-les une par une et émettez d’abord une facture d’essai dans un espace de test. Voir [L’ordre d’activation](#lordre-dactivation).
 
 **Voir aussi :** [Argent et facturation](#argent-et-fiscalité) · [Partir d’un modèle ou de rien](#partir-dun-modèle-ou-de-rien)
@@ -888,7 +889,7 @@ L’application a des garde-fous pour certaines contradictions et aucun pour d�
 | Si vous avez… | Garde-fou dans l’application | Lacune qui subsiste |
 |---|---|---|
 | **Factures** activées, pas d’identité légale | L’émission est refusée, avec **Complétez ces informations avant d'émettre** qui liste l’adresse, le numéro de TVA, etc. manquants. Le besoin apparaît aussi dans **Mise en place de cet espace**, sous **L'identité légale et l'adresse de l'espace**, **Nécessaire avant de facturer**, et dans Ce qui vous attend. | La fonctionnalité est activée dès le premier jour : rien n’empêche donc d’inviter des membres et de faire tourner un mois avant que l’identité existe. |
-| Un pays autre que la France ou l’Allemagne | L’émission dit que le pays « doit être la France ou l’Allemagne pour émettre ici ». | Rien ne vous avertit quand vous choisissez le pays ou activez la facturation. |
+| Un pays hors de l’Union européenne, du Royaume-Uni, de la Suisse et du Canada | L’émission dit que le pays « doit être un État membre de l’Union européenne, le Royaume-Uni, la Suisse ou le Canada pour émettre ici ». Gardez les relevés ici et émettez les factures en dehors de l’application. | Rien ne vous avertit quand vous choisissez le pays ou activez la facturation. |
 | Assujetti à la TVA, aucun taux en vigueur | L’émission est refusée tant qu’aucun taux par défaut n’est en vigueur. La description de **Gestion de la TVA** et l’avertissement de l’écran d’identité légale le disent. | Avec **Gestion de la TVA** désactivée, la configuration est masquée alors que les taux enregistrés continuent de s’appliquer. Vérifiez les taux après l’avoir désactivée. |
 | **Paiements en ligne** activés, pas de prestataire | Un nouveau paiement en ligne est refusé quand la fonctionnalité est désactivée ; l’absence de prestataire apparaît dans **Mise en place de cet espace**. | Vous pouvez l’activer sans prestataire. Connectez-le d’abord : [Prestataire de paiement](Guide-utilisateur#le-prestataire-de-paiement). |
 | **Mode borne** activé, pas de badges ni de membre borne | **Badges RFID / NFC**, **Badges QR**, **Photos des membres à la borne** et **Connexion par badge** ne peuvent pas être activés sans lui. | Rien ne vérifie qu’un membre borne existe ni qu’un badge a été émis. Voir [Faire tourner une tablette murale](Guide-utilisateur#mode-borne--une-tablette-murale-pour-le-pointage). |
@@ -941,7 +942,7 @@ Vous voulez un seul endroit qui dise, pour les principales fonctionnalités, ce 
 
 | Fonctionnalité | Ce qu’elle apporte aux membres | Ce qu’il faut | Qui configure |
 |---|---|---|---|
-| **Sites** | Plusieurs adresses, chacune avec son propre enregistrement. | Au moins un site | Propriétaire |
+| **Sites** | Plusieurs adresses, chacune avec son propre enregistrement, avec ou sans places. | Au moins un site | Propriétaire |
 | **Supprimer des espaces avec historique** | Les propriétaires peuvent supprimer un lieu qui a des réservations passées. | | Personne |
 | **Les admins peuvent bloquer des places** | Des places marquées non réservables pour maintenance. | | Propriétaire |
 | **Horaires de travail** | La journée de travail et la réservation à l’heure exacte. | | Propriétaire |
@@ -1133,6 +1134,8 @@ Vous voulez que chaque rôle détienne ce dont il a besoin, et rien d’autre. C
 | Personnes | **Gérer les membres**, **Consulter les données personnelles des membres** |
 | Réservations et lieu | **Gérer les réservations des autres**, **Opérer le kiosque et les badges**, **Gérer les sites et modifier le plan** |
 | Argent : lire et approuver | **Consulter les finances de l'espace**, **Approuver les dépenses**, **Gérer les services et forfaits**, **Consulter les accords commerciaux**, **Gérer les accords commerciaux**, **Demander un changement de conditions de paiement**, **Exporter la comptabilité et les données** |
+| La caisse | **Disposer les caisses**, **Modifier un prix à la caisse**, **Accorder une remise au-delà de la limite à la caisse** |
+| Cours | **Voir les listes de présence des cours**, **Pointer les présences aux cours** |
 | Documents et chiffres | **Gérer la bibliothèque de documents**, **Consulter les chiffres de l'espace** |
 | Les deux côtés d’un espace | **Déployer en développement**, **Entrer dans l'espace de production** |
 
@@ -1374,7 +1377,7 @@ Vous voulez être sûr que chaque demande pour laquelle vous créez une règle p
 1. Ouvrez [Règles de validation](https://fdittgen-png.github.io/deskilo/#/validation) et lisez chaque carte personnalisée : « Tous les admins — n’importe lesquels 2 » veut dire deux personnes.
 2. Ouvrez [Membres et forfaits](https://fdittgen-png.github.io/deskilo/#/members). Comptez les propriétaires et administrateurs actifs. Les personnes en pause ou sorties ne comptent pas.
 3. Ouvrez **Mise en place de cet espace** dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings). Le domaine **Rôles et validation des demandes** dit « Une règle demande plus de validateurs que cet espace n’en compte » quand il en compte trop peu. Le domaine devient alors obligatoire, quel que soit le type de demande, et [Ce qui vous attend](Guide-utilisateur#ce-qui-vous-attend) le signale.
-4. Ouvrez [Événements](https://fdittgen-png.github.io/deskilo/#/events). **En attente de votre confirmation** montre ce qui attend, et une ligne affiche « 1/2 validations ».
+4. Ouvrez [Événements](https://fdittgen-png.github.io/deskilo/#/events). **À décider** montre ce qui attend, et une ligne affiche « 1/2 validations ».
 
 **Bon à savoir**
 
@@ -1448,7 +1451,7 @@ Répondez à deux questions : les membres vous paient-ils pour l'espace, et voul
 |---|---|---|
 | 1. Pas d'argent | L'espace est gratuit, ou les membres sont des amis qui se partagent le loyer en dehors de l'app | Vous laissez désactivées les fonctions financières. Les membres réservent ; personne n'est facturé. |
 | 2. Relevés et paiements, factures à l'extérieur | Vous avez déjà un expert-comptable ou un outil de facturation, ou vous travaillez dans un pays pour lequel DesKilo ne peut pas émettre de factures | Les membres ont un relevé mensuel, vous enregistrez les paiements reçus, et vous exportez les chiffres pour votre expert-comptable. Les factures légales sont produites ailleurs. |
-| 3. Factures émises par DesKilo | Vous êtes en France ou en Allemagne, et vous savez si vous facturez la TVA | DesKilo produit des factures signées et numérotées à partir de ce qui a été réservé, avec votre identité légale imprimée dessus. |
+| 3. Factures émises par DesKilo | Vous êtes dans l'Union européenne, au Royaume-Uni, en Suisse ou au Canada, et vous savez si vous facturez la TVA | DesKilo produit des factures signées et numérotées à partir de ce qui a été réservé, avec votre identité légale imprimée dessus. |
 
 **Étapes**
 
@@ -1458,7 +1461,7 @@ Répondez à deux questions : les membres vous paient-ils pour l'espace, et voul
 
 **Bon à savoir**
 
-- L'émission de factures dans l'app existe aujourd'hui pour un espace situé en **France** ou en **Allemagne**. Dans tout autre pays, prenez la voie 2 : les relevés restent disponibles.
+- L'app émet des factures pour un espace situé dans un État membre de l'**Union européenne**, au **Royaume-Uni**, en **Suisse** ou au **Canada**. En Espagne, en Italie, en Pologne et en Roumanie, la plateforme nationale de facturation doit d'abord être ouverte pour votre entreprise. Dans tout autre pays, prenez la voie 2 : les relevés restent disponibles, et vous émettez les factures en dehors de l'app.
 - Le serveur refuse d'émettre, et la liste **Complétez ces informations avant d'émettre** vous dit pourquoi, quand une information manque ou quand le traitement n'est pas géré par DesKilo : ventes transfrontalières, autoliquidation et exportations doivent être examinées et émises hors de l'app, avec votre expert-comptable.
 - Une petite entreprise qui ne facture pas la TVA (franchise en base ; Kleinunternehmer en Allemagne) émet aussi ses factures ici : elles portent la mention prévue par la loi à la place de la TVA.
 - Désactiver une fonction arrête les nouvelles opérations de ce type ; rien n'est supprimé.
@@ -1674,7 +1677,7 @@ Vous décidez à partir de quand un paiement est en retard, et qui relance.
 **Étapes**
 
 1. Activez **Relances de paiement** dans [Fonctionnalités](Guide-utilisateur#un-interrupteur-de-fonctionnalité). Elle se trouve sous **Factures**.
-2. Réglez le nombre de niveaux et les délais dans [Règles de relance](Guide-utilisateur#règles-de-relance) : jours avant la première relance, jours entre deux relances.
+2. Réglez le nombre de niveaux et les délais dans [Règles de relance](Guide-utilisateur#règles-de-relance) : jours pour payer avant la première relance, jours entre deux relances.
 3. Décidez si les relances partent toutes seules : activez **Relances automatiques** dans la même fenêtre (voir [Relances automatiques](Guide-utilisateur#relances-automatiques)) ; la fonction **Relances de paiement automatiques** doit aussi être activée.
 
 **Bon à savoir**
@@ -1834,8 +1837,9 @@ Le push n'est envoyé que pour les cinq lignes marquées « push » ci-dessous. 
 
 | Source | Événement | Qui est prévenu | Canal | Ce que le membre peut modifier |
 |---|---|---|---|---|
-| Règles de validation | Une demande attend une confirmation | Les personnes que la règle désigne (fil, **En attente de votre confirmation**) ; le push va seulement au membre concerné par la demande, jamais à celui qui l'a faite, donc les validateurs ne reçoivent un push que s'ils sont ce membre. Texte : « Quelqu'un attend votre confirmation. » | Fil, cloche ; push | Désactiver le push sur l'appareil |
-| Réservations | Un administrateur supprime ou écrase une réservation | Le membre déplacé, et chaque administrateur et propriétaire actif sauf celui qui a agi. Texte : « Une réservation a été retirée par un admin. » | Fil ; push | Désactiver le push sur l'appareil |
+| Règles de validation | Une demande attend une confirmation | Les personnes que la règle désigne (fil, **À décider**) ; le push va seulement au membre concerné par la demande, jamais à celui qui l'a faite, donc les validateurs ne reçoivent un push que s'ils sont ce membre. Texte : « Quelqu'un attend votre confirmation. » | Fil, cloche ; push | Désactiver le push sur l'appareil |
+| Réservations | Un administrateur annule la réservation de quelqu'un d'autre | Le membre déplacé, et chaque administrateur et propriétaire actif sauf celui qui a agi. Texte : « Une réservation a été retirée par un admin. » | Fil ; push | Désactiver le push sur l'appareil |
+| Réservations | La personne qui gère les réservations change la place ou les horaires de la réservation de quelqu'un d'autre | Le membre qui la détient. Texte : « Une de vos réservations a été modifiée. » | Fil ; push | Désactiver le push sur l'appareil |
 | Relances de paiement | Une facture a dépassé son échéance et un niveau de relance arrive à terme | Le membre concerné par la facture. La facture d'un propriétaire revient au propriétaire. Texte : « Une relance de paiement vous attend. » | Alerte dans le fil ; push | Désactiver le push sur l'appareil |
 | Notifications entre membres | Un nouveau message | Message direct : le destinataire. Groupe : les participants sauf l'expéditeur. Une conversation mise en sourdine par un membre reste silencieuse pour lui. Texte : « Vous avez un nouveau message. » | Messages, cloche ; push | Couper, épingler ou archiver une conversation ; désactiver le push |
 | Mentions dans les messages | Un message de groupe nomme quelqu'un | Les personnes nommées, même dans une conversation en sourdine. Texte : « Vous avez été mentionné·e dans une conversation. » | Messages ; push | Désactiver le push |
@@ -1900,7 +1904,7 @@ Le push ne vient pas avec l'app toute seule. Si votre espace tourne sur l'instal
 - Sans les étapes 1 à 4, rien n'est poussé, quels que soient les interrupteurs. Le fil, la cloche et les messages fonctionnent toujours.
 - La liste de contrôle détaillée s'adresse à l'opérateur : voir [Les plateformes](Guide-utilisateur#deskilo-sur-vos-appareils) et [Votre propre serveur](Guide-utilisateur#faire-tourner-votre-propre-serveur).
 - Le texte d'un push ne contient jamais de nom ni d'horaire : c'est voulu, pour la confidentialité.
-- Associez le secret push sur chaque installation : enregistrez d’abord la même valeur aléatoire privée dans Vault sous `deskilo_push_shared_secret`, puis dans `PUSH_SHARED_SECRET` pour la fonction push. Testez un message et un rappel après l’association. Sans le secret, la fonction push n’accepte que l’identifiant de service : messages et rappels ne partent pas tant que le secret n’est pas associé. Ne copiez jamais le secret dans l’application ou le XML de configuration.
+- Associez le secret push sur chaque installation : enregistrez d’abord la même valeur aléatoire privée dans Vault sous `deskilo_push_shared_secret`, puis dans `PUSH_SHARED_SECRET` pour la fonction push. Testez un message et un rappel après l’association. Sans le secret, la fonction push n’accepte que l’identifiant de service : la copie push d’un message ou d’un rappel ne part pas tant que le secret n’est pas associé. Les messages et les rappels eux-mêmes arrivent dans le fil, la cloche et la liste des messages. Ne copiez jamais le secret dans l’application ou le XML de configuration.
 
 **Voir aussi:** [Notifications push sur cet appareil](Guide-utilisateur#notifications-push-sur-cet-appareil)
 
@@ -1943,7 +1947,7 @@ Faites-le dans un espace de test (voir [une répétition sans risque](#une-rép�
 
 1. Message : depuis le compte membre, écrivez au propriétaire dans [Messages](https://fdittgen-png.github.io/deskilo/#/me?tab=messages). Sur le compte propriétaire, la cloche le compte et la conversation apparaît comme non lue. Ouvrez-la : le message du membre affiche un accusé de lecture.
 2. Mention : dans une conversation de groupe, nommez le propriétaire (la fonction de mentions de la messagerie doit être activée). Si le push est configuré, le téléphone du propriétaire affiche « Vous avez été mentionné·e dans une conversation. »
-3. Décision : en tant que membre, demandez la suppression d'une réservation passée (la fonction **Demandes de suppression de réservation** doit être activée). Le propriétaire la voit sous **En attente de votre confirmation** dans [Événements](https://fdittgen-png.github.io/deskilo/#/events) ; répondez-y et regardez le fil du membre changer.
+3. Décision : en tant que membre, demandez la suppression d'une réservation passée (la fonction **Demandes de suppression de réservation** doit être activée). Le propriétaire la voit sous **À décider** dans [Événements](https://fdittgen-png.github.io/deskilo/#/events) ; répondez-y et regardez le fil du membre changer.
 4. Retrait : en tant que propriétaire, retirez une réservation à venir du membre. Le fil du membre l'affiche, et un téléphone avec push affiche « Une réservation a été retirée par un admin. »
 5. Rappel : en tant que membre, réservez une place qui commence dans environ 20 minutes (une réservation qui commence dans moins de 15 minutes n'a pas de rappel). Environ 15 minutes avant le début, le téléphone du membre affiche le rappel d'enregistrement.
 6. Relance de paiement : avec **Relances de paiement** activé, activez **Relances automatiques** dans les règles de relance avec un délai court avant la première relance, émettez une facture d'essai qui a un délai de paiement, attendez que le délai passe, puis ouvrez les Finances en tant que propriétaire ou copropriétaire ; le fil du membre affiche l'alerte.
@@ -2239,7 +2243,7 @@ Vous voulez savoir lesquelles de vos erreurs l'app vous signalera, et où, pour 
 | La ligne qui empêche une première réservation | Les domaines que la liste marque **Nécessaire pour une première réservation** : un fuseau horaire, une devise, un jour d'ouverture, une place, des membres qui détiennent **Réserver et utiliser les réservations** (un nouvel espace ne leur accorde rien) et, quand une règle de validation, de quelque nature qu'elle soit, demande plus de validateurs qu'il n'en existe, ces validateurs. Le reste est facultatif et peut être mis de côté avec **Plus tard**. | **Avant que quiconque puisse réserver ici**, sur la carte de démarrage de [Réserver](https://fdittgen-png.github.io/deskilo/#/reserve) |
 | La ligne qui empêche une première facture | Quand **Factures** est activé, l'identité légale et l'adresse de l'espace. Aucune facture ne peut être émise sans elles, si bien que le domaine ne peut pas être mis de côté. | **Mise en place de cet espace** : le domaine **L'identité légale et l'adresse de l'espace**, marqué **Nécessaire avant de facturer** ; tant qu'il est la prochaine étape, le titre de la carte indique « Avant de facturer : … » |
 | Ce dont vos fonctions ont encore besoin en local | Les coordonnées bancaires, un prestataire de paiement en ligne, un compte de facturation électronique, un site. L'identité légale n'est pas listée ici : quand **Factures** est activé, elle forme un domaine à part (ci-dessus). | La même carte, domaine **Informations requises par vos fonctionnalités (identité, banque, plateformes)**, avec **Configurer** et **Recommandé** |
-| Le garde-fou des factures | Une facture est refusée tant qu'elle n'est pas complète : l'adresse de l'espace, son numéro de TVA, un pays qui soit la France ou l'Allemagne, un fondement légal pour une exonération, le nom, l'adresse et le numéro de TVA du membre en cas d'autoliquidation, un taux de TVA en vigueur, une explication pour chaque ligne facturée à 0 %. Les factures transfrontalières, en autoliquidation, à l'export et exonérées sont refusées : émettez-les en dehors de l'app. | **Complétez ces informations avant d'émettre**, avec la liste des éléments manquants |
+| Le garde-fou des factures | Une facture est refusée tant qu'elle n'est pas complète : l'adresse de l'espace, son numéro de TVA, un pays pour lequel l'app émet des factures, un fondement légal pour une exonération, le nom, l'adresse et le numéro de TVA du membre en cas d'autoliquidation, un taux de TVA en vigueur, une explication pour chaque ligne facturée à 0 %. Les factures transfrontalières, en autoliquidation, à l'export et exonérées sont refusées : émettez-les en dehors de l'app. | **Complétez ces informations avant d'émettre**, avec la liste des éléments manquants |
 | Le garde-fou du paiement en ligne | Quand **Paiements en ligne** est désactivé, le serveur refuse un nouveau paiement en ligne. Un paiement déjà ouvert se règle encore. | Les écrans de paiement (la ligne de la fonction n'en dit rien) |
 | Le garde-fou de validation | **Validations requises** au-delà du nombre de personnes disponibles, pour tout type de demande. | **Pas assez de validateurs éligibles.** dans l'éditeur de règle ; « Une règle demande plus de validateurs que cet espace n'en compte » dans la liste de préparation, où **Rôles et validation des demandes** devient alors obligatoire |
 | Le verrou de la devise et du pays | Dès que l'espace a émis un document ou enregistré de l'argent, le serveur refuse tout changement de **Devise** ou de **Pays**, depuis le formulaire des réglages, un import ou ailleurs. Le fuseau horaire n'est pas verrouillé. | « La devise et le pays sont figés dès que l'espace a émis un document ou enregistré de l'argent. Rien n'a été enregistré. » quand vous enregistrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) |
@@ -2266,7 +2270,7 @@ Vous voulez la liste honnête de ce qui reste de votre responsabilité. Ce sont 
 
 | Erreur | Pourquoi rien ne l'arrête | Comment l'éviter |
 |---|---|---|
-| Choisir un autre pays que la France ou l'Allemagne en attendant des factures | L'app propose de nombreux pays et taux de TVA, mais n'émet de factures que pour la France et l'Allemagne. Rien ne le dit quand vous choisissez le pays. | Décider avant de promettre une facture aux membres. Ailleurs, gardez les relevés dans l'app et émettez les factures en dehors. |
+| Choisir un pays hors de l'Union européenne, du Royaume-Uni, de la Suisse et du Canada en attendant des factures | L'app propose plus de pays et de taux de TVA qu'elle n'émet de factures. En Espagne, en Italie, en Pologne et en Roumanie, elle émet une fois la plateforme nationale de facturation ouverte pour votre entreprise. Rien ne le dit quand vous choisissez le pays. | Décider avant de promettre une facture aux membres. Ailleurs, gardez les relevés dans l'app et émettez les factures en dehors. |
 | Être assujetti à la TVA sans taux en vigueur | L'émission est refusée, mais seulement à la première facture. La description de **Gestion de la TVA** et l'avertissement de l'écran d'identité légale le disent ; rien ne vous arrête plus tôt. Quand **Gestion de la TVA** est désactivée, la configuration est masquée mais les taux enregistrés continuent de s'appliquer. | Ajouter le taux sous [TVA](https://fdittgen-png.github.io/deskilo/#/vat) avant la première clôture de mois, et émettre une facture d'essai. |
 | **Paiements en ligne** activé sans prestataire | Vous pouvez l'activer ; le prestataire manquant n'apparaît que comme un élément de la liste de préparation. | Connecter d'abord le prestataire, puis activer. |
 | **Factures** activé sans identité légale | La fonction est active dès le premier jour. La liste de préparation marque l'identité **Nécessaire avant de facturer** et Ce qui vous attend la signale, mais rien ne vous empêche d'inviter des membres et de faire tourner un mois ; le refus arrive au moment de l'émission. | Renseigner l'identité avant de dire aux membres qu'ils seront facturés. |
@@ -2360,7 +2364,7 @@ Vous voulez une courte habitude qui garde l'espace cohérent, en dix minutes à 
 **Étapes**
 
 1. Ouvrez **Mise en place de cet espace**. Chaque domaine indique toujours **Prêt**, ou **Sans objet ici**, ou est mis de côté volontairement.
-2. Ouvrez [Événements](https://fdittgen-png.github.io/deskilo/#/events). **En attente de votre confirmation** est vide ou presque, et aucun membre n'est resté **En attente** plus d'un jour ou deux.
+2. Ouvrez [Événements](https://fdittgen-png.github.io/deskilo/#/events). **À décider** est vide ou presque, et aucun membre n'est resté **En attente** plus d'un jour ou deux.
 3. Recomptez l'équipe. Une personne partie ou mise en pause peut laisser une règle sans assez de validateurs. Voir [Éviter les demandes qui attendent pour toujours](#éviter-les-demandes-qui-attendent-pour-toujours).
 4. Clôturez le mois : les jours de fermeture sont saisis, l'assistant de clôture du mois est passé, les relances de paiement sont parties (automatiquement chaque matin, ou à l'ouverture des Finances là où la base n'a pas de planificateur). Voir [L'assistant de clôture du mois](Guide-utilisateur#lassistant-de-clôture).
 5. Faites l'export des données, et ouvrez **Fonctionnalités** pour vérifier qu'aucun processus ne demande d'attention après les changements du mois.
@@ -2585,7 +2589,7 @@ Vous établissez la première facture, en deux langues, dans l'espace de test, a
 
 **Bon à savoir**
 
-- L'app n'émet aujourd'hui des factures qu'en France et en Allemagne. Elle refuse d'émettre quand un élément essentiel manque et nomme ce qui manque.
+- L'app émet des factures dans les États membres de l'Union européenne, au Royaume-Uni, en Suisse et au Canada ; ailleurs, gardez les relevés ici et émettez les factures en dehors de l'app. Elle refuse d'émettre quand un élément essentiel manque et nomme ce qui manque.
 - Les factures d'un espace de test portent un filigrane qui l'indique.
 
 > **Attention** Après la première facture émise dans l'espace réel, la facture est figée, son numéro ne peut pas être réutilisé et ce mois est verrouillé pour le membre. Les corrections passent par une annulation, un avoir ou un remboursement.

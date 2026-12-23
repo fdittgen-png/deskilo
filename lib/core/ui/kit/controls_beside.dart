@@ -50,6 +50,7 @@ class ControlsBeside extends StatelessWidget {
     required this.controls,
     required this.content,
     this.sideways = false,
+    this.atEnd = false,
   });
 
   /// Names the parts' keys: `<id>-controls` (the column), `<id>-content`.
@@ -60,13 +61,14 @@ class ControlsBeside extends StatelessWidget {
   /// A phone held sideways: the controls take [ControlsBesideMetrics.sidewaysWidth].
   final bool sideways;
 
+  /// The controls stand after the content, at the end of the line: for a page whose content comes first.
+  final bool atEnd;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) => Row(
-      key: ValueKey('$id-beside'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        // Tab walks the controls, then the content.
+    builder: (context, box) {
+      // Tab walks the two columns in the order they are read.
+      final columns = [
         FocusTraversalGroup(
           child: SizedBox(
             width: sideways
@@ -90,7 +92,12 @@ class ControlsBeside extends StatelessWidget {
             child: KeyedSubtree(key: ValueKey('$id-content'), child: content),
           ),
         ),
-      ],
-    ),
+      ];
+      return Row(
+        key: ValueKey('$id-beside'),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: atEnd ? columns.reversed.toList() : columns,
+      );
+    },
   );
 }

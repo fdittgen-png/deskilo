@@ -6,9 +6,12 @@
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/theme/theme_controller.dart';
 import 'package:deskilo/features/events/domain/event_decision.dart';
+import 'package:deskilo/features/events/domain/notification_feed.dart';
 import 'package:deskilo/features/events/domain/validation_policy.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/events/providers/attention_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import '../fake_event_repository.dart';
@@ -82,6 +85,18 @@ class InMemoryThemeStore implements ThemeStore {
   Future<void> write(String? mode) async => this.mode = mode;
 }
 
+/// Unfolds the filter chips of the Alerts, which stand behind one button.
+Future<void> openAlertFilters(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('events-filter-toggle')));
+  await tester.pumpAndSettle();
+}
+
+/// Unfolds the requests that wait for somebody else, closed at first.
+Future<void> openWaitingForOthers(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('events-waiting')));
+  await tester.pumpAndSettle();
+}
+
 Member adminMember(String id) => Member(
       id: id,
       workspaceId: 'ws-1',
@@ -91,6 +106,22 @@ Member adminMember(String id) => Member(
       status: MemberStatus.active,
     );
 
+/// A device that last read the Alerts at a given moment; each category then keeps what is written to it.
+class _SeenStore implements UpdateSeenStore {
+  _SeenStore(String key, DateTime seenUntil)
+    : _value = NotificationCategory.values.any((c) => key.endsWith('_${c.wire}')) ? null : seenUntil.toIso8601String();
+
+  String? _value;
+
+  @override
+  Future<String?> read() async => _value;
+
+  @override
+  Future<void> write(String? value) async => _value = value;
+}
+
+/// Opens the Alerts of a space with [seed] in its feed. With [seenUntil] this device read them last at that moment, so
+/// what came later is new.
 Future<FakeEventRepository> pumpEvents(
   WidgetTester tester, {
   List<WorkspaceEvent> seed = const [],
@@ -98,6 +129,7 @@ Future<FakeEventRepository> pumpEvents(
   List<ValidationPolicy> policies = const [],
   List<Member> otherMembers = const [],
   String? themeMode,
+  DateTime? seenUntil,
 }) async {
   final events = FakeEventRepository()
     ..events.addAll(seed)
@@ -114,6 +146,7 @@ Future<FakeEventRepository> pumpEvents(
           events: events,
           floorPlan: plans,
           workspace: workspace,
+          updateSeenStore: seenUntil == null ? null : (key) => _SeenStore(key, seenUntil),
         ),
         themeStoreProvider
             .overrideWithValue(InMemoryThemeStore(mode: themeMode)),

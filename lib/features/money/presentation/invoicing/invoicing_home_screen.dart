@@ -27,9 +27,11 @@ import '../../../../core/navigation/navigation_style.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/shortcuts/app_shortcuts.dart';
 import '../../../../core/shortcuts/shortcut_scope.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/app_dialog.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_more_menu.dart';
@@ -40,6 +42,7 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/receivables.dart';
 import '../../application/receivables_answers.dart';
 import '../../domain/dunning.dart';
+import '../../providers/customer_rentals_providers.dart';
 import '../../providers/invoice_original_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/recorded_payments_providers.dart';
@@ -47,6 +50,7 @@ import '../e_invoice_identity.dart';
 import '../invoice_actions.dart';
 import '../invoice_original_document.dart';
 import '../widgets/new_invoice_choice.dart';
+import 'customer_rentals_entry.dart';
 import 'invoice_month_flow.dart';
 import 'invoice_page.dart';
 import 'invoicing_customer_actions.dart';
@@ -111,7 +115,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final invoices = ref.watch(invoicesProvider);
+    final invoices = ref.watch(shownInvoicesProvider);
     // #3610 — N: a new invoice; /: the search over the list.
     return ShortcutScope(
       handlers: {
@@ -229,6 +233,12 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     );
   }
 
+  /// While the page is seen, the month still to invoice follows the charges and bookings entered since it was read.
+  void _keepMonthCurrent(String? workspaceId, String? period) {
+    if (workspaceId == null || period == null) return;
+    ref.watch(monthBillsFreshProvider((workspaceId: workspaceId, period: period)));
+  }
+
   Widget _home(BuildContext context, List<Invoice> invoices) {
     // #3680 — while a status read is still running, nothing is counted.
     if (ref.watch(invoicingStatusesWaitingProvider)) return const LoadingView();
@@ -252,17 +262,20 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     final received = ref.watch(receivedPaymentsProvider(window));
     final reader = ref.watch(invoicingReaderProvider);
     final receivables = reader.read(invoices);
+    final rentals = ref.watch(customersWithRentalsDueProvider);
     // Unknown is not none: while the money not assigned is not read, nobody
     // is known to hold any, and nobody is reminded.
     final money = unassignedMoneyKnown(ref.watch(unassignedMoneyProvider));
     final creditsKnown = money != null;
     final holdsUnassigned = money?.holdersAmong(receivables) ?? const {};
     final period = overview.value?.period;
+    _keepMonthCurrent(workspace?.id, period);
     final currency = workspace?.currencyCode ?? '';
     // #3853 — the issued invoices whose original waits to be kept
     final withoutOriginal = ref.watch(invoicesWithoutOriginalProvider).value ?? const <Invoice>[]; // empty-ok: until read, no entry asks to keep originals
     final data = InvoicingHomeData(
       originalsToKeep: withoutOriginal.length,
+      rentals: rentals.settled ?? const [], // empty-ok: a failed read is the named source `rentals`
       receivables: receivables,
       today: today,
       month: format.dates(DateShape.month).format(today),
@@ -291,9 +304,12 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
         if (received.hasError) InvoicingSource.payments,
         // #4414 kept: same; #4946 a member whose preview failed leaves the month's list incomplete: named, retried
         if (overview.hasError || _partial(overview)) InvoicingSource.toInvoice,
+        // #4414 kept: the failed source the banner names
+        if (rentals.hasError) InvoicingSource.rentals,
       },
       holdsUnassigned: holdsUnassigned,
       creditsKnown: creditsKnown,
+      listRead: ref.watch(invoicingListReadProvider),
     );
     final byId = {for (final i in invoices) i.id: i};
     return InvoicingHome(
@@ -317,6 +333,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
           _ => retryInvoicingSource(ref, source),
         },
         onNewInvoice: () => NewInvoiceOpener(ref).open(context),
+        onInvoiceRentals: (id) => openInvoiceOfRentals(context, id),
         onRemind: (id) {
           if (byId[id] case final invoice?) {
             unawaited(remindInvoice(context, ref, invoice));
@@ -324,14 +341,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
         },
         // #3614 — a selection's reminders, one after the other, on the
         // reminder queue and its states.
-        onShareReminders: (ids) => unawaited(
-          _fullScreen(
-            LiveReminderQueue(
-              only: ids,
-              onMatch: CustomerActions(context, ref).paymentsToMatch,
-            ),
-          ),
-        ),
+        onShareReminders: (ids) => unawaited(_openQueue(only: ids)),
       ),
       onDeskOrder: (order) => _deskOrder = order,
     );
@@ -366,16 +376,21 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     }
   }
 
-  /// Full screen, with its own messenger, so what it says is said there.
-  Future<void> _fullScreen(Widget child) => showAppDialog<void>(
+  /// The reminders shared by hand ([only] those selected, when given), the
+  /// customers holding money we have not assigned listed first to match;
+  /// drawn again as the reads change. Full screen, with its own messenger, so
+  /// what it says is said there.
+  Future<void> _openQueue({Set<String>? only}) => showAppDialog<void>(
     context: context,
-    builder: (_) => Dialog.fullscreen(child: ScopedMessenger(child: child)),
-  );
-
-  /// The reminders shared by hand, the customers holding money we have not
-  /// assigned listed first to match; drawn again as the reads change.
-  Future<void> _openQueue() => _fullScreen(
-    LiveReminderQueue(onMatch: CustomerActions(context, ref).paymentsToMatch),
+    builder: (queue) => AppDialog.fullscreen(
+      child: ScopedMessenger(
+        child: LiveReminderQueue(
+          only: only,
+          onMatch: (id) =>
+              unawaited(CustomerPaymentsToMatch.openOver(queue, id)),
+        ),
+      ),
+    ),
   );
 
   /// The month to invoice, full screen with the list the app has today,
@@ -388,7 +403,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
   void _retryToInvoice(AsyncValue<InvoicingOverview> overview) {
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (_partial(overview) && workspace != null) {
-      retryUncheckedPreviews(ref.invalidate, workspace.id, overview.value!);
+      retryUncheckedPreviews(ref.read, ref.invalidate, workspace.id, overview.value!);
     } else {
       ref.invalidate(invoicingOverviewProvider);
     }
@@ -405,7 +420,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     if (overview == null || workspace == null) return;
     await showAppDialog<void>(
       context: context,
-      builder: (_) => Dialog.fullscreen(
+      builder: (_) => AppDialog.fullscreen(
         // Its own messenger: what the month says is said once, here, not
         // also on the home under it.
         child: ScopedMessenger(

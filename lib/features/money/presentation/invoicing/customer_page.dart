@@ -15,7 +15,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/personal_theme.dart';
-import '../../../../core/time/calendar_days.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -28,6 +27,7 @@ import '../../application/payment_candidates.dart';
 import '../../application/receivables.dart';
 import '../../application/receivables_answers.dart';
 import '../../domain/customer_statement.dart';
+import '../../domain/invoice_due.dart';
 import 'invoicing_dates.dart';
 import 'invoicing_words.dart';
 
@@ -47,6 +47,7 @@ class CustomerPage extends StatelessWidget {
     this.onStatementPeriod,
     this.onClose,
     this.notice,
+    this.rentals,
   });
 
   final String customerId;
@@ -74,7 +75,8 @@ class CustomerPage extends StatelessWidget {
         };
 
   /// The payments no invoice has taken, newest first (#3671): each has its
-  /// "Assign to invoices" on the credit line; with [onAssign] null, none.
+  /// "Assign to invoices" on the credit line; with [onAssign] null, none. One
+  /// that waits for an approval has none either: it is only in the amount.
   final List<PaymentLeft> payments;
   final ValueChanged<PaymentLeft>? onAssign;
 
@@ -84,6 +86,9 @@ class CustomerPage extends StatelessWidget {
 
   /// #3913 — a line above the page's figures (what is not known on it).
   final Widget? notice;
+
+  /// What the customer rented and no invoice has taken yet, under the figures.
+  final Widget? rentals;
 
   final VoidCallback? onStatement;
 
@@ -107,10 +112,16 @@ class CustomerPage extends StatelessWidget {
     ).where((r) => r.customerId == customerId).firstOrNull;
     // We do not chase a customer whose money we hold unassigned: while they
     // do (in a currency they have an open invoice in), the page's action is to
-    // match it; Remind stays on the invoice's own page.
+    // match it; Remind stays on the invoice's own page. What waits for an
+    // approval cannot be matched yet, so it counts in the credit shown and
+    // not here (the payments and the credit are both in the ledger's currency).
+    final waiting = creditMinorOf(payments.where((p) => p.waits));
     final holds =
         credit != null &&
-        holdsUnassignedMoney(credit: credit!, customerInvoices: mine);
+        holdsUnassignedMoney(
+          credit: {for (final c in credit!.entries) c.key: c.value - waiting},
+          customerInvoices: mine,
+        );
     final action = holds
         ? InvoiceAction.match
         // Not read yet: who holds money is unknown, so nobody is reminded.
@@ -147,6 +158,7 @@ class CustomerPage extends StatelessWidget {
               children: [
                 ?notice,
                 _owed(context, mine),
+                ?rentals,
                 if (credit case final held? when held.values.any((v) => v > 0))
                   ..._credit(context, held, holds: holds),
                 const SizedBox(height: AppSpacing.md),
@@ -272,8 +284,8 @@ class CustomerPage extends StatelessWidget {
 
   /// Where each open document of [c] stands: money on its way (the invoice
   /// is declared or to match, or its match waits for a second approval) is
-  /// to confirm whatever the due date; the rest is late from its due day or
-  /// not yet due. A credit note is not owed by the customer, nor is what
+  /// to confirm whatever the due date; the rest is late from the day after
+  /// its due day, or not yet due. A credit note is not owed by the customer, nor is what
   /// credit notes cover of an invoice: no bucket.
   Map<OwedBucket, ({int count, int minor})> _bucketsOf(
     StatementCurrency c,
@@ -288,7 +300,7 @@ class CustomerPage extends StatelessWidget {
           line.state == StatementLineState.awaitingApproval ||
               (byId[line.invoiceId]?.paymentPending ?? false)
           ? OwedBucket.toConfirm
-          : due != null && calendarDaysBetween(today, due) <= 0
+          : due != null && isOverdueOn(due, today)
           ? OwedBucket.overdue
           : OwedBucket.notYetDue;
       final b = buckets[bucket] ?? (count: 0, minor: 0);
@@ -328,7 +340,7 @@ class CustomerPage extends StatelessWidget {
               ),
             ),
             if (holds && onAssign != null)
-              for (final p in payments)
+              for (final p in payments.where((p) => !p.waits))
                 Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: TextButton(

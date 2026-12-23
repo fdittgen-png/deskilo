@@ -19,36 +19,20 @@ import '../../core/shortcuts/app_shortcuts.dart';
 import '../../core/shortcuts/shortcut_scope.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock.dart';
-import '../../core/time/day_axis.dart';
-import '../../core/time/work_hours.dart';
-import '../../core/time/workspace_calendar.dart';
-import '../../core/ui/async_read_body.dart';
 import '../../core/ui/calendar/period_button.dart';
 import '../../core/ui/loading_view.dart';
-import '../../features/money/domain/service_item.dart';
-import '../../features/money/providers/money_providers.dart' show allServicesProvider;
-import '../../features/sessions/domain/room_booked_span.dart';
-import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_plan.dart';
-import '../../features/sessions/domain/session_room_reservations.dart';
-import '../../features/sessions/presentation/session_room_hold_sheet.dart';
 import '../../features/sessions/presentation/widgets/session_room_holds.dart';
-import '../../features/sessions/providers/session_plan_providers.dart';
-import '../../features/sessions/providers/session_providers.dart';
-import '../../features/sessions/providers/session_room_reservation_providers.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/screens/inbox_screen.dart' show InboxFace;
 import '../../features/workspace/providers/workspace_providers.dart';
-import '../desk_calendar/desk_calendar.dart' show DeskSpan, DeskView, deskSpanOf, shiftDeskAnchor;
+import '../desk_calendar/desk_calendar.dart' show DeskView, deskSpanOf, shiftDeskAnchor;
 import '../projects_calendar.dart';
 import 'desk_planner.dart';
-import 'desk_planner_draft.dart';
 import 'desk_planner_edits.dart';
-import 'desk_planner_grid.dart';
-import 'planner_column_pick.dart';
-import 'planner_overview.dart';
+import 'desk_planner_week.dart';
 import 'planner_projects_board.dart';
-import 'planner_room_holds.dart';
+import 'planner_reads.dart';
 import 'planner_view_control.dart';
 
 /// The key of the column source choice (rooms, practitioners).
@@ -66,8 +50,8 @@ class DeskPlannerPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final calendar = ref.watch(readyWorkspaceContextProvider)?.calendar;
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    final calendar = plannerCalendarOf(ref, workspaceId);
     if (calendar == null || workspaceId == null) return const LoadingView();
     final today = calendar.dateOf(ref.watch(clockProvider).now());
     final address = DeskPlannerAddress.parse(query, today: today);
@@ -93,7 +77,7 @@ class DeskPlannerPage extends ConsumerWidget {
                   ? const InboxFace(key: ValueKey('calendar-alerts-view'))
                   : plannerProjectsShown(ref, address)
                   ? PlannerProjectsBoard(days: plannerShownDays(address, weekStartOf(ref.watch(appFormatProvider))), calendar: calendar)
-                  : _Week(address: address, calendar: calendar, workspaceId: workspaceId),
+                  : DeskPlannerWeek(address: address, calendar: calendar, workspaceId: workspaceId),
             ),
           ],
         ),
@@ -215,227 +199,6 @@ class _Header extends ConsumerWidget {
     );
   }
 }
-
-class _Week extends ConsumerWidget {
-  const _Week({required this.address, required this.calendar, required this.workspaceId});
-
-  final DeskPlannerAddress address;
-  final WorkspaceCalendar calendar;
-  final String workspaceId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final format = ref.watch(appFormatProvider);
-    final span = deskSpanOf(address.view == PlannerView.month ? DeskView.month : DeskView.week, address.day, weekStartOf(format));
-    DateTime at(DateTime day) => calendar.at(day.year, day.month, day.day);
-    final key = (workspaceId: workspaceId, from: at(span.from), to: at(span.to));
-    final week = ref.watch(sessionPlanWeekProvider(key));
-    final rooms = ref.watch(sessionRoomsProvider(workspaceId));
-    final practitioners = ref.watch(sessionPractitionersProvider(workspaceId));
-    // the default hours draw the week until the business's own are read; the axis widens to hold every session
-    final hours = ref.watch(workHoursProvider).value ?? WorkHours.defaults; // empty-ok: default hours, not an empty list
-    final entries = ref.watch(sessionTimetableProvider(workspaceId));
-    final draft = ref.watch(sessionPlanDraftProvider(workspaceId));
-    final services = ref.watch(allServicesProvider);
-    return switch ((week, rooms, practitioners)) {
-      (AsyncData(value: final sessions), AsyncData(value: final rooms), AsyncData(value: final practitioners)) =>
-        _loaded(
-          context,
-          ref,
-          span,
-          (
-            sessions: sessions,
-            rooms: rooms,
-            practitioners: practitioners,
-            // #4690: no booked room until read, and none for whoever may not read them
-            booked: address.view == PlannerView.month || address.view == PlannerView.agenda ? const [] : ref.watch(roomBookedSpansProvider(key)).value ?? const [], // empty-ok: shown once read
-          ),
-          hours,
-          (
-            // the timetable and the draft read for editing: until they are, the week is read only
-            entries: {for (final e in entries.value ?? const <TimetableEntry>[]) e.id: e}, // empty-ok: read only until read
-            draft: draft.value,
-            ready: entries.hasValue && draft.hasValue,
-            services: {for (final s in services.value ?? const <ServiceItem>[]) s.id: s.name}, // empty-ok: a name shows once read
-          ),
-        ),
-      (AsyncError(:final error), _, _) || (_, AsyncError(:final error), _) || (_, _, AsyncError(:final error)) =>
-        ReadFailureBanner(
-          error: error,
-          onRetry: () => ref
-            ..invalidate(sessionPlanWeekProvider(key))
-            ..invalidate(sessionRoomsProvider(workspaceId))
-            ..invalidate(sessionPractitionersProvider(workspaceId)),
-        ),
-      _ => const LoadingView(),
-    };
-  }
-
-  Widget _loaded(BuildContext context, WidgetRef ref, DeskSpan span, _Read read, WorkHours hours, _Editing editing) {
-    final columns = planColumnsOf(
-      address.columns,
-      rooms: read.rooms,
-      practitioners: read.practitioners,
-      sessions: read.sessions,
-    );
-    if (columns.isEmpty) {
-      return Center(child: Text(context.l10n.sessionPlannerEmpty, key: const ValueKey('planner-empty')));
-    }
-    final days = [for (var d = span.from; d.isBefore(span.to); d = DateTime(d.year, d.month, d.day + 1)) d];
-    final source = address.columns;
-    final roomNames = {for (final r in read.rooms) r.id: r.name};
-    final practitionerNames = {for (final p in read.practitioners) p.id: p.displayName};
-    final online = context.l10n.sessionPlannerOnline;
-    void openDay(DateTime day) => context.go(address.copyWith(view: PlannerView.day, day: day).location);
-    if (address.view == PlannerView.month || address.view == PlannerView.agenda) {
-      return PlannerOverview(
-        month: address.view == PlannerView.month,
-        anchor: address.day,
-        today: calendar.dateOf(ref.watch(clockProvider).now()),
-        sessions: read.sessions,
-        dayOf: calendar.dateOf,
-        open: openDay,
-        details: (s) => [
-          if (s.roomId == null) online else ?roomNames[s.roomId],
-          ?practitionerNames[s.practitionerId],
-        ].join(' · '),
-      );
-    }
-    final heldWeek = roomHoldWeek(workspaceId, span.from);
-    final holds = ref.watch(sessionRoomHoldsProvider(heldWeek));
-    // Focus one day without narrowing the week available to the move and copy commands.
-    final visible = address.view == PlannerView.day ? [address.day] : days;
-    Widget gridOf(List<PlanColumn> shown) => DeskPlannerGrid(
-      days: visible,
-      onDay: openDay,
-      focusDay: address.day,
-      axes: _axes(visible, read.sessions, hours, holds.value ?? const []), // empty-ok: a failed read is said above
-      columns: shown,
-      source: source,
-      sessions: read.sessions,
-      roomBooked: read.booked,
-      held: (
-        holds: holds.value ?? const [], // empty-ok: a failed read is said above
-        onOpen: (h) => RoomHoldSheet.open(context, ref, workspaceId: workspaceId, hold: h),
-      ),
-      dayOf: calendar.dateOf,
-      otherName: (s) => switch (source) {
-        PlanColumnSource.rooms => practitionerNames[s.practitionerId] ?? '',
-        PlanColumnSource.practitioners => s.roomId == null ? online : roomNames[s.roomId] ?? '',
-      },
-      actions: !editing.ready
-          ? null
-          : PlannerEditor(
-              context: context,
-              ref: ref,
-              workspaceId: workspaceId,
-              week: (
-                days: days,
-                rooms: read.rooms,
-                practitioners: read.practitioners,
-                source: source,
-                minuteOf: _minuteOf,
-                dateOf: calendar.dateOf,
-              ),
-              entries: editing.entries,
-            ).actions,
-    );
-    // #4837 -- a week of every column that does not fit shows one at a time, picked above the grid
-    final board = PlannerColumnsBoard(
-      columns: columns,
-      focus: address.focus,
-      days: visible.length,
-      load: plannerColumnLoad(read.sessions.where((s) => visible.contains(calendar.dateOf(s.startsAt))), source),
-      grid: gridOf,
-      onPick: (f) => context.go(address.copyWith(focus: () => f).location),
-    );
-    // rooms whose holds could not be read are not shown as free: the failure stands above them, with Try again
-    final grid = !holds.hasError
-        ? board
-        : Column(children: [
-            ReadFailureBanner(error: holds.error!, onRetry: () => ref.invalidate(sessionRoomHoldsProvider(heldWeek))),
-            Expanded(child: board),
-          ]);
-    if (!editing.ready) return grid;
-    final words = PlanChangeWords(
-      l10n: context.l10n,
-      format: businessClockFormatOf(context),
-      services: editing.services,
-      entries: editing.entries,
-    );
-    final panel = PlannerDraftPanel(
-      workspaceId: workspaceId,
-      draft: editing.draft,
-      words: words,
-      published: plannerPublishedOn(read.sessions, visible, calendar.dateOf),
-      sessions: read.sessions,
-      copy: (
-        from: calendar.at(span.from.year, span.from.month, span.from.day - DateTime.daysPerWeek),
-        to: calendar.at(span.from.year, span.from.month, span.from.day),
-        entries: editing.entries.values.toList(),
-        wall: (dateOf: calendar.dateOf, minuteOf: _minuteOf),
-      ),
-    );
-    if (editing.draft?.changes.isEmpty ?? true) {
-      return Column(children: [Expanded(child: grid), panel]);
-    }
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [Expanded(child: grid), panel],
-    );
-  }
-
-  /// The minutes past midnight of [instant] on the business's clock.
-  int _minuteOf(DateTime instant) {
-    final wall = calendar.wall(instant);
-    return wall.hour * Duration.minutesPerHour + wall.minute;
-  }
-
-  /// Each day's axis over the open hours, widened to hold every session of the week and every room held on the days shown,
-  /// so one outside them is drawn rather than dropped.
-  List<DayAxis> _axes(List<DateTime> days, List<PlannedSession> sessions, WorkHours hours, List<RoomHold> holds) {
-    var start = hours.startMinutes;
-    var end = hours.endMinutes;
-    for (final s in sessions) {
-      final to = calendar.wall(s.endsAt);
-      final fromMinutes = calendar.wall(s.startsAt).hour * Duration.minutesPerHour;
-      final toMinutes = calendar.dateOf(s.endsAt) == calendar.dateOf(s.startsAt)
-          ? (to.hour + (to.minute > 0 ? 1 : 0)) * Duration.minutesPerHour
-          : Duration.minutesPerDay;
-      if (fromMinutes < start) start = fromMinutes;
-      if (toMinutes > end) end = toMinutes;
-    }
-    if (plannerHoldMinutes(holds, days, calendar) case final h?) {
-      if (h.start < start) start = h.start;
-      if (h.end > end) end = h.end;
-    }
-    return [
-      for (final d in days)
-        buildDayAxis(
-          calendar.location,
-          d,
-          startMinutes: start,
-          endMinutes: end > Duration.minutesPerDay ? Duration.minutesPerDay : end,
-        ),
-    ];
-  }
-}
-
-/// The week as read: its sessions, the business's rooms and practitioners.
-typedef _Read = ({
-  List<PlannedSession> sessions,
-  List<SessionRoom> rooms,
-  List<SessionPractitioner> practitioners,
-  List<RoomBookedSpan> booked,
-});
-
-/// What editing the week reads beside it: the timetable's entries by id, the business's draft, the service names.
-typedef _Editing = ({
-  Map<String, TimetableEntry> entries,
-  SessionChangeSet? draft,
-  bool ready,
-  Map<String, String> services,
-});
 
 /// The places-or-sessions switch at the head of either board, when the business has both.
 class CalendarBoardSwitch extends StatelessWidget {

@@ -9,9 +9,9 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/status_colors.dart';
 import '../../../../core/ui/calendar/calendar_group_style.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../events/domain/workspace_event.dart';
 import '../../../events/presentation/event_labels.dart';
-import '../../../workspace/domain/member_note_refs.dart';
+import '../../../events/providers/waiting_bookings.dart';
+import '../../../workspace/providers/recorded_note_words.dart';
 import 'calendar_booking_title.dart';
 
 /// One row of the hub's feed (#718): kind icon, what, who, when, and a
@@ -44,7 +44,7 @@ class CalendarItemRow extends ConsumerWidget {
     final title = switch (item.kind) {
       CalendarKind.message => item.body.isEmpty
           ? item.title
-          : notePlainText(item.body),
+          : ref.watch(notePlainTextShownProvider)(item.body),
       CalendarKind.event => _eventTitle(l10n, item),
       // #843 — the same `type.action` shape, so a decision reads like
       // the alert it decided: "Expense · validated".
@@ -90,7 +90,7 @@ class CalendarItemRow extends ConsumerWidget {
         [
           time,
           if (memberName.isNotEmpty) memberName,
-          ?_statusLabel(l10n, item),
+          ?_statusLabel(l10n, item, ref.watch(waitingBookingIdsProvider)),
         ].join(' · '),
       ),
       trailing: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -143,10 +143,15 @@ class CalendarItemRow extends ConsumerWidget {
 
   /// A status worth a word: what still waits or was refused. "applied"
   /// and "confirmed" are the normal course and say nothing.
-  String? _statusLabel(AppLocalizations l10n, CalendarItem item) {
+  String? _statusLabel(AppLocalizations l10n, CalendarItem item, Set<String> waiting) {
     if (item.kind == CalendarKind.reservation) {
       final words = l10n;
       return switch (item.bookingState) {
+        CalendarBookingState.reserved when switch (item.link) {
+            ReservationLink(:final id) => waiting.contains(id),
+            _ => false,
+          } =>
+          words.eventOutcomePending,
         CalendarBookingState.reserved => words.a11ySeatReserved,
         CalendarBookingState.checkedIn => words.a11ySeatOccupied,
         CalendarBookingState.completed => words.gettingStartedStateCompleted,

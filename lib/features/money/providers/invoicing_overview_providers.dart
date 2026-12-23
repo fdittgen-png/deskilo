@@ -1,18 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4718 -- the invoicing hub's overview: what to invoice for the month before, and what is still open.
+import 'dart:async';
+
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider, WidgetRef;
 import 'package:meta/meta.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/text/collation.dart';
 import '../../../core/time/clock.dart';
-import '../../../core/trace/trace_logger.dart';
 import '../domain/invoicing_wizard.dart';
 import 'invoice_book_providers.dart';
-import 'money_queries_providers.dart';
 import 'money_workspace_seam.dart';
+import 'month_bills_provider.dart';
+import 'recorded_invoices.dart';
 
 part 'invoicing_overview_providers.g.dart';
 
@@ -38,10 +41,6 @@ typedef InvoicingOverview = ({
   Set<String> unchecked,
 });
 
-/// #4946 -- how many previews are read at once: a business of 250 members is read eight at a time, not 250 at once.
-@visibleForTesting
-const previewConcurrency = 8;
-
 /// yyyy-MM of the month BEFORE [now] — the natural billing moment: a
 /// completed month whose positions no longer move.
 String previousPeriodOf(DateTime now) {
@@ -58,15 +57,15 @@ String previousPeriodOf(DateTime now) {
 ///    as outstanding. Legacy invoices without a period fall back to
 ///    their stored total.
 ///
-/// Derivations run in parallel; the provider re-evaluates when the
-/// archive changes (issue/void/replace all invalidate invoicesProvider).
+/// The provider re-evaluates when the archive changes (issue/void/replace
+/// all invalidate invoicesProvider); the bills come from [MonthBills].
 @Riverpod(keepAlive: true)
 Future<InvoicingOverview> invoicingOverview(Ref ref) async {
   // #4949 -- the month to close is the one before the BUSINESS's today (its own calendar, not the device's), and the
   // overview is read again at the business's midnight and on resume (businessDateOfProvider renews then).
   final today = ref.watch(businessDateOfProvider)(ref.read(clockProvider).now());
   final workspaceId = await currentWorkspaceId(ref);
-  final invoices = await ref.watch(invoicesProvider.future);
+  final invoices = await ref.watch(shownInvoicesReadProvider);
   if (workspaceId == null) {
     return (
       period: previousPeriodOf(today),
@@ -85,15 +84,18 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
     for (final invoice in invoices) ?invoice.replacesInvoiceId,
   };
 
-  // #4946 -- each member's month is read once and kept (memberMonthPreview): a retry reads only the failed ones again.
-  // Read, not watched (past the awaits above): the archive both depend on is watched here, and Try again invalidates
-  // this overview with the members it reads again.
-  Future<MemberMonthPreview> previewOf(Member member) =>
-      ref.read(memberMonthPreviewProvider(workspaceId, period, member.id).future);
-  ToInvoiceEntry entryOf(Member member, ({int totalCents, InvoiceKind kind}) line) =>
-      (memberId: member.id, name: names[member.id] ?? '', totalCents: line.totalCents, kind: line.kind);
-
-  final (:toInvoice, :unchecked) = await _previewAll(members, previewOf, entryOf);
+  // The bills are kept per person (MonthBills): only the people of whom something is left to invoice and whose bill is
+  // not known are asked, in one request. Read, not watched (past the awaits above): the archive is watched here, and
+  // whoever drops a kept bill reads this overview again.
+  final bills = await ref.read(monthBillsProvider(workspaceId, period).notifier).read({
+    for (final m in members) m.id: remainingKindOf(invoices, m.id, period),
+  });
+  // #4946 -- a person whose bill could not be read is named, never taken for one with nothing to bill.
+  final unchecked = {for (final MapEntry(key: id, value: bill) in bills.entries) if (!bill.checked) id};
+  final toInvoice = [
+    for (final MapEntry(key: id, value: bill) in bills.entries)
+      if (bill.line case final line?) (memberId: id, name: names[id] ?? '', totalCents: line.totalCents, kind: line.kind),
+  ]..sort((a, b) => compareNames(a.name, b.name));
 
   // 0067/#504 — the lifecycle is EXPLICIT: an invoice stays open until
   // FULLY settled. A pending match awaits its quorum here; a standing
@@ -121,81 +123,65 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
   return (period: period, toInvoice: toInvoice, open: open, unchecked: unchecked);
 }
 
-/// #4946 -- every member's entry, [previewConcurrency] at a time: a member whose preview fails does not sink the hub,
-/// and is listed in `unchecked`, never read as a member with nothing to bill.
-Future<({List<ToInvoiceEntry> toInvoice, Set<String> unchecked})> _previewAll(
-  List<Member> members,
-  Future<MemberMonthPreview> Function(Member member) previewOf,
-  ToInvoiceEntry Function(Member member, ({int totalCents, InvoiceKind kind}) line) entryOf,
-) async {
-  final toInvoice = <ToInvoiceEntry>[];
-  final unchecked = <String>{};
-  for (var at = 0; at < members.length; at += previewConcurrency) {
-    final batch = members.skip(at).take(previewConcurrency).toList();
-    final outcomes = await Future.wait([for (final member in batch) previewOf(member)]);
-    for (final (i, preview) in outcomes.indexed) {
-      switch (preview) {
-        case _MonthPreviewFailed():
-          unchecked.add(batch[i].id);
-        case _MonthPreviewRead(:final line?):
-          toInvoice.add(entryOf(batch[i], line));
-        case _MonthPreviewRead():
-          break;
-      }
-    }
-  }
-  return (toInvoice: toInvoice..sort((a, b) => compareNames(a.name, b.name)), unchecked: unchecked);
-}
-
-/// #4946 -- one member's month, as its preview read it: what is still to invoice of it (null: nothing), or a failed
-/// read. Never thrown: a failure is kept as an answer, so it is not retried behind the person's back and a retry reads
-/// it, and only it, again.
-sealed class MemberMonthPreview {
-  const MemberMonthPreview();
-}
-
-/// The preview answered: [line] is what of the month is still to invoice, or null when nothing is.
-final class _MonthPreviewRead extends MemberMonthPreview {
-  const _MonthPreviewRead(this.line);
-  final ({int totalCents, InvoiceKind kind})? line;
-}
-
-/// The preview failed (a timeout, a malformed answer, a refusal): the member is unchecked, never "nothing to bill".
-final class _MonthPreviewFailed extends MemberMonthPreview {
-  const _MonthPreviewFailed();
-}
-
-/// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until the archive changes or a retry invalidates
-/// it: keyed by the workspace, so a read of another workspace never answers this one.
-/// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
-/// usage, and never proposes the subscription again.
-@Riverpod(keepAlive: true)
-Future<MemberMonthPreview> memberMonthPreview(Ref ref, String workspaceId, String period, String memberId) async {
-  final invoices = await ref.watch(invoicesProvider.future);
-  final kind = remainingKindOf(invoices, memberId, period);
-  if (kind == null) return const _MonthPreviewRead(null);
-  try {
-    final preview =
-        await ref.read(invoiceQueriesProvider).previewInvoice(workspaceId: workspaceId, memberId: memberId, period: period);
-    final lines = [for (final l in preview.lines) if (lineBelongsTo(l, kind)) l];
-    if (lines.isEmpty) return const _MonthPreviewRead(null);
-    return _MonthPreviewRead((
-      totalCents: kind == InvoiceKind.full
-          ? preview.totalCents
-          : lines.fold<int>(0, (sum, l) => sum + l.amountCents + l.taxCents),
-      kind: kind,
-    ));
-  } on Object catch (e, st) {
-    TraceLogger.instance.warn('invoicing', 'overview: a member\'s preview failed', error: e, stackTrace: st);
-    return const _MonthPreviewFailed();
-  }
-}
+/// Reads a provider once, as a widget and a container both offer it.
+typedef ReadOnce = T Function<T>(ProviderListenable<T> provider);
 
 /// #4946 -- Try again on an incomplete month: reads again only the members [overview] could not read, in
-/// [workspaceId]; those already read keep their answer.
-void retryUncheckedPreviews(void Function(ProviderOrFamily) invalidate, String workspaceId, InvoicingOverview overview) {
-  for (final id in overview.unchecked) {
-    invalidate(memberMonthPreviewProvider(workspaceId, overview.period, id));
-  }
+/// [workspaceId], in one request; those already read keep their answer.
+void retryUncheckedPreviews(
+  ReadOnce read,
+  void Function(ProviderOrFamily) invalidate,
+  String workspaceId,
+  InvoicingOverview overview,
+) {
+  read(monthBillsProvider(workspaceId, overview.period).notifier).forget(overview.unchecked);
   invalidate(invoicingOverviewProvider);
 }
+
+/// The overview as it stands now, with the bills of [memberIds] for [period] asked again although they are kept: at the
+/// moment they are issued, a charge entered since the review must be seen. One of them that cannot be read fails the
+/// whole read, so it never passes for a month that changed.
+Future<InvoicingOverview> overviewAtIssue(WidgetRef ref, String workspaceId, String period, List<String> memberIds) async {
+  ref.read(monthBillsProvider(workspaceId, period).notifier).forget(memberIds);
+  ref.invalidate(invoicingOverviewProvider);
+  final now = await ref.read(invoicingOverviewProvider.future);
+  if (memberIds.any(now.unchecked.contains)) throw StateError('a bill of the month was not read');
+  return now;
+}
+
+/// The least time between two requests for a month whose page is open. A desk where people book all day changes a bill
+/// every few seconds, and the page is right to be half a minute behind it; what is issued is read again at that moment.
+@visibleForTesting
+const monthBillsRest = Duration(seconds: 30);
+
+/// Keeps the month current while a page that shows it is open: once an entry of an account or a booking changed after
+/// its bills were read, they are asked for again, at once when the last request is [monthBillsRest] old and otherwise
+/// when it will be. The number in the menu does not listen here, so it asks for nothing.
+final monthBillsFreshProvider = Provider.autoDispose.family<void, ({String workspaceId, String period})>((ref, month) {
+  final sign = ref.watch(billedChangeProvider);
+  final bills = monthBillsProvider(month.workspaceId, month.period);
+  Timer? due;
+  void look() {
+    due?.cancel();
+    final kept = ref.read(bills);
+    final askedAt = kept.askedAt;
+    if (askedAt == null || !kept.changedSince(sign)) return;
+    final left = monthBillsRest - ref.read(clockProvider).now().difference(askedAt);
+    // Never during a build, which may not change another provider: a timer even when the time has come.
+    due = Timer(left.isNegative ? Duration.zero : left, () {
+      ref.read(bills.notifier).forgetChanged();
+      ref.invalidate(invoicingOverviewProvider);
+    });
+  }
+
+  // A page under another one or on another tab is not read: it asks when it is seen again. The timer is for the callback,
+  // in which no provider may be read.
+  ref
+    ..onCancel(() => due?.cancel())
+    ..onResume(() {
+      due?.cancel();
+      due = Timer(Duration.zero, look);
+    })
+    ..onDispose(() => due?.cancel());
+  look();
+}, name: 'monthBillsFreshProvider');

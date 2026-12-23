@@ -242,7 +242,7 @@ Fa 45 − 4 + 4 = 45 funzionalità attive. Il modello non porta alcuna identità
 
 **Destinatari:** Proprietario
 
-Affitta scrivanie ai membri e invia loro fatture ogni mese, in Francia o in Germania. Non esiste un modello già pronto, quindi questo profilo è un elenco di ciò che aggiungere all’insieme Essenziale, in quest’ordine. Tutto dipende a catena da **Scheda Finanze** e **Fatture**, che sono già attive.
+Affitta scrivanie ai membri e invia loro fatture ogni mese, in un paese per cui l’app emette fatture. Non esiste un modello già pronto, quindi questo profilo è un elenco di ciò che aggiungere all’insieme Essenziale, in quest’ordine. Tutto dipende a catena da **Scheda Finanze** e **Fatture**, che sono già attive.
 
 | N. | Attivi | Perché | Richiede |
 |---|---|---|---|
@@ -268,7 +268,7 @@ Poi aggiunga solo ciò che la riguarda:
 **Da sapere**
 
 - Prima della prima fattura, completi la sua identità legale e l’IVA. Veda [Identità legale e fatturazione](help:setup.money.identity).
-- L’emissione qui funziona solo per gli spazi in Francia e in Germania.
+- L’emissione qui funziona per gli spazi negli Stati membri dell’Unione europea, nel Regno Unito, in Svizzera e in Canada. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. Altrove conservi qui gli estratti conto ed emetta le fatture fuori dall’app.
 - Attivi queste funzionalità una alla volta ed emetta prima una fattura di prova in uno spazio di prova. Veda [L’ordine in cui attivare le cose](help:setup.features.order).
 
 **Vedi anche:** [Denaro e fatturazione](help:setup.money.overview) · [Partire da un modello o da zero](help:setup.before.template)
@@ -380,7 +380,7 @@ L’app ha dei controlli per alcune contraddizioni e nessuno per altre. Nella ta
 | Se ha… | Controllo nell’app | Lacuna che resta |
 |---|---|---|
 | **Fatture** attive, nessuna identità legale | L’emissione viene rifiutata, con **Completi questi dati prima dell'emissione** che elenca l’indirizzo mancante, il numero di partita IVA e così via. La necessità compare anche in **Configurazione di questo spazio**, come **L'identità legale e l'indirizzo dello spazio**, **Necessario prima di fatturare**, e nella Sua posta. | La funzionalità è attiva dal primo giorno, quindi nulla impedisce di invitare i membri e di gestire un mese prima che esista l’identità. |
-| Un paese diverso da Francia o Germania | L’emissione dice che il paese «deve essere Francia o Germania per emettere qui». | Nulla la avvisa quando sceglie il paese o attiva la fatturazione. |
+| Un paese fuori dall’Unione europea, dal Regno Unito, dalla Svizzera e dal Canada | L’emissione dice che il paese «deve essere uno Stato membro dell’Unione europea, il Regno Unito, la Svizzera o il Canada per emettere qui». Conservi qui gli estratti conto ed emetta le fatture fuori dall’app. | Nulla la avvisa quando sceglie il paese o attiva la fatturazione. |
 | Registrato ai fini IVA, nessuna aliquota in vigore | L’emissione viene rifiutata finché non è in vigore un’aliquota predefinita. La descrizione di **Gestione IVA** e l’avviso nella schermata dell’identità legale lo dicono. | Con **Gestione IVA** disattivata, la configurazione è nascosta mentre le aliquote memorizzate continuano ad applicarsi. Controlli le aliquote dopo averla disattivata. |
 | **Pagamenti online** attivi, nessun fornitore | Un nuovo pagamento online viene rifiutato quando la funzionalità è disattivata; il fornitore mancante compare in **Configurazione di questo spazio**. | Può attivarla senza un fornitore. Lo colleghi prima: [Fornitore di pagamenti](help:user.money.payments.provider). |
 | **Modalità chiosco** attiva, nessun badge e nessun membro chiosco | **Badge RFID / NFC**, **Badge QR**, **Foto dei membri al chiosco** e **Accedi con un badge** non possono essere attivi senza di essa. | Nulla verifica che esista un membro chiosco o che sia stato emesso un badge. Veda [Gestire un tablet a muro](help:user.kiosk.mode). |
@@ -433,7 +433,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 
 | Funzionalità | Che cosa aggiunge per i membri | Di che cosa ha bisogno | Chi configura |
 |---|---|---|---|
-| **Sedi** | Più indirizzi, ciascuno con la propria registrazione. | Almeno una sede | Proprietario |
+| **Sedi** | Più indirizzi, ciascuno con la propria registrazione, con o senza posti. | Almeno una sede | Proprietario |
 | **Eliminare spazi con cronologia** | I proprietari possono eliminare un posto che ha prenotazioni passate. | | Nessuno |
 | **Gli admin possono bloccare i posti** | Posti segnati come non prenotabili per manutenzione. | | Proprietario |
 | **Orari di lavoro** | La giornata lavorativa e la prenotazione a orario esatto. | | Proprietario |

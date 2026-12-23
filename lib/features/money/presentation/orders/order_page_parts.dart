@@ -25,12 +25,13 @@ import '../quotes/quote_text.dart';
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart' show savedLinePriceFacts;
 import '../widgets/document_handover_lines.dart';
+import 'order_contact_field.dart' show orderContactLine, shownOrderContact;
 import 'order_dates_parts.dart';
 import 'order_text.dart';
 
 /// Who ordered, how much it comes to once confirmed, and where it stands: the
 /// state is said here and nowhere else on the page.
-class OrderSummaryCard extends StatelessWidget {
+class OrderSummaryCard extends ConsumerWidget {
   const OrderSummaryCard({super.key, required this.order, this.customer});
 
   final CustomerOrder order;
@@ -39,7 +40,7 @@ class OrderSummaryCard extends StatelessWidget {
   final String? customer;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final quiet = TextStyle(color: theme.colorScheme.onSurfaceVariant);
@@ -94,16 +95,15 @@ class OrderSummaryCard extends StatelessWidget {
                 style: quiet,
               ),
             // the person to talk to at the customer, as the revision shown copied them
-            if (shown.header.contact case final contact?)
+            if (shownOrderContact(ref, shown.header.contact) case final contact?)
               Text(
-                l10n.orderContactLine(
-                  [contact.name, contact.email, contact.phone].where((p) => p.isNotEmpty).join(' · '),
-                ),
+                orderContactLine(l10n, contact),
                 key: const ValueKey('order-contact'),
                 style: quiet,
               ),
             // how the goods change hands and where they go, as the revision shown says it
             DocumentHandoverLines(
+              subjectId: order.subjectId,
               handover: shown.header.handover,
               taxPlaceWarning: shown.taxPlaceWarning,
               lines: shown.lines,

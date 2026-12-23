@@ -24,7 +24,9 @@ import 'package:timezone/timezone.dart' as tz;
 /// 11th in Los Angeles.
 final _justAfterZurichMidnight = DateTime.utc(2026, 11, 11, 23, 30);
 
-FinanceInvoice _invoice(String? zone, {String dueOn = '2026-11-12'}) =>
+/// An open invoice of a business in [zone], due on the 11th: the day that is
+/// over in Zurich and still runs in Los Angeles.
+FinanceInvoice _invoice(String? zone, {String dueOn = '2026-11-11'}) =>
     FinanceInvoice.fromJson({
       'id': 'inv-$zone',
       'workspace_id': 'ws-$zone',
@@ -67,16 +69,17 @@ void main() {
   tearDown(WorkspaceTime.reset);
 
   group('overdue is the issuing business\'s day', () {
-    test('due on the 12th: late in Zurich, not yet in Los Angeles', () {
-      expect(_invoice('Europe/Zurich').overdueAt(_justAfterZurichMidnight),
-          isTrue);
-      expect(
-          _invoice('America/Los_Angeles').overdueAt(_justAfterZurichMidnight),
-          isFalse);
+    test('due on the 11th: late in Zurich, due today in Los Angeles', () {
+      final zurich = _invoice('Europe/Zurich');
+      expect(zurich.overdueAt(_justAfterZurichMidnight), isTrue);
+      expect(zurich.dueTodayAt(_justAfterZurichMidnight), isFalse);
+      final la = _invoice('America/Los_Angeles');
+      expect(la.overdueAt(_justAfterZurichMidnight), isFalse);
+      expect(la.dueTodayAt(_justAfterZurichMidnight), isTrue);
     });
 
     test('a frozen due date stays the date it is', () {
-      expect(_invoice('Europe/Zurich').dueOn, DateTime(2026, 11, 12));
+      expect(_invoice('Europe/Zurich').dueOn, DateTime(2026, 11, 11));
     });
 
     test('no zone: never claimed late, and said to be unknown', () {
@@ -92,14 +95,14 @@ void main() {
           isFalse);
     });
 
-    test('the first reminder is due on the business\'s due day', () {
+    test('the first reminder is due the day after the business\'s due day', () {
       int? level(DateTime today) => dueReminderLevel(
             issuedAt: DateTime.utc(2026, 10, 13, 9),
             reminderCount: 0,
-            lastReminderAt: null,
+            lastReminderOn: null,
             rules: DunningRules.defaults,
             at: (now: _justAfterZurichMidnight, today: today),
-            dueOn: DateTime(2026, 11, 12),
+            dueOn: DateTime(2026, 11, 11),
           );
       final zurich = businessTodayAt(_justAfterZurichMidnight, 'Europe/Zurich');
       final la =
@@ -146,15 +149,19 @@ void main() {
     // Kept read, as the screen keeps it.
     container.listen(financeOverviewProvider, (_, _) {});
     await container.read(financeOverviewProvider.future);
-    final late = <bool>[];
-    container.listen(financeNowProvider,
-        (_, now) => late.add(overview.invoices.single.overdueAt(now)),
-        fireImmediately: true);
+    final late = <bool>[], dueToday = <bool>[];
+    container.listen(financeNowProvider, (_, now) {
+      late.add(overview.invoices.single.overdueAt(now));
+      dueToday.add(overview.invoices.single.dueTodayAt(now));
+    }, fireImmediately: true);
+    // The last second of the due day.
     expect(late, [false]);
+    expect(dueToday, [true]);
 
     clock.instant = DateTime.utc(2026, 11, 11, 23);
     scheduler.fires[DateTime.utc(2026, 11, 11, 23)]!();
     container.read(financeNowProvider);
     expect(late, [false, true]);
+    expect(dueToday, [true, false]);
   });
 }

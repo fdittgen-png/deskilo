@@ -66,7 +66,7 @@ class QuotePrint {
     if (revision == null) return;
     await readDocumentPolicies(ref); // #3742 — the template and rules, read
     final customers = await ref.read(
-      billingCustomersProvider(workspaceId).future,
+      billingCustomersAsSentProvider((workspaceId: workspaceId, oneTime: false)).future,
     );
     if (!context.mounted) return;
     // A customer has no language here: the quote is written in the business's

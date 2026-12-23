@@ -28,7 +28,7 @@
   "@projectsNew": {
     "description": "Button that opens the editor of a new project."
   },
-  "projectsScheduleEvent": "Schedule event",
+  "projectsScheduleEvent": "New event",
   "@projectsScheduleEvent": {
     "description": "Button that opens the editor of a scheduled event on a project."
   },
@@ -43,42 +43,6 @@
   "projectsColPeriod": "Period",
   "@projectsColPeriod": {
     "description": "Column of the projects table: the project's start and end."
-  },
-  "projectsListLine": "{category} · {customer} · {starts} → {ends}",
-  "@projectsListLine": {
-    "description": "A project's line in the list: its category, customer and period.",
-    "placeholders": {
-      "category": {
-        "type": "String"
-      },
-      "customer": {
-        "type": "String"
-      },
-      "starts": {
-        "type": "String"
-      },
-      "ends": {
-        "type": "String"
-      }
-    }
-  },
-  "projectsHeaderLine": "{customer} · {category} · {starts} → {ends}",
-  "@projectsHeaderLine": {
-    "description": "Line under an open project's title: its customer, category and period.",
-    "placeholders": {
-      "customer": {
-        "type": "String"
-      },
-      "category": {
-        "type": "String"
-      },
-      "starts": {
-        "type": "String"
-      },
-      "ends": {
-        "type": "String"
-      }
-    }
   },
   "projectsNoValue": "—",
   "@projectsNoValue": {
@@ -139,10 +103,6 @@
   "@projectsKindPurchase": {
     "description": "Kind of project entry: a purchase from a supplier."
   },
-  "projectsKindPartner": "Partner",
-  "@projectsKindPartner": {
-    "description": "Kind of project entry: a partner (supplier) working on the project."
-  },
   "projectsEntryTitle": "{kind} · {label}",
   "@projectsEntryTitle": {
     "description": "Title of a project entry: its kind and its name.",
@@ -151,30 +111,6 @@
         "type": "String"
       },
       "label": {
-        "type": "String"
-      }
-    }
-  },
-  "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nNet sale {sale} · Gross cost {cost}",
-  "@projectsEntryLine": {
-    "description": "Details of a project entry: day, time, minutes and supplier, then its net sale and gross cost on a second line.",
-    "placeholders": {
-      "day": {
-        "type": "String"
-      },
-      "clock": {
-        "type": "String"
-      },
-      "minutes": {
-        "type": "String"
-      },
-      "supplier": {
-        "type": "String"
-      },
-      "sale": {
-        "type": "String"
-      },
-      "cost": {
         "type": "String"
       }
     }
@@ -235,18 +171,6 @@
   "@projectsFieldName": {
     "description": "Label of the field naming a project or a project entry."
   },
-  "projectsFieldBudget": "Net sales budget (optional)",
-  "@projectsFieldBudget": {
-    "description": "Label of a project's optional net sales budget field."
-  },
-  "projectsFieldDurationUnit": "Duration unit",
-  "@projectsFieldDurationUnit": {
-    "description": "Label of the picker of the unit a project's length is given in."
-  },
-  "projectsUnitHours": "Hours",
-  "@projectsUnitHours": {
-    "description": "Unit of a project's length: hours."
-  },
   "projectsUnitWeeks": "Weeks",
   "@projectsUnitWeeks": {
     "description": "Unit of a project's length: weeks."
@@ -255,21 +179,9 @@
   "@projectsUnitMonths": {
     "description": "Unit of a project's length: months."
   },
-  "projectsFieldDuration": "Duration (optional)",
-  "@projectsFieldDuration": {
-    "description": "Label of a project's optional length field, in the chosen unit."
-  },
   "projectsFieldEnd": "End",
   "@projectsFieldEnd": {
     "description": "Label of a project's last-day field."
-  },
-  "projectsEndHelper": "Optional: a duration, when given, takes priority.",
-  "@projectsEndHelper": {
-    "description": "Line under a project's last-day field: the field is optional and a duration wins over it."
-  },
-  "projectsFieldMinutes": "Minutes",
-  "@projectsFieldMinutes": {
-    "description": "Label of the minutes field of time or an event."
   },
   "projectsShowOnCalendar": "Show on calendar (optional)",
   "@projectsShowOnCalendar": {
@@ -283,14 +195,6 @@
   "@projectsTimeInvalid": {
     "description": "Shown when the chosen start time is missing or does not exist on that day in the workspace's time zone."
   },
-  "projectsFieldSell": "Customer net",
-  "@projectsFieldSell": {
-    "description": "Label of the customer's net price of a sale."
-  },
-  "projectsFieldSellHourly": "Customer net / h",
-  "@projectsFieldSellHourly": {
-    "description": "Label of the customer's net hourly price of billable time."
-  },
   "projectsFieldSupplier": "Supplier · Deskilo or external",
   "@projectsFieldSupplier": {
     "description": "Label of the supplier picker of a project entry; the supplier is a Deskilo member or an external one."
@@ -298,14 +202,6 @@
   "projectsOwnWork": "Own work",
   "@projectsOwnWork": {
     "description": "Choice of the supplier picker meaning no supplier: the person's own work."
-  },
-  "projectsFieldCost": "Supplier gross",
-  "@projectsFieldCost": {
-    "description": "Label of the supplier's gross price of a sale or purchase."
-  },
-  "projectsFieldCostHourly": "Supplier gross / h",
-  "@projectsFieldCostHourly": {
-    "description": "Label of the supplier's gross hourly price of billable time."
   },
   "projectsRate": "{label} · {rate}/h",
   "@projectsRate": {
@@ -323,10 +219,6 @@
   "@projectsRequired": {
     "description": "Shown under a project field that must be filled."
   },
-  "projectsWholeNumber": "Enter a positive whole number",
-  "@projectsWholeNumber": {
-    "description": "Shown under a project field that needs a positive whole number."
-  },
   "projectsAmount": "Use a positive amount with up to two decimals",
   "@projectsAmount": {
     "description": "Shown under a project amount field whose value is not a positive amount with up to two decimals."
@@ -342,10 +234,6 @@
   "projectsChooseSupplier": "Select a supplier",
   "@projectsChooseSupplier": {
     "description": "Shown under the supplier picker of a purchase or partner when none is chosen."
-  },
-  "projectsChooseCategory": "Select a category",
-  "@projectsChooseCategory": {
-    "description": "Shown under the category picker of a project when none is chosen."
   },
   "projectsCategoryNotListed": "{category} · not a category",
   "@projectsCategoryNotListed": {
@@ -368,5 +256,188 @@
         "type": "int"
       }
     }
+  },
+  "projectsMore": "More",
+  "@projectsMore": {
+    "description": "Opens the fields of a project that are rarely needed"
+  },
+  "projectsSuppliersLoading": "Loading suppliers…",
+  "@projectsSuppliersLoading": {
+    "description": "Under the supplier list while it is read"
+  },
+  "projectsCustomersLoading": "Loading customers…",
+  "@projectsCustomersLoading": {
+    "description": "Under the customer list while it is read"
+  },
+  "projectsNewSupplier": "New supplier",
+  "@projectsNewSupplier": {
+    "description": "Last choice of the supplier list: makes a new supplier"
+  },
+  "projectsPeriod": "{starts} → {ends}",
+  "@projectsPeriod": {
+    "description": "The first and the last day of a project",
+    "placeholders": {
+      "starts": {
+        "type": "String"
+      },
+      "ends": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsEndBeforeStart": "The end is before the start",
+  "@projectsEndBeforeStart": {
+    "description": "Said under the end of a project when it lies before its start"
+  },
+  "projectsFieldTime": "Time",
+  "@projectsFieldTime": {
+    "description": "The label of the field that takes how long a piece of work took"
+  },
+  "projectsTimeHint": "For example 2 d, 7.5 h, 1:30 or 90 min",
+  "@projectsTimeHint": {
+    "description": "Under the empty time field"
+  },
+  "projectsTimeUnread": "Write the time like 2 d, 7.5 h, 1:30 or 90 min",
+  "@projectsTimeUnread": {
+    "description": "The time field could not read what was typed"
+  },
+  "projectsTimeRead": "= {time}",
+  "@projectsTimeRead": {
+    "description": "Under the time field: how it was read",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsTimeReadDays": "{count, plural, one{{days} day} other{{days} days}} = {time}",
+  "@projectsTimeReadDays": {
+    "description": "Under the time field: days typed and the hours they mean. The days arrive formatted, beside the number that picks the form",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "days": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsHours": "{hours} h",
+  "@projectsHours": {
+    "description": "A length of time in hours",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsHoursMinutes": "{hours} h {minutes} min",
+  "@projectsHoursMinutes": {
+    "description": "A length of time in hours and minutes",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsWholeNumber": "Enter a positive whole number",
+  "@projectsWholeNumber": {
+    "description": "The problem under a number that must be whole"
+  },
+  "projectsMinutes": "{minutes} min",
+  "@projectsMinutes": {
+    "description": "A length of time under an hour",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsFieldSell": "Price before VAT",
+  "@projectsFieldSell": {
+    "description": "What the customer pays for a sale on a project, before VAT"
+  },
+  "projectsFieldSellHourly": "Price before VAT / h",
+  "@projectsFieldSellHourly": {
+    "description": "What the customer pays for an hour, before VAT"
+  },
+  "projectsFieldCost": "Cost before VAT",
+  "@projectsFieldCost": {
+    "description": "What a supplier asks for a sale or a purchase, before VAT"
+  },
+  "projectsFieldCostHourly": "Cost before VAT / h",
+  "@projectsFieldCostHourly": {
+    "description": "What a supplier asks for an hour, before VAT"
+  },
+  "projectsCostHelper": "The supplier’s bill adds the VAT.",
+  "@projectsCostHelper": {
+    "description": "Under the cost before VAT"
+  },
+  "projectsEntrySale": "{time} × {price} = {total}",
+  "@projectsEntrySale": {
+    "description": "How the price of a time entry comes about",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsEntryCost": "cost {amount}",
+  "@projectsEntryCost": {
+    "description": "What an entry costs, before VAT; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsEntryCostGross": "cost {amount} incl. VAT",
+  "@projectsEntryCostGross": {
+    "description": "What an entry from before costs, with the VAT in it; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsEntryCostOf": "{cost} ({supplier})",
+  "@projectsEntryCostOf": {
+    "description": "What an entry costs and who does it",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      },
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsFieldStart": "Start",
+  "@projectsFieldStart": {
+    "description": "The first day of a project"
+  },
+  "projectsFieldDuration": "Duration",
+  "@projectsFieldDuration": {
+    "description": "How long a project lasts, a number"
+  },
+  "projectsFieldHours": "Planned hours",
+  "@projectsFieldHours": {
+    "description": "The hours planned for a project"
+  },
+  "projectsFieldBudget": "Budget before VAT",
+  "@projectsFieldBudget": {
+    "description": "What a project may come to, before VAT"
   }
 }

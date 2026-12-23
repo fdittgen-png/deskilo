@@ -27,5 +27,33 @@
   "pushStatusPermissionNeededHint": "Tap Allow to receive them. Everything stays available in the app either way.",
   "@pushStatusPermissionNeededHint": {
     "description": "#2559 hint under the status: the Allow button, and that nothing in the app depends on it"
+  },
+  "notificationsOffBrowser": "This browser does not show notifications for DesKilo",
+  "@notificationsOffBrowser": {
+    "description": "Settings, state of the notifications on this device: DesKilo runs in a browser that shows none."
+  },
+  "notificationsOffBrowserAsk": "Tap Allow; the browser then asks you once.",
+  "@notificationsOffBrowserAsk": {
+    "description": "Under that line where the browser was not asked yet: what the button Allow does."
+  },
+  "notificationsOffBrowserRefused": "The browser was told no and does not ask again. Open the settings of this page, beside its address, and allow notifications there.",
+  "@notificationsOffBrowserRefused": {
+    "description": "Under that line where the browser was told no: it does not ask again, and where its own setting is."
+  },
+  "notificationsOffIphone": "This iPhone or iPad does not show notifications for DesKilo",
+  "@notificationsOffIphone": {
+    "description": "Settings, state of the notifications on this device: an iPhone or iPad that shows none."
+  },
+  "notificationsOffIphoneHint": "Allow them in Settings → Notifications → DesKilo.",
+  "@notificationsOffIphoneHint": {
+    "description": "Under that line: the path to the setting on an iPhone or iPad."
+  },
+  "notificationsOffDesktop": "This computer does not show notifications for DesKilo",
+  "@notificationsOffDesktop": {
+    "description": "Settings, state of the notifications on this device: DesKilo installed on a computer that shows none."
+  },
+  "notificationsOffDesktopHint": "If DesKilo is listed in the notification settings of this computer, allow it there. Everything stays available in the app.",
+  "@notificationsOffDesktopHint": {
+    "description": "Under that line: where a computer keeps the setting; not every one lists the app."
   }
 }
