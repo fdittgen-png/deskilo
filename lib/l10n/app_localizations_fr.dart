@@ -8914,6 +8914,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Fonctionnent ici : $features.',
       one: 'Fonctionne ici : $features.',
+      zero: 'Rien ne fonctionne encore ici.',
     );
     return '$_temp0';
   }

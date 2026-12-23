@@ -4586,7 +4586,7 @@
   "businessKindStaysWith": "Reste activé avec {feature} : {features}",
   "businessKindTitle": "Quel genre d’activité est-ce ?",
   "businessKindUse": "Utiliser cela",
-  "businessKindWorksHere": "{count, plural, =1{Fonctionne ici : {features}.} other{Fonctionnent ici : {features}.}}",
+  "businessKindWorksHere": "{count, plural, =0{Rien ne fonctionne encore ici.} one{Fonctionne ici : {features}.} other{Fonctionnent ici : {features}.}}",
   "businessLinkAlreadyDecided": "Cette demande a déjà reçu une réponse. La liste indique où elle en est.",
   "businessLinkAskedLine": "{seller} · son client « {customer} »",
   "businessLinkAskedOn": "Demandé le {date}",
