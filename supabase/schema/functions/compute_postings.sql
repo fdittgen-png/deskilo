@@ -468,7 +468,7 @@ begin
                select jsonb_agg(l order by n) from jsonb_array_elements(p -> 'lines') with ordinality z(l, n)
                 where not l ? 'blocked'), '[]'::jsonb))
              order by (p ->> 'date'), array_position(array['sales', 'bank', 'purchases', 'other'], p ->> 'journal'),
-                      (p ->> 'document_number'))
+                      (p ->> 'document_number'), coalesce((p ->> 'part')::bigint, 1))
         from jsonb_array_elements(v_postings) p), '[]'::jsonb),
     'blockers', coalesce((select jsonb_agg(v order by k) from jsonb_each(v_blockers) e(k, v)), '[]'::jsonb));
 end;

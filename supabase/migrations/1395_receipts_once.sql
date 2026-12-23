@@ -208,8 +208,9 @@ begin
     left join (select q.payer_id, sum(q.cents) as cents, sum(q.over_cents) as over_cents,
                       jsonb_agg(jsonb_strip_nulls(jsonb_build_object('invoice_id', q.invoice_id, 'day', q.day, 'paid_at', q.paid_at, 'cents', q.cents,
                                   'part', case when q.part > 1 then q.part end, 'clearing', nullif(q.clearing, '[]'::jsonb)))
-                                order by q.paid_at, q.part, q.invoice_id) filter (where q.cents <> 0) as list
-                 from public.invoice_receipts(p_workspace_id, '1900-01-01', '9999-12-31') q group by 1) r on r.payer_id = s.invoice_id
+                                order by q.paid_at, q.part, src.issued_at, src.number, src.id) filter (where q.cents <> 0) as list
+                 from public.invoice_receipts(p_workspace_id, '1900-01-01', '9999-12-31') q join public.invoices src on src.id = q.invoice_id
+                group by 1) r on r.payer_id = s.invoice_id
    -- a credit note is paid out, never received
    where (i.kind = 'settlement' or i.total_cents >= 0)
      and not (s.n = 1 and s.moved and coalesce(r.cents, 0) = s.cents and coalesce(r.over_cents, 0) = 0);
@@ -258,6 +259,10 @@ begin
          and (r.grouped or (inv.total_cents >= 0 and (inv.site_id = p_issuer_site_id or (inv.site_id is null and v_default))))
     )
     select own.*, 1::bigint as part from own union all select * from refunds union all select * from receipts$n$);
+  -- two receipts of one invoice on one day stand in the order of the payments
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$                      (p ->> 'document_number'))$o$,
+    $n$                      (p ->> 'document_number'), coalesce((p ->> 'part')::bigint, 1))$n$);
   if v_def is null then
     raise exception 'an anchor of compute_postings is not found exactly once' using errcode = 'P0001';
   end if;

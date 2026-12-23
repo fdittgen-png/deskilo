@@ -112,7 +112,7 @@ select is((select string_agg((l ->> 'role') || ':' || (l ->> 'debit_cents') || '
 select is((select count(*)::int from jsonb_array_elements(current_setting('t.r')::jsonb -> 'postings') p
             where p ? 'value_date' and p ->> 'kind' <> 'receipt'), 0, 'no other entry carries a value date');
 select is((select count(*)::int from jsonb_array_elements(current_setting('t.r')::jsonb -> 'postings') p
-            where p ->> 'kind' = 'receipt'), 4, 'one receipt per invoice, none added or dropped');
+            where p ->> 'kind' = 'receipt'), 5, 'one receipt per payment: D was paid in two, none added or dropped');
 select ok(not has_function_privilege('authenticated', 'public.posting_bank_entry(uuid, uuid, jsonb)', 'execute'),
           'a member cannot call the helper');
 
