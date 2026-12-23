@@ -5,6 +5,7 @@
 // request identity drawn once per checked document (a second tap is the same attempt), an answer that did not come, and the look
 // at the receipt of THAT request before anything else is offered. The screen words what it shows; the attempt decides nothing a
 // screen decides: whether the person may issue (a review, a customer) stays the screen's, asked before [issue].
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/ids/request_id.dart';
 import '../domain/previewed_document.dart';
@@ -43,7 +44,14 @@ final class IssueAttempt<C, T> {
   /// An issue whose answer did not come: the only thing offered is [lookAgain].
   CommandUnreached<T>? unknown;
 
+  /// The server was too slow for the last issue and undid it: nothing was issued, the checked document still stands, and the next
+  /// [issue] sends the same request. The next edit, check or issue clears it.
+  bool stopped = false;
+
   String? _requestId;
+
+  /// Whether an answer to that request did not come.
+  final _sent = SentRequests();
   LookIssue<T>? _look;
 
   static List<String> _noKeys(Refusal _) => const [];
@@ -61,6 +69,7 @@ final class IssueAttempt<C, T> {
     missing = const [];
     refusal = null;
     checkUnreached = false;
+    stopped = false;
     _requestId = null;
     onChanged();
   }
@@ -70,6 +79,7 @@ final class IssueAttempt<C, T> {
     busy = true;
     refusal = null;
     checkUnreached = false;
+    stopped = false;
     onChanged();
     final outcome = await run();
     busy = false;
@@ -98,9 +108,10 @@ final class IssueAttempt<C, T> {
     if (basis == null) return null;
     final id = _requestId ??= newRequestId();
     _look = look;
+    stopped = false;
     busy = true;
     onChanged();
-    return _settle(await send(id));
+    return _settle(_sent.read(id, await send(id)));
   }
 
   /// Reads the receipt of the request that was sent: the document it made, or the same unknown answer.
@@ -111,9 +122,10 @@ final class IssueAttempt<C, T> {
     if (u == null || id == null || look == null) return null;
     busy = true;
     onChanged();
-    return _settle(await look(id, u));
+    return _settle(_sent.read(id, await look(id, u)));
   }
 
+  /// Keeps what [outcome], the answer to the issue or to a look at its receipt, says of the issue.
   CommandOutcome<T> _settle(CommandOutcome<T> outcome) {
     busy = false;
     switch (outcome) {
@@ -124,6 +136,9 @@ final class IssueAttempt<C, T> {
         missing = keysOf(r);
         document = null;
         basis = null;
+      case CommandUnreached(nothingDone: true):
+        unknown = null;
+        stopped = true;
       case CommandUnreached():
         unknown = outcome;
       case CommandDone() || CommandHeld():

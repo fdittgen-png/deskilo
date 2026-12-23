@@ -44,7 +44,9 @@ class WebMcpConfirmations extends Notifier<WebMcpConfirmationRequest?> {
 
   /// The outcome of [operation] under this request_id: null while the
   /// person has not decided (the request is shown the first time),
-  /// otherwise the write's outcome; a declined request is refused.
+  /// otherwise the write's outcome; a declined request is refused. A write the
+  /// server undid is sent again when the agent asks again: the person has
+  /// confirmed it, and it was not done.
   Future<Map<String, Object?>>? outcome({
     required String scope,
     required String operation,
@@ -85,8 +87,21 @@ class WebMcpConfirmations extends Notifier<WebMcpConfirmationRequest?> {
         'The person declined this request.',
       );
     }
-    if (entry.accepted == true) return entry.outcome ??= write();
+    if (entry.accepted == true) return entry.outcome ??= _written(entry, write);
     return null;
+  }
+
+  /// Runs [write] for [entry], and forgets its outcome when the server undid it.
+  Future<Map<String, Object?>> _written(
+    _Entry entry,
+    Future<Map<String, Object?>> Function() write,
+  ) async {
+    try {
+      return await write();
+    } on WebMcpRefused catch (refused, st) {
+      if (refused.nothingDone) entry.outcome = null;
+      Error.throwWithStackTrace(refused, st);
+    }
   }
 
   /// The person's answer to the request [key]. Confirming runs nothing

@@ -19,27 +19,45 @@ Future<void> issueDemoPassInvoice(
   required String holderId,
   required DemoPassSold sold,
 }) async {
+  await issueDemoInvoiceLine(
+    money,
+    workspaceId,
+    requestId: 'pass-$requestId',
+    memberId: holderId,
+    line: (description: sold.name, minor: sold.priceMinor, currency: sold.currency, serviceId: sold.serviceId),
+  );
+}
+
+/// Issues an invoice with the one [line] to [memberId] in the Demo's own invoices, by the commands
+/// its other invoices are made with: its receipt is found by [requestId].
+Future<StandaloneIssued> issueDemoInvoiceLine(
+  DemoMoney money,
+  String workspaceId, {
+  required String requestId,
+  required String memberId,
+  required ({String description, int minor, String currency, String? serviceId}) line,
+}) async {
   final commands = money.standaloneInvoiceCommands;
   final today = demoDateOf(money.clock());
   final saved = await commands.saveDraft(
     workspaceId: workspaceId,
-    draft: StandaloneDraft(subjectMemberId: holderId, serviceDate: today, dueOn: today, lines: [
+    draft: StandaloneDraft(subjectMemberId: memberId, serviceDate: today, dueOn: today, lines: [
       StandaloneLine(
-        description: sold.name,
+        description: line.description,
         quantity: '1',
         unitCode: lineUnitPiece,
         unitLabel: 'pc',
         unEceCode: 'H87',
-        unitPrice: minorToText(sold.priceMinor, sold.currency),
+        unitPrice: minorToText(line.minor, line.currency),
         grossPrice: true,
-        serviceId: sold.serviceId,
+        serviceId: line.serviceId,
       ),
     ]),
   );
-  await commands.issue(
+  return commands.issue(
     workspaceId: workspaceId,
     draftId: saved.draftId,
     revision: saved.revision,
-    requestId: 'pass-$requestId',
+    requestId: requestId,
   );
 }

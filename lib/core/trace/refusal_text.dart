@@ -4,7 +4,9 @@ import 'package:meta/meta.dart';
 import '../../l10n/app_localizations.dart';
 import '../codes/dk_code.dart';
 import '../codes/pg_code.dart';
+import '../data/app_failure_from.dart';
 import '../data/server_error.dart';
+import '../failure/app_failure.dart';
 import 'feature_refusals.dart';
 
 /// #1305 S2 — the refusals every surface can meet, whatever it was doing.
@@ -197,8 +199,14 @@ const Map<String, KnownRefusal> _codedRefusals = {
     (code: serverErrorCode(error), details: serverErrorDetails(error));
 
 /// Whether the server ANSWERED with [error] (a refusal, even one with no sentence of its own), as against no answer
-/// at all (a timeout, a lost connection): what an act that may have been made needs to know.
-bool serverAnswered(Object error) => serverErrorCode(error) != null || serverErrorMessage(error) != null;
+/// at all (a timeout, a lost connection, a database that went away): what an act that may have been made needs to know.
+/// A server that stopped and undid everything did answer: the act was not made.
+bool serverAnswered(Object error) => switch (error) {
+  // told already: only what was undone is an answer
+  TransportFailure(:final nothingDone) => nothingDone,
+  _ => !PgCode.connectionBroke(serverErrorCode(error)) &&
+      (serverErrorCode(error) != null || serverErrorMessage(error) != null),
+};
 
 /// #4456 -- whether [error] says the request id already holds a request this call cannot see the answer of: sent first
 /// by someone else (DKG31), or with other values (DKG30). The first request may have acted, so an act that may have been
@@ -236,9 +244,11 @@ KnownRefusal? knownRefusalOf(Object error) {
   return null;
 }
 
-/// The sentence for [error] when it is a known refusal, else null — the
-/// caller keeps its own text for everything else.
+/// The sentence for [error] when it is a known refusal, or a server that was
+/// too slow and undid everything, else null — the caller keeps its own text
+/// for everything else.
 String? knownRefusalText(AppLocalizations l10n, Object error) =>
+    _tooSlowText(l10n, error) ??
     _featureText(l10n, error) ??
     switch (knownRefusalOf(error)) {
       KnownRefusal.permission => l10n.refusalPermission,
@@ -258,6 +268,16 @@ String? knownRefusalText(AppLocalizations l10n, Object error) =>
       KnownRefusal.creditNoteNothingToRefund => l10n.refusalNothingToRefund,
       final KnownRefusal other => _counterRefusalText(l10n, other),
       null => null,
+    };
+
+/// The sentence of a server that was too slow, or null. Failed reads are worded
+/// by [knownRefusalText] too, so a database that went away is not said here:
+/// nothing was being saved whose outcome could be unknown, except where the
+/// failure itself says that a write was repeated.
+String? _tooSlowText(AppLocalizations l10n, Object error) => switch (appFailureFrom(error)) {
+      TransportFailure(nothingDone: true) => l10n.failureServerTooSlow,
+      TransportFailure(repeated: true) => l10n.failureServerNoAnswer,
+      _ => null,
     };
 
 /// #4184, #4185 -- the counter's refusals, and a member who left (#4008).

@@ -130,6 +130,7 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
       context,
       domain: 'workspace',
       message: 'apply template failed',
+      requestId: _requestId,
       action: () async => result = await applyTemplateGroups(
           ref, widget.workspaceId, widget.template, selected,
           requestId: _requestId),

@@ -5118,6 +5118,7 @@ Un professionista che prenota una sala per i propri clienti ne paga il prezzo. L
 3. Quando un professionista prenota una sala per **Clienti propri del professionista**, il modulo mostra il prezzo, come si calcola e fino a quando l'annullamento è gratuito. Nulla viene inviato prima che il prezzo sia letto.
 4. Tocchi la prenotazione per leggere il prezzo, l'importo addebitato e la fattura. **Annulla la prenotazione** dice prima quanto costa annullare.
 5. Un professionista che non vede l'elenco presenze apre **Le mie sale** dal menu o dal calendario di **Io**.
+6. Chi emette le fatture apre **Sale prenotate** dal menu, sceglie il giorno e tocca la sala noleggiata. **Scegli il cliente** stabilisce lì chi paga. Dopo l'uso della sala, **Fattura ora** crea subito la fattura invece che al momento abituale; il suo numero appare allora lì, e **Apri la fattura** la apre.
 
 **Da sapere**
 
@@ -5125,6 +5126,8 @@ Un professionista che prenota una sala per i propri clienti ne paga il prezzo. L
 - Il prezzo è conservato alla prenotazione: cambiare i prezzi dopo non lo cambia. Se cambia mentre il modulo è aperto, guardi prima quello nuovo.
 - Annullare troppo tardi costa la quota fissata dall'attività. Non costa nulla quando annulla l'attività, o quando è stata lei a prenotare o spostare la sala.
 - Quando l'attività prenota una sala per un professionista o sposta la sua prenotazione, lui viene avvisato. L'avviso nomina la sala e l'ora, non il prezzo, e apre la prenotazione.
+- Chi emette solo le fatture legge di una sala noleggiata il professionista, l'ora e se è fatturata, non la nota. Ogni altra prenotazione dice **Occupata**. Questa persona non sposta e non annulla nulla.
+- Ciò che trattiene una fattura è detto sotto **Fattura ora**: nessun cliente scelto, nessun servizio nell'impostazione **Noleggio sale: servizio in fattura**, o il prezzo concordato in un'altra valuta. Lo corregga e tocchi di nuovo: una fattura non viene mai creata due volte.
 
 **Vedi anche:** [Prenotare una sala](help:user.sessions.reserve-room)
 
@@ -6631,7 +6634,7 @@ Vuole sapere, prima di affidarsi, quali fatture DesKilo emette da sé e quali co
 
 | Situazione | Nell'app | Fuori dall'app |
 |---|---|---|
-| Uno spazio in Francia o in Germania, soggetto a IVA o fuori dal campo dell'IVA | Fatture emesse, numerate, inviate e seguite | — |
+| Uno spazio nell'Unione europea, nel Regno Unito, in Svizzera o in Canada, soggetto a IVA o fuori dal campo dell'IVA | Fatture emesse, numerate, inviate e seguite | — |
 | Una postazione, un ufficio o una sala, qualunque sia il cliente, anche all'estero | Emesse con la Sua IVA: il luogo della prestazione è l'edificio | — |
 | Uno spazio in un altro paese | Prenotazioni, estratti e pagamenti | Le fatture, con il Suo commercialista |
 | Il regime esente da IVA | — | Le fatture, con il Suo commercialista |
@@ -6903,7 +6906,7 @@ Dichiara la posizione della Sua organizzazione ai fini dell'IVA. La scelta stabi
 - Fuori dal campo di applicazione dell'IVA: non viene stampata alcuna partita IVA; La identifica il numero di registrazione.
 - Sotto il limite delle piccole imprese: la partita IVA se ne ha una, altrimenti il numero di registrazione. Se addebita l'IVA, viene richiesta la partita IVA.
 - Scegliere il regime è una decisione fiscale, non un'impostazione del software. La confermi con il Suo commercialista prima di emettere fatture.
-- In questa versione l'app emette direttamente le fatture per gli spazi in Francia o in Germania, a clienti nazionali, qualunque sia la Sua risposta tra le tre.
+- In questa versione l'app emette direttamente le fatture per gli spazi negli Stati membri dell'Unione europea, nel Regno Unito, in Svizzera e in Canada, a clienti nazionali, qualunque sia la Sua risposta tra le tre. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. Altrove conservi qui gli estratti conto ed emetta le fatture fuori dall'app.
 
 **Vedi anche:** [Partita IVA](help:user.money.vat.number) · [Numero di registrazione](help:user.money.legal.legal-id)
 
@@ -7570,32 +7573,39 @@ Fattura un mese a un membro.
 
 - Le fatture derivano dai dati rilevati e non si possono comporre a mano. L'ultima riga è il **Saldo**.
 - Un mese si può fatturare una sola volta per membro e un mese ancora in corso Le segnala che le posizioni potrebbero cambiare.
-- Se manca un dato obbligatorio, **Completi questi dati prima dell'emissione** lo elenca (indirizzo, partita IVA, fondamento dell'esenzione, aliquota IVA; anche il Paese dello spazio, che deve essere la Francia o la Germania).
-- In questa versione l'emissione nell'app è disponibile per gli spazi in Francia o in Germania, anche per clienti all'estero: una postazione, un ufficio o una sala porta la Sua IVA ovunque viva il cliente. Le fatture all'esportazione o a un acquirente esente, e un'inversione contabile senza verifica VIES valida, si emettono fuori dall'app con il Suo commercialista, e un servizio generico a un cliente estero richiede prima la sua qualità (professionista o consumatore).
+- Se manca un dato obbligatorio, **Completi questi dati prima dell'emissione** lo elenca (indirizzo, partita IVA, fondamento dell'esenzione, aliquota IVA; anche il Paese dello spazio, che deve essere uno Stato membro dell'Unione europea, il Regno Unito, la Svizzera o il Canada).
+- In questa versione l'emissione nell'app è disponibile per gli spazi negli Stati membri dell'Unione europea, nel Regno Unito, in Svizzera e in Canada, anche per clienti all'estero: una postazione, un ufficio o una sala porta la Sua IVA ovunque viva il cliente. Le fatture all'esportazione o a un acquirente esente, e un'inversione contabile senza verifica VIES valida, si emettono fuori dall'app con il Suo commercialista, e un servizio generico a un cliente estero richiede prima la sua qualità (professionista o consumatore).
 - Una fattura emessa è firmata e immutabile.
 
 **Vedi anche:** [L'assistente di chiusura mensile](help:user.invoicing.wizard)
 
-### Raggruppare un progetto in una categoria di servizi
+### Seguire un progetto cliente
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
-Classificate un progetto cliente in una delle vostre categorie di servizi, così progetti e servizi sono raggruppati allo stesso modo.
+Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto rende e quanto costa.
 
 **Passaggi**
 
 1. In **Vendite e incassi**, aprire [Progetti](app:/money/projects) e toccare **Nuovo progetto**.
-2. Scegliere la **Categoria** tra le vostre categorie di servizi, poi il cliente e le date.
+2. Inserire il **Nome** e scegliere il **Cliente**. Un cliente che non è ancora nell'elenco si crea con **Nuovo cliente**, alla fine dell'elenco. Il resto è facoltativo.
 3. Toccare **Salva**.
 
 **Da sapere**
 
+- L'**Inizio** è oggi finché non lo si cambia. Indicare la **Fine** o una **Durata** in giorni, settimane o mesi: vale l'ultima inserita e calcola l'altra. Un nuovo inizio lascia la fine dov'è; una fine prima dell'inizio è segnalata sotto il campo.
+- Con le **Ore previste** e il **Budget IVA esclusa** si misura il progetto.
+- La categoria si trova sotto **Altro**. **Nuova categoria** ne crea una da lì, per chi può modificare le impostazioni dell'azienda. Senza categoria il progetto semplicemente non è raggruppato.
+- Nel progetto aperto toccare **+ Tempo**, **+ Vendita**, **+ Acquisto**, **+ Persona** o **+ Evento**. Il progetto è già scelto.
+- Scrivere un tempo come lo si dice: «2 g», «7,5 h», «1:30» o «90 min». Un giorno vale otto ore, e il campo mostra come lo ha letto, per esempio «2 giorni = 16 h». Un numero da solo indica le ore.
+- Quando il lavoro è svolto da un libero professionista, scegliere il fornitore e inserire il **Costo IVA esclusa / h** accanto al prezzo. Il campo parte da quanto quel fornitore ha chiesto l'ultima volta in questo progetto, altrimenti in un altro. La voce mostra poi come nascono i due importi: «16 h × 80,00 € = 1.280,00 € · costo 840,00 € (Atelier Plume)».
+- La fattura del fornitore creata da una voce aggiunge l'IVA, all'aliquota dell'ultima fattura di quel fornitore, altrimenti alla Sua aliquota ordinaria. Confrontarla con il documento prima di inviarla. Una voce precedente con «IVA inclusa» mantiene il suo importo.
 - L'elenco è il vostro: aprire **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di servizi** per aggiungerne o rinominarne una. Un nuovo nome compare su ogni progetto raggruppato in essa.
 - Una categoria ritirata non è proposta per un nuovo progetto.
 - Un progetto creato prima della scelta delle categorie conserva le parole che gli sono state date. Quando quelle parole sono il nome di una delle vostre categorie, il progetto vi è raggruppato; altrimenti mostra le sue parole seguite da «non è una categoria».
 - Per modificare un progetto, aprirlo e toccare **Modifica progetto**: si apre il modulo con cui è stato creato, compilato con nome, cliente, categoria, date e limiti. Parole che non sono una categoria compaiono sotto il selettore seguite da «non è una categoria» finché non se ne sceglie una; salvato senza scelta, il progetto conserva le sue parole.
 - Se la modifica viene rifiutata, per esempio perché un nuovo periodo lascerebbe fuori lavoro registrato, il modulo resta aperto con quanto inserito e lo dice.
-- Se le categorie non possono essere lette, il selettore lo dice e il progetto non può essere salvato finché non sono lette.
+- Se le categorie, i clienti o i fornitori non possono essere letti, il modulo dice perché e propone **Riprova**; quanto inserito resta.
 - I progetti stanno in **Vendite e incassi**, accanto ai preventivi e agli ordini. Su uno schermo ampio un progetto si apre accanto all'elenco.
 - Per fatturare un progetto, aprirlo e toccare **Fatturare tempo e vendite**. Il tempo registrato (le ore alla tariffa oraria) e le vendite (un'unità ciascuna al suo prezzo) entrano in una bozza di fattura, ogni riga con il nome del progetto, prima il tempo. La bozza si apre per essere verificata ed emessa come ogni fattura. Ogni voce indica poi quella bozza, così nulla viene fatturato due volte; un evento pianificato non viene fatturato. Il pulsante compare finché il progetto ha tempo o vendite non ancora fatturati.
 
@@ -7934,6 +7944,8 @@ Prima che le cifre arrivino al Suo commercialista, vede se un periodo quadra: qu
 - **Non controllato** significa che una parte non è stata letta. Non significa mai che sia giusta. Ripeta il controllo o scelga un periodo più breve.
 - **Noto e corretto** mostra ciò che sembra insolito ed è giusto, come un'imposta che appartiene a un altro mese.
 - **Non registrato** accanto a **Inviato al commercialista** significa che i periodi contabili e i sistemi contabili sono disattivati. È un'impostazione, non un errore.
+- Il controllo nomina anche una fattura quando un periodo chiuso contiene un altro importo incassato rispetto ai pagamenti di quei giorni. Decide Lei: riapra il periodo con un motivo e lo esporti di nuovo, oppure faccia registrare la differenza dal Suo commercialista in un periodo aperto. Troppo nel periodo chiuso: clienti in dare, banca in avere. Troppo poco: il contrario.
+- Un pagamento che approva dopo la chiusura del suo mese è registrato il giorno dell'approvazione. Il suo testo nei libri nomina il giorno in cui è arrivato il denaro.
 - Il controllo mostra soltanto. Non corregge nulla e non registra nulla.
 - Con più sedi, le registrazioni e le esportazioni riguardano solo la sede scelta. Le altre parti riguardano tutta l'attività.
 
@@ -8961,7 +8973,7 @@ Vuole vedere una configurazione intera per un’attività senza posti, dal tipo 
 **Da sapere**
 
 - L’ambulatorio dimostrativo mostra il risultato: tre anni di fatture mensili per i propri servizi, in euro con IVA tedesca, e una planimetria vuota.
-- Emettere fatture dentro DesKilo oggi funziona solo per Francia e Germania, e l’ambulatorio è in Germania.
+- Emettere fatture dentro DesKilo funziona per gli Stati membri dell’Unione europea, il Regno Unito, la Svizzera e il Canada, e l’ambulatorio è in Germania.
 - Nessun passo di questo elenco aspetta un posto: l’ambulatorio può fatturare dal primo giorno.
 
 **Vedi anche:** [Denaro e imposte](help:setup.money.overview) · [Fatturare a mano o in automatico](help:setup.money.invoicing)
@@ -9197,7 +9209,7 @@ Vuole che lo spazio sappia dove si trova. Queste quattro scelte determinano più
 
 **Da sapere**
 
-- L’app elenca molti paesi, ma l’emissione di fatture dentro DesKilo oggi funziona solo per la Francia e la Germania. Altrove conserva gli estratti conto ed emette le fatture fuori dall’app.
+- L’app elenca molti paesi, ma l’emissione di fatture dentro DesKilo funziona per gli Stati membri dell’Unione europea, il Regno Unito, la Svizzera e il Canada. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. Altrove conserva qui gli estratti conto ed emette le fatture fuori dall’app.
 - Ciò che ogni paese consente in questa versione, operazione per operazione (dichiarazione IVA, fatture elettroniche, la cassa), è nella [tabella di copertura per paese](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Una sede in un altro paese con la valuta dello spazio resta una sede di questo spazio; un’altra valuta la rende una casa, un’impresa a sé con le regole del suo paese: usi **Aggiungere una casa all’estero** (vedi [Organizzazione](help:user.workspace.settings.organisation)).
 - La lingua dello spazio non è la lingua della sua app, che si trova nelle sue impostazioni personali.
 
@@ -9541,7 +9553,7 @@ Fa 45 − 4 + 4 = 45 funzionalità attive. Il modello non porta alcuna identità
 
 **Destinatari:** Proprietario
 
-Affitta scrivanie ai membri e invia loro fatture ogni mese, in Francia o in Germania. Non esiste un modello già pronto, quindi questo profilo è un elenco di ciò che aggiungere all’insieme Essenziale, in quest’ordine. Tutto dipende a catena da **Scheda Finanze** e **Fatture**, che sono già attive.
+Affitta scrivanie ai membri e invia loro fatture ogni mese, in un paese per cui l’app emette fatture. Non esiste un modello già pronto, quindi questo profilo è un elenco di ciò che aggiungere all’insieme Essenziale, in quest’ordine. Tutto dipende a catena da **Scheda Finanze** e **Fatture**, che sono già attive.
 
 | N. | Attivi | Perché | Richiede |
 |---|---|---|---|
@@ -9567,7 +9579,7 @@ Poi aggiunga solo ciò che la riguarda:
 **Da sapere**
 
 - Prima della prima fattura, completi la sua identità legale e l’IVA. Veda [Identità legale e fatturazione](help:setup.money.identity).
-- L’emissione qui funziona solo per gli spazi in Francia e in Germania.
+- L’emissione qui funziona per gli spazi negli Stati membri dell’Unione europea, nel Regno Unito, in Svizzera e in Canada. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. Altrove conservi qui gli estratti conto ed emetta le fatture fuori dall’app.
 - Attivi queste funzionalità una alla volta ed emetta prima una fattura di prova in uno spazio di prova. Veda [L’ordine in cui attivare le cose](help:setup.features.order).
 
 **Vedi anche:** [Denaro e fatturazione](help:setup.money.overview) · [Partire da un modello o da zero](help:setup.before.template)
@@ -9675,7 +9687,7 @@ L’app ha dei controlli per alcune contraddizioni e nessuno per altre. Nella ta
 | Se ha… | Controllo nell’app | Lacuna che resta |
 |---|---|---|
 | **Fatture** attive, nessuna identità legale | L’emissione viene rifiutata, con **Completi questi dati prima dell'emissione** che elenca l’indirizzo mancante, il numero di partita IVA e così via. La necessità compare anche in **Configurazione di questo spazio**, come **L'identità legale e l'indirizzo dello spazio**, **Necessario prima di fatturare**, e nella Sua posta. | La funzionalità è attiva dal primo giorno, quindi nulla impedisce di invitare i membri e di gestire un mese prima che esista l’identità. |
-| Un paese diverso da Francia o Germania | L’emissione dice che il paese «deve essere Francia o Germania per emettere qui». | Nulla la avvisa quando sceglie il paese o attiva la fatturazione. |
+| Un paese fuori dall’Unione europea, dal Regno Unito, dalla Svizzera e dal Canada | L’emissione dice che il paese «deve essere uno Stato membro dell’Unione europea, il Regno Unito, la Svizzera o il Canada per emettere qui». Conservi qui gli estratti conto ed emetta le fatture fuori dall’app. | Nulla la avvisa quando sceglie il paese o attiva la fatturazione. |
 | Registrato ai fini IVA, nessuna aliquota in vigore | L’emissione viene rifiutata finché non è in vigore un’aliquota predefinita. La descrizione di **Gestione IVA** e l’avviso nella schermata dell’identità legale lo dicono. | Con **Gestione IVA** disattivata, la configurazione è nascosta mentre le aliquote memorizzate continuano ad applicarsi. Controlli le aliquote dopo averla disattivata. |
 | **Pagamenti online** attivi, nessun fornitore | Un nuovo pagamento online viene rifiutato quando la funzionalità è disattivata; il fornitore mancante compare in **Configurazione di questo spazio**. | Può attivarla senza un fornitore. Lo colleghi prima: [Fornitore di pagamenti](help:user.money.payments.provider). |
 | **Modalità chiosco** attiva, nessun badge e nessun membro chiosco | **Badge RFID / NFC**, **Badge QR**, **Foto dei membri al chiosco** e **Accedi con un badge** non possono essere attivi senza di essa. | Nulla verifica che esista un membro chiosco o che sia stato emesso un badge. Veda [Gestire un tablet a muro](help:user.kiosk.mode). |
@@ -10223,7 +10235,7 @@ Risponda a due domande: i membri Le pagano lo spazio e vuole che le fatture lega
 |---|---|---|
 | 1. Nessun denaro | Lo spazio è gratuito, oppure i membri sono amici che dividono l'affitto fuori dall'app | Lascia spente le funzioni economiche. I membri prenotano; nessuno riceve una fattura. |
 | 2. Estratti conto e pagamenti, fatture all'esterno | Ha già un commercialista o uno strumento di fatturazione, oppure lavora in un paese per cui DesKilo non può emettere fatture | I membri hanno un estratto conto mensile, Lei registra i pagamenti ricevuti ed esporta le cifre per il commercialista. Le fatture legali vengono prodotte altrove. |
-| 3. Fatture emesse da DesKilo | Si trova in Francia o in Germania ed sa se addebita l'IVA | DesKilo produce fatture firmate e numerate a partire dalle prenotazioni, con la Sua identità legale stampata. |
+| 3. Fatture emesse da DesKilo | Si trova nell'Unione europea, nel Regno Unito, in Svizzera o in Canada e sa se addebita l'IVA | DesKilo produce fatture firmate e numerate a partire dalle prenotazioni, con la Sua identità legale stampata. |
 
 **Passaggi**
 
@@ -10233,7 +10245,7 @@ Risponda a due domande: i membri Le pagano lo spazio e vuole che le fatture lega
 
 **Da sapere**
 
-- L'emissione di fatture nell'app esiste oggi per uno spazio in **Francia** o in **Germania**. In qualsiasi altro paese usi il percorso 2: gli estratti conto restano disponibili.
+- L'app emette fatture per uno spazio in uno Stato membro dell'**Unione europea**, nel **Regno Unito**, in **Svizzera** o in **Canada**. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. In qualsiasi altro paese usi il percorso 2: gli estratti conto restano disponibili e Lei emette le fatture fuori dall'app.
 - Il server rifiuta di emettere, e l'elenco **Completi questi dati prima dell'emissione** ne spiega il motivo, quando manca un dato o quando il trattamento non è gestito da DesKilo: vendite transfrontaliere, inversione contabile ed esportazioni vanno verificate ed emesse fuori dall'app con il Suo commercialista.
 - Anche una piccola impresa che non addebita l'IVA (franchise en base, Kleinunternehmer) emette qui le sue fatture: al posto dell'IVA riportano la dicitura prevista dalla legge.
 - Spegnere una funzione ferma le nuove operazioni di quel tipo; non cancella nulla.
@@ -10659,7 +10671,7 @@ Le notifiche push non arrivano con l'app da sole. Se gestisce il Suo spazio sull
 - Senza i passaggi da 1 a 4 non viene inviata alcuna push, qualunque cosa dicano gli interruttori. Il flusso, la campanella e i messaggi funzionano comunque.
 - L'elenco dettagliato è per l'operatore: vedi [Piattaforme](help:user.advanced.platforms) e [Il Suo server](help:user.advanced.own-server).
 - Il testo della push non contiene mai un nome né un orario: è voluto, per la riservatezza.
-- Associare il segreto push su ogni installazione: salvare prima lo stesso valore casuale privato in Vault come `deskilo_push_shared_secret`, poi come `PUSH_SHARED_SECRET` per la funzione push. Provare un messaggio e un sollecito dopo l’associazione. Senza il segreto, la funzione push accetta solo la credenziale di servizio: messaggi e solleciti non partono finché il segreto non è associato. Non copiare mai il segreto nell’app o nel file XML di configurazione.
+- Associare il segreto push su ogni installazione: salvare prima lo stesso valore casuale privato in Vault come `deskilo_push_shared_secret`, poi come `PUSH_SHARED_SECRET` per la funzione push. Provare un messaggio e un sollecito dopo l’associazione. Senza il segreto, la funzione push accetta solo la credenziale di servizio: la copia push di un messaggio o di un sollecito non parte finché il segreto non è associato. I messaggi e i solleciti stessi arrivano nel flusso, nella campanella e nell’elenco dei messaggi. Non copiare mai il segreto nell’app o nel file XML di configurazione.
 
 **Vedi anche:** [Notifiche push su questo dispositivo](help:user.privacy.push)
 
@@ -10985,7 +10997,7 @@ Vuole sapere quali Suoi errori l'app Le segnalerà e dove lo farà, così da gua
 | La riga che blocca una prima prenotazione | Le aree che l'elenco segna **Necessario per una prima prenotazione**: un fuso orario, una valuta, un giorno della settimana aperto, un posto, membri che possiedono **Prenotare e usare le prenotazioni** (un nuovo spazio non concede loro nulla) e, quando una regola di convalida di qualsiasi tipo chiede più convalidatori di quanti ce ne siano, quei convalidatori. Il resto è facoltativo e si può mettere da parte con **Più avanti**. | **Prima che qualcuno possa prenotare qui**, nella scheda Primi passi di [Prenota](app:/reserve) |
 | La riga che blocca una prima fattura | Con **Fatture** attiva, l'identità legale e l'indirizzo dello spazio. Senza di essi non si può emettere alcuna fattura, quindi l'area non si può mettere da parte. | **Configurazione di questo spazio**: l'area **L'identità legale e l'indirizzo dello spazio**, segnata **Necessario prima di fatturare**; finché è il passo successivo, il titolo della scheda dice «Prima di fatturare: …» |
 | Ciò che le Sue funzioni richiedono ancora in locale | Dati bancari, un fornitore di pagamenti online, un account di fatturazione elettronica, una sede. L'identità legale non compare qui: con **Fatture** attiva è un'area a sé (sopra). | La stessa scheda, area **Dati richiesti dalle funzioni (identità, banca, piattaforme)**, con **Configura** e **Consigliato** |
-| La protezione delle fatture | Una fattura viene rifiutata finché non è completa: l'indirizzo dello spazio, la sua partita IVA, un paese tra Francia e Germania, una base giuridica per un'esenzione, nome, indirizzo e partita IVA del membro quando si applica l'inversione contabile, un'aliquota IVA in vigore, una spiegazione per ogni riga fatturata allo 0 %. Le fatture transfrontaliere, con inversione contabile, di esportazione ed esenti vengono rifiutate: le emetta fuori dall'app. | **Completi questi dati prima dell'emissione**, con l'elenco delle voci mancanti |
+| La protezione delle fatture | Una fattura viene rifiutata finché non è completa: l'indirizzo dello spazio, la sua partita IVA, un paese per cui l'app emette fatture, una base giuridica per un'esenzione, nome, indirizzo e partita IVA del membro quando si applica l'inversione contabile, un'aliquota IVA in vigore, una spiegazione per ogni riga fatturata allo 0 %. Le fatture transfrontaliere, con inversione contabile, di esportazione ed esenti vengono rifiutate: le emetta fuori dall'app. | **Completi questi dati prima dell'emissione**, con l'elenco delle voci mancanti |
 | La protezione dei pagamenti online | Con **Pagamenti online** spento, il server rifiuta un nuovo pagamento online. Uno già aperto si conclude comunque. | Le schermate dei pagamenti (la riga della funzione non riporta alcuna nota in proposito) |
 | La protezione delle convalide | **Validazioni richieste** in numero superiore alle persone disponibili, per qualsiasi tipo di richiesta. | **Validatori idonei insufficienti.** nell'editor della regola; «Una regola richiede più validatori di quanti ne abbia questo spazio» nell'elenco di prontezza, dove **Ruoli e chi convalida le richieste** diventa allora obbligatoria |
 | Il blocco di valuta e paese | Quando lo spazio ha emesso un documento o registrato denaro, il server rifiuta qualsiasi cambio di **Valuta** o **Paese**, dal modulo delle impostazioni, da un'importazione o da qualsiasi altro punto. Il fuso orario non è bloccato. | «La valuta e il paese sono fissati non appena lo spazio ha emesso un documento o registrato denaro. Non è stato salvato nulla.» quando salva [Spazio](app:/workspace-settings) |
@@ -11011,7 +11023,7 @@ Vuole l'elenco onesto di ciò che resta a Suo carico. Sono configurazioni che l'
 
 | Errore | Perché nulla lo ferma | Come evitarlo |
 |---|---|---|
-| Scegliere un paese diverso da Francia o Germania e aspettarsi delle fatture | L'app offre molti paesi e aliquote IVA, ma emette fatture solo per Francia e Germania. Nulla lo dice quando sceglie il paese. | Deciderlo prima di promettere una fattura ai membri. Altrove, tenga gli estratti conto nell'app ed emetta le fatture all'esterno. |
+| Scegliere un paese fuori dall'Unione europea, dal Regno Unito, dalla Svizzera e dal Canada e aspettarsi delle fatture | L'app offre più paesi e aliquote IVA di quelli per cui emette fatture. In Spagna, Italia, Polonia e Romania emette quando la piattaforma nazionale di fatturazione è aperta per la Sua impresa. Nulla lo dice quando sceglie il paese. | Deciderlo prima di promettere una fattura ai membri. Altrove, tenga gli estratti conto nell'app ed emetta le fatture all'esterno. |
 | Essere soggetti a IVA senza alcuna aliquota in vigore | L'emissione viene rifiutata, ma solo alla prima fattura. La descrizione di **Gestione IVA** e l'avviso nella schermata dell'identità legale lo dicono; nulla La ferma prima. Con **Gestione IVA** spenta, la configurazione è nascosta ma le aliquote memorizzate continuano ad applicarsi. | Aggiungere l'aliquota in [IVA](app:/vat) prima della prima chiusura mensile ed eseguire una fattura di prova. |
 | **Pagamenti online** attivi senza fornitore | Può attivarli; il fornitore mancante compare solo come voce nell'elenco di prontezza. | Collegare prima il fornitore, poi attivare. |
 | **Fatture** attive senza identità legale | La funzione è attiva fin dal primo giorno. L'elenco di prontezza segna l'identità **Necessario prima di fatturare** e la Sua posta la segnala, ma nulla Le impedisce di invitare membri e far girare un mese; il rifiuto arriva al momento dell'emissione. | Compilare l'identità prima di dire ai membri che verranno fatturati. |
@@ -11321,7 +11333,7 @@ Fa la prima fattura, in due lingue, nello spazio di prova, con il commercialista
 
 **Da sapere**
 
-- L'app emette fatture solo per Francia e Germania. Rifiuta di emettere quando manca un elemento essenziale e indica che cosa manca.
+- L'app emette fatture negli Stati membri dell'Unione europea, nel Regno Unito, in Svizzera e in Canada; altrove conservi qui gli estratti conto ed emetta le fatture fuori dall'app. Rifiuta di emettere quando manca un elemento essenziale e indica che cosa manca.
 - Le fatture in uno spazio di prova portano una filigrana che lo dichiara.
 
 > **Attenzione** Dopo la prima fattura emessa nello spazio reale, la fattura è congelata, il suo numero non può essere riutilizzato e quel mese è bloccato per il membro. Le correzioni passano da un annullamento, una nota di credito o un rimborso.

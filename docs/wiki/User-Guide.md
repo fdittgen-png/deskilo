@@ -5376,6 +5376,7 @@ A practitioner who reserves a room for their own clients pays its price. They re
 3. When a practitioner reserves a room for **The practitioner’s own clients**, the sheet shows the price, how it came about and until when cancelling is free. Nothing is sent before the price was read.
 4. Tap the reservation to read its price, what is charged and the invoice it is on. **Cancel the reservation** says first what cancelling costs.
 5. A practitioner who does not see the roster opens **My rooms** from the menu or from the calendar in **Me**.
+6. Whoever issues invoices opens **Rooms reserved** from the menu, chooses the day and taps the room hired. **Choose the customer** says there who pays. Once the room was used, **Invoice now** makes its invoice at once instead of at the usual time; its number then stands there, and **Open the invoice** opens it.
 
 **Good to know**
 
@@ -5383,6 +5384,8 @@ A practitioner who reserves a room for their own clients pays its price. They re
 - The price is kept when the room is reserved: changing the prices later changes nothing about it. If it changes while the sheet is open, you are asked to look at the new price first.
 - Cancelling too late costs the share the business set. It costs nothing when the business cancels, or when the business reserved or moved the room itself.
 - When the business reserves a room for a practitioner or moves their reservation, the practitioner is told. The notice names the room and the time, not the price, and opens the reservation.
+- Whoever only issues invoices reads of a hired room the practitioner, the time and whether it is invoiced, not the note. Every other reservation reads **Taken**. They neither move nor cancel anything.
+- What holds an invoice back is said under **Invoice now**: no customer is chosen, no service is chosen in the setting **Room hire: service on the invoice**, or the price was agreed in another currency. Put it right and tap again: an invoice is never made twice.
 
 **See also:** [Reserve a room](#reserve-a-room)
 
@@ -6977,7 +6980,7 @@ You want to know, before you rely on it, which invoices DesKilo issues itself an
 
 | Situation | In the app | Outside the app |
 |---|---|---|
-| A space in France or Germany, VAT-registered or outside the scope of VAT | Invoices issued, numbered, sent and followed up | — |
+| A space in the European Union, the United Kingdom, Switzerland or Canada, VAT-registered or outside the scope of VAT | Invoices issued, numbered, sent and followed up | — |
 | A desk, an office or a room, whoever the customer is, also abroad | Issued with your VAT: the place of supply is the building | — |
 | A space in another country | Bookings, statements and payments | The invoices, with your accountant |
 | The VAT-exempt regime | — | The invoices, with your accountant |
@@ -7261,7 +7264,7 @@ You declare how your organisation stands with VAT. The choice decides which numb
 - Outside the scope of VAT: no VAT number is printed; the company registration number identifies you.
 - Below the limit for small businesses: your VAT number if you have one, otherwise your registration number. If you charge VAT, your VAT number is asked for.
 - Choosing the regime is a tax decision, not a software setting. Confirm it with your accountant before you issue invoices.
-- In this version the app issues invoices itself for workspaces in France or Germany, to domestic customers, whichever of the three answers you give.
+- In this version the app issues invoices itself for workspaces in the member states of the European Union, the United Kingdom, Switzerland and Canada, to domestic customers, whichever of the three answers you give. In Spain, Italy, Poland and Romania the national invoicing platform must be open for your business first. Elsewhere, keep statements here and issue invoices outside the app.
 
 **See also:** [VAT number](#vat-number) · [Company registration number](#company-registration-number)
 
@@ -7972,33 +7975,40 @@ You invoice a member for a month.
 
 - Invoices are derived from tracked data and cannot be composed by hand. The bottom line is the **Balance due**.
 - A month can only be invoiced once per member, and a month still running warns you that positions may change.
-- If a required detail is missing, **Complete these details before issuing** lists it (address, VAT number, exemption basis, VAT rate; also the workspace country, which must be France or Germany).
-- In this version, issuing in the app is available for workspaces in France or Germany, including for customers abroad: a desk, an office or a room carries your VAT wherever the customer lives. Export and exempt-buyer invoices, and a reverse charge without a valid VIES check, are issued outside the app with your accountant, and a general service to a customer abroad needs the customer's capacity (business or consumer) first.
+- If a required detail is missing, **Complete these details before issuing** lists it (address, VAT number, exemption basis, VAT rate; also the workspace country, which must be a member state of the European Union, the United Kingdom, Switzerland or Canada).
+- In this version, issuing in the app is available for workspaces in the member states of the European Union, the United Kingdom, Switzerland and Canada, including for customers abroad: a desk, an office or a room carries your VAT wherever the customer lives. Export and exempt-buyer invoices, and a reverse charge without a valid VIES check, are issued outside the app with your accountant, and a general service to a customer abroad needs the customer's capacity (business or consumer) first.
 - An issued invoice is signed and immutable.
 
 **See also:** [Month-close wizard](#the-month-close-wizard)
 
 <!-- anchor: user.invoicing.projects -->
-### Group a project under a service category
+### Run a customer project
 
 **Audience:** Owner · Billing administrator
 
-You file a customer project under one of your service categories, so projects and services are grouped the same way.
+You make a project for a customer, record the work done on it, and see what it sells for and what it costs.
 
 **Steps**
 
 1. In **Sales & collections**, open [Projects](https://fdittgen-png.github.io/deskilo/#/money/projects) and tap **New project**.
-2. Pick the **Category** among your service categories, then the customer and the dates.
+2. Enter the **Name** and pick the **Customer**. A customer who is not in the list yet is made with **New customer**, at its end. The rest is optional.
 3. Tap **Save**.
 
 **Good to know**
 
+- **Start** is today until you change it. Give the **End** or a **Duration** in days, weeks or months: the one you typed last counts and works out the other. A new start leaves the end where it is; an end before the start is said under its field.
+- **Planned hours** and **Budget before VAT** are what the project is measured against.
+- The category stands under **More**. **New category** makes one from there, for whoever may change the settings of the business. Without a category the project is simply not grouped.
+- On the open project tap **+ Time**, **+ Sale**, **+ Purchase**, **+ Person** or **+ Event**. The project is already chosen.
+- Type a time as you say it: "2 d", "7.5 h", "1:30" or "90 min". A day is eight hours, and the field shows how it was read, for example "2 days = 16 h". A number alone is hours.
+- When a freelancer does the work, pick the supplier and enter the **Cost before VAT / h** beside your price. It starts at what this supplier asked last on this project, else on any. The entry then says how both amounts come about: "16 h × €80.00 = €1,280.00 · cost €840.00 (Atelier Plume)".
+- The supplier's bill made from an entry adds the VAT, at the rate of that supplier's last bill, else at your own standard rate. Check it against the paper before you submit it. An entry from before that says "incl. VAT" keeps its amount.
 - The list is your own: open **Settings**, then **Master data**, then **Service categories** to add or rename one. A rename shows on every project grouped under it.
 - A retired category is not offered for a new project.
 - A project created before categories were picked keeps the words it was given. When those words are the name of one of your categories, the project is grouped under it; otherwise the project shows its words followed by "not a category".
 - To change a project, open it and tap **Edit project**: the form it was created with opens, filled with its name, customer, category, dates and limits. Words that are not a category show under the picker followed by "not a category" until you pick one; saved without a pick, the project keeps its words.
 - If the change is refused, for example because a new period would leave recorded work outside it, the form stays open with what you typed and says so.
-- If the categories cannot be read, the picker says so and the project cannot be saved until they are read.
+- If the categories, the customers or the suppliers cannot be read, the form says why and offers **Try again**; what you typed stays.
 - Projects stand in **Sales & collections**, beside the quotes and the orders. On a wide screen a project opens beside the list.
 - To invoice a project, open it and tap **Invoice time and sales**. Its recorded time (the hours at the hourly rate) and its sales (one each at their price) go into one invoice draft, each line named after the project, the time first. The draft opens to be checked and issued like any invoice. Each entry then names that draft, so nothing is invoiced twice; a scheduled event is not invoiced. The button shows while the project has time or sales not yet invoiced.
 
@@ -8386,6 +8396,8 @@ Before figures go to your accountant, you see whether a period adds up: what cus
 - **Not checked** means that a part could not be read. It never means that the part is right. Run the check again, or choose a shorter period.
 - **Known and correct** lists what looks unusual and is right, such as a tax that belongs to another month.
 - **Not recorded** beside **Sent to the accountant** means that accounting periods and accounting systems are both switched off. It is a setting, not an error.
+- The check also names an invoice when a closed period holds another amount received than the payments of those days. You decide: reopen the period with a reason and export it again, or have your accountant book the difference in an open period. Too much in the closed period: customers debit, bank credit. Too little: the other way round.
+- A payment you approve after its month was closed is booked on the day of the approval. Its text in the books names the day the money came in.
 - The check only shows. It repairs nothing and books nothing.
 - With several sites, the entries and the exports cover the chosen site only. The other parts cover the whole business.
 

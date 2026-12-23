@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../core/calendar/calendar_item.dart';
+import '../../../../../core/navigation/list_detail_route.dart';
 import '../../../../../core/navigation/routes.dart';
 import '../../../../../core/time/business_calendar.dart';
 import '../../../../money/domain/money_face.dart';
@@ -53,7 +54,7 @@ mixin CalendarItemOpening<T extends ConsumerStatefulWidget> on ConsumerState<T> 
           ),
         );
       case ProjectLink(:final id): // #5012 the project's record
-        unawaited(context.push(Routes.moneyProject(id)));
+        openRecordFrom(context, Routes.moneyProject(id));
       case LedgerLink(:final period):
         // #720 — a payment lands on the Payments face of that month.
         ref.read(moneyFaceControllerProvider.notifier).show(MoneyFace.payments);

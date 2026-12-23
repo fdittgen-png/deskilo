@@ -5118,6 +5118,7 @@ A practitioner who reserves a room for their own clients pays its price. They re
 3. When a practitioner reserves a room for **The practitioner’s own clients**, the sheet shows the price, how it came about and until when cancelling is free. Nothing is sent before the price was read.
 4. Tap the reservation to read its price, what is charged and the invoice it is on. **Cancel the reservation** says first what cancelling costs.
 5. A practitioner who does not see the roster opens **My rooms** from the menu or from the calendar in **Me**.
+6. Whoever issues invoices opens **Rooms reserved** from the menu, chooses the day and taps the room hired. **Choose the customer** says there who pays. Once the room was used, **Invoice now** makes its invoice at once instead of at the usual time; its number then stands there, and **Open the invoice** opens it.
 
 **Good to know**
 
@@ -5125,6 +5126,8 @@ A practitioner who reserves a room for their own clients pays its price. They re
 - The price is kept when the room is reserved: changing the prices later changes nothing about it. If it changes while the sheet is open, you are asked to look at the new price first.
 - Cancelling too late costs the share the business set. It costs nothing when the business cancels, or when the business reserved or moved the room itself.
 - When the business reserves a room for a practitioner or moves their reservation, the practitioner is told. The notice names the room and the time, not the price, and opens the reservation.
+- Whoever only issues invoices reads of a hired room the practitioner, the time and whether it is invoiced, not the note. Every other reservation reads **Taken**. They neither move nor cancel anything.
+- What holds an invoice back is said under **Invoice now**: no customer is chosen, no service is chosen in the setting **Room hire: service on the invoice**, or the price was agreed in another currency. Put it right and tap again: an invoice is never made twice.
 
 **See also:** [Reserve a room](help:user.sessions.reserve-room)
 
@@ -6631,7 +6634,7 @@ You want to know, before you rely on it, which invoices DesKilo issues itself an
 
 | Situation | In the app | Outside the app |
 |---|---|---|
-| A space in France or Germany, VAT-registered or outside the scope of VAT | Invoices issued, numbered, sent and followed up | — |
+| A space in the European Union, the United Kingdom, Switzerland or Canada, VAT-registered or outside the scope of VAT | Invoices issued, numbered, sent and followed up | — |
 | A desk, an office or a room, whoever the customer is, also abroad | Issued with your VAT: the place of supply is the building | — |
 | A space in another country | Bookings, statements and payments | The invoices, with your accountant |
 | The VAT-exempt regime | — | The invoices, with your accountant |
@@ -6903,7 +6906,7 @@ You declare how your organisation stands with VAT. The choice decides which numb
 - Outside the scope of VAT: no VAT number is printed; the company registration number identifies you.
 - Below the limit for small businesses: your VAT number if you have one, otherwise your registration number. If you charge VAT, your VAT number is asked for.
 - Choosing the regime is a tax decision, not a software setting. Confirm it with your accountant before you issue invoices.
-- In this version the app issues invoices itself for workspaces in France or Germany, to domestic customers, whichever of the three answers you give.
+- In this version the app issues invoices itself for workspaces in the member states of the European Union, the United Kingdom, Switzerland and Canada, to domestic customers, whichever of the three answers you give. In Spain, Italy, Poland and Romania the national invoicing platform must be open for your business first. Elsewhere, keep statements here and issue invoices outside the app.
 
 **See also:** [VAT number](help:user.money.vat.number) · [Company registration number](help:user.money.legal.legal-id)
 
@@ -7570,32 +7573,39 @@ You invoice a member for a month.
 
 - Invoices are derived from tracked data and cannot be composed by hand. The bottom line is the **Balance due**.
 - A month can only be invoiced once per member, and a month still running warns you that positions may change.
-- If a required detail is missing, **Complete these details before issuing** lists it (address, VAT number, exemption basis, VAT rate; also the workspace country, which must be France or Germany).
-- In this version, issuing in the app is available for workspaces in France or Germany, including for customers abroad: a desk, an office or a room carries your VAT wherever the customer lives. Export and exempt-buyer invoices, and a reverse charge without a valid VIES check, are issued outside the app with your accountant, and a general service to a customer abroad needs the customer's capacity (business or consumer) first.
+- If a required detail is missing, **Complete these details before issuing** lists it (address, VAT number, exemption basis, VAT rate; also the workspace country, which must be a member state of the European Union, the United Kingdom, Switzerland or Canada).
+- In this version, issuing in the app is available for workspaces in the member states of the European Union, the United Kingdom, Switzerland and Canada, including for customers abroad: a desk, an office or a room carries your VAT wherever the customer lives. Export and exempt-buyer invoices, and a reverse charge without a valid VIES check, are issued outside the app with your accountant, and a general service to a customer abroad needs the customer's capacity (business or consumer) first.
 - An issued invoice is signed and immutable.
 
 **See also:** [Month-close wizard](help:user.invoicing.wizard)
 
-### Group a project under a service category
+### Run a customer project
 
 **Audience:** Owner · Billing administrator
 
-You file a customer project under one of your service categories, so projects and services are grouped the same way.
+You make a project for a customer, record the work done on it, and see what it sells for and what it costs.
 
 **Steps**
 
 1. In **Sales & collections**, open [Projects](app:/money/projects) and tap **New project**.
-2. Pick the **Category** among your service categories, then the customer and the dates.
+2. Enter the **Name** and pick the **Customer**. A customer who is not in the list yet is made with **New customer**, at its end. The rest is optional.
 3. Tap **Save**.
 
 **Good to know**
 
+- **Start** is today until you change it. Give the **End** or a **Duration** in days, weeks or months: the one you typed last counts and works out the other. A new start leaves the end where it is; an end before the start is said under its field.
+- **Planned hours** and **Budget before VAT** are what the project is measured against.
+- The category stands under **More**. **New category** makes one from there, for whoever may change the settings of the business. Without a category the project is simply not grouped.
+- On the open project tap **+ Time**, **+ Sale**, **+ Purchase**, **+ Person** or **+ Event**. The project is already chosen.
+- Type a time as you say it: "2 d", "7.5 h", "1:30" or "90 min". A day is eight hours, and the field shows how it was read, for example "2 days = 16 h". A number alone is hours.
+- When a freelancer does the work, pick the supplier and enter the **Cost before VAT / h** beside your price. It starts at what this supplier asked last on this project, else on any. The entry then says how both amounts come about: "16 h × €80.00 = €1,280.00 · cost €840.00 (Atelier Plume)".
+- The supplier's bill made from an entry adds the VAT, at the rate of that supplier's last bill, else at your own standard rate. Check it against the paper before you submit it. An entry from before that says "incl. VAT" keeps its amount.
 - The list is your own: open **Settings**, then **Master data**, then **Service categories** to add or rename one. A rename shows on every project grouped under it.
 - A retired category is not offered for a new project.
 - A project created before categories were picked keeps the words it was given. When those words are the name of one of your categories, the project is grouped under it; otherwise the project shows its words followed by "not a category".
 - To change a project, open it and tap **Edit project**: the form it was created with opens, filled with its name, customer, category, dates and limits. Words that are not a category show under the picker followed by "not a category" until you pick one; saved without a pick, the project keeps its words.
 - If the change is refused, for example because a new period would leave recorded work outside it, the form stays open with what you typed and says so.
-- If the categories cannot be read, the picker says so and the project cannot be saved until they are read.
+- If the categories, the customers or the suppliers cannot be read, the form says why and offers **Try again**; what you typed stays.
 - Projects stand in **Sales & collections**, beside the quotes and the orders. On a wide screen a project opens beside the list.
 - To invoice a project, open it and tap **Invoice time and sales**. Its recorded time (the hours at the hourly rate) and its sales (one each at their price) go into one invoice draft, each line named after the project, the time first. The draft opens to be checked and issued like any invoice. Each entry then names that draft, so nothing is invoiced twice; a scheduled event is not invoiced. The button shows while the project has time or sales not yet invoiced.
 
@@ -7934,6 +7944,8 @@ Before figures go to your accountant, you see whether a period adds up: what cus
 - **Not checked** means that a part could not be read. It never means that the part is right. Run the check again, or choose a shorter period.
 - **Known and correct** lists what looks unusual and is right, such as a tax that belongs to another month.
 - **Not recorded** beside **Sent to the accountant** means that accounting periods and accounting systems are both switched off. It is a setting, not an error.
+- The check also names an invoice when a closed period holds another amount received than the payments of those days. You decide: reopen the period with a reason and export it again, or have your accountant book the difference in an open period. Too much in the closed period: customers debit, bank credit. Too little: the other way round.
+- A payment you approve after its month was closed is booked on the day of the approval. Its text in the books names the day the money came in.
 - The check only shows. It repairs nothing and books nothing.
 - With several sites, the entries and the exports cover the chosen site only. The other parts cover the whole business.
 
@@ -8961,7 +8973,7 @@ You want to see a whole setup for a business without places, from the kind to th
 **Good to know**
 
 - The demo practice shows the result: three years of monthly invoices for its own services, in euros with German VAT, and an empty floor plan.
-- Issuing invoices inside DesKilo works for France and Germany only today, and the practice is in Germany.
+- Issuing invoices inside DesKilo works for the member states of the European Union, the United Kingdom, Switzerland and Canada, and the practice is in Germany.
 - No step of this list waits for a place: the practice can invoice on its first day.
 
 **See also:** [Money and tax](help:setup.money.overview) · [Invoice by hand or automatically](help:setup.money.invoicing)
@@ -9197,7 +9209,7 @@ You want the space to know where it lives. These four choices drive more than th
 
 **Good to know**
 
-- The app lists many countries, but issuing invoices inside DesKilo works for France and Germany only today. Elsewhere you keep statements and issue invoices outside the app.
+- The app lists many countries, but issuing invoices inside DesKilo works for the member states of the European Union, the United Kingdom, Switzerland and Canada. In Spain, Italy, Poland and Romania the national invoicing platform must be open for your business first. Elsewhere you keep statements here and issue invoices outside the app.
 - What each country can do in this build, operation by operation (VAT filing, e-invoices, the counter), is in the [country coverage table](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). A site in another country with the space's currency stays a site of this space; another currency makes it a house, a business of its own with its country's rules: use **Add a house abroad** (see [Organisation](help:user.workspace.settings.organisation)).
 - The workspace language is not your own app language, which is in your personal settings.
 
@@ -9541,7 +9553,7 @@ That is 45 − 4 + 4 = 45 features on. The template carries no identity, so the 
 
 **Audience:** Owner
 
-You rent desks to members and send them invoices every month, in France or Germany. There is no ready-made template, so this profile is a list of what to add to the Core set, in this order. Everything in it chains from **Money tab** and **Invoices**, which are already on.
+You rent desks to members and send them invoices every month, in a country the app issues invoices for. There is no ready-made template, so this profile is a list of what to add to the Core set, in this order. Everything in it chains from **Money tab** and **Invoices**, which are already on.
 
 | # | Switch on | Why | Needs |
 |---|---|---|---|
@@ -9567,7 +9579,7 @@ Then add only what applies to you:
 **Good to know**
 
 - Before the first invoice, complete your legal identity and VAT. See [Legal identity and invoicing](help:setup.money.identity).
-- Issuing here works for spaces in France and Germany only.
+- Issuing here works for spaces in the member states of the European Union, the United Kingdom, Switzerland and Canada. In Spain, Italy, Poland and Romania the national invoicing platform must be open for your business first. Elsewhere, keep statements here and issue invoices outside the app.
 - Switch these on one at a time and issue a test invoice in a test space first. See [The order to switch things on](help:setup.features.order).
 
 **See also:** [Money and invoicing](help:setup.money.overview) · [Start from a template or from nothing](help:setup.before.template)
@@ -9675,7 +9687,7 @@ The app has guards for some contradictions and none for others. In the table, a 
 | If you have… | Guard in the app | Gap that remains |
 |---|---|---|
 | **Invoices** on, no legal identity | Issuing is refused, with **Complete these details before issuing** listing the missing address, VAT number and so on. The need also shows in **Setting up this space**, as **The space's legal identity and address**, **Needed before invoicing**, and in What needs you. | The feature is on from the first day, so nothing prevents inviting members and running a month before the identity exists. |
-| A country other than France or Germany | Issuing says the country "must be France or Germany for issuing here". | Nothing warns you when you choose the country or switch invoicing on. |
+| A country outside the European Union, the United Kingdom, Switzerland and Canada | Issuing says the country "must be a member state of the European Union, the United Kingdom, Switzerland or Canada for issuing here". Keep statements here and issue invoices outside the app. | Nothing warns you when you choose the country or switch invoicing on. |
 | Registered for VAT, no rate in force | Issuing is refused until a default rate is in force. The description of **VAT management** and the warning on the legal identity screen say so. | With **VAT management** off, the configuration is hidden while the stored rates keep applying. Check the rates after switching it off. |
 | **Online payments** on, no provider | A new online payment is refused when the feature is off; the missing provider shows in **Setting up this space**. | You can switch it on without a provider. Connect it first: [Payment provider](help:user.money.payments.provider). |
 | **Kiosk mode** on, no badges and no kiosk member | **RFID / NFC badges**, **QR badges**, **Member photos at the kiosk** and **Sign in with a badge** cannot be on without it. | Nothing checks that a kiosk member exists or that a badge has been issued. See [Run a wall tablet](help:user.kiosk.mode). |
@@ -10223,7 +10235,7 @@ Answer two questions: do members pay you for the space, and do you want the lega
 |---|---|---|
 | 1. No money | The space is free, or members are friends who share the rent outside the app | You leave the money features off. Members book; nobody is billed. |
 | 2. Statements and payments, invoices outside | You already have an accountant or an invoicing tool, or you work in a country DesKilo cannot issue invoices for | Members have a monthly statement, you record the payments you receive, and you export the figures for your accountant. The legal invoices are produced elsewhere. |
-| 3. Invoices issued by DesKilo | You are in France or Germany, and you are settled on whether you charge VAT | DesKilo produces signed, numbered invoices from what was booked, with your legal identity printed on them. |
+| 3. Invoices issued by DesKilo | You are in the European Union, the United Kingdom, Switzerland or Canada, and you are settled on whether you charge VAT | DesKilo produces signed, numbered invoices from what was booked, with your legal identity printed on them. |
 
 **Steps**
 
@@ -10233,7 +10245,7 @@ Answer two questions: do members pay you for the space, and do you want the lega
 
 **Good to know**
 
-- In-app invoice issuing exists today for a workspace in **France** or **Germany**. In any other country, use path 2: statements stay available.
+- The app issues invoices for a workspace in a member state of the **European Union**, the **United Kingdom**, **Switzerland** or **Canada**. In Spain, Italy, Poland and Romania the national invoicing platform must be open for your business first. In any other country, use path 2: statements stay available, and you issue invoices outside the app.
 - The server refuses to issue, and the list **Complete these details before issuing** says why, when a detail is missing or when the treatment is one DesKilo does not handle: cross-border sales, reverse charge and export must be reviewed and issued outside the app with your accountant.
 - A small business that charges no VAT (franchise en base, Kleinunternehmer) issues its invoices here too: they print the wording of the law instead of VAT.
 - Switching a feature off stops new business of that kind; it deletes nothing.
@@ -10659,7 +10671,7 @@ Push does not come with the app by itself. If you run your space on the shared r
 - Without steps 1 to 4, nothing is pushed, whatever the switches say. The feed, the bell and the messages still work.
 - The detailed checklist is for the operator: see [Platforms](help:user.advanced.platforms) and [Your own server](help:user.advanced.own-server).
 - Push text never carries a name or a time: this is deliberate, for privacy.
-- Pair the push secret on each installation: store the same private random value in Vault as `deskilo_push_shared_secret` first, then as `PUSH_SHARED_SECRET` for the push function. Test a message and a reminder after pairing. Without the secret, the push function accepts only the service credential, so messages and reminders are not sent until the secret is paired. Never copy the secret into the app or the setup XML.
+- Pair the push secret on each installation: store the same private random value in Vault as `deskilo_push_shared_secret` first, then as `PUSH_SHARED_SECRET` for the push function. Test a message and a reminder after pairing. Without the secret, the push function accepts only the service credential, so no push copy of a message or a reminder is sent until the secret is paired. The messages and reminders themselves arrive in the feed, the bell and the message list. Never copy the secret into the app or the setup XML.
 
 **See also:** [Push notifications on this device](help:user.privacy.push)
 
@@ -10985,7 +10997,7 @@ You want to know which of your mistakes the app will point out, and where it wil
 | The line that stops a first booking | The areas the list marks **Needed for a first booking**: a time zone, a currency, an open weekday, one seat, members who hold **Book and use reservations** (a new space grants them nothing), and, when a validation rule of any kind asks for more validators than exist, those validators. The rest is optional and can be set aside with **Later**. | **Before anyone can book here**, on the Get started card of [Reserve](app:/reserve) |
 | The line that stops a first invoice | With **Invoices** on, the space's legal identity and address. No invoice can be issued without them, so the area cannot be set aside. | **Setting up this space**: the area **The space's legal identity and address**, marked **Needed before invoicing**; while it is the next step, the card's headline reads "Before invoicing: …" |
 | What your features still need locally | Bank details, an online payment provider, an e-invoicing account, a site. The legal identity is not listed here: with **Invoices** on it is an area of its own (above). | The same card, area **Details your features need (identity, bank, platforms)**, with **Set up** and **Recommended** |
-| The invoice guard | An invoice is refused until it is complete: the workspace address, its VAT number, a country France or Germany, a legal basis for an exemption, the member's name, address and VAT number when reverse charge applies, a VAT rate in force, an explanation for every line billed at 0 %. Cross-border, reverse-charge, export and exempt invoices are refused: issue them outside the app. | **Complete these details before issuing**, with the missing items listed |
+| The invoice guard | An invoice is refused until it is complete: the workspace address, its VAT number, a country the app issues invoices for, a legal basis for an exemption, the member's name, address and VAT number when reverse charge applies, a VAT rate in force, an explanation for every line billed at 0 %. Cross-border, reverse-charge, export and exempt invoices are refused: issue them outside the app. | **Complete these details before issuing**, with the missing items listed |
 | The online payment guard | With **Online payments** off, the server refuses a new online payment. One already open still settles. | The payment screens (the feature row carries no note about it) |
 | The validation guard | **Required validations** above the people available, for any kind of request. | **Not enough eligible validators.** in the rule editor; "A policy asks for more validators than this space has" in the readiness list, where **Roles and who validates requests** then becomes required |
 | The currency and country lock | Once the space has issued a document or recorded money, the server refuses any change of **Currency** or **Country**, from the settings form, an import or anywhere else. The time zone is not locked. | "The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved." when you save [Workspace](app:/workspace-settings) |
@@ -11011,7 +11023,7 @@ You want the honest list of what stays your responsibility. These are configurat
 
 | Mistake | Why nothing stops it | Avoid it by |
 |---|---|---|
-| Choosing a country other than France or Germany and expecting invoices | The app offers many countries and VAT rates, but issues invoices only for France and Germany. Nothing says so when you choose the country. | Deciding before you promise members an invoice. Elsewhere, keep statements in the app and issue invoices outside it. |
+| Choosing a country outside the European Union, the United Kingdom, Switzerland and Canada and expecting invoices | The app offers more countries and VAT rates than it issues invoices for. In Spain, Italy, Poland and Romania it issues once the national invoicing platform is open for your business. Nothing says so when you choose the country. | Deciding before you promise members an invoice. Elsewhere, keep statements in the app and issue invoices outside it. |
 | Being registered for VAT with no rate in force | Issuing is refused, but only at the first invoice. The description of **VAT management** and the warning on the legal identity screen say so; nothing stops you earlier. With **VAT management** off, the configuration is hidden but the stored rates keep applying. | Adding the rate under [VAT](app:/vat) before the first month-close, and running a trial invoice. |
 | **Online payments** on with no provider | You can switch it on; the missing provider shows only as an item in the readiness list. | Connecting the provider first, then switching on. |
 | **Invoices** on with no legal identity | The feature is on from the first day. The readiness list marks the identity **Needed before invoicing** and What needs you raises it, but nothing stops you inviting members and running a month; the refusal comes at issue time. | Filling in the identity before telling members they will be invoiced. |
@@ -11321,7 +11333,7 @@ You make the first invoice, in two languages, in the test space, with your accou
 
 **Good to know**
 
-- The app issues invoices in France and Germany only today. It refuses to issue when an essential is missing and names what is missing.
+- The app issues invoices in the member states of the European Union, the United Kingdom, Switzerland and Canada; elsewhere, keep statements here and issue invoices outside the app. It refuses to issue when an essential is missing and names what is missing.
 - Invoices in a test space carry a watermark that says so.
 
 > **Careful** After the first issued invoice in the real space, the invoice is frozen, its number cannot be reused and that month is locked for the member. Corrections go through a void, a credit note or a refund.

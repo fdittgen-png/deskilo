@@ -124,6 +124,7 @@ class _PlanDraft {
     return guardSave(
       domain: 'stock',
       message: 'a count plan was not saved',
+      requestId: requestId,
       action: () async {
         await counts.savePlan(workspaceId, (
           planId: _id,

@@ -24,7 +24,7 @@ Vous voulez savoir, avant de vous y fier, quelles factures DesKilo émet lui-mê
 
 | Situation | Dans l'application | Hors de l'application |
 |---|---|---|
-| Un espace en France ou en Allemagne, assujetti à la TVA ou hors du champ de la TVA | Factures émises, numérotées, envoyées et suivies | — |
+| Un espace dans l'Union européenne, au Royaume-Uni, en Suisse ou au Canada, assujetti à la TVA ou hors du champ de la TVA | Factures émises, numérotées, envoyées et suivies | — |
 | Un poste, un bureau ou une salle, quel que soit le client, même à l'étranger | Émis avec votre TVA : le lieu de la prestation est le bâtiment | — |
 | Un espace dans un autre pays | Réservations, relevés et paiements | Les factures, avec votre comptable |
 | Le régime d'exonération de TVA | — | Les factures, avec votre comptable |
@@ -308,7 +308,7 @@ Vous déclarez la situation de votre organisation au regard de la TVA. Ce choix 
 - Hors du champ de la TVA : aucun numéro de TVA n'est imprimé ; c'est le numéro d'immatriculation qui vous identifie.
 - Sous le seuil des petites entreprises : votre numéro de TVA si vous en avez un, sinon votre numéro d'immatriculation. Si vous facturez la TVA, votre numéro de TVA est demandé.
 - Choisir le régime est une décision fiscale, pas un réglage logiciel. Confirmez-le avec votre comptable avant d'émettre des factures.
-- Dans cette version, l'app émet elle-même les factures pour les espaces établis en France ou en Allemagne, à des clients nationaux, quelle que soit votre réponse parmi les trois.
+- Dans cette version, l'app émet elle-même les factures pour les espaces établis dans les États membres de l'Union européenne, au Royaume-Uni, en Suisse et au Canada, à des clients nationaux, quelle que soit votre réponse parmi les trois. En Espagne, en Italie, en Pologne et en Roumanie, la plateforme nationale de facturation doit d'abord être ouverte pour votre entreprise. Ailleurs, gardez les relevés ici et émettez les factures en dehors de l'app.
 
 **Voir aussi:** [Numéro de TVA](help:user.money.vat.number) · [Numéro d'immatriculation](help:user.money.legal.legal-id)
 
@@ -1019,33 +1019,40 @@ Vous facturez un membre pour un mois.
 
 - Les factures sont dérivées des données suivies et ne se composent pas à la main. La dernière ligne est le **Solde**.
 - Un mois ne peut être facturé qu'une fois par membre, et un mois encore en cours vous avertit que les positions peuvent changer.
-- Si une information obligatoire manque, **Complétez ces informations avant d'émettre** la liste (adresse, numéro de TVA, fondement de l'exonération, taux de TVA ; aussi le pays de l'espace, qui doit être la France ou l'Allemagne).
-- Dans cette version, l'émission dans l'app est disponible pour les espaces établis en France ou en Allemagne, y compris pour des clients à l'étranger : un poste, un bureau ou une salle porte votre TVA où que vive le client. Les factures à l'export ou à un acheteur exonéré, et une autoliquidation sans vérification VIES valide, sont émises hors de l'app avec votre comptable, et une prestation générale à un client à l'étranger demande d'abord sa qualité (professionnel ou consommateur).
+- Si une information obligatoire manque, **Complétez ces informations avant d'émettre** la liste (adresse, numéro de TVA, fondement de l'exonération, taux de TVA ; aussi le pays de l'espace, qui doit être un État membre de l'Union européenne, le Royaume-Uni, la Suisse ou le Canada).
+- Dans cette version, l'émission dans l'app est disponible pour les espaces établis dans les États membres de l'Union européenne, au Royaume-Uni, en Suisse et au Canada, y compris pour des clients à l'étranger : un poste, un bureau ou une salle porte votre TVA où que vive le client. Les factures à l'export ou à un acheteur exonéré, et une autoliquidation sans vérification VIES valide, sont émises hors de l'app avec votre comptable, et une prestation générale à un client à l'étranger demande d'abord sa qualité (professionnel ou consommateur).
 - Une facture émise est signée et immuable.
 
 **Voir aussi:** [Assistant de clôture](help:user.invoicing.wizard)
 
 <!-- anchor: user.invoicing.projects -->
-### Classer un projet dans une catégorie de services
+### Mener un projet client
 
 **Public:** Propriétaire · Administrateur·rice facturation
 
-Vous classez un projet client dans l'une de vos catégories de services, pour que projets et services soient regroupés de la même façon.
+Vous créez un projet pour un client, vous saisissez le travail effectué et vous voyez ce qu'il rapporte et ce qu'il coûte.
 
 **Étapes**
 
 1. Dans **Ventes et encaissements**, ouvrez [Projets](app:/money/projects) et touchez **Nouveau projet**.
-2. Choisissez la **Catégorie** parmi vos catégories de services, puis le client et les dates.
+2. Saisissez le **Nom** et choisissez le **Client**. Un client absent de la liste se crée avec **Nouveau client**, à la fin de celle-ci. Le reste est facultatif.
 3. Touchez **Enregistrer**.
 
 **Bon à savoir**
 
+- Le **Début** est aujourd'hui tant que vous ne le changez pas. Indiquez la **Fin** ou une **Durée** en jours, semaines ou mois : la dernière saisie compte et calcule l'autre. Un nouveau début laisse la fin où elle est ; une fin avant le début est signalée sous son champ.
+- Les **Heures prévues** et le **Budget HT** servent à mesurer l'avancement du projet.
+- La catégorie se trouve sous **Plus**. **Nouvelle catégorie** en crée une à cet endroit, pour qui peut modifier les paramètres de l'entreprise. Sans catégorie, le projet n'est simplement pas classé.
+- Dans le projet ouvert, touchez **+ Temps**, **+ Vente**, **+ Achat**, **+ Personne** ou **+ Événement**. Le projet est déjà choisi.
+- Écrivez une durée comme vous la dites : « 2 j », « 7,5 h », « 1:30 » ou « 90 min ». Une journée compte huit heures, et le champ montre comment il a lu la saisie, par exemple « 2 jours = 16 h ». Un nombre seul compte des heures.
+- Quand un indépendant fait le travail, choisissez le fournisseur et saisissez le **Coût HT / h** à côté de votre prix. Le champ reprend ce que ce fournisseur a demandé en dernier sur ce projet, sinon sur un autre. L'entrée montre ensuite d'où viennent les deux montants : « 16 h × 80,00 € = 1 280,00 € · coût 840,00 € (Atelier Plume) ».
+- La facture du fournisseur créée à partir d'une entrée ajoute la TVA, au taux de la dernière facture de ce fournisseur, sinon à votre propre taux normal. Comparez-la au document avant de la soumettre. Une entrée plus ancienne marquée « TTC » garde son montant.
 - La liste est la vôtre : ouvrez **Paramètres**, puis **Données de référence**, puis **Catégories de services** pour en ajouter ou en renommer une. Un nouveau nom apparaît sur tous les projets qui y sont classés.
 - Une catégorie retirée n'est pas proposée pour un nouveau projet.
 - Un projet créé avant le choix des catégories garde les mots qu'on lui a donnés. Quand ces mots sont le nom de l'une de vos catégories, le projet y est classé ; sinon il affiche ses mots suivis de « pas une catégorie ».
 - Pour modifier un projet, ouvrez-le et touchez **Modifier le projet** : le formulaire de sa création s'ouvre, rempli avec son nom, son client, sa catégorie, ses dates et ses limites. Des mots qui ne sont pas une catégorie s'affichent sous le sélecteur suivis de « pas une catégorie » jusqu'à ce que vous en choisissiez une ; enregistré sans choix, le projet garde ses mots.
 - Si la modification est refusée, par exemple parce qu'une nouvelle période laisserait du travail enregistré en dehors, le formulaire reste ouvert avec ce que vous avez saisi et le dit.
-- Si les catégories ne peuvent pas être lues, le sélecteur le dit et le projet ne peut pas être enregistré tant qu'elles ne sont pas lues.
+- Si les catégories, les clients ou les fournisseurs ne peuvent pas être lus, le formulaire dit pourquoi et propose **Réessayer** ; votre saisie reste.
 - Les projets se trouvent dans **Ventes et encaissements**, à côté des devis et des commandes. Sur un grand écran, un projet s'ouvre à côté de la liste.
 - Pour facturer un projet, ouvrez-le et touchez **Facturer le temps et les ventes**. Son temps saisi (les heures au taux horaire) et ses ventes (une unité chacune à son prix) vont dans un brouillon de facture, chaque ligne nommée d'après le projet, le temps d'abord. Le brouillon s'ouvre pour être vérifié et émis comme toute facture. Chaque entrée nomme ensuite ce brouillon, si bien que rien n'est facturé deux fois ; un événement planifié n'est pas facturé. Le bouton s'affiche tant que le projet a du temps ou des ventes non encore facturés.
 
@@ -1433,6 +1440,8 @@ Avant que les chiffres partent chez votre comptable, vous voyez si une période 
 - **Non vérifié** veut dire qu'une partie n'a pas pu être lue. Cela ne veut jamais dire qu'elle est juste. Relancez la vérification ou choisissez une période plus courte.
 - **Connu et correct** montre ce qui paraît inhabituel et qui est juste, comme une taxe qui appartient à un autre mois.
 - **Non enregistré** à côté de **Envoyé au comptable** veut dire que les périodes comptables et les systèmes comptables sont désactivés. C'est un réglage, pas une erreur.
+- La vérification nomme aussi une facture quand une période clôturée contient un autre montant encaissé que les paiements de ces jours. C'est vous qui décidez : rouvrez la période avec un motif et exportez-la à nouveau, ou faites enregistrer l'écart par votre comptable dans une période ouverte. Trop dans la période clôturée : clients au débit, banque au crédit. Pas assez : l'inverse.
+- Un paiement que vous approuvez après la clôture de son mois est enregistré le jour de l'approbation. Son libellé dans les livres nomme le jour où l'argent est arrivé.
 - La vérification montre seulement. Elle ne corrige rien et n'enregistre aucune écriture.
 - Avec plusieurs sites, les écritures et les exports ne concernent que le site choisi. Les autres parties concernent toute l'entreprise.
 

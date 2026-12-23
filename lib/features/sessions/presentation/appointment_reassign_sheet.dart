@@ -13,6 +13,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/refusal_text.dart';
+import '../../../core/trace/server_answer_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/dropdown_field.dart';
@@ -147,7 +148,10 @@ class _ReassignForm {
       roomId: room,
     ));
     if (refused == null) return null;
-    return _refusalWords(l10n, refused) ?? knownRefusalText(l10n, refused) ?? l10n.sessionSaveFailed;
+    return _refusalWords(l10n, refused) ??
+        serverAnswerText(l10n, refused) ??
+        knownRefusalText(l10n, refused) ??
+        l10n.sessionSaveFailed;
   }
 
   /// A refusal the desk names in its own words: the practitioner who does not give the service, who is not free then

@@ -122,6 +122,7 @@ class _State extends ConsumerState<StockCountTaskScreen> {
           return guardSave(
             domain: 'stock',
             message: 'a bulk read was not counted',
+            requestId: requestId,
             action: () async {
               answer = await ref.read(stockCycleCountsProvider).countByTagRead(workspaceId, requestId: requestId, taskId: widget.taskId, codes: codes);
             },
@@ -162,6 +163,7 @@ class _State extends ConsumerState<StockCountTaskScreen> {
           return guardSave(
             domain: 'stock',
             message: 'a line was not counted',
+            requestId: requestId,
             action: () async {
               result = await ref
                   .read(stockCycleCountsProvider)
@@ -203,6 +205,7 @@ class _State extends ConsumerState<StockCountTaskScreen> {
           return guardSave(
             domain: 'stock',
             message: 'a line was not skipped',
+            requestId: requestId,
             action: () async {
               await ref.read(stockCycleCountsProvider).skipLine(workspaceId, line.lineId, fields.text('reason').trim(), requestId);
             },

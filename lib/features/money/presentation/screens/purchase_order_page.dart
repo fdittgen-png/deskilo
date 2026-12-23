@@ -135,6 +135,7 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
             context,
             domain: 'money',
             message: 'purchase order save failed',
+            requestId: requestId,
             errorText: l10n.purchaseOrderRefused,
             action: () async {
               await ref

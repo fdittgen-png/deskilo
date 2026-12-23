@@ -242,7 +242,7 @@ Das ergibt 45 − 4 + 4 = 45 eingeschaltete Funktionen. Die Vorlage bringt keine
 
 **Zielgruppe:** Inhaber
 
-Sie vermieten Tische an Mitglieder und schicken ihnen jeden Monat Rechnungen, in Frankreich oder Deutschland. Es gibt keine fertige Vorlage; dieses Profil ist also eine Liste dessen, was Sie zum Kern hinzufügen, in dieser Reihenfolge. Alles daran hängt an **Finanzen-Tab** und **Rechnungen**, die schon an sind.
+Sie vermieten Tische an Mitglieder und schicken ihnen jeden Monat Rechnungen, in einem Land, für das die App Rechnungen ausstellt. Es gibt keine fertige Vorlage; dieses Profil ist also eine Liste dessen, was Sie zum Kern hinzufügen, in dieser Reihenfolge. Alles daran hängt an **Finanzen-Tab** und **Rechnungen**, die schon an sind.
 
 | # | Einschalten | Warum | Braucht |
 |---|---|---|---|
@@ -268,7 +268,7 @@ Fügen Sie dann nur hinzu, was auf Sie zutrifft:
 **Gut zu wissen**
 
 - Vervollständigen Sie vor der ersten Rechnung Ihre rechtliche Identität und die Umsatzsteuer. Siehe [Rechtliche Identität und Rechnungen](help:setup.money.identity).
-- Das Ausstellen funktioniert hier nur für Spaces in Frankreich und Deutschland.
+- Das Ausstellen funktioniert hier für Spaces in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada. In Spanien, Italien, Polen und Rumänien muss zuerst die nationale Rechnungsplattform für Ihren Betrieb geöffnet sein. Anderswo führen Sie die Kontoauszüge hier weiter und stellen Rechnungen außerhalb der App aus.
 - Schalten Sie diese einzeln ein und stellen Sie zuerst in einem Test-Space eine Testrechnung aus. Siehe [Die Reihenfolge beim Einschalten](help:setup.features.order).
 
 **Siehe auch:** [Geld und Rechnungen](help:setup.money.overview) · [Mit einer Vorlage oder bei null beginnen](help:setup.before.template)
@@ -380,7 +380,7 @@ Die App hat Schutzvorkehrungen für manche Widersprüche und für andere keine. 
 | Wenn Sie … haben | Schutz in der App | Verbleibende Lücke |
 |---|---|---|
 | **Rechnungen** an, keine rechtliche Identität | Das Ausstellen wird verweigert; **Vor der Ausstellung bitte ergänzen** listet die fehlende Adresse, Umsatzsteuernummer usw. auf. Der Bedarf erscheint auch in **Einrichtung dieses Workspace**, als **Rechtliche Identität und Adresse des Space**, **Vor der Rechnungsstellung nötig**, und in Was auf Sie wartet. | Die Funktion ist ab dem ersten Tag an; nichts hindert Sie also daran, Mitglieder einzuladen und einen Monat laufen zu lassen, bevor die Identität existiert. |
-| Ein anderes Land als Frankreich oder Deutschland | Das Ausstellen sagt, das Land „muss Frankreich oder Deutschland sein, um hier auszustellen“. | Nichts warnt Sie, wenn Sie das Land wählen oder die Rechnungsstellung einschalten. |
+| Ein Land außerhalb der Europäischen Union, des Vereinigten Königreichs, der Schweiz und Kanadas | Das Ausstellen sagt, das Land „muss ein Mitgliedstaat der Europäischen Union, das Vereinigte Königreich, die Schweiz oder Kanada sein, um hier auszustellen“. Führen Sie die Kontoauszüge hier weiter und stellen Sie Rechnungen außerhalb der App aus. | Nichts warnt Sie, wenn Sie das Land wählen oder die Rechnungsstellung einschalten. |
 | Für die Umsatzsteuer registriert, kein gültiger Satz | Das Ausstellen wird verweigert, bis ein Standardsatz gilt. Die Beschreibung von **USt-Verwaltung** und die Warnung auf dem Bildschirm der rechtlichen Identität sagen es. | Bei ausgeschalteter **USt-Verwaltung** ist die Konfiguration verborgen, während die gespeicherten Sätze weiter gelten. Prüfen Sie die Sätze nach dem Ausschalten. |
 | **Online-Zahlungen** an, kein Anbieter | Eine neue Online-Zahlung wird abgelehnt, wenn die Funktion aus ist; der fehlende Anbieter erscheint in **Einrichtung dieses Workspace**. | Sie können sie ohne Anbieter einschalten. Binden Sie ihn zuerst an: [Zahlungsanbieter](help:user.money.payments.provider). |
 | **Kiosk-Modus** an, keine Badges und kein Kiosk-Mitglied | **RFID-/NFC-Badges**, **QR-Badges**, **Mitgliederfotos am Kiosk** und **Mit Ausweis anmelden** können ohne ihn nicht an sein. | Nichts prüft, ob ein Kiosk-Mitglied existiert oder ein Badge ausgegeben wurde. Siehe [Ein Wand-Tablet betreiben](help:user.kiosk.mode). |

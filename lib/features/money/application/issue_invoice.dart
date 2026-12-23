@@ -147,7 +147,7 @@ class InvoiceIssuance {
       return unknown;
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'invoice issue outcome unknown', error: e, stackTrace: st);
-      return CommandUnreached(appFailureFrom(e));
+      return lookUnreached(e);
     }
   }
 
@@ -173,7 +173,7 @@ class InvoiceIssuance {
       };
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'invoice receipt unreadable', error: e, stackTrace: st);
-      return CommandUnreached(appFailureFrom(e));
+      return lookUnreached(e);
     }
   }
 

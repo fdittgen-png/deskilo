@@ -22,6 +22,7 @@ import '../domain/business_cancel.dart';
 import '../domain/session_roster.dart';
 import '../providers/open_places_providers.dart' show openPlacesProvider;
 import '../providers/session_roster_providers.dart';
+import 'roster_refusal_text.dart';
 
 /// The field key of the compensation, under which its problem is reported.
 const _compensationKey = 'businessCancelCompensation';
@@ -71,7 +72,7 @@ abstract final class BusinessCancelSheet {
               }
               return null;
             case BusinessCancelRefused(:final error):
-              return knownRefusalText(l10n, error) ?? l10n.sessionRosterFailed;
+              return knownRefusalText(l10n, error) ?? sessionNotDoneText(l10n, error);
             case BusinessCancelLost():
               // the same booking keeps its request id: submitting again asks for the first answer
               return l10n.sessionRosterLost;

@@ -332,7 +332,9 @@ in the language of the guide), with these differences:
   they act). The tone is a calm mentor's: short, concrete, with one worked example per chapter (the demo
   workspace *Atelier du Marché* and its figures are the running example).
 - Legal and tax statements: describe what the app does and which choices the owner confirms with an accountant;
-  never certify anything; the app issues invoices in France and Germany only today.
+  never certify anything; the app issues invoices in the member states of the European Union, the United Kingdom,
+  Switzerland and Canada (Spain, Italy, Poland and Romania once the national invoicing platform is open for the
+  business); elsewhere, statements stay in the app and invoices are issued outside it.
 - Screenshots: same runner and spec format. The setup wizard page of the build can be photographed too:
   `{"id": "setup-wizard-identity", "url": "#/features", "view": "phone", "steps": [{"css": "…"}], …}`
   (steps `css`, `eval` and the usual ones; no demo is entered for a `url` shot). Prefer cut-outs (`parts`) that show

@@ -11,8 +11,11 @@
 // it. What changes is that ERROR comes to mean "the app is wrong".
 import 'dart:io';
 
+import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/data/app_failure_from.dart';
 import 'package:deskilo/core/trace/trace_logger.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 void main() {
   group('isTransientNetworkFailure', () {
@@ -43,6 +46,34 @@ void main() {
         ),
         isFalse,
       );
+    });
+
+    test('a connection of the database that broke is one, by its code', () {
+      for (final code in const [PgCode.adminShutdown, PgCode.crashShutdown, PgCode.cannotConnectNow, '08006']) {
+        final caught = PostgrestException(message: 'gone', code: code);
+        expect(isTransientNetworkFailure(caught), isTrue, reason: code);
+        expect(isTransientNetworkFailure(appFailureFrom(caught)), isTrue, reason: '$code, converted');
+      }
+    });
+
+    test('a server that stopped and undid everything is not one, whatever its details say', () {
+      for (final code in const [
+        PgCode.queryCanceled,
+        PgCode.tooManyConnections,
+        PgCode.pgrstNoConnection,
+        PgCode.pgrstInternalConnection,
+        PgCode.pgrstSchemaCacheConnection,
+        PgCode.pgrstPoolTimeout,
+      ]) {
+        final caught = PostgrestException(message: 'stopped', code: code, details: 'Connection refused (os error 111)');
+        expect(isTransientNetworkFailure(caught), isFalse, reason: code);
+        expect(isTransientNetworkFailure(appFailureFrom(caught)), isFalse, reason: '$code, converted');
+      }
+    });
+
+    test('a code quoted in the words or the details of another answer is not read as its code', () {
+      const other = PostgrestException(message: 'no', code: PgCode.uniqueViolation, details: 'code: 08006, details: x');
+      expect(isTransientNetworkFailure(other), isFalse);
     });
 
     test('a real crash is not a network failure', () {

@@ -34,7 +34,6 @@ import '../../providers/billing_customer_providers.dart';
 import '../../providers/service_fulfilment_providers.dart';
 import '../engagements/engagement_invoice_link.dart';
 import '../engagements/engagement_text.dart';
-import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
 import '../quotes/quote_text.dart';
 import '../standalone/standalone_invoice_screen.dart' show StandaloneInvoiceScreen;
 import 'money_view_data.dart';
@@ -320,7 +319,7 @@ class _Content extends ConsumerWidget {
           dense: true,
           // #4636 -- the invoice opens
           trailing: const Icon(Icons.chevron_right),
-          onTap: () => context.push('$invoicesPath/${i.invoiceId}'),
+          onTap: () => openRecordFrom(context, Routes.invoice(i.invoiceId)),
           title: Text(i.number),
           subtitle: Text(
             l10n.engagementPaidOf(engagementAmount(context, i.paidCents, i.currency), engagementAmount(context, i.totalCents, i.currency)),

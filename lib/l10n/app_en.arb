@@ -8915,6 +8915,10 @@
   "@billingAccessNotAllowed": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   },
+  "billingAccessNotChanged": "That did not work. Nothing was changed.",
+  "@billingAccessNotChanged": {
+    "description": "The server refused an act on the online access of a customer, or the look at it, for a reason the app does not know. Followed by the sentence that the cause is not known."
+  },
   "billingAccessPaymentSoon": "Pay these invoices online, or declare a payment you already made: the business confirms it.",
   "@billingAccessPaymentSoon": {
     "description": "the billing access of a customer to their own invoices (#4164)"
@@ -9302,9 +9306,9 @@
   "@billingCustomerPhone": {
     "description": "the billing customers screen and editor (#4164)"
   },
-  "billingCustomerSaveFailed": "The customer could not be saved. Try again.",
+  "billingCustomerSaveFailed": "The customer was not saved.",
   "@billingCustomerSaveFailed": {
-    "description": "the billing customers screen and editor (#4164)"
+    "description": "The server refused a change of a billing customer for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
   "billingCustomerStale": "This customer changed since you opened it. Close it and open it again; nothing was saved.",
   "@billingCustomerStale": {
@@ -11571,13 +11575,13 @@
   "@businessLinkEnd": {
     "description": "#4168 ends a link, from either side."
   },
-  "businessLinkFailed": "The link was not saved. Retry.",
+  "businessLinkFailed": "The link was not saved.",
   "@businessLinkFailed": {
-    "description": "#4168 a failure that is not a refusal."
+    "description": "The server refused a link for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
-  "businessLinkGone": "This link is no longer available.",
+  "businessLinkGone": "This customer or this link was not found.",
   "@businessLinkGone": {
-    "description": "#4168 refusal: the link is unknown to the caller."
+    "description": "Refusal: the customer or the link is unknown to the person who asks."
   },
   "businessLinkNotAllowed": "Only an administrator of the business answers or asks for a link.",
   "@businessLinkNotAllowed": {
@@ -12798,9 +12802,9 @@
   "@claimRefusedNothingToFree": {
     "description": "#3556 Refusal: the payment was already withdrawn"
   },
-  "claimRefusedOther": "The business refused these invoices for this payment. Refresh and try again.",
+  "claimRefusedOther": "Nothing was charged or changed.",
   "@claimRefusedOther": {
-    "description": "#3556 Refusal of a payment's invoices whose code this version does not know"
+    "description": "A payment's invoices were refused for a reason this version does not know. Followed by the sentence that the cause is not known."
   },
   "claimRefusedOtherMonth": "These invoices are of another month than this payment. Nothing was charged.",
   "@claimRefusedOtherMonth": {
@@ -16442,6 +16446,14 @@
   "demoExamplePersonalWho": "As a member of several businesses",
   "@demoExamplePersonalWho": {
     "description": "#4952 the Demo entry's examples: demoExamplePersonalWho"
+  },
+  "demoExamplePilates": "See what a hired room earns and costs",
+  "@demoExamplePilates": {
+    "description": "the Demo entry's examples: the business of a practitioner who hires a room"
+  },
+  "demoExamplePilatesWho": "As the bookkeeper of a Pilates teacher",
+  "@demoExamplePilatesWho": {
+    "description": "the Demo entry's examples: who looks at the business of a practitioner who hires a room"
   },
   "demoExamplePractice": "See the day's appointments",
   "@demoExamplePractice": {
@@ -23173,6 +23185,18 @@
       }
     }
   },
+  "failureNothingSaved": "Nothing was saved.",
+  "@failureNothingSaved": {
+    "description": "The server refused a change for a reason the app does not know. Followed by the sentence that the cause is not known."
+  },
+  "failureServerNoAnswer": "The server did not answer. We do not know whether it was saved. Look before you try again.",
+  "@failureServerNoAnswer": {
+    "description": "The connection to the database broke while a request was on its way: whether it was saved is unknown, so the reader looks for it before sending it again."
+  },
+  "failureServerTooSlow": "The server was too slow and stopped. Nothing was saved. Try again.",
+  "@failureServerTooSlow": {
+    "description": "The server stopped a request over its time limit, or could not reach its database, and undid everything: it is certain that nothing was saved."
+  },
   "favoriteKeptOnDeviceRefused": "Kept on this device only: your account cannot save this place.",
   "@favoriteKeptOnDeviceRefused": {
     "description": "Shown as a text in personal space card (me)."
@@ -24773,7 +24797,7 @@
   "@featureSpaceRentalTitle": {
     "description": "#4690 renting out a space"
   },
-  "featureStandaloneInvoicingDesc": "Invoice a named customer for a completed service or an agreed deliverable today, with itemised lines and explicit dates, and no booking, subscription or month behind it. The server computes every amount; you confirm a preview and issue it. Off: invoices are issued per member and month as before.",
+  "featureStandaloneInvoicingDesc": "Invoice a named customer for a completed service or an agreed deliverable today, with itemised lines and explicit dates, and no booking, subscription or month behind it. It also opens Projects: the time, the sales and the purchases of a customer’s work. The server computes every amount; you confirm a preview and issue it. Off: invoices are issued per member and month as before.",
   "@featureStandaloneInvoicingDesc": {
     "description": "#4165 feature switch: featureStandaloneInvoicingDesc"
   },
@@ -30705,7 +30729,7 @@
   "@invoiceCreditNoteRefusedOff": {
     "description": "#4558 the credit note of an issued invoice"
   },
-  "invoiceCreditNoteRefusedOther": "This invoice can no longer be credited.",
+  "invoiceCreditNoteRefusedOther": "Nothing was recorded for this credit note.",
   "@invoiceCreditNoteRefusedOther": {
     "description": "#4558 the credit note of an issued invoice"
   },
@@ -44235,9 +44259,9 @@
   "@organisationRefusedOnlyAPerson": {
     "description": "#4008 — a member of one house asks to join another: organisationRefusedOnlyAPerson."
   },
-  "organisationRefusedOther": "The organisation could not be changed. Try again.",
+  "organisationRefusedOther": "The organisation was not changed.",
   "@organisationRefusedOther": {
-    "description": "#4006 — the organisation page: organisationRefusedOther."
+    "description": "The server refused a change of the organisation for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
   "organisationRefusedRequestUsed": "This request already made another business. Open the form again.",
   "@organisationRefusedRequestUsed": {
@@ -45832,6 +45856,36 @@
   "periodCheckCleanNotLogged": "Everything that can be checked adds up. What was sent to the accountant is not recorded here.",
   "@periodCheckCleanNotLogged": {
     "description": "the result when all is clean but the business keeps no record of the files it hands out"
+  },
+  "periodCheckClosedReceipt": "{number}: the closed period {from} to {to} holds {booked} received; the payments of those days come to {paid}.",
+  "@periodCheckClosedReceipt": {
+    "description": "a closed period keeps another amount received for an invoice than the payments of its days come to; the number is the invoice, from and to are the days of the closed period, both amounts arrive formatted with their currency",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "booked": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckClosedReceiptHelp": "Reopen that period and export it again, or have your accountant book the difference of {amount}.",
+  "@periodCheckClosedReceiptHelp": {
+    "description": "second sentence under periodCheckClosedReceipt: the two things a person can do; the amount is the difference without its sign, formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "periodCheckClosing": "Owed at the end",
   "@periodCheckClosing": {
@@ -49054,10 +49108,6 @@
   "@projectsChangeRefused": {
     "description": "Shown when a project change was not confirmed by the server."
   },
-  "projectsChooseCategory": "Select a category",
-  "@projectsChooseCategory": {
-    "description": "Shown under the category picker of a project when none is chosen."
-  },
   "projectsChooseCustomer": "Select a customer",
   "@projectsChooseCustomer": {
     "description": "Shown under the customer picker of a project when none is chosen."
@@ -49082,6 +49132,10 @@
   "@projectsContactsPartial": {
     "description": "Shown above the projects when the customers or suppliers could not be read."
   },
+  "projectsCostHelper": "The supplier’s bill adds the VAT.",
+  "@projectsCostHelper": {
+    "description": "Under the cost before VAT"
+  },
   "projectsCreateBothDrafts": "Create both drafts",
   "@projectsCreateBothDrafts": {
     "description": "Button that makes the sales draft and the supplier bill draft of a project entry."
@@ -49089,6 +49143,10 @@
   "projectsCreateDraft": "Create draft",
   "@projectsCreateDraft": {
     "description": "Button that makes the draft document of a project entry."
+  },
+  "projectsCustomersLoading": "Loading customers…",
+  "@projectsCustomersLoading": {
+    "description": "Under the customer list while it is read"
   },
   "projectsDraftUnavailable": "Draft unavailable. Check issued invoices.",
   "@projectsDraftUnavailable": {
@@ -49102,9 +49160,9 @@
   "@projectsEmpty": {
     "description": "Shown in the projects table when the business has no project."
   },
-  "projectsEndHelper": "Optional: a duration, when given, takes priority.",
-  "@projectsEndHelper": {
-    "description": "Line under a project's last-day field: the field is optional and a duration wins over it."
+  "projectsEndBeforeStart": "The end is before the start",
+  "@projectsEndBeforeStart": {
+    "description": "Said under the end of a project when it lies before its start"
   },
   "projectsEntriesOutside": "{count, plural, one{1 entry falls outside the new dates} other{{count} entries fall outside the new dates}}: move them first.",
   "@projectsEntriesOutside": {
@@ -49115,26 +49173,47 @@
       }
     }
   },
-  "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nNet sale {sale} · Gross cost {cost}",
-  "@projectsEntryLine": {
-    "description": "Details of a project entry: day, time, minutes and supplier, then its net sale and gross cost on a second line.",
+  "projectsEntryCost": "cost {amount}",
+  "@projectsEntryCost": {
+    "description": "What an entry costs, before VAT; the amount arrives formatted",
     "placeholders": {
-      "day": {
+      "amount": {
         "type": "String"
-      },
-      "clock": {
+      }
+    }
+  },
+  "projectsEntryCostGross": "cost {amount} incl. VAT",
+  "@projectsEntryCostGross": {
+    "description": "What an entry from before costs, with the VAT in it; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
         "type": "String"
-      },
-      "minutes": {
+      }
+    }
+  },
+  "projectsEntryCostOf": "{cost} ({supplier})",
+  "@projectsEntryCostOf": {
+    "description": "What an entry costs and who does it",
+    "placeholders": {
+      "cost": {
         "type": "String"
       },
       "supplier": {
         "type": "String"
-      },
-      "sale": {
+      }
+    }
+  },
+  "projectsEntrySale": "{time} × {price} = {total}",
+  "@projectsEntrySale": {
+    "description": "How the price of a time entry comes about",
+    "placeholders": {
+      "time": {
         "type": "String"
       },
-      "cost": {
+      "price": {
+        "type": "String"
+      },
+      "total": {
         "type": "String"
       }
     }
@@ -49151,33 +49230,29 @@
       }
     }
   },
-  "projectsFieldBudget": "Net sales budget (optional)",
+  "projectsFieldBudget": "Budget before VAT",
   "@projectsFieldBudget": {
-    "description": "Label of a project's optional net sales budget field."
+    "description": "What a project may come to, before VAT"
   },
-  "projectsFieldCost": "Supplier gross",
+  "projectsFieldCost": "Cost before VAT",
   "@projectsFieldCost": {
-    "description": "Label of the supplier's gross price of a sale or purchase."
+    "description": "What a supplier asks for a sale or a purchase, before VAT"
   },
-  "projectsFieldCostHourly": "Supplier gross / h",
+  "projectsFieldCostHourly": "Cost before VAT / h",
   "@projectsFieldCostHourly": {
-    "description": "Label of the supplier's gross hourly price of billable time."
+    "description": "What a supplier asks for an hour, before VAT"
   },
-  "projectsFieldDuration": "Duration (optional)",
+  "projectsFieldDuration": "Duration",
   "@projectsFieldDuration": {
-    "description": "Label of a project's optional length field, in the chosen unit."
-  },
-  "projectsFieldDurationUnit": "Duration unit",
-  "@projectsFieldDurationUnit": {
-    "description": "Label of the picker of the unit a project's length is given in."
+    "description": "How long a project lasts, a number"
   },
   "projectsFieldEnd": "End",
   "@projectsFieldEnd": {
     "description": "Label of a project's last-day field."
   },
-  "projectsFieldMinutes": "Minutes",
-  "@projectsFieldMinutes": {
-    "description": "Label of the minutes field of time or an event."
+  "projectsFieldHours": "Planned hours",
+  "@projectsFieldHours": {
+    "description": "The hours planned for a project"
   },
   "projectsFieldName": "Name",
   "@projectsFieldName": {
@@ -49187,17 +49262,25 @@
   "@projectsFieldRole": {
     "description": "Label of the field naming a partner's role on a project."
   },
-  "projectsFieldSell": "Customer net",
+  "projectsFieldSell": "Price before VAT",
   "@projectsFieldSell": {
-    "description": "Label of the customer's net price of a sale."
+    "description": "What the customer pays for a sale on a project, before VAT"
   },
-  "projectsFieldSellHourly": "Customer net / h",
+  "projectsFieldSellHourly": "Price before VAT / h",
   "@projectsFieldSellHourly": {
-    "description": "Label of the customer's net hourly price of billable time."
+    "description": "What the customer pays for an hour, before VAT"
+  },
+  "projectsFieldStart": "Start",
+  "@projectsFieldStart": {
+    "description": "The first day of a project"
   },
   "projectsFieldSupplier": "Supplier · Deskilo or external",
   "@projectsFieldSupplier": {
     "description": "Label of the supplier picker of a project entry; the supplier is a Deskilo member or an external one."
+  },
+  "projectsFieldTime": "Time",
+  "@projectsFieldTime": {
+    "description": "The label of the field that takes how long a piece of work took"
   },
   "projectsFieldWorkType": "Work type",
   "@projectsFieldWorkType": {
@@ -49207,20 +49290,23 @@
   "@projectsGone": {
     "description": "Shown on a project's page when the project it names is not among the business's projects."
   },
-  "projectsHeaderLine": "{customer} · {category} · {starts} → {ends}",
-  "@projectsHeaderLine": {
-    "description": "Line under an open project's title: its customer, category and period.",
+  "projectsHours": "{hours} h",
+  "@projectsHours": {
+    "description": "A length of time in hours",
     "placeholders": {
-      "customer": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsHoursMinutes": "{hours} h {minutes} min",
+  "@projectsHoursMinutes": {
+    "description": "A length of time in hours and minutes",
+    "placeholders": {
+      "hours": {
         "type": "String"
       },
-      "category": {
-        "type": "String"
-      },
-      "starts": {
-        "type": "String"
-      },
-      "ends": {
+      "minutes": {
         "type": "String"
       }
     }
@@ -49232,10 +49318,6 @@
   "projectsKindEvent": "Event",
   "@projectsKindEvent": {
     "description": "Kind of project entry: a scheduled event."
-  },
-  "projectsKindPartner": "Partner",
-  "@projectsKindPartner": {
-    "description": "Kind of project entry: a partner (supplier) working on the project."
   },
   "projectsKindProject": "Project",
   "@projectsKindProject": {
@@ -49253,24 +49335,6 @@
   "@projectsKindTime": {
     "description": "Kind of project entry: billable working time."
   },
-  "projectsListLine": "{category} · {customer} · {starts} → {ends}",
-  "@projectsListLine": {
-    "description": "A project's line in the list: its category, customer and period.",
-    "placeholders": {
-      "category": {
-        "type": "String"
-      },
-      "customer": {
-        "type": "String"
-      },
-      "starts": {
-        "type": "String"
-      },
-      "ends": {
-        "type": "String"
-      }
-    }
-  },
   "projectsLogTime": "Log as billable time",
   "@projectsLogTime": {
     "description": "Button that turns a scheduled event into billable time."
@@ -49279,9 +49343,26 @@
   "@projectsMenu": {
     "description": "Entry of the Sales menu that opens the freelance projects."
   },
+  "projectsMinutes": "{minutes} min",
+  "@projectsMinutes": {
+    "description": "A length of time under an hour",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsMore": "More",
+  "@projectsMore": {
+    "description": "Opens the fields of a project that are rarely needed"
+  },
   "projectsNew": "New project",
   "@projectsNew": {
     "description": "Button that opens the editor of a new project."
+  },
+  "projectsNewSupplier": "New supplier",
+  "@projectsNewSupplier": {
+    "description": "Last choice of the supplier list: makes a new supplier"
   },
   "projectsNoValue": "—",
   "@projectsNoValue": {
@@ -49294,6 +49375,18 @@
   "projectsOwnWork": "Own work",
   "@projectsOwnWork": {
     "description": "Choice of the supplier picker meaning no supplier: the person's own work."
+  },
+  "projectsPeriod": "{starts} → {ends}",
+  "@projectsPeriod": {
+    "description": "The first and the last day of a project",
+    "placeholders": {
+      "starts": {
+        "type": "String"
+      },
+      "ends": {
+        "type": "String"
+      }
+    }
   },
   "projectsProgress": "Time {hours} / {plannedHours} h     Net sales {sales} / {budget}",
   "@projectsProgress": {
@@ -49353,7 +49446,7 @@
   "@projectsReviewInvoice": {
     "description": "Button that opens the sales invoice made from a project entry."
   },
-  "projectsScheduleEvent": "Schedule event",
+  "projectsScheduleEvent": "New event",
   "@projectsScheduleEvent": {
     "description": "Button that opens the editor of a scheduled event on a project."
   },
@@ -49361,9 +49454,45 @@
   "@projectsShowOnCalendar": {
     "description": "Button choosing the optional start time that shows billable time on the calendar."
   },
+  "projectsSuppliersLoading": "Loading suppliers…",
+  "@projectsSuppliersLoading": {
+    "description": "Under the supplier list while it is read"
+  },
+  "projectsTimeHint": "For example 2 d, 7.5 h, 1:30 or 90 min",
+  "@projectsTimeHint": {
+    "description": "Under the empty time field"
+  },
   "projectsTimeInvalid": "Choose a valid local time",
   "@projectsTimeInvalid": {
     "description": "Shown when the chosen start time is missing or does not exist on that day in the workspace's time zone."
+  },
+  "projectsTimeRead": "= {time}",
+  "@projectsTimeRead": {
+    "description": "Under the time field: how it was read",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsTimeReadDays": "{count, plural, one{{days} day} other{{days} days}} = {time}",
+  "@projectsTimeReadDays": {
+    "description": "Under the time field: days typed and the hours they mean. The days arrive formatted, beside the number that picks the form",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "days": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsTimeUnread": "Write the time like 2 d, 7.5 h, 1:30 or 90 min",
+  "@projectsTimeUnread": {
+    "description": "The time field could not read what was typed"
   },
   "projectsTitle": "Projects · {currency}",
   "@projectsTitle": {
@@ -49377,10 +49506,6 @@
   "projectsUnavailable": "Projects unavailable. Check the workspace update and invoice access.",
   "@projectsUnavailable": {
     "description": "Shown when the projects could not be read for a reason other than the connection."
-  },
-  "projectsUnitHours": "Hours",
-  "@projectsUnitHours": {
-    "description": "Unit of a project's length: hours."
   },
   "projectsUnitMonths": "Months",
   "@projectsUnitMonths": {
@@ -49396,7 +49521,7 @@
   },
   "projectsWholeNumber": "Enter a positive whole number",
   "@projectsWholeNumber": {
-    "description": "Shown under a project field that needs a positive whole number."
+    "description": "The problem under a number that must be whole"
   },
   "provenanceFromTemplate": "From template «{name}»",
   "@provenanceFromTemplate": {
@@ -51647,6 +51772,10 @@
   "@quoteNotAllowedAction": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
   },
+  "quoteNotChanged": "The quote was not changed.",
+  "@quoteNotChanged": {
+    "description": "The server refused a change of a quote for a reason the app does not know. Followed by the sentence that the cause is not known."
+  },
   "quoteOpenOrder": "Open the order",
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
@@ -53063,6 +53192,10 @@
       }
     }
   },
+  "refusalSessionRoomReserveOther": "This is not possible for this room or this reservation.",
+  "@refusalSessionRoomReserveOther": {
+    "description": "A room reservation, its move or its cancelling refused for a reason the app does not know. Followed by the sentence that the cause is not known."
+  },
   "refusalSessionRoomReserveOver": "This reservation is over",
   "@refusalSessionRoomReserveOver": {
     "description": "cancelling a room reservation refused: it is over"
@@ -53086,7 +53219,7 @@
   },
   "refusalSessionRoomReserveRefused": "This room cannot be reserved like this",
   "@refusalSessionRoomReserveRefused": {
-    "description": "a room reservation refused for a reason this app does not know"
+    "description": "A room reservation the server cannot read, or for a purpose this room does not take."
   },
   "refusalSessionRoomReserveTakenAppointment": "Room taken {from}–{until} by an appointment",
   "@refusalSessionRoomReserveTakenAppointment": {
@@ -53240,10 +53373,6 @@
   "refusalSessionRosterNotNoShow": "Only a person marked as not come can be reported as checked in late.",
   "@refusalSessionRosterNotNoShow": {
     "description": "#3635 refusal DKO14 not_no_show"
-  },
-  "refusalSessionRosterRefused": "The roster refused this. Nothing was changed.",
-  "@refusalSessionRosterRefused": {
-    "description": "#3635 refusal DKO14 any other reason"
   },
   "refusalSessionRosterReviewed": "This late check-in was already reviewed.",
   "@refusalSessionRosterReviewed": {
@@ -59835,6 +59964,24 @@
   "@sessionRoomHireFreeUntilStart": {
     "description": "a room is cancelled for nothing until its reservation starts"
   },
+  "sessionRoomHireHeldCurrency": "The price was agreed in another currency than the business invoices in now. Set the currency of the business back, then invoice.",
+  "@sessionRoomHireHeldCurrency": {
+    "description": "the invoice of a hired room is held back: its price is in another currency"
+  },
+  "sessionRoomHireHeldCustomer": "No customer is chosen for this practitioner. Choose the customer above, then invoice.",
+  "@sessionRoomHireHeldCustomer": {
+    "description": "the invoice of a hired room is held back: nobody to invoice it to"
+  },
+  "sessionRoomHireHeldService": "No service is chosen that room hire is invoiced as. Choose it in the settings under “{setting}”, then invoice.",
+  "@sessionRoomHireHeldService": {
+    "description": "the invoice of a hired room is held back: no service; setting is the name of the setting",
+    "placeholders": {
+      "setting": {
+        "type": "String",
+        "description": "the name of the setting, as the settings show it"
+      }
+    }
+  },
   "sessionRoomHireHidden": "A price applies. The practitioner and whoever may see the finances read it.",
   "@sessionRoomHireHidden": {
     "description": "a price applies to a room, and its reader may not read which"
@@ -59871,9 +60018,33 @@
       }
     }
   },
+  "sessionRoomHireInvoiceFailed": "The invoice could not be made. Try again.",
+  "@sessionRoomHireInvoiceFailed": {
+    "description": "the invoice of a hired room was not made"
+  },
   "sessionRoomHireInvoiceHeld": "The invoice waits: something is missing that the business has to complete.",
   "@sessionRoomHireInvoiceHeld": {
     "description": "the invoice of a hired room cannot be made until the business completes something"
+  },
+  "sessionRoomHireInvoiceLost": "It is not known yet whether the invoice was made. Press “Invoice now” again: it is never made twice.",
+  "@sessionRoomHireInvoiceLost": {
+    "description": "the answer about the invoice of a hired room never came"
+  },
+  "sessionRoomHireInvoiceNow": "Invoice now",
+  "@sessionRoomHireInvoiceNow": {
+    "description": "button: make the invoice of a hired room at once"
+  },
+  "sessionRoomHireInvoiceNowHint": "Makes the invoice of this reservation at once.",
+  "@sessionRoomHireInvoiceNowHint": {
+    "description": "what the button Invoice now does"
+  },
+  "sessionRoomHireInvoiceOpen": "Open the invoice",
+  "@sessionRoomHireInvoiceOpen": {
+    "description": "button: open the invoice a hired room is on"
+  },
+  "sessionRoomHireInvoiced": "This reservation is on an invoice.",
+  "@sessionRoomHireInvoiced": {
+    "description": "a hired room is on an invoice whose number its reader is not told here"
   },
   "sessionRoomHireLateNow": "It is too late to cancel free: cancelling costs {percent} of the price.",
   "@sessionRoomHireLateNow": {
@@ -59922,6 +60093,10 @@
   "sessionRoomHoldsMine": "My rooms this week",
   "@sessionRoomHoldsMine": {
     "description": "the day page, one’s own: the heading over the rooms the reader holds this week"
+  },
+  "sessionRoomHoldsNone": "No room is reserved on this day.",
+  "@sessionRoomHoldsNone": {
+    "description": "whoever invoices the rooms hired: no room is reserved on the day chosen"
   },
   "sessionRoomHoldsTitle": "Rooms reserved",
   "@sessionRoomHoldsTitle": {
@@ -67969,10 +68144,6 @@
   "@stockEditNoRight": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditNotSaved": "Nothing was saved. Try again.",
-  "@stockEditNotSaved": {
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditPurchasable": "Can be bought",
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
@@ -68053,6 +68224,10 @@
   "stockEditUnitsHint": "A package holds a number of inventory units; a third of a litre is 1 divided by 3.",
   "@stockEditUnitsHint": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditUnitsNotSaved": "The item was saved, but its units were not changed.",
+  "@stockEditUnitsNotSaved": {
+    "description": "The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
   "stockEditUnitsTitle": "Package units",
   "@stockEditUnitsTitle": {
@@ -76151,6 +76326,14 @@
   "tillLayoutNoRoom": "There is no free place for this widget on this grid.",
   "@tillLayoutNoRoom": {
     "description": "#4448 the till layout editor"
+  },
+  "tillLayoutNotPublished": "The layout was not published.",
+  "@tillLayoutNotPublished": {
+    "description": "The publishing of a till layout was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
+  },
+  "tillLayoutNotSaved": "The layout was not saved.",
+  "@tillLayoutNotSaved": {
+    "description": "A till layout was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
   "tillLayoutNothingToSell": "This layout has no item key and no category key: the till and its board keep the keys they make from your items. Publish it anyway?",
   "@tillLayoutNothingToSell": {

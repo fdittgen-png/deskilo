@@ -112,7 +112,7 @@ class InvoiceReceiptActions {
         error: e,
         stackTrace: st,
       );
-      return CommandUnreached(appFailureFrom(e));
+      return lookUnreached(e);
     }
   }
 }

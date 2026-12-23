@@ -46,6 +46,8 @@ insert into listed (sig, reason) values
    'callable by the service role only'),
   ('credit_note_refund_needs_approval(uuid,integer)',
    'callable by the service role only'),
+  ('invoice_standing_payments(uuid)',
+   'callable by the service role only (the payments behind the receipts of the books: when a payment was decided, no event)'),
   ('invoice_still_due_cents(uuid)',
    'callable by the service role only'),
   ('join_workspace(text)',

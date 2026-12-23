@@ -41,6 +41,26 @@ enum RoomReservationState {
   static RoomReservationState of(String? wire) => values.where((s) => s.wire == wire).firstOrNull ?? reserved;
 }
 
+/// How the hire of a reservation stands with its invoice, for whoever issues invoices and reads nothing else of it.
+enum RoomHireState {
+  /// It will be invoiced once the room was used.
+  toCome('to_come'),
+
+  /// It is owed and on no invoice yet.
+  due('due'),
+
+  /// It is on an invoice.
+  invoiced('invoiced');
+
+  const RoomHireState(this.wire);
+
+  /// The state as the server writes it.
+  final String wire;
+
+  /// The state [wire] names; null when none is named, and for one this app does not know.
+  static RoomHireState? of(String? wire) => values.where((s) => s.wire == wire).firstOrNull;
+}
+
 /// Who made or last moved a reservation: by name, and whether they acted for the business rather than as its practitioner.
 @immutable
 class RoomActor {
@@ -54,7 +74,8 @@ class RoomActor {
   final bool business;
 }
 
-/// What a hold is, for whom it is and what for: known only to whom it is for and to whoever manages the services.
+/// What a hold is, for whom it is and what for: known only to whom it is for and to whoever manages the services. Whoever
+/// only issues invoices knows of a hired one its time, its practitioner and its [hire].
 @immutable
 class RoomHoldDetails {
   const RoomHoldDetails({
@@ -68,12 +89,13 @@ class RoomHoldDetails {
     this.note = '',
     this.madeBy,
     this.movedBy,
+    this.hire,
   });
 
   final String reservationId;
   final RoomReservationState state;
 
-  /// Null for a purpose this app does not know.
+  /// Null for a purpose this app does not know, and for a reader who is not told it.
   final RoomPurpose? purpose;
 
   /// The time reserved, without the buffers the hold adds.
@@ -86,6 +108,12 @@ class RoomHoldDetails {
 
   /// Who reserved it, and who moved it last; null where the server names nobody, and for one never moved.
   final RoomActor? madeBy, movedBy;
+
+  /// How its hire stands; named only to whoever reads the reservation for its invoice alone.
+  final RoomHireState? hire;
+
+  /// Whether it is hired out as far as its reader is told: held for the practitioner's own clients, or read for its invoice.
+  bool get forHire => purpose == RoomPurpose.ownWork || hire != null;
 
   /// Whether the business had the last word on its time: its practitioner then cancels it for nothing.
   bool get setByBusiness => (movedBy ?? madeBy)?.business ?? false;
@@ -135,6 +163,7 @@ class RoomHold {
               note: r.stringOr('note'),
               madeBy: RoomActor.read(r.objectOrNull('made_by')),
               movedBy: RoomActor.read(r.objectOrNull('moved_by')),
+              hire: RoomHireState.of(r.stringOrNull('hire')),
             ),
     );
   }

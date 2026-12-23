@@ -1,4 +1,7 @@
 {
   "@@locale": "fr",
-  "failureCauseUnknown": "{what} L'application n'a pas pu en déterminer la cause. Si cela se reproduit, signalez-le sur {url} ou écrivez à {email}."
+  "failureCauseUnknown": "{what} L'application n'a pas pu en déterminer la cause. Si cela se reproduit, signalez-le sur {url} ou écrivez à {email}.",
+  "failureServerTooSlow": "Le serveur a été trop lent et s'est arrêté. Rien n'a été enregistré. Réessayez.",
+  "failureServerNoAnswer": "Le serveur n'a pas répondu. Nous ne savons pas si l'enregistrement a eu lieu. Vérifiez avant de réessayer.",
+  "failureNothingSaved": "Rien n'a été enregistré."
 }

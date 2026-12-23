@@ -6,6 +6,7 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/backend/sent_requests.dart';
 import '../../../../core/format/cents.dart';
 import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -226,15 +227,18 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       context,
       domain: 'money',
       message: 'purchase draft save failed',
+      requestId: _requestId,
       errorText: context.l10n.purchasesRefused,
       action: () async {
         final id = await ref
             .read(purchaseCommandProvider)
             .saveBill(widget.workspaceId, _requestId, draft);
         if (id != null && _orderId != null) {
-          await ref
-              .read(purchaseOrderCommandsProvider)
-              .linkBill(widget.workspaceId, id, _orderId);
+          await afterFirstWrite(
+            () => ref
+                .read(purchaseOrderCommandsProvider)
+                .linkBill(widget.workspaceId, id, _orderId),
+          );
         }
         if (id != null) await widget.proposal?.onSaved?.call(id); // #5203 -- sent and matched to what was expected
       },

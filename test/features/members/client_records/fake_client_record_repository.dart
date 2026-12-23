@@ -6,6 +6,7 @@
 import 'dart:io';
 
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/members/domain/client_consent.dart';
 import 'package:deskilo/features/members/domain/client_record.dart';
 import 'package:deskilo/features/members/domain/client_record_repository.dart';
@@ -26,6 +27,9 @@ class FakeClientRecordRepository implements ClientRecordRepository {
   /// The next write is stored and its answer lost on the way back.
   bool loseNextAnswer = false;
 
+  /// The server is too slow: it stops every write and undoes it.
+  bool stop = false;
+
   int sent = 0;
 
   static PostgrestException _refusal(String code, String message, [String? detail]) =>
@@ -33,6 +37,7 @@ class FakeClientRecordRepository implements ClientRecordRepository {
 
   Future<T> _once<T extends Object>(String requestId, String body, T Function() act) async {
     sent++;
+    if (stop) throw _refusal(PgCode.queryCanceled, 'canceling statement due to statement timeout');
     final seen = _requests[requestId];
     if (seen != null) {
       if (seen.$1 != body) throw _refusal(DkCode.dkg07, 'this request id was already used for a different request');

@@ -292,9 +292,6 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// is that payment's amount. The aggregate stays [invoiceMatchesStore].
   final invoiceMatchPaymentsStore = <String, List<InvoiceMatch>>{};
 
-  /// #2355 — the instalments recorded one by one; tests seed them here.
-  final invoiceInstalmentsStore = <String, List<TaxPointPayment>>{};
-
   /// The parts in which each credit note was given back, as credit_note_refunds keeps them.
   final creditNoteRefundsStore = <String, List<CreditNoteRefund>>{};
 

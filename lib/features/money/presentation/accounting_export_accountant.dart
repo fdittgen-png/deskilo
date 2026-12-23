@@ -12,9 +12,9 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../domain/accountant_csv.dart';
 import '../domain/accountant_handoff.dart';
-import '../domain/accounting_view.dart';
 import '../domain/period_check_handover.dart';
 import '../providers/book_period_providers.dart';
+import '../providers/book_profile_providers.dart' show accountingExportSourceProvider;
 import '../providers/money_workspace_seam.dart';
 import '../providers/period_check_providers.dart';
 import 'accounting_export_run.dart';
@@ -121,13 +121,19 @@ extension AccountantAccountingExports on AccountingExportRun {
   /// year's.
   Future<bool> _stillTheReviewedBooks() async {
     final ids = {for (final i in invoices) i.id};
-    final fresh = accountingView([
+    // taken before the first wait: the screen may be gone after it
+    final source = ref.read(accountingExportSourceProvider);
+    final now = [
       for (final i in await invoiceQueries.fetchInvoices(workspace.id))
         if (ids.contains(i.id)) i,
-    ], await invoiceQueries.fetchInvoiceMatches(workspace.id));
+    ];
+    // Read the way the export was, else what one reading leaves out would look like a change. A source that refuses no
+    // longer holds the reviewed invoices.
+    final fresh = await source.readAgain(workspaceId: workspace.id, year: year, invoices: now);
     if (!context.mounted) return false;
     final kept = {for (final i in exported) i.id};
-    if (!stillTheSelectedSpace ||
+    if (fresh == null ||
+        !stillTheSelectedSpace ||
         accountantScopeDigest(fresh.invoices, fresh.matches, kept) !=
             accountantScopeDigest(exported, matches, kept)) {
       AppSnack.error(context, l10n.handoffChanged);

@@ -13,7 +13,7 @@ runs:
   using: composite
   steps:
     - name: Restore the pinned Supabase CLI
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ~/.cache/deskilo-toolchain/supabase
         key: toolchain-supabase-cli-2.118.0-${{ runner.os }}-${{ runner.arch }}

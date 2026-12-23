@@ -154,6 +154,7 @@ class _ScheduleDraft {
       context,
       domain: 'money',
       message: 'save business contract failed',
+      requestId: requestId,
       errorText: l10n.refusalBusinessContract,
       action: () async => outcome = await ref
           .read(expenseScheduleCommandProvider)

@@ -40,6 +40,13 @@ begin
          (new.starts_at, new.ends_at, new.member_id, new.seat_id, new.desk_id, new.office_id, new.level_id) then
     return new;
   end if;
+  if v_counts and v_open.id is not null then
+    -- under the lock of the charge: an invoice being issued is waited for, and seen
+    select * into v_open from public.reservation_charges c where c.id = v_open.id for update;
+    if v_open.invoice_id is not null then
+      perform public.rental_charge_invoiced_refuse(v_open, v_open.invoice_id);
+    end if;
+  end if;
 
   if v_counts then
     v_desk := coalesce(new.desk_id, (select s.desk_id from public.seats s where s.id = new.seat_id));

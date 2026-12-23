@@ -27,6 +27,7 @@ import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 
@@ -49,16 +50,44 @@ Future<void> _frames(WidgetTester tester) async {
 PriceRuleLine _line(RentalPlace place, PriceUnit unit, int cents, {int from = 1, int? to}) =>
     PriceRuleLine(place: place, unit: unit, fromUnits: from, toUnits: to, priceMinor: cents);
 
+/// Rentals whose server stops, or goes away in, one of a rate card's writes.
+class _Rentals extends FakeSpaceRentalRepository {
+  _Rentals({super.parentOf});
+
+  /// The code the lines of a practitioner's card, or of any card, fail with; null: they are saved.
+  String? practitionerLines, anyLines;
+
+  /// The code the choice to take the parent's prices fails with; null: it is saved.
+  String? fallback;
+
+  /// Fails with [code], when there is one.
+  void _fail(String? code) {
+    if (code != null) throw PostgrestException(message: 'no', code: code);
+  }
+
+  @override
+  Future<void> setLines(String workspaceId, RentalPlace place, List<PriceRuleLine> lines, {String? practitionerId}) async {
+    _fail(practitionerId == null ? anyLines : practitionerLines);
+    return super.setLines(workspaceId, place, lines, practitionerId: practitionerId);
+  }
+
+  @override
+  Future<void> setFallback(String workspaceId, RentalPlace place, {required bool on}) async {
+    _fail(fallback);
+    return super.setFallback(workspaceId, place, on: on);
+  }
+}
+
 /// A page with one button that opens [open]; the providers of the rental around it. The office is priced by the hour
 /// and the day, the table by the day in two bands; the seat has no lines and belongs to the table.
-Future<FakeSpaceRentalRepository> _pump(
+Future<_Rentals> _pump(
   WidgetTester tester,
   Future<Object?> Function(BuildContext context) open, {
   Set<WorkspaceFeature> features = const {WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers},
   Set<WorkspacePermission> rights = const {WorkspacePermission.manageBilling},
   Widget? child,
 }) async {
-  final rentals = FakeSpaceRentalRepository(parentOf: (p) => p.id == _seat.id ? _desk : null);
+  final rentals = _Rentals(parentOf: (p) => p.id == _seat.id ? _desk : null);
   await rentals.setLines('ws-1', _office, [_line(_office, PriceUnit.hour, 3000), _line(_office, PriceUnit.day, 15000)]);
   await rentals.setLines('ws-1', _desk, [
     _line(_desk, PriceUnit.day, 4500, to: 4),
@@ -256,6 +285,68 @@ void main() {
         if (l.place == room) (l.practitionerId, l.priceMinor),
     ];
     expect(saved, unorderedEquals([(null, 2000), ('p-1', 1500)]));
+  });
+
+  testWidgets('a rate card half saved is never said not saved: its lines stand when the server stops the rest', (tester) async {
+    final rentals = await _pump(
+      tester,
+      (context) => RateCardTask(
+        workspaceId: 'ws-1',
+        currency: 'EUR',
+        place: const (place: _seat, name: 'A1', path: 'A1', parent: (place: _desk, name: 'Team desk')),
+        lines: [_line(_seat, PriceUnit.hour, 600)],
+        fallback: false,
+      ).open(context),
+    );
+    await tester.tap(_key('open'));
+    await _frames(tester);
+    // the first write itself is stopped: nothing of it stands
+    rentals.anyLines = PgCode.queryCanceled;
+    await tester.tap(_key('space-rental-save'));
+    await _frames(tester);
+    expect(find.text(_en.failureServerTooSlow), findsOneWidget);
+    // the lines are saved, the second write is stopped
+    rentals
+      ..anyLines = null
+      ..fallback = PgCode.queryCanceled;
+    await tester.tap(_key('space-rental-save'));
+    await _frames(tester);
+    expect([for (final l in await rentals.lines('ws-1')) if (l.place == _seat) l.priceMinor], [600]);
+    expect(find.text(_en.failureServerNoAnswer), findsOneWidget);
+    expect(find.text(_en.failureServerTooSlow), findsNothing);
+    // from now on a stopped first write no longer proves that nothing was saved
+    rentals.anyLines = PgCode.queryCanceled;
+    await tester.tap(_key('space-rental-save'));
+    await _frames(tester);
+    expect(find.text(_en.failureServerTooSlow), findsNothing);
+    expect(find.text(_en.failureServerNoAnswer), findsOneWidget);
+  });
+
+  testWidgets('of several rate cards, one stopped after another was saved is never said not saved', (tester) async {
+    const room = (kind: RentalPlaceKind.sessionRoom, id: 'r-1');
+    final rentals = await _pump(
+      tester,
+      (context) => RateCardTask(
+        workspaceId: 'ws-1',
+        currency: 'EUR',
+        place: const (place: room, name: 'Treatment room', path: 'Treatment room', parent: null),
+        lines: [_line(room, PriceUnit.hour, 1800)],
+        fallback: false,
+        practitioners: const [(id: 'p-1', name: 'Emil')],
+      ).open(context),
+    );
+    await tester.tap(_key('open'));
+    await _frames(tester);
+    await tester.tap(_key('space-rental-for'));
+    await _frames(tester);
+    await tester.tap(find.text('Emil').last);
+    await _frames(tester);
+    rentals.practitionerLines = PgCode.queryCanceled;
+    await tester.tap(_key('space-rental-save'));
+    await _frames(tester);
+    expect([for (final l in await rentals.lines('ws-1')) if (l.place == room) l.priceMinor], [1800]);
+    expect(find.text(_en.failureServerNoAnswer), findsOneWidget);
+    expect(find.text(_en.failureServerTooSlow), findsNothing);
   });
 
   test('the rate cards open for who prices the places, or the rooms practitioners hire', () {

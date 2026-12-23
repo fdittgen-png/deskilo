@@ -116,6 +116,10 @@
    }
   }
  },
+ "sessionRoomHireInvoiced": "This reservation is on an invoice.",
+ "@sessionRoomHireInvoiced": {
+  "description": "a hired room is on an invoice whose number its reader is not told here"
+ },
  "sessionRoomHireNotInvoiced": "Not invoiced yet",
  "@sessionRoomHireNotInvoiced": {
   "description": "a hired room is charged and on no invoice yet"
@@ -257,5 +261,43 @@
     "description": "the day and the hours, already formatted"
    }
   }
+ },
+ "sessionRoomHireInvoiceNow": "Invoice now",
+ "@sessionRoomHireInvoiceNow": {
+  "description": "button: make the invoice of a hired room at once"
+ },
+ "sessionRoomHireInvoiceNowHint": "Makes the invoice of this reservation at once.",
+ "@sessionRoomHireInvoiceNowHint": {
+  "description": "what the button Invoice now does"
+ },
+ "sessionRoomHireInvoiceOpen": "Open the invoice",
+ "@sessionRoomHireInvoiceOpen": {
+  "description": "button: open the invoice a hired room is on"
+ },
+ "sessionRoomHireHeldCustomer": "No customer is chosen for this practitioner. Choose the customer above, then invoice.",
+ "@sessionRoomHireHeldCustomer": {
+  "description": "the invoice of a hired room is held back: nobody to invoice it to"
+ },
+ "sessionRoomHireHeldCurrency": "The price was agreed in another currency than the business invoices in now. Set the currency of the business back, then invoice.",
+ "@sessionRoomHireHeldCurrency": {
+  "description": "the invoice of a hired room is held back: its price is in another currency"
+ },
+ "sessionRoomHireHeldService": "No service is chosen that room hire is invoiced as. Choose it in the settings under “{setting}”, then invoice.",
+ "@sessionRoomHireHeldService": {
+  "description": "the invoice of a hired room is held back: no service; setting is the name of the setting",
+  "placeholders": {
+   "setting": {
+    "type": "String",
+    "description": "the name of the setting, as the settings show it"
+   }
+  }
+ },
+ "sessionRoomHireInvoiceFailed": "The invoice could not be made. Try again.",
+ "@sessionRoomHireInvoiceFailed": {
+  "description": "the invoice of a hired room was not made"
+ },
+ "sessionRoomHireInvoiceLost": "It is not known yet whether the invoice was made. Press “Invoice now” again: it is never made twice.",
+ "@sessionRoomHireInvoiceLost": {
+  "description": "the answer about the invoice of a hired room never came"
  }
 }

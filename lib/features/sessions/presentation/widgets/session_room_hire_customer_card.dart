@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// On a practitioner's record: the customer the rooms they hire for their own clients are invoiced to, and the way to
-// choose another. Shown to whoever issues invoices while rooms are hired out; without a customer the practitioner cannot
+// On a practitioner's record, and in the details of a room they hire: the customer the rooms they hire for their own
+// clients are invoiced to, and the way to choose another. Shown to whoever issues invoices while rooms are hired out; without a customer the practitioner cannot
 // reserve a room for their own clients, and the card says so.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

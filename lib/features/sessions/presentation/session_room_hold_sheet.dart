@@ -31,6 +31,7 @@ import 'session_room_hire_words.dart' show roomSetByWords;
 import 'session_room_hold_words.dart';
 import 'session_room_reserve_sheet.dart';
 import 'widgets/room_cancel_dialog.dart';
+import 'widgets/session_room_hire_invoicing.dart';
 import 'widgets/session_room_hire_lines.dart';
 
 /// What was chosen in the sheet, done once it is closed.
@@ -122,6 +123,8 @@ class _RoomHoldBody extends ConsumerWidget {
         dateOf: ref.watch(businessDateOfProvider), day: true);
     final live = details.state != RoomReservationState.cancelled && details.endsAt.isAfter(ref.watch(clockProvider).now());
     final manages = ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageServices);
+    // whoever opens it only to invoice it changes nothing about it
+    final changes = live && (manages || hold.mine);
     // a class goes into a reservation held for the business's sessions, once it is approved
     final plans = live && manages && details.purpose == RoomPurpose.business &&
         details.state == RoomReservationState.reserved && ref.watch(planClassInRoomProvider) != null;
@@ -145,6 +148,7 @@ class _RoomHoldBody extends ConsumerWidget {
             Text(roomHoldTitle(l10n, hold), style: theme.textTheme.titleMedium),
             for (final line in [...roomHoldLines(l10n, hold), ...roomSetByWords(l10n, details)]) Text(line),
             RoomHoldPrice(workspaceId: workspaceId, hold: hold, details: details),
+            RoomHireInvoicing(workspaceId: workspaceId, hold: hold, details: details),
             if (plans) ...[
               const FormGap(),
               FilledButton.icon(
@@ -155,7 +159,7 @@ class _RoomHoldBody extends ConsumerWidget {
               ),
               Text(l10n.sessionRoomPlanClassHint, style: theme.textTheme.bodySmall),
             ],
-            if (live) ...[
+            if (changes) ...[
               const FormGap(),
               if (ref.watch(mayReserveRoomsProvider))
                 OutlinedButton.icon(

@@ -5118,6 +5118,7 @@ Eine Fachkraft, die einen Raum für eigene Kunden reserviert, zahlt seinen Preis
 3. Reserviert eine Fachkraft einen Raum für **Eigene Kunden der Fachkraft**, zeigt das Formular den Preis, wie er zustande kommt und bis wann Stornieren kostenlos ist. Nichts wird gesendet, bevor der Preis gelesen ist.
 4. Tippen Sie auf die Reservierung, um den Preis, das Berechnete und die Rechnung zu lesen. **Reservierung stornieren** sagt zuerst, was die Stornierung kostet.
 5. Eine Fachkraft, die die Teilnehmerliste nicht sieht, öffnet **Meine Räume** im Menü oder im Kalender unter **Ich**.
+6. Wer Rechnungen ausstellt, öffnet **Reservierte Räume** im Menü, wählt den Tag und tippt auf den gemieteten Raum. **Kunden wählen** legt dort fest, wer zahlt. Nach der Nutzung erstellt **Jetzt abrechnen** die Rechnung sofort statt zum üblichen Zeitpunkt; ihre Nummer steht dann dort, und **Rechnung öffnen** öffnet sie.
 
 **Gut zu wissen**
 
@@ -5125,6 +5126,8 @@ Eine Fachkraft, die einen Raum für eigene Kunden reserviert, zahlt seinen Preis
 - Der Preis wird bei der Reservierung festgehalten: Spätere Preisänderungen ändern ihn nicht. Ändert er sich, während das Formular offen ist, sehen Sie sich zuerst den neuen an.
 - Eine zu späte Stornierung kostet den Anteil, den der Betrieb festgelegt hat. Sie kostet nichts, wenn der Betrieb storniert oder den Raum selbst reserviert oder verschoben hat.
 - Reserviert der Betrieb einen Raum für eine Fachkraft oder verschiebt er ihre Reservierung, wird sie benachrichtigt. Die Mitteilung nennt Raum und Zeit, nicht den Preis, und öffnet die Reservierung.
+- Wer nur Rechnungen ausstellt, liest bei einem gemieteten Raum die Fachkraft, die Zeit und ob er abgerechnet ist, nicht die Notiz. Bei jeder anderen Reservierung steht **Belegt**. Verschieben oder stornieren kann diese Person nichts.
+- Was eine Rechnung aufhält, steht unter **Jetzt abrechnen**: kein Kunde gewählt, keine Leistung in der Einstellung **Raummiete: Leistung auf der Rechnung**, oder der Preis wurde in einer anderen Währung vereinbart. Beheben Sie es und tippen Sie noch einmal: Eine Rechnung wird nie doppelt erstellt.
 
 **Siehe auch:** [Raum reservieren](help:user.sessions.reserve-room)
 
@@ -6631,7 +6634,7 @@ Sie möchten wissen, bevor Sie sich darauf verlassen, welche Rechnungen DesKilo 
 
 | Situation | In der App | Außerhalb der App |
 |---|---|---|
-| Ein Space in Frankreich oder Deutschland, umsatzsteuerpflichtig oder außerhalb des Anwendungsbereichs der Umsatzsteuer | Rechnungen ausgestellt, nummeriert, versendet und verfolgt | — |
+| Ein Space in der Europäischen Union, im Vereinigten Königreich, in der Schweiz oder in Kanada, umsatzsteuerpflichtig oder außerhalb des Anwendungsbereichs der Umsatzsteuer | Rechnungen ausgestellt, nummeriert, versendet und verfolgt | — |
 | Ein Platz, ein Büro oder ein Raum, für jeden Kunden, auch im Ausland | Mit Ihrer Umsatzsteuer ausgestellt: Ort der Leistung ist das Gebäude | — |
 | Ein Space in einem anderen Land | Buchungen, Abrechnungen und Zahlungen | Die Rechnungen, mit Ihrer Steuerberatung |
 | Das steuerbefreite Regime | — | Die Rechnungen, mit Ihrer Steuerberatung |
@@ -6903,7 +6906,7 @@ Sie erklären, wie Ihre Organisation umsatzsteuerlich dasteht. Die Wahl entschei
 - Nicht der Umsatzsteuer unterliegend: Es wird keine Umsatzsteuer-ID gedruckt; die Registernummer identifiziert Sie.
 - Unter der Grenze für Kleinunternehmer: Ihre Umsatzsteuer-ID, falls Sie eine haben, sonst Ihre Registernummer. Berechnen Sie Umsatzsteuer, wird Ihre Umsatzsteuer-ID verlangt.
 - Die Wahl des Regimes ist eine steuerliche Entscheidung, keine Software-Einstellung. Klären Sie sie mit Ihrer Buchhaltung, bevor Sie Rechnungen ausstellen.
-- In dieser Version stellt die App Rechnungen selbst aus, für Spaces in Frankreich oder Deutschland, an inländische Kunden, gleich welche der drei Antworten Sie geben.
+- In dieser Version stellt die App Rechnungen selbst aus, für Spaces in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada, an inländische Kunden, gleich welche der drei Antworten Sie geben. In Spanien, Italien, Polen und Rumänien muss zuerst die nationale Rechnungsplattform für Ihren Betrieb geöffnet sein. Anderswo führen Sie die Kontoauszüge hier weiter und stellen Rechnungen außerhalb der App aus.
 
 **Siehe auch:** [Umsatzsteuer-ID](help:user.money.vat.number) · [Registernummer](help:user.money.legal.legal-id)
 
@@ -7570,32 +7573,39 @@ Sie stellen einem Mitglied einen Monat in Rechnung.
 
 - Rechnungen werden aus erfassten Daten abgeleitet und lassen sich nicht von Hand zusammenstellen. Die letzte Zeile ist der **Saldo**.
 - Ein Monat kann pro Mitglied nur einmal abgerechnet werden, und bei einem laufenden Monat werden Sie gewarnt, dass sich Positionen ändern können.
-- Fehlt eine erforderliche Angabe, listet **Vor der Ausstellung bitte ergänzen** sie auf (Adresse, Umsatzsteuer-ID, Befreiungsgrundlage, Steuersatz; auch das Land des Space, das Frankreich oder Deutschland sein muss).
-- In dieser Version ist das Ausstellen in der App für Spaces in Frankreich oder Deutschland möglich, auch für Kunden im Ausland: Ein Arbeitsplatz, ein Büro oder ein Raum trägt Ihre Umsatzsteuer, wo immer der Kunde lebt. Ausfuhrrechnungen, Rechnungen an befreite Käufer und eine Steuerschuldnerschaft des Empfängers ohne gültige VIES-Prüfung werden außerhalb der App mit Ihrer Buchhaltung ausgestellt, und eine allgemeine Dienstleistung an einen Kunden im Ausland braucht zuerst dessen Kundeneigenschaft (Unternehmer oder Verbraucher).
+- Fehlt eine erforderliche Angabe, listet **Vor der Ausstellung bitte ergänzen** sie auf (Adresse, Umsatzsteuer-ID, Befreiungsgrundlage, Steuersatz; auch das Land des Space, das ein Mitgliedstaat der Europäischen Union, das Vereinigte Königreich, die Schweiz oder Kanada sein muss).
+- In dieser Version ist das Ausstellen in der App für Spaces in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada möglich, auch für Kunden im Ausland: Ein Arbeitsplatz, ein Büro oder ein Raum trägt Ihre Umsatzsteuer, wo immer der Kunde lebt. Ausfuhrrechnungen, Rechnungen an befreite Käufer und eine Steuerschuldnerschaft des Empfängers ohne gültige VIES-Prüfung werden außerhalb der App mit Ihrer Buchhaltung ausgestellt, und eine allgemeine Dienstleistung an einen Kunden im Ausland braucht zuerst dessen Kundeneigenschaft (Unternehmer oder Verbraucher).
 - Eine ausgestellte Rechnung ist signiert und unveränderlich.
 
 **Siehe auch:** [Monatsabschluss-Assistent](help:user.invoicing.wizard)
 
-### Ein Projekt einer Leistungskategorie zuordnen
+### Ein Kundenprojekt führen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
-Sie ordnen ein Kundenprojekt einer Ihrer Leistungskategorien zu, damit Projekte und Leistungen gleich gruppiert werden.
+Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen, was es einbringt und was es kostet.
 
 **Schritte**
 
 1. Öffnen Sie unter **Verkauf & Zahlungseingang** die [Projekte](app:/money/projects) und tippen Sie auf **Neues Projekt**.
-2. Wählen Sie die **Kategorie** unter Ihren Leistungskategorien, dann den Kunden und die Daten.
+2. Geben Sie die **Bezeichnung** ein und wählen Sie den **Kunden**. Einen Kunden, der noch nicht in der Liste steht, legen Sie an ihrem Ende mit **Neuer Kunde** an. Alles andere ist freiwillig.
 3. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
+- Der **Beginn** ist heute, bis Sie ihn ändern. Geben Sie das **Ende** oder eine **Dauer** in Tagen, Wochen oder Monaten an: Es gilt, was Sie zuletzt eingegeben haben, und das andere wird daraus berechnet. Ein neuer Beginn lässt das Ende stehen; liegt das Ende vor dem Beginn, steht das unter dem Feld.
+- An **Geplante Stunden** und **Budget ohne MwSt.** wird das Projekt gemessen.
+- Die Kategorie steht unter **Mehr**. **Neue Kategorie** legt dort eine an, für alle, die die Einstellungen des Unternehmens ändern dürfen. Ohne Kategorie ist das Projekt einfach nicht zugeordnet.
+- Tippen Sie im geöffneten Projekt auf **+ Zeit**, **+ Verkauf**, **+ Einkauf**, **+ Person** oder **+ Termin**. Das Projekt ist schon gewählt.
+- Geben Sie eine Zeit so ein, wie Sie sie sagen: „2 T“, „7,5 h“, „1:30“ oder „90 min“. Ein Tag hat acht Stunden, und das Feld zeigt, wie es gelesen wurde, zum Beispiel „2 Tage = 16 h“. Eine Zahl allein sind Stunden.
+- Macht eine freie Mitarbeiterin oder ein freier Mitarbeiter die Arbeit, wählen Sie den Lieferanten und geben Sie neben Ihrem Preis die **Kosten ohne MwSt. / h** ein. Vorgeschlagen wird, was dieser Lieferant zuletzt in diesem Projekt verlangt hat, sonst in einem anderen. Der Eintrag zeigt danach, wie beide Beträge entstehen: „16 h × 80,00 € = 1.280,00 € · Kosten 840,00 € (Atelier Plume)“.
+- Die Lieferantenrechnung, die aus einem Eintrag entsteht, rechnet die MwSt. hinzu, zum Satz der letzten Rechnung dieses Lieferanten, sonst zu Ihrem eigenen Regelsatz. Vergleichen Sie sie mit dem Beleg, bevor Sie sie einreichen. Ein früherer Eintrag mit „inkl. MwSt.“ behält seinen Betrag.
 - Die Liste ist Ihre eigene: Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Leistungskategorien**, um eine hinzuzufügen oder umzubenennen. Ein neuer Name erscheint bei jedem Projekt, das ihr zugeordnet ist.
 - Eine stillgelegte Kategorie wird für ein neues Projekt nicht angeboten.
 - Ein Projekt, das angelegt wurde, bevor Kategorien gewählt wurden, behält die Worte, die es erhalten hat. Sind diese Worte der Name einer Ihrer Kategorien, wird das Projekt ihr zugeordnet; sonst zeigt es seine Worte, gefolgt von „keine Kategorie“.
 - Um ein Projekt zu ändern, öffnen Sie es und tippen Sie auf **Projekt bearbeiten**: Das Formular, mit dem es angelegt wurde, öffnet sich mit Name, Kunde, Kategorie, Daten und Grenzen. Worte, die keine Kategorie sind, stehen unter der Auswahl, gefolgt von „keine Kategorie“, bis Sie eine wählen; ohne Auswahl gespeichert, behält das Projekt seine Worte.
 - Wird die Änderung abgelehnt, etwa weil ein neuer Zeitraum erfasste Arbeit außerhalb ließe, bleibt das Formular mit Ihren Eingaben offen und sagt es.
-- Können die Kategorien nicht gelesen werden, sagt die Auswahl es, und das Projekt kann erst gespeichert werden, wenn sie gelesen sind.
+- Können die Kategorien, die Kunden oder die Lieferanten nicht gelesen werden, nennt das Formular den Grund und bietet **Erneut versuchen** an; Ihre Eingaben bleiben stehen.
 - Projekte stehen unter **Verkauf & Zahlungseingang**, neben den Angeboten und den Aufträgen. Auf einem breiten Bildschirm öffnet sich ein Projekt neben der Liste.
 - Um ein Projekt abzurechnen, öffnen Sie es und tippen Sie auf **Zeit und Verkäufe abrechnen**. Seine erfasste Zeit (die Stunden zum Stundensatz) und seine Verkäufe (je eines zu seinem Preis) kommen in einen Rechnungsentwurf, jede Zeile nach dem Projekt benannt, die Zeit zuerst. Der Entwurf öffnet sich, um wie jede Rechnung geprüft und ausgestellt zu werden. Jeder Eintrag nennt danach diesen Entwurf, sodass nichts zweimal abgerechnet wird; ein geplanter Termin wird nicht abgerechnet. Die Schaltfläche erscheint, solange das Projekt noch nicht abgerechnete Zeit oder Verkäufe hat.
 
@@ -7934,6 +7944,8 @@ Bevor Zahlen an Ihre Buchhaltung gehen, sehen Sie, ob ein Zeitraum aufgeht: was 
 - **Nicht geprüft** heißt, dass ein Teil nicht gelesen werden konnte. Es heißt nie, dass der Teil stimmt. Führen Sie die Prüfung erneut aus oder wählen Sie einen kürzeren Zeitraum.
 - **Bekannt und richtig** zeigt, was ungewöhnlich aussieht und stimmt, etwa eine Steuer, die zu einem anderen Monat gehört.
 - **Nicht festgehalten** neben **An die Buchhaltung gesendet** heißt, dass Buchungszeiträume und Buchhaltungssysteme ausgeschaltet sind. Das ist eine Einstellung, kein Fehler.
+- Die Prüfung nennt auch eine Rechnung, wenn in einem abgeschlossenen Zeitraum ein anderer Zahlungseingang steht, als die Zahlungen dieser Tage ergeben. Sie entscheiden: Öffnen Sie den Zeitraum mit einem Grund wieder und exportieren Sie ihn erneut, oder lassen Sie die Abweichung von Ihrer Buchhaltung in einem offenen Zeitraum buchen. Zu viel im abgeschlossenen Zeitraum: Kunden im Soll, Bank im Haben. Zu wenig: umgekehrt.
+- Eine Zahlung, die Sie erst nach dem Abschluss ihres Monats genehmigen, wird am Tag der Genehmigung gebucht. Ihr Text in den Büchern nennt den Tag, an dem das Geld eingegangen ist.
 - Die Prüfung zeigt nur. Sie berichtigt nichts und bucht nichts.
 - Bei mehreren Standorten betreffen die Buchungen und die Exporte nur den gewählten Standort. Die übrigen Teile betreffen den ganzen Betrieb.
 
@@ -8961,7 +8973,7 @@ Sie möchten eine ganze Einrichtung für ein Unternehmen ohne Plätze sehen, von
 **Gut zu wissen**
 
 - Die Demo-Praxis zeigt das Ergebnis: drei Jahre monatlicher Rechnungen für ihre eigenen Leistungen, in Euro mit deutscher Umsatzsteuer, und einen leeren Raumplan.
-- Rechnungen in DesKilo auszustellen funktioniert heute nur für Frankreich und Deutschland, und die Praxis liegt in Deutschland.
+- Rechnungen in DesKilo auszustellen funktioniert für die Mitgliedstaaten der Europäischen Union, das Vereinigte Königreich, die Schweiz und Kanada, und die Praxis liegt in Deutschland.
 - Kein Schritt dieser Liste wartet auf einen Platz: Die Praxis kann am ersten Tag Rechnungen stellen.
 
 **Siehe auch:** [Geld und Steuern](help:setup.money.overview) · [Rechnungen von Hand oder automatisch](help:setup.money.invoicing)
@@ -9197,7 +9209,7 @@ Sie möchten, dass der Space weiß, wo er zu Hause ist. Diese vier Angaben besti
 
 **Gut zu wissen**
 
-- Die App listet viele Länder, doch Rechnungen innerhalb von DesKilo auszustellen funktioniert heute nur für Frankreich und Deutschland. Anderswo führen Sie Kontoauszüge weiter und stellen Rechnungen außerhalb der App aus.
+- Die App listet viele Länder, doch Rechnungen innerhalb von DesKilo auszustellen funktioniert für die Mitgliedstaaten der Europäischen Union, das Vereinigte Königreich, die Schweiz und Kanada. In Spanien, Italien, Polen und Rumänien muss zuerst die nationale Rechnungsplattform für Ihren Betrieb geöffnet sein. Anderswo führen Sie die Kontoauszüge hier weiter und stellen Rechnungen außerhalb der App aus.
 - Was jedes Land in diesem Build kann, Vorgang für Vorgang (Umsatzsteuermeldung, E-Rechnungen, die Kasse), steht in der [Länderabdeckung](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Ein Standort in einem anderen Land mit der Währung des Arbeitsbereichs bleibt ein Standort dieses Arbeitsbereichs; eine andere Währung macht ihn zu einem Haus, einem eigenen Unternehmen mit den Regeln seines Landes: nutzen Sie **Ein Haus im Ausland hinzufügen** (siehe [Organisation](help:user.workspace.settings.organisation)).
 - Die Sprache des Arbeitsbereichs ist nicht Ihre eigene App-Sprache; die steht in Ihren persönlichen Einstellungen.
 
@@ -9541,7 +9553,7 @@ Das ergibt 45 − 4 + 4 = 45 eingeschaltete Funktionen. Die Vorlage bringt keine
 
 **Zielgruppe:** Inhaber
 
-Sie vermieten Tische an Mitglieder und schicken ihnen jeden Monat Rechnungen, in Frankreich oder Deutschland. Es gibt keine fertige Vorlage; dieses Profil ist also eine Liste dessen, was Sie zum Kern hinzufügen, in dieser Reihenfolge. Alles daran hängt an **Finanzen-Tab** und **Rechnungen**, die schon an sind.
+Sie vermieten Tische an Mitglieder und schicken ihnen jeden Monat Rechnungen, in einem Land, für das die App Rechnungen ausstellt. Es gibt keine fertige Vorlage; dieses Profil ist also eine Liste dessen, was Sie zum Kern hinzufügen, in dieser Reihenfolge. Alles daran hängt an **Finanzen-Tab** und **Rechnungen**, die schon an sind.
 
 | # | Einschalten | Warum | Braucht |
 |---|---|---|---|
@@ -9567,7 +9579,7 @@ Fügen Sie dann nur hinzu, was auf Sie zutrifft:
 **Gut zu wissen**
 
 - Vervollständigen Sie vor der ersten Rechnung Ihre rechtliche Identität und die Umsatzsteuer. Siehe [Rechtliche Identität und Rechnungen](help:setup.money.identity).
-- Das Ausstellen funktioniert hier nur für Spaces in Frankreich und Deutschland.
+- Das Ausstellen funktioniert hier für Spaces in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada. In Spanien, Italien, Polen und Rumänien muss zuerst die nationale Rechnungsplattform für Ihren Betrieb geöffnet sein. Anderswo führen Sie die Kontoauszüge hier weiter und stellen Rechnungen außerhalb der App aus.
 - Schalten Sie diese einzeln ein und stellen Sie zuerst in einem Test-Space eine Testrechnung aus. Siehe [Die Reihenfolge beim Einschalten](help:setup.features.order).
 
 **Siehe auch:** [Geld und Rechnungen](help:setup.money.overview) · [Mit einer Vorlage oder bei null beginnen](help:setup.before.template)
@@ -9675,7 +9687,7 @@ Die App hat Schutzvorkehrungen für manche Widersprüche und für andere keine. 
 | Wenn Sie … haben | Schutz in der App | Verbleibende Lücke |
 |---|---|---|
 | **Rechnungen** an, keine rechtliche Identität | Das Ausstellen wird verweigert; **Vor der Ausstellung bitte ergänzen** listet die fehlende Adresse, Umsatzsteuernummer usw. auf. Der Bedarf erscheint auch in **Einrichtung dieses Workspace**, als **Rechtliche Identität und Adresse des Space**, **Vor der Rechnungsstellung nötig**, und in Was auf Sie wartet. | Die Funktion ist ab dem ersten Tag an; nichts hindert Sie also daran, Mitglieder einzuladen und einen Monat laufen zu lassen, bevor die Identität existiert. |
-| Ein anderes Land als Frankreich oder Deutschland | Das Ausstellen sagt, das Land „muss Frankreich oder Deutschland sein, um hier auszustellen“. | Nichts warnt Sie, wenn Sie das Land wählen oder die Rechnungsstellung einschalten. |
+| Ein Land außerhalb der Europäischen Union, des Vereinigten Königreichs, der Schweiz und Kanadas | Das Ausstellen sagt, das Land „muss ein Mitgliedstaat der Europäischen Union, das Vereinigte Königreich, die Schweiz oder Kanada sein, um hier auszustellen“. Führen Sie die Kontoauszüge hier weiter und stellen Sie Rechnungen außerhalb der App aus. | Nichts warnt Sie, wenn Sie das Land wählen oder die Rechnungsstellung einschalten. |
 | Für die Umsatzsteuer registriert, kein gültiger Satz | Das Ausstellen wird verweigert, bis ein Standardsatz gilt. Die Beschreibung von **USt-Verwaltung** und die Warnung auf dem Bildschirm der rechtlichen Identität sagen es. | Bei ausgeschalteter **USt-Verwaltung** ist die Konfiguration verborgen, während die gespeicherten Sätze weiter gelten. Prüfen Sie die Sätze nach dem Ausschalten. |
 | **Online-Zahlungen** an, kein Anbieter | Eine neue Online-Zahlung wird abgelehnt, wenn die Funktion aus ist; der fehlende Anbieter erscheint in **Einrichtung dieses Workspace**. | Sie können sie ohne Anbieter einschalten. Binden Sie ihn zuerst an: [Zahlungsanbieter](help:user.money.payments.provider). |
 | **Kiosk-Modus** an, keine Badges und kein Kiosk-Mitglied | **RFID-/NFC-Badges**, **QR-Badges**, **Mitgliederfotos am Kiosk** und **Mit Ausweis anmelden** können ohne ihn nicht an sein. | Nichts prüft, ob ein Kiosk-Mitglied existiert oder ein Badge ausgegeben wurde. Siehe [Ein Wand-Tablet betreiben](help:user.kiosk.mode). |
@@ -10223,7 +10235,7 @@ Beantworten Sie zwei Fragen: Zahlen Ihnen die Mitglieder etwas für den Space, u
 |---|---|---|
 | 1. Kein Geld | Der Space ist kostenlos, oder die Mitglieder sind Freunde, die die Miete außerhalb der App teilen | Sie lassen die Geldfunktionen aus. Mitglieder buchen; niemand wird abgerechnet. |
 | 2. Kontoauszüge und Zahlungen, Rechnungen außerhalb | Sie haben schon einen Steuerberater oder ein Rechnungsprogramm, oder Sie arbeiten in einem Land, für das DesKilo keine Rechnungen ausstellen kann | Mitglieder haben einen Monatsauszug, Sie erfassen die eingegangenen Zahlungen und exportieren die Zahlen für Ihren Steuerberater. Die rechtsgültigen Rechnungen entstehen anderswo. |
-| 3. Rechnungen von DesKilo | Sie sind in Frankreich oder Deutschland und wissen, ob Sie Umsatzsteuer berechnen | DesKilo erzeugt aus den Buchungen signierte, fortlaufend nummerierte Rechnungen, auf denen Ihre rechtliche Identität steht. |
+| 3. Rechnungen von DesKilo | Sie sind in der Europäischen Union, im Vereinigten Königreich, in der Schweiz oder in Kanada und wissen, ob Sie Umsatzsteuer berechnen | DesKilo erzeugt aus den Buchungen signierte, fortlaufend nummerierte Rechnungen, auf denen Ihre rechtliche Identität steht. |
 
 **Schritte**
 
@@ -10233,7 +10245,7 @@ Beantworten Sie zwei Fragen: Zahlen Ihnen die Mitglieder etwas für den Space, u
 
 **Gut zu wissen**
 
-- Rechnungen in der App auszustellen ist heute für einen Workspace in **Frankreich** oder **Deutschland** möglich. In jedem anderen Land nehmen Sie Weg 2; die Kontoauszüge bleiben verfügbar.
+- Die App stellt Rechnungen für einen Workspace in einem Mitgliedstaat der **Europäischen Union**, im **Vereinigten Königreich**, in der **Schweiz** oder in **Kanada** aus. In Spanien, Italien, Polen und Rumänien muss zuerst die nationale Rechnungsplattform für Ihren Betrieb geöffnet sein. In jedem anderen Land nehmen Sie Weg 2: Die Kontoauszüge bleiben verfügbar, und Rechnungen stellen Sie außerhalb der App aus.
 - Der Server verweigert die Ausstellung, wenn eine Angabe fehlt oder wenn die Behandlung eine ist, die DesKilo nicht abdeckt; die Liste **Vor der Ausstellung bitte ergänzen** nennt den Grund. Grenzüberschreitende Umsätze, Reverse-Charge und Ausfuhren müssen Sie mit Ihrem Steuerberater prüfen und außerhalb der App ausstellen.
 - Auch ein Kleinunternehmen, das keine Umsatzsteuer berechnet (§ 19 UStG; in Frankreich „franchise en base“), stellt seine Rechnungen hier aus: Statt der Umsatzsteuer steht der gesetzliche Hinweis darauf.
 - Eine Funktion auszuschalten stoppt neue Vorgänge dieser Art; gelöscht wird nichts.
@@ -10659,7 +10671,7 @@ Push gehört nicht von selbst zur App. Betreiben Sie Ihren Space auf der gemeins
 - Ohne die Schritte 1 bis 4 wird nichts gepusht, was die Schalter auch sagen. Der Feed, die Glocke und die Nachrichten funktionieren weiterhin.
 - Die ausführliche Checkliste ist für den Betreiber: siehe [Plattformen](help:user.advanced.platforms) und [Ihr eigener Server](help:user.advanced.own-server).
 - Der Push-Text enthält nie einen Namen oder eine Uhrzeit: Das ist Absicht, aus Datenschutzgründen.
-- Hinterlegen Sie das Push-Geheimnis pro Installation: Speichern Sie denselben privaten Zufallswert zuerst in Vault als `deskilo_push_shared_secret`, danach als `PUSH_SHARED_SECRET` für die Push-Funktion. Testen Sie anschließend eine Nachricht und eine Zahlungserinnerung. Ohne das Geheimnis nimmt die Push-Funktion nur die Dienstzugangsdaten an: Nachrichten und Erinnerungen werden erst versendet, wenn das Geheimnis hinterlegt ist. Kopieren Sie das Geheimnis niemals in die App oder die Setup-XML.
+- Hinterlegen Sie das Push-Geheimnis pro Installation: Speichern Sie denselben privaten Zufallswert zuerst in Vault als `deskilo_push_shared_secret`, danach als `PUSH_SHARED_SECRET` für die Push-Funktion. Testen Sie anschließend eine Nachricht und eine Zahlungserinnerung. Ohne das Geheimnis nimmt die Push-Funktion nur die Dienstzugangsdaten an: Die Push-Kopie einer Nachricht oder Erinnerung wird erst versendet, wenn das Geheimnis hinterlegt ist. Die Nachrichten und Erinnerungen selbst kommen im Feed, in der Glocke und in der Nachrichtenliste an. Kopieren Sie das Geheimnis niemals in die App oder die Setup-XML.
 
 **Siehe auch:** [Push-Benachrichtigungen auf diesem Gerät](help:user.privacy.push)
 
@@ -10985,7 +10997,7 @@ Sie möchten wissen, auf welche Ihrer Fehler die App hinweist und wo sie es tut,
 | Die Zeile, die eine erste Buchung verhindert | Die Bereiche, die die Liste als **Nötig für eine erste Buchung** markiert: eine Zeitzone, eine Währung, einen Öffnungstag, einen Platz, Mitglieder mit **Buchen und Reservierungen nutzen** (ein neuer Space gewährt ihnen nichts) und, wenn eine Validierungsregel gleich welcher Art mehr Validierer verlangt, als es gibt, diese Validierer. Der Rest ist optional und lässt sich mit **Später** beiseitelegen. | **Bevor hier jemand buchen kann**, auf der Karte „Erste Schritte“ in [Reservieren](app:/reserve) |
 | Die Zeile, die eine erste Rechnung verhindert | Bei eingeschalteten **Rechnungen** die rechtliche Identität und die Adresse des Space. Ohne sie kann keine Rechnung ausgestellt werden, deshalb lässt sich der Bereich nicht beiseitelegen. | **Einrichtung dieses Workspace**: der Bereich **Rechtliche Identität und Adresse des Space**, markiert mit **Vor der Rechnungsstellung nötig**; solange er der nächste Schritt ist, lautet die Überschrift der Karte „Vor der Rechnungsstellung: …“ |
 | Was Ihre Funktionen lokal noch brauchen | Bankverbindung, ein Anbieter für Online-Zahlungen, ein E-Rechnungs-Konto, ein Standort. Die rechtliche Identität steht nicht hier: Bei eingeschalteten **Rechnungen** ist sie ein eigener Bereich (oben). | Dieselbe Karte, Bereich **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**, mit **Einrichten** und **Empfohlen** |
-| Der Rechnungsschutz | Eine Rechnung wird abgelehnt, bis sie vollständig ist: die Anschrift des Workspace, seine Umsatzsteuer-Identifikationsnummer, ein Land Frankreich oder Deutschland, eine Rechtsgrundlage für eine Befreiung, Name, Anschrift und Umsatzsteuer-Identifikationsnummer des Mitglieds bei Reverse-Charge, ein gültiger Steuersatz, eine Erklärung für jede mit 0 % abgerechnete Zeile. Grenzüberschreitende, Reverse-Charge-, Ausfuhr- und steuerfreie Rechnungen werden abgelehnt: Stellen Sie sie außerhalb der App aus. | **Vor der Ausstellung bitte ergänzen**, mit den fehlenden Punkten |
+| Der Rechnungsschutz | Eine Rechnung wird abgelehnt, bis sie vollständig ist: die Anschrift des Workspace, seine Umsatzsteuer-Identifikationsnummer, ein Land, für das die App Rechnungen ausstellt, eine Rechtsgrundlage für eine Befreiung, Name, Anschrift und Umsatzsteuer-Identifikationsnummer des Mitglieds bei Reverse-Charge, ein gültiger Steuersatz, eine Erklärung für jede mit 0 % abgerechnete Zeile. Grenzüberschreitende, Reverse-Charge-, Ausfuhr- und steuerfreie Rechnungen werden abgelehnt: Stellen Sie sie außerhalb der App aus. | **Vor der Ausstellung bitte ergänzen**, mit den fehlenden Punkten |
 | Der Schutz bei Online-Zahlungen | Ist **Online-Zahlungen** aus, lehnt der Server eine neue Online-Zahlung ab. Eine bereits offene wird noch abgeschlossen. | Die Zahlungsbildschirme (die Funktionszeile trägt dazu keinen Hinweis) |
 | Der Validierungsschutz | **Erforderliche Validierungen** über der Zahl der verfügbaren Personen, bei jeder Art von Anfrage. | **Nicht genügend berechtigte Validierer.** im Regeleditor; „Eine Regel verlangt mehr Prüfer, als dieser Bereich hat“ in der Bereitschaftsliste, wo **Rollen und wer Anfragen bestätigt** dann erforderlich wird |
 | Die Sperre von Währung und Land | Sobald der Space ein Dokument ausgestellt oder Geld erfasst hat, lehnt der Server jede Änderung von **Währung** oder **Land** ab, ob aus dem Einstellungsformular, einem Import oder anderswo. Die Zeitzone ist nicht gesperrt. | „Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.“ beim Speichern in [Workspace](app:/workspace-settings) |
@@ -11011,7 +11023,7 @@ Sie möchten die ehrliche Liste dessen, was in Ihrer Verantwortung bleibt. Das s
 
 | Fehler | Warum nichts ihn verhindert | Vermeiden Sie ihn durch |
 |---|---|---|
-| Ein anderes Land als Frankreich oder Deutschland wählen und Rechnungen erwarten | Die App bietet viele Länder und Steuersätze an, stellt aber nur für Frankreich und Deutschland Rechnungen aus. Bei der Länderwahl sagt Ihnen das nichts. | Entscheiden, bevor Sie Mitgliedern eine Rechnung versprechen. Anderswo bleiben die Kontoauszüge in der App, und Rechnungen stellen Sie außerhalb aus. |
+| Ein Land außerhalb der Europäischen Union, des Vereinigten Königreichs, der Schweiz und Kanadas wählen und Rechnungen erwarten | Die App bietet mehr Länder und Steuersätze an, als sie Rechnungen ausstellt. In Spanien, Italien, Polen und Rumänien stellt sie aus, sobald die nationale Rechnungsplattform für Ihren Betrieb geöffnet ist. Bei der Länderwahl sagt Ihnen das nichts. | Entscheiden, bevor Sie Mitgliedern eine Rechnung versprechen. Anderswo bleiben die Kontoauszüge in der App, und Rechnungen stellen Sie außerhalb aus. |
 | Umsatzsteuerpflichtig sein, ohne dass ein Satz gilt | Die Ausstellung wird abgelehnt, aber erst bei der ersten Rechnung. Die Beschreibung von **USt-Verwaltung** und die Warnung auf dem Bildschirm der rechtlichen Identität sagen es; vorher hält Sie nichts auf. Ist **USt-Verwaltung** aus, ist die Konfiguration verborgen, die gespeicherten Sätze gelten aber weiter. | Den Satz unter [USt](app:/vat) vor dem ersten Monatsabschluss ergänzen und eine Probe-Rechnung ausstellen. |
 | **Online-Zahlungen** an, ohne Anbieter | Sie können es einschalten; der fehlende Anbieter erscheint nur als Punkt in der Bereitschaftsliste. | Zuerst den Anbieter verbinden, dann einschalten. |
 | **Rechnungen** an, ohne rechtliche Identität | Die Funktion ist vom ersten Tag an an. Die Bereitschaftsliste markiert die Identität mit **Vor der Rechnungsstellung nötig**, und Was auf Sie wartet meldet sie, aber nichts hindert Sie daran, Mitglieder einzuladen und einen Monat laufen zu lassen; die Ablehnung kommt bei der Ausstellung. | Die Identität eintragen, bevor Sie Mitgliedern sagen, dass sie Rechnungen bekommen. |
@@ -11321,7 +11333,7 @@ Sie stellen die erste Rechnung aus, in zwei Sprachen, im Test-Space, mit Ihrem S
 
 **Gut zu wissen**
 
-- Die App stellt heute nur in Frankreich und Deutschland Rechnungen aus. Sie lehnt die Ausstellung ab, wenn etwas Wesentliches fehlt, und nennt, was fehlt.
+- Die App stellt Rechnungen in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada aus; anderswo führen Sie die Kontoauszüge hier weiter und stellen Rechnungen außerhalb der App aus. Sie lehnt die Ausstellung ab, wenn etwas Wesentliches fehlt, und nennt, was fehlt.
 - Rechnungen in einem Test-Space tragen ein Wasserzeichen, das darauf hinweist.
 
 > **Achtung** Nach der ersten ausgestellten Rechnung im echten Space ist die Rechnung eingefroren, ihre Nummer kann nicht wiederverwendet werden, und der Monat ist für das Mitglied gesperrt. Korrekturen laufen über eine Stornierung, eine Gutschrift oder eine Erstattung.

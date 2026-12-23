@@ -347,6 +347,30 @@ const _measuredSamples = {
   'ksef-fa3-credit-note.xml',
 };
 
+/// The Factur-X credit note, validated beside the invoice.
+const _facturXCreditNote = 'factur-x-credit-note.pdf';
+
+/// The one element of each syntax that states the VAT total of the document.
+final _vatTotal = RegExp(
+  r'(<cac:TaxTotal>\s*<cbc:TaxAmount[^>]*>|<ram:TaxTotalAmount[^>]*>)([0-9.]+)',
+);
+
+/// [xml] with one unit more VAT in its total than in its breakdown.
+String _wrongVatTotal(String xml) {
+  expect(_vatTotal.hasMatch(xml), isTrue, reason: 'the document states a VAT total');
+  return xml.replaceFirstMapped(
+    _vatTotal,
+    (m) => '${m[1]}${(double.parse(m[2]!) + 1).toStringAsFixed(2)}',
+  );
+}
+
+/// [xml] without its first [element].
+String _without(String xml, String element) {
+  final whole = RegExp('<$element>[^<]*</$element>');
+  expect(whole.hasMatch(xml), isTrue, reason: 'the document states $element');
+  return xml.replaceFirst(whole, '');
+}
+
 /// format id → file name and bytes.
 Future<Map<String, Uint8List>> _samples() async {
   final invoice = _invoice();
@@ -493,13 +517,13 @@ Future<Map<String, Uint8List>> _samples() async {
     iban: 'FR7630006000011234567890189',
     reference: ActiveTaxReference.current,
   );
-  final pdf = await buildInvoicePdf(InvoicePdfRequest(invoice: invoice,
+  Future<Uint8List> facturX(Invoice shown, String xml) => buildInvoicePdf(InvoicePdfRequest(invoice: shown,
     strings: _pdfStrings,
     money: (cents) => '${(cents / 100).toStringAsFixed(2)} EUR',
     lineText: _line,
     activityText: (entry) => '',
     dateLabel: 'Sep 30, 2026',
-    facturXml: cii,
+    facturXml: xml,
     colorProfile: File('assets/pdf/sRGB2014.icc').readAsBytesSync(),
     baseFont: _ttf('assets/fonts/Roboto-Regular.ttf'),
     boldFont: _ttf('assets/fonts/Roboto-Bold.ttf')));
@@ -722,7 +746,20 @@ Future<Map<String, Uint8List>> _samples() async {
     dueDate: DateTime(2026, 10, 30),
     paymentTerms: '30 days net', reference: ActiveTaxReference.current),
     profile: profile);
-  return {
+  // The French invoice as its serializer writes it for a buyer whose identifiers are unknown.
+  final ciiWithoutBuyerId = buildInvoiceCii(EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, invoice: invoice,
+    seller: _seller,
+    buyer: const InvoiceParty(
+      name: 'Atelier Nord SARL',
+      street: '1 Rue Test',
+      city: 'Pézenas',
+      postalCode: '34120',
+      country: 'FR',
+      email: 'compta@atelier-nord.example',
+    ),
+    lineText: _line,
+    iban: 'FR7630006000011234567890189', reference: ActiveTaxReference.current));
+  final samples = <String, Uint8List>{
     'en16931-ubl.xml': utf8.encode(ubl),
     'en16931-ubl-measured.xml': utf8.encode(buildInvoiceUbl(measuredInput())),
     'en16931-cii-measured.xml': utf8.encode(buildInvoiceCii(measuredInput())),
@@ -800,7 +837,18 @@ Future<Map<String, Uint8List>> _samples() async {
     'en16931-ubl-gross.xml': utf8.encode(ublGross),
     'fatturapa-gross.xml': utf8.encode(fatturaPaGross),
     'en16931-cii.xml': utf8.encode(cii),
-    'factur-x.pdf': pdf,
+    'factur-x.pdf': await facturX(invoice, cii),
+    _facturXCreditNote: await facturX(creditNote, buildInvoiceCii(creditNoteInput())),
+  };
+  String xmlOf(String name) => utf8.decode(samples[name]!);
+  return {
+    ...samples,
+    for (final name in ['en16931-ubl', 'en16931-cii', 'xrechnung', 'peppol-bis', 'cius-ro'])
+      'refused-$name.xml': utf8.encode(_wrongVatTotal(xmlOf('$name.xml'))),
+    'refused-factur-x.pdf': await facturX(invoice, _wrongVatTotal(cii)),
+    refusedWithoutBuyerId: await facturX(invoice, ciiWithoutBuyerId),
+    'refused-fatturapa.xml': utf8.encode(_without(xmlOf('fatturapa.xml'), 'Imposta')),
+    'refused-ksef-fa3.xml': utf8.encode(_without(xmlOf('ksef-fa3.xml'), 'P_14_1')),
   };
 }
 
@@ -820,10 +868,16 @@ void main() {
       }
       expect(
         samples.keys.toSet(),
-        {...eInvoiceSampleFiles.values, ..._measuredSamples, ..._paidSamples},
-        reason: 'one sample per format the app claims is validated, and the '
+        {
+          ...eInvoiceSampleFiles.values,
+          ..._measuredSamples,
+          ..._paidSamples,
+          _facturXCreditNote,
+          ...refusedEInvoiceSamples.keys,
+        },
+        reason: 'one sample per format the app claims is validated, the '
             'measured line of #4162 and its credit note in both EN 16931 syntaxes '
-            'and in the national profiles',
+            'and in the national profiles, and one per validator that must be refused',
       );
       final dir = Platform.environment['EINVOICE_SAMPLES_DIR'] ?? '';
       if (dir.isEmpty) return;

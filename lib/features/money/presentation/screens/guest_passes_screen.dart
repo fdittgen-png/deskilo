@@ -285,6 +285,7 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
       context,
       domain: 'money',
       message: 'guest pass sale failed',
+      requestId: _requestId,
       errorText: l10n.guestPassSaleFailed,
       action: () async {
         sale = await ref.read(guestPassCommandsProvider).sell(

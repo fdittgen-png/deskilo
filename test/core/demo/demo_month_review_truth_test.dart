@@ -24,7 +24,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// Who issues the business's invoices in the Demo: its owner, or the member
 /// who owns the businesses without places (#4944).
 DemoPersona _issuer(DemoSpaceKey key) => switch (key) {
-  DemoSpaceKey.shop || DemoSpaceKey.freelancer => DemoPersona.member,
+  DemoSpaceKey.shop || DemoSpaceKey.freelancer || DemoSpaceKey.pilates => DemoPersona.member,
   _ => DemoPersona.owner,
 };
 
@@ -32,6 +32,7 @@ Future<ProviderContainer> _open(DemoSpaceKey key) async {
   final fixture = DemoFixture.build()..becomePersona(_issuer(key));
   // the studio stays out of every list until its link opens it (#3631); the house abroad until it is added (#4005)
   if (key == DemoSpaceKey.studio) fixture.revealStudio();
+  if (key == DemoSpaceKey.pilates) fixture.revealPilates();
   if (key == DemoSpaceKey.house) fixture.revealHouse();
   final container = ProviderContainer(overrides: demoOverrides(fixture))
     ..listen(currentWorkspaceProvider, (_, _) {});

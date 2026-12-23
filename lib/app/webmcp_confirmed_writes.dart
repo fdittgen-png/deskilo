@@ -287,7 +287,8 @@ Future<Map<String, Object?>> _issueCheck(
 }
 
 /// Issues the invoice as the invoice form does: once, under the agent's
-/// request_id, and an answer that never came back is looked up, not resent.
+/// request_id, and an answer that never came back is looked up, not resent. A
+/// server that was too slow and undid it leaves nothing to look up.
 Future<Map<String, Object?>> _issue(
   Ref ref,
   Map<String, Object?> input,
@@ -308,7 +309,7 @@ Future<Map<String, Object?>> _issue(
     requestId: input['request_id']! as String,
   );
   var outcome = await issuance.issue(attempt);
-  if (outcome is CommandUnreached<String>) {
+  if (outcome is CommandUnreached<String> && !outcome.nothingDone) {
     outcome = await issuance.look(attempt, outcome);
   }
   ref.invalidate(invoicesProvider);
@@ -326,6 +327,12 @@ Future<Map<String, Object?>> _issue(
       throw const WebMcpRefused(
         'denied',
         'The workspace refused to issue this invoice.',
+      );
+    case CommandUnreached(nothingDone: true):
+      throw const WebMcpRefused(
+        'conflict',
+        'The server was too slow and stopped. Nothing was saved: ask again with the same request_id.',
+        nothingDone: true,
       );
     case CommandUnreached():
       throw const WebMcpRefused(

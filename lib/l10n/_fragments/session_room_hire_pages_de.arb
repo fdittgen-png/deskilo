@@ -116,6 +116,10 @@
    }
   }
  },
+ "sessionRoomHireInvoiced": "Diese Reservierung steht auf einer Rechnung.",
+ "@sessionRoomHireInvoiced": {
+  "description": "a hired room is on an invoice whose number its reader is not told here"
+ },
  "sessionRoomHireNotInvoiced": "Noch nicht in Rechnung gestellt",
  "@sessionRoomHireNotInvoiced": {
   "description": "a hired room is charged and on no invoice yet"
@@ -257,5 +261,43 @@
     "description": "the day and the hours, already formatted"
    }
   }
+ },
+ "sessionRoomHireInvoiceNow": "Jetzt abrechnen",
+ "@sessionRoomHireInvoiceNow": {
+  "description": "button: make the invoice of a hired room at once"
+ },
+ "sessionRoomHireInvoiceNowHint": "Erstellt die Rechnung für diese Reservierung sofort.",
+ "@sessionRoomHireInvoiceNowHint": {
+  "description": "what the button Invoice now does"
+ },
+ "sessionRoomHireInvoiceOpen": "Rechnung öffnen",
+ "@sessionRoomHireInvoiceOpen": {
+  "description": "button: open the invoice a hired room is on"
+ },
+ "sessionRoomHireHeldCustomer": "Für diese Person ist kein Kunde gewählt. Wählen Sie oben den Kunden, dann rechnen Sie ab.",
+ "@sessionRoomHireHeldCustomer": {
+  "description": "the invoice of a hired room is held back: nobody to invoice it to"
+ },
+ "sessionRoomHireHeldCurrency": "Der Preis wurde in einer anderen Währung vereinbart, als der Betrieb jetzt abrechnet. Stellen Sie die Währung des Betriebs zurück, dann rechnen Sie ab.",
+ "@sessionRoomHireHeldCurrency": {
+  "description": "the invoice of a hired room is held back: its price is in another currency"
+ },
+ "sessionRoomHireHeldService": "Es ist keine Leistung gewählt, als die Raummiete abgerechnet wird. Wählen Sie sie in den Einstellungen unter „{setting}“, dann rechnen Sie ab.",
+ "@sessionRoomHireHeldService": {
+  "description": "the invoice of a hired room is held back: no service; setting is the name of the setting",
+  "placeholders": {
+   "setting": {
+    "type": "String",
+    "description": "the name of the setting, as the settings show it"
+   }
+  }
+ },
+ "sessionRoomHireInvoiceFailed": "Die Rechnung konnte nicht erstellt werden. Versuchen Sie es noch einmal.",
+ "@sessionRoomHireInvoiceFailed": {
+  "description": "the invoice of a hired room was not made"
+ },
+ "sessionRoomHireInvoiceLost": "Es ist noch nicht bekannt, ob die Rechnung erstellt wurde. Drücken Sie noch einmal „Jetzt abrechnen“: Sie wird nie doppelt erstellt.",
+ "@sessionRoomHireInvoiceLost": {
+  "description": "the answer about the invoice of a hired room never came"
  }
 }

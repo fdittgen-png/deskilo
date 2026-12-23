@@ -65,6 +65,7 @@ class _ReverseDialogState extends ConsumerState<_ReverseDialog> {
       context,
       domain: 'money',
       message: 'reimbursement reversal failed',
+      requestId: id,
       errorText: context.l10n.purchasesReverseRefused,
       action: () async {
         await ref

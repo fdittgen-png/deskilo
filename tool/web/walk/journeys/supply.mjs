@@ -5,7 +5,8 @@
 // invoice, typed by hand, has two VAT rates and is corrected too.
 import { fixedWords } from '../guard.mjs';
 import {
-  addCustomer, createBusiness, invoiceNumber, MORE, open, registerForVat, SAVE, signIn, switchOn,
+  addCustomer, createBusiness, creditInvoice, invoiceNumber, MORE, open, registerForVat, SAVE, signIn, switchOn,
+  typeCredit,
 } from '../ways.mjs';
 
 const CUSTOMER = 'Coworking Rivoli';
@@ -38,21 +39,12 @@ const PANTRY_INVOICE = 79343;
 // Five bags of coffee back: 5 × 18.50 = 92.50, VAT 5.09 (5.0875 rounded), credit note 97.59. 793.43 − 97.59 = 695.84.
 const PANTRY_CREDIT = 9759;
 const PANTRY_OWED = 69584;
-const PICKS_CUSTOMER = 'picks the customer of the second invoice';
-
-/** Opens the form for a credit note on the invoice that is open, and types [quantity] at the line [text]. */
-async function typeCredit(app, t, { text, quantity }) {
-  await app.tap(MORE, { nth: -1 }); // the list of invoices beside it has one of its own, further up
-  await app.tap(t('invoiceCreditNoteAction'));
-  await app.fill(text + ':', quantity); // "Ergonomic chair: up to 6 piece"
-}
 
 /** Credits [quantity] of the line [text] on the invoice that is open, and reads what that leaves. */
 async function credit(seller, t, { text, quantity, credited, owed }) {
-  await seller.step('credits ' + quantity + ' of "' + text + '"', async (app) => {
-    await typeCredit(app, t, { text, quantity });
-    await app.tap(t('invoiceCreditNoteSubmit'));
-    await app.see(t('invoiceCreditNoteIssued').split('{number}')[1].trim()); // "Credit note INV-… issued."
+  await creditInvoice(seller, t, {
+    text, quantity, label: t('creditCheckStillDue'), cents: owed,
+    issued: t('invoiceCreditNoteIssued').split('{number}')[1].trim(), // "Credit note INV-… issued."
   });
   // "€177.60 already settled, €3,559.20 still owed"
   const settled = fixedWords(t('invoicePagePartSettled'));
@@ -177,12 +169,13 @@ async function invoicePantry(seller, t) {
     await app.fill(t('standaloneInvoiceLinePrice'), line.price, { nth: -1 });
     if (line.rate) await app.choose(t('standaloneInvoiceLineRate'), line.rate, { nth: -1 });
   };
-  // without the customer, whose choice is what this journey is marked for
+  const pickCustomer = (app) => app.choose(t('invoicingColCustomer'), CUSTOMER);
   await seller.measure('Invoice typed by hand', {
-    fill: async (app) => { await start(app); await typeLine(app, PANTRY[0]); }, button: t('standaloneInvoicePreview'),
+    fill: async (app) => { await start(app); await pickCustomer(app); await typeLine(app, PANTRY[0]); },
+    button: t('standaloneInvoicePreview'),
   });
   await seller.step('starts an invoice by hand', start);
-  await seller.step(PICKS_CUSTOMER, (app) => app.choose(t('invoicingColCustomer'), CUSTOMER));
+  await seller.step('picks the customer of the second invoice', pickCustomer);
   for (const [i, line] of PANTRY.entries()) {
     await seller.step('types the line "' + line.text + '"', async (app) => {
       if (i > 0) await app.tap(t('standaloneInvoiceAddLine'));
@@ -239,9 +232,6 @@ async function recordBill(buyer, t) {
 export default {
   name: 'supply',
   people: ['seller', 'buyer'],
-  // The form of an invoice typed by hand shows a customer who is no member as an empty line.
-  expectedToFail: 5453,
-  failsAt: PICKS_CUSTOMER,
   async run({ seller, buyer, t }) {
     await signIn(seller, t);
     await createBusiness(seller, t, 'Atelier Boismont', { country: t('countryNameFR') });
@@ -255,7 +245,7 @@ export default {
         await app.tap(invoiceNumber(1));
         await typeCredit(app, t, returned);
       },
-      button: t('invoiceCreditNoteSubmit'),
+      button: t('creditCheckAction'),
     });
     await credit(seller, t, returned);
     await signIn(buyer, t);

@@ -93,6 +93,7 @@ class _PersonCardState extends ConsumerState<_PersonCard> {
       context,
       domain: 'events',
       message: 'settling what was never booked failed',
+      requestId: requestId,
       errorText: l10n.stuckDecisionsNotDone,
       action: () async => settled = await ref
           .read(eventRepositoryProvider)

@@ -48,5 +48,6 @@
   "quoteDecisionByIssuer": "Registrato da lei, come emittente: {source}, il {date}. È l'annotazione della risposta, non la firma del cliente.",
   "quoteReferenceLine": "Riferimento del cliente: {value}",
   "quoteOrderLine": "Numero d'ordine: {value}",
-  "quoteRevisionLine": "Revisione {revision} · {status}"
+  "quoteRevisionLine": "Revisione {revision} · {status}",
+  "quoteNotChanged": "Il preventivo non è stato modificato."
 }

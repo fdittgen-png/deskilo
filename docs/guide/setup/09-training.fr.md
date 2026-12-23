@@ -134,7 +134,7 @@ Vous établissez la première facture, en deux langues, dans l'espace de test, a
 
 **Bon à savoir**
 
-- L'app n'émet aujourd'hui des factures qu'en France et en Allemagne. Elle refuse d'émettre quand un élément essentiel manque et nomme ce qui manque.
+- L'app émet des factures dans les États membres de l'Union européenne, au Royaume-Uni, en Suisse et au Canada ; ailleurs, gardez les relevés ici et émettez les factures en dehors de l'app. Elle refuse d'émettre quand un élément essentiel manque et nomme ce qui manque.
 - Les factures d'un espace de test portent un filigrane qui l'indique.
 
 > **Attention** Après la première facture émise dans l'espace réel, la facture est figée, son numéro ne peut pas être réutilisé et ce mois est verrouillé pour le membre. Les corrections passent par une annulation, un avoir ou un remboursement.

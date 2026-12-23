@@ -21,6 +21,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/content_range.dart';
+
 const _json = {'content-type': 'application/json'};
 
 void main() {
@@ -39,7 +41,12 @@ void main() {
           return http.Response('null', 200, headers: _json, request: r);
         }
         gets.add(r.url);
-        return http.Response(jsonEncode([]), 200, headers: _json, request: r);
+        return http.Response(
+          jsonEncode([]),
+          200,
+          headers: {..._json, ...contentRange(0)},
+          request: r,
+        );
       }),
       authOptions: const AuthClientOptions(autoRefreshToken: false),
     );

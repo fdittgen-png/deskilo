@@ -10,7 +10,7 @@ import { assertLocal, endOf, failureReport, faultsOf, fixedWords, messageIn, sta
 import { Person } from './person.mjs';
 import { measureForm, sizeFaults, sizeLines, sizesVerdict } from './sizes.mjs';
 import { lineOf, redOf, resultIn, tableOf } from './summary.mjs';
-import { arrive, enterBusiness } from './ways.mjs';
+import { arrive, costOf, enterBusiness, visitOverview } from './ways.mjs';
 
 const run = path.join(path.dirname(fileURLToPath(import.meta.url)), 'run.mjs');
 let passed = 0;
@@ -479,6 +479,23 @@ await test('the table of the night tells green, marked, unstable and red apart, 
   const table = tableOf([lineOf('start', small, small)], [small]);
   assert.match(table, /\| start \| red \| size of its forms \|/);
   assert.match(table, /- 390x844 outside the window: "Save" stands from 300 to 426 -- in "New &#124; room"/);
+});
+
+await test('a visit to the Overview is counted whole, and too many calls or none are a fault', async () => {
+  assert.deepEqual(costOf([]), { calls: 0, seconds: 0, asked: '' });
+  const [members, book] = ['/rest/v1/members', '/rest/v1/rpc/book'];
+  assert.deepEqual(costOf([{ at: 1000, ms: 300, path: members }, { at: 1200, ms: 2140, path: book }, { at: 1100, ms: 50, path: book }]),
+    { calls: 3, seconds: 2.3, asked: '2 book, members' });
+  const visit = async (made) => {
+    const person = { calls: [{ at: 0, ms: 9000 }], step: async (words, act) => {
+      if (words === 'opens the Overview') person.calls.push(...Array.from({ length: made }, (_, i) => ({ at: 10000 + i, ms: 5, path: '/rest/v1/rpc/book' })));
+      else await act();
+    } };
+    return visitOverview(person, (key) => key).then(() => 'well', (e) => e.message);
+  };
+  assert.equal(await visit(99), 'well');
+  assert.equal(await visit(100), 'expected from 1 to 99 calls, seen 100 calls');
+  assert.equal(await visit(0), 'expected from 1 to 99 calls, seen 0 calls');
 });
 
 console.log('browser walk: ' + passed + ' cases passed');

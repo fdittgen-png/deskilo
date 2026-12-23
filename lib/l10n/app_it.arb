@@ -3730,6 +3730,7 @@
   "billingAccessNone": "Nessun invito per ora.",
   "billingAccessNotACustomer": "Si può invitare solo un cliente fatturato. Non è stato modificato nulla.",
   "billingAccessNotAllowed": "Qui non è consentito invitare clienti a un account. Non è stato modificato nulla.",
+  "billingAccessNotChanged": "Non ha funzionato. Non è stato modificato nulla.",
   "billingAccessPaymentSoon": "Paghi queste fatture online, oppure dichiari un pagamento già effettuato: l'attività lo conferma.",
   "billingAccessPreviewLine": "{business} La invita a leggere le fatture intestate a {name}.",
   "billingAccessPreviewUnnamed": "{business} La invita a leggere le fatture che ha emesso a Suo nome.",
@@ -3804,7 +3805,7 @@
   "billingCustomerPaymentMethodHelper": "Un nuovo ordine di questo cliente prende questo metodo.",
   "billingCustomerPaymentMethodNotSaved": "Il cliente è salvato, ma non il suo metodo di pagamento abituale. Riprovate.",
   "billingCustomerPhone": "Telefono",
-  "billingCustomerSaveFailed": "Non è stato possibile salvare il cliente. Riprovare.",
+  "billingCustomerSaveFailed": "Il cliente non è stato salvato.",
   "billingCustomerStale": "Questo cliente è cambiato dopo l'apertura. Lo si chiuda e lo si riapra; non è stato salvato nulla.",
   "billingCustomerStreet": "Via e numero",
   "billingCustomerUnarchive": "Ripristina",
@@ -4591,8 +4592,8 @@
   "businessLinkCodesTitle": "Codici di collegamento per i fornitori",
   "businessLinkConfirm": "Conferma",
   "businessLinkEnd": "Termina il collegamento",
-  "businessLinkFailed": "Il collegamento non è stato salvato. Riprovi.",
-  "businessLinkGone": "Questo collegamento non è più disponibile.",
+  "businessLinkFailed": "Il collegamento non è stato salvato.",
+  "businessLinkGone": "Questo cliente o questo collegamento non è stato trovato.",
   "businessLinkNotAllowed": "Solo un amministratore dell’azienda risponde a una richiesta di collegamento o la invia.",
   "businessLinkRefuse": "Rifiuta",
   "businessLinkSaved": "Salvato",
@@ -5205,7 +5206,7 @@
   "claimRefusedNotProcessing": "Questo pagamento non è più in corso. Aggiorni per vedere a che punto è.",
   "claimRefusedNotYours": "Una di queste fatture non spetta a Lei pagarla. Non è stato addebitato nulla.",
   "claimRefusedNothingToFree": "Questo pagamento è già stato ritirato.",
-  "claimRefusedOther": "L’attività ha rifiutato queste fatture per questo pagamento. Aggiorni e riprovi.",
+  "claimRefusedOther": "Non è stato addebitato né modificato nulla.",
   "claimRefusedOtherMonth": "Queste fatture sono di un mese diverso da questo pagamento. Non è stato addebitato nulla.",
   "claimRefusedRequestChanged": "Questo pagamento è già stato inviato con altri dati. Controlli i pagamenti dichiarati e riprovi.",
   "claimRefusedStandaloneInMonthly": "Una fattura senza mese si paga da sola, separatamente dalle fatture mensili. Non è stato addebitato nulla.",
@@ -6616,6 +6617,8 @@
   "demoExampleCoworkingWho": "Come membro di uno spazio di coworking",
   "demoExamplePersonal": "Le sue prenotazioni e fatture, in ogni spazio",
   "demoExamplePersonalWho": "Come membro di più attività",
+  "demoExamplePilates": "Vedere quanto rende e quanto costa una sala a noleggio",
+  "demoExamplePilatesWho": "Come contabile di un insegnante di pilates",
   "demoExamplePractice": "Vedere gli appuntamenti del giorno",
   "demoExamplePracticeWho": "Come titolare di uno studio medico",
   "demoExampleShop": "Trovare e contare le scorte",
@@ -9707,6 +9710,9 @@
   "exportValueNameWorkspace": "Area di lavoro",
   "failedPartNotShown": "Questa parte non può essere mostrata. Torni indietro e la apra di nuovo.",
   "failureCauseUnknown": "{what} L'app non è riuscita a determinarne la causa. Se succede ancora, lo segnali su {url} o scriva a {email}.",
+  "failureNothingSaved": "Non è stato salvato nulla.",
+  "failureServerNoAnswer": "Il server non ha risposto. Non sappiamo se il salvataggio è avvenuto. Controlli prima di riprovare.",
+  "failureServerTooSlow": "Il server è stato troppo lento e si è fermato. Non è stato salvato nulla. Riprovi.",
   "favoriteKeptOnDeviceRefused": "Salvato solo su questo dispositivo: il Suo account non può salvare questo posto.",
   "favoriteKeptOnDeviceUnreachable": "Salvato solo su questo dispositivo: non è stato possibile raggiungere il Suo account. Riprovi più tardi.",
   "featureAccessorySupplements": "Supplementi accessori",
@@ -10555,7 +10561,7 @@
   "featureSpaceQrCodesDesc": "Schede QR stampabili per postazione, tavolo, ufficio e piano — da scansionare per prenotare o fare check-in.",
   "featureSpaceRentalDesc": "Noleggia un piano, un ufficio, un tavolo o un posto della sua attività a un cliente fatturato, per una durata in ore, mezze giornate, giorni, settimane, mesi o anni, o per un tempo libero. La prenotazione occupa lo spazio e il suo prezzo, dal listino dello spazio, è addebitato al cliente.",
   "featureSpaceRentalTitle": "Affitto di spazi",
-  "featureStandaloneInvoicingDesc": "Fatturare oggi a un cliente indicato una prestazione svolta o un risultato concordato, con righe dettagliate e date esplicite, senza prenotazione, abbonamento o mese alle spalle. Il server calcola ogni importo; Lei conferma un’anteprima ed emette la fattura. Disattivato: le fatture restano emesse per membro e per mese.",
+  "featureStandaloneInvoicingDesc": "Fatturare oggi a un cliente indicato una prestazione svolta o un risultato concordato, con righe dettagliate e date esplicite, senza prenotazione, abbonamento o mese alle spalle. Apre anche i progetti: il tempo, le vendite e gli acquisti del lavoro per un cliente. Il server calcola ogni importo; Lei conferma un’anteprima ed emette la fattura. Disattivato: le fatture restano emesse per membro e per mese.",
   "@featureStandaloneInvoicingDesc": {
     "description": "#4165 feature switch: featureStandaloneInvoicingDesc"
   },
@@ -12748,7 +12754,7 @@
   "@invoiceCreditNoteRefusedOff": {
     "description": "#4558 the credit note of an issued invoice"
   },
-  "invoiceCreditNoteRefusedOther": "Questa fattura non si può più accreditare.",
+  "invoiceCreditNoteRefusedOther": "Per questa nota di credito non è stato registrato nulla.",
   "@invoiceCreditNoteRefusedOther": {
     "description": "#4558 the credit note of an issued invoice"
   },
@@ -18556,7 +18562,7 @@
   "organisationRefusedNotAMember": "Solo un membro di una casa di questa organizzazione può chiedere di entrare in un'altra.",
   "organisationRefusedNotOwner": "Solo un titolare di questa attività e della sede può farlo.",
   "organisationRefusedOnlyAPerson": "Una persona chiede di entrare in una casa; un assistente non può chiederlo al suo posto.",
-  "organisationRefusedOther": "Non è stato possibile modificare l’organizzazione. Riprovi.",
+  "organisationRefusedOther": "L’organizzazione non è stata modificata.",
   "organisationRefusedRequestUsed": "Questa richiesta ha già creato un’altra attività. Riapra il modulo.",
   "organisationRefusedTwinNeverHead": "Un’attività di prova non è mai la sede.",
   "organisationRemove": "Togliere dall’organizzazione",
@@ -19181,6 +19187,8 @@
   "periodCheckChangedAfterSent": "{number} è cambiato il {date}, dopo l’invio.",
   "periodCheckClean": "Il periodo quadra.",
   "periodCheckCleanNotLogged": "Tutto ciò che si può controllare quadra. Ciò che è stato inviato al commercialista non viene registrato qui.",
+  "periodCheckClosedReceipt": "{number}: il periodo chiuso dal {from} al {to} contiene {booked} incassati; i pagamenti di quei giorni ammontano a {paid}.",
+  "periodCheckClosedReceiptHelp": "Riapra quel periodo e lo esporti di nuovo, oppure faccia registrare la differenza di {amount} dal Suo commercialista.",
   "periodCheckClosing": "Dovuto alla fine",
   "periodCheckCreditDoesNotAddUp": "Denaro ricevuto da un cliente: i movimenti non spiegano quanto ne resta. {amount} resta senza spiegazione.",
   "periodCheckDifferences": "{count, plural, one{1 differenza da esaminare} other{{count} differenze da esaminare}}",
@@ -20373,51 +20381,59 @@
   "projectsAmount": "Usa un importo positivo con al massimo due decimali",
   "projectsCategoryNotListed": "{category} · non è una categoria",
   "projectsChangeRefused": "Impossibile confermare le modifiche. Controlla date, permessi e tariffe, poi aggiorna.",
-  "projectsChooseCategory": "Seleziona una categoria",
   "projectsChooseCustomer": "Seleziona un cliente",
   "projectsChooseProject": "Seleziona un progetto",
   "projectsChooseStart": "Scegli l’ora di inizio",
   "projectsChooseSupplier": "Seleziona un fornitore",
   "projectsColPeriod": "Periodo",
   "projectsContactsPartial": "Alcuni contatti non sono stati caricati.",
+  "projectsCostHelper": "La fattura del fornitore aggiunge l’IVA.",
   "projectsCreateBothDrafts": "Crea entrambe le bozze",
   "projectsCreateDraft": "Crea bozza",
+  "projectsCustomersLoading": "Caricamento dei clienti…",
   "projectsDraftUnavailable": "Bozza non disponibile. Controlla le fatture emesse.",
   "projectsEditProject": "Modifica progetto",
   "projectsEmpty": "Ancora nessun progetto.",
-  "projectsEndHelper": "Facoltativa: una durata indicata ha la precedenza.",
+  "projectsEndBeforeStart": "La fine è prima dell’inizio",
   "projectsEntriesOutside": "{count, plural, one{1 voce cade fuori dalle nuove date} other{{count} voci cadono fuori dalle nuove date}}: spostale prima.",
-  "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nVendita netta {sale} · Costo lordo {cost}",
+  "projectsEntryCost": "costo {amount}",
+  "projectsEntryCostGross": "costo {amount} IVA inclusa",
+  "projectsEntryCostOf": "{cost} ({supplier})",
+  "projectsEntrySale": "{time} × {price} = {total}",
   "projectsEntryTitle": "{kind} · {label}",
-  "projectsFieldBudget": "Budget vendite nette (facoltativo)",
-  "projectsFieldCost": "Lordo fornitore",
-  "projectsFieldCostHourly": "Lordo fornitore / h",
-  "projectsFieldDuration": "Durata (facoltativa)",
-  "projectsFieldDurationUnit": "Unità di durata",
+  "projectsFieldBudget": "Budget IVA esclusa",
+  "projectsFieldCost": "Costo IVA esclusa",
+  "projectsFieldCostHourly": "Costo IVA esclusa / h",
+  "projectsFieldDuration": "Durata",
   "projectsFieldEnd": "Fine",
-  "projectsFieldMinutes": "Minuti",
+  "projectsFieldHours": "Ore previste",
   "projectsFieldName": "Nome",
   "projectsFieldRole": "Ruolo",
-  "projectsFieldSell": "Netto cliente",
-  "projectsFieldSellHourly": "Netto cliente / h",
+  "projectsFieldSell": "Prezzo IVA esclusa",
+  "projectsFieldSellHourly": "Prezzo IVA esclusa / h",
+  "projectsFieldStart": "Inizio",
   "projectsFieldSupplier": "Fornitore · Deskilo o esterno",
+  "projectsFieldTime": "Tempo",
   "projectsFieldWorkType": "Tipo di lavoro",
   "projectsGone": "Questo progetto non esiste più.",
-  "projectsHeaderLine": "{customer} · {category} · {starts} → {ends}",
+  "projectsHours": "{hours} h",
+  "projectsHoursMinutes": "{hours} h {minutes} min",
   "projectsInvoice": "Fatturare tempo e vendite",
   "projectsKindEvent": "Evento",
-  "projectsKindPartner": "Collaboratore",
   "projectsKindProject": "Progetto",
   "projectsKindPurchase": "Acquisto",
   "projectsKindSale": "Vendita",
   "projectsKindTime": "Tempo",
-  "projectsListLine": "{category} · {customer} · {starts} → {ends}",
   "projectsLogTime": "Registra come tempo fatturabile",
   "projectsMenu": "Progetti",
+  "projectsMinutes": "{minutes} min",
+  "projectsMore": "Altro",
   "projectsNew": "Nuovo progetto",
+  "projectsNewSupplier": "Nuovo fornitore",
   "projectsNoValue": "—",
   "projectsOpenEnd": "…",
   "projectsOwnWork": "Lavoro proprio",
+  "projectsPeriod": "{starts} → {ends}",
   "projectsProgress": "Tempo {hours} / {plannedHours} h     Vendite nette {sales} / {budget}",
   "projectsRate": "{label} · {rate}/h",
   "projectsRefresh": "Aggiorna i progetti",
@@ -20427,12 +20443,16 @@
   "projectsRequired": "Obbligatorio",
   "projectsReviewBill": "Controlla fattura fornitore",
   "projectsReviewInvoice": "Controlla fattura",
-  "projectsScheduleEvent": "Pianifica evento",
+  "projectsScheduleEvent": "Nuovo evento",
   "projectsShowOnCalendar": "Mostra nel calendario (facoltativo)",
+  "projectsSuppliersLoading": "Caricamento dei fornitori…",
+  "projectsTimeHint": "Per esempio 2 g, 7,5 h, 1:30 o 90 min",
   "projectsTimeInvalid": "Scegli un’ora locale valida",
+  "projectsTimeRead": "= {time}",
+  "projectsTimeReadDays": "{count, plural, one{{days} giorno} other{{days} giorni}} = {time}",
+  "projectsTimeUnread": "Scriva il tempo come 2 g, 7,5 h, 1:30 o 90 min",
   "projectsTitle": "Progetti · {currency}",
   "projectsUnavailable": "Progetti non disponibili. Controlla l’aggiornamento dello spazio e l’accesso alle fatture.",
-  "projectsUnitHours": "Ore",
   "projectsUnitMonths": "Mesi",
   "projectsUnitWeeks": "Settimane",
   "projectsUnlimited": "∞",
@@ -21490,6 +21510,7 @@
   "quoteNewTitle": "Nuovo preventivo",
   "quoteNoCustomers": "Aggiungere prima un cliente fatturato: un preventivo è rivolto a uno.",
   "quoteNotAllowedAction": "Non è consentito farlo con i preventivi di questa attività.",
+  "quoteNotChanged": "Il preventivo non è stato modificato.",
   "quoteOpenOrder": "Aprire l'ordine",
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
@@ -21984,6 +22005,7 @@
   "refusalSessionRoomReserveNotLive": "Questa prenotazione non occupa più la sala",
   "refusalSessionRoomReserveNotOwn": "Lei prenota una sala solo per sé, come professionista di questa attività",
   "refusalSessionRoomReserveNoteLong": "{max, plural, one{La nota contiene al massimo {max} carattere} other{La nota contiene al massimo {max} caratteri}}",
+  "refusalSessionRoomReserveOther": "Non è possibile per questa sala o questa prenotazione.",
   "refusalSessionRoomReserveOver": "Questa prenotazione è terminata",
   "refusalSessionRoomReserveOwnWorkClosed": "Questa sala non è aperta al lavoro proprio dei professionisti",
   "refusalSessionRoomReservePast": "Questo momento è passato",
@@ -22013,7 +22035,6 @@
   "refusalSessionRosterNotFromMe": "La registrazione dall'app non è aperta per questa sessione.",
   "refusalSessionRosterNotHeld": "Questo posto non è riservato, quindi nessuno può registrarsi.",
   "refusalSessionRosterNotNoShow": "Solo una persona segnata come assente può essere segnalata come arrivata in ritardo.",
-  "refusalSessionRosterRefused": "L'elenco lo ha rifiutato. Non è stato modificato nulla.",
   "refusalSessionRosterReviewed": "Questo check-in in ritardo è già stato esaminato.",
   "refusalSessionRosterSpan": "Quel periodo è troppo lungo: ne scelga uno più breve.",
   "refusalSessionRosterTooEarly": "Troppo presto: la registrazione si apre poco prima dell'inizio e nessuno viene segnato assente prima.",
@@ -25442,6 +25463,24 @@
   "@sessionRoomHireFreeUntilStart": {
     "description": "a room is cancelled for nothing until its reservation starts"
   },
+  "sessionRoomHireHeldCurrency": "Il prezzo è stato concordato in una valuta diversa da quella in cui l’attività fattura ora. Ripristini la valuta dell’attività, poi fatturi.",
+  "@sessionRoomHireHeldCurrency": {
+    "description": "the invoice of a hired room is held back: its price is in another currency"
+  },
+  "sessionRoomHireHeldCustomer": "Per questa persona non è scelto alcun cliente. Scelga il cliente qui sopra, poi fatturi.",
+  "@sessionRoomHireHeldCustomer": {
+    "description": "the invoice of a hired room is held back: nobody to invoice it to"
+  },
+  "sessionRoomHireHeldService": "Non è scelto il servizio con cui si fattura l’affitto delle sale. Lo scelga nelle impostazioni, in «{setting}», poi fatturi.",
+  "@sessionRoomHireHeldService": {
+    "description": "the invoice of a hired room is held back: no service; setting is the name of the setting",
+    "placeholders": {
+      "setting": {
+        "type": "String",
+        "description": "the name of the setting, as the settings show it"
+      }
+    }
+  },
   "sessionRoomHireHidden": "Si applica un prezzo. Lo leggono il professionista e chi può vedere le finanze.",
   "@sessionRoomHireHidden": {
     "description": "a price applies to a room, and its reader may not read which"
@@ -25478,9 +25517,33 @@
       }
     }
   },
+  "sessionRoomHireInvoiceFailed": "Non è stato possibile emettere la fattura. Riprovi.",
+  "@sessionRoomHireInvoiceFailed": {
+    "description": "the invoice of a hired room was not made"
+  },
   "sessionRoomHireInvoiceHeld": "La fattura è in attesa: manca qualcosa che l’attività deve completare.",
   "@sessionRoomHireInvoiceHeld": {
     "description": "the invoice of a hired room cannot be made until the business completes something"
+  },
+  "sessionRoomHireInvoiceLost": "Non si sa ancora se la fattura è stata emessa. Prema di nuovo «Fattura ora»: non viene mai emessa due volte.",
+  "@sessionRoomHireInvoiceLost": {
+    "description": "the answer about the invoice of a hired room never came"
+  },
+  "sessionRoomHireInvoiceNow": "Fattura ora",
+  "@sessionRoomHireInvoiceNow": {
+    "description": "button: make the invoice of a hired room at once"
+  },
+  "sessionRoomHireInvoiceNowHint": "Emette subito la fattura di questa prenotazione.",
+  "@sessionRoomHireInvoiceNowHint": {
+    "description": "what the button Invoice now does"
+  },
+  "sessionRoomHireInvoiceOpen": "Apri la fattura",
+  "@sessionRoomHireInvoiceOpen": {
+    "description": "button: open the invoice a hired room is on"
+  },
+  "sessionRoomHireInvoiced": "Questa prenotazione è in una fattura.",
+  "@sessionRoomHireInvoiced": {
+    "description": "a hired room is on an invoice whose number its reader is not told here"
   },
   "sessionRoomHireLateNow": "È troppo tardi per annullare gratis: annullare costa il {percent} del prezzo.",
   "@sessionRoomHireLateNow": {
@@ -25521,6 +25584,7 @@
   "sessionRoomHoldTaken": "Occupata",
   "sessionRoomHoldWaits": "In attesa di approvazione",
   "sessionRoomHoldsMine": "Le mie sale questa settimana",
+  "sessionRoomHoldsNone": "Nessuna sala è prenotata in questo giorno.",
   "sessionRoomHoldsTitle": "Sale prenotate",
   "sessionRoomKind": "Tipo di sala",
   "sessionRoomKindHint": "Confrontato con il tipo richiesto da un servizio; vuoto per qualsiasi.",
@@ -28642,10 +28706,6 @@
   "@stockEditNoRight": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditNotSaved": "Nulla è stato salvato. Riprovare.",
-  "@stockEditNotSaved": {
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditPurchasable": "Può essere acquistato",
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
@@ -28726,6 +28786,10 @@
   "stockEditUnitsHint": "Una confezione contiene un numero di unità di magazzino; un terzo di litro è 1 diviso 3.",
   "@stockEditUnitsHint": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditUnitsNotSaved": "L'articolo è stato salvato, ma le sue unità non sono state modificate.",
+  "@stockEditUnitsNotSaved": {
+    "description": "The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
   "stockEditUnitsTitle": "Unità di confezione",
   "@stockEditUnitsTitle": {
@@ -32306,6 +32370,8 @@
   "tillLayoutNewPublished": "È pubblicato un nuovo layout per questa cassa.",
   "tillLayoutNoItemKey": "Nessun tasto del layout di questa cassa vende un articolo. Aggiunga tasti articolo al layout (Cassa, poi Layout) o aggiunga articoli nel magazzino.",
   "tillLayoutNoRoom": "Non c'è posto libero per questo elemento su questa griglia.",
+  "tillLayoutNotPublished": "Il layout non è stato pubblicato.",
+  "tillLayoutNotSaved": "Il layout non è stato salvato.",
   "tillLayoutNothingToSell": "Questo layout non ha tasti di articolo né di categoria: la cassa e il suo terminale mantengono i tasti generati dagli articoli. Pubblicarlo comunque?",
   "tillLayoutOrientationTall": "Verticale",
   "tillLayoutOrientationWide": "Orizzontale",

@@ -98,7 +98,7 @@ You want to see a whole setup for a business without places, from the kind to th
 **Good to know**
 
 - The demo practice shows the result: three years of monthly invoices for its own services, in euros with German VAT, and an empty floor plan.
-- Issuing invoices inside DesKilo works for France and Germany only today, and the practice is in Germany.
+- Issuing invoices inside DesKilo works for the member states of the European Union, the United Kingdom, Switzerland and Canada, and the practice is in Germany.
 - No step of this list waits for a place: the practice can invoice on its first day.
 
 **See also:** [Money and tax](help:setup.money.overview) · [Invoice by hand or automatically](help:setup.money.invoicing)
