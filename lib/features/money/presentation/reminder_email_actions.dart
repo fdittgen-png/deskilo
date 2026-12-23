@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_sheet.dart';
@@ -30,6 +31,7 @@ import '../providers/reminder_evidence_providers.dart';
 import '../providers/reminder_mail_providers.dart';
 import 'invoice_documents.dart' show l10nForLanguage;
 import 'mail_refusal_text.dart';
+import 'sent_invoice.dart';
 
 /// How a reminder leaves.
 enum ReminderChannel { email, share }
@@ -78,10 +80,10 @@ class ReminderEmailFlow {
       await _decide(invoice, reach!.waiting.first);
       return null;
     }
-    return _ask(reach!.target);
+    return _ask(invoice, reach!.target);
   }
 
-  Future<ReminderChannel?> _ask(ReminderMailTarget target) =>
+  Future<ReminderChannel?> _ask(Invoice invoice, ReminderMailTarget target) =>
       showAppSheet<ReminderChannel>(
         context: context,
         showDragHandle: true,
@@ -98,7 +100,7 @@ class ReminderEmailFlow {
                   title: Text(l10n.purchaseOrderSendEmail),
                   subtitle: Text(
                     target.available
-                        ? l10n.reminderEmailTo(target.recipient)
+                        ? l10n.reminderEmailTo(_shown(invoice, target.recipient))
                         : _unavailable(l10n, target.reason),
                   ),
                   onTap: () => Navigator.of(sheet).pop(ReminderChannel.email),
@@ -124,6 +126,10 @@ class ReminderEmailFlow {
     ReminderMailUnavailable.featureOff ||
     ReminderMailUnavailable.none => l10n.reminderEmailOff,
   };
+
+  /// The address [real] as the page may show it; the mail itself goes to the true one.
+  String _shown(Invoice invoice, String real) =>
+      mailAddressShown(invoice, real, filming: ref.read(recordingPrivacyProvider));
 
   /// Builds the letter of [invoice] at [level] with [letter], then e-mails
   /// it; a letter that cannot be built sends nothing.
@@ -190,7 +196,7 @@ class ReminderEmailFlow {
         _refresh(invoice);
         switch (send.state) {
           case ReminderMailState.accepted:
-            AppSnack.success(context, l10n.purchaseOrderSentTo(send.recipient));
+            AppSnack.success(context, l10n.purchaseOrderSentTo(_shown(invoice, send.recipient)));
           case ReminderMailState.refused:
             AppSnack.error(
               context,
@@ -246,7 +252,7 @@ class ReminderEmailFlow {
       builder: (dialog) {
         final l10n = dialog.l10n;
         return AlertDialog(
-          content: Text(l10n.purchaseOrderSendAwaits(send.recipient)),
+          content: Text(l10n.purchaseOrderSendAwaits(_shown(invoice, send.recipient))),
           actions: [
             TextButton(
               key: const ValueKey('reminder-email-decide-cancel'),

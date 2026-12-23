@@ -19,6 +19,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
@@ -145,6 +146,10 @@ class InvoiceEmailFlow {
     if (context.mounted) await _tell(invoice, answer);
   }
 
+  /// The address [real] as the page may show it; the mail itself goes to the true one.
+  String _shown(Invoice invoice, String real) =>
+      mailAddressShown(invoice, real, filming: ref.read(recordingPrivacyProvider));
+
   Future<void> _tell(Invoice invoice, InvoiceMailAnswer answer) async {
     final l10n = context.l10n;
     _refresh(invoice);
@@ -152,7 +157,7 @@ class InvoiceEmailFlow {
       case InvoiceMailAnswered(:final send):
         switch (send.state) {
           case ReminderMailState.accepted:
-            AppSnack.success(context, l10n.purchaseOrderSentTo(send.recipient));
+            AppSnack.success(context, l10n.purchaseOrderSentTo(_shown(invoice, send.recipient)));
           case ReminderMailState.refused:
             AppSnack.error(
               context,
@@ -205,7 +210,7 @@ class InvoiceEmailFlow {
         await showAppDialog<bool>(
           context: context,
           builder: (dialog) => AlertDialog(
-            content: Text(dialog.l10n.purchaseOrderSendAwaits(send.recipient)),
+            content: Text(dialog.l10n.purchaseOrderSendAwaits(_shown(invoice, send.recipient))),
             actions: [
               TextButton(
                 key: const ValueKey('invoice-email-decide-lost'),
@@ -271,6 +276,7 @@ class InvoiceEmailPanel extends ConsumerWidget {
     final left = view.lastLeft;
     final waiting = latest != null && latest.awaitsDecision ? latest : null;
     final date = appFormatOf(context).dates(DateShape.date);
+    final filming = ref.watch(recordingPrivacyProvider);
     return Column(
       key: const ValueKey('invoice-email'),
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -281,7 +287,7 @@ class InvoiceEmailPanel extends ConsumerWidget {
           style: Theme.of(context).textTheme.titleSmall,
         ),
         Text(
-          _status(l10n, view, date.format),
+          _status(l10n, view, date.format, (address) => mailAddressShown(invoice, address, filming: filming)),
           key: const ValueKey('invoice-email-state'),
         ),
         if (waiting != null)
@@ -326,21 +332,22 @@ class InvoiceEmailPanel extends ConsumerWidget {
     AppLocalizations l10n,
     InvoiceMailView view,
     String Function(DateTime) date,
+    String Function(String address) shown,
   ) {
     final latest = view.latest;
     final left = view.lastLeft;
     if (latest != null && latest.awaitsDecision) {
-      return l10n.purchaseOrderSendAwaits(latest.recipient);
+      return l10n.purchaseOrderSendAwaits(shown(latest.recipient));
     }
     if (latest?.state == ReminderMailState.refused) {
       return l10n.invoiceEmailRefused(mailRefusalText(l10n, latest!.reason));
     }
     // The day it left, as the reminder history shows its days.
     if (left?.finishedAt ?? left?.createdAt case final at?) {
-      return l10n.invoiceEmailSentOn(left!.recipient, date(at));
+      return l10n.invoiceEmailSentOn(shown(left!.recipient), date(at));
     }
     return switch (view.reason) {
-      InvoiceMailUnavailable.none => l10n.reminderEmailTo(view.recipient),
+      InvoiceMailUnavailable.none => l10n.reminderEmailTo(shown(view.recipient)),
       InvoiceMailUnavailable.voided => l10n.invoiceEmailVoided,
       InvoiceMailUnavailable.noAddress => l10n.reminderEmailNoAddress,
       InvoiceMailUnavailable.senderNotConfigured => l10n.reminderEmailNoSender,

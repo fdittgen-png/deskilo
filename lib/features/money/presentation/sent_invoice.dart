@@ -11,8 +11,14 @@ import '../../../core/privacy/recording_providers.dart';
 import '../../../core/trace/guarded.dart';
 import '../providers/billing_customer_providers.dart';
 import '../providers/invoice_book_providers.dart';
+import '../providers/recorded_billing_customers.dart';
 import '../providers/recorded_invoices.dart';
 import 'quotes/quote_text.dart';
+
+/// The address [real] a mail about [invoice] goes to, as a page shows it: while the app is being filmed the one of the
+/// invented customer. [filming] is asked by the page itself, so that it is drawn again when recording is switched.
+String mailAddressShown(Invoice invoice, String real, {required bool filming}) =>
+    filming ? recordingAccessAccount(invoice.memberId.isEmpty ? invoice.id : invoice.memberId, real) : real;
 
 /// The start of an action on what a page shows, with that page's context.
 class SentInvoice {
