@@ -30,7 +30,7 @@ class MySessionsListSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final composed = ref.watch(mySessionsComposerProvider(query)).value;
+    final composed = ref.watch(shownMySessionsProvider(query));
     final now = ref.watch(clockProvider).now();
     if (composed == null) return orElse == null ? const SizedBox.shrink() : const _Reading();
     final shown = MySessionsSelection(composed, tab: tab, now: now, source: source);

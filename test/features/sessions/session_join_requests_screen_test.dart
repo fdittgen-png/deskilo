@@ -60,7 +60,7 @@ Future<({DemoSessionBooking book, DemoSessionJoinRequests requests})> _pump(
           ),
         ),
         enabledFeaturesSyncProvider.overrideWithValue(
-          WorkspaceFeature.values.toSet(),
+          WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy),
         ),
       ],
       child: const DeskiloApp(),

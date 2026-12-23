@@ -8,6 +8,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
@@ -29,6 +30,7 @@ import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
 import '../domain/stock_drafts.dart';
 import '../domain/stock_variants.dart';
+import '../providers/stock_item_providers.dart' show shownStockSuppliersProvider;
 import 'stock_config_text.dart';
 import 'stock_quantity_field.dart';
 
@@ -61,7 +63,7 @@ class _Loaded {
   final String? inheritedUnit;
 }
 
-class _MappingsSheet extends StatefulWidget {
+class _MappingsSheet extends ConsumerStatefulWidget {
   const _MappingsSheet({
     required this.commands,
     required this.workspaceId,
@@ -77,15 +79,17 @@ class _MappingsSheet extends StatefulWidget {
   final String itemName;
 
   @override
-  State<_MappingsSheet> createState() => _MappingsSheetState();
+  ConsumerState<_MappingsSheet> createState() => _MappingsSheetState();
 }
 
-class _MappingsSheetState extends State<_MappingsSheet> {
+class _MappingsSheetState extends ConsumerState<_MappingsSheet> {
   late Future<_Loaded> _loaded = _read();
 
+  /// Reads the articles and what their editor chooses from, the suppliers named as the pages show them.
   Future<_Loaded> _read() async {
+    final shown = ref.read(shownStockSuppliersProvider(widget.workspaceId));
     final read = await StockReads(widget.commands, groups: widget.groups).mappingsOf(widget.workspaceId, widget.itemId);
-    return _Loaded(read.item, read.mappings, read.suppliers, read.variants, read.inheritedUnit);
+    return _Loaded(read.item, read.mappings, await shown(read.suppliers), read.variants, read.inheritedUnit);
   }
 
   Future<void> _edit(_Loaded data, SupplierItemMapping? mapping) async {

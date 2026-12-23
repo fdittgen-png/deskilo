@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_banner.dart' show refusedWhileRecording;
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
@@ -23,6 +25,7 @@ import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
 import '../screens/money_view_data.dart';
+import 'new_supplier.dart' show suppliersToCompare;
 import 'supplier_balance_line.dart';
 import 'supplier_bank_dialog.dart';
 import 'supplier_contacts_dialog.dart';
@@ -88,7 +91,7 @@ class SuppliersView extends ConsumerWidget {
     }
     final command = ref.read(supplierCommandProvider);
     // compared with what is typed, never shown as a list: the true suppliers, filmed or not
-    final existing = await ref.read(suppliersAsSentProvider(workspaceId).future);
+    final compared = await suppliersToCompare(ref, workspaceId);
     if (!context.mounted) return;
     final result = await showSupplierDialog(
       context,
@@ -98,7 +101,7 @@ class SuppliersView extends ConsumerWidget {
         country: MoneyViewData.homeCountry(ref),
         lookupWorkspaceId: lookupOn ? workspaceId : null,
       ),
-      existing: existing,
+      compared: compared,
       onSave: (draft) => command.save(workspaceId, draft),
     );
     if (result == null || !context.mounted) return;
@@ -187,7 +190,7 @@ class SuppliersView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final allRead = ref.watch(suppliersProvider(workspaceId));
+    final allRead = ref.watch(suppliersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     // #3680 — the list as read, or its failure: never "no supplier".
     final standIn = ReadsAnswer.of([allRead]).standIn(
       onRetry: () => ref.invalidate(suppliersProvider(workspaceId)),
@@ -210,7 +213,7 @@ class SuppliersView extends ConsumerWidget {
       year: ref.watch(clockProvider).now().year,
     );
     final reviews =
-        ref.watch(supplierReviewsProvider(workspaceId)).value ??
+        ref.watch(supplierReviewsProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ??
         const <SupplierReview>[];
     final children = <Widget>[
         const SizedBox(height: AppSpacing.sm),

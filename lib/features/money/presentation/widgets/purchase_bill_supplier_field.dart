@@ -23,7 +23,8 @@ class PurchaseBillSupplierField extends StatelessWidget {
     final l10n = context.l10n;
     return AppDropdownField<String?>(
       key: const ValueKey('purchase-supplier'),
-      value: supplierId,
+      // while the suppliers are read, the one chosen is no choice of the list yet; the form keeps it
+      value: suppliers.any((s) => s.id == supplierId) ? supplierId : null,
       label: l10n.purchaseBillOptional(l10n.purchasesSupplier),
       items: [
         (null, l10n.purchasesNoSupplier),

@@ -9,6 +9,8 @@ import '../data/supabase_room_rental_repository.dart';
 import '../domain/room_rental.dart';
 import 'credit_providers.dart';
 import 'money_workspace_seam.dart' show WorkspaceFeature, enabledFeaturesSyncProvider;
+import 'recorded_suppliers.dart';
+import 'supplier_providers.dart' show shownWithSuppliers;
 
 // #4690 -- the rooms rented in and the places rented out are read together by the Demo's overrides.
 export 'space_rental_providers.dart' show spaceRentalRepositoryProvider;
@@ -22,11 +24,19 @@ final roomRentalCommandProvider = Provider<RoomRentalCommands>(
   (ref) => RoomRentalCommands(ref.watch(roomRentalRepositoryProvider)),
 );
 
-/// The rentals, levels and rentable rooms of one workspace.
+/// The rentals, levels and rentable rooms of one workspace, with invented lessors while the app is filmed.
 final roomRentalsProvider = FutureProvider.autoDispose
     .family<RoomRentalsOverview, String>(
-      (ref, workspaceId) =>
-          ref.watch(roomRentalRepositoryProvider).fetchOverview(workspaceId),
+      (ref, workspaceId) => shownWithSuppliers(
+        ref,
+        workspaceId,
+        ref.watch(roomRentalRepositoryProvider).fetchOverview(workspaceId),
+        (read, keys) => RoomRentalsOverview(
+          rentals: [for (final r in read.rentals) recordingRoomRental(r, keys)],
+          levels: read.levels,
+          rooms: read.rooms,
+        ),
+      ),
     );
 
 /// Whether a floor is rented from someone else; null while the business rents no rooms, or while that is not read.

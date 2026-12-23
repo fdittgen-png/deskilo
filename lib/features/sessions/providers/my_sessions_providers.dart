@@ -16,12 +16,17 @@ import '../../../core/data/host_read.dart';
 import '../../../core/data/host_read_loop.dart';
 import '../../../core/data/host_read_rpc.dart';
 import '../../../core/lifecycle/app_foreground.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/session/session_source.dart';
+import '../../../core/state/keeps_shown_people.dart';
+import '../../../core/state/settled_value.dart';
 import '../application/session_booking_commands.dart';
 import '../data/host_my_sessions_repository.dart';
 import '../data/host_session_booking.dart';
 import '../domain/my_sessions.dart';
 import '../domain/session_booking.dart' show SessionBookingPort;
+import 'recorded_session_providers.dart';
+import 'recorded_sessions.dart';
 
 /// The hosts the person's sessions are read from; none until Me names its account's.
 final mySessionsSourcesProvider = FutureProvider<List<PersonalSource>>((ref) async => const []);
@@ -60,21 +65,34 @@ final mySessionsComposerProvider =
       retry: personalReadRetry,
     );
 
+/// The person's sessions as a list of rows shows them, null while there is nothing to show. What a read without a
+/// connection keeps from before is shown only to the account it was composed for.
+final shownMySessionsProvider = Provider.autoDispose.family<MySessionsComposition?, HostQuery>((ref, query) {
+  final kept = ref.watch(mySessionsComposerProvider(query)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value;
+  return kept?.principal == ref.watch(sessionStateProvider.select((s) => s.value)) ? kept : null;
+});
+
 class MySessionsComposer extends AsyncNotifier<MySessionsComposition> {
   MySessionsComposer(this.query);
 
   final HostQuery query;
   int _generation = 0;
   String? _principal;
+
+  /// Whether the window was read while the app was being filmed.
+  bool _filmed = false;
   HostReadLoop<PersonalSource, MySessionItem, HostCursor>? _loop;
 
   @override
   Future<MySessionsComposition> build() async {
     final generation = ++_generation;
     final principal = ref.watch(sessionStateProvider.select((s) => s.value));
-    // What this window showed before, only for the same account.
+    final filming = ref.watch(recordingPrivacyProvider);
+    // What this window showed before, only for the same account and with the same names: true ones never stand in for
+    // what a filmed page still reads.
     final shown = state.value;
-    final carried = shown != null && shown.principal == principal ? shown : null;
+    final carried = shown != null && shown.principal == principal && filming == _filmed ? shown : null;
+    _filmed = filming;
     final sources = await ref.watch(mySessionsSourcesProvider.future);
     if (sources.isEmpty) return MySessionsComposition(const [], direction: query.direction, principal: principal);
     final limits = await ref.watch(mySessionsLimitsProvider.future);
@@ -96,7 +114,7 @@ class MySessionsComposer extends AsyncNotifier<MySessionsComposition> {
     );
     final repository = ref.read(mySessionsRepositoryProvider);
     for (final source in sources) {
-      unawaited(loop.read(generation, source, () => repository.page(source, query), first: true));
+      unawaited(loop.read(generation, source, () => _shown(repository.page(source, query)), first: true));
     }
     return MySessionsComposition(
       List.unmodifiable([
@@ -108,18 +126,32 @@ class MySessionsComposer extends AsyncNotifier<MySessionsComposition> {
     );
   }
 
+  /// [read] as Me shows it: the host's own words, and while the app is being filmed with invented practitioners.
+  Future<MySessionsPage> _shown(Future<MySessionsPage> read) async {
+    final filmed = _filmed;
+    final page = await read;
+    if (!filmed) return page;
+    final keys = await practitionerKeysOf(ref, {for (final s in page.items) s.workspaceId});
+    return MySessionsPage(
+      items: [for (final s in page.items) recordingMySession(s, keys[s.workspaceId] ?? noPractitionerKeys)],
+      next: page.next,
+      hasMore: page.hasMore,
+      zones: page.zones,
+    );
+  }
+
   bool _current(int generation) =>
       ref.mounted && generation == _generation && ref.read(sessionStateProvider).value == _principal;
 
   /// The next page of every host that has one, or of host [only].
   void loadMore({String? only}) {
     final repository = ref.read(mySessionsRepositoryProvider);
-    _loop?.loadMore(_generation, (source, cursor) => repository.page(source, query.continuedAfter(cursor)), only: only);
+    _loop?.loadMore(_generation, (source, cursor) => _shown(repository.page(source, query.continuedAfter(cursor))), only: only);
   }
 
   /// The first page of the failed host [installationId] again; the other hosts' sessions stay.
   void retry(String installationId) {
     final repository = ref.read(mySessionsRepositoryProvider);
-    _loop?.retry(_generation, installationId, (source) => repository.page(source, query));
+    _loop?.retry(_generation, installationId, (source) => _shown(repository.page(source, query)));
   }
 }

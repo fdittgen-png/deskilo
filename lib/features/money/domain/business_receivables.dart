@@ -138,6 +138,7 @@ class ReceivableInvoiceRow {
     required this.issuedAt,
     required this.dueOn,
     required this.memberName,
+    this.memberId = '',
     required this.currency,
     required this.totalCents,
     required this.stillDueCents,
@@ -153,6 +154,7 @@ class ReceivableInvoiceRow {
       issuedAt: DateTime.parse(row.string('issued_at')),
       dueOn: DateTime.tryParse(row.stringOr('due_on')),
       memberName: row.stringOr('member_name'),
+      memberId: row.stringOr('member_id'),
       currency: row.string('currency'),
       totalCents: row.integer('total_cents'),
       stillDueCents: row.integer('still_due_cents'),
@@ -166,6 +168,9 @@ class ReceivableInvoiceRow {
   final DateTime issuedAt;
   final DateTime? dueOn;
   final String memberName;
+
+  /// Whom the invoice is addressed to, as the invoice itself says it; '' when the read does not name them.
+  final String memberId;
   final String currency;
   final int totalCents;
   final int stillDueCents;

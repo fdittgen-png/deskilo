@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/devices/device_board.dart' show TillBoardPlace;
 import '../../../core/time/clock.dart';
+import '../../money/providers/supplier_providers.dart' show shownWithSuppliers;
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../application/session_engagement_commands.dart';
 import '../application/session_resource_commands.dart';
@@ -14,14 +15,15 @@ import '../data/supabase_practitioner_engagements.dart';
 import '../data/supabase_room_booked_spans.dart';
 import '../data/supabase_session_booking.dart' show SupabaseSessionPlan;
 import '../data/supabase_session_engagements.dart';
-import '../data/supabase_session_resources.dart';
-import '../data/supabase_session_timetable.dart';
 import '../domain/practitioner_engagements.dart';
 import '../domain/room_booked_span.dart';
 import '../domain/session_engagement_choice.dart';
 import '../domain/session_plan.dart';
 import '../domain/session_resources.dart';
 import '../domain/session_timetable.dart';
+import 'recorded_session_providers.dart';
+import 'recorded_sessions.dart';
+import 'session_resource_providers.dart';
 
 export '../data/in_memory_class_directory.dart' show InMemoryClassDirectory; // #4993
 export '../data/in_memory_client_booking.dart' show InMemoryClientBooking; // the desk books a client into a class
@@ -86,15 +88,11 @@ export 'session_note_providers.dart' show sessionNoteSeedProvider; // #5253
 export 'session_notice_providers.dart' show InMemorySessionNoticeChoices, sessionNoticeChoicesPortProvider;
 export 'session_plan_providers.dart' show InMemorySessionChangeSets, sessionChangeSetPortProvider; // #3636: the drafts
 export 'session_product_providers.dart'; // #3633: the products beside the rooms and practitioners
+export 'session_resource_providers.dart';
 // the rooms reserved: the Demo's reservations answer the same port
 export 'session_room_hire_providers.dart' show roomsHiredOutProvider, sessionRoomHirePortProvider;
 export 'session_room_reservation_providers.dart' show sessionRoomReservationPortProvider;
 export 'session_roster_providers.dart' show sessionRosterPortProvider; // #3635
-
-/// The repository of rooms and practitioners. The Demo overrides it.
-final sessionResourceRepositoryProvider = Provider<SessionResourceRepository>(
-  (ref) => SupabaseSessionResources(ref.watch(selectedWorkspaceClientProvider)),
-);
 
 /// #4690 -- the places a class room may be (each level, then its rooms, desks and seats, named by their path); none
 /// until the app wires the business's floor plan (app/session_wiring.dart), and then the room's sheet offers them.
@@ -107,15 +105,13 @@ final sessionRoomsProvider = FutureProvider.family<List<SessionRoom>, String>(
 
 /// #4719 -- the bookings that meet the planned classes of a room, read again whenever the rooms are (a save reads both).
 final sessionRoomClashesProvider =
-    FutureProvider.autoDispose.family<List<RoomPlaceClash>, ({String workspaceId, String roomId})>((ref, key) async {
-  await ref.watch(sessionRoomsProvider(key.workspaceId).future);
-  return ref.watch(sessionResourceRepositoryProvider).roomPlaceClashes(key.workspaceId, key.roomId);
+    FutureProvider.autoDispose.family<List<RoomPlaceClash>, ({String workspaceId, String roomId})>((ref, key) {
+  final repository = ref.watch(sessionResourceRepositoryProvider);
+  final read = ref
+      .watch(sessionRoomsProvider(key.workspaceId).future)
+      .then((_) => repository.roomPlaceClashes(key.workspaceId, key.roomId));
+  return shownWithClients(ref, read, (clashes) => [for (final c in clashes) recordingRoomClash(c)]);
 });
-
-/// The practitioners of [workspaceId], retired ones included, by name.
-final sessionPractitionersProvider = FutureProvider.family<List<SessionPractitioner>, String>(
-  (ref, workspaceId) => ref.watch(sessionResourceRepositoryProvider).practitioners(workspaceId),
-);
 
 /// #4352 -- where a practitioner's engagements are read. The Demo overrides it.
 final practitionerEngagementReaderProvider = Provider<PractitionerEngagementReader>(
@@ -124,9 +120,17 @@ final practitionerEngagementReaderProvider = Provider<PractitionerEngagementRead
 
 /// The engagements of a practitioner, read again whenever the practitioners are (a save reads both).
 final practitionerEngagementsProvider = FutureProvider.autoDispose
-    .family<List<PractitionerEngagement>, ({String workspaceId, String practitionerId})>((ref, key) async {
-  await ref.watch(sessionPractitionersProvider(key.workspaceId).future);
-  return ref.watch(practitionerEngagementReaderProvider).engagements(key.workspaceId, key.practitionerId);
+    .family<List<PractitionerEngagement>, ({String workspaceId, String practitionerId})>((ref, key) {
+  final reader = ref.watch(practitionerEngagementReaderProvider);
+  final read = ref
+      .watch(sessionPractitionersProvider(key.workspaceId).future)
+      .then((_) => reader.engagements(key.workspaceId, key.practitionerId));
+  return shownWithSuppliers(
+    ref,
+    key.workspaceId,
+    read,
+    (engagements, suppliers) => [for (final e in engagements) recordingEngagement(e, suppliers)],
+  );
 });
 
 /// Where the sessions waiting for their engagement are read, and one is chosen. The Demo overrides it.
@@ -137,9 +141,15 @@ final sessionEngagementPortProvider = Provider<SessionEngagementPort>(
 /// The sessions of a business waiting for their engagement, read again whenever the practitioners are (ending an
 /// engagement in a practitioner's sheet lists its sessions).
 final sessionEngagementsWaitingProvider =
-    FutureProvider.autoDispose.family<List<SessionEngagementWaiting>, String>((ref, workspaceId) async {
-  await ref.watch(sessionPractitionersProvider(workspaceId).future);
-  return ref.watch(sessionEngagementPortProvider).waiting(workspaceId);
+    FutureProvider.autoDispose.family<List<SessionEngagementWaiting>, String>((ref, workspaceId) {
+  final port = ref.watch(sessionEngagementPortProvider);
+  final read = ref.watch(sessionPractitionersProvider(workspaceId).future).then((_) => port.waiting(workspaceId));
+  return shownWithPractitioners(
+    ref,
+    workspaceId,
+    read,
+    (waiting, keys) => [for (final s in waiting) recordingEngagementWaiting(s, keys)],
+  );
 });
 
 /// What the list of waiting sessions does: chooses an engagement.
@@ -152,19 +162,9 @@ final sessionResourceCommandsProvider = Provider<SessionResourceCommands>(
   (ref) => SessionResourceCommands(ref.watch(sessionResourceRepositoryProvider), ref.watch(clockProvider)),
 );
 
-/// #3631 -- the repository of the timetable. The Demo overrides it.
-final sessionTimetableRepositoryProvider = Provider<SessionTimetableRepository>(
-  (ref) => SupabaseSessionTimetable(ref.watch(selectedWorkspaceClientProvider)),
-);
-
 /// The timetable's entries of [workspaceId], retired ones included, by weekday and time.
 final sessionTimetableProvider = FutureProvider.family<List<TimetableEntry>, String>(
   (ref, workspaceId) => ref.watch(sessionTimetableRepositoryProvider).entries(workspaceId),
-);
-
-/// How many weeks ahead [workspaceId]'s sessions are made.
-final sessionWeeksAheadProvider = FutureProvider.family<int, String>(
-  (ref, workspaceId) => ref.watch(sessionTimetableRepositoryProvider).weeksAhead(workspaceId),
 );
 
 /// #3631 -- how many sessions of an entry ahead somebody booked, by business and entry.

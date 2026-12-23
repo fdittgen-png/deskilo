@@ -10,7 +10,9 @@ import '../../core/cache/read_failure.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/i18n/week_start.dart';
 import '../../core/l10n/context_l10n.dart';
+import '../../core/state/keeps_shown_people.dart';
 import '../../core/state/kept_unless_refused.dart';
+import '../../core/state/settled_value.dart';
 import '../../core/time/clock.dart';
 import '../../core/time/day_axis.dart';
 import '../../core/time/work_hours.dart';
@@ -51,7 +53,7 @@ class DeskPlannerWeek extends ConsumerWidget {
     final key = (workspaceId: workspaceId, from: at(span.from), to: at(span.to));
     final week = keptUnlessRefused(ref.watch(sessionPlanWeekProvider(key)));
     final rooms = keptUnlessRefused(ref.watch(sessionRoomsProvider(workspaceId)));
-    final practitioners = keptUnlessRefused(ref.watch(sessionPractitionersProvider(workspaceId)));
+    final practitioners = ref.watch(sessionPractitionersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     final read = (span: span, key: key, week: week, rooms: rooms, practitioners: practitioners);
     final reads = <PlannerRead>[
       (value: week, again: () => ref.invalidate(sessionPlanWeekProvider(key))),
@@ -114,7 +116,7 @@ class DeskPlannerWeek extends ConsumerWidget {
     final services = keptUnlessRefused(ref.watch(allServicesProvider));
     final booked = keptUnlessRefused(ref.watch(roomBookedSpansProvider(key)));
     final heldWeek = roomHoldWeek(workspaceId, span.from);
-    final holds = keptUnlessRefused(ref.watch(sessionRoomHoldsProvider(heldWeek)));
+    final holds = ref.watch(sessionRoomHoldsProvider(heldWeek)).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     final sessions = week.value ?? const <PlannedSession>[]; // empty-ok: placeholders stand until read
     final heldRooms = holds.value ?? const <RoomHold>[]; // empty-ok: running or failed is said above
     final byId = {for (final e in entries.value ?? const <TimetableEntry>[]) e.id: e}; // empty-ok: read only until read

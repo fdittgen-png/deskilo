@@ -8,6 +8,8 @@ import '../../workspace/providers/operation_context_providers.dart' show selecte
 import '../application/client_booking_commands.dart';
 import '../data/supabase_client_booking.dart';
 import '../domain/client_booking.dart';
+import 'recorded_session_providers.dart';
+import 'recorded_sessions.dart';
 
 /// Where a client is booked into a class.
 final clientBookingPortProvider = Provider<ClientBookingPort>(
@@ -21,7 +23,12 @@ final clientBookingCommandsProvider = Provider<ClientBookingCommands>(
 
 /// The appointments and classes a business offers for a client.
 final clientBookingOptionsProvider = FutureProvider.autoDispose.family<ClientBookingOptions, String>(
-  (ref, workspaceId) => ref.watch(clientBookingPortProvider).options(workspaceId),
+  (ref, workspaceId) => shownWithPractitioners(
+    ref,
+    workspaceId,
+    ref.watch(clientBookingPortProvider).options(workspaceId),
+    recordingBookingOptions,
+  ),
 );
 
 /// Which place is asked about: a class of a business, and the client; null for one not made yet.

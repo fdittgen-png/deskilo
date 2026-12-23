@@ -10,6 +10,8 @@ import '../data/supabase_premises_lease_repository.dart';
 import '../domain/lease_commitment.dart';
 import '../domain/premises_lease.dart';
 import 'credit_providers.dart';
+import 'recorded_suppliers.dart';
+import 'supplier_providers.dart' show shownWithSuppliers;
 
 final premisesLeaseRepositoryProvider = Provider<PremisesLeaseRepository>(
   (ref) => SupabasePremisesLeaseRepository(ref.watch(moneyClientProvider)),
@@ -20,11 +22,15 @@ final leaseCommandProvider = Provider<LeaseCommands>(
   (ref) => LeaseCommands(ref.watch(premisesLeaseRepositoryProvider)),
 );
 
-/// The leases of one workspace, newest first.
+/// The leases of one workspace, newest first, with invented lessors while the app is filmed.
 final premisesLeasesProvider = FutureProvider.autoDispose
     .family<List<PremisesLease>, String>(
-      (ref, workspaceId) =>
-          ref.watch(premisesLeaseRepositoryProvider).fetchLeases(workspaceId),
+      (ref, workspaceId) => shownWithSuppliers(
+        ref,
+        workspaceId,
+        ref.watch(premisesLeaseRepositoryProvider).fetchLeases(workspaceId),
+        (leases, keys) => [for (final l in leases) recordingLease(l, keys)],
+      ),
     );
 
 final leaseCommitmentRepositoryProvider = Provider<LeaseCommitmentRepository>(
