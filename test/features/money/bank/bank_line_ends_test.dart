@@ -254,10 +254,13 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    Future<void> tapLine(WidgetTester tester, int position) async {
-      await tester.tap(find.byKey(ValueKey('bank-line-tile-${(await lineAt(position)).id}')));
+    /// Taps [what] and waits until the page stands still.
+    Future<void> press(WidgetTester tester, Finder what) async {
+      await tester.tap(what);
       await tester.pumpAndSettle();
     }
+
+    Future<void> tapLine(WidgetTester tester, int position) async => press(tester, find.byKey(ValueKey('bank-line-tile-${(await lineAt(position)).id}')));
 
     testWidgets('a customer who is no member is found by name beside a similar one, and gets the payment', (tester) async {
       await pump(
@@ -269,16 +272,13 @@ void main() {
       );
       bank.memberName = (id) => id == 'c-1' ? 'Studio Lumière' : '';
       await tapLine(tester, 1);
-      await tester.tap(find.byKey(const ValueKey('bank-match-as-payment')));
-      await tester.pumpAndSettle();
+      await press(tester, find.byKey(const ValueKey('bank-match-as-payment')));
       await tester.enterText(find.byKey(const ValueKey('bank-payer-search')), 'studio lum');
-      await tester.pumpAndSettle();
+      await tester.pump();
       expect(find.byKey(const ValueKey('bank-payer-c-2')), findsNothing);
       expect(find.byKey(const ValueKey('bank-payer-member-7')), findsOneWidget, reason: 'the similar name is a row of its own');
-      await tester.tap(find.byKey(const ValueKey('bank-payer-c-1')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('bank-payer-confirm')));
-      await tester.pumpAndSettle();
+      await press(tester, find.byKey(const ValueKey('bank-payer-c-1')));
+      await press(tester, find.byKey(const ValueKey('bank-payer-confirm')));
       final line = await lineAt(1);
       expect((line.status, line.paymentMemberId), (BankLineStatus.recorded, 'c-1'));
       expect(money.ledger.single.memberId, 'c-1');
@@ -315,8 +315,7 @@ void main() {
       await tapLine(tester, 2);
       expect(find.textContaining("suggested: the supplier's name"), findsOneWidget);
       // The amount and the name propose it; only its number in the text ticks it.
-      await tester.tap(find.textContaining("suggested: the supplier's name"));
-      await tester.pumpAndSettle();
+      await press(tester, find.textContaining("suggested: the supplier's name"));
       await tester.tap(find.byKey(const ValueKey('bank-out-confirm')));
       await tester.pumpAndSettle();
       expect((await lineAt(2)).status, BankLineStatus.reconciled);

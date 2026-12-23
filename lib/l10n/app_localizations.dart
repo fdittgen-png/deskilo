@@ -5550,19 +5550,19 @@ abstract class AppLocalizations {
   /// **'Open bills it pays'**
   String get bankOutBillsHeading;
 
-  /// Button that books the bank movement as the payment of a supplier's bill. The number is the bill's reference.
+  /// Button that books the bank movement as the payment of a supplier's bill. The number is the bill's reference; the amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Confirm {amount} for bill {number}'**
   String bankOutConfirmBill(String amount, String number);
 
-  /// Button that joins the bank movement to a payment recorded as made.
+  /// Button that joins the bank movement to a payment recorded as made. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Confirm {amount} paid to {payee}'**
   String bankOutConfirmPayment(String amount, String payee);
 
-  /// Button that books the bank movement as the refund of a credit note.
+  /// Button that books the bank movement as the refund of a credit note. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Confirm {amount} refund for {number}'**
