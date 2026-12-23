@@ -14,7 +14,6 @@ import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/invoice_due_terms.dart';
-import 'package:deskilo/features/money/presentation/invoicing/invoice_order_payment.dart';
 import 'package:deskilo/features/money/presentation/orders/order_text.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
@@ -27,7 +26,6 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -398,76 +396,5 @@ void main() {
       },
     );
     expect(assignSheet, findsWidgets, reason: 'the sheet that assigns any payment');
-  });
-
-  testWidgets('the page of the order\'s invoice records a payment with the order\'s method', (tester) async {
-    Invoice invoice(String id) => Invoice.fromRow({
-      'id': id,
-      'workspace_id': 'ws-1',
-      'member_id': 'c-1',
-      'member_name': 'Atelier Lumi',
-      'number': id,
-      'title': 'Order',
-      'signature': 'sig',
-      'currency': 'EUR',
-      'total_cents': 2400,
-      'issued_at': '2026-12-15T10:00:00Z',
-      'source': 'standalone',
-      'lines': const <Object?>[],
-    });
-    await _open(
-      tester,
-      Scaffold(
-        body: Column(
-          children: [
-            InvoiceOrderPayment(invoice: invoice('invoice-INV-2026-0007')),
-            InvoiceOrderPayment(invoice: invoice('invoice-of-no-order')),
-          ],
-        ),
-      ),
-    );
-    expect(find.byKey(const ValueKey('invoice-record-payment')), findsOneWidget, reason: 'only the invoice of an order');
-    await tester.tap(find.byKey(const ValueKey('invoice-record-payment')));
-    await _settle(tester);
-    expect(find.text('Atelier Lumi'), findsOneWidget);
-    expect(
-      tester.widget<EditableText>(
-        find.descendant(of: find.byKey(const ValueKey('register-payment-amount')), matching: find.byType(EditableText)),
-      ).controller.text,
-      '14',
-      reason: 'what is still open',
-    );
-    expect(find.text(_en.registerPaymentHint), findsOneWidget);
-  });
-
-  testWidgets('a month\'s invoice and a credit note never ask for the orders', (tester) async {
-    Invoice invoice(String source, int total) => Invoice.fromRow({
-      'id': 'invoice-$source-$total',
-      'workspace_id': 'ws-1',
-      'member_id': 'c-1',
-      'member_name': 'Atelier Lumi',
-      'number': 'INV-2026-0008',
-      'title': 'December',
-      'signature': 'sig',
-      'currency': 'EUR',
-      'total_cents': total,
-      'issued_at': '2026-12-15T10:00:00Z',
-      'source': source,
-      'lines': const <Object?>[],
-    });
-    await _open(
-      tester,
-      Scaffold(
-        body: Column(
-          children: [
-            InvoiceOrderPayment(invoice: invoice('monthly', 2400)),
-            InvoiceOrderPayment(invoice: invoice('standalone', -2400)),
-          ],
-        ),
-      ),
-    );
-    expect(find.byKey(const ValueKey('invoice-record-payment')), findsNothing);
-    final container = ProviderScope.containerOf(tester.element(find.byType(InvoiceOrderPayment).first));
-    expect(container.exists(businessOrdersProvider('ws-1')), isFalse);
   });
 }

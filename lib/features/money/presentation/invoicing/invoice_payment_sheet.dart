@@ -235,7 +235,11 @@ class _InvoicePaymentSheet {
   /// Reads again what a payment changes: the invoice, its payments, the customer's account and the orders.
   void _readAgain() {
     readAfterPayBack(_form);
-    _form.invalidate(businessOrdersProvider(invoice.workspaceId));
+    _form
+      ..invalidate(businessOrdersProvider(invoice.workspaceId))
+      ..invalidate(customerOrdersProvider(invoice.workspaceId))
+      // the page of the order may be open under the invoice's, and which order that is the invoice does not say
+      ..invalidate(customerOrderProvider);
   }
 
   /// What a booked payment made of the invoice, in the server's own figures.

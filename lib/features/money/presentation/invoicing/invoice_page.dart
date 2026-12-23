@@ -42,7 +42,6 @@ import '../widgets/invoice_detail_sheet.dart' show InvoiceApprovals;
 import '../widgets/reminder_evidence_list.dart';
 import 'invoice_credit_story.dart';
 import 'invoice_details_section.dart';
-import 'invoice_order_payment.dart';
 import 'invoice_page_bar.dart';
 import 'invoice_page_parts.dart';
 import 'invoicing_reads.dart';
@@ -254,8 +253,6 @@ class InvoicePage extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.md),
           ],
-          // the invoice of an order takes a payment by the method the order agreed
-          if (r != null) InvoiceOrderPayment(invoice: invoice),
           InvoiceLinesCard(invoice: invoice),
           const SizedBox(height: AppSpacing.md),
           InvoicePdfCard(invoice: invoice),
