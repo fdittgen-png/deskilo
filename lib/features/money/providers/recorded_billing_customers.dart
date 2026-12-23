@@ -12,18 +12,16 @@ import '../domain/customer_contact.dart';
 BillingParty recordingBillingParty(BillingParty party) {
   final d = party.draft;
   final id = party.subjectId;
-  final shown = recordingIdentity(
+  final shown = recordingContact(
     id,
-    PersonalInfo(
-      firstName: d.firstName,
-      lastName: d.lastName,
-      street: d.street,
-      postalCode: d.postalCode,
-      phone: d.phone,
-      email: d.email,
-      vatId: d.vatId,
-      legalId: d.legalId,
-    ),
+    firstName: d.firstName,
+    lastName: d.lastName,
+    street: d.street,
+    postalCode: d.postalCode,
+    phone: d.phone,
+    email: d.email,
+    vatId: d.vatId,
+    legalId: d.legalId,
   );
   return BillingParty(
     subjectId: id,
@@ -57,10 +55,7 @@ BillingParty recordingBillingParty(BillingParty party) {
 /// label and its note are free text: the label becomes the invented town, the note is left out.
 CustomerAddress recordingCustomerAddress(CustomerAddress address) {
   final d = address.draft;
-  final shown = recordingIdentity(
-    address.id,
-    PersonalInfo(street: d.street, postalCode: d.postalCode, phone: d.phone),
-  );
+  final shown = recordingContact(address.id, street: d.street, postalCode: d.postalCode, phone: d.phone);
   return CustomerAddress(
     id: address.id,
     subjectId: address.subjectId,
@@ -82,7 +77,7 @@ CustomerAddress recordingCustomerAddress(CustomerAddress address) {
 
 /// The person [contact] known at a customer, invented; what they do there stays, a note about them is left out.
 CustomerContact recordingCustomerContact(CustomerContact contact) {
-  final shown = recordingIdentity(contact.id, PersonalInfo(email: contact.email, phone: contact.phone));
+  final shown = recordingContact(contact.id, email: contact.email, phone: contact.phone);
   return CustomerContact(
     id: contact.id,
     subjectId: contact.subjectId,
@@ -98,4 +93,4 @@ CustomerContact recordingCustomerContact(CustomerContact contact) {
 
 /// The account [account] that reads a customer's invoices, as the address of the invented person of [subjectId].
 String recordingAccessAccount(String subjectId, String account) =>
-    recordingIdentity(subjectId, PersonalInfo(email: account)).email;
+    recordingContact(subjectId, email: account).email;

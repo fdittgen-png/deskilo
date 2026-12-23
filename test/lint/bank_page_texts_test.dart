@@ -3,9 +3,9 @@
 // The pages of the bank take the texts of a movement from one place, BankMovementWords, and the movements from the
 // providers that hide them while the app is being filmed. A page that reads a text of a movement itself, or asks the
 // repository for the lines, is named here.
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
+
+import 'lint_sources.dart';
 
 const _pages = 'lib/features/money/presentation';
 
@@ -32,8 +32,8 @@ List<String> directReads(String path, String source) => [
 void main() {
   test('no page of the bank reads a text of a movement itself', () {
     final pages = [
-      for (final f in Directory(_pages).listSync(recursive: true).whereType<File>())
-        if (f.path.endsWith('.dart') && _isBankPage(f.path)) f,
+      for (final f in handWrittenDartFiles(_pages))
+        if (_isBankPage(f.path)) f,
     ];
     expect(pages.length, greaterThan(8), reason: 'the pages are found');
     expect(

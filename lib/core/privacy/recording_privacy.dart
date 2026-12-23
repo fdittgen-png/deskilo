@@ -37,9 +37,6 @@ import '../../features/profile/domain/personal_info.dart';
 import '../../features/profile/domain/profile.dart';
 import '../../features/workspace/domain/member.dart';
 
-// what [recordingIdentity] takes and gives back, for a caller that has a person of another kind
-export '../../features/profile/domain/personal_info.dart' show PersonalInfo;
-
 /// One invented person: what the app shows in place of somebody real.
 class RecordingPerson {
   const RecordingPerson({
@@ -169,6 +166,31 @@ String recordingReference(String real) {
   String part(int salt) => '${_fnv1a(real.trim(), salt) % 10000}'.padLeft(4, '0');
   return 'REF ${part(10)}-${part(11)}';
 }
+
+/// [recordingIdentity] for a record that is no profile: the fields a caller has, an absent one stays empty.
+PersonalInfo recordingContact(
+  String key, {
+  String firstName = '',
+  String lastName = '',
+  String street = '',
+  String postalCode = '',
+  String phone = '',
+  String email = '',
+  String vatId = '',
+  String legalId = '',
+}) => recordingIdentity(
+  key,
+  PersonalInfo(
+    firstName: firstName,
+    lastName: lastName,
+    street: street,
+    postalCode: postalCode,
+    phone: phone,
+    email: email,
+    vatId: vatId,
+    legalId: legalId,
+  ),
+);
 
 /// [real], with every field that identifies a human replaced.
 ///
