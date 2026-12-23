@@ -14,6 +14,8 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/list_detail_route.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/state/keeps_shown_people.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
@@ -51,7 +53,7 @@ class SessionFeeStatementScreen extends ConsumerWidget {
       return Scaffold(appBar: pageBar(context, title: l10n.sessionFeesTitle));
     }
     final key = (workspaceId: workspaceId, supplierId: supplierId);
-    final read = ref.watch(supplierFeesProvider(key));
+    final read = ref.watch(supplierFeesProvider(key)).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     final name = read.value?.suppliers.where((s) => s.id == supplierId).firstOrNull?.name;
     final monthName = appFormatOf(context).dates(DateShape.monthYear).format(month);
     return Scaffold(
