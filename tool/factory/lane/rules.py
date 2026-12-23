@@ -12,14 +12,14 @@ Usage, in the worktree, work committed or not:  python3 ~/.claude/lane-tools/rul
   --all   also the slow files (rules_seconds.txt)      --time  writes rules_seconds.txt anew
   RULES_CHANGED=<file with the changed paths>: a change under supabase/ adds the slow files that read it.
 preview.sh and check.sh start it by themselves, beside their other steps.
-Exit: 0 green, 1 red, 75 no verdict (another run is at it, a sparse worktree, or the bundle did not start): CI decides.
+Exit: 0 green, 1 red, 75 no verdict (two other runs are at it, a sparse worktree, or the rule files do not compile): CI decides.
 EDIT RULE: never rewrite this file in place; write a copy, try it, and mv it over this file.
 """
 import glob, json, os, re, shutil, signal, subprocess, sys, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.getcwd()
-LOCK = '/tmp/deskilo-rules.lock'
+LOCKS = ('/tmp/deskilo-rules.lock', '/tmp/deskilo-rules.lock2')   # two whole runs at a time
 SLOW_MS = 3000        # a slower file runs only if it was red before (rules_first.txt)
 PROCESSES = 2
 # Answers differently on plain Dart: it hashes with the packages of the app.
@@ -80,15 +80,17 @@ def lines(name):
 
 
 def lock():
-    for _ in range(100):   # five minutes: a run takes two to four, and it goes beside longer steps
-        try:
-            os.mkdir(LOCK); open(LOCK + '/pid', 'w').write(str(os.getpid())); return True
-        except FileExistsError:
-            try: os.kill(int(open(LOCK + '/pid').read()), 0)
-            except (OSError, ValueError):
-                if time.time() - os.path.getmtime(LOCK) > 5: shutil.rmtree(LOCK, ignore_errors=True); continue
-            time.sleep(3)
-    return False
+    """The place of a whole run, or None when both stayed taken for ten minutes."""
+    for _ in range(200):   # a run takes two to four minutes, and it goes beside longer steps
+        for place in LOCKS:
+            try:
+                os.mkdir(place); open(place + '/pid', 'w').write(str(os.getpid())); return place
+            except FileExistsError:
+                try: os.kill(int(open(place + '/pid').read()), 0)
+                except (OSError, ValueError):   # its run has ended without giving it back
+                    if time.time() - os.path.getmtime(place) > 5: shutil.rmtree(place, ignore_errors=True)
+        time.sleep(3)
+    return None
 
 
 def main():
@@ -123,14 +125,14 @@ def main():
         files.append(f)
     if '--left' in sys.argv: print('\n'.join(f'  left to CI: {f} ({why})' for f, why in left)); return 0
     if not files: print('rules: none of the files named runs on plain Dart; no verdict'); return 75
-    # A few named files are light: they need not wait for another worktree's whole run.
+    # A few named files are light: they need not wait for the whole runs of other worktrees.
     held = not asked and lock()
-    if not asked and not held: print('rules: another run holds the lock; no verdict'); return 75
+    if not asked and not held: print('rules: two other runs are at it; no verdict'); return 75
     out = tempfile.mkdtemp(prefix='deskilo-rules-')
     running = []
     try:
-        # The one memory budget of this Mac, after the lock (two processes of 0.9 GB).
-        if subprocess.run(['python3', HERE + '/ram.py', 'take', 'rules', '1800', str(os.getpid()), '600']).returncode:
+        # The one memory budget of this Mac, after the lock (two processes, 1.3 GB together).
+        if subprocess.run(['python3', HERE + '/ram.py', 'take', 'rules', '1300', str(os.getpid()), '600']).returncode:
             print('rules: no room in memory; no verdict'); return 75
         for name, p in packages(os.path.abspath(donor)).items():
             if name not in pk or not p['rootUri'].startswith('file://' + ROOT): pk[name] = p
@@ -138,22 +140,29 @@ def main():
         with open(out + '/shim/lib/flutter_test.dart', 'w') as f: f.write("export 'package:test/test.dart';\n")
         pk['flutter_test'] = {'name': 'flutter_test', 'rootUri': 'file://' + out + '/shim', 'packageUri': 'lib/', 'languageVersion': '3.8'}
         with open(out + '/package_config.json', 'w') as f: json.dump({'configVersion': 2, 'packages': list(pk.values())}, f)
-        parts = [[0, []] for _ in range(PROCESSES)]
+        parts = [[0, []] for _ in range(min(PROCESSES, len(files)))]   # a part without a file ends without a verdict
         for f in sorted(files, key=lambda f: -ms.get(f, 200)):
             least = min(parts, key=lambda p: p[0]); least[0] += ms.get(f, 200); least[1].append(f)
+        # One program for every part, compiled once: a part that compiled its own needed 40 s more and twice the memory.
+        every = [f for _, fs in parts for f in fs]
+        body = ["import 'package:test/test.dart';"] + [f"import 'file://{ROOT}/{f}' as t{j};" for j, f in enumerate(every)]
+        body.append('void main(List<String> part) {')
+        for j, f in enumerate(every):
+            body.append(f"  if (part.contains('{f}')) group('{f}', () {{ final w = Stopwatch(); setUpAll(w.start); t{j}.main(); "
+                        f"tearDownAll(() => print('TIME ${{w.elapsedMilliseconds}} {f}')); }});")
+        body.append('}')
+        with open(out + '/all.dart', 'w') as f: f.write('\n'.join(body) + '\n')
+        built = subprocess.run(['dart', 'compile', 'kernel', '--packages=' + out + '/package_config.json', '-o', out + '/all.dill', out + '/all.dart'],
+                               capture_output=True, text=True)
+        if built.returncode:
+            errors = [l for l in (built.stdout + built.stderr).splitlines() if 'Error:' in l][:12]
+            print('rules: the rule files do not compile; no verdict'); print('\n'.join('  ' + e[:240] for e in errors)); return 75
         for i, (_, fs) in enumerate(parts):
-            body = ["import 'package:test/test.dart';"] + [f"import 'file://{ROOT}/{f}' as t{j};" for j, f in enumerate(fs)]
-            body.append('void main() {')
-            for j, f in enumerate(fs):
-                body.append(f"  group('{f}', () {{ final w = Stopwatch(); setUpAll(w.start); t{j}.main(); "
-                            f"tearDownAll(() => print('TIME ${{w.elapsedMilliseconds}} {f}')); }});")
-            body.append('}')
-            with open(f'{out}/part{i}.dart', 'w') as f: f.write('\n'.join(body) + '\n')
             log = open(f'{out}/part{i}.log', 'w')
-            running.append((subprocess.Popen(['dart', '--packages=' + out + '/package_config.json', f'{out}/part{i}.dart'],
+            running.append((subprocess.Popen(['dart', '--packages=' + out + '/package_config.json', out + '/all.dill', *fs],
                                              stdout=log, stderr=subprocess.STDOUT), log))
         for p, log in running: p.wait(); log.close()
-        said = [open(f'{out}/part{i}.log', errors='replace').read() for i in range(PROCESSES)]
+        said = [open(f'{out}/part{i}.log', errors='replace').read() for i in range(len(parts))]
         for i, text in enumerate(said):
             if not re.search(r'^\+\d+.*(All tests passed|Some tests failed)', text, re.M):
                 errors = [l for l in text.splitlines() if 'Error:' in l][:12]
@@ -171,7 +180,7 @@ def main():
     finally:
         for p, _ in running:
             if p.poll() is None: p.kill()
-        if held: shutil.rmtree(LOCK, ignore_errors=True)
+        if held: shutil.rmtree(held, ignore_errors=True)
         if '--keep' in sys.argv: print('rules: kept', out)
         else: shutil.rmtree(out, ignore_errors=True)
     if not red: return 0
