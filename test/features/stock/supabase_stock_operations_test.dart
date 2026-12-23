@@ -18,6 +18,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/content_range.dart';
+
 const _ws = '00000000-0000-4000-8000-000000000101';
 
 ({SupabaseStockOperations operations, List<http.Request> sent}) _with(
@@ -29,10 +31,6 @@ const _ws = '00000000-0000-4000-8000-000000000101';
     'anon',
     httpClient: MockClient((request) async {
       sent.add(request);
-      // a list read pages until an empty page (#4401): the canned answer is the first page
-      if (int.tryParse(request.url.queryParameters['offset'] ?? '0')! > 0) {
-        return http.Response('[]', 200, headers: {'content-type': 'application/json'}, request: request);
-      }
       final r = answer(request);
       return http.Response(r.body, r.statusCode, headers: r.headers, request: request);
     }),
@@ -44,7 +42,10 @@ const _ws = '00000000-0000-4000-8000-000000000101';
 http.Response _json(int status, Object? body) => http.Response(
   jsonEncode(body),
   status,
-  headers: {'content-type': 'application/json'},
+  headers: {
+    'content-type': 'application/json',
+    if (body is List) ...contentRange(body.length),
+  },
 );
 
 void main() {
@@ -170,7 +171,7 @@ void main() {
     expect(read['select'], contains('loaded::text'), reason: 'read as text, never through a double');
     expect(read['select'], contains('stock_transfers_workspace_id_from_location_id_fkey'), reason: 'each place by its own key');
     expect(read['stock_transfer_lines.order'], 'id.asc.nullslast');
-    expect(h.sent.where((r) => (int.tryParse(r.url.queryParameters['offset'] ?? '0') ?? 0) == 0), hasLength(1), reason: 'one call (and the empty page that ends it)');
+    expect(h.sent, hasLength(1), reason: 'the transfers, their places and their lines in one call');
   });
 
   test('no transfer on its way is an empty list after one read', () async {

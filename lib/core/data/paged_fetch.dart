@@ -8,11 +8,12 @@
 // For a screen that is a display bug; for an export it is a silent loss
 // of the operator's data, discovered only when somebody counts.
 //
-// So reads page until a page comes back EMPTY (#1848): a short page is
-// what every page looks like when the server's cap is below the page
+// So a page's length never says where the list ends (#1848): a short page
+// is what every page looks like when the server's cap is below the page
 // size, so "short means the end" silently dropped everything past the
-// first cap's worth. Empty is the one end signal that holds whatever the
-// cap is — we never have to know the number.
+// first cap's worth. The end is the server's own count of the rows, which
+// comes with the first page, or an EMPTY page, whichever is met first.
+// Both hold whatever the cap is — we never have to know the number.
 library;
 
 import 'package:meta/meta.dart';
@@ -36,8 +37,8 @@ const int _kExportMaxRows = 100000;
 /// that grows with the business (members, ledger lines, documents) is read with [fetchAllPages] and no such cap.
 const int kConfigurationListCap = 5000;
 
-/// Every row of a configuration list [build] selects, page by page as [fetchAllPages] reads (to an empty page,
-/// never stopped by the server's own row cap), refused past [kConfigurationListCap]. [build] orders by a unique key
+/// Every row of a configuration list [build] selects, page by page as [fetchAllPages] reads (to the last row
+/// counted, never stopped by the server's own row cap), refused past [kConfigurationListCap]. [build] orders by a unique key
 /// last.
 Future<PostgrestList> fetchConfigurationList({
   required String table,

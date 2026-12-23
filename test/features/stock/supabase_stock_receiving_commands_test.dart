@@ -19,6 +19,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/content_range.dart';
+
 const _ws = '00000000-0000-4000-8000-000000000101';
 const _receipt = '00000000-0000-4000-8000-000000000801';
 
@@ -29,12 +31,13 @@ const _receipt = '00000000-0000-4000-8000-000000000801';
     'anon',
     httpClient: MockClient((request) async {
       sent.add(request);
-      // a list read pages until an empty page (#4401): the canned rows are the first page
-      final later = int.tryParse(request.url.queryParameters['offset'] ?? '0')! > 0;
       return http.Response(
-        jsonEncode(later ? <Object?>[] : answer),
+        jsonEncode(answer),
         status,
-        headers: {'content-type': 'application/json'},
+        headers: {
+          'content-type': 'application/json',
+          if (answer is List) ...contentRange(answer.length),
+        },
         request: request,
       );
     }),
