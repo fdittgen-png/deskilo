@@ -34,9 +34,9 @@ BookProfiles bookProfileCommands(Ref ref) =>
 @riverpod
 Future<List<BookProfile>> bookProfiles(Ref ref) async {
   final repository = ref.watch(bookProfileRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return repository.fetchBookProfiles(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return repository.fetchBookProfiles(workspaceId);
 }
 
 /// #1869 B — every issuer's accounts and role mappings in the current
@@ -46,11 +46,11 @@ Future<({List<BookAccount> accounts, List<BookMapping> mappings})> bookChart(
   Ref ref,
 ) async {
   final repository = ref.watch(bookProfileRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) {
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) {
     return (accounts: <BookAccount>[], mappings: <BookMapping>[]);
   }
-  return repository.fetchBookChart(workspace.id);
+  return repository.fetchBookChart(workspaceId);
 }
 
 /// #4645 — every site's accounts: what the Master data page counts.
@@ -77,9 +77,9 @@ Duration? _holdsNoRetry(int count, Object error) => null;
 @Riverpod(retry: _holdsNoRetry)
 Future<List<RetentionHold>> retentionHolds(Ref ref) async {
   final repository = ref.watch(retentionHoldRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return repository.fetchHolds(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return repository.fetchHolds(workspaceId);
 }
 
 /// #2365 — what one accounting export reads: the one source response of the

@@ -190,6 +190,16 @@ class ReadsAnswer {
     return ReadsAnswer._(waiting: waiting, failure: failure);
   }
 
+  /// The answer of [reads] for a form or a picker that offers a list of the
+  /// open business: a value kept from another input, or beside a failure, does
+  /// not count, so the list of the business before is waited out and a read
+  /// that failed says so (`settled` in core/state/settled_value.dart).
+  factory ReadsAnswer.settled(Iterable<AsyncValue<Object?>> reads) =>
+      ReadsAnswer.of([
+        for (final r in reads)
+          if (r.isReloading || r.hasError) r.unwrapPrevious() else r,
+      ]);
+
   /// A read is still running (and none has failed).
   final bool waiting;
 
@@ -214,13 +224,20 @@ class ReadsAnswer {
 ///
 ///     final standIn = readsStandIn(ref, [suppliersProvider(id)]);
 ///     if (standIn != null) return standIn;
+///
+/// [settled] asks as [ReadsAnswer.settled]: for what offers the list to choose
+/// from, where an item of the business before could be taken and saved.
 Widget? readsStandIn(
   WidgetRef ref,
-  List<ProviderBase<AsyncValue<Object?>>> providers,
-) => ReadsAnswer.of([for (final p in providers) ref.watch(p)]).standIn(
-  onRetry: () {
-    for (final p in providers) {
-      ref.invalidate(p);
-    }
-  },
-);
+  List<ProviderBase<AsyncValue<Object?>>> providers, {
+  bool settled = false,
+}) {
+  final reads = [for (final p in providers) ref.watch(p)];
+  return (settled ? ReadsAnswer.settled(reads) : ReadsAnswer.of(reads)).standIn(
+    onRetry: () {
+      for (final p in providers) {
+        ref.invalidate(p);
+      }
+    },
+  );
+}

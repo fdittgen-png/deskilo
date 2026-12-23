@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/format/amount_input.dart' show readAmountInput;
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_choice_controls.dart';
@@ -194,7 +195,7 @@ abstract final class _AccessoryEditor {
           // #542 — per-accessory rate, defaulted to the workspace default.
           VatRateField(
             key: const ValueKey('accessories-vat-rate-field'),
-            rates: ref.read(vatRatesProvider).value ?? const [], // empty-ok: the field offers the workspace default
+            rates: ref.read(vatRatesProvider).settled ?? const [], // empty-ok: the field offers the workspace default
             value: vatRateId,
             onChanged: (id) {
               vatRateId = id;

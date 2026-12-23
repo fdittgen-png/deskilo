@@ -30,9 +30,9 @@ CreditRepository creditRepository(Ref ref) =>
 @riverpod
 Future<List<CreditProduct>> creditProducts(Ref ref) async {
   final repository = ref.watch(creditRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const <CreditProduct>[];
-  return repository.fetchCreditProducts(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const <CreditProduct>[];
+  return repository.fetchCreditProducts(workspaceId);
 }
 
 /// Half-days [memberId] can still spend.

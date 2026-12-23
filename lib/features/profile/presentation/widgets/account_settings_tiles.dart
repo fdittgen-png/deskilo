@@ -61,7 +61,7 @@ Widget _photoTile(BuildContext context, WidgetRef ref, Profile profile) {
     child: ListTile(
       key: const ValueKey('settings-photo'),
       leading: MemberAvatar(
-        userId: profile.id,
+        memberId: ref.watch(myMemberProvider).value?.id,
         name: profile.displayName,
         avatarPath: profile.avatarPath,
       ),

@@ -93,7 +93,7 @@ class DirectoryMemberRow extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         MemberAvatar(
-          userId: card.member.userId,
+          memberId: card.member.id,
           name: card.name,
           avatarPath: card.avatarPath,
         ),

@@ -155,7 +155,7 @@ final class BookProfilesProvider
   }
 }
 
-String _$bookProfilesHash() => r'07dd02e47d1738fb991f5f7df9d7a72635b7e336';
+String _$bookProfilesHash() => r'035f201e5fd4bc9a808d645c43fe749317fdbdda';
 
 /// #1869 B — every issuer's accounts and role mappings in the current
 /// workspace; invalidated after a save.
@@ -213,7 +213,7 @@ final class BookChartProvider
   }
 }
 
-String _$bookChartHash() => r'975cd6e18c476a84226bbc161354c24da6a3e02f';
+String _$bookChartHash() => r'70954287b362b9a9d15282477b92142251507d47';
 
 /// #2571 — where retention holds are read, placed and released.
 
@@ -362,4 +362,4 @@ final class RetentionHoldsProvider
   }
 }
 
-String _$retentionHoldsHash() => r'4aa2260086fbd507ab36856c5babc788f6c52d0a';
+String _$retentionHoldsHash() => r'2ef663f246b013fe6ee3a947bb1c5709a3cba91b';

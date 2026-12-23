@@ -56,7 +56,7 @@ final class WorkspaceDocumentsProvider
 }
 
 String _$workspaceDocumentsHash() =>
-    r'bdab372d7600470af319834cb90cb4d237bf51bb';
+    r'8515a20bbafff3d6bb7354b38dbb50d1326f4834';
 
 /// #945 — the workspace's sites, default first.
 
@@ -99,7 +99,7 @@ final class SitesProvider
   }
 }
 
-String _$sitesHash() => r'9ec2f563e2d13a4c811088f8286ba63cb41148a5';
+String _$sitesHash() => r'6365de414fd3df3fd175edd901cd340856a56809';
 
 /// #974 — the sites of one workspace the person belongs to, for the
 /// profiles list (which spans every workspace, not only the active one).

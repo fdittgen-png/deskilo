@@ -30,11 +30,11 @@ Future<Map<String, String>> memberNames(Ref ref) async {
   // and the kiosk print comes through here, so while filming mode is on
   // none of them can print a real one. Watched BEFORE the gap (#1218).
   final recording = ref.watch(recordingPrivacyProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const {};
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const {};
   final names = await ref
       .watch(workspaceRepositoryProvider)
-      .fetchMemberNames(workspace.id);
+      .fetchMemberNames(workspaceId);
   if (!recording) return names;
   return {
     for (final entry in names.entries)

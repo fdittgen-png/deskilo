@@ -83,7 +83,7 @@ final class WizardPreviewsProvider
   }
 }
 
-String _$wizardPreviewsHash() => r'8d5a5c854fcac287d57bdf94762d99e1c9c462d6';
+String _$wizardPreviewsHash() => r'5f66b03c2d02ba90f05d2cd731e28252343dfcb3';
 
 /// #827 — what every active member would be invoiced for [period], ALL
 /// kinds (the wizard narrows to its run's kind). A member whose preview
