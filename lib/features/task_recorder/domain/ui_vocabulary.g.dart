@@ -661,6 +661,8 @@ const Set<String> uiKeys = {
   'billing-customer-payment-method',
   'billing-customer-phone',
   'billing-customer-postal-code',
+  'billing-customer-read',
+  'billing-customer-read-only',
   'billing-customer-region',
   'billing-customer-save',
   'billing-customer-street',

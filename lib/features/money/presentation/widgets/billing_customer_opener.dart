@@ -39,9 +39,9 @@ class BillingCustomerFlow {
       commands: commands,
       business: (id: workspaceId, country: gates.workspace?.countryCode ?? ''),
       existing: filming ? recordingBillingParty(existing) : existing,
-      readOnly: filming,
       // how the customer usually pays: only an order reads it
       may: (
+        change: !filming,
         capacity: canSetCapacity,
         vatLookup: gates.customerLookupOn,
         paymentMethod: gates.salesOrdersOn,
