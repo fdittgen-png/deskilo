@@ -133,8 +133,9 @@ class InvoicePage extends ConsumerWidget {
       // way out.
       return _waiting(
         context,
-        // #4414 kept: an invoice no longer readable says so on its page
-        unreadable: invoice == null && (read.hasError || invoices != null),
+        // #4414 kept: an invoice no longer readable says so on its page; one issued a moment ago is not in the old list
+        // and waits for the one being read
+        unreadable: invoice == null && (read.hasError || invoices != null && !read.isLoading),
       );
     }
     // #3607 — read among every invoice, so a regrouped source names the

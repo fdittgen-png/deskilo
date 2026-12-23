@@ -21,6 +21,7 @@ import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart' show invoicesProvider;
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -333,7 +334,19 @@ void main() {
     testWidgets('the invoice is checked against what the order froze, issued once, and the order then opens it', (
       tester,
     ) async {
-      final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-1'));
+      var listReads = 0;
+      final setup = await _open(
+        tester,
+        const CustomerOrderScreen(orderId: 'order-1'),
+        extra: [
+          invoicesProvider.overrideWith((ref) {
+            listReads++;
+            return const [];
+          }),
+        ],
+      );
+      // the menu's count of what waits keeps the list of invoices alive
+      ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).listen(invoicesProvider, (_, _) {});
       await tester.tap(_inBar('order-invoice'));
       await _settle(tester);
       expect(find.text(_en.orderInvoiceIntro), findsOneWidget);
@@ -342,9 +355,11 @@ void main() {
       expect(find.byKey(const ValueKey('order-invoice-accepted')), findsOneWidget);
       expect(find.textContaining('345.60'), findsWidgets, reason: 'the total the order froze');
       expect(find.byKey(const ValueKey('order-invoice-document')), findsOneWidget, reason: 'the frozen lines and their tax');
+      expect(listReads, 1);
       await tester.tap(find.byKey(const ValueKey('order-invoice-issue')));
       await _settle(tester);
       expect(find.byKey(const ValueKey('order-invoice-done')), findsOneWidget);
+      expect(listReads, 2, reason: "the invoice's page looks it up in this list");
       expect(setup.orders.calls.where((c) => c == 'invoice'), hasLength(1));
       final again = await setup.orders.invoice(setup.workspaceId, 'order-1', draftRevision: 1, requestId: 'another');
       expect((again.invoiceId, again.replayed), ('demo-order-invoice-order-1', true));
