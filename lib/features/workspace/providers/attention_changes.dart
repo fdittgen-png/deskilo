@@ -25,6 +25,14 @@ const menuCountQuiet = Duration(seconds: 5);
 /// behind; a busy desk then costs two readings a minute, not one per write.
 const menuCountRest = Duration(seconds: 30);
 
+/// How old the answer of a source may grow that no table reports on
+/// ([unheardSourcesProvider]) before a reading takes that source along.
+///
+/// Such work (a stock count, a request about a person's data) is rare and
+/// waits for days, so its number may be this far behind while the business is
+/// busy, at a cost that does not grow with the changes.
+const menuCountUnheard = Duration(minutes: 5);
+
 /// The tables whose change makes the count read: the ones that bring new
 /// work or settle it, and the signal that changes may have been missed.
 const _readingTables = {
@@ -36,10 +44,12 @@ const _readingTables = {
 };
 
 /// The tables whose change only marks its sources, for the next reading: a
-/// save of the settings is frequent and seldom changes what waits, and a new
-/// member or a decision comes with an event that makes the count read.
+/// save of the settings or a booking is frequent and seldom changes what
+/// waits, and a new member or a decision comes with an event that makes the
+/// count read.
 const _markingTables = {
   'members',
+  'reservations',
   'workspaces',
   'levels',
   'services',
@@ -88,3 +98,16 @@ Set<String> sourcesTouchedBy(Ref ref, String table) {
         s.id,
   };
 }
+
+/// The ids of the sources that no table of [attentionTables] touches: nothing
+/// tells the app when their work changes on another device.
+final unheardSourcesProvider = Provider<Set<String>>((ref) {
+  final heard = {
+    for (final table in attentionTables)
+      if (table != kResyncSignal) ...sourcesTouchedBy(ref, table),
+  };
+  return {
+    for (final s in ref.watch(attentionSourcesProvider))
+      if (!heard.contains(s.id)) s.id,
+  };
+});
