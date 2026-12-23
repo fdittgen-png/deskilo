@@ -240,6 +240,18 @@ void main() {
     expect(saved.supplierId, _articleSupplier);
   });
 
+  testWidgets('an article open when filming starts is saved for the true supplier with what was typed', (tester) async {
+    final o = await _open(tester, _pages['the articles of an item']!, filmed: false);
+    await _tap(tester, stockItemActionKey(StockItemActionKind.suppliers, _row));
+    await _tap(tester, const ValueKey('stock-mapping-demo-map-1'));
+    await tester.enterText(find.byKey(const ValueKey('stock-mapping-article')), 'A-9');
+
+    await _turn(tester, o, on: true);
+    await _tap(tester, const ValueKey('stock-mapping-save'));
+    final saved = (await o.config.mappings('ws')).single;
+    expect((saved.revision, saved.supplierId, saved.articleRef), (2, _articleSupplier, 'A-9'));
+  });
+
   for (final MapEntry(key: name, value: page) in _pages.entries) {
     testWidgets('$name drops the supplier of before when filming starts or ends', (tester) async {
       final o = await _open(tester, page, filmed: false);

@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/state/keeps_shown_people.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -22,6 +23,7 @@ import '../../domain/einvoice_inbox.dart';
 import '../../domain/einvoice_purchase_draft.dart';
 import '../../providers/einvoice_inbox_providers.dart';
 import '../../providers/purchase_providers.dart';
+import '../../providers/recorded_inbox.dart';
 import '../../providers/supplier_providers.dart';
 
 /// Turns [document] into a purchase draft; true once it is saved and linked.
@@ -71,6 +73,14 @@ class _InvoiceDraftDialogState extends ConsumerState<_InvoiceDraftDialog> {
   var _busy = false;
 
   InboxDocument get _doc => widget.document;
+
+  /// The invoice as the dialog shows it: the one it was opened with, and while the app is filmed the invented one of the
+  /// inbox, or its own words invented while the inbox is read.
+  InboxDocument _shownDocument() {
+    final inbox = ref.watch(eInvoiceInboxProvider(widget.workspaceId)).settledRead.value;
+    if (!ref.watch(recordingPrivacyProvider)) return _doc;
+    return inbox?.where((d) => d.id == _doc.id).firstOrNull ?? recordingInboxDocument(_doc, const {}, const {});
+  }
 
   /// Saves the draft and links the invoice to it; a refusal or a failure is said in the dialog.
   Future<void> _create() async {
@@ -128,6 +138,7 @@ class _InvoiceDraftDialogState extends ConsumerState<_InvoiceDraftDialog> {
     final theme = Theme.of(context);
     final format = appFormatOf(context);
     final money = format.moneyIn(_doc.currency);
+    final shown = _shownDocument();
     final suppliers = [
       for (final s
           in ref.watch(suppliersProvider(widget.workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ??
@@ -138,10 +149,10 @@ class _InvoiceDraftDialogState extends ConsumerState<_InvoiceDraftDialog> {
     final sentence = switch (_refusal) {
       // The supplier's own refusal is said under its field.
       InvoiceDraftRefusal.supplierUnmapped || null => _failure,
-      final other => _refusalText(l10n, other, _doc),
+      final other => _refusalText(l10n, other, shown),
     };
     return AlertDialog(
-      title: Text(l10n.eInvoiceDraftTitle(_doc.number)),
+      title: Text(l10n.eInvoiceDraftTitle(shown.number)),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -151,7 +162,7 @@ class _InvoiceDraftDialogState extends ConsumerState<_InvoiceDraftDialog> {
             const FormGap(),
             if (_doc.supplierId == null) ...[
               Text(
-                l10n.eInvoiceDraftNamed(_doc.supplierName),
+                l10n.eInvoiceDraftNamed(shown.supplierName),
                 key: const ValueKey('einvoice-draft-named'),
               ),
               const FormGap.small(),
@@ -161,7 +172,7 @@ class _InvoiceDraftDialogState extends ConsumerState<_InvoiceDraftDialog> {
               value: _supplierId,
               label: l10n.purchasesSupplier,
               error: _refusal == InvoiceDraftRefusal.supplierUnmapped
-                  ? _refusalText(l10n, _refusal!, _doc)
+                  ? _refusalText(l10n, _refusal!, shown)
                   : null,
               items: [
                 (null, l10n.purchasesNoSupplier),
@@ -169,7 +180,7 @@ class _InvoiceDraftDialogState extends ConsumerState<_InvoiceDraftDialog> {
                 // The linked supplier while the list is read, or retired.
                 if (_supplierId case final id?
                     when !suppliers.any((s) => s.id == id))
-                  (id, _doc.supplierName),
+                  (id, shown.supplierName),
               ],
               // Once a draft is saved its supplier is kept: a retry links it.
               onChanged: _attempt.purchaseId != null || _busy
@@ -177,7 +188,7 @@ class _InvoiceDraftDialogState extends ConsumerState<_InvoiceDraftDialog> {
                   : (id) => setState(() => _supplierId = id),
             ),
             const FormGap(),
-            Text(fact(l10n.purchasesReference, _doc.number)),
+            Text(fact(l10n.purchasesReference, shown.number)),
             Text(
               fact(l10n.purchasesInvoiceDate, format.isoDay(_doc.issueDate)),
             ),

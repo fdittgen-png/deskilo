@@ -21,6 +21,7 @@ import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_file_drop.dart';
@@ -80,14 +81,20 @@ InboxDocument _received(String id, String number, String sender, {String? suppli
   supplierId: supplierId,
 );
 
-/// Opens [page] over the business [b], filmed; [picked] is the file a person picks.
-Future<void> _open(WidgetTester tester, _Business b, Widget page, {FakeDroppedFile? picked}) async {
+/// Opens [page] over the business [b], filmed unless [filming] says otherwise; [picked] is the file a person picks.
+Future<void> _open(
+  WidgetTester tester,
+  _Business b,
+  Widget page, {
+  FakeDroppedFile? picked,
+  RecordingOverride? filming,
+}) async {
   await pumpApp(
     tester,
     Scaffold(body: page),
     size: const Size(1200, 1600),
     overrides: [
-      recordingSwitch(start: true).override,
+      (filming ?? recordingSwitch(start: true)).override,
       eInvoiceInboxRepositoryProvider.overrideWithValue(b.inbox),
       purchaseRepositoryProvider.overrideWithValue(b.purchases),
       supplierRepositoryProvider.overrideWithValue(b.suppliers),
@@ -178,6 +185,28 @@ void main() {
     expect(draft.sources.single.id, 'linked');
     expect(b.purchases.inboxEvidence.keys, ['linked']);
     _expectNone(_true);
+  });
+
+  testWidgets('a draft open when filming starts hides the sender at once and carries the true invoice', (tester) async {
+    final b = await _business();
+    final filming = recordingSwitch();
+    await _open(tester, b, _section, filming: filming);
+    await _tap(tester, 'inbox-draft-linked');
+    expect(find.textContaining('R-2026-0012'), findsWidgets);
+
+    ProviderScope.containerOf(
+      tester.element(find.byType(Scaffold).first),
+      listen: false,
+    ).read(filming.filming.notifier).turn(on: true);
+    await tester.pump();
+    _expectNone(_true);
+    await _settle(tester);
+    _expectNone(_true);
+
+    await _tap(tester, 'einvoice-draft-create');
+    final draft = b.purchases.documents.single;
+    expect((draft.summary.reference, draft.summary.supplierId), ('R-2026-0012', b.supplier));
+    expect(b.purchases.inboxEvidence.keys, ['linked']);
   });
 
   testWidgets('a purchase is linked to the true invoice picked under an invented sender', (tester) async {

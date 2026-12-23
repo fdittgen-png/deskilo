@@ -138,6 +138,22 @@ void main() {
     expect(decided.supplierName, _seller);
   });
 
+  testWidgets('a registration open when filming starts hides the seller and keeps what was entered', (tester) async {
+    final o = await _open(tester, filmed: false);
+    await _tap(tester, 'equipment-register');
+    await _tap(tester, 'equipment-line');
+    await tester.tap(find.textContaining('Ladder').last);
+    await _settle(tester);
+    await tester.enterText(find.byKey(const ValueKey('equipment-name')), 'Long ladder');
+
+    await _turn(tester, o, on: true);
+    expect(find.textContaining(_seller), findsNothing);
+    expect(find.text('Long ladder'), findsOneWidget);
+    await _tap(tester, 'equipment-register-save');
+    final registered = o.register.assets.last;
+    expect((registered.description, registered.supplierName), ('Long ladder', _seller));
+  });
+
   testWidgets('the equipment drops the seller of before when filming starts or ends', (tester) async {
     final o = await _open(tester, filmed: false);
     expect(find.textContaining(_seller), findsOneWidget);
