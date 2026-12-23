@@ -139,6 +139,10 @@ void Function(String) _refuseMoveOf(DemoRentalCharges rentals) => (reservationId
 DemoRentalCharges demoRentalCharges(DemoFixture fixture, DemoSpaceKey key) =>
     demoSpaceRentals(fixture, key).charges ?? DemoRentalCharges(_booksOf(fixture, key));
 
+/// The charges of [key]'s space as far as its rentals were laid down; null before. A read that only passes by, as a ledger,
+/// asks this one: laying the rentals down books places, which a read must not do.
+DemoRentalCharges? demoRentalChargesMade(DemoFixture fixture, DemoSpaceKey key) => _made[fixture]?[key]?.charges;
+
 /// The rentals of [key]'s space in [fixture]'s session.
 FakeRentalSeriesRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key) =>
     (_made[fixture] ??= {}).putIfAbsent(key, () {
@@ -295,7 +299,7 @@ class _HomeRentals extends FakeRentalSeriesRepository implements SiteRentalRepos
     final bookings = <String, String>{};
     try {
       for (final id in floors) {
-        create.create((
+        bookings[id] = create.create((
           workspaceId: ask.workspaceId,
           levelId: id,
           officeId: null,
@@ -305,9 +309,7 @@ class _HomeRentals extends FakeRentalSeriesRepository implements SiteRentalRepos
           endsAt: ask.to,
           requestId: null,
           checkIn: false,
-        ));
-        rows.last = rows.last.copyWith(memberId: ask.customerId);
-        bookings[id] = rows.last.id;
+        ), rentedFor: ask.customerId);
       }
       return bookings;
     } on Object catch (e, st) {

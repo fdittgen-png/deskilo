@@ -14,6 +14,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
+import '../../helpers/content_range.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/read_probe.dart';
 
@@ -48,11 +49,10 @@ LedgerEntry _charge(String id, String text, int cents, {String? number}) => Ledg
 SupabaseMemberAccountQueries _serving(Map<String, List<Map<String, Object?>>> tables) {
   final client = SupabaseClient('http://localhost', 'key', httpClient: MockClient((request) async {
     final rows = tables[request.url.pathSegments.last];
-    final first = (request.url.queryParameters['offset'] ?? '0') == '0';
     return http.Response(
-      jsonEncode(rows == null ? {'message': 'no'} : (first ? rows : const <Object>[])),
+      jsonEncode(rows ?? {'message': 'no'}),
       rows == null ? 500 : 200,
-      headers: {'content-type': 'application/json'},
+      headers: {'content-type': 'application/json', if (rows != null) ...contentRange(rows.length)},
       request: request,
     );
   }));
