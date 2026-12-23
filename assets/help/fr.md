@@ -2480,7 +2480,7 @@ Vous avez payé par virement, en espèces ou autrement, et vous voulez que l'esp
 
 1. Ouvrez [Mes finances](app:/money), choisissez **Paiements** et touchez **Enregistrer un paiement**.
 2. Saisissez le **Montant**.
-3. Touchez le moyen utilisé : **Virement**, **Espèces**, **PayPal**, **TWINT**, **Carte**, **Wero**, **Lydia**, **Wise** ou **Autre**. Touchez-le à nouveau pour l'effacer.
+3. Touchez le moyen utilisé : **Virement**, **Espèces**, **PayPal**, **TWINT**, **Carte**, **Wero**, **Lydia**, **Wise**, **Chèque** ou **Autre**. Touchez-le à nouveau pour l'effacer.
 4. Vérifiez **Date du paiement** et **S’applique à**, le mois que ce paiement règle.
 5. Ajoutez une **Note (facultatif)**, puis touchez **Soumettre pour confirmation**.
 
@@ -3293,6 +3293,7 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 - Les montants et la taxe sont toujours calculés par le serveur, jamais repris de l'écran ; le prix est dans la devise de l'établissement.
 - Votre brouillon reste tel quel quand vous redimensionnez la fenêtre ou qu'une vérification est refusée. Si la réponse à **Émettre la facture** n'arrive pas, la même confirmation n'émet jamais une seconde facture : cherchez-la à nouveau.
 - Modifier ensuite le catalogue ou le client ne change jamais une facture émise.
+- Quand le client paie, ouvrez la facture et touchez **Paiement reçu** : voir [Suivre une facture](help:user.invoicing.open).
 - Une ligne vendue depuis le stock démarre dans l’unité de vente de l’article : le sélecteur **Unité** propose les unités dont l’article se convertit (ses unités de vente, d’achat et de stock et celles qui s’y convertissent), les mêmes que la facture acceptera. Une ligne sans article, ou un article non suivi en stock, propose les unités de l’entreprise. Le même sélecteur et la même règle servent les ventes, devis, achats, réceptions et missions Pour une unité dont l’article ne se convertit pas encore, un membre qui peut modifier l’article a **Ajouter une conversion…** en fin de liste : choisissez l’unité, indiquez combien d’unités de l’article elle contient (1 carton = 12 pièces), et la ligne la prend. Les unités se créent dans la page Données de référence..
 - Quand il manque l'adresse, la réponse sur la TVA ou un numéro de votre entreprise, **Le saisir maintenant** ouvre **Ce que vos factures doivent indiquer**. Rien d'autre n'est demandé ; touchez **Enregistrer** et vous revenez à la facture.
 
@@ -3426,7 +3427,7 @@ Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouv
 
 **Comment elle est payée.** Un client peut avoir un moyen de paiement habituel : choisissez-le sous **Moyen de paiement habituel** dans l'éditeur du client (affiché tant que les commandes clients sont activées). Une nouvelle commande de ce client l'affiche sous **Moyen de paiement** et le prend, sauf si vous choisissez un autre moyen ou **Aucun**. La commande garde son moyen quand celui du client change ensuite, et une fois la commande confirmée son moyen est fixé avec elle ; une modification le garde. La commande et sa confirmation imprimée indiquent **Moyen de paiement :** à côté des conditions de paiement. Une fois la commande facturée, la commande et la liste disent si sa facture est **Non payée**, **Payée en partie** avec ce qui reste, ou **Payée** : c'est lu sur la facture et ses paiements, si bien qu'un paiement repris la rouvre. Une facture que vous avez annulée affiche **Facture annulée** et ne doit plus rien ; la commande reste facturée. Un avoir réduit ce qui reste à payer, et une facture entièrement créditée affiche **Créditée**. Avant la facture rien n'est affiché. La facture de la commande reprend le moyen : elle imprime la même mention **Moyen de paiement :** à côté de ses conditions de paiement, et sa forme électronique l'indique aussi, avec votre compte pour un virement seulement. Une facture sans commande, ou émise auparavant, n'indique aucun moyen. Le moyen est une information : il n'ajoute aucuns frais et ne déclenche aucun paiement.
 
-**Payée d'avance.** Quand de l'argent arrive avant la facture, ouvrez la commande confirmée et choisissez **Enregistrer un paiement** : le client est celui de la commande, le moyen de paiement celui qui y est convenu, et le montant ce qui reste de son total ; changez ce qui diffère. Les paiements d'une commande ne dépassent jamais son total. Comme tout paiement que vous enregistrez pour quelqu'un d'autre, il attend sa confirmation, et d'ici là la commande dit que le montant l'attend. Un client sans compte ne peut pas le confirmer, vos valideurs le font : quelqu'un d'autre que vous, ou vous en tant que propriétaire si la règle de validation des paiements dit **Le propriétaire peut valider le sien**. Ensuite la commande dit combien a été reçu d'avance, et l'argent est un crédit sur le compte du client. Ce n'est pas une facture et aucune TVA n'y est calculée : selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture. Une fois la commande facturée, elle propose **Affecter … à cette facture**, qui ouvre le paiement avec les factures ouvertes du client ; rien n'est affecté tout seul. Si vous annulez la commande, le crédit reste sur le compte du client. La page de la facture de la commande a aussi **Enregistrer un paiement**, avec le même moyen de paiement et ce qui reste ouvert.
+**Payée d'avance.** Quand de l'argent arrive avant la facture, ouvrez la commande confirmée et choisissez **Enregistrer un paiement** : le client est celui de la commande, le moyen de paiement celui qui y est convenu, et le montant ce qui reste de son total ; changez ce qui diffère. Les paiements d'une commande ne dépassent jamais son total. Comme tout paiement que vous enregistrez pour quelqu'un d'autre, il attend sa confirmation, et d'ici là la commande dit que le montant l'attend. Un client sans compte ne peut pas le confirmer, vos valideurs le font : quelqu'un d'autre que vous, ou vous en tant que propriétaire si la règle de validation des paiements dit **Le propriétaire peut valider le sien**. Ensuite la commande dit combien a été reçu d'avance, et l'argent est un crédit sur le compte du client. Ce n'est pas une facture et aucune TVA n'y est calculée : selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture. Une fois la commande facturée, elle propose **Affecter … à cette facture**, qui ouvre le paiement avec les factures ouvertes du client ; rien n'est affecté tout seul. Si vous annulez la commande, le crédit reste sur le compte du client. Une fois la commande facturée, un paiement s'enregistre sur sa facture, comme sur toute autre : ouvrez-la et touchez **Paiement reçu** ; le même moyen de paiement et ce qui reste dû sont déjà remplis, voir [Suivre une facture](help:user.invoicing.open).
 
 **Une remise sur la commande.** Sous **Remise sur la commande** dans l'éditeur, donnez un pourcentage de 0 à 100 sur toute la commande. Chaque ligne qui vend un élément de votre catalogue coûte alors son prix catalogue moins ce pourcentage, et affiche **Remise sur la commande** avec le prix catalogue et le pourcentage à côté. Elle remplace ce qui est convenu avec le client et une promotion, même quand ceux-ci sont plus bas : à côté de la ligne, vous lisez toujours ce que **le prix négocié serait**. Les prix saisis à la main restent, tout comme les lignes qui ne vendent rien du catalogue, des frais de livraison par exemple, et les articles sans prix catalogue. La remise est toujours déduite du prix catalogue : elle compte une seule fois, quel que soit le nombre d'enregistrements. Videz le champ et enregistrez : les lignes reprennent leurs prix configurés. Une modification garde la remise et les prix confirmés ; changez-y la remise et ses lignes sont recalculées. La remise maximale autorisée est le réglage **Remise maximale sur une commande (%)**. Un devis n'a pas de telle remise.
 
@@ -4871,6 +4872,22 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 
 **Voir aussi:** [Intervenants](help:user.sessions.practitioners) · [Salles des séances](help:user.sessions.rooms)
 
+#### Un cycle dans l'emploi du temps
+
+Un cycle est une suite de séances que l'on réserve et que l'on règle comme un tout : six lundis soir pour un seul prix, par exemple.
+
+1. Proposez la prestation en **Un cycle** (voir [Proposée en séance](help:user.money.services.session)).
+2. Dans **Emploi du temps**, touchez **Ajouter un cours à la semaine** et choisissez cette prestation. Le formulaire demande alors aussi le cycle.
+3. Remplissez **Titre du cycle** et **Nombre de séances**.
+4. Dans **Prix de ce cycle**, indiquez ce que coûte le cycle entier. Laissé vide, il coûte ce que coûte sa prestation.
+5. Réglez le jour, l'heure et le **Premier jour**, puis enregistrez.
+
+- Le cycle a une séance par semaine à partir de son premier jour. Un jour de fermeture est sauté : le cycle garde son nombre de séances.
+- Le cycle compte au moins autant de séances qu'il y en a déjà eu ou qu'il y en a de réservées.
+- Un nouveau prix vaut pour qui réserve ensuite. Qui a réservé garde le montant accepté.
+
+**Voir aussi:** [Réserver un cycle](help:user.sessions.course) · [Liste d'appel](help:user.sessions.roster)
+
 ### Cartes et abonnements
 
 **Public:** Administrateur·rice · Propriétaire
@@ -4917,7 +4934,29 @@ Vous réservez une place dans les cours des prochaines semaines (8, sauf si l'en
 - Si la réponse n'arrive pas, **Renvoyer** est sans risque : rien n'est réservé deux fois.
 - **Annuler la réservation** et **Quitter la liste** demandent d'abord et nomment le cours ; **Garder ma place** ne change rien.
 - Avec un lecteur d'écran, chaque bouton nomme son cours : son jour, son heure, sa salle et son intervenant.
-- Un cycle se réserve en entier : toutes ses séances, ou aucune.
+- Un cycle se réserve en entier : toutes ses séances, ou aucune ([Réserver un cycle](help:user.sessions.course)).
+
+### Réserver un cycle
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Vous réservez un cycle comme un tout : un seul bouton vous donne une place à chaque date à venir, pour un seul prix.
+
+**Étapes**
+
+1. Ouvrez **Cours** et trouvez une séance du cycle. Son bouton est **Réserver le cycle**.
+2. Touchez-le. La fenêtre nomme le cycle, chaque date à venir et le prix du cycle entier.
+3. Touchez **Réserver le cycle** dans la fenêtre : chaque date est réservée. Un cycle sur demande propose **Demander le cycle**, qui envoie une seule demande pour toutes ses dates.
+4. Pour renoncer au cycle, touchez **Annuler le cycle**.
+
+**Bon à savoir**
+
+- Une séance d'un cycle se réserve avec le cycle, pas seule. Quand une date est complète, le message la nomme et le cycle n'est pas réservé : il faut une place à chaque date. Un cycle n'a pas de liste d'attente.
+- Le prix est dû une fois, pour le cycle entier, et le studio le règle avec vous par une seule facture. Une carte ne paie pas un cycle. Si le cycle a déjà commencé, vous réservez les dates encore à venir au prix entier.
+- Vous pouvez annuler jusqu'au délai de la première séance réservée avec le cycle : vous ne devez alors rien, et une facture déjà émise fait l'objet d'un avoir. Après ce délai, la règle de l'entreprise pour les annulations tardives décide du montant entier ; une fois cette première séance commencée, vos places à venir sont libérées et le montant reste dû.
+- Renoncer à un seul soir libère votre place ce soir-là et ne change aucun montant. Si l'entreprise annule un soir parmi plusieurs, elle règle cela avec vous.
+
+**Voir aussi:** [Cours](help:user.sessions.booking) · [Demander à participer à un cours](help:user.sessions.requests)
 
 ### Demander à participer à un cours
 
@@ -4937,7 +4976,7 @@ Certains cours se rejoignent sur demande : vous demandez, et le studio accepte o
 - Les demandes se clôturent 24 heures avant le début, sauf réglage contraire (**Cours : clôture des demandes avant le début**) ; une demande encore en attente expire alors.
 - Le message contient au plus 280 caractères, sauf réglage contraire (**Cours : longueur du message d’une demande**) ; à 0, aucun message n’est proposé.
 - Une demande non acceptée l’indique sur le cours, avec le motif s’il a été donné ; vous pouvez demander à nouveau.
-- Un cycle se demande une fois, pour toutes ses séances.
+- Un cycle se demande une fois, pour toutes ses séances, avec **Demander le cycle** ([Réserver un cycle](help:user.sessions.course)).
 - Si la réponse n’arrive pas, envoyez à nouveau : la demande n’est jamais envoyée deux fois.
 
 **Voir aussi:** [Cours](help:user.sessions.booking)
@@ -5078,7 +5117,8 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 - Le mot pour les personnes suit le type d'entreprise (participants, ou clients pour un cabinet ou un salon) et peut être renommé dans **Vocabulaire**.
 - Une personne sans réservation prend une place de la séance, et l'absence de carte n'arrête personne à la porte : une séance payante prend ce que la personne possède et, s'il n'y a rien à prendre, la place reste **à régler**. Il en va de même quand vous réservez une séance pour quelqu'un d'autre. Une personne qui réserve ou s'ajoute elle-même a besoin d'une carte, comme avant, de même que toute personne ajoutée par votre assistant.
 - Qui gère la facturation ou les services lit sous chaque nom ce qui a payé, **Carte · 9 restantes** ou **Abonnement**, ou bien **Sans carte · 20,00 € TTC à régler**, et au-dessus des personnes combien de places restent à régler et pour quel montant. Les autres ne voient aucun montant ni rien sur le paiement. Une place à régler se règle de trois façons, dans le menu de la ligne sur un téléphone : **Utiliser une carte** quand la personne en a une, **Vendre une carte**, dont la facture doit être payée avant que la carte compte, ou **Facturer cette séance**, qui émet une seule facture de la séance à son prix TTC et demande le droit d'émettre des factures. Une place n'est jamais facturée deux fois. Annuler la facture rend la place à régler ; un avoir ne le fait pas. Une place annulée à temps ne doit rien, et une facture déjà émise pour elle fait l'objet d'un avoir ; une place annulée tard sans carte ne doit rien non plus. Qui n'est pas venu doit la séance, sauf si vos règles disent qu'une absence ne coûte rien. Les places réservées avant que la séance ait un prix restent gratuites.
-- Qui gère la facturation et voit les listes d'appel trouve aussi les places à régler dans **Ce qui vous attend** : combien il y en a et ce qu'elles doivent ensemble, TVA comprise, celles des jours passés aussi. La ligne ouvre le cours qui attend depuis le plus longtemps et disparaît quand chaque place est réglée.
+- Une place d'un cycle nomme le cycle et son montant unique, **Cycle : Breathwork · 90,00 £ à régler pour le cycle entier**. **Facturer ce cycle** émet une seule facture du cycle entier ; réglé depuis un soir, il est payé sur tous. Une carte ne paie pas un cycle. Un cycle que quelqu'un a annulé et doit encore figure sous les personnes de sa première séance, sous **Cycles annulés, encore à régler**, et s'y facture.
+- Qui gère la facturation et voit les listes d'appel trouve aussi les places à régler dans **Ce qui vous attend** : combien il y en a et ce qu'elles doivent ensemble, TVA comprise, celles des jours passés aussi. La ligne ouvre le cours qui attend depuis le plus longtemps et disparaît quand chaque place est réglée. Un cycle compte une fois, avec son montant entier.
 - Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion. Deux clients du même nom restent deux personnes : choisissez celui qui a été trouvé avant d'en ajouter un nouveau.
 - Si la connexion tombe, touchez à nouveau **Ajouter et pointer** : la personne n'est jamais ajoutée deux fois.
 
@@ -7632,15 +7672,21 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 1. Dans [Facturation](app:/invoices), touchez un client, puis la facture (ou touchez-la dans la liste par **Factures**).
 2. Lisez le haut : ce qui reste dû sur le total et l'échéance, ou **Payée en totalité**.
 3. Lisez **Ce qui s’est passé** : l'émission, l'échéance, chaque relance, un paiement déclaré par le client, le paiement.
-4. Utilisez l'action du bas : **Partager la relance** avec son niveau, **Confirmer le paiement**, **Rapprocher le paiement** ou **Rembourser**.
+4. Utilisez l'action du bas : **Paiement reçu**, **Partager la relance** avec son niveau, **Confirmer le paiement**, **Rapprocher le paiement** ou **Rembourser**.
 5. Touchez **Plus** pour le PDF (**Voir le PDF**, **Télécharger le PDF**, **Partager le PDF**), **Suspendre les relances**, **Rapprocher un paiement** et les **Corrections** : **Corriger par une facture de remplacement**, **Annuler cette facture, émise par erreur**, **Passer le reste en perte**.
+
+**Enregistrer un paiement.** Le client paie au comptoir ou l'argent est sur votre compte : touchez **Paiement reçu** sur la facture. Le **Montant** est ce qui reste dû, le **Jour** est aujourd'hui ; modifiez l'un ou l'autre s'il était différent, mais le jour n'est jamais après aujourd'hui. Choisissez le **Mode de paiement** : **Espèces**, **Carte**, **Virement**, **Chèque** ou un autre ; celui convenu sur la facture, ou le dernier utilisé, est déjà choisi. **Ajouter une note** si besoin, puis touchez **Enregistrer**. La facture d'une commande se paie de la même façon, sur sa propre page.
+
+**Une partie, ou plus que le montant dû.** Avant d'enregistrer, le formulaire dit à quoi mène le montant : **La facture est payée**, combien reste à payer, ou combien reste en crédit pour le client. Après une partie, **Paiement reçu** reste sur la page pour le reste. Un crédit paie une autre facture dès que vous l'en rapprochez.
+
+**Quand le paiement attend.** Sans règle de validation pour les paiements, un paiement que vous enregistrez pour un client compte tout de suite. Avec une règle, il peut attendre : la page indique alors **En attente de la confirmation du client** ou, si le client n'a pas d'accès, **Attend une seconde validation**. La seconde personne le trouve sous **En attente de votre confirmation**, voir [Accepter ou refuser une demande](help:user.collaborate.accept). Un paiement sur votre propre facture attend quelqu'un d'autre, qui touche **Confirmer le paiement** ou **Non reçu** sur la facture ; si vous êtes propriétaire et que la règle dit **Le propriétaire peut valider le sien** et ne demande qu'une personne, ou si personne d'autre ne peut décider, il compte tout de suite. Tant qu'un paiement attend, aucun autre ne peut être enregistré sur cette facture.
 
 **Bon à savoir**
 
 - **Par e-mail** envoie la facture à l'e-mail de contact du client, et **Renvoyer** l'envoie une fois de plus. Un e-mail accepté par le fournisseur ne prouve pas qu'il a été lu.
 - Suspendue, aucune relance ne part tant que vous ne la levez pas.
 - Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, **Passer le reste en perte** dès qu'une partie a été payée. Une facture ne se modifie jamais.
-- Un client qui dit avoir payé attend votre réponse : vérifiez votre banque, puis **Confirmer le paiement** ou **Non reçu**.
+- Un client qui dit avoir payé attend votre réponse : vérifiez votre banque, puis **Confirmer le paiement** ou **Non reçu**. Seule une personne qui peut en décider maintenant a ces boutons ; les autres lisent **Attend une seconde validation**.
 - **Règles fiscales appliquées**, replié sous les montants, nomme les règles fiscales datées selon lesquelles la facture ou l'avoir a été établi : la règle, le jour où sa version commence et le jour auquel elle a été lue. Un avoir nomme celles de la facture qu'il corrige. Un document plus ancien n'a pas cette partie. Pour imprimer ces lignes, placez le champ `tax_rules` dans votre modèle de facture ; aucun modèle prêt à l'emploi ne les imprime.
 
 **Voir aussi:** [Partager les relances](help:user.invoicing.reminders) · [Rapprocher un paiement reçu](help:user.invoicing.payments)
@@ -7675,7 +7721,7 @@ Dans votre espace, les relances se partagent à la main, et certaines sont dues.
 
 **Public:** Propriétaire · Administrateur·rice facturation
 
-Un paiement est arrivé sur le compte et vous dites quelles factures il paie.
+Un paiement est déjà sur le compte du client, par exemple depuis le relevé bancaire, et vous dites quelles factures il paie. Pour enregistrer l'argent reçu pour une facture, utilisez **Paiement reçu** sur la facture : voir [Suivre une facture](help:user.invoicing.open).
 
 ![](assets/help/images/user-invoicing-payments--payment.en.b37e2c0fb.jpg)
 
@@ -8927,7 +8973,7 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 - Une fonction pas encore revue comme stable n’est activée que si vous la cochez ; sinon, activez-la plus tard dans **Fonctions**.
 - Aujourd’hui, une activité sans places reçoit ses prestations avec leurs prix, les factures, le paiement en ligne, les messages et sa page publique.
 - Un **Studio**, un **Cabinet** et un **Salon** proposent aussi **Cours et rendez-vous** et **Cartes de séances**. Un studio propose ses prestations d’abord en cours collectifs, un cabinet ou un salon en rendez-vous ([Proposée en séance](help:user.money.services.session)).
-- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](help:user.sessions.booking)) ; la réservation d’un rendez-vous seul ne fait pas partie de cette version. Avec **Cartes de séances**, la caisse vend les cartes, les essais et les séances uniques ([Cartes et abonnements](help:user.sessions.products)) ; les vendre sur facture ou les payer en ligne ne fait pas partie de cette version.
+- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](help:user.sessions.booking)) et des cycles entiers, chacun avec son titre, son nombre de séances et son prix ([Un cycle dans l’emploi du temps](help:user.sessions.timetable.course)) ; la réservation d’un rendez-vous seul ne fait pas partie de cette version. Avec **Cartes de séances**, la caisse vend les cartes, les essais et les séances uniques ([Cartes et abonnements](help:user.sessions.products)) ; les vendre sur facture ou les payer en ligne ne fait pas partie de cette version.
 
 **Voir aussi :** [Quel genre d’activité est-ce ? (Guide utilisateur)](help:user.workspace.settings.business-kind) · [Activer et désactiver des fonctions](help:user.features.processes)
 

@@ -2588,7 +2588,7 @@ Ha pagado por transferencia, en efectivo o de otra manera y quiere que el espaci
 
 1. Abra [Mis finanzas](https://fdittgen-png.github.io/deskilo/#/money), elija **Pagos** y pulse **Registrar un pago**.
 2. Introduzca el **Importe**.
-3. Pulse cómo ha pagado: **Transferencia**, **Efectivo**, **PayPal**, **TWINT**, **Tarjeta**, **Wero**, **Lydia**, **Wise** u **Otro**. Púlselo de nuevo para quitarlo.
+3. Pulse cómo ha pagado: **Transferencia**, **Efectivo**, **PayPal**, **TWINT**, **Tarjeta**, **Wero**, **Lydia**, **Wise**, **Cheque** u **Otro**. Púlselo de nuevo para quitarlo.
 4. Compruebe **Fecha del pago** y **Se aplica a**, el mes que salda este pago.
 5. Añada una **Nota (opcional)** y pulse **Enviar para confirmación**.
 
@@ -3442,6 +3442,7 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 - Los importes y el impuesto los calcula siempre el servidor, nunca se toman de la pantalla; el precio está en la moneda del negocio.
 - Su borrador se conserva al cambiar el tamaño de la ventana o si se rechaza una comprobación. Si la respuesta a **Emitir la factura** no llega, la misma confirmación nunca emite una segunda factura: búsquela de nuevo.
 - Cambiar después el catálogo o el cliente nunca modifica una factura emitida.
+- Cuando el cliente pague, abra la factura y pulse **Pago recibido**: véase [Seguir una factura](#seguir-una-factura).
 - Una línea vendida de las existencias empieza en la unidad de venta del artículo: el selector **Unidad** ofrece las unidades a las que el artículo se convierte (sus unidades de venta, de compra y de inventario y las que se convierten a ellas), las mismas que aceptará la factura. Una línea sin artículo, o un artículo sin gestión de stock, ofrece las unidades del negocio. El mismo selector y la misma regla sirven para ventas, presupuestos, compras, recepciones y servicios Para una unidad a la que el artículo aún no se convierte, un miembro que puede editar el artículo tiene **Añadir una conversión…** al final de la lista: elija la unidad, indique cuántas unidades del artículo contiene (1 caja = 12 piezas) y la línea la toma. Las unidades se crean en la página Datos maestros..
 - Cuando falta la dirección, la respuesta sobre el IVA o un número de su empresa, **Introducirlo ahora** abre **Lo que sus facturas deben indicar**. Solo pide eso; pulse **Guardar** y volverá a la factura.
 
@@ -3581,7 +3582,7 @@ Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra 
 
 **Cómo se paga.** Un cliente puede tener una forma de pago habitual: elíjala en **Forma de pago habitual** en el editor del cliente (se muestra mientras los pedidos de clientes están activados). Un pedido nuevo de ese cliente la muestra en **Forma de pago** y la toma, salvo que elija otra forma o **Ninguna**. El pedido conserva su forma cuando la del cliente cambia después, y una vez confirmado el pedido su forma queda fijada con él; una modificación la conserva. El pedido y su confirmación impresa indican **Forma de pago:** junto a las condiciones de pago. Una vez facturado el pedido, el pedido y la lista dicen si su factura está **Sin pagar**, **Pagada en parte** con lo que queda pendiente, o **Pagada**: se lee en la factura y sus pagos, así que un pago anulado la vuelve a abrir. Una factura que anuló muestra **Factura anulada** y no debe nada; el pedido sigue facturado. Un abono reduce lo pendiente, y una factura abonada por completo muestra **Abonada**. Antes de la factura no se muestra nada. La factura del pedido toma la forma de pago: imprime la misma indicación **Forma de pago:** junto a sus condiciones de pago, y su formato electrónico también la indica, con su cuenta solo para una transferencia. Una factura sin pedido, o emitida antes, no indica ninguna forma. La forma de pago es una información: no añade gastos ni inicia ningún pago.
 
-**Pagado por adelantado.** Cuando llega dinero antes de la factura, abra el pedido confirmado y elija **Registrar un pago**: el cliente es el del pedido, la forma de pago la acordada en él y el importe lo que queda de su total; cambie lo que sea distinto. Los pagos de un pedido nunca superan su total. Como todo pago que registra para otra persona, espera su confirmación, y hasta entonces el pedido dice que el importe la espera. Un cliente sin cuenta no puede confirmarlo, lo hacen sus validadores: alguien que no sea usted, o usted como propietario si la regla de validación de los pagos dice **La propiedad puede validar lo propio**. Después el pedido dice cuánto se recibió por adelantado, y el dinero es un saldo a favor en la cuenta del cliente. No es una factura y no se calcula IVA sobre él: según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura. Una vez facturado, el pedido propone **Asignar … a esta factura**, que abre el pago con las facturas abiertas del cliente; nada se asigna solo. Si cancela el pedido, el saldo sigue en la cuenta del cliente. La página de la factura del pedido también tiene **Registrar un pago**, con la misma forma de pago y lo que queda abierto.
+**Pagado por adelantado.** Cuando llega dinero antes de la factura, abra el pedido confirmado y elija **Registrar un pago**: el cliente es el del pedido, la forma de pago la acordada en él y el importe lo que queda de su total; cambie lo que sea distinto. Los pagos de un pedido nunca superan su total. Como todo pago que registra para otra persona, espera su confirmación, y hasta entonces el pedido dice que el importe la espera. Un cliente sin cuenta no puede confirmarlo, lo hacen sus validadores: alguien que no sea usted, o usted como propietario si la regla de validación de los pagos dice **La propiedad puede validar lo propio**. Después el pedido dice cuánto se recibió por adelantado, y el dinero es un saldo a favor en la cuenta del cliente. No es una factura y no se calcula IVA sobre él: según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura. Una vez facturado, el pedido propone **Asignar … a esta factura**, que abre el pago con las facturas abiertas del cliente; nada se asigna solo. Si cancela el pedido, el saldo sigue en la cuenta del cliente. Una vez facturado el pedido, un pago se registra en su factura, como en cualquier otra: ábrala y pulse **Pago recibido**; la misma forma de pago y lo que queda pendiente ya están rellenados, véase [Seguir una factura](#seguir-una-factura).
 
 **Un descuento en el pedido.** En **Descuento del pedido**, en el editor, indique un porcentaje de 0 a 100 para todo el pedido. Cada línea que vende algo de su catálogo cuesta entonces su precio de lista menos ese porcentaje, y muestra **Descuento del pedido** con el precio de lista y el porcentaje al lado. Sustituye lo acordado con el cliente y una promoción, también cuando son más bajos: junto a la línea sigue leyendo cuál **sería el precio negociado**. Los precios introducidos a mano se mantienen, igual que las líneas que no venden nada del catálogo, por ejemplo unos gastos de envío, y los artículos sin precio de lista. El descuento se resta siempre del precio de lista, así que cuenta una sola vez por muchas veces que guarde. Vacíe el campo y guarde, y las líneas vuelven a sus precios configurados. Una modificación conserva el descuento y los precios confirmados; si cambia ahí el descuento, sus líneas se calculan de nuevo. El mayor descuento permitido es el ajuste **Descuento máximo de un pedido (%)**. Un presupuesto no tiene este descuento.
 
@@ -5118,6 +5119,23 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 
 **Véase también:** [Profesionales](#profesionales) · [Salas de sesiones](#salas-de-sesiones)
 
+<!-- anchor: user.sessions.timetable.course -->
+#### Un curso en el horario
+
+Un curso es una serie de sesiones que se reservan y se pagan como una sola cosa: seis lunes por la tarde por un solo precio, por ejemplo.
+
+1. Ofrezca el servicio como **Un curso** (vea [Ofrecido como sesión](#ofrecido-como-sesión)).
+2. En **Horario**, toque **Añadir una clase a la semana** y elija ese servicio. El formulario pregunta entonces también por el curso.
+3. Rellene **Título del curso** y **Número de sesiones**.
+4. En **Precio de este curso**, escriba lo que cuesta el curso completo. Vacío, cuesta lo que cuesta su servicio.
+5. Ponga el día, la hora y el **Primer día**, y guarde.
+
+- El curso tiene una sesión por semana desde su primer día. Un día de cierre se salta: el curso conserva su número de sesiones.
+- El curso tiene al menos tantas sesiones como ya se dieron o están reservadas.
+- Un precio nuevo vale para quien reserve después. Quien ya reservó conserva el importe que aceptó.
+
+**Véase también:** [Reservar un curso](#reservar-un-curso) · [Lista de asistencia](#lista-de-asistencia)
+
 <!-- anchor: user.sessions.products -->
 ### Bonos y membresías
 
@@ -5166,7 +5184,30 @@ Reserva una plaza en las clases de las próximas semanas (8, salvo que el negoci
 - Si la respuesta no llega, **Enviar de nuevo** es seguro: nada se reserva dos veces.
 - **Cancelar la reserva** y **Salir de la lista** preguntan antes y nombran la clase; **Mantener mi plaza** no cambia nada.
 - Con un lector de pantalla, cada botón nombra su clase: su día, hora, sala y profesional.
-- Un curso se reserva entero: todas sus sesiones, o ninguna.
+- Un curso se reserva entero: todas sus sesiones, o ninguna ([Reservar un curso](#reservar-un-curso)).
+
+<!-- anchor: user.sessions.course -->
+### Reservar un curso
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Reserva un curso como una sola cosa: un botón le da una plaza en cada fecha que queda, por un solo precio.
+
+**Pasos**
+
+1. Abra **Clases** y busque una sesión del curso. Su botón es **Reservar el curso**.
+2. Tóquelo. La ventana nombra el curso, cada fecha que queda y el precio del curso completo.
+3. Toque **Reservar el curso** en la ventana: se reservan todas las fechas. Un curso bajo solicitud ofrece **Pedir el curso**, que envía una sola solicitud para todas sus fechas.
+4. Para dejar el curso, toque **Cancelar el curso**.
+
+**Conviene saber**
+
+- Una sesión de un curso se reserva con el curso, no por separado. Cuando una fecha está completa, el mensaje la nombra y el curso no se reserva: hace falta plaza en cada fecha. Un curso no tiene lista de espera.
+- El precio se debe una vez, por el curso completo, y el estudio lo liquida con usted con una sola factura. Un bono no paga un curso. Si el curso ya empezó, reserva las fechas que quedan al precio completo.
+- Puede cancelar hasta el plazo de la primera sesión reservada con el curso: entonces no debe nada, y una factura ya emitida se abona. Después, la regla del negocio para las cancelaciones tardías decide sobre el importe completo; una vez empezada esa primera sesión, sus plazas siguientes quedan libres y el importe se mantiene.
+- Dejar una sola tarde libera su plaza esa tarde y no cambia ningún importe. Si el negocio cancela una tarde de varias, lo arregla con usted.
+
+**Véase también:** [Clases](#clases) · [Pedir unirse a una clase](#pedir-unirse-a-una-clase)
 
 <!-- anchor: user.sessions.requests -->
 ### Pedir unirse a una clase
@@ -5187,7 +5228,7 @@ A algunas clases se accede bajo solicitud: usted lo pide y el estudio acepta o r
 - Las solicitudes se cierran 24 horas antes del inicio, salvo que el negocio lo cambie (**Clases: cierre de solicitudes antes del inicio**); una solicitud aún en espera caduca entonces.
 - El mensaje tiene como máximo 280 caracteres, salvo que el negocio lo cambie (**Clases: longitud del mensaje de una solicitud**); con 0 no se ofrece mensaje.
 - Una solicitud no aceptada lo indica en la clase, con el motivo si se dio; puede volver a pedirlo.
-- Un curso se pide una vez, para todas sus sesiones.
+- Un curso se pide una vez, para todas sus sesiones, con **Pedir el curso** ([Reservar un curso](#reservar-un-curso)).
 - Si la respuesta no llega, envíe de nuevo: la solicitud nunca se envía dos veces.
 
 **Véase también:** [Clases](#clases)
@@ -5334,7 +5375,8 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 - La palabra para las personas sigue el tipo de negocio (participantes, o clientes para una consulta o un salón) y se puede renombrar en **Vocabulario**.
 - Una persona sin reserva ocupa una plaza de la sesión, y la falta de un bono no detiene a nadie en la puerta: una clase de pago toma lo que la persona tiene y, si no hay nada que tomar, la plaza queda **pendiente**. Lo mismo ocurre cuando usted reserva una clase para otra persona. Quien reserva para sí o se añade a sí mismo necesita un bono, como antes, igual que toda persona que añada su asistente.
 - Quien gestiona la facturación o los servicios lee bajo cada nombre lo que ha pagado, **Bono · quedan 9** o **Suscripción**, o bien **Sin bono · 20,00 € IVA incluido pendiente**, y encima de las personas cuántas plazas están pendientes y por qué importe. Los demás no ven ningún importe ni nada sobre el pago. Una plaza pendiente se paga de tres maneras, en el menú de la fila en un teléfono: **Usar un bono** cuando la persona tiene uno, **Vender un bono**, cuya factura debe estar pagada antes de que el bono cuente, o **Cobrar esta clase**, que emite una sola factura de la clase a su precio con el IVA incluido y requiere el derecho de emitir facturas. Una plaza nunca se cobra dos veces. Anular la factura vuelve a dejar la plaza pendiente; un abono no. Una plaza cancelada a tiempo no debe nada, y una factura ya emitida por ella se abona; una cancelada tarde sin bono tampoco debe nada. Quien no vino debe la clase, salvo que sus reglas digan que una ausencia no cuesta nada. Las plazas reservadas antes de que la clase tuviera precio siguen siendo gratuitas.
-- Quien gestiona la facturación y ve las listas de asistencia encuentra también las plazas pendientes en **Lo que le espera**: cuántas son y cuánto deben en total, con el IVA incluido, también las de días pasados. La línea abre la clase que lleva más tiempo esperando y desaparece cuando todas las plazas están pagadas.
+- Una plaza de un curso nombra el curso y su único importe, **Curso: Breathwork · 90,00 £ pendiente por el curso completo**. **Cobrar este curso** emite una sola factura del curso completo; liquidado desde una tarde, queda pagado en todas. Un bono no paga un curso. Un curso que alguien canceló y aún debe aparece debajo de las personas de su primera sesión, en **Cursos cancelados, aún pendientes**, y se cobra allí.
+- Quien gestiona la facturación y ve las listas de asistencia encuentra también las plazas pendientes en **Lo que le espera**: cuántas son y cuánto deben en total, con el IVA incluido, también las de días pasados. La línea abre la clase que lleva más tiempo esperando y desaparece cuando todas las plazas están pagadas. Un curso cuenta una vez, con su importe completo.
 - Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación. Dos clientes con el mismo nombre siguen siendo dos personas: elija el encontrado antes de añadir uno nuevo.
 - Si se corta la conexión, toque de nuevo **Añadir y registrar la asistencia**: la persona nunca se añade dos veces.
 
@@ -8043,15 +8085,21 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), pulse un cliente y después la factura (o púlsela en la lista por **Facturas**).
 2. Lea arriba lo que queda pendiente del total y cuándo vence, o **Pagada por completo**.
 3. Lea **Lo que pasó**: la emisión, el vencimiento, cada recordatorio, un pago que el cliente declaró, el pago.
-4. Use la acción de abajo: compartir el recordatorio con su nivel, **Confirmar el pago**, **Conciliar el pago** o **Devolver**.
+4. Use la acción de abajo: **Pago recibido**, compartir el recordatorio con su nivel, **Confirmar el pago**, **Conciliar el pago** o **Devolver**.
 5. Pulse **Más** para el PDF (**Ver el PDF**, **Descargar el PDF**, **Compartir el PDF**), **Pausar los recordatorios**, **Conciliar un pago** y las **Correcciones**: **Corregir con una factura sustitutiva**, **Anular esta factura, emitida por error**, **Dar por perdido el resto**.
+
+**Registrar un pago.** El cliente paga en el mostrador o el dinero está en su cuenta: pulse **Pago recibido** en la factura. El **Importe** es lo que queda pendiente y el **Día** es hoy; cámbielos si fue distinto, pero el día nunca es posterior a hoy. Elija **Cómo se pagó**: **Efectivo**, **Tarjeta**, **Transferencia**, **Cheque** u otra forma; la acordada en la factura, o la última usada, ya está elegida. Pulse **Añadir una nota** si la necesita y después **Guardar**. La factura de un pedido se paga igual, en su propia página.
+
+**Una parte, o más de lo pendiente.** Antes de guardar, el formulario dice a qué lleva el importe: **La factura queda pagada**, cuánto queda por pagar o cuánto queda como saldo a favor del cliente. Después de una parte, **Pago recibido** sigue en la página para el resto. Un saldo a favor paga otra factura cuando usted lo concilia con ella.
+
+**Cuando el pago espera.** Sin una regla de validación para los pagos, un pago que usted registra para un cliente cuenta enseguida. Con una regla puede esperar: la página dice entonces **Esperando la confirmación del cliente** o, si el cliente no tiene acceso, **Espera una segunda aprobación**. La segunda persona lo encuentra bajo **Esperando su confirmación**, véase [Aceptar o rechazar una solicitud](#aceptar-o-rechazar-una-solicitud). Un pago de su propia factura espera a otra persona, que pulsa **Confirmar el pago** o **No recibido** en la factura; si usted es propietario y la regla dice **La propiedad puede validar lo propio** y pide una sola persona, o si nadie más puede decidir, cuenta enseguida. Mientras un pago espera, no se puede registrar otro en esa factura.
 
 **Conviene saber**
 
 - **Por correo** envía la factura al correo de contacto del cliente, y **Volver a enviar** la envía una vez más. Un correo aceptado por el proveedor no prueba que se haya leído.
 - En pausa, no sale ningún recordatorio hasta que la reanude.
 - La sustitución o la anulación se ofrecen mientras no haya nada conciliado con la factura, **Dar por perdido el resto** en cuanto se haya pagado una parte. Una factura nunca se edita.
-- Un cliente que dice haber pagado espera su respuesta: compruebe su banco y después **Confirmar el pago** o **No recibido**.
+- Un cliente que dice haber pagado espera su respuesta: compruebe su banco y después **Confirmar el pago** o **No recibido**. Solo quien puede decidirlo ahora tiene estos botones; los demás leen **Espera una segunda aprobación**.
 - **Reglas fiscales aplicadas**, plegado bajo los importes, nombra las reglas fiscales fechadas con las que se hizo la factura o la nota de crédito: la regla, el día en que empieza su versión y el día para el que se leyó. Una nota de crédito nombra las de la factura que corrige. Un documento más antiguo no tiene esta parte. Para imprimir las líneas, ponga el campo `tax_rules` en su diseño de factura; ningún diseño incluido las imprime.
 
 **Véase también:** [Compartir los recordatorios](#compartir-los-recordatorios) · [Conciliar un pago recibido](#conciliar-un-pago-recibido)
@@ -8095,7 +8143,7 @@ En su espacio los recordatorios se comparten a mano, y algunos están pendientes
 
 **Público:** Propietario · Administrador/a de facturación
 
-Ha llegado un pago a la cuenta y usted indica qué facturas paga.
+Un pago ya está en la cuenta del cliente, por ejemplo desde el extracto bancario, y usted indica qué facturas paga. Para registrar el dinero que llega para una factura, use **Pago recibido** en la factura: véase [Seguir una factura](#seguir-una-factura).
 
 <p><img src="images/user-invoicing-payments--payment.en.b37e2c0fb.jpg" width="280"></p>
 

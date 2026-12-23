@@ -6,6 +6,7 @@
 import 'package:deskilo/features/sessions/domain/session_products.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
+import 'package:deskilo/features/sessions/presentation/session_timetable_course_fields.dart';
 import 'package:deskilo/features/sessions/presentation/session_timetable_fields.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -40,8 +41,9 @@ void main() {
 
   test('a new timetable entry starts when the working day starts; an entry held keeps its own time', () {
     final today = DateTime(2026, 12, 15);
-    expect(TimetableSheetDraft.of(null, today, dayStartMinute: 7 * 60 + 30).startMinute, 7 * 60 + 30);
-    expect(TimetableSheetDraft.of(null, today, dayStartMinute: 10 * 60).weekday, today.weekday);
+    final course = TimetableCourseDraft(currency: 'EUR', locale: 'en');
+    expect(TimetableSheetDraft.of(null, today, dayStartMinute: 7 * 60 + 30, course: course).startMinute, 7 * 60 + 30);
+    expect(TimetableSheetDraft.of(null, today, dayStartMinute: 10 * 60, course: course).weekday, today.weekday);
   });
 
   test('the bounds are the server\'s, named once, and said with their numbers', () {

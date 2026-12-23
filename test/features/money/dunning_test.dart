@@ -154,8 +154,13 @@ void main() {
     await openInvoice(tester, invoice.id);
     expect(
       tester.widget(find.byKey(const ValueKey('invoice-page-remind'))),
+      isA<OutlinedButton>(),
+      reason: 'the due reminder comes second',
+    );
+    expect(
+      tester.widget(find.byKey(const ValueKey('invoice-page-receive'))),
       isA<KitActionButton>(),
-      reason: 'the due reminder is the expected move',
+      reason: 'the payment comes first',
     );
     expect(find.text('Share reminder 1'), findsOneWidget);
 

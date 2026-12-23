@@ -164,7 +164,7 @@ select throws_ok(format('update public.invoices set payment_method = ''card'' wh
   'DKI04', null, 'a method is never written on an issued invoice');
 select throws_ok(format('update public.invoices set payment_method = null where id = %L', current_setting('i.amended')),
   'DKI04', null, 'nor taken from it');
-select throws_ok(format('insert into public.standalone_invoice_drafts (workspace_id, subject_member_id, service_date, due_on, lines, payment_method) values (%L, %L, pg_temp.today(), pg_temp.today(), ''[]''::jsonb, ''cheque'')',
+select throws_ok(format('insert into public.standalone_invoice_drafts (workspace_id, subject_member_id, service_date, due_on, lines, payment_method) values (%L, %L, pg_temp.today(), pg_temp.today(), ''[]''::jsonb, ''barter'')',
   pg_temp.u(101), current_setting('pm.a')), '23514', null, 'a draft takes no word outside the list');
 select is((select count(*)::int from pg_constraint where conname = 'invoices_payment_method_check'
             and conrelid = 'public.invoices'::regclass and pg_get_constraintdef(oid) like '%payment_method_ids()%'), 1,

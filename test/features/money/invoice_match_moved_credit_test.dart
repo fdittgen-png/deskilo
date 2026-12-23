@@ -135,7 +135,7 @@ void main() {
 
     expect(
       find.text(
-        'This payment was moved to another member, so it cannot pay this '
+        'This payment was moved to another customer, so it cannot pay this '
         'invoice. Reload and choose another.',
       ),
       findsOneWidget,

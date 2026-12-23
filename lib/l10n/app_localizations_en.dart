@@ -2219,8 +2219,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count class places open, $amount',
-      one: '$count class place open, $amount',
+      other: '$count class or course places open, $amount',
+      one: '$count class or course place open, $amount',
     );
     return '$_temp0';
   }
@@ -11190,6 +11190,170 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String countryUnsupportedRecovery(String code) {
     return 'This workspace\'s country ($code) needs a newer version of the app. The details that depend on it are not offered: please update the app.';
+  }
+
+  @override
+  String get courseAsk => 'Ask for the course';
+
+  @override
+  String get courseAskNote =>
+      'The business accepts or declines your request. Once it is accepted, you have a place on every date.';
+
+  @override
+  String get courseBook => 'Book the course';
+
+  @override
+  String courseBookFor(String amount) {
+    return 'Book the course: $amount';
+  }
+
+  @override
+  String get courseBooked => 'The course is booked.';
+
+  @override
+  String get courseCancel => 'Cancel the course';
+
+  @override
+  String courseCancelBody(String course) {
+    return 'Every date still to come of $course is given up.';
+  }
+
+  @override
+  String get courseCancelInTime => 'Nothing is owed for it.';
+
+  @override
+  String courseCancelLate(String amount) {
+    return 'By the rules of the business, the amount of $amount may stay owed. Once the course has begun, it stays owed.';
+  }
+
+  @override
+  String courseCancelLatePaid(String amount) {
+    return 'By the rules of the business, the $amount paid may stay with it. Once the course has begun, they stay with it.';
+  }
+
+  @override
+  String courseCancelPassed(String date) {
+    return 'The time to cancel and owe nothing ended: $date.';
+  }
+
+  @override
+  String courseCancelUntil(String date) {
+    return 'Until $date the course can be cancelled and nothing is owed.';
+  }
+
+  @override
+  String get courseCancelled => 'The course is cancelled.';
+
+  @override
+  String get courseCancelledCredit =>
+      'The course is cancelled. The business still has to give back what was paid.';
+
+  @override
+  String get courseCancelledKept =>
+      'The course is cancelled. What was paid stays with the business.';
+
+  @override
+  String get courseCancelledNothing =>
+      'The course is cancelled. Nothing is owed for it.';
+
+  @override
+  String courseCancelledOpen(String amount) {
+    return 'The course is cancelled. $amount stays open until it is settled at the desk.';
+  }
+
+  @override
+  String get courseCovered =>
+      'What was paid for single dates covers the course. Nothing more is owed.';
+
+  @override
+  String courseDatesToCome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dates to come',
+      one: '$count date to come',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String courseDeducted(String amount) {
+    return 'Paid already for single dates: $amount';
+  }
+
+  @override
+  String get courseEvening =>
+      'Only this date is given up. The amount of the course does not change.';
+
+  @override
+  String courseForClient(String name) {
+    return 'For $name';
+  }
+
+  @override
+  String get courseFormOccurrences => 'Number of sessions';
+
+  @override
+  String get courseFormPrice => 'Price of this course';
+
+  @override
+  String get courseFormPriceFree =>
+      'For the whole course. Left empty, it costs nothing, as its service does.';
+
+  @override
+  String courseFormPriceHelper(String price) {
+    return 'For the whole course. Left empty, it costs $price, the price of the service.';
+  }
+
+  @override
+  String get courseFormTitle => 'Title of the course';
+
+  @override
+  String get courseFormTitleMissing => 'Give the course a title.';
+
+  @override
+  String get courseFree => 'This course costs nothing.';
+
+  @override
+  String get courseGivenUp => 'Cancelled, with an open amount';
+
+  @override
+  String get courseJoined => 'There is a place in this course already.';
+
+  @override
+  String get courseKeep => 'Keep the course';
+
+  @override
+  String get courseLook => 'See the course';
+
+  @override
+  String courseNext(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String get courseNoneToCome => 'This course has no dates to come.';
+
+  @override
+  String courseOpen(String amount) {
+    return '$amount open';
+  }
+
+  @override
+  String courseOwed(String amount) {
+    return 'Then owed: $amount';
+  }
+
+  @override
+  String get courseOwedNote =>
+      'The amount is owed to the business and stays open until it is settled at the desk.';
+
+  @override
+  String get coursePaid => 'Paid';
+
+  @override
+  String coursePriceLine(String amount) {
+    return 'Price of the course: $amount';
   }
 
   @override
@@ -24025,7 +24189,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoiceMatchCreditMoved =>
-      'This payment was moved to another member, so it cannot pay this invoice. Reload and choose another.';
+      'This payment was moved to another customer, so it cannot pay this invoice. Reload and choose another.';
 
   @override
   String get invoiceMatchCreditNote => 'Create a credit note for the excess';
@@ -24045,7 +24209,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String invoiceMatchOver(String excess) {
-    return 'The member paid $excess more.';
+    return 'The customer paid $excess more.';
   }
 
   @override
@@ -24061,7 +24225,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String invoiceMatchUnder(String missing) {
-    return 'The member paid $missing less — accepting requires a note.';
+    return 'The customer paid $missing less — accepting requires a note.';
   }
 
   @override
@@ -24689,6 +24853,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoicePageWhatHappened => 'What happened';
+
+  @override
+  String get invoicePaymentAmount => 'Amount';
+
+  @override
+  String invoicePaymentCredit(String amount) {
+    return '$amount stays as a credit of the customer';
+  }
+
+  @override
+  String get invoicePaymentDay => 'Day';
+
+  @override
+  String get invoicePaymentDayRange => 'Choose a day up to today.';
+
+  @override
+  String invoicePaymentLeaves(String amount) {
+    return '$amount stays due';
+  }
+
+  @override
+  String get invoicePaymentNote => 'Note (optional)';
+
+  @override
+  String get invoicePaymentPaysAll => 'The invoice is paid';
+
+  @override
+  String get invoicePaymentReceived => 'Payment received';
+
+  @override
+  String get invoicePaymentRecorded => 'Payment recorded';
+
+  @override
+  String get invoicePaymentRefused => 'The payment was not recorded.';
+
+  @override
+  String invoicePaymentTitle(String number) {
+    return 'Payment received on $number';
+  }
+
+  @override
+  String get invoicePaymentUnknown =>
+      'The answer did not arrive, so this payment may already be recorded. Save it again as it is: it is recorded only once.';
+
+  @override
+  String get invoicePaymentWaits =>
+      'The payment is recorded and waits: a second person must still confirm it.';
+
+  @override
+  String get invoicePaymentWay => 'How it was paid';
 
   @override
   String get invoicePdfActivity => 'Bookings & payments';
@@ -34306,6 +34520,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paymentMethodCash => 'Cash';
 
   @override
+  String get paymentMethodCheque => 'Cheque';
+
+  @override
   String get paymentMethodLydia => 'Lydia';
 
   @override
@@ -39961,6 +40178,95 @@ class AppLocalizationsEn extends AppLocalizations {
       'This operation is not supported for your country under the case you declared in the settings: nothing was numbered and nothing was taken.';
 
   @override
+  String refusalCourseDateFull(String date) {
+    return '$date is full. A course is booked when every date has a place.';
+  }
+
+  @override
+  String get refusalCourseHeld =>
+      'More sessions than that were held or are booked already.';
+
+  @override
+  String refusalCourseHeldCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions were held or are booked already',
+      one: '1 session was held or is booked already',
+    );
+    return '$_temp0: the course has at least as many.';
+  }
+
+  @override
+  String get refusalCourseMalformed =>
+      'The course could not be read. Open the form again.';
+
+  @override
+  String get refusalCourseNoPass =>
+      'A course is settled by an invoice, not by a pass.';
+
+  @override
+  String get refusalCourseNotOffered =>
+      'This service is not offered as a course.';
+
+  @override
+  String refusalCourseOccurrences(int min, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max sessions',
+      one: '$max session',
+    );
+    return 'A course has from $min to $_temp0.';
+  }
+
+  @override
+  String refusalCourseOfferGone(String date) {
+    return 'The place held for you on $date is no longer held.';
+  }
+
+  @override
+  String refusalCourseOnly(String course) {
+    return 'This session is booked with the course: $course.';
+  }
+
+  @override
+  String get refusalCourseOnlyUnnamed =>
+      'A session of a course is booked with the course.';
+
+  @override
+  String get refusalCoursePrice =>
+      'Write the price as an amount, or leave it empty.';
+
+  @override
+  String get refusalCoursePriceChanged =>
+      'The price of this course has changed. Look at it again, then book.';
+
+  @override
+  String refusalCoursePriceNow(String price) {
+    return 'This course costs $price now. Look at it again, then book.';
+  }
+
+  @override
+  String get refusalCoursePurchaseRunning =>
+      'One date of this course is being paid online. Try again in a few minutes.';
+
+  @override
+  String refusalCourseTitle(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max characters',
+      one: '$max character',
+    );
+    return 'A course has a title of at most $_temp0.';
+  }
+
+  @override
+  String get refusalCourseUnknown =>
+      'This service has no such course. Read the timetable again.';
+
+  @override
   String refusalCreditAlreadyUsed(String number) {
     return 'This payment cannot be rejected: the credit it left already pays invoice $number. Undo that first.';
   }
@@ -40178,7 +40484,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refusalSessionCourseSeriesRequired =>
-      'A course is put on the timetable as its series.';
+      'A course needs its title and its number of sessions.';
 
   @override
   String refusalSessionDepositPending(int n) {
@@ -43428,6 +43734,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String rosterCharged(String person, String number, String amount) {
     return '$person: invoice $number issued, $amount.';
   }
+
+  @override
+  String rosterCourseCannotInvoice(String what) {
+    return 'This course cannot be invoiced yet. Missing: $what.';
+  }
+
+  @override
+  String get rosterCourseCharge => 'Charge this course';
+
+  @override
+  String rosterCourseOpen(String course, String price) {
+    return 'Course: $course · $price open for the whole course';
+  }
+
+  @override
+  String get rosterCourseOwedTitle => 'Cancelled courses, still open';
+
+  @override
+  String rosterCoursePaid(String course, String paid) {
+    return 'Course: $course · $paid';
+  }
+
+  @override
+  String get rosterCourseSettleLost =>
+      'The answer did not arrive: it is not known whether this course is paid. Trying again is safe, nothing is charged twice.';
 
   @override
   String rosterOpenNoPass(String price) {
@@ -62419,7 +62750,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wizardCloseHint =>
-      'A member with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.';
+      'A customer with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.';
 
   @override
   String get wizardCloseNone => 'Nothing to regroup, write off or refund.';
@@ -62462,7 +62793,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wizardMatchHint =>
-      'An invoice is paid once a real payment is matched to it. Rows with credit on the member\'s account are ready.';
+      'An invoice is paid once a real payment is matched to it. Rows with credit on the customer\'s account are ready.';
 
   @override
   String get wizardMatchNoCredit => 'No payment on the account yet';

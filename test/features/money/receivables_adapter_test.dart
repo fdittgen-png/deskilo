@@ -73,11 +73,13 @@ ReceivablesReader _reader({
   Map<String, ({int count, DateTime last})> reminders = const {},
   Map<String, InvoiceTransmission> transmissions = const {},
   Set<String> held = const {},
+  bool Function(String eventId)? mayDecide,
 }) => ReceivablesReader(
   matches: {'inv-1': ?match},
   reminders: reminders,
   transmissions: transmissions,
   held: held,
+  mayDecide: mayDecide,
   rules: const DunningRules(),
   now: _now,
   dayOf: (d) => DateTime(d.year, d.month, d.day),
@@ -123,6 +125,37 @@ void main() {
       expect(r.declaredOn, DateTime(2026, 11, 3));
     },
   );
+
+  test('a waiting payment is declared only for who may decide it; it waits for everybody else', () {
+    final asked = <String>[];
+    Receivable readBy({required bool decides}) => _reader(
+      events: [_payment()],
+      mayDecide: (id) {
+        asked.add(id);
+        return decides;
+      },
+    ).read([_invoice()]).single;
+    final today = DateTime(2026, 11, 10);
+
+    final decider = readBy(decides: true);
+    expect(decider.declaredEventId, 'e1');
+    expect(decider.awaitingSecondApproval, isFalse);
+    expect(actionOf(decider, today, ReminderMode.byHand), InvoiceAction.confirmPayment);
+
+    final other = readBy(decides: false);
+    expect(other.paymentDeclared, isFalse);
+    expect(other.declaredEventId, isNull);
+    expect(other.awaitingSecondApproval, isTrue);
+    expect(invoiceStatusOf(other, today).kind, InvoiceStatusKind.awaitingSecondApproval);
+    expect(pageActionsOf(other, today, ReminderMode.byHand, mayIssue: true), isEmpty);
+    expect(asked, ['e1', 'e1'], reason: 'the waiting payment itself is asked about');
+  });
+
+  test('a payment recorded for the customer is not theirs to decide here, whoever reads', () {
+    final r = _reader(events: [_payment(actor: 'admin-2')], mayDecide: (_) => true).read([_invoice()]).single;
+    expect(r.awaitingCustomerConfirmation, isTrue);
+    expect(r.paymentDeclared, isFalse);
+  });
 
   test('a payment an administrator recorded waits for the customer', () {
     final r = _read(events: [_payment(actor: 'admin-2')]);

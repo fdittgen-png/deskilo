@@ -34,6 +34,8 @@ enum SessionRosterRefusal {
   settled('settled'),
   nothingOpen('nothing_open'),
   purchaseRunning('purchase_running'),
+  // a place of a course, which no pass pays (the detail names the course)
+  courseNoPass('course_no_pass'),
   refused('');
 
   const SessionRosterRefusal(this.wire);
