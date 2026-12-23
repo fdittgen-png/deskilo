@@ -195,7 +195,6 @@ String bankCsvDateExample(BankCsvDatePattern p) => switch (p) {
   BankCsvDatePattern.monthDayYearSlash => '01/31/2026',
 };
 
-/// Who paid [line]: the name the lists show, else the one the server wrote with the line; whoever has neither is said to
 /// The credit note a movement out paid back; when more is still to pay back, also which part of it the movement was.
 String _refundLabel(
   AppLocalizations l10n,
@@ -211,6 +210,7 @@ String _refundLabel(
   };
 }
 
+/// Who paid [line]: the name the lists show, else the one the server wrote with the line; whoever has neither is said to
 /// have no name. A recording has replaced both before they come here.
 String bankPayerName(AppLocalizations l10n, StoredBankLine line, Map<String, String> names) {
   final shown = names[line.paymentMemberId] ?? '';
