@@ -160,7 +160,7 @@ class TillCard extends ConsumerWidget {
         mayCloseAnyway: canManage,
         sendUnsent: offline == null
             ? null
-            : () async {
+            : (ref) async {
                 await offline.sync(
                   ref.read(tillOfflinePortProvider),
                   workspaceId: workspaceId,

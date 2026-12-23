@@ -336,17 +336,18 @@ class MoneyOnlinePayment {
 
   /// Opens the configuration of the business the payment is OF: that business
   /// is entered first (its host, as Open does); one that cannot be entered is
-  /// said, with a way to try again.
-  Future<void> _configure(_PaymentTarget payment) async {
+  /// said, with a way to try again. It stands on [host]: the page that asked may
+  /// be built again while the diagnostics are open.
+  static Future<void> _configure(_PaymentTarget payment, NavigatorState host) async {
     final open = payment.open;
     if (open != null && !await open()) {
-      if (_context.mounted) {
-        showFinanceHostUnavailable(_context, payment.businessName, opening: true,
-            retry: () => unawaited(_configure(payment)));
+      if (host.mounted) {
+        showFinanceHostUnavailable(host.context, payment.businessName, opening: true,
+            retry: () => unawaited(_configure(payment, host)));
       }
       return;
     }
-    if (_context.mounted) unawaited(_context.push(Routes.paymentConfig));
+    if (host.mounted) unawaited(host.context.push(Routes.paymentConfig));
   }
 
   /// Owner/admin diagnostics when online payments cannot run: names the
@@ -373,12 +374,13 @@ class MoneyOnlinePayment {
         if (entry.value.isNotEmpty)
           l10n.labelWithValue(entry.key, entry.value.join(', ')),
     ];
+    final host = Navigator.of(_context, rootNavigator: true);
     await showAppDialog<void>(
       context: _context,
       builder: (context) => PaymentDiagnosticsDialog(
         lines: lines,
         business: payment.businessName,
-        onConfigure: () => _configure(payment),
+        onConfigure: () => _configure(payment, host),
       ),
     );
   }
