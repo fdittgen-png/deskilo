@@ -43,6 +43,14 @@ void main() {
     expect((r.asksWhichPlace, r.place?.id), (false, 'p-c'));
   });
 
+  test('a scanned place is said by its path, else its name, else its code: never by nothing', () {
+    String said({String name = '', String path = ''}) =>
+        ScannedPlace(id: 'p', code: 'BACK', name: name, kind: 'zone', path: path).title;
+    expect(said(name: 'Back room', path: 'SITE-A › BACK'), 'SITE-A › BACK');
+    expect(said(name: 'Back room'), 'Back room');
+    expect(said(), 'BACK');
+  });
+
   test('the session asks which place and sets none; saying which sets that one as the current place', () async {
     final session = StockScanSession();
     final results = <ScanResult>[];
