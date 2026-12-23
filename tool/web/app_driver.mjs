@@ -542,8 +542,23 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     }
   }
 
-  /** Whether the page shows that it is at work: a spinner that turns. */
-  const busy = async () => await current().locator('[role=progressbar]:not([aria-valuenow])').count() > 0;
+  /**
+   * Whether something turns in the row of the control [words], from its end to the edge of the window: a button that is
+   * at work shows a spinner where its name was. The page has no words and no role for a spinner, so it is looked for as
+   * a person sees it, in pictures of that place that are not all alike.
+   */
+  async function busy(words) {
+    const beside = (await nodes()).filter((n) => n.text === words && n.shown).at(-1);
+    if (!beside) return false;
+    const x = Math.ceil(beside.x + beside.width);
+    const clip = { x, y: Math.floor(beside.y), width: Math.min(160, current().viewportSize().width - x), height: Math.ceil(beside.height) };
+    const first = await current().screenshot({ clip });
+    for (let i = 0; i < 4; i++) {
+      await sleep(170);
+      if (!first.equals(await current().screenshot({ clip }))) return true;
+    }
+    return false;
+  }
 
   /** What the page offers and does not show: under something else, or further down a list. For the same report. */
   const unseen = async () => unseenOf(await nodes());

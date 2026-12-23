@@ -432,6 +432,21 @@ await test('after a choice the driver waits until the list has gone and the form
   assert.equal(now, 'form');
 });
 
+await test('a button at work is known by what turns beside "Cancel", and a page that stands still is not at work', async () => {
+  const clips = [];
+  const page = (turns) => {
+    let n = 0;
+    const one = { evaluate: async () => [node('Cancel', 700, { x: 1270, width: 76, shown: true })], waitForTimeout: async () => {},
+      viewportSize: () => ({ width: 1440, height: 900 }),
+      screenshot: async ({ clip }) => { clips.push(clip); return Buffer.from(turns ? String(n++) : 'still'); } };
+    return appDriver(() => one);
+  };
+  assert.equal(await page(true).busy('Cancel'), true);
+  assert.equal(await page(false).busy('Cancel'), false);
+  assert.equal(await page(true).busy('Close'), false);
+  assert.deepEqual([clips[0].x, clips[0].width], [1346, 94]);
+});
+
 await test('a fault of size is known by its form, its kind and its control; a mark goes with the fault', () => {
   const measured = [{ form: 'New customer', names: ['Close', 'Save'], faults: [{ size: '390x844', kind: 'small', what: 'Close', says: '"Close" is 40 by 40' }] },
     { form: 'New room', names: ['Close'], faults: [{ size: '390x844', kind: 'small', what: 'Close', says: '"Close" is 40 by 40' }] }];

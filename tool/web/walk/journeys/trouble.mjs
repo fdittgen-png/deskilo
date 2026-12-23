@@ -46,7 +46,7 @@ export default {
       // asked twice, soon and late: a page that gives up halfway has stopped by the second time
       for (const after of [2000, 12000]) {
         await app.sleep(Math.max(0, from + after - Date.now()));
-        if (!await app.busy()) throw new Error('the page does not show that it is still saving after ' + after / 1000 + ' s');
+        if (!await app.busy(t('commonCancel'))) throw new Error('the page does not show that it is still saving after ' + after / 1000 + ' s');
         await keeps(app, t);
       }
       await app.see(t('billingCustomerSaveFailed'), { timeout: GIVES_UP });
