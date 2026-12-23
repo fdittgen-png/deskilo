@@ -16,6 +16,9 @@
 -- open is absent. One whose read is refused is absent too and named in 'failed', so it is never taken for nothing. A call
 -- that is cancelled or runs out of time gives no answer at all.
 -- A paused membership, one that has ended and a delegated assistant read nothing.
+--
+-- my_businesses_summary_v1, the figures of the businesses I run, now ends in the same case too: it took a call that ran out
+-- of time for one more business it could not read, and went on.
 
 create or replace function public.my_waiting_v1()
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
@@ -121,5 +124,28 @@ end;
 $fn$;
 revoke execute on function public.my_waiting_v1() from public, anon;
 grant execute on function public.my_waiting_v1() to authenticated;
+
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if p_def is null or (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then return null; end if;
+  return replace(p_def, p_old, p_new);
+end;
+$f$;
+revoke execute on function pg_temp.anchor_replace(text, text, text) from public, anon;
+
+-- a business whose figures are refused is still said as failed; a call that is cancelled ends
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.my_businesses_summary_v1()'::regprocedure),
+    $o$ or sqlstate '57014' then$o$, $n$ then$n$);
+  if v_def is null then
+    raise exception 'my_businesses_summary_v1: its anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
 
 select public.set_deskilo_schema_version(1313);
