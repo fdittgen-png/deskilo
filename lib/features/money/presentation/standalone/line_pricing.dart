@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The configured prices of a quotation's or an order's lines while they are edited: when one is asked for, and what is
+// The configured prices of a quotation's, an order's or an invoice's lines while they are edited: when one is asked for, and what is
 // done with the server's answer. The rules are the server's; the editor only asks again when something the price depends
 // on changes, never replaces a price typed by hand or one the customer accepted unless told to, and says a price it could
-// not read. A standalone invoice has no such pricing: its lines are filled in as before.
+// not read. A standalone invoice asks the same way, for its customer and its service date.
 import 'dart:async';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show textToMinor;
@@ -353,8 +353,7 @@ String _amountText(String decimal, AppFormat format, String currency) =>
     };
 
 /// Under a line's price: the way from a typed or an accepted price to the configured one, and what is wrong with reading
-/// it; nothing at all while the price is the configured one. An invoice line has no configured price, so there only the
-/// problem is said.
+/// it; nothing at all while the price is the configured one.
 class LinePriceNote extends StatelessWidget {
   const LinePriceNote({
     super.key,

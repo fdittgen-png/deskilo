@@ -3271,14 +3271,18 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 
 **Steps**
 
-1. Open **Invoices** and choose **A customer invoice without a month**.
+1. Open **Invoices**, tap **New** and choose **Invoice for goods or services**. The other choice, **Bill of a member’s month**, is for a month of bookings and services; where your business can use only one of them, it opens at once.
 2. Choose the **Customer**. The list shows your billing customers first, then the members; from eight names on you can search it by name or town. **New customer**, the last row, adds one and comes back with it chosen. Name, address and VAT number then stand under the field and again on the checked invoice; **Change** opens the record they come from. Then set the service date and the due date.
-3. Add the lines: a description, a quantity, a unit and a price. Choosing an item from the catalogue is optional, so an ad hoc service can be written in words.
+3. Add the lines: a description, a quantity, a unit and a price. Choosing an item from the catalogue is optional, so an ad hoc service can be written in words. An item brings its price, **The price includes tax** and its rate. Under the price stands where it comes from: **Negotiated price** for this customer, or **List price**.
 4. Choose **Check the invoice**. The preview shows the amounts and the tax exactly as they will be issued, or what is still missing.
 5. Choose **Issue the invoice** to confirm. The invoice is numbered, kept as issued and opened.
 
 **Good to know**
 
+- Another customer or another service date brings the price that holds for them. A price you typed stays, and so does the price of a saved draft. A price that could not be read is said under the price.
+- The VAT rate always shows its figure and where it comes from: the item, the service or the business's usual rate. A business that charges no VAT sees no rate, only the reason in force.
+- The **Unit** list holds the units of your business and, with them, hour, day, week, month, year and flat rate. A new line starts as a piece.
+- The price agreed with a customer is read where the business uses quotes or orders; otherwise the line takes the list price.
 - The same customer field stands on a quote and on an order. Somebody listed as **Customer without a name** has no name yet: choose them, and their record opens so that you can enter it.
 - The invoice has no billing month: a second, separate invoice of the same customer in the same month is its own invoice, and the monthly invoice, if there is one, is untouched.
 - Amounts and tax are always computed by the server, never taken from the screen; the price is in the business's currency.

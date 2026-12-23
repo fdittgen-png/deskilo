@@ -9,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../domain/line_unit.dart';
+import '../domain/standalone_invoice.dart'
+    show lineUnitComposerHour, lineUnitDay, lineUnitFlatRate, lineUnitHour, lineUnitMonth, lineUnitPiece, lineUnitWeek, lineUnitYear;
 import 'pickable_units_provider.dart';
 
 /// What the line is for: it decides the unit a new line starts in.
@@ -17,6 +19,32 @@ enum LineUnitUse { sell, buy, receive }
 /// What a line offers for its item.
 /// [addable]: the business's units the item does not convert from yet (a conversion may be added for one of them).
 typedef LineUnitOffer = ({List<LineUnit> units, String? startUnit, String? inventoryUnit, bool restricted, bool loading, List<LineUnit> addable});
+
+/// The units the app adds to the business's own on a free line, with their UN/ECE codes.
+const _appLineUnits = [
+  LineUnit(code: lineUnitHour, unEceCode: 'HUR'),
+  LineUnit(code: lineUnitDay, unEceCode: 'DAY'),
+  LineUnit(code: lineUnitWeek, unEceCode: 'WEE'),
+  LineUnit(code: lineUnitMonth, unEceCode: 'MON'),
+  LineUnit(code: lineUnitYear, unEceCode: 'ANN'),
+  LineUnit(code: lineUnitFlatRate, unEceCode: 'LS'),
+];
+
+/// The one list of units of a free line: the piece, the [business]'s own, those of the app it has none for, and the
+/// unit [stored] with the line. A line stored in the hour of before is not offered the business's hour beside it.
+List<LineUnit> freeLineUnits({required List<LineUnit> business, LineUnit? stored}) {
+  final listed = [
+    if (!business.any((u) => u.code == lineUnitPiece)) const LineUnit(code: lineUnitPiece, unEceCode: 'C62'),
+    ...business,
+    for (final own in _appLineUnits)
+      if (!business.any((u) => u.code == own.code || u.unEceCode == own.unEceCode)) own,
+  ];
+  return [
+    for (final u in listed)
+      if (u.code != lineUnitHour || stored?.code != lineUnitComposerHour) u,
+    if (stored != null && !listed.any((u) => u.code == stored.code)) stored,
+  ];
+}
 
 /// The rule, over what was read: [item] is what the stock answers for the item (null: no item, or one without stock management),
 /// [business] the business's units and [builtIn] the units a free line always offers.
@@ -47,7 +75,8 @@ LineUnitOffer offerLineUnits({
   return (
     units: [
       for (final u in [...builtIn, ...business])
-        if (seen.add(u.code)) u,
+        // the hour of before stands for the business's own on the line stored with it
+        if ((u.code != lineUnitHour || !builtIn.any((b) => b.code == lineUnitComposerHour)) && seen.add(u.code)) u,
     ],
     startUnit: null,
     inventoryUnit: null,
