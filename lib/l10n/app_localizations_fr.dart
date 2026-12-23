@@ -53784,6 +53784,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Tout comptabiliser',
       one: 'Comptabiliser',
+      zero: 'Tout comptabiliser',
     );
     return '$_temp0';
   }
@@ -53800,6 +53801,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Tout abandonner',
       one: 'Abandonner',
+      zero: 'Tout abandonner',
     );
     return '$_temp0';
   }

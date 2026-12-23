@@ -29,7 +29,7 @@
       }
     }
   },
-  "stuckDecisionsBook": "{count, plural, =1{Comptabiliser} other{Tout comptabiliser}}",
+  "stuckDecisionsBook": "{count, plural, =0{Tout comptabiliser} one{Comptabiliser} other{Tout comptabiliser}}",
   "@stuckDecisionsBook": {
     "description": "members: button, books what was never booked for one person",
     "placeholders": {
@@ -38,7 +38,7 @@
       }
     }
   },
-  "stuckDecisionsDrop": "{count, plural, =1{Abandonner} other{Tout abandonner}}",
+  "stuckDecisionsDrop": "{count, plural, =0{Tout abandonner} one{Abandonner} other{Tout abandonner}}",
   "@stuckDecisionsDrop": {
     "description": "members: button, drops what was never booked for one person",
     "placeholders": {
