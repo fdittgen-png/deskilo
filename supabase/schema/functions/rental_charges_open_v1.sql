@@ -17,7 +17,7 @@ begin
              'place', public.reservation_charge_place_day(c) ->> 'place',
              'starts_at', r.starts_at, 'ends_at', r.ends_at,
              'unit', c.unit, 'units', c.units, 'unit_fee_cents', c.unit_fee_cents, 'amount_cents', c.amount_cents,
-             'vat_percent', c.vat_percent, 'currency', w.currency_code)
+             'vat_percent', trim_scale(c.vat_percent), 'currency', w.currency_code)
              order by r.starts_at, c.id)
       from public.reservation_charges c
       join public.members m on m.id = c.member_id and m.status = 'customer'

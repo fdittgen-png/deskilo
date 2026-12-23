@@ -5,7 +5,7 @@
 -- customer's statement at 0.00, one that a month's invoice took keeps its credit. An invoiced rental is cancelled without a
 -- credit, is not moved, reads as on its invoice until its line is credited, and is not offered again after a void.
 begin;
-select plan(45);
+select plan(44);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00005467' || lpad(n::text, 4, '0'))::uuid;
@@ -17,7 +17,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address)
 select pg_temp.u(w.id), w.name, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(w.owner),
-       '{"invoicing": true, "standaloneInvoicing": true, "placeBooking": true, "billingCustomers": true, "spaceRental": true}',
+       '{"invoicing": true, "standaloneInvoicing": true, "invoiceCreditNotes": true, "placeBooking": true, "billingCustomers": true, "spaceRental": true}',
        'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
        '4 avenue de Castelnau, 34120 Pézenas'
   from (values (101, 'Rental invoice', 1), (102, 'Other', 4)) w(id, name, owner);
@@ -197,9 +197,9 @@ select is(pg_temp.credits(401), 0, 'without a credit in the ledger');
 select is(pg_temp.due(211), 12000::bigint, 'the customer still owes the invoice');
 select is((select array[(x ->> 'cancelled')::boolean, (x ->> 'credited')::boolean] from pg_temp.invoiced(401) x), array[true, false],
   'the rental reads as cancelled and on its invoice');
-select is(left(pg_temp.q(1, format('select public.issue_invoice_credit_note_v1(%L, %L, %L, %L::jsonb)::text', pg_temp.u(101),
+select is(regexp_replace(pg_temp.q(1, format('select public.issue_invoice_credit_note_v1(%L, %L, %L, %L::jsonb)::text', pg_temp.u(101),
   (select id from pg_temp.inv()), pg_temp.u(503),
-  jsonb_build_array(jsonb_build_object('line_id', pg_temp.invoiced(401) ->> 'line_id', 'quantity', '2')))), 1), '{',
+  jsonb_build_array(jsonb_build_object('line_id', pg_temp.invoiced(401) ->> 'line_id', 'quantity', '2')))), '^\{.*', '{'), '{',
   'its line alone is credited');
 select is(pg_temp.due(211), 7200::bigint, 'the invoice of 120.00 has 72.00 left');
 select is((select array[(x ->> 'cancelled')::boolean, (x ->> 'credited')::boolean] from pg_temp.invoiced(401) x), array[true, true],
@@ -243,7 +243,5 @@ select is((select pg_temp.due(203) - due from m), -4800::bigint, 'a member''s ca
 select is((select count(*)::int from public.customer_statement_items_keyed(pg_temp.u(101), pg_temp.u(203), now() + interval '1 day') k,
             jsonb_each(k) e where e.value ->> 'kind' = 'credit'), 1, 'and the keyed reading names it as well');
 
-select diag('MONTH ' || (select string_agg(l::text, ' | ') from jsonb_array_elements(public.invoice_lines_for(pg_temp.u(211), '2027-06', 'full')) l));
-select diag('MINV ' || (select id from m));
 select * from finish();
 rollback;

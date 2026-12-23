@@ -28,7 +28,7 @@ begin
     'unit_price', round(p_charge.unit_fee_cents / 10::numeric ^ v_digits, v_digits)::text,
     'base_quantity', '1',
     -- a rental is charged with its VAT inside
-    'basis', 'gross', 'supply', 'property', 'vat_percent', p_charge.vat_percent,
+    'basis', 'gross', 'supply', 'property', 'vat_percent', trim_scale(p_charge.vat_percent),
     'text', jsonb_build_object('kind', 'rental', 'version', 1, 'values', jsonb_build_object(
       'place', coalesce(v_place, ''), 'from', to_char(v_from, 'YYYY-MM-DD"T"HH24:MI'), 'until', to_char(v_until, 'YYYY-MM-DD"T"HH24:MI'))));
 end

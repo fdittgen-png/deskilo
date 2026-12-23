@@ -6275,10 +6275,10 @@ routine public.remove_database_admin(p_target uuid) -> jsonb | function | define
 routine public.rename_administrator_role(p_workspace_id uuid, p_names jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:43ea7b4c414c
 routine public.rename_organisation(p_organisation uuid, p_name text) -> void | function | definer | volatile | exec:authenticated,service_role | body:628f397c744c
 routine public.rental_charge_invoiced_refuse(p_charge reservation_charges, p_invoice uuid) -> void | function | definer | stable | exec:service_role | body:34f912ca5f6a
-routine public.rental_charge_line(p_line jsonb, p_charge reservation_charges) -> jsonb | function | definer | stable | exec:service_role | body:8c04a86f7a65
+routine public.rental_charge_line(p_line jsonb, p_charge reservation_charges) -> jsonb | function | definer | stable | exec:service_role | body:371d0d9492a5
 routine public.rental_charge_lines(p_workspace_id uuid, p_member_id uuid, p_lines jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:1abbd2ba1a44
 routine public.rental_charges_invoiced_v1(p_workspace_id uuid, p_reservation_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d7fe59433213
-routine public.rental_charges_open_v1(p_workspace_id uuid, p_member_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:41ea2ccd0e3c
+routine public.rental_charges_open_v1(p_workspace_id uuid, p_member_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:80e9eb161332
 routine public.reopen_bank_line_v1(p_line_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6a8410fbe10c
 routine public.reopen_book_period_v1(p_workspace_id uuid, p_period_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:827c5e7a01c3
 routine public.reorder_levels(p_workspace_id uuid, p_level_ids uuid[], p_expected uuid[]) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:99f01185617c
