@@ -106,6 +106,64 @@ await test('a refused call is kept with what the server says, and counts as open
   assert.deepEqual([owner.calls[0].path, owner.calls[0].says], ['/rest/v1/rpc/book', 'the seat is taken']);
 });
 
+/** A person on a page that calls what [answer] is told of; [route] is what Playwright hands over for a call. */
+async function meeting(act) {
+  const owner = someone({});
+  const on = {};
+  let staged = null;
+  owner.listen({
+    on: (event, listener) => { on[event] = listener; },
+    route: async (which, answer) => { staged = { which, answer }; },
+    unroute: async () => { staged = null; },
+  }, 'http://127.0.0.1:1');
+  /** One call of the page: what is routed answers it, else the server with [status]. */
+  const call = async (name, status = 200) => {
+    const url = 'http://127.0.0.1:1/rest/v1/rpc/' + name;
+    const request = { url: () => url, method: () => 'POST' };
+    on.request(request);
+    let answered = { status };
+    if (staged?.which(new URL(url))) {
+      await staged.answer({ request: () => request, fetch: async () => ({ status }), fulfill: async (a) => { answered = a.response ?? a; } });
+    }
+    await on.response({ request: () => request, status: () => answered.status, text: async () => answered.body ?? '' });
+    return answered.status;
+  };
+  return act(owner, call);
+}
+
+await test('a call that is refused on purpose is no fault; any other answer of 503 is, also of the same call later', () =>
+  meeting(async (owner, call) => {
+    await owner.step('saves', async () => {
+      const away = await owner.meet(/rpc\/save$/, { status: 503 });
+      assert.equal(await call('save'), 503);
+      assert.equal(await call('read'), 200);
+      await away.over();
+    });
+    await assert.rejects(owner.step('saves again', () => call('save', 503)), /rpc\/save answered 503/);
+    await assert.rejects(owner.step('saves', async () => {
+      const away = await owner.meet(/rpc\/save$/, { status: 503 });
+      await call('save');
+      await call('read', 503);
+      await away.over();
+    }), { message: 'owner saves: POST /rest/v1/rpc/read answered 503' });
+  }));
+
+await test('an answer that is late on purpose is the one of the server, and a fault that nothing met is told', () =>
+  meeting(async (owner, call) => {
+    const slow = await owner.meet(/rpc\/save$/, { late: 60 });
+    const from = Date.now();
+    assert.equal(await call('save', 201), 201);
+    assert.ok(Date.now() - from >= 55);
+    await slow.over();
+    await assert.rejects((await owner.meet(/rpc\/save$/, { late: 1 })).over(), /no call to .* was made/);
+  }));
+
+await test('a wrong figure is kept as what was expected and what was seen, for the table of the night', async () => {
+  const owner = someone({ amount: async () => 100 });
+  await assert.rejects(owner.expectAmount('Total', 200), { step: 'reads "Total"', expected: '2.00', seen: '1.00' });
+  await assert.rejects(owner.step('books', () => { throw new Error('no seat'); }), { expected: undefined, seen: 'no seat' });
+});
+
 await test('after a reload the business is entered only when the page is not in it already', async () => {
   const t = (key) => key;
   const page = (words) => {

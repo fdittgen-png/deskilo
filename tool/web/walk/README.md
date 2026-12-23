@@ -50,6 +50,10 @@ export default {
 };
 ```
 
+To see what the app does when the server fails, a step asks for it: `const away = await seller.meet(/rpc\/save$/, { status:
+503 })` refuses that call, `{ late: 30000 }` answers it 30 seconds late, and `await away.over()` ends it. Only these calls
+are no fault of the step (`journeys/trouble.mjs`).
+
 - `t(key, {name: value})` gives the English words of the app (`lib/l10n/app_en.arb`).
 - A control that cannot be found has no accessible name. That is a fault of the app: file it, add no test id.
 - `t` also fills in a plural: `t('deskCustomersSessionsLeft', { name: 'Pass', left: 9 })`.
