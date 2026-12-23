@@ -11,7 +11,6 @@ import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/presentation/invoicing/customer_page.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoicing_home.dart';
-import 'package:deskilo/features/money/presentation/invoicing/invoicing_home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
