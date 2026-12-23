@@ -64031,6 +64031,30 @@ abstract class AppLocalizations {
   /// **'The cancelled rentals that are still on an invoice could not be read.'**
   String get rentalsCancelledUnread;
 
+  /// Note above the lines of a new invoice that was opened for named rentals: how many of them can no longer be invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One rental is missing here: it was invoiced or cancelled in the meantime.} other{{count} rentals are missing here: they were invoiced or cancelled in the meantime.}}'**
+  String rentalsGone(int count);
+
+  /// Note above the lines of a new invoice that was opened for a customer's rentals: none is left, so the invoice is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No rental is waiting for an invoice any more: they were invoiced or cancelled in the meantime.'**
+  String get rentalsNoneLeft;
+
+  /// Box above the lines of a new invoice, ticked: puts the customer's rentals that no invoice has taken yet on this one. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{amount} not invoiced yet (1 rental): take over} other{{amount} not invoiced yet ({count} rentals): take over}}'**
+  String rentalsTakeOver(int count, String amount);
+
+  /// On a new invoice, above a Try again button: the rentals of the customer could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The rentals that are not invoiced yet could not be read.'**
+  String get rentalsToInvoiceUnread;
+
   /// Shown as a text in invoices screen (money).
   ///
   /// In en, this message translates to:

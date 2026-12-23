@@ -41312,6 +41312,37 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se han podido leer los alquileres cancelados que siguen en una factura.';
 
   @override
+  String rentalsGone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Faltan $count alquileres: se han facturado o cancelado entretanto.',
+      one: 'Falta un alquiler: se ha facturado o cancelado entretanto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsNoneLeft =>
+      'Ya no hay ningún alquiler pendiente de factura: se han facturado o cancelado entretanto.';
+
+  @override
+  String rentalsTakeOver(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$amount aún sin facturar ($count alquileres): incluir',
+      one: '$amount aún sin facturar (1 alquiler): incluir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsToInvoiceUnread =>
+      'No se han podido leer los alquileres aún sin facturar.';
+
+  @override
   String get repartitionAction => 'Repartir un gasto';
 
   @override

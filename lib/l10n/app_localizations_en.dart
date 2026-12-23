@@ -41032,6 +41032,37 @@ class AppLocalizationsEn extends AppLocalizations {
       'The cancelled rentals that are still on an invoice could not be read.';
 
   @override
+  String rentalsGone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count rentals are missing here: they were invoiced or cancelled in the meantime.',
+      one: 'One rental is missing here: it was invoiced or cancelled in the meantime.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsNoneLeft =>
+      'No rental is waiting for an invoice any more: they were invoiced or cancelled in the meantime.';
+
+  @override
+  String rentalsTakeOver(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$amount not invoiced yet ($count rentals): take over',
+      one: '$amount not invoiced yet (1 rental): take over',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsToInvoiceUnread =>
+      'The rentals that are not invoiced yet could not be read.';
+
+  @override
   String get repartitionAction => 'Distribute an expense';
 
   @override

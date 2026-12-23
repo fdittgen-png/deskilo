@@ -54034,6 +54034,35 @@
   "@rentalsCancelledUnread": {
     "description": "List of rentals: shown with a Try again button when the cancelled rentals on an invoice could not be read"
   },
+  "rentalsGone": "{count, plural, one{One rental is missing here: it was invoiced or cancelled in the meantime.} other{{count} rentals are missing here: they were invoiced or cancelled in the meantime.}}",
+  "@rentalsGone": {
+    "description": "Note above the lines of a new invoice that was opened for named rentals: how many of them can no longer be invoiced",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rentalsNoneLeft": "No rental is waiting for an invoice any more: they were invoiced or cancelled in the meantime.",
+  "@rentalsNoneLeft": {
+    "description": "Note above the lines of a new invoice that was opened for a customer's rentals: none is left, so the invoice is empty"
+  },
+  "rentalsTakeOver": "{count, plural, one{{amount} not invoiced yet (1 rental): take over} other{{amount} not invoiced yet ({count} rentals): take over}}",
+  "@rentalsTakeOver": {
+    "description": "Box above the lines of a new invoice, ticked: puts the customer's rentals that no invoice has taken yet on this one. The amount arrives formatted, with its currency",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalsToInvoiceUnread": "The rentals that are not invoiced yet could not be read.",
+  "@rentalsToInvoiceUnread": {
+    "description": "On a new invoice, above a Try again button: the rentals of the customer could not be read"
+  },
   "repartitionAction": "Distribute an expense",
   "@repartitionAction": {
     "description": "Shown as a text in invoices screen (money)."

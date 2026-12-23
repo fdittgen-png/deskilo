@@ -41450,6 +41450,38 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die stornierten Vermietungen, die noch auf einer Rechnung stehen, konnten nicht gelesen werden.';
 
   @override
+  String rentalsGone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Vermietungen fehlen hier: Sie wurden inzwischen in Rechnung gestellt oder storniert.',
+      one: 'Eine Vermietung fehlt hier: Sie wurde inzwischen in Rechnung gestellt oder storniert.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsNoneLeft =>
+      'Keine Vermietung wartet mehr auf eine Rechnung: Sie wurden inzwischen in Rechnung gestellt oder storniert.';
+
+  @override
+  String rentalsTakeOver(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$amount noch nicht in Rechnung gestellt ($count Vermietungen): übernehmen',
+      one: '$amount noch nicht in Rechnung gestellt (1 Vermietung): übernehmen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsToInvoiceUnread =>
+      'Die noch nicht in Rechnung gestellten Vermietungen konnten nicht gelesen werden.';
+
+  @override
   String get repartitionAction => 'Ausgabe verteilen';
 
   @override
