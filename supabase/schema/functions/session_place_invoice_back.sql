@@ -7,10 +7,9 @@ CREATE OR REPLACE FUNCTION public.session_place_invoice_back(p_workspace_id uuid
  SET search_path TO 'public'
 AS $function$
 declare
-  v_invoice public.invoices;
-  v_actor public.members;
+  v_invoice uuid;
 begin
-  select i.* into v_invoice from public.session_bookings b join public.invoices i on i.id = b.paid_ref
+  select i.id into v_invoice from public.session_bookings b join public.invoices i on i.id = b.paid_ref
     join public.sessions s on s.workspace_id = b.workspace_id and s.id = b.session_id
     left join public.session_rule_versions r
       on r.workspace_id = b.workspace_id and r.service_id = s.service_id and r.version = b.rule_version
@@ -21,17 +20,10 @@ begin
                  and (not coalesce(b.cancelled_late, false) or coalesce(r.rules ->> 'late_cost', 'credit') = 'nothing'))
            when 'no_show' then coalesce(r.rules ->> 'no_show_cost', 'credit') = 'nothing'
            else false end;
-  if v_invoice.id is null or (public.session_place_paid_by(p_booking_id) ->> 'credited')::boolean then
+  if v_invoice is null or public.session_course_keeps_invoice(p_booking_id)
+     or (public.session_place_paid_by(p_booking_id) ->> 'credited')::boolean then
     return jsonb_build_object('given_back', false);
   end if;
-  select * into v_actor from public.members m where m.id = v_invoice.issuer_member_id;
-  begin
-    return jsonb_build_object('given_back', true, 'credit_note_id',
-      public.invoice_credit_note_whole_core(p_workspace_id, v_invoice.id, v_actor,
-                                            md5('place_invoice_back:' || v_invoice.id::text)::uuid));
-  exception when raise_exception or integrity_constraint_violation or data_exception or sqlstate 'DKI01' or sqlstate 'DKI03'
-              or sqlstate 'DKI04' then
-    return jsonb_build_object('given_back', false, 'credit_open', true);
-  end;
+  return public.session_invoice_credit(p_workspace_id, v_invoice);
 end;
 $function$

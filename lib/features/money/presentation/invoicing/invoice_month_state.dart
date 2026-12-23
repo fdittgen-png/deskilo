@@ -27,6 +27,9 @@ class MonthFlowState extends ChangeNotifier {
 
   /// #4948 -- whether [memberId] is in the run: wanted, and verified by its own check.
   bool isSelected(String memberId) => _wanted.contains(memberId) && isEligible(memberId);
+
+  /// Everybody who is in the run now.
+  @visibleForTesting
   Set<String> get selected => {for (final id in _wanted) if (isEligible(id)) id};
   MonthLineProgress? progressOf(String memberId) => _progress[memberId];
   MonthReadiness get readiness => _readiness;
@@ -120,6 +123,12 @@ class MonthFlowState extends ChangeNotifier {
 
   void started() {
     _busy = true;
+    notifyListeners();
+  }
+
+  /// The run ended before it issued anything (the month changed, or could not be read again): the page works again.
+  void stopped() {
+    _busy = false;
     notifyListeners();
   }
 

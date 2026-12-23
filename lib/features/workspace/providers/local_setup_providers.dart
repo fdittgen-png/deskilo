@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/trace/trace_logger.dart';
@@ -7,7 +8,7 @@ import '../domain/local_setup.dart';
 import '../domain/setup_journey.dart';
 import '../domain/setup_status.dart';
 import '../domain/workspace_readiness.dart';
-import 'operation_context_providers.dart';
+import 'workspace_providers.dart';
 
 part 'local_setup_providers.g.dart';
 
@@ -66,8 +67,29 @@ Future<SetupStatus> workspaceSetupStatus(Ref ref, String workspaceId) async {
   final repository = ref.watch(localSetupRepositoryProvider);
   final ranges = ref.watch(setupStepTimingRangesProvider.future);
   final status = await repository.setupStatus(workspaceId);
+  // Whoever asked, a page of the setup or What needs you, the answer kept
+  // before no longer stands; What needs you marks it again from this one.
+  if (ref.mounted) ref.read(finishedSetupProvider).known = false;
   return status.withObserved(await ranges);
 }
+
+/// Whether the open business's setup is known to be finished, so What needs
+/// you stops asking the server for a status that has nothing left to say.
+class FinishedSetup {
+  /// True once an answer said finished; false again when the status is read
+  /// anew, as a page of the setup does when it is opened.
+  bool known = false;
+}
+
+/// The [FinishedSetup] of the open business: a new one, not known yet, for
+/// each business and each set of features, since a function switched on can
+/// bring steps of its own.
+final finishedSetupProvider = Provider<FinishedSetup>((ref) {
+  ref
+    ..watch(currentWorkspaceProvider.select((w) => w.value?.id))
+    ..watch(enabledFeaturesSyncProvider.select(Object.hashAllUnordered));
+  return FinishedSetup();
+});
 
 /// #1636 — every setup section of the space, in the server's order.
 @riverpod

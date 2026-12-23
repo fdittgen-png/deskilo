@@ -33,6 +33,7 @@ class InvoicingSummaryStrip extends StatefulWidget {
     required this.onFilter,
     required this.toDoCard,
     required this.monthFigures,
+    this.toDoUnread = false,
     super.key,
   });
 
@@ -45,6 +46,9 @@ class InvoicingSummaryStrip extends StatefulWidget {
 
   /// The to-dos waiting, counted.
   final int toDo;
+
+  /// Whether a part of the to-dos could not be read: with none known, the cell says that and not that nothing waits.
+  final bool toDoUnread;
 
   /// The list's filter now: its cell is marked.
   final InvoicingFilter filter;
@@ -134,7 +138,9 @@ class _InvoicingSummaryStripState extends State<InvoicingSummaryStrip> {
                       key: const ValueKey('invoicing-summary-review'),
                       id: 'review',
                       label: l.invoicingTodo,
-                      count: l.invoicingSummaryToReview(widget.toDo),
+                      count: widget.toDo == 0 && widget.toDoUnread
+                          ? l.invoicingSummaryUnread
+                          : l.invoicingSummaryToReview(widget.toDo),
                       selected: _toDoOpen,
                       onTap: widget.toDo == 0
                           ? null

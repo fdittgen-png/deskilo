@@ -363,7 +363,7 @@ class ConversationBubble extends ConsumerWidget {
 
 /// The quoted message above a reply — a tinted block with the accent bar
 /// every chat app uses, so a reply reads as a reply at a glance.
-class _QuotedBlock extends StatelessWidget {
+class _QuotedBlock extends ConsumerWidget {
   const _QuotedBlock({
     super.key,
     required this.quote,
@@ -376,7 +376,7 @@ class _QuotedBlock extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     return GestureDetector(
       key: const ValueKey('conversation-bubble-gesture-detector'),
@@ -396,7 +396,7 @@ class _QuotedBlock extends StatelessWidget {
         ),
       ),
       child: Text(
-        quote.preview,
+        (ref.watch(noteWordsShownProvider) ?? storedNoteWords)(quote),
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
         style: theme.textTheme.bodySmall?.copyWith(

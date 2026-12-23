@@ -34,7 +34,7 @@ class GoodsDeliverySection extends ConsumerWidget {
     required this.lines,
     required this.canDeliver,
     this.sourceNumber = '',
-    this.customer = (name: '', address: ''),
+    this.customer = _nobody,
     this.delivery,
     this.destinations = const {},
     this.canTrack = false,
@@ -51,7 +51,12 @@ class GoodsDeliverySection extends ConsumerWidget {
 
   /// The document's number or reference, and whom its goods go to: what a delivery note prints.
   final String sourceNumber;
-  final ({String name, String address}) customer;
+
+  /// Asked when a note is printed, so that it names the true customer whatever the page shows; null prints nothing.
+  final Future<({String name, String address})?> Function() customer;
+
+  /// Whom the goods go to where the document names nobody.
+  static Future<({String name, String address})?> _nobody() async => (name: '', address: '');
 
   /// What the server says of an order's delivery: which lines may leave in parts. Null for an invoice and a quote, whose
   /// lines always may.
@@ -141,13 +146,17 @@ class GoodsDeliverySection extends ConsumerWidget {
                     delivery: d,
                     onTrack: canTrack ? () => _track(context, d) : null,
                     // #4561 C3 — the note that goes with these goods
-                    onPrint: () => DeliveryNotePrint(context, ref).show(
-                      delivery: d,
-                      goods: lines,
-                      deliveries: made,
-                      source: sourceNumber,
-                      customer: customer,
-                    ),
+                    onPrint: () async {
+                      final to = await customer();
+                      if (to == null || !context.mounted) return;
+                      await DeliveryNotePrint(context, ref).show(
+                        delivery: d,
+                        goods: lines,
+                        deliveries: made,
+                        source: sourceNumber,
+                        customer: to,
+                      );
+                    },
                   ),
               ],
             ];

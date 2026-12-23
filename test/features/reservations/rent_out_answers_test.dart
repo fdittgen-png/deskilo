@@ -2,7 +2,8 @@
 //
 // What the form that rents a place out answers beside its fields. The price: found, not set for this length (and set from
 // here), or not read (and read again) -- three answers, never one in place of another. And a room of a rented floor
-// without a lease: why it is refused, and the way to the lease or the floor, for whoever may change them.
+// without a lease, or not open to the customer: why it is refused, and the way to the lease or the floor, for whoever may
+// change them.
 import 'package:deskilo/app/space_rental/place_rate_card.dart';
 import 'package:deskilo/app/space_rental/rentable_places.dart';
 import 'package:deskilo/app/space_rental/rented_rooms_way.dart';
@@ -127,6 +128,14 @@ Future<void> _rentOut(WidgetTester tester) async {
   await _frames(tester);
 }
 
+/// The refusal of a room whose lease is not open to the customer, as the server answers it.
+Never _notOpen(RentalPlace place, DateTime startsAt, DateTime endsAt) =>
+    throw const PostgrestException(
+      message: 'that room is not open to you',
+      code: DkCode.dkk48,
+      details: '{"reason": "not_open_to_customer"}',
+    );
+
 /// The refusal of a room of a rented floor without a lease, as the server answers it.
 Never _notLeased(RentalPlace place, DateTime startsAt, DateTime endsAt) =>
     throw const PostgrestException(
@@ -192,6 +201,21 @@ void main() {
     }
   });
 
+  testWidgets('a room not open to the customer is refused with its reason; one way on opens the rented rooms', (tester) async {
+    await _open(
+      tester,
+      _Rentals(refuse: _notOpen),
+      rights: const {WorkspacePermission.manageBilling, WorkspacePermission.manageSites},
+    );
+    await _rentOut(tester);
+    expect(find.text(_en.spaceRentalRoomNotOpen('Parking')), findsOneWidget);
+    expect(_key('space-rent-out-record-lease'), findsNothing, reason: 'it has a lease');
+    expect(_key('space-rent-out-own-floor'), findsNothing);
+    await tester.tap(_key('space-rent-out-open-rooms'));
+    await _frames(tester);
+    expect(_key('room-edit-o-parking'), findsOneWidget, reason: 'the room\'s lease');
+  });
+
   testWidgets('a server too slow to rent it out says that nothing was saved; one that went away, that it is not known', (tester) async {
     var code = PgCode.queryCanceled;
     await _open(tester, _Rentals(refuse: (_, _, _) => throw PostgrestException(message: 'stopped', code: code)));
@@ -225,5 +249,12 @@ void main() {
     expect(find.text(_en.spaceRentalFloorNotLeased('Parking')), findsOneWidget);
     expect(_key('space-rent-out-record-lease'), findsNothing);
     expect(_key('space-rent-out-own-floor'), findsNothing);
+  });
+
+  testWidgets('nor when the room is not open to the customer', (tester) async {
+    await _open(tester, _Rentals(refuse: _notOpen));
+    await _rentOut(tester);
+    expect(find.text(_en.spaceRentalRoomNotOpen('Parking')), findsOneWidget);
+    expect(_key('space-rent-out-open-rooms'), findsNothing);
   });
 }

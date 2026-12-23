@@ -103,7 +103,7 @@ Future<RentalOnInvoice?> _invoicedRental(ProviderContainer providers, Reservatio
 Future<_Creditable?> _creditable(ProviderContainer providers, RentalOnInvoice rental) async {
   if (!providers.read(mayIssueCreditNotesProvider)) return null;
   try {
-    final all = await providers.read(invoicesProvider.future).timeout(_readLimit);
+    final all = await providers.read(shownInvoicesReadProvider).timeout(_readLimit);
     final invoice = all.where((i) => i.id == rental.invoiceId).firstOrNull;
     if (invoice == null || !creditableLines(invoice, all).any((l) => l.lineId == rental.lineId)) return null;
     return (invoice: invoice, all: all);

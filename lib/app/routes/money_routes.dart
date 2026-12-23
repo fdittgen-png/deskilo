@@ -158,7 +158,7 @@ List<RouteBase> _invoicingRoutes(RouteEnv env) {
           to: '/money',
         ),
       ),
-      builder: (context, state) => StandaloneInvoiceScreen(engagementId: state.uri.queryParameters[StandaloneInvoiceScreen.engagementQuery]), // #4636
+      builder: (context, state) => StandaloneInvoiceScreen.at(state.uri),
     ),
     // #822 — the report editor as a full-screen designer.
     GoRoute(

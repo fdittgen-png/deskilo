@@ -35,8 +35,8 @@ class FakeRoomRentalRepository implements RoomRentalRepository {
 
   /// Refuses renting a place in room [officeId] of [levelId] to a customer from day [first] to day [last], by the server's
   /// rules, order, code and words (reservation_rental_guard): a rented floor is used room by room, a room only with an
-  /// active lease, inside its first and last day, and never by a customer, for whom no room is opened. No [officeId]
-  /// stands for the whole level. A place on the business's own floor passes.
+  /// active lease, inside its first and last day, and for a customer only while the lease is open to customers. No
+  /// [officeId] stands for the whole level. A place on the business's own floor passes.
   void refuseCustomer({String? levelId, String? officeId, required DateTime first, required DateTime last}) {
     final lease = rentals.where((r) => r.officeId == officeId).firstOrNull;
     final rentedFloor = levels.any((l) => l.id == levelId && l.kind == LevelKind.external);
@@ -51,7 +51,7 @@ class FakeRoomRentalRepository implements RoomRentalRepository {
     if (lease.availableUntil case final end? when isoDay(last).compareTo(isoDay(end)) > 0) {
       _refuse('no_longer_available', 'that room is available until ${isoDay(end)}', day: isoDay(end));
     }
-    _refuse('not_open_to_customer', 'that room is not open to you');
+    if (!lease.openToCustomers) _refuse('not_open_to_customer', 'that room is not open to you');
   }
 
   /// The refusal in the server's shape: its code, its [words], and its [reason] with a [day] as details.
@@ -132,6 +132,7 @@ class FakeRoomRentalRepository implements RoomRentalRepository {
       period: command.period,
       currency: currency,
       audienceAll: command.audienceAll,
+      openToCustomers: command.openToCustomers ?? (i >= 0 && rentals[i].openToCustomers),
       audience: command.audience,
       fees: command.fees,
     );

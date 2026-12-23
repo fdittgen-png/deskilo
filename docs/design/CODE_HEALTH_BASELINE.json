@@ -914,7 +914,7 @@
     {"id":"lib/features/workspace/presentation/widgets/invite_sheet.dart#buildInvitationMessage({required Workspace workspace,required String code,required InviteRole role,required String languageCode,String firstName,String lastName,String phone,bool monospaceCode,BackendEndpoint? target})","cog":6,"cyc":7,"len":53,"params":9},
     {"id":"lib/features/workspace/presentation/widgets/member_note_composer.dart#_MemberNoteComposerState.build(BuildContext context)","cog":22,"cyc":14,"len":157,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/member_note_sheet.dart#showMemberNoteSheet(BuildContext context,WidgetRef ref,{required MemberNote note,required String title,String? replyToMemberId,String replyToName,Future<void> Function()? onDelete})","cog":7,"cyc":5,"len":81,"params":7},
-    {"id":"lib/features/workspace/presentation/widgets/note_record_choices.dart#noteRecordChoices(WidgetRef ref,BuildContext context,NoteRecordKind kind)","cog":42,"cyc":34,"len":167,"params":3},
+    {"id":"lib/features/workspace/presentation/widgets/note_record_choices.dart#noteRecordChoices(WidgetRef ref,BuildContext context,NoteRecordKind kind)","cog":42,"cyc":31,"len":167,"params":3},
     {"id":"lib/features/workspace/presentation/widgets/process_overview.dart#_ProcessOverviewState.build(BuildContext context)","cog":34,"cyc":14,"len":107,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/question_editor_sheet.dart#_QuestionEditorSheetState.build(BuildContext context)","cog":21,"cyc":20,"len":164,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/ref_picker_filter.dart#applyRefFilter(List<T> all,RefFilter filter,{String? ignoreFacet})","cog":32,"cyc":23,"len":53,"params":3},

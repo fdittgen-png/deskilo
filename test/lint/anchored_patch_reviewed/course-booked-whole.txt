@@ -1,0 +1,22 @@
+# restates session_entry_save, session_place_settle_v1, session_book_core, session_join_request_decide_v1, book_course_once,
+# session_open_places_v1, session_place_payment, session_place_invoice and session_place_invoice_back from their function
+# snapshots of supabase/schema/functions, which carry the earlier patches. Against the snapshots the change is the course: it
+# is set up with its entry, booked by one step, owed and settled once, and its sessions are booked with it. The invoice of a
+# place and its credit note are the same calls, in a function the course uses too.
+# Patches session_generate, session_place_open_minor, session_roster_core, session_cancel_core, session_booked_call_off and
+# session_offers_tick at one asserted anchor each. pgTAP 974 runs every changed branch; 679 books a course that is full.
+book_course_once@1323
+session_book_core@1323
+session_booked_call_off@1323
+session_cancel_core@1323
+session_entry_save@1323
+session_generate@1323
+session_join_request_decide_v1@1323
+session_offers_tick@1323
+session_open_places_v1@1323
+session_place_invoice@1323
+session_place_invoice_back@1323
+session_place_open_minor@1323
+session_place_payment@1323
+session_place_settle_v1@1323
+session_roster_core@1323

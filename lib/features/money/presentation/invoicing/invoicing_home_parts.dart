@@ -11,7 +11,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/personal_theme.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/kit_card.dart';
-import '../../providers/money_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import 'invoicing_home.dart' show InvoicingSource;
 import 'invoicing_reads.dart';
 
@@ -71,7 +71,7 @@ class InvoicingFailedSource extends ConsumerWidget {
     // #4097 — the invoices themselves are the page's records: their failed
     // or refused read is said as every records page says it.
     if (source == InvoicingSource.invoices) {
-      if (ref.watch(invoicesProvider).error case final error?) {
+      if (ref.watch(shownInvoicesProvider).error case final error?) {
         return ReadFailureBanner(error: error, onRetry: onRetry);
       }
     }
@@ -87,6 +87,7 @@ class InvoicingFailedSource extends ConsumerWidget {
       InvoicingSource.toInvoice => l.invoicingSourceToInvoice,
       InvoicingSource.declarations => l.invoicingSourceDeclarations,
       InvoicingSource.rules => l.dunningSettingsTitle,
+      InvoicingSource.rentals => l.invoicingSourceRentals,
     };
     return DecoratedBox(
       key: ValueKey('invoicing-failed-${source.name}'),

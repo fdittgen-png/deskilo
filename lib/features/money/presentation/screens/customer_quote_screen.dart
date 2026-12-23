@@ -47,6 +47,7 @@ import '../quotes/quote_conversion_sheet.dart';
 import '../quotes/quote_decision_sheet.dart';
 import '../quotes/quote_page_parts.dart';
 import '../quotes/quote_text.dart';
+import '../sent_invoice.dart';
 import '../widgets/seller_facts_way.dart';
 import 'money_view_data.dart';
 
@@ -422,7 +423,8 @@ class _Content extends ConsumerWidget {
             // #4623 SO4 -- a quote with an order that stands delivers through its order
             canDeliver: canIssue && quote.status == QuoteStatus.accepted && !quote.invoicedFromOrder,
             sourceNumber: quote.reference ?? '',
-            customer: (name: names[quote.subjectId] ?? '', address: ''),
+            customer: () => SentInvoice(context, ref)
+                .customerNamed(workspaceId, quote.subjectId, names[quote.subjectId] ?? ''),
             destinations: lineDestinations(shown.header.handover, shown.lines),
             canTrack: canIssue && MoneyViewData.gates(ref).salesOrdersOn,
           ),

@@ -586,11 +586,13 @@ L'espace loue des salles à un bailleur, et vous voulez que les membres ne les r
 2. Ouvrez [Achats](app:/money/purchases), touchez **Salles louées**, puis **Louer cette salle** sur une salle.
 3. Choisissez le **Bailleur**, le **Premier jour** et, si la location se termine, le **Dernier jour (facultatif)**. Saisissez le **Coût mensuel pour l'espace** et le **Tarif par demi-journée pour un membre (facultatif)**.
 4. Choisissez qui peut réserver : **Ouverte à tous les membres**, ou **Aussi ouverte à ces membres**, **Aussi ouverte à ces rôles** ou **Aussi ouverte à ces formules**, chacun avec son propre tarif si vous le souhaitez.
-5. Mettez l'**État** sur **Active : réservable** et touchez **Enregistrer**.
+5. Pour louer la salle à vos clients, activez **Louer à des clients**. Le réglage est là quand l'espace loue des lieux à des clients. Vérifiez d'abord votre bail : c'est lui qui dit si le bailleur le permet.
+6. Mettez l'**État** sur **Active : réservable** et touchez **Enregistrer**.
 
 **Bon à savoir**
 
 - Une salle louée ne se réserve que pendant sa période de location, et seulement par les personnes choisies. Personne d'autre ne la voit.
+- **Louer à des clients** ne montre la salle à personne et ne permet à personne de la réserver soi-même : seule la personne qui met les lieux en location la réserve pour un client, pendant la période de location. Si vous le désactivez, les locations déjà réservées restent ; les nouvelles sont refusées.
 - Tant que l'état est **Brouillon : non réservable**, personne ne peut la réserver. Une fois la location **Terminée**, la salle n'est plus réservable jusqu'à une nouvelle location.
 - Le coût mensuel apparaît dans **Échéances**, à rapprocher des factures du bailleur.
 - Gérer les salles louées demande **Gérer les sites et modifier le plan** ; l'espace doit avoir activé **Salles louées**.

@@ -129,15 +129,21 @@ final _setupAttention = AttentionSource(
     final guide = ref
         .watch(enabledFeaturesSyncProvider)
         .contains(WorkspaceFeature.setupGuide);
+    final finished = ref.watch(finishedSetupProvider);
     final workspaceId = await currentWorkspaceId(ref);
     if (workspaceId == null) return const [];
     if (guide) {
+      // A finished setup has no step to do: it is not asked for again.
+      if (finished.known) return const [];
       // Waits for the status itself; the visible status is that read, made
       // again when the business's shape arrives.
       await ref.watch(workspaceSetupStatusProvider(workspaceId).future);
-      final status = ref.watch(visibleSetupStatusProvider(workspaceId));
+      final status = ref
+          .watch(visibleSetupStatusProvider(workspaceId))
+          .requireValue;
+      finished.known = status.finished;
       return [
-        for (final s in status.requireValue.toDo)
+        for (final s in status.toDo)
           if (s.state == SetupStepState.needsConfiguration)
             Attention(
               kind: AttentionKind.configuration,

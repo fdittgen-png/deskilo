@@ -6,6 +6,8 @@
 // sent while one stands. The first save makes the customer, marked one-time, which the customer list then leaves out
 // and the order still names; a retail order opens on the form; the switch is absent with the feature off. On the
 // order's page the customer is said to be one-time and is kept as a regular customer.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/navigation/routes.dart';
@@ -27,6 +29,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/recording_switch.dart';
 
 final _en = AppLocalizationsEn();
 
@@ -39,6 +42,30 @@ const _lumi = BillingParty(
 
 const _on = {WorkspaceFeature.salesOrders, WorkspaceFeature.oneTimeCustomers};
 
+/// Customers whose reads a test holds back or lets fail.
+class _SlowCustomers extends FakeBillingCustomerRepository {
+  /// While set, a read waits for it.
+  Completer<void>? held;
+
+  /// Whether every read fails.
+  bool failing = false;
+
+  @override
+  Future<List<BillingParty>> fetch(String workspaceId, {bool includeOneTime = false}) async {
+    if (failing) throw StateError('no connection');
+    await held?.future;
+    return super.fetch(workspaceId, includeOneTime: includeOneTime);
+  }
+}
+
+const _jeanne = BillingPartyDraft(firstName: 'Jeanne', lastName: 'Martin', city: 'Pezenas');
+
+/// Stores order-1, a draft for the one-time customer [_jeanne].
+Future<void> _draftOfJeanne(FakeCustomerOrderRepository orders, String workspaceId) => orders.saveDraft(
+  workspaceId,
+  input: const OrderDraftInput(subjectId: null, lines: [], oneTimeParty: _jeanne, requestId: 'req-1'),
+);
+
 /// Lets the futures and frames of one interaction finish: a few bounded pumps.
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 6; i++) {
@@ -48,16 +75,26 @@ Future<void> _settle(WidgetTester tester) async {
 
 /// Opens [screen] over fakes holding one regular customer, Atelier Lumi, with [features] on; the order fake makes its
 /// one-time customers among those customers, as the Demo does.
-Future<({FakeCustomerOrderRepository orders, FakeBillingCustomerRepository customers, String workspaceId})> _open(
+Future<
+  ({
+    FakeCustomerOrderRepository orders,
+    _SlowCustomers customers,
+    String workspaceId,
+    void Function({required bool on}) film,
+  })
+>
+_open(
   WidgetTester tester,
   Widget screen, {
   Set<WorkspaceFeature> features = _on,
+  bool recording = false,
   Future<void> Function(FakeCustomerOrderRepository orders, String workspaceId)? before,
 }) async {
   tester.view.physicalSize = const Size(900, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final customers = FakeBillingCustomerRepository();
+  final customers = _SlowCustomers();
+  final recorder = recordingSwitch(start: recording);
   final orders = FakeCustomerOrderRepository(clock: () => DateTime(2026, 12, 21, 9))..oneTimeCustomers = customers;
   final router = GoRouter(
     routes: [
@@ -72,6 +109,7 @@ Future<({FakeCustomerOrderRepository orders, FakeBillingCustomerRepository custo
     router: router,
     overrides: [
       ...standardTestOverrides(),
+      recorder.override,
       customerOrderRepositoryProvider.overrideWithValue(orders),
       billingCustomerRepositoryProvider.overrideWithValue(customers),
       // these pages are reached with the customers' feature on
@@ -93,7 +131,12 @@ Future<({FakeCustomerOrderRepository orders, FakeBillingCustomerRepository custo
     ..invalidate(billingCustomersProvider(workspaceId))
     ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: 'order-1')));
   await _settle(tester);
-  return (orders: orders, customers: customers, workspaceId: workspaceId);
+  return (
+    orders: orders,
+    customers: customers,
+    workspaceId: workspaceId,
+    film: container.read(recorder.filming.notifier).turn,
+  );
 }
 
 Future<void> _type(WidgetTester tester, String key, String text) async {
@@ -181,6 +224,101 @@ void main() {
     );
     expect(find.byKey(const ValueKey('order-one-time-switch')), findsNothing);
     expect(find.byKey(const ValueKey('order-customer')), findsOneWidget);
+  });
+
+  testWidgets('a draft saved while the app is being filmed keeps its one-time customer', (tester) async {
+    final setup = await _open(
+      tester,
+      const CustomerOrderEditorScreen(orderId: 'order-1'),
+      recording: true,
+      before: (orders, workspaceId) => orders.saveDraft(
+        workspaceId,
+        input: const OrderDraftInput(
+          subjectId: null,
+          lines: [],
+          oneTimeParty: BillingPartyDraft(firstName: 'Jeanne', lastName: 'Martin', city: 'Pezenas'),
+          requestId: 'req-1',
+        ),
+      ),
+    );
+    expect(find.byKey(const ValueKey('order-one-time-form')), findsOneWidget);
+    expect(find.textContaining('Martin'), findsNothing);
+    int saves() => setup.orders.calls.where((c) => c == 'saveDraft').length;
+    final before = saves();
+    await _tap(tester, 'order-save-draft');
+    expect(saves(), before + 1, reason: 'the draft was saved');
+    final stored = (await setup.customers.fetch(setup.workspaceId, includeOneTime: true))
+        .where((c) => c.oneTime)
+        .single;
+    expect((stored.draft.firstName, stored.draft.lastName, stored.draft.city), ('Jeanne', 'Martin', 'Pezenas'));
+  });
+
+  for (final start in [false, true]) {
+    for (final failing in [false, true]) {
+      testWidgets('recording switched from ${start ? 'on to off' : 'off to on'} while the customers '
+          '${failing ? 'cannot be read' : 'are still read'}: no true name is filmed, no invented one is stored', (
+        tester,
+      ) async {
+        final setup = await _open(
+          tester,
+          const CustomerOrderEditorScreen(orderId: 'order-1'),
+          recording: start,
+          before: _draftOfJeanne,
+        );
+        final jeanne = _jeanne.toWire().toString();
+
+        /// Saves the draft and says what is stored of its customer, read without the held or failing connection.
+        Future<String> savedCustomer() async {
+          final before = setup.orders.calls.where((c) => c == 'saveDraft').length;
+          await _tap(tester, 'order-save-draft');
+          expect(setup.orders.calls.where((c) => c == 'saveDraft').length, before + 1);
+          return setup.customers.of(setup.workspaceId).singleWhere((c) => c.oneTime).draft.toWire().toString();
+        }
+
+        void nothingTrueFilmed({required bool filming}) =>
+            expect(find.textContaining('Martin'), filming ? findsNothing : anything);
+
+        var filming = start;
+        nothingTrueFilmed(filming: filming);
+        for (var turn = 0; turn < 3; turn++) {
+          filming = !filming;
+          final held = Completer<void>();
+          setup.customers
+            ..held = held
+            ..failing = failing;
+          setup.film(on: filming);
+          await tester.pump();
+          nothingTrueFilmed(filming: filming);
+          await _settle(tester);
+          nothingTrueFilmed(filming: filming);
+          expect(await savedCustomer(), jeanne, reason: 'saved before the customers are read');
+
+          setup.customers
+            ..held = null
+            ..failing = false;
+          held.complete();
+          ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
+              .invalidate(billingCustomersProvider(setup.workspaceId));
+          await _settle(tester);
+          expect(find.byKey(const ValueKey('order-one-time-form')), findsOneWidget);
+          expect(find.textContaining('Martin'), filming ? findsNothing : findsWidgets);
+          expect(await savedCustomer(), jeanne, reason: 'saved after the customers are read');
+        }
+      });
+    }
+  }
+
+  testWidgets('what the seller typed into a one-time customer is there again when recording ends', (tester) async {
+    final setup = await _open(tester, const CustomerOrderEditorScreen(orderId: 'order-1'), before: _draftOfJeanne);
+    await _type(tester, 'billing-customer-city', 'Sète');
+    setup.film(on: true);
+    await _settle(tester);
+    expect(find.textContaining('Sète'), findsNothing);
+    setup.film(on: false);
+    await _settle(tester);
+    expect(find.textContaining('Sète'), findsWidgets);
+    await _tap(tester, 'order-save-draft');
+    expect(setup.customers.of(setup.workspaceId).singleWhere((c) => c.oneTime).draft.city, 'Sète');
   });
 
   testWidgets('the order\'s page says the customer was met once, and keeps it in the list', (tester) async {

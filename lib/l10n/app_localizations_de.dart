@@ -1991,6 +1991,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String attentionInvoiceRentals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Die Vermietungen von $count Kunden abrechnen',
+      one: 'Die Vermietungen von $count Kunden abrechnen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionIssue(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2169,6 +2180,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get attentionRenewAssistantAccess =>
       'Ihr Assistentenzugang endet bald: beantragen Sie ihn erneut';
+
+  @override
+  String get attentionRentalsUnread =>
+      'Die abzurechnenden Vermietungen konnten nicht gelesen werden';
 
   @override
   String attentionReorderStock(int count) {
@@ -25622,6 +25637,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoicingSourceReminders => 'Der Mahnverlauf';
 
   @override
+  String get invoicingSourceRentals =>
+      'Die Liste der abzurechnenden Vermietungen';
+
+  @override
   String get invoicingSourceToInvoice => 'Der abzurechnende Monat';
 
   @override
@@ -25728,6 +25747,9 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get invoicingSummaryUnread => 'nicht alles gelesen';
 
   @override
   String get invoicingTodo => 'Zu tun';
@@ -39847,6 +39869,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Aufnahmemodus ist aktiv: Jeder angezeigte Name, jede E-Mail-Adresse, Telefonnummer, Anschrift und jedes Foto gehört einer erfundenen Person. Plan, Buchungen und Beträge sind die dieses Arbeitsraums. Schalten Sie ihn nach den Aufnahmen in den Einstellungen wieder aus.';
 
   @override
+  String get recordingPrivacyDocumentRefused =>
+      'Nicht, solange der Aufnahmemodus aktiv ist: Das Dokument zeigt die echten Angaben der Person. Laden Sie es herunter, teilen Sie es oder schalten Sie den Aufnahmemodus zuerst aus.';
+
+  @override
   String get recordingPrivacyWriteRefused =>
       'Nicht, solange der Aufnahmemodus aktiv ist: Dieses Formular zeigt eine erfundene Person, und Speichern würde damit die echten Angaben einer Person überschreiben. Schalten Sie den Aufnahmemodus zuerst aus.';
 
@@ -41503,6 +41529,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reminderTitle => 'Bald einchecken';
 
   @override
+  String get rentOutAndInvoice => 'Vermieten und abrechnen';
+
+  @override
   String get rentalCancelCredit => 'Rechnung gutschreiben';
 
   @override
@@ -41543,6 +41572,57 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get rentalsCancelledUnread =>
       'Die stornierten Vermietungen, die noch auf einer Rechnung stehen, konnten nicht gelesen werden.';
+
+  @override
+  String rentalsDueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Vermietungen',
+      one: '$count Vermietung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsDueInvoice => 'Abrechnen';
+
+  @override
+  String rentalsDueWithVat(String amount) {
+    return '$amount inkl. MwSt.';
+  }
+
+  @override
+  String rentalsGone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Vermietungen fehlen hier: Sie wurden inzwischen in Rechnung gestellt oder storniert.',
+      one: 'Eine Vermietung fehlt hier: Sie wurde inzwischen in Rechnung gestellt oder storniert.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsNoneLeft =>
+      'Keine Vermietung wartet mehr auf eine Rechnung: Sie wurden inzwischen in Rechnung gestellt oder storniert.';
+
+  @override
+  String rentalsTakeOver(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$amount noch nicht in Rechnung gestellt ($count Vermietungen): übernehmen',
+      one: '$amount noch nicht in Rechnung gestellt (1 Vermietung): übernehmen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsToInvoiceUnread =>
+      'Die noch nicht in Rechnung gestellten Vermietungen konnten nicht gelesen werden.';
 
   @override
   String get repartitionAction => 'Ausgabe verteilen';
@@ -43549,6 +43629,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get roomRentCustomersOpen => 'Kann an Kunden vermietet werden';
+
+  @override
   String get roomRentEdit => 'Miete ändern';
 
   @override
@@ -43565,6 +43648,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get roomRentFieldCost => 'Monatliche Kosten für den Space';
+
+  @override
+  String get roomRentFieldCustomers => 'An Kunden vermieten';
+
+  @override
+  String get roomRentFieldCustomersHelp =>
+      'Sie können diesen Raum dann an Ihre Kunden vermieten. Prüfen Sie zuerst Ihren Mietvertrag: Ob der Vermieter das erlaubt, regelt der Vertrag. Der Schalter zeigt den Raum niemandem und lässt niemanden selbst buchen.';
 
   @override
   String roomRentFieldEntryFee(String name) {
@@ -51394,6 +51484,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Vermietung von Räumen ist in diesem Unternehmen ausgeschaltet.';
 
   @override
+  String get spaceRentalOpenRentedRooms => 'Gemietete Räume öffnen';
+
+  @override
   String get spaceRentalOwnFloor => 'Es ist unsere eigene Etage';
 
   @override
@@ -51487,8 +51580,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get spaceRentalRepeats => 'Wiederholt sich';
 
   @override
-  String spaceRentalRoomMembersOnly(String place) {
-    return '$place liegt auf einer Etage, die Sie von jemand anderem mieten, und ist nur für Mitglieder buchbar. Eine Vermietung an Kunden ist nicht möglich.';
+  String spaceRentalRoomNotOpen(String place) {
+    return '$place liegt auf einer Etage, die Sie von jemand anderem mieten, und ist für diesen Kunden nicht offen. Wer die gemieteten Räume verwaltet, kann das ändern.';
   }
 
   @override

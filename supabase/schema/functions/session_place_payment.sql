@@ -6,11 +6,13 @@ CREATE OR REPLACE FUNCTION public.session_place_payment(p_booking_id uuid)
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select jsonb_build_object('open_minor', o.minor, 'currency', s.currency,
+  select case when e.id is not null then public.session_enrolment_payment(e.id) else
+         jsonb_build_object('open_minor', o.minor, 'currency', s.currency,
                             'paid_by', public.session_place_paid_by(b.id),
                             'pass_held', o.minor is not null and public.feature_effective(b.workspace_id, 'sessionPasses')
-                                         and public.session_entitlement_covers(b.workspace_id, b.member_id, b.session_id))
-    from public.session_bookings b join public.sessions s on s.workspace_id = b.workspace_id and s.id = b.session_id,
+                                         and public.session_entitlement_covers(b.workspace_id, b.member_id, b.session_id)) end
+    from public.session_bookings b join public.sessions s on s.workspace_id = b.workspace_id and s.id = b.session_id
+    left join public.session_enrolments e on e.id = b.enrolment_id and e.price_minor is not null,
          lateral (select public.session_place_open_minor(b.id) as minor) o
    where b.id = p_booking_id;
 $function$

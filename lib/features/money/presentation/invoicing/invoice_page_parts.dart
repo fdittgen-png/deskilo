@@ -378,7 +378,7 @@ class InvoiceMoreMenu extends ConsumerWidget {
     final r = receivable;
     final matches = ref.watch(invoiceMatchesProvider).value;
     final match = matches?[invoice.id];
-    final all = ref.watch(invoicesProvider).value;
+    final all = ref.watch(shownInvoicesProvider).value;
     final open =
         r != null &&
         r.stage == ReceivableStage.open &&

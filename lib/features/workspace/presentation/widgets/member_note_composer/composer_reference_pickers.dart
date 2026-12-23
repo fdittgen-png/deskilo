@@ -11,6 +11,8 @@ import '../../../../../core/i18n/app_format.dart';
 import '../../../../../core/i18n/format_controller.dart';
 import '../../../../../core/i18n/reference_when.dart';
 import '../../../../../core/l10n/context_l10n.dart';
+import '../../../../../core/privacy/recording_privacy.dart';
+import '../../../../../core/privacy/recording_providers.dart';
 import '../../../../../core/time/calendar_days.dart';
 import '../../../../../core/time/clock.dart';
 import '../../../../../core/trace/trace_logger.dart';
@@ -21,6 +23,7 @@ import '../../../../reservations/domain/reservation.dart';
 import '../../../../reservations/domain/space_code.dart';
 import '../../../../reservations/providers/reservation_providers.dart';
 import '../../../domain/member_note_refs.dart';
+import '../../../providers/recorded_note_words.dart';
 import '../../../providers/workspace_providers.dart';
 import '../../reference_locale.dart';
 import '../member_note_composer.dart';
@@ -28,9 +31,12 @@ import '../note_record_choices.dart';
 import '../note_record_open.dart';
 import '../ref_picker_sheet.dart';
 
+/// Somebody who can be mentioned: the [name] the page shows and the one a message has [stored], null when it is not known.
+typedef MentionPerson = ({String id, String name, String? stored});
+
 mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
-  /// Inserts [token] at the caret, as the composer does.
-  void insertToken(String token);
+  /// Inserts [token] at the caret, as the composer does; [sent] is what the stored note carries in its place.
+  void insertToken(String token, {String? sent});
 
   /// The label a reservation reference carries: who · space · when —
   /// the name matters because ANY participant's booking or check-in can
@@ -51,14 +57,78 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
     return [who, space, when].where((p) => p.isNotEmpty).join(' · ');
   }
 
+  /// The name a stored mention of [picked] carries: the page's own, and while the app is being filmed the true one. The
+  /// id is a member's in a conversation of the business and an account's in a group across businesses. Null when the page
+  /// invents the name and the true one is not known.
+  Future<String?> _trueNameOf(({String id, String name}) picked) async {
+    if (!ref.read(recordingPrivacyProvider)) return picked.name;
+    final names = await ref.read(memberNamesAsSentProvider);
+    final memberId = await _memberIdOf(picked.id);
+    for (final id in [picked.id, ?memberId]) {
+      // an empty name says nobody
+      if (names[id] case final name? when name.trim().isNotEmpty) return name;
+    }
+    // a group across businesses may name its people itself, untouched by the recording
+    return _inventedFor(picked, memberId) ? null : picked.name;
+  }
+
+  /// The member the account [id] is in this business; null when it is none, or [id] is a member's already.
+  Future<String?> _memberIdOf(String id) async {
+    final members = await ref.read(workspaceMembersProvider.future);
+    return members.where((m) => m.userId == id).firstOrNull?.id;
+  }
+
+  /// Whether the page's name of [person], who is [memberId] here, is the invented one. It is recognised by itself: the
+  /// true name has more than one spelling, so being another than the one that is sent proves nothing.
+  bool _inventedFor(({String id, String name}) person, String? memberId) =>
+      [person.id, ?memberId].any((id) => recordingName(id, person.name) == person.name);
+
+  /// Everybody who can be mentioned, each under a name of their own: two people may be given one invented name, and a
+  /// mention stored as plain text could not tell them apart. While nobody films, the names are the page's.
+  Future<List<MentionPerson>> mentionPeople() async {
+    final candidates = widget.mentionCandidates;
+    if (!ref.read(recordingPrivacyProvider)) {
+      return [for (final c in candidates) (id: c.id, name: c.name, stored: c.name)];
+    }
+    final stored = <String?>[];
+    final shown = <String>[];
+    for (final candidate in candidates) {
+      String? name;
+      // the page's name is kept only when it is known to be invented
+      var invented = recordingName(candidate.id, candidate.name);
+      try {
+        if (mounted && _inventedFor(candidate, await _memberIdOf(candidate.id))) invented = candidate.name;
+        name = mounted ? await _trueNameOf(candidate) : null;
+      } on Object catch (e, st) {
+        TraceLogger.instance.error('workspace', 'names for a mention read failed', error: e, stackTrace: st);
+      }
+      stored.add(name);
+      shown.add(invented);
+    }
+    final taken = {...stored.nonNulls};
+    return [
+      for (final (i, c) in candidates.indexed)
+        (id: c.id, name: _taking(taken, shown[i]), stored: stored[i]),
+    ];
+  }
+
+  /// A name for somebody shown as [name] that nobody in [taken] has; it is taken from then on.
+  String _taking(Set<String> taken, String name) {
+    final free = freeRecordedName(name, taken);
+    taken.add(free);
+    return free;
+  }
+
   Future<void> pickMention() async {
-    final picked = await showAppSheet<({String id, String name})>(
+    final people = await mentionPeople();
+    if (!mounted) return;
+    final picked = await showAppSheet<MentionPerson>(
       context: context,
       builder: (sheet) => SafeArea(
         child: ListView(
           shrinkWrap: true,
           children: [
-            for (final c in widget.mentionCandidates)
+            for (final c in people)
               ListTile(
                 key: ValueKey('mention-${c.name}'),
                 leading: const Icon(Icons.alternate_email),
@@ -69,10 +139,12 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
         ),
       ),
     );
-    if (picked == null) return;
-    insertToken(widget.mentionTokens
-        ? mentionToken(picked.id, picked.name)
-        : '@${picked.name}');
+    if (picked == null || !mounted) return;
+    final name = picked.stored;
+    // nobody is mentioned under an invented name
+    if (name == null) return AppSnack.error(context, context.l10n.readStateFailed);
+    String token(String name) => widget.mentionTokens ? mentionToken(picked.id, name) : '@$name';
+    insertToken(token(picked.name), sent: token(name));
   }
 
   Future<void> pickReservation() async {
@@ -93,6 +165,7 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
             );
     final spaceNames = await ref.read(targetNamesProvider.future);
     final memberNames = await ref.read(memberNamesProvider.future);
+    final trueNames = await ref.read(memberNamesAsSentProvider);
     if (!mounted) return;
     final reservations = window
         .where((r) =>
@@ -137,11 +210,11 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
     final picked =
         reservations.where((r) => r.id == pickedId).firstOrNull;
     if (picked == null || !mounted) return;
-    insertToken(reservationToken(
-        picked.id,
-        // #1179 — baked in the WORKSPACE's language, not this phone's.
-        _reservationLabel(picked, spaceNames, memberNames,
-            referenceLocale(ref, context))));
+    // #1179 — baked in the WORKSPACE's language, not this phone's.
+    final locale = referenceLocale(ref, context);
+    String token(Map<String, String> names) =>
+        reservationToken(picked.id, _reservationLabel(picked, spaceNames, names, locale));
+    insertToken(token(memberNames), sent: token(trueNames));
   }
 
   Future<void> pickSpace() async {
@@ -225,7 +298,7 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
       if (mounted) showRecordReadFailed(context, e, () => pickRecord(kind));
       return;
     }
-    final (:candidates, :baked, :facets, :formatAmount) = choices;
+    final (:candidates, :baked, :shown, :facets, :formatAmount) = choices;
 
     if (!mounted) return;
     if (candidates.isEmpty) {
@@ -249,6 +322,9 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
       formatAmount: formatAmount,
     );
     if (picked == null || !mounted) return;
-    insertToken(recordToken(kind, picked, baked[picked] ?? picked));
+    insertToken(
+      recordToken(kind, picked, shown[picked] ?? baked[picked] ?? picked),
+      sent: recordToken(kind, picked, baked[picked] ?? picked),
+    );
   }
 }

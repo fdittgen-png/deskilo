@@ -27,6 +27,7 @@ import '../../../../core/navigation/navigation_style.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/shortcuts/app_shortcuts.dart';
 import '../../../../core/shortcuts/shortcut_scope.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
@@ -41,6 +42,7 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/receivables.dart';
 import '../../application/receivables_answers.dart';
 import '../../domain/dunning.dart';
+import '../../providers/customer_rentals_providers.dart';
 import '../../providers/invoice_original_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/recorded_payments_providers.dart';
@@ -48,6 +50,7 @@ import '../e_invoice_identity.dart';
 import '../invoice_actions.dart';
 import '../invoice_original_document.dart';
 import '../widgets/new_invoice_choice.dart';
+import 'customer_rentals_entry.dart';
 import 'invoice_month_flow.dart';
 import 'invoice_page.dart';
 import 'invoicing_customer_actions.dart';
@@ -112,7 +115,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final invoices = ref.watch(invoicesProvider);
+    final invoices = ref.watch(shownInvoicesProvider);
     // #3610 — N: a new invoice; /: the search over the list.
     return ShortcutScope(
       handlers: {
@@ -253,6 +256,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     final received = ref.watch(receivedPaymentsProvider(window));
     final reader = ref.watch(invoicingReaderProvider);
     final receivables = reader.read(invoices);
+    final rentals = ref.watch(customersWithRentalsDueProvider);
     // Unknown is not none: while the money not assigned is not read, nobody
     // is known to hold any, and nobody is reminded.
     final money = unassignedMoneyKnown(ref.watch(unassignedMoneyProvider));
@@ -264,6 +268,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     final withoutOriginal = ref.watch(invoicesWithoutOriginalProvider).value ?? const <Invoice>[]; // empty-ok: until read, no entry asks to keep originals
     final data = InvoicingHomeData(
       originalsToKeep: withoutOriginal.length,
+      rentals: rentals.settled ?? const [], // empty-ok: a failed read is the named source `rentals`
       receivables: receivables,
       today: today,
       month: format.dates(DateShape.month).format(today),
@@ -292,6 +297,8 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
         if (received.hasError) InvoicingSource.payments,
         // #4414 kept: same; #4946 a member whose preview failed leaves the month's list incomplete: named, retried
         if (overview.hasError || _partial(overview)) InvoicingSource.toInvoice,
+        // #4414 kept: the failed source the banner names
+        if (rentals.hasError) InvoicingSource.rentals,
       },
       holdsUnassigned: holdsUnassigned,
       creditsKnown: creditsKnown,
@@ -318,6 +325,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
           _ => retryInvoicingSource(ref, source),
         },
         onNewInvoice: () => NewInvoiceOpener(ref).open(context),
+        onInvoiceRentals: (id) => openInvoiceOfRentals(context, id),
         onRemind: (id) {
           if (byId[id] case final invoice?) {
             unawaited(remindInvoice(context, ref, invoice));

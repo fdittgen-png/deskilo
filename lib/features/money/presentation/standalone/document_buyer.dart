@@ -26,7 +26,10 @@ import '../widgets/billing_customer_opener.dart';
 /// The billing customers of a workspace as a document reads them, one-time ones too; none for whoever may not.
 AsyncValue<List<BillingParty>> documentParties(WidgetRef ref, String workspaceId) =>
     ref.watch(billingCustomersReadableProvider)
-    ? ref.watch(billingCustomersWithOneTimeProvider(workspaceId))
+    ? partiesForForm(
+        ref.watch(billingCustomersWithOneTimeProvider(workspaceId)),
+        filming: ref.watch(recordingPrivacyProvider),
+      )
     : const AsyncData([]);
 
 /// Who can be chosen for a document made out to [chosen], from the [parties] read.
