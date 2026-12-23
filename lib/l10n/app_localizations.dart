@@ -47750,11 +47750,29 @@ abstract class AppLocalizations {
   /// **'Nothing outstanding.'**
   String get memberMoneySettled;
 
+  /// Member page, the running month: more was paid than is owed, the rest is the person's; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} in credit'**
+  String memberMonthInCredit(String amount);
+
   /// #704 - the money section of a member profile
   ///
   /// In en, this message translates to:
   /// **'This month'**
   String get memberMonthInProgress;
+
+  /// Member page, the running month: the person owes nothing and has no credit
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay'**
+  String get memberMonthNothingToPay;
+
+  /// Member page, the running month: what the person owes so far; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to pay'**
+  String memberMonthToPay(String amount);
 
   /// #704 - the money section of a member profile
   ///
@@ -47977,6 +47995,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Whole-space bookings'**
   String get memberPageLevelTitle;
+
+  /// Member page: read aloud while the person is read and grey shapes stand for the name and the picture
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the person…'**
+  String get memberPageLoading;
 
   /// Shown as a text in member page (members).
   ///

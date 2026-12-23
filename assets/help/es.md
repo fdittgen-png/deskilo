@@ -9914,6 +9914,8 @@ Usted quiere que cada rol tenga lo que necesita y nada más. Es el principio del
 | Personas | **Gestionar miembros**, **Consultar los datos personales de los miembros** |
 | Reservas y el lugar | **Gestionar reservas de otros**, **Operar el quiosco y las tarjetas**, **Gestionar sedes y editar el plano** |
 | Dinero: lectura y aprobación | **Ver las finanzas del espacio**, **Aprobar gastos**, **Gestionar servicios y paquetes**, **Consultar los acuerdos comerciales**, **Gestionar los acuerdos comerciales**, **Solicitar cambios de condiciones de pago**, **Exportar contabilidad y datos** |
+| La caja | **Organizar las cajas**, **Cambiar un precio en la caja**, **Aprobar un descuento por encima del límite en la caja** |
+| Clases | **Ver las listas de asistencia de las clases**, **Registrar la asistencia a las clases** |
 | Documentos y cifras | **Gestionar la biblioteca de documentos**, **Consultar las cifras del espacio** |
 | Las dos caras de un espacio | **Desplegar en desarrollo**, **Entrar en el espacio de producción** |
 

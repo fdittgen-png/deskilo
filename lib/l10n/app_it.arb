@@ -17290,9 +17290,31 @@
   "@memberMoneySettled": {
     "description": "#704 - the money section of a member profile"
   },
+  "memberMonthInCredit": "{amount} a credito",
+  "@memberMonthInCredit": {
+    "description": "Member page, the running month: more was paid than is owed, the rest is the person's; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "memberMonthInProgress": "Questo mese",
   "@memberMonthInProgress": {
     "description": "#704 - the money section of a member profile"
+  },
+  "memberMonthNothingToPay": "Niente da pagare",
+  "@memberMonthNothingToPay": {
+    "description": "Member page, the running month: the person owes nothing and has no credit"
+  },
+  "memberMonthToPay": "{amount} da pagare",
+  "@memberMonthToPay": {
+    "description": "Member page, the running month: what the person owes so far; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "memberMoreInvoices": "{count, plural, one{+1 altra} other{+{count} altre}}",
   "@memberMoreInvoices": {
@@ -17361,6 +17383,10 @@
   "memberPageGroupBooking": "Regole di prenotazione",
   "memberPageGroupMembership": "Iscrizione",
   "memberPageLevelTitle": "Prenotazioni di uno spazio intero",
+  "memberPageLoading": "Caricamento della persona…",
+  "@memberPageLoading": {
+    "description": "Member page: read aloud while the person is read and grey shapes stand for the name and the picture"
+  },
   "memberPageManageHeading": "Gestisci",
   "memberPageNeverSeen": "Mai visto",
   "memberPageNext": "Prossima: {label}",

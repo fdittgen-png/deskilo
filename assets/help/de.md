@@ -9914,6 +9914,8 @@ Sie möchten, dass jede Rolle hat, was sie braucht, und sonst nichts. Das ist da
 | Personen | **Mitglieder verwalten**, **Persönliche Daten der Mitglieder lesen** |
 | Buchungen und der Ort | **Reservierungen anderer verwalten**, **Kiosk und Badges bedienen**, **Standorte verwalten und den Grundriss bearbeiten** |
 | Geld, lesen und genehmigen | **Workspace-Finanzen einsehen**, **Ausgaben genehmigen**, **Services & Pakete verwalten**, **Geschäftsvereinbarungen einsehen**, **Geschäftsvereinbarungen verwalten**, **Änderung der Zahlungsbedingungen beantragen**, **Buchhaltung und Daten exportieren** |
+| Die Kasse | **Kassen gestalten**, **Preis an der Kasse ändern**, **Rabatt über der Grenze an der Kasse freigeben** |
+| Kurse | **Teilnehmerlisten der Kurse sehen**, **Anwesenheit in Kursen erfassen** |
 | Dokumente und Kennzahlen | **Dokumentbibliothek verwalten**, **Kennzahlen des Arbeitsbereichs lesen** |
 | Zwei Seiten eines Spaces | **In die Entwicklung ausrollen**, **Den Produktionsraum betreten** |
 

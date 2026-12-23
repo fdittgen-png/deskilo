@@ -30557,7 +30557,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memberMoneySettled => 'Nothing outstanding.';
 
   @override
+  String memberMonthInCredit(String amount) {
+    return '$amount in credit';
+  }
+
+  @override
   String get memberMonthInProgress => 'This month';
+
+  @override
+  String get memberMonthNothingToPay => 'Nothing to pay';
+
+  @override
+  String memberMonthToPay(String amount) {
+    return '$amount to pay';
+  }
 
   @override
   String memberMoreInvoices(int count) {
@@ -30698,6 +30711,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memberPageLevelTitle => 'Whole-space bookings';
+
+  @override
+  String get memberPageLoading => 'Loading the person…';
 
   @override
   String get memberPageManageHeading => 'Manage';

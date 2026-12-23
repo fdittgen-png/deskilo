@@ -30,6 +30,9 @@ class MemberHeaderCard extends StatelessWidget {
     required this.now,
   });
 
+  /// Half the width of the picture; the page's skeleton draws it as large.
+  static const double avatarRadius = 32;
+
   final Member member;
   final String name;
   final bool isSelf;
@@ -93,7 +96,7 @@ class MemberHeaderCard extends StatelessWidget {
                 memberId: member.id,
                 name: name,
                 avatarPath: avatarPath,
-                radius: 32,
+                radius: avatarRadius,
               ),
               Positioned(
                 right: 0,

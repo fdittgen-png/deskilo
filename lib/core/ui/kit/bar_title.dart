@@ -8,13 +8,20 @@ import 'package:flutter/widgets.dart';
 /// The title of a page's bar or a record pane's header: its [text], and [whenCut], what the bar shows instead when
 /// [text] does not fit its width (the part that tells this record from another, such as an invoice's number).
 final class BarTitle {
-  const BarTitle(this.text, {this.whenCut});
+  const BarTitle(this.text, {this.whenCut}) : loading = false;
+
+  /// The title of a record whose name is still read: a grey line in the bar
+  /// and in the crumbs, never empty words.
+  const BarTitle.loading() : text = '', whenCut = null, loading = true;
 
   /// The whole name: the page's name for the crumbs and a screen reader.
   final String text;
 
   /// Drawn alone when [text] does not fit; null: [text] is never replaced.
   final String? whenCut;
+
+  /// Whether the name is still read, so that [text] is empty for now.
+  final bool loading;
 }
 
 /// [text] on one line when it fits the width given, else [whenCut] alone with [text] as its spoken label.

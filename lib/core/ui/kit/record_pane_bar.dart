@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 
 import 'bar_title.dart';
+import 'skeleton.dart';
 
 /// The header of a pane showing the record named [title]. [onClose] closes the pane (the desk); null when the pane is
 /// a page of its own and its route gives the way back. [actions] come before the close; [bottom] holds the record's
@@ -38,6 +39,7 @@ PreferredSizeWidget titledRecordPaneBar(
   PreferredSizeWidget? bottom,
 }) => AppBar(
   title: switch (title.whenCut) {
+    _ when title.loading => const SkeletonLine(),
     final short? => CutTitle(
       title.text,
       whenCut: short,
