@@ -167,7 +167,8 @@ abstract class _$ShownAttention extends $Notifier<AsyncValue<List<Attention>>> {
 ///   What needs you) keeps the list live anyway, at no cost;
 /// - after a change, reads only the sources the change touched, once
 ///   [menuCountQuiet] has passed without another and never twice within
-///   [menuCountRest];
+///   [menuCountRest]; every [menuCountUnheard] such a reading takes along the
+///   sources that no change reports on;
 /// - starts over, at once, when the business, the features or the
 ///   permissions that decide which sources open change.
 /// Between those, it keeps its last value.
@@ -188,7 +189,8 @@ final attentionMenuCountProvider = AttentionMenuCountProvider._();
 ///   What needs you) keeps the list live anyway, at no cost;
 /// - after a change, reads only the sources the change touched, once
 ///   [menuCountQuiet] has passed without another and never twice within
-///   [menuCountRest];
+///   [menuCountRest]; every [menuCountUnheard] such a reading takes along the
+///   sources that no change reports on;
 /// - starts over, at once, when the business, the features or the
 ///   permissions that decide which sources open change.
 /// Between those, it keeps its last value.
@@ -207,7 +209,8 @@ final class AttentionMenuCountProvider
   ///   What needs you) keeps the list live anyway, at no cost;
   /// - after a change, reads only the sources the change touched, once
   ///   [menuCountQuiet] has passed without another and never twice within
-  ///   [menuCountRest];
+  ///   [menuCountRest]; every [menuCountUnheard] such a reading takes along the
+  ///   sources that no change reports on;
   /// - starts over, at once, when the business, the features or the
   ///   permissions that decide which sources open change.
   /// Between those, it keeps its last value.
@@ -239,7 +242,7 @@ final class AttentionMenuCountProvider
 }
 
 String _$attentionMenuCountHash() =>
-    r'7c3e7d4690eb8611c0b2608fcda596894306afd4';
+    r'a3641e8c1c31ccacbb5c4de34426a6108c9b2170';
 
 /// The number on the menu entry of What needs you: the lines of work the
 /// list has, the number its page's summary says.
@@ -254,7 +257,8 @@ String _$attentionMenuCountHash() =>
 ///   What needs you) keeps the list live anyway, at no cost;
 /// - after a change, reads only the sources the change touched, once
 ///   [menuCountQuiet] has passed without another and never twice within
-///   [menuCountRest];
+///   [menuCountRest]; every [menuCountUnheard] such a reading takes along the
+///   sources that no change reports on;
 /// - starts over, at once, when the business, the features or the
 ///   permissions that decide which sources open change.
 /// Between those, it keeps its last value.
