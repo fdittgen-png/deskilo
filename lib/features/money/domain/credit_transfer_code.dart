@@ -7,10 +7,10 @@ import 'dart:convert' show utf8;
 
 import 'package:characters/characters.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isEuroFormatCurrency;
 import 'package:meta/meta.dart';
 
 import '../../workspace/domain/payment_details_check.dart';
-import '../../workspace/domain/payment_instructions.dart';
 import 'invoice_balance.dart';
 import 'swiss_qr_bill_invoice.dart';
 
@@ -44,8 +44,9 @@ class CreditTransferCode {
       remittance: remittance,
     );
     var code = of(_cut(name, _maxName), _cut(remittance, _maxRemittance));
-    // The name gives way first: the bank page finds the invoice by its number.
-    while (utf8.encode(code.text).length > _maxBytes) {
+    // The name gives way first, down to one letter: the bank page finds the invoice by its number. One letter can
+    // itself be too long, so the cutting ends where nothing is left to cut.
+    while (!code.fits && (code.name.characters.length > 1 || code.remittance.isNotEmpty)) {
       code = code.name.characters.length > 1
           ? of(_withoutLast(code.name), code.remittance)
           : of(code.name, _withoutLast(code.remittance));
@@ -64,6 +65,9 @@ class CreditTransferCode {
 
   /// What the transfer says it is for: the invoice number, at most 140 characters.
   final String remittance;
+
+  /// Whether the text stays within the bytes a code may hold; a bank app refuses a longer one.
+  bool get fits => utf8.encode(text).length <= _maxBytes;
 
   /// The text of the code, line by line; it ends on the remittance text.
   String get text => [
@@ -99,7 +103,8 @@ String _cut(String raw, int max) {
 
 /// The code [invoice] is paid with, or null where it has none: another currency, void, a credit note, a [proforma],
 /// carried by another invoice, nothing left to pay in [owed], an account that is missing or fails its check digits
-/// ([pay]), or a payment slip of the seller's country applies ([workspaceCountry] as for that slip).
+/// ([pay]), a payment slip of the seller's country applies ([workspaceCountry] as for that slip), or a name and number
+/// that cannot be cut to fit.
 CreditTransferCode? creditTransferCodeOf(
   Invoice invoice, {
   required InvoiceBalance owed,
@@ -111,7 +116,7 @@ CreditTransferCode? creditTransferCodeOf(
   final seller = invoice.sellerParty?.name ?? '';
   final name = seller.trim().isNotEmpty ? seller : invoice.workspaceName;
   if (proforma ||
-      invoice.currency != 'EUR' ||
+      !isEuroFormatCurrency(invoice.currency) ||
       invoice.isVoided ||
       invoice.isFolded ||
       invoice.totalCents <= 0 ||
@@ -129,7 +134,9 @@ CreditTransferCode? creditTransferCodeOf(
     workspaceCountry: workspaceCountry,
   );
   if (slip != null) return null;
-  return CreditTransferCode(name: name, iban: pay.iban, amountCents: amount, remittance: invoice.number);
+  final code = CreditTransferCode(name: name, iban: pay.iban, amountCents: amount, remittance: invoice.number);
+  // A code without a payee or without the invoice's number would send money nobody can place.
+  return code.fits && code.name.isNotEmpty && code.remittance.isNotEmpty ? code : null;
 }
 
 /// Whether [iban] is given and passes the check the payment settings hold it to.

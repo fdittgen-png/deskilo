@@ -57,7 +57,14 @@ CreditTransferCode? _code(
   proforma: proforma,
 );
 
+/// One letter to a person, 70 characters to a bank and 280 bytes in the code.
+final _oneLongLetter = String.fromCharCodes([0x1F3F4, for (var i = 0; i < 69; i++) 0xE0061]);
+
 void main() {
+  test('a name that cannot be cut and does not fit gives no code', () {
+    expect(_code(_invoice(name: _oneLongLetter)), isNull);
+  });
+
   test('the text, character by character, for an invoice of 3,736.80', () {
     expect(
       _code(_invoice())!.text,

@@ -6,10 +6,10 @@ import 'dart:typed_data';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
-import '../../workspace/domain/workspace.dart';
 import '../domain/invoice_balance.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_print_people.dart';
+import '../providers/money_workspace_seam.dart' show Workspace;
 
 /// What [buildInvoicePdfFile] renders besides the invoice itself.
 class InvoicePdfFileOptions {
@@ -61,7 +61,7 @@ class InvoicePdfFileOptions {
   final PaymentTerms? memberTerms;
 
   /// #910 — the settlement date the document must state; callers
-  /// holding a ref pass invoiceDueAt(ref, invoice).
+  /// holding a ref pass what `invoiceDueAt` answers.
   final DateTime? dueAt;
 
   /// #1916 — an unissued document's customer capacity; callers holding a
@@ -72,8 +72,8 @@ class InvoicePdfFileOptions {
   /// something was paid or credited, a copy prints it; null for an original.
   final InvoiceBalance? balance;
 
-  /// What is still to pay today, for the payment code alone: an original
-  /// prints no balance, but its code must not ask for more than is owed. Null
-  /// takes [balance]; with neither the document carries no code.
+  /// What is still to pay today, for the payment code alone (`owedNow`): an
+  /// original prints no balance, but its code must not ask for more than is
+  /// owed. Null, when the payments are not known, prints no code.
   final InvoiceBalance? owed;
 }

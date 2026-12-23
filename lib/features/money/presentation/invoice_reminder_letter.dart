@@ -118,7 +118,7 @@ buildReminderPdfFile(
 }) async {
   // Read before any await: the context is not used across a gap.
   final mark = developmentMark(context, ref);
-  final code = paymentCodeOf(invoice, invoiceBalanceFor(ref, invoice), ref.read(currentWorkspaceProvider).value);
+  final code = paymentCodeOf(invoice, owedNow(ref, invoice), ref.read(currentWorkspaceProvider).value);
   final formatLocale = invoiceDocumentLocale(ref, invoice).formatLocale;
   final letter = await reminderLetterReport(
     ref,
@@ -139,7 +139,7 @@ buildReminderPdfFile(
   final bytes = await BandedLetter(
     report: report,
     reportImages: await resolveReportImages(ref, report),
-    paymentCode: printedPaymentCode(code, l10n, formatLocale),
+    paymentCode: printedPaymentCode(code, invoice.currency, l10n, formatLocale),
     pageLabel: pageLabel,
     documentTitle: '$title ${invoice.number}',
     baseFont: await font('assets/fonts/Roboto-Regular.ttf'),

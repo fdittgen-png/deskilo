@@ -148,6 +148,7 @@ InvoicePdfFileOptions invoiceShareOptions(
   workspace: ref.read(currentWorkspaceProvider).value,
   // #4892 — a copy says what is still owed.
   balance: invoiceBalanceFor(ref, invoice),
+  owed: owedNow(ref, invoice),
 );
 
 Future<void> downloadInvoicePdf(

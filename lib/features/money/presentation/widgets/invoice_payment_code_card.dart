@@ -12,34 +12,40 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/credit_transfer_code.dart';
-import '../../domain/invoice_balance.dart';
-import '../invoice_payment_code.dart' show paymentCodeOf;
+import '../../providers/money_providers.dart';
+import '../../providers/money_workspace_seam.dart';
+import '../invoice_payment_code.dart' show knownBalanceOf, paymentCodeOf;
 
-/// The payment details and code of [invoice] for what [balance] leaves to pay; nothing where it has no code, and
-/// nothing while the screen is recorded: the code holds the account number.
+/// The payment details and code of [invoice] for what is still to pay, followed live: a payment that arrives takes them
+/// away. Nothing where the invoice has no code, while its payments are not known, and while the screen is recorded: the
+/// code holds the account number.
 class InvoicePaymentCodeCard extends ConsumerWidget {
-  const InvoicePaymentCodeCard({super.key, required this.invoice, required this.balance});
+  const InvoicePaymentCodeCard({super.key, required this.invoice});
 
   /// From this window width on the code stands open.
+  // content-fit: a screen this wide is not the phone that scans, and the code leaves the actions in sight
   static const double openFromWidth = 768;
 
   /// The side of the code on the screen.
   static const double _side = 200;
 
   final Invoice invoice;
-  final InvoiceBalance balance;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (ref.watch(recordingPrivacyProvider)) return const SizedBox.shrink();
-    final code = paymentCodeOf(invoice, balance, ref.watch(currentWorkspaceProvider).value);
+    final all = ref.watch(invoicesProvider);
+    // The invoice as the archive holds it now: it may have been voided or regrouped since the page opened.
+    final live = all.settled?.where((i) => i.id == invoice.id).firstOrNull ?? invoice;
+    final owed = knownBalanceOf(live, all, ref.watch(invoiceMatchesProvider));
+    final code = paymentCodeOf(live, owed, ref.watch(currentWorkspaceProvider).settled);
     if (code == null) return const SizedBox.shrink();
     final l10n = context.l10n;
-    final amount = appFormatOf(context).moneyNamed('EUR').formatMinor(code.amountCents);
+    final amount = appFormatOf(context).moneyNamed(live.currency).formatMinor(code.amountCents);
     final open = MediaQuery.sizeOf(context).width >= openFromWidth;
     final picture = _picture(context, code, amount);
     return Padding(

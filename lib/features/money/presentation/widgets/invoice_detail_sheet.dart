@@ -314,8 +314,7 @@ class _InvoiceDetailBody extends ConsumerWidget {
                 EventValidationTrail(eventId: eventId),
               const SizedBox(height: AppSpacing.lg),
 
-              if (sections.balance case final balance? when view.payer)
-                InvoicePaymentCodeCard(invoice: invoice, balance: balance),
+              if (view.payer) InvoicePaymentCodeCard(invoice: invoice),
               // Every permitted action, spelled out. #812 — the one the
               // journey expects from the issuer comes FIRST and filled;
               // otherwise the PDF keeps its historical place.

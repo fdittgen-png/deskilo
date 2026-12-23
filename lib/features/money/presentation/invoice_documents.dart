@@ -28,9 +28,6 @@ import '../../../l10n/app_localizations.dart';
 import '../../events/providers/event_providers.dart';
 import '../../plan/providers/accessory_providers.dart';
 import '../../plan/providers/floor_plan_providers.dart';
-import '../../workspace/domain/workspace.dart';
-import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../domain/invoice_line_text.dart';
 import '../domain/invoice_pdf.dart';
 import '../domain/invoice_pdf_template.dart';
@@ -40,6 +37,7 @@ import '../domain/report_data_balance.dart';
 import '../domain/report_kind.dart';
 import '../domain/seller_address.dart';
 import '../providers/money_providers.dart';
+import '../providers/money_workspace_seam.dart';
 import '../providers/usage_providers.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference, workspaceTaxReference;
 import 'invoice_document_locale.dart';
@@ -57,6 +55,7 @@ import 'swiss_qr_page.dart';
 
 // #3742 — the documents' policies, read before any of them is drawn.
 export 'document_policies.dart' show readDocumentPolicies;
+export 'invoice_payment_code.dart' show owedNow;
 export 'invoice_pdf_file_options.dart';
 export 'invoice_reminder_letter.dart';
 export 'letter_doc_pdf.dart';
@@ -412,7 +411,7 @@ Future<({List<int> bytes, String fileName})> buildFacturXFile(
     dueAt: invoiceDueAt(ref, invoice),
     copy: rendersCopy(ref),
     settledIn: settledStampOf(context, ref, invoice),
-    owed: invoiceBalanceFor(ref, invoice),
+    owed: owedNow(ref, invoice),
     facturXml: xml,
     colorProfile: icc.buffer.asUint8List(),
     template: invoicePdfTemplateFor(ref),

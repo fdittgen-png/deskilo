@@ -3,24 +3,32 @@
 // The payment code on paper: an invoice and a reminder in euros carry it with
 // its words and the amount left to pay, in each way the app draws them, and
 // never on one page more than without it.
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/banded_letter_pdf.dart';
+import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/presentation/invoice_documents.dart';
 import 'package:deskilo/features/money/presentation/invoice_payment_code.dart';
 import 'package:deskilo/features/money/presentation/report_defaults.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../../helpers/demo_money.dart';
+import '../../helpers/mock_providers.dart';
 import '../../helpers/pdf_text.dart';
 import '../../helpers/real_async.dart';
 
@@ -71,6 +79,7 @@ Future<Uint8List> _print(
   Invoice invoice, {
   InvoiceMatch? match,
   bool positioned = true,
+  bool known = true,
   String iban = 'FR76 3000 1007 9412 3456 7890 185',
 }) async {
   Uint8List? bytes;
@@ -89,6 +98,7 @@ Future<Uint8List> _print(
               workspace: _workspace(positioned: positioned, iban: iban),
               copy: true,
               balance: invoiceBalanceOf(invoice, match),
+              owed: known ? invoiceBalanceOf(invoice, match) : null,
             ),
           );
           bytes = Uint8List.fromList(pdf.bytes);
@@ -107,6 +117,48 @@ Future<Uint8List> _print(
 /// The app's own letter in [cut], from its file.
 pw.Font _font(String cut) =>
     pw.Font.ttf(File('assets/fonts/Roboto-$cut.ttf').readAsBytesSync().buffer.asByteData());
+
+/// The reminder letter the app sends, with [matches] as the read of the payments.
+Future<Uint8List> _remind(WidgetTester tester, Future<Map<String, InvoiceMatch>> Function() matches) async {
+  Uint8List? bytes;
+  await tester.pumpWidget(ProviderScope(
+    retry: (_, _) => null,
+    overrides: [
+      ...standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace(), money: DemoMoney()),
+      currentWorkspaceProvider.overrideWith((ref) async => _workspace()),
+      invoicesProvider.overrideWith((ref) async => [_invoice()]),
+      invoiceMatchesProvider.overrideWith((ref) => matches()),
+      dunningRulesProvider.overrideWith((ref) async => const DunningRules()),
+    ],
+    child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Consumer(
+        builder: (context, ref, _) => TextButton(
+          key: const ValueKey('go'),
+          onPressed: () async {
+            // asked for first and not awaited: it answers while the others are read, or it does not
+            ref.read(invoiceMatchesProvider);
+            await ref.read(currentWorkspaceProvider.future);
+            await ref.read(invoicesProvider.future);
+            await ref.read(invoicePdfTemplateProvider.future);
+            await ref.read(dunningRulesProvider.future);
+            await ref.read(documentPaymentTermProfilesProvider.future);
+            await ref.read(workspaceMembersProvider.future);
+            if (!context.mounted) return;
+            final pdf = await buildReminderPdfFile(
+                context, ref, _invoice(), level: 1, reference: ActiveTaxReference.current);
+            bytes = Uint8List.fromList(pdf.bytes);
+          },
+          child: const Text('go'),
+        ),
+      ),
+    ),
+  ));
+  await tester.tap(find.byKey(const ValueKey('go')));
+  await untilRealAndPumped(tester, () => bytes != null, what: 'the reminder PDF build');
+  return bytes!;
+}
 
 String _textOf(Uint8List pdf) => pdfPageLines(pdf).join(' ');
 
@@ -127,6 +179,8 @@ void main() {
       expect(_textOf(await _print(tester, _invoice(currency: 'CHF'), positioned: positioned)), isNot(contains(_scan)));
       expect(_textOf(await _print(tester, _invoice(), match: paid, positioned: positioned)), isNot(contains(_scan)));
       expect(_textOf(await _print(tester, _invoice(), iban: '', positioned: positioned)), isNot(contains(_scan)));
+      expect(_textOf(await _print(tester, _invoice(), known: false, positioned: positioned)), isNot(contains(_scan)),
+          reason: 'payments that were not read are not zero');
     });
 
     testWidgets('$how: the code never costs a page', (tester) async {
@@ -140,6 +194,24 @@ void main() {
     });
   }
 
+  test('what is owed is unknown until both reads answered', () {
+    const reading = AsyncLoading<Map<String, InvoiceMatch>>();
+    final failed = AsyncError<Map<String, InvoiceMatch>>(StateError('no answer'), StackTrace.empty);
+    final all = AsyncData([_invoice()]);
+    expect(knownBalanceOf(_invoice(), all, reading), isNull);
+    expect(knownBalanceOf(_invoice(), all, failed), isNull);
+    expect(knownBalanceOf(_invoice(), const AsyncLoading(), const AsyncData({})), isNull);
+    expect(knownBalanceOf(_invoice(), all, AsyncData({'i1': _part}))!.stillDueCents, 155920);
+  });
+
+  testWidgets('the reminder the app sends: the code once the payments are read, none when they were not', (tester) async {
+    expect(_textOf(await _remind(tester, () async => {'i1': _part})), contains(_scan));
+    await tester.pumpWidget(const SizedBox());
+    expect(_textOf(await _remind(tester, () => Future.error(StateError('no answer')))), isNot(contains(_scan)));
+    await tester.pumpWidget(const SizedBox());
+    expect(_textOf(await _remind(tester, () => Completer<Map<String, InvoiceMatch>>().future)), isNot(contains(_scan)));
+  });
+
   test('a reminder asks for what is left, beside its small print', () async {
     final l10n = AppLocalizationsEn();
     final report = renderReportBands(bands: defaultReminderBands(2, l10n), data: const {
@@ -152,7 +224,7 @@ void main() {
       report: report, pageLabel: 'Page', documentTitle: 'Reminder',
       baseFont: _font('Regular'), boldFont: _font('Bold'),
       paymentCode: printedPaymentCode(
-        paymentCodeOf(_invoice(), invoiceBalanceOf(_invoice(), match), _workspace()), l10n, 'en'),
+        paymentCodeOf(_invoice(), invoiceBalanceOf(_invoice(), match), _workspace()), 'EUR', l10n, 'en'),
     );
     final pdf = await letter(_part).toPdf();
     expect(_textOf(pdf), contains(_scan));

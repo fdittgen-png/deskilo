@@ -2,8 +2,11 @@
 //
 // An open invoice in Me: on a phone the payment details to copy lead and the
 // code is folded, on a wide screen the code stands open; never while recording.
+import 'dart:async';
+
 import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_detail_sheet.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -47,17 +50,27 @@ final _card = find.byKey(const ValueKey('invoice-payment-code'));
 final _copy = find.byKey(const ValueKey('invoice-payment-code-copy'));
 final _picture = find.byKey(const ValueKey('invoice-payment-code-picture'));
 
-/// Opens the invoice's sheet at [width], as its customer unless [payer] is off.
-Future<void> _open(WidgetTester tester, double width, {bool payer = true, bool recording = false}) async {
+/// Opens the invoice's sheet at [width], as its customer unless [payer] is off; [matches] is the read of the payments,
+/// which answers with the part payment.
+Future<void> _open(
+  WidgetTester tester,
+  double width, {
+  bool payer = true,
+  bool recording = false,
+  Future<Map<String, InvoiceMatch>> Function()? matches,
+}) async {
   tester.view.physicalSize = Size(width, 1400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
+      retry: (_, _) => null,
       overrides: [
         ...standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace(), money: DemoMoney()),
         currentWorkspaceProvider.overrideWith((ref) async => _workspace),
         recordingPrivacyProvider.overrideWithValue(recording),
+        invoicesProvider.overrideWith((ref) async => [_invoice]),
+        invoiceMatchesProvider.overrideWith((ref) => matches?.call() ?? Future.value({'i1': _part})),
       ],
       child: MaterialApp(
         home: Scaffold(
@@ -114,6 +127,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(copied, allOf(contains('Test Space'), contains('FR7630001007941234567890185'),
         contains('1,559.20'), contains('INV-2026-0042')));
+  });
+
+  testWidgets('no code while the payments are being read, nor when the read failed', (tester) async {
+    final reading = Completer<Map<String, InvoiceMatch>>();
+    await _open(tester, 1440, matches: () => reading.future);
+    expect(_card, findsNothing);
+    reading.complete({'i1': _part});
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: _card, matching: find.textContaining('1,559.20')), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await _open(tester, 1440, matches: () => Future.error(StateError('no answer')));
+    expect(_card, findsNothing);
+  });
+
+  testWidgets('the code goes when the payment arrives while the sheet is open', (tester) async {
+    var answer = {'i1': _part};
+    await _open(tester, 1440, matches: () async => answer);
+    expect(_picture, findsOneWidget);
+    answer = {
+      'i1': InvoiceMatch(
+        invoiceId: 'i1', paidCents: 373680, resolution: 'exact', matchedAt: DateTime(2026, 8, 12)),
+    };
+    ProviderScope.containerOf(tester.element(_card)).invalidate(invoiceMatchesProvider);
+    await tester.pumpAndSettle();
+    expect(_card, findsNothing);
   });
 
   testWidgets('nothing for the one who issued it, nothing while recording', (tester) async {
