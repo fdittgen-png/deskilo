@@ -21,6 +21,10 @@ class InMemoryPlaceSettlement implements PlaceSettlementPort {
     required String bookingId,
     required SettleHow how,
   }) async {
+    // a course is settled whole, whichever of its places is asked about
+    if (_roster.courses case final courses? when courses.holds(bookingId)) {
+      return courses.settle(workspaceId, requestId: requestId, bookingId: bookingId, how: how);
+    }
     final place = _roster.placeOf(bookingId);
     final payment = place?.payment;
     if (place == null || payment == null) throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire);

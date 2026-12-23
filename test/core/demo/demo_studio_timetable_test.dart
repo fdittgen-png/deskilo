@@ -5,6 +5,7 @@
 // the Tuesday of the week, for that date only.
 import 'package:deskilo/core/demo/data/demo_money.dart'
     show
+        demoBrightonCourse,
         demoBrightonDeepTissueId,
         demoBrightonPrivateLessonId,
         demoBrightonRoomHire,
@@ -113,16 +114,16 @@ void main() {
       final classes = {for (final s in services) if (s.session.offeredAs == ServiceOffer.klass) s.id};
       expect(classes, {demoStudioYogaFlowId, demoStudioPilatesMatId});
       // #5348 -- the massage and the private lesson the desk hands from one practitioner to another
-      // and what the rooms practitioners hire are invoiced as, which nobody books
+      // and what the rooms practitioners hire are invoiced as, which nobody books, and the course, booked whole
       expect({for (final s in services) s.id}.difference(classes),
-          {demoBrightonDeepTissueId, demoBrightonPrivateLessonId, demoBrightonRoomHire.id});
+          {demoBrightonDeepTissueId, demoBrightonPrivateLessonId, demoBrightonRoomHire.id, demoBrightonCourse.id});
     });
 
-    test('its week is five classes with Dalia in Studio A, within her hours: 52 places', () {
+    test('its week is five classes and an evening of its course with Dalia in Studio A, within her hours: 60 places', () {
       final dalia = demoSessionPractitioners[demoStudioSpaceId]!.singleWhere((p) => p.id == 'demo-studio-dalia');
       final room = demoSessionRooms[demoStudioSpaceId]!.singleWhere((r) => r.kind == 'Studio');
-      expect(studio, hasLength(5));
-      expect(studio.fold<int>(0, (sum, e) => sum + e.capacity), 52);
+      expect(studio, hasLength(6));
+      expect(studio.fold<int>(0, (sum, e) => sum + e.capacity), 60);
       expect(studio.map((e) => e.weekday).toSet(), {1, 2, 3, 4, 5});
       for (final e in studio) {
         expect((e.practitionerId, e.roomId), (dalia.id, room.id));
