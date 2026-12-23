@@ -14,6 +14,7 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/list_detail_route.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/ui/async_read_body.dart';
@@ -276,7 +277,9 @@ class _HeldEngagement extends StatelessWidget {
                   ? l10n.sessionEngagementAlsoSupplier
                   : '${l10n.sessionEngagementAlsoSupplier} · $supplierName',
             ),
-            onPressed: () => context.push(
+            // over the open practitioner: what was typed there stays
+            onPressed: () => openRecordOver(
+              context,
               '${Routes.moneySuppliers}/${Uri.encodeComponent(supplier)}',
             ),
           ),

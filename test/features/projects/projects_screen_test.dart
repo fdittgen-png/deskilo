@@ -203,4 +203,15 @@ void main() {
     await settle(tester);
     expect(find.text('bill-b-1'), findsOneWidget);
   });
+
+  for (final size in const [Size(390, 844), Size(1440, 900)]) {
+    testWidgets('Review supplier bill shows the bill at ${size.width.round()} px', (tester) async {
+      final door = FakeProjectDoor(entries: [entry('e-1', 'Purchase', sell: null, supplier: 's-1', bill: 'b-1')]);
+      await pumpProjects(tester, door, at: '/money/projects/p-1', size: size);
+      await tester.ensureVisible(find.byKey(const ValueKey('project-entry-bill-e-1')));
+      await tester.tap(find.byKey(const ValueKey('project-entry-bill-e-1')));
+      await settle(tester);
+      expect(find.text('bill-b-1'), findsOneWidget);
+    });
+  }
 }

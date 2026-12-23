@@ -156,9 +156,19 @@ Future<void> pumpProjects(
         path: '/invoices/:id',
         builder: (_, s) => Text('invoice-${s.pathParameters['id']}'),
       ),
+      // the purchases as the app draws them: on a large window the list draws the open bill, the bill's page nothing
       GoRoute(
-        path: '/money/purchases/doc/:id',
-        builder: (_, s) => Text('bill-${s.pathParameters['id']}'),
+        path: '/money/purchases',
+        builder: (_, _) => OpenRecord(
+          listPath: '/money/purchases/doc',
+          builder: (context, id) => Text(id == null || !recordBesideList(context) ? 'purchases' : 'bill-$id'),
+        ),
+        routes: [
+          GoRoute(
+            path: 'doc/:id',
+            pageBuilder: (context, state) => recordPage(context, state, (id) => Text('bill-$id')),
+          ),
+        ],
       ),
     ],
   );
