@@ -9,7 +9,6 @@ import '../../../core/validation/pending_validation.dart';
 import '../domain/billing_rules.dart';
 import '../domain/command_receipt.dart';
 import '../domain/invoice_commands.dart';
-import '../domain/invoice_payment.dart';
 import 'supabase_invoice_action_commands.dart';
 
 /// #2591 C3 — the invoice commands, with their own client. The bodies are

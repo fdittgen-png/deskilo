@@ -16,7 +16,6 @@
 import 'dart:math';
 
 import 'package:deskilo/features/events/domain/workspace_event.dart';
-import 'package:deskilo/features/money/domain/invoice_commands.dart' show PaymentAllocation;
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -211,7 +210,7 @@ Future<void> _applyDeclared(
   // Each invoice takes what is due on it, as far as the payment goes: a part leaves the last one open.
   var left = amountCents;
   var isPart = false;
-  final parts = <PaymentAllocation>[];
+  final parts = <({String invoiceId, int amountCents})>[];
   for (final inv in money.invoices) {
     if (!claim.contains(inv.id)) continue;
     final due = demoStillDue(money, inv);

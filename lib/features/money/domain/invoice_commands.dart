@@ -6,6 +6,8 @@ import 'billing_rules.dart';
 import 'command_receipt.dart';
 import 'invoice_payment.dart';
 
+export 'invoice_payment.dart';
+
 /// One part of a payment: [amountCents] of it settles [invoiceId] (#3671).
 typedef PaymentAllocation = ({String invoiceId, int amountCents});
 

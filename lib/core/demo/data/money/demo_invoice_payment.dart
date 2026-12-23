@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// A payment recorded on an invoice in one step, in the Demo, by the rules of take_invoice_payment_v1: a part leaves the
-// rest open, what is above the amount due stays the customer's credit, the same request books nothing twice, and where a
-// second person decides the payment it waits.
+// A payment recorded on an invoice in one step, in the Demo, by the rules of take_invoice_payment_v1: a part leaves
+// the rest open, what is above the amount due stays the customer's credit, the same request books nothing twice, and
+// where a second person decides the payment it waits.
 import 'dart:math';
 
-import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/invoice_payment.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -48,7 +47,11 @@ class DemoInvoicePayments {
   /// The invoice [payment] is for, or the refusal of what cannot be recorded.
   Invoice _payable(InvoicePaymentRequest payment) {
     if (payment.amountCents <= 0) {
-      throw const Refusal(code: DkCode.dkc07, message: 'amount must be positive', details: '{"reason": "not_positive"}');
+      throw const Refusal(
+        code: DkCode.dkc07,
+        message: 'amount must be positive',
+        details: '{"reason": "not_positive"}',
+      );
     }
     final now = _m.clock();
     if (payment.paidOn?.isAfter(DateTime(now.year, now.month, now.day)) ?? false) {
@@ -81,13 +84,10 @@ class DemoInvoicePayments {
     final paidOn = payment.paidOn ?? DateTime(now.year, now.month, now.day);
     final note = payment.note.trim();
     final requests = _m.eventRepository;
-    final event = WorkspaceEvent(
-      id: 'evt-invoice-payment-${payment.requestId}',
-      workspaceId: invoice.workspaceId,
-      type: EventType.payment,
-      action: EventAction.created,
-      actorMemberId: requests?.respondingMemberId ?? '',
-      subjectMemberId: invoice.memberId,
+    final id = 'evt-invoice-payment-${payment.requestId}';
+    final event = requests?.invoicePayment(
+      id: id,
+      customerId: invoice.memberId,
       payload: {
         'amount_cents': payment.amountCents,
         'note': note,
@@ -96,8 +96,6 @@ class DemoInvoicePayments {
         'period': yearMonth(paidOn.year, paidOn.month),
         'allocation_mode': 'explicit',
       },
-      status: EventStatus.pending,
-      createdAt: now,
     );
     InvoicePaymentTaken answer({String? paymentId, String? waitingFor}) => InvoicePaymentTaken(
       invoiceId: invoice.id,
@@ -108,16 +106,16 @@ class DemoInvoicePayments {
       dueAfterCents: due - part,
       excessCents: payment.amountCents - part,
     );
-    if (requests != null && requests.invoicePaymentWaits(event)) {
+    if (requests != null && event != null && requests.invoicePaymentWaits(event)) {
       if (_m.claims.values.any((ids) => ids.contains(invoice.id))) {
         throw const Refusal(code: DkCode.dkc06, message: 'the invoice is already in another payment');
       }
       requests.events.add(event);
-      _m.claims[event.id] = [invoice.id];
-      return answer(waitingFor: event.id);
+      _m.claims[id] = [invoice.id];
+      return answer(waitingFor: id);
     }
-    requests?.events.add(event.copyWith(status: EventStatus.confirmed, decidedAt: now));
-    final paymentId = 'ledger-${event.id}';
+    if (event != null) requests?.recordConfirmed(event);
+    final paymentId = 'ledger-$id';
     _m.ledger.add(
       LedgerEntry(
         id: paymentId,
