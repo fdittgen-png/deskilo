@@ -20,6 +20,8 @@ begin
                       else '{}'::jsonb end
          from public.events e join public.workspaces w on w.id = e.workspace_id
         where e.id = p_event_id and e.workspace_id = p_workspace_id)
-    end);
+    end
+    -- read from the business itself, so that no caller has to say it
+    || case when public.is_test_side(p_workspace_id) then '{"test_side": true}'::jsonb else '{}'::jsonb end);
 end;
 $function$

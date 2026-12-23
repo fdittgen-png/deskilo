@@ -50,7 +50,7 @@ $$;
 do $$
 begin
   perform set_config('t.a', pg_temp.as_user('a1',
-    $q$select to_jsonb(public.create_workspace('Works alone', 'FR', 'EUR', 'Europe/Paris', 'dev', false, null))$q$) #>> '{}', true);
+    $q$select to_jsonb(public.create_workspace('Works alone', 'FR', 'EUR', 'Europe/Paris', 'prod', false, null))$q$) #>> '{}', true);
 end;
 $$;
 update public.workspaces

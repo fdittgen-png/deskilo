@@ -10,6 +10,8 @@ declare
   v_me uuid;
   v_order public.purchase_orders;
   v_send public.purchase_order_sends;
+  v_recipient text;
+  v_replaced boolean;
   -- A technical bound, not a business value: far beyond any live attempt;
   -- resolve_purchase_order_send_v1 decides by hand after the same bound.
   c_stuck constant interval := interval '10 minutes';
@@ -39,6 +41,11 @@ begin
   if v_order.recipient_email !~ '^[^\s@<>",;()\[\]\\]+@[^\s@<>",;()\[\]\\]+\.[^\s@<>",;()\[\]\\]+$' or v_order.recipient_email ~ '[\r\n]' then
     raise exception 'the order names no address to e-mail it to' using errcode = '22023';
   end if;
+  select o.address, o.replaced into v_recipient, v_replaced
+    from public.outgoing_recipient(p_workspace_id, btrim(v_order.recipient_email)) o;
+  if v_recipient is null then
+    raise exception 'the order names no address to e-mail it to' using errcode = '22023';
+  end if;
   if not exists (select 1 from public.purchase_order_mail_settings m
                   where m.workspace_id = p_workspace_id and m.has_api_key) then
     raise exception 'this space has not configured how it e-mails its orders' using errcode = '22023';
@@ -48,8 +55,8 @@ begin
     raise exception 'an earlier send of this order has no confirmed outcome: check before sending again'
       using errcode = '55000';
   end if;
-  insert into public.purchase_order_sends (id, workspace_id, order_id, recipient, actor_member_id)
-  values (p_attempt_id, p_workspace_id, p_order_id, btrim(v_order.recipient_email), v_me)
+  insert into public.purchase_order_sends (id, workspace_id, order_id, recipient, recipient_replaced, actor_member_id)
+  values (p_attempt_id, p_workspace_id, p_order_id, v_recipient, v_replaced, v_me)
   returning * into v_send;
   return public.purchase_order_send_json(v_send.id)
     || jsonb_build_object('opened', true, 'sendable', true);

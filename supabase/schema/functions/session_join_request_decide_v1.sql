@@ -16,6 +16,7 @@ declare
   v_enrolment uuid;
   v_detail text;
   v_event uuid;
+  v_own boolean;
 begin
   if not public.feature_effective(p_workspace_id, 'sessions')
      or not public.feature_effective(p_workspace_id, 'sessionRequests') then
@@ -28,8 +29,9 @@ begin
      or not public.session_join_decider(v_r) then
     perform public.refuse('DKO08', '{"reason": "not_allowed"}'::jsonb, 'not allowed to decide this request');
   end if;
-  -- nobody approves their own request: neither the person it is for nor who sent it
-  if v_me.id = v_r.member_id or v_me.id is not distinct from v_r.requested_by then
+  -- nobody approves their own request: neither the person it is for nor who sent it; only the owner, on the test side
+  v_own := v_me.id = v_r.member_id or v_me.id is not distinct from v_r.requested_by;
+  if v_own and not (v_me.is_owner and public.is_test_side(p_workspace_id)) then
     perform public.refuse('DKO08', '{"reason": "own_request"}'::jsonb, 'nobody decides their own request');
   end if;
   if char_length(v_reason) > 500 then
@@ -89,6 +91,10 @@ begin
   end if;
   v_event := public.session_join_audit(v_r, v_me.id);
   update public.session_join_requests set event_id = v_event where id = v_r.id returning * into v_r;
+  if v_own then
+    perform public.record_sole_decision(p_workspace_id, v_me.id,
+      case when p_accept then 'request_accepted' else 'request_declined' end, null, null, null, v_event);
+  end if;
   perform public.session_join_notice(v_r);
   return public.session_request_end(p_workspace_id, p_request_id, jsonb_strip_nulls(jsonb_build_object(
     'join_request_id', v_r.id, 'state', v_r.state, 'outcome', v_r.outcome, 'booking_id', v_r.booking_id,
