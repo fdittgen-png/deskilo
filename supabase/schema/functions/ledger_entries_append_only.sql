@@ -30,6 +30,13 @@ begin
                 where p.credit_ledger_id = old.id)) then
     return old;
   end if;
+  -- What a match kept as a credit goes when that match is rejected. The request is then waiting (it expires) or just
+  -- rejected; that of an approved match is confirmed for good, so its credit is never deleted.
+  if old.kind = 'credit' and old.category = 'adjustment' and exists (
+       select 1 from public.invoice_match_payments p join public.events e on e.id = p.event_id
+        where p.credit_ledger_id = old.id and e.type = 'invoice_payment' and e.status in ('pending', 'rejected')) then
+    return old;
+  end if;
   raise exception
     'a ledger entry is never deleted: only a payment credit still awaiting '
     'validation may be released';
