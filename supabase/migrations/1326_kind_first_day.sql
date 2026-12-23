@@ -146,4 +146,4 @@ $fn$;
 revoke execute on function public.supplier_guard(uuid) from public, anon, authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1325);
+select public.set_deskilo_schema_version(1326);
