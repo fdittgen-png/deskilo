@@ -3,8 +3,8 @@
 # counts that request as waiting for them; pgTAP 969 holds it against what respond_to_event takes. customer_statement_items,
 # customer_statement_moves and period_check_moves -- a credit note its written-off invoice used up is no credit any more,
 # and the write-off is told by what was given up; pgTAP 975 runs the open items, the history and the check of a period.
-customer_statement_items@1324
-customer_statement_moves@1324
-my_waiting_v1@1324
-period_check_moves@1324
-respond_to_event@1324
+customer_statement_items@1325
+customer_statement_moves@1325
+my_waiting_v1@1325
+period_check_moves@1325
+respond_to_event@1325

@@ -301,4 +301,4 @@ revoke execute on function public.customer_statement_items(uuid, uuid, timestamp
 revoke execute on function public.customer_statement_moves(uuid, uuid, jsonb, jsonb, timestamptz, text) from public, anon, authenticated;
 revoke execute on function public.period_check_moves(uuid, timestamptz, timestamptz) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1324);
+select public.set_deskilo_schema_version(1325);
