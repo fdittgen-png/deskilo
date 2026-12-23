@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show FutureProvider, Pro
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/data/unreadable_rows.dart';
+import '../../../core/privacy/recording_privacy.dart' show recordingName;
 import '../../../core/privacy/recording_providers.dart';
 import '../../../core/settings/active_settings.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -100,6 +101,24 @@ final recordedSupplierPartiesProvider = FutureProvider.autoDispose.family<Map<St
     return const {};
   }
 }, retry: (_, _) => null);
+
+/// [read] as a page of [workspaceId] shows it, for records that know a supplier by its name alone: the server's own words,
+/// and while the app is being filmed what [invent] makes of them. The function handed to [invent] gives each true name the
+/// one the supplier's own page shows, and a name no supplier has one of its own. A read that fails fails here with the
+/// same error.
+Future<T> shownWithSupplierNames<T>(
+  Ref ref,
+  String workspaceId,
+  Future<T> read,
+  T Function(T sent, String Function(String name) named) invent,
+) {
+  if (!ref.watch(recordingPrivacyProvider)) return read;
+  final parties = ref.watch(recordedSupplierPartiesProvider(workspaceId).future);
+  return read.then((sent) async {
+    final known = await parties;
+    return invent(sent, (name) => recordingName(recordingPartyKey(known, name), name));
+  });
+}
 
 /// #3913 — whether the last read of [workspaceId]'s statements left one out
 /// (a statement this version cannot read): a figure summed over them is then

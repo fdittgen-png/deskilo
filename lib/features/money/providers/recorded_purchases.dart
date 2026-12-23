@@ -9,6 +9,7 @@ import '../domain/business_receivables.dart';
 import '../domain/purchase.dart';
 import '../domain/purchase_order.dart';
 import '../domain/supplier_payables_page.dart';
+import '../domain/workspace_asset.dart';
 
 /// The order [id] a page showed is gone or was changed since: what was to be printed or mailed is not made.
 class PurchaseOrderNotAsShown implements TypedRefusal {
@@ -85,6 +86,38 @@ PurchaseDetail recordingPurchaseDetail(PurchaseDetail detail, Map<String, String
     dueOn: detail.dueOn,
   );
 }
+
+/// [asset] with its seller invented by [named], and why it was decided as a reference; the piece itself, its cost and its
+/// document stay.
+WorkspaceAsset recordingAsset(WorkspaceAsset asset, String Function(String name) named) => WorkspaceAsset(
+  id: asset.id,
+  revision: asset.revision,
+  assetNumber: asset.assetNumber,
+  description: asset.description,
+  currency: asset.currency,
+  acquisitionCostCents: asset.acquisitionCostCents,
+  supplierName: named(asset.supplierName),
+  originalReference: asset.originalReference,
+  decision: asset.decision,
+  decisionBasis: recordingReference(asset.decisionBasis),
+  state: asset.state,
+  availableForUseOn: asset.availableForUseOn,
+  custodianMemberId: asset.custodianMemberId,
+  externalAssetId: asset.externalAssetId,
+  purchaseId: asset.purchaseId,
+  lineNo: asset.lineNo,
+);
+
+/// [line], bought and not registered yet, with its seller invented by [named].
+AssetCandidateLine recordingCandidateLine(AssetCandidateLine line, String Function(String name) named) => AssetCandidateLine(
+  purchaseId: line.purchaseId,
+  lineNo: line.lineNo,
+  description: line.description,
+  grossCents: line.grossCents,
+  currency: line.currency,
+  supplierName: named(line.supplierName),
+  originalReference: line.originalReference,
+);
 
 /// [row] with whom the amount is owed to invented.
 PayableRow recordingPayable(PayableRow row, Map<String, String> keys) =>
