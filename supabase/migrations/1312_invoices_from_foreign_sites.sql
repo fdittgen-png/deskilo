@@ -63,4 +63,4 @@ comment on function public.invoices_from_foreign_sites_v1(uuid, uuid, integer) i
 revoke execute on function public.invoices_from_foreign_sites_v1(uuid, uuid, integer) from public, anon;
 grant execute on function public.invoices_from_foreign_sites_v1(uuid, uuid, integer) to authenticated;
 
-select public.set_deskilo_schema_version(1311);
+select public.set_deskilo_schema_version(1312);
