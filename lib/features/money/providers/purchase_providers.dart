@@ -5,6 +5,8 @@ import '../application/purchase_commands.dart';
 import '../data/supabase_purchase_repository.dart';
 import '../domain/purchase.dart';
 import 'credit_providers.dart';
+import 'recorded_purchases.dart';
+import 'supplier_providers.dart' show shownWithSuppliers;
 
 // #4512 -- the business's expense categories are read where a purchase is filed
 export 'accounting_export_profile_providers.dart';
@@ -29,20 +31,27 @@ final purchasesProvider = FutureProvider.autoDispose
           ref.watch(purchaseRepositoryProvider).fetchPurchases(workspaceId),
     );
 
-/// One document with its lines and evidence.
+/// One document with its lines and evidence, as the pages show it: its supplier is invented while the app is filmed.
 final purchaseDetailProvider = FutureProvider.autoDispose
     .family<PurchaseDetail, ({String workspaceId, String purchaseId})>(
-      (ref, key) => ref
-          .watch(purchaseRepositoryProvider)
-          .fetchDetail(key.workspaceId, key.purchaseId),
+      (ref, key) => shownWithSuppliers(
+        ref,
+        key.workspaceId,
+        ref.watch(purchaseRepositoryProvider).fetchDetail(key.workspaceId, key.purchaseId),
+        recordingPurchaseDetail,
+      ),
     );
 
 /// What the space owes for approved purchases: a member's own claims, a
-/// manager's all of them.
+/// manager's all of them. The creditors are invented while the app is filmed.
 final payablesProvider = FutureProvider.autoDispose
     .family<List<PayableRow>, String>(
-      (ref, workspaceId) =>
-          ref.watch(purchaseRepositoryProvider).fetchPayables(workspaceId),
+      (ref, workspaceId) => shownWithSuppliers(
+        ref,
+        workspaceId,
+        ref.watch(purchaseRepositoryProvider).fetchPayables(workspaceId),
+        (rows, keys) => [for (final r in rows) recordingPayable(r, keys)],
+      ),
     );
 
 /// #2573 — the sites, levels and offices a purchase line can name.

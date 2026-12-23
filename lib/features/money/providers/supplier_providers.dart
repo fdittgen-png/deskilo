@@ -29,14 +29,15 @@ final suppliersProvider = FutureProvider.autoDispose
       (ref, workspaceId) {
         final read = ref.watch(supplierRepositoryProvider).fetchSuppliers(workspaceId);
         if (!ref.watch(recordingPrivacyProvider)) return read;
-        final keys = ref.watch(_supplierKeysProvider(workspaceId).future);
+        final keys = ref.watch(recordedSupplierKeysProvider(workspaceId).future);
         return (read, keys).wait.then((r) => [for (final s in r.$1) recordingSupplier(s, r.$2)]);
       },
     );
 
-/// What the invented name of each supplier is made from while the app is being filmed. Links that cannot be read leave
+/// What the invented name of each supplier is made from while the app is being filmed, for every record that names one:
+/// an order, a bill and the supplier's own page then agree. Links that cannot be read leave
 /// every supplier under its own key: the names are invented all the same, only not shared with the customers.
-final _supplierKeysProvider = FutureProvider.autoDispose.family<Map<String, String>, String>((ref, workspaceId) async {
+final recordedSupplierKeysProvider = FutureProvider.autoDispose.family<Map<String, String>, String>((ref, workspaceId) async {
   final links = ref.watch(supplierRepositoryProvider).fetchPartyMembers(workspaceId);
   try {
     return recordingSupplierKeys(await links);
@@ -45,6 +46,14 @@ final _supplierKeysProvider = FutureProvider.autoDispose.family<Map<String, Stri
     return const {};
   }
 });
+
+/// [read] as a page of [workspaceId] shows it: the server's own words, and while the app is being filmed what [invent]
+/// makes of them with the keys of the suppliers. A read that fails fails here with the same error.
+Future<T> shownWithSuppliers<T>(Ref ref, String workspaceId, Future<T> read, T Function(T, Map<String, String>) invent) {
+  if (!ref.watch(recordingPrivacyProvider)) return read;
+  final keys = ref.watch(recordedSupplierKeysProvider(workspaceId).future);
+  return read.then((sent) async => invent(sent, await keys));
+}
 
 /// The suppliers as the server sent them, for what is no page: a printed purchase order, an accounting export and the
 /// check for a supplier already there read the true ones while the app is being filmed too.

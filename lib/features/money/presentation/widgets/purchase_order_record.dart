@@ -13,6 +13,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
@@ -287,7 +288,8 @@ class PurchaseOrderDetails extends ConsumerWidget {
               icon: const Icon(Icons.print_outlined),
               label: Text(l10n.purchaseOrderPrint),
             ),
-            if (canWrite && draft) ...[
+            // the form would save the invented address and note: a filmed order is only read
+            if (canWrite && draft && !ref.watch(recordingPrivacyProvider))
               OutlinedButton.icon(
                 key: ValueKey('purchase-order-edit-${order.reference}'),
                 onPressed: () => PurchaseOrderSheet(
@@ -297,13 +299,13 @@ class PurchaseOrderDetails extends ConsumerWidget {
                 icon: const Icon(Icons.edit_outlined),
                 label: Text(l10n.purchaseOrderEdit),
               ),
+            if (canWrite && draft)
               OutlinedButton.icon(
                 key: ValueKey('purchase-order-sent-${order.reference}'),
                 onPressed: () => _markSent(context, ref),
                 icon: const Icon(Icons.outbox_outlined),
                 label: Text(l10n.purchaseOrderMarkSent),
               ),
-            ],
             if (canWrite && order.state.open)
               TextButton(
                 key: ValueKey('purchase-order-cancel-${order.reference}'),

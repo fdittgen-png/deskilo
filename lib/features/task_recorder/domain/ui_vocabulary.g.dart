@@ -9491,6 +9491,7 @@ const Set<String> uiCommandMessages = {
   'the invoice behind a page was not read',
   'the place labels were not made',
   'the price tags were not printed',
+  'the purchase order behind a page was not read',
   'the shelf labels were not made',
   'twin creation failed',
   'unblock failed',

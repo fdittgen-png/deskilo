@@ -15,6 +15,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -96,7 +97,8 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
       PurchaseOrder? order;
       if (widget.orderId != null) {
         order = orders!.requireValue.where((o) => o.id == widget.orderId).firstOrNull;
-        if (order == null || order.state != PurchaseOrderState.draft) {
+        // a filmed order is only read: the form would save what it shows
+        if (order == null || order.state != PurchaseOrderState.draft || ref.read(recordingPrivacyProvider)) {
           _leave();
           return _waiting(title);
         }
