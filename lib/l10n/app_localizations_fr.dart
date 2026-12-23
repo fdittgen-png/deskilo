@@ -20784,6 +20784,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce guide ne peut pas démarrer ici : connectez-vous et activez l\'enregistreur de tâches dans cet espace.';
 
   @override
+  String get handoffAcceptDifferences =>
+      'J’ai vu les écarts et j’envoie le fichier avec eux.';
+
+  @override
+  String get handoffAcceptUnchecked =>
+      'Envoyer le fichier sans vérification complète. Le fichier l’indique.';
+
+  @override
   String handoffAmountOutOfRange(String number) {
     return '$number : un total trop grand pour être transmis exactement';
   }
@@ -20795,6 +20803,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get handoffChanged =>
       'Les factures ont changé pendant votre relecture. Exportez à nouveau pour voir les comptes actuels.';
+
+  @override
+  String get handoffCheckAgain =>
+      'Relancez la vérification avant d’enregistrer le fichier.';
+
+  @override
+  String get handoffCheckFailed =>
+      'La vérification n’a pas pu être lue. Relancez-la.';
+
+  @override
+  String get handoffCheckOutdated =>
+      'Les comptes ont changé depuis cette vérification. Relancez-la.';
 
   @override
   String handoffDuplicate(String number) {
@@ -20810,6 +20830,17 @@ class AppLocalizationsFr extends AppLocalizations {
           '$count récapitulatifs de règlement écartés : leurs factures figurent déjà',
       one:
           '$count récapitulatif de règlement écarté : ses factures figurent déjà',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String handoffFirstTime(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documents partent pour la première fois.',
+      one: '$count document part pour la première fois.',
     );
     return '$_temp0';
   }
@@ -34476,6 +34507,304 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pendingStillWaiting => 'Toujours en attente d’approbation.';
+
+  @override
+  String get periodCheckAgain => 'Relancer la vérification';
+
+  @override
+  String periodCheckBlockAccount(String role) {
+    return 'Le compte défini pour $role ne peut pas être utilisé.';
+  }
+
+  @override
+  String periodCheckBlockIssuer(String subject) {
+    return 'Les documents sans site sont absents des livres, à commencer par $subject.';
+  }
+
+  @override
+  String periodCheckBlockRate(String subject) {
+    return 'Aucun taux de change n’est enregistré pour $subject.';
+  }
+
+  @override
+  String periodCheckBlockRole(String role) {
+    return 'Aucun compte n’est défini pour $role.';
+  }
+
+  @override
+  String periodCheckBlockTax(String subject) {
+    return 'Une taxe de $subject n’est pas classée.';
+  }
+
+  @override
+  String periodCheckBlockUnbalanced(String subject) {
+    return 'Les parties de $subject ne donnent pas son total.';
+  }
+
+  @override
+  String periodCheckCaptured(String provider, String amount, String date) {
+    return '$provider : $amount du $date ont été encaissés et manquent au compte du client.';
+  }
+
+  @override
+  String get periodCheckCapturedElsewhere =>
+      'Un prestataire a encaissé un paiement qui manque au compte du client.';
+
+  @override
+  String periodCheckChanged(String when) {
+    return 'Les comptes ont changé depuis la vérification du $when. Voici le nouveau résultat.';
+  }
+
+  @override
+  String periodCheckChangedAfterSent(String number, String date) {
+    return '$number a été modifié le $date, après son envoi.';
+  }
+
+  @override
+  String get periodCheckClean => 'La période est juste.';
+
+  @override
+  String get periodCheckCleanNotLogged =>
+      'Tout ce qui peut être vérifié est juste. Ce qui a été envoyé au comptable n’est pas enregistré ici.';
+
+  @override
+  String get periodCheckClosing => 'Dû à la fin';
+
+  @override
+  String periodCheckCreditDoesNotAddUp(String amount) {
+    return 'Argent reçu d’un client : les mouvements n’expliquent pas ce qu’il en reste. $amount reste inexpliqué.';
+  }
+
+  @override
+  String periodCheckDifferences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count écarts à examiner',
+      one: '$count écart à examiner',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodCheckDoesNotAddUp(String number, String amount) {
+    return '$number : les mouvements n’expliquent pas ce qui est dû à la fin. $amount reste inexpliqué.';
+  }
+
+  @override
+  String get periodCheckEntryElsewhere =>
+      'Une écriture d’un compte client appartient à une autre entreprise.';
+
+  @override
+  String periodCheckExtraPayment(String number) {
+    return '$number : un paiement supplémentaire ne correspond pas à l’argent reçu.';
+  }
+
+  @override
+  String get periodCheckFailed =>
+      'La vérification n’a pas pu être lue. Relancez-la ou choisissez une période plus courte.';
+
+  @override
+  String get periodCheckIntro =>
+      'Compare ce que les clients devaient au début, ce qui a changé et ce qu’ils doivent à la fin. La vérification montre, elle ne modifie rien.';
+
+  @override
+  String periodCheckInvoiceElsewhere(String number) {
+    return '$number : son client appartient à une autre entreprise.';
+  }
+
+  @override
+  String get periodCheckKnown => 'Connu et correct';
+
+  @override
+  String periodCheckLateVat(String number, String amount) {
+    return '$number : une correction de TVA de $amount compte dans cette période.';
+  }
+
+  @override
+  String periodCheckLateVatPurchase(String amount) {
+    return 'Un achat : une correction de TVA de $amount compte dans cette période.';
+  }
+
+  @override
+  String periodCheckMatchAmount(String number) {
+    return '$number : le montant marqué comme payé n’est pas celui du paiement.';
+  }
+
+  @override
+  String periodCheckMatchElsewhere(String number) {
+    return '$number : son paiement appartient à une autre entreprise.';
+  }
+
+  @override
+  String get periodCheckMoveCredited => 'Avoirs';
+
+  @override
+  String get periodCheckMoveGrouped => 'Repris sur une facture groupée';
+
+  @override
+  String get periodCheckMoveInvoiced => 'Facturé';
+
+  @override
+  String get periodCheckMoveOther => 'Autres changements';
+
+  @override
+  String get periodCheckMoveOverpaid => 'Trop-perçu';
+
+  @override
+  String get periodCheckMovePaid => 'Payé';
+
+  @override
+  String get periodCheckMoveRefunded => 'Avoirs réglés';
+
+  @override
+  String get periodCheckMoveReopened => 'Paiement annulé';
+
+  @override
+  String get periodCheckMoveVoided => 'Annulé';
+
+  @override
+  String get periodCheckMoveWrittenOff => 'Passé en perte';
+
+  @override
+  String periodCheckNeverSent(String number) {
+    return '$number n’a pas encore été envoyé.';
+  }
+
+  @override
+  String get periodCheckNoNumber => 'Un document';
+
+  @override
+  String periodCheckNoPosting(String number, String amount) {
+    return '$number ($amount) n’a pas d’écriture comptable.';
+  }
+
+  @override
+  String get periodCheckNotChecked =>
+      'Tout n’a pas pu être vérifié. Cela ne veut pas dire que la période est juste.';
+
+  @override
+  String get periodCheckNotLogged =>
+      'Cette entreprise n’enregistre pas les fichiers qu’elle remet, car les périodes comptables et les systèmes comptables sont désactivés. L’envoi de chaque document n’est pas vérifié. C’est un réglage, pas une erreur.';
+
+  @override
+  String get periodCheckNothing => 'Aucun montant sur cette période.';
+
+  @override
+  String get periodCheckOpening => 'Dû au début';
+
+  @override
+  String periodCheckOtherSite(String number) {
+    return '$number figure dans les livres d’un autre site.';
+  }
+
+  @override
+  String periodCheckOtherSites(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documents d’autres sites sont inclus : $amount à la fin.',
+      one: '$count document d’un autre site est inclus : $amount à la fin.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get periodCheckPartChecks => 'Contrôles permanents';
+
+  @override
+  String get periodCheckPartExports => 'Envoyé au comptable';
+
+  @override
+  String get periodCheckPartFailed =>
+      'Cette partie n’a pas pu être vérifiée. Relancez la vérification.';
+
+  @override
+  String get periodCheckPartPostings => 'Écritures comptables';
+
+  @override
+  String get periodCheckPartProvider => 'Paiements des prestataires';
+
+  @override
+  String get periodCheckPartReceivables => 'Soldes des clients';
+
+  @override
+  String get periodCheckPeriodChange => 'Modifier la période';
+
+  @override
+  String periodCheckPeriodValue(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String periodCheckReadAt(String when) {
+    return 'Vérifié le $when';
+  }
+
+  @override
+  String get periodCheckReconstructed =>
+      'Certains montants sont antérieurs au suivi des modifications. Ils ont été établis à partir des documents.';
+
+  @override
+  String get periodCheckRun => 'Vérifier cette période';
+
+  @override
+  String get periodCheckRunning => 'Vérification de la période…';
+
+  @override
+  String periodCheckScope(String site) {
+    return 'Les soldes des clients, les paiements des prestataires et les contrôles permanents portent sur toute l’entreprise. Les écritures et les exports ne portent que sur $site.';
+  }
+
+  @override
+  String periodCheckSeeProvider(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count paiements figurent sous les paiements des prestataires.',
+      one: '$count paiement figure sous les paiements des prestataires.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get periodCheckShorter => 'Choisir une période plus courte';
+
+  @override
+  String periodCheckShowAll(int count) {
+    return 'Tout afficher ($count)';
+  }
+
+  @override
+  String get periodCheckStateClean => 'Juste';
+
+  @override
+  String get periodCheckStateNotChecked => 'Non vérifié';
+
+  @override
+  String get periodCheckStateNotLogged => 'Non enregistré';
+
+  @override
+  String periodCheckTaxOtherMonth(String number, String amount) {
+    return '$number : $amount de taxe relèvent d’un autre mois.';
+  }
+
+  @override
+  String get periodCheckTitle => 'La période est-elle juste ?';
+
+  @override
+  String periodCheckUnchanged(String when) {
+    return 'Rien n’a changé depuis la vérification du $when.';
+  }
+
+  @override
+  String get periodCheckUnknown =>
+      'Un point que cette version de l’application ne connaît pas. Il compte comme non vérifié ; mettez l’application à jour.';
+
+  @override
+  String periodCheckUnspent(String opening, String closing) {
+    return 'Reçu et pas encore utilisé : $opening au début, $closing à la fin';
+  }
 
   @override
   String get periodReservationsEmpty => 'Aucune réservation ces mois-ci.';

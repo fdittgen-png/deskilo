@@ -1,0 +1,118 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The words of the check of a period, each decoded once from the name the server sends. Every list has an entry for a
+// name this build does not know, so a newer server's word is never read as an older one.
+
+/// How a part of the check, or the whole of it, came out.
+enum PeriodCheckState {
+  clean('clean'),
+  differences('differences'),
+
+  /// Nothing is known: the part could not be read, or the answer says something this build does not know.
+  notChecked('unavailable');
+
+  const PeriodCheckState(this.wire);
+
+  final String wire;
+
+  /// The state named [wire]; a name nobody knows is [notChecked].
+  static PeriodCheckState of(String? wire) => values.firstWhere(
+    (s) => s.wire == wire,
+    orElse: () => PeriodCheckState.notChecked,
+  );
+}
+
+/// The five parts of the check, in the order they are shown. The first, the third and the fourth cover the whole
+/// business; the entries and the exports cover one issuer.
+enum PeriodCheckPart {
+  receivables(wholeBusiness: true),
+  postings(wholeBusiness: false),
+  provider(wholeBusiness: true),
+  checks(wholeBusiness: true),
+  exports(wholeBusiness: false);
+
+  const PeriodCheckPart({required this.wholeBusiness});
+
+  final bool wholeBusiness;
+}
+
+/// Why something is listed: a difference, or something known and correct.
+enum PeriodCheckReason {
+  doesNotAddUp('does_not_add_up'),
+  otherSite('other_site'),
+  noPosting('no_posting'),
+  blocked('blocked'),
+  taxPointOtherMonth('tax_point_other_month'),
+  lateVatCorrection('late_vat_correction'),
+  capturedNotCredited('captured_not_credited'),
+  capturedPaymentUncredited('captured_payment_uncredited'),
+  matchCreditAmount('match_credit_amount'),
+  matchCrossesWorkspaces('match_crosses_workspaces'),
+  extraPaymentUnbacked('extra_payment_unbacked'),
+  invoiceCrossesWorkspaces('invoice_crosses_workspaces'),
+  ledgerCrossesWorkspaces('ledger_crosses_workspaces'),
+  neverExported('never_exported'),
+  changedAfterExport('changed_after_export'),
+
+  /// A reason this build does not know: what it stands for is not checked.
+  unknown('');
+
+  const PeriodCheckReason(this.wire);
+
+  final String wire;
+
+  /// The reason named [wire], or [unknown].
+  static PeriodCheckReason of(String? wire) => values.firstWhere(
+    (r) => r.wire == wire && r != unknown,
+    orElse: () => unknown,
+  );
+}
+
+/// What moved the amount customers owe.
+enum PeriodCheckMove {
+  invoiced('invoiced'),
+  credited('credited'),
+  voided('voided'),
+  grouped('grouped'),
+  paid('paid'),
+  overpaid('overpaid'),
+  refunded('refunded'),
+  reopened('reopened'),
+  writtenOff('written_off'),
+
+  /// Any other movement: one a newer server names, and those of money not used yet, which are not shown one by one.
+  other('');
+
+  const PeriodCheckMove(this.wire);
+
+  final String wire;
+
+  /// The movement named [wire], or [other].
+  static PeriodCheckMove of(String wire) => values.firstWhere(
+    (m) => m.wire == wire,
+    orElse: () => PeriodCheckMove.other,
+  );
+}
+
+/// Why a document has no entry in the books.
+enum PeriodCheckBlock {
+  unmappedRole('unmappedRole'),
+  badAccount('badAccount'),
+  unclassifiedTax('unclassifiedTax'),
+  unbalanced('unbalanced'),
+  missingRate('missingRate'),
+  noIssuer('documents_without_issuer'),
+
+  /// No reason was given, or one this build does not know.
+  unknown('');
+
+  const PeriodCheckBlock(this.wire);
+
+  final String wire;
+
+  /// The block named [wire], or [unknown].
+  static PeriodCheckBlock of(String? wire) => values.firstWhere(
+    (b) => b.wire == wire,
+    orElse: () => PeriodCheckBlock.unknown,
+  );
+}
