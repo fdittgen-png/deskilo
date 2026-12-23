@@ -41,8 +41,7 @@ class DemoFinanceKpiRepository implements FinanceKpiRepository {
   }) async {
     await ready;
     final workspace = workspaces.workspaces
-        .where((w) => w.id == workspaceId)
-        .firstOrNull;
+        .where((w) => w.id == workspaceId).firstOrNull;
     final currency = workspace?.currencyCode.trim().toUpperCase() ?? '';
     if (currency.isEmpty) {
       throw const KpiUnavailable('the workspace has no currency');

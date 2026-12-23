@@ -52,7 +52,8 @@ void main() {
       workspace.workspaces[0] = workspace.workspaces[0].copyWith(vatRegime: regime);
       await pumpAccessories(tester, workspace: workspace);
       await tester.tap(find.byKey(const ValueKey('accessories-new')));
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
       final field = find.descendant(of: find.byKey(const ValueKey('accessories-supplement')), matching: find.byType(TextField));
       expect(tester.widget<TextField>(field).decoration!.helperText, hint);
     });
