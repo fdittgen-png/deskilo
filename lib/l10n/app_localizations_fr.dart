@@ -9759,10 +9759,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get carnetName => 'Nom';
 
   @override
+  String get carnetNeverEnds => 'n\'expire jamais';
+
+  @override
   String get carnetNotSaved => 'Le carnet n’a pas été enregistré. Réessayez.';
 
   @override
   String get carnetSell => 'Vendre un carnet';
+
+  @override
+  String get carnetSellChoose => 'Choisissez un carnet';
+
+  @override
+  String carnetSellFor(String price) {
+    return 'Vendre pour $price';
+  }
 
   @override
   String get carnetSold =>
@@ -9802,6 +9813,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get carnetsEmpty => 'Aucun carnet pour l\'instant.';
+
+  @override
+  String carnetsNoneToSell(String page) {
+    return 'Il n’y a aucun carnet à vendre. Les carnets se configurent sur la page « $page ».';
+  }
 
   @override
   String get carnetsTitle => 'Carnets';

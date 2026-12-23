@@ -2,14 +2,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/format/cents.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../application/carnets.dart';
 import '../../providers/credit_providers.dart';
+import 'carnet_sale_sheet.dart';
 
 /// #1279 — on a member's page: how many carnet half-days they can still
 /// spend, and — for whoever issues invoices — selling them another.
@@ -23,37 +21,10 @@ class MemberCarnetTile extends ConsumerWidget {
   final String memberId;
   final bool canSell;
 
+  /// Asks which carnet, with its amount on the button, then sells it.
   Future<void> _sell(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
-    final products = [
-      for (final p in await ref.read(creditProductsProvider.future))
-        if (p.active) p,
-    ];
-    if (!context.mounted) return;
-    final productId = await showAppDialog<String>(
-      context: context,
-      builder: (ctx) => SimpleDialog(
-        title: Text(l10n.carnetSell),
-        children: [
-          if (products.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: Text(l10n.carnetsEmpty),
-            ),
-          for (final p in products)
-            SimpleDialogOption(
-              key: ValueKey('sell-carnet-${p.id}'),
-              onPressed: () => Navigator.of(ctx).pop(p.id),
-              child: ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(p.name),
-                subtitle: Text(l10n.carnetSummary(
-                        p.halfDays, centsToMajor(p.priceCents))),
-              ),
-            ),
-        ],
-      ),
-    );
+    final productId = await showCarnetSale(context, ref);
     if (productId == null || !context.mounted) return;
     if (await runGuarded(
       context,

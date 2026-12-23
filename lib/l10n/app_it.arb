@@ -5141,11 +5141,28 @@
     "description": "Pricing page, under a new carnet's number of half-days: the value must be from 1 to 500."
   },
   "carnetName": "Nome",
+  "carnetNeverEnds": "non scade mai",
+  "@carnetNeverEnds": {
+    "description": "After the name of a carnet offered for sale that has no end: its half-days stay until they are used."
+  },
   "carnetNotSaved": "Il carnet non è stato salvato. Riprovi.",
   "@carnetNotSaved": {
     "description": "Said when saving it failed: what was not saved, and to try again."
   },
   "carnetSell": "Vendi un carnet",
+  "carnetSellChoose": "Scelga un carnet",
+  "@carnetSellChoose": {
+    "description": "The button of the task that sells a carnet, switched off, while none is chosen."
+  },
+  "carnetSellFor": "Vendi per {price}",
+  "@carnetSellFor": {
+    "description": "Button of the task that sells a carnet, once one is chosen: {price} is what the member is charged, as an amount with its currency.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "carnetSold": "Carnet venduto — addebitato una volta sulla fattura del mese.",
   "carnetSummary": "{halfDays, plural, one{{halfDays} mezza giornata · {price}} other{{halfDays} mezze giornate · {price}}}",
   "carnetValidMonths": "{months, plural, one{valido {months} mese} other{valido {months} mesi}}",
@@ -5156,6 +5173,15 @@
     "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."
   },
   "carnetsEmpty": "Nessun carnet per ora.",
+  "carnetsNoneToSell": "Non c’è alcun carnet da vendere. I carnet si configurano nella pagina «{page}».",
+  "@carnetsNoneToSell": {
+    "description": "Shown instead of the list when a carnet is to be sold and none is offered; {page} is the name of the settings page that keeps them.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
   "carnetsTitle": "Carnet",
   "cashHubInOut": "Entrate e uscite per mese",
   "cashHubToPay": "Da pagare",

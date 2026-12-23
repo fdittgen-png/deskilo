@@ -80,9 +80,9 @@ class SupabaseCreditRepository implements CreditRepository {
   }
 
   @override
-  Future<int> memberCreditBalance(String memberId) async {
+  Future<int> memberCreditBalance(String memberId, {DateTime? at}) async {
     final value = await _client.rpc<dynamic>('member_credit_balance',
-        params: {'p_member_id': memberId});
+        params: {'p_member_id': memberId, if (at != null) 'p_at': at.toUtc().toIso8601String()});
     return (value as num?)?.toInt() ?? 0;
   }
 }

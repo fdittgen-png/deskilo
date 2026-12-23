@@ -12620,6 +12620,10 @@
   "@carnetName": {
     "description": "#1279 carnets: carnetName"
   },
+  "carnetNeverEnds": "never expires",
+  "@carnetNeverEnds": {
+    "description": "After the name of a carnet offered for sale that has no end: its half-days stay until they are used."
+  },
   "carnetNotSaved": "The carnet was not saved. Try again.",
   "@carnetNotSaved": {
     "description": "Said when saving it failed: what was not saved, and to try again."
@@ -12627,6 +12631,19 @@
   "carnetSell": "Sell a carnet",
   "@carnetSell": {
     "description": "#1279 carnets: carnetSell"
+  },
+  "carnetSellChoose": "Choose a carnet",
+  "@carnetSellChoose": {
+    "description": "The button of the task that sells a carnet, switched off, while none is chosen."
+  },
+  "carnetSellFor": "Sell for {price}",
+  "@carnetSellFor": {
+    "description": "Button of the task that sells a carnet, once one is chosen: {price} is what the member is charged, as an amount with its currency.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
   },
   "carnetSold": "Carnet sold — charged once on this month's bill.",
   "@carnetSold": {
@@ -12668,6 +12685,15 @@
   "carnetsEmpty": "No carnet yet.",
   "@carnetsEmpty": {
     "description": "#1279 carnets: carnetsEmpty"
+  },
+  "carnetsNoneToSell": "There is no carnet to sell. Carnets are set up on the page “{page}”.",
+  "@carnetsNoneToSell": {
+    "description": "Shown instead of the list when a carnet is to be sold and none is offered; {page} is the name of the settings page that keeps them.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
   },
   "carnetsTitle": "Carnets",
   "@carnetsTitle": {

@@ -17,9 +17,11 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/records_in_section.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/carnets.dart';
 import '../../domain/credit_product.dart';
 import '../../providers/credit_providers.dart';
+import '../vat_price_label.dart';
 
 /// #1279 — the carnet catalogue in Billing: what the workspace sells, each
 /// with its switch, and a form to add one. A carnet already sold is
@@ -44,9 +46,13 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
   /// #4650 -- whether the switched-off carnets show.
   bool _showOff = false;
 
+  /// Whether the business charges VAT: only then does the price field speak of it.
+  bool get _chargesVat => chargesVatOf(ref.read(currentWorkspaceProvider).value?.vatRegime ?? '');
+
   Future<void> _edit(CreditProduct p) => _showCarnetSheet(
     context,
     p,
+    chargesVat: _chargesVat,
     save: ({required name, required halfDays, required priceCents, validityMonths}) => ref
         .read(carnetCorrectionProvider)
         .call(p.id, name: name, halfDays: halfDays, priceCents: priceCents, validityMonths: validityMonths),
@@ -55,6 +61,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
   Future<void> _add() => _showCarnetSheet(
     context,
     null,
+    chargesVat: _chargesVat,
     save: ({required name, required halfDays, required priceCents, validityMonths}) =>
         addCarnet(ref, name: name, halfDays: halfDays, priceCents: priceCents, validityMonths: validityMonths),
   );
@@ -179,6 +186,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
 Future<void> _showCarnetSheet(
   BuildContext context,
   CreditProduct? product, {
+  required bool chargesVat,
   required Future<void> Function({required String name, required int halfDays, required int priceCents, int? validityMonths})
   save,
 }) async {
@@ -238,7 +246,7 @@ Future<void> _showCarnetSheet(
           key: ValueKey(keys.price),
           controller: fields[_F.price],
           fieldKey: _F.price,
-          label: l10n.servicesPrice,
+          label: chargesVat ? l10n.sessionProductPriceVatAny : l10n.servicesPrice,
           currency: WorkspaceCurrency.code,
           allowNegative: false,
         ),

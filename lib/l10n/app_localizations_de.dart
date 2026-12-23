@@ -9745,11 +9745,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get carnetName => 'Name';
 
   @override
+  String get carnetNeverEnds => 'läuft nie ab';
+
+  @override
   String get carnetNotSaved =>
       'Der Carnet wurde nicht gespeichert. Bitte erneut versuchen.';
 
   @override
   String get carnetSell => 'Mehrfachkarte verkaufen';
+
+  @override
+  String get carnetSellChoose => 'Mehrfachkarte wählen';
+
+  @override
+  String carnetSellFor(String price) {
+    return 'Für $price verkaufen';
+  }
 
   @override
   String get carnetSold =>
@@ -9789,6 +9800,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get carnetsEmpty => 'Noch keine Mehrfachkarte.';
+
+  @override
+  String carnetsNoneToSell(String page) {
+    return 'Es gibt keine Mehrfachkarte zu verkaufen. Mehrfachkarten werden auf der Seite „$page“ eingerichtet.';
+  }
 
   @override
   String get carnetsTitle => 'Mehrfachkarten';

@@ -9712,10 +9712,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get carnetName => 'Nombre';
 
   @override
+  String get carnetNeverEnds => 'no caduca';
+
+  @override
   String get carnetNotSaved => 'El carnet no se guardó. Inténtelo de nuevo.';
 
   @override
   String get carnetSell => 'Vender un bono';
+
+  @override
+  String get carnetSellChoose => 'Elija un bono';
+
+  @override
+  String carnetSellFor(String price) {
+    return 'Vender por $price';
+  }
 
   @override
   String get carnetSold =>
@@ -9755,6 +9766,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get carnetsEmpty => 'Aún no hay bonos.';
+
+  @override
+  String carnetsNoneToSell(String page) {
+    return 'No hay ningún bono que vender. Los bonos se configuran en la página «$page».';
+  }
 
   @override
   String get carnetsTitle => 'Bonos';

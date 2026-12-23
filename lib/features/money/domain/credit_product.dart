@@ -13,6 +13,7 @@ class CreditProduct implements SystemStamped {
     required this.priceCents,
     this.validityMonths,
     this.active = true,
+    this.vatRateId = '',
     this.system = SystemColumns.none,
   });
 
@@ -29,6 +30,9 @@ class CreditProduct implements SystemStamped {
   final int? validityMonths;
   final bool active;
 
+  /// The VAT rate its sale is charged with; empty for the default rate of the business.
+  final String vatRateId;
+
   factory CreditProduct.fromRow(Map<String, dynamic> row) => CreditProduct(
         system: SystemColumns.fromRow(row),
         id: row['id'] as String,
@@ -37,6 +41,7 @@ class CreditProduct implements SystemStamped {
         priceCents: (row['price_cents'] as num?)?.toInt() ?? 0,
         validityMonths: (row['validity_months'] as num?)?.toInt(),
         active: row['active'] as bool? ?? true,
+        vatRateId: row['vat_rate_id'] as String? ?? '',
       );
 }
 
@@ -69,6 +74,7 @@ abstract class CreditRepository {
   Future<String> sellCredit(
       String workspaceId, String memberId, String productId);
 
-  /// Half-days [memberId] can still spend.
-  Future<int> memberCreditBalance(String memberId);
+  /// Half-days [memberId] can still spend [at] that moment, now without one: a carnet that has run out by then no longer
+  /// counts.
+  Future<int> memberCreditBalance(String memberId, {DateTime? at});
 }

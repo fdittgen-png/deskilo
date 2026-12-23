@@ -14486,6 +14486,12 @@ abstract class AppLocalizations {
   /// **'Name'**
   String get carnetName;
 
+  /// After the name of a carnet offered for sale that has no end: its half-days stay until they are used.
+  ///
+  /// In en, this message translates to:
+  /// **'never expires'**
+  String get carnetNeverEnds;
+
   /// Said when saving it failed: what was not saved, and to try again.
   ///
   /// In en, this message translates to:
@@ -14497,6 +14503,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sell a carnet'**
   String get carnetSell;
+
+  /// The button of the task that sells a carnet, switched off, while none is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a carnet'**
+  String get carnetSellChoose;
+
+  /// Button of the task that sells a carnet, once one is chosen: {price} is what the member is charged, as an amount with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell for {price}'**
+  String carnetSellFor(String price);
 
   /// #1279 carnets: carnetSold
   ///
@@ -14539,6 +14557,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No carnet yet.'**
   String get carnetsEmpty;
+
+  /// Shown instead of the list when a carnet is to be sold and none is offered; {page} is the name of the settings page that keeps them.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no carnet to sell. Carnets are set up on the page “{page}”.'**
+  String carnetsNoneToSell(String page);
 
   /// #1279 carnets: carnetsTitle
   ///
