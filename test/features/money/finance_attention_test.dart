@@ -19,6 +19,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../helpers/fake_event_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
+import '../../helpers/screens/events.dart' show openAlertFilters;
 
 void main() {
   testWidgets('Finance opens its alerts and keeps other updates unread', (tester) async {
@@ -48,6 +49,8 @@ void main() {
     await tester.tap(entry);
     await tester.pumpAndSettle();
     expect(container.read(notificationFilterProvider).requireValue.categories, {NotificationCategory.money});
+    expect(find.text('Filter (1)'), findsOneWidget);
+    await openAlertFilters(tester);
     expect(find.byKey(const ValueKey('notif-cat-money')), findsOneWidget);
     expect(container.read(workspaceAttentionProvider), (total: 3, updates: 1, pending: 2, money: 1));
     expect(tester.widget<PendingDecisionsSection>(find.byType(PendingDecisionsSection)).pending.map((event) => event.id), ['pending-payment']);

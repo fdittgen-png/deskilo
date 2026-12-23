@@ -9288,9 +9288,13 @@
   "eventValidatedBy": "Convalidato da {name} · {when}",
   "eventValidationStage": "Convalida {stage} su {required} richiesta",
   "eventValidations": "{current}/{required, plural, one{1 convalida} other{{required} convalide}}",
+  "eventsDecisionsHidden": "{count, plural, one{{count} altra decisione, nascosta dal filtro. Mostra tutto} other{{count} altre decisioni, nascoste dal filtro. Mostra tutto}}",
   "eventsEmpty": "Ancora nessun evento.",
   "eventsFilterAll": "Tutti",
-  "eventsPendingHeader": "In attesa della sua conferma",
+  "eventsFilterButton": "{count, plural, =0{Filtra} one{Filtra ({count})} other{Filtra ({count})}}",
+  "eventsNewCount": "{count, plural, one{{count} novità} other{{count} novità}}",
+  "eventsPendingHeader": "Da decidere",
+  "eventsWaitingForOthers": "{count, plural, one{In attesa di altre persone ({count})} other{In attesa di altre persone ({count})}}",
   "expenseCategoriesEmpty": "Nessuna categoria per ora.",
   "@expenseCategoriesEmpty": {
     "description": "#4512 expense categories: expenseCategoriesEmpty"
@@ -18126,6 +18130,13 @@
   "notifGroupByUser": "Membro",
   "notifSortByDate": "Ordina per data",
   "notifUngroup": "Rimuovi raggruppamento",
+  "notificationsOffBrowser": "Questo browser non mostra le notifiche di DesKilo",
+  "notificationsOffBrowserAsk": "Tocchi Consenti; il browser glielo chiede allora una volta.",
+  "notificationsOffBrowserRefused": "Il browser ha ricevuto un no e non lo chiede più. Apra le impostazioni di questa pagina, accanto al suo indirizzo, e consenta lì le notifiche.",
+  "notificationsOffDesktop": "Questo computer non mostra le notifiche di DesKilo",
+  "notificationsOffDesktopHint": "Se DesKilo compare nelle impostazioni delle notifiche di questo computer, lo consenta lì. Tutto resta disponibile nell'app.",
+  "notificationsOffIphone": "Questo iPhone o iPad non mostra le notifiche di DesKilo",
+  "notificationsOffIphoneHint": "Le consenta in Impostazioni → Notifiche → DesKilo.",
   "notificationsSystemOff": "Android sta bloccando le notifiche di DesKilo",
   "notificationsSystemOffHint": "Le consenta in Impostazioni di sistema → App → DesKilo → Notifiche — il badge dell'icona ne ha bisogno.",
   "numberSequenceCreditNoteUnsaved": "Non ancora salvata: finché questa serie non viene salvata, le note di credito prendono numeri di fattura.",
@@ -21699,11 +21710,14 @@
   "recordsLocationTitle": "Dove sono conservate le scritture",
   "recordsLocationUndeclared": "Non dichiarato dal gestore di questa installazione: l'app non indica alcun luogo",
   "recordsMoreActions": "Altre azioni",
+  "recordsMoreActionsFor": "Altre azioni per {name}",
   "recordsPartlyRead": "{loaded, plural, one{1 caricato — non è ancora stato letto tutto} other{{loaded} caricati — non è ancora stato letto tutto}}",
   "recordsSelectRow": "Seleziona questa riga",
   "recordsSelectShown": "{count, plural, one{Seleziona l'unico mostrato} other{Seleziona i {count} mostrati}}",
   "recordsSelected": "{count, plural, one{1 selezionato} other{{count} selezionati}}",
+  "recordsShowAll": "Mostra tutto",
   "recordsShown": "{count, plural, one{1 mostrato} other{{count} mostrati}}",
+  "recordsShownFiltered": "{count, plural, one{{shown} di {count} mostrato} other{{shown} di {count} mostrati}} · filtro: {filter} ·",
   "recordsSortBy": "Ordina per {column}",
   "recordsTotalOfSelection": "Totale della selezione",
   "recordsTotalOfShown": "Totale delle righe mostrate",
@@ -24609,6 +24623,7 @@
   "searchNothing": "Nessun risultato per «{query}».",
   "searchRecent": "Recenti",
   "searchRecordUnreadable": "Questa scheda non si può aprire: non esiste o non può leggerla.",
+  "searchTextClear": "Cancella il testo",
   "seatDayAhead": "Più tardi",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"
@@ -33330,7 +33345,7 @@
   "useCatalogueValidMonths": "valido {count, plural, one{{count} mese} other{{count} mesi}}",
   "uxAdvancedSection": "Avanzate",
   "uxAlertsFilterEmpty": "Nessun aggiornamento corrisponde a questi filtri.",
-  "uxAttentionSummary": "{updates, plural, one{1 novità} other{{updates} novità}} · {pending, plural, one{1 decisione in attesa} other{{pending} decisioni in attesa}}",
+  "uxAttentionSummary": "{pending, plural, one{{pending} da decidere} other{{pending} da decidere}}, {updates, plural, one{{updates} novità} other{{updates} novità}}",
   "@uxAttentionSummary": {
     "placeholders": {
       "updates": {
@@ -34308,6 +34323,7 @@
   "@vatRateNameRequired": {
     "description": "#4659 a VAT rate saved without a name, said under its name field"
   },
+  "vatRateOnDocuments": "Sui documenti: {name}",
   "vatRatePercentField": "Aliquota %",
   "vatRateRemoveTooltip": "Rimuovi",
   "vatRateRowName": "Aliquota IVA {name}",
@@ -34847,14 +34863,16 @@
     }
   },
   "wizardStepClose": "Chiudi",
-  "wizardStepCompleted": "Completato",
+  "wizardStepCompleted": "completato",
   "wizardStepIssue": "Emetti",
+  "wizardStepOpen": "aperto ora",
+  "wizardStepOpensAfter": "si apre dopo il passaggio {number}",
+  "wizardStepPlace": "{step}, passaggio {number} di {total}",
   "wizardStepRemind": "Sollecita",
   "wizardStepReview": "Revisione",
   "wizardStepSend": "Invia",
-  "wizardStepSkipped": "Saltato — impostazioni suggerite",
+  "wizardStepSkipped": "saltato, impostazioni suggerite",
   "wizardStepSummary": "Riepilogo",
-  "wizardStepUnavailable": "Non ancora disponibile",
   "wizardSubmitting": "Invio in corso",
   "wizardSummaryHint": "Cosa ha fatto questo giro",
   "wizardTallyDecided": "Pagamenti confermati o rifiutati",

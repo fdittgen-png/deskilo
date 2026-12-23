@@ -269,6 +269,7 @@ class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
       rows: all,
       keyOf: (p) => p.id,
       // found by its address (as the person reads it), name and barcode
+      nameOf: (p) => p.name.isEmpty ? _placeAddress(p, separator) : p.name,
       searchText: (p) => '${stockAddress(p, separator)} ${p.name} ${p.barcode ?? ''}',
       initialQuery: const RecordsQuery(sortColumn: 'address'),
       onShown: (keys) => _shown = keys,

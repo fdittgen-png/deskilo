@@ -18,13 +18,13 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(tester.getSemantics(find.byKey(const ValueKey('wizard-step-name')))
-        .getSemanticsData().value, 'Completed');
+        .getSemanticsData().label, endsWith(', completed'));
     expect(tester.getSemantics(find.byKey(const ValueKey('wizard-step-where')))
-        .getSemanticsData().value, 'Skipped — suggested settings');
+        .getSemanticsData().label, endsWith(', skipped, suggested settings'));
     await tester.tap(find.byKey(const ValueKey('wizard-step-where')));
     await tester.pump();
     expect(tester.getSemantics(find.byKey(const ValueKey('wizard-step-where')))
-        .getSemanticsData().value, '');
+        .getSemanticsData().label, endsWith(', open now'));
     await tester.ensureVisible(find.byKey(const ValueKey('wizard-step-name')));
     await tester.tap(find.byKey(const ValueKey('wizard-step-name')));
     await tester.pump();

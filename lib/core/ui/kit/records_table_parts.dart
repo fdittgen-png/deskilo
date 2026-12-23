@@ -2,10 +2,8 @@
 //
 // #3606 (desk K1) — the parts a records table is drawn from: its header (the
 // sort controls and the select-shown box), a row (its cells, its tick, its
-// first action on hover or focus and the rest behind ⋯), the bar of actions
-// on the selection and the footer (count, totals per currency with their
-// scope, and whether everything is read). A row's actions open in the kit's
-// RowMenu (#3611).
+// first action and the rest behind ⋯) and what a table that could not be read
+// says. A row's actions open in the kit's RowMenu (#3611).
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -104,8 +102,8 @@ class RecordsHeader<T> extends StatelessWidget {
   }
 }
 
-/// One row: its tick, its cells, its first action while hovered or focused
-/// and every action behind ⋯ (also on the secondary click and a long press).
+/// One row: its tick, its cells, its first action (always there for a finger,
+/// with a mouse while the row is hovered or focused) and every action behind ⋯ (also on the secondary click and a long press).
 class RecordRow<T> extends StatefulWidget {
   const RecordRow({
     required this.row,
@@ -117,6 +115,7 @@ class RecordRow<T> extends StatefulWidget {
     required this.focused,
     required this.minHeight,
     required this.selectable,
+    this.name,
     this.menuKey,
     this.mins = const {},
     super.key,
@@ -124,6 +123,9 @@ class RecordRow<T> extends StatefulWidget {
 
   /// The narrowest width of each column (#4035).
   final Map<String, double> mins;
+
+  /// How the row is called, so that its menu says whose actions it holds.
+  final String? name;
 
   /// The table's handle on this row's menu: its context-menu key opens the
   /// menu of the row the arrows stand on.
@@ -166,12 +168,13 @@ class _RecordRowState<T> extends State<RecordRow<T>> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final first = widget.actions.firstOrNull;
-    final showFirst = first != null && (_hover || widget.focused);
+    final first = widget.actions.where((a) => a.inRow).firstOrNull;
     // With a mouse the row is short, and so are its controls (#3605: every
     // row action is also reached by the keyboard and the menu).
     final side = widget.minHeight;
     final dense = side < kMinInteractiveDimension;
+    // A finger has no hover: what it cannot call up is always there.
+    final showFirst = first != null && (!dense || _hover || widget.focused);
     final buttonStyle = IconButton.styleFrom(
       tapTargetSize: dense
           ? MaterialTapTargetSize.shrinkWrap
@@ -235,7 +238,11 @@ class _RecordRowState<T> extends State<RecordRow<T>> {
                           builder: (anchor) => IconButton(
                             key: const ValueKey('records-action-more'),
                             style: buttonStyle,
-                            tooltip: l10n.recordsMoreActions,
+                            tooltip: switch (widget.name) {
+                              final name? when name.isNotEmpty =>
+                                l10n.recordsMoreActionsFor(name),
+                              _ => l10n.recordsMoreActions,
+                            },
                             icon: const Icon(Icons.more_horiz),
                             onPressed: () => unawaited(
                               _menu.currentState?.open(anchor: anchor),
@@ -271,129 +278,62 @@ VisualDensity _rowDensity(double side) {
 /// as the row.
 double recordActionsWidth(double rowHeight) => 2 * rowHeight;
 
-/// The actions on the selection, each naming what it does to how many.
-class RecordsBulkBar extends StatelessWidget {
-  const RecordsBulkBar({
-    required this.count,
-    required this.actions,
-    required this.keys,
-    required this.onClear,
+/// A row as a card, on a phone: its [words], which open it, its own [act]
+/// under them, and its tick beside them where rows are selected.
+class RowAsCard extends StatelessWidget {
+  const RowAsCard({
+    required this.rowKey,
+    required this.words,
+    required this.act,
+    required this.onOpen,
+    required this.selected,
+    required this.onTick,
     super.key,
   });
 
-  final int count;
-  final List<RecordBulkAction> actions;
-  final Set<String> keys;
-  final VoidCallback onClear;
+  final String rowKey;
+  final Widget words;
+  final Widget? act;
+  final VoidCallback onOpen;
+  final bool selected;
+
+  /// Null in a table whose rows are not selected.
+  final ValueChanged<bool>? onTick;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    return Material(
-      key: const ValueKey('records-bulk-bar'),
-      color: theme.colorScheme.secondaryContainer,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.xs,
-        ),
-        child: Wrap(
-          spacing: AppSpacing.sm,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            Text(l10n.recordsSelected(count)),
-            for (final a in actions)
-              FilledButton.tonalIcon(
-                key: ValueKey('records-bulk-${a.id}'),
-                icon: Icon(a.icon),
-                label: Text(a.label(count)),
-                onPressed: () => a.onRun({...keys}),
-              ),
-            TextButton(
-              key: const ValueKey('records-clear-selection'),
-              onPressed: onClear,
-              child: Text(l10n.recordsClearSelection),
-            ),
-          ],
-        ),
+    final tick = onTick;
+    // The card's words name its tap; its tick is a visible box beside it.
+    final tap = MergeSemantics(
+      child: InkWell(
+        key: ValueKey('records-card-$rowKey'),
+        onTap: onOpen,
+        // parity: records-card-tick
+        onLongPress: tick == null ? null : () => tick(!selected),
+        child: words,
       ),
     );
-  }
-}
-
-/// The footer: how many rows are shown, whether everything is read, and the
-/// totals of [scope] per currency, each in its own currency.
-class RecordsFooter extends StatelessWidget {
-  const RecordsFooter({
-    required this.shown,
-    required this.loaded,
-    required this.complete,
-    required this.totals,
-    required this.scope,
-    required this.format,
-    this.totalOf,
-    this.dropped = 0,
-    super.key,
-  });
-
-  /// The name of the column the totals add up, when the table names one.
-  final String? totalOf;
-  final int shown;
-  final int loaded;
-  final bool complete;
-  final Map<String, int> totals;
-  final TotalScope scope;
-  final String Function(String currency, int minor) format;
-  final int dropped;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final muted = theme.textTheme.bodySmall?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
-    final currencies = totals.keys.toList()..sort();
-    return Padding(
-      key: const ValueKey('records-footer'),
-      padding: const EdgeInsets.all(AppSpacing.md),
-      child: Wrap(
-        spacing: AppSpacing.lg,
-        runSpacing: AppSpacing.xs,
-        crossAxisAlignment: WrapCrossAlignment.center,
+    final card = switch (act) {
+      null => tap,
+      final act => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.recordsShown(shown), key: const ValueKey('records-count')),
-          if (!complete)
-            Text(
-              l10n.recordsPartlyRead(loaded),
-              key: const ValueKey('records-partly-read'),
-              style: muted,
-            ),
-          if (dropped > 0)
-            Text(
-              l10n.recordsDropped(dropped),
-              key: const ValueKey('records-dropped'),
-              style: muted,
-            ),
-          if (currencies.isNotEmpty && totalOf != null)
-            Text(totalOf!, key: const ValueKey('records-total-of')),
-          if (currencies.isNotEmpty)
-            Text(
-              scope == TotalScope.selection
-                  ? l10n.recordsTotalOfSelection
-                  : l10n.recordsTotalOfShown,
-              key: const ValueKey('records-total-scope'),
-              style: muted,
-            ),
-          for (final c in currencies)
-            Text(
-              format(c, totals[c]!),
-              key: ValueKey('records-total-$c'),
-              style: theme.textTheme.titleSmall,
-            ),
+          tap,
+          Align(alignment: AlignmentDirectional.centerEnd, child: act),
         ],
       ),
+    };
+    if (tick == null) return card;
+    return Row(
+      children: [
+        Checkbox(
+          key: ValueKey('records-card-tick-$rowKey'),
+          semanticLabel: context.l10n.recordsSelectRow,
+          value: selected,
+          onChanged: (v) => tick(v ?? false),
+        ),
+        Expanded(child: card),
+      ],
     );
   }
 }

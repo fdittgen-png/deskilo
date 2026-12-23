@@ -151,7 +151,7 @@ Vuole un'abitudine breve che mantenga coerente lo spazio, in dieci minuti a fine
 **Passaggi**
 
 1. Apra **Configurazione di questo spazio**. Ogni area indica ancora **Pronto**, oppure **Non necessario qui**, oppure è messa da parte di proposito.
-2. Apra [Eventi](app:/events). **In attesa della sua conferma** è vuoto o piccolo, e nessun membro è **In attesa** da più di un giorno o due.
+2. Apra [Eventi](app:/events). **Da decidere** è vuoto o piccolo, e nessun membro è **In attesa** da più di un giorno o due.
 3. Riconti la squadra. Chi se n'è andato o è stato sospeso può lasciare una regola scoperta. Vedi [Evitare richieste che attendono per sempre](help:setup.people.stuck).
 4. Chiuda il mese: i giorni di chiusura sono inseriti, l'assistente di chiusura mensile è stato eseguito, i solleciti di pagamento sono partiti (in automatico ogni mattina, oppure all'apertura di Finanze dove il database non ha lo scheduler). Vedi [L'assistente di chiusura mensile](help:user.invoicing.wizard).
 5. Faccia l'esportazione dei dati e apra **Funzionalità** per verificare che, dopo le modifiche del mese, nessun processo richieda attenzione.

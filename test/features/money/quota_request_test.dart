@@ -17,6 +17,7 @@ import '../../helpers/fake_event_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
 import '../../helpers/reservation_refused.dart';
+import '../../helpers/screens/events.dart' show openWaitingForOthers;
 import '../../helpers/screens/money_screen.dart' show pumpMoney;
 import '../../helpers/screens/plan_closed_day.dart' show ThrowingReservationRepository, pumpAvailabilityPlan;
 import '../../helpers/screens/plan_screen.dart' show chooseCheckInNow, seatCenter;
@@ -91,6 +92,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     await openAlertsTab(tester);
+    await openWaitingForOthers(tester);
 
     expect(
       find.textContaining('Flo requests 4 extra half-days for 2026-07'),

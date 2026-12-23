@@ -26,6 +26,7 @@ import '../../helpers/fake_event_repository.dart';
 import '../../helpers/fake_realtime_sync.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
+import '../../helpers/screens/events.dart' show openWaitingForOthers;
 import '../../helpers/shell_tab.dart';
 
 /// The band whose `(fromPct, toPct]` interval contains [pct] — the same
@@ -403,6 +404,7 @@ void main() {
       // #434: the reporter NEVER validates their own charge — no Accept
       // for them, even as the solo owner (the old #107 hatch is gone).
       await openAlertsTab(tester);
+      await openWaitingForOthers(tester);
       expect(find.text('Coffee ×2 — €3.00 for Flo'), findsOneWidget);
       expect(find.text('Accept'), findsNothing);
 

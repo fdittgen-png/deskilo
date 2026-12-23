@@ -43,6 +43,53 @@ String? _resChipText(WidgetTester tester, String memberId) =>
     _chipTextByKey(tester, ValueKey('directory-res-$memberId'));
 
 void main() {
+  // Whoever shows this list to somebody shows every row of it, so no row
+  // carries a private address; the search still finds a person by it.
+  for (final width in const [390.0, 768.0, 1440.0]) {
+    testWidgets(
+        'at ${width.toInt()} px an administrator reads no address in the '
+        'list, and a search by address finds the person', (tester) async {
+      tester.view.physicalSize = Size(width, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final seeded = seedDirectory();
+      seeded.workspace
+        ..myMember = directoryMember(1, isAdmin: true)
+        ..memberEmails = {
+          for (var n = 1; n <= 7; n++) 'member-$n': 'person$n@example.test',
+        };
+      await pumpDirectory(
+        tester,
+        workspace: seeded.workspace,
+        reservations: seeded.reservations,
+        floorPlan: seeded.floorPlan,
+        profile: seeded.profile,
+        byRoute: true,
+      );
+      expect(find.text('Anna'), findsOneWidget);
+      expect(find.textContaining('@'), findsNothing);
+      // What else stands in the second line stays, and a person with
+      // nothing to say there has one line.
+      expect(_chipText(tester, 'member-2'), 'Online');
+      final eve = find.ancestor(
+        of: find.text('Eve'),
+        matching: find.byType(ListTile),
+      );
+      expect(tester.widget<ListTile>(eve).subtitle, isNull);
+
+      await tester.enterText(
+        find.descendant(
+          of: find.byKey(const ValueKey('directory-search')),
+          matching: find.byType(TextField),
+        ),
+        'person5@',
+      );
+      await tester.pump();
+      expect(find.text('Dora'), findsOneWidget);
+      expect(find.text('Anna'), findsNothing);
+    });
+  }
+
   testWidgets(
       'active members list alphabetically with independent reservation + '
       'presence chips (#237): checked-in and reserved-now beat upcoming; '

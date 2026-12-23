@@ -1,7 +1,9 @@
 {
-  "wizardStepCompleted": "Terminée",
-  "wizardStepSkipped": "Ignorée — réglages proposés",
-  "wizardStepUnavailable": "Pas encore disponible",
+  "wizardStepPlace": "{step}, étape {number} sur {total}",
+  "wizardStepCompleted": "terminée",
+  "wizardStepSkipped": "ignorée, réglages proposés",
+  "wizardStepOpensAfter": "s'ouvre après l'étape {number}",
+  "wizardStepOpen": "ouverte maintenant",
   "wizardSubmitting": "Envoi en cours",
   "onboardingUnconfirmed": "Le résultat n’a pas pu être confirmé. Votre saisie est conservée. Réessayez pour vérifier la même demande.",
   "onboardingDiscardDraft": "Votre saisie sera perdue. Cela n’annule pas une demande déjà envoyée."

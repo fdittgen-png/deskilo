@@ -563,7 +563,7 @@ Vous voulez voir une semaine ou un mois d'un coup d'œil. Le Calendrier offre tr
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-On vous a demandé de confirmer quelque chose. Quand une réponse de votre part est nécessaire, elle est épinglée en haut du Calendrier, sous **En attente de votre confirmation**.
+On vous a demandé de confirmer quelque chose. Quand une réponse de votre part est nécessaire, elle est épinglée en haut du Calendrier, sous **À décider**.
 
 <p><img src="images/user-reserve-calendar-decisions.fr.jpg" width="280"></p>
 

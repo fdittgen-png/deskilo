@@ -24,8 +24,8 @@ import '../event_when.dart';
 import 'validation_trail.dart';
 import 'waiting_request.dart';
 
-/// "Waiting for your confirmation": the decisions pinned for this member,
-/// one compact row each, deciding in one tap (#440).
+/// "To decide": the decisions pinned for this member, one compact row each,
+/// deciding in one tap.
 ///
 /// #1306 — extracted from the events face so the calendar can carry the
 /// same section when a workspace switches the events bell off: the
@@ -135,10 +135,8 @@ class PendingDecisionsSection extends ConsumerWidget {
               AppSpacing.md, AppSpacing.sm, AppSpacing.xs,
               AppSpacing.sm,
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
+            child: _DecisionRow(
+              text: Column(
                     crossAxisAlignment:
                         CrossAxisAlignment.start,
                     children: [
@@ -179,7 +177,7 @@ class PendingDecisionsSection extends ConsumerWidget {
                       ),
                     ],
                   ),
-                ),
+              buttons: [
                 // #196 semantic colors kept: decline red,
                 // accept green. Decline is an icon (48dp,
                 // tooltip); Accept keeps its word — a money
@@ -233,4 +231,31 @@ class PendingDecisionsSection extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// One request and its buttons: at the end of the row where the row is wide enough, under the text on a phone, so the
+/// sentence keeps the whole width. The room of the row decides, not the window: the calendar shows it in a column.
+class _DecisionRow extends StatelessWidget {
+  const _DecisionRow({required this.text, required this.buttons});
+
+  final Widget text;
+  final List<Widget> buttons;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => WindowClass.ofWidth(box.maxWidth) == WindowClass.compact
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              text,
+              Wrap(
+                alignment: WrapAlignment.end,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: buttons,
+              ),
+            ],
+          )
+        : Row(children: [Expanded(child: text), ...buttons]),
+  );
 }
