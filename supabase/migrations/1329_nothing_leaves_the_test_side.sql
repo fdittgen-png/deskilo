@@ -34,7 +34,11 @@ comment on function public.is_test_side(uuid) is
 alter table public.workspaces add column if not exists live_since timestamptz;
 comment on column public.workspaces.live_since is
   'Since when the business was live for the first time; empty for a side that only ever was a test side. Kept by a trigger, never emptied.';
-update public.workspaces set live_since = created_at where environment = 'prod' and live_since is null;
+-- A change of the side was never recorded, so a test side of today counts as one that was live and goes on asking its
+-- second person; only one that stands beside a live side in its pair is known to have been a test side from the start.
+update public.workspaces w set live_since = w.created_at
+ where w.environment = 'prod'
+    or not exists (select 1 from public.workspaces t where t.pair_id = w.pair_id and t.id <> w.id and t.environment = 'prod');
 
 create or replace function public.workspaces_keep_live_since()
 returns trigger language plpgsql set search_path to 'public'
