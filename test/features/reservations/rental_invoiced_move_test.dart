@@ -16,10 +16,10 @@ import 'package:deskilo/features/money/providers/rental_charge_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/reservations/application/rental_invoiced_move.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
+import 'package:deskilo/features/reservations/presentation/widgets/rental_invoiced_dialog.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/reservation_detail_actions.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/reservation_detail_sheet.dart';
 import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
-import 'package:deskilo/features/workspace/providers/operation_context_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -150,7 +150,7 @@ void main() {
 
   testWidgets('whoever may not open the invoice reads which it is, without a button', (tester) async {
     await _open(tester, width: 390, mayOpen: false);
-    expect(_key('rental-invoiced-text'), findsOneWidget);
+    expect(find.byType(RentalInvoicedDialog), findsOneWidget);
     expect(_key('rental-invoiced-open'), findsNothing);
     await tester.tap(_key('rental-invoiced-close'));
     await _settle(tester);

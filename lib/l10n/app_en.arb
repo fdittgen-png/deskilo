@@ -53595,7 +53595,7 @@
   },
   "rentalOnInvoiceRefused": "{place} of {day} is on invoice {number}.",
   "@rentalOnInvoiceRefused": {
-    "description": "Why a rental cannot be invoiced again or moved: the place, the day of the rental and the invoice it is on",
+    "description": "Why a rental cannot be invoiced again or moved: the place, the day of the rental (it arrives formatted) and the invoice it is on; number is the reference of the invoice, as F-2026-0012",
     "placeholders": {
       "place": {
         "type": "String"
