@@ -1210,7 +1210,7 @@ Usted quiere ver quién está en su espacio, quién está hoy y quién está a p
 **Conviene saber**
 
 - Solo se enumeran los miembros activos, por orden alfabético.
-- Los administradores y los propietarios ven además la dirección de correo de cada persona bajo su nombre. Los miembros no: entre miembros, el contacto sigue siendo voluntario.
+- La lista no muestra ninguna dirección de correo. Los administradores y los propietarios encuentran a una persona por su dirección y la leen en la página de esa persona. Los miembros no ven ninguna dirección: entre miembros, el contacto sigue siendo voluntario.
 - Si su propietario ha creado un grupo de WhatsApp, una línea **Abrir el grupo de WhatsApp** aparece sobre la lista.
 
 **Véase también:** [La página de un miembro](#la-página-de-un-miembro) · [Escribir a un miembro](#escribir-a-un-miembro)
@@ -6291,7 +6291,7 @@ Quiere ver quién está en su espacio, con qué plan, y abrir a cualquier person
 **Pasos**
 
 1. Abra [Miembros y planes](https://fdittgen-png.github.io/deskilo/#/members) desde el menú.
-2. Lea cada fila: el correo, la parte del plan (o **Sin suscripción**), el rol y un estado cuando no es el habitual: **Pendiente**, **En pausa** o **Salido**.
+2. Lea cada fila: el nombre, la parte del plan (o **Sin suscripción**), el rol y un estado cuando no es el habitual: **Pendiente**, **En pausa** o **Salido**.
 3. Pulse una fila para abrir la [ficha del miembro](#la-ficha-del-miembro) de esa persona.
 
 **Conviene saber**
@@ -6299,6 +6299,7 @@ Quiere ver quién está en su espacio, con qué plan, y abrir a cualquier person
 - Cuando hay personas con un plan completo que nadie eligió, una línea encima de la lista dice cuántas son y cuánto cuestan esos planes al mes. **Verlos** las nombra; **Quitar estos planes** pone fin a los planes. Los meses ya facturados no cambian.
 - Cuando hay cargos o pagos de una persona sin cuenta que nunca se contabilizaron, una tarjeta encima de la lista dice cuántos son, de quién y el importe. **Contabilizarlos** contabiliza exactamente ese importe; **Descartarlos** no contabiliza nada. Lo que una de sus reglas de validación deja a otra persona sigue pendiente, y un mensaje dice a quién espera. Si algo cambió desde que abrió la página, no se contabiliza nada y la tarjeta muestra el importe nuevo.
 - Una fila muestra también las etiquetas **máx.** y **a la vez** cuando ha fijado un [límite de reservas](#límite-de-reservas) o más de una [reserva simultánea](#reservas-simultáneas).
+- La lista no muestra ninguna dirección de correo; usted encuentra a una persona por su dirección y la lee en su página. En un ordenador, **Columnas**, encima de la tabla, añade la columna del correo solo para usted.
 - Una tableta de pared conectada como quiosco lleva la marca **Dispositivo**, y una empresa que usted gestiona como perfil gestionado la marca **Empresa**. Los filtros **Personas**, **Dispositivos** y **Empresas** encima de la lista muestran un solo tipo a la vez.
 - Según las funciones activadas, la barra superior (botones de icono con descripción emergente) ofrece **Notificar a todos los admins**, **Añadir un perfil gestionado** y, para los propietarios, **Invitar a un miembro** y **Facturación**.
 - Los administradores también acceden a esta pantalla; los controles que cambian el dinero o los roles quedan en manos del propietario.

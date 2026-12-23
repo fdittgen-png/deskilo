@@ -160,7 +160,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
       _store.read().then(
         (v) {
           if (!mounted || v == null || v.isEmpty) return;
-          _c.restoreHidden(v.split(',').toSet());
+          _c.restoreColumns(v);
         },
         // The column choice is a convenience: the table shows every column
         // when it cannot be read, and says why in the log.
@@ -183,7 +183,12 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
     if (!identical(old.rows, widget.rows) ||
         !identical(old.chips, widget.chips) ||
         !identical(old.columns, widget.columns)) {
-      _c.rowsChanged(widget.rows, chips: widget.chips, columns: widget.columns);
+      _c.rowsChanged(
+        widget.rows,
+        searchText: widget.searchText,
+        chips: widget.chips,
+        columns: widget.columns,
+      );
     }
   }
 
@@ -199,8 +204,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
 
   void _toggleColumn(String id) {
     _c.toggleColumn(id);
-    final hidden = _c.hidden;
-    _store.write(hidden.isEmpty ? null : hidden.join(',')).ignore();
+    _store.write(_c.columnChoice).ignore();
   }
 
   @override

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3618 (desk M5) — the members at the desk: a records table (#3606) of
-// the person (avatar, name and state as a word, #4795), e-mail, plan and
+// the person (avatar, name and state as a word, #4795), plan and
 // share, plan fee, open amount per currency and last visit, with Pending, Paused and With an open amount as chips; a
 // member opens beside it at `/members/<id>` (#3607). A column the person
 // may not see is not there at all, never an empty one: the e-mail is the
@@ -319,6 +319,8 @@ class _MembersView {
     if (rights.seesEmail)
       RecordColumn(
         id: 'email',
+        // An address is private: who needs the column switches it on.
+        shownAtFirst: false,
         staysBeside: false,
         label: _l.membersColEmail,
         flex: 3,

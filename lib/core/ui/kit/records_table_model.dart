@@ -25,6 +25,7 @@ class RecordColumn<T> {
     this.numeric = false,
     this.sortKey,
     this.hideable = true,
+    this.shownAtFirst = true,
     this.staysBeside = true,
     this.shownFrom = WindowClass.compact,
     this.sample,
@@ -44,6 +45,11 @@ class RecordColumn<T> {
 
   /// Whether the person may hide it (the first column may not).
   final bool hideable;
+
+  /// Whether it is drawn before the person chose their columns. One that is
+  /// off at first (a private address) stands in the column choice, and each
+  /// person switches it on for themselves.
+  final bool shownAtFirst;
 
   /// #3860 — whether it stays while a record is open beside the table (the
   /// table is then narrow). A page declares it for each of its columns: the
@@ -338,13 +344,13 @@ class RecordsController<T> extends ChangeNotifier {
   RecordsController({
     required this._query,
     required this.keyOf,
-    required this.searchText,
+    required this._searchText,
     required this._chips,
     required this._columns,
   });
 
   final String Function(T row) keyOf;
-  final String Function(T row) searchText;
+  String Function(T row) _searchText;
   List<RecordChip<T>> _chips;
   List<RecordColumn<T>> _columns;
   List<T> _rows = const [];
@@ -353,13 +359,34 @@ class RecordsController<T> extends ChangeNotifier {
   int _dropped = 0;
   int _focused = 0;
   Set<String> _hidden = {};
+  Set<String> _switchedOn = {};
   List<T>? _shown;
 
   RecordsQuery get query => _query;
   Set<String> get selected => Set.unmodifiable(_selected);
   int get dropped => _dropped;
   int get focused => _focused;
-  Set<String> get hidden => Set.unmodifiable(_hidden);
+
+  /// The columns not drawn: those the person hid, and those off at first
+  /// that they did not switch on.
+  Set<String> get hidden => {
+    ..._hidden,
+    for (final c in _columns)
+      if (!c.shownAtFirst && !_switchedOn.contains(c.id)) c.id,
+  };
+
+  /// The column choice as it is kept on the device, null while it is the
+  /// table's own: the hidden ids, and with a plus the ones switched on.
+  // The plus keeps apart a choice stored while such a column was still on at
+  // first: hidden then stays hidden now.
+  String? get columnChoice {
+    final kept = [..._hidden, for (final id in _switchedOn) '+$id'];
+    return kept.isEmpty ? null : kept.join(',');
+  }
+
+  /// What a typed text is looked for in: the page's newest, as what it reads
+  /// (names, addresses) can arrive after the rows.
+  String Function(T row) get searchText => _searchText;
 
   /// Every row the table holds, and its chips (#4858: the toolbar counts).
   List<T> get rows => _rows;
@@ -369,7 +396,7 @@ class RecordsController<T> extends ChangeNotifier {
   List<T> get shown => _shown ??= queryRows(
     _rows,
     _query,
-    searchText: searchText,
+    searchText: _searchText,
     chips: _chips,
     columns: _columns,
   );
@@ -387,10 +414,12 @@ class RecordsController<T> extends ChangeNotifier {
   /// New rows, or new chips or columns: the selection follows what is shown.
   void rowsChanged(
     List<T> rows, {
+    String Function(T row)? searchText,
     required List<RecordChip<T>> chips,
     required List<RecordColumn<T>> columns,
   }) {
     _rows = rows;
+    _searchText = searchText ?? _searchText;
     _chips = chips;
     _columns = columns;
     _reconcile(said: true);
@@ -443,16 +472,24 @@ class RecordsController<T> extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Draws the column [id] when it is hidden, hides it when it is drawn.
   void toggleColumn(String id) {
-    _hidden = _hidden.contains(id)
-        ? ({..._hidden}..remove(id))
-        : {..._hidden, id};
+    final show = hidden.contains(id);
+    final offAtFirst = _columns.any((c) => c.id == id && !c.shownAtFirst);
+    _hidden = {..._hidden}..remove(id);
+    _switchedOn = {..._switchedOn}..remove(id);
+    if (show && offAtFirst) _switchedOn.add(id);
+    if (!show && !offAtFirst) _hidden.add(id);
     notifyListeners();
   }
 
-  /// The hidden columns read back from the device.
-  void restoreHidden(Set<String> hidden) {
-    _hidden = hidden;
+  /// The [columnChoice] read back from the device.
+  void restoreColumns(String choice) {
+    final ids = choice.split(',');
+    _hidden = {for (final id in ids) if (!id.startsWith('+')) id};
+    _switchedOn = {
+      for (final id in ids) if (id.startsWith('+')) id.substring(1),
+    };
     notifyListeners();
   }
 }
