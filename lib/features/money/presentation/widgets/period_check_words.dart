@@ -108,18 +108,13 @@ PeriodCheckLine periodCheckLine(
         money(f.amountCents),
         day(),
       ),
-      PeriodCheckReason.capturedPaymentUncredited =>
-        l.periodCheckCapturedElsewhere,
-      PeriodCheckReason.matchCreditAmount => l.periodCheckMatchAmount(number),
-      PeriodCheckReason.matchCrossesWorkspaces => l.periodCheckMatchElsewhere(
-        number,
-      ),
-      PeriodCheckReason.extraPaymentUnbacked => l.periodCheckExtraPayment(
-        number,
-      ),
-      PeriodCheckReason.invoiceCrossesWorkspaces =>
-        l.periodCheckInvoiceElsewhere(number),
-      PeriodCheckReason.ledgerCrossesWorkspaces => l.periodCheckEntryElsewhere,
+      PeriodCheckReason.capturedPaymentUncredited ||
+      PeriodCheckReason.matchCreditAmount ||
+      PeriodCheckReason.matchCrossesWorkspaces ||
+      PeriodCheckReason.extraPaymentUnbacked ||
+      PeriodCheckReason.invoiceCrossesWorkspaces ||
+      PeriodCheckReason.ledgerCrossesWorkspaces =>
+        _standingWords(l, f.reason, number) ?? l.periodCheckUnknown,
       PeriodCheckReason.neverExported => l.periodCheckNeverSent(number),
       PeriodCheckReason.changedAfterExport => l.periodCheckChangedAfterSent(
         number,
@@ -127,19 +122,38 @@ PeriodCheckLine periodCheckLine(
       ),
       PeriodCheckReason.unknown => l.periodCheckUnknown,
     },
-    why: switch (f.reason) {
-      PeriodCheckReason.noPosting => _blockWords(l, f.block, number),
-      // the provider's own reference finds the payment there
-      PeriodCheckReason.capturedNotCredited => switch (factLine(l, [
-        f.reference,
-      ])) {
-        '' => null,
-        final reference => reference,
-      },
-      _ => null,
-    },
+    why: _whyOf(l, f, number),
     path: _pathOf(f),
   );
+}
+
+/// What a standing check found, about the document [number]. Null for a reason that is none of them.
+String? _standingWords(
+  AppLocalizations l,
+  PeriodCheckReason reason,
+  String number,
+) => switch (reason) {
+  PeriodCheckReason.capturedPaymentUncredited => l.periodCheckCapturedElsewhere,
+  PeriodCheckReason.matchCreditAmount => l.periodCheckMatchAmount(number),
+  PeriodCheckReason.matchCrossesWorkspaces => l.periodCheckMatchElsewhere(
+    number,
+  ),
+  PeriodCheckReason.extraPaymentUnbacked => l.periodCheckExtraPayment(number),
+  PeriodCheckReason.invoiceCrossesWorkspaces => l.periodCheckInvoiceElsewhere(
+    number,
+  ),
+  PeriodCheckReason.ledgerCrossesWorkspaces => l.periodCheckEntryElsewhere,
+  _ => null,
+};
+
+/// The second sentence of a line: what holds the entry up, or the provider's own reference, which finds the payment there.
+String? _whyOf(AppLocalizations l, PeriodCheckFinding f, String number) {
+  if (f.reason == PeriodCheckReason.noPosting) {
+    return _blockWords(l, f.block, number);
+  }
+  if (f.reason != PeriodCheckReason.capturedNotCredited) return null;
+  final reference = factLine(l, [f.reference]);
+  return reference.isEmpty ? null : reference;
 }
 
 /// Why the books hold no entry, about [subject]: an entry kind, a document or a currency. Null for a block without

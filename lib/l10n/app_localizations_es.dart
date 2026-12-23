@@ -34398,7 +34398,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get periodCheckClean => 'El período cuadra.';
+  String get periodCheckClean => 'El periodo cuadra.';
 
   @override
   String get periodCheckCleanNotLogged =>
@@ -34439,7 +34439,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get periodCheckFailed =>
-      'No se pudo leer la comprobación. Repítala o elija un período más corto.';
+      'No se pudo leer la comprobación. Repítala o elija un periodo más corto.';
 
   @override
   String get periodCheckIntro =>
@@ -34455,12 +34455,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String periodCheckLateVat(String number, String amount) {
-    return '$number: una corrección de IVA de $amount cuenta en este período.';
+    return '$number: una corrección de IVA de $amount cuenta en este periodo.';
   }
 
   @override
   String periodCheckLateVatPurchase(String amount) {
-    return 'Una compra: una corrección de IVA de $amount cuenta en este período.';
+    return 'Una compra: una corrección de IVA de $amount cuenta en este periodo.';
   }
 
   @override
@@ -34518,14 +34518,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get periodCheckNotChecked =>
-      'No se pudo comprobar todo. Esto no significa que el período cuadre.';
+      'No se pudo comprobar todo. Esto no significa que el periodo cuadre.';
 
   @override
   String get periodCheckNotLogged =>
-      'Este negocio no registra los archivos que entrega, porque los períodos contables y los sistemas contables están desactivados. No se comprueba si cada documento se envió. Es un ajuste, no un error.';
+      'Este negocio no registra los archivos que entrega, porque los periodos contables y los sistemas contables están desactivados. No se comprueba si cada documento se envió. Es un ajuste, no un error.';
 
   @override
-  String get periodCheckNothing => 'No hay importes en este período.';
+  String get periodCheckNothing => 'No hay importes en este periodo.';
 
   @override
   String get periodCheckOpening => 'Pendiente al principio';
@@ -34566,7 +34566,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get periodCheckPartReceivables => 'Saldos de clientes';
 
   @override
-  String get periodCheckPeriodChange => 'Cambiar el período';
+  String get periodCheckPeriodChange => 'Cambiar el periodo';
 
   @override
   String periodCheckPeriodValue(String from, String to) {
@@ -34583,10 +34583,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Algunas cifras son anteriores al registro de cambios. Se obtuvieron de los documentos.';
 
   @override
-  String get periodCheckRun => 'Comprobar este período';
+  String get periodCheckRun => 'Comprobar este periodo';
 
   @override
-  String get periodCheckRunning => 'Comprobando el período…';
+  String get periodCheckRunning => 'Comprobando el periodo…';
 
   @override
   String periodCheckScope(String site) {
@@ -34605,7 +34605,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get periodCheckShorter => 'Elegir un período más corto';
+  String get periodCheckShorter => 'Elegir un periodo más corto';
 
   @override
   String periodCheckShowAll(int count) {
@@ -34627,7 +34627,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get periodCheckTitle => '¿Cuadra el período?';
+  String get periodCheckTitle => '¿Cuadra el periodo?';
 
   @override
   String periodCheckUnchanged(String when) {

@@ -1,0 +1,136 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The Demo's check of a period, from its own rows: the month before last was sent and adds up; the month after it holds
+// the late credit note and was not sent yet. What is owed at the end of a month is owed at the start of the next.
+import 'package:deskilo/core/demo/data/money/demo_period_check.dart';
+import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/demo_space_pick.dart';
+import 'package:deskilo/features/money/domain/period_check.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// The check of the month [months] before that of [now], in the space [key].
+Future<PeriodCheck> _check(
+  DateTime now, {
+  required int months,
+  DemoSpaceKey key = DemoSpaceKey.home,
+}) async {
+  final fixture = DemoFixture.build(now: now);
+  final space = fixture.space(key);
+  final stores = fixture.stores.at(key);
+  final workspace = space.workspaces.workspaces.first;
+  final sites = await space.workspaces.fetchSites(workspace.id);
+  return DemoPeriodCheckReader(
+    space: space,
+    books: stores.books,
+    periods: stores.periods,
+    now: () => now,
+  ).read(
+    workspace.id,
+    sites.firstOrNull?.id ?? 'no-site',
+    DateTime(now.year, now.month - months),
+    DateTime(now.year, now.month - months + 1, 0),
+  );
+}
+
+void main() {
+  final now = DateTime(2026, 6, 17, 10);
+
+  test('the month before last adds up in every part', () async {
+    final month = await _check(now, months: 2);
+    expect(
+      {for (final s in month.sections) s.part: s.state},
+      {for (final p in PeriodCheckPart.values) p: PeriodCheckState.clean},
+      reason: '${month.answer}',
+    );
+    expect(month.verdict, PeriodCheckVerdict.clean);
+    final eur = month.section(PeriodCheckPart.receivables).currencies.single;
+    expect(eur.currency, 'EUR');
+    expect(eur.owed.closingCents, greaterThan(0));
+  });
+
+  test(
+    'last month holds the late credit note, which nobody has sent',
+    () async {
+      final month = await _check(now, months: 1);
+      expect(month.verdict, PeriodCheckVerdict.differences);
+      final receivables = month.section(PeriodCheckPart.receivables);
+      expect(receivables.state, PeriodCheckState.clean);
+      expect(
+        receivables.currencies.single.owed.movements
+            .singleWhere((m) => m.move == PeriodCheckMove.credited)
+            .cents,
+        -2000,
+      );
+      final exports = month.section(PeriodCheckPart.exports);
+      expect(
+        exports.differences.map((d) => d.documentId),
+        contains('demo-credit-ada'),
+      );
+      expect(exports.differences.map((d) => d.reason).toSet(), {
+        PeriodCheckReason.neverExported,
+      });
+      expect(
+        month.differenceCount,
+        exports.differences.length,
+        reason: 'nothing else is wrong with it: ${month.answer}',
+      );
+    },
+  );
+
+  test('the end of a month is the start of the next, in every space', () async {
+    for (final key in DemoSpaceKey.values) {
+      PeriodCheck? before;
+      for (var months = 4; months >= 0; months--) {
+        final month = await _check(now, months: months, key: key);
+        final part = month.section(PeriodCheckPart.receivables);
+        expect(
+          part.differences,
+          isEmpty,
+          reason: '$key, $months months ago: ${month.answer}',
+        );
+        for (final c
+            in before?.section(PeriodCheckPart.receivables).currencies ??
+                const <PeriodCheckCurrency>[]) {
+          final next = part.currencies.singleWhere(
+            (n) => n.currency == c.currency,
+          );
+          expect(next.owed.openingCents, c.owed.closingCents);
+          expect(next.unspent?.openingCents, c.unspent?.closingCents);
+        }
+        before = month;
+      }
+    }
+  });
+
+  test(
+    'the same question has the same digest, another month another',
+    () async {
+      final once = await _check(now, months: 1);
+      expect((await _check(now, months: 1)).digest, once.digest);
+      expect((await _check(now, months: 2)).digest, isNot(once.digest));
+    },
+  );
+
+  test('the two months tell the same story on any day of the year', () async {
+    for (final day in [
+      DateTime(2026, 2, 2, 9),
+      DateTime(2026, 3, 1, 9),
+      DateTime(2026, 4, 30, 9),
+      DateTime(2026, 12, 31, 9),
+    ]) {
+      expect(
+        (await _check(day, months: 2)).verdict,
+        PeriodCheckVerdict.clean,
+        reason: '$day',
+      );
+      expect(
+        (await _check(day, months: 1))
+            .section(PeriodCheckPart.exports)
+            .differences
+            .map((d) => d.documentId),
+        contains('demo-credit-ada'),
+        reason: '$day',
+      );
+    }
+  });
+}

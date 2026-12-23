@@ -390,6 +390,7 @@
   "user.invoicing.register": "Das Rechnungsregister",
   "user.money.accounting-journals": "Ihre Buchungsjournale",
   "user.invoicing.accounting-export": "Buchhaltungsexporte",
+  "user.money.accounting.period-check": "Geht der Zeitraum auf?",
   "user.invoicing.transfers": "Übertragungen: die digitale Verbindung zu Ihrem Buchhaltungssystem",
   "user.invoicing.accounting-maps": "Ihre Einträge dem Buchhaltungssystem zuordnen",
   "user.invoicing.chart-of-accounts": "Die Buchhaltung",
