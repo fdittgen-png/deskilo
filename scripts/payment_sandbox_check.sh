@@ -233,7 +233,30 @@ RUN="$(date +%s)"
 as_user() {
   sql "select set_config('request.jwt.claims', json_build_object('sub', '$1', 'role', 'authenticated')::text, true); $2" | tail -1
 }
+# a_password: a new password no one can work out, with every kind of character a backend may ask for.
+a_password() { python3 -c 'import secrets; print(secrets.token_urlsafe(32) + "aA1!")'; }
+# auth_admin <method> <path below /auth/v1>: the status of an admin request; its body comes from stdin, so that no
+# password stands in a process list.
+auth_admin() {
+  curl -s -o /dev/null -w '%{http_code}' -X "$1" "$SANDBOX_URL/auth/v1/$2" \
+    -H "apikey: $SANDBOX_SERVICE_ROLE_KEY" -H "Authorization: Bearer $SANDBOX_SERVICE_ROLE_KEY" \
+    -H 'Content-Type: application/json' --data-binary @-
+}
+# retire <user id>: takes the account away. One that an issued invoice names stays, with a password nobody has and no session.
+retire() {
+  if [ -z "${INVOICE:-}" ] && [ "$(auth_admin DELETE "admin/users/$1" <<<'{}')" = "200" ]; then return 0; fi
+  [ "$(printf '{"password":"%s"}' "$(a_password)" | auth_admin PUT "admin/users/$1")" = "200" ] || return 1
+  # The admin API ends sessions by the token of one of them; only the payer has signed in.
+  if [ "$1" = "${PAYER:-}" ] && [ -n "${JWT:-}" ]; then
+    curl -s -o /dev/null -X POST "$SANDBOX_URL/auth/v1/logout?scope=global" -H "apikey: $SANDBOX_ANON_KEY" -H "Authorization: Bearer $JWT"
+  fi
+  [ "$(sql "select count(*) from auth.sessions where user_id = '$1'" 2>/dev/null)" = "0" ]
+}
 cleanup() {
+  local id
+  for id in ${OWNER:-} ${PAYER:-}; do
+    retire "$id" || echo "warning: the test account $id could not be closed; close it by hand"
+  done
   # No secret stays on the disposable backend. The business and its two people do: an issued invoice is never deleted.
   if [ -n "${WS:-}" ]; then
     sql "delete from public.payment_credentials where workspace_id = '$WS'" >/dev/null 2>&1 \
@@ -251,18 +274,20 @@ recovered=$(sql "select coalesce((select last_run_started_at > now() - interval 
   || not_run "PAYMENT_RECONCILE_SECRET and its Vault secret (the scheduled recovery of open payments has not answered in the last day)"
 
 EMAIL="sandbox-payer-$RUN@deskilo.test"
+# It lives in this process only: never printed, never in the record.
+PASSWORD=$(a_password)
 # account <e-mail>: the id of a new confirmed account of the run.
 account() {
-  curl -s -X POST "$SANDBOX_URL/auth/v1/admin/users" \
+  printf '{"email":"%s","password":"%s","email_confirm":true}' "$1" "$PASSWORD" \
+    | curl -s -X POST "$SANDBOX_URL/auth/v1/admin/users" \
     -H "apikey: $SANDBOX_SERVICE_ROLE_KEY" -H "Authorization: Bearer $SANDBOX_SERVICE_ROLE_KEY" \
-    -H 'Content-Type: application/json' \
-    -d "{\"email\":\"$1\",\"password\":\"Sandbox-$RUN!\",\"email_confirm\":true}" | json "['id']"
+    -H 'Content-Type: application/json' --data-binary @- | json "['id']"
 }
 OWNER=$(account "sandbox-owner-$RUN@deskilo.test") || fail "could not create the owner on the disposable backend"
 PAYER=$(account "$EMAIL") || fail "could not create the payer on the disposable backend"
-JWT=$(curl -s -X POST "$SANDBOX_URL/auth/v1/token?grant_type=password" \
-  -H "apikey: $SANDBOX_ANON_KEY" -H 'Content-Type: application/json' \
-  -d "{\"email\":\"$EMAIL\",\"password\":\"Sandbox-$RUN!\"}" | json "['access_token']") \
+JWT=$(printf '{"email":"%s","password":"%s"}' "$EMAIL" "$PASSWORD" \
+  | curl -s -X POST "$SANDBOX_URL/auth/v1/token?grant_type=password" \
+  -H "apikey: $SANDBOX_ANON_KEY" -H 'Content-Type: application/json' --data-binary @- | json "['access_token']") \
   || fail "the payer could not sign in"
 WS=$(as_user "$OWNER" "select public.create_workspace('Sandbox $RUN', 'FR', 'EUR', 'Europe/Paris', 'prod', false,
        '{\"onlinePayments\": true, \"invoicing\": true, \"standaloneInvoicing\": true}'::jsonb)")

@@ -24,6 +24,16 @@ rehearse() {
   grep -qF -- "$text" "$WORK/rehearsal" || fail "the runner did not say '$text'"
 }
 
+# accounts_closed: no account a run left behind has a session, nor a password that follows from the run's name.
+accounts_closed() {
+  local open
+  open=$(sql "select (select count(*) from auth.sessions s join auth.users u on u.id = s.user_id where u.email like 'sandbox-%@deskilo.test')
+                   + (select count(*) from auth.users u where u.email like 'sandbox-%@deskilo.test' and u.encrypted_password
+                        = extensions.crypt('Sandbox-' || substring(u.email from '[0-9]+') || '!', u.encrypted_password))")
+  [ "$open" = "0" ] || fail "the runs left $open open account(s) or session(s)"
+  if grep -q '^warning:' "$WORK/rehearsal"; then fail "the runner could not clean up"; fi
+}
+
 # The stand-in takes the place of the plain stub, whose sessions nobody pays.
 kill "$STUB_PID" 2>/dev/null; wait "$STUB_PID" 2>/dev/null
 for port in "$STUB_PORT" "$GATEWAY_PORT" "$WEBHOOK_PORT"; do
@@ -53,6 +63,7 @@ sql "select public.payment_reconciliation_begin_v1()" >/dev/null || fail "could 
 echo "--- test payments are switched off"
 start_handler false
 rehearse 3 "not_run: missing DESKILO_ALLOW_TEST_PAYMENTS=true"
+accounts_closed
 start_handler true
 
 echo "--- a whole invoice"
@@ -61,4 +72,5 @@ grep -q "changed nothing" build/payment_sandbox/payments.stripe-local-*.md || fa
 
 echo "--- a part of an invoice"
 rehearse 0 "700 applied by this payment, 0 still due" --amount 700
+accounts_closed
 echo "payment runner: not_run names the missing setting, a whole invoice and a part of one are paid and credited once"
