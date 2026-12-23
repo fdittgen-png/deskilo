@@ -521,6 +521,7 @@ begin
 end;
 $function$;
 
+-- restates 1134
 CREATE OR REPLACE FUNCTION public.me_calendar_feed_read_v1(p_token text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -576,5 +577,10 @@ begin
   return jsonb_build_object('detail', v_row.detail, 'items', v_out);
 end;
 $function$;
+
+-- who may call them stays as it is: the calendar of a business its members, the other two the server alone
+revoke execute on function public.calendar_items(uuid, timestamptz, timestamptz, text[], uuid) from public, anon;
+revoke execute on function public.me_calendar_page(uuid, timestamptz, timestamptz, timestamptz, text, integer) from public, anon, authenticated;
+revoke execute on function public.me_calendar_feed_read_v1(text) from public, anon, authenticated;
 
 select public.set_deskilo_schema_version(1333);

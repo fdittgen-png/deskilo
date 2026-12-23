@@ -9,19 +9,16 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
 
 import '../../../features/me/domain/me_calendar.dart';
-import '../../../features/projects/domain/project.dart';
-import '../../../features/sessions/domain/session_plan.dart';
-import '../../calendar/class_role.dart';
 import '../demo_fixture.dart';
 import '../demo_space_ids.dart' show demoFirstSpaceId;
 import '../demo_spaces.dart';
 import 'demo_me_meetings.dart';
 import 'demo_money.dart';
-import 'demo_sessions.dart' show demoPractitionerOf, demoSessionCalendar;
+import 'demo_sessions.dart' show demoSessionCalendar;
 import 'fake_billing_access.dart';
 
 class DemoMeCalendarRepository implements MeCalendarRepository {
-  DemoMeCalendarRepository(this.fixture, this.grants, {this.meetings, this.projectBook, this.plan});
+  DemoMeCalendarRepository(this.fixture, this.grants, {this.meetings, this.projects, this.teaching});
 
   final DemoFixture fixture;
   final FakeBillingAccessRepository grants;
@@ -29,11 +26,11 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
   /// #4735 M3 -- the persona's meetings, of no business.
   final DemoMeMeetings? meetings;
 
-  /// The project book of a business, as its projects' page reads it; null leaves the projects out.
-  final Future<ProjectBook> Function(String workspaceId)? projectBook;
+  /// The projects of a business the persona owns, where the app is assembled; null leaves them out.
+  final MeBusinessDates? projects;
 
-  /// The Demo's timetable, for the classes the persona teaches; null leaves them out.
-  final SessionPlanReader? plan;
+  /// The classes a member teaches in a business, where the app is assembled; null leaves them out.
+  final MeMemberDates? teaching;
 
   String _name(String workspaceId) =>
       [
@@ -136,40 +133,26 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
     }
   }
 
-  /// The classes the persona teaches in each house where they are an active member.
-  Future<List<MeCalendarItem>> _teaching(DateTime from, DateTime to) async => [
-    if (plan case final plan?)
-      for (final key in DemoSpaceKey.values)
-        if (_memberOf(key))
-          if (demoPractitionerOf(key.id, fixture.space(key).workspaces.myMember.id) case final me?)
-            for (final s in await plan.sessions(key.id, from: from.subtract(const Duration(days: 1)), to: to))
-              if (s.practitionerId == me && s.state != PlannedSessionState.cancelled && s.endsAt.isAfter(from) && s.startsAt.isBefore(to))
-                MeCalendarItem(
-                  kind: MeCalendarKind.teaching,
-                  id: s.id,
-                  businessId: key.id,
-                  business: _name(key.id),
-                  member: true,
-                  at: s.startsAt,
-                  until: s.endsAt,
-                  title: s.serviceName,
-                  state: s.state.name,
-                  role: ClassRole.teacher,
-                  key: '${MeCalendarKind.teaching.wire}:${s.id}',
-                ),
-  ];
-
   /// Whether the persona may read the project book of the house [key]: their own, with the book on.
   bool _readsProjects(DemoSpaceKey key) =>
       _memberOf(key) &&
       fixture.space(key).workspaces.myMember.isOwner &&
-      fixture.workspaces.workspaces.any((w) => w.id == key.id && w.featureFlags['standaloneInvoicing'] == true);
+      fixture.workspaces.workspaces.any(
+        (w) => w.id == key.id && w.featureFlags['standaloneInvoicing'] == true,
+      );
+
+  /// The classes the persona teaches in each house where they are an active member.
+  Future<List<MeCalendarItem>> _teaching(DateTime from, DateTime to) async => [
+    if (teaching case final read?)
+      for (final key in DemoSpaceKey.values)
+        if (_memberOf(key)) ...await read(key.id, _name(key.id), fixture.space(key).workspaces.myMember.id, from, to),
+  ];
 
   /// The projects of each house whose project book the persona may read.
   Future<List<MeCalendarItem>> _projects(DateTime from, DateTime to) async => [
-    if (projectBook case final read?)
+    if (projects case final read?)
       for (final key in DemoSpaceKey.values)
-        if (_readsProjects(key)) ...meProjectItems(await read(key.id), key.id, _name(key.id), from, to),
+        if (_readsProjects(key)) ...await read(key.id, _name(key.id), from, to),
   ];
 
   @override
@@ -183,7 +166,8 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
             business: _name(demoFirstSpaceId), member: true, at: c.at, until: c.until,
             title: c.title, state: c.status, key: 'class:${c.id}',
           ),
-      ..._bookings(from, to), ..._received(from, to), ..._meetings(from, to), ...await _teaching(from, to), ...await _projects(from, to)]
+      ..._bookings(from, to), ..._received(from, to), ..._meetings(from, to),
+      ...await _teaching(from, to), ...await _projects(from, to)]
       ..sort((a, b) {
         final c = a.at.compareTo(b.at);
         return c != 0 ? c : a.key.compareTo(b.key);
@@ -196,39 +180,4 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
     final page = rest.take(limit).toList();
     return MeCalendarPage(page, next: (at: page.last.at, key: page.last.key));
   }
-}
-
-/// The dates of [book] in the business [businessId] named [business] that touch [from]..[to], as me_calendar_page answers
-/// them: the work at its hour or for its day, each project's first day, and its last when it has one. The title alone.
-List<MeCalendarItem> meProjectItems(ProjectBook book, String businessId, String business, DateTime from, DateTime to) {
-  MeCalendarItem item(String project, String title, MeProjectDate date, String key, {DateTime? day, DateTime? at, DateTime? until}) =>
-      MeCalendarItem(
-        kind: MeCalendarKind.project,
-        id: project,
-        businessId: businessId,
-        business: business,
-        member: true,
-        at: at ?? day!,
-        until: until,
-        day: day,
-        title: title,
-        state: date.wire,
-        key: '${MeCalendarKind.project.wire}:$key',
-      );
-  // a day is answered a little around the period, as the server does: the reader keeps the days of theirs
-  bool near(DateTime day) =>
-      day.subtract(const Duration(hours: 14)).isBefore(to) && day.add(const Duration(hours: 36)).isAfter(from);
-  return [
-    for (final e in book.entries)
-      if (e.atTime case final at?) ...[
-        if (at.add(Duration(minutes: e.minutes)) case final until when at.isBefore(to) && until.isAfter(from))
-          item(e.project, e.label, MeProjectDate.entry, e.id, at: at, until: until),
-      ] else if (DateTime.parse(e.day) case final day when near(day))
-        item(e.project, e.label, MeProjectDate.entry, e.id, day: day),
-    for (final p in book.projects) ...[
-      if (DateTime.parse(p.starts) case final day when near(day)) item(p.id, p.title, MeProjectDate.first, '${p.id}:first', day: day),
-      if (p.ends case final ends?)
-        if (DateTime.parse(ends) case final day when near(day)) item(p.id, p.title, MeProjectDate.last, '${p.id}:last', day: day),
-    ],
-  ];
 }

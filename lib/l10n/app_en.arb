@@ -39984,10 +39984,6 @@
   "@meCalendarKindOrganising": {
     "description": "an item's kind: a class the person organises and does not teach"
   },
-  "meCalendarKindProject": "Project",
-  "@meCalendarKindProject": {
-    "description": "an item's kind: a date of a project"
-  },
   "meCalendarKindReminder": "Reminder received",
   "@meCalendarKindReminder": {
     "description": "#4735 an item's kind"
@@ -40031,14 +40027,6 @@
   "meCalendarOpenReceived": "Open as received",
   "@meCalendarOpenReceived": {
     "description": "#4735 the date pane at the desk: open a document a business sent, as the person received it"
-  },
-  "meCalendarProjectFirstDay": "First day",
-  "@meCalendarProjectFirstDay": {
-    "description": "in place of the hour: the day a project starts"
-  },
-  "meCalendarProjectLastDay": "Last day",
-  "@meCalendarProjectLastDay": {
-    "description": "in place of the hour: the day a project ends"
   },
   "meCalendarSiteTime": "{times} in {place}",
   "@meCalendarSiteTime": {

@@ -66,9 +66,6 @@
   "meCalendarMore": "{count, plural, one{{count} más} other{{count} más}}",
   "meCalendarOpenBusiness": "Abrir {business}",
   "meCalendarOpenReceived": "Abrir tal como se recibió",
-  "meCalendarKindProject": "Proyecto",
   "meCalendarKindOrganising": "Clase que organiza",
-  "meCalendarAllDay": "Todo el día",
-  "meCalendarProjectFirstDay": "Primer día",
-  "meCalendarProjectLastDay": "Último día"
+  "meCalendarAllDay": "Todo el día"
 }

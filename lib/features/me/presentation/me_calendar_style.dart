@@ -70,7 +70,7 @@ IconData meDateIcon(MeCalendarKind kind) => switch (kind) {
 };
 
 /// What a kind of date is called; a kind this app does not know has no words.
-String meCalendarKindLabel(AppLocalizations l10n, MeCalendarKind kind) =>
+String _meCalendarKindLabel(AppLocalizations l10n, MeCalendarKind kind) =>
     switch (kind) {
       MeCalendarKind.booking => l10n.wordingSurfaceBooking,
       MeCalendarKind.attendedClass => l10n.meCalendarKindClass,
@@ -81,7 +81,7 @@ String meCalendarKindLabel(AppLocalizations l10n, MeCalendarKind kind) =>
       MeCalendarKind.invoiceDue => l10n.meCalendarKindInvoiceDue,
       MeCalendarKind.reminder => l10n.meCalendarKindReminder,
       MeCalendarKind.meeting => l10n.meCalendarKindMeeting,
-      MeCalendarKind.project => l10n.meCalendarKindProject,
+      MeCalendarKind.project => l10n.projectsKindProject,
       MeCalendarKind.unknown => '',
     };
 
@@ -89,14 +89,14 @@ String meCalendarKindLabel(AppLocalizations l10n, MeCalendarKind kind) =>
 String meCalendarItemKind(AppLocalizations l10n, MeCalendarItem item) =>
     item.kind == MeCalendarKind.teaching && item.role == ClassRole.organiser
         ? l10n.meCalendarKindOrganising
-        : meCalendarKindLabel(l10n, item.kind);
+        : _meCalendarKindLabel(l10n, item.kind);
 
 /// When [item] is on its day: its hour, or for an all-day item which day of a project it is.
 String meCalendarTimeOf(AppLocalizations l10n, AppFormat format, MeCalendarItem item) => !item.allDay
     ? format.time(item.at)
     : switch (item.projectDate) {
-        MeProjectDate.first => l10n.meCalendarProjectFirstDay,
-        MeProjectDate.last => l10n.meCalendarProjectLastDay,
+        MeProjectDate.first => l10n.bookPeriodsFrom,
+        MeProjectDate.last => l10n.bookPeriodsTo,
         MeProjectDate.entry || null => l10n.meCalendarAllDay,
       };
 

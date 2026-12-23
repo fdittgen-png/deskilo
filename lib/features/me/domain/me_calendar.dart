@@ -129,6 +129,14 @@ class MeCalendarPage {
   final MeCalendarCursor? next;
 }
 
+/// The dates a business named [business] puts on a person's calendar between [from] and [to].
+typedef MeBusinessDates =
+    Future<List<MeCalendarItem>> Function(String workspaceId, String business, DateTime from, DateTime to);
+
+/// The same for one member of the business.
+typedef MeMemberDates =
+    Future<List<MeCalendarItem>> Function(String workspaceId, String business, String memberId, DateTime from, DateTime to);
+
 /// The person's calendar, read for the person only.
 abstract interface class MeCalendarRepository {
   Future<MeCalendarPage> page(DateTime from, DateTime to, {MeCalendarCursor? after, int limit = 200});

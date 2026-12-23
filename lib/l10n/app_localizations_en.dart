@@ -30242,9 +30242,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meCalendarKindOrganising => 'Class you organise';
 
   @override
-  String get meCalendarKindProject => 'Project';
-
-  @override
   String get meCalendarKindReminder => 'Reminder received';
 
   @override
@@ -30276,12 +30273,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meCalendarOpenReceived => 'Open as received';
-
-  @override
-  String get meCalendarProjectFirstDay => 'First day';
-
-  @override
-  String get meCalendarProjectLastDay => 'Last day';
 
   @override
   String meCalendarSiteTime(String times, String place) {

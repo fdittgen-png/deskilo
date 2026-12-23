@@ -46910,12 +46910,6 @@ abstract class AppLocalizations {
   /// **'Class you organise'**
   String get meCalendarKindOrganising;
 
-  /// an item's kind: a date of a project
-  ///
-  /// In en, this message translates to:
-  /// **'Project'**
-  String get meCalendarKindProject;
-
   /// #4735 an item's kind
   ///
   /// In en, this message translates to:
@@ -46957,18 +46951,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open as received'**
   String get meCalendarOpenReceived;
-
-  /// in place of the hour: the day a project starts
-  ///
-  /// In en, this message translates to:
-  /// **'First day'**
-  String get meCalendarProjectFirstDay;
-
-  /// in place of the hour: the day a project ends
-  ///
-  /// In en, this message translates to:
-  /// **'Last day'**
-  String get meCalendarProjectLastDay;
 
   /// #5224 a date of a business on another clock: its time there, e.g. "1:00 PM – 9:00 PM in New York"
   ///

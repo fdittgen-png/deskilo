@@ -3,12 +3,15 @@
 // The projects and the classes led on the person's own calendar: an all-day item stands at the head of its own day
 // whatever clock its business keeps, a project has its chip and opens in its business, a class says whether the person
 // teaches or organises it, and the file and the Demo say the same.
+import 'dart:convert';
+
+import 'package:deskilo/app/me_dates_wiring.dart';
 import 'package:deskilo/core/calendar/class_role.dart';
-import 'package:deskilo/core/demo/data/demo_me_calendar.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/features/me/data/supabase_me_calendar_repository.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
 import 'package:deskilo/features/me/domain/me_calendar_feed.dart';
 import 'package:deskilo/features/me/presentation/me_calendar_screen.dart';
@@ -19,6 +22,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:http/http.dart' show Response;
+import 'package:http/testing.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../../helpers/pump_app.dart';
 
@@ -127,6 +133,36 @@ void main() {
       final read = await readMeCalendar(_Calendar(_all, pageSize: size), DateTime(2026, 5, 11), DateTime(2026, 5, 18));
       expect([for (final i in read) i.title], ['Fair', 'Posters', 'Kick-off', 'Yoga', 'Retreat'], reason: 'pages of $size');
     }
+  });
+
+  test('the server\'s answer is read as written: the day of an all-day item, the role, and a role nobody knows', () async {
+    Map<String, Object?> row(String key, Map<String, Object?> more) => {
+      'kind': 'teaching', 'id': 'x', 'business_id': 'ws-1', 'business': 'Studio', 'member': true, 'at': '2026-05-12T22:00:00Z',
+      'title': 'T', 'state': 'scheduled', 'key': key, 'day': '2026-05-13', ...more,
+    };
+    final client = SupabaseClient(
+      'http://localhost',
+      'key',
+      httpClient: MockClient((request) async => Response(
+        jsonEncode({
+          'items': [
+            row('a', {'kind': 'project', 'state': 'last', 'all_day': true}),
+            row('b', {'all_day': false, 'role': 'organiser'}),
+            row('c', {'role': 'guest'}),
+          ],
+          'next': null,
+        }),
+        200,
+        headers: {'content-type': 'application/json'},
+        request: request,
+      )),
+    );
+    addTearDown(client.dispose);
+    final items = (await SupabaseMeCalendarRepository(client).page(DateTime(2026, 5, 11), DateTime(2026, 5, 18))).items;
+    expect(items[0].day, DateTime(2026, 5, 13), reason: 'the day as written, on any clock');
+    expect(items[0].projectDate, MeProjectDate.last);
+    expect((items[1].allDay, items[1].role), (false, ClassRole.organiser));
+    expect((items[2].allDay, items[2].role), (false, null), reason: 'an answer without the new keys is read too');
   });
 
   test('the calendar file writes an all-day item as its own date', () {

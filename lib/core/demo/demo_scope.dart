@@ -82,6 +82,7 @@ import 'package:deskilo/features/workspace/providers/workspace_application_provi
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../app/feature_sheets_wiring.dart';
+import '../../app/me_dates_wiring.dart';
 import '../../app/projects_door_wiring.dart';
 import '../../app/realtime_invalidations.dart';
 import '../../app/recorder_target_wiring.dart';
@@ -94,13 +95,10 @@ import '../../features/mcp/providers/mcp_providers.dart';
 import '../../features/plan/providers/default_level_controller.dart';
 import '../../features/profile/providers/personal_preferences_providers.dart';
 import '../../features/profile/providers/profile_providers.dart';
-import '../../features/projects/data/project_repository.dart';
-import '../../features/projects/providers/project_providers.dart';
 import '../../features/reservations/domain/booking_intent.dart';
 import '../../features/reservations/providers/default_period_controller.dart';
 import '../../features/reservations/providers/place_feedback_providers.dart';
 import '../../features/reservations/providers/reservation_providers.dart';
-import '../../features/sessions/providers/session_providers.dart' show sessionPlanReaderProvider;
 import '../../features/workspace/application/creation_intent.dart';
 import '../../features/workspace/application/template_compare.dart';
 import '../../features/workspace/domain/workspace_host.dart';
@@ -153,6 +151,7 @@ import 'data/demo_me_functions.dart';
 import 'data/demo_me_meetings.dart';
 import 'data/demo_no_backend.dart';
 import 'data/demo_projects.dart';
+import 'data/demo_sessions.dart' show demoPractitionerOf;
 import 'data/demo_setup_repository.dart';
 import 'data/demo_till_journal.dart' show demoTillJournalOverrides;
 import 'data/device_prefs.dart' show DemoDevicePrefs;
@@ -314,7 +313,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       publicDiscoveryRepositoryProvider.overrideWith((ref)=>directory),
       publicationRepositoryProvider.overrideWith((ref)=>directory),
       directoryParticipantRepositoryProvider.overrideWith((ref)=>directory),
-      meRepositoryProvider.overrideWith((ref) => _demoMe(fixture)), installationFeaturesProvider.overrideWith((ref) async => const {'availabilitySearch': true}), availabilityAskProvider.overrideWith((ref) => demoAvailabilityAsk(ref.read(clockProvider).now)), meFunctionsRepositoryProvider.overrideWith((ref) => DemoMeFunctions.of(fixture)), meCalendarRepositoryProvider.overrideWith((ref) => DemoMeCalendarRepository(fixture, fixture.stores.home.billingAccess, meetings: DemoMeMeetings.of(fixture), projectBook: (ws) => ProjectRepository(ref.read(projectCommandProvider)).book(ws), plan: ref.read(sessionPlanReaderProvider))), meMeetingRepositoryProvider.overrideWith((ref) => DemoMeMeetings.of(fixture)), meCalendarFeedRepositoryProvider.overrideWith((ref) => DemoMeCalendarFeedRepository()), linkedMeRepositoryProvider.overrideWith((ref) => FakeLinkedMeRepository()), organisationRepositoryProvider.overrideWith((ref) => FakeOrganisationRepository.from(() => demoOrganisations(fixture.workspaces), businesses: () => demoBusinessesAsHouses(fixture.workspaces), createBusiness: (r) => revealDemoHouse(fixture, name: r.name), onlyHouse: (country: demoHouseCountry, currency: demoHouseCurrency), joinableSource: () => demoJoinableHouses(fixture), join: (id, {required welcome}) => demoJoinHouse(fixture, id, welcome: welcome), welcoming: fixture.houseWelcomes, overviewOf: (organisation, month) => demoOrganisationOverview(fixture, organisation, month))), houseCountryProposalProvider.overrideWithValue(demoHouseCountry), workspaceAccessRepositoryProvider.overrideWith((ref) => FakeMeRepository()), workspaceExportRepositoryProvider.overrideWith((ref) => demoWorkspaceExports(fixture)), // #1823, #2563, #2557 C3
+      meRepositoryProvider.overrideWith((ref) => _demoMe(fixture)), installationFeaturesProvider.overrideWith((ref) async => const {'availabilitySearch': true}), availabilityAskProvider.overrideWith((ref) => demoAvailabilityAsk(ref.read(clockProvider).now)), meFunctionsRepositoryProvider.overrideWith((ref) => DemoMeFunctions.of(fixture)), meCalendarRepositoryProvider.overrideWith((ref) => DemoMeCalendarRepository(fixture, fixture.stores.home.billingAccess, meetings: DemoMeMeetings.of(fixture), projects: meProjectsFromApp(ref), teaching: meClassesFromApp(ref, demoPractitionerOf))), meMeetingRepositoryProvider.overrideWith((ref) => DemoMeMeetings.of(fixture)), meCalendarFeedRepositoryProvider.overrideWith((ref) => DemoMeCalendarFeedRepository()), linkedMeRepositoryProvider.overrideWith((ref) => FakeLinkedMeRepository()), organisationRepositoryProvider.overrideWith((ref) => FakeOrganisationRepository.from(() => demoOrganisations(fixture.workspaces), businesses: () => demoBusinessesAsHouses(fixture.workspaces), createBusiness: (r) => revealDemoHouse(fixture, name: r.name), onlyHouse: (country: demoHouseCountry, currency: demoHouseCurrency), joinableSource: () => demoJoinableHouses(fixture), join: (id, {required welcome}) => demoJoinHouse(fixture, id, welcome: welcome), welcoming: fixture.houseWelcomes, overviewOf: (organisation, month) => demoOrganisationOverview(fixture, organisation, month))), houseCountryProposalProvider.overrideWithValue(demoHouseCountry), workspaceAccessRepositoryProvider.overrideWith((ref) => FakeMeRepository()), workspaceExportRepositoryProvider.overrideWith((ref) => demoWorkspaceExports(fixture)), // #1823, #2563, #2557 C3
       // #1835 — the visitor's own visits, in memory (#2327: seeded).
       guestParticipationRepositoryProvider.overrideWithValue(fixture.guests),
       ..._demoContacts(fixture), ...demoBusinessesSummaryOverrides(fixture), // #2472 #4621

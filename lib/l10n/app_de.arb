@@ -17347,7 +17347,6 @@
   },
   "meCalendarKindMeeting": "Besprechung",
   "meCalendarKindOrganising": "Kurs, den Sie organisieren",
-  "meCalendarKindProject": "Projekt",
   "meCalendarKindReminder": "Mahnung erhalten",
   "@meCalendarKindReminder": {
     "description": "#4735 an item's kind"
@@ -17364,8 +17363,6 @@
   "meCalendarNewOn": "Neuer Termin am {day}",
   "meCalendarOpenBusiness": "{business} öffnen",
   "meCalendarOpenReceived": "Wie erhalten öffnen",
-  "meCalendarProjectFirstDay": "Erster Tag",
-  "meCalendarProjectLastDay": "Letzter Tag",
   "meCalendarSiteTime": "{times} Ortszeit {place}",
   "meCalendarSubscribe": "Aus einem anderen Kalender abonnieren",
   "meCalendarTitle": "Kalender",

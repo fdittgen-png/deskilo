@@ -17347,7 +17347,6 @@
   },
   "meCalendarKindMeeting": "Reunión",
   "meCalendarKindOrganising": "Clase que organiza",
-  "meCalendarKindProject": "Proyecto",
   "meCalendarKindReminder": "Recordatorio recibido",
   "@meCalendarKindReminder": {
     "description": "#4735 an item's kind"
@@ -17364,8 +17363,6 @@
   "meCalendarNewOn": "Nueva reunión el {day}",
   "meCalendarOpenBusiness": "Abrir {business}",
   "meCalendarOpenReceived": "Abrir tal como se recibió",
-  "meCalendarProjectFirstDay": "Primer día",
-  "meCalendarProjectLastDay": "Último día",
   "meCalendarSiteTime": "{times} en {place}",
   "meCalendarSubscribe": "Suscribirse desde otro calendario",
   "meCalendarTitle": "Calendario",

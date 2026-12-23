@@ -99,7 +99,7 @@ sealed class CalendarLink {
       ('invoice', final String id) => InvoiceLink(id),
       ('ledger', _) => LedgerLink(json['period'] as String),
       // #3636 — a class: the classes for whoever booked it, the timetable for who runs it.
-      ('session', final String id) => SessionLink(id, roster: json['roster'] == true),
+      ('session', final String id) => SessionLink(id, roster: JsonReader(json, context: 'calendar_link').isTrue('roster')),
       ('timetable', final String id) => SessionLink(id, staff: true),
       _ => null,
     };
@@ -266,7 +266,7 @@ class CalendarItem implements SystemStamped {
         amountCents: row['amount_cents'] as int?,
         currency: row['currency'] as String?,
         category: row['category'] as String? ?? '',
-        role: ClassRole.of(row['role'] as String?),
+        role: ClassRole.of(JsonReader(row, context: 'calendar_item').stringOrNull('role')),
         link: CalendarLink.fromJson(
           (row['link'] as Map?)?.cast<String, dynamic>(),
         ),
