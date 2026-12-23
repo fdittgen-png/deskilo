@@ -12,6 +12,10 @@ on:
     # midnights they do not have the same day.
     - cron: '10 2 * * *'
   workflow_dispatch:
+    inputs:
+      journeys:
+        description: Only these journeys, such as "supply trouble"; empty walks them all
+        default: ''
 
 # Everything here is made and thrown away on the runner: no secret, no address but the runner's own.
 permissions:
@@ -58,10 +62,17 @@ jobs:
           if-no-files-found: error
           retention-days: 1
           overwrite: true
-      - name: The journeys there are
+      - name: The journeys there are, or those asked for
         id: list
+        env:
+          ASKED: ${{ inputs.journeys }}
         run: |
           journeys=$(cd tool/web/walk/journeys && printf '%s\n' *.mjs | sed 's|\.mjs$||' | jq -Rnc '[inputs]')
+          # a name that no journey has must not pass for a run in which nothing was red
+          journeys=$(jq -nc --argjson all "$journeys" --arg asked "$ASKED" '
+            [$asked | splits("[ ,]+") | select(. != "")] as $names
+            | if $names - $all != [] then error("no journey named \($names - $all | join(", "))")
+              elif $names == [] then $all else $names | unique end')
           echo "journeys=$journeys" | tee -a "$GITHUB_OUTPUT"
 
   first:
