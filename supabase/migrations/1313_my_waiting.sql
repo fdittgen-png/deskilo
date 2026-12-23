@@ -5,8 +5,8 @@
 --
 -- What waits for a person in each of their businesses, so that the personal pages can say where without opening them.
 -- my_waiting_v1() answers one row per business and side in which the caller's membership is active:
---   * requests: what others ask and the caller may decide and has not, judged by request_deciders and
---     request_decided_alone, the rules respond_to_event and "for whom a request waits" follow;
+--   * requests: what others ask and the caller may read, may decide and has not decided, judged by event_readable_by,
+--     request_deciders and request_decided_alone, the rules respond_to_event and "for whom a request waits" follow;
 --   * joins: the people asking to join, by the same rules, said apart so that nobody is counted twice;
 --   * links: the links other businesses asked of this one, for an administrator who may open the page that answers them
 --     (manageMembers);
@@ -35,6 +35,15 @@ begin
 
   -- each kind is one statement over all the businesses; one that is refused leaves its variable null and the others stand
   begin
+    -- reading a request depends on its type and on being one of its two people: asked once for each, not once per request
+    with readable as materialized (
+      select k.me, k.type, k.involved,
+             public.event_readable_by(k.me, k.workspace_id, k.type, case when k.involved then k.me end, null) as yes
+        from (select distinct m.id as me, m.workspace_id, e.type,
+                     coalesce(m.id in (e.actor_member_id, e.subject_member_id), false) as involved
+                from public.members m
+                join public.events e on e.workspace_id = m.workspace_id and e.status = 'pending'
+               where m.user_id = auth.uid() and m.status = 'active') k)
     select coalesce(jsonb_object_agg(x.ws, x.said) filter (where not x.joining), '{}'::jsonb),
            coalesce(jsonb_object_agg(x.ws, x.said) filter (where x.joining), '{}'::jsonb)
       into v_requests, v_joins
@@ -42,6 +51,8 @@ begin
                    jsonb_build_object('count', count(*), 'since', min(e.created_at)) as said
               from public.members me
               join public.events e on e.workspace_id = me.workspace_id and e.status = 'pending'
+              join readable r on r.me = me.id and r.type = e.type and r.yes
+                   and r.involved = coalesce(me.id in (e.actor_member_id, e.subject_member_id), false)
              where me.user_id = auth.uid() and me.status = 'active'
                -- an older one is settled by sweep_pending_events the moment its business opens: nobody would find it there
                and e.created_at >= now() - make_interval(days => 7)
@@ -86,6 +97,15 @@ begin
 
   -- the rights decide here, once per business, what of the above leaves the server
   return coalesce((
+    with b as materialized (
+      select me.workspace_id as id,
+             (me.is_admin or me.is_owner) and public.has_permission(me.workspace_id, 'manageMembers') as links,
+             public.feature_effective(me.workspace_id, 'invoicing')
+               and public.feature_effective(me.workspace_id, 'einvoiceCustomerDelivery')
+               and public.has_permission(me.workspace_id, 'manageIntegrations')
+               and public.has_permission(me.workspace_id, 'viewFinances') as invoices
+        from public.members me
+       where me.user_id = auth.uid() and me.status = 'active')
     select jsonb_agg(jsonb_build_object('workspace_id', b.id, 'failed', (
                select coalesce(jsonb_agg(k.kind order by k.at), '[]'::jsonb)
                  from (values (1, 'requests', true, v_requests), (2, 'joins', true, v_joins),
@@ -96,14 +116,7 @@ begin
                                 ('links', b.links, v_links), ('invoices', b.invoices, v_invoices)) k(kind, mine, read)
                   where k.mine and k.read is not null)
              order by b.id)
-      from (select me.workspace_id as id,
-                   (me.is_admin or me.is_owner) and public.has_permission(me.workspace_id, 'manageMembers') as links,
-                   public.has_permission(me.workspace_id, 'manageIntegrations')
-                     and public.has_permission(me.workspace_id, 'viewFinances')
-                     and public.feature_effective(me.workspace_id, 'invoicing')
-                     and public.feature_effective(me.workspace_id, 'einvoiceCustomerDelivery') as invoices
-              from public.members me
-             where me.user_id = auth.uid() and me.status = 'active') b), '[]'::jsonb);
+      from b), '[]'::jsonb);
 end;
 $fn$;
 revoke execute on function public.my_waiting_v1() from public, anon;
