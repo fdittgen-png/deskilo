@@ -3,6 +3,7 @@
 // A form that stays open while its window changes size. From 1000 px on another
 // shell of the app holds the page, so a window that crosses that width builds
 // the page anew under the open form.
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -60,9 +61,15 @@ Future<void> throughATurnedWindow(
   tester.view.physicalSize = uprightWindow;
   addTearDown(tester.view.reset);
   final opener = Consumer(
-    builder: (context, ref, _) => Scaffold(
-      body: TextButton(key: const ValueKey('open-form'), onPressed: () => open!(context, ref), child: const Text('open')),
-    ),
+    builder: (context, ref, _) {
+      // A form asks the business and the member at once, so the page has them read.
+      ref
+        ..watch(currentWorkspaceProvider)
+        ..watch(myMemberProvider);
+      return Scaffold(
+        body: TextButton(key: const ValueKey('open-form'), onPressed: () => open!(context, ref), child: const Text('open')),
+      );
+    },
   );
   final router = GoRouter(
     routes: [
