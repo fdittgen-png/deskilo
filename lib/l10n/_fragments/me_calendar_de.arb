@@ -65,5 +65,10 @@
   },
   "meCalendarMore": "{count, plural, one{{count} weiterer} other{{count} weitere}}",
   "meCalendarOpenBusiness": "{business} öffnen",
-  "meCalendarOpenReceived": "Wie erhalten öffnen"
+  "meCalendarOpenReceived": "Wie erhalten öffnen",
+  "meCalendarKindProject": "Projekt",
+  "meCalendarKindOrganising": "Kurs, den Sie organisieren",
+  "meCalendarAllDay": "Ganztägig",
+  "meCalendarProjectFirstDay": "Erster Tag",
+  "meCalendarProjectLastDay": "Letzter Tag"
 }

@@ -65,5 +65,10 @@
   },
   "meCalendarMore": "{count, plural, one{altro {count}} other{altri {count}}}",
   "meCalendarOpenBusiness": "Apri {business}",
-  "meCalendarOpenReceived": "Apri come ricevuto"
+  "meCalendarOpenReceived": "Apri come ricevuto",
+  "meCalendarKindProject": "Progetto",
+  "meCalendarKindOrganising": "Lezione che organizza",
+  "meCalendarAllDay": "Tutto il giorno",
+  "meCalendarProjectFirstDay": "Primo giorno",
+  "meCalendarProjectLastDay": "Ultimo giorno"
 }

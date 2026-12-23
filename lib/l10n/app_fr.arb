@@ -5261,6 +5261,8 @@
     }
   },
   "calendarSessionInRoom": "{name} · {room}",
+  "calendarSessionYouOrganise": "Vous l’organisez",
+  "calendarSessionYouTeach": "Vous le donnez",
   "calendarShowOnPlan": "Voir sur le plan",
   "calendarTimelineAllEmpty": "Aucune réservation à aucun étage ce jour-là.",
   "calendarTimelineEmpty": "Aucune réservation à cet étage ce jour-là.",
@@ -17281,6 +17283,7 @@
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
   },
+  "meCalendarAllDay": "Toute la journée",
   "meCalendarBusinessFilter": "Entreprise",
   "@meCalendarBusinessFilter": {
     "description": "#4735 the business filter's label"
@@ -17343,6 +17346,8 @@
     "description": "#4735 an item's kind"
   },
   "meCalendarKindMeeting": "Réunion",
+  "meCalendarKindOrganising": "Cours que vous organisez",
+  "meCalendarKindProject": "Projet",
   "meCalendarKindReminder": "Relance reçue",
   "@meCalendarKindReminder": {
     "description": "#4735 an item's kind"
@@ -17359,6 +17364,8 @@
   "meCalendarNewOn": "Nouvelle réunion le {day}",
   "meCalendarOpenBusiness": "Ouvrir {business}",
   "meCalendarOpenReceived": "Ouvrir tel que reçu",
+  "meCalendarProjectFirstDay": "Premier jour",
+  "meCalendarProjectLastDay": "Dernier jour",
   "meCalendarSiteTime": "{times} à {place}",
   "meCalendarSubscribe": "S'abonner depuis un autre agenda",
   "meCalendarTitle": "Agenda",

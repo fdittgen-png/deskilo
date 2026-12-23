@@ -3,6 +3,9 @@
 // #4735 M1 -- the person's own calendar: the dates of every business they are connected to, read one page at a time
 // over a bounded period (me_calendar_v1). Pure Dart: the CLI and the tests read it as the app does.
 
+import '../../../core/calendar/class_role.dart';
+import '../../../core/time/personal_day.dart';
+
 /// What a date of the person's calendar is. A kind this app does not know is read as [unknown]: shown with its words
 /// left out, never as a known kind.
 enum MeCalendarKind {
@@ -17,6 +20,9 @@ enum MeCalendarKind {
 
   /// #4735 M3 -- a meeting the person organises or is invited to: of no business.
   meeting('meeting'),
+
+  /// A project's dated work, its first day or its last, in a business whose project book the person may read.
+  project('project'),
   unknown('');
 
   const MeCalendarKind(this.wire);
@@ -32,6 +38,23 @@ enum MeCalendarKind {
 
   /// A date of a document a business sent the person (not as its member).
   bool get received => this == invoice || this == invoiceDue || this == reminder;
+}
+
+/// Which date of a project a project's item is.
+enum MeProjectDate {
+  /// Work of the project: a time, a sale, a task.
+  entry('entry'),
+
+  /// The day the project starts.
+  first('first'),
+
+  /// The day it ends.
+  last('last');
+
+  const MeProjectDate(this.wire);
+
+  /// The word the server writes as the item's state.
+  final String wire;
 }
 
 /// Where a page ends: the next page starts after this item.
@@ -53,6 +76,8 @@ class MeCalendarItem {
     this.amountMinor,
     this.currency,
     this.number,
+    this.role,
+    this.day,
   });
 
   final MeCalendarKind kind;
@@ -75,6 +100,23 @@ class MeCalendarItem {
   final String? currency;
   final String? number;
 
+  /// How the person leads the class of a [MeCalendarKind.teaching] item; null where the server does not say.
+  final ClassRole? role;
+
+  /// The date of an all-day item, which is a day of its business and no hour: the same day on every clock. Null for an
+  /// item at an hour.
+  final DateTime? day;
+
+  /// Whether the item is a day without an hour.
+  bool get allDay => day != null;
+
+  /// Which date of a project this is; null for another kind of item.
+  MeProjectDate? get projectDate =>
+      kind == MeCalendarKind.project ? MeProjectDate.values.where((d) => d.wire == state).firstOrNull : null;
+
+  /// The day the item stands on in the person's calendar: its own day, or the day of its hour on the person's clock.
+  DateTime get shownOn => day ?? personalDateOf(at);
+
   /// Its place in the order of the calendar, after its time.
   final String key;
 }
@@ -95,7 +137,17 @@ abstract interface class MeCalendarRepository {
 /// The pages most a period is read in: a period beyond them is shown with what was read.
 const _maxPages = 10;
 
-/// Every date of [from]..[to], page after page, at most ten pages.
+/// The order items are shown in: by day, the all-day items at the head of theirs, then by hour.
+int _compareShown(MeCalendarItem a, MeCalendarItem b) {
+  final byDay = a.shownOn.compareTo(b.shownOn);
+  if (byDay != 0) return byDay;
+  if (a.allDay != b.allDay) return a.allDay ? -1 : 1;
+  final byHour = a.at.compareTo(b.at);
+  return byHour != 0 ? byHour : a.key.compareTo(b.key);
+}
+
+/// Every date of [from]..[to], page after page, at most ten pages, in the order they are shown. The server does not know
+/// the person's clock and answers an all-day item near an edge of the period too: those of another day are left out here.
 Future<List<MeCalendarItem>> readMeCalendar(MeCalendarRepository repository, DateTime from, DateTime to) async {
   final out = <MeCalendarItem>[];
   MeCalendarCursor? after;
@@ -105,5 +157,11 @@ Future<List<MeCalendarItem>> readMeCalendar(MeCalendarRepository repository, Dat
     after = page.next;
     if (after == null) break;
   }
-  return out;
+  final first = personalDateOf(from);
+  final end = deviceWall(to);
+  bool inPeriod(DateTime day) => !day.isBefore(first) && day.isBefore(end);
+  return [
+    for (final i in out)
+      if (!i.allDay || inPeriod(i.shownOn)) i,
+  ]..sort(_compareShown);
 }

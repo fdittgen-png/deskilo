@@ -9760,6 +9760,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get calendarSessionYouOrganise => 'Sie organisieren ihn';
+
+  @override
+  String get calendarSessionYouTeach => 'Sie geben ihn';
+
+  @override
   String get calendarShowOnPlan => 'Auf dem Plan anzeigen';
 
   @override
@@ -30437,6 +30443,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meCalendarAllBusinesses => 'Alle Unternehmen';
 
   @override
+  String get meCalendarAllDay => 'Ganztägig';
+
+  @override
   String get meCalendarBusinessFilter => 'Unternehmen';
 
   @override
@@ -30549,6 +30558,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meCalendarKindMeeting => 'Besprechung';
 
   @override
+  String get meCalendarKindOrganising => 'Kurs, den Sie organisieren';
+
+  @override
+  String get meCalendarKindProject => 'Projekt';
+
+  @override
   String get meCalendarKindReminder => 'Mahnung erhalten';
 
   @override
@@ -30580,6 +30595,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meCalendarOpenReceived => 'Wie erhalten öffnen';
+
+  @override
+  String get meCalendarProjectFirstDay => 'Erster Tag';
+
+  @override
+  String get meCalendarProjectLastDay => 'Letzter Tag';
 
   @override
   String meCalendarSiteTime(String times, String place) {

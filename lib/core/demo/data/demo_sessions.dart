@@ -383,7 +383,6 @@ InMemorySessionRoomHire demoRoomHire({
 }
 
 /// The practitioner the member [memberId] of the Demo business [workspaceId] is; null when they give no sessions there.
-@visibleForTesting
 String? demoPractitionerOf(String workspaceId, String? memberId) => memberId == null
     ? null
     : _practitioners(workspaceId).where((p) => p.memberId == memberId && !p.retired).firstOrNull?.id;

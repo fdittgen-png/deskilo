@@ -5261,6 +5261,8 @@
     }
   },
   "calendarSessionInRoom": "{name} · {room}",
+  "calendarSessionYouOrganise": "La organiza usted",
+  "calendarSessionYouTeach": "La imparte usted",
   "calendarShowOnPlan": "Ver en el plano",
   "calendarTimelineAllEmpty": "No hay reservas en ninguna planta ese día.",
   "calendarTimelineEmpty": "No hay reservas en esta planta ese día.",
@@ -17281,6 +17283,7 @@
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
   },
+  "meCalendarAllDay": "Todo el día",
   "meCalendarBusinessFilter": "Empresa",
   "@meCalendarBusinessFilter": {
     "description": "#4735 the business filter's label"
@@ -17343,6 +17346,8 @@
     "description": "#4735 an item's kind"
   },
   "meCalendarKindMeeting": "Reunión",
+  "meCalendarKindOrganising": "Clase que organiza",
+  "meCalendarKindProject": "Proyecto",
   "meCalendarKindReminder": "Recordatorio recibido",
   "@meCalendarKindReminder": {
     "description": "#4735 an item's kind"
@@ -17359,6 +17364,8 @@
   "meCalendarNewOn": "Nueva reunión el {day}",
   "meCalendarOpenBusiness": "Abrir {business}",
   "meCalendarOpenReceived": "Abrir tal como se recibió",
+  "meCalendarProjectFirstDay": "Primer día",
+  "meCalendarProjectLastDay": "Último día",
   "meCalendarSiteTime": "{times} en {place}",
   "meCalendarSubscribe": "Suscribirse desde otro calendario",
   "meCalendarTitle": "Calendario",

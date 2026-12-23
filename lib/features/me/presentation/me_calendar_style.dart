@@ -5,13 +5,43 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/calendar/calendar_item.dart' show CalendarGroup;
+import '../../../core/calendar/class_role.dart';
 import '../../../core/i18n/app_format.dart';
-import '../../../core/time/personal_day.dart';
 import '../../../core/ui/calendar/calendar_group_style.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/me_calendar.dart';
 import '../domain/me_calendar_zone.dart';
 import 'kit/me_tokens.dart';
+
+/// What the calendar is narrowed to beside a business: the three groups a business's calendar has, and the projects.
+enum MeCalendarFilter {
+  bookings(CalendarGroup.bookings),
+  activity(CalendarGroup.activity),
+  money(CalendarGroup.money),
+  projects(CalendarGroup.bookings);
+
+  const MeCalendarFilter(this.group);
+
+  /// The group whose colour it wears.
+  final CalendarGroup group;
+
+  /// The filter that leaves a date of [kind].
+  static MeCalendarFilter of(MeCalendarKind kind) => kind == MeCalendarKind.project
+      ? projects
+      : values.firstWhere((f) => f.group == meCalendarGroupOf(kind));
+
+  /// The filters offered over [items]: the projects while there is one, or while the calendar is narrowed to them.
+  static List<MeCalendarFilter> offered(List<MeCalendarItem> items, MeCalendarFilter? chosen) => [
+    for (final f in values)
+      if (f != projects || chosen == projects || items.any((i) => i.kind == MeCalendarKind.project)) f,
+  ];
+
+  /// Its name on the chip.
+  String label(AppLocalizations l10n) => this == projects ? l10n.projectsMenu : calendarGroupLabel(l10n, group);
+
+  /// Its glyph on the chip.
+  IconData get icon => this == projects ? meDateIcon(MeCalendarKind.project) : calendarGroupIcon(group);
+}
 
 /// How strongly a date is tinted by its business's colour.
 const meCalendarTint = 0.15;
@@ -20,7 +50,8 @@ const meCalendarTint = 0.15;
 CalendarGroup meCalendarGroupOf(MeCalendarKind kind) => switch (kind) {
   MeCalendarKind.booking ||
   MeCalendarKind.attendedClass ||
-  MeCalendarKind.teaching => CalendarGroup.bookings,
+  MeCalendarKind.teaching ||
+  MeCalendarKind.project => CalendarGroup.bookings,
   MeCalendarKind.invoice ||
   MeCalendarKind.invoiceDue ||
   MeCalendarKind.reminder => CalendarGroup.money,
@@ -34,6 +65,7 @@ IconData meDateIcon(MeCalendarKind kind) => switch (kind) {
   MeCalendarKind.attendedClass => Icons.self_improvement,
   MeCalendarKind.teaching => Icons.school_outlined,
   MeCalendarKind.meeting => Icons.groups_outlined,
+  MeCalendarKind.project => Icons.work_outline,
   _ => calendarGroupIcon(meCalendarGroupOf(kind)),
 };
 
@@ -49,12 +81,28 @@ String meCalendarKindLabel(AppLocalizations l10n, MeCalendarKind kind) =>
       MeCalendarKind.invoiceDue => l10n.meCalendarKindInvoiceDue,
       MeCalendarKind.reminder => l10n.meCalendarKindReminder,
       MeCalendarKind.meeting => l10n.meCalendarKindMeeting,
+      MeCalendarKind.project => l10n.meCalendarKindProject,
       MeCalendarKind.unknown => '',
     };
 
+/// What [item] is called: its kind, and for a class the person leads whether they teach or organise it.
+String meCalendarItemKind(AppLocalizations l10n, MeCalendarItem item) =>
+    item.kind == MeCalendarKind.teaching && item.role == ClassRole.organiser
+        ? l10n.meCalendarKindOrganising
+        : meCalendarKindLabel(l10n, item.kind);
+
+/// When [item] is on its day: its hour, or for an all-day item which day of a project it is.
+String meCalendarTimeOf(AppLocalizations l10n, AppFormat format, MeCalendarItem item) => !item.allDay
+    ? format.time(item.at)
+    : switch (item.projectDate) {
+        MeProjectDate.first => l10n.meCalendarProjectFirstDay,
+        MeProjectDate.last => l10n.meCalendarProjectLastDay,
+        MeProjectDate.entry || null => l10n.meCalendarAllDay,
+      };
+
 /// What a date is called on the calendar: its title, or its kind when it has none.
 String meCalendarTitleOf(AppLocalizations l10n, MeCalendarItem item) =>
-    item.title.isEmpty ? meCalendarKindLabel(l10n, item.kind) : item.title;
+    item.title.isEmpty ? meCalendarItemKind(l10n, item) : item.title;
 
 /// A business's colour on the calendar: its Me hue (#4921), the same for a business on every Me surface and device,
 /// whatever the order its dates come in.
@@ -67,21 +115,22 @@ Map<String, String> meCalendarBusinesses(List<MeCalendarItem> items) => {
     if (i.businessId.isNotEmpty) i.businessId: i.business,
 };
 
-/// The dates of [items] the business [business] and the group [group] leave (null: all).
+/// The dates of [items] the business [business] and the filter [filter] leave (null: all).
 List<MeCalendarItem> meCalendarShown(
   List<MeCalendarItem> items,
   String? business,
-  CalendarGroup? group,
+  MeCalendarFilter? filter,
 ) => [
   for (final i in items)
     if ((business == null || i.businessId == business) &&
-        (group == null || meCalendarGroupOf(i.kind) == group))
+        (filter == null || MeCalendarFilter.of(i.kind) == filter))
       i,
 ];
 
 /// #5224 -- what a date of a business on another clock adds: its time there ("1:00 PM – 9:00 PM in New York"); null
-/// when that business keeps the person's clock.
+/// when that business keeps the person's clock, and for an all-day item, which is no hour.
 String? meCalendarSiteTimeText(AppLocalizations l10n, AppFormat format, MeCalendarItem item, Map<String, String> zones) {
+  if (item.allDay) return null;
   final site = meSiteTime(item.at, item.until, zones[item.businessId]);
   if (site == null) return null;
   final until = site.until;
@@ -89,14 +138,15 @@ String? meCalendarSiteTimeText(AppLocalizations l10n, AppFormat format, MeCalend
   return l10n.meCalendarSiteTime(times, site.place);
 }
 
-/// #5224 -- a date read out whole: its day, its hours on the person's clock, what it is, its business, and its time
+/// #5224 -- a date read out whole: its day, its hours on the person's clock or that it takes the day, what it is, its business, and its time
 /// on its business's clock when that differs.
 String meCalendarSpokenLabel(AppLocalizations l10n, AppFormat format, MeCalendarItem item, String? siteTime) {
   final until = item.until;
   return [
-    format.dates(DateShape.weekdayDate).format(deviceWall(item.at)),
-    if (until == null) format.time(item.at) else '${format.time(item.at)} – ${format.time(until)}',
+    format.dates(DateShape.weekdayDate).format(item.shownOn),
+    if (until == null || item.allDay) meCalendarTimeOf(l10n, format, item) else '${format.time(item.at)} – ${format.time(until)}',
     meCalendarTitleOf(l10n, item),
+    if (item.title.isNotEmpty && (item.role != null || item.kind == MeCalendarKind.project)) meCalendarItemKind(l10n, item),
     if (item.business.isNotEmpty) item.business,
     ?siteTime,
   ].join(', ');

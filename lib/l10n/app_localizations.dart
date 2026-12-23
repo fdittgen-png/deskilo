@@ -14408,6 +14408,18 @@ abstract class AppLocalizations {
   /// **'{name} · {room}'**
   String calendarSessionInRoom(String name, String room);
 
+  /// on a class of the person's calendar: they organise it
+  ///
+  /// In en, this message translates to:
+  /// **'You organise it'**
+  String get calendarSessionYouOrganise;
+
+  /// on a class of the person's calendar: they teach it
+  ///
+  /// In en, this message translates to:
+  /// **'You teach it'**
+  String get calendarSessionYouTeach;
+
   /// Reservation detail sheet button jumping to the Plan tab with the seat's level shown and the seat highlighted (#182)
   ///
   /// In en, this message translates to:
@@ -46688,6 +46700,12 @@ abstract class AppLocalizations {
   /// **'All businesses'**
   String get meCalendarAllBusinesses;
 
+  /// in place of the hour of an item that takes the day
+  ///
+  /// In en, this message translates to:
+  /// **'All day'**
+  String get meCalendarAllDay;
+
   /// #4735 the business filter's label
   ///
   /// In en, this message translates to:
@@ -46886,6 +46904,18 @@ abstract class AppLocalizations {
   /// **'Meeting'**
   String get meCalendarKindMeeting;
 
+  /// an item's kind: a class the person organises and does not teach
+  ///
+  /// In en, this message translates to:
+  /// **'Class you organise'**
+  String get meCalendarKindOrganising;
+
+  /// an item's kind: a date of a project
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get meCalendarKindProject;
+
   /// #4735 an item's kind
   ///
   /// In en, this message translates to:
@@ -46927,6 +46957,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open as received'**
   String get meCalendarOpenReceived;
+
+  /// in place of the hour: the day a project starts
+  ///
+  /// In en, this message translates to:
+  /// **'First day'**
+  String get meCalendarProjectFirstDay;
+
+  /// in place of the hour: the day a project ends
+  ///
+  /// In en, this message translates to:
+  /// **'Last day'**
+  String get meCalendarProjectLastDay;
 
   /// #5224 a date of a business on another clock: its time there, e.g. "1:00 PM – 9:00 PM in New York"
   ///

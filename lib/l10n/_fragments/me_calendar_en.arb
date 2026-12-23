@@ -84,5 +84,25 @@
   },
   "@meCalendarOpenReceived": {
     "description": "#4735 the date pane at the desk: open a document a business sent, as the person received it"
+  },
+  "meCalendarKindProject": "Project",
+  "@meCalendarKindProject": {
+    "description": "an item's kind: a date of a project"
+  },
+  "meCalendarKindOrganising": "Class you organise",
+  "@meCalendarKindOrganising": {
+    "description": "an item's kind: a class the person organises and does not teach"
+  },
+  "meCalendarAllDay": "All day",
+  "@meCalendarAllDay": {
+    "description": "in place of the hour of an item that takes the day"
+  },
+  "meCalendarProjectFirstDay": "First day",
+  "@meCalendarProjectFirstDay": {
+    "description": "in place of the hour: the day a project starts"
+  },
+  "meCalendarProjectLastDay": "Last day",
+  "@meCalendarProjectLastDay": {
+    "description": "in place of the hour: the day a project ends"
   }
 }
