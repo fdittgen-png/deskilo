@@ -1042,4 +1042,4 @@ $fn$;
 revoke execute on function public.preview_invoice_credit_note_v1(uuid, uuid, jsonb, jsonb) from public, anon;
 grant execute on function public.preview_invoice_credit_note_v1(uuid, uuid, jsonb, jsonb) to authenticated;
 
-select public.set_deskilo_schema_version(1313);
+select public.set_deskilo_schema_version(1314);

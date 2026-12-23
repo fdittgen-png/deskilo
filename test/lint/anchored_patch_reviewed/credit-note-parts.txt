@@ -3,5 +3,5 @@
 # which carry the earlier patches; against them the change is the part, the day and the way of a payout, the rule for
 # payouts, and the reason and the goods of a credit note. pgTAP 965 runs them; 191, 208, 314, 406, 644, 654, 870, 943 and
 # 960 run what was there before.
-issue_invoice_credit_note_v1@1313
-settle_credit_invoice@1313
+issue_invoice_credit_note_v1@1314
+settle_credit_invoice@1314
