@@ -56,6 +56,7 @@ Future<void> _openLease(
       overrides: [
         roomRentalRepositoryProvider.overrideWithValue(rooms),
         enabledFeaturesSyncProvider.overrideWithValue(features),
+        enabledFeatureKeysFromWorkspace,
         suppliersProvider.overrideWith(
           (ref, ws) async => const [Supplier(id: 'demo-supplier-immo', number: '1', name: 'Immobilière du Midi')],
         ),

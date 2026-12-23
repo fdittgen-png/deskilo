@@ -5,6 +5,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRegime
 import 'package:flutter/widgets.dart' show BuildContext;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/time/business_day.dart';
 import '../application/space_rentals.dart';
 import '../data/supabase_space_rental_repository.dart';
@@ -17,6 +18,12 @@ import 'money_workspace_seam.dart' show myWorkspacesProvider;
 final spaceRentalRepositoryProvider = Provider<SpaceRentalRepository>(
   (ref) => SupabaseSpaceRentalRepository(ref.watch(moneyClientProvider)),
 );
+
+/// Whether the business rents places out to customers at all: the rental and the billing customers are both switched on.
+final rentsToCustomersProvider = Provider<bool>((ref) {
+  final keys = ref.watch(enabledFeatureKeysProvider);
+  return featureOn(keys, spaceRentalKey, byDefault: false) && featureOn(keys, billingCustomersKey, byDefault: false);
+});
 
 /// Pricing and renting out places.
 final spaceRentalsProvider = Provider<SpaceRentals>((ref) => SpaceRentals(ref.watch(spaceRentalRepositoryProvider)));
