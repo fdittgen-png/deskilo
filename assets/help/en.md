@@ -2413,6 +2413,7 @@ You want to know where the month stands: what you used, what it costs and what i
 **Good to know**
 
 - A booked morning or afternoon counts as half a day, so you may see values like 0.5 days.
+- Without a plan the page says **You have no plan** and shows no monthly fee and no half-days, only the balance and what you used.
 - The card also states your plan's rule. With pay as you go it always shows the rate of extra days; with the other two rules it tells you to ask an administrator or to buy a package once all your days are used.
 - A line marked "pending validation" is waiting for someone to confirm it and is not counted yet.
 - Tap the PDF icon beside the month to export the bill.
@@ -5400,7 +5401,9 @@ You want everyone who joins to begin with the same subscription and the same rul
 
 **Good to know**
 
-- Until you choose, new members start at 100% with bookings blocked once the entitlement is used.
+- Until you choose, whoever joins by themselves starts at 100% with bookings blocked once the entitlement is used. In a space that books no places they start without a plan.
+- Set the percentage to 0 and it reads **No plan**: new members then pay no monthly fee.
+- A person you add yourself starts without a plan unless you choose one in the form.
 - A member's own subscription is set later, on the member's page.
 
 **See also:** [A member's subscription](help:user.members.subscription)
@@ -5927,6 +5930,7 @@ You want to see who is in your space, on which plan, and open anyone to change t
 
 **Good to know**
 
+- When people have a full plan that nobody chose, a line above the list says how many they are and what these plans cost a month. **See them** names them; **Take these plans away** ends the plans. Months already invoiced stay as they are.
 - A row also shows **max** and **at once** chips when you set a [reservation limit](help:user.members.reservation-limit) or more than one [simultaneous reservation](help:user.members.simultaneous).
 - A wall tablet signed in as a kiosk is marked **Device**, and a company you run as a managed profile **Company**. The **People**, **Devices** and **Companies** filters above the list show one kind at a time.
 - Depending on the features switched on, the top bar (icon buttons with tooltips) offers **Notify all admins**, **Add a managed profile** and, for owners, **Invite a member** and **Billing**.
@@ -5964,13 +5968,14 @@ Someone has no account yet, but you want to book, invoice and manage for them. Y
 **Steps**
 
 1. In [Members & plans](app:/members), tap **Add a managed profile**.
-2. Fill in the person's identity and save. The member page then carries a **Managed** chip.
+2. Fill in the person's identity and save. The member page then carries a **Managed** chip. In a space that books places, **Plan** says what the person starts with: **No plan**, unless you choose a level with its price a month.
 3. To correct the details later, open the member page and choose **Edit identity**.
 4. When the person is ready, choose **Hand over to the person**. It creates a personal code bound to this profile.
 5. Changed your mind before the code was used? Choose **Revoke handover**.
 
 **Good to know**
 
+- If your space asks for approval of plan changes, a plan you choose here waits for it too: the person has no plan until it is accepted.
 - Whoever uses the code takes the profile over, with its reservations, invoices and subscription, once you approve the membership.
 - Nobody can send a message to a managed member, because no one would read it.
 - The feature must be switched on in [Features](help:user.features.switch).
@@ -9951,7 +9956,7 @@ You want to book, invoice and manage for someone who has no account yet: a visit
 **Steps**
 
 1. Switch on **Managed profiles** in [Features](app:/features).
-2. In [Members & plans](app:/members), tap **Add a managed profile** and fill in the identity.
+2. In [Members & plans](app:/members), tap **Add a managed profile** and fill in the identity. In a space that books places, **Plan** says what the person starts with: **No plan**, unless you choose a level with its price a month.
 3. When the person is ready, open their page and choose **Hand over to the person**. It creates a personal code bound to the profile.
 
 **Good to know**

@@ -1389,7 +1389,9 @@ Sie möchten, dass alle, die beitreten, mit demselben Abonnement und derselben R
 
 **Gut zu wissen**
 
-- Bis Sie wählen, starten neue Mitglieder bei 100 %, und Buchungen sind gesperrt, sobald das Kontingent aufgebraucht ist.
+- Bis Sie wählen, startet, wer selbst beitritt, bei 100 %, und Buchungen sind gesperrt, sobald das Kontingent aufgebraucht ist. In einem Bereich ohne buchbare Plätze beginnt man ohne Tarif.
+- Setzen Sie den Anteil auf 0, steht dort **Kein Tarif**: Neue Mitglieder zahlen dann keine monatliche Gebühr.
+- Wen Sie selbst anlegen, beginnt ohne Tarif, solange Sie im Formular keinen wählen.
 - Das eigene Abonnement eines Mitglieds legen Sie später auf dessen Seite fest.
 
 **Siehe auch:** [Das Abonnement eines Mitglieds](help:user.members.subscription)

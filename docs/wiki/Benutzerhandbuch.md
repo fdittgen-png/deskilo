@@ -2518,6 +2518,7 @@ Sie möchten wissen, wo der Monat steht: was Sie genutzt haben, was es kostet un
 **Gut zu wissen**
 
 - Ein gebuchter Vor- oder Nachmittag zählt als halber Tag, daher sehen Sie vielleicht Werte wie 0,5 Tage.
+- Ohne Tarif steht dort **Sie haben keinen Tarif**, ohne Monatsgebühr und ohne halbe Tage: nur der Saldo und was Sie genutzt haben.
 - Die Karte nennt auch die Regel Ihres Tarifs. Bei Abrechnung nach Verbrauch zeigt sie immer den Satz für Zusatztage; bei den beiden anderen Regeln weist sie Sie darauf hin, eine:n Administrator:in zu fragen oder ein Paket zu kaufen, sobald alle Ihre Tage genutzt sind.
 - Eine Zeile mit dem Vermerk „wartet auf Bestätigung“ muss noch von jemandem bestätigt werden und zählt noch nicht.
 - Tippen Sie auf das PDF-Symbol neben dem Monat, um die Abrechnung zu exportieren.
@@ -5670,7 +5671,9 @@ Sie möchten, dass alle, die beitreten, mit demselben Abonnement und derselben R
 
 **Gut zu wissen**
 
-- Bis Sie wählen, starten neue Mitglieder bei 100 %, und Buchungen sind gesperrt, sobald das Kontingent aufgebraucht ist.
+- Bis Sie wählen, startet, wer selbst beitritt, bei 100 %, und Buchungen sind gesperrt, sobald das Kontingent aufgebraucht ist. In einem Bereich ohne buchbare Plätze beginnt man ohne Tarif.
+- Setzen Sie den Anteil auf 0, steht dort **Kein Tarif**: Neue Mitglieder zahlen dann keine monatliche Gebühr.
+- Wen Sie selbst anlegen, beginnt ohne Tarif, solange Sie im Formular keinen wählen.
 - Das eigene Abonnement eines Mitglieds legen Sie später auf dessen Seite fest.
 
 **Siehe auch:** [Das Abonnement eines Mitglieds](#das-abo-eines-mitglieds)
@@ -6224,6 +6227,7 @@ Sie möchten sehen, wer in Ihrem Space ist und in welchem Tarif, und jede Person
 
 **Gut zu wissen**
 
+- Haben Personen einen vollen Tarif, den niemand gewählt hat, nennt eine Zeile über der Liste ihre Zahl und die Kosten dieser Tarife im Monat. **Ansehen** nennt die Personen, **Diese Tarife entfernen** beendet die Tarife. Bereits fakturierte Monate bleiben unverändert.
 - Eine Zeile zeigt außerdem die Chips **max** und **gleichzeitig**, wenn Sie ein [Reservierungslimit](#reservierungslimit) oder mehr als eine [gleichzeitige Reservierung](#gleichzeitige-reservierungen) festgelegt haben.
 - Ein als Kiosk angemeldetes Wandtablet ist mit **Gerät** gekennzeichnet, ein Unternehmen, das Sie als verwaltetes Profil führen, mit **Unternehmen**. Die Filter **Personen**, **Geräte** und **Unternehmen** über der Liste zeigen jeweils nur eine Art.
 - Je nach eingeschalteten Funktionen bietet die obere Leiste (Symbolschaltflächen mit Kurzinfo) **Alle Admins benachrichtigen**, **Verwaltetes Profil anlegen** und, für Inhaber, **Mitglied einladen** und **Abrechnung**.
@@ -6263,13 +6267,14 @@ Jemand hat noch kein Konto, Sie möchten aber für diese Person buchen, Rechnung
 **Schritte**
 
 1. Tippen Sie in [Mitglieder & Tarife](https://fdittgen-png.github.io/deskilo/#/members) auf **Verwaltetes Profil anlegen**.
-2. Tragen Sie die Identität der Person ein und speichern Sie. Die Mitgliederseite trägt dann einen Chip **Verwaltet**.
+2. Tragen Sie die Identität der Person ein und speichern Sie. Die Mitgliederseite trägt dann einen Chip **Verwaltet**. In einem Bereich mit buchbaren Plätzen sagt **Tarif**, womit die Person beginnt: **Kein Tarif**, solange Sie keine Stufe mit ihrem Monatspreis wählen.
 3. Um die Angaben später zu korrigieren, öffnen Sie die Mitgliederseite und wählen **Identität bearbeiten**.
 4. Wenn die Person bereit ist, wählen Sie **An die Person übergeben**. Das erzeugt einen persönlichen Code, der an dieses Profil gebunden ist.
 5. Sie haben es sich anders überlegt, bevor der Code verwendet wurde? Wählen Sie **Übergabe zurückziehen**.
 
 **Gut zu wissen**
 
+- Verlangt Ihr Bereich eine Freigabe für Tarifänderungen, wartet auch ein hier gewählter Tarif darauf: Bis dahin hat die Person keinen Tarif.
 - Wer den Code verwendet, übernimmt das Profil mit seinen Reservierungen, Rechnungen und seinem Abo, sobald Sie die Mitgliedschaft bestätigen.
 - An ein verwaltetes Mitglied kann niemand eine Nachricht senden, denn niemand würde sie lesen.
 - Die Funktion muss unter [Funktionen](#ein-funktionsschalter) eingeschaltet sein.

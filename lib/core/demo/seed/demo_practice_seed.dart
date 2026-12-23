@@ -134,6 +134,7 @@ void seedPracticePeople(FakeWorkspaceRepository space) {
         isAdmin: false,
         isOwner: false,
         status: MemberStatus.active,
+        subscriptionPct: 0,
       ),
     );
     space.memberNames[id] = demoCityPersonName(40 + i);
@@ -147,6 +148,7 @@ void seedPracticePeople(FakeWorkspaceRepository space) {
     isAdmin: false,
     isOwner: false,
     status: MemberStatus.active,
+    subscriptionPct: 0,
   ));
   space.memberNames[customer.memberId] = customer.name;
   space.memberEmails[customer.memberId] = customer.email;

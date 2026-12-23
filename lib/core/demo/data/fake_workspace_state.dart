@@ -42,6 +42,11 @@ abstract class FakeWorkspaceState {
   /// request is pending, and the status is set directly then.
   Future<bool> Function(String memberId, {required bool approve})? decideJoinRequest;
 
+  /// Files the request to change a member's share from [before] to [after]
+  /// where the business has a rule for it, and says whether it did. Wired by
+  /// the Demo to its requests; without it every change holds at once.
+  bool Function(String memberId, {required int before, required int after})? askShareChange;
+
   Member myMember = const Member(
     id: 'member-1',
     workspaceId: 'ws-1',

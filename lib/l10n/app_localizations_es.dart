@@ -6670,6 +6670,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billMonthRemaining => 'Pendiente de pago del mes';
 
   @override
+  String get billNoPlan => 'No tiene ningún plan';
+
+  @override
   String get billOpenPositions => 'Partidas pendientes';
 
   @override
@@ -19796,6 +19799,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get financesYourCredit => 'Su saldo a favor';
 
   @override
+  String get firstPlanHelper =>
+      'La persona empieza con este plan. Puede cambiarlo más tarde.';
+
+  @override
   String get formErrorSummaryGoTo => 'Ir al primer problema';
 
   @override
@@ -27993,6 +28000,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta persona aún no tiene cuenta. Usted reserva, factura y gestiona por ella; entréguele el perfil cuando se una.';
 
   @override
+  String managedProfilePlanWaits(String share) {
+    return 'Perfil gestionado creado. El plan del $share espera una aprobación.';
+  }
+
+  @override
   String get managedProfileRevoke => 'Revocar la entrega';
 
   @override
@@ -32190,6 +32202,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Nada elegido: los nuevos miembros empiezan al 100 % y las reservas se bloquean cuando se agota el derecho.';
 
   @override
+  String get newMemberDefaultsUnsetNoPlan =>
+      'Nada elegido: los nuevos miembros empiezan sin plan.';
+
+  @override
   String get newMemberOverageBlocked => 'Bloqueado al agotarse';
 
   @override
@@ -32211,6 +32227,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String newMemberSubscriptionValue(String percent) {
     return '$percent';
   }
+
+  @override
+  String get newMembersStartWithoutPlan => 'Empiezan sin plan.';
 
   @override
   String get nfcConfigChecking => 'Comprobando…';
@@ -35020,6 +35039,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planLevelLabel => 'Planta';
 
   @override
+  String planLevelMonth(String share, String amount) {
+    return '$share · $amount al mes';
+  }
+
+  @override
+  String planLevelMonthVat(String share, String amount) {
+    return '$share · $amount al mes, IVA incluido';
+  }
+
+  @override
   String get planLevelTooltip => 'Planta';
 
   @override
@@ -35045,6 +35074,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get planNoSeats => 'Esta planta aún no tiene asientos.';
+
+  @override
+  String get planNone => 'Sin plan';
 
   @override
   String get planNowButton => 'Ahora';
@@ -59017,6 +59049,56 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get unblockAction => 'Desbloquear';
+
+  @override
+  String get unchosenPlansClear => 'Quitar estos planes';
+
+  @override
+  String unchosenPlansCleared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personas ya no tienen plan.',
+      one: '1 persona ya no tiene plan.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unchosenPlansExplain =>
+      'Estas personas recibieron un plan al ser añadidas. Si quita los planes, los meses ya facturados no cambian.';
+
+  @override
+  String unchosenPlansLine(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personas tienen un plan que nadie eligió: $amount al mes',
+      one: '1 persona tiene un plan que nadie eligió: $amount al mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unchosenPlansNotCleared =>
+      'Los planes siguen ahí. Inténtelo de nuevo.';
+
+  @override
+  String get unchosenPlansSee => 'Verlos';
+
+  @override
+  String get unchosenPlansTitle => 'Planes que nadie eligió';
+
+  @override
+  String unchosenPlansWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cambios esperan una decisión.',
+      one: '1 cambio espera una decisión.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get unitConversionAuthored => 'Escrita por usted';

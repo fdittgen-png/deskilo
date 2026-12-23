@@ -18,7 +18,7 @@ declare
   v_ws public.workspaces;
   v_prod uuid;
   v_prod_joined boolean := false;
-  v_defaults jsonb;
+  v_share int;
   v_returning uuid;
 begin
   if auth.uid() is null then raise exception 'not authenticated' using errcode = 'DKN01'; end if;
@@ -76,8 +76,7 @@ begin
      where id = v_bound
     returning id into v_member_id;
   else
-    select coalesce(billing_rules->'new_member_defaults', '{}'::jsonb)
-      into v_defaults from public.workspaces where id = ws_id;
+    v_share := public.new_member_share(ws_id);
     -- #4008: a person who left this business and comes back is a new member
     -- of it, with what this way of joining gives a first-time member
     select m.id into v_returning from public.members m
@@ -89,8 +88,7 @@ begin
     insert into public.members (workspace_id, user_id, is_admin, status, origin,
                                 subscription_pct, overage_policy)
     values (ws_id, auth.uid(), v_admin, 'pending', 'invited',
-            coalesce((v_defaults->>'subscription_pct')::int, 100),
-            coalesce(v_defaults->>'overage_policy', 'blocked'))
+            v_share, public.new_member_overage(ws_id, v_share))
     on conflict (workspace_id, user_id) do update
       set status = case when public.members.status = 'exited'
                         then 'pending' else public.members.status end,
@@ -122,9 +120,11 @@ begin
            and not exists (select 1 from public.members
                             where workspace_id = v_prod
                               and user_id = auth.uid()) then
+          v_share := public.new_member_share(v_prod);
           insert into public.members
-            (workspace_id, user_id, is_admin, status, origin)
-          values (v_prod, auth.uid(), v_admin, 'pending', 'invited');
+            (workspace_id, user_id, is_admin, status, origin, subscription_pct, overage_policy)
+          values (v_prod, auth.uid(), v_admin, 'pending', 'invited',
+                  v_share, public.new_member_overage(v_prod, v_share));
           update public.members
              set member_number = public.next_document_number(v_prod, 'member')
            where workspace_id = v_prod and user_id = auth.uid()
