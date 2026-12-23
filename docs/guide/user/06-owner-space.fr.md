@@ -131,7 +131,7 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 4. Choisissez le **Client**, ou touchez **Nouveau client** pour en ajouter un, et l’**Espace à louer** : un espace, un étage ou un site entier. La liste montre ce qui a un tarif ; **Afficher les espaces sans tarif** montre le reste.
 5. Choisissez le **Jour**, **De** et **Jusqu'à** ; ou sous **Durée** une unité et son nombre, par exemple 1 mois. Le formulaire montre l’horaire et le prix avec sa TVA, par exemple « 2 × heure · 24,00 € = 48,00 € TVA 20 % comprise (HT 40,00 €) ».
 6. Pour louer l’espace de nouveau chaque semaine ou chaque mois, choisissez **Chaque semaine** ou **Chaque mois** sous **Se répète**, et le **Dernier jour**. Le formulaire nomme les dates déjà prises, par exemple « 3 dates sur 24 sont prises : … », et montre le prix des autres ensemble.
-7. Touchez **Louer**.
+7. Touchez **Louer**. Avec **Louer et facturer**, l’espace est loué de la même façon, puis une nouvelle facture s’ouvre pour ce client avec la location.
 
 **Bon à savoir**
 
@@ -143,6 +143,7 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 - Un espace situé à un étage que vous louez à quelqu’un d’autre est réservé aux membres et ne peut pas être loué à un client. Quand aucun bail actif n’est enregistré, la tâche le dit ; qui peut gérer les locaux loués poursuit avec **Enregistrer le bail**, ou avec **Cet étage est à nous** pour indiquer que l’étage est le vôtre, ce qui rend l’espace louable.
 - Une location répétée compte 60 dates au plus. Chacune garde son heure et est une réservation facturée à part : en annuler une laisse les autres. Un mois sans ce jour prend son dernier jour.
 - Seules les dates déjà prises sont laissées de côté. Si une date est refusée pour une autre raison, par exemple un tarif manquant, aucune date n’est réservée et le formulaire la nomme. Un site entier ne se répète pas.
+- Avec **Louer et facturer**, la facture d’une location répétée prend les dates du mois de la première. Les dates suivantes attendent : une fois leur jour venu, le client figure sous **À faire** dans la [Facturation](app:/invoices).
 - **Locations à venir** montre les espaces loués à partir de maintenant ; touchez-en une pour l’annuler. Pour une autre heure ou un autre espace, annulez-la et louez de nouveau l’espace. **Nous prenons en location**, sur la même page, réunit ce que vous louez à d’autres : le bail des locaux et les étages loués.
 
 <!-- anchor: user.space.editor.seat -->

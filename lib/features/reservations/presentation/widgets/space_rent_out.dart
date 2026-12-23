@@ -8,6 +8,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../../core/backend/sent_requests.dart';
@@ -17,6 +18,7 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/time/business_day.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/work_hours.dart';
@@ -33,6 +35,8 @@ import '../../../money/domain/rented_floor_refusal_from_json.dart';
 import '../../../money/domain/space_rental.dart';
 import '../../../money/presentation/rental/rental_customer_field.dart';
 import '../../../money/presentation/rental/rental_words.dart';
+import '../../../money/providers/customer_rentals_providers.dart';
+import '../../../money/providers/rental_charge_providers.dart' show rentalsToInvoiceProvider;
 import '../../../money/providers/space_rental_providers.dart';
 import '../../domain/rent_out_places.dart';
 import '../../domain/rent_out_time.dart';
@@ -94,7 +98,15 @@ class SpaceRentOutButton extends StatelessWidget {
 
 /// The one form that rents out a place, or a whole site, to a customer.
 class RentOutTask extends ConsumerStatefulWidget {
-  const RentOutTask({super.key, required this.business, this.place, this.title, this.startsAt, this.endsAt});
+  const RentOutTask({
+    super.key,
+    required this.business,
+    this.place,
+    this.title,
+    this.startsAt,
+    this.endsAt,
+    this.onInvoice,
+  });
 
   final RentalBusiness business;
 
@@ -106,9 +118,30 @@ class RentOutTask extends ConsumerStatefulWidget {
   final DateTime? startsAt;
   final DateTime? endsAt;
 
+  /// Told the address of the invoice when the place was rented out to be invoiced at once; null: only renting is offered.
+  final ValueChanged<String>? onInvoice;
+
   /// Opens the form: a sheet on a phone, a dialog on a tablet, beside the page at the desk. True once a place was rented.
-  Future<bool> open(BuildContext context) async =>
-      await showTask<bool>(context, size: TaskSize.standard, builder: (_) => this) ?? false;
+  /// The invoice asked for with it opens once the form is closed.
+  Future<bool> open(BuildContext context) async {
+    String? invoice;
+    final form = RentOutTask(
+      business: business,
+      place: place,
+      title: title,
+      startsAt: startsAt,
+      endsAt: endsAt,
+      onInvoice: (address) => invoice = address,
+    );
+    final rented = await showTask<bool>(context, size: TaskSize.standard, builder: (_) => form) ?? false;
+    if (invoice case final address? when rented && context.mounted) {
+      final router = GoRouter.of(context);
+      // the sheet of a place stands over the pages: it makes way for the invoice
+      if (ModalRoute.of(context) is PopupRoute) Navigator.of(context).pop();
+      unawaited(router.push<void>(address));
+    }
+    return rented;
+  }
 
   @override
   ConsumerState<RentOutTask> createState() => _RentOutTaskState();
@@ -139,6 +172,9 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
 
   /// Whether the last answer was that the place's floor is rented and the place has no active lease.
   bool _leaseMissing = false;
+
+  /// The reservations made that an invoice made right away bills; of a repeat those of its first month.
+  List<String> _toInvoice = const [];
 
   PriceUnitRules get _rules => PriceUnitRules(
     granularity: widget.business.granularity,
@@ -209,6 +245,22 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     };
   }
 
+  /// Says that the place was rented and keeps [reservations] for an invoice made right away.
+  void _rented(String notice, List<String> reservations) {
+    AppSnack.success(context, notice);
+    ref.invalidate(rentalsToInvoiceProvider(widget.business.id));
+    _toInvoice = reservations;
+  }
+
+  /// Rents as [_rent] does, and names the invoice of what was rented; null once done, else why not.
+  Future<String?> _rentAndInvoice() async {
+    final refused = await _rent();
+    if (refused == null && _toInvoice.isNotEmpty) {
+      widget.onInvoice?.call(Routes.invoicingRentalsOf(_customer!.subjectId, reservationIds: _toInvoice));
+    }
+    return refused;
+  }
+
   /// Rents the place or the site; null once done, else why not.
   Future<String?> _rent() async {
     final l10n = context.l10n;
@@ -240,8 +292,12 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     }
     if (!mounted) return null;
     switch (outcome) {
-      case CommandDone():
-        AppSnack.success(context, l10n.spaceRentalDone(customer.displayName));
+      case CommandDone(:final value):
+        _rented(l10n.spaceRentalDone(customer.displayName), switch (value) {
+          final SpaceRented place => [place.reservationId],
+          final List<String> floors => floors,
+          _ => const [],
+        });
         return null;
       case CommandRefused(:final refusal):
         setState(() => _leaseMissing = rentedFloorRefusalOf(refusal)?.rule == RentedFloorRule.notLeased);
@@ -266,10 +322,11 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     switch (outcome) {
       case CommandDone(:final value):
         final done = l10n.spaceRentalSeriesDone(value.booked, customer.displayName);
-        AppSnack.success(context, [
+        final notice = [
           done,
           if (value.taken.isNotEmpty) l10n.spaceRentalSeriesLeftOut(rentalDaysText(format, value.taken)),
-        ].join(' '));
+        ].join(' ');
+        _rented(notice, reservationsOfFirstMonth(value.reservations, _location));
         return null;
       case CommandRefused(:final refusal):
         // what was listed may have changed since
@@ -290,7 +347,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
   }
 
   /// Rents every floor of [site] in one booking, at the amounts [price] shows.
-  Future<CommandOutcome<void>> _rentSite(
+  Future<CommandOutcome<List<String>>> _rentSite(
     RentalPriceAsk ask,
     RentalSite site,
     BillingParty customer,
@@ -338,6 +395,13 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
       validate: _problems,
       onDispose: _count.dispose,
       onSubmit: _rent,
+      alternative: widget.onInvoice != null && ref.watch(mayInvoiceRentalsProvider)
+          ? (
+              label: l10n.rentOutAndInvoice,
+              key: const ValueKey('space-rent-out-invoice'),
+              onSubmit: _rentAndInvoice,
+            )
+          : null,
       pinned: (context) => _priceBar(l10n),
       builder: (context, refresh) {
         // the title and what was refused belong to this form: both are drawn again with the fields

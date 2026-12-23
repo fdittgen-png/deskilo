@@ -173,6 +173,10 @@ class StandaloneLineForm {
   /// Whether the line sells something of the catalogue, which may have a configured price.
   bool get sells => itemId != null || serviceId != null;
 
+  /// Whether nobody wrote anything in the line: the empty one a document starts with.
+  bool get isUntouched =>
+      rental == null && !sells && [description, quantityField, price].every((field) => field.text.trim().isEmpty);
+
   /// The price in the field as decimal text, typed in [locale]; what was typed when it is no number.
   String priceText(String locale) => decimalTextFromInput(price.text, locale: locale) ?? price.text.trim();
 

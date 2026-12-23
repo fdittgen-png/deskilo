@@ -174,5 +174,6 @@ typedef SiteRental = ({
 });
 
 abstract interface class SiteRentalRepository {
-  Future<void> rentSite(SiteRental ask);
+  /// Rents every floor of the site as [ask] says; answers the reservations made, one for each floor.
+  Future<List<String>> rentSite(SiteRental ask);
 }

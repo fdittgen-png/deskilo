@@ -11,7 +11,8 @@
 //   * match the transfer received: Review, the customer's Match, Assign,
 //     Confirm;
 //   * pay out the credit note: Review, the customer, the credit note, Pay
-//     back, Pay back in the form — and the home reads "You are all caught up."
+//     back, Pay back in the form — and only the rentals of the Demo's
+//     customer are left to do.
 // After each step the figures agree: the owed card moves by exactly the
 // amount the step acted on and nothing else moves, and what the step did is
 // in the Demo's books once. A tap is a press that does the step's work;
@@ -372,10 +373,13 @@ void main() {
       beforePayout,
       reason: 'the credit note was never counted as owed',
     );
+    for (final step in ['invoiceTheMonth', 'shareReminders', 'matchPayments', 'payOutRefunds']) {
+      expect(find.byKey(ValueKey('invoicing-todo-$step')), findsNothing, reason: '$step is done');
+    }
     expect(
-      find.text(_en.invoicingCaughtUp),
+      find.byKey(const ValueKey('customer-rentals-demo-customer-lumi')),
       findsOneWidget,
-      reason: 'nothing left to do',
+      reason: 'the rentals of a customer wait beside the month, which does not take them',
     );
   });
 }
