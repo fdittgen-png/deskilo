@@ -229,8 +229,8 @@ class _AssignPaymentBodyState extends ConsumerState<_AssignPaymentBody> {
     if (known == null || receivables == null) {
       return const [LoadingView()];
     }
-    final payment = known.paymentsOf[widget.customerId]
-        ?.where((p) => p.id == widget.paymentId)
+    final payment = known.assignableOf(widget.customerId)
+        .where((p) => p.id == widget.paymentId)
         .firstOrNull;
     if (payment == null) return [_close(context)];
     // What each invoice can take now is the server's answer, never worked out

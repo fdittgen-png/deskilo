@@ -2487,6 +2487,7 @@ Vous avez payé par virement, en espèces ou autrement, et vous voulez que l'esp
 **Bon à savoir**
 
 - Votre paiement n'est pas définitif à l'envoi. Il reste « en attente de validation » jusqu'à ce que les personnes choisies par l'espace le confirment, selon les [Règles de validation](help:user.validation.overview). Alors seulement, il règle votre solde.
+- Si vous avez payé plus que ce qu'une facture demandait, l'entreprise peut garder le reste comme avoir à votre nom. Tant que cela attend une approbation, l'avoir figure dans votre solde mais ne paie rien ; si le paiement est rejeté, l'avoir est repris. Une fois l'approbation donnée, l'entreprise l'affecte à l'une de vos factures.
 - Tant que votre paiement attend, il indique **En attente de :** avec les noms. Si vous êtes le propriétaire et que personne d'autre ne peut décider, il propose **Décider vous-même**, et la décision est enregistrée comme prise seul.
 - La date de votre paiement ne peut pas être dans le futur. **S’applique à** peut aller jusqu'à un mois plus tard, pour payer d'avance.
 
@@ -7692,7 +7693,8 @@ Un paiement est arrivé sur le compte et vous dites quelles factures il paie.
 
 - Ce qui reste du paiement reste en avoir pour le client, et la feuille dit combien.
 - Une facture payée en partie demande une note.
-- Un rapprochement peut attendre une seconde approbation quand une règle le demande.
+- Un rapprochement peut attendre une seconde approbation quand une règle le demande. D'ici là, un avoir gardé d'un trop-perçu figure dans le solde du client mais ne paie rien. Rejeter le paiement reprend cet avoir et rouvre la facture.
+- Une fois l'approbation donnée, une personne affecte cet avoir à une facture ; aucune facture mensuelle ne le déduit d'elle-même. Un paiement dont l'avoir paie déjà une facture ne peut pas être rejeté tant que cela n'est pas annulé.
 - Rien n'est enregistré si quelque chose a changé entre-temps : la page relit le paiement et dit pourquoi.
 
 **Voir aussi:** [Suivre une facture](help:user.invoicing.open) · [La page d'un client et son relevé](help:user.invoicing.customer)

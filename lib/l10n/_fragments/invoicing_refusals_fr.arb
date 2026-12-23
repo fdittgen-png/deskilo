@@ -11,5 +11,18 @@
   "refusalNothingToRefund": "Rien n'est à rembourser sur cet avoir : il diminue ce qui reste dû sur sa facture.",
   "@refusalNothingToRefund": {
     "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
+  },
+  "refusalCreditAwaitsApproval": "Ce crédit attend l'approbation de son paiement. Approuvez ou refusez d'abord ce paiement.",
+  "@refusalCreditAwaitsApproval": {
+    "description": "Refusal DKI12: the credit is what a payment left above its invoice, and that payment still waits for its approval, so the credit pays nothing yet"
+  },
+  "refusalCreditAlreadyUsed": "Ce paiement ne peut pas être refusé : le crédit qu'il a laissé règle déjà la facture {number}. Annulez d'abord cette affectation.",
+  "@refusalCreditAlreadyUsed": {
+    "description": "Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the reference of that invoice",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   }
 }

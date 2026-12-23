@@ -41,6 +41,7 @@ String assignRefusalText(AppLocalizations l10n, PaymentRefusal why) =>
       PaymentRefusal.usedMeanwhile => l10n.assignRefuseUsed,
       PaymentRefusal.invoiceChanged => l10n.assignRefuseInvoiceChanged,
       PaymentRefusal.creditDeducted => l10n.assignRefuseCreditDeducted,
+      PaymentRefusal.creditWaits => l10n.refusalCreditAwaitsApproval,
       PaymentRefusal.noteRequired => l10n.assignRefuseNote,
       PaymentRefusal.notAllowed => l10n.assignRefuseNotAllowed,
       PaymentRefusal.generic => l10n.assignRefuseGeneric,

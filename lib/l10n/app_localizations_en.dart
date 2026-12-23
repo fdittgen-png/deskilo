@@ -39822,6 +39822,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'This operation is not supported for your country under the case you declared in the settings: nothing was numbered and nothing was taken.';
 
   @override
+  String refusalCreditAlreadyUsed(String number) {
+    return 'This payment cannot be rejected: the credit it left already pays invoice $number. Undo that first.';
+  }
+
+  @override
+  String get refusalCreditAwaitsApproval =>
+      'This credit waits for the approval of its payment. Approve or reject that payment first.';
+
+  @override
   String get refusalCurrencyWithdrawn =>
       'This currency was withdrawn and is no longer legal tender. Choose the currency in use today.';
 

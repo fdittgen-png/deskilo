@@ -9,9 +9,16 @@ AS $function$
 declare
   v_event public.events;
   v_settlement uuid;
+  v_taken_by text;
 begin
   select * into v_event from public.events where id = p_event_id;
   if v_event.id is null then return; end if;
+  -- Deleting a credit deletes the parts it pays: an invoice that has one would lose its money without a word.
+  v_taken_by := public.match_credit_taken_by(p_event_id);
+  if v_taken_by is not null then
+    perform public.refuse('DKI13', jsonb_build_object('number', v_taken_by),
+      'the credit of this payment already pays an invoice: undo that first');
+  end if;
   delete from public.ledger_entries
     where id = (select credit_ledger_id from public.invoice_matches
                  where event_id = p_event_id);

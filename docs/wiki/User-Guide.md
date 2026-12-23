@@ -2595,6 +2595,7 @@ You paid by transfer, cash or another way and you want the workspace to know.
 **Good to know**
 
 - Your payment is not final when you send it. It waits as "pending validation" until the people the workspace has chosen confirm it, as set in [Validation rules](#validation-rules-domain-by-domain). Only then does it settle your balance.
+- If you paid more than an invoice asked for, the business may keep the rest as your credit. While that waits for an approval, the credit is in your balance but pays nothing; if the payment is rejected, the credit is taken back. Once approved, the business assigns it to one of your invoices.
 - While your payment waits, it says **Waiting for:** with the names. If you are the owner and nobody else can decide, it offers **Decide it yourself**, and the decision is recorded as taken alone.
 - Your payment date cannot be in the future. **Applies to** can reach one month ahead, to pay in advance.
 
@@ -8119,7 +8120,8 @@ A payment arrived on the account and you say which invoices it pays.
 
 - What is left of the payment stays as credit for the customer, and the sheet says how much.
 - An invoice paid in part needs a note.
-- A match may wait for a second approval when a rule asks for it.
+- A match may wait for a second approval when a rule asks for it. Until then, a credit it kept from an overpayment is in the customer's balance but pays nothing. Rejecting the payment takes that credit back and opens the invoice again.
+- Once approved, a person assigns that credit to an invoice; no monthly invoice deducts it by itself. A payment whose credit already pays an invoice cannot be rejected until that is undone.
 - Nothing is recorded when something changed meanwhile: the page reads the payment again and says why.
 
 **See also:** [Follow one invoice](#follow-one-invoice) · [A customer's page and statement](#a-customers-page-and-statement)

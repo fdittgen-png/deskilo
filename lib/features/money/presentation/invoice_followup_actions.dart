@@ -360,12 +360,16 @@ Future<void> matchInvoiceToPayment(
     all: memberInvoices,
     matches: matches,
   ).stillDueCents;
-  final payments = unmatchedPaymentsOf(
-    memberId: invoice.memberId,
-    ledger: ledger,
-    use: use,
-    invoices: memberInvoices,
-  );
+  // A credit that waits for an approval is on the account, and the server refuses it here: it is not offered.
+  final payments = [
+    for (final p in unmatchedPaymentsOf(
+      memberId: invoice.memberId,
+      ledger: ledger,
+      use: use,
+      invoices: memberInvoices,
+    ))
+      if (!p.waits) p,
+  ];
   if (!context.mounted) return;
   final choice = await showAppDialog<MatchChoice>(
     context: context,

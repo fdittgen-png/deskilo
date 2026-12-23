@@ -8,6 +8,7 @@
 // only keeps the person from sending what it will refuse.
 import 'package:meta/meta.dart';
 
+import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
 import '../domain/invoice_commands.dart';
 import 'receivables.dart';
@@ -139,14 +140,18 @@ enum PaymentRefusal {
   /// The payment was deducted on an invoice issued since: it pays nothing
   /// else, and trying again will not change that.
   creditDeducted,
+
+  /// The credit was left by a payment that still waits for its approval.
+  creditWaits,
   noteRequired,
   notAllowed,
   generic;
 
   /// The reason behind [error]: a server error's message, or the message of
   /// the Demo's `StateError`, matched on the wording of 0718 and of
-  /// `match_invoice`; anything else is [generic].
+  /// `match_invoice`; anything else is [generic]. A waiting credit is read by its code, whatever its words.
   static PaymentRefusal of(Object error) {
+    if (serverErrorCode(error) == DkCode.dki12) return creditWaits;
     final said =
         (serverErrorMessage(error) ??
                 (error is StateError ? error.message : '$error'))

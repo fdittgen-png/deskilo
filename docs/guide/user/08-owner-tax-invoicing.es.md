@@ -1162,7 +1162,8 @@ Ha llegado un pago a la cuenta y usted indica qué facturas paga.
 
 - Lo que queda del pago se queda como saldo a favor del cliente, y la hoja dice cuánto.
 - Una factura pagada en parte necesita una nota.
-- Una conciliación puede esperar una segunda aprobación cuando una regla lo pide.
+- Una conciliación puede esperar una segunda aprobación cuando una regla lo pide. Hasta entonces, el saldo a favor que guardó de un pago en exceso figura en la cuenta del cliente, pero no paga nada. Rechazar el pago retira ese saldo a favor y vuelve a abrir la factura.
+- Una vez aprobada, una persona asigna ese saldo a favor a una factura; ninguna factura mensual lo descuenta por sí sola. Un pago cuyo saldo a favor ya paga una factura no se puede rechazar hasta que eso se deshaga.
 - No se registra nada si algo cambió entretanto: la página vuelve a leer el pago y dice por qué.
 
 **Véase también:** [Seguir una factura](help:user.invoicing.open) · [La página de un cliente y su estado de cuenta](help:user.invoicing.customer)

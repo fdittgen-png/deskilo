@@ -1920,6 +1920,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>Your payment is not final when you send it. It waits as &quot;pending validation&quot; until the people the workspace has chosen confirm it, as set in <a href="#user.validation.overview">Validation rules</a>. Only then does it settle your balance.</li>
+<li>If you paid more than an invoice asked for, the business may keep the rest as your credit. While that waits for an approval, the credit is in your balance but pays nothing; if the payment is rejected, the credit is taken back. Once approved, the business assigns it to one of your invoices.</li>
 <li>While your payment waits, it says <strong>Waiting for:</strong> with the names. If you are the owner and nobody else can decide, it offers <strong>Decide it yourself</strong>, and the decision is recorded as taken alone.</li>
 <li>Your payment date cannot be in the future. <strong>Applies to</strong> can reach one month ahead, to pay in advance.</li>
 </ul>
@@ -5580,7 +5581,8 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li>What is left of the payment stays as credit for the customer, and the sheet says how much.</li>
 <li>An invoice paid in part needs a note.</li>
-<li>A match may wait for a second approval when a rule asks for it.</li>
+<li>A match may wait for a second approval when a rule asks for it. Until then, a credit it kept from an overpayment is in the customer's balance but pays nothing. Rejecting the payment takes that credit back and opens the invoice again.</li>
+<li>Once approved, a person assigns that credit to an invoice; no monthly invoice deducts it by itself. A payment whose credit already pays an invoice cannot be rejected until that is undone.</li>
 <li>Nothing is recorded when something changed meanwhile: the page reads the payment again and says why.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.invoicing.open">Follow one invoice</a> · <a href="#user.invoicing.customer">A customer's page and statement</a></p>
