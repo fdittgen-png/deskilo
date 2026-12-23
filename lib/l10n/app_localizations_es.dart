@@ -24782,6 +24782,59 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoicePageWhatHappened => 'Lo que pasó';
 
   @override
+  String get invoicePaymentAddNote => 'Añadir una nota';
+
+  @override
+  String get invoicePaymentAmount => 'Importe';
+
+  @override
+  String invoicePaymentCredit(String amount) {
+    return '$amount queda como saldo a favor del cliente';
+  }
+
+  @override
+  String get invoicePaymentDay => 'Día';
+
+  @override
+  String get invoicePaymentDayRange => 'Elija un día hasta hoy.';
+
+  @override
+  String invoicePaymentLeaves(String amount) {
+    return 'Quedan por pagar $amount';
+  }
+
+  @override
+  String get invoicePaymentNote => 'Nota (opcional)';
+
+  @override
+  String get invoicePaymentPaysAll => 'La factura queda pagada';
+
+  @override
+  String get invoicePaymentReceived => 'Pago recibido';
+
+  @override
+  String get invoicePaymentRecorded => 'Pago registrado';
+
+  @override
+  String get invoicePaymentRefused => 'El pago no se ha registrado.';
+
+  @override
+  String invoicePaymentTitle(String number) {
+    return 'Pago recibido de $number';
+  }
+
+  @override
+  String get invoicePaymentUnknown =>
+      'La respuesta no ha llegado: puede que el pago ya esté registrado. Guárdelo de nuevo tal como está: se registra una sola vez.';
+
+  @override
+  String get invoicePaymentWaits =>
+      'El pago está registrado y espera: una segunda persona aún debe confirmarlo.';
+
+  @override
+  String get invoicePaymentWay => 'Cómo se pagó';
+
+  @override
   String get invoicePdfActivity => 'Movimientos y pagos';
 
   @override

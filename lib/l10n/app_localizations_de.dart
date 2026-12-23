@@ -24871,6 +24871,59 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoicePageWhatHappened => 'Was geschah';
 
   @override
+  String get invoicePaymentAddNote => 'Notiz hinzufügen';
+
+  @override
+  String get invoicePaymentAmount => 'Betrag';
+
+  @override
+  String invoicePaymentCredit(String amount) {
+    return '$amount bleibt als Guthaben des Kunden';
+  }
+
+  @override
+  String get invoicePaymentDay => 'Tag';
+
+  @override
+  String get invoicePaymentDayRange => 'Wählen Sie einen Tag bis heute.';
+
+  @override
+  String invoicePaymentLeaves(String amount) {
+    return '$amount bleibt offen';
+  }
+
+  @override
+  String get invoicePaymentNote => 'Notiz (optional)';
+
+  @override
+  String get invoicePaymentPaysAll => 'Die Rechnung ist bezahlt';
+
+  @override
+  String get invoicePaymentReceived => 'Zahlung erhalten';
+
+  @override
+  String get invoicePaymentRecorded => 'Zahlung erfasst';
+
+  @override
+  String get invoicePaymentRefused => 'Die Zahlung wurde nicht erfasst.';
+
+  @override
+  String invoicePaymentTitle(String number) {
+    return 'Zahlung zu $number erhalten';
+  }
+
+  @override
+  String get invoicePaymentUnknown =>
+      'Die Antwort ist nicht angekommen, die Zahlung kann also schon erfasst sein. Speichern Sie sie unverändert erneut: Sie wird nur einmal erfasst.';
+
+  @override
+  String get invoicePaymentWaits =>
+      'Die Zahlung ist erfasst und wartet: Eine zweite Person muss sie noch bestätigen.';
+
+  @override
+  String get invoicePaymentWay => 'Zahlungsart';
+
+  @override
   String get invoicePdfActivity => 'Buchungen & Zahlungen';
 
   @override

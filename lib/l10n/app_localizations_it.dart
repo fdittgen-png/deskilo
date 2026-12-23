@@ -24824,6 +24824,59 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoicePageWhatHappened => 'Cosa è successo';
 
   @override
+  String get invoicePaymentAddNote => 'Aggiungi una nota';
+
+  @override
+  String get invoicePaymentAmount => 'Importo';
+
+  @override
+  String invoicePaymentCredit(String amount) {
+    return '$amount resta come credito del cliente';
+  }
+
+  @override
+  String get invoicePaymentDay => 'Giorno';
+
+  @override
+  String get invoicePaymentDayRange => 'Scelga un giorno fino a oggi.';
+
+  @override
+  String invoicePaymentLeaves(String amount) {
+    return 'Restano da pagare $amount';
+  }
+
+  @override
+  String get invoicePaymentNote => 'Nota (facoltativa)';
+
+  @override
+  String get invoicePaymentPaysAll => 'La fattura è pagata';
+
+  @override
+  String get invoicePaymentReceived => 'Pagamento ricevuto';
+
+  @override
+  String get invoicePaymentRecorded => 'Pagamento registrato';
+
+  @override
+  String get invoicePaymentRefused => 'Il pagamento non è stato registrato.';
+
+  @override
+  String invoicePaymentTitle(String number) {
+    return 'Pagamento ricevuto per $number';
+  }
+
+  @override
+  String get invoicePaymentUnknown =>
+      'La risposta non è arrivata: il pagamento potrebbe essere già registrato. Lo salvi di nuovo così com’è: viene registrato una sola volta.';
+
+  @override
+  String get invoicePaymentWaits =>
+      'Il pagamento è registrato e in attesa: una seconda persona deve ancora confermarlo.';
+
+  @override
+  String get invoicePaymentWay => 'Modalità di pagamento';
+
+  @override
   String get invoicePdfActivity => 'Movimenti e pagamenti';
 
   @override

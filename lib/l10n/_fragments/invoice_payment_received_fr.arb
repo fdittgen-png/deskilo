@@ -1,0 +1,17 @@
+{
+  "invoicePaymentReceived": "Paiement reçu",
+  "invoicePaymentTitle": "Paiement reçu pour {number}",
+  "invoicePaymentAmount": "Montant",
+  "invoicePaymentDay": "Jour",
+  "invoicePaymentDayRange": "Choisissez un jour jusqu’à aujourd’hui.",
+  "invoicePaymentWay": "Mode de paiement",
+  "invoicePaymentAddNote": "Ajouter une note",
+  "invoicePaymentNote": "Note (facultative)",
+  "invoicePaymentPaysAll": "La facture est payée",
+  "invoicePaymentLeaves": "{amount} reste à payer",
+  "invoicePaymentCredit": "{amount} reste en crédit pour le client",
+  "invoicePaymentRecorded": "Paiement enregistré",
+  "invoicePaymentWaits": "Le paiement est enregistré et attend : une seconde personne doit encore le confirmer.",
+  "invoicePaymentUnknown": "La réponse n’est pas arrivée : le paiement est peut-être déjà enregistré. Enregistrez-le de nouveau tel quel : il n’est enregistré qu’une fois.",
+  "invoicePaymentRefused": "Le paiement n’a pas été enregistré."
+}

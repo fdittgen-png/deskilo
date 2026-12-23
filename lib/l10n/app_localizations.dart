@@ -38243,6 +38243,96 @@ abstract class AppLocalizations {
   /// **'What happened'**
   String get invoicePageWhatHappened;
 
+  /// The button that opens the optional note of a payment
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get invoicePaymentAddNote;
+
+  /// The label of the amount the customer paid
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get invoicePaymentAmount;
+
+  /// What the entered amount leads to: the customer paid more than was due; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} stays as a credit of the customer'**
+  String invoicePaymentCredit(String amount);
+
+  /// The label of the day the money was received
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get invoicePaymentDay;
+
+  /// Under the day: it is empty or has not come yet
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day up to today.'**
+  String get invoicePaymentDayRange;
+
+  /// What the entered amount leads to: a part of the invoice stays due; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} stays due'**
+  String invoicePaymentLeaves(String amount);
+
+  /// The label of the optional note of a payment
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get invoicePaymentNote;
+
+  /// What the entered amount leads to: nothing stays due
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice is paid'**
+  String get invoicePaymentPaysAll;
+
+  /// The invoice page's main button, and the button of the match dialog when no payment is there to match: record that this invoice was paid
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received'**
+  String get invoicePaymentReceived;
+
+  /// The message after a payment was booked, followed by what it led to
+  ///
+  /// In en, this message translates to:
+  /// **'Payment recorded'**
+  String get invoicePaymentRecorded;
+
+  /// A payment was refused and no known reason applies; followed by how to report it
+  ///
+  /// In en, this message translates to:
+  /// **'The payment was not recorded.'**
+  String get invoicePaymentRefused;
+
+  /// The title of the form that records a payment on an invoice; number is a reference
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received on {number}'**
+  String invoicePaymentTitle(String number);
+
+  /// The answer to a recorded payment got lost; the form keeps what was sent
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive, so this payment may already be recorded. Save it again as it is: it is recorded only once.'**
+  String get invoicePaymentUnknown;
+
+  /// The message after a payment was recorded that a second person decides
+  ///
+  /// In en, this message translates to:
+  /// **'The payment is recorded and waits: a second person must still confirm it.'**
+  String get invoicePaymentWaits;
+
+  /// The title over the ways a customer can have paid (cash, card, cheque)
+  ///
+  /// In en, this message translates to:
+  /// **'How it was paid'**
+  String get invoicePaymentWay;
+
   /// PDF annex: ledger movements table title
   ///
   /// In en, this message translates to:

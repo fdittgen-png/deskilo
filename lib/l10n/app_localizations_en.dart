@@ -24604,6 +24604,59 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicePageWhatHappened => 'What happened';
 
   @override
+  String get invoicePaymentAddNote => 'Add a note';
+
+  @override
+  String get invoicePaymentAmount => 'Amount';
+
+  @override
+  String invoicePaymentCredit(String amount) {
+    return '$amount stays as a credit of the customer';
+  }
+
+  @override
+  String get invoicePaymentDay => 'Day';
+
+  @override
+  String get invoicePaymentDayRange => 'Choose a day up to today.';
+
+  @override
+  String invoicePaymentLeaves(String amount) {
+    return '$amount stays due';
+  }
+
+  @override
+  String get invoicePaymentNote => 'Note (optional)';
+
+  @override
+  String get invoicePaymentPaysAll => 'The invoice is paid';
+
+  @override
+  String get invoicePaymentReceived => 'Payment received';
+
+  @override
+  String get invoicePaymentRecorded => 'Payment recorded';
+
+  @override
+  String get invoicePaymentRefused => 'The payment was not recorded.';
+
+  @override
+  String invoicePaymentTitle(String number) {
+    return 'Payment received on $number';
+  }
+
+  @override
+  String get invoicePaymentUnknown =>
+      'The answer did not arrive, so this payment may already be recorded. Save it again as it is: it is recorded only once.';
+
+  @override
+  String get invoicePaymentWaits =>
+      'The payment is recorded and waits: a second person must still confirm it.';
+
+  @override
+  String get invoicePaymentWay => 'How it was paid';
+
+  @override
   String get invoicePdfActivity => 'Bookings & payments';
 
   @override

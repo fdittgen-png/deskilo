@@ -1,0 +1,80 @@
+{
+  "invoicePaymentReceived": "Payment received",
+  "@invoicePaymentReceived": {
+    "description": "The invoice page's main button, and the button of the match dialog when no payment is there to match: record that this invoice was paid"
+  },
+  "invoicePaymentTitle": "Payment received on {number}",
+  "@invoicePaymentTitle": {
+    "description": "The title of the form that records a payment on an invoice; number is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the invoice number, a reference"
+      }
+    }
+  },
+  "invoicePaymentAmount": "Amount",
+  "@invoicePaymentAmount": {
+    "description": "The label of the amount the customer paid"
+  },
+  "invoicePaymentDay": "Day",
+  "@invoicePaymentDay": {
+    "description": "The label of the day the money was received"
+  },
+  "invoicePaymentDayRange": "Choose a day up to today.",
+  "@invoicePaymentDayRange": {
+    "description": "Under the day: it is empty or has not come yet"
+  },
+  "invoicePaymentWay": "How it was paid",
+  "@invoicePaymentWay": {
+    "description": "The title over the ways a customer can have paid (cash, card, cheque)"
+  },
+  "invoicePaymentAddNote": "Add a note",
+  "@invoicePaymentAddNote": {
+    "description": "The button that opens the optional note of a payment"
+  },
+  "invoicePaymentNote": "Note (optional)",
+  "@invoicePaymentNote": {
+    "description": "The label of the optional note of a payment"
+  },
+  "invoicePaymentPaysAll": "The invoice is paid",
+  "@invoicePaymentPaysAll": {
+    "description": "What the entered amount leads to: nothing stays due"
+  },
+  "invoicePaymentLeaves": "{amount} stays due",
+  "@invoicePaymentLeaves": {
+    "description": "What the entered amount leads to: a part of the invoice stays due; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "invoicePaymentCredit": "{amount} stays as a credit of the customer",
+  "@invoicePaymentCredit": {
+    "description": "What the entered amount leads to: the customer paid more than was due; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "invoicePaymentRecorded": "Payment recorded",
+  "@invoicePaymentRecorded": {
+    "description": "The message after a payment was booked, followed by what it led to"
+  },
+  "invoicePaymentWaits": "The payment is recorded and waits: a second person must still confirm it.",
+  "@invoicePaymentWaits": {
+    "description": "The message after a payment was recorded that a second person decides"
+  },
+  "invoicePaymentUnknown": "The answer did not arrive, so this payment may already be recorded. Save it again as it is: it is recorded only once.",
+  "@invoicePaymentUnknown": {
+    "description": "The answer to a recorded payment got lost; the form keeps what was sent"
+  },
+  "invoicePaymentRefused": "The payment was not recorded.",
+  "@invoicePaymentRefused": {
+    "description": "A payment was refused and no known reason applies; followed by how to report it"
+  }
+}
