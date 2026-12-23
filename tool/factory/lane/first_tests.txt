@@ -7,3 +7,5 @@ lib/*route  test/app/route_outcomes_golden_test.dart test/lint/route_walk_covera
 supabase/migrations/  test/lint/master_upgrade_fixtures_test.dart test/lint/workspace_export_coverage_test.dart
 assets/instance/policies.txt  test/lint/policy_manifest_test.dart
 lib/*realtime_invalidations.dart  test/core/realtime/invalidation_mapping_golden_test.dart
+# 23 Dec: two red previews in one evening were a count without plural forms or a text longer than the ceiling (#5509, #5465).
+lib/l10n/_fragments/  test/i18n/arb_icu_test.dart

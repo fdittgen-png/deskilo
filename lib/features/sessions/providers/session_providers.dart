@@ -18,6 +18,7 @@ import '../data/supabase_session_engagements.dart';
 import '../domain/practitioner_engagements.dart';
 import '../domain/room_booked_span.dart';
 import '../domain/session_engagement_choice.dart';
+import '../domain/session_leaders.dart';
 import '../domain/session_plan.dart';
 import '../domain/session_resources.dart';
 import '../domain/session_timetable.dart';
@@ -59,6 +60,7 @@ export '../domain/session_clients.dart'; // #3635 #4356: the Demo's clients answ
 export '../domain/session_desk_customers.dart';
 export '../domain/session_desk_tasks.dart' show DeskGiveBackDone, DeskTasksPort; // the Demo's sales answer the same port
 export '../domain/session_join_requests.dart'; // the Demo's requests to join a class answer the same port
+export '../domain/session_leaders.dart' show LeaderRole, SessionLeader; // who leads a class of the Demo
 export '../domain/session_note.dart' show SessionNote; // #5253: the Demo's note
 export '../domain/session_plan.dart' show PlannedSessionState, SessionPlanReader; // the Demo's classes that take a room
 // #3631 -- what the Demo's seed builds its rooms, practitioners and timetable from, through the same one import
@@ -84,6 +86,7 @@ export 'session_desk_customer_providers.dart' show deskCustomersPortProvider, de
 export 'session_fee_providers.dart'; // the Demo answers the same port
 export 'session_holding_providers.dart'; // #3633: what a person holds
 export 'session_join_request_providers.dart' show sessionJoinRequestPortProvider;
+export 'session_leader_providers.dart' show sessionMaxLeadersProvider; // the Demo refuses what the sheets do not offer
 export 'session_note_providers.dart' show sessionNoteSeedProvider; // #5253
 // #3639 -- the notices a person chooses, and where the Demo keeps them
 export 'session_notice_providers.dart' show InMemorySessionNoticeChoices, sessionNoticeChoicesPortProvider;
@@ -167,6 +170,17 @@ final sessionResourceCommandsProvider = Provider<SessionResourceCommands>(
 final sessionTimetableProvider = FutureProvider.family<List<TimetableEntry>, String>(
   (ref, workspaceId) => ref.watch(sessionTimetableRepositoryProvider).entries(workspaceId),
 );
+
+/// Who leads an entry, and with `on` one date of it with its places; null from a server that knows the lead only. Read again
+/// with the timetable.
+final sessionEntryLeadersProvider = FutureProvider.autoDispose
+    .family<EntryLeaders?, ({String workspaceId, String entryId, DateTime? on})>((ref, key) {
+  final repository = ref.watch(sessionTimetableRepositoryProvider);
+  final read = ref
+      .watch(sessionTimetableProvider(key.workspaceId).future)
+      .then((_) => repository.leadersOf(key.workspaceId, key.entryId, on: key.on));
+  return shownWithPractitioners(ref, key.workspaceId, read, recordingEntryLeaders);
+});
 
 /// #3631 -- how many sessions of an entry ahead somebody booked, by business and entry.
 final sessionTimetableBookedAheadProvider = FutureProvider.family<int, ({String workspaceId, String entryId})>(

@@ -5124,7 +5124,7 @@ You put your classes on the week once; their sessions are made for the coming we
 **Steps**
 
 1. Open **Master data** and tap **Timetable**.
-2. Tap **Add a class to the week**, choose the **Class**, the **Practitioner**, the **Room** and the **Day**, and set the time.
+2. Tap **Add a class to the week**, choose the **Class**, the **Teachers and organisers** (the **Practitioner**, where one person leads each class), the **Room** and the **Day**, and set the time.
 3. Check **Duration in minutes** and **Places** (they start from the class's own) and the **First day**, then save: the page says how many sessions were made.
 
 **Good to know**
@@ -5163,6 +5163,23 @@ A course is a run of sessions that people book and owe as one thing: six Monday 
 - A new price applies to whoever books from then on. Who has booked keeps the amount they agreed to.
 
 **See also:** [Book a course](#book-a-course) · [Roster](#roster)
+
+<!-- anchor: user.sessions.timetable.leaders -->
+#### Teachers and organisers
+
+Several people can lead a class together: teachers, who give it, and organisers, who welcome the people and check them in.
+
+1. In **Timetable**, open the class and go to **Teachers and organisers**.
+2. Under **Add**, tap the person. Who gives this class joins as a teacher, anyone else as an organiser.
+3. Choose **Teacher** or **Organiser** beside each name, and set the order with the arrows. The first in the list is a teacher and **Leads the class**.
+4. Save.
+
+- People who book read the names in this order, of those who agreed to be named.
+- An organiser finds the class among their own, reads its roster and checks people in. The note of the class and the records of its clients stay with the teachers.
+- One date can have its own people and places: tap the class in the **Week planner**, change **Teachers and organisers** or **Places**, tap **Add to the draft**, then **Publish**. **Use the teachers and organisers of the timetable** and **Use the places of the timetable** give the date back what the timetable says.
+- To close a date for booking, set its **Places** to the number already booked. Nobody else can book, and whoever asks waits for a place.
+
+**See also:** [Practitioners](#practitioners) · [Roster](#roster)
 
 <!-- anchor: user.sessions.products -->
 ### Passes and memberships

@@ -167,6 +167,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.serviceSession,
   HelpAnchor.sessionTimetable,
   HelpAnchor.sessionTimetableCourse,
+  HelpAnchor.sessionTimetableLeaders,
   HelpAnchor.sessionCourse,
   HelpAnchor.organisation,
   HelpAnchor.workspaceAddress,
