@@ -44,6 +44,7 @@ import '../routing/demo_routing_features.dart'
         myMemberProvider,
         myPermissionsProvider;
 import '../seed/demo_pass_invoice.dart';
+import '../seed/demo_room_hire_invoice.dart';
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 import 'demo_session_clients.dart';
@@ -258,6 +259,12 @@ List<Override> _demoRoomOverrides(
       finance: (_) => ref.read(myPermissionsProvider).contains(WorkspacePermission.viewFinances),
       kept: _roomsHired[money(ref)] ??= demoStudioHire(money(ref).clock()),
     ),
+    issue: demoRoomHireIssuer(
+      money(ref),
+      name: demoBrightonRoomHire.name,
+      rooms: {for (final rooms in demoSessionRooms.values) for (final room in rooms) room.id: room.name},
+      serviceId: demoBrightonRoomHire.id,
+    ),
   )),
   // what those rooms cost, asked of the same store
   sessionRoomHirePortProvider.overrideWith((ref) => switch (ref.watch(sessionRoomReservationPortProvider)) {
@@ -306,7 +313,7 @@ typedef DemoHire = ({
   RoomHireStore kept,
 });
 
-/// Those rooms with what they cost, as [hiredOut] says.
+/// Those rooms with what they cost, as [hiredOut] says; [issue] makes their invoices.
 @visibleForTesting
 InMemorySessionRoomHire demoRoomHire({
   required RoomCaller Function(String workspaceId) caller,
@@ -315,6 +322,7 @@ InMemorySessionRoomHire demoRoomHire({
   required DemoHire hiredOut,
   Future<List<RoomClass>> Function(String workspaceId, DateTime from, DateTime to)? classes,
   RoomReservationStore? store,
+  IssueRoomHire? issue,
 }) {
   late final InMemorySessionRoomHire hire;
   return hire = InMemorySessionRoomHire(
@@ -332,6 +340,7 @@ InMemorySessionRoomHire demoRoomHire({
     lines: hiredOut.lines,
     rules: hiredOut.terms,
     now: now,
+    issue: issue,
   );
 }
 

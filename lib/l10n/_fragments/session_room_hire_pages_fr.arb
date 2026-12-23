@@ -257,5 +257,43 @@
     "description": "the day and the hours, already formatted"
    }
   }
+ },
+ "sessionRoomHireInvoiceNow": "Facturer maintenant",
+ "@sessionRoomHireInvoiceNow": {
+  "description": "button: make the invoice of a hired room at once"
+ },
+ "sessionRoomHireInvoiceNowHint": "Établit tout de suite la facture de cette réservation.",
+ "@sessionRoomHireInvoiceNowHint": {
+  "description": "what the button Invoice now does"
+ },
+ "sessionRoomHireInvoiceOpen": "Ouvrir la facture",
+ "@sessionRoomHireInvoiceOpen": {
+  "description": "button: open the invoice a hired room is on"
+ },
+ "sessionRoomHireHeldCustomer": "Aucun client n’est choisi pour cette personne. Choisissez le client ci-dessus, puis facturez.",
+ "@sessionRoomHireHeldCustomer": {
+  "description": "the invoice of a hired room is held back: nobody to invoice it to"
+ },
+ "sessionRoomHireHeldCurrency": "Le prix a été convenu dans une autre devise que celle dans laquelle l’entreprise facture maintenant. Rétablissez la devise de l’entreprise, puis facturez.",
+ "@sessionRoomHireHeldCurrency": {
+  "description": "the invoice of a hired room is held back: its price is in another currency"
+ },
+ "sessionRoomHireHeldService": "Aucune prestation n’est choisie pour facturer la location de salle. Choisissez-la dans les réglages, sous « {setting} », puis facturez.",
+ "@sessionRoomHireHeldService": {
+  "description": "the invoice of a hired room is held back: no service; setting is the name of the setting",
+  "placeholders": {
+   "setting": {
+    "type": "String",
+    "description": "the name of the setting, as the settings show it"
+   }
+  }
+ },
+ "sessionRoomHireInvoiceFailed": "La facture n’a pas pu être établie. Réessayez.",
+ "@sessionRoomHireInvoiceFailed": {
+  "description": "the invoice of a hired room was not made"
+ },
+ "sessionRoomHireInvoiceLost": "On ne sait pas encore si la facture a été établie. Appuyez de nouveau sur « Facturer maintenant » : elle n’est jamais établie deux fois.",
+ "@sessionRoomHireInvoiceLost": {
+  "description": "the answer about the invoice of a hired room never came"
  }
 }

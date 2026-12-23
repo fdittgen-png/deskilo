@@ -45533,6 +45533,19 @@ class AppLocalizationsEs extends AppLocalizations {
       'La cancelación es gratuita hasta que empiece la reserva.';
 
   @override
+  String get sessionRoomHireHeldCurrency =>
+      'El precio se acordó en otra moneda que la que usa ahora la empresa para facturar. Restablezca la moneda de la empresa y luego facture.';
+
+  @override
+  String get sessionRoomHireHeldCustomer =>
+      'No se ha elegido ningún cliente para esta persona. Elija el cliente arriba y luego facture.';
+
+  @override
+  String sessionRoomHireHeldService(String setting) {
+    return 'No se ha elegido el servicio con el que se factura el alquiler de salas. Elíjalo en los ajustes, en «$setting», y luego facture.';
+  }
+
+  @override
   String get sessionRoomHireHidden =>
       'Se aplica un precio. Lo leen el profesional y quienes pueden ver las finanzas.';
 
@@ -45550,8 +45563,26 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get sessionRoomHireInvoiceFailed =>
+      'No se pudo emitir la factura. Inténtelo de nuevo.';
+
+  @override
   String get sessionRoomHireInvoiceHeld =>
       'La factura espera: falta algo que la empresa debe completar.';
+
+  @override
+  String get sessionRoomHireInvoiceLost =>
+      'Aún no se sabe si se emitió la factura. Pulse otra vez «Facturar ahora»: nunca se emite dos veces.';
+
+  @override
+  String get sessionRoomHireInvoiceNow => 'Facturar ahora';
+
+  @override
+  String get sessionRoomHireInvoiceNowHint =>
+      'Emite enseguida la factura de esta reserva.';
+
+  @override
+  String get sessionRoomHireInvoiceOpen => 'Abrir la factura';
 
   @override
   String sessionRoomHireLateNow(String percent) {

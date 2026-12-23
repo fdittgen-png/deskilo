@@ -31,7 +31,7 @@ import 'session_room_hire_words.dart' show roomSetByWords;
 import 'session_room_hold_words.dart';
 import 'session_room_reserve_sheet.dart';
 import 'widgets/room_cancel_dialog.dart';
-import 'widgets/session_room_hire_customer_card.dart';
+import 'widgets/session_room_hire_invoicing.dart';
 import 'widgets/session_room_hire_lines.dart';
 
 /// What was chosen in the sheet, done once it is closed.
@@ -146,15 +146,7 @@ class _RoomHoldBody extends ConsumerWidget {
             Text(roomHoldTitle(l10n, hold), style: theme.textTheme.titleMedium),
             for (final line in [...roomHoldLines(l10n, hold), ...roomSetByWords(l10n, details)]) Text(line),
             RoomHoldPrice(workspaceId: workspaceId, hold: hold, details: details),
-            if ((details.purpose, details.practitionerId) case (RoomPurpose.ownWork, final practitionerId?)) ...[
-              const FormGap(),
-              // says nothing to whoever does not issue invoices
-              SessionRoomHireCustomerCard(
-                workspaceId: workspaceId,
-                practitionerId: practitionerId,
-                name: details.practitioner,
-              ),
-            ],
+            RoomHireInvoicing(workspaceId: workspaceId, hold: hold, details: details),
             if (plans) ...[
               const FormGap(),
               FilledButton.icon(

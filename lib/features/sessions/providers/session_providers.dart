@@ -34,7 +34,7 @@ export '../data/in_memory_session_desk_customers.dart' show InMemoryDeskCustomer
 export '../data/in_memory_session_desk_tasks.dart' show InMemorySessionDeskTasks;
 export '../data/in_memory_session_engagements.dart' show HeldSession, InMemorySessionEngagements;
 export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
-export '../data/in_memory_session_room_hire.dart' show InMemorySessionRoomHire, RoomHireRules, RoomHireStore, RoomRates;
+export '../data/in_memory_session_room_hire.dart' show InMemorySessionRoomHire, IssueRoomHire, RoomHireRules, RoomHireStore, RoomRates;
 export '../data/in_memory_session_room_reservations.dart'
     show InMemorySessionRoomReservations, KeptRoomReservation, RoomCaller, RoomClass, RoomReservationStore, RoomReserveRules;
 // #3635 -- the roster's fake and its values, for the Demo through the same one import

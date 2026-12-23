@@ -5,9 +5,11 @@
 import 'package:flutter/widgets.dart' show BuildContext;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../money/providers/money_providers.dart' show invoiceQueriesProvider;
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../../workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider;
+import '../application/session_room_hire_commands.dart';
 import '../data/supabase_session_room_hire.dart';
 import '../domain/session_resources.dart' show SessionRoom;
 import '../domain/session_room_hire.dart';
@@ -15,6 +17,14 @@ import '../domain/session_room_hire.dart';
 /// Where the prices of the rooms hired are read. The Demo overrides it.
 final sessionRoomHirePortProvider = Provider<SessionRoomHirePort>(
   (ref) => SupabaseSessionRoomHire(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// The commands on the hire of rooms. One for the app's life: it keeps the request ids still without an answer.
+final sessionRoomHireCommandsProvider = Provider<SessionRoomHireCommands>(
+  (ref) => SessionRoomHireCommands(
+    port: () => ref.read(sessionRoomHirePortProvider),
+    queries: () => ref.read(invoiceQueriesProvider),
+  ),
 );
 
 /// Whether practitioners pay for the rooms they reserve for their own work in the business the app works in.

@@ -257,5 +257,43 @@
     "description": "the day and the hours, already formatted"
    }
   }
+ },
+ "sessionRoomHireInvoiceNow": "Facturar ahora",
+ "@sessionRoomHireInvoiceNow": {
+  "description": "button: make the invoice of a hired room at once"
+ },
+ "sessionRoomHireInvoiceNowHint": "Emite enseguida la factura de esta reserva.",
+ "@sessionRoomHireInvoiceNowHint": {
+  "description": "what the button Invoice now does"
+ },
+ "sessionRoomHireInvoiceOpen": "Abrir la factura",
+ "@sessionRoomHireInvoiceOpen": {
+  "description": "button: open the invoice a hired room is on"
+ },
+ "sessionRoomHireHeldCustomer": "No se ha elegido ningún cliente para esta persona. Elija el cliente arriba y luego facture.",
+ "@sessionRoomHireHeldCustomer": {
+  "description": "the invoice of a hired room is held back: nobody to invoice it to"
+ },
+ "sessionRoomHireHeldCurrency": "El precio se acordó en otra moneda que la que usa ahora la empresa para facturar. Restablezca la moneda de la empresa y luego facture.",
+ "@sessionRoomHireHeldCurrency": {
+  "description": "the invoice of a hired room is held back: its price is in another currency"
+ },
+ "sessionRoomHireHeldService": "No se ha elegido el servicio con el que se factura el alquiler de salas. Elíjalo en los ajustes, en «{setting}», y luego facture.",
+ "@sessionRoomHireHeldService": {
+  "description": "the invoice of a hired room is held back: no service; setting is the name of the setting",
+  "placeholders": {
+   "setting": {
+    "type": "String",
+    "description": "the name of the setting, as the settings show it"
+   }
+  }
+ },
+ "sessionRoomHireInvoiceFailed": "No se pudo emitir la factura. Inténtelo de nuevo.",
+ "@sessionRoomHireInvoiceFailed": {
+  "description": "the invoice of a hired room was not made"
+ },
+ "sessionRoomHireInvoiceLost": "Aún no se sabe si se emitió la factura. Pulse otra vez «Facturar ahora»: nunca se emite dos veces.",
+ "@sessionRoomHireInvoiceLost": {
+  "description": "the answer about the invoice of a hired room never came"
  }
 }

@@ -45222,6 +45222,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Cancelling is free until the reservation starts.';
 
   @override
+  String get sessionRoomHireHeldCurrency =>
+      'The price was agreed in another currency than the business invoices in now. Set the currency of the business back, then invoice.';
+
+  @override
+  String get sessionRoomHireHeldCustomer =>
+      'No customer is chosen for this practitioner. Choose the customer above, then invoice.';
+
+  @override
+  String sessionRoomHireHeldService(String setting) {
+    return 'No service is chosen that room hire is invoiced as. Choose it in the settings under “$setting”, then invoice.';
+  }
+
+  @override
   String get sessionRoomHireHidden =>
       'A price applies. The practitioner and whoever may see the finances read it.';
 
@@ -45239,8 +45252,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sessionRoomHireInvoiceFailed =>
+      'The invoice could not be made. Try again.';
+
+  @override
   String get sessionRoomHireInvoiceHeld =>
       'The invoice waits: something is missing that the business has to complete.';
+
+  @override
+  String get sessionRoomHireInvoiceLost =>
+      'It is not known yet whether the invoice was made. Press “Invoice now” again: it is never made twice.';
+
+  @override
+  String get sessionRoomHireInvoiceNow => 'Invoice now';
+
+  @override
+  String get sessionRoomHireInvoiceNowHint =>
+      'Makes the invoice of this reservation at once.';
+
+  @override
+  String get sessionRoomHireInvoiceOpen => 'Open the invoice';
 
   @override
   String sessionRoomHireLateNow(String percent) {

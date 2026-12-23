@@ -6,6 +6,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/space_rental.dart' show PriceLineMode;
 import '../../money/presentation/rental/rental_words.dart' show priceUnitLabel;
+import '../../money/presentation/standalone/standalone_missing_text.dart' show standaloneMissingSentence;
 import '../domain/session_room_hire.dart';
 import '../domain/session_room_reservations.dart';
 
@@ -50,6 +51,14 @@ List<String> roomHireChargeLines(AppLocalizations l10n, AppFormat format, RoomHi
     },
   ];
 }
+
+/// What holds the invoice of a hire back and how it is put right, from the [facts] the server names (comma-separated).
+String roomHireHeldWords(AppLocalizations l10n, String facts) => switch (facts) {
+  'unknown_subject' => l10n.sessionRoomHireHeldCustomer,
+  'currency' => l10n.sessionRoomHireHeldCurrency,
+  'no_hire_service' => l10n.sessionRoomHireHeldService(l10n.settingLabelSessionsRoomHireService),
+  _ => standaloneMissingSentence(l10n, facts.split(',')),
+};
 
 /// What cancelling costs the practitioner who reads [record] of their own reservation [details]; null for one that never
 /// had a price.

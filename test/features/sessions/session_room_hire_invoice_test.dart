@@ -1,12 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The hire of a room finished by whoever issues invoices, in the details of the reservation: they choose the customer who
-// pays, with neither the services nor the finances in their hands. Nothing of it is shown without that right. On a phone
+// pays, with neither the services nor the finances in their hands, and make the invoice at once. Asked twice, or after a lost
+// answer, there is still one invoice; what holds it back is said. Nothing of it is shown without that right. On a phone
 // (390) and at the desk (1440).
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
+import 'package:deskilo/core/demo/seed/demo_room_hire_invoice.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart' show workspaceLocationOf;
 import 'package:deskilo/features/money/domain/billing_customer.dart';
@@ -25,6 +29,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../helpers/mock_providers.dart';
@@ -37,6 +42,9 @@ const RoomCaller _ada = (manages: true, reserves: false, practitionerId: null);
 
 const _invoices = {WorkspacePermission.issueInvoices};
 const _manages = {WorkspacePermission.viewRoster, WorkspacePermission.manageServices};
+
+/// Emil's hire goes on the invoices of Brandt Yoga.
+const _linked = {'emil': 'c-yoga'};
 
 final _berlin = workspaceLocationOf('Europe/Berlin');
 
@@ -93,8 +101,30 @@ class _Business {
       lines: (_) async => const [],
       rules: (_) => (currency: currency, lateSharePercent: 50, cancelHours: 0, location: _berlin, hasService: hasService),
       now: () => kTestNow,
+      issue: (ws, {required memberId, required roomId, required terms, required charge, required requestId}) async {
+        requests.add(requestId);
+        if (lacks case final facts?) {
+          throw PostgrestException(message: 'invoice_essentials_missing', code: DkCode.dki01, details: facts);
+        }
+        await gate?.future;
+        final issued = await demoRoomHireIssuer(money, name: 'Room hire', rooms: const {'t': 'Treatment room'})(ws,
+            memberId: memberId, roomId: roomId, terms: terms, charge: charge, requestId: requestId);
+        if (losesAnswer) {
+          losesAnswer = false;
+          throw TimeoutException('the answer never came');
+        }
+        return issued;
+      },
     );
   }
+
+  final money = DemoMoney(clock: () => kTestNow)..invoices.clear();
+
+  /// The request ids sent, whether the next answer is lost, what the invoice itself lacks, and what an answer waits for.
+  final requests = <String>[];
+  bool losesAnswer = false;
+  String? lacks;
+  Completer<void>? gate;
 
   final RoomCaller caller;
   final DateTime startsAt;
@@ -123,6 +153,7 @@ Future<void> _open(WidgetTester tester, _Business business, Size size, Set<Works
   await tester.pumpWidget(ProviderScope(
     overrides: [
       ...standardTestOverrides(
+        money: business.money,
         sessionRoomReservations: business.port,
         sessionResources: InMemorySessionResources(offered: (_, _) async => true, practitioners: const {
           'ws-1': [SessionPractitioner(id: 'emil', displayName: 'Emil Brandt')],
@@ -159,6 +190,87 @@ void main() {
         expect(business.store.customers, {'emil': 'c-yoga'});
         expect(tester.widget<Text>(_key('room-hire-customer-state')).data, 'Brandt Yoga');
         expect(tester.takeException(), isNull);
+      });
+
+      for (final finance in const [true, false]) {
+        testWidgets('invoiced now, the number stands there and opens the invoice, finances read: $finance', (tester) async {
+          final business = _Business(_ada, finance: finance, customers: _linked);
+          await _open(tester, business, size,
+              {..._manages, ..._invoices, if (finance) WorkspacePermission.viewFinances});
+          await _tap(tester, _key('room-hold-invoice-now'));
+          final invoice = business.money.invoices.single;
+          expect((invoice.memberId, invoice.totalCents), ('c-yoga', 5400));
+          expect(find.text('On invoice ${invoice.number}'), findsOneWidget);
+          expect(_key('room-hold-invoice-now'), findsNothing);
+          await _tap(tester, _key('room-hold-invoice-open'));
+          expect(_key('room-hold-sheet'), findsNothing);
+          final router = GoRouter.of(tester.element(find.byType(Scaffold).last));
+          expect(router.state.uri.path, Routes.invoice(invoice.id));
+          expect(tester.takeException(), isNull);
+        });
+      }
+
+      testWidgets('a second tap while it is made sends nothing more', (tester) async {
+        final business = _Business(_emil, customers: _linked)..gate = Completer<void>();
+        await _open(tester, business, size, _invoices);
+        await tester.ensureVisible(_key('room-hold-invoice-now'));
+        await tester.pumpAndSettle();
+        await tester.tap(_key('room-hold-invoice-now'));
+        await tester.pump();
+        await tester.tap(_key('room-hold-invoice-now'));
+        await tester.pump();
+        business.gate!.complete();
+        await tester.pumpAndSettle();
+        expect(business.requests, hasLength(1));
+        expect(business.money.invoices, hasLength(1));
+      });
+
+      testWidgets('a lost answer is looked for, and asking again makes no second invoice', (tester) async {
+        final business = _Business(_emil, customers: _linked)..losesAnswer = true;
+        await _open(tester, business, size, _invoices);
+        await _tap(tester, _key('room-hold-invoice-now'));
+        // left without looking: the way back is the same request
+        await _tap(tester, _key('invoice-action-unknown-close'));
+        expect(find.textContaining('never made twice'), findsOneWidget);
+        business.losesAnswer = true;
+        await _tap(tester, _key('room-hold-invoice-now'));
+        expect(business.requests.toSet(), hasLength(1));
+        await _tap(tester, _key('invoice-action-check-again'));
+        expect(business.money.invoices, hasLength(1));
+        expect(find.text('On invoice ${business.money.invoices.single.number}'), findsOneWidget);
+        expect(_key('room-hold-invoice-now'), findsNothing);
+      });
+
+      testWidgets('what holds the invoice back is said, and once put right it is made', (tester) async {
+        final business = _Business(_emil);
+        await _open(tester, business, size, _invoices);
+        Future<void> says(String words) async {
+          await _tap(tester, _key('room-hold-invoice-now'));
+          expect(tester.widget<Text>(_key('room-hold-invoice-problem')).data, contains(words));
+          expect(business.money.invoices, isEmpty);
+        }
+
+        await says('Choose the customer above');
+        business.store.customers.addAll(_linked);
+        business.currency = 'GBP';
+        await says('Set the currency of the business back');
+        business
+          ..currency = 'EUR'
+          ..hasService = false;
+        await says('Room hire: service on the invoice');
+        business
+          ..hasService = true
+          ..lacks = 'due_on';
+        await says('the due date');
+        business.lacks = null;
+        await _tap(tester, _key('room-hold-invoice-now'));
+        expect(business.money.invoices, hasLength(1));
+      });
+
+      testWidgets('before the room was used there is no invoice to make', (tester) async {
+        await _open(tester, _Business(_emil, days: 1, customers: _linked), size, _invoices);
+        expect(_key('room-hire-customer-emil'), findsOneWidget);
+        expect(_key('room-hold-invoice-now'), findsNothing);
       });
 
       testWidgets('without the right nothing of the invoice is offered', (tester) async {

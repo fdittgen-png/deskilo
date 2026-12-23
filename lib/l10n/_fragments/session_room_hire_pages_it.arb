@@ -257,5 +257,43 @@
     "description": "the day and the hours, already formatted"
    }
   }
+ },
+ "sessionRoomHireInvoiceNow": "Fattura ora",
+ "@sessionRoomHireInvoiceNow": {
+  "description": "button: make the invoice of a hired room at once"
+ },
+ "sessionRoomHireInvoiceNowHint": "Emette subito la fattura di questa prenotazione.",
+ "@sessionRoomHireInvoiceNowHint": {
+  "description": "what the button Invoice now does"
+ },
+ "sessionRoomHireInvoiceOpen": "Apri la fattura",
+ "@sessionRoomHireInvoiceOpen": {
+  "description": "button: open the invoice a hired room is on"
+ },
+ "sessionRoomHireHeldCustomer": "Per questa persona non è scelto alcun cliente. Scelga il cliente qui sopra, poi fatturi.",
+ "@sessionRoomHireHeldCustomer": {
+  "description": "the invoice of a hired room is held back: nobody to invoice it to"
+ },
+ "sessionRoomHireHeldCurrency": "Il prezzo è stato concordato in una valuta diversa da quella in cui l’attività fattura ora. Ripristini la valuta dell’attività, poi fatturi.",
+ "@sessionRoomHireHeldCurrency": {
+  "description": "the invoice of a hired room is held back: its price is in another currency"
+ },
+ "sessionRoomHireHeldService": "Non è scelto il servizio con cui si fattura l’affitto delle sale. Lo scelga nelle impostazioni, in «{setting}», poi fatturi.",
+ "@sessionRoomHireHeldService": {
+  "description": "the invoice of a hired room is held back: no service; setting is the name of the setting",
+  "placeholders": {
+   "setting": {
+    "type": "String",
+    "description": "the name of the setting, as the settings show it"
+   }
+  }
+ },
+ "sessionRoomHireInvoiceFailed": "Non è stato possibile emettere la fattura. Riprovi.",
+ "@sessionRoomHireInvoiceFailed": {
+  "description": "the invoice of a hired room was not made"
+ },
+ "sessionRoomHireInvoiceLost": "Non si sa ancora se la fattura è stata emessa. Prema di nuovo «Fattura ora»: non viene mai emessa due volte.",
+ "@sessionRoomHireInvoiceLost": {
+  "description": "the answer about the invoice of a hired room never came"
  }
 }
