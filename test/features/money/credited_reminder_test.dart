@@ -59,7 +59,6 @@ InvoiceJourney _journey(Iterable<Invoice> all) => InvoiceJourney.of(
   reminder: null,
   rules: _rules,
   at: (now: _late, today: _day(_late)),
-  dayOf: _day,
   facts: withCredits(journeyFactsOf(_invoice120, null, const []), all),
 );
 

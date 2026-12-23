@@ -323,15 +323,14 @@ class InvoiceJourney {
     };
   }
 
-  /// Reads where [invoice] stands. [dayOf] turns an instant into the
-  /// business's calendar day; the last reminder is counted from that day.
+  /// Reads where [invoice] stands. The `last` of [reminder] is the business's
+  /// calendar day of the last reminder ([reminderOnDay]), not its instant.
   static InvoiceJourney of({
     required Invoice invoice,
     required InvoiceMatch? match,
     required ({int count, DateTime last})? reminder,
     required DunningRules rules,
     required BusinessMoment at,
-    required DateTime Function(DateTime instant) dayOf,
     InvoiceJourneyFacts facts = noJourneyFacts,
     String replacedByNumber = '',
   }) {
@@ -365,10 +364,8 @@ class InvoiceJourney {
       move: move,
       settled: settled,
       remainingCents: settled ? 0 : remaining,
-      // #1231 — the payment term is a CALENDAR promise: thirty days
-      // from this moment, at this moment. A Duration loses or gains an
-      // hour across a clock change, and this date is printed on the
-      // document and starts the dunning clock.
+      // #1231 — the payment term is a CALENDAR promise: a Duration loses or gains an hour across a
+      // clock change, and this date is printed on the document and starts the dunning clock.
       dueOn: due.dueOn,
       daysToTerm: due.daysToTerm,
       reminderDue: remaining > 0 &&
@@ -379,7 +376,7 @@ class InvoiceJourney {
               dueOn: invoice.dueOn,
               issuedAt: invoice.issuedAt,
               reminderCount: count,
-              lastReminderOn: reminder == null ? null : dayOf(reminder.last),
+              lastReminderOn: reminder?.last,
               rules: rules,
               at: at,
             )
@@ -421,3 +418,12 @@ int invoiceRemainingCents(
   Iterable<Invoice> all = const [],
   Map<String, InvoiceMatch> matches = const {},
 }) => invoiceBalanceOf(invoice, match, all: all, matches: matches).remainingCents;
+
+/// [reminder] with the instant its last one was sent at as the business's
+/// calendar day, by [dayOf]: the next level counts from that day.
+({int count, DateTime last})? reminderOnDay(
+  ({int count, DateTime last})? reminder,
+  DateTime Function(DateTime instant) dayOf,
+) => reminder == null
+    ? null
+    : (count: reminder.count, last: dayOf(reminder.last));

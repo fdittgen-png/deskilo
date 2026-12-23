@@ -6,6 +6,7 @@
 import 'package:deskilo/core/time/business_day.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/presentation/invoice_journey.dart';
+import 'package:deskilo/features/money/presentation/invoicing/receivables_adapter.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -109,14 +110,15 @@ void main() {
     /// read on the calendar of [zone].
     int? level(String zone, DateTime sent, DateTime now) {
       DateTime dayOf(DateTime instant) => businessTodayAt(instant, zone).date!;
-      return InvoiceJourney.of(
-        invoice: Invoice.fromRow(_row(const {'invoice_maturities': {'due_on': '2026-10-01', 'basis': 'document_term'}})),
-        match: null,
-        reminder: (count: 1, last: sent),
-        rules: const DunningRules(betweenDays: 14),
-        at: (now: now, today: dayOf(now)),
+      return ReceivablesReader(
+        matches: const {},
+        reminders: {'i1': (count: 1, last: sent)},
+        rules: DunningRules.defaults,
+        now: now,
         dayOf: dayOf,
-      ).reminderDue;
+      ).read([
+        Invoice.fromRow(_row(const {'invoice_maturities': {'due_on': '2026-10-01', 'basis': 'document_term'}})),
+      ]).single.reminderDueLevel;
     }
 
     for (final zone in ['Europe/Zurich', 'America/Los_Angeles']) {

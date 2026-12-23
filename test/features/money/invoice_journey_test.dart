@@ -109,7 +109,6 @@ InvoiceJourney _journey(
       reminder: reminder,
       rules: _rules,
       at: (now: now ?? kTestNow, today: _day(now ?? kTestNow)),
-      dayOf: _day,
       facts: journeyFactsOf(invoice, match, events, memberHasLogin: memberHasLogin),
       replacedByNumber: replacedBy,
     );
