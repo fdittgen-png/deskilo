@@ -13,5 +13,13 @@
   "billInvoicedSeparatelyHint": "Ces montants figurent sur une facture à part. Ils ne font pas partie du solde de ce mois.",
   "billOnInvoiceNumber": "Sur la facture {number}",
   "rentalCancelledOnInvoice": "Annulée, sur la facture {number}",
-  "rentalsCancelledUnread": "Les locations annulées qui figurent encore sur une facture n’ont pas pu être lues."
+  "rentalsCancelledUnread": "Les locations annulées qui figurent encore sur une facture n’ont pas pu être lues.",
+  "rentalsDueCount": "{count, plural, one{{count} location} other{{count} locations}}",
+  "rentalsDueWithVat": "{amount} TVA comprise",
+  "rentalsDueInvoice": "Facturer",
+  "invoicingSourceRentals": "Le relevé des locations à facturer",
+  "invoicingSummaryUnread": "lecture incomplète",
+  "rentOutAndInvoice": "Louer et facturer",
+  "attentionInvoiceRentals": "{count, plural, one{Facturer les locations de {count} client} other{Facturer les locations de {count} clients}}",
+  "attentionRentalsUnread": "Les locations à facturer n’ont pas pu être lues"
 }

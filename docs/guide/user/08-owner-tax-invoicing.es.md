@@ -957,6 +957,7 @@ Abre la facturación y ve lo que le deben, lo que queda por hacer y las facturas
 
 **Conviene saber**
 
+- Un cliente con alquileres hasta hoy que no están en ninguna factura tiene su propia entrada en **Pendiente**: su nombre, el número de alquileres, el importe y **Facturar**. El botón abre una factura nueva con esos alquileres; la página del cliente muestra la misma línea. Las fechas posteriores de un alquiler repetido esperan hasta que llega su día.
 - Una nota de crédito que la empresa debe nunca cuenta como lo que le deben: espera en **Pagar reembolsos**.
 - Cada estado es una palabra además de un color: **Vence hoy**, **Pago recibido · por conciliar**, **Esperando la confirmación del cliente**, **En pausa**.
 - Sus propias facturas están en sus finanzas, en **Mis propias facturas**.

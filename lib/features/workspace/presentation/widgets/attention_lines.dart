@@ -375,7 +375,9 @@ const _yourParts = {
 
 /// The sentence of a row saying that [part] could not be read.
 String _unreadTitle(AppLocalizations l10n, String part) =>
-    _moneyParts.contains(part)
+    part == 'rentals'
+        ? l10n.attentionRentalsUnread
+        : _moneyParts.contains(part)
         ? l10n.attentionUnreadMoney(part)
         : _workParts.contains(part)
         ? l10n.attentionUnreadWork(part)
@@ -395,6 +397,7 @@ String _invoicingTodoTitle(AppLocalizations l10n, Attention item) =>
       'issueDrafts' => l10n.attentionIssueDrafts(item.count),
       'keepOriginals' => l10n.attentionKeepOriginals(item.count),
       'creditNotes' => l10n.attentionIssueCreditNotes(item.count),
+      'rentals' => l10n.attentionInvoiceRentals(item.count),
       // A kind this build does not word still names where it is done.
       _ => l10n.featureInvoicing,
     };

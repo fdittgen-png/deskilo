@@ -425,6 +425,7 @@ class FakeRentalSeriesRepository extends FakeSpaceRentalRepository implements Re
       );
     }
     var amount = 0;
+    final reservations = <RentalSeriesDateBooked>[];
     for (final (i, w) in free.indexed) {
       final rented = await rent(ask.workspaceId, (
         requestId: '$requestId/$i',
@@ -436,9 +437,11 @@ class FakeRentalSeriesRepository extends FakeSpaceRentalRepository implements Re
         units: ask.units,
       ));
       amount += rented.amountCents;
+      reservations.add((reservationId: rented.reservationId, startsAt: w.startsAt));
     }
     final answer = (
       booked: free.length,
+      reservations: reservations,
       taken: [
         for (final w in windows)
           if (!free.contains(w)) w.day,

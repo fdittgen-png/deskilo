@@ -13,5 +13,13 @@
   "billInvoicedSeparatelyHint": "Diese Beträge stehen auf einer eigenen Rechnung. Sie gehören nicht zum Saldo dieses Monats.",
   "billOnInvoiceNumber": "Auf Rechnung {number}",
   "rentalCancelledOnInvoice": "Storniert, auf Rechnung {number}",
-  "rentalsCancelledUnread": "Die stornierten Vermietungen, die noch auf einer Rechnung stehen, konnten nicht gelesen werden."
+  "rentalsCancelledUnread": "Die stornierten Vermietungen, die noch auf einer Rechnung stehen, konnten nicht gelesen werden.",
+  "rentalsDueCount": "{count, plural, one{{count} Vermietung} other{{count} Vermietungen}}",
+  "rentalsDueWithVat": "{amount} inkl. MwSt.",
+  "rentalsDueInvoice": "Abrechnen",
+  "invoicingSourceRentals": "Die Liste der abzurechnenden Vermietungen",
+  "invoicingSummaryUnread": "nicht alles gelesen",
+  "rentOutAndInvoice": "Vermieten und abrechnen",
+  "attentionInvoiceRentals": "{count, plural, one{Die Vermietungen von {count} Kunden abrechnen} other{Die Vermietungen von {count} Kunden abrechnen}}",
+  "attentionRentalsUnread": "Die abzurechnenden Vermietungen konnten nicht gelesen werden"
 }

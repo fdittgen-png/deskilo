@@ -3118,7 +3118,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>Choisissez le <strong>Client</strong>, ou touchez <strong>Nouveau client</strong> pour en ajouter un, et l’<strong>Espace à louer</strong> : un espace, un étage ou un site entier. La liste montre ce qui a un tarif ; <strong>Afficher les espaces sans tarif</strong> montre le reste.</li>
 <li>Choisissez le <strong>Jour</strong>, <strong>De</strong> et <strong>Jusqu'à</strong> ; ou sous <strong>Durée</strong> une unité et son nombre, par exemple 1 mois. Le formulaire montre l’horaire et le prix avec sa TVA, par exemple « 2 × heure · 24,00 € = 48,00 € TVA 20 % comprise (HT 40,00 €) ».</li>
 <li>Pour louer l’espace de nouveau chaque semaine ou chaque mois, choisissez <strong>Chaque semaine</strong> ou <strong>Chaque mois</strong> sous <strong>Se répète</strong>, et le <strong>Dernier jour</strong>. Le formulaire nomme les dates déjà prises, par exemple « 3 dates sur 24 sont prises : … », et montre le prix des autres ensemble.</li>
-<li>Touchez <strong>Louer</strong>.</li>
+<li>Touchez <strong>Louer</strong>. Avec <strong>Louer et facturer</strong>, l’espace est loué de la même façon, puis une nouvelle facture s’ouvre pour ce client avec la location.</li>
 </ol>
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
@@ -3130,6 +3130,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>Un espace situé à un étage que vous louez à quelqu’un d’autre est réservé aux membres et ne peut pas être loué à un client. Quand aucun bail actif n’est enregistré, la tâche le dit ; qui peut gérer les locaux loués poursuit avec <strong>Enregistrer le bail</strong>, ou avec <strong>Cet étage est à nous</strong> pour indiquer que l’étage est le vôtre, ce qui rend l’espace louable.</li>
 <li>Une location répétée compte 60 dates au plus. Chacune garde son heure et est une réservation facturée à part : en annuler une laisse les autres. Un mois sans ce jour prend son dernier jour.</li>
 <li>Seules les dates déjà prises sont laissées de côté. Si une date est refusée pour une autre raison, par exemple un tarif manquant, aucune date n’est réservée et le formulaire la nomme. Un site entier ne se répète pas.</li>
+<li>Avec <strong>Louer et facturer</strong>, la facture d’une location répétée prend les dates du mois de la première. Les dates suivantes attendent : une fois leur jour venu, le client figure sous <strong>À faire</strong> dans la <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Facturation</a>.</li>
 <li><strong>Locations à venir</strong> montre les espaces loués à partir de maintenant ; touchez-en une pour l’annuler. Pour une autre heure ou un autre espace, annulez-la et louez de nouveau l’espace. <strong>Nous prenons en location</strong>, sur la même page, réunit ce que vous louez à d’autres : le bail des locaux et les étages loués.</li>
 </ul>
 </div></article><article class="section" id="user.space.editor.seat" data-roles="owner admin"><header><h3>Configurer une place <a class="permalink" href="#user.space.editor.seat" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propriétaire</span><span class="role role-admin">Administrateur·rice</span></div></header><div class="body"><p>Vous voulez qu'une place indique de quel côté la chaise est tournée, ce qui l'accompagne et quand elle est hors service.</p>
@@ -5455,6 +5456,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 </ol>
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
+<li>Un client dont des locations jusqu’à aujourd’hui ne sont sur aucune facture a sa propre entrée sous <strong>À faire</strong> : son nom, le nombre de locations, le montant et <strong>Facturer</strong>. Le bouton ouvre une nouvelle facture avec ces locations ; la page du client montre la même ligne. Les dates suivantes d’une location répétée attendent que leur jour soit venu.</li>
 <li>Un avoir que l'entreprise doit n'est jamais compté dans ce qu'on vous doit : il attend dans <strong>Rembourser les avoirs</strong>.</li>
 <li>Chaque statut est un mot autant qu'une couleur : <strong>Échéance aujourd’hui</strong>, <strong>Paiement reçu · à rapprocher</strong>, <strong>En attente de la confirmation du client</strong>, <strong>Suspendue</strong>.</li>
 <li>Vos propres factures sont dans vos finances, sous <strong>Mes propres factures</strong>.</li>

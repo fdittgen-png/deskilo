@@ -46,6 +46,10 @@ export 'scoped_form_sheet.dart';
 /// under it. What [AppFormSheet.validate] returns; empty = valid.
 typedef FieldErrors = Map<String, String>;
 
+/// A second way to submit a form: its button beside the primary one, and what it does after the same checks. It answers as
+/// the primary action does: null when done, or why not.
+typedef FormAlternative = ({String label, Key key, Future<String?> Function() onSubmit});
+
 /// The [FieldErrors] of the enclosing form, for the [AppTextField]s
 /// inside it; [onEdit] clears a field's error as soon as it is edited.
 class FormErrorsScope extends InheritedWidget {
@@ -173,6 +177,7 @@ class AppFormSheet extends StatefulWidget {
     this.validate,
     this.submitKey,
     this.submitWaits = false,
+    this.alternative,
     this.errorKey = const ValueKey('form-sheet-error'),
     this.onDispose,
     this.summary,
@@ -202,6 +207,9 @@ class AppFormSheet extends StatefulWidget {
   final bool submitWaits;
   final Future<String?> Function() onSubmit;
 
+  /// The second way to submit; null: there is only the primary one.
+  final FormAlternative? alternative;
+
   /// The per-field check, run before [onSubmit]; empty = valid.
   final FieldErrors Function()? validate;
 
@@ -222,6 +230,9 @@ class AppFormSheet extends StatefulWidget {
 
 class _AppFormSheetState extends State<AppFormSheet> {
   bool _saving = false;
+
+  /// Whether what is running is the second way to submit: its button then shows the progress.
+  bool _alternativeRuns = false;
   String? _problem;
   FieldErrors _fieldErrors = const {};
   final Map<String, FocusNode> _focus = {};
@@ -254,7 +265,8 @@ class _AppFormSheetState extends State<AppFormSheet> {
   // content-fit: the most of the room above the keyboard the pinned part takes; more than that scrolls inside it
   static const double _pinnedShare = 0.4;
 
-  Future<void> _submit() async {
+  /// Checks the form and submits it, by its second way when [alternative].
+  Future<void> _submit({bool alternative = false}) async {
     if (_saving || widget.submitWaits || widget.submitLabel == null) return;
     // A value still being typed is taken before the rules read the fields.
     _form.currentState?.save();
@@ -266,9 +278,14 @@ class _AppFormSheetState extends State<AppFormSheet> {
     setState(() {
       _fieldErrors = const {};
       _saving = true;
+      _alternativeRuns = alternative;
       _problem = null;
     });
-    final problem = await guardSubmit(context, widget.onSubmit, form: widget.title);
+    final problem = await guardSubmit(
+      context,
+      alternative ? widget.alternative!.onSubmit : widget.onSubmit,
+      form: widget.title,
+    );
     if (!mounted) return;
     if (problem == null) {
       TaskSession.maybeOf(context)?.completed();
@@ -309,6 +326,14 @@ class _AppFormSheetState extends State<AppFormSheet> {
     TaskSession.maybeOf(context)?.markChanged();
     setState(() {});
   }
+
+  /// What a button that submits shows: its [label], or the progress while it works, which keeps the button's name.
+  Widget _submitChild(String label, {required bool runs}) => runs
+      ? SizedBox.square(
+          dimension: 18,
+          child: CircularProgressIndicator(strokeWidth: 2, semanticsLabel: label),
+        )
+      : Text(label);
 
   @override
   Widget build(BuildContext context) =>
@@ -412,19 +437,15 @@ class _AppFormSheetState extends State<AppFormSheet> {
                         MaterialLocalizations.of(context).cancelButtonLabel,
                       ),
                     ),
+                    if (widget.alternative case final other?) FilledButton.tonal(
+                      key: other.key,
+                      onPressed: _saving || widget.submitWaits ? null : () => _submit(alternative: true),
+                      child: _submitChild(other.label, runs: _saving && _alternativeRuns),
+                    ),
                     if (widget.submitLabel case final label?) FilledButton(
                       key: widget.submitKey,
                       onPressed: _saving || widget.submitWaits ? null : _submit,
-                      child: _saving
-                          ? SizedBox.square(
-                              dimension: 18,
-                              // the button keeps its name while it works
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                semanticsLabel: widget.submitLabel,
-                              ),
-                            )
-                          : Text(label),
+                      child: _submitChild(label, runs: _saving && !_alternativeRuns),
                     ),
                   ],
                 ),

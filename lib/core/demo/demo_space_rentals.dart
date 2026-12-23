@@ -206,8 +206,11 @@ class _HomeRentals extends FakeRentalSeriesRepository implements SiteRentalRepos
   final DemoFixture fixture;
   final _completed = <String, SiteRental>{};
 
+  /// The reservations each site rental made, by its request: a retry is answered with the same ones.
+  final _reservationsOf = <String, List<String>>{};
+
   @override
-  Future<void> rentSite(SiteRental ask) async {
+  Future<List<String>> rentSite(SiteRental ask) async {
     final targets = await fixture.floorPlan.fetchTargetLevels(ask.workspaceId);
     final quotes = <String, RentalQuote>{};
     for (final id in ask.prices.keys) {
@@ -218,14 +221,16 @@ class _HomeRentals extends FakeRentalSeriesRepository implements SiteRentalRepos
     // batch, and even a refusal on the last floor leaves no earlier booking.
     final site = _siteOf(ask);
     if (_completed[ask.requestId] case final previous?) {
-      if (_sameAsk(previous, ask)) return;
+      if (_sameAsk(previous, ask)) return _reservationsOf[ask.requestId]!;
       throw rentalRequestUsed;
     }
     final floors = _floorsOf(ask, site);
     for (final id in floors) {
       _refuseFloor(ask, id, quotes[id]?.amountMinor, targets);
     }
-    _record(ask, _book(ask, floors), quotes);
+    final bookings = _book(ask, floors);
+    _record(ask, bookings, quotes);
+    return _reservationsOf[ask.requestId] = [...bookings.values];
   }
 
   /// Whether [b] asks exactly what [a] asked: the same request id again is answered, never booked twice.
