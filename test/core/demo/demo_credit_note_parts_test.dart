@@ -3,9 +3,14 @@
 // The demo pays a credit note back as the server does: whole or in parts, or kept as credit for the next invoice, with
 // the same refusals, one act per request id, and a second person where the business wants one.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/decision_effects.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
+import 'package:deskilo/core/demo/data/money/demo_book_matches.dart';
+import 'package:deskilo/core/demo/data/reservation_repository.dart';
+import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/validation/pending_validation.dart';
+import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -95,5 +100,84 @@ void main() {
     final receipt = await money.invoiceQueries.invoiceCommandOutcome(workspaceId: note.workspaceId, requestId: 'a');
     expect(receipt.state, CommandReceiptState.pending);
     await expectLater(pay('b', cents: 1000), refused(DkCode.dki06));
+  });
+
+  group('the decision of the second person', () {
+    late FakeEventRepository events;
+
+    setUp(() {
+      events = money.eventRepository!;
+      wireDecisionEffects(
+        events,
+        reservations: FakeReservationRepository(),
+        workspaces: FakeWorkspaceRepository.withWorkspace(),
+        money: money,
+        now: () => today,
+      );
+    });
+
+    Future<void> asked(String request, {int? cents, RefundWay? way}) =>
+        expectLater(pay(request, cents: cents, day: today, way: way), throwsA(isA<PendingValidationException>()));
+    WorkspaceEvent open() => events.events.singleWhere((e) => e.isPending);
+
+    test('approved, a payout is paid as it was asked for', () async {
+      money.refundPolicyConfigured = true;
+      await asked('a', cents: 1000, way: RefundWay.cash);
+      await events.respond(open().id, accept: true);
+      final part = money.creditNoteRefundsStore[note.id]!.single;
+      expect((part.amountCents, part.way, part.pending), (1000, RefundWay.cash, false));
+      expect((due(), money.ledger.last.category), (2000, LedgerCategory.refund));
+    });
+
+    test('refused, nothing is paid and the amount can be paid back again', () async {
+      money.refundPolicyConfigured = true;
+      final entries = money.ledger.length;
+      await asked('a', cents: 1000);
+      await events.respond(open().id, accept: false);
+      expect((due(), money.ledger.length, money.creditNoteRefundsStore.length), (3000, entries, 0));
+      await asked('b', cents: 3000);
+      await events.respond(open().id, accept: true);
+      expect(due(), 0);
+    });
+
+    test('a part that waits as a payment counts once it is approved', () async {
+      money.matchPolicyConfigured = true;
+      await pay('a', cents: 1000, day: today, way: RefundWay.transfer);
+      expect(money.invoiceMatchesStore[note.id]!.pending, isTrue);
+      await events.respond(open().id, accept: true);
+      expect((due(), money.invoiceMatchesStore[note.id]!.paidCents), (2000, 1000));
+      // a further part waits beside the sum that stands
+      await pay('b', cents: 2000, day: today, way: RefundWay.credit);
+      expect(due(), 2000);
+      await events.respond(open().id, accept: true);
+      expect((due(), money.invoiceMatchesStore[note.id]!.paidCents), (0, 3000));
+      expect(money.ledger.last.kind, LedgerKind.credit);
+    });
+
+    test('a part that waits as a payment goes when it is refused', () async {
+      money.matchPolicyConfigured = true;
+      await pay('a', cents: 1000, day: today, way: RefundWay.transfer);
+      await events.respond(open().id, accept: false);
+      expect((due(), money.invoiceMatchesStore.length, money.creditNoteRefundsStore[note.id]!.length), (3000, 0, 0));
+      await pay('b', cents: 1000, day: today, way: RefundWay.transfer);
+      expect(open().payload['amount_cents'], 1000);
+    });
+  });
+
+  test('the books of the Demo read the parts and what a kept credit paid', () async {
+    final next = note.copyWith(id: 'next', totalCents: 5000);
+    money.invoices.add(next);
+    await pay('a', cents: 1000, day: today, way: RefundWay.cash);
+    await pay('b', cents: 2000, day: today, way: RefundWay.credit);
+    await money.invoiceCommands.matchInvoice(
+      invoiceId: next.id,
+      paymentLedgerId: money.ledger.last.id,
+      resolution: MatchResolution.underAccepted,
+      note: 'the rest follows',
+    );
+    final books = demoBookMatches(money);
+    expect([for (final p in moneyMovesOf(note, books[note.id])) (p.cents, p.out)], [(1000, true)]);
+    expect((books[next.id]!.paidCents, books[next.id]!.keptCreditCents), (2000, 2000));
+    expect(moneyMovesOf(next, books[next.id]), isEmpty);
   });
 }

@@ -7,6 +7,8 @@
 // approved join left the member waiting, an approved expense was never
 // credited. An accepted request for extra half-days records the month's
 // extension (#4843), which the statement and what the member holds count.
+// A payout of a credit note is paid when it is approved, and can be asked
+// for again when it is refused.
 // A decided price deal applies or ends, and one taken back ends (0137).
 // Effects the Demo does not hold a store for stay the request's status,
 // named in the audit.
@@ -19,6 +21,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'demo_money.dart';
 import 'event_repository.dart';
+import 'money/demo_credit_note_refund.dart';
 import 'reservation_repository.dart';
 import 'workspace_repository.dart';
 
@@ -83,6 +86,7 @@ void wireDecisionEffects(
   // a proposal taken back ends as a refused one does, and a payment frees the invoices it named
   events.onWithdrawn = (e) {
     endDemoDeal(e, money, accepted: false);
+    demoRefundDecided(money, e, accepted: false);
     money.claims.remove(e.id);
   };
   reservations.onCancelled = events.endBookingRequest;
@@ -91,6 +95,7 @@ void wireDecisionEffects(
 
   events.onDecided = (e, {required accepted}) async {
     endDemoDeal(e, money, accepted: accepted);
+    demoRefundDecided(money, e, accepted: accepted);
     if (!accepted) {
       // A refusal frees what the request held, and ends a waiting join.
       cancel(e.reservationId, const {ReservationStatus.reserved, ReservationStatus.checkedIn});

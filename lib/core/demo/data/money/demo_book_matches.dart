@@ -10,7 +10,7 @@ import '../demo_money.dart';
 Map<String, InvoiceMatch> demoBookMatches(DemoMoney m) => matchesWithRefunds({
   for (final MapEntry(key: id, value: match) in m.invoiceMatchesStore.entries)
     id: match.copyWith(
-      keptCreditCents: (m.invoiceMatchPaymentsStore[id] ?? const [])
+      keptCreditCents: (m.invoiceMatchPaymentsStore[id] ?? [match])
           .where((p) => !p.pending && m.keptRefundCredits.contains(p.paymentLedgerId))
           .fold(0, (sum, p) => sum + p.paidCents),
     ),
