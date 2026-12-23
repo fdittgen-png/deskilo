@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -99,7 +100,7 @@ class ReminderQueueMail {
 
   /// The business the queue is in: its invoices' (the queue lists them).
   String? get workspaceId =>
-      _ref.read(invoicesProvider).value?.firstOrNull?.workspaceId;
+      _ref.read(invoicesProvider).settled?.firstOrNull?.workspaceId;
 
   /// Reads the server's rows for [invoiceIds] again; a read that fails
   /// keeps the last rows (traced).
@@ -149,9 +150,10 @@ class ReminderQueueMail {
   ) async {
     final owed = invoiceRemainingCents(
       invoice,
-      _ref.read(invoiceMatchesProvider).value?[invoice.id],
+      _ref.read(invoiceMatchesProvider).settled?[invoice.id],
       // #4892 — less what its credit notes took off.
       all: _ref.read(invoicesProvider).requireValue,
+      matches: _ref.read(invoiceMatchesProvider).settled ?? const {}, // empty-ok: no match read, nothing paid back
     );
     final pdf = await buildReminderPdfFile(
       context,

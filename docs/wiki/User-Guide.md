@@ -2542,7 +2542,7 @@ You want to know which figure to trust once the workspace has sent you an invoic
 **Good to know**
 
 - Once a month is invoiced, the invoice decides whether it is settled. The payment that clears it usually arrives in a later month, so the month's own balance is no longer the reference.
-- A credit note reads "The workspace owes you this amount": there is nothing to pay on your side.
+- A credit note reads "The workspace owes you this amount": there is nothing to pay on your side. One that only lowered an invoice you had not fully paid says there is nothing to pay back.
 
 **See also:** [Your invoices](#your-invoices)
 
@@ -3469,6 +3469,9 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 
 - A credit note or marking erroneous. **Mark erroneous** says the invoice should never have been issued, and a replacement follows. A credit note keeps the invoice as it was and corrects part or all of it. Once an invoice has a credit note, its credit notes correct it: it can no longer also be marked erroneous, and **Cancel this invoice, issued by mistake** is no longer offered.
 - Never more than was invoiced. A line can be credited in several credit notes, but never beyond its invoiced quantity; the credit note that takes the last of a line takes exactly what is left of its amount.
+- It lowers the invoice once. What the credit note takes off is no longer asked for: not on the invoice, not in a reminder, not when a payment is matched. An invoice settled by both reads, for example, **Settled: €3,559.20 paid, €177.60 credited**, and its credit note reads **Taken off the invoice**.
+- Only what the customer paid too much is paid back. **Pay out refunds** under **To do** lists a credit note only while something is to be paid back on it, and the customer then reads **You owe** with the amount.
+- Where to find it. The filter **Credit notes** above the invoice list shows them all, each named and with an amount below zero; they lower the figure **Invoiced** of their month. Under **What happened**, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.
 - Goods come back. Goods a credit note credits return to the place they left, recorded as a customer return of the credit note, and never more than is still at the customer: goods already returned through the stock count.
 - The e-invoice cites the invoice. A credit note's electronic invoice (UBL, or the CII inside Factur-X) names the number and date of the invoice it credits. If that invoice cannot be read, the e-invoice is not made and you are told so.
 - If the answer to **Issue the credit note** does not arrive, look it up first. Until it is known, the lines stay as they were sent, and sending them again never credits twice.
@@ -4406,15 +4409,18 @@ You rent a level, an office, a table or a seat of your business to a company tha
 
 1. Switch on **Renting out spaces** (with **Billing customers**) on the features page.
 2. Open [Rental prices](https://fdittgen-png.github.io/deskilo/#/money/space-rental), under **Sales & collections** or from its card on the **Master data** page, and tap the place. **Add a price** for each line of its rate card: a **Unit**, the band of counts it covers (**From**, **To**; an empty **To** has no end), whether it is **Per unit** or **In all**, and its **Price**. For example: day 1–4 at €120 each, day from 5 at €100 each, week from 1 at €450 each.
-3. On the plan, tap the place, then **Rent out**. Pick the start, the billing customer and the **Length**: **As picked**, or a number of one unit. The task shows where the rental ends and what it is charged by which line. Tap **Rent out**.
+3. In **Rental prices**, tap **Rent out**, then **Rent out** again on the page that opens; or on the plan, tap the place, then **Rent out**. Both open the same form.
+4. Choose the **Customer**, or tap **New customer** to add one, and the **Space to rent out**: a place, a whole floor or a whole site. The list shows what has a price; **Show places without a price** shows the rest.
+5. Choose the **Day**, **From** and **Until**; or under **Length** a unit, and how many of it, for example 1 month. The form shows the time and the price with its VAT, for example “2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)”. Tap **Rent out**.
 
 **Good to know**
 
 - A table, an office or a seat without prices of its own is not priced by its parent unless you switch on **Use the prices of …** on its rate card.
-- A length is charged in its unit, by the line whose band holds the count; a rental as picked is charged the lowest total of the place's lines.
+- A length is charged in its unit, by the line whose band holds the count; a rental until a time is charged the lowest total of the place's lines.
 - The bands of one unit must not overlap; the rate card says so before it is saved.
 - The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.
-- The customer is charged on their account; cancelling the booking takes the charge back. A place without a price for that length cannot be rented out.
+- The customer is charged on their account; cancelling the booking takes the charge back. A place without a price for that length cannot be rented out: the task says so, and **Set the price** opens its rental prices.
+- A place on a floor you rent from someone else is for members only and cannot be rented to a customer. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with **Record the lease**, or with **It is our own floor** to mark the floor as yours, which makes the place rentable.
 
 <!-- anchor: user.space.editor.seat -->
 ### Set up a seat
@@ -7823,7 +7829,7 @@ You open Invoicing and see what you are owed, what to do next and every customer
 1. Open [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices).
 2. Read **Owed to you**: what is **Overdue**, what is **Not yet due**, and what was **Invoiced in** and **Received in** this month.
 3. Work down **To do**: each entry says what to do, for how many, and opens it with **Review**. When nothing is left it reads **You are all caught up.**
-4. Below, choose **Open**, **Overdue**, **To confirm** or **Paid**, and read the list by **Customers** or by **Invoices**. **Search** finds a customer or a number.
+4. Below, choose **Open**, **Overdue**, **To confirm**, **Paid** or **Credit notes**, and read the list by **Customers** or by **Invoices**. **Search** finds a customer or a number.
 5. Tap **New** for a single invoice, and **More** for **Paid and closed invoices**, **My own invoices**, **Invoice register**, **Invoice PDF template** and **How invoicing works**.
 
 **Good to know**

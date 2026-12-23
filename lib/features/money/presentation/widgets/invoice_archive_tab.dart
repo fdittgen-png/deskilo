@@ -2,7 +2,6 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -142,7 +141,8 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
     }
     final matches = ref.watch(invoiceMatchesProvider).requireValue;
     final reminders = ref.watch(invoiceRemindersProvider).requireValue;
-    final dateFormat = appFormatOf(context).dates(DateShape.date);
+    InvoiceLifecycle statusOf(Invoice invoice) =>
+        invoiceLifecycleOf(invoice, matches[invoice.id], all: invoices, matches: matches);
 
     // A correction chain, never a fork (0061): who replaced whom.
     final replacedBy = <String, String>{
@@ -165,17 +165,6 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
     // 0067 — in the hub the archive holds only CLOSED invoices: paid
     // (validated) or erroneous; open ones live on the Open tab. Members
     // (no tabs) see all of their invoices here.
-    bool closed(Invoice invoice) => switch (
-        invoiceLifecycleOf(invoice, matches[invoice.id])) {
-      // #504 — a PARTIAL payment is not closed: the remainder is owed
-      // until its validated write-off (remainderCancelled).
-      InvoiceLifecycle.paid ||
-      InvoiceLifecycle.remainderCancelled ||
-      InvoiceLifecycle.refunded ||
-      InvoiceLifecycle.erroneous =>
-        true,
-      _ => false,
-    };
     // A member's list holds the documents that concern THEM: issued, and
     // not tagged erroneous — a cancelled invoice owes nobody anything and
     // only confuses (field decision 0072). Issuers keep seeing everything
@@ -191,7 +180,7 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
       for (final invoice in invoices)
         if (!(fold && invoice.isFolded) &&
             (widget.canIssue
-                ? closed(invoice) &&
+                ? _isClosed(statusOf(invoice)) &&
                     !(_hideVoided && invoice.isVoided)
                 : !invoice.isVoided) &&
             (_filterMemberId == null ||
@@ -231,10 +220,9 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
                     context,
                     l10n,
                     invoice,
-                    match: matches[invoice.id],
+                    standing: (match: matches[invoice.id], status: statusOf(invoice)),
                     reminder: reminders[invoice.id],
                     replacedByNumber: replacedBy[invoice.id] ?? '',
-                    dateFormat: dateFormat,
                   );
                   // #837 — the archive keeps the regrouping invoice AND
                   // the invoices behind it: they are the documentation
@@ -370,13 +358,13 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
     BuildContext context,
     AppLocalizations l10n,
     Invoice invoice, {
-    required InvoiceMatch? match,
+    required ({InvoiceMatch? match, InvoiceLifecycle status}) standing,
     required ({int count, DateTime last})? reminder,
     required String replacedByNumber,
-    required DateFormat dateFormat,
   }) {
+    final (:match, :status) = standing;
+    final dateFormat = appFormatOf(context).dates(DateShape.date);
     final currency = appFormatOf(context).moneyIn(invoice.currency);
-    final status = invoiceLifecycleOf(invoice, match);
     return Card(
       child: ListTile(
         key: ValueKey('invoice-${invoice.id}'),
@@ -429,6 +417,19 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
     );
   }
 }
+
+/// Whether a document in [status] is done with. A partial payment is not: the
+/// remainder is owed until its validated write-off (remainderCancelled).
+bool _isClosed(InvoiceLifecycle status) => switch (status) {
+  InvoiceLifecycle.paid ||
+  InvoiceLifecycle.settledWithCredit ||
+  InvoiceLifecycle.credited ||
+  InvoiceLifecycle.takenOffInvoice ||
+  InvoiceLifecycle.remainderCancelled ||
+  InvoiceLifecycle.refunded ||
+  InvoiceLifecycle.erroneous => true,
+  _ => false,
+};
 
 /// Gives filters a bounded scroll area so the results remain reachable.
 class _ArchiveLayout extends StatelessWidget {

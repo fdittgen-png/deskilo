@@ -57,7 +57,7 @@ You want to know which figure to trust once the workspace has sent you an invoic
 **Good to know**
 
 - Once a month is invoiced, the invoice decides whether it is settled. The payment that clears it usually arrives in a later month, so the month's own balance is no longer the reference.
-- A credit note reads "The workspace owes you this amount": there is nothing to pay on your side.
+- A credit note reads "The workspace owes you this amount": there is nothing to pay on your side. One that only lowered an invoice you had not fully paid says there is nothing to pay back.
 
 **See also:** [Your invoices](help:user.money.invoices)
 
@@ -984,6 +984,9 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 
 - A credit note or marking erroneous. **Mark erroneous** says the invoice should never have been issued, and a replacement follows. A credit note keeps the invoice as it was and corrects part or all of it. Once an invoice has a credit note, its credit notes correct it: it can no longer also be marked erroneous, and **Cancel this invoice, issued by mistake** is no longer offered.
 - Never more than was invoiced. A line can be credited in several credit notes, but never beyond its invoiced quantity; the credit note that takes the last of a line takes exactly what is left of its amount.
+- It lowers the invoice once. What the credit note takes off is no longer asked for: not on the invoice, not in a reminder, not when a payment is matched. An invoice settled by both reads, for example, **Settled: €3,559.20 paid, €177.60 credited**, and its credit note reads **Taken off the invoice**.
+- Only what the customer paid too much is paid back. **Pay out refunds** under **To do** lists a credit note only while something is to be paid back on it, and the customer then reads **You owe** with the amount.
+- Where to find it. The filter **Credit notes** above the invoice list shows them all, each named and with an amount below zero; they lower the figure **Invoiced** of their month. Under **What happened**, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.
 - Goods come back. Goods a credit note credits return to the place they left, recorded as a customer return of the credit note, and never more than is still at the customer: goods already returned through the stock count.
 - The e-invoice cites the invoice. A credit note's electronic invoice (UBL, or the CII inside Factur-X) names the number and date of the invoice it credits. If that invoice cannot be read, the e-invoice is not made and you are told so.
 - If the answer to **Issue the credit note** does not arrive, look it up first. Until it is known, the lines stay as they were sent, and sending them again never credits twice.

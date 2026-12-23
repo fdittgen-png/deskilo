@@ -53,7 +53,7 @@ final class MyNotesProvider
   }
 }
 
-String _$myNotesHash() => r'8ca767ec88da938ddc1c772f4a76256eb64c3ccd';
+String _$myNotesHash() => r'8e436056b3fbc7eaf3ae3657ffdc6c9737acf777';
 
 /// The ids of my UNREAD received notes (#539): a direct note is unread
 /// until its read receipt lands (0105 — stamped when its CONVERSATION

@@ -218,9 +218,9 @@ void main() {
     final afterMonth = _card(tester);
     expect(afterMonth, (
       owed: start.owed + nord.totalCents,
-      invoiced: start.invoiced + nord.totalCents,
+      invoiced: start.invoiced + nord.totalCents - demoReleasedPack.priceCents,
       received: start.received,
-    ), reason: 'the invoice is owed and invoiced; the credit note is neither');
+    ), reason: 'the invoice is owed and invoiced; the credit note lowers what was invoiced, not what is owed');
     expect(
       find.text('${_en.invoicingInvoiceCount(1)} · €40.00'),
       findsOneWidget,

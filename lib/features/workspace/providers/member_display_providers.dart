@@ -54,13 +54,13 @@ Future<Map<String, String>> memberNames(Ref ref) async {
   final recording = ref.watch(recordingPrivacyProvider);
   final readers = [for (final source in ref.watch(memberNameSourcesProvider)) source(ref)];
   final repository = ref.watch(workspaceRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null || !ref.mounted) return const {};
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null || !ref.mounted) return const {};
   // asked beside the members, not after them: the names wait for the slower read only
   final added = [
-    for (final read in readers) _namesFrom(read, workspace.id),
+    for (final read in readers) _namesFrom(read, workspaceId),
   ];
-  final names = {...await repository.fetchMemberNames(workspace.id)};
+  final names = {...await repository.fetchMemberNames(workspaceId)};
   for (final more in await Future.wait(added)) {
     for (final MapEntry(:key, :value) in more.entries) {
       // a source fills a gap; the name a member goes by stands

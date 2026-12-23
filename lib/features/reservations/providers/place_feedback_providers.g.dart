@@ -277,7 +277,7 @@ final class PlaceFeedbackProvider
   }
 }
 
-String _$placeFeedbackHash() => r'9a8894bd50029106805f7c20381dbc42761cedc1';
+String _$placeFeedbackHash() => r'8c23f6139850f156191093e7947e6b8c30edec0a';
 
 /// One place's feedback, in the active workspace.
 
@@ -349,4 +349,4 @@ final class MyFavoritePlacesProvider
   }
 }
 
-String _$myFavoritePlacesHash() => r'800d3ae82b909ebcca74e0c612db29e23793561c';
+String _$myFavoritePlacesHash() => r'583a62bcb4579843c6951ea2d5c36976c4ca4082';

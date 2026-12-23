@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/feature_sheets.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -225,11 +226,11 @@ class _GroupInfoSheet extends ConsumerWidget {
     List<ConversationParticipant> roster,
   ) async {
     final l10n = context.l10n;
-    final names = ref.read(memberNamesProvider).value ?? const {};
+    final names = ref.read(memberNamesProvider).settled ?? const {};
     final present = {for (final p in roster) if (p.isActive) p.memberId};
     final candidates = [
       for (final m
-          in ref.read(workspaceMembersProvider).value ?? const <Member>[])
+          in ref.read(workspaceMembersProvider).settled ?? const <Member>[])
         if (m.status == MemberStatus.active &&
             !m.isKiosk &&
             !present.contains(m.id))

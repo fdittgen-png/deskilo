@@ -82,6 +82,7 @@ const _declaredFacts = (
     registeredCents: 0,
     writeoffPending: false,
     credits: <Invoice>[],
+    matches: <String, InvoiceMatch>{},
   ),
   declaration: null,
 );

@@ -36,7 +36,7 @@ Future<String?> _stockWorkspace(
 ) async {
   final on = ref.watch(enabledFeaturesSyncProvider);
   if (!features.every(on.contains)) return null;
-  return (await ref.watch(currentWorkspaceProvider.future))?.id;
+  return currentWorkspaceId(ref);
 }
 
 /// One line of work that waits, counting [count] things, or none when

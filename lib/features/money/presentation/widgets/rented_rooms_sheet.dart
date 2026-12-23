@@ -18,7 +18,9 @@ import '../../providers/room_rental_providers.dart';
 import 'lease_commitments_sheet.dart';
 import 'rented_room_dialog.dart';
 
-Future<void> _showRentedRoomsSheet(
+/// Opens the rented rooms: which floors the business rents, the lease of each room and who it is open to. The caller
+/// offers it to those who may manage the plan.
+Future<void> showRentedRoomsSheet(
   BuildContext context,
   String workspaceId, {
   required bool canMatch,
@@ -48,7 +50,7 @@ class RentedRoomsButton extends StatelessWidget {
     return OutlinedButton.icon(
       key: const ValueKey('rented-rooms-button'),
       onPressed: () =>
-          _showRentedRoomsSheet(context, workspaceId, canMatch: canMatch),
+          showRentedRoomsSheet(context, workspaceId, canMatch: canMatch),
       icon: const Icon(Icons.meeting_room_outlined),
       label: Text(context.l10n.roomRentTitle),
     );

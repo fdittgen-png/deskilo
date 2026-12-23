@@ -1883,7 +1883,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>Una vez facturado el mes, es la factura la que decide si está saldado. El pago que lo cierra suele llegar en un mes posterior, de modo que el saldo del propio mes ya no es la referencia.</li>
-<li>Una factura rectificativa dice «El espacio le debe este importe»: usted no tiene nada que pagar.</li>
+<li>Una factura rectificativa dice «El espacio le debe este importe»: usted no tiene nada que pagar. Si solo redujo una factura que usted no había pagado del todo, dice que no hay nada que devolver.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.money.invoices">Sus facturas</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-statement-invoiced--card.es.b8fa17aa9.jpg" alt="Cuando un mes ya está facturado"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Cuando un mes ya está facturado">⤢</button></figure></div></article><article class="section" id="user.money.payments" data-roles="member"><header><h3>Pague lo que debe <a class="permalink" href="#user.money.payments" aria-label="link">#</a></h3><div class="roles"><span class="role role-member">Miembro</span></div></header><div class="body"><p>Quiere saldar su saldo y saber cómo espera el espacio recibir el dinero.</p>
@@ -2513,6 +2513,9 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ul>
 <li>Una rectificativa o marcar como errónea. <strong>Marcar como errónea</strong> dice que la factura nunca debió emitirse, y le sigue una factura de sustitución. Una rectificativa mantiene la factura tal como estaba y corrige una parte o el total. En cuanto una factura tiene una rectificativa, la corrigen sus rectificativas: ya no puede marcarse también como errónea, y <strong>Anular esta factura, emitida por error</strong> deja de ofrecerse.</li>
 <li>Nunca más de lo facturado. Una línea puede abonarse en varias rectificativas, pero nunca más allá de su cantidad facturada; la rectificativa que toma lo último de una línea toma exactamente lo que queda de su importe.</li>
+<li>Reduce la factura una sola vez. Lo que descuenta la rectificativa ya no se pide: ni en la factura, ni en un recordatorio, ni al conciliar un pago. Una factura saldada por ambos dice, por ejemplo, <strong>Saldada: 3559,20 € pagados, 177,60 € acreditados</strong>, y su rectificativa <strong>Descontada de la factura</strong>.</li>
+<li>Solo se devuelve lo que el cliente pagó de más. <strong>Pagar reembolsos</strong> en <strong>Pendiente</strong> cita una rectificativa solo mientras quede algo por devolver, y el cliente muestra entonces <strong>Usted debe</strong> con el importe.</li>
+<li>Dónde encontrarla. El filtro <strong>Facturas rectificativas</strong> sobre la lista de facturas las muestra todas, cada una con su nombre y un importe negativo; reducen la cifra <strong>Facturado</strong> de su mes. En <strong>Lo que pasó</strong>, la factura nombra sus rectificativas y la rectificativa su factura: toque una para abrirla. Debajo están el motivo, si se registró, y lo que se devolvió y cuándo.</li>
 <li>Los bienes vuelven. Los bienes que abona una rectificativa vuelven al lugar del que salieron, registrados como devolución del cliente de la rectificativa, y nunca más de lo que sigue en manos del cliente: cuentan los bienes ya devueltos por el stock.</li>
 <li>La factura electrónica cita la factura. La factura electrónica de una rectificativa (UBL, o el CII dentro del Factur-X) indica el número y la fecha de la factura que abona. Si esa factura no se puede leer, la factura electrónica no se genera y se le avisa.</li>
 <li>Si la respuesta a <strong>Emitir la rectificativa</strong> no llega, búsquela primero. Hasta conocerla, las líneas quedan como se enviaron, y enviarlas de nuevo nunca abona dos veces.</li>
@@ -3065,15 +3068,18 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ol>
 <li>Active <strong>Alquiler de espacios</strong> (con <strong>Clientes facturados</strong>) en la página de funciones.</li>
 <li>Abra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/space-rental">Tarifas de alquiler</a>, en <strong>Ventas y cobros</strong> o desde su tarjeta en la página <strong>Datos maestros</strong>, y toque el espacio. <strong>Añadir un precio</strong> para cada línea de su tarifa: una <strong>Unidad</strong>, el tramo que cubre (<strong>Desde</strong>, <strong>Hasta</strong>; un <strong>Hasta</strong> vacío no tiene fin), <strong>Por unidad</strong> o <strong>En total</strong>, y su <strong>Precio</strong>. Por ejemplo: día 1–4 a 120 € cada uno, día desde 5 a 100 € cada uno, semana desde 1 a 450 € cada una.</li>
-<li>En el plano, toque el espacio y luego <strong>Alquilar</strong>. Elija el inicio, el cliente de facturación y la <strong>Duración</strong>: <strong>Como se eligió</strong>, o un número de una unidad. La tarea muestra dónde termina el alquiler y lo que se cobra según qué línea. Toque <strong>Alquilar</strong>.</li>
+<li>En <strong>Tarifas de alquiler</strong>, toque <strong>Alquilar</strong> y otra vez <strong>Alquilar</strong> en la página que se abre; o en el plano, toque el espacio y luego <strong>Alquilar</strong>. Ambos abren el mismo formulario.</li>
+<li>Elija el <strong>Cliente</strong>, o toque <strong>Nuevo cliente</strong> para añadir uno, y el <strong>Espacio de alquiler</strong>: un espacio, una planta o una sede completa. La lista muestra lo que tiene tarifa; <strong>Mostrar los espacios sin tarifa</strong> muestra el resto.</li>
+<li>Elija el <strong>Día</strong>, <strong>Desde</strong> y <strong>Hasta</strong>; o en <strong>Duración</strong> una unidad y cuántas, por ejemplo 1 mes. El formulario muestra el horario y el precio con su IVA, por ejemplo «2 × hora · 24,00 € = 48,00 € IVA 20 % incluido (neto 40,00 €)». Toque <strong>Alquilar</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>Una mesa, una oficina o un puesto sin precios propios no se cobra según los de su espacio superior, salvo que active <strong>Usar los precios de …</strong> en su tarifa.</li>
-<li>Una duración se cobra en su unidad, por la línea cuyo tramo contiene el número; un alquiler como se eligió, al total más bajo de las líneas del espacio.</li>
+<li>Una duración se cobra en su unidad, por la línea cuyo tramo contiene el número; un alquiler hasta una hora concreta, al total más bajo de las líneas del espacio.</li>
 <li>Los tramos de una misma unidad no se solapan; la tarifa lo dice antes de guardar.</li>
 <li>El alquiler es una reserva del espacio para el cliente: nadie más lo reserva entonces (una planta alquilada ocupa todo lo que contiene), y una clase que se da en él rechaza ese horario.</li>
-<li>Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Un espacio sin tarifa para esa duración no se puede alquilar.</li>
+<li>Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Un espacio sin tarifa para esa duración no se puede alquilar: la tarea lo dice, y <strong>Fijar la tarifa</strong> abre sus tarifas de alquiler.</li>
+<li>Un espacio en una planta que usted alquila a otra persona es solo para miembros y no se puede alquilar a un cliente. Cuando no hay un contrato activo registrado, la tarea lo dice; quien puede gestionar las salas alquiladas sigue con <strong>Registrar el contrato</strong>, o con <strong>La planta es nuestra</strong> para marcar la planta como suya, lo que permite alquilar el espacio.</li>
 </ul>
 </div></article><article class="section" id="user.space.editor.seat" data-roles="owner admin"><header><h3>Configurar un asiento <a class="permalink" href="#user.space.editor.seat" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span><span class="role role-admin">Administrador/a</span></div></header><div class="body"><p>Usted quiere que un asiento indique hacia dónde mira la silla, qué incluye y cuándo está fuera de servicio.</p>
 
@@ -5379,7 +5385,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Abra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Facturación</a>.</li>
 <li>Lea <strong>Por cobrar</strong>: lo que está <strong>Vencido</strong>, lo que está <strong>Aún no vencido</strong>, y las cifras <strong>Facturado en</strong> y <strong>Cobrado en</strong> de este mes.</li>
 <li>Avance por <strong>Pendiente</strong>: cada entrada dice qué hacer y para cuántos, y se abre con <strong>Ver</strong>. Cuando no queda nada, dice <strong>Todo está al día.</strong></li>
-<li>Debajo, elija <strong>Abiertas</strong>, <strong>Vencidas</strong>, <strong>Por confirmar</strong> o <strong>Pagadas</strong>, y lea la lista por <strong>Clientes</strong> o por <strong>Facturas</strong>. <strong>Buscar</strong> encuentra un cliente o un número.</li>
+<li>Debajo, elija <strong>Abiertas</strong>, <strong>Vencidas</strong>, <strong>Por confirmar</strong>, <strong>Pagadas</strong> o <strong>Facturas rectificativas</strong>, y lea la lista por <strong>Clientes</strong> o por <strong>Facturas</strong>. <strong>Buscar</strong> encuentra un cliente o un número.</li>
 <li>Pulse <strong>Nueva</strong> para una sola factura, y <strong>Más</strong> para <strong>Facturas pagadas y cerradas</strong>, <strong>Mis propias facturas</strong>, <strong>Registro de facturas</strong>, <strong>Plantilla PDF de factura</strong> y <strong>Cómo funciona la facturación</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>

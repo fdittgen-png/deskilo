@@ -24,6 +24,9 @@ String invoiceLifecycleLabel(AppLocalizations l10n, InvoiceLifecycle status) =>
       InvoiceLifecycle.refunded => l10n.refStatusRefunded,
       InvoiceLifecycle.erroneous => l10n.invoiceVoidedChip,
       InvoiceLifecycle.unverified => l10n.invoiceStatusUnverified, // #4959
+      InvoiceLifecycle.settledWithCredit => l10n.invoiceStatusSettledWithCredit,
+      InvoiceLifecycle.credited => l10n.invoicingStatusCredited,
+      InvoiceLifecycle.takenOffInvoice => l10n.invoicingStatusTakenOff,
     };
 
 /// #3999 — the kit's tone of [status]: open says nothing to act on, waiting
@@ -32,7 +35,8 @@ String invoiceLifecycleLabel(AppLocalizations l10n, InvoiceLifecycle status) =>
 StatusTone _lifecycleTone(InvoiceLifecycle status) => switch (status) {
   InvoiceLifecycle.open => StatusTone.neutral,
   InvoiceLifecycle.awaitingValidation || InvoiceLifecycle.unverified => StatusTone.info,
-  InvoiceLifecycle.paid || InvoiceLifecycle.refunded => StatusTone.ok,
+  InvoiceLifecycle.paid || InvoiceLifecycle.settledWithCredit || InvoiceLifecycle.refunded => StatusTone.ok,
+  InvoiceLifecycle.credited || InvoiceLifecycle.takenOffInvoice => StatusTone.neutral,
   InvoiceLifecycle.partiallyPaid ||
   InvoiceLifecycle.remainderCancelled => StatusTone.warn,
   InvoiceLifecycle.erroneous => StatusTone.due,

@@ -44,5 +44,6 @@
   "bookingStartedKeepsPlace": "Una prenotazione già iniziata mantiene il suo posto.",
   "bookingAwaitingDecisionKeepsPlace": "Questa prenotazione attende una decisione, quindi il suo posto non si può ancora cambiare.",
   "bookingSpaceNeedsApprovalNotMoved": "Questo spazio richiede un'approvazione: prenotalo invece di spostarvi una prenotazione.",
-  "bookingRentedKeepsPlace": "Questa prenotazione è uno spazio in affitto: il canone vale per questo posto, quindi la modifica l'azienda che lo affitta."
+  "bookingRentedKeepsPlace": "Questa prenotazione è uno spazio in affitto: il canone vale per questo posto, quindi la modifica l'azienda che lo affitta.",
+  "bookingRentedFloorClosed": "Questo posto si trova su un piano che l'azienda prende in affitto e non è aperto a questa prenotazione. Scelga un altro posto o un altro momento."
 }

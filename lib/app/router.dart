@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'dart:async' show scheduleMicrotask;
+
 import 'package:flutter/widgets.dart' show WidgetsBinding;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderListenableSelect;
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -62,7 +65,23 @@ GoRouter router(Ref ref) {
   late final GoRouter router;
   // #1650 — a refresh re-asks the redirect about where the person IS
   // (entry_resumption.dart says why the reported location is not that).
-  void reask() => reaskRedirect(router);
+  //
+  // Never asked while a provider tells its change: the redirects read answers
+  // worked out from several providers, some of which still hold what was before.
+  // Read then, they are built from it and built again in the same round, which
+  // Riverpod refuses. So every change is asked about once, after the round.
+  var asking = false;
+  void reask() {
+    if (asking) return;
+    asking = true;
+    scheduleMicrotask(() {
+      asking = false;
+      if (!ref.mounted) return;
+      reaskRedirect(router);
+      // Whoever may stay where they already are has arrived there only now.
+      if (router.routerDelegate.currentConfiguration.isNotEmpty) spendOnArrival(router, ref);
+    });
+  }
 
   ref
     ..listen(authStateProvider, (_, _) => reask())
@@ -70,7 +89,14 @@ GoRouter router(Ref ref) {
     // Feature flags follow the ACTIVE workspace (#146): switching
     // profiles must re-evaluate the redirects even when the workspace
     // list itself did not change.
-    ..listen(enabledFeaturesProvider, (_, _) => reask())
+    // The set the redirects read, not the read it comes from: a listener of
+    // that one is told while the set still holds the features of before.
+    ..listen(enabledFeaturesSyncProvider, (_, _) => reask())
+    // The role matrix and the twin live on the business's row, whose edit
+    // does not read the membership below again. The row and not the rights
+    // worked out from it: those also change while the roles are first read,
+    // when nobody is sent away yet from the page they opened.
+    ..listen(currentWorkspaceProvider.select((w) => w.value), (_, _) => reask())
     // Kiosk lock (0043): the active membership decides whether the app is
     // a wall tablet — re-evaluate when it resolves or changes.
     ..listen(myMemberProvider, (_, _) => reask())

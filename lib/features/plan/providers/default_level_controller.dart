@@ -44,11 +44,11 @@ DefaultLevelStore defaultLevelStore(Ref ref) => _PrefsDefaultLevelStore();
 class SelectedLevelId extends _$SelectedLevelId {
   @override
   Future<String?> build() async {
-    final workspace = await ref.watch(currentWorkspaceProvider.future);
-    if (workspace == null) return null;
+    final workspaceId = await currentWorkspaceId(ref);
+    if (workspaceId == null) return null;
     final levels = await ref.watch(levelsProvider.future);
     final stored =
-        await ref.watch(defaultLevelStoreProvider).read(workspace.id);
+        await ref.watch(defaultLevelStoreProvider).read(workspaceId);
     if (levels.any((l) => l.id == stored)) return stored;
     return levels.firstOrNull?.id;
   }

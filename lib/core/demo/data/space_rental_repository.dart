@@ -7,10 +7,37 @@
 // places, one of each kind, in the space's own clock.
 import 'dart:async';
 
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../features/money/domain/price_units.dart';
 import '../../../features/money/domain/space_rental.dart';
+import '../../codes/dk_code.dart';
+import '../../codes/pg_code.dart';
+
+/// The server's refusals of a rental, each with its code and its words: a customer not billed here, a place without a price
+/// for the length, and of a whole site a request without a range or prices, floors that are not the site's any more, an
+/// amount that is not the one shown, a place booked then, and a request id used for something else.
+const rentalCustomerUnknown = PostgrestException(
+  message: 'the customer is archived or not a billing customer here',
+  code: DkCode.dkk39,
+  details: 'space_rental_customer_unknown',
+);
+const rentalWithoutPrice = PostgrestException(
+  message: 'the place has no rental price for this length',
+  code: DkCode.dkk38,
+);
+const siteRentalInvalid = PostgrestException(message: 'invalid rental', code: DkCode.dkk41);
+const rentalSiteChanged = PostgrestException(message: 'site changed', code: DkCode.dkk41);
+const rentalPriceChanged = PostgrestException(message: 'price changed', code: DkCode.dkk38);
+const rentalPlaceTaken = PostgrestException(
+  message: 'the place is taken at that time',
+  code: PgCode.exclusionViolation,
+);
+const rentalRequestUsed = PostgrestException(
+  message: 'this request id already holds another request',
+  code: DkCode.dkg30,
+);
 
 /// Books the place named by its one id for the customer from [startsAt] to [endsAt]; the booking's id.
 typedef DemoRentalBook =
@@ -23,11 +50,24 @@ typedef DemoRentalBook =
     );
 
 class FakeSpaceRentalRepository implements SpaceRentalRepository {
-  FakeSpaceRentalRepository({this.book, this.parentOf, tz.Location? location, this.rules = const PriceUnitRules()})
-    : location = location ?? tz.UTC;
+  FakeSpaceRentalRepository({
+    this.book,
+    this.parentOf,
+    this.knowsCustomer,
+    this.refuse,
+    tz.Location? location,
+    this.rules = const PriceUnitRules(),
+  }) : location = location ?? tz.UTC;
 
   /// Books the rented place for the customer; the Demo's reservations, when wired.
   final DemoRentalBook? book;
+
+  /// Whether the business bills this customer today; everyone, when not wired.
+  final bool Function(String workspaceId, String customerId)? knowsCustomer;
+
+  /// Throws the server's refusal of a place that may not be rented out then, before its price is looked for; the Demo's
+  /// rented floors, when wired.
+  final void Function(RentalPlace place, DateTime startsAt, DateTime endsAt)? refuse;
 
   /// The place [place] belongs to (a seat's table, a table's office, an office's level); null for a level.
   final RentalPlace? Function(RentalPlace place)? parentOf;
@@ -73,7 +113,7 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
     String? practitionerId,
   }) async {
     if (rateCardProblem(lines) == RateCardProblem.overlap) {
-      throw StateError('DKK42: the bands of one place and unit overlap');
+      throw const PostgrestException(message: 'the bands of one place and unit overlap', code: DkCode.dkk42);
     }
     prices.removeWhere((p) =>
         p.workspaceId == workspaceId && p.line.place.id == place.id && p.line.practitionerId == practitionerId);
@@ -155,9 +195,17 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
     final end = unit != null && n != null
         ? priceUnitSpanEnd(unit.wire, ask.startsAt, n, location, rules)
         : ask.endsAt;
-    if (end == null || !end.isAfter(ask.startsAt)) throw StateError('DKK41: one place, and an end after the start');
+    if (end == null || !end.isAfter(ask.startsAt)) {
+      throw const PostgrestException(message: 'one place, and an end after the start', code: DkCode.dkk41);
+    }
+    if (knowsCustomer?.call(workspaceId, ask.customerId) == false) {
+      throw rentalCustomerUnknown;
+    }
+    refuse?.call(ask.place, ask.startsAt, end);
     final q = await quote(workspaceId, ask.place, ask.startsAt, end, unit: unit);
-    if (q == null) throw StateError('DKK38: the place has no rental price for this length');
+    if (q == null) {
+      throw rentalWithoutPrice;
+    }
     final p = ask.place;
     final id =
         await book?.call(

@@ -34,7 +34,7 @@ final vatFilingProfileCommandsProvider = Provider<VatFilingProfileCommands>(
 final vatFilerSourcesProvider = Provider<VatFilerSources>(
   (ref) => VatFilerSources(
     on: featureOn(ref.watch(enabledFeatureKeysProvider), vatFilingProfilesKey, byDefault: false),
-    workspaceId: ref.watch(currentWorkspaceProvider).value?.id,
+    workspaceId: ref.watch(currentWorkspaceProvider.select((w) => w.value?.id)),
     profiles: (id) => ref.read(vatFilingProfilesProvider(id).future),
     commands: ref.watch(vatFilingProfileCommandsProvider),
     refresh: (id) => ref.invalidate(vatFilingProfilesProvider(id)),

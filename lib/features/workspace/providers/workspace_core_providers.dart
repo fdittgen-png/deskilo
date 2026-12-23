@@ -10,6 +10,7 @@ import '../../../core/backend/connected_installation_providers.dart';
 import '../../../core/backend/context_client_providers.dart';
 import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/privacy/recording_privacy.dart';
+import '../../../core/state/set_by_content.dart';
 import '../../../core/storage/active_workspace_store.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -169,6 +170,54 @@ Future<Workspace?> currentWorkspace(Ref ref) async {
       workspaces.first;
 }
 
+/// The id of the open business, for a provider that needs nothing else of it: an
+/// edit of the business's own row (its name, its address) then reads nothing
+/// again. Call it from a provider's build, before the first await like a watch.
+///
+/// A change of business is said at once. The one of before stays the value of
+/// [currentWorkspace] until the next one is read, which takes a request on a
+/// connected installation; without the two listeners a list would pass its old
+/// answer off as current for that long.
+Future<String?> currentWorkspaceId(Ref ref) => currentWorkspacePart(ref, (w) => w?.id);
+
+/// As [currentWorkspaceId], for a provider that needs a [part] of the business
+/// more than its id: only an edit that changes the part, compared by value,
+/// reads again.
+Future<T> currentWorkspacePart<T>(Ref ref, T Function(Workspace? business) part) {
+  // Weak: the choice and the account exist wherever [currentWorkspace] reads
+  // them, and a scope that brings its own business has neither.
+  ref
+    ..listen(activeWorkspaceIdProvider, weak: true, (before, after) {
+      final known = before != null && before.hasValue && after.hasValue;
+      if (known && before.value != after.value) ref.invalidateSelf(asReload: true);
+    })
+    ..listen(currentAccountIdProvider, weak: true, (before, after) {
+      if (before != null && before != after) ref.invalidateSelf(asReload: true);
+    });
+  // The selection only says that the part changed. Its own future is never
+  // completed once the provider is disposed, which would leave a button that
+  // reads an unwatched provider waiting for ever; the business's own is.
+  ref.watch(currentWorkspaceProvider.selectAsync(part)).ignore();
+  // Whoever awaits it still gets a failed read. Ignored for the time before:
+  // a provider that awaits something else first has not taken it up yet.
+  return ref.read(currentWorkspaceProvider.future).then(part)..ignore();
+}
+
+/// The id of the open business, for a provider that reads something kept on
+/// the business's own row (its booking, billing or reminder rules, its
+/// template, its words): every edit of the row reads it again, whoever made
+/// it. A change of business is said at once, as [currentWorkspacePart] does.
+Future<String?> currentWorkspaceRowId(Ref ref) {
+  // A refresh, not a reload: the answer shown stays the settled one while it
+  // is read again, so a form that is already filled does not wait. Any read of
+  // the row counts, also an equal one: [Workspace] does not hold those rules.
+  ref.listen(currentWorkspaceProvider, (before, after) {
+    final readAgain = before != null && before.hasValue && before.isLoading && !after.isLoading && !after.hasError;
+    if (readAgain && before.value?.id == after.value?.id) ref.invalidateSelf();
+  });
+  return currentWorkspaceId(ref);
+}
+
 /// #1449 — starting a workspace: what a creation needs before it is one,
 /// and the request id that makes a retry the SAME creation.
 /// #2562 C2c -- on the chosen host's pinned client, read per call.
@@ -189,9 +238,9 @@ Future<List<Member>> workspaceMembers(Ref ref) async {
   // a dependency registration in any case.
   final repository = ref.watch(workspaceRepositoryProvider);
   final recording = _recordingOn(ref);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  final members = await repository.fetchMembers(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  final members = await repository.fetchMembers(workspaceId);
   // #1514 — the seam: the members list, the member page and every sheet
   // built from a Member show an invented person while filming mode is on.
   if (!recording) return members;
@@ -231,18 +280,25 @@ Future<Set<WorkspaceFeature>> enabledFeatures(Ref ref) async {
 /// reduced tab bar.
 @Riverpod(keepAlive: true)
 Set<WorkspaceFeature> enabledFeaturesSync(Ref ref) =>
-    ref.watch(enabledFeaturesProvider).value ??
-    effectiveFeatures(resolveEnabledFeatures(platformFeaturesOnByDefault));
+    // By content: an edit of the business gives an equal set anew, and the
+    // lists that ask for a feature must not read again for that.
+    SetByContent(
+      ref.watch(enabledFeaturesProvider).value ??
+          effectiveFeatures(resolveEnabledFeatures(platformFeaturesOnByDefault)),
+    );
 
 /// #513 — MY effective permissions under the workspace's role matrix.
 /// The one client-side gate: screens ask for a permission, never for a
 /// role flag. Falls back to {} while member/workspace load.
 @Riverpod(keepAlive: true)
-Set<WorkspacePermission> myPermissions(Ref ref) => effectivePermissions(
-      ref.watch(myMemberProvider).value,
-      ref.watch(currentWorkspaceProvider).value,
-      // #2085 — what the workspace's own roles add, as the server counts.
-      custom: ref.watch(myRolePermissionsProvider),
+Set<WorkspacePermission> myPermissions(Ref ref) => SetByContent(
+      // By content, as [enabledFeaturesSync].
+      effectivePermissions(
+        ref.watch(myMemberProvider).value,
+        ref.watch(currentWorkspaceProvider).value,
+        // #2085 — what the workspace's own roles add, as the server counts.
+        custom: ref.watch(myRolePermissionsProvider),
+      ),
     );
 
 /// #2137 — I act on reservations as staff (book for others, check them
@@ -259,23 +315,20 @@ bool actsForReservations(Ref ref) {
 /// to EVERY member — gates the e-invoice test environments and the
 /// Developer screen. Realtime (0080) pushes a flip to all devices live.
 @Riverpod(keepAlive: true)
-Future<bool> devMode(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  return workspace?.devMode ?? false;
-}
+Future<bool> devMode(Ref ref) => currentWorkspacePart(ref, (w) => w?.devMode ?? false);
 
 /// member id → email of the active workspace's members (#410). ADMIN
 /// surface: short-circuits to {} for viewers who cannot administer (no
 /// wasted RPC) — and the server enforces the same gate regardless.
 @riverpod
 Future<Map<String, String>> memberEmails(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const {};
-  final me = await ref.watch(myMemberProvider.future);
+  final repository = ref.watch(workspaceRepositoryProvider);
+  final meAnswer = ref.watch(myMemberProvider.future)..ignore();
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const {};
+  final me = await meAnswer;
   if (!(me?.canAdminister ?? false)) return const {};
-  final emails = await ref
-      .watch(workspaceRepositoryProvider)
-      .fetchMemberEmails(workspace.id);
+  final emails = await repository.fetchMemberEmails(workspaceId);
   // #970 — demo mode blurs these addresses wherever they are printed.
   return emails;
 }
@@ -286,9 +339,9 @@ Future<Member?> myMember(Ref ref) async {
   // #1218 — the repository is watched BEFORE the gap.
   final repository = ref.watch(workspaceRepositoryProvider);
   final recording = _recordingOn(ref);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return null;
-  final mine = await repository.fetchMyMember(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return null;
+  final mine = await repository.fetchMyMember(workspaceId);
   // #1514 — the seam. My own row carries my addressee line like anybody
   // else's, and my own profile is what a support video films first.
   return mine == null || !recording ? mine : recordingMember(mine);

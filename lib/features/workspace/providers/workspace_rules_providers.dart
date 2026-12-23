@@ -29,22 +29,21 @@ Future<List<int>> openWeekdays(Ref ref) async =>
 // The session-lived default-period controller watches this policy.
 @Riverpod(keepAlive: true)
 Future<BookingGranularity> bookingGranularity(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return BookingGranularity.flexible;
+  final workspaceId = await currentWorkspaceRowId(ref);
+  if (workspaceId == null) return BookingGranularity.flexible;
   return ref
       .watch(workspaceRepositoryProvider)
-      .fetchBookingGranularity(workspace.id);
+      .fetchBookingGranularity(workspaceId);
 }
 
 /// The #600 booking-policy switches of the active workspace; all OFF
 /// while no workspace is selected or the keys are absent.
 @riverpod
 Future<BookingPolicies> bookingPolicies(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const BookingPolicies();
-  return ref
-      .watch(workspaceRepositoryProvider)
-      .fetchBookingPolicies(workspace.id);
+  final repository = ref.watch(workspaceRepositoryProvider);
+  final workspaceId = await currentWorkspaceRowId(ref);
+  if (workspaceId == null) return const BookingPolicies();
+  return repository.fetchBookingPolicies(workspaceId);
 }
 
 /// #1294 — how a newly joining member starts, as the active workspace
@@ -52,11 +51,10 @@ Future<BookingPolicies> bookingPolicies(Ref ref) async {
 /// configured, which is what the server applies too.
 @riverpod
 Future<NewMemberDefaults> newMemberDefaults(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const NewMemberDefaults();
-  return ref
-      .watch(workspaceRepositoryProvider)
-      .fetchNewMemberDefaults(workspace.id);
+  final repository = ref.watch(workspaceRepositoryProvider);
+  final workspaceId = await currentWorkspaceRowId(ref);
+  if (workspaceId == null) return const NewMemberDefaults();
+  return repository.fetchNewMemberDefaults(workspaceId);
 }
 
 /// Working day of the active workspace (#446); [WorkHours.defaults]
@@ -72,9 +70,9 @@ Future<WorkHours> workHours(Ref ref) async =>
 Future<WorkHoursProvenance> workHoursProvenance(Ref ref) async {
   final repository = ref.watch(workspaceRepositoryProvider);
   await ref.watch(workHoursProvider.future);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return WorkHoursProvenance.productDefault;
-  return repository.fetchWorkHoursProvenance(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return WorkHoursProvenance.productDefault;
+  return repository.fetchWorkHoursProvenance(workspaceId);
 }
 
 /// One-off closure days of the active workspace, ordered by day (#127).

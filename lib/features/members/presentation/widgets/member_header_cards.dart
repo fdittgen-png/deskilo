@@ -90,7 +90,7 @@ class MemberHeaderCard extends StatelessWidget {
           children: [
             Stack(clipBehavior: Clip.none, children: [
               MemberAvatar(
-                userId: member.userId,
+                memberId: member.id,
                 name: name,
                 avatarPath: avatarPath,
                 radius: 32,

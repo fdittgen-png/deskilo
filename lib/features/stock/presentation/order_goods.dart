@@ -12,6 +12,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/ui/kit/choice_menu.dart';
 import '../../money/domain/purchase_order.dart';
 import '../../money/domain/purchase_order_receipt.dart';
@@ -57,7 +58,7 @@ OrderGoods readOrderGoods(
   final allocations = putAway.value;
   if (deliveries == null || allocations == null) return const OrderGoods(below: [LinearProgressIndicator()]);
   final units = {
-    for (final item in ref.watch(stockItemsProvider(workspaceId)).value ?? const <StockItem>[]) item.id: item.unit, // empty-ok: the quantity in the order's unit stands alone
+    for (final item in ref.watch(stockItemsProvider(workspaceId)).settled ?? const <StockItem>[]) item.id: item.unit, // empty-ok: the quantity in the order's unit stands alone
   };
   final byLine = <int, List<ReceiptAllocation>>{};
   for (final a in allocations) {

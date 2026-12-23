@@ -27,14 +27,15 @@ import '../../application/receivables_answers.dart';
 import 'invoicing_customers_table.dart';
 import 'invoicing_words.dart';
 
-/// What the list holds: the open invoices, one bucket of them, or the paid
-/// and closed ones.
+/// What the list holds: the open invoices, one bucket of them, the paid
+/// and closed ones, or the credit notes.
 enum InvoicingFilter {
   open,
   notYetDue,
   toConfirm,
   overdue,
-  paid;
+  paid,
+  creditNotes;
 
   /// The filter of an owed bucket (its legend line).
   static InvoicingFilter of(OwedBucket bucket) => switch (bucket) {
@@ -43,12 +44,18 @@ enum InvoicingFilter {
     OwedBucket.overdue => overdue,
   };
 
+  /// Whether it lists documents that ended or were given back, never what a
+  /// customer owes: such a list has no line per customer.
+  bool get documentsOnly => this == paid || this == creditNotes;
+
   bool holds(Receivable r, DateTime today) => switch (this) {
     open => r.isOutstanding,
     notYetDue => owedBucketOf(r, today) == OwedBucket.notYetDue,
     toConfirm => owedBucketOf(r, today) == OwedBucket.toConfirm,
     overdue => owedBucketOf(r, today) == OwedBucket.overdue,
-    paid => !r.isOutstanding && r.stage != ReceivableStage.draft,
+    paid =>
+      !r.isCreditNote && !r.isOutstanding && r.stage != ReceivableStage.draft,
+    creditNotes => r.isCreditNote && r.stage != ReceivableStage.draft,
   };
 }
 
@@ -63,6 +70,31 @@ const List<InvoicingFilter> _chips = [
   InvoicingFilter.overdue,
   InvoicingFilter.toConfirm,
   InvoicingFilter.paid,
+  InvoicingFilter.creditNotes,
+];
+
+/// The words of the chip of [f], the same on the phone and at the desk.
+String invoicingFilterLabel(AppLocalizations l, InvoicingFilter f) => switch (f) {
+  InvoicingFilter.open => l.invoicingFilterOpen,
+  InvoicingFilter.notYetDue => l.invoicingOwedNotYetDue,
+  InvoicingFilter.overdue => l.invoicingFilterOverdue,
+  InvoicingFilter.toConfirm => l.journeyStageConfirm,
+  InvoicingFilter.paid => l.invoicingFilterPaid,
+  InvoicingFilter.creditNotes => l.invoicingFilterCreditNotes,
+};
+
+/// What [row]'s customer owes, one text per currency; "You owe" where the
+/// business owes them.
+List<String> customerOwesTexts(
+  AppLocalizations l,
+  AppFormat format,
+  CustomerLine row,
+) => [
+  for (final MapEntry(key: currency, value: minor) in row.owes.byCurrency.entries)
+    if (minor < 0)
+      l.invoicingYouOwe(format.moneyIn(currency).formatMinor(-minor))
+    else
+      format.moneyIn(currency).formatMinor(minor),
 ];
 
 class InvoicingList extends StatelessWidget {
@@ -130,9 +162,9 @@ class InvoicingList extends StatelessWidget {
   }
 
   /// The invoice rows in the order they are drawn: by due day, the paid
-  /// ones last paid first.
+  /// ones last paid first, the credit notes last issued first.
   List<Receivable> _sorted(List<Receivable> shown) {
-    int key(Receivable r) => filter == InvoicingFilter.paid
+    int key(Receivable r) => filter.documentsOnly
         ? -(r.paidOn ?? r.issuedOn).millisecondsSinceEpoch
         : (r.dueOn ?? r.issuedOn).millisecondsSinceEpoch;
     return [...shown]..sort((a, b) => key(a).compareTo(key(b)));
@@ -158,7 +190,7 @@ class InvoicingList extends StatelessWidget {
     builder: (context, value, _) {
       final shown = _shown(value.text);
       final byCustomer =
-          view == InvoicingView.customers && filter != InvoicingFilter.paid;
+          view == InvoicingView.customers && !filter.documentsOnly;
       return SliverMainAxisGroup(
         slivers: [
           PinnedHeaderSliver(child: _header(context, shown, byCustomer)),
@@ -244,13 +276,7 @@ class InvoicingList extends StatelessWidget {
                 for (final f in _chips)
                   (
                     value: f,
-                    label: switch (f) {
-                      InvoicingFilter.open => l.invoicingFilterOpen,
-                      InvoicingFilter.overdue => l.invoicingFilterOverdue,
-                      InvoicingFilter.toConfirm => l.journeyStageConfirm,
-                      InvoicingFilter.notYetDue => l.invoicingOwedNotYetDue,
-                      _ => l.invoicingFilterPaid,
-                    },
+                    label: invoicingFilterLabel(l, f),
                     key: ValueKey('invoicing-filter-${f.name}'),
                   ),
               ],
@@ -269,13 +295,15 @@ class InvoicingList extends StatelessWidget {
                 Text(
                   l.invoicingCountLine(
                     l.invoicingCustomerCount(customers),
-                    l.invoicingInvoiceCount(shown.length),
+                    filter == InvoicingFilter.creditNotes && todo == null
+                        ? l.invoicingCreditNoteCount(shown.length)
+                        : l.invoicingInvoiceCount(shown.length),
                   ),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
-                if (filter != InvoicingFilter.paid)
+                if (!filter.documentsOnly)
                   ViewToggle<InvoicingView>(
                     key: const ValueKey('invoicing-view'),
                     selected: view,
@@ -316,10 +344,7 @@ class InvoicingList extends StatelessWidget {
           key: ValueKey('invoicing-customer-${row.customerId}'),
           name: row.customerName,
           caption: _captionOf(context, l, format, row),
-          owes: [
-            for (final e in row.owes.byCurrency.entries)
-              format.moneyIn(e.key).formatMinor(e.value),
-          ],
+          owes: customerOwesTexts(l, format, row),
           onTap: () => onOpenCustomer(row.customerId),
           action: customerActionOf(
             l,
@@ -392,7 +417,9 @@ class InvoicingList extends StatelessWidget {
           key: ValueKey('invoicing-row-${r.invoiceId}'),
           title: r.customerName,
           caption: Text(
-            r.dueOn == null
+            r.isCreditNote
+                ? '${l.acctKindCreditNote} · ${r.number}'
+                : r.dueOn == null
                 ? r.number
                 : '${r.number} · ${l.invoicingDueOn(format.dates(DateShape.monthDay).format(r.dueOn!))}',
           ),
@@ -401,7 +428,9 @@ class InvoicingList extends StatelessWidget {
               : format
                   .moneyIn(r.currency)
                   .formatMinor(
-                    r.stage == ReceivableStage.paid ? r.totalMinor : r.openMinor,
+                    r.isCreditNote || r.stage == ReceivableStage.paid
+                        ? r.totalMinor
+                        : r.openMinor,
                   ),
           trailing: _chipOf(l, format, r),
           onTap: () => onOpenInvoice(r.invoiceId),

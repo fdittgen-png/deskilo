@@ -192,12 +192,18 @@ Future<void> showInvoicesByInvoice(WidgetTester tester) async {
 
 /// #3587 — the invoicing home's paid and closed invoices (the archive the
 /// old hub had as a tab): the Paid filter chip.
-Future<void> showPaidInvoices(WidgetTester tester) async {
+Future<void> showPaidInvoices(WidgetTester tester) => _showDocuments(tester, 'paid');
+
+/// The invoicing home's credit notes, open and closed: their filter chip.
+Future<void> showCreditNotes(WidgetTester tester) => _showDocuments(tester, 'creditNotes');
+
+/// Taps the filter chip [filter] of the invoicing home.
+Future<void> _showDocuments(WidgetTester tester, String filter) async {
   // #3614 — at the desk, by invoice, the records table's chip.
-  final listChip = find.byKey(const ValueKey('invoicing-filter-paid'));
+  final listChip = find.byKey(ValueKey('invoicing-filter-$filter'));
   final chip = listChip.evaluate().isNotEmpty
       ? listChip
-      : find.byKey(const ValueKey('records-chip-paid'));
+      : find.byKey(ValueKey('records-chip-$filter'));
   // A search for a line may have scrolled the chips out of view.
   await tester.ensureVisible(chip);
   await tester.pumpAndSettle();
@@ -206,7 +212,8 @@ Future<void> showPaidInvoices(WidgetTester tester) async {
 }
 
 /// The home's line of [invoiceId] brought into view, from whichever list
-/// holds it: the open invoices by invoice, else the paid and closed ones.
+/// holds it: the open invoices by invoice, else the paid and closed ones, else
+/// the credit notes.
 Future<Finder> invoicingRow(WidgetTester tester, String invoiceId) async {
   // #3614 — a line of the list, or a row of the desk's records table.
   final row = find.byWidgetPredicate(
@@ -239,7 +246,10 @@ Future<Finder> invoicingRow(WidgetTester tester, String invoiceId) async {
   await showInvoicesByInvoice(tester);
   if (!await reach()) {
     await showPaidInvoices(tester);
-    await reach();
+    if (!await reach()) {
+      await showCreditNotes(tester);
+      await reach();
+    }
   }
   await tester.ensureVisible(row);
   await tester.pumpAndSettle();

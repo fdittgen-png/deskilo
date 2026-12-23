@@ -30,7 +30,10 @@ class MoneyNoteRecords implements NoteMoneyRecords {
     final matches = await ref.read(invoiceMatchesProvider.future);
     return [
       for (final invoice in invoices)
-        (invoice: invoice, standing: _standingOf(invoiceLifecycleOf(invoice, matches[invoice.id]))),
+        (
+          invoice: invoice,
+          standing: _standingOf(invoiceLifecycleOf(invoice, matches[invoice.id], all: invoices, matches: matches)),
+        ),
     ];
   }
 
@@ -76,7 +79,11 @@ NoteInvoiceStanding _standingOf(InvoiceLifecycle lifecycle) => switch (lifecycle
   InvoiceLifecycle.awaitingValidation ||
   InvoiceLifecycle.unverified ||
   InvoiceLifecycle.partiallyPaid => NoteInvoiceStanding.open,
-  InvoiceLifecycle.paid || InvoiceLifecycle.remainderCancelled => NoteInvoiceStanding.paid,
+  InvoiceLifecycle.paid ||
+  InvoiceLifecycle.settledWithCredit ||
+  InvoiceLifecycle.credited ||
+  InvoiceLifecycle.takenOffInvoice ||
+  InvoiceLifecycle.remainderCancelled => NoteInvoiceStanding.paid,
   InvoiceLifecycle.refunded => NoteInvoiceStanding.refunded,
   InvoiceLifecycle.erroneous => NoteInvoiceStanding.cancelled,
 };

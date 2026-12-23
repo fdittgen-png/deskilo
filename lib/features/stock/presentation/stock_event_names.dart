@@ -12,8 +12,10 @@ import '../providers/stock_providers.dart';
 
 /// `item:<id>`, `unit:<id>` and `place:<id>` names of the current business, or none.
 Future<Map<String, String>> stockEventNames(Ref ref) async {
-  final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
   final on = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockReorder);
+  // The id alone, and without a wait: the lists below are watched for it, and
+  // a watch behind a wait would come too late.
+  final workspaceId = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
   if (workspaceId == null || !on) return const {};
   final separator = ref.watch(stockAddressSeparatorProvider);
   final itemsRead = ref.watch(stockItemsProvider(workspaceId).future);

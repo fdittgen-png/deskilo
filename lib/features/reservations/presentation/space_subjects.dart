@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/state/settled_value.dart';
 import '../../workspace/domain/member.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -26,11 +27,11 @@ List<({String id, String name})> spaceAssignmentCandidates(WidgetRef ref) {
       (ref.read(actsForReservationsProvider) &&
           features.contains(WorkspaceFeature.adminLevelAssign));
   if (!allowed) return const [];
-  final names = ref.read(memberNamesProvider).value ?? const {};
+  final names = ref.read(memberNamesProvider).settled ?? const {};
   return [
     // Kiosk members are excluded: a kiosk is a shared tablet, not a
     // person, and assigning it a room creates a booking nobody holds.
-    for (final m in (ref.read(workspaceMembersProvider).value ?? const <Member>[])
+    for (final m in (ref.read(workspaceMembersProvider).settled ?? const <Member>[])
         .where((m) => m.status == MemberStatus.active && !m.isKiosk))
       (id: m.id, name: names[m.id] ?? ''),
   ];

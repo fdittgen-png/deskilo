@@ -268,7 +268,7 @@ class _InvoiceRegisterScreenState
                 id: status.name,
                 label: invoiceLifecycleLabel(l10n, status),
                 keeps: (i) =>
-                    invoiceLifecycleOf(i, view.matches[i.id]) == status,
+                    invoiceLifecycleOf(i, view.matches[i.id], all: view.all, matches: view.matches) == status,
               ),
           ],
           bulkActions: [
@@ -286,6 +286,7 @@ class _InvoiceRegisterScreenState
                     for (final i in invoices)
                       if (keys.contains(i.id)) i,
                   ],
+                  all: view.all,
                   matches: view.matches,
                 ),
               ),
@@ -320,6 +321,7 @@ class _InvoiceRegisterScreenState
   Future<void> _download(
     BuildContext context,
     List<Invoice> selected, {
+    required List<Invoice> all,
     required Map<String, InvoiceMatch> matches,
   }) async {
     final l10n = context.l10n;
@@ -336,7 +338,7 @@ class _InvoiceRegisterScreenState
       ),
       period: (i) => invoiceMonth(context, i) ?? '',
       status: (i) =>
-          invoiceLifecycleLabel(l10n, invoiceLifecycleOf(i, matches[i.id])),
+          invoiceLifecycleLabel(l10n, invoiceLifecycleOf(i, matches[i.id], all: all, matches: matches)),
     );
     final name = registerCsvName(
       ref.read(currentWorkspaceProvider).value?.name ?? '',
