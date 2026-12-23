@@ -24,6 +24,7 @@
   "creditCheckGoodsKept": "Der Kunde behält die Ware",
   "creditCheckFailed": "Die Beträge konnten nicht gelesen werden, daher kann noch nichts ausgestellt werden. Bitte versuchen Sie es erneut.",
   "creditCheckChanged": "Die Beträge haben sich inzwischen geändert, es wurde nichts ausgestellt. Bitte prüfen Sie sie erneut.",
+  "creditCheckAgain": "Es wurde noch nichts ausgestellt. Bitte prüfen Sie die Beträge noch einmal.",
   "creditOffEntry": "Gutschrift ausstellen (ausgeschaltet)",
   "creditOffTitle": "Gutschriften sind ausgeschaltet",
   "creditOffAsk": "Eine Gutschrift berichtigt eine ausgestellte Rechnung und senkt den offenen Betrag. Gutschriften für Ihr Unternehmen einschalten und fortfahren?",

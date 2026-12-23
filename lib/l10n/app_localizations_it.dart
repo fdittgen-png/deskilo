@@ -11404,6 +11404,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get creditCheckAction => 'Controllare gli importi';
 
   @override
+  String get creditCheckAgain =>
+      'Non è stato ancora emesso nulla. Controlli gli importi ancora una volta.';
+
+  @override
   String get creditCheckChange => 'Modificare i dati';
 
   @override
@@ -33810,7 +33814,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non è stato inviato nulla: non è stato possibile confermare l’account che ha aperto questo modulo. Chiuda il modulo e lo apra di nuovo.';
 
   @override
-  String get payBackAction => 'Rimborsa';
+  String get payBackAction => 'Rimborsare';
 
   @override
   String get payBackAmount => 'Importo';
@@ -33842,7 +33846,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get payBackKeepAction => 'Tieni come credito';
+  String get payBackKeepAction => 'Tenere come credito';
 
   @override
   String get payBackKeepExplain =>
@@ -33874,7 +33878,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String payBackTitle(String number) {
-    return 'Rimborsa la nota di credito $number';
+    return 'Rimborsare la nota di credito $number';
   }
 
   @override
@@ -33893,7 +33897,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get payBackWay => 'Modalità di rimborso';
 
   @override
-  String get payBackWayCredit => 'Tieni come credito per la prossima fattura';
+  String get payBackWayCredit => 'Tenere come credito per la prossima fattura';
 
   @override
   String get payConfigConfigured => 'Configurato';

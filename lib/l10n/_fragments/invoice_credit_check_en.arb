@@ -119,6 +119,10 @@
   "@creditCheckChanged": {
     "description": "Credit note: the figures changed between the check and the issue"
   },
+  "creditCheckAgain": "Nothing was issued yet. Please check the amounts once more.",
+  "@creditCheckAgain": {
+    "description": "Credit note: the figures are shown again after they could not be read, and they are the same as before"
+  },
   "creditOffEntry": "Issue a credit note (switched off)",
   "@creditOffEntry": {
     "description": "Credit note: entry of the More menu while credit notes are switched off"

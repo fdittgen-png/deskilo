@@ -24,6 +24,7 @@
   "creditCheckGoodsKept": "Le client garde les marchandises",
   "creditCheckFailed": "Les montants n’ont pas pu être lus : rien ne peut encore être émis. Veuillez réessayer.",
   "creditCheckChanged": "Les montants ont changé entre-temps et rien n’a été émis. Veuillez les vérifier à nouveau.",
+  "creditCheckAgain": "Rien n’a encore été émis. Veuillez vérifier les montants une nouvelle fois.",
   "creditOffEntry": "Émettre un avoir (désactivé)",
   "creditOffTitle": "Les avoirs sont désactivés",
   "creditOffAsk": "Un avoir corrige une facture émise et réduit le reste à payer. Activer les avoirs pour votre entreprise et continuer ?",

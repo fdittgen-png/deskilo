@@ -11317,6 +11317,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creditCheckAction => 'Check the amounts';
 
   @override
+  String get creditCheckAgain =>
+      'Nothing was issued yet. Please check the amounts once more.';
+
+  @override
   String get creditCheckChange => 'Change the entries';
 
   @override

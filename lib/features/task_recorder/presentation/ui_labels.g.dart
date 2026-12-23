@@ -4615,6 +4615,7 @@ Map<String, _Getter> _part8() => {
   'counterSaleTenderOther': (l) => l.counterSaleTenderOther,
   'countryNameSK': (l) => l.countryNameSK,
   'coverageVatFilingStale': (l) => l.coverageVatFilingStale,
+  'creditCheckAgain': (l) => l.creditCheckAgain,
   'creditCheckChanged': (l) => l.creditCheckChanged,
   'creditMoveFailed': (l) => l.creditMoveFailed,
   'customerAddressDefault': (l) => l.customerAddressDefault,

@@ -103,6 +103,9 @@ class InvoiceCreditNoteSheet {
   /// The figures shown in the check; null when they could not be read again.
   CreditNotePreview? _figures;
 
+  /// The figures shown last for these entries, kept while they cannot be read.
+  CreditNotePreview? _lastShown;
+
   /// The attempt made of the shown entries: a retry sends it again under its
   /// own request id. New entries make a new one.
   CreditNoteAttempt? _attempt;
@@ -226,6 +229,7 @@ class InvoiceCreditNoteSheet {
     if (asked == null) return l10n.invoiceCreditNoteNothing;
     _asked = asked;
     _attempt = null;
+    _figures = _lastShown = null;
     return _readFigures();
   }
 
@@ -235,6 +239,7 @@ class InvoiceCreditNoteSheet {
   /// Reads the figures of the entries into [_figures]; the sentence to show
   /// when there are none.
   Future<String?> _readFigures() async {
+    _lastShown = _figures ?? _lastShown;
     final outcome = await _issuance.preview(
       workspaceId: invoice.workspaceId,
       invoiceId: invoice.id,
@@ -255,7 +260,8 @@ class InvoiceCreditNoteSheet {
   }
 
   /// Issues what is shown. The figures are read once more first: when they are
-  /// no longer the shown ones, the new ones are shown and nothing is issued.
+  /// no longer the shown ones, the new ones are shown and nothing is issued. They
+  /// are said to have changed only when they differ from those shown last.
   /// Nothing is sent once another account is signed in than the one that opened it.
   Future<String?> submit() async {
     if (!_outstanding.isSignedIn(_step)) return l10n.payBackAccountUnconfirmed;
@@ -272,7 +278,9 @@ class InvoiceCreditNoteSheet {
       final shown = _figures;
       final problem = await _readFigures();
       if (problem != null) return problem;
-      if (_figures != shown) return l10n.creditCheckChanged;
+      if (_figures != shown) {
+        return _figures == _lastShown ? l10n.creditCheckAgain : l10n.creditCheckChanged;
+      }
       if (!_step.context.mounted) return null;
       if (!_outstanding.isSignedIn(_step)) return l10n.payBackAccountUnconfirmed;
     }

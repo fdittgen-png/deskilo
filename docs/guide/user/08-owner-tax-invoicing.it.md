@@ -1074,7 +1074,7 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 1. In [Fatturazione](app:/invoices), tocchi un cliente e poi la fattura (oppure la tocchi nell'elenco per **Fatture**).
 2. Legga in alto cosa resta da pagare sul totale e la scadenza, oppure **Pagata per intero**.
 3. Legga **Cosa è successo**: l'emissione, la scadenza, ogni sollecito, un pagamento dichiarato dal cliente, il pagamento.
-4. Usi l'azione in basso: condividere il sollecito con il suo livello, **Conferma il pagamento**, **Abbina il pagamento** o **Rimborsa**.
+4. Usi l'azione in basso: condividere il sollecito con il suo livello, **Conferma il pagamento**, **Abbina il pagamento** o **Rimborsare**.
 5. Tocchi **Altro** per il PDF (**Vedi il PDF**, **Scarica il PDF**, **Condividi il PDF**), **Sospendi i solleciti**, **Abbina un pagamento** e le **Correzioni**: **Correggi con una fattura sostitutiva**, **Annulla questa fattura, emessa per errore**, **Stralcia il resto**.
 
 **Da sapere**
@@ -1181,7 +1181,7 @@ L'attività deve del denaro a un cliente per una nota di credito, e lei registra
 
 1. In [Fatturazione](app:/invoices), trovi **Pagare i rimborsi** in **Da fare** e tocchi **Vedi**.
 2. Tocchi il cliente e poi la nota di credito: indica **Rimborso dovuto** e **L’attività deve questo rimborso**.
-3. Tocchi **Rimborsa**, controlli importo, giorno e modalità, poi tocchi **Rimborsa**. [Rimborsare una nota di credito](help:user.money.invoices.pay-back) spiega il modulo.
+3. Tocchi **Rimborsare**, controlli importo, giorno e modalità, poi tocchi **Rimborsare**. [Rimborsare una nota di credito](help:user.money.invoices.pay-back) spiega il modulo.
 
 **Da sapere**
 

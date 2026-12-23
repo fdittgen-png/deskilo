@@ -6052,6 +6052,7 @@
   "createHostUnverified": "Su identidad no se puede verificar allí",
   "createOnHostBanner": "Este espacio se creará en {host}.",
   "creditCheckAction": "Comprobar los importes",
+  "creditCheckAgain": "Todavía no se ha emitido nada. Compruebe los importes una vez más.",
   "creditCheckChange": "Cambiar los datos",
   "creditCheckChanged": "Los importes han cambiado entretanto y no se ha emitido nada. Compruébelos de nuevo.",
   "creditCheckFailed": "No se pudieron leer los importes, así que todavía no se puede emitir nada. Inténtelo de nuevo.",

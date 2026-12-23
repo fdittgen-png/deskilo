@@ -11386,6 +11386,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get creditCheckAction => 'Comprobar los importes';
 
   @override
+  String get creditCheckAgain =>
+      'Todavía no se ha emitido nada. Compruebe los importes una vez más.';
+
+  @override
   String get creditCheckChange => 'Cambiar los datos';
 
   @override

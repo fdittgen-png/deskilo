@@ -6052,6 +6052,7 @@
   "createHostUnverified": "Ihre Identität kann dort nicht bestätigt werden",
   "createOnHostBanner": "Dieser Space wird auf {host} angelegt.",
   "creditCheckAction": "Beträge prüfen",
+  "creditCheckAgain": "Es wurde noch nichts ausgestellt. Bitte prüfen Sie die Beträge noch einmal.",
   "creditCheckChange": "Angaben ändern",
   "creditCheckChanged": "Die Beträge haben sich inzwischen geändert, es wurde nichts ausgestellt. Bitte prüfen Sie sie erneut.",
   "creditCheckFailed": "Die Beträge konnten nicht gelesen werden, daher kann noch nichts ausgestellt werden. Bitte versuchen Sie es erneut.",

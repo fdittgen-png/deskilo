@@ -14937,6 +14937,10 @@
   "@creditCheckAction": {
     "description": "Credit note: button of the first step, leads to the check"
   },
+  "creditCheckAgain": "Nothing was issued yet. Please check the amounts once more.",
+  "@creditCheckAgain": {
+    "description": "Credit note: the figures are shown again after they could not be read, and they are the same as before"
+  },
   "creditCheckChange": "Change the entries",
   "@creditCheckChange": {
     "description": "Credit note: button of the check that leads back to the first step"

@@ -698,6 +698,27 @@ void main() {
     expect(commands.sent, hasLength(1));
   });
 
+  for (final changed in [false, true]) {
+    testWidgets('amounts read again after a failure are checked once more, '
+        '${changed ? 'and a change is said' : 'and no change is said where there is none'}', (tester) async {
+      final commands = await _pump(tester, _sizes['phone']!);
+      await _openSheet(tester);
+      await _toCheck(tester);
+      commands.previewFailsWith = const JsonShapeException('rpc', 'net_cents', 'int', 'null');
+      await _submit(tester);
+      expect(find.textContaining('The amounts could not be read'), findsOneWidget);
+      commands.previewFailsWith = null;
+      if (changed) commands.figures = _figures(due: 0, back: 120000);
+      await _submit(tester);
+      expect(find.byKey(const ValueKey('invoice-credit-check-amounts')), findsOneWidget);
+      expect(find.textContaining('have changed meanwhile'), changed ? findsOneWidget : findsNothing);
+      expect(find.textContaining('Nothing was issued yet'), changed ? findsNothing : findsOneWidget);
+      expect(commands.sent, isEmpty);
+      await _submit(tester);
+      expect(commands.sent, hasLength(1));
+    });
+  }
+
   testWidgets('switched off, the owner switches credit notes on from the entry and goes on', (tester) async {
     final business = await _pumpOff(tester, {WorkspacePermission.workspaceSettings});
     expect(find.text('Credit notes are switched off'), findsOneWidget);

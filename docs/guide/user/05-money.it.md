@@ -1007,11 +1007,11 @@ L'azienda deve del denaro a un cliente per una nota di credito. Lei registra qua
 
 **Passaggi**
 
-1. Apra la nota di credito e tocchi **Rimborsa**. La trova anche in **Da fare**, sotto **Pagare i rimborsi**.
+1. Apra la nota di credito e tocchi **Rimborsare**. La trova anche in **Da fare**, sotto **Pagare i rimborsi**.
 2. Controlli l'**Importo**. È proposto tutto il dovuto; indichi meno per rimborsare una parte.
 3. Scelga il **Giorno**: dal giorno della nota di credito a oggi.
 4. Scelga la **Modalità di rimborso**: **Contanti**, **Bonifico**, **Carta** o **Altro**. Per non versare denaro, [tenga l'importo come credito](help:user.money.invoices.keep-credit).
-5. Legga la riga in basso: dice quanto resta poi da rimborsare. Tocchi **Rimborsa**.
+5. Legga la riga in basso: dice quanto resta poi da rimborsare. Tocchi **Rimborsare**.
 
 **Da sapere**
 
@@ -1031,9 +1031,9 @@ Il cliente comprerà di nuovo e accetta di usare l'importo di una nota di credit
 
 **Passaggi**
 
-1. Apra la nota di credito e tocchi **Rimborsa**.
+1. Apra la nota di credito e tocchi **Rimborsare**.
 2. Indichi l'**Importo**: tutto o una parte.
-3. In **Modalità di rimborso** scelga **Tieni come credito per la prossima fattura**, poi tocchi **Tieni come credito**.
+3. In **Modalità di rimborso** scelga **Tenere come credito per la prossima fattura**, poi tocchi **Tenere come credito**.
 4. Quando la prossima fattura è emessa, la apra, scelga **Altro** → **Abbina un pagamento** e poi il credito.
 
 **Da sapere**

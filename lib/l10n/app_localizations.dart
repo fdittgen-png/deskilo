@@ -17155,6 +17155,12 @@ abstract class AppLocalizations {
   /// **'Check the amounts'**
   String get creditCheckAction;
 
+  /// Credit note: the figures are shown again after they could not be read, and they are the same as before
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was issued yet. Please check the amounts once more.'**
+  String get creditCheckAgain;
+
   /// Credit note: button of the check that leads back to the first step
   ///
   /// In en, this message translates to:

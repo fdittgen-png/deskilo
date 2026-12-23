@@ -11427,6 +11427,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get creditCheckAction => 'Beträge prüfen';
 
   @override
+  String get creditCheckAgain =>
+      'Es wurde noch nichts ausgestellt. Bitte prüfen Sie die Beträge noch einmal.';
+
+  @override
   String get creditCheckChange => 'Angaben ändern';
 
   @override

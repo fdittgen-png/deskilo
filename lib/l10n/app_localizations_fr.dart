@@ -11443,6 +11443,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get creditCheckAction => 'Vérifier les montants';
 
   @override
+  String get creditCheckAgain =>
+      'Rien n’a encore été émis. Veuillez vérifier les montants une nouvelle fois.';
+
+  @override
   String get creditCheckChange => 'Modifier la saisie';
 
   @override

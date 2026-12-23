@@ -24,6 +24,7 @@
   "creditCheckGoodsKept": "El cliente se queda los productos",
   "creditCheckFailed": "No se pudieron leer los importes, así que todavía no se puede emitir nada. Inténtelo de nuevo.",
   "creditCheckChanged": "Los importes han cambiado entretanto y no se ha emitido nada. Compruébelos de nuevo.",
+  "creditCheckAgain": "Todavía no se ha emitido nada. Compruebe los importes una vez más.",
   "creditOffEntry": "Emitir una rectificativa (desactivado)",
   "creditOffTitle": "Las facturas rectificativas están desactivadas",
   "creditOffAsk": "Una factura rectificativa corrige una factura emitida y reduce lo que queda por pagar. ¿Activar las rectificativas para su empresa y continuar?",
