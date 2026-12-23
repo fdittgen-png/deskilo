@@ -80,8 +80,13 @@ void main() {
         level(DateTime(2026, 9, 20, 12), dueOn: DateTime(2026, 10)),
         isNull,
       );
+      // The whole due day still counts as in time; the next day is late.
       expect(
-        level(DateTime(2026, 10, 1, 0, 30), dueOn: DateTime(2026, 10)),
+        level(DateTime(2026, 10, 1, 23, 59), dueOn: DateTime(2026, 10)),
+        isNull,
+      );
+      expect(
+        level(DateTime(2026, 10, 2, 0, 30), dueOn: DateTime(2026, 10)),
         1,
       );
     });
