@@ -10,10 +10,12 @@ import 'package:deskilo/core/demo/data/bank_line_ends.dart';
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/bank_import_commands.dart';
+import 'package:deskilo/features/money/domain/bank/bank_match.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
-import 'package:deskilo/features/money/presentation/widgets/bank_line_dialogs.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_lines_sheet.dart';
+import 'package:deskilo/features/money/presentation/widgets/bank_out_review.dart';
+import 'package:deskilo/features/money/presentation/widgets/bank_review_sending.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -224,7 +226,7 @@ void main() {
 
     testWidgets('a debit with nothing to match offers to record the bill only for who captures bills', (tester) async {
       final none = await lineAt(2);
-      final answers = <BankOutChoice?>[];
+      final answers = <BankOutAnswer?>[];
       Future<void> open({required bool canRecordBill}) async {
         await tester.pumpWidget(
           MaterialApp(
@@ -232,7 +234,19 @@ void main() {
             supportedLocales: AppLocalizations.supportedLocales,
             home: Builder(
               builder: (context) => TextButton(
-                onPressed: () async => answers.add(await showBankOutDialog(context, none, canRecordBill: canRecordBill)),
+                onPressed: () async => answers.add(
+                  await showBankOutReview(
+                    context,
+                    item: BankWorkItem(none, const [], null),
+                    commands: BankImportCommands(bank),
+                    page: BankReviewPage(
+                      open: const [],
+                      readAgain: () async => throw UnsupportedError('nothing is sent here'),
+                      onSettled: (_) {},
+                    ),
+                    canRecordBill: canRecordBill,
+                  ),
+                ),
                 child: const Text('open'),
               ),
             ),

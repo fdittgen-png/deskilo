@@ -11,6 +11,8 @@ import 'package:crypto/crypto.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show MatchResolution;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show supportedCurrencies;
 
+import '../../../core/codes/dk_code.dart';
+import '../../../core/data/server_error.dart';
 import '../../../core/trace/trace_logger.dart';
 
 import '../domain/bank/bank_file.dart';
@@ -39,6 +41,9 @@ typedef BankImportOutcome = ({
 
 
 String _cut(String s, int width) => s.length <= width ? s : s.substring(0, width);
+
+/// Whether [error] says that an invoice of a split owes another amount than the person saw.
+bool bankDueChanged(Object error) => serverErrorCode(error) == DkCode.dk409;
 
 class BankImportCommands {
   BankImportCommands(this._repository, {BankRequestIds? requests}) : _requests = requests ?? BankRequestIds();
@@ -412,7 +417,7 @@ class BankImportCommands {
     if (line.isMoneyIn || line.status != BankLineStatus.open || refund.amountCents != -line.amountCents) {
       return null;
     }
-    return _repository.reconcileRefund(line.id, invoiceId: refund.invoiceId, requestId: requestId);
+    return _repository.reconcileRefund(line.id, invoiceId: refund.invoiceId, refundId: refund.refundId, requestId: requestId);
   }
 
   /// BK1 (#5204) -- [line]'s refund undone for [reason]; null when nothing was

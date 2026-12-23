@@ -135,7 +135,7 @@
 11 test/features/money/asset_register_test.dart
 11 test/features/money/asset_valuations_screen_test.dart
 18 test/features/money/bank/bank_line_closes_test.dart
-14 test/features/money/bank/bank_line_ends_test.dart
+13 test/features/money/bank/bank_line_ends_test.dart
 12 test/features/money/bank_line_allocations_test.dart
 11 test/features/money/billing_customers_screen_test.dart
 17 test/features/money/billing_party_links_screens_test.dart
