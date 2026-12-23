@@ -3,8 +3,8 @@
 # of supabase/schema/functions with two lines changed, in the refunds. Patches bank_line_unlink and bank_statement_lines_v1
 # at one asserted anchor each. pgTAP 977 runs the undo of a part, the offer and the name of a part, and the entry of each
 # part; 858 runs the refund without parts.
-bank_line_facts@1329
-bank_line_unlink@1329
-bank_statement_lines_v1@1329
-compute_postings@1329
-reconcile_bank_line_refund_v1@1329
+bank_line_facts@1330
+bank_line_unlink@1330
+bank_statement_lines_v1@1330
+compute_postings@1330
+reconcile_bank_line_refund_v1@1330
