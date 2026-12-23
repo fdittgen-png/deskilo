@@ -68,7 +68,7 @@ const _tillFeatures = {WorkspaceFeature.counterReceipts, WorkspaceFeature.counte
 
 /// Whether a shop of [country] can sell at a till, as the server answers it; a country that is not known restricts
 /// nothing, as with every feature.
-bool countryHasTill(String? country) {
+bool _countryHasTill(String? country) {
   final code = (country ?? '').trim().toUpperCase();
   return code.isEmpty || countriesWithTill.contains(code);
 }
@@ -90,7 +90,7 @@ BusinessKindProposal proposalFor({
   final flags = <String, bool>{};
   final unknownKeys = <String>[];
   final notInCountry = <WorkspaceFeature>[];
-  final hasTill = countryHasTill(country);
+  final hasTill = _countryHasTill(country);
   for (final entry in profile.entries) {
     final feature = byKey[entry.key];
     if (feature == null) {

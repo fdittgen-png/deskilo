@@ -97,7 +97,8 @@ void main() {
     );
     expect(center.label, 'New invoice');
     await tester.tap(find.byType(ShellCenterButton));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
     // A practice invoices a single service too, so it is asked which kind: here the client's month.
     await tester.tap(find.byKey(const ValueKey('new-invoice-month')));
     await tester.pumpAndSettle();

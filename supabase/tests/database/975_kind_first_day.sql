@@ -48,6 +48,8 @@ $f$;
 create function pg_temp.said(p_place text, p_act text) returns text language sql as $$
   select coalesce((select said from day where place = p_place and act = p_act), 'never done')
 $$;
+-- the day it is for the businesses of this file, which all keep the time of Paris
+create function pg_temp.today() returns date language sql stable as $$ select (now() at time zone 'Europe/Paris')::date $$;
 create function pg_temp.day_on(p_days int, p_time time default '10:00') returns timestamptz language sql stable as $$
   select (((now() at time zone 'Europe/Paris')::date + p_days) + p_time) at time zone 'Europe/Paris'
 $$;
@@ -110,7 +112,7 @@ $f$;
 create function pg_temp.invoice(p_place text) returns void language plpgsql as $f$
 declare d jsonb;
 begin
-  d := pg_temp.act(p_place, 'invoice draft', format('select public.save_standalone_invoice_draft_v1(%L, null, null, %L, current_date, current_date + 30, '''', '''', %L)::text',
+  d := pg_temp.act(p_place, 'invoice draft', format('select public.save_standalone_invoice_draft_v1(%L, null, null, %L, pg_temp.today(), pg_temp.today() + 30, '''', '''', %L)::text',
     pg_temp.g(p_place, 'ws'), pg_temp.g(p_place, 'customer'), jsonb_build_array(jsonb_build_object('description', 'First service', 'quantity', '1',
       'unit_price', '60', 'basis', 'gross', 'supply', 'general', 'base_quantity', '1', 'service_id', pg_temp.g(p_place, 'service'),
       'unit', '{"code": "piece", "label": "pc", "un_ece_code": "H87"}'::jsonb))))::jsonb;
@@ -139,7 +141,7 @@ begin
       'description', 'Apples', 'quantity', 20, 'unit', 'piece', 'unit_price_cents', 100)))))::jsonb;
   perform pg_temp.keep(p_place, 'order', o ->> 'id');
   o := pg_temp.act(p_place, 'order sent', format('select public.mark_purchase_order_sent_v1(%L, %L, %L, %L)::text', ws, o ->> 'id', o ->> 'revision', gen_random_uuid()))::jsonb;
-  perform pg_temp.act(p_place, 'receipt', format('select public.record_receipt_and_put_away_v1(%L, %L, %L, current_date, %L, '''', %L, %L)::text', ws,
+  perform pg_temp.act(p_place, 'receipt', format('select public.record_receipt_and_put_away_v1(%L, %L, %L, pg_temp.today(), %L, '''', %L, %L)::text', ws,
     o ->> 'id', o ->> 'revision', '[{"line_no": 1, "quantity": 20}]'::jsonb, gen_random_uuid(), jsonb_build_array(jsonb_build_object(
       'line_no', 1, 'item_id', s ->> 'id', 'quantity', 20,
       'location_id', (select l.id from public.stock_locations l where l.workspace_id = ws::uuid and l.code = 'MAIN')))));
@@ -179,7 +181,7 @@ begin
     pg_temp.g(p_place, 'customer'), p))::jsonb;
   perform pg_temp.keep(p_place, 'pass', e ->> 'entitlement_id');
   perform pg_temp.keep(p_place, 'invoice', e ->> 'invoice_id');
-  perform pg_temp.act(p_place, 'pass paid', format('select public.record_standalone_payment_v1(%L, %L, 12000, '''', ''card'', current_date, array[%L]::uuid[], %L)::text', ws,
+  perform pg_temp.act(p_place, 'pass paid', format('select public.record_standalone_payment_v1(%L, %L, 12000, '''', ''card'', pg_temp.today(), array[%L]::uuid[], %L)::text', ws,
     pg_temp.g(p_place, 'customer'), e ->> 'invoice_id', gen_random_uuid()));
   perform pg_temp.act(p_place, 'class booked', format('select public.book_session_once(%L, %L, %L, %L)::text', ws, gen_random_uuid(),
     (select s.id from public.sessions s where s.workspace_id = ws::uuid order by s.starts_at limit 1), pg_temp.g(p_place, 'customer')));
