@@ -11,7 +11,7 @@
   "@settingLabelSecurityBadgeSigninWhere": {
     "description": "Shown as a text in settings labels (workspace)."
   },
-  "settingHintSecurityBadgeSigninWhere": "enrolled_kiosks: only on the devices this business enrolled as kiosks, which greet each person by name. any_device: on any device, where nobody is named before the PIN.",
+  "settingHintSecurityBadgeSigninWhere": "Enrolled kiosks only: the devices this business enrolled as kiosks, which greet each person by name. Any device: nobody is named before the PIN.",
   "@settingHintSecurityBadgeSigninWhere": {
     "description": "Shown as a text in settings labels (workspace)."
   },

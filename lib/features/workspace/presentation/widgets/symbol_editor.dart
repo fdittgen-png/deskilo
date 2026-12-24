@@ -117,7 +117,7 @@ class _SymbolEditorState extends ConsumerState<SymbolEditor> {
               WorkspaceAvatar(workspace: workspace, radius: 24),
             const SizedBox(width: AppSpacing.md),
             SizedBox(
-              width: 96,
+              width: 160,
               child: AppTextField(
                 key: const ValueKey('symbol-letters'),
                 controller: _text,

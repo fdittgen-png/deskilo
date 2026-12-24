@@ -203,7 +203,7 @@
   "@settingHintCounterTerminalPairAttempts": {
     "description": "#4454 the setting counter.terminal_pair_attempts in the business settings"
   },
-  "settingLabelCounterTerminalOperatorMinutes": "Board cashier: minutes",
+  "settingLabelCounterTerminalOperatorMinutes": "A cashier stays signed in at a board for",
   "settingHintCounterTerminalOperatorMinutes": "How long a cashier who authorized a till board sells on it before authorizing it again; never longer than their own sign-in.",
   "@settingLabelCounterTerminalOperatorMinutes": {
     "description": "#4454 the setting counter.terminal_operator_minutes in the business settings"

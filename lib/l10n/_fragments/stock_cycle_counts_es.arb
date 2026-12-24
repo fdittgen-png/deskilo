@@ -1,7 +1,7 @@
 {
-  "settingLabelStockCycleCountHighValueMinor": "Recuento cíclico: umbral de alto valor",
+  "settingLabelStockCycleCountHighValueMinor": "Los artículos se consideran valiosos desde",
   "settingHintStockCycleCountHighValueMinor": "El valor, en unidades menores de la moneda de la empresa, a partir del cual lo que un lugar contiene de un artículo se considera de alto valor para un plan de recuento sin umbral propio.",
-  "settingLabelStockExpiryHorizonDays": "Informe de caducidad: horizonte",
+  "settingLabelStockExpiryHorizonDays": "El informe de caducidad abarca los próximos",
   "@settingLabelStockExpiryHorizonDays": {
     "description": "#4431 setting label"
   },
@@ -9,6 +9,6 @@
   "@settingHintStockExpiryHorizonDays": {
     "description": "#4431 setting hint"
   },
-  "settingLabelStockCycleCountOverdueDays": "Recuento cíclico: vencido tras",
+  "settingLabelStockCycleCountOverdueDays": "Un recuento vencido se avisa después de",
   "settingHintStockCycleCountOverdueDays": "Cuántos días puede seguir abierta una tarea de recuento cíclico después de su fecha antes de que la bandeja la declare vencida."
 }

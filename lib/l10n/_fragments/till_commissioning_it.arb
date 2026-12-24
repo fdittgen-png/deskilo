@@ -1,5 +1,5 @@
 {
-  "settingLabelCounterTseOutageCutoffHours": "Termine per guasto TSE (ore)",
+  "settingLabelCounterTseOutageCutoffHours": "La cassa continua senza la sua TSE per",
   "settingHintCounterTseOutageCutoffHours": "Per quanto tempo una cassa in Germania continua a vendere mentre la sua TSE non risponde, contato dall'inizio del guasto. Dopo, le nuove vendite attendono la TSE o la decisione motivata del titolare. 48 ore è un valore predefinito del prodotto, non una soglia di legge: fatelo confermare da un consulente fiscale.",
   "tillCommissioningTitle": "Messa in servizio",
   "tillCommissioningCommissioned": "Messa in servizio: le prove richieste da questo paese sono registrate.",

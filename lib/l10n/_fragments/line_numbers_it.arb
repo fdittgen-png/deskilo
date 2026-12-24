@@ -55,7 +55,7 @@
   "@lineNumberFix": {
     "description": "#4996 a save refused while a line number is refused"
   },
-  "settingLabelQuoteLineNumberStep": "Passo dei numeri di riga di preventivi e ordini",
+  "settingLabelQuoteLineNumberStep": "Le righe di preventivi e ordini sono numerate a passi di",
   "@settingLabelQuoteLineNumberStep": {
     "description": "#4996 label of the setting quotes.line_number_step"
   },
