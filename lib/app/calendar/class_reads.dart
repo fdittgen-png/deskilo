@@ -19,7 +19,6 @@ import '../../features/money/providers/money_providers.dart' show allServicesPro
 import '../../features/sessions/domain/class_plan.dart';
 import '../../features/sessions/domain/room_booked_span.dart';
 import '../../features/sessions/domain/session_change_set.dart';
-import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/domain/session_room_reservations.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
