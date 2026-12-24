@@ -26,13 +26,14 @@ class MeWhoSeesMe extends ConsumerWidget {
   const MeWhoSeesMe({super.key});
 
   /// The parts in the order a person thinks of them: who I am, what I do, how to reach me, where I am, who may
-  /// write to me.
+  /// write to me, and what a business I work for learns.
   static const _parts = [
     VisibilityField.identity,
     VisibilityField.about,
     VisibilityField.contactChannels,
     VisibilityField.presence,
     VisibilityField.reachability,
+    VisibilityField.busyTimes,
   ];
 
   @override
@@ -80,7 +81,11 @@ class MeWhoSeesMe extends ConsumerWidget {
                   VisibilityField.reachability => l10n.visibilityAskWrite,
                   _ => null,
                 },
-                note: field == VisibilityField.identity ? l10n.meAudienceAlways : null,
+                note: switch (field) {
+                  VisibilityField.identity => l10n.meAudienceAlways,
+                  VisibilityField.busyTimes => l10n.visibilityBusyTimesNote,
+                  _ => null,
+                },
                 onEditAbout: field == VisibilityField.about
                     ? () => editing.editAbout(context, visibility)
                     : null,

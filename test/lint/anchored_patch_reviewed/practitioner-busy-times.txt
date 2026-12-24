@@ -1,0 +1,4 @@
+# Restates session_exception_save from the live definition after 1342: the text pg_get_functiondef answers, with seven lines more
+# after session_date_present: a change that leaves too short a way is refused until it carries a reason. pgTAP 978 and 980 run
+# the earlier rules, 985 the new one.
+session_exception_save@1348

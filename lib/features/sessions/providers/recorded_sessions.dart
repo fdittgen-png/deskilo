@@ -66,6 +66,7 @@ SessionPractitioner recordingPractitioner(SessionPractitioner p) => SessionPract
   serviceIds: p.serviceIds,
   hours: p.hours,
   exceptions: p.exceptions,
+  travelMinutes: p.travelMinutes,
   retired: p.retired,
   revision: p.revision,
 );

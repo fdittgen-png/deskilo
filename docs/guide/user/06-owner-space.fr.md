@@ -729,6 +729,8 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 
 **Horaires de la semaine** : chaque ligne est un jour avec un début et une fin ; **Ajouter des horaires** ajoute le jour suivant sur la journée de travail de l'entreprise. **Exceptions aux horaires** : une date avec un début et une fin, et **Travaille à ces heures** activé pour des heures en plus ou désactivé pour des heures non travaillées. Deux lignes d'un même jour peuvent se toucher (9:00–12:00 et 12:00–14:00) mais jamais se chevaucher ; une exception a besoin de sa date. Une ligne qui enfreint une règle le dit sous elle, et rien n'est enregistré avant la correction.
 
+**Pris ailleurs** : une personne qui enseigne chez vous peut faire savoir à votre établissement quand elle est prise dans un autre établissement du même serveur. Vous n’apprenez que le début et la fin, comme un temps d’absence : aucun rendez-vous n’est alors proposé, et aucun cours n’y est déplacé. D’un établissement d’un autre serveur, rien n’est connu, ce qui ne signifie jamais que la personne est libre. **Minutes nécessaires entre deux lieux** (de 0 à 240) : quand un cours déplacé laisse moins de temps, la planification dit que le temps pour venir est court. Continuez avec un motif, conservé avec la modification, ou revenez au brouillon. Les clients ne sont pas concernés.
+
 <!-- anchor: user.sessions.practitioners.engagements -->
 #### Engagements
 

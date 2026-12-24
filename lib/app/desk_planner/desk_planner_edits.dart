@@ -33,6 +33,7 @@ import '../../l10n/app_localizations.dart';
 import 'desk_planner_date_form.dart';
 import 'desk_planner_grid.dart' show PlannerActions;
 import 'desk_planner_kept.dart';
+import 'desk_planner_travel.dart';
 import 'planner_room_holds.dart';
 
 export 'desk_planner_date_form.dart' show PlannerWeek;
@@ -187,6 +188,18 @@ abstract final class PlannerEdits {
     final refusal = outcome.refusal;
     final position = refusal?.position;
     final named = position != null && position >= 0 && position < draft.changes.length;
+    // no refusal for good: with a reason the same draft is published again, and another change may ask in its turn
+    if (refusal?.details == travelShortDetail && named && draft.changes[position] is DatePlanned) {
+      final reason = await askTravelReason(context, change: words.of(draft.changes[position]));
+      if (reason == null) return;
+      final (draft: next, refusal: _) = await ref.read(sessionPlanCommandsProvider).goOn(workspaceId, position, reason);
+      ref.invalidate(sessionPlanDraftProvider(workspaceId));
+      if (next == null || !context.mounted) {
+        if (context.mounted) AppSnack.error(context, l10n.sessionPlannerPublishLost);
+        return;
+      }
+      return publish(context, ref, workspaceId, next, words);
+    }
     final remove = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(

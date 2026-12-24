@@ -48542,6 +48542,12 @@ abstract class AppLocalizations {
   /// **'Leave {side}'**
   String meLeaveSide(String side);
 
+  /// In the question before leaving a business: what becomes of the record of a person who teaches there
+  ///
+  /// In en, this message translates to:
+  /// **'If you teach there, your teacher\'s record stays with the business and is no longer linked to you.'**
+  String get meLeaveTeacher;
+
   /// Title of the confirmation before leaving a space.
   ///
   /// In en, this message translates to:
@@ -74256,6 +74262,24 @@ abstract class AppLocalizations {
   /// **'Week planner'**
   String get sessionPlannerTitle;
 
+  /// The button that publishes with the reason
+  ///
+  /// In en, this message translates to:
+  /// **'Go on with this reason'**
+  String get sessionPlannerTravelGoOn;
+
+  /// Says that the time is short, and nothing of the other place
+  ///
+  /// In en, this message translates to:
+  /// **'The time to get there is shorter than the minutes set for this person. Go on with a reason, or change the class.'**
+  String get sessionPlannerTravelShort;
+
+  /// The planner is asked for a reason: the class leaves too little time to come from another place
+  ///
+  /// In en, this message translates to:
+  /// **'Short time to get there'**
+  String get sessionPlannerTravelTitle;
+
   /// #3630 the rooms and practitioners editors: sessionPractitionerAdd
   ///
   /// In en, this message translates to:
@@ -74321,6 +74345,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Services they give'**
   String get sessionPractitionerServices;
+
+  /// The sheet of a practitioner: the minutes between a class here and a time taken elsewhere
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes needed between two places'**
+  String get sessionPractitionerTravel;
+
+  /// What the minutes do
+  ///
+  /// In en, this message translates to:
+  /// **'If a class leaves less time to come from another place, the planner is asked for a reason. 0 asks nothing.'**
+  String get sessionPractitionerTravelHint;
+
+  /// Shown when the number is out of range [not a count: max]
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 0 to {max} minutes.'**
+  String sessionPractitionerTravelRange(int max);
 
   /// #3630 the rooms and practitioners editors: sessionPractitionersEmpty
   ///
@@ -100709,6 +100751,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A few words about you'**
   String get visibilityBio;
+
+  /// Who sees me: the part that lets a chosen business know when the person is taken elsewhere
+  ///
+  /// In en, this message translates to:
+  /// **'My busy times'**
+  String get visibilityBusyTimes;
+
+  /// Under the dial of the busy times: what the business learns
+  ///
+  /// In en, this message translates to:
+  /// **'For a business you teach for: when you are taken at another business on this server. It learns the start and the end, nothing else, and plans you around them. A business on another server is told “not known”, never “free”.'**
+  String get visibilityBusyTimesNote;
 
   /// Audience summary for chosen spaces, with how many were chosen.
   ///
