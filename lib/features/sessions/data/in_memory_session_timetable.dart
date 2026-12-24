@@ -204,8 +204,7 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
           one.entryId,
           location: location,
           dateChanges: dateChangesOf,
-          from: from,
-          until: until,
+          window: (from: from, until: until),
         );
         saved.add(one);
       }

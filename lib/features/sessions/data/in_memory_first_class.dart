@@ -49,7 +49,7 @@ class InMemoryFirstClass {
     if (!(await caller()).allowed) {
       throw const PostgrestException(message: 'the timetable is written by whoever manages the services', code: DkCode.dkn01);
     }
-    if (draft.weekdays.isEmpty || draft.weekdays.any((day) => day < DateTime.monday || day > DateTime.sunday)) {
+    if (draft.weekdays.isEmpty || draft.weekdays.any((day) => day < 1 || day > DateTime.daysPerWeek)) {
       throw _refused('weekdays_malformed');
     }
   }
@@ -100,7 +100,7 @@ class InMemoryFirstClass {
       name: made.name.trim(),
       priceCents: made.priceMinor,
       vatRateId: vatRateId,
-      supplyClass: SupplyClass.values.firstWhere((c) => c.wire == fields['supply_class'], orElse: () => SupplyClass.property),
+      supplyClass: SupplyClass.fromWire(fields['supply_class'] as String?),
       details: ServiceDetails(
         description: fields['description'] as String? ?? '',
         durationMinutes: fields['duration_minutes'] as int?,
@@ -124,10 +124,8 @@ class InMemoryFirstClass {
   /// The practitioner the caller is: the one linked to their member, or a new one under the name of their account.
   Future<String> _caller(String workspaceId) async {
     final (:memberId, :name, allowed: _) = await caller();
-    final known = (await resources.practitioners(workspaceId))
-        .where((p) => !p.retired && p.memberId != null && p.memberId == memberId)
-        .firstOrNull;
-    if (known != null) return known.id;
+    final known = memberId == null ? null : resources.practitionerIdOf(workspaceId, memberId);
+    if (known != null) return known;
     final given = name.trim();
     if (given.isEmpty) throw _refused('practitioner_name_missing');
     final short = given.length > SessionResourceLimits.nameMaxLength

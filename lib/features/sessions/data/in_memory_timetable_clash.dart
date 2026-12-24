@@ -17,16 +17,15 @@ import 'timetable_session_plan.dart';
 /// A session with the time before and after it that is taken too.
 typedef _Taken = ({PlannedSession session, DateTime from, DateTime until});
 
-/// Refuses the entry [entryId] of [timetable] when one of its sessions between [from] and [until] meets another class: by its
-/// first such date, and there who gives it before the room, and the room before whoever else leads it.
+/// Refuses the entry [entryId] of [timetable] when one of its sessions in [window] meets another class: by its first such
+/// date, and there who gives it before the room, and the room before whoever else leads it.
 Future<void> refuseTimetableClash(
   SessionTimetableRepository timetable,
   String workspaceId,
   String entryId, {
   required tz.Location Function() location,
   required Map<DateTime, DateChange> Function(String entryId) dateChanges,
-  required DateTime from,
-  required DateTime until,
+  required ({DateTime from, DateTime until}) window,
 }) async {
   final buffers = {
     for (final e in await timetable.entries(workspaceId))
@@ -39,7 +38,7 @@ Future<void> refuseTimetableClash(
     dateChanges: dateChanges,
   );
   final all = <_Taken>[
-    for (final s in await plan.sessions(workspaceId, from: from, to: until))
+    for (final s in await plan.sessions(workspaceId, from: window.from, to: window.until))
       if (buffers[s.entryId] case (final before, final after))
         (session: s, from: s.startsAt.subtract(before), until: s.endsAt.add(after)),
   ];
@@ -49,16 +48,7 @@ Future<void> refuseTimetableClash(
         if (t.session.entryId != entryId && t.from.isBefore(own.until) && own.from.isBefore(t.until)) t.session,
     ];
     if (others.isEmpty) continue;
-    bool leads(String id) => others.any((s) => s.practitionerId == id || s.leaders.any((l) => l.practitionerId == id));
-    final session = own.session;
-    final helper = session.leaders.skip(1).where((l) => leads(l.practitionerId)).firstOrNull;
-    final detail = leads(session.practitionerId)
-        ? 'practitioner_taken'
-        : session.roomId != null && others.any((s) => s.roomId == session.roomId)
-        ? 'room_taken'
-        : helper == null
-        ? null
-        : jsonEncode({'reason': 'leader_taken', 'practitioner_id': helper.practitionerId});
+    final session = own.session, detail = _whatIsTaken(session, others);
     if (detail == null) continue;
     throw PostgrestException(
       message: 'already taken then',
@@ -67,4 +57,13 @@ Future<void> refuseTimetableClash(
       hint: isoDay(tz.TZDateTime.from(session.startsAt, location())),
     );
   }
+}
+
+/// What of [session] one of the classes at its time, [others], has already, as the server says it; null when nothing.
+String? _whatIsTaken(PlannedSession session, List<PlannedSession> others) {
+  bool leads(String id) => others.any((s) => s.practitionerId == id || s.leaders.any((l) => l.practitionerId == id));
+  if (leads(session.practitionerId)) return 'practitioner_taken';
+  if (session.roomId != null && others.any((s) => s.roomId == session.roomId)) return 'room_taken';
+  final helper = session.leaders.skip(1).where((l) => leads(l.practitionerId)).firstOrNull;
+  return helper == null ? null : jsonEncode({'reason': 'leader_taken', 'practitioner_id': helper.practitionerId});
 }

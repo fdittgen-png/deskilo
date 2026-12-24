@@ -165,6 +165,10 @@ class InMemorySessionResources implements SessionResourceRepository {
     return () => _practitioners[workspaceId] = held;
   }
 
+  /// The practitioner in use who is linked to the member [memberId]; null when there is none.
+  String? practitionerIdOf(String workspaceId, String memberId) =>
+      _practitioners[workspaceId]?.where((p) => !p.retired && p.memberId == memberId).firstOrNull?.id;
+
   /// Makes the member [memberId] a practitioner under [name], linked to them and without a consent, and answers the id.
   String addPractitionerOf(String workspaceId, {required String? memberId, required String name}) {
     final id = '$workspaceId-practitioner-${_next++}';

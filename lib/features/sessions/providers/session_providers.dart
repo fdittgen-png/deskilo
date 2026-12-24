@@ -35,9 +35,9 @@ import 'session_resource_providers.dart';
 
 export '../data/in_memory_class_directory.dart' show InMemoryClassDirectory; // #4993
 export '../data/in_memory_client_booking.dart' show InMemoryClientBooking; // the desk books a client into a class
+export '../data/in_memory_first_class.dart' show FirstClassCaller, InMemoryFirstClass;
 export '../data/in_memory_my_sessions.dart' show InMemoryMySessions; // #3634
 export '../data/in_memory_place_payments.dart' show InMemoryPlacePayments; // what paid the places of the Demo's rosters
-export '../data/in_memory_first_class.dart' show FirstClassCaller, InMemoryFirstClass;
 export '../data/in_memory_practitioner_engagements.dart' show InMemoryPractitionerEngagements; // #4352
 export '../data/in_memory_session_clients.dart' show InMemorySessionClients; // #3635 #4356
 // the studio's customers at the desk: the Demo's answer for the same port

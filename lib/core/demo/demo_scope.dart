@@ -93,7 +93,6 @@ import '../../features/auth/providers/oauth_consent_providers.dart';
 import '../../features/mcp/providers/mcp_providers.dart';
 import '../../features/plan/providers/default_level_controller.dart';
 import '../../features/profile/providers/personal_preferences_providers.dart';
-import '../../features/profile/providers/profile_providers.dart';
 import '../../features/reservations/domain/booking_intent.dart';
 import '../../features/reservations/providers/default_period_controller.dart';
 import '../../features/reservations/providers/place_feedback_providers.dart';
@@ -175,12 +174,17 @@ import 'demo_space_routing.dart';
 import 'demo_till_layout_overrides.dart';
 import 'routing/demo_routing_features.dart'
     show
+        InMemoryPrivacyRecords,
+        captureReaderNameFromProfile,
         linkedMeRepositoryProvider,
         meCalendarFeedRepositoryProvider,
         meCalendarRepositoryProvider,
         meFunctionsRepositoryProvider,
         meMeetingRepositoryProvider,
         meRepositoryProvider,
+        memberProfileRepositoryProvider,
+        privacyRecordRepositoryProvider,
+        profileRepositoryProvider,
         workspaceAccessRepositoryProvider,
         workspaceExportRepositoryProvider;
 import 'seed/demo_house_seed.dart' show demoHouseCountry, demoHouseCurrency;
