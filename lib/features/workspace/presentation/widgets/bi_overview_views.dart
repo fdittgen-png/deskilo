@@ -14,7 +14,6 @@ import 'bi_tile_face.dart';
 
 OverviewFigure? _figure(BiMeasure m) => m.detail as OverviewFigure?;
 
-/// The overview modules' views (#2583).
 /// A bare count in the reader's own digits; a dash when it is unknown.
 String _countCell(num? v, String locale, String? currency) =>
     v == null ? '—' : NumberFormat.decimalPattern(locale).format(v);
@@ -34,6 +33,7 @@ String? _passRule(BiMeasure m, AppLocalizations l10n) => switch (_figure(m)) {
   _ => null,
 };
 
+/// The overview modules' views (#2583).
 final overviewModuleViews = <String, BiModuleView>{
   'people.active_memberships_current': BiModuleView(
     title: (l10n) => l10n.overviewActiveMemberships,
