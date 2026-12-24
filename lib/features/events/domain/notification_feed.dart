@@ -154,6 +154,7 @@ const _moneyEvents = <EventType>{
   EventType.supplierPartyLink,
   EventType.soleDecision,
   EventType.purchaseTaxQualified,
+  EventType.purchaseHoldEnded,
   EventType.memberRolesLeft,
   EventType.partyLinkRequested, // #4690 a teacher's or supplier's link asked of this business
 };
