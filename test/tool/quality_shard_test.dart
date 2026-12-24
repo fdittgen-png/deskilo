@@ -155,6 +155,11 @@ void main() {
       expect(shardOf('test/app/shell/sub/a_test.dart'), reservationsShard);
       expect(shardOf('test/app/desk_measures_test.dart'), gate2Shard);
       expect(shardOf('test/app/shell_extra/a_test.dart'), coreShard);
+      // The calendar board runs beside the other features, by measured memory.
+      expect(shardOf('test/app/calendar/a_test.dart'), restShard);
+      expect(shardOf('test/core/ui/board/a_test.dart'), restShard);
+      expect(shardOf('test/app/calendar_extra/a_test.dart'), coreShard);
+      expect(shardOf('test/core/ui/a_test.dart'), coreShard);
       expect(shardOf('test/features/profile/a_test.dart'), coreShard);
       expect(shardOf('test/features/money_extra/a_test.dart'), restShard);
       expect(shardOf('test/features/mcp/a_test.dart'), restShard);
