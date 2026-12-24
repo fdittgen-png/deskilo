@@ -16546,6 +16546,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Backup del gestore — scadono secondo la loro rotazione';
 
   @override
+  String get erasureStoreClientRecords =>
+      'Lo spazio conserva ciò che deve conservare per obbligo proprio';
+
+  @override
   String get erasureStoreDeviceCaches =>
       'Copie sui suoi dispositivi — cancellate quando esce da ciascuno';
 

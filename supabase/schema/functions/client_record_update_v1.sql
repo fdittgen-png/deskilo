@@ -28,6 +28,9 @@ begin
   if p_changes is null or jsonb_typeof(p_changes) <> 'object' then
     raise exception 'the changes are an object' using errcode = 'DKO01', detail = 'changes';
   end if;
+  if v_r.state <> 'active' then
+    raise exception 'an archived record is no longer changed' using errcode = 'DKO01', detail = 'record_archived';
+  end if;
   if v_r.revision <> coalesce(p_expected_revision, -1) then
     raise exception 'the record changed since it was read' using errcode = 'DKO05', detail = 'record_changed';
   end if;
@@ -46,7 +49,7 @@ begin
   end if;
   update public.client_records
      set purpose = v_purpose, state = v_state, retention_policy_id = v_policy.id,
-         retention_policy_version = case when v_policy.id is distinct from v_r.retention_policy_id then v_policy.version
+         retention_policy_version = case when p_changes ? 'retention_policy_id' then v_policy.version
                                          else v_r.retention_policy_version end,
          revision = v_r.revision + 1
    where id = v_r.id;

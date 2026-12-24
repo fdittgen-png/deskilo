@@ -322,8 +322,8 @@ create function pg_temp.workbook(n int) returns text[] language sql as $f$
    where x ->> 'table' like 'client_record%'
 $f$;
 select is(pg_temp.workbook(9), null, 'whoever exports the business''s data writes no table of the client records');
-select is(pg_temp.workbook(1), array['client_record_exports', 'client_record_holds'],
-          'the owner''s workbook carries the exports and the holds, never the records or who read them');
+select is(pg_temp.workbook(1), array['client_record_disposals', 'client_record_exports', 'client_record_holds'],
+          'the owner''s workbook carries the disposals, the exports and the holds, never the records or who read them');
 
 -- ── kept as it was written ──────────────────────────────────────────────────────────────────────────────────────────
 select throws_ok(q, 'DKO01', 'a client record keeps its history', what)

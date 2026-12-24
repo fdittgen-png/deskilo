@@ -399,9 +399,10 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('customer_addresses'), // the addresses kept beside the billed one
   ExportSource.everyColumn('sales_policy_overrides'), // what a group or a customer says of partial deliveries
   ExportSource.everyColumn('freelance_projects'), ExportSource.everyColumn('project_entries'), // #5004 projects, entries
-  // of the client records only the holds, for their administrator, and who exported a record and why, for whoever holds
+  // of the client records only the holds, for their administrator, and who exported or disposed of a record, for whoever holds
   // auditClientRecords; a record, its notes, consents and assignments are handed over by client_record_export_v1
   ExportSource.everyColumn('client_record_holds'), ExportSource.everyColumn('client_record_exports'),
+  ExportSource.everyColumn('client_record_disposals'),
   // #4178 — the engagements of the services ordered, their steps and the invoice
   // lines that billed a direct commitment.
   ExportSource.everyColumn('service_fulfilments'),

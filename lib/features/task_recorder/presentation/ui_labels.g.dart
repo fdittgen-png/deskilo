@@ -2545,6 +2545,7 @@ Map<String, _Getter> _part4() => {
   'editorSeatNfcLabel': (l) => l.editorSeatNfcLabel,
   'engagementLinkNone': (l) => l.engagementLinkNone,
   'engagementStateOrdered': (l) => l.engagementStateOrdered,
+  'erasureStoreClientRecords': (l) => l.erasureStoreClientRecords,
   'eventSessionPaidBack': (l) => l.eventSessionPaidBack,
   'eventTypeExpenseSchedule': (l) => l.eventTypeExpenseSchedule,
   'eventTypeInvoicePayment': (l) => l.eventTypeInvoicePayment,

@@ -7,18 +7,24 @@ CREATE OR REPLACE FUNCTION public.client_record_rules()
 AS $function$
 declare
   v_kept text[] := public.system_column_names();
+  v_disposal boolean := tg_table_name in ('client_records', 'client_record_note_revisions', 'client_record_holds')
+    and coalesce(current_setting('deskilo.record_disposal', true), '')
+        = coalesce(to_jsonb(old) ->> case when tg_table_name = 'client_records' then 'id' else 'record_id' end, 'none');
 begin
   if tg_op = 'DELETE' then
-    -- only as part of removing the business or the customer's row, never on its own
-    if pg_trigger_depth() > 1 then
+    -- only as part of removing the business or the customer's row, or in the disposal of the record, never on its own
+    if pg_trigger_depth() > 1 or v_disposal then
       return old;
     end if;
     raise exception 'a client record keeps its history' using errcode = 'DKO01', detail = 'history_kept';
   end if;
   -- each table's own columns are read only in its own branch: a row of another table has none of them
   if tg_table_name = 'client_records' then
-    if (new.workspace_id, new.member_id, new.author_member_id, new.category, new.created_at)
-       is not distinct from (old.workspace_id, old.member_id, old.author_member_id, old.category, old.created_at) then
+    if (new.workspace_id, new.category, new.created_at) is not distinct from (old.workspace_id, old.category, old.created_at)
+       and (v_disposal
+            or (old.state = 'active' and new.state <> 'anonymised'
+                and (new.member_id, new.author_member_id, new.erase_asked_at)
+                    is not distinct from (old.member_id, old.author_member_id, old.erase_asked_at))) then
       return new;
     end if;
   elsif tg_table_name = 'client_record_assignments' then

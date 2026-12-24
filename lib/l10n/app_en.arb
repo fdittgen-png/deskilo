@@ -21847,6 +21847,10 @@
   "@erasureStoreBackups": {
     "description": "#1915 rights requests: erasureStoreBackups"
   },
+  "erasureStoreClientRecords": "The space keeps what it must keep by its own duty",
+  "@erasureStoreClientRecords": {
+    "description": "an erasure preview, under what is kept: one fixed sentence, said to everyone, whether or not the space keeps a client record of the person"
+  },
   "erasureStoreDeviceCaches": "Copies on your devices — cleared when you sign out of each",
   "@erasureStoreDeviceCaches": {
     "description": "#1915 rights requests: erasureStoreDeviceCaches"

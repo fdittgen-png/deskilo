@@ -48,5 +48,6 @@
   "clientConsentNothingToWithdraw": "Si può revocare solo un consenso dato.",
   "clientConsentBySubject": "Registrato dal cliente nel suo account",
   "clientConsentByStaff": "Registrato dallo staff per il cliente: {evidence}",
-  "clientConsentLine": "{purpose} ({document}): {decision}"
+  "clientConsentLine": "{purpose} ({document}): {decision}",
+  "erasureStoreClientRecords": "Lo spazio conserva ciò che deve conservare per obbligo proprio"
 }

@@ -16522,6 +16522,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Copias de seguridad del operador — caducan según su rotación';
 
   @override
+  String get erasureStoreClientRecords =>
+      'El espacio conserva lo que debe conservar por obligación propia';
+
+  @override
   String get erasureStoreDeviceCaches =>
       'Copias en sus dispositivos — se borran al cerrar sesión en cada uno';
 

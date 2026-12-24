@@ -16601,6 +16601,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Sauvegardes de l\'exploitant — expirent selon leur rotation';
 
   @override
+  String get erasureStoreClientRecords =>
+      'L’espace conserve ce qu’il doit conserver par obligation propre';
+
+  @override
   String get erasureStoreDeviceCaches =>
       'Copies sur vos appareils — effacées à la déconnexion de chacun';
 

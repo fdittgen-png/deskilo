@@ -9330,6 +9330,7 @@
   "@erasureStoreBackups": {
     "description": "#1915 rights requests: erasureStoreBackups"
   },
+  "erasureStoreClientRecords": "Lo spazio conserva ciò che deve conservare per obbligo proprio",
   "erasureStoreDeviceCaches": "Copie sui suoi dispositivi — cancellate quando esce da ciascuno",
   "@erasureStoreDeviceCaches": {
     "description": "#1915 rights requests: erasureStoreDeviceCaches"

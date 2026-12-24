@@ -16582,6 +16582,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sicherungen des Betreibers — laufen nach ihrem Turnus ab';
 
   @override
+  String get erasureStoreClientRecords =>
+      'Der Bereich behält, was er aus eigener Pflicht aufbewahren muss';
+
+  @override
   String get erasureStoreDeviceCaches =>
       'Kopien auf Ihren Geräten — beim Abmelden auf jedem gelöscht';
 

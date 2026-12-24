@@ -1,0 +1,24 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.client_records_erase(p_workspace_id uuid, p_member uuid)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_r public.client_records;
+begin
+  perform pg_advisory_xact_lock_shared(hashtextextended('client_record_holds:' || p_workspace_id::text, 0));
+  for v_r in select * from public.client_records r
+              where r.workspace_id = p_workspace_id and r.member_id = p_member order by r.id for update loop
+    if public.client_record_held(p_workspace_id, v_r.id) then
+      perform set_config('deskilo.record_disposal', v_r.id::text, true);
+      update public.client_records set erase_asked_at = coalesce(erase_asked_at, now()), revision = v_r.revision + 1 where id = v_r.id;
+      perform set_config('deskilo.record_disposal', '', true);
+    else
+      perform public.client_record_dispose(v_r, 'erase', 'membership_erasure', p_member);
+    end if;
+  end loop;
+end;
+$function$

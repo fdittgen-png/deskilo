@@ -48,5 +48,6 @@
   "clientConsentNothingToWithdraw": "Seul un consentement donné peut être retiré.",
   "clientConsentBySubject": "Enregistré par le client dans son compte",
   "clientConsentByStaff": "Enregistré par l’équipe pour le client : {evidence}",
-  "clientConsentLine": "{purpose} ({document}) : {decision}"
+  "clientConsentLine": "{purpose} ({document}) : {decision}",
+  "erasureStoreClientRecords": "L’espace conserve ce qu’il doit conserver par obligation propre"
 }

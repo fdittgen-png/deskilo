@@ -15,7 +15,7 @@ declare
   v_last public.client_record_note_revisions;
   v_revision integer;
 begin
-  select * into v_r from public.client_records r where r.id = p_record_id and r.workspace_id = p_workspace_id;
+  select * into v_r from public.client_records r where r.id = p_record_id and r.workspace_id = p_workspace_id for key share;
   if v_r.id is not null and p_note_id is not null then
     select * into v_last from public.client_record_note_revisions n
      where n.note_id = p_note_id order by n.revision desc limit 1;
