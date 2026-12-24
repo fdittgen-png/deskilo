@@ -44,7 +44,11 @@ class _Host extends StatefulWidget {
     this.onBulk,
     this.onOpen,
     this.onAction,
+    this.moreChips = 0,
   });
+
+  /// Chips beside the one of the late records.
+  final int moreChips;
 
   final List<_Rec> rows;
   final RecordsState state;
@@ -85,7 +89,10 @@ class _HostState extends State<_Host> {
     ],
     searchText: (r) => r.name,
     nameOf: (r) => r.name,
-    chips: [RecordChip(id: 'late', label: 'Late', keeps: (r) => r.late)],
+    chips: [
+      RecordChip(id: 'late', label: 'Late', keeps: (r) => r.late),
+      for (var i = 0; i < widget.moreChips; i++) RecordChip(id: 'more-$i', label: 'One of many $i', keeps: (_) => true),
+    ],
     amountOf: (r) => (currency: r.currency, minor: r.cents),
     formatAmount: (c, m) => '$m $c',
     onOpen: widget.onOpen ?? (_) {},
@@ -562,4 +569,17 @@ void main() {
     expect(_k('records-denied'), findsNothing);
     expect(_k('records-retry'), findsOneWidget);
   });
+
+  for (final height in const [240.0, 300.0, 480.0]) {
+    testWidgets('many chips in a table ${height.toInt()} high scroll, and the rows keep their room', (tester) async {
+      await _pump(tester, const _Host(rows: [_a, _b, _c], moreChips: 24), size: Size(800, height));
+      expect(tester.takeException(), isNull);
+      expect(find.text('Ada').hitTestable(), findsOneWidget, reason: 'the first record is on the page');
+
+      await tester.ensureVisible(_k('records-chip-more-23'));
+      await tester.pumpAndSettle();
+      expect(_k('records-chip-more-23').hitTestable(), findsOneWidget, reason: 'the last chip is reached');
+      expect(tester.takeException(), isNull);
+    });
+  }
 }

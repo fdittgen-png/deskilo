@@ -12,6 +12,7 @@
 // The rules (query, selection, totals) are records_table_model.dart; the
 // drawn parts are records_table_parts.dart.
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -265,17 +266,26 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
             final selected = _c.selected;
             final room = WindowClass.ofWidth(box.maxWidth);
             widget.onShown?.call([for (final r in shown) widget.keyOf(r)]);
+            // #4795 -- too short for its filter, rows and footer (a phone with its keyboard up): one scroll.
+            final floor = MediaQuery.textScalerOf(context).scale(KitMetrics.recordsFloor);
             final column = Column(
               children: [
-                RecordsToolbar<T>(
-                  controller: _c,
-                  filter: (text: _filter, focus: _filterFocus),
-                  columns: widget.columns,
-                  onToggleColumn: _toggleColumn,
-                  compact: room == WindowClass.compact,
-                  counted: widget.counted,
-                  fieldKey: widget.filterKey,
-                  hint: widget.filterHint,
+                // many chips take several lines: past half the table they scroll, so that the rows keep their room
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: math.max(box.maxHeight, floor) / 2),
+                  child: SingleChildScrollView(
+                    primary: false,
+                    child: RecordsToolbar<T>(
+                      controller: _c,
+                      filter: (text: _filter, focus: _filterFocus),
+                      columns: widget.columns,
+                      onToggleColumn: _toggleColumn,
+                      compact: room == WindowClass.compact,
+                      counted: widget.counted,
+                      fieldKey: widget.filterKey,
+                      hint: widget.filterHint,
+                    ),
+                  ),
                 ),
                 if (selected.isNotEmpty && widget.bulkActions.isNotEmpty)
                   RecordsBulkBar(
@@ -293,8 +303,6 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
                 _footer(shown, room),
               ],
             );
-            // #4795 -- too short for its filter, rows and footer (a phone with its keyboard up): one scroll.
-            final floor = MediaQuery.textScalerOf(context).scale(KitMetrics.recordsFloor);
             if (box.maxHeight >= floor) return column;
             return SingleChildScrollView(
               child: SizedBox(height: floor, child: column),
