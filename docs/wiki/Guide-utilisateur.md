@@ -5562,6 +5562,9 @@ Le dossier client d’un client garde des notes sur lui pour une finalité, et l
 - Une correction n’écrase jamais : chaque version reste. Si quelqu’un a modifié la note depuis que vous l’avez ouverte, vous en êtes averti et la rouvrez.
 - Chaque ouverture d’un dossier est enregistrée. Une page que vous ne pouvez pas ouvrir dit seulement qu’elle vous est fermée.
 - Un consentement couvre la version du document qu’il nomme ; une nouvelle version se demande à nouveau. Un retrait est une nouvelle décision, et les précédentes restent.
+- **Qui a lu le dossier de ce client** ouvre une liste : qui a ouvert quelque chose, quand, pour quel motif, ce qui a été ouvert et combien de versions de notes, le plus récent d’abord ; touchez une ligne pour voir ce que cette personne a lu. Seules les personnes ayant le droit **Voir qui a lu les dossiers clients** la voient : le propriétaire, et ceux à qui il le donne sur la page des rôles. La liste ne dit jamais ce que contient un dossier et n’en ouvre aucun.
+- L’administrateur des dossiers peut **Exporter le dossier pour le client**, par exemple quand le client le demande. Indiquez le motif : il est conservé, et le client peut le lire dans l’export de ses propres données. Le fichier (JSON) contient les dossiers, chaque version des notes, les consentements et les attributions. Il laisse de côté, en le disant, si l’entreprise doit garder un dossier plus longtemps et qui l’a lu. Chaque export figure dans la liste de qui a lu.
+- Un fichier exporté, imprimé ou transmis se trouve hors de DesKilo : ce qui est modifié ou supprimé ici plus tard ne change pas ces copies.
 
 <!-- anchor: user.sessions.roster -->
 ### Liste d'appel
