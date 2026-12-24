@@ -11216,6 +11216,10 @@ Un document est une page faite de **bandes**. L'*en-tête* porte votre papier à
 
 L'éditeur s'ouvre sur ce qui s'imprime aujourd'hui. Un document que personne n'a conçu montre le modèle standard, avec une ligne au-dessus qui le dit. Votre première modification s'ajoute à ce modèle et en fait le vôtre ; d'ici là, rien n'est enregistré. Une langue sans modèle propre montre de la même façon celui de la langue par défaut, une proforma celui de la facture. Quand la lettre standard imprime un document, votre première modification remplace la lettre. **Réinitialiser au modèle par défaut** retire votre propre modèle : le document revient au standard, une langue revient à la langue par défaut. La question est posée seulement si vous avez un modèle propre à perdre, et Annuler le ramène.
 
+Deux personnes peuvent travailler sur les modèles en même temps. Enregistrer ne change que ce que vous avez modifié : ce que quelqu'un d'autre a enregistré pendant que votre page était ouverte reste. Si les deux ont modifié le même document dans la même langue, le dernier enregistrement l'emporte. Si les modèles enregistrés ne peuvent pas être lus, rien n'est enregistré et votre travail reste ouvert sur la page.
+
+Avant d'enregistrer, le designer imprime à l'essai chaque modèle que vous avez modifié : avec votre document le plus récent de ce type s'il y en a un, avec un exemple où chaque champ est rempli, et sans données. Si l'un d'eux ne peut pas être imprimé, rien n'est enregistré. Le message nomme le document, la langue, l'endroit et la cause, et ce document s'ouvre. Un modèle que vous n'avez pas modifié n'est pas vérifié et ne vous bloque jamais. Les images ne font pas partie de l'essai.
+
 | Élément | Ce qu'il vous apporte | À choisir quand |
 |---|---|---|
 | Modèles prêts à l'emploi (**Professionnel**, **Classique**, **Simple**, **Détaillé**, **Lettre formelle**) | Une conception terminée pour démarrer. Les modèles diffèrent pour les factures, proformas, relevés, accords et relances ; les documents structurels ont une seule mise en page fournie | Toujours : partez de **Professionnel** et changez peu de choses |

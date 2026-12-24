@@ -145,6 +145,8 @@ void main() {
         'working-directory: packages/deskilo_vat_declaration\n'
         'working-directory: packages/deskilo_invoice_model\n'
         'working-directory: packages/deskilo_accounting_interchange\n'
+        'working-directory: packages/schedule_board_core\n'
+        'working-directory: packages/schedule_board\n'
         'for p in packages/deskilo_jurisdiction_*/; do\n');
     write('.github/workflows/edge-functions.yml', 'deno test -A\n');
     write('.github/workflows/widgetbook.yml', 'bash tool/widgetbook/verify.sh');
@@ -203,6 +205,10 @@ void main() {
         "$header// F.\nvoid main() {}\n");
     write('packages/deskilo_jurisdiction_api/test/j_test.dart',
         "$header// J.\nvoid main() {}\n");
+    write('packages/schedule_board_core/test/time_test.dart',
+        "$header// S2.\nvoid main() {}\n");
+    write('packages/schedule_board/test/board_test.dart',
+        "$header// B2.\nvoid main() {}\n");
     write('supabase/functions/f/index_test.ts', "// F.\nDeno.test('a', () {});\n");
     write('tool/bench/b_test.dart', "$header// Bench.\nvoid main() {}\n");
     write('tool/widgetbook/test/c_test.dart',

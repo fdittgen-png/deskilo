@@ -44564,6 +44564,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportBadgesTitle => 'Badges des membres';
 
   @override
+  String reportBandErrorLiquid(String place) {
+    return 'La variable ou la condition « $place » n’est pas correcte.';
+  }
+
+  @override
   String get reportBusinessDesignNotPrinted =>
       'La mise en page propre à l\'entreprise n\'a pas pu être imprimée ; une autre a été utilisée.';
 
@@ -44611,6 +44616,24 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportCoversVat =>
       'Les déclarations de TVA de chaque période, préparées à partir des factures émises.';
+
+  @override
+  String reportDesignCannotPrint(
+    String document,
+    String language,
+    String cause,
+  ) {
+    return 'Non enregistré. $document ($language) ne peut pas être imprimé. $cause';
+  }
+
+  @override
+  String reportDesignCauseIn(String place, String cause) {
+    return '$place : $cause';
+  }
+
+  @override
+  String get reportDesignCauseUnknown =>
+      'Ce modèle ne permet pas de composer la page.';
 
   @override
   String get reportDesignEmpty => 'Bande vide — ajoutez un élément ci-dessous.';
@@ -44666,6 +44689,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Maquette importée. Enregistrez pour la conserver.';
 
   @override
+  String get reportDesignNotSaved =>
+      'Non enregistré. Vos modifications sont toujours ouvertes ici. Réessayez.';
+
+  @override
   String get reportDesignNoticeEmptied =>
       'Toutes les bandes sont vides. Le document s’imprime comme s’il n’avait pas de modèle propre.';
 
@@ -44688,6 +44715,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportDesignNoticeStandard =>
       'Ceci est le modèle standard. Votre première modification en fait le vôtre.';
+
+  @override
+  String get reportDesignPlaceBody => 'Corps';
+
+  @override
+  String get reportDesignPlaceFooter => 'Pied de page';
+
+  @override
+  String get reportDesignPlaceHeader => 'En-tête';
+
+  @override
+  String get reportDesignPlaceStrip => 'Bandeau de la page 2';
 
   @override
   String get reportDesignerDesign => 'Conception';

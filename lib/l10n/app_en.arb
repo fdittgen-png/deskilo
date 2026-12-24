@@ -58038,6 +58038,15 @@
   "@reportBadgesTitle": {
     "description": "#671 - report document text (reportBadgesTitle)"
   },
+  "reportBandErrorLiquid": "The placeholder or condition \"{place}\" is not correct.",
+  "@reportBandErrorLiquid": {
+    "description": "Why a band of a design cannot be filled, after the name of the band: {place} is the placeholder or condition at fault",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "reportBusinessDesignNotPrinted": "The business's own design could not be printed; another one was used.",
   "@reportBusinessDesignNotPrinted": {
     "description": "The same notice to someone who may not design: a fact about the business, without a button."
@@ -58093,6 +58102,37 @@
   "reportCoversVat": "The VAT returns of each period, prepared from the issued invoices.",
   "@reportCoversVat": {
     "description": "#3617 the reports declared once: reportCoversVat"
+  },
+  "reportDesignCannotPrint": "Not saved. {document} ({language}) cannot be printed. {cause}",
+  "@reportDesignCannotPrint": {
+    "description": "Refusal of Save in the report editor: {document} is the document, {language} the language of its design, {cause} the sentence that names the place and the reason",
+    "placeholders": {
+      "document": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignCauseIn": "{place}: {cause}",
+  "@reportDesignCauseIn": {
+    "description": "Where a band of a design is at fault: {place} is the band, {cause} the reason as a sentence",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignCauseUnknown": "The page cannot be built from this design.",
+  "@reportDesignCauseUnknown": {
+    "description": "Reason why a design cannot be printed when no place in it is known"
   },
   "reportDesignEmpty": "Empty band — add an element below.",
   "@reportDesignEmpty": {
@@ -58155,6 +58195,10 @@
   "@reportDesignImported": {
     "description": "#864 - the import landed but is not saved yet"
   },
+  "reportDesignNotSaved": "Not saved. Your changes are still open here. Try again.",
+  "@reportDesignNotSaved": {
+    "description": "Said when Save in the report editor failed for a reason the app does not know: nothing was stored, the draft is still on the page"
+  },
   "reportDesignNoticeEmptied": "Every band is empty. The document prints as if it had no design of its own.",
   "@reportDesignNoticeEmptied": {
     "description": "Report editor, when every band of the open document was emptied"
@@ -58178,6 +58222,22 @@
   "reportDesignNoticeStandard": "This is the standard design. Your first change makes it your own.",
   "@reportDesignNoticeStandard": {
     "description": "Report editor, above a document nobody has designed yet"
+  },
+  "reportDesignPlaceBody": "Body",
+  "@reportDesignPlaceBody": {
+    "description": "The body band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceFooter": "Footer",
+  "@reportDesignPlaceFooter": {
+    "description": "The footer band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceHeader": "Header",
+  "@reportDesignPlaceHeader": {
+    "description": "The header band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceStrip": "Strip of page 2",
+  "@reportDesignPlaceStrip": {
+    "description": "The strip at the top of every page after the first, as the place of a fault in a design"
   },
   "reportDesignerDesign": "Design",
   "@reportDesignerDesign": {

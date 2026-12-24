@@ -79,6 +79,9 @@ String _esc(String s) => s
 
 /// The default positioned layout of [kindId] (the reminders share one
 /// body, the level printed from the data).
+///
+/// The columns of a layout are equally wide. The footer has two, the seller and the account, so that an account number
+/// stands on one line; the number of the document follows the name of the seller.
 String defaultLetterLayoutXml(String kindId, LetterStrings s,
     {AddressWindow window = AddressWindow.right}) {
   final kind = reportKindById(kindId, reminderLevels: kMaxReminderLevels);
@@ -272,7 +275,7 @@ $body
     {% if special_mentions != "" %}<text style="small">{{ special_mentions }}</text>{% endif %}{% if insurance != "" %}<text style="small">{{ insurance }}</text>{% endif %}
     <columns>
       <column>
-        <text style="small">{{ workspace }}</text>
+        <text style="small">{{ workspace }}{% if number != "" %} · {{ number }}{% endif %}</text>
         <text style="small">{{ workspace_address }}</text>
         {% if seller_vat_id != "" %}<text style="small">${_esc(s.vatNumber)}: {{ seller_vat_id }}</text>{% endif %}
         {% if seller_registration != "" %}<text style="small">{{ seller_registration }}</text>{% endif %}
@@ -281,9 +284,6 @@ $body
         {% if iban != "" %}<text style="small">IBAN {{ iban }}</text>{% endif %}
         {% if bic != "" %}<text style="small">BIC {{ bic }}</text>{% endif %}{% if invoice_reference != "" %}<text style="small">${_esc(s.paymentReference)} {{ invoice_reference }}</text>{% endif %}
         {% if account_holder != "" %}<text style="small">{{ account_holder }}</text>{% endif %}
-      </column>
-      <column>
-        <text style="small">{{ number }}</text>
       </column>
     </columns>
   </footer>

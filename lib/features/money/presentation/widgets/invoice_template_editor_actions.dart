@@ -8,13 +8,15 @@ import 'package:deskilo_document_model/paper.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/realtime/saved_to.dart';
+import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../application/save_designs.dart';
 import '../../domain/invoice_pdf_template.dart';
 import '../../domain/report_kind.dart';
-import '../../providers/money_providers.dart';
+import '../design_trial.dart';
 import '../report_defaults.dart';
 import '../report_kind_labels.dart';
 import '../report_layout_actions.dart' show kindPaperOf;
@@ -39,30 +41,36 @@ mixin ReportTemplateEditorActions on ReportDraftActions, ReportDraftDocuments {
     return (name: workspace?.name ?? '', countryCode: workspace?.countryCode ?? '');
   }
 
+  /// Stores what was changed on this page over the designs as they are stored now, so that what somebody else saved while
+  /// the page was open stays. Every changed design is printed before; when one cannot print, or the save fails, nothing is
+  /// stored, the person is told, and the draft stays open.
   Future<void> editorSave() async {
     final l10n = context.l10n;
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
     editorUpdate(() => editorBusy = true);
-    try {
-      // #3742 — the reminder kinds come from the business's own rules.
-      final levels = (await ref.read(dunningRulesProvider.future)).levels;
-      await ref
-          .read(reportTemplateRepositoryProvider)
-          .setInvoicePdfTemplate(workspace.id, editorAssemble(levels));
-    } on Object catch (e, st) {
-      TraceLogger.instance.error('money', 'set invoice template failed',
-          error: e, stackTrace: st);
-      if (!mounted) return;
-      editorUpdate(() => editorBusy = false);
-      AppSnack.error(
-        context,
-        l10n.workspaceGenericError,
-      );
+    final trials = await editorTrials();
+    if (!mounted) return;
+    final change = editorChange(editorReminderLevels);
+    final save = ref.read(saveDesignsProvider);
+    UnprintableDesign? refused;
+    final problem = await guardSave(
+      domain: 'money',
+      message: 'set invoice template failed',
+      saves: SavedTables(ref, const ['workspaces']),
+      action: () async {
+        refused = await tryDesigns(trials);
+        if (refused == null) await save(workspace.id, change);
+      },
+      problem: (e) => guardedFailureText(l10n, e, otherwise: l10n.reportDesignNotSaved),
+    );
+    if (!mounted) return;
+    editorUpdate(() => editorBusy = false);
+    if (refused case final design?) editorGoTo(design.lang, design.kind.id);
+    if (problem ?? refused?.sentence(l10n) case final why?) {
+      AppSnack.error(context, why);
       return;
     }
-    ref.invalidate(invoicePdfTemplateProvider);
-    if (!mounted) return;
     editorDirty = false;
     Navigator.of(context).pop();
     AppSnack.info(
