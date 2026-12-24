@@ -4,7 +4,7 @@
 
 ## Context
 
-Every invoice printed the recipient as a bare display name — "Guilhem"
+Every invoice printed the recipient as a bare display name — "Gaspard"
 and nothing under it — because a person in DesKilo was a display name,
 one free-text address, a WhatsApp number and a VAT id. A French
 invoice must name the buyer with an address; a letter needs the

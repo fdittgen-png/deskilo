@@ -6053,7 +6053,7 @@ routine public.my_public_profile() -> jsonb | function | definer | stable | exec
 routine public.my_reachable_people() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7e4e6a455cf0
 routine public.my_reservations_page_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_workspace_id uuid, p_direction text, p_after_start timestamp with time zone, p_after_id uuid) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:a32390072be3
 routine public.my_rights_requests() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:12aed4f107e0
-routine public.my_sessions_page_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_workspace_id uuid, p_direction text, p_after_start timestamp with time zone, p_after_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:57bf858ea5d0
+routine public.my_sessions_page_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_workspace_id uuid, p_direction text, p_after_start timestamp with time zone, p_after_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6f2473071982
 routine public.my_settings(p_workspace uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:388bdc624969
 routine public.my_starred_messages() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6910f2684291
 routine public.my_visibility() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:68c1b2f749f5
@@ -6315,7 +6315,7 @@ routine public.purchase_approval_page_v1(p_workspace_id uuid, p_after_created ti
 routine public.purchase_bank_lines_v1(p_workspace_id uuid, p_purchase_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:883b2ad01860
 routine public.purchase_billed_net_cents(p_purchase_id uuid) -> bigint | function | definer | stable | exec:service_role | body:eeaf024bcdf4
 routine public.purchase_bridge_expense(p_event events) -> uuid | function | definer | volatile | exec:service_role | body:0f3850d27cee
-routine public.purchase_check_rates(p_purchase_id uuid) -> void | function | definer | stable | exec:service_role | body:cff1ddf20720
+routine public.purchase_check_rates(p_purchase_id uuid) -> void | function | definer | stable | exec:service_role | body:78c805f63cc5
 routine public.purchase_commitment_matches_guard() -> trigger | function | invoker | volatile | exec:service_role | body:b34b8aa95a2b
 routine public.purchase_commitment_page_v1(p_workspace_id uuid, p_lease_id uuid, p_before date, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c7c9bbc4ee64
 routine public.purchase_credit_note_json(p_purchase_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:23336d09bc0f

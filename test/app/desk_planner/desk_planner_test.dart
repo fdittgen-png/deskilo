@@ -24,6 +24,15 @@ final _blocks = find.byWidgetPredicate(
   (w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('planner-session-'),
 );
 
+/// The classes the week shows, by the ids of their sessions.
+Set<String> _shown(WidgetTester tester) => {
+  for (final w in tester.widgetList(_blocks)) (w.key! as ValueKey<String>).value.replaceFirst('planner-session-', ''),
+};
+
+/// The Yoga of the week, in the studio with Inès: the busiest room and the busiest practitioner, whom a window shows first
+/// when the columns of all do not fit.
+const _yoga = ['demo-timetable-yoga-tuesday', 'demo-timetable-yoga-thursday'];
+
 Finder _board(String label) => find.descendant(of: find.byType(CalendarBoardSwitch), matching: find.text(label));
 
 void main() {
@@ -78,7 +87,7 @@ void main() {
       await pumpDeskCalendar(tester, size: Size(width, 1000), query: '?board=sessions&day=${_nextWeek()}');
       expect(find.byType(DeskPlannerPage), findsOneWidget);
       expect(find.byType(CalendarBoardSwitch), findsOneWidget, reason: 'the Demo books places and plans classes');
-      expect(_blocks, findsNWidgets(2), reason: 'Yoga on Tuesday and on Thursday');
+      expect(_shown(tester).map((id) => id.split('@').first), containsAll(_yoga));
       expect(find.text('Studio Lumière'), findsWidgets);
       expect(find.text('Cabine 2'), findsWidgets);
       expect(tester.takeException(), isNull);
@@ -87,7 +96,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pump(const Duration(milliseconds: 300));
       expect(locationOf(tester), contains('cols=practitioners'));
-      expect(_blocks, findsNWidgets(2));
+      expect(_shown(tester).map((id) => id.split('@').first), containsAll(_yoga));
       expect(find.text('Tom Vidal'), findsWidgets);
       expect(tester.takeException(), isNull);
     });

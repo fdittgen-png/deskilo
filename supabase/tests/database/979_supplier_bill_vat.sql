@@ -2,10 +2,11 @@
 -- #5440 / 1331: the VAT of a supplier's bill. Each case has a quarter of its own, so a sum of the return is the case:
 -- A two bills by the commands, 444.00 + 256.00; B 20.00 against 68.00; C a share of 50 %; D a credit note on goods;
 -- E a service paid in two parts; F a bill approved after its quarter was filed; G what an expense carries; H the date;
--- I the tax stated later; J what is left out; K another currency; L the numbers of the parts; M credit notes on services.
+-- I the tax stated later; J what is left out; K another currency; L the numbers of the parts; M credit notes on services;
+-- Q a bill and a credit note typed without a rate.
 -- After each case the books and the return hold the same deductible tax.
 begin;
-select plan(80);
+select plan(87);
 
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-000000544'||s)::uuid,'00000000-0000-0000-0000-000000000000','authenticated','authenticated',s||'@billvat.test','',now(),now(),now()
@@ -306,6 +307,31 @@ select is(pg_temp.err(pg_temp.qualify(pg_temp.k('o3'), '[{"line_no":1,"tax_rate_
 select is(pg_temp.both('2020-10-01', '2020-12-31') || ' ' || pg_temp.out('2020-10-01', '2020-12-31'), '0 0 O3 tax_not_rate 2020-12-01 2002 EUR', 'O: an older bill further off is in neither and is named');
 select is(pg_temp.err(pg_temp.qualify(pg_temp.k('o3'), '[{"line_no":1,"tax_rate_percent":20,"tax_cents":2001,"recoverable_tax_cents":2001}]')), 'none', 'O: stated within a cent it is taken');
 select is(pg_temp.both('2020-10-01', '2020-12-31'), '2001 2001', 'O: and counts');
+select pg_temp.me(1);
+
+-- Q. A bill typed with its VAT and without a rate, as the form of the app sends it: it is sent, approved and credited like
+-- any other, and the return names it until its tax is stated. Only a rate that is there is compared with the tax.
+create function pg_temp.typed(ref text, lines jsonb, kind text default 'bill', original uuid default null) returns uuid language sql as $$
+  select (public.save_purchase_draft_v1(pg_temp.w(), gen_random_uuid(), 0, jsonb_build_object('kind', kind, 'supplier_id', '00000000-0000-4000-8000-0000005440f1', 'original_document_id', original,
+    'original_reference', ref, 'original_date', '2018-02-01', 'lines', lines)) ->> 'purchase_id')::uuid;
+$$;
+create function pg_temp.send(p_bill uuid) returns text language sql as $$
+  select pg_temp.err(format('select public.submit_purchase_v1(%L, %L, 1, %L)', pg_temp.w(), p_bill, gen_random_uuid()));
+$$;
+insert into kept values ('q1', pg_temp.typed('Q1', '[{"gross_cents": 12000, "net_cents": 10000, "tax_cents": 2000, "recognition_kind": "operating"}]')),
+  ('q2', pg_temp.typed('Q2', jsonb_build_array('{"gross_cents": 12000, "net_cents": 10000, "tax_cents": 2000}'::jsonb, pg_temp.l(1000, 169, 20, 169)))),
+  ('q3', pg_temp.typed('Q3', jsonb_build_array(pg_temp.l(12000, 2000, 0, 0))));
+select is(pg_temp.send(pg_temp.k('q1')), 'none', 'Q: a bill with VAT and without a rate is sent');
+select is(pg_temp.send(pg_temp.k('q2')), 'DKG11 lines[1].tax_cents not_the_rate', 'Q: beside such a line a wrong rate is still refused, its own line named');
+select is(pg_temp.send(pg_temp.k('q3')), 'DKG11 lines[0].tax_cents not_the_rate', 'Q: a rate of 0 with a tax contradicts itself and is refused');
+select pg_temp.me(3);
+select is(pg_temp.err(format('select public.decide_purchase_v1(%L, %L, 1, true, '''', %L)', pg_temp.w(), pg_temp.k('q1'), gen_random_uuid())), 'none', 'Q: the bill without a rate is approved');
+select is((select d.state || ' ' || o.amount_cents from public.purchase_documents d join public.purchase_obligations o on o.purchase_id = d.id where d.id = pg_temp.k('q1')), 'approved 12000', 'Q: and owed');
+select pg_temp.me(1);
+insert into kept values ('qc', pg_temp.typed('QC', '[{"gross_cents": 6000, "net_cents": 5000, "tax_cents": 1000, "recognition_kind": "operating"}]', 'credit_note', pg_temp.k('q1')));
+select pg_temp.me(3);
+select is(pg_temp.err(format('select public.apply_supplier_credit_note_v1(%L, %L, 1, %L)', pg_temp.w(), pg_temp.k('qc'), gen_random_uuid())), 'none', 'Q: a credit note without a rate is set against its bill');
+select is(pg_temp.both('2018-01-01', '2018-03-31') || ' ' || pg_temp.out('2018-01-01', '2018-03-31'), '0 0 Q1 no_rate 2018-02-01 2000 EUR; QC no_rate 2018-02-01 -1000 EUR', 'Q: nothing is deducted for either, and the return names both');
 select pg_temp.me(1);
 
 -- L. Two parts, then a third recorded later with an earlier day: the first two keep their numbers and their amounts.

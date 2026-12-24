@@ -21,7 +21,7 @@ void main() {
     });
 
     test('a lone name has no family name — it grows through itself', () {
-      expect(monogramLadder('Guilhem'), ['G', 'GU', 'GUI']);
+      expect(monogramLadder('Gaspard'), ['G', 'GA', 'GAS']);
     });
 
     test('the LAST token is the family name, whatever is in between', () {
@@ -57,7 +57,7 @@ void main() {
         'u-flo': 'Flo',
         'u-flo1': 'flo1',
         'u-flo2': 'Flo2',
-        'u-guilhem': 'Guilhem',
+        'u-gaspard': 'Gaspard',
         'u-marion': 'marion.blein.gauthier',
         'u-mathieu': 'Mathieu',
         'u-bouchard': 'mathieu.bouchard',
@@ -74,7 +74,7 @@ void main() {
       expect(assigned['u-flo'], 'F');
       expect(assigned['u-flo1'], 'FL');
       expect(assigned['u-flo2'], 'FLO');
-      expect(assigned['u-guilhem'], 'G');
+      expect(assigned['u-gaspard'], 'G');
     });
 
     test('numbers take over only once the letters are exhausted', () {
@@ -107,11 +107,11 @@ void main() {
     });
 
     test('a member whose ladder does not clash is left alone', () {
-      // Adding Guilhem cannot move Mathieu's letter: only colliding
+      // Adding Gaspard cannot move Mathieu's letter: only colliding
       // ladders are ever resolved against each other.
       final before = assignMonograms({'u-m': 'Mathieu'});
       final after =
-          assignMonograms({'u-m': 'Mathieu', 'u-g': 'Guilhem'});
+          assignMonograms({'u-m': 'Mathieu', 'u-g': 'Gaspard'});
       expect(after['u-m'], before['u-m']);
     });
   });

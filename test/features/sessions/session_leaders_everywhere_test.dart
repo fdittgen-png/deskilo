@@ -45,6 +45,7 @@ import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../helpers/demo_classes.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/recording_switch.dart';
@@ -242,9 +243,9 @@ void main() {
       expect(planned.leaderNamesIn(const {'p-ana': 'Ana'}), ['Ana']);
     });
 
-    test('a person\'s own class names everybody, the lead even where the list leaves them out, or the lead alone', () {
+    test('a person\'s own class names everybody the server names, or the lead alone', () {
       expect(_mine(leaders: _json).leaderNames, ['Ana', 'Tom', 'Zoé']);
-      expect(_mine(leaders: [_json[1]]).leaderNames, ['Ana', 'Tom'], reason: 'the lead did not agree to be shown');
+      expect(_mine(leaders: [_json[1]]).leaderNames, ['Tom'], reason: 'the lead did not agree to be shown');
       expect(_mine(leaders: const <Object>[]).leaderNames, ['Ana']);
       expect(_mine().leaderNames, ['Ana'], reason: 'an older server');
     });
@@ -271,7 +272,7 @@ void main() {
 
     test('while the app is filmed no true name is left', () {
       const keys = (byId: {'p-ana': 'm-ana', 'p-tom': 'm-tom'}, byName: {'ana': 'm-ana', 'tom': 'm-tom'});
-      final filmed = recordingMySession(_mine(leaders: [_json[1]]), keys);
+      final filmed = recordingMySession(_mine(leaders: _json.take(2).toList()), keys);
       expect(filmed.leaderNames, hasLength(2));
       expect(filmed.leaderNames.first, filmed.practitionerName, reason: 'the lead has one invented name');
       expect(filmed.leaderNames.toSet().intersection({'Ana', 'Tom'}), isEmpty);
@@ -491,14 +492,14 @@ void main() {
 
       final offered = await demo.read(clientBookingPortProvider).options(workspace);
       expect(
-        [for (final c in offered.classes) for (final d in c.dates) if (d.sessionId == demoStudioLedClassId) d.leaderNames],
+        [for (final c in offered.classes) for (final d in c.dates) if (d.sessionId == demoStudioLedClassId(demoDateOf(demoSeedNow))) d.leaderNames],
         [names],
       );
 
       final book = demo.read(sessionBookingPortProvider);
       final me = demo.read(myMemberProvider).value!.id;
       final led = (await book.upcoming(workspace, from: demoSeedNow, to: demoSeedNow.add(const Duration(days: 14))))
-          .singleWhere((s) => s.id == demoStudioLedClassId);
+          .singleWhere((s) => s.id == demoStudioLedClassId(demoDateOf(demoSeedNow)));
       expect(led.leaders, demoStudioThursdayLeaders);
       await book.book(workspace, requestId: 'r-1', sessionId: led.id, memberId: me);
       final mine = (book as DemoSessionBooking).mineOf(me, workspaceId: workspace, workspaceName: 'Studio Brighton');

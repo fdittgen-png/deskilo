@@ -8,7 +8,6 @@ import 'dart:convert' show jsonDecode;
 
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_session_clients.dart';
-import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/demo_clock.dart' show demoAt;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
@@ -18,6 +17,8 @@ import 'package:deskilo/features/sessions/domain/appointments.dart';
 import 'package:deskilo/features/sessions/domain/session_clients.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+import '../../helpers/class_book.dart';
 
 void main() {
   // Monday 14 December 2026, 09:00 in Paris; Friday is the 18th
@@ -29,7 +30,7 @@ void main() {
     final fixture = DemoFixture.build();
     final money = DemoMoney(clock: () => now)..services.add(demoStudioMassage);
     money.standaloneInvoiceCommands.business = fixture.space(DemoSpaceKey.home).workspaces;
-    clients = InMemorySessionClients(DemoAppointments(money, DemoSessionBooking(() => now)), returning: demoReturningClients(now, SessionClient.new));
+    clients = InMemorySessionClients(DemoAppointments(money, classBook(() => now)), returning: demoReturningClients(now, SessionClient.new));
   });
 
   Future<ClientAppointmentAnswer> book(String request, ClientChoice client, {DateTime? at}) => clients.bookForClient(
