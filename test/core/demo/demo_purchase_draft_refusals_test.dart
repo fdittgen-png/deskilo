@@ -2,7 +2,7 @@
 //
 // The Demo's draft save refuses what the server's save_purchase_draft_v1 refuses before it reads the category, in the
 // server's order and with its words: an unknown purchase, another member's receipt, a supplier bill the caller may not
-// capture, a change of kind, a document no longer a draft and a stale revision, the last two and the unknown purchase under codes of their own; a new draft
+// capture, a change of kind, a document no longer a draft and a stale revision, each under a code of its own; a new draft
 // sent with a revision other than 0 is a stale revision too. A bill sent by someone without the right to capture
 // bills is refused for that right first, before an unknown purchase, a stale revision or a debit another bill names.
 // Each case also names a category the business does not offer, so the refusal proves it comes before the category
@@ -10,7 +10,6 @@
 // refiled under a category keeps the text the server keeps (its label, or its code for a built-in one never renamed),
 // and the Demo's vendor figures group the bill's cost under that text.
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/demo/data/vendor_kpi_repository.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
@@ -23,12 +22,12 @@ const _snacks = 'cat-snacks';
 const _nothing = 'cat-nothing';
 
 /// The server's bare refusal: SQLSTATE P0001, its message word for word, no detail.
-/// A refusal saying [message] under [code]; a bare raise has no detail.
-Matcher _refused(String message, [String code = PgCode.raiseException]) => throwsA(
+/// A refusal saying [message] under [code]; the ones that name a field say it in their detail.
+Matcher _refused(String message, [String code = DkCode.dkn01]) => throwsA(
   isA<PostgrestException>()
       .having((e) => e.code, 'code', code)
       .having((e) => e.message, 'message', message)
-      .having((e) => e.details, 'details', code == DkCode.dkg11 ? contains('"purchase"') : isNull),
+      .having((e) => e.details, 'details', code == DkCode.dkg11 ? contains('"field"') : isNull),
 );
 
 void main() {
@@ -96,7 +95,7 @@ void main() {
     final held = await saved('r-1', bill(categoryId: _supplies));
     await expectLater(
       purchases.saveDraft(_ws, 'r-2', receipt(purchaseId: held.summary.id, expectedRevision: 1, category: 'nothing')),
-      _refused('the kind of a purchase does not change'),
+      _refused('the kind of a purchase does not change', DkCode.dkg11),
     );
     expect((await purchases.fetchDetail(_ws, held.summary.id)).summary.kind, PurchaseKind.bill);
   });

@@ -17,7 +17,7 @@ void main() {
     expect((renamed.vatRatePercent, renamed.deductiblePercent), (20.0, 80.0));
     await expectLater(
       repo.save('w', id: made.id, label: 'Diesel', vat: (ratePercent: 20, deductiblePercent: 101), requestId: 'r3'),
-      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', 'DKG11').having((e) => e.details, 'details', contains('deductible_percent'))),
+      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkg11).having((e) => e.details, 'details', contains('deductible_percent'))),
     );
     final off = await repo.save('w', id: made.id, label: 'Diesel', vat: (ratePercent: null, deductiblePercent: 0), requestId: 'r4');
     expect((off.vatRatePercent, off.deductiblePercent), (null, 0.0));

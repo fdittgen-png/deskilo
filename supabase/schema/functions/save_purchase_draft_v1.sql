@@ -27,12 +27,12 @@ declare
   -- #5201: the bank debit a new bill is recorded from.
   v_source_line uuid := nullif(p_payload ->> 'source_bank_line_id', '')::uuid;
 begin
-  if auth.uid() is null then raise exception 'not signed in'; end if;
+  if auth.uid() is null then raise exception 'not signed in' using errcode = 'DKN01'; end if;
   select m.id into v_me from public.members m
    where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
-  if v_me is null then raise exception 'not an active member'; end if;
+  if v_me is null then raise exception 'not an active member' using errcode = 'DKN01'; end if;
   if not public.feature_effective(p_workspace_id, 'purchases') then
-    raise exception 'purchases are switched off in this space';
+    raise exception 'purchases are switched off in this space' using errcode = '0A000';
   end if;
   v_digest := md5(auth.uid()::text || coalesce(p_expected_revision, 0)::text || p_payload::text);
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'save', v_digest);
@@ -42,44 +42,44 @@ begin
   v_manager := public.has_permission(p_workspace_id, 'managePurchases');
   v_kind := coalesce(nullif(p_payload ->> 'kind', ''), 'member_receipt');
   if v_kind not in ('bill', 'credit_note', 'member_receipt') then
-    raise exception 'unknown purchase kind';
+    perform public.refuse('DKG11', '{"field": "kind", "reason": "unknown"}'::jsonb, 'unknown purchase kind');
   end if;
   if v_kind <> 'member_receipt' and not v_manager then
-    raise exception 'not allowed to capture supplier bills';
+    raise exception 'not allowed to capture supplier bills' using errcode = 'DKN01';
   end if;
   v_currency := upper(coalesce(nullif(p_payload ->> 'currency', ''), v_ws.currency_code));
-  if v_currency !~ '^[A-Z]{3}$' then raise exception 'a currency is three capital letters'; end if;
+  if v_currency !~ '^[A-Z]{3}$' then perform public.refuse('DKG11', '{"field": "currency", "reason": "malformed"}'::jsonb, 'a currency is three capital letters'); end if;
   if v_currency <> v_ws.currency_code
      and (v_kind = 'member_receipt'
           or not public.feature_effective(p_workspace_id, 'foreignCurrencyPurchases')) then
-    raise exception 'a purchase is in the currency of the space';
+    perform public.refuse('DKG11', '{"field": "currency", "reason": "not_of_the_space"}'::jsonb, 'a purchase is in the currency of the space');
   end if;
   if v_supplier is not null and not exists (
        select 1 from public.suppliers s
         where s.id = v_supplier and s.workspace_id = p_workspace_id and s.status = 'active') then
-    raise exception 'unknown supplier';
+    perform public.refuse('DKG11', '{"field": "supplier_id", "reason": "unknown"}'::jsonb, 'unknown supplier');
   end if;
   if v_original is not null and (v_kind <> 'credit_note' or not exists (
        select 1 from public.purchase_documents o
         where o.id = v_original and o.workspace_id = p_workspace_id and o.kind = 'bill')) then
-    raise exception 'a credit note reverses a bill of this space';
+    perform public.refuse('DKG11', '{"field": "original_document_id", "reason": "unknown"}'::jsonb, 'a credit note reverses a bill of this space');
   end if;
   if v_original is not null and not exists (
        select 1 from public.purchase_documents o where o.id = v_original and o.currency = v_currency) then
-    raise exception 'a credit note is in the currency of its bill';
+    perform public.refuse('DKG11', '{"field": "currency", "reason": "not_of_the_bill"}'::jsonb, 'a credit note is in the currency of its bill');
   end if;
   if v_kind = 'member_receipt' then
     v_payer := 'member';
     v_payer_member := v_me;
   else
     v_payer := coalesce(nullif(p_payload ->> 'payer_kind', ''), 'unpaid');
-    if v_payer not in ('workspace', 'member', 'unpaid') then raise exception 'unknown payer'; end if;
+    if v_payer not in ('workspace', 'member', 'unpaid') then perform public.refuse('DKG11', '{"field": "payer_kind", "reason": "unknown"}'::jsonb, 'unknown payer'); end if;
     v_payer_member := case when v_payer = 'member'
       then nullif(p_payload ->> 'payer_member_id', '')::uuid end;
     if v_payer = 'member' and not exists (
          select 1 from public.members m
           where m.id = v_payer_member and m.workspace_id = p_workspace_id) then
-      raise exception 'unknown payer member';
+      perform public.refuse('DKG11', '{"field": "payer_member_id", "reason": "unknown"}'::jsonb, 'unknown payer member');
     end if;
   end if;
 
@@ -93,7 +93,7 @@ begin
       if public.mcp_is_delegated() or not public.feature_effective(p_workspace_id, 'bankImport')
          or not (public.bank_statement_reader(p_workspace_id)
                  or public.has_permission(p_workspace_id, 'recordOutgoingPayments')) then
-        raise exception 'you may not read the bank statements' using errcode = '42501';
+        raise exception 'you may not read the bank statements' using errcode = 'DKN01';
       end if;
       if v_kind <> 'bill' or not exists (
            select 1 from public.bank_statement_lines l
@@ -130,12 +130,12 @@ begin
       perform public.refuse('DKG11', '{"field": "purchase", "reason": "unknown"}'::jsonb, 'unknown purchase');
     end if;
     if v_doc.kind = 'member_receipt' and v_doc.submitter_member_id <> v_me then
-      raise exception 'not your purchase';
+      raise exception 'not your purchase' using errcode = 'DKN01';
     end if;
     if v_doc.kind <> 'member_receipt' and not v_manager then
-      raise exception 'not allowed to capture supplier bills';
+      raise exception 'not allowed to capture supplier bills' using errcode = 'DKN01';
     end if;
-    if v_doc.kind <> v_kind then raise exception 'the kind of a purchase does not change'; end if;
+    if v_doc.kind <> v_kind then perform public.refuse('DKG11', '{"field": "kind", "reason": "changed"}'::jsonb, 'the kind of a purchase does not change'); end if;
     if v_doc.state <> 'draft' then
       perform public.refuse('DKD01', jsonb_build_object('state', v_doc.state), 'only a draft can be edited');
     end if;

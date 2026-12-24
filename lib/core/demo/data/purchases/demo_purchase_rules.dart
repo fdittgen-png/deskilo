@@ -7,7 +7,6 @@ import 'dart:convert';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
-import '../../../codes/pg_code.dart';
 import '../../../time/calendar_days.dart';
 import 'demo_purchase_book.dart' show DemoCategory;
 import 'demo_purchases_domain.dart';
@@ -223,18 +222,18 @@ PostgrestException demoFieldRefused(String field, String reason, String message)
 );
 
 /// Refuses a [draft] whose own kind is a supplier bill or credit note when the actor [mayCapture] none, as
-/// `save_purchase_draft_v1` does with its bare raise (P0001) before it looks for the document the draft names: a new
+/// `save_purchase_draft_v1` does (DKN01) before it looks for the document the draft names: a new
 /// draft and an edit alike, so a member without the right neither creates a bill nor learns which ids exist. A member
 /// receipt passes; whether the document it edits is a bill is asked later, by `demoRefuseDraftEdit`.
 void demoRefuseDraftKind(PurchaseDraft draft, {required bool mayCapture}) {
   if (draft.kind != PurchaseKind.memberReceipt && !mayCapture) {
-    throw demoRefused(PgCode.raiseException, 'not allowed to capture supplier bills');
+    throw demoRefused(DkCode.dkn01, 'not allowed to capture supplier bills');
   }
 }
 
 /// Refuses the save of [draft] over the document [heldAt] in [held] (-1: none) as `save_purchase_draft_v1` refuses an
-/// edit, in its order: an unknown purchase (DKG11, its field named), a document no longer a draft (DKD01) and a stale
-/// revision (DK409) by codes of their own, the others by bare raises (P0001, no detail): a member receipt [submitter]
+/// edit, in its order: an unknown purchase and a change of kind (DKG11, the field named), a document no longer a draft
+/// (DKD01), a stale revision (DK409), and without the right (DKN01): a member receipt [submitter]
 /// did not save when [actor] is someone else, a supplier bill or credit note when the actor [mayCapture] none, a change
 /// of kind, a document no longer a draft, a stale revision. Returns normally when the save may go on to its category.
 void demoRefuseDraftEdit(
@@ -245,7 +244,7 @@ void demoRefuseDraftEdit(
   required String actor,
   required bool mayCapture,
 }) {
-  PostgrestException refused(String message) => demoRefused(PgCode.raiseException, message);
+  PostgrestException refused(String message) => demoRefused(DkCode.dkn01, message);
   if (heldAt < 0) throw demoFieldRefused('purchase', 'unknown', 'unknown purchase');
   final d = held[heldAt];
   // a receipt handed over without a saver names no one, so nobody is refused it
@@ -256,7 +255,7 @@ void demoRefuseDraftEdit(
   if (d.summary.kind != PurchaseKind.memberReceipt && !mayCapture) {
     throw refused('not allowed to capture supplier bills');
   }
-  if (d.summary.kind != draft.kind) throw refused('the kind of a purchase does not change');
+  if (d.summary.kind != draft.kind) throw demoFieldRefused('kind', 'changed', 'the kind of a purchase does not change');
   if (d.summary.state != PurchaseState.draft) throw demoRefused(DkCode.dkd01, 'only a draft can be edited');
   if (d.revision != draft.expectedRevision) throw demoRefused(DkCode.dk409, 'stale revision');
 }
