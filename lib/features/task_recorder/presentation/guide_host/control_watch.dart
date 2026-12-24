@@ -7,7 +7,7 @@
 // Two things are done after a frame. Reading the place of the control that is
 // known already is cheap and happens each time, so the ring keeps up with a
 // page that scrolls. Searching the element tree is not: an animation draws
-// sixty frames a second, so a search waits until [ControlWatch.pause] has
+// sixty frames a second, so a search waits until [AppDurations.controlSearch] has
 // passed since the last one, and one that had to wait is made up for. Only
 // while a person who asked to be shown the control waits for its page to open
 // is it searched for after every frame, until it is there.
@@ -16,6 +16,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../../../core/ui/app_durations.dart';
 import '../ui_capture/ui_tree.dart';
 
 /// Keeps an eye on one control of the page that is open: where it is, that it
@@ -30,10 +31,6 @@ class ControlWatch {
     required this.isAwaited,
     required this.onLooked,
   });
-
-  /// The shortest time between two searches while the app keeps drawing.
-  @visibleForTesting
-  static const Duration pause = Duration(milliseconds: 500);
 
   /// The layer the ring is drawn on; null while it is not laid out.
   final RenderObject? Function() layerOf;
@@ -143,13 +140,13 @@ class ControlWatch {
     }
   }
 
-  /// Lets [pause] pass before the next search; [due] says that there is
+  /// Lets [AppDurations.controlSearch] pass before the next search; [due] says that there is
   /// something to search for already.
   void _waitWith({required bool due}) {
     _due = due;
     _rest?.cancel();
     if (_name == null) return;
-    _rest = Timer(pause, () {
+    _rest = Timer(AppDurations.controlSearch, () {
       if (_due) look();
     });
   }

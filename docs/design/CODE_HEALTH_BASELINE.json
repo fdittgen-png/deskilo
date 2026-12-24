@@ -586,8 +586,6 @@
 
       "lib/features/search/presentation/search_palette.dart": 1,
 
-      "lib/features/task_recorder/presentation/guide_host/guide_host.dart": 1,
-
       "lib/features/workspace/presentation/widgets/conversation_thread.dart": 1,
 
       "lib/features/workspace/presentation/widgets/template_gallery.dart": 1
