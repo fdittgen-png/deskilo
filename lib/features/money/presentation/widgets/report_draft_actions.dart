@@ -10,11 +10,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/save_designs.dart' show DesignChange;
 import '../../domain/invoice_pdf_template.dart';
 import '../../domain/report_kind.dart';
 import '../../domain/report_template_assembly.dart';
-import '../../providers/money_workspace_seam.dart' show WorkspaceFeature, enabledFeaturesSyncProvider;
+import '../../providers/money_workspace_seam.dart' show WorkspaceFeature, currentWorkspaceProvider, enabledFeaturesSyncProvider;
 import '../invoice_documents.dart' show l10nForLanguage;
+import '../printed_design.dart';
 import '../report_defaults.dart' show defaultBandsForDoc;
 import '../report_edit_history.dart';
 import 'invoice_template_sheet.dart' show ReportTemplateEditor;
@@ -58,6 +60,13 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
   /// without own bands.
   ReportBands _inPlace = ReportBands.empty;
 
+  /// Whether a layout would print the open document if it had no bands of its own.
+  bool _layoutInPlace = false;
+
+  /// The designs as they were when the page opened. What somebody else stores meanwhile reaches the page as another
+  /// `widget.initial`; compared with that one, a document nobody touched here would look like a change.
+  late final InvoicePdfTemplate _openedWith = widget.initial;
+
   /// Whether the fields have been filled for the first time.
   bool _opened = false;
 
@@ -92,11 +101,12 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
       : _inPlace.continuation;
 
   /// [draft] with the bands on the page. Bands that say what would print without them are no bands of its own: a draft
-  /// that has none stays as it is, one that had some is without them again.
+  /// that has none stays as it is, one that had some is without them again. Picked ones stay where they stop a layout.
   ReportDraft _typedInto(ReportDraft draft) {
     final typed = _onPage(draft);
     if (!editorHasOwnBands(draft) && sameBands(typed, bandsWithStrip(_inPlace, typed.continuation))) return draft;
-    return draft.withBands(sameBands(typed, _inPlace) ? ReportBands.empty : typed);
+    final meant = draft.picked && _layoutInPlace;
+    return draft.withBands(sameBands(typed, _inPlace) && !meant ? ReportBands.empty : typed);
   }
 
   /// Whether [draft] has bands of its own, rather than none or a strip of page 2 alone. The question before they are
@@ -113,17 +123,17 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
   ReportDraft editorDraftOf(String lang, String doc) =>
       _histories[reportDraftKey(lang, doc)]?.current ?? editorStoredDraft(lang, doc);
 
-  /// What is stored for [doc] in [lang], before any unsaved edit, with the bands as the fields give them back. Empty =
+  /// What was stored for [doc] in [lang] when the page opened, with the bands as the fields give them back. Empty =
   /// nothing of its own.
   ReportDraft editorStoredDraft(String lang, String doc) {
     final template =
-        lang.isEmpty ? widget.initial : widget.initial.translations[lang] ?? InvoicePdfTemplate.empty;
+        lang.isEmpty ? _openedWith : _openedWith.translations[lang] ?? InvoicePdfTemplate.empty;
     // #864 — one registry answers this now. The switch this replaces
     // fell through to "then it must be a reminder", so an unknown id
     // silently edited level 1 instead of failing.
     final kind = reportKindById(doc, reminderLevels: editorReminderLevels);
     final bands = kind == null ? ReportBands.empty : bandsOf(template, kind);
-    return ReportDraft(bands: _trimmed(bands), layout: template.layoutFor(doc) ?? '');
+    return ReportDraft(bands: _trimmed(bands), layout: template.layoutFor(doc) ?? '', picked: bands.hasBands);
   }
 
   /// [bands] without the blank lines around each of them, as the fields give them back.
@@ -134,8 +144,26 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
         continuation: bands.continuation,
       );
 
-  /// The standard bands of [doc] in the words of [lang].
-  ReportBands _standardOf(String lang, String doc) => defaultBandsForDoc(doc, _wordsOf(lang));
+  /// The standard bands of a document in the words of a language. It holds the words of the reader, so that it can still
+  /// be asked when the page is gone.
+  StandardBandsOf get _standardOf {
+    final reader = context.l10n;
+    return (lang, doc) => defaultBandsForDoc(doc, lang.isEmpty ? reader : l10nForLanguage(lang));
+  }
+
+  /// Whether a layout prints a document of the business, as its features are now. It can still be asked when the page is
+  /// gone.
+  LayoutPrints get _layoutPrints {
+    final reader = context.l10n;
+    final features = ref.read(enabledFeaturesSyncProvider);
+    final countryCode = ref.read(currentWorkspaceProvider).value?.countryCode ?? '';
+    return (template, kind, lang) =>
+        printedDesignOf(template, kind.id,
+            language: lang,
+            features: features,
+            countryCode: countryCode,
+            l10n: lang.isEmpty ? reader : l10nForLanguage(lang)) is LayoutDesign;
+  }
 
   /// The layout the open document is printed with in the language that is edited, or null when its bands print. The
   /// template decides it, as it will when the document is printed.
@@ -144,10 +172,11 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
 
   /// The owner's texts of [lang], unsaved edits included.
   Map<String, String> editorTextsFor(String lang) =>
-      editorTextDrafts[lang] ??
-      (lang.isEmpty
-          ? widget.initial.texts
-          : widget.initial.translations[lang]?.texts ?? const {});
+      editorTextDrafts[lang] ?? _openedTextsOf(lang);
+
+  /// The owner's texts of [lang] as they were when the page opened.
+  Map<String, String> _openedTextsOf(String lang) =>
+      (lang.isEmpty ? _openedWith : _openedWith.translations[lang])?.texts ?? const {};
 
   /// Takes over what the Texts panel says.
   void editorSetTexts(Map<String, String> texts) => editorUpdate(() {
@@ -181,8 +210,9 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
   /// Writes [draft] into the text fields without recording it. A draft without bands of its own shows the ones that
   /// stand in their place, as the other drafts have them now.
   void _fill(ReportDraft draft) {
-    _inPlace = _trimmed(bandsInPlaceOf(
-        editorAssemble(editorReminderLevels), editorKind, editorLang, standardOf: _standardOf));
+    final template = editorAssemble(editorReminderLevels);
+    _inPlace = _trimmed(bandsInPlaceOf(template, editorKind, editorLang, standardOf: _standardOf));
+    _layoutInPlace = _layoutPrints(withoutBandsOf(template, editorKind, editorLang), editorKind, editorLang);
     final shown = editorHasOwnBands(draft) ? draft.bands : _inPlace;
     editorRestoring = true;
     editorHeader.text = shown.header;
@@ -217,7 +247,7 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
 
   /// Replaces the bands of the open draft, its strip of page 2 included; its layout stays. With [ReportBands.empty] the
   /// document has none of its own any more.
-  void editorApply(ReportBands bands) => editorStep(editorDraft.withBands(bands));
+  void editorApply(ReportBands bands) => editorStep(editorDraft.withBands(bands, picked: bands.hasBands));
 
   /// Replaces the bands of the open draft by those of a ready-made report. One that has no strip of page 2 leaves the
   /// strip that is there.
@@ -265,23 +295,36 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
     _show(editorHistory.current);
   }
 
-  /// The full template with every unsaved edit folded in (#496). A draft that says what is stored is no edit.
-  InvoicePdfTemplate editorAssemble(int maxLevels) {
-    final edited = <String, ReportDraft>{};
+  /// The designs of the business as the page opened, with every unsaved edit folded in (#496).
+  InvoicePdfTemplate editorAssemble(int maxLevels) => editorChange(maxLevels)(_openedWith);
+
+  /// What was changed on this page, to be applied to the designs as they are stored: bands, layouts and texts, each only
+  /// where it says something else than when the page opened. It holds all it needs, so the page may be left meanwhile.
+  DesignChange editorChange(int maxLevels) {
+    final bands = <String, ReportBands>{};
+    final layouts = <String, String>{};
     for (final lang in ['', ...reportTemplateLanguages]) {
       for (final kind in reportKinds(reminderLevels: maxLevels)) {
         final key = reportDraftKey(lang, kind.id);
         final draft = _histories[key]?.current;
-        if (draft != null && !draft.sameAs(editorStoredDraft(lang, kind.id))) edited[key] = draft;
+        if (draft == null) continue;
+        final opened = editorStoredDraft(lang, kind.id);
+        if (!draft.hasBandsOf(opened)) bands[key] = bandsThatPrint(draft.bands);
+        if (draft.layout != opened.layout) layouts[key] = draft.layout;
       }
     }
-    return assembleReportTemplate(
-      stored: widget.initial,
-      drafts: {for (final entry in edited.entries) entry.key: bandsThatPrint(entry.value.bands)},
-      layoutDrafts: {for (final entry in edited.entries) entry.key: entry.value.layout},
-      textDrafts: editorTextDrafts,
-      standardOf: _standardOf,
-      reminderLevels: maxLevels,
-    );
+    final texts = {
+      for (final MapEntry(key: lang, value: draft) in editorTextDrafts.entries)
+        if (textChanges(_openedTextsOf(lang), draft) case final changes when changes.isNotEmpty) lang: changes,
+    };
+    final shipped = ShippedDesigns(_standardOf, layoutPrints: _layoutPrints);
+    return (stored) => assembleReportTemplate(
+          stored: stored,
+          drafts: bands,
+          layoutDrafts: layouts,
+          textDrafts: texts,
+          shipped: shipped,
+          reminderLevels: maxLevels,
+        );
   }
 }

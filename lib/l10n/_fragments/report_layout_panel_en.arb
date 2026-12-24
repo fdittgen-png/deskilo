@@ -216,5 +216,9 @@
         "type": "String"
       }
     }
+  },
+  "reportDesignNotSaved": "Not saved. Your changes are still open here. Try again.",
+  "@reportDesignNotSaved": {
+    "description": "Said when Save in the report editor failed for a reason the app does not know: nothing was stored, the draft is still on the page"
   }
 }

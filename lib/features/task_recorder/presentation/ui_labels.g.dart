@@ -8123,6 +8123,7 @@ Map<String, _Getter> _part13() => {
   'regionalDeviceZoneHint': (l) => l.regionalDeviceZoneHint,
   'rentalsDueInvoice': (l) => l.rentalsDueInvoice,
   'reportCoversAnalysis': (l) => l.reportCoversAnalysis,
+  'reportDesignNotSaved': (l) => l.reportDesignNotSaved,
   'reportFieldMeaningBalanceState': (l) => l.reportFieldMeaningBalanceState,
   'reportFieldMeaningReceiptCopy': (l) => l.reportFieldMeaningReceiptCopy,
   'reportFieldMeaningReceiptTax': (l) => l.reportFieldMeaningReceiptTax,

@@ -1,33 +1,27 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The setup guide's invoice look: one of the shipped looks becomes the
-// invoice's own bands. The rest of the template (the other documents, the
-// layouts, the texts, the address window) is written back as it was read.
+// invoice's own bands. The rest of the designs (the other documents, the
+// layouts, the texts, the address window) stays as it is stored.
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../domain/invoice_pdf_template.dart';
-import '../domain/report_template_repository.dart';
-import '../providers/money_queries_providers.dart';
+import 'save_designs.dart';
 
 part 'save_invoice_look.g.dart';
 
+/// Makes a shipped look the invoice's own design.
 class SaveInvoiceLook {
-  const SaveInvoiceLook(this._templates);
-  final ReportTemplateRepository _templates;
+  const SaveInvoiceLook(this._save);
+  final SaveDesigns _save;
 
-  /// Writes [current] with [look] as the invoice's bands. Throws whatever
-  /// the repository throws.
-  Future<void> apply(
-    String workspaceId,
-    InvoicePdfTemplate current,
-    ReportBands look,
-  ) => _templates.setInvoicePdfTemplate(
-    workspaceId,
-    current.copyWith(invoice: look),
-  );
+  /// Stores [look] as the invoice's bands. Throws whatever the repository
+  /// throws.
+  Future<void> apply(String workspaceId, ReportBands look) =>
+      _save(workspaceId, (stored) => stored.copyWith(invoice: look));
 }
 
 /// The setup guide's write of the invoice look.
 @riverpod
 SaveInvoiceLook saveInvoiceLook(Ref ref) =>
-    SaveInvoiceLook(ref.watch(reportTemplateRepositoryProvider));
+    SaveInvoiceLook(ref.watch(saveDesignsProvider));

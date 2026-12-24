@@ -43401,6 +43401,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vorlage importiert. Zum Behalten speichern.';
 
   @override
+  String get reportDesignNotSaved =>
+      'Nicht gespeichert. Deine Änderungen sind hier noch offen. Versuche es noch einmal.';
+
+  @override
   String get reportDesignNoticeEmptied =>
       'Alle Bänder sind leer. Das Dokument wird gedruckt, als hätte es keine eigene Gestaltung.';
 

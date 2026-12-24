@@ -43441,6 +43441,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Maquette importée. Enregistrez pour la conserver.';
 
   @override
+  String get reportDesignNotSaved =>
+      'Non enregistré. Tes modifications sont toujours ouvertes ici. Réessaie.';
+
+  @override
   String get reportDesignNoticeEmptied =>
       'Toutes les bandes sont vides. Le document s’imprime comme s’il n’avait pas de modèle propre.';
 

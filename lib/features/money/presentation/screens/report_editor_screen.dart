@@ -19,7 +19,8 @@ class ReportEditorScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final template = ref.watch(invoicePdfTemplateProvider);
     return switch (template) {
-      AsyncData(:final value) => ReportTemplateEditor(
+      // The designs are read again when somebody else saves. A read that fails then must not take the open draft away.
+      AsyncValue(:final value?) => ReportTemplateEditor(
           key: const ValueKey('report-editor-page'),
           initial: value,
           asPage: true,

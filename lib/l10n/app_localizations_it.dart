@@ -43328,6 +43328,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Modello importato. Salvi per conservarlo.';
 
   @override
+  String get reportDesignNotSaved =>
+      'Non salvato. Le tue modifiche sono ancora aperte qui. Riprova.';
+
+  @override
   String get reportDesignNoticeEmptied =>
       'Tutte le bande sono vuote. Il documento viene stampato come se non avesse un modello proprio.';
 

@@ -23482,6 +23482,10 @@
   "reportDesignFileTypeLabel": "JSON",
   "reportDesignImport": "Importa un modello",
   "reportDesignImported": "Modello importato. Salvi per conservarlo.",
+  "reportDesignNotSaved": "Non salvato. Le tue modifiche sono ancora aperte qui. Riprova.",
+  "@reportDesignNotSaved": {
+    "description": "Said when Save in the report editor failed for a reason the app does not know: nothing was stored, the draft is still on the page"
+  },
   "reportDesignNoticeEmptied": "Tutte le bande sono vuote. Il documento viene stampato come se non avesse un modello proprio.",
   "@reportDesignNoticeEmptied": {
     "description": "Report editor, when every band of the open document was emptied"

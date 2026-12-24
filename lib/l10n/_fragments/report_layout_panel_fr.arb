@@ -216,5 +216,9 @@
         "type": "String"
       }
     }
+  },
+  "reportDesignNotSaved": "Non enregistré. Tes modifications sont toujours ouvertes ici. Réessaie.",
+  "@reportDesignNotSaved": {
+    "description": "Said when Save in the report editor failed for a reason the app does not know: nothing was stored, the draft is still on the page"
   }
 }

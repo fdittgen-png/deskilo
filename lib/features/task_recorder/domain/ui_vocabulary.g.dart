@@ -19194,6 +19194,7 @@ const Set<String> uiLabelKeys = {
   'reportDesignFileTypeLabel',
   'reportDesignImport',
   'reportDesignImported',
+  'reportDesignNotSaved',
   'reportDesignNoticeEmptied',
   'reportDesignNoticeInvoice',
   'reportDesignNoticeLanguage',

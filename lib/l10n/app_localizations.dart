@@ -66695,6 +66695,12 @@ abstract class AppLocalizations {
   /// **'Design imported. Save to keep it.'**
   String get reportDesignImported;
 
+  /// Said when Save in the report editor failed for a reason the app does not know: nothing was stored, the draft is still on the page
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved. Your changes are still open here. Try again.'**
+  String get reportDesignNotSaved;
+
   /// Report editor, when every band of the open document was emptied
   ///
   /// In en, this message translates to:

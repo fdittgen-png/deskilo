@@ -56589,6 +56589,10 @@
   "@reportDesignImported": {
     "description": "#864 - the import landed but is not saved yet"
   },
+  "reportDesignNotSaved": "Not saved. Your changes are still open here. Try again.",
+  "@reportDesignNotSaved": {
+    "description": "Said when Save in the report editor failed for a reason the app does not know: nothing was stored, the draft is still on the page"
+  },
   "reportDesignNoticeEmptied": "Every band is empty. The document prints as if it had no design of its own.",
   "@reportDesignNoticeEmptied": {
     "description": "Report editor, when every band of the open document was emptied"

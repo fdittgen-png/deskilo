@@ -42961,6 +42961,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportDesignImported => 'Design imported. Save to keep it.';
 
   @override
+  String get reportDesignNotSaved =>
+      'Not saved. Your changes are still open here. Try again.';
+
+  @override
   String get reportDesignNoticeEmptied =>
       'Every band is empty. The document prints as if it had no design of its own.';
 

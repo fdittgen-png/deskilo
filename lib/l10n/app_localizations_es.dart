@@ -43248,6 +43248,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Diseño importado. Guarde para conservarlo.';
 
   @override
+  String get reportDesignNotSaved =>
+      'No se ha guardado. Tus cambios siguen abiertos aquí. Inténtalo de nuevo.';
+
+  @override
   String get reportDesignNoticeEmptied =>
       'Todas las bandas están vacías. El documento se imprime como si no tuviera un diseño propio.';
 
