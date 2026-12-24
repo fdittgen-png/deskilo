@@ -21550,7 +21550,6 @@
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
   },
-  "purchasesClaimHeldVariance": "Retenida: difiere de las mercancías aceptadas ({expected} sin IVA)",
   "purchasesClaimOpen": "Abierto · quedan {amount}",
   "@purchasesClaimOpen": {
     "description": "#2574 purchase payables",
@@ -21998,7 +21997,7 @@
   "@purchasesTitle": {
     "description": "#2573 purchases"
   },
-  "purchasesToPayIntro": "Lo que el espacio aún debe por las compras aprobadas. La reclamación de un miembro es el crédito que su justificante aprobado ya registró; se aplica cuando una factura lo incluye. El registro de pagos y compensaciones llegará más adelante.",
+  "purchasesToPayIntro": "Lo que el espacio aún debe por las compras aprobadas. La reclamación de un miembro es el crédito que su justificante aprobado ya registró; se aplica cuando una factura lo incluye.",
   "@purchasesToPayIntro": {
     "description": "#2574 purchase payables"
   },

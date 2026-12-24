@@ -10312,13 +10312,13 @@ abstract class AppLocalizations {
   /// **'State'**
   String get billStateColumn;
 
-  /// Why a bill is on hold, after the word On hold
+  /// Why a bill is on hold, after the word On hold; the amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'differs from the goods accepted ({expected} before VAT)'**
   String billStateHeldBecause(String expected);
 
-  /// What is left of a partly paid bill
+  /// What is left of a partly paid bill; the amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'{amount} left'**
@@ -10330,7 +10330,7 @@ abstract class AppLocalizations {
   /// **'Paid'**
   String get billStatePaid;
 
-  /// The state of a paid supplier bill with the day of its last payment
+  /// The state of a paid supplier bill with the day of its last payment; the date arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Paid on {date}'**
@@ -10342,7 +10342,7 @@ abstract class AppLocalizations {
   /// **'Settled by credit'**
   String get billStateSettledByCredit;
 
-  /// What the supplier owes after a credit note took more than was left, after the state
+  /// What the supplier owes after a credit note took more than was left, after the state; the amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'the supplier owes {amount}'**
@@ -61433,7 +61433,7 @@ abstract class AppLocalizations {
   /// **'State the VAT to deduct'**
   String get purchaseTaxState;
 
-  /// The title of a purchase document: what it is and its number
+  /// The title of a purchase document: what it is and its number; the number arrives as the reference the supplier gave it
   ///
   /// In en, this message translates to:
   /// **'{kind} {number}'**
@@ -61486,12 +61486,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On hold'**
   String get purchasesClaimHeld;
-
-  /// #4968 purchase controls
-  ///
-  /// In en, this message translates to:
-  /// **'Held: differs from the goods accepted ({expected} before VAT)'**
-  String purchasesClaimHeldVariance(String expected);
 
   /// #2574 purchase payables
   ///
@@ -62027,7 +62021,7 @@ abstract class AppLocalizations {
   /// **'Release'**
   String get purchasesReleaseAction;
 
-  /// The button that releases a held bill, with what is then owed
+  /// The button that releases a held bill, with what is then owed; the amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Release and owe {amount}'**
@@ -62063,7 +62057,7 @@ abstract class AppLocalizations {
   /// **'Release the held bill'**
   String get purchasesReleaseTitle;
 
-  /// What releasing a held bill means, in the dialog
+  /// What releasing a held bill means, in the dialog; the amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'The whole amount of {amount} is then owed to the supplier.'**
@@ -62240,7 +62234,7 @@ abstract class AppLocalizations {
   /// #2574 purchase payables
   ///
   /// In en, this message translates to:
-  /// **'What the space still owes for approved purchases. A member\'s claim is the credit their approved receipt already booked; it is applied once an invoice carries it. Recording payments and offsets comes in a later step.'**
+  /// **'What the space still owes for approved purchases. A member\'s claim is the credit their approved receipt already booked; it is applied once an invoice carries it.'**
   String get purchasesToPayIntro;
 
   /// #2573 purchases

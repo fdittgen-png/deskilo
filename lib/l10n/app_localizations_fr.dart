@@ -39972,11 +39972,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchasesClaimHeld => 'En attente';
 
   @override
-  String purchasesClaimHeldVariance(String expected) {
-    return 'Bloquée : diffère des marchandises acceptées ($expected HT)';
-  }
-
-  @override
   String purchasesClaimOpen(String amount) {
     return 'Ouvert · $amount restant';
   }
@@ -40404,7 +40399,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesToPayIntro =>
-      'Ce que l\'espace doit encore pour les achats approuvés. La créance d\'un membre est le crédit que son justificatif approuvé a déjà inscrit ; elle est appliquée dès qu\'une facture le reprend. L\'enregistrement des paiements et des compensations viendra plus tard.';
+      'Ce que l\'espace doit encore pour les achats approuvés. La créance d\'un membre est le crédit que son justificatif approuvé a déjà inscrit ; elle est appliquée dès qu\'une facture le reprend.';
 
   @override
   String get purchasesTotal => 'Total';

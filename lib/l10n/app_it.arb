@@ -21550,7 +21550,6 @@
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
   },
-  "purchasesClaimHeldVariance": "Bloccata: diversa dalla merce accettata ({expected} IVA esclusa)",
   "purchasesClaimOpen": "Aperto · restano {amount}",
   "@purchasesClaimOpen": {
     "description": "#2574 purchase payables",
@@ -21998,7 +21997,7 @@
   "@purchasesTitle": {
     "description": "#2573 purchases"
   },
-  "purchasesToPayIntro": "Ciò che lo spazio deve ancora per gli acquisti approvati. Il credito di un socio è l'accredito che la sua ricevuta approvata ha già registrato; viene applicato quando una fattura lo include. La registrazione di pagamenti e compensazioni arriverà in seguito.",
+  "purchasesToPayIntro": "Ciò che lo spazio deve ancora per gli acquisti approvati. Il credito di un socio è l'accredito che la sua ricevuta approvata ha già registrato; viene applicato quando una fattura lo include.",
   "@purchasesToPayIntro": {
     "description": "#2574 purchase payables"
   },

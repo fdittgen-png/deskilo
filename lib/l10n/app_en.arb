@@ -9134,7 +9134,7 @@
   },
   "billStateHeldBecause": "differs from the goods accepted ({expected} before VAT)",
   "@billStateHeldBecause": {
-    "description": "Why a bill is on hold, after the word On hold",
+    "description": "Why a bill is on hold, after the word On hold; the amount arrives formatted",
     "placeholders": {
       "expected": {
         "type": "String"
@@ -9143,7 +9143,7 @@
   },
   "billStateLeft": "{amount} left",
   "@billStateLeft": {
-    "description": "What is left of a partly paid bill",
+    "description": "What is left of a partly paid bill; the amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -9156,7 +9156,7 @@
   },
   "billStatePaidOn": "Paid on {date}",
   "@billStatePaidOn": {
-    "description": "The state of a paid supplier bill with the day of its last payment",
+    "description": "The state of a paid supplier bill with the day of its last payment; the date arrives formatted",
     "placeholders": {
       "date": {
         "type": "String"
@@ -9169,7 +9169,7 @@
   },
   "billStateSupplierOwes": "the supplier owes {amount}",
   "@billStateSupplierOwes": {
-    "description": "What the supplier owes after a credit note took more than was left, after the state",
+    "description": "What the supplier owes after a credit note took more than was left, after the state; the amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -52400,7 +52400,7 @@
   },
   "purchaseTitleNumber": "{kind} {number}",
   "@purchaseTitleNumber": {
-    "description": "The title of a purchase document: what it is and its number",
+    "description": "The title of a purchase document: what it is and its number; the number arrives as the reference the supplier gave it",
     "placeholders": {
       "kind": {
         "type": "String"
@@ -52446,15 +52446,6 @@
   "purchasesClaimHeld": "On hold",
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
-  },
-  "purchasesClaimHeldVariance": "Held: differs from the goods accepted ({expected} before VAT)",
-  "@purchasesClaimHeldVariance": {
-    "description": "#4968 purchase controls",
-    "placeholders": {
-      "expected": {
-        "type": "String"
-      }
-    }
   },
   "purchasesClaimOpen": "Open · {amount} remaining",
   "@purchasesClaimOpen": {
@@ -52887,7 +52878,7 @@
   },
   "purchasesReleaseOwe": "Release and owe {amount}",
   "@purchasesReleaseOwe": {
-    "description": "The button that releases a held bill, with what is then owed",
+    "description": "The button that releases a held bill, with what is then owed; the amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -52916,7 +52907,7 @@
   },
   "purchasesReleaseWhole": "The whole amount of {amount} is then owed to the supplier.",
   "@purchasesReleaseWhole": {
-    "description": "What releasing a held bill means, in the dialog",
+    "description": "What releasing a held bill means, in the dialog; the amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -53050,7 +53041,7 @@
   "@purchasesTitle": {
     "description": "#2573 purchases"
   },
-  "purchasesToPayIntro": "What the space still owes for approved purchases. A member's claim is the credit their approved receipt already booked; it is applied once an invoice carries it. Recording payments and offsets comes in a later step.",
+  "purchasesToPayIntro": "What the space still owes for approved purchases. A member's claim is the credit their approved receipt already booked; it is applied once an invoice carries it.",
   "@purchasesToPayIntro": {
     "description": "#2574 purchase payables"
   },

@@ -39788,11 +39788,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchasesClaimHeld => 'En espera';
 
   @override
-  String purchasesClaimHeldVariance(String expected) {
-    return 'Retenida: difiere de las mercancías aceptadas ($expected sin IVA)';
-  }
-
-  @override
   String purchasesClaimOpen(String amount) {
     return 'Abierto · quedan $amount';
   }
@@ -40219,7 +40214,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchasesToPayIntro =>
-      'Lo que el espacio aún debe por las compras aprobadas. La reclamación de un miembro es el crédito que su justificante aprobado ya registró; se aplica cuando una factura lo incluye. El registro de pagos y compensaciones llegará más adelante.';
+      'Lo que el espacio aún debe por las compras aprobadas. La reclamación de un miembro es el crédito que su justificante aprobado ya registró; se aplica cuando una factura lo incluye.';
 
   @override
   String get purchasesTotal => 'Total';

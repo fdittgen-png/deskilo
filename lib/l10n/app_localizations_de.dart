@@ -39926,11 +39926,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchasesClaimHeld => 'Gesperrt';
 
   @override
-  String purchasesClaimHeldVariance(String expected) {
-    return 'Gesperrt: weicht von der angenommenen Ware ab ($expected netto)';
-  }
-
-  @override
   String purchasesClaimOpen(String amount) {
     return 'Offen · $amount verbleibend';
   }
@@ -40359,7 +40354,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesToPayIntro =>
-      'Was der Space für genehmigte Einkäufe noch schuldet. Der Anspruch eines Mitglieds ist die Gutschrift, die sein genehmigter Beleg bereits gebucht hat; sie gilt als angewendet, sobald eine Rechnung sie enthält. Zahlungen und Verrechnungen folgen in einem späteren Schritt.';
+      'Was der Space für genehmigte Einkäufe noch schuldet. Der Anspruch eines Mitglieds ist die Gutschrift, die sein genehmigter Beleg bereits gebucht hat; sie gilt als angewendet, sobald eine Rechnung sie enthält.';
 
   @override
   String get purchasesTotal => 'Gesamt';

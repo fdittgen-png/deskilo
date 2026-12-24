@@ -39869,11 +39869,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchasesClaimHeld => 'In sospeso';
 
   @override
-  String purchasesClaimHeldVariance(String expected) {
-    return 'Bloccata: diversa dalla merce accettata ($expected IVA esclusa)';
-  }
-
-  @override
   String purchasesClaimOpen(String amount) {
     return 'Aperto · restano $amount';
   }
@@ -40300,7 +40295,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchasesToPayIntro =>
-      'Ciò che lo spazio deve ancora per gli acquisti approvati. Il credito di un socio è l\'accredito che la sua ricevuta approvata ha già registrato; viene applicato quando una fattura lo include. La registrazione di pagamenti e compensazioni arriverà in seguito.';
+      'Ciò che lo spazio deve ancora per gli acquisti approvati. Il credito di un socio è l\'accredito che la sua ricevuta approvata ha già registrato; viene applicato quando una fattura lo include.';
 
   @override
   String get purchasesTotal => 'Totale';

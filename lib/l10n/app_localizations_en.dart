@@ -39522,11 +39522,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchasesClaimHeld => 'On hold';
 
   @override
-  String purchasesClaimHeldVariance(String expected) {
-    return 'Held: differs from the goods accepted ($expected before VAT)';
-  }
-
-  @override
   String purchasesClaimOpen(String amount) {
     return 'Open · $amount remaining';
   }
@@ -39952,7 +39947,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesToPayIntro =>
-      'What the space still owes for approved purchases. A member\'s claim is the credit their approved receipt already booked; it is applied once an invoice carries it. Recording payments and offsets comes in a later step.';
+      'What the space still owes for approved purchases. A member\'s claim is the credit their approved receipt already booked; it is applied once an invoice carries it.';
 
   @override
   String get purchasesTotal => 'Total';
