@@ -12,7 +12,6 @@ import 'package:deskilo_task_recording/task_guide.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/action_registry.dart';
-import '../../domain/booking_field.dart';
 import '../../domain/recording_reference.dart';
 import '../../domain/safe_payload.dart' show RecordedMeTab;
 import '../recorder_labels.dart';

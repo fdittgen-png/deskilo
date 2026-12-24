@@ -2605,6 +2605,7 @@ const Set<String> uiKeys = {
   'goods-deliver-several',
   'goods-deliver-submit',
   'goods-delivery',
+  'goods-delivery-refreshing',
   'goods-delivery-state-unknown',
   'goods-scan-camera',
   'goods-scan-denied',

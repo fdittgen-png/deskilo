@@ -27,6 +27,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/help/help_arbiter.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/motion/motion.dart';
+import '../../../../core/observe/task_observer.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
@@ -232,7 +233,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
       _afterOpening(step, route);
       return;
     }
-    final typed = UiCapture.current?.typedText.unsaved ?? false;
+    final typed = taskObserver.holdsUnsavedText;
     unawaited(
       LeaveGuards.leave(
         () => router.go(address),

@@ -3,13 +3,13 @@
 // preserves the last saved guide; real file replacement survives reopening.
 import 'dart:io';
 
+import 'package:deskilo/core/observe/task_observer.dart';
 import 'package:deskilo/features/task_recorder/data/guide_store.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_log_backends.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_runner.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';
-import 'package:deskilo/features/task_recorder/presentation/recorder_seam.dart';
 import 'package:deskilo/features/task_recorder/presentation/ui_capture.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo_task_recording/task_guide.dart';
@@ -61,16 +61,10 @@ void main() {
         ],
       );
       addTearDown(container.dispose);
-      late WidgetRef ref;
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: Consumer(
-            builder: (_, r, child) {
-              ref = r;
-              return const SizedBox();
-            },
-          ),
+          child: const SizedBox(),
         ),
       );
       final session = container.read(guideSessionProvider.notifier);
@@ -92,15 +86,11 @@ void main() {
         GuideRunState.completed,
       );
       session.start(_guide(target));
-      final fresh = recordTaskAttempt(
-        ref,
-        RecorderActions.uiCommand,
+      final fresh = taskObserver.attempt(RecorderActions.uiCommand,
         target: target,
       )!;
       capture.ended(a); // the same session object, but a new run
-      recordTaskAttempt(
-        ref,
-        RecorderActions.uiCommand,
+      taskObserver.attempt(RecorderActions.uiCommand,
         target: other,
       )!.resolve(RecorderOutcomes.commandDone);
       expect(
@@ -113,9 +103,7 @@ void main() {
         GuideRunState.completed,
       );
       session.start(_guide(target));
-      final next = recordTaskAttempt(
-        ref,
-        RecorderActions.uiCommand,
+      final next = taskObserver.attempt(RecorderActions.uiCommand,
         target: target,
       )!;
       fresh.resolve(RecorderOutcomes.commandDone);

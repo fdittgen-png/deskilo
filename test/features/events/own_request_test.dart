@@ -4,6 +4,7 @@
 // back (also after a failure, and not once somebody decided it), and decided by the owner nobody else can
 // decide beside. A rule for two people stays one for two and is said to be short.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/event_visibility.dart';
 import 'package:deskilo/core/demo/data/workspace_roles_repository.dart';
 import 'package:deskilo/core/realtime/realtime_wiring.dart' show invalidationLookupProvider;
@@ -14,9 +15,11 @@ import 'package:deskilo/features/events/presentation/widgets/own_request_dialogs
 import 'package:deskilo/features/money/domain/price_negotiation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/attention_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/demo_money.dart';
 import '../../helpers/fake_event_repository.dart';
@@ -34,6 +37,9 @@ const _sizes = [Size(390, 1400), Size(1440, 1400)];
 class _Events extends FakeEventRepository {
   bool unreachable = false;
   bool failOverview = false;
+
+  /// Whether another device's decision reached the server first.
+  bool decidedMeanwhile = false;
   final withdrawnWith = <String>[];
 
   @override
@@ -41,6 +47,15 @@ class _Events extends FakeEventRepository {
     withdrawnWith.add(requestId);
     if (unreachable) throw StateError('the server was not reached');
     await super.withdraw(workspaceId, eventId, requestId: requestId);
+  }
+
+  @override
+  Future<void> respond(String eventId, {required bool accept}) async {
+    if (decidedMeanwhile) {
+      await super.respond(eventId, accept: true);
+      throw const PostgrestException(message: 'already decided', code: DkCode.dkd01);
+    }
+    await super.respond(eventId, accept: accept);
   }
 
   @override
@@ -340,6 +355,26 @@ void main() {
     expect(find.byType(DecideOwnRequestDialog), findsOneWidget);
     await _tap(tester, find.byKey(const ValueKey('request-decide-accept')));
     expect(events.events.first.status, EventStatus.confirmed);
+    expect(find.byKey(const ValueKey('negotiation-sheet-pending')), findsNothing, reason: 'the sheet closed');
+  });
+
+  testWidgets('the own request decided already on another device is done here too, not an error', (tester) async {
+    final money = DemoMoney()
+      ..negotiations['member-3'] = PriceNegotiation(
+        defaultFeeCents: 22000,
+        defaultOverageFeeCents: 1200,
+        pending: NegotiationDeal(feeCents: 18000, validFrom: DateTime(2027), status: 'pending'),
+      );
+    final (events, _) = await _pump(tester, const Size(800, 2200), money: money);
+    await goToRoute(tester, '/members');
+    await openSheet(tester, 'Bo');
+    await _tap(tester, find.byKey(const ValueKey('member-negotiation-member-3')));
+    events.decidedMeanwhile = true;
+    await _tap(tester, find.byKey(const ValueKey('request-decide-deal-1')));
+    await _tap(tester, find.byKey(const ValueKey('request-decide-accept')));
+    expect(find.text(AppLocalizationsEn().requestDecideFailed), findsNothing);
+    expect(find.textContaining('Accepted: '), findsNothing, reason: 'what was asked for is not claimed');
+    expect(find.text(AppLocalizationsEn().refusalAlreadyDecided), findsOneWidget);
     expect(find.byKey(const ValueKey('negotiation-sheet-pending')), findsNothing, reason: 'the sheet closed');
   });
 }

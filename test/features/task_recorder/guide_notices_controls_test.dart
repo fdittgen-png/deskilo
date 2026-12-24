@@ -2,6 +2,7 @@
 //
 // How a followed guide notices a control: by what it did, whichever way the
 // person used it, and a field by what it holds when the person goes on.
+import 'package:deskilo/core/observe/task_observer.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_runner.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';
@@ -13,17 +14,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'fixtures/guide_player_app.dart';
 
 /// Hears what the capture tells, without a guide in between.
-class _Ear implements GuideEventSink {
+class _Ear with TaskListener {
   final List<String> heard = [];
 
   @override
-  Object? action(String actionId, {String? target}) {
-    heard.add('$actionId $target');
-    return null;
-  }
+  bool get followsControls => true;
 
   @override
-  void outcome(String outcomeId, {required Object? token}) {}
+  void step(TaskStep step) => heard.add('${step.action} ${step.target}');
 }
 
 void _start(ProviderContainer c, List<GuideStep> steps) =>
@@ -41,9 +39,9 @@ void main() {
       await press(tester, buttonKey, way);
       expect(stepStatus(c, 'g1'), 'done');
       final ear = _Ear();
-      GuideEvents.sink = ear;
+      final stopListening = taskObserver.listen(ear);
       await press(tester, buttonKey, way);
-      GuideEvents.sink = null;
+      stopListening();
       expect(
         ear.heard.where((h) => h.startsWith(RecorderActions.uiTap)),
         ['${RecorderActions.uiTap} $buttonKey'],

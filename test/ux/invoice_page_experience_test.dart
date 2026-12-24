@@ -393,7 +393,9 @@ void main() {
         builder: (context) => Scaffold(
           body: TextButton(
             key: const ValueKey('open-gone'),
-            onPressed: () => openInvoicePage(context, 'gone'),
+            onPressed: () => unawaited(
+              Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const InvoicePage(invoiceId: 'gone'))),
+            ),
             child: const Text('open'),
           ),
         ),
@@ -401,15 +403,16 @@ void main() {
       overrides: [
         clockProvider.overrideWithValue(FixedClock(_now)),
         invoicesProvider.overrideWith((ref) async => [_late]),
+        invoiceByIdProvider.overrideWith((ref, id) async => null),
       ],
       size: const Size(390, 800),
     );
     await _answer(tester);
     await tester.tap(find.byKey(const ValueKey('open-gone')));
-    await _answer(tester);
+    await tester.pumpAndSettle();
     expect(find.text('This invoice can no longer be read.'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('invoice-page-close')));
-    await _answer(tester);
+    await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('invoice-page-gone')), findsNothing);
     expect(find.byKey(const ValueKey('open-gone')), findsOneWidget);
   });

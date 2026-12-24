@@ -11,12 +11,12 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/observe/task_observer.dart';
 import 'package:deskilo/core/trace/guarded.dart';
 import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/domain/task_recording_codec.dart';
-import 'package:deskilo/features/task_recorder/presentation/recorder_seam.dart';
 import 'package:deskilo/features/task_recorder/presentation/ui_capture.dart';
 import 'package:deskilo/features/task_recorder/presentation/ui_labels.g.dart';
 import 'package:deskilo/features/task_recorder/presentation/widgets/recording_indicator.dart';
@@ -79,7 +79,7 @@ class _Home extends ConsumerWidget {
           ),
           FilledButton(
             key: const ValueKey('me-privacy'),
-            onPressed: () => recordTaskStep(ref, RecorderActions.selectLevel),
+            onPressed: () => taskObserver.step(RecorderActions.selectLevel),
             child: const Text('seam'),
           ),
           TextButton(
@@ -265,8 +265,8 @@ void main() {
     unawaited(GoRouter.of(context).push('/roles'));
     await tester.pumpAndSettle();
     expect(c.exists(recorderControllerProvider), isFalse);
-    expect(guardedCommandWatcher, isNull);
-    expect(UiCapture.current, isNull);
+    expect(taskObserver.followers, isNull);
+    expect(taskObserver.started('any', 'command'), isNull);
     await tester.pumpWidget(const SizedBox());
     c.dispose();
   });

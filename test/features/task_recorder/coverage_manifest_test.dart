@@ -72,18 +72,35 @@ void main() {
   });
 
   test('every registered action is called from a seam', () {
-    final registry = File(
-      'lib/features/task_recorder/domain/action_registry.dart',
-    ).readAsStringSync();
-    final block = registry.substring(
-      registry.indexOf('abstract final class RecorderActions'),
-    );
-    final names = {
+    // Each feature declares its own names; the app's list gives every one of
+    // them the name the recorder knows it under.
+    const declaredIn = [
+      'lib/core/observe/task_ids.dart',
+      'lib/features/calendar/domain/calendar_tasks.dart',
+      'lib/features/events/domain/decision_tasks.dart',
+      'lib/features/reservations/domain/booking_tasks.dart',
+      'lib/features/task_recorder/domain/registry_ui.dart',
+      'lib/features/workspace/domain/workspace_tasks.dart',
+    ];
+    const list = 'lib/app/recorder_actions.dart';
+    final aliases = {
       for (final m in RegExp(
-        r"static const (\w+) = '([^']+)'",
-      ).allMatches(block.substring(0, block.indexOf('}'))))
-        m.group(2)!: m.group(1)!,
+        r'static const (\w+) = (\w+Actions\.\w+);',
+      ).allMatches(File(list).readAsStringSync()))
+        m.group(2)!: 'RecorderActions.${m.group(1)!}',
     };
+    final names = <String, String>{};
+    for (final path in declaredIn) {
+      for (final c in RegExp(
+        r'abstract final class (\w+Actions) \{([^}]*)\}',
+      ).allMatches(File(path).readAsStringSync())) {
+        for (final m in RegExp(
+          r"static const (\w+) = '([^']+)'",
+        ).allMatches(c.group(2)!)) {
+          names[m.group(2)!] = '${c.group(1)!}.${m.group(1)!}';
+        }
+      }
+    }
     expect(
       names.keys.toSet(),
       recorderRegistry.actions.map((a) => a.id).toSet(),
@@ -95,6 +112,8 @@ void main() {
         .where(
           (f) =>
               f.path.endsWith('.dart') &&
+              f.path != list &&
+              !declaredIn.contains(f.path) &&
               // The forms, and the adapters they call (an adapter maps a
               // form's own choice to the action it is).
               (!f.path.contains('/features/task_recorder/') ||
@@ -107,7 +126,8 @@ void main() {
     final dead = [
       for (final e in names.entries)
         if (!_notCalledFromForms.containsKey(e.key) &&
-            !sources.contains('RecorderActions.${e.value}'))
+            !sources.contains(e.value) &&
+            !sources.contains(aliases[e.value]!))
           e.key,
     ];
     expect(dead, isEmpty, reason: 'registered but called from no form');

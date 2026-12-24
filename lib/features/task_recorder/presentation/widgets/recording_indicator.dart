@@ -26,9 +26,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/observe/task_observer.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../application/recorder_controller.dart';
+import '../../application/recorder_listener.dart';
 import '../../domain/action_registry.dart' show uiRoutes;
 import '../../domain/recording_reference.dart';
 import '../../guide/guide_session.dart';
@@ -38,7 +40,11 @@ import '../route_classification.dart';
 import '../ui_capture.dart';
 import '../ui_label_words.dart' show uiLabelsReadyProvider;
 
-class RecordingIndicator extends ConsumerWidget {
+/// The app's frame while a recording or a guide may be going on. It is on
+/// every page from the start, so it is also where the recorder listens to
+/// what the features report: only the app on the screen has one, so a
+/// recording of the app behind the Demo hears nothing of the Demo.
+class RecordingIndicator extends ConsumerStatefulWidget {
   const RecordingIndicator({
     super.key,
     required this.router,
@@ -49,12 +55,38 @@ class RecordingIndicator extends ConsumerWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<RecordingIndicator> createState() => _RecordingIndicatorState();
+}
+
+class _RecordingIndicatorState extends ConsumerState<RecordingIndicator> {
+  late final void Function() _stopListening;
+
+  @override
+  void initState() {
+    super.initState();
+    // Asked at each report: a recorder that was never opened is not created.
+    _stopListening = taskObserver.listen(
+      RecorderListener(
+        () => ref.exists(recorderControllerProvider)
+            ? ref.read(recorderControllerProvider)
+            : null,
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _stopListening();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final guiding = ref.watch(
       guideSessionProvider.select((s) => s.run != null),
     );
-    if (!ref.watch(recorderOpenedProvider) && !guiding) return child;
-    return _LiveIndicator(router: router, child: child);
+    if (!ref.watch(recorderOpenedProvider) && !guiding) return widget.child;
+    return _LiveIndicator(router: widget.router, child: widget.child);
   }
 }
 
@@ -144,7 +176,7 @@ class _LiveIndicatorState extends ConsumerState<_LiveIndicator> {
       if (controller.state != RecorderState.recording) {
         // #1867 — a guide still hears which screen opened.
         final pattern = state.fullPath;
-        if (GuideEvents.sink != null &&
+        if (taskObserver.followers != null &&
             !_quiet &&
             pattern != null &&
             uiRoutes.contains(pattern)) {

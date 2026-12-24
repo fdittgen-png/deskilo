@@ -32,6 +32,9 @@ class _InvoiceReads implements InvoiceQueries {
   }
 
   @override
+  Future<Invoice?> fetchInvoice(String workspaceId, String invoiceId) async => null;
+
+  @override
   Future<List<Invoice>> fetchInvoices(String workspaceId) async {
     calls.add('invoices:$workspaceId');
     return const [];

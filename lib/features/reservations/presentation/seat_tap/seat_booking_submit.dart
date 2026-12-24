@@ -71,9 +71,7 @@ Future<void> submitSeatBooking(
 
   // #1865 — the task recorder notes the attempt BEFORE the command and what
   // the command actually answered; it never changes either.
-  final recorded = recordTaskAttempt(
-    ref,
-    RecorderActions.confirmBooking,
+  final recorded = taskObserver.attempt(BookingActions.confirmBooking,
     payload: bookingAttemptPayload(
       forSomeoneElse:
           choice.forMemberId != null && choice.forMemberId != myMemberId,

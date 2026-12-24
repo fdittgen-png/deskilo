@@ -12,6 +12,7 @@ import '../../../core/settings/settings_capture.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../application/settings_commands.dart';
 import '../data/host_bound_settings_store.dart';
+import '../domain/member.dart';
 import 'workspace_providers.dart';
 
 part 'settings_providers.g.dart';
@@ -65,14 +66,26 @@ SettingsCommands settingsCommands(Ref ref) =>
 
 /// The registry and every effective value for [workspaceId] (null: the
 /// platform's own view). A different person re-reads it (the provider
-/// watches the session); a write invalidates it.
+/// watches the session), and so does one the business has just let in; a write invalidates it.
 @Riverpod(keepAlive: true)
 Future<SettingsSet> settingsSet(Ref ref, String? workspaceId) async {
   final source = ref.watch(settingsSourceProvider);
   final signedIn = ref.watch(authStateProvider).value != null;
   if (!signedIn) return SettingsSet.defaults(const []);
+  if (workspaceId != null) {
+    // Until the business lets a person in, the server answers with the platform's own values. The memberships are only
+    // heard, never asked for here, and one read for the first time says nothing about a change.
+    ref.listen(myMembershipsProvider, weak: true, (before, now) {
+      if (!(before?.hasValue ?? false) || !now.hasValue) return;
+      if (_letIn(before!.requireValue, workspaceId) != _letIn(now.requireValue, workspaceId)) ref.invalidateSelf();
+    });
+  }
   return source.load(workspaceId);
 }
+
+/// Whether [mine] holds a membership of [workspaceId] that no longer waits for its approval.
+bool _letIn(List<Member> mine, String workspaceId) =>
+    mine.any((m) => m.workspaceId == workspaceId && m.status != MemberStatus.pending);
 
 /// The ACTIVE workspace's settings snapshot, for the code that works in it
 /// (dunning, booking...). Re-read for a different person or workspace;

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/event_sources.dart';
+import '../../../../core/observe/task_observer.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/status_colors.dart';
 import '../../../../core/time/clock.dart' show clockProvider;
@@ -12,9 +13,8 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
-import '../../../task_recorder/domain/action_registry.dart';
-import '../../../task_recorder/presentation/recorder_seam.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/decision_tasks.dart';
 import '../../domain/event_decision.dart';
 import '../../domain/validation_policy.dart';
 import '../../domain/workspace_event.dart';
@@ -61,7 +61,7 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
     final l10n = context.l10n;
     final page = AppSnack.pageOf(context);
     final attempt = widget.recorded
-        ? recordTaskAttempt(ref, RecorderActions.decideEvent,
+        ? taskObserver.attempt(EventActions.decide,
             payload: {'decision': accept ? 'accept' : 'decline'})
         : null;
     // A refusal the app knows is said in its own sentence, such as the invoice that already uses a payment's credit.
@@ -77,8 +77,8 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
     _sent.remove(event.id);
     if (mounted) setState(() {});
     attempt?.resolve(reason == null
-        ? RecorderOutcomes.eventDecided
-        : RecorderOutcomes.eventNotConfirmed);
+        ? EventOutcomes.decided
+        : EventOutcomes.notConfirmed);
     if (!page.mounted) return;
     if (before) {
       // done, though perhaps not by this person or not this way: what was asked for is not claimed

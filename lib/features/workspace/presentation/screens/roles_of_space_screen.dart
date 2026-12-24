@@ -16,15 +16,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/observe/command_outcome.dart';
+import '../../../../core/observe/task_observer.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/records_table.dart';
-import '../../../task_recorder/domain/action_registry.dart';
-import '../../../task_recorder/presentation/recorder_seam.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_role.dart';
+import '../../domain/workspace_tasks.dart';
 import '../../providers/workspace_providers.dart';
 import '../../providers/workspace_roles_providers.dart';
 import '../widgets/role_editor_sheet.dart';
@@ -73,7 +74,7 @@ class _RolesOfSpaceScreenState extends ConsumerState<RolesOfSpaceScreen> {
         },
       ),
     );
-    if (!saved && mounted) recordTaskStep(ref, RecorderActions.cancelRoleEdit);
+    if (!saved && mounted) taskObserver.step(WorkspaceActions.cancelRoleEdit);
   }
 
   Future<void> _save(String workspaceId, WorkspaceRole draft,
@@ -81,7 +82,7 @@ class _RolesOfSpaceScreenState extends ConsumerState<RolesOfSpaceScreen> {
     final l10n = context.l10n;
     setState(() => _saving = true);
     final repository = ref.read(workspaceRolesRepositoryProvider);
-    final attempt = recordTaskAttempt(ref, RecorderActions.saveRole, payload: {
+    final attempt = taskObserver.attempt(WorkspaceActions.saveRole, payload: {
       'role_change': draft.builtin ? 'renamed' : (created ? 'created' : 'edited'),
     }); // #1884 B
     final ok = await runGuarded(
@@ -92,7 +93,7 @@ class _RolesOfSpaceScreenState extends ConsumerState<RolesOfSpaceScreen> {
       // unknown permission, and an owner needs to know THAT.
       errorText: l10n.roleEditorSaveFailed,
       // #2085 — the Administrator is renamed, never redefined.
-      action: () => observeTaskSetting(
+      action: () => observeSetting(
           attempt,
           () => draft.builtin
               ? repository.renameAdministrator(workspaceId, draft.names)
