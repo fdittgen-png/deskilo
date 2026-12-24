@@ -11,7 +11,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../core/backend/write_may_be_saved.dart';
 import '../../../core/codes/dk_code.dart';
+import '../../../core/data/app_failure_from.dart' show staysUnknown;
 import '../../../core/i18n/app_format.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -70,6 +72,10 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
   /// new request, since the server refuses one request id carrying another choice.
   String request = newRequestId();
 
+  /// No answer came to the purchase under [request]: the server may have made it. The same purchase is then sent again
+  /// under the same id, with the pass and the buyer it had, so nothing is bought twice.
+  bool unanswered = false;
+
   @override
   void initState() {
     super.initState();
@@ -77,9 +83,10 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
   }
 
   /// Runs [task] against the server, the actions held while it runs; a failure is logged as [what] and said in the
-  /// dialog. [renew] takes a new request id after a failure, for a purchase the server refused. The task sets what
+  /// dialog. [buys] is a purchase: one the server refused gets a new request id, one without an answer keeps its own and
+  /// the dialog says that sending it again is safe. The task sets what
   /// it read and the one rebuild after it shows it.
-  Future<void> ask(String what, Future<void> Function() task, {bool started = false, bool renew = false}) async {
+  Future<void> ask(String what, Future<void> Function() task, {bool started = false, bool buys = false}) async {
     if (!started) {
       if (busy) return;
       setState(() {
@@ -97,8 +104,10 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
     if (!mounted) return;
     setState(() {
       busy = false;
-      if (failure != null) problem = refusal(failure);
-      if (failure != null && renew) request = newRequestId();
+      if (buys) unanswered = failure != null && (writeMayBeSaved(failure) || staysUnknown(failure, earlier: unanswered));
+      if (failure == null) return;
+      problem = buys && unanswered ? context.l10n.sessionBookingLost : refusal(failure);
+      if (buys && !unanswered) request = newRequestId();
     });
   }
 
@@ -117,8 +126,10 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
       : knownRefusalText(context.l10n, error) ?? context.l10n.sessionBookingFailed;
 
   /// Buys [pass]: a member at once, a guest once they confirmed who the invoice names. Closing that form buys nothing.
+  /// A purchase without an answer is sent again as it was, and asks nothing.
   Future<void> confirm(ClassPassOption pass, ClassBuyOffer offer) async {
     if (!offer.guest) return buy(pass.id);
+    if (unanswered) return buy(pass.id, buyer: buyer);
     final confirmed = await askClassBuyer(context, buyer ?? offer.buyer);
     if (confirmed == null || !mounted) return;
     buyer = confirmed;
@@ -127,7 +138,7 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
 
   /// Buys [product] (null books the class with what the person holds), invoiced to [buyer] when a guest
   /// named one: a direct booking closes the dialog with its outcome, a held place stays shown here to be paid.
-  Future<void> buy(String? product, {PersonalInfo? buyer}) => ask('a class purchase was refused', renew: true, () async {
+  Future<void> buy(String? product, {PersonalInfo? buyer}) => ask('a class purchase was not made', buys: true, () async {
     final outcome = await widget.directory.buy(widget.row.workspace, widget.row.id, product,
         requestId: request, buyer: buyer);
     if (!mounted) return;
@@ -223,7 +234,7 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
               key: ValueKey('class-buy-pass-${p.id}'),
               label: Text('${p.name} · ${format.money(p.priceMinor, currency: p.currency)}'),
               selected: p.id == chosen?.id,
-              onSelected: busy ? null : (_) => setState(() => this.chosen = p.id),
+              onSelected: busy || unanswered ? null : (_) => setState(() => this.chosen = p.id),
             ),
         ]),
         if (chosen != null) spoken(l.classBuyTotal(format.money(chosen.priceMinor, currency: chosen.currency)), 'class-buy-total'),
