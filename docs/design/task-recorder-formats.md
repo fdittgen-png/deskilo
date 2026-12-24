@@ -11,6 +11,10 @@ a token, a request id or a value somebody typed.
 | `*.deskilo-task.zip` (a task package) | `deskilo.task-package` | `package_version` 1, or 2 with a storyboard | `lib/features/task_recorder/package/task_package.dart` (`readTaskPackage`) |
 | `deskilo-guide.json` (a guide draft) | `deskilo.task-guide` | `schema_version` 4, or 3 without anything new in 4 (reads 1 to 3) | `packages/deskilo_task_recording/lib/guide_codec.dart` (`decodeGuideText`), bound to the app's actions and pages in `lib/features/task_recorder/guide/app_guides.dart` |
 
+The core that writes and reads a recording and a guide is
+`packages/deskilo_task_recording`, and what a person sees of a guide or a live
+recording is `packages/deskilo_task_guide_ui`; neither knows DesKilo.
+
 ## The recording
 
 A recording is a list of steps, each naming a **registered** surface,
