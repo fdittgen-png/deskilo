@@ -13,7 +13,7 @@ AddressParty? addressParty(Uri address) {
   final about = switch (address.pathSegments) {
     ['money', 'suppliers', final id] => (customer: null, supplier: id),
     ['invoices', 'customer', final id] => (customer: id, supplier: null),
-    ['money', 'customers'] => (customer: address.queryParameters[Routes.customerQuery], supplier: null),
+    ['money', 'customers'] => (customer: address.queryParameters[customerQuery], supplier: null),
     _ => null,
   };
   return (about?.customer ?? about?.supplier ?? '').isEmpty ? null : about;

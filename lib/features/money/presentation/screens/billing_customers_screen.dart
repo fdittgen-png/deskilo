@@ -48,11 +48,11 @@ class _BillingCustomersScreenState
   String? _open;
 
   /// The customer whose record is open, by its id: the address names them, so a link opens the record; null when none is.
-  String? get _shownId => addressQuery(context, Routes.customerQuery) ?? _open;
+  String? get _shownId => addressQuery(context, customerQuery) ?? _open;
 
   /// Opens the record of the customer [id], or closes the one open.
   void _show(String? id) {
-    if (!setAddressQuery(context, {Routes.customerQuery: id})) setState(() => _open = id);
+    if (!setAddressQuery(context, {customerQuery: id})) setState(() => _open = id);
   }
 
   void _close() => _show(null);
