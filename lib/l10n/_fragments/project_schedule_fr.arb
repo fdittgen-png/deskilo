@@ -1,0 +1,21 @@
+{
+  "@@locale": "fr",
+  "projectScheduleTitle": "Planning",
+  "projectScheduleNone": "Aucune tâche pour l'instant. Dès les premières, vous voyez quand le projet peut se terminer.",
+  "projectScheduleNewTask": "Nouvelle tâche",
+  "projectScheduleChangeTask": "Modifier la tâche",
+  "projectScheduleFieldTitle": "Ce qu'il y a à faire",
+  "projectScheduleFieldDays": "Jours ouvrés",
+  "projectScheduleFieldDaysHelp": "0 en fait un jalon.",
+  "projectScheduleDaysProblem": "Saisissez un nombre entier de 0 à 2000.",
+  "projectScheduleFieldPhase": "Phase",
+  "projectScheduleFieldAfter": "Commence après",
+  "projectScheduleFieldNotBefore": "Pas avant",
+  "projectScheduleFieldPromised": "Promis pour le",
+  "projectScheduleFieldDoneFrom": "Réellement commencé le",
+  "projectScheduleFieldDoneTo": "Réellement terminé le",
+  "projectScheduleDoneProblem": "Indiquez les deux jours, la fin n'étant pas avant le début.",
+  "projectScheduleRemove": "Retirer la tâche",
+  "featureProjectScheduleTitle": "Planning de projet",
+  "featureProjectScheduleDesc": "Planifiez les tâches d'un projet et ce qui dépend de quoi. Le diagramme montre les jalons, la fin et le chemin qui la détermine."
+}

@@ -1,0 +1,21 @@
+{
+  "@@locale": "de",
+  "projectScheduleTitle": "Zeitplan",
+  "projectScheduleNone": "Noch keine Aufgabe. Mit den ersten sehen Sie, wann das Projekt enden kann.",
+  "projectScheduleNewTask": "Neue Aufgabe",
+  "projectScheduleChangeTask": "Aufgabe ändern",
+  "projectScheduleFieldTitle": "Was zu tun ist",
+  "projectScheduleFieldDays": "Arbeitstage",
+  "projectScheduleFieldDaysHelp": "0 macht daraus einen Meilenstein.",
+  "projectScheduleDaysProblem": "Geben Sie eine ganze Zahl von 0 bis 2000 ein.",
+  "projectScheduleFieldPhase": "Phase",
+  "projectScheduleFieldAfter": "Beginnt nach",
+  "projectScheduleFieldNotBefore": "Nicht vor",
+  "projectScheduleFieldPromised": "Zugesagt für",
+  "projectScheduleFieldDoneFrom": "Wirklich begonnen am",
+  "projectScheduleFieldDoneTo": "Wirklich beendet am",
+  "projectScheduleDoneProblem": "Geben Sie beide Tage an, das Ende nicht vor dem Beginn.",
+  "projectScheduleRemove": "Aufgabe entfernen",
+  "featureProjectScheduleTitle": "Projektzeitplan",
+  "featureProjectScheduleDesc": "Planen Sie die Aufgaben eines Projekts und was worauf wartet. Das Diagramm zeigt die Meilensteine, das Ende und den Weg, der es bestimmt."
+}

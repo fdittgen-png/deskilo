@@ -97,6 +97,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   // #5012 — the projects: who issues invoices, as the drafts a project's entries make ask.
   '/money/projects': {_P.issueInvoices},
   '/money/projects/:id': {_P.issueInvoices},
+  '/money/projects/:id/schedule': {_P.issueInvoices},
   // #4178 — the engagements read under the right to issue or the finances.
   '/money/engagements': {_P.issueInvoices, _P.viewFinances},
   '/money/engagements/:id': {_P.issueInvoices, _P.viewFinances},

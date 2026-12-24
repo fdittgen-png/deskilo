@@ -25,6 +25,7 @@ class ProjectDetail extends StatelessWidget {
     required this.onEdit,
     required this.actions,
     this.onInvoice,
+    this.onSchedule,
   });
 
   final Project project;
@@ -39,6 +40,9 @@ class ProjectDetail extends StatelessWidget {
   /// Puts the open time and sales into one invoice draft; offered while there are some.
   final VoidCallback? onInvoice;
 
+  /// Opens its schedule; null where the business does not plan its projects.
+  final VoidCallback? onSchedule;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -51,11 +55,22 @@ class ProjectDetail extends StatelessWidget {
         Text(
           projectSummary(l10n, project, contacts),
         ),
-        TextButton.icon(
-          key: const ValueKey('project-edit'),
-          onPressed: onEdit,
-          icon: const Icon(Icons.edit_outlined),
-          label: Text(l10n.projectsEditProject),
+        Wrap(
+          children: [
+            TextButton.icon(
+              key: const ValueKey('project-edit'),
+              onPressed: onEdit,
+              icon: const Icon(Icons.edit_outlined),
+              label: Text(l10n.projectsEditProject),
+            ),
+            if (onSchedule != null)
+              TextButton.icon(
+                key: const ValueKey('project-schedule'),
+                onPressed: onSchedule,
+                icon: const Icon(Icons.view_timeline_outlined),
+                label: Text(l10n.projectScheduleTitle),
+              ),
+          ],
         ),
         SizedBox(
           width: double.infinity,

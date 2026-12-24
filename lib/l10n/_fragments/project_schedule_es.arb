@@ -1,0 +1,21 @@
+{
+  "@@locale": "es",
+  "projectScheduleTitle": "Planificación",
+  "projectScheduleNone": "Todavía no hay tareas. Con las primeras verá cuándo puede terminar el proyecto.",
+  "projectScheduleNewTask": "Nueva tarea",
+  "projectScheduleChangeTask": "Modificar tarea",
+  "projectScheduleFieldTitle": "Qué hay que hacer",
+  "projectScheduleFieldDays": "Días laborables",
+  "projectScheduleFieldDaysHelp": "0 la convierte en un hito.",
+  "projectScheduleDaysProblem": "Introduzca un número entero de 0 a 2000.",
+  "projectScheduleFieldPhase": "Fase",
+  "projectScheduleFieldAfter": "Empieza después de",
+  "projectScheduleFieldNotBefore": "No antes del",
+  "projectScheduleFieldPromised": "Prometido para el",
+  "projectScheduleFieldDoneFrom": "Empezó realmente el",
+  "projectScheduleFieldDoneTo": "Terminó realmente el",
+  "projectScheduleDoneProblem": "Indique ambos días, el final no antes del comienzo.",
+  "projectScheduleRemove": "Quitar tarea",
+  "featureProjectScheduleTitle": "Planificación de proyectos",
+  "featureProjectScheduleDesc": "Planifique las tareas de un proyecto y qué depende de qué. El diagrama muestra los hitos, el final y el camino que lo determina."
+}

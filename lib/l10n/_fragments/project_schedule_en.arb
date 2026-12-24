@@ -1,0 +1,75 @@
+{
+  "@@locale": "en",
+  "projectScheduleTitle": "Schedule",
+  "@projectScheduleTitle": {
+    "description": "calendar: title and button of the page with the tasks of a project on their days"
+  },
+  "projectScheduleNone": "No task yet. With the first ones you see when the project can end.",
+  "@projectScheduleNone": {
+    "description": "calendar: said on the page of a project schedule without a task"
+  },
+  "projectScheduleNewTask": "New task",
+  "@projectScheduleNewTask": {
+    "description": "calendar: button and title: adds a task to a project schedule"
+  },
+  "projectScheduleChangeTask": "Change task",
+  "@projectScheduleChangeTask": {
+    "description": "calendar: title of the form of a task of a project schedule"
+  },
+  "projectScheduleFieldTitle": "What is to be done",
+  "@projectScheduleFieldTitle": {
+    "description": "calendar: field: the name of a task of a project schedule"
+  },
+  "projectScheduleFieldDays": "Working days",
+  "@projectScheduleFieldDays": {
+    "description": "calendar: field: how many working days a task takes"
+  },
+  "projectScheduleFieldDaysHelp": "0 makes it a milestone.",
+  "@projectScheduleFieldDaysHelp": {
+    "description": "calendar: help under the field of the working days of a task"
+  },
+  "projectScheduleDaysProblem": "Enter a whole number from 0 to 2000.",
+  "@projectScheduleDaysProblem": {
+    "description": "calendar: problem under the field of the working days of a task"
+  },
+  "projectScheduleFieldPhase": "Phase",
+  "@projectScheduleFieldPhase": {
+    "description": "calendar: field: the heading a task of a project stands under"
+  },
+  "projectScheduleFieldAfter": "Starts after",
+  "@projectScheduleFieldAfter": {
+    "description": "calendar: field: the task that has to end before this one starts"
+  },
+  "projectScheduleFieldNotBefore": "Not before",
+  "@projectScheduleFieldNotBefore": {
+    "description": "calendar: field: the first day a task may start on"
+  },
+  "projectScheduleFieldPromised": "Promised for",
+  "@projectScheduleFieldPromised": {
+    "description": "calendar: field: the day a milestone was promised to the customer for"
+  },
+  "projectScheduleFieldDoneFrom": "Really began on",
+  "@projectScheduleFieldDoneFrom": {
+    "description": "calendar: field: the day a finished task really began"
+  },
+  "projectScheduleFieldDoneTo": "Really ended on",
+  "@projectScheduleFieldDoneTo": {
+    "description": "calendar: field: the day a finished task really ended"
+  },
+  "projectScheduleDoneProblem": "Give both days, the end not before the beginning.",
+  "@projectScheduleDoneProblem": {
+    "description": "calendar: problem under the days a finished task really took"
+  },
+  "projectScheduleRemove": "Remove task",
+  "@projectScheduleRemove": {
+    "description": "calendar: button in the form of a task: takes it out of the schedule. It can be undone"
+  },
+  "featureProjectScheduleTitle": "Project schedule",
+  "@featureProjectScheduleTitle": {
+    "description": "calendar: name of the feature that plans a project's tasks and shows its critical path"
+  },
+  "featureProjectScheduleDesc": "Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.",
+  "@featureProjectScheduleDesc": {
+    "description": "calendar: description of the feature that plans a project's tasks and shows its critical path"
+  }
+}

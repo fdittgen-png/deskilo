@@ -232,6 +232,7 @@ abstract final class Routes {
   static String moneyOrder(String id) => '/money/orders/$id';
   static String moneyOrderEdit(String id) => '/money/orders/$id/edit';
   static String moneyProject(String id) => '/money/projects/$id';
+  static String projectSchedule(String id) => '/money/projects/$id/schedule';
   static String moneyQuote(String id) => '/money/quotes/$id';
   static String moneyQuoteEdit(String id) => '/money/quotes/$id/edit';
   /// #3636 -- the calendar's sessions board on [day].
