@@ -48,7 +48,7 @@ void main() {
   test('a part without a name here is kept, not dropped', () {
     final b = knowingBusinessesOf({
       'businesses': [
-        _business(parts: ['busy_times']),
+        _business(parts: ['future_part']),
       ],
     }).single;
     expect(b.parts, [null]);

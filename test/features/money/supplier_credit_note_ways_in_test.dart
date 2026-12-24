@@ -41,7 +41,7 @@ void main() {
 
   testWidgets('who may record no credit note is not offered one', (tester) async {
     await pumpHeldBill(tester, NotePurchases([noteBill('bill-1')]), held: const {'managePurchases'});
-    expect(billField('purchase-claim-owed-bill-1'), findsOneWidget);
+    expect(billField('purchase-state'), findsOneWidget);
     expect(billField(fromBill), findsNothing);
   });
 

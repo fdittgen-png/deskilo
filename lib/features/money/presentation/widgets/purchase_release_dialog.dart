@@ -5,9 +5,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -79,12 +81,24 @@ class _ReleaseDialogState extends ConsumerState<_ReleaseDialog> {
     return AlertDialog(
       scrollable: true,
       title: Text(l10n.purchasesReleaseTitle),
-      content: AppTextField(
-        key: const ValueKey('release-reason'),
-        controller: _reason,
-        label: l10n.purchasesReleaseReason,
-        maxLength: TextLimits.purchaseHoldReleaseReason,
-        error: _invalid ? l10n.purchasesReleaseReasonNeeded : null,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpacing.md,
+        children: [
+          Text(
+            l10n.purchasesReleaseWhole(
+              appFormatOf(context).moneyIn(widget.claim.currency).formatMinor(widget.claim.remainingCents),
+            ),
+          ),
+          AppTextField(
+            key: const ValueKey('release-reason'),
+            controller: _reason,
+            label: l10n.purchasesReleaseReason,
+            maxLength: TextLimits.purchaseHoldReleaseReason,
+            error: _invalid ? l10n.purchasesReleaseReasonNeeded : null,
+          ),
+        ],
       ),
       actions: [
         TextButton(

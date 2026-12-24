@@ -2100,8 +2100,8 @@
   "bankStatementsIntro": "Importe los archivos que genera su banco. Cada movimiento se lee una sola vez; los pagos se concilian con sus facturas cuando usted confirma.",
   "bankStatementsLoadFailed": "No se han podido cargar los extractos bancarios.",
   "bankStatementsTitle": "Extractos bancarios",
-  "bankSupplierRefund": "Reembolso de {supplier}, nota de crédito {number}",
-  "bankSupplierRefundBody": "Un proveedor debe dinero a la empresa por una nota de crédito. Si usted concilia el movimiento, salda lo que debe el proveedor; no se registra ningún gasto ni IVA.",
+  "bankSupplierRefund": "Reembolso de {supplier}, abono {number}",
+  "bankSupplierRefundBody": "Un proveedor debe dinero a la empresa por un abono. Si usted concilia el movimiento, salda lo que debe el proveedor; no se registra ningún gasto ni IVA.",
   "bankSupplierRefundTitle": "¿Le devuelve dinero un proveedor?",
   "bankSupplierRefundUndo": "Deshacer el reembolso",
   "bankTakeBackBody": "El pago se anula en la cuenta del cliente con una corrección y el movimiento vuelve a estar abierto. El motivo queda registrado.",
@@ -4055,6 +4055,13 @@
   "billServices": "Servicios consumidos",
   "billServicesTotal": "Total de servicios",
   "billSettled": "Al día",
+  "billStateColumn": "Estado",
+  "billStateHeldBecause": "difiere de las mercancías aceptadas ({expected} sin IVA)",
+  "billStateLeft": "quedan {amount}",
+  "billStatePaid": "Pagada",
+  "billStatePaidOn": "Pagada el {date}",
+  "billStateSettledByCredit": "Saldada con un abono",
+  "billStateSupplierOwes": "el proveedor debe {amount}",
   "billSubscription": "Suscripción {pct}",
   "billSubscriptionMonth": "Suscripción {month} {pct}",
   "@billSubscriptionMonth": {
@@ -17425,6 +17432,10 @@
   "meAccountInMe": "Mi cuenta está en Yo",
   "meAccountInMeBody": "Foto, idioma, tema e inicios de sesión son suyos en todos los espacios.",
   "meAddressSaveFailed": "No se pudo guardar su dirección. Inténtelo de nuevo.",
+  "meAudienceAlways": "Los negocios a los que pertenece siempre ven su nombre y su foto. Esta elección es para todos los demás.",
+  "@meAudienceAlways": {
+    "description": "Who sees me, at Name and photo: whom the choice does not concern"
+  },
   "meAvatarMenu": "Su cuenta",
   "meCalendarAllBusinesses": "Todas las empresas",
   "@meCalendarAllBusinesses": {
@@ -17551,6 +17562,36 @@
   "meDemoSessionBadgeHint": "Está explorando un negocio de demostración. Nada de esto sale de este dispositivo.",
   "meDockHello": "Hola, {name}",
   "meDockHelloNoName": "¡Hola!",
+  "meEndBillingAction": "Terminar este acceso",
+  "@meEndBillingAction": {
+    "description": "The act that ends an access to invoices"
+  },
+  "meEndBillingBody": "Ya no lee estas facturas aquí. El negocio las conserva y puede volver a invitarle.",
+  "@meEndBillingBody": {
+    "description": "What ending an access to invoices does"
+  },
+  "meEndBillingDone": "Su acceso a las facturas de {name} ha terminado.",
+  "@meEndBillingDone": {
+    "description": "After ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meEndBillingFailed": "No se pudo terminar el acceso a las facturas. Inténtelo de nuevo.",
+  "@meEndBillingFailed": {
+    "description": "Ending an access to invoices failed"
+  },
+  "meEndBillingTitle": "¿Terminar su acceso a las facturas de {name}?",
+  "@meEndBillingTitle": {
+    "description": "The question before ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meFinanceGlanceOwed": "A pagar:",
   "@meFinanceGlanceOwed": {
     "description": "The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)"
@@ -17615,6 +17656,10 @@
   "@meKnownBilling": {
     "description": "A capacity: reading the invoices made out to one of its customers"
   },
+  "meKnownChosenFor": "Eligió este negocio para",
+  "@meKnownChosenFor": {
+    "description": "The detail of a business: the parts whose chosen places name it"
+  },
   "meKnownElsewhere": "Las otras instalaciones que conectó responden por sí mismas: lo que un negocio de allí sabe de usted no se conoce aquí.",
   "@meKnownElsewhere": {
     "description": "Shown when the person connected other installations"
@@ -17644,6 +17689,14 @@
   "@meKnownEndedNoDay": {
     "description": "A capacity that ended on a day the business did not record"
   },
+  "meKnownEndsHere": "Lo que termina aquí termina solo en este negocio. Su cuenta y las demás formas en que le conoce siguen igual.",
+  "@meKnownEndsHere": {
+    "description": "What an act in the detail of a business ends"
+  },
+  "meKnownEngagementEnds": "El negocio termina esta colaboración, no usted.",
+  "@meKnownEngagementEnds": {
+    "description": "An engagement has no act for the person"
+  },
   "meKnownGuest": "Invitado en una clase",
   "@meKnownGuest": {
     "description": "A capacity: a guest of one of its classes"
@@ -17656,9 +17709,17 @@
   "@meKnownIntro": {
     "description": "What the list shows"
   },
+  "meKnownKeeps": "El negocio conserva sus facturas y los demás documentos que está obligado a guardar.",
+  "@meKnownKeeps": {
+    "description": "Documents the business keeps by its own duty"
+  },
   "meKnownMember": "Miembro",
   "@meKnownMember": {
     "description": "A capacity: a member of the business"
+  },
+  "meKnownNoCapacity": "Ahora no le conoce en ninguna calidad.",
+  "@meKnownNoCapacity": {
+    "description": "The detail of a business that is no longer in the list"
   },
   "meKnownNoDay": "El primer día no consta",
   "@meKnownNoDay": {
@@ -17671,6 +17732,10 @@
   "meKnownNone": "Ningún negocio de esta instalación le conoce todavía.",
   "@meKnownNone": {
     "description": "The list is empty"
+  },
+  "meKnownOnTheWay": "Una solicitud que envió a un negocio de otra instalación sigue en camino. Nada de lo que termina aquí la retira.",
+  "@meKnownOnTheWay": {
+    "description": "A request to a business of another installation has no answer yet"
   },
   "meKnownOther": "Otra calidad",
   "@meKnownOther": {
@@ -17700,6 +17765,10 @@
   "meKnownRequest": "Solicitud para unirse",
   "@meKnownRequest": {
     "description": "A capacity: a request to join the business"
+  },
+  "meKnownRequestWaits": "Su solicitud espera la respuesta del negocio.",
+  "@meKnownRequestWaits": {
+    "description": "A request to join has no act here"
   },
   "meKnownSince": "Desde el {since}",
   "@meKnownSince": {
@@ -17751,6 +17820,10 @@
         "type": "String"
       }
     }
+  },
+  "meLeaveTeacher": "Si da clases allí, su ficha de docente se queda en el negocio y deja de estar vinculada a usted.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
   },
   "meLeaveTitle": "¿Salir de {name}?",
   "meLinkedOpen": "Abrir en {host}",
@@ -17823,6 +17896,51 @@
   "meNextNothingWeek": "Nada reservado esta semana.",
   "meNoSpaceBody": "Busque uno cerca de usted, únase con un código de invitación o cree el suyo.",
   "meNoSpaceTitle": "Aún no tiene ningún lugar",
+  "meOpenInvoices": "{count, plural, =0{Ninguna factura pendiente.} one{1 factura pendiente.} other{{count} facturas pendientes.}}",
+  "@meOpenInvoices": {
+    "description": "Before an act: the invoices still owed at the business",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meOpenInvoicesUnknown": "No se sabe si hay facturas pendientes allí.",
+  "@meOpenInvoicesUnknown": {
+    "description": "Before an act: the invoices could not be read"
+  },
+  "meOpenPlaces": "{count, plural, =0{Ningún lugar reservado hasta el {date}.} one{1 lugar reservado hasta el {date}.} other{{count} lugares reservados hasta el {date}.}}",
+  "@meOpenPlaces": {
+    "description": "Before an act: the booked places still to come at the business, up to a day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesMore": "{count, plural, one{Al menos 1 lugar reservado hasta el {date}.} other{Al menos {count} lugares reservados hasta el {date}.}}",
+  "@meOpenPlacesMore": {
+    "description": "Before an act: the business holds more bookings than were read",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesUnknown": "No se sabe si tiene lugares reservados allí.",
+  "@meOpenPlacesUnknown": {
+    "description": "Before an act: the bookings could not be read"
+  },
+  "meOpenStays": "Esto no cancela ninguna reserva ni factura: lo que está pendiente sigue pendiente.",
+  "@meOpenStays": {
+    "description": "Before an act: it cancels neither bookings nor invoices"
+  },
   "meOverviewAttentionApplication": "Su solicitud para unirse a {name} está pendiente.",
   "meOverviewAttentionApplicationsUnavailable": "No se han podido leer sus solicitudes.",
   "meOverviewAttentionConversation": "{count, plural, one{1 mensaje sin leer} other{{count} mensajes sin leer}}",
@@ -17891,6 +18009,35 @@
   "meTabMe": "Yo",
   "meTabSpacesShort": "Lugares",
   "meTabToday": "Hoy",
+  "meTakeOutAction": "Quitar",
+  "@meTakeOutAction": {
+    "description": "The act that takes a business out of the chosen places of a part"
+  },
+  "meTakeOutBody": "{name} deja de ser uno de los lugares que eligió para esta parte.",
+  "@meTakeOutBody": {
+    "description": "What taking a business out does",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meTakeOutLast": "Es el único lugar que eligió: después, su elección para esta parte es «Nadie».",
+  "@meTakeOutLast": {
+    "description": "The business is the only chosen place of the part"
+  },
+  "meTakeOutTitle": "¿Quitar {name} de «{part}»?",
+  "@meTakeOutTitle": {
+    "description": "The question before taking a business out of the chosen places of a part",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "part": {
+        "type": "String"
+      }
+    }
+  },
   "meTestBusiness": "Negocio de prueba",
   "meTestBusinessHint": "Negocio de prueba: reservas y facturas de ensayo",
   "meThreadShared": "En común",
@@ -21716,6 +21863,7 @@
   "purchaseTaxNotApproved": "El documento ya no está aprobado. Su IVA no se ha guardado.",
   "purchaseTaxNotQualified": "Impuesto no cualificado",
   "purchaseTaxState": "Indicar el IVA deducible",
+  "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Sin verificar (archivado antes de las compras)",
   "purchasesAddBill": "Añadir factura de proveedor",
   "@purchasesAddBill": {
@@ -21750,7 +21898,6 @@
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
   },
-  "purchasesClaimHeldVariance": "Retenida: difiere de las mercancías aceptadas ({expected} sin IVA)",
   "purchasesClaimOpen": "Abierto · quedan {amount}",
   "@purchasesClaimOpen": {
     "description": "#2574 purchase payables",
@@ -21775,11 +21922,11 @@
   },
   "purchasesClaimsTitleMixed": "Lo que se debe",
   "purchasesClaimsTitleSupplier": "Pagos al proveedor",
-  "purchasesCreditApplied": "Aplicado: la deuda se reduce con la nota de crédito",
+  "purchasesCreditApplied": "Aplicado: la deuda se reduce con el abono",
   "@purchasesCreditApplied": {
     "description": "#2574 supplier credit notes"
   },
-  "purchasesCreditLine": "Nota de crédito · {amount} · {reference}",
+  "purchasesCreditLine": "Abono · {amount} · {reference}",
   "@purchasesCreditLine": {
     "description": "#2574 supplier credit notes",
     "placeholders": {
@@ -21791,7 +21938,7 @@
       }
     }
   },
-  "purchasesCreditRefused": "No se aplicó. Una nota de crédito se aplica a una factura aprobada del mismo proveedor que aún deba al menos ese importe, o tiene que aplicarlo otra persona.",
+  "purchasesCreditRefused": "No se aplicó. Un abono se aplica a una factura aprobada del mismo proveedor y devuelve como máximo lo que esta cobró; también puede que tenga que aplicarlo otra persona.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
@@ -21864,7 +22011,7 @@
   "@purchasesKindBill": {
     "description": "#2573 purchases"
   },
-  "purchasesKindCreditNote": "Nota de crédito",
+  "purchasesKindCreditNote": "Abono",
   "@purchasesKindCreditNote": {
     "description": "#2573 purchases"
   },
@@ -22078,11 +22225,13 @@
     "description": "#2574 supplier bills"
   },
   "purchasesReleaseAction": "Liberar",
+  "purchasesReleaseOwe": "Liberar y deber {amount}",
   "purchasesReleaseReason": "Por qué puede pagarse",
   "purchasesReleaseReasonNeeded": "Indique por qué se libera la factura",
   "purchasesReleaseRefused": "La factura no se ha liberado",
   "purchasesReleaseSaved": "Liberada: la factura ya puede pagarse",
   "purchasesReleaseTitle": "Liberar la factura retenida",
+  "purchasesReleaseWhole": "Después se debe al proveedor el importe completo de {amount}.",
   "purchasesReleasedBecause": "Liberada: {reason}",
   "purchasesReversalLine": "Reversión · {amount}",
   "@purchasesReversalLine": {
@@ -22196,7 +22345,7 @@
   "@purchasesTitle": {
     "description": "#2573 purchases"
   },
-  "purchasesToPayIntro": "Lo que el espacio aún debe por las compras aprobadas. La reclamación de un miembro es el crédito que su justificante aprobado ya registró; se aplica cuando una factura lo incluye. El registro de pagos y compensaciones llegará más adelante.",
+  "purchasesToPayIntro": "Lo que el espacio aún debe por las compras aprobadas. La reclamación de un miembro es el crédito que su justificante aprobado ya registró; se aplica cuando una factura lo incluye.",
   "@purchasesToPayIntro": {
     "description": "#2574 purchase payables"
   },
@@ -22709,6 +22858,8 @@
   "refStatusPaid": "Pagada",
   "refStatusRefunded": "Reembolsada",
   "refTypeCreditNote": "Nota de crédito",
+  "refusalAboveSupplierCredit": "Es más de lo que el proveedor debe ahora. No se cambió nada. Cierre esta ventana y use el importe que la factura muestre después.",
+  "refusalAboveWhatIsOwed": "Es más de lo que queda por pagar. No se cambió nada. Cierre esta ventana y use el importe que la factura muestre después.",
   "refusalAbsenceAsked": "Ya se han pedido más días. Espere primero la respuesta.",
   "refusalAbsenceAway": "Esta persona está ausente a esa hora. Elija otra hora u otra persona.",
   "refusalAbsenceBegun": "Esta ausencia ya ha empezado. Termínela indicando el regreso.",
@@ -23182,9 +23333,9 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
-  "refusalSupplierCreditUsedUp": "No queda nada de esta nota de crédito: una factura u otro movimiento la ha utilizado entretanto. No se cambió nada.",
+  "refusalSupplierCreditUsedUp": "No queda nada de este abono: una factura u otro movimiento lo ha utilizado entretanto. No se cambió nada.",
   "refusalSupplierReferenceTaken": "Este número de factura ya está registrado para este proveedor, aunque esa factura se haya anulado o abonado.",
-  "refusalSupplierRefundClosedPeriod": "Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con la nota de crédito. No se cambió nada; solo el propietario puede reabrir el periodo.",
+  "refusalSupplierRefundClosedPeriod": "Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con el abono. No se cambió nada; solo el propietario puede reabrir el periodo.",
   "refusalTillEnforceByCommand": "Solo el propietario activa la exigencia, desde la puesta en servicio de la caja.",
   "refusalTillEnforceRefused": "La puesta en servicio solo se puede exigir cuando las pruebas de la empresa y de cada caja, o una exención, están registradas.",
   "refusalTillNotCommissioned": "Esta caja no está puesta en servicio aquí: registre sus pruebas, o el propietario concede una exención.",
@@ -26508,6 +26659,9 @@
   "sessionPlannerRoomBooked": "Sala reservada",
   "sessionPlannerSessionTitle": "{service} el {date}",
   "sessionPlannerTitle": "Planificador semanal",
+  "sessionPlannerTravelGoOn": "Continuar con este motivo",
+  "sessionPlannerTravelShort": "El tiempo para llegar es menor que los minutos fijados para esta persona. Continúe con un motivo o cambie la clase.",
+  "sessionPlannerTravelTitle": "Poco tiempo para llegar",
   "sessionPractitionerAdd": "Añadir un profesional",
   "sessionPractitionerEdit": "Editar el profesional",
   "sessionPractitionerMemberTaken": "Este miembro ya es profesional del estudio.",
@@ -26519,6 +26673,9 @@
   "sessionPractitionerPublicLinesHint": "Se muestran en la página pública solo con su propio consentimiento.",
   "sessionPractitionerServiceCount": "{count, plural, =0{Ningún servicio} one{{count} servicio} other{{count} servicios}}",
   "sessionPractitionerServices": "Servicios que imparte",
+  "sessionPractitionerTravel": "Minutos necesarios entre dos lugares",
+  "sessionPractitionerTravelHint": "Si una clase deja menos tiempo para llegar desde otro lugar, se pide un motivo al planificar. Con 0 no se pregunta nada.",
+  "sessionPractitionerTravelRange": "Introduzca de 0 a {max} minutos.",
   "sessionPractitionersEmpty": "Aún no hay profesionales.",
   "sessionPractitionersSubtitle": "Quién imparte las sesiones y qué servicios da cada uno.",
   "sessionPractitionersTitle": "Profesionales",
@@ -31636,6 +31793,16 @@
   "supplierCreditNoteUnreadable": "Introduzca un número, por ejemplo 5",
   "supplierCreditNoteWaits": "Se guarda como borrador. Otra persona que apruebe gastos debe aplicarlo.",
   "supplierCreditNoteWaitsWho": "Se guarda como borrador. Puede aplicarlo: {who}.",
+  "supplierCreditOffer": "{supplier} le debe {amount}",
+  "supplierCreditUse": "Usarlo para esta factura",
+  "supplierCreditUseAmount": "Importe que se usa",
+  "supplierCreditUseFrom": "Del abono {reference}",
+  "supplierCreditUseHint": "El proveedor le debe {amount}. Lo que use aquí salda esta factura sin un pago.",
+  "supplierCreditUseRefused": "El saldo no se ha usado. Compruebe el importe e inténtelo de nuevo; un nuevo intento envía la misma solicitud.",
+  "supplierCreditUseThenOwes": "Después quedan {amount} por pagar de esta factura",
+  "supplierCreditUseTitle": "Pagar con el saldo a favor del proveedor",
+  "supplierCreditUsedOwes": "{amount} saldados con un abono. {supplier} todavía le debe {left}.",
+  "supplierCreditUsedUp": "{amount} saldados con un abono. No queda nada de lo que {supplier} le debía.",
   "supplierFieldEdited": "Editado por usted",
   "@supplierFieldEdited": {
     "description": "#2863 supplier lookup"
@@ -35893,6 +36060,8 @@
   "visibilityAskPublic": "¿Está publicado mi perfil público?",
   "visibilityAskWrite": "¿Quién puede escribirme?",
   "visibilityBio": "Unas palabras sobre usted",
+  "visibilityBusyTimes": "Mis horas ocupadas",
+  "visibilityBusyTimesNote": "Para un negocio en el que usted enseña: cuándo está ocupado en otro negocio de este servidor. Conoce el inicio y el fin, nada más, y planifica en torno a ellos. A un negocio de otro servidor se le responde «no se sabe», nunca «libre».",
   "visibilityChosenCount": "{count, plural, one{Miembros de 1 lugar elegido} other{Miembros de {count} lugares elegidos}}",
   "visibilityChosenSpaces": "Miembros de lugares elegidos",
   "visibilityConflictKeep": "Conservar el ajuste guardado",

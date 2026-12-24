@@ -148,5 +148,147 @@
   "meKnownOtherPart": "Une partie que cette version de l’application ne sait pas nommer",
   "@meKnownOtherPart": {
     "description": "Detail: a part of the profile a newer server names"
+  },
+  "meOpenPlaces": "{count, plural, =0{Aucune place réservée jusqu’au {date}.} one{1 place réservée jusqu’au {date}.} other{{count} places réservées jusqu’au {date}.}}",
+  "@meOpenPlaces": {
+    "description": "Before an act: the booked places still to come at the business, up to a day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesMore": "{count, plural, one{Au moins {count} place réservée jusqu’au {date}.} other{Au moins {count} places réservées jusqu’au {date}.}}",
+  "@meOpenPlacesMore": {
+    "description": "Before an act: the business holds more bookings than were read",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesUnknown": "On ne sait pas si vous y avez des places réservées.",
+  "@meOpenPlacesUnknown": {
+    "description": "Before an act: the bookings could not be read"
+  },
+  "meOpenInvoices": "{count, plural, =0{Aucune facture ouverte.} one{1 facture ouverte.} other{{count} factures ouvertes.}}",
+  "@meOpenInvoices": {
+    "description": "Before an act: the invoices still owed at the business",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meOpenInvoicesUnknown": "On ne sait pas si des factures y sont ouvertes.",
+  "@meOpenInvoicesUnknown": {
+    "description": "Before an act: the invoices could not be read"
+  },
+  "meOpenStays": "Cela n’annule ni réservation ni facture : ce qui est ouvert le reste.",
+  "@meOpenStays": {
+    "description": "Before an act: it cancels neither bookings nor invoices"
+  },
+  "meEndBillingAction": "Mettre fin à cet accès",
+  "@meEndBillingAction": {
+    "description": "The act that ends an access to invoices"
+  },
+  "meEndBillingTitle": "Mettre fin à votre accès aux factures chez {name} ?",
+  "@meEndBillingTitle": {
+    "description": "The question before ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meLeaveTeacher": "Si vous y enseignez, votre fiche d’enseignant reste chez l’entreprise et n’est plus liée à vous.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
+  "meEndBillingBody": "Vous ne lisez plus ces factures ici. L’entreprise les conserve et peut vous inviter à nouveau.",
+  "@meEndBillingBody": {
+    "description": "What ending an access to invoices does"
+  },
+  "meEndBillingDone": "Votre accès aux factures chez {name} a pris fin.",
+  "@meEndBillingDone": {
+    "description": "After ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meEndBillingFailed": "Impossible de mettre fin à l’accès aux factures. Veuillez réessayer.",
+  "@meEndBillingFailed": {
+    "description": "Ending an access to invoices failed"
+  },
+  "meTakeOutAction": "Retirer",
+  "@meTakeOutAction": {
+    "description": "The act that takes a business out of the chosen places of a part"
+  },
+  "meTakeOutTitle": "Retirer {name} de « {part} » ?",
+  "@meTakeOutTitle": {
+    "description": "The question before taking a business out of the chosen places of a part",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "meTakeOutBody": "{name} ne fait alors plus partie des lieux que vous avez choisis pour cette partie.",
+  "@meTakeOutBody": {
+    "description": "What taking a business out does",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meTakeOutLast": "C’est le seul lieu que vous avez choisi : ensuite, votre choix pour cette partie est « Personne ».",
+  "@meTakeOutLast": {
+    "description": "The business is the only chosen place of the part"
+  },
+  "meKnownChosenFor": "Vous avez choisi cette entreprise pour",
+  "@meKnownChosenFor": {
+    "description": "The detail of a business: the parts whose chosen places name it"
+  },
+  "meKnownEngagementEnds": "C’est l’entreprise qui met fin à cet engagement, pas vous.",
+  "@meKnownEngagementEnds": {
+    "description": "An engagement has no act for the person"
+  },
+  "meKnownRequestWaits": "Votre demande attend la réponse de l’entreprise.",
+  "@meKnownRequestWaits": {
+    "description": "A request to join has no act here"
+  },
+  "meKnownEndsHere": "Ce que vous arrêtez ici ne s’arrête que dans cette entreprise. Votre compte et les autres raisons pour lesquelles elle vous connaît restent inchangés.",
+  "@meKnownEndsHere": {
+    "description": "What an act in the detail of a business ends"
+  },
+  "meKnownKeeps": "L’entreprise conserve ses factures et les autres documents qu’elle a l’obligation de garder.",
+  "@meKnownKeeps": {
+    "description": "Documents the business keeps by its own duty"
+  },
+  "meKnownOnTheWay": "Une demande envoyée à une entreprise d’une autre installation est encore en chemin. Rien de ce que vous arrêtez ici ne la retire.",
+  "@meKnownOnTheWay": {
+    "description": "A request to a business of another installation has no answer yet"
+  },
+  "visibilityBusyTimes": "Mes heures prises",
+  "visibilityBusyTimesNote": "Pour un établissement où vous enseignez : quand vous êtes pris dans un autre établissement de ce serveur. Il apprend le début et la fin, rien d’autre, et planifie autour. Un établissement d’un autre serveur reçoit la réponse « non connu », jamais « libre ».",
+  "meAudienceAlways": "Les entreprises dont vous faites partie voient toujours votre nom et votre photo. Ce choix concerne toutes les autres personnes.",
+  "@meAudienceAlways": {
+    "description": "Who sees me, at Name and photo: whom the choice does not concern"
+  },
+  "meKnownNoCapacity": "Elle ne vous connaît actuellement à aucun titre.",
+  "@meKnownNoCapacity": {
+    "description": "The detail of a business that is no longer in the list"
   }
 }

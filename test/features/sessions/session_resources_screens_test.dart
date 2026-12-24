@@ -282,6 +282,20 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the minutes between two places are kept, and more than four hours are refused in the sheet', (tester) async {
+    final (_, resources) = await _pump(tester, '/sessions/practitioners', size: _phone);
+    await _tap(tester, _key('session-practitioner-add'));
+    await tester.enterText(_key('session-practitioner-name'), 'Ana');
+    await tester.enterText(_key('session-practitioner-travel'), '241');
+    await _tap(tester, _key('session-practitioner-save'));
+    expect(find.text('Enter 0 to 240 minutes.'), findsOneWidget);
+    expect(await resources.practitioners('ws-1'), isEmpty);
+    await tester.enterText(_key('session-practitioner-travel'), '45');
+    await _tap(tester, _key('session-practitioner-save'));
+    expect((await resources.practitioners('ws-1')).single.travelMinutes, 45);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('#4794 practitioners reflow from a phone list to a desk grid and back', (tester) async {
     await _pump(tester, '/sessions/practitioners', size: _phone);
     for (final name in ['Ana', 'Bea']) {

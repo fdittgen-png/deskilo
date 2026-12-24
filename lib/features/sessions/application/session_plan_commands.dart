@@ -53,6 +53,16 @@ class SessionPlanCommands {
     (changes) => [...changes]..[position] = changes[position].withBooked(answer),
   );
 
+  /// The change at [position] sent on with [reason], although the time to get there is short.
+  Future<PlanOutcome> goOn(String workspaceId, int position, String reason) => _edit(
+    workspaceId,
+    (changes) => [...changes]
+      ..[position] = switch (changes[position]) {
+        final DatePlanned date => date.withTravelReason(reason),
+        final other => other,
+      },
+  );
+
   /// Every change taken out of the draft.
   Future<PlanOutcome> discard(String workspaceId) => _edit(workspaceId, (_) => const []);
 
