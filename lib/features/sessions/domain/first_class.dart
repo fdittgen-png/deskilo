@@ -113,15 +113,16 @@ List<SessionPractitioner> teachersOffered(
 }
 
 extension FirstClassDay on TimetableEntryDraft {
-  /// The entry on [weekday], of the service and the practitioner that were found or made for it.
-  TimetableEntryDraft onDay(int weekday, {required String serviceId, required String practitionerId}) => TimetableEntryDraft(
+  /// The entry on [weekday], of the service that was found or made for it; [me] is the practitioner the person filling in the
+  /// form is, null where the class does not name them.
+  TimetableEntryDraft onDay(int weekday, {required String serviceId, required String? me}) => TimetableEntryDraft(
     serviceId: serviceId,
-    practitionerId: practitionerId,
+    practitionerId: practitionerId == callerAsTeacher ? me ?? practitionerId : practitionerId,
     leaders: switch (leaders) {
       null => null,
       final led => [
         for (final leader in led)
-          if (leader.practitionerId == callerAsTeacher) SessionLeader(practitionerId, role: leader.role) else leader,
+          if (leader.practitionerId == callerAsTeacher && me != null) SessionLeader(me, role: leader.role) else leader,
       ],
     },
     roomId: roomId,

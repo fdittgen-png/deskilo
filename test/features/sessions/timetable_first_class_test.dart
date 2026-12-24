@@ -58,7 +58,7 @@ Future<_Timetable> _open(
   Size size = const Size(1440, 1000),
   List<String> classes = const [],
   List<String> teachers = const [],
-  List<String> rooms = const [],
+  Map<String, int> rooms = const {},
   double textScale = 1,
   Locale? locale,
   bool filmed = false,
@@ -79,28 +79,30 @@ Future<_Timetable> _open(
     );
     ids.add(made.id);
   }
+  final resources = InMemorySessionResources(
+    offered: (_, _) async => true,
+    rooms: {
+      'ws-1': [for (final MapEntry(key: room, value: places) in rooms.entries) SessionRoom(id: room, name: room, capacity: places)],
+    },
+    practitioners: {
+      'ws-1': [for (final name in teachers) SessionPractitioner(id: name, displayName: name, serviceIds: {...ids})],
+    },
+  );
   final timetable = _Timetable()
-    ..makesClass = (workspaceId, draft) async {
-      final made = draft.made;
-      if (made == null) return (serviceId: draft.entry.serviceId, practitionerId: 'mila');
-      final service = await money.commercialTerms.createService(workspaceId, name: made.name, priceCents: made.priceMinor);
-      return (serviceId: service.id, practitionerId: 'mila');
-    };
+    ..firstClass = InMemoryFirstClass(
+      terms: money.commercialTerms,
+      vatRates: () => money.vatRates,
+      dropService: (id) => money.services.removeWhere((s) => s.id == id),
+      resources: resources,
+      caller: () async => (memberId: 'mila', name: 'Mila', allowed: true),
+    );
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         ...standardTestOverrides(
           money: money,
           sessionTimetable: timetable,
-          sessionResources: InMemorySessionResources(
-            offered: (_, _) async => true,
-            rooms: {
-              'ws-1': [for (final room in rooms) SessionRoom(id: room, name: room, capacity: 20)],
-            },
-            practitioners: {
-              'ws-1': [for (final name in teachers) SessionPractitioner(id: name, displayName: name, serviceIds: {...ids})],
-            },
-          ),
+          sessionResources: resources,
         ),
         if (filmed) recordingPrivacyProvider.overrideWithValue(true),
         enabledFeaturesSyncProvider.overrideWithValue(
@@ -168,7 +170,7 @@ void main() {
   }
 
   testWidgets('one teacher and one room are chosen; of two each, none is', (tester) async {
-    final timetable = await _open(tester, teachers: ['Mila'], rooms: ['Studio']);
+    final timetable = await _open(tester, teachers: ['Mila'], rooms: {'Studio': 20});
     await _fill(tester);
     await _save(tester);
     final entry = timetable.requests.single.draft.entry;
@@ -176,7 +178,7 @@ void main() {
   });
 
   testWidgets('of two teachers and two rooms the form asks for one', (tester) async {
-    final timetable = await _open(tester, teachers: ['Mila', 'Ben'], rooms: ['Studio', 'Hall']);
+    final timetable = await _open(tester, teachers: ['Mila', 'Ben'], rooms: {'Studio': 20, 'Hall': 20});
     await _fill(tester);
     await _save(tester);
     expect(timetable.requests, isEmpty);
@@ -227,7 +229,7 @@ void main() {
   });
 
   testWidgets('a server that cannot do it says that nothing was saved, and the form stays', (tester) async {
-    final timetable = await _open(tester)..makesClass = null;
+    final timetable = await _open(tester)..firstClass = null;
     await _fill(tester);
     await _save(tester);
     expect(await timetable.entries('ws-1'), isEmpty);
@@ -266,7 +268,7 @@ void main() {
   });
 
   testWidgets('one day of a class and a teacher that exist is saved as an entry alone', (tester) async {
-    final timetable = await _open(tester, classes: ['Yoga'], teachers: ['Mila'], rooms: ['Studio']);
+    final timetable = await _open(tester, classes: ['Yoga'], teachers: ['Mila'], rooms: {'Studio': 20});
     await tester.enterText(_key('session-timetable-duration'), '60');
     await _save(tester);
     expect(timetable.requests, isEmpty);

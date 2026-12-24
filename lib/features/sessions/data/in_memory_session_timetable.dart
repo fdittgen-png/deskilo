@@ -22,6 +22,8 @@ import '../domain/session_leaders.dart';
 import '../domain/session_resources.dart' show SessionPractitioner;
 import '../domain/session_timetable.dart';
 import '../domain/timetable_course.dart';
+import 'in_memory_first_class.dart';
+import 'in_memory_timetable_clash.dart';
 import 'in_memory_timetable_course.dart';
 import 'in_memory_timetable_leaders.dart';
 
@@ -59,12 +61,12 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
   /// How many places of a booked date are taken; null counts one.
   int Function(String entryId, DateTime date)? placesBooked;
 
-  /// Makes the class and the practitioner that a first class still lacks, and answers who and what they are; null knows how to
-  /// make neither.
-  Future<({String serviceId, String practitionerId})> Function(String workspaceId, FirstClass draft)? makesClass;
+  /// Makes the class and the practitioner that a first class still lacks; null answers as a server that does not know a class
+  /// in one write.
+  InMemoryFirstClass? firstClass;
 
-  /// What each request for a first class said, and what it was answered.
-  final Map<String, ({String said, TimetableSaved saved})> _firstClasses = {};
+  /// What each request for a first class said, and what it is answered; one that was refused is not kept.
+  final Map<String, ({String said, Future<TimetableSaved> saved})> _firstClasses = {};
 
   final DateTime Function() today;
   final tz.Location Function() location;
@@ -165,42 +167,60 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
 
   @override
   Future<TimetableSaved> saveFirstClass(String workspaceId, FirstClass draft, {required String requestId}) async {
+    final maker = firstClass;
+    if (maker == null) {
+      throw const PostgrestException(message: 'session_first_class_v1', code: PgCode.pgrstFunctionNotFound);
+    }
+    await maker.judge(draft);
     final said = jsonEncode(draft.toPayload());
     if (_firstClasses[requestId] case final known?) {
       if (known.said == said) return known.saved;
       throw const PostgrestException(message: 'the request was another one', code: DkCode.dkg07);
     }
-    var (serviceId, practitionerId) = (draft.entry.serviceId, draft.entry.practitionerId);
-    if (draft.made != null || practitionerId == callerAsTeacher) {
-      final make = makesClass;
-      if (make == null) {
-        throw const PostgrestException(message: 'session_first_class_v1', code: PgCode.pgrstFunctionNotFound);
-      }
-      final made = await make(workspaceId, draft);
-      (serviceId, practitionerId) = (made.serviceId, made.practitionerId);
-    }
-    final before = [...?_entries[workspaceId]];
-    final saved = <TimetableSaved>[];
+    // kept before it is done, so that the same request sent twice at once makes one class
+    final saving = _writeFirstClass(maker, workspaceId, draft);
+    _firstClasses[requestId] = (said: said, saved: saving);
     try {
-      for (final weekday in draft.weekdays.toList()..sort()) {
-        saved.add(await saveEntry(
-          workspaceId,
-          draft.entry.onDay(weekday, serviceId: serviceId, practitionerId: practitionerId),
-        ));
-      }
+      return await saving;
     } on Object {
-      // a day that is refused leaves nothing of the days before it
-      _entries[workspaceId] = before;
+      _firstClasses.remove(requestId);
       rethrow;
     }
-    final answer = TimetableSaved(
+  }
+
+  /// The class, its teachers and an entry for each of its days, or nothing of them.
+  Future<TimetableSaved> _writeFirstClass(InMemoryFirstClass maker, String workspaceId, FirstClass draft) async {
+    final before = [...?_entries[workspaceId]];
+    final parts = await maker.make(workspaceId, draft);
+    final saved = <TimetableSaved>[];
+    try {
+      final day = today(), from = tz.TZDateTime(location(), day.year, day.month, day.day);
+      final until = from.add(Duration(days: DateTime.daysPerWeek * await weeksAhead(workspaceId) + 1));
+      for (final weekday in draft.weekdays.toList()..sort()) {
+        final one = await saveEntry(workspaceId, draft.entry.onDay(weekday, serviceId: parts.serviceId, me: parts.me));
+        await refuseTimetableClash(
+          this,
+          workspaceId,
+          one.entryId,
+          location: location,
+          dateChanges: dateChangesOf,
+          from: from,
+          until: until,
+        );
+        saved.add(one);
+      }
+    } on Object {
+      // a day that is refused leaves nothing of the days before it, nor of the class and its teacher
+      _entries[workspaceId] = before;
+      parts.undo();
+      rethrow;
+    }
+    return TimetableSaved(
       entryId: saved.first.entryId,
       revision: saved.first.revision,
       made: saved.fold(0, (sum, one) => sum + one.made),
       skipped: [for (final one in saved) ...one.skipped],
     );
-    _firstClasses[requestId] = (said: said, saved: answer);
-    return answer;
   }
 
   @override
