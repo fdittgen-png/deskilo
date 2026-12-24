@@ -18,7 +18,6 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
 import '../../../features/money/domain/statement.dart';
-import '../../../features/profile/domain/personal_info.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/member.dart';
 import '../data/demo_money.dart';
@@ -27,6 +26,7 @@ import '../data/money/demo_issuing.dart';
 import '../data/reservation_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_clock.dart';
+import 'demo_course_features.dart' show PersonalInfo;
 import 'demo_space_seed.dart';
 
 /// The business customer whose invoice needs a fix.

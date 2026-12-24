@@ -17,6 +17,7 @@ import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_leaders.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
+import 'package:deskilo/features/sessions/domain/session_plan.dart' show PlannedSession;
 import 'package:deskilo/features/sessions/domain/session_timetable.dart' show TimetableEntryDraft;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timezone/timezone.dart' as tz;

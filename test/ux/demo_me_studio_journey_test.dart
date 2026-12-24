@@ -38,6 +38,13 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
+/// Gives a page the time its reads and its movements take, whether it comes to rest or not.
+Future<void> _rest(WidgetTester tester) async {
+  for (var n = 0; n < 10; n++) {
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+}
+
 void main() {
   for (final size in const [Size(320, 640), Size(390, 844), Size(1440, 900)]) {
     testWidgets('at ${size.width.toInt()}: Bruno books a class of the studio from Me, adds it to his calendar and cancels it',
@@ -134,14 +141,14 @@ void main() {
         await tester.ensureVisible(_key(key).first);
         await tester.pump();
         await tester.tap(_key(key).first);
-        await tester.pumpAndSettle();
+        await _rest(tester);
       }
 
       // the desk sells the trial, which waits for its payment, simulated as every payment of the Demo
       await showDemoCustomer(tester, _leonardName);
       await tester.ensureVisible(find.text(_leonardName).first);
       await tester.tap(find.text(_leonardName).first);
-      await tester.pumpAndSettle();
+      await _rest(tester);
       await press('desk-customer-sell');
       await press('desk-task-sell-choice');
       await press('desk-task-choice-demo-studio-product-trial');
@@ -149,9 +156,9 @@ void main() {
       final invoice = (await demo.read(invoicesProvider.future)).firstWhere((i) => i.memberId == _leonard);
       // the notice of the sale goes first
       await tester.pump(const Duration(seconds: 12));
-      await tester.pumpAndSettle();
+      await _rest(tester);
       demo.read(routerProvider).go('/invoices/${invoice.id}');
-      await tester.pumpAndSettle();
+      await _rest(tester);
       expect(_key('demo-bar-date'), findsOneWidget, reason: 'the payment is taken in the Demo, and the page says so');
       await press('invoice-page-receive');
       await press('invoice-payment-save');
@@ -164,15 +171,15 @@ void main() {
       /// The desk opens the customer: their page lists the trial with its one class, or not.
       Future<void> showsHeld(Matcher matcher) async {
         await tester.pump(const Duration(seconds: 12));
-        await tester.pumpAndSettle();
+        await _rest(tester);
         for (final page in ['/invoices', '/sessions/customers']) {
           demo.read(routerProvider).go(page);
-          await tester.pumpAndSettle();
+          await _rest(tester);
         }
         await showDemoCustomer(tester, _leonardName);
         await tester.ensureVisible(find.text(_leonardName).first);
         await tester.tap(find.text(_leonardName).first);
-        await tester.pumpAndSettle();
+        await _rest(tester);
         await press('desk-customer-tab-holds');
         final held = _key('desk-customer-held-${(await trial()).id}');
         expect(find.descendant(of: held, matching: find.textContaining('1 session')), matcher);

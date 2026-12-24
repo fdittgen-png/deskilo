@@ -523,42 +523,53 @@ String demoStudioPlaceId(String sessionId, String customerId) => '$sessionId-$cu
 /// class each of its uses paid for, the coming ones among them, and what is left after those. One whose invoice is open
 /// waits for its payment.
 List<HeldEntitlement> demoStudioHeldBy(DemoStudioHistory history, String memberId) {
-  final names = {for (final p in demoSessionProducts[demoStudioSpaceId]!) p.id: p.name};
-  final uses = <DemoStudioSale, List<HeldUse>>{};
-  void used(DemoStudioSale? sale, DemoStudioHeldClass held) {
-    if (sale == null || sale.customerId != memberId) return;
-    (uses[sale] ??= []).add(HeldUse(id: demoStudioUseId(held.id, memberId), day: held.day));
-  }
-
-  for (final b in history.bookings) {
-    if (b.used > 0) used(b.paidBy, b.held);
-  }
-  for (final c in history.coming) {
-    used(c.paidBy, c.held);
-  }
+  final uses = _studioUsesOf(history, memberId);
   return [
     for (final sale in history.sales)
-      if (sale.customerId == memberId && demoStudioKindOf(sale.kind) != null && !sale.validUntil.isBefore(history.today))
-        if ([...(uses[sale] ?? const <HeldUse>[]).reversed] case final latestFirst)
-          HeldEntitlement(
-            id: 'demo-held-${sale.id}',
-            kind: demoStudioKindOf(sale.kind)!,
-            name: switch (sale.kind) {
-              DemoStudioSaleKind.trial => names['demo-studio-product-trial']!,
-              DemoStudioSaleKind.pass => names['demo-studio-product-ten']!,
-              _ => 'Two classes a week',
-            },
-            state: history.invoiceOf(sale).paidOn == null ? HeldState.pending : HeldState.active,
-            validFrom: sale.day,
-            validUntil: sale.validUntil,
-            sessions: sale.sessions,
-            sessionsLeft: history.leftToBook(sale),
-            quotaPeriod: sale.kind == DemoStudioSaleKind.membership ? SessionQuotaPeriod.week : null,
-            quota: sale.kind == DemoStudioSaleKind.membership ? 2 : null,
-            usedOn: [for (final u in latestFirst) u.day],
-            uses: latestFirst,
-          ),
+      if (sale.customerId == memberId && !sale.validUntil.isBefore(history.today))
+        if (demoStudioKindOf(sale.kind) case final kind?) _studioHeld(history, sale, kind, uses[sale] ?? const []),
   ];
+}
+
+/// The classes each pass of the customer [memberId] paid for by [history], the latest first, the coming ones among them.
+Map<DemoStudioSale, List<HeldUse>> _studioUsesOf(DemoStudioHistory history, String memberId) {
+  final paid = [
+    for (final b in history.bookings)
+      if (b.used > 0) (sale: b.paidBy, held: b.held),
+    for (final c in history.coming) (sale: c.paidBy, held: c.held),
+  ];
+  final uses = <DemoStudioSale, List<HeldUse>>{};
+  for (final (:sale, :held) in paid.reversed) {
+    if (sale == null || sale.customerId != memberId) continue;
+    (uses[sale] ??= []).add(HeldUse(id: demoStudioUseId(held.id, memberId), day: held.day));
+  }
+  return uses;
+}
+
+/// What the [sale] of a [kind] is to whoever holds it, with its [uses].
+HeldEntitlement _studioHeld(
+  DemoStudioHistory history,
+  DemoStudioSale sale,
+  SessionProductKind kind,
+  List<HeldUse> uses,
+) {
+  final products = demoSessionProducts[demoStudioSpaceId]!;
+  final membership = kind == SessionProductKind.membership;
+  return HeldEntitlement(
+    id: 'demo-held-${sale.id}',
+    kind: kind,
+    // the membership is no product of the studio's list any more
+    name: membership ? 'Two classes a week' : products.firstWhere((p) => p.kind == kind).name,
+    state: history.invoiceOf(sale).paidOn == null ? HeldState.pending : HeldState.active,
+    validFrom: sale.day,
+    validUntil: sale.validUntil,
+    sessions: sale.sessions,
+    sessionsLeft: history.leftToBook(sale),
+    quotaPeriod: membership ? SessionQuotaPeriod.week : null,
+    quota: membership ? 2 : null,
+    usedOn: [for (final u in uses) u.day],
+    uses: uses,
+  );
 }
 
 /// What somebody holds after a sale of [kind]; null for a single class, which leaves nothing to hold.

@@ -238,7 +238,7 @@ List<Override> _demoDeskOverrides(DemoMoney Function(Ref ref) money) => [
     final clients = _demoClientsOf(ref);
     final sold = _demoDeskTasksOf(ref).holdingsOf;
     if (demoStudioHistoryOf(money(ref)) case final years?) {
-      return DemoStudioDeskCustomers(demoClassesOf(money(ref)).book, years.customers, made: () => clients.made,
+      return _StudioDeskCustomers(demoClassesOf(money(ref)).book, years.customers, made: () => clients.made,
           rosters: () => roster.sessions, sold: sold, own: (ws) => _demoOwnClients(ref, roster, ws));
     }
     return demoDeskCustomersPort(money(ref).clock(), made: () => clients.made, rosters: () => roster.sessions,
@@ -624,8 +624,8 @@ class DemoDeskStore extends InMemorySessionDeskTasks {
 
 /// The desk's customers of Studio Brighton: the [people] of the years behind it, with what their bookings in [book] say of
 /// them now.
-class DemoStudioDeskCustomers extends InMemoryDeskCustomers {
-  DemoStudioDeskCustomers(this.book, this.people, {super.made, super.rosters, super.sold, super.own})
+class _StudioDeskCustomers extends InMemoryDeskCustomers {
+  _StudioDeskCustomers(this.book, this.people, {super.made, super.rosters, super.sold, super.own})
     : super(const DeskCustomers(scope: DeskCustomerScope.all, customers: []));
 
   final DemoSessionBooking book;
@@ -921,7 +921,7 @@ class DemoSessionBooking implements SessionBookingPort {
         memberId: b.customerId,
         person: names[b.customerId]!,
         state: came ? RosterPlaceState.attended : RosterPlaceState.noShow,
-        checkedInAt: came ? s.startsAt.subtract(const Duration(minutes: 5)) : null,
+        checkedInAt: came ? s.startsAt.subtract(_cameBefore) : null,
         payment: paidWith(b.paidBy, s.serviceId),
       ));
     }
@@ -1574,8 +1574,8 @@ Future<List<CalendarItem>> demoSessionCalendarNow(DemoMoney money, String member
 
 /// The classes Me offers to discover: those of every Demo business in [parts], by the business's id, as one list by their
 /// start. What is done with a class is done in its own business.
-class DemoClassDirectories implements ClassDirectory {
-  const DemoClassDirectories(this.parts);
+class _ClassDirectories implements ClassDirectory {
+  const _ClassDirectories(this.parts);
 
   /// The businesses the person may see now; asked on every read, so that one opened later is there.
   final Map<String, ClassDirectory> Function() parts;
@@ -1657,7 +1657,7 @@ List<Override> demoMySessionsOverride(
     // a business shows its own classes, Me those of every business the person is in
     if (selected != null) return at(selected, _bookingNamedFor(ref, demoClassesOf(ofBusiness(selected)).book));
     final made = <String, ClassDirectory>{};
-    return DemoClassDirectories(() => {
+    return _ClassDirectories(() => {
       for (final ws in giving(const [demoFirstSpaceId, demoStudioSpaceId]))
         if (ws == workspaceId || memberId(ws) != null)
           ws: made[ws] ??= at(ws, demoClassesOf(ofBusiness(ws)).book),
@@ -1783,6 +1783,9 @@ const _requestSentBefore = Duration(days: 3);
 
 /// A day: the open request was sent a day ago, and the answered ones were answered a day ago.
 const _oneDay = Duration(days: 1);
+
+/// How long before a class of the past years its people were checked in.
+const _cameBefore = Duration(minutes: 5);
 
 /// The requests of one Demo book, seeded once, kept as long as the book.
 final _requestsOf = Expando<DemoTable<JoinRequest>>('demo join requests');

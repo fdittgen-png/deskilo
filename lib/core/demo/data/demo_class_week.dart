@@ -50,34 +50,6 @@ class DemoClassTimetable extends InMemorySessionTimetable {
   }
 }
 
-/// The planner's week, which says how many people have a place in each class.
-class DemoCountedPlan extends TimetableSessionPlan {
-  DemoCountedPlan({
-    required super.timetable,
-    required super.location,
-    required super.serviceName,
-    required super.dateChanges,
-    required super.bookedDates,
-    required this.placesTaken,
-  });
-
-  /// How many places of the session of an id are taken; null for one nobody keeps a count of.
-  final int? Function(String sessionId) placesTaken;
-
-  @override
-  Future<List<PlannedSession>> sessions(String workspaceId, {required DateTime from, required DateTime to}) async => [
-    for (final s in await super.sessions(workspaceId, from: from, to: to))
-      if (placesTaken(s.id) case final taken? when s.booked > 0 && taken > 0)
-        PlannedSession(
-          id: s.id, serviceId: s.serviceId, serviceName: s.serviceName, practitionerId: s.practitionerId,
-          startsAt: s.startsAt, endsAt: s.endsAt, capacity: s.capacity, roomId: s.roomId, state: s.state,
-          revision: s.revision, entryId: s.entryId, recurrenceDate: s.recurrenceDate, booked: taken, leaders: s.leaders,
-        )
-      else
-        s,
-  ];
-}
-
 /// The weeks of classes of the business [workspaceId] whose money is [money].
 class DemoClassWeek {
   DemoClassWeek(this.money, this.workspaceId, {DateTime Function()? clock}) : clock = clock ?? money.clock;
@@ -121,7 +93,7 @@ class DemoClassWeek {
 
   /// The planner's week. The name of a service is read before the dates are drawn, so the book has followed the timetable
   /// by then, and a session booked on the classes page is booked here.
-  late final SessionPlanReader plan = DemoCountedPlan(
+  late final SessionPlanReader plan = TimetableSessionPlan(
     timetable: timetable,
     location: () => zone,
     serviceName: (ws, id) async {
@@ -130,7 +102,6 @@ class DemoClassWeek {
     },
     dateChanges: _changesOf,
     bookedDates: (id) => {...?timetable.booked[id]},
-    placesTaken: (id) => book.sessionOf(id)?.taken,
   );
 
   /// The same walk with the dates called off, for the bookings they had.
@@ -255,8 +226,9 @@ class DemoClassWeek {
           if (tz.TZDateTime(zone, c.day.year, c.day.month, c.day.day, 0, c.startMinute) case final at)
             BookableSession(
               id: c.id, serviceId: c.serviceId, serviceName: names[c.serviceId] ?? '', startsAt: at.toUtc(),
-              endsAt: at.add(Duration(minutes: c.minutes)).toUtc(), capacity: c.places, practitionerId: e.practitionerId,
-              leaders: _several(e.leaders), level: demoClassLevels[c.serviceId] ?? '', roomName: rooms[e.roomId] ?? '',
+              endsAt: at.add(Duration(minutes: c.minutes)).toUtc(), capacity: c.places,
+              practitionerId: e.practitionerId, leaders: _several(e.leaders),
+              level: demoClassLevels[c.serviceId] ?? '', roomName: rooms[e.roomId] ?? '',
             ).withPlaces(taken: taken[c.id] ?? 0, waiting: 0, priced: true),
     ];
   }

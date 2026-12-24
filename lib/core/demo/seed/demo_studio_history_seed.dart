@@ -8,6 +8,8 @@
 // The span runs from 1 January three years back to the day before the Demo's day. That day and what follows belong to the
 // timetable. The functions that count it here count a week written by hand beside the tests too
 // (test/helpers/demo_studio_written_week.dart), so that anybody can check with a pencil what they say.
+import 'dart:math' show max;
+
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../data/demo_money.dart' show demoBrightonClasses, demoStudioPilatesMatId, demoStudioYogaFlowId;
@@ -381,7 +383,8 @@ Map<DateTime, String> _closedDays(int year) {
   final newYear = DateTime(year);
   return {
     // a New Year's Day at a weekend is kept on the Monday after it
-    if (newYear.weekday > DateTime.friday) _firstFrom(newYear, DateTime.monday): "New Year's Day" else newYear: "New Year's Day",
+    if (newYear.weekday > DateTime.friday) _firstFrom(newYear, DateTime.monday): "New Year's Day"
+    else newYear: "New Year's Day",
     DateTime(easter.year, easter.month, easter.day - 2): 'Good Friday',
     DateTime(easter.year, easter.month, easter.day + 1): 'Easter Monday',
     _firstFrom(DateTime(year, 5), DateTime.monday): 'Early May bank holiday',
@@ -672,36 +675,43 @@ class _HistoryBuilder {
   /// Whether a coming class was filled to its last place, with somebody waiting.
   bool _full = false;
 
-  /// Who has booked the coming class [held], given on the day [on]: about as many as come to it otherwise. The first small
-  /// class from the day after tomorrow on is full, and somebody waits for a place in it.
+  /// Who has booked the coming class [held], given on the day [on], each with the pass that pays for it.
   void _book(List<DemoStudioComing> coming, DemoStudioHeldClass held, DateTime on) {
-    final summer = held.day.month == DateTime.august;
-    final wants = [
-      for (final (who, h) in _habits.indexed)
-        if (customers[who].left == null)
-          if (h.wants[held.day.weekday - 1] case final wants)
-            (who: who, comes: _ahead.chance(summer ? wants * _august ~/ _all : wants)),
-    ];
-    final booking = [for (final w in wants) if (w.comes) w.who];
-    if (!_full && held.serviceId == demoStudioPilatesMatId && _number(held.day) >= end + 2) {
-      _full = true;
-      for (final w in wants) {
-        if (booking.length > held.places) break;
-        if (!w.comes) booking.add(w.who);
-      }
-    }
-    for (final (n, who) in booking.indexed) {
+    for (final (n, who) in _bookingFor(held).indexed) {
       final waits = n >= held.places;
-      final pass = waits ? null : _passFor(who, on);
-      final pays = pass != null && (_usedOf[pass] ?? 0) + (_bookedOf[pass] ?? 0) < pass.sessions! ? pass : null;
-      if (pays != null) _bookedOf[pays] = (_bookedOf[pays] ?? 0) + 1;
       coming.add((
         held: held,
         customerId: customers[who].id,
         waiting: waits ? n - held.places + 1 : null,
-        paidBy: pays,
+        paidBy: waits ? null : _payAhead(who, on),
       ));
     }
+  }
+
+  /// Who wants to come to the coming class [held], in the order they booked: about as many as come to it otherwise. The
+  /// first small class from the day after tomorrow on is full, and somebody waits for a place in it.
+  List<int> _bookingFor(DemoStudioHeldClass held) {
+    final summer = held.day.month == DateTime.august;
+    final booking = <int>[], others = <int>[];
+    for (final (who, h) in _habits.indexed) {
+      if (customers[who].left != null) continue;
+      final wants = h.wants[held.day.weekday - 1];
+      (_ahead.chance(summer ? wants * _august ~/ _all : wants) ? booking : others).add(who);
+    }
+    final fills = !_full && held.serviceId == demoStudioPilatesMatId && _number(held.day) >= end + 2;
+    if (!fills) return booking;
+    _full = true;
+    return [...booking, ...others.take(max(0, held.places + 1 - booking.length))];
+  }
+
+  /// The pass that pays for a class [who] booked on the day [on], with this class taken of it; null where none has one left.
+  DemoStudioSale? _payAhead(int who, DateTime on) {
+    final pass = _passFor(who, on);
+    if (pass == null) return null;
+    final booked = _bookedOf[pass] ?? 0;
+    if ((_usedOf[pass] ?? 0) + booked >= pass.sessions!) return null;
+    _bookedOf[pass] = booked + 1;
+    return pass;
   }
 
   /// The prices of [day].
