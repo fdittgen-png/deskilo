@@ -8,8 +8,6 @@
 // side ends a link, only an admin makes or revokes a code).
 import 'dart:async';
 
-import 'package:deskilo/features/money/domain/billing_party_link.dart';
-import 'package:deskilo/features/money/domain/business_link.dart';
 
 import '../demo_table.dart';
 import 'fake_business_links.dart';
@@ -51,14 +49,7 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository, Fake
   Future<LinkMatch?> Function(String mine, String other)? matchOf;
 
   /// Told once when a link is confirmed or refused: the business that asked hears the answer.
-  FutureOr<void> Function(
-    String seller,
-    FakeAsker? by,
-    String linkId,
-    String subjectKind,
-    BillingPartyLinkState state,
-  )?
-  onAnswered;
+  FutureOr<void> Function(FakeLinkAnswer answer)? onAnswered;
 
   /// The signed-in person as who asks in a business.
   Future<FakeAsker?> Function(String workspaceId)? whoAsks;
@@ -69,13 +60,7 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository, Fake
   final _order = FakeLinkOrder();
 
   @override
-  Future<void> tellAnswer(
-    String asker,
-    FakeAsker? by,
-    String linkId,
-    String subjectKind,
-    BillingPartyLinkState state,
-  ) async => onAnswered?.call(asker, by, linkId, subjectKind, state);
+  Future<void> tellAnswer(FakeLinkAnswer answer) async => onAnswered?.call(answer);
 
   final DateTime Function() _clock;
 
@@ -275,7 +260,13 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository, Fake
     }
     if (!again) {
       _answerAt(i, next);
-      await onAnswered?.call(l.seller, _order.askerOf(linkId), linkId, 'customer', next);
+      await onAnswered?.call((
+        asker: l.seller,
+        by: _order.askerOf(linkId),
+        linkId: linkId,
+        subjectKind: 'customer',
+        state: next,
+      ));
     }
     return await mirrorOf?.call(linkId, l.link.targetWorkspaceId, l.seller, mirror, again: again) ?? MirrorOutcome.none;
   }
@@ -305,10 +296,10 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository, Fake
 
   @override
   String putOpposite(String mine, String other, String recordId, String name, FakeAsker? by, {required bool confirm}) {
-    final i = _links.indexWhere(
+    final live = _links.where(
       (l) => l.link.isLive && l.seller == mine && l.link.targetWorkspaceId == other && l.link.subjectId == recordId,
     );
-    if (i < 0) {
+    if (live.isEmpty) {
       customerNames[recordId] = name;
       final link = BillingPartyLink(
         id: 'link-${_next++}',
@@ -323,9 +314,11 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository, Fake
       if (!confirm) onRequested?.call(other, link.id);
       return link.id;
     }
-    final id = _links[i].link.id;
-    if (confirm && _links[i].link.state == BillingPartyLinkState.requested) _answerAt(i, BillingPartyLinkState.confirmed);
-    return id;
+    final standing = live.first.link;
+    if (confirm && standing.state == BillingPartyLinkState.requested) {
+      _answerAt(_indexOf(standing.id), BillingPartyLinkState.confirmed);
+    }
+    return standing.id;
   }
 
   @override

@@ -8,7 +8,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
 import '../domain/billing_party_link.dart';
-import '../domain/business_link.dart';
 
 class SupabaseBillingPartyLinkRepository implements BillingPartyLinkRepository {
   const SupabaseBillingPartyLinkRepository(this._client);

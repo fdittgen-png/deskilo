@@ -5,7 +5,8 @@
 import 'dart:async';
 
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
-import 'package:deskilo/features/money/domain/business_link.dart';
+
+export 'package:deskilo/features/money/domain/billing_party_link.dart';
 
 /// A link as the opposite side needs it: who holds the record ([mine]), which business it names, and where it stands.
 /// [asked] and [takenBack] are places in one order of events: the Demo's clock stands still within a session.
@@ -49,23 +50,39 @@ class FakeLinkOrder {
   int? takenBackAt(String linkId) => _takenBack[linkId];
 }
 
+/// The answer to a link as the business that asked, [asker], is told it; [by] is the person who asked.
+typedef FakeLinkAnswer = ({
+  String asker,
+  FakeAsker? by,
+  String linkId,
+  String subjectKind,
+  BillingPartyLinkState state,
+});
+
 /// Makes the opposite link of [linkId] for the business that decided it ([mine]) and says what became of it.
 typedef FakeMirror =
-    Future<MirrorOutcome> Function(String linkId, String mine, String other, MirrorChoice choice, {required bool again});
+    Future<MirrorOutcome> Function(
+      String linkId,
+      String mine,
+      String other,
+      MirrorChoice choice, {
+      required bool again,
+    });
 
 /// What each of the two in-memory link stores offers to the other one.
 abstract interface class FakeLinkSide {
   /// Every link of the store that has an opposite (a teacher's has none), oldest first.
   Iterable<FakeLinkRow> get rows;
 
-  /// Uses the waiting link of [recordId] to [other], or writes one: confirmed with [confirm], else asked with its notice.
+  /// Uses the waiting link of [recordId] to [other], or writes one: confirmed with [confirm], else
+  /// asked with its notice.
   String putOpposite(String mine, String other, String recordId, String name, FakeAsker? by, {required bool confirm});
 
   /// The signed-in person as who asks for a link of [workspaceId].
   Future<FakeAsker?> askerIn(String workspaceId);
 
-  /// Tells [asker] once that its link [linkId] of [subjectKind] was answered.
-  Future<void> tellAnswer(String asker, FakeAsker? by, String linkId, String subjectKind, BillingPartyLinkState state);
+  /// Tells the business that asked its [answer], once.
+  Future<void> tellAnswer(FakeLinkAnswer answer);
 }
 
 /// Refuses a mirror no decision takes: one on a refusal, or of a teacher's link.
@@ -106,6 +123,18 @@ class FakeLinkRecords {
   /// A tax number without the signs people type into it.
   static String _plain(String vatId) => vatId.toUpperCase().replaceAll(RegExp(r'[ .\-]'), '');
 }
+
+/// The opposite direction of the link [linkId], which stands in [first]: written in [side] on one of [records] of the
+/// business [mine] that decides, to the business [other] that asked. [oneTaxId]: a tax number stands on one record only.
+typedef _Opposite = ({
+  FakeLinkSide first,
+  FakeLinkSide side,
+  FakeLinkRecords records,
+  String linkId,
+  String mine,
+  String other,
+  bool oneTaxId,
+});
 
 /// What a confirmed link gives, and the making of its opposite.
 class FakeBusinessLinkRepository implements BusinessLinkRepository {
@@ -148,12 +177,38 @@ class FakeBusinessLinkRepository implements BusinessLinkRepository {
   final Map<String, String> _mirrored = {};
 
   /// The opposite of a customer's link: the asking business as a supplier of the one that decides.
-  Future<MirrorOutcome> mirrorCustomer(String linkId, String mine, String other, MirrorChoice choice, {required bool again}) =>
-      _mirror(customerLinks, supplierLinks, suppliers, linkId, mine, other, choice, again: again, oneTaxId: true);
+  Future<MirrorOutcome> mirrorCustomer(
+    String linkId,
+    String mine,
+    String other,
+    MirrorChoice choice, {
+    required bool again,
+  }) => _mirror((
+    first: customerLinks,
+    side: supplierLinks,
+    records: suppliers,
+    linkId: linkId,
+    mine: mine,
+    other: other,
+    oneTaxId: true,
+  ), choice, again: again);
 
   /// The opposite of a supplier's link: the asking business as a billing customer of the one that decides.
-  Future<MirrorOutcome> mirrorSupplier(String linkId, String mine, String other, MirrorChoice choice, {required bool again}) =>
-      _mirror(supplierLinks, customerLinks, customers, linkId, mine, other, choice, again: again, oneTaxId: false);
+  Future<MirrorOutcome> mirrorSupplier(
+    String linkId,
+    String mine,
+    String other,
+    MirrorChoice choice, {
+    required bool again,
+  }) => _mirror((
+    first: supplierLinks,
+    side: customerLinks,
+    records: customers,
+    linkId: linkId,
+    mine: mine,
+    other: other,
+    oneTaxId: false,
+  ), choice, again: again);
 
   /// The own supplier (or customer) that fits the asking business [other], unless it is linked to another one.
   Future<LinkMatch?> matchSupplier(String mine, String other) =>
@@ -163,59 +218,66 @@ class FakeBusinessLinkRepository implements BusinessLinkRepository {
   Future<LinkMatch?> matchCustomer(String mine, String other) =>
       customers.match(mine, cardOf(other), (r) => !_elsewhere(customerLinks, mine, other, r));
 
+  /// Whether a record of [mine] has a live link to a business that is not [other].
   static bool _elsewhere(FakeLinkSide side, String mine, String other, String recordId) =>
       side.rows.any((l) => l.mine == mine && l.other != other && l.recordId == recordId && _isLive(l.state));
 
-  Future<MirrorOutcome> _mirror(
-    FakeLinkSide first,
-    FakeLinkSide side,
-    FakeLinkRecords records,
-    String linkId,
-    String mine,
-    String other,
-    MirrorChoice choice, {
-    required bool again,
-    required bool oneTaxId,
-  }) async {
+  static MirrorOutcome _not(MirrorReason reason) => MirrorOutcome(MirrorState.notMade, reason: reason);
+
+  /// The links that already stand in the opposite direction, whatever their state.
+  static Iterable<FakeLinkRow> _standing(_Opposite o) =>
+      o.side.rows.where((l) => l.mine == o.mine && l.other == o.other);
+
+  /// Writes the opposite link [choice] asks for, or says why it is not made; the decision itself stands either way.
+  Future<MirrorOutcome> _mirror(_Opposite o, MirrorChoice choice, {required bool again}) async {
     if (choice.isNone) return MirrorOutcome.none;
-    MirrorOutcome not(MirrorReason reason) => MirrorOutcome(MirrorState.notMade, reason: reason);
-    if (!await records.mayManage(mine)) return not(MirrorReason.right);
-    FakeLinkRow? live(BillingPartyLinkState state) =>
-        side.rows.where((l) => l.mine == mine && l.other == other && l.state == state).firstOrNull;
-    final confirmed = live(BillingPartyLinkState.confirmed);
-    final standing = confirmed ?? live(BillingPartyLinkState.requested);
-    var record = choice.wire;
-    if (choice.isNew && standing != null || again && confirmed != null) {
-      record = standing!.recordId;
-    } else if (!choice.isNew && records.nameOf(mine, record) == null) {
-      return not(MirrorReason.unknownRecord);
+    if (!await o.records.mayManage(o.mine)) return _not(MirrorReason.right);
+    final record = _recordOf(o, choice, again: again);
+    if (record == null && !choice.isNew) return _not(MirrorReason.unknownRecord);
+    final done = _standing(o)
+        .where((l) => l.recordId == record && l.state == BillingPartyLinkState.confirmed)
+        .firstOrNull;
+    if (done != null) return MirrorOutcome(MirrorState.linked, linkId: done.id, recordId: done.recordId);
+    final asking = o.first.rows.where((l) => l.id == o.linkId).firstOrNull;
+    if (_endedSince(o, asking?.asked ?? 0)) return _not(MirrorReason.ended);
+    if (record != null && _elsewhere(o.side, o.mine, o.other, record)) return _not(MirrorReason.linkedElsewhere);
+    if (record == null && o.oneTaxId && await o.records.match(o.mine, cardOf(o.other), (_) => true) != null) {
+      return _not(MirrorReason.taxIdTaken);
     }
-    for (final l in side.rows) {
-      if (l.mine == mine && l.other == other && l.recordId == record && l.state == BillingPartyLinkState.confirmed) {
-        return MirrorOutcome(MirrorState.linked, linkId: l.id, recordId: record);
-      }
-    }
-    final asking = first.rows.where((l) => l.id == linkId).firstOrNull;
-    final asked = asking?.asked ?? 0;
-    final takenBack = side.rows.any((l) => l.mine == mine && l.other == other && (l.takenBack ?? -1) > asked);
-    final endedSince = side.rows.any((l) => l.id == _mirrored[linkId] && !_isLive(l.state));
-    if (takenBack || endedSince) return not(MirrorReason.ended);
-    if (_elsewhere(side, mine, other, record)) return not(MirrorReason.linkedElsewhere);
-    final card = cardOf(other);
-    final makes = choice.isNew && standing == null;
-    if (makes) {
-      if (oneTaxId && await records.match(mine, card, (_) => true) != null) return not(MirrorReason.taxIdTaken);
-      record = await records.create(mine, card);
-    }
-    final confirm = asking?.askedBy?.admin ?? true;
-    final name = records.nameOf(mine, record) ?? card.legalName;
-    final opposite = side.putOpposite(mine, other, record, name, await side.askerIn(mine), confirm: confirm);
-    _mirrored[linkId] = opposite;
+    return _put(o, record, asking?.askedBy, again: again);
+  }
+
+  /// The record the opposite link is on: the one of a link that already stands, else the chosen one. Null when a new
+  /// record is to be made, and when the chosen one is unknown.
+  static String? _recordOf(_Opposite o, MirrorChoice choice, {required bool again}) {
+    String? at(BillingPartyLinkState state) => _standing(o).where((l) => l.state == state).firstOrNull?.recordId;
+    final confirmed = at(BillingPartyLinkState.confirmed);
+    if (again && confirmed != null) return confirmed;
+    if (choice.isNew) return confirmed ?? at(BillingPartyLinkState.requested);
+    return o.records.nameOf(o.mine, choice.wire) == null ? null : choice.wire;
+  }
+
+  /// Whether the agreement of the business that asked no longer holds: it refused or ended an opposite link after it
+  /// asked, or the opposite this link once made has ended.
+  bool _endedSince(_Opposite o, int asked) =>
+      _standing(o).any((l) => (l.takenBack ?? -1) > asked) ||
+      o.side.rows.any((l) => l.id == _mirrored[o.linkId] && !_isLive(l.state));
+
+  /// Writes the opposite link on [record], or on a new one. Only an admin confirms: [by], who asked, is one or the link
+  /// waits for the asking business.
+  Future<MirrorOutcome> _put(_Opposite o, String? record, FakeAsker? by, {required bool again}) async {
+    final card = cardOf(o.other);
+    final on = record ?? await o.records.create(o.mine, card);
+    final name = o.records.nameOf(o.mine, on) ?? card.legalName;
+    final confirm = by?.admin ?? true;
+    final id = o.side.putOpposite(o.mine, o.other, on, name, await o.side.askerIn(o.mine), confirm: confirm);
+    _mirrored[o.linkId] = id;
     if (again && confirm) {
-      await side.tellAnswer(other, asking?.askedBy, opposite, 'opposite', BillingPartyLinkState.confirmed);
+      const state = BillingPartyLinkState.confirmed;
+      await o.side.tellAnswer((asker: o.other, by: by, linkId: id, subjectKind: 'opposite', state: state));
     }
-    final state = !confirm ? MirrorState.asked : (makes ? MirrorState.made : MirrorState.linked);
-    return MirrorOutcome(state, linkId: opposite, recordId: record);
+    final made = record == null ? MirrorState.made : MirrorState.linked;
+    return MirrorOutcome(confirm ? made : MirrorState.asked, linkId: id, recordId: on);
   }
 
   static bool _isLive(BillingPartyLinkState s) =>

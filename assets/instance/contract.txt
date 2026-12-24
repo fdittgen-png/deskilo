@@ -4756,7 +4756,6 @@ routine public.account_group_members_of(p_group uuid) -> jsonb | function | defi
 routine public.account_group_message_reach(p_message uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9ae8f4a432d2
 routine public.account_group_messages_guard() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:9877eded3649
 routine public.account_group_messages_mentions_guard() -> trigger | function | definer | volatile | exec:service_role | body:49460b231470
-routine public.account_message_put(p_recipient uuid, p_body text, p_expected_account uuid, p_known boolean) -> uuid | function | definer | volatile | exec:service_role | body:53fd3a903e9e
 routine public.account_message_request_guard() -> trigger | function | definer | volatile | exec:service_role | body:dc478bb36646
 routine public.account_messages_refs_guard() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:9aeca399cd10
 routine public.account_projection(p_user uuid, p_fields text[]) -> jsonb | function | definer | stable | exec:service_role | body:006dc6412f44
@@ -4977,7 +4976,7 @@ routine public.business_kinds_profile_check() -> trigger | function | invoker | 
 routine public.business_kinds_profile_version() -> trigger | function | invoker | volatile | exec:service_role | body:884d0ef1c153
 routine public.business_link_in_use(p_link_id uuid) -> TABLE(workspace_id uuid, target_workspace_id uuid, decided_by uuid) | function | definer | stable | exec:service_role | body:524b3744d398
 routine public.business_link_match(p_kind text, p_mine uuid, p_other uuid) -> jsonb | function | definer | stable | exec:service_role | body:88a1b56e8859
-routine public.business_link_mirror(p_kind text, p_link_id uuid, p_mine uuid, p_other uuid, p_me uuid, p_asked_by uuid, p_asked_at timestamp with time zone, p_mirror text, p_again boolean) -> jsonb | function | definer | volatile | exec:service_role | body:8f184bf631f7
+routine public.business_link_mirror(p_kind text, p_link_id uuid, p_mine uuid, p_other uuid, p_me uuid, p_asked_by uuid, p_asked_at timestamp with time zone, p_mirror text, p_again boolean) -> jsonb | function | definer | volatile | exec:service_role | body:3bba4ea18d59
 routine public.business_link_mirror_asked(p_accept boolean, p_mirror text) -> text | function | invoker | immutable | exec:service_role | body:70f7af051317
 routine public.business_link_mirror_put(p_kind text, p_mine uuid, p_other uuid, p_record uuid, p_me uuid, p_asked_by uuid, p_request uuid, p_confirm boolean) -> uuid | function | definer | volatile | exec:service_role | body:02bb9267e9a2
 routine public.business_link_pair_lock(p_a uuid, p_b uuid) -> void | function | definer | volatile | exec:service_role | body:769047082ccc
@@ -5798,7 +5797,7 @@ routine public.link_bank_line_payout_v1(p_line_id uuid, p_payout_id uuid, p_requ
 routine public.link_purchase_source_v1(p_workspace_id uuid, p_purchase_id uuid, p_source_kind text, p_source_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ab220816c28f
 routine public.link_purchase_to_order_v1(p_workspace_id uuid, p_purchase_id uuid, p_order_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1351cc277140
 routine public.link_service_fulfilment_invoice_v1(p_workspace_id uuid, p_fulfilment_id uuid, p_invoice_id uuid, p_line_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b1484a639483
-routine public.linked_rentals_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f2ba7b7a6bde
+routine public.linked_rentals_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ea8ca34257cc
 routine public.list_all_workspaces() -> TABLE(id uuid, name text, environment text, pair_id uuid, member_count bigint, owner_count bigint, is_member boolean) | function | definer | stable | exec:authenticated,service_role | body:ad87ae14c060
 routine public.list_mcp_eligibility_requests() -> TABLE(request_id uuid, local_user_id uuid, email text, revision integer, requested_at timestamp with time zone) | function | definer | stable | exec:authenticated,service_role | body:bc03809b5ee0
 routine public.local_workspace_of_ref(p_ref text) -> uuid | function | definer | stable | exec:service_role | body:c41164d1e388
@@ -6204,7 +6203,7 @@ routine public.one_time_customer_release(p_workspace uuid, p_member uuid) -> boo
 routine public.open_accounting_connection_v1(p_workspace_id uuid, p_issuer_site_id uuid, p_target_id text, p_auth_kind text, p_display_name text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2ab862986b52
 routine public.open_claim_invoices(p_workspace uuid) -> TABLE(invoice_id uuid, reason text) | function | definer | stable | exec:service_role | body:e5a8469e834c
 routine public.open_hmrc_connection_v1(p_workspace_id uuid, p_issuer_site_id uuid, p_display_name text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3cc8f4152d4a
-routine public.open_linked_business_conversation_v1(p_link_id uuid, p_body text, p_expected_account uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:c2384e753275
+routine public.open_linked_business_conversation_v1(p_link_id uuid, p_body text, p_expected_account uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:397a8a43d7d4
 routine public.open_payment_intent(p_workspace_id uuid, p_member_id uuid, p_provider text, p_period text, p_amount_cents integer, p_currency text, p_request_id uuid, p_invoice_ids uuid[]) -> TABLE(id uuid, reference text, status text, order_id text, created_at timestamp with time zone, reused boolean) | function | definer | volatile | exec:authenticated,service_role | body:f267074406f2
 routine public.open_service_fulfilment_v1(p_workspace_id uuid, p_request_id uuid, p_source jsonb, p_scope jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8775ca2fb96b
 routine public.open_standalone_payment_intent_v1(p_workspace_id uuid, p_financial_subject_id uuid, p_provider text, p_amount_cents integer, p_currency text, p_request_id uuid, p_invoice_ids uuid[]) -> TABLE(id uuid, reference text, status text, order_id text, created_at timestamp with time zone, reused boolean) | function | definer | volatile | exec:authenticated,service_role | body:6c4d0682af59
@@ -6773,7 +6772,7 @@ routine public.sell_credit(p_workspace_id uuid, p_member_id uuid, p_product_id u
 routine public.sell_credit_once(p_workspace_id uuid, p_member_id uuid, p_product_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6146928783b5
 routine public.sell_guest_pass(p_workspace_id uuid, p_offer_id uuid, p_guest jsonb, p_seat_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_request_id uuid, p_paid boolean, p_method text, p_days integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b8cc39ceea29
 routine public.send_account_group_message(p_group uuid, p_body text, p_expected_account uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:853f8440175b
-routine public.send_account_message(p_recipient uuid, p_body text, p_expected_account uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:798696dc9f55
+routine public.send_account_message(p_recipient uuid, p_body text, p_expected_account uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:897edf84f3ad
 routine public.send_conversation_message(p_conversation_id uuid, p_body text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:47fa93ce998b
 routine public.send_conversation_message_v2(p_conversation_id uuid, p_body text, p_request_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:85ad9fd45a46
 routine public.send_customer_quote_v1(p_workspace_id uuid, p_quote_id uuid, p_revision integer, p_expected_version integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ec3d4239fbcd

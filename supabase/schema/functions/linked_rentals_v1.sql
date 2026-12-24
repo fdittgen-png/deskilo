@@ -7,9 +7,8 @@ CREATE OR REPLACE FUNCTION public.linked_rentals_v1(p_workspace_id uuid)
  SET search_path TO 'public'
 AS $function$
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or not public.has_permission(p_workspace_id, 'managePurchases') then
-    raise exception 'only whoever manages the purchases reads what this business rents' using errcode = 'DKN01';
-  end if;
+  perform public.command_actor(p_workspace_id, 'managePurchases', null,
+    'only whoever manages the purchases reads what this business rents');
   return coalesce((
     select jsonb_agg(jsonb_build_object('link_id', l.id, 'business', w.name, 'rentals', coalesce((
              select jsonb_agg(jsonb_build_object(

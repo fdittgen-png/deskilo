@@ -7,7 +7,6 @@
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../domain/billing_party_link.dart';
-import '../domain/business_link.dart';
 
 class BillingPartyLinkCommands {
   const BillingPartyLinkCommands(this._repository);

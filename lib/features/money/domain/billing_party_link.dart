@@ -8,6 +8,8 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/failure/app_failure.dart';
 import 'business_link.dart';
 
+export 'business_link.dart';
+
 /// Where a link stands.
 enum BillingPartyLinkState {
   requested,

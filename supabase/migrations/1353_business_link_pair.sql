@@ -232,11 +232,10 @@ begin
         'legal_id', v_card ->> 'legal_id'));
     end if;
     v_link := public.business_link_mirror_put(p_kind, p_mine, p_other, v_record, p_me, p_asked_by, v_request, v_confirm);
-  exception when others then
-    -- a deadlock, a full disk or a stopped statement is no answer about the record
-    if left(sqlstate, 2) in ('40', '53', '55', '57', '58', 'XX') then
-      raise;
-    end if;
+  -- what the record's own rules refuse; any other error is no answer about the record and stops the decision
+  exception when raise_exception or integrity_constraint_violation or data_exception or insufficient_privilege
+              or sqlstate 'DKN01' or sqlstate 'DKM01' or sqlstate 'DKU01' or sqlstate 'DKU02' or sqlstate 'DKU03'
+              or sqlstate 'DKU09' then
     return jsonb_build_object('state', 'not_made', 'reason', case when sqlstate = 'DKN01' then 'right' else 'refused' end);
   end;
   -- made after the decision was told: the asking business hears of this link too
@@ -414,6 +413,7 @@ $fn$;
 revoke execute on function public.business_link_match(text, uuid, uuid) from public, anon, authenticated;
 
 -- The links asked of this business as a customer, each with its own supplier record that fits (match), if there is one.
+-- restates 1048
 create or replace function public.billing_party_links_asked_v1(p_workspace_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 begin
@@ -436,6 +436,7 @@ revoke execute on function public.billing_party_links_asked_v1(uuid) from public
 grant execute on function public.billing_party_links_asked_v1(uuid) to authenticated;
 
 -- The links asked of this business as a teacher or a supplier; a supplier's with its own customer that fits (match).
+-- restates 1108
 create or replace function public.party_links_asked_v1(p_workspace_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 begin
@@ -457,77 +458,32 @@ $fn$;
 revoke execute on function public.party_links_asked_v1(uuid) from public, anon;
 grant execute on function public.party_links_asked_v1(uuid) to authenticated;
 
--- The one way a private message is written, with every rule of it. p_known: the recipient already agreed to a relation
--- with the sender, so a first message from outside their reachability is no request; "nobody" stays nobody.
-create or replace function public.account_message_put(
-  p_recipient uuid, p_body text, p_expected_account uuid, p_known boolean)
-returns uuid language plpgsql security definer set search_path = public as $fn$
-declare v_id uuid; v_a uuid; v_b uuid; v_state text := 'accepted';
-begin
-  if auth.uid() is null or p_expected_account is distinct from auth.uid() then raise exception 'account changed'; end if;
-  if p_recipient is null or p_recipient = auth.uid() or p_body is null
-     or length(btrim(p_body)) not between 1 and 4000 then raise exception 'invalid message'; end if;
-  if public.account_blocked_between(auth.uid(), p_recipient) then
-    raise exception 'recipient unavailable';
-  end if;
-  v_a := least(auth.uid(), p_recipient); v_b := greatest(auth.uid(), p_recipient);
-  perform pg_advisory_xact_lock(hashtextextended(v_a::text || v_b::text, 1791));
-  select id into v_id from public.account_conversations where user_a = v_a and user_b = v_b;
-  if v_id is null then
-    if not public.account_field_visible_to(p_recipient, 'reachability', auth.uid()) then
-      -- outside my reachability is a REQUEST, unless I said "only me".
-      if public.account_audience_of(p_recipient, 'reachability') = 'nobody' then
-        raise exception 'recipient unavailable';
-      end if;
-      if not p_known then
-        if (select count(*) from public.account_conversations c
-             where c.requested_by = auth.uid() and c.request_state <> 'accepted'
-               and c.created_datetime > now() - interval '1 day') >= (public.setting_value(null, 'messaging.message_requests_per_day') #>> '{}')::int then
-          raise exception 'message limit reached';
-        end if;
-        v_state := 'pending';
-      end if;
-    end if;
-    insert into public.account_conversations (user_a, user_b, request_state, requested_by)
-    values (v_a, v_b, v_state, case when v_state = 'pending' then auth.uid() end)
-    returning id into v_id;
-  end if;
-  if (select count(*) from public.account_messages
-       where author_id = auth.uid() and created_at > now() - interval '1 minute') >= 30 then
-    raise exception 'message limit reached';
-  end if;
-  insert into public.account_messages (conversation_id, author_id, body) values (v_id, auth.uid(), btrim(p_body));
-  update public.account_conversations set updated_at = now() where id = v_id;
-  return v_id;
-end;
-$fn$;
-revoke execute on function public.account_message_put(uuid, text, uuid, boolean) from public, anon, authenticated;
-
--- A private message to another account.
-create or replace function public.send_account_message(p_recipient uuid, p_body text, p_expected_account uuid)
-returns uuid language plpgsql security definer set search_path = public as $fn$
-begin
-  perform public.mcp_require_native();
-  return public.account_message_put(p_recipient, p_body, p_expected_account, false);
-end;
-$fn$;
-revoke execute on function public.send_account_message(uuid, text, uuid) from public, anon;
-grant execute on function public.send_account_message(uuid, text, uuid) to authenticated;
-
 -- A message to the person who asked for or confirmed this link in the other business, while they are active there: the
--- link is the agreement to be written to. Answers the conversation.
+-- link is the agreement to be written to. Answers the conversation. Every rule of a private message is the one of
+-- send_account_message; only the first message is no request, and "nobody" stays nobody.
 create or replace function public.open_linked_business_conversation_v1(p_link_id uuid, p_body text, p_expected_account uuid)
 returns uuid language plpgsql security definer set search_path = public as $fn$
 declare
+  v_me uuid := auth.uid();
   v_to uuid;
+  v_a uuid;
+  v_b uuid;
 begin
   perform public.mcp_require_native();
   select m.user_id into v_to from public.business_link_in_use(p_link_id) u
     left join public.members m on m.id = u.decided_by and m.workspace_id = u.target_workspace_id and m.status = 'active';
   if v_to is null then
-    raise exception 'recipient unavailable';
+    raise exception 'nobody of the linked business to write to' using errcode = 'DKU04';
   end if;
-  return public.account_message_put(v_to, p_body, p_expected_account, true);
+  if v_to <> v_me and public.account_audience_of(v_to, 'reachability') is distinct from 'nobody' then
+    -- an accepted conversation that stands already is what makes the message no request; a refusal below undoes it
+    v_a := least(v_me, v_to);
+    v_b := greatest(v_me, v_to);
+    perform pg_advisory_xact_lock(hashtextextended(v_a::text || v_b::text, 1791));
+    insert into public.account_conversations (user_a, user_b, request_state) values (v_a, v_b, 'accepted')
+    on conflict (user_a, user_b) do nothing;
+  end if;
+  return public.send_account_message(v_to, p_body, p_expected_account);
 end;
 $fn$;
 revoke execute on function public.open_linked_business_conversation_v1(uuid, text, uuid) from public, anon;
@@ -538,9 +494,8 @@ grant execute on function public.open_linked_business_conversation_v1(uuid, text
 create or replace function public.linked_rentals_v1(p_workspace_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or not public.has_permission(p_workspace_id, 'managePurchases') then
-    raise exception 'only whoever manages the purchases reads what this business rents' using errcode = 'DKN01';
-  end if;
+  perform public.command_actor(p_workspace_id, 'managePurchases', null,
+    'only whoever manages the purchases reads what this business rents');
   return coalesce((
     select jsonb_agg(jsonb_build_object('link_id', l.id, 'business', w.name, 'rentals', coalesce((
              select jsonb_agg(jsonb_build_object(

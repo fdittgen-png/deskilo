@@ -182,7 +182,7 @@ select pg_temp.as_user(2, format('select public.set_visibility(%L, %L)::text', '
 select pg_temp.as_user(2, format('select public.block_account(%L)::text', pg_temp.u(1)));
 select is(pg_temp.write_to(1, current_setting('t.l1')), 'ERR P0001 recipient unavailable', 'nor who blocked the sender');
 update public.members set status = 'paused' where id = pg_temp.u(206);
-select is(pg_temp.write_to(2, current_setting('t.m1')), 'ERR P0001 recipient unavailable', 'nor who is no longer active there');
+select is(pg_temp.write_to(2, current_setting('t.m1')), 'ERR DKU04', 'nor who is no longer active there');
 update public.members set status = 'active' where id = pg_temp.u(206);
 
 -- ── what the linked customer rents ──

@@ -83,11 +83,10 @@ begin
         'legal_id', v_card ->> 'legal_id'));
     end if;
     v_link := public.business_link_mirror_put(p_kind, p_mine, p_other, v_record, p_me, p_asked_by, v_request, v_confirm);
-  exception when others then
-    -- a deadlock, a full disk or a stopped statement is no answer about the record
-    if left(sqlstate, 2) in ('40', '53', '55', '57', '58', 'XX') then
-      raise;
-    end if;
+  -- what the record's own rules refuse; any other error is no answer about the record and stops the decision
+  exception when raise_exception or integrity_constraint_violation or data_exception or insufficient_privilege
+              or sqlstate 'DKN01' or sqlstate 'DKM01' or sqlstate 'DKU01' or sqlstate 'DKU02' or sqlstate 'DKU03'
+              or sqlstate 'DKU09' then
     return jsonb_build_object('state', 'not_made', 'reason', case when sqlstate = 'DKN01' then 'right' else 'refused' end);
   end;
   -- made after the decision was told: the asking business hears of this link too

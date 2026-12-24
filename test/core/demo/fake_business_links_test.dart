@@ -4,7 +4,6 @@
 import 'package:deskilo/core/demo/data/fake_billing_party_links.dart';
 import 'package:deskilo/core/demo/data/fake_business_links.dart';
 import 'package:deskilo/core/demo/data/fake_party_links.dart';
-import 'package:deskilo/features/money/domain/business_link.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -70,7 +69,7 @@ void main() {
       ..whoAsks = ((id) async => (memberId: 'member-$id', admin: askerIsAdmin));
     suppliers
       ..mirrorOf = pair.mirrorSupplier
-      ..onAnswered = ((asker, by, linkId, kind, state) => told.add('$asker $linkId $kind'));
+      ..onAnswered = ((a) => told.add('${a.asker} ${a.linkId} ${a.subjectKind}'));
   });
 
   var n = 0;

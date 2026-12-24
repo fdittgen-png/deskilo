@@ -10,7 +10,6 @@ import 'package:deskilo/core/demo/seed/demo_business_link_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_freelancer_seed.dart' show demoBillingPartyLinks, demoKesslerChiaraId;
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
-import 'package:deskilo/features/money/domain/business_link.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

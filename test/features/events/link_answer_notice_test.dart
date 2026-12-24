@@ -28,11 +28,11 @@ void main() {
       String line(WorkspaceEvent e) => eventLine(l10n, e, const {'me': 'Ada'}, const {}, MoneyFormat('EUR', locale: null));
       expect(
         line(_answer('billing_party_link_requested', 'customer', 'confirmed')),
-        '${l10n.eventTypeBillingPartyLinkRequested}: ${l10n.businessLinkStateConfirmed}',
+        l10n.labelWithValue(l10n.eventTypeBillingPartyLinkRequested, l10n.businessLinkStateConfirmed),
       );
       expect(
         line(_answer('party_link_requested', 'supplier', 'refused')),
-        '${l10n.eventTypePartyLinkRequested}: ${l10n.businessLinkStateRefused}',
+        l10n.labelWithValue(l10n.eventTypePartyLinkRequested, l10n.businessLinkStateRefused),
       );
     });
   }

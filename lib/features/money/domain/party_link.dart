@@ -4,7 +4,6 @@
 // the host asks with the link code the business gave it, an admin of the business confirms or refuses, either side
 // ends the link. The states, the code and the refusals are those of the billing customers' links (1048, 1059).
 import 'billing_party_link.dart';
-import 'business_link.dart';
 
 export 'billing_party_link.dart'
     show

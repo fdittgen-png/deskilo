@@ -12,6 +12,8 @@ import 'demo_orders_domain.dart' show DeliveryMode, defaultDeliveryModeOf;
 import 'fake_customer_order_seams.dart' show DemoOneTimeCustomers;
 import 'fake_sales_policies.dart';
 
+export 'package:deskilo/features/money/domain/billing_customer.dart';
+
 class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOneTimeCustomers {
   FakeBillingCustomerRepository({this.mayManage = _always});
 

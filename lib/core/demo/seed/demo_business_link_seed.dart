@@ -1,11 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The Demo's businesses linked in both directions: one decision makes the opposite link in the visitor's own suppliers or
-// customers, the asking business is told the answer once, and a confirmed link gives the other's details.
-import 'package:deskilo/features/events/domain/workspace_event.dart';
-import 'package:deskilo/features/money/domain/billing_customer.dart';
-import 'package:deskilo/features/money/domain/billing_party_link.dart';
-import 'package:deskilo/features/money/domain/business_link.dart';
+// The Demo's businesses linked in both directions: one decision makes the opposite link in the visitor's own suppliers
+// or customers, the asking business is told the answer once, and a confirmed link gives the other's details.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 
 import '../data/fake_billing_customers.dart';
@@ -14,6 +10,7 @@ import '../data/supplier_repository.dart';
 import '../demo_fixture.dart';
 import '../demo_space_ids.dart';
 import '../demo_spaces.dart';
+import 'demo_freelancer_notices.dart';
 import 'demo_freelancer_seed.dart';
 import 'demo_party_link_seed.dart';
 import 'demo_practice_seed.dart' show demoPracticeSpace;
@@ -31,7 +28,7 @@ FakeBusinessLinkRepository _wire(DemoFixture fixture) {
     supplierLinks: supplierLinks,
     customers: _customerRecords(fixture),
     suppliers: _supplierRecords(fixture),
-    cardOf: (id) => demoBusinessCard(fixture, id),
+    cardOf: (id) => _cardOf(fixture, id),
     mayRead: (id, {required customer}) async {
       for (final right in customer ? _customerReaders : const ['managePurchases']) {
         if (await demoHoldsRight(fixture, id, right)) return true;
@@ -45,14 +42,12 @@ FakeBusinessLinkRepository _wire(DemoFixture fixture) {
     ..mirrorOf = links.mirrorCustomer
     ..whoAsks = ((id) => _whoAsks(fixture, id))
     ..matchOf = links.matchSupplier
-    ..onAnswered = ((asker, by, linkId, subject, state) =>
-        _tellAsker(fixture, asker, by, linkId, subject, state, EventType.billingPartyLinkRequested));
+    ..onAnswered = ((answer) => demoTellLinkAnswered(fixture, answer, 'billing_party_link_requested'));
   supplierLinks
     ..mirrorOf = links.mirrorSupplier
     ..whoAsks = ((id) => _whoAsks(fixture, id))
     ..matchOf = links.matchCustomer
-    ..onAnswered = ((asker, by, linkId, subject, state) =>
-        _tellAsker(fixture, asker, by, linkId, subject, state, EventType.partyLinkRequested));
+    ..onAnswered = ((answer) => demoTellLinkAnswered(fixture, answer, 'party_link_requested'));
   return links;
 }
 
@@ -116,7 +111,7 @@ FakeSupplierRepository? _suppliersOf(DemoFixture fixture, String id) {
 }
 
 /// What a Demo business prints about itself, as business_card_v1 answers it.
-BusinessCard demoBusinessCard(DemoFixture fixture, String id) {
+BusinessCard _cardOf(DemoFixture fixture, String id) {
   final w = [
     ...fixture.workspaces.workspaces,
     demoFreelancerSpace(),
@@ -139,30 +134,4 @@ BusinessCard demoBusinessCard(DemoFixture fixture, String id) {
 Future<FakeAsker?> _whoAsks(DemoFixture fixture, String id) async {
   final me = (await fixture.workspaces.fetchMyMembers()).where((m) => m.workspaceId == id).firstOrNull;
   return me == null ? null : (memberId: me.id, admin: me.isAdmin || me.isOwner);
-}
-
-/// One notice in the asking business, ended when it is written: an answer, no task. A seeded link names nobody to tell.
-void _tellAsker(
-  DemoFixture fixture,
-  String asker,
-  FakeAsker? by,
-  String linkId,
-  String subject,
-  BillingPartyLinkState state,
-  EventType type,
-) {
-  if (by == null) return;
-  fixture.events.events.add(
-    WorkspaceEvent(
-      id: 'demo-link-answer-$linkId',
-      workspaceId: asker,
-      type: type,
-      action: EventAction.created,
-      actorMemberId: by.memberId,
-      subjectMemberId: by.memberId,
-      payload: {'answered_link': linkId, 'subject_kind': subject, 'answer': state.name, 'ended': state.name},
-      status: EventStatus.applied,
-      createdAt: fixture.seededAt,
-    ),
-  );
 }
