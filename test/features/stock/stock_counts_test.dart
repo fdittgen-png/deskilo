@@ -58,10 +58,10 @@ class _Kept extends DemoStockReversals {
 const _count = {WorkspacePermission.viewStock, WorkspacePermission.manageStock};
 const _approve = {...{WorkspacePermission.viewStock, WorkspacePermission.manageStock}, WorkspacePermission.approveStockAdjustments};
 
-Future<void> _open(WidgetTester tester, _World w, Size size, {Set<WorkspacePermission> held = _approve, AppFormat? format, bool reasons = false}) async {
+Future<void> _open(WidgetTester tester, _World w, Size size, {Set<WorkspacePermission> held = _approve, AppFormat? format, bool reasons = false, bool addFirst = false}) async {
   await pumpApp(
     tester,
-    const StockCountsScreen(),
+    StockCountsScreen(addFirst: addFirst),
     size: size,
     overrides: [
       // a test that pins its own format replaces the standard one
@@ -189,6 +189,28 @@ void main() {
         expect(w.ledger.balance('demo-item-beans', 'demo-place-main').text, '10');
         expect(w.ledger.movements.first.reason, 'adjustment');
         expect(find.byKey(ValueKey('stock-count-apply-$id')), findsNothing);
+      });
+
+      testWidgets('from the empty stock page the count is asked at once, and what lay there uncounted is in stock after it', (tester) async {
+        final w = _World();
+        expect(w.ledger.balance('demo-item-beans', 'demo-place-shelf').isZero, isTrue, reason: 'the shelf holds no beans yet');
+        await _open(tester, w, size, addFirst: true);
+        await _choose(tester, 'stock-move-item', 'Coffee beans');
+        await _choose(tester, 'stock-move-place', 'SHELF-A · Shelf A');
+        await tester.enterText(find.byKey(const ValueKey('stock-count-observed')), '4');
+        await tester.tap(find.byKey(const ValueKey('stock-count-submit')));
+        await _settle(tester);
+        final id = (await w.reversals.counts('ws-1')).single.countId;
+        await tester.tap(find.byKey(ValueKey('stock-count-apply-$id')));
+        await _settle(tester);
+        expect(w.ledger.balance('demo-item-beans', 'demo-place-shelf').text, '4');
+        expect(find.byKey(const ValueKey('stock-count-observed')), findsNothing, reason: 'it is asked once');
+      });
+
+      testWidgets('the same address asks nothing of a person who may not count', (tester) async {
+        await _open(tester, _World(), size, held: const {WorkspacePermission.viewStock}, addFirst: true);
+        expect(find.byKey(const ValueKey('stock-count-observed')), findsNothing);
+        expect(find.byKey(const ValueKey('stock-counts-empty')), findsOneWidget);
       });
 
       testWidgets('a count the stock has moved since says to count again and offers no apply', (tester) async {

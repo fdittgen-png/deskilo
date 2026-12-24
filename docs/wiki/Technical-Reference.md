@@ -971,6 +971,7 @@ Run the lint folder yourself: `flutter test test/lint`. Rules of the road: [Impl
 | `stock_exact_quantity` | a stock quantity is an `ExactQuantity` from the field to the RPC parameter, in the app and in the Demo |
 | `stock_nav_group` | the Stock group of the navigation |
 | `stock_presentation_ratchet` | The stock screens share one page shell, one read answer and one refusal path |
+| `stock_quantity_words_only` | a quantity of the stock with its unit is said in one place, which knows the reader's plural of a piece |
 | `stock_typed_saves` | no map crosses a stock port |
 | `storage_path_columns` | the server removes stored files no column names (invoice_originals_sweep_claim_v1) |
 | `table_guards` | a new table gets its guards from `ensure_table_guards(...)` (1017), as it gets its system columns from `ensure_system_columns` |

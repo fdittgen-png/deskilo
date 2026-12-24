@@ -302,7 +302,7 @@ void main() {
         ]);
         await _open(tester, const Scaffold(body: StockDocumentGoodsBlock(workspaceId: 'w', kind: 'order', id: 'o-1')), trace, size);
         expect(find.byKey(const ValueKey('stock-goods-m-1')), findsOneWidget);
-        expect(find.text(_en.stockGoodsRow('Water', _en.stockQuantityWithUnit('1', 'carton'), _en.stockQuantityWithUnit('24', 'piece'))), findsOneWidget);
+        expect(find.text(_en.stockGoodsRow('Water', _en.stockQuantityWithUnit('1', 'carton'), '24 pieces')), findsOneWidget);
         expect(find.byKey(const ValueKey('stock-goods-m-2')), findsNothing);
         await tester.tap(find.byKey(const ValueKey('stock-goods-more')));
         await tester.pumpAndSettle();

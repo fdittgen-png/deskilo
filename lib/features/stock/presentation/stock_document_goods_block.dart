@@ -11,13 +11,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../domain/stock_page.dart';
 import '../domain/stock_trace.dart';
 import '../providers/stock_providers.dart';
+import 'stock_place_text.dart';
 import 'stock_read_failed.dart';
 
 /// The goods put away against the [kind] (`order` or `bill`) document [id] of [workspaceId].
@@ -62,8 +62,8 @@ class StockDocumentGoodsBlock extends ConsumerWidget {
               title: Text(
                 l10n.stockGoodsRow(
                   items[r.itemId]?.name ?? r.itemId,
-                  l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(r.enteredQuantity), r.enteredUnit),
-                  l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(r.quantity), items[r.itemId]?.unit ?? ''),
+                  stockQuantityShown(context, r.enteredQuantity, r.enteredUnit),
+                  stockQuantityShown(context, r.quantity, items[r.itemId]?.unit ?? ''),
                 ),
               ),
               trailing: const Icon(Icons.chevron_right),

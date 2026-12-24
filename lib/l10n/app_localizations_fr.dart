@@ -44737,6 +44737,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportBadgesTitle => 'Badges des membres';
 
   @override
+  String reportBandErrorLiquid(String place) {
+    return 'La variable ou la condition « $place » n’est pas correcte.';
+  }
+
+  @override
   String get reportBusinessDesignNotPrinted =>
       'La mise en page propre à l\'entreprise n\'a pas pu être imprimée ; une autre a été utilisée.';
 
@@ -44784,6 +44789,24 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportCoversVat =>
       'Les déclarations de TVA de chaque période, préparées à partir des factures émises.';
+
+  @override
+  String reportDesignCannotPrint(
+    String document,
+    String language,
+    String cause,
+  ) {
+    return 'Non enregistré. $document ($language) ne peut pas être imprimé. $cause';
+  }
+
+  @override
+  String reportDesignCauseIn(String place, String cause) {
+    return '$place : $cause';
+  }
+
+  @override
+  String get reportDesignCauseUnknown =>
+      'Ce modèle ne permet pas de composer la page.';
 
   @override
   String get reportDesignEmpty => 'Bande vide — ajoutez un élément ci-dessous.';
@@ -44839,6 +44862,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Maquette importée. Enregistrez pour la conserver.';
 
   @override
+  String get reportDesignNotSaved =>
+      'Non enregistré. Vos modifications sont toujours ouvertes ici. Réessayez.';
+
+  @override
   String get reportDesignNoticeEmptied =>
       'Toutes les bandes sont vides. Le document s’imprime comme s’il n’avait pas de modèle propre.';
 
@@ -44861,6 +44888,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportDesignNoticeStandard =>
       'Ceci est le modèle standard. Votre première modification en fait le vôtre.';
+
+  @override
+  String get reportDesignPlaceBody => 'Corps';
+
+  @override
+  String get reportDesignPlaceFooter => 'Pied de page';
+
+  @override
+  String get reportDesignPlaceHeader => 'En-tête';
+
+  @override
+  String get reportDesignPlaceStrip => 'Bandeau de la page 2';
 
   @override
   String get reportDesignerDesign => 'Conception';
@@ -56975,7 +57014,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockEmpty => 'Rien n’est encore en stock.';
 
   @override
+  String get stockEmptyCount => 'Saisir ce qui est sur vos étagères';
+
+  @override
   String get stockEmptyFiltered => 'Rien ne correspond à ces filtres.';
+
+  @override
+  String get stockEmptyOrder => 'Nouveau bon de commande';
 
   @override
   String get stockEnteredLabel => 'Saisi';
@@ -57099,9 +57144,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockItemAttentionLow => 'Stock bas';
-
-  @override
-  String get stockItemAttentionNoPlace => 'Sans emplacement';
 
   @override
   String get stockItemAttentionNoPrice => 'Sans prix';
@@ -57253,14 +57295,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockItemsEmpty =>
-      'Aucun article pour l’instant. Un article est un service que vous tenez en stock : choisissez Ajouter un article.';
+      'Aucun article pour l’instant. Ajoutez ce que vous vendez ou tenez en stock.';
 
   @override
   String get stockItemsIntro =>
       'Les articles que l\'entreprise tient et vend : les réglages, les variantes et les articles fournisseur de chacun.';
 
   @override
-  String get stockItemsSelectHint => 'Sélectionnez un article pour agir dessus';
+  String get stockItemsSelectHint => 'Cochez un article pour agir dessus';
 
   @override
   String get stockItemsTitle => 'Articles';
@@ -57484,7 +57526,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockMovementTitle => 'Mouvement';
 
   @override
-  String get stockMovementsEmpty => 'Aucun mouvement pour l’instant.';
+  String get stockMovementsEmpty =>
+      'Chaque livraison, transfert, vente et correction de vos marchandises apparaîtra ici.';
 
   @override
   String get stockNoLot => 'Sans lot';
@@ -57506,7 +57549,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockPlaceEditTitle => 'Emplacement';
 
   @override
-  String get stockPlaceInTransit => 'En transit';
+  String get stockPlaceInTransit => 'En route';
 
   @override
   String get stockPlaceKind => 'Type d’emplacement';
@@ -57519,6 +57562,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockPlaceKindBin => 'Bac';
+
+  @override
+  String get stockPlaceKindOther => 'Autre type d’emplacement';
 
   @override
   String get stockPlaceKindShelf => 'Étagère';
@@ -58199,7 +58245,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockRegistryMore => 'Afficher plus';
 
   @override
-  String get stockRegistryNoHome => 'pas d’emplacement de rangement';
+  String get stockRegistryNoHome => 'Pas d’emplacement de rangement';
 
   @override
   String stockRegistryOnHand(String quantity) {

@@ -68501,6 +68501,12 @@ abstract class AppLocalizations {
   /// **'Member badges'**
   String get reportBadgesTitle;
 
+  /// Why a band of a design cannot be filled, after the name of the band: {place} is the placeholder or condition at fault
+  ///
+  /// In en, this message translates to:
+  /// **'The placeholder or condition \"{place}\" is not correct.'**
+  String reportBandErrorLiquid(String place);
+
   /// The same notice to someone who may not design: a fact about the business, without a button.
   ///
   /// In en, this message translates to:
@@ -68584,6 +68590,28 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The VAT returns of each period, prepared from the issued invoices.'**
   String get reportCoversVat;
+
+  /// Refusal of Save in the report editor: {document} is the document, {language} the language of its design, {cause} the sentence that names the place and the reason
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved. {document} ({language}) cannot be printed. {cause}'**
+  String reportDesignCannotPrint(
+    String document,
+    String language,
+    String cause,
+  );
+
+  /// Where a band of a design is at fault: {place} is the band, {cause} the reason as a sentence
+  ///
+  /// In en, this message translates to:
+  /// **'{place}: {cause}'**
+  String reportDesignCauseIn(String place, String cause);
+
+  /// Reason why a design cannot be printed when no place in it is known
+  ///
+  /// In en, this message translates to:
+  /// **'The page cannot be built from this design.'**
+  String get reportDesignCauseUnknown;
 
   /// True WYSIWYG design surface (#498)
   ///
@@ -68669,6 +68697,12 @@ abstract class AppLocalizations {
   /// **'Design imported. Save to keep it.'**
   String get reportDesignImported;
 
+  /// Said when Save in the report editor failed for a reason the app does not know: nothing was stored, the draft is still on the page
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved. Your changes are still open here. Try again.'**
+  String get reportDesignNotSaved;
+
   /// Report editor, when every band of the open document was emptied
   ///
   /// In en, this message translates to:
@@ -68704,6 +68738,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This is the standard design. Your first change makes it your own.'**
   String get reportDesignNoticeStandard;
+
+  /// The body band, as the place of a fault in a design
+  ///
+  /// In en, this message translates to:
+  /// **'Body'**
+  String get reportDesignPlaceBody;
+
+  /// The footer band, as the place of a fault in a design
+  ///
+  /// In en, this message translates to:
+  /// **'Footer'**
+  String get reportDesignPlaceFooter;
+
+  /// The header band, as the place of a fault in a design
+  ///
+  /// In en, this message translates to:
+  /// **'Header'**
+  String get reportDesignPlaceHeader;
+
+  /// The strip at the top of every page after the first, as the place of a fault in a design
+  ///
+  /// In en, this message translates to:
+  /// **'Strip of page 2'**
+  String get reportDesignPlaceStrip;
 
   /// Report page designer: the editable-fields mode (#548)
   ///
@@ -86985,11 +87043,23 @@ abstract class AppLocalizations {
   /// **'Nothing is in stock yet.'**
   String get stockEmpty;
 
+  /// Empty stock page: opens a new count, the way goods come in that lie on the shelf without a purchase
+  ///
+  /// In en, this message translates to:
+  /// **'Enter what is on your shelves'**
+  String get stockEmptyCount;
+
   /// #4161 empty result under filters
   ///
   /// In en, this message translates to:
   /// **'Nothing matches these filters.'**
   String get stockEmptyFiltered;
+
+  /// Empty stock page: opens a new order to a supplier
+  ///
+  /// In en, this message translates to:
+  /// **'New purchase order'**
+  String get stockEmptyOrder;
 
   /// #4161 the quantity and unit as entered
   ///
@@ -87200,12 +87270,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Low stock'**
   String get stockItemAttentionLow;
-
-  /// #4480 Stock items: the badge on an item's row and page for something the item needs
-  ///
-  /// In en, this message translates to:
-  /// **'No place'**
-  String get stockItemAttentionNoPlace;
 
   /// #4480 Stock items: the badge on an item's row and page for something the item needs
   ///
@@ -87480,7 +87544,7 @@ abstract class AppLocalizations {
   /// the stock pages and group (#4299)
   ///
   /// In en, this message translates to:
-  /// **'No items yet. An item is a service you keep in stock: choose Add an item.'**
+  /// **'No items yet. Add what you sell or keep in stock.'**
   String get stockItemsEmpty;
 
   /// the stock pages and group (#4299)
@@ -87492,7 +87556,7 @@ abstract class AppLocalizations {
   /// #4483 the desk's toolbar above the items grid while no row is selected: how to act on an item
   ///
   /// In en, this message translates to:
-  /// **'Select an item to act on it'**
+  /// **'Tick an item to act on it'**
   String get stockItemsSelectHint;
 
   /// the stock pages and group (#4299)
@@ -87864,7 +87928,7 @@ abstract class AppLocalizations {
   /// #4161 no movements
   ///
   /// In en, this message translates to:
-  /// **'No movements yet.'**
+  /// **'Every delivery, transfer, sale and correction of your goods will stand here.'**
   String get stockMovementsEmpty;
 
   /// #4161 an on-hand row with no lot
@@ -87906,7 +87970,7 @@ abstract class AppLocalizations {
   /// #4812 a place of the server or the road, as the stock lists name it
   ///
   /// In en, this message translates to:
-  /// **'In transit'**
+  /// **'On the way'**
   String get stockPlaceInTransit;
 
   /// #4169 the stock editors: a label or message
@@ -87932,6 +87996,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bin'**
   String get stockPlaceKindBin;
+
+  /// The kind of a storage place that this version of the app does not know, in the list of places
+  ///
+  /// In en, this message translates to:
+  /// **'Another kind of place'**
+  String get stockPlaceKindOther;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -88950,7 +89020,7 @@ abstract class AppLocalizations {
   /// #4293 the registry of the stock: a label or a message
   ///
   /// In en, this message translates to:
-  /// **'no home place'**
+  /// **'No home place'**
   String get stockRegistryNoHome;
 
   /// #4293 the registry of the stock: a label or a message

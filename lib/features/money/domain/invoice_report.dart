@@ -32,6 +32,7 @@
 // what stays here is the LIQUID expansion, the invoice placeholder defaults
 // and the report-kind policy. This file re-exports the neutral names so the
 // in-repository callers keep working.
+import 'package:deskilo_document_model/layout_units.dart';
 import 'package:deskilo_document_model/markup_guard.dart';
 import 'package:deskilo_document_model/report_blocks.dart';
 
@@ -77,17 +78,8 @@ RenderedReport? renderReportBands({
 }) {
   if (!bands.hasBands) return null;
   try {
-    // #875 — seed every known placeholder first. An absent one must
-    // be EMPTY, not nil, or `{% if x != "" %}` passes and the band
-    // prints a bare label. The caller's data always wins.
-    // A value is never markup: a customer called "A | B" is no table row.
-    final seeded = mapReportTexts({
-      ...InvoicePdfTemplate.placeholderDefaults,
-      ...data,
-    }, guardMarkup)! as Map<String, Object?>;
-    List<ReportBlock> band(String source) => parseReportMarkup(
-          boundedTemplate(source)(Map.of(seeded)),
-        );
+    final fields = _fieldsOf(data);
+    List<ReportBlock> band(String source) => _printedBand(source, fields);
     return RenderedReport(
       header: band(bands.header),
       body: band(bands.body),
@@ -95,33 +87,60 @@ RenderedReport? renderReportBands({
       continuation: band(bands.continuation),
     );
   } on Object catch (e, st) {
+    // The type alone: the words of the engine may quote what the document says.
     TraceLogger.instance.warn(
         'money', 'report bands failed — using the built-in layout',
-        error: e, stackTrace: st);
+        error: e.runtimeType, stackTrace: st);
     return null;
   }
 }
 
-/// #822 — WHY a band set fails, for the designer to show: the band
-/// and the template engine's own message. Null when every band renders.
-/// The renderers keep their null-on-failure contract; this is the
-/// diagnosis beside it.
-String? reportBandsError({
+/// What the bands of a document read: [data], and every known field that is missing in it as an empty one.
+Map<String, Object?> _fieldsOf(Map<String, Object?> data) {
+  // An absent field must be EMPTY, not nil, or `{% if x != "" %}` passes and
+  // the band prints a bare label. The caller's data always wins.
+  // A value is never markup: a customer called "A | B" is no table row.
+  return mapReportTexts({
+    ...InvoicePdfTemplate.placeholderDefaults,
+    ...data,
+  }, guardMarkup)! as Map<String, Object?>;
+}
+
+/// The blocks the band [source] prints with [fields]; throws what the template engine throws.
+List<ReportBlock> _printedBand(String source, Map<String, Object?> fields) =>
+    parseReportMarkup(boundedTemplate(source)(Map.of(fields)));
+
+/// The parts of a document a design writes: the three bands of the page and the strip at the top of page 2.
+enum ReportBandPart { header, body, footer, continuation }
+
+/// A mistake in a design: the [band] it is in, and why it cannot be filled, with the placeholder at fault as the place.
+/// The band is no word a person reads; the designer says its name.
+typedef ReportBandFault = ({ReportBandPart band, LayoutException refusal});
+
+/// Why [renderReportBands] answers null for [bands] with [data], for the designer to show. Null when every band renders.
+/// It fills the bands as the renderer does, so that a field without a value is no mistake here and none there.
+ReportBandFault? reportBandsError({
   required ReportBands bands,
   required Map<String, Object?> data,
 }) {
-  for (final (name, source) in [
-    ('header', bands.header),
-    ('body', bands.body),
-    ('footer', bands.footer),
-    ('continuation', bands.continuation),
+  final fields = _fieldsOf(data);
+  for (final (band, source) in [
+    (ReportBandPart.header, bands.header),
+    (ReportBandPart.body, bands.body),
+    (ReportBandPart.footer, bands.footer),
+    (ReportBandPart.continuation, bands.continuation),
   ]) {
     try {
-      boundedTemplate(source)(Map.of(data));
+      _printedBand(source, fields);
     } on Object catch (e, st) {
-      TraceLogger.instance.warn('money', 'report band $name failed',
-          error: e, stackTrace: st);
-      return '$name: $e';
+      final refusal = e is LayoutException
+          ? e
+          : LayoutException(LayoutError.liquid, '$e',
+              place: brokenTagOf(source, fields) ?? layoutExcerpt(source), cause: e, stackTrace: st);
+      // The place is the design's own text. Of the engine's fault only its kind is named: its words may quote what the document says.
+      TraceLogger.instance.warn('money', 'report band ${band.name} failed at ${refusal.place}',
+          error: e.runtimeType, stackTrace: refusal.stackTrace ?? st);
+      return (band: band, refusal: refusal);
     }
   }
   return null;

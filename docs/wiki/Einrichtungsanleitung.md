@@ -792,7 +792,7 @@ Sie verkaufen Waren oder führen ein Lager und möchten wissen, wo Artikel, Orte
 
 | # | Tun Sie das | Wo es danach zu finden ist |
 |---|---|---|
-| 1 | Schalten Sie **Lager: Artikel, Orte, Lieferungen, Bewegungen** ein (unter **Leistungen**). | Im Menü erscheint eine Gruppe **Lager**: Lager, Bewegungen, Umlagerungen und Artikel sofort, Orte und Lagereinstellungen unter **Einrichtung**. |
+| 1 | Schalten Sie **Lager: Artikel, Orte, Lieferungen, Bewegungen** ein (unter **Leistungen**). | Im Menü erscheint eine Gruppe **Lager**: Lager (mit dem Reiter Bewegungen), Umlagerungen und Artikel sofort, Orte und Lagereinstellungen unter **Einrichtung**. |
 | 2 | Legen Sie Ihren ersten Ort an: **Lager → Einrichtung → Orte → Ort hinzufügen** (zum Beispiel das Hauptlager, dann die Regale darin). | **Lager → Einrichtung → Orte** |
 | 3 | Legen Sie Ihren ersten Artikel an: **Lager → Artikel → Artikel hinzufügen**. Ein Artikel ist eine Leistung, die Sie im Lager führen: Wählen Sie sie, und ihre Lagereinstellungen öffnen sich mit eingeschalteter Einstellung (Einheit, Verpackungseinheiten, Codes). Legen Sie die Leistung zuerst unter **Leistungen** an, falls sie fehlt. | **Lager → Artikel** |
 | 4 | Schalten Sie **Einkäufe** und **Bei Lieferanten bestellen** ein, um Ware zu bestellen, dann **Wareneingang ins Lager**, um eine Lieferung aus ihrer Bestellung einzulagern. | **Einkauf & Lieferanten → Bestellungen**, dann **Lieferung erfassen** |
@@ -2041,6 +2041,10 @@ Sie möchten einen Brief, der nach Ihnen aussieht, ohne eine Auszeichnungssprach
 Ein Dokument ist eine Seite aus mehreren Streifen, in der App **Bänder** genannt. Der *Kopf* trägt Ihren Briefkopf und den Empfänger. Der *Rumpf* trägt die Zeilen. Der *Fortsetzungsstreifen* beginnt auf Seite zwei, und der *Fuß* wiederholt sich auf jeder Seite mit Ihren Zahlungsbedingungen und rechtlichen Angaben. Sie bearbeiten sie unter **Entwurf** und prüfen sie in der **Vorschau**; **Markup** zeigt dieselben Bänder als Text für den Tag, an dem Sie das brauchen.
 
 Der Designer öffnet mit dem, was heute gedruckt wird. Ein Dokument, das niemand gestaltet hat, zeigt die Standardgestaltung, und eine Zeile darüber sagt es. Ihre erste Änderung kommt zu dieser Gestaltung hinzu und macht sie zu Ihrer eigenen; bis dahin wird nichts gespeichert. Eine Sprache ohne eigene Gestaltung zeigt ebenso die der Standardsprache, eine Proforma die der Rechnung. Wo der Standardbrief ein Dokument druckt, ersetzt Ihre erste Änderung den Brief. **Auf Standard zurücksetzen** nimmt Ihre eigene Gestaltung wieder weg: Das Dokument kehrt zum Standard zurück, eine Sprache zur Standardsprache. Gefragt wird nur, wenn Sie etwas Eigenes verlieren würden, und Rückgängig holt es zurück.
+
+Zwei Personen können gleichzeitig an den Gestaltungen arbeiten. Speichern ändert nur, was Sie geändert haben: Was jemand anderes gespeichert hat, während Ihre Seite offen war, bleibt. Haben beide dasselbe Dokument in derselben Sprache geändert, gilt, was zuletzt gespeichert wurde. Lassen sich die gespeicherten Gestaltungen nicht lesen, wird nichts gespeichert, und Ihre Arbeit bleibt auf der Seite offen.
+
+Bevor etwas gespeichert wird, druckt Speichern jede Gestaltung, die Sie geändert haben, zur Probe: mit Ihrem neuesten Dokument dieser Art, wenn es eines gibt, mit einem Beispiel, in dem jedes Feld gefüllt ist, und ohne Daten. Lässt sich eine nicht drucken, wird nichts gespeichert. Die Meldung nennt das Dokument, die Sprache, die Stelle und die Ursache, und der Designer öffnet dieses Dokument. Eine Gestaltung, die Sie nicht geändert haben, wird nicht geprüft und hält Sie nie auf. Bilder gehören nicht zur Probe.
 
 | Baustein | Was er Ihnen bringt | Wählen Sie ihn, wenn |
 |---|---|---|

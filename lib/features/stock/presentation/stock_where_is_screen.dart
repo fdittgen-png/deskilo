@@ -129,13 +129,13 @@ class _Words {
 }
 
 /// #5225 -- a quantity with its unit, in the reader's words ("6 pieces", "2.5 kg").
-String _quantity(BuildContext context, ExactQuantity q, String unit) => stockQuantityText(context.l10n, q, appFormatOf(context).shownQuantity(q), unit);
+String _quantity(BuildContext context, ExactQuantity q, String unit) => stockQuantityShown(context, q, unit);
 
 String _what(BuildContext context, WhereIsPlace p) {
   final l10n = context.l10n;
   return [
     if (p.variantLabel != null) p.variantLabel!,
-    if (p.lotCode == null || p.lotId == null) l10n.stockNoLot else l10n.stockLotLabel(p.lotCode!),
+    if (p.lotId != null && p.lotCode != null) l10n.stockLotLabel(p.lotCode!),
   ].join(' \u00b7 ');
 }
 

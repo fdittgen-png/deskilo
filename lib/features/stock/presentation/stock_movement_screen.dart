@@ -110,12 +110,12 @@ class _Detail extends ConsumerWidget {
         row(
           'stored',
           l10n.stockStoredLabel,
-          l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(m.quantity), stockUnitWord(l10n, m.unit)),
+          stockQuantityShown(context, m.quantity, m.unit),
         ),
         row(
           'entered',
           l10n.stockEnteredLabel,
-          l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(m.enteredQuantity), stockUnitWord(l10n, m.enteredUnit)),
+          stockQuantityShown(context, m.enteredQuantity, m.enteredUnit),
         ),
         row('when', l10n.stockWhenLabel, day),
         row('reason', l10n.creditMoveReasonLabel, stockMoveReasonText(l10n, m.reason)),

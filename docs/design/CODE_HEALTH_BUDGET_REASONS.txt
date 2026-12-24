@@ -20,7 +20,6 @@ genericError lib/features/money/presentation/invoice_einvoice_actions.dart // #2
 genericError lib/features/money/presentation/invoice_followup_actions.dart // #2494 moved unchanged from invoice_actions_part1/2.dart (one library became several); the same refusals and sizes as before the split
 genericError lib/features/money/presentation/invoice_pdf_actions.dart // #2494 moved unchanged from invoice_actions_part1.dart (one library became several); the same refusals and sizes as before the split
 genericError lib/features/money/presentation/widgets/invoice_issue_runner.dart // #2585 the refusal fallback moved here unchanged from invoice_form_sheet.dart
-genericError lib/features/money/presentation/widgets/invoice_template_editor_actions.dart // #2494 moved unchanged from invoice_template_sheet_part1.dart (one library became several); the same refusals and sizes as before the split
 genericError lib/features/reservations/presentation/widgets/space_sheet_booking.dart // #2494 the space sheet's bookings moved here unchanged from space_scan_part1.dart; each refusal falls back to the same generic text
 genericError lib/features/reservations/presentation/seat_tap/blocked_seat_tap.dart // moved from reserve_seat_actions.dart (one library became several): its two seat-block calls are one helper now, so 3 uses there are 2 here
 genericError lib/features/reservations/presentation/seat_tap/my_seat_tap.dart // moved unchanged from reserve_seat_actions.dart (one library became several); the same refusal as before the split

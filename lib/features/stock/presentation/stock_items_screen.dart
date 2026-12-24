@@ -35,6 +35,7 @@ import '../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/kit/records_table_model.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart';
 import '../../workspace/domain/workspace_feature.dart';
@@ -52,6 +53,7 @@ import 'stock_item_actions.dart';
 import 'stock_item_add.dart';
 import 'stock_item_card.dart';
 import 'stock_item_page.dart';
+import 'stock_item_price.dart';
 import 'stock_items_grid.dart';
 import 'stock_items_toolbar.dart';
 import 'stock_read_failed.dart';
@@ -113,10 +115,12 @@ class _Items extends ConsumerStatefulWidget {
 class _ItemsState extends ConsumerState<_Items> {
   final _search = TextEditingController();
   String? _place;
+
+  /// Whether "Without a home place" was chosen; it counts only while the filter stands ([_homeless]).
   bool _noHome = false;
   String _query = '';
 
-  /// The selected row of the grid (its `StockRegistryRow.key`).
+  /// The ticked row of the grid (its `StockRegistryRow.key`).
   String? _selected;
 
   /// The grid's sort: the registry's own order (by name) until a heading is clicked.
@@ -125,8 +129,12 @@ class _ItemsState extends ConsumerState<_Items> {
   /// The rows last read under the filters: shown while a save reads them again, so the list does not blink.
   List<StockRegistryRow> _kept = const [];
 
+  /// Whether the list keeps only what has no home place: chosen, and still offered. A choice whose filter is gone, as
+  /// the second place closed, would narrow the list with nothing on the page to say so.
+  bool get _homeless => _noHome && ref.read(stockSeveralPlacesProvider(widget.workspaceId));
+
   /// #4401 -- the registry under the filters chosen, read by the one stock walk: a filter changed is another walk.
-  ({String workspaceId, String? placeId, bool noHome}) get _filter => (workspaceId: widget.workspaceId, placeId: _place, noHome: _noHome);
+  ({String workspaceId, String? placeId, bool noHome}) get _filter => (workspaceId: widget.workspaceId, placeId: _place, noHome: _homeless);
 
   StockWalkState<StockRegistryRow> get _walk => ref.read(stockRegistryWalkProvider(_filter));
 
@@ -177,7 +185,7 @@ class _ItemsState extends ConsumerState<_Items> {
     if (answer == null || !mounted) return;
     final item = answer.item;
     final place = answer.place;
-    if (answer.kind == ScannedKind.place && place != null && !_noHome) {
+    if (answer.kind == ScannedKind.place && place != null && !_homeless) {
       _setFilter(() => _place = place.id);
     } else if (item != null && item.id.isNotEmpty) {
       openRecord(context, Routes.stockItems, item.id);
@@ -190,28 +198,17 @@ class _ItemsState extends ConsumerState<_Items> {
     _kept = const [];
   });
 
-  /// The grid's selection is [key]: a click, the arrows, an item opened, or none.
-  void _choose(String? key) => setState(() => _selected = key);
+  /// Ticks [row] for the toolbar, or takes its tick away; nothing opens. The toolbar acts on one item, so the tick of
+  /// another row goes.
+  void _tick(StockRegistryRow row, {required bool on}) => setState(() => _selected = on ? row.key : null);
 
-  /// A click on a row selects it; with an item open beside the grid, the item follows the selection.
-  void _select(StockRegistryRow row) {
-    _choose(row.key);
-    final open = widget.open;
-    if (open != null && open != row.itemId) moveToRecord(context, Routes.stockItems, row.itemId);
-  }
+  /// Opens the item of [row] at its own address (beside the grid at the desk, a page of its own on a phone).
+  void _open(StockRegistryRow row) => widget.open == null
+      ? openRecord(context, Routes.stockItems, row.itemId)
+      : moveToRecord(context, Routes.stockItems, row.itemId);
 
-  /// Opens the item of [row] (beside the grid at the desk, a page of its own on a phone).
-  void _open(StockRegistryRow row) {
-    if (widget.desk) _choose(row.key);
-    widget.open == null
-        ? openRecord(context, Routes.stockItems, row.itemId)
-        : moveToRecord(context, Routes.stockItems, row.itemId);
-  }
-
-  void _clear() {
-    _choose(null);
-    if (widget.open != null) closeRecord(context, Routes.stockItems);
-  }
+  /// Takes the tick away; an item open beside the grid stays open.
+  void _clear() => setState(() => _selected = null);
 
   void _sortBy(String column) => setState(
     () => _sort = _sort.sortColumn == column
@@ -228,13 +225,15 @@ class _ItemsState extends ConsumerState<_Items> {
     child: _content(context),
   );
 
-  Widget _filters(List<StockPlaceConfig> places, String separator) => StockItemsFilters(
+  /// The search and the filters above the list; "Without a home place" only with [severalPlaces].
+  Widget _filters(List<StockPlaceConfig> places, String separator, {required bool severalPlaces}) => StockItemsFilters(
     key: const ValueKey('stock-items-filters'),
     search: _search,
     places: places,
     separator: separator,
     place: _place,
-    noHome: _noHome,
+    noHome: _homeless,
+    offersNoHome: severalPlaces,
     wide: widget.desk,
     onQuery: (v) => setState(() => _query = v),
     onSubmitted: _submitted,
@@ -252,16 +251,6 @@ class _ItemsState extends ConsumerState<_Items> {
     return rows;
   }
 
-  /// The selected row among [shown]; an item opened by its address (a scan, a link) is the grid's selection.
-  StockRegistryRow? _selectedOf(List<StockRegistryRow> shown) {
-    final open = widget.open;
-    final selected = shown.where((r) => r.key == _selected).firstOrNull;
-    if (open == null || selected?.itemId == open) return selected;
-    final opened = shown.where((r) => r.itemId == open).firstOrNull ?? selected;
-    _selected = opened?.key;
-    return opened;
-  }
-
   Widget _content(BuildContext context) {
     final l10n = context.l10n;
     final separator = ref.watch(stockAddressSeparatorProvider);
@@ -269,6 +258,8 @@ class _ItemsState extends ConsumerState<_Items> {
     final services = ref.watch(allServicesProvider).value ?? const <ServiceItem>[]; // empty-ok: no Edit of name, price and VAT then
     final mayAdd = ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageStock);
     final acts = StockItemActions(context, ref, workspaceId: widget.workspaceId, services: services);
+    // watched here, so that a second place opened or closed draws the filters and the list anew
+    final severalPlaces = ref.watch(stockSeveralPlacesProvider(widget.workspaceId));
     final walk = ref.watch(stockRegistryWalkProvider(_filter));
     if (walk.error != null) {
       return Center(
@@ -282,7 +273,7 @@ class _ItemsState extends ConsumerState<_Items> {
     }
     final rows = _rows(walk);
     final shown = [for (final r in rows) if (_matches(r, separator)) r];
-    final selected = _selectedOf(shown);
+    final selected = shown.where((r) => r.key == _selected).firstOrNull;
     final more = !walk.complete && walk.next != null
         ? TextButton(
             key: const ValueKey('stock-registry-more'),
@@ -291,10 +282,11 @@ class _ItemsState extends ConsumerState<_Items> {
           )
         : null;
     final actionsOf = acts.offer();
+    final add = mayAdd ? () => unawaited(_add()) : null;
     final list = rows.isEmpty && walk.loading
         ? const LoadingView()
         : shown.isEmpty
-        ? EmptyState(key: const ValueKey('stock-items-empty'), icon: Icons.inventory_2_outlined, title: l10n.stockItemsEmpty)
+        ? _empty(l10n, filtered: rows.isNotEmpty || _homeless || _place != null, add: add)
         : widget.desk
         ? StockItemsGrid(
             workspaceId: widget.workspaceId,
@@ -303,7 +295,8 @@ class _ItemsState extends ConsumerState<_Items> {
             selected: selected?.key,
             sort: _sort,
             onSort: _sortBy,
-            onSelect: _select,
+            onTick: _tick,
+            actionsOf: actionsOf,
             onOpen: _open,
           )
         : _cards(shown, separator, actionsOf, more);
@@ -311,7 +304,6 @@ class _ItemsState extends ConsumerState<_Items> {
       padding: AppSpacing.mdAll,
       child: Text(l10n.stockItemsIntro, style: Theme.of(context).textTheme.bodyMedium),
     );
-    final add = mayAdd ? () => unawaited(_add()) : null;
     final print = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockLabels) ? () => _printLabels(shown, selected) : null;
     if (!widget.desk) {
       return Column(
@@ -341,7 +333,7 @@ class _ItemsState extends ConsumerState<_Items> {
                   ),
                   const FormGap.small(),
                 ],
-                _filters(places, separator),
+                _filters(places, separator, severalPlaces: severalPlaces),
               ],
             ),
           ),
@@ -356,7 +348,7 @@ class _ItemsState extends ConsumerState<_Items> {
         Padding(
           padding: AppSpacing.mdH,
           child: StockItemsToolbar(
-            filters: _filters(places, separator),
+            filters: _filters(places, separator, severalPlaces: severalPlaces),
             selected: selected == null ? null : acts.nameOf(selected),
             actions: selected == null ? const [] : actionsOf(selected),
             onOpen: () => _open(selected!),
@@ -371,6 +363,30 @@ class _ItemsState extends ConsumerState<_Items> {
       ],
     );
   }
+
+  /// What a list without a row says: that the filters keep nothing, or that there is no item yet, with the button that
+  /// makes the first one ([add], null for who may not).
+  Widget _empty(AppLocalizations l10n, {required bool filtered, required VoidCallback? add}) => Center(
+    child: SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          EmptyState(
+            key: const ValueKey('stock-items-empty'),
+            icon: Icons.inventory_2_outlined,
+            title: filtered ? l10n.stockEmptyFiltered : l10n.stockItemsEmpty,
+          ),
+          if (add != null && !filtered)
+            FilledButton.icon(
+              key: const ValueKey('stock-items-empty-add'),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.stockItemAddButton),
+              onPressed: add,
+            ),
+        ],
+      ),
+    ),
+  );
 
   /// #4523 -- Print labels of the items [shown], the [selected] one ticked.
   void _printLabels(List<StockRegistryRow> shown, StockRegistryRow? selected) => unawaited(
@@ -390,6 +406,8 @@ class _ItemsState extends ConsumerState<_Items> {
     Widget? more,
   ) {
     final low = ref.watch(stockLowKeysProvider(widget.workspaceId));
+    final prices = StockItemPrices.watch(ref);
+    final several = ref.watch(stockSeveralPlacesProvider(widget.workspaceId));
     return ListView.separated(
       key: const ValueKey('stock-items-list'),
       padding: AppSpacing.mdAll,
@@ -401,7 +419,8 @@ class _ItemsState extends ConsumerState<_Items> {
         return StockItemCard(
           row: r,
           attention: stockAttentionOf(r, low),
-          separator: separator,
+          price: prices.sentence(context, r),
+          home: stockItemHome(context, r, separator, several: several),
           actions: actionsOf(r),
           onOpen: () => _open(r),
         );
