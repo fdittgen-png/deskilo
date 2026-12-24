@@ -39282,6 +39282,64 @@
   "@linkedDetailsYours": {
     "description": "Column: what this business has on the record."
   },
+  "linkedWriteAbout": "{document}:",
+  "@linkedWriteAbout": {
+    "description": "The first words of a message about a document, for instance Invoice 2026-012; the person writes on behind it.",
+    "placeholders": {
+      "document": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedWriteDoor": "Write",
+  "@linkedWriteDoor": {
+    "description": "The door to write a message to the linked business while its name is hidden, and the title of that task."
+  },
+  "linkedWriteEmpty": "Please write a message first.",
+  "@linkedWriteEmpty": {
+    "description": "Send was pressed while nothing was written."
+  },
+  "linkedWriteEnded": "The link with this business has ended. Nothing was sent.",
+  "@linkedWriteEnded": {
+    "description": "The message was refused: the link is no longer confirmed."
+  },
+  "linkedWriteFailed": "The message was not sent.",
+  "@linkedWriteFailed": {
+    "description": "Sending failed for a reason the app does not know; the sentence that the cause is not known follows."
+  },
+  "linkedWriteField": "Your message",
+  "@linkedWriteField": {
+    "description": "The one field of the task that writes to a linked business."
+  },
+  "linkedWriteLeft": "The person who agreed to the link has left this business. Nothing was sent.",
+  "@linkedWriteLeft": {
+    "description": "The message was refused: whoever confirmed the link is no longer a member there."
+  },
+  "linkedWriteLimit": "You have sent many messages in a short time. Nothing was sent. Please try again later.",
+  "@linkedWriteLimit": {
+    "description": "The message was refused: too many messages."
+  },
+  "linkedWriteMaybeSent": "No answer came. Your message may have arrived. Please look in your messages before you send it again.",
+  "@linkedWriteMaybeSent": {
+    "description": "Sending got no answer, so it is not known whether the message was sent."
+  },
+  "linkedWriteSend": "Send",
+  "@linkedWriteSend": {
+    "description": "Sends the message to the linked business."
+  },
+  "linkedWriteTo": "Write to {business}",
+  "@linkedWriteTo": {
+    "description": "The button and the title of the task that writes to the linked business.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedWriteUnreachable": "This person cannot be written to. Nothing was sent.",
+  "@linkedWriteUnreachable": {
+    "description": "The message was refused: one of the two blocked the other, or the person lets nobody write."
+  },
   "listCoversSeats": "{count, plural, one{1 seat} other{{count} seats}}",
   "@listCoversSeats": {
     "description": "#1825 — what a whole-space reservation includes: its seats",

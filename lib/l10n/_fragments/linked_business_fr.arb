@@ -44,5 +44,17 @@
   "linkedDetailsUnread": "Ses propres données n’ont pas pu être lues.",
   "linkedDetailsChanged": "Ce fournisseur a été modifié entre-temps. Comparez à nouveau les données.",
   "linkedDetailsTaxTaken": "Un autre de vos fournisseurs a déjà ce numéro fiscal.",
-  "linkedDetailsNotSaved": "Les données n’ont pas été enregistrées."
+  "linkedDetailsNotSaved": "Les données n’ont pas été enregistrées.",
+  "linkedWriteDoor": "Écrire",
+  "linkedWriteTo": "Écrire à {business}",
+  "linkedWriteAbout": "{document} :",
+  "linkedWriteField": "Votre message",
+  "linkedWriteSend": "Envoyer",
+  "linkedWriteEmpty": "Veuillez d’abord écrire un message.",
+  "linkedWriteEnded": "Le lien avec cette entreprise a pris fin. Rien n’a été envoyé.",
+  "linkedWriteLeft": "La personne qui a accepté le lien ne fait plus partie de cette entreprise. Rien n’a été envoyé.",
+  "linkedWriteUnreachable": "Vous ne pouvez pas écrire à cette personne. Rien n’a été envoyé.",
+  "linkedWriteLimit": "Vous avez envoyé beaucoup de messages en peu de temps. Rien n’a été envoyé. Veuillez réessayer plus tard.",
+  "linkedWriteMaybeSent": "Aucune réponse n’est arrivée. Votre message est peut-être parvenu. Veuillez regarder dans vos messages avant de l’envoyer à nouveau.",
+  "linkedWriteFailed": "Le message n’a pas été envoyé."
 }

@@ -60,7 +60,11 @@ void main() {
 
     final pair = demoBusinessLinks(fixture);
     expect((await pair.card(made.linkId!)).legalName, 'Kessler Conseil');
-    expect(await pair.write(made.linkId!, 'About invoice 12'), isNotEmpty);
+    final conversation = await pair.write(made.linkId!, 'About invoice 12');
+    expect(await pair.write(made.linkId!, 'And invoice 13'), conversation);
+    // the conversation opens from the person's messages, once, under the name of the business
+    final listed = fixture.messenger.inboxRows.where((r) => r['context_id'] == conversation);
+    expect(listed.single['title'], 'Kessler Conseil');
 
     final told = answers(id).single;
     expect((told.workspaceId, told.payload['answer']), (demoFreelancerSpaceId, 'confirmed'));

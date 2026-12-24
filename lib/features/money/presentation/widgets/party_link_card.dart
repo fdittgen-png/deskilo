@@ -24,12 +24,14 @@ import '../../../../core/ui/form_commit_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../application/supplier_commands.dart';
+import '../../domain/business_link.dart' show NewLinkedRecordKind;
 import '../../domain/linked_details.dart';
 import '../../domain/party_link.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/supplier_providers.dart';
 import 'billing_party_link_texts.dart';
 import 'linked_business_details.dart';
+import 'linked_business_write.dart';
 
 /// Where [live] stands, in words; the business has an invented name while the app is being filmed.
 String _liveText(BuildContext context, WidgetRef ref, PartyLink live) => liveLinkText(
@@ -121,6 +123,13 @@ class PartyLinkCard extends ConsumerWidget {
               mine: supplierDetails(mine),
               region: mine.subdivision,
               onUse: (taken) => _useTheirs(context, ref, mine, taken),
+            ),
+          ),
+        if (kind == PartyLinkKind.supplier)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: AppSpacing.md, end: AppSpacing.md, bottom: AppSpacing.sm),
+            child: LinkedWriteButton(
+              party: (workspaceId: workspaceId, kind: NewLinkedRecordKind.supplier, recordId: subjectId),
             ),
           ),
       ]),

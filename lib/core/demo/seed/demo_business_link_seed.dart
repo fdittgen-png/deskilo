@@ -38,7 +38,7 @@ FakeBusinessLinkRepository _wire(DemoFixture fixture) {
       return false;
     },
     mayPurchase: (id) => demoHoldsRight(fixture, id, 'managePurchases'),
-    send: (id, body) => fixture.messenger.sendAccountMessage('demo-business-$id', body),
+    send: (id, body) => _writeTo(fixture, id, body),
   );
   customerLinks
     ..mirrorOf = links.mirrorCustomer
@@ -136,4 +136,23 @@ BusinessCard _cardOf(DemoFixture fixture, String id) {
 Future<FakeAsker?> _whoAsks(DemoFixture fixture, String id) async {
   final me = (await fixture.workspaces.fetchMyMembers()).where((m) => m.workspaceId == id).firstOrNull;
   return me == null ? null : (memberId: me.id, admin: me.isAdmin || me.isOwner);
+}
+
+/// Writes [body] to the person of the business [id] who agreed to the link. A first message opens the conversation, which
+/// then stands among the person's messages under the name of that business.
+Future<String> _writeTo(DemoFixture fixture, String id, String body) {
+  final person = 'demo-business-$id';
+  final rows = fixture.messenger.inboxRows;
+  if (!rows.any((r) => r['peer_id'] == person)) {
+    rows.add({
+      'context_kind': 'account',
+      'context_id': person,
+      'title': _cardOf(fixture, id).legalName,
+      'last_body': body,
+      'last_at': DateTime.now().toUtc().toIso8601String(),
+      'unread': 0,
+      'peer_id': person,
+    });
+  }
+  return fixture.messenger.sendAccountMessage(person, body);
 }

@@ -23,12 +23,14 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/purchase_order_commands.dart';
 import '../../application/receivables.dart' show InvoiceStatusKind;
+import '../../domain/business_link.dart';
 import '../../domain/purchase.dart';
 import '../../domain/purchase_order.dart';
 import '../../domain/seller_address.dart';
@@ -38,6 +40,7 @@ import '../invoicing/invoicing_words.dart' show statusToneOf;
 import '../orders/close_rest_sheet.dart';
 import '../purchase_order_print.dart';
 import '../screens/money_view_data.dart';
+import 'linked_business_write.dart';
 import 'purchase_labels.dart';
 import 'purchase_order_receipt_actions.dart';
 import 'purchase_order_send_actions.dart';
@@ -114,10 +117,25 @@ class PurchaseOrderRecord extends ConsumerWidget {
       final o? => purchaseOrderHeading(context.l10n, appFormatOf(context), o),
       null => context.l10n.purchaseOrdersTitle,
     };
+    final more = [
+      if ((workspace, order) case (final w?, final o?))
+        ...linkedWriteEntries(context, ref, (
+          workspaceId: w.id,
+          kind: NewLinkedRecordKind.supplier,
+          recordId: o.supplierId,
+        ), title),
+    ];
+    final actions = [if (more.isNotEmpty) PageMoreMenu(key: const ValueKey('purchase-order-more'), entries: more)];
     return Scaffold(
       appBar: switch (onClose) {
-        final close? => recordPaneBar(context, title: title, onClose: close, closeKey: const ValueKey('purchase-order-close')),
-        null => pageBar(context, title: title),
+        final close? => recordPaneBar(
+          context,
+          title: title,
+          onClose: close,
+          closeKey: const ValueKey('purchase-order-close'),
+          actions: actions,
+        ),
+        null => pageBar(context, title: title, actions: actions),
       },
       body: switch ((workspace, order, orders)) {
         (final w?, final o?, _) => ListView(

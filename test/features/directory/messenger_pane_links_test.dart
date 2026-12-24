@@ -14,6 +14,7 @@ import 'package:deskilo/app/routes/me_adapters.dart';
 import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:deskilo/core/backend/connected_installations.dart';
 import 'package:deskilo/core/backend/context_client_providers.dart';
+import 'package:deskilo/core/navigation/conversation_address.dart';
 import 'package:deskilo/features/directory/domain/conversation_delivery.dart';
 import 'package:deskilo/features/directory/domain/conversation_link.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
@@ -375,6 +376,19 @@ void main() {
       );
       expect(_key('context-thread'), findsOneWidget);
       expect(home.reads, ['c-ana']);
+    });
+
+    testWidgets('a link to a conversation made since the inbox was read reads it again and opens it', (tester) async {
+      await _pump(tester, home: home, workspace: workspace, personalShell: false);
+      const made = 'c-zoe';
+      home.inboxRows.add(_row(MessageContextKind.account, made, 'Zoe', peer: 'zoe'));
+      final link = Uri.parse(accountConversationAddress(made)).queryParameters[ConversationLink.parameter]!;
+      GoRouter.of(tester.element(find.byType(MeMessagesTab)))
+          .go('/?${ConversationLink.parameter}=${Uri.encodeComponent(link)}');
+      await _settle(tester);
+      expect(find.text(_en.conversationLinkRefused), findsNothing);
+      expect(_key('context-thread'), findsOneWidget);
+      expect(home.reads, [made]);
     });
 
     testWidgets('a link no source lists says so and opens nothing', (

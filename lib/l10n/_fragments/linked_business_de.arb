@@ -44,5 +44,17 @@
   "linkedDetailsUnread": "Die eigenen Angaben des Unternehmens konnten nicht gelesen werden.",
   "linkedDetailsChanged": "Dieser Lieferant wurde inzwischen geändert. Vergleichen Sie die Angaben erneut.",
   "linkedDetailsTaxTaken": "Ein anderer Ihrer Lieferanten hat bereits diese Steuernummer.",
-  "linkedDetailsNotSaved": "Die Angaben wurden nicht gespeichert."
+  "linkedDetailsNotSaved": "Die Angaben wurden nicht gespeichert.",
+  "linkedWriteDoor": "Schreiben",
+  "linkedWriteTo": "An {business} schreiben",
+  "linkedWriteAbout": "{document}:",
+  "linkedWriteField": "Ihre Nachricht",
+  "linkedWriteSend": "Senden",
+  "linkedWriteEmpty": "Bitte schreiben Sie zuerst eine Nachricht.",
+  "linkedWriteEnded": "Die Verknüpfung mit diesem Unternehmen ist beendet. Es wurde nichts gesendet.",
+  "linkedWriteLeft": "Die Person, die der Verknüpfung zugestimmt hat, gehört nicht mehr zu diesem Unternehmen. Es wurde nichts gesendet.",
+  "linkedWriteUnreachable": "Dieser Person können Sie nicht schreiben. Es wurde nichts gesendet.",
+  "linkedWriteLimit": "Sie haben in kurzer Zeit viele Nachrichten gesendet. Es wurde nichts gesendet. Bitte versuchen Sie es später erneut.",
+  "linkedWriteMaybeSent": "Es kam keine Antwort. Ihre Nachricht ist vielleicht angekommen. Bitte sehen Sie in Ihren Nachrichten nach, bevor Sie sie erneut senden.",
+  "linkedWriteFailed": "Die Nachricht wurde nicht gesendet."
 }

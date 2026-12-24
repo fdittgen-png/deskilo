@@ -44,5 +44,17 @@
   "linkedDetailsUnread": "No se han podido leer sus propios datos.",
   "linkedDetailsChanged": "Este proveedor se ha modificado entretanto. Compare los datos de nuevo.",
   "linkedDetailsTaxTaken": "Otro de sus proveedores ya tiene este número fiscal.",
-  "linkedDetailsNotSaved": "Los datos no se han guardado."
+  "linkedDetailsNotSaved": "Los datos no se han guardado.",
+  "linkedWriteDoor": "Escribir",
+  "linkedWriteTo": "Escribir a {business}",
+  "linkedWriteAbout": "{document}:",
+  "linkedWriteField": "Su mensaje",
+  "linkedWriteSend": "Enviar",
+  "linkedWriteEmpty": "Escriba primero un mensaje.",
+  "linkedWriteEnded": "El vínculo con esta empresa ha terminado. No se ha enviado nada.",
+  "linkedWriteLeft": "La persona que aceptó el vínculo ya no pertenece a esta empresa. No se ha enviado nada.",
+  "linkedWriteUnreachable": "No puede escribir a esta persona. No se ha enviado nada.",
+  "linkedWriteLimit": "Ha enviado muchos mensajes en poco tiempo. No se ha enviado nada. Inténtelo de nuevo más tarde.",
+  "linkedWriteMaybeSent": "No llegó ninguna respuesta. Es posible que su mensaje haya llegado. Mire en sus mensajes antes de enviarlo de nuevo.",
+  "linkedWriteFailed": "El mensaje no se ha enviado."
 }

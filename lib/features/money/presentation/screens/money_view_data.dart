@@ -22,6 +22,8 @@ import '../../../workspace/domain/payment_instructions.dart';
 import '../../../workspace/domain/workspace.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/business_link.dart' show NewLinkedRecordKind;
+import '../../domain/linked_write_refusal.dart';
 import '../../domain/member_account.dart';
 import '../../domain/money_tool_rights.dart';
 import '../../domain/payment_intent.dart';
@@ -156,6 +158,17 @@ class MoneyViewData {
 
   /// Whether the person may add a supplier.
   static bool mayManagePurchases(WidgetRef ref) => ref.watch(mayManagePurchasesProvider);
+
+  /// Whether the person may write to a linked customer or supplier: messages are on, and the server lets them read the link.
+  static bool mayWriteToLinked(WidgetRef ref, NewLinkedRecordKind kind) {
+    final gates = MoneyViewData.gates(ref);
+    return gates.features.contains(WorkspaceFeature.memberNotifications) &&
+        gates._holdsAny(const {messagesPermission}) &&
+        gates._holdsAny(switch (kind) {
+          NewLinkedRecordKind.customer => customerLinkReaders,
+          NewLinkedRecordKind.supplier => const {purchaseManagePermission},
+        });
+  }
 
   /// Whether the person may change the legal identity: the right its page asks at the door.
   static bool mayChangeLegalIdentity(WidgetRef ref) => ref.watch(mayChangeLegalIdentityProvider);

@@ -8,6 +8,7 @@ import 'package:deskilo/core/demo/data/fake_billing_party_links.dart';
 import 'package:deskilo/core/demo/data/fake_party_links.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
+import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_links_screen.dart';

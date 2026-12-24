@@ -238,6 +238,9 @@ abstract final class TextLimits {
   /// A message in a workspace application thread (send_workspace_application_message).
   static const int applicationMessage = 4000;
 
+  /// A message between two accounts (send_account_message).
+  static const int accountMessage = 4000;
+
   /// The comment of a decision on a workspace application (decide_workspace_application).
   static const int applicationComment = 4000;
 

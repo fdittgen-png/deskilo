@@ -45656,6 +45656,78 @@ abstract class AppLocalizations {
   /// **'Yours'**
   String get linkedDetailsYours;
 
+  /// The first words of a message about a document, for instance Invoice 2026-012; the person writes on behind it.
+  ///
+  /// In en, this message translates to:
+  /// **'{document}:'**
+  String linkedWriteAbout(String document);
+
+  /// The door to write a message to the linked business while its name is hidden, and the title of that task.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get linkedWriteDoor;
+
+  /// Send was pressed while nothing was written.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write a message first.'**
+  String get linkedWriteEmpty;
+
+  /// The message was refused: the link is no longer confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'The link with this business has ended. Nothing was sent.'**
+  String get linkedWriteEnded;
+
+  /// Sending failed for a reason the app does not know; the sentence that the cause is not known follows.
+  ///
+  /// In en, this message translates to:
+  /// **'The message was not sent.'**
+  String get linkedWriteFailed;
+
+  /// The one field of the task that writes to a linked business.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get linkedWriteField;
+
+  /// The message was refused: whoever confirmed the link is no longer a member there.
+  ///
+  /// In en, this message translates to:
+  /// **'The person who agreed to the link has left this business. Nothing was sent.'**
+  String get linkedWriteLeft;
+
+  /// The message was refused: too many messages.
+  ///
+  /// In en, this message translates to:
+  /// **'You have sent many messages in a short time. Nothing was sent. Please try again later.'**
+  String get linkedWriteLimit;
+
+  /// Sending got no answer, so it is not known whether the message was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. Your message may have arrived. Please look in your messages before you send it again.'**
+  String get linkedWriteMaybeSent;
+
+  /// Sends the message to the linked business.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get linkedWriteSend;
+
+  /// The button and the title of the task that writes to the linked business.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to {business}'**
+  String linkedWriteTo(String business);
+
+  /// The message was refused: one of the two blocked the other, or the person lets nobody write.
+  ///
+  /// In en, this message translates to:
+  /// **'This person cannot be written to. Nothing was sent.'**
+  String get linkedWriteUnreachable;
+
   /// #1825 — what a whole-space reservation includes: its seats
   ///
   /// In en, this message translates to:

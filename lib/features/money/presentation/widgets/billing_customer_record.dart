@@ -33,6 +33,7 @@ import 'customer_addresses_section.dart';
 import 'customer_contacts_section.dart';
 import 'held_classes_card.dart';
 import 'linked_business_details.dart';
+import 'linked_business_write.dart';
 import 'supplier_party_member_card.dart';
 
 /// A line of a section: what it is and its value.
@@ -194,6 +195,7 @@ class BillingCustomerRecord extends ConsumerWidget {
                   onUse: mayChange ? (taken) => _useTheirs(context, ref, taken) : null,
                 ),
               ),
+            LinkedWriteButton(party: (workspaceId: workspaceId, kind: NewLinkedRecordKind.customer, recordId: id)),
             if (canManage)
               _door(
                 key: ValueKey('billing-customer-link-$id'),

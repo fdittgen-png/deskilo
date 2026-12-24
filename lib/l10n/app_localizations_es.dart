@@ -29753,6 +29753,51 @@ class AppLocalizationsEs extends AppLocalizations {
   String get linkedDetailsYours => 'Los suyos';
 
   @override
+  String linkedWriteAbout(String document) {
+    return '$document:';
+  }
+
+  @override
+  String get linkedWriteDoor => 'Escribir';
+
+  @override
+  String get linkedWriteEmpty => 'Escriba primero un mensaje.';
+
+  @override
+  String get linkedWriteEnded =>
+      'El vínculo con esta empresa ha terminado. No se ha enviado nada.';
+
+  @override
+  String get linkedWriteFailed => 'El mensaje no se ha enviado.';
+
+  @override
+  String get linkedWriteField => 'Su mensaje';
+
+  @override
+  String get linkedWriteLeft =>
+      'La persona que aceptó el vínculo ya no pertenece a esta empresa. No se ha enviado nada.';
+
+  @override
+  String get linkedWriteLimit =>
+      'Ha enviado muchos mensajes en poco tiempo. No se ha enviado nada. Inténtelo de nuevo más tarde.';
+
+  @override
+  String get linkedWriteMaybeSent =>
+      'No llegó ninguna respuesta. Es posible que su mensaje haya llegado. Mire en sus mensajes antes de enviarlo de nuevo.';
+
+  @override
+  String get linkedWriteSend => 'Enviar';
+
+  @override
+  String linkedWriteTo(String business) {
+    return 'Escribir a $business';
+  }
+
+  @override
+  String get linkedWriteUnreachable =>
+      'No puede escribir a esta persona. No se ha enviado nada.';
+
+  @override
   String listCoversSeats(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

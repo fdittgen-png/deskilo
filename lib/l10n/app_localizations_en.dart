@@ -29547,6 +29547,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkedDetailsYours => 'Yours';
 
   @override
+  String linkedWriteAbout(String document) {
+    return '$document:';
+  }
+
+  @override
+  String get linkedWriteDoor => 'Write';
+
+  @override
+  String get linkedWriteEmpty => 'Please write a message first.';
+
+  @override
+  String get linkedWriteEnded =>
+      'The link with this business has ended. Nothing was sent.';
+
+  @override
+  String get linkedWriteFailed => 'The message was not sent.';
+
+  @override
+  String get linkedWriteField => 'Your message';
+
+  @override
+  String get linkedWriteLeft =>
+      'The person who agreed to the link has left this business. Nothing was sent.';
+
+  @override
+  String get linkedWriteLimit =>
+      'You have sent many messages in a short time. Nothing was sent. Please try again later.';
+
+  @override
+  String get linkedWriteMaybeSent =>
+      'No answer came. Your message may have arrived. Please look in your messages before you send it again.';
+
+  @override
+  String get linkedWriteSend => 'Send';
+
+  @override
+  String linkedWriteTo(String business) {
+    return 'Write to $business';
+  }
+
+  @override
+  String get linkedWriteUnreachable =>
+      'This person cannot be written to. Nothing was sent.';
+
+  @override
   String listCoversSeats(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
