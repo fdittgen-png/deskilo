@@ -182,11 +182,6 @@ void main() {
                 findsOneWidget,
                 reason: 'at the desk the grid stays beside the item',
               );
-              expect(
-                find.byKey(const ValueKey('stock-item-check-i-Wine')),
-                findsOneWidget,
-                reason: 'its row stays selected',
-              );
               await tester.tap(find.byKey(const ValueKey('stock-item-close')));
               await settleStock(tester);
               expect(

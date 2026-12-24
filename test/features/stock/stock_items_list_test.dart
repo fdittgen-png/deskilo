@@ -8,6 +8,7 @@ import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_registry.dart';
+import 'package:deskilo/features/stock/presentation/stock_item_page.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -20,12 +21,16 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/stock_items_app.dart';
 import 'stock_items_fakes.dart';
 
 final _en = AppLocalizationsEn();
+
+/// The addresses of the app under test.
+late GoRouter _router;
 
 const _rates = [
   VatRate(id: 'vat-std', label: 'Standard', percent: 20, isDefault: true),
@@ -55,7 +60,10 @@ Future<void> _open(
   bool vat = true,
   List<StockPlaceConfig>? places,
   double textScale = 1,
+  String at = '/stock/items',
 }) async {
+  _router = stockItemsRouter(at: at);
+  addTearDown(_router.dispose);
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = size;
   addTearDown(tester.view.reset);
@@ -100,7 +108,7 @@ Future<void> _open(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery.withClampedTextScaling(minScaleFactor: textScale, maxScaleFactor: textScale, child: child!),
-        routerConfig: stockItemsRouter(),
+        routerConfig: _router,
       ),
     ),
   );
@@ -145,6 +153,25 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await _open(tester, Size(width, 900), places: const [_main]);
       expect(_said(tester, 'i-Tea'), isNot(contains(_en.stockRegistryNoHome)));
+    });
+  }
+
+  for (final width in [390.0, 768.0, 1440.0]) {
+    testWidgets('at $width px one click opens the item at its own address, and back closes it', (tester) async {
+      await _open(tester, Size(width, 900));
+      String address() => _router.routerDelegate.currentConfiguration.last.matchedLocation;
+      await openStockItem(tester, 'i-Wine');
+      expect(find.byKey(const ValueKey('stock-item-page-i-Wine')), findsOneWidget);
+      expect(address(), '/stock/items/i-Wine');
+      await tester.binding.handlePopRoute();
+      await settleStock(tester);
+      expect(find.byType(StockItemPage), findsNothing);
+      expect(address(), '/stock/items');
+    });
+
+    testWidgets('at $width px a link opens the same item', (tester) async {
+      await _open(tester, Size(width, 900), at: '/stock/items/i-Tea');
+      expect(find.byKey(const ValueKey('stock-item-page-i-Tea')), findsOneWidget);
     });
   }
 

@@ -190,7 +190,7 @@ class StockItemsToolbar extends StatelessWidget {
             runSpacing: AppSpacing.xs,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Icon(Icons.ads_click, color: scheme.onSurfaceVariant),
+              Icon(Icons.check_box_outlined, color: scheme.onSurfaceVariant),
               Text(
                 l10n.stockItemsSelectHint,
                 key: const ValueKey('stock-items-select-hint'),

@@ -117,7 +117,7 @@ class _ItemsState extends ConsumerState<_Items> {
   bool _noHome = false;
   String _query = '';
 
-  /// The selected row of the grid (its `StockRegistryRow.key`).
+  /// The ticked row of the grid (its `StockRegistryRow.key`).
   String? _selected;
 
   /// The grid's sort: the registry's own order (by name) until a heading is clicked.
@@ -191,28 +191,17 @@ class _ItemsState extends ConsumerState<_Items> {
     _kept = const [];
   });
 
-  /// The grid's selection is [key]: a click, the arrows, an item opened, or none.
-  void _choose(String? key) => setState(() => _selected = key);
+  /// Ticks [row] for the toolbar, or takes its tick away; nothing opens. The toolbar acts on one item, so the tick of
+  /// another row goes.
+  void _tick(StockRegistryRow row, {required bool on}) => setState(() => _selected = on ? row.key : null);
 
-  /// A click on a row selects it; with an item open beside the grid, the item follows the selection.
-  void _select(StockRegistryRow row) {
-    _choose(row.key);
-    final open = widget.open;
-    if (open != null && open != row.itemId) moveToRecord(context, Routes.stockItems, row.itemId);
-  }
+  /// Opens the item of [row] at its own address (beside the grid at the desk, a page of its own on a phone).
+  void _open(StockRegistryRow row) => widget.open == null
+      ? openRecord(context, Routes.stockItems, row.itemId)
+      : moveToRecord(context, Routes.stockItems, row.itemId);
 
-  /// Opens the item of [row] (beside the grid at the desk, a page of its own on a phone).
-  void _open(StockRegistryRow row) {
-    if (widget.desk) _choose(row.key);
-    widget.open == null
-        ? openRecord(context, Routes.stockItems, row.itemId)
-        : moveToRecord(context, Routes.stockItems, row.itemId);
-  }
-
-  void _clear() {
-    _choose(null);
-    if (widget.open != null) closeRecord(context, Routes.stockItems);
-  }
+  /// Takes the tick away; an item open beside the grid stays open.
+  void _clear() => setState(() => _selected = null);
 
   void _sortBy(String column) => setState(
     () => _sort = _sort.sortColumn == column
@@ -253,16 +242,6 @@ class _ItemsState extends ConsumerState<_Items> {
     return rows;
   }
 
-  /// The selected row among [shown]; an item opened by its address (a scan, a link) is the grid's selection.
-  StockRegistryRow? _selectedOf(List<StockRegistryRow> shown) {
-    final open = widget.open;
-    final selected = shown.where((r) => r.key == _selected).firstOrNull;
-    if (open == null || selected?.itemId == open) return selected;
-    final opened = shown.where((r) => r.itemId == open).firstOrNull ?? selected;
-    _selected = opened?.key;
-    return opened;
-  }
-
   Widget _content(BuildContext context) {
     final l10n = context.l10n;
     final separator = ref.watch(stockAddressSeparatorProvider);
@@ -283,7 +262,7 @@ class _ItemsState extends ConsumerState<_Items> {
     }
     final rows = _rows(walk);
     final shown = [for (final r in rows) if (_matches(r, separator)) r];
-    final selected = _selectedOf(shown);
+    final selected = shown.where((r) => r.key == _selected).firstOrNull;
     final more = !walk.complete && walk.next != null
         ? TextButton(
             key: const ValueKey('stock-registry-more'),
@@ -304,7 +283,8 @@ class _ItemsState extends ConsumerState<_Items> {
             selected: selected?.key,
             sort: _sort,
             onSort: _sortBy,
-            onSelect: _select,
+            onTick: _tick,
+            actionsOf: actionsOf,
             onOpen: _open,
           )
         : _cards(shown, separator, actionsOf, more);

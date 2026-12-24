@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4483 -- the items of the stock at the desk (the expanded window class and wider): a grid of one dense row per
-// item or variant (the name, its price, what is on hand, its home place, its group where the business keeps groups,
-// and what it needs), sorted by a click on the name, price or on-hand heading. A click selects one row (highlighted,
-// a check mark in its first cell) and gives the grid the keyboard: the arrows move the selection, Enter opens the
-// selected item, as a double click does. The selection is the page's, so it survives a save that reads the list
-// again. The columns, their widths and the heading are the kit's records table's.
+// The items of the stock at the desk (the expanded window class and wider): a grid of one dense row per item or variant
+// (the name, its price and VAT, what is on hand, its home place, its group where the business keeps groups, and what it
+// needs), sorted by a click on the name, price or on-hand heading. It answers as every other list: a click opens the
+// item, the tick box selects it for the toolbar, the arrows walk the rows, Enter opens the row they stand on, Space ticks
+// it, and a row's own actions stand in its menu. The toolbar acts on one item, so one row is ticked at a time; the tick
+// is the page's, so it survives a save that reads the list again. The columns, the heading and the rows are the kit's.
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
@@ -20,6 +21,7 @@ import '../../../core/ui/kit/records_table_cells.dart';
 import '../../../core/ui/kit/records_table_model.dart';
 import '../../../core/ui/kit/records_table_parts.dart';
 import '../../../core/ui/kit/records_table_reveal.dart';
+import '../../../core/ui/kit/row_menu.dart';
 import '../../../core/ui/kit/status_chip.dart';
 import '../../../core/ui/mouse_presence.dart';
 import '../../workspace/domain/workspace_feature.dart';
@@ -27,6 +29,7 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_item_attention.dart';
 import '../domain/stock_registry.dart';
 import '../providers/stock_item_providers.dart';
+import 'stock_item_actions.dart';
 import 'stock_item_card.dart';
 import 'stock_item_price.dart';
 import 'stock_item_view.dart';
@@ -51,7 +54,7 @@ List<StockRegistryRow> _sortRows(
   return [for (final (_, r) in indexed) r];
 }
 
-/// The grid of [rows] (the items the filters keep), with the row [selected] (its `StockRegistryRow.key`).
+/// The grid of [rows] (the items the filters keep), with the row ticked, [selected] (its `StockRegistryRow.key`).
 class StockItemsGrid extends ConsumerStatefulWidget {
   const StockItemsGrid({
     super.key,
@@ -61,7 +64,8 @@ class StockItemsGrid extends ConsumerStatefulWidget {
     required this.selected,
     required this.sort,
     required this.onSort,
-    required this.onSelect,
+    required this.onTick,
+    required this.actionsOf,
     required this.onOpen,
   });
 
@@ -75,7 +79,12 @@ class StockItemsGrid extends ConsumerStatefulWidget {
   /// The column the rows are sorted by and its direction.
   final RecordsQuery sort;
   final ValueChanged<String> onSort;
-  final ValueChanged<StockRegistryRow> onSelect;
+
+  /// Ticks the row for the toolbar, or takes its tick away.
+  final void Function(StockRegistryRow row, {required bool on}) onTick;
+
+  /// The row's actions, for its menu; those the member may not use are left out.
+  final List<StockItemAction> Function(StockRegistryRow row) actionsOf;
 
   /// Opens the item of the row beside the grid.
   final ValueChanged<StockRegistryRow> onOpen;
@@ -92,12 +101,17 @@ class _StockItemsGridState extends ConsumerState<StockItemsGrid> {
   /// A finger's row height until a mouse is connected or used.
   bool _touch = !MousePresence.connected;
 
-  /// The last click: a second one on the same row soon after opens it.
-  final _sinceClick = Stopwatch();
-  String? _clicked;
+  /// The row the arrows stand on, by its place among the rows shown.
+  int _at = 0;
+
+  /// The menu of each row, for the context-menu key.
+  final _menus = <String, GlobalKey<RowMenuState>>{};
 
   /// The rows as shown, in their order: what the arrows walk.
   List<StockRegistryRow> _shown = const [];
+
+  /// The row the arrows stand on; null in an empty list.
+  StockRegistryRow? get _row => _shown.isEmpty ? null : _shown[_at.clamp(0, _shown.length - 1)];
 
   @override
   void dispose() {
@@ -108,52 +122,36 @@ class _StockItemsGridState extends ConsumerState<StockItemsGrid> {
 
   double get _rowHeight => _touch ? kMinInteractiveDimension : recordRowHeight;
 
-  void _click(StockRegistryRow row) {
+  /// Opens the row at [index] and brings the keyboard to the list.
+  void _open(int index) {
     _focus.requestFocus();
-    final twice =
-        _clicked == row.key &&
-        _sinceClick.isRunning &&
-        _sinceClick.elapsed <= kDoubleTapTimeout;
-    _clicked = row.key;
-    _sinceClick
-      ..reset()
-      ..start();
-    if (twice) {
-      widget.onOpen(row);
-    } else {
-      widget.onSelect(row);
-    }
+    setState(() => _at = index);
+    widget.onOpen(_shown[index]);
   }
 
-  /// Moves the selection [by] rows (the first row when none is selected) and keeps it in view.
+  /// Moves the arrows' row [by] rows and keeps it in view.
   void _move(int by) {
     if (_shown.isEmpty) return;
-    final at = _shown.indexWhere((r) => r.key == widget.selected);
-    final to = at < 0 ? 0 : (at + by).clamp(0, _shown.length - 1);
-    final row = _shown[to];
-    widget.onSelect(row);
-    _reveal.reveal(row.key, to, _rowHeight, down: by > 0);
+    setState(() => _at = (_at.clamp(0, _shown.length - 1) + by).clamp(0, _shown.length - 1));
+    _reveal.reveal(_shown[_at].key, _at, _rowHeight, down: by > 0);
   }
 
-  KeyEventResult _key(FocusNode node, KeyEvent event) {
-    if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
-      return KeyEventResult.ignored;
-    }
-    final key = event.logicalKey;
-    if (key == LogicalKeyboardKey.arrowDown) {
-      _move(1);
-    } else if (key == LogicalKeyboardKey.arrowUp) {
-      _move(-1);
-    } else if (key == LogicalKeyboardKey.enter ||
-        key == LogicalKeyboardKey.numpadEnter) {
-      final row = _shown.where((r) => r.key == widget.selected).firstOrNull;
-      if (row == null) return KeyEventResult.ignored;
-      widget.onOpen(row);
-    } else {
-      return KeyEventResult.ignored;
-    }
-    return KeyEventResult.handled;
-  }
+  /// What the keys do, as in the kit's records table; the filter and "select all" have nothing to do here: the search
+  /// stands in the toolbar, which acts on one item.
+  Map<Type, Action<Intent>> get _keys => recordsActions(
+    focusFilter: () {},
+    move: _move,
+    open: () {
+      if (_row case final row?) widget.onOpen(row);
+    },
+    tick: () {
+      if (_row case final row?) widget.onTick(row, on: row.key != widget.selected);
+    },
+    selectShown: () {},
+    rowMenu: () {
+      if (_row case final row?) unawaited(_menus[row.key]?.currentState?.open());
+    },
+  );
 
   List<RecordColumn<StockRegistryRow>> _columns(BuildContext context) {
     final l10n = context.l10n;
@@ -172,29 +170,11 @@ class _StockItemsGridState extends ConsumerState<StockItemsGrid> {
         flex: 3,
         hideable: false,
         sortKey: (r) => foldForSearch(r.label),
-        cell: (context, r) => Row(
-          spacing: AppSpacing.sm,
-          children: [
-            // The mark's room is kept on every row, so the names stand in one column.
-            Icon(
-              Icons.check,
-              key: r.key == widget.selected
-                  ? ValueKey('stock-item-check-${r.key}')
-                  : null,
-              color: r.key == widget.selected
-                  ? scheme.primary
-                  : Colors.transparent,
-              size: AppSpacing.lg,
-            ),
-            Expanded(
-              child: Text(
-                r.label,
-                key: ValueKey('stock-item-name-${r.key}'),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ],
+        cell: (context, r) => Text(
+          r.label,
+          key: ValueKey('stock-item-name-${r.key}'),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
         ),
       ),
       RecordColumn(
@@ -282,16 +262,22 @@ class _StockItemsGridState extends ConsumerState<StockItemsGrid> {
               beside: ListDetailOpen.of(context),
               room: WindowClass.ofWidth(box.maxWidth),
             ),
-            box.maxWidth - 2 * AppSpacing.md,
+            box.maxWidth - 2 * AppSpacing.md - _rowHeight - recordActionsWidth(_rowHeight),
           );
-          return Focus(
+          return Shortcuts(
+            shortcuts: recordsShortcuts,
+            child: Actions(
+              actions: _keys,
+              child: Focus(
             key: const ValueKey('stock-items-grid'),
             focusNode: _focus,
-            onKeyEvent: _key,
             onFocusChange: (_) => setState(() {}),
             child: Column(
               children: [
-                RecordsHeader<StockRegistryRow>(
+                // the room of the ticks, without a tick for all: the toolbar acts on one item
+                Padding(
+                  padding: EdgeInsetsDirectional.only(start: _rowHeight),
+                  child: RecordsHeader<StockRegistryRow>(
                   columns: columns,
                   query: widget.sort,
                   onSort: widget.onSort,
@@ -299,9 +285,10 @@ class _StockItemsGridState extends ConsumerState<StockItemsGrid> {
                   selectedShown: 0,
                   onSelectShown: (_) {},
                   selectable: false,
-                  actionsWidth: 0,
+                  actionsWidth: recordActionsWidth(_rowHeight),
                   dense: !_touch,
                   mins: mins,
+                ),
                 ),
                 const Divider(height: 1),
                 Expanded(
@@ -314,19 +301,30 @@ class _StockItemsGridState extends ConsumerState<StockItemsGrid> {
                       final r = shown[i];
                       return KeyedSubtree(
                         key: _reveal.keyOf(r.key),
-                        child: _GridRow(
+                        child: RecordRow<StockRegistryRow>(
                           key: ValueKey('stock-item-${r.key}'),
-                          rowKey: r.key,
-                          cells: recordCells(
-                            columns,
-                            [for (final c in columns) c.cell(context, r)],
-                            mins: mins,
-                            lineHeight: _rowHeight,
-                          ),
+                          row: r,
+                          name: r.label,
+                          columns: columns,
+                          mins: mins,
+                          actions: [
+                            for (final a in widget.actionsOf(r))
+                              if (a.allowed)
+                                RecordAction(
+                                  id: a.kind.name,
+                                  label: a.label,
+                                  icon: a.icon,
+                                  inRow: false,
+                                  onRun: (_) => unawaited(a.run()),
+                                ),
+                          ],
+                          onOpen: () => _open(i),
                           selected: r.key == widget.selected,
-                          focused: _focus.hasFocus,
+                          onTick: (on) => widget.onTick(r, on: on),
+                          focused: _focus.hasFocus && i == _at,
                           minHeight: _rowHeight,
-                          onTap: () => _click(r),
+                          selectable: true,
+                          menuKey: _menus.putIfAbsent(r.key, GlobalKey.new),
                         ),
                       );
                     },
@@ -334,57 +332,10 @@ class _StockItemsGridState extends ConsumerState<StockItemsGrid> {
                 ),
               ],
             ),
+              ),
+            ),
           );
         },
-      ),
-    );
-  }
-}
-
-/// One row of the grid: highlighted when [selected], ringed while the grid has the keyboard.
-class _GridRow extends StatelessWidget {
-  const _GridRow({
-    super.key,
-    required this.rowKey,
-    required this.cells,
-    required this.selected,
-    required this.focused,
-    required this.minHeight,
-    required this.onTap,
-  });
-
-  /// The row's `StockRegistryRow.key`.
-  final String rowKey;
-  final Widget cells;
-  final bool selected;
-  final bool focused;
-  final double minHeight;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Semantics(
-      selected: selected,
-      child: Material(
-        color: selected ? scheme.secondaryContainer : Colors.transparent,
-        child: InkWell(
-          key: ValueKey('stock-item-select-$rowKey'),
-          // The grid is one stop of the keyboard: the arrows walk its rows.
-          canRequestFocus: false,
-          onTap: onTap,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              border: selected && focused
-                  ? Border.all(color: scheme.primary, width: 2)
-                  : null,
-            ),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: minHeight),
-              child: Padding(padding: AppSpacing.mdH, child: cells),
-            ),
-          ),
-        ),
       ),
     );
   }
