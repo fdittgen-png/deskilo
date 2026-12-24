@@ -47825,6 +47825,108 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String salesContributionDelivered(
+    int count,
+    String quantity,
+    String each,
+    String total,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$quantity consegnati a $each: $total',
+      one: '$quantity consegnato a $each: $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String salesContributionGaps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Incompleto: manca un costo o un prezzo in $count righe.',
+      one: 'Incompleto: manca un costo o un prezzo in $count riga.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String salesContributionLineCurrencyFor(String quantity) {
+    return '$quantity: costo in un’altra valuta';
+  }
+
+  @override
+  String get salesContributionLineNoCost => 'Nessun costo registrato';
+
+  @override
+  String salesContributionLineNoCostFor(String quantity) {
+    return '$quantity: nessun costo registrato';
+  }
+
+  @override
+  String get salesContributionLineOpen => 'Non ancora completa';
+
+  @override
+  String get salesContributionLineUnit => 'Un’unità non si può convertire';
+
+  @override
+  String salesContributionMissing(String item, String quantity) {
+    return 'Incompleto: nessun costo è registrato per $quantity di $item.';
+  }
+
+  @override
+  String salesContributionMissingItem(String item) {
+    return 'Incompleto: nessun costo è registrato per $item.';
+  }
+
+  @override
+  String salesContributionNet(String amount) {
+    return 'Vendita netta $amount';
+  }
+
+  @override
+  String get salesContributionNotRead =>
+      'Non è stato possibile leggere il margine stimato.';
+
+  @override
+  String get salesContributionNote =>
+      'Senza trasporto, manodopera e imposte. Lo legge solo chi può vedere i costi.';
+
+  @override
+  String salesContributionOtherCurrency(String item, String quantity) {
+    return 'Incompleto: il costo di $quantity di $item è in un’altra valuta.';
+  }
+
+  @override
+  String salesContributionStock(String quantity, String each, String total) {
+    return '$quantity a magazzino a $each: $total';
+  }
+
+  @override
+  String salesContributionSum(String amount, String percent) {
+    return '$amount, $percent della vendita netta';
+  }
+
+  @override
+  String salesContributionSupplier(String quantity, String each, String total) {
+    return '$quantity da acquistare a $each: $total';
+  }
+
+  @override
+  String get salesContributionTitle => 'Margine stimato';
+
+  @override
+  String salesContributionUnfinished(String item) {
+    return 'Incompleto: la riga $item non è ancora completa.';
+  }
+
+  @override
+  String salesContributionUnread(String item) {
+    return 'Incompleto: un’unità di $item non si può convertire.';
+  }
+
+  @override
   String get salesGoOnEditing => 'Continua a modificare';
 
   @override

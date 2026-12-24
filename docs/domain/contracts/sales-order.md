@@ -226,6 +226,21 @@ nothing, and confirming stays possible whatever the answer.
 | Whoever may buy also reads the offers for what is needed and stands in no purchase draft yet: every active article of an active supplier, with the quantity after its minimum and multiple, its price in its own currency, and the day it would arrive against the day wanted. What is unknown is told as unknown | `order_supply_offers` |
 | The purchase draft takes the article that was chosen, or the preferred one when none is named | `create_replenishment_draft_v1` (DKG11) |
 
+## What a quote or an order is estimated to earn
+
+The net sale less the known cost of its goods, without freight, labour and tax. It is worked out when it is asked for
+and never stored, printed, exported or sent.
+
+| Rule | Where |
+|---|---|
+| Goods that left cost what they had cost when they left. What is still to deliver comes first from what lies free of the item, at the cost recorded there, then from the item's preferred article at its recorded price | `sales_contribution_v1`, `sales_contribution_left` |
+| A quote that became an order counts that order's deliveries and promise as its own, so both say the same | `sales_contribution_v1` |
+| A cost that is not recorded, stands in another currency or in a unit that cannot be converted is never guessed: the answer is not complete, has neither a sum nor a percentage, and names per line what has no cost. A line without goods has none | `sales_contribution_v1` |
+| A line of a draft that is not finished leaves the net sale open | `sales_contribution_v1`, `sales_contribution_draft_net` |
+| A return order, a cancelled document, a document without goods and a business without stock management answer nothing | `sales_contribution_v1` |
+| Whoever reads the document and may see costs may ask; anyone else, and anyone who names a document of another business, is refused | `sales_contribution_v1` (DKN01) |
+| The page asks when the line is opened, not before. Closed it holds no figure, and it is closed on every visit | `SalesContributionSection` |
+
 ## Evidence
 
 - `supabase/tests/database/872_order_status_transitions.sql`: the whole transition table.
@@ -304,4 +319,7 @@ nothing, and confirming stays possible whatever the answer.
   profile, and the document without a method byte for byte as before.
 - `supabase/tests/database/991_order_supply.sql`: what is there, on its way and needed, the offers, who may ask, and the
   purchase draft from the article that was chosen.
+- `supabase/tests/database/992_sales_contribution.sql`: the estimate of quotes and orders, what is missing, and who may ask.
+- `test/features/money/sales_contribution_test.dart`: the closed line on both pages, its figures, what is missing, who
+  finds no line, the failure, an older server, and the Demo's.
 - `test/features/money/order_supply_read_test.dart`: the answer as the app reads it, and the Demo's.

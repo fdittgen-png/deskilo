@@ -37,7 +37,8 @@ final _en = AppLocalizationsEn();
 ExactQuantity _q(String text) => ExactQuantity.parse(text);
 
 const _mugs = StandaloneLine(
-  lineId: 'l-1', description: 'Mugs', quantity: '12', unitCode: 'piece', unitLabel: 'pc', unEceCode: 'C62', unitPrice: '45');
+  lineId: 'l-1', description: 'Mugs', quantity: '12', unitCode: 'piece', unitLabel: 'pc', unEceCode: 'C62', unitPrice: '45',
+  supply: 'goods');
 const _bowls = StandaloneLine(
   lineId: 'l-2', description: 'Bowls', quantity: '2', unitCode: 'piece', unitLabel: 'pc', unEceCode: 'C62', unitPrice: '10');
 
@@ -151,6 +152,7 @@ Future<(_Orders, _Reorder)> _open(
   bool fails = false,
   bool draft = false,
   bool reorder = true,
+  bool seesFinances = true,
   Set<WorkspacePermission> rights = const {WorkspacePermission.managePurchases, WorkspacePermission.manageStock},
 }) async {
   tester.view.physicalSize = Size(width, 2600);
@@ -179,7 +181,11 @@ Future<(_Orders, _Reorder)> _open(
       customerOrderRepositoryProvider.overrideWithValue(orders),
       billingCustomerRepositoryProvider.overrideWithValue(FakeBillingCustomerRepository()),
       billingCustomersReadableProvider.overrideWithValue(true),
-      myPermissionsProvider.overrideWithValue({WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances, ...rights}),
+      myPermissionsProvider.overrideWithValue({
+        WorkspacePermission.issueInvoices,
+        if (seesFinances) WorkspacePermission.viewFinances,
+        ...rights,
+      }),
       enabledFeaturesSyncProvider.overrideWithValue({
         WorkspaceFeature.salesOrders,
         WorkspaceFeature.stockManagement,
@@ -242,6 +248,17 @@ void main() {
         expect(find.textContaining('200.00'), findsNothing);
         expect(find.textContaining('184.00'), findsNothing);
         expect(_make, findsNothing);
+      });
+
+      testWidgets('the estimated contribution is a closed line without a figure, and none for who may not see costs', (tester) async {
+        await _open(tester, width: width, lines: [_line('8')]);
+        final contribution = find.byKey(const ValueKey('sales-contribution'));
+        expect(contribution, findsOneWidget);
+        expect(find.descendant(of: contribution, matching: find.textContaining('€')), findsNothing);
+        await tester.pumpWidget(const SizedBox());
+        await _open(tester, width: width, lines: [_line('8')], seesFinances: false, rights: const {WorkspacePermission.viewStock});
+        expect(_card, findsOneWidget);
+        expect(find.text(_en.salesContributionTitle), findsNothing);
       });
 
       testWidgets('enough in stock shows no card; without a right over stock or purchases nothing is asked', (tester) async {
