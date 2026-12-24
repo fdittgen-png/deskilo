@@ -89,7 +89,9 @@ Map<String, Object?> _encodeGuideStep(GuideStep s) => {
 String encodeGuideText(TaskGuide g) =>
     const JsonEncoder.withIndent('  ').convert(encodeGuide(g));
 
-final _id = RegExp(r'^g[1-9][0-9]{0,2}(r[1-9])?$');
+/// How a file names a step of the guide, and how a step of a recovery.
+final _stepId = RegExp(r'^g[1-9][0-9]{0,2}$');
+final _adviceId = RegExp(r'^g[1-9][0-9]{0,2}r[1-9]$');
 final _digest = RegExp(r'^[0-9a-f]{64}$');
 final _control = RegExp(r'[\u0000-\u0008\u000B-\u001F\u007F]');
 
@@ -251,7 +253,7 @@ class _GuideDecoder {
       throw _Refusal(GuideIssueCode.unknownKey, path);
     }
     final id = raw['id'];
-    if (id is! String || !_id.hasMatch(id) || id.contains('r') != inRecovery) {
+    if (id is! String || !(inRecovery ? _adviceId : _stepId).hasMatch(id)) {
       throw _Refusal(GuideIssueCode.badValue, '$path.id');
     }
     if (!ids.add(id)) throw _Refusal(GuideIssueCode.duplicateId, '$path.id');

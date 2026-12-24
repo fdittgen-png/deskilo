@@ -58,7 +58,7 @@ class _Pane extends ConsumerWidget {
   }) {
     final l10n = context.l10n;
     final steps = run.guide.steps;
-    final inRecovery = step != null && step.id.contains('r');
+    final inRecovery = step?.isAdvice ?? false;
     return [
       if (ended)
         _Notice(

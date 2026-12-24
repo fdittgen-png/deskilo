@@ -76,7 +76,25 @@ class GuideStep {
     this.label,
     this.destination,
     this.anchor,
-  });
+  }) : isAdvice = false;
+
+  /// [step] with other words, page or advice; every place that copies a
+  /// step comes here, so that no field is lost on the way.
+  GuideStep._copy(
+    GuideStep step, {
+    required this.text,
+    required this.optional,
+    required this.recovery,
+    required this.destination,
+    required this.isAdvice,
+  }) : id = step.id,
+       kind = step.kind,
+       action = step.action,
+       expectedOutcomes = step.expectedOutcomes,
+       manualCategory = step.manualCategory,
+       target = step.target,
+       label = step.label,
+       anchor = step.anchor;
 
   /// Unique within the guide: 'g1', 'g2', 'g1r1'.
   final String id;
@@ -120,37 +138,58 @@ class GuideStep {
   /// waits for the command's outcome.
   final String? anchor;
 
+  /// Whether this step is advice after a refusal: one of a command's
+  /// [recovery]. The [TaskGuide] that holds it says so; nobody else has to,
+  /// and it is not written into a file.
+  final bool isAdvice;
+
   bool get isCommand => expectedOutcomes.isNotEmpty;
 
+  /// This step with what the author changed; it keeps its place in the
+  /// guide ([isAdvice]).
   GuideStep copyWith({
     String? text,
     bool? optional,
     String? destination,
     List<GuideStep>? recovery,
-  }) => GuideStep(
-    id: id,
-    kind: kind,
-    action: action,
-    expectedOutcomes: expectedOutcomes,
+  }) => GuideStep._copy(
+    this,
     text: text ?? this.text,
     optional: optional ?? this.optional,
     recovery: recovery ?? this.recovery,
-    manualCategory: manualCategory,
-    target: target,
-    label: label,
     destination: destination ?? this.destination,
-    anchor: anchor,
+    isAdvice: isAdvice,
   );
+
+  /// This step as the guide holds it: [advice] under a command, or not, and
+  /// everything in its own [recovery] advice. A step that already knows its
+  /// place stays the same object.
+  GuideStep _placed({required bool advice}) =>
+      isAdvice == advice && recovery.every((r) => r.isAdvice)
+      ? this
+      : GuideStep._copy(
+          this,
+          text: text,
+          optional: optional,
+          recovery: List.unmodifiable([
+            for (final r in recovery) r._placed(advice: true),
+          ]),
+          destination: destination,
+          isAdvice: advice,
+        );
 }
 
-/// A guide: a title, its steps, and where it came from.
+/// A guide: a title, its steps, and where it came from. It tells its steps
+/// which of them are advice after a refusal ([GuideStep.isAdvice]).
 class TaskGuide {
   TaskGuide({
     required this.actionContractVersion,
     required List<GuideStep> steps,
     this.title,
     this.sourceDigest,
-  }) : steps = List.unmodifiable(steps);
+  }) : steps = List.unmodifiable([
+         for (final s in steps) s._placed(advice: false),
+       ]);
 
   final int actionContractVersion;
   final String? title;
