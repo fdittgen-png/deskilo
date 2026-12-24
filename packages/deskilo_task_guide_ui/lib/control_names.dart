@@ -7,11 +7,13 @@
 class ControlNames {
   /// The names of a host: the keys that are names as they stand ([exact]), the
   /// [patterns] of the keys with something variable in them, each hole written
-  /// "{}", and what a control is called that has neither ([unnamed]).
+  /// "{}", what a control is called that has neither ([unnamed]), and how the
+  /// keys of the recorder's own controls begin ([ownPrefixes]).
   ControlNames({
     required this.exact,
     required Iterable<String> patterns,
     required this.unnamed,
+    this.ownPrefixes = const [],
   }) : _patterns = [for (final p in patterns) (p, p.split('{}'))];
 
   /// The keys that are names as they stand.
@@ -20,7 +22,14 @@ class ControlNames {
   /// What a control is called whose key is not among the names.
   final String unnamed;
 
+  /// How the keys of the controls that belong to the recorder and the guide
+  /// begin: what is done with them is part of no task.
+  final List<String> ownPrefixes;
+
   final List<(String, List<String>)> _patterns;
+
+  /// Whether the control with [key] belongs to the recorder or the guide.
+  bool isOwn(String? key) => key != null && ownPrefixes.any(key.startsWith);
 
   /// The name of the control with [key]: the key itself, the longest pattern
   /// it fits, or [unnamed].

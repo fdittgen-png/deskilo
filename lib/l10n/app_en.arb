@@ -89,6 +89,302 @@
       }
     }
   },
+  "absenceAlsoAsked": "Also asked for, until {day}: not answered yet",
+  "@absenceAlsoAsked": {
+    "description": "more days asked for beside the approved end",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceAsk": "Ask for time away",
+  "@absenceAsk": {
+    "description": "button and title: ask for time away"
+  },
+  "absenceAskLead": "{business} decides. Until there is an answer, nothing changes.",
+  "@absenceAskLead": {
+    "description": "what asking does",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceAsked": "Your request was sent. It waits for an answer.",
+  "@absenceAsked": {
+    "description": "after the request was sent"
+  },
+  "absenceAt": "Your time away at {business}",
+  "@absenceAt": {
+    "description": "whose business the person is away from",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceAway": "away",
+  "@absenceAway": {
+    "description": "the one word for a person who is not available"
+  },
+  "absenceBack": "I am back",
+  "@absenceBack": {
+    "description": "button and title: the person is back"
+  },
+  "absenceBackDone": "Welcome back. The absence is over.",
+  "@absenceBackDone": {
+    "description": "after returning"
+  },
+  "absenceBackLead": "The absence ends now. Classes given to somebody else stay with them.",
+  "@absenceBackLead": {
+    "description": "what returning does"
+  },
+  "absenceBooked": "{count, plural, =0{Nobody booked} one{1 person booked} other{{count} people booked}}",
+  "@absenceBooked": {
+    "description": "how many people are booked",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "absenceDayMissing": "Choose a day that is not before the first.",
+  "@absenceDayMissing": {
+    "description": "a date is missing or before the first"
+  },
+  "absenceDecideFirst": "See the sessions concerned",
+  "@absenceDecideFirst": {
+    "description": "whoever decides opens the sessions before the answer"
+  },
+  "absenceExtend": "Stay away longer",
+  "@absenceExtend": {
+    "description": "button and title: more days"
+  },
+  "absenceExtendLead": "The approved end stays as it is until there is an answer.",
+  "@absenceExtendLead": {
+    "description": "what asking for more days does"
+  },
+  "absenceExtendOpenLead": "Your absence has no end yet. Say when to look at it again.",
+  "@absenceExtendOpenLead": {
+    "description": "a reported absence: only the day somebody looks again moves"
+  },
+  "absenceExtended": "It is saved.",
+  "@absenceExtended": {
+    "description": "after more days were asked for, or the next look was moved"
+  },
+  "absenceKindHelper": "Only you and whoever decides read it.",
+  "@absenceKindHelper": {
+    "description": "who reads the reason"
+  },
+  "absenceKindLabel": "Reason",
+  "@absenceKindLabel": {
+    "description": "the choice of the reason"
+  },
+  "absenceKindLeave": "Leave",
+  "@absenceKindLeave": {
+    "description": "a reason"
+  },
+  "absenceKindMissing": "Choose a reason.",
+  "@absenceKindMissing": {
+    "description": "no reason chosen"
+  },
+  "absenceKindOther": "Other",
+  "@absenceKindOther": {
+    "description": "a reason"
+  },
+  "absenceKindSick": "Sick",
+  "@absenceKindSick": {
+    "description": "a reason"
+  },
+  "absenceLost": "No answer came. Send it again: it is never saved twice.",
+  "@absenceLost": {
+    "description": "the answer did not arrive"
+  },
+  "absenceMine": "Time away",
+  "@absenceMine": {
+    "description": "Heading of a person's own absences"
+  },
+  "absenceNoTeacher": "Nobody is left to teach it.",
+  "@absenceNoTeacher": {
+    "description": "nobody is left to teach"
+  },
+  "absenceNone": "You have not asked for time away.",
+  "@absenceNone": {
+    "description": "no absence to show"
+  },
+  "absenceOpenNone": "Every session has a teacher.",
+  "@absenceOpenNone": {
+    "description": "the list is empty"
+  },
+  "absenceOpenTitle": "Sessions without a teacher",
+  "@absenceOpenTitle": {
+    "description": "page title: the sessions without a teacher"
+  },
+  "absenceOtherTeacher": "Another teacher is there.",
+  "@absenceOtherTeacher": {
+    "description": "another teacher remains"
+  },
+  "absencePartAfternoon": "Afternoon",
+  "@absencePartAfternoon": {
+    "description": "how much of the day"
+  },
+  "absencePartDay": "Whole day",
+  "@absencePartDay": {
+    "description": "how much of the day"
+  },
+  "absencePartMorning": "Morning",
+  "@absencePartMorning": {
+    "description": "how much of the day"
+  },
+  "absencePeople": "People booked",
+  "@absencePeople": {
+    "description": "opens the people of a session, where an appointment is moved or called off"
+  },
+  "absencePersonAway": "{person} · away",
+  "@absencePersonAway": {
+    "description": "who is away, in the list of sessions without a teacher",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "absencePlanner": "Replace, move or call off",
+  "@absencePlanner": {
+    "description": "opens the planner on the day of a class"
+  },
+  "absenceReason": "Reason: {kind}",
+  "@absenceReason": {
+    "description": "the reason, to the person and to whoever decides",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceReassign": "Give to somebody else",
+  "@absenceReassign": {
+    "description": "an act on an appointment"
+  },
+  "absenceReport": "Report that I am away now",
+  "@absenceReport": {
+    "description": "button and title: report an urgent absence"
+  },
+  "absenceReportLead": "You are away from now on, until you say that you are back. {business} sees it at once.",
+  "@absenceReportLead": {
+    "description": "what reporting does",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceReportSend": "Report it",
+  "@absenceReportSend": {
+    "description": "reports the absence"
+  },
+  "absenceReported": "Your absence is reported.",
+  "@absenceReported": {
+    "description": "after the report"
+  },
+  "absenceReviewOn": "Next look on {day}",
+  "@absenceReviewOn": {
+    "description": "the day of the next look",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceSend": "Send the request",
+  "@absenceSend": {
+    "description": "sends the request"
+  },
+  "absenceSessions": "Sessions concerned",
+  "@absenceSessions": {
+    "description": "heading of the sessions an absence touches"
+  },
+  "absenceSessionsLead": "None of them changes by itself. Decide for each one.",
+  "@absenceSessionsLead": {
+    "description": "an absence changes no session"
+  },
+  "absenceSessionsNone": "No session is concerned.",
+  "@absenceSessionsNone": {
+    "description": "no session is touched"
+  },
+  "absenceSince": "Since {when}",
+  "@absenceSince": {
+    "description": "an absence without an end",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceSpoken": "{person}, {away}: {days}",
+  "@absenceSpoken": {
+    "description": "the days of a person, to a screen reader",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "away": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceStateApproved": "Approved",
+  "@absenceStateApproved": {
+    "description": "where a request stands"
+  },
+  "absenceStateDeclined": "Declined",
+  "@absenceStateDeclined": {
+    "description": "where a request stands"
+  },
+  "absenceStateEnded": "Over",
+  "@absenceStateEnded": {
+    "description": "an absence that is over"
+  },
+  "absenceStateInForce": "Reported, no end yet",
+  "@absenceStateInForce": {
+    "description": "reported and running"
+  },
+  "absenceStateRequested": "Waiting for an answer",
+  "@absenceStateRequested": {
+    "description": "where a request stands"
+  },
+  "absenceStateUnanswered": "Not answered, so it does not stand",
+  "@absenceStateUnanswered": {
+    "description": "nobody answered in time"
+  },
+  "absenceStateWithdrawn": "Withdrawn",
+  "@absenceStateWithdrawn": {
+    "description": "where a request stands"
+  },
+  "absenceUntilDay": "Until",
+  "@absenceUntilDay": {
+    "description": "a date field: the new last day, or the day of the next look"
+  },
+  "absenceWeek": "Who is away this week",
+  "@absenceWeek": {
+    "description": "heading of the people away in a week"
+  },
+  "absenceWithdraw": "Withdraw",
+  "@absenceWithdraw": {
+    "description": "button and title: take the request back"
+  },
+  "absenceWithdrawLead": "You are no longer away on these days.",
+  "@absenceWithdrawLead": {
+    "description": "what withdrawing does"
+  },
+  "absenceWithdrawn": "It is withdrawn.",
+  "@absenceWithdrawn": {
+    "description": "after withdrawing"
+  },
   "accessKindNegotiations": "Price negotiations",
   "@accessKindNegotiations": {
     "description": "Shown as a title in access sheet (calendar), and 1 other place."
@@ -2823,6 +3119,15 @@
   "attentionReviewSettlements": "{count, plural, one{Look at 1 settlement report kept for review} other{Look at {count} settlement reports kept for review}}",
   "@attentionReviewSettlements": {
     "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionSessionsWithoutTeacher": "{count, plural, one{1 session has no teacher after an absence} other{{count} sessions have no teacher after an absence}}",
+  "@attentionSessionsWithoutTeacher": {
+    "description": "What needs you: one entry for all of them",
     "placeholders": {
       "count": {
         "type": "int"
@@ -19647,6 +19952,26 @@
       }
     }
   },
+  "draftSavedMissing": "Draft saved. Still missing in line {line}: {what}.",
+  "@draftSavedMissing": {
+    "description": "a quote or order draft was saved unfinished",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "draftShowMissing": "Go to the field",
+  "@draftShowMissing": {
+    "description": "button that leads to the first empty field"
+  },
+  "draftTotalOpen": "Total once every line has a price",
+  "@draftTotalOpen": {
+    "description": "in place of the total of an unfinished draft"
+  },
   "dsfinvkAttach": "Attach the TSE provider's export",
   "@dsfinvkAttach": {
     "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
@@ -28602,7 +28927,7 @@
       }
     }
   },
-  "guideHostOpenRecord": "Open the {kind, select, bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.",
+  "guideHostOpenRecord": "Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -28753,7 +29078,7 @@
   "@guidePageUnnamed": {
     "description": "Said of a page whose own title is not known to a guide, as in: Open: another page"
   },
-  "guideRecordKind": "{kind, select, bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}",
+  "guideRecordKind": "{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -38204,6 +38529,30 @@
       }
     }
   },
+  "lineAskItem": "Choose an item",
+  "@lineAskItem": {
+    "description": "under an empty item"
+  },
+  "lineAskPrice": "Enter a price",
+  "@lineAskPrice": {
+    "description": "under an empty price"
+  },
+  "lineAskQuantity": "Enter a quantity",
+  "@lineAskQuantity": {
+    "description": "under an empty quantity"
+  },
+  "lineAskText": "Enter a text",
+  "@lineAskText": {
+    "description": "under an empty line text"
+  },
+  "lineAskUnit": "Choose a unit",
+  "@lineAskUnit": {
+    "description": "under an empty unit"
+  },
+  "lineAskVariant": "Choose a variant",
+  "@lineAskVariant": {
+    "description": "under an empty variant"
+  },
   "lineFromQuote": "From {quote}, line {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -45508,6 +45857,18 @@
   "orderNotAllowedAction": "You may not do this with orders in this business.",
   "@orderNotAllowedAction": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderNotConfirmedMissing": "Not confirmed. Still missing in line {line}: {what}.",
+  "@orderNotConfirmedMissing": {
+    "description": "an unfinished order was not confirmed",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
   },
   "orderOneTimeCustomer": "One-time customer",
   "@orderOneTimeCustomer": {
@@ -53799,6 +54160,18 @@
   "quoteNotChanged": "The quote was not changed.",
   "@quoteNotChanged": {
     "description": "The server refused a change of a quote for a reason the app does not know. Followed by the sentence that the cause is not known."
+  },
+  "quoteNotSentMissing": "Not sent. Still missing in line {line}: {what}.",
+  "@quoteNotSentMissing": {
+    "description": "an unfinished quote was not sent",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
   },
   "quoteOpenOrder": "Open the order",
   "@quoteOpenOrder": {

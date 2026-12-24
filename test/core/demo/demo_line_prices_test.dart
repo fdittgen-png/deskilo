@@ -337,6 +337,8 @@ void main() {
     final container = ProviderContainer(overrides: demoOverrides(fixture))..listen(currentWorkspaceProvider, (_, _) {});
     addTearDown(container.dispose);
     final workspace = (await container.read(currentWorkspaceProvider.future))!;
+    // the answer depends on what the space has on, as on the server
+    await container.read(enabledFeaturesProvider.future);
     final answer = await container.read(linePriceReaderProvider).linePrice(
       workspace.id,
       const LinePriceQuestion(itemId: 'demo-item-mugs', unit: 'box'),

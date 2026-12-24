@@ -230,6 +230,366 @@ abstract class AppLocalizations {
   /// **'Version {version}'**
   String aboutVersion(String version);
 
+  /// more days asked for beside the approved end
+  ///
+  /// In en, this message translates to:
+  /// **'Also asked for, until {day}: not answered yet'**
+  String absenceAlsoAsked(String day);
+
+  /// button and title: ask for time away
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for time away'**
+  String get absenceAsk;
+
+  /// what asking does
+  ///
+  /// In en, this message translates to:
+  /// **'{business} decides. Until there is an answer, nothing changes.'**
+  String absenceAskLead(String business);
+
+  /// after the request was sent
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was sent. It waits for an answer.'**
+  String get absenceAsked;
+
+  /// whose business the person is away from
+  ///
+  /// In en, this message translates to:
+  /// **'Your time away at {business}'**
+  String absenceAt(String business);
+
+  /// the one word for a person who is not available
+  ///
+  /// In en, this message translates to:
+  /// **'away'**
+  String get absenceAway;
+
+  /// button and title: the person is back
+  ///
+  /// In en, this message translates to:
+  /// **'I am back'**
+  String get absenceBack;
+
+  /// after returning
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back. The absence is over.'**
+  String get absenceBackDone;
+
+  /// what returning does
+  ///
+  /// In en, this message translates to:
+  /// **'The absence ends now. Classes given to somebody else stay with them.'**
+  String get absenceBackLead;
+
+  /// how many people are booked
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nobody booked} one{1 person booked} other{{count} people booked}}'**
+  String absenceBooked(int count);
+
+  /// a date is missing or before the first
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day that is not before the first.'**
+  String get absenceDayMissing;
+
+  /// whoever decides opens the sessions before the answer
+  ///
+  /// In en, this message translates to:
+  /// **'See the sessions concerned'**
+  String get absenceDecideFirst;
+
+  /// button and title: more days
+  ///
+  /// In en, this message translates to:
+  /// **'Stay away longer'**
+  String get absenceExtend;
+
+  /// what asking for more days does
+  ///
+  /// In en, this message translates to:
+  /// **'The approved end stays as it is until there is an answer.'**
+  String get absenceExtendLead;
+
+  /// a reported absence: only the day somebody looks again moves
+  ///
+  /// In en, this message translates to:
+  /// **'Your absence has no end yet. Say when to look at it again.'**
+  String get absenceExtendOpenLead;
+
+  /// after more days were asked for, or the next look was moved
+  ///
+  /// In en, this message translates to:
+  /// **'It is saved.'**
+  String get absenceExtended;
+
+  /// who reads the reason
+  ///
+  /// In en, this message translates to:
+  /// **'Only you and whoever decides read it.'**
+  String get absenceKindHelper;
+
+  /// the choice of the reason
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get absenceKindLabel;
+
+  /// a reason
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get absenceKindLeave;
+
+  /// no reason chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason.'**
+  String get absenceKindMissing;
+
+  /// a reason
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get absenceKindOther;
+
+  /// a reason
+  ///
+  /// In en, this message translates to:
+  /// **'Sick'**
+  String get absenceKindSick;
+
+  /// the answer did not arrive
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. Send it again: it is never saved twice.'**
+  String get absenceLost;
+
+  /// Heading of a person's own absences
+  ///
+  /// In en, this message translates to:
+  /// **'Time away'**
+  String get absenceMine;
+
+  /// nobody is left to teach
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is left to teach it.'**
+  String get absenceNoTeacher;
+
+  /// no absence to show
+  ///
+  /// In en, this message translates to:
+  /// **'You have not asked for time away.'**
+  String get absenceNone;
+
+  /// the list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Every session has a teacher.'**
+  String get absenceOpenNone;
+
+  /// page title: the sessions without a teacher
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions without a teacher'**
+  String get absenceOpenTitle;
+
+  /// another teacher remains
+  ///
+  /// In en, this message translates to:
+  /// **'Another teacher is there.'**
+  String get absenceOtherTeacher;
+
+  /// how much of the day
+  ///
+  /// In en, this message translates to:
+  /// **'Afternoon'**
+  String get absencePartAfternoon;
+
+  /// how much of the day
+  ///
+  /// In en, this message translates to:
+  /// **'Whole day'**
+  String get absencePartDay;
+
+  /// how much of the day
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get absencePartMorning;
+
+  /// opens the people of a session, where an appointment is moved or called off
+  ///
+  /// In en, this message translates to:
+  /// **'People booked'**
+  String get absencePeople;
+
+  /// who is away, in the list of sessions without a teacher
+  ///
+  /// In en, this message translates to:
+  /// **'{person} · away'**
+  String absencePersonAway(String person);
+
+  /// opens the planner on the day of a class
+  ///
+  /// In en, this message translates to:
+  /// **'Replace, move or call off'**
+  String get absencePlanner;
+
+  /// the reason, to the person and to whoever decides
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {kind}'**
+  String absenceReason(String kind);
+
+  /// an act on an appointment
+  ///
+  /// In en, this message translates to:
+  /// **'Give to somebody else'**
+  String get absenceReassign;
+
+  /// button and title: report an urgent absence
+  ///
+  /// In en, this message translates to:
+  /// **'Report that I am away now'**
+  String get absenceReport;
+
+  /// what reporting does
+  ///
+  /// In en, this message translates to:
+  /// **'You are away from now on, until you say that you are back. {business} sees it at once.'**
+  String absenceReportLead(String business);
+
+  /// reports the absence
+  ///
+  /// In en, this message translates to:
+  /// **'Report it'**
+  String get absenceReportSend;
+
+  /// after the report
+  ///
+  /// In en, this message translates to:
+  /// **'Your absence is reported.'**
+  String get absenceReported;
+
+  /// the day of the next look
+  ///
+  /// In en, this message translates to:
+  /// **'Next look on {day}'**
+  String absenceReviewOn(String day);
+
+  /// sends the request
+  ///
+  /// In en, this message translates to:
+  /// **'Send the request'**
+  String get absenceSend;
+
+  /// heading of the sessions an absence touches
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions concerned'**
+  String get absenceSessions;
+
+  /// an absence changes no session
+  ///
+  /// In en, this message translates to:
+  /// **'None of them changes by itself. Decide for each one.'**
+  String get absenceSessionsLead;
+
+  /// no session is touched
+  ///
+  /// In en, this message translates to:
+  /// **'No session is concerned.'**
+  String get absenceSessionsNone;
+
+  /// an absence without an end
+  ///
+  /// In en, this message translates to:
+  /// **'Since {when}'**
+  String absenceSince(String when);
+
+  /// the days of a person, to a screen reader
+  ///
+  /// In en, this message translates to:
+  /// **'{person}, {away}: {days}'**
+  String absenceSpoken(String person, String away, String days);
+
+  /// where a request stands
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get absenceStateApproved;
+
+  /// where a request stands
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get absenceStateDeclined;
+
+  /// an absence that is over
+  ///
+  /// In en, this message translates to:
+  /// **'Over'**
+  String get absenceStateEnded;
+
+  /// reported and running
+  ///
+  /// In en, this message translates to:
+  /// **'Reported, no end yet'**
+  String get absenceStateInForce;
+
+  /// where a request stands
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for an answer'**
+  String get absenceStateRequested;
+
+  /// nobody answered in time
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered, so it does not stand'**
+  String get absenceStateUnanswered;
+
+  /// where a request stands
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get absenceStateWithdrawn;
+
+  /// a date field: the new last day, or the day of the next look
+  ///
+  /// In en, this message translates to:
+  /// **'Until'**
+  String get absenceUntilDay;
+
+  /// heading of the people away in a week
+  ///
+  /// In en, this message translates to:
+  /// **'Who is away this week'**
+  String get absenceWeek;
+
+  /// button and title: take the request back
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get absenceWithdraw;
+
+  /// what withdrawing does
+  ///
+  /// In en, this message translates to:
+  /// **'You are no longer away on these days.'**
+  String get absenceWithdrawLead;
+
+  /// after withdrawing
+  ///
+  /// In en, this message translates to:
+  /// **'It is withdrawn.'**
+  String get absenceWithdrawn;
+
   /// Shown as a title in access sheet (calendar), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -3282,6 +3642,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Look at 1 settlement report kept for review} other{Look at {count} settlement reports kept for review}}'**
   String attentionReviewSettlements(int count);
+
+  /// What needs you: one entry for all of them
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 session has no teacher after an absence} other{{count} sessions have no teacher after an absence}}'**
+  String attentionSessionsWithoutTeacher(int count);
 
   /// #2332: attentionSetUp
   ///
@@ -22440,6 +22806,24 @@ abstract class AppLocalizations {
   /// **'{first} · {second}'**
   String dotPair(String first, String second);
 
+  /// a quote or order draft was saved unfinished
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved. Still missing in line {line}: {what}.'**
+  String draftSavedMissing(String line, String what);
+
+  /// button that leads to the first empty field
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the field'**
+  String get draftShowMissing;
+
+  /// in place of the total of an unfinished draft
+  ///
+  /// In en, this message translates to:
+  /// **'Total once every line has a price'**
+  String get draftTotalOpen;
+
   /// #4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file
   ///
   /// In en, this message translates to:
@@ -33507,7 +33891,7 @@ abstract class AppLocalizations {
   /// A guide step on the page of one record, while none is open; the kind comes from the page.
   ///
   /// In en, this message translates to:
-  /// **'Open the {kind, select, bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.'**
+  /// **'Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.'**
   String guideHostOpenRecord(String kind);
 
   /// #1867 live guide host
@@ -33675,7 +34059,7 @@ abstract class AppLocalizations {
   /// The page of one record, named after the kind of record it shows.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
+  /// **'{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
   String guideRecordKind(String kind);
 
   /// The guides and their editor: guideSecondBody
@@ -44462,6 +44846,42 @@ abstract class AppLocalizations {
   /// **'{line} goes to {address}'**
   String lineAddressLine(String line, String address);
 
+  /// under an empty item
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an item'**
+  String get lineAskItem;
+
+  /// under an empty price
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price'**
+  String get lineAskPrice;
+
+  /// under an empty quantity
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity'**
+  String get lineAskQuantity;
+
+  /// under an empty line text
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a text'**
+  String get lineAskText;
+
+  /// under an empty unit
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a unit'**
+  String get lineAskUnit;
+
+  /// under an empty variant
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a variant'**
+  String get lineAskVariant;
+
   /// #5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now
   ///
   /// In en, this message translates to:
@@ -53323,6 +53743,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You may not do this with orders in this business.'**
   String get orderNotAllowedAction;
+
+  /// an unfinished order was not confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed. Still missing in line {line}: {what}.'**
+  String orderNotConfirmedMissing(String line, String what);
 
   /// the switch of the order editor that replaces the customer picker by the customer's name and address, and the line on an order's page whose customer was made by the order
   ///
@@ -63172,6 +63598,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The quote was not changed.'**
   String get quoteNotChanged;
+
+  /// an unfinished quote was not sent
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. Still missing in line {line}: {what}.'**
+  String quoteNotSentMissing(String line, String what);
 
   /// sales orders: an order made from an accepted quote (#4623 SO2)
   ///

@@ -66,7 +66,9 @@ class OrderSummaryCard extends ConsumerWidget {
                   style: theme.textTheme.headlineMedium?.emphasised.copyWith(
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
-                ),
+                )
+              else if (shown?.missing.isNotEmpty ?? false)
+                Text(l10n.draftTotalOpen, key: const ValueKey('order-total-open')),
               orderStatusChip(l10n, order, format: appFormatOf(context), key: const ValueKey('order-status')),
               // whether its invoice was paid, read from the invoice; nothing before there is one
               ?orderPaymentChip(context, order, key: const ValueKey('order-payment')),

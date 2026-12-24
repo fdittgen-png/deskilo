@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/failure/problem_report.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart' show InvoiceStatusKind;
@@ -83,6 +84,20 @@ String quoteDate(BuildContext context, DateTime d) =>
 /// An amount of a sent revision, in its own currency.
 String quoteAmount(BuildContext context, QuoteTotals totals) =>
     personalFormatOf(context).moneyNamed(totals.currency).formatMinor(totals.totalCents);
+
+/// What the row of [quote] says in place of a sum: the total once it is sent; for a draft what its lines come to before
+/// VAT, or that the total waits while a part is missing.
+String quoteRowAmount(BuildContext context, CustomerQuote quote) {
+  if (quote.shown?.totals case final totals?) return quoteAmount(context, totals);
+  if (quote.shown?.missing.isNotEmpty ?? false) return context.l10n.draftTotalOpen;
+  final format = appFormatOf(context);
+  final nets = [
+    for (final line in quote.draft?.lines ?? const <StandaloneLine>[]) quoteLineNetMinor(line, format.currencyCode),
+  ];
+  if (nets.isEmpty || nets.contains(null)) return '';
+  final net = nets.fold<int>(0, (sum, n) => sum + n!);
+  return context.l10n.quoteNetSoFar(format.money(net, currency: format.currencyCode));
+}
 
 /// The customers' names by subject, for the rows that name one.
 Map<String, String> quoteCustomerNames(List<BillingParty> customers) => {

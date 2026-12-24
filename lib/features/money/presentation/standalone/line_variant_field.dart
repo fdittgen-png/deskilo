@@ -12,6 +12,7 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart' show FormGap;
 import '../../domain/line_variant.dart';
 import '../../providers/item_variants_provider.dart';
+import 'line_asks.dart';
 import 'line_pricing.dart';
 import 'standalone_line_form.dart';
 
@@ -43,6 +44,7 @@ class LineVariantField extends ConsumerWidget {
         key: ValueKey('standalone-line-$index-variant'),
         label: l.standaloneFieldVariant,
         hint: l.standaloneInvoiceLineVariantHint,
+        error: form.ask(l, StandaloneLineFact.variant),
         value: variants.any((v) => v.id == held) ? held : null,
         items: [for (final v in variants) (v.id, v.label)],
         onChanged: enabled

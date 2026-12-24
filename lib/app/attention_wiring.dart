@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../features/workspace/providers/attention_changes.dart';
 import '../features/workspace/providers/attention_sources.dart';
 import '../features/workspace/providers/workspace_attention_sources.dart';
+import 'attention_sources/absence_attention_source.dart';
 import 'attention_sources/event_attention_source.dart';
 import 'attention_sources/installation_attention_sources.dart';
 import 'attention_sources/money_attention_sources.dart';
@@ -30,6 +31,7 @@ final List<Override> attentionFromFeatures = [
     ...moneyReviewAttentionSources,
     ...stockAttentionSources,
     ...peopleAttentionSources,
+    openSessionsAttention,
     ...installationAttentionSources,
     ...yoursAttentionSources,
   ]),
@@ -54,6 +56,8 @@ const _attentionTables = {
   // a rental made, cancelled, or taken by an invoice
   'rentals': {'reservations', 'invoices'},
   'reversals': {'payment_intents'},
+  // an absence is approved as an event; a session given to somebody else is read again with What needs you itself
+  'openSessions': {'events'},
   // a place paid and a line matched are both booked as an entry
   'openClassPlaces': {'ledger_entries'},
   'bankLines': {'ledger_entries'},

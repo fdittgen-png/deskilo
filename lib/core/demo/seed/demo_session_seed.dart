@@ -668,6 +668,9 @@ class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
 
   final Map<String, ReassignedAppointment> _reassigned = {};
 
+  /// Whether a practitioner is away at any time between two moments: they are offered to nobody then.
+  bool Function(String practitionerId, DateTime from, DateTime to) away = (_, _, _) => false;
+
   /// The members [practitionerId] has an appointment with in the business [ws].
   Future<Set<String>> clientsOf(String ws, String practitionerId) async {
     await _services(ws);
@@ -741,7 +744,7 @@ class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
         final from = start.subtract(Duration(minutes: s.before));
         final to = start.add(Duration(minutes: s.minutes + s.after));
         final free = [for (final r in rooms) if (r == null || _clear((x) => x.room == r, from, to)) r];
-        if (free.isEmpty || !_clear((x) => x.practitionerId == p.id, from, to)) continue;
+        if (free.isEmpty || away(p.id, from, to) || !_clear((x) => x.practitionerId == p.id, from, to)) continue;
         final time = FreeTime(practitionerId: p.id, startsAt: start, endsAt: start.add(Duration(minutes: s.minutes)));
         out.add((time: time, rank: rank, rooms: free));
       }
@@ -828,7 +831,8 @@ class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
     final giver = _givers(workspaceId, s.id, practitionerId).firstOrNull;
     if (giver == null) throw _refused({'reason': SessionBookingRefusal.notDelivered.wire});
     final works = _starts(giver, s, demoDateOf(drawn.startsAt)).contains(drawn.startsAt);
-    if (!works || !_clear((x) => x.practitionerId == giver.id && x.sessionId != sessionId, h.from, h.to)) {
+    if (!works || away(giver.id, h.from, h.to) ||
+        !_clear((x) => x.practitionerId == giver.id && x.sessionId != sessionId, h.from, h.to)) {
       throw _refused({'reason': SessionBookingRefusal.practitionerBusy.wire,
           'next': _next(workspaceId, s, giver.id, drawn.startsAt).take(1).toList()});
     }
