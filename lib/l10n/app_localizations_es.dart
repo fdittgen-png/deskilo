@@ -47963,6 +47963,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchWordsFunctionDunning => 'vencido, impagado, moroso';
 
   @override
+  String get searchWordsFunctionEmployees =>
+      'trabajador, nómina, salario, contrato de trabajo';
+
+  @override
   String get searchWordsFunctionInvoiceCreditNotes =>
       'devolución, reembolso, anular una factura, abono';
 

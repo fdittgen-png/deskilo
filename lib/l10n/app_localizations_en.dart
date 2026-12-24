@@ -47634,6 +47634,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsFunctionDunning => 'unpaid, overdue, chase';
 
   @override
+  String get searchWordsFunctionEmployees =>
+      'staff, salary, wages, payroll, work contract';
+
+  @override
   String get searchWordsFunctionInvoiceCreditNotes =>
       'refund, cancel an invoice';
 

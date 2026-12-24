@@ -62,6 +62,7 @@
   "searchWordsFunctionNfcBadges": "schlüssel, zugang, chip, ausweis",
   "searchWordsFunctionBadgeSignIn": "karte, schlüssel, zugang, einloggen",
   "searchWordsFunctionMemberDataExport": "daten löschen, konto löschen",
+  "searchWordsFunctionEmployees": "mitarbeiter, personal, gehalt, arbeitsvertrag",
   "searchWordsFunctionSubscriptionInvoices": "monatlich, wiederkehrend, jeden monat",
   "searchWordsFunctionPromotions": "sonderangebot, rabatt, schlussverkauf",
   "searchWordsFunctionParking": "auto, stellplatz, garage",

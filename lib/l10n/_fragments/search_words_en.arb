@@ -251,6 +251,10 @@
   "@searchWordsFunctionMemberDataExport": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Export & erasure\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionEmployees": "staff, salary, wages, payroll, work contract",
+  "@searchWordsFunctionEmployees": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Employees\"; words a person would type, not a translation"
+  },
   "searchWordsFunctionSubscriptionInvoices": "recurring, every month",
   "@searchWordsFunctionSubscriptionInvoices": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Subscription invoices\"; words a person would type, not a translation"

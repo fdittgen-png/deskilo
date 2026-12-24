@@ -73761,6 +73761,12 @@ abstract class AppLocalizations {
   /// **'unpaid, overdue, chase'**
   String get searchWordsFunctionDunning;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Employees"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'staff, salary, wages, payroll, work contract'**
+  String get searchWordsFunctionEmployees;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Credit notes for invoices"; words a person would type, not a translation
   ///
   /// In en, this message translates to:

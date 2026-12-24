@@ -26460,6 +26460,7 @@
   "searchWordsFunctionCustomerQuotes": "stima, proposta",
   "searchWordsFunctionDocuments": "file, contratti, cartella",
   "searchWordsFunctionDunning": "scaduto, non pagato, insoluto",
+  "searchWordsFunctionEmployees": "personale, stipendio, salario, contratto di lavoro",
   "searchWordsFunctionInvoiceCreditNotes": "rimborso, rimborsare, annullare una fattura, storno",
   "searchWordsFunctionMemberDataExport": "eliminare i miei dati, eliminare account",
   "searchWordsFunctionMultiSite": "filiale, succursale, secondo negozio",

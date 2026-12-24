@@ -62768,6 +62768,10 @@
   "@searchWordsFunctionDunning": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Payment reminders\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionEmployees": "staff, salary, wages, payroll, work contract",
+  "@searchWordsFunctionEmployees": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Employees\"; words a person would type, not a translation"
+  },
   "searchWordsFunctionInvoiceCreditNotes": "refund, cancel an invoice",
   "@searchWordsFunctionInvoiceCreditNotes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Credit notes for invoices\"; words a person would type, not a translation"

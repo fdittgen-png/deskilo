@@ -9638,6 +9638,7 @@ Map<String, _Getter> _part15() => {
   'schemaUpdateTitle': (l) => l.schemaUpdateTitle,
   'searchKindBookingToday': (l) => l.searchKindBookingToday,
   'searchWordsFunctionCustomerQuotes': (l) => l.searchWordsFunctionCustomerQuotes,
+  'searchWordsFunctionEmployees': (l) => l.searchWordsFunctionEmployees,
   'searchWordsFunctionSalesOrders': (l) => l.searchWordsFunctionSalesOrders,
   'searchWordsFunctionSessionPasses': (l) => l.searchWordsFunctionSessionPasses,
   'searchWordsFunctionSessions': (l) => l.searchWordsFunctionSessions,

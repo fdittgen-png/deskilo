@@ -20309,6 +20309,7 @@ const Set<String> uiLabelKeys = {
   'searchWordsFunctionCustomerQuotes',
   'searchWordsFunctionDocuments',
   'searchWordsFunctionDunning',
+  'searchWordsFunctionEmployees',
   'searchWordsFunctionInvoiceCreditNotes',
   'searchWordsFunctionMemberDataExport',
   'searchWordsFunctionMultiSite',
