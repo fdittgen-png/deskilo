@@ -34718,6 +34718,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Fijado por la fecha del pedido: bórrela para dar a cada línea la suya';
 
   @override
+  String get orderMoreAbout => 'Más sobre este pedido';
+
+  @override
   String get orderNoCustomers =>
       'Añada primero un cliente facturado: un pedido se toma de uno de ellos.';
 
@@ -34800,6 +34803,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get orderProjectNone =>
       'El libro de proyectos aún no tiene ningún proyecto.';
+
+  @override
+  String get orderProjectNotFor => 'Para ningún proyecto';
+
+  @override
+  String get orderProjectProposed =>
+      'El único proyecto en curso de este cliente. Elija «Para ningún proyecto» si el pedido no es para ninguno.';
+
+  @override
+  String get orderProjectUnread =>
+      'No se han podido leer los proyectos, por lo que no se propone ninguno.';
 
   @override
   String get orderRestClose => 'Cerrar el resto';

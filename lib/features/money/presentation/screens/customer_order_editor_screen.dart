@@ -32,6 +32,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/line_numbering.dart';
+import '../../domain/order_project_choice.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/customer_order_providers.dart';
@@ -41,6 +42,7 @@ import '../../providers/payment_term_profile_providers.dart' show paymentTermPro
 import '../orders/order_dates_parts.dart';
 import '../orders/order_editor_form.dart';
 import '../orders/order_header_fields.dart';
+import '../orders/order_kind_fields.dart';
 import '../orders/order_line_fields.dart';
 import '../orders/order_one_time_customer.dart';
 import '../orders/order_text.dart';
@@ -140,7 +142,8 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
         _form
           ..orderId = value.orderId
           ..version = value.version
-          ..revision = value.revision;
+          ..revision = value.revision
+          ..proposal.saved();
         // the server sets the currency on every save (a draft never confirmed takes the business's): the field shows
         // the one it kept, and the next save sends it back
         if (value.currency case final code?) _form.header = _form.header.withCurrency(code);
@@ -309,6 +312,50 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     return ListenableBuilder(listenable: _form, builder: (context, _) => _fields(context, workspaceId));
   }
 
+  /// The projects the order may be for, null while the project book is not available; the one running for the customer is
+  /// proposed on the way, as soon as both are known. A failed read proposes none.
+  AsyncValue<List<OrderProjectChoice>>? _proposeProject(String workspaceId, DateTime today) {
+    final projects = MoneyViewData.gates(ref).projectBookOn ? ref.watch(orderProjectChoicesProvider(workspaceId)) : null;
+    _form.header = _form.proposal.on(
+      _form.header,
+      customer: _form.oneTime.on ? null : _form.doc.subject,
+      projects: projects == null || projects.hasError ? null : projects.value,
+      day: today,
+    );
+    return projects;
+  }
+
+  /// The order's kind and what it names, for the first card. What the person chooses there ends the proposing.
+  ({Widget type, Widget? names}) _kind(
+    String workspaceId,
+    OrderHeaderScope scope,
+    AsyncValue<List<OrderProjectChoice>>? projects, {
+    required bool offersOneTime,
+  }) => orderKindFields(
+    header: _form.header,
+    scope: scope,
+    projects: (
+      read: projects,
+      readAgain: () => ref.read(orderProjectsReadAgainProvider)(workspaceId),
+      proposedId: _form.proposal.projectId,
+      savedTitle: _form.savedProjectTitle,
+    ),
+    // recorder-key-exempt: hands the callback on to the keyed fields
+    onChanged: _form.busy
+        ? null
+        : (header) {
+            // a retail sale opens on the one-time customer's form, while nobody chose otherwise
+            final oneTime = _form.oneTime;
+            if (offersOneTime && header.type == OrderType.retail && !oneTime.touched && _form.doc.subject == null) {
+              oneTime.on = true;
+            }
+            _form
+              ..proposal.decided()
+              ..header = header;
+            _edited(workspaceId);
+          },
+  );
+
   Widget _fields(BuildContext context, String workspaceId) {
     final l10n = context.l10n;
     // the one-time customers are read too, so the order's own opens on its form; the customer field says a failed read
@@ -324,6 +371,8 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     // one-time customer until the first confirmation
     final offersOneTime = MoneyViewData.gates(ref).oneTimeCustomersOn && !_form.typeFixed &&
         (_form.orderId == null || (own?.oneTime ?? false));
+    final projects = _proposeProject(workspaceId, today);
+    final scope = (workspaceId: workspaceId, subjectId: doc.subject, orderId: _form.orderId, typeFixed: _form.typeFixed);
     // The long task's column holds the form; at the desk the summary stands beside it, below that after the fields.
     // built whole, so a message can lead to a line that is out of view
     return SingleChildScrollView(
@@ -344,6 +393,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
             notesLabel: l10n.quoteFieldNotes,
             noCustomers: l10n.orderNoCustomers,
           ),
+          kind: _kind(workspaceId, scope, projects, offersOneTime: offersOneTime),
           customerLead: offersOneTime && _form.orderId == null
               ? OrderOneTimeCustomerSwitch(
                   key: const ValueKey('order-one-time-customer'),
@@ -399,17 +449,8 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           key: const ValueKey('order-header-fields'),
           header: _form.header,
           locked: _form.busy,
-          scope: (
-            workspaceId: workspaceId,
-            subjectId: doc.subject,
-            orderId: _form.orderId,
-            typeFixed: _form.typeFixed,
-          ),
+          scope: scope,
           onChanged: (header) {
-            // a retail sale opens on the one-time customer's form, while nobody chose otherwise
-            if (offersOneTime && header.type == OrderType.retail && !oneTime.touched && doc.subject == null) {
-              oneTime.on = true;
-            }
             _form.header = header;
             _edited(workspaceId);
           },

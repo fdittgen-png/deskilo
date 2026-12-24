@@ -34791,6 +34791,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Fissato dalla data dell\'ordine: cancellala per dare a ogni riga la sua';
 
   @override
+  String get orderMoreAbout => 'Altro su questo ordine';
+
+  @override
   String get orderNoCustomers =>
       'Aggiunga prima un cliente fatturato: un ordine si prende da uno di loro.';
 
@@ -34873,6 +34876,17 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get orderProjectNone =>
       'Il registro dei progetti non contiene ancora alcun progetto.';
+
+  @override
+  String get orderProjectNotFor => 'Per nessun progetto';
+
+  @override
+  String get orderProjectProposed =>
+      'L\'unico progetto in corso di questo cliente. Scelga «Per nessun progetto» se l\'ordine non ne riguarda nessuno.';
+
+  @override
+  String get orderProjectUnread =>
+      'Non è stato possibile leggere i progetti, quindi non ne viene proposto nessuno.';
 
   @override
   String get orderRestClose => 'Chiudi il resto';

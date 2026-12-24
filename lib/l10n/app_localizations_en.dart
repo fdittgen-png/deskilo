@@ -34487,6 +34487,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Set by the order\'s day: clear that day to give each line its own';
 
   @override
+  String get orderMoreAbout => 'More about this order';
+
+  @override
   String get orderNoCustomers =>
       'Add a billing customer first: an order is taken from one.';
 
@@ -34568,6 +34571,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderProjectNone => 'The project book holds no project yet.';
+
+  @override
+  String get orderProjectNotFor => 'Not for a project';
+
+  @override
+  String get orderProjectProposed =>
+      'The only project running for this customer. Choose \"Not for a project\" if the order is for none.';
+
+  @override
+  String get orderProjectUnread =>
+      'The projects could not be read, so none is proposed.';
 
   @override
   String get orderRestClose => 'Close the rest';

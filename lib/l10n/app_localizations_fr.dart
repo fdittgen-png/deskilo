@@ -34881,6 +34881,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Fixé par la date de la commande : effacez-la pour donner à chaque ligne la sienne';
 
   @override
+  String get orderMoreAbout => 'Plus sur cette commande';
+
+  @override
   String get orderNoCustomers =>
       'Ajoutez d\'abord un client facturé : une commande est prise auprès de l\'un d\'eux.';
 
@@ -34964,6 +34967,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderProjectNone =>
       'Le carnet de projets ne contient encore aucun projet.';
+
+  @override
+  String get orderProjectNotFor => 'Pour aucun projet';
+
+  @override
+  String get orderProjectProposed =>
+      'Le seul projet en cours de ce client. Choisissez « Pour aucun projet » si la commande n’en concerne aucun.';
+
+  @override
+  String get orderProjectUnread =>
+      'Les projets n’ont pas pu être lus : aucun n’est proposé.';
 
   @override
   String get orderRestClose => 'Solder le reste';

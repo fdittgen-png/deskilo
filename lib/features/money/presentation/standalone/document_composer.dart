@@ -10,7 +10,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart' show LongTaskStart;
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
@@ -26,6 +25,7 @@ import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItem
 import '../screens/money_view_data.dart';
 import 'document_composer_words.dart';
 import 'document_customer_field.dart';
+import 'document_section_head.dart';
 import 'document_terms_field.dart';
 import 'line_facts.dart';
 import 'line_pricing.dart';
@@ -144,6 +144,7 @@ class DocumentComposer extends ConsumerWidget {
     required this.onChanged,
     this.pieces = false,
     this.onReferenceChanged,
+    this.kind,
     this.customerLead,
     this.customerOverride,
     this.lineFacts,
@@ -172,6 +173,9 @@ class DocumentComposer extends ConsumerWidget {
 
   /// Called when the reference or order is typed, for a screen that must know (an invoice's preview goes stale).
   final VoidCallback? onReferenceChanged;
+
+  /// What decides the document beside its customer (an order's type), and what that names (its project); null: nothing.
+  final ({Widget type, Widget? names})? kind;
 
   /// Shown above the customer, for a screen that offers another way to name it (an order's one-time customer switch).
   final Widget? customerLead;
@@ -263,7 +267,7 @@ class DocumentComposer extends ConsumerWidget {
       children: [
         _about(context, ref),
         const FormGap.large(),
-        _section(context, Icons.format_list_numbered, l.standaloneInvoiceLines),
+        DocumentSectionHead(icon: Icons.format_list_numbered, title: l.standaloneInvoiceLines),
         const FormGap.small(),
         if (draft.rentalsTakenOff > 0) RentalsTakenOffNote(count: draft.rentalsTakenOff),
         ?linesLead,
@@ -335,13 +339,6 @@ class DocumentComposer extends ConsumerWidget {
     );
   }
 
-  /// The heading [title] of a part of the document, beside its [icon].
-  Widget _section(BuildContext context, IconData icon, String title) => Row(children: [
-    Icon(icon, color: Theme.of(context).colorScheme.primary),
-    const SizedBox(width: AppSpacing.sm),
-    Expanded(child: Text(title, style: Theme.of(context).textTheme.titleMedium?.strong)),
-  ]);
-
   /// The first card: who the document is for, its terms, its dates, the buyer's reference and the notes.
   Widget _about(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
@@ -367,23 +364,21 @@ class DocumentComposer extends ConsumerWidget {
       enabled: !locked,
       onChanged: (_) => typed(),
     );
+    final notes = switch (words.notesLabel) {
+      final label? => AppTextField(key: ValueKey('$p-notes'), controller: draft.notes, label: label, enabled: !locked),
+      null => null,
+    };
     return Card.outlined(
       margin: EdgeInsets.zero,
       child: Padding(
         padding: AppSpacing.mdAll,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          _section(context, Icons.business_outlined, l.invoicingColCustomer),
+          DocumentSectionHead(icon: Icons.business_outlined, title: l.invoicingColCustomer),
           const FormGap(),
           if (customerLead case final lead?) ...[lead, const FormGap.small()],
-          // a customer entered on the document takes the whole width; its payment terms follow it
-          if (customerOverride case final entered?) ...[
-            entered,
-            if (terms.isNotEmpty) ...[const FormGap(), payment],
-          ] else if (terms.isEmpty)
-            customer
-          else
-            FieldPair(first: customer, second: payment),
-          const FormGap(),
+          // what decides the document follows its customer, two to a line; a customer entered on it takes the whole width
+          if (customerOverride case final entered?) ...[entered, const FormGap()],
+          ..._pairs([if (customerOverride == null) customer, ?kind?.type, ?kind?.names, if (terms.isNotEmpty) payment]),
           if (dateField case final field?)
             // three dates on one line where each is as wide as in a pair
             FieldPair(
@@ -407,16 +402,23 @@ class DocumentComposer extends ConsumerWidget {
                 onChanged: (_) => typed(),
               ),
             )
+          else if (notes != null)
+            FieldPair(first: reference, second: notes)
           else
             reference,
-          if (words.notesLabel case final notes?) ...[
-            const FormGap(),
-            AppTextField(key: ValueKey('$p-notes'), controller: draft.notes, label: notes, enabled: !locked),
-          ],
+          if (words.orderLabel != null && notes != null) ...[const FormGap(), notes],
         ]),
       ),
     );
   }
+
+  /// [fields] two to a line, each line with the gap under it; the last stands alone when their number is odd.
+  List<Widget> _pairs(List<Widget> fields) => [
+    for (var i = 0; i < fields.length; i += 2) ...[
+      if (i + 1 < fields.length) FieldPair(first: fields[i], second: fields[i + 1]) else fields[i],
+      const FormGap(),
+    ],
+  ];
 
   /// The headings above the lines where they are rows of a table, under the reason why the business charges no VAT;
   /// nothing where they are cards, which name their own fields.

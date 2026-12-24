@@ -34837,6 +34837,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vom Tag des Auftrags vorgegeben: diesen Tag leeren, um jeder Position ihren eigenen zu geben';
 
   @override
+  String get orderMoreAbout => 'Mehr zu diesem Auftrag';
+
+  @override
   String get orderNoCustomers =>
       'Legen Sie zuerst einen Rechnungskunden an: Ein Auftrag kommt von einem von ihnen.';
 
@@ -34918,6 +34921,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderProjectNone => 'Das Projektbuch enthält noch kein Projekt.';
+
+  @override
+  String get orderProjectNotFor => 'Nicht für ein Projekt';
+
+  @override
+  String get orderProjectProposed =>
+      'Das einzige laufende Projekt dieses Kunden. Wählen Sie „Nicht für ein Projekt“, wenn der Auftrag zu keinem gehört.';
+
+  @override
+  String get orderProjectUnread =>
+      'Die Projekte konnten nicht gelesen werden, daher wird keines vorgeschlagen.';
 
   @override
   String get orderRestClose => 'Rest abschließen';

@@ -17,5 +17,9 @@
   "orderReturnExceeds": "Una devolución solo recoge líneas del pedido devuelto, y no más de lo entregado y aún no devuelto.",
   "orderTypeFactType": "el tipo de pedido",
   "orderTypeFactReturns": "el pedido devuelto",
-  "orderTypeFactProject": "el proyecto"
+  "orderTypeFactProject": "el proyecto",
+  "orderProjectNotFor": "Para ningún proyecto",
+  "orderProjectProposed": "El único proyecto en curso de este cliente. Elija «Para ningún proyecto» si el pedido no es para ninguno.",
+  "orderProjectUnread": "No se han podido leer los proyectos, por lo que no se propone ninguno.",
+  "orderMoreAbout": "Más sobre este pedido"
 }

@@ -19279,6 +19279,7 @@
   "@orderLineDateSetByOrder": {
     "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
   },
+  "orderMoreAbout": "Altro su questo ordine",
   "orderNoCustomers": "Aggiunga prima un cliente fatturato: un ordine si prende da uno di loro.",
   "orderNoInvoiceYet": "Un ordine confermato non è una fattura: nulla è dovuto né registrato finché non viene fatturato.",
   "orderNotAllowedAction": "Non può farlo con gli ordini di questa attività.",
@@ -19300,6 +19301,9 @@
   "orderPaymentVoid": "Fattura annullata",
   "orderProjectLine": "Progetto: {title}",
   "orderProjectNone": "Il registro dei progetti non contiene ancora alcun progetto.",
+  "orderProjectNotFor": "Per nessun progetto",
+  "orderProjectProposed": "L'unico progetto in corso di questo cliente. Scelga «Per nessun progetto» se l'ordine non ne riguarda nessuno.",
+  "orderProjectUnread": "Non è stato possibile leggere i progetti, quindi non ne viene proposto nessuno.",
   "orderRestClose": "Chiudi il resto",
   "orderRestClosed": "Chiuso",
   "orderRestClosedBecause": "Resto chiuso: {reason}",

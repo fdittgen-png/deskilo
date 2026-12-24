@@ -53672,6 +53672,12 @@ abstract class AppLocalizations {
   /// **'Set by the order\'s day: clear that day to give each line its own'**
   String get orderLineDateSetByOrder;
 
+  /// the heading over what an order says beside its first card: currency, payment method, discount, delivery, contact
+  ///
+  /// In en, this message translates to:
+  /// **'More about this order'**
+  String get orderMoreAbout;
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -53797,6 +53803,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The project book holds no project yet.'**
   String get orderProjectNone;
+
+  /// the choice of an order's project field that names none
+  ///
+  /// In en, this message translates to:
+  /// **'Not for a project'**
+  String get orderProjectNotFor;
+
+  /// under the project field when the editor proposed the customer's one running project
+  ///
+  /// In en, this message translates to:
+  /// **'The only project running for this customer. Choose \"Not for a project\" if the order is for none.'**
+  String get orderProjectProposed;
+
+  /// under the project field when the project book could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The projects could not be read, so none is proposed.'**
+  String get orderProjectUnread;
 
   /// Action and form title: ends an order of which a part came
   ///
