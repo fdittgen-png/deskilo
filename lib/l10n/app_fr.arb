@@ -21207,6 +21207,7 @@
     "description": "The form of a supplier's bill"
   },
   "purchaseBillNoCategory": "Sans catégorie",
+  "purchaseBillNoDraft": "Cette facture a été envoyée entre-temps et n'est plus un brouillon. Vos saisies n'ont pas été enregistrées.",
   "purchaseBillNoOrder": "Aucune commande",
   "purchaseBillOptional": "{label} (facultatif)",
   "purchaseBillOrder": "Bon de commande",

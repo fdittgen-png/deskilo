@@ -5,6 +5,7 @@ import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_bill_date_missing.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_decision_bar.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -46,6 +47,14 @@ Future<(BillPurchases, String)> _page(WidgetTester tester, PurchaseBillDraft dra
   purchases.sent.clear();
   await pumpBill(tester, _Page(id), purchases: purchases, orders: orders, size: size, scale: scale);
   return (purchases, id);
+}
+
+/// Orders that cannot say which of them a bill charges.
+class _UnreadOrders extends BillOrders {
+  _UnreadOrders() : super(const []);
+
+  @override
+  Future<String?> billOrderId(String workspaceId, String purchaseId) async => throw StateError('unread');
 }
 
 void main() {
@@ -109,4 +118,63 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('a draft in another currency keeps it and its rate', (tester) async {
+    final rate = ExchangeRateEntry(rate: ExactDecimal.parse('1.0657'), rateDate: DateTime(2026, 12, 4), source: 'manual');
+    final (purchases, id) = await _page(
+      tester,
+      oneLineBill(grossCents: 48000, taxCents: 0, supplierId: 's-1', originalDate: DateTime(2026, 12, 5), currency: 'CHF', exchangeRate: rate),
+    );
+    await tapBill(tester, 'purchase-edit');
+    await typeBill(tester, 'purchase-reference', 'F-8');
+    await tapBill(tester, 'purchase-save');
+    expect((purchases.sent.single.currency, purchases.sent.single.exchangeRate), ('CHF', rate));
+    expect((await purchases.fetchExchangeRate('ws', id))?.entry, rate);
+  });
+
+  testWidgets('a draft from a bank line stays its bill, which the form does not name', (tester) async {
+    final (purchases, id) = await _page(
+      tester,
+      oneLineBill(grossCents: 12000, taxCents: 0, supplierId: 's-1', originalDate: DateTime(2026, 12, 5), sourceBankLineId: 'bank-1'),
+    );
+    await tapBill(tester, 'purchase-edit');
+    await typeBill(tester, 'purchase-reference', 'F-8');
+    await tapBill(tester, 'purchase-save');
+    expect(purchases.sent.single.toPayload().containsKey('source_bank_line_id'), isFalse);
+    expect(purchases.sourceLines[id], 'bank-1');
+  });
+
+  for (final loadedAgain in [false, true]) {
+    testWidgets('a draft sent meanwhile closes the form and says why; loaded again: $loadedAgain', (tester) async {
+      final (purchases, id) = await _page(tester, _draft(date: DateTime(2026, 12, 5)));
+      await tapBill(tester, 'purchase-edit');
+      await typeBill(tester, 'purchase-reference', 'MINE');
+      if (loadedAgain) {
+        final held = await purchases.fetchDetail('ws', id);
+        final other = PurchaseBillDraft.withLines(
+          purchaseId: id,
+          expectedRevision: held.revision,
+          reference: 'OTHER',
+          originalDate: DateTime(2026, 12, 2),
+          lines: _draft().lines,
+        );
+        await purchases.saveDraft('ws', 'other', other);
+        await tapBill(tester, 'purchase-save');
+      }
+      await purchases.submitBill('ws', id, (await purchases.fetchDetail('ws', id)).revision, 'sent');
+      await tapBill(tester, loadedAgain ? 'purchase-load-again' : 'purchase-save');
+      expect(billField('purchase-reference'), findsNothing, reason: 'the form is closed');
+      expect(find.textContaining('was sent meanwhile'), findsOneWidget);
+      expect(billField('purchase-edit'), findsNothing, reason: 'the page was read again');
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('a draft whose order cannot be read is not opened, and that is said', (tester) async {
+    final (purchases, _) = await _page(tester, _draft(date: DateTime(2026, 12, 5)), orders: _UnreadOrders());
+    await tapBill(tester, 'purchase-edit');
+    expect(billField('purchase-save'), findsNothing);
+    expect(find.textContaining('The draft could not be read'), findsOneWidget);
+    expect(purchases.sent, isEmpty);
+  });
 }

@@ -21207,6 +21207,7 @@
     "description": "The form of a supplier's bill"
   },
   "purchaseBillNoCategory": "Sin categoría",
+  "purchaseBillNoDraft": "Esta factura se ha enviado entretanto y ya no es un borrador. Sus datos no se han guardado.",
   "purchaseBillNoOrder": "Ningún pedido",
   "purchaseBillOptional": "{label} (opcional)",
   "purchaseBillOrder": "Pedido de compra",

@@ -2153,6 +2153,7 @@ Map<String, _Getter> _part3() => {
   'projectsAmount': (l) => l.projectsAmount,
   'projectsFieldStart': (l) => l.projectsFieldStart,
   'projectsNewSupplier': (l) => l.projectsNewSupplier,
+  'purchaseBillNoDraft': (l) => l.purchaseBillNoDraft,
   'purchaseBillVatUndecided': (l) => l.purchaseBillVatUndecided,
   'purchaseOrderColumnInStock': (l) => l.purchaseOrderColumnInStock,
   'purchasesFxRefused': (l) => l.purchasesFxRefused,

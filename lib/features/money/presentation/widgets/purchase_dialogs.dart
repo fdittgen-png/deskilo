@@ -18,6 +18,7 @@ import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -146,7 +147,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     }
     _attempted = draft;
     final navigator = Navigator.of(context);
-    var stale = false;
+    var (stale, sent) = (false, false);
     final ok = await runGuarded(
       context,
       domain: 'money',
@@ -158,9 +159,11 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
         try {
           id = await ref.read(purchaseCommandProvider).saveBill(widget.workspaceId, _requestId, draft);
         } on Object catch (e, st) {
-          if (_entry.saved == null || knownRefusalOf(e) != KnownRefusal.changedMeanwhile) rethrow;
+          final why = _entry.saved == null ? null : knownRefusalOf(e);
+          if (why != KnownRefusal.changedMeanwhile && why != KnownRefusal.alreadyDecided) rethrow;
           TraceLogger.instance.warn('money', 'the draft bill was changed meanwhile', error: e, stackTrace: st);
-          stale = true; // said in the form, with the way out beside it
+          // a changed draft is said in the form, with the way out beside it; one that is no draft any more has none
+          (stale, sent) = (why == KnownRefusal.changedMeanwhile, why == KnownRefusal.alreadyDecided);
           return;
         }
         if (id != null && _entry.orderChanged) {
@@ -173,11 +176,18 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
         if (id != null) await widget.proposal?.onSaved?.call(id); // #5203 -- sent and matched to what was expected
       },
     );
+    if (sent && mounted) return _closeSent();
     if (ok && !stale && mounted) return navigator.pop(true);
     _show(() {
       _busy = false;
       _stale = stale;
     });
+  }
+
+  /// Closes the form of a draft that was sent or decided meanwhile, and says why. Its page is read again.
+  void _closeSent() {
+    AppSnack.error(context, context.l10n.purchaseBillNoDraft);
+    Navigator.of(context).pop(true);
   }
 
   /// Fills the form with the draft as it is now; what was typed is gone. One that is no draft any more closes the form.
@@ -196,7 +206,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       },
     );
     if (!ok || !mounted) return;
-    if (fresh == null) return Navigator.of(context).pop(true);
+    if (fresh == null) return _closeSent();
     _show(() {
       _left.add(_entry);
       _entry = _open(fresh);

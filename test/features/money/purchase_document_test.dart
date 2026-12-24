@@ -19,9 +19,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'purchase_bill_form_kit.dart';
 
-/// [body] over [overrides], in a business with the usual VAT rates.
+/// The usual VAT rates of the business, which the form of a bill offers.
+final _rates = vatRatesProvider.overrideWith((ref) async => billRates);
+
 Widget _app(Widget body, List<Override> overrides) => ProviderScope(
-  overrides: [vatRatesProvider.overrideWith((ref) async => billRates), ...overrides],
+  overrides: overrides,
   child: MaterialApp(
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
@@ -165,6 +167,7 @@ void main() {
     await tester.pumpWidget(
       _app(const PurchasesView(workspaceId: 'ws', canCapture: true), [
         purchaseRepositoryProvider.overrideWithValue(repo),
+        _rates,
       ]),
     );
     await tester.pumpAndSettle();
@@ -202,6 +205,7 @@ void main() {
     await tester.pumpWidget(
       _app(const PurchasesView(workspaceId: 'ws', canCapture: true), [
         purchaseRepositoryProvider.overrideWithValue(repo),
+        _rates,
       ]),
     );
     await tester.pumpAndSettle();
@@ -227,6 +231,7 @@ void main() {
     await tester.pumpWidget(
       _app(const PurchasesView(workspaceId: 'ws', canCapture: true), [
         purchaseRepositoryProvider.overrideWithValue(repo),
+        _rates,
       ]),
     );
     await tester.pumpAndSettle();
@@ -247,6 +252,7 @@ void main() {
     await tester.pumpWidget(
       _app(const PurchasesView(workspaceId: 'ws', canCapture: true), [
         purchaseRepositoryProvider.overrideWithValue(repo),
+        _rates,
       ]),
     );
     await tester.pumpAndSettle();

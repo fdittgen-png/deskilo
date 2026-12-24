@@ -51222,6 +51222,10 @@
   "@purchaseBillNoCategory": {
     "description": "#5201 Bill dialog: the category choice that files the bill under none."
   },
+  "purchaseBillNoDraft": "This bill was sent meanwhile, so it is no draft any more. What you entered was not saved.",
+  "@purchaseBillNoDraft": {
+    "description": "Said when the form of a draft closes because somebody sent or decided the bill meanwhile."
+  },
   "purchaseBillNoOrder": "No order",
   "@purchaseBillNoOrder": {
     "description": "#3307 goods receipts"

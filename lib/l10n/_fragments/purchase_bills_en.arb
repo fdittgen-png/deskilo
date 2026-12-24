@@ -110,6 +110,10 @@
   "@purchaseBillDateMissing": {
     "description": "Said when a draft bill without a date is sent for approval; a button Edit stands beside it."
   },
+  "purchaseBillNoDraft": "This bill was sent meanwhile, so it is no draft any more. What you entered was not saved.",
+  "@purchaseBillNoDraft": {
+    "description": "Said when the form of a draft closes because somebody sent or decided the bill meanwhile."
+  },
   "purchaseBillReadFailed": "The draft could not be read. Nothing was changed; try again.",
   "@purchaseBillReadFailed": {
     "description": "A saved draft bill could not be read to be edited or loaded again."

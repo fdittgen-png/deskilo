@@ -60148,6 +60148,12 @@ abstract class AppLocalizations {
   /// **'No category'**
   String get purchaseBillNoCategory;
 
+  /// Said when the form of a draft closes because somebody sent or decided the bill meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'This bill was sent meanwhile, so it is no draft any more. What you entered was not saved.'**
+  String get purchaseBillNoDraft;
+
   /// #3307 goods receipts
   ///
   /// In en, this message translates to:

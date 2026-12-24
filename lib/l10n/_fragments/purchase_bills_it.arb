@@ -98,5 +98,6 @@
   "purchaseBillChanged": "Qualcuno ha modificato questa bozza nel frattempo. Non è stato salvato nulla e i Suoi dati sono ancora qui.",
   "purchaseBillLoadAgain": "Ricaricare e scartare i miei dati",
   "purchaseBillDateMissing": "Questa fattura non ha ancora una data. Le serve la data riportata sul documento prima di poter essere inviata.",
+  "purchaseBillNoDraft": "Questa fattura è stata inviata nel frattempo e non è più una bozza. I Suoi dati non sono stati salvati.",
   "purchaseBillReadFailed": "Non è stato possibile leggere la bozza. Non è stato modificato nulla; riprovi."
 }

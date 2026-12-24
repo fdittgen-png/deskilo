@@ -39118,6 +39118,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseBillNoCategory => 'Sans catégorie';
 
   @override
+  String get purchaseBillNoDraft =>
+      'Cette facture a été envoyée entre-temps et n\'est plus un brouillon. Vos saisies n\'ont pas été enregistrées.';
+
+  @override
   String get purchaseBillNoOrder => 'Aucune commande';
 
   @override

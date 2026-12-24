@@ -39068,6 +39068,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseBillNoCategory => 'Keine Kategorie';
 
   @override
+  String get purchaseBillNoDraft =>
+      'Diese Rechnung wurde inzwischen eingereicht und ist kein Entwurf mehr. Ihre Eingaben wurden nicht gespeichert.';
+
+  @override
   String get purchaseBillNoOrder => 'Keine Bestellung';
 
   @override

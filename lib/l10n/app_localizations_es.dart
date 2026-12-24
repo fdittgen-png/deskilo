@@ -38936,6 +38936,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseBillNoCategory => 'Sin categoría';
 
   @override
+  String get purchaseBillNoDraft =>
+      'Esta factura se ha enviado entretanto y ya no es un borrador. Sus datos no se han guardado.';
+
+  @override
   String get purchaseBillNoOrder => 'Ningún pedido';
 
   @override

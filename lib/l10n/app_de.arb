@@ -21207,6 +21207,7 @@
     "description": "The form of a supplier's bill"
   },
   "purchaseBillNoCategory": "Keine Kategorie",
+  "purchaseBillNoDraft": "Diese Rechnung wurde inzwischen eingereicht und ist kein Entwurf mehr. Ihre Eingaben wurden nicht gespeichert.",
   "purchaseBillNoOrder": "Keine Bestellung",
   "purchaseBillOptional": "{label} (optional)",
   "purchaseBillOrder": "Bestellung",

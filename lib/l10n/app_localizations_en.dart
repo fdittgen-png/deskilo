@@ -38673,6 +38673,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseBillNoCategory => 'No category';
 
   @override
+  String get purchaseBillNoDraft =>
+      'This bill was sent meanwhile, so it is no draft any more. What you entered was not saved.';
+
+  @override
   String get purchaseBillNoOrder => 'No order';
 
   @override
