@@ -47090,6 +47090,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rolesYourRole => 'Your role';
 
   @override
+  String get roomKindAny => 'Any room';
+
+  @override
+  String get roomKindNew => 'New kind';
+
+  @override
+  String get roomKindNone => 'No kind';
+
+  @override
   String roomOfferFee(String amount, String unit) {
     return '$amount per $unit';
   }
@@ -48194,7 +48203,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsFunctionSessionRoomHire => 'rent a room';
 
   @override
-  String get searchWordsFunctionSessions => 'lesson, timetable, yoga';
+  String get searchWordsFunctionSessions =>
+      'lesson, timetable, yoga, teacher, kind of room';
 
   @override
   String get searchWordsFunctionSpaceRental => 'rent a room';
@@ -48310,7 +48320,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsSettingSessionsAppointmentDepositPercent =>
-      'down payment, prepayment';
+      'down payment, prepayment, forfeited deposit';
 
   @override
   String get searchWordsSettingSessionsBookingOpensDays =>
@@ -48565,6 +48575,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get serviceLevelNew => 'New level';
+
+  @override
+  String get serviceLevelNone => 'No level';
+
+  @override
   String get serviceOfferEligibility => 'Who may take it';
 
   @override
@@ -48662,8 +48678,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get servicePromoUntilBeforeFrom => 'The end is on or after the start.';
 
   @override
+  String get serviceRoomKindChoose => 'Choose a room kind';
+
+  @override
+  String get serviceRoomKindUnmetAppointment =>
+      'No room of this kind: this appointment cannot be booked.';
+
+  @override
+  String get serviceRoomKindUnmetClass => 'No room of this kind yet.';
+
+  @override
   String serviceStockCount(int count) {
     return '$count in stock';
+  }
+
+  @override
+  String serviceSupplyLine(String place) {
+    return 'Place of supply: $place';
   }
 
   @override
@@ -51237,6 +51268,38 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionSubstituteSent =>
       'Your request for a substitute was sent. You remain the practitioner of this session until a planner changes it.';
+
+  @override
+  String get sessionTeacherAccount => 'Account';
+
+  @override
+  String get sessionTeacherAccountChange => 'Change';
+
+  @override
+  String get sessionTeacherAccountChoose => 'Choose a member';
+
+  @override
+  String get sessionTeacherAccountHint =>
+      'With an account, the person finds the classes they give under their own classes.';
+
+  @override
+  String get sessionTeacherAccountNobody =>
+      'No active member who is not a practitioner already.';
+
+  @override
+  String get sessionTeacherAccountNone => 'No account';
+
+  @override
+  String get sessionTeacherAccountTakeBack => 'Take the link back';
+
+  @override
+  String sessionTeacherAccountTakeBackAsk(String name) {
+    return '$name no longer sees these classes under their own. Statements confirmed for them stay theirs.';
+  }
+
+  @override
+  String get sessionTeacherAccountUnknown =>
+      'This person is no longer an active member. Choose somebody else.';
 
   @override
   String get sessionTeacherNameShown => 'Clients now see your name.';

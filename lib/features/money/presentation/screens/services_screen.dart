@@ -10,6 +10,7 @@ import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/shortcuts/app_shortcuts.dart';
 import '../../../../core/shortcuts/shortcut_scope.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -18,13 +19,16 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/presentation/widgets/kept_deposit_card.dart';
 import '../../domain/public_page.dart';
 import '../../domain/service_item.dart';
+import '../../domain/service_room_kinds.dart';
 import '../../providers/bank_statement_providers.dart' show currentWorkspaceProvider;
 import '../../providers/money_providers.dart';
+import '../../providers/money_workspace_seam.dart' show WorkspaceFeature, enabledFeaturesSyncProvider;
 import '../../providers/service_catalogue_providers.dart';
+import '../../providers/service_room_kinds_provider.dart';
 import '../vat_price_label.dart';
+import '../widgets/service_room_kind_field.dart' show ServiceRoomKindNotice;
 import '../widgets/service_sheet.dart';
 
 /// Owner-only consumable-service catalog editor (#123): name and price
@@ -96,14 +100,13 @@ class ServicesScreen extends ConsumerWidget {
           ListView(
             children: [
               _PublicPageNotice(services: services),
-              const KeptDeposits(),
               for (final group in groupServicesByCategory(services))
                 FormSection(
                   title: group.category.isEmpty
                       ? l10n.servicesOtherCategory
                       : group.category,
                   children: [
-                    for (final service in group.services)
+                    for (final service in group.services) ...[
                       InkWell(
                         key: ValueKey('services-tile-${service.id}'),
                         onTap: () =>
@@ -117,14 +120,16 @@ class ServicesScreen extends ConsumerWidget {
                           beyondPublicPage: beyondPage.contains(service.id),
                         ),
                       ),
+                      _UnmetRoomKind(service, onChoose: () => _editSheet(context, ref, service: service)),
+                    ],
                   ],
                 ),
             ],
           ),
         // #3614 — a records table from a medium window; a service opens
         // in a side panel beside it.
-        // #3637 — the notice and the kept-deposit card above it take at most a third of the page, scrolled within
-        // it, so the table keeps the rest of the height.
+        // The notices above it take at most a third of the page, scrolled within it, so the table keeps the rest of the
+        // height.
         AsyncData(value: final services) => LayoutBuilder(builder: (context, page) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -133,7 +138,11 @@ class ServicesScreen extends ConsumerWidget {
               child: SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [_PublicPageNotice(services: services), const KeptDeposits()],
+                  children: [
+                    _PublicPageNotice(services: services),
+                    for (final s in services)
+                      _UnmetRoomKind(s, named: true, onChoose: () => _editSheet(context, ref, service: s)),
+                  ],
                 ),
               ),
             ),
@@ -358,6 +367,33 @@ class _ServiceTile extends StatelessWidget {
         ].join(' · '),
       ),
       trailing: service.active ? null : Text(l10n.servicesInactive),
+    );
+  }
+}
+
+/// That no room in use has the kind of room [service] needs, with the button that opens its sheet; nothing for a service that
+/// lacks none or is not active. A read that failed says nothing here: the sheet says it, with Try again.
+class _UnmetRoomKind extends ConsumerWidget {
+  const _UnmetRoomKind(this.service, {required this.onChoose, this.named = false});
+
+  final ServiceItem service;
+  final VoidCallback onChoose;
+
+  /// Whether the service is named, because the sentence stands apart from its row.
+  final bool named;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    if (workspaceId == null || !service.active || !ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessions)) {
+      return const SizedBox.shrink();
+    }
+    final kinds = ref.watch(serviceRoomKindsProvider(workspaceId)).settled;
+    final unmet = kinds == null ? null : roomKindUnmet(service.session, kinds);
+    if (unmet == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+      child: ServiceRoomKindNotice(name: named ? service.name : null, unmet: unmet, onChoose: onChoose),
     );
   }
 }

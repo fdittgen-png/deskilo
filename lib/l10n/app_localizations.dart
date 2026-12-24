@@ -72903,6 +72903,24 @@ abstract class AppLocalizations {
   /// **'Your role'**
   String get rolesYourRole;
 
+  /// a service that needs no kind of room: the first choice of its list
+  ///
+  /// In en, this message translates to:
+  /// **'Any room'**
+  String get roomKindAny;
+
+  /// the last choice of the kinds of rooms, and the title of the question for its name
+  ///
+  /// In en, this message translates to:
+  /// **'New kind'**
+  String get roomKindNew;
+
+  /// a room without a kind: the first choice of its list
+  ///
+  /// In en, this message translates to:
+  /// **'No kind'**
+  String get roomKindNone;
+
   /// #2575 rented room offer
   ///
   /// In en, this message translates to:
@@ -74496,7 +74514,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Classes and appointments"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'lesson, timetable, yoga'**
+  /// **'lesson, timetable, yoga, teacher, kind of room'**
   String get searchWordsFunctionSessions;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Renting out spaces"; words a person would type, not a translation
@@ -74694,7 +74712,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Appointments: deposit (% of the price)"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'down payment, prepayment'**
+  /// **'down payment, prepayment, forfeited deposit'**
   String get searchWordsSettingSessionsAppointmentDepositPercent;
 
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Classes: booking opens (days before)"; words a person would type, not a translation
@@ -75099,6 +75117,18 @@ abstract class AppLocalizations {
   /// **'Service charge settlement — {supplier}'**
   String serviceChargeSettlementOf(String supplier);
 
+  /// the last choice of the levels, and the title of the question for its name
+  ///
+  /// In en, this message translates to:
+  /// **'New level'**
+  String get serviceLevelNew;
+
+  /// a service without a level: the first choice of its list
+  ///
+  /// In en, this message translates to:
+  /// **'No level'**
+  String get serviceLevelNone;
+
   /// #2833 the service sheet: the terms a public price is compared by
   ///
   /// In en, this message translates to:
@@ -75279,11 +75309,35 @@ abstract class AppLocalizations {
   /// **'The end is on or after the start.'**
   String get servicePromoUntilBeforeFrom;
 
+  /// button beside the sentence that no room has the kind of a service
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a room kind'**
+  String get serviceRoomKindChoose;
+
+  /// on an appointment whose kind of room no room in use has
+  ///
+  /// In en, this message translates to:
+  /// **'No room of this kind: this appointment cannot be booked.'**
+  String get serviceRoomKindUnmetAppointment;
+
+  /// on a class or a course whose kind of room no room in use has
+  ///
+  /// In en, this message translates to:
+  /// **'No room of this kind yet.'**
+  String get serviceRoomKindUnmetClass;
+
   /// Shown as a text in services screen (money), and 1 other place. Placeholders: {count} (int). The number is not a count: it is a bare figure before a phrase that never changes with the number, so the sentence has no noun to inflect. [not a count: count]
   ///
   /// In en, this message translates to:
   /// **'{count} in stock'**
   String serviceStockCount(int count);
+
+  /// the closed line of a service: where it is taxed; place is the name of the choice
+  ///
+  /// In en, this message translates to:
+  /// **'Place of supply: {place}'**
+  String serviceSupplyLine(String place);
 
   /// Label of the activate/deactivate switch in the edit sheet
   ///
@@ -78992,6 +79046,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your request for a substitute was sent. You remain the practitioner of this session until a planner changes it.'**
   String get sessionSubstituteSent;
+
+  /// label: the member account a practitioner is linked to
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get sessionTeacherAccount;
+
+  /// button: choose another account for the practitioner, or none
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get sessionTeacherAccountChange;
+
+  /// title of the list of members to link to a practitioner
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a member'**
+  String get sessionTeacherAccountChoose;
+
+  /// what linking a practitioner to an account does
+  ///
+  /// In en, this message translates to:
+  /// **'With an account, the person finds the classes they give under their own classes.'**
+  String get sessionTeacherAccountHint;
+
+  /// the list of members to link is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No active member who is not a practitioner already.'**
+  String get sessionTeacherAccountNobody;
+
+  /// the practitioner is linked to no member
+  ///
+  /// In en, this message translates to:
+  /// **'No account'**
+  String get sessionTeacherAccountNone;
+
+  /// button and title: the practitioner is linked to no member any more
+  ///
+  /// In en, this message translates to:
+  /// **'Take the link back'**
+  String get sessionTeacherAccountTakeBack;
+
+  /// the question before a link is taken back; name is the member
+  ///
+  /// In en, this message translates to:
+  /// **'{name} no longer sees these classes under their own. Statements confirmed for them stay theirs.'**
+  String sessionTeacherAccountTakeBackAsk(String name);
+
+  /// refusal: the chosen member has left the business
+  ///
+  /// In en, this message translates to:
+  /// **'This person is no longer an active member. Choose somebody else.'**
+  String get sessionTeacherAccountUnknown;
 
   /// said after a teacher agreed to be named
   ///

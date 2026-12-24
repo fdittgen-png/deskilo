@@ -28,6 +28,7 @@ import '../../providers/settings_providers.dart';
 import '../screens/roles_screen_labels.dart';
 import '../setting_value_text.dart';
 import '../settings_labels.dart';
+import 'kept_deposit_card.dart';
 import 'setting_edit_sheet.dart';
 import 'setting_place_sheet.dart';
 import 'setting_service_sheet.dart';
@@ -80,6 +81,28 @@ class SettingsEditor extends ConsumerWidget {
     return held == null || right == null || held!.contains(right);
   }
 
+  /// Whether [d] has a row here. What happens to a kept deposit is said by the card below the settings of the appointments,
+  /// and only while a deposit is asked.
+  bool _hasRow(SettingDefinition d) =>
+      d.allows(scope) &&
+      (group == null || d.group == group) &&
+      (keyPrefix == null || d.key.startsWith(keyPrefix!)) &&
+      (excludeKeyPrefix == null || !d.key.startsWith(excludeKeyPrefix!)) &&
+      !hiddenKeys.contains(d.key) &&
+      !(scope == SettingScope.workspace && d.key == keptDepositSettingKey);
+
+  /// The settings of [set] shown here, by group and key.
+  List<SettingDefinition> _shown(SettingsSet set) => set.definitions.values.where(_hasRow).toList()
+    ..sort((a, b) {
+      final byGroup = a.group.compareTo(b.group);
+      return byGroup != 0 ? byGroup : a.key.compareTo(b.key);
+    });
+
+  /// The last setting of a business's appointments among [shown], under which the card of the kept deposits stands.
+  SettingDefinition? _lastOfAppointments(List<SettingDefinition> shown) => scope != SettingScope.workspace
+      ? null
+      : shown.where((d) => d.key.startsWith('sessions.appointment_')).lastOrNull;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -92,22 +115,12 @@ class SettingsEditor extends ConsumerWidget {
       ),
       data: (set) {
         final offline = set.holdsDefaultsOnly && set.definitions.isNotEmpty;
-        final shown = [
-          for (final d in set.definitions.values)
-            if (d.allows(scope) &&
-                (group == null || d.group == group) &&
-                (keyPrefix == null || d.key.startsWith(keyPrefix!)) &&
-                (excludeKeyPrefix == null || !d.key.startsWith(excludeKeyPrefix!)) &&
-                !hiddenKeys.contains(d.key))
-              d,
-        ]..sort((a, b) {
-            final byGroup = a.group.compareTo(b.group);
-            return byGroup != 0 ? byGroup : a.key.compareTo(b.key);
-          });
+        final shown = _shown(set);
         final keptElsewhere = excludeKeyPrefix != null &&
             set.definitions.values.any((d) => d.allows(scope) && d.key.startsWith(excludeKeyPrefix!));
         if (shown.isEmpty && !keptElsewhere) return Text(l10n.settingsEmpty);
         String? lastGroup;
+        final lastOfAppointments = _lastOfAppointments(shown);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -128,6 +141,7 @@ class SettingsEditor extends ConsumerWidget {
                 canEdit: canEdit && !offline && d.editable && _holds(d),
                 withheldBy: _withheld(d),
               ),
+              if (d == lastOfAppointments) const KeptDeposits(),
             ],
             if (keptElsewhere) ...[
               const SizedBox(height: AppSpacing.sm),

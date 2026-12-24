@@ -26021,6 +26021,9 @@
   "@rolesYourRole": {
     "description": "Chip on the reader's own role card (#513)"
   },
+  "roomKindAny": "Jeder Raum",
+  "roomKindNew": "Neue Raumart",
+  "roomKindNone": "Keine Raumart",
   "roomOfferFee": "{amount} pro {unit}",
   "@roomOfferFee": {
     "description": "#2575 rented room offer",
@@ -26578,7 +26581,7 @@
   "searchWordsFunctionSessionAppointments": "behandlung, beratung, sprechstunde",
   "searchWordsFunctionSessionPasses": "zehnerkarte, mehrfachkarte, guthaben",
   "searchWordsFunctionSessionRoomHire": "raum mieten, kursraum, studio mieten",
-  "searchWordsFunctionSessions": "stundenplan, unterricht, yoga, training",
+  "searchWordsFunctionSessions": "stundenplan, unterricht, yoga, training, lehrkraft, kursleitung",
   "searchWordsFunctionSpaceRental": "raum mieten, saal",
   "searchWordsFunctionStockManagement": "inventar, inventur, produkte",
   "searchWordsFunctionStockReorder": "nachbestellen, ausverkauft",
@@ -26611,7 +26614,7 @@
   "searchWordsSettingSecurityBadgeLockoutFailures": "gesperrt, blockiert",
   "searchWordsSettingSecurityBadgePinMinLength": "passwort, kennwort, code, geheimzahl",
   "searchWordsSettingSecurityInvitationExpiryDays": "einladen, link, neues mitglied",
-  "searchWordsSettingSessionsAppointmentDepositPercent": "vorauszahlung, vorkasse, im voraus",
+  "searchWordsSettingSessionsAppointmentDepositPercent": "vorauszahlung, vorkasse, im voraus, einbehaltene anzahlung",
   "searchWordsSettingSessionsBookingOpensDays": "anmelden, anmeldung, im voraus, einschreiben",
   "searchWordsSettingSessionsCancelDeadlineHours": "absagen, abmelden, stornofrist",
   "searchWordsSettingSessionsFeePeriod": "trainer, lohn, gehalt, vergütung",
@@ -26761,6 +26764,8 @@
       }
     }
   },
+  "serviceLevelNew": "Neue Stufe",
+  "serviceLevelNone": "Keine Stufe",
   "serviceOfferEligibility": "Wer es nutzen darf",
   "serviceOfferEligibilityAnyone": "Alle",
   "serviceOfferEligibilityMembers": "Nur Mitglieder",
@@ -26814,7 +26819,11 @@
   "@servicePromoUntilBeforeFrom": {
     "description": "#4681 promotional prices: servicePromoUntilBeforeFrom"
   },
+  "serviceRoomKindChoose": "Raumart wählen",
+  "serviceRoomKindUnmetAppointment": "Kein Raum dieser Art: Dieser Termin kann nicht gebucht werden.",
+  "serviceRoomKindUnmetClass": "Noch kein Raum dieser Art.",
   "serviceStockCount": "{count} auf Lager",
+  "serviceSupplyLine": "Leistungsort: {place}",
   "servicesActive": "Aktiv",
   "servicesAppointmentStep": "Minuten zwischen freien Zeiten (leer: die des Betriebs)",
   "servicesAppointmentTimes": "Terminzeiten",
@@ -27941,6 +27950,15 @@
   "sessionSubstituteNoteHelper": "Optional: was die Planung wissen sollte.",
   "sessionSubstituteSend": "Anfrage senden",
   "sessionSubstituteSent": "Ihre Anfrage nach einer Vertretung wurde gesendet. Sie bleiben die leitende Person dieser Einheit, bis die Planung dies ändert.",
+  "sessionTeacherAccount": "Konto",
+  "sessionTeacherAccountChange": "Ändern",
+  "sessionTeacherAccountChoose": "Mitglied wählen",
+  "sessionTeacherAccountHint": "Mit einem Konto findet die Person die Stunden, die sie gibt, unter ihren eigenen.",
+  "sessionTeacherAccountNobody": "Kein aktives Mitglied, das nicht schon Fachkraft ist.",
+  "sessionTeacherAccountNone": "Kein Konto",
+  "sessionTeacherAccountTakeBack": "Verknüpfung aufheben",
+  "sessionTeacherAccountTakeBackAsk": "{name} sieht diese Stunden nicht mehr unter den eigenen. Für die Person bestätigte Abrechnungen bleiben ihre.",
+  "sessionTeacherAccountUnknown": "Diese Person ist kein aktives Mitglied mehr. Wählen Sie jemand anderen.",
   "sessionTeacherNameShown": "Kunden sehen jetzt Ihren Namen.",
   "sessionTeacherShowName": "Meinen Namen den Kunden zeigen",
   "sessionTeacherShowNameNote": "Bis dahin lesen Kunden, dass die Fachkraft nicht genannt ist.",

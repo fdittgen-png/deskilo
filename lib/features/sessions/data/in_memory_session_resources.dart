@@ -20,6 +20,8 @@ class InMemorySessionResources implements SessionResourceRepository {
     Map<String, List<SessionPractitioner>> practitioners = const {},
     this.clashes,
     this.engagements,
+    this.activeMembers,
+    this.serviceKinds,
   }) : _rooms = {for (final e in rooms.entries) e.key: [...e.value]},
        _practitioners = {for (final e in practitioners.entries) e.key: [...e.value]};
 
@@ -30,6 +32,15 @@ class InMemorySessionResources implements SessionResourceRepository {
 
   /// #4352 -- where the practitioners' engagements are kept; the save applies the sheet's changes there, whole or not at all.
   final InMemoryPractitionerEngagements? engagements;
+
+  /// The ids of the active members of a business, whom a practitioner may be linked to; null: anybody.
+  final Future<Set<String>> Function(String workspaceId)? activeMembers;
+
+  /// The kinds of rooms the services of a business are written with: they are in its list too.
+  final Future<Iterable<String>> Function(String workspaceId)? serviceKinds;
+
+  /// The kinds that joined the list of a business, kept when no room has one any more.
+  final Map<String, List<String>> _kinds = {};
   final Map<String, List<SessionRoom>> _rooms;
   final Map<String, List<SessionPractitioner>> _practitioners;
   int _next = 0;
@@ -47,6 +58,33 @@ class InMemorySessionResources implements SessionResourceRepository {
       [...(_rooms[workspaceId] ?? const [])]..sort((a, b) => compareNames(a.name, b.name));
 
   @override
+  Future<List<String>> roomKinds(String workspaceId) async {
+    final kinds = _kinds.putIfAbsent(workspaceId, () => []);
+    for (final name in [
+      for (final r in _rooms[workspaceId] ?? const <SessionRoom>[]) r.kind,
+      ...?await serviceKinds?.call(workspaceId),
+    ]) {
+      _join(kinds, name);
+    }
+    return [...kinds]..sort(compareNames);
+  }
+
+  /// The spelling [kinds] has of [name], which joins them when it is a new one; '' stays ''.
+  static String _join(List<String> kinds, String name) {
+    final asked = name.trim();
+    if (asked.isEmpty) return '';
+    final listed = kinds.where((k) => k.toLowerCase() == asked.toLowerCase()).firstOrNull;
+    if (listed == null) kinds.add(asked);
+    return listed ?? asked;
+  }
+
+  /// The kind [name] as the list of the business writes it; a kind it lacks joins it, as the server's rule does.
+  Future<String> listedKind(String workspaceId, String name) async {
+    await roomKinds(workspaceId);
+    return _join(_kinds[workspaceId]!, name);
+  }
+
+  @override
   Future<SessionRoom> saveRoom(String workspaceId, RoomDraft draft, {String? id, int? expectedRevision}) async {
     final (:name, :kind, :capacity, :place) = draft;
     final all = _rooms.putIfAbsent(workspaceId, () => []);
@@ -59,10 +97,11 @@ class InMemorySessionResources implements SessionResourceRepository {
     if (all.any((r) => !r.retired && r.id != id && r.name.trim().toLowerCase() == trimmed.toLowerCase())) {
       throw const PostgrestException(message: 'session_rooms_active_name', code: PgCode.uniqueViolation, details: 'name_taken');
     }
+    final listed = await listedKind(workspaceId, kind);
     final room = SessionRoom(
       id: id ?? '$workspaceId-room-${_next++}',
       name: trimmed,
-      kind: kind.trim(),
+      kind: listed,
       capacity: capacity,
       place: place,
       revision: (held?.revision ?? 0) + 1,
@@ -151,6 +190,25 @@ class InMemorySessionResources implements SessionResourceRepository {
     all[at] = all[at].kept(publicConsent: true);
   }
 
+  /// Refuses what the server refuses: a change since it was read, a member who is not active, one who is another
+  /// practitioner's, and an account for a retired practitioner, whose link may only be taken back.
+  @override
+  Future<PractitionerAccount> setPractitionerAccount(String workspaceId, String id,
+      {required String? memberId, required int expectedRevision}) async {
+    final active = memberId == null ? null : await activeMembers?.call(workspaceId);
+    final all = _practitioners[workspaceId] ?? [];
+    final at = all.indexWhere((p) => p.id == id);
+    if (at < 0 || all[at].retired && memberId != null) throw _refused('practitioner_unknown');
+    final held = all[at];
+    if (held.revision != expectedRevision) throw _changed('practitioner_changed');
+    if (held.memberId == memberId) return (memberId: memberId, revision: held.revision);
+    if (active != null && !active.contains(memberId)) throw _refused('account_unknown');
+    if (memberId != null && all.any((p) => p.id != id && p.memberId == memberId)) throw _refused('account_taken');
+    // the new person has not agreed to anything yet
+    all[at] = held.kept(publicConsent: false, account: (memberId: memberId));
+    return (memberId: memberId, revision: all[at].revision);
+  }
+
   @override
   Future<void> setPractitionerRetired(String workspaceId, String id, {required DateTime? retiredAt}) async {
     final all = _practitioners[workspaceId] ?? [];
@@ -190,13 +248,14 @@ class InMemorySessionResources implements SessionResourceRepository {
 
 /// A practitioner after one change, everything else as it was, one revision on.
 extension on SessionPractitioner {
-  SessionPractitioner kept({bool? publicConsent, bool? retired, Set<String>? serviceIds}) => SessionPractitioner(
+  /// [account] is the member they are linked to from now on, null inside it for none.
+  SessionPractitioner kept({bool? publicConsent, bool? retired, Set<String>? serviceIds, ({String? memberId})? account}) => SessionPractitioner(
     id: id,
     displayName: displayName,
     publicLines: publicLines,
     publicConsent: publicConsent ?? this.publicConsent,
-    linkedToMember: linkedToMember,
-    memberId: memberId,
+    linkedToMember: account == null ? linkedToMember : account.memberId != null,
+    memberId: account == null ? memberId : account.memberId,
     serviceIds: serviceIds ?? this.serviceIds,
     hours: hours,
     exceptions: exceptions,

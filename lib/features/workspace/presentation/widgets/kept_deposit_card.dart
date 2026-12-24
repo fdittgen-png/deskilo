@@ -4,8 +4,8 @@
 // come (sessions.kept_deposit_treatment): kept as invoiced, credited with a cancellation indemnity outside the scope of
 // VAT, or returned. The treatment the business's country suggests (its tax reference) is preselected, and the owner
 // confirms it after checking with their accountant; until then the server returns every kept deposit. The choice is
-// stored as a setting, whose history keeps who chose and when. Shown on the services page ([KeptDeposits]) while the
-// appointments are on, to whoever may change the business's settings.
+// stored as a setting, whose history keeps who chose and when. Shown among the business's settings, after those of the
+// appointments ([KeptDeposits]), while the appointments are on and a deposit is asked, to whoever may change them.
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceQueries;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/settings/settings.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
@@ -22,16 +23,21 @@ import '../../../../core/ui/help_row.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_permission.dart';
+import '../../providers/service_deposits_provider.dart';
 import '../../providers/settings_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../setting_value_text.dart';
 
 /// The setting's key and the treatments it may hold ('' : not chosen yet).
-const _key = 'sessions.kept_deposit_treatment';
+const keptDepositSettingKey = 'sessions.kept_deposit_treatment';
+const _key = keptDepositSettingKey;
+
+/// The setting with the deposit's share of the price the business asks for every appointment.
+const _percentKey = 'sessions.appointment_deposit_percent';
 const _treatments = ['kept_invoiced', 'indemnity', 'returned'];
 
-/// The card on the services page: shown while the appointments are on, to whoever may change the business's settings,
-/// with the treatment the business's country suggests (its tax reference; returned where it names none or is not read).
+/// The card among the settings: shown while the appointments are on and a deposit is asked, by the business or by one of
+/// its services, to whoever may change the business's settings, with the treatment the business's country suggests (its tax reference; returned where it names none or is not read).
 class KeptDeposits extends ConsumerWidget {
   const KeptDeposits({super.key});
 
@@ -43,6 +49,10 @@ class KeptDeposits extends ConsumerWidget {
         !ref.watch(myPermissionsProvider).contains(WorkspacePermission.workspaceSettings)) {
       return const SizedBox.shrink();
     }
+    final percent = ref.watch(settingsSetProvider(workspace.id)).value?.read<int>(_percentKey) ?? 0;
+    // services that could not be read may ask one: the choice is shown rather than kept from the owner
+    final ofService = ref.watch(serviceDepositsProvider);
+    if (percent <= 0 && !(ofService.settled ?? !ofService.isLoading)) return const SizedBox.shrink();
     final country = workspace.countryCode;
     final reference = ref.watch(readyWorkspaceContextProvider)?.taxReference.set;
     return Padding(
@@ -125,7 +135,7 @@ class _KeptDepositCardState extends ConsumerState<KeptDepositCard> {
               contentPadding: EdgeInsets.zero,
             ),
             ConstrainedBox(
-              // content-fit: a paragraph, readable on a wide services page.
+              // content-fit: a paragraph, readable on a wide page.
               constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
               child: Text(l10n.keptDepositBody),
             ),

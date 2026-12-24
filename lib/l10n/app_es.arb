@@ -26021,6 +26021,9 @@
   "@rolesYourRole": {
     "description": "Chip on the reader's own role card (#513)"
   },
+  "roomKindAny": "Cualquier sala",
+  "roomKindNew": "Nuevo tipo",
+  "roomKindNone": "Ningún tipo",
   "roomOfferFee": "{amount} por {unit}",
   "@roomOfferFee": {
     "description": "#2575 rented room offer",
@@ -26578,7 +26581,7 @@
   "searchWordsFunctionSessionAppointments": "consulta, tratamiento, masaje",
   "searchWordsFunctionSessionPasses": "bono de diez, diez clases, créditos, paquete",
   "searchWordsFunctionSessionRoomHire": "alquilar una sala, alquilar, estudio",
-  "searchWordsFunctionSessions": "horario, yoga, taller",
+  "searchWordsFunctionSessions": "horario, yoga, taller, profesor, maestra",
   "searchWordsFunctionSpaceRental": "alquilar una sala, alquilar, arrendar",
   "searchWordsFunctionStockManagement": "inventario, almacén, productos",
   "searchWordsFunctionStockReorder": "stock mínimo, agotado, reponer",
@@ -26611,7 +26614,7 @@
   "searchWordsSettingSecurityBadgeLockoutFailures": "pin incorrecto, código erróneo, bloqueado",
   "searchWordsSettingSecurityBadgePinMinLength": "contraseña, clave, código",
   "searchWordsSettingSecurityInvitationExpiryDays": "invitar, enlace, nuevo miembro",
-  "searchWordsSettingSessionsAppointmentDepositPercent": "señal, depósito, adelanto",
+  "searchWordsSettingSessionsAppointmentDepositPercent": "señal, depósito, adelanto, anticipo retenido",
   "searchWordsSettingSessionsBookingOpensDays": "inscribirse, inscripción, apuntarse, con antelación",
   "searchWordsSettingSessionsCancelDeadlineHours": "anular, darse de baja",
   "searchWordsSettingSessionsFeePeriod": "profesor, monitor, sueldo, nómina",
@@ -26761,6 +26764,8 @@
       }
     }
   },
+  "serviceLevelNew": "Nuevo nivel",
+  "serviceLevelNone": "Ningún nivel",
   "serviceOfferEligibility": "Quién puede contratarlo",
   "serviceOfferEligibilityAnyone": "Cualquiera",
   "serviceOfferEligibilityMembers": "Solo miembros",
@@ -26814,7 +26819,11 @@
   "@servicePromoUntilBeforeFrom": {
     "description": "#4681 promotional prices: servicePromoUntilBeforeFrom"
   },
+  "serviceRoomKindChoose": "Elegir un tipo de sala",
+  "serviceRoomKindUnmetAppointment": "No hay ninguna sala de este tipo: esta cita no se puede reservar.",
+  "serviceRoomKindUnmetClass": "Todavía no hay ninguna sala de este tipo.",
   "serviceStockCount": "{count} en stock",
+  "serviceSupplyLine": "Lugar de prestación: {place}",
   "servicesActive": "Activo",
   "servicesAppointmentStep": "Minutos entre horas libres (vacío: los del negocio)",
   "servicesAppointmentTimes": "Tiempos de la cita",
@@ -27941,6 +27950,15 @@
   "sessionSubstituteNoteHelper": "Opcional: lo que deben saber las personas que planifican las sesiones.",
   "sessionSubstituteSend": "Enviar la solicitud",
   "sessionSubstituteSent": "Su solicitud de un sustituto se ha enviado. Usted sigue siendo quien imparte esta sesión hasta que la planificación lo cambie.",
+  "sessionTeacherAccount": "Cuenta",
+  "sessionTeacherAccountChange": "Cambiar",
+  "sessionTeacherAccountChoose": "Elegir un miembro",
+  "sessionTeacherAccountHint": "Con una cuenta, la persona encuentra las clases que da entre sus propias clases.",
+  "sessionTeacherAccountNobody": "No hay ningún miembro activo que no sea ya profesional.",
+  "sessionTeacherAccountNone": "Sin cuenta",
+  "sessionTeacherAccountTakeBack": "Retirar el vínculo",
+  "sessionTeacherAccountTakeBackAsk": "{name} ya no ve estas clases entre las suyas. Las liquidaciones confirmadas para esta persona siguen siendo suyas.",
+  "sessionTeacherAccountUnknown": "Esta persona ya no es un miembro activo. Elija a otra.",
   "sessionTeacherNameShown": "Los clientes ven ahora su nombre.",
   "sessionTeacherShowName": "Mostrar mi nombre a los clientes",
   "sessionTeacherShowNameNote": "Hasta entonces, los clientes leen que el profesional no está indicado.",

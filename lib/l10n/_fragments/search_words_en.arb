@@ -107,7 +107,7 @@
   "@searchWordsSettingSessionsReminderLeadMinutes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Classes: remind a person who booked\"; words a person would type, not a translation"
   },
-  "searchWordsSettingSessionsAppointmentDepositPercent": "down payment, prepayment",
+  "searchWordsSettingSessionsAppointmentDepositPercent": "down payment, prepayment, forfeited deposit",
   "@searchWordsSettingSessionsAppointmentDepositPercent": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Appointments: deposit (% of the price)\"; words a person would type, not a translation"
   },
@@ -223,7 +223,7 @@
   "@searchWordsFunctionSessionPasses": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Session passes\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionSessions": "lesson, timetable, yoga",
+  "searchWordsFunctionSessions": "lesson, timetable, yoga, teacher, kind of room",
   "@searchWordsFunctionSessions": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Classes and appointments\"; words a person would type, not a translation"
   },

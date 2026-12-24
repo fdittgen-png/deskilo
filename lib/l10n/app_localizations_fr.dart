@@ -47624,6 +47624,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rolesYourRole => 'Votre rôle';
 
   @override
+  String get roomKindAny => 'Toutes les salles';
+
+  @override
+  String get roomKindNew => 'Nouveau type';
+
+  @override
+  String get roomKindNone => 'Aucun type';
+
+  @override
   String roomOfferFee(String amount, String unit) {
     return '$amount par $unit';
   }
@@ -48750,7 +48759,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'louer une salle, louer un studio, sous-louer';
 
   @override
-  String get searchWordsFunctionSessions => 'leçon, planning, yoga, atelier';
+  String get searchWordsFunctionSessions =>
+      'leçon, planning, yoga, atelier, professeur, enseignant';
 
   @override
   String get searchWordsFunctionSpaceRental => 'louer une salle, louer, bail';
@@ -48878,7 +48888,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsSettingSessionsAppointmentDepositPercent =>
-      'arrhes, avance, prépaiement';
+      'arrhes, avance, prépaiement, acompte conservé';
 
   @override
   String get searchWordsSettingSessionsBookingOpensDays =>
@@ -49143,6 +49153,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get serviceLevelNew => 'Nouveau niveau';
+
+  @override
+  String get serviceLevelNone => 'Aucun niveau';
+
+  @override
   String get serviceOfferEligibility => 'Qui peut en bénéficier';
 
   @override
@@ -49241,8 +49257,23 @@ class AppLocalizationsFr extends AppLocalizations {
       'La fin tombe le jour du début ou après.';
 
   @override
+  String get serviceRoomKindChoose => 'Choisir un type de salle';
+
+  @override
+  String get serviceRoomKindUnmetAppointment =>
+      'Aucune salle de ce type : ce rendez-vous ne peut pas être réservé.';
+
+  @override
+  String get serviceRoomKindUnmetClass => 'Pas encore de salle de ce type.';
+
+  @override
   String serviceStockCount(int count) {
     return '$count en stock';
+  }
+
+  @override
+  String serviceSupplyLine(String place) {
+    return 'Lieu de prestation : $place';
   }
 
   @override
@@ -51843,6 +51874,38 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get sessionSubstituteSent =>
       'Votre demande de remplaçant a été envoyée. Vous restez l\'intervenant de cette séance jusqu\'à ce que la planification le change.';
+
+  @override
+  String get sessionTeacherAccount => 'Compte';
+
+  @override
+  String get sessionTeacherAccountChange => 'Modifier';
+
+  @override
+  String get sessionTeacherAccountChoose => 'Choisir un membre';
+
+  @override
+  String get sessionTeacherAccountHint =>
+      'Avec un compte, la personne retrouve les cours qu’elle donne parmi ses propres cours.';
+
+  @override
+  String get sessionTeacherAccountNobody =>
+      'Aucun membre actif qui ne soit déjà intervenant.';
+
+  @override
+  String get sessionTeacherAccountNone => 'Aucun compte';
+
+  @override
+  String get sessionTeacherAccountTakeBack => 'Retirer le lien';
+
+  @override
+  String sessionTeacherAccountTakeBackAsk(String name) {
+    return '$name ne voit plus ces cours parmi les siens. Les relevés confirmés pour cette personne restent les siens.';
+  }
+
+  @override
+  String get sessionTeacherAccountUnknown =>
+      'Cette personne n’est plus un membre actif. Choisissez quelqu’un d’autre.';
 
   @override
   String get sessionTeacherNameShown =>
