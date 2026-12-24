@@ -18,7 +18,6 @@ import 'data/bank_statement_repository.dart';
 import 'data/book_period_repository.dart';
 import 'data/book_profile_repository.dart';
 import 'data/demo_cost_allocation_repository.dart';
-import 'data/demo_lease_periods.dart';
 import 'data/demo_money.dart';
 import 'data/einvoice_inbox_repository.dart';
 import 'data/fake_billing_customers.dart';

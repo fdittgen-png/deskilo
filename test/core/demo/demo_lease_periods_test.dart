@@ -2,7 +2,6 @@
 //
 // The periods of a lease in the Demo, on the days and at the amounts of supabase/tests/database/
 // 1364_recurring_cost_dates.sql: a rent from 31 January, another from 15 March, and the end of the lease on 30 April.
-import 'package:deskilo/core/demo/data/demo_lease_periods.dart';
 import 'package:deskilo/core/demo/data/lease_commitment_repository.dart';
 import 'package:deskilo/core/demo/data/premises_lease_repository.dart';
 import 'package:deskilo/features/money/domain/lease_commitment.dart';
