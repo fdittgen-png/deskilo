@@ -43944,52 +43944,52 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String reportLayoutErrorAttribute(String place) {
-    return 'La mise en page est illisible : à « $place », un attribut est inconnu, manquant ou a une valeur incorrecte.';
+    return 'La maquette est illisible : à « $place », un attribut est inconnu, manquant ou a une valeur incorrecte.';
   }
 
   @override
   String reportLayoutErrorDoubled(String place) {
-    return 'La mise en page est illisible : « $place » ne peut y figurer qu’une fois.';
+    return 'La maquette est illisible : « $place » ne peut y figurer qu’une fois.';
   }
 
   @override
   String reportLayoutErrorElement(String place) {
-    return 'La mise en page est illisible : « $place » n’est pas un élément d’une mise en page.';
+    return 'La maquette est illisible : « $place » n’est pas un élément d’une maquette.';
   }
 
   @override
   String reportLayoutErrorLiquid(String place) {
-    return 'La mise en page est illisible : la variable ou la condition « $place » n’est pas correcte.';
+    return 'La maquette est illisible : la variable ou la condition « $place » n’est pas correcte.';
   }
 
   @override
   String reportLayoutErrorLooseText(String place) {
-    return 'La mise en page est illisible : ce texte est en dehors de tout élément et ne serait pas imprimé : « $place ».';
+    return 'La maquette est illisible : ce texte est en dehors de tout élément et ne serait pas imprimé : « $place ».';
   }
 
   @override
   String reportLayoutErrorMalformed(String place) {
-    return 'La mise en page est illisible : son XML n’est pas correct près de « $place ».';
+    return 'La maquette est illisible : son XML n’est pas correct près de « $place ».';
   }
 
   @override
   String reportLayoutErrorNotALayout(String place) {
-    return 'Le fichier ne contient pas de mise en page. Il commence par « $place ».';
+    return 'Le fichier ne contient pas de maquette. Il commence par « $place ».';
   }
 
   @override
   String reportLayoutErrorTooTall(String place) {
-    return 'La mise en page ne peut pas être imprimée : « $place » est plus haut qu’une page.';
+    return 'La maquette ne peut pas être imprimée : « $place » est plus haut qu’une page.';
   }
 
   @override
   String reportLayoutErrorUnit(String place) {
-    return 'La mise en page est illisible : « $place » n’est pas une longueur. Utilisez mm, cm, px, pt ou %.';
+    return 'La maquette est illisible : « $place » n’est pas une longueur. Utilisez mm, cm, px, pt ou %.';
   }
 
   @override
   String reportLayoutErrorVersion(String place) {
-    return 'La mise en page est illisible : la version « $place » n’est pas connue ici. Mettez DesKilo à jour, puis importez-la de nouveau.';
+    return 'La maquette est illisible : la version « $place » n’est pas connue ici. Mettez DesKilo à jour, puis importez-la de nouveau.';
   }
 
   @override

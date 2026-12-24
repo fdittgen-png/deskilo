@@ -40,7 +40,7 @@
   "@reportLayoutFileTypeLabel": {
     "description": "File-picker type label for layout files (#875)"
   },
-  "reportLayoutErrorMalformed": "El diseño no se puede leer: su XML no es correcto cerca de «{place}».",
+  "reportLayoutErrorMalformed": "La maqueta no se puede leer: su XML no es correcto cerca de «{place}».",
   "@reportLayoutErrorMalformed": {
     "description": "Refusal of a layout import: the XML of the layout stops being XML; {place} is the line",
     "placeholders": {
@@ -49,7 +49,7 @@
       }
     }
   },
-  "reportLayoutErrorNotALayout": "El archivo no contiene un diseño. Empieza por «{place}».",
+  "reportLayoutErrorNotALayout": "El archivo no contiene una maqueta. Empieza por «{place}».",
   "@reportLayoutErrorNotALayout": {
     "description": "Refusal of a layout import: the file holds another element than a layout; {place} is its name",
     "placeholders": {
@@ -58,7 +58,7 @@
       }
     }
   },
-  "reportLayoutErrorVersion": "El diseño no se puede leer: la versión «{place}» no se conoce aquí. Actualice DesKilo e impórtelo de nuevo.",
+  "reportLayoutErrorVersion": "La maqueta no se puede leer: la versión «{place}» no se conoce aquí. Actualice DesKilo e impórtela de nuevo.",
   "@reportLayoutErrorVersion": {
     "description": "Refusal of a layout import: the layout is of a version this app does not read; {place} is the version",
     "placeholders": {
@@ -67,7 +67,7 @@
       }
     }
   },
-  "reportLayoutErrorElement": "El diseño no se puede leer: «{place}» no es un elemento de un diseño.",
+  "reportLayoutErrorElement": "La maqueta no se puede leer: «{place}» no es un elemento de una maqueta.",
   "@reportLayoutErrorElement": {
     "description": "Refusal of a layout import: {place} is the path of an element no layout has",
     "placeholders": {
@@ -76,7 +76,7 @@
       }
     }
   },
-  "reportLayoutErrorAttribute": "El diseño no se puede leer: en «{place}» un atributo es desconocido, falta o tiene un valor incorrecto.",
+  "reportLayoutErrorAttribute": "La maqueta no se puede leer: en «{place}» un atributo es desconocido, falta o tiene un valor incorrecto.",
   "@reportLayoutErrorAttribute": {
     "description": "Refusal of a layout import: {place} is the path of an attribute that is unknown, missing or wrong",
     "placeholders": {
@@ -85,7 +85,7 @@
       }
     }
   },
-  "reportLayoutErrorUnit": "El diseño no se puede leer: «{place}» no es una longitud. Use mm, cm, px, pt o %.",
+  "reportLayoutErrorUnit": "La maqueta no se puede leer: «{place}» no es una longitud. Use mm, cm, px, pt o %.",
   "@reportLayoutErrorUnit": {
     "description": "Refusal of a layout import: {place} is the attribute with a length that cannot be read",
     "placeholders": {
@@ -94,7 +94,7 @@
       }
     }
   },
-  "reportLayoutErrorLiquid": "El diseño no se puede leer: el marcador o la condición «{place}» no es correcto.",
+  "reportLayoutErrorLiquid": "La maqueta no se puede leer: el marcador o la condición «{place}» no es correcto.",
   "@reportLayoutErrorLiquid": {
     "description": "Refusal of a layout import: {place} is the placeholder or condition Liquid cannot read",
     "placeholders": {
@@ -103,7 +103,7 @@
       }
     }
   },
-  "reportLayoutErrorTooTall": "El diseño no se puede imprimir: «{place}» es más alto que una página.",
+  "reportLayoutErrorTooTall": "La maqueta no se puede imprimir: «{place}» es más alto que una página.",
   "@reportLayoutErrorTooTall": {
     "description": "Refusal of a layout import: {place} is the element that is taller than a page",
     "placeholders": {
@@ -112,7 +112,7 @@
       }
     }
   },
-  "reportLayoutErrorLooseText": "El diseño no se puede leer: este texto está fuera de todo elemento y no se imprimiría: «{place}».",
+  "reportLayoutErrorLooseText": "La maqueta no se puede leer: este texto está fuera de todo elemento y no se imprimiría: «{place}».",
   "@reportLayoutErrorLooseText": {
     "description": "Refusal of a layout import: {place} is the path and the text that stands outside every element",
     "placeholders": {
@@ -121,7 +121,7 @@
       }
     }
   },
-  "reportLayoutErrorDoubled": "El diseño no se puede leer: «{place}» solo puede aparecer una vez.",
+  "reportLayoutErrorDoubled": "La maqueta no se puede leer: «{place}» solo puede aparecer una vez.",
   "@reportLayoutErrorDoubled": {
     "description": "Refusal of a layout import: {place} is the path of the zone that stands there twice",
     "placeholders": {

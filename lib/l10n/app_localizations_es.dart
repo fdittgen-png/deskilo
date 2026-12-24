@@ -43748,52 +43748,52 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String reportLayoutErrorAttribute(String place) {
-    return 'El diseño no se puede leer: en «$place» un atributo es desconocido, falta o tiene un valor incorrecto.';
+    return 'La maqueta no se puede leer: en «$place» un atributo es desconocido, falta o tiene un valor incorrecto.';
   }
 
   @override
   String reportLayoutErrorDoubled(String place) {
-    return 'El diseño no se puede leer: «$place» solo puede aparecer una vez.';
+    return 'La maqueta no se puede leer: «$place» solo puede aparecer una vez.';
   }
 
   @override
   String reportLayoutErrorElement(String place) {
-    return 'El diseño no se puede leer: «$place» no es un elemento de un diseño.';
+    return 'La maqueta no se puede leer: «$place» no es un elemento de una maqueta.';
   }
 
   @override
   String reportLayoutErrorLiquid(String place) {
-    return 'El diseño no se puede leer: el marcador o la condición «$place» no es correcto.';
+    return 'La maqueta no se puede leer: el marcador o la condición «$place» no es correcto.';
   }
 
   @override
   String reportLayoutErrorLooseText(String place) {
-    return 'El diseño no se puede leer: este texto está fuera de todo elemento y no se imprimiría: «$place».';
+    return 'La maqueta no se puede leer: este texto está fuera de todo elemento y no se imprimiría: «$place».';
   }
 
   @override
   String reportLayoutErrorMalformed(String place) {
-    return 'El diseño no se puede leer: su XML no es correcto cerca de «$place».';
+    return 'La maqueta no se puede leer: su XML no es correcto cerca de «$place».';
   }
 
   @override
   String reportLayoutErrorNotALayout(String place) {
-    return 'El archivo no contiene un diseño. Empieza por «$place».';
+    return 'El archivo no contiene una maqueta. Empieza por «$place».';
   }
 
   @override
   String reportLayoutErrorTooTall(String place) {
-    return 'El diseño no se puede imprimir: «$place» es más alto que una página.';
+    return 'La maqueta no se puede imprimir: «$place» es más alto que una página.';
   }
 
   @override
   String reportLayoutErrorUnit(String place) {
-    return 'El diseño no se puede leer: «$place» no es una longitud. Use mm, cm, px, pt o %.';
+    return 'La maqueta no se puede leer: «$place» no es una longitud. Use mm, cm, px, pt o %.';
   }
 
   @override
   String reportLayoutErrorVersion(String place) {
-    return 'El diseño no se puede leer: la versión «$place» no se conoce aquí. Actualice DesKilo e impórtelo de nuevo.';
+    return 'La maqueta no se puede leer: la versión «$place» no se conoce aquí. Actualice DesKilo e impórtela de nuevo.';
   }
 
   @override

@@ -2208,7 +2208,7 @@ Une personne technique vous aide, et une conception doit être modifiée ou épr
 **Bon à savoir**
 
 - L'échange de conceptions est une fonction (**Exporter et importer les maquettes**), parmi les fonctions de rapports de [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features). Activez-la d'abord.
-- Une mise en page positionnée a son propre fichier : **Exporter le XML** et **Importer un XML**. Sans mise en page propre, un document donne sa lettre standard comme point de départ. Le fichier revient exactement comme il a été écrit, avec ses boucles et ses conditions. Une mise en page illisible est refusée, et l'app nomme l'endroit de l'erreur.
+- Une maquette positionnée a son propre fichier : **Exporter le XML** et **Importer un XML**. Sans maquette propre, un document donne sa lettre standard comme point de départ. Le fichier revient exactement comme il a été écrit, avec ses boucles et ses conditions. Une maquette illisible est refusée, et l'app nomme l'endroit de l'erreur.
 - L'outil a besoin du code source de l'app ; il est destiné à la personne qui fait tourner votre installation, pas à un usage quotidien.
 
 **Voir aussi:** [L'éditeur de rapports](Guide-utilisateur#léditeur-de-rapports) · [Le modèle PDF de facture](Guide-utilisateur#le-modèle-pdf-de-facture)
