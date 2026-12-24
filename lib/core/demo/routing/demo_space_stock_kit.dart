@@ -13,14 +13,18 @@ import '../data/demo_item_groups.dart';
 import '../data/demo_stock_candidates.dart';
 import '../data/demo_stock_code_resolver.dart';
 import '../data/demo_stock_config_commands.dart';
+import '../data/demo_stock_cycle_counts.dart';
 import '../data/demo_stock_expiry.dart';
 import '../data/demo_stock_handling_units.dart';
 import '../data/demo_stock_ledger.dart';
 import '../data/demo_stock_operations.dart';
+import '../data/demo_stock_receiving_commands.dart';
 import '../data/demo_stock_registry.dart';
 import '../data/demo_stock_reorder.dart';
 import '../data/demo_stock_reversals.dart';
 import '../data/demo_stock_tags.dart';
+import '../data/demo_unit_conversions.dart';
+import '../data/demo_workspace_units.dart';
 import '../data/money/demo_consumed_goods.dart';
 import '../data/money/demo_goods_delivery.dart' show demoGoodsDeliveryOf;
 import '../demo_fixture.dart';
@@ -28,33 +32,62 @@ import '../demo_space_orders.dart' show demoPromisedGoods, seedDemoOrderDelivery
 import '../demo_space_pick.dart';
 import '../seed/demo_customer_quote_seed.dart'
     show seedDemoCreditedGoods, seedDemoDeliveredGoods;
-import 'demo_routing_features.dart';
+import 'demo_viewer.dart';
 
-/// The stock kits of a Demo scope, one per business that keeps stock.
+/// The stock kits of a Demo session, one per business that keeps stock, and the units of measure they count in. They
+/// belong to the session's fixture, so the goods a visitor moved stand whoever they look as; a Demo left and entered
+/// again, or started over, has another fixture and with it goods of its own.
 class DemoStocks {
-  DemoStocks(this._fixture);
+  DemoStocks._(this._fixture) {
+    conversions.unitsOf = units.heldBy;
+    units.onSaved = conversions.unitSaved;
+  }
+
+  /// The one [DemoStocks] of [fixture], whichever container asks.
+  factory DemoStocks.on(DemoFixture fixture) => _byFixture[fixture] ??= DemoStocks._(fixture);
+
+  /// Kept beside the fixture and not in it: the fixture knows no routing.
+  static final _byFixture = Expando<DemoStocks>('demo stocks');
 
   final DemoFixture _fixture;
   final Map<DemoSpaceKey, DemoStock> _kits = {};
 
+  /// The units of measure of every business of the session.
+  final units = DemoWorkspaceUnits();
+
+  /// What one of those units is in another.
+  final conversions = DemoUnitConversions();
+
+  /// The kit of the open business as [ref]'s container looks at it: whoever asks is the kit's viewer from here on, since
+  /// a kit made for the person before would ask a container that is gone what this one may do.
   DemoStock of(Ref ref) {
     // the reference business and the shop keep stock; every other one answers as the reference does for an id not
     // its own: nothing
     final key = demoOpenSpace(ref) == DemoSpaceKey.shop
         ? DemoSpaceKey.shop
         : DemoSpaceKey.home;
-    return _kits.putIfAbsent(key, () => DemoStock(_fixture, key, ref));
+    final viewer = DemoViewer.of(ref);
+    // the clock is the session's own fixed one: its [Clock.now] holds no ref
+    return _kits.putIfAbsent(
+      key,
+      () => DemoStock(_fixture, key, now: ref.read(clockProvider).now, conversions: conversions, viewer: viewer),
+    )..viewer = viewer;
   }
 }
 
-/// One business's stock: its ledger and every store and command over it.
+/// One business's stock: its ledger and every store and command over it, the deliveries put away and the counts
+/// included. It outlives the container it is made in, so it takes no ref: what it asks of a person goes to [viewer].
 class DemoStock {
-  DemoStock(DemoFixture fixture, DemoSpaceKey key, Ref ref) {
+  DemoStock(
+    DemoFixture fixture,
+    DemoSpaceKey key, {
+    required DateTime Function() now,
+    required DemoUnitConversions conversions,
+    required this.viewer,
+  }) {
     id = key.id;
-    final (now, money) = (
-      ref.watch(clockProvider).now,
-      fixture.space(key).money,
-    );
+    final money = fixture.space(key).money;
+    final orders = fixture.stores.at(key).orders;
     final candidates = DemoStockCandidates(
       () async => [
         for (final s in await money.commercialTerms.fetchServices(id))
@@ -69,8 +102,10 @@ class DemoStock {
       config,
       now,
       candidates,
-      ref.read(unitConversionsProvider),
+      conversions,
     );
+    // #4871 -- the ledger follows the business's own setting: stock may go below zero when it says so
+    ledger.core.allowNegative = () => viewer.settings?.read<bool>('stock.allow_negative') ?? false;
     registry = DemoStockRegistry(id, ledger, config);
     config.newItems = (
       service: (name, price, vat, request) async =>
@@ -93,7 +128,7 @@ class DemoStock {
       id,
       ledger,
       config,
-      orders: fixture.stores.at(key).orders,
+      orders: orders,
       promised: () async {
         await seeded; // what the seed delivers is no longer promised
         return demoPromisedGoods(fixture, key, money, ledger);
@@ -111,6 +146,8 @@ class DemoStock {
     );
     codeResolver = DemoStockCodeResolver(id, config, registry, tags);
     units = DemoStockHandlingUnits(ledger);
+    receiving = DemoStockReceivingCommands(id, orders, config, ledger, tags: tags);
+    cycleCounts = DemoStockCycleCounts(id, ledger, reversals, registry, tags, () => viewer.permissions, orders.now);
     expiry = DemoStockExpiry(
       now,
       tags,
@@ -137,6 +174,9 @@ class DemoStock {
     demoGoodsDeliveryOf(money, () => ledger, now).seeded = seeded;
   }
 
+  /// Who looks at this business now: whose rights and settings its rules follow.
+  DemoViewer viewer;
+
   /// The business this kit belongs to: what every command, trace and count of the kit is scoped to.
   late final String id;
   late final DemoStockConfigCommands config;
@@ -152,5 +192,11 @@ class DemoStock {
   late final DemoStockTags tags;
   late final DemoStockExpiry expiry;
   late final DemoStockHandlingUnits units;
+
+  /// The deliveries of the business's own orders put away, and what is left of each.
+  late final DemoStockReceivingCommands receiving;
+
+  /// The count tasks with the lines counted so far; what a counter is told follows [viewer].
+  late final DemoStockCycleCounts cycleCounts;
   late final DemoStockCodeResolver codeResolver;
 }
