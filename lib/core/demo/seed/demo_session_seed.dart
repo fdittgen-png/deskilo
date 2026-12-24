@@ -27,6 +27,7 @@ import 'demo_course_features.dart';
 import 'demo_session_facts.dart';
 import 'demo_space_seed.dart' show DemoSpace;
 import 'demo_studio_course.dart';
+import 'demo_studio_history_seed.dart';
 import 'demo_studio_leaders.dart';
 
 export 'demo_session_facts.dart'; // the booked dates, the setup evidence and whom the engagements name
@@ -525,6 +526,73 @@ SessionHoldings demoSessionHoldings(DateTime today) {
     ],
   );
 }
+
+/// The id of the use the place of [customerId] in the class [sessionId] took of what paid for it.
+String demoStudioUseId(String sessionId, String customerId) => 'demo-studio-use-$sessionId-$customerId';
+
+/// The place in the roster and in the book of [customerId] in the class [sessionId] of the studio.
+String demoStudioPlaceId(String sessionId, String customerId) => '$sessionId-$customerId';
+
+/// What the customer [memberId] of Studio Brighton holds by [history]: every pass and membership that is not over, with the
+/// class each of its uses paid for, the coming ones among them, and what is left after those. One whose invoice is open
+/// waits for its payment.
+List<HeldEntitlement> demoStudioHeldBy(DemoStudioHistory history, String memberId) {
+  final uses = _studioUsesOf(history, memberId);
+  return [
+    for (final sale in history.sales)
+      if (sale.customerId == memberId && !sale.validUntil.isBefore(history.today))
+        if (demoStudioKindOf(sale.kind) case final kind?) _studioHeld(history, sale, kind, uses[sale] ?? const []),
+  ];
+}
+
+/// The classes each pass of the customer [memberId] paid for by [history], the latest first, the coming ones among them.
+Map<DemoStudioSale, List<HeldUse>> _studioUsesOf(DemoStudioHistory history, String memberId) {
+  final paid = [
+    for (final b in history.bookings)
+      if (b.used > 0) (sale: b.paidBy, held: b.held),
+    for (final c in history.coming) (sale: c.paidBy, held: c.held),
+  ];
+  final uses = <DemoStudioSale, List<HeldUse>>{};
+  for (final (:sale, :held) in paid.reversed) {
+    if (sale == null || sale.customerId != memberId) continue;
+    (uses[sale] ??= []).add(HeldUse(id: demoStudioUseId(held.id, memberId), day: held.day));
+  }
+  return uses;
+}
+
+/// What the [sale] of a [kind] is to whoever holds it, with its [uses].
+HeldEntitlement _studioHeld(
+  DemoStudioHistory history,
+  DemoStudioSale sale,
+  SessionProductKind kind,
+  List<HeldUse> uses,
+) {
+  final products = demoSessionProducts[demoStudioSpaceId]!;
+  final membership = kind == SessionProductKind.membership;
+  return HeldEntitlement(
+    id: 'demo-held-${sale.id}',
+    kind: kind,
+    // the membership is no product of the studio's list any more
+    name: membership ? 'Two classes a week' : products.firstWhere((p) => p.kind == kind).name,
+    state: history.invoiceOf(sale).paidOn == null ? HeldState.pending : HeldState.active,
+    validFrom: sale.day,
+    validUntil: sale.validUntil,
+    sessions: sale.sessions,
+    sessionsLeft: history.leftToBook(sale),
+    quotaPeriod: membership ? SessionQuotaPeriod.week : null,
+    quota: membership ? 2 : null,
+    usedOn: [for (final u in uses) u.day],
+    uses: uses,
+  );
+}
+
+/// What somebody holds after a sale of [kind]; null for a single class, which leaves nothing to hold.
+SessionProductKind? demoStudioKindOf(DemoStudioSaleKind kind) => switch (kind) {
+  DemoStudioSaleKind.pass => SessionProductKind.sessionPass,
+  DemoStudioSaleKind.trial => SessionProductKind.trial,
+  DemoStudioSaleKind.membership => SessionProductKind.membership,
+  DemoStudioSaleKind.single => null,
+};
 
 /// What [memberId] holds on [today] when the Demo starts. The clients on the rosters hold what the desk's table says of
 /// them and what paid their places there; the studio's other customers, those made at the desk ([made]) among them, hold

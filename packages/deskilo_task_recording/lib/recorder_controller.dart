@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #1865 — the recorder's lifecycle: start, pause, resume, stop, discard.
+// The recorder's lifecycle: start, pause, resume, stop, discard. The host
+// hands in its actions, its pages and the log a failure is noted in.
 //
 // ## What this class promises the task being recorded
 //
@@ -32,41 +33,48 @@
 // ## Scope
 //
 // A recording belongs to one account on one installation ([RecorderScope],
-// a digest). Entering Me or another workspace is not a scope change: the
-// task goes on (#2313). When the account or the installation changes under
+// a digest the host makes). Going to another part of the host is not a
+// scope change: the task goes on. When the account or the installation changes under
 // it, it ends (`scope_changed`) before anything from the new scope can
 // enter. Recording again needs a new, explicit [start].
 
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math';
-import 'package:deskilo_task_recording/recording_sink.dart';
-import 'package:deskilo_task_recording/step_values.dart';
-import 'package:deskilo_task_recording/task_recording.dart';
+import 'dart:math' show Random, max;
 
-import '../../../core/cache/cache_scope.dart' show cacheDigest;
-import '../../../core/trace/trace_logger.dart';
-import '../domain/action_registry.dart';
-import '../domain/page_catalogue.dart';
-import '../domain/safe_payload.dart';
-import '../domain/task_recording_codec.dart' show encodeStep;
+import 'package:meta/meta.dart';
 
-part 'recorder_persistence.dart';
-part 'recorder_types.dart';
+import 'action_catalogue.dart';
+import 'page_catalogue.dart';
+import 'recording_sink.dart';
+import 'safe_payload.dart';
+import 'step_values.dart';
+import 'task_log.dart';
+import 'task_recording.dart';
+import 'task_recording_codec.dart' show encodeStep;
 
+part 'src/recorder_persistence.dart';
+part 'src/recorder_types.dart';
+
+/// Records one task at a time, as steps the host's [registry] knows, and never
+/// governs what it observes.
 class RecorderController {
+  /// A recorder that writes to [sink] and names only the actions of [registry]
+  /// and the pages of [pages]; what fails is noted in [log].
   RecorderController({
     required this._sink,
     required this._platform,
+    required this.registry,
+    required this.pages,
+    this.log = const SilentTaskLog(),
     MonotonicMs? clock,
-    this.registry = recorderRegistry,
     this.limits = const RecordingLimits(),
     this.dedupeWindowMs = 300,
     String Function()? newId,
     String? initialPage,
   }) : _clock = clock ?? stopwatchClock(),
        _newId = newId ?? _randomId,
-       _page = initialPage != null && pageCatalogue.holds(initialPage)
+       _page = initialPage != null && pages.holds(initialPage)
            ? initialPage
            : null;
 
@@ -74,7 +82,17 @@ class RecorderController {
   final RecordingPlatform _platform;
   final MonotonicMs _clock;
   final String Function() _newId;
+
+  /// What the host lets a step name.
   final ActionRegistry registry;
+
+  /// The pages of the host a step can stand on.
+  final PageCatalogue pages;
+
+  /// Where a failure of the recorder itself is noted.
+  final TaskLog log;
+
+  /// How long, how large and how many a recording may become.
   final RecordingLimits limits;
 
   /// Identical non-command steps closer together than this are one step
@@ -94,11 +112,13 @@ class RecorderController {
   RecordingWriter? _failedWriter;
 
   String? _page;
+
+  /// The page the person is on; null before the first one is known.
   String? get currentPage => _page;
 
   /// Route context is updated even while paused, before deferred UI capture.
   void setPage(String? page) {
-    _page = pageCatalogue.pageOf(page);
+    _page = pages.pageOf(page);
   }
 
   int _startMs = 0;
@@ -111,10 +131,16 @@ class RecorderController {
   final List<RecordingSegment> _segments = [];
   RecordingEndReason? _endReason;
 
+  /// Where the recorder is in its lifecycle.
   RecorderState get state => _state;
+
+  /// The number of the recording; it grows with every start and discard.
   int get epoch => _epoch;
+
+  /// The status after every change, for whoever shows it.
   Stream<RecorderStatus> get changes => _changes.stream;
 
+  /// The status now.
   RecorderStatus get status => RecorderStatus(
     state: _state,
     epoch: _epoch,
@@ -126,7 +152,7 @@ class RecorderController {
   /// person enters or chooses — their choice at the start, never a default.
   bool get capturesValues => _captureValues && _live;
 
-  /// #2142 — whether the newest step is a command still waiting for its
+  /// Whether the newest step is a command still waiting for its
   /// result: a screen's own seam asked first, so the generic layer keeps
   /// quiet about the same command.
   bool get awaitingOutcome => _steps.lastOrNull?.isAttempt ?? false;
@@ -174,8 +200,7 @@ class RecorderController {
         ),
       );
     } on Object catch (e, st) {
-      TraceLogger.instance.warn(
-        'recorder',
+      log.warn(
         'could not open a recording (${e.runtimeType})',
         stackTrace: st,
       );
@@ -221,6 +246,7 @@ class RecorderController {
     _emit();
   });
 
+  /// Goes on after a pause, in a new segment.
   void resume() => _guard(() {
     if (_state != RecorderState.paused) return;
     if (_segments.length >= limits.maxSegments ||
@@ -262,7 +288,7 @@ class RecorderController {
   }
 
   /// Ends a live recording whose scope is no longer [next] — a sign-out,
-  /// another account, another workspace, another installation.
+  /// another account, another installation.
   void scopeChanged(RecorderScope? next) => _guard(() {
     if (_live && next != _scope) _end(RecordingEndReason.scopeChanged);
   });
@@ -286,7 +312,7 @@ class RecorderController {
     final safeTarget = target != null && spec.targets.contains(target)
         ? target
         : null;
-    final safe = minimizeForRecorder(spec.payloadFields, payload);
+    final safe = _minimized(spec.payloadFields, payload);
     // Values are kept only by a recording that was started to capture them.
     final kept = _captureValues ? values : StepValues.none;
     final last = _steps.lastOrNull;
@@ -359,7 +385,7 @@ class RecorderController {
               ? target
               : null,
           page: page,
-          payload: minimizeForRecorder(spec.payloadFields, payload),
+          payload: _minimized(spec.payloadFields, payload),
           values: _captureValues ? values : StepValues.none,
           op: op,
           state: ObservationState.attempted,
@@ -398,7 +424,7 @@ class RecorderController {
         op: token.op,
         state: spec.state,
         outcome: spec.id,
-        payload: minimizeForRecorder(spec.payloadFields, payload),
+        payload: _minimized(spec.payloadFields, payload),
       ),
     );
   });
@@ -469,7 +495,4 @@ class RecorderController {
     await _drain();
     await _changes.close();
   }
-
-  // -------------------------------------------------------------------
-
 }

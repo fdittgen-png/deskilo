@@ -381,6 +381,12 @@ jobs:
         run: flutter test
         working-directory: packages/deskilo_push
 
+      # What a running guide shows is a Flutter package of its own; its suite
+      # runs with invented words and without the app.
+      - name: Tests of the task guide UI package
+        run: flutter test
+        working-directory: packages/deskilo_task_guide_ui
+
       # #2592 — the document model and its PDF renderer are pure-Dart
       # packages with a neutral delivery-note consumer; they resolve and
       # test without the app.

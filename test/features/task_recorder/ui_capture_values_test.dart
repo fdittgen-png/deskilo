@@ -5,7 +5,7 @@
 // typed, or holds a secret, a payment identifier or personal contact data,
 // is recorded as redacted with only its length. With it off (the default)
 // nothing typed reaches the recording: the generic layer's guarantee stands.
-import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
+import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/task_recording_codec.dart';
 import 'package:deskilo/features/task_recorder/presentation/widgets/recording_indicator.dart';

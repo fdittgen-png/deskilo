@@ -2,7 +2,8 @@
 //
 // #2142 — the task recorder's generic vocabulary, read from the source:
 //
-//   * every string KEY written as a literal in lib/ (`ValueKey('x')`,
+//   * every string KEY written as a literal in lib/ or in the package of the
+//     guide's widgets (`ValueKey('x')`,
 //     `Key('x')`, or a kebab-case literal a helper turns into a key, like
 //     `door('me-workspaces', …)`), and every interpolated key as a pattern with its
 //     dynamic parts as `{}` (`'perm-${a}-${b}'` → `perm-{}-{}`): a tapped
@@ -40,10 +41,15 @@ final RegExp _kebabLiteral = RegExp(
   r"'([a-z][a-z0-9]*-(?:[a-z0-9-]|\$\{[A-Za-z0-9_.()]*\}|\$[A-Za-z_][A-Za-z0-9_]*)+)'",
 );
 
-/// The source files the vocabulary is read from: hand-written lib/ Dart.
+/// The folders with controls of the app: its own, and what a running guide
+/// shows, which lives in a package.
+const sourceRoots = ['lib', 'packages/deskilo_task_guide_ui/lib'];
+
+/// The source files the vocabulary is read from: hand-written Dart of
+/// [sourceRoots].
 List<File> sourceFiles() =>
-    Directory('lib')
-        .listSync(recursive: true)
+    sourceRoots
+        .expand((root) => Directory(root).listSync(recursive: true))
         .whereType<File>()
         .where(
           (f) =>

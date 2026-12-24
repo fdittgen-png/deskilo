@@ -11,6 +11,7 @@ import '../demo_persona.dart';
 import '../demo_space_ids.dart';
 import 'demo_business_shell.dart';
 import 'demo_session_seed.dart' show demoStudioDaliaMemberId, demoStudioEmilMemberId, demoStudioZone;
+import 'demo_studio_history_seed.dart' show demoStudioCustomers;
 
 /// The business as its owner set it up: British, in pounds, on London's clock, configured through its kind (#3641: the
 /// studio's profile, its sessions and passes), with its appointments and its classes on request on.
@@ -36,13 +37,21 @@ DemoBusinessRow demoStudioSpace() => demoBusinessRow((
   'sessionFreelanceFees': true, // Emil and Dalia earn a fee under their contracts
 });
 
-/// Ada owns the studio, and one regular comes to its classes; #3642 brings Bruno in as a customer. #4352: Dalia, who
-/// teaches here, is a member too, the employee her engagement names; and so is Emil, who reserves a room for himself; and
-/// Priya, who is in the breathwork course.
-void seedStudioPeople(FakeWorkspaceRepository space) => seedDemoBusinessPeople(
-  space,
-  demoStudioSpaceId,
-  DemoPersona.owner.person,
-  const [('brighton-customer-hughes', 'Ellie Hughes'), (demoStudioDaliaMemberId, 'Dalia Okafor'),
-    (demoStudioEmilMemberId, 'Emil Brandt'), ('brighton-customer-shah', 'Priya Shah')],
-);
+/// Ada owns the studio. Its customers are those of the years behind it seen on [today] (demo_studio_history_seed.dart),
+/// whoever left among them as somebody who left; Ellie Hughes is its regular, and Priya Shah is in the breathwork course.
+/// Dalia, who teaches here, is a member too, the employee her engagement names; and so is Emil, who reserves a room for
+/// himself.
+void seedStudioPeople(FakeWorkspaceRepository space, DateTime today) {
+  final customers = demoStudioCustomers(today);
+  seedDemoBusinessPeople(
+    space,
+    demoStudioSpaceId,
+    DemoPersona.owner.person,
+    [
+      for (final c in customers) (c.id, c.name),
+      (demoStudioDaliaMemberId, 'Dalia Okafor'),
+      (demoStudioEmilMemberId, 'Emil Brandt'),
+    ],
+    dates: {for (final c in customers) c.id: (joined: c.joined, left: c.left != null)},
+  );
+}
