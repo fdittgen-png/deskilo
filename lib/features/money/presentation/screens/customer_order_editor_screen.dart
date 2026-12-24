@@ -81,7 +81,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
 
   /// The configured prices of the lines of [workspaceId]'s order, made once the draft is in the form.
   LinePricing _pricesOf(String workspaceId) => _pricing ??= LinePricing(
-    read: (question) => ref.read(linePriceReaderProvider).linePrice(workspaceId, question),
+    read: (question) => ref.read(draftLinePriceReaderProvider).linePrice(workspaceId, question),
     document: () => (
       memberId: _form.doc.subject,
       onDate: _form.doc.startDate,

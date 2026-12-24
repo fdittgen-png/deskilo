@@ -75,7 +75,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
 
   /// The configured prices of the lines of [workspaceId]'s quote, made once the draft is in the form.
   LinePricing _pricesOf(String workspaceId) => _pricing ??= LinePricing(
-    read: (question) => ref.read(linePriceReaderProvider).linePrice(workspaceId, question),
+    read: (question) => ref.read(draftLinePriceReaderProvider).linePrice(workspaceId, question),
     // a quote is in the business's currency
     // a quotation has no discount of its own
     document: () => (memberId: _form.doc.subject, onDate: _form.doc.startDate, currency: null, discount: null),

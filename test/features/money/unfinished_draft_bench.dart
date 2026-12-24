@@ -23,11 +23,13 @@ import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/replacing_overrides.dart';
 
 /// The stores behind the pages, and the business the drafts are in.
 typedef UnfinishedDraftBench = ({FakeCustomerQuoteRepository quotes, FakeCustomerOrderRepository orders, String workspaceId});
@@ -64,7 +66,14 @@ EditableText draftField(WidgetTester tester, String key) =>
     tester.widget(find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(EditableText)));
 
 /// Opens [address] in a window [width] wide, over a half written `quote-1` and a half written `order-1`.
-Future<UnfinishedDraftBench> openUnfinishedDraft(WidgetTester tester, String address, {required double width}) async {
+/// [lines] stand in place of the half written ones, and [extra] adds to what the pages read.
+Future<UnfinishedDraftBench> openUnfinishedDraft(
+  WidgetTester tester,
+  String address, {
+  required double width,
+  List<StandaloneLine>? lines,
+  List<Override> extra = const [],
+}) async {
   tester.view
     ..physicalSize = Size(width, 900)
     ..devicePixelRatio = 1;
@@ -92,8 +101,8 @@ Future<UnfinishedDraftBench> openUnfinishedDraft(WidgetTester tester, String add
     tester,
     null,
     router: router,
-    overrides: [
-      ...standardTestOverrides(),
+    overrides: replacingOverrides(standardTestOverrides(), [
+      ...extra,
       customerQuoteRepositoryProvider.overrideWithValue(quotes),
       customerOrderRepositoryProvider.overrideWithValue(orders),
       billingCustomerRepositoryProvider.overrideWithValue(customers),
@@ -102,7 +111,7 @@ Future<UnfinishedDraftBench> openUnfinishedDraft(WidgetTester tester, String add
         WorkspacePermission.issueInvoices,
         WorkspacePermission.viewFinances,
       }),
-    ],
+    ]),
   );
   await settleDraft(tester);
   final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
@@ -124,10 +133,10 @@ Future<UnfinishedDraftBench> openUnfinishedDraft(WidgetTester tester, String add
       subjectId: 'c-1',
       issuedOn: today,
       validUntil: DateTime(now.year, now.month, now.day + 30),
-      lines: _lines,
+      lines: lines ?? _lines,
     ),
   );
-  await orders.saveDraft(workspaceId, input: OrderDraftInput(subjectId: 'c-1', orderedOn: today, lines: _lines));
+  await orders.saveDraft(workspaceId, input: OrderDraftInput(subjectId: 'c-1', orderedOn: today, lines: lines ?? _lines));
   router.go(address);
   await settleDraft(tester);
   return (quotes: quotes, orders: orders, workspaceId: workspaceId);
