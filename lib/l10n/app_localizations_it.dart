@@ -29342,6 +29342,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get lineAskVariant => 'Scelga una variante';
 
   @override
+  String lineBaseQuantity(String quantity) {
+    return 'Il prezzo vale per $quantity unità';
+  }
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Dal preventivo $quote, riga $line';
   }
@@ -29349,6 +29354,20 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String lineFromQuoteOnly(String quote) {
     return 'Dal preventivo $quote';
+  }
+
+  @override
+  String get lineLess => 'Chiudere i dettagli di questa riga';
+
+  @override
+  String get lineMore => 'Altro su questa riga';
+
+  @override
+  String get lineMoreParts => 'Consegna parziale';
+
+  @override
+  String lineMoreSet(String what) {
+    return 'Altro su questa riga. Indicato: $what';
   }
 
   @override
@@ -29475,6 +29494,15 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get linePricesUnchecked =>
       'Bozza salvata, ma non è stato possibile rileggere i suoi prezzi. Salvarla di nuovo prima di continuare.';
+
+  @override
+  String lineServiceUnitNotOffered(String unit) {
+    return 'Il servizio si vende in «$unit», un’unità che la Sua azienda non offre. La riga conta pezzi.';
+  }
+
+  @override
+  String get lineServiceUnread =>
+      'Il servizio è salvato. Non è stato possibile rileggere l’elenco dei servizi: scelga il servizio più tardi nella riga.';
 
   @override
   String get lineUnitAddConversion => 'Aggiungi una conversione…';
@@ -30960,6 +30988,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Impossibile salvare il suo indirizzo. Riprovi.';
 
   @override
+  String get meAudienceAlways =>
+      'Le attività di cui fa parte vedono sempre il suo nome e la sua foto. Questa scelta vale per tutti gli altri.';
+
+  @override
   String get meAvatarMenu => 'Il Suo account';
 
   @override
@@ -31265,6 +31297,27 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meDockHelloNoName => 'Ciao!';
 
   @override
+  String get meEndBillingAction => 'Termina questo accesso';
+
+  @override
+  String get meEndBillingBody =>
+      'Non legge più queste fatture qui. L’attività le conserva e può invitarla di nuovo.';
+
+  @override
+  String meEndBillingDone(String name) {
+    return 'Il suo accesso alle fatture di $name è terminato.';
+  }
+
+  @override
+  String get meEndBillingFailed =>
+      'Impossibile terminare l’accesso alle fatture. Riprovi.';
+
+  @override
+  String meEndBillingTitle(String name) {
+    return 'Terminare il suo accesso alle fatture di $name?';
+  }
+
+  @override
   String get meFinanceGlanceOwed => 'Da pagare:';
 
   @override
@@ -31396,6 +31449,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meKnownBilling => 'Accesso alle fatture';
 
   @override
+  String get meKnownChosenFor => 'Ha scelto questa attività per';
+
+  @override
   String get meKnownElsewhere =>
       'Le altre installazioni che ha collegato rispondono per sé: ciò che un’attività sa di lei lì non è noto qui.';
 
@@ -31413,6 +31469,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meKnownEndedNoDay => 'Terminato; il giorno non è registrato';
 
   @override
+  String get meKnownEndsHere =>
+      'Ciò che termina qui termina solo in questa attività. Il suo account e gli altri modi in cui la conosce restano come sono.';
+
+  @override
+  String get meKnownEngagementEnds =>
+      'È l’attività a terminare questa collaborazione, non lei.';
+
+  @override
   String get meKnownGuest => 'Ospite di un corso';
 
   @override
@@ -31424,7 +31488,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ogni attività di questa installazione che la conosce, a quale titolo, e quali parti del suo profilo le arrivano.';
 
   @override
+  String get meKnownKeeps =>
+      'L’attività conserva le sue fatture e gli altri documenti che ha il dovere di conservare.';
+
+  @override
   String get meKnownMember => 'Membro';
+
+  @override
+  String get meKnownNoCapacity => 'Al momento non la conosce a nessun titolo.';
 
   @override
   String get meKnownNoDay => 'Il primo giorno non è registrato';
@@ -31435,6 +31506,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get meKnownNone =>
       'Nessuna attività di questa installazione la conosce ancora.';
+
+  @override
+  String get meKnownOnTheWay =>
+      'Una richiesta che ha inviato a un’attività di un’altra installazione è ancora in viaggio. Nulla di ciò che termina qui la ritira.';
 
   @override
   String get meKnownOther => 'Un altro titolo';
@@ -31456,6 +31531,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meKnownRequest => 'Richiesta di adesione';
+
+  @override
+  String get meKnownRequestWaits =>
+      'La sua richiesta attende la risposta dell’attività.';
 
   @override
   String meKnownSince(String since) {
@@ -31502,6 +31581,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String meLeaveSide(String side) {
     return 'Esci da $side';
   }
+
+  @override
+  String get meLeaveTeacher =>
+      'Se insegna lì, la sua scheda di insegnante resta presso l’attività e non è più collegata a lei.';
 
   @override
   String meLeaveTitle(String name) {
@@ -31783,6 +31866,51 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meNoSpaceTitle => 'Non ha ancora nessun posto';
 
   @override
+  String meOpenInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fatture aperte.',
+      one: '1 fattura aperta.',
+      zero: 'Nessuna fattura aperta.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get meOpenInvoicesUnknown => 'Non si sa se ci sono fatture aperte lì.';
+
+  @override
+  String meOpenPlaces(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posti prenotati fino al $date.',
+      one: '1 posto prenotato fino al $date.',
+      zero: 'Nessun posto prenotato fino al $date.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meOpenPlacesMore(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Almeno $count posti prenotati fino al $date.',
+      one: 'Almeno 1 posto prenotato fino al $date.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get meOpenPlacesUnknown => 'Non si sa se ha posti prenotati lì.';
+
+  @override
+  String get meOpenStays =>
+      'Questo non annulla né prenotazioni né fatture: ciò che è aperto resta aperto.';
+
+  @override
   String meOverviewAttentionApplication(String name) {
     return 'La Sua richiesta di entrare in $name è in attesa.';
   }
@@ -32040,6 +32168,23 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meTabToday => 'Oggi';
+
+  @override
+  String get meTakeOutAction => 'Togli';
+
+  @override
+  String meTakeOutBody(String name) {
+    return '$name non è più uno dei posti che ha scelto per questa parte.';
+  }
+
+  @override
+  String get meTakeOutLast =>
+      'È l’unico posto che ha scelto: dopo, la sua scelta per questa parte è «Nessuno».';
+
+  @override
+  String meTakeOutTitle(String name, String part) {
+    return 'Togliere $name da «$part»?';
+  }
 
   @override
   String get meTestBusiness => 'Attività di prova';
@@ -34789,6 +34934,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Fissato dalla data dell\'ordine: cancellala per dare a ogni riga la sua';
 
   @override
+  String get orderMoreAbout => 'Altro su questo ordine';
+
+  @override
   String get orderNoCustomers =>
       'Aggiunga prima un cliente fatturato: un ordine si prende da uno di loro.';
 
@@ -34871,6 +35019,17 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get orderProjectNone =>
       'Il registro dei progetti non contiene ancora alcun progetto.';
+
+  @override
+  String get orderProjectNotFor => 'Per nessun progetto';
+
+  @override
+  String get orderProjectProposed =>
+      'L\'unico progetto in corso di questo cliente. Scelga «Per nessun progetto» se l\'ordine non ne riguarda nessuno.';
+
+  @override
+  String get orderProjectUnread =>
+      'Non è stato possibile leggere i progetti, quindi non ne viene proposto nessuno.';
 
   @override
   String get orderRestClose => 'Chiudi il resto';
@@ -48338,6 +48497,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionPlannerTitle => 'Pianificazione settimanale';
 
   @override
+  String get sessionPlannerTravelGoOn => 'Continuare con questo motivo';
+
+  @override
+  String get sessionPlannerTravelShort =>
+      'Il tempo per arrivare è inferiore ai minuti impostati per questa persona. Continui con un motivo oppure modifichi la lezione.';
+
+  @override
+  String get sessionPlannerTravelTitle => 'Poco tempo per arrivare';
+
+  @override
   String get sessionPractitionerAdd => 'Aggiungi un professionista';
 
   @override
@@ -48382,6 +48551,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionPractitionerServices => 'Servizi offerti';
+
+  @override
+  String get sessionPractitionerTravel => 'Minuti necessari tra due luoghi';
+
+  @override
+  String get sessionPractitionerTravelHint =>
+      'Se una lezione lascia meno tempo per arrivare da un altro luogo, alla pianificazione si chiede un motivo. Con 0 non si chiede nulla.';
+
+  @override
+  String sessionPractitionerTravelRange(int max) {
+    return 'Inserisca da 0 a $max minuti.';
+  }
 
   @override
   String get sessionPractitionersEmpty => 'Ancora nessun professionista.';
@@ -65369,6 +65550,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get visibilityBio => 'Qualche parola su di Lei';
+
+  @override
+  String get visibilityBusyTimes => 'I miei orari occupati';
+
+  @override
+  String get visibilityBusyTimesNote =>
+      'Per un’attività in cui insegna: quando è occupato in un’altra attività di questo server. Conosce l’inizio e la fine, nient’altro, e pianifica di conseguenza. A un’attività di un altro server si risponde «non noto», mai «libero».';
 
   @override
   String visibilityChosenCount(int count) {

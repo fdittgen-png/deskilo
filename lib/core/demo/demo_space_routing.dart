@@ -18,6 +18,7 @@ import '../../app/attention_wiring.dart';
 import '../../app/business_day_wiring.dart';
 import '../../app/country_coverage_wiring.dart';
 import '../../app/finance_hosts_wiring.dart';
+import '../../app/me_money_wiring.dart';
 import '../../app/member_roles_wiring.dart';
 import '../../app/overview_today_wiring.dart';
 import '../../app/private_values_wiring.dart';
@@ -168,6 +169,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     myReservationsSourcesFromMe, ...mySessionsFromMe, pendingAdmissionsFromMe,
     // #2557 C5 — Me › Finances reads the same hosts; the fixture's spaces
     // are the personal home's own, answered by its own read.
+    ...meMoneyFromApp,
     financeHostsFromMe, financeHomeFromMe, demoFinanceCommands(fixture), demoBilledFinanceCommands(fixture),
     ...memberRolesFromFeatures, ...overviewTodayFromFeatures, // #4690 #4935
     ...attentionFromFeatures, // what needs you, from the features that own the work

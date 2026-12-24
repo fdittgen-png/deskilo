@@ -44942,6 +44942,12 @@ abstract class AppLocalizations {
   /// **'Choose a variant'**
   String get lineAskVariant;
 
+  /// Under a line whose price is not for one unit but for several (the quantity arrives formatted).
+  ///
+  /// In en, this message translates to:
+  /// **'The price is for {quantity} units'**
+  String lineBaseQuantity(String quantity);
+
   /// #5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now
   ///
   /// In en, this message translates to:
@@ -44953,6 +44959,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {quote}'**
   String lineFromQuoteOnly(String quote);
+
+  /// The same button while the part is open.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the details of this line'**
+  String get lineLess;
+
+  /// The button at a line of a quote, an order or an invoice that opens what the line has beyond its row.
+  ///
+  /// In en, this message translates to:
+  /// **'More about this line'**
+  String get lineMore;
+
+  /// Named in the tooltip of the button when the line says whether a part of it may be delivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial delivery'**
+  String get lineMoreParts;
+
+  /// The same button where the closed part holds something; what lists the names of the fields.
+  ///
+  /// In en, this message translates to:
+  /// **'More about this line. Set: {what}'**
+  String lineMoreSet(String what);
 
   /// #4996 a save refused while a line number is refused
   ///
@@ -45139,6 +45169,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Draft saved, but its prices could not be read back. Save it again before you go on.'**
   String get linePricesUnchecked;
+
+  /// Under the unit of a line whose service is sold in a unit the business does not offer
+  ///
+  /// In en, this message translates to:
+  /// **'The service is sold in “{unit}”, a unit your business does not offer. The line counts pieces.'**
+  String lineServiceUnitNotOffered(String unit);
+
+  /// A message after a new service was made from a line, when the list of services could not be read again
+  ///
+  /// In en, this message translates to:
+  /// **'The service is saved. The list of services could not be read again: choose the service in the line later.'**
+  String get lineServiceUnread;
 
   /// #4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet
   ///
@@ -47588,6 +47630,12 @@ abstract class AppLocalizations {
   /// **'Could not save your address. Please try again.'**
   String get meAddressSaveFailed;
 
+  /// Who sees me, at Name and photo: whom the choice does not concern
+  ///
+  /// In en, this message translates to:
+  /// **'The businesses you belong to always see your name and photo. This choice is for everybody else.'**
+  String get meAudienceAlways;
+
   /// The person's avatar in the Me dock and header, which opens the menu with the account, my data and help (#4921).
   ///
   /// In en, this message translates to:
@@ -48080,6 +48128,36 @@ abstract class AppLocalizations {
   /// **'Hey there'**
   String get meDockHelloNoName;
 
+  /// The act that ends an access to invoices
+  ///
+  /// In en, this message translates to:
+  /// **'End this access'**
+  String get meEndBillingAction;
+
+  /// What ending an access to invoices does
+  ///
+  /// In en, this message translates to:
+  /// **'You no longer read these invoices here. The business keeps them and can invite you again.'**
+  String get meEndBillingBody;
+
+  /// After ending an access to invoices
+  ///
+  /// In en, this message translates to:
+  /// **'Your invoice access at {name} is ended.'**
+  String meEndBillingDone(String name);
+
+  /// Ending an access to invoices failed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not end the invoice access. Please try again.'**
+  String get meEndBillingFailed;
+
+  /// The question before ending an access to invoices
+  ///
+  /// In en, this message translates to:
+  /// **'End your invoice access at {name}?'**
+  String meEndBillingTitle(String name);
+
   /// The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)
   ///
   /// In en, this message translates to:
@@ -48314,6 +48392,12 @@ abstract class AppLocalizations {
   /// **'Invoice access'**
   String get meKnownBilling;
 
+  /// The detail of a business: the parts whose chosen places name it
+  ///
+  /// In en, this message translates to:
+  /// **'You chose this business for'**
+  String get meKnownChosenFor;
+
   /// Shown when the person connected other installations
   ///
   /// In en, this message translates to:
@@ -48338,6 +48422,18 @@ abstract class AppLocalizations {
   /// **'Ended; the day is not recorded'**
   String get meKnownEndedNoDay;
 
+  /// What an act in the detail of a business ends
+  ///
+  /// In en, this message translates to:
+  /// **'What you end here ends at this business only. Your account and the other ways it knows you stay as they are.'**
+  String get meKnownEndsHere;
+
+  /// An engagement has no act for the person
+  ///
+  /// In en, this message translates to:
+  /// **'The business ends this engagement, not you.'**
+  String get meKnownEngagementEnds;
+
   /// A capacity: a guest of one of its classes
   ///
   /// In en, this message translates to:
@@ -48356,11 +48452,23 @@ abstract class AppLocalizations {
   /// **'Each business of this installation that knows you, in what capacity, and which parts of your profile reach it.'**
   String get meKnownIntro;
 
+  /// Documents the business keeps by its own duty
+  ///
+  /// In en, this message translates to:
+  /// **'The business keeps its invoices and the other documents it has a duty to keep.'**
+  String get meKnownKeeps;
+
   /// A capacity: a member of the business
   ///
   /// In en, this message translates to:
   /// **'Member'**
   String get meKnownMember;
+
+  /// The detail of a business that is no longer in the list
+  ///
+  /// In en, this message translates to:
+  /// **'It holds no capacity for you now.'**
+  String get meKnownNoCapacity;
 
   /// A capacity that holds without a recorded first day
   ///
@@ -48379,6 +48487,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No business of this installation knows you yet.'**
   String get meKnownNone;
+
+  /// A request to a business of another installation has no answer yet
+  ///
+  /// In en, this message translates to:
+  /// **'A request you sent to a business of another installation is still on its way. Nothing you end here takes it back.'**
+  String get meKnownOnTheWay;
 
   /// A capacity of a newer server
   ///
@@ -48415,6 +48529,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Asked to join'**
   String get meKnownRequest;
+
+  /// A request to join has no act here
+  ///
+  /// In en, this message translates to:
+  /// **'Your request waits for the answer of the business.'**
+  String get meKnownRequestWaits;
 
   /// A capacity that holds, with its first day
   ///
@@ -48481,6 +48601,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leave {side}'**
   String meLeaveSide(String side);
+
+  /// In the question before leaving a business: what becomes of the record of a person who teaches there
+  ///
+  /// In en, this message translates to:
+  /// **'If you teach there, your teacher\'s record stays with the business and is no longer linked to you.'**
+  String get meLeaveTeacher;
 
   /// Title of the confirmation before leaving a space.
   ///
@@ -48908,6 +49034,42 @@ abstract class AppLocalizations {
   /// **'You have no places yet'**
   String get meNoSpaceTitle;
 
+  /// Before an act: the invoices still owed at the business
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No open invoice.} one{1 open invoice.} other{{count} open invoices.}}'**
+  String meOpenInvoices(int count);
+
+  /// Before an act: the invoices could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Whether invoices are open there is not known.'**
+  String get meOpenInvoicesUnknown;
+
+  /// Before an act: the booked places still to come at the business, up to a day
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No booked place until {date}.} one{1 booked place until {date}.} other{{count} booked places until {date}.}}'**
+  String meOpenPlaces(int count, String date);
+
+  /// Before an act: the business holds more bookings than were read
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{At least 1 booked place until {date}.} other{At least {count} booked places until {date}.}}'**
+  String meOpenPlacesMore(int count, String date);
+
+  /// Before an act: the bookings could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Whether you have booked places there is not known.'**
+  String get meOpenPlacesUnknown;
+
+  /// Before an act: it cancels neither bookings nor invoices
+  ///
+  /// In en, this message translates to:
+  /// **'This cancels no booking and no invoice: what is open stays open.'**
+  String get meOpenStays;
+
   /// #2554 Overview: my request to join a space is undecided
   ///
   /// In en, this message translates to:
@@ -49315,6 +49477,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today'**
   String get meTabToday;
+
+  /// The act that takes a business out of the chosen places of a part
+  ///
+  /// In en, this message translates to:
+  /// **'Take out'**
+  String get meTakeOutAction;
+
+  /// What taking a business out does
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is then no longer one of the places you chose for this part.'**
+  String meTakeOutBody(String name);
+
+  /// The business is the only chosen place of the part
+  ///
+  /// In en, this message translates to:
+  /// **'It is the only place you chose: after this, your choice for this part is “Nobody”.'**
+  String get meTakeOutLast;
+
+  /// The question before taking a business out of the chosen places of a part
+  ///
+  /// In en, this message translates to:
+  /// **'Take {name} out of “{part}”?'**
+  String meTakeOutTitle(String name, String part);
 
   /// Me, a business card: label of a test business (#3555: the development banner keeps uxTestSpace)
   ///
@@ -53666,6 +53852,12 @@ abstract class AppLocalizations {
   /// **'Set by the order\'s day: clear that day to give each line its own'**
   String get orderLineDateSetByOrder;
 
+  /// the heading over what an order says beside its first card: currency, payment method, discount, delivery, contact
+  ///
+  /// In en, this message translates to:
+  /// **'More about this order'**
+  String get orderMoreAbout;
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -53791,6 +53983,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The project book holds no project yet.'**
   String get orderProjectNone;
+
+  /// the choice of an order's project field that names none
+  ///
+  /// In en, this message translates to:
+  /// **'Not for a project'**
+  String get orderProjectNotFor;
+
+  /// under the project field when the editor proposed the customer's one running project
+  ///
+  /// In en, this message translates to:
+  /// **'The only project running for this customer. Choose \"Not for a project\" if the order is for none.'**
+  String get orderProjectProposed;
+
+  /// under the project field when the project book could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The projects could not be read, so none is proposed.'**
+  String get orderProjectUnread;
 
   /// Action and form title: ends an order of which a part came
   ///
@@ -74334,6 +74544,24 @@ abstract class AppLocalizations {
   /// **'Week planner'**
   String get sessionPlannerTitle;
 
+  /// The button that publishes with the reason
+  ///
+  /// In en, this message translates to:
+  /// **'Go on with this reason'**
+  String get sessionPlannerTravelGoOn;
+
+  /// Says that the time is short, and nothing of the other place
+  ///
+  /// In en, this message translates to:
+  /// **'The time to get there is shorter than the minutes set for this person. Go on with a reason, or change the class.'**
+  String get sessionPlannerTravelShort;
+
+  /// The planner is asked for a reason: the class leaves too little time to come from another place
+  ///
+  /// In en, this message translates to:
+  /// **'Short time to get there'**
+  String get sessionPlannerTravelTitle;
+
   /// #3630 the rooms and practitioners editors: sessionPractitionerAdd
   ///
   /// In en, this message translates to:
@@ -74399,6 +74627,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Services they give'**
   String get sessionPractitionerServices;
+
+  /// The sheet of a practitioner: the minutes between a class here and a time taken elsewhere
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes needed between two places'**
+  String get sessionPractitionerTravel;
+
+  /// What the minutes do
+  ///
+  /// In en, this message translates to:
+  /// **'If a class leaves less time to come from another place, the planner is asked for a reason. 0 asks nothing.'**
+  String get sessionPractitionerTravelHint;
+
+  /// Shown when the number is out of range [not a count: max]
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 0 to {max} minutes.'**
+  String sessionPractitionerTravelRange(int max);
 
   /// #3630 the rooms and practitioners editors: sessionPractitionersEmpty
   ///
@@ -100787,6 +101033,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A few words about you'**
   String get visibilityBio;
+
+  /// Who sees me: the part that lets a chosen business know when the person is taken elsewhere
+  ///
+  /// In en, this message translates to:
+  /// **'My busy times'**
+  String get visibilityBusyTimes;
+
+  /// Under the dial of the busy times: what the business learns
+  ///
+  /// In en, this message translates to:
+  /// **'For a business you teach for: when you are taken at another business on this server. It learns the start and the end, nothing else, and plans you around them. A business on another server is told “not known”, never “free”.'**
+  String get visibilityBusyTimesNote;
 
   /// Audience summary for chosen spaces, with how many were chosen.
   ///

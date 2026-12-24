@@ -85,7 +85,13 @@ begin
                                 where exists (select 1 from readers r
                                                where r.workspace_id = w.id
                                                  and (r.status <> 'pending' or s.part in ('contact_channels', 'presence'))
-                                                 and public.community_field_shown(v_me, s.part, r.user_id))) x))
+                                                 and public.community_field_shown(v_me, s.part, r.user_id))
+                               union all
+                               -- not a part of the profile: the planner is told when the person is taken elsewhere
+                               select 'busy_times', 9
+                                where exists (select 1 from public.session_practitioners p
+                                               where p.workspace_id = w.id
+                                                 and public.session_practitioner_opened_by(p.workspace_id, p.id) = v_me)) x))
              order by nullif(btrim(w.name), '') is null, lower(btrim(w.name)), w.id)
       from capacities c join public.workspaces w on w.id = c.workspace_id), '[]'::jsonb));
 end

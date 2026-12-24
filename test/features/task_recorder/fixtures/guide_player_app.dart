@@ -9,7 +9,7 @@ import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_replay.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';
-import 'package:deskilo/features/task_recorder/presentation/widgets/recording_indicator.dart';
+import 'package:deskilo/features/task_recorder/presentation/recorder_gate.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_task_recording/task_guide.dart';
@@ -17,6 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -132,13 +133,15 @@ class _PlayerFormState extends ConsumerState<PlayerForm> {
   );
 }
 
-/// Shows [form] in the app, [width] logical pixels wide.
+/// Shows [form] in the app, [width] logical pixels wide. [overrides] change what
+/// else the app is given.
 Future<ProviderContainer> pumpPlayer(
   WidgetTester tester, {
   Widget form = const PlayerForm(),
   double width = 900,
   List<String> pages = const ['/members', '/me'],
   String start = '/members',
+  List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = Size(width, 1400);
   tester.view.devicePixelRatio = 1;
@@ -154,6 +157,7 @@ Future<ProviderContainer> pumpPlayer(
           namespace: canaryNamespace,
         ),
       ),
+      ...overrides,
     ],
   );
   addTearDown(container.dispose);
@@ -173,7 +177,7 @@ Future<ProviderContainer> pumpPlayer(
         supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: router,
         builder: (_, child) =>
-            RecordingIndicator(router: router, child: child!),
+            RecorderFrame(router: router, child: child!),
       ),
     ),
   );

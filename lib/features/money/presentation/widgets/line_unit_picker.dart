@@ -39,6 +39,7 @@ class LineUnitPicker extends ConsumerWidget {
     this.builtIn = const [],
     this.enabled = true,
     this.errorText,
+    this.helper,
     this.required = false,
     this.wordOf,
   });
@@ -59,6 +60,9 @@ class LineUnitPicker extends ConsumerWidget {
   final String label;
   final bool enabled;
   final String? errorText;
+
+  /// A line under the field, for what the form has to say about the unit; null: nothing.
+  final String? helper;
 
   /// Whether a unit must be chosen: otherwise "no unit" is offered.
   final bool required;
@@ -115,6 +119,7 @@ class LineUnitPicker extends ConsumerWidget {
       label: label,
       value: value.isEmpty && required ? null : value,
       error: listed ? errorText : l.masterDataUnlisted,
+      helper: helper,
       items: [
         if (!listed || (offer.loading && value.isNotEmpty)) (value, value),
         if (!required) ('', l.masterDataNoUnit),

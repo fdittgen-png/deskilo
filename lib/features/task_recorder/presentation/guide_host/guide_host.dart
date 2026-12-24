@@ -19,7 +19,6 @@ import '../../../../core/motion/motion.dart';
 import '../../domain/page_catalogue.dart';
 import '../../guide/guide_session.dart';
 import '../ui_capture/ui_key_names.dart' show uiControlNames;
-import '../ui_label_words.dart' show uiLabelsReadyProvider;
 import 'app_guide_navigator.dart';
 import 'app_guide_words.dart';
 
@@ -78,9 +77,6 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
     // The layer hears every change of the session itself. Built here again is
     // only what the app says to it, and that is asked for while a guide is open.
     final open = ref.watch(guideSessionProvider.select((s) => s.run != null));
-    // A guide's steps read in the app's words: fetch them (once), and build
-    // again when they are there.
-    if (open) ref.watch(uiLabelsReadyProvider);
     final l10n = context.l10n;
     return GuideHost(
       session: _session,

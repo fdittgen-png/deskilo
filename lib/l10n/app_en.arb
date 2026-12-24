@@ -38618,6 +38618,15 @@
   "@lineAskVariant": {
     "description": "under an empty variant"
   },
+  "lineBaseQuantity": "The price is for {quantity} units",
+  "@lineBaseQuantity": {
+    "description": "Under a line whose price is not for one unit but for several (the quantity arrives formatted).",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
   "lineFromQuote": "From {quote}, line {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -38635,6 +38644,27 @@
     "description": "#5077 a fact of an order line: the quotation it came from, when that quotation's line number is not known",
     "placeholders": {
       "quote": {
+        "type": "String"
+      }
+    }
+  },
+  "lineLess": "Close the details of this line",
+  "@lineLess": {
+    "description": "The same button while the part is open."
+  },
+  "lineMore": "More about this line",
+  "@lineMore": {
+    "description": "The button at a line of a quote, an order or an invoice that opens what the line has beyond its row."
+  },
+  "lineMoreParts": "Partial delivery",
+  "@lineMoreParts": {
+    "description": "Named in the tooltip of the button when the line says whether a part of it may be delivered."
+  },
+  "lineMoreSet": "More about this line. Set: {what}",
+  "@lineMoreSet": {
+    "description": "The same button where the closed part holds something; what lists the names of the fields.",
+    "placeholders": {
+      "what": {
         "type": "String"
       }
     }
@@ -38845,6 +38875,19 @@
   "linePricesUnchecked": "Draft saved, but its prices could not be read back. Save it again before you go on.",
   "@linePricesUnchecked": {
     "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
+  },
+  "lineServiceUnitNotOffered": "The service is sold in “{unit}”, a unit your business does not offer. The line counts pieces.",
+  "@lineServiceUnitNotOffered": {
+    "description": "Under the unit of a line whose service is sold in a unit the business does not offer",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "lineServiceUnread": "The service is saved. The list of services could not be read again: choose the service in the line later.",
+  "@lineServiceUnread": {
+    "description": "A message after a new service was made from a line, when the list of services could not be read again"
   },
   "lineUnitAddConversion": "Add a conversion…",
   "@lineUnitAddConversion": {
@@ -40685,6 +40728,10 @@
   "@meAddressSaveFailed": {
     "description": "Error when saving the postal address from My account failed."
   },
+  "meAudienceAlways": "The businesses you belong to always see your name and photo. This choice is for everybody else.",
+  "@meAudienceAlways": {
+    "description": "Who sees me, at Name and photo: whom the choice does not concern"
+  },
   "meAvatarMenu": "Your account",
   "@meAvatarMenu": {
     "description": "The person's avatar in the Me dock and header, which opens the menu with the account, my data and help (#4921)."
@@ -41095,6 +41142,36 @@
   "@meDockHelloNoName": {
     "description": "The greeting at the head of the Me dock while the person has no name in their profile (#4921)."
   },
+  "meEndBillingAction": "End this access",
+  "@meEndBillingAction": {
+    "description": "The act that ends an access to invoices"
+  },
+  "meEndBillingBody": "You no longer read these invoices here. The business keeps them and can invite you again.",
+  "@meEndBillingBody": {
+    "description": "What ending an access to invoices does"
+  },
+  "meEndBillingDone": "Your invoice access at {name} is ended.",
+  "@meEndBillingDone": {
+    "description": "After ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meEndBillingFailed": "Could not end the invoice access. Please try again.",
+  "@meEndBillingFailed": {
+    "description": "Ending an access to invoices failed"
+  },
+  "meEndBillingTitle": "End your invoice access at {name}?",
+  "@meEndBillingTitle": {
+    "description": "The question before ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meFinanceGlanceOwed": "To pay:",
   "@meFinanceGlanceOwed": {
     "description": "The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)"
@@ -41276,6 +41353,10 @@
   "@meKnownBilling": {
     "description": "A capacity: reading the invoices made out to one of its customers"
   },
+  "meKnownChosenFor": "You chose this business for",
+  "@meKnownChosenFor": {
+    "description": "The detail of a business: the parts whose chosen places name it"
+  },
   "meKnownElsewhere": "The other installations you connected answer for themselves: what a business there knows of you is not known here.",
   "@meKnownElsewhere": {
     "description": "Shown when the person connected other installations"
@@ -41305,6 +41386,14 @@
   "@meKnownEndedNoDay": {
     "description": "A capacity that ended on a day the business did not record"
   },
+  "meKnownEndsHere": "What you end here ends at this business only. Your account and the other ways it knows you stay as they are.",
+  "@meKnownEndsHere": {
+    "description": "What an act in the detail of a business ends"
+  },
+  "meKnownEngagementEnds": "The business ends this engagement, not you.",
+  "@meKnownEngagementEnds": {
+    "description": "An engagement has no act for the person"
+  },
   "meKnownGuest": "Class guest",
   "@meKnownGuest": {
     "description": "A capacity: a guest of one of its classes"
@@ -41317,9 +41406,17 @@
   "@meKnownIntro": {
     "description": "What the list shows"
   },
+  "meKnownKeeps": "The business keeps its invoices and the other documents it has a duty to keep.",
+  "@meKnownKeeps": {
+    "description": "Documents the business keeps by its own duty"
+  },
   "meKnownMember": "Member",
   "@meKnownMember": {
     "description": "A capacity: a member of the business"
+  },
+  "meKnownNoCapacity": "It holds no capacity for you now.",
+  "@meKnownNoCapacity": {
+    "description": "The detail of a business that is no longer in the list"
   },
   "meKnownNoDay": "The first day is not recorded",
   "@meKnownNoDay": {
@@ -41332,6 +41429,10 @@
   "meKnownNone": "No business of this installation knows you yet.",
   "@meKnownNone": {
     "description": "The list is empty"
+  },
+  "meKnownOnTheWay": "A request you sent to a business of another installation is still on its way. Nothing you end here takes it back.",
+  "@meKnownOnTheWay": {
+    "description": "A request to a business of another installation has no answer yet"
   },
   "meKnownOther": "Another capacity",
   "@meKnownOther": {
@@ -41361,6 +41462,10 @@
   "meKnownRequest": "Asked to join",
   "@meKnownRequest": {
     "description": "A capacity: a request to join the business"
+  },
+  "meKnownRequestWaits": "Your request waits for the answer of the business.",
+  "@meKnownRequestWaits": {
+    "description": "A request to join has no act here"
   },
   "meKnownSince": "Since {since}",
   "@meKnownSince": {
@@ -41433,6 +41538,10 @@
         "type": "String"
       }
     }
+  },
+  "meLeaveTeacher": "If you teach there, your teacher's record stays with the business and is no longer linked to you.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
   },
   "meLeaveTitle": "Leave {name}?",
   "@meLeaveTitle": {
@@ -41816,6 +41925,51 @@
   "@meNoSpaceTitle": {
     "description": "Empty state title on the Me home when the person has no space."
   },
+  "meOpenInvoices": "{count, plural, =0{No open invoice.} one{1 open invoice.} other{{count} open invoices.}}",
+  "@meOpenInvoices": {
+    "description": "Before an act: the invoices still owed at the business",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meOpenInvoicesUnknown": "Whether invoices are open there is not known.",
+  "@meOpenInvoicesUnknown": {
+    "description": "Before an act: the invoices could not be read"
+  },
+  "meOpenPlaces": "{count, plural, =0{No booked place until {date}.} one{1 booked place until {date}.} other{{count} booked places until {date}.}}",
+  "@meOpenPlaces": {
+    "description": "Before an act: the booked places still to come at the business, up to a day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesMore": "{count, plural, one{At least 1 booked place until {date}.} other{At least {count} booked places until {date}.}}",
+  "@meOpenPlacesMore": {
+    "description": "Before an act: the business holds more bookings than were read",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesUnknown": "Whether you have booked places there is not known.",
+  "@meOpenPlacesUnknown": {
+    "description": "Before an act: the bookings could not be read"
+  },
+  "meOpenStays": "This cancels no booking and no invoice: what is open stays open.",
+  "@meOpenStays": {
+    "description": "Before an act: it cancels neither bookings nor invoices"
+  },
   "meOverviewAttentionApplication": "Your request to join {name} is pending.",
   "@meOverviewAttentionApplication": {
     "description": "#2554 Overview: my request to join a space is undecided",
@@ -42151,6 +42305,35 @@
   "meTabToday": "Today",
   "@meTabToday": {
     "description": "Me's first destination in the dock and the bar: today's personal overview across every business (#4921)."
+  },
+  "meTakeOutAction": "Take out",
+  "@meTakeOutAction": {
+    "description": "The act that takes a business out of the chosen places of a part"
+  },
+  "meTakeOutBody": "{name} is then no longer one of the places you chose for this part.",
+  "@meTakeOutBody": {
+    "description": "What taking a business out does",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meTakeOutLast": "It is the only place you chose: after this, your choice for this part is “Nobody”.",
+  "@meTakeOutLast": {
+    "description": "The business is the only chosen place of the part"
+  },
+  "meTakeOutTitle": "Take {name} out of “{part}”?",
+  "@meTakeOutTitle": {
+    "description": "The question before taking a business out of the chosen places of a part",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "part": {
+        "type": "String"
+      }
+    }
   },
   "meTestBusiness": "Test business",
   "@meTestBusiness": {
@@ -45808,6 +45991,10 @@
   "@orderLineDateSetByOrder": {
     "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
   },
+  "orderMoreAbout": "More about this order",
+  "@orderMoreAbout": {
+    "description": "the heading over what an order says beside its first card: currency, payment method, discount, delivery, contact"
+  },
   "orderNoCustomers": "Add a billing customer first: an order is taken from one.",
   "@orderNoCustomers": {
     "description": "sales orders: the orders list, editor and page (#4623)"
@@ -45924,6 +46111,18 @@
   "orderProjectNone": "The project book holds no project yet.",
   "@orderProjectNone": {
     "description": "under the project picker when the business has no project yet"
+  },
+  "orderProjectNotFor": "Not for a project",
+  "@orderProjectNotFor": {
+    "description": "the choice of an order's project field that names none"
+  },
+  "orderProjectProposed": "The only project running for this customer. Choose \"Not for a project\" if the order is for none.",
+  "@orderProjectProposed": {
+    "description": "under the project field when the editor proposed the customer's one running project"
+  },
+  "orderProjectUnread": "The projects could not be read, so none is proposed.",
+  "@orderProjectUnread": {
+    "description": "under the project field when the project book could not be read"
   },
   "orderRestClose": "Close the rest",
   "@orderRestClose": {
@@ -63288,6 +63487,18 @@
   "@sessionPlannerTitle": {
     "description": "#3636 the week planner at the desk"
   },
+  "sessionPlannerTravelGoOn": "Go on with this reason",
+  "@sessionPlannerTravelGoOn": {
+    "description": "The button that publishes with the reason"
+  },
+  "sessionPlannerTravelShort": "The time to get there is shorter than the minutes set for this person. Go on with a reason, or change the class.",
+  "@sessionPlannerTravelShort": {
+    "description": "Says that the time is short, and nothing of the other place"
+  },
+  "sessionPlannerTravelTitle": "Short time to get there",
+  "@sessionPlannerTravelTitle": {
+    "description": "The planner is asked for a reason: the class leaves too little time to come from another place"
+  },
   "sessionPractitionerAdd": "Add a practitioner",
   "@sessionPractitionerAdd": {
     "description": "#3630 the rooms and practitioners editors: sessionPractitionerAdd"
@@ -63337,6 +63548,23 @@
   "sessionPractitionerServices": "Services they give",
   "@sessionPractitionerServices": {
     "description": "#3630 the rooms and practitioners editors: sessionPractitionerServices"
+  },
+  "sessionPractitionerTravel": "Minutes needed between two places",
+  "@sessionPractitionerTravel": {
+    "description": "The sheet of a practitioner: the minutes between a class here and a time taken elsewhere"
+  },
+  "sessionPractitionerTravelHint": "If a class leaves less time to come from another place, the planner is asked for a reason. 0 asks nothing.",
+  "@sessionPractitionerTravelHint": {
+    "description": "What the minutes do"
+  },
+  "sessionPractitionerTravelRange": "Enter 0 to {max} minutes.",
+  "@sessionPractitionerTravelRange": {
+    "description": "Shown when the number is out of range [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "sessionPractitionersEmpty": "No practitioner yet.",
   "@sessionPractitionersEmpty": {
@@ -84876,6 +85104,14 @@
   "visibilityBio": "A few words about you",
   "@visibilityBio": {
     "description": "Field label: a short bio."
+  },
+  "visibilityBusyTimes": "My busy times",
+  "@visibilityBusyTimes": {
+    "description": "Who sees me: the part that lets a chosen business know when the person is taken elsewhere"
+  },
+  "visibilityBusyTimesNote": "For a business you teach for: when you are taken at another business on this server. It learns the start and the end, nothing else, and plans you around them. A business on another server is told “not known”, never “free”.",
+  "@visibilityBusyTimesNote": {
+    "description": "Under the dial of the busy times: what the business learns"
   },
   "visibilityChosenCount": "{count, plural, one{Members of 1 chosen place} other{Members of {count} chosen places}}",
   "@visibilityChosenCount": {

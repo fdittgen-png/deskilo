@@ -27,6 +27,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/open_line.dart';
 import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
@@ -208,6 +209,7 @@ void main() {
       );
     });
     for (final i in [0, 1]) {
+      await openLine(tester, i);
       expect(_lineField(tester, i).enabled, isFalse);
       expect(_lineField(tester, i).helper, _en.orderLineDateSetByOrder);
     }

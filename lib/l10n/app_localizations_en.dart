@@ -29094,6 +29094,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lineAskVariant => 'Choose a variant';
 
   @override
+  String lineBaseQuantity(String quantity) {
+    return 'The price is for $quantity units';
+  }
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'From $quote, line $line';
   }
@@ -29101,6 +29106,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String lineFromQuoteOnly(String quote) {
     return 'From $quote';
+  }
+
+  @override
+  String get lineLess => 'Close the details of this line';
+
+  @override
+  String get lineMore => 'More about this line';
+
+  @override
+  String get lineMoreParts => 'Partial delivery';
+
+  @override
+  String lineMoreSet(String what) {
+    return 'More about this line. Set: $what';
   }
 
   @override
@@ -29226,6 +29245,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get linePricesUnchecked =>
       'Draft saved, but its prices could not be read back. Save it again before you go on.';
+
+  @override
+  String lineServiceUnitNotOffered(String unit) {
+    return 'The service is sold in “$unit”, a unit your business does not offer. The line counts pieces.';
+  }
+
+  @override
+  String get lineServiceUnread =>
+      'The service is saved. The list of services could not be read again: choose the service in the line later.';
 
   @override
   String get lineUnitAddConversion => 'Add a conversion…';
@@ -30683,6 +30711,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save your address. Please try again.';
 
   @override
+  String get meAudienceAlways =>
+      'The businesses you belong to always see your name and photo. This choice is for everybody else.';
+
+  @override
   String get meAvatarMenu => 'Your account';
 
   @override
@@ -30986,6 +31018,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meDockHelloNoName => 'Hey there';
 
   @override
+  String get meEndBillingAction => 'End this access';
+
+  @override
+  String get meEndBillingBody =>
+      'You no longer read these invoices here. The business keeps them and can invite you again.';
+
+  @override
+  String meEndBillingDone(String name) {
+    return 'Your invoice access at $name is ended.';
+  }
+
+  @override
+  String get meEndBillingFailed =>
+      'Could not end the invoice access. Please try again.';
+
+  @override
+  String meEndBillingTitle(String name) {
+    return 'End your invoice access at $name?';
+  }
+
+  @override
   String get meFinanceGlanceOwed => 'To pay:';
 
   @override
@@ -31115,6 +31168,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meKnownBilling => 'Invoice access';
 
   @override
+  String get meKnownChosenFor => 'You chose this business for';
+
+  @override
   String get meKnownElsewhere =>
       'The other installations you connected answer for themselves: what a business there knows of you is not known here.';
 
@@ -31132,6 +31188,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meKnownEndedNoDay => 'Ended; the day is not recorded';
 
   @override
+  String get meKnownEndsHere =>
+      'What you end here ends at this business only. Your account and the other ways it knows you stay as they are.';
+
+  @override
+  String get meKnownEngagementEnds =>
+      'The business ends this engagement, not you.';
+
+  @override
   String get meKnownGuest => 'Class guest';
 
   @override
@@ -31143,7 +31207,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Each business of this installation that knows you, in what capacity, and which parts of your profile reach it.';
 
   @override
+  String get meKnownKeeps =>
+      'The business keeps its invoices and the other documents it has a duty to keep.';
+
+  @override
   String get meKnownMember => 'Member';
+
+  @override
+  String get meKnownNoCapacity => 'It holds no capacity for you now.';
 
   @override
   String get meKnownNoDay => 'The first day is not recorded';
@@ -31153,6 +31224,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meKnownNone => 'No business of this installation knows you yet.';
+
+  @override
+  String get meKnownOnTheWay =>
+      'A request you sent to a business of another installation is still on its way. Nothing you end here takes it back.';
 
   @override
   String get meKnownOther => 'Another capacity';
@@ -31174,6 +31249,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meKnownRequest => 'Asked to join';
+
+  @override
+  String get meKnownRequestWaits =>
+      'Your request waits for the answer of the business.';
 
   @override
   String meKnownSince(String since) {
@@ -31219,6 +31298,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String meLeaveSide(String side) {
     return 'Leave $side';
   }
+
+  @override
+  String get meLeaveTeacher =>
+      'If you teach there, your teacher\'s record stays with the business and is no longer linked to you.';
 
   @override
   String meLeaveTitle(String name) {
@@ -31500,6 +31583,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meNoSpaceTitle => 'You have no places yet';
 
   @override
+  String meOpenInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open invoices.',
+      one: '1 open invoice.',
+      zero: 'No open invoice.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get meOpenInvoicesUnknown =>
+      'Whether invoices are open there is not known.';
+
+  @override
+  String meOpenPlaces(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count booked places until $date.',
+      one: '1 booked place until $date.',
+      zero: 'No booked place until $date.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meOpenPlacesMore(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'At least $count booked places until $date.',
+      one: 'At least 1 booked place until $date.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get meOpenPlacesUnknown =>
+      'Whether you have booked places there is not known.';
+
+  @override
+  String get meOpenStays =>
+      'This cancels no booking and no invoice: what is open stays open.';
+
+  @override
   String meOverviewAttentionApplication(String name) {
     return 'Your request to join $name is pending.';
   }
@@ -31755,6 +31885,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meTabToday => 'Today';
+
+  @override
+  String get meTakeOutAction => 'Take out';
+
+  @override
+  String meTakeOutBody(String name) {
+    return '$name is then no longer one of the places you chose for this part.';
+  }
+
+  @override
+  String get meTakeOutLast =>
+      'It is the only place you chose: after this, your choice for this part is “Nobody”.';
+
+  @override
+  String meTakeOutTitle(String name, String part) {
+    return 'Take $name out of “$part”?';
+  }
 
   @override
   String get meTestBusiness => 'Test business';
@@ -34485,6 +34632,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Set by the order\'s day: clear that day to give each line its own';
 
   @override
+  String get orderMoreAbout => 'More about this order';
+
+  @override
   String get orderNoCustomers =>
       'Add a billing customer first: an order is taken from one.';
 
@@ -34566,6 +34716,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderProjectNone => 'The project book holds no project yet.';
+
+  @override
+  String get orderProjectNotFor => 'Not for a project';
+
+  @override
+  String get orderProjectProposed =>
+      'The only project running for this customer. Choose \"Not for a project\" if the order is for none.';
+
+  @override
+  String get orderProjectUnread =>
+      'The projects could not be read, so none is proposed.';
 
   @override
   String get orderRestClose => 'Close the rest';
@@ -47928,6 +48089,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionPlannerTitle => 'Week planner';
 
   @override
+  String get sessionPlannerTravelGoOn => 'Go on with this reason';
+
+  @override
+  String get sessionPlannerTravelShort =>
+      'The time to get there is shorter than the minutes set for this person. Go on with a reason, or change the class.';
+
+  @override
+  String get sessionPlannerTravelTitle => 'Short time to get there';
+
+  @override
   String get sessionPractitionerAdd => 'Add a practitioner';
 
   @override
@@ -47972,6 +48143,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionPractitionerServices => 'Services they give';
+
+  @override
+  String get sessionPractitionerTravel => 'Minutes needed between two places';
+
+  @override
+  String get sessionPractitionerTravelHint =>
+      'If a class leaves less time to come from another place, the planner is asked for a reason. 0 asks nothing.';
+
+  @override
+  String sessionPractitionerTravelRange(int max) {
+    return 'Enter 0 to $max minutes.';
+  }
 
   @override
   String get sessionPractitionersEmpty => 'No practitioner yet.';
@@ -64770,6 +64953,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visibilityBio => 'A few words about you';
+
+  @override
+  String get visibilityBusyTimes => 'My busy times';
+
+  @override
+  String get visibilityBusyTimesNote =>
+      'For a business you teach for: when you are taken at another business on this server. It learns the start and the end, nothing else, and plans you around them. A business on another server is told “not known”, never “free”.';
 
   @override
   String visibilityChosenCount(int count) {

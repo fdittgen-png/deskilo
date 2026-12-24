@@ -17,9 +17,10 @@ import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/domain/task_recording_codec.dart';
+import 'package:deskilo/features/task_recorder/presentation/recorder_gate.dart';
 import 'package:deskilo/features/task_recorder/presentation/ui_capture.dart';
 import 'package:deskilo/features/task_recorder/presentation/ui_labels.g.dart';
-import 'package:deskilo/features/task_recorder/presentation/widgets/recording_indicator.dart';
+import 'package:deskilo/features/task_recorder/providers/recorder_alive.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_task_recording/task_recording.dart';
@@ -126,7 +127,7 @@ Future<(ProviderContainer, RecorderController, GoRouter)> _pumpHarness(
         supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: router,
         builder: (context, child) =>
-            RecordingIndicator(router: router, child: child!),
+            RecorderFrame(router: router, child: child!),
       ),
     ),
   );

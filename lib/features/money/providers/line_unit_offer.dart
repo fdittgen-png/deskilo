@@ -46,6 +46,15 @@ List<LineUnit> freeLineUnits({required List<LineUnit> business, LineUnit? stored
   ];
 }
 
+/// The unit among [units] that stands for [code]: the one of that code, else, for a time or a flat rate of the app, the
+/// business's own of the same UN/ECE code; null when none is offered.
+LineUnit? offeredLineUnit(List<LineUnit> units, String code) {
+  final same = units.where((u) => u.code == code).firstOrNull;
+  if (same != null) return same;
+  final un = _appLineUnits.where((u) => u.code == code).firstOrNull?.unEceCode;
+  return un == null ? null : units.where((u) => u.unEceCode == un).firstOrNull;
+}
+
 /// The rule, over what was read: [item] is what the stock answers for the item (null: no item, or one without stock management),
 /// [business] the business's units and [builtIn] the units a free line always offers.
 @visibleForTesting

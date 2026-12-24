@@ -23,6 +23,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/open_line.dart';
 import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
@@ -199,6 +200,7 @@ void main() {
         ['0010', '0020', '0030'],
       );
       for (final (i, no) in ['0010', '0020', '0030'].indexed) {
+        await openLine(tester, i);
         expect(_fact(tester, i), _en.lineFromQuote('QUO-0009', no));
       }
       // the first line moves down: it takes the second place and a number between its neighbours, and its link goes along

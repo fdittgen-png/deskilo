@@ -16669,6 +16669,7 @@
   "lineAskText": "Saisissez un texte",
   "lineAskUnit": "Choisissez une unité",
   "lineAskVariant": "Choisissez une variante",
+  "lineBaseQuantity": "Le prix vaut pour {quantity} unités",
   "lineFromQuote": "Du devis {quote}, ligne {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -16690,6 +16691,10 @@
       }
     }
   },
+  "lineLess": "Fermer les détails de cette ligne",
+  "lineMore": "Plus sur cette ligne",
+  "lineMoreParts": "Livraison partielle",
+  "lineMoreSet": "Plus sur cette ligne. Renseigné : {what}",
   "lineNumberFix": "Corrigez d'abord les numéros de ligne",
   "@lineNumberFix": {
     "description": "#4996 a save refused while a line number is refused"
@@ -16897,6 +16902,16 @@
   "@linePricesUnchecked": {
     "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
   },
+  "lineServiceUnitNotOffered": "Le service se vend en « {unit} », une unité que votre entreprise ne propose pas. La ligne compte des pièces.",
+  "@lineServiceUnitNotOffered": {
+    "description": "Under the unit of a line whose service is sold in a unit the business does not offer",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "lineServiceUnread": "La prestation est enregistrée. La liste des prestations n’a pas pu être relue : choisissez la prestation plus tard dans la ligne.",
   "lineUnitAddConversion": "Ajouter une conversion…",
   "@lineUnitAddConversion": {
     "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"
@@ -17434,6 +17449,10 @@
   "meAccountInMe": "Mon compte est dans Moi",
   "meAccountInMeBody": "Photo, langue, thème et connexions sont à vous, dans chaque espace.",
   "meAddressSaveFailed": "Impossible d'enregistrer votre adresse. Veuillez réessayer.",
+  "meAudienceAlways": "Les entreprises dont vous faites partie voient toujours votre nom et votre photo. Ce choix concerne toutes les autres personnes.",
+  "@meAudienceAlways": {
+    "description": "Who sees me, at Name and photo: whom the choice does not concern"
+  },
   "meAvatarMenu": "Votre compte",
   "meCalendarAllBusinesses": "Toutes les entreprises",
   "@meCalendarAllBusinesses": {
@@ -17560,6 +17579,36 @@
   "meDemoSessionBadgeHint": "Vous explorez une entreprise de démonstration. Rien ici ne quitte cet appareil.",
   "meDockHello": "Salut {name}",
   "meDockHelloNoName": "Salut !",
+  "meEndBillingAction": "Mettre fin à cet accès",
+  "@meEndBillingAction": {
+    "description": "The act that ends an access to invoices"
+  },
+  "meEndBillingBody": "Vous ne lisez plus ces factures ici. L’entreprise les conserve et peut vous inviter à nouveau.",
+  "@meEndBillingBody": {
+    "description": "What ending an access to invoices does"
+  },
+  "meEndBillingDone": "Votre accès aux factures chez {name} a pris fin.",
+  "@meEndBillingDone": {
+    "description": "After ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meEndBillingFailed": "Impossible de mettre fin à l’accès aux factures. Veuillez réessayer.",
+  "@meEndBillingFailed": {
+    "description": "Ending an access to invoices failed"
+  },
+  "meEndBillingTitle": "Mettre fin à votre accès aux factures chez {name} ?",
+  "@meEndBillingTitle": {
+    "description": "The question before ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meFinanceGlanceOwed": "À payer :",
   "@meFinanceGlanceOwed": {
     "description": "The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)"
@@ -17624,6 +17673,10 @@
   "@meKnownBilling": {
     "description": "A capacity: reading the invoices made out to one of its customers"
   },
+  "meKnownChosenFor": "Vous avez choisi cette entreprise pour",
+  "@meKnownChosenFor": {
+    "description": "The detail of a business: the parts whose chosen places name it"
+  },
   "meKnownElsewhere": "Les autres installations que vous avez connectées répondent pour elles-mêmes : ce qu’une entreprise y sait de vous n’est pas connu ici.",
   "@meKnownElsewhere": {
     "description": "Shown when the person connected other installations"
@@ -17653,6 +17706,14 @@
   "@meKnownEndedNoDay": {
     "description": "A capacity that ended on a day the business did not record"
   },
+  "meKnownEndsHere": "Ce que vous arrêtez ici ne s’arrête que dans cette entreprise. Votre compte et les autres raisons pour lesquelles elle vous connaît restent inchangés.",
+  "@meKnownEndsHere": {
+    "description": "What an act in the detail of a business ends"
+  },
+  "meKnownEngagementEnds": "C’est l’entreprise qui met fin à cet engagement, pas vous.",
+  "@meKnownEngagementEnds": {
+    "description": "An engagement has no act for the person"
+  },
   "meKnownGuest": "Invité d’un cours",
   "@meKnownGuest": {
     "description": "A capacity: a guest of one of its classes"
@@ -17665,9 +17726,17 @@
   "@meKnownIntro": {
     "description": "What the list shows"
   },
+  "meKnownKeeps": "L’entreprise conserve ses factures et les autres documents qu’elle a l’obligation de garder.",
+  "@meKnownKeeps": {
+    "description": "Documents the business keeps by its own duty"
+  },
   "meKnownMember": "Membre",
   "@meKnownMember": {
     "description": "A capacity: a member of the business"
+  },
+  "meKnownNoCapacity": "Elle ne vous connaît actuellement à aucun titre.",
+  "@meKnownNoCapacity": {
+    "description": "The detail of a business that is no longer in the list"
   },
   "meKnownNoDay": "Le premier jour n’est pas enregistré",
   "@meKnownNoDay": {
@@ -17680,6 +17749,10 @@
   "meKnownNone": "Aucune entreprise de cette installation ne vous connaît encore.",
   "@meKnownNone": {
     "description": "The list is empty"
+  },
+  "meKnownOnTheWay": "Une demande envoyée à une entreprise d’une autre installation est encore en chemin. Rien de ce que vous arrêtez ici ne la retire.",
+  "@meKnownOnTheWay": {
+    "description": "A request to a business of another installation has no answer yet"
   },
   "meKnownOther": "Un autre titre",
   "@meKnownOther": {
@@ -17709,6 +17782,10 @@
   "meKnownRequest": "Demande à rejoindre",
   "@meKnownRequest": {
     "description": "A capacity: a request to join the business"
+  },
+  "meKnownRequestWaits": "Votre demande attend la réponse de l’entreprise.",
+  "@meKnownRequestWaits": {
+    "description": "A request to join has no act here"
   },
   "meKnownSince": "Depuis le {since}",
   "@meKnownSince": {
@@ -17760,6 +17837,10 @@
         "type": "String"
       }
     }
+  },
+  "meLeaveTeacher": "Si vous y enseignez, votre fiche d’enseignant reste chez l’entreprise et n’est plus liée à vous.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
   },
   "meLeaveTitle": "Quitter {name} ?",
   "meLinkedOpen": "Ouvrir sur {host}",
@@ -17832,6 +17913,51 @@
   "meNextNothingWeek": "Rien de réservé cette semaine.",
   "meNoSpaceBody": "Trouvez-en un près de chez vous, rejoignez-en un avec un code d'invitation ou créez le vôtre.",
   "meNoSpaceTitle": "Vous n'avez encore aucun lieu",
+  "meOpenInvoices": "{count, plural, =0{Aucune facture ouverte.} one{1 facture ouverte.} other{{count} factures ouvertes.}}",
+  "@meOpenInvoices": {
+    "description": "Before an act: the invoices still owed at the business",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meOpenInvoicesUnknown": "On ne sait pas si des factures y sont ouvertes.",
+  "@meOpenInvoicesUnknown": {
+    "description": "Before an act: the invoices could not be read"
+  },
+  "meOpenPlaces": "{count, plural, =0{Aucune place réservée jusqu’au {date}.} one{1 place réservée jusqu’au {date}.} other{{count} places réservées jusqu’au {date}.}}",
+  "@meOpenPlaces": {
+    "description": "Before an act: the booked places still to come at the business, up to a day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesMore": "{count, plural, one{Au moins {count} place réservée jusqu’au {date}.} other{Au moins {count} places réservées jusqu’au {date}.}}",
+  "@meOpenPlacesMore": {
+    "description": "Before an act: the business holds more bookings than were read",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesUnknown": "On ne sait pas si vous y avez des places réservées.",
+  "@meOpenPlacesUnknown": {
+    "description": "Before an act: the bookings could not be read"
+  },
+  "meOpenStays": "Cela n’annule ni réservation ni facture : ce qui est ouvert le reste.",
+  "@meOpenStays": {
+    "description": "Before an act: it cancels neither bookings nor invoices"
+  },
   "meOverviewAttentionApplication": "Votre demande pour rejoindre {name} est en attente.",
   "meOverviewAttentionApplicationsUnavailable": "Vos demandes n'ont pas pu être lues.",
   "meOverviewAttentionConversation": "{count, plural, one{{count} message non lu} other{{count} messages non lus}}",
@@ -17900,6 +18026,35 @@
   "meTabMe": "Moi",
   "meTabSpacesShort": "Lieux",
   "meTabToday": "Aujourd'hui",
+  "meTakeOutAction": "Retirer",
+  "@meTakeOutAction": {
+    "description": "The act that takes a business out of the chosen places of a part"
+  },
+  "meTakeOutBody": "{name} ne fait alors plus partie des lieux que vous avez choisis pour cette partie.",
+  "@meTakeOutBody": {
+    "description": "What taking a business out does",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meTakeOutLast": "C’est le seul lieu que vous avez choisi : ensuite, votre choix pour cette partie est « Personne ».",
+  "@meTakeOutLast": {
+    "description": "The business is the only chosen place of the part"
+  },
+  "meTakeOutTitle": "Retirer {name} de « {part} » ?",
+  "@meTakeOutTitle": {
+    "description": "The question before taking a business out of the chosen places of a part",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "part": {
+        "type": "String"
+      }
+    }
+  },
   "meTestBusiness": "Entreprise de test",
   "meTestBusinessHint": "Entreprise de test : réservations et factures d’essai",
   "meThreadShared": "En commun",
@@ -19270,6 +19425,7 @@
   "@orderLineDateSetByOrder": {
     "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
   },
+  "orderMoreAbout": "Plus sur cette commande",
   "orderNoCustomers": "Ajoutez d'abord un client facturé : une commande est prise auprès de l'un d'eux.",
   "orderNoInvoiceYet": "Une commande confirmée n'est pas une facture : rien n'est dû ni comptabilisé avant sa facturation.",
   "orderNotAllowedAction": "Vous ne pouvez pas faire cela avec les commandes de cette entreprise.",
@@ -19291,6 +19447,9 @@
   "orderPaymentVoid": "Facture annulée",
   "orderProjectLine": "Projet : {title}",
   "orderProjectNone": "Le carnet de projets ne contient encore aucun projet.",
+  "orderProjectNotFor": "Pour aucun projet",
+  "orderProjectProposed": "Le seul projet en cours de ce client. Choisissez « Pour aucun projet » si la commande n’en concerne aucun.",
+  "orderProjectUnread": "Les projets n’ont pas pu être lus : aucun n’est proposé.",
   "orderRestClose": "Solder le reste",
   "orderRestClosed": "Soldée",
   "orderRestClosedBecause": "Reste soldé : {reason}",
@@ -26552,6 +26711,9 @@
   "sessionPlannerRoomBooked": "Salle réservée",
   "sessionPlannerSessionTitle": "{service} le {date}",
   "sessionPlannerTitle": "Planning de la semaine",
+  "sessionPlannerTravelGoOn": "Continuer avec ce motif",
+  "sessionPlannerTravelShort": "Le temps pour venir est plus court que les minutes prévues pour cette personne. Continuez avec un motif, ou modifiez le cours.",
+  "sessionPlannerTravelTitle": "Peu de temps pour venir",
   "sessionPractitionerAdd": "Ajouter un intervenant",
   "sessionPractitionerEdit": "Modifier l'intervenant",
   "sessionPractitionerMemberTaken": "Ce membre est déjà intervenant du studio.",
@@ -26563,6 +26725,9 @@
   "sessionPractitionerPublicLinesHint": "Affichées sur la page publique seulement après leur propre accord.",
   "sessionPractitionerServiceCount": "{count, plural, =0{Aucune prestation} one{{count} prestation} other{{count} prestations}}",
   "sessionPractitionerServices": "Prestations assurées",
+  "sessionPractitionerTravel": "Minutes nécessaires entre deux lieux",
+  "sessionPractitionerTravelHint": "Si un cours laisse moins de temps pour venir d’un autre lieu, un motif est demandé à la planification. 0 ne demande rien.",
+  "sessionPractitionerTravelRange": "Saisissez de 0 à {max} minutes.",
   "sessionPractitionersEmpty": "Aucun intervenant pour l'instant.",
   "sessionPractitionersSubtitle": "Qui donne les séances, et quelles prestations chacun assure.",
   "sessionPractitionersTitle": "Intervenants",
@@ -35947,6 +36112,8 @@
   "visibilityAskPublic": "Mon profil public est-il publié ?",
   "visibilityAskWrite": "Qui peut m’écrire ?",
   "visibilityBio": "Quelques mots sur vous",
+  "visibilityBusyTimes": "Mes heures prises",
+  "visibilityBusyTimesNote": "Pour un établissement où vous enseignez : quand vous êtes pris dans un autre établissement de ce serveur. Il apprend le début et la fin, rien d’autre, et planifie autour. Un établissement d’un autre serveur reçoit la réponse « non connu », jamais « libre ».",
   "visibilityChosenCount": "{count, plural, one{Membres d'{count} lieu choisi} other{Membres de {count} lieux choisis}}",
   "visibilityChosenSpaces": "Membres de lieux choisis",
   "visibilityConflictKeep": "Garder le réglage enregistré",

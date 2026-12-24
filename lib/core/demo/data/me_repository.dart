@@ -13,7 +13,6 @@ import 'package:deskilo/features/me/domain/linked_me_repository.dart';
 import 'package:deskilo/features/me/domain/me_repository.dart';
 import 'package:deskilo/features/me/domain/my_spaces.dart';
 import 'package:deskilo/features/me/domain/personal_export.dart';
-import 'package:deskilo/features/me/domain/personal_workspace_refs.dart';
 import 'package:deskilo/features/me/domain/public_person.dart';
 import 'package:deskilo/features/me/domain/visibility.dart';
 import 'package:deskilo/features/me/domain/visibility_write.dart';
@@ -163,8 +162,12 @@ class FakeMeRepository implements MeRepository, WorkspaceAccessRepository {
             audienceFields: r.audienceFields,
           ),
       ],
+      billingSources: billingSources?.call() ?? named.billingSources,
     );
   }
+
+  /// The accesses to invoices that stand, read at each call; null keeps what [workspaceRefs] names.
+  List<BillingAccessSource> Function()? billingSources;
 
   PersonalWorkspaceRefs _named() =>
       workspaceRefs ??
@@ -210,7 +213,11 @@ class FakeMeRepository implements MeRepository, WorkspaceAccessRepository {
   Future<void> leaveSpace(String workspaceId) async {
     if (failure != null) throw failure!;
     left.add(workspaceId);
+    onLeave?.call(workspaceId);
   }
+
+  /// Told of each space left: the Demo keeps it for the person it is looked through.
+  void Function(String workspaceId)? onLeave;
 
   /// The businesses that know my account, with what each holds and without the parts of the profile, which
   /// [businessCapacities] works out. Null derives them: a membership in every space of my account.
@@ -266,7 +273,10 @@ class FakeMeRepository implements MeRepository, WorkspaceAccessRepository {
       return [
         for (final field in VisibilityField.values)
           if (field == VisibilityField.identity ||
-              _meets(_me.visibility.of(field), here, here, signedIn: true))
+              // the busy times reach a business for its practitioner, never for a member alone
+              (field != VisibilityField.busyTimes ||
+                      holds(BusinessCapacityKind.practitioner)) &&
+                  _meets(_me.visibility.of(field), here, here, signedIn: true))
             field,
       ];
     }

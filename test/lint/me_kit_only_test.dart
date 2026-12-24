@@ -1,17 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4921 -- Me speaks its own design language (docs/design/ME_DESIGN_LANGUAGE.md §6, §9): its presentation builds on the
-// Me kit, not on the workspace kit's records tables and cards. Counted at today's number, which only falls to 0 as the
-// slices of #4921 rebuild each surface; a new import of one of these parts fails here.
+// Me kit, not on the workspace kit's records tables and cards. A new import of one of these parts fails here.
 import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
 
-/// The workspace kit parts Me does not use, and how many Me files import each today (the first-visit and the
-/// attention cards still use the kit card; S2 rebuilds both).
+/// The workspace kit parts Me does not use, and how many Me files import each: none. Me's cards are
+/// `kit/me_card.dart`.
 const Map<String, int> _ceilings = {
   'records_table': 0,
-  'kit_card': 2,
+  'kit_card': 0,
 };
 
 void main() {

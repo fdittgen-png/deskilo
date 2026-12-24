@@ -34,6 +34,7 @@ import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/open_line.dart';
 import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
@@ -225,6 +226,8 @@ void main() {
       const CustomerQuoteEditorScreen(quoteId: 'quote-1'),
       (_) => QuoteDraftInput(subjectId: 'c-1', lines: [_line('Mugs'), _line('Aprons')]),
     );
+    await openLine(tester, 0);
+    await openLine(tester, 1);
     expect(_lineField(tester, 0).enabled, isTrue);
     expect(_lineField(tester, 0).helper, isNull);
 
@@ -256,6 +259,7 @@ void main() {
     );
     final stored = setup.today.add(const Duration(days: 5));
     expect(tester.widget<AppDateField>(_header).value, stored);
+    await openLine(tester, 0);
     expect(_lineField(tester, 0).enabled, isFalse);
 
     await _typeHeaderDay(tester, null);
