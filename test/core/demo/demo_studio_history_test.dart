@@ -824,7 +824,6 @@ void main() {
             continue;
           }
           final before = (await left(c.paidBy!))!;
-          printOnFailure('$late ${c.held.id} ${c.customerId} ${c.paidBy!.id} $before');
           await book.cancel(demoStudioSpaceId, requestId: 'c$late', bookingId: '${c.held.id}-${c.customerId}');
           expect(await left(c.paidBy!), late ? before : before + 1);
         }
@@ -840,6 +839,21 @@ void main() {
         final theirs = places.singleWhere((p) => p.memberId == first.customerId);
         expect(theirs.payment!.openMinor != null || theirs.payment!.paidBy != null, isTrue);
         expect([for (final p in places) p.memberId], isNot(contains(gone.customerId)));
+      });
+
+      test('who lets a place on the waiting list go is asked for nothing, and the class stays full', () async {
+        final book = studio.read(sessionBookingPortProvider);
+        final first = facts.coming.firstWhere((c) => c.waiting == 1);
+        Future<BookableSession> read() async => (await book.upcoming(demoStudioSpaceId, from: now,
+            to: now.add(const Duration(days: 14)))).singleWhere((s) => s.id == first.held.id);
+        final before = await read();
+        final answer = await book.cancel(demoStudioSpaceId, requestId: 'l',
+            bookingId: '${first.held.id}-${first.customerId}');
+        expect(answer.state, SessionBookingState.cancelled);
+        final after = await read();
+        expect((after.taken, after.waiting), (before.taken, before.waiting - 1));
+        final places = (await studio.read(sessionRosterPortProvider).roster(demoStudioSpaceId, first.held.id)).places;
+        expect([for (final p in places) p.memberId], isNot(contains(first.customerId)));
       });
     });
 

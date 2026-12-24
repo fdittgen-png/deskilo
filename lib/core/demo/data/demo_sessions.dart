@@ -806,6 +806,10 @@ class DemoSessionBooking implements SessionBookingPort {
   /// The classes it follows; null keeps the ones put into it.
   final DemoClassWeek? _week;
 
+  /// The same, for whoever changes the timetable behind the book.
+  @visibleForTesting
+  DemoClassWeek? get week => _week;
+
   /// What a person has the first time their bookings are read.
   final List<DemoHeldClass> held;
 
@@ -1670,7 +1674,8 @@ List<Override> demoMySessionsOverride(
   // a place waited for is given back or taken in the same book the class page uses
   mySessionBookingPortProvider.overrideWith(
     (ref, source) {
-      ref.read(deskTasksPortProvider); // what pays for a class booked in the business that is open
+      // what pays for a class booked in the business that is open
+      if (moneyOf != null) ref.read(deskTasksPortProvider);
       return DemoMyBookings((ws) => demoClassesOf(ofBusiness(ws)).book);
     },
   ),
