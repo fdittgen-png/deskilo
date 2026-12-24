@@ -881,7 +881,7 @@ void main() {
     // No reservations — but the seat row is there, not an empty hint.
     expect(find.text('A1'), findsOneWidget);
     expect(
-      find.text('No reservations on this level for this day.'),
+      find.text('This level has no seats yet.'),
       findsNothing,
     );
 

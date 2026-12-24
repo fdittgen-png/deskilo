@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3636 (studio S7) -- the planner at the desk, in the Demo: `/calendar` composes the boards the business has (the
-// reference business books places and plans classes, so a switch chooses), the planner draws the week's classes by room
+// #3636 (studio S7) -- the planner at the desk, in the Demo: it is the tab of the classes in `/calendar` (the reference
+// business books places and plans classes, so there are tabs), draws the week's classes by room
 // or by practitioner at 1280 and at 1920, and the keys move the week. The address keeps the planner's parameters apart
 // from a booking's.
-import 'package:deskilo/app/desk_calendar/desk_calendar_page.dart';
+import 'package:deskilo/app/calendar/places_calendar.dart';
 import 'package:deskilo/app/desk_planner/desk_planner.dart';
 import 'package:deskilo/app/desk_planner/desk_planner_page.dart';
 import 'package:deskilo/features/sessions/domain/session_plan.dart';
@@ -33,14 +33,11 @@ Set<String> _shown(WidgetTester tester) => {
 /// when the columns of all do not fit.
 const _yoga = ['demo-timetable-yoga-tuesday', 'demo-timetable-yoga-thursday'];
 
-Finder _board(String label) => find.descendant(of: find.byType(CalendarBoardSwitch), matching: find.text(label));
+Finder _tab(String name) => find.byKey(ValueKey('calendar-tab-$name'));
 
 void main() {
-  test('changing boards keeps civil dates and compatible ranges, dropping private selections', () {
-    final path = calendarBoardLocation(CalendarBoard.sessions, query: const {
-      'day': '2028-02-29', 'view': 'month', 'member': 'private', 'res': 'booking',
-    });
-    expect(path, '/calendar?board=sessions&day=2028-02-29&view=month');
+  test('a view of the planner is part of its address', () {
+    const path = '/calendar?board=sessions&day=2028-02-29&view=month';
     final address = DeskPlannerAddress.parse(Uri.parse(path).queryParameters, today: DateTime(2026));
     expect(address.view, PlannerView.month);
     expect(address.copyWith(view: PlannerView.agenda).location, '/calendar?board=sessions&day=2028-02-29&view=agenda');
@@ -71,22 +68,13 @@ void main() {
       DeskPlannerAddress.parse({'day': '2026-02-30'}, today: DateTime(2026, 12, 5)).day,
       DateTime(2026, 12, 5),
     );
-    final both = calendarBoardsOf(places: true, sessions: true);
-    expect(CalendarBoard.of(const {}, both), CalendarBoard.places);
-    expect(CalendarBoard.of(const {'board': 'sessions'}, both), CalendarBoard.sessions);
-    expect(
-      CalendarBoard.of(const {'board': 'sessions'}, calendarBoardsOf(places: true, sessions: false)),
-      CalendarBoard.places,
-      reason: 'a board the business lacks is never shown',
-    );
-    expect(CalendarBoard.of(const {}, calendarBoardsOf(places: false, sessions: true)), CalendarBoard.sessions);
   });
 
   for (final width in [1280.0, 1920.0]) {
     testWidgets('at $width the week shows the Demo classes by room, then by practitioner', (tester) async {
       await pumpDeskCalendar(tester, size: Size(width, 1000), query: '?board=sessions&day=${_nextWeek()}');
       expect(find.byType(DeskPlannerPage), findsOneWidget);
-      expect(find.byType(CalendarBoardSwitch), findsOneWidget, reason: 'the Demo books places and plans classes');
+      expect(_tab('places'), findsOneWidget, reason: 'the Demo books places and plans classes');
       expect(_shown(tester).map((id) => id.split('@').first), containsAll(_yoga));
       expect(find.text('Studio Lumière'), findsWidgets);
       expect(find.text('Cabine 2'), findsWidgets);
@@ -114,17 +102,17 @@ void main() {
     expect(locationOf(tester), contains('board=sessions'));
   });
 
-  testWidgets('the switch goes from the places to the classes and back', (tester) async {
+  testWidgets('the tabs go from the places to the classes and back', (tester) async {
     await pumpDeskCalendar(tester, size: const Size(1440, 1000), query: '?day=${_nextWeek()}');
-    expect(find.byType(DeskCalendarPage), findsOneWidget);
-    await tester.tap(_board('Classes'));
+    expect(find.byType(PlacesCalendar), findsOneWidget);
+    await tester.tap(_tab('sessions'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(DeskPlannerPage), findsOneWidget);
     expect(locationOf(tester), contains('day=${_nextWeek()}'));
-    await tester.tap(_board('Places'));
+    await tester.tap(_tab('places'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.byType(DeskCalendarPage), findsOneWidget);
+    expect(find.byType(PlacesCalendar), findsOneWidget);
   });
 }

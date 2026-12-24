@@ -1492,6 +1492,28 @@ You want everyone who joins to begin with the same subscription and the same rul
 
 **See also:** [A member's subscription](help:user.members.subscription)
 
+<!-- anchor: user.workspace.settings.calendar -->
+### Set up the calendars
+
+**Audience:** Owner · Administrator with the permission
+
+A studio plans in steps of five minutes, an office books by the half day. Say once how the calendars of your business look and when they ask. It holds for the Calendar, the timetable, the appointments and the classes to book.
+
+**Steps**
+
+1. Open [Workspace](app:/workspace-settings), tap **Settings values** and go to **Calendar**.
+2. Choose the **Hours shown** and the **Days of a week**, and what the Calendar opens with: **First view on a computer** and **First view on a phone**.
+3. Set **Step when moving** and **Length of a new entry** to the minutes your business works in.
+4. Under **What a colour stands for**, choose whether a colour means the class, the person or the room.
+
+**Good to know**
+
+- **Ask before moving** starts at **When it concerns others**: your own booking moves at once, the booking of somebody else after a question. **Undo** takes a move back.
+- With **Change entries on the calendar itself** off, an entry is opened to be changed, and nothing moves by hand.
+- **Room for each hour** can show more of the day at once. On a computer, Ctrl and the mouse wheel make the hours larger or smaller for yourself.
+
+**See also:** [Day, week, month and list in the Calendar](help:user.reserve.calendar-views) · [Timetable](help:user.sessions.timetable)
+
 <!-- anchor: user.workspace.settings.wording -->
 ### Wording
 

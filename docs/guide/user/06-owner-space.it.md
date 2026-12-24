@@ -1492,6 +1492,28 @@ Vuole che chiunque si unisca inizi con lo stesso abbonamento e con la stessa reg
 
 **Vedi anche:** [L'abbonamento di un membro](help:user.members.subscription)
 
+<!-- anchor: user.workspace.settings.calendar -->
+### Impostare i calendari
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Uno studio pianifica a passi di cinque minuti, un ufficio prenota mezze giornate. Dica una volta come appaiono i calendari della Sua attività e quando chiedono. Vale per il Calendario, l'orario, gli appuntamenti e le lezioni da prenotare.
+
+**Passaggi**
+
+1. Apra [Spazio di lavoro](app:/workspace-settings), tocchi **Valori delle impostazioni** e vada a **Calendario**.
+2. Scelga le **Ore mostrate** e i **Giorni di una settimana**, e con che cosa si apre il Calendario: **Prima vista al computer** e **Prima vista sul telefono**.
+3. Imposti **Passo di spostamento** e **Durata di una nuova voce** sui minuti con cui lavora la Sua attività.
+4. In **Cosa rappresenta un colore** scelga se un colore indica la lezione, la persona o la sala.
+
+**Da sapere**
+
+- **Chiedere prima di spostare** parte da **Quando riguarda altri**: la Sua prenotazione si sposta subito, quella di un'altra persona dopo una domanda. **Annulla** riporta indietro uno spostamento.
+- Con **Modificare le voci sul calendario stesso** disattivato, una voce si apre per essere modificata e nulla si sposta a mano.
+- **Spazio per ogni ora** può mostrare più ore in una volta. Al computer, Ctrl e la rotella del mouse ingrandiscono o riducono le ore solo per Lei.
+
+**Vedi anche:** [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views) · [Orario](help:user.sessions.timetable)
+
 <!-- anchor: user.workspace.settings.wording -->
 ### Terminologia
 

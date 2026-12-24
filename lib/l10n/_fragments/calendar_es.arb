@@ -10,20 +10,10 @@
   "reservationEndEarlyButton": "Terminar antes",
   "reservationEndEarlyAheadOnly": "Elija una hora que aún esté por venir y anterior al final actual.",
   "@@locale": "es",
-  "calendarMineTab": "Mías",
-  "calendarEveryoneTab": "Todos",
-  "calendarNoReservations": "No hay reservas ese día.",
   "calendarCancelOccurrence": "Cancelar esta ocurrencia",
   "calendarCancelFollowing": "Cancelar esta y las siguientes",
-  "calendarPreviousMonth": "Mes anterior",
-  "calendarNextMonth": "Mes siguiente",
-  "calendarReservationActions": "Acciones de la reserva",
   "calendarShowOnPlan": "Ver en el plano",
-  "calendarListView": "Vista de lista",
-  "calendarTimelineView": "Vista de cronología",
-  "calendarTimelineEmpty": "No hay reservas en esta planta ese día.",
   "calendarAllLevels": "Todas las plantas",
-  "calendarTimelineAllEmpty": "No hay reservas en ninguna planta ese día.",
   "calendarLevelCollapsed": "{level}, contraído",
   "calendarLevelExpanded": "{level}, expandido",
   "calendarWhoCanSee": "Quién puede ver esto",
@@ -163,7 +153,6 @@
   "calendarViewWeek": "Semana",
   "calendarToday": "Hoy",
   "calendarTomorrow": "Mañana",
-  "calendarYesterday": "Ayer",
   "calendarKindDue": "Pagos por vencer",
   "calendarKindScheduled": "Gastos programados",
   "calendarDueTitle": "Pago vence · {number}",
@@ -194,24 +183,6 @@
   "calendarGroupBookings": "Reservas y presencia",
   "calendarGroupActivity": "Alertas y mensajes",
   "calendarGroupMoney": "Finanzas",
-  "calendarAgendaEmpty": "{days, plural, one{Nada previsto en el próximo día.} other{Nada previsto en los próximos {days} días.}}",
-  "@calendarAgendaEmpty": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "calendarAgendaRange": "{days, plural, one{Próximo día} other{Próximos {days} días}}",
-  "@calendarAgendaRange": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "calendarWeekEmpty": "Nada esta semana.",
-  "calendarDayEmpty": "Nada ese día.",
   "calendarKindValidation": "Validaciones",
   "calendarValidationValidated": "Validado: {what}",
   "calendarValidationRefused": "Rechazado: {what}",

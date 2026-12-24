@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// A booking whose rental is on an invoice keeps its time and place: the person reads which invoice it is and can open it.
+// A booking whose rental is on an invoice keeps its time and place: the person reads which invoice it is and can open it,
+// in the booking's sheet and on the calendar.
+import 'package:deskilo/app/calendar/booking_moves.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
@@ -9,6 +11,7 @@ import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/time/business_day_providers.dart';
+import 'package:deskilo/core/ui/board/board_zones.dart';
 import 'package:deskilo/features/money/domain/rental_invoiced_refusal_from_json.dart';
 import 'package:deskilo/features/money/domain/space_rental.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
@@ -26,6 +29,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:schedule_board/schedule_board.dart';
 
 import '../../helpers/mock_providers.dart';
 
@@ -71,8 +75,9 @@ Future<Reservation> _invoicedRental(DemoFixture f, ProviderContainer container) 
   return (await f.spaceReservations.at(DemoSpaceKey.home).fetchById(rented.reservationId))!;
 }
 
-/// Shows a sheet over a page, whose button stays longer in an invoiced rental; [mayOpen] is the right to open the invoice.
-Future<void> _open(WidgetTester tester, {required double width, bool? mayOpen}) async {
+/// Shows a sheet over a page, whose button stays longer in an invoiced rental, or carries it to the next day as a hand does
+/// on the calendar ([carried]); [mayOpen] is the right to open the invoice.
+Future<void> _open(WidgetTester tester, {required double width, bool? mayOpen, bool carried = false}) async {
   tester.view.physicalSize = Size(width, 900);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -96,13 +101,15 @@ Future<void> _open(WidgetTester tester, {required double width, bool? mayOpen}) 
   final sheet = Consumer(
     builder: (context, ref, _) => TextButton(
       key: const ValueKey('stay-longer'),
-      onPressed: () => ReservationDetailActions(
-        booking,
-        readGranularity: () => BookingGranularity.halfDay,
-        seriesAllowed: () => false,
-        refresh: () {},
-        bound: captureBoundReservation(ref),
-      ).extendEnd(context, ref),
+      onPressed: () => carried
+          ? _carry(context, ref, booking)
+          : ReservationDetailActions(
+              booking,
+              readGranularity: () => BookingGranularity.halfDay,
+              seriesAllowed: () => false,
+              refresh: () {},
+              bound: captureBoundReservation(ref),
+            ).extendEnd(context, ref),
       child: const Text('stay longer'),
     ),
   );
@@ -130,6 +137,23 @@ Future<void> _open(WidgetTester tester, {required double width, bool? mayOpen}) 
   await _settle(tester);
   await tester.tap(_key('stay-longer'));
   await _settle(tester);
+  if (!carried) return;
+  // it is somebody else's, so the calendar asks first
+  await tester.tap(_key('board-move-go'));
+  await _settle(tester);
+}
+
+Future<ChangeResult<Reservation>> _carry(BuildContext context, WidgetRef ref, Reservation booking) {
+  const day = Duration(days: 1);
+  final item = BoardItem(
+    id: booking.id,
+    title: 'Studio',
+    placement: Placement(start: booking.startsAt, end: booking.endsAt),
+    data: booking,
+  );
+  final next = Placement(start: booking.startsAt.add(day), end: booking.endsAt.add(day));
+  final zone = BusinessZone(ref.read(workspaceContextProvider).requireValue!.calendar);
+  return moveBooking(context, ref, BoardChange.of(item, next), booking, zone: zone);
 }
 
 void main() {
@@ -147,6 +171,17 @@ void main() {
       expect(_key('stay-longer'), findsNothing);
     });
   }
+
+  testWidgets('carried on the calendar it is said the same way, and the rental stays', (tester) async {
+    await _open(tester, width: 1440, carried: true);
+    expect(
+      tester.widget<Text>(_key('rental-invoiced-text')).data,
+      matches(RegExp(r'^.+ of 2 Jun \d{4} is on invoice .+\.$')),
+    );
+    await tester.tap(_key('rental-invoiced-open'));
+    await _settle(tester);
+    expect(_key('the-invoice'), findsOneWidget);
+  });
 
   testWidgets('whoever may not open the invoice reads which it is, without a button', (tester) async {
     await _open(tester, width: 390, mayOpen: false);

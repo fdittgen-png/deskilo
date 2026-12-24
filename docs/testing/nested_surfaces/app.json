@@ -1,7 +1,5 @@
 {
   "debt": {
-    "lib/app/desk_calendar/desk_calendar_body.dart::showAppDialog>inline": 1,
-    "lib/app/desk_calendar/desk_filter_row.dart::showTask>_DeskFiltersTask": 1,
     "lib/app/desk_members/member_change_task.dart::showTask>_MemberChangeTask": 1,
     "lib/app/desk_members/member_roles_task.dart::showTask>MemberRolesCard": 1,
     "lib/app/desk_members/member_roles_task.dart::showTask>_GiveRole": 1,

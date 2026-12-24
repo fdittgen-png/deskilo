@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4055 — the Demo on a phone: the calendar's view bar and date come first,
-// the decisions waiting are one row "Decisions (n)", the row opens the
-// Alerts view, and a decision accepted there is recorded (it leaves the
-// list once its quorum is reached).
+// #4055 — the Demo on a phone: the calendar shows the person's day, the
+// decisions waiting are a number on the Alerts tab, the tab opens them, and
+// a decision accepted there is recorded (it leaves the list once its quorum
+// is reached).
 import 'package:deskilo/app/router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,7 +30,7 @@ int _decisions(WidgetTester tester) => find
     .length;
 
 void main() {
-  testWidgets('on a phone the decisions are one row that opens Alerts, '
+  testWidgets('on a phone the decisions are a number on the Alerts tab, '
       'where one is accepted', (tester) async {
     const size = Size(390, 844);
     final journey = await pumpDemo(tester, openHub: false, size: size);
@@ -39,17 +39,16 @@ void main() {
         .go('/calendar');
     await _settle(tester);
 
-    for (final key in ['calendar-view-switch', 'calendar-date-button']) {
-      expect(
-        tester.getRect(find.byKey(ValueKey(key)).first).bottom,
-        lessThanOrEqualTo(size.height),
-        reason: '$key comes first',
-      );
-    }
+    expect(find.byKey(const ValueKey('my-calendar')), findsOneWidget);
     expect(find.byKey(const ValueKey('pending-decisions')), findsNothing);
-    final entry = find.byKey(const ValueKey('calendar-decisions-entry'));
-    await tester.ensureVisible(entry);
-    await tester.tap(entry);
+    final alerts = find.byKey(const ValueKey('calendar-tab-alerts'));
+    expect(
+      find.descendant(of: alerts, matching: find.textContaining(RegExp(r'^[1-9]\d*\+?$'))),
+      findsOneWidget,
+      reason: 'the tab says how many wait',
+    );
+    await tester.ensureVisible(alerts);
+    await tester.tap(alerts);
     await _settle(tester);
 
     expect(

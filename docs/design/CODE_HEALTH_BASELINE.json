@@ -24,8 +24,6 @@
 
       "lib/features/auth/presentation/widgets/badge_sign_in_sheet.dart": 6,
 
-      "lib/features/calendar/presentation/screens/calendar_hub_screen.dart": 9,
-
       "lib/features/directory/presentation/connect_with_identity_sheet.dart": 8,
 
       "lib/features/directory/presentation/connection_dialog.dart": 7,
@@ -107,8 +105,6 @@
     "repositoryInWidgets": {
       "auth": 4,
 
-      "calendar": 1,
-
       "editor": 3,
 
       "events": 1,
@@ -132,11 +128,11 @@
 
       "calendar -> money": 6,
 
-      "calendar -> plan": 8,
+      "calendar -> plan": 7,
 
-      "calendar -> reservations": 6,
+      "calendar -> reservations": 4,
 
-      "calendar -> workspace": 16,
+      "calendar -> workspace": 7,
 
       "editor -> plan": 43,
 
@@ -222,8 +218,6 @@
       "lib/core/trace/guarded.dart": 1,
 
       "lib/features/auth/presentation/screens/linked_accounts_screen.dart": 1,
-
-      "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
 
       "lib/features/editor/presentation/screens/editor_screen.dart": 1,
 
@@ -417,8 +411,6 @@
       "lib/features/reservations/presentation/widgets/month_grid.dart": 1
     },
     "colorLiteral": {
-      "lib/features/calendar/presentation/screens/calendar_screen.dart": 6,
-
       "lib/features/me/presentation/kit/me_tokens.dart": 28,
 
       "lib/features/money/presentation/widgets/report_page_designer.dart": 1,
@@ -432,8 +424,6 @@
       "lib/features/workspace/presentation/widgets/note_check.dart": 1
     },
     "fontWeight": {
-      "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
-
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 1,
 
       "lib/features/me/presentation/kit/me_tokens.dart": 3,
@@ -479,9 +469,7 @@
     "rawSpinner": {
     },
     "helpCards": {
-      "lib/features/calendar/presentation/screens/calendar_hub_screen.dart": 2,
-
-      "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
+      "lib/app/calendar/my_calendar.dart": 1,
 
       "lib/features/editor/presentation/screens/editor_screen.dart": 1,
 
@@ -615,17 +603,9 @@
       "lib/features/workspace/presentation/widgets/setup_choices_bar.dart": 1
     },
     "rawAlpha": {
-      "lib/app/desk_calendar/desk_day_grid.dart": 1,
-
-      "lib/app/desk_calendar/desk_month_grid.dart": 2,
-
-      "lib/app/desk_calendar/desk_week_grid.dart": 2,
-
       "lib/app/shell/shell_bottom_bar.dart": 3,
 
       "lib/app/shell/shell_swipe_coach_mark.dart": 1,
-
-      "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
 
       "lib/features/calendar/presentation/widgets/calendar_item_row.dart": 1,
 

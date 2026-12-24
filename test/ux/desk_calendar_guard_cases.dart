@@ -1,31 +1,35 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3626 (desk M7) — the cases of the desk calendar's guards, shared by its
-// three test files. Each case starts the whole Demo; one file holding all of
-// them grew past the memory a single test process is allowed, so the files
+// #3626 (desk M7) — the cases of the calendar's guards at a desk, shared by
+// its three test files. Each case starts the whole Demo; one file holding all
+// of them grew past the memory a single test process is allowed, so the files
 // take a few cases each.
 import 'dart:io';
 
-import 'package:deskilo/app/desk_calendar/desk_booking_chip.dart';
-import 'package:deskilo/app/desk_calendar/desk_grid_rows.dart';
-import 'package:deskilo/app/desk_calendar/desk_month_grid.dart';
 import 'package:deskilo/core/ui/adaptive/window_class.dart';
 import 'package:deskilo/core/ui/kit/records_table_parts.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:schedule_board/schedule_board.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/screens/desk_calendar.dart';
 import 'experience_guards.dart';
 
-/// The desk calendar's pages: the screen's name and what the address adds.
+/// The calendar's pages: the screen's name and what the address adds.
 const calendarGuardPages = [
-  ('week', PageKind.dashboard, '?view=week'),
-  ('day', PageKind.dashboard, '?view=day'),
-  ('month', PageKind.dashboard, '?view=month'),
-  ('bookings', PageKind.records, '?view=week&mode=table'),
+  ('week', PageKind.dashboard, '?board=places&view=week'),
+  ('day', PageKind.dashboard, '?board=places&view=day'),
+  ('mine', PageKind.dashboard, '?board=mine&view=week'),
+  ('month', PageKind.dashboard, '?board=places&view=month'),
+  ('bookings', PageKind.records, '?board=places&view=week&mode=list'),
 ];
+
+/// The boards on screen: like the rows of a table they are worked with a mouse and with the keys.
+Iterable<Type> _boards(WidgetTester tester) => {
+  for (final board in tester.widgetList(find.byWidgetPredicate((widget) => widget is ScheduleBoard))) board.runtimeType,
+};
 
 String _query(String more) => '$more&day=${demoToday()}';
 
@@ -49,12 +53,7 @@ void calendarGuardCases(List<(String, PageKind, String)> pages) {
             tester,
             kind: kind,
             size: size,
-            rowTypes: const [
-              DeskGridRow,
-              DeskMonthCell,
-              RecordRow<Reservation>,
-              RecordsHeader<Reservation>,
-            ],
+            rowTypes: [..._boards(tester), RecordRow<Reservation>, RecordsHeader<Reservation>],
             tableTypes: const [RecordsHeader<Reservation>],
           ),
           isEmpty,
@@ -69,24 +68,25 @@ void calendarGuardCases(List<(String, PageKind, String)> pages) {
   }
 }
 
-/// The desk guards on the week with a booking open beside it.
+/// The desk guards on the week of the places with a booking open beside it.
 void calendarOpenCases() {
   for (final size in deskGuardSizes) {
-    // A booking opens beside the week only in the desk window; below it the
-    // calendar is the phone's and has no desk chip to open.
+    // A booking opens beside the week only where there is room for both; below
+    // that it is a page of its own.
     if (!WindowClass.ofWidth(size.width).atLeast(WindowClass.expanded)) {
       continue;
     }
     testWidgets('calendar with a booking open at ${size.width.toInt()}: the '
         'desk guards hold', (tester) async {
       final semantics = tester.ensureSemantics();
-      await pumpDeskCalendar(tester, size: size, query: _query('?view=week'));
+      const week = '?board=places&view=week';
+      await pumpDeskCalendar(tester, size: size, query: _query(week));
       final id = tester
-          .widgetList<DeskBookingChip>(find.byType(DeskBookingChip))
+          .widget<ScheduleBoard<Reservation>>(find.byType(ScheduleBoard<Reservation>))
+          .items
           .first
-          .booking
           .id;
-      await goTo(tester, '/calendar${_query('?view=week')}&res=$id');
+      await goTo(tester, '/calendar${_query(week)}&res=$id');
       final details = <String>[];
       expect(
         deskGuardProblems(
@@ -94,7 +94,7 @@ void calendarOpenCases() {
           tester,
           kind: PageKind.dashboard,
           size: size,
-          rowTypes: const [DeskGridRow, DeskMonthCell],
+          rowTypes: _boards(tester),
         ),
         isEmpty,
         reason: details.join('\n'),

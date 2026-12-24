@@ -1492,6 +1492,28 @@ Usted quiere que todos los que se unan empiecen con la misma suscripción y la m
 
 **Véase también:** [La suscripción de un miembro](help:user.members.subscription)
 
+<!-- anchor: user.workspace.settings.calendar -->
+### Configurar los calendarios
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Un estudio planifica en pasos de cinco minutos, una oficina reserva por medias jornadas. Diga una vez cómo se ven los calendarios de su empresa y cuándo preguntan. Vale para el Calendario, el horario, las citas y las clases para reservar.
+
+**Pasos**
+
+1. Abra [Espacio](app:/workspace-settings), toque **Valores de los ajustes** y vaya a **Calendario**.
+2. Elija las **Horas mostradas** y los **Días de una semana**, y con qué se abre el Calendario: **Primera vista en el ordenador** y **Primera vista en el teléfono**.
+3. Ponga **Paso al mover** y **Duración de una entrada nueva** en los minutos con los que trabaja su empresa.
+4. En **Qué representa un color**, elija si un color significa la clase, la persona o la sala.
+
+**Conviene saber**
+
+- **Preguntar antes de mover** empieza en **Cuando afecta a otros**: su propia reserva se mueve al momento, la de otra persona tras una pregunta. **Deshacer** revierte un cambio.
+- Con **Cambiar entradas en el propio calendario** desactivado, una entrada se abre para cambiarla y nada se mueve a mano.
+- **Espacio para cada hora** puede mostrar más del día de una vez. En el ordenador, Ctrl y la rueda del ratón agrandan o reducen las horas solo para usted.
+
+**Véase también:** [Día, semana, mes y lista en el Calendario](help:user.reserve.calendar-views) · [Horario](help:user.sessions.timetable)
+
 <!-- anchor: user.workspace.settings.wording -->
 ### Vocabulario
 

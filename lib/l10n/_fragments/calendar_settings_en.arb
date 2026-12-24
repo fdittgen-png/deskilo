@@ -1,0 +1,151 @@
+{
+  "@@locale": "en",
+  "settingGroupCalendar": "Calendar",
+  "@settingGroupCalendar": {
+    "description": "calendar: heading of the calendar's settings"
+  },
+  "settingLabelCalendarHours": "Hours shown",
+  "@settingLabelCalendarHours": {
+    "description": "calendar: calendar.hours"
+  },
+  "settingHintCalendarHours": "The hours a day shows. An entry outside them is always shown too.",
+  "@settingHintCalendarHours": {
+    "description": "calendar: calendar.hours"
+  },
+  "settingChoiceCalendarHoursOpening": "Opening hours, with one hour before and after",
+  "@settingChoiceCalendarHoursOpening": {
+    "description": "calendar: calendar.hours"
+  },
+  "settingChoiceCalendarHoursDay": "The whole day",
+  "@settingChoiceCalendarHoursDay": {
+    "description": "calendar: calendar.hours"
+  },
+  "settingLabelCalendarWeekdays": "Days of a week",
+  "@settingLabelCalendarWeekdays": {
+    "description": "calendar: calendar.weekdays"
+  },
+  "settingHintCalendarWeekdays": "Which days a week shows. A single day shows any day.",
+  "@settingHintCalendarWeekdays": {
+    "description": "calendar: calendar.weekdays"
+  },
+  "settingChoiceCalendarWeekdaysAll": "All seven days",
+  "@settingChoiceCalendarWeekdaysAll": {
+    "description": "calendar: calendar.weekdays"
+  },
+  "settingChoiceCalendarWeekdaysOpen": "Only the days you are open",
+  "@settingChoiceCalendarWeekdaysOpen": {
+    "description": "calendar: calendar.weekdays"
+  },
+  "settingLabelCalendarStepMinutes": "Step when moving",
+  "@settingLabelCalendarStepMinutes": {
+    "description": "calendar: calendar.step_minutes"
+  },
+  "settingHintCalendarStepMinutes": "The minutes an entry jumps by while it is moved or made longer.",
+  "@settingHintCalendarStepMinutes": {
+    "description": "calendar: calendar.step_minutes"
+  },
+  "settingLabelCalendarNewMinutes": "Length of a new entry",
+  "@settingLabelCalendarNewMinutes": {
+    "description": "calendar: calendar.new_minutes"
+  },
+  "settingHintCalendarNewMinutes": "How long an entry is when it is made with one tap on a free time.",
+  "@settingHintCalendarNewMinutes": {
+    "description": "calendar: calendar.new_minutes"
+  },
+  "settingLabelCalendarViewWide": "First view on a computer",
+  "@settingLabelCalendarViewWide": {
+    "description": "calendar: calendar.view_wide"
+  },
+  "settingHintCalendarViewWide": "What the calendar opens with on a wide screen. Everybody can switch.",
+  "@settingHintCalendarViewWide": {
+    "description": "calendar: calendar.view_wide"
+  },
+  "settingLabelCalendarViewNarrow": "First view on a phone",
+  "@settingLabelCalendarViewNarrow": {
+    "description": "calendar: calendar.view_narrow"
+  },
+  "settingHintCalendarViewNarrow": "What the calendar opens with on a phone. Everybody can switch.",
+  "@settingHintCalendarViewNarrow": {
+    "description": "calendar: calendar.view_narrow"
+  },
+  "settingLabelCalendarColour": "What a colour stands for",
+  "@settingLabelCalendarColour": {
+    "description": "calendar: calendar.colour"
+  },
+  "settingHintCalendarColour": "Entries that share it have the same colour. The words on an entry always say it too.",
+  "@settingHintCalendarColour": {
+    "description": "calendar: calendar.colour"
+  },
+  "settingChoiceCalendarColourWhat": "The class or the kind of place",
+  "@settingChoiceCalendarColourWhat": {
+    "description": "calendar: calendar.colour"
+  },
+  "settingChoiceCalendarColourWho": "The person: who teaches or who booked",
+  "@settingChoiceCalendarColourWho": {
+    "description": "calendar: calendar.colour"
+  },
+  "settingChoiceCalendarColourWhere": "The room or the place",
+  "@settingChoiceCalendarColourWhere": {
+    "description": "calendar: calendar.colour"
+  },
+  "settingLabelCalendarDensity": "Room for each hour",
+  "@settingLabelCalendarDensity": {
+    "description": "calendar: calendar.density"
+  },
+  "settingHintCalendarDensity": "Compact shows more of the day at once. Everybody can still zoom.",
+  "@settingHintCalendarDensity": {
+    "description": "calendar: calendar.density"
+  },
+  "settingChoiceCalendarDensityRoomy": "Roomy",
+  "@settingChoiceCalendarDensityRoomy": {
+    "description": "calendar: calendar.density"
+  },
+  "settingChoiceCalendarDensityCompact": "Compact",
+  "@settingChoiceCalendarDensityCompact": {
+    "description": "calendar: calendar.density"
+  },
+  "settingLabelCalendarEditOnBoard": "Change entries on the calendar itself",
+  "@settingLabelCalendarEditOnBoard": {
+    "description": "calendar: calendar.edit_on_board"
+  },
+  "settingHintCalendarEditOnBoard": "Off, an entry is opened to be changed and nothing moves by hand.",
+  "@settingHintCalendarEditOnBoard": {
+    "description": "calendar: calendar.edit_on_board"
+  },
+  "settingLabelCalendarAskBefore": "Ask before moving",
+  "@settingLabelCalendarAskBefore": {
+    "description": "calendar: calendar.ask_before"
+  },
+  "settingHintCalendarAskBefore": "Every move can be taken back. A question first helps where other people are told of it.",
+  "@settingHintCalendarAskBefore": {
+    "description": "calendar: calendar.ask_before"
+  },
+  "settingChoiceCalendarAskBeforeNever": "Never",
+  "@settingChoiceCalendarAskBeforeNever": {
+    "description": "calendar: calendar.ask_before"
+  },
+  "settingChoiceCalendarAskBeforeOthers": "When it concerns others",
+  "@settingChoiceCalendarAskBeforeOthers": {
+    "description": "calendar: calendar.ask_before"
+  },
+  "settingChoiceCalendarAskBeforeAlways": "Always",
+  "@settingChoiceCalendarAskBeforeAlways": {
+    "description": "calendar: calendar.ask_before"
+  },
+  "calendarAskMoveTitle": "Move this?",
+  "@calendarAskMoveTitle": {
+    "description": "calendar: question before an entry is moved"
+  },
+  "calendarAskMoveText": "{title}: {where}. The people concerned are told.",
+  "@calendarAskMoveText": {
+    "description": "calendar: question before an entry is moved; title names it, where is its new place and time",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "where": {
+        "type": "String"
+      }
+    }
+  }
+}

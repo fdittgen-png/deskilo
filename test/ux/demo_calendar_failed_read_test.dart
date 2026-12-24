@@ -6,6 +6,7 @@
 // and what failed is said with Retry. Nothing reads as "nothing to decide".
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/navigation/navigation_style.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -36,8 +37,8 @@ void main() {
     await openAlertsTab(tester);
 
     expect(
-      find.byKey(const ValueKey('calendar-alerts-unknown')),
-      findsOneWidget,
+      tester.getSemantics(find.byKey(const ValueKey('calendar-tab-alerts'))).label,
+      startsWith(AppLocalizationsEn().calendarAlertsCountUnknown),
       reason: 'the count is unknown, not 0',
     );
     expect(find.byKey(const ValueKey('read-failure')), findsWidgets);

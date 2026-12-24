@@ -78,7 +78,7 @@ void main() {
     'rawGap': 'a SizedBox of AppSpacing.<step>, or a named width',
     'rawDurationMs': 'MotionTokens (quick 150, standard 250, emphasized '
         '350) or AppDurations',
-    'rawElevation': 'the theme\'s card and sheet elevation, or AppElevation',
+    'rawElevation': 'the theme\'s card and sheet elevation',
     'rawAlpha': 'a ColorScheme role or a named alpha',
   };
   for (final category in advice.keys) {

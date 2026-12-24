@@ -40,13 +40,10 @@ import 'planner_view_control.dart';
 const Key deskPlannerColumnsKey = ValueKey('planner-columns');
 
 class DeskPlannerPage extends ConsumerWidget {
-  const DeskPlannerPage({required this.query, this.boardSwitch, super.key});
+  const DeskPlannerPage({required this.query, super.key});
 
   /// The address' query (`day`, `cols`).
   final Map<String, String> query;
-
-  /// The places-or-sessions switch, when the business has both.
-  final Widget? boardSwitch;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -71,7 +68,7 @@ class DeskPlannerPage extends ConsumerWidget {
       child: Scaffold(
         body: Column(
           children: [
-            _Header(address: address, today: today, go: go, boardSwitch: boardSwitch),
+            _Header(address: address, today: today, go: go),
             Expanded(
               child: alerts
                   ? const InboxFace(key: ValueKey('calendar-alerts-view'))
@@ -87,12 +84,11 @@ class DeskPlannerPage extends ConsumerWidget {
 }
 
 class _Header extends ConsumerWidget {
-  const _Header({required this.address, required this.today, required this.go, required this.boardSwitch});
+  const _Header({required this.address, required this.today, required this.go});
 
   final DeskPlannerAddress address;
   final DateTime today;
   final void Function(DeskPlannerAddress next) go;
-  final Widget? boardSwitch;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -115,7 +111,6 @@ class _Header extends ConsumerWidget {
         runSpacing: AppSpacing.sm,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          ?boardSwitch,
           if (alerts) choice else ...[
             ResourceAgenda(address.day, compact: true),
             IconButton(
@@ -196,37 +191,6 @@ class _Header extends ConsumerWidget {
           ],
         ],
       ),
-    );
-  }
-}
-
-/// The places-or-sessions switch at the head of either board, when the business has both.
-class CalendarBoardSwitch extends StatelessWidget {
-  const CalendarBoardSwitch({required this.board, this.query = const {}, super.key});
-
-  final CalendarBoard board;
-  final Map<String, String> query;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return SegmentedButton<CalendarBoard>(
-      key: const ValueKey('calendar-board'),
-      showSelectedIcon: false,
-      segments: [
-        ButtonSegment(
-          value: CalendarBoard.places,
-          icon: const Icon(Icons.event_seat_outlined),
-          label: Text(l10n.calendarBoardPlaces),
-        ),
-        ButtonSegment(
-          value: CalendarBoard.sessions,
-          icon: const Icon(Icons.self_improvement_outlined),
-          label: Text(l10n.calendarBoardSessions),
-        ),
-      ],
-      selected: {board},
-      onSelectionChanged: (s) => context.go(calendarBoardLocation(s.first, query: query)),
     );
   }
 }

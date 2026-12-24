@@ -114,8 +114,7 @@ void main() {
       // The Plan tab's list toggle has no hub equivalent and needs
       // none: the hub's Day view renders every seat row and books a
       // free one, which is a superset rather than a gap.
-      expect(hub, contains('showFreeSeats: true'));
-      expect(hub, contains('onFreeSeatTap'));
+      expect(hub, contains('onFreeSeatTapAt'));
     });
   });
 }
