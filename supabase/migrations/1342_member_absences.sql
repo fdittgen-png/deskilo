@@ -116,9 +116,13 @@ insert into public.personal_export_tables (export_key, table_name, person_column
 
 -- ── the person's hours, and when they are away ──────────────────────────────────────────────────────────────────────
 
--- The hours of a practitioner on [day], a calendar day of the business: the weekly ones and the dated ones, less what is
--- marked as not available and, with [p_less_away], less the time they are away. A closure day has none.
-create function public.session_practitioner_open(p_workspace_id uuid, p_practitioner_id uuid, p_day date, p_less_away boolean)
+-- The open time of a practitioner on [day], a calendar day of the business: the weekly hours and the dated ones, less what is
+-- marked as not available and, with [p_less_away], less the time they are away. A closure day has none. What is already booked
+-- is not taken out: that is session_practitioner_taken. Call it once per practitioner and day, not per start time.
+-- restates 1263, with one argument more that has a default: who asks with three is answered as before
+drop function public.session_practitioner_open(uuid, uuid, date);
+create function public.session_practitioner_open(p_workspace_id uuid, p_practitioner_id uuid, p_day date,
+                                                 p_less_away boolean default true)
 returns tstzmultirange language plpgsql stable security definer set search_path = public as $fn$
 declare
   v_zone text;
@@ -158,15 +162,6 @@ begin
 end;
 $fn$;
 revoke execute on function public.session_practitioner_open(uuid, uuid, date, boolean) from public, anon, authenticated;
-
--- The open time of a practitioner on [day]: their hours, less the time away. What is already booked is not taken out: that is
--- session_practitioner_taken. Call it once per practitioner and day, not per start time.
--- restates 1263
-create or replace function public.session_practitioner_open(p_workspace_id uuid, p_practitioner_id uuid, p_day date)
-returns tstzmultirange language sql stable security definer set search_path = public as $fn$
-  select public.session_practitioner_open(p_workspace_id, p_practitioner_id, p_day, true)
-$fn$;
-revoke execute on function public.session_practitioner_open(uuid, uuid, date) from public, anon, authenticated;
 
 -- The parts of [span] in which this practitioner is away: the absences of their member that were approved or reported, up to
 -- the end they had. Overlapping ones count once, so the end of one frees only what no other covers.
