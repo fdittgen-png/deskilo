@@ -18,6 +18,7 @@ import 'data/bank_statement_repository.dart';
 import 'data/book_period_repository.dart';
 import 'data/book_profile_repository.dart';
 import 'data/demo_cost_allocation_repository.dart';
+import 'data/demo_lease_periods.dart';
 import 'data/demo_money.dart';
 import 'data/einvoice_inbox_repository.dart';
 import 'data/fake_billing_customers.dart';
@@ -75,8 +76,11 @@ class DemoSpaceStores {
     required this.figures,
   });
 
-  /// The money store writes a contract's periods where the space's commitments page lists them.
-  void _shareContractPeriods() => bank.money.contractPeriods = figures.commitments;
+  /// The money store and the leases write their periods where the space's commitments page lists them.
+  void _shareContractPeriods() {
+    bank.money.contractPeriods = figures.commitments;
+    figures.contracts.lease.periods = DemoLeasePeriods(figures.commitments, clock: bank.money.clock);
+  }
 
   /// The bank names a customer who is no member, as the server does; the page knows the members' names itself.
   void _nameBankCustomers() => bank.memberName = (id) =>

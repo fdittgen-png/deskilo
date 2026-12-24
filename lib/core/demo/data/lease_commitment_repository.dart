@@ -35,20 +35,31 @@ class FakeLeaseCommitmentRepository implements LeaseCommitmentRepository {
   final Set<String> _requests = {};
   var _next = 1;
 
-  /// Writes the expected period of [dueOn] of the schedule [scheduleId] under its contract, once.
+  /// Writes the expected period of [dueOn] of the schedule [scheduleId] under its contract, once; a lease names the
+  /// term it belongs to as well ([termId]).
   void addPeriod(
     String contractId, {
     required String scheduleId,
     required DateTime dueOn,
     required int cents,
     required String label,
+    String? termId,
   }) {
     final list = _byLease.putIfAbsent(contractId, () => []);
     if (list.any((o) => termOf[o.id] == scheduleId && o.dueOn == dueOn)) return;
     final id = '$scheduleId-${dueOn.year}-${dueOn.month}-${dueOn.day}';
     termOf[id] = scheduleId;
     list
-      ..add(CommitmentOccurrence(id: id, dueOn: dueOn, expectedCents: cents, matchedCents: 0, termLabel: label))
+      ..add(
+        CommitmentOccurrence(
+          id: id,
+          dueOn: dueOn,
+          expectedCents: cents,
+          matchedCents: 0,
+          termLabel: label,
+          termId: termId,
+        ),
+      )
       ..sort((a, b) => b.dueOn.compareTo(a.dueOn)); // newest first, as the server's page
   }
 

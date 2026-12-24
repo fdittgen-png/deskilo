@@ -16,6 +16,34 @@ class DemoExpenses implements ExpenseRepository {
 
   final DemoMoney _m;
 
+  /// The rights of the person looking, by name, known once their membership is; null (a store no Demo wired) holds all.
+  Future<Set<String>> Function()? rights;
+
+  /// The member who acts.
+  String get _actorId => _m.eventRepository?.respondingMemberId ?? 'member-1';
+
+  /// What the person looking reads, as the server's policy decides: their own costs, those of the business with the
+  /// right to approve expenses or to view the finances, and its own contracts with the right to manage the purchases.
+  Future<bool Function(String memberId, ExpenseSchedule? schedule)> _reader() async {
+    final held = await rights?.call();
+    bool holds(String right) => held?.contains(right) ?? true;
+    final all = holds('approveExpenses') || holds('viewFinances');
+    final contracts = holds('managePurchases');
+    final me = _actorId;
+    return (String memberId, ExpenseSchedule? schedule) =>
+        all || memberId == me || (contracts && (schedule?.isBusinessContract ?? false));
+  }
+
+  /// Refuses whoever does not manage the purchases, before anything else is looked at, as the server does.
+  Future<void> _asBuyer() async {
+    final held = await rights?.call();
+    if (held?.contains('managePurchases') ?? true) return;
+    throw const PostgrestException(
+      message: 'only whoever manages the purchases decides on a contract of the business',
+      code: DkCode.dkn01,
+    );
+  }
+
   /// #5203 -- the contracts of the business saved, by the request that saved each.
   final _contractRequests = <String, String>{};
 
@@ -77,7 +105,13 @@ class DemoExpenses implements ExpenseRepository {
   @override
   Future<List<ExpenseSchedule>> fetchExpenseSchedules(
     String workspaceId,
-  ) async => List.of(_m.expenseSchedules);
+  ) async {
+    final reads = await _reader();
+    return [
+      for (final s in _m.expenseSchedules)
+        if (reads(s.memberId, s)) s,
+    ];
+  }
 
   @override
   Future<String> createExpenseSchedule({
@@ -103,7 +137,7 @@ class DemoExpenses implements ExpenseRepository {
       id: 'schedule-${_m.expenseSchedules.length + 1}',
       workspaceId: workspaceId,
       // #3293 — the member who set it up, as the session acts.
-      memberId: _m.eventRepository?.respondingMemberId ?? 'member-1',
+      memberId: _actorId,
       title: title,
       description: description,
       amountCents: amountCents,
@@ -125,6 +159,7 @@ class DemoExpenses implements ExpenseRepository {
     BusinessContractDraft draft, {
     required String requestId,
   }) async {
+    await _asBuyer();
     final known = _contractRequests[requestId];
     if (known != null) return known;
     if (businessContractProblem(draft) != null) {
@@ -138,7 +173,7 @@ class DemoExpenses implements ExpenseRepository {
       ExpenseSchedule(
         id: id,
         workspaceId: workspaceId,
-        memberId: _m.eventRepository?.respondingMemberId ?? 'member-1',
+        memberId: _actorId,
         title: draft.title.trim(),
         description: draft.description.trim(),
         amountCents: draft.amountCents!,
@@ -163,7 +198,7 @@ class DemoExpenses implements ExpenseRepository {
     schedules: _m.expenseSchedules,
     periods: _m.contractPeriods,
     now: _m.clock(),
-    actorId: _m.eventRepository?.respondingMemberId ?? 'member-1',
+    actorId: _actorId,
   );
 
   /// What each request that changed or ended a contract was answered.
@@ -177,9 +212,11 @@ class DemoExpenses implements ExpenseRepository {
     required int amountCents,
     required DateTime effectiveFrom,
     required String requestId,
-  }) async =>
-      (_contractAnswers[requestId] ??= _contracts.change(workspaceId, scheduleId, amountCents, effectiveFrom))
-          as BusinessContractChanged;
+  }) async {
+    await _asBuyer();
+    return (_contractAnswers[requestId] ??= _contracts.change(workspaceId, scheduleId, amountCents, effectiveFrom))
+        as BusinessContractChanged;
+  }
 
   /// The end of a contract on a day; the same request answers the same.
   @override
@@ -189,9 +226,11 @@ class DemoExpenses implements ExpenseRepository {
     required DateTime endsOn,
     required String reason,
     required String requestId,
-  }) async =>
-      (_contractAnswers[requestId] ??= _contracts.end(workspaceId, scheduleId, endsOn, reason))
-          as BusinessContractEnded;
+  }) async {
+    await _asBuyer();
+    return (_contractAnswers[requestId] ??= _contracts.end(workspaceId, scheduleId, endsOn, reason))
+        as BusinessContractEnded;
+  }
 
   @override
   Future<void> cancelExpenseSchedule(String scheduleId) async {
@@ -242,7 +281,14 @@ class DemoExpenses implements ExpenseRepository {
   @override
   Future<List<ExpenseOccurrence>> fetchExpenseOccurrences(
     String workspaceId,
-  ) async => List.of(_m.expenseOccurrences);
+  ) async {
+    final reads = await _reader();
+    final byId = {for (final s in _m.expenseSchedules) s.id: s};
+    return [
+      for (final o in _m.expenseOccurrences)
+        if (reads(o.memberId, byId[o.scheduleId])) o,
+    ];
+  }
 
   @override
   Future<void> confirmExpenseOccurrence({
