@@ -7,22 +7,40 @@
 // change, a field by what it holds when the person goes on. Reads only.
 import 'dart:async';
 
-import 'package:deskilo_task_guide_ui/ui_tree.dart';
+import 'package:deskilo_task_recording/task_log.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/semantics.dart';
 
-import '../../../../core/observe/task_observer.dart';
-import '../../../../core/trace/trace_logger.dart';
-import '../../domain/action_registry.dart';
-import '../toggle_capture.dart';
-import 'ui_key_names.dart';
+import 'capture_ports.dart';
+import 'control_names.dart';
+import 'toggle_capture.dart';
+import 'ui_tree.dart';
 
 /// Tells the running guide, if there is one, which control was used and
 /// which field was filled in.
 class GuideListener {
-  GuideListener({required this.protectedNow});
+  /// A listener that tells [follower], in the words of [actions] and [names].
+  GuideListener({
+    required this.follower,
+    required this.protectedNow,
+    required this.actions,
+    required this.names,
+    required this.log,
+  });
+
+  /// Who follows now, asked at each use of a control; null while nobody does.
+  final ControlFollower? Function() follower;
+
+  /// What the host calls each thing a person can do.
+  final CaptureActions actions;
+
+  /// What the host calls its controls.
+  final ControlNames names;
+
+  /// Where it is noted that a guide could not be told.
+  final TaskLog log;
 
   /// Whether the screen on top is protected or the recorder's own.
   final bool Function() protectedNow;
@@ -41,7 +59,7 @@ class GuideListener {
   late final ActionDispatcher dispatcher = _ActivationDispatcher(_activated);
 
   /// Null while no guide runs or the screen is none of its business.
-  TaskAudience? get _guide => protectedNow() ? null : taskObserver.followers;
+  ControlFollower? get _guide => protectedNow() ? null : follower();
 
   /// Starts hearing what a screen reader does.
   void attach() =>
@@ -112,11 +130,11 @@ class GuideListener {
   /// handlers ran, as the recorder orders them.
   void _pressed(Element control) {
     final key = keyedAncestor(control)?.key;
-    if (isRecorderControlKey(key)) return;
+    if (names.isOwn(key)) return;
     _fieldLeftFor(control);
     final guide = _guide;
     void tell() =>
-        guide?.step(RecorderActions.uiTap, target: nameOfUiKey(key));
+        guide?.step(actions.tap, target: names.nameOf(key));
 
     final toggle = toggleAbove(control);
     if (toggle == null) {
@@ -163,6 +181,7 @@ class GuideListener {
     _told = null;
   }
 
+  /// Tells the guide of the filled-in field of [node], once for what it holds.
   void _fieldDone(FocusNode node, Element context) {
     final text = context
         .findAncestorWidgetOfExactType<EditableText>()
@@ -170,9 +189,9 @@ class GuideListener {
         .text;
     if (text == null || text.trim().isEmpty || _told == (node, text)) return;
     final key = keyedAncestor(context, control: false)?.key;
-    if (isRecorderControlKey(key)) return;
+    if (names.isOwn(key)) return;
     _told = (node, text);
-    _guide?.step(RecorderActions.uiCommitField, target: nameOfUiKey(key));
+    _guide?.step(actions.commitField, target: names.nameOf(key));
   }
 
   /// A guide that cannot hear must never stop the control from working.
@@ -180,12 +199,7 @@ class GuideListener {
     try {
       body();
     } on Object catch (e, st) {
-      TraceLogger.instance.warn(
-        'recorder',
-        'guide not told',
-        error: e,
-        stackTrace: st,
-      );
+      log.warn('guide_not_told', error: e, stackTrace: st);
     }
   }
 }
