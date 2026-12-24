@@ -83,8 +83,9 @@ class StandaloneLineForm {
   /// the opened part.
   final dayPlace = GlobalKey();
 
-  /// The quantity the unit price is for, as the line was opened with; one on a new line.
-  String get baseQuantity => (_from ?? _newLine).baseQuantity;
+  /// The quantity the unit price is for, as the line was opened with, without decimals that say nothing; one on a new
+  /// line.
+  String get baseQuantity => withoutEmptyDecimals((_from ?? _newLine).baseQuantity);
   String unit;
   bool gross;
   String? rateId;

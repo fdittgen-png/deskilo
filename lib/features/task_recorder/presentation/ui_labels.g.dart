@@ -5579,6 +5579,7 @@ Map<String, _Getter> _part9() => {
   'libraryStateNew': (l) => l.libraryStateNew,
   'libraryVisibilityShared': (l) => l.libraryVisibilityShared,
   'lineNumberFix': (l) => l.lineNumberFix,
+  'lineServiceUnread': (l) => l.lineServiceUnread,
   'localSlotEinvoicePlatform': (l) => l.localSlotEinvoicePlatform,
   'managedProfileRevoke': (l) => l.managedProfileRevoke,
   'masterDataNumberSequencesDesc': (l) => l.masterDataNumberSequencesDesc,

@@ -41,7 +41,7 @@ void main() {
               index: 0,
               form: form,
               rates: const [],
-              onNewService: () => newLineService(context, ref, 'ws-1'),
+              onNewService: () => LineServiceField.makeNew(context, ref, 'ws-1'),
               onChanged: () {},
               onRemove: null,
             ),
@@ -66,7 +66,7 @@ void main() {
     await settleLines(tester);
 
     expect(catalogue.asked, greaterThan(0));
-    expect(find.text(AppLocalizationsEn().workspaceGenericError), findsOneWidget);
+    expect(find.text(AppLocalizationsEn().lineServiceUnread), findsOneWidget);
     expect((form.serviceId, form.quantityField.text, form.price.text), (null, '2', '400'));
     expect(tester.takeException(), isNull);
   });

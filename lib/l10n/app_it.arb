@@ -16840,6 +16840,7 @@
       }
     }
   },
+  "lineServiceUnread": "Il servizio è salvato. Non è stato possibile rileggere l’elenco dei servizi: scelga il servizio più tardi nella riga.",
   "lineUnitAddConversion": "Aggiungi una conversione…",
   "@lineUnitAddConversion": {
     "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"

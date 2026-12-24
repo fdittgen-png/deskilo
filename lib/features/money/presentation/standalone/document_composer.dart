@@ -24,16 +24,19 @@ import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
 import '../screens/money_view_data.dart';
+import 'document_composer_words.dart';
 import 'document_customer_field.dart';
 import 'document_terms_field.dart';
 import 'line_facts.dart';
 import 'line_pricing.dart';
-import 'line_service_field.dart' show newLineService;
+import 'line_service_field.dart' show LineServiceField;
 import 'line_table.dart';
 import 'numbered_lines.dart';
 import 'rental_line_card.dart';
 import 'standalone_line_editor.dart';
 import 'standalone_line_form.dart';
+
+export 'document_composer_words.dart';
 
 /// What a commercial document holds while it is composed. The dates are what the person set: null until they do, so a screen
 /// proposes its own default (the business's day, the payment term, the validity) and shows it.
@@ -125,40 +128,6 @@ class CommercialDocumentDraft {
       l.dispose();
     }
   }
-}
-
-/// The words and keys one document kind gives the composer.
-class DocumentComposerWords {
-  const DocumentComposerWords({
-    required this.keyPrefix,
-    required this.customerHint,
-    required this.startLabel,
-    required this.startKey,
-    required this.endLabel,
-    required this.endKey,
-    required this.referenceLabel,
-    this.orderLabel,
-    this.notesLabel,
-    this.noCustomers,
-  });
-
-  /// The prefix of the keys shared by both kinds (`<prefix>-customer`, `-reference`, `-order`, `-line-editor-<i>`, `-add-line`).
-  final String keyPrefix;
-  final String customerHint;
-  final String startLabel;
-  final String startKey;
-  final String endLabel;
-  final String endKey;
-  final String referenceLabel;
-
-  /// The buyer's order field's label, or null where the document is the order itself (#4623).
-  final String? orderLabel;
-
-  /// The notes field's label, or null where the document has no notes.
-  final String? notesLabel;
-
-  /// What to say instead of the customer field when there is nobody to choose or to add, or null for an empty field.
-  final String? noCustomers;
 }
 
 /// The fields and the lines of a commercial document: the customer, two dates, the buyer's reference and order, the notes where the
@@ -289,87 +258,12 @@ class DocumentComposer extends ConsumerWidget {
     final namesPieces = pieces && featureOn(keys, 'stockTags', byDefault: false);
     final units = ref.watch(lineUnitOfferProvider((workspaceId: workspaceId, itemId: null, supplierId: null, use: LineUnitUse.sell, builtIn: const <LineUnit>[]))).units;
     final dated = lineDay != null && draft.showsDays(lineDay?.ofDocument);
-    final typed = onReferenceChanged ?? () {};
-    // #4712 -- the payment-term profiles the document may name
-    final terms = documentTermsOffer(ref, workspaceId);
-    final customer = _customerField();
-    final payment = DocumentTermsField(
-            key: ValueKey('$p-terms'),
-            offer: terms,
-            profileId: draft.termsProfileId,
-            locked: locked,
-            onChanged: (id) {
-              draft.termsProfileId = id;
-              onChanged();
-            },
-          );
-    final reference = AppTextField(
-          key: ValueKey('$p-reference'),
-          controller: draft.reference,
-          label: words.referenceLabel,
-          enabled: !locked,
-          onChanged: (_) => typed(),
-        );
-    final theme = Theme.of(context);
-    Widget section(IconData icon, String title) => Row(children: [
-      Icon(icon, color: theme.colorScheme.primary),
-      const SizedBox(width: AppSpacing.sm),
-      Expanded(child: Text(title, style: theme.textTheme.titleMedium?.strong)),
-    ]);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Card.outlined(
-          margin: EdgeInsets.zero,
-          child: Padding(
-            padding: AppSpacing.mdAll,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              section(Icons.business_outlined, l.invoicingColCustomer),
-              const FormGap(),
-              if (customerLead case final lead?) ...[lead, const FormGap.small()],
-              // a customer entered on the document takes the whole width; its payment terms follow it
-              if (customerOverride case final entered?) ...[
-                entered,
-                if (terms.isNotEmpty) ...[const FormGap(), payment],
-              ] else if (terms.isEmpty)
-                customer
-              else
-                FieldPair(first: customer, second: payment),
-              const FormGap(),
-              if (dateField case final field?)
-                // three dates on one line where each is as wide as in a pair
-                FieldPair(
-                  labels: (words.endLabel, words.endLabel),
-                  minRoom: FieldPairMetrics.pairMinWidth * 1.5 + AppSpacing.lg,
-                  firstFlex: 2,
-                  first: _dates(),
-                  second: field,
-                )
-              else
-                _dates(),
-              const FormGap(),
-              if (words.orderLabel case final orderLabel?)
-                FieldPair(
-                  first: reference,
-                  second: AppTextField(
-                    key: ValueKey('$p-order'),
-                    controller: draft.order,
-                    label: orderLabel,
-                    enabled: !locked,
-                    onChanged: (_) => typed(),
-                  ),
-                )
-              else
-                reference,
-              if (words.notesLabel case final notes?) ...[
-                const FormGap(),
-                AppTextField(key: ValueKey('$p-notes'), controller: draft.notes, label: notes, enabled: !locked),
-              ],
-            ]),
-          ),
-        ),
+        _about(context, ref),
         const FormGap.large(),
-        section(Icons.format_list_numbered, l.standaloneInvoiceLines),
+        _section(context, Icons.format_list_numbered, l.standaloneInvoiceLines),
         const FormGap.small(),
         if (draft.rentalsTakenOff > 0) RentalsTakenOffNote(count: draft.rentalsTakenOff),
         ?linesLead,
@@ -393,7 +287,7 @@ class DocumentComposer extends ConsumerWidget {
             rates: rates,
             goods: goods,
             services: services,
-            onNewService: makesServices ? () => newLineService(context, ref, workspaceId) : null,
+            onNewService: makesServices ? () => LineServiceField.makeNew(context, ref, workspaceId) : null,
             pieces: namesPieces,
             units: units,
             workspaceId: workspaceId,
@@ -438,6 +332,89 @@ class DocumentComposer extends ConsumerWidget {
         ),
         if (draft.numberStep != null) NumberedLinesFooter(key: ValueKey('$p-line-numbers'), keyPrefix: p, draft: draft, enabled: !locked, onChanged: onChanged),
       ],
+    );
+  }
+
+  /// The heading [title] of a part of the document, beside its [icon].
+  Widget _section(BuildContext context, IconData icon, String title) => Row(children: [
+    Icon(icon, color: Theme.of(context).colorScheme.primary),
+    const SizedBox(width: AppSpacing.sm),
+    Expanded(child: Text(title, style: Theme.of(context).textTheme.titleMedium?.strong)),
+  ]);
+
+  /// The first card: who the document is for, its terms, its dates, the buyer's reference and the notes.
+  Widget _about(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final p = words.keyPrefix;
+    final typed = onReferenceChanged ?? () {};
+    // #4712 -- the payment-term profiles the document may name
+    final terms = documentTermsOffer(ref, workspaceId);
+    final customer = _customerField();
+    final payment = DocumentTermsField(
+      key: ValueKey('$p-terms'),
+      offer: terms,
+      profileId: draft.termsProfileId,
+      locked: locked,
+      onChanged: (id) {
+        draft.termsProfileId = id;
+        onChanged();
+      },
+    );
+    final reference = AppTextField(
+      key: ValueKey('$p-reference'),
+      controller: draft.reference,
+      label: words.referenceLabel,
+      enabled: !locked,
+      onChanged: (_) => typed(),
+    );
+    return Card.outlined(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: AppSpacing.mdAll,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          _section(context, Icons.business_outlined, l.invoicingColCustomer),
+          const FormGap(),
+          if (customerLead case final lead?) ...[lead, const FormGap.small()],
+          // a customer entered on the document takes the whole width; its payment terms follow it
+          if (customerOverride case final entered?) ...[
+            entered,
+            if (terms.isNotEmpty) ...[const FormGap(), payment],
+          ] else if (terms.isEmpty)
+            customer
+          else
+            FieldPair(first: customer, second: payment),
+          const FormGap(),
+          if (dateField case final field?)
+            // three dates on one line where each is as wide as in a pair
+            FieldPair(
+              labels: (words.endLabel, words.endLabel),
+              minRoom: FieldPairMetrics.pairMinWidth * 1.5 + AppSpacing.lg,
+              firstFlex: 2,
+              first: _dates(),
+              second: field,
+            )
+          else
+            _dates(),
+          const FormGap(),
+          if (words.orderLabel case final orderLabel?)
+            FieldPair(
+              first: reference,
+              second: AppTextField(
+                key: ValueKey('$p-order'),
+                controller: draft.order,
+                label: orderLabel,
+                enabled: !locked,
+                onChanged: (_) => typed(),
+              ),
+            )
+          else
+            reference,
+          if (words.notesLabel case final notes?) ...[
+            const FormGap(),
+            AppTextField(key: ValueKey('$p-notes'), controller: draft.notes, label: notes, enabled: !locked),
+          ],
+        ]),
+      ),
     );
   }
 

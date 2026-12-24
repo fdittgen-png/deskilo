@@ -29186,6 +29186,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get lineServiceUnread =>
+      'El servicio está guardado. No se pudo volver a leer la lista de servicios: elija el servicio más tarde en la línea.';
+
+  @override
   String get lineUnitAddConversion => 'Añadir una conversión…';
 
   @override

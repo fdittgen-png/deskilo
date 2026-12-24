@@ -70,6 +70,17 @@ void main() {
     expect(find.byTooltip(en.lineMoreSet(en.standaloneInvoiceLineGross)), findsOneWidget);
   });
 
+  testWidgets('a price for many units says so, as a person writes the number; a price for one says nothing', (tester) async {
+    for (final (stored, said) in [('1.000000', null), ('1000.000000', en.lineBaseQuantity('1,000'))]) {
+      final form = StandaloneLineForm(
+        from: StandaloneLine(description: 'Screws', quantity: '250', unitCode: 'piece', unitLabel: 'pc', unitPrice: '4.10', baseQuantity: stored),
+      );
+      addTearDown(form.dispose);
+      await _pump(tester, form);
+      expect(find.byTooltip(said == null ? en.lineMore : en.lineMoreSet(said)), findsOneWidget, reason: stored);
+    }
+  });
+
   testWidgets('a new line offers what it may sell without being opened; a written one keeps it inside', (tester) async {
     final form = StandaloneLineForm();
     addTearDown(form.dispose);

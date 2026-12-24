@@ -11,6 +11,7 @@
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
   },
+  "lineServiceUnread": "Il servizio è salvato. Non è stato possibile rileggere l’elenco dei servizi: scelga il servizio più tardi nella riga.",
   "lineServiceUnitNotOffered": "Il servizio si vende in «{unit}», un’unità che la Sua azienda non offre. La riga conta pezzi.",
   "@lineServiceUnitNotOffered": {
     "description": "Under the unit of a line whose service is sold in a unit the business does not offer",

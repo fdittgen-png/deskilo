@@ -28987,6 +28987,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get lineServiceUnread =>
+      'The service is saved. The list of services could not be read again: choose the service in the line later.';
+
+  @override
   String get lineUnitAddConversion => 'Add a conversion…';
 
   @override

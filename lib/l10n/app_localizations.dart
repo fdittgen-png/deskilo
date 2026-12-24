@@ -44516,7 +44516,7 @@ abstract class AppLocalizations {
   /// **'Choose a variant'**
   String get lineAskVariant;
 
-  /// Under a line whose price is not for one unit but for several.
+  /// Under a line whose price is not for one unit but for several (the quantity arrives formatted).
   ///
   /// In en, this message translates to:
   /// **'The price is for {quantity} units'**
@@ -44749,6 +44749,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The service is sold in “{unit}”, a unit your business does not offer. The line counts pieces.'**
   String lineServiceUnitNotOffered(String unit);
+
+  /// A message after a new service was made from a line, when the list of services could not be read again
+  ///
+  /// In en, this message translates to:
+  /// **'The service is saved. The list of services could not be read again: choose the service in the line later.'**
+  String get lineServiceUnread;
 
   /// #4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet
   ///

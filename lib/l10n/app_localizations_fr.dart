@@ -29319,6 +29319,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get lineServiceUnread =>
+      'La prestation est enregistrée. La liste des prestations n’a pas pu être relue : choisissez la prestation plus tard dans la ligne.';
+
+  @override
   String get lineUnitAddConversion => 'Ajouter une conversion…';
 
   @override

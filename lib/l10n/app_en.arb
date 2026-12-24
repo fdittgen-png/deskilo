@@ -38250,7 +38250,7 @@
   },
   "lineBaseQuantity": "The price is for {quantity} units",
   "@lineBaseQuantity": {
-    "description": "Under a line whose price is not for one unit but for several.",
+    "description": "Under a line whose price is not for one unit but for several (the quantity arrives formatted).",
     "placeholders": {
       "quantity": {
         "type": "String"
@@ -38514,6 +38514,10 @@
         "type": "String"
       }
     }
+  },
+  "lineServiceUnread": "The service is saved. The list of services could not be read again: choose the service in the line later.",
+  "@lineServiceUnread": {
+    "description": "A message after a new service was made from a line, when the list of services could not be read again"
   },
   "lineUnitAddConversion": "Add a conversion…",
   "@lineUnitAddConversion": {

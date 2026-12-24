@@ -29286,6 +29286,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get lineServiceUnread =>
+      'Die Leistung ist gespeichert. Die Liste der Leistungen konnte nicht neu gelesen werden: Wählen Sie die Leistung später in der Position aus.';
+
+  @override
   String get lineUnitAddConversion => 'Umrechnung hinzufügen…';
 
   @override

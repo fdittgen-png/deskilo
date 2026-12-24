@@ -23,26 +23,6 @@ import 'standalone_line_form.dart';
 /// Opens the form of a new service and answers the one that was made; null when none was.
 typedef NewLineService = Future<InvoiceService?> Function();
 
-/// Opens the form of a new service in [workspaceId] and answers it as a line takes it. Null when none was made or it is
-/// not on offer, and when the services could not be read again, which is said: the line then keeps what was typed, and
-/// the service is there to choose later.
-Future<InvoiceService?> newLineService(BuildContext context, WidgetRef ref, String workspaceId) async {
-  final id = await ServiceEditor.open(context, ref, workspaceId: workspaceId);
-  if (id == null || !context.mounted) return null;
-  InvoiceService? made;
-  await runGuarded(
-    context,
-    domain: 'money',
-    message: 'services read after a new one failed',
-    errorText: context.l10n.workspaceGenericError,
-    action: () async {
-      final services = await ref.read(invoiceServicesProvider(workspaceId).future);
-      made = services.where((s) => s.id == id).firstOrNull;
-    },
-  );
-  return made;
-}
-
 /// The catalogue service the line [form] is picked from: its name, price, unit, rate and supply fill the line in; "no
 /// service" keeps a line of the person's own.
 class LineServiceField extends ConsumerWidget {
@@ -68,6 +48,26 @@ class LineServiceField extends ConsumerWidget {
 
   /// Makes a new service; null for a person who may not.
   final NewLineService? onNew;
+
+  /// Opens the form of a new service in [workspaceId] and answers it as a line takes it. Null when none was made or it is
+  /// not on offer, and when the services could not be read again, which is said: the line then keeps what was typed, and
+  /// the service is there to choose later.
+  static Future<InvoiceService?> makeNew(BuildContext context, WidgetRef ref, String workspaceId) async {
+    final id = await ServiceEditor.open(context, ref, workspaceId: workspaceId);
+    if (id == null || !context.mounted) return null;
+    InvoiceService? made;
+    await runGuarded(
+      context,
+      domain: 'money',
+      message: 'services read after a new one failed',
+      errorText: context.l10n.lineServiceUnread,
+      action: () async {
+        final services = await ref.read(invoiceServicesProvider(workspaceId).future);
+        made = services.where((s) => s.id == id).firstOrNull;
+      },
+    );
+    return made;
+  }
 
   /// The value of "no service": no service has it as its id.
   static const _none = '';

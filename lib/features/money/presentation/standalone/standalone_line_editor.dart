@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../core/format/decimal_input.dart' show parseDecimalInput;
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -123,15 +124,23 @@ class StandaloneLineEditor extends ConsumerWidget {
         (ref.watch(itemVariantsProvider((workspaceId: workspaceId, itemId: item))).value ?? const []).isNotEmpty; // empty-ok: an unread list asks for nothing
   }
 
+  /// How many units the price is for, in words; null for the usual one.
+  String? _priceBase(BuildContext context, AppLocalizations l) => form.baseQuantity == '1'
+      ? null
+      : l.lineBaseQuantity(switch (parseDecimalInput(form.baseQuantity, locale: 'en', grouping: false)) {
+          final units? => appFormatOf(context).number(units),
+          null => form.baseQuantity,
+        });
+
   /// The names of what is set in the opened part, for the mark and the words of its button.
-  List<String> _set(AppLocalizations l) => [
+  List<String> _set(BuildContext context, AppLocalizations l) => [
     if (form.variantId != null) l.standaloneFieldVariant,
     if (form.tags.text.trim().isNotEmpty) l.standaloneInvoiceLinePieces,
     if (day != null && !dated && form.requestedOn != null) l.orderFieldRequestedOn,
     if (form.deliveryAddress != null) l.lineAddressField,
     if (form.policies.partialDelivery != null) l.lineMoreParts,
     if (form.gross) l.standaloneInvoiceLineGross,
-    if (form.baseQuantity != '1') l.lineBaseQuantity(form.baseQuantity),
+    ?_priceBase(context, l),
     if (form.priced?.percent != null) for (final fact in priceFacts) fact.text,
   ];
 
@@ -167,7 +176,7 @@ class StandaloneLineEditor extends ConsumerWidget {
   Widget _row(BuildContext context, AppLocalizations l, LineTable table, {required bool open, required List<Widget> under}) {
     // why no VAT is charged is said once, above the table
     final rate = noVat == null ? _rate() : null;
-    final end = _end(l, table, open: open);
+    final end = _end(context, l, table, open: open);
     return Padding(
       key: ValueKey('standalone-line-$index'),
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -225,7 +234,7 @@ class StandaloneLineEditor extends ConsumerWidget {
               if (number == null)
                 Expanded(child: Text('${l.standaloneInvoiceLines} · ${index + 1}',
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(color: Theme.of(context).colorScheme.primary))),
-              ..._end(l, table, open: open, inCard: true),
+              ..._end(context, l, table, open: open, inCard: true),
             ]),
             _description(l),
             FieldPair(labels: (l.standaloneInvoiceLineQuantity, l.standaloneInvoiceLineUnit), first: _quantity(l), second: _unit()),
@@ -249,8 +258,8 @@ class StandaloneLineEditor extends ConsumerWidget {
   Widget _level(Widget child) => Padding(padding: const EdgeInsets.only(top: AppSpacing.xs), child: child);
 
   /// The controls of the line: its number with the arrows, what else it has, and its removal.
-  List<Widget> _end(AppLocalizations l, LineTable table, {required bool open, bool inCard = false}) {
-    final set = _set(l);
+  List<Widget> _end(BuildContext context, AppLocalizations l, LineTable table, {required bool open, bool inCard = false}) {
+    final set = _set(context, l);
     final numbers = number?.call(table.number, onNextLine);
     return [
       if (numbers != null)
@@ -403,7 +412,7 @@ class StandaloneLineEditor extends ConsumerWidget {
               }
             : null,
       ),
-      if (form.baseQuantity != '1') Text(l.lineBaseQuantity(form.baseQuantity)),
+      if (_priceBase(context, l) case final said?) Text(said),
       if (priceFacts.isNotEmpty) LineFactsArea(key: factsKey == null ? null : ValueKey(factsKey!), facts: priceFacts),
       if (form.priceProblem == null) _priceNote(),
     ];
