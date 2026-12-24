@@ -10,6 +10,7 @@
 // Pure Dart.
 library;
 
+import 'bi_modules_classes.dart';
 import 'bi_modules_purchasing.dart';
 import 'bi_query.dart';
 import 'kpi_contract.dart';
@@ -105,6 +106,7 @@ class BiDrill {
     required this.permission,
     this.carriesPeriod = false,
     this.carriesLevel = false,
+    this.fromTile = false,
   });
 
   final String route;
@@ -113,6 +115,9 @@ class BiDrill {
 
   /// Whether the source screen narrows itself to one level (`level=`).
   final bool carriesLevel;
+
+  /// Whether a tile of the Overview opens the source itself: the list says more about the figure than its analysis.
+  final bool fromTile;
 
   /// The query parameter naming the level a figure was narrowed to.
   static const levelParameter = 'level';
@@ -443,6 +448,7 @@ const biModules = <BiModule>[
   ),
   // #3294 steps 2-4 — the vendor, sales and item figures (bi_modules_purchasing.dart).
   ...purchasingBiModules,
+  ...classBiModules,
 ];
 
 /// #3294 — the invoices behind a customer figure, for its months.

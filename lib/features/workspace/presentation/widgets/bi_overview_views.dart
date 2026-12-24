@@ -6,34 +6,86 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/i18n/app_format.dart' show DateShape;
 import '../../../../core/time/workspace_time.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_overview.dart';
 import 'bi_module_section.dart';
+import 'bi_tile_face.dart';
 
 OverviewFigure? _figure(BiMeasure m) => m.detail as OverviewFigure?;
 
 /// The overview modules' views (#2583).
+/// A bare count in the reader's own digits; a dash when it is unknown.
+String _countCell(num? v, String locale, String? currency) =>
+    v == null ? '—' : NumberFormat.decimalPattern(locale).format(v);
+
+/// "14 of 48": the places taken of those the classes have; null while they are unknown.
+String? _classPlacesOf(BiMeasure m, AppLocalizations l10n, String locale) => switch (_figure(m)) {
+  OverviewFigure(:final value?, :final places?) when !m.unknown => l10n.overviewClassPlacesOf(
+    _countCell(value, locale, null),
+    _countCell(places, locale, null),
+  ),
+  _ => null,
+};
+
+/// When a pass counts as ending, with the server's own numbers; null when it did not send them.
+String? _passRule(BiMeasure m, AppLocalizations l10n) => switch (_figure(m)) {
+  OverviewFigure(:final maxSessions?, :final maxDays?) => l10n.overviewPassesEndingRule(maxSessions, maxDays),
+  _ => null,
+};
+
 final overviewModuleViews = <String, BiModuleView>{
   'people.active_memberships_current': BiModuleView(
     title: (l10n) => l10n.overviewActiveMemberships,
-    value: (v, locale, currency) =>
-        v == null ? '—' : NumberFormat.decimalPattern(locale).format(v),
+    value: _countCell,
     basis: (m, l10n, locale) => '',
     notes: (m, l10n, locale) => [
       if (m.reasons.contains('current_state')) l10n.overviewCurrentState,
     ],
+    tile: (m, l10n, locale) => BiTileFace(
+      lines: [
+        if (_figure(m)?.people case final people?) l10n.overviewPeople(people),
+      ],
+    ),
     details: (m, l10n, format) => [
       l10n.overviewMembershipsDefinition,
+      if (_figure(m)?.people case final people?) l10n.overviewPeople(people),
       if (_figure(m) case final f?)
         l10n.biFinanceComputed(
           format.dates(DateShape.date).format(WorkspaceTime.wall(f.computedAt)),
         ),
     ],
   ),
+  classPlacesKpiId: BiModuleView(
+    title: (l10n) => l10n.overviewClassPlacesTitle,
+    value: _countCell,
+    basis: (m, l10n, locale) => _classPlacesOf(m, l10n, locale) ?? '',
+    notes: (m, l10n, locale) => const [],
+    tile: (m, l10n, locale) => BiTileFace(
+      label: switch (_figure(m)?.days) {
+        final days? => l10n.overviewClassPlacesAhead(days),
+        null => null,
+      },
+      figure: _classPlacesOf(m, l10n, locale),
+    ),
+    details: (m, l10n, format) => [
+      if (_figure(m)?.days case final days?) l10n.overviewClassPlacesDefinition(days),
+    ],
+  ),
+  passesEndingKpiId: BiModuleView(
+    title: (l10n) => l10n.overviewPassesEnding,
+    value: _countCell,
+    basis: (m, l10n, locale) => _passRule(m, l10n) ?? '',
+    notes: (m, l10n, locale) => const [],
+    tile: (m, l10n, locale) => BiTileFace(
+      label: l10n.overviewPassesEnding,
+      lines: [?_passRule(m, l10n)],
+    ),
+    details: (m, l10n, format) => [l10n.overviewPassesEndingDefinition],
+  ),
   'operations.pending_actions_current': BiModuleView(
     title: (l10n) => l10n.overviewPendingActions,
-    value: (v, locale, currency) =>
-        v == null ? '—' : NumberFormat.decimalPattern(locale).format(v),
+    value: _countCell,
     basis: (m, l10n, locale) => '',
     notes: (m, l10n, locale) => [
       if (m.reasons.contains('current_state')) l10n.overviewCurrentState,

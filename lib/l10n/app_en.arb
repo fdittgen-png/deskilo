@@ -6317,6 +6317,27 @@
       }
     }
   },
+  "biBankAccountsAdded": "{count, plural, one{{count} account} other{{count} accounts}}, own transfers left out",
+  "@biBankAccountsAdded": {
+    "description": "The accounts of one currency added on a bank figure",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biBankAccountsAddedIn": "{amount}: {count, plural, one{{count} account} other{{count} accounts}}, own transfers left out",
+  "@biBankAccountsAddedIn": {
+    "description": "The accounts of one currency added on a bank figure; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "biBankCoverage": "{account}: the statements cover {first} to {last}.",
   "@biBankCoverage": {
     "description": "#5206 bank figures on the analytics page",
@@ -6336,7 +6357,7 @@
   "@biBankCoveragePartial": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankDateBasis": "Dated by the bank's booking day, per account in its own currency.",
+  "biBankDateBasis": "Dated by the bank's booking day. The accounts of one currency are added, two currencies never.",
   "@biBankDateBasis": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -6360,9 +6381,22 @@
   "@biBankOutflowsTitle": {
     "description": "#5206 bank figures on the analytics page"
   },
+  "biBankOwnTransferApart": "{amount} moved between own accounts, not counted here.",
+  "@biBankOwnTransferApart": {
+    "description": "What went between own accounts, left out of the figure; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "biBankOwnTransfers": "A transfer between two of the space's own accounts appears in both.",
   "@biBankOwnTransfers": {
     "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankPartialSum": "Partial: some days have no statement",
+  "@biBankPartialSum": {
+    "description": "The accounts of one currency added on a bank figure"
   },
   "biBankRecordedApart": "{amount} recorded as a customer's payment whose invoice is still to be named, counted here.",
   "@biBankRecordedApart": {
@@ -6382,7 +6416,7 @@
       }
     }
   },
-  "biBankSeveralAccounts": "Several accounts: each is shown on its own. Accounts and currencies are never added together.",
+  "biBankSeveralAccounts": "Several accounts: each is shown on its own. This server does not yet say which lines are transfers between them, so they are not added.",
   "@biBankSeveralAccounts": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -13992,6 +14026,26 @@
   "classWorkspacePublic": "Allow public classes for registered users",
   "@classWorkspacePublic": {
     "description": "#4993 the business switch allowing its classes to be public for registered users."
+  },
+  "classesAheadColClass": "Class",
+  "@classesAheadColClass": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "classesAheadColPlaces": "Places taken",
+  "@classesAheadColPlaces": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "classesAheadColStarts": "Starts",
+  "@classesAheadColStarts": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "classesAheadEmpty": "No class is scheduled in these days.",
+  "@classesAheadEmpty": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "classesAheadTitle": "Classes of the coming days",
+  "@classesAheadTitle": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
   },
   "clientClassDates": "{count, plural, =0{No coming date} one{{count} coming date} other{{count} coming dates}}",
   "@clientClassDates": {
@@ -46896,6 +46950,40 @@
       }
     }
   },
+  "overviewClassPlacesAhead": "Places booked, {days, plural, one{next {days} day} other{next {days} days}}",
+  "@overviewClassPlacesAhead": {
+    "description": "The figures on memberships, places and passes, and the lists behind them",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewClassPlacesDefinition": "The scheduled classes of {days, plural, one{the next {days} day} other{the next {days} days}}, today included: how many of their places are taken. Cancelled classes and appointments do not count.",
+  "@overviewClassPlacesDefinition": {
+    "description": "The figures on memberships, places and passes, and the lists behind them",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewClassPlacesOf": "{taken} of {places}",
+  "@overviewClassPlacesOf": {
+    "description": "The figures on memberships, places and passes, and the lists behind them",
+    "placeholders": {
+      "taken": {
+        "type": "String"
+      },
+      "places": {
+        "type": "String"
+      }
+    }
+  },
+  "overviewClassPlacesTitle": "Places booked in the coming days",
+  "@overviewClassPlacesTitle": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
   "overviewCopiedAsReport": "Saved as the report “{name}”.",
   "@overviewCopiedAsReport": {
     "description": "#2583 C2 overview layout",
@@ -46965,7 +47053,7 @@
   "@overviewLayoutSaved": {
     "description": "#2583 C2 overview layout"
   },
-  "overviewMembershipsDefinition": "The memberships of the space that are active today, each role included: memberships, not distinct people.",
+  "overviewMembershipsDefinition": "The active people with a plan above 0 or a running membership of the studio, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.",
   "@overviewMembershipsDefinition": {
     "description": "#2583 the overview's own figures"
   },
@@ -47026,6 +47114,26 @@
   "@overviewOverdueTitle": {
     "description": "#2583 the overview's own figures"
   },
+  "overviewPassesEnding": "Passes ending soon",
+  "@overviewPassesEnding": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "overviewPassesEndingDefinition": "The running passes with few classes or few days left. A pass that is used up, over, frozen or not yet begun does not count.",
+  "@overviewPassesEndingDefinition": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "overviewPassesEndingRule": "At most {sessions, plural, one{{sessions} class} other{{sessions} classes}} or {days, plural, one{{days} day} other{{days} days}} left",
+  "@overviewPassesEndingRule": {
+    "description": "The figures on memberships, places and passes, and the lists behind them",
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "overviewPendingActions": "Waiting for a decision",
   "@overviewPendingActions": {
     "description": "#2580 overview figure: what waits on a decision of the space now"
@@ -47037,6 +47145,15 @@
   "overviewPendingInSpace": "{count, plural, one{1 request waits on a decision in the space.} other{{count} requests wait on a decision in the space.}}",
   "@overviewPendingInSpace": {
     "description": "#2580 overview: how many requests wait in the whole space, beside the list of what waits on this person. Shown only when at least one waits.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewPeople": "{count, plural, one{{count} person} other{{count} people}}",
+  "@overviewPeople": {
+    "description": "The figures on memberships, places and passes, and the lists behind them",
     "placeholders": {
       "count": {
         "type": "int"
@@ -47085,6 +47202,10 @@
   "overviewPlacesSeats": "Seats",
   "@overviewPlacesSeats": {
     "description": "#4935 Places in use now: the seats, counted"
+  },
+  "overviewReadFailed": "Could not be read",
+  "@overviewReadFailed": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
   },
   "overviewThisMonth": "This month",
   "@overviewThisMonth": {
@@ -47266,6 +47387,35 @@
   "partyLinksAskedTitle": "Teachers and suppliers",
   "@partyLinksAskedTitle": {
     "description": "Heading of the list of teacher and supplier links other businesses asked of this one."
+  },
+  "passesEndingClassesLeft": "{count, plural, one{{count} class left} other{{count} classes left}}",
+  "@passesEndingClassesLeft": {
+    "description": "The figures on memberships, places and passes, and the lists behind them",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "passesEndingColLeft": "Left",
+  "@passesEndingColLeft": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "passesEndingColPass": "Pass",
+  "@passesEndingColPass": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "passesEndingEmpty": "No pass ends soon.",
+  "@passesEndingEmpty": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "passesEndingNoLastDay": "No last day",
+  "@passesEndingNoLastDay": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "passesEndingNotCounted": "Not counted in classes",
+  "@passesEndingNotCounted": {
+    "description": "The figures on memberships, places and passes, and the lists behind them"
   },
   "payBackAccountUnconfirmed": "Nothing was sent: the account that opened this form could not be confirmed. Close the form and open it again.",
   "@payBackAccountUnconfirmed": {
