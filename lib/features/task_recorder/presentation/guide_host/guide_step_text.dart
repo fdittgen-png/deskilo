@@ -12,14 +12,11 @@ import 'package:deskilo_task_recording/task_guide.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/action_registry.dart';
-import '../../domain/booking_field.dart';
-import '../../domain/recording_reference.dart';
-import '../../domain/safe_payload.dart' show RecordedMeTab;
+import '../../domain/page_catalogue.dart';
 import '../recorder_labels.dart';
 import '../ui_label_words.dart';
-import 'guide_page_titles.dart';
 
-export '../../guide/guide_destination.dart' show guideStepRoute;
+export '../../guide/app_guides.dart' show guideStepRoute;
 
 /// The words for [step].
 String guideStepText(AppLocalizations l10n, GuideStep step) {
@@ -59,7 +56,7 @@ String _performText(AppLocalizations l10n, GuideStep step) {
           ? (l10n.guideHostFillLabel(label))
           : (l10n.guideHostFillField);
     case RecorderActions.uiOpenScreen:
-      final page = step.destination ?? guidePageOf(step.target);
+      final page = step.destination ?? pageCatalogue.pageOf(step.target);
       if (page != null && isPagePattern(page)) {
         return guideOpenRecordText(l10n, page);
       }
@@ -78,73 +75,37 @@ String _performText(AppLocalizations l10n, GuideStep step) {
     case RecorderActions.uiCommand:
       return l10n.guideHostCommand;
   }
+  final ask = pageCatalogue.askOf(step.action);
   final action =
-      _seamAction(l10n, step.action) ??
+      (ask == null ? null : uiLabel(l10n, ask)) ??
       actionLabel(l10n, step.action) ??
       step.action ??
       '';
   return l10n.guideHostDoAction(action);
 }
 
-/// The imperative words of the booking seam's actions.
-String? _seamAction(AppLocalizations l10n, String? action) => switch (action) {
-  RecorderActions.openReserve => l10n.guideActionOpenReserve,
-  RecorderActions.selectDate => l10n.guideActionSelectDate,
-  RecorderActions.selectPeriod =>
-    l10n.guideActionSelectPeriod,
-  RecorderActions.selectResource =>
-    l10n.guideActionSelectResource,
-  RecorderActions.confirmBooking =>
-    l10n.guideActionConfirmBooking,
-  _ => null,
-};
-
-/// The control a step points at: its recorded target when that names a
-/// control, else the existing key of a screen seam's own control, else the
-/// button its recorded command was started with. Null when the step happens anywhere (the host then only says it).
-String? guideStepAnchor(GuideStep step) {
-  final target = step.target;
-  if (target != null &&
-      (step.action == RecorderActions.uiTap ||
-          step.action == RecorderActions.uiCommitField)) {
-    return target;
-  }
-  return switch (step.action) {
-    RecorderActions.selectDate => 'reserve-date-button',
-    RecorderActions.selectPeriod => 'reserve-window-controls',
-    RecorderActions.switchView => 'reserve-seat-view-switch',
-    RecorderActions.confirmBooking => 'booking-confirm',
-    RecorderActions.changeBookingField =>
-      BookingField.fromWire(target)?.anchor,
-    _ => step.anchor,
-  };
-}
-
 /// Reader-facing page names, including the personal tab within Me.
 /// A page of one record is named after the kind of record it shows.
 String guideDestinationLabel(AppLocalizations l10n, String route) {
   if (isPagePattern(route)) {
-    final kind = l10n.guideRecordKind(recordKindOf(route)?.name ?? '');
+    final kind = l10n.guideRecordKind(
+      pageCatalogue.recordOf(route)?.name ?? '',
+    );
     return route.endsWith('/edit') ? '$kind · ${l10n.taskWizardEdit}' : kind;
   }
-  final uri = Uri.parse(route);
-  if (uri.path == '/me') {
-    final tab = switch (RecordedMeTab.of(uri.queryParameters['tab'])) {
-      RecordedMeTab.discover => l10n.meTabDiscover,
-      RecordedMeTab.messages => l10n.messagesTitle,
-      RecordedMeTab.me => l10n.meGroupProfile,
-      RecordedMeTab.home || RecordedMeTab.unknown => l10n.meTabHome,
-    };
-    return '${l10n.meTabMe} · $tab';
+  final title = pageCatalogue.titleOf(route);
+  final name = title == null ? null : uiLabel(l10n, title);
+  // Me's own title says nothing of where in it: its tab is said beside it.
+  if (Uri.parse(route).path == '/me') {
+    return name == null ? l10n.meTabMe : '${l10n.meTabMe} · $name';
   }
-  final title = guidePageTitles[uri.path];
-  return (title == null ? null : uiLabel(l10n, title)) ?? l10n.guidePageUnnamed;
+  return name ?? l10n.guidePageUnnamed;
 }
 
 /// Asks the reader to open the record that a step on [page] means: a guide
 /// knows its kind and never which one.
 String guideOpenRecordText(AppLocalizations l10n, String page) =>
-    l10n.guideHostOpenRecord(recordKindOf(page)?.name ?? '');
+    l10n.guideHostOpenRecord(pageCatalogue.recordOf(page)?.name ?? '');
 
 /// The words of the button that leaves [step] undone: skipping what is
 /// optional, or going on without what is not.

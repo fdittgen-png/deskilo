@@ -34,7 +34,7 @@ class PurchaseBooking {
   /// Whether the supplier's country makes the tax of a service due with the money. The server decides it.
   final bool serviceTaxWaits;
 
-  /// Whether the document is a credit note that was set against a bill.
+  /// Whether the document is a credit note that was applied: set against its bill, owed by the supplier, or both.
   final bool creditApplied;
 
   /// What settled the document and was not reversed, in the order it was recorded.

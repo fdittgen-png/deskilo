@@ -181,6 +181,10 @@ enum EventType {
   /// read and decide it; the session keeps its practitioner until a planner changes it (1221).
   sessionSubstitute('session_substitute'),
 
+  /// A member asks to be away, or for more days of an absence that was approved: whoever the rule names decides. The event
+  /// holds the time and never the reason.
+  memberAbsence('member_absence'),
+
   /// A practitioner's room reservation that waits for a validation: the room is held meanwhile, kept when it is accepted
   /// and free again when it is refused or left unanswered.
   sessionRoomReservation('session_room_reservation'),
@@ -219,6 +223,9 @@ enum EventType {
 
   /// The tax of an approved supplier's bill was stated afterwards. A notice, never waiting.
   purchaseTaxQualified('purchase_tax_qualified'),
+
+  /// A supplier's credit note made a held bill agree with the accepted goods, which ended its hold.
+  purchaseHoldEnded('purchase_hold_ended'),
 
   /// #1088 — a wire word THIS build does not know. The `events.type`
   /// constraint has been widened six times; a client that has not been

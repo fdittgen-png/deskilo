@@ -26,7 +26,7 @@ import '../../helpers/pump_app.dart';
 final _issued = Invoice(
   id: 'i-1',
   workspaceId: 'ws-1',
-  memberId: 'kalo',
+  memberId: 'exemple',
   number: '2026-0063',
   issuedAt: DateTime(2026, 12, 21),
   title: 'December',
@@ -36,7 +36,7 @@ final _issued = Invoice(
   ],
   totalCents: 14000,
   currency: 'EUR',
-  memberName: 'KaloA',
+  memberName: 'Exemple',
   memberAddress: '',
   workspaceName: 'Space',
   workspaceAddress: '',
@@ -79,7 +79,7 @@ Future<void> _pump(
       workspaceMembersProvider.overrideWith(
         (ref) async => [
           Member(
-            id: 'kalo',
+            id: 'exemple',
             workspaceId: 'ws-1',
             userId: account ? 'u-1' : '',
             isAdmin: false,
@@ -139,7 +139,7 @@ void main() {
   testWidgets('with an account, the story names the account', (tester) async {
     await _pump(tester, account: true);
     expect(_story('Issued'), findsOneWidget);
-    expect(_story('In the account of KaloA'), findsOneWidget);
+    expect(_story('In the account of Exemple'), findsOneWidget);
     expect(_story(unsent), findsNothing);
   });
 

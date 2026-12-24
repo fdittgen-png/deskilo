@@ -131,6 +131,12 @@ class PdfText extends pw.Text {
     super.overflow,
   }) : super(pdfText(text));
 
+  /// The same text, going on to the next page where a page ends inside it; only for a text that stands straight on the
+  /// page.
+  PdfText overPages() => PdfText((text as pw.TextSpan).text ?? '',
+      style: text.style, textAlign: textAlign, textDirection: textDirection, softWrap: softWrap,
+      textScaleFactor: textScaleFactor, maxLines: maxLines, overflow: pw.TextOverflow.span);
+
   /// Reports this text's undrawable characters, then lays it out exactly as
   /// `pw.Text` does. The check runs at layout because only then are the
   /// theme, and so the font actually used, known.

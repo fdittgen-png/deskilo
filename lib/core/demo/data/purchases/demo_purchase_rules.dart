@@ -7,7 +7,6 @@ import 'dart:convert';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
-import '../../../codes/pg_code.dart';
 import '../../../time/calendar_days.dart';
 import 'demo_purchase_book.dart' show DemoCategory;
 import 'demo_purchases_domain.dart';
@@ -80,6 +79,29 @@ PurchaseObligation demoRestate(
   hold: hold ?? o.hold,
 );
 
+/// [o] at the same revision, with the credit [notes] applied to its bill.
+PurchaseObligation demoWithNotes(PurchaseObligation o, List<SupplierCredit> notes) => PurchaseObligation(
+  id: o.id,
+  purchaseId: o.purchaseId,
+  creditorKind: o.creditorKind,
+  creditorId: o.creditorId,
+  creditorName: o.creditorName,
+  amountCents: o.amountCents,
+  currency: o.currency,
+  state: o.state,
+  dueOn: o.dueOn,
+  paidCents: o.paidCents,
+  appliedCents: o.appliedCents,
+  remainingCents: o.remainingCents,
+  revision: o.revision,
+  mine: o.mine,
+  own: o.own,
+  allocations: o.allocations,
+  appliedInvoice: o.appliedInvoice,
+  hold: o.hold,
+  creditNotes: notes,
+);
+
 /// #4968 -- [o] held for a variance, [expectedCents] being what the accepted goods came to.
 PurchaseObligation demoHeld(PurchaseObligation o, int expectedCents) => demoRestate(
   o,
@@ -127,14 +149,17 @@ PurchaseDetail _restated(
     supplierName: d.supplierName,
     supplierNumber: d.supplierNumber,
     dueOn: d.dueOn,
+    originalDocumentId: d.originalDocumentId,
   );
 }
 
-/// [d] as its detail reads, with the [obligations] it gave rise to and what the books take from it ([booking]).
+/// [d] as its detail reads, with the [obligations] it gave rise to, what the books take from it ([booking]) and, for an
+/// applied credit note, what it did ([credit]).
 PurchaseDetail demoWithObligations(
   PurchaseDetail d,
   List<PurchaseObligation> obligations, {
   PurchaseBooking booking = const PurchaseBooking(),
+  SupplierCredit? credit,
 }) => PurchaseDetail(
   summary: d.summary,
   revision: d.revision,
@@ -145,6 +170,8 @@ PurchaseDetail demoWithObligations(
   supplierNumber: d.supplierNumber,
   dueOn: d.dueOn,
   booking: booking,
+  originalDocumentId: d.originalDocumentId,
+  credit: credit,
 );
 
 /// What the approved bill [bill] owes its supplier [supplierId] in [currency], [paid] of it through [payments].
@@ -185,11 +212,13 @@ List<SettlementAllocation> demoReversed(
       SettlementAllocation(
         id: x.id,
         isReversal: false,
+        isCredit: x.isCredit,
         amountCents: x.amountCents,
         method: x.method,
         reference: x.reference,
         paidOn: x.paidOn,
         reversed: true,
+        supplierCreditId: x.supplierCreditId,
       )
     else
       x,
@@ -199,11 +228,13 @@ List<SettlementAllocation> demoReversed(
     amountCents: -a.amountCents,
     method: a.method,
     reference: reason,
+    supplierCreditId: a.supplierCreditId,
   ),
 ];
 
-/// #4968 -- a refusal of the Demo's purchases, coded as the server codes it.
-PostgrestException demoRefused(String code, String message) => PostgrestException(message: message, code: code);
+/// A refusal of the Demo's purchases, coded as the server codes it, with the server's [details] when it sends any.
+PostgrestException demoRefused(String code, String message, [Map<String, Object?>? details]) =>
+    PostgrestException(message: message, code: code, details: details == null ? null : jsonEncode(details));
 
 /// Refuses the supplier's document [d] whose tax is more than a cent off a line's rate, naming the line, as the server
 /// does when a bill is sent or a credit note is set against its bill.
@@ -215,25 +246,28 @@ void demoRefuseTaxOffRate(PurchaseDetail d) {
   }
 }
 
-/// The refusal of [field] for [reason], with the server's code and detail for a named field.
-PostgrestException demoFieldRefused(String field, String reason, String message) => PostgrestException(
-  message: message,
-  code: DkCode.dkg11,
-  details: jsonEncode({'field': field, 'reason': reason}),
-);
+/// The refusal of [field] for [reason], with the server's code and detail for a named field and what else it says
+/// there ([more], such as the most that is possible).
+PostgrestException demoFieldRefused(
+  String field,
+  String reason,
+  String message, [
+  Map<String, Object?> more = const {},
+]) => demoRefused(DkCode.dkg11, message, {'field': field, 'reason': reason, ...more});
 
 /// Refuses a [draft] whose own kind is a supplier bill or credit note when the actor [mayCapture] none, as
-/// `save_purchase_draft_v1` does with its bare raise (P0001) before it looks for the document the draft names: a new
+/// `save_purchase_draft_v1` does (DKN01) before it looks for the document the draft names: a new
 /// draft and an edit alike, so a member without the right neither creates a bill nor learns which ids exist. A member
 /// receipt passes; whether the document it edits is a bill is asked later, by `demoRefuseDraftEdit`.
 void demoRefuseDraftKind(PurchaseDraft draft, {required bool mayCapture}) {
   if (draft.kind != PurchaseKind.memberReceipt && !mayCapture) {
-    throw demoRefused(PgCode.raiseException, 'not allowed to capture supplier bills');
+    throw demoRefused(DkCode.dkn01, 'not allowed to capture supplier bills');
   }
 }
 
 /// Refuses the save of [draft] over the document [heldAt] in [held] (-1: none) as `save_purchase_draft_v1` refuses an
-/// edit, in its order and with its bare raises (P0001, no detail): an unknown purchase, a member receipt [submitter]
+/// edit, in its order: an unknown purchase and a change of kind (DKG11, the field named), a document no longer a draft
+/// (DKD01), a stale revision (DK409), and without the right (DKN01): a member receipt [submitter]
 /// did not save when [actor] is someone else, a supplier bill or credit note when the actor [mayCapture] none, a change
 /// of kind, a document no longer a draft, a stale revision. Returns normally when the save may go on to its category.
 void demoRefuseDraftEdit(
@@ -244,8 +278,8 @@ void demoRefuseDraftEdit(
   required String actor,
   required bool mayCapture,
 }) {
-  PostgrestException refused(String message) => demoRefused(PgCode.raiseException, message);
-  if (heldAt < 0) throw refused('unknown purchase');
+  PostgrestException refused(String message) => demoRefused(DkCode.dkn01, message);
+  if (heldAt < 0) throw demoFieldRefused('purchase', 'unknown', 'unknown purchase');
   final d = held[heldAt];
   // a receipt handed over without a saver names no one, so nobody is refused it
   if (d.summary.kind == PurchaseKind.memberReceipt && submitter != null && submitter != actor) {
@@ -255,16 +289,16 @@ void demoRefuseDraftEdit(
   if (d.summary.kind != PurchaseKind.memberReceipt && !mayCapture) {
     throw refused('not allowed to capture supplier bills');
   }
-  if (d.summary.kind != draft.kind) throw refused('the kind of a purchase does not change');
-  if (d.summary.state != PurchaseState.draft) throw refused('only a draft can be edited');
-  if (d.revision != draft.expectedRevision) throw refused('stale revision');
+  if (d.summary.kind != draft.kind) throw demoFieldRefused('kind', 'changed', 'the kind of a purchase does not change');
+  if (d.summary.state != PurchaseState.draft) throw demoRefused(DkCode.dkd01, 'only a draft can be edited');
+  if (d.revision != draft.expectedRevision) throw demoRefused(DkCode.dk409, 'stale revision');
 }
 
 /// Refuses a new [draft] (one naming no document) sent with a revision other than 0, as `save_purchase_draft_v1`
-/// does with its bare raise (P0001): a draft not yet saved holds no revision, so any other one was read elsewhere.
+/// does (DK409): a draft not yet saved holds no revision, so any other one was read elsewhere.
 /// Checked before its category, as on the server.
 void demoRefuseNewDraft(PurchaseDraft draft) {
-  if (draft.expectedRevision != 0) throw demoRefused(PgCode.raiseException, 'stale revision');
+  if (draft.expectedRevision != 0) throw demoRefused(DkCode.dk409, 'stale revision');
 }
 
 /// The category a purchase is filed under, by the server's one rule at every door (`expense_category_resolve`): named

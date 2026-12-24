@@ -193,14 +193,14 @@ String _$settingsCommandsHash() => r'66f286740713534e69e226850dfbcb5e33ac02c4';
 
 /// The registry and every effective value for [workspaceId] (null: the
 /// platform's own view). A different person re-reads it (the provider
-/// watches the session); a write invalidates it.
+/// watches the session), and so does one the business has just let in; a write invalidates it.
 
 @ProviderFor(settingsSet)
 final settingsSetProvider = SettingsSetFamily._();
 
 /// The registry and every effective value for [workspaceId] (null: the
 /// platform's own view). A different person re-reads it (the provider
-/// watches the session); a write invalidates it.
+/// watches the session), and so does one the business has just let in; a write invalidates it.
 
 final class SettingsSetProvider
     extends
@@ -212,7 +212,7 @@ final class SettingsSetProvider
     with $FutureModifier<SettingsSet>, $FutureProvider<SettingsSet> {
   /// The registry and every effective value for [workspaceId] (null: the
   /// platform's own view). A different person re-reads it (the provider
-  /// watches the session); a write invalidates it.
+  /// watches the session), and so does one the business has just let in; a write invalidates it.
   SettingsSetProvider._({
     required SettingsSetFamily super.from,
     required String? super.argument,
@@ -257,11 +257,11 @@ final class SettingsSetProvider
   }
 }
 
-String _$settingsSetHash() => r'122934e7b6bd8bd27440d8314b3caacf01a47ddb';
+String _$settingsSetHash() => r'752e6d413e910b47af4822277a2d605bd8615734';
 
 /// The registry and every effective value for [workspaceId] (null: the
 /// platform's own view). A different person re-reads it (the provider
-/// watches the session); a write invalidates it.
+/// watches the session), and so does one the business has just let in; a write invalidates it.
 
 final class SettingsSetFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<SettingsSet>, String?> {
@@ -276,7 +276,7 @@ final class SettingsSetFamily extends $Family
 
   /// The registry and every effective value for [workspaceId] (null: the
   /// platform's own view). A different person re-reads it (the provider
-  /// watches the session); a write invalidates it.
+  /// watches the session), and so does one the business has just let in; a write invalidates it.
 
   SettingsSetProvider call(String? workspaceId) =>
       SettingsSetProvider._(argument: workspaceId, from: this);

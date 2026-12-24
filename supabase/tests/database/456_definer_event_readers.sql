@@ -14,6 +14,12 @@ select plan(6);
 
 create temp table listed (sig text primary key, reason text not null check (length(reason) > 0));
 insert into listed (sig, reason) values
+  ('absence_answer(uuid)',
+   'callable by the service role only: the answer of the absence commands, an absence with the id of the request it waits for'),
+  ('absence_sessions_v1(uuid,uuid)',
+   'the classes one absence touches: of its request only the end it asks for, for whoever reads that absence (absence_reader)'),
+  ('absences_v1(uuid,date,date)',
+   'the absences the caller reads (absence_reader): of a request its id, the day it asks for and whether it ran out, only where the whole absence is read'),
   ('admin_create_reservation_for(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,uuid)',
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on'),
   ('badge_auth_verify(text,text,text,uuid,text)',

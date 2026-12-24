@@ -6,6 +6,7 @@
 // note of 30.00; a member's receipt of 12.00 credited to the member's
 // account and reimbursed on 20 March (0524); a draft bill (nothing until
 // approved).
+import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/features/money/domain/book_chart.dart';
 import 'package:deskilo/features/money/domain/posting_rules.dart';
 import 'package:deskilo/features/money/domain/posting_rules_purchases.dart';
@@ -329,6 +330,70 @@ void main() {
         (PostingBlock.unmappedRole, 'deposits'),
       ]),
     );
+  });
+
+  group('a credit note of 97.59 on a bill of 793.43, the 215 and 982 fixtures', () {
+    const note = 'supplierCreditNote 2026-10-12 expenses -9250 vatInput -509 suppliers 9759';
+
+    /// What the books say of the bill, its note and a later bill, with [paid] recorded before the note was applied on 5
+    /// November and what the supplier then owes used on the later bill.
+    Future<List<String>> booked(int paid, {bool service = false, bool use = false}) async {
+      PurchaseDetail doc(String id, PurchaseKind kind, PurchaseLine line) {
+        final d = supplierBill(id, DateTime(2026, 10, 12), [line], kind: kind);
+        return PurchaseDetail(
+          summary: PurchaseSummary(
+            id: id, kind: kind, state: kind == PurchaseKind.bill ? PurchaseState.approved : PurchaseState.draft,
+            category: '', reference: id, currency: 'EUR', grossCents: line.grossCents,
+            originalDate: d.summary.originalDate, supplierId: 'sup-1',
+          ),
+          revision: 1, lines: d.lines, sources: const [], originalDocumentId: kind == PurchaseKind.bill ? null : 'B',
+        );
+      }
+
+      final repo = FakePurchaseRepository()
+        ..clock = (() => DateTime(2026, 11, 5))
+        ..country = service ? 'FR' : ''
+        ..addApprovedBill(doc('LATER', PurchaseKind.bill, billLine(79343, 4136, 5.5, 4136, service: service)), 'sup-1')
+        ..addApprovedBill(doc('B', PurchaseKind.bill, billLine(79343, 4136, 5.5, 4136, service: service)), 'sup-1', payments: [
+          if (paid > 0)
+            SettlementAllocation(
+              id: 'paid', isReversal: false, amountCents: paid, method: 'cash', reference: '', paidOn: DateTime(2026, 10, 20)),
+        ])
+        ..add(doc('NOTE', PurchaseKind.creditNote, billLine(9759, 509, 5.5, 509, service: service)));
+      await repo.applyCreditNote('ws', 'NOTE', 1, 'apply');
+      if (use) {
+        final credit = (await repo.fetchSupplierCredits('ws')).single;
+        repo.clock = () => DateTime(2026, 12, 3);
+        await repo.useSupplierCredit('ws', SupplierCreditCommand(
+          creditId: credit.creditId!, obligationId: 'demo-payable-LATER', revision: 1, amountCents: credit.leftCents,
+          requestId: 'use'));
+      }
+      return _entries([for (final d in repo.approvedDocuments()) if (d.summary.id != 'B') d]);
+    }
+
+    const later = 'supplierBill 2026-10-12 expenses 75207 vatInput 4136 suppliers -79343';
+
+    test('is booked once, whether its bill was open, partly paid or paid', () async {
+      for (final paid in [0, 75000, 79343]) {
+        expect(await booked(paid), [later, note], reason: '$paid paid before');
+      }
+    });
+
+    test('books nothing when what the supplier owes is used', () async {
+      expect(await booked(79343, use: true), [later, note]);
+    });
+
+    test('for a service gives its tax back whole on the day it was applied, and the use only settles the later bill', () async {
+      const waits = 'supplierCreditNote 2026-10-12 expenses -9250 vatPending -509 suppliers 9759';
+      const back = 'vatRelease 2026-11-5 vatInput -509 vatPending 509';
+      const laterWaits = 'supplierBill 2026-10-12 expenses 75207 vatPending 4136 suppliers -79343';
+      for (final paid in [0, 75000, 79343]) {
+        expect(await booked(paid, service: true), [laterWaits, waits, back], reason: '$paid paid before');
+      }
+      expect(await booked(79343, service: true, use: true), [
+        laterWaits, 'vatRelease 2026-12-3 vatInput 509 vatPending -509', waits, back,
+      ]);
+    });
   });
 
   group('the tax of a supplier\'s bill, the 979_supplier_bill_vat.sql fixture', () {

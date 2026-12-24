@@ -43,11 +43,13 @@ scripts/session_place_settle_race.sh
 scripts/session_course_race.sh
 scripts/session_fee_race.sh
 scripts/session_leaders_race.sh
+scripts/member_absence_race.sh
 scripts/session_room_reservation_race.sh
 scripts/session_room_hire_race.sh
 scripts/invoice_void_return_race.sh
 scripts/counter_return_race.sh
 scripts/reimbursement_offset_race.sh
+scripts/supplier_credit_race.sh
 scripts/purchase_decision_race.sh
 scripts/credit_move_match_race.sh
 scripts/bank_refund_part_race.sh

@@ -43,9 +43,8 @@ InvoiceDraftRefusal? invoiceDraftRefusal(
 PurchaseBillDraft purchaseDraftOf(
   InboxDocument document, {
   required String supplierId,
-}) => PurchaseBillDraft(
-  grossCents: document.grossCents,
-  taxCents: document.taxCents,
+}) => PurchaseBillDraft.withLines(
+  lines: [PurchaseLineDraft(grossCents: document.grossCents, taxCents: document.taxCents)],
   supplierId: supplierId,
   reference: document.number,
   originalDate: DateTime.tryParse(document.issueDate),

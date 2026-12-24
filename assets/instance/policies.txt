@@ -430,6 +430,8 @@ public.me_meeting_guests.mcp_delegated_deny
 public.me_meeting_guests.personal_native_session
 public.me_meetings.mcp_delegated_deny
 public.me_meetings.personal_native_session
+public.member_absences.mcp_delegated_deny
+public.member_absences.member_absences_select
 public.member_badges.mcp_delegated_deny
 public.member_badges.member_badges_select
 public.member_credit_uses.mcp_delegated_deny
@@ -612,6 +614,8 @@ public.purchase_settlement_allocations.mcp_delegated_deny
 public.purchase_settlement_allocations.purchase_settlement_allocations_select
 public.purchase_sources.mcp_delegated_deny
 public.purchase_sources.purchase_sources_select
+public.purchase_supplier_credits.mcp_delegated_deny
+public.purchase_supplier_credits.purchase_supplier_credits_select
 public.push_config.mcp_delegated_deny
 public.push_config.personal_native_session
 public.push_endpoints.mcp_delegated_deny

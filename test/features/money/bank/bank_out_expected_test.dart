@@ -31,9 +31,12 @@ import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../purchase_bill_form_kit.dart';
 
 const _lessor = 'sup-lessor';
 const _iban = 'FR1420041010050500013M02606';
@@ -216,6 +219,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            vatRatesProvider.overrideWith((ref) async => const [VatRate(id: 'r-20', label: 'Standard', percent: 20, isDefault: true)]),
             bankStatementRepositoryProvider.overrideWithValue(bank),
             purchaseRepositoryProvider.overrideWithValue(purchases),
             leaseCommitmentRepositoryProvider.overrideWithValue(commitments),
@@ -266,6 +270,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(fieldText(tester, 'purchase-gross'), centsToMajor(100000));
+      await tester.ensureVisible(find.byKey(const ValueKey('purchase-line-more')));
+      await tester.tap(find.byKey(const ValueKey('purchase-line-more')));
+      await tester.pumpAndSettle();
       expect(fieldText(tester, 'purchase-description'), 'Rent of January');
       expect(find.byKey(const ValueKey('purchase-supplier-of-$_lessor')), findsOneWidget, reason: 'the lessor chosen');
       await tester.tap(find.byKey(const ValueKey('purchase-save')));
@@ -288,7 +295,7 @@ void main() {
       final id = await purchases.saveDraft(
         'ws-1',
         'req-1',
-        PurchaseBillDraft(grossCents: 115000, supplierId: _lessor, description: 'Rent of January', originalDate: DateTime(2027, 1, 2)),
+        oneLineBill(grossCents: 115000, supplierId: _lessor, description: 'Rent of January', originalDate: DateTime(2027, 1, 2)),
       );
       final match = ExpectedBillMatch(purchases, CommitmentCommands(commitments), both.together);
       expect(await match('ws-1', id), isTrue);
@@ -303,7 +310,7 @@ void main() {
       final id = await purchases.saveDraft(
         'ws-1',
         'req-2',
-        const PurchaseBillDraft(grossCents: 100000, supplierId: 'sup-other'),
+        oneLineBill(grossCents: 100000, supplierId: 'sup-other'),
       );
       final match = ExpectedBillMatch(purchases, CommitmentCommands(commitments), [_occ('rent-1', 100000)]);
       expect(await match('ws-1', id), isFalse);

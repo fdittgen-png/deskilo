@@ -20,8 +20,7 @@ class PurchaseCommands {
     PurchaseBillDraft draft,
   ) async {
     if (draft.grossCents <= 0) return null;
-    final tax = draft.taxCents;
-    if (tax != null && (tax < 0 || tax > draft.grossCents)) return null;
+    if (draft.lines.any((l) => l.taxCents != null && (l.taxCents! < 0 || l.taxCents! > l.grossCents))) return null;
     return _repository.saveDraft(workspaceId, requestId, draft);
   }
 

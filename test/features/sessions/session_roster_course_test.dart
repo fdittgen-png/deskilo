@@ -9,7 +9,6 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_session_courses.dart';
-import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
@@ -27,6 +26,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/demo_classes.dart';
 import '../../helpers/mock_providers.dart';
 
 const _phone = Size(390, 844);

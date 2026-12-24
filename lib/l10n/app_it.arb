@@ -9243,6 +9243,7 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureStoreAbsences": "Le sue assenze e richieste di assenza",
   "erasureStoreAccounts": "Fatture e registro — prova contabile, conservata per il periodo di legge; i documenti emessi non vengono riscritti",
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
@@ -9411,6 +9412,7 @@
   },
   "eventLineForSubject": "{line} per {name}",
   "eventLineRepeated": "{line} ×{count}",
+  "eventMemberAbsenceLine": "{person} sarà assente",
   "eventMemberRolesLeft": "{actor} se n'è andato: {roles}. Restano senza questa persona.",
   "eventOpenSource": "Apri il documento di acquisto",
   "eventOutcomeApplied": "Fatto",
@@ -9451,6 +9453,7 @@
       }
     }
   },
+  "eventPurchaseHoldEnded": "La nota di credito {credit} ha tolto il blocco alla fattura {bill}.",
   "eventPurchaseTaxQualified": "{actor} ha indicato l'IVA della fattura {reference}",
   "eventQuotaRequested": "{actor} richiede {halfDays, plural, one{1 mezza giornata extra} other{{halfDays} mezze giornate extra}} per {period}",
   "eventReject": "Rifiuta",
@@ -9610,6 +9613,7 @@
   "@eventTypeMatrixChange": {
     "description": "#982 validation domains: eventTypeMatrixChange"
   },
+  "eventTypeMemberAbsence": "Assenza di un membro",
   "eventTypeMemberJoin": "Nuovo membro",
   "eventTypeMemberRolesLeft": "Ruoli rimasti senza la loro persona",
   "eventTypeMemberStatusChange": "Cambio di adesione",
@@ -9626,6 +9630,7 @@
   },
   "eventTypePriceNegotiation": "Negoziazione di prezzo",
   "eventTypePrivacyIncident": "Incidente sulla privacy",
+  "eventTypePurchaseHoldEnded": "Blocco di una fattura terminato",
   "eventTypePurchaseTaxQualified": "IVA della fattura indicata",
   "eventTypeQuota": "Mezze giornate extra",
   "eventTypeRefund": "Rimborso",
@@ -9698,11 +9703,23 @@
   "@expenseCategoryAdd": {
     "description": "#4512 expense categories: expenseCategoryAdd"
   },
+  "expenseCategoryBadVatRate": "Inserisca un'aliquota tra 0 e 100.",
+  "@expenseCategoryBadVatRate": {
+    "description": "expense categories: a usual VAT rate outside 0 to 100"
+  },
   "expenseCategoryBuiltInMark": "Predefinita",
   "@expenseCategoryBuiltInMark": {
     "description": "#4512 expense categories: expenseCategoryBuiltInMark"
   },
   "expenseCategoryCoffee": "Caffè e cucina",
+  "expenseCategoryDeductible": "Quota detraibile abituale (%), facoltativa",
+  "@expenseCategoryDeductible": {
+    "description": "expense categories: the usual deductible share of an expense category"
+  },
+  "expenseCategoryDeductibleHint": "Quanto di questa IVA l'azienda detrae. Vuoto: tutta.",
+  "@expenseCategoryDeductibleHint": {
+    "description": "expense categories: what the usual deductible share of a category does"
+  },
   "expenseCategoryEditTitle": "Modificare la categoria",
   "@expenseCategoryEditTitle": {
     "description": "#4512 expense categories: expenseCategoryEditTitle"
@@ -9762,6 +9779,14 @@
     "description": "#4512 expense categories: the built-in category scheduled occurrences are filed under"
   },
   "expenseCategorySupplies": "Materiale",
+  "expenseCategoryVatRate": "Aliquota IVA abituale (%), facoltativa",
+  "@expenseCategoryVatRate": {
+    "description": "expense categories: the usual VAT rate of an expense category"
+  },
+  "expenseCategoryVatRateHint": "Compilata su una fattura fornitore archiviata qui. Vuoto: l'aliquota ordinaria dell'azienda.",
+  "@expenseCategoryVatRateHint": {
+    "description": "expense categories: what the usual VAT rate of a category does"
+  },
   "expenseInvalidAmount": "Inserisca un importo maggiore di zero.",
   "expenseInvalidDeductible": "Inserisca una quota tra 0 e 100.",
   "@expenseInvalidDeductible": {
@@ -10043,6 +10068,7 @@
   "exportSheetNamePurchaseOrderReceipts": "Ricevimenti merce",
   "exportSheetNamePurchaseOrderSends": "Invii degli ordini",
   "exportSheetNamePurchaseOrders": "Ordini di acquisto",
+  "exportSheetNamePurchaseSupplierCredits": "Dovuto dai fornitori",
   "exportSheetNameQuotaExtensions": "Estensioni di quota",
   "exportSheetNameRightsRequests": "Richieste privacy",
   "exportSheetNameRoomRentalFees": "Tariffe di affitto",
@@ -10579,6 +10605,8 @@
   "@featureMeetingRoomsTitle": {
     "description": "#2631 meeting rooms: featureMeetingRoomsTitle"
   },
+  "featureMemberAbsencesDesc": "Una persona chiede del tempo libero o segnala un’assenza urgente. Decidono le persone indicate nella regola di convalida. I corsi e gli appuntamenti mostrano chi è assente, e nessun altro sa perché.",
+  "featureMemberAbsencesTitle": "Assenze",
   "featureMemberAccountMenuDesc": "Un membro che non amministra nulla incontra Il mio account invece di Impostazioni — la stessa schermata, che già gli mostra solo il suo account, la sua adesione e le sue preferenze, con il nome che lo dice. Chi ha un ruolo che concede amministrazione conserva Impostazioni e tutto ciò che apre. Questo rinomina una voce; non concede e non toglie nulla.",
   "@featureMemberAccountMenuDesc": {
     "description": "#1598 member account menu: featureMemberAccountMenuDesc"
@@ -21190,16 +21218,65 @@
   "purchaseBankFrom": "Registrata dal movimento bancario del {day}: {amount}",
   "purchaseBankPaidBy": "Pagata con il movimento bancario del {day}: {amount}",
   "purchaseBillCategoryProposed": "Proposta dall'ultima fattura di questo fornitore",
+  "purchaseBillChanged": "Qualcuno ha modificato questa bozza nel frattempo. Non è stato salvato nulla e i Suoi dati sono ancora qui.",
+  "purchaseBillDateMissing": "Questa fattura non ha ancora una data. Le serve la data riportata sul documento prima di poter essere inviata.",
+  "purchaseBillEditTitle": "Modificare la fattura del fornitore",
   "purchaseBillForOrder": "Ordine di acquisto {reference}",
+  "purchaseBillLinesKept": "Le righe inserite da Lei restano accanto a quelle dell’ordine. Rimuova ciò che sarebbe addebitato due volte.",
+  "@purchaseBillLinesKept": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillLoadAgain": "Ricaricare e scartare i miei dati",
+  "purchaseBillMore": "Altro su questa riga",
+  "@purchaseBillMore": {
+    "description": "The form of a supplier's bill"
+  },
   "purchaseBillNoCategory": "Nessuna categoria",
+  "purchaseBillNoDraft": "Questa fattura è stata inviata nel frattempo e non è più una bozza. I Suoi dati non sono stati salvati.",
   "purchaseBillNoOrder": "Nessun ordine",
   "purchaseBillOptional": "{label} (facoltativo)",
   "purchaseBillOrder": "Ordine di acquisto",
   "purchaseBillOrderHint": "L’ordine che questa fattura addebita: i suoi importi vengono ripresi e restano modificabili",
+  "purchaseBillReadFailed": "Non è stato possibile leggere la bozza. Non è stato modificato nulla; riprovi.",
   "purchaseBillSectionAccounting": "Contabilità",
   "purchaseBillSectionAmount": "Importo e imposta",
   "purchaseBillSectionDescription": "Descrizione e articolo",
   "purchaseBillSectionSupplier": "Fornitore e documento",
+  "purchaseBillTaxHelper": "Solo se il documento differisce di un centesimo. Vuoto: calcolata dall’aliquota.",
+  "@purchaseBillTaxHelper": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxRange": "Con questa aliquota l’IVA è compresa tra {low} e {high}.",
+  "@purchaseBillTaxRange": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatLine": "IVA {rate} · {tax} · detraibile {deductible}",
+  "@purchaseBillVatLine": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "tax": {
+        "type": "String"
+      },
+      "deductible": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatUndecided": "Scelga un’aliquota IVA o indichi che non c’è IVA.",
+  "@purchaseBillVatUndecided": {
+    "description": "The form of a supplier's bill"
+  },
   "purchaseCategoryAll": "Tutte le categorie",
   "purchaseCategoryNone": "Nessun acquisto in questa categoria.",
   "purchaseCategoryNotChanged": "La categoria non è stata modificata. Riprova.",
@@ -21736,6 +21813,10 @@
   "purchasesPurposeReview": "Da verificare",
   "@purchasesPurposeReview": {
     "description": "#2576 equipment register: what a purchase line is for"
+  },
+  "purchasesPurposeService": "Servizio acquistato",
+  "@purchasesPurposeService": {
+    "description": "The form of a supplier's bill"
   },
   "purchasesPurposeStock": "Merci per la rivendita",
   "@purchasesPurposeStock": {
@@ -22398,6 +22479,19 @@
   "refStatusPaid": "Pagata",
   "refStatusRefunded": "Rimborsata",
   "refTypeCreditNote": "Nota di credito",
+  "refusalAbsenceAsked": "Sono già stati chiesti altri giorni. Aspetti prima la risposta.",
+  "refusalAbsenceAway": "Questa persona è assente in quel momento. Scelga un altro orario o un’altra persona.",
+  "refusalAbsenceBegun": "Questa assenza è iniziata. La concluda segnalando il rientro.",
+  "refusalAbsenceClassAssigned": "Nel frattempo è stato assegnato un corso a questa persona. Guardi i corsi interessati, poi decida di nuovo.",
+  "refusalAbsenceEarlier": "Scelga un giorno successivo.",
+  "refusalAbsenceNoHours": "Quel giorno non ci sono ore di lavoro, quindi non c’è mezza giornata. Chieda la giornata intera.",
+  "refusalAbsenceNotBegun": "Questa assenza non è iniziata. La ritiri invece.",
+  "refusalAbsenceNotSaved": "L’assenza non è stata salvata.",
+  "refusalAbsenceOver": "Questa assenza è già finita.",
+  "refusalAbsencePast": "Questo periodo è già passato.",
+  "refusalAbsenceSettled": "Questa assenza non si può più modificare così.",
+  "refusalAbsenceShape": "Scelga un motivo e i giorni, dal primo all’ultimo.",
+  "refusalAbsenceUnknown": "Questa assenza non esiste.",
   "refusalAccountingClosed": "Questo collegamento non lo consente più: è stato revocato o ha già inviato documenti. Lo revochi e si colleghi di nuovo. Non è stato salvato nulla.",
   "refusalAccountingExportProfile": "Questo profilo di esportazione non può essere usato: scegliere uno che l’attività conserva, oppure chiedere al titolare di ripristinarlo.",
   "@refusalAccountingExportProfile": {

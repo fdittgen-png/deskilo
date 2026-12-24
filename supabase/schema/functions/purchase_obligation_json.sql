@@ -35,12 +35,18 @@ begin
     'remaining_cents', case when p_ob.state = 'cancelled' then 0
                             else p_ob.amount_cents - v_paid - v_applied end,
     'applied_invoice', v_inv,
+    'credit_notes', case when p_ob.creditor_kind = 'supplier' then coalesce((
+        select jsonb_agg(public.purchase_credit_note_json(n.id) order by n.decided_at, n.id) from public.purchase_documents n
+         where n.workspace_id = p_ob.workspace_id and n.original_document_id = p_ob.purchase_id
+           and n.kind = 'credit_note' and n.state = 'approved'), '[]'::jsonb) else '[]'::jsonb end,
     'allocations', coalesce((select jsonb_agg(jsonb_build_object(
         'id', a.id, 'kind', a.kind, 'amount_cents', a.amount_cents,
         'payment_id', a.payment_id, 'original_allocation_id', a.original_allocation_id,
+        'supplier_credit_id', a.supplier_credit_id,
         'paid_on', coalesce(p.reported_paid_on,
                             (a.created_datetime at time zone 'UTC')::date),
-        'method', case when a.kind in ('offset', 'credit') then a.kind else p.method end,
+        'method', case when a.kind in ('offset', 'credit') then a.kind
+                       when a.credit_document_id is not null then 'credit' else p.method end,
         'reference', case a.kind
                        when 'offset' then (select i.number from public.invoices i
                                             where i.id = a.invoice_id)

@@ -2,19 +2,21 @@
 //
 // The Demo's draft save refuses what the server's save_purchase_draft_v1 refuses before it reads the category, in the
 // server's order and with its words: an unknown purchase, another member's receipt, a supplier bill the caller may not
-// capture, a change of kind, a document no longer a draft and a stale revision, each a bare raise (P0001); a new draft
+// capture, a change of kind, a document no longer a draft and a stale revision, each under a code of its own; a new draft
 // sent with a revision other than 0 is a stale revision too. A bill sent by someone without the right to capture
 // bills is refused for that right first, before an unknown purchase, a stale revision or a debit another bill names.
 // Each case also names a category the business does not offer, so the refusal proves it comes before the category
 // check (DKX01). A refusal changes nothing. A bill saved or
 // refiled under a category keeps the text the server keeps (its label, or its code for a built-in one never renamed),
 // and the Demo's vendor figures group the bill's cost under that text.
-import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/demo/data/vendor_kpi_repository.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+import '../../features/money/purchase_bill_form_kit.dart';
 
 const _ws = 'ws-1';
 const _supplies = 'cat-supplies';
@@ -22,11 +24,12 @@ const _snacks = 'cat-snacks';
 const _nothing = 'cat-nothing';
 
 /// The server's bare refusal: SQLSTATE P0001, its message word for word, no detail.
-Matcher _refused(String message) => throwsA(
+/// A refusal saying [message] under [code]; the ones that name a field say it in their detail.
+Matcher _refused(String message, [String code = DkCode.dkn01]) => throwsA(
   isA<PostgrestException>()
-      .having((e) => e.code, 'code', PgCode.raiseException)
+      .having((e) => e.code, 'code', code)
       .having((e) => e.message, 'message', message)
-      .having((e) => e.details, 'details', isNull),
+      .having((e) => e.details, 'details', code == DkCode.dkg11 ? contains('"field"') : isNull),
 );
 
 void main() {
@@ -50,7 +53,7 @@ void main() {
     int gross = 4200,
     String? sourceBankLineId,
   }) =>
-      PurchaseBillDraft(
+      oneLineBill(
         purchaseId: purchaseId,
         expectedRevision: expectedRevision,
         grossCents: gross,
@@ -75,7 +78,7 @@ void main() {
   test('an unknown purchase is refused before its category, and nothing is added', () async {
     await expectLater(
       purchases.saveDraft(_ws, 'r-1', bill(purchaseId: 'demo-purchase-9', categoryId: _nothing)),
-      _refused('unknown purchase'),
+      _refused('unknown purchase', DkCode.dkg11),
     );
     expect(purchases.documents, isEmpty);
   });
@@ -94,7 +97,7 @@ void main() {
     final held = await saved('r-1', bill(categoryId: _supplies));
     await expectLater(
       purchases.saveDraft(_ws, 'r-2', receipt(purchaseId: held.summary.id, expectedRevision: 1, category: 'nothing')),
-      _refused('the kind of a purchase does not change'),
+      _refused('the kind of a purchase does not change', DkCode.dkg11),
     );
     expect((await purchases.fetchDetail(_ws, held.summary.id)).summary.kind, PurchaseKind.bill);
   });
@@ -105,7 +108,7 @@ void main() {
     // the revision is stale too: the state is read first, as on the server
     await expectLater(
       purchases.saveDraft(_ws, 'r-2', bill(purchaseId: held.summary.id, expectedRevision: 7, categoryId: _nothing)),
-      _refused('only a draft can be edited'),
+      _refused('only a draft can be edited', DkCode.dkd01),
     );
     final after = await purchases.fetchDetail(_ws, held.summary.id);
     expect((after.summary.state, after.summary.grossCents), (PurchaseState.pending, 4200));
@@ -119,7 +122,7 @@ void main() {
         'r-2',
         bill(purchaseId: held.summary.id, expectedRevision: held.revision - 1, categoryId: _nothing, gross: 9900),
       ),
-      _refused('stale revision'),
+      _refused('stale revision', DkCode.dk409),
     );
     final after = await purchases.fetchDetail(_ws, held.summary.id);
     expect((after.revision, after.summary.grossCents), (held.revision, 4200));
@@ -204,11 +207,11 @@ void main() {
   test('a new draft sent with a revision is refused as stale before its category, and nothing is added', () async {
     await expectLater(
       purchases.saveDraft(_ws, 'r-1', bill(expectedRevision: 1, categoryId: _nothing)),
-      _refused('stale revision'),
+      _refused('stale revision', DkCode.dk409),
     );
     await expectLater(
       purchases.saveDraft(_ws, 'r-2', receipt(expectedRevision: 3, category: 'nothing')),
-      _refused('stale revision'),
+      _refused('stale revision', DkCode.dk409),
     );
     expect(purchases.documents, isEmpty);
   });

@@ -43,7 +43,9 @@ void main() {
     final dalia = await reader.engagements(demoStudioSpaceId, 'demo-studio-dalia');
     final employed = dalia.firstWhere((e) => e.kind == EngagementKind.employee);
     final contracted = dalia.firstWhere((e) => e.kind == EngagementKind.contractor);
-    expect(employed.serviceIds, {demoStudioYogaFlowId, demoStudioPilatesMatId, demoStudioCourseServiceId});
+    expect(employed.serviceIds, {
+      demoStudioYogaFlowId, demoStudioPilatesMatId, demoStudioCourseServiceId, 'demo-service-advanced-inversions',
+    });
     expect(contracted.serviceIds, {demoBrightonPrivateLessonId});
     expect(contracted.supplierName, 'Dalia Okafor Coaching');
     final today = DateTime(2026, 12, 21);

@@ -13,8 +13,8 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/action_registry.dart';
-import '../../domain/recording_reference.dart' show guideEntryOf;
-import '../../guide/guide_compiler.dart';
+import '../../domain/page_catalogue.dart' show pageCatalogue;
+import '../../guide/app_guides.dart';
 import '../../guide/guide_session.dart';
 import '../guide_host/guide_step_text.dart' show guideDestinationLabel;
 import '../recorder_labels.dart';
@@ -166,7 +166,7 @@ class _StepTile extends ConsumerWidget {
                             );
                       ref.read(guideSessionProvider.notifier).start(guide);
                       // Of a record page the list opens, where there is one.
-                      final entry = guideEntryOf(step.page!);
+                      final entry = pageCatalogue.entryOf(step.page!);
                       if (entry != null) GoRouter.of(context).go(entry);
                     },
               icon: const Icon(Icons.open_in_new, size: 16),

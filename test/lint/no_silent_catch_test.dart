@@ -132,7 +132,7 @@ const _warnWithoutErrorCeiling = <String, int>{
   'features/money': 12,
   'features/profile': 1,
   'features/reservations': 1,
-  'features/task_recorder': 42,
+  'features/task_recorder': 35,
   'features/workspace': 6,
 };
 
@@ -161,10 +161,10 @@ const _exemptCeiling = <String, int>{
   'features/help': 2,
   'features/mcp': 6,
   'features/me': 9,
-  'features/money': 27, // #4645 the books' writes answer through one helper
+  'features/money': 26, // #4645 the books' writes answer through one helper
   'features/reservations': 8,
   'features/workspace': 32,
-  'packages/deskilo_task_recording': 2,
+  'packages/deskilo_task_recording': 1,
   'packages/deskilo_tax_reference': 2,
 };
 

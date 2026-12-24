@@ -16118,6 +16118,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get erasurePreviewTitle => 'What erasing does here';
 
   @override
+  String get erasureStoreAbsences => 'Your absences and requests for time away';
+
+  @override
   String get erasureStoreAccounts =>
       'Invoices and ledger — accounting evidence, kept for the statutory period; issued documents are not rewritten';
 
@@ -16378,6 +16381,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventMemberAbsenceLine(String person) {
+    return '$person will be away';
+  }
+
+  @override
   String eventMemberRolesLeft(Object actor, Object roles) {
     return '$actor left: $roles. These stay without them.';
   }
@@ -16466,6 +16474,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'other': 'another incident',
     });
     return 'A privacy incident was recorded: $_temp0. $note';
+  }
+
+  @override
+  String eventPurchaseHoldEnded(String credit, String bill) {
+    return 'Credit note $credit ended the hold on bill $bill.';
   }
 
   @override
@@ -16790,6 +16803,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventTypeMatrixChange => 'Permission matrix change';
 
   @override
+  String get eventTypeMemberAbsence => 'Absence of a member';
+
+  @override
   String get eventTypeMemberJoin => 'New member';
 
   @override
@@ -16818,6 +16834,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Privacy incident';
+
+  @override
+  String get eventTypePurchaseHoldEnded => 'Hold on a bill ended';
 
   @override
   String get eventTypePurchaseTaxQualified => 'VAT of a bill stated';
@@ -17014,10 +17033,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseCategoryAdd => 'New category';
 
   @override
+  String get expenseCategoryBadVatRate => 'Enter a rate between 0 and 100.';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Built in';
 
   @override
   String get expenseCategoryCoffee => 'Coffee & kitchen';
+
+  @override
+  String get expenseCategoryDeductible =>
+      'Usual deductible share (%), optional';
+
+  @override
+  String get expenseCategoryDeductibleHint =>
+      'How much of that VAT the business deducts. Empty: all of it.';
 
   @override
   String get expenseCategoryEditTitle => 'Edit the category';
@@ -17072,6 +17102,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expenseCategorySupplies => 'Supplies';
+
+  @override
+  String get expenseCategoryVatRate => 'Usual VAT rate (%), optional';
+
+  @override
+  String get expenseCategoryVatRateHint =>
+      'Filled in on a supplier\'s bill filed here. Empty: the business\'s standard rate.';
 
   @override
   String get expenseInvalidAmount => 'Enter an amount above zero.';
@@ -17734,6 +17771,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportSheetNamePurchaseOrders => 'Purchase orders';
+
+  @override
+  String get exportSheetNamePurchaseSupplierCredits => 'Owed by suppliers';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Quota extensions';
@@ -18700,6 +18740,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureMeetingRoomsTitle => 'Meeting rooms';
+
+  @override
+  String get featureMemberAbsencesDesc =>
+      'A person asks for time off or reports an urgent absence. The people named in the validation rule decide. Classes and appointments show who is away, and nobody else learns why.';
+
+  @override
+  String get featureMemberAbsencesTitle => 'Absences';
 
   @override
   String get featureMemberAccountMenuDesc =>
@@ -38694,12 +38741,37 @@ class AppLocalizationsEn extends AppLocalizations {
       'Proposed from this supplier\'s last bill';
 
   @override
+  String get purchaseBillChanged =>
+      'Somebody changed this draft meanwhile. Nothing was saved, and your entries are still here.';
+
+  @override
+  String get purchaseBillDateMissing =>
+      'This bill has no date yet. It needs the date that stands on the paper before it can be sent.';
+
+  @override
+  String get purchaseBillEditTitle => 'Edit the supplier\'s bill';
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Purchase order $reference';
   }
 
   @override
+  String get purchaseBillLinesKept =>
+      'The lines you typed were kept beside those of the order. Remove what would be charged twice.';
+
+  @override
+  String get purchaseBillLoadAgain => 'Load it again and drop my entries';
+
+  @override
+  String get purchaseBillMore => 'More about this line';
+
+  @override
   String get purchaseBillNoCategory => 'No category';
+
+  @override
+  String get purchaseBillNoDraft =>
+      'This bill was sent meanwhile, so it is no draft any more. What you entered was not saved.';
 
   @override
   String get purchaseBillNoOrder => 'No order';
@@ -38717,6 +38789,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The order this bill charges: its amounts are taken and stay editable';
 
   @override
+  String get purchaseBillReadFailed =>
+      'The draft could not be read. Nothing was changed; try again.';
+
+  @override
   String get purchaseBillSectionAccounting => 'Accounting';
 
   @override
@@ -38727,6 +38803,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseBillSectionSupplier => 'Supplier and document';
+
+  @override
+  String get purchaseBillTaxHelper =>
+      'Only where the paper differs by a cent. Empty: worked out from the rate.';
+
+  @override
+  String purchaseBillTaxRange(String low, String high) {
+    return 'At this rate the VAT is between $low and $high.';
+  }
+
+  @override
+  String purchaseBillVatLine(String rate, String tax, String deductible) {
+    return 'VAT $rate · $tax · deductible $deductible';
+  }
+
+  @override
+  String get purchaseBillVatUndecided => 'Choose a VAT rate, or \"No VAT\".';
 
   @override
   String get purchaseCategoryAll => 'All categories';
@@ -39589,6 +39682,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesPurposeReview => 'Needs review';
+
+  @override
+  String get purchasesPurposeService => 'Service bought';
 
   @override
   String get purchasesPurposeStock => 'Goods for resale';
@@ -40733,6 +40829,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refTypeCreditNote => 'Credit note';
+
+  @override
+  String get refusalAbsenceAsked =>
+      'More days are already asked for. Wait for the answer first.';
+
+  @override
+  String get refusalAbsenceAway =>
+      'This person is away then. Choose another time or another person.';
+
+  @override
+  String get refusalAbsenceBegun =>
+      'This absence has begun. End it by returning.';
+
+  @override
+  String get refusalAbsenceClassAssigned =>
+      'A class was given to this person in the meantime. Look at the classes concerned, then decide again.';
+
+  @override
+  String get refusalAbsenceEarlier => 'Choose a later day.';
+
+  @override
+  String get refusalAbsenceNoHours =>
+      'There are no working hours that day, so it has no half. Ask for the whole day.';
+
+  @override
+  String get refusalAbsenceNotBegun =>
+      'This absence has not begun. Withdraw it instead.';
+
+  @override
+  String get refusalAbsenceNotSaved => 'The absence was not saved.';
+
+  @override
+  String get refusalAbsenceOver => 'This absence is already over.';
+
+  @override
+  String get refusalAbsencePast => 'This time is already over.';
+
+  @override
+  String get refusalAbsenceSettled =>
+      'This absence can no longer be changed that way.';
+
+  @override
+  String get refusalAbsenceShape =>
+      'Choose a reason and the days, from the first to the last.';
+
+  @override
+  String get refusalAbsenceUnknown => 'There is no such absence.';
 
   @override
   String get refusalAccountingClosed =>

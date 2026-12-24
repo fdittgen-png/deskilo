@@ -72,6 +72,7 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.guestParticipation,
       // #3308 — a pass sold to a guest at the desk, beside the visits.
       WorkspaceFeature.guestPasses,
+      WorkspaceFeature.memberAbsences,
     ]),
     WorkspaceSubprocess('physicalAccess', [
       WorkspaceFeature.kioskMode,

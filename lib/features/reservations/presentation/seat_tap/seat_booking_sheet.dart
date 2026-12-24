@@ -154,16 +154,14 @@ Future<void> openSeatBookingSheet(
             ? null
             : (refusal) => _refusalText(l10n, refusal, gate, effective),
         // #1865 — which field was committed, for the task recorder.
-        onFieldCommitted: (field) => recordTaskStep(
-          ref,
-          RecorderActions.changeBookingField,
+        onFieldCommitted: (field) => taskObserver.step(BookingActions.changeBookingField,
           target: field,
         ),
       ),
     ),
   );
   if (choice == null && context.mounted) {
-    recordTaskStep(ref, RecorderActions.cancelReview); // #1865
+    taskObserver.step(BookingActions.cancelReview); // #1865
   }
   if (opensNext && context.mounted) return showReservationDetail(context, ref, next!);
   if (choice == null || !context.mounted) return;

@@ -22,6 +22,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import 'purchase_bill_form_kit.dart';
+
 final _en = AppLocalizationsEn();
 const _ws = 'ws';
 
@@ -55,7 +57,7 @@ Future<_Recording> _bills() async {
   await repo.saveDraft(
     _ws,
     'r-1',
-    PurchaseBillDraft(
+    oneLineBill(
       grossCents: 1200,
       taxCents: 200,
       reference: 'PAPER-1',
@@ -70,7 +72,7 @@ Future<_Recording> _bills() async {
     final saved = await repo.saveDraft(
       _ws,
       id,
-      PurchaseBillDraft(grossCents: 5000, reference: ref, supplierId: 's-1', categoryId: '$_ws-cat-$cat'),
+      oneLineBill(grossCents: 5000, reference: ref, supplierId: 's-1', categoryId: '$_ws-cat-$cat'),
     );
     final i = repo.held.indexWhere((d) => d.summary.id == saved);
     final d = repo.held[i];

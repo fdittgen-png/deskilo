@@ -21,11 +21,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../helpers/class_book.dart';
 import '../../helpers/mock_providers.dart';
 
 const _phone = Size(390, 844);
 const _desk = Size(1440, 900);
-const _class = DemoSessionBooking.demoInversionsId;
+const _class = classOnRequestId;
 const _open = 'demo-join-request-open';
 
 /// The app on [route], with the Demo's book and requests; the person decides requests when [decides].
@@ -38,7 +39,7 @@ Future<({DemoSessionBooking book, DemoSessionJoinRequests requests})> _pump(
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final book = DemoSessionBooking(() => kTestNow);
+  final book = classBook(() => kTestNow);
   late ProviderContainer container;
   final requests = DemoSessionJoinRequests(
     book,

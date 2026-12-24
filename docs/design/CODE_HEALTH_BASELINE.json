@@ -139,7 +139,6 @@
 
       "calendar -> reservations": 6,
 
-      "calendar -> task_recorder": 8,
 
       "calendar -> workspace": 16,
 
@@ -151,7 +150,6 @@
 
       "events -> plan": 2,
 
-      "events -> task_recorder": 4,
 
       "events -> workspace": 22,
 
@@ -167,7 +165,6 @@
 
       "me -> money": 2,
 
-      "me -> task_recorder": 1,
 
       "members -> money": 8,
 
@@ -211,11 +208,10 @@
 
       "reservations -> profile": 1,
 
-      "reservations -> task_recorder": 7,
 
       "reservations -> workspace": 72,
 
-      "task_recorder -> workspace": 6,
+      "task_recorder -> workspace": 5,
 
       "workspace -> auth": 11,
 
@@ -227,9 +223,8 @@
 
       "workspace -> profile": 13,
 
-      "workspace -> reservations": 9,
+      "workspace -> reservations": 9
 
-      "workspace -> task_recorder": 9
     },
     "genericError": {
       "lib/core/trace/guarded.dart": 1,
@@ -861,7 +856,6 @@
     {"id":"lib/features/task_recorder/data/recorder_store.dart#recoverRecordingLog(String id,String text,{RecordingLimits limits})","cog":46,"cyc":38,"len":133,"params":3},
     {"id":"lib/features/task_recorder/export/task_document.dart#buildTaskDocument(TaskRecording r,AppLocalizations l,{TaskDocumentOptions options,RecordingLimits limits,StoryboardPictures? illustrations})","cog":33,"cyc":29,"len":103,"params":5},
     {"id":"lib/features/task_recorder/export/task_export_labels.dart#TaskExportLabels.value(String key,String value)","cog":1,"cyc":32,"len":35,"params":2},
-    {"id":"lib/features/task_recorder/guide/guide_codec.dart#_GuideDecoder._step(Object? raw,String path,{required bool inRecovery})","cog":40,"cyc":44,"len":135,"params":3},
     {"id":"lib/features/task_recorder/package/storyboard_review.dart#StoryboardReview.parse(String text,{StoryboardLimits limits})","cog":21,"cyc":32,"len":86,"params":2},
     {"id":"lib/features/task_recorder/package/task_package.dart#readTaskPackage(Uint8List bytes,{TaskPackageLimits limits,RecordingLimits recordingLimits})","cog":32,"cyc":20,"len":95,"params":3},
     {"id":"lib/features/task_recorder/presentation/recorder_labels.dart#actionLabel(AppLocalizations l10n,String? action)","cog":1,"cyc":39,"len":75,"params":2},
@@ -903,7 +897,7 @@
     {"id":"lib/features/workspace/presentation/widgets/bi_charts.dart#_EvolutionPainter.paint(Canvas canvas,Size size)","cog":48,"cyc":32,"len":136,"params":2},
     {"id":"lib/features/workspace/presentation/widgets/bi_dashboard_content.dart#biDashboardContent({required BiModule module,required BiModuleView view,required BiResult result,required BiSeries series,required BiDashboardExtras extras,required AppLocalizations l10n,required String locale,required DateTime from,required DateTime to,required DateTime now})","cog":0,"cyc":1,"len":24,"params":10},
     {"id":"lib/features/workspace/presentation/widgets/bi_dashboard_content.dart#_DashboardBuilder.new({required this.module,required this.view,required this.result,required this.series,required this.extras,required this.l10n,required this.locale,required this.from,required this.to,required this.now})","cog":0,"cyc":1,"len":18,"params":10},
-{"id":"lib/features/workspace/presentation/widgets/feature_switch_flow.dart#switchWorkspaceFeature(BuildContext context,WidgetRef ref,{required Workspace workspace,required Set<WorkspaceFeature> enabled,required WorkspaceFeature feature,required bool value,required Map<WorkspaceFeature, FeatureAssessment> assessments})","cog":14,"cyc":12,"len":106,"params":7},
+    {"id":"lib/features/workspace/presentation/widgets/feature_switch_flow.dart#switchWorkspaceFeature(BuildContext context,WidgetRef ref,{required Workspace workspace,required Set<WorkspaceFeature> enabled,required WorkspaceFeature feature,required bool value,required Map<WorkspaceFeature, FeatureAssessment> assessments})","cog":14,"cyc":12,"len":104,"params":7},
     {"id":"lib/features/workspace/presentation/widgets/group_info_sheet.dart#_GroupInfoSheet.build(BuildContext context,WidgetRef ref)","cog":34,"cyc":31,"len":173,"params":2},
     {"id":"lib/features/workspace/presentation/widgets/invite_sheet.dart#buildInvitationMessage({required Workspace workspace,required String code,required InviteRole role,required String languageCode,String firstName,String lastName,String phone,bool monospaceCode,BackendEndpoint? target})","cog":6,"cyc":7,"len":53,"params":9},
     {"id":"lib/features/workspace/presentation/widgets/member_note_composer.dart#_MemberNoteComposerState.build(BuildContext context)","cog":22,"cyc":14,"len":157,"params":1},
@@ -926,7 +920,7 @@
     {"id":"packages/deskilo_accounting_interchange/lib/src/saf_t_financial_at.dart#SafTAustriaXml.generalLedger()","cog":80,"cyc":17,"len":104,"params":0},
     {"id":"packages/deskilo_accounting_interchange/lib/src/saf_t_financial_facts.dart#SafTFinancialFacts.check()","cog":26,"cyc":25,"len":72,"params":0},
     {"id":"packages/deskilo_document_model/lib/layout_xml.dart#_writeElement(XmlBuilder b,LayoutElement el)","cog":63,"cyc":25,"len":80,"params":2},
-    {"id":"packages/deskilo_document_pdf/lib/report_flow_page.dart#reportFlowPage({required pw.PageTheme pageTheme,required String documentTitle,required String pageLabel,required pw.BuildListCallback body,required pw.BuildListCallback firstHeader,required pw.BuildListCallback footer,pw.BuildListCallback? continuation,bool numberFirstPage})","cog":2,"cyc":3,"len":29,"params":8},
+    {"id":"packages/deskilo_document_pdf/lib/report_flow_page.dart#reportFlowPage({required pw.PageTheme pageTheme,required String documentTitle,required String pageLabel,required pw.BuildListCallback body,required pw.BuildListCallback firstHeader,required pw.BuildListCallback footer,pw.BuildListCallback? continuation,bool numberFirstPage})","cog":2,"cyc":3,"len":27,"params":8},
     {"id":"packages/deskilo_invoice_model/lib/src/invoice.dart#Invoice.new.fromRow(Map<String, dynamic> row)","cog":8,"cyc":30,"len":64,"params":1},
     {"id":"packages/deskilo_invoice_model/lib/src/invoice_ubl_check.dart#checkEInvoiceReadiness({required Invoice invoice,required InvoiceParty seller,required InvoiceParty buyer,String destination,required InvoiceAccount account,required TaxReferenceSet reference})","cog":25,"cyc":27,"len":50,"params":6},
     {"id":"packages/deskilo_invoice_model/lib/src/place_of_supply.dart#supplyVatCategory({required VatTreatment treatment,required SupplyClass supply,required bool sellerVatRegistered,required String sellerCountry,required String buyerCountry,required String buyerCapacity,bool reverseChargeOn,required TaxReferenceSet reference})","cog":10,"cyc":14,"len":51,"params":8},

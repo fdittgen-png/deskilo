@@ -71,6 +71,7 @@ List<Override> demoPurchasingOverrides(
         // who can decide is read at the decision, so a right given or taken meanwhile counts
         ..decisionFacts = ((workspaceId) => demoDecisionFacts(ref, workspaceId))
         ..onSoleDecision = ((actorId, record) => demoRecordSoleDecision(ref, actorId, record))
+        ..onHoldEnded = ((actorId, payload) => demoRecordHoldEnded(ref, actorId, payload))
         // #4857 -- as the server's policy: all of them for finances or purchases rights, else the viewer's own (all
         // until the viewer is known; the repository is built again once they are)
         ..ownOnlyFor = (() => seesAll || me == null ? null : me)

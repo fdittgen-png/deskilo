@@ -26,6 +26,9 @@ const newQuoteId = 'new';
 const newOrderId = 'new';
 
 abstract final class Routes {
+  /// The task wizard: guides, recordings and tools in one place.
+  static const taskWizard = '/task-wizard';
+
   static const accessories = '/accessories';
   static const accountActivity = '/account-activity';
   static const accountMessages = '/account-messages';

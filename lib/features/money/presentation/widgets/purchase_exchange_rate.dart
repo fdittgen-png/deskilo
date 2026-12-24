@@ -52,7 +52,10 @@ typedef PurchaseCurrencyChoice = ({String? currency, ExchangeRateEntry? rate});
 /// Nothing at all while the feature is off: the bill is in the space's
 /// currency.
 class PurchaseCurrencyFields extends ConsumerStatefulWidget {
-  const PurchaseCurrencyFields({required this.onChanged, super.key});
+  const PurchaseCurrencyFields({required this.onChanged, this.initial = (currency: null, rate: null), super.key});
+
+  /// What a saved bill says.
+  final PurchaseCurrencyChoice initial;
 
   final ValueChanged<PurchaseCurrencyChoice> onChanged;
 
@@ -63,8 +66,8 @@ class PurchaseCurrencyFields extends ConsumerStatefulWidget {
 
 class _PurchaseCurrencyFieldsState
     extends ConsumerState<PurchaseCurrencyFields> {
-  String? _currency;
-  ExchangeRateEntry? _rate;
+  late String? _currency = widget.initial.currency;
+  late ExchangeRateEntry? _rate = widget.initial.rate;
 
   void _emit() => widget.onChanged((
     currency: _currency,
@@ -100,6 +103,7 @@ class _PurchaseCurrencyFieldsState
           _ExchangeRateFields(
             currency: currency,
             spaceCurrency: space,
+            initial: currency == widget.initial.currency ? widget.initial.rate : null,
             // recorder-key-exempt: a data callback; the fields are keyed.
             onChanged: (entry) {
               _rate = entry;

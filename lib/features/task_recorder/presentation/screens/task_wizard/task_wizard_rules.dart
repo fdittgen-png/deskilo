@@ -6,7 +6,7 @@ import 'dart:convert';
 import 'package:deskilo_task_recording/task_guide.dart';
 
 import '../../../../../core/trace/trace_logger.dart';
-import '../../../guide/guide_codec.dart';
+import '../../../guide/app_guides.dart';
 
 /// The guide a task file holds, or null: not UTF-8, not a guide file, or a guide that does not decode.
 TaskGuide? guideInTaskFile(List<int> bytes) {

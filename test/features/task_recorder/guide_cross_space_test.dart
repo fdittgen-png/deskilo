@@ -3,7 +3,7 @@
 // Guide links cross Me and Workspace, restore the right tab and highlight the referenced control without completing work.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
-import 'package:deskilo/features/task_recorder/guide/guide_runner.dart';
+import 'package:deskilo/features/task_recorder/guide/app_guides.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';

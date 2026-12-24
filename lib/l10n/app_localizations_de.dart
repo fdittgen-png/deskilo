@@ -16289,6 +16289,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get erasurePreviewTitle => 'Was die Löschung hier bewirkt';
 
   @override
+  String get erasureStoreAbsences =>
+      'Ihre Abwesenheiten und Anträge auf freie Zeit';
+
+  @override
   String get erasureStoreAccounts =>
       'Rechnungen und Buchungen — Buchhaltungsbelege, für die gesetzliche Frist aufbewahrt; ausgestellte Dokumente werden nicht geändert';
 
@@ -16550,6 +16554,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventMemberAbsenceLine(String person) {
+    return '$person ist nicht da';
+  }
+
+  @override
   String eventMemberRolesLeft(Object actor, Object roles) {
     return '$actor ist gegangen: $roles. Diese bleiben ohne die Person.';
   }
@@ -16638,6 +16647,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'other': 'ein anderer Vorfall',
     });
     return 'Ein Datenschutzvorfall wurde erfasst: $_temp0. $note';
+  }
+
+  @override
+  String eventPurchaseHoldEnded(String credit, String bill) {
+    return 'Die Gutschrift $credit hat die Zurückhaltung der Rechnung $bill beendet.';
   }
 
   @override
@@ -16972,6 +16986,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eventTypeMatrixChange => 'Änderung der Berechtigungsmatrix';
 
   @override
+  String get eventTypeMemberAbsence => 'Abwesenheit eines Mitglieds';
+
+  @override
   String get eventTypeMemberJoin => 'Neues Mitglied';
 
   @override
@@ -17001,6 +17018,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Datenschutzvorfall';
+
+  @override
+  String get eventTypePurchaseHoldEnded =>
+      'Zurückhaltung einer Rechnung beendet';
 
   @override
   String get eventTypePurchaseTaxQualified =>
@@ -17199,10 +17220,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expenseCategoryAdd => 'Neue Kategorie';
 
   @override
+  String get expenseCategoryBadVatRate =>
+      'Geben Sie einen Satz zwischen 0 und 100 ein.';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Vorgegeben';
 
   @override
   String get expenseCategoryCoffee => 'Kaffee & Küche';
+
+  @override
+  String get expenseCategoryDeductible =>
+      'Üblicher abziehbarer Anteil (%), optional';
+
+  @override
+  String get expenseCategoryDeductibleHint =>
+      'Wie viel dieser USt das Unternehmen abzieht. Leer: alles.';
 
   @override
   String get expenseCategoryEditTitle => 'Kategorie bearbeiten';
@@ -17258,6 +17291,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expenseCategorySupplies => 'Verbrauchsmaterial';
+
+  @override
+  String get expenseCategoryVatRate => 'Üblicher USt-Satz (%), optional';
+
+  @override
+  String get expenseCategoryVatRateHint =>
+      'Wird auf einer hier abgelegten Lieferantenrechnung eingetragen. Leer: der Regelsatz des Unternehmens.';
 
   @override
   String get expenseInvalidAmount => 'Geben Sie einen Betrag über null ein.';
@@ -17926,6 +17966,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exportSheetNamePurchaseOrders => 'Bestellungen';
+
+  @override
+  String get exportSheetNamePurchaseSupplierCredits =>
+      'Von Lieferanten geschuldet';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Kontingenterweiterungen';
@@ -18895,6 +18939,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureMeetingRoomsTitle => 'Besprechungsräume';
+
+  @override
+  String get featureMemberAbsencesDesc =>
+      'Eine Person bittet um freie Zeit oder meldet eine dringende Abwesenheit. Wer in der Prüfregel genannt ist, entscheidet. Kurse und Termine zeigen, wer nicht da ist, und sonst erfährt niemand den Grund.';
+
+  @override
+  String get featureMemberAbsencesTitle => 'Abwesenheiten';
 
   @override
   String get featureMemberAccountMenuDesc =>
@@ -39087,12 +39138,37 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vorgeschlagen aus der letzten Rechnung dieses Lieferanten';
 
   @override
+  String get purchaseBillChanged =>
+      'Dieser Entwurf wurde inzwischen von jemandem geändert. Es wurde nichts gespeichert, und Ihre Eingaben sind noch da.';
+
+  @override
+  String get purchaseBillDateMissing =>
+      'Diese Rechnung hat noch kein Datum. Sie braucht das Datum, das auf dem Papier steht, bevor sie gesendet werden kann.';
+
+  @override
+  String get purchaseBillEditTitle => 'Lieferantenrechnung bearbeiten';
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Bestellung $reference';
   }
 
   @override
+  String get purchaseBillLinesKept =>
+      'Ihre eingegebenen Zeilen stehen weiter neben denen der Bestellung. Entfernen Sie, was doppelt berechnet würde.';
+
+  @override
+  String get purchaseBillLoadAgain => 'Neu laden und meine Eingaben verwerfen';
+
+  @override
+  String get purchaseBillMore => 'Mehr zu dieser Zeile';
+
+  @override
   String get purchaseBillNoCategory => 'Keine Kategorie';
+
+  @override
+  String get purchaseBillNoDraft =>
+      'Diese Rechnung wurde inzwischen eingereicht und ist kein Entwurf mehr. Ihre Eingaben wurden nicht gespeichert.';
 
   @override
   String get purchaseBillNoOrder => 'Keine Bestellung';
@@ -39110,6 +39186,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Bestellung, die diese Rechnung abrechnet: ihre Beträge werden übernommen und bleiben änderbar';
 
   @override
+  String get purchaseBillReadFailed =>
+      'Der Entwurf konnte nicht gelesen werden. Es wurde nichts geändert; versuchen Sie es noch einmal.';
+
+  @override
   String get purchaseBillSectionAccounting => 'Buchhaltung';
 
   @override
@@ -39120,6 +39200,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchaseBillSectionSupplier => 'Lieferant und Beleg';
+
+  @override
+  String get purchaseBillTaxHelper =>
+      'Nur, wenn der Beleg um einen Cent abweicht. Leer: aus dem Satz berechnet.';
+
+  @override
+  String purchaseBillTaxRange(String low, String high) {
+    return 'Bei diesem Satz liegt die Steuer zwischen $low und $high.';
+  }
+
+  @override
+  String purchaseBillVatLine(String rate, String tax, String deductible) {
+    return 'USt. $rate · $tax · abziehbar $deductible';
+  }
+
+  @override
+  String get purchaseBillVatUndecided =>
+      'Wählen Sie einen Steuersatz oder „Keine USt.“.';
 
   @override
   String get purchaseCategoryAll => 'Alle Kategorien';
@@ -39987,6 +40085,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesPurposeReview => 'Zu prüfen';
+
+  @override
+  String get purchasesPurposeService => 'Eingekaufte Dienstleistung';
 
   @override
   String get purchasesPurposeStock => 'Handelsware zum Weiterverkauf';
@@ -41148,6 +41249,54 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get refTypeCreditNote => 'Gutschrift';
+
+  @override
+  String get refusalAbsenceAsked =>
+      'Es sind schon weitere Tage angefragt. Warten Sie zuerst die Antwort ab.';
+
+  @override
+  String get refusalAbsenceAway =>
+      'Diese Person ist dann nicht da. Wählen Sie eine andere Zeit oder eine andere Person.';
+
+  @override
+  String get refusalAbsenceBegun =>
+      'Diese Abwesenheit hat begonnen. Beenden Sie sie mit der Rückkehr.';
+
+  @override
+  String get refusalAbsenceClassAssigned =>
+      'Dieser Person wurde inzwischen ein Kurs zugeteilt. Sehen Sie sich die betroffenen Kurse an und entscheiden Sie dann erneut.';
+
+  @override
+  String get refusalAbsenceEarlier => 'Wählen Sie einen späteren Tag.';
+
+  @override
+  String get refusalAbsenceNoHours =>
+      'An diesem Tag gibt es keine Arbeitszeit, also auch keinen halben Tag. Bitten Sie um den ganzen Tag.';
+
+  @override
+  String get refusalAbsenceNotBegun =>
+      'Diese Abwesenheit hat noch nicht begonnen. Ziehen Sie sie stattdessen zurück.';
+
+  @override
+  String get refusalAbsenceNotSaved =>
+      'Die Abwesenheit wurde nicht gespeichert.';
+
+  @override
+  String get refusalAbsenceOver => 'Diese Abwesenheit ist schon vorbei.';
+
+  @override
+  String get refusalAbsencePast => 'Diese Zeit ist schon vorbei.';
+
+  @override
+  String get refusalAbsenceSettled =>
+      'Diese Abwesenheit lässt sich so nicht mehr ändern.';
+
+  @override
+  String get refusalAbsenceShape =>
+      'Wählen Sie einen Grund und die Tage, vom ersten bis zum letzten.';
+
+  @override
+  String get refusalAbsenceUnknown => 'Diese Abwesenheit gibt es nicht.';
 
   @override
   String get refusalAccountingClosed =>

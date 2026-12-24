@@ -7,37 +7,31 @@
 
 
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/observe/chosen_values.dart';
+import '../../../../core/observe/task_observer.dart';
 import '../../../../core/time/workspace_time.dart';
-import '../../../task_recorder/application/booking_observation.dart'
-    show dateRelation, dayValues, periodOf, periodValues, resourceValues;
-import '../../../task_recorder/domain/action_registry.dart'
-    show RecorderActions;
-import '../../../task_recorder/presentation/recorder_seam.dart';
+import '../../domain/booking_tasks.dart';
 
+/// Reports what a person does on the page where places are reserved.
 class ReserveHubRecorder {
-  const ReserveHubRecorder(this._ref);
-
-  final WidgetRef _ref;
+  const ReserveHubRecorder();
 
   /// The form was entered.
-  void openedReserve() => recordTaskStep(_ref, RecorderActions.openReserve);
+  void openedReserve() => taskObserver.step(BookingActions.openReserve);
 
   /// The view switched to [mode] (`plan`, `list`, `day`, `week`, `month`).
-  void switchedView(String mode) => recordTaskStep(
-      _ref, RecorderActions.switchView,
+  void switchedView(String mode) => taskObserver.step(BookingActions.switchView,
       payload: {'view_mode': mode});
 
   /// The browsed day moved to [day].
   void selectedDate(DateTime day, DateTime today) =>
-      recordTaskStep(_ref, RecorderActions.selectDate,
+      taskObserver.step(BookingActions.selectDate,
           payload: {'date_relation': dateRelation(day, today)},
           values: dayValues(day));
 
   /// A canonical window (Morning, Afternoon, Full day, a chip) was picked.
-  void selectedPeriod(DateTime start, DateTime end) => recordTaskStep(
-      _ref, RecorderActions.selectPeriod,
+  void selectedPeriod(DateTime start, DateTime end) => taskObserver.step(BookingActions.selectPeriod,
       payload: {
         'period': periodOf(
             startHour: WorkspaceTime.wall(start).hour,
@@ -46,15 +40,14 @@ class ReserveHubRecorder {
       values: periodValues(start, end));
 
   /// A hand-picked from→to window.
-  void selectedCustomPeriod(DateTime from, DateTime to) => recordTaskStep(
-      _ref, RecorderActions.selectPeriod,
+  void selectedCustomPeriod(DateTime from, DateTime to) => taskObserver.step(BookingActions.selectPeriod,
       payload: const {'period': 'custom'}, values: periodValues(from, to));
 
-  void selectedLevel() => recordTaskStep(_ref, RecorderActions.selectLevel);
+  void selectedLevel() => taskObserver.step(BookingActions.selectLevel);
 
   /// A seat was tapped in the [mode] view (`plan` or `list`).
   void selectedSeat(String mode, String seatName) =>
-      recordTaskStep(_ref, RecorderActions.selectResource,
+      taskObserver.step(BookingActions.selectResource,
           payload: {'view_mode': mode, 'resource_kind': 'desk'},
           values: resourceValues(seatName));
 }

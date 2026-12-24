@@ -196,7 +196,7 @@ class ReserveHubHeader extends ConsumerWidget {
         view: host.view,
         onChanged: (view) {
           host.showView(view);
-          ReserveHubRecorder(ref).switchedView(view.name); // #1881
+          const ReserveHubRecorder().switchedView(view.name); // #1881
         },
         onGetStarted: gettingStartedReopen(ref, guidanceKey),
         // #3068 — the legend, with the other plan controls.
@@ -230,7 +230,7 @@ class ReserveHubHeader extends ConsumerWidget {
           icon: Icon(seatList ? Icons.map_outlined : Icons.view_list_outlined),
           onPressed: () {
             host.showView(seatList ? ReserveView.plan : ReserveView.list);
-            ReserveHubRecorder(ref)
+            const ReserveHubRecorder()
                 .switchedView(seatList ? 'list' : 'plan'); // #1865
           },
         ),
@@ -282,7 +282,7 @@ class ReserveHubHeader extends ConsumerWidget {
             isSelected: (w) => window.start == w.start && window.end == w.end,
             onPickWindow: (w) {
               actions.pickWindow(w);
-              ReserveHubRecorder(ref).selectedPeriod(w.start, w.end); // #1865
+              const ReserveHubRecorder().selectedPeriod(w.start, w.end); // #1865
             },
             from: window.start,
             to: window.end,

@@ -55,7 +55,7 @@ Map<String, Object?> _data({int lines = 1}) => {
   'workspace_address': '4 avenue de Castelnau, 34120 Pézenas',
   'number': 'INV-2026-0050',
   'member': 'Smith & Sons <SASU>',
-  'client_address': '209 rue Jean Bart\n31670 LABÈGE',
+  'client_address': '12 rue des Exemples\n34500 BÉZIERS',
   'lines': [
     for (var i = 0; i < lines; i++)
       {'label': 'Participation 100 % — $i', 'amount': '100,00 €'},
@@ -145,8 +145,8 @@ void main() {
       // Full name + two address lines → three rows, the first at 45 mm.
       final named = await windowRows({
         ..._data(),
-        'member': 'Guilhem',
-        'client_name': 'Guilhem MARTIN',
+        'member': 'Gaspard',
+        'client_name': 'Gaspard MOREAU',
       });
       expect(named, hasLength(3), reason: 'name, street, locality: $named');
       // Ink is measured at the baseline: the first line's sits ~3.5 mm

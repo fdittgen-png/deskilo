@@ -32,6 +32,9 @@ enum LayoutError {
 
   /// The Liquid pass produced text that is no longer XML.
   liquid,
+
+  /// An element no page can hold and that cannot be divided.
+  tooTall,
 }
 
 class LayoutException implements Exception {
