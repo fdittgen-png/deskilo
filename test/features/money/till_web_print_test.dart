@@ -13,20 +13,26 @@ import 'package:deskilo/core/demo/data/demo_receipt_printer.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/demo_receipt_printer_overrides.dart';
 import 'package:deskilo/core/files/pdf_print.dart';
+import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/till_day.dart';
 import 'package:deskilo/features/money/domain/till_printer_settings.dart';
 import 'package:deskilo/features/money/presentation/counter_receipt_view.dart';
+import 'package:deskilo/features/money/presentation/design_fallbacks.dart';
 import 'package:deskilo/features/money/presentation/till_drawer/day_report_print.dart';
 import 'package:deskilo/features/money/presentation/till_print_panel.dart';
 import 'package:deskilo/features/money/presentation/till_session.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/till_printer_providers.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/pdf_text.dart';
 import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
@@ -85,8 +91,10 @@ List<Override> _web(
   DemoReceiptPrinter printer, {
   int paperMm = 58,
   bool web = true,
+  List<Override> more = const [],
 }) => [
   ...standardTestOverrides(),
+  ...more,
   tillPortProvider.overrideWithValue(till),
   tillPrinterOnProvider.overrideWithValue(true),
   // a browser names no printer: only the roll's width is set
@@ -156,7 +164,65 @@ const _day = DayReport(
   paidOutMinor: 0,
 );
 
+/// The till's documents designed as [layout] by the business, the design
+/// switched on.
+List<Override> _designed(String layout) => [
+  enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.invoicePdfTemplate}),
+  invoicePdfTemplateProvider.overrideWith(
+    (ref) async => InvoicePdfTemplate(layouts: {'till_receipt': layout, 'till_day_report': layout}),
+  ),
+];
+
 void main() {
+  group('a design of the till that is the business\'s own', () {
+    setUp(designFallbacks.take);
+    const size = Size(1024, 768);
+
+    testWidgets('and is refused: the roll\'s default is printed and it is reported', (tester) async {
+      final dialog = _Dialog();
+      final host = await _pump(tester, size, _web(DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20), dialog,
+          DemoReceiptPrinter(), more: _designed('<report-layout><body><nosuch/></body></report-layout>')));
+      host.value = const DayReportPrintButton(report: _day, currency: 'EUR');
+      await _settle(tester);
+      await _print(tester, const ValueKey('day-report-print'), dialog, 1);
+      expect(_widthMm(dialog.pages.single.bytes), closeTo(58, 0.1), reason: 'the roll the setting names');
+      expect(pdfPageLines(dialog.pages.single.bytes).join(), contains('Z-0007'));
+      expect(find.text(_en.tillPrinted), findsOneWidget);
+      expect(designFallbacks.take(), isTrue);
+    });
+
+    testWidgets('and is sound: it is printed and nothing is reported', (tester) async {
+      final dialog = _Dialog();
+      final host = await _pump(tester, size, _web(DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20), dialog,
+          DemoReceiptPrinter(),
+          more: _designed('<report-layout page="Roll58"><body><text>Our own roll</text></body></report-layout>')));
+      host.value = const DayReportPrintButton(report: _day, currency: 'EUR');
+      await _settle(tester);
+      await _print(tester, const ValueKey('day-report-print'), dialog, 1);
+      expect(pdfPageLines(dialog.pages.single.bytes).join(), contains('Our own roll'));
+      expect(designFallbacks.take(), isFalse);
+    });
+
+    testWidgets('and is refused like the default: it is said that nothing was printed', (tester) async {
+      // no font, no document: neither design can be drawn
+      tester.binding.defaultBinaryMessenger.setMockMessageHandler('flutter/assets', (_) async => null);
+      addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMessageHandler('flutter/assets', null));
+      final dialog = _Dialog();
+      final host = await _pump(tester, size, _web(DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20), dialog,
+          DemoReceiptPrinter(), more: _designed('<report-layout><body><nosuch/></body></report-layout>')));
+      host.value = const DayReportPrintButton(report: _day, currency: 'EUR');
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('day-report-print')));
+      for (var i = 0; i < 50; i++) {
+        await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      expect(dialog.asked, 0);
+      expect(find.text(_en.tillDayReportNotPrinted), findsOneWidget);
+      expect(designFallbacks.take(), isFalse, reason: 'no other design was used');
+    });
+  });
+
   for (final size in const [Size(1024, 768), Size(1440, 900)]) {
     final at = '${size.width.toInt()}';
 

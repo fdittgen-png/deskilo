@@ -25,6 +25,7 @@ import '../domain/till_printer_settings.dart';
 import '../domain/till_report_data.dart';
 import '../providers/money_providers.dart';
 import '../providers/till_providers.dart' show tillCustomersProvider;
+import 'design_fallbacks.dart';
 import 'invoice_documents.dart';
 import 'report_layout_actions.dart';
 import 'till_drawer/day_report_view.dart' show dayTenderName;
@@ -36,25 +37,30 @@ Paper tillRollOf(TillPrinterSettings settings) =>
     settings.paperMm >= 80 ? Paper.roll80 : Paper.roll58;
 
 /// Opens the print dialog on the till's document [kindId] (`till_receipt` or `till_day_report`) saying [receipt], on
-/// the roll [settings] names. Throws when the document could not be made, so the caller says it was not printed.
+/// the roll [settings] names. A design of the business's own that is refused is reported and the roll's default printed;
+/// throws when that could not be made either, so the caller says it was not printed.
 Future<void> printTillDocument(
   WidgetRef ref, {
   required String kindId,
   required ReceiptPrint receipt,
   required TillPrinterSettings settings,
 }) async {
-  final xml = resolveTillLayoutXml(
-    await _designOf(ref),
-    kindId,
-    roll: tillRollOf(settings),
-  )!;
-  final bytes = await tryLayoutPdf(
-    layoutXml: xml,
+  final roll = tillRollOf(settings);
+  final template = await _designOf(ref);
+  final xml = resolveTillLayoutXml(template, kindId, roll: roll)!;
+  Future<Uint8List?> printed(String layoutXml) => tryLayoutPdf(
+    layoutXml: layoutXml,
     data: tillReportData(receipt),
     what: kindId,
     print: LayoutPrint(documentTitle: receipt.title, pageLabel: ''),
     font: (asset) async => pw.Font.ttf(await rootBundle.load(asset)),
   );
+  var bytes = await printed(xml);
+  if (bytes == null && template.ownsLayout(xml)) {
+    bytes = await printed(defaultTillLayoutXml(kindId, paper: roll));
+    // said only of a paper that came out: without one the caller says that nothing was printed
+    if (bytes != null) designFallbacks.add();
+  }
   if (bytes == null) throw StateError('the $kindId PDF could not be made');
   await ref.read(pdfPrinterProvider)(bytes, name: receipt.title);
 }

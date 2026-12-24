@@ -8,6 +8,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:deskilo_document_model/layout_units.dart' show LayoutException;
 import 'package:deskilo_document_model/paper.dart';
 import 'package:deskilo_document_pdf/named_drawing.dart' show NamedDrawing;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -242,6 +243,9 @@ Future<({List<int> bytes, String fileName})> buildInvoicePdfFile(
   return pdfPageCount(coded.bytes) > pdfPageCount(plain.bytes) ? plain : coded;
 });
 
+/// The invoice's file, with the payment [code] when it is given one. Its own
+/// design never holds it back: one that is refused is reported to the person,
+/// and the built-in sheet stands behind it.
 Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   BuildContext context,
   Invoice invoice,
@@ -384,8 +388,18 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   }
   final report = renderReportBands(bands: bands, data: withOwnerTexts(reportData, template.texts));
   if (report == null && bands.hasBands) designFallbacks.add();
-  final bytes = await buildInvoicePdf(printedWith(report, await reportImagesOf(report, options.reportImage)));
-  return (bytes: bytes, fileName: '$stem.pdf');
+  final request = printedWith(report, await reportImagesOf(report, options.reportImage));
+  try {
+    return (bytes: await buildInvoicePdf(request), fileName: '$stem.pdf');
+  } on LayoutException catch (e, st) {
+    // Only the own bands can be too tall for the page; the built-in sheet
+    // breaks where it has to, so the invoice comes out on that.
+    if (report == null) rethrow;
+    traceRefusedDesign('report bands for ${invoice.number.isEmpty ? stem : invoice.number}', e, st,
+        instead: 'printing the built-in sheet');
+    designFallbacks.add();
+    return (bytes: await buildInvoicePdf(printedWith(null)), fileName: '$stem.pdf');
+  }
 }
 
 /// The name of an invoice's file, without its ending. A proforma is named after what it covers — it has no number to be
