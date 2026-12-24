@@ -151,18 +151,19 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
             label: l10n.orderRestClose,
             onSelected: () => unawaited(_closeRest(workspaceId, order, inForce.revision)),
           ),
-        // a closed order holds what was delivered and is not changed again
-        if (order.closed == null)
+        // a closed order holds what was delivered: it is neither changed nor cancelled again
+        if (order.closed == null) ...[
           PageMoreEntry(
             key: const ValueKey('order-amend'),
             label: l10n.quoteAmend,
             onSelected: () => unawaited(_run(workspaceId, (c) => c.amend(workspaceId, order.id))),
           ),
-        PageMoreEntry(
-          key: const ValueKey('order-cancel'),
-          label: l10n.orderCancelAction,
-          onSelected: () => unawaited(_cancel(workspaceId, order)),
-        ),
+          PageMoreEntry(
+            key: const ValueKey('order-cancel'),
+            label: l10n.orderCancelAction,
+            onSelected: () => unawaited(_cancel(workspaceId, order)),
+          ),
+        ],
       ],
     ];
   }

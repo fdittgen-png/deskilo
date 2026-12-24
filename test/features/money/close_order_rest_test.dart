@@ -399,6 +399,10 @@ void main() {
       expect((await orders.orderById(_ws, 'order-1')).closed?.reason, 'Discontinued');
       expect(find.text(_en.orderRestClosedDelivered('6', '8')), findsWidgets);
       expect(find.byKey(const ValueKey('order-closed-reason')), findsOneWidget);
+      // neither changed nor cancelled afterwards: the server would refuse both
+      if (find.byKey(const ValueKey('order-more')).evaluate().isNotEmpty) await _tap(tester, const ValueKey('order-more'));
+      expect(find.byKey(const ValueKey('order-amend')), findsNothing);
+      expect(find.byKey(const ValueKey('order-cancel')), findsNothing);
       expect(tester.takeException(), isNull);
 
       await _openSales(tester, orders, size, list: true);
