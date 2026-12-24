@@ -97,7 +97,11 @@ class AskedPartyLink {
     required this.subject,
     required this.state,
     required this.requestedAt,
+    this.match,
   });
+
+  /// The own record that carries the asking business's tax number, for whoever manages those records.
+  final LinkMatch? match;
 
   final String id;
   final PartyLinkKind kind;
@@ -133,7 +137,12 @@ abstract class PartyLinkRepository {
   Future<PartyLink> request(String workspaceId, PartyLinkKind kind, String subjectId, String code, String requestId);
 
   /// An admin of the business asked confirms or refuses.
-  Future<void> decide(String linkId, {required bool accept});
+  /// [mirror] is the opposite direction, confirmed with the same decision.
+  Future<MirrorOutcome> decide(
+    String linkId, {
+    required bool accept,
+    MirrorChoice mirror = const MirrorChoice.none(),
+  });
 
   /// Either side ends a link.
   Future<void> revoke(String linkId);
