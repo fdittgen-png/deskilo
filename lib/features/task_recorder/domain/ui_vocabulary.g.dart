@@ -4968,6 +4968,7 @@ const Set<String> uiKeys = {
   'report-images-bring-to-print',
   'report-images-print-size',
   'report-images-retry',
+  'report-layout',
   'report-layout-engine-chip',
   'report-layout-export',
   'report-layout-import',

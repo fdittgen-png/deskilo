@@ -138,7 +138,7 @@ Future<UnprintableDesign?> _printed(DesignTrial trial, Future<Object?> Function(
     return UnprintableDesign(kind: trial.kind, lang: trial.lang, refusal: e);
   } on Object catch (e, st) {
     // The type alone: the text of an error may quote what the document says.
-    TraceLogger.instance.warn('money', 'the trial of ${trial.kind.id} could not be printed (${e.runtimeType})', stackTrace: st);
+    TraceLogger.instance.warn('money', 'the trial of ${trial.kind.id} could not be printed', error: e.runtimeType, stackTrace: st);
     return UnprintableDesign(kind: trial.kind, lang: trial.lang);
   }
 }
@@ -169,7 +169,7 @@ LayoutException? _fillRefusalOf(String source, Map<String, Object?> data) {
     traceRefusedDesign('the trial of a band', e, st, instead: 'saying why');
     return e;
   } on Object catch (e, st) {
-    TraceLogger.instance.warn('money', 'the trial of a band could not be filled (${e.runtimeType})', stackTrace: st);
+    TraceLogger.instance.warn('money', 'the trial of a band could not be filled', error: e.runtimeType, stackTrace: st);
     return LayoutException(LayoutError.liquid, '$e', place: brokenTagOf(source, data), cause: e, stackTrace: st);
   }
 }
