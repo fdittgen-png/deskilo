@@ -10,6 +10,7 @@ import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_absences.dart';
 import 'package:deskilo/core/demo/data/demo_class_week.dart';
+import 'package:deskilo/core/demo/data/demo_me_calendar.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
@@ -19,6 +20,7 @@ import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
+import 'package:deskilo/features/me/domain/me_calendar.dart';
 import 'package:deskilo/features/sessions/data/in_memory_member_absences.dart';
 import 'package:deskilo/features/sessions/domain/member_absences.dart';
 import 'package:deskilo/features/sessions/domain/session_change_set.dart';
@@ -68,10 +70,15 @@ class _Studio {
   List<Override> as(String memberId, [Set<WorkspacePermission>? rights]) {
     final people = fixture.space(DemoSpaceKey.studio).workspaces;
     final everybody = [people.myMember, ...people.otherMembers];
-    people.myMember = everybody.singleWhere((m) => m.id == memberId);
+    // the account signed in is that of whoever looks, and of nobody else
+    final account = fixture.profiles.myUserId;
+    people.myMember = everybody.singleWhere((m) => m.id == memberId).copyWith(userId: account);
     people.otherMembers
       ..clear()
-      ..addAll(everybody.where((m) => m.id != memberId));
+      ..addAll([
+        for (final m in everybody)
+          if (m.id != memberId) m.userId == account ? m.copyWith(userId: 'account-${m.id}') : m,
+      ]);
     fixture.actor.memberId = memberId;
     fixture.workspaces.extraMyMemberships
       ..removeWhere((m) => m.workspaceId == demoStudioSpaceId)
@@ -268,7 +275,6 @@ void main() {
 
       // Ada finds the half day in the week of the sessions, and nothing to settle
       var c = await studio.open(tester, _ada, Routes.sessionRoster);
-      printOnFailure(_words(tester).toSet().join(' | '));
       expect(_key('absence-week'), findsOneWidget);
       expect(find.textContaining('Dalia Okafor'), findsWidgets);
       _noReason(tester, 'the week of Ada');
@@ -318,6 +324,13 @@ void main() {
       _noReason(tester, 'what needs Ada');
       final before = await open();
       expect(before, greaterThan(2));
+      final entry = find.textContaining('$before sessions have no teacher after an absence');
+      // on a phone the entry is further down the list
+      for (var n = 0; n < 20 && entry.evaluate().isEmpty; n++) {
+        await tester.drag(find.byType(ListView).last, const Offset(0, -200), warnIfMissed: false);
+        await tester.pumpAndSettle();
+      }
+      expect(entry, findsOneWidget);
       String of(TouchedSession s) => c.read(eventsProvider).value!.singleWhere((e) =>
           e.type == EventType.sessionSubstitute && e.isPending && e.payload['session_id'] == s.sessionId).id;
       await go(tester, c, Routes.events);
@@ -334,10 +347,10 @@ void main() {
 
       // nobody else gives the class: she calls the date off, on the planner's own timetable
       final timetable = studio.week.timetable;
-      final entry = (await timetable.entries(demoStudioSpaceId))
+      final weekly = (await timetable.entries(demoStudioSpaceId))
           .singleWhere((e) => e.serviceId == demoStudioYogaFlowId && e.weekday == studio.day().weekday);
-      await timetable.saveDate(demoStudioSpaceId, entry.id,
-          expectedRevision: entry.revision, recurrenceDate: studio.day(), change: const DateCancelled());
+      await timetable.saveDate(demoStudioSpaceId, weekly.id,
+          expectedRevision: weekly.revision, recurrenceDate: studio.day(), change: const DateCancelled());
       c.invalidate(absenceSessionsProvider);
       await tester.pumpAndSettle();
       expect(await open(), before - 1);
@@ -382,12 +395,19 @@ void main() {
         await expectLater(c.read(memberAbsencePortProvider).kind(demoStudioSpaceId, absenceId: sick.id), throwsA(isA<PostgrestException>()));
       }
 
-      // Dalia's own day has no class either; she is back, and nothing needs Ada any more
+      // Me agrees with her roster: the class is gone from her calendar. She is back, and nothing needs Ada any more
       c = await studio.open(tester, demoStudioDaliaMemberId, Routes.myAbsences);
       expect(await roster(mine: true), isNot(contains(flow.sessionId)));
+      final mine = await DemoMeCalendarRepository(studio.fixture, studio.fixture.stores.home.billingAccess)
+          .page(studio.now, studio.now.add(const Duration(days: 8)));
+      final teaching = [for (final i in mine.items) if (i.kind == MeCalendarKind.teaching) i.id];
+      expect(teaching, isNotEmpty);
+      expect(teaching, isNot(contains(flow.sessionId)));
       await _tap(tester, 'absence-back-${sick.id}');
       await _tap(tester, 'absence-back-send');
-      c = await studio.open(tester, _ada, Routes.openSessions);
+      c = await studio.open(tester, _ada, Routes.attention);
+      expect(find.textContaining('after an absence'), findsNothing);
+      await go(tester, c, Routes.openSessions);
       expect(_key('absence-open-none'), findsOneWidget);
       expect(await open(), 0);
       expect(studio.week.book.sessionOf(lesson.sessionId)!.practitionerId, 'demo-studio-emil');

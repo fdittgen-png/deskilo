@@ -36,6 +36,7 @@ DemoBusinessRow demoStudioSpace() => demoBusinessRow((
   'purchases': true, // what the studio owes, his fees among it
   'sessionFreelanceFees': true, // Emil and Dalia earn a fee under their contracts
   'memberAbsences': true, // Dalia has a morning off
+  'decisionSurface': true, // What needs you: her requests, and the sessions nobody gives while she is away
 });
 
 /// Ada owns the studio. Its customers are those of the years behind it seen on [today] (demo_studio_history_seed.dart),
