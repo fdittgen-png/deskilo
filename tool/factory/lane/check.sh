@@ -84,7 +84,8 @@ racesaid=""
 
 for pk in $(sed -nE 's#^packages/([^/]+)/.*#\1#p' "$work/changed" | sort -u); do
   [[ -d "packages/$pk/test" ]] || continue
-  if [[ "$pk" == deskilo_push || "$pk" == deskilo_task_guide_ui ]]; then runner="$HOME/.claude/hooks/guarded-flutter-test.sh"; else runner="dart test"; fi
+  # a package that needs Flutter says so itself
+  if grep -q 'sdk: flutter' "packages/$pk/pubspec.yaml"; then runner="$HOME/.claude/hooks/guarded-flutter-test.sh"; else runner="dart test"; fi
   (cd "packages/$pk" && dart pub get && dart analyze --fatal-infos && $runner) > "$work/pk" 2>&1 || { red+=("package $pk"); tail -20 "$work/pk"; }
 done
 

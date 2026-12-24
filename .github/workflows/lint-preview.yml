@@ -201,10 +201,12 @@ jobs:
             d="packages/$pk"
             [ -d "$d/test" ] || continue
             echo "::group::$d"
-            case "$pk" in
-              deskilo_push|deskilo_task_guide_ui) (cd "$d" && flutter test) || exit 1 ;;
-              *) (cd "$d" && dart pub get && dart analyze --fatal-infos && dart test) || exit 1 ;;
-            esac
+            # a package that needs Flutter says so itself
+            if grep -q 'sdk: flutter' "$d/pubspec.yaml"; then
+              (cd "$d" && flutter test) || exit 1
+            else
+              (cd "$d" && dart pub get && dart analyze --fatal-infos && dart test) || exit 1
+            fi
             echo "::endgroup::"
           done
       - name: Browser startup regression
