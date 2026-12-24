@@ -27,6 +27,14 @@ const Map<String, String> _reviewed = {
       'mcp_readiness_checks.dart, for the instance tools',
   'lib/core/instance/mcp_readiness_runtime.dart':
       'mcp_readiness_checks.dart, for the instance tools',
+  'lib/features/members/data/in_memory_employment_repository.dart':
+      'its tests; #3856 wires in the employment page and the Demo',
+  'lib/features/members/data/supabase_employment_repository.dart':
+      'its tests; #3856 wires in the employment page',
+  'lib/features/members/domain/employment.dart':
+      'the employment repositories; #3856 wires in the employment page',
+  'lib/features/members/domain/employment_repository.dart':
+      'the employment repositories; #3856 wires in the employment page',
   'lib/features/money/domain/accounting_coverage.dart':
       'tool/build_accounting_coverage.dart',
   'lib/features/money/domain/accounting_target_registry_sql.dart':
