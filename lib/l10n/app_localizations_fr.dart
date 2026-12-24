@@ -55036,6 +55036,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get standaloneInvoiceLineGross => 'Le prix est TTC';
 
   @override
+  String get standaloneInvoiceLineGrossMark => 'TVA comprise';
+
+  @override
   String get standaloneInvoiceLineNewUnit => 'Nouvelle unité…';
 
   @override

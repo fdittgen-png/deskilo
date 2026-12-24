@@ -5,7 +5,7 @@
 // invoice, typed by hand, has two VAT rates and is corrected too.
 import { fixedWords } from '../guard.mjs';
 import {
-  addCustomer, createBusiness, creditInvoice, invoiceNumber, MORE, open, registerForVat, SAVE, signIn, switchOn,
+  addCustomer, createBusiness, creditInvoice, invoiceNumber, MORE, open, priceBeforeVat, registerForVat, SAVE, signIn, switchOn,
   typeCredit,
 } from '../ways.mjs';
 
@@ -105,7 +105,7 @@ async function sell(seller, t) {
   const agree = async (app, item) => {
     await app.fill(t('standaloneInvoiceLineQuantity'), item.sold, { nth: -1 });
     await app.fill(t('standaloneInvoiceLinePrice'), item.price, { nth: -1 });
-    await app.set(t('standaloneInvoiceLineGross'), false, { nth: -1 });
+    await priceBeforeVat(app, t);
   };
   await seller.measure('Quote', {
     fill: async (app) => { await start(app); await pick(app, GOODS[0]); await app.idle(); await agree(app, GOODS[0]); },
@@ -132,7 +132,6 @@ async function sell(seller, t) {
     await app.see(t('quoteStatusAccepted'));
   });
   await seller.step('makes an order of the quote and confirms it', async (app) => {
-    await app.tap(MORE);
     await app.tap(t('quoteMakeOrder'));
     await app.tap(t('orderConfirm'));
     await app.see(t('orderStatusConfirmed'));

@@ -2920,6 +2920,7 @@ Map<String, _Getter> _part4() => {
   'standaloneFactClosed': (l) => l.standaloneFactClosed,
   'standaloneFieldRentalTwice': (l) => l.standaloneFieldRentalTwice,
   'standaloneInvoiceCustomerChoose': (l) => l.standaloneInvoiceCustomerChoose,
+  'standaloneInvoiceLineGrossMark': (l) => l.standaloneInvoiceLineGrossMark,
   'statementDeskBalanceCredit': (l) => l.statementDeskBalanceCredit,
   'stockBulkReadReasonInvalid': (l) => l.stockBulkReadReasonInvalid,
   'stockBulkReadReasonNotCounted': (l) => l.stockBulkReadReasonNotCounted,

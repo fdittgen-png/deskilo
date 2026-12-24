@@ -180,7 +180,8 @@ async function invoiceProject(owner, t) {
   await owner.step('sees the invoice checked', (app) => app.see(t('standaloneInvoicePreviewTotal')));
   await owner.expectAmount(t('standaloneInvoicePreviewNet'), NET);
   await owner.expectAmount(t('standaloneInvoicePreviewTax'), VAT);
-  await owner.expectAmount(t('standaloneInvoicePreviewTotal'), INVOICE);
+  // the lines above it have a column of the same name
+  await owner.expectAmount(t('standaloneInvoicePreviewTotal'), INVOICE, { after: t('standaloneInvoicePreviewTax') });
   await owner.step('issues the invoice', (app) => app.tap(t('standaloneInvoiceIssue')));
   await owner.expectAmount(fixedWords(t('invoicePageOpenOf')), INVOICE);
 }
