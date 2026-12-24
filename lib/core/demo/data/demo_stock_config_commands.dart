@@ -12,18 +12,31 @@ import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_drafts.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
-import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier, SupplierRepository;
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 
 import '../demo_names.dart';
+import '../seed/demo_party_seed.dart' show demoCustomerSupplier;
+import '../seed/purchasing/demo_purchase_suppliers.dart';
 import 'demo_stock_candidates.dart';
 import 'demo_stock_ids.dart';
+import 'supplier_repository.dart';
 
 /// The in-memory configuration of the reference business.
 class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReader {
   DemoStockConfigCommands(this.workspaceId, {this.candidates});
 
   /// The suppliers the business buys from, as its purchases keep them: an article may be of any of them.
-  SupplierRepository? purchasing;
+  FakeSupplierRepository? purchasing;
+
+  /// The one list of suppliers: the business's own, or the reference business's where a test gives none.
+  List<Supplier> get _buysFrom => purchasing?.suppliers ?? [...demoPurchaseSuppliers, demoCustomerSupplier];
+
+  /// Who sells an article: [wanted] where the business buys from it, else the first supplier it has (the shop has its
+  /// roaster only).
+  String _sellerOf(String wanted) {
+    final active = [for (final s in _buysFrom) if (s.isActive) s.id];
+    return active.contains(wanted) ? wanted : active.firstOrNull ?? wanted;
+  }
 
   /// #4350 -- the services that may start being kept in stock, and the ones that have.
   final DemoStockCandidates? candidates;
@@ -329,16 +342,16 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   };
 
   final Map<String, List<StockVariant>> _variants = {};
-  final Map<String, SupplierItemMapping> _mappings = {
-    'demo-map-1': const SupplierItemMapping(
-      id: 'demo-map-1', revision: 1, supplierId: 'demo-supplier-1', itemId: 'demo-item-mugs',
+  late final Map<String, SupplierItemMapping> _mappings = {
+    'demo-map-1': SupplierItemMapping(
+      id: 'demo-map-1', revision: 1, supplierId: _sellerOf(demoCustomerSupplier.id), itemId: 'demo-item-mugs',
       variantId: null, articleRef: 'MUG-BOX-6', purchaseUnit: 'box', active: true,
     ),
     // the article the reorder proposals order the beans from
-    'demo-map-beans': const SupplierItemMapping(
-      id: 'demo-map-beans', revision: 1, supplierId: 'demo-supplier-2', itemId: 'demo-item-beans',
+    'demo-map-beans': SupplierItemMapping(
+      id: 'demo-map-beans', revision: 1, supplierId: _sellerOf('demo-supplier-coffee'), itemId: 'demo-item-beans',
       variantId: null, articleRef: 'BEANS-5KG', purchaseUnit: null, active: true,
-      terms: MappingTerms(netPriceCents: 1650, priceCurrency: 'EUR', orderMultiple: 5, leadDays: 3),
+      terms: const MappingTerms(netPriceCents: 1650, priceCurrency: 'EUR', orderMultiple: 5, leadDays: 3),
     ),
   };
 
@@ -370,9 +383,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   @override
   Future<List<StockSupplierRef>> suppliers(String workspaceId) async => _mine(workspaceId)
       ? [
-          const StockSupplierRef(id: 'demo-supplier-1', name: 'Textiles Nord'),
-          const StockSupplierRef(id: 'demo-supplier-2', name: 'Café Import'),
-          for (final s in await purchasing?.fetchSuppliers(workspaceId) ?? const <Supplier>[])
+          for (final s in _buysFrom)
             StockSupplierRef(id: s.id, name: s.name),
         ]
       : const [];

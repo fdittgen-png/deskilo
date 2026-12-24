@@ -463,7 +463,7 @@ void main() {
         final config = RecordedArticles();
         await openArticles(tester, config, size: size);
         await tapArticle(tester, 'stock-mapping-add');
-        await chooseSupplier(tester, 'Textiles Nord');
+        await chooseSupplier(tester, 'Atelier Lumi');
         await typeArticle(tester, 'stock-mapping-article', 'AP-204');
         await typeArticle(tester, 'stock-mapping-price', '215');
         await tapArticle(tester, 'stock-mapping-save');

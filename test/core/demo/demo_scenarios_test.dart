@@ -1507,7 +1507,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
   WorkspaceFeature.stockReorder: _action(
     _owner,
     'Ada sees the beans and the syrup below their reorder point, makes a draft order of the beans '
-    'from Café Import, and the syrup stays "no supplier chosen"',
+    'from Torréfacteur du Midi, and the syrup stays "no supplier chosen"',
     (w) async {
       final config = DemoStockConfigCommands(demoFirstSpaceId);
       final ledger = DemoStockLedger(demoFirstSpaceId, config);
@@ -1519,7 +1519,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       final again = await reorder.createDraft(demoFirstSpaceId, supplierId: group.supplierId, lines: group.lines, requestId: 'req-draft');
       return low.map((r) => r.itemId).toSet().containsAll({'demo-item-beans', 'demo-item-syrup'}) &&
           low.length == 2 &&
-          group.supplierName == 'Café Import' &&
+          group.supplierName == 'Torréfacteur du Midi' &&
           list.noSupplier.single.itemId == 'demo-item-syrup' &&
           draft.number != null &&
           again.number == draft.number;

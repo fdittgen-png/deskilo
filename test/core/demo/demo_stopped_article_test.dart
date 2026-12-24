@@ -16,7 +16,7 @@ void main() {
     expect(before.lines.single.itemId, 'demo-item-beans');
 
     /// Stops the beans' article, or uses it again.
-    Future<void> use(bool active) async {
+    Future<void> use({required bool active}) async {
       final beans = (await config.mappings('ws-1')).singleWhere((m) => m.itemId == 'demo-item-beans');
       await config.saveMapping(
         'ws-1',
@@ -27,7 +27,7 @@ void main() {
       );
     }
 
-    await use(false);
+    await use(active: false);
     final stopped = await reorder.replenishment('ws-1');
     expect(stopped.groups, isEmpty);
     expect(stopped.noSupplier.map((g) => g.itemId), contains('demo-item-beans'));
@@ -36,7 +36,7 @@ void main() {
       throwsA(isA<StockConfigRefused>().having((e) => e.reason, 'reason', StockRefusal.mappingUnknown)),
     );
 
-    await use(true);
+    await use(active: true);
     expect((await reorder.replenishment('ws-1')).groups.single.lines.single.itemId, 'demo-item-beans');
   });
 }

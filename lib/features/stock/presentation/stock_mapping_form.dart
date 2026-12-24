@@ -282,7 +282,7 @@ class _MappingDraft {
     return [
       AppDropdownField<String?>(
         key: const ValueKey('stock-mapping-supplier'),
-        value: supplier,
+        value: data.suppliers.any((s) => s.id == supplier) ? supplier : null,
         label: l10n.stockMappingSupplier,
         items: [for (final s in data.suppliers) (s.id, s.name)],
         onChanged: onSupplier,

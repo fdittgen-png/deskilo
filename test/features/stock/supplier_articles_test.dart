@@ -17,14 +17,14 @@ import 'supplier_articles_app.dart';
 
 final _en = AppLocalizationsEn();
 
-/// Suppliers of whom Textiles Nord places its orders in Swiss francs, unless what they agreed [cannotBeRead].
+/// Suppliers of whom Atelier Lumi places its orders in Swiss francs, unless what they agreed [cannotBeRead].
 class _Suppliers extends InMemorySupplierContacts {
   bool cannotBeRead = false;
 
   @override
   Future<SupplierTerms> terms(String workspaceId, String supplierId) async {
     if (cannotBeRead) throw TimeoutException('no answer');
-    return SupplierTerms(orderCurrency: supplierId == 'demo-supplier-1' ? 'CHF' : null);
+    return SupplierTerms(orderCurrency: supplierId == 'demo-supplier-lumi' ? 'CHF' : null);
   }
 }
 
@@ -65,7 +65,7 @@ void main() {
     testWidgets('is in the currency the orders of the supplier are placed in', (tester) async {
       final config = RecordedArticles();
       await openArticles(tester, config, suppliers: _Suppliers());
-      await _new(tester, supplier: 'Textiles Nord', price: '215');
+      await _new(tester, supplier: 'Atelier Lumi', price: '215');
       await tapArticle(tester, 'stock-mapping-save');
       expect(_price(config), (21500, 'CHF'));
     });
@@ -73,7 +73,7 @@ void main() {
     testWidgets('stands in the business\'s own currency where the supplier\'s cannot be read', (tester) async {
       final config = RecordedArticles();
       await openArticles(tester, config, suppliers: _Suppliers()..cannotBeRead = true);
-      await _new(tester, supplier: 'Textiles Nord', price: '215');
+      await _new(tester, supplier: 'Atelier Lumi', price: '215');
       await tapArticle(tester, 'stock-mapping-save');
       expect(_price(config), (21500, 'EUR'));
     });
@@ -81,8 +81,8 @@ void main() {
     testWidgets('keeps the currency it was typed in when another supplier is chosen', (tester) async {
       final config = RecordedArticles();
       await openArticles(tester, config, suppliers: _Suppliers());
-      await _new(tester, supplier: 'Café Import', price: '215');
-      await chooseSupplier(tester, 'Textiles Nord');
+      await _new(tester, supplier: 'Torréfacteur du Midi', price: '215');
+      await chooseSupplier(tester, 'Atelier Lumi');
       await tapArticle(tester, 'stock-mapping-save');
       expect(_price(config), (21500, 'EUR'));
     });
@@ -90,7 +90,7 @@ void main() {
     testWidgets('takes another currency that is chosen, and refuses one that does not exist under its field', (tester) async {
       final config = RecordedArticles();
       await openArticles(tester, config, suppliers: _Suppliers());
-      await _new(tester, supplier: 'Textiles Nord', price: '215');
+      await _new(tester, supplier: 'Atelier Lumi', price: '215');
       await tapArticle(tester, 'stock-mapping-other-currency');
       await typeArticle(tester, 'stock-mapping-currency', 'QQQ');
       await tapArticle(tester, 'stock-mapping-save');
@@ -104,7 +104,7 @@ void main() {
     testWidgets('may stay empty: the article is sent without a currency', (tester) async {
       final config = RecordedArticles();
       await openArticles(tester, config, suppliers: _Suppliers());
-      await _new(tester, supplier: 'Textiles Nord', price: '');
+      await _new(tester, supplier: 'Atelier Lumi', price: '');
       await tapArticle(tester, 'stock-mapping-save');
       expect(_price(config), (null, null));
       expect((await config.mappings('ws-1')).singleWhere((m) => m.articleRef == 'AP-204').terms.priceCurrency, isNull);
@@ -133,11 +133,11 @@ void main() {
     testWidgets('says supplier, reference, price and days, and leaves out what is not known', (tester) async {
       final config = RecordedArticles();
       await openArticles(tester, config);
-      expect(find.text('Textiles Nord · MUG-BOX-6'), findsOneWidget);
-      await _new(tester, supplier: 'Café Import', price: '215');
+      expect(find.text('Atelier Lumi · MUG-BOX-6'), findsOneWidget);
+      await _new(tester, supplier: 'Torréfacteur du Midi', price: '215');
       await typeArticle(tester, 'stock-mapping-lead-days', '5');
       await tapArticle(tester, 'stock-mapping-save');
-      expect(find.text('Café Import · AP-204 · €215.00 per piece · 5 days'), findsOneWidget);
+      expect(find.text('Torréfacteur du Midi · AP-204 · €215.00 per piece · 5 days'), findsOneWidget);
     });
 
     for (final (locale, words) in [
@@ -151,7 +151,7 @@ void main() {
         final config = RecordedArticles();
         await _price215(config);
         await openArticles(tester, config, locale: Locale(locale), textScale: 2);
-        expect(find.text('Textiles Nord · MUG-BOX-6 · €215.00 $words'), findsOneWidget);
+        expect(find.text('Atelier Lumi · MUG-BOX-6 · €215.00 $words'), findsOneWidget);
         expect(tester.takeException(), isNull);
         expect(tester.getSize(find.byKey(const ValueKey('stock-mapping-stop-demo-map-1'))).height, greaterThanOrEqualTo(48));
       });
@@ -163,14 +163,14 @@ void main() {
       await openArticles(tester, RecordedArticles());
       await tapArticle(tester, 'stock-mapping-add');
       expect(find.text(_en.stockMappingNewFor('Mugs')), findsOneWidget);
-      await chooseSupplier(tester, 'Textiles Nord');
-      expect(find.text('Mugs at Textiles Nord'), findsOneWidget);
+      await chooseSupplier(tester, 'Atelier Lumi');
+      expect(find.text('Mugs at Atelier Lumi'), findsOneWidget);
     });
 
     testWidgets('of an article there is names the item and its supplier', (tester) async {
       await openArticles(tester, RecordedArticles());
       await tapArticle(tester, 'stock-mapping-demo-map-1');
-      expect(find.text('Mugs at Textiles Nord'), findsOneWidget);
+      expect(find.text('Mugs at Atelier Lumi'), findsOneWidget);
     });
   });
 
@@ -186,12 +186,12 @@ void main() {
       expect((config.sent.single.id, config.sent.single.revision), ('demo-map-1', 1));
       expect(find.text(_en.stockMappingNoLongerUsed), findsOneWidget);
       expect(find.text(_en.stockMappingStopped('MUG-BOX-6')), findsOneWidget);
-      expect(await config.termsFor('ws-1', supplierId: 'demo-supplier-1', itemId: 'demo-item-mugs'), isNull);
+      expect(await config.termsFor('ws-1', supplierId: 'demo-supplier-lumi', itemId: 'demo-item-mugs'), isNull);
       await tapArticle(tester, 'stock-mapping-undo');
       expect(config.sent.last.body, {'active': true});
       expect(config.sent.last.revision, 2);
       expect(find.text(_en.stockMappingNoLongerUsed), findsNothing);
-      expect(await config.termsFor('ws-1', supplierId: 'demo-supplier-1', itemId: 'demo-item-mugs'), isNotNull);
+      expect(await config.termsFor('ws-1', supplierId: 'demo-supplier-lumi', itemId: 'demo-item-mugs'), isNotNull);
     });
 
     testWidgets('keeps everything else, and is used again from "No longer used"', (tester) async {
@@ -250,7 +250,7 @@ void main() {
       expect(find.text(_en.stockMappingChangedMeanwhile), findsOneWidget);
       final kept = await config.kept('demo-map-1');
       expect((kept.active, kept.terms.netPriceCents), (true, 21500));
-      expect(find.text('Textiles Nord · MUG-BOX-6 · €215.00 per box · 1 day'), findsOneWidget);
+      expect(find.text('Atelier Lumi · MUG-BOX-6 · €215.00 per box · 1 day'), findsOneWidget);
     });
 
     testWidgets('and a form saved over a change of somebody else says so and overwrites nothing', (tester) async {

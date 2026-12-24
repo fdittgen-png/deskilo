@@ -11,6 +11,7 @@ import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_ledger_rules.dart';
 import 'package:deskilo/features/stock/domain/stock_reorder.dart';
+import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'demo_stock_ids.dart';
@@ -53,18 +54,8 @@ class DemoStockOutlook {
   }
 }
 
-/// The preferred article of an item: its supplier, its reference and unit, and what an order takes from it. The price is
-/// per unit, in minor units of the currency.
-typedef _Article = ({
-  String supplierId,
-  String supplierName,
-  String ref,
-  String unit,
-  int priceCents,
-  String currency,
-  ExactQuantity multiple,
-  int leadDays,
-});
+/// The preferred article of an item with the name of its supplier and the unit it is bought in.
+typedef _Article = ({SupplierItemMapping mapping, String supplierName, String unit});
 
 /// The reorder points of a Demo business over its own ledger, and what they propose. Without [orders] (a test's bare
 /// ledger) nothing is on its way and a draft is only counted here.
@@ -108,23 +99,20 @@ class DemoStockReorder implements StockReorder {
   };
   int _next = 1;
 
-  /// The preferred article of an item, by its id.
-  static final _preferred = <String, _Article>{
-    'demo-item-beans': (
-      supplierId: 'demo-supplier-2', supplierName: 'Café Import', ref: 'BEANS-5KG', unit: 'kg',
-      priceCents: 1650, currency: 'EUR', multiple: ExactQuantity.parse('5'), leadDays: 3,
-    ),
-  };
+  /// The articles that are preferred, by their ids. Everything else about them is said once, where the articles are kept.
+  static const _preferred = {'demo-map-beans'};
 
-  /// The preferred articles that are still used, by their item: as the server, one that was stopped proposes nothing.
+  /// The preferred articles that are used, by their item: as the server, one that was stopped proposes nothing.
   Future<Map<String, _Article>> _used() async {
-    final stopped = {
-      for (final m in await _config.mappings(_workspaceId))
-        if (!m.active) (m.supplierId, m.articleRef),
-    };
+    final names = {for (final s in await _config.suppliers(_workspaceId)) s.id: s.name};
     return {
-      for (final MapEntry(key: itemId, value: article) in _preferred.entries)
-        if (!stopped.contains((article.supplierId, article.ref))) itemId: article,
+      for (final m in await _config.mappings(_workspaceId))
+        if (m.active && _preferred.contains(m.id))
+          m.itemId: (
+            mapping: m,
+            supplierName: names[m.supplierId] ?? '',
+            unit: m.purchaseUnit ?? (await _config.item(_workspaceId, m.itemId))?.inventoryUnit ?? '',
+          ),
     };
   }
 
@@ -132,7 +120,7 @@ class DemoStockReorder implements StockReorder {
   /// its own suppliers; null when no article is preferred.
   ({String id, String name})? _supplierOf(String itemId, _Article? article) {
     if (article == null) return null;
-    return _orders?.lastSupplierOf(itemId) ?? (id: article.supplierId, name: article.supplierName);
+    return _orders?.lastSupplierOf(itemId) ?? (id: article.mapping.supplierId, name: article.supplierName);
   }
 
   /// [quantity] raised to the next whole multiple the article is ordered in.
@@ -260,7 +248,7 @@ class DemoStockReorder implements StockReorder {
           itemId: r.itemId,
           itemName: r.itemName,
           siteCode: r.siteCode,
-          articleRef: article.ref,
+          articleRef: article.mapping.articleRef,
           unit: article.unit,
           quantity: r.proposed!,
         ),
@@ -310,17 +298,22 @@ class DemoStockReorder implements StockReorder {
     var (without, lead) = (0, 0);
     final drafted = <DemoReplenishedLine>[];
     for (final l in lines) {
-      final article = used[l.itemId]!;
+      final (:mapping, supplierName: _, :unit) = used[l.itemId]!;
+      final terms = mapping.terms;
+      final price = terms.netPriceCents;
       // a price in another currency than the order's is never read as an amount of it
-      final priced = article.currency == orders.currency;
+      final priced = price != null && terms.priceCurrency == orders.currency;
       if (!priced) without++;
-      if (article.leadDays > lead) lead = article.leadDays;
+      if ((terms.leadDays ?? 0) > lead) lead = terms.leadDays!;
       drafted.add((
         itemId: l.itemId,
-        description: '${article.ref} ${l.itemName}',
-        unit: article.unit,
-        quantity: _wholeMultiple(l.quantity, article.multiple),
-        unitPriceCents: priced ? article.priceCents : 0,
+        description: '${mapping.articleRef} ${l.itemName}',
+        unit: unit,
+        quantity: switch (terms.orderMultiple) {
+          final multiple? => _wholeMultiple(l.quantity, ExactQuantity.parse('$multiple')),
+          null => l.quantity,
+        },
+        unitPriceCents: priced ? price : 0,
       ));
     }
     final saved = await orders.saveReplenishment(
