@@ -8,6 +8,7 @@
 
 -- Refuses a supplier's document with a line whose tax does not follow from its rate, naming the first such line. A line
 -- without a rate is left to whoever states its tax later. A rate of 0 is a rate, and a tax beside it contradicts it.
+-- restates 1334
 create or replace function public.purchase_check_rates(p_purchase_id uuid)
 returns void language plpgsql stable security definer set search_path to 'public' as $function$
 declare
