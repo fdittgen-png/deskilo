@@ -463,14 +463,24 @@ Apre lo spazio e vuole vedere prima ciò che La aspetta, poi le cifre che può l
 
 1. Apra [Panoramica](app:/workspace-overview).
 2. Legga **Da fare**: ciò che La aspetta, e una riga che conta le richieste che nessuno ha ancora deciso nello spazio. «Niente la aspetta» significa che non c'è nulla.
-3. Legga **Indicatori chiave**, raggruppati in **Capacità**, **Vendite**, **Acquisti**, **Cassa** e **Persone**. Tocchi un riquadro per aprire il punto da cui viene la sua cifra.
-4. Tocchi **Personalizzi** per fissare i riquadri che vuole, nel Suo ordine.
-5. Tocchi **Tutti gli indicatori** per la pagina di analisi completa.
+3. Legga **Indicatori chiave**: le quattro cifre che dicono di più sul Suo tipo di attività vengono per prime. Tocchi un riquadro per aprire il punto da cui viene la sua cifra.
+4. Tocchi **Altre cifre** per le altre, raggruppate in **Capacità**, **Vendite**, **Acquisti**, **Cassa** e **Persone**.
+5. Tocchi **Personalizzi** per fissare i riquadri che vuole, nel Suo ordine.
+6. Tocchi **Tutti gli indicatori** per la pagina di analisi completa.
 
 **Da sapere**
 
 - In un’attività senza luoghi la pagina inizia con **La sua attività**: **Fatturare a un cliente**, **Preventivi**, **Clienti**, **Fatture** e **Me**, ciascuno solo quando la sua funzione è attiva e il suo ruolo può usarla.
 - Vede solo le cifre che il Suo ruolo può leggere. Una cifra che non è stato possibile leggere lo dice e offre **Riprova**; una che lo spazio non può conoscere mostra **Non disponibile**. Nessuna delle due è mai zero.
+- Le prime quattro dipendono dal tipo di attività scelto:
+  - Studio: **Posti prenotati nei prossimi giorni**, **Carnet in scadenza**, **Fatturato**, **Ancora da incassare**.
+  - Ambulatorio e salone: **Prossimi appuntamenti**, **Ancora da incassare**, **Fatturato**, **Da pagare**.
+  - Negozio: **Vendite di oggi**, **Articoli da riordinare**, **Da pagare**, **Ancora da incassare**.
+  - Libero professionista e impresa di servizi: **Fatturato**, **Ancora da incassare**, **Preventivi aperti**, **Da pagare**.
+  - Spazio di coworking, e attività senza un tipo scelto: **Occupazione dei posti**, **Iscrizioni attive**, **Fatturato**, **Ancora da incassare**.
+- Una cifra la cui funzione è disattivata, che il Suo ruolo non può leggere o che non ha risposta non è tra le quattro: la successiva per il Suo tipo di attività prende il suo posto. Quella senza risposta sta sotto **Altre cifre** e dice perché.
+- I riquadri che fissa vengono prima delle quattro, e ciascuno vi compare una sola volta.
+- Come si conta una cifra si legge nella pagina di analisi, sotto **Come si conta**.
 - **Iscrizioni attive** conta le persone attive con un piano superiore a 0 o un abbonamento dello studio in corso, ciascuna una volta; il numero di persone attive è indicato sotto. **Crediti scaduti** esclude le fatture senza scadenza provata o in sospeso e le conta a parte. Sono cifre di oggi: non se ne conserva lo storico.
 - **Entrate in banca** e **Uscite dalla banca** sommano i conti della stessa valuta. Con più conti, i giroconti tra i Suoi conti restano esclusi, e il riquadro lo dice. Due valute stanno su due righe e non si sommano mai. **Parziale** significa che per alcuni giorni manca l'estratto conto.
 - **Posti prenotati, prossimi 7 giorni** conta i posti occupati delle lezioni da oggi, senza le lezioni annullate e gli appuntamenti. **Carnet in scadenza** conta i carnet in corso a cui restano poche lezioni o pochi giorni; il riquadro dice quanti. Ciascuno apre il proprio elenco ed è presente solo se il Suo ruolo può aprire quell'elenco e la funzione è attiva.
