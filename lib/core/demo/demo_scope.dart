@@ -63,7 +63,6 @@ import 'package:deskilo/features/directory/providers/directory_providers.dart';
 import 'package:deskilo/features/directory/providers/discovery_view_providers.dart';
 import 'package:deskilo/features/directory/providers/messenger_providers.dart';
 import 'package:deskilo/features/directory/providers/saved_places_providers.dart';
-import 'package:deskilo/features/me/providers/me_providers.dart';
 import 'package:deskilo/features/money/providers/account_activity_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_group_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_mail_providers.dart';
@@ -145,7 +144,6 @@ import '../storage/space_prefs_store.dart';
 import '../theme/theme_controller.dart';
 import '../time/clock.dart';
 import '../webmcp/webmcp_device_switch.dart';
-import 'data/demo_business_capacities.dart';
 import 'data/demo_me_calendar.dart';
 import 'data/demo_me_calendar_feed.dart';
 import 'data/demo_me_functions.dart';
@@ -158,6 +156,7 @@ import 'data/device_prefs.dart' show DemoDevicePrefs;
 import 'data/fake_organisation_repository.dart';
 import 'data/instance_repository.dart';
 import 'data/mcp_admin_repository.dart';
+import 'data/me/demo_business_capacities.dart';
 import 'data/oauth_consent_repository.dart';
 import 'data/personal_preferences_repository.dart';
 import 'data/place_feedback_repository.dart';
@@ -174,6 +173,16 @@ import 'demo_receipt_printer_overrides.dart';
 import 'demo_space_pick.dart';
 import 'demo_space_routing.dart';
 import 'demo_till_layout_overrides.dart';
+import 'routing/demo_routing_features.dart'
+    show
+        linkedMeRepositoryProvider,
+        meCalendarFeedRepositoryProvider,
+        meCalendarRepositoryProvider,
+        meFunctionsRepositoryProvider,
+        meMeetingRepositoryProvider,
+        meRepositoryProvider,
+        workspaceAccessRepositoryProvider,
+        workspaceExportRepositoryProvider;
 import 'seed/demo_house_seed.dart' show demoHouseCountry, demoHouseCurrency;
 import 'seed/demo_organisation_seed.dart';
 import 'seed/demo_reachable_seed.dart';

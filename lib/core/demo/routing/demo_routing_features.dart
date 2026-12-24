@@ -8,10 +8,18 @@ export 'package:deskilo/features/me/providers/me_providers.dart'
     show
         BusinessWaiting,
         MyWaitingPort,
+        linkedMeRepositoryProvider,
+        meCalendarFeedRepositoryProvider,
+        meCalendarRepositoryProvider,
+        meFunctionsRepositoryProvider,
+        meMeetingRepositoryProvider,
+        meRepositoryProvider,
         myReservationsSourcesFromMe,
         mySessionsFromMe,
         myWaitingPortProvider,
-        pendingAdmissionsFromMe;
+        pendingAdmissionsFromMe,
+        workspaceAccessRepositoryProvider,
+        workspaceExportRepositoryProvider;
 export 'package:deskilo/features/money/domain/hmrc_submission.dart';
 export 'package:deskilo/features/money/domain/till_drawer.dart'
     show DrawerSettings;

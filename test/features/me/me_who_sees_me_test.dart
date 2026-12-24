@@ -399,7 +399,7 @@ void main() {
       });
     await _pump(tester, me, _phone);
     expect(find.text('A place on another server'), findsOneWidget);
-    expect(find.text('Test space · Another capacity'), findsOneWidget);
+    expect(find.text('Test business · Another capacity'), findsOneWidget);
     await _open(tester, 'ws-1');
     expect(_detail(tester), contains('Since Jan 5, 2026'));
     expect(

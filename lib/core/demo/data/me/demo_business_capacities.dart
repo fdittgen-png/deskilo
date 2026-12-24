@@ -3,14 +3,12 @@
 // Which businesses know the Demo's visitor, read from what the Demo already holds: the memberships of the persona, the
 // engagements of the practitioner that member is, and the billing accesses it accepted. No business is built for it: a
 // membership stands in the list of spaces, an engagement and an access in their own seeds.
-import '../../../features/me/domain/business_capacities.dart';
-import '../../../features/sessions/domain/practitioner_engagements.dart';
-import '../../../features/sessions/domain/session_resources.dart';
-import '../../../features/workspace/domain/member.dart';
-import '../../text/collation.dart';
-import '../demo_fixture.dart';
-import '../demo_spaces.dart';
-import '../seed/demo_session_seed.dart' show demoPractitionerEngagements, demoSessionPractitioners;
+import '../../../text/collation.dart';
+import '../../dataset/demo_dataset_domain.dart' show Member, MemberStatus;
+import '../../demo_fixture.dart';
+import '../../demo_spaces.dart';
+import '../../seed/demo_session_seed.dart' show demoEngagementDays;
+import 'demo_me_domain.dart';
 
 /// The businesses that know the persona of [fixture] now, by name, each with its capacities as the server orders them.
 List<KnowingBusiness> demoKnowingBusinesses(DemoFixture fixture) {
@@ -25,18 +23,8 @@ List<KnowingBusiness> demoKnowingBusinesses(DemoFixture fixture) {
   for (final m in [home.myMember, ...home.extraMyMemberships]) {
     if (m.userId != me || m.isKiosk) continue;
     add(m.workspaceId, _membership(m, today));
-    for (final p in demoSessionPractitioners[m.workspaceId] ?? const <SessionPractitioner>[]) {
-      if (p.memberId != m.id) continue;
-      final engagements = [
-        for (final e in demoPractitionerEngagements[m.workspaceId] ?? const <PractitionerEngagement>[])
-          if (e.practitionerId == p.id) e,
-      ];
-      if (engagements.isEmpty) {
-        add(m.workspaceId, _dated(BusinessCapacityKind.practitioner, null, null, today));
-      }
-      for (final e in engagements) {
-        add(m.workspaceId, _dated(BusinessCapacityKind.practitioner, e.validFrom, e.validUntil, today));
-      }
+    for (final (:since, :until) in demoEngagementDays(m.workspaceId, m.id)) {
+      add(m.workspaceId, _dated(BusinessCapacityKind.practitioner, since, until, today));
     }
   }
   for (final (:workspaceId, :grant) in fixture.stores.home.billingAccess.acceptedBy(me)) {

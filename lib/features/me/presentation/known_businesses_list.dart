@@ -35,8 +35,8 @@ class KnownBusinessesList extends ConsumerWidget {
     // An unread list of the others counts as "there may be some": the note only says what is not known here.
     final elsewhere = switch (ref.watch(connectedSourcesProvider).settledRead) {
       AsyncData(:final value) => value.isNotEmpty,
-      AsyncError() => true,
-      _ => false,
+      AsyncLoading() => false,
+      _ => true,
     };
     Widget note(String words, [String? key]) => Padding(
       padding: const EdgeInsets.only(top: MeSpace.s2),

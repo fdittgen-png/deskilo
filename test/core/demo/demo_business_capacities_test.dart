@@ -2,7 +2,7 @@
 //
 // The Demo answers which businesses know its visitor from what it already holds, for the persona looked through, and
 // builds no business for it.
-import 'package:deskilo/core/demo/data/demo_business_capacities.dart';
+import 'package:deskilo/core/demo/data/me/demo_business_capacities.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';

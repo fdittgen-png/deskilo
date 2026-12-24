@@ -7,8 +7,8 @@
 // an audience of "my spaces" is met when the two accounts share a space,
 // "chosen spaces" when they share one of the chosen ones, "signed in"
 // always, "nobody" never.
+import 'package:deskilo/core/demo/data/me/demo_me_domain.dart';
 import 'package:deskilo/features/me/domain/account_favorite.dart';
-import 'package:deskilo/features/me/domain/business_capacities.dart';
 import 'package:deskilo/features/me/domain/linked_me_repository.dart';
 import 'package:deskilo/features/me/domain/me_repository.dart';
 import 'package:deskilo/features/me/domain/my_spaces.dart';

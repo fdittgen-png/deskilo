@@ -63,7 +63,7 @@ class KnownBusinessPeek extends StatelessWidget {
               ),
               if (business.testSide)
                 Text(
-                  l10n.uxTestSpace,
+                  l10n.meTestBusiness,
                   style: text.bodyMedium?.copyWith(color: t.secondaryText),
                 ),
               heading(l10n.meKnownAs),

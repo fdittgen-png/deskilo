@@ -51,7 +51,7 @@ String businessCapacitySummary(AppLocalizations l10n, KnowingBusiness business) 
     states.putIfAbsent(c.kind, () => {}).add(c.state);
   }
   return [
-    if (business.testSide) l10n.uxTestSpace,
+    if (business.testSide) l10n.meTestBusiness,
     for (final MapEntry(key: kind, value: held) in states.entries)
       if (held.contains(BusinessCapacityState.holds) ||
           held.contains(BusinessCapacityState.unknown))
