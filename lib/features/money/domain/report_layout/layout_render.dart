@@ -48,11 +48,13 @@ LayoutDocument renderLayoutDocument(
     ...InvoicePdfTemplate.placeholderDefaults,
     ...data,
   }, (value) => _escaped(guardMarkup(value)), wording: _escaped)! as Map<String, Object?>;
-  // before the try: a design that asks for endless work is refused with its own place, and no tag of it is tried by itself
   final fill = boundedTemplate(xml, strict: strict);
   final String rendered;
   try {
     rendered = fill(seeded);
+  } on LayoutException {
+    // a design that asks for endless work is refused with its own place, and no tag of it is tried by itself
+    rethrow;
   } catch (e, st) {
     throw LayoutException(LayoutError.liquid, '$e', place: _brokenTag(xml, seeded), cause: e, stackTrace: st);
   }

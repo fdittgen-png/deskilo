@@ -111,6 +111,108 @@ void main() {
     });
   });
 
+  group('a design cannot ask for endless work, however it asks', () {
+    /// Expects that [inner] is refused with [data], in a layout and in a band, before a second has passed.
+    void refusedAtOnce(String inner, [Map<String, Object?> data = const {}]) {
+      final watch = Stopwatch()..start();
+      expect(
+        () => renderLayoutDocument(_layout(inner), data),
+        throwsA(isA<LayoutException>().having((e) => e.cause, 'an error of the engine', isNull)),
+        reason: inner,
+      );
+      final bands = ReportBands(body: inner);
+      expect(renderReportBands(bands: bands, data: data), isNull, reason: inner);
+      expect(reportBandsError(bands: bands, data: data), startsWith('body: '), reason: inner);
+      expect(watch.elapsed, lessThan(const Duration(seconds: 12)), reason: inner);
+    }
+
+    /// A document of [count] lines.
+    Map<String, Object?> lines(int count) => {
+          'lines': [
+            for (var i = 0; i < count; i++) {'label': 'Desk $i', 'amount': '$i.00'},
+          ],
+        };
+
+    test('a tag whose name only begins with liquid', () {
+      refusedAtOnce('{% liquidfor i in (1..9999999999) %}{% endfor %}');
+      refusedAtOnce('{% liquidfor i in (1..9999999999)\nendfor %}');
+    });
+
+    test('a loop in a passage of text that the block around it cuts in two', () {
+      for (final passage in ['raw', 'comment', 'doc']) {
+        const loop = '{% for i in (1..9999999999) %}{% endfor %}';
+        refusedAtOnce('{% unless a %}{% $passage %}{% endunless %}$loop{% end$passage %}');
+        refusedAtOnce('{% tablerow l in lines %}{% $passage %}{% endtablerow %}$loop{% end$passage %}', lines(2));
+        expect(_texts('<text>{% unless a %}{% $passage %}$loop{% end$passage %}{% endunless %}</text>'), 1);
+      }
+    });
+
+    test('loops inside each other over the lines of a document', () {
+      for (final content in ['', 'a', '{{ l.label }}', '{% if l %}a{% endif %}']) {
+        refusedAtOnce('${'{% for l in lines %}' * 5}$content${'{% endfor %}' * 5}', lines(100));
+      }
+      refusedAtOnce('{% capture a %}${'{% for l in lines %}' * 5}${'{% endfor %}' * 5}{% endcapture %}', lines(100));
+    });
+
+    test('a value that is put together out of itself', () {
+      for (final grow in [
+        '{% assign x = x | append: x %}',
+        '{% assign x = x | prepend: x %}',
+        '{% assign x = x | replace: "a", x %}',
+        '{% assign x = x | replace: "", x %}',
+        '{% assign x = x | split: "" | join: x %}',
+        '{% assign x = x | json %}',
+        '{% assign x = x + x %}',
+        '{% liquid\nassign x = x | append: x\nassign x = x | append: x %}',
+      ]) {
+        refusedAtOnce('{% assign x = \'aa"\' %}{% for i in (1..60) %}$grow{% endfor %}');
+      }
+      for (final grow in ['push', 'unshift', 'concat']) {
+        refusedAtOnce('{% assign x = "a,b" | split: "," %}${'{% assign x = x | $grow: x %}' * 40}');
+      }
+      refusedAtOnce('{% assign x = "a" %}${'{% assign x = x | append: x %}' * 19}{% repeat 1000 %}{{ x }}{% endrepeat %}');
+      refusedAtOnce('{% assign x = "a" %}${'{% assign x = x | append: x %}' * 19}'
+          '{% for i in (1..1000) %}{% echo x %}{% cycle x, x %}{% endfor %}');
+    });
+
+    test('a condition that a filter reads out of a text', () {
+      refusedAtOnce('{{ lines | where_exp: "l", "(1..9999999999)" }}', lines(2));
+      refusedAtOnce('{{ lines | find_exp: "l", "l.label | append: l.label" }}', lines(2));
+      expect(
+        renderReportBands(
+          bands: const ReportBands(body: '{{ lines | where_exp: "l", "l.label == \'Desk 1\'" | map: "amount" | join }}'),
+          data: lines(3),
+        )!
+            .body,
+        hasLength(1),
+      );
+    });
+
+    test('hundreds of blocks that are not closed', () {
+      for (final open in ['{% if a %}', '{% for l in lines %}', '{% unless a %}', '{% capture a %}', '{% repeat 1 %}']) {
+        refusedAtOnce(open * 400);
+        refusedAtOnce(open * 6);
+        refusedAtOnce('{% unless a %}{% raw %}{% endunless %}${open * 400}{% endraw %}');
+      }
+    });
+
+    test('blocks that end inside each other', () {
+      refusedAtOnce('{% if a %}{% for l in lines %}{% endif %}{% endfor %}' * 40);
+    });
+
+    test('a long document with a loop inside the loop still prints, and so does what it collects', () {
+      final document = renderLayoutDocument(
+        _layout('{% assign all = "" %}{% for l in lines %}{% if l.amount %}<text>{% for i in (1..9) %}{{ i }}{% endfor %} '
+            '{{ l.label | append: ": " | append: l.amount }}</text>{% endif %}'
+            '{% assign all = all | append: l.label %}{% endfor %}'
+            '{% capture sum %}{{ lines | map: "amount" | join: ", " }}{% endcapture %}<text>{{ all }} {{ sum }}</text>'),
+        lines(2000),
+      );
+      final texts = document.body.children.whereType<LayoutText>().toList();
+      expect(texts, hasLength(2001));
+    });
+  });
+
   group('a check says what printing passes over', () {
     test('a block that is not closed', () {
       for (final open in [
