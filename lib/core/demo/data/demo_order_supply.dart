@@ -111,7 +111,8 @@ class DemoOrderSupply {
   /// What lies free of [item] for the lines [own] of one document: what the real places hold less what other orders were
   /// promised, never below zero. The promises hold [own] too once the order is confirmed ([promised]).
   Future<ExactQuantity> freeFor(String item, List<DemoGoodsNeed> own, {required bool promised}) async {
-    var others = (await DemoStockOutlook(_ledger, orders: _purchases, promised: _promises).of(item, allPlaces: true)).promised;
+    final outlook = DemoStockOutlook(_ledger, orders: _purchases, promised: _promises);
+    var others = (await outlook.of(item, allPlaces: true)).promised;
     for (final n in own) {
       if (promised && n.itemId == item) others -= inStock(item, n.unit, n.left) ?? ExactQuantity.zero;
     }

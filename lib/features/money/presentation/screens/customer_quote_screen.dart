@@ -437,7 +437,7 @@ class _Content extends ConsumerWidget {
             workspaceId: workspaceId,
             canFollow: _canFollow(ref),
           ),
-          if (quote.status != QuoteStatus.cancelled && shown.lines.any((l) => l.supply == 'goods'))
+          if (quote.status != QuoteStatus.cancelled && shown.lines.any((l) => l.suppliesGoods))
             SalesContributionSection(workspaceId: workspaceId, source: SalesContributionSource.quote, id: quote.id),
         ],
         // #4561 — an accepted quote's goods may leave before the invoice

@@ -73317,16 +73317,11 @@ abstract class AppLocalizations {
   /// **'{amount} incl. VAT'**
   String salesAtOnceWithVat(String amount);
 
-  /// Goods that already left and what they had cost; count is 1 for exactly one, else 2; the rest arrives formatted
+  /// Goods that already left, how many at what cost of one, and the product; everything arrives formatted
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{quantity} delivered at {each}: {total}} other{{quantity} delivered at {each}: {total}}}'**
-  String salesContributionDelivered(
-    int count,
-    String quantity,
-    String each,
-    String total,
-  );
+  /// **'Delivered: {quantity} at {each} = {total}'**
+  String salesContributionDelivered(String quantity, String each, String total);
 
   /// In place of the estimate: how many lines lack a cost or a price
   ///
@@ -73334,7 +73329,7 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Not complete: {count} line lacks a cost or a price.} other{Not complete: {count} lines lack a cost or a price.}}'**
   String salesContributionGaps(int count);
 
-  /// Under the name of a line: the part whose cost is in another currency; quantity arrives with its unit
+  /// Under the name of a line: the part whose cost is in another currency; quantity arrives formatted, with its unit
   ///
   /// In en, this message translates to:
   /// **'{quantity}: cost in another currency'**
@@ -73346,7 +73341,7 @@ abstract class AppLocalizations {
   /// **'No cost recorded'**
   String get salesContributionLineNoCost;
 
-  /// Under the name of a line: the part without a recorded cost; quantity arrives with its unit
+  /// Under the name of a line: the part without a recorded cost; quantity arrives formatted, with its unit
   ///
   /// In en, this message translates to:
   /// **'{quantity}: no cost recorded'**
@@ -73364,7 +73359,7 @@ abstract class AppLocalizations {
   /// **'A unit cannot be converted'**
   String get salesContributionLineUnit;
 
-  /// In place of the estimate: goods without a recorded cost; quantity arrives with its unit
+  /// In place of the estimate: goods without a recorded cost; quantity arrives formatted, with its unit
   ///
   /// In en, this message translates to:
   /// **'Not complete: no cost is recorded for {quantity} of {item}.'**
@@ -73382,28 +73377,28 @@ abstract class AppLocalizations {
   /// **'Net sale {amount}'**
   String salesContributionNet(String amount);
 
-  /// The estimate could not be read; Try again stands beside it
-  ///
-  /// In en, this message translates to:
-  /// **'The estimated contribution could not be read.'**
-  String get salesContributionNotRead;
-
   /// Small text under the title
   ///
   /// In en, this message translates to:
   /// **'Without freight, labour and tax. Only people who may see costs read this.'**
   String get salesContributionNote;
 
-  /// In place of the estimate: goods whose cost is in another currency; quantity arrives with its unit
+  /// Goods whose origin the app does not know yet, how many at what cost of one, and the product; everything arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} at {each} = {total}'**
+  String salesContributionOther(String quantity, String each, String total);
+
+  /// In place of the estimate: goods whose cost is in another currency; quantity arrives formatted, with its unit
   ///
   /// In en, this message translates to:
   /// **'Not complete: the cost of {quantity} of {item} is in another currency.'**
   String salesContributionOtherCurrency(String item, String quantity);
 
-  /// Goods taken from the stock and what they cost; everything arrives formatted
+  /// Goods taken from the stock, how many at what cost of one, and the product; everything arrives formatted
   ///
   /// In en, this message translates to:
-  /// **'{quantity} on hand at {each}: {total}'**
+  /// **'On hand: {quantity} at {each} = {total}'**
   String salesContributionStock(String quantity, String each, String total);
 
   /// The estimate; both arrive formatted, percent with its sign
@@ -73412,10 +73407,10 @@ abstract class AppLocalizations {
   /// **'{amount}, {percent} of the net sale'**
   String salesContributionSum(String amount, String percent);
 
-  /// Goods still to buy from the supplier and what they cost; everything arrives formatted
+  /// Goods still to buy from the supplier, how many at what cost of one, and the product; everything arrives formatted
   ///
   /// In en, this message translates to:
-  /// **'{quantity} to buy at {each}: {total}'**
+  /// **'To buy: {quantity} at {each} = {total}'**
   String salesContributionSupplier(String quantity, String each, String total);
 
   /// Title of the closed line on a quote and an order that says what it is estimated to earn

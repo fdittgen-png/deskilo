@@ -46,7 +46,8 @@ class _SalesContributionSectionState extends ConsumerState<SalesContributionSect
     if (!ref.watch(maySeeContributionProvider)) return const SizedBox.shrink();
     // read only while it is open: closing lets the figures go, and opening asks again
     final read = _open ? ref.watch(salesContributionProvider(_key)) : null;
-    if (read != null && read.hasValue && !read.hasError && read.value == null) return const SizedBox.shrink();
+    // nothing to say, as on a server that does not know the question
+    if (read case AsyncData(value: null)) return const SizedBox.shrink();
     final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),
@@ -63,32 +64,19 @@ class _SalesContributionSectionState extends ConsumerState<SalesContributionSect
             expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
             childrenPadding: const EdgeInsets.only(left: AppSpacing.md, right: AppSpacing.md, bottom: AppSpacing.md),
             onExpansionChanged: (open) => setState(() => _open = open),
-            children: [if (read != null) _answer(context, read)],
+            children: [
+              if (read != null)
+                AsyncReadBody<SalesContribution?>.part(
+                  value: read,
+                  retryKey: const ValueKey('sales-contribution-retry'),
+                  onRetry: () => ref.invalidate(salesContributionProvider(_key)),
+                  data: (contribution) => contribution == null ? const SizedBox.shrink() : _Figures(contribution),
+                ),
+            ],
           ),
         ),
       ),
     );
-  }
-
-  /// What was read, that it is being read, or why it was not, with a way to try again.
-  Widget _answer(BuildContext context, AsyncValue<SalesContribution?> read) {
-    if (read.hasError && !read.isLoading) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(context.l10n.salesContributionNotRead),
-          ReadFailureBanner(
-            error: read.error!,
-            retryKey: const ValueKey('sales-contribution-retry'),
-            onRetry: () => ref.invalidate(salesContributionProvider(_key)),
-          ),
-        ],
-      );
-    }
-    return switch (read.value) {
-      final contribution? => _Figures(contribution),
-      null => const LinearProgressIndicator(key: ValueKey('sales-contribution-waiting')),
-    };
   }
 }
 
@@ -169,11 +157,10 @@ String _partText(AppLocalizations l10n, AppFormat format, SalesContributionLine 
       : purchaseQuantityInUnit(l10n, format, part.quantity, line.unit);
   final each = format.money(part.unitCents, currency: currency);
   final total = format.money(part.costCents, currency: currency);
-  // the one a sentence says in the singular; a part of one is a plural too
-  final count = part.quantity.text == '1' ? 1 : 2;
   return switch (part.place) {
-    ContributionPlace.delivered => l10n.salesContributionDelivered(count, quantity, each, total),
+    ContributionPlace.delivered => l10n.salesContributionDelivered(quantity, each, total),
     ContributionPlace.stock => l10n.salesContributionStock(quantity, each, total),
     ContributionPlace.supplier => l10n.salesContributionSupplier(quantity, each, total),
+    ContributionPlace.unknown => l10n.salesContributionOther(quantity, each, total),
   };
 }

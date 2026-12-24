@@ -435,7 +435,7 @@ class _Content extends ConsumerWidget {
             mayKeep: MoneyViewData.mayManageBillingCustomers(ref),
           ),
           if (shown != null) ...[const SizedBox(height: AppSpacing.md), OrderLinesCard(shown: shown), OrderSupplyCard(order: order, shown: shown, workspaceId: workspaceId)],
-          if (order.movesGoods && order.status != OrderStatus.cancelled && (shown?.lines.any((l) => l.supply == 'goods') ?? false))
+          if (order.movesGoods && order.status != OrderStatus.cancelled && (shown?.lines.any((l) => l.suppliesGoods) ?? false))
             SalesContributionSection(workspaceId: workspaceId, source: SalesContributionSource.order, id: order.id),
           // the days the seller promised to ship, set without a revision while the order is not cancelled
           const SizedBox(height: AppSpacing.md),

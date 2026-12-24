@@ -6,6 +6,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import '../../../core/data/enum_wire.dart';
+
 /// The kind of document an estimate is asked for; its name is the word the server knows it by.
 enum SalesContributionSource { quote, order }
 
@@ -122,7 +124,14 @@ class SalesContributionLine {
 }
 
 /// Where goods of a line come from; the names are the server's words.
-enum ContributionPlace { delivered, stock, supplier }
+enum ContributionPlace {
+  delivered,
+  stock,
+  supplier,
+
+  /// A place this app does not know yet; its cost counts all the same.
+  unknown,
+}
 
 /// A part of a line's goods with its known cost.
 @immutable
@@ -139,7 +148,7 @@ class ContributionPart {
     final one = ExactQuantity.parse('1').micro;
     final unit = ExactQuantity.parse(r.string('unit_cost')).micro;
     return ContributionPart(
-      place: ContributionPlace.values.byName(r.string('from')),
+      place: enumOr(ContributionPlace.values, r.string('from'), ContributionPlace.unknown, area: 'money'),
       quantity: ExactQuantity.parse(r.string('quantity')),
       unitCents: ((unit * BigInt.two + one) ~/ (one * BigInt.two)).toInt(),
       costCents: r.integer('cost_cents'),

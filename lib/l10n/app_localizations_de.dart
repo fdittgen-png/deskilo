@@ -47896,18 +47896,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String salesContributionDelivered(
-    int count,
     String quantity,
     String each,
     String total,
   ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$quantity geliefert zu je $each: $total',
-      one: '$quantity geliefert zu $each: $total',
-    );
-    return '$_temp0';
+    return 'Geliefert: $quantity zu je $each = $total';
   }
 
   @override
@@ -47958,12 +47951,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get salesContributionNotRead =>
-      'Der geschätzte Deckungsbeitrag konnte nicht gelesen werden.';
-
-  @override
   String get salesContributionNote =>
       'Ohne Fracht, Arbeit und Steuer. Nur wer Kosten sehen darf, liest das.';
+
+  @override
+  String salesContributionOther(String quantity, String each, String total) {
+    return '$quantity zu je $each = $total';
+  }
 
   @override
   String salesContributionOtherCurrency(String item, String quantity) {
@@ -47972,7 +47966,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String salesContributionStock(String quantity, String each, String total) {
-    return '$quantity auf Lager zu je $each: $total';
+    return 'Auf Lager: $quantity zu je $each = $total';
   }
 
   @override
@@ -47982,7 +47976,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String salesContributionSupplier(String quantity, String each, String total) {
-    return '$quantity einzukaufen zu je $each: $total';
+    return 'Einzukaufen: $quantity zu je $each = $total';
   }
 
   @override

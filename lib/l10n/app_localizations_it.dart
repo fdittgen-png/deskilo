@@ -47826,18 +47826,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String salesContributionDelivered(
-    int count,
     String quantity,
     String each,
     String total,
   ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$quantity consegnati a $each: $total',
-      one: '$quantity consegnato a $each: $total',
-    );
-    return '$_temp0';
+    return 'Consegnato: $quantity a $each = $total';
   }
 
   @override
@@ -47886,12 +47879,13 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get salesContributionNotRead =>
-      'Non è stato possibile leggere il margine stimato.';
-
-  @override
   String get salesContributionNote =>
       'Senza trasporto, manodopera e imposte. Lo legge solo chi può vedere i costi.';
+
+  @override
+  String salesContributionOther(String quantity, String each, String total) {
+    return '$quantity a $each = $total';
+  }
 
   @override
   String salesContributionOtherCurrency(String item, String quantity) {
@@ -47900,7 +47894,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String salesContributionStock(String quantity, String each, String total) {
-    return '$quantity a magazzino a $each: $total';
+    return 'A magazzino: $quantity a $each = $total';
   }
 
   @override
@@ -47910,7 +47904,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String salesContributionSupplier(String quantity, String each, String total) {
-    return '$quantity da acquistare a $each: $total';
+    return 'Da acquistare: $quantity a $each = $total';
   }
 
   @override

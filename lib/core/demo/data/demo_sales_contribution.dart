@@ -57,7 +57,7 @@ class DemoSalesContribution implements SalesContributionReader {
     if (!lines.any((l) => l.supply == 'goods')) return null;
     final standing = order != null && order.status != OrderStatus.draft;
     final needs = standing ? _orders.goodsNeeds(workspaceId, order.id) : const <DemoGoodsNeed>[];
-    return demoContribution(
+    return _estimate(
       lines,
       stock,
       needs: needs,
@@ -70,7 +70,7 @@ class DemoSalesContribution implements SalesContributionReader {
 
 /// The estimate of [lines] over [stock]. Once the order is [standing], [needs] says what is left to deliver of each
 /// line, and none that nothing is.
-Future<SalesContribution> demoContribution(
+Future<SalesContribution> _estimate(
   List<StandaloneLine> lines,
   DemoContributionStock stock, {
   required List<DemoGoodsNeed> needs,
@@ -201,7 +201,8 @@ SalesContributionLine _costed(
       if (!from.gone.isZero) _part(ContributionPlace.delivered, from.gone, known, one),
       if (!from.taken.isZero) _part(ContributionPlace.stock, from.taken, known, one),
     ],
-    if (cost.price case final price? when !from.buy.isZero) _part(ContributionPlace.supplier, from.buy, price, cost.each!),
+    if (cost.price case final price? when !from.buy.isZero)
+      _part(ContributionPlace.supplier, from.buy, price, cost.each!),
   ];
   final without = parts.fold(from.gone + from.taken + from.buy, (rest, p) => rest - p.quantity);
   return SalesContributionLine(

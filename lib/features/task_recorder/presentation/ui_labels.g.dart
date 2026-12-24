@@ -11400,7 +11400,6 @@ Map<String, _Getter> _part18() => {
   'rightsRequestFailed': (l) => l.rightsRequestFailed,
   'rightsRequestsTitle': (l) => l.rightsRequestsTitle,
   'roomRentFieldMembers': (l) => l.roomRentFieldMembers,
-  'salesContributionNotRead': (l) => l.salesContributionNotRead,
   'scheduleRunsUntilEnded': (l) => l.scheduleRunsUntilEnded,
   'searchFunctionOff': (l) => l.searchFunctionOff,
   'searchRecent': (l) => l.searchRecent,

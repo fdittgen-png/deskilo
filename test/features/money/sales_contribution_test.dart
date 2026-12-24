@@ -7,6 +7,8 @@ import 'dart:convert';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
@@ -194,8 +196,8 @@ void main() {
         expect(reader.asked.single.$1, source);
         expect(_says('€252.00, 46.7'), findsOneWidget);
         expect(_says('Net sale €540.00'), findsOneWidget);
-        expect(_says('4 on hand at €22.00: €88.00'), findsOneWidget);
-        expect(_says('8 to buy at €25.00: €200.00'), findsOneWidget);
+        expect(_says('On hand: 4 at €22.00 = €88.00'), findsOneWidget);
+        expect(_says('To buy: 8 at €25.00 = €200.00'), findsOneWidget);
 
         // the next visit finds it closed again
         final router = GoRouter.of(tester.element(_line))..go('/');
@@ -219,7 +221,7 @@ void main() {
       await _open(tester, _Reader()..answer = _incomplete, width: width);
       await _tap(tester);
       expect(_says('Not complete: no cost is recorded for 2 pieces of Tea cup.'), findsOneWidget);
-      expect(_says('6 to buy at €25.00: €150.00'), findsOneWidget);
+      expect(_says('To buy: 6 at €25.00 = €150.00'), findsOneWidget);
       expect(_says('%'), findsNothing);
       expect(_says('€252.00'), findsNothing);
     });
@@ -237,7 +239,8 @@ void main() {
       final reader = _Reader()..fails = true;
       await _open(tester, reader, width: width);
       await _tap(tester);
-      expect(_says(_en.salesContributionNotRead), findsOneWidget);
+      expect(find.descendant(of: _line, matching: find.byKey(const ValueKey('read-failure'))), findsOneWidget);
+      expect(_says('€'), findsNothing);
       reader.fails = false;
       await tester.tap(find.byKey(const ValueKey('sales-contribution-retry')));
       await _settle(tester);
@@ -271,9 +274,9 @@ void main() {
         .contribution('ws', SalesContributionSource.order, 'o-1');
     expect(sent.single, {'p_workspace_id': 'ws', 'p_source_kind': 'order', 'p_source_id': 'o-1'});
     expect((read!.contributionCents, read.percent, read.lines.single.parts.first.unitCents), (25200, 46.7, 2200));
-    final older = _server({'code': 'PGRST202', 'message': 'no such function'}, status: 404);
+    final older = _server({'code': PgCode.pgrstFunctionNotFound, 'message': 'no such function'}, status: 404);
     expect(await SupabaseSalesContributionReader(older).contribution('ws', SalesContributionSource.quote, 'q-1'), isNull);
-    final refused = _server({'code': 'DKN01', 'message': 'not allowed'}, status: 400);
+    final refused = _server({'code': DkCode.dkn01, 'message': 'not allowed'}, status: 400);
     await expectLater(
       SupabaseSalesContributionReader(refused).contribution('ws', SalesContributionSource.quote, 'q-1'),
       throwsA(isA<PostgrestException>()),
@@ -303,6 +306,6 @@ void main() {
     // 40 kg at 28.00, on the shelf and from the supplier at 16.50 alike
     expect(_says('€460.00, 41.1'), findsOneWidget);
     expect(_says('Net sale €1,120.00'), findsOneWidget);
-    expect(_says('to buy at €16.50'), findsOneWidget);
+    expect(_says(RegExp('^To buy: .* at €16.50 = ')), findsOneWidget);
   });
 }

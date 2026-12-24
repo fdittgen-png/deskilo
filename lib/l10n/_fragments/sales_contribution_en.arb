@@ -8,10 +8,6 @@
   "@salesContributionNote": {
     "description": "Small text under the title"
   },
-  "salesContributionNotRead": "The estimated contribution could not be read.",
-  "@salesContributionNotRead": {
-    "description": "The estimate could not be read; Try again stands beside it"
-  },
   "salesContributionSum": "{amount}, {percent} of the net sale",
   "@salesContributionSum": {
     "description": "The estimate; both arrive formatted, percent with its sign",
@@ -33,13 +29,10 @@
       }
     }
   },
-  "salesContributionDelivered": "{count, plural, one{{quantity} delivered at {each}: {total}} other{{quantity} delivered at {each}: {total}}}",
+  "salesContributionDelivered": "Delivered: {quantity} at {each} = {total}",
   "@salesContributionDelivered": {
-    "description": "Goods that already left and what they had cost; count is 1 for exactly one, else 2; the rest arrives formatted",
+    "description": "Goods that already left, how many at what cost of one, and the product; everything arrives formatted",
     "placeholders": {
-      "count": {
-        "type": "int"
-      },
       "quantity": {
         "type": "String"
       },
@@ -51,9 +44,9 @@
       }
     }
   },
-  "salesContributionStock": "{quantity} on hand at {each}: {total}",
+  "salesContributionStock": "On hand: {quantity} at {each} = {total}",
   "@salesContributionStock": {
-    "description": "Goods taken from the stock and what they cost; everything arrives formatted",
+    "description": "Goods taken from the stock, how many at what cost of one, and the product; everything arrives formatted",
     "placeholders": {
       "quantity": {
         "type": "String"
@@ -66,9 +59,24 @@
       }
     }
   },
-  "salesContributionSupplier": "{quantity} to buy at {each}: {total}",
+  "salesContributionSupplier": "To buy: {quantity} at {each} = {total}",
   "@salesContributionSupplier": {
-    "description": "Goods still to buy from the supplier and what they cost; everything arrives formatted",
+    "description": "Goods still to buy from the supplier, how many at what cost of one, and the product; everything arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "each": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionOther": "{quantity} at {each} = {total}",
+  "@salesContributionOther": {
+    "description": "Goods whose origin the app does not know yet, how many at what cost of one, and the product; everything arrives formatted",
     "placeholders": {
       "quantity": {
         "type": "String"
@@ -83,7 +91,7 @@
   },
   "salesContributionMissing": "Not complete: no cost is recorded for {quantity} of {item}.",
   "@salesContributionMissing": {
-    "description": "In place of the estimate: goods without a recorded cost; quantity arrives with its unit",
+    "description": "In place of the estimate: goods without a recorded cost; quantity arrives formatted, with its unit",
     "placeholders": {
       "item": {
         "type": "String"
@@ -104,7 +112,7 @@
   },
   "salesContributionOtherCurrency": "Not complete: the cost of {quantity} of {item} is in another currency.",
   "@salesContributionOtherCurrency": {
-    "description": "In place of the estimate: goods whose cost is in another currency; quantity arrives with its unit",
+    "description": "In place of the estimate: goods whose cost is in another currency; quantity arrives formatted, with its unit",
     "placeholders": {
       "item": {
         "type": "String"
@@ -147,7 +155,7 @@
   },
   "salesContributionLineNoCostFor": "{quantity}: no cost recorded",
   "@salesContributionLineNoCostFor": {
-    "description": "Under the name of a line: the part without a recorded cost; quantity arrives with its unit",
+    "description": "Under the name of a line: the part without a recorded cost; quantity arrives formatted, with its unit",
     "placeholders": {
       "quantity": {
         "type": "String"
@@ -156,7 +164,7 @@
   },
   "salesContributionLineCurrencyFor": "{quantity}: cost in another currency",
   "@salesContributionLineCurrencyFor": {
-    "description": "Under the name of a line: the part whose cost is in another currency; quantity arrives with its unit",
+    "description": "Under the name of a line: the part whose cost is in another currency; quantity arrives formatted, with its unit",
     "placeholders": {
       "quantity": {
         "type": "String"
