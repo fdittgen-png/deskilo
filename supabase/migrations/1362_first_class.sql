@@ -167,4 +167,74 @@ $fn$;
 revoke execute on function public.session_first_class_v1(uuid, uuid, jsonb) from public, anon;
 grant execute on function public.session_first_class_v1(uuid, uuid, jsonb) to authenticated;
 
+-- ── who put the teacher of an appointment there ──
+-- One row for each teacher of an appointment: who put them there (null: the system) and when. A teacher who leaves the
+-- appointment loses their row, so coming back is a new placing; a row goes with its session. The leaders of a session are read
+-- by every member of the business; this table by nobody but the server's own functions.
+-- audience: nobody reads it but the access rule of the client records
+create table public.session_teacher_placements (
+  workspace_id uuid not null references public.workspaces (id) on delete cascade,
+  session_id uuid not null,
+  practitioner_id uuid not null,
+  placed_by uuid,
+  placed_at timestamptz not null default now(),
+  primary key (session_id, practitioner_id),
+  foreign key (workspace_id, session_id) references public.sessions (workspace_id, id) on delete cascade,
+  foreign key (workspace_id, practitioner_id) references public.session_practitioners (workspace_id, id)
+);
+comment on table public.session_teacher_placements is
+  'Who put the teacher of an appointment there, and when. Written by the trigger on session_leaders, read by client_record_access.';
+select public.ensure_system_columns('session_teacher_placements');
+create index session_teacher_placements_practitioner on public.session_teacher_placements (practitioner_id);
+select public.ensure_table_guards('public.session_teacher_placements', null, null);
+drop policy if exists session_teacher_placements_select on public.session_teacher_placements;
+revoke all on table public.session_teacher_placements from public, anon, authenticated;
+
+-- Keeps session_teacher_placements in step with the leaders of an appointment, whichever command writes them. A change of a
+-- row's engagement or position alone is no placing.
+create function public.session_teacher_placed()
+returns trigger language plpgsql security definer set search_path = public as $fn$
+begin
+  if tg_op = 'UPDATE' and (new.session_id, new.practitioner_id, new.role) is not distinct from (old.session_id, old.practitioner_id, old.role) then
+    return null;
+  end if;
+  if tg_op <> 'INSERT' then
+    delete from public.session_teacher_placements t where t.session_id = old.session_id and t.practitioner_id = old.practitioner_id;
+  end if;
+  if tg_op <> 'DELETE' and new.role = 'teacher'
+     and exists (select 1 from public.sessions s where s.id = new.session_id and s.origin = 'appointment') then
+    -- now() is the time of the transaction, as in a booking's created_datetime: a booking and the teacher it is made with
+    -- have the same one
+    insert into public.session_teacher_placements (workspace_id, session_id, practitioner_id, placed_by, placed_at)
+    values (new.workspace_id, new.session_id, new.practitioner_id, auth.uid(), now());
+  end if;
+  return null;
+end;
+$fn$;
+revoke execute on function public.session_teacher_placed() from public, anon, authenticated;
+create trigger session_teacher_placed after insert or update or delete on public.session_leaders
+  for each row execute function public.session_teacher_placed();
+
+-- the appointments there are: whoever changed the leader's row last, and when
+insert into public.session_teacher_placements (workspace_id, session_id, practitioner_id, placed_by, placed_at)
+select l.workspace_id, l.session_id, l.practitioner_id, l.modified_by_user, l.modified_datetime
+  from public.session_leaders l join public.sessions s on s.id = l.session_id
+ where s.origin = 'appointment' and l.role = 'teacher';
+
+-- A teacher reads the record of a customer they teach: they led the appointment when it was booked, or were put there by
+-- somebody else. Who made or checked in the booking counts beside it, as before.
+do $do$
+declare v_def text;
+begin
+  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.client_record_access(uuid, uuid, text, uuid)'::regprocedure),
+    $o$            join public.session_practitioners p on p.workspace_id = s.workspace_id and p.id = l.practitioner_id$o$,
+    $n$            join public.session_practitioners p on p.workspace_id = s.workspace_id and p.id = l.practitioner_id
+            -- led when it was booked, or put there by somebody else
+            join public.session_teacher_placements t on t.session_id = s.id and t.practitioner_id = p.id
+                 and (t.placed_at <= b.created_datetime or t.placed_by is distinct from auth.uid())$n$);
+  if v_def is null then raise exception 'client_record_access: the teacher of the appointment is not where it was' using errcode = 'DKG07'; end if;
+  execute v_def;
+end;
+$do$;
+
 select public.set_deskilo_schema_version(1362);
