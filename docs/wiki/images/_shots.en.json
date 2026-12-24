@@ -299,13 +299,13 @@
   {
    "id": "setup-people-invitation-message",
    "lang": "en",
-   "file": "setup-people-invitation-message.en.b800f8256.jpg",
+   "file": "setup-people-invitation-message.en.b254ff59b.jpg",
    "parts": [
-    "setup-people-invitation-message--message.en.b800f8256.jpg"
+    "setup-people-invitation-message--message.en.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "the invitation message editor with its tags"
@@ -413,11 +413,11 @@
   {
    "id": "setup-place-country",
    "lang": "en",
-   "file": "setup-place-country.en.b800f8256.jpg",
+   "file": "setup-place-country.en.b254ff59b.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "general details: country, currency, time zone"
@@ -898,13 +898,13 @@
   {
    "id": "user-invoicing-refunds",
    "lang": "en",
-   "file": "user-invoicing-refunds.en.b800f8256.jpg",
+   "file": "user-invoicing-refunds.en.b254ff59b.jpg",
    "parts": [
-    "user-invoicing-refunds--refund.en.b800f8256.jpg"
+    "user-invoicing-refunds--refund.en.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "The synthetic credit note, the refund owed and Pay back, before paying it back."
@@ -2273,11 +2273,11 @@
   {
    "id": "user-reserve-calendar",
    "lang": "en",
-   "file": "user-reserve-calendar.en.b800f8256.jpg",
+   "file": "user-reserve-calendar.en.b254ff59b.jpg",
    "parts": [],
    "persona": "member",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "the Calendar tab: a day of the person with a booking, the tabs, the views and the days of the week"
@@ -2285,11 +2285,11 @@
   {
    "id": "user-reserve-calendar-decisions",
    "lang": "en",
-   "file": "user-reserve-calendar-decisions.en.b800f8256.jpg",
+   "file": "user-reserve-calendar-decisions.en.b254ff59b.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "decisions that wait for the person, under the Calendar's Alerts"
@@ -2297,11 +2297,11 @@
   {
    "id": "user-reserve-calendar-file",
    "lang": "en",
-   "file": "user-reserve-calendar-file.en.b800f8256.jpg",
+   "file": "user-reserve-calendar-file.en.b254ff59b.jpg",
    "parts": [],
    "persona": "member",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "the preview before a booking is saved to a calendar file"
@@ -2309,11 +2309,11 @@
   {
    "id": "user-reserve-calendar-filters",
    "lang": "en",
-   "file": "user-reserve-calendar-filters.en.b800f8256.jpg",
+   "file": "user-reserve-calendar-filters.en.b254ff59b.jpg",
    "parts": [],
    "persona": "member",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "the kinds the person's calendar can be narrowed to"
@@ -2321,11 +2321,11 @@
   {
    "id": "user-reserve-calendar-views",
    "lang": "en",
-   "file": "user-reserve-calendar-views.en.b800f8256.jpg",
+   "file": "user-reserve-calendar-views.en.b254ff59b.jpg",
    "parts": [],
    "persona": "member",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "the Calendar's month with its markers and closed days, and the entries of one day below"
@@ -2936,19 +2936,19 @@
   {
    "id": "user-workspace-settings",
    "lang": "en",
-   "file": "user-workspace-settings.en.b800f8256.jpg",
+   "file": "user-workspace-settings.en.b254ff59b.jpg",
    "parts": [
-    "user-workspace-settings--country.en.b800f8256.jpg",
-    "user-workspace-settings--currency-timezone.en.b800f8256.jpg",
-    "user-workspace-settings--language.en.b800f8256.jpg",
-    "user-workspace-settings--paper.en.b800f8256.jpg",
-    "user-workspace-settings--address.en.b800f8256.jpg",
-    "user-workspace-settings--business-kind.en.b800f8256.jpg",
-    "user-workspace-settings--units.en.b800f8256.jpg"
+    "user-workspace-settings--country.en.b254ff59b.jpg",
+    "user-workspace-settings--currency-timezone.en.b254ff59b.jpg",
+    "user-workspace-settings--language.en.b254ff59b.jpg",
+    "user-workspace-settings--paper.en.b254ff59b.jpg",
+    "user-workspace-settings--address.en.b254ff59b.jpg",
+    "user-workspace-settings--business-kind.en.b254ff59b.jpg",
+    "user-workspace-settings--units.en.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "general details of the workspace"
@@ -2956,13 +2956,13 @@
   {
    "id": "user-workspace-settings-appearance",
    "lang": "en",
-   "file": "user-workspace-settings-appearance.en.b800f8256.jpg",
+   "file": "user-workspace-settings-appearance.en.b254ff59b.jpg",
    "parts": [
-    "user-workspace-settings-appearance--desk-transparency.en.b800f8256.jpg"
+    "user-workspace-settings-appearance--desk-transparency.en.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "appearance and wording group"
@@ -2970,15 +2970,15 @@
   {
    "id": "user-workspace-settings-colours",
    "lang": "en",
-   "file": "user-workspace-settings-colours.en.b800f8256.jpg",
+   "file": "user-workspace-settings-colours.en.b254ff59b.jpg",
    "parts": [
-    "user-workspace-settings-colours--colours.en.b800f8256.jpg",
-    "user-workspace-settings-colours--pattern.en.b800f8256.jpg",
-    "user-workspace-settings-colours--branding.en.b800f8256.jpg"
+    "user-workspace-settings-colours--colours.en.b254ff59b.jpg",
+    "user-workspace-settings-colours--pattern.en.b254ff59b.jpg",
+    "user-workspace-settings-colours--branding.en.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "colours screen"
@@ -2986,14 +2986,14 @@
   {
    "id": "user-workspace-settings-community",
    "lang": "en",
-   "file": "user-workspace-settings-community.en.b800f8256.jpg",
+   "file": "user-workspace-settings-community.en.b254ff59b.jpg",
    "parts": [
-    "user-workspace-settings-community--whatsapp-group.en.b800f8256.jpg",
-    "user-workspace-settings-community--invitation-message.en.b800f8256.jpg"
+    "user-workspace-settings-community--whatsapp-group.en.b254ff59b.jpg",
+    "user-workspace-settings-community--invitation-message.en.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "community and invitations group"
@@ -3001,13 +3001,13 @@
   {
    "id": "user-workspace-settings-members",
    "lang": "en",
-   "file": "user-workspace-settings-members.en.b800f8256.jpg",
+   "file": "user-workspace-settings-members.en.b254ff59b.jpg",
    "parts": [
-    "user-workspace-settings-members--defaults.en.b800f8256.jpg"
+    "user-workspace-settings-members--defaults.en.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "new members group"
@@ -3015,11 +3015,11 @@
   {
    "id": "user-workspace-settings-public-page",
    "lang": "en",
-   "file": "user-workspace-settings-public-page.en.b800f8256.jpg",
+   "file": "user-workspace-settings-public-page.en.b254ff59b.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "public workspace page"
@@ -3027,13 +3027,13 @@
   {
    "id": "user-workspace-settings-tools",
    "lang": "en",
-   "file": "user-workspace-settings-tools.en.b800f8256.jpg",
+   "file": "user-workspace-settings-tools.en.b254ff59b.jpg",
    "parts": [
-    "user-workspace-settings-tools--tools.en.b800f8256.jpg"
+    "user-workspace-settings-tools--tools.en.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "templates and data group"
@@ -3041,11 +3041,11 @@
   {
    "id": "user-workspace-settings-wording",
    "lang": "en",
-   "file": "user-workspace-settings-wording.en.b800f8256.jpg",
+   "file": "user-workspace-settings-wording.en.b254ff59b.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "wording screen"

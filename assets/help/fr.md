@@ -1076,7 +1076,7 @@ Ce qui attend une confirmation :
 
 Vous voulez tout ce qui est daté au même endroit : vos réservations, vos cours, vos alertes, vos messages, vos paiements à venir. Le Calendrier montre chaque élément à son jour et à son heure, et chacun ouvre sa source.
 
-![](assets/help/images/user-reserve-calendar.fr.b800f8256.jpg)
+![](assets/help/images/user-reserve-calendar.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -1100,7 +1100,7 @@ Vous voulez tout ce qui est daté au même endroit : vos réservations, vos cour
 
 Vous voulez voir un jour, une semaine ou un mois d'un coup d'œil, ou les lire en liste.
 
-![](assets/help/images/user-reserve-calendar-views.fr.b800f8256.jpg)
+![](assets/help/images/user-reserve-calendar-views.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -1147,7 +1147,7 @@ Vos plans ont changé. Prenez la réservation dans le Calendrier et posez-la là
 
 On vous a demandé de confirmer quelque chose. Le nombre sur **Alertes** dans le Calendrier indique combien de décisions vous attendent.
 
-![](assets/help/images/user-reserve-calendar-decisions.fr.b800f8256.jpg)
+![](assets/help/images/user-reserve-calendar-decisions.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -1168,7 +1168,7 @@ On vous a demandé de confirmer quelque chose. Le nombre sur **Alertes** dans le
 
 Vous ne cherchez que des réservations, ou une seule salle. **Filtres** montre ce qu'il vous faut et laisse le reste de côté.
 
-![](assets/help/images/user-reserve-calendar-filters.fr.b800f8256.jpg)
+![](assets/help/images/user-reserve-calendar-filters.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -1190,7 +1190,7 @@ Vous ne cherchez que des réservations, ou une seule salle. **Filtres** montre c
 
 Vous voulez une réservation, ou tout ce qui est à l'écran, dans le calendrier de votre téléphone ou de votre ordinateur. L'application écrit un fichier calendrier standard que Google, Outlook, Apple et d'autres savent importer.
 
-![](assets/help/images/user-reserve-calendar-file.fr.b800f8256.jpg)
+![](assets/help/images/user-reserve-calendar-file.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -4890,7 +4890,7 @@ Vous voulez activer ou désactiver une seule fonctionnalité.
 
 Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking, et voulez que l’application s’y adapte. Le guide de mise en place le demande à sa première étape ; vous pouvez le changer ici plus tard.
 
-![](assets/help/images/user-workspace-settings--business-kind.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings--business-kind.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -4919,7 +4919,7 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 Vous voulez que l'espace sache où il est établi. **Espace** présente la liste de ses rubriques : sur un ordinateur, la liste reste à côté de la rubrique que vous lisez ; sur un téléphone, la liste vient d'abord et une rubrique s'ouvre à sa place.
 
-![](assets/help/images/user-workspace-settings--country.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings--country.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -4941,7 +4941,7 @@ Vous voulez que l'espace sache où il est établi. **Espace** présente la liste
 
 Vous voulez que les prix et les jours soient comptés comme votre espace les compte.
 
-![](assets/help/images/user-workspace-settings--currency-timezone.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings--currency-timezone.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -4962,7 +4962,7 @@ Vous voulez que les prix et les jours soient comptés comme votre espace les com
 
 Vous voulez que les invitations et les documents parlent la langue de votre communauté.
 
-![](assets/help/images/user-workspace-settings--language.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings--language.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -4983,7 +4983,7 @@ Vous voulez que les invitations et les documents parlent la langue de votre comm
 
 Vous voulez que vos factures et vos lettres s'impriment sur le papier qu'utilise votre pays.
 
-![](assets/help/images/user-workspace-settings--paper.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings--paper.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -5687,7 +5687,7 @@ Une entreprise peut tenir ses registres de confidentialité : ses **Politiques d
 
 Vos articles, devis et factures sont mesurés dans des unités, et certaines se convertissent en d’autres : 1 km vaut 1000 m. Chaque entreprise commence avec les unités usuelles (pièce, g, kg, ml, cl, l, mm, cm, m, km, m², min, h) ; vous ajoutez les vôtres, par exemple un touret de câble de 50 m.
 
-![](assets/help/images/user-workspace-settings--units.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings--units.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -5852,7 +5852,7 @@ Vous gérez deux entreprises ou plus et voulez voir d'un coup d'œil où en est 
 
 Vous voulez votre adresse postale sur le papier que l'espace envoie.
 
-![](assets/help/images/user-workspace-settings--address.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings--address.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -5872,7 +5872,7 @@ Vous voulez votre adresse postale sur le papier que l'espace envoie.
 
 Vous voulez que les membres trouvent le groupe WhatsApp de votre communauté.
 
-![](assets/help/images/user-workspace-settings-community--whatsapp-group.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-community--whatsapp-group.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -5893,7 +5893,7 @@ Vous voulez que les membres trouvent le groupe WhatsApp de votre communauté.
 
 Vous voulez que les invitations vous ressemblent, dans chaque langue que vous utilisez.
 
-![](assets/help/images/user-workspace-settings-community--invitation-message.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-community--invitation-message.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -5916,7 +5916,7 @@ Vous voulez que les invitations vous ressemblent, dans chaque langue que vous ut
 
 Vous voulez que chaque personne qui rejoint l'espace commence avec le même abonnement et la même règle quand ses jours sont épuisés.
 
-![](assets/help/images/user-workspace-settings-members--defaults.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-members--defaults.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -5961,7 +5961,7 @@ Un studio planifie par pas de cinq minutes, un bureau réserve à la demi-journ�
 
 Vous voulez que l'application emploie vos mots : un autre nom pour une place, pour un état sur le plan, pour un onglet.
 
-![](assets/help/images/user-workspace-settings-wording.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-wording.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -5984,7 +5984,7 @@ Vous voulez que l'application emploie vos mots : un autre nom pour une place, po
 
 Vous voulez que l'application porte votre couleur. Choisissez-en une et l'application en déduit ses thèmes clair et sombre.
 
-![](assets/help/images/user-workspace-settings-colours--colours.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-colours--colours.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -6007,7 +6007,7 @@ Vous voulez que l'application porte votre couleur. Choisissez-en une et l'applic
 
 Vous voulez que votre espace se distingue facilement des autres auxquels une personne appartient.
 
-![](assets/help/images/user-workspace-settings-colours--pattern.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-colours--pattern.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -6027,7 +6027,7 @@ Vous voulez que votre espace se distingue facilement des autres auxquels une per
 
 Vous voulez une petite marque qui représente l'espace : des lettres sur une couleur, ou votre propre logo.
 
-![](assets/help/images/user-workspace-settings-colours--branding.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-colours--branding.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -6049,7 +6049,7 @@ Vous voulez une petite marque qui représente l'espace : des lettres sur une cou
 
 Vous avez dessiné le plan sur une photo et voulez que la pièce apparaisse à travers le mobilier.
 
-![](assets/help/images/user-workspace-settings-appearance--desk-transparency.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-appearance--desk-transparency.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -6072,7 +6072,7 @@ Vous voulez que les personnes extérieures à votre espace le trouvent et voient
 
 Choisissez **Équipements** et **Accessibilité** uniquement pour des faits que vous pouvez confirmer. Une case non cochée ne publie aucune information sur ce point ; elle ne signifie pas que l’entreprise est inaccessible. Les **Horaires d’ouverture** suivent les jours, les heures et le fuseau configurés pour une entreprise avec des places réservables. Utilisez **Modifier les disponibilités** pour les changer. Tant que ces horaires ne sont pas configurés, la page indique **Non publié**. Une entreprise sans places réservables peut rédiger une note sur ses horaires habituels dans son propre fuseau. Il ne s’agit ni d’une disponibilité en temps réel ni d’une liste de fermetures. Modifier un autre champ conserve ces faits ; décocher un choix le retire de la liste publiée.
 
-![](assets/help/images/user-workspace-settings-public-page.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-public-page.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -6322,7 +6322,7 @@ Vous voulez certains documents pour tout le monde et d'autres pour le bureau seu
 
 Vous voulez un fichier contenant le plan et les réglages, pour le garder en sauvegarde, le réutiliser ou le déplacer vers un autre espace.
 
-![](assets/help/images/user-workspace-settings-tools--tools.fr.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-tools--tools.fr.b254ff59b.jpg)
 
 **Étapes**
 
@@ -8248,7 +8248,7 @@ Un paiement est déjà sur le compte du client, par exemple depuis le relevé ba
 
 L'entreprise doit de l'argent à un client sur un avoir, et vous enregistrez qu'il a été remboursé.
 
-![](assets/help/images/user-invoicing-refunds--refund.en.b800f8256.jpg)
+![](assets/help/images/user-invoicing-refunds--refund.en.b254ff59b.jpg)
 
 *L’entreprise doit ce remboursement*
 
@@ -9751,7 +9751,7 @@ Dans ce chapitre :
 
 Vous voulez que l’espace sache où il vit. Ces quatre choix pèsent plus qu’il n’y paraît.
 
-![](assets/help/images/setup-place-country.fr.b800f8256.jpg)
+![](assets/help/images/setup-place-country.fr.b254ff59b.jpg)
 
 *Ce que décide chaque choix*
 
@@ -10582,7 +10582,7 @@ Vous voulez une invitation qui ressemble à votre espace, dans la langue de la p
 
 ![](assets/help/images/setup-people-invite.fr.b8fa17aa9.jpg)
 
-![](assets/help/images/setup-people-invitation-message--message.fr.b800f8256.jpg)
+![](assets/help/images/setup-people-invitation-message--message.fr.b254ff59b.jpg)
 
 **Étapes**
 

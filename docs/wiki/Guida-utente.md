@@ -6157,7 +6157,7 @@ Vuole il suo indirizzo postale sulla carta che lo spazio invia.
 
 Vuole che i membri trovino il gruppo WhatsApp della sua comunità.
 
-<p><img src="images/user-workspace-settings-community--whatsapp-group.it.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-community--whatsapp-group.it.b254ff59b.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -6179,7 +6179,7 @@ Vuole che i membri trovino il gruppo WhatsApp della sua comunità.
 
 Vuole che gli inviti suonino come Lei, in ogni lingua che usa.
 
-<p><img src="images/user-workspace-settings-community--invitation-message.it.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-community--invitation-message.it.b254ff59b.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -6274,7 +6274,7 @@ Vuole che l'app usi le sue parole: un altro nome per un posto, per uno stato sul
 
 Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chiaro e scuro.
 
-<p><img src="images/user-workspace-settings-colours--colours.it.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--colours.it.b254ff59b.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -6298,7 +6298,7 @@ Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chia
 
 Vuole che il suo spazio si distingua facilmente dagli altri a cui una persona appartiene.
 
-<p><img src="images/user-workspace-settings-colours--pattern.it.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--pattern.it.b254ff59b.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -6319,7 +6319,7 @@ Vuole che il suo spazio si distingua facilmente dagli altri a cui una persona ap
 
 Vuole un piccolo segno che rappresenti lo spazio: lettere su un colore, oppure il suo logo.
 
-<p><img src="images/user-workspace-settings-colours--branding.it.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--branding.it.b254ff59b.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8694,14 +8694,14 @@ Un pagamento è già sul conto del cliente, per esempio dall'estratto conto, e l
 
 L'attività deve del denaro a un cliente per una nota di credito, e lei registra che gli è stato rimborsato.
 
-<p><img src="images/user-invoicing-refunds--refund.en.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds--refund.en.b254ff59b.jpg" width="280"></p>
 
 *L’attività deve questo rimborso*
 
 <details>
 <summary>Schermata completa (in inglese)</summary>
 
-<p><img src="images/user-invoicing-refunds.en.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds.en.b254ff59b.jpg" width="280"></p>
 
 </details>
 

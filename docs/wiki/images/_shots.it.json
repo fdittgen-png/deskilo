@@ -299,13 +299,13 @@
   {
    "id": "setup-people-invitation-message",
    "lang": "it",
-   "file": "setup-people-invitation-message.it.b800f8256.jpg",
+   "file": "setup-people-invitation-message.it.b254ff59b.jpg",
    "parts": [
-    "setup-people-invitation-message--message.it.b800f8256.jpg"
+    "setup-people-invitation-message--message.it.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "the invitation message editor with its tags"
@@ -2842,15 +2842,15 @@
   {
    "id": "user-workspace-settings-colours",
    "lang": "it",
-   "file": "user-workspace-settings-colours.it.b800f8256.jpg",
+   "file": "user-workspace-settings-colours.it.b254ff59b.jpg",
    "parts": [
-    "user-workspace-settings-colours--colours.it.b800f8256.jpg",
-    "user-workspace-settings-colours--pattern.it.b800f8256.jpg",
-    "user-workspace-settings-colours--branding.it.b800f8256.jpg"
+    "user-workspace-settings-colours--colours.it.b254ff59b.jpg",
+    "user-workspace-settings-colours--pattern.it.b254ff59b.jpg",
+    "user-workspace-settings-colours--branding.it.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "colours screen"
@@ -2858,14 +2858,14 @@
   {
    "id": "user-workspace-settings-community",
    "lang": "it",
-   "file": "user-workspace-settings-community.it.b800f8256.jpg",
+   "file": "user-workspace-settings-community.it.b254ff59b.jpg",
    "parts": [
-    "user-workspace-settings-community--whatsapp-group.it.b800f8256.jpg",
-    "user-workspace-settings-community--invitation-message.it.b800f8256.jpg"
+    "user-workspace-settings-community--whatsapp-group.it.b254ff59b.jpg",
+    "user-workspace-settings-community--invitation-message.it.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "community and invitations group"

@@ -1195,7 +1195,7 @@ Sus planes han cambiado. Tome la reserva en el Calendario y póngala donde debe 
 
 Se le ha pedido que confirme algo. El número en **Avisos** del Calendario dice cuántas decisiones le esperan.
 
-<p><img src="images/user-reserve-calendar-decisions.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-decisions.es.b254ff59b.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6157,7 +6157,7 @@ Usted quiere su dirección postal en el papel que envía el espacio.
 
 Usted quiere que los miembros encuentren el grupo de WhatsApp de su comunidad.
 
-<p><img src="images/user-workspace-settings-community--whatsapp-group.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-community--whatsapp-group.es.b254ff59b.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6179,7 +6179,7 @@ Usted quiere que los miembros encuentren el grupo de WhatsApp de su comunidad.
 
 Usted quiere que las invitaciones suenen como usted, en cada idioma que use.
 
-<p><img src="images/user-workspace-settings-community--invitation-message.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-community--invitation-message.es.b254ff59b.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6274,7 +6274,7 @@ Usted quiere que la app use sus palabras: otro nombre para un asiento, para un e
 
 Usted quiere que la app vista su color. Elija uno y la app deriva de él sus temas claro y oscuro.
 
-<p><img src="images/user-workspace-settings-colours--colours.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--colours.es.b254ff59b.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6298,7 +6298,7 @@ Usted quiere que la app vista su color. Elija uno y la app deriva de él sus tem
 
 Usted quiere que su espacio se distinga fácilmente de los demás a los que pertenece una persona.
 
-<p><img src="images/user-workspace-settings-colours--pattern.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--pattern.es.b254ff59b.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6319,7 +6319,7 @@ Usted quiere que su espacio se distinga fácilmente de los demás a los que pert
 
 Usted quiere una pequeña marca que represente al espacio: letras sobre un color, o su propio logotipo.
 
-<p><img src="images/user-workspace-settings-colours--branding.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--branding.es.b254ff59b.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6342,7 +6342,7 @@ Usted quiere una pequeña marca que represente al espacio: letras sobre un color
 
 Usted dibujó el plano sobre una fotografía y quiere que la sala se transparente a través del mobiliario.
 
-<p><img src="images/user-workspace-settings-appearance--desk-transparency.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-appearance--desk-transparency.es.b254ff59b.jpg" width="280"></p>
 
 **Pasos**
 
@@ -8694,14 +8694,14 @@ Un pago ya está en la cuenta del cliente, por ejemplo desde el extracto bancari
 
 La empresa debe dinero a un cliente por una nota de crédito, y usted registra que se le devolvió.
 
-<p><img src="images/user-invoicing-refunds--refund.en.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds--refund.en.b254ff59b.jpg" width="280"></p>
 
 *La empresa debe este reembolso*
 
 <details>
 <summary>Captura completa (en inglés)</summary>
 
-<p><img src="images/user-invoicing-refunds.en.b800f8256.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds.en.b254ff59b.jpg" width="280"></p>
 
 </details>
 

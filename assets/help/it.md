@@ -5872,7 +5872,7 @@ Vuole il suo indirizzo postale sulla carta che lo spazio invia.
 
 Vuole che i membri trovino il gruppo WhatsApp della sua comunità.
 
-![](assets/help/images/user-workspace-settings-community--whatsapp-group.it.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-community--whatsapp-group.it.b254ff59b.jpg)
 
 **Passaggi**
 
@@ -5893,7 +5893,7 @@ Vuole che i membri trovino il gruppo WhatsApp della sua comunità.
 
 Vuole che gli inviti suonino come Lei, in ogni lingua che usa.
 
-![](assets/help/images/user-workspace-settings-community--invitation-message.it.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-community--invitation-message.it.b254ff59b.jpg)
 
 **Passaggi**
 
@@ -5984,7 +5984,7 @@ Vuole che l'app usi le sue parole: un altro nome per un posto, per uno stato sul
 
 Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chiaro e scuro.
 
-![](assets/help/images/user-workspace-settings-colours--colours.it.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-colours--colours.it.b254ff59b.jpg)
 
 **Passaggi**
 
@@ -6007,7 +6007,7 @@ Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chia
 
 Vuole che il suo spazio si distingua facilmente dagli altri a cui una persona appartiene.
 
-![](assets/help/images/user-workspace-settings-colours--pattern.it.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-colours--pattern.it.b254ff59b.jpg)
 
 **Passaggi**
 
@@ -6027,7 +6027,7 @@ Vuole che il suo spazio si distingua facilmente dagli altri a cui una persona ap
 
 Vuole un piccolo segno che rappresenti lo spazio: lettere su un colore, oppure il suo logo.
 
-![](assets/help/images/user-workspace-settings-colours--branding.it.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-colours--branding.it.b254ff59b.jpg)
 
 **Passaggi**
 
@@ -8248,7 +8248,7 @@ Un pagamento è già sul conto del cliente, per esempio dall'estratto conto, e l
 
 L'attività deve del denaro a un cliente per una nota di credito, e lei registra che gli è stato rimborsato.
 
-![](assets/help/images/user-invoicing-refunds--refund.en.b800f8256.jpg)
+![](assets/help/images/user-invoicing-refunds--refund.en.b254ff59b.jpg)
 
 *L’attività deve questo rimborso*
 
@@ -10582,7 +10582,7 @@ Vuole un invito che suoni come il suo spazio, nella lingua di chi lo riceve. Ogn
 
 ![](assets/help/images/setup-people-invite.it.b8fa17aa9.jpg)
 
-![](assets/help/images/setup-people-invitation-message--message.it.b800f8256.jpg)
+![](assets/help/images/setup-people-invitation-message--message.it.b254ff59b.jpg)
 
 **Passaggi**
 

@@ -372,7 +372,7 @@ In this chapter:
 
 You want the space to know where it lives. These four choices drive more than they seem to.
 
-<p><img src="images/setup-place-country.en.b800f8256.jpg" width="280"></p>
+<p><img src="images/setup-place-country.en.b254ff59b.jpg" width="280"></p>
 
 *What each choice drives*
 
@@ -1229,7 +1229,7 @@ You want an invitation that sounds like your space, in the language of the perso
 
 <p><img src="images/setup-people-invite.en.b8fa17aa9.jpg" width="280"></p>
 
-<p><img src="images/setup-people-invitation-message--message.en.b800f8256.jpg" width="280"></p>
+<p><img src="images/setup-people-invitation-message--message.en.b254ff59b.jpg" width="280"></p>
 
 **Steps**
 

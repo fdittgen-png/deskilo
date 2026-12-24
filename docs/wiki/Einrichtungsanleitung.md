@@ -1229,7 +1229,7 @@ Sie möchten eine Einladung, die nach Ihrem Space klingt, in der Sprache der Per
 
 <p><img src="images/setup-people-invite.de.b8fa17aa9.jpg" width="280"></p>
 
-<p><img src="images/setup-people-invitation-message--message.de.b800f8256.jpg" width="280"></p>
+<p><img src="images/setup-people-invitation-message--message.de.b254ff59b.jpg" width="280"></p>
 
 **Schritte**
 

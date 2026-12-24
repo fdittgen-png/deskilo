@@ -1229,7 +1229,7 @@ Vuole un invito che suoni come il suo spazio, nella lingua di chi lo riceve. Ogn
 
 <p><img src="images/setup-people-invite.it.b8fa17aa9.jpg" width="280"></p>
 
-<p><img src="images/setup-people-invitation-message--message.it.b800f8256.jpg" width="280"></p>
+<p><img src="images/setup-people-invitation-message--message.it.b254ff59b.jpg" width="280"></p>
 
 **Passaggi**
 

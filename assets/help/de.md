@@ -1076,7 +1076,7 @@ Was auf eine Bestätigung wartet:
 
 Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Kurse, Hinweise, Nachrichten, fällige Zahlungen. Der Kalender zeigt alles an seinem Tag und zu seiner Uhrzeit, und jeder Eintrag öffnet seine Quelle.
 
-![](assets/help/images/user-reserve-calendar.de.b800f8256.jpg)
+![](assets/help/images/user-reserve-calendar.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -1100,7 +1100,7 @@ Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Kurse, Hinweise, Na
 
 Sie möchten einen Tag, eine Woche oder einen Monat auf einen Blick sehen oder als Liste lesen.
 
-![](assets/help/images/user-reserve-calendar-views.de.b800f8256.jpg)
+![](assets/help/images/user-reserve-calendar-views.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -1147,7 +1147,7 @@ Ihre Pläne haben sich geändert. Nehmen Sie die Buchung im Kalender und setzen 
 
 Sie wurden gebeten, etwas zu bestätigen. Die Zahl an **Hinweise** im Kalender sagt, wie viele Entscheidungen auf Sie warten.
 
-![](assets/help/images/user-reserve-calendar-decisions.de.b800f8256.jpg)
+![](assets/help/images/user-reserve-calendar-decisions.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -1168,7 +1168,7 @@ Sie wurden gebeten, etwas zu bestätigen. Die Zahl an **Hinweise** im Kalender s
 
 Sie suchen nur Buchungen oder nur einen Raum. **Filter** zeigt, was Sie brauchen, und lässt den Rest weg.
 
-![](assets/help/images/user-reserve-calendar-filters.de.b800f8256.jpg)
+![](assets/help/images/user-reserve-calendar-filters.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -1190,7 +1190,7 @@ Sie suchen nur Buchungen oder nur einen Raum. **Filter** zeigt, was Sie brauchen
 
 Sie möchten eine Buchung, oder alles auf dem Bildschirm, im Kalender Ihres Smartphones oder Computers haben. Die App schreibt eine Standard-Kalenderdatei, die Google, Outlook, Apple und andere importieren.
 
-![](assets/help/images/user-reserve-calendar-file.de.b800f8256.jpg)
+![](assets/help/images/user-reserve-calendar-file.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -5872,7 +5872,7 @@ Sie möchten Ihre Postadresse auf dem Papier, das der Space verschickt.
 
 Sie möchten, dass Mitglieder die WhatsApp-Gruppe Ihrer Gemeinschaft finden.
 
-![](assets/help/images/user-workspace-settings-community--whatsapp-group.de.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-community--whatsapp-group.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -5893,7 +5893,7 @@ Sie möchten, dass Mitglieder die WhatsApp-Gruppe Ihrer Gemeinschaft finden.
 
 Sie möchten, dass Einladungen nach Ihnen klingen, in jeder Sprache, die Sie nutzen.
 
-![](assets/help/images/user-workspace-settings-community--invitation-message.de.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-community--invitation-message.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -5984,7 +5984,7 @@ Sie möchten, dass die App Ihre Wörter verwendet: einen anderen Namen für eine
 
 Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leitet daraus ihr helles und ihr dunkles Design ab.
 
-![](assets/help/images/user-workspace-settings-colours--colours.de.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-colours--colours.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -6007,7 +6007,7 @@ Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leit
 
 Sie möchten, dass sich Ihr Space leicht von den anderen unterscheiden lässt, denen eine Person angehört.
 
-![](assets/help/images/user-workspace-settings-colours--pattern.de.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-colours--pattern.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -6027,7 +6027,7 @@ Sie möchten, dass sich Ihr Space leicht von den anderen unterscheiden lässt, d
 
 Sie möchten ein kleines Zeichen, das für den Space steht: Buchstaben auf einer Farbe oder Ihr eigenes Logo.
 
-![](assets/help/images/user-workspace-settings-colours--branding.de.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-colours--branding.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -6049,7 +6049,7 @@ Sie möchten ein kleines Zeichen, das für den Space steht: Buchstaben auf einer
 
 Sie haben den Plan über ein Foto gezeichnet und möchten, dass der Raum durch die Möbel scheint.
 
-![](assets/help/images/user-workspace-settings-appearance--desk-transparency.de.b800f8256.jpg)
+![](assets/help/images/user-workspace-settings-appearance--desk-transparency.de.b254ff59b.jpg)
 
 **Schritte**
 
@@ -8248,7 +8248,7 @@ Eine Zahlung steht schon auf dem Konto des Kunden, zum Beispiel aus dem Kontoaus
 
 Der Betrieb schuldet einem Kunden Geld aus einer Gutschrift, und Sie erfassen, dass es ausgezahlt wurde.
 
-![](assets/help/images/user-invoicing-refunds--refund.en.b800f8256.jpg)
+![](assets/help/images/user-invoicing-refunds--refund.en.b254ff59b.jpg)
 
 *Der Betrieb schuldet diese Erstattung*
 
@@ -10582,7 +10582,7 @@ Sie möchten eine Einladung, die nach Ihrem Space klingt, in der Sprache der Per
 
 ![](assets/help/images/setup-people-invite.de.b8fa17aa9.jpg)
 
-![](assets/help/images/setup-people-invitation-message--message.de.b800f8256.jpg)
+![](assets/help/images/setup-people-invitation-message--message.de.b254ff59b.jpg)
 
 **Schritte**
 

@@ -1229,7 +1229,7 @@ Usted quiere una invitación que suene a su espacio, en el idioma de quien la re
 
 <p><img src="images/setup-people-invite.es.b8fa17aa9.jpg" width="280"></p>
 
-<p><img src="images/setup-people-invitation-message--message.es.b800f8256.jpg" width="280"></p>
+<p><img src="images/setup-people-invitation-message--message.es.b254ff59b.jpg" width="280"></p>
 
 **Pasos**
 

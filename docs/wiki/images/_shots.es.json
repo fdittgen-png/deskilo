@@ -299,13 +299,13 @@
   {
    "id": "setup-people-invitation-message",
    "lang": "es",
-   "file": "setup-people-invitation-message.es.b800f8256.jpg",
+   "file": "setup-people-invitation-message.es.b254ff59b.jpg",
    "parts": [
-    "setup-people-invitation-message--message.es.b800f8256.jpg"
+    "setup-people-invitation-message--message.es.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "the invitation message editor with its tags"
@@ -2157,11 +2157,11 @@
   {
    "id": "user-reserve-calendar-decisions",
    "lang": "es",
-   "file": "user-reserve-calendar-decisions.es.b800f8256.jpg",
+   "file": "user-reserve-calendar-decisions.es.b254ff59b.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "decisions that wait for the person, under the Calendar's Alerts"
@@ -2828,13 +2828,13 @@
   {
    "id": "user-workspace-settings-appearance",
    "lang": "es",
-   "file": "user-workspace-settings-appearance.es.b800f8256.jpg",
+   "file": "user-workspace-settings-appearance.es.b254ff59b.jpg",
    "parts": [
-    "user-workspace-settings-appearance--desk-transparency.es.b800f8256.jpg"
+    "user-workspace-settings-appearance--desk-transparency.es.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "appearance and wording group"
@@ -2842,15 +2842,15 @@
   {
    "id": "user-workspace-settings-colours",
    "lang": "es",
-   "file": "user-workspace-settings-colours.es.b800f8256.jpg",
+   "file": "user-workspace-settings-colours.es.b254ff59b.jpg",
    "parts": [
-    "user-workspace-settings-colours--colours.es.b800f8256.jpg",
-    "user-workspace-settings-colours--pattern.es.b800f8256.jpg",
-    "user-workspace-settings-colours--branding.es.b800f8256.jpg"
+    "user-workspace-settings-colours--colours.es.b254ff59b.jpg",
+    "user-workspace-settings-colours--pattern.es.b254ff59b.jpg",
+    "user-workspace-settings-colours--branding.es.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "colours screen"
@@ -2858,14 +2858,14 @@
   {
    "id": "user-workspace-settings-community",
    "lang": "es",
-   "file": "user-workspace-settings-community.es.b800f8256.jpg",
+   "file": "user-workspace-settings-community.es.b254ff59b.jpg",
    "parts": [
-    "user-workspace-settings-community--whatsapp-group.es.b800f8256.jpg",
-    "user-workspace-settings-community--invitation-message.es.b800f8256.jpg"
+    "user-workspace-settings-community--whatsapp-group.es.b254ff59b.jpg",
+    "user-workspace-settings-community--invitation-message.es.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "800f8256",
+   "build": "254ff59b",
    "version": "1.0.3+4",
    "taken": "2026-12-24",
    "shows": "community and invitations group"
