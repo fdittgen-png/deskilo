@@ -3,7 +3,7 @@
 -- later read, and such a draft has no total. What is typed wrong is refused as before. An unfinished draft goes to nobody:
 -- sending, confirming and every conversion refuse it with DKQ06 and the names. Rolled back.
 begin;
-select plan(68);
+select plan(69);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00054440' || lpad(n::text, 4, '0'))::uuid;
@@ -148,6 +148,8 @@ select is(pg_temp.call('prepare_quote_conversion_v1(%s, %s, pg_temp.today(), pg_
   'nor an invoice');
 select is(pg_temp.missing(pg_temp.quote(pg_temp.item(402))), 'line_1_unit_price,line_1_variant',
   'variants that cost differently: no price is put in before one is chosen');
+select is(pg_temp.missing(pg_temp.quote(pg_temp.item(402, '{"unit_price": "10"}'))), 'line_1_unit_price,line_1_variant',
+  'nor is the item''s own price kept, which nobody typed');
 select is(pg_temp.missing(pg_temp.quote(pg_temp.item(403))), 'line_1_variant', 'one price for all: the line has it before the variant is chosen');
 do $$ begin perform set_config('t.v2', pg_temp.quote(pg_temp.item(402, jsonb_build_object('variant_id', pg_temp.u(501))),
   current_setting('t.vq'), 1), false); end $$;

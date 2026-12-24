@@ -37,10 +37,13 @@ begin
     end if;
     -- an item is priced by its unit, and by its variant where variants have prices of their own: while either is left
     -- out it has no configured price, and none is guessed
-    if v_item is null or (v_source <> 'manual' and v_line ->> 'supply' = 'goods'
-         and (v_line -> 'unit' is null
-              or (v_line ->> 'variant_id' is null and exists (select 1 from public.item_variants x
-                    where x.item_id = v_item and x.workspace_id = p_workspace_id and x.active and x.price_cents is not null)))) then
+    if v_source <> 'manual' and v_line ->> 'supply' = 'goods' and v_item is not null
+       and (v_line -> 'unit' is null
+            or (v_line ->> 'variant_id' is null and exists (select 1 from public.item_variants x
+                  where x.item_id = v_item and x.workspace_id = p_workspace_id and x.active and x.price_cents is not null))) then
+      -- nobody typed the price that was sent, so it is not kept either
+      v_line := (v_line - 'unit_price') || jsonb_build_object('price_source', 'none');
+    elsif v_item is null then
       v_line := v_line || jsonb_build_object('price_source', 'none');
     elsif v_source = 'manual' then
       v_line := v_line || jsonb_build_object('price_source', 'manual');
