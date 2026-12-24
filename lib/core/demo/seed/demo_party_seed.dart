@@ -5,6 +5,7 @@
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 
 import '../data/supplier_repository.dart';
+import 'demo_session_facts.dart' show demoReferenceTomSupplier;
 
 /// The supplier the Demo's member Bruno Kessler also is.
 const _demoMemberSupplier = Supplier(
@@ -27,5 +28,5 @@ const demoCustomerSupplier = Supplier(
 
 /// The Demo's suppliers: [others], the member and the billing customer who also supply, and their links.
 FakeSupplierRepository demoSuppliersWithParties(List<Supplier> others) => FakeSupplierRepository()
-  ..suppliers.addAll([...others, _demoMemberSupplier, demoCustomerSupplier])
+  ..suppliers.addAll([...others, demoReferenceTomSupplier, _demoMemberSupplier, demoCustomerSupplier])
   ..partyMembers.addAll({_demoMemberSupplier.id: 'member-2', demoCustomerSupplier.id: 'demo-customer-lumi'});

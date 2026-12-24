@@ -37,7 +37,7 @@ class InMemoryPlacePayments {
 
   /// What a place of [memberId] in [sessionId] made at the desk or the door owes: paid by a pass held, else open.
   PlacePayment placeOf(String sessionId, String memberId) {
-    final price = _prices[sessionId] ?? 0;
+    final price = priceOf(sessionId);
     if (price == 0) return PlacePayment(currency: currency);
     final paid = _take(memberId, sessionId);
     return PlacePayment(currency: currency, openMinor: paid == null ? price : null, paidBy: paid);

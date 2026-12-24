@@ -113,15 +113,19 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
     );
     if (accept == null || !mounted) return;
     setState(() => _busy = true);
+    var now = true;
     final done = await runGuarded(
       context,
       domain: 'events',
       message: 'decide own request failed',
       errorText: l10n.requestDecideFailed,
-      action: () => answerEvent(ref, _event.id, accept: accept),
+      action: () async => now = await answerEvent(ref, _event.id, accept: accept),
     );
     if (!mounted) return;
-    if (done) {
+    if (done && !now) {
+      // done, though perhaps not by this person or not this way: what was asked for is not claimed
+      AppSnack.info(context, l10n.refusalAlreadyDecided);
+    } else if (done) {
       AppSnack.success(context, accept ? l10n.eventDecidedAccepted(widget.line) : l10n.eventDecidedDeclined(widget.line));
     }
     _finish(done: done);

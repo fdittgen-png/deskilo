@@ -41,6 +41,10 @@ class DemoInvoiceQueries implements InvoiceQueries {
   }
 
   @override
+  Future<Invoice?> fetchInvoice(String workspaceId, String invoiceId) async =>
+      (await fetchInvoices(workspaceId)).where((i) => i.id == invoiceId).firstOrNull;
+
+  @override
   Future<List<(String, int)>> fetchConsumedPaymentIds(
     String workspaceId,
   ) async => [

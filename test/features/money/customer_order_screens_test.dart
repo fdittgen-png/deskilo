@@ -6,6 +6,8 @@
 // takes its number, a confirmed order offers Amend and Cancel (with a reason)
 // and each is the server's decision, and the editor saves a draft at its version
 // and says a stale save.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/time/calendar_days.dart';
@@ -443,12 +445,57 @@ void main() {
       await tester.ensureVisible(find.byKey(const ValueKey('goods-deliver')));
       await tester.tap(find.byKey(const ValueKey('goods-deliver')));
       await _settle(tester);
-      final confirm = find.byKey(const ValueKey('goods-delivery-confirm'));
-      if (confirm.evaluate().isNotEmpty) {
-        await tester.tap(confirm);
-        await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('goods-deliver-submit')));
+      await _settle(tester);
+      expect(port.asked.map((a) => a.$1), [GoodsDeliverySource.order]);
+    });
+
+    testWidgets('delivered in full: the order, the list and "To deliver" change together, and Deliver rests until then', (tester) async {
+      final port = _DeliversAll();
+      final setup = await _open(
+        tester,
+        const Row(
+          children: [
+            Expanded(child: CustomerOrdersScreen()),
+            Expanded(child: CustomerOrderScreen(orderId: 'order-3')),
+          ],
+        ),
+        extra: [
+          features,
+          goodsDeliveryPortProvider.overrideWithValue(port),
+        ],
+        size: const Size(1900, 1600),
+      );
+      port.orders = setup.orders
+        ..seedConfirmed(setup.workspaceId, subjectId: 'c-1', lines: const [mugs], orderedOn: _now)
+        ..seedConfirmed(setup.workspaceId, subjectId: 'c-1', lines: const [mugs], orderedOn: _now);
+      ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
+        ..invalidate(customerOrderProvider)
+        ..invalidate(customerOrdersProvider);
+      await _settle(tester);
+      String chip() => [
+        for (final text in tester.widgetList<Text>(
+          find.descendant(of: find.byKey(const ValueKey('records-chip-to-deliver')), matching: find.byType(Text)),
+        ))
+          text.data ?? text.textSpan?.toPlainText() ?? '',
+      ].join(' ');
+      expect(chip(), contains('2'));
+      final deliver = find.byKey(const ValueKey('goods-deliver'));
+      await tester.ensureVisible(deliver);
+      await tester.tap(deliver);
+      await _settle(tester);
+      port.held = Completer<void>();
+      await tester.tap(find.byKey(const ValueKey('goods-deliver-submit')));
+      for (var i = 0; i < 30; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
       }
-      expect(port.asked.map((a) => a.$1), everyElement(GoodsDeliverySource.order));
+      // delivered, the form closed after its wait, and what is left is still being read
+      expect(find.byKey(const ValueKey('goods-deliver-submit')), findsNothing);
+      expect(tester.widget<ButtonStyleButton>(deliver).enabled, isFalse);
+      port.held!.complete();
+      await _settle(tester);
+      expect(chip(), contains('1'));
+      expect(chip(), isNot(contains('2')));
     });
 
     testWidgets('an order of services, or a draft, shows no deliveries', (tester) async {
@@ -504,6 +551,30 @@ class _Deliveries implements GoodsDeliveryPort {
 
   @override
   Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {}
+}
+
+/// A server that delivers all of the order asked for; what was delivered is read when the test says so.
+class _DeliversAll extends _Deliveries {
+  late FakeCustomerOrderRepository orders;
+  Completer<void>? held;
+
+  @override
+  Future<List<GoodsDelivery>> deliveries(String workspaceId, GoodsDeliverySource source, String sourceId) async {
+    await held?.future;
+    return const [];
+  }
+
+  @override
+  Future<DeliveryMade> deliver(
+    String workspaceId,
+    GoodsDeliverySource source,
+    String sourceId, {
+    required Map<String, ExactQuantity> lines,
+    required String requestId,
+  }) {
+    orders.markDelivered(sourceId);
+    return super.deliver(workspaceId, source, sourceId, lines: lines, requestId: requestId);
+  }
 }
 
 /// A server that invoiced the order and whose answer was lost on the way back.
