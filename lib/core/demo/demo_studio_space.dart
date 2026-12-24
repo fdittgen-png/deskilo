@@ -12,11 +12,12 @@ import 'data/event_visibility.dart';
 import 'data/floor_plan_repository.dart';
 import 'data/money/demo_member_statement.dart';
 import 'data/workspace_repository.dart';
+import 'demo_clock.dart' show demoWallClockOr;
 import 'demo_space_ids.dart';
 import 'demo_space_listing.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_calendar_seed.dart';
-import 'seed/demo_session_seed.dart' show seedStudioRoomHire;
+import 'seed/demo_session_seed.dart' show demoStudioZone, seedStudioRoomHire;
 import 'seed/demo_space_seed.dart' show seedStudioClosure;
 import 'seed/demo_studio_course.dart' show seedStudioCourseInvoice;
 import 'seed/demo_studio_seed.dart';
@@ -32,10 +33,10 @@ class DemoStudioData with DemoOwnStores {
 
   /// The business's row and its owner, beside [home]: dormant, in no list of spaces until its link opens it
   /// ([DemoFixture.revealStudio]).
-  static DemoSpaceListing list({required FakeWorkspaceRepository home}) {
+  static DemoSpaceListing list({required FakeWorkspaceRepository home, required DateTime now}) {
     final space = FakeWorkspaceRepository(workspaces: home.workspaces);
     home.workspaces.add(demoStudioSpace());
-    seedStudioPeople(space);
+    seedStudioPeople(space, demoWallClockOr(now, demoStudioZone));
     return DemoSpaceListing(demoStudioSpaceId, space, home)..dormant = true;
   }
 

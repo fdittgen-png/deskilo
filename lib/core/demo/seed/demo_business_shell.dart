@@ -59,6 +59,15 @@ DemoBusinessRow demoBusinessRow(DemoBusinessFacts facts, Map<String, bool> profi
   };
 }
 
+/// Says of the customer [id] of the business in [space] when they [joined], and whether they have [left] since.
+void dateDemoCustomer(FakeWorkspaceRepository space, String id, {required DateTime joined, required bool left}) {
+  final at = space.otherMembers.indexWhere((m) => m.id == id);
+  space.otherMembers[at] = space.otherMembers[at].copyWith(
+    joinedAt: joined,
+    status: left ? MemberStatus.exited : MemberStatus.active,
+  );
+}
+
 /// [owner] owns the business [workspaceId] (ownership is the membership of THIS business), and each of [customers]
 /// (id, name) is a member of it with no account: a space is never one person.
 void seedDemoBusinessPeople(
