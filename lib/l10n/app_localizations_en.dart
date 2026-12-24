@@ -35509,6 +35509,238 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderStatusOpen => 'Open';
 
   @override
+  String orderSupplyAgainstEarlier(int count, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return '$price, $_temp0 earlier';
+  }
+
+  @override
+  String orderSupplyAgainstLater(int count, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return '$price, $_temp0 later';
+  }
+
+  @override
+  String orderSupplyAgainstSameDay(String price) {
+    return '$price, on the same day';
+  }
+
+  @override
+  String get orderSupplyArrivalUnknown => 'Arrival unknown';
+
+  @override
+  String orderSupplyArrives(String day) {
+    return 'Arrives $day';
+  }
+
+  @override
+  String orderSupplyArrivesEarly(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return 'Arrives $day, $_temp0 before the wanted day';
+  }
+
+  @override
+  String orderSupplyArrivesLate(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return 'Arrives $day, $_temp0 late';
+  }
+
+  @override
+  String orderSupplyArrivesOnTime(String day) {
+    return 'Arrives $day, on the wanted day';
+  }
+
+  @override
+  String orderSupplyBuys(String quantity, String total) {
+    return '$quantity for $total';
+  }
+
+  @override
+  String orderSupplyBuysUnpriced(String quantity) {
+    return '$quantity, no price recorded';
+  }
+
+  @override
+  String orderSupplyDraftsCreated(int count, String numbers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Draft orders $numbers created. Nothing was ordered or sent.',
+      one: 'Draft order $numbers created. Nothing was ordered or sent.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orderSupplyInDrafts(int count, String quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$quantity stand in a purchase draft already.',
+      one: '$quantity stands in a purchase draft already.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orderSupplyLess(String amount) {
+    return '$amount less';
+  }
+
+  @override
+  String orderSupplyMake(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Create $count purchase drafts',
+      one: 'Create purchase draft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orderSupplyMore(String amount) {
+    return '$amount more';
+  }
+
+  @override
+  String orderSupplyNeeded(String needed, String left) {
+    return '$needed of $left still needed';
+  }
+
+  @override
+  String orderSupplyNeededStock(String needed, String left, String stock) {
+    return '$needed of $left still needed: $stock in stock';
+  }
+
+  @override
+  String orderSupplyNeededStockWay(
+    int count,
+    String needed,
+    String left,
+    String stock,
+    String way,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$way on their way',
+      one: '$way on its way',
+    );
+    return '$needed of $left still needed: $stock in stock, $_temp0';
+  }
+
+  @override
+  String orderSupplyNeededStockWayDay(
+    int count,
+    String needed,
+    String left,
+    String stock,
+    String way,
+    String day,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$way on their way',
+      one: '$way on its way',
+    );
+    return '$needed of $left still needed: $stock in stock, $_temp0, first on $day';
+  }
+
+  @override
+  String orderSupplyNeededWay(
+    int count,
+    String needed,
+    String left,
+    String way,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$way on their way',
+      one: '$way on its way',
+    );
+    return '$needed of $left still needed: $_temp0';
+  }
+
+  @override
+  String orderSupplyNeededWayDay(
+    int count,
+    String needed,
+    String left,
+    String way,
+    String day,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$way on their way',
+      one: '$way on its way',
+    );
+    return '$needed of $left still needed: $_temp0, first on $day';
+  }
+
+  @override
+  String get orderSupplyNoItem =>
+      'No item is chosen for this line yet, so what is missing cannot be worked out.';
+
+  @override
+  String get orderSupplyNoSupplier => 'No supplier is recorded for this item.';
+
+  @override
+  String orderSupplyNotMade(String supplier, String why) {
+    return 'No purchase draft was made for $supplier: $why';
+  }
+
+  @override
+  String get orderSupplyNotRead => 'What is still needed could not be read.';
+
+  @override
+  String orderSupplyNoticeWith(String created, String unpriced) {
+    return '$created $unpriced.';
+  }
+
+  @override
+  String get orderSupplyOpenDraft => 'Open the draft';
+
+  @override
+  String get orderSupplyOpenItem => 'Open the item';
+
+  @override
+  String get orderSupplyOpenOrders => 'Open the purchase orders';
+
+  @override
+  String get orderSupplySamePrice => 'Same price';
+
+  @override
+  String get orderSupplyTitle => 'Still needed';
+
+  @override
+  String get orderSupplyUnread =>
+      'The stock of this item is counted in another unit, so what is missing cannot be worked out.';
+
+  @override
   String get orderTypeAll => 'All types';
 
   @override

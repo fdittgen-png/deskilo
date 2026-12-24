@@ -10,6 +10,9 @@ import '../data/supabase_customer_order_repository.dart';
 import '../domain/customer_order.dart';
 import '../domain/order_project_choice.dart';
 import 'credit_providers.dart';
+import 'money_workspace_seam.dart';
+import 'recorded_suppliers.dart' show recordingOrderSupply;
+import 'supplier_providers.dart' show shownWithSuppliers;
 
 final customerOrderRepositoryProvider = Provider<CustomerOrderRepository>(
   (ref) => SupabaseCustomerOrderRepository(ref.watch(moneyClientProvider)),
@@ -92,6 +95,35 @@ final customerOrderProvider = FutureProvider.autoDispose
       (ref, key) => ref.watch(customerOrderRepositoryProvider).orderById(key.workspaceId, key.orderId),
       retry: (_, _) => null,
       name: 'customerOrderProvider',
+    );
+
+/// Whether the person may ask what an order needs: the business keeps stock, and they see it, manage it or buy.
+final mayReadOrderSupplyProvider = Provider.autoDispose<bool>((ref) {
+  if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement)) return false;
+  const either = {WorkspacePermission.viewStock, WorkspacePermission.manageStock, WorkspacePermission.managePurchases};
+  return ref.watch(myPermissionsProvider).any(either.contains);
+});
+
+/// What one order still needs and who can bring it, its suppliers invented while the app is filmed. Null when there is
+/// nothing to say, and nothing is asked for whoever may not know it. A failure is traced here and stays an error.
+final orderSupplyProvider = FutureProvider.autoDispose
+    .family<OrderSupply?, ({String workspaceId, String orderId})>(
+      (ref, key) async {
+        if (!ref.watch(mayReadOrderSupplyProvider)) return null;
+        try {
+          return await shownWithSuppliers(
+            ref,
+            key.workspaceId,
+            ref.watch(customerOrderRepositoryProvider).supply(key.workspaceId, key.orderId),
+            (supply, keys) => supply == null ? null : recordingOrderSupply(supply, keys),
+          );
+        } on Object catch (e, st) {
+          TraceLogger.instance.warn('money', 'what an order still needs was not read', error: e, stackTrace: st);
+          rethrow;
+        }
+      },
+      retry: (_, _) => null,
+      name: 'orderSupplyProvider',
     );
 
 /// Who moved one order and when, newest first, a page at a time. A refusal of the first page stays an error the card
