@@ -15,6 +15,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../features/money/purchase_bill_form_kit.dart';
+
 const _ws = 'ws-1';
 const _supplies = '$_ws-cat-supplies';
 const _equipment = '$_ws-cat-equipment';
@@ -44,7 +46,7 @@ void main() {
     final id = await purchases.saveDraft(
       _ws,
       requestId,
-      PurchaseBillDraft(grossCents: 4200, reference: reference, supplierId: 's-1', categoryId: categoryId),
+      oneLineBill(grossCents: 4200, reference: reference, supplierId: 's-1', categoryId: categoryId),
     );
     return purchases.fetchDetail(_ws, id);
   }
@@ -92,7 +94,7 @@ void main() {
     final saved = await purchases.saveDraft(
       _ws,
       'r-again',
-      PurchaseBillDraft(
+      oneLineBill(
         purchaseId: bill.summary.id,
         expectedRevision: kept.revision,
         grossCents: 4300,

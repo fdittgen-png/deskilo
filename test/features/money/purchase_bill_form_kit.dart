@@ -7,6 +7,7 @@ import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/features/money/domain/document_exchange_rate.dart';
 import 'package:deskilo/features/money/domain/purchase_draft.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart';
@@ -35,6 +36,37 @@ class BillPurchases extends FakePurchaseRepository {
   }
 }
 
+/// A bill of one line, for a test that is not about its lines.
+PurchaseBillDraft oneLineBill({
+  required int grossCents,
+  int? taxCents,
+  String description = '',
+  String recognitionKind = 'unresolved',
+  PurchasePlace? place,
+  String? purchaseId,
+  int expectedRevision = 0,
+  String? supplierId,
+  String reference = '',
+  DateTime? originalDate,
+  DateTime? dueOn,
+  String? currency,
+  ExchangeRateEntry? exchangeRate,
+  String? sourceBankLineId,
+  String? categoryId,
+}) => PurchaseBillDraft.withLines(
+  lines: [PurchaseLineDraft(grossCents: grossCents, taxCents: taxCents, description: description, recognitionKind: recognitionKind, place: place)],
+  purchaseId: purchaseId,
+  expectedRevision: expectedRevision,
+  supplierId: supplierId,
+  reference: reference,
+  originalDate: originalDate,
+  dueOn: dueOn,
+  currency: currency,
+  exchangeRate: exchangeRate,
+  sourceBankLineId: sourceBankLineId,
+  categoryId: categoryId,
+);
+
 /// Orders that keep which bill was linked to which of them; [bills] is what was charged and received of one.
 class BillOrders extends FakePurchaseOrderRepository {
   BillOrders(this.known, {this.bills, this.linked}) : super(suppliers: () => const [], services: () => const [], now: () => DateTime(2026, 12, 23));
@@ -60,13 +92,15 @@ class BillOrders extends FakePurchaseOrderRepository {
   Future<void> linkBill(String workspaceId, String purchaseId, String? orderId) async => links.add((purchaseId, orderId));
 }
 
-/// An order [id] of the supplier 's-1' in [state] with one line per price of [prices], taxed at [vat]; [received] of each has arrived.
+/// An order [id] of the supplier 's-1' in [state] with one line per price of [prices], taxed at [vat]; [received] of each has
+/// arrived. With [ofItems] its lines buy the items 'item-1', 'item-2' and so on.
 PurchaseOrder billOrder(
   String id,
   List<int> prices, {
   double? vat = 20,
   String received = '0',
   PurchaseOrderState state = PurchaseOrderState.sent,
+  bool ofItems = false,
 }) => PurchaseOrder(
   id: id,
   reference: id,
@@ -79,6 +113,7 @@ PurchaseOrder billOrder(
     for (final (i, price) in prices.indexed)
       PurchaseOrderLine(
         lineNo: i + 1,
+        serviceId: ofItems ? 'item-${i + 1}' : null,
         description: '$id line ${i + 1}',
         quantity: 2,
         unitPriceCents: price,
@@ -105,6 +140,7 @@ Future<void> pumpBill(
   BillOrders? orders,
   Size size = const Size(1440, 900),
   double scale = 1,
+  Set<String> features = const {purchaseOrdersKey},
   List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = size;
@@ -117,7 +153,7 @@ Future<void> pumpBill(
       retry: (_, _) => null,
       overrides: [
         clockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 23, 10))),
-        enabledFeatureKeysProvider.overrideWithValue({purchaseOrdersKey}),
+        enabledFeatureKeysProvider.overrideWithValue(features),
         purchaseRepositoryProvider.overrideWithValue(purchases),
         purchaseOrderRepositoryProvider.overrideWithValue(orders ?? BillOrders(const [])),
         suppliersProvider.overrideWith((ref, ws) async => const [Supplier(id: 's-1', number: '401', name: 'Agence Numa')]),
@@ -143,6 +179,7 @@ Future<void> openNewBill(
   required BillPurchases purchases,
   BillOrders? orders,
   Size size = const Size(1440, 900),
+  Set<String> features = const {purchaseOrdersKey},
   List<Override> overrides = const [],
   void Function(BuildContext context)? open,
 }) async {
@@ -158,6 +195,7 @@ Future<void> openNewBill(
     purchases: purchases,
     orders: orders,
     size: size,
+    features: features,
     overrides: overrides,
   );
   await tapBill(tester, 'open');
@@ -175,6 +213,14 @@ Future<void> tapBill(WidgetTester tester, String key, {bool settle = true}) asyn
 Future<void> typeBill(WidgetTester tester, String key, String text) async {
   await tester.ensureVisible(billField(key));
   await tester.enterText(billField(key), text);
+  await tester.pumpAndSettle();
+}
+
+/// Types the day [text] into the date field [key].
+Future<void> dateBill(WidgetTester tester, String key, String text) async {
+  final field = find.descendant(of: billField(key), matching: find.byType(EditableText));
+  await tester.ensureVisible(field);
+  await tester.enterText(field, text);
   await tester.pumpAndSettle();
 }
 

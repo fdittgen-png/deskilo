@@ -16,6 +16,8 @@ import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../features/money/purchase_bill_form_kit.dart';
+
 const _ws = 'ws-1';
 const _supplies = 'cat-supplies';
 const _snacks = 'cat-snacks';
@@ -51,7 +53,7 @@ void main() {
     int gross = 4200,
     String? sourceBankLineId,
   }) =>
-      PurchaseBillDraft(
+      oneLineBill(
         purchaseId: purchaseId,
         expectedRevision: expectedRevision,
         grossCents: gross,

@@ -8,6 +8,7 @@ import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/features/money/application/purchase_commands.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchases_sheet.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -16,8 +17,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'purchase_bill_form_kit.dart';
+
+/// [body] over [overrides], in a business with the usual VAT rates.
 Widget _app(Widget body, List<Override> overrides) => ProviderScope(
-  overrides: overrides,
+  overrides: [vatRatesProvider.overrideWith((ref) async => billRates), ...overrides],
   child: MaterialApp(
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
@@ -89,7 +93,7 @@ void main() {
   });
 
   test('the bill payload carries no actor, state or total', () {
-    final payload = PurchaseBillDraft(
+    final payload = oneLineBill(
       grossCents: 90000,
       taxCents: 15000,
       reference: 'F-7',
@@ -104,7 +108,7 @@ void main() {
     }
     final line = (payload['lines']! as List).single as Map;
     expect(line['net_cents'], 75000);
-    final untaxed = const PurchaseBillDraft(grossCents: 100).toPayload();
+    final untaxed = oneLineBill(grossCents: 100).toPayload();
     expect(
       ((untaxed['lines']! as List).single as Map).containsKey('tax_cents'),
       isFalse,
@@ -120,7 +124,7 @@ void main() {
         await commands.saveBill(
           'ws',
           'r1',
-          const PurchaseBillDraft(grossCents: 0),
+          oneLineBill(grossCents: 0),
         ),
         isNull,
       );
@@ -128,7 +132,7 @@ void main() {
         await commands.saveBill(
           'ws',
           'r2',
-          const PurchaseBillDraft(grossCents: 100, taxCents: 101),
+          oneLineBill(grossCents: 100, taxCents: 101),
         ),
         isNull,
       );
@@ -136,7 +140,7 @@ void main() {
       final id = await commands.saveBill(
         'ws',
         'r3',
-        const PurchaseBillDraft(grossCents: 100, taxCents: 0),
+        oneLineBill(grossCents: 100, taxCents: 0),
       );
       expect(id, isNotNull);
       // a stated zero is a tax, not an unknown one
@@ -146,7 +150,7 @@ void main() {
         await commands.saveBill(
           'ws',
           'r3',
-          const PurchaseBillDraft(grossCents: 100, taxCents: 0),
+          oneLineBill(grossCents: 100, taxCents: 0),
         ),
         id,
       );
@@ -178,7 +182,7 @@ void main() {
     await tester.tap(find.byKey(ValueKey('purchase-$id')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('purchase-state')), findsOneWidget);
-    expect(find.textContaining('Tax not stated'), findsOneWidget);
+    expect(find.textContaining('Tax not stated'), findsNothing, reason: 'the usual rate says it');
   });
 
   testWidgets('a member sees no capture door', (tester) async {
@@ -229,14 +233,15 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('purchase-add-bill')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('purchase-gross')), '10');
-    await tester.enterText(find.byKey(const ValueKey('purchase-tax')), '11');
+    await tapBill(tester, 'purchase-line-more');
+    await typeBill(tester, 'purchase-tax', '11');
     await tester.tap(find.byKey(const ValueKey('purchase-save')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('purchase-invalid')), findsOneWidget);
     expect(await repo.fetchPurchases('ws'), isEmpty);
   });
 
-  testWidgets('what the bill is for is chosen in plain words, defaults to review '
+  testWidgets('what the bill is for is chosen in plain words, starts at day-to-day use '
       'and travels with the line (#2576)', (tester) async {
     final repo = FakePurchaseRepository();
     await tester.pumpWidget(
@@ -247,7 +252,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('purchase-add-bill')));
     await tester.pumpAndSettle();
-    expect(find.text('Needs review'), findsOneWidget, reason: 'no one has to choose to submit');
+    expect(find.text('Day-to-day use'), findsOneWidget, reason: 'no one has to choose to submit');
     await tester.enterText(find.byKey(const ValueKey('purchase-gross')), '1440');
     // #4065 — what it is for is under Accounting, below the amounts.
     await tester.ensureVisible(find.byKey(const ValueKey('purchase-purpose')));
@@ -262,8 +267,8 @@ void main() {
   });
 
   test('the draft payload carries the purpose of the line', () {
-    const draft = PurchaseBillDraft(grossCents: 100, recognitionKind: 'deposit');
+    final draft = oneLineBill(grossCents: 100, recognitionKind: 'deposit');
     expect((draft.toPayload()['lines']! as List<Object?>).single, containsPair('recognition_kind', 'deposit'));
-    expect(const PurchaseBillDraft(grossCents: 100).toPayload()['lines'].toString(), contains('unresolved'));
+    expect(oneLineBill(grossCents: 100).toPayload()['lines'].toString(), contains('unresolved'));
   });
 }

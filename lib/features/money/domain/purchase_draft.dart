@@ -265,28 +265,8 @@ abstract interface class PurchaseDraft {
 
 String? _day(DateTime? d) => d == null ? null : isoDay(d);
 
-/// A supplier's bill as the form keeps it. [PurchaseBillDraft.withLines] holds the lines of the paper;
-/// the unnamed constructor makes the one line, its tax optional, of the callers that know no more.
+/// A supplier's bill as the form keeps it, with the lines of the paper.
 class PurchaseBillDraft implements PurchaseDraft {
-  const PurchaseBillDraft({
-    required this.grossCents,
-    this.purchaseId,
-    this.expectedRevision = 0,
-    this.supplierId,
-    this.reference = '',
-    this.description = '',
-    this.originalDate,
-    this.dueOn,
-    this.taxCents,
-    this.recognitionKind = 'unresolved',
-    this.place,
-    this.currency,
-    this.exchangeRate,
-    this.item,
-    this.sourceBankLineId,
-    this.categoryId,
-  }) : _lines = null;
-
   /// A bill of [lines], each with its own rate, deductible share, purpose and place.
   PurchaseBillDraft.withLines({
     required List<PurchaseLineDraft> lines,
@@ -300,13 +280,7 @@ class PurchaseBillDraft implements PurchaseDraft {
     this.exchangeRate,
     this.sourceBankLineId,
     this.categoryId,
-  }) : _lines = List.unmodifiable(lines),
-       grossCents = lines.fold(0, (sum, l) => sum + l.grossCents),
-       description = '',
-       taxCents = null,
-       recognitionKind = PurchasePurpose.unresolved.wire,
-       place = null,
-       item = null;
+  }) : lines = List.unmodifiable(lines);
 
   /// The draft bill [d] as it was saved, ready to be changed and saved over its revision. [businessCurrency] is what a bill
   /// without a currency of its own is in; [exchangeRate] the rate recorded with one that has. What the form does not hold (the bank
@@ -327,8 +301,8 @@ class PurchaseBillDraft implements PurchaseDraft {
     );
   }
 
-  /// The lines of the paper; null where the one line is made of the fields below.
-  final List<PurchaseLineDraft>? _lines;
+  @override
+  final List<PurchaseLineDraft> lines;
 
   @override
   final String? purchaseId;
@@ -343,23 +317,10 @@ class PurchaseBillDraft implements PurchaseDraft {
   final String? categoryId;
   @override
   final String reference;
-  final String description;
   @override
   final DateTime? originalDate;
   @override
   final DateTime? dueOn;
-  final int grossCents;
-
-  /// The tax the bill states; null when it does not (partial, not zero).
-  final int? taxCents;
-
-  /// #2576 — what the line is for, in the server's words: `operating`,
-  /// `stock`, `asset`, `prepayment`, `deposit` or `unresolved` (needs
-  /// review). Nobody has to choose a tax class or a useful life to submit.
-  final String recognitionKind;
-
-  /// #2573 — where its cost belongs; null names no place.
-  final PurchasePlace? place;
 
   /// The bill's currency when it is not the space's; null is the space's.
   final String? currency;
@@ -367,26 +328,14 @@ class PurchaseBillDraft implements PurchaseDraft {
   /// The rate recorded with a bill in another currency.
   final ExchangeRateEntry? exchangeRate;
 
-  /// #3294 — the catalogue item the bill's line bought; null buys none.
-  final PurchaseItem? item;
-
   @override
   PurchaseKind get kind => PurchaseKind.bill;
 
   @override
   String get category => '';
 
-  @override
-  List<PurchaseLineDraft> get lines => _lines ?? [
-    PurchaseLineDraft(
-      grossCents: grossCents,
-      description: description,
-      taxCents: taxCents,
-      recognitionKind: recognitionKind,
-      place: place,
-      item: item,
-    ),
-  ];
+  /// What the bill comes to with its VAT.
+  int get grossCents => lines.fold(0, (sum, l) => sum + l.grossCents);
 
   @override
   Map<String, Object?> toPayload() => {

@@ -36,6 +36,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../purchase_bill_form_kit.dart';
+
 const _lessor = 'sup-lessor';
 const _iban = 'FR1420041010050500013M02606';
 
@@ -293,7 +295,7 @@ void main() {
       final id = await purchases.saveDraft(
         'ws-1',
         'req-1',
-        PurchaseBillDraft(grossCents: 115000, supplierId: _lessor, description: 'Rent of January', originalDate: DateTime(2027, 1, 2)),
+        oneLineBill(grossCents: 115000, supplierId: _lessor, description: 'Rent of January', originalDate: DateTime(2027, 1, 2)),
       );
       final match = ExpectedBillMatch(purchases, CommitmentCommands(commitments), both.together);
       expect(await match('ws-1', id), isTrue);
@@ -308,7 +310,7 @@ void main() {
       final id = await purchases.saveDraft(
         'ws-1',
         'req-2',
-        const PurchaseBillDraft(grossCents: 100000, supplierId: 'sup-other'),
+        oneLineBill(grossCents: 100000, supplierId: 'sup-other'),
       );
       final match = ExpectedBillMatch(purchases, CommitmentCommands(commitments), [_occ('rent-1', 100000)]);
       expect(await match('ws-1', id), isFalse);
