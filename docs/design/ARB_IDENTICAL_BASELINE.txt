@@ -131,6 +131,7 @@ de privacyNoticeRegion
 de profileStatusFieldLabel
 de profileStatusTitle
 de profilesPairProd
+de projectScheduleFieldPhase
 de purchaseBillOptional
 de pushPendingTitle
 de quoteRevisionLine
@@ -450,6 +451,7 @@ fr portalAssociation
 fr portalDescription
 fr profilePhotoTitle
 fr profilesPairProd
+fr projectScheduleFieldPhase
 fr purchasesDescription
 fr purchasesTabDocuments
 fr purchasesTotal

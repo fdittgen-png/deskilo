@@ -389,8 +389,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('billing_party_link_codes'),
   ExportSource.everyColumn('party_links'), ExportSource.everyColumn('party_link_decisions'), // #4690 teachers', suppliers'
   // #4166 — the customer quotes, what was sent, what was decided, what was invoiced.
-  ExportSource.everyColumn('customer_quotes'),
-  ExportSource.everyColumn('customer_quote_revisions'),
+  ExportSource.everyColumn('customer_quotes'), ExportSource.everyColumn('customer_quote_revisions'),
   ExportSource.everyColumn('customer_quote_decisions'), ExportSource.everyColumn('customer_quote_conversions'),
   // #4623 — the sales orders, revisions (a confirmed one as frozen), the invoice each became; the customers' contacts
   ExportSource.everyColumn('customer_orders'), ExportSource.everyColumn('customer_order_revisions'),
