@@ -27,6 +27,9 @@ class LosingOrders extends FakeCustomerOrderRepository {
   /// Whether an order that has its invoice cannot be read.
   bool readsFailAfterInvoice = false;
 
+  /// What an invoice would come to instead of the agreed total; null: the agreed one.
+  int? otherTotalCents;
+
   /// The commands that were carried out.
   final done = <String>[];
 
@@ -51,6 +54,25 @@ class LosingOrders extends FakeCustomerOrderRepository {
   @override
   Future<OrderConfirmed> confirm(String workspaceId, String orderId, {required int revision, required int version}) =>
       _answer('confirm', () => super.confirm(workspaceId, orderId, revision: revision, version: version));
+
+  @override
+  Future<QuoteConversionPrep> prepareInvoice(
+    String workspaceId,
+    String orderId, {
+    required DateTime serviceDate,
+    required DateTime dueOn,
+  }) async {
+    final prep = await super.prepareInvoice(workspaceId, orderId, serviceDate: serviceDate, dueOn: dueOn);
+    return QuoteConversionPrep(
+      draftRevision: prep.draftRevision,
+      missing: prep.missing,
+      acceptedTotalCents: prep.acceptedTotalCents,
+      wouldBeTotalCents: otherTotalCents ?? prep.wouldBeTotalCents,
+      currency: prep.currency,
+      contextChanged: prep.contextChanged,
+      reviewDigest: prep.reviewDigest,
+    );
+  }
 
   @override
   Future<QuoteConverted> invoice(

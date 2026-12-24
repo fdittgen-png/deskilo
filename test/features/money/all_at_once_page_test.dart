@@ -144,4 +144,43 @@ void main() {
     expect((await _order(desk, tester)).invoice, isNull);
     expect(desk.port.made, hasLength(1));
   });
+
+  testWidgets('a confirmed order: the same press delivers what is left of it and invoices it', (tester) async {
+    final (desk, router) = await _open(tester);
+    final workspace = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).read(currentWorkspaceProvider).value!.id;
+    final made = await desk.orders.fromQuote(workspace, 'quote-1');
+    final draft = (await desk.orders.orderById(workspace, made.orderId)).draft!;
+    await desk.orders.confirm(workspace, made.orderId, revision: draft.revision, version: draft.draftVersion);
+    router.go('/money/orders/${made.orderId}');
+    await _settle(tester);
+    expect(_key('order-deliver'), findsOneWidget, reason: 'the first single step stands beside it');
+    expect(_key('order-invoice'), findsNothing, reason: 'the bar has room for one: the other is behind More');
+    await tester.tap(_key('order-more'));
+    await _settle(tester);
+    expect(_key('order-invoice'), findsOneWidget);
+    await tester.tapAt(const Offset(10, 900));
+    await _settle(tester);
+    await tester.tap(_key('order-all-at-once'));
+    await _settle(tester);
+    expect(tester.widget<Text>(_key('at-once-said')).data, startsWith('Delivery of 3 lines today from MAIN, invoice '));
+    await tester.tap(_key('at-once-submit'));
+    await _settle(tester);
+    desk.expectOnce();
+    expect((await _order(desk, tester)).status, OrderStatus.invoiced);
+    expect(_key('order-all-at-once'), findsNothing);
+  });
+
+  testWidgets('the invoice comes to another total: its check opens with both, and nothing is invoiced yet', (tester) async {
+    final (desk, _) = await _open(tester);
+    desk.orders.otherTotalCents = 33000;
+    await tester.tap(_key('quote-all-at-once'));
+    await _settle(tester);
+    await tester.tap(_key('at-once-submit'));
+    await _settle(tester);
+    final said = find.textContaining('nothing is invoiced yet');
+    expect(said, findsOneWidget);
+    expect(tester.widget<Text>(said).data, allOf(contains('330.00'), contains('324.00')));
+    expect(desk.port.made, hasLength(1));
+    expect(desk.orders.done, isNot(contains('invoice')));
+  });
 }

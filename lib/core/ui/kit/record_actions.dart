@@ -23,27 +23,35 @@ class RecordPageAction {
   final String label;
   final VoidCallback? onPressed;
 
-  /// Whether the action stands in the bar beside the main one, outlined, rather than behind More.
+  /// Whether the action stands in the bar beside the main one, outlined, rather than behind More. The bar has room for
+  /// one: of several, the one next to the main action.
   final bool beside;
 }
 
 /// Whether a record's actions stand in its bar: from the expanded window class. Below it, in the bottom bar.
 bool _recordActionsInBar(BuildContext context) => WindowClass.of(context).atLeast(WindowClass.expanded);
 
-/// The bar's actions at the desk: the last of [actions] as `pageBarAction`, before it those that stand beside it.
+/// The one of [actions] that stands beside the main one; null when the one next to it belongs behind More.
+RecordPageAction? _besideMain(List<RecordPageAction> actions) =>
+    actions.length > 1 && actions[actions.length - 2].beside ? actions[actions.length - 2] : null;
+
+/// The bar's actions at the desk: the last of [actions] as `pageBarAction`, before it the one that stands beside it.
 /// Nothing on a phone.
 List<Widget> recordBarActions(BuildContext context, List<RecordPageAction> actions) => [
   if (_recordActionsInBar(context) && actions.isNotEmpty) ...[
-    for (final a in actions.take(actions.length - 1))
-      if (a.beside)
-        Padding(
-          padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+    if (_besideMain(actions) case final a?)
+      Padding(
+        padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+        // the main action takes up to half the window: with a quarter for this one the bar never runs over
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width / 4),
           child: OutlinedButton(
             key: a.key,
             onPressed: a.onPressed,
             child: Text(a.label, maxLines: 1, softWrap: false, overflow: TextOverflow.ellipsis),
           ),
         ),
+      ),
     pageBarAction(key: actions.last.key, label: actions.last.label, onPressed: actions.last.onPressed),
   ],
 ];
@@ -52,7 +60,7 @@ List<Widget> recordBarActions(BuildContext context, List<RecordPageAction> actio
 List<PageMoreEntry> recordMoreEntries(BuildContext context, List<RecordPageAction> actions) => [
   if (_recordActionsInBar(context) && actions.isNotEmpty)
     for (final a in actions.take(actions.length - 1))
-      if (a.onPressed case final run? when !a.beside) PageMoreEntry(key: a.key, label: a.label, onSelected: run),
+      if (a.onPressed case final run? when a != _besideMain(actions)) PageMoreEntry(key: a.key, label: a.label, onSelected: run),
 ];
 
 /// The bottom bar of a phone: every action, the main one last and filled. Null at the desk or with nothing to do.
