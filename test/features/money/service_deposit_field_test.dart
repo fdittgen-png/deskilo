@@ -22,7 +22,12 @@ Future<ServiceSessionDraft> _pump(WidgetTester tester, {String? unavailableIn, i
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
       body: SingleChildScrollView(
-        child: ServiceSessionFields(draft: draft, appointmentTimes: true, depositUnavailableIn: unavailableIn),
+        child: ServiceSessionFields(
+          draft: draft,
+          workspaceId: 'ws-1',
+          appointmentTimes: true,
+          depositUnavailableIn: unavailableIn,
+        ),
       ),
     ),
   )));

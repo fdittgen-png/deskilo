@@ -700,7 +700,7 @@ Vous tenez les salles où se donnent vos séances : leur type et le nombre de pe
 
 - La carte apparaît quand la fonction **Cours et rendez-vous** est active et que vous pouvez gérer les prestations.
 - Deux salles en service ne portent jamais le même nom. Une salle n'est jamais supprimée : retirez-la, et rétablissez-la depuis la liste des retirées.
-- Le **Type de salle** est rapproché du type de salle demandé par une prestation ; laissez-le vide pour tout type.
+- Le **Type de salle** est rapproché du type de salle demandé par une prestation ; laissez-le vide pour tout type. Choisissez-en un dans la liste ou créez-en un autre avec **Nouveau type** ; deux graphies du même mot sont un seul type.
 
 **Voir aussi:** [Intervenants](help:user.sessions.practitioners)
 
@@ -722,6 +722,7 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 - Seules les prestations proposées en séance peuvent être choisies : s'il n'y en a aucune, la fiche le dit.
 - La page publique ne montre un intervenant qu'une fois qu'il y a consenti lui-même ; changer le nom ou les lignes redemande son accord.
 - Un intervenant n'est jamais supprimé : retirez-le, et rétablissez-le depuis la liste des retirés.
+- **Compte** relie la personne à son adhésion : ouvrez sa fiche, touchez **Modifier**, puis choisissez un membre actif qui n’est pas encore intervenant. Elle retrouve alors les cours qu’elle donne parmi les siens et en est avertie ; **Retirer le lien** y met fin, et les relevés confirmés pour elle restent les siens. C’est écrit aussitôt, sans **Enregistrer**, et demande le droit de gérer les services et le droit de gérer les membres.
 - Un enseignant qui a sa propre entreprise dans l'application peut y être lié, avec son accord : ouvrez l'enseignant et utilisez **Son entreprise** (pour le code, voir [Lier un client facturé à son entreprise](help:user.money.customers.link)).
 
 <!-- anchor: user.sessions.practitioners.hours -->
@@ -1034,7 +1035,7 @@ Quand le commerce propose des rendez-vous (un massage, un cours particulier), vo
 - Votre rendez-vous apparaît ensuite dans **Cours** comme un cours d’une personne. Tant que dure l’annulation gratuite, **Déplacer** à côté ouvre les créneaux libres de la même prestation : choisissez-en un et touchez **Déplacer au**. Un acompte, payé ou encore réservé, et le prix suivent le rendez-vous, et l’ancien créneau redevient libre.
 - **Annuler** libère le créneau. Annulé à temps, un acompte payé est rendu par un avoir ; un acompte impayé est annulé par un avoir, comme à la fin de sa réservation. Annulé après l’annulation gratuite, ou si vous ne venez pas, les règles de la prestation peuvent conserver l’acompte : le commerce le traite comme son propriétaire l’a choisi.
 - Une fois le rendez-vous passé, le reste du prix (le prix moins l’acompte) vous est facturé, en citant la facture d’acompte ; les deux font le prix.
-- Pour le commerce : sur la page **Prestations**, **Acomptes conservés sur une annulation tardive** fixe le traitement d’un acompte conservé : conservé tel que facturé, annulé par un avoir avec une indemnité d’annulation hors champ de la TVA, ou rendu par un avoir. Le traitement suggéré pour votre pays est présélectionné ; confirmez-le avec votre comptable, puis touchez **Confirmer ce choix**. Tant que ce n’est pas fait, tout acompte est rendu. L’historique des réglages garde qui l’a choisi et quand. Un avoir se règle avec la personne comme tout avoir (remboursé, ou imputé sur une facture) ; rien n’est remboursé automatiquement.
+- Pour le commerce : sous **Valeurs des réglages**, au-dessous des réglages des rendez-vous et tant qu’un acompte est demandé (par le commerce ou par une de ses prestations), **Acomptes conservés sur une annulation tardive** fixe le traitement d’un acompte conservé : conservé tel que facturé, annulé par un avoir avec une indemnité d’annulation hors champ de la TVA, ou rendu par un avoir. Le traitement suggéré pour votre pays est présélectionné ; confirmez-le avec votre comptable, puis touchez **Confirmer ce choix**. Tant que ce n’est pas fait, tout acompte est rendu. L’historique des réglages garde qui l’a choisi et quand. Un avoir se règle avec la personne comme tout avoir (remboursé, ou imputé sur une facture) ; rien n’est remboursé automatiquement.
 - Dans **Moi**, un rendez-vous apparaît comme tel, à côté de vos cours et de vos places. Un assistant que vous avez connecté peut prendre un rendez-vous pour vous, selon les mêmes règles.
 
 <!-- anchor: user.members.client-records -->
