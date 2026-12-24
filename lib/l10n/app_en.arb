@@ -10380,6 +10380,23 @@
   "@blockedUnnamed": {
     "description": "#4810 a blocked person whose name is unknown, instead of their id."
   },
+  "boardAdded": "Added: {where}",
+  "@boardAdded": {
+    "description": "calendar: said after an entry was made; where is its place and time",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "boardAllDay": "All day",
+  "@boardAllDay": {
+    "description": "calendar: beside what lasts whole days"
+  },
+  "boardCancelled": "Cancelled",
+  "@boardCancelled": {
+    "description": "calendar: an entry that was called off"
+  },
   "boardCashierAsks": "Asks for a cashier",
   "@boardCashierAsks": {
     "description": "#4517 a cashier authorizes a till board"
@@ -10470,6 +10487,26 @@
   "boardCashierTitle": "Till boards",
   "@boardCashierTitle": {
     "description": "#4517 a cashier authorizes a till board"
+  },
+  "boardCircle": "They would wait for each other",
+  "@boardCircle": {
+    "description": "calendar: why a task cannot follow another one"
+  },
+  "boardClosed": "Closed at this time",
+  "@boardClosed": {
+    "description": "calendar: why an entry cannot be moved there"
+  },
+  "boardFormList": "List",
+  "@boardFormList": {
+    "description": "calendar: form of the calendar: one line for each entry"
+  },
+  "boardFormResources": "By place",
+  "@boardFormResources": {
+    "description": "calendar: form of the calendar: one row for each place"
+  },
+  "boardFormTimes": "Calendar",
+  "@boardFormTimes": {
+    "description": "calendar: form of the calendar: time running down"
   },
   "boardInstallBoardRefused": "The board refused a step of the install. Unplug it, plug it in again and try again.",
   "@boardInstallBoardRefused": {
@@ -10698,6 +10735,177 @@
   "@boardInstallVerifyFailed": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
   },
+  "boardItems": "{count, plural, one{1 entry} other{{count} entries}}",
+  "@boardItems": {
+    "description": "calendar: how many entries a day holds, read out",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "boardMakeLonger": "Make longer",
+  "@boardMakeLonger": {
+    "description": "calendar: menu of an entry, its end moves by one step"
+  },
+  "boardMakeShorter": "Make shorter",
+  "@boardMakeShorter": {
+    "description": "calendar: menu of an entry, its end moves by one step"
+  },
+  "boardMoveEarlier": "Move earlier",
+  "@boardMoveEarlier": {
+    "description": "calendar: menu of an entry, moves it by one step"
+  },
+  "boardMoveLater": "Move later",
+  "@boardMoveLater": {
+    "description": "calendar: menu of an entry, moves it by one step"
+  },
+  "boardNextOn": "Next: {day}",
+  "@boardNextOn": {
+    "description": "calendar: shown where the chosen days hold no entry, a button to the next day that has one; day names that date",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "boardNotAllowed": "You cannot change this",
+  "@boardNotAllowed": {
+    "description": "calendar: why an entry cannot be moved there"
+  },
+  "boardNotPossible": "Not possible",
+  "@boardNotPossible": {
+    "description": "calendar: a change that was refused without a reason"
+  },
+  "boardNow": "Now {where}",
+  "@boardNow": {
+    "description": "calendar: said after an entry was moved; where is its new place and time",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "boardPast": "This time is over",
+  "@boardPast": {
+    "description": "calendar: why an entry cannot be moved there"
+  },
+  "boardPlanAfterDeadline": "{days, plural, one{1 day after the deadline} other{{days} days after the deadline}}",
+  "@boardPlanAfterDeadline": {
+    "description": "calendar: how the end of the project compares with its deadline",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPlanBeforeDeadline": "{days, plural, one{1 day before the deadline} other{{days} days before the deadline}}",
+  "@boardPlanBeforeDeadline": {
+    "description": "calendar: how the end of the project compares with its deadline",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPlanChart": "Chart",
+  "@boardPlanChart": {
+    "description": "calendar: form of the project plan: bars"
+  },
+  "boardPlanCircle": "These wait for one another: {titles}",
+  "@boardPlanCircle": {
+    "description": "calendar: tasks linked in a circle, so no date can be worked out",
+    "placeholders": {
+      "titles": {
+        "type": "String"
+      }
+    }
+  },
+  "boardPlanCritical": "Decides the end date",
+  "@boardPlanCritical": {
+    "description": "calendar: legend: a task that moves the end of the project when it is late"
+  },
+  "boardPlanDeadline": "Deadline",
+  "@boardPlanDeadline": {
+    "description": "calendar: legend: the day the project must be finished"
+  },
+  "boardPlanDone": "Done",
+  "@boardPlanDone": {
+    "description": "calendar: legend: a finished task"
+  },
+  "boardPlanEarlier": "{days, plural, one{1 day earlier} other{{days} days earlier}}",
+  "@boardPlanEarlier": {
+    "description": "calendar: how far a change moves the end of the project",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPlanEnds": "Ends {day}",
+  "@boardPlanEnds": {
+    "description": "calendar: headline of the plan",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "boardPlanLater": "{days, plural, one{1 day later} other{{days} days later}}",
+  "@boardPlanLater": {
+    "description": "calendar: how far a change moves the end of the project",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPlanPromised": "First promised",
+  "@boardPlanPromised": {
+    "description": "calendar: legend: the date first promised for a milestone"
+  },
+  "boardPlanSlack": "{days, plural, one{1 day to spare} other{{days} days to spare}}",
+  "@boardPlanSlack": {
+    "description": "calendar: how late a task may be without moving the end",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPlanSpare": "Days to spare",
+  "@boardPlanSpare": {
+    "description": "calendar: legend: how late a task may be without moving the end"
+  },
+  "boardPlanStartsAfter": "Starts after {titles}",
+  "@boardPlanStartsAfter": {
+    "description": "calendar: what a task waits for; titles names the tasks",
+    "placeholders": {
+      "titles": {
+        "type": "String"
+      }
+    }
+  },
+  "boardRemove": "Remove",
+  "@boardRemove": {
+    "description": "calendar: menu of an entry, takes it off the board"
+  },
+  "boardRemoved": "Removed",
+  "@boardRemoved": {
+    "description": "calendar: said after an entry was taken off"
+  },
+  "boardRowsPractitioner": "By practitioner",
+  "@boardRowsPractitioner": {
+    "description": "calendar: what the rows of a board stand for: one for each practitioner"
+  },
+  "boardRowsProject": "By project",
+  "@boardRowsProject": {
+    "description": "calendar: what the rows of a board stand for: one for each project"
+  },
+  "boardRowsRoom": "By room",
+  "@boardRowsRoom": {
+    "description": "calendar: what the rows of a board stand for: one for each room"
+  },
   "boardSetupBackupFailed": "The backup of the board could not be kept on this device, so nothing was written. Free some space and try again.",
   "@boardSetupBackupFailed": {
     "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
@@ -10922,6 +11130,31 @@
   "boardSetupVersionUnknown": "The version this board runs is not known, so an update cannot tell that the package is newer. Connect the board first, or install it.",
   "@boardSetupVersionUnknown": {
     "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardTaken": "Taken at this time",
+  "@boardTaken": {
+    "description": "calendar: why an entry cannot be moved there"
+  },
+  "boardTakenBy": "Taken: {what}",
+  "@boardTakenBy": {
+    "description": "calendar: why an entry cannot be moved there; what is the entry in the way",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "boardThreeDays": "3 days",
+  "@boardThreeDays": {
+    "description": "calendar: how much time the calendar shows"
+  },
+  "boardTooShort": "Too short",
+  "@boardTooShort": {
+    "description": "calendar: why an entry cannot be that short"
+  },
+  "boardWaiting": "Not confirmed yet",
+  "@boardWaiting": {
+    "description": "calendar: an entry nobody has confirmed yet"
   },
   "bookAccountAdd": "Add an account",
   "@bookAccountAdd": {
@@ -41027,25 +41260,6 @@
   "@meCalendarKindTeaching": {
     "description": "#4735 an item's kind"
   },
-  "meCalendarMore": "{count, plural, one{{count} more} other{{count} more}}",
-  "@meCalendarMore": {
-    "description": "#4735 a month's cell at the desk: how many more dates the day has than it shows",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "meCalendarNewOn": "New meeting on {day}",
-  "@meCalendarNewOn": {
-    "description": "Name of the empty part of a day on the Me › Calendar week: tapping it sets a new meeting that day (#4921).",
-    "placeholders": {
-      "day": {
-        "type": "String",
-        "example": "Tue, Dec 16"
-      }
-    }
-  },
   "meCalendarOpenBusiness": "Open {business}",
   "@meCalendarOpenBusiness": {
     "description": "#4735 the date pane at the desk: open the business the date belongs to",
@@ -41080,10 +41294,6 @@
   "meCalendarTitle": "Calendar",
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"
-  },
-  "meCalendarUndo": "Undo",
-  "@meCalendarUndo": {
-    "description": "Action on a Me › Calendar notice: takes the last move back (#4921)."
   },
   "meCommandHint": "Places, people, a day, an action",
   "@meCommandHint": {
@@ -41849,16 +42059,6 @@
   "meMeetingMoveNotYours": "Only its organiser can move this meeting",
   "@meMeetingMoveNotYours": {
     "description": "Notice when a meeting the person is only a guest of is dragged: only the organiser moves it (#4921)."
-  },
-  "meMeetingMoved": "Moved to {day}",
-  "@meMeetingMoved": {
-    "description": "Notice after a meeting was dragged to another day of Me › Calendar; offers Undo (#4921).",
-    "placeholders": {
-      "day": {
-        "type": "String",
-        "example": "Tue, Dec 16"
-      }
-    }
   },
   "meMeetingNew": "New meeting",
   "@meMeetingNew": {

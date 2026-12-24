@@ -466,10 +466,6 @@ final class ReservationsForMonthFamily extends $Family
 /// #1643 — the calendar-file command, wired to the seams it needs so the
 /// button that asks for a file resolves no repository of its own.
 ///
-/// The installation is the backend HOST: a reservation id is unique to a
-/// backend, so the two together identify the booking wherever the file
-/// is imported — and only a digest of them ever leaves the device.
-///
 /// Kept alive: the command holds closures that read providers through
 /// this `ref` when the member taps Save, long after the preview future
 /// completed — an auto-disposed provider would have thrown by then.
@@ -479,10 +475,6 @@ final calendarFilesProvider = CalendarFilesProvider._();
 
 /// #1643 — the calendar-file command, wired to the seams it needs so the
 /// button that asks for a file resolves no repository of its own.
-///
-/// The installation is the backend HOST: a reservation id is unique to a
-/// backend, so the two together identify the booking wherever the file
-/// is imported — and only a digest of them ever leaves the device.
 ///
 /// Kept alive: the command holds closures that read providers through
 /// this `ref` when the member taps Save, long after the preview future
@@ -498,10 +490,6 @@ final class CalendarFilesProvider
     with $FutureModifier<CalendarFiles>, $FutureProvider<CalendarFiles> {
   /// #1643 — the calendar-file command, wired to the seams it needs so the
   /// button that asks for a file resolves no repository of its own.
-  ///
-  /// The installation is the backend HOST: a reservation id is unique to a
-  /// backend, so the two together identify the booking wherever the file
-  /// is imported — and only a digest of them ever leaves the device.
   ///
   /// Kept alive: the command holds closures that read providers through
   /// this `ref` when the member taps Save, long after the preview future
@@ -532,7 +520,7 @@ final class CalendarFilesProvider
   }
 }
 
-String _$calendarFilesHash() => r'083bd828b2c0ed92cef2fb39213fa7c6e04218be';
+String _$calendarFilesHash() => r'f26851a9693b8ff8cbb60ad4c4492e198eda6b87';
 
 /// #2578 — the place names a list of bookings shows (seat, office, level by
 /// id), read from the plan once for the active workspace.

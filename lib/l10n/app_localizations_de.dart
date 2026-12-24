@@ -7892,6 +7892,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get blockedUnnamed => 'Person ohne Namen';
 
   @override
+  String boardAdded(String where) {
+    return 'Hinzugefügt: $where';
+  }
+
+  @override
+  String get boardAllDay => 'Ganztägig';
+
+  @override
+  String get boardCancelled => 'Abgesagt';
+
+  @override
   String get boardCashierAsks => 'Bittet um einen Kassierer';
 
   @override
@@ -7959,6 +7970,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get boardCashierTitle => 'Kassenterminals';
+
+  @override
+  String get boardCircle => 'Sie würden aufeinander warten';
+
+  @override
+  String get boardClosed => 'Zu dieser Zeit geschlossen';
+
+  @override
+  String get boardFormList => 'Liste';
+
+  @override
+  String get boardFormResources => 'Nach Platz';
+
+  @override
+  String get boardFormTimes => 'Kalender';
 
   @override
   String get boardInstallBoardRefused =>
@@ -8137,6 +8163,151 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get boardInstallVerifyFailed =>
       'Das Geschriebene ließ sich nicht gleich zurücklesen, daher wurde das Terminal nicht damit neu gestartet. Versuchen Sie es erneut.';
+
+  @override
+  String boardItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einträge',
+      one: '1 Eintrag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardMakeLonger => 'Länger';
+
+  @override
+  String get boardMakeShorter => 'Kürzer';
+
+  @override
+  String get boardMoveEarlier => 'Früher';
+
+  @override
+  String get boardMoveLater => 'Später';
+
+  @override
+  String boardNextOn(String day) {
+    return 'Nächster Termin: $day';
+  }
+
+  @override
+  String get boardNotAllowed => 'Das können Sie nicht ändern';
+
+  @override
+  String get boardNotPossible => 'Nicht möglich';
+
+  @override
+  String boardNow(String where) {
+    return 'Jetzt $where';
+  }
+
+  @override
+  String get boardPast => 'Diese Zeit ist vorbei';
+
+  @override
+  String boardPlanAfterDeadline(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days Tage nach dem Termin',
+      one: '1 Tag nach dem Termin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boardPlanBeforeDeadline(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days Tage vor dem Termin',
+      one: '1 Tag vor dem Termin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardPlanChart => 'Diagramm';
+
+  @override
+  String boardPlanCircle(String titles) {
+    return 'Diese warten aufeinander: $titles';
+  }
+
+  @override
+  String get boardPlanCritical => 'Bestimmt das Enddatum';
+
+  @override
+  String get boardPlanDeadline => 'Termin';
+
+  @override
+  String get boardPlanDone => 'Erledigt';
+
+  @override
+  String boardPlanEarlier(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days Tage früher',
+      one: '1 Tag früher',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boardPlanEnds(String day) {
+    return 'Endet $day';
+  }
+
+  @override
+  String boardPlanLater(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days Tage später',
+      one: '1 Tag später',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardPlanPromised => 'Zuerst zugesagt';
+
+  @override
+  String boardPlanSlack(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days Tage Spielraum',
+      one: '1 Tag Spielraum',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardPlanSpare => 'Tage Spielraum';
+
+  @override
+  String boardPlanStartsAfter(String titles) {
+    return 'Beginnt nach $titles';
+  }
+
+  @override
+  String get boardRemove => 'Entfernen';
+
+  @override
+  String get boardRemoved => 'Entfernt';
+
+  @override
+  String get boardRowsPractitioner => 'Nach Fachkraft';
+
+  @override
+  String get boardRowsProject => 'Nach Projekt';
+
+  @override
+  String get boardRowsRoom => 'Nach Raum';
 
   @override
   String get boardSetupBackupFailed =>
@@ -8325,6 +8496,23 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get boardSetupVersionUnknown =>
       'Die Version auf diesem Terminal ist nicht bekannt, daher kann eine Aktualisierung nicht feststellen, ob das Paket neuer ist. Verbinden Sie das Terminal zuerst oder installieren Sie es.';
+
+  @override
+  String get boardTaken => 'Zu dieser Zeit belegt';
+
+  @override
+  String boardTakenBy(String what) {
+    return 'Belegt: $what';
+  }
+
+  @override
+  String get boardThreeDays => '3 Tage';
+
+  @override
+  String get boardTooShort => 'Zu kurz';
+
+  @override
+  String get boardWaiting => 'Noch nicht bestätigt';
 
   @override
   String get bookAccountAdd => 'Konto anlegen';
@@ -31277,22 +31465,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meCalendarKindTeaching => 'Kurs, den Sie geben';
 
   @override
-  String meCalendarMore(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count weitere',
-      one: '$count weiterer',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String meCalendarNewOn(String day) {
-    return 'Neuer Termin am $day';
-  }
-
-  @override
   String meCalendarOpenBusiness(String business) {
     return '$business öffnen';
   }
@@ -31310,9 +31482,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meCalendarTitle => 'Kalender';
-
-  @override
-  String get meCalendarUndo => 'Rückgängig';
 
   @override
   String get meCommandHint => 'Orte, Personen, ein Tag, eine Aktion';
@@ -31862,11 +32031,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get meMeetingMoveNotYours =>
       'Nur die organisierende Person kann diesen Termin verschieben';
-
-  @override
-  String meMeetingMoved(String day) {
-    return 'Verschoben auf $day';
-  }
 
   @override
   String get meMeetingNew => 'Neue Besprechung';

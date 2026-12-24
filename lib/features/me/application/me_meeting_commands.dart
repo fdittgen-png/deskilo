@@ -97,9 +97,9 @@ class MeMeetingCommands {
     }
   }
 
-  /// #4921 -- moves the meeting [id] by [days] whole days, everything else kept, its guests told as by any change.
-  /// Null when the reader does not organise it: only its organiser moves a meeting.
-  Future<MeMeetingSaveResult?> moveByDays(String id, int days, {required DateTime now}) async {
+  /// Moves the meeting [id] to [start] and [end], everything else kept, its guests told as by any change. Null when the
+  /// reader does not organise it: only its organiser moves a meeting.
+  Future<MeMeetingSaveResult?> moveTo(String id, DateTime start, DateTime end, {required DateTime now}) async {
     final MeMeeting m;
     try {
       m = await _repository.read(id);
@@ -108,13 +108,12 @@ class MeMeetingCommands {
       return _result(MeMeetingSaved.failed);
     }
     if (!m.mine) return null;
-    final shift = Duration(days: days);
     return save(
       MeMeetingDraft(
         id: m.id,
         title: m.title,
-        startsAt: m.startsAt.add(shift),
-        endsAt: m.endsAt.add(shift),
+        startsAt: start,
+        endsAt: end,
         place: m.place,
         link: m.link,
         note: m.note,

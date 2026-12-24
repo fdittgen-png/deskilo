@@ -25,6 +25,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/pump_app.dart';
 
 final _now = DateTime(2026, 5, 13, 8);
@@ -211,7 +212,7 @@ void main() {
       expect(find.byKey(const ValueKey('me-calendar-download')), findsNothing);
       expect(find.byKey(const ValueKey('me-calendar-subscribe')), findsNothing);
       expect(
-        find.byKey(const ValueKey('me-calendar-item-meeting:m-1')),
+        boardEntry('Coffee and planning'),
         findsNothing,
       );
     },

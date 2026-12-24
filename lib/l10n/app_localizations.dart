@@ -11776,6 +11776,24 @@ abstract class AppLocalizations {
   /// **'Unnamed person'**
   String get blockedUnnamed;
 
+  /// calendar: said after an entry was made; where is its place and time
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {where}'**
+  String boardAdded(String where);
+
+  /// calendar: beside what lasts whole days
+  ///
+  /// In en, this message translates to:
+  /// **'All day'**
+  String get boardAllDay;
+
+  /// calendar: an entry that was called off
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get boardCancelled;
+
   /// #4517 a cashier authorizes a till board
   ///
   /// In en, this message translates to:
@@ -11877,6 +11895,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Till boards'**
   String get boardCashierTitle;
+
+  /// calendar: why a task cannot follow another one
+  ///
+  /// In en, this message translates to:
+  /// **'They would wait for each other'**
+  String get boardCircle;
+
+  /// calendar: why an entry cannot be moved there
+  ///
+  /// In en, this message translates to:
+  /// **'Closed at this time'**
+  String get boardClosed;
+
+  /// calendar: form of the calendar: one line for each entry
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get boardFormList;
+
+  /// calendar: form of the calendar: one row for each place
+  ///
+  /// In en, this message translates to:
+  /// **'By place'**
+  String get boardFormResources;
+
+  /// calendar: form of the calendar: time running down
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get boardFormTimes;
 
   /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
   ///
@@ -12154,6 +12202,180 @@ abstract class AppLocalizations {
   /// **'What was written did not read back, so the board was not restarted on it. Try again.'**
   String get boardInstallVerifyFailed;
 
+  /// calendar: how many entries a day holds, read out
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 entry} other{{count} entries}}'**
+  String boardItems(int count);
+
+  /// calendar: menu of an entry, its end moves by one step
+  ///
+  /// In en, this message translates to:
+  /// **'Make longer'**
+  String get boardMakeLonger;
+
+  /// calendar: menu of an entry, its end moves by one step
+  ///
+  /// In en, this message translates to:
+  /// **'Make shorter'**
+  String get boardMakeShorter;
+
+  /// calendar: menu of an entry, moves it by one step
+  ///
+  /// In en, this message translates to:
+  /// **'Move earlier'**
+  String get boardMoveEarlier;
+
+  /// calendar: menu of an entry, moves it by one step
+  ///
+  /// In en, this message translates to:
+  /// **'Move later'**
+  String get boardMoveLater;
+
+  /// calendar: shown where the chosen days hold no entry, a button to the next day that has one; day names that date
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {day}'**
+  String boardNextOn(String day);
+
+  /// calendar: why an entry cannot be moved there
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot change this'**
+  String get boardNotAllowed;
+
+  /// calendar: a change that was refused without a reason
+  ///
+  /// In en, this message translates to:
+  /// **'Not possible'**
+  String get boardNotPossible;
+
+  /// calendar: said after an entry was moved; where is its new place and time
+  ///
+  /// In en, this message translates to:
+  /// **'Now {where}'**
+  String boardNow(String where);
+
+  /// calendar: why an entry cannot be moved there
+  ///
+  /// In en, this message translates to:
+  /// **'This time is over'**
+  String get boardPast;
+
+  /// calendar: how the end of the project compares with its deadline
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day after the deadline} other{{days} days after the deadline}}'**
+  String boardPlanAfterDeadline(int days);
+
+  /// calendar: how the end of the project compares with its deadline
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day before the deadline} other{{days} days before the deadline}}'**
+  String boardPlanBeforeDeadline(int days);
+
+  /// calendar: form of the project plan: bars
+  ///
+  /// In en, this message translates to:
+  /// **'Chart'**
+  String get boardPlanChart;
+
+  /// calendar: tasks linked in a circle, so no date can be worked out
+  ///
+  /// In en, this message translates to:
+  /// **'These wait for one another: {titles}'**
+  String boardPlanCircle(String titles);
+
+  /// calendar: legend: a task that moves the end of the project when it is late
+  ///
+  /// In en, this message translates to:
+  /// **'Decides the end date'**
+  String get boardPlanCritical;
+
+  /// calendar: legend: the day the project must be finished
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline'**
+  String get boardPlanDeadline;
+
+  /// calendar: legend: a finished task
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get boardPlanDone;
+
+  /// calendar: how far a change moves the end of the project
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day earlier} other{{days} days earlier}}'**
+  String boardPlanEarlier(int days);
+
+  /// calendar: headline of the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {day}'**
+  String boardPlanEnds(String day);
+
+  /// calendar: how far a change moves the end of the project
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day later} other{{days} days later}}'**
+  String boardPlanLater(int days);
+
+  /// calendar: legend: the date first promised for a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'First promised'**
+  String get boardPlanPromised;
+
+  /// calendar: how late a task may be without moving the end
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day to spare} other{{days} days to spare}}'**
+  String boardPlanSlack(int days);
+
+  /// calendar: legend: how late a task may be without moving the end
+  ///
+  /// In en, this message translates to:
+  /// **'Days to spare'**
+  String get boardPlanSpare;
+
+  /// calendar: what a task waits for; titles names the tasks
+  ///
+  /// In en, this message translates to:
+  /// **'Starts after {titles}'**
+  String boardPlanStartsAfter(String titles);
+
+  /// calendar: menu of an entry, takes it off the board
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get boardRemove;
+
+  /// calendar: said after an entry was taken off
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get boardRemoved;
+
+  /// calendar: what the rows of a board stand for: one for each practitioner
+  ///
+  /// In en, this message translates to:
+  /// **'By practitioner'**
+  String get boardRowsPractitioner;
+
+  /// calendar: what the rows of a board stand for: one for each project
+  ///
+  /// In en, this message translates to:
+  /// **'By project'**
+  String get boardRowsProject;
+
+  /// calendar: what the rows of a board stand for: one for each room
+  ///
+  /// In en, this message translates to:
+  /// **'By room'**
+  String get boardRowsRoom;
+
   /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
   ///
   /// In en, this message translates to:
@@ -12369,6 +12591,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The version this board runs is not known, so an update cannot tell that the package is newer. Connect the board first, or install it.'**
   String get boardSetupVersionUnknown;
+
+  /// calendar: why an entry cannot be moved there
+  ///
+  /// In en, this message translates to:
+  /// **'Taken at this time'**
+  String get boardTaken;
+
+  /// calendar: why an entry cannot be moved there; what is the entry in the way
+  ///
+  /// In en, this message translates to:
+  /// **'Taken: {what}'**
+  String boardTakenBy(String what);
+
+  /// calendar: how much time the calendar shows
+  ///
+  /// In en, this message translates to:
+  /// **'3 days'**
+  String get boardThreeDays;
+
+  /// calendar: why an entry cannot be that short
+  ///
+  /// In en, this message translates to:
+  /// **'Too short'**
+  String get boardTooShort;
+
+  /// calendar: an entry nobody has confirmed yet
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed yet'**
+  String get boardWaiting;
 
   /// #4645 chart of accounts page
   ///
@@ -48044,18 +48296,6 @@ abstract class AppLocalizations {
   /// **'Class you teach'**
   String get meCalendarKindTeaching;
 
-  /// #4735 a month's cell at the desk: how many more dates the day has than it shows
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{{count} more} other{{count} more}}'**
-  String meCalendarMore(int count);
-
-  /// Name of the empty part of a day on the Me › Calendar week: tapping it sets a new meeting that day (#4921).
-  ///
-  /// In en, this message translates to:
-  /// **'New meeting on {day}'**
-  String meCalendarNewOn(String day);
-
   /// #4735 the date pane at the desk: open the business the date belongs to
   ///
   /// In en, this message translates to:
@@ -48085,12 +48325,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calendar'**
   String get meCalendarTitle;
-
-  /// Action on a Me › Calendar notice: takes the last move back (#4921).
-  ///
-  /// In en, this message translates to:
-  /// **'Undo'**
-  String get meCalendarUndo;
 
   /// #4921 the command bar's field: what it finds
   ///
@@ -48973,12 +49207,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only its organiser can move this meeting'**
   String get meMeetingMoveNotYours;
-
-  /// Notice after a meeting was dragged to another day of Me › Calendar; offers Undo (#4921).
-  ///
-  /// In en, this message translates to:
-  /// **'Moved to {day}'**
-  String meMeetingMoved(String day);
 
   /// #4735 M3 the calendar's action and the form's title: set a new meeting
   ///

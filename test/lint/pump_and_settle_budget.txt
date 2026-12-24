@@ -171,6 +171,7 @@
 13 test/features/money/purchase_bill_flow_test.dart
 17 test/features/money/purchase_document_test.dart
 11 test/features/money/purchase_settlement_test.dart
+15 test/features/money/recorded_order_contact_test.dart
 38 test/features/money/report_designer_test.dart
 16 test/features/money/report_wysiwyg_test.dart
 21 test/features/money/services_screen_test.dart
@@ -247,4 +248,3 @@
 15 test/features/workspace/workspace_xml_import_screen_test.dart
 14 test/ux/first_booking_journey_test.dart
 11 test/ux/journey_contracts_test.dart
-15 test/features/money/recorded_order_contact_test.dart

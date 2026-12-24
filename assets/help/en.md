@@ -373,14 +373,14 @@ One calendar holds the dates of every business you are connected to: your bookin
 **Steps**
 
 1. In Me, open the menu and choose **Calendar** (also under **Advanced** in Me › Me).
-2. Choose the week, the month or the agenda, and move with the arrows or **Today**.
-3. Tap a day to read its dates. Each one names its business, in that business's colour.
+2. Choose **Day**, **3 days**, **Week** or **Month**, as a **Calendar** or as a **List**, and move with the arrows or **Today**.
+3. Each date names its business, in that business's colour. A meeting you have not answered reads **Not confirmed yet**, one that was called off **Cancelled**.
 4. Narrow the dates with **Business** (or **All businesses**) and with **Bookings & presence**, **Alerts & messages** or **Money**.
-5. Tap a date. In a business you belong to, that business opens. An invoice or a reminder another business sent you opens in **My finances**, as you received it.
+5. Tap a date to read its business, its time and, for a document received, its number and amount, and open it from there: in its business, or in **My finances** when another business sent it to you.
 
 A class you lead shows once, as **Class you teach** or **Class you organise**. In a business whose projects you may read, the dates of its projects show too: work with an hour at that hour, other work and the first and last day of a project as **All day**, **First day** or **Last day** at the head of the day. Each gives the title and the business, never an amount or a customer. **Projects** narrows the calendar to them, and opening one leads to the project in its business. Your calendar address passes on such days as dates without an hour, and leaves them out while it shows only when you are busy.
 
-On a wide screen (a tablet on its side or a computer), the businesses and the groups stand on the left, the week, the month or the agenda fills the middle, and the day you pick is listed on the right. Click a date to see it there with its business, its time and, for a document received, its number and amount, then open it from there. The keys T (today), ← and → (the previous and the next period), W (week) and M (month) work on this page.
+**Moving a meeting.** Drag a meeting you organise to its new time, or pull its end; every guest is asked again. On a phone, hold it until it lifts, then move it. Every other date is moved in its business. With a keyboard, T goes to today, D, W and M choose the day, the week and the month, and A the list; the arrow keys go from date to date, and Enter opens one.
 
 **Your calendar elsewhere.** The download button at the top saves the dates on screen as a calendar file (.ics) that Outlook, Apple Calendar or Google Calendar imports, every date in full. To keep another calendar up to date instead, tap **Subscribe from another calendar** and **Make my address**: it shows **Busy times only** (when you are taken, called "Busy", and nothing else) unless you choose **Every date in full**. The address is shown once: **Copy the address** and add it to your other calendar as a subscription. It follows what changes here. **New address** replaces it (the current one stops working), and **Remove the address** ends it. Switching an address in use to **Every date in full**, **New address** and **Remove the address** each ask first, saying what changes.
 

@@ -1466,6 +1466,20 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.0.8"
+  schedule_board:
+    dependency: transitive
+    description:
+      path: "../../packages/schedule_board"
+      relative: true
+    source: path
+    version: "0.1.0"
+  schedule_board_core:
+    dependency: transitive
+    description:
+      path: "../../packages/schedule_board_core"
+      relative: true
+    source: path
+    version: "0.1.0"
   scroll_to_index:
     dependency: transitive
     description:

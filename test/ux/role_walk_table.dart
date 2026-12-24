@@ -26,8 +26,8 @@ typedef Walker = ({DemoPersona persona, String space, bool signedIn});
 ///
 /// A control is named by its key. Several keys separated by `|` name the same control in different layouts (a table row
 /// on the desk is a card on a phone); the first one on screen is used. `text:` names a control by its words, for the
-/// platform's own pickers, which have no keys, and a leading `?` one that only some layouts need,
-/// and `row>control` one inside the row of that key.
+/// platform's own pickers, which have no keys, `entry:` an entry of a calendar by its id, and a leading `?` one that only
+/// some layouts need, and `row>control` one inside the row of that key.
 class SurfaceWalk {
   /// A walk of the manifest row [row], opened from [page] by [taps].
   const SurfaceWalk(

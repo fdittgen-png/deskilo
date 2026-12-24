@@ -7812,6 +7812,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get blockedUnnamed => 'Unnamed person';
 
   @override
+  String boardAdded(String where) {
+    return 'Added: $where';
+  }
+
+  @override
+  String get boardAllDay => 'All day';
+
+  @override
+  String get boardCancelled => 'Cancelled';
+
+  @override
   String get boardCashierAsks => 'Asks for a cashier';
 
   @override
@@ -7874,6 +7885,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get boardCashierTitle => 'Till boards';
+
+  @override
+  String get boardCircle => 'They would wait for each other';
+
+  @override
+  String get boardClosed => 'Closed at this time';
+
+  @override
+  String get boardFormList => 'List';
+
+  @override
+  String get boardFormResources => 'By place';
+
+  @override
+  String get boardFormTimes => 'Calendar';
 
   @override
   String get boardInstallBoardRefused =>
@@ -8052,6 +8078,151 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get boardInstallVerifyFailed =>
       'What was written did not read back, so the board was not restarted on it. Try again.';
+
+  @override
+  String boardItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardMakeLonger => 'Make longer';
+
+  @override
+  String get boardMakeShorter => 'Make shorter';
+
+  @override
+  String get boardMoveEarlier => 'Move earlier';
+
+  @override
+  String get boardMoveLater => 'Move later';
+
+  @override
+  String boardNextOn(String day) {
+    return 'Next: $day';
+  }
+
+  @override
+  String get boardNotAllowed => 'You cannot change this';
+
+  @override
+  String get boardNotPossible => 'Not possible';
+
+  @override
+  String boardNow(String where) {
+    return 'Now $where';
+  }
+
+  @override
+  String get boardPast => 'This time is over';
+
+  @override
+  String boardPlanAfterDeadline(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days after the deadline',
+      one: '1 day after the deadline',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boardPlanBeforeDeadline(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days before the deadline',
+      one: '1 day before the deadline',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardPlanChart => 'Chart';
+
+  @override
+  String boardPlanCircle(String titles) {
+    return 'These wait for one another: $titles';
+  }
+
+  @override
+  String get boardPlanCritical => 'Decides the end date';
+
+  @override
+  String get boardPlanDeadline => 'Deadline';
+
+  @override
+  String get boardPlanDone => 'Done';
+
+  @override
+  String boardPlanEarlier(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days earlier',
+      one: '1 day earlier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boardPlanEnds(String day) {
+    return 'Ends $day';
+  }
+
+  @override
+  String boardPlanLater(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days later',
+      one: '1 day later',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardPlanPromised => 'First promised';
+
+  @override
+  String boardPlanSlack(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days to spare',
+      one: '1 day to spare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardPlanSpare => 'Days to spare';
+
+  @override
+  String boardPlanStartsAfter(String titles) {
+    return 'Starts after $titles';
+  }
+
+  @override
+  String get boardRemove => 'Remove';
+
+  @override
+  String get boardRemoved => 'Removed';
+
+  @override
+  String get boardRowsPractitioner => 'By practitioner';
+
+  @override
+  String get boardRowsProject => 'By project';
+
+  @override
+  String get boardRowsRoom => 'By room';
 
   @override
   String get boardSetupBackupFailed =>
@@ -8240,6 +8411,23 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get boardSetupVersionUnknown =>
       'The version this board runs is not known, so an update cannot tell that the package is newer. Connect the board first, or install it.';
+
+  @override
+  String get boardTaken => 'Taken at this time';
+
+  @override
+  String boardTakenBy(String what) {
+    return 'Taken: $what';
+  }
+
+  @override
+  String get boardThreeDays => '3 days';
+
+  @override
+  String get boardTooShort => 'Too short';
+
+  @override
+  String get boardWaiting => 'Not confirmed yet';
 
   @override
   String get bookAccountAdd => 'Add an account';
@@ -30947,22 +31135,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meCalendarKindTeaching => 'Class you teach';
 
   @override
-  String meCalendarMore(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count more',
-      one: '$count more',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String meCalendarNewOn(String day) {
-    return 'New meeting on $day';
-  }
-
-  @override
   String meCalendarOpenBusiness(String business) {
     return 'Open $business';
   }
@@ -30980,9 +31152,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meCalendarTitle => 'Calendar';
-
-  @override
-  String get meCalendarUndo => 'Undo';
 
   @override
   String get meCommandHint => 'Places, people, a day, an action';
@@ -31527,11 +31696,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get meMeetingMoveNotYours =>
       'Only its organiser can move this meeting';
-
-  @override
-  String meMeetingMoved(String day) {
-    return 'Moved to $day';
-  }
 
   @override
   String get meMeetingNew => 'New meeting';

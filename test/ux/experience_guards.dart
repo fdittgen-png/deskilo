@@ -332,6 +332,18 @@ List<Rect> _rowRects(WidgetTester tester, Iterable<Type> rowTypes) => [
         box.localToGlobal(Offset.zero) & box.size,
 ];
 
+/// The room of the signs that stand between the words of [paragraph].
+List<PlaceholderDimensions> _signsIn(RenderParagraph paragraph) {
+  final signs = <PlaceholderDimensions>[];
+  paragraph.visitChildren(
+    (sign) => signs.add(PlaceholderDimensions(
+      size: (sign as RenderBox).size,
+      alignment: PlaceholderAlignment.middle,
+    )),
+  );
+  return signs;
+}
+
 bool _within(Rect inner, Rect outer) =>
     inner.left >= outer.left - 0.5 &&
     inner.top >= outer.top - 0.5 &&
@@ -371,7 +383,9 @@ Set<String> deskGuardProblems(
       textDirection: box.textDirection,
       textScaler: box.textScaler,
       maxLines: box.maxLines,
-    )..layout(maxWidth: box.size.width);
+    )
+      ..setPlaceholderDimensions(_signsIn(box))
+      ..layout(maxWidth: box.size.width);
     final lines = painter.computeLineMetrics();
     painter.dispose();
     if (lines.length < 2) continue;
