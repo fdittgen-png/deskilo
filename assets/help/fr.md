@@ -2226,7 +2226,7 @@ Vous voulez savoir quelles entreprises vous connaissent, à quel titre et depuis
 1. Ouvrez [Moi](app:/me?tab=me) et faites défiler jusqu'à **Confidentialité**.
 2. Allez à **Entreprises qui me connaissent**. Chaque entreprise y figure une fois, avec ce que vous êtes pour elle : **Membre**, **Demande à rejoindre**, **Intervenant**, **Accès aux factures** ou **Invité d’un cours**.
 3. Touchez une entreprise. **À quel titre elle vous connaît** donne les jours de chaque titre, **Ce qui lui parvient de votre profil** les parties qu'elle peut lire.
-4. Mettez fin à ce qui dépend de vous : **Quitter ce lieu** pour une adhésion, **Mettre fin à cet accès** pour un accès aux factures, **Retirer** pour une partie dont vous avez choisi l'entreprise. La question indique les places que vous y avez réservées et les factures ouvertes, ou dit qu'on ne les connaît pas. Confirmez.
+4. Mettez fin à ce qui dépend de vous : **Quitter ce lieu** pour une adhésion, **Mettre fin à cet accès** pour un accès aux factures, **Retirer** pour une partie dont vous avez choisi l'entreprise. La question indique les places que vous y avez réservées et les factures ouvertes, ou dit qu'on ne les connaît pas. Si vous y enseignez, quitter le lieu met aussi fin au lien avec votre fiche d'enseignant, qui reste chez l'entreprise. Confirmez.
 
 **Bon à savoir**
 
@@ -2240,6 +2240,7 @@ Vous voulez savoir quelles entreprises vous connaissent, à quel titre et depuis
 - C'est l'entreprise qui met fin à un engagement, pas vous, et c'est elle qui répond à une demande d'adhésion. Le propriétaire transmet l'entreprise avant de partir.
 - Trois choses sont distinctes : un accès que vous arrêtez ici prend fin aussitôt ; une demande à une entreprise d'une autre installation reste en chemin jusqu'à sa réponse ; et l'entreprise conserve les factures et documents qu'elle a l'obligation de garder.
 - Les entreprises dont vous faites partie voient toujours votre nom et votre photo. Le choix à **Nom et photo** concerne toutes les autres personnes.
+- **Mes heures prises** concerne un établissement où vous enseignez. Choisissez-le, et il apprend quand vous êtes pris dans un autre établissement de ce serveur : le début et la fin, rien d’autre. Il ne propose alors aucun rendez-vous et ne déplace aucun cours sur ces heures. Un établissement d’un autre serveur reçoit la réponse « non connu », jamais « libre ». Désactivez ce choix, et plus rien n’est communiqué dès cet instant.
 
 **Voir aussi:** [Choisir qui me voit](help:user.privacy.audiences)
 
@@ -5025,6 +5026,8 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 #### Horaires et exceptions
 
 **Horaires de la semaine** : chaque ligne est un jour avec un début et une fin ; **Ajouter des horaires** ajoute le jour suivant sur la journée de travail de l'entreprise. **Exceptions aux horaires** : une date avec un début et une fin, et **Travaille à ces heures** activé pour des heures en plus ou désactivé pour des heures non travaillées. Deux lignes d'un même jour peuvent se toucher (9:00–12:00 et 12:00–14:00) mais jamais se chevaucher ; une exception a besoin de sa date. Une ligne qui enfreint une règle le dit sous elle, et rien n'est enregistré avant la correction.
+
+**Pris ailleurs** : une personne qui enseigne chez vous peut faire savoir à votre établissement quand elle est prise dans un autre établissement du même serveur. Vous n’apprenez que le début et la fin, comme un temps d’absence : aucun rendez-vous n’est alors proposé, et aucun cours n’y est déplacé. D’un établissement d’un autre serveur, rien n’est connu, ce qui ne signifie jamais que la personne est libre. **Minutes nécessaires entre deux lieux** (de 0 à 240) : quand un cours déplacé laisse moins de temps, la planification dit que le temps pour venir est court. Continuez avec un motif, conservé avec la modification, ou revenez au brouillon. Les clients ne sont pas concernés.
 
 #### Engagements
 

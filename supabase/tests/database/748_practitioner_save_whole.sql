@@ -96,7 +96,7 @@ select throws_ok(
   format($q$select public.session_practitioner_save_v1(%L, %L, 'X', '', null, '[]')$q$, pg_temp.u(102), (select id from saved)),
   'DKO01', null, 'a practitioner of another business is not saved through this one');
 reset role;
-select ok(not has_function_privilege('anon', 'public.session_practitioner_save_v1(uuid,uuid,text,text,uuid[],jsonb,int,jsonb)', 'execute'),
+select ok(not has_function_privilege('anon', 'public.session_practitioner_save_v1(uuid,uuid,text,text,uuid[],jsonb,int,jsonb,int)', 'execute'),
           'nobody signed out may call it');
 
 select * from finish();

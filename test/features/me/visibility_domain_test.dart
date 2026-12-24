@@ -117,11 +117,20 @@ void main() {
     for (final field in VisibilityField.values) {
       final wide = field.allowedAudiences.contains(VisibilityAudience.signedIn);
       expect(wide,
-          field != VisibilityField.contactChannels && field != VisibilityField.presence,
+          field != VisibilityField.contactChannels && field != VisibilityField.presence &&
+              field != VisibilityField.busyTimes,
           reason: field.wire);
       // Every field keeps the narrow choices and its own default.
       expect(field.allowedAudiences, contains(VisibilityAudience.nobody));
       expect(field.allowedAudiences, contains(field.defaultAudience));
     }
+  });
+
+  test('my busy times: nobody unless chosen, never every space, and no part of what others see', () {
+    const field = VisibilityField.busyTimes;
+    expect(MyVisibility.fromJson(const {'fields': <String, Object?>{}}).of(field).audience, VisibilityAudience.nobody);
+    expect(field.allowedAudiences, [VisibilityAudience.nobody, VisibilityAudience.chosenSpaces]);
+    expect(VisibilityField.seen, isNot(contains(field)));
+    expect(VisibilityField.fromWire('busy_times'), field);
   });
 }

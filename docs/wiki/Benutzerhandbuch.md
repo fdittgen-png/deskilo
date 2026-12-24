@@ -2322,7 +2322,7 @@ Sie möchten wissen, welche Betriebe Sie kennen, in welcher Eigenschaft und seit
 1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me?tab=me) und scrollen Sie zu **Datenschutz**.
 2. Gehen Sie zu **Betriebe, die mich kennen**. Jeder Betrieb steht dort einmal, mit dem, was Sie für ihn sind: **Mitglied**, **Beitritt angefragt**, **Fachkraft**, **Zugang zu Rechnungen** oder **Gast in einem Kurs**.
 3. Tippen Sie auf einen Betrieb. **Woher er Sie kennt** nennt die Tage jeder Eigenschaft, **Was ihn aus Ihrem Profil erreicht** die Teile, die er lesen kann.
-4. Beenden Sie, was Sie beenden können: **Diesen Ort verlassen** bei einer Mitgliedschaft, **Diesen Zugang beenden** bei einem Zugang zu Rechnungen, **Herausnehmen** bei einem Teil, für den Sie den Betrieb gewählt haben. Die Frage nennt Ihre dort gebuchten Plätze und die offenen Rechnungen oder sagt, dass sie nicht bekannt sind. Bestätigen Sie.
+4. Beenden Sie, was Sie beenden können: **Diesen Ort verlassen** bei einer Mitgliedschaft, **Diesen Zugang beenden** bei einem Zugang zu Rechnungen, **Herausnehmen** bei einem Teil, für den Sie den Betrieb gewählt haben. Die Frage nennt Ihre dort gebuchten Plätze und die offenen Rechnungen oder sagt, dass sie nicht bekannt sind. Wenn Sie dort unterrichten, endet mit dem Verlassen auch die Verknüpfung mit Ihrem Lehrereintrag; der Eintrag bleibt beim Betrieb. Bestätigen Sie.
 
 **Gut zu wissen**
 
@@ -2336,6 +2336,7 @@ Sie möchten wissen, welche Betriebe Sie kennen, in welcher Eigenschaft und seit
 - Einen Einsatz beendet der Betrieb, nicht Sie, und er beantwortet eine Beitrittsanfrage. Wem der Betrieb gehört, der übergibt ihn, bevor er geht.
 - Drei Dinge sind getrennt: Ein Zugang, den Sie hier beenden, endet sofort. Eine Anfrage an einen Betrieb einer anderen Installation ist unterwegs, bis er antwortet. Und der Betrieb behält die Rechnungen und Unterlagen, die er aufbewahren muss.
 - Die Betriebe, zu denen Sie gehören, sehen Ihren Namen und Ihr Foto immer. Die Wahl bei **Name und Foto** gilt für alle anderen.
+- **Meine belegten Zeiten** ist für einen Betrieb, bei dem Sie unterrichten. Wählen Sie ihn, und er erfährt, wann Sie bei einem anderen Betrieb auf diesem Server belegt sind: Anfang und Ende, sonst nichts. Er bietet dann keinen Termin an und verschiebt keine Stunde auf diese Zeit. Ein Betrieb auf einem anderen Server erfährt „nicht bekannt“, nie „frei“. Schalten Sie es aus, und ab diesem Moment wird nichts mehr mitgeteilt.
 
 **Siehe auch:** [Wählen, wer mich sieht](#wählen-wer-mich-sieht)
 
@@ -5275,6 +5276,8 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 #### Zeiten und Ausnahmen
 
 **Wochenzeiten**: Jede Zeile ist ein Tag mit Beginn und Ende; **Zeiten hinzufügen** fügt den nächsten Tag über den Arbeitstag des Unternehmens hinzu. **Ausnahmen**: ein Datum mit Beginn und Ende, und **Arbeitet zu diesen Zeiten** eingeschaltet für zusätzliche Zeiten oder ausgeschaltet für Zeiten ohne Arbeit. Zwei Zeilen desselben Tages dürfen aneinandergrenzen (9:00–12:00 und 12:00–14:00), sich aber nie überschneiden; eine Ausnahme braucht ihr Datum. Eine Zeile, die eine Regel verletzt, sagt es darunter, und nichts wird gespeichert, bevor sie korrigiert ist.
+
+**Anderswo belegt**: Wer bei Ihnen unterrichtet, kann Ihren Betrieb wissen lassen, wann er bei einem anderen Betrieb auf demselben Server belegt ist. Sie erfahren nur Anfang und Ende, als Zeit der Abwesenheit: Dann wird kein Termin angeboten und keine Stunde dorthin verschoben. Von einem Betrieb auf einem anderen Server ist nichts bekannt; das heißt nie, dass die Person frei ist. **Minuten zwischen zwei Orten** (0 bis 240): Lässt eine verschobene Stunde weniger Zeit, sagt die Planung, dass die Zeit für den Weg knapp ist. Fahren Sie mit einem Grund fort, der bei der Änderung bleibt, oder gehen Sie zurück zum Entwurf. Kundinnen und Kunden betrifft das nicht.
 
 <!-- anchor: user.sessions.practitioners.engagements -->
 #### Tätigkeitsverhältnisse

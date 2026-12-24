@@ -31620,6 +31620,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get meLeaveTeacher =>
+      'Wenn Sie dort unterrichten: Ihr Lehrereintrag bleibt beim Betrieb und ist nicht mehr mit Ihnen verknüpft.';
+
+  @override
   String meLeaveTitle(String name) {
     return '$name verlassen?';
   }
@@ -48403,6 +48407,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionPlannerTitle => 'Wochenplanung';
 
   @override
+  String get sessionPlannerTravelGoOn => 'Mit diesem Grund fortfahren';
+
+  @override
+  String get sessionPlannerTravelShort =>
+      'Die Zeit für den Weg ist kürzer als die für diese Person eingestellten Minuten. Fahren Sie mit einem Grund fort oder ändern Sie die Stunde.';
+
+  @override
+  String get sessionPlannerTravelTitle => 'Wenig Zeit für den Weg';
+
+  @override
   String get sessionPractitionerAdd => 'Fachkraft hinzufügen';
 
   @override
@@ -48447,6 +48461,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionPractitionerServices => 'Angebotene Leistungen';
+
+  @override
+  String get sessionPractitionerTravel => 'Minuten zwischen zwei Orten';
+
+  @override
+  String get sessionPractitionerTravelHint =>
+      'Lässt eine Stunde weniger Zeit für den Weg von einem anderen Ort, wird bei der Planung nach einem Grund gefragt. 0 fragt nie.';
+
+  @override
+  String sessionPractitionerTravelRange(int max) {
+    return 'Geben Sie 0 bis $max Minuten ein.';
+  }
 
   @override
   String get sessionPractitionersEmpty => 'Noch keine Fachkraft.';
@@ -65458,6 +65484,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get visibilityBio => 'Ein paar Worte über Sie';
+
+  @override
+  String get visibilityBusyTimes => 'Meine belegten Zeiten';
+
+  @override
+  String get visibilityBusyTimesNote =>
+      'Für einen Betrieb, bei dem Sie unterrichten: wann Sie bei einem anderen Betrieb auf diesem Server belegt sind. Er erfährt Anfang und Ende, sonst nichts, und plant um diese Zeiten herum. Ein Betrieb auf einem anderen Server erfährt „nicht bekannt“, nie „frei“.';
 
   @override
   String visibilityChosenCount(int count) {

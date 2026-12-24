@@ -2226,7 +2226,7 @@ Quiere saber qué negocios le conocen, en qué calidad y desde cuándo, y qué p
 1. Abra [Yo](app:/me?tab=me) y baje hasta **Privacidad**.
 2. Vaya a **Negocios que me conocen**. Cada negocio aparece una vez, con lo que usted es para él: **Miembro**, **Solicitud para unirse**, **Profesional**, **Acceso a facturas** o **Invitado en una clase**.
 3. Toque un negocio. **Cómo le conoce** da los días de cada calidad; **Lo que le llega de su perfil**, las partes que puede leer.
-4. Termine lo que le corresponde: **Salir de este lugar** en una membresía, **Terminar este acceso** en un acceso a facturas, **Quitar** en una parte para la que eligió el negocio. La pregunta indica los lugares que reservó allí y las facturas pendientes, o dice que no se conocen. Confirme.
+4. Termine lo que le corresponde: **Salir de este lugar** en una membresía, **Terminar este acceso** en un acceso a facturas, **Quitar** en una parte para la que eligió el negocio. La pregunta indica los lugares que reservó allí y las facturas pendientes, o dice que no se conocen. Si da clases allí, al dejar el lugar también termina el vínculo con su ficha de docente, que se queda en el negocio. Confirme.
 
 **Conviene saber**
 
@@ -2240,6 +2240,7 @@ Quiere saber qué negocios le conocen, en qué calidad y desde cuándo, y qué p
 - Una colaboración la termina el negocio, no usted, y es él quien responde a una solicitud para unirse. El propietario traspasa el negocio antes de irse.
 - Tres cosas son distintas: un acceso que termina aquí acaba enseguida; una solicitud a un negocio de otra instalación sigue en camino hasta que responda; y el negocio conserva las facturas y los documentos que está obligado a guardar.
 - Los negocios a los que pertenece siempre ven su nombre y su foto. La elección en **Nombre y foto** es para todos los demás.
+- **Mis horas ocupadas** es para un negocio en el que usted enseña. Elíjalo y conocerá cuándo está ocupado en otro negocio de este servidor: el inicio y el fin, nada más. Entonces no ofrece ninguna cita ni mueve ninguna clase a esas horas. A un negocio de otro servidor se le responde «no se sabe», nunca «libre». Desactívelo y desde ese momento no se comunica nada.
 
 **Véase también:** [Elegir quién me ve](help:user.privacy.audiences)
 
@@ -5025,6 +5026,8 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 #### Horario y excepciones
 
 **Horario semanal**: cada línea es un día con un inicio y un final; **Añadir horario** añade el día siguiente con la jornada de la empresa. **Excepciones**: una fecha con un inicio y un final, y **Trabaja en este horario** activado para horas de más o desactivado para horas no trabajadas. Dos líneas del mismo día pueden tocarse (9:00–12:00 y 12:00–14:00) pero nunca solaparse; una excepción necesita su fecha. Una línea que incumple una regla lo dice debajo, y no se guarda nada hasta corregirla.
+
+**Ocupado en otro lugar**: quien enseña en su negocio puede hacerle saber cuándo está ocupado en otro negocio del mismo servidor. Usted conoce solo el inicio y el fin, como tiempo de ausencia: entonces no se ofrece ninguna cita ni se mueve una clase a esas horas. De un negocio de otro servidor no se sabe nada, y eso nunca significa que la persona esté libre. **Minutos necesarios entre dos lugares** (de 0 a 240): cuando una clase movida deja menos tiempo, la planificación indica que el tiempo para llegar es corto. Continúe con un motivo, que se conserva con el cambio, o vuelva al borrador. A los clientes no les afecta.
 
 #### Vínculos
 

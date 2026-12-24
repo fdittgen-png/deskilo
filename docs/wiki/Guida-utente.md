@@ -2322,7 +2322,7 @@ Vuole sapere quali attività la conoscono, a quale titolo e da quando, e quali p
 1. Apra [Io](https://fdittgen-png.github.io/deskilo/#/me?tab=me) e scorra fino a **Privacy**.
 2. Vada a **Attività che mi conoscono**. Ogni attività vi compare una volta, con ciò che lei è per essa: **Membro**, **Richiesta di adesione**, **Professionista**, **Accesso alle fatture** o **Ospite di un corso**.
 3. Tocchi un'attività. **Come la conosce** indica i giorni di ogni titolo, **Che cosa le arriva dal suo profilo** le parti che può leggere.
-4. Termini ciò che dipende da lei: **Lascia questo posto** per un'adesione, **Termina questo accesso** per un accesso alle fatture, **Togli** per una parte per cui ha scelto l'attività. La domanda indica i posti che ha prenotato lì e le fatture aperte, o dice che non si conoscono. Confermi.
+4. Termini ciò che dipende da lei: **Lascia questo posto** per un'adesione, **Termina questo accesso** per un accesso alle fatture, **Togli** per una parte per cui ha scelto l'attività. La domanda indica i posti che ha prenotato lì e le fatture aperte, o dice che non si conoscono. Se insegna lì, lasciando il posto termina anche il collegamento con la sua scheda di insegnante, che resta presso l'attività. Confermi.
 
 **Da sapere**
 
@@ -2336,6 +2336,7 @@ Vuole sapere quali attività la conoscono, a quale titolo e da quando, e quali p
 - Una collaborazione la termina l'attività, non lei, ed è l'attività a rispondere a una richiesta di adesione. Il proprietario cede l'attività prima di uscire.
 - Tre cose sono distinte: un accesso che termina qui finisce subito; una richiesta a un'attività di un'altra installazione è in viaggio finché questa non risponde; e l'attività conserva le fatture e i documenti che ha il dovere di conservare.
 - Le attività di cui fa parte vedono sempre il suo nome e la sua foto. La scelta in **Nome e foto** vale per tutti gli altri.
+- **I miei orari occupati** riguarda un’attività in cui insegna. La scelga e saprà quando è occupato in un’altra attività di questo server: l’inizio e la fine, nient’altro. Non propone allora alcun appuntamento e non sposta alcuna lezione in quegli orari. A un’attività di un altro server si risponde «non noto», mai «libero». Lo disattivi e da quel momento non si comunica più nulla.
 
 **Vedi anche:** [Scegliere chi mi vede](#scegliere-chi-mi-vede)
 
@@ -5275,6 +5276,8 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 #### Orari ed eccezioni
 
 **Orari settimanali**: ogni riga è un giorno con un inizio e una fine; **Aggiungi orari** aggiunge il giorno seguente con la giornata lavorativa dell'attività. **Eccezioni**: una data con un inizio e una fine, e **Lavora in questi orari** attivo per ore in più o spento per ore non lavorate. Due righe dello stesso giorno possono toccarsi (9:00–12:00 e 12:00–14:00) ma mai sovrapporsi; un'eccezione ha bisogno della sua data. Una riga che viola una regola lo dice sotto di sé, e nulla si salva prima della correzione.
+
+**Occupato altrove**: chi insegna da lei può far sapere alla sua attività quando è occupato in un’altra attività dello stesso server. Lei conosce solo l’inizio e la fine, come tempo di assenza: allora non si propone alcun appuntamento e nessuna lezione viene spostata in quegli orari. Di un’attività di un altro server non si sa nulla, e questo non significa mai che la persona sia libera. **Minuti necessari tra due luoghi** (da 0 a 240): quando una lezione spostata lascia meno tempo, la pianificazione dice che il tempo per arrivare è poco. Continui con un motivo, conservato con la modifica, oppure torni alla bozza. I clienti non ne sono toccati.
 
 <!-- anchor: user.sessions.practitioners.engagements -->
 #### Rapporti di lavoro

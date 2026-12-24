@@ -101,6 +101,9 @@ class InMemorySessionResources implements SessionResourceRepository {
     final name = draft.displayName.trim();
     if (name.isEmpty || name.length > SessionResourceLimits.nameMaxLength) throw _check('display_name');
     if (draft.publicLines.length > SessionResourceLimits.publicLinesMaxLength) throw _check('public_lines');
+    if (draft.travelMinutes case final minutes? when minutes < 0 || minutes > SessionResourceLimits.travelMinutesMax) {
+      throw _check('travel_minutes');
+    }
     for (final s in draft.serviceIds) {
       if (!await offered(workspaceId, s)) throw _refused('service_not_offered');
     }
@@ -127,6 +130,7 @@ class InMemorySessionResources implements SessionResourceRepository {
       serviceIds: {...draft.serviceIds},
       hours: PractitionerHours.sortedWeekly(draft.hours),
       exceptions: PractitionerHours.sortedExceptions(draft.exceptions),
+      travelMinutes: draft.travelMinutes ?? before?.travelMinutes ?? 0,
       revision: (before?.revision ?? 0) + 1,
     );
     if (at >= 0) {
@@ -154,6 +158,7 @@ class InMemorySessionResources implements SessionResourceRepository {
       serviceIds: p.serviceIds,
       hours: p.hours,
       exceptions: p.exceptions,
+      travelMinutes: p.travelMinutes,
       retired: p.retired,
       revision: p.revision + 1,
     );
@@ -174,6 +179,7 @@ class InMemorySessionResources implements SessionResourceRepository {
       serviceIds: p.serviceIds,
       hours: p.hours,
       exceptions: p.exceptions,
+      travelMinutes: p.travelMinutes,
       retired: retiredAt != null,
       revision: p.revision + 1,
     );
