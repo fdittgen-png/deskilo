@@ -5601,6 +5601,21 @@ Anonym machen und Löschen lassen sich nicht zurücknehmen.
 
 Kommt keine Antwort an, sagt die Seite, dass sie das Ergebnis nicht kennt. Noch einmal fragen: es ist dieselbe Aussonderung, und nichts geschieht zweimal.
 
+**Eine Akte bewahren: die Aufbewahrungssperre**
+
+Eine Aufbewahrungssperre bewahrt Akten vor der Aussonderung, bis jemand sie aufhebt. Sie gilt für eine Akte oder für alle Kundenakten des Betriebs. Die Seite führt die bestehenden Sperren unter den Akten auf, die für den ganzen Betrieb zuerst: wer sie gesetzt hat, wann und warum, und bei einer Akte Kundin oder Kunde, Art, Tag und Zustand. Wer die Kundenakten verwaltet, sieht die Sperren, setzt sie und hebt sie auf; sonst wird niemandem eine gezeigt.
+
+- **Setzen:** Tippe bei einer Akte auf **Sperre setzen** oder unter der Liste auf **Alle Akten sperren** und schreibe den Grund. Eine Sperre für alle Akten hält die Aussonderung bei allen an, solange sie besteht, was auch fällig ist.
+- **Nachsehen:** Tippe bei einer gesperrten Akte auf **Warum sie bewahrt wird**.
+- **Aufheben:** Tippe auf **Sperre aufheben** und schreibe den Grund. Das Aufheben selbst sondert nichts aus; eine fällige Akte, die keine andere Sperre bewahrt, lässt sich danach wählen. War jemand anderes schneller, sagt die Seite das.
+
+**Einer Akte zur Prüfung eine Richtlinie zuweisen**
+
+1. Tippe bei der Akte auf **Richtlinie zuweisen**. Gezeigt werden die geltenden Richtlinien für Akten ihrer Art, jede mit ihren Monaten und dem, was am Ende geschieht.
+2. Wähle eine und bestätige. Das Zuweisen sondert nichts aus; von da an sagt die Richtlinie, wann die Akte fällig ist.
+
+Hat jemand die Akte inzwischen geändert, sagt die Seite das und zeigt sie neu. Passt keine Richtlinie, legt eine an, wer die Einstellungen des Betriebs ändern darf, unter **Aufbewahrungsrichtlinien**.
+
 **Gut zu wissen**
 
 - Nichts wird von selbst ausgesondert. Eine Aussonderung beginnt immer mit einem Menschen auf dieser Seite.

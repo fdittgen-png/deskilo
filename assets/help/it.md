@@ -5336,6 +5336,21 @@ Rendere anonimo e cancellare non si possono annullare.
 
 Se la risposta non arriva, la pagina dice che non conosce l’esito. Chiedere di nuovo: è la stessa eliminazione e nulla avviene due volte.
 
+**Conservare una scheda: il blocco**
+
+Un blocco impedisce di eliminare schede finché qualcuno non lo toglie. Vale per una scheda o per tutte le schede clienti dell’attività. La pagina elenca i blocchi in vigore sotto le schede, prima quello di tutta l’attività: chi l’ha messo, quando e perché, e di una scheda il cliente, il tipo, il giorno e lo stato. Chi amministra le schede clienti vede i blocchi, li mette e li toglie; non sono mostrati a nessun altro.
+
+- **Mettere:** tocca **Metti un blocco** accanto a una scheda, o **Blocca tutte le schede** sotto l’elenco, e scrivi il motivo. Un blocco su tutte le schede ferma l’eliminazione per tutti i clienti finché dura, qualunque cosa sia scaduta.
+- **Vedere perché:** tocca **Perché è conservata** accanto a una scheda bloccata.
+- **Togliere:** tocca **Togli il blocco** e scrivi il motivo. Toglierlo non elimina nulla; una scheda scaduta che nessun altro blocco tiene si può scegliere dopo. Se qualcuno l’ha tolto prima, la pagina lo dice.
+
+**Assegnare una politica a una scheda da rivedere**
+
+1. Accanto alla scheda tocca **Assegna una politica**. Sono mostrate le politiche in vigore per schede del suo tipo, ognuna con i suoi mesi e ciò che accade alla fine.
+2. Scegline una e conferma. Assegnarla non elimina nulla; da allora la politica dice quando la scheda scade.
+
+Se qualcuno ha modificato la scheda nel frattempo, la pagina lo dice e la mostra di nuovo. Se nessuna politica è adatta, la definisce chi può cambiare le impostazioni dell’attività in **Politiche di conservazione**.
+
 **Da sapere**
 
 - Nulla si elimina da solo. Un’eliminazione comincia sempre con una persona su questa pagina.
