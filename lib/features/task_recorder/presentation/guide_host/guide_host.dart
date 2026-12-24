@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #1867 — the live guide on the real app (the D365FO-style task guide).
+// The live guide on the real app. What it shows comes from the package
+// deskilo_task_guide_ui; here it is placed, given its words and done what the
+// person asks of it.
 //
 // It sits with the recording indicator above the navigator, so it is on
 // every route, and shows only while a guide is open:
@@ -19,6 +21,7 @@
 
 import 'dart:async';
 
+import 'package:deskilo_task_guide_ui/deskilo_task_guide_ui.dart';
 import 'package:deskilo_task_recording/task_guide.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,24 +31,19 @@ import '../../../../core/help/help_arbiter.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/motion/motion.dart';
 import '../../../../core/observe/task_observer.dart';
-import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
-import '../../../../l10n/app_localizations.dart';
 import '../../domain/action_registry.dart';
 import '../../domain/page_catalogue.dart';
 import '../../guide/app_guides.dart';
 import '../../guide/guide_session.dart';
 import '../ui_capture.dart';
 import '../ui_label_words.dart' show uiLabelsReadyProvider;
-import 'guide_attention.dart';
-import 'guide_bubble.dart';
-import 'guide_bubble_menu.dart';
+import 'app_guide_words.dart';
+import 'guide_menu_actions.dart';
 import 'guide_page.dart';
-import 'guide_step_text.dart';
 
-part 'guide_pane.dart';
-
+/// The layer above the navigator that shows the running guide.
 class GuideHostLayer extends ConsumerStatefulWidget {
   const GuideHostLayer({super.key, this.router});
 
@@ -273,85 +271,14 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
     });
   }
 
-  /// What the circle's menu offers: the pane's own actions, under the
-  /// same conditions as its buttons.
-  List<GuideBubbleAction> _bubbleActions(
-    GuideRun run,
-    GuideStep? step,
-    int mainIndex,
-    bool blocked,
-  ) {
-    final l10n = context.l10n;
-    final notifier = ref.read(guideSessionProvider.notifier);
-    final steps = run.guide.steps;
-    final running = run.state == GuideRunState.running;
-    final waiting =
-        step != null && run.statusOf(step.id) == GuideStepStatus.waiting;
-    final route = step == null ? null : guideStepRoute(steps, step);
-    final entry = route != null && _recordClosed(step)
+  /// The page that the button of [step] opens: its own, or the list to choose
+  /// the record from while that is not open. Null where there is no router.
+  String? _entry(GuideRun run, GuideStep? step) {
+    if (step == null || widget.router == null) return null;
+    final route = guideStepRoute(run.guide.steps, step);
+    return route != null && _recordClosed(step)
         ? pageCatalogue.entryOf(route)
         : route;
-    return [
-      GuideBubbleAction(
-        id: 'open',
-        icon: Icons.open_in_full,
-        label: l10n.guideHostRestore(
-          (mainIndex + 1).clamp(1, steps.length),
-          steps.length,
-        ),
-        perform: () => setState(() => _minimized = false),
-      ),
-      if (run.state == GuideRunState.paused &&
-          ref.read(guideSessionProvider).canResume)
-        GuideBubbleAction(
-          id: 'resume',
-          icon: Icons.play_arrow,
-          label: l10n.guideHostResume,
-          perform: notifier.resume,
-        ),
-      if (running && step != null && !blocked)
-        GuideBubbleAction(
-          id: 'show-me',
-          icon: Icons.near_me_outlined,
-          label: l10n.guideHostShowMe,
-          perform: () => _openStep(step),
-        ),
-      if (running && step != null && !blocked && entry != null &&
-          widget.router != null)
-        GuideBubbleAction(
-          id: 'go-to-page',
-          icon: Icons.open_in_new,
-          label: guideDestinationLabel(l10n, entry),
-          perform: () => _openStep(step),
-        ),
-      if (running && step != null && step.kind != GuideStepKind.perform)
-        GuideBubbleAction(
-          id: 'done',
-          icon: Icons.check,
-          label: l10n.guideHostDone,
-          perform: notifier.acknowledge,
-        ),
-      if (running && step != null && !waiting)
-        GuideBubbleAction(
-          id: 'skip',
-          icon: Icons.skip_next,
-          label: guideSkipLabel(l10n, step),
-          perform: notifier.skip,
-        ),
-      if (running && mainIndex > 0 && !waiting)
-        GuideBubbleAction(
-          id: 'back',
-          icon: Icons.undo,
-          label: l10n.guideHostBack,
-          perform: notifier.back,
-        ),
-      GuideBubbleAction(
-        id: 'stop',
-        icon: Icons.stop_circle_outlined,
-        label: l10n.guideHostStop,
-        perform: notifier.stop,
-      ),
-    ];
   }
 
   @override
@@ -368,6 +295,11 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
       _revealTimer = null;
       return const SizedBox.shrink();
     }
+    // A guide's steps read in the app's words: fetch them (once), and build
+    // again when they are there.
+    ref.watch(uiLabelsReadyProvider);
+    final words = AppGuideWords(context.l10n, session);
+    final notifier = ref.read(guideSessionProvider.notifier);
     final step = run.current;
     final live = run.state == GuideRunState.running;
     _follow(live && step != null ? pageCatalogue.controlOf(step) : null);
@@ -415,9 +347,13 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
                   // The layer sits above the navigator: its own Overlay lets
                   // the pane's tooltips show.
                   child: Overlay.wrap(
-                    child: _Pane(
-                      session: session,
+                    child: GuidePane(
                       run: run,
+                      words: words,
+                      pageOf: (s) => guideStepRoute(steps, s),
+                      entry: _entry(run, step),
+                      pausedFor: session.pauseReason?.name,
+                      canResume: session.canResume,
                       blocked: blocked,
                       targetTwice: _twice,
                       targetMissing:
@@ -428,8 +364,13 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
                           setState(() => _showSteps = !_showSteps),
                       onShowMe: step == null ? null : () => _openStep(step),
                       onOpenStep: _openStep,
-                      canOpenPage: widget.router != null,
                       onMinimize: () => setState(() => _minimized = true),
+                      onBack: notifier.back,
+                      onSkip: notifier.skip,
+                      onDone: notifier.acknowledge,
+                      onResume: notifier.resume,
+                      onStop: notifier.stop,
+                      onClose: notifier.close,
                     ),
                   ),
                 ),
@@ -455,12 +396,14 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
                     key: ValueKey('$_anchor-$_attentionRevision'),
                     target: target,
                     bounds: box.biggest,
+                    motion: MotionSettings.enabledOf(context),
                   ),
                 ),
               ),
             if (minimized) ...[
               GuideBubble(
                 key: const ValueKey('guide-host-bubble-layer'),
+                words: words,
                 position: bubbleAt,
                 bounds: box.biggest,
                 current: (mainIndex + 1).clamp(1, steps.length),
@@ -476,7 +419,17 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
                   child: GuideBubbleMenu(
                     bubble: bubbleAt,
                     bounds: box.biggest,
-                    actions: _bubbleActions(run, step, mainIndex, blocked),
+                    actions: guideMenuActions(
+                      words: words,
+                      run: run,
+                      session: notifier,
+                      mainIndex: mainIndex,
+                      canResume: session.canResume,
+                      blocked: blocked,
+                      entry: _entry(run, step),
+                      onUnfold: () => setState(() => _minimized = false),
+                      onOpenStep: _openStep,
+                    ),
                     onDismiss: () => setState(() => _bubbleMenu = false),
                   ),
                 ),

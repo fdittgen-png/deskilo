@@ -12,27 +12,35 @@
 //     time the wizard moves to a new control.
 // The pulse runs a bounded number of cycles after the step appears and
 // then rests on a steady ring (every animation in the app is finite, so a
-// screen can always settle). With motion off — the workspace flag or the
-// platform's reduced-motion setting — the ring and the arrow are drawn
+// screen can always settle). With motion off — the host says so — the ring and the arrow are drawn
 // still and nothing flashes.
 
 import 'package:flutter/material.dart';
 
-import '../../../../core/motion/motion.dart';
-import '../../../../core/theme/app_radius.dart';
+import 'src/guide_sizes.dart';
 
 /// How many pulse cycles run after a step appears (each ~1.6 s, there and
 /// back) before the highlight rests.
 const int _guidePulseCycles = 6;
 
+/// The ring, the arrow and the flash that lead the eye to one control.
 class GuideAttention extends StatefulWidget {
-  const GuideAttention({required this.target, required this.bounds, super.key});
+  /// Points at [target] on a layer of the size [bounds].
+  const GuideAttention({
+    required this.target,
+    required this.bounds,
+    required this.motion,
+    super.key,
+  });
 
   /// The control, in this layer's coordinates.
   final Rect target;
 
   /// The layer's own size, to choose the side the arrow has room on.
   final Size bounds;
+
+  /// Whether anything may move when the highlight appears.
+  final bool motion;
 
   @override
   State<GuideAttention> createState() => _GuideAttentionState();
@@ -48,14 +56,11 @@ class _GuideAttentionState extends State<GuideAttention>
     vsync: this,
     duration: const Duration(milliseconds: 700),
   );
-  bool _started = false;
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_started) return;
-    _started = true;
-    if (MotionSettings.enabledOf(context)) {
+  void initState() {
+    super.initState();
+    if (widget.motion) {
       _flash.forward();
       // there and back, `_guidePulseCycles` times, then it rests.
       _pulse.repeat(reverse: true, count: _guidePulseCycles * 2);
@@ -97,7 +102,7 @@ class _GuideAttentionState extends State<GuideAttention>
                         color: scheme.primary.withValues(alpha: 0.7 * (1 - flash)),
                         width: 3,
                       ),
-                      borderRadius: AppRadius.lgAll,
+                      borderRadius: GuideSizes.ringCorners,
                     ),
                   ),
                 ),
@@ -107,7 +112,7 @@ class _GuideAttentionState extends State<GuideAttention>
                   key: const ValueKey('guide-host-ring'),
                   decoration: BoxDecoration(
                     border: Border.all(color: color, width: 3 + 2 * t),
-                    borderRadius: AppRadius.lgAll,
+                    borderRadius: GuideSizes.ringCorners,
                     boxShadow: [
                       BoxShadow(
                         color: color.withValues(alpha: 0.45 * t),
@@ -126,6 +131,7 @@ class _GuideAttentionState extends State<GuideAttention>
     );
   }
 
+  /// The arrow on [side] of the [ring], as far on its way as [t] says.
   Widget _arrow(_Side side, Rect ring, Color color, Color shadow, double t) {
     const size = 40.0;
     const gap = 2.0;
@@ -158,6 +164,7 @@ class _GuideAttentionState extends State<GuideAttention>
   }
 }
 
+/// The sides of a control the arrow can stand on.
 enum _Side { above, below, left, right }
 
 /// Where the arrow stands: above the control when there is room for it,

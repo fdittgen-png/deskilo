@@ -2,20 +2,22 @@
 //
 // The task wizard, minimised: the pane folds into one small circle the
 // person can drag out of the way. A tap opens its menu of the pane's
-// actions (guide_bubble_menu.dart, #2313), the guide itself among them.
+// actions (guide_bubble_menu.dart), the guide itself among them.
 // The pointer on the control stays; only the explanation is put aside.
 
 import 'package:flutter/material.dart';
 
-import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_radius.dart';
-import '../../../../core/ui/kit/kit_metrics.dart';
+import 'guide_words.dart';
+import 'src/guide_sizes.dart';
 
 /// Diameter of the circle: above the 48 dp touch target.
 const double guideBubbleSize = 56;
 
+/// The guide folded away: a circle with the number of the step.
 class GuideBubble extends StatelessWidget {
+  /// A circle at [position] on a layer of the size [bounds].
   const GuideBubble({
+    required this.words,
     required this.position,
     required this.bounds,
     required this.current,
@@ -25,12 +27,22 @@ class GuideBubble extends StatelessWidget {
     super.key,
   });
 
+  /// What the circle is called.
+  final GuideWords words;
+
   /// Top-left corner, in the layer's coordinates.
   final Offset position;
+
+  /// The layer's own size.
   final Size bounds;
+
+  /// The number of the step the reader is at, of [total].
   final int current;
   final int total;
+
+  /// Told where the reader drags the circle to.
   final ValueChanged<Offset> onMove;
+
   /// Opens the circle's menu.
   final VoidCallback onTap;
 
@@ -45,10 +57,8 @@ class GuideBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
-    final label =
-        l10n.guideHostRestore(current, total);
+    final label = words.restore(current, total);
     final at = clamp(position);
     return Positioned(
       left: at.dx,
@@ -80,10 +90,13 @@ class GuideBubble extends StatelessWidget {
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         color: scheme.primary,
-                        borderRadius: AppRadius.mdAll,
+                        borderRadius: GuideSizes.noticeCorners,
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: KitMetrics.counterInset, vertical: KitMetrics.hairline),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: GuideSizes.counterInset,
+                          vertical: GuideSizes.hairline,
+                        ),
                         child: Text(
                           '$current/$total',
                           key: const ValueKey('guide-host-bubble-progress'),
