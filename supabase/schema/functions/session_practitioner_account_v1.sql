@@ -37,7 +37,8 @@ begin
   begin
     -- the rule on links is opened for this one row and closed again
     perform set_config('deskilo.role_link', 'on', true);
-    update public.session_practitioners set member_id = p_member_id where id = v_p.id returning * into v_p;
+    -- the consent to the public page was the person's of the link before: it ends with that link, also when nobody follows
+    update public.session_practitioners set member_id = p_member_id, public_consent = false where id = v_p.id returning * into v_p;
     perform set_config('deskilo.role_link', v_open, true);
   exception when unique_violation then
     -- session_practitioners_one_member: one member is one teacher
