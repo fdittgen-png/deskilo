@@ -13,6 +13,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
 
+/// The card that says which engine draws the open document and holds the actions of its layout.
 class ReportLayoutPanel extends StatelessWidget {
   const ReportLayoutPanel({
     super.key,
@@ -26,7 +27,9 @@ class ReportLayoutPanel extends StatelessWidget {
 
   /// Whether this kind is currently drawn by a positioned layout.
   final bool hasLayout;
-  final VoidCallback onExport;
+
+  /// Null for a document that has neither a layout nor a standard letter: there is no file to give, so no button.
+  final VoidCallback? onExport;
   final VoidCallback onImport;
   final VoidCallback onRemove;
   final VoidCallback? onPreview;
@@ -79,12 +82,13 @@ class ReportLayoutPanel extends StatelessWidget {
               spacing: AppSpacing.sm,
               runSpacing: AppSpacing.xs,
               children: [
-                OutlinedButton.icon(
-                  key: const ValueKey('report-layout-export'),
-                  onPressed: busy ? null : onExport,
-                  icon: const Icon(Icons.upload_file_outlined),
-                  label: Text(l10n.reportLayoutExport),
-                ),
+                if (onExport != null)
+                  OutlinedButton.icon(
+                    key: const ValueKey('report-layout-export'),
+                    onPressed: busy ? null : onExport,
+                    icon: const Icon(Icons.upload_file_outlined),
+                    label: Text(l10n.reportLayoutExport),
+                  ),
                 OutlinedButton.icon(
                   key: const ValueKey('report-layout-import'),
                   onPressed: busy ? null : onImport,

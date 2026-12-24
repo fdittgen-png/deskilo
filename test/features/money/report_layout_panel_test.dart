@@ -32,6 +32,17 @@ void main() {
     expect((exported, imported), (1, 1));
   });
 
+  testWidgets('a document that has no file to give does not offer the export', (tester) async {
+    await tester.pumpWidget(_wrap(ReportLayoutPanel(
+      hasLayout: false,
+      onExport: null,
+      onImport: () {},
+      onRemove: () => fail('nothing to remove'),
+    )));
+    expect(find.byKey(const ValueKey('report-layout-export')), findsNothing);
+    expect(find.byKey(const ValueKey('report-layout-import')), findsOneWidget);
+  });
+
   testWidgets('with a layout: the chip says so, and remove + preview appear',
       (tester) async {
     var removed = 0, previewed = 0;

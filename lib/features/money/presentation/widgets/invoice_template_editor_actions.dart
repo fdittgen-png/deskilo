@@ -35,7 +35,6 @@ import '../report_design_actions.dart';
 import '../report_edit_history.dart';
 import '../report_kind_labels.dart';
 import '../report_layout_actions.dart' show kindPaperOf;
-import '../report_layout_design_actions.dart';
 import 'invoice_template_sheet.dart' show ReportTemplateEditor;
 import 'report_editor_dialogs.dart';
 import 'report_image_picker.dart';
@@ -69,6 +68,13 @@ mixin ReportTemplateEditorActions on ConsumerState<ReportTemplateEditor> {
   bool get editorVisual;
   abstract int editorVisualEpoch;
 
+
+  /// The business whose documents are edited: its name, and the country that says how they are printed. Both are empty
+  /// while the workspace is not there yet.
+  ({String name, String countryCode}) get editorBusiness {
+    final workspace = ref.read(currentWorkspaceProvider).value;
+    return (name: workspace?.name ?? '', countryCode: workspace?.countryCode ?? '');
+  }
 
   Map<String, String> editorTextsFor(String lang) =>
       editorTextDrafts[lang] ??
@@ -174,41 +180,7 @@ mixin ReportTemplateEditorActions on ConsumerState<ReportTemplateEditor> {
     );
   }
 
-  /// #864 — write the open design out. The file names the report it
-  /// belongs to, so importing it into another one is refused rather
-  /// than silently retargeted.
-  Future<void> editorExportLayout() async {
-    final kind = reportKindById(editorDoc, reminderLevels: editorReminderLevels);
-    final workspace = ref.read(currentWorkspaceProvider).value;
-    final xml = editorLayoutOfDoc;
-    if (kind == null || workspace == null || xml == null) return;
-    await exportReportLayout(context, ref,
-        kind: kind,
-        language: editorLang,
-        workspaceName: workspace.name,
-        layoutXml: xml,
-        texts: editorCurrentTexts,
-        exportedAt: ref.read(clockProvider).now());
-  }
-
-  /// [dropped]: a file dropped on the panel (#3818), same handler.
-  Future<void> editorImportLayout([XFile? dropped]) async {
-    final kind = reportKindById(editorDoc, reminderLevels: editorReminderLevels);
-    if (kind == null) return;
-    final file = await importReportLayout(context, ref,
-        kind: kind, reminderLevels: editorReminderLevels, dropped: dropped);
-    if (file == null || !mounted) return;
-    editorUpdate(() {
-      editorLayoutDrafts[editorDoc] = file.layoutXml;
-      // #880 — the file's texts land on the language being edited.
-      if (file.texts.isNotEmpty) {
-        editorTextDrafts[editorLang] = {...editorTextsFor(editorLang), ...file.texts};
-      }
-    });
-    AppSnack.success(context,
-        context.l10n.reportLayoutImported);
-  }
-
+  /// Shows the layout of the open document as a page, with live data where there is some.
   Future<void> editorPreviewLayout() async {
     final xml = editorLayoutOfDoc;
     if (xml == null) return;
@@ -220,6 +192,9 @@ mixin ReportTemplateEditorActions on ConsumerState<ReportTemplateEditor> {
             editorCurrentTexts));
   }
 
+  /// #864 — write the open design out. The file names the report it
+  /// belongs to, so importing it into another one is refused rather
+  /// than silently retargeted.
   Future<void> editorExportDesign() async {
     final workspace = ref.read(currentWorkspaceProvider).value;
     final kind = reportKindById(editorDoc, reminderLevels: editorReminderLevels);

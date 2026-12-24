@@ -11121,7 +11121,7 @@ Someone technical is helping you, and a design must be edited or proved outside 
 **Good to know**
 
 - The design exchange is a feature (**Export and import report designs**), under the report features of [Features](app:/features). Switch it on first.
-- A positioned layout has a file of its own: **Export XML** and **Import XML**. It comes back exactly as it was written, with its loops and conditions. A layout that cannot be read is refused, and the app names the place of the fault.
+- A positioned layout has a file of its own: **Export XML** and **Import XML**. Without a layout of its own, a document gives its standard letter to start from. The file comes back exactly as it was written, with its loops and conditions. A layout that cannot be read is refused, and the app names the place of the fault.
 - The tool needs the source code of the app; it is for the person who runs your installation, not for daily use.
 
 **See also:** [The report editor](help:user.money.reports.editor) · [The invoice PDF template](help:user.money.reports.invoice-template)
