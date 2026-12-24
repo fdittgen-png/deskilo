@@ -6,11 +6,14 @@
 // same link; a live link is the answer; only an admin of the business asked decides; either side ends a link).
 import 'dart:async';
 
+import 'package:deskilo/features/money/domain/business_link.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
 
 import '../demo_table.dart';
+import 'fake_business_links.dart';
 
-class FakePartyLinkRepository implements PartyLinkRepository {
+/// The links of teachers and suppliers, in memory; only a supplier's has an opposite.
+class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
   FakePartyLinkRepository({
     required this.businesses,
     required this.useCode,
@@ -49,6 +52,39 @@ class FakePartyLinkRepository implements PartyLinkRepository {
 
   /// Told when an asked link is answered or withdrawn (the notice ends).
   final void Function(String linkId)? onEnded;
+
+  /// Makes the opposite link of a decision; without it nothing is made (a test that needs no pair).
+  FakeMirror? mirrorOf;
+
+  /// The own record that fits the business that asks.
+  Future<LinkMatch?> Function(String mine, String other)? matchOf;
+
+  /// Told once when a link is confirmed or refused: the business that asked hears the answer.
+  FutureOr<void> Function(
+    String host,
+    FakeAsker? by,
+    String linkId,
+    String subjectKind,
+    BillingPartyLinkState state,
+  )?
+  onAnswered;
+
+  /// The signed-in person as who asks in a business.
+  Future<FakeAsker?> Function(String workspaceId)? whoAsks;
+
+  @override
+  Future<FakeAsker?> askerIn(String workspaceId) async => whoAsks?.call(workspaceId);
+
+  final _order = FakeLinkOrder();
+
+  @override
+  Future<void> tellAnswer(
+    String asker,
+    FakeAsker? by,
+    String linkId,
+    String subjectKind,
+    BillingPartyLinkState state,
+  ) async => onAnswered?.call(asker, by, linkId, subjectKind, state);
 
   final DateTime Function() _clock;
   final DemoTable<({String host, PartyLink link})> _links = DemoTable((l) => l.link.id);
@@ -110,6 +146,9 @@ class FakePartyLinkRepository implements PartyLinkRepository {
             subject: _nameOf(l.link.subjectId) ?? '',
             state: l.link.state,
             requestedAt: l.link.requestedAt,
+            match: l.link.isLive && l.link.kind == PartyLinkKind.supplier
+                ? await matchOf?.call(workspaceId, l.host)
+                : null,
           ),
     ];
   }
@@ -149,6 +188,7 @@ class FakePartyLinkRepository implements PartyLinkRepository {
     _links.add((host: workspaceId, link: link));
     _byRequest['$workspaceId/$requestId'] = link.id;
     _codeOfLink[link.id] = typed;
+    _order.ask(link.id, await askerIn(workspaceId));
     onRequested?.call(target, link.id);
     return link;
   }
@@ -160,19 +200,83 @@ class FakePartyLinkRepository implements PartyLinkRepository {
   }
 
   @override
-  Future<void> decide(String linkId, {required bool accept}) async {
+  Future<MirrorOutcome> decide(
+    String linkId, {
+    required bool accept,
+    MirrorChoice mirror = const MirrorChoice.none(),
+  }) async {
     calls.add('decide');
     final i = _indexOf(linkId);
     final l = _links[i];
     if (!await isAdminOf(l.link.targetWorkspaceId)) _refuse(BillingPartyLinkRefusalKind.unknown);
     final next = accept ? BillingPartyLinkState.confirmed : BillingPartyLinkState.refused;
-    if (l.link.state == next) return;
-    if (l.link.state != BillingPartyLinkState.requested) _refuse(BillingPartyLinkRefusalKind.alreadyDecided);
+    checkMirror(mirror, accept: accept, hasOpposite: l.link.kind == PartyLinkKind.supplier);
+    final again = l.link.state == next;
+    if (!again) {
+      if (l.link.state != BillingPartyLinkState.requested) _refuse(BillingPartyLinkRefusalKind.alreadyDecided);
+      _answerAt(i, next);
+      await onAnswered?.call(l.host, _order.askerOf(linkId), linkId, l.link.kind.wire, next);
+    }
+    return await mirrorOf?.call(linkId, l.link.targetWorkspaceId, l.host, mirror, again: again) ?? MirrorOutcome.none;
+  }
+
+  /// Answers the asked link at [i]: its state, the business's name once confirmed, and the end of its notice.
+  void _answerAt(int i, BillingPartyLinkState next) {
+    final l = _links[i];
     _links[i] = (
       host: l.host,
       link: l.link.withState(next, _clock(), business: businesses[l.link.targetWorkspaceId] ?? ''),
     );
-    onEnded?.call(linkId);
+    if (next == BillingPartyLinkState.refused) _order.takeBack(l.link.id);
+    onEnded?.call(l.link.id);
+  }
+
+  @override
+  Iterable<FakeLinkRow> get rows => [
+    for (final l in _links)
+      if (l.link.kind == PartyLinkKind.supplier)
+        (
+          id: l.link.id,
+          mine: l.host,
+          other: l.link.targetWorkspaceId,
+          recordId: l.link.subjectId,
+          state: l.link.state,
+          asked: _order.askedAt(l.link.id),
+          takenBack: _order.takenBackAt(l.link.id),
+          askedBy: _order.askerOf(l.link.id),
+        ),
+  ];
+
+  /// How many opposite links were written, for their ids.
+  int _opposites = 0;
+
+  @override
+  String putOpposite(String mine, String other, String recordId, String name, FakeAsker? by, {required bool confirm}) {
+    final i = _links.indexWhere(
+      (l) => l.link.isLive && l.host == mine && l.link.targetWorkspaceId == other && l.link.subjectId == recordId,
+    );
+    if (i < 0) {
+      subjectNames[recordId] = name;
+      final asked = PartyLink(
+        id: 'party-link-opposite-${++_opposites}',
+        kind: PartyLinkKind.supplier,
+        subjectId: recordId,
+        targetWorkspaceId: other,
+        state: BillingPartyLinkState.requested,
+        requestedAt: _clock(),
+      );
+      const confirmed = BillingPartyLinkState.confirmed;
+      _links.add((
+        host: mine,
+        link: confirm ? asked.withState(confirmed, _clock(), business: businesses[other] ?? '') : asked,
+      ));
+      _order.ask(asked.id, by);
+      if (!confirm) onRequested?.call(other, asked.id);
+      return asked.id;
+    }
+    final id = _links[i].link.id;
+    if (confirm && _links[i].link.state == BillingPartyLinkState.requested) _answerAt(i, BillingPartyLinkState.confirmed);
+    return id;
   }
 
   @override
@@ -180,12 +284,14 @@ class FakePartyLinkRepository implements PartyLinkRepository {
     calls.add('revoke');
     final i = _indexOf(linkId);
     final l = _links[i];
-    if (!await mayManage(l.host, l.link.kind) && !await isAdminOf(l.link.targetWorkspaceId)) {
+    final own = await mayManage(l.host, l.link.kind);
+    if (!own && !await isAdminOf(l.link.targetWorkspaceId)) {
       _refuse(BillingPartyLinkRefusalKind.unknown);
     }
     if (l.link.state == BillingPartyLinkState.revoked) return;
     if (l.link.state == BillingPartyLinkState.refused) _refuse(BillingPartyLinkRefusalKind.alreadyDecided);
     _links[i] = (host: l.host, link: l.link.withState(BillingPartyLinkState.revoked, _clock()));
+    if (!own) _order.takeBack(linkId);
     if (l.link.state == BillingPartyLinkState.requested) onEnded?.call(linkId);
   }
 

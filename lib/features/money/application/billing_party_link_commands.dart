@@ -7,6 +7,7 @@
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../domain/billing_party_link.dart';
+import '../domain/business_link.dart';
 
 class BillingPartyLinkCommands {
   const BillingPartyLinkCommands(this._repository);
@@ -39,9 +40,14 @@ class BillingPartyLinkCommands {
   }
 
   /// An admin of the business asked confirms or refuses.
-  Future<CommandOutcome<void>> decide(String linkId, {required bool accept}) =>
+  /// [mirror] is the opposite direction, confirmed with the same decision.
+  Future<CommandOutcome<MirrorOutcome>> decide(
+    String linkId, {
+    required bool accept,
+    MirrorChoice mirror = const MirrorChoice.none(),
+  }) =>
       runCommand(
-        () => _repository.decide(linkId, accept: accept),
+        () => _repository.decide(linkId, accept: accept, mirror: mirror),
         what: 'billing customer link not answered',
       );
 

@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
 import '../domain/billing_party_link.dart';
+import '../domain/business_link.dart';
 
 class SupabaseBillingPartyLinkRepository implements BillingPartyLinkRepository {
   const SupabaseBillingPartyLinkRepository(this._client);
@@ -30,6 +31,7 @@ class SupabaseBillingPartyLinkRepository implements BillingPartyLinkRepository {
   static AskedBillingPartyLink _askedOf(JsonReader r) => AskedBillingPartyLink(
     id: r.string('link_id'),
     seller: r.stringOr('seller'),
+    match: linkMatchOf(r),
     customer: r.stringOr('customer'),
     state: BillingPartyLinkState.fromWire(r.stringOrNull('state')),
     requestedAt: r.dateTime('requested_at'),
@@ -137,10 +139,18 @@ class SupabaseBillingPartyLinkRepository implements BillingPartyLinkRepository {
   );
 
   @override
-  Future<void> decide(String linkId, {required bool accept}) => _client.rpc<Object?>(
-    'decide_billing_party_link_v1',
-    params: {'p_link_id': linkId, 'p_accept': accept},
-  );
+  Future<MirrorOutcome> decide(
+    String linkId, {
+    required bool accept,
+    MirrorChoice mirror = const MirrorChoice.none(),
+  }) async {
+    const fn = 'decide_billing_party_link_v1';
+    final answer = await _client.rpc<Object?>(
+      fn,
+      params: {'p_link_id': linkId, 'p_accept': accept, 'p_mirror': mirror.wire},
+    );
+    return mirrorOutcomeOf(JsonReader.of(answer, context: fn));
+  }
 
   @override
   Future<void> revoke(String linkId) => _client.rpc<Object?>(
