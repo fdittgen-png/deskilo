@@ -88,7 +88,7 @@ Future<void> sendMemberAgreement(
         memberLocale:
             member.preferredLocaleOverride ?? profile?.preferredLocale ?? '',
       );
-      final docL10n = await wordsForThisBusiness(context, ref, language);
+      final docL10n = await wordsForThisBusiness(context, ref, language, of: member.workspaceId);
       if (docL10n == null || !context.mounted) return;
       final data = agreementReportData(
         reportStringsFor(context, l10n: docL10n, localeName: language),

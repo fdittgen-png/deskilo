@@ -20,8 +20,8 @@ import '../domain/invoice_pdf.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_kind.dart';
 import 'design_fallbacks.dart' show reportRefusedDesign;
+import 'document_pictures.dart';
 import 'printed_design.dart';
-import 'report_image_resolve.dart';
 import 'report_layout_actions.dart';
 
 /// #3852 — what a letter is: its report [kind], which decides the paper it
@@ -54,6 +54,8 @@ class PrintedLetter {
 /// declares that paper, else on its design's own. An own layout that is
 /// refused is reported to the person, and the bands are printed; own bands
 /// taller than a page give way to the shipped ones ([printReportBands]).
+/// Its [pictures] are those of the business the letter was prepared for, else
+/// of the one shown as this begins.
 Future<({Uint8List bytes, String fileName})> letterPdfOf(
   WidgetRef ref,
   ({
@@ -68,7 +70,9 @@ Future<({Uint8List bytes, String fileName})> letterPdfOf(
   required String pageLabel,
   List<String> mandatoryNotices = const [],
   String watermark = '',
+  DocumentPictures? pictures,
 }) async {
+  final library = pictures ?? DocumentPictures(ref);
   final (:report, :title, :layoutXml, :data, :images) = source;
   final printed = reportKindById(kind, reminderLevels: kMaxReminderLevels);
   final paper = printed?.printedOn(businessPaperOf(ref));
@@ -96,7 +100,7 @@ Future<({Uint8List bytes, String fileName})> letterPdfOf(
         ],
       ),
       font: font,
-      image: (name) async => images[name] ?? await layoutImage(ref, name),
+      image: (name) async => images[name] ?? await library.named(name),
     );
     if (bytes != null) {
       return (bytes: bytes, fileName: '${safeFileSlug(title)}.pdf');
@@ -115,8 +119,7 @@ Future<({Uint8List bytes, String fileName})> letterPdfOf(
       numberFirstPage: report.numberFirstPage,
       paper: paper ?? report.paper,
     ),
-    reportImages: await resolveReportImages(
-      ref,
+    reportImages: await library.inBands(
       report,
       strict: true,
       prepared: images,

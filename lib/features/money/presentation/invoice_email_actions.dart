@@ -31,7 +31,7 @@ import '../domain/invoice_mail.dart';
 import '../domain/reminder_mail.dart';
 import '../providers/invoice_mail_providers.dart';
 import '../providers/money_providers.dart';
-import '../providers/money_workspace_seam.dart' show currentWorkspaceProvider;
+import 'business_shown.dart';
 import 'invoice_documents.dart';
 import 'invoice_journey.dart' show invoiceRemainingCents;
 import 'invoice_original_document.dart';
@@ -90,10 +90,10 @@ class InvoiceEmailFlow {
           errorText: context.l10n.readStateFailed,
           action: () => readDocumentPolicies(ref),
         ) ||
-        !context.mounted) {
+        !context.mounted ||
+        !showsBusiness(ref, invoice.workspaceId)) {
       return;
     }
-    final business = ref.read(currentWorkspaceProvider).value?.id;
     final language = languageOf == null
         ? invoiceDocumentLocale(ref, invoice).language
         : await languageOf!(invoice);
@@ -116,7 +116,7 @@ class InvoiceEmailFlow {
         !context.mounted ||
         pdf == null ||
         // What is owed is read below, from the books of the business shown then.
-        ref.read(currentWorkspaceProvider).value?.id != business) {
+        !showsBusiness(ref, invoice.workspaceId)) {
       return;
     }
     final letter = _commands.letter(

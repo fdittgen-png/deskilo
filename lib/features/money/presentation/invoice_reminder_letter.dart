@@ -22,7 +22,9 @@ import '../domain/invoice_pdf.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_data_letters.dart';
+import 'business_shown.dart';
 import 'design_fallbacks.dart' show designFallbacks, reportRefusedDesign;
+import 'document_pictures.dart';
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart'
     show
@@ -34,7 +36,6 @@ import 'invoice_payment_code.dart';
 import 'letter_words.dart';
 import 'printed_design.dart';
 import 'report_facts_of.dart';
-import 'report_image_resolve.dart';
 import 'report_layout_actions.dart';
 
 /// The document language of [invoice]'s customer (#496): their preference
@@ -88,9 +89,9 @@ reminderLetterReport(
   // jurisdiction's rule (French in Quebec) holds for its reminders too.
   final locale = invoiceDocumentLocale(ref, invoice);
   final language = locale.language;
-  final l10n = await wordsForThisBusiness(context, ref, language);
-  // Thrown into the action's own guard: no reminder is made without its page, or on another business's paper.
-  if (l10n == null || !context.mounted) throw StateError('the page or its business is gone before the reminder was made');
+  final l10n = await l10nForLanguage(language);
+  // No reminder is made without its page, or on another business's paper.
+  stopUnlessShown(ref, invoice.workspaceId);
   final title = level <= 1
       ? (l10n.reminderPdfTitleFriendly)
       : l10n.reminderPdfTitleLevel(level);
@@ -138,6 +139,7 @@ buildReminderPdfFile(
   InvoicePdfTemplate? draft,
 }) async {
   // Read before any await: the context is not used across a gap.
+  final pictures = DocumentPictures(ref, of: invoice.workspaceId);
   final mark = developmentMark(context, ref);
   final code = paymentCodeOf(invoice, owedNow(ref, invoice), ref.read(currentWorkspaceProvider).value);
   final formatLocale = invoiceDocumentLocale(ref, invoice).formatLocale;
@@ -172,7 +174,7 @@ buildReminderPdfFile(
         paper: paper,
       ),
       font: font,
-      image: (name) => layoutImage(ref, name),
+      image: pictures.named,
     );
     laidOut = await drawn(paymentCode);
     // The code never costs a page: a letter it would lengthen goes out without it.
@@ -184,7 +186,7 @@ buildReminderPdfFile(
   }
   final bytes = laidOut ?? await printReportBands<Uint8List>(report, kind: kind, print: (report) async => BandedLetter(
     report: report,
-    reportImages: await resolveReportImages(ref, report),
+    reportImages: await pictures.inBands(report),
     paymentCode: paymentCode,
     pageLabel: pageLabel,
     documentTitle: documentTitle,
@@ -192,6 +194,8 @@ buildReminderPdfFile(
     boldFont: await font('assets/fonts/Roboto-Bold.ttf'),
     watermark: mark,
   ).toPdf());
+  // What answers is mailed, shared and counted as a reminder at once.
+  stopUnlessShown(ref, invoice.workspaceId);
   return (
     bytes: bytes,
     fileName: '${safeFileSlug('$title ${invoice.number}')}.pdf',

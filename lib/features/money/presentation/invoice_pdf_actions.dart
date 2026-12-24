@@ -27,6 +27,7 @@ import '../domain/invoice_report.dart';
 import '../domain/report_data.dart';
 import '../domain/report_data_balance.dart';
 import '../providers/money_providers.dart';
+import 'document_pictures.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference, workspaceTaxReference;
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
@@ -34,7 +35,6 @@ import 'invoice_on_screen.dart';
 import 'invoice_original_document.dart';
 import 'period_label.dart';
 import 'report_facts_of.dart';
-import 'report_layout_actions.dart';
 import 'sent_invoice.dart';
 import 'widgets/report_preview.dart';
 
@@ -135,7 +135,7 @@ InvoicePdfFileOptions invoiceShareOptions(
   reference: requireWorkspaceTaxReference(ref),
   // #920 — through layoutImage, so the shipped layouts' `logo`
   // resolves to whatever the owner actually called theirs.
-  reportImage: (String name) => layoutImage(ref, name),
+  reportImage: DocumentPictures(ref, of: invoice.workspaceId).named,
   memberTerms: memberTermsFor(ref, invoice.memberId),
   people: invoicePrintPeopleOf(ref, invoice),
   dueAt: invoiceDueAt(ref, invoice),
@@ -206,7 +206,7 @@ Future<void> quickViewInvoice(
     if (annexes == null || !context.mounted) return;
     // #3850 — the document's own language and conventions, as it prints.
     final locale = invoiceDocumentLocale(ref, invoice);
-    final words = await wordsForThisBusiness(context, ref, locale.language);
+    final words = await wordsForThisBusiness(context, ref, locale.language, of: invoice.workspaceId);
     if (words == null || !context.mounted) return;
     final said = documentStringsIn(words, locale);
     final template = invoicePdfTemplateFor(ref).forLocale(locale.language);

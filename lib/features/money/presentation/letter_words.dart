@@ -7,6 +7,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/language_words.dart';
 import '../../../l10n/app_localizations.dart';
 import '../providers/money_workspace_seam.dart' show currentWorkspaceProvider;
+import 'business_shown.dart';
 
 /// The l10n bundle of a target DOCUMENT language (#496) — what a
 /// letter renders with when its reader's language differs from the UI. Throws
@@ -19,13 +20,19 @@ Future<AppLocalizations> l10nForLanguage(String language) =>
 
 /// The words of [language] for an action that reads its business only once they
 /// are here. Null when it must stop: its page is gone, or the person changed
-/// the business during the wait, and the document would be half of each.
-Future<AppLocalizations?> wordsForThisBusiness(BuildContext context, WidgetRef ref, String language) async {
-  final business = ref.read(currentWorkspaceProvider).value?.id;
+/// the business, and the document would be half of each. [of] is the business
+/// the document's record belongs to; without a record that says so it is the
+/// one shown when the wait begins.
+Future<AppLocalizations?> wordsForThisBusiness(
+  BuildContext context,
+  WidgetRef ref,
+  String language, {
+  String? of,
+}) async {
+  final business = of ?? ref.read(currentWorkspaceProvider).value?.id;
   final words = await l10nForLanguage(language);
   if (!context.mounted) return null;
-  final changed = business != null && ref.read(currentWorkspaceProvider).value?.id != business;
-  return changed ? null : words;
+  return business == null || showsBusiness(ref, business) ? words : null;
 }
 
 /// The words of a letter in [language], which its maker has waited for; '' is

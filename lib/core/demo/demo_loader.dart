@@ -92,10 +92,17 @@ class DemoGate extends ConsumerStatefulWidget {
 }
 
 class _DemoGateState extends ConsumerState<DemoGate> {
-  late Future<void> _load = _loadForDemo(ref);
+  late Future<void> _load = _loadForGate();
+
+  /// The Demo's library, and the device's language. No provider is read for the language a person chose: the container
+  /// here is the live app's, and the app's start has fetched that one.
+  Future<void> _loadForGate() async {
+    await ref.read(demoLibraryLoaderProvider)();
+    await fetchFirstLanguage(null);
+  }
 
   void _retry() {
-    final again = _loadForDemo(ref);
+    final again = _loadForGate();
     setState(() {
       _load = again;
     });

@@ -36,6 +36,7 @@ import '../domain/einvoice_validation.dart';
 import '../domain/invoice_issuer_country.dart';
 import '../domain/invoice_line_text.dart';
 import '../providers/money_providers.dart';
+import 'business_shown.dart';
 import 'e_invoice_identity.dart';
 import 'einvoice_submission_announce.dart';
 import 'invoice_actions.dart'
@@ -88,6 +89,7 @@ Future<void> sendEInvoice(
         file = await _channelXmlFile(ref, format, invoice, seller: seller, buyer: buyer, iban: iban);
       }
       if (file.fileName.isEmpty) return;
+      stopUnlessShown(ref, workspaceId);
       result = await ref
           .read(eInvoiceTransmissionsProvider)
           .sendEInvoice(
@@ -435,6 +437,7 @@ class _EInvoiceExportRun {
       // #3853 — the stored original, the same bytes as everywhere
       final file = await InvoiceDocumentFlow(context, ref).facturXFile(s.invoice, seller: s.seller, buyer: s.buyer, iban: s.iban);
       if (file.fileName.isEmpty) return;
+      stopUnlessShown(ref, s.workspaceId);
       final bytes = Uint8List.fromList(file.bytes);
       if (share) {
         await ref.read(fileSharerProvider)(
@@ -465,6 +468,7 @@ class _EInvoiceExportRun {
         final archive = ref.read(invoicesProvider.future)..ignore();
         final words = await documentStringsOf(locale);
         final preceding = await precedingInvoiceForSend(s.invoice, () => archive);
+        stopUnlessShown(ref, s.workspaceId);
         final xml = buildInvoiceUbl(EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, 
           preceding: preceding,
           creditedLineNote: words.creditedLine,

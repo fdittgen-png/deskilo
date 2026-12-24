@@ -3,13 +3,18 @@
 // The web app starts with English alone in memory. A person who reads English and prints a French invoice gets it in French,
 // and where French cannot be fetched nothing is printed: never the same invoice in another language.
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:deskilo/core/l10n/context_l10n.dart';
+import 'package:deskilo/core/trace/guarded.dart';
 import 'package:deskilo/features/money/domain/accounting_format.dart';
+import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/presentation/accounting_export.dart';
+import 'package:deskilo/features/money/presentation/document_policies.dart';
 import 'package:deskilo/features/money/presentation/invoice_original_document.dart';
 import 'package:deskilo/features/money/presentation/invoice_pdf_actions.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -42,6 +47,24 @@ Future<void> _archive(BuildContext context, WidgetRef ref) async {
 Future<void> _copy(BuildContext context, WidgetRef ref) async {
   final invoices = await ref.read(shownInvoicesReadProvider);
   if (context.mounted) await InvoiceDocumentFlow(context, ref).copyWithPaymentStatus(invoices.single);
+}
+
+/// The file of the one invoice as one issued before originals were kept: drawn anew each time.
+Future<void> _drawn(BuildContext context, WidgetRef ref) async {
+  final invoice = (await ref.read(shownInvoicesReadProvider)).single.copyWith(keepsOriginal: false);
+  await readDocumentPolicies(ref);
+  if (!context.mounted) return;
+  await runGuarded(
+    context,
+    domain: 'money',
+    message: 'invoice download failed',
+    errorText: 'failed',
+    action: () async {
+      final file = await InvoiceDocumentFlow(context, ref).fileFor(invoice, const []);
+      if (!context.mounted) return;
+      await savePdfToDownloads(context, ref, bytes: Uint8List.fromList(file.bytes), fileName: file.fileName);
+    },
+  );
 }
 
 void main() {
@@ -78,6 +101,58 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('go')));
     await tester.pumpAndSettle();
     expect(wordsOf(saved.single.name, saved.single.bytes).values.join(), contains(french.invoicePdfIssuedOn));
+  });
+
+  testWidgets('a document never carries the logo of the business shown in between', (tester) async {
+    final (fetch, picture) = (Completer<void>(), Completer<Uint8List?>());
+    var waits = false;
+    forgetFetchedLanguages(beforeFetch: (_) {
+      waits = true;
+      return fetch.future;
+    });
+    final business = filmedBusiness({WorkspaceFeature.invoicePdfTemplate.name}, 'FR');
+    business.workspaces[0] = business.workspaces[0].copyWith(defaultLocale: 'fr');
+    business.workspaces.add(business.workspaces.first.copyWith(id: 'ws-2', name: 'Autre maison'));
+    final asked = <String>[];
+    final saved = await filmed(
+      tester,
+      _drawn,
+      business: business,
+      overrides: [
+        invoicePdfTemplateProvider.overrideWith(
+          (ref) async => const InvoicePdfTemplate(header: '![logo]\n# {{ number }}', body: '{{ net_total }}'),
+        ),
+        reportImageBytesProvider.overrideWith((ref, name) {
+          asked.add(name);
+          return picture.future;
+        }),
+      ],
+    );
+    expect(waits, isTrue, reason: 'it waits for French');
+    expect(saved, isEmpty);
+
+    final container = ProviderScope.containerOf(tester.element(find.byKey(const ValueKey('go'))));
+    Future<void> open(String id) async {
+      await container.read(activeWorkspaceIdProvider.notifier).select(id);
+      await tester.pumpAndSettle();
+    }
+
+    // The page is drawn while the other business is shown, and ends when the first one is back.
+    await open('ws-2');
+    fetch.complete();
+    await tester.pumpAndSettle();
+    await open('ws-1');
+    if (!picture.isCompleted) picture.complete(null);
+    await tester.pumpAndSettle();
+    expect(saved, isEmpty);
+    expect(asked, isEmpty, reason: 'no picture of the other business is even asked for');
+    expect(find.byType(SnackBar), findsNothing);
+
+    // The same document, asked for again where it belongs, has its logo and is made.
+    await tester.tap(find.byKey(const ValueKey('go')));
+    await tester.pumpAndSettle();
+    expect(asked, contains('logo'));
+    expect(saved, hasLength(1));
   });
 
   for (final (what, action) in [('an accounting export', _archive), ('a copy of an invoice', _copy)]) {

@@ -8,6 +8,7 @@
 // to whom it would go or why not, "E-mailed to … on …" with "Send again",
 // the decision on an e-mail nobody confirmed. One attempt id per press,
 // reused when the person retries it.
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
@@ -19,6 +20,7 @@ import 'package:deskilo/features/money/domain/reminder_mail.dart';
 import 'package:deskilo/features/money/presentation/invoice_email_actions.dart';
 import 'package:deskilo/features/money/providers/invoice_mail_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/providers/test_side_mail_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -133,8 +135,8 @@ Future<void> _pump(
         invoicesProvider.overrideWith(
           (ref) async => [invoice ?? _invoice],
         ),
-        ...?side,
-        if (side == null) currentWorkspaceProvider.overrideWith((ref) async => null),
+        // An invoice is e-mailed from the business it belongs to.
+        ...side ?? onSide('prod'),
       ],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -307,6 +309,67 @@ void main() {
     await tester.pumpAndSettle();
     expect(mail.sent.single.letter.pdfBase64, base64Encode([1, 2, 3]));
     expect(find.textContaining('ana@customer.test'), findsNothing);
+  });
+
+  testWidgets('nothing is e-mailed when the business is changed while the language is being fetched', (tester) async {
+    addTearDown(() async {
+      forgetFetchedLanguages();
+      for (final l in AppLocalizations.supportedLocales) {
+        await loadAppLocalizations(l);
+      }
+    });
+    final fetch = Completer<void>();
+    var asked = 0;
+    forgetFetchedLanguages(beforeFetch: (_) {
+      asked++;
+      return fetch.future;
+    });
+    final mail = _Mail(_reachable);
+    var shown = 'ws';
+    await _pump(
+      tester,
+      mail,
+      side: [
+        currentWorkspaceProvider.overrideWith(
+          (ref) async => Workspace(
+            id: shown,
+            name: shown,
+            countryCode: 'FR',
+            currencyCode: 'EUR',
+            timezone: 'Europe/Paris',
+            inviteCode: 'x',
+          ),
+        ),
+      ],
+      onTap: (c, r) => InvoiceEmailFlow(
+        c,
+        r,
+        languageOf: (_) async => 'fr',
+        documentOf: (_, _) async => (bytes: [1], fileName: 'x.pdf'),
+      ).send(_invoice, InvoiceMailKind.first),
+    );
+    await tester.tap(find.byKey(const ValueKey('go')));
+    await tester.pumpAndSettle();
+    expect(asked, 1, reason: 'it waits for French');
+
+    final container = ProviderScope.containerOf(tester.element(find.byKey(const ValueKey('go'))));
+    Future<void> open(String business) {
+      shown = business;
+      container.invalidate(currentWorkspaceProvider);
+      return container.read(currentWorkspaceProvider.future);
+    }
+
+    await open('other');
+    fetch.complete();
+    await tester.pumpAndSettle();
+    expect(mail.sent, isEmpty);
+    expect(find.byType(SnackBar), findsNothing, reason: 'neither sent nor failed: the person has gone on');
+
+    // Back in the invoice's business it leaves.
+    await open('ws');
+    await tester.tap(find.byKey(const ValueKey('go')));
+    await tester.pumpAndSettle();
+    expect(mail.sent.single.letter.language, 'fr');
   });
 
   testWidgets('a retry of the same press reuses its attempt id', (

@@ -43,9 +43,8 @@ import '../providers/money_providers.dart';
 import '../providers/money_workspace_seam.dart';
 import '../providers/usage_providers.dart';
 import 'design_fallbacks.dart';
-import 'invoice_actions.dart' show requireWorkspaceTaxReference, workspaceTaxReference;
+import 'invoice_actions.dart' show workspaceTaxReference;
 import 'invoice_document_locale.dart';
-import 'invoice_factur_x_xml.dart';
 import 'invoice_payment_code.dart';
 import 'invoice_pdf_file_options.dart';
 import 'invoice_pdf_file_parts.dart';
@@ -53,13 +52,13 @@ import 'invoice_status.dart';
 import 'letter_words.dart';
 import 'period_label.dart';
 import 'printed_design.dart';
-import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
 import 'report_strings_l10n.dart';
 import 'swiss_qr_page.dart';
 
 // #3742 — the documents' policies, read before any of them is drawn.
 export 'document_policies.dart' show readDocumentPolicies;
+export 'invoice_factur_x_xml.dart' show buildFacturXFile;
 export 'invoice_payment_code.dart' show owedNow;
 export 'invoice_pdf_file_options.dart';
 export 'invoice_reminder_letter.dart';
@@ -413,62 +412,6 @@ String _invoiceFileStem(
         ? invoice.number
         : l10n.invoicePdfProformaNamed(
             invoice.number.isEmpty ? '${invoice.clientName} $periodLabel' : invoice.number));
-
-/// FACTUR-X: one PDF that carries the EN 16931 invoice inside it (as CII,
-/// the syntax the format mandates). A human opens it and sees the invoice;
-/// a platform opens it and finds `factur-x.xml`. This is what French and
-/// German small businesses actually hand to their platform.
-Future<({List<int> bytes, String fileName})> buildFacturXFile(
-  BuildContext context,
-  WidgetRef ref,
-  Invoice invoice, {
-  required InvoiceParty seller,
-  required InvoiceParty buyer,
-  required String iban,
-}) async {
-  // Read once: the XML and the PDF both state this reference, whatever
-  // happens to the context while the PDF is built.
-  final reference = requireWorkspaceTaxReference(ref);
-  // So is all it takes from the business: the person may change that during a wait. The two that are waited for read
-  // theirs as they are called.
-  final fetchedXml = facturXmlOf(ref, invoice,
-      seller: seller, buyer: buyer, iban: iban, reference: reference)..ignore();
-  final fetchedWords = invoiceWordsOf(ref, invoice)..ignore();
-  final stamp = settledStampOf(ref, invoice);
-  final memberTerms = memberTermsFor(ref, invoice.memberId);
-  final people = invoicePrintPeopleOf(ref, invoice);
-  final dueAt = invoiceDueAt(ref, invoice);
-  final copy = rendersCopy(ref);
-  final owed = owedNow(ref, invoice);
-  final template = invoicePdfTemplateFor(ref);
-  final workspace = ref.read(currentWorkspaceProvider).value;
-  final xml = await fetchedXml;
-  final settledIn = stamp(await fetchedWords);
-  // PDF/A-3 cannot exist without an embedded output intent.
-  final icc = await rootBundle.load('assets/pdf/sRGB2014.icc');
-  if (!context.mounted) return (bytes: const <int>[], fileName: '');
-  final pdf = await buildInvoicePdfFile(
-    context,
-    invoice,
-    InvoicePdfFileOptions(reference: reference,
-      // #920 — through layoutImage, so the shipped layouts' `logo`
-      // resolves to whatever the owner actually called theirs.
-      reportImage: (String name) => layoutImage(ref, name),
-      memberTerms: memberTerms,
-      people: people,
-    dueAt: dueAt,
-    copy: copy,
-    settledIn: settledIn,
-    owed: owed,
-    facturXml: xml,
-    colorProfile: icc.buffer.asUint8List(),
-    template: template,
-    workspace: workspace));
-  return (
-    bytes: pdf.bytes,
-    fileName: '${safeFileSlug('facturx ${invoice.number}')}.pdf',
-  );
-}
 
 /// Whether THIS viewer renders a copy: only an issuer (owner, or an admin
 /// with the delegation) holds the original. A member downloading their own

@@ -16,6 +16,7 @@ import '../domain/invoice_report.dart';
 import '../domain/report_layout/layout_render.dart';
 import 'bank_reconciliation_words.dart';
 import 'design_fallbacks.dart' show reportRefusedDesign;
+import 'document_pictures.dart';
 import 'invoice_documents.dart';
 import 'printed_design.dart';
 import 'report_layout_actions.dart';
@@ -35,6 +36,7 @@ class PreparedLetter {
     this.images = const {},
     this.mandatoryNotices = const [],
     this.watermark = '',
+    this.pictures,
   });
 
   /// The kind of its report, which a trace names it by.
@@ -66,6 +68,9 @@ class PreparedLetter {
 
   /// The word printed across every page, or ''.
   final String watermark;
+
+  /// The library's pictures for its file, bound to the business it was prepared for.
+  final DocumentPictures? pictures;
 
   /// Shows the document as it will print: its layout, or its bands. [simulated] says
   /// that it holds sample data, [named] names the document, and [annexes] follow
@@ -127,6 +132,7 @@ PreparedLetter prepareLetter(
   images: letter.images,
   mandatoryNotices: letter.mandatoryNotices,
   watermark: developmentMark(context, ref),
+  pictures: DocumentPictures(ref),
 );
 
 /// The file of [letter], under [fileName] or else its title.
@@ -149,6 +155,7 @@ Future<({Uint8List bytes, String fileName})> preparedLetterPdf(
     pageLabel: letter.pageLabel,
     mandatoryNotices: letter.mandatoryNotices,
     watermark: letter.watermark,
+    pictures: letter.pictures,
   );
   return (bytes: pdf.bytes, fileName: fileName ?? pdf.fileName);
 }
