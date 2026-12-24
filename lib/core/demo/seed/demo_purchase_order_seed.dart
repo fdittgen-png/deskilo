@@ -9,12 +9,12 @@
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 
-import '../../../features/money/domain/purchase_order.dart';
 import '../../../features/money/domain/purchase_order_receipt.dart';
 import '../../time/calendar_days.dart';
 import '../data/purchase_order_repository.dart';
 import '../data/supplier_repository.dart';
 import '../demo_names.dart';
+import 'purchasing/demo_purchasing_domain.dart'; // #4404 the orders through the Demo's door
 
 /// What an order is for: the item it names (null when the business keeps none of it), its name and its unit.
 typedef _Goods = ({String? item, String name, String unit});
@@ -31,6 +31,16 @@ Map<int, _Goods> get _goodsOf {
     5: beans,
     6: beans,
   };
+}
+
+/// What order [n] of [orders] is for: its goods above, or an item of the business's own catalogue (coffee beans when
+/// that has none).
+_Goods _goods(FakePurchaseOrderRepository orders, int n) {
+  final items = orders.services();
+  final own = items.isEmpty ? null : items[n % items.length];
+  final name = own?.name ?? '';
+  return _goodsOf[n] ??
+      (item: own?.id, name: name.isEmpty ? DemoNames.of(DemoName.coffeeBeans) : name, unit: 'piece');
 }
 
 /// What goes with it: paper towels with the cleaning products, paper filters with what is for the coffee.
@@ -57,9 +67,6 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
     hasApiKey: true,
     revision: 1,
   );
-  final items = orders.services();
-  String? item(int i) => items.isEmpty ? null : items[i % items.length].id;
-  String name(int i) => items.isEmpty ? '' : items[i % items.length].name;
   // Another list of suppliers has no roaster and no cleaner: its orders go to its first and its second.
   Supplier seller(Set<String> ids, int otherwise) =>
       suppliers.where((s) => ids.contains(s.id)).firstOrNull ?? suppliers[otherwise % suppliers.length];
@@ -76,8 +83,7 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
     int rejected = 0,
     String note = '',
   }) {
-    final goods =
-        _goodsOf[n] ?? (item: item(n), name: name(n).isEmpty ? DemoNames.of(DemoName.coffeeBeans) : name(n), unit: 'piece');
+    final goods = _goods(orders, n);
     final besides = _besides(n);
     return PurchaseOrder(
       id: 'demo-order-${created.year}-$n',

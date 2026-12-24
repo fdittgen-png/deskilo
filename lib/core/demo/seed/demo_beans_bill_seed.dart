@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4173 -- the Demo's supplier bills for its two beans orders, linked to them the way a bill is (the Demo's order records
-// hold the link). The bill of the order that arrived in full charges what arrived and is part-paid by a transfer recorded
-// against its payable: it is what the stock's trace follows from a delivery to its bill and its payment, and from the
-// bill back to the goods; nothing here is a provider's acceptance or a bank reconciliation. The bill of the order that
-// arrived in part stands held (demo_purchase_bills_seed.dart), because it charges the bags that were rejected too.
-import '../../../features/money/domain/purchase_order.dart';
+// #4173 -- the Demo's supplier bills for its two beans orders, linked to them the way a bill is (the Demo's order
+// records hold the link). The bill of the order that arrived in full charges what arrived and is part-paid by a
+// transfer recorded against its payable: it is what the stock's trace follows from a delivery to its bill and its
+// payment, and from the bill back to the goods; nothing here is a provider's acceptance or a bank reconciliation. The
+// bill of the order that arrived in part stands held (demo_purchase_bills_seed.dart), because it charges the bags that
+// were rejected too.
 import '../../time/calendar_days.dart';
 import '../data/purchase_order_repository.dart';
 import '../data/purchase_repository.dart';
