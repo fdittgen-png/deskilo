@@ -17,7 +17,7 @@ begin
   perform public.mcp_require_native();
   v_me := auth.uid();
   if p_field is null or p_field not in
-     ('identity', 'about', 'contact_channels', 'presence', 'reachability') then
+     ('identity', 'about', 'contact_channels', 'presence', 'reachability', 'busy_times') then
     raise exception 'unknown field' using errcode = '22023';
   end if;
   if p_audience is null or not (p_audience = any (v_audiences)) then
@@ -25,6 +25,9 @@ begin
   end if;
   if p_field in ('contact_channels', 'presence') and p_audience = 'signed_in' then
     raise exception 'this field never goes beyond your spaces' using errcode = '22023';
+  end if;
+  if p_field = 'busy_times' and p_audience in ('my_spaces', 'signed_in') then
+    raise exception 'this part opens to chosen spaces only' using errcode = '22023';
   end if;
 
   -- The expected field: exactly {audience, workspace_refs}, well formed.

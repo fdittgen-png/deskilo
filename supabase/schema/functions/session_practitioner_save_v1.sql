@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb, p_expected_revision integer DEFAULT NULL::integer, p_engagements jsonb DEFAULT NULL::jsonb)
+CREATE OR REPLACE FUNCTION public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb, p_expected_revision integer DEFAULT NULL::integer, p_engagements jsonb DEFAULT NULL::jsonb, p_travel_minutes integer DEFAULT NULL::integer)
  RETURNS uuid
  LANGUAGE plpgsql
  SET search_path TO 'public'
@@ -23,12 +23,14 @@ begin
     raise exception 'the engagements are a list' using errcode = 'DKO01', detail = 'engagements_shape';
   end if;
   if p_id is null then
-    insert into public.session_practitioners (workspace_id, display_name, public_lines)
-    values (p_workspace_id, btrim(p_display_name), btrim(coalesce(p_public_lines, '')))
+    insert into public.session_practitioners (workspace_id, display_name, public_lines, travel_minutes)
+    values (p_workspace_id, btrim(p_display_name), btrim(coalesce(p_public_lines, '')), coalesce(p_travel_minutes, 0))
     returning id into v_id;
   else
     update public.session_practitioners
-       set display_name = btrim(p_display_name), public_lines = btrim(coalesce(p_public_lines, ''))
+       set display_name = btrim(p_display_name), public_lines = btrim(coalesce(p_public_lines, '')),
+           -- an app that does not know the minutes sends none and leaves them
+           travel_minutes = coalesce(p_travel_minutes, travel_minutes)
      where id = p_id and workspace_id = p_workspace_id
        and (p_expected_revision is null or revision = p_expected_revision)
     returning id into v_id;
