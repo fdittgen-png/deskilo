@@ -32,6 +32,16 @@ AsyncValue<List<BillingParty>> documentParties(WidgetRef ref, String workspaceId
       )
     : const AsyncData([]);
 
+/// The ids of everybody a new document of [workspaceId] can be made out to; null before the customers and the members were
+/// read.
+Set<String>? offeredCustomerIds(WidgetRef ref, String workspaceId) {
+  final read = documentParties(ref, workspaceId);
+  final members = ref.watch(workspaceMembersProvider);
+  if (!read.hasValue || (members.isLoading && !members.hasValue)) return null;
+  final people = documentCustomers(ref, read.requireValue, null);
+  return {for (final c in people.customers) c.id, for (final m in people.members) m.id};
+}
+
 /// Who can be chosen for a document made out to [chosen], from the [parties] read.
 DocumentCustomers documentCustomers(WidgetRef ref, List<BillingParty> parties, String? chosen) {
   final recording = ref.watch(recordingPrivacyProvider);

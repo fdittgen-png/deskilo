@@ -25,7 +25,7 @@ List<RouteBase> projectRoutes(RouteEnv env) {
     GoRoute(
       path: Routes.moneyProjects,
       redirect: guard,
-      builder: (context, state) => ProjectsScreen(addFirst: state.uri.queryParameters['add'] == '1'),
+      builder: (context, state) => ProjectsScreen(addFirst: Routes.asksNew(state.uri)),
       routes: [
         GoRoute(
           path: ':id',

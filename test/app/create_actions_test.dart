@@ -134,6 +134,18 @@ Future<ProviderContainer> _app(WidgetTester tester, Size size) async {
   return ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
 }
 
+/// Taps [finder] and waits for what it opens.
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+/// Goes to [address] and waits for its page.
+Future<void> _go(WidgetTester tester, ProviderContainer app, String address) async {
+  app.read(routerProvider).go(address);
+  await tester.pumpAndSettle();
+}
+
 /// Opens the search, types [text] and opens the action [id].
 Future<void> _start(WidgetTester tester, String text, String id) async {
   await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
@@ -143,8 +155,7 @@ Future<void> _start(WidgetTester tester, String text, String id) async {
   await tester.enterText(_k('search-field'), text);
   await tester.pump(searchDebounce);
   await tester.pumpAndSettle();
-  await tester.tap(_k('search-result-action:$id'));
-  await tester.pumpAndSettle();
+  await _tap(tester, _k('search-result-action:$id'));
 }
 
 void main() {
@@ -199,8 +210,7 @@ void main() {
       ('new project', 'new-project', _k('project-editor-save')),
     ];
     for (final (text, id, form) in seven) {
-      app.read(routerProvider).go(Routes.workspaceOverview);
-      await tester.pumpAndSettle();
+      await _go(tester, app, Routes.workspaceOverview);
       expect(form, findsNothing, reason: id);
       await _start(tester, text, id);
       expect(form, findsOneWidget, reason: id);
@@ -217,8 +227,7 @@ void main() {
     await _start(tester, 'new supplier', 'new-supplier');
     await tester.enterText(_k('supplier-name'), 'Papeterie du Port');
     await tester.ensureVisible(_k('supplier-save'));
-    await tester.tap(_k('supplier-save'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _k('supplier-save'));
     final made = (app.read(supplierRepositoryProvider) as FakeSupplierRepository).suppliers.single;
     expect(app.read(routerProvider).routeInformationProvider.value.uri.path, '/money/suppliers/${made.id}');
   });
@@ -230,28 +239,23 @@ void main() {
     Navigator.of(tester.element(_k('project-editor-save'))).pop();
     await tester.pumpAndSettle();
     expect(_k('project-editor-save'), findsNothing);
-    await tester.tap(_k('projects-refresh'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _k('projects-refresh'));
     expect(_k('project-editor-save'), findsNothing, reason: 'the book was read again, the form stays closed');
-    app.read(routerProvider).go(Routes.moneyProjects);
-    await tester.pumpAndSettle();
+    await _go(tester, app, Routes.moneyProjects);
     expect(_k('project-editor-save'), findsNothing);
   });
 
   testWidgets('on a phone the menu New scrolls to its last line', (tester) async {
     final app = await _app(tester, const Size(390, 560));
-    app.read(routerProvider).go(Routes.workspaceOverview);
-    await tester.pumpAndSettle();
-    await tester.tap(_k('overview-new'));
-    await tester.pumpAndSettle();
+    await _go(tester, app, Routes.workspaceOverview);
+    await _tap(tester, _k('overview-new'));
     for (final id in _all) {
       expect(_k('overview-new-$id'), findsOneWidget, reason: id);
     }
     await tester.ensureVisible(_k('overview-new-invite'));
     await tester.pumpAndSettle();
     expect(tester.getRect(_k('overview-new-invite')).bottom, lessThanOrEqualTo(560));
-    await tester.tap(_k('overview-new-invite'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _k('overview-new-invite'));
     expect(_k('overview-new-invite'), findsNothing, reason: 'the line was reached and closed the menu');
   });
 }

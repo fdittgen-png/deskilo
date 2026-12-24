@@ -284,6 +284,9 @@ abstract final class Routes {
   /// Whether [address] asks its editor to open at the first part the draft still lacks.
   static bool showsMissing(Uri address) => address.query == 'show=missing';
 
+  /// Whether [address] asks its page to open with the form of a new record.
+  static bool asksNew(Uri address) => address.query == 'add=1';
+
   /// #3636 -- the calendar's sessions board on [day].
   static String calendarSessionsOn(DateTime day) => '/calendar?day=${isoDay(day)}&board=sessions';
   static String sessionRosterOf(String sessionId) => '/sessions/roster/$sessionId';

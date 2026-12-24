@@ -4,8 +4,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../workspace/providers/workspace_providers.dart';
-import '../../domain/billing_customer.dart';
 import 'document_buyer.dart';
 
 /// Draws nothing. Once the customers are read it hands [customerId] on, a single time, if the document's own customer
@@ -40,7 +38,8 @@ class _StartCustomerState extends ConsumerState<StartCustomer> {
 
   @override
   Widget build(BuildContext context) {
-    if (_asked case final asked? when _offers(asked)) {
+    // the customer field below says a failed read; here nobody is chosen then
+    if (_asked case final asked? when offeredCustomerIds(ref, widget.workspaceId)?.contains(asked) ?? false) {
       _asked = null;
       // after this frame: the form around it is being built
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -48,16 +47,5 @@ class _StartCustomerState extends ConsumerState<StartCustomer> {
       });
     }
     return const SizedBox.shrink();
-  }
-
-  /// Whether the customer field offers [customerId]; not before the customers and the members were read.
-  bool _offers(String customerId) {
-    final read = documentParties(ref, widget.workspaceId);
-    final members = ref.watch(workspaceMembersProvider);
-    // #4414 kept: the customer field below says a failed read, here nobody is chosen
-    if (!read.hasValue || (members.isLoading && !members.hasValue)) return false;
-    final List<BillingParty> parties = read.requireValue;
-    final people = documentCustomers(ref, parties, null);
-    return [...people.customers, ...people.members].any((c) => c.id == customerId);
   }
 }

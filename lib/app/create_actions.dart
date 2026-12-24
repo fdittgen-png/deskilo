@@ -15,14 +15,13 @@ import '../core/navigation/routes.dart';
 import '../features/money/presentation/screens/money_view_data.dart';
 import '../features/money/presentation/widgets/billing_customer_opener.dart';
 import '../features/money/presentation/widgets/new_invoice_choice.dart';
-import '../features/money/presentation/widgets/new_supplier.dart' show addSupplier;
+import '../features/money/presentation/widgets/new_supplier.dart' show NewSupplierFlow;
 import '../features/money/presentation/widgets/purchase_dialogs.dart';
 import '../features/money/presentation/widgets/purchase_order_sheet.dart';
 import '../features/money/providers/purchase_providers.dart';
 import '../features/workspace/domain/invite_uri.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
-import '../features/workspace/presentation/search_words.dart';
 import '../features/workspace/presentation/widgets/invite_sheet.dart';
 import '../features/workspace/providers/overview_new_actions.dart';
 import '../features/workspace/providers/workspace_providers.dart';
@@ -49,9 +48,9 @@ List<NewAction> createActions(BuildContext context, WidgetRef ref, {required Wid
     ..._recordActions(who, ref, appRef),
     if (workspace != null && who.rights.any({_P.manageMembers, _P.manageConfiguration}.contains))
       _action(
-        l10n,
         'invite',
         l10n.searchActionInvite,
+        l10n.searchWordsActionInvite,
         (at) => unawaited(showInviteSheet(at, workspace: workspace, role: InviteRole.user)),
       ),
   ];
@@ -65,9 +64,9 @@ typedef _Who = ({
   String? workspaceId,
 });
 
-/// The line [id] called [label], with the everyday words the search finds it by.
-NewAction _action(AppLocalizations l10n, String id, String label, void Function(BuildContext at) run) =>
-    NewAction(id: id, label: label, words: newActionWords(l10n, id), run: run);
+/// The line [id] called [label], with the everyday [words] the search finds it by.
+NewAction _action(String id, String label, String words, void Function(BuildContext at) run) =>
+    NewAction(id: id, label: label, words: words, run: run);
 
 /// Whom the page the person is on is about. Asked of the router: [at] may be the context of a window over the page.
 AddressParty? _partyOf(BuildContext at) => addressParty(GoRouter.of(at).state.uri);
@@ -79,23 +78,23 @@ List<NewAction> _saleActions(_Who who, WidgetRef appRef) {
   return [
     if (features.contains(_F.invoicing))
       _action(
-        l10n,
         'new-invoice',
         l10n.invoiceCreate,
+        l10n.searchWordsActionNewInvoice,
         (at) => unawaited(NewInvoiceOpener(appRef).open(at, customerId: _partyOf(at)?.customer)),
       ),
     if (features.contains(_F.customerQuotes))
       _action(
-        l10n,
         'new-quote',
         l10n.quotesNew,
+        l10n.searchWordsActionNewQuote,
         (at) => at.go(Routes.moneyQuoteNewFor(_partyOf(at)?.customer)),
       ),
     if (features.contains(_F.salesOrders))
       _action(
-        l10n,
         'new-order',
         l10n.ordersNewSales,
+        l10n.searchWordsActionNewOrder,
         (at) => at.go(Routes.moneyOrderNewFor(_partyOf(at)?.customer)),
       ),
   ];
@@ -106,15 +105,15 @@ List<NewAction> _purchaseActions(_Who who, WidgetRef appRef) {
   final (:l10n, :features, :rights, :workspaceId) = who;
   if (workspaceId == null || !features.contains(_F.purchases) || !rights.contains(_P.managePurchases)) return const [];
   return [
-    _action(l10n, 'new-purchase', l10n.searchActionNewPurchase, (at) async {
+    _action('new-purchase', l10n.searchActionNewPurchase, l10n.searchWordsActionNewPurchase, (at) async {
       final saved = await showPurchaseBillDialog(at, workspaceId);
       if ((saved ?? false) && at.mounted) appRef.invalidate(purchasesProvider(workspaceId));
     }),
     if (features.contains(_F.purchaseOrders))
       _action(
-        l10n,
         'new-purchase-order',
         l10n.stockEmptyOrder,
+        l10n.searchWordsActionNewPurchaseOrder,
         (at) => unawaited(
           PurchaseOrderSheet(at, appRef).open(workspaceId: workspaceId, supplierId: _partyOf(at)?.supplier),
         ),
@@ -129,20 +128,20 @@ List<NewAction> _recordActions(_Who who, WidgetRef ref, WidgetRef appRef) {
   return [
     if (features.contains(_F.billingCustomers) && MoneyViewData.mayManageBillingCustomers(ref))
       _action(
-        l10n,
         'new-customer',
         l10n.documentCustomerNew,
+        l10n.searchWordsActionNewCustomer,
         (at) => unawaited(BillingCustomerFlow(appRef, workspaceId: workspaceId).edit(at)),
       ),
     if (features.contains(_F.supplyExpenses) && MoneyViewData.mayManagePurchases(ref))
-      _action(l10n, 'new-supplier', l10n.projectsNewSupplier, (at) async {
-        final id = await addSupplier(at, appRef, workspaceId: workspaceId);
+      _action('new-supplier', l10n.projectsNewSupplier, l10n.searchWordsActionNewSupplier, (at) async {
+        final id = await NewSupplierFlow(appRef, workspaceId: workspaceId).add(at);
         if (id != null && at.mounted) openRecordFrom(at, '${Routes.moneySuppliers}/${Uri.encodeComponent(id)}');
       }),
     // pushed: the form also opens for whoever already stands on the list
     if (features.contains(_F.stockManagement) && rights.contains(_P.manageStock))
-      _action(l10n, 'new-item', l10n.stockItemNewTitle, (at) => unawaited(at.push(Routes.stockItemsAdd))),
+      _action('new-item', l10n.stockItemNewTitle, l10n.searchWordsActionNewItem, (at) => unawaited(at.push(Routes.stockItemsAdd))),
     if (features.contains(_F.standaloneInvoicing) && rights.contains(_P.issueInvoices))
-      _action(l10n, 'new-project', l10n.projectsNew, (at) => unawaited(at.push(Routes.moneyProjectsAdd))),
+      _action('new-project', l10n.projectsNew, l10n.searchWordsActionNewProject, (at) => unawaited(at.push(Routes.moneyProjectsAdd))),
   ];
 }
