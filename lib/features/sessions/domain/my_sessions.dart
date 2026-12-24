@@ -66,7 +66,7 @@ class MySessionItem implements HostRow {
       cancelDeadline: r.dateTimeOrNull('cancel_deadline')?.toUtc(),
       // 1196: the session's origin; a host before it names none, and its sessions read as classes.
       appointment: r.stringOrNull('origin') == 'appointment',
-      leaders: sessionLeadersWithLead(r, r.string('practitioner_name')),
+      leaders: sessionLeadersOf(r),
     );
   }
 
