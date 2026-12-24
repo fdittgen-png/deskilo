@@ -52,13 +52,19 @@ class InMemoryDeskCustomers implements DeskCustomersPort {
   /// The people of [mine] with the last visit to the reader, and no figure: an absent one, never a zero.
   DeskCustomers _ownOf(OwnClients mine) {
     final known = {for (final c in answer.customers) c.memberId: c};
+    // the desk's own names come first: the directory leaves somebody without an account blank for a reader like this
+    final named = {
+      ..._onlyBooked(),
+      for (final c in made?.call() ?? const <SessionClient>[]) c.memberId: c.name,
+      for (final c in answer.customers) c.memberId: c.name,
+    };
     return DeskCustomers(
       scope: DeskCustomerScope.own,
       customers: [
         for (final MapEntry(key: id, value: name) in mine.people.entries)
           DeskCustomer(
             memberId: id,
-            name: known[id]?.name ?? name,
+            name: named[id] ?? name,
             hasAccount: known[id]?.hasAccount ?? false,
             lastVisit: _lastVisit(id, known[id]?.lastVisit, where: mine.teaches),
           ),

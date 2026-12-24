@@ -12,6 +12,8 @@ import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoStudioEmilMemberId;
 import 'package:deskilo/features/money/domain/invoice_payment.dart';
 import 'package:deskilo/features/money/domain/payment_method.dart';
 import 'package:deskilo/features/money/providers/invoice_book_providers.dart';
@@ -93,10 +95,27 @@ class _Desk {
   }
 
   /// The desk once its business and the person's rights are read, as they are before any page of it opens.
-  static Future<_Desk> open({Set<WorkspacePermission>? rights}) async {
+  /// [teacher] opens Studio Brighton as that member of it, and [studio] as the visitor.
+  static Future<_Desk> open({Set<WorkspacePermission>? rights, bool studio = false, String? teacher}) async {
     final desk = _Desk(rights: rights);
-    desk.container.listen(myPermissionsProvider, (_, _) {});
+    if (studio || teacher != null) {
+      desk.fixture.revealStudio();
+      final people = desk.fixture.space(DemoSpaceKey.studio).workspaces;
+      if (teacher != null) {
+        people.myMember = people.otherMembers.singleWhere((m) => m.id == teacher);
+        desk.fixture.workspaces.extraMyMemberships
+          ..removeWhere((m) => m.workspaceId == demoStudioSpaceId)
+          ..add(people.myMember);
+      }
+    }
+    desk.container
+      ..listen(myPermissionsProvider, (_, _) {})
+      ..listen(myMemberProvider, (_, _) {});
     await pumpEventQueue();
+    if (studio || teacher != null) {
+      await desk.container.read(activeWorkspaceIdProvider.notifier).select(demoStudioSpaceId);
+      await pumpEventQueue();
+    }
     return desk;
   }
 
@@ -241,6 +260,24 @@ void main() {
     }
   });
 
+  test('Emil finds in Studio Brighton whoever has an appointment with him, and not the people of Dalia alone', () async {
+    /// Who the customers' table of the studio names to [memberId], with [rights].
+    Future<DeskCustomers> tableOf(String? memberId, {Set<WorkspacePermission>? rights}) async {
+      final desk = await _Desk.open(rights: rights, studio: true, teacher: memberId);
+      expect((await desk.container.read(myMemberProvider.future))?.id, memberId ?? desk.fixture.activeMemberId);
+      return desk.container.read(deskCustomersPortProvider).read(demoStudioSpaceId);
+    }
+
+    final emil = await tableOf(demoStudioEmilMemberId, rights: _teacher);
+    final desk = await tableOf(null, rights: {..._teacher, WorkspacePermission.manageReservations});
+    expect(emil.scope, DeskCustomerScope.own);
+    final names = emil.customers.map((c) => c.name).toSet();
+    expect(names, contains('Ellie Hughes'), reason: 'her massage is his');
+    expect(emil.customers.every((c) => c.holdings == null && c.noShows == null && c.lateCancellations == null), isTrue);
+    expect(desk.scope, DeskCustomerScope.all);
+    expect(desk.customers.map((c) => c.name).toSet().difference(names), isNotEmpty, reason: 'the desk reads more people than he does');
+  });
+
   test('a teacher reads their own people without a figure, and none of the four acts', () async {
     final owner = await (await _Desk.open()).table();
     final desk = await _Desk.open(rights: _teacher);
@@ -283,6 +320,7 @@ void main() {
       final invoices = await demo.read(invoicesProvider.future);
       final invoice = invoices.firstWhere((i) => i.memberId == _jade);
       await _go(tester, demo, '/invoices/${invoice.id}');
+      expect(_key('demo-bar-date'), findsOneWidget, reason: 'the page of the payment says that this is the Demo');
       await _tap(tester, 'invoice-page-receive');
       await _tap(tester, 'invoice-payment-save');
       expect((await pass()).state, HeldState.active);
@@ -310,7 +348,7 @@ void main() {
       expect(find.textContaining('No money was refunded'), findsOneWidget);
       final camille = (await demo.read(sessionHoldingsPortProvider).holdingsOf(demoStudioSpaceId, _camille)).entitlements;
       expect(camille.single.sessionsLeft, 10);
-      final row = find.descendant(of: _key('desk-customer-held-$_camillesPass'), matching: find.textContaining('10'));
+      final row = find.descendant(of: _key('desk-customer-held-$_camillesPass'), matching: find.textContaining('10 sessions left'));
       expect(row, findsWidgets, reason: 'the pass on the pane counts the session given back');
       expect(tester.takeException(), isNull);
     });
