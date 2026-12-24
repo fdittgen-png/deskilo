@@ -41479,6 +41479,10 @@
       }
     }
   },
+  "meLeaveTeacher": "If you teach there, your teacher's record stays with the business and is no longer linked to you.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
   "meLeaveTitle": "Leave {name}?",
   "@meLeaveTitle": {
     "description": "Title of the confirmation before leaving a space.",

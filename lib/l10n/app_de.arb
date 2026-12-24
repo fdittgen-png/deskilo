@@ -17820,6 +17820,10 @@
       }
     }
   },
+  "meLeaveTeacher": "Wenn Sie dort unterrichten: Ihr Lehrereintrag bleibt beim Betrieb und ist nicht mehr mit Ihnen verknüpft.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
   "meLeaveTitle": "{name} verlassen?",
   "meLinkedOpen": "Auf {host} öffnen",
   "meLinkedOpenBody": "Dieser Ort liegt auf {host}. Er öffnet sich hier über die eigene Verbindung zu diesem Server; nichts wird umgeschaltet und Ihr eigener Server wird dafür nicht verwendet.",

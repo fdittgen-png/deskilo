@@ -31635,6 +31635,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get meLeaveTeacher =>
+      'Si vous y enseignez, votre fiche d’enseignant reste chez l’entreprise et n’est plus liée à vous.';
+
+  @override
   String meLeaveTitle(String name) {
     return 'Quitter $name ?';
   }

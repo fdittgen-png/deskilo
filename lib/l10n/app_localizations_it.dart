@@ -31544,6 +31544,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get meLeaveTeacher =>
+      'Se insegna lì, la sua scheda di insegnante resta presso l’attività e non è più collegata a lei.';
+
+  @override
   String meLeaveTitle(String name) {
     return 'Lasciare $name?';
   }

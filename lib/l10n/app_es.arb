@@ -17820,6 +17820,10 @@
       }
     }
   },
+  "meLeaveTeacher": "Si da clases allí, su ficha de docente se queda en el negocio y deja de estar vinculada a usted.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
   "meLeaveTitle": "¿Salir de {name}?",
   "meLinkedOpen": "Abrir en {host}",
   "meLinkedOpenBody": "Este lugar está en {host}. Se abre aquí, por la conexión propia de ese servidor; no se cambia nada y su propio servidor no se usa para ello.",

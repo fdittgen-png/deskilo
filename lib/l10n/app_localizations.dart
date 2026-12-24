@@ -48542,6 +48542,12 @@ abstract class AppLocalizations {
   /// **'Leave {side}'**
   String meLeaveSide(String side);
 
+  /// In the question before leaving a business: what becomes of the record of a person who teaches there
+  ///
+  /// In en, this message translates to:
+  /// **'If you teach there, your teacher\'s record stays with the business and is no longer linked to you.'**
+  String get meLeaveTeacher;
+
   /// Title of the confirmation before leaving a space.
   ///
   /// In en, this message translates to:

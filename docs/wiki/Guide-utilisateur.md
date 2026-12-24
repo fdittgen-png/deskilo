@@ -2322,7 +2322,7 @@ Vous voulez savoir quelles entreprises vous connaissent, à quel titre et depuis
 1. Ouvrez [Moi](https://fdittgen-png.github.io/deskilo/#/me?tab=me) et faites défiler jusqu'à **Confidentialité**.
 2. Allez à **Entreprises qui me connaissent**. Chaque entreprise y figure une fois, avec ce que vous êtes pour elle : **Membre**, **Demande à rejoindre**, **Intervenant**, **Accès aux factures** ou **Invité d’un cours**.
 3. Touchez une entreprise. **À quel titre elle vous connaît** donne les jours de chaque titre, **Ce qui lui parvient de votre profil** les parties qu'elle peut lire.
-4. Mettez fin à ce qui dépend de vous : **Quitter ce lieu** pour une adhésion, **Mettre fin à cet accès** pour un accès aux factures, **Retirer** pour une partie dont vous avez choisi l'entreprise. La question indique les places que vous y avez réservées et les factures ouvertes, ou dit qu'on ne les connaît pas. Confirmez.
+4. Mettez fin à ce qui dépend de vous : **Quitter ce lieu** pour une adhésion, **Mettre fin à cet accès** pour un accès aux factures, **Retirer** pour une partie dont vous avez choisi l'entreprise. La question indique les places que vous y avez réservées et les factures ouvertes, ou dit qu'on ne les connaît pas. Si vous y enseignez, quitter le lieu met aussi fin au lien avec votre fiche d'enseignant, qui reste chez l'entreprise. Confirmez.
 
 **Bon à savoir**
 

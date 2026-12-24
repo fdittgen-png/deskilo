@@ -31592,6 +31592,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get meLeaveTeacher =>
+      'Wenn Sie dort unterrichten: Ihr Lehrereintrag bleibt beim Betrieb und ist nicht mehr mit Ihnen verknüpft.';
+
+  @override
   String meLeaveTitle(String name) {
     return '$name verlassen?';
   }

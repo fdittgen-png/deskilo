@@ -2226,7 +2226,7 @@ Vuole sapere quali attività la conoscono, a quale titolo e da quando, e quali p
 1. Apra [Io](app:/me?tab=me) e scorra fino a **Privacy**.
 2. Vada a **Attività che mi conoscono**. Ogni attività vi compare una volta, con ciò che lei è per essa: **Membro**, **Richiesta di adesione**, **Professionista**, **Accesso alle fatture** o **Ospite di un corso**.
 3. Tocchi un'attività. **Come la conosce** indica i giorni di ogni titolo, **Che cosa le arriva dal suo profilo** le parti che può leggere.
-4. Termini ciò che dipende da lei: **Lascia questo posto** per un'adesione, **Termina questo accesso** per un accesso alle fatture, **Togli** per una parte per cui ha scelto l'attività. La domanda indica i posti che ha prenotato lì e le fatture aperte, o dice che non si conoscono. Confermi.
+4. Termini ciò che dipende da lei: **Lascia questo posto** per un'adesione, **Termina questo accesso** per un accesso alle fatture, **Togli** per una parte per cui ha scelto l'attività. La domanda indica i posti che ha prenotato lì e le fatture aperte, o dice che non si conoscono. Se insegna lì, lasciando il posto termina anche il collegamento con la sua scheda di insegnante, che resta presso l'attività. Confermi.
 
 **Da sapere**
 

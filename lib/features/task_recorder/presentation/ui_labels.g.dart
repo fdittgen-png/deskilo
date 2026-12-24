@@ -2692,6 +2692,7 @@ Map<String, _Getter> _part4() => {
   'meFunctionDiscover': (l) => l.meFunctionDiscover,
   'meInvitationBody': (l) => l.meInvitationBody,
   'meKnownOther': (l) => l.meKnownOther,
+  'meLeaveTeacher': (l) => l.meLeaveTeacher,
   'meMeetingAnswerDeclined': (l) => l.meMeetingAnswerDeclined,
   'meMeetingSaveFailed': (l) => l.meMeetingSaveFailed,
   'meSpacesSearch': (l) => l.meSpacesSearch,

@@ -207,6 +207,10 @@
       }
     }
   },
+  "meLeaveTeacher": "Si da clases allí, su ficha de docente se queda en el negocio y deja de estar vinculada a usted.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
   "meEndBillingBody": "Ya no lee estas facturas aquí. El negocio las conserva y puede volver a invitarle.",
   "@meEndBillingBody": {
     "description": "What ending an access to invoices does"

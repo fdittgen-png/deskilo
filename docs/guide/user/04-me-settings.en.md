@@ -538,7 +538,7 @@ You want to know which businesses know you, in what capacity and since when, and
 1. Open [Me](app:/me?tab=me) and scroll to **Privacy**.
 2. Go to **Businesses that know me**. Each business stands there once, with what you are to it: **Member**, **Asked to join**, **Practitioner**, **Invoice access** or **Class guest**.
 3. Tap a business. **How it knows you** gives the days of each capacity, **What reaches it from your profile** the parts it can read.
-4. End what is yours to end: **Leave this place** at a membership, **End this access** at an invoice access, **Take out** at a part for which you chose the business. The question names the places you booked there and the open invoices, or says that they are not known. Confirm.
+4. End what is yours to end: **Leave this place** at a membership, **End this access** at an invoice access, **Take out** at a part for which you chose the business. The question names the places you booked there and the open invoices, or says that they are not known. If you teach there, leaving also ends the link to your teacher's record, which stays with the business. Confirm.
 
 **Good to know**
 

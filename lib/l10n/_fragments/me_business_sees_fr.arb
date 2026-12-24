@@ -207,6 +207,10 @@
       }
     }
   },
+  "meLeaveTeacher": "Si vous y enseignez, votre fiche d’enseignant reste chez l’entreprise et n’est plus liée à vous.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
   "meEndBillingBody": "Vous ne lisez plus ces factures ici. L’entreprise les conserve et peut vous inviter à nouveau.",
   "@meEndBillingBody": {
     "description": "What ending an access to invoices does"

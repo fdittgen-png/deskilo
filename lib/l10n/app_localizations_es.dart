@@ -31483,6 +31483,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get meLeaveTeacher =>
+      'Si da clases allí, su ficha de docente se queda en el negocio y deja de estar vinculada a usted.';
+
+  @override
   String meLeaveTitle(String name) {
     return '¿Salir de $name?';
   }

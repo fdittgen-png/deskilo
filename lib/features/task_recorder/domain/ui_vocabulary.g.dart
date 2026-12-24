@@ -16803,6 +16803,7 @@ const Set<String> uiLabelKeys = {
   'meLeaveBody',
   'meLeaveFailed',
   'meLeaveOwner',
+  'meLeaveTeacher',
   'meManageSpaces',
   'meMeetingAccept',
   'meMeetingActionFailed',

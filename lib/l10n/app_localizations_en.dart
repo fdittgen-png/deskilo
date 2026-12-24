@@ -31261,6 +31261,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get meLeaveTeacher =>
+      'If you teach there, your teacher\'s record stays with the business and is no longer linked to you.';
+
+  @override
   String meLeaveTitle(String name) {
     return 'Leave $name?';
   }

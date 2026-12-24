@@ -193,7 +193,8 @@ class _Atelier {
           name: 'Atelier',
           capacities: [
             _capacity(BusinessCapacityKind.member, DateTime(2025), over: me.left.contains('ws-1')),
-            _capacity(BusinessCapacityKind.practitioner, DateTime(2025, 6)),
+            // whoever leaves is no longer linked to their teacher's record: the server's list has it no more
+            if (!me.left.contains('ws-1')) _capacity(BusinessCapacityKind.practitioner, DateTime(2025, 6)),
             for (final (workspaceId: _, :grant) in grants.acceptedBy('user-1'))
               _capacity(BusinessCapacityKind.billing, DateTime(2026, 3), over: grant.revokedAt != null),
           ],
@@ -617,10 +618,12 @@ void main() {
         expect(find.text('Leave Atelier?'), findsOneWidget);
         expect(find.textContaining('1 booked place until'), findsOneWidget);
         expect(find.text('1 open invoice.'), findsOneWidget);
+        expect(find.textContaining('your teacher\'s record stays with the business'), findsOneWidget);
         await _act(tester, 'me-leave-confirm');
         expect(atelier.me.left, ['ws-1']);
         expect(_detail(tester), contains('From Jan 1, 2025, ended on Sep 9, 2026'));
-        expect(_detail(tester), containsAll(['Since Jun 1, 2025', 'Since Mar 1, 2026']));
+        expect(_detail(tester), contains('Since Mar 1, 2026'));
+        expect(_detail(tester), isNot(contains('Since Jun 1, 2025')));
         expect(atelier.readsInvoices, isTrue);
         expect(atelier.booked.writes, isEmpty);
       },
