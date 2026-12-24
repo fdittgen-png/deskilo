@@ -71,7 +71,8 @@ select pg_temp.mv(3, 910, format('[{"item_id": "%s", "quantity": "3", "from": "%
   pg_temp.u(303), pg_temp.place('supplier'), pg_temp.loc('MAIN')), 'receipt');
 select pg_temp.mv(3, 911, format('[{"item_id": "%s", "quantity": "1", "from": "%s", "to": "%s", "units": [{"tag": "E28068940000401561D68F04"}], "new_lot": {"total_cost_minor": 1000}}]',
   pg_temp.u(303), pg_temp.place('supplier'), pg_temp.loc('FLOOR')), 'receipt');
-select set_config('t.lot', (select id::text from public.stock_lots where item_id = pg_temp.u(303) order by created_datetime limit 1), false);
+-- the lot of F1 to F3, found by its tag: both lots were made in this transaction and carry the same time
+select set_config('t.lot', (select u.lot_id::text from public.stock_tagged_units u join public.stock_tags t on t.piece_id = u.id where t.code = 'E28068940000401561D68F01'), false);
 
 -- ── the batched resolution ──
 select set_config('t.r', pg_temp.resolve(3, array['e28068940000401561d68f01', 'E28068940000401561D68F01', 'E28068940000401561D68F02', 'E28068940000401561D68FEE', 'nothing', '  ', 'E28068940000401561D68F04']), false);

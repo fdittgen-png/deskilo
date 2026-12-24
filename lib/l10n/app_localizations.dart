@@ -13336,11 +13336,23 @@ abstract class AppLocalizations {
   /// **'For example: your invoices show VAT and you file VAT returns.'**
   String get businessExampleVatRegistered;
 
-  /// #3550 a shortened list: {list} is the first names, {count} how many more
+  /// once above the lists of the kind sheet: the functions are in beta
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{list} and 1 more} other{{list} and {count} more}}'**
-  String businessKindAndMore(String list, int count);
+  /// **'These functions are in beta: tell us when something is wrong.'**
+  String get businessKindBetaOnce;
+
+  /// after ticking {feature}: the functions ticked with it because it needs them
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked as well, because {feature} needs it: {features}'**
+  String businessKindBrings(String feature, String features);
+
+  /// heading of the functions that come on with the kind, a box each
+  ///
+  /// In en, this message translates to:
+  /// **'Comes on'**
+  String get businessKindComesOn;
 
   /// #3550 the line under the beta features: they can be switched on later
   ///
@@ -13396,11 +13408,29 @@ abstract class AppLocalizations {
   /// **'Classes and courses: yoga, dance, music, art.'**
   String get businessKindDescStudio;
 
+  /// after unticking {feature} among those that come on: the functions unticked with it
+  ///
+  /// In en, this message translates to:
+  /// **'Not switched on without {feature}: {features}'**
+  String businessKindFallsWith(String feature, String features);
+
   /// #3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved
   ///
   /// In en, this message translates to:
   /// **'Nothing was saved: the features changed since you opened this. Look at the choice again and confirm it.'**
   String get businessKindFlagsMoved;
+
+  /// heading of the functions that go off with the kind, a box each
+  ///
+  /// In en, this message translates to:
+  /// **'Goes off'**
+  String get businessKindGoesOff;
+
+  /// after ticking {feature} among those that go off: the functions that go off with it
+  ///
+  /// In en, this message translates to:
+  /// **'Goes off together with {feature}: {features}'**
+  String businessKindGoesWith(String feature, String features);
 
   /// #4619 the kind sheet: switching off hides, never deletes
   ///
@@ -13408,11 +13438,23 @@ abstract class AppLocalizations {
   /// **'Switching a feature off hides it; nothing is deleted, and switching it back on shows it as it was.'**
   String get businessKindHidesNeverDeletes;
 
+  /// after what works: invoices of this country wait for its national channel
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices wait until this app can use the national channel of {country}.'**
+  String businessKindInvoicesWait(String country);
+
   /// #4619 the kind sheet: places in use are kept unless unticked
   ///
   /// In en, this message translates to:
   /// **'{floors, plural, one{Keep place booking: the floor and its bookings stay as they are} other{Keep place booking: the {floors} floors and their bookings stay as they are}}'**
   String businessKindKeepPlaces(int floors);
+
+  /// the last joint of a list inside a sentence
+  ///
+  /// In en, this message translates to:
+  /// **'{list} and {last}'**
+  String businessKindListAnd(String list, String last);
 
   /// #3550 the optional further kinds below the primary one
   ///
@@ -13462,23 +13504,17 @@ abstract class AppLocalizations {
   /// **'Studio'**
   String get businessKindNameStudio;
 
-  /// #3550 under the proposal of a kind without places: what this version does not do yet, and what it gives today
-  ///
-  /// In en, this message translates to:
-  /// **'Booking of classes and appointments is not part of this version. Today you get: your services with prices, invoices, online payment, messages and your public page.'**
-  String get businessKindNoBookingYet;
-
   /// #3550 the proposal of a kind that changes no feature
   ///
   /// In en, this message translates to:
   /// **'The features stay as they are.'**
   String get businessKindNoChange;
 
-  /// #3550 what a kind without places switches off, in one phrase; {count} features in all
+  /// the kind proposes a till and the country has none yet
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{everything about places — seats, floor plan, kiosk, rooms (1 feature)} other{everything about places — seats, floor plan, kiosk, rooms ({count} features)}}'**
-  String businessKindPlacesOff(int count);
+  /// **'There is no till for {country} yet.'**
+  String businessKindNoTill(String country);
 
   /// #4168 the freelancer business kind and its review
   ///
@@ -13492,29 +13528,41 @@ abstract class AppLocalizations {
   /// **'The kind was saved, but its features were not changed: they changed meanwhile. Review them in Features.'**
   String get businessKindSavedFlagsRefused;
 
-  /// #3550 the disclosure that lists every feature name of the proposal
+  /// an older server saved the kind and refused the type of shop
   ///
   /// In en, this message translates to:
-  /// **'Show all'**
-  String get businessKindShowAll;
+  /// **'The kind of business is saved. The type of shop is not: your server is older than this app. Choose the type again once the server is updated.'**
+  String get businessKindShopTypeNotSaved;
 
-  /// #3550 the proposal's sentence of features it switches off; {features} is a list or the places phrase
+  /// heading of the functions that are on today, are not part of the kind and stay on; names only
   ///
   /// In en, this message translates to:
-  /// **'Switches off: {features}'**
-  String businessKindSwitchesOff(String features);
+  /// **'Stays on'**
+  String get businessKindStaysOn;
 
-  /// #3550 the proposal's sentence of features it switches on; {features} is a list of feature names
+  /// after unticking {feature} among those that go off: the functions that stay on with it
   ///
   /// In en, this message translates to:
-  /// **'Switches on: {features}'**
-  String businessKindSwitchesOn(String features);
+  /// **'Stays on together with {feature}: {features}'**
+  String businessKindStaysWith(String feature, String features);
 
   /// #3550 the kind chooser's title, in settings and the setup guide
   ///
   /// In en, this message translates to:
   /// **'What kind of business is it?'**
   String get businessKindTitle;
+
+  /// the one button of the kind sheet: uses the kind with the ticked functions
+  ///
+  /// In en, this message translates to:
+  /// **'Use this'**
+  String get businessKindUse;
+
+  /// the functions of the kind that work in a country whose invoices wait
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{features} works here.} other{{features} work here.}}'**
+  String businessKindWorksHere(int count, String features);
 
   /// #4168 refusal: the link was decided the other way.
   ///
@@ -25225,6 +25273,12 @@ abstract class AppLocalizations {
   /// **'A privacy incident was recorded: {kind, select, data_breach{a data breach} wrong_invoice{a wrong invoice} other{another incident}}. {note}'**
   String eventPrivacyIncident(String kind, String note);
 
+  /// A line of the activity log: somebody stated the VAT of an approved supplier's bill afterwards. reference is the bill's own number.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} stated the VAT of bill {reference}'**
+  String eventPurchaseTaxQualified(String actor, String reference);
+
   /// Feed line of a quota-extension request event
   ///
   /// In en, this message translates to:
@@ -25722,6 +25776,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy incident'**
   String get eventTypePrivacyIncident;
+
+  /// The name of a kind of entry in the activity log: somebody stated the VAT of an approved supplier's bill afterwards.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT of a bill stated'**
+  String get eventTypePurchaseTaxQualified;
 
   /// Event-type label for quota-extension requests (0031): feed filter chip + validation policy card
   ///
@@ -30817,6 +30877,30 @@ abstract class AppLocalizations {
   /// **'Features'**
   String get featuresTitle;
 
+  /// the search field in it
+  ///
+  /// In en, this message translates to:
+  /// **'Find a function'**
+  String get featuresTogetherFind;
+
+  /// under that title
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the functions you want. What they need comes on with them.'**
+  String get featuresTogetherIntro;
+
+  /// its text when no function is off
+  ///
+  /// In en, this message translates to:
+  /// **'Every function this business can use is on.'**
+  String get featuresTogetherNone;
+
+  /// Features page: the button and the title of the task that switches several functions on with one press
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on together'**
+  String get featuresTogetherTitle;
+
   /// #1327 the process-first overview of the Features screen
   ///
   /// In en, this message translates to:
@@ -33030,6 +33114,36 @@ abstract class AppLocalizations {
   /// **'choose a place on the plan or in the list'**
   String get guideActionSelectResource;
 
+  /// The guides and their editor: guideAdviceAdd
+  ///
+  /// In en, this message translates to:
+  /// **'Add advice'**
+  String get guideAdviceAdd;
+
+  /// The guides and their editor: guideAdviceDelete
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the advice'**
+  String get guideAdviceDelete;
+
+  /// The guides and their editor: guideAdviceDeleted
+  ///
+  /// In en, this message translates to:
+  /// **'Advice deleted.'**
+  String get guideAdviceDeleted;
+
+  /// The guides and their editor: guideAdviceEdit
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the advice'**
+  String get guideAdviceEdit;
+
+  /// The guides and their editor: guideAdviceTitle
+  ///
+  /// In en, this message translates to:
+  /// **'If it is refused'**
+  String get guideAdviceTitle;
+
   /// #1867 live guide host
   ///
   /// In en, this message translates to:
@@ -33047,6 +33161,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This guide shows how to book a place: choose the day and the period, pick a place, then confirm. Nothing is booked until you confirm.'**
   String get guideBuiltinBookingIntro;
+
+  /// The guides and their editor: guideDraftContinue
+  ///
+  /// In en, this message translates to:
+  /// **'Go on editing'**
+  String get guideDraftContinue;
+
+  /// The guides and their editor: guideDraftOpen
+  ///
+  /// In en, this message translates to:
+  /// **'Not kept yet: {name}'**
+  String guideDraftOpen(String name);
+
+  /// The guides and their editor: guideEditAddNote
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note below'**
+  String get guideEditAddNote;
+
+  /// The guides and their editor: guideEditDelete
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the step'**
+  String get guideEditDelete;
+
+  /// The guides and their editor: guideEditDeleted
+  ///
+  /// In en, this message translates to:
+  /// **'Step deleted.'**
+  String get guideEditDeleted;
+
+  /// The guides and their editor: guideEditFull
+  ///
+  /// In en, this message translates to:
+  /// **'A guide takes {max, plural, one{{max} step} other{{max} steps}} at most. Delete one first.'**
+  String guideEditFull(int max);
+
+  /// The guides and their editor: guideEditJoin
+  ///
+  /// In en, this message translates to:
+  /// **'Join with the next step'**
+  String get guideEditJoin;
+
+  /// The guides and their editor: guideEditJoined
+  ///
+  /// In en, this message translates to:
+  /// **'Steps joined.'**
+  String get guideEditJoined;
+
+  /// The guides and their editor: guideEditMoveDown
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get guideEditMoveDown;
+
+  /// The guides and their editor: guideEditMoveUp
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get guideEditMoveUp;
+
+  /// The guides and their editor: guideEditMoved
+  ///
+  /// In en, this message translates to:
+  /// **'Step moved.'**
+  String get guideEditMoved;
+
+  /// The guides and their editor: guideEditNoteAdded
+  ///
+  /// In en, this message translates to:
+  /// **'Note added.'**
+  String get guideEditNoteAdded;
+
+  /// The guides and their editor: guideEditTooLong
+  ///
+  /// In en, this message translates to:
+  /// **'Together the words are longer than {max, plural, one{{max} character} other{{max} characters}}. Shorten one of the steps first.'**
+  String guideEditTooLong(int max);
 
   /// #1867 live guide host
   ///
@@ -33312,6 +33504,12 @@ abstract class AppLocalizations {
   /// **'Guided task'**
   String get guideHostTitle;
 
+  /// The guides and their editor: guideHostTwice
+  ///
+  /// In en, this message translates to:
+  /// **'This is on the page more than once. Choose the one you mean.'**
+  String get guideHostTwice;
+
   /// #1867 live guide host
   ///
   /// In en, this message translates to:
@@ -33324,11 +33522,41 @@ abstract class AppLocalizations {
   /// **'Waiting for the result…'**
   String get guideHostWaiting;
 
+  /// Said of a page whose own title is not known to a guide, as in: Open: another page
+  ///
+  /// In en, this message translates to:
+  /// **'another page'**
+  String get guidePageUnnamed;
+
   /// The page of one record, named after the kind of record it shows.
   ///
   /// In en, this message translates to:
   /// **'{kind, select, bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
   String guideRecordKind(String kind);
+
+  /// The guides and their editor: guideSecondBody
+  ///
+  /// In en, this message translates to:
+  /// **'“{running}” is not finished. Which guide goes on?'**
+  String guideSecondBody(String running);
+
+  /// The guides and their editor: guideSecondKeep
+  ///
+  /// In en, this message translates to:
+  /// **'Go on with “{name}”'**
+  String guideSecondKeep(String name);
+
+  /// The guides and their editor: guideSecondStart
+  ///
+  /// In en, this message translates to:
+  /// **'Start “{name}”'**
+  String guideSecondStart(String name);
+
+  /// The guides and their editor: guideSecondTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Another guide is running'**
+  String get guideSecondTitle;
 
   /// #1867 live guide host
   ///
@@ -57671,10 +57899,10 @@ abstract class AppLocalizations {
   /// **'Only for this workspace'**
   String get preferencesWorkspaceOnly;
 
-  /// Helper under price inputs clarifying gross-inclusive pricing (#537)
+  /// Helper under a price field of a business that charges VAT: the price typed there includes it. A business without VAT shows no helper.
   ///
   /// In en, this message translates to:
-  /// **'Gross price — what the member pays; VAT is part of it.'**
+  /// **'Price, VAT included'**
   String get priceGrossHint;
 
   /// #4718: a number of uses counted in days.
@@ -72475,6 +72703,12 @@ abstract class AppLocalizations {
   /// **'Members are not notified: notices are off.'**
   String get sessionPlannerBookedNotNotified;
 
+  /// The same warning in a business whose people are clients (a practice, a salon): kind_words.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Clients are not notified: notices are off.'**
+  String get sessionPlannerBookedNotNotifiedClients;
+
   /// #3636 the planner: the question a change to a booked class asks
   ///
   /// In en, this message translates to:
@@ -74828,7 +75062,7 @@ abstract class AppLocalizations {
   /// #4365 G16 the shop business kind
   ///
   /// In en, this message translates to:
-  /// **'Grocery, bakery, butcher, florist or corner shop. It changes the words and examples the app shows, never what it does.'**
+  /// **'Grocery, bakery, butcher, florist, corner shop, wholesale or another shop. It changes the words and examples the app shows, never what it does.'**
   String get settingHintBusinessShopType;
 
   /// #2487 settings: Setting hint.
@@ -80746,6 +80980,18 @@ abstract class AppLocalizations {
   /// **'Grocery'**
   String get shopTypeGrocery;
 
+  /// a type of shop: none of the named ones; what a new shop starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Another shop'**
+  String get shopTypeOther;
+
+  /// a type of shop: sells to other businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Wholesale'**
+  String get shopTypeWholesale;
+
   /// #3610 a line of the keys overlay: what the key does
   ///
   /// In en, this message translates to:
@@ -81043,7 +81289,7 @@ abstract class AppLocalizations {
   /// What was decided alone
   ///
   /// In en, this message translates to:
-  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} requestAccepted{Own request accepted} requestDeclined{Own request declined} other{Decided}}'**
+  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} other{Decided}}'**
   String soleDecisionWhat(String what);
 
   /// Shown as the text in space act sheet (reservations), and 1 other place.
@@ -90552,6 +90798,12 @@ abstract class AppLocalizations {
   /// **'Name of the guide'**
   String get taskWizardGuideName;
 
+  /// The guides and their editor: taskWizardGuideNotDeleted
+  ///
+  /// In en, this message translates to:
+  /// **'The guide could not be deleted.'**
+  String get taskWizardGuideNotDeleted;
+
   /// Task wizard: taskWizardGuideNotSaved
   ///
   /// In en, this message translates to:
@@ -90617,6 +90869,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The task recorder is turned off in this workspace: guides can be read and edited here, but not followed.'**
   String get taskWizardUnavailable;
+
+  /// The guides and their editor: taskWizardUnreadableGuide
+  ///
+  /// In en, this message translates to:
+  /// **'A guide that cannot be read'**
+  String get taskWizardUnreadableGuide;
+
+  /// The guides and their editor: taskWizardUnreadableGuideBody
+  ///
+  /// In en, this message translates to:
+  /// **'A newer version of the app may still be able to read it. Once deleted, it cannot be brought back.'**
+  String get taskWizardUnreadableGuideBody;
+
+  /// The guides and their editor: taskWizardUnreadableGuideHint
+  ///
+  /// In en, this message translates to:
+  /// **'It may come from a newer version of the app. It stays until you delete it.'**
+  String get taskWizardUnreadableGuideHint;
 
   /// #1872 task workbench: taskWorkbenchAccepted. The number is not a count: it is a limit shown with an invariant unit or phrase (up to N MB, max N, N at once). [not a count: megabytes]
   ///

@@ -129,6 +129,11 @@ abstract final class AppSnack {
     _show(context, text, replace: replace, action: action, wayOut: wayOut);
   }
 
+  /// Takes away what stands on the page of [context] and what still waits
+  /// there, when what it says or offers holds no longer.
+  static void clear(BuildContext context) =>
+      ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
+
   static void _show(
     BuildContext context,
     String text, {

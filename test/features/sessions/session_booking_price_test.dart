@@ -20,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/class_book.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -59,7 +60,7 @@ Map<String, ClassPrice> _priced({bool vat = true}) => {
 };
 
 /// A book in which nothing the person holds pays for a class, as the server refuses it.
-class _NothingPays extends DemoSessionBooking {
+class _NothingPays extends ClassBook {
   _NothingPays() : super(() => kTestNow);
 
   @override

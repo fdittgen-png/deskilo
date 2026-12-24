@@ -2,7 +2,10 @@
 //
 // The Demo's classes as its people meet them: whoever books reads what a class costs or that their pass covers it, and
 // the owner finds the places nobody paid for on What needs you, with the sum its rosters show.
+import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/seed/demo_class_bookings.dart';
+import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/features/sessions/domain/session_roster.dart';
 import 'package:deskilo/features/sessions/providers/class_price_providers.dart';
 import 'package:deskilo/features/sessions/providers/open_places_providers.dart';
@@ -45,7 +48,7 @@ void main() {
       expect(covered, isNotEmpty);
       expect(covered, everyElement('Covered by your pass'));
       // the workshop no pass covers; Studio Brighton charges no VAT, so no VAT is said
-      expect(said('demo-session-inversions'), '£25.00');
+      expect(said(demoInversionsNext(demoDateOf(demoSeedNow)).sessionId), '£25.00');
     },
   );
 
@@ -57,20 +60,10 @@ void main() {
         space: 'studio',
         size: const Size(1440, 2400),
       );
-      final port = container.read(sessionRosterPortProvider);
-      final open = [
-        for (final name in ['yoga', 'pilates', 'barre', 'stretch'])
-          for (final RosterPlace(:payment) in (await port.roster(
-            demoStudioSpaceId,
-            'demo-roster-session-$name',
-          )).openPlaces)
-            payment!.openMinor!,
-      ];
-      expect((open.length, open.fold(0, (a, b) => a + b)), (3, 5300));
       router.go('/attention');
       await _settle(tester);
-      // the three places of its classes and the one of its course, whole and once, in the studio's own money
-      expect(find.text('4 class or course places open, £143.00'), findsOneWidget);
+      // the one of its course, whole and once, in the studio's own money: nobody owes a class there
+      expect(find.text('1 class or course place open, £90.00'), findsOneWidget);
       expect(
         {
           for (final o in await container.read(
@@ -78,8 +71,31 @@ void main() {
           ))
             (o.currency, o.places, o.openMinor),
         },
-        {('GBP', 4, 14300)},
+        {('GBP', 1, 9000)},
       );
+    },
+  );
+
+  testWidgets(
+    'in the reference business the sum is the one the rosters of today show',
+    (tester) async {
+      final (_, container, _) = await openDemoSpaceAsOwner(
+        tester,
+        space: 'home',
+        size: const Size(1440, 2400),
+      );
+      final port = container.read(sessionRosterPortProvider);
+      final open = [
+        for (final s in demoSessionRosters(demoSeedNow).sessions)
+          for (final RosterPlace(:payment) in (await port.roster(
+            demoFirstSpaceId,
+            demoTodayClassId(s.sessionId, s.startsAt),
+          )).openPlaces)
+            payment!.openMinor!,
+      ];
+      expect((open.length, open.fold(0, (a, b) => a + b)), (3, 5300));
+      final sums = await container.read(openPlacesProvider(demoFirstSpaceId).future);
+      expect([for (final o in sums) (o.currency, o.places, o.openMinor)], [('EUR', 3, 5300)]);
     },
   );
 }

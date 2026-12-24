@@ -165,15 +165,15 @@ Al momento in cui scriviamo, la maggior parte delle funzionalità risulta **Non 
 
 *Che cosa chiede l’app*
 
-1. Sposti l’interruttore di una funzionalità **Alfa** o **Beta**.
+1. Sposti l’interruttore di una funzionalità **Alfa**.
 2. L’app chiede **Attivare una funzione sperimentale?** e dice: «Non ancora valutata come stabile: … Può cambiare e ha limiti noti. Attivala solo se questo spazio lo accetta.»
 3. Indica lo stadio di ogni funzionalità e quelle che si attiverebbero con essa perché necessarie.
 4. Tocchi **Attiva** per accettare, oppure **Annulla**: non viene scritto nulla.
 
 **Da sapere**
 
-- Le funzionalità **Non valutata** non fanno domande. Solo **Alfa** e **Beta** le fanno.
-- La domanda viene posta su un singolo interruttore. Un **Attiva** su un intero processo mostra che cosa attiverà, ma non pone questa domanda: attivi le funzionalità **Beta** una per una.
+- Solo le funzionalità **Alfa** fanno domande. Le funzionalità **Beta** portano un piccolo segno accanto al nome e si attivano subito.
+- Per attivare più funzionalità in una volta, tocchi **Attiva insieme** nella pagina Funzioni, le spunti e tocchi **Attiva**. Ciò di cui hanno bisogno si attiva con loro. Se nel frattempo qualcuno ha cambiato le funzioni, non si attiva nulla e l’app lo dice.
 - Al momento in cui scriviamo, tra le funzionalità Beta ci sono **Fatture**, **Pagamenti online**, **Gestione IVA**, **Carnet**, **Spese condivise**, **Rilevamenti di utilizzo**, **Regole di prenotazione**, **Prenotazione in serie**, **Controllo prenotazione**, **Richieste di eliminazione prenotazioni**, **Finanze in quattro viste**, **Scorte dalle spese**, **Convalidatori per ruolo o persona**, **Convalide concatenate**, **Check-in/out automatico a fine giornata**, **Esportazione dati (Excel)**, **Recapito delle fatture al cliente** e lo spazio dimostrativo. Legga i limiti di ciascuna funzionalità con **Altro** prima di farci affidamento per il denaro.
 - Molte di queste sono Essenziali e già attive in un nuovo spazio. Partono attive senza la domanda; la domanda compare solo quando ne riattiva una.
 - **Maturità** restringe l’elenco a uno stadio, un modo rapido per vedere tutto ciò che è sperimentale e che il suo spazio già usa.

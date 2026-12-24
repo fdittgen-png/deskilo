@@ -76,7 +76,16 @@ Iterable<DemoReservationSource> _everySpace(DemoFixture fixture) sync* {
 /// #3634 — the visitor's own classes, read and acted on in the reference business.
 List<Override> _mySessions(DemoFixture fixture) => demoMySessionsOverride(
   fixture.money,
-  () => fixture.actor.memberId,
+  // who the persona is in each business of the Demo; null where they are no active member
+  (id) {
+    if (id == demoFirstSpaceId) return fixture.actor.memberId;
+    final key = DemoSpaceKey.values.where((k) => k.id == id).firstOrNull;
+    if (key == null) return null;
+    final mine = fixture.space(key).workspaces.myMember;
+    return mine.userId == fixture.profiles.myUserId && mine.workspaceId == id && mine.status.name == 'active'
+        ? mine.id
+        : null;
+  },
   demoFirstSpaceId,
   nameOf: (id) => fixture.workspaces.workspaces.where((w) => w.id == id).firstOrNull?.name ?? id,
   zoneOf: (id) => fixture.workspaces.workspaces.where((w) => w.id == id).firstOrNull?.timezone,
@@ -86,8 +95,8 @@ List<Override> _mySessions(DemoFixture fixture) => demoMySessionsOverride(
   },
 );
 
-DemoFinanceKpiRepository _cityKpi(DemoFixture fixture, DemoMoney money) =>
-    DemoFinanceKpiRepository(money: money, workspaces: fixture.workspaces, now: fixture.seededAt);
+DemoFinanceKpiRepository _cityKpi(DemoFixture fixture, DemoMoney money, Future<void>? ready) =>
+    DemoFinanceKpiRepository(money: money, workspaces: fixture.workspaces, now: fixture.seededAt, ready: ready);
 
 /// The per-space overrides of a Demo scope over [fixture]. Each provider
 /// answers with the space being looked at, and that space is built when it is
@@ -98,9 +107,6 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
   // One of each per space, made when the space is first read in this scope.
   final actions = demoSpacesOf(
     (key) => FakeInvoiceActionCommands(fixture.space(key).money),
-  );
-  final kpi = demoSpacesOf(
-    (key) => _cityKpi(fixture, fixture.space(key).money),
   );
   final payments = demoSpacesOf((key) {
     final space = fixture.space(key);
@@ -228,7 +234,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     workspaceRolesRepositoryProvider.overrideWith((ref) => open(ref).roles),
     // #1924 — the finance cards sum the space's own invoices and matches,
     // with the server's predicates.
-    financeKpiRepositoryProvider.overrideWith((ref) => demoPickSpace(ref, kpi)),
+    financeKpiRepositoryProvider.overrideWith((ref) => _cityKpi(fixture, money(ref), demoStockSeeded(ref))),
     ...demoHmrcOverrides(fixture),
     // #2578 — the payments behind the collected figure, from the same
     // matches the finance cards sum.

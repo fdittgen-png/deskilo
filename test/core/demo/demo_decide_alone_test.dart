@@ -48,7 +48,12 @@ void main() {
       final id = await purchases.saveDraft(
         'ws-1',
         'draft-$reference',
-        PurchaseBillDraft(grossCents: 4200, supplierId: 'demo-supplier-cleaning', reference: reference),
+        PurchaseBillDraft(
+          grossCents: 4200,
+          supplierId: 'demo-supplier-cleaning',
+          reference: reference,
+          originalDate: DateTime(2026, 7),
+        ),
       );
       final draft = await purchases.fetchDetail('ws-1', id);
       await purchases.submitBill('ws-1', id, draft.revision, 'submit-$reference');

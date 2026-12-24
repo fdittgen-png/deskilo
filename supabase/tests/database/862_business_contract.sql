@@ -65,7 +65,7 @@ language plpgsql as $$
 declare v_id text;
 begin
   v_id := pg_temp.as_json(pg_temp.u(1), format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)',
-    current_setting('t.a'), gen_random_uuid(), jsonb_build_object('kind', 'bill', 'supplier_id', p_supplier,
+    current_setting('t.a'), gen_random_uuid(), jsonb_build_object('kind', 'bill', 'original_date', public.workspace_today(current_setting('t.a')::uuid), 'supplier_id', p_supplier,
       'original_reference', p_ref, 'due_on', '2026-12-15', 'payer_kind', 'unpaid',
       'lines', jsonb_build_array(jsonb_build_object('description', 'Telephone', 'gross_cents', p_gross,
         'net_cents', p_gross * 5 / 6, 'tax_cents', p_gross - p_gross * 5 / 6, 'tax_rate_percent', 20)))::text)) ->> 'purchase_id';

@@ -7,6 +7,7 @@ import 'dart:convert' show jsonEncode;
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
+import '../../../core/backend/connection_outcome.dart';
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/data/server_error.dart';
@@ -53,7 +54,7 @@ typedef _Sent = ({String id, int revision});
 /// Sends what a person does with fees through [_port].
 class SessionFeeCommands {
   SessionFeeCommands(this._port, {this._newId = newRequestId, bool Function(Object)? isLost})
-    : _isLost = isLost ?? isTransientNetworkFailure;
+    : _isLost = isLost ?? leftOutcomeUnknown;
 
   final SessionFeePort _port;
   final String Function() _newId;

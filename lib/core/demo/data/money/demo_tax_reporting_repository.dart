@@ -36,6 +36,7 @@ class DemoTaxReporting implements TaxReportingRepository {
       end: end,
       locks: vatPeriodLocksOf(_m.vatDeclarations),
       declared: _m.vatDeclared,
+      input: _m.inputVat(),
     );
   }
 
@@ -60,7 +61,8 @@ class DemoTaxReporting implements TaxReportingRepository {
     }
     final amounts = _vatReturn(periodStart, periodEnd);
     final lines = vatReturnLinesOf(amounts, declarations: _m.vatDeclarations);
-    final documents = {for (final a in amounts) a.invoiceId};
+    final documents = vatDocumentsOf(amounts);
+    final totals = vatReturnTotalsOf(lines);
     final declaration = VatDeclaration(
       id: existing != -1
           ? _m.vatDeclarations[existing].id
@@ -70,8 +72,8 @@ class DemoTaxReporting implements TaxReportingRepository {
       periodEnd: periodEnd,
       status: 'prepared',
       lines: lines,
-      totalNetCents: lines.fold(0, (sum, l) => sum + l.netCents),
-      totalVatCents: lines.fold(0, (sum, l) => sum + l.vatCents),
+      totalNetCents: totals.netCents,
+      totalVatCents: totals.vatCents,
       // The currency the space's invoices are in (a UK space bills in pounds).
       currency: _m.invoices.firstOrNull?.currency ?? 'EUR',
       invoiceCount: documents.length,

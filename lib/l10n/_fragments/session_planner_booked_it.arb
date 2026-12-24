@@ -10,5 +10,6 @@
   "sessionPlannerBookedCalledOffBody": "Annullate per le persone iscritte, ciascuna rimborsata di quanto le è costato il posto:",
   "refusalSessionBookedMoveRemoved": "Una lezione tolta dall’orario non può essere spostata con le persone iscritte: lasciatela o annullatela per loro.",
   "refusalSessionBookedUnknown": "Una lezione prenotata si lascia, si sposta o si annulla: scegliete una delle tre risposte.",
-  "sessionPlannerBookedNotNotified": "I membri non vengono avvisati: gli avvisi sono disattivati."
+  "sessionPlannerBookedNotNotified": "I membri non vengono avvisati: gli avvisi sono disattivati.",
+  "sessionPlannerBookedNotNotifiedClients": "I clienti non vengono avvisati: gli avvisi sono disattivati."
 }

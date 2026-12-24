@@ -179,7 +179,8 @@ Future<void> _start(WidgetTester tester, _Business business, Size size, Set<Work
       billingCustomerRepositoryProvider.overrideWithValue(FakeBillingCustomerRepository()
         ..seed('ws-1', const BillingParty(subjectId: 'c-yoga', revision: 1, draft: BillingPartyDraft(company: 'Brandt Yoga')))),
       enabledFeaturesSyncProvider.overrideWithValue(_features),
-      myPermissionsProvider.overrideWithValue(permissions),
+      // like every member they may book a place, so the app opens on the plan, where the menu is
+      myPermissionsProvider.overrideWithValue({WorkspacePermission.makeReservations, ...permissions}),
       // a phone's browser: the menu is the drawer
       webShellProvider.overrideWithValue(true),
     ],

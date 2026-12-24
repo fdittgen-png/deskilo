@@ -420,6 +420,7 @@ You are in a space and want to reach a screen. Everything is in one menu, and a 
 
 - Destinations come and go with the features the owner switched on and with your role. A plain member sees none of the administration groups.
 - The menu and the bar open with your main activities, in the order your role works in: a member starts with **Reserve**, then the **Calendar** and the classes; the staff start with the **Calendar**, then **Reserve**, the classes and the till; the owners start with the overview. Where the menu also shows **Classes and appointments**, the classes to book read **Book a class**: the page has that name and is the group's first page, so its path reads **Classes and appointments › Book a class**. With **Main activity first** switched on, the business chooses which one comes first for its staff and for its members in the settings.
+- A business opens on the first of these activities, whichever way you come into it: from **Me**, from **My businesses**, after you created or joined it, or when you start the app. Someone who runs a business with the overview switched on starts on the overview; without it, on the next activity the business has. A link you open comes first, and so does the page you left last on this device.
 - When your space has Events switched on, **Events** at the top right (the tray icon with a count) collects what happened and what awaits your decision; when the Calendar holds the alerts, use its **Alerts** view. **Scan a space code** and **Edit workspace** appear on the Reserve screen when you may use them.
 - On a wide window, the menu stays open as a sidebar. A narrow window or enlarged text uses the ☰ menu.
 - In the apps for phones and computers, [Navigation style](help:user.profile.settings.navigation) in Settings lets you choose the classic bottom bar with the round **Reserve** button. Swipe that bar down for a full-screen view; swipe up, or long-press the **Reserve** button, to bring it back. A browser always uses the menu.
@@ -449,7 +450,7 @@ You open the space and want to see first what needs you, then the figures you ma
 
 **Good to know**
 
-- A business without places opens on **Your business**: **Invoice a customer**, **Quotes**, **Customers**, **Invoices** and **Me**, each only when its feature is on and your role may use it.
+- In a business without places, the page begins with **Your business**: **Invoice a customer**, **Quotes**, **Customers**, **Invoices** and **Me**, each only when its feature is on and your role may use it.
 - You see only the figures your role may read. A figure that could not be read shows **Not available**, never zero.
 - **Active memberships** counts memberships, not people. **Overdue receivables** leaves out invoices with no proven due date or on hold and counts them apart. Both are today's figures: no history is kept.
 - **Customize** needs the right to read the workspace figures and the report designer.

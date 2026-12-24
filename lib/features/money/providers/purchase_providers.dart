@@ -3,7 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../application/purchase_commands.dart';
 import '../data/supabase_purchase_repository.dart';
-import '../domain/purchase.dart';
+import '../data/supabase_purchase_tax_repository.dart';
+import '../domain/purchase_tax_repository.dart';
 import 'credit_providers.dart';
 import 'recorded_purchases.dart';
 import 'supplier_providers.dart' show shownWithSuppliers;
@@ -19,6 +20,11 @@ final purchaseRepositoryProvider = Provider<PurchaseRepository>(
   (ref) => SupabasePurchaseRepository(ref.watch(moneyClientProvider)),
 );
 
+/// The tax of an approved bill, stated afterwards, and the bills a return leaves out.
+final purchaseTaxRepositoryProvider = Provider<PurchaseTaxRepository>(
+  (ref) => SupabasePurchaseTaxRepository(ref.watch(moneyClientProvider)),
+);
+
 /// Capturing a supplier bill or a member's receipt.
 final purchaseCommandProvider = Provider<PurchaseCommands>(
   (ref) => PurchaseCommands(ref.watch(purchaseRepositoryProvider)),
@@ -29,6 +35,7 @@ final purchasesProvider = FutureProvider.autoDispose
     .family<List<PurchaseSummary>, String>(
       (ref, workspaceId) =>
           ref.watch(purchaseRepositoryProvider).fetchPurchases(workspaceId),
+      name: 'purchasesProvider',
     );
 
 /// One document with its lines and evidence, as the pages show it: its supplier is invented while the app is filmed.
@@ -40,6 +47,7 @@ final purchaseDetailProvider = FutureProvider.autoDispose
         ref.watch(purchaseRepositoryProvider).fetchDetail(key.workspaceId, key.purchaseId),
         recordingPurchaseDetail,
       ),
+      name: 'purchaseDetailProvider',
     );
 
 /// What the space owes for approved purchases: a member's own claims, a

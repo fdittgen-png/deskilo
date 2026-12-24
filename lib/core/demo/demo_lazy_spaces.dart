@@ -4,6 +4,7 @@
 // What does it: the spaces beside the main one, the stores each keeps for the
 // session, and the seeding that makes a space's data the same whenever it is
 // built. The fixture delegates to one of these (`DemoFixture.london` ...).
+import 'data/demo_class_week.dart' show demoClassesAt;
 import 'data/money/demo_document_numbering.dart' show demoBeforeSeries;
 import 'data/money/demo_issuing.dart';
 import 'demo_dataset.dart';
@@ -223,6 +224,10 @@ class DemoLazySpaces {
         demoCustomerOrders(_home, key);
       };
     }
+    // its classes are on its own clock and step over its closed days
+    demoClassesAt(space.money, key.id,
+        zoneName: () => _home.workspaces.workspaces.where((w) => w.id == key.id).firstOrNull?.timezone,
+        closedDays: () => space.workspaces.closureDays.map((c) => c.day));
     // a draft bills the space's own rentals
     space.money.standaloneInvoiceCommands.rentals ??= () => demoRentalChargesMade(_home, key);
     return _issuingBusiness(space);

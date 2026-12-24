@@ -155,7 +155,8 @@ String _activityRoute(MainActivity activity, Set<WorkspacePermission> permission
 };
 
 /// #4866 — the person's own start page: the page of their first main activity, the one their menu and their bar lead
-/// with; with none, the first everyday page they hold ([landingFor]). A page closed to them lands here.
+/// with; with none, the first everyday page they hold ([landingFor]). A page closed to them lands here, and so does every way
+/// into the business that names no page (start_page.dart).
 String startPageFor(
   Set<WorkspaceFeature> features,
   Set<WorkspacePermission> permissions, {
@@ -165,5 +166,5 @@ String startPageFor(
     final route = _activityRoute(a, permissions);
     if (mayOpen(route, permissions)) return route;
   }
-  return landingFor(permissions);
+  return landingFor(permissions, features);
 }

@@ -111,8 +111,10 @@ bool featureKeepsExistingWork(WorkspaceFeature feature) =>
     ) ??
     false;
 
-/// #1851 — the explicit opt-in: switching ON an alpha or beta feature
-/// asks the owner to accept its limitations first. It reads maturity to
+/// The explicit opt-in: switching ON an alpha feature asks the owner to
+/// accept its limitations first. A beta feature carries its mark and asks
+/// nothing: nearly all are beta, and a question at each switch is a question
+/// nobody reads. It reads maturity to
 /// ASK, never to open anything: the stored flag the owner then writes is
 /// what every gate reads, and `effectiveFeatures` does not change.
 bool featureNeedsOptIn(
@@ -123,5 +125,5 @@ bool featureNeedsOptIn(
     feature,
     assessments: assessments,
   ).maturity;
-  return maturity == FeatureMaturity.alpha || maturity == FeatureMaturity.beta;
+  return maturity == FeatureMaturity.alpha;
 }

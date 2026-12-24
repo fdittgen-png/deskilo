@@ -51,6 +51,7 @@ PurchaseDetail demoDraftDetail(
     currency: draft is PurchaseBillDraft ? draft.currency ?? '' : '',
     grossCents: draft.lines.fold(0, (sum, l) => sum + l.grossCents),
     receivedOn: draft.originalDate,
+    originalDate: draft.originalDate,
     supplierId: draft is PurchaseBillDraft ? draft.supplierId : null,
     categoryId: filedUnder?.id ?? (draft is PurchaseBillDraft ? draft.categoryId : null),
   ),

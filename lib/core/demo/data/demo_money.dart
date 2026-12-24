@@ -71,6 +71,30 @@ const demoStudioClass = ServiceItem(
     session: ServiceSessionFacts(
         offeredAs: ServiceOffer.klass, usualCapacity: 12, roomKind: 'Studio', delivery: ServiceDelivery.onSite));
 
+/// The other classes the reference business offers, at what a place in them costs.
+const demoStudioClasses = [
+  ServiceItem(
+      id: 'demo-service-yoga-flow', workspaceId: 'ws-1', name: 'Yoga flow', priceCents: 1800, active: true,
+      durationMinutes: 60,
+      session: ServiceSessionFacts(
+          offeredAs: ServiceOffer.klass, usualCapacity: 12, roomKind: 'Studio', delivery: ServiceDelivery.onSite)),
+  ServiceItem(
+      id: 'demo-service-pilates', workspaceId: 'ws-1', name: 'Pilates', priceCents: 2200, active: true,
+      durationMinutes: 60,
+      session: ServiceSessionFacts(
+          offeredAs: ServiceOffer.klass, usualCapacity: 6, delivery: ServiceDelivery.onSite)),
+  ServiceItem(
+      id: 'demo-service-barre', workspaceId: 'ws-1', name: 'Barre', priceCents: 2000, active: true,
+      durationMinutes: 60,
+      session: ServiceSessionFacts(
+          offeredAs: ServiceOffer.klass, usualCapacity: 8, roomKind: 'Studio', delivery: ServiceDelivery.onSite)),
+  ServiceItem(
+      id: 'demo-service-stretching', workspaceId: 'ws-1', name: 'Stretching', priceCents: 1500, active: true,
+      durationMinutes: 60,
+      session: ServiceSessionFacts(
+          offeredAs: ServiceOffer.klass, usualCapacity: 8, roomKind: 'Studio', delivery: ServiceDelivery.onSite)),
+];
+
 /// #3637 -- the reference business's appointment: a massage of an hour in a cabin, a quarter of an hour
 /// kept after it to tidy up, offered every half hour, a quarter of its price asked as a deposit.
 const demoStudioMassageId = 'demo-service-massage';
@@ -84,6 +108,21 @@ const demoStudioMassage = ServiceItem(
 const demoStudioYogaFlowId = 'demo-studio-yoga-flow';
 const demoStudioPilatesMatId = 'demo-studio-pilates-mat';
 const demoBrightonClasses = [
+  // joined on request, at the price of a workshop
+  ServiceItem(
+    id: 'demo-service-advanced-inversions',
+    workspaceId: demoStudioSpaceId,
+    name: 'Advanced inversions',
+    priceCents: 2500,
+    active: true,
+    durationMinutes: 60,
+    session: ServiceSessionFacts(
+      offeredAs: ServiceOffer.klass,
+      usualCapacity: 6,
+      roomKind: 'Studio',
+      delivery: ServiceDelivery.onSite,
+    ),
+  ),
   ServiceItem(
     id: demoStudioYogaFlowId,
     workspaceId: demoStudioSpaceId,
@@ -218,6 +257,12 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
 
   /// #2357 — the basis the fake prepares on (the server reads the space's).
   VatTaxPointBasis vatReturnBasis = VatTaxPointBasis.invoiceDate;
+  /// The periods whose return is filed.
+  List<VatPeriodLock> get filedPeriods => vatPeriodLocksOf(vatDeclarations);
+
+  /// The input VAT of the space's expenses and bills, for the return; none until its purchases are joined.
+  Iterable<VatInputAmount> Function() inputVat = () => const [];
+
   /// #2357 (0406) — what each filed return declared (`vat_return_entries`).
   final List<VatDeclaredAmount> vatDeclared = [];
 

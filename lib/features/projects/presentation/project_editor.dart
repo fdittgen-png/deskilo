@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/time/business_calendar.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/form_kit.dart';
@@ -49,6 +50,7 @@ Future<bool> openProjectEditor(
   });
 }
 
+/// Files what [editor] holds. Null once it is filed and the page reads the new book; else what to say in the form.
 Future<String?> _file(WidgetRef ref, ProjectEditorState editor) async {
   final l10n = ref.context.l10n;
   final r = editor.request;
@@ -56,9 +58,10 @@ Future<String?> _file(WidgetRef ref, ProjectEditorState editor) async {
     return l10n.projectsChangeRefused;
   }
   final repo = ref.read(projectActionsProvider);
-  final problem = await guardSave(
+  return guardSave(
     domain: 'projects',
     message: 'project ${r.kind.wire} save failed',
+    saves: SavedTables(ref, [if (r.kind == ProjectKind.project) 'freelance_projects' else 'project_entries']),
     problem: (e) => switch (entriesOutsideProject(e)) {
       final n? => l10n.projectsEntriesOutside(n),
       null => l10n.projectsChangeRefused,
@@ -69,10 +72,9 @@ Future<String?> _file(WidgetRef ref, ProjectEditorState editor) async {
             editor.entryDraft(),
             converting: r.event != null,
           )
-        : r.project == null
-        ? repo.create(r.workspaceId, editor.projectDraft())
-        : repo.update(r.workspaceId, editor.projectDraft()),
+        : switch (r.project) {
+            final opened? => repo.update(r.workspaceId, editor.projectDraft(), opened: opened),
+            null => repo.create(r.workspaceId, editor.projectDraft()),
+          },
   );
-  if (problem == null) ref.invalidate(projectBookProvider(r.workspaceId));
-  return problem;
 }

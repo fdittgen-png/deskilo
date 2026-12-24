@@ -2,8 +2,7 @@
 //
 // #3549/#3550 — the kind chooser: the proposal is shown per kind, Cancel
 // writes nothing, Save writes the kind and the confirmed features through
-// the feature-write path, and a feature that is not yet stable is written
-// only when ticked.
+// the feature-write path with every box ticked, less what the owner unticks.
 import 'dart:convert';
 import 'dart:io';
 
@@ -13,8 +12,6 @@ import 'package:deskilo/features/plan/domain/level.dart';
 import 'package:deskilo/features/plan/providers/floor_plan_providers.dart';
 import 'package:deskilo/features/workspace/domain/business_kind.dart';
 import 'package:deskilo/features/workspace/domain/business_profile.dart';
-import 'package:deskilo/features/workspace/domain/feature_operation.dart';
-import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/business_kind_sheet.dart';
 import 'package:deskilo/features/workspace/providers/business_kind_providers.dart';
@@ -33,6 +30,9 @@ class _Kinds implements BusinessKindRepository {
   /// #4168 — set to move the freelancer's profile after the owner opened the sheet.
   int freelancerVersion = 1;
 
+  /// The profile of the shop.
+  Map<String, bool> shop = _shop;
+
   /// #3730 — kinds a newer server offers beside the known ones.
   final extra = <BusinessKind>[];
 
@@ -49,7 +49,7 @@ class _Kinds implements BusinessKindRepository {
       profileVersion: freelancerVersion,
       profileDigest: 'v$freelancerVersion',
     ),
-    const BusinessKind(code: 'shop', sortOrder: 47, profile: _shop),
+    BusinessKind(code: 'shop', sortOrder: 47, profile: shop),
     const BusinessKind(code: 'service', sortOrder: 50, profile: _noPlaces),
     ...extra,
   ];
@@ -68,6 +68,7 @@ class _Kinds implements BusinessKindRepository {
     required ReviewedKind reviewed,
     required Map<String, bool> flags,
     required Map<String, bool> expected,
+    String? shopType,
   }) => throw const BusinessKindApplyUnsupported();
 }
 
@@ -116,12 +117,17 @@ Future<(_Kinds, FakeWorkspaceRepository)> _open(
   FakeSettingsRepository? settings,
   List<BusinessKind> extra = const [],
   int floors = 0,
+  Size size = const Size(900, 3000),
+  String? country,
+  Map<String, bool>? shop,
 }) async {
-  tester.view.physicalSize = const Size(900, 3000);
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final kinds = _Kinds()..extra.addAll(extra);
-  final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: flags);
+  final kinds = _Kinds()
+    ..extra.addAll(extra)
+    ..shop = shop ?? _shop;
+  final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: flags, countryCode: country ?? 'DE');
   await pumpApp(
     tester,
     const Scaffold(body: BusinessKindTile()),
@@ -153,13 +159,6 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await tester.pumpAndSettle();
 }
 
-/// The features a kind without places switches on that ask for consent.
-final _consent = [
-  for (final key in const ['invoicing', 'onlinePayments', 'services'])
-    if (featureNeedsOptIn(WorkspaceFeature.values.byName(key)))
-      WorkspaceFeature.values.byName(key),
-];
-
 void main() {
   testWidgets('the current kind proposes nothing; another kind says what '
       'switches on and off', (tester) async {
@@ -168,20 +167,20 @@ void main() {
       find.byKey(const ValueKey('business-kind-no-change')),
       findsOneWidget,
     );
-    expect(
-      find.byKey(const ValueKey('business-kind-no-booking-yet')),
-      findsNothing,
-    );
-
     await _tap(tester, 'business-kind-practice');
     expect(find.byKey(const ValueKey('business-kind-no-change')), findsNothing);
     expect(find.byKey(const ValueKey('business-kind-off')), findsOneWidget);
-    expect(find.textContaining('everything about places'), findsOneWidget);
-    // A kind without places says what this version does not do yet.
-    expect(
-      find.byKey(const ValueKey('business-kind-no-booking-yet')),
-      findsOneWidget,
-    );
+    expect(find.byKey(const ValueKey('business-kind-off-placeBooking')), findsOneWidget);
+    expect(find.textContaining('not part of this version'), findsNothing);
+    expect(find.text('These functions are in beta: tell us when something is wrong.'), findsOneWidget);
+  });
+
+  testWidgets('a shop saved without touching a box has its stock', (tester) async {
+    final (kinds, workspace) = await _open(tester);
+    await _tap(tester, 'business-kind-shop');
+    await _tap(tester, 'business-kind-save');
+    expect(kinds.writes.single.$1, 'shop');
+    expect(workspace.flagWrites.last['stockManagement'], isTrue);
   });
 
   testWidgets('Cancel writes nothing', (tester) async {
@@ -194,8 +193,8 @@ void main() {
     expect(workspace.flagWrites.length, before);
   });
 
-  testWidgets('Save writes the kind and switches the places off; a feature '
-      'that asks for consent is left out unless ticked', (tester) async {
+  testWidgets('one yes writes the kind, switches the places off and '
+      'what the kind needs on', (tester) async {
     final (kinds, workspace) = await _open(
       tester,
       flags: const {'invoicing': false, 'onlinePayments': false},
@@ -209,42 +208,106 @@ void main() {
     expect(find.byKey(const ValueKey('form-sheet-error')), findsNothing);
     final written = workspace.flagWrites.last;
     expect(written['placeBooking'], isFalse);
-    expect(
-      _consent,
-      isNotEmpty,
-      reason: 'the proposal names a feature in beta',
-    );
-    for (final f in _consent) {
-      expect(
-        written.containsKey(f.dbKey),
-        isFalse,
-        reason: '${f.name} unticked',
-      );
-    }
+    expect((written['invoicing'], written['onlinePayments']), (true, true));
   });
 
-  testWidgets('a feature that asks for consent is written only when '
-      'ticked', (tester) async {
-    // A space without invoicing yet: the kind proposes it.
-    final (_, workspace) = await _open(
-      tester,
-      flags: const {'invoicing': false, 'onlinePayments': false},
-    );
-    await _tap(tester, 'business-kind-practice');
-    final boxes = find.byWidgetPredicate(
-      (w) =>
-          w.key is ValueKey<String> &&
-          (w.key! as ValueKey<String>).value.startsWith(
-            'business-kind-consent-',
-          ),
-    );
-    expect(boxes, findsWidgets, reason: 'the proposal names a feature in beta');
-    final key = (tester.widget(boxes.first).key! as ValueKey<String>).value;
-    final feature = key.substring('business-kind-consent-'.length);
-    await _tap(tester, key);
+  testWidgets('an unticked function stays off, and names what falls with it', (tester) async {
+    final (_, workspace) = await _open(tester);
+    await _tap(tester, 'business-kind-shop');
+    await _tap(tester, 'business-kind-on-stockManagement');
+    expect(tester.widget<CheckboxListTile>(find.byKey(const ValueKey('business-kind-on-stockLots'))).value, isFalse);
+    expect(find.textContaining('Not switched on without Stock'), findsOneWidget);
     await _tap(tester, 'business-kind-save');
-    expect(workspace.flagWrites.last[feature], isTrue);
+    expect(workspace.flagWrites.last.keys.where((k) => k.startsWith('stock')), isEmpty);
+    expect(workspace.flagWrites.last['placeBooking'], isFalse, reason: 'the rest is as proposed');
   });
+
+  testWidgets('ticking a function ticks what it needs', (tester) async {
+    final (_, workspace) = await _open(tester);
+    await _tap(tester, 'business-kind-shop');
+    await _tap(tester, 'business-kind-on-stockManagement');
+    await _tap(tester, 'business-kind-on-stockLots');
+    expect(find.textContaining('Ticked as well'), findsOneWidget);
+    await _tap(tester, 'business-kind-save');
+    expect((workspace.flagWrites.last['stockManagement'], workspace.flagWrites.last['stockLots']), (true, true));
+    expect(workspace.flagWrites.last.containsKey('stockReorder'), isFalse);
+  });
+
+  testWidgets('a shop that becomes a studio is told what stays on', (tester) async {
+    await _open(tester, flags: const {'placeBooking': false, 'stockManagement': true, 'supplyExpenses': true});
+    await _tap(tester, 'business-kind-studio');
+    final stays = find.byKey(const ValueKey('business-kind-stays-on'));
+    expect(find.descendant(of: stays, matching: find.textContaining('Stock')), findsOneWidget);
+    expect(find.descendant(of: stays, matching: find.byType(Checkbox)), findsNothing, reason: 'names only');
+  });
+
+  testWidgets('a country without a till is told so, and the till is not written', (tester) async {
+    final (_, workspace) = await _open(tester, country: 'PT', shop: const {..._shop, 'counterReceipts': true});
+    await _tap(tester, 'business-kind-shop');
+    expect(find.text('There is no till for Portugal yet.'), findsOneWidget);
+    await _tap(tester, 'business-kind-save');
+    expect(workspace.flagWrites.last.containsKey('counterReceipts'), isFalse);
+  });
+
+  testWidgets('Italy is told that its invoices wait, and what works, by the functions of the kind', (tester) async {
+    await _open(tester, country: 'IT');
+    await _tap(tester, 'business-kind-shop');
+    final note = find.byKey(const ValueKey('business-kind-no-channel'));
+    expect(tester.widget<Text>(note).data, contains('Invoices wait until this app can use the national channel of Italy.'));
+    expect(tester.widget<Text>(note).data, contains('Stock'));
+    await _tap(tester, 'business-kind-studio');
+    expect(tester.widget<Text>(note).data, isNot(contains('Stock')), reason: 'a studio gets no stock');
+    expect(tester.widget<Text>(note).data, contains(' work'));
+  });
+
+  testWidgets('a screen reader hears which kind is chosen, in a group with a name', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await _open(tester);
+    await _tap(tester, 'business-kind-salon');
+    expect(find.bySemanticsLabel('What kind of business is it?'), findsWidgets);
+    Matcher radio({required bool chosen}) =>
+        isSemantics(isInMutuallyExclusiveGroup: true, hasCheckedState: true, isChecked: chosen);
+    expect(tester.getSemantics(find.byKey(const ValueKey('business-kind-salon'))), radio(chosen: true));
+    expect(tester.getSemantics(find.byKey(const ValueKey('business-kind-shop'))), radio(chosen: false));
+    semantics.dispose();
+  });
+
+  for (final (width, columns) in [(390.0, false), (768.0, true), (1440.0, true)]) {
+    testWidgets('at ${width.toInt()} px the button stays in view, ${columns ? 'the lists in two columns' : 'the task a page'}',
+        (tester) async {
+      await _open(tester, size: Size(width, 900), flags: const {'multiSite': false});
+      await _tap(tester, 'business-kind-shop');
+      expect(find.byKey(const ValueKey('business-kind-columns')), columns ? findsOneWidget : findsNothing);
+      expect(find.byKey(ValueKey(columns ? 'task-side-panel' : 'task-page')), findsOneWidget);
+      final button = tester.getRect(find.byKey(const ValueKey('business-kind-save')));
+      expect(button.bottom, lessThanOrEqualTo(900));
+      expect(button.top, greaterThan(800), reason: 'fixed at the bottom');
+      expect(button.height, greaterThanOrEqualTo(48));
+      if (!columns) expect(tester.getSize(find.byKey(const ValueKey('task-page'))), Size(width, 900));
+    });
+
+    testWidgets('at ${width.toInt()} px with text at 200 % nothing is cut', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final (kinds, _) = await _open(tester, size: Size(width, 900));
+      await _tap(tester, 'business-kind-shop');
+      expect(tester.takeException(), isNull);
+      await _tap(tester, 'business-kind-save');
+      expect(kinds.writes.single.$1, 'shop');
+    });
+  }
+
+  for (final width in [390.0, 1440.0]) {
+    testWidgets('at ${width.toInt()} px every control of the sheet is large enough for a finger', (tester) async {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await _open(tester);
+      await tester.tap(find.byKey(const ValueKey('business-kind-shop')));
+      await tester.pumpAndSettle();
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    });
+  }
 
   testWidgets('Freelancer is offered between Salon and Service; it switches '
       'the places off and saves as its own kind', (tester) async {
@@ -252,7 +315,6 @@ void main() {
     expect(find.byKey(const ValueKey('business-kind-freelancer')), findsOneWidget);
     await _tap(tester, 'business-kind-freelancer');
     expect(find.byKey(const ValueKey('business-kind-off')), findsOneWidget);
-    expect(find.byKey(const ValueKey('business-kind-no-booking-yet')), findsOneWidget);
     await _tap(tester, 'business-kind-save');
     expect(kinds.writes.single.$1, 'freelancer');
     expect(workspace.flagWrites.last['placeBooking'], isFalse);
@@ -272,8 +334,6 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Bakery').last);
     await tester.pumpAndSettle();
-    // the stock asks for consent: the owner ticks it, and it is written
-    await _tap(tester, 'business-kind-consent-stockManagement');
     await _tap(tester, 'business-kind-save');
     expect(kinds.writes.single.$1, 'shop');
     expect(workspace.flagWrites.last['stockManagement'], isTrue, reason: 'the shop proposes the stock');

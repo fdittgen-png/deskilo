@@ -47,8 +47,9 @@ void main() {
       (r) => r.id == 'demo-room-studio',
     );
     expect(ines.serviceIds, contains(demoStudioClassId));
-    expect(reference, hasLength(3));
-    for (final e in reference) {
+    final yoga = [for (final e in reference) if (e.serviceId == demoStudioClassId) e];
+    expect(yoga, hasLength(3));
+    for (final e in yoga) {
       expect(e.serviceId, demoStudioClassId);
       expect(e.practitionerId, ines.id);
       expect(e.roomId, studio.id);
@@ -77,7 +78,7 @@ void main() {
         location: () => tz.UTC,
         entries: demoSessionTimetable(today),
       );
-      final entries = await repo.entries('ws-1');
+      final entries = [for (final e in await repo.entries('ws-1')) if (e.serviceId == demoStudioClassId) e];
       expect(entries.map((e) => (e.weekday, e.startMinute)), [
         (2, 9 * 60 + 30),
         (2, 11 * 60),
@@ -108,23 +109,23 @@ void main() {
       expect(row.featureFlags[WorkspaceFeature.placeBooking.dbKey], isFalse);
     });
 
-    test('its classes are Yoga Flow and Pilates Mat, offered as classes in its own money, beside its two appointments',
+    test('its classes are Yoga Flow, Pilates Mat and Advanced inversions, offered as classes in its own money, beside its two appointments',
         () async {
       final services = await fixture.space(DemoSpaceKey.studio).money.commercialTerms.fetchServices(demoStudioSpaceId);
       final classes = {for (final s in services) if (s.session.offeredAs == ServiceOffer.klass) s.id};
-      expect(classes, {demoStudioYogaFlowId, demoStudioPilatesMatId});
+      expect(classes, {demoStudioYogaFlowId, demoStudioPilatesMatId, 'demo-service-advanced-inversions'});
       // #5348 -- the massage and the private lesson the desk hands from one practitioner to another
       // and what the rooms practitioners hire are invoiced as, which nobody books, and the course, booked whole
       expect({for (final s in services) s.id}.difference(classes),
           {demoBrightonDeepTissueId, demoBrightonPrivateLessonId, demoBrightonRoomHire.id, demoBrightonCourse.id});
     });
 
-    test('its week is five classes and an evening of its course with Dalia in Studio A, within her hours: 60 places', () {
+    test('its week is six classes and an evening of its course with Dalia in Studio A, within her hours: 66 places', () {
       final dalia = demoSessionPractitioners[demoStudioSpaceId]!.singleWhere((p) => p.id == 'demo-studio-dalia');
       final room = demoSessionRooms[demoStudioSpaceId]!.singleWhere((r) => r.kind == 'Studio');
-      expect(studio, hasLength(6));
-      expect(studio.fold<int>(0, (sum, e) => sum + e.capacity), 60);
-      expect(studio.map((e) => e.weekday).toSet(), {1, 2, 3, 4, 5});
+      expect(studio, hasLength(7));
+      expect(studio.fold<int>(0, (sum, e) => sum + e.capacity), 66);
+      expect(studio.map((e) => e.weekday).toSet(), {1, 2, 3, 4, 5, 6});
       for (final e in studio) {
         expect((e.practitionerId, e.roomId), (dalia.id, room.id));
         expect(dalia.serviceIds, contains(e.serviceId));
@@ -141,7 +142,8 @@ void main() {
 
     test('one Friday class runs on the Saturday morning, within her hours', () {
       final changes = demoSessionDateChanges(today);
-      expect(changes, hasLength(1));
+      // and one class of the reference business is called off
+      expect(changes, hasLength(2));
       final friday = studio.singleWhere((e) => e.weekday == DateTime.friday);
       final moved = changes[friday.id]!.entries.single;
       expect(moved.key.weekday, DateTime.friday);

@@ -8993,15 +8993,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Par exemple : vos factures portent la TVA et vous déposez des déclarations de TVA.';
 
   @override
-  String businessKindAndMore(String list, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$list et $count autres',
-      one: '$list et $count autre',
-    );
-    return '$_temp0';
+  String get businessKindBetaOnce =>
+      'Ces fonctions sont en bêta : dites-nous quand quelque chose ne va pas.';
+
+  @override
+  String businessKindBrings(String feature, String features) {
+    return 'Coché aussi, car $feature en a besoin : $features';
   }
+
+  @override
+  String get businessKindComesOn => 'S’active';
 
   @override
   String get businessKindConsentLater =>
@@ -9039,12 +9040,30 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cours et ateliers : yoga, danse, musique, art.';
 
   @override
+  String businessKindFallsWith(String feature, String features) {
+    return 'Pas activé sans $feature : $features';
+  }
+
+  @override
   String get businessKindFlagsMoved =>
       'Rien n’a été enregistré : les fonctions ont changé depuis que vous avez ouvert ceci. Revoyez le choix et confirmez-le.';
 
   @override
+  String get businessKindGoesOff => 'Se désactive';
+
+  @override
+  String businessKindGoesWith(String feature, String features) {
+    return 'Se désactive avec $feature : $features';
+  }
+
+  @override
   String get businessKindHidesNeverDeletes =>
       'Désactiver une fonction la masque ; rien n\'est supprimé, et la réactiver la montre telle qu\'elle était.';
+
+  @override
+  String businessKindInvoicesWait(String country) {
+    return 'Les factures attendent que cette application puisse utiliser le canal national ($country).';
+  }
 
   @override
   String businessKindKeepPlaces(int floors) {
@@ -9057,6 +9076,11 @@ class AppLocalizationsFr extends AppLocalizations {
           'Garder la réservation de places : $floors étage et ses réservations restent tels quels',
     );
     return '$_temp0';
+  }
+
+  @override
+  String businessKindListAnd(String list, String last) {
+    return '$list et $last';
   }
 
   @override
@@ -9084,23 +9108,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get businessKindNameStudio => 'Studio';
 
   @override
-  String get businessKindNoBookingYet =>
-      'La réservation de cours et de rendez-vous ne fait pas partie de cette version. Aujourd’hui, vous avez : vos prestations avec leurs prix, les factures, le paiement en ligne, les messages et votre page publique.';
-
-  @override
   String get businessKindNoChange => 'Les fonctions restent telles quelles.';
 
   @override
-  String businessKindPlacesOff(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'tout ce qui concerne les places — sièges, plan, borne, salles ($count fonctions)',
-      one:
-          'tout ce qui concerne les places — sièges, plan, borne, salles ($count fonction)',
-    );
-    return '$_temp0';
+  String businessKindNoTill(String country) {
+    return 'Il n’y a pas encore de caisse pour ce pays : $country.';
   }
 
   @override
@@ -9112,20 +9124,34 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le genre a été enregistré, mais ses fonctions n\'ont pas été modifiées : elles ont changé entre-temps. Revoyez-les dans Fonctions.';
 
   @override
-  String get businessKindShowAll => 'Tout afficher';
+  String get businessKindShopTypeNotSaved =>
+      'Le type d’activité est enregistré. Le type de commerce ne l’est pas : votre serveur est plus ancien que cette application. Choisissez-le de nouveau quand le serveur sera à jour.';
 
   @override
-  String businessKindSwitchesOff(String features) {
-    return 'Désactive : $features';
-  }
+  String get businessKindStaysOn => 'Reste activé';
 
   @override
-  String businessKindSwitchesOn(String features) {
-    return 'Active : $features';
+  String businessKindStaysWith(String feature, String features) {
+    return 'Reste activé avec $feature : $features';
   }
 
   @override
   String get businessKindTitle => 'Quel genre d’activité est-ce ?';
+
+  @override
+  String get businessKindUse => 'Utiliser cela';
+
+  @override
+  String businessKindWorksHere(int count, String features) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Fonctionnent ici : $features.',
+      one: 'Fonctionne ici : $features.',
+      zero: 'Rien ne fonctionne encore ici.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get businessLinkAlreadyDecided =>
@@ -16635,6 +16661,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String eventPurchaseTaxQualified(String actor, String reference) {
+    return '$actor a indiqué la TVA de la facture $reference';
+  }
+
+  @override
   String eventQuotaRequested(String actor, int halfDays, String period) {
     String _temp0 = intl.Intl.pluralLogic(
       halfDays,
@@ -16992,6 +17023,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Incident de confidentialité';
+
+  @override
+  String get eventTypePurchaseTaxQualified => 'TVA de la facture indiquée';
 
   @override
   String get eventTypeQuota => 'Demi-journées supplémentaires';
@@ -19943,6 +19977,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featuresTitle => 'Fonctionnalités';
 
   @override
+  String get featuresTogetherFind => 'Chercher une fonction';
+
+  @override
+  String get featuresTogetherIntro =>
+      'Cochez les fonctions souhaitées. Ce dont elles ont besoin s’active avec elles.';
+
+  @override
+  String get featuresTogetherNone =>
+      'Toutes les fonctions que cette activité peut utiliser sont activées.';
+
+  @override
+  String get featuresTogetherTitle => 'Activer ensemble';
+
+  @override
   String get featuresViewProcesses => 'Processus';
 
   @override
@@ -21450,6 +21498,21 @@ class AppLocalizationsFr extends AppLocalizations {
       'choisissez une place sur le plan ou dans la liste';
 
   @override
+  String get guideAdviceAdd => 'Ajouter un conseil';
+
+  @override
+  String get guideAdviceDelete => 'Supprimer le conseil';
+
+  @override
+  String get guideAdviceDeleted => 'Conseil supprimé.';
+
+  @override
+  String get guideAdviceEdit => 'Modifier le conseil';
+
+  @override
+  String get guideAdviceTitle => 'En cas de refus';
+
+  @override
   String get guideBookingRefusedRecovery =>
       'La réservation a été refusée (place prise ou règle). Choisissez une autre place ou période, puis confirmez à nouveau.';
 
@@ -21459,6 +21522,63 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get guideBuiltinBookingIntro =>
       'Ce guide montre comment réserver une place : choisissez le jour et la période, une place, puis confirmez. Rien n\'est réservé avant votre confirmation.';
+
+  @override
+  String get guideDraftContinue => 'Continuer la modification';
+
+  @override
+  String guideDraftOpen(String name) {
+    return 'Pas encore enregistré : $name';
+  }
+
+  @override
+  String get guideEditAddNote => 'Ajouter une note en dessous';
+
+  @override
+  String get guideEditDelete => 'Supprimer l’étape';
+
+  @override
+  String get guideEditDeleted => 'Étape supprimée.';
+
+  @override
+  String guideEditFull(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max étapes',
+      one: '$max étape',
+    );
+    return 'Un guide contient au plus $_temp0. Supprimez-en d’abord une.';
+  }
+
+  @override
+  String get guideEditJoin => 'Réunir avec l’étape suivante';
+
+  @override
+  String get guideEditJoined => 'Étapes réunies.';
+
+  @override
+  String get guideEditMoveDown => 'Descendre';
+
+  @override
+  String get guideEditMoveUp => 'Monter';
+
+  @override
+  String get guideEditMoved => 'Étape déplacée.';
+
+  @override
+  String get guideEditNoteAdded => 'Note ajoutée.';
+
+  @override
+  String guideEditTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max caractères',
+      one: '$max caractère',
+    );
+    return 'Ensemble, les textes dépassent $_temp0. Raccourcissez d’abord l’une des étapes.';
+  }
 
   @override
   String get guideHostBack => 'Retour';
@@ -21659,11 +21779,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get guideHostTitle => 'Tâche guidée';
 
   @override
+  String get guideHostTwice =>
+      'Cet élément figure plusieurs fois sur la page. Choisissez celui que vous voulez.';
+
+  @override
   String get guideHostUncertain =>
       'La réponse n\'est pas arrivée. Vérifiez si l\'action a eu lieu avant de réessayer.';
 
   @override
   String get guideHostWaiting => 'En attente du résultat…';
+
+  @override
+  String get guidePageUnnamed => 'une autre page';
 
   @override
   String guideRecordKind(String kind) {
@@ -21697,6 +21824,24 @@ class AppLocalizationsFr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String guideSecondBody(String running) {
+    return '« $running » n’est pas terminé. Quel guide continue ?';
+  }
+
+  @override
+  String guideSecondKeep(String name) {
+    return 'Continuer « $name »';
+  }
+
+  @override
+  String guideSecondStart(String name) {
+    return 'Lancer « $name »';
+  }
+
+  @override
+  String get guideSecondTitle => 'Un autre guide est en cours';
 
   @override
   String get guideStart => 'Lancer le guide';
@@ -37447,8 +37592,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get preferencesWorkspaceOnly => 'Uniquement pour cet espace';
 
   @override
-  String get priceGrossHint =>
-      'Prix TTC — ce que paie le membre ; la TVA en fait partie.';
+  String get priceGrossHint => 'Prix, TVA comprise';
 
   @override
   String priceUnitDays(int count) {
@@ -47213,6 +47357,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les membres ne sont pas prévenus : les avis sont désactivés.';
 
   @override
+  String get sessionPlannerBookedNotNotifiedClients =>
+      'Les clients ne sont pas prévenus : les avis sont désactivés.';
+
+  @override
   String get sessionPlannerBookedQuestion =>
       'Quelqu’un a réservé ce cours. Que devient sa réservation ?';
 
@@ -48886,7 +49034,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintBusinessShopType =>
-      'Épicerie, boulangerie, boucherie, fleuriste ou supérette. Cela change les mots et les exemples de l’application, jamais ce qu’elle fait.';
+      'Épicerie, boulangerie, boucherie, fleuriste, supérette, commerce de gros ou autre commerce. Cela change les mots et les exemples de l’application, jamais ce qu’elle fait.';
 
   @override
   String get settingHintCalendarRangeDays =>
@@ -52755,6 +52903,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shopTypeGrocery => 'Épicerie';
 
   @override
+  String get shopTypeOther => 'Autre commerce';
+
+  @override
+  String get shopTypeWholesale => 'Commerce de gros';
+
+  @override
   String get shortcutClose => 'Fermer';
 
   @override
@@ -52927,6 +53081,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'claimPaid': 'Propre remboursement payé',
       'paymentReversed': 'Paiement de son propre remboursement annulé',
       'billPaid': 'Facture payée',
+      'billTaxStated': 'TVA de la facture indiquée',
       'requestAccepted': 'Propre demande acceptée',
       'requestDeclined': 'Propre demande refusée',
       'other': 'Décidé',
@@ -58944,6 +59099,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get taskWizardGuideName => 'Nom du guide';
 
   @override
+  String get taskWizardGuideNotDeleted => 'Le guide n’a pas pu être supprimé.';
+
+  @override
   String get taskWizardGuideNotSaved => 'Le guide n\'a pas pu être conservé.';
 
   @override
@@ -58979,6 +59137,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get taskWizardUnavailable =>
       'L\'enregistreur de tâches est désactivé dans cet espace : les guides peuvent être lus et modifiés ici, mais pas suivis.';
+
+  @override
+  String get taskWizardUnreadableGuide => 'Un guide illisible';
+
+  @override
+  String get taskWizardUnreadableGuideBody =>
+      'Une version plus récente de l’application pourra peut-être le lire. Une fois supprimé, il ne peut pas être récupéré.';
+
+  @override
+  String get taskWizardUnreadableGuideHint =>
+      'Il vient peut-être d’une version plus récente de l’application. Il reste jusqu’à ce que vous le supprimiez.';
 
   @override
   String taskWorkbenchAccepted(int megabytes) {

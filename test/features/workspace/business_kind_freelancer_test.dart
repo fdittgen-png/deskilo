@@ -46,6 +46,7 @@ class _Kinds implements BusinessKindRepository {
     required ReviewedKind reviewed,
     required Map<String, bool> flags,
     required Map<String, bool> expected,
+    String? shopType,
   }) async {
     final answer = applied;
     if (answer == null) throw const BusinessKindApplyUnsupported();
@@ -133,7 +134,6 @@ void main() {
     final reviewed = _freelancer();
     final outcome = await commands.save(
       'ws-1',
-      kind: 'freelancer',
       moreKinds: const [],
       flags: const {},
       raw: const {},
@@ -148,7 +148,6 @@ void main() {
     await expectLater(
       commands.save(
         'ws-1',
-        kind: 'freelancer',
         moreKinds: const [],
         flags: const {'invoicing': true},
         raw: const {},
@@ -168,7 +167,6 @@ void main() {
     final kinds = _Kinds([_freelancer()]);
     final outcome = await BusinessKindCommands(kinds, workspace, FakeSettingsRepository(const [])).save(
       'ws-1',
-      kind: 'freelancer',
       moreKinds: const [],
       flags: const {'invoicing': true},
       // planned on a set that no longer matches the stored flags
@@ -188,7 +186,6 @@ void main() {
     final commands = BusinessKindCommands(kinds, workspace, FakeSettingsRepository(const []));
     Future<BusinessKindOutcome> save() => commands.save(
       'ws-1',
-      kind: 'freelancer',
       moreKinds: const [],
       flags: const {'invoicing': true},
       raw: const {},

@@ -27,10 +27,12 @@ import '../../domain/task_recording_codec.dart';
 import '../../export/docx_export.dart';
 import '../../package/task_package.dart';
 import '../../providers/recorder_providers.dart';
+import '../../providers/recording_left_out.dart';
 import '../recorder_labels.dart';
 import '../recorder_target_vocabulary.dart';
 import '../recording_export.dart';
 import '../widgets/recording_steps_view.dart';
+import 'task_wizard/task_wizard_add_guide.dart' show makeGuide;
 
 class RecordingReviewScreen extends ConsumerStatefulWidget {
   const RecordingReviewScreen({super.key, required this.stored});
@@ -43,7 +45,9 @@ class RecordingReviewScreen extends ConsumerStatefulWidget {
 }
 
 class _RecordingReviewScreenState extends ConsumerState<RecordingReviewScreen> {
-  final Set<int> _leftOut = {};
+  late final Set<int> _leftOut = {
+    ...?ref.read(recordingLeftOutProvider)[widget.stored.id],
+  };
 
   TaskRecording? get _source => widget.stored.recording;
 
@@ -61,6 +65,7 @@ class _RecordingReviewScreenState extends ConsumerState<RecordingReviewScreen> {
     } else {
       _leftOut.addAll(group);
     }
+    ref.read(recordingLeftOutProvider.notifier).set(widget.stored.id, _leftOut);
   });
 
   Future<void> _save({bool package = false}) async {
@@ -199,6 +204,13 @@ class _RecordingReviewScreenState extends ConsumerState<RecordingReviewScreen> {
                   ],
                 ),
                 const SizedBox(height: AppSpacing.md),
+                FilledButton.icon(
+                  key: const ValueKey('task-recording-make-guide'),
+                  onPressed: () => makeGuide(context, ref, widget.stored),
+                  icon: const Icon(Icons.route_outlined),
+                  label: Text(l10n.taskWizardMakeGuide),
+                ),
+                const SizedBox(height: AppSpacing.sm),
                 FilledButton.icon(
                   key: const ValueKey('task-recording-export'),
                   onPressed: _save,

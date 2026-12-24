@@ -343,17 +343,18 @@ class _AppFormSheetState extends State<AppFormSheet> {
     final media = MediaQuery.of(context);
     // A long task is a page: its bar names it, its scaffold clears the keyboard.
     final page = LongTaskLayout.maybeOf(context);
+    final fills = page != null || TaskFills.of(context);
     // The keyboard when it is up, otherwise the system navigation bar.
     final bottom = page != null ? 0.0 : media.viewInsets.bottom > 0
         ? media.viewInsets.bottom : media.viewPadding.bottom;
     return Padding(
       padding: EdgeInsets.only(bottom: bottom),
       child: Column(
-        mainAxisSize: page != null ? MainAxisSize.max : MainAxisSize.min,
+        mainAxisSize: fills ? MainAxisSize.max : MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Flexible(
-            fit: page != null ? FlexFit.tight : FlexFit.loose,
+            fit: fills ? FlexFit.tight : FlexFit.loose,
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.xl,

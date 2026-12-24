@@ -16,10 +16,10 @@ select is((select profile_digest from public.business_kinds where code = 'shop')
   'the digest is the sha256 of the profile');
 select is((select count(*)::int from public.business_kinds where profile_digest = ''), 0, 'every kind has a digest');
 
-select is((select default_value from public.setting_definitions where key = 'business.shop_type'), '"grocery"'::jsonb,
-  'the type of shop is a grocery until the owner chooses');
+select is((select default_value from public.setting_definitions where key = 'business.shop_type'), '"other"'::jsonb,
+  'the type of shop is another shop until the owner chooses');
 select is((select choices from public.setting_definitions where key = 'business.shop_type'),
-  '["grocery","bakery","butcher","florist","corner_shop"]'::jsonb, 'with the five types');
+  '["grocery","bakery","butcher","florist","corner_shop","wholesale","other"]'::jsonb, 'with the seven types');
 select is((select default_value from public.setting_definitions where key = 'stock.weighed_goods'), 'false'::jsonb,
   'goods are counted in pieces until the owner says they are weighed');
 select ok(not has_table_privilege('authenticated', 'public.business_kinds', 'update'), 'no client edits a profile');

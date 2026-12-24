@@ -6,9 +6,11 @@ import 'package:deskilo/app/attention_wiring.dart';
 import 'package:deskilo/app/country_coverage_wiring.dart';
 import 'package:deskilo/app/feature_sheets_wiring.dart';
 import 'package:deskilo/app/member_roles_wiring.dart';
+import 'package:deskilo/app/opening_route.dart';
 import 'package:deskilo/app/overview_today_wiring.dart';
 import 'package:deskilo/app/realtime_invalidations.dart';
 import 'package:deskilo/app/recorder_target_wiring.dart';
+import 'package:deskilo/app/route_classes.dart' show kDefaultHome;
 import 'package:deskilo/app/shell/desk_navigation.dart';
 import 'package:deskilo/app/shell/main_activity_device.dart';
 import 'package:deskilo/app/shell/shell_bar_visibility.dart';
@@ -74,6 +76,7 @@ import 'package:deskilo/core/instance/app_compatibility.dart';
 import 'package:deskilo/core/instance/schema_compatibility.dart';
 import 'package:deskilo/core/locale/device_locale.dart';
 import 'package:deskilo/core/navigation/navigation_style.dart';
+import 'package:deskilo/core/navigation/routes.dart' show kHomeAddress;
 import 'package:deskilo/core/nfc/nfc_uid_reader.dart';
 import 'package:deskilo/core/notifications/notification_providers.dart';
 import 'package:deskilo/core/notifications/notification_service.dart';
@@ -220,6 +223,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 import 'package:timezone/timezone.dart' as tz;
 
+import 'class_book.dart';
 import 'demo_money.dart';
 import 'fake_accessory_repository.dart';
 import 'fake_calendar_repository.dart';
@@ -440,6 +444,10 @@ List<Override> standardTestOverrides({
   // one (the bundled guide comes through the asset bundle, which a
   // widget test's fake time never answers).
   GuideIndex? guide,
+  /// Whether the app is opened by a link to the plan, where most tests start
+  /// whoever the person is. A link a test gives the platform wins; false: the
+  /// app is only started, and opens on the person's own start page.
+  bool opensOnPlan = true,
 }) {
   // One home messenger per scope, so a rebuilt provider keeps its state.
   final homeMessenger = messenger ?? FakeMessengerRepository();
@@ -453,6 +461,11 @@ List<Override> standardTestOverrides({
   final planRepo = floorPlan ?? FakeFloorPlanRepository();
   final moneyRepo = money ?? DemoMoney();
   return [
+    if (opensOnPlan)
+      openingRouteProvider.overrideWith((ref) {
+        final asked = platformOpeningRoute();
+        return asked.path.isEmpty || asked.path == kHomeAddress ? Uri(path: kDefaultHome) : asked;
+      }),
     guideIndexProvider.overrideWith(
       (ref, languageCode) async => guide ?? GuideIndex.parse(''),
     ),
@@ -487,7 +500,7 @@ List<Override> standardTestOverrides({
       (ref) => sessionTimetable ?? InMemorySessionTimetable(today: () => DateTime(2026, 3, 2), location: () => tz.UTC),
     ),
     sessionProductRepositoryProvider.overrideWith((ref) => sessionProducts ?? InMemorySessionProducts()), // #3633
-    sessionBookingPortProvider.overrideWith((ref) => sessionBooking ?? DemoSessionBooking(() => kTestNow)),
+    sessionBookingPortProvider.overrideWith((ref) => sessionBooking ?? classBook(() => kTestNow)),
     classPricePortProvider.overrideWith(
       (ref) => classPrices ?? InMemoryClassPrices(ref.watch(sessionBookingPortProvider), (_, _) async => null),
     ),
@@ -496,7 +509,7 @@ List<Override> standardTestOverrides({
       (ref) => sessionJoinRequests ?? DemoSessionJoinRequests(
         switch (ref.watch(sessionBookingPortProvider)) {
           final DemoSessionBooking book => book,
-          _ => DemoSessionBooking(() => kTestNow),
+          _ => classBook(() => kTestNow),
         },
         me: () => ref.read(myMemberProvider).value?.id ?? '',
         decides: () => false,

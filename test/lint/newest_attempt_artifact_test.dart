@@ -15,8 +15,9 @@ Future<({int code, String out})> _run(
   String script,
   List<String> args, {
   String stdin = '',
+  Map<String, String> environment = const {},
 }) async {
-  final p = await Process.start('bash', [script, ...args]);
+  final p = await Process.start('bash', [script, ...args], environment: environment);
   p.stdin.write(stdin);
   await p.stdin.close();
   final out = await p.stdout.transform(utf8.decoder).join();
@@ -72,6 +73,102 @@ void main() {
     test('another prefix never stands in', () async {
       final r = await _run(select, ['quality', '2'], stdin: names);
       expect(r.code, 1);
+    });
+  });
+
+  group('the rows an earlier attempt produced', () {
+    late Directory work;
+    late Map<String, String> environment;
+
+    // Answers like `gh`: it lists the artifacts of the run, and unpacks one only where none of its files stands yet.
+    const gh = r'''
+#!/usr/bin/env bash
+if [ "$1" = api ]; then ls "$ARTIFACTS"; exit 0; fi
+while [ $# -gt 0 ]; do
+  case "$1" in -n) name=$2 ;; -D) dir=$2 ;; esac
+  shift
+done
+mkdir -p "$dir"
+for f in "$ARTIFACTS/$name"/*; do
+  [ -e "$dir/$(basename "$f")" ] && { echo "$(basename "$f"): file exists" >&2; exit 1; }
+  cp "$f" "$dir/"
+done
+''';
+
+    /// Writes [text] to [path] under the folder of this test.
+    File put(String path, String text) => File('${work.path}/$path')
+      ..createSync(recursive: true)
+      ..writeAsStringSync(text);
+
+    setUp(() {
+      work = Directory.systemTemp.createTempSync('attempt-rows');
+      addTearDown(() => work.deleteSync(recursive: true));
+      final tool = put('bin/gh', gh);
+      Process.runSync('chmod', ['+x', tool.path]);
+      environment = {
+        'PATH': '${work.path}/bin:${Platform.environment['PATH']}',
+        'ARTIFACTS': '${work.path}/artifacts',
+        'GITHUB_REPOSITORY': 'owner/repo',
+        'GITHUB_RUN_ID': '1',
+        'GITHUB_RUN_ATTEMPT': '2',
+        'GITHUB_OUTPUT': '${work.path}/output',
+      };
+    });
+
+    String read(String path) => File('${work.path}/$path').readAsStringSync();
+
+    test('are all read, also when each artifact carries its own copy of the classification', () async {
+      put('artifacts/quality-classification-attempt-1/classification.txt', 'classified');
+      put('artifacts/quality-database-attempt-1/classification.txt', 'classified');
+      put('artifacts/quality-database-attempt-1/database.psv', 'Migration safety');
+      put('artifacts/quality-database-races-attempt-1/classification.txt', 'classified');
+      put('artifacts/quality-database-races-attempt-1/database-races.psv', 'Two real sessions');
+
+      final r = await _run('scripts/fallback_attempt_rows.sh', [
+        '${work.path}/report',
+        'dl_classification:quality-classification',
+        'dl_database:quality-database',
+        'dl_database_races:quality-database-races',
+      ], environment: environment);
+
+      expect(r.code, 0, reason: r.out);
+      expect(read('output').trim().split('\n'), [
+        'dl_classification=recovered',
+        'dl_database=recovered',
+        'dl_database_races=recovered',
+      ]);
+      expect(read('report/classification.txt'), 'classified');
+      expect(read('report/database.psv'), 'Migration safety');
+      expect(read('report/database-races.psv'), 'Two real sessions');
+    });
+
+    test('never replace what this attempt produced', () async {
+      put('report/classification.txt', 'of this attempt');
+      put('artifacts/quality-database-attempt-1/classification.txt', 'of the first attempt');
+      put('artifacts/quality-database-attempt-1/database.psv', 'Migration safety');
+
+      final r = await _run('scripts/fallback_attempt_rows.sh', [
+        '${work.path}/report',
+        'dl_database:quality-database',
+      ], environment: environment);
+
+      expect(r.code, 0, reason: r.out);
+      expect(read('output').trim(), 'dl_database=recovered');
+      expect(read('report/classification.txt'), 'of this attempt');
+      expect(read('report/database.psv'), 'Migration safety');
+    });
+
+    test('an input no attempt produced is not called recovered', () async {
+      put('artifacts/quality-code-attempt-1/code.psv', 'Architecture');
+
+      final r = await _run('scripts/fallback_attempt_rows.sh', [
+        '${work.path}/report',
+        'dl_database:quality-database',
+      ], environment: environment);
+
+      expect(r.code, 0, reason: r.out);
+      expect(r.out, contains('no attempt of this run produced quality-database'));
+      expect(File('${work.path}/output').existsSync(), isFalse);
     });
   });
 

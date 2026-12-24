@@ -481,6 +481,7 @@ You are in a space and want to reach a screen. Everything is in one menu, and a 
 
 - Destinations come and go with the features the owner switched on and with your role. A plain member sees none of the administration groups.
 - The menu and the bar open with your main activities, in the order your role works in: a member starts with **Reserve**, then the **Calendar** and the classes; the staff start with the **Calendar**, then **Reserve**, the classes and the till; the owners start with the overview. Where the menu also shows **Classes and appointments**, the classes to book read **Book a class**: the page has that name and is the group's first page, so its path reads **Classes and appointments › Book a class**. With **Main activity first** switched on, the business chooses which one comes first for its staff and for its members in the settings.
+- A business opens on the first of these activities, whichever way you come into it: from **Me**, from **My businesses**, after you created or joined it, or when you start the app. Someone who runs a business with the overview switched on starts on the overview; without it, on the next activity the business has. A link you open comes first, and so does the page you left last on this device.
 - When your space has Events switched on, **Events** at the top right (the tray icon with a count) collects what happened and what awaits your decision; when the Calendar holds the alerts, use its **Alerts** view. **Scan a space code** and **Edit workspace** appear on the Reserve screen when you may use them.
 - On a wide window, the menu stays open as a sidebar. A narrow window or enlarged text uses the ☰ menu.
 - In the apps for phones and computers, [Navigation style](#navigation-style) in Settings lets you choose the classic bottom bar with the round **Reserve** button. Swipe that bar down for a full-screen view; swipe up, or long-press the **Reserve** button, to bring it back. A browser always uses the menu.
@@ -510,7 +511,7 @@ You open the space and want to see first what needs you, then the figures you ma
 
 **Good to know**
 
-- A business without places opens on **Your business**: **Invoice a customer**, **Quotes**, **Customers**, **Invoices** and **Me**, each only when its feature is on and your role may use it.
+- In a business without places, the page begins with **Your business**: **Invoice a customer**, **Quotes**, **Customers**, **Invoices** and **Me**, each only when its feature is on and your role may use it.
 - You see only the figures your role may read. A figure that could not be read shows **Not available**, never zero.
 - **Active memberships** counts memberships, not people. **Overdue receivables** leaves out invoices with no proven due date or on hold and counts them apart. Both are today's figures: no history is kept.
 - **Customize** needs the right to read the workspace figures and the report designer.
@@ -4885,7 +4886,8 @@ You want to turn one single feature on or off.
 - Switch a feature on and every part of it appears: the tab, the button, the link. Switch it off and none remains, even a saved link.
 - A feature that needs another sits under it with **Requires…** and says **Waiting on the feature above** while the parent is off. Its own choice is kept.
 - Switching a feature on can also switch on what it needs. The app tells you.
-- A feature not yet reviewed as stable asks you to confirm first: it may change and has known limits.
+- A feature in **Alpha** asks you to confirm first: it may change and has known limits. A **Beta** feature carries a small mark and comes on at once.
+- To switch several on in one go, tap **Switch on together**, tick them and tap **Switch on**. All of them come on in one step with what they need, or none does.
 - Something already done stays done. An invoice issued while a feature was on keeps what it says.
 
 **See also:** [Switch whole processes on or off](#switch-whole-processes-on-or-off)
@@ -4903,19 +4905,19 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
 2. Tap **What kind of business is it?**, choose a kind and, if the business is several things, tick further kinds below (optional).
-3. Read what it **Switches on** and **Switches off**, then tap **Save**.
+3. Read the lists **Comes on** and **Goes off**, untick what you do not want, then tap **Use this**.
 
 **Good to know**
 
 - Every kind gets what its first day needs: services with categories and prices, **Billing customers**, monthly invoices and **Standalone invoices**, **Credit notes for invoices**, **VAT management**, **Purchases** and **Supplies from expenses**. A **Studio**, a **Practice**, a **Salon** and a **Service business** also get online payment, messages and a public page.
 - With **Classes and appointments** on, members book the classes of the timetable ([Classes](#classes)) and, with **Appointments** on, a free time ([Appointments](#book-an-appointment)); you can also book for a client ([Book for a client](#book-for-a-client)). With **Session passes** on, you sell passes, trials and single sessions with their invoice ([Passes and memberships](#passes-and-memberships)).
-- A kind without places switches off everything about places — seats, the floor plan, the kiosk, rooms. **Show all** lists every feature.
+- A kind without places switches off everything about places — seats, the floor plan, the kiosk, rooms. What stays is named under **Stays on**.
 - Nothing changes until **Save**; **Cancel** leaves everything as it is. Choosing a kind later proposes again and never switches anything silently.
 - A feature not yet reviewed as stable is switched on only if you tick it; switch it on later in **Features** otherwise.
 - Coworking proposes its places, and switching places off deletes nothing: switch them on again and the floor plan and bookings are back.
 
 - **Freelancer** is for one person who sells services to customers: it keeps places off and switches on invoicing, billing customers, quotes and purchases, and never a provider, messages or a public page.
-- **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist or corner shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.
+- **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist, corner shop, wholesale or another shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.
 - Me names the kind each of your businesses set, beside its country and currency.
 
 **See also:** [Features](#switch-whole-processes-on-or-off)
@@ -9133,7 +9135,7 @@ You want to capture what you do, so it can become a document or a guide.
 
 **Good to know**
 
-- A recording lasts up to 500 steps or 30 minutes, and is deleted from the device after 30 days. A file you exported stays where you saved it.
+- A recording lasts up to 500 steps or 30 minutes, and is deleted from the device after 30 days. A file you exported stays where you saved it. It goes the next time the app starts, not while you look at the list. One that cannot be read stays in the list until you delete it.
 - Each step names the screen, the action and what the app answered, such as **Booked** or **Refused**.
 - Sign-in, payment, messages and other protected screens leave only a marker.
 - If you move to another account or workspace, the recording ends.
@@ -9247,11 +9249,13 @@ A guide reads badly, or a step points to the wrong page. Fix it in the draft.
 1. In the [Task wizard](https://fdittgen-png.github.io/deskilo/#/task-wizard), tap **Edit** beside your guide.
 2. On a step, tap **Write the words** and type your own text.
 3. Under **Step destination**, choose the page the step refers to. Tap **Open & highlight** to check.
-4. Switch **The reader may skip it** on for a step that is optional.
-5. Tap **Save the changes**.
+4. Use the buttons on a step to move it up or down, add a note below, join it with the next step or delete it. Under **If it is refused**, write what the reader should do then. **Undo** takes the last change back.
+5. Switch **The reader may skip it** on for a step that is optional.
+6. Tap **Save the changes**.
 
 **Good to know**
 
+- Leaving with changes asks first. **Start the guide** and **Open & highlight** keep your changes: the [Task wizard](https://fdittgen-png.github.io/deskilo/#/task-wizard) lists them under **Not kept yet**. Closing the app loses them, so tap **Save the changes** when you are done.
 - A step marked **An instruction still to be written** needs your words. **A step the recorder cannot describe** and **Do this step yourself** are done by the reader.
 - Steps on protected screens, such as payment, ask the reader to do them alone.
 - You cannot make a guide expect an outcome its action does not have; that part is fixed.

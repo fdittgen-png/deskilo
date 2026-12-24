@@ -114,7 +114,7 @@ end;
 $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 create function pg_temp.bill(p_ref text, p_gross int) returns text language sql as $$
-  select jsonb_build_object('kind', 'bill', 'supplier_id', '00000000-0000-4000-8000-0000257600a1',
+  select jsonb_build_object('kind', 'bill', 'original_date', public.workspace_today(current_setting('t.a')::uuid), 'supplier_id', '00000000-0000-4000-8000-0000257600a1',
     'original_reference', p_ref, 'due_on', '2026-12-15', 'payer_kind', 'unpaid',
     'lines', jsonb_build_array(jsonb_build_object('description', 'Cleaning', 'gross_cents', p_gross,
       'net_cents', p_gross * 5 / 6, 'tax_cents', p_gross - p_gross * 5 / 6, 'tax_rate_percent', 20)))::text;
@@ -150,7 +150,7 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 create function pg_temp.draft(p_req int, p_lines jsonb) returns jsonb language plpgsql as $$
 begin
   return pg_temp.call(pg_temp.u(1), format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)',
-    current_setting('t.a'), pg_temp.rq(p_req), jsonb_build_object('kind', 'bill',
+    current_setting('t.a'), pg_temp.rq(p_req), jsonb_build_object('kind', 'bill', 'original_date', public.workspace_today(current_setting('t.a')::uuid),
       'supplier_id', '00000000-0000-4000-8000-0000257600a1', 'original_reference', 'M-' || p_req,
       'due_on', '2026-12-15', 'payer_kind', 'unpaid', 'lines', p_lines)::text));
 end;
