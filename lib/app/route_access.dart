@@ -16,6 +16,7 @@
 // directory, one's own account, the shared documents — are listed: a
 // member holds them only through a role, and never by default.
 import 'package:meta/meta.dart';
+import '../core/navigation/routes.dart' show Routes;
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 
@@ -244,9 +245,10 @@ String cashDeskLanding(AccessContext access) {
 }
 
 /// The first everyday screen [held] opens while its function is on in
-/// [features], and their own account (which every member has) when there is
-/// none: where a person with no main activity starts (main_activities.dart
-/// `startPageFor`).
+/// [features]: where a person with no main activity starts (main_activities.dart
+/// `startPageFor`). With none, whoever looks after something in the business
+/// starts on its overview, where the menu is; everybody else on their own
+/// account, which every member has.
 String landingFor(Set<WorkspacePermission> held, Set<WorkspaceFeature> features) {
   // With the hub and the alerts on, the messages' address opens the calendar
   // (shell_routes.dart), so it is a landing only for who may open that too.
@@ -255,19 +257,21 @@ String landingFor(Set<WorkspacePermission> held, Set<WorkspaceFeature> features)
     WorkspaceFeature.calendarHub,
     WorkspaceFeature.eventsTab,
   });
-  for (final (path, permission, feature) in const [
-    ('/messages', _P.useMessages, null),
-    ('/reserve', _P.makeReservations, WorkspaceFeature.placeBooking),
-    ('/calendar', _P.viewCalendar, WorkspaceFeature.calendarTab),
-    ('/money', _P.viewMyMoney, WorkspaceFeature.moneyTab),
-    ('/directory', _P.viewDirectory, WorkspaceFeature.membersDirectory),
+  for (final (path, feature) in const [
+    ('/messages', null),
+    ('/reserve', WorkspaceFeature.placeBooking),
+    ('/calendar', WorkspaceFeature.calendarTab),
+    // Also of who issues the invoices or reads the finances and holds nothing of their own here.
+    ('/money', WorkspaceFeature.moneyTab),
+    ('/directory', WorkspaceFeature.membersDirectory),
   ]) {
-    if (!held.contains(permission)) continue;
+    if (!mayOpen(path, held)) continue;
     if (feature != null && !features.contains(feature)) continue;
-    if (path == '/messages' && inCalendar && !held.contains(_P.viewCalendar)) continue;
+    if (path == '/messages' && inCalendar && !mayOpen('/calendar', held)) continue;
     return path;
   }
-  return '/settings';
+  final serves = !holdsOnlyEverydayPermissions(held);
+  return serves && features.contains(WorkspaceFeature.workspaceOverview) ? Routes.workspaceOverview : '/settings';
 }
 
 /// What a route's access is asked about: the person and the workspace as

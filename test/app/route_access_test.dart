@@ -8,6 +8,7 @@
 // route_access_declaration_test.dart, now the group of that name).
 import 'package:deskilo/app/route_access.dart';
 import 'package:deskilo/app/route_classes.dart';
+import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -122,6 +123,22 @@ void main() {
     expect(mayOpen('/reserve', {WorkspacePermission.makeReservations}), isTrue);
     expect(landingFor(const {}, WorkspaceFeature.values.toSet()), '/settings');
     expect(landingFor({WorkspacePermission.viewCalendar}, WorkspaceFeature.values.toSet()), '/calendar');
+  });
+
+  test('who holds no everyday right starts where their work or at least the menu is', () {
+    final all = WorkspaceFeature.values.toSet();
+    for (final right in const [
+      WorkspacePermission.issueInvoices,
+      WorkspacePermission.viewFinances,
+      WorkspacePermission.manageBilling,
+    ]) {
+      expect(landingFor({right}, all), '/money', reason: right.wireName);
+      expect(landingFor({right}, all.difference({WorkspaceFeature.moneyTab})), Routes.workspaceOverview, reason: right.wireName);
+    }
+    expect(landingFor({WorkspacePermission.viewStock}, all), Routes.workspaceOverview);
+    expect(landingFor({WorkspacePermission.viewStock}, all.difference({WorkspaceFeature.workspaceOverview})), '/settings');
+    // A member's own right whose page is switched off is no work in the business.
+    expect(landingFor({WorkspacePermission.viewMyMoney}, all.difference({WorkspaceFeature.moneyTab})), '/settings');
   });
 
   test('every listed route is a registered workspace route', () {
