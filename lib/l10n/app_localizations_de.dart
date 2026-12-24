@@ -34349,6 +34349,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderConfirm => 'Auftrag bestätigen';
 
   @override
+  String orderConfirmRevision(String revision) {
+    return 'Revision $revision bestätigen';
+  }
+
+  @override
   String get orderContactEmail => 'E-Mail des Ansprechpartners';
 
   @override
@@ -34403,6 +34408,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String orderCurrencyLine(String currency) {
     return 'Währung: $currency';
+  }
+
+  @override
+  String orderDeliverLeft(String left, String ordered) {
+    return 'Liefern · noch $left von $ordered';
+  }
+
+  @override
+  String orderDeliverLinesLeft(String left, String ordered) {
+    return 'Liefern · noch $left von $ordered Positionen';
   }
 
   @override
@@ -34748,6 +34763,33 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get orderStale =>
       'Dieser Entwurf hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen zu sehen.';
+
+  @override
+  String get orderStandAllDelivered => 'Geliefert';
+
+  @override
+  String orderStandDelivered(String delivered, String ordered) {
+    return '$delivered von $ordered geliefert';
+  }
+
+  @override
+  String get orderStandDone => 'Erledigt';
+
+  @override
+  String orderStandLinesDelivered(String delivered, String ordered) {
+    return '$delivered von $ordered Positionen geliefert';
+  }
+
+  @override
+  String get orderStandNotInvoiced => 'nicht berechnet';
+
+  @override
+  String get orderStandNotInvoicedAlone => 'Nicht berechnet';
+
+  @override
+  String orderStandToPay(String number, String amount) {
+    return '$number, $amount zu zahlen';
+  }
 
   @override
   String get orderStateRefused =>
@@ -40750,6 +40792,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String quoteDecisionNote(String note) {
+    return 'Notiz: $note';
+  }
+
+  @override
   String get quoteDiscardDraft => 'Entwurf verwerfen';
 
   @override
@@ -40882,6 +40929,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quoteSend => 'Senden';
+
+  @override
+  String quoteSendRevision(String revision) {
+    return 'Revision $revision senden';
+  }
 
   @override
   String get quoteSendSavedBody => 'Es geht mit diesen Positionen hinaus:';
@@ -45677,6 +45729,34 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sageTaxCode => 'Steuerschlüssel (T1 / T0 / T9)';
+
+  @override
+  String salesAmendedOrder(String draft, String current) {
+    return 'Revision $draft · Entwurf, nicht bestätigt. Es gilt Revision $current.';
+  }
+
+  @override
+  String salesAmendedQuote(String draft, String current) {
+    return 'Revision $draft · Entwurf, nicht gesendet. Der Kunde hat Revision $current.';
+  }
+
+  @override
+  String get salesGoOnEditing => 'Weiter bearbeiten';
+
+  @override
+  String salesNextStepByOthers(String step) {
+    return 'Nächster Schritt: „$step“. Das kann, wer Rechnungen ausstellen darf.';
+  }
+
+  @override
+  String salesRevisionInDraft(String revision) {
+    return 'Revision $revision im Entwurf';
+  }
+
+  @override
+  String salesRevisionTotal(String revision, String total) {
+    return 'Revision $revision: $total inkl. MwSt.';
+  }
 
   @override
   String get salesTaxWorksheetCsv => 'Sales-Tax-Arbeitsblatt (CSV)';

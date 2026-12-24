@@ -1,0 +1,21 @@
+{
+  "@@locale": "fr",
+  "salesAmendedQuote": "Révision {draft} · brouillon, non envoyé. Le client a la révision {current}.",
+  "salesAmendedOrder": "Révision {draft} · brouillon, non confirmé. La révision {current} est en vigueur.",
+  "salesRevisionInDraft": "Révision {revision} en brouillon",
+  "salesGoOnEditing": "Continuer la modification",
+  "quoteSendRevision": "Envoyer la révision {revision}",
+  "orderConfirmRevision": "Confirmer la révision {revision}",
+  "salesRevisionTotal": "Révision {revision} : {total} TTC",
+  "salesNextStepByOthers": "Étape suivante : « {step} ». Une personne autorisée à émettre des factures peut le faire.",
+  "orderDeliverLeft": "Livrer · reste {left} sur {ordered}",
+  "orderDeliverLinesLeft": "Livrer · reste {left} lignes sur {ordered}",
+  "orderStandDelivered": "{delivered} sur {ordered} livrés",
+  "orderStandLinesDelivered": "{delivered} lignes sur {ordered} livrées",
+  "orderStandAllDelivered": "Livré",
+  "orderStandNotInvoiced": "non facturé",
+  "orderStandNotInvoicedAlone": "Non facturé",
+  "orderStandToPay": "{number}, {amount} à payer",
+  "orderStandDone": "Terminé",
+  "quoteDecisionNote": "Note : {note}"
+}

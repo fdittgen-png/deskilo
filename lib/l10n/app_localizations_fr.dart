@@ -34393,6 +34393,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderConfirm => 'Confirmer la commande';
 
   @override
+  String orderConfirmRevision(String revision) {
+    return 'Confirmer la révision $revision';
+  }
+
+  @override
   String get orderContactEmail => 'E-mail du contact';
 
   @override
@@ -34447,6 +34452,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String orderCurrencyLine(String currency) {
     return 'Devise : $currency';
+  }
+
+  @override
+  String orderDeliverLeft(String left, String ordered) {
+    return 'Livrer · reste $left sur $ordered';
+  }
+
+  @override
+  String orderDeliverLinesLeft(String left, String ordered) {
+    return 'Livrer · reste $left lignes sur $ordered';
   }
 
   @override
@@ -34796,6 +34811,33 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderStale =>
       'Ce brouillon a changé depuis que vous l\'avez ouvert. Ouvrez-le à nouveau pour voir la version actuelle.';
+
+  @override
+  String get orderStandAllDelivered => 'Livré';
+
+  @override
+  String orderStandDelivered(String delivered, String ordered) {
+    return '$delivered sur $ordered livrés';
+  }
+
+  @override
+  String get orderStandDone => 'Terminé';
+
+  @override
+  String orderStandLinesDelivered(String delivered, String ordered) {
+    return '$delivered lignes sur $ordered livrées';
+  }
+
+  @override
+  String get orderStandNotInvoiced => 'non facturé';
+
+  @override
+  String get orderStandNotInvoicedAlone => 'Non facturé';
+
+  @override
+  String orderStandToPay(String number, String amount) {
+    return '$number, $amount à payer';
+  }
 
   @override
   String get orderStateRefused =>
@@ -40797,6 +40839,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String quoteDecisionNote(String note) {
+    return 'Note : $note';
+  }
+
+  @override
   String get quoteDiscardDraft => 'Supprimer le brouillon';
 
   @override
@@ -40929,6 +40976,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quoteSend => 'Envoyer';
+
+  @override
+  String quoteSendRevision(String revision) {
+    return 'Envoyer la révision $revision';
+  }
 
   @override
   String get quoteSendSavedBody => 'Il part avec ces lignes :';
@@ -45724,6 +45776,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sageTaxCode => 'Code TVA (T1 / T0 / T9)';
+
+  @override
+  String salesAmendedOrder(String draft, String current) {
+    return 'Révision $draft · brouillon, non confirmé. La révision $current est en vigueur.';
+  }
+
+  @override
+  String salesAmendedQuote(String draft, String current) {
+    return 'Révision $draft · brouillon, non envoyé. Le client a la révision $current.';
+  }
+
+  @override
+  String get salesGoOnEditing => 'Continuer la modification';
+
+  @override
+  String salesNextStepByOthers(String step) {
+    return 'Étape suivante : « $step ». Une personne autorisée à émettre des factures peut le faire.';
+  }
+
+  @override
+  String salesRevisionInDraft(String revision) {
+    return 'Révision $revision en brouillon';
+  }
+
+  @override
+  String salesRevisionTotal(String revision, String total) {
+    return 'Révision $revision : $total TTC';
+  }
 
   @override
   String get salesTaxWorksheetCsv => 'Feuille de taxe de vente (CSV)';

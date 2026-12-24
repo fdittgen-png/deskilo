@@ -33,12 +33,12 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/kit/record_actions.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../application/customer_quote_commands.dart';
 import '../../domain/customer_order.dart' show OrderRefusal;
 import '../../domain/customer_quote.dart';
 import '../../domain/delivery_destination.dart';
 import '../../domain/goods_delivery.dart';
+import '../../domain/order_next_step.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../../providers/customer_quote_providers.dart';
@@ -48,6 +48,7 @@ import '../quote_print.dart';
 import '../quotes/quote_conversion_sheet.dart';
 import '../quotes/quote_decision_sheet.dart';
 import '../quotes/quote_page_parts.dart';
+import '../quotes/quote_send_question.dart';
 import '../quotes/quote_text.dart';
 import '../sent_invoice.dart';
 import '../standalone/line_asks.dart';
@@ -94,10 +95,11 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
     _asksForPart = false;
   });
 
+  /// Runs [act], reads the quote again and says a refusal; once it is done the page [goTo] opens, when one is named.
   Future<void> _run(
     String workspaceId,
     Future<CommandOutcome<Object?>> Function(CustomerQuoteCommands) act, {
-    bool leave = false,
+    String? goTo,
   }) async {
     _start();
     final outcome = await act(ref.read(customerQuoteCommandProvider));
@@ -120,7 +122,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
       };
       if (_missing.isNotEmpty) _sayMissing(_missing);
     });
-    if (leave && outcome is CommandDone) context.go(Routes.moneyQuotes);
+    if (goTo != null && outcome is CommandDone) context.go(goTo);
   }
 
   /// #4623 SO2 -- the order of the accepted quote: made, or the one it has; then opened.
@@ -162,28 +164,27 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
   }
 
   /// The corrections of the quote, behind More: a first draft is discarded,
-  /// a sent quote is amended (another revision) or cancelled.
+  /// a sent quote is amended (another revision, opened in the editor) or cancelled. Nothing, not even the heading, when
+  /// there is nothing to correct.
   List<PageMoreEntry> _corrections(String workspaceId, CustomerQuote quote) {
     final l10n = context.l10n;
     final draft = quote.draft;
-    return [
-      PageMoreEntry.heading(
-        key: const ValueKey('quote-more-corrections'),
-        label: l10n.invoicePageMoreCorrections,
-      ),
+    final entries = [
       if (draft != null && quote.status == QuoteStatus.draft)
         PageMoreEntry(
           key: const ValueKey('quote-discard'),
           label: l10n.quoteDiscardDraft,
           onSelected: () => unawaited(
-            _run(workspaceId, (c) => c.discardDraft(workspaceId, quote.id), leave: true),
+            _run(workspaceId, (c) => c.discardDraft(workspaceId, quote.id), goTo: Routes.moneyQuotes),
           ),
         ),
       if (draft == null && quote.status == QuoteStatus.sent) ...[
         PageMoreEntry(
           key: const ValueKey('quote-amend'),
           label: l10n.quoteAmend,
-          onSelected: () => unawaited(_run(workspaceId, (c) => c.amend(workspaceId, quote.id))),
+          onSelected: () => unawaited(
+            _run(workspaceId, (c) => c.amend(workspaceId, quote.id), goTo: Routes.moneyQuoteEdit(quote.id)),
+          ),
         ),
         PageMoreEntry(
           key: const ValueKey('quote-cancel'),
@@ -192,104 +193,62 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
         ),
       ],
     ];
-  }
-
-  /// #4817 -- whether the person sends [draft] as last saved, having read the lines that go out.
-  Future<bool> _confirmSend(QuoteRevision draft) async {
-    final l10n = context.l10n;
-    final format = appFormatOf(context);
-    final currency = draft.totals?.currency ?? format.currencyCode;
-    final yes = await showAppDialog<bool>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        key: const ValueKey('quote-send-question'),
-        scrollable: true,
-        title: Text(l10n.quoteSendSavedTitle),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.quoteSendSavedBody),
-            for (final line in draft.lines)
-              Text(l10n.quoteLineWithDetail(line.description, quoteLineText(l10n, format, line, currency))),
-          ],
-        ),
-        actions: [
-          TextButton(
-            key: const ValueKey('quote-send-cancel'),
-            onPressed: () => Navigator.of(dialog).pop(false),
-            child: Text(MaterialLocalizations.of(dialog).cancelButtonLabel),
-          ),
-          FilledButton(
-            key: const ValueKey('quote-send-confirm'),
-            onPressed: () => Navigator.of(dialog).pop(true),
-            child: Text(l10n.quoteSend),
-          ),
-        ],
+    if (entries.isEmpty) return entries;
+    return [
+      PageMoreEntry.heading(
+        key: const ValueKey('quote-more-corrections'),
+        label: l10n.invoicePageMoreCorrections,
       ),
-    );
-    return yes ?? false;
+      ...entries,
+    ];
   }
 
-  /// What the issuer does now, the main action last: a draft is edited and
-  /// sent, a sent quote gets its answer, an accepted one becomes an order or
-  /// is invoiced, one with an order opens it, an invoiced one opens its invoice.
+  /// Sends [draft] as last saved, once its lines were read. The server would refuse an unfinished one, so nothing is
+  /// asked and nothing is sent: the page says what is missing.
+  Future<void> _send(String workspaceId, CustomerQuote quote, QuoteRevision draft) async {
+    if (draft.missing.isNotEmpty) return setState(() => _sayMissing(draft.missing));
+    if (!await askQuoteSend(context, draft)) return;
+    await _run(
+      workspaceId,
+      (c) => c.send(workspaceId, quote.id, revision: draft.revision, version: draft.draftVersion),
+    );
+  }
+
+  /// What the issuer does now, the main action last and the other one beside it, as [quoteSteps] says.
   List<RecordPageAction> _actions(String workspaceId, CustomerQuote quote) {
     final l10n = context.l10n;
-    final draft = quote.draft;
-    final ordersOn = MoneyViewData.gates(ref).salesOrdersOn;
-    final waiting = quote.status == QuoteStatus.accepted && quote.invoiceId == null;
-    RecordPageAction act(String key, String label, VoidCallback onPressed) =>
-        RecordPageAction(key: ValueKey(key), label: label, onPressed: _busy ? null : onPressed);
+    final steps = quoteSteps(quote, ordersOn: MoneyViewData.gates(ref).salesOrdersOn);
+    RecordPageAction act(SalesStep step, String key, VoidCallback onPressed, {bool writes = true}) => RecordPageAction(
+      key: ValueKey(key),
+      label: quoteStepLabel(l10n, quote, step),
+      beside: true,
+      onPressed: _busy && writes ? null : onPressed,
+    );
     return [
-      if (draft != null) ...[
-        act('quote-edit', l10n.quoteEditDraft, () => context.go(Routes.moneyQuoteEdit(quote.id))),
-        act(
-          'quote-send',
-          l10n.quoteSend,
-          () => unawaited(() async {
-            // the server would refuse it: nothing is asked and nothing is sent
-            if (draft.missing.isNotEmpty) return setState(() => _sayMissing(draft.missing));
-            // #4817 -- the page sends the draft as last saved: it says so, with the lines that go out
-            if (!await _confirmSend(draft)) return;
-            await _run(
-              workspaceId,
-              (c) => c.send(
-                workspaceId,
-                quote.id,
-                revision: draft.revision,
-                version: draft.draftVersion,
-              ),
-            );
-          }()),
-        ),
-      ],
-      if (draft == null && quote.status == QuoteStatus.sent)
-        act(
-          'quote-record-answer',
-          l10n.quoteRecordAnswer,
-          () => unawaited(_answer(context, workspaceId, quote, convert: false)),
-        ),
-      if (waiting && !quote.invoicedFromOrder && ordersOn)
-        act('quote-make-order', l10n.quoteMakeOrder, () => unawaited(_makeOrder(workspaceId, quote))),
-      if (waiting && !quote.invoicedFromOrder)
-        act(
-          'quote-convert',
-          l10n.quoteConvert,
-          () => unawaited(_answer(context, workspaceId, quote, convert: true)),
-        ),
-      if (quote.order case final order? when !order.cancelled && quote.invoiceId == null)
-        RecordPageAction(
-          key: const ValueKey('quote-open-order'),
-          label: l10n.quoteOpenOrder,
-          onPressed: () => context.go(Routes.moneyOrder(order.id)),
-        ),
-      if (quote.invoiceId case final invoiceId?)
-        RecordPageAction(
-          key: const ValueKey('quote-open-invoice'),
-          label: l10n.quoteConvertOpenInvoice,
-          onPressed: () => context.go(Routes.invoice(invoiceId)),
-        ),
+      for (final step in steps.reversed)
+        switch (step) {
+          SalesStep.edit => act(step, 'quote-edit', () => context.go(Routes.moneyQuoteEdit(quote.id))),
+          SalesStep.send => act(step, 'quote-send', () => unawaited(_send(workspaceId, quote, quote.draft!))),
+          SalesStep.recordAnswer => act(
+            step,
+            'quote-record-answer',
+            () => unawaited(_answer(context, workspaceId, quote, convert: false)),
+          ),
+          SalesStep.createOrder => act(step, 'quote-make-order', () => unawaited(_makeOrder(workspaceId, quote))),
+          SalesStep.openOrder => act(
+            step,
+            'quote-open-order',
+            () => context.go(Routes.moneyOrder(quote.order!.id)),
+            writes: false,
+          ),
+          SalesStep.openInvoice => act(
+            step,
+            'quote-open-invoice',
+            () => context.go(Routes.invoice(quote.invoiceId!)),
+            writes: false,
+          ),
+          _ => act(step, 'quote-convert', () => unawaited(_answer(context, workspaceId, quote, convert: true))),
+        },
     ];
   }
 
@@ -315,13 +274,14 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
       null => l10n.reportDocQuote,
     };
     // #4795 -- the action of the moment in the bar at the desk, under the quote on a phone
+    final more = [if (acts) ...recordMoreEntries(context, actions), if (acts) ..._corrections(id, quote)];
     final barActions = [
       ...recordBarActions(context, actions),
-      if (acts)
+      if (more.isNotEmpty)
         PageMoreMenu(
           key: const ValueKey('quote-more'),
           enabled: !_busy,
-          entries: [...recordMoreEntries(context, actions), ..._corrections(id, quote)],
+          entries: more,
         ),
     ];
     return Scaffold(
@@ -425,7 +385,14 @@ class _Content extends ConsumerWidget {
             ),
           ),
         if (asksForPart) MissingWay(address: Routes.moneyQuoteEditMissing(quote.id), keyPrefix: 'quote'),
-        QuoteSummaryCard(quote: quote, customer: names[quote.subjectId]),
+        QuoteSummaryCard(
+          quote: quote,
+          customer: names[quote.subjectId],
+          // without the right to issue nothing can be pressed: the page says what comes next and who can
+          next: canIssue
+              ? null
+              : quoteSteps(quote, ordersOn: MoneyViewData.gates(ref).salesOrdersOn).where((s) => s.writes).firstOrNull,
+        ),
         if (shown != null) ...[
           const SizedBox(height: AppSpacing.md),
           QuoteLinesCard(

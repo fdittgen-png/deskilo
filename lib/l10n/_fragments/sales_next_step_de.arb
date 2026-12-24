@@ -1,0 +1,21 @@
+{
+  "@@locale": "de",
+  "salesAmendedQuote": "Revision {draft} · Entwurf, nicht gesendet. Der Kunde hat Revision {current}.",
+  "salesAmendedOrder": "Revision {draft} · Entwurf, nicht bestätigt. Es gilt Revision {current}.",
+  "salesRevisionInDraft": "Revision {revision} im Entwurf",
+  "salesGoOnEditing": "Weiter bearbeiten",
+  "quoteSendRevision": "Revision {revision} senden",
+  "orderConfirmRevision": "Revision {revision} bestätigen",
+  "salesRevisionTotal": "Revision {revision}: {total} inkl. MwSt.",
+  "salesNextStepByOthers": "Nächster Schritt: „{step}“. Das kann, wer Rechnungen ausstellen darf.",
+  "orderDeliverLeft": "Liefern · noch {left} von {ordered}",
+  "orderDeliverLinesLeft": "Liefern · noch {left} von {ordered} Positionen",
+  "orderStandDelivered": "{delivered} von {ordered} geliefert",
+  "orderStandLinesDelivered": "{delivered} von {ordered} Positionen geliefert",
+  "orderStandAllDelivered": "Geliefert",
+  "orderStandNotInvoiced": "nicht berechnet",
+  "orderStandNotInvoicedAlone": "Nicht berechnet",
+  "orderStandToPay": "{number}, {amount} zu zahlen",
+  "orderStandDone": "Erledigt",
+  "quoteDecisionNote": "Notiz: {note}"
+}

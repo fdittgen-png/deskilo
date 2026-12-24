@@ -187,3 +187,71 @@ class OrderEvent {
   /// The number of the invoice the order became.
   final String? invoiceNumber;
 }
+
+/// Where a confirmed order stands: how much of its goods left, and what its invoice still asks.
+@immutable
+class OrderStanding {
+  const OrderStanding({
+    required this.payment,
+    this.delivered,
+    this.ordered,
+    this.left,
+    this.countsLines = false,
+    this.allDelivered = true,
+    this.invoice,
+  });
+
+  /// How much left and how much was ordered: pieces of one unit, or whole lines while [countsLines]. Null when the order
+  /// delivers no goods.
+  final String? delivered;
+  final String? ordered;
+
+  /// How much is left to deliver, counted the same way.
+  final String? left;
+
+  /// Whether the goods lie in different units, which are never added up, so that lines are counted.
+  final bool countsLines;
+
+  /// Whether nothing is left to deliver; true for an order that delivers no goods.
+  final bool allDelivered;
+
+  /// The order's invoice; null while it has none.
+  final ({String id, String? number})? invoice;
+
+  /// What was paid of that invoice and what is open.
+  final OrderPayment payment;
+
+  /// Whether the order delivers goods, so that something is said of them.
+  bool get movesGoods => ordered != null;
+
+  /// Whether nothing is left to do: all delivered and the invoice paid.
+  bool get done => allDelivered && invoice != null && payment.state == OrderPaymentState.paid;
+}
+
+/// Where [order] stands, from the server's own figures; null when there is nothing to say of it: it is not confirmed, was
+/// cancelled, takes goods back, or its delivery is in a state this app does not know. With [deliveriesOn] false nothing
+/// is said of goods.
+OrderStanding? orderStanding(CustomerOrder order, {required bool deliveriesOn}) {
+  final stands = order.status == OrderStatus.confirmed || order.status == OrderStatus.invoiced;
+  final delivery = deliveriesOn ? order.delivery : null;
+  if (!stands || !order.movesGoods || delivery?.state == OrderDeliveryState.unknown) return null;
+  final goods = delivery?.lines ?? const <OrderDeliveryLine>[];
+  if (goods.isEmpty) return OrderStanding(payment: order.payment, invoice: order.invoice);
+  final units = {
+    for (final line in order.current?.lines ?? const <StandaloneLine>[])
+      ?line.lineId: (line.unitCode, line.unitLabel),
+  };
+  // a line whose unit is not known is not added to another
+  final oneUnit = goods.length == 1 || (goods.map((l) => units[l.lineId]).toSet().length == 1 && units[goods.first.lineId] != null);
+  ExactQuantity sum(ExactQuantity Function(OrderDeliveryLine) of) =>
+      goods.fold(ExactQuantity.zero, (total, line) => total + of(line));
+  return OrderStanding(
+    delivered: oneUnit ? sum((l) => l.delivered).text : '${goods.where((l) => l.left.isZero).length}',
+    ordered: oneUnit ? sum((l) => l.ordered).text : '${goods.length}',
+    left: oneUnit ? sum((l) => l.left).text : '${goods.where((l) => !l.left.isZero).length}',
+    countsLines: !oneUnit,
+    allDelivered: order.closed != null || goods.every((l) => l.left.isZero),
+    invoice: order.invoice,
+    payment: order.payment,
+  );
+}

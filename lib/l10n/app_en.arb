@@ -45115,6 +45115,15 @@
   "@orderConfirm": {
     "description": "sales orders: the orders list, editor and page (#4623)"
   },
+  "orderConfirmRevision": "Confirm revision {revision}",
+  "@orderConfirmRevision": {
+    "description": "button: confirms the amended order",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
   "orderContactEmail": "Contact's e-mail",
   "@orderContactEmail": {
     "description": "the label of the e-mail of a person typed as the order's contact"
@@ -45191,6 +45200,30 @@
     "description": "on an order's page: the currency the order is in, by its three-letter code, such as Currency: EUR",
     "placeholders": {
       "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeliverLeft": "Deliver · {left} of {ordered} left",
+  "@orderDeliverLeft": {
+    "description": "button of an order: opens the delivery; how much is left of how much",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeliverLinesLeft": "Deliver · {left} of {ordered} lines left",
+  "@orderDeliverLinesLeft": {
+    "description": "button of an order whose goods lie in different units: how many lines are left of how many",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
         "type": "String"
       }
     }
@@ -45683,6 +45716,58 @@
   "orderStale": "This draft changed since you opened it. Open it again to see the current one.",
   "@orderStale": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderStandAllDelivered": "Delivered",
+  "@orderStandAllDelivered": {
+    "description": "where an order stands: all its goods left"
+  },
+  "orderStandDelivered": "{delivered} of {ordered} delivered",
+  "@orderStandDelivered": {
+    "description": "where an order stands: pieces delivered of pieces ordered",
+    "placeholders": {
+      "delivered": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderStandDone": "Done",
+  "@orderStandDone": {
+    "description": "where an order stands: all delivered and its invoice paid"
+  },
+  "orderStandLinesDelivered": "{delivered} of {ordered} lines delivered",
+  "@orderStandLinesDelivered": {
+    "description": "where an order stands when its goods lie in different units: lines delivered of lines ordered",
+    "placeholders": {
+      "delivered": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderStandNotInvoiced": "not invoiced",
+  "@orderStandNotInvoiced": {
+    "description": "where an order stands, after its delivery: 12 of 20 delivered · not invoiced"
+  },
+  "orderStandNotInvoicedAlone": "Not invoiced",
+  "@orderStandNotInvoicedAlone": {
+    "description": "where an order of services stands"
+  },
+  "orderStandToPay": "{number}, {amount} to pay",
+  "@orderStandToPay": {
+    "description": "where an order stands: the number of its invoice and what is still open on it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "orderStateRefused": "The order is no longer in a state that allows this. Open it again.",
   "@orderStateRefused": {
@@ -53580,6 +53665,15 @@
       }
     }
   },
+  "quoteDecisionNote": "Note: {note}",
+  "@quoteDecisionNote": {
+    "description": "under the customer's answer to a quote: the reference or note typed with it",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
   "quoteDiscardDraft": "Discard the draft",
   "@quoteDiscardDraft": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
@@ -53790,6 +53884,15 @@
   "quoteSend": "Send",
   "@quoteSend": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
+  },
+  "quoteSendRevision": "Send revision {revision}",
+  "@quoteSendRevision": {
+    "description": "button: sends the amended quote to the customer",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
   },
   "quoteSendSavedBody": "It goes out with these lines:",
   "@quoteSendSavedBody": {
@@ -59563,6 +59666,64 @@
   "sageTaxCode": "VAT code (T1 / T0 / T9)",
   "@sageTaxCode": {
     "description": "#669 - accounting export formats"
+  },
+  "salesAmendedOrder": "Revision {draft} · draft, not confirmed. Revision {current} is in force.",
+  "@salesAmendedOrder": {
+    "description": "the line of an order being amended: its next revision is a draft, the confirmed one before still holds",
+    "placeholders": {
+      "draft": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAmendedQuote": "Revision {draft} · draft, not sent. The customer has revision {current}.",
+  "@salesAmendedQuote": {
+    "description": "the line of a quote being amended: its next revision is a draft, the customer still holds the one before",
+    "placeholders": {
+      "draft": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "salesGoOnEditing": "Go on editing",
+  "@salesGoOnEditing": {
+    "description": "button: opens the editor on the draft of an amended quote or order"
+  },
+  "salesNextStepByOthers": "Next step: “{step}”. Someone who may issue invoices can do it.",
+  "@salesNextStepByOthers": {
+    "description": "told on a quote or an order to a person without the right to issue invoices; step is the words of the button, e.g. Create the order",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "salesRevisionInDraft": "Revision {revision} in draft",
+  "@salesRevisionInDraft": {
+    "description": "the state of a quote or an order in its list while its next revision is a draft",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "salesRevisionTotal": "Revision {revision}: {total} incl. VAT",
+  "@salesRevisionTotal": {
+    "description": "the total of the revision the customer has, while the next one is a draft",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
   },
   "salesTaxWorksheetCsv": "Sales tax worksheet (CSV)",
   "@salesTaxWorksheetCsv": {

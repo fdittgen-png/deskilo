@@ -52904,6 +52904,12 @@ abstract class AppLocalizations {
   /// **'Confirm the order'**
   String get orderConfirm;
 
+  /// button: confirms the amended order
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm revision {revision}'**
+  String orderConfirmRevision(String revision);
+
   /// the label of the e-mail of a person typed as the order's contact
   ///
   /// In en, this message translates to:
@@ -52993,6 +52999,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Currency: {currency}'**
   String orderCurrencyLine(String currency);
+
+  /// button of an order: opens the delivery; how much is left of how much
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver · {left} of {ordered} left'**
+  String orderDeliverLeft(String left, String ordered);
+
+  /// button of an order whose goods lie in different units: how many lines are left of how many
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver · {left} of {ordered} lines left'**
+  String orderDeliverLinesLeft(String left, String ordered);
 
   /// the column of the order list that says how much of the goods left
   ///
@@ -53521,6 +53539,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This draft changed since you opened it. Open it again to see the current one.'**
   String get orderStale;
+
+  /// where an order stands: all its goods left
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get orderStandAllDelivered;
+
+  /// where an order stands: pieces delivered of pieces ordered
+  ///
+  /// In en, this message translates to:
+  /// **'{delivered} of {ordered} delivered'**
+  String orderStandDelivered(String delivered, String ordered);
+
+  /// where an order stands: all delivered and its invoice paid
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get orderStandDone;
+
+  /// where an order stands when its goods lie in different units: lines delivered of lines ordered
+  ///
+  /// In en, this message translates to:
+  /// **'{delivered} of {ordered} lines delivered'**
+  String orderStandLinesDelivered(String delivered, String ordered);
+
+  /// where an order stands, after its delivery: 12 of 20 delivered · not invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'not invoiced'**
+  String get orderStandNotInvoiced;
+
+  /// where an order of services stands
+  ///
+  /// In en, this message translates to:
+  /// **'Not invoiced'**
+  String get orderStandNotInvoicedAlone;
+
+  /// where an order stands: the number of its invoice and what is still open on it
+  ///
+  /// In en, this message translates to:
+  /// **'{number}, {amount} to pay'**
+  String orderStandToPay(String number, String amount);
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -62939,6 +62999,12 @@ abstract class AppLocalizations {
   /// **'Recorded by you, as the issuer: {source}, on {date}. It is your record of the answer, not the customer\'s signature.'**
   String quoteDecisionByIssuer(String date, String source);
 
+  /// under the customer's answer to a quote: the reference or note typed with it
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {note}'**
+  String quoteDecisionNote(String note);
+
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
   /// In en, this message translates to:
@@ -63154,6 +63220,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send'**
   String get quoteSend;
+
+  /// button: sends the amended quote to the customer
+  ///
+  /// In en, this message translates to:
+  /// **'Send revision {revision}'**
+  String quoteSendRevision(String revision);
 
   /// #4817 under the send question: the lines that will go out follow
   ///
@@ -70348,6 +70420,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAT code (T1 / T0 / T9)'**
   String get sageTaxCode;
+
+  /// the line of an order being amended: its next revision is a draft, the confirmed one before still holds
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {draft} · draft, not confirmed. Revision {current} is in force.'**
+  String salesAmendedOrder(String draft, String current);
+
+  /// the line of a quote being amended: its next revision is a draft, the customer still holds the one before
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {draft} · draft, not sent. The customer has revision {current}.'**
+  String salesAmendedQuote(String draft, String current);
+
+  /// button: opens the editor on the draft of an amended quote or order
+  ///
+  /// In en, this message translates to:
+  /// **'Go on editing'**
+  String get salesGoOnEditing;
+
+  /// told on a quote or an order to a person without the right to issue invoices; step is the words of the button, e.g. Create the order
+  ///
+  /// In en, this message translates to:
+  /// **'Next step: “{step}”. Someone who may issue invoices can do it.'**
+  String salesNextStepByOthers(String step);
+
+  /// the state of a quote or an order in its list while its next revision is a draft
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {revision} in draft'**
+  String salesRevisionInDraft(String revision);
+
+  /// the total of the revision the customer has, while the next one is a draft
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {revision}: {total} incl. VAT'**
+  String salesRevisionTotal(String revision, String total);
 
   /// #2362 sales tax: salesTaxWorksheetCsv
   ///
