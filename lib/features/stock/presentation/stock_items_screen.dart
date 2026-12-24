@@ -115,6 +115,8 @@ class _Items extends ConsumerStatefulWidget {
 class _ItemsState extends ConsumerState<_Items> {
   final _search = TextEditingController();
   String? _place;
+
+  /// Whether "Without a home place" was chosen; it counts only while the filter stands ([_homeless]).
   bool _noHome = false;
   String _query = '';
 
@@ -127,8 +129,12 @@ class _ItemsState extends ConsumerState<_Items> {
   /// The rows last read under the filters: shown while a save reads them again, so the list does not blink.
   List<StockRegistryRow> _kept = const [];
 
+  /// Whether the list keeps only what has no home place: chosen, and still offered. A choice whose filter is gone, as
+  /// the second place closed, would narrow the list with nothing on the page to say so.
+  bool get _homeless => _noHome && ref.read(stockSeveralPlacesProvider(widget.workspaceId));
+
   /// #4401 -- the registry under the filters chosen, read by the one stock walk: a filter changed is another walk.
-  ({String workspaceId, String? placeId, bool noHome}) get _filter => (workspaceId: widget.workspaceId, placeId: _place, noHome: _noHome);
+  ({String workspaceId, String? placeId, bool noHome}) get _filter => (workspaceId: widget.workspaceId, placeId: _place, noHome: _homeless);
 
   StockWalkState<StockRegistryRow> get _walk => ref.read(stockRegistryWalkProvider(_filter));
 
@@ -179,7 +185,7 @@ class _ItemsState extends ConsumerState<_Items> {
     if (answer == null || !mounted) return;
     final item = answer.item;
     final place = answer.place;
-    if (answer.kind == ScannedKind.place && place != null && !_noHome) {
+    if (answer.kind == ScannedKind.place && place != null && !_homeless) {
       _setFilter(() => _place = place.id);
     } else if (item != null && item.id.isNotEmpty) {
       openRecord(context, Routes.stockItems, item.id);
@@ -219,13 +225,15 @@ class _ItemsState extends ConsumerState<_Items> {
     child: _content(context),
   );
 
-  Widget _filters(List<StockPlaceConfig> places, String separator) => StockItemsFilters(
+  /// The search and the filters above the list; "Without a home place" only with [severalPlaces].
+  Widget _filters(List<StockPlaceConfig> places, String separator, {required bool severalPlaces}) => StockItemsFilters(
     key: const ValueKey('stock-items-filters'),
     search: _search,
     places: places,
     separator: separator,
     place: _place,
-    noHome: _noHome,
+    noHome: _homeless,
+    offersNoHome: severalPlaces,
     wide: widget.desk,
     onQuery: (v) => setState(() => _query = v),
     onSubmitted: _submitted,
@@ -250,6 +258,8 @@ class _ItemsState extends ConsumerState<_Items> {
     final services = ref.watch(allServicesProvider).value ?? const <ServiceItem>[]; // empty-ok: no Edit of name, price and VAT then
     final mayAdd = ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageStock);
     final acts = StockItemActions(context, ref, workspaceId: widget.workspaceId, services: services);
+    // watched here, so that a second place opened or closed draws the filters and the list anew
+    final severalPlaces = ref.watch(stockSeveralPlacesProvider(widget.workspaceId));
     final walk = ref.watch(stockRegistryWalkProvider(_filter));
     if (walk.error != null) {
       return Center(
@@ -276,7 +286,7 @@ class _ItemsState extends ConsumerState<_Items> {
     final list = rows.isEmpty && walk.loading
         ? const LoadingView()
         : shown.isEmpty
-        ? _empty(l10n, filtered: rows.isNotEmpty || _noHome || _place != null, add: add)
+        ? _empty(l10n, filtered: rows.isNotEmpty || _homeless || _place != null, add: add)
         : widget.desk
         ? StockItemsGrid(
             workspaceId: widget.workspaceId,
@@ -323,7 +333,7 @@ class _ItemsState extends ConsumerState<_Items> {
                   ),
                   const FormGap.small(),
                 ],
-                _filters(places, separator),
+                _filters(places, separator, severalPlaces: severalPlaces),
               ],
             ),
           ),
@@ -338,7 +348,7 @@ class _ItemsState extends ConsumerState<_Items> {
         Padding(
           padding: AppSpacing.mdH,
           child: StockItemsToolbar(
-            filters: _filters(places, separator),
+            filters: _filters(places, separator, severalPlaces: severalPlaces),
             selected: selected == null ? null : acts.nameOf(selected),
             actions: selected == null ? const [] : actionsOf(selected),
             onOpen: () => _open(selected!),
