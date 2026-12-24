@@ -66,5 +66,6 @@ ReportBands professionalReportBands({
       ReportDocument.spaceCodes => content.footer,
       _ => '> {{ workspace }}\n> {{ workspace_address }}',
     },
+    continuation: content.continuation,
   );
 }

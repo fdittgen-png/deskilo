@@ -286,17 +286,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     l10n: l10n,
     localeName: localeName,
   );
-  // A proforma is named after what it covers — it has no number to be
-  // filed under, and must never sit in a folder looking like the invoice.
-  final stem = proforma
-      ? safeFileSlug(
-          l10n.invoicePdfProformaNamed(
-            invoice.number.isEmpty
-                ? '${invoice.clientName} $periodLabel'
-                : invoice.number,
-          ),
-        )
-      : safeFileSlug(invoice.number);
+  final stem = _invoiceFileStem(invoice, proforma: proforma, periodLabel: periodLabel, l10n: l10n);
   final layoutXml = invoiceLayoutXmlOf(invoice, options, template, features, l10n);
   // #3852 — the paper frozen at issue; an invoice issued before it, A4.
   final paper = Paper.fromWire(invoice.paper) ?? Paper.a4;
@@ -388,6 +378,19 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   final bytes = await buildInvoicePdf(printedWith(report, await reportImagesOf(report, options.reportImage)));
   return (bytes: bytes, fileName: '$stem.pdf');
 }
+
+/// The name of an invoice's file, without its ending. A proforma is named after what it covers — it has no number to be
+/// filed under, and must never sit in a folder looking like the invoice.
+String _invoiceFileStem(
+  Invoice invoice, {
+  required bool proforma,
+  required String periodLabel,
+  required AppLocalizations l10n,
+}) =>
+    safeFileSlug(!proforma
+        ? invoice.number
+        : l10n.invoicePdfProformaNamed(
+            invoice.number.isEmpty ? '${invoice.clientName} $periodLabel' : invoice.number));
 
 /// FACTUR-X: one PDF that carries the EN 16931 invoice inside it (as CII,
 /// the syntax the format mandates). A human opens it and sees the invoice;

@@ -441,5 +441,45 @@
   "@reportFieldMeaningSpecialMentions": {
     "description": "#966 report guide: meaning of special_mentions"
   },
-  "reportFieldMeaningDeclarationNote": "Der Hinweis der Erklärung: vor der Abgabe prüfen"
+  "reportFieldMeaningDeclarationNote": "Der Hinweis der Erklärung: vor der Abgabe prüfen",
+  "reportFieldMeaningEntitlement": "Die verbrauchten Halbtage von denen, die der Monat enthält (Monatsrechnung)",
+  "@reportFieldMeaningEntitlement": {
+    "description": "Report guide: meaning of entitlement"
+  },
+  "reportFieldMeaningServices": "Die Leistungen des Monats, jede mit ihrem Betrag (Monatsrechnung)",
+  "@reportFieldMeaningServices": {
+    "description": "Report guide: meaning of services"
+  },
+  "reportFieldMeaningServicesTotal": "Was die Leistungen des Monats zusammen kosten (Monatsrechnung)",
+  "@reportFieldMeaningServicesTotal": {
+    "description": "Report guide: meaning of services_total"
+  },
+  "reportFieldMeaningPackages": "Die im Monat gekauften Tagespakete, jedes mit seinem Betrag (Monatsrechnung)",
+  "@reportFieldMeaningPackages": {
+    "description": "Report guide: meaning of packages"
+  },
+  "reportFieldMeaningOpenPositions": "Was noch auf Bestätigung wartet, jeweils mit seinem Betrag (Monatsrechnung)",
+  "@reportFieldMeaningOpenPositions": {
+    "description": "Report guide: meaning of open_positions"
+  },
+  "reportFieldMeaningPaymentsCredits": "Jede Zahlung und Gutschrift des Monats mit Datum und Betrag (Monatsrechnung)",
+  "@reportFieldMeaningPaymentsCredits": {
+    "description": "Report guide: meaning of payments_credits"
+  },
+  "reportFieldMeaningInvoicedSeparately": "Posten, die auf einer eigenen Rechnung stehen, mit deren Nummer; sie sind in keiner Summe des Monats (Monatsrechnung)",
+  "@reportFieldMeaningInvoicedSeparately": {
+    "description": "Report guide: meaning of invoiced_separately"
+  },
+  "reportFieldMeaningBalanceState": "Wie der Saldo steht: beglichen, offen oder ungeprüft (Monatsrechnung)",
+  "@reportFieldMeaningBalanceState": {
+    "description": "Report guide: meaning of balance_state"
+  },
+  "reportFieldMeaningBalanceAmount": "Der Saldo mit Vorzeichen: unter null ist noch zu zahlen (Monatsrechnung)",
+  "@reportFieldMeaningBalanceAmount": {
+    "description": "Report guide: meaning of balance_amount"
+  },
+  "reportFieldMeaningBalanceNote": "Was der Saldo nicht enthält, solange ein Dokument auf Prüfung wartet (Monatsrechnung)",
+  "@reportFieldMeaningBalanceNote": {
+    "description": "Report guide: meaning of balance_note"
+  }
 }

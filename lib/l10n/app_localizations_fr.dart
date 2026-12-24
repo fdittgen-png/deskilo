@@ -43133,6 +43133,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportFieldMeaningAccountHolder => 'Le titulaire du compte';
 
   @override
+  String get reportFieldMeaningBalanceAmount =>
+      'Le solde avec son signe : en dessous de zéro, c’est ce qui reste à payer (facture mensuelle)';
+
+  @override
+  String get reportFieldMeaningBalanceNote =>
+      'Ce que le solde ne comprend pas tant qu’un document attend sa vérification (facture mensuelle)';
+
+  @override
+  String get reportFieldMeaningBalanceState =>
+      'Où en est le solde : réglé, à régler ou non vérifié (facture mensuelle)';
+
+  @override
   String get reportFieldMeaningBankAccount => 'Le numéro de compte';
 
   @override
@@ -43215,6 +43227,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportFieldMeaningDueDate => 'La date d\'échéance';
 
   @override
+  String get reportFieldMeaningEntitlement =>
+      'Les demi-journées utilisées sur celles que le mois comprend (facture mensuelle)';
+
+  @override
   String get reportFieldMeaningEscompte => 'La mention d\'escompte';
 
   @override
@@ -43234,6 +43250,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportFieldMeaningInvoiceReference =>
       'La référence de paiement propre à la facture, fixée à son émission';
+
+  @override
+  String get reportFieldMeaningInvoicedSeparately =>
+      'Les frais qui figurent sur une facture à part, avec son numéro ; ils ne comptent dans aucun total du mois (facture mensuelle)';
 
   @override
   String get reportFieldMeaningIssued => 'La date d\'émission';
@@ -43258,6 +43278,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportFieldMeaningNumber => 'Le numéro du document';
 
   @override
+  String get reportFieldMeaningOpenPositions =>
+      'Ce qui attend encore une validation, avec son montant (facture mensuelle)';
+
+  @override
+  String get reportFieldMeaningPackages =>
+      'Les forfaits de jours achetés dans le mois, chacun avec son montant (facture mensuelle)';
+
+  @override
   String get reportFieldMeaningPaidSoFar =>
       'Ce qui a déjà été payé, dès qu\'un paiement a eu lieu';
 
@@ -43275,6 +43303,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportFieldMeaningPayments => 'Les règlements déjà reçus';
+
+  @override
+  String get reportFieldMeaningPaymentsCredits =>
+      'Chaque paiement et crédit du mois, avec sa date et son montant (facture mensuelle)';
 
   @override
   String get reportFieldMeaningPendingExpensesTotal =>
@@ -43381,6 +43413,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportFieldMeaningSellerVatId => 'Le numéro de TVA du vendeur';
+
+  @override
+  String get reportFieldMeaningServices =>
+      'Les services du mois, chacun avec son montant (facture mensuelle)';
+
+  @override
+  String get reportFieldMeaningServicesTotal =>
+      'Ce que coûtent ensemble les services du mois (facture mensuelle)';
 
   @override
   String get reportFieldMeaningSiteAddress => 'L\'adresse du site du document';

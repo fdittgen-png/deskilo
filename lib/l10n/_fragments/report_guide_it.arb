@@ -441,5 +441,45 @@
   "@reportFieldMeaningSpecialMentions": {
     "description": "#966 report guide: meaning of special_mentions"
   },
-  "reportFieldMeaningDeclarationNote": "L'avvertenza della dichiarazione: verificare prima dell'invio"
+  "reportFieldMeaningDeclarationNote": "L'avvertenza della dichiarazione: verificare prima dell'invio",
+  "reportFieldMeaningEntitlement": "Le mezze giornate usate di quelle comprese nel mese (fattura mensile)",
+  "@reportFieldMeaningEntitlement": {
+    "description": "Report guide: meaning of entitlement"
+  },
+  "reportFieldMeaningServices": "I servizi del mese, ciascuno con il suo importo (fattura mensile)",
+  "@reportFieldMeaningServices": {
+    "description": "Report guide: meaning of services"
+  },
+  "reportFieldMeaningServicesTotal": "Quanto costano insieme i servizi del mese (fattura mensile)",
+  "@reportFieldMeaningServicesTotal": {
+    "description": "Report guide: meaning of services_total"
+  },
+  "reportFieldMeaningPackages": "I pacchetti di giorni acquistati nel mese, ciascuno con il suo importo (fattura mensile)",
+  "@reportFieldMeaningPackages": {
+    "description": "Report guide: meaning of packages"
+  },
+  "reportFieldMeaningOpenPositions": "Ciò che attende ancora la convalida, con il suo importo (fattura mensile)",
+  "@reportFieldMeaningOpenPositions": {
+    "description": "Report guide: meaning of open_positions"
+  },
+  "reportFieldMeaningPaymentsCredits": "Ogni pagamento e accredito del mese, con data e importo (fattura mensile)",
+  "@reportFieldMeaningPaymentsCredits": {
+    "description": "Report guide: meaning of payments_credits"
+  },
+  "reportFieldMeaningInvoicedSeparately": "Gli addebiti che sono su una fattura propria, con il suo numero; non rientrano in alcun totale del mese (fattura mensile)",
+  "@reportFieldMeaningInvoicedSeparately": {
+    "description": "Report guide: meaning of invoiced_separately"
+  },
+  "reportFieldMeaningBalanceState": "Come sta il saldo: saldato, aperto o non verificato (fattura mensile)",
+  "@reportFieldMeaningBalanceState": {
+    "description": "Report guide: meaning of balance_state"
+  },
+  "reportFieldMeaningBalanceAmount": "Il saldo con il suo segno: sotto lo zero è quanto resta da pagare (fattura mensile)",
+  "@reportFieldMeaningBalanceAmount": {
+    "description": "Report guide: meaning of balance_amount"
+  },
+  "reportFieldMeaningBalanceNote": "Ciò che il saldo non comprende finché un documento attende la verifica (fattura mensile)",
+  "@reportFieldMeaningBalanceNote": {
+    "description": "Report guide: meaning of balance_note"
+  }
 }

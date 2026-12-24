@@ -141,8 +141,7 @@ String defaultLetterLayoutXml(String kindId, LetterStrings s,
     {% if due_date != "" %}<text style="small">$dueOn {{ due_date }}</text>{% endif %}
     {% if usage_sites != "" %}<text style="small">$sites {{ usage_sites }}</text>{% endif %}
     <text style="small">{{ period }}</text>
-    {% if client_vat_id != "" %}<text style="small">${_esc(s.vatNumber)}: {{ client_vat_id }}</text>{% endif %}
-    {% if client_member_number != "" %}<text style="small">${_esc(s.memberNumber)}: {{ client_member_number }}</text>{% endif %}
+    {% if client_vat_id != "" %}<text style="small">${_esc(s.vatNumber)}: {{ client_vat_id }}</text>{% endif %}{% if client_member_number != "" %}<text style="small">${_esc(s.memberNumber)}: {{ client_member_number }}</text>{% endif %}
     {% if client_legal_id != "" %}<text style="small">{{ client_legal_id }}</text>{% endif %}
     {% if purchase_order != "" %}<text style="small">$orderRef {{ purchase_order }}</text>{% endif %}
     {% if buyer_reference != "" %}<text style="small">$serviceRef {{ buyer_reference }}</text>{% endif %}
@@ -270,8 +269,7 @@ $body
 
   <footer height="30mm">
     <rule/>
-    {% if special_mentions != "" %}<text style="small">{{ special_mentions }}</text>{% endif %}
-    {% if insurance != "" %}<text style="small">{{ insurance }}</text>{% endif %}
+    {% if special_mentions != "" %}<text style="small">{{ special_mentions }}</text>{% endif %}{% if insurance != "" %}<text style="small">{{ insurance }}</text>{% endif %}
     <columns>
       <column>
         <text style="small">{{ workspace }}</text>

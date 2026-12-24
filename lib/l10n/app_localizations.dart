@@ -66257,6 +66257,24 @@ abstract class AppLocalizations {
   /// **'The account holder'**
   String get reportFieldMeaningAccountHolder;
 
+  /// Report guide: meaning of balance_amount
+  ///
+  /// In en, this message translates to:
+  /// **'The balance with its sign: below zero is what is still to pay (monthly bill)'**
+  String get reportFieldMeaningBalanceAmount;
+
+  /// Report guide: meaning of balance_note
+  ///
+  /// In en, this message translates to:
+  /// **'What the balance does not include while a document awaits verification (monthly bill)'**
+  String get reportFieldMeaningBalanceNote;
+
+  /// Report guide: meaning of balance_state
+  ///
+  /// In en, this message translates to:
+  /// **'How the balance stands: settled, outstanding, or not verified (monthly bill)'**
+  String get reportFieldMeaningBalanceState;
+
   /// #966 report guide: meaning of bank_account
   ///
   /// In en, this message translates to:
@@ -66401,6 +66419,12 @@ abstract class AppLocalizations {
   /// **'The settlement date'**
   String get reportFieldMeaningDueDate;
 
+  /// Report guide: meaning of entitlement
+  ///
+  /// In en, this message translates to:
+  /// **'The half-days used of those the month includes (monthly bill)'**
+  String get reportFieldMeaningEntitlement;
+
   /// #966 report guide: meaning of escompte
   ///
   /// In en, this message translates to:
@@ -66436,6 +66460,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The invoice\'s own payment reference, fixed when it was issued'**
   String get reportFieldMeaningInvoiceReference;
+
+  /// Report guide: meaning of invoiced_separately
+  ///
+  /// In en, this message translates to:
+  /// **'Charges that are on an invoice of their own, with its number; they are in no total of the month (monthly bill)'**
+  String get reportFieldMeaningInvoicedSeparately;
 
   /// #966 report guide: meaning of issued
   ///
@@ -66479,6 +66509,18 @@ abstract class AppLocalizations {
   /// **'The document\'s number'**
   String get reportFieldMeaningNumber;
 
+  /// Report guide: meaning of open_positions
+  ///
+  /// In en, this message translates to:
+  /// **'What still awaits validation, each with its amount (monthly bill)'**
+  String get reportFieldMeaningOpenPositions;
+
+  /// Report guide: meaning of packages
+  ///
+  /// In en, this message translates to:
+  /// **'The day packages bought in the month, each with its amount (monthly bill)'**
+  String get reportFieldMeaningPackages;
+
   /// #4892 report guide: meaning of paid_so_far
   ///
   /// In en, this message translates to:
@@ -66508,6 +66550,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payments already received'**
   String get reportFieldMeaningPayments;
+
+  /// Report guide: meaning of payments_credits
+  ///
+  /// In en, this message translates to:
+  /// **'Each payment and credit of the month, with its date and amount (monthly bill)'**
+  String get reportFieldMeaningPaymentsCredits;
 
   /// #966 report guide: meaning of pending_expenses_total
   ///
@@ -66676,6 +66724,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The seller\'s VAT number'**
   String get reportFieldMeaningSellerVatId;
+
+  /// Report guide: meaning of services
+  ///
+  /// In en, this message translates to:
+  /// **'The month\'s services, each with its amount (monthly bill)'**
+  String get reportFieldMeaningServices;
+
+  /// Report guide: meaning of services_total
+  ///
+  /// In en, this message translates to:
+  /// **'What the month\'s services cost together (monthly bill)'**
+  String get reportFieldMeaningServicesTotal;
 
   /// #966 report guide: meaning of site_address
   ///

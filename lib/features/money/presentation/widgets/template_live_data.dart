@@ -6,12 +6,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../events/providers/event_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/bill_sections.dart';
 import '../../domain/report_data.dart';
+import '../../domain/report_data_bill.dart';
 import '../../domain/report_data_letters.dart';
 import '../../domain/report_facts.dart' show StatementFacts;
 import '../../domain/report_kind.dart';
 import '../../providers/money_providers.dart';
+import '../bill_words.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
 import '../report_facts_of.dart';
 import '../report_strings_l10n.dart';
@@ -60,6 +64,9 @@ Map<String, Object?>? _liveReportData(
       final me = ref.read(myMemberProvider).value;
       final names = ref.read(memberNamesProvider).requireValue;
       if (statement == null || workspace == null) return null;
+      // the bill's own lists, as its export prints them
+      final ledger = ref.read(myLedgerProvider).value;
+      final events = ref.read(eventsProvider).value;
       return statementReportData(
         reportStringsFor(context),
         StatementFacts(
@@ -70,8 +77,18 @@ Map<String, Object?>? _liveReportData(
           currencyCode: workspace.currencyCode,
           workspace: workspace,
           memberTerms: me == null ? null : memberTermsFor(ref, me.id),
+          printedAt: now,
         ),
         reference: reference,
+        bill: me == null || ledger == null || events == null
+            ? null
+            : BillFacts(
+                sections: buildBillSections(
+                  period: period, memberId: me.id, ledger: ledger, pendingEvents: events, nowPeriod: period,
+                ),
+                words: billWordsOf(context.l10n, statement),
+                timezone: workspace.timezone,
+              ),
       );
     case ReportDocument.agreement:
       final me = ref.read(myMemberProvider).value;
