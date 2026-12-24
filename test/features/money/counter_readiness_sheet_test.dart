@@ -101,7 +101,7 @@ void main() {
         expect(find.text(_en.tillReadinessCase('FR', _en.tillDeclarationNone)), findsOneWidget);
         expect(find.byKey(const ValueKey('counter-readiness-summary-ready')), findsOneWidget);
         await _scrollTo(tester, _setting('counter.fiscal_obligation'));
-        expect(find.text(_en.settingCurrentValue(_en.settingChoiceCounterFiscalObligationNone, '').trim()), findsOneWidget);
+        expect(find.text(_en.settingChoiceCounterFiscalObligationNone), findsOneWidget);
         expect(find.textContaining('register_required'), findsNothing);
         expect(find.textContaining('Now: none'), findsNothing);
         expect(tester.takeException(), isNull);
@@ -113,7 +113,7 @@ void main() {
         expect(find.byKey(const ValueKey('counter-readiness-summary-blocked')), findsOneWidget);
         expect(find.byKey(const ValueKey('counter-readiness-issue_receipt-unavailable')), findsOneWidget);
         await _scrollTo(tester, _setting('counter.fiscal_obligation'));
-        expect(find.text(_en.settingCurrentValue(_en.settingChoiceCounterFiscalObligationRegister, '').trim()), findsOneWidget);
+        expect(find.text(_en.settingChoiceCounterFiscalObligationRegister), findsOneWidget);
         expect(find.textContaining('register_required'), findsNothing);
         expect(tester.takeException(), isNull);
       });
@@ -141,7 +141,7 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
-      testWidgets('#5229 a French business: whole-business settings, no German TSE cutoff, buttons named', (tester) async {
+      testWidgets('#5229 a French business: whole-business settings, no German TSE cutoff, rows named', (tester) async {
         await _open(tester, size, declared: 'none');
         await _scrollTo(tester, find.byKey(const ValueKey('counter-readiness-settings-scope')));
         expect(find.text(_en.tillReadinessSettingsScope), findsOneWidget);
@@ -149,9 +149,7 @@ void main() {
         expect(_setting('counter.fiscal_year_start_month'), findsOneWidget);
         expect(_setting('counter.tse_outage_cutoff_hours'), findsNothing);
         final label = settingLabel(_en, 'counter.layout_max_cells');
-        expect(find.byTooltip(_en.settingHistoryOf(label)), findsOneWidget);
-        expect(find.byTooltip(_en.settingEditOf(label)), findsOneWidget);
-        expect(find.byTooltip(_en.settingHistory), findsNothing);
+        expect(find.descendant(of: _setting('counter.layout_max_cells'), matching: find.text(label)), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
 
@@ -165,9 +163,11 @@ void main() {
       testWidgets('#5229 a member without the settings right reads the settings and is offered no Change', (tester) async {
         await _open(tester, size, declared: 'none', rights: const {});
         await _scrollTo(tester, _setting('counter.layout_max_cells'));
-        expect(find.byKey(const ValueKey('setting-history-counter.layout_max_cells')), findsOneWidget);
-        expect(find.byKey(const ValueKey('setting-edit-counter.layout_max_cells')), findsNothing);
-        expect(find.byKey(const ValueKey('setting-edit-counter.fiscal_obligation')), findsNothing);
+        await tester.ensureVisible(_setting('counter.layout_max_cells'));
+        await tester.tap(_setting('counter.layout_max_cells'));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('setting-read-counter.layout_max_cells')), findsOneWidget);
+        expect(find.byKey(const ValueKey('setting-value')), findsNothing);
         expect(tester.takeException(), isNull);
       });
     });

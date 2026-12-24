@@ -146,6 +146,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/settings/colours': {_P.workspaceSettings},
   '/settings/questions': {_P.workspaceSettings},
   '/settings/units': {_P.workspaceSettings}, // #4442
+  '/settings/values': {_P.workspaceSettings},
   '/settings/devices': {_P.workspaceSettings}, // #4466
   '/settings/customer-links': {_P.manageMembers}, // #4168
   // #4485 — the Master data page: who may open one of its kinds' screens (the

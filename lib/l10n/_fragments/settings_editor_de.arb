@@ -103,18 +103,6 @@
       }
     }
   },
-  "settingCurrentValue": "Aktuell: {value} {unit}",
-  "@settingCurrentValue": {
-    "description": "#2484 settings: Current value.",
-    "placeholders": {
-      "value": {
-        "type": "String"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
   "settingOriginWorkspace": "Für diesen Arbeitsbereich festgelegt",
   "@settingOriginWorkspace": {
     "description": "#2484 settings: Origin."
@@ -134,10 +122,6 @@
   "settingGuardrailFallback": "Von der Software festgelegt; sie wird angezeigt, damit Sie wissen, dass es sie gibt.",
   "@settingGuardrailFallback": {
     "description": "#2484 settings: Reason when a guardrail has no note."
-  },
-  "settingEdit": "Ändern",
-  "@settingEdit": {
-    "description": "#2484 settings: Edit button."
   },
   "settingHistory": "Verlauf",
   "@settingHistory": {
@@ -216,8 +200,6 @@
       }
     }
   },
-  "settingHistoryOf": "Verlauf von {setting}",
-  "settingEditOf": "{setting} ändern",
   "settingValueWithUnit": "{value} {unit}",
   "@settingValueWithUnit": {
     "description": "a setting's value with its unit",

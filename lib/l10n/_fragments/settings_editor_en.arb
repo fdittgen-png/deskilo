@@ -103,18 +103,6 @@
       }
     }
   },
-  "settingCurrentValue": "Now: {value} {unit}",
-  "@settingCurrentValue": {
-    "description": "#2484 settings: Current value.",
-    "placeholders": {
-      "value": {
-        "type": "String"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
   "settingOriginWorkspace": "Set for this workspace",
   "@settingOriginWorkspace": {
     "description": "#2484 settings: Origin."
@@ -134,10 +122,6 @@
   "settingGuardrailFallback": "Fixed by the software; it is shown so you know it exists.",
   "@settingGuardrailFallback": {
     "description": "#2484 settings: Reason when a guardrail has no note."
-  },
-  "settingEdit": "Change",
-  "@settingEdit": {
-    "description": "#2484 settings: Edit button."
   },
   "settingHistory": "History",
   "@settingHistory": {
@@ -212,24 +196,6 @@
     "description": "#4655 settings: a setting the person may not change says which right changes it.",
     "placeholders": {
       "right": {
-        "type": "String"
-      }
-    }
-  },
-  "settingHistoryOf": "History of {setting}",
-  "@settingHistoryOf": {
-    "description": "#5229 settings: the accessible name of a setting's History button",
-    "placeholders": {
-      "setting": {
-        "type": "String"
-      }
-    }
-  },
-  "settingEditOf": "Change {setting}",
-  "@settingEditOf": {
-    "description": "#5229 settings: the accessible name of a setting's Change button",
-    "placeholders": {
-      "setting": {
         "type": "String"
       }
     }

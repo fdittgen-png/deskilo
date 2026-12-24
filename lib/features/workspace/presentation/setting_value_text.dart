@@ -68,15 +68,6 @@ String settingValueText(BuildContext context, SettingDefinition d, Object? value
   return unit.isEmpty || shown.isEmpty || d.type == SettingType.text ? shown : l10n.settingValueWithUnit(shown, unit);
 }
 
-/// "Now: …" of [d]: an amount as money, a choice by its name, anything else as [shown] with its unit.
-String settingNowText(AppLocalizations l10n, SettingDefinition d, Object? value, String shown, MinorMoney money) {
-  if (isMinorMoneySetting(d) && value is num) return l10n.settingCurrentValue(money(value.toInt()), '').trim();
-  if (d.type == SettingType.choice) {
-    return l10n.settingCurrentValue(settingChoiceLabel(l10n, d.key, '$value'), settingUnitLabel(l10n, d.unit)).trim();
-  }
-  return l10n.settingCurrentValue(shown, settingUnitLabel(l10n, d.unit));
-}
-
 /// The bounds of [d] as [settingRangeLabel] says them, an amount's bounds as money.
 String? settingRangeText(AppLocalizations l10n, SettingDefinition d, MinorMoney money) {
   if (!isMinorMoneySetting(d)) return settingRangeLabel(l10n, d);

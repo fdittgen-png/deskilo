@@ -1,0 +1,83 @@
+{
+  "settingSectionMoney": "Money",
+  "@settingSectionMoney": {
+    "description": "the section of the settings values about bills, quotes, payments and VAT"
+  },
+  "settingSectionBookings": "Bookings",
+  "@settingSectionBookings": {
+    "description": "the section of the settings values about bookings and the calendar"
+  },
+  "settingSectionSessions": "Classes, appointments and rooms",
+  "@settingSectionSessions": {
+    "description": "the section of the settings values about classes, appointments, rooms and teachers’ fees"
+  },
+  "settingSectionTill": "Till",
+  "@settingSectionTill": {
+    "description": "the section of the settings values about the till"
+  },
+  "settingSectionGoods": "Goods",
+  "@settingSectionGoods": {
+    "description": "the section of the settings values about stock and assets"
+  },
+  "settingSectionPeople": "Messages and people",
+  "@settingSectionPeople": {
+    "description": "the section of the settings values about messages, presence and the directory"
+  },
+  "settingSectionBusiness": "Business",
+  "@settingSectionBusiness": {
+    "description": "the section of the settings values about the business itself"
+  },
+  "settingSectionReports": "Reports",
+  "@settingSectionReports": {
+    "description": "the section of the settings values about reports and key figures"
+  },
+  "settingSectionSecurity": "Security and records",
+  "@settingSectionSecurity": {
+    "description": "the section of the settings values about access, privacy and records"
+  },
+  "settingSectionTechnical": "Technical",
+  "@settingSectionTechnical": {
+    "description": "the last section of the settings values: what only tunes the program"
+  },
+  "settingPartClasses": "Classes",
+  "@settingPartClasses": {
+    "description": "a small heading among the settings values"
+  },
+  "settingPartAppointments": "Appointments",
+  "@settingPartAppointments": {
+    "description": "a small heading among the settings values"
+  },
+  "settingPartRooms": "Rooms",
+  "@settingPartRooms": {
+    "description": "a small heading among the settings values"
+  },
+  "settingPartFees": "Teachers’ fees",
+  "@settingPartFees": {
+    "description": "a small heading among the settings values"
+  },
+  "settingsFind": "Find a value",
+  "@settingsFind": {
+    "description": "the hint of the filter over the settings values"
+  },
+  "settingsNoMatch": "No value matches “{query}”.",
+  "@settingsNoMatch": {
+    "description": "the filter over the settings values found nothing",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "settingEarlierValues": "Earlier values",
+  "@settingEarlierValues": {
+    "description": "the button and the title of the values a setting has had"
+  },
+  "settingNotSet": "Not set",
+  "@settingNotSet": {
+    "description": "stands in place of a value that is empty"
+  },
+  "settingsInstallationOnly": "Only the operator of this installation can see its values.",
+  "@settingsInstallationOnly": {
+    "description": "the page of the installation’s values, opened by somebody else"
+  }
+}

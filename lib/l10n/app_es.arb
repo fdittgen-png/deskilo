@@ -27948,23 +27948,7 @@
   "@settingCouldNotSave": {
     "description": "#2484 settings: Snackbar."
   },
-  "settingCurrentValue": "Ahora: {value} {unit}",
-  "@settingCurrentValue": {
-    "description": "#2484 settings: Current value.",
-    "placeholders": {
-      "value": {
-        "type": "String"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
-  "settingEdit": "Cambiar",
-  "@settingEdit": {
-    "description": "#2484 settings: Edit button."
-  },
-  "settingEditOf": "Cambiar {setting}",
+  "settingEarlierValues": "Valores anteriores",
   "settingEditWithheld": "Lo cambia quien tiene el derecho: {right}",
   "@settingEditWithheld": {
     "description": "#4655 settings: a setting the person may not change says which right changes it.",
@@ -28426,7 +28410,6 @@
   "@settingHistoryEmpty": {
     "description": "#2484 settings: History empty."
   },
-  "settingHistoryOf": "Historial de {setting}",
   "settingLabelAppsPromisesAndroidFdroid": "Prometida en F-Droid",
   "settingLabelAppsPromisesAndroidPlay": "Prometida en Google Play",
   "settingLabelAppsPromisesIos": "Prometida en el App Store",
@@ -28833,6 +28816,7 @@
       }
     }
   },
+  "settingNotSet": "Sin definir",
   "settingNoteField": "Nota (opcional)",
   "@settingNoteField": {
     "description": "#2484 settings: Field label."
@@ -28849,6 +28833,10 @@
   "@settingOriginWorkspace": {
     "description": "#2484 settings: Origin."
   },
+  "settingPartAppointments": "Citas",
+  "settingPartClasses": "Clases",
+  "settingPartFees": "Honorarios de los profesores",
+  "settingPartRooms": "Salas",
   "settingPlaceAmbiguous": "El código {code} lo llevan varios lugares: elija uno. Las facturas con mercancías se rechazan hasta que lo haga.",
   "@settingPlaceAmbiguous": {
     "description": "#4495 the place of a setting",
@@ -28931,6 +28919,16 @@
   "@settingSaved": {
     "description": "#2484 settings: Snackbar."
   },
+  "settingSectionBookings": "Reservas",
+  "settingSectionBusiness": "Negocio",
+  "settingSectionGoods": "Mercancías",
+  "settingSectionMoney": "Dinero",
+  "settingSectionPeople": "Mensajes y personas",
+  "settingSectionReports": "Informes",
+  "settingSectionSecurity": "Seguridad y registros",
+  "settingSectionSessions": "Clases, citas y salas",
+  "settingSectionTechnical": "Técnico",
+  "settingSectionTill": "Caja",
   "settingServiceGone": "El servicio elegido ya no se ofrece. Elija otro.",
   "settingServiceNone": "Ningún servicio elegido",
   "settingServicePick": "Elegir un servicio",
@@ -29071,8 +29069,11 @@
   "@settingsEmpty": {
     "description": "#2484 settings: Empty editor."
   },
+  "settingsFind": "Buscar un valor",
   "settingsFrontCamera": "Escanear con la cámara frontal",
   "settingsFrontCameraDesc": "Las tarjetas se leen con la cámara del lado de la pantalla — desactívelo para usar la cámara trasera.",
+  "settingsInstallationOnly": "Solo quien opera esta instalación puede ver sus valores.",
+  "settingsNoMatch": "Ningún valor coincide con «{query}».",
   "settingsOfflineRegistry": "Se muestran los valores por defecto integrados: no se pudo contactar con el servidor, por ahora no se puede cambiar nada.",
   "@settingsOfflineRegistry": {
     "description": "#2484 settings: Banner: the editor shows the bundled registry."

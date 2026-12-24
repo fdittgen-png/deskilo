@@ -56,6 +56,14 @@ class WorkspaceBusinessRows extends ConsumerWidget {
             onTap: () => context.push(Routes.settingsPublicPage),
           ),
         ...setupReadinessCards(workspace.id),
+        // last: the single values of the whole business, each of them found by its section or by the filter
+        if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.configurableSettings))
+          ListTile(
+            key: const Key('workspaceSettingsConfigurable'),
+            title: Text(l10n.settingsWorkspaceTitle),
+            leading: const Icon(Icons.tune_outlined),
+            onTap: () => context.push(Routes.settingsValues),
+          ),
       ],
     );
   }

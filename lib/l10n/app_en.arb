@@ -67357,30 +67357,9 @@
   "@settingCouldNotSave": {
     "description": "#2484 settings: Snackbar."
   },
-  "settingCurrentValue": "Now: {value} {unit}",
-  "@settingCurrentValue": {
-    "description": "#2484 settings: Current value.",
-    "placeholders": {
-      "value": {
-        "type": "String"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
-  "settingEdit": "Change",
-  "@settingEdit": {
-    "description": "#2484 settings: Edit button."
-  },
-  "settingEditOf": "Change {setting}",
-  "@settingEditOf": {
-    "description": "#5229 settings: the accessible name of a setting's Change button",
-    "placeholders": {
-      "setting": {
-        "type": "String"
-      }
-    }
+  "settingEarlierValues": "Earlier values",
+  "@settingEarlierValues": {
+    "description": "the button and the title of the values a setting has had"
   },
   "settingEditWithheld": "Changed by whoever holds the right: {right}",
   "@settingEditWithheld": {
@@ -68275,15 +68254,6 @@
   "@settingHistoryEmpty": {
     "description": "#2484 settings: History empty."
   },
-  "settingHistoryOf": "History of {setting}",
-  "@settingHistoryOf": {
-    "description": "#5229 settings: the accessible name of a setting's History button",
-    "placeholders": {
-      "setting": {
-        "type": "String"
-      }
-    }
-  },
   "settingLabelAppsPromisesAndroidFdroid": "Promised on F-Droid",
   "@settingLabelAppsPromisesAndroidFdroid": {
     "description": "#3732 Platform setting apps.promises_android_fdroid: its name in the settings editor"
@@ -69116,6 +69086,10 @@
       }
     }
   },
+  "settingNotSet": "Not set",
+  "@settingNotSet": {
+    "description": "stands in place of a value that is empty"
+  },
   "settingNoteField": "Note (optional)",
   "@settingNoteField": {
     "description": "#2484 settings: Field label."
@@ -69131,6 +69105,22 @@
   "settingOriginWorkspace": "Set for this workspace",
   "@settingOriginWorkspace": {
     "description": "#2484 settings: Origin."
+  },
+  "settingPartAppointments": "Appointments",
+  "@settingPartAppointments": {
+    "description": "a small heading among the settings values"
+  },
+  "settingPartClasses": "Classes",
+  "@settingPartClasses": {
+    "description": "a small heading among the settings values"
+  },
+  "settingPartFees": "Teachers’ fees",
+  "@settingPartFees": {
+    "description": "a small heading among the settings values"
+  },
+  "settingPartRooms": "Rooms",
+  "@settingPartRooms": {
+    "description": "a small heading among the settings values"
   },
   "settingPlaceAmbiguous": "The code {code} is carried by several places: pick one. Invoices with goods are refused until you do.",
   "@settingPlaceAmbiguous": {
@@ -69216,6 +69206,46 @@
   "settingSaved": "Setting saved",
   "@settingSaved": {
     "description": "#2484 settings: Snackbar."
+  },
+  "settingSectionBookings": "Bookings",
+  "@settingSectionBookings": {
+    "description": "the section of the settings values about bookings and the calendar"
+  },
+  "settingSectionBusiness": "Business",
+  "@settingSectionBusiness": {
+    "description": "the section of the settings values about the business itself"
+  },
+  "settingSectionGoods": "Goods",
+  "@settingSectionGoods": {
+    "description": "the section of the settings values about stock and assets"
+  },
+  "settingSectionMoney": "Money",
+  "@settingSectionMoney": {
+    "description": "the section of the settings values about bills, quotes, payments and VAT"
+  },
+  "settingSectionPeople": "Messages and people",
+  "@settingSectionPeople": {
+    "description": "the section of the settings values about messages, presence and the directory"
+  },
+  "settingSectionReports": "Reports",
+  "@settingSectionReports": {
+    "description": "the section of the settings values about reports and key figures"
+  },
+  "settingSectionSecurity": "Security and records",
+  "@settingSectionSecurity": {
+    "description": "the section of the settings values about access, privacy and records"
+  },
+  "settingSectionSessions": "Classes, appointments and rooms",
+  "@settingSectionSessions": {
+    "description": "the section of the settings values about classes, appointments, rooms and teachers’ fees"
+  },
+  "settingSectionTechnical": "Technical",
+  "@settingSectionTechnical": {
+    "description": "the last section of the settings values: what only tunes the program"
+  },
+  "settingSectionTill": "Till",
+  "@settingSectionTill": {
+    "description": "the section of the settings values about the till"
   },
   "settingServiceGone": "The service chosen is no longer on offer. Choose another.",
   "@settingServiceGone": {
@@ -69402,6 +69432,10 @@
   "@settingsEmpty": {
     "description": "#2484 settings: Empty editor."
   },
+  "settingsFind": "Find a value",
+  "@settingsFind": {
+    "description": "the hint of the filter over the settings values"
+  },
   "settingsFrontCamera": "Scan with the front camera",
   "@settingsFrontCamera": {
     "description": "Settings switch: badge QR scanning uses the screen-side camera (default on)"
@@ -69409,6 +69443,19 @@
   "settingsFrontCameraDesc": "Badges are read with the screen-side camera — turn off to use the back camera.",
   "@settingsFrontCameraDesc": {
     "description": "Subtitle of the front-camera switch"
+  },
+  "settingsInstallationOnly": "Only the operator of this installation can see its values.",
+  "@settingsInstallationOnly": {
+    "description": "the page of the installation’s values, opened by somebody else"
+  },
+  "settingsNoMatch": "No value matches “{query}”.",
+  "@settingsNoMatch": {
+    "description": "the filter over the settings values found nothing",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
   },
   "settingsOfflineRegistry": "Showing the built-in defaults: the server could not be reached, so nothing can be changed now.",
   "@settingsOfflineRegistry": {

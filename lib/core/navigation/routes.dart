@@ -58,6 +58,8 @@ abstract final class Routes {
   static const features = '/features';
   static const installationAssistants = '/installation/assistants';
   static const installationDiagnostics = '/installation/diagnostics'; // #4731
+  /// The values of the whole installation, for its operator.
+  static const installationSettings = '/installation/settings';
   static const invoiceRegister = '/invoice-register';
   static const invoices = '/invoices';
   static const invoicingStandaloneNew = '/invoicing/standalone/new';
@@ -191,6 +193,8 @@ abstract final class Routes {
   static const settingsRolesOfThisSpace = '/settings/roles-of-this-space';
   static const settingsSites = '/settings/sites';
   static const settingsUnits = '/settings/units';
+  /// The values of the business, in sections and with a filter.
+  static const settingsValues = '/settings/values';
   static const settingsWhatYouCanDo = '/settings/what-you-can-do';
   static const setup = '/setup';
   static const setupLaunch = '/setup/launch';

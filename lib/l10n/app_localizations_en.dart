@@ -51080,17 +51080,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingCouldNotSave => 'The setting could not be saved';
 
   @override
-  String settingCurrentValue(String value, String unit) {
-    return 'Now: $value $unit';
-  }
-
-  @override
-  String get settingEdit => 'Change';
-
-  @override
-  String settingEditOf(String setting) {
-    return 'Change $setting';
-  }
+  String get settingEarlierValues => 'Earlier values';
 
   @override
   String settingEditWithheld(String right) {
@@ -51954,11 +51944,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingHistoryEmpty => 'No stored version: the default applies.';
 
   @override
-  String settingHistoryOf(String setting) {
-    return 'History of $setting';
-  }
-
-  @override
   String get settingLabelAppsPromisesAndroidFdroid => 'Promised on F-Droid';
 
   @override
@@ -52689,6 +52674,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get settingNotSet => 'Not set';
+
+  @override
   String get settingNoteField => 'Note (optional)';
 
   @override
@@ -52699,6 +52687,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingOriginWorkspace => 'Set for this workspace';
+
+  @override
+  String get settingPartAppointments => 'Appointments';
+
+  @override
+  String get settingPartClasses => 'Classes';
+
+  @override
+  String get settingPartFees => 'Teachers’ fees';
+
+  @override
+  String get settingPartRooms => 'Rooms';
 
   @override
   String settingPlaceAmbiguous(String code) {
@@ -52751,6 +52751,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingSaved => 'Setting saved';
+
+  @override
+  String get settingSectionBookings => 'Bookings';
+
+  @override
+  String get settingSectionBusiness => 'Business';
+
+  @override
+  String get settingSectionGoods => 'Goods';
+
+  @override
+  String get settingSectionMoney => 'Money';
+
+  @override
+  String get settingSectionPeople => 'Messages and people';
+
+  @override
+  String get settingSectionReports => 'Reports';
+
+  @override
+  String get settingSectionSecurity => 'Security and records';
+
+  @override
+  String get settingSectionSessions => 'Classes, appointments and rooms';
+
+  @override
+  String get settingSectionTechnical => 'Technical';
+
+  @override
+  String get settingSectionTill => 'Till';
 
   @override
   String get settingServiceGone =>
@@ -52879,11 +52909,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsEmpty => 'No settings here.';
 
   @override
+  String get settingsFind => 'Find a value';
+
+  @override
   String get settingsFrontCamera => 'Scan with the front camera';
 
   @override
   String get settingsFrontCameraDesc =>
       'Badges are read with the screen-side camera — turn off to use the back camera.';
+
+  @override
+  String get settingsInstallationOnly =>
+      'Only the operator of this installation can see its values.';
+
+  @override
+  String settingsNoMatch(String query) {
+    return 'No value matches “$query”.';
+  }
 
   @override
   String get settingsOfflineRegistry =>

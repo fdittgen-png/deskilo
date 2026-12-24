@@ -27948,23 +27948,7 @@
   "@settingCouldNotSave": {
     "description": "#2484 settings: Snackbar."
   },
-  "settingCurrentValue": "Aktuell: {value} {unit}",
-  "@settingCurrentValue": {
-    "description": "#2484 settings: Current value.",
-    "placeholders": {
-      "value": {
-        "type": "String"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
-  "settingEdit": "Ändern",
-  "@settingEdit": {
-    "description": "#2484 settings: Edit button."
-  },
-  "settingEditOf": "{setting} ändern",
+  "settingEarlierValues": "Frühere Werte",
   "settingEditWithheld": "Geändert von wem das Recht hat: {right}",
   "@settingEditWithheld": {
     "description": "#4655 settings: a setting the person may not change says which right changes it.",
@@ -28426,7 +28410,6 @@
   "@settingHistoryEmpty": {
     "description": "#2484 settings: History empty."
   },
-  "settingHistoryOf": "Verlauf von {setting}",
   "settingLabelAppsPromisesAndroidFdroid": "Zugesagt auf F-Droid",
   "settingLabelAppsPromisesAndroidPlay": "Zugesagt auf Google Play",
   "settingLabelAppsPromisesIos": "Zugesagt im App Store",
@@ -28833,6 +28816,7 @@
       }
     }
   },
+  "settingNotSet": "Nicht festgelegt",
   "settingNoteField": "Notiz (optional)",
   "@settingNoteField": {
     "description": "#2484 settings: Field label."
@@ -28849,6 +28833,10 @@
   "@settingOriginWorkspace": {
     "description": "#2484 settings: Origin."
   },
+  "settingPartAppointments": "Termine",
+  "settingPartClasses": "Kurse",
+  "settingPartFees": "Honorare der Lehrenden",
+  "settingPartRooms": "Räume",
   "settingPlaceAmbiguous": "Der Code {code} gehört zu mehreren Orten: Wählen Sie einen. Rechnungen mit Waren werden abgelehnt, bis Sie es tun.",
   "@settingPlaceAmbiguous": {
     "description": "#4495 the place of a setting",
@@ -28931,6 +28919,16 @@
   "@settingSaved": {
     "description": "#2484 settings: Snackbar."
   },
+  "settingSectionBookings": "Buchungen",
+  "settingSectionBusiness": "Betrieb",
+  "settingSectionGoods": "Waren",
+  "settingSectionMoney": "Geld",
+  "settingSectionPeople": "Nachrichten und Personen",
+  "settingSectionReports": "Berichte",
+  "settingSectionSecurity": "Sicherheit und Aufzeichnungen",
+  "settingSectionSessions": "Kurse, Termine und Räume",
+  "settingSectionTechnical": "Technisches",
+  "settingSectionTill": "Kasse",
   "settingServiceGone": "Die gewählte Leistung wird nicht mehr angeboten. Wählen Sie eine andere.",
   "settingServiceNone": "Keine Leistung gewählt",
   "settingServicePick": "Leistung wählen",
@@ -29071,8 +29069,11 @@
   "@settingsEmpty": {
     "description": "#2484 settings: Empty editor."
   },
+  "settingsFind": "Wert suchen",
   "settingsFrontCamera": "Mit der Frontkamera scannen",
   "settingsFrontCameraDesc": "Badges werden mit der Kamera auf der Bildschirmseite gelesen — ausschalten für die Rückkamera.",
+  "settingsInstallationOnly": "Nur wer diese Installation betreibt, kann ihre Werte sehen.",
+  "settingsNoMatch": "Kein Wert passt zu „{query}“.",
   "settingsOfflineRegistry": "Es werden die eingebauten Standardwerte gezeigt: Der Server ist nicht erreichbar, daher lässt sich jetzt nichts ändern.",
   "@settingsOfflineRegistry": {
     "description": "#2484 settings: Banner: the editor shows the bundled registry."

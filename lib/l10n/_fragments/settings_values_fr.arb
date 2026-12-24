@@ -1,0 +1,21 @@
+{
+  "settingSectionMoney": "Argent",
+  "settingSectionBookings": "Réservations",
+  "settingSectionSessions": "Cours, rendez-vous et salles",
+  "settingSectionTill": "Caisse",
+  "settingSectionGoods": "Marchandises",
+  "settingSectionPeople": "Messages et personnes",
+  "settingSectionBusiness": "Entreprise",
+  "settingSectionReports": "Rapports",
+  "settingSectionSecurity": "Sécurité et archives",
+  "settingSectionTechnical": "Technique",
+  "settingPartClasses": "Cours",
+  "settingPartAppointments": "Rendez-vous",
+  "settingPartRooms": "Salles",
+  "settingPartFees": "Honoraires des enseignants",
+  "settingsFind": "Chercher une valeur",
+  "settingsNoMatch": "Aucune valeur ne correspond à « {query} ».",
+  "settingEarlierValues": "Valeurs précédentes",
+  "settingNotSet": "Non défini",
+  "settingsInstallationOnly": "Seul l’opérateur de cette installation peut voir ses valeurs."
+}

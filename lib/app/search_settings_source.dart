@@ -26,6 +26,7 @@ import '../features/workspace/domain/workspace_process.dart';
 import '../features/workspace/presentation/feature_copy.dart';
 import '../features/workspace/presentation/feature_names.dart';
 import '../features/workspace/presentation/search_words.dart';
+import '../features/workspace/presentation/setting_sections.dart';
 import '../features/workspace/presentation/setting_value_text.dart';
 import '../features/workspace/presentation/settings_labels.dart';
 import '../features/workspace/presentation/widgets/feature_switch_flow.dart';
@@ -97,7 +98,7 @@ class _SettingSource implements SearchTaskSource {
       query,
       own.definitions.values.where((d) => d.allows(SettingScope.workspace) ? _mayChange(own, d) : d.editable),
       name: (d) => settingLabel(l10n, d.key),
-      more: (d) => [settingHint(l10n, d.key), settingGroupLabel(l10n, d.group), settingWords(l10n, d.key)],
+      more: (d) => settingSearchTexts(l10n, d),
     );
     // the platform is asked only when one of its values was found
     final platform = found.any((d) => !d.allows(SettingScope.workspace)) &&

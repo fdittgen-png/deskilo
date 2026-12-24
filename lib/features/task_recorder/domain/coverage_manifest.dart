@@ -145,6 +145,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage.excluded('/assistants/connect', ProtectedSurface.provider, title: 'mcpConnectTitle'),
   RouteCoverage.excluded('/database/assistant-approvals', ProtectedSurface.provider, title: 'mcpReviewTitle'),
   RouteCoverage.excluded('/installation/assistants', ProtectedSurface.operator, title: 'instanceTitle'),
+  RouteCoverage.excluded('/installation/settings', ProtectedSurface.operator, title: 'settingsPlatformTitle'),
   RouteCoverage.excluded('/installation/diagnostics', ProtectedSurface.operator, title: 'diagnosticsTitle'),
   RouteCoverage.excluded('/settings/assistants', ProtectedSurface.provider, title: 'mcpPolicyTitle'),
   RouteCoverage.excluded('/settings/assistant-setup', ProtectedSurface.provider, title: 'assistantSetupTitle'),
@@ -216,6 +217,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/stock/expiry', CoverageStatus.planned, owner: '#1884', title: 'stockExpiryTitle'),
   RouteCoverage('/stock/units', CoverageStatus.planned, owner: '#1884', title: 'stockUnitsTitle'),
   // #4442, #4485 -- Settings > Units of measure, and Master data.
+  RouteCoverage('/settings/values', CoverageStatus.planned, owner: '#1884', title: 'settingsWorkspaceTitle'),
   RouteCoverage('/settings/units', CoverageStatus.planned, owner: '#1884', title: 'featureUnitsOfMeasureTitle'),
   RouteCoverage('/settings/devices', CoverageStatus.planned, owner: '#1884', title: 'devicePairingTitle'), RouteCoverage('/settings/customer-links', CoverageStatus.planned, owner: '#1884', title: 'businessLinksAskedTitle'),
   RouteCoverage('/money/bank-accounts', CoverageStatus.planned, owner: '#1884', title: 'bankAccountsTitle'),

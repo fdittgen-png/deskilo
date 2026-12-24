@@ -78879,23 +78879,11 @@ abstract class AppLocalizations {
   /// **'The setting could not be saved'**
   String get settingCouldNotSave;
 
-  /// #2484 settings: Current value.
+  /// the button and the title of the values a setting has had
   ///
   /// In en, this message translates to:
-  /// **'Now: {value} {unit}'**
-  String settingCurrentValue(String value, String unit);
-
-  /// #2484 settings: Edit button.
-  ///
-  /// In en, this message translates to:
-  /// **'Change'**
-  String get settingEdit;
-
-  /// #5229 settings: the accessible name of a setting's Change button
-  ///
-  /// In en, this message translates to:
-  /// **'Change {setting}'**
-  String settingEditOf(String setting);
+  /// **'Earlier values'**
+  String get settingEarlierValues;
 
   /// #4655 settings: a setting the person may not change says which right changes it.
   ///
@@ -80217,12 +80205,6 @@ abstract class AppLocalizations {
   /// **'No stored version: the default applies.'**
   String get settingHistoryEmpty;
 
-  /// #5229 settings: the accessible name of a setting's History button
-  ///
-  /// In en, this message translates to:
-  /// **'History of {setting}'**
-  String settingHistoryOf(String setting);
-
   /// #3732 Platform setting apps.promises_android_fdroid: its name in the settings editor
   ///
   /// In en, this message translates to:
@@ -81447,6 +81429,12 @@ abstract class AppLocalizations {
   /// **'At least {min} {unit}'**
   String settingMinOnly(String min, String unit);
 
+  /// stands in place of a value that is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get settingNotSet;
+
   /// #2484 settings: Field label.
   ///
   /// In en, this message translates to:
@@ -81470,6 +81458,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set for this workspace'**
   String get settingOriginWorkspace;
+
+  /// a small heading among the settings values
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get settingPartAppointments;
+
+  /// a small heading among the settings values
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get settingPartClasses;
+
+  /// a small heading among the settings values
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers’ fees'**
+  String get settingPartFees;
+
+  /// a small heading among the settings values
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms'**
+  String get settingPartRooms;
 
   /// #4495 the place of a setting
   ///
@@ -81554,6 +81566,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Setting saved'**
   String get settingSaved;
+
+  /// the section of the settings values about bookings and the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings'**
+  String get settingSectionBookings;
+
+  /// the section of the settings values about the business itself
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get settingSectionBusiness;
+
+  /// the section of the settings values about stock and assets
+  ///
+  /// In en, this message translates to:
+  /// **'Goods'**
+  String get settingSectionGoods;
+
+  /// the section of the settings values about bills, quotes, payments and VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get settingSectionMoney;
+
+  /// the section of the settings values about messages, presence and the directory
+  ///
+  /// In en, this message translates to:
+  /// **'Messages and people'**
+  String get settingSectionPeople;
+
+  /// the section of the settings values about reports and key figures
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get settingSectionReports;
+
+  /// the section of the settings values about access, privacy and records
+  ///
+  /// In en, this message translates to:
+  /// **'Security and records'**
+  String get settingSectionSecurity;
+
+  /// the section of the settings values about classes, appointments, rooms and teachers’ fees
+  ///
+  /// In en, this message translates to:
+  /// **'Classes, appointments and rooms'**
+  String get settingSectionSessions;
+
+  /// the last section of the settings values: what only tunes the program
+  ///
+  /// In en, this message translates to:
+  /// **'Technical'**
+  String get settingSectionTechnical;
+
+  /// the section of the settings values about the till
+  ///
+  /// In en, this message translates to:
+  /// **'Till'**
+  String get settingSectionTill;
 
   /// a setting that names a service: the one chosen is gone
   ///
@@ -81789,6 +81861,12 @@ abstract class AppLocalizations {
   /// **'No settings here.'**
   String get settingsEmpty;
 
+  /// the hint of the filter over the settings values
+  ///
+  /// In en, this message translates to:
+  /// **'Find a value'**
+  String get settingsFind;
+
   /// Settings switch: badge QR scanning uses the screen-side camera (default on)
   ///
   /// In en, this message translates to:
@@ -81800,6 +81878,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Badges are read with the screen-side camera — turn off to use the back camera.'**
   String get settingsFrontCameraDesc;
+
+  /// the page of the installation’s values, opened by somebody else
+  ///
+  /// In en, this message translates to:
+  /// **'Only the operator of this installation can see its values.'**
+  String get settingsInstallationOnly;
+
+  /// the filter over the settings values found nothing
+  ///
+  /// In en, this message translates to:
+  /// **'No value matches “{query}”.'**
+  String settingsNoMatch(String query);
 
   /// #2484 settings: Banner: the editor shows the bundled registry.
   ///
