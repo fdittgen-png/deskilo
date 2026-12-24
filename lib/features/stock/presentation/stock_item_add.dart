@@ -23,9 +23,8 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../application/stock_reads.dart';
 import '../domain/stock_page.dart';
 import '../providers/stock_providers.dart';
-import '../providers/workspace_units_providers.dart';
 import 'stock_item_editor.dart';
-import 'stock_item_new_sheet.dart';
+import 'stock_item_form_open.dart';
 
 /// What the add dialog answers: a new item, or the service chosen.
 typedef _Choice = ({bool brandNew, StockItem? service});
@@ -54,7 +53,7 @@ class StockItemAdd {
     final mayCreate = _ref.read(stockServiceCreatorProvider) != null && held.contains(WorkspacePermission.manageServices);
     final chosen = await showAppDialog<_Choice>(context: context, builder: (dialog) => _dialog(dialog, candidates, mayCreate));
     if (chosen == null || !context.mounted) return false;
-    final saved = chosen.brandNew ? await _newItem(context, workspaceId) : await _existing(context, workspaceId, chosen.service!);
+    final saved = chosen.brandNew ? await StockItemForms.openNew(context, _ref, workspaceId) : await _existing(context, workspaceId, chosen.service!);
     if (saved) _ref.invalidate(stockItemsProvider(workspaceId));
     return saved;
   }
@@ -111,36 +110,4 @@ class StockItemAdd {
     itemName: service.name,
     options: (lots: _ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockLots), keep: true, groups: itemGroupsIfOn(_ref)),
   );
-
-  Future<bool> _newItem(BuildContext context, String workspaceId) async {
-    final creator = _ref.read(stockServiceCreatorProvider);
-    if (creator == null) return false;
-    return guardRead(
-      domain: 'stock',
-      message: 'the new item sheet could not read what it needs',
-      read: () async {
-        final vat = await creator.vatChoices(workspaceId);
-        final places = await _ref.read(stockPlaceConfigsProvider(workspaceId).future);
-        final units = await pickableUnitsOf(_ref, workspaceId);
-        if (!context.mounted) return false;
-        return await showNewStockItemSheet(
-          context,
-          (creator: creator, commands: _ref.read(stockConfigCommandsProvider)),
-          workspaceId: workspaceId,
-          choices: (
-            vat: vat,
-            places: places,
-            separator: _ref.read(stockAddressSeparatorProvider),
-            currency: _ref.read(currentWorkspaceProvider).value?.currencyCode ?? '',
-            unit: _ref.read(stockWeighedGoodsProvider) ? 'kg' : 'piece',
-            units: units,
-          ),
-        );
-      },
-      fallback: (_) {
-        if (context.mounted) AppSnack.error(context, context.l10n.stockReadFailed);
-        return false;
-      },
-    );
-  }
 }

@@ -127,7 +127,7 @@ class PurchaseLineMatchView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(l10n.purchaseMatchLine(measured(c.ordered), measured(c.accepted), measured(c.billedBefore), measured(c.proposed))),
-          if (!c.unmatched.isZero || c.exposureCents > 0)
+          if (!c.unmatched.isZero)
             Text(
               l10n.purchaseMatchUnmatched(measured(c.unmatched), money.formatMinor(c.exposureCents)),
               key: ValueKey('purchase-match-unmatched-$no'),

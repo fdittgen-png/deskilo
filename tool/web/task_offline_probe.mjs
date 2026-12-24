@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Actual service-worker/browser storage: first install -> offline reopening,
-// failed update, evicted asset, backend exclusion and explicit removal.
+// failed update, evicted asset, backend exclusion and explicit removal. The
+// page names its script with the commit of the build, as the published one does.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
@@ -9,7 +10,7 @@ import {chromium} from 'playwright';
 
 const worker = await readFile(new URL('../../web/task_tool_sw.js', import.meta.url));
 const assets = new Map([
-  ['index.html', '<html><body>Offline task fixture<script src="runtime.js"></script></body></html>'],
+  ['index.html', '<html><body>Offline task fixture<script src="runtime.js?v=c0de"></script></body></html>'],
   ['runtime.js', 'window.taskRuntimeReady = true;'],
 ]);
 const hash = (data) => createHash('sha256').update(data).digest('hex');
@@ -21,7 +22,7 @@ let corrupt = false;
 let networkAvailable = true;
 const server = createServer((req, res) => {
   if (!networkAvailable) { req.socket.destroy(); return; }
-  const name = req.url.replace(/^\/nested\//, '');
+  const name = req.url.replace(/^\/nested\//, '').replace(/\?.*$/, '');
   res.setHeader('Content-Type', name.endsWith('.js') ? 'text/javascript' :
     name.endsWith('.json') ? 'application/json' : 'text/html');
   if (name === 'task_tool_sw.js') return res.end(worker);
@@ -60,11 +61,13 @@ try {
   await page.close();
   page = await context.newPage();
   await page.goto(base + 'task-workbench'); // cold deep-link shell fallback
-  assert.equal(await page.evaluate(() => window.taskRuntimeReady), true);
+  assert.equal(await page.evaluate(() => window.taskRuntimeReady), true, 'a script named with ?v= opens offline');
   assert.equal(await command('state'), true);
-  assert.equal(await page.evaluate(async () => {
-    try { await fetch('api/private'); return false; } catch { return true; }
-  }), true, 'private API response must never be an offline asset');
+  for (const address of ['api/private', 'api/private?v=c0de']) {
+    assert.equal(await page.evaluate(async (address) => {
+      try { await fetch(address); return false; } catch { return true; }
+    }, address), true, `${address}: a private API response must never be an offline asset`);
+  }
   networkAvailable = true;
   await context.setOffline(false);
   assets.set('runtime.js', 'window.taskRuntimeReady = "new";');
@@ -86,7 +89,7 @@ try {
   assert.equal(await command('state'), false, 'evicted asset revokes readiness');
   assert.equal(await command('forget'), true);
   assert.deepEqual(await page.evaluate(() => caches.keys()), []);
-  console.log('PASS: fresh offline reopen, integrity failure, eviction, privacy, removal');
+  console.log('PASS: fresh offline reopen with a versioned script, integrity failure, eviction, privacy, removal');
 } finally {
   await browser?.close();
   await new Promise((ok) => server.close(ok));

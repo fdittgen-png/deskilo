@@ -14709,7 +14709,6 @@
   "invoiceTemplateHeaderLabel": "Bande d'en-tête",
   "invoiceTemplateHint": "Trois bandes de rapport rendues sur le PDF — le XML de facture électronique n'est jamais modifié. Conditions et boucles Liquid, puis balisage de ligne :",
   "invoiceTemplateIntroLabel": "Introduction (au-dessus du bloc destinataire)",
-  "invoiceTemplateNoPreview": "Émettez d'abord une facture — l'aperçu rend la plus récente.",
   "invoiceTemplatePresets": "Modèles",
   "invoiceTemplatePreview": "Aperçu",
   "invoiceTemplateQuickPreview": "Aperçu rapide",
@@ -21940,6 +21939,10 @@
   "@purchasesApprovedDone": {
     "description": "#2574 supplier bills"
   },
+  "purchasesApprovedHeld": "Approuvée. Elle n’est pas encore à payer : elle diffère des marchandises acceptées",
+  "@purchasesApprovedHeld": {
+    "description": "The notice after approving a supplier bill that waits because it differs from the goods accepted for its order"
+  },
   "purchasesClaimApplied": "Appliqué à la facture {number}",
   "@purchasesClaimApplied": {
     "description": "#2574 purchase payables",
@@ -22895,6 +22898,41 @@
   "recordDisposalWillArchive": "Sera archivé",
   "recordDisposalWillErase": "Sera effacé",
   "recordDisposalWillOther": "Cette version de l’application ne sait pas dire ce qui serait fait. Il ne peut pas être choisi ici.",
+  "recordHoldInPlace": "Cette conservation était déjà imposée. Rien n’a été ajouté.",
+  "recordHoldNotReached": "La réponse n’est pas arrivée. Envoyez de nouveau : cela ne compte qu’une fois.",
+  "recordHoldOnBusiness": "Tous les dossiers clients de l’établissement",
+  "recordHoldOnOther": "Un élément que cette application ne connaît pas encore",
+  "recordHoldPlace": "Imposer la conservation",
+  "recordHoldPlaceBusiness": "Imposer la conservation de tous les dossiers",
+  "recordHoldPlaceBusinessSays": "Tant que cette conservation est imposée, rien d’aucun client n’est éliminé, même ce qui est échu.",
+  "recordHoldPlaceSays": "Ce dossier n’est pas éliminé tant que la conservation est imposée.",
+  "recordHoldPlacedBy": "Posée par {name} le {day}",
+  "recordHoldPlacedByNobody": "Posée le {day} par une personne dont le nom n’est plus connu",
+  "recordHoldRecordGone": "Il n’y a plus rien à garder : le dossier a été éliminé entre-temps.",
+  "recordHoldRelease": "Lever la conservation",
+  "recordHoldReleaseSays": "Lever la conservation n’élimine rien. Un dossier échu que plus rien ne garde peut ensuite être choisi pour l’élimination.",
+  "recordHoldReleased": "Cette conservation a déjà été levée.",
+  "recordHoldWhy": "Pourquoi il est gardé",
+  "recordHoldWhyGone": "Aucune conservation imposée ne garde plus ce dossier.",
+  "recordHoldWhyTitle": "Ce qui garde ce dossier",
+  "recordHoldsIntro": "Une conservation imposée empêche l’élimination d’un dossier client jusqu’à ce que quelqu’un la lève. Qui administre les dossiers clients voit ces conservations.",
+  "recordHoldsMore": "Afficher d’autres conservations",
+  "recordHoldsNone": "Aucune conservation imposée n’est en place.",
+  "recordHoldsOldServer": "Les conservations imposées et le choix d’une politique ne sont pas proposés ici : le serveur de l’établissement doit d’abord être mis à jour.",
+  "recordHoldsTitle": "Conservations imposées",
+  "recordPolicyChanged": "Quelqu’un a modifié ce dossier entre-temps : aucune politique n’a été choisie. La page le montre maintenant tel qu’il est.",
+  "recordPolicyEndAnonymise": "À la fin, il est rendu anonyme",
+  "recordPolicyEndArchive": "À la fin, il est archivé",
+  "recordPolicyEndErase": "À la fin, il est effacé",
+  "recordPolicyErasing": "Ce dossier part avec l’adhésion effacée de son client : aucune politique ne lui est choisie.",
+  "recordPolicyMonths": "{months, plural, one{Garde un dossier {months} mois} other{Garde un dossier {months} mois}}",
+  "recordPolicyName": "Choisir une politique",
+  "recordPolicyNeeded": "Choisissez une politique.",
+  "recordPolicyNone": "Aucune politique en vigueur ne garde les dossiers de ce type.",
+  "recordPolicyNoneOpen": "Ouvrir les politiques de conservation",
+  "recordPolicyNoneWho": "Qui peut modifier les réglages de l’établissement définit les politiques de conservation.",
+  "recordPolicyRefused": "Cette politique ne garde plus les dossiers de ce type. Choisissez-en une autre.",
+  "recordPolicySays": "Choisir une politique n’élimine rien. Dès lors, c’est elle qui dit quand le dossier est échu.",
   "recordedPaymentsColMatched": "Rapproché le",
   "recordedPaymentsEmpty": "Aucun paiement n'a été rapproché d'une facture sur cette période.",
   "recordedPaymentsMore": "Afficher d'autres paiements",
@@ -23946,13 +23984,54 @@
   "reportDesignErrorInvalidDesign": "Ce fichier ne contient aucune maquette lisible.",
   "reportDesignErrorMalformed": "Ce fichier n'est pas du JSON lisible.",
   "reportDesignErrorNotADesign": "Ce fichier n'est pas une maquette de rapport DesKilo.",
+  "reportDesignErrorTakesNoLayout": "Ce document s’imprime toujours à partir de ses bandes. Une maquette ne peut pas lui être appliquée.",
+  "@reportDesignErrorTakesNoLayout": {
+    "description": "Refusal of a file that brings a layout for a document printed from its bands only"
+  },
   "reportDesignErrorUnknownKind": "Cette maquette concerne un rapport que cet espace n'a pas.",
   "reportDesignErrorVersion": "Cette maquette vient d’une version plus récente de DesKilo.",
   "reportDesignErrorWrongKind": "Cette maquette appartient à un autre rapport. Ouvrez ce rapport et importez-la là.",
   "reportDesignExport": "Exporter cette maquette",
+  "reportDesignFileLanguageBody": "Ce fichier est la maquette pour la langue « {language} ». L’importer dans cette langue ?",
+  "@reportDesignFileLanguageBody": {
+    "description": "Question before a design file is imported into another language than the one on the screen: {language} is the one the file names",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignFileLanguageReplaces": "La maquette qui s’y trouve est remplacée. Annuler la restaure.",
+  "@reportDesignFileLanguageReplaces": {
+    "description": "Second paragraph of the question before a design file is imported into another language, when that language has a design"
+  },
   "reportDesignFileTypeLabel": "JSON",
   "reportDesignImport": "Importer une maquette",
   "reportDesignImported": "Maquette importée. Enregistrez pour la conserver.",
+  "reportDesignNoticeEmptied": "Toutes les bandes sont vides. Le document s’imprime comme s’il n’avait pas de modèle propre.",
+  "@reportDesignNoticeEmptied": {
+    "description": "Report editor, when every band of the open document was emptied"
+  },
+  "reportDesignNoticeInvoice": "La proforma imprime le modèle de la facture. Votre première modification lui donne son propre modèle.",
+  "@reportDesignNoticeInvoice": {
+    "description": "Report editor, above a proforma without a design of its own"
+  },
+  "reportDesignNoticeLanguage": "Cette langue imprime le modèle de la langue par défaut. Votre première modification crée un modèle pour cette langue.",
+  "@reportDesignNoticeLanguage": {
+    "description": "Report editor, above a document in a language that has no design of its own"
+  },
+  "reportDesignNoticeLayout": "La maquette de ce document l’imprime. Ces bandes standard ne s’impriment que si la maquette est inutilisable.",
+  "@reportDesignNoticeLayout": {
+    "description": "Report editor, above the bands of a document whose own layout prints it"
+  },
+  "reportDesignNoticeLetter": "La lettre standard imprime ce document. Votre première modification la remplace par votre propre modèle.",
+  "@reportDesignNoticeLetter": {
+    "description": "Report editor, above a document that the shipped letter layout prints"
+  },
+  "reportDesignNoticeStandard": "Ceci est le modèle standard. Votre première modification en fait le vôtre.",
+  "@reportDesignNoticeStandard": {
+    "description": "Report editor, above a document nobody has designed yet"
+  },
   "reportDesignerDesign": "Conception",
   "@reportDesignerDesign": {
     "description": "Report page designer: the editable-fields mode (#548)"
@@ -24573,6 +24652,23 @@
   "@reportFieldMeaningWorkspaceAddress": {
     "description": "#966 report guide: meaning of workspace_address"
   },
+  "reportFileLanguageConfirm": "Importer dans cette langue",
+  "@reportFileLanguageConfirm": {
+    "description": "Button of the question before a file is imported into the language it names"
+  },
+  "reportFileLanguageNotOffered": "Ce fichier est pour la langue « {language} ». L’éditeur de rapports ne propose pas cette langue.",
+  "@reportFileLanguageNotOffered": {
+    "description": "Refusal of a design or layout file: {language} is the language it names, which the report editor does not have",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportFileLanguageTitle": "Importer dans une autre langue ?",
+  "@reportFileLanguageTitle": {
+    "description": "Title of the question before a design or layout file is imported into the language it names, which is not the one on the screen"
+  },
   "reportGuideInsertField": "Insérer un champ…",
   "@reportGuideInsertField": {
     "description": "#966 report guide: reportGuideInsertField"
@@ -24650,6 +24746,17 @@
   "@reportImageUpload": {
     "description": "Report WYSIWYG editor + image library (#488)"
   },
+  "reportImageUploadForbidden": "L'image n'a pas été enregistrée. Il faut pour cela le droit « {right} » ; un propriétaire de l'espace peut l'accorder dans Gestion des rôles.",
+  "@reportImageUploadForbidden": {
+    "description": "Notice when the server refuses to store a picture of the image library of the reports.",
+    "placeholders": {
+      "right": {
+        "type": "String",
+        "example": "Design the documents",
+        "description": "The name of the right that is missing, as the page of the roles shows it (permDesignDocuments)."
+      }
+    }
+  },
   "reportImagesBringFailed": "Ces images n’ont pas été modifiées et restent enregistrées comme avant : {names}",
   "reportImagesBringToPrint": "Amener à la taille d’impression",
   "reportImagesBringing": "Les images sont amenées à la taille d’impression…",
@@ -24675,9 +24782,112 @@
   "@reportLayoutBands": {
     "description": "Chip: this document is drawn by its bands (#875)"
   },
+  "reportLayoutErrorAttribute": "La maquette est illisible : à « {place} », un attribut est inconnu, manquant ou a une valeur incorrecte.",
+  "@reportLayoutErrorAttribute": {
+    "description": "Refusal of a layout import: {place} is the path of an attribute that is unknown, missing or wrong",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorDoubled": "La maquette est illisible : « {place} » ne peut y figurer qu’une fois.",
+  "@reportLayoutErrorDoubled": {
+    "description": "Refusal of a layout import: {place} is the path of the zone that stands there twice",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorElement": "La maquette est illisible : « {place} » n’est pas un élément d’une maquette.",
+  "@reportLayoutErrorElement": {
+    "description": "Refusal of a layout import: {place} is the path of an element no layout has",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorLiquid": "La maquette est illisible : la variable ou la condition « {place} » n’est pas correcte.",
+  "@reportLayoutErrorLiquid": {
+    "description": "Refusal of a layout import: {place} is the placeholder or condition Liquid cannot read",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorLooseText": "La maquette est illisible : ce texte est en dehors de tout élément et ne serait pas imprimé : « {place} ».",
+  "@reportLayoutErrorLooseText": {
+    "description": "Refusal of a layout import: {place} is the path and the text that stands outside every element",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorMalformed": "La maquette est illisible : son XML n’est pas correct près de « {place} ».",
+  "@reportLayoutErrorMalformed": {
+    "description": "Refusal of a layout import: the XML of the layout stops being XML; {place} is the line",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorNotALayout": "Le fichier ne contient pas de maquette. Il commence par « {place} ».",
+  "@reportLayoutErrorNotALayout": {
+    "description": "Refusal of a layout import: the file holds another element than a layout; {place} is its name",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorTooTall": "La maquette ne peut pas être imprimée : « {place} » est plus haut qu’une page.",
+  "@reportLayoutErrorTooTall": {
+    "description": "Refusal of a layout import: {place} is the element that is taller than a page",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorUnit": "La maquette est illisible : « {place} » n’est pas une longueur. Utilisez mm, cm, px, pt ou %.",
+  "@reportLayoutErrorUnit": {
+    "description": "Refusal of a layout import: {place} is the attribute with a length that cannot be read",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorVersion": "La maquette est illisible : la version « {place} » n’est pas connue ici. Mettez DesKilo à jour, puis importez-la de nouveau.",
+  "@reportLayoutErrorVersion": {
+    "description": "Refusal of a layout import: the layout is of a version this app does not read; {place} is the version",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "reportLayoutExport": "Exporter le XML",
   "@reportLayoutExport": {
     "description": "Button: export the layout as XML (#875)"
+  },
+  "reportLayoutFileLanguageBody": "Ce fichier est la maquette pour la langue « {language} ». L’importer dans cette langue ?",
+  "@reportLayoutFileLanguageBody": {
+    "description": "Question before a layout file is imported into another language than the one on the screen: {language} is the one the file names",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutFileLanguageReplaces": "La maquette qui s’y trouve est remplacée. Annuler la restaure.",
+  "@reportLayoutFileLanguageReplaces": {
+    "description": "Second paragraph of the question before a layout file is imported into another language, when that language has a layout"
   },
   "reportLayoutFileTypeLabel": "XML",
   "@reportLayoutFileTypeLabel": {
@@ -24691,13 +24901,29 @@
   "@reportLayoutImported": {
     "description": "Snack after a successful import; save is still required (#875)"
   },
-  "reportLayoutPreview": "Aperçu de la page",
-  "@reportLayoutPreview": {
-    "description": "Button: open the page-true preview of the layout (#875)"
+  "reportLayoutInherited": "Cette langue n’a pas de maquette propre : la maquette de la langue par défaut est imprimée.",
+  "@reportLayoutInherited": {
+    "description": "Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed"
   },
   "reportLayoutRemove": "Supprimer la maquette (bandes)",
   "@reportLayoutRemove": {
     "description": "Button: remove the layout so the bands print again (#875)"
+  },
+  "reportLayoutRemoveBody": "Ce document sera alors imprimé sans cette maquette. Annuler la restaure.",
+  "@reportLayoutRemoveBody": {
+    "description": "Question before a layout is removed: what happens then"
+  },
+  "reportLayoutRemoveConfirm": "Supprimer",
+  "@reportLayoutRemoveConfirm": {
+    "description": "Button of the question before a layout is removed"
+  },
+  "reportLayoutRemoveTitle": "Supprimer la maquette ?",
+  "@reportLayoutRemoveTitle": {
+    "description": "Title of the question before a layout is removed"
+  },
+  "reportLayoutReplaceBody": "La maquette de ce document est remplacée. Annuler la restaure.",
+  "@reportLayoutReplaceBody": {
+    "description": "Question before an imported layout replaces the one that stands there"
   },
   "reportLayoutSubtitle": "Une maquette indique où se place chaque élément, en mm, cm, px ou %. Exportez-la, modifiez-la, vérifiez-la avec `dart run tool/report.dart check`, réimportez-la. Quand une maquette existe, c'est elle qui s'imprime ; supprimez-la et les bandes s'impriment à nouveau.",
   "@reportLayoutSubtitle": {
@@ -29737,6 +29963,10 @@
   "@standaloneInvoiceLineGross": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceLineGross"
   },
+  "standaloneInvoiceLineGrossMark": "TVA comprise",
+  "@standaloneInvoiceLineGrossMark": {
+    "description": "Under the unit price of a document line whose price has the VAT in it; as short as can be, the column is narrow"
+  },
   "standaloneInvoiceLineNewUnit": "Nouvelle unité…",
   "@standaloneInvoiceLineNewUnit": {
     "description": "#4516 the unit of a goods line: standaloneInvoiceLineNewUnit"
@@ -30476,7 +30706,7 @@
   "stockItemAttentionLow": "Stock bas",
   "stockItemAttentionNoPlace": "Sans emplacement",
   "stockItemAttentionNoPrice": "Sans prix",
-  "stockItemEditDetails": "Modifier le nom, le prix et la TVA",
+  "stockItemEditDetails": "Modifier l’article",
   "stockItemEditGroup": "Changer de groupe",
   "stockItemEditHome": "Changer l’emplacement de rangement",
   "stockItemEditSettings": "Modifier les unités, les codes et le suivi",
@@ -30488,13 +30718,19 @@
   "stockItemFactVat": "TVA",
   "stockItemFilterAll": "Tous les articles",
   "stockItemFilterNoHome": "Sans emplacement de rangement",
+  "stockItemFormBeforeVat": "{net} HT · TVA {rate}",
+  "stockItemFormMoved": "Quelqu’un d’autre a modifié cet article entre-temps. Enregistré maintenant : {stored}. Vérifiez les champs et enregistrez à nouveau.",
+  "stockItemFormPartly": "Enregistré : {saved}. Non enregistré : {open}. {reason}",
+  "stockItemFormPriceVat": "Prix TTC",
+  "stockItemFormServiceSettings": "Catégorie, promotion et page publique",
+  "stockItemFormServicesBy": "Le nom, le prix, le taux de TVA et la description sont modifiés par une personne qui a le droit « {permission} ».",
+  "stockItemFormStockBy": "L’unité, le code-barres, l’emplacement et l’unité de vente sont modifiés par une personne qui a le droit « {permission} ».",
   "stockItemNewBarcode": "Code-barres (facultatif)",
   "stockItemNewHome": "Emplacement d’origine (facultatif)",
   "stockItemNewName": "Nom",
   "stockItemNewNameRequired": "Donnez un nom à l’article.",
   "stockItemNewNoHome": "Aucun pour l’instant",
   "stockItemNewOption": "Créer un nouvel article",
-  "stockItemNewPrice": "Prix ({currency})",
   "stockItemNewPriceInvalid": "Saisissez un prix, ou laissez vide.",
   "stockItemNewTitle": "Nouvel article",
   "stockItemNewUnit": "Compté en",
@@ -30502,6 +30738,11 @@
   "stockItemNoSuppliers": "Aucun article fournisseur ne désigne encore cet article.",
   "stockItemNoVariants": "Cet article n’a pas de variantes.",
   "stockItemNothingOnHand": "Aucun n’est en stock.",
+  "stockItemPartHome": "emplacement",
+  "stockItemPartItem": "le nouvel article",
+  "stockItemPartSaleUnit": "unité de vente",
+  "stockItemPartService": "nom, prix, taux de TVA et description",
+  "stockItemPartSettings": "unité et code-barres",
   "stockItemPlacesTitle": "Où il se trouve",
   "stockItemSectionGroupTags": "Groupe et puces",
   "stockItemSectionOverview": "Aperçu",

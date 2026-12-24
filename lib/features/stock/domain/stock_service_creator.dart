@@ -1,14 +1,50 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4350 -- what the stock needs from the services of the business to create a NEW item from the Stock
-// page: the VAT rates a new service may be taxed at. The stock never imports the money feature: the app
-// wires this port (lib/app), and whether it is wired says whether a new item may be made here. The item
-// itself is one stock command (#4402, `StockConfigCommands.createItem`) that makes its service on the server.
+// What the stock needs from the services of the business to make and to change an item: the VAT rates it may be
+// taxed at, what its service holds, and the change of it. The stock never imports the money feature for this: the
+// app wires this port (lib/app), and whether it is wired says whether a new item may be made here. A NEW item is one
+// stock command (`StockConfigCommands.createItem`) that makes its service on the server.
 
-/// A VAT rate a new service may take: its id, and the owner's word for it.
-typedef StockVatChoice = ({String id, String label});
+/// A VAT rate a service may take: its id, the owner's word for it, and how many per cent it is.
+typedef StockVatChoice = ({String id, String label, double percent});
 
+/// What the form of an item reads from the item's service. [vatRateId] is empty while the business's standard rate
+/// applies.
+typedef StockServiceFacts = ({String name, int priceCents, String vatRateId, String description});
+
+/// What the form of an item changes on its service; a null field stays as it is stored.
+class StockServiceChange {
+  const StockServiceChange({this.name, this.priceCents, this.vatRateId, this.description});
+
+  final String? name;
+
+  /// The price with its VAT, in minor units.
+  final int? priceCents;
+  final String? vatRateId;
+  final String? description;
+
+  /// Whether there is nothing to send.
+  bool get isEmpty => name == null && priceCents == null && vatRateId == null && description == null;
+}
+
+/// The services of the business, as far as an item of the stock needs them.
 abstract interface class StockServiceCreator {
-  /// The active VAT rates of the business, the default first.
-  Future<List<StockVatChoice>> vatChoices(String workspaceId);
+  /// The active VAT rates of the business, the default first; [keep] is a rate shown although it is switched off,
+  /// because the item holds it.
+  Future<List<StockVatChoice>> vatChoices(String workspaceId, {String? keep});
+
+  /// Whether the business charges VAT, so that its prices include it.
+  Future<bool> chargesVat(String workspaceId);
+
+  /// What of [grossCents] is left before VAT at [percent], rounded as the server rounds an invoice line.
+  int beforeVat(int grossCents, double percent);
+
+  /// The rate of the item made last, for the next one; null when there is none that is known.
+  Future<String?> lastItemRate(String workspaceId);
+
+  /// What the service of [itemId] holds; null when it cannot be seen.
+  Future<StockServiceFacts?> facts(String itemId);
+
+  /// Changes the service of [itemId]: only what [change] names is sent.
+  Future<void> change(String itemId, StockServiceChange change);
 }

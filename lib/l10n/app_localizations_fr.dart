@@ -26690,10 +26690,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Introduction (au-dessus du bloc destinataire)';
 
   @override
-  String get invoiceTemplateNoPreview =>
-      'Émettez d\'abord une facture — l\'aperçu rend la plus récente.';
-
-  @override
   String get invoiceTemplatePresets => 'Modèles';
 
   @override
@@ -40632,6 +40628,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Approuvée : elle est désormais due au fournisseur';
 
   @override
+  String get purchasesApprovedHeld =>
+      'Approuvée. Elle n’est pas encore à payer : elle diffère des marchandises acceptées';
+
+  @override
   String purchasesClaimApplied(String number) {
     return 'Appliqué à la facture $number';
   }
@@ -42178,6 +42178,141 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get recordDisposalWillOther =>
       'Cette version de l’application ne sait pas dire ce qui serait fait. Il ne peut pas être choisi ici.';
+
+  @override
+  String get recordHoldInPlace =>
+      'Cette conservation était déjà imposée. Rien n’a été ajouté.';
+
+  @override
+  String get recordHoldNotReached =>
+      'La réponse n’est pas arrivée. Envoyez de nouveau : cela ne compte qu’une fois.';
+
+  @override
+  String get recordHoldOnBusiness =>
+      'Tous les dossiers clients de l’établissement';
+
+  @override
+  String get recordHoldOnOther =>
+      'Un élément que cette application ne connaît pas encore';
+
+  @override
+  String get recordHoldPlace => 'Imposer la conservation';
+
+  @override
+  String get recordHoldPlaceBusiness =>
+      'Imposer la conservation de tous les dossiers';
+
+  @override
+  String get recordHoldPlaceBusinessSays =>
+      'Tant que cette conservation est imposée, rien d’aucun client n’est éliminé, même ce qui est échu.';
+
+  @override
+  String get recordHoldPlaceSays =>
+      'Ce dossier n’est pas éliminé tant que la conservation est imposée.';
+
+  @override
+  String recordHoldPlacedBy(String name, String day) {
+    return 'Posée par $name le $day';
+  }
+
+  @override
+  String recordHoldPlacedByNobody(String day) {
+    return 'Posée le $day par une personne dont le nom n’est plus connu';
+  }
+
+  @override
+  String get recordHoldRecordGone =>
+      'Il n’y a plus rien à garder : le dossier a été éliminé entre-temps.';
+
+  @override
+  String get recordHoldRelease => 'Lever la conservation';
+
+  @override
+  String get recordHoldReleaseSays =>
+      'Lever la conservation n’élimine rien. Un dossier échu que plus rien ne garde peut ensuite être choisi pour l’élimination.';
+
+  @override
+  String get recordHoldReleased => 'Cette conservation a déjà été levée.';
+
+  @override
+  String get recordHoldWhy => 'Pourquoi il est gardé';
+
+  @override
+  String get recordHoldWhyGone =>
+      'Aucune conservation imposée ne garde plus ce dossier.';
+
+  @override
+  String get recordHoldWhyTitle => 'Ce qui garde ce dossier';
+
+  @override
+  String get recordHoldsIntro =>
+      'Une conservation imposée empêche l’élimination d’un dossier client jusqu’à ce que quelqu’un la lève. Qui administre les dossiers clients voit ces conservations.';
+
+  @override
+  String get recordHoldsMore => 'Afficher d’autres conservations';
+
+  @override
+  String get recordHoldsNone => 'Aucune conservation imposée n’est en place.';
+
+  @override
+  String get recordHoldsOldServer =>
+      'Les conservations imposées et le choix d’une politique ne sont pas proposés ici : le serveur de l’établissement doit d’abord être mis à jour.';
+
+  @override
+  String get recordHoldsTitle => 'Conservations imposées';
+
+  @override
+  String get recordPolicyChanged =>
+      'Quelqu’un a modifié ce dossier entre-temps : aucune politique n’a été choisie. La page le montre maintenant tel qu’il est.';
+
+  @override
+  String get recordPolicyEndAnonymise => 'À la fin, il est rendu anonyme';
+
+  @override
+  String get recordPolicyEndArchive => 'À la fin, il est archivé';
+
+  @override
+  String get recordPolicyEndErase => 'À la fin, il est effacé';
+
+  @override
+  String get recordPolicyErasing =>
+      'Ce dossier part avec l’adhésion effacée de son client : aucune politique ne lui est choisie.';
+
+  @override
+  String recordPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Garde un dossier $months mois',
+      one: 'Garde un dossier $months mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordPolicyName => 'Choisir une politique';
+
+  @override
+  String get recordPolicyNeeded => 'Choisissez une politique.';
+
+  @override
+  String get recordPolicyNone =>
+      'Aucune politique en vigueur ne garde les dossiers de ce type.';
+
+  @override
+  String get recordPolicyNoneOpen => 'Ouvrir les politiques de conservation';
+
+  @override
+  String get recordPolicyNoneWho =>
+      'Qui peut modifier les réglages de l’établissement définit les politiques de conservation.';
+
+  @override
+  String get recordPolicyRefused =>
+      'Cette politique ne garde plus les dossiers de ce type. Choisissez-en une autre.';
+
+  @override
+  String get recordPolicySays =>
+      'Choisir une politique n’élimine rien. Dès lors, c’est elle qui dit quand le dossier est échu.';
 
   @override
   String get recordedPaymentsColMatched => 'Rapproché le';
@@ -44493,6 +44628,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce fichier n\'est pas une maquette de rapport DesKilo.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'Ce document s’imprime toujours à partir de ses bandes. Une maquette ne peut pas lui être appliquée.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'Cette maquette concerne un rapport que cet espace n\'a pas.';
 
@@ -44508,6 +44647,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportDesignExport => 'Exporter cette maquette';
 
   @override
+  String reportDesignFileLanguageBody(String language) {
+    return 'Ce fichier est la maquette pour la langue « $language ». L’importer dans cette langue ?';
+  }
+
+  @override
+  String get reportDesignFileLanguageReplaces =>
+      'La maquette qui s’y trouve est remplacée. Annuler la restaure.';
+
+  @override
   String get reportDesignFileTypeLabel => 'JSON';
 
   @override
@@ -44516,6 +44664,30 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportDesignImported =>
       'Maquette importée. Enregistrez pour la conserver.';
+
+  @override
+  String get reportDesignNoticeEmptied =>
+      'Toutes les bandes sont vides. Le document s’imprime comme s’il n’avait pas de modèle propre.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'La proforma imprime le modèle de la facture. Votre première modification lui donne son propre modèle.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'Cette langue imprime le modèle de la langue par défaut. Votre première modification crée un modèle pour cette langue.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'La maquette de ce document l’imprime. Ces bandes standard ne s’impriment que si la maquette est inutilisable.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'La lettre standard imprime ce document. Votre première modification la remplace par votre propre modèle.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'Ceci est le modèle standard. Votre première modification en fait le vôtre.';
 
   @override
   String get reportDesignerDesign => 'Conception';
@@ -45150,6 +45322,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'adresse de l\'espace, ou celle du site du document';
 
   @override
+  String get reportFileLanguageConfirm => 'Importer dans cette langue';
+
+  @override
+  String reportFileLanguageNotOffered(String language) {
+    return 'Ce fichier est pour la langue « $language ». L’éditeur de rapports ne propose pas cette langue.';
+  }
+
+  @override
+  String get reportFileLanguageTitle => 'Importer dans une autre langue ?';
+
+  @override
   String get reportGuideInsertField => 'Insérer un champ…';
 
   @override
@@ -45214,6 +45397,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportImageUpload => 'Téléverser une image';
 
   @override
+  String reportImageUploadForbidden(String right) {
+    return 'L\'image n\'a pas été enregistrée. Il faut pour cela le droit « $right » ; un propriétaire de l\'espace peut l\'accorder dans Gestion des rôles.';
+  }
+
+  @override
   String reportImagesBringFailed(String names) {
     return 'Ces images n’ont pas été modifiées et restent enregistrées comme avant : $names';
   }
@@ -45256,7 +45444,66 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportLayoutBands => 'Bandes';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'La maquette est illisible : à « $place », un attribut est inconnu, manquant ou a une valeur incorrecte.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'La maquette est illisible : « $place » ne peut y figurer qu’une fois.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'La maquette est illisible : « $place » n’est pas un élément d’une maquette.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'La maquette est illisible : la variable ou la condition « $place » n’est pas correcte.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'La maquette est illisible : ce texte est en dehors de tout élément et ne serait pas imprimé : « $place ».';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'La maquette est illisible : son XML n’est pas correct près de « $place ».';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'Le fichier ne contient pas de maquette. Il commence par « $place ».';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'La maquette ne peut pas être imprimée : « $place » est plus haut qu’une page.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'La maquette est illisible : « $place » n’est pas une longueur. Utilisez mm, cm, px, pt ou %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'La maquette est illisible : la version « $place » n’est pas connue ici. Mettez DesKilo à jour, puis importez-la de nouveau.';
+  }
+
+  @override
   String get reportLayoutExport => 'Exporter le XML';
+
+  @override
+  String reportLayoutFileLanguageBody(String language) {
+    return 'Ce fichier est la maquette pour la langue « $language ». L’importer dans cette langue ?';
+  }
+
+  @override
+  String get reportLayoutFileLanguageReplaces =>
+      'La maquette qui s’y trouve est remplacée. Annuler la restaure.';
 
   @override
   String get reportLayoutFileTypeLabel => 'XML';
@@ -45269,10 +45516,25 @@ class AppLocalizationsFr extends AppLocalizations {
       'Maquette importée. Enregistrez pour la conserver.';
 
   @override
-  String get reportLayoutPreview => 'Aperçu de la page';
+  String get reportLayoutInherited =>
+      'Cette langue n’a pas de maquette propre : la maquette de la langue par défaut est imprimée.';
 
   @override
   String get reportLayoutRemove => 'Supprimer la maquette (bandes)';
+
+  @override
+  String get reportLayoutRemoveBody =>
+      'Ce document sera alors imprimé sans cette maquette. Annuler la restaure.';
+
+  @override
+  String get reportLayoutRemoveConfirm => 'Supprimer';
+
+  @override
+  String get reportLayoutRemoveTitle => 'Supprimer la maquette ?';
+
+  @override
+  String get reportLayoutReplaceBody =>
+      'La maquette de ce document est remplacée. Annuler la restaure.';
 
   @override
   String get reportLayoutSubtitle =>
@@ -55389,6 +55651,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get standaloneInvoiceLineGross => 'Le prix est TTC';
 
   @override
+  String get standaloneInvoiceLineGrossMark => 'TVA comprise';
+
+  @override
   String get standaloneInvoiceLineNewUnit => 'Nouvelle unité…';
 
   @override
@@ -56619,7 +56884,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockItemAttentionNoPrice => 'Sans prix';
 
   @override
-  String get stockItemEditDetails => 'Modifier le nom, le prix et la TVA';
+  String get stockItemEditDetails => 'Modifier l’article';
 
   @override
   String get stockItemEditGroup => 'Changer de groupe';
@@ -56656,6 +56921,38 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockItemFilterNoHome => 'Sans emplacement de rangement';
 
   @override
+  String stockItemFormBeforeVat(String net, String rate) {
+    return '$net HT · TVA $rate';
+  }
+
+  @override
+  String stockItemFormMoved(String stored) {
+    return 'Quelqu’un d’autre a modifié cet article entre-temps. Enregistré maintenant : $stored. Vérifiez les champs et enregistrez à nouveau.';
+  }
+
+  @override
+  String stockItemFormPartly(String saved, String open, String reason) {
+    return 'Enregistré : $saved. Non enregistré : $open. $reason';
+  }
+
+  @override
+  String get stockItemFormPriceVat => 'Prix TTC';
+
+  @override
+  String get stockItemFormServiceSettings =>
+      'Catégorie, promotion et page publique';
+
+  @override
+  String stockItemFormServicesBy(String permission) {
+    return 'Le nom, le prix, le taux de TVA et la description sont modifiés par une personne qui a le droit « $permission ».';
+  }
+
+  @override
+  String stockItemFormStockBy(String permission) {
+    return 'L’unité, le code-barres, l’emplacement et l’unité de vente sont modifiés par une personne qui a le droit « $permission ».';
+  }
+
+  @override
   String get stockItemNewBarcode => 'Code-barres (facultatif)';
 
   @override
@@ -56672,11 +56969,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockItemNewOption => 'Créer un nouvel article';
-
-  @override
-  String stockItemNewPrice(String currency) {
-    return 'Prix ($currency)';
-  }
 
   @override
   String get stockItemNewPriceInvalid => 'Saisissez un prix, ou laissez vide.';
@@ -56699,6 +56991,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockItemNothingOnHand => 'Aucun n’est en stock.';
+
+  @override
+  String get stockItemPartHome => 'emplacement';
+
+  @override
+  String get stockItemPartItem => 'le nouvel article';
+
+  @override
+  String get stockItemPartSaleUnit => 'unité de vente';
+
+  @override
+  String get stockItemPartService => 'nom, prix, taux de TVA et description';
+
+  @override
+  String get stockItemPartSettings => 'unité et code-barres';
 
   @override
   String get stockItemPlacesTitle => 'Où il se trouve';

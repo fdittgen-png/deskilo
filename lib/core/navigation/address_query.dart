@@ -16,10 +16,14 @@ String? addressQuery(BuildContext context, String key) {
 
 /// Writes [values] into the page's address without a new history entry; a
 /// null value removes its key. False when the page is not under the app's
-/// router.
+/// router. A page that lies under another one writes nothing: the address
+/// shown is that of the page on top, and this one's would take its place.
 bool setAddressQuery(BuildContext context, Map<String, String?> values) {
-  if (GoRouter.maybeOf(context) == null) return false;
-  final uri = GoRouterState.of(context).uri;
+  final router = GoRouter.maybeOf(context);
+  if (router == null) return false;
+  final own = GoRouterState.of(context);
+  if (own.pageKey != router.state.pageKey) return true;
+  final uri = own.uri;
   final query = {...uri.queryParameters};
   for (final MapEntry(:key, :value) in values.entries) {
     if (value == null) {

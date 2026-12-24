@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:convert' show utf8;
-import 'dart:typed_data';
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter/material.dart';
@@ -41,7 +41,6 @@ import '../invoice_actions.dart' show requireWorkspaceTaxReference, watchWorkspa
 import '../invoice_documents.dart';
 import '../recapitulative_actions.dart';
 import '../report_actions.dart';
-import '../report_layout_actions.dart';
 import '../sales_tax_worksheet_actions.dart';
 import '../vat_filing_file_actions.dart';
 import '../vat_register_actions.dart';
@@ -132,20 +131,10 @@ class _VatDeclarationsScreenState
     );
   }
 
-  Future<({Uint8List bytes, String fileName})> _buildPdf(
-      VatDeclaration declaration) async {
-    final l10n = context.l10n;
-    final data = _reportData(declaration);
-    final report = renderLetterDoc(context, ref,
-        docId: 'vat_declaration', data: data);
-    final pdf = await letterDocPdf(context, ref,
-        letter: PrintedLetter(kind: 'vat_declaration', title: l10n.vatDeclTitle),
-        report: report, data: data,
-        layoutXml: letterLayoutXml(ref, docId: 'vat_declaration', l10n: l10n));
-    final start =
-        declaration.periodStart.toIso8601String().substring(0, 10);
-    return (bytes: pdf.bytes, fileName: 'vat-declaration-$start.pdf');
-  }
+  /// The letter that states [declaration], for the view and the file alike.
+  PreparedLetter _letter(VatDeclaration declaration) => prepareLetter(context, ref,
+      letter: PrintedLetter(kind: 'vat_declaration', title: context.l10n.vatDeclTitle),
+      data: _reportData(declaration));
 
   Future<void> _exportXml(VatDeclaration declaration) async {
     final l10n = context.l10n;
@@ -355,16 +344,19 @@ class _VatDeclarationsScreenState
         await readDocumentPolicies(ref); // #3742 — the template and rules, read
         await warmLetterDocProviders(ref, 'vat_declaration');
         if (!context.mounted) return;
+        // prepared by the first of the two that asks
+        late final letter = _letter(declaration);
         await runReportActions(
         context,
         ref,
         keyPrefix: 'vat-decl',
-        render: () => renderLetterDoc(context, ref,
-            docId: 'vat_declaration', data: _reportData(declaration)),
+        document: SheetDocument(
+          view: () => letter,
+          file: () => preparedLetterPdf(ref, letter,
+              fileName: 'vat-declaration-${isoDay(declaration.periodStart)}.pdf'),
+        ),
         logMessage:
             'vat declaration pdf failed',
-        buildPdf: () =>
-            _buildPdf(declaration),
         );
       }),
     ),

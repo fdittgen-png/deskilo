@@ -391,7 +391,7 @@ create function pg_temp.change(p_who int, p_revision int, p_changes jsonb) retur
 $f$;
 create function pg_temp.policy(p int) returns jsonb language sql immutable as $$ select jsonb_build_object('retention_policy_id', pg_temp.u(p)) $$;
 do $d$ begin perform pg_temp.record(418, 205, 523, pg_temp.year_ago() - 1); end $d$;
-select is(pg_temp.change(2, 1, pg_temp.policy(502)), pg_temp.closed(), 'whoever administers the records and may not write them changes no active one');
+select is(pg_temp.change(2, 1, pg_temp.policy(502) || '{"purpose": "x"}'), pg_temp.closed(), 'whoever administers the records and may not write them changes nothing of an active one beside its policy');
 do $d$ begin perform pg_temp.change(1, 1, '{"state": "archived"}'); end $d$;
 update public.retention_policies set period_months = 1 where id = pg_temp.u(523);
 select is(pg_temp.row_of(pg_temp.run_as(2, pg_temp.preview_sql()), 'to_review', 418) ->> 'reason', 'policy_changed', 'an archived record whose policy moved on is to review');

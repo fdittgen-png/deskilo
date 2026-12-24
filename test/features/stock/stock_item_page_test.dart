@@ -7,6 +7,7 @@
 import 'package:deskilo/app/theme.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
+import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/domain/stock_registry.dart';
@@ -220,14 +221,17 @@ void main() {
             );
             await openStockItem(tester, 'i-Tea');
             await tapItemAction(tester, 'stock-item-edit-i-Tea');
+            expect(
+              find.byKey(const ValueKey('services-duration')),
+              findsNothing,
+              reason: 'goods are not asked how long they take',
+            );
+            expect(find.text(_en.supplyClassLabel), findsNothing);
             await tester.enterText(
-              find.byKey(const ValueKey('services-price')),
+              find.byKey(const ValueKey('stock-new-item-price')),
               '4',
             );
-            await tester.ensureVisible(
-              find.byKey(const ValueKey('services-save')),
-            );
-            await tester.tap(find.byKey(const ValueKey('services-save')));
+            await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
             await settleStock(tester);
             expect(
               find.descendant(
@@ -324,14 +328,35 @@ void main() {
         );
 
         testWidgets(
-          'a member who manages the stock but not the services has every edit but the price',
+          'a member who manages the stock but not the services opens the form, reads the price and is told who changes it',
           (tester) async {
             await _open(tester, width, dark: dark, held: _manage);
             await openStockItem(tester, 'i-Wine');
+            await tapItemAction(tester, 'stock-item-edit-i-Wine');
             expect(
-              itemAction('stock-item-edit-i-Wine'),
-              findsNothing,
+              find.text(_en.stockItemFormServicesBy(_en.permManageServices)),
+              findsOneWidget,
             );
+            expect(
+              tester
+                  .widget<AppTextField>(
+                    find.byKey(const ValueKey('stock-new-item-price')),
+                  )
+                  .enabled,
+              isFalse,
+            );
+            expect(
+              tester
+                  .widget<AppTextField>(
+                    find.byKey(const ValueKey('stock-new-item-barcode')),
+                  )
+                  .enabled,
+              isTrue,
+            );
+            Navigator.of(
+              tester.element(find.byKey(const ValueKey('stock-new-item-price'))),
+            ).pop();
+            await settleStock(tester);
             for (final key in [
               'stock-edit-item-i-Wine',
               'stock-home-i-Wine',

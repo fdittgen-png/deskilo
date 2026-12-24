@@ -99,7 +99,7 @@ void main() {
       texts: const {'greeting': 'Vielen Dank & bis bald'},
     );
     expect(content, contains('<texts>'));
-    final parsed = parseReportLayoutFile(content);
+    final parsed = parseReportLayoutFile(content, sample: const {});
     expect(parsed.texts, {'greeting': 'Vielen Dank & bis bald'});
     expect(parsed.language, 'de');
   });

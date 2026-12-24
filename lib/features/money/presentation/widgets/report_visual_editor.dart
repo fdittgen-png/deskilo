@@ -293,26 +293,31 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
   /// designer chrome, never printed.
   Widget _boundary(int index, {required bool split}) {
     if (index == visualEditing) return _editor(index);
-    return InkWell(
-      key: ValueKey('${widget.bandKey}-line-$index'),
-      onTap: () => visualSelect(index),
-      child: Container(
-        height: 10,
-        alignment: Alignment.center,
-        child: Row(children: [
-          Expanded(
-            child: Container(
-              height: 1,
-              color: ReportPage.chrome.withValues(alpha: .5),
+    // The mark has no words of its own: it says what it is, and keeps the size of the page.
+    return Semantics(
+      button: true,
+      label: reportLineName(split ? ReportLineKind.columnsSplit : ReportLineKind.columnsFence, context.l10n),
+      child: InkWell(
+        key: ValueKey('${widget.bandKey}-line-$index'),
+        onTap: () => visualSelect(index),
+        child: Container(
+          height: 10,
+          alignment: Alignment.center,
+          child: Row(children: [
+            Expanded(
+              child: Container(
+                height: 1,
+                color: ReportPage.chrome.withValues(alpha: .5),
+              ),
             ),
-          ),
-          Icon(
-              split
-                  ? Icons.vertical_split_outlined
-                  : Icons.view_column_outlined,
-              size: 10,
-              color: ReportPage.chrome),
-        ]),
+            Icon(
+                split
+                    ? Icons.vertical_split_outlined
+                    : Icons.view_column_outlined,
+                size: 10,
+                color: ReportPage.chrome),
+          ]),
+        ),
       ),
     );
   }
@@ -394,13 +399,16 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
                       for (var c = 0; c < columns.length; c++) ...[
                         if (c > 0) _splitHandle(columns, c),
                         Expanded(
-                          child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.stretch,
-                            children: [
-                              for (final index in columns[c])
-                                _lineWidget(index),
-                            ],
+                          // Tab walks one column to its end before the next: led by the places alone it passes a line
+                          // over where the lines of two columns stand at almost the same height.
+                          child: FocusTraversalGroup(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                for (final index in columns[c])
+                                  _lineWidget(index),
+                              ],
+                            ),
                           ),
                         ),
                       ],

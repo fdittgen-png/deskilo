@@ -97,7 +97,8 @@ class PageFlow {
   void turn(pw.Context context) {
     final first = _first ??= context.pageNumber;
     if (context.pageNumber - first >= _most) {
-      throw LayoutException(LayoutError.tooTall, 'body has no end after ${_most.floor()} pages');
+      throw LayoutException(LayoutError.tooTall, 'body has no end after ${_most.floor()} pages',
+          place: 'report-layout/body');
     }
   }
 
@@ -216,5 +217,5 @@ class PageFlow {
   double _weightOfAll(Iterable<pw.Widget> widgets) => widgets.fold(1, (sum, widget) => sum + _weightOf(widget));
 
   /// The refusal of the element at [place].
-  LayoutException _tooTall(String place) => LayoutException(LayoutError.tooTall, '$place is taller than a page');
+  LayoutException _tooTall(String place) => LayoutException(LayoutError.tooTall, '$place is taller than a page', place: place);
 }

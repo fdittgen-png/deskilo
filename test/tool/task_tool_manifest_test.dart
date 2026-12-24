@@ -15,10 +15,15 @@ const _build = [
   'assets/assets/help/images/a.jpg',
   'canvaskit/canvaskit.wasm',
   'main.dart.js',
+  'main.dart.js_1.part.js',
+  'main.dart.js_12.part.js',
 ];
 
+/// What the compiler writes beside the program for a debugger only.
+const _maps = ['main.dart.js.map', 'main.dart.js_1.part.js.map'];
+
 /// The files at the root of the site in every layout.
-const _site = ['flutter.js', 'flutter_bootstrap.js', 'index.html', 'version.json'];
+const _site = ['boot_status.js', 'flutter.js', 'flutter_bootstrap.js', 'index.html', 'version.json'];
 
 void main() {
   late Directory dir;
@@ -43,14 +48,14 @@ void main() {
   }
 
   test('the plain layout is listed whole, without the pages beside the app', () {
-    put([..._build, ..._site, 'guide/en.html', '404.html']);
+    put([..._build, ..._maps, ..._site, 'guide/en.html', '404.html']);
     expect(listed(), unorderedEquals([..._build, ..._site]));
   });
 
   test('a build in its own folder is listed there, without the copies at the root', () {
     final folder = 'b/${'c0' * 20}/';
     put([
-      for (final path in [..._build, 'version.json']) '$folder$path',
+      for (final path in [..._build, ..._maps, 'version.json']) '$folder$path',
       ..._site,
       'assets/assets/help/images/a.jpg',
       'guide/en.html',
@@ -59,6 +64,14 @@ void main() {
       listed(),
       unorderedEquals([for (final path in [..._build, 'version.json']) '$folder$path', ..._site]),
     );
+  });
+
+  test('every script the page of the app names is in the copy', () {
+    final page = File('web/index.html').readAsStringSync();
+    final scripts = [for (final m in RegExp(r'<script\b[^>]*\bsrc="([^"]+)"').allMatches(page)) m[1]!];
+    expect(scripts, isNotEmpty);
+    put([..._build, ..._site, ...scripts]);
+    expect(listed(), containsAll(scripts));
   });
 
   test('it stops without the program, and with two builds in the site', () {

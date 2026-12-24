@@ -19,16 +19,14 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/print_or_retry.dart';
 import '../../profile/domain/personal_info.dart';
 import '../../workspace/providers/workspace_providers.dart';
-import '../domain/invoice_pdf_template.dart';
-import '../domain/invoice_report.dart';
 import '../domain/report_data.dart';
 import '../domain/seller_address.dart';
 import '../providers/money_providers.dart';
 import 'invoice_actions.dart' show workspaceTaxReference;
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
+import 'invoice_on_screen.dart';
 import 'report_actions.dart';
-import 'report_defaults.dart';
 import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
 import 'sent_invoice.dart';
@@ -63,52 +61,55 @@ Future<void> shareProforma(
       AppSnack.error(context, l10n.workspaceTaxContextNotReady);
       return;
     }
+    final options = InvoicePdfFileOptions(
+      reference: reference,
+      // #920 — through layoutImage, so the shipped layouts' `logo`
+      // resolves to whatever the owner actually called theirs.
+      reportImage: (String name) => layoutImage(ref, name),
+      memberTerms: memberTermsFor(ref, invoice.memberId),
+      memberCapacity: memberCapacityFor(ref, invoice.memberId),
+      people: invoicePrintPeopleOf(ref, invoice),
+      dueAt: invoiceDueAt(ref, invoice),
+      proforma: true,
+      template: invoicePdfTemplateFor(ref),
+      workspace: ref.read(currentWorkspaceProvider).value,
+    );
     // #514 — quick view / save / share, like every report exit.
     await runReportActions(
       context,
       ref,
       keyPrefix: 'proforma',
       logMessage: 'proforma share failed',
-      render: () {
-        // #3850 — a proforma has no frozen language: the business's.
-        final locale = businessDocumentLocale(ref);
-        final template = invoicePdfTemplateFor(ref).forLocale(locale.language);
-        var bands = template.proformaBands ?? template.invoiceBands;
-        if (!bands.hasBands) bands = defaultBandsForDoc('proforma', l10nForLanguage(locale.language));
-        return renderReportBands(
-          bands: bands,
-          data: withOwnerTexts(
-            {...invoiceReportData(
-              documentStringsOf(locale),
-              invoice,
-              memberTerms: memberTermsFor(ref, invoice.memberId),
-              memberCapacity: memberCapacityFor(ref, invoice.memberId),
-              dueAt: invoiceDueAt(ref, invoice),
-              proforma: true,
-              copy: false,
-              workspace: ref.read(currentWorkspaceProvider).value, reference: reference,
-            ), ...invoicePrintPeopleOf(ref, invoice).data},
-            template.texts,
-          ),
-        );
-      },
-      buildPdf: () async {
-        final pdf = await buildInvoicePdfFile(
-          context,
-          invoice,
-      InvoicePdfFileOptions(reference: reference,
-        // #920 — through layoutImage, so the shipped layouts' `logo`
-        // resolves to whatever the owner actually called theirs.
-        reportImage: (String name) => layoutImage(ref, name),
-        memberTerms: memberTermsFor(ref, invoice.memberId),
-              memberCapacity: memberCapacityFor(ref, invoice.memberId),
-              people: invoicePrintPeopleOf(ref, invoice),
-          dueAt: invoiceDueAt(ref, invoice),
-          proforma: true,
-          template: invoicePdfTemplateFor(ref),
-          workspace: ref.read(currentWorkspaceProvider).value));
-        return (bytes: Uint8List.fromList(pdf.bytes), fileName: pdf.fileName);
-      },
+      document: SheetDocument(
+        view: () {
+          // #3850 — a proforma has no frozen language: the business's.
+          final locale = businessDocumentLocale(ref);
+          return invoiceLetter(
+            ref,
+            invoice,
+            options,
+            locale: locale,
+            data: {
+              ...invoiceReportData(
+                documentStringsOf(locale),
+                invoice,
+                memberTerms: options.memberTerms,
+                memberCapacity: options.memberCapacity,
+                dueAt: options.dueAt,
+                proforma: true,
+                copy: false,
+                workspace: options.workspace,
+                reference: reference,
+              ),
+              ...options.people.data,
+            },
+          );
+        },
+        file: () async {
+          final pdf = await buildInvoicePdfFile(context, invoice, options);
+          return (bytes: Uint8List.fromList(pdf.bytes), fileName: pdf.fileName);
+        },
+      ),
     );
     });
 
