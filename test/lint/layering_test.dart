@@ -123,6 +123,8 @@ const Set<String> _knownPairs = {
   // data", not a second.
   'profile -> calendar',
   'events -> plan',
+  // the low-stock notice says a quantity with the stock's own words (the plural of a piece)
+  'events -> stock',
   'events -> workspace',
   'kiosk -> events',
   'kiosk -> plan',

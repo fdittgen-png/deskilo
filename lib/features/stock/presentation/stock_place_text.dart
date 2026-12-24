@@ -5,9 +5,12 @@
 // parents with the business's separator), never the bare code of its last level, which repeats
 // from bay to bay. A place the lists do not know falls back to the code the answer carries.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+import 'package:flutter/widgets.dart' show BuildContext;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meta/meta.dart' show visibleForTesting;
 
+import '../../../core/i18n/format_controller.dart';
+import '../../../core/l10n/context_l10n.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/standalone_invoice.dart' show lineUnitPiece;
 import '../../money/presentation/standalone/line_unit_text.dart' show lineUnitName;
@@ -60,11 +63,20 @@ String stockMovementTo(AppLocalizations l10n, StockMovementRow m, Map<String, St
 /// #4812 -- a stock unit in the reader's language: a piece by the app's word, a symbol as it is.
 String stockUnitWord(AppLocalizations l10n, String code) => lineUnitName(l10n, code: code);
 
-/// #5225 -- a quantity with its unit as a sentence says it: pieces in the reader's plural ("1 piece", "6 pieces"), any
-/// other unit by its word after the number ("2.5 kg"). [shown] is the quantity already formatted for the reader.
-String stockQuantityText(AppLocalizations l10n, ExactQuantity quantity, String shown, String unit) => unit == lineUnitPiece
-    ? l10n.stockQuantityPieces(quantity == ExactQuantity.parse('1') ? 1 : 2, shown)
-    : l10n.stockQuantityWithUnit(shown, stockUnitWord(l10n, unit));
+/// #5225 -- a quantity with its unit as a sentence says it: pieces in the reader's plural ("0 pieces", "1 piece", "6
+/// pieces"), any other unit by its word after the number ("2.5 kg"), the number alone where the unit could not be read.
+/// [shown] is the quantity already formatted for the reader.
+String stockQuantityText(AppLocalizations l10n, ExactQuantity quantity, String shown, String unit) {
+  if (unit.isEmpty) return shown;
+  if (unit != lineUnitPiece) return l10n.stockQuantityWithUnit(shown, stockUnitWord(l10n, unit));
+  // none is a case of its own: French says "0 pièce", the other languages the plural
+  final count = quantity.isZero ? 0 : (quantity == ExactQuantity.parse('1') ? 1 : 2);
+  return l10n.stockQuantityPieces(count, shown);
+}
+
+/// [quantity] in [unit] as every page of the stock shows it: the number in the reader's format, then [stockQuantityText].
+String stockQuantityShown(BuildContext context, ExactQuantity quantity, String unit) =>
+    stockQuantityText(context.l10n, quantity, appFormatOf(context).shownQuantity(quantity), unit);
 
 /// The address of each place of [workspaceId] by its id, with the business's separator; empty while
 /// the places load or when they could not be read (the screens then show the code they were given).

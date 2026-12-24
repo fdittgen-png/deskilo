@@ -23,6 +23,7 @@ import '../domain/stock_item_attention.dart';
 import '../domain/stock_registry.dart';
 import 'stock_item_actions.dart';
 import 'stock_item_view.dart';
+import 'stock_place_text.dart';
 
 /// The home place of [row] as a person reads it, or that it has none.
 String stockItemHome(
@@ -35,9 +36,7 @@ String stockItemHome(
 };
 
 /// What is on hand of [row], with its unit.
-String stockItemOnHand(BuildContext context, StockRegistryRow row) => context
-    .l10n
-    .stockQuantityWithUnit(appFormatOf(context).shownQuantity(row.onHand), row.unit);
+String stockItemOnHand(BuildContext context, StockRegistryRow row) => stockQuantityShown(context, row.onHand, row.unit);
 
 /// The facts line of [row]: its price (when it has one), what is on hand and its home place.
 String _facts(BuildContext context, StockRegistryRow row, String separator) => [

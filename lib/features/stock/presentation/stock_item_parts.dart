@@ -22,6 +22,7 @@ import '../providers/stock_item_providers.dart';
 import '../providers/stock_providers.dart';
 import 'stock_item_actions.dart';
 import 'stock_item_sections.dart';
+import 'stock_place_text.dart';
 import 'stock_read_failed.dart';
 
 /// The item's group (where the business keeps groups) and its tags (where it keeps them).
@@ -238,7 +239,6 @@ class StockItemPlaces extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final format = appFormatOf(context);
     final filter = (workspaceId: workspaceId, itemId: itemId, locationId: null);
     final walk = ref.watch(stockOnHandWalkProvider(filter));
     final children = <Widget>[
@@ -267,10 +267,7 @@ class StockItemPlaces extends ConsumerWidget {
             title: r.variantLabel == null
                 ? r.locationLabel
                 : '${r.locationLabel} · ${r.variantLabel}',
-            subtitle: l10n.stockQuantityWithUnit(
-              format.shownQuantity(r.quantity),
-              r.unit,
-            ),
+            subtitle: stockQuantityShown(context, r.quantity, r.unit),
           ),
       Align(
         alignment: AlignmentDirectional.centerStart,

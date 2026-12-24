@@ -32,6 +32,7 @@ import '../providers/stock_providers.dart';
 import 'stock_item_actions.dart';
 import 'stock_item_parts.dart';
 import 'stock_item_sections.dart';
+import 'stock_place_text.dart';
 
 /// The words of what an item needs.
 String stockAttentionText(AppLocalizations l10n, StockAttention a) =>
@@ -169,7 +170,7 @@ class StockItemView extends ConsumerWidget {
             if (vat != null)
               StockItemFact(label: l10n.stockItemFactVat, value: vat),
             if (main.unit.isNotEmpty)
-              StockItemFact(label: l10n.standaloneInvoiceLineUnit, value: main.unit),
+              StockItemFact(label: l10n.standaloneInvoiceLineUnit, value: stockUnitWord(l10n, main.unit)),
             if (main.barcode case final code?)
               StockItemFact(label: l10n.stockItemFactBarcode, value: code),
             StockItemFact(label: l10n.stockItemFactCost, value: cost),
@@ -191,7 +192,6 @@ class StockItemView extends ConsumerWidget {
 
   Widget _stock(BuildContext context, WidgetRef ref, bool mayManage) {
     final l10n = context.l10n;
-    final format = appFormatOf(context);
     final separator = ref.watch(stockAddressSeparatorProvider);
     // The places only feed the home place's choice: read while the section shows.
     ref.watch(stockPlaceConfigsProvider(workspaceId));
@@ -203,7 +203,7 @@ class StockItemView extends ConsumerWidget {
       null => l10n.stockRegistryNoHome,
     };
     String onHand(StockRegistryRow r) => l10n.stockRegistryOnHand(
-      l10n.stockQuantityWithUnit(format.shownQuantity(r.onHand), r.unit),
+      stockQuantityShown(context, r.onHand, r.unit),
     );
     return StockItemSection(
       key: const ValueKey('stock-item-section-stock'),

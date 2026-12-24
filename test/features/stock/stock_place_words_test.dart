@@ -4,8 +4,11 @@
 // language, never their code; a place of the business by its address and name; a piece by the app's word, a symbol as it is.
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/presentation/stock_place_text.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_de.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 
 StockPlaceConfig _place(String kind, String code, {String name = '', bool virtual = false}) => StockPlaceConfig(
@@ -41,5 +44,26 @@ void main() {
     expect(stockUnitWord(de, 'piece'), isNot('piece'));
     expect(stockUnitWord(de, 'piece'), de.standaloneUnitPiece);
     expect(stockUnitWord(de, 'kg'), 'kg');
+  });
+
+  /// [amount] in [unit] as a list says it in [language].
+  String said(String language, String amount, [String unit = 'piece']) =>
+      stockQuantityText(lookupAppLocalizations(Locale(language)), ExactQuantity.parse(amount), amount, unit);
+
+  test('a quantity of pieces has the plural of the reader, none and one included', () {
+    final words = {for (final language in ['en', 'fr', 'de', 'es', 'it']) language: [for (final amount in ['0', '1', '6']) said(language, amount)]};
+    expect(words, {
+      'en': ['0 pieces', '1 piece', '6 pieces'],
+      'fr': ['0 pièce', '1 pièce', '6 pièces'],
+      'de': ['0 Stück', '1 Stück', '6 Stück'],
+      'es': ['0 piezas', '1 pieza', '6 piezas'],
+      'it': ['0 pezzi', '1 pezzo', '6 pezzi'],
+    });
+  });
+
+  test('any other unit follows the number as it is, and a unit nobody could read leaves the number alone', () {
+    expect(said('en', '2.5', 'kg'), '2.5 kg');
+    expect(said('fr', '1', 'kg'), '1 kg');
+    expect(said('en', '3', ''), '3');
   });
 }

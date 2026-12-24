@@ -175,10 +175,10 @@ void main() {
         expect(find.text('1 l'), findsOneWidget, reason: '#4812: three thirds shown to three decimals, never 0.999999 l');
         expect(find.text('MAIN · ${_en.stockNoLot}'), findsNWidgets(2));
         expect(find.byKey(const ValueKey('stock-more')), findsOneWidget, reason: 'the page is not complete: it says so');
-        expect(find.text('4 piece'), findsNothing);
+        expect(find.text('4 pieces'), findsNothing);
         await tester.tap(find.byKey(const ValueKey('stock-more')));
         await tester.pumpAndSettle();
-        expect(find.text('4 piece'), findsOneWidget);
+        expect(find.text('4 pieces'), findsOneWidget);
         expect(find.text('MAIN · ${_en.stockLotLabel('A')}'), findsOneWidget);
         expect(find.byKey(const ValueKey('stock-more')), findsNothing);
         expect(stock.asked.map((a) => (a.after as Map?)?['offset']), [null, 2],
@@ -223,7 +223,7 @@ void main() {
         expect(find.byKey(const ValueKey('stock-more-failed')), findsOneWidget);
         await tester.tap(find.byKey(const ValueKey('stock-more-retry')));
         await tester.pumpAndSettle();
-        expect(find.text('3 piece'), findsOneWidget);
+        expect(find.text('3 pieces'), findsOneWidget);
         expect(stock.asked.where((a) => (a.after as Map?)?['offset'] == 2).length, 2,
             reason: 'the retry asks the same cursor');
       });
