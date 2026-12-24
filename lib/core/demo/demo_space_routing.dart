@@ -27,7 +27,6 @@ import 'data/bank_statement_repository.dart';
 import 'data/demo_booking_prices.dart';
 import 'data/demo_money.dart';
 import 'data/demo_sessions.dart' show demoMySessionsOverride;
-import 'data/demo_till_drawer.dart';
 import 'data/finance_kpi_repository.dart';
 import 'data/kpi_repositories.dart' show DemoBankKpiRepository;
 import 'data/money/demo_invoice_issue_drafts.dart';
@@ -122,10 +121,10 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
       workspaces: space.workspaces,
     );
   });
-  final drawers = demoSpacesOf((key) => DemoTillDrawer(currency: key.currency));
-  final tills = demoTills(fixture, drawers);
   final myReservations = _myReservations(fixture);
-  final stocks = DemoStocks(fixture);
+  // the session's, not this container's: what a visitor put away and sold stands whoever they look as
+  final stocks = DemoStocks.on(fixture);
+  final tills = DemoTills.on(fixture);
   // #3865 — each space's last bank statement lives on the fixture.
   final banks = demoMapSpaces(fixture.stores, (s) => s.bank);
   // #3853 — the stored originals, one store for the Demo's invoices.
