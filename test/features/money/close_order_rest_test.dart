@@ -9,12 +9,14 @@ import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_order_receipt.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
+import 'package:deskilo/features/money/presentation/orders/close_rest_sheet.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_names.dart';
@@ -29,7 +31,7 @@ import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show SupplierDraft;
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, JsonReader;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -231,6 +233,48 @@ Future<void> _confirm(WidgetTester tester, String reason) async {
 }
 
 void main() {
+  group('what the server answers', () {
+    test('a partly received purchase order with a closing day reads as closed', () {
+      final order = PurchaseOrder.fromJson(const {
+        'id': 'o-1',
+        'reference': '2026-0001',
+        'supplier_id': 's-1',
+        'supplier_name': 'Alpha',
+        'state': 'partly_received',
+        'closed_at': '2026-11-21T10:00:00Z',
+        'close_reason': 'Discontinued',
+        'currency': 'EUR',
+        'revision': 4,
+        'lines': <Object?>[],
+      });
+      expect((order.state, order.closeReason, order.restClosable), (PurchaseOrderState.closed, 'Discontinued', false));
+      expect(order.state.open, isFalse, reason: 'nothing more is expected');
+    });
+
+    test('a refusal of a purchase order gives its words, and one it does not know gives none', () {
+      PostgrestException refused(String code, [String? details]) =>
+          PostgrestException(message: 'no', code: code, details: details);
+      expect(
+        purchaseRestRefusal(_en, refused(DkCode.dkg32, '{"reason": "nothing_left"}')),
+        _en.orderRestRefusedNothingLeft,
+      );
+      expect(purchaseRestRefusal(_en, refused(PgCode.serializationFailure)), _en.orderRestStale);
+      expect(purchaseRestRefusal(_en, refused(DkCode.dkg32, 'later')), isNull);
+      expect(purchaseRestRefusal(_en, refused(DkCode.dkg32, '{"reason": "later"}')), isNull);
+    });
+
+    test('a closed sales order says what was delivered of what was ordered, without one unit only that it is closed', () {
+      final counted = OrderClosedRest.fromJson(
+        JsonReader.of(const {'reason': 'Gone', 'ordered': '8', 'delivered': '6'}, context: 'closed'),
+      );
+      expect(salesRestClosedText(_en, AppFormat.fallback, counted?.count), _en.orderRestClosedDelivered('6', '8'));
+      final mixed = OrderClosedRest.fromJson(
+        JsonReader.of(const {'reason': 'Gone', 'ordered': null, 'delivered': null}, context: 'closed'),
+      );
+      expect((mixed?.reason, salesRestClosedText(_en, AppFormat.fallback, mixed?.count)), ('Gone', _en.orderRestClosed));
+    });
+  });
+
   group('the Demo closes a purchase order', () {
     test('6 of 8 received: closed once per request, and nothing more is received or cancelled', () async {
       final (repo, _) = await _purchase();
