@@ -294,6 +294,8 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('purchase-allow-limit')));
       await _settle(tester);
       await tester.enterText(find.byKey(const ValueKey('setting-value')), '200');
+      // the notice that the bill was sent lies over the lower edge of the window until it closes by itself
+      await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('setting-save')));
       await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('purchase-approve')));
