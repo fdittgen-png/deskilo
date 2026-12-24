@@ -497,6 +497,21 @@ void main() {
     );
   }
 
+  testWidgets('the detail of a business stands on a phone with text twice as large, every act within reach', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final semantics = tester.ensureSemantics();
+    await _pump(tester, _known(), _phone);
+    await _open(tester, 'ws-1');
+    expect(_key('known-business-leave'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    semantics.dispose();
+  });
+
   testWidgets('a part opened to my places reaches the business at once', (
     tester,
   ) async {
