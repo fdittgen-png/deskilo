@@ -18,6 +18,7 @@ import '../data/floor_plan_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_names.dart';
 import '../demo_space_ids.dart';
+import 'demo_studio_history_seed.dart' show demoStudioClosedDays;
 
 /// Ids the bookings and the guides tell stories about.
 abstract final class DemoSpace {
@@ -110,21 +111,16 @@ void seedDemoAccessories(
     ..[DemoSpace.studioSeats.first] = {monitor, standing};
 }
 
-/// #3631 — Studio Brighton's closure day: the Wednesday of the week after [now]'s, so its Yoga Flow class is not made.
-DateTime _studioClosureDay(DateTime now) {
-  final day = DateTime(now.year, now.month, now.day);
-  return addCalendarDays(day, DateTime.daysPerWeek - day.weekday + DateTime.wednesday);
-}
-
-/// #3631 — the studio's closure day, on its own business.
-void seedStudioClosure(FakeWorkspaceRepository space, DateTime now) => space.closureDays.add(
-  ClosureDay(
-    id: 'demo-studio-closure',
-    workspaceId: demoStudioSpaceId,
-    day: _studioClosureDay(now),
-    reason: 'Staff training',
-  ),
-);
+/// The days Studio Brighton is closed on, past and coming, as its history and its classes have them, seen on [today].
+void seedStudioClosures(FakeWorkspaceRepository space, DateTime today) => space.closureDays.addAll([
+  for (final (:day, :reason) in demoStudioClosedDays(today))
+    ClosureDay(
+      id: 'demo-studio-closure-${day.toIso8601String().substring(0, 10)}',
+      workspaceId: demoStudioSpaceId,
+      day: day,
+      reason: reason,
+    ),
+]);
 
 /// Two closure days ahead of "today" — a bank holiday and an
 /// inventory day — so the calendar and the booking sheet refuse them.

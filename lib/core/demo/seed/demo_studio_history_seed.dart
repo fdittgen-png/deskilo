@@ -12,7 +12,9 @@ import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../data/demo_money.dart' show demoBrightonClasses, demoStudioPilatesMatId, demoStudioYogaFlowId;
 import '../demo_space_ids.dart' show demoStudioSpaceId;
-import 'demo_session_facts.dart' show demoSessionCancelHours;
+import 'demo_class_bookings.dart' show demoInversionsServiceId, demoSessionIdOf;
+import 'demo_course_features.dart' show TimetableEntry;
+import 'demo_session_facts.dart' show demoSessionCancelHours, demoStudioMovedFriday, demoStudioMovedSaturday;
 import 'demo_session_seed.dart' show demoSessionProducts, demoSessionTimetable;
 import 'demo_studio_course.dart' show demoStudioCourseEntryId;
 
@@ -176,6 +178,13 @@ class DemoStudioBooking {
 /// Somebody who asked for a class that was full: when, and whether a place came free for them.
 typedef DemoStudioWait = ({DemoStudioHeldClass held, String customerId, DemoStudioMoment since, bool placed});
 
+/// A place in a class of the coming fortnight: [waiting] is where somebody stands in the list of a full class, null for
+/// whoever has a place; [paidBy] is the pass that pays for the place, null for one that is still to be paid.
+typedef DemoStudioComing = ({DemoStudioHeldClass held, String customerId, int? waiting, DemoStudioSale? paidBy});
+
+/// A day the studio is closed on, and why.
+typedef DemoStudioClosure = ({DateTime day, String reason});
+
 /// The sessions sold with passes and trials, and where they are: used, still left, or run out with the pass.
 typedef DemoStudioBalance = ({int sold, int used, int left, int ranOut});
 
@@ -207,6 +216,7 @@ class DemoStudioHistory {
     required this.waits,
     required this.sales,
     required this.invoices,
+    this.coming = const [],
   });
   final DateTime today;
   final List<DemoStudioCustomer> customers;
@@ -219,6 +229,23 @@ class DemoStudioHistory {
   /// In the order of their days, and the [invoices] in the same order.
   final List<DemoStudioSale> sales;
   final List<DemoStudioInvoice> invoices;
+
+  /// Who has a place or waits in the classes from [today] to a fortnight ahead, in the order of the classes. No figure
+  /// counts them: they are not over.
+  final List<DemoStudioComing> coming;
+
+  /// The classes the [coming] places take, by the pass that pays for them.
+  late final Map<DemoStudioSale, int> _comingBySale = () {
+    final taken = <DemoStudioSale, int>{};
+    for (final c in coming) {
+      if (c.paidBy case final sale?) taken[sale] = (taken[sale] ?? 0) + 1;
+    }
+    return taken;
+  }();
+
+  /// How many classes [sale] still pays for once the [coming] places have theirs; null for what is not counted down.
+  int? leftToBook(DemoStudioSale sale) =>
+      sale.sessions == null ? null : balanceOf(sale).left - (_comingBySale[sale] ?? 0);
 
   late final Map<DemoStudioSale, DemoStudioInvoice> _invoiceBySale = {for (final i in invoices) i.sale: i};
   late final Map<DemoStudioSale, int> _usedBySale = () {
@@ -310,6 +337,7 @@ class DemoStudioHistory {
     for (final i in invoices)
       '${i.number} ${i.sale.id} ${i.sale.customerId} ${i.sale.kind.name} ${i.issuedOn} ${i.sale.validUntil} '
           '${i.totalMinor} ${i.paidOn}',
+    for (final c in coming) '${c.held.id} ${c.customerId} ${c.waiting} ${c.paidBy?.id}',
   ];
 }
 
@@ -346,24 +374,42 @@ DateTime _easter(int year) {
   return DateTime(year, n ~/ 31, n % 31 + 1);
 }
 
-/// The weekdays of [year] the studio is closed on: England's bank holidays, the days from Christmas to New Year, and its
-/// training day, the first Wednesday of September.
-Set<DateTime> _closedDays(int year) {
+/// The weekdays of [year] the studio is closed on, each with its reason: England's bank holidays, the days from Christmas
+/// to New Year, and its training day, the first Wednesday of September.
+Map<DateTime, String> _closedDays(int year) {
   final easter = _easter(year);
   final newYear = DateTime(year);
   return {
     // a New Year's Day at a weekend is kept on the Monday after it
-    if (newYear.weekday > DateTime.friday) _firstFrom(newYear, DateTime.monday) else newYear,
-    DateTime(easter.year, easter.month, easter.day - 2),
-    DateTime(easter.year, easter.month, easter.day + 1),
-    _firstFrom(DateTime(year, 5), DateTime.monday),
-    if (year == 2023) DateTime(2023, 5, 8), // the coronation, for that year only
-    _firstFrom(DateTime(year, 5, 25), DateTime.monday),
-    _firstFrom(DateTime(year, 8, 25), DateTime.monday),
-    _firstFrom(DateTime(year, 9), DateTime.wednesday),
+    if (newYear.weekday > DateTime.friday) _firstFrom(newYear, DateTime.monday): "New Year's Day" else newYear: "New Year's Day",
+    DateTime(easter.year, easter.month, easter.day - 2): 'Good Friday',
+    DateTime(easter.year, easter.month, easter.day + 1): 'Easter Monday',
+    _firstFrom(DateTime(year, 5), DateTime.monday): 'Early May bank holiday',
+    if (year == 2023) DateTime(2023, 5, 8): 'Coronation bank holiday', // the coronation, for that year only
+    _firstFrom(DateTime(year, 5, 25), DateTime.monday): 'Spring bank holiday',
+    _firstFrom(DateTime(year, 8, 25), DateTime.monday): 'Summer bank holiday',
+    _firstFrom(DateTime(year, 9), DateTime.wednesday): 'Annual training day',
     // the holidays that replace a Christmas at a weekend are among these too
-    for (var day = 25; day <= 31; day++) DateTime(year, 12, day),
+    for (var day = 25; day <= 31; day++) DateTime(year, 12, day): 'Christmas holidays',
   };
+}
+
+/// Every day the studio is closed, seen on [today], in order: from the first year of its history to the end of the next
+/// year, with the training it announced for the Wednesday of next week. The history gives no class on them, and the
+/// studio's calendar shows them.
+List<DemoStudioClosure> demoStudioClosedDays(DateTime today) {
+  final training = DateTime(
+    today.year,
+    today.month,
+    today.day - today.weekday + DateTime.daysPerWeek + DateTime.wednesday,
+  );
+  final days = {
+    training: 'Staff training',
+    // a holiday on that Wednesday keeps its own name
+    for (var year = today.year - 3; year <= today.year + 1; year++) ..._closedDays(year),
+  };
+  return [for (final MapEntry(:key, :value) in days.entries) (day: key, reason: value)]
+    ..sort((a, b) => a.day.compareTo(b.day));
 }
 
 // ---- the prices
@@ -563,32 +609,47 @@ class _HistoryBuilder {
       if (c.left case final left?) _number(left) else end,
   ];
 
+  /// How far ahead people have booked, in days.
+  static const _bookedAhead = 14;
+
   /// Puts the parts together.
   DemoStudioHistory build() {
     final entries = {
       for (final e in demoSessionTimetable(today)[demoStudioSpaceId]!)
-        if (e.id != demoStudioCourseEntryId) e.weekday: e,
+        // the class on request began last month and has had nobody yet: its first place is one of the coming days
+        if (e.id != demoStudioCourseEntryId && e.serviceId != demoInversionsServiceId) e.weekday: e,
     };
-    final closed = {for (var y = today.year - 3; y <= today.year; y++) ..._closedDays(y).map(_number)};
+    final closed = {for (final c in demoStudioClosedDays(today)) _number(c.day)};
+    // named as the walk of the timetable names it, so that last week's classes are the same ones on every page
+    DemoStudioHeldClass heldOn(TimetableEntry e, DateTime day) => DemoStudioHeldClass(
+      id: demoSessionIdOf(e.id, day),
+      entryId: e.id,
+      serviceId: e.serviceId,
+      day: day,
+      startMinute: e.startMinute,
+      minutes: e.durationMinutes,
+      places: e.capacity,
+    );
     _sellMemberships();
     for (var number = first; number < end; number++) {
       final day = _dayOf(number);
       if (day.weekday == DateTime.monday) _usedInWeek.fillRange(0, customers.length, 0);
       final e = entries[day.weekday];
       if (e == null || closed.contains(number)) continue;
-      final held = DemoStudioHeldClass(
-        id: 'demo-studio-held-${_compact(day)}',
-        entryId: e.id,
-        serviceId: e.serviceId,
-        day: day,
-        startMinute: e.startMinute,
-        minutes: e.durationMinutes,
-        places: e.capacity,
-      );
+      final held = heldOn(e, day);
       _classes.add(held);
       _fill(held, number);
     }
     _leaveOneUnpaid();
+    final coming = <DemoStudioComing>[];
+    for (var number = end; number <= end + _bookedAhead; number++) {
+      final day = _dayOf(number);
+      final e = entries[day.weekday];
+      // the Friday class of next week is given on the Saturday after it
+      final on = day == demoStudioMovedFriday(today) ? demoStudioMovedSaturday(today) : day;
+      if (e == null || closed.contains(number) || closed.contains(_number(on))) continue;
+      _book(coming, heldOn(e, day), on);
+    }
     final sales = _inOrder(_sales);
     return DemoStudioHistory(
       today: today,
@@ -598,7 +659,49 @@ class _HistoryBuilder {
       waits: _waits,
       sales: sales,
       invoices: demoStudioInvoicesOf(sales, _paid),
+      coming: coming,
     );
+  }
+
+  /// The numbers the coming places are drawn from: a row of their own, so that they change nothing behind them.
+  final _ahead = _Lot(5386);
+
+  /// The classes the coming places took of each pass.
+  final _bookedOf = <DemoStudioSale, int>{};
+
+  /// Whether a coming class was filled to its last place, with somebody waiting.
+  bool _full = false;
+
+  /// Who has booked the coming class [held], given on the day [on]: about as many as come to it otherwise. The first small
+  /// class from the day after tomorrow on is full, and somebody waits for a place in it.
+  void _book(List<DemoStudioComing> coming, DemoStudioHeldClass held, DateTime on) {
+    final summer = held.day.month == DateTime.august;
+    final wants = [
+      for (final (who, h) in _habits.indexed)
+        if (customers[who].left == null)
+          if (h.wants[held.day.weekday - 1] case final wants)
+            (who: who, comes: _ahead.chance(summer ? wants * _august ~/ _all : wants)),
+    ];
+    final booking = [for (final w in wants) if (w.comes) w.who];
+    if (!_full && held.serviceId == demoStudioPilatesMatId && _number(held.day) >= end + 2) {
+      _full = true;
+      for (final w in wants) {
+        if (booking.length > held.places) break;
+        if (!w.comes) booking.add(w.who);
+      }
+    }
+    for (final (n, who) in booking.indexed) {
+      final waits = n >= held.places;
+      final pass = waits ? null : _passFor(who, on);
+      final pays = pass != null && (_usedOf[pass] ?? 0) + (_bookedOf[pass] ?? 0) < pass.sessions! ? pass : null;
+      if (pays != null) _bookedOf[pays] = (_bookedOf[pays] ?? 0) + 1;
+      coming.add((
+        held: held,
+        customerId: customers[who].id,
+        waiting: waits ? n - held.places + 1 : null,
+        paidBy: pays,
+      ));
+    }
   }
 
   /// The prices of [day].
@@ -829,7 +932,6 @@ class _HistoryBuilder {
 }
 
 /// How many classes the pass or the trial [kind] holds and for how many days, as the studio sells it.
-@visibleForTesting
 ({int sessions, int days}) demoStudioProductOf(DemoStudioSaleKind kind) {
   final id = kind == DemoStudioSaleKind.trial ? 'demo-studio-product-trial' : 'demo-studio-product-ten';
   final product = demoSessionProducts[demoStudioSpaceId]!.singleWhere((p) => p.id == id);

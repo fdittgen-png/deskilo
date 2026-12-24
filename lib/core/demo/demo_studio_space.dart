@@ -19,7 +19,7 @@ import 'demo_space_listing.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_calendar_seed.dart';
 import 'seed/demo_session_seed.dart' show demoStudioZone, seedStudioRoomHire;
-import 'seed/demo_space_seed.dart' show seedStudioClosure;
+import 'seed/demo_space_seed.dart' show seedStudioClosures;
 import 'seed/demo_studio_course.dart' show seedStudioCourseInvoice;
 import 'seed/demo_studio_history_money.dart';
 import 'seed/demo_studio_history_seed.dart' show demoStudioHistory;
@@ -73,7 +73,7 @@ class DemoStudioData with DemoOwnStores {
     seedStudioCourseInvoice(money, now); // Ellie's place in the course
     // everything sold in the years behind it, to yesterday by the studio's own clock
     seedStudioHistoryMoney(money, demoStudioHistory(demoWallClockOr(now, demoStudioZone)));
-    seedStudioClosure(space, now);
+    seedStudioClosures(space, demoWallClockOr(now, demoStudioZone));
     money.accountQueries.statementSource = demoStatementSource(
       space,
       reservations,

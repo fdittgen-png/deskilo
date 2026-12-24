@@ -32,9 +32,16 @@ String _titleOf(DemoStudioSale sale) {
   };
 }
 
+final _histories = Expando<DemoStudioHistory>('demo studio history');
+
+/// The years behind the business whose money is [money]; null for every business but the opened studio. Its classes, its
+/// customers and what they hold are read from it, so it is worked out once.
+DemoStudioHistory? demoStudioHistoryOf(DemoMoney money) => _histories[money];
+
 /// Puts the invoices of [history] into the studio's [money], each with the payment that settled it; one that was never
-/// paid stays open.
+/// paid stays open. The studio's other pages read the same history from then on.
 void seedStudioHistoryMoney(DemoMoney money, DemoStudioHistory history) {
+  _histories[money] = history;
   final names = {for (final c in history.customers) c.id: c.name};
   final titles = <(DemoStudioSaleKind, String?), String>{};
   for (final i in history.invoices) {

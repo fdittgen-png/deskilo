@@ -5,6 +5,7 @@
 // the made years of the studio (lib/core/demo/seed/demo_studio_history_seed.dart) count it too, so that anybody can check
 // with a pencil what they say.
 import 'package:deskilo/core/demo/demo_space_ids.dart' show demoStudioSpaceId;
+import 'package:deskilo/core/demo/seed/demo_class_bookings.dart' show demoInversionsServiceId;
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoSessionTimetable;
 import 'package:deskilo/core/demo/seed/demo_studio_course.dart' show demoStudioCourseEntryId;
 import 'package:deskilo/core/demo/seed/demo_studio_history_seed.dart';
@@ -67,7 +68,8 @@ DemoStudioHistory demoStudioWrittenWeek() {
   DateTime day(int weekday) => DateTime(_writtenMonday.year, _writtenMonday.month, _writtenMonday.day + weekday - 1);
   final classes = {
     for (final e in demoSessionTimetable(_writtenMonday)[demoStudioSpaceId]!)
-      if (e.id != demoStudioCourseEntryId)
+      // the class on request is no class of the week everybody books
+      if (e.id != demoStudioCourseEntryId && e.serviceId != demoInversionsServiceId)
         e.weekday: DemoStudioHeldClass(
           id: 'demo-studio-written-${e.weekday}',
           entryId: e.id,

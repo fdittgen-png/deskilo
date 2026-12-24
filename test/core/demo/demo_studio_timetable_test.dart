@@ -157,7 +157,7 @@ void main() {
 
     test('its closure day is a Wednesday, and the Wednesday class makes no session that day', () {
       final closure = fixture.space(DemoSpaceKey.studio).workspaces.closureDays.singleWhere(
-        (c) => c.workspaceId == demoStudioSpaceId,
+        (c) => c.workspaceId == demoStudioSpaceId && c.reason == 'Staff training',
       );
       expect(closure.day.weekday, DateTime.wednesday);
       expect(closure.day.difference(today).inDays, inInclusiveRange(1, 13), reason: 'in the week after today\'s');

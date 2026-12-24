@@ -3,15 +3,20 @@
 // Studio Brighton's years behind it agree with themselves: one week written by hand gives the figures anybody can add up,
 // the same functions count the whole span, and every class, place, pass and invoice of the span keeps the studio's rules,
 // on an ordinary day and on the days a calendar goes wrong.
+import 'package:deskilo/core/demo/data/demo_class_week.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart'
     show demoBrightonClasses, demoStudioPilatesMatId, demoStudioYogaFlowId;
+import 'package:deskilo/core/demo/data/demo_sessions.dart' show DemoDeskStore;
 import 'package:deskilo/core/demo/data/fixture_clock.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart' show demoStudioSpaceId;
 import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/demo/seed/demo_class_bookings.dart' show demoInversionsNext, demoInversionsServiceId;
+import 'package:deskilo/core/demo/seed/demo_course_features.dart';
 import 'package:deskilo/core/demo/seed/demo_session_facts.dart' show demoSessionCancelHours;
-import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoSessionProducts, demoSessionTimetable;
+import 'package:deskilo/core/demo/seed/demo_session_seed.dart' 
+    show demoSessionProducts, demoSessionTimetable, demoStudioHeldBy, demoStudioKindOf, demoStudioUseId;
 import 'package:deskilo/core/demo/seed/demo_studio_course.dart' show demoStudioCourseEntryId;
 import 'package:deskilo/core/demo/seed/demo_studio_history_seed.dart';
 import 'package:deskilo/core/time/clock.dart';
@@ -30,6 +35,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 import '../../helpers/demo_studio_written_week.dart';
 
@@ -305,7 +311,8 @@ void main() {
       test('gives every class of the timetable on every open day, and no other', () {
         final entries = {
           for (final e in demoSessionTimetable(today)[demoStudioSpaceId]!)
-            if (e.id != demoStudioCourseEntryId) e.weekday: e,
+            // nobody had asked for the class on request before the days that come
+            if (e.id != demoStudioCourseEntryId && e.serviceId != demoInversionsServiceId) e.weekday: e,
         };
         expect(entries, hasLength(5));
         final open = [
@@ -579,6 +586,297 @@ void main() {
       expect(fresh.space(DemoSpaceKey.studio).money.invoices.length, greaterThan(facts.invoices.length));
       expect((money.invoices.length, money.ledger.length, money.invoiceMatchesStore.length), before);
       expect(money.invoices.where((i) => i.workspaceId == demoStudioSpaceId), isEmpty);
+    });
+  });
+
+  group('on the pages of the sessions', () {
+    // a fixture of its own: these tests change what the desk keeps
+    final now = DateTime.utc(kTestNow.year, kTestNow.month, kTestNow.day, 8);
+    late DemoFixture fixture;
+    late ProviderContainer studio;
+    final facts = demoStudioHistory(kTestNow);
+    String placeOf(DemoStudioBooking b) => '${b.held.id}-${b.customerId}';
+
+    setUp(() async {
+      fixture = DemoFixture.build(now: now);
+      studio = await _studioOf(fixture);
+      final keep = studio.listen(myPermissionsProvider, (_, _) {});
+      addTearDown(keep.close);
+    });
+
+    group('the roster', () {
+      test('has every class of the years once, with who came and who did not, and nobody who cancelled', () async {
+        final roster = studio.read(sessionRosterPortProvider) as InMemorySessionRoster;
+        final today = DateTime.utc(kTestNow.year, kTestNow.month, kTestNow.day);
+        final days = <String, SessionRoster>{};
+        for (final s in roster.sessions) {
+          if (!s.startsAt.isBefore(today) || s.sessionId.startsWith('demo-studio-course')) continue;
+          expect(days.containsKey(s.sessionId), isFalse, reason: 'the class ${s.sessionId} is there twice');
+          days[s.sessionId] = s;
+        }
+        // the day of the page has the same ones
+        for (final c in facts.classes.reversed.take(8)) {
+          final from = DateTime.utc(c.day.year, c.day.month, c.day.day);
+          final day = await roster.day(demoStudioSpaceId, from: from, to: from.add(const Duration(days: 1)), mine: false);
+          expect([for (final s in day) s.id], contains(c.id));
+        }
+        // the class on request has a date in the last week and no facts
+        expect(days.keys.where((id) => !id.contains(demoInversionsServiceId)).toSet(), {for (final c in facts.classes) c.id});
+        final byClass = <String, List<DemoStudioBooking>>{};
+        for (final b in facts.bookings) {
+          (byClass[b.held.id] ??= []).add(b);
+        }
+        for (final c in facts.classes.reversed.take(60)) {
+          final r = await roster.roster(demoStudioSpaceId, c.id);
+          expect(
+            {for (final p in r.places) (p.memberId, p.state)},
+            {
+              for (final b in byClass[c.id] ?? const <DemoStudioBooking>[])
+                if (b.outcome == DemoStudioOutcome.came)
+                  (b.customerId, RosterPlaceState.attended)
+                else if (b.outcome == DemoStudioOutcome.missed)
+                  (b.customerId, RosterPlaceState.noShow),
+            },
+            reason: c.id,
+          );
+        }
+      });
+
+      test('a check-in corrected at the desk is so on the page of the customer and in their count', () async {
+        final roster = studio.read(sessionRosterPortProvider) as InMemorySessionRoster;
+        final missed = facts.bookings.lastWhere((b) => b.outcome == DemoStudioOutcome.missed);
+        final desk = studio.read(deskCustomersPortProvider);
+        Future<DeskCustomer> row() async => (await desk.read(demoStudioSpaceId)).customers
+            .singleWhere((c) => c.memberId == missed.customerId);
+        final before = (await row()).noShows!;
+        final r = await roster.roster(demoStudioSpaceId, missed.held.id);
+        roster.courses!.keep(r.withPlaces([
+          for (final p in r.places)
+            if (p.bookingId == placeOf(missed)) p.withState(RosterPlaceState.attended) else p,
+        ]));
+        expect((await row()).noShows, before - 1);
+        final own = await studio.read(sessionBookingPortProvider).bookingsOf(demoStudioSpaceId, missed.customerId);
+        expect(own.singleWhere((b) => b.id == placeOf(missed)).state, SessionBookingState.attended);
+      });
+    });
+
+    test('a customer finds their classes with what became of each, the latest first, also one who left', () async {
+      final desk = studio.read(deskCustomersPortProvider);
+      final book = demoClassesOf(fixture.space(DemoSpaceKey.studio).money).book;
+      for (final c in facts.customers) {
+        final theirs = [for (final b in facts.bookings.reversed) if (b.customerId == c.id) b];
+        final page = [
+          for (final b in await desk.bookingsOf(demoStudioSpaceId, c.id))
+            if (b.startsAt.isBefore(DateTime.utc(kTestNow.year, kTestNow.month, kTestNow.day))) b,
+        ];
+        expect([for (final b in page) b.id], [for (final b in theirs) placeOf(b)], reason: c.name);
+        for (final (i, b) in theirs.indexed) {
+          expect(
+            (page[i].cancelled, page[i].cancelledLate, page[i].state),
+            switch (b.outcome) {
+              DemoStudioOutcome.came => (false, false, RosterPlaceState.attended),
+              DemoStudioOutcome.missed => (false, false, RosterPlaceState.noShow),
+              DemoStudioOutcome.cancelledLate => (true, true, RosterPlaceState.unknown),
+              DemoStudioOutcome.cancelledInTime => (true, false, RosterPlaceState.unknown),
+            },
+          );
+        }
+        final own = {
+          for (final s in book.mineOf(c.id, workspaceId: demoStudioSpaceId, workspaceName: 'Studio Brighton')) s.id,
+        };
+        expect(own, containsAll([for (final b in theirs) placeOf(b)]), reason: c.name);
+      }
+    });
+
+    test('the customers table counts the facts, and names nobody of the reference business', () async {
+      final table = (await studio.read(deskCustomersPortProvider).read(demoStudioSpaceId)).customers;
+      final rows = {for (final c in table) c.memberId: c};
+      for (final c in facts.customers) {
+        final theirs = facts.bookings.where((b) => b.customerId == c.id);
+        final row = rows[c.id]!;
+        int count(DemoStudioOutcome o) => theirs.where((b) => b.outcome == o).length;
+        expect((row.name, row.lateCancellations, row.noShows),
+            (c.name, count(DemoStudioOutcome.cancelledLate), count(DemoStudioOutcome.missed)));
+        final last = theirs.where((b) => b.outcome == DemoStudioOutcome.came).last.held;
+        final visit = tz.TZDateTime.from(row.lastVisit!, tz.getLocation('Europe/London'));
+        expect((DateTime(visit.year, visit.month, visit.day), visit.hour * 60 + visit.minute), (last.day, last.startMinute));
+      }
+      expect(rows.keys.where((id) => id.startsWith('demo-roster-') || id.startsWith('demo-regular-')), isEmpty);
+    });
+
+    group('what a customer holds', () {
+      /// The passes of the facts that are not over, by the id of what is held.
+      final open = {
+        for (final s in facts.sales)
+          if (demoStudioKindOf(s.kind) != null && !s.validUntil.isBefore(facts.today)) 'demo-held-${s.id}': s,
+      };
+
+      test('is every pass that is not over, with what the coming classes leave, and one figure on every page', () async {
+        expect(open, isNotEmpty);
+        final holdings = studio.read(sessionHoldingsPortProvider);
+        final table = (await studio.read(deskCustomersPortProvider).read(demoStudioSpaceId)).customers;
+        final found = <String>{};
+        for (final c in facts.customers) {
+          final held = (await holdings.holdingsOf(demoStudioSpaceId, c.id)).entitlements;
+          for (final e in held) {
+            final sale = open[e.id]!;
+            found.add(e.id);
+            final booked = facts.coming.where((p) => p.paidBy == sale).length;
+            expect((e.sessionsLeft, e.validUntil, e.state),
+                (facts.balanceOf(sale).left - booked, sale.validUntil, HeldState.active));
+            expect(e.uses, hasLength(facts.balanceOf(sale).used + booked));
+          }
+          expect({for (final h in table.singleWhere((r) => r.memberId == c.id).holdings!) h.entitlementId: h.sessionsLeft},
+              {for (final e in held) e.id: e.sessionsLeft}, reason: c.name);
+        }
+        expect(found, open.keys.toSet());
+      });
+
+      test('can be frozen, given back and sold again', () async {
+        final sale = open.values.firstWhere((s) => s.kind == DemoStudioSaleKind.pass &&
+            facts.bookings.any((b) => b.paidBy == s && b.used > 0) && facts.leftToBook(s)! > 0);
+        final tasks = studio.read(deskTasksPortProvider);
+        Future<HeldEntitlement> read() async => (await studio.read(sessionHoldingsPortProvider)
+            .holdingsOf(demoStudioSpaceId, sale.customerId)).entitlements.singleWhere((e) => e.id == 'demo-held-${sale.id}');
+        final before = await read();
+        final from = DateTime(kTestNow.year, kTestNow.month, kTestNow.day + 1);
+        await tasks.freeze(demoStudioSpaceId, requestId: 'f', entitlementId: before.id, from: from,
+            to: DateTime(from.year, from.month, from.day + 6));
+        final end = sale.validUntil;
+        expect((await read()).validUntil, DateTime(end.year, end.month, end.day + 7));
+        final past = facts.bookings.lastWhere((b) => b.paidBy == sale && b.used > 0);
+        final back = await tasks.giveBack(demoStudioSpaceId, requestId: 'g', reason: 'The room was cold',
+            useId: demoStudioUseId(past.held.id, sale.customerId));
+        expect(back.sessionsLeft, before.sessionsLeft! + 1);
+        await tasks.sell(demoStudioSpaceId, requestId: 's', holderId: sale.customerId, productId: 'demo-studio-product-ten');
+        final all = (await studio.read(sessionHoldingsPortProvider).holdingsOf(demoStudioSpaceId, sale.customerId)).entitlements;
+        expect(all.where((e) => e.state == HeldState.pending), hasLength(1));
+      });
+
+      test('waits for its payment while its invoice is open', () {
+        final sale = open.values.first;
+        final unpaid = DemoStudioHistory(today: facts.today, customers: facts.customers, classes: const [],
+            bookings: const [], waits: const [], sales: [sale], invoices: [
+          (sale: sale, number: 'SBC-1', issuedOn: sale.day, totalMinor: sale.priceMinor, currency: 'GBP', paidOn: null),
+        ]);
+        var paid = false;
+        final store = DemoDeskStore(products: (_) async => const [], invoicesOn: () => true,
+            invoice: (_, {required requestId, required holderId, required product}) async => '',
+            today: () => facts.today, paid: (id) => id == 'demo-studio-invoice-SBC-1' && paid, history: unpaid)
+          ..seed = (memberId, _) => demoStudioHeldBy(unpaid, memberId);
+        expect(store.takeClass(sale.customerId), isNull, reason: 'a pass not paid pays for no class');
+        expect(store.heldBy(sale.customerId).single.state, HeldState.pending);
+        paid = true;
+        expect(store.heldBy(sale.customerId).single.state, HeldState.active);
+        expect(store.takeClass(sale.customerId)?.left, sale.sessions! - 1);
+      });
+    });
+
+    group('the coming fortnight', () {
+      test('is taken by customers who stayed, as many as before, with a class full and somebody waiting', () async {
+        final classes = [
+          for (final s in await studio.read(sessionBookingPortProvider).upcoming(demoStudioSpaceId, from: now,
+              to: now.add(const Duration(days: 13))))
+            if (!s.appointment && s.courseSeriesId == null && s.join != SessionJoinMode.request) s,
+        ];
+        final stay = {for (final c in facts.customers) if (c.left == null) c.id};
+        final roster = studio.read(sessionRosterPortProvider);
+        var open = 0;
+        for (final s in classes) {
+          final places = (await roster.roster(demoStudioSpaceId, s.id)).places;
+          expect(places, hasLength(s.taken), reason: s.id);
+          expect(s.taken, lessThanOrEqualTo(s.capacity));
+          expect(stay, containsAll([for (final p in places) p.memberId]));
+          for (final p in places) {
+            expect((p.payment!.openMinor == null) != (p.payment!.paidBy == null), isTrue, reason: p.person);
+            if (p.payment!.openMinor != null) open++;
+          }
+        }
+        expect(open, greaterThan(0), reason: 'the desk has something to settle');
+        expect(classes.where((s) => s.placesLeft == 0 && s.waiting > 0), isNotEmpty);
+        final last = facts.count(from: DateTime(kTestNow.year, kTestNow.month, kTestNow.day - 28));
+        final before = last.taken / last.offered;
+        final ahead = classes.fold(0, (n, s) => n + s.taken) / classes.fold(0, (n, s) => n + s.capacity);
+        expect(ahead, closeTo(before, 0.2));
+      });
+
+      test('has the place of Ellie Hughes alone in the class on request', () async {
+        final asked = demoInversionsNext(facts.today).sessionId;
+        final places = (await studio.read(sessionRosterPortProvider).roster(demoStudioSpaceId, asked)).places;
+        expect([for (final p in places) p.person], ['Ellie Hughes']);
+      });
+
+      test('a class cancelled in time comes back to its pass, one cancelled late does not', () async {
+        final book = studio.read(sessionBookingPortProvider);
+        final holdings = studio.read(sessionHoldingsPortProvider);
+        Future<int?> left(DemoStudioSale sale) async => (await holdings.holdingsOf(demoStudioSpaceId, sale.customerId))
+            .entitlements.singleWhere((e) => e.id == 'demo-held-${sale.id}').sessionsLeft;
+        final hours = <DemoStudioComing, bool>{};
+        for (final c in facts.coming) {
+          if (c.paidBy == null) continue;
+          final own = await book.bookingsOf(demoStudioSpaceId, c.customerId);
+          hours[c] = own.singleWhere((b) => b.id == '${c.held.id}-${c.customerId}').lateAt(now);
+        }
+        for (final late in [false, true]) {
+          final c = hours.entries.where((e) => e.value == late).firstOrNull?.key;
+          if (c == null) {
+            expect(late, isTrue, reason: 'only the last day before the class may have none');
+            continue;
+          }
+          final before = (await left(c.paidBy!))!;
+          printOnFailure('$late ${c.held.id} ${c.customerId} ${c.paidBy!.id} $before');
+          await book.cancel(demoStudioSpaceId, requestId: 'c$late', bookingId: '${c.held.id}-${c.customerId}');
+          expect(await left(c.paidBy!), late ? before : before + 1);
+        }
+      });
+
+      test('a place given back goes to who waits, who has it paid by what they hold', () async {
+        final book = studio.read(sessionBookingPortProvider);
+        final first = facts.coming.firstWhere((c) => c.waiting == 1);
+        final gone = facts.coming.firstWhere((c) => c.held.id == first.held.id && c.waiting == null);
+        await book.cancel(demoStudioSpaceId, requestId: 'w', bookingId: '${gone.held.id}-${gone.customerId}');
+        final places = (await studio.read(sessionRosterPortProvider).roster(demoStudioSpaceId, first.held.id)).places;
+        expect(places, hasLength(first.held.places));
+        final theirs = places.singleWhere((p) => p.memberId == first.customerId);
+        expect(theirs.payment!.openMinor != null || theirs.payment!.paidBy != null, isTrue);
+        expect([for (final p in places) p.memberId], isNot(contains(gone.customerId)));
+      });
+    });
+
+    test('its calendar shows the closed days of the facts, and no class is on one', () async {
+      final days = demoStudioClosedDays(facts.today);
+      expect({for (final c in await studio.read(closureDaysProvider.future)) c.day}, {for (final d in days) d.day});
+      expect(days.where((d) => d.day.isBefore(facts.today)), isNotEmpty);
+      expect(days.where((d) => d.day.isAfter(facts.today)), isNotEmpty);
+      final held = {for (final c in facts.classes) c.day, for (final c in facts.coming) c.held.day};
+      expect(held.intersection({for (final d in days) d.day}), isEmpty);
+    });
+
+    test('the planner says how many places are taken', () async {
+      final plan = await studio.read(sessionPlanReaderProvider).sessions(demoStudioSpaceId, from: now,
+          to: now.add(const Duration(days: 13)));
+      final taken = <String, int>{};
+      for (final c in facts.coming) {
+        if (c.waiting == null) taken[c.held.id] = (taken[c.held.id] ?? 0) + 1;
+      }
+      for (final s in plan) {
+        if (taken[s.id] case final n?) expect(s.booked, n, reason: s.id);
+      }
+      expect(taken.values.any((n) => n > 1), isTrue);
+    });
+
+    test('the last hour to cancel follows a class that was moved', () async {
+      final book = studio.read(sessionBookingPortProvider);
+      final c = facts.coming.firstWhere((c) => c.waiting == null && c.held.day.difference(facts.today).inDays > 2 &&
+          c.held.day.weekday != DateTime.friday);
+      Future<DateTime?> deadline() async => (await book.bookingsOf(demoStudioSpaceId, c.customerId))
+          .singleWhere((b) => b.id == '${c.held.id}-${c.customerId}').cancelDeadline;
+      final before = await deadline();
+      final timetable = demoClassesOf(fixture.space(DemoSpaceKey.studio).money).timetable;
+      final entry = (await timetable.entries(demoStudioSpaceId)).singleWhere((e) => e.id == c.held.entryId);
+      await timetable.saveDate(demoStudioSpaceId, entry.id, expectedRevision: entry.revision,
+          recurrenceDate: c.held.day, change: DateMoved(date: c.held.day, startMinute: c.held.startMinute + 60));
+      expect(await deadline(), before!.add(const Duration(hours: 1)));
     });
   });
 }

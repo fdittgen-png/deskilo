@@ -251,9 +251,13 @@ void main() {
     final studio = at(DemoSpaceKey.studio);
     final id = demoStudioLedClassId(demoDateOf(studio.now));
     final book = studio.week.book;
-    await book.book(demoStudioSpaceId, requestId: 'r', sessionId: id, memberId: 'brighton-customer-shah');
+    // a customer who has no place in it yet
+    final years = studio.week.history!;
+    final booked = {for (final c in years.coming) if (c.held.id == id) c.customerId};
+    final who = years.customers.firstWhere((c) => c.left == null && !booked.contains(c.id)).id;
+    await book.book(demoStudioSpaceId, requestId: 'r', sessionId: id, memberId: who);
     MySessionItem mine() =>
-        book.mineOf('brighton-customer-shah', workspaceId: demoStudioSpaceId, workspaceName: 'S').singleWhere((i) => i.sessionId == id);
+        book.mineOf(who, workspaceId: demoStudioSpaceId, workspaceName: 'S').singleWhere((i) => i.sessionId == id);
     expect(mine().practitionerName, 'Dalia Okafor');
     expect(mine().leaders.map((l) => l.name), ['Dalia Okafor', 'Emil Brandt']);
 
