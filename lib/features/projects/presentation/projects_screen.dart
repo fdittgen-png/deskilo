@@ -7,6 +7,8 @@
 // of its own below it. A list that could not be read says so, with Try again:
 // it is never shown as "no projects". New project and Schedule event open the
 // project editor; each change is the server's.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -33,18 +35,23 @@ import 'project_record_screen.dart';
 import 'project_words.dart';
 
 /// The projects of the current workspace, in Sales.
-class ProjectsScreen extends ConsumerWidget {
-  const ProjectsScreen({super.key});
+class ProjectsScreen extends ConsumerStatefulWidget {
+  const ProjectsScreen({super.key, this.addFirst = false});
+
+  /// The page opens with the form of a new project already asked, once its book is read.
+  final bool addFirst;
+
+  @override
+  ConsumerState<ProjectsScreen> createState() => _ProjectsScreenState();
+}
+
+class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
+  /// Whether the form the address asks for is still to be opened: it opens once, whatever the page reads later.
+  late bool _toAdd = widget.addFirst;
 
   /// Opens the editor of a new [kind] over [book]; a new project filed opens
   /// at its address.
-  static Future<void> _create(
-    BuildContext context,
-    WidgetRef ref,
-    String workspaceId,
-    ProjectKind kind,
-    ProjectBook book,
-  ) async {
+  Future<void> _create(String workspaceId, ProjectKind kind, ProjectBook book) async {
     final today = projectToday(ref.read(businessCalendarProvider), ref.read(clockProvider).now());
     final request = ProjectEditorRequest(
       workspaceId: workspaceId,
@@ -53,19 +60,28 @@ class ProjectsScreen extends ConsumerWidget {
       scope: ProjectEditorScope(book: book),
     );
     final filed = await openProjectEditor(context, request);
-    if (!filed || !context.mounted || kind != ProjectKind.project) return;
+    if (!filed || !mounted || kind != ProjectKind.project) return;
     openRecord(context, Routes.moneyProjects, request.id);
   }
 
+  /// Asks for the new project the address names, after this frame.
+  void _addOnce(String workspaceId, ProjectBook book) {
+    _toAdd = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_create(workspaceId, ProjectKind.project, book));
+    });
+  }
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final space = ref.watch(currentWorkspaceProvider).value;
     final w = space?.id;
     // the doors open on a book that was read: a new record is checked against it
     final book = w == null ? null : ref.watch(projectBookProvider(w)).value;
     final contacts = w == null ? null : watchProjectContacts(ref, w);
-    void create(ProjectKind kind) => _create(context, ref, w!, kind, book!);
+    void create(ProjectKind kind) => unawaited(_create(w!, kind, book!));
+    if (_toAdd && w != null && book != null) _addOnce(w, book);
     return Scaffold(
       appBar: pageBar(
         context,

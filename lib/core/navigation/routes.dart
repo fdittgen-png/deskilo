@@ -83,6 +83,7 @@ abstract final class Routes {
   static const moneyOrders = '/money/orders';
   static const moneyOrderNew = '/money/orders/$newOrderId/edit';
   static const moneyProjects = '/money/projects'; // #5012
+  static const moneyProjectsAdd = '/money/projects?add=1'; // the page with a new project already asked
   static const moneyPurchases = '/money/purchases';
   static const purchaseOrderNew = '/money/purchase-orders/new';
   static const moneyQuotes = '/money/quotes';

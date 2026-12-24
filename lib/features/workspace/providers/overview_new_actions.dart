@@ -11,10 +11,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// words, and what it does from [run]'s context.
 @immutable
 class NewAction {
-  const NewAction({required this.id, required this.label, required this.run});
+  const NewAction({required this.id, required this.label, required this.run, this.words});
 
   final String id;
   final String label;
+
+  /// The everyday words it is searched by too ("client" for a customer): never shown.
+  final String? words;
   final void Function(BuildContext at) run;
 }
 

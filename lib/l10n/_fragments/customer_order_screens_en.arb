@@ -16,6 +16,10 @@
   "@ordersNew": {
     "description": "sales orders: the orders list, editor and page (#4623)"
   },
+  "ordersNewSales": "New sales order",
+  "@ordersNewSales": {
+    "description": "the menu New and the search, where a purchase order stands beside it: starts a new order of a customer"
+  },
   "orderEditTitle": "Edit the order",
   "@orderEditTitle": {
     "description": "sales orders: the orders list, editor and page (#4623)"

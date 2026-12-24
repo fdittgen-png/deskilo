@@ -24,10 +24,13 @@ import '../providers/search_providers.dart';
 
 /// A page or an action search offers, and how it is opened.
 class SearchOffer {
-  const SearchOffer(this.result, this.open);
+  const SearchOffer(this.result, this.open, {this.words});
 
   final SearchResult result;
   final VoidCallback open;
+
+  /// The everyday words it is found by beside its title: searched, never shown.
+  final String? words;
 }
 
 /// What the reader may find now: the pages and actions, and the record
@@ -162,8 +165,8 @@ class _SearchPaletteState extends ConsumerState<_SearchPalette> {
     // #4834 — the guide after the pages and the records; otherwise the
     // order found, the recent first.
     final found = [
-      for (final r in fixed)
-        if (searchMatches(query, [r.title, r.where])) r,
+      for (final o in _offers.fixed)
+        if (searchMatches(query, [o.result.title, o.result.where, o.words])) o.result,
       ..._records.where(offered),
     ];
     int order(SearchResult r) => r.kind == SearchKind.guide ? 1 : 0;

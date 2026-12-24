@@ -4,6 +4,7 @@
   "ordersIntro": "Lo que pidieron sus clientes facturados, entre la oferta y la factura. Un pedido confirmado nunca cambia; una modificación es otra revisión. Un pedido no es una factura: no se debe nada hasta que lo facture.",
   "ordersEmpty": "Aún no hay pedidos. Tome el primero de un cliente facturado.",
   "ordersNew": "Nuevo pedido",
+  "ordersNewSales": "Nuevo pedido de cliente",
   "orderEditTitle": "Editar el pedido",
   "orderDocName": "Pedido de cliente",
   "orderPageTitle": "Pedido {number}",

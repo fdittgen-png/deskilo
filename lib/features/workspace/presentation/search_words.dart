@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The everyday words of the search: what a person types who does not know the name of a setting or of a function
-// ("unpaid", "cash up", "refund"). One text per entry, its words separated by commas, in the reader's language. They
+// The everyday words of the search: what a person types who does not know the name of a setting, of a function or of a
+// thing to create ("unpaid", "cash up", "client"). One text per entry, its words separated by commas, in the reader's language. They
 // are searched and never shown.
 import '../../../l10n/app_localizations.dart';
 import '../domain/workspace_feature.dart';
@@ -95,5 +95,21 @@ String? _featureWordsFromP(AppLocalizations l10n, WorkspaceFeature f) => switch 
   WorkspaceFeature.supplyExpenses => l10n.searchWordsFunctionSupplyExpenses,
   WorkspaceFeature.workingHours => l10n.searchWordsFunctionWorkingHours,
   WorkspaceFeature.workspaceBranding => l10n.searchWordsFunctionWorkspaceBranding,
+  _ => null,
+};
+
+/// The everyday words that lead to creating the thing the action [id] makes ("client" to a new customer), or null where
+/// its name is all there is.
+String? newActionWords(AppLocalizations l10n, String id) => switch (id) {
+  'new-invoice' => l10n.searchWordsActionNewInvoice,
+  'new-quote' => l10n.searchWordsActionNewQuote,
+  'new-order' => l10n.searchWordsActionNewOrder,
+  'new-purchase' => l10n.searchWordsActionNewPurchase,
+  'new-purchase-order' => l10n.searchWordsActionNewPurchaseOrder,
+  'new-customer' => l10n.searchWordsActionNewCustomer,
+  'new-supplier' => l10n.searchWordsActionNewSupplier,
+  'new-item' => l10n.searchWordsActionNewItem,
+  'new-project' => l10n.searchWordsActionNewProject,
+  'invite' => l10n.searchWordsActionInvite,
   _ => null,
 };

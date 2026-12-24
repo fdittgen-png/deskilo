@@ -7,51 +7,121 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../core/l10n/context_l10n.dart';
+import '../core/navigation/list_detail_route.dart' show openRecordFrom;
+import '../core/navigation/routes.dart';
+import '../features/money/presentation/screens/money_view_data.dart';
+import '../features/money/presentation/widgets/billing_customer_opener.dart';
 import '../features/money/presentation/widgets/new_invoice_choice.dart';
+import '../features/money/presentation/widgets/new_supplier.dart' show addSupplier;
 import '../features/money/presentation/widgets/purchase_dialogs.dart';
+import '../features/money/presentation/widgets/purchase_order_sheet.dart';
 import '../features/money/providers/purchase_providers.dart';
 import '../features/workspace/domain/invite_uri.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
+import '../features/workspace/presentation/search_words.dart';
 import '../features/workspace/presentation/widgets/invite_sheet.dart';
 import '../features/workspace/providers/overview_new_actions.dart';
 import '../features/workspace/providers/workspace_providers.dart';
+import '../l10n/app_localizations.dart';
 
 typedef _F = WorkspaceFeature;
 typedef _P = WorkspacePermission;
 
-/// New invoice, New purchase, Invite a member: what this person may create,
-/// read through [ref]. [appRef] refreshes what a saved record changes, once
-/// its sheet has closed.
+/// What this person may create, read through [ref]: each line asks for the functions and the right the button on its own
+/// list page asks for. [appRef] refreshes what a saved record changes, once its sheet has closed.
 List<NewAction> createActions(BuildContext context, WidgetRef ref, {required WidgetRef appRef}) {
   final l10n = context.l10n;
-  final features = ref.watch(enabledFeaturesSyncProvider);
-  final perms = ref.watch(myPermissionsProvider);
   final workspace = ref.watch(currentWorkspaceProvider).value;
-  final wsId = workspace?.id;
+  final who = (
+    l10n: l10n,
+    features: ref.watch(enabledFeaturesSyncProvider),
+    rights: ref.watch(myPermissionsProvider),
+    workspaceId: workspace?.id,
+  );
   return [
-    if (features.contains(_F.invoicing) && perms.contains(_P.issueInvoices))
-      NewAction(
-        id: 'new-invoice',
-        label: l10n.invoiceCreate,
-        run: (at) => unawaited(NewInvoiceOpener(appRef).open(at)),
+    ..._saleActions(who, appRef),
+    ..._purchaseActions(who, appRef),
+    ..._recordActions(who, ref, appRef),
+    if (workspace != null && who.rights.any({_P.manageMembers, _P.manageConfiguration}.contains))
+      _action(
+        l10n,
+        'invite',
+        l10n.searchActionInvite,
+        (at) => unawaited(showInviteSheet(at, workspace: workspace, role: InviteRole.user)),
       ),
-    if (wsId != null && features.contains(_F.purchases) && perms.contains(_P.managePurchases))
-      NewAction(
-        id: 'new-purchase',
-        label: l10n.searchActionNewPurchase,
-        run: (at) async {
-          final saved = await showPurchaseBillDialog(at, wsId);
-          if ((saved ?? false) && at.mounted) appRef.invalidate(purchasesProvider(wsId));
-        },
+  ];
+}
+
+/// Who asks what may be created: their language, the functions and the rights that count, and the business open now.
+typedef _Who = ({
+  AppLocalizations l10n,
+  Set<WorkspaceFeature> features,
+  Set<WorkspacePermission> rights,
+  String? workspaceId,
+});
+
+/// The line [id] called [label], with the everyday words the search finds it by.
+NewAction _action(AppLocalizations l10n, String id, String label, void Function(BuildContext at) run) =>
+    NewAction(id: id, label: label, words: newActionWords(l10n, id), run: run);
+
+/// What is sold: an invoice, a quote, a sales order.
+List<NewAction> _saleActions(_Who who, WidgetRef appRef) {
+  final (:l10n, :features, :rights, workspaceId: _) = who;
+  if (!rights.contains(_P.issueInvoices)) return const [];
+  return [
+    if (features.contains(_F.invoicing))
+      _action(l10n, 'new-invoice', l10n.invoiceCreate, (at) => unawaited(NewInvoiceOpener(appRef).open(at))),
+    if (features.contains(_F.customerQuotes))
+      _action(l10n, 'new-quote', l10n.quotesNew, (at) => at.go(Routes.moneyQuoteNew)),
+    if (features.contains(_F.salesOrders))
+      _action(l10n, 'new-order', l10n.ordersNewSales, (at) => at.go(Routes.moneyOrderNew)),
+  ];
+}
+
+/// What is bought: a bill, and an order to a supplier.
+List<NewAction> _purchaseActions(_Who who, WidgetRef appRef) {
+  final (:l10n, :features, :rights, :workspaceId) = who;
+  if (workspaceId == null || !features.contains(_F.purchases) || !rights.contains(_P.managePurchases)) return const [];
+  return [
+    _action(l10n, 'new-purchase', l10n.searchActionNewPurchase, (at) async {
+      final saved = await showPurchaseBillDialog(at, workspaceId);
+      if ((saved ?? false) && at.mounted) appRef.invalidate(purchasesProvider(workspaceId));
+    }),
+    if (features.contains(_F.purchaseOrders))
+      _action(
+        l10n,
+        'new-purchase-order',
+        l10n.stockEmptyOrder,
+        (at) => unawaited(PurchaseOrderSheet(at, appRef).open(workspaceId: workspaceId)),
       ),
-    if (workspace != null && perms.any({_P.manageMembers, _P.manageConfiguration}.contains))
-      NewAction(
-        id: 'invite',
-        label: l10n.searchActionInvite,
-        run: (at) => unawaited(showInviteSheet(at, workspace: workspace, role: InviteRole.user)),
+  ];
+}
+
+/// The records the documents name: a customer, a supplier, an item, a project.
+List<NewAction> _recordActions(_Who who, WidgetRef ref, WidgetRef appRef) {
+  final (:l10n, :features, :rights, :workspaceId) = who;
+  if (workspaceId == null) return const [];
+  return [
+    if (features.contains(_F.billingCustomers) && MoneyViewData.mayManageBillingCustomers(ref))
+      _action(
+        l10n,
+        'new-customer',
+        l10n.documentCustomerNew,
+        (at) => unawaited(BillingCustomerFlow(appRef, workspaceId: workspaceId).edit(at)),
       ),
+    if (features.contains(_F.supplyExpenses) && MoneyViewData.mayManagePurchases(ref))
+      _action(l10n, 'new-supplier', l10n.projectsNewSupplier, (at) async {
+        final id = await addSupplier(at, appRef, workspaceId: workspaceId);
+        if (id != null && at.mounted) openRecordFrom(at, '${Routes.moneySuppliers}/${Uri.encodeComponent(id)}');
+      }),
+    // pushed: the form also opens for whoever already stands on the list
+    if (features.contains(_F.stockManagement) && rights.contains(_P.manageStock))
+      _action(l10n, 'new-item', l10n.stockItemNewTitle, (at) => unawaited(at.push(Routes.stockItemsAdd))),
+    if (features.contains(_F.standaloneInvoicing) && rights.contains(_P.issueInvoices))
+      _action(l10n, 'new-project', l10n.projectsNew, (at) => unawaited(at.push(Routes.moneyProjectsAdd))),
   ];
 }
