@@ -5,6 +5,7 @@
 // settings and the person's rights) and its offline sales. #4718: its own unit.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../settings/settings.dart' show SettingScope, SettingVersion;
 import '../data/demo_till.dart';
@@ -91,7 +92,8 @@ List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks) => [
   tillCommissioningPortProvider.overrideWithValue(DemoTillCommissioning()),
 ];
 
-/// Each space's till over its own drawer, seeded as its business opens its book.
+/// Each space's till over its own drawer, seeded as its business opens its book. The app takes them from [DemoTills].
+@visibleForTesting
 DemoSpaces<DemoTill> demoTills(
   DemoFixture fixture,
   DemoSpaces<DemoTillDrawer> drawers,
