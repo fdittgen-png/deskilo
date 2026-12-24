@@ -15,6 +15,7 @@ import '../core/i18n/format_controller.dart';
 import '../core/l10n/context_l10n.dart';
 import '../core/l10n/lexicon.dart';
 import '../core/navigation/routes.dart';
+import '../core/text/search_match.dart';
 import '../core/time/clock.dart';
 import '../features/plan/domain/seat.dart';
 import '../features/plan/providers/floor_plan_providers.dart';

@@ -53315,9 +53315,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get settingNotSet => 'Non défini';
-
-  @override
   String get settingNoteField => 'Note (facultative)';
 
   @override
@@ -53330,16 +53327,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingOriginWorkspace => 'Défini pour cet espace';
 
   @override
-  String get settingPartAppointments => 'Rendez-vous';
-
-  @override
-  String get settingPartClasses => 'Cours';
-
-  @override
   String get settingPartFees => 'Honoraires des enseignants';
-
-  @override
-  String get settingPartRooms => 'Salles';
 
   @override
   String settingPlaceAmbiguous(String code) {
@@ -53394,22 +53382,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingSaved => 'Réglage enregistré';
 
   @override
-  String get settingSectionBookings => 'Réservations';
-
-  @override
-  String get settingSectionBusiness => 'Entreprise';
-
-  @override
-  String get settingSectionGoods => 'Marchandises';
-
-  @override
-  String get settingSectionMoney => 'Argent';
-
-  @override
   String get settingSectionPeople => 'Messages et personnes';
-
-  @override
-  String get settingSectionReports => 'Rapports';
 
   @override
   String get settingSectionSecurity => 'Sécurité et archives';
@@ -53419,9 +53392,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingSectionTechnical => 'Technique';
-
-  @override
-  String get settingSectionTill => 'Caisse';
 
   @override
   String get settingServiceGone =>

@@ -52674,9 +52674,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get settingNotSet => 'Not set';
-
-  @override
   String get settingNoteField => 'Note (optional)';
 
   @override
@@ -52689,16 +52686,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingOriginWorkspace => 'Set for this workspace';
 
   @override
-  String get settingPartAppointments => 'Appointments';
-
-  @override
-  String get settingPartClasses => 'Classes';
-
-  @override
   String get settingPartFees => 'Teachers’ fees';
-
-  @override
-  String get settingPartRooms => 'Rooms';
 
   @override
   String settingPlaceAmbiguous(String code) {
@@ -52753,22 +52741,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingSaved => 'Setting saved';
 
   @override
-  String get settingSectionBookings => 'Bookings';
-
-  @override
-  String get settingSectionBusiness => 'Business';
-
-  @override
-  String get settingSectionGoods => 'Goods';
-
-  @override
-  String get settingSectionMoney => 'Money';
-
-  @override
   String get settingSectionPeople => 'Messages and people';
-
-  @override
-  String get settingSectionReports => 'Reports';
 
   @override
   String get settingSectionSecurity => 'Security and records';
@@ -52778,9 +52751,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingSectionTechnical => 'Technical';
-
-  @override
-  String get settingSectionTill => 'Till';
 
   @override
   String get settingServiceGone =>

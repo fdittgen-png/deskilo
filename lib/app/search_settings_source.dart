@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/l10n/context_l10n.dart';
 import '../core/settings/settings.dart';
+import '../core/text/search_match.dart';
 import '../core/ui/adaptive/task_surface.dart';
 import '../core/ui/app_snack.dart';
 import '../core/ui/form_sheet.dart';

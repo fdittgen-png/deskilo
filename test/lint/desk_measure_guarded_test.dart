@@ -18,6 +18,8 @@ import 'lint_sources.dart';
 /// Measured routes no desk guard opens yet, each with the issue that will
 /// guard it (or why it never draws a page of its own).
 const _notGuardedYet = <String, String>{
+  '/settings/values': '#5436 sections of rows: settings_values_screen_test draws it at 390, 768 and 1440; joins the guards when their business may change single values',
+  '/installation/settings': '#5436 the page of /settings/values for the operator, drawn by the same test; the guards sign in nobody who runs the installation',
   '/members/employees': '#3856 the employees and their pay: the walk\'s business keeps none, so the router sends it away; employees_desk_test renders it at 390, 1024 and 1440; joins the guards when that business keeps employees',
   '/members/employees/:id': '#3856 one employee beside the list: employees_desk_test renders it at 390, 1024 and 1440; joins the guards with the list',
   '/money/catalogue': '#4718 a read-only list by kind: use_catalogue_test renders it at phone and desk widths; joins the guards with P2b',

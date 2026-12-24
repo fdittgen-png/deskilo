@@ -4,9 +4,10 @@
 // registry's own group is. What only tunes the program is the last section, "Technical".
 import 'package:flutter/material.dart';
 
-import '../../../core/settings/settings.dart';
-import '../../../l10n/app_localizations.dart';
 import '../../../core/settings/setting_group.dart';
+import '../../../core/settings/settings.dart';
+import '../../../core/text/collation.dart';
+import '../../../l10n/app_localizations.dart';
 import 'search_words.dart';
 import 'settings_labels.dart';
 
@@ -30,14 +31,14 @@ enum SettingSection {
 
   /// Its name for the reader.
   String title(AppLocalizations l10n) => switch (this) {
-    money => l10n.settingSectionMoney,
-    bookings => l10n.settingSectionBookings,
+    money => l10n.meMoneyTitle,
+    bookings => l10n.calendarKindReservation,
     sessions => l10n.settingSectionSessions,
-    till => l10n.settingSectionTill,
-    goods => l10n.settingSectionGoods,
+    till => l10n.devicePairingTillPick,
+    goods => l10n.stockColGoods,
     people => l10n.settingSectionPeople,
-    business => l10n.settingSectionBusiness,
-    reports => l10n.settingSectionReports,
+    business => l10n.uxWorkspaceBusiness,
+    reports => l10n.deploymentKindReports,
     security => l10n.settingSectionSecurity,
     technical => l10n.settingSectionTechnical,
   };
@@ -52,9 +53,9 @@ enum SessionSettingPart {
 
   /// Its heading for the reader.
   String title(AppLocalizations l10n) => switch (this) {
-    classes => l10n.settingPartClasses,
-    appointments => l10n.settingPartAppointments,
-    rooms => l10n.settingPartRooms,
+    classes => l10n.calendarBoardSessions,
+    appointments => l10n.lexiconWordAppointments,
+    rooms => l10n.biSalesKindOffice,
     fees => l10n.settingPartFees,
   };
 
@@ -163,5 +164,5 @@ Iterable<String?> settingSearchTexts(AppLocalizations l10n, SettingDefinition d)
 /// [definitions] in the order a list shows them: by their name.
 List<SettingDefinition> settingsByName(AppLocalizations l10n, Iterable<SettingDefinition> definitions) =>
     [...definitions]..sort(
-      (a, b) => settingLabel(l10n, a.key).toLowerCase().compareTo(settingLabel(l10n, b.key).toLowerCase()),
+      (a, b) => compareNames(settingLabel(l10n, a.key), settingLabel(l10n, b.key)),
     );

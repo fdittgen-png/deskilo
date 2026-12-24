@@ -62,52 +62,53 @@ class SettingAbout extends ConsumerWidget {
           key: ValueKey('setting-history-${d.key}'),
           icon: const Icon(Icons.history),
           label: Text(l10n.settingEarlierValues),
-          onPressed: () => showSettingHistory(context, ref, definition: d, workspaceId: workspaceId),
+          onPressed: () => openHistory(context, ref, definition: d, workspaceId: workspaceId),
         ),
         const FormGap(),
       ],
     );
   }
-}
 
-/// Lists the values [definition] of [workspaceId] has had, the newest first.
-Future<void> showSettingHistory(
-  BuildContext context,
-  WidgetRef ref, {
-  required SettingDefinition definition,
-  required String? workspaceId,
-}) async {
-  final l10n = context.l10n;
-  // a failed read of the history says so instead of doing nothing
-  var versions = const <SettingVersion>[];
-  final read = await runGuarded(
-    context,
-    domain: 'workspace',
-    message: 'setting history read failed',
-    errorText: l10n.readStateFailed,
-    action: () async => versions = await ref.read(settingsSourceProvider).history(workspaceId, definition.key),
-  );
-  if (!read || !context.mounted) return;
-  final unit = settingUnitLabel(l10n, definition.unit);
-  await showTask<void>(
-    context,
-    size: TaskSize.standard,
-    builder: (context) => SheetShell(
-      title: '${l10n.settingEarlierValues} · ${settingLabel(l10n, definition.key)}',
-      children: [
-        if (versions.isEmpty) Text(l10n.settingHistoryEmpty),
-        for (final v in versions)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.settingVersionLine('${v.value}', unit, v.validFrom)),
-            subtitle: Text([
-              if (v.validTo != null) l10n.settingVersionUntil(v.validTo!),
-              if (v.note.isNotEmpty) v.note,
-            ].join(' · ')),
-          ),
-      ],
-    ),
-  );
+  /// Lists the values [definition] of [workspaceId] has had, the newest first.
+  @visibleForTesting
+  static Future<void> openHistory(
+    BuildContext context,
+    WidgetRef ref, {
+    required SettingDefinition definition,
+    required String? workspaceId,
+  }) async {
+    final l10n = context.l10n;
+    // a failed read of the history says so instead of doing nothing
+    var versions = const <SettingVersion>[];
+    final read = await runGuarded(
+      context,
+      domain: 'workspace',
+      message: 'setting history read failed',
+      errorText: l10n.readStateFailed,
+      action: () async => versions = await ref.read(settingsSourceProvider).history(workspaceId, definition.key),
+    );
+    if (!read || !context.mounted) return;
+    final unit = settingUnitLabel(l10n, definition.unit);
+    await showTask<void>(
+      context,
+      size: TaskSize.standard,
+      builder: (context) => SheetShell(
+        title: '${l10n.settingEarlierValues} · ${settingLabel(l10n, definition.key)}',
+        children: [
+          if (versions.isEmpty) Text(l10n.settingHistoryEmpty),
+          for (final v in versions)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.settingVersionLine('${v.value}', unit, v.validFrom)),
+              subtitle: Text([
+                if (v.validTo != null) l10n.settingVersionUntil(v.validTo!),
+                if (v.note.isNotEmpty) v.note,
+              ].join(' · ')),
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 /// The task of a value the reader may not change: [value] as it is now, and [about] with who may change it or why it

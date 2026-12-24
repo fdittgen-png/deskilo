@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 
 import '../core/l10n/context_l10n.dart';
 import '../core/navigation/routes.dart';
+import '../core/text/search_match.dart';
 import '../core/trace/trace_logger.dart';
 import '../features/money/domain/billing_customer.dart';
 import '../features/money/presentation/orders/order_text.dart' show orderTypeLabel;

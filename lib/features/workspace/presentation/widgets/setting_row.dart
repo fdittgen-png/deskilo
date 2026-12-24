@@ -21,7 +21,7 @@ import 'setting_service_sheet.dart';
 
 /// The right that changes [d] when it is not among [held]; null when it is, when nobody may change [d], when [held]
 /// is not known, and when this version does not know the right: the server decides then.
-WorkspacePermission? settingWithheldBy(SettingDefinition d, Set<WorkspacePermission>? held) {
+WorkspacePermission? _withheldBy(SettingDefinition d, Set<WorkspacePermission>? held) {
   final right = WorkspacePermission.values.where((p) => p.wireName == d.editPermission).firstOrNull;
   return !d.editable || held == null || right == null || held.contains(right) ? null : right;
 }
@@ -62,7 +62,7 @@ class SettingRow extends ConsumerWidget {
       if (services != null) return serviceSettingText(l10n, '$value', services);
     }
     final text = settingValueText(context, definition, value);
-    return text.isEmpty ? l10n.settingNotSet : text;
+    return text.isEmpty ? l10n.itemGroupNotSet : text;
   }
 
   @override
@@ -71,7 +71,7 @@ class SettingRow extends ConsumerWidget {
     final d = definition;
     final value = set.effective[d.key] ?? d.defaultValue;
     final shown = _shown(context, ref, value);
-    final withheld = settingWithheldBy(d, held);
+    final withheld = _withheldBy(d, held);
     final changeable = canEdit && d.editable && !set.holdsDefaultsOnly && withheld == null;
     final about = SettingAbout(
       definition: d,

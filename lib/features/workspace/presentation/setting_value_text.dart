@@ -50,7 +50,7 @@ String settingChoiceLabel(AppLocalizations l10n, String key, String value) => sw
 
 /// #4652 -- a rule's [value] in words, without its unit: yes or no, a number as the reader writes it, anything else as
 /// it is stored.
-String plainSettingValue(BuildContext context, Object? value) => switch (value) {
+String _plainSettingValue(BuildContext context, Object? value) => switch (value) {
   true => context.l10n.compareYes,
   false => context.l10n.compareNo,
   final num n => appFormatOf(context).number(n),
@@ -62,7 +62,7 @@ String plainSettingValue(BuildContext context, Object? value) => switch (value) 
 String settingValueText(BuildContext context, SettingDefinition d, Object? value) {
   final l10n = context.l10n;
   if (isMinorMoneySetting(d) && value is num) return appFormatOf(context).money(value.toInt());
-  final shown = d.type == SettingType.choice ? settingChoiceLabel(l10n, d.key, '$value') : plainSettingValue(context, value);
+  final shown = d.type == SettingType.choice ? settingChoiceLabel(l10n, d.key, '$value') : _plainSettingValue(context, value);
   final unit = settingUnitLabel(l10n, d.unit);
   // the unit of a text names what is typed (an address), and says nothing beside it
   return unit.isEmpty || shown.isEmpty || d.type == SettingType.text ? shown : l10n.settingValueWithUnit(shown, unit);

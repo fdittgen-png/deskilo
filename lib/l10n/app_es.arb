@@ -28816,7 +28816,6 @@
       }
     }
   },
-  "settingNotSet": "Sin definir",
   "settingNoteField": "Nota (opcional)",
   "@settingNoteField": {
     "description": "#2484 settings: Field label."
@@ -28833,10 +28832,7 @@
   "@settingOriginWorkspace": {
     "description": "#2484 settings: Origin."
   },
-  "settingPartAppointments": "Citas",
-  "settingPartClasses": "Clases",
   "settingPartFees": "Honorarios de los profesores",
-  "settingPartRooms": "Salas",
   "settingPlaceAmbiguous": "El código {code} lo llevan varios lugares: elija uno. Las facturas con mercancías se rechazan hasta que lo haga.",
   "@settingPlaceAmbiguous": {
     "description": "#4495 the place of a setting",
@@ -28919,16 +28915,10 @@
   "@settingSaved": {
     "description": "#2484 settings: Snackbar."
   },
-  "settingSectionBookings": "Reservas",
-  "settingSectionBusiness": "Negocio",
-  "settingSectionGoods": "Mercancías",
-  "settingSectionMoney": "Dinero",
   "settingSectionPeople": "Mensajes y personas",
-  "settingSectionReports": "Informes",
   "settingSectionSecurity": "Seguridad y registros",
   "settingSectionSessions": "Clases, citas y salas",
   "settingSectionTechnical": "Técnico",
-  "settingSectionTill": "Caja",
   "settingServiceGone": "El servicio elegido ya no se ofrece. Elija otro.",
   "settingServiceNone": "Ningún servicio elegido",
   "settingServicePick": "Elegir un servicio",

@@ -6,6 +6,8 @@
 // history; a guardrail is read-only with its reason. The proof: the dunning
 // delay comes from the registry, so changing the setting changes the next
 // reminder, and the stored rules no longer decide it.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/data/settings_repository.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/format_controller.dart' show appFormatProvider;
@@ -17,6 +19,7 @@ import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/screens/roles_screen_labels.dart';
 import 'package:deskilo/features/workspace/presentation/setting_sections.dart';
 import 'package:deskilo/features/workspace/presentation/settings_labels.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/setting_about.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/setting_row.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/settings_editor.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
@@ -294,6 +297,23 @@ void main() {
       expect(find.text(_en.settingHistoryEmpty), findsOneWidget);
     });
   }
+
+  // a value with no earlier version, and a value that is only read, each opened by itself
+  testWidgets('the earlier values and the value to read stand in tasks of their own', (tester) async {
+    await _pump(tester);
+    final at = tester.element(find.byType(SettingRow));
+    final set = tester.widget<SettingRow>(find.byType(SettingRow)).set;
+    unawaited(SettingAbout.openHistory(at, at as WidgetRef, definition: _days, workspaceId: 'ws-1'));
+    await _frames(tester);
+    expect(find.text(_en.settingHistoryEmpty), findsOneWidget);
+    Navigator.of(tester.element(find.text(_en.settingHistoryEmpty))).pop();
+    await _frames(tester);
+    final about = SettingAbout(definition: _days, set: set, workspaceId: 'ws-1', range: true);
+    unawaited(showSettingToRead(at, about: about, value: '14 days'));
+    await _frames(tester);
+    expect(find.byKey(const ValueKey('setting-read-dunning.first_after_days')), findsOneWidget);
+    expect(find.text('Between 1 and 365 days'), findsOneWidget);
+  });
 
   testWidgets('a guardrail is shown with its reason and cannot be edited', (tester) async {
     await _pump(tester, defs: [_days, _guardrail]);

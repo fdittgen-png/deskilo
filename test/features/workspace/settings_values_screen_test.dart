@@ -66,7 +66,7 @@ void main() {
       expect(_value('dunning.first_after_days'), findsNothing);
       await tester.tap(_section(SettingSection.money));
       await _frames(tester);
-      expect(find.widgetWithText(AppBar, _en.settingSectionMoney), findsOneWidget);
+      expect(find.widgetWithText(AppBar, _en.meMoneyTitle), findsOneWidget);
       expect(_value('dunning.first_after_days'), findsOneWidget);
       expect(_value('booking.walk_up_window_minutes'), findsNothing);
       await tester.tap(find.byKey(const ValueKey('setting-values-back')));

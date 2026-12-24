@@ -81429,12 +81429,6 @@ abstract class AppLocalizations {
   /// **'At least {min} {unit}'**
   String settingMinOnly(String min, String unit);
 
-  /// stands in place of a value that is empty
-  ///
-  /// In en, this message translates to:
-  /// **'Not set'**
-  String get settingNotSet;
-
   /// #2484 settings: Field label.
   ///
   /// In en, this message translates to:
@@ -81462,26 +81456,8 @@ abstract class AppLocalizations {
   /// a small heading among the settings values
   ///
   /// In en, this message translates to:
-  /// **'Appointments'**
-  String get settingPartAppointments;
-
-  /// a small heading among the settings values
-  ///
-  /// In en, this message translates to:
-  /// **'Classes'**
-  String get settingPartClasses;
-
-  /// a small heading among the settings values
-  ///
-  /// In en, this message translates to:
   /// **'Teachers’ fees'**
   String get settingPartFees;
-
-  /// a small heading among the settings values
-  ///
-  /// In en, this message translates to:
-  /// **'Rooms'**
-  String get settingPartRooms;
 
   /// #4495 the place of a setting
   ///
@@ -81567,41 +81543,11 @@ abstract class AppLocalizations {
   /// **'Setting saved'**
   String get settingSaved;
 
-  /// the section of the settings values about bookings and the calendar
-  ///
-  /// In en, this message translates to:
-  /// **'Bookings'**
-  String get settingSectionBookings;
-
-  /// the section of the settings values about the business itself
-  ///
-  /// In en, this message translates to:
-  /// **'Business'**
-  String get settingSectionBusiness;
-
-  /// the section of the settings values about stock and assets
-  ///
-  /// In en, this message translates to:
-  /// **'Goods'**
-  String get settingSectionGoods;
-
-  /// the section of the settings values about bills, quotes, payments and VAT
-  ///
-  /// In en, this message translates to:
-  /// **'Money'**
-  String get settingSectionMoney;
-
   /// the section of the settings values about messages, presence and the directory
   ///
   /// In en, this message translates to:
   /// **'Messages and people'**
   String get settingSectionPeople;
-
-  /// the section of the settings values about reports and key figures
-  ///
-  /// In en, this message translates to:
-  /// **'Reports'**
-  String get settingSectionReports;
 
   /// the section of the settings values about access, privacy and records
   ///
@@ -81620,12 +81566,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Technical'**
   String get settingSectionTechnical;
-
-  /// the section of the settings values about the till
-  ///
-  /// In en, this message translates to:
-  /// **'Till'**
-  String get settingSectionTill;
 
   /// a setting that names a service: the one chosen is gone
   ///

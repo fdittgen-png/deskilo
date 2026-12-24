@@ -28816,7 +28816,6 @@
       }
     }
   },
-  "settingNotSet": "Non impostato",
   "settingNoteField": "Nota (facoltativa)",
   "@settingNoteField": {
     "description": "#2484 settings: Field label."
@@ -28833,10 +28832,7 @@
   "@settingOriginWorkspace": {
     "description": "#2484 settings: Origin."
   },
-  "settingPartAppointments": "Appuntamenti",
-  "settingPartClasses": "Corsi",
   "settingPartFees": "Compensi degli insegnanti",
-  "settingPartRooms": "Sale",
   "settingPlaceAmbiguous": "Il codice {code} è portato da più luoghi: sceglietene uno. Le fatture con merci sono rifiutate finché non lo fate.",
   "@settingPlaceAmbiguous": {
     "description": "#4495 the place of a setting",
@@ -28919,16 +28915,10 @@
   "@settingSaved": {
     "description": "#2484 settings: Snackbar."
   },
-  "settingSectionBookings": "Prenotazioni",
-  "settingSectionBusiness": "Attività",
-  "settingSectionGoods": "Merci",
-  "settingSectionMoney": "Denaro",
   "settingSectionPeople": "Messaggi e persone",
-  "settingSectionReports": "Report",
   "settingSectionSecurity": "Sicurezza e registrazioni",
   "settingSectionSessions": "Corsi, appuntamenti e sale",
   "settingSectionTechnical": "Tecnica",
-  "settingSectionTill": "Cassa",
   "settingServiceGone": "Il servizio scelto non è più offerto. Ne scelga un altro.",
   "settingServiceNone": "Nessun servizio scelto",
   "settingServicePick": "Scegliere un servizio",

@@ -28816,7 +28816,6 @@
       }
     }
   },
-  "settingNotSet": "Nicht festgelegt",
   "settingNoteField": "Notiz (optional)",
   "@settingNoteField": {
     "description": "#2484 settings: Field label."
@@ -28833,10 +28832,7 @@
   "@settingOriginWorkspace": {
     "description": "#2484 settings: Origin."
   },
-  "settingPartAppointments": "Termine",
-  "settingPartClasses": "Kurse",
   "settingPartFees": "Honorare der Lehrenden",
-  "settingPartRooms": "Räume",
   "settingPlaceAmbiguous": "Der Code {code} gehört zu mehreren Orten: Wählen Sie einen. Rechnungen mit Waren werden abgelehnt, bis Sie es tun.",
   "@settingPlaceAmbiguous": {
     "description": "#4495 the place of a setting",
@@ -28919,16 +28915,10 @@
   "@settingSaved": {
     "description": "#2484 settings: Snackbar."
   },
-  "settingSectionBookings": "Buchungen",
-  "settingSectionBusiness": "Betrieb",
-  "settingSectionGoods": "Waren",
-  "settingSectionMoney": "Geld",
   "settingSectionPeople": "Nachrichten und Personen",
-  "settingSectionReports": "Berichte",
   "settingSectionSecurity": "Sicherheit und Aufzeichnungen",
   "settingSectionSessions": "Kurse, Termine und Räume",
   "settingSectionTechnical": "Technisches",
-  "settingSectionTill": "Kasse",
   "settingServiceGone": "Die gewählte Leistung wird nicht mehr angeboten. Wählen Sie eine andere.",
   "settingServiceNone": "Keine Leistung gewählt",
   "settingServicePick": "Leistung wählen",
