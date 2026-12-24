@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { countOf, heaviest, together } from './calls.mjs';
 import { sizeLines } from './sizes.mjs';
+import { aimOf, TURNS } from './turns.mjs';
 
 // A job that ran out of time or never started leaves no result: that is not green.
 const NOTHING = { red: true, stepsRed: true, step: '', expected: 'a result', seen: 'none: the job did not get to its end', sizes: null };
@@ -31,13 +32,18 @@ export function lineOf(name, first, again) {
   const end = first.red ? again ?? first : first;
   const shown = first.red && !end.red ? first : end;
   const state = end.red ? 'red' : first.red ? 'unstable' : end.issue ? 'marked, issue ' + end.issue : 'green';
-  const wrong = shown.sizes ? shown.sizes.faults.length + shown.sizes.over.length : 0;
-  const bySize = shown.red && !shown.stepsRed;
+  const besides = [
+    { count: shown.sizes ? shown.sizes.faults.length + shown.sizes.over.length : 0, of: ' of size, below', step: 'size of its forms', expected: 'every form fits' },
+    { count: shown.turns?.faults.length ?? 0, of: ' of cost, below', step: 'cost of its tasks', expected: 'every task costs what is allowed' },
+  ].filter((b) => b.count);
+  const said = besides.map((b) => b.count + b.of).join('; ');
+  const only = shown.red && !shown.stepsRed; // its steps ended as they should
+  const all = (what) => besides.map((b) => b[what]).join(', ');
   return {
     name, state, red: end.red,
-    step: bySize ? 'size of its forms' : shown.step || (shown.red && shown.note) || '',
-    expected: bySize ? 'every form fits' : shown.expected || (shown.step ? 'the step ends well' : ''),
-    seen: bySize ? wrong + ' of size, below' : shown.seen + (wrong ? '; ' + wrong + ' of size, below' : ''),
+    step: only ? all('step') : shown.step || (shown.red && shown.note) || '',
+    expected: only ? all('expected') : shown.expected || (shown.step ? 'the step ends well' : ''),
+    seen: only ? said : shown.seen + (said ? '; ' + said : ''),
     minutes: end.seconds ? Math.round(end.seconds / 6) / 10 : '',
   };
 }
@@ -59,7 +65,22 @@ function askedTable(results, row) {
   ];
 }
 
-/** The whole summary as Markdown: the table, the faults of size, each once with every form it shows in, and the calls. */
+/** What every task cost, as Markdown, with what it is to cost one day until it does. */
+function costTable(results, row) {
+  const tasks = results.flatMap((r) => r.turns?.tasks ?? []);
+  if (!tasks.length) return [];
+  return [
+    '', '### What a task costs', '',
+    'Fields typed in, choices and presses of one person, and the pages and sheets that opened on the way.', '',
+    row(['Task', 'Typed', 'Chosen', 'Pressed', 'Pages', 'Sheets', 'Aim']), '| --- | --- | --- | --- | --- | --- | --- |',
+    ...tasks.map((t) => row([t.task, ...TURNS.map((kind) => (t.whole ? t.turns[kind] : 'a step failed')), aimOf(t)])),
+  ];
+}
+
+/**
+ * The whole summary as Markdown: the table, the faults of size, each once with every form it shows in, the cost of the
+ * tasks and the calls.
+ */
 export function tableOf(lines, results) {
   const row = (cells) => '| ' + cells.map(cell).join(' | ') + ' |';
   const faults = results.flatMap((r) => r.sizes?.faults ?? []);
@@ -73,6 +94,8 @@ export function tableOf(lines, results) {
     ...list('Forms that do not fit', sizeLines(faults)),
     ...list('Forms that do not fit, with an open issue', sizeLines(open)),
     ...list('Marks that can go', [...new Set(over.map((m) => 'issue ' + m.issue + ': "' + m.what + '" in "' + m.form + '"'))]),
+    ...costTable(results, row),
+    ...list('Tasks that cost more or less than allowed', results.flatMap((r) => r.turns?.faults.map((f) => f.says) ?? [])),
     ...askedTable(results, row),
     '',
   ].join('\n');

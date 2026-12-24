@@ -156,8 +156,10 @@ function linesOf(nodes) {
 /**
  * The driver of the page that [current] answers; a function, because a caller may open a new page on the way.
  * [txt] turns a label as the caller writes it into words on the page, [lang] is the language of those words.
+ * [did] hears of every turn a person would take here, right before it is taken: "typed" for a field that is filled in,
+ * "chosen" for an entry picked from a list, "pressed" for any other click or key. What only looks at the page is none.
  */
-export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
+export function appDriver(current, { lang = 'en', txt = (s) => s, did = async () => {} } = {}) {
   const sleep = (ms) => current().waitForTimeout(ms);
 
   /**
@@ -206,6 +208,7 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
   /** Clicks in the middle of what [locate] finds. */
   async function click(label, nth = 0) {
     const box = await locate(Array.isArray(label) ? label.map(txt) : label, nth);
+    await did('pressed');
     await current().mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   }
 
@@ -226,6 +229,7 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
   /** Types [value] into the field named [label]; the option: focus. */
   async function fill(label, value, { nth } = {}) {
     await focus(label, { nth });
+    await did('typed');
     await current().locator('input:focus, textarea:focus').fill(value, { timeout: 5000 });
     await sleep(500);
   }
@@ -449,8 +453,11 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     }, otherwise, timeout);
   }
 
-  /** Waits for the control named [words] to be usable, brings it into view and clicks it; the options: controlOf. */
-  async function tap(words, { timeout = 20000, beside, below, nth, exact, opens, sets } = {}) {
+  /**
+   * Waits for the control named [words] to be usable, brings it into view and clicks it; the options: controlOf. [as]
+   * is the turn it counts as, null for one that belongs to the turn before it.
+   */
+  async function tap(words, { timeout = 20000, as = 'pressed', beside, below, nth, exact, opens, sets } = {}) {
     let seen = false;
     const look = async () => {
       const named = controlOf(await nodes(), words, { beside, below, nth, exact, opens, sets });
@@ -460,6 +467,7 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     const what = '"' + words + '"' + (beside ? ' beside "' + beside + '"' : '');
     const box = await reach(look, 'no control ' + what + ' can be used', timeout)
       .catch((e) => { throw seen ? new Error('the control ' + what + ' stays switched off or out of view') : e; });
+    if (as) await did(as);
     await current().mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   }
 
@@ -478,9 +486,9 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     // caller goes on all the same.
     const formIsThere = () => until(async () => controlOf(await nodes(), label, { exact: true })[0], '', 3000).catch(() => {});
     await formIsThere();
-    await tap(label, { nth });
+    await tap(label, { nth, as: 'chosen' });
     await sleep(500); // the list unfolds; its entries move until then
-    await tap(option);
+    await tap(option, { as: null });
     await formIsThere();
   }
 
@@ -585,8 +593,25 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
   /** What stands in the field that has the cursor; the page does not say it of any other field. */
   const held = () => current().locator('input:focus, textarea:focus').inputValue({ timeout: 5000 });
 
-  /** Presses the key named [key], such as "Tab". */
-  const press = async (key) => { await current().keyboard.press(key); await sleep(500); };
+  /** Presses the key named [key], such as "Enter". "Tab" is no turn: who types goes on to the next field with it. */
+  const press = async (key) => {
+    if (key !== 'Tab') await did('pressed');
+    await current().keyboard.press(key);
+    await sleep(500);
+  };
+
+  /**
+   * Where the person is: the [page], its address without its query, and the [sheet] that lies over it, null without one.
+   * A sheet is what a screen reader is told is a dialog, the last one when they lie over each other; one that comes up
+   * from below says so by its name, in Flutter's own English word. An open list is none.
+   */
+  function view() {
+    return current().evaluate((node) => {
+      const isSheet = (e) => e.getAttribute('aria-modal') === 'true' || e.getAttribute('aria-label') === 'Dialog';
+      const over = [...document.querySelectorAll(node)].filter(isSheet).at(-1);
+      return { page: location.pathname + location.hash.split('?')[0], sheet: over?.id ?? null };
+    }, NODE);
+  }
 
   /** Loads the page again, as the browser's own button does, and waits until the app says something. */
   async function reload() {
@@ -598,5 +623,5 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
   }
 
   return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, amount, idle, words, unseen, held, press, reload,
-    busy, typedIn, reaches, layout, scroll, resize };
+    busy, typedIn, reaches, layout, scroll, resize, view };
 }

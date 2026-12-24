@@ -1,0 +1,53 @@
+{
+  "trade": {
+    "I bought these three items from them.": {
+      "aim": { "typed": 3, "chosen": 4 },
+      "steps": {
+        "starts an order": { "chosen": 1, "pressed": 1, "pages": 1 },
+        "orders \"Tea cup\"": { "typed": 1, "chosen": 1 },
+        "orders \"Glass carafe\"": { "typed": 1, "chosen": 1, "pressed": 1 },
+        "orders \"Serving tray\"": { "typed": 1, "chosen": 1, "pressed": 1 },
+        "keeps the order and opens it": { "pressed": 2, "pages": 2 },
+        "sends it": { "pressed": 1 }
+      }
+    },
+    "The goods arrived.": {
+      "aim": { "pressed": 1 },
+      "steps": {
+        "records the delivery": { "pressed": 2, "sheets": 1 }
+      }
+    },
+    "This bill is right, and it is paid.": {
+      "aim": { "typed": 1, "pressed": 3 },
+      "steps": {
+        "records the supplier's bill": { "typed": 1, "pressed": 2, "sheets": 1 },
+        "opens the bill": { "pressed": 2, "pages": 2 },
+        "sends the bill for approval": { "pressed": 1 },
+        "approves the bill alone": { "pressed": 1 },
+        "records that it is paid": { "pressed": 2, "sheets": 1 }
+      }
+    },
+    "I'll finish this quote later.": {
+      "aim": { "pressed": 1 },
+      "steps": {
+        "keeps the quote as a draft": { "pressed": 1 }
+      }
+    },
+    "Three stock items for this customer.": {
+      "aim": { "typed": 3, "chosen": 3 },
+      "steps": {
+        "offers \"Tea cup\"": { "typed": 1, "chosen": 1 },
+        "offers \"Glass carafe\"": { "typed": 1, "chosen": 1, "pressed": 1 },
+        "offers \"Serving tray\"": { "typed": 1, "chosen": 1, "pressed": 1 },
+        "sends the quote": { "pressed": 1, "pages": 1 }
+      }
+    },
+    "The customer said yes. Deliver and invoice it.": {
+      "aim": { "typed": 0, "pressed": 3 },
+      "steps": {
+        "records that the customer accepted": { "pressed": 2, "sheets": 1 },
+        "delivers everything and invoices it": { "pressed": 2, "pages": 1, "sheets": 1 }
+      }
+    }
+  }
+}

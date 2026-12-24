@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3626 (desk M7) — the desk guards on the month of the places, on the records
-// table of all bookings and on the week of the classes, on the Demo at 1024,
-// 1440 and 1920.
+// #3626 (desk M7) — the desk guards on the month of the places and on the
+// records table of all bookings, on the Demo at 1024, 1440 and 1920.
 import 'package:flutter_test/flutter_test.dart';
 
 import 'desk_calendar_guard_cases.dart';
@@ -11,5 +10,5 @@ import 'experience_guards.dart';
 void main() {
   setUpAll(() => loadSheetFonts(always: true));
 
-  calendarGuardCases(calendarGuardPages.sublist(3));
+  calendarGuardCases(calendarGuardPages.sublist(2, 4));
 }

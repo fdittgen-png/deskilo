@@ -70,7 +70,34 @@ are no fault of the step (`journeys/trouble.mjs`).
 - `t(key, {name: value})` gives the English words of the app (`lib/l10n/app_en.arb`).
 - A control that cannot be found has no accessible name. That is a fault of the app: file it, add no test id.
 - `t` also fills in a plural: `t('deskCustomersSessionsLeft', { name: 'Pass', left: 9 })`.
-- `ways.mjs` holds the ways several journeys take: signing in, creating a business, the menu, switching a feature on.
+- `ways.mjs` holds the ways several journeys take: signing in, creating a business, the menu, switching a feature on, adding
+  a customer, a supplier or an item.
 - A journey repairs nothing it finds. One that fails for an open issue carries `expectedToFail: <issue number>` and
   `failsAt: '<words of the step>'`: it does not turn the run red, unless another step fails or it passes. Then the mark
   goes.
+
+## Count what a task costs
+
+`task` holds the steps of one task, named in the words of the person who does it, and counts what they ask of that person:
+fields typed in, choices from a list, every other press, and the pages and sheets that open on the way. Tab counts for
+nothing.
+
+```js
+await buyer.step('goes to the orders', (app) => open(app, [t('navPurchasesGroup')], t('purchaseOrdersTitle')));
+await buyer.task('The goods arrived.', async () => {
+  await buyer.step('records the delivery', async (app) => {
+    await app.tap(t('purchaseOrderReceive'));
+    await app.tap(t('purchaseOrderReceiveSubmit'));
+  });
+});
+```
+
+- A task begins on the page it is about. The way through the menu to that page is not part of it, and neither is what has to
+  be there first (a supplier, an item).
+- `task_costs.json` holds what each step of a task may cost, and its aim: what the task is to cost one day. The summary of a
+  run has a table with both.
+- A task that costs more turns the journey red, and the report names the step that asks for more. One that costs less is red as
+  well, until the lower number is written down: what was won is not lost again. The report prints the entry to write, also
+  for a new task. Its aim is written by hand.
+- A task in which a step failed is told, not judged.
+- A sheet is what a screen reader is told is a dialog; an open list of choices is none.
