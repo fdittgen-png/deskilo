@@ -43,7 +43,9 @@ declare
     "items.vendor_margin": "kpi_item_margins",
     "cash.bank_inflows": "kpi_bank_movements",
     "cash.bank_outflows": "kpi_bank_movements",
-    "cash.bank_unallocated": "kpi_bank_movements"
+    "cash.bank_unallocated": "kpi_bank_movements",
+    "sessions.places_booked_ahead": "kpi_class_places",
+    "sessions.passes_ending": "kpi_passes_ending"
   }';
   r jsonb;
   v_out jsonb := '[]'::jsonb;
@@ -54,6 +56,7 @@ declare
   v_meta jsonb;
   v_started timestamptz := clock_timestamp();
   v_budget interval;
+  v_people_only boolean;
 begin
   if auth.uid() is null then
     raise exception 'not signed in' using errcode = '42501';
@@ -100,7 +103,10 @@ begin
       if v_def is null then
         raise exception 'unsupported metric' using errcode = '0A000';
       end if;
-      if r ? 'metric_version' and r -> 'metric_version' <> v_def -> 'version' then
+      v_people_only := v_function = 'kpi_memberships_current' and coalesce(r -> 'metric_version' = '1'::jsonb, false);
+      if v_people_only then
+        v_meta := v_meta || '{"metric_version": 1}'::jsonb;
+      elsif r ? 'metric_version' and r -> 'metric_version' <> v_def -> 'version' then
         raise exception 'this metric is at another version here' using errcode = '0A000';
       end if;
       -- Each function checks its own rights again, on its own metrics: the batch never answers more than it does.
@@ -119,6 +125,10 @@ begin
           v_res := public.kpi_cost_allocation(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
         when 'kpi_memberships_current' then
           v_res := public.kpi_memberships_current(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+          if v_people_only then
+            v_res := (v_res - 'people') || (select jsonb_build_object('version', 1, 'value', count(*), 'count', count(*))
+              from public.members m where m.workspace_id = p_workspace_id and m.status = 'active');
+          end if;
         when 'kpi_overdue_receivables' then
           v_res := public.kpi_overdue_receivables(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
         when 'kpi_pending_actions_current' then
@@ -133,6 +143,10 @@ begin
           v_res := public.kpi_item_margins(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
         when 'kpi_bank_movements' then
           v_res := public.kpi_bank_movements(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_class_places' then
+          v_res := public.kpi_class_places(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_passes_ending' then
+          v_res := public.kpi_passes_ending(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
       end case;
       v_out := v_out || jsonb_build_array(v_meta || jsonb_build_object('ok', true, 'result', v_res));
     exception when others then

@@ -9,7 +9,7 @@ AS $function$
 declare
   v_tz text; v_now_month text;
   v_start date; v_cut date;
-  v_accounts jsonb; v_months jsonb; v_partial boolean;
+  v_accounts jsonb; v_months jsonb; v_partial boolean; v_currencies jsonb;
   v_quality text[] := '{}'; v_reasons text[] := '{}';
 begin
   perform public.bank_import_actor(p_workspace_id, 'read');
@@ -47,6 +47,8 @@ begin
   ), lines as (
     select l.account, l.currency, to_char(l.booking_date, 'YYYY-MM') as month, l.amount_cents::bigint as amount,
            public.bank_line_status(l) as status,
+           exists (select 1 from public.bank_line_closures c
+                    where c.id = l.closure_id and c.ending = 'set_aside' and c.kind = 'own_transfer') as own_transfer,
            case when l.amount_cents < 0 then public.bank_line_left_cents(l) else l.amount_cents::bigint - public.bank_line_refunded_cents(l.id) end as left_cents
       from public.bank_statement_lines l
      where l.workspace_id = p_workspace_id and l.booking_date between v_start and v_cut
@@ -59,6 +61,8 @@ begin
            coalesce(sum(x.amount) filter (where x.amount > 0 and x.status = 'recorded'), 0) as rec_in,
            coalesce(sum(x.amount) filter (where x.amount > 0 and x.status = 'set_aside'), 0) as sa_in,
            coalesce(-sum(x.amount) filter (where x.amount < 0 and x.status = 'set_aside'), 0) as sa_out,
+           coalesce(sum(x.amount) filter (where x.amount > 0 and x.status = 'set_aside' and x.own_transfer), 0) as own_in,
+           coalesce(-sum(x.amount) filter (where x.amount < 0 and x.status = 'set_aside' and x.own_transfer), 0) as own_out,
            count(*) as n
       from lines x
      where x.status <> 'duplicate'
@@ -66,6 +70,7 @@ begin
   ), per_account as (
     select m.account, m.currency, sum(m.in_c) as in_c, sum(m.out_c) as out_c, sum(m.un_in) as un_in,
            sum(m.un_out) as un_out, sum(m.rec_in) as rec_in, sum(m.sa_in) as sa_in, sum(m.sa_out) as sa_out,
+           sum(m.own_in) as own_in, sum(m.own_out) as own_out,
            sum(m.n) as n
       from per_month m
      group by 1, 2
@@ -74,7 +79,8 @@ begin
            c.first_day, c.last_day, coalesce(c.covers, false) as covers,
            coalesce(a.in_c, 0) as in_c, coalesce(a.out_c, 0) as out_c, coalesce(a.un_in, 0) as un_in,
            coalesce(a.un_out, 0) as un_out, coalesce(a.rec_in, 0) as rec_in, coalesce(a.sa_in, 0) as sa_in,
-           coalesce(a.sa_out, 0) as sa_out, coalesce(a.n, 0) as n
+           coalesce(a.sa_out, 0) as sa_out, coalesce(a.n, 0) as n,
+           coalesce(a.own_in, 0) as own_in, coalesce(a.own_out, 0) as own_out
       from covered c
       full join per_account a on a.account = c.account and a.currency = c.currency
      -- an account none of whose statements reaches into the months is not part of the answer
@@ -87,6 +93,7 @@ begin
            'unexplained_in_minor', a.un_in::text, 'unexplained_out_minor', a.un_out::text,
            'recorded_in_minor', a.rec_in::text,
            'set_aside_in_minor', a.sa_in::text, 'set_aside_out_minor', a.sa_out::text,
+           'own_transfer_in_minor', a.own_in::text, 'own_transfer_out_minor', a.own_out::text,
            'lines', a.n) order by a.account, a.currency), '[]'::jsonb),
          coalesce(bool_or(not a.covers), false),
          (select coalesce(jsonb_agg(jsonb_build_object(
@@ -96,8 +103,21 @@ begin
                    'recorded_in_minor', m.rec_in::text,
                    'set_aside_in_minor', m.sa_in::text, 'set_aside_out_minor', m.sa_out::text,
                    'lines', m.n) order by m.month, m.account, m.currency), '[]'::jsonb)
-            from per_month m)
-    into v_accounts, v_partial, v_months
+            from per_month m),
+         -- One sum per currency. Several accounts leave out what only moved between them, on both sides; one account
+         -- alone keeps every line it has.
+         (select coalesce(jsonb_agg(jsonb_build_object(
+                   'currency', s.currency, 'accounts', s.accounts, 'covers_period', s.covers,
+                   'own_transfers_left_out', s.accounts > 1,
+                   'in_minor', (s.in_c - case when s.accounts > 1 then s.own_in else 0 end)::text,
+                   'out_minor', (s.out_c - case when s.accounts > 1 then s.own_out else 0 end)::text,
+                   'unexplained_in_minor', s.un_in::text, 'unexplained_out_minor', s.un_out::text)
+                   order by s.currency), '[]'::jsonb)
+            from (select b.currency, count(*) as accounts, bool_and(b.covers) as covers, sum(b.in_c) as in_c,
+                         sum(b.out_c) as out_c, sum(b.own_in) as own_in, sum(b.own_out) as own_out,
+                         sum(b.un_in) as un_in, sum(b.un_out) as un_out
+                    from accounts b group by b.currency) s)
+    into v_accounts, v_partial, v_months, v_currencies
     from accounts a;
 
   if jsonb_array_length(v_accounts) = 0 then
@@ -116,6 +136,7 @@ begin
     'from', p_from, 'to', p_to, 'cutoff', v_cut,
     'accounts', v_accounts,
     'months', v_months,
+    'currencies', v_currencies,
     'quality', to_jsonb(v_quality),
     'reasons', to_jsonb(v_reasons),
     'computed_at', now());
