@@ -7135,7 +7135,7 @@ routine public.set_tax_exemption_certificate(p_workspace_id uuid, p_member_id uu
 routine public.set_tax_reference(p_domain text, p_country text, p_key text, p_value jsonb, p_source text, p_confirmed boolean, p_valid_from date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a775d8f6a1ec
 routine public.set_vat_rates(p_workspace_id uuid, p_rates jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:04ca401a987c
 routine public.set_visibility(p_field text, p_audience text, p_workspaces uuid[]) -> void | function | definer | volatile | exec:authenticated,service_role | body:faf7d0acbb6b
-routine public.set_visibility_if_unchanged_network_v1(p_field text, p_audience text, p_workspace_refs text[], p_expected jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7dff82996a2d
+routine public.set_visibility_if_unchanged_network_v1(p_field text, p_audience text, p_workspace_refs text[], p_expected jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4b8eedb21a6b
 routine public.set_workspace_branding(p_workspace_id uuid, p_branding jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0cd51b66dc83
 routine public.set_workspace_code(p_workspace_id uuid, p_code text) -> text | function | definer | volatile | exec:authenticated,service_role | body:bfcc859f8e78
 routine public.set_workspace_environment(p_workspace_id uuid, p_environment text) -> void | function | definer | volatile | exec:authenticated,service_role | body:0a12a357a7b2
@@ -7680,7 +7680,7 @@ routine public.workspaces_sample_data_stays_test() -> trigger | function | defin
 routine public.workspaces_stock_open() -> trigger | function | definer | volatile | exec:service_role | body:ec653daa2330
 routine public.workspaces_vat_regime_confirmation() -> trigger | function | invoker | volatile | exec:service_role | body:cacffc18dc82
 routine public.write_account_audience(p_user uuid, p_field text, p_audience text, p_workspaces uuid[]) -> void | function | definer | volatile | exec: | body:8617ec0cd447
-routine public.write_account_audience_refs(p_user uuid, p_field text, p_audience text, p_refs text[]) -> void | function | definer | volatile | exec: | body:42ae2e70febe
+routine public.write_account_audience_refs(p_user uuid, p_field text, p_audience text, p_refs text[]) -> void | function | definer | volatile | exec: | body:2a63402bb340
 trigger accessories.realtime_deletion_signal CREATE TRIGGER realtime_deletion_signal AFTER DELETE ON public.accessories REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION realtime_deletion_signal()
 trigger accessories.vat_rate_in_business CREATE TRIGGER vat_rate_in_business BEFORE INSERT OR UPDATE OF vat_rate_id, workspace_id ON public.accessories FOR EACH ROW EXECUTE FUNCTION vat_rate_in_business('vat_rate_id', 'workspace_id')
 trigger accessories.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.accessories FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()

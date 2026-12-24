@@ -7,6 +7,7 @@
 // and its dated exceptions are written in the same sheet (practitioner_hours_fields.dart), and so are its engagements
 // (#4352, practitioner_engagements_fields.dart).
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
@@ -91,11 +92,19 @@ abstract final class _Editor {
     }
   }
 
+  /// The minutes between two places as typed, none for an empty field; null when they are more than the server takes.
+  static int? _travelOf(FormControllers fields) {
+    final typed = fields.text('practitionerTravel').trim();
+    final minutes = typed.isEmpty ? 0 : int.tryParse(typed);
+    return minutes == null || minutes > SessionResourceLimits.travelMinutesMax ? null : minutes;
+  }
+
   /// The sheet of a practitioner: the name shown, the public lines and the services given; saved as one write.
   static Future<void> open(BuildContext context, WidgetRef ref, String workspaceId, SessionPractitioner? held) async {
     final l10n = context.l10n;
     final commands = ref.read(sessionResourceCommandsProvider);
-    final fields = FormControllers({'practitionerName': held?.displayName ?? '', 'practitionerLines': held?.publicLines ?? ''});
+    final fields = FormControllers({'practitionerName': held?.displayName ?? '', 'practitionerLines': held?.publicLines ?? '',
+      'practitionerTravel': '${held?.travelMinutes ?? 0}'});
     final given = {...?held?.serviceIds};
     final hours = PractitionerHoursDraft(
       work: ref.read(readyWorkspaceContextProvider)?.calendar.workHours ?? WorkHours.defaults,
@@ -121,6 +130,7 @@ abstract final class _Editor {
           if (fields.text('practitionerName').trim().isEmpty) 'practitionerName': l10n.sessionNameRequired,
           // each span says its own problem under it
           if (!hours.check()) 'practitionerHours': l10n.sessionHoursInvalid,
+          if (_travelOf(fields) == null) 'practitionerTravel': l10n.sessionPractitionerTravelRange(SessionResourceLimits.travelMinutesMax),
         },
         onSubmit: () async {
           final problem = await commands.savePractitioner(
@@ -131,6 +141,7 @@ abstract final class _Editor {
               serviceIds: given,
               hours: hours.weekly,
               exceptions: hours.exceptions,
+              travelMinutes: _travelOf(fields) ?? 0,
               engagements: engagements.changes,
             ),
             id: held?.id,
@@ -186,6 +197,16 @@ abstract final class _Editor {
             ),
           ),
           PractitionerHoursFields(draft: hours),
+          const FormGap(),
+          AppTextField(
+            key: const ValueKey('session-practitioner-travel'),
+            controller: fields['practitionerTravel'],
+            fieldKey: 'practitionerTravel',
+            label: l10n.sessionPractitionerTravel,
+            helper: l10n.sessionPractitionerTravelHint,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          ),
           PractitionerEngagementsFields(
             workspaceId: workspaceId,
             practitionerId: held?.id,

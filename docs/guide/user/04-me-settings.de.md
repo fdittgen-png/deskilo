@@ -552,6 +552,7 @@ Sie möchten wissen, welche Betriebe Sie kennen, in welcher Eigenschaft und seit
 - Einen Einsatz beendet der Betrieb, nicht Sie, und er beantwortet eine Beitrittsanfrage. Wem der Betrieb gehört, der übergibt ihn, bevor er geht.
 - Drei Dinge sind getrennt: Ein Zugang, den Sie hier beenden, endet sofort. Eine Anfrage an einen Betrieb einer anderen Installation ist unterwegs, bis er antwortet. Und der Betrieb behält die Rechnungen und Unterlagen, die er aufbewahren muss.
 - Die Betriebe, zu denen Sie gehören, sehen Ihren Namen und Ihr Foto immer. Die Wahl bei **Name und Foto** gilt für alle anderen.
+- **Meine belegten Zeiten** ist für einen Betrieb, bei dem Sie unterrichten. Wählen Sie ihn, und er erfährt, wann Sie bei einem anderen Betrieb auf diesem Server belegt sind: Anfang und Ende, sonst nichts. Er bietet dann keinen Termin an und verschiebt keine Stunde auf diese Zeit. Ein Betrieb auf einem anderen Server erfährt „nicht bekannt“, nie „frei“. Schalten Sie es aus, und ab diesem Moment wird nichts mehr mitgeteilt.
 
 **Siehe auch:** [Wählen, wer mich sieht](help:user.privacy.audiences)
 

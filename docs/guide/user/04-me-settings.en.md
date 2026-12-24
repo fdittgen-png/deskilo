@@ -552,6 +552,7 @@ You want to know which businesses know you, in what capacity and since when, and
 - The business ends an engagement, not you, and it answers a request to join. The owner hands the business over before leaving.
 - Three things are separate: an access you end here ends at once; a request to a business of another installation is still on its way until it answers; and the business keeps the invoices and documents it has a duty to keep.
 - The businesses you belong to always see your name and photo. The choice at **Name and photo** is for everybody else.
+- **My busy times** is for a business you teach for. Choose it, and it learns when you are taken at another business on this server: the start and the end, nothing else. It then offers no appointment and moves no class onto that time. A business on another server is told “not known”, never “free”. Switch it off, and nothing is told from that moment.
 
 **See also:** [Choose who sees me](help:user.privacy.audiences)
 

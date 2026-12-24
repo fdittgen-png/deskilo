@@ -26,9 +26,6 @@ begin
   if p_field in ('contact_channels', 'presence') and p_audience = 'signed_in' then
     raise exception 'this field never goes beyond your spaces' using errcode = '22023';
   end if;
-  if p_field = 'busy_times' and p_audience in ('my_spaces', 'signed_in') then
-    raise exception 'this part opens to chosen spaces only' using errcode = '22023';
-  end if;
 
   -- The expected field: exactly {audience, workspace_refs}, well formed.
   if jsonb_typeof(p_expected) is distinct from 'object' then

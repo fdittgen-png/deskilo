@@ -25,232 +25,36 @@ alter table public.account_field_audience_spaces drop constraint account_field_a
 alter table public.account_field_audience_spaces add constraint account_field_audience_spaces_field_check
   check (field in ('identity', 'about', 'contact_channels', 'presence', 'reachability', 'busy_times'));
 
--- The three writers of a choice: the part is known, and its two wider audiences are refused.
--- restates 0315
-CREATE OR REPLACE FUNCTION public.set_visibility(p_field text, p_audience text, p_workspaces uuid[] DEFAULT NULL::uuid[])
- RETURNS void
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-begin
-  perform public.mcp_require_native();
-  if p_field is null or p_field not in
-     ('identity', 'about', 'contact_channels', 'presence', 'reachability', 'busy_times') then
-    raise exception 'unknown field';
-  end if;
-  if p_audience is null or p_audience not in
-     ('nobody', 'my_spaces', 'chosen_spaces', 'signed_in') then
-    raise exception 'unknown audience';
-  end if;
-  if p_audience = 'chosen_spaces' then
-    if coalesce(cardinality(p_workspaces), 0) = 0 then
-      raise exception 'choose at least one space';
-    end if;
-    if cardinality(p_workspaces) > 200 or exists (
-         select 1 from unnest(p_workspaces) w
-          where w is null or not exists (
-            select 1 from public.members m
-             where m.workspace_id = w and m.user_id = auth.uid()
-               and m.status in ('active', 'paused'))) then
-      raise exception 'choose spaces you belong to';
-    end if;
-  end if;
-  perform public.write_account_audience(auth.uid(), p_field, p_audience, p_workspaces);
-end;
-$function$;
+-- The writers of a choice know the part, the one that keeps it refuses the two wider audiences, and the reads of the page name it.
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text) returns text
+language sql as $$
+  select case when (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) = 1
+              then replace(p_def, p_old, p_new) end;
+$$;
 
--- restates 0571: 4 of 92 lines change
-CREATE OR REPLACE FUNCTION public.set_visibility_if_unchanged_network_v1(p_field text, p_audience text, p_workspace_refs text[], p_expected jsonb)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
+do $patch$
 declare
-  v_me uuid;
-  v_audiences constant text[] := array['nobody', 'my_spaces', 'chosen_spaces', 'signed_in'];
-  v_expected_refs text[];
-  v_expected jsonb;
-  v_current jsonb;
-  v_refs text[];
+  r record;
+  v_new text;
 begin
-  perform public.mcp_require_native();
-  v_me := auth.uid();
-  if p_field is null or p_field not in
-     ('identity', 'about', 'contact_channels', 'presence', 'reachability', 'busy_times') then
-    raise exception 'unknown field' using errcode = '22023';
+  for r in select * from (values
+    ('set_visibility', $a$'presence', 'reachability')$a$, $b$'presence', 'reachability', 'busy_times')$b$),
+    ('set_visibility_if_unchanged_network_v1', $a$'presence', 'reachability')$a$, $b$'presence', 'reachability', 'busy_times')$b$),
+    ('my_visibility', $a$'contact_channels', 'presence'])$a$, $b$'contact_channels', 'presence', 'busy_times'])$b$),
+    ('my_visibility_network_v1', $a$'contact_channels', 'presence'])$a$, $b$'contact_channels', 'presence', 'busy_times'])$b$),
+    ('write_account_audience_refs', $a$  insert into public.account_field_audience (user_id, field, audience)$a$,
+     $b$  if p_field = 'busy_times' and p_audience in ('my_spaces', 'signed_in') then
+    perform public.refuse('DKG11', '{"field": "audience", "reason": "not_offered"}'::jsonb, 'this part opens to chosen spaces only');
   end if;
-  if p_audience is null or not (p_audience = any (v_audiences)) then
-    raise exception 'unknown audience' using errcode = '22023';
-  end if;
-  if p_field in ('contact_channels', 'presence') and p_audience = 'signed_in' then
-    raise exception 'this field never goes beyond your spaces' using errcode = '22023';
-  end if;
-  if p_field = 'busy_times' and p_audience in ('my_spaces', 'signed_in') then
-    raise exception 'this part opens to chosen spaces only' using errcode = '22023';
-  end if;
-
-  -- The expected field: exactly {audience, workspace_refs}, well formed.
-  if jsonb_typeof(p_expected) is distinct from 'object' then
-    raise exception 'malformed expected visibility' using errcode = '22023';
-  end if;
-  if (select count(*) from jsonb_object_keys(p_expected)) <> 2
-     or not (p_expected ? 'audience') or not (p_expected ? 'workspace_refs') then
-    raise exception 'malformed expected visibility' using errcode = '22023';
-  end if;
-  if jsonb_typeof(p_expected->'audience') is distinct from 'string'
-     or jsonb_typeof(p_expected->'workspace_refs') is distinct from 'array' then
-    raise exception 'malformed expected visibility' using errcode = '22023';
-  end if;
-  if not ((p_expected->>'audience') = any (v_audiences))
-     or jsonb_array_length(p_expected->'workspace_refs') > 200
-     or exists (select 1 from jsonb_array_elements(p_expected->'workspace_refs') e
-                 where jsonb_typeof(e) <> 'string') then
-    raise exception 'malformed expected visibility' using errcode = '22023';
-  end if;
-  v_expected_refs := array(select distinct r collate "C"
-                             from jsonb_array_elements_text(p_expected->'workspace_refs') r
-                            order by 1);
-  if exists (select 1 from unnest(v_expected_refs) r
-              where not coalesce(public.workspace_network_ref_valid(r), false))
-     or ((p_expected->>'audience') <> 'chosen_spaces' and cardinality(v_expected_refs) > 0) then
-    raise exception 'malformed expected visibility' using errcode = '22023';
-  end if;
-  v_expected := jsonb_build_object('audience', p_expected->>'audience',
-                                   'workspace_refs', to_jsonb(v_expected_refs));
-
-  -- The intended chosen spaces: qualified references only, at least one.
-  if p_audience = 'chosen_spaces' then
-    if exists (select 1 from unnest(p_workspace_refs) r
-                where r is null or not coalesce(public.workspace_network_ref_valid(r), false)) then
-      raise exception 'malformed workspace reference' using errcode = '22023';
+  insert into public.account_field_audience (user_id, field, audience)$b$)
+  ) as p(fn, old, new) loop
+    v_new := pg_temp.anchor_replace(pg_get_functiondef(('public.' || r.fn)::regproc), r.old, r.new);
+    if v_new is null then
+      raise exception '% is not the function this patch was written for', r.fn using errcode = 'P0001';
     end if;
-    v_refs := array(select distinct r collate "C" from unnest(p_workspace_refs) r order by 1);
-    if coalesce(cardinality(v_refs), 0) = 0 then
-      raise exception 'choose at least one space' using errcode = '22023';
-    end if;
-    if cardinality(v_refs) > 200 then
-      raise exception 'choose at most 200 spaces' using errcode = '22023';
-    end if;
-  elsif coalesce(cardinality(p_workspace_refs), 0) > 0 then
-    raise exception 'spaces are chosen only with chosen spaces' using errcode = '22023';
-  end if;
-
-  perform public.account_visibility_lock(v_me);
-  v_current := public.account_visibility_saved_field(v_me, p_field);
-  if v_current is distinct from v_expected then
-    raise exception 'visibility_conflict' using errcode = 'PT409', detail = v_current::text;
-  end if;
-  if p_audience = 'chosen_spaces' and exists (
-       select 1 from unnest(v_refs) r
-        where not ((v_current->>'audience') = 'chosen_spaces' and (v_current->'workspace_refs') ? r)
-          and not public.account_space_eligible(v_me, r)) then
-    raise exception 'choose spaces you belong to';
-  end if;
-  perform public.write_account_audience_refs(v_me, p_field, p_audience, v_refs);
-  return jsonb_build_object('schema_version', 1,
-                            'visibility', public.my_visibility_network_v1());
-end;
-$function$;
-
--- restates 0571
-CREATE OR REPLACE FUNCTION public.write_account_audience_refs(p_user uuid, p_field text, p_audience text, p_refs text[])
- RETURNS void
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-begin
-  if p_user is null or p_user is distinct from auth.uid() then
-    raise exception 'not authenticated';
-  end if;
-  perform public.account_visibility_lock(p_user);
-  if p_field in ('contact_channels', 'presence') and p_audience = 'signed_in' then
-    raise exception 'this field never goes beyond your spaces';
-  end if;
-  if p_field = 'busy_times' and p_audience in ('my_spaces', 'signed_in') then
-    raise exception 'this part opens to chosen spaces only' using errcode = '22023';
-  end if;
-  insert into public.account_field_audience (user_id, field, audience)
-  values (p_user, p_field, p_audience)
-  on conflict (user_id, field) do update set audience = excluded.audience;
-  delete from public.account_field_audience_spaces
-   where user_id = p_user and field = p_field;
-  if p_audience = 'chosen_spaces' then
-    -- The stamp trigger (0566) maps a reference of this installation to its
-    -- local id and refuses an unknown one; another installation's keeps none.
-    insert into public.account_field_audience_spaces (user_id, field, workspace_network_id)
-    select distinct p_user, p_field, r from unnest(p_refs) r where r is not null;
-  end if;
-  if p_field = 'reachability' then
-    insert into public.account_contact_settings (user_id, available)
-    values (p_user, p_audience = 'signed_in')
-    on conflict (user_id) do update set available = excluded.available
-     where public.account_contact_settings.available is distinct from excluded.available;
-  end if;
-end;
-$function$;
-
--- The two reads of the page name the part beside the others.
--- restates 0566
-CREATE OR REPLACE FUNCTION public.my_visibility()
- RETURNS jsonb
- LANGUAGE plpgsql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-declare v_me uuid := auth.uid();
-begin
-  perform public.mcp_require_native();
-  return jsonb_build_object(
-    'fields', (select jsonb_object_agg(f, jsonb_build_object(
-                 'audience', public.account_audience_of(v_me, f),
-                 'workspaces', coalesce((select jsonb_agg(s.workspace_id order by s.workspace_id)
-                                           from public.account_field_audience_spaces s
-                                          where s.user_id = v_me and s.field = f
-                                            and s.workspace_id is not null), '[]'::jsonb)))
-                 from unnest(array['identity', 'about', 'contact_channels', 'presence', 'busy_times']) f),
-    'reachability', jsonb_build_object(
-                 'audience', public.account_audience_of(v_me, 'reachability'),
-                 'workspaces', coalesce((select jsonb_agg(s.workspace_id order by s.workspace_id)
-                                           from public.account_field_audience_spaces s
-                                          where s.user_id = v_me and s.field = 'reachability'
-                                            and s.workspace_id is not null), '[]'::jsonb)),
-    'about', coalesce((select jsonb_build_object('profession', a.profession, 'bio', a.bio)
-                         from public.account_about a where a.user_id = v_me),
-                      jsonb_build_object('profession', '', 'bio', '')));
-end;
-$function$;
-
--- restates 0566
-CREATE OR REPLACE FUNCTION public.my_visibility_network_v1()
- RETURNS jsonb
- LANGUAGE plpgsql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-declare v_me uuid := auth.uid();
-begin
-  perform public.mcp_require_native();
-  return jsonb_build_object(
-    'home', public.personal_home_descriptor(),
-    'fields', (select jsonb_object_agg(f, jsonb_build_object(
-                 'audience', public.account_audience_of(v_me, f),
-                 'workspace_refs', coalesce((select jsonb_agg(s.workspace_network_id order by s.workspace_network_id)
-                                               from public.account_field_audience_spaces s
-                                              where s.user_id = v_me and s.field = f), '[]'::jsonb)))
-                 from unnest(array['identity', 'about', 'contact_channels', 'presence', 'busy_times']) f),
-    'reachability', jsonb_build_object(
-                 'audience', public.account_audience_of(v_me, 'reachability'),
-                 'workspace_refs', coalesce((select jsonb_agg(s.workspace_network_id order by s.workspace_network_id)
-                                               from public.account_field_audience_spaces s
-                                              where s.user_id = v_me and s.field = 'reachability'), '[]'::jsonb)),
-    'about', coalesce((select jsonb_build_object('profession', a.profession, 'bio', a.bio)
-                         from public.account_about a where a.user_id = v_me),
-                      jsonb_build_object('profession', '', 'bio', '')));
-end;
-$function$;
+    execute v_new;
+  end loop;
+end $patch$;
 
 -- ── whose times, and which ────────────────────────────────────────────────────────────────────────────
 -- The account whose times elsewhere a business may read for one of its practitioners: linked to a practitioner who is not
@@ -375,6 +179,7 @@ end;
 $function$;
 
 -- ── the way between two places ────────────────────────────────────────────────────────────────────────
+-- audience: all row readers -- a planning figure of the business, which names no other place
 alter table public.session_practitioners add column travel_minutes integer not null default 0
   constraint session_practitioners_travel_minutes check (travel_minutes between 0 and 240);
 
@@ -698,5 +503,10 @@ begin
       from capacities c join public.workspaces w on w.id = c.workspace_id), '[]'::jsonb));
 end
 $function$;
+
+-- The functions stated again keep who may call them.
+revoke execute on function public.my_business_capacities_v1() from public, anon;
+revoke execute on function public.absence_sessions_v1(uuid, uuid) from public, anon;
+revoke execute on function public.session_exception_save(uuid, uuid, integer, date, jsonb, text) from public, anon;
 
 select public.set_deskilo_schema_version(1348);

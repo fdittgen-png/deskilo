@@ -552,6 +552,7 @@ Vuole sapere quali attività la conoscono, a quale titolo e da quando, e quali p
 - Una collaborazione la termina l'attività, non lei, ed è l'attività a rispondere a una richiesta di adesione. Il proprietario cede l'attività prima di uscire.
 - Tre cose sono distinte: un accesso che termina qui finisce subito; una richiesta a un'attività di un'altra installazione è in viaggio finché questa non risponde; e l'attività conserva le fatture e i documenti che ha il dovere di conservare.
 - Le attività di cui fa parte vedono sempre il suo nome e la sua foto. La scelta in **Nome e foto** vale per tutti gli altri.
+- **I miei orari occupati** riguarda un’attività in cui insegna. La scelga e saprà quando è occupato in un’altra attività di questo server: l’inizio e la fine, nient’altro. Non propone allora alcun appuntamento e non sposta alcuna lezione in quegli orari. A un’attività di un altro server si risponde «non noto», mai «libero». Lo disattivi e da quel momento non si comunica più nulla.
 
 **Vedi anche:** [Scegliere chi mi vede](help:user.privacy.audiences)
 

@@ -548,7 +548,7 @@ void main() {
             'workspace_id': 'ws-1',
             'name': null,
             'test_side': true,
-            'parts': ['identity', 'busy_times'],
+            'parts': ['identity', 'future_part'],
             'capacities': [
               {'kind': 'tenant', 'state': 'resting', 'since': '2026-01-05', 'until': null},
             ],
@@ -738,6 +738,22 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(_key('me-audience-always'), findsOneWidget);
+    expect(_key('me-audience-note-identity'), findsOneWidget);
+  });
+
+  testWidgets('my busy times go to chosen businesses of this server or to nobody', (tester) async {
+    await _pump(tester, _me(), _phone);
+    for (final (audience, offered) in [
+      (VisibilityAudience.nobody, findsOneWidget),
+      (VisibilityAudience.chosenSpaces, findsOneWidget),
+      (VisibilityAudience.mySpaces, findsNothing),
+      (VisibilityAudience.signedIn, findsNothing),
+    ]) {
+      expect(_pill(VisibilityField.busyTimes, audience), offered, reason: audience.wire);
+    }
+    expect(find.descendant(of: _key('visibility-field-busy_times'), matching: find.textContaining('never “free”')),
+        findsOneWidget);
+    expect(FieldAudience.crossesInstallations(VisibilityField.busyTimes), isFalse);
+    expect(FieldAudience.crossesInstallations(VisibilityField.about), isTrue);
   });
 }

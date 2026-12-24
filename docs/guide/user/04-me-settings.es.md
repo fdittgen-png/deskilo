@@ -552,6 +552,7 @@ Quiere saber qué negocios le conocen, en qué calidad y desde cuándo, y qué p
 - Una colaboración la termina el negocio, no usted, y es él quien responde a una solicitud para unirse. El propietario traspasa el negocio antes de irse.
 - Tres cosas son distintas: un acceso que termina aquí acaba enseguida; una solicitud a un negocio de otra instalación sigue en camino hasta que responda; y el negocio conserva las facturas y los documentos que está obligado a guardar.
 - Los negocios a los que pertenece siempre ven su nombre y su foto. La elección en **Nombre y foto** es para todos los demás.
+- **Mis horas ocupadas** es para un negocio en el que usted enseña. Elíjalo y conocerá cuándo está ocupado en otro negocio de este servidor: el inicio y el fin, nada más. Entonces no ofrece ninguna cita ni mueve ninguna clase a esas horas. A un negocio de otro servidor se le responde «no se sabe», nunca «libre». Desactívelo y desde ese momento no se comunica nada.
 
 **Véase también:** [Elegir quién me ve](help:user.privacy.audiences)
 

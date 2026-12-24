@@ -15,7 +15,7 @@ begin
     raise exception 'this field never goes beyond your spaces';
   end if;
   if p_field = 'busy_times' and p_audience in ('my_spaces', 'signed_in') then
-    raise exception 'this part opens to chosen spaces only' using errcode = '22023';
+    perform public.refuse('DKG11', '{"field": "audience", "reason": "not_offered"}'::jsonb, 'this part opens to chosen spaces only');
   end if;
   insert into public.account_field_audience (user_id, field, audience)
   values (p_user, p_field, p_audience)

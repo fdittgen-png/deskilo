@@ -156,10 +156,10 @@ select is(public.account_audience_of(pg_temp.u(2), 'busy_times'), 'nobody', 'nob
 select is(pg_temp.busy(101, 501, pg_temp.d('monday')), 'none', 'and no business is answered');
 select is(pg_temp.run_as(2, 'select public.my_visibility_network_v1() -> ''fields'' -> ''busy_times'' ->> ''audience'''), 'nobody', 'the page reads the part');
 select is(pg_temp.run_as(2, 'select public.my_visibility() -> ''fields'' -> ''busy_times'' ->> ''audience'''), 'nobody', 'and so does the read before it');
-select is(pg_temp.short(pg_temp.choose('my_spaces')), 'ERR 22023', 'never every space at once');
-select is(pg_temp.short(pg_temp.choose('signed_in')), 'ERR 22023', 'never anybody signed in');
-select is(pg_temp.short(pg_temp.run_as(2, 'select public.set_visibility(''busy_times'', ''my_spaces'')::text')), 'ERR 22023', 'nor through the earlier command');
-select is(pg_temp.short(pg_temp.run_as(2, 'select public.set_visibility(''busy_times'', ''signed_in'')::text')), 'ERR 22023', 'neither of the two');
+select is(pg_temp.short(pg_temp.choose('my_spaces')), 'ERR DKG11 {"field": "audience", "reason": "not_offered"}', 'never every space at once');
+select is(pg_temp.short(pg_temp.choose('signed_in')), 'ERR DKG11 {"field": "audience", "reason": "not_offered"}', 'never anybody signed in');
+select is(pg_temp.short(pg_temp.run_as(2, 'select public.set_visibility(''busy_times'', ''my_spaces'')::text')), 'ERR DKG11 {"field": "audience", "reason": "not_offered"}', 'nor through the earlier command');
+select is(pg_temp.short(pg_temp.run_as(2, 'select public.set_visibility(''busy_times'', ''signed_in'')::text')), 'ERR DKG11 {"field": "audience", "reason": "not_offered"}', 'neither of the two');
 select throws_ok($$insert into public.account_field_audience (user_id, field, audience) values (pg_temp.u(2), 'busy_times', 'my_spaces')$$, '23514', null, 'the table refuses it too');
 select is(pg_temp.run_as(2, format('select public.set_visibility(''busy_times'', ''chosen_spaces'', array[%L::uuid])::text', pg_temp.u(101))), '', 'the earlier command opens it to one space');
 select is(public.account_audience_of(pg_temp.u(2), 'busy_times'), 'chosen_spaces', 'and it is kept');

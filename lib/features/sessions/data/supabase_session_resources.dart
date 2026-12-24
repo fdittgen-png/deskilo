@@ -124,6 +124,7 @@ class SupabaseSessionResources implements SessionResourceRepository {
       serviceIds: servicesOf[id] ?? const {},
       hours: PractitionerHours.sortedWeekly(hoursOf[id] ?? const []),
       exceptions: PractitionerHours.sortedExceptions(exceptionsOf[id] ?? const []),
+      travelMinutes: r.intOrNull('travel_minutes') ?? 0,
       retired: r.stringOrNull('retired_at') != null,
       revision: r.intOrNull('revision') ?? 1,
     );
@@ -137,6 +138,7 @@ class SupabaseSessionResources implements SessionResourceRepository {
       'p_workspace_id': workspaceId,
       'p_id': id,
       'p_expected_revision': expectedRevision,
+      'p_travel_minutes': draft.travelMinutes,
       'p_display_name': draft.displayName.trim(),
       'p_public_lines': draft.publicLines.trim(),
       'p_service_ids': [...draft.serviceIds],

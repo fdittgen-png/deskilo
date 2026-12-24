@@ -2222,6 +2222,7 @@ You want to know which businesses know you, in what capacity and since when, and
 - The business ends an engagement, not you, and it answers a request to join. The owner hands the business over before leaving.
 - Three things are separate: an access you end here ends at once; a request to a business of another installation is still on its way until it answers; and the business keeps the invoices and documents it has a duty to keep.
 - The businesses you belong to always see your name and photo. The choice at **Name and photo** is for everybody else.
+- **My busy times** is for a business you teach for. Choose it, and it learns when you are taken at another business on this server: the start and the end, nothing else. It then offers no appointment and moves no class onto that time. A business on another server is told “not known”, never “free”. Switch it off, and nothing is told from that moment.
 
 **See also:** [Choose who sees me](help:user.privacy.audiences)
 
@@ -4939,6 +4940,8 @@ You keep who gives your sessions, the services each one gives, and when they wor
 #### Hours and exceptions
 
 **Weekly hours**: each line is a day with a start and an end; **Add hours** adds the next day over the business's working day. **Exceptions**: a date with a start and an end, and **Works in these hours** switched on for extra hours or off for hours not worked. Two lines of one day may touch (9:00–12:00 and 12:00–14:00) but never overlap; an exception needs its date. A line that breaks a rule says so under it, and nothing is saved until it is corrected.
+
+**Taken elsewhere**: a practitioner can let your business know when they are taken at another business on the same server. You learn the start and the end only, as time away: no appointment is offered then, and a class is not moved to it. Of a business on another server nothing is known, which never means that the person is free. **Minutes needed between two places** (0 to 240): when a moved class leaves less time than that, the planner says that the time to get there is short. Go on with a reason, which is kept with the change, or go back to the draft. Customers are not affected.
 
 #### Engagements
 

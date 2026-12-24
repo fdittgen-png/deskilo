@@ -47884,6 +47884,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionPlannerTitle => 'Planificador semanal';
 
   @override
+  String get sessionPlannerTravelGoOn => 'Continuar con este motivo';
+
+  @override
+  String get sessionPlannerTravelShort =>
+      'El tiempo para llegar es menor que los minutos fijados para esta persona. Continúe con un motivo o cambie la clase.';
+
+  @override
+  String get sessionPlannerTravelTitle => 'Poco tiempo para llegar';
+
+  @override
   String get sessionPractitionerAdd => 'Añadir un profesional';
 
   @override
@@ -47928,6 +47938,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionPractitionerServices => 'Servicios que imparte';
+
+  @override
+  String get sessionPractitionerTravel =>
+      'Minutos necesarios entre dos lugares';
+
+  @override
+  String get sessionPractitionerTravelHint =>
+      'Si una clase deja menos tiempo para llegar desde otro lugar, se pide un motivo al planificar. Con 0 no se pregunta nada.';
+
+  @override
+  String sessionPractitionerTravelRange(int max) {
+    return 'Introduzca de 0 a $max minutos.';
+  }
 
   @override
   String get sessionPractitionersEmpty => 'Aún no hay profesionales.';
@@ -64720,6 +64743,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get visibilityBio => 'Unas palabras sobre usted';
+
+  @override
+  String get visibilityBusyTimes => 'Mis horas ocupadas';
+
+  @override
+  String get visibilityBusyTimesNote =>
+      'Para un negocio en el que usted enseña: cuándo está ocupado en otro negocio de este servidor. Conoce el inicio y el fin, nada más, y planifica en torno a ellos. A un negocio de otro servidor se le responde «no se sabe», nunca «libre».';
 
   @override
   String visibilityChosenCount(int count) {

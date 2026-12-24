@@ -198,6 +198,8 @@ const _mirrors = <Mirror>[
       r'kind text check \(char_length\(btrim\(kind\)\) between 1 and (\d+)\)', migration: '1065'),
   Mirror('SessionResourceLimits.publicLinesMaxLength (1065)', _sessions, 'publicLinesMaxLength',
       r"public_lines text not null default '' check \(char_length\(public_lines\) <= (\d+)\)", migration: '1065'),
+  Mirror('SessionResourceLimits.travelMinutesMax', _sessions, 'travelMinutesMax',
+      r'check \(travel_minutes between 0 and (\d+)\)'),
   Mirror('SessionResourceLimits.maxCapacity (1065)', _sessions, 'maxCapacity',
       r'capacity int not null default 1 check \(capacity between 1 and (\d+)\)', migration: '1065'),
   // #4803 -- the smallest room, the lower bound of the same check

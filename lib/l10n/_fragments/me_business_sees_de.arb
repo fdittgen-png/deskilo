@@ -277,6 +277,8 @@
   "@meKnownOnTheWay": {
     "description": "A request to a business of another installation has no answer yet"
   },
+  "visibilityBusyTimes": "Meine belegten Zeiten",
+  "visibilityBusyTimesNote": "Für einen Betrieb, bei dem Sie unterrichten: wann Sie bei einem anderen Betrieb auf diesem Server belegt sind. Er erfährt Anfang und Ende, sonst nichts, und plant um diese Zeiten herum. Ein Betrieb auf einem anderen Server erfährt „nicht bekannt“, nie „frei“.",
   "meAudienceAlways": "Die Betriebe, zu denen Sie gehören, sehen Ihren Namen und Ihr Foto immer. Diese Wahl gilt für alle anderen.",
   "@meAudienceAlways": {
     "description": "Who sees me, at Name and photo: whom the choice does not concern"
