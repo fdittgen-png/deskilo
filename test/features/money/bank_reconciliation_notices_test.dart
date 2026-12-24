@@ -9,6 +9,7 @@ import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/presentation/bank_reconciliation_words.dart';
 import 'package:deskilo/features/money/presentation/letter_doc_pdf.dart';
+import 'package:deskilo/features/money/presentation/printed_design.dart';
 import 'package:deskilo/features/money/presentation/report_defaults.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
@@ -115,7 +116,9 @@ void main() {
           (
             report: rendered,
             title: name,
-            layoutXml: name == 'positioned' ? positioned : null,
+            layoutXml: name == 'positioned'
+                ? LayoutDesign(positioned, own: false, onBands: BandDesign(designs['custom']!, own: true, shipped: designs['default']!))
+                : null,
             data: data,
             images: const {},
           ),

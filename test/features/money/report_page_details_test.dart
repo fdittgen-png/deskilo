@@ -12,6 +12,7 @@ import 'package:deskilo/features/money/domain/report_layout/layout_render.dart';
 import 'package:deskilo/features/money/domain/report_layout/pdf_geometry.dart';
 import 'package:deskilo/features/money/domain/report_till_layouts.dart';
 import 'package:deskilo/features/money/presentation/letter_doc_pdf.dart';
+import 'package:deskilo/features/money/presentation/printed_design.dart';
 import 'package:deskilo/features/money/presentation/report_defaults.dart';
 import 'package:deskilo/features/money/presentation/report_layout_defaults.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -95,7 +96,8 @@ void main() {
       final made = await tester.runAsync(() => letterPdfOf(captured, (
             report: const RenderedReport(header: [], body: [], footer: []),
             title: kind,
-            layoutXml: '<report-layout><body><text>x</text></body></report-layout>',
+            layoutXml: const LayoutDesign('<report-layout><body><text>x</text></body></report-layout>', own: false,
+                onBands: BandDesign(ReportBands.empty, own: false, shipped: ReportBands.empty)),
             data: const {},
             images: const {},
           ), kind: kind, pageLabel: 'Page'));

@@ -15,7 +15,6 @@ import '../domain/quote_report.dart' show quoteFormatsFor;
 import 'invoice_documents.dart';
 import 'report_actions.dart';
 import 'report_facts_of.dart';
-import 'report_layout_actions.dart';
 import 'widgets/document_handover_lines.dart' show handoverPrintWords;
 
 /// The way of the goods of [delivery] as its note says it, in the language of [l10n].
@@ -68,39 +67,20 @@ class DeliveryNotePrint {
       format: (date: formats.date, quantity: formats.quantity),
       carriage: deliveryNoteWords(l10n, delivery),
     );
-    final rendered = renderLetterDoc(
+    final letter = prepareLetter(
       context,
       ref,
-      docId: 'delivery_note',
+      letter: PrintedLetter(kind: 'delivery_note', title: l10n.reportDocDeliveryNoteTitle(source)),
       data: data,
       language: locale.language,
+      pageLabel: l10n.invoicePdfPage,
     );
-    final title = l10n.reportDocDeliveryNoteTitle(source);
     await runReportActions(
       context,
       ref,
       keyPrefix: 'delivery-note-print',
       logMessage: 'delivery note pdf failed',
-      render: () => rendered,
-      buildPdf: () async {
-        final pdf = await letterPdfOf(
-          ref,
-          (
-            report: rendered,
-            title: title,
-            layoutXml: letterLayoutXml(ref, docId: 'delivery_note'),
-            data: data,
-            images: const {},
-          ),
-          kind: 'delivery_note',
-          pageLabel: l10n.invoicePdfPage,
-          watermark: developmentMark(context, ref),
-        );
-        return (
-          bytes: pdf.bytes,
-          fileName: 'delivery-note-$source-${delivery.id.split('-').first}.pdf',
-        );
-      },
+      document: SheetDocument.letter(ref, letter, fileName: 'delivery-note-$source-${delivery.id.split('-').first}.pdf'),
     );
   });
 }

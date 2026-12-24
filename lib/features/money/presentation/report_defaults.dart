@@ -49,6 +49,7 @@ InvoicePdfTemplate defaultInvoiceTemplate(AppLocalizations l10n) {
 /// read firmer and carry the level number. All content is template
 /// language over the reminder data — the owner edits any level
 /// independently in the report editor.
+@visibleForTesting
 ReportBands defaultReminderBands(int level, AppLocalizations l10n) =>
     reminderPresetBands(level, l10n, ReportPresetStyle.classic);
 

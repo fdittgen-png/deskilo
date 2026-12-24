@@ -10,6 +10,8 @@
 #   a changed test file -> that file        tool/** or scripts/** -> the tests that import or name the file (tool_picks.py)
 #   what lane_map.txt adds, e.g. the five flag-ritual tests for a new feature flag
 #   an English text that changed -> the tests that still hold its old words, wherever they stand (word_picks.py)
+# A journey of the browser walk that taps or reads a word this change takes away or moves is walked beside the run, in the
+# same time, against a real database (walk_picks.py; browser-walk.yml). It is part of the evidence: "BROWSER-WALK <id>".
 # Before anything is dispatched: the imports a new export makes unnecessary in files the change does not touch (export_look.py).
 # The source rules (270 files of test/lint and test/i18n that need no Flutter) also run here, on plain Dart beside the steps
 # below, in two to three minutes and without the test slot (rules.py): red, nothing is dispatched or the run is stopped.
@@ -148,12 +150,26 @@ br="lane/pv-$(git branch --show-current 2>/dev/null | tr '/' '-' | cut -c1-40)-$
 git push -q -f origin "HEAD:refs/heads/$br" || { echo "preview: push to $br failed" >&2; exit 2; }
 gh workflow run lint-preview.yml --ref "$br" -f picks="$(echo $areas)" -f parts="$parts" -f crosscut="$cross" >/dev/null \
   || { echo "preview: the dispatch failed" >&2; exit 2; }
+# 24 Dec: one item stopped four journeys, and only the walk of the batch said so, hours after the merge.
+walk=$(python3 "$T/walk_picks.py" "$mb" "$sha" 2>/dev/null | cut -f1 | tr '\n' ' '); walk=${walk% }; walked=""
+if [ -n "$walk" ]; then
+  # the walk itself refuses to start while Paris and the server have different days
+  case "$(TZ=Europe/Paris date +%H)" in
+    (23|00) walked="JOURNEYS NOT WALKED ($walk): the walk does not start between 23:00 and 01:00 in Paris. Say so in the READY note." ;;
+    (*) gh workflow run browser-walk.yml --ref "$br" -f journeys="$walk" >/dev/null || walked="JOURNEYS NOT WALKED ($walk): the dispatch failed" ;;
+  esac
+fi
 sleep 10   # one call for the id, after GitHub has registered the run; no polling
 id=$(gh run list --workflow lint-preview.yml --branch "$br" --limit 1 --json databaseId --jq '.[0].databaseId' 2>/dev/null)
+if [ -n "$walk" ] && [ -z "$walked" ]; then
+  wid=$(gh run list --workflow browser-walk.yml --branch "$br" --limit 1 --json databaseId --jq '.[0].databaseId' 2>/dev/null)
+  walked="BROWSER-WALK ${wid:-?}  ($walk)  https://github.com/fdittgen-png/deskilo/actions/runs/${wid:-}  (about 16 minutes, part of the evidence)"
+fi
 if rules_red; then
-  [ -n "$id" ] && gh run cancel "$id" >/dev/null 2>&1; git push -q origin --delete "$br" 2>/dev/null
+  for r in "$id" "${wid:-}"; do [ -n "$r" ] && gh run cancel "$r" >/dev/null 2>&1; done; git push -q origin --delete "$br" 2>/dev/null
   echo "preview: red here; run ${id:-?} was stopped. Fix them all, commit, run this again" >&2; exit 1
 fi
 echo "LINT-PREVIEW ${id:-?}  (sha ${sha:0:10})  https://github.com/fdittgen-png/deskilo/actions/runs/${id:-}"
+[ -n "$walked" ] && echo "$walked"
 echo "READY evidence once it is green (about 5 minutes; look at most once per 5 minutes). Red: python3 $T/red.py ${id:-<id>}"
 echo "  lists every failing test and gate; fix them all before the next run. Afterwards: git push origin --delete $br"

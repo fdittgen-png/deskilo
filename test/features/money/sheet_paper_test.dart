@@ -291,7 +291,8 @@ void main() {
         find.byKey(const ValueKey('report-quick-preview')),
         findsOneWidget,
       );
-      expect(_sheetOf(tester).width, closeTo(612, 0.01));
+      // the standard letter prints it, so its page is what the view draws
+      expect(tester.getSize(find.byType(LayoutPageView)).width, closeTo(612, 0.01));
     });
 
     testWidgets('its designer draws a Letter page', (tester) async {

@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import 'package:deskilo/core/files/file_picker.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
+import 'package:deskilo/features/money/domain/report_image_failure.dart';
 import 'package:deskilo/features/money/domain/report_layout/layout_render.dart';
 import 'package:deskilo/features/money/presentation/widgets/report_image_picker.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -34,6 +35,9 @@ class _Images extends DemoMoney {
   String? type;
   int reads = 0;
 
+  /// Whether the server refuses the person's upload.
+  bool refused = false;
+
   @override
   DemoReportTemplates get reportTemplates => _reportTemplates;
   late final _reportTemplates = _ImagesReportTemplates(this);
@@ -50,6 +54,7 @@ class _ImagesReportTemplates extends DemoReportTemplates {
     required List<int> bytes,
     required String contentType,
   }) async {
+    if (_o.refused) throw ReportImageFailure(ReportImageFailureKind.forbidden, name);
     _o.workspace = workspaceId;
     _o.type = contentType;
     await super.uploadReportImage(
@@ -169,4 +174,48 @@ void main() {
       );
     },
   );
+
+  for (final locale in AppLocalizations.supportedLocales) {
+    testWidgets('${locale.languageCode}: a refused upload names the right, and '
+        'works once the right is there', (tester) async {
+      final l10n = lookupAppLocalizations(locale);
+      final repository = _Images()..refused = true;
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            ...standardTestOverrides(money: repository, workspace: FakeWorkspaceRepository.withWorkspace()),
+            filePickerProvider.overrideWithValue(
+              (group) async => XFile.fromData(_jpeg, name: 'logo.jpg', path: 'logo.jpg'),
+            ),
+          ],
+          child: MaterialApp(
+            locale: locale,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Consumer(
+              builder: (context, ref, _) => Scaffold(
+                body: TextButton(
+                  onPressed: () => showReportImagePicker(context, ref),
+                  child: const Text('Open'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      final upload = find.byKey(const ValueKey('report-image-upload'));
+      await tester.tap(upload);
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.reportImageUploadForbidden(l10n.permDesignDocuments)), findsOneWidget);
+      expect(find.byKey(const ValueKey('report-image-logo-jpg')), findsNothing);
+
+      repository.refused = false;
+      await tester.tap(upload);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('report-image-logo-jpg')), findsOneWidget);
+    });
+  }
 }

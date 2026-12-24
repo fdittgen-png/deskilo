@@ -175,7 +175,9 @@ void main() {
         contains('buildForeground: reportWatermarkForeground(watermark)'),
       );
       final decl = sourceOf('lib/features/money/presentation/screens/vat_declarations_screen.dart');
-      expect(decl, contains('await letterDocPdf(context, ref,'));
+      expect(decl, contains('prepareLetter(context, ref,'));
+      expect(sourceOf('lib/features/money/presentation/prepared_letter.dart'),
+          contains('watermark: developmentMark(context, ref),'));
       // #1061 — document generation left invoice_actions.dart for
       // invoice_documents.dart; the mark went with it.
       final documents =

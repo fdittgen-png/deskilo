@@ -187,11 +187,6 @@ class InvoicePdfTemplate {
     return xml == null || xml.trim().isEmpty ? null : xml;
   }
 
-  /// Whether the layout [xml] is one the business designed itself, in any
-  /// language, rather than one the app ships.
-  bool ownsLayout(String xml) =>
-      layouts.containsValue(xml) || translations.values.any((overlay) => overlay.ownsLayout(xml));
-
   static const String keyHeader = 'header';
   static const String keyBody = 'body';
   static const String keyFooter = 'footer';
@@ -351,6 +346,10 @@ class InvoicePdfTemplate {
       },
     );
   }
+
+  /// The design as [lang] has it and nothing else: a document of any language is
+  /// printed by it. The designer prints the open design with this.
+  InvoicePdfTemplate onlyIn(String lang) => InvoicePdfTemplate(translations: {lang: forLocale(lang)}).forLocale(lang);
 
   /// The ids of the report kinds this template has bands for.
   Set<String> get _kindsWithBands => {

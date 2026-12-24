@@ -12,6 +12,7 @@ import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/presentation/design_fallbacks.dart';
 import 'package:deskilo/features/money/presentation/invoice_documents.dart';
+import 'package:deskilo/features/money/presentation/printed_design.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -57,11 +58,11 @@ final _invoice = Invoice(
 );
 
 /// Pumps the app with the notice host over one page, for a business that
-/// designed [template]; [mayDesign] holds the right. Returns the page.
+/// designed [template]; the person holds [rights]. Returns the page.
 Future<(BuildContext, WidgetRef)> _pump(
   WidgetTester tester,
   InvoicePdfTemplate template, {
-  bool mayDesign = true,
+  Set<WorkspacePermission> rights = const {WorkspacePermission.designDocuments},
   bool designer = true,
 }) async {
   late (BuildContext, WidgetRef) page;
@@ -84,7 +85,7 @@ Future<(BuildContext, WidgetRef)> _pump(
         WorkspaceFeature.invoicePdfTemplate, WorkspaceFeature.reportLayouts,
         if (designer) WorkspaceFeature.reportDesigner,
       }),
-      myPermissionsProvider.overrideWithValue({if (mayDesign) WorkspacePermission.designDocuments}),
+      myPermissionsProvider.overrideWithValue(rights),
       invoicePdfTemplateProvider.overrideWith((ref) async => template),
     ],
     child: MaterialApp.router(
@@ -112,12 +113,14 @@ Future<void> _make(WidgetTester tester, Future<void> Function() documents) async
   await tester.pump(const Duration(milliseconds: 500));
 }
 
-/// The letter of a kind printed by [layoutXml]; its file must come out, and
+/// The letter of a kind printed by [layoutXml], which is the business's [own]; its file must come out, and
 /// its title, which names a person, stays out of the trace.
-Future<void> _letter(WidgetRef ref, String layoutXml) async {
+Future<void> _letter(WidgetRef ref, String layoutXml, {bool own = true}) async {
   final made = await letterPdfOf(ref, (
     report: const RenderedReport(header: [], body: [], footer: []),
-    title: 'Agreement Ana Martin', layoutXml: layoutXml, data: const {}, images: const {},
+    title: 'Agreement Ana Martin', data: const {},
+    layoutXml: LayoutDesign(layoutXml, own: own,
+        onBands: const BandDesign(ReportBands.empty, own: false, shipped: ReportBands.empty)), images: const {},
   ), kind: 'agreement', pageLabel: 'Page');
   expect(made.bytes, isNotEmpty);
   expect(TraceLogger.instance.entries.map((entry) => entry.message), everyElement(isNot(contains('Ana Martin'))));
@@ -149,9 +152,14 @@ void main() {
   });
 
   testWidgets('who may not design is told the fact, without a button', (tester) async {
-    for (final (mayDesign, designer) in [(false, true), (true, false)]) {
+    for (final (rights, designer) in const [
+      (<WorkspacePermission>{}, true),
+      // Keeps the links of the document library, and could not save a design.
+      ({WorkspacePermission.manageDocuments}, true),
+      ({WorkspacePermission.designDocuments}, false),
+    ]) {
       final (_, ref) = await _pump(tester, const InvoicePdfTemplate(layouts: {'agreement': _broken}),
-          mayDesign: mayDesign, designer: designer);
+          rights: rights, designer: designer);
       await _make(tester, () => _letter(ref, _broken));
       expect(business, findsOneWidget);
       expect(own, findsNothing);
@@ -190,7 +198,7 @@ void main() {
 
   testWidgets('a refused layout that is not the business\'s own says nothing', (tester) async {
     final (_, ref) = await _pump(tester, const InvoicePdfTemplate(layouts: {'agreement': _sound}));
-    await _make(tester, () => _letter(ref, _broken));
+    await _make(tester, () => _letter(ref, _broken, own: false));
     expect(find.byType(SnackBar), findsNothing);
   });
 

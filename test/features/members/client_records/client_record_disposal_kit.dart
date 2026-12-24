@@ -13,9 +13,15 @@ import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/core/session/session_source.dart';
 import 'package:deskilo/features/members/data/in_memory_client_record_disposal.dart';
+import 'package:deskilo/features/members/data/in_memory_client_record_holds.dart';
 import 'package:deskilo/features/members/domain/client_record.dart';
 import 'package:deskilo/features/members/domain/client_record_disposal.dart';
+import 'package:deskilo/features/members/domain/client_record_holds.dart';
 import 'package:deskilo/features/members/providers/client_record_disposal_providers.dart';
+import 'package:deskilo/features/members/providers/client_record_hold_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -67,7 +73,20 @@ DisposableRecord recordOf(
 );
 
 /// The records by their id, and what was done to which.
-class Keeper implements DisposableRecords {
+class Keeper implements HoldableRecords {
+  /// The policies of the business.
+  final policies = <DisposalPolicy>[];
+
+  @override
+  Iterable<DisposalPolicy> policiesOf(String workspaceId) => policies;
+
+  @override
+  void putUnder(String workspaceId, String recordId, DisposalPolicy policy) {
+    final r = records[recordId]!;
+    keep(recordOf(recordId, r.memberName, policy: policy, version: policy.version, category: r.category,
+        state: r.state, created: r.createdAt, revision: r.revision + 1));
+  }
+
   final records = <String, DisposableRecord>{};
   final done = <String, DisposalAction>{};
 
@@ -105,7 +124,7 @@ class SessionOf implements SessionSource {
 
 /// The store, saying what it was asked and failing on demand.
 class DisposalDoor extends InMemoryClientRecordDisposal {
-  DisposalDoor(this.keeper, {required super.now, super.timezoneOf = _paris, super.mayAdminister}) : super(records: keeper);
+  DisposalDoor(this.keeper, {required super.now, super.timezoneOf = _paris, super.mayAdminister, super.holds}) : super(records: keeper);
 
   static String _paris(String workspaceId) => 'Europe/Paris';
 
@@ -159,6 +178,86 @@ class DisposalDoor extends InMemoryClientRecordDisposal {
   }
 }
 
+/// The holds, saying what they were asked and failing on demand.
+class HoldsDoor extends InMemoryClientRecordHolds {
+  HoldsDoor(Keeper keeper, {required super.now, super.mayAdminister, required super.writer})
+    : super(records: keeper, timezoneOf: DisposalDoor._paris, nameOf: (_, id) => id == 'gone' ? null : 'Name of $id');
+
+  /// The keys the pages were asked by.
+  final asked = <Object?>[];
+
+  /// The request ids the writes came under, with the reason or the policy of each.
+  final sent = <(String, String)>[];
+
+  /// How many next writes are done and their answers lost.
+  int lose = 0;
+
+  /// The server does not have the lists yet.
+  bool old = false;
+
+  /// The next list does not come; the next page of it neither when [failMore] says so.
+  Exception? failHolds, failMore, failPolicies;
+
+  /// Happens just before the next write: what somebody else does meanwhile.
+  Future<void> Function()? meanwhile;
+
+  /// Places a hold that is not counted among what the page sent.
+  Future<void> quietly(String? recordId, String reason, String requestId) =>
+      super.place('ws-1', recordId: recordId, reason: reason, requestId: requestId);
+
+  /// Releases a hold as somebody else would, uncounted.
+  Future<void> releaseQuietly(String holdId) => super.release('ws-1', holdId, reason: 'Done', requestId: 'quiet-$holdId');
+
+  /// Does [write] under [requestId], and loses its answer when it is to.
+  Future<void> _sent(String requestId, String what, Future<void> Function() write) async {
+    sent.add((requestId, what));
+    final other = meanwhile;
+    meanwhile = null;
+    await other?.call();
+    await write();
+    if (lose > 0) {
+      lose--;
+      throw const SocketException('the answer was lost');
+    }
+  }
+
+  @override
+  Future<ClientRecordHoldsPage> holds(String workspaceId, {Object? after}) async {
+    asked.add(after);
+    if (old) throw const HoldsNotOnServer();
+    final failure = after == null ? failHolds : failMore;
+    after == null ? failHolds = null : failMore = null;
+    if (failure != null) throw failure;
+    return super.holds(workspaceId, after: after);
+  }
+
+  @override
+  Future<List<NamablePolicy>> policies(String workspaceId) async {
+    final failure = failPolicies;
+    failPolicies = null;
+    if (failure != null) throw failure;
+    return super.policies(workspaceId);
+  }
+
+  @override
+  Future<void> place(String workspaceId, {required String? recordId, required String reason, required String requestId}) =>
+      _sent(requestId, reason, () => super.place(workspaceId, recordId: recordId, reason: reason, requestId: requestId));
+
+  @override
+  Future<void> release(String workspaceId, String holdId, {required String reason, required String requestId}) =>
+      _sent(requestId, reason, () => super.release(workspaceId, holdId, reason: reason, requestId: requestId));
+
+  @override
+  Future<void> namePolicy(
+    String workspaceId,
+    String recordId, {
+    required int revision,
+    required String policyId,
+    required String requestId,
+  }) => _sent(requestId, policyId, () => super.namePolicy(workspaceId, recordId,
+      revision: revision, policyId: policyId, requestId: requestId));
+}
+
 /// The refusal of whoever may not see the page.
 const closedPage = PostgrestException(message: 'this page is closed to you', code: DkCode.dkn01);
 
@@ -177,7 +276,28 @@ class DisposalPage {
 
   /// Whether the person may administer the records.
   bool open = true;
-  late final door = DisposalDoor(keeper, now: () => now, mayAdminister: (_) => open);
+  late final door = DisposalDoor(keeper, now: () => now, mayAdminister: (_) => open, holds: holds.isHeld);
+
+  /// Who acts, as the holds name them.
+  String me = 'ines';
+
+  /// The holds on the same records.
+  late final holds = HoldsDoor(keeper, now: () => now, mayAdminister: (_) => open, writer: () => me);
+
+  /// The rights of the person, beside the one that opens the page.
+  Set<WorkspacePermission> rights = const {};
+
+  /// The functions the business has on.
+  Set<WorkspaceFeature> features = {WorkspaceFeature.clientRecords, WorkspaceFeature.privacyRecords};
+  int _placed = 0;
+
+  /// Places a hold as [by], before the page is shown or behind its back.
+  Future<void> hold(String? recordId, String reason, {String by = 'ines'}) async {
+    final before = me;
+    me = by;
+    await holds.quietly(recordId, reason, 'kit-${_placed++}');
+    me = before;
+  }
 
   /// Three records due, by each action, one more that a hold keeps, and one without a policy.
   void seed() {
@@ -185,8 +305,9 @@ class DisposalPage {
       ..keep(recordOf('ada', 'Ada Lindner', policy: policyOf(DisposalAction.anonymise)))
       ..keep(recordOf('ben', 'Ben Okoro', policy: policyOf(DisposalAction.erase), category: ClientRecordCategory.sensitive))
       ..keep(recordOf('cleo', 'Cleo Marin', policy: policyOf(DisposalAction.archive)))
-      ..keep(recordOf('dan', 'Dan Rossi', policy: policyOf(DisposalAction.erase), held: true))
+      ..keep(recordOf('dan', 'Dan Rossi', policy: policyOf(DisposalAction.erase)))
       ..keep(recordOf('eve', 'Eve Novak'));
+    unawaited(hold('dan', 'A question about the bill'));
   }
 
   /// Shows the page.
@@ -203,6 +324,9 @@ class DisposalPage {
           pinFormats: locale != const Locale('de'),
         ),
         clientRecordDisposalRepositoryProvider.overrideWithValue(door),
+        clientRecordHoldsRepositoryProvider.overrideWithValue(holds),
+        enabledFeaturesSyncProvider.overrideWithValue(features),
+        myPermissionsProvider.overrideWithValue({WorkspacePermission.administerClientRecords, ...rights}),
         recordingPrivacyProvider.overrideWithValue(filmed),
         sessionSourceProvider.overrideWithValue(session),
         // a person who reads German writes the day before the month

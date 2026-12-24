@@ -19,7 +19,7 @@ class ClientRecordAttempt {
   final _sent = SentRequests();
 
   /// The outcome of [act], sent under the request id of [content]; [what] names it in the trace.
-  Future<CommandOutcome<T>> _send<T>(
+  Future<CommandOutcome<T>> send<T>(
     List<Object?> content,
     Future<T> Function(String requestId) act, {
     required String what,
@@ -68,7 +68,7 @@ class ClientRecordCommands {
     String? policyId,
     ClientRecordAttempt? attempt,
   }) {
-    return (attempt ?? ClientRecordAttempt())._send(
+    return (attempt ?? ClientRecordAttempt()).send(
       ['create', memberId, purpose.trim(), category.wire, policyId],
       (requestId) => _repository.create(
         workspaceId,
@@ -87,7 +87,7 @@ class ClientRecordCommands {
     if (!draft.sendable) {
       return Future.value(const CommandRefused(Refusal(cause: ClientRecordDraftInvalid({}))));
     }
-    return (attempt ?? ClientRecordAttempt())._send(
+    return (attempt ?? ClientRecordAttempt()).send(
       ['note', draft.recordId, draft.noteId, draft.expectedRevision, draft.category.wire, draft.body],
       (requestId) => _repository.writeNote(workspaceId, draft, requestId: requestId),
       what: 'client note not written',
@@ -109,7 +109,7 @@ class ClientRecordCommands {
       return Future.value(CommandRefused(Refusal(cause: ClientRecordDraftInvalid(problems))));
     }
     final expected = latestConsent(consents, draft.purpose)?.version ?? 0;
-    return (attempt ?? ClientRecordAttempt())._send(
+    return (attempt ?? ClientRecordAttempt()).send(
       ['consent', memberId, draft.purpose.trim(), draft.documentVersion.trim(), draft.decision.wire, expected,
        draft.evidence?.trim()],
       (requestId) => _repository.recordConsent(workspaceId, memberId, draft, expectedVersion: expected, requestId: requestId),
@@ -129,7 +129,7 @@ class ClientRecordCommands {
     if (sent.isEmpty || sent.length > ClientRecordLimits.exportReason) {
       return Future.value(const CommandRefused(Refusal(cause: ClientRecordDraftInvalid({}))));
     }
-    return attempt._send(
+    return attempt.send(
       ['export', memberId, sent],
       (requestId) => _repository.export(workspaceId, memberId: memberId, reason: sent, requestId: requestId),
       what: 'client record not exported',

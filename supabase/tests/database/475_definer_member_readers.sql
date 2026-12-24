@@ -32,6 +32,8 @@ insert into listed (sig, reason) values
    'which client records are due, under administerClientRecords, which reads every client record: members are read only to name the client of each'),
   ('client_record_disposal_run_v1(uuid,uuid,jsonb)',
    'the disposal of previewed client records, under administerClientRecords: the client''s row is only locked before the record, in the order of the erasure of a membership, and nothing of it is told'),
+  ('client_record_holds_v1(uuid,jsonb)',
+   'names the client a held record is about, a customer without an account included, to whoever administers the records; who placed the hold was a member with that right'),
   ('client_record_reads_v1(uuid,uuid,uuid,jsonb)',
    'who read a client''s record, under auditClientRecords, which nobody but the owner holds by default: members are read only to name the reader, one who left too, whose id the read itself carries; the client stays an id'),
   ('customer_order_history_v1(uuid,uuid,integer,jsonb)',
@@ -293,7 +295,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 96, 'the list holds 96 reasoned exceptions');
+select ok((select count(*) from listed) = 97, 'the list holds 97 reasoned exceptions');
 
 select * from finish();
 rollback;

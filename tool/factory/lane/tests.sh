@@ -14,9 +14,19 @@ set -u
 [[ $# -gt 0 ]] || { echo "usage: tests.sh <test file or folder>..." >&2; exit 2; }
 for p in "$@"; do [[ -e "$p" && "$p" == test/* ]] || { echo "tests: no such path under test/: $p" >&2; exit 2; }; done
 label=local; out=$PWD/shard
+# One run at a time in a working copy: what the first deletes at its end were the lists of the second (24 Dec).
+copy=/tmp/deskilo-tests-$(printf %s "$PWD" | md5 -q).lock
+until mkdir "$copy" 2>/dev/null; do
+  other=$(cat "$copy/pid" 2>/dev/null)
+  if [[ -n "$other" ]]; then kill -0 "$other" 2>/dev/null || { rm -rf "$copy"; continue; }
+  elif [[ -n $(find "$copy" -maxdepth 0 -mmin +1 2>/dev/null) ]]; then rm -rf "$copy"; continue; fi
+  sleep 3
+done
+echo $$ > "$copy/pid"
+trap 'rm -rf "$copy"' EXIT
 [[ -e "$out" ]] && ! [[ -f "$out/.tests_sh" ]] && { echo "tests: $out exists and is not this tool's" >&2; exit 2; }
 mkdir -p "$out"; : > "$out/.tests_sh"
-trap 'rm -rf "$out" build/test_bundles' EXIT
+trap 'rm -rf "$out" build/test_bundles "$copy"' EXIT
 find "$@" -name '*_test.dart' -not -path 'test/browser/*' | sort -u > "$out/files.txt"
 n=$(wc -l < "$out/files.txt" | tr -d ' ')
 [[ "$n" -gt 0 ]] || { echo "tests: no test file under: $*" >&2; exit 2; }
@@ -31,6 +41,10 @@ else heavy=""; fi
 # About forty files to a bundle: a process keeps what its files loaded, and with a hundred files in each the run passes
 # the guard's limit (22 Dec: 625 files in 6 bundles took 5.1 GB and were stopped).
 per=${TEST_BUNDLES_PER_CORE:-$(( (n + jobs * 40 - 1) / (jobs * 40) ))}; [[ "$per" -ge 2 ]] || per=2
+# 61 to 200 files start with two processes and about ten files to a bundle. With three, five of six runs of 101 to 200 files
+# passed the guard's limit (6.2 GB) after 38 to 163 s and began again with two; those second starts took 157 to 179 s in all
+# and stayed below 4.4 GB (24 hours of logs, 24 Dec).
+if [[ -z "${TEST_BUNDLES_PER_CORE:-}" && "$n" -gt 60 && "$n" -le 200 ]]; then jobs=2; per=$(( (n + 19) / 20 )); fi
 # A stopped run says nothing about the tests, but the shard script reads it as "red without a red file" and would start
 # every file alone (30 minutes for 625 files). This stand-in refuses that second start.
 export GUARD_KILLED=$out/killed

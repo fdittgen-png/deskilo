@@ -23,6 +23,9 @@ abstract final class ClientRecordLimits {
 
   /// The longest reason of an export.
   static const exportReason = 500;
+
+  /// The longest reason a hold is placed or released with.
+  static const holdReason = 500;
 }
 
 /// Whether a record or a note is ordinary or sensitive: a sensitive note is read only by its author, an assigned

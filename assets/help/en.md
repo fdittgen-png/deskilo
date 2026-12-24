@@ -5389,6 +5389,21 @@ Making anonymous and erasing cannot be taken back.
 
 If the answer does not arrive, the page says that it does not know the outcome. Ask again: it is the same disposal and nothing is done twice.
 
+**Keep a record: the hold**
+
+A hold keeps records from being disposed of until somebody releases it. It stands on one record, or on all client records of the business. The page lists the holds in place below the records, the one on the whole business first: who placed it, when and why, and of a record its client, kind, day and state. Whoever administers the client records sees the holds, places them and releases them; nobody else is shown one.
+
+- **Place a hold:** tap **Place a hold** at a record, or **Place a hold on all records** below the list, and write the reason. A hold on all records stops the disposal for every client while it stands, whatever is due.
+- **See why:** tap **Why it is kept** at a record a hold keeps.
+- **Release it:** tap **Release the hold** and write the reason. The release itself disposes of nothing; a record that is due and that no other hold keeps can then be chosen. If somebody else released it first, the page says so.
+
+**Name a policy for a record to review**
+
+1. At the record, tap **Name a policy**. The policies in force for records of its kind are shown, each with its months and what happens at the end.
+2. Choose one and confirm. Naming a policy disposes of nothing; from then on it says when the record is due.
+
+If somebody changed the record in the meantime, the page says so and shows it anew. If no policy fits, whoever may change the settings of the business sets one under **Retention policies**.
+
 **Good to know**
 
 - Nothing is disposed of by itself. A disposal always starts with a person on this page.
@@ -11257,6 +11272,8 @@ You want a letter that looks like yours without learning a language of markup.
 
 A document is a page made of **bands**. The *header* carries your letterhead and the recipient. The *body* carries the lines. The *continuation* strip starts on page two, and the *footer* repeats on every page with your payment terms and legal mentions. You edit them in **Design** and check them in **Preview**; **Markup** shows the same bands as text for the day you need it.
 
+The designer opens on what prints today. A document nobody has designed shows the standard design, with a line above it that says so. Your first change is added to that design and makes it your own; until then nothing is stored. A language without a design of its own shows the one of the default language in the same way, a proforma the one of the invoice. Where the standard letter prints a document, your first change replaces the letter. **Reset to default** takes your own design away again: the document goes back to the standard, a language to the default language. It asks first when there is something of your own to lose, and Undo brings it back.
+
 | Piece | What it gives you | Choose it when |
 |---|---|---|
 | Presets (**Professional**, **Classic**, **Simple**, **Detailed**, **Formal letter**) | A finished design to start from. The presets differ for invoices, proformas, statements, agreements and reminders; structural documents have one shipped layout | Always: start from **Professional** and change little |
@@ -11267,6 +11284,8 @@ A document is a page made of **bands**. The *header* carries your letterhead and
 | Design exchange | A design written to a file and read back | A person or a tool outside the app edits it |
 
 Two facts keep you from surprises. The letter standard prints a recipient in the window on the right for a French space and on the left for a German one, unless you override it. And a design that fails to render never blocks a document: the built-in layout takes over. The app says so when it was your own design, and the trace on the [Developer](app:/developer) screen gives the reason with its place in the design.
+
+**Who may design.** The owner, and everyone who holds the right **Design the documents** on the page [Roles](app:/roles). The right includes the pictures: whoever holds it adds images to the library and replaces them. **Manage the document library** is a different right: it is about the links of the document library and does not open the designer.
 
 > **Careful** The wording in a design is not legal advice. Appearance and translation alone do not establish legal compliance or satisfy an electronic-invoicing obligation. What an invoice must say is decided under [Your legal identity](help:user.money.legal.identity), and confirmed by your accountant.
 
@@ -11420,6 +11439,8 @@ Someone technical is helping you, and a design must be edited or proved outside 
 **Good to know**
 
 - The design exchange is a feature (**Export and import report designs**), under the report features of [Features](app:/features). Switch it on first.
+- A positioned layout has a file of its own: **Export XML** and **Import XML**. Without a layout of its own, a document gives its standard letter to start from. The file comes back exactly as it was written, with its loops and conditions. A layout that cannot be read is refused, and the app names the place of the fault.
+- A design file and a layout file name their language. When that is not the language on the screen, the app asks once, opens that language and imports the file there. A language the editor does not offer is refused. The design file also carries the strip at the top of page 2.
 - The tool needs the source code of the app; it is for the person who runs your installation, not for daily use.
 
 **See also:** [The report editor](help:user.money.reports.editor) · [The invoice PDF template](help:user.money.reports.invoice-template)

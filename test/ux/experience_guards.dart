@@ -344,6 +344,25 @@ List<PlaceholderDimensions> _signsIn(RenderParagraph paragraph) {
   return signs;
 }
 
+/// Where the lines of a page stand that the report designer shows as it
+/// prints. Such a line is as high as its print; picking it brings its
+/// controls, and those have the full size.
+List<Rect> _printedLines() => [
+  for (final e in find.byWidgetPredicate(_isPrintedLine).evaluate())
+    if (e.renderObject case final RenderBox box when box.hasSize)
+      MatrixUtils.transformRect(
+        box.getTransformTo(null),
+        Offset.zero & box.size,
+      ),
+];
+
+/// Whether [widget] is a line of the designer's page, by its key.
+bool _isPrintedLine(Widget widget) {
+  final key = widget is InkWell ? widget.key : null;
+  return key is ValueKey<String> &&
+      RegExp(r'^visual-[a-z]+-line-\d+$').hasMatch(key.value);
+}
+
 bool _within(Rect inner, Rect outer) =>
     inner.left >= outer.left - 0.5 &&
     inner.top >= outer.top - 0.5 &&
@@ -447,6 +466,7 @@ Set<String> deskGuardProblems(
         _within(r, v) &&
         ((r.top - v.top).abs() < 0.5 || (r.bottom - v.bottom).abs() < 0.5),
   );
+  final printed = _printedLines();
   for (final node in tappableRects(tester)) {
     if (cut(node.rect)) continue;
     // A modal's barrier takes a tap to dismiss; it is the page behind the
@@ -456,8 +476,10 @@ Set<String> deskGuardProblems(
         rows.any((r) => _within(node.rect, r));
     final minHeight = row ? deskRowMinHeight : 48;
     final minWidth = row ? 0 : 48;
-    if (node.rect.width < minWidth - 0.5 ||
-        node.rect.height < minHeight - 0.5) {
+    // As small as it prints is right for a line of the page, and only for it.
+    if (!printed.any((r) => _within(node.rect, r)) &&
+        (node.rect.width < minWidth - 0.5 ||
+            node.rect.height < minHeight - 0.5)) {
       problems.add(row ? 'row under 36 px' : 'target under 48 dp');
       note('target ${node.rect.size} at ${node.rect.topLeft}: ${node.label}');
     }
