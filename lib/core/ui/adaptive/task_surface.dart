@@ -28,6 +28,7 @@
 // business would be the loss.
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' show SemanticsHitTestBehavior, SemanticsRole;
 
 import 'package:flutter/material.dart';
 
@@ -60,7 +61,7 @@ abstract final class TaskSurfaceMetrics {
   static const double dialogMaxWidth = KitMetrics.taskDialogMaxWidth;
 
   /// The width of the side panel at the desk.
-  static const double sidePanelWidth = 480;
+  static const double sidePanelWidth = KitMetrics.taskPanelWidth;
 
   /// The widest dialog of a form with a table of lines.
   static const double wideDialogMaxWidth = 960;
@@ -340,6 +341,16 @@ class _TaskPresenterState extends State<_TaskPresenter> {
   Animation<double> get _curve =>
       CurvedAnimation(parent: _route.animation!, curve: Curves.easeOutCubic);
 
+  /// Makes [surface] a window for a screen reader too, as [AppDialog] is one by itself: it says "dialog", each text in
+  /// it keeps a node of its own, and a press between them does not reach the barrier, which would close the task.
+  Widget _heard(Widget surface) => Semantics(
+    role: SemanticsRole.dialog,
+    container: true,
+    explicitChildNodes: true,
+    hitTestBehavior: SemanticsHitTestBehavior.opaque,
+    child: surface,
+  );
+
   Widget _sheet(Widget body) => Align(
     alignment: Alignment.bottomCenter,
     child: SlideTransition(
@@ -347,12 +358,14 @@ class _TaskPresenterState extends State<_TaskPresenter> {
         begin: const Offset(0, 1),
         end: Offset.zero,
       ).animate(_route.animation!),
-      child: BottomSheet(
-        key: const ValueKey('task-sheet'),
-        animationController: _route.sheetController,
-        showDragHandle: true,
-        onClosing: _sheetClosing,
-        builder: (_) => body,
+      child: _heard(
+        BottomSheet(
+          key: const ValueKey('task-sheet'),
+          animationController: _route.sheetController,
+          showDragHandle: true,
+          onClosing: _sheetClosing,
+          builder: (_) => body,
+        ),
       ),
     ),
   );
@@ -374,9 +387,11 @@ class _TaskPresenterState extends State<_TaskPresenter> {
   Widget _page(Widget body) => FadeTransition(
     opacity: _curve,
     child: SizedBox.expand(
-      child: Material(
-        key: const ValueKey('task-page'),
-        child: SafeArea(bottom: false, child: TaskFills(child: body)),
+      child: _heard(
+        Material(
+          key: const ValueKey('task-page'),
+          child: SafeArea(bottom: false, child: TaskFills(child: body)),
+        ),
       ),
     ),
   );
@@ -393,13 +408,15 @@ class _TaskPresenterState extends State<_TaskPresenter> {
         child: SizedBox(
           width: width,
           height: double.infinity,
-          child: Material(
-            key: const ValueKey('task-side-panel'),
-            elevation: TaskSurfaceMetrics.sidePanelElevation,
-            child: SafeArea(
-              left: false,
-              right: false,
-              child: Align(alignment: Alignment.topCenter, child: body),
+          child: _heard(
+            Material(
+              key: const ValueKey('task-side-panel'),
+              elevation: TaskSurfaceMetrics.sidePanelElevation,
+              child: SafeArea(
+                left: false,
+                right: false,
+                child: Align(alignment: Alignment.topCenter, child: body),
+              ),
             ),
           ),
         ),

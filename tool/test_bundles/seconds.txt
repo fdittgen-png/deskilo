@@ -371,8 +371,9 @@
 7 test/ux/demo_studio_planner_walk_test.dart
 24 test/ux/demo_trade_cities_journey_test.dart
 19 test/ux/demo_while_signed_in_test.dart
-140 test/ux/desk_calendar_guards_test.dart
-158 test/ux/desk_calendar_month_guards_test.dart
+102 test/ux/desk_calendar_guards_test.dart
+105 test/ux/desk_calendar_month_guards_test.dart
+91 test/ux/desk_calendar_week_guards_test.dart
 8 test/ux/desk_guard_master_lists_test.dart
 28 test/ux/desk_guard_money_pages_10_test.dart
 26 test/ux/desk_guard_money_pages_11_test.dart

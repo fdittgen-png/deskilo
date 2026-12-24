@@ -11,15 +11,15 @@ import '../trace/refusal_action.dart';
 import 'adaptive/window_class.dart';
 import 'app_durations.dart';
 import 'kit/bottom_action_bar.dart' show BottomActionBarInset;
+import 'kit/kit_metrics.dart';
 
-/// The colours of a notice, the marks before and after its message, and its
-/// width where it does not take the window's; without one, a notice has the
-/// theme's default look.
+/// The colours of a notice, the mark before its message, and its width where
+/// it does not take the window's; without one, a notice has the theme's
+/// default look.
 typedef _Look = ({
   Color background,
   Color foreground,
   Widget? leading,
-  Widget? trailing,
   double? width,
 });
 
@@ -73,11 +73,10 @@ abstract final class AppSnack {
         background: scheme.error,
         foreground: scheme.onError,
         leading: null,
-        trailing: null,
         width: null,
       ),
       replace: replace,
-      action: action,
+      actions: [?action],
       wayOut: wayOut,
     );
   }
@@ -91,8 +90,8 @@ abstract final class AppSnack {
     bool replace = false,
     /// #1012 — a follow-up the notice offers ("Share" on a saved export).
     SnackBarAction? action,
-    /// #3613 — a second follow-up beside the message ("Show in folder"
-    /// next to "Open"): a snackbar has one action slot.
+    /// #3613 — a second follow-up ("Show in folder" before "Open"): a
+    /// snackbar has one action slot, so the notice places both itself.
     SnackBarAction? secondaryAction,
     /// On a wide window no wider than a sentence needs, for a page that is
     /// itself under a bar across the window (the Demo).
@@ -107,11 +106,10 @@ abstract final class AppSnack {
         background: AppStatusColors.successOf(brightness),
         foreground: foreground,
         leading: _ScaleInCheck(color: foreground),
-        trailing: secondaryAction,
         width: narrow ? _narrowOn(context) : null,
       ),
       replace: replace,
-      action: action,
+      actions: [?secondaryAction, ?action],
     );
   }
 
@@ -126,7 +124,7 @@ abstract final class AppSnack {
     SnackBarAction? action,
     RefusalAction? wayOut,
   }) {
-    _show(context, text, replace: replace, action: action, wayOut: wayOut);
+    _show(context, text, replace: replace, actions: [?action], wayOut: wayOut);
   }
 
   /// Takes away what stands on the page of [context] and what still waits
@@ -134,15 +132,16 @@ abstract final class AppSnack {
   static void clear(BuildContext context) =>
       ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
 
+  /// Shows [text] with [actions], in the order they stand, or with [wayOut].
   static void _show(
     BuildContext context,
     String text, {
     _Look? look,
     required bool replace,
-    SnackBarAction? action,
+    List<SnackBarAction> actions = const [],
     RefusalAction? wayOut,
   }) {
-    assert(action == null || wayOut == null, 'a notice has one button');
+    assert(actions.isEmpty || wayOut == null, 'a way out is the only button of its notice');
     final messenger = ScaffoldMessenger.of(context);
     // `replace` keeps the pre-#209 `clearSnackBars` pattern of rapid-fire
     // sites (seat taps, placement refusals): the newest message wins
@@ -154,21 +153,17 @@ abstract final class AppSnack {
     // assistive technology on it never timed out: every notice closes by
     // itself; with a screen reader it stays longer and shows a close. Only a
     // refusal with its way out persists: there is something left to do.
-    final assisted = action != null && MediaQuery.accessibleNavigationOf(context);
+    final assisted = actions.isNotEmpty && MediaQuery.accessibleNavigationOf(context);
     final waits = wayOut != null;
-    final button = waits ? _button(context, wayOut, look?.foreground) : action;
-    // On a phone the button of a waiting notice is part of what it says, under
-    // the sentence: the bar's own row below its content cannot wrap long words
-    // at a large text size.
-    final under = waits && !WindowClass.of(context).atLeast(WindowClass.medium);
+    final said = _content(text, look);
+    // what the bar's one slot cannot hold, or cannot wrap, stands with the sentence
+    final buttons = waits ? [_button(context, wayOut, look?.foreground)] : [if (actions.length > 1) ...actions];
     final shown = messenger.showSnackBar(
       SnackBar(
         persist: waits,
         duration: assisted ? AppDurations.assistedNotice : AppDurations.notice,
         showCloseIcon: assisted || waits,
         closeIconColor: waits ? look?.foreground : null,
-        // beside the sentence, whatever the length of the words
-        actionOverflowThreshold: waits ? 1 : null,
         behavior: SnackBarBehavior.floating,
         // #4646 -- above a page's action bar, never over the buttons it reports on
         margin: switch (BottomActionBarInset.height.value) {
@@ -177,25 +172,21 @@ abstract final class AppSnack {
         },
         width: look?.width,
         backgroundColor: look?.background,
-        action: under ? null : button,
-        content: under ? _stacked(_content(text, look), button!) : _content(text, look),
+        action: buttons.isEmpty ? actions.firstOrNull : null,
+        content: buttons.isEmpty ? said : _WithButtons(said, buttons),
       ),
     );
     if (waits) _hold(messenger, shown);
   }
 
-  /// The message with what [look] puts before and after it. The message stays
-  /// a plain [Text] — tests assert on the exact text.
+  /// The message with what [look] puts before it. The message stays a plain
+  /// [Text] — tests assert on the exact text.
   static Widget _content(String text, _Look? look) {
     if (look == null) return Text(text);
     final message = Text(text, style: TextStyle(color: look.foreground));
-    final (:leading, :trailing, background: _, foreground: _, width: _) = look;
-    if (leading == null && trailing == null) return message;
-    return Row(children: [
-      if (leading != null) ...[leading, const SizedBox(width: 12)],
-      Expanded(child: message),
-      ?trailing,
-    ]);
+    final leading = look.leading;
+    if (leading == null) return message;
+    return Row(children: [leading, const SizedBox(width: 12), Expanded(child: message)]);
   }
 
   /// Notes that [shown] waits for the person, until it is closed.
@@ -208,16 +199,6 @@ abstract final class AppSnack {
       if (identical(_waiting[messenger], shown)) _waiting[messenger] = null;
     }));
   }
-
-  /// [message] with [button] under it, at the end of the line.
-  static Widget _stacked(Widget message, Widget button) => Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      message,
-      Align(alignment: AlignmentDirectional.centerEnd, child: button),
-    ],
-  );
 
   /// The button of [wayOut]. The router is taken now: the notice may outlive
   /// the sheet that raised it, whose context then leads nowhere.
@@ -238,6 +219,35 @@ abstract final class AppSnack {
       },
     );
   }
+}
+
+/// What a notice says, with its buttons: beside the sentence in a notice across a wide window, under it on a phone and in
+/// the narrower notice of the desk. They are part of the content, because the bar itself holds one button only and cannot
+/// wrap its long words at a large text size.
+class _WithButtons extends StatelessWidget {
+  const _WithButtons(this.message, this.buttons);
+
+  final Widget message;
+  final List<Widget> buttons;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, room) {
+      // content-fit: below the width of a dialog long buttons leave the sentence too short a line
+      if (room.maxWidth > KitMetrics.taskDialogMaxWidth) return Row(children: [Expanded(child: message), ...buttons]);
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          message,
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: OverflowBar(overflowAlignment: OverflowBarAlignment.end, children: buttons),
+          ),
+        ],
+      );
+    },
+  );
 }
 
 /// The success check, scaling in with a slight overshoot (#611). A
