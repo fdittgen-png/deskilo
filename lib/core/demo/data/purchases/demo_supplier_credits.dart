@@ -1,0 +1,263 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// A supplier's credit note in the Demo, as the server applies it: up to what remains it settles the bill it names, the
+// supplier owes the rest, and that settles a later bill. What is left of it is always worked out from its uses.
+import 'dart:math' show max, min;
+
+import '../../../codes/dk_code.dart';
+import '../book_profile_repository.dart' show demoDayOf;
+import 'demo_purchase_book.dart';
+import 'demo_purchase_rules.dart';
+import 'demo_purchase_tax.dart';
+import 'demo_purchase_variance.dart';
+import 'demo_purchases_domain.dart';
+
+/// What the applied credit note [note] did, as the server's `purchase_credit_note_json` says it; null for a note not
+/// applied and for any other document.
+SupplierCredit? demoCreditOf(DemoPurchaseBook b, PurchaseDetail note) {
+  final s = note.summary;
+  if (s.kind != PurchaseKind.creditNote || s.state != PurchaseState.approved) return null;
+  final owed = b.owedCredits.where((c) => c.noteId == s.id).firstOrNull;
+  final settled = [
+    for (final r in b.payables)
+      for (final a in r.obligation.allocations) (row: r, part: a),
+  ];
+  final uses = [
+    for (final (:row, :part) in settled)
+      if (owed != null && part.supplierCreditId == owed.id && !part.isReversal && !part.reversed)
+        SupplierCreditUse(
+          allocationId: part.id,
+          obligationId: row.obligation.id,
+          purchaseId: row.purchase.id,
+          reference: row.purchase.reference,
+          amountCents: part.amountCents,
+          usedOn: part.paidOn,
+        ),
+  ];
+  return SupplierCredit(
+    purchaseId: s.id,
+    reference: s.reference,
+    billId: note.originalDocumentId,
+    currency: s.currency.isEmpty ? b.functionalCurrency : s.currency,
+    appliedCents: settled
+        .where((e) => e.part.id == demoCreditAllocationId(s.id))
+        .fold(0, (sum, e) => sum + e.part.amountCents),
+    creditId: owed?.id,
+    owedCents: owed?.amountCents ?? 0,
+    leftCents: uses.fold(owed?.amountCents ?? 0, (left, u) => left - u.amountCents),
+    uses: uses,
+    supplierId: s.supplierId,
+    supplierName: note.supplierName,
+  );
+}
+
+/// The payable [o] as it is read: with the credit notes applied to its bill.
+PurchaseObligation demoAsRead(DemoPurchaseBook b, PurchaseObligation o) => o.creditorKind != CreditorKind.supplier
+    ? o
+    : demoWithNotes(o, [for (final n in demoNotesOf(b, o.purchaseId)) ?demoCreditOf(b, n)]);
+
+/// Applies the notes and uses what the suppliers owe. The checks stand in the order of the server's functions
+/// `apply_supplier_credit_note_v1` and `use_supplier_credit_v1`, with their codes and details.
+class DemoSupplierCredits {
+  DemoSupplierCredits(this._b);
+
+  final DemoPurchaseVariance _b;
+
+  String _currency(String currency) => currency.isEmpty ? _b.functionalCurrency : currency;
+
+  /// The draft credit note [purchaseId] at [revision], refused when it is anything else. Asked before the rule on one's
+  /// own decisions, as on the server.
+  PurchaseDetail draftNote(String purchaseId, int revision) {
+    final i = _b.doc(purchaseId);
+    if (i < 0) throw demoFieldRefused('purchase', 'unknown', 'unknown purchase');
+    final d = _b.held[i];
+    if (d.summary.kind != PurchaseKind.creditNote) {
+      throw demoFieldRefused('kind', 'not_a_credit_note', 'only a credit note is applied to a bill');
+    }
+    if (d.summary.state != PurchaseState.draft) {
+      throw demoRefused(DkCode.dkd01, 'this credit note is already decided');
+    }
+    if (d.revision != revision) throw demoRefused(DkCode.dk409, 'stale revision', {'revision': d.revision});
+    return d;
+  }
+
+  /// The index of the payable of the bill that [note] names, refused when the two do not belong together.
+  int _payableOf(PurchaseDetail note) {
+    final billId = note.originalDocumentId;
+    if (billId == null) {
+      throw demoFieldRefused('original_document_id', 'missing', 'name the bill this credit note reverses');
+    }
+    final supplier = note.summary.supplierId;
+    if (supplier == null) throw demoFieldRefused('supplier_id', 'missing', 'a credit note needs its supplier');
+    final at = _b.doc(billId);
+    final bill = at < 0 ? null : _b.held[at].summary;
+    if (bill == null || bill.kind != PurchaseKind.bill || bill.state != PurchaseState.approved) {
+      throw demoRefused(DkCode.dkd01, 'the bill must be approved first');
+    }
+    final p = _b.payables.indexWhere(
+      (r) => r.obligation.purchaseId == billId && r.obligation.creditorKind == CreditorKind.supplier,
+    );
+    final o = p < 0 ? null : _b.payables[p].obligation;
+    // a bill handed over approved may name its supplier on the payable only
+    if ((bill.supplierId ?? o?.creditorId) != supplier) {
+      throw demoFieldRefused('supplier_id', 'not_the_bills', 'the credit note and its bill have the same supplier');
+    }
+    if (_currency(bill.currency) != _currency(note.summary.currency)) {
+      throw demoFieldRefused('currency', 'not_the_bills', 'the credit note is in the currency of its bill');
+    }
+    if (o == null) throw demoFieldRefused('original_document_id', 'no_payable', 'the bill has no payable');
+    if (o.state == ObligationState.cancelled) {
+      throw demoRefused(DkCode.dkd01, 'this payable is not open', {'state': o.state.name});
+    }
+    return p;
+  }
+
+  /// Applies the draft note [purchaseId]: what remains of its bill is settled, the supplier owes the rest, and a hold
+  /// for a variance ends when the bill less its notes agrees with the accepted goods.
+  PurchaseState apply(String purchaseId, int revision, String requestId) {
+    final note = draftNote(purchaseId, revision);
+    final p = _payableOf(note);
+    final o = _b.payables[p].obligation;
+    final cents = note.grossCents;
+    if (cents <= 0) throw demoFieldRefused('lines', 'missing', 'a credit note needs an amount');
+    demoRefuseTaxOffRate(note);
+    final left = demoNotesOf(_b, o.purchaseId).fold(o.amountCents, (rest, n) => rest - n.grossCents);
+    if (cents > left) {
+      throw demoFieldRefused(
+        'lines',
+        'too_much',
+        'the credit note is larger than its bill, with the notes before it',
+        {'left_cents': left},
+      );
+    }
+    final settles = min(cents, max(o.remainingCents, 0));
+    final today = demoDayOf(_b.clock());
+    final applied = demoInState(note, PurchaseState.approved);
+    _b.held[_b.doc(purchaseId)] = applied;
+    _b.approvedOn[purchaseId] = today;
+    if (cents > settles) {
+      _b.owedCredits.add((id: 'demo-owed-$purchaseId', noteId: purchaseId, amountCents: cents - settles, day: today));
+    }
+    final ended = _settleBill(p, o, applied, settles, today);
+    _b.requests[requestId] = purchaseId;
+    if (ended) {
+      _b.onHoldEnded?.call(_b.actor(), {
+        'purchase_id': o.purchaseId,
+        'reference': _b.payables[p].purchase.reference,
+        'credit_id': purchaseId,
+        'credit_reference': note.summary.reference,
+        'amount_cents': cents,
+        'currency': _currency(note.summary.currency),
+      });
+    }
+    return PurchaseState.approved;
+  }
+
+  /// Settles [cents] of the payable [o], held at [p], by [note] and compares a bill held for a variance again; answers
+  /// whether its hold ended. The note already counts as applied, so the comparison sees it.
+  bool _settleBill(int p, PurchaseObligation o, PurchaseDetail note, int cents, DateTime day) {
+    final compared = o.releasable ? _b.varianceOf(o.purchaseId) : null;
+    final ended = compared?.agrees ?? false;
+    _b.store(
+      p,
+      demoRestate(
+        o,
+        paid: o.paidCents + cents,
+        allocations: [
+          ...o.allocations,
+          if (cents > 0)
+            SettlementAllocation(
+              id: demoCreditAllocationId(note.summary.id),
+              isReversal: false,
+              isCredit: true,
+              amountCents: cents,
+              method: 'credit',
+              reference: note.summary.reference,
+              paidOn: day,
+            ),
+        ],
+        state: ended ? ObligationState.open : null,
+        hold: compared == null
+            ? null
+            : ObligationHold(reason: o.hold.reason, expectedCents: compared.expectedCents),
+      ),
+    );
+    return ended;
+  }
+
+  /// The payable [command] settles, refused when the credit or the payable cannot be used together. Asked before the
+  /// rule on who pays a bill they approved, as on the server.
+  PurchaseObligation usablePayable(SupplierCreditCommand command) {
+    final credit = _owed(command.creditId);
+    if (credit == null) throw demoFieldRefused('credit', 'unknown', 'unknown supplier credit');
+    final i = _b.row(command.obligationId);
+    if (i < 0) throw demoFieldRefused('obligation', 'unknown', 'unknown obligation');
+    final o = _b.payables[i].obligation;
+    if (o.creditorKind != CreditorKind.supplier || o.creditorId != credit.supplierId) {
+      throw demoFieldRefused('obligation', 'another_supplier', 'the credit is used for a bill of the same supplier');
+    }
+    if (_currency(o.currency) != credit.currency) {
+      throw demoFieldRefused('currency', 'not_the_credits', 'the credit is used for a bill in its currency');
+    }
+    if (o.state == ObligationState.held) {
+      throw demoRefused(
+        DkCode.dkx10,
+        'this payable is held until a person who approves expenses releases it',
+        {'obligation_id': o.id, 'hold_reason': o.hold.reason},
+      );
+    }
+    if (o.state != ObligationState.open) {
+      throw demoRefused(DkCode.dkd01, 'this payable is not open', {'state': o.state.name});
+    }
+    return o;
+  }
+
+  /// What the supplier owes as [creditId], or null.
+  SupplierCredit? _owed(String creditId) => list().where((c) => c.creditId == creditId).firstOrNull;
+
+  /// Settles the part of a later bill that [command] names with what the supplier owes.
+  PurchaseObligation use(SupplierCreditCommand command) {
+    final o = usablePayable(command);
+    final credit = _owed(command.creditId)!;
+    final cents = command.amountCents;
+    if (o.revision != command.revision) throw demoRefused(DkCode.dk409, 'stale revision', {'revision': o.revision});
+    if (cents <= 0) throw demoFieldRefused('amount', 'not_positive', 'the amount must be positive');
+    if (cents > credit.leftCents) {
+      throw demoFieldRefused('amount', 'above_credit', 'the amount exceeds what is left of the credit', {
+        'left_cents': credit.leftCents,
+      });
+    }
+    if (cents > o.remainingCents) {
+      throw demoFieldRefused('amount', 'above_remaining', 'the amount exceeds what remains of the payable', {
+        'remaining_cents': o.remainingCents,
+      });
+    }
+    final next = demoRestate(
+      o,
+      paid: o.paidCents + cents,
+      allocations: [
+        ...o.allocations,
+        SettlementAllocation(
+          id: 'demo-credit-use-${o.id}-${o.allocations.length + 1}',
+          isReversal: false,
+          isCredit: true,
+          amountCents: cents,
+          method: 'credit',
+          reference: credit.reference,
+          paidOn: demoDayOf(_b.clock()),
+          supplierCreditId: command.creditId,
+        ),
+      ],
+    );
+    _b.store(_b.row(o.id), next);
+    return _b.settled[command.requestId] = next;
+  }
+
+  /// What the suppliers owe: what is not used up first, the newest first.
+  List<SupplierCredit> list() {
+    final all = [
+      for (final c in _b.owedCredits.reversed) ?demoCreditOf(_b, _b.held[_b.doc(c.noteId)]),
+    ];
+    return [...all.where((c) => c.leftCents != 0), ...all.where((c) => c.leftCents == 0)];
+  }
+}

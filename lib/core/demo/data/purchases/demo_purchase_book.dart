@@ -11,6 +11,17 @@ import 'demo_purchases_domain.dart';
 /// never renamed) and whether it is retired.
 typedef DemoCategory = ({String id, String code, String filed, bool retired});
 
+/// What a supplier owes for the part of the credit note [noteId] its bill could not take, since [day].
+typedef DemoOwedCredit = ({String id, String noteId, int amountCents, DateTime day});
+
+/// The credit notes applied to the bill [billId] in [b].
+Iterable<PurchaseDetail> demoNotesOf(DemoPurchaseBook b, String billId) => b.held.where(
+  (d) =>
+      d.originalDocumentId == billId &&
+      d.summary.kind == PurchaseKind.creditNote &&
+      d.summary.state == PurchaseState.approved,
+);
+
 /// The state of the Demo's purchases, shared by the units that read and write it; `FakePurchaseRepository` extends
 /// it, and the Demo's overrides wire into it what the space's other stores know.
 abstract class DemoPurchaseBook {
@@ -60,6 +71,10 @@ abstract class DemoPurchaseBook {
   /// Told when an offset settles an invoice: the demo's then stands paid.
   void Function(String invoiceId, int cents)? onOffset;
 
+  /// Told when a credit note ended the hold on its bill, with what the server's event says: the bill, the note and its
+  /// amount.
+  void Function(String actorId, Map<String, Object?> payload)? onHoldEnded;
+
   /// The VAT rate of each claim's receipt (the demo states what the server would have read from the lines).
   final Map<String, double> claimRates = {};
 
@@ -69,6 +84,9 @@ abstract class DemoPurchaseBook {
   /// The claims the demo shows; the server derives them from approved receipts, the demo only keeps what a test or a
   /// scenario hands it.
   final List<PayableRow> payables = [];
+
+  /// What the suppliers owe, in the order the notes were applied. What was used of it stands in the allocations.
+  final List<DemoOwedCredit> owedCredits = [];
 
   /// The purchase each document request answered.
   final Map<String, String> requests = {};

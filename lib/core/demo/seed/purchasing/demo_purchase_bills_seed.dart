@@ -92,6 +92,7 @@ void _seedCaptured(FakePurchaseRepository purchases, _Days d) {
         _draft,
         demoMeta('NC-AV-12', today, supplier: cleaning),
         [demoBought(1, 'Cleaning, missed visit', 2400, 20)],
+        originalDocumentId: 'demo-bill-cleaning',
       ),
     )
     ..add(

@@ -6,6 +6,7 @@ import 'purchase_booking.dart';
 import 'purchase_draft.dart';
 import 'purchase_line.dart';
 import 'purchase_obligation.dart';
+import 'supplier_credit.dart';
 
 export 'document_exchange_rate.dart';
 export 'own_decision.dart';
@@ -15,6 +16,7 @@ export 'purchase_draft.dart';
 export 'purchase_line.dart';
 export 'purchase_match.dart';
 export 'purchase_obligation.dart';
+export 'supplier_credit.dart';
 
 /// The permission that captures supplier bills; pinned to
 /// `WorkspacePermission.managePurchases.wireName` by test, so the money
@@ -223,11 +225,14 @@ class PurchaseDetail {
     this.supplierNumber,
     this.dueOn,
     this.booking = const PurchaseBooking(),
+    this.originalDocumentId,
+    this.credit,
   });
 
   factory PurchaseDetail.fromJson(Object? raw) {
     final r = JsonReader.of(raw, context: 'purchase detail');
     final supplier = r.objectOrNull('supplier');
+    final credit = r.objectOrNull('credit') == null ? null : SupplierCredit.fromJson(r.raw('credit'));
     return PurchaseDetail(
       summary: PurchaseSummary.fromRow(raw),
       revision: r.integer('revision'),
@@ -240,6 +245,8 @@ class PurchaseDetail {
       supplierNumber: supplier?.stringOrNull('supplier_number'),
       dueOn: DateTime.tryParse(r.stringOr('due_on')),
       booking: PurchaseBooking.fromJson(raw),
+      originalDocumentId: credit?.billId,
+      credit: credit,
     );
   }
 
@@ -253,6 +260,12 @@ class PurchaseDetail {
   final String? supplierName;
   final String? supplierNumber;
   final DateTime? dueOn;
+
+  /// The bill a credit note was written for. For a document read from the server it is known once the note was applied.
+  final String? originalDocumentId;
+
+  /// What an applied credit note did; null for every other document and from a server that does not say.
+  final SupplierCredit? credit;
 
   /// What the books take from the document beside its lines.
   final PurchaseBooking booking;
@@ -355,14 +368,23 @@ abstract interface class PurchaseRepository {
     required String requestId,
   });
 
-  /// Applies a drafted credit note to the payable of the bill it reverses
-  /// (another person than the one who captured it). Returns the new state.
+  /// Applies a drafted credit note to the bill it names (another person than
+  /// the one who captured it), also when that bill is held or paid: what is
+  /// above the rest of the bill is owed by the supplier. Returns the new state.
   Future<PurchaseState> applyCreditNote(
     String workspaceId,
     String purchaseId,
     int revision,
     String requestId,
   );
+
+  /// Settles a part of an open payable with what its supplier owes, and
+  /// returns the payable as it now stands. [reverseAllocation] gives it back.
+  Future<PurchaseObligation> useSupplierCredit(String workspaceId, SupplierCreditCommand command);
+
+  /// What the suppliers owe the business: what is not used up first, the
+  /// newest first.
+  Future<List<SupplierCredit>> fetchSupplierCredits(String workspaceId);
 
   /// Settles (all or part of) one open invoice of the claimant from their
   /// claim. Returns the claim as it now stands.
