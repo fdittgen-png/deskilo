@@ -59,6 +59,21 @@ void main() {
     expect((removed, previewed), (1, 1));
   });
 
+  testWidgets('a layout of the default language is named as such and cannot be removed here', (tester) async {
+    await tester.pumpWidget(_wrap(ReportLayoutPanel(
+      hasLayout: true,
+      inherited: true,
+      onExport: () {},
+      onImport: () {},
+      onRemove: () => fail('it belongs to another language'),
+      onPreview: () {},
+    )));
+    expect(find.text('Layout active'), findsOneWidget);
+    expect(find.byKey(const ValueKey('report-layout-inherited')), findsOneWidget);
+    expect(find.byKey(const ValueKey('report-layout-remove')), findsNothing);
+    expect(find.byKey(const ValueKey('report-layout-preview')), findsOneWidget);
+  });
+
   testWidgets('busy disables every action so a save in flight cannot race '
       'an import', (tester) async {
     await tester.pumpWidget(_wrap(ReportLayoutPanel(

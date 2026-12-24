@@ -43962,10 +43962,28 @@ class AppLocalizationsDe extends AppLocalizations {
       'Layout importiert. Zum Behalten speichern.';
 
   @override
+  String get reportLayoutInherited =>
+      'Diese Sprache hat kein eigenes Layout: Gedruckt wird das Layout der Standardsprache.';
+
+  @override
   String get reportLayoutPreview => 'Seitenvorschau';
 
   @override
   String get reportLayoutRemove => 'Layout entfernen (Bänder)';
+
+  @override
+  String get reportLayoutRemoveBody =>
+      'Dieses Dokument wird dann ohne dieses Layout gedruckt. Rückgängig holt es zurück.';
+
+  @override
+  String get reportLayoutRemoveConfirm => 'Entfernen';
+
+  @override
+  String get reportLayoutRemoveTitle => 'Layout entfernen?';
+
+  @override
+  String get reportLayoutReplaceBody =>
+      'Das Layout dieses Dokuments wird ersetzt. Rückgängig holt es zurück.';
 
   @override
   String get reportLayoutSubtitle =>

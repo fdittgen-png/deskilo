@@ -44006,10 +44006,28 @@ class AppLocalizationsFr extends AppLocalizations {
       'Maquette importée. Enregistrez pour la conserver.';
 
   @override
+  String get reportLayoutInherited =>
+      'Cette langue n’a pas de maquette propre : la maquette de la langue par défaut est imprimée.';
+
+  @override
   String get reportLayoutPreview => 'Aperçu de la page';
 
   @override
   String get reportLayoutRemove => 'Supprimer la maquette (bandes)';
+
+  @override
+  String get reportLayoutRemoveBody =>
+      'Ce document sera alors imprimé sans cette maquette. Annuler la restaure.';
+
+  @override
+  String get reportLayoutRemoveConfirm => 'Supprimer';
+
+  @override
+  String get reportLayoutRemoveTitle => 'Supprimer la maquette ?';
+
+  @override
+  String get reportLayoutReplaceBody =>
+      'La maquette de ce document est remplacée. Annuler la restaure.';
 
   @override
   String get reportLayoutSubtitle =>

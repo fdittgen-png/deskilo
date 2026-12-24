@@ -9,17 +9,23 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/open_modal.dart';
 
 /// Presets, a reset and an imported design REPLACE a document's bands:
-/// true when the person agrees.
-Future<bool> confirmReportReplace(BuildContext context) async {
+/// true when the person agrees. For anything else that is replaced or
+/// removed [title], [body] and [action] (the button) say what it is.
+Future<bool> confirmReportReplace(
+  BuildContext context, {
+  String? title,
+  String? body,
+  String? action,
+}) async {
   final l10n = context.l10n;
   final ok = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(
-        l10n.reportDesignerReplaceTitle,
+        title ?? l10n.reportDesignerReplaceTitle,
       ),
       content: Text(
-        l10n.reportDesignerReplaceBody,
+        body ?? l10n.reportDesignerReplaceBody,
       ),
       actions: [
         TextButton(
@@ -30,7 +36,7 @@ Future<bool> confirmReportReplace(BuildContext context) async {
         FilledButton(
           key: const ValueKey('report-designer-replace-confirm'),
           onPressed: () => Navigator.of(context).pop(true),
-          child: Text(l10n.reportDesignerReplace),
+          child: Text(action ?? l10n.reportDesignerReplace),
         ),
       ],
     ),

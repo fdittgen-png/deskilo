@@ -129,5 +129,25 @@
         "type": "String"
       }
     }
+  },
+  "reportLayoutInherited": "Cette langue n’a pas de maquette propre : la maquette de la langue par défaut est imprimée.",
+  "@reportLayoutInherited": {
+    "description": "Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed"
+  },
+  "reportLayoutReplaceBody": "La maquette de ce document est remplacée. Annuler la restaure.",
+  "@reportLayoutReplaceBody": {
+    "description": "Question before an imported layout replaces the one that stands there"
+  },
+  "reportLayoutRemoveTitle": "Supprimer la maquette ?",
+  "@reportLayoutRemoveTitle": {
+    "description": "Title of the question before a layout is removed"
+  },
+  "reportLayoutRemoveBody": "Ce document sera alors imprimé sans cette maquette. Annuler la restaure.",
+  "@reportLayoutRemoveBody": {
+    "description": "Question before a layout is removed: what happens then"
+  },
+  "reportLayoutRemoveConfirm": "Supprimer",
+  "@reportLayoutRemoveConfirm": {
+    "description": "Button of the question before a layout is removed"
   }
 }

@@ -23,10 +23,15 @@ class ReportLayoutPanel extends StatelessWidget {
     required this.onRemove,
     this.onPreview,
     this.busy = false,
+    this.inherited = false,
   });
 
   /// Whether this kind is currently drawn by a positioned layout.
   final bool hasLayout;
+
+  /// Whether that layout is the one of the default language, because the language that is edited has none of its own. There
+  /// is nothing to remove here then, and the panel says whose layout it is.
+  final bool inherited;
 
   /// Null for a document that has neither a layout nor a standard letter: there is no file to give, so no button.
   final VoidCallback? onExport;
@@ -77,6 +82,14 @@ class ReportLayoutPanel extends StatelessWidget {
                 style: theme.textTheme.bodySmall,
               ),
             ),
+            if (inherited) ...[
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                key: const ValueKey('report-layout-inherited'),
+                l10n.reportLayoutInherited,
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
             const SizedBox(height: AppSpacing.sm),
             Wrap(
               spacing: AppSpacing.sm,
@@ -102,7 +115,7 @@ class ReportLayoutPanel extends StatelessWidget {
                     icon: const Icon(Icons.preview_outlined),
                     label: Text(l10n.reportLayoutPreview),
                   ),
-                if (hasLayout)
+                if (hasLayout && !inherited)
                   TextButton.icon(
                     key: const ValueKey('report-layout-remove'),
                     onPressed: busy ? null : onRemove,

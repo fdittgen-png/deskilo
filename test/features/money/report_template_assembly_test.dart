@@ -96,6 +96,26 @@ void main() {
     expect(saved.translations['de']?.hasBands, isFalse);
   });
 
+  test('a layout belongs to the language it was edited in', () {
+    final saved = assembleReportTemplate(
+      stored: _stored,
+      drafts: const {},
+      layoutDrafts: const {'fr|statement': '<report-layout margin="1mm"/>', 'es|invoice': _layout},
+      reminderLevels: 0,
+    );
+    expect(saved.layouts, _stored.layouts);
+    expect(saved.forLocale('fr').layoutFor('statement'), '<report-layout margin="1mm"/>');
+    expect(saved.translations['fr']?.header, 'FR-H');
+    expect(saved.forLocale('es').layoutFor('invoice'), _layout, reason: 'nothing else of the language was touched');
+    final removed = assembleReportTemplate(
+      stored: saved,
+      drafts: const {},
+      layoutDrafts: const {'fr|statement': ''},
+      reminderLevels: 0,
+    );
+    expect(removed.forLocale('fr').layoutFor('statement'), _layout, reason: 'it prints the base again');
+  });
+
   test('a draft that brings its own continuation keeps it', () {
     final saved = assembleReportTemplate(
       stored: _stored,

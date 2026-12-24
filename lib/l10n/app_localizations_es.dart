@@ -43810,10 +43810,28 @@ class AppLocalizationsEs extends AppLocalizations {
       'Maqueta importada. Guarde para conservarla.';
 
   @override
+  String get reportLayoutInherited =>
+      'Este idioma no tiene maqueta propia: se imprime la maqueta del idioma predeterminado.';
+
+  @override
   String get reportLayoutPreview => 'Vista de página';
 
   @override
   String get reportLayoutRemove => 'Quitar la maqueta (bandas)';
+
+  @override
+  String get reportLayoutRemoveBody =>
+      'Este documento se imprimirá entonces sin esta maqueta. Deshacer la recupera.';
+
+  @override
+  String get reportLayoutRemoveConfirm => 'Quitar';
+
+  @override
+  String get reportLayoutRemoveTitle => '¿Quitar la maqueta?';
+
+  @override
+  String get reportLayoutReplaceBody =>
+      'La maqueta de este documento se reemplaza. Deshacer la recupera.';
 
   @override
   String get reportLayoutSubtitle =>

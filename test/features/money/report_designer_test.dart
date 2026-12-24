@@ -88,26 +88,26 @@ void main() {
     test('typing coalesces into one step, a structural change is its own, '
         'undo and redo walk the stack, a redo tail dies on a new push', () {
       final t0 = DateTime.utc(2026, 9, 2, 10);
-      final h = ReportEditHistory(const ReportBands())
-        ..push(const ReportBands(header: 'a'), at: t0)
-        ..push(const ReportBands(header: 'ab'),
+      final h = ReportEditHistory(const ReportDraft())
+        ..push(const ReportDraft(bands: ReportBands(header: 'a')), at: t0)
+        ..push(const ReportDraft(bands: ReportBands(header: 'ab')),
           at: t0.add(const Duration(milliseconds: 200)))
-        ..push(const ReportBands(header: 'abc'),
+        ..push(const ReportDraft(bands: ReportBands(header: 'abc')),
           at: t0.add(const Duration(milliseconds: 400)));
       expect(h.length, 2, reason: 'three keystrokes, one step');
-      h.push(const ReportBands(header: 'PRESET'),
+      h.push(const ReportDraft(bands: ReportBands(header: 'PRESET')),
           at: t0.add(const Duration(milliseconds: 500)), step: true);
       expect(h.length, 3);
-      expect(h.undo().header, 'abc');
-      expect(h.undo().header, '');
+      expect(h.undo().bands.header, 'abc');
+      expect(h.undo().bands.header, '');
       expect(h.canUndo, isFalse);
-      expect(h.redo().header, 'abc');
-      h.push(const ReportBands(header: 'new'),
+      expect(h.redo().bands.header, 'abc');
+      h.push(const ReportDraft(bands: ReportBands(header: 'new')),
           at: t0.add(const Duration(seconds: 5)));
       expect(h.canRedo, isFalse);
-      expect(h.current.header, 'new');
+      expect(h.current.bands.header, 'new');
       // Unchanged bands push nothing.
-      h.push(const ReportBands(header: 'new'),
+      h.push(const ReportDraft(bands: ReportBands(header: 'new')),
           at: t0.add(const Duration(seconds: 9)));
       expect(h.length, 3);
     });

@@ -24179,6 +24179,10 @@
   "@reportLayoutImported": {
     "description": "Snack after a successful import; save is still required (#875)"
   },
+  "reportLayoutInherited": "Cette langue n’a pas de maquette propre : la maquette de la langue par défaut est imprimée.",
+  "@reportLayoutInherited": {
+    "description": "Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed"
+  },
   "reportLayoutPreview": "Aperçu de la page",
   "@reportLayoutPreview": {
     "description": "Button: open the page-true preview of the layout (#875)"
@@ -24186,6 +24190,22 @@
   "reportLayoutRemove": "Supprimer la maquette (bandes)",
   "@reportLayoutRemove": {
     "description": "Button: remove the layout so the bands print again (#875)"
+  },
+  "reportLayoutRemoveBody": "Ce document sera alors imprimé sans cette maquette. Annuler la restaure.",
+  "@reportLayoutRemoveBody": {
+    "description": "Question before a layout is removed: what happens then"
+  },
+  "reportLayoutRemoveConfirm": "Supprimer",
+  "@reportLayoutRemoveConfirm": {
+    "description": "Button of the question before a layout is removed"
+  },
+  "reportLayoutRemoveTitle": "Supprimer la maquette ?",
+  "@reportLayoutRemoveTitle": {
+    "description": "Title of the question before a layout is removed"
+  },
+  "reportLayoutReplaceBody": "La maquette de ce document est remplacée. Annuler la restaure.",
+  "@reportLayoutReplaceBody": {
+    "description": "Question before an imported layout replaces the one that stands there"
   },
   "reportLayoutSubtitle": "Une maquette indique où se place chaque élément, en mm, cm, px ou %. Exportez-la, modifiez-la, vérifiez-la avec `dart run tool/report.dart check`, réimportez-la. Quand une maquette existe, c'est elle qui s'imprime ; supprimez-la et les bandes s'impriment à nouveau.",
   "@reportLayoutSubtitle": {

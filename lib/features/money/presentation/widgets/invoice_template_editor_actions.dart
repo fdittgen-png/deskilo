@@ -1,23 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2494 — the actions of the invoice report editor: undo/redo, document and
-// language switching, layout and design files, save, preview and PDF, the
-// markup and image inserts. Split out of invoice_template_sheet.dart (was a
-// part file with an extension on the state); the state keeps the controllers
-// and the drafts and says so here as abstract members.
+// #2494 — the actions of the invoice report editor: save, preview and PDF, the
+// markup and image inserts. The drafts and their history are in
+// report_draft_actions.dart, the files in report_file_editor_actions.dart.
 import 'dart:typed_data';
 
 import 'package:deskilo_document_model/paper.dart';
-import 'package:file_selector/file_selector.dart' show XFile;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../../../core/files/file_names.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/share/file_sharer.dart';
-import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -26,16 +21,13 @@ import '../../domain/invoice_pdf.dart';
 import '../../domain/invoice_pdf_template.dart';
 import '../../domain/invoice_report.dart';
 import '../../domain/report_kind.dart';
-import '../../domain/report_template_assembly.dart';
 import '../../providers/money_providers.dart';
 import '../invoice_actions.dart';
 import '../invoice_documents.dart';
 import '../report_defaults.dart';
-import '../report_design_actions.dart';
-import '../report_edit_history.dart';
 import '../report_kind_labels.dart';
 import '../report_layout_actions.dart' show kindPaperOf;
-import 'invoice_template_sheet.dart' show ReportTemplateEditor;
+import 'report_draft_actions.dart';
 import 'report_editor_dialogs.dart';
 import 'report_image_picker.dart';
 import 'report_layout_preview_dialog.dart';
@@ -45,139 +37,18 @@ import 'report_preview.dart';
 import 'report_template_toolbar.dart';
 import 'template_live_data.dart';
 
-mixin ReportTemplateEditorActions on ConsumerState<ReportTemplateEditor> {
-  TextEditingController get editorHeader;
-  TextEditingController get editorBody;
-  TextEditingController get editorFooter;
+/// What the report editor does with the open draft: preview, PDF, saving, and what is inserted into it.
+mixin ReportTemplateEditorActions on ReportDraftActions {
   abstract bool editorBusy;
-  ReportBands get editorCurrentBands;
   Map<String, String> get editorCurrentTexts;
-  abstract GlobalKey<ReportPageDesignerState> editorDesignerKey;
-  abstract bool editorDirty;
-  abstract String editorDoc;
-  Map<String, ReportBands> get editorDrafts;
   abstract TextEditingController? editorFocusedBand;
-  ReportEditHistory get editorHistory;
-  abstract String editorLang;
-  Map<String, String> get editorLayoutDrafts;
-  String? get editorLayoutOfDoc;
-  int get editorReminderLevels;
-  abstract bool editorRestoring;
-  Map<String, Map<String, String>> get editorTextDrafts;
-  void editorUpdate(VoidCallback fn);
   bool get editorVisual;
-  abstract int editorVisualEpoch;
-
 
   /// The business whose documents are edited: its name, and the country that says how they are printed. Both are empty
   /// while the workspace is not there yet.
   ({String name, String countryCode}) get editorBusiness {
     final workspace = ref.read(currentWorkspaceProvider).value;
     return (name: workspace?.name ?? '', countryCode: workspace?.countryCode ?? '');
-  }
-
-  Map<String, String> editorTextsFor(String lang) =>
-      editorTextDrafts[lang] ??
-      (lang.isEmpty
-          ? widget.initial.texts
-          : widget.initial.translations[lang]?.texts ?? const {});
-
-  void editorSetTexts(Map<String, String> texts) => editorUpdate(() {
-        editorTextDrafts[editorLang] = texts;
-        editorDirty = true;
-        editorBumpEpoch();
-      });
-
-  void editorBumpEpoch() {
-    editorVisualEpoch++;
-    editorDesignerKey = GlobalKey<ReportPageDesignerState>();
-  }
-
-  /// #822 — every controller change lands in the history (typing
-  /// coalesces there); a structural change records as its own step.
-  void editorRecord({bool step = false}) {
-    if (editorRestoring) return;
-    final before = editorHistory.length;
-    editorHistory.push(editorCurrentBands, at: ref.read(clockProvider).now(), step: step);
-    if (editorHistory.length != before || step) editorDirty = true;
-    if (mounted) editorUpdate(() {});
-  }
-
-  void editorApply(ReportBands bands, {bool step = true}) {
-    editorRestoring = true;
-    editorHeader.text = bands.header;
-    editorBody.text = bands.body;
-    editorFooter.text = bands.footer;
-    editorRestoring = false;
-    editorUpdate(editorBumpEpoch);
-    if (step) editorRecord(step: true);
-  }
-
-  void editorUndo() {
-    if (!editorHistory.canUndo) return;
-    final bands = editorHistory.undo();
-    editorDirty = true;
-    editorApply(bands, step: false);
-  }
-
-  void editorRedo() {
-    if (!editorHistory.canRedo) return;
-    final bands = editorHistory.redo();
-    editorDirty = true;
-    editorApply(bands, step: false);
-  }
-
-
-  /// The stored bands of document [doc] in the edited LANGUAGE, before
-  /// any unsaved edit. In a language overlay, empty = inherits default.
-  ReportBands editorStoredBands(String doc, {String? lang}) => editorStoredBandsOf(
-      (lang ?? editorLang).isEmpty
-          ? widget.initial
-          : (widget.initial.translations[lang ?? editorLang] ??
-              InvoicePdfTemplate.empty),
-      doc);
-
-  /// #864 — one registry answers this now. The switch this replaces
-  /// fell through to "then it must be a reminder", so an unknown id
-  /// silently edited level 1 instead of failing.
-  ReportBands editorStoredBandsOf(InvoicePdfTemplate template, String doc) {
-    final kind = reportKindById(doc, reminderLevels: editorReminderLevels);
-    return kind == null ? ReportBands.empty : bandsOf(template, kind);
-  }
-
-  /// #822 — whether language [lang] carries its OWN bands for the
-  /// current document (unsaved edits included).
-  bool editorOverridden(String lang) => lang == editorLang
-      ? editorCurrentBands.hasBands
-      : (editorDrafts[reportDraftKey(lang, editorDoc)] ?? editorStoredBands(editorDoc, lang: lang))
-          .hasBands;
-
-  void editorSwitchDoc(String doc) {
-    if (doc == editorDoc) return;
-    editorDrafts[reportDraftKey(editorLang, editorDoc)] = editorCurrentBands;
-    editorDoc = doc;
-    editorApply(editorDrafts[reportDraftKey(editorLang, doc)] ?? editorStoredBands(doc), step: false);
-  }
-
-  /// #496 — switch the edited template LANGUAGE, keeping the document.
-  void editorSwitchLang(String lang) {
-    if (lang == editorLang) return;
-    editorDrafts[reportDraftKey(editorLang, editorDoc)] = editorCurrentBands;
-    editorLang = lang;
-    editorApply(editorDrafts[reportDraftKey(lang, editorDoc)] ?? editorStoredBands(editorDoc),
-        step: false);
-  }
-
-  /// The full template with every unsaved edit folded in (#496).
-  InvoicePdfTemplate editorAssemble(int maxLevels) {
-    editorDrafts[reportDraftKey(editorLang, editorDoc)] = editorCurrentBands;
-    return assembleReportTemplate(
-      stored: widget.initial,
-      drafts: editorDrafts,
-      layoutDrafts: editorLayoutDrafts,
-      textDrafts: editorTextDrafts,
-      reminderLevels: maxLevels,
-    );
   }
 
   /// Shows the layout of the open document as a page, with live data where there is some.
@@ -190,46 +61,6 @@ mixin ReportTemplateEditorActions on ConsumerState<ReportTemplateEditor> {
         data: withOwnerTexts(
             liveReportData(context, ref, editorDoc) ?? sampleReportData(context.l10n),
             editorCurrentTexts));
-  }
-
-  /// #864 — write the open design out. The file names the report it
-  /// belongs to, so importing it into another one is refused rather
-  /// than silently retargeted.
-  Future<void> editorExportDesign() async {
-    final workspace = ref.read(currentWorkspaceProvider).value;
-    final kind = reportKindById(editorDoc, reminderLevels: editorReminderLevels);
-    if (workspace == null || kind == null) return;
-    await exportReportDesign(
-      context,
-      ref,
-      kind: kind,
-      language: editorLang,
-      workspaceName: workspace.name,
-      bands: editorCurrentBands,
-      exportedAt: ref.read(clockProvider).now(),
-    );
-  }
-
-  /// #864 — read one back into the document being edited. It lands in
-  /// the editor, not in the workspace: nothing is stored until Save,
-  /// which is what makes an import reviewable before it counts.
-  Future<void> editorImportDesign([XFile? dropped]) async {
-    final l10n = context.l10n;
-    final kind = reportKindById(editorDoc, reminderLevels: editorReminderLevels);
-    if (kind == null) return;
-    if (!await editorConfirmReplace() || !mounted) return;
-    final bands = await importReportDesign(
-      context,
-      ref,
-      kind: kind,
-      reminderLevels: editorReminderLevels,
-      dropped: dropped,
-    );
-    if (bands == null || !mounted) return;
-    editorApply(bands);
-    AppSnack.info(
-        context,
-        l10n.reportDesignImported);
   }
 
   Future<void> editorSave() async {

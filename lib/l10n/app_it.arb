@@ -24179,6 +24179,10 @@
   "@reportLayoutImported": {
     "description": "Snack after a successful import; save is still required (#875)"
   },
+  "reportLayoutInherited": "Questa lingua non ha un layout proprio: viene stampato il layout della lingua predefinita.",
+  "@reportLayoutInherited": {
+    "description": "Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed"
+  },
   "reportLayoutPreview": "Anteprima pagina",
   "@reportLayoutPreview": {
     "description": "Button: open the page-true preview of the layout (#875)"
@@ -24186,6 +24190,22 @@
   "reportLayoutRemove": "Rimuovi il layout (bande)",
   "@reportLayoutRemove": {
     "description": "Button: remove the layout so the bands print again (#875)"
+  },
+  "reportLayoutRemoveBody": "Questo documento viene poi stampato senza questo layout. Annulla lo riporta.",
+  "@reportLayoutRemoveBody": {
+    "description": "Question before a layout is removed: what happens then"
+  },
+  "reportLayoutRemoveConfirm": "Rimuovi",
+  "@reportLayoutRemoveConfirm": {
+    "description": "Button of the question before a layout is removed"
+  },
+  "reportLayoutRemoveTitle": "Rimuovere il layout?",
+  "@reportLayoutRemoveTitle": {
+    "description": "Title of the question before a layout is removed"
+  },
+  "reportLayoutReplaceBody": "Il layout di questo documento viene sostituito. Annulla lo riporta.",
+  "@reportLayoutReplaceBody": {
+    "description": "Question before an imported layout replaces the one that stands there"
   },
   "reportLayoutSubtitle": "Un layout indica dove si trova ogni elemento, in mm, cm, px o %. Lo esporti, lo modifichi, lo verifichi con `dart run tool/report.dart check`, lo reimporti. Quando esiste un layout è quello che si stampa; lo rimuova e tornano a stamparsi le bande.",
   "@reportLayoutSubtitle": {

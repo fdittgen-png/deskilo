@@ -67661,6 +67661,12 @@ abstract class AppLocalizations {
   /// **'Layout imported. Save to keep it.'**
   String get reportLayoutImported;
 
+  /// Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed
+  ///
+  /// In en, this message translates to:
+  /// **'This language has no layout of its own: the layout of the default language is printed.'**
+  String get reportLayoutInherited;
+
   /// Button: open the page-true preview of the layout (#875)
   ///
   /// In en, this message translates to:
@@ -67672,6 +67678,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove layout (use bands)'**
   String get reportLayoutRemove;
+
+  /// Question before a layout is removed: what happens then
+  ///
+  /// In en, this message translates to:
+  /// **'This document is then printed without this layout. Undo brings it back.'**
+  String get reportLayoutRemoveBody;
+
+  /// Button of the question before a layout is removed
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get reportLayoutRemoveConfirm;
+
+  /// Title of the question before a layout is removed
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the layout?'**
+  String get reportLayoutRemoveTitle;
+
+  /// Question before an imported layout replaces the one that stands there
+  ///
+  /// In en, this message translates to:
+  /// **'The layout of this document is replaced. Undo brings it back.'**
+  String get reportLayoutReplaceBody;
 
   /// Explains export/edit/check/import and that a layout wins over the bands (#875)
   ///
