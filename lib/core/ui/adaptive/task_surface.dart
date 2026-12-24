@@ -61,7 +61,7 @@ abstract final class TaskSurfaceMetrics {
   static const double dialogMaxWidth = KitMetrics.taskDialogMaxWidth;
 
   /// The width of the side panel at the desk.
-  static const double sidePanelWidth = 480;
+  static const double sidePanelWidth = KitMetrics.taskPanelWidth;
 
   /// The widest dialog of a form with a table of lines.
   static const double wideDialogMaxWidth = 960;

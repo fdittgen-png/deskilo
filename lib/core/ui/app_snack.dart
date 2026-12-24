@@ -11,6 +11,7 @@ import '../trace/refusal_action.dart';
 import 'adaptive/window_class.dart';
 import 'app_durations.dart';
 import 'kit/bottom_action_bar.dart' show BottomActionBarInset;
+import 'kit/kit_metrics.dart';
 
 /// The colours of a notice, the marks before and after its message, and its
 /// width where it does not take the window's; without one, a notice has the
@@ -156,19 +157,12 @@ abstract final class AppSnack {
     // refusal with its way out persists: there is something left to do.
     final assisted = action != null && MediaQuery.accessibleNavigationOf(context);
     final waits = wayOut != null;
-    final button = waits ? _button(context, wayOut, look?.foreground) : action;
-    // On a phone the button of a waiting notice is part of what it says, under
-    // the sentence: the bar's own row below its content cannot wrap long words
-    // at a large text size.
-    final under = waits && !WindowClass.of(context).atLeast(WindowClass.medium);
     final shown = messenger.showSnackBar(
       SnackBar(
         persist: waits,
         duration: assisted ? AppDurations.assistedNotice : AppDurations.notice,
         showCloseIcon: assisted || waits,
         closeIconColor: waits ? look?.foreground : null,
-        // beside the sentence, whatever the length of the words
-        actionOverflowThreshold: waits ? 1 : null,
         behavior: SnackBarBehavior.floating,
         // #4646 -- above a page's action bar, never over the buttons it reports on
         margin: switch (BottomActionBarInset.height.value) {
@@ -177,8 +171,8 @@ abstract final class AppSnack {
         },
         width: look?.width,
         backgroundColor: look?.background,
-        action: under ? null : button,
-        content: under ? _stacked(_content(text, look), button!) : _content(text, look),
+        action: waits ? null : action,
+        content: waits ? _WithButton(_content(text, look), _button(context, wayOut, look?.foreground)) : _content(text, look),
       ),
     );
     if (waits) _hold(messenger, shown);
@@ -209,16 +203,6 @@ abstract final class AppSnack {
     }));
   }
 
-  /// [message] with [button] under it, at the end of the line.
-  static Widget _stacked(Widget message, Widget button) => Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      message,
-      Align(alignment: AlignmentDirectional.centerEnd, child: button),
-    ],
-  );
-
   /// The button of [wayOut]. The router is taken now: the notice may outlive
   /// the sheet that raised it, whose context then leads nowhere.
   static SnackBarAction _button(
@@ -238,6 +222,32 @@ abstract final class AppSnack {
       },
     );
   }
+}
+
+/// What a waiting notice says, with its button: beside the sentence in a notice across a wide window, under it on a phone
+/// and in the narrower notice of the desk. The button is part of the content, because the bar's own row for it cannot wrap
+/// long words at a large text size.
+class _WithButton extends StatelessWidget {
+  const _WithButton(this.message, this.button);
+
+  final Widget message;
+  final Widget button;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, room) {
+      // content-fit: below the width of a dialog a long button leaves the sentence too short a line
+      if (room.maxWidth > KitMetrics.taskDialogMaxWidth) return Row(children: [Expanded(child: message), button]);
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          message,
+          Align(alignment: AlignmentDirectional.centerEnd, child: button),
+        ],
+      );
+    },
+  );
 }
 
 /// The success check, scaling in with a slight overshoot (#611). A
