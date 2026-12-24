@@ -85,7 +85,7 @@ void main() {
   testWidgets('the length of a service says its unit, and its own unit goes first', (tester) async {
     final form = newForm();
     await _pump(tester, form, units: const [LineUnit(code: 'drum', label: 'Drum')]);
-    for (final (name, unit) in [('Half a day', 'h'), ('Coaching', 'h'), ('Short talk', 'piece'), ('Cable', 'drum')]) {
+    for (final (name, unit) in [('Half a day', 'piece'), ('Coaching', 'h'), ('Short talk', 'piece'), ('Cable', 'drum')]) {
       await _pick(tester, 'standalone-line-0-service', name);
       expect(form.unit, unit, reason: name);
       expect(form.unitNotOffered, isNull, reason: name);

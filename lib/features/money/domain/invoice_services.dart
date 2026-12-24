@@ -61,8 +61,8 @@ class InvoiceService {
     if (saleUnit case final unit? when unit.isNotEmpty) return unit;
     return switch (durationMinutes) {
       480 => lineUnitDay,
-      // no unit stands for half a day: its price is said per hour, and the quantity is left as typed
-      240 || 60 => lineUnitHour,
+      60 => lineUnitHour,
+      // no unit stands for another length, half a day included: its price is for the whole of it, never for one hour
       _ => lineUnitPiece,
     };
   }
