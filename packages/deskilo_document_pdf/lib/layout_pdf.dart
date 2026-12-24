@@ -13,7 +13,9 @@ import 'package:pdf/widgets.dart' as pw;
 
 import 'address_window.dart';
 import 'layout_recipient_placement.dart';
+import 'layout_text_style.dart';
 import 'named_drawing.dart';
+import 'page_flow.dart';
 import 'paper_format.dart';
 import 'pdf_text.dart';
 import 'report_page_footer.dart';
@@ -77,6 +79,8 @@ Future<Uint8List> buildLayoutPdf({
 
   final doc = newDocument?.call() ?? pw.Document(title: documentTitle);
   final markSize = math.min(120.0, 820 / math.max(watermark.length, 1));
+  final flow = PageFlow(width: contentW, height: contentH);
+  final footerH = document.footer.height?.resolve(contentH);
 
   doc.addPage(document.paper.roll
       ? pw.Page(
@@ -93,13 +97,15 @@ Future<Uint8List> buildLayoutPdf({
         buildBackground: windowOn ? _windowOf(place, recipientName, recipientAddress) : null,
         buildForeground: _watermarkOf(watermark, markSize),
       ),
-      header: _headerOf(document, ctx, headerH, reserve, contentH),
+      maxPages: endlessPages,
+      header: _headerOf(document, ctx, headerH, reserve, contentH, flow),
       footer: (context) => reportPageFooter(context,
         pageLabel: pageLabel,
-        content: [ctx.zone(document.footer,
-            height: document.footer.height?.resolve(contentH), bottomAligned: true)],
+        content: [ctx.zone(document.footer, height: footerH, bottomAligned: true)],
       ),
-      build: (context) => [
+      build: (context) => flow.fit(context, head: [_continuationOf(document, ctx, contentH)], foot: [
+        ctx.zone(document.footer, height: footerH), pageNumberBand(),
+      ], [
         ...place.recipientInFlow(),
         ...leadingBody,
         ...ctx.children(document.body.children, height: contentH),
@@ -124,7 +130,7 @@ Future<Uint8List> buildLayoutPdf({
             ),
           ),
         ],
-      ],
+      ]),
     ),
   );
   if (lastPage != null) doc.addPage(lastPage);
@@ -152,9 +158,13 @@ pw.Widget _rollColumn(LayoutDocument document, _Box ctx, RecipientPlacement plac
 
 /// The letterhead on the first page (cut at [headerH] when the window sets it, the body kept below [reserve]), the
 /// continuation header on the others.
-pw.BuildCallback _headerOf(LayoutDocument document, _Box ctx, double? headerH, double reserve, double contentH) =>
-    (context) => context.pageNumber == 1
-        ? pw.Column(
+pw.BuildCallback _headerOf(LayoutDocument document, _Box ctx, double? headerH, double reserve, double contentH,
+        PageFlow flow) =>
+    (context) {
+      flow.turn(context);
+      return context.pageNumber > 1
+        ? _continuationOf(document, ctx, contentH)
+        : pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.stretch,
             children: [
               if (headerH == null)
@@ -163,8 +173,12 @@ pw.BuildCallback _headerOf(LayoutDocument document, _Box ctx, double? headerH, d
                 ctx.zone(document.header, height: headerH, clip: true, context: context),
               if (reserve > 0) pw.SizedBox(height: reserve),
             ],
-          )
-        : ctx.zone(document.continuation, height: document.continuation.height?.resolve(contentH));
+          );
+    };
+
+/// The strip at the top of every page after the first.
+pw.Widget _continuationOf(LayoutDocument document, _Box ctx, double contentH) =>
+    ctx.zone(document.continuation, height: document.continuation.height?.resolve(contentH));
 
 /// The recipient in the envelope window, on the first page only.
 pw.BuildCallback _windowOf(RecipientPlacement place, String name, String address) => (context) => context.pageNumber != 1
@@ -200,6 +214,18 @@ pw.BuildCallback? _watermarkOf(String watermark, double markSize) => watermark.i
             ),
           ),
         );
+
+/// The name of [element] in a design, as the message of a refusal says it.
+String _wordFor(LayoutElement element) => switch (element) {
+      LayoutText() => LayoutXml.text,
+      LayoutImage() => LayoutXml.image,
+      LayoutRule() => LayoutXml.rule,
+      LayoutSpacer() => LayoutXml.spacer,
+      LayoutTable() => LayoutXml.table,
+      LayoutBox() => LayoutXml.box,
+      LayoutColumns() => LayoutXml.columns,
+      LayoutMarkup() => LayoutXml.markup,
+    };
 
 /// The box an element resolves against: its parent's width and height,
 /// and the image library.
@@ -274,14 +300,16 @@ class _Box {
     return kept;
   }
 
+  /// The widgets of [elements]: those with a place of their own in one stack of at most [height], then the flowing ones,
+  /// each under its name in the design.
   List<pw.Widget> children(List<LayoutElement> elements,
       {required double height}) {
     final flowing = <pw.Widget>[];
     final positioned = <pw.Widget>[];
     var lowest = 0.0;
-    for (final el in elements) {
+    for (final (i, el) in elements.indexed) {
       if (!el.frame.isPositioned) {
-        flowing.add(element(el));
+        flowing.add(placedAt('${_wordFor(el)}[${i + 1}]', element(el)));
         continue;
       }
       final x = el.frame.x?.resolve(w) ?? 0;
@@ -306,10 +334,14 @@ class _Box {
     ];
   }
 
+  /// The widget that draws [el]; [sized] when its place already has the width and height of its frame.
   pw.Widget element(LayoutElement el, {bool sized = false}) {
     final widget = switch (el) {
+      // a text is as wide as its words, so one that is not at the left needs the width of its place
+      LayoutText(:final text, :final style, :final align, :final bold) when align != LayoutAlign.left && !sized =>
+        pw.SizedBox(width: w, child: PdfText(text, textAlign: layoutTextAlign(align), style: layoutTextStyle(style, bold))),
       LayoutText(:final text, :final style, :final align, :final bold) =>
-        PdfText(text, textAlign: _align(align), style: _style(style, bold)),
+        PdfText(text, textAlign: layoutTextAlign(align), style: layoutTextStyle(style, bold)),
       LayoutImage(:final name) when drawings[name] != null => drawings[name]!,
       LayoutImage(:final name, :final fit, :final align) =>
         images[name] == null
@@ -338,23 +370,9 @@ class _Box {
           crossAxisAlignment: pw.CrossAxisAlignment.stretch,
           mainAxisSize: pw.MainAxisSize.min,
           children: this.children(children, height: h)),
-      LayoutColumns(:final columns) => pw.Row(
-          crossAxisAlignment: pw.CrossAxisAlignment.start,
-          children: [
-            for (var i = 0; i < columns.length; i++)
-              pw.Expanded(
-                child: pw.Padding(
-                  padding: pw.EdgeInsets.only(left: i == 0 ? 0 : 16),
-                  child: pw.Column(
-                    crossAxisAlignment: pw.CrossAxisAlignment.start,
-                    mainAxisSize: pw.MainAxisSize.min,
-                    children: inner(w / columns.length, null)
-                        .children(columns[i], height: h),
-                  ),
-                ),
-              ),
-          ],
-        ),
+      LayoutColumns(:final columns) => PageColumns([
+          for (final column in columns) inner(w / columns.length, null).children(column, height: h),
+        ]),
       LayoutMarkup(:final source) => pw.Column(
           crossAxisAlignment: pw.CrossAxisAlignment.stretch,
           mainAxisSize: pw.MainAxisSize.min,
@@ -400,11 +418,11 @@ class _Box {
                 child: i < row.cells.length
                     ? PdfText(
                         row.cells[i].text,
-                        textAlign: _align(row.cells[i].align ??
+                        textAlign: layoutTextAlign(row.cells[i].align ??
                             (i < columns.length
                                 ? columns[i].align
                                 : LayoutAlign.left)),
-                        style: _style(LayoutStyle.body, row.bold),
+                        style: layoutTextStyle(LayoutStyle.body, row.bold),
                       )
                     : pw.SizedBox(),
               ),
@@ -412,65 +430,4 @@ class _Box {
       ],
     );
   }
-}
-
-pw.TextAlign _align(LayoutAlign a) => switch (a) {
-      LayoutAlign.left => pw.TextAlign.left,
-      LayoutAlign.center => pw.TextAlign.center,
-      LayoutAlign.right => pw.TextAlign.right,
-    };
-
-pw.TextStyle _style(LayoutStyle s, bool bold) => switch (s) {
-      LayoutStyle.heading => pw.TextStyle(
-          fontSize: reportHeadingSize,
-          fontWeight: pw.FontWeight.bold,
-          color: reportInk),
-      LayoutStyle.subheading => pw.TextStyle(
-          fontSize: reportSubheadingSize,
-          fontWeight: pw.FontWeight.bold,
-          letterSpacing: reportSubheadingTracking,
-          color: reportMuted),
-      LayoutStyle.body => pw.TextStyle(
-          fontSize: reportBodySize,
-          fontWeight: bold ? pw.FontWeight.bold : pw.FontWeight.normal,
-          color: reportInk),
-      LayoutStyle.small => pw.TextStyle(
-          fontSize: reportSmallSize,
-          fontWeight: bold ? pw.FontWeight.bold : pw.FontWeight.normal,
-          color: reportMuted),
-    };
-
-/// Every image name a document references, so a caller can fetch them
-/// from the library before rendering — the same contract as the bands'
-/// `reportImageRefs`.
-Set<String> layoutImageNames(LayoutDocument document) {
-  final names = <String>{};
-  void walk(List<LayoutElement> elements) {
-    for (final el in elements) {
-      switch (el) {
-        case LayoutImage(:final name):
-          names.add(name);
-        case LayoutBox(:final children):
-          walk(children);
-        case LayoutColumns(:final columns):
-          columns.forEach(walk);
-        case LayoutText() ||
-              LayoutRule() ||
-              LayoutSpacer() ||
-              LayoutTable() ||
-              LayoutMarkup():
-          break;
-      }
-    }
-  }
-
-  for (final zone in [
-    document.header,
-    document.continuation,
-    document.body,
-    document.footer,
-  ]) {
-    walk(zone.children);
-  }
-  return names;
 }

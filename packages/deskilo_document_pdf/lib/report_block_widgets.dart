@@ -14,9 +14,11 @@ import 'dart:typed_data';
 import 'package:deskilo_document_model/report_blocks.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import 'page_flow.dart';
 import 'pdf_text.dart';
 import 'report_style.dart';
 
+/// The widgets that draw [blocks], one for each, with their pictures from [images].
 List<pw.Widget> reportBlockWidgets(
   List<ReportBlock> blocks, {
   Map<String, Uint8List> images = const {},
@@ -32,10 +34,19 @@ List<pw.Widget> reportBlockWidgets(
   double? maxImageHeight,
 }) =>
     [
-      for (final block in blocks)
-        _reportBlockWidget(block, images, maxImageHeight: maxImageHeight),
+      for (final (i, block) in blocks.indexed)
+        placedAt('${_wordFor(block)}[${i + 1}]', _reportBlockWidget(block, images, maxImageHeight: maxImageHeight)),
     ];
 
+/// What the message of a refused design calls [block].
+String _wordFor(ReportBlock block) => switch (block) {
+      ReportTableRow() => 'row',
+      ReportColumns() => 'columns',
+      ReportImage() => 'image',
+      _ => 'text',
+    };
+
+/// The widget that draws one [block].
 pw.Widget _reportBlockWidget(
   ReportBlock block,
   Map<String, Uint8List> images, {
@@ -99,22 +110,10 @@ pw.Widget _reportBlockWidget(
         ),
       // #482 — side-by-side columns: equal widths, top-aligned; an
       // empty first column pushes the second to the right.
-      ReportColumns(:final columns) => pw.Row(
-          crossAxisAlignment: pw.CrossAxisAlignment.start,
-          children: [
-            for (var i = 0; i < columns.length; i++)
-              pw.Expanded(
-                child: pw.Padding(
-                  padding: pw.EdgeInsets.only(left: i == 0 ? 0 : 16),
-                  child: pw.Column(
-                    crossAxisAlignment: pw.CrossAxisAlignment.start,
-                    children: reportBlockWidgets(columns[i],
-                        images: images, maxImageHeight: maxImageHeight),
-                  ),
-                ),
-              ),
-          ],
-        ),
+      ReportColumns(:final columns) => PageColumns([
+          for (final column in columns)
+            reportBlockWidgets(column, images: images, maxImageHeight: maxImageHeight),
+        ]),
       // #488 — a library image (the logo…); unresolved → nothing.
       ReportImage(:final name, :final size, :final align) =>
         images[name] == null

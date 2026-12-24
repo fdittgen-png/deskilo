@@ -6,6 +6,7 @@ import 'dart:convert' show latin1;
 import 'dart:typed_data';
 
 import 'package:deskilo_document_model/report_blocks.dart';
+import 'package:deskilo_document_pdf/page_flow.dart';
 import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:deskilo_document_pdf/report_block_widgets.dart';
 import 'package:pdf/pdf.dart';
@@ -67,8 +68,14 @@ List<pw.Widget> bodyWithPaymentCode(
   ];
 }
 
-/// [content] with [code] at its right.
-pw.Widget besidePaymentCode(List<pw.Widget> content, pw.Widget code) => pw.Row(
+/// [content] with [code] at its right; under it where no page holds the two, as below the terms of sale of a page or more.
+pw.Widget besidePaymentCode(List<pw.Widget> content, pw.Widget code) => WholeOrParts(
+  parts: [...content, pw.SizedBox(height: 8), code],
+  whole: _beside(content, code),
+);
+
+/// [content] and [code] side by side.
+pw.Widget _beside(List<pw.Widget> content, pw.Widget code) => pw.Row(
   crossAxisAlignment: pw.CrossAxisAlignment.start,
   children: [
     pw.Expanded(
