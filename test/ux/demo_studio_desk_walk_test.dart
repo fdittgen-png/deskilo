@@ -9,6 +9,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/demo/demo_clock.dart' show demoDateOf;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
@@ -251,10 +252,12 @@ void main() {
     desk.container.invalidate(deskTasksPortProvider);
     expect(await desk.shown(_jade), hasLength(1));
     final table = {for (final c in (await desk.table()).customers) c.memberId: c.holdings!};
+    // the table leaves out what has ended, which the pane keeps
+    final today = demoDateOf(desk.money.clock());
     for (final id in table.keys) {
       expect(
         table[id]!.map((h) => (h.entitlementId, h.sessionsLeft)).toSet(),
-        {for (final e in await desk.held(id)) if (e.state != HeldState.revoked) (e.id, e.sessionsLeft)},
+        {for (final e in await desk.held(id)) if (e.state != HeldState.revoked && !e.endedOn(today)) (e.id, e.sessionsLeft)},
         reason: 'the table and the pane of $id read the same',
       );
     }

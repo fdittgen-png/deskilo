@@ -20,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../helpers/class_book.dart';
 import '../../helpers/mock_providers.dart';
 
 /// The page at [size], on the Demo's book at the tests' time.
@@ -27,7 +28,7 @@ Future<DemoSessionBooking> _pump(WidgetTester tester, {required Size size}) asyn
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final book = DemoSessionBooking(() => kTestNow);
+  final book = classBook(() => kTestNow);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [

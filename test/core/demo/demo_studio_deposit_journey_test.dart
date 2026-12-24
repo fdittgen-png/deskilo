@@ -23,6 +23,8 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/class_book.dart';
+
 void main() {
   // Monday 14 December 2026, 09:00 in Paris; the massages are booked for the Wednesday
   var now = DateTime.utc(2026, 12, 14, 8);
@@ -38,7 +40,7 @@ void main() {
     member = fixture.actor.memberId;
     money = DemoMoney(clock: () => now)..services.add(demoStudioMassage);
     money.standaloneInvoiceCommands.business = fixture.space(DemoSpaceKey.home).workspaces;
-    book = DemoSessionBooking(() => now);
+    book = classBook(() => now);
     appointments = DemoAppointments(money, book);
   });
 

@@ -20,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../helpers/class_book.dart';
 import '../../helpers/mock_providers.dart';
 
 class _Chosen extends LocaleController {
@@ -49,7 +50,7 @@ Future<DemoSessionBooking> _pump(
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-  final book = DemoSessionBooking(() => kTestNow);
+  final book = classBook(() => kTestNow);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [

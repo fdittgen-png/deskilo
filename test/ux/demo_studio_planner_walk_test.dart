@@ -53,19 +53,25 @@ void main() {
     await _settle(tester);
     expect(_block(_tuesday, nextTuesday), findsOneWidget, reason: 'the weekly class is there by itself');
 
-    // copy last week: only the class of one date comes
+    // copy last week: only the classes of one date come, the extra Tuesday and those of today
     await tester.tap(find.byKey(const ValueKey('planner-copy-week')));
     await _settle(tester);
-    final copied = (await _draft(tester))!.changes.single as EntryPlanned;
+    final brought = (await _draft(tester))!.changes.cast<EntryPlanned>();
+    expect(
+      brought.map((c) => c.entry.copiedFrom!.entryId),
+      everyElement(anyOf(_extra, startsWith('demo-timetable-today-'))),
+      reason: 'the weekly classes come back by themselves',
+    );
+    final copied = brought.singleWhere((c) => c.entry.copiedFrom!.entryId == _extra);
     expect(copied.entry.copiedFrom, (entryId: _extra, date: _day(1)));
     expect(copied.entry.validFrom, nextTuesday);
-    expect(find.textContaining('Copied: '), findsOneWidget);
+    expect(find.textContaining('Copied: '), findsNWidgets(brought.length));
 
     // move the Tuesday class to Wednesday
     final dx = tester.getTopLeft(_dayHeader(nextWednesday)).dx - tester.getTopLeft(_dayHeader(nextTuesday)).dx;
     await tester.drag(_block(_tuesday, nextTuesday), Offset(dx, 0));
     await _settle(tester);
-    expect((await _draft(tester))!.changes, hasLength(2));
+    expect((await _draft(tester))!.changes, hasLength(brought.length + 1));
     final entries = _scope(tester).read(sessionTimetableRepositoryProvider);
     expect(
       (await entries.entries(_ws)).where((e) => e.copiedFrom != null),
@@ -76,7 +82,7 @@ void main() {
     await tester.tap(find.byKey(deskPlannerPublishKey));
     await _settle(tester);
     expect(await _draft(tester), isNull, reason: 'the published draft is closed');
-    final copy = (await entries.entries(_ws)).singleWhere((e) => e.copiedFrom != null);
+    final copy = (await entries.entries(_ws)).singleWhere((e) => e.copiedFrom?.entryId == _extra);
     expect((copy.validFrom, copy.validUntil, copy.startMinute), (nextTuesday, nextTuesday, 11 * 60));
     expect(_block(copy.id, nextTuesday), findsOneWidget, reason: 'the copy runs next Tuesday');
     expect(
@@ -89,7 +95,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('planner-copy-week')));
     await _settle(tester);
     expect(await _draft(tester), isNull);
-    expect((await entries.entries(_ws)).where((e) => e.copiedFrom != null), hasLength(1));
+    expect((await entries.entries(_ws)).where((e) => e.copiedFrom != null), hasLength(brought.length));
     expect(tester.takeException(), isNull);
   });
 }

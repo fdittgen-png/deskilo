@@ -40,7 +40,7 @@ Future<StudioInMe> pumpStudioInMe(
       personalShellEnabledProvider.overrideWithValue(true),
       ...demoMySessionsOverride(
         fixture.money,
-        () => DemoPersona.member.memberId,
+        (_) => DemoPersona.member.memberId,
         demoFirstSpaceId,
         nameOf: (id) => rows[id]?.name ?? id,
         zoneOf: (id) => rows[id]?.timezone,
