@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -18,9 +19,7 @@ import '../../domain/purchase_bill_amounts.dart';
 import '../../domain/purchase_tax_repository.dart';
 import '../../domain/purchase_tax_start.dart';
 import '../../providers/business_day_provider.dart';
-import '../../providers/purchase_approval_provider.dart';
 import '../../providers/purchase_providers.dart';
-import '../../providers/vat_declaration_providers.dart';
 import '../own_decision_words.dart';
 import 'master_data_pickers.dart';
 import 'purchase_bill_lines.dart';
@@ -126,6 +125,7 @@ class _PurchaseTaxSheetState extends ConsumerState<PurchaseTaxSheet> {
             isService: e.purpose == PurchasePurpose.operating ? e.isService : null,
           ),
     ];
+    final saves = SavedTables(ref, const ['purchase_documents']);
     try {
       await _state(widget.workspaceId, widget.purchaseId, lines, date: _date);
     } on PurchaseTaxRefused catch (e, st) {
@@ -135,18 +135,9 @@ class _PurchaseTaxSheetState extends ConsumerState<PurchaseTaxSheet> {
       TraceLogger.instance.warn('money', 'the tax of a bill was not stated', error: e, stackTrace: st);
       return l10n.purchasesRefused;
     }
-    if (mounted) _refresh();
+    await saves.readAgain();
     return null;
   }
-
-  /// Reads again what shows the VAT of the document.
-  void _refresh() => ref
-    ..invalidate(purchaseDetailProvider(_key))
-    ..invalidate(purchaseDecisionProvider(_key))
-    ..invalidate(purchasesProvider(widget.workspaceId))
-    ..invalidate(vatLeftOutProvider)
-    ..invalidate(vatDeclarationsProvider)
-    ..invalidate(vatReturnBoxesProvider);
 
   /// The words of the refusal [e]; one's own bill names who can state it.
   String _refusal(AppLocalizations l10n, PurchaseTaxRefused e) => switch (e.why) {

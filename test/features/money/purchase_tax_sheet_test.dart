@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // From a bill the VAT return leaves out to its VAT stated: the button, the sheet, the list, and the question before filing.
+import 'package:deskilo/app/realtime_invalidations.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
+import 'package:deskilo/core/realtime/realtime_wiring.dart';
 import 'package:deskilo/features/money/domain/purchase_tax_repository.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_tax_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/vat_left_out_section.dart';
@@ -44,13 +46,13 @@ class _Taxes implements PurchaseTaxRepository {
     DateTime? originalDate,
   }) async {
     requests.add(requestId);
-    if (failSave case final e?) throw e;
+    if (failSave case final e?) Error.throwWithStackTrace(e, StackTrace.current);
     return _held.stateTax(workspaceId, purchaseId, lines: lines, requestId: requestId, originalDate: originalDate);
   }
 
   @override
   Future<List<VatLeftOut>> leftOut(String workspaceId, DateTime start, DateTime end) async {
-    if (failRead case final e?) throw e;
+    if (failRead case final e?) Error.throwWithStackTrace(e, StackTrace.current);
     return _held.leftOut(workspaceId, start, end);
   }
 }
@@ -80,6 +82,7 @@ void main() {
       ProviderScope(
         retry: (_, _) => null,
         overrides: [
+          invalidationLookupProvider.overrideWithValue(invalidationFor),
           purchaseRepositoryProvider.overrideWithValue(purchases),
           purchaseTaxRepositoryProvider.overrideWithValue(taxes),
           purchaseApprovalAccessProvider.overrideWith((ref, ws) => mayState),
