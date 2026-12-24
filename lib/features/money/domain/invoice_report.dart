@@ -137,9 +137,9 @@ ReportBandFault? reportBandsError({
           ? e
           : LayoutException(LayoutError.liquid, '$e',
               place: brokenTagOf(source, fields) ?? layoutExcerpt(source), cause: e, stackTrace: st);
-      // The place is the design's own text. The words of the engine stay out: they may quote what the document says.
+      // The place is the design's own text. Of the engine's fault only its kind is named: its words may quote what the document says.
       TraceLogger.instance.warn('money', 'report band ${band.name} failed at ${refusal.place}',
-          stackTrace: refusal.stackTrace ?? st);
+          error: e.runtimeType, stackTrace: refusal.stackTrace ?? st);
       return (band: band, refusal: refusal);
     }
   }
