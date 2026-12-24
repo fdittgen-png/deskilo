@@ -66,6 +66,25 @@ void main() {
     expect(written, isNot(contains('return AppLocalizationsEn();')));
   });
 
+  test('a second run of the tool changes nothing, and a generator that fails leaves the file alone', () async {
+    final folder = Directory.systemTemp.createTempSync('build_l10n');
+    addTearDown(() => folder.deleteSync(recursive: true));
+    final file = File('${folder.path}/app_localizations.dart');
+    Future<int> generate() async {
+      file.writeAsStringSync(_generated);
+      return 0;
+    }
+
+    expect(await buildL10n(file, generate: generate), 0);
+    final first = file.readAsStringSync();
+    expect(first, contains('loadAppLocalizations'));
+    expect(await buildL10n(file, generate: generate), 0);
+    expect(file.readAsStringSync(), first);
+
+    expect(await buildL10n(file, generate: () async => 1), 1);
+    expect(file.readAsStringSync(), first);
+  });
+
   test('the tool stops when the generator writes something else', () {
     expect(() => withLoadingPart(_generated.replaceFirst('SynchronousFuture', 'Future.value')), throwsStateError);
     expect(() => withLoadingPart(withLoadingPart(_generated)), throwsStateError, reason: 'written twice');

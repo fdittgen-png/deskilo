@@ -202,7 +202,7 @@ extension GermanAccountingExports on AccountingExportRun {
                 buyer: buyerOf(i, workspace),
                 iban: workspaceIban(workspace),
               );
-          if (!context.mounted) return;
+          if (!context.mounted || !stillTheSelectedSpace) return;
         }
         final vouchers = <String, Map<String, List<int>>>{
           for (final i in exported)

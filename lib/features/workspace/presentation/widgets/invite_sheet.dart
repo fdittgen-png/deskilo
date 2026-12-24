@@ -205,6 +205,10 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
   Future<String?> _composeWithFreshCode({required bool monospace}) async {
     final l10n = context.l10n;
     final language = _language ?? _defaultLanguage(context);
+    // As they stand at the tap: the fields stay open while the language is fetched and the code is made.
+    final (firstName, lastName, alsoProd) = (_firstName.text.trim(), _lastName.text.trim(), _alsoProd);
+    final roleKeys = _offersRoles ? _roleKeys : const <String>{};
+    final phone = _phone.text.trim();
     String? code;
     if (!await runGuarded(
       context,
@@ -218,15 +222,15 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
         code = await ref.read(workspaceRepositoryProvider).createInvitation(
               widget.workspace.id,
               isAdmin: widget.role == InviteRole.admin,
-              firstName: _firstName.text.trim(),
-              lastName: _lastName.text.trim(),
+              firstName: firstName,
+              lastName: lastName,
               memberId: widget.memberId,
-              alsoProd: _alsoProd,
+              alsoProd: alsoProd,
             );
         await setInvitationRoles(ref,
             workspaceId: widget.workspace.id,
             code: code!,
-            roleKeys: _offersRoles ? _roleKeys : const {});
+            roleKeys: roleKeys);
       },
     )) {
       return null;
@@ -237,9 +241,9 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
       code: code!,
       role: widget.role,
       languageCode: language,
-      firstName: _firstName.text.trim(),
-      lastName: _lastName.text.trim(),
-      phone: _phone.text.trim(),
+      firstName: firstName,
+      lastName: lastName,
+      phone: phone,
       monospaceCode: monospace,
       target: ref.read(activeBackendProvider).value,
     );

@@ -140,7 +140,7 @@ InvoicePdfFileOptions invoiceShareOptions(
   people: invoicePrintPeopleOf(ref, invoice),
   dueAt: invoiceDueAt(ref, invoice),
   copy: copy || rendersCopy(ref),
-  settledIn: settledStampOf(ref, invoice, words),
+  settledIn: settledStampOf(ref, invoice)(words),
   annexInvoices: annexes,
   template: invoicePdfTemplateFor(ref),
   workspace: ref.read(currentWorkspaceProvider).value,
@@ -206,8 +206,8 @@ Future<void> quickViewInvoice(
     if (annexes == null || !context.mounted) return;
     // #3850 — the document's own language and conventions, as it prints.
     final locale = invoiceDocumentLocale(ref, invoice);
-    final words = await l10nForLanguage(locale.language);
-    if (!context.mounted) return;
+    final words = await wordsForThisBusiness(context, ref, locale.language);
+    if (words == null || !context.mounted) return;
     final said = documentStringsIn(words, locale);
     final template = invoicePdfTemplateFor(ref).forLocale(locale.language);
     final data = {

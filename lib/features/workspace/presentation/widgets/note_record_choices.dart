@@ -61,13 +61,13 @@ Future<NoteRecordChoices> noteRecordChoices(
   final reader = appFormatOf(context);
   final localeName = Localizations.maybeLocaleOf(context)?.toString();
   final bakedLocale = referenceLocale(ref, context);
-  final baking = referenceL10n(ref, context)..ignore();
+  // Waited for first: everything of the business is read after it.
+  final bakedL10n = await referenceL10n(ref, context);
   final candidates = <RefCandidate>[];
   final baked = <String, String>{};
   final shown = <String, String>{};
   // the stored label names the true people, whatever the page shows
   final trueNames = await ref.read(memberNamesAsSentProvider);
-  final bakedL10n = await baking;
   var facets = <RefFacet>[];
   String Function(int cents)? formatAmount;
   RefFacet facet(String key, String label, {bool quick = false}) => RefFacet(key: key, label: label, quick: quick);

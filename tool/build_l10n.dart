@@ -41,11 +41,18 @@ Future<void> main() async {
     exitCode = 1;
     return;
   }
-  final generator = await Process.start(_flutter(), generatorArguments, mode: ProcessStartMode.inheritStdio);
-  exitCode = await generator.exitCode;
-  if (exitCode != 0) return;
-  final file = File(generatedFile);
-  file.writeAsStringSync(withLoadingPart(file.readAsStringSync()));
+  exitCode = await buildL10n(File(generatedFile), generate: () async {
+    final generator = await Process.start(_flutter(), generatorArguments, mode: ProcessStartMode.inheritStdio);
+    return generator.exitCode;
+  });
+}
+
+/// Lets [generate] write [file] and puts the loading part into it; answers the generator's exit code, and leaves the file as
+/// it is when that is not 0.
+Future<int> buildL10n(File file, {required Future<int> Function() generate}) async {
+  final code = await generate();
+  if (code == 0) file.writeAsStringSync(withLoadingPart(file.readAsStringSync()));
+  return code;
 }
 
 /// The flutter command this dart belongs to (`<flutter>/bin/cache/dart-sdk/bin/dart`): F-Droid's build has it on no path.

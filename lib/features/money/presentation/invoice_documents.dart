@@ -22,9 +22,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../../../core/files/file_names.dart';
 import '../../../core/i18n/money_format.dart';
-import '../../../core/l10n/app_language.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/l10n/language_words.dart';
 import '../../../core/locale/report_language.dart';
 import '../../../core/trace/timings/timing_hooks.dart' show traceTask;
 import '../../../core/trace/trace_logger.dart';
@@ -52,6 +50,7 @@ import 'invoice_payment_code.dart';
 import 'invoice_pdf_file_options.dart';
 import 'invoice_pdf_file_parts.dart';
 import 'invoice_status.dart';
+import 'letter_words.dart';
 import 'period_label.dart';
 import 'printed_design.dart';
 import 'report_facts_of.dart';
@@ -65,6 +64,7 @@ export 'invoice_payment_code.dart' show owedNow;
 export 'invoice_pdf_file_options.dart';
 export 'invoice_reminder_letter.dart';
 export 'letter_doc_pdf.dart';
+export 'letter_words.dart';
 export 'printed_design.dart' show LayoutDesign;
 export 'report_facts_of.dart'
     show invoiceBalanceFor, memberCapacityFor, memberTermsFor;
@@ -102,22 +102,6 @@ DateTime invoiceDueAt(WidgetRef ref, Invoice invoice) =>
         days: ref.read(dunningRulesProvider).requireValue.firstAfterDays,
       ),
     );
-
-/// The l10n bundle of a target DOCUMENT language (#496) — what a
-/// letter renders with when its reader's language differs from the UI. Throws
-/// when the language cannot be fetched: no document is made in another one.
-Future<AppLocalizations> l10nForLanguage(String language) =>
-    loadAppLocalizations(Locale(language));
-
-/// The words of a letter in [language], which its maker has waited for; '' is
-/// the reader's, and refused while the page only stands in English for it.
-AppLocalizations letterWordsOf(BuildContext context, String language) {
-  if (language.isNotEmpty) return wordsInMemory(language);
-  if (AppLanguage.missingOf(context) case final missing?) {
-    throw StateError('the reader\'s language "$missing" could not be fetched');
-  }
-  return context.l10n;
-}
 
 /// The words the document of [invoice] is written in.
 Future<AppLocalizations> invoiceWordsOf(WidgetRef ref, Invoice invoice) =>
@@ -445,10 +429,21 @@ Future<({List<int> bytes, String fileName})> buildFacturXFile(
   // Read once: the XML and the PDF both state this reference, whatever
   // happens to the context while the PDF is built.
   final reference = requireWorkspaceTaxReference(ref);
-  final words = await invoiceWordsOf(ref, invoice);
-  if (!context.mounted) return (bytes: const <int>[], fileName: '');
-  final xml = await facturXmlOf(ref, invoice,
-      seller: seller, buyer: buyer, iban: iban, reference: reference);
+  // So is all it takes from the business: the person may change that during a wait. The two that are waited for read
+  // theirs as they are called.
+  final fetchedXml = facturXmlOf(ref, invoice,
+      seller: seller, buyer: buyer, iban: iban, reference: reference)..ignore();
+  final fetchedWords = invoiceWordsOf(ref, invoice)..ignore();
+  final stamp = settledStampOf(ref, invoice);
+  final memberTerms = memberTermsFor(ref, invoice.memberId);
+  final people = invoicePrintPeopleOf(ref, invoice);
+  final dueAt = invoiceDueAt(ref, invoice);
+  final copy = rendersCopy(ref);
+  final owed = owedNow(ref, invoice);
+  final template = invoicePdfTemplateFor(ref);
+  final workspace = ref.read(currentWorkspaceProvider).value;
+  final xml = await fetchedXml;
+  final settledIn = stamp(await fetchedWords);
   // PDF/A-3 cannot exist without an embedded output intent.
   final icc = await rootBundle.load('assets/pdf/sRGB2014.icc');
   if (!context.mounted) return (bytes: const <int>[], fileName: '');
@@ -459,16 +454,16 @@ Future<({List<int> bytes, String fileName})> buildFacturXFile(
       // #920 — through layoutImage, so the shipped layouts' `logo`
       // resolves to whatever the owner actually called theirs.
       reportImage: (String name) => layoutImage(ref, name),
-      memberTerms: memberTermsFor(ref, invoice.memberId),
-      people: invoicePrintPeopleOf(ref, invoice),
-    dueAt: invoiceDueAt(ref, invoice),
-    copy: rendersCopy(ref),
-    settledIn: settledStampOf(ref, invoice, words),
-    owed: owedNow(ref, invoice),
+      memberTerms: memberTerms,
+      people: people,
+    dueAt: dueAt,
+    copy: copy,
+    settledIn: settledIn,
+    owed: owed,
     facturXml: xml,
     colorProfile: icc.buffer.asUint8List(),
-    template: invoicePdfTemplateFor(ref),
-    workspace: ref.read(currentWorkspaceProvider).value));
+    template: template,
+    workspace: workspace));
   return (
     bytes: pdf.bytes,
     fileName: '${safeFileSlug('facturx ${invoice.number}')}.pdf',
@@ -490,13 +485,14 @@ bool rendersCopy(WidgetRef ref) {
 /// #831 — the watermark of a regrouped source: "Regrouped in INV-…", or
 /// '' for every other document.
 ///
-/// It is written in [words], those of the document it is printed on.
-String settledStampOf(WidgetRef ref, Invoice invoice, AppLocalizations words) {
-  if (!invoice.isFolded) return '';
+/// The archive is read here; what it answers writes the stamp once the words of
+/// the document it is printed on are there.
+String Function(AppLocalizations words) settledStampOf(WidgetRef ref, Invoice invoice) {
+  if (!invoice.isFolded) return (_) => '';
   final number = settledByNumberOf(
     invoice,
     // #3680 — a settled stamp is printed from the archive as read.
     ref.read(invoicesProvider).requireValue,
   );
-  return words.invoicePdfSettledIn(number);
+  return (words) => words.invoicePdfSettledIn(number);
 }

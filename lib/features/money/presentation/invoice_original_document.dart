@@ -60,8 +60,10 @@ class InvoiceDocumentFlow {
     List<Invoice> annexes,
   ) async {
     if (annexes.isNotEmpty) {
-      final words = await invoiceWordsOf(ref, invoice);
+      final words = await wordsForThisBusiness(context, ref, invoiceDocumentLocale(ref, invoice).language);
       if (!context.mounted) return (bytes: const <int>[], fileName: '');
+      // Thrown into the action's own guard: an empty file is never handed over.
+      if (words == null) throw StateError('another business is shown than the one of the invoice');
       return buildInvoicePdfFile(
         context,
         invoice,
@@ -279,8 +281,8 @@ class InvoiceDocumentFlow {
     if (!context.mounted) return;
     final invoice = await SentInvoice(context, ref).of(shown);
     if (invoice == null || !context.mounted) return;
-    final words = await invoiceWordsOf(ref, invoice);
-    if (!context.mounted) return;
+    final words = await wordsForThisBusiness(context, ref, invoiceDocumentLocale(ref, invoice).language);
+    if (words == null || !context.mounted) return;
     final made = await buildInvoicePdfFile(
       context,
       invoice,
@@ -300,9 +302,18 @@ class InvoiceDocumentFlow {
   Future<InvoiceRendered> _render(Invoice invoice, {required bool copy}) async {
     final reference = requireWorkspaceTaxReference(ref);
     final workspace = await ref.read(currentWorkspaceProvider.future);
+    if (!context.mounted) return (pdf: Uint8List(0), xml: '');
+    // Read together, before the waits for the language and the profile: the person may change the business meanwhile.
+    final memberTerms = memberTermsFor(ref, invoice.memberId);
+    final people = invoicePrintPeopleOf(ref, invoice);
+    final dueAt = invoiceDueAt(ref, invoice);
+    final template = invoicePdfTemplateFor(ref);
+    // #4892 — a copy says what is still owed; the original is as issued.
+    final balance = copy ? invoiceBalanceFor(ref, invoice) : null;
+    final owed = owedNow(ref, invoice);
     var xml = '';
     Uint8List? icc;
-    if (!copy && workspace != null && context.mounted) {
+    if (!copy && workspace != null) {
       xml = await facturXmlOf(
         ref,
         invoice,
@@ -324,17 +335,16 @@ class InvoiceDocumentFlow {
       InvoicePdfFileOptions(
         reference: reference,
         reportImage: (String name) => layoutImage(ref, name),
-        memberTerms: memberTermsFor(ref, invoice.memberId),
-        people: invoicePrintPeopleOf(ref, invoice),
-        dueAt: invoiceDueAt(ref, invoice),
+        memberTerms: memberTerms,
+        people: people,
+        dueAt: dueAt,
         copy: copy,
         facturXml: icc == null ? '' : xml,
         colorProfile: icc,
-        template: invoicePdfTemplateFor(ref),
+        template: template,
         workspace: workspace,
-        // #4892 — a copy says what is still owed; the original is as issued.
-        balance: copy ? invoiceBalanceFor(ref, invoice) : null,
-        owed: owedNow(ref, invoice),
+        balance: balance,
+        owed: owed,
       ),
     );
     return (pdf: Uint8List.fromList(made.bytes), xml: xml);

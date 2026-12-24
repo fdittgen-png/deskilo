@@ -21,6 +21,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../workspace/domain/workspace.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/generic_journal_export.dart' show localBookOf;
 import '../domain/accounting_connection.dart';
@@ -71,7 +72,8 @@ class AccountingExportRun {
     required this.label,
     this.asked,
   }) : l10n = context.l10n,
-       association = ref.read(sellerIsAssociationProvider);
+       association = ref.read(sellerIsAssociationProvider),
+       _business = ref.read(currentWorkspaceProvider).value;
 
   final BuildContext context;
   final WidgetRef ref;
@@ -84,7 +86,9 @@ class AccountingExportRun {
   late final ReportStrings words; // the business's language, waited for by [start]
   final bool association;
 
-  late final workspace = ref.read(currentWorkspaceProvider).value!;
+  /// The business of [invoices], as it was when the run was made: before any wait.
+  final Workspace? _business;
+  Workspace get workspace => _business!;
   late final AccountingFormat format;
 
   /// The workspace's own tax reference, read once at the start of the run.
@@ -147,14 +151,15 @@ class AccountingExportRun {
   /// Gathers the books, asks which format and for its details, and
   /// exports.
   Future<void> start() async {
-  if (ref.read(currentWorkspaceProvider).value == null) return;
+  if (_business == null) return;
   if (invoices.isEmpty) {
     AppSnack.info(context, l10n.invoiceAccountingExportEmpty);
     return;
   }
   // #3850 no amount or date
   words = reportStringsOf(await l10nForLanguage(businessDocumentLocale(ref).language), formatLocale: null);
-  if (!context.mounted) return;
+  // The books of one business are never written with another one's names and rules.
+  if (!context.mounted || !stillTheSelectedSpace) return;
   year = invoices
       .map((invoice) => invoice.issuedAt.year)
       .reduce((a, b) => a > b ? a : b);
@@ -220,7 +225,7 @@ class AccountingExportRun {
   );
   // #3680 — an export waits for every name; a failed read fails the run.
   memberNames = await ref.read(memberNamesAsSentProvider);
-  if (!context.mounted) return;
+  if (!context.mounted || !stillTheSelectedSpace) return;
   noteDevelopmentBooks(context, development: development);
   await _perform();
 }

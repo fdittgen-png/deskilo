@@ -117,8 +117,8 @@ class CustomerStatementPeriodPrint {
     final language = customerLanguage.isEmpty
         ? AppLanguage.missingOf(context)?.languageCode ?? ''
         : customerLanguage;
-    final l10n = language.isEmpty ? context.l10n : await l10nForLanguage(language);
-    if (!context.mounted) return;
+    final l10n = language.isEmpty ? context.l10n : await wordsForThisBusiness(context, ref, language);
+    if (l10n == null || !context.mounted) return;
     final data = customerStatementPeriodReportData(
       one,
       StatementLetter(

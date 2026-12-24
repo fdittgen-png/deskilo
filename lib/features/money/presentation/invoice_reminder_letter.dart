@@ -29,9 +29,9 @@ import 'invoice_documents.dart'
         developmentMark,
         invoiceDocumentLocale,
         invoicePdfTemplateFor,
-        l10nForLanguage,
         resolveMemberReportLanguage;
 import 'invoice_payment_code.dart';
+import 'letter_words.dart';
 import 'printed_design.dart';
 import 'report_facts_of.dart';
 import 'report_image_resolve.dart';
@@ -88,9 +88,9 @@ reminderLetterReport(
   // jurisdiction's rule (French in Quebec) holds for its reminders too.
   final locale = invoiceDocumentLocale(ref, invoice);
   final language = locale.language;
-  final l10n = await l10nForLanguage(language);
-  // Thrown into the action's own guard: no reminder is made without its page.
-  if (!context.mounted) throw StateError('the page closed before the reminder was made');
+  final l10n = await wordsForThisBusiness(context, ref, language);
+  // Thrown into the action's own guard: no reminder is made without its page, or on another business's paper.
+  if (l10n == null || !context.mounted) throw StateError('the page or its business is gone before the reminder was made');
   final title = level <= 1
       ? (l10n.reminderPdfTitleFriendly)
       : l10n.reminderPdfTitleLevel(level);
