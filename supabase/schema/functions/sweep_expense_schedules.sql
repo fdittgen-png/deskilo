@@ -8,10 +8,7 @@ CREATE OR REPLACE FUNCTION public.sweep_expense_schedules(p_workspace_id uuid DE
 AS $function$
 declare
   v_s record;
-  v_due date;
-  v_done int;
   v_total int := 0;
-  v_ended boolean;
 begin
   if auth.uid() is not null then
     if p_workspace_id is null then raise exception 'workspace required'; end if;
@@ -23,41 +20,16 @@ begin
   end if;
 
   for v_s in
-    select s.* from public.expense_schedules s
+    select s.id, public.workspace_today(w.id) as today from public.expense_schedules s
       join public.workspaces w on w.id = s.workspace_id
      where s.status = 'active'
-       and s.next_due is not null and s.next_due <= current_date
+       -- a business is at most a day ahead of the server: the index narrows first, the business's day decides
+       and s.next_due <= current_date + 1 and s.next_due <= public.workspace_today(w.id)
        and (p_workspace_id is null or s.workspace_id = p_workspace_id)
        and public.feature_effective_in(w.feature_flags, 'scheduledExpenses')
+     order by s.id
   loop
-    v_due := v_s.next_due;
-    v_done := v_s.occurrences_done;
-    v_ended := false;
-    while v_due <= current_date loop
-      if (v_s.ends_on is not null and v_due > v_s.ends_on)
-         or (v_s.repeat_count is not null and v_done >= v_s.repeat_count) then
-        v_ended := true; exit;
-      end if;
-      insert into public.expense_occurrences
-        (schedule_id, workspace_id, member_id, due_on, amount_cents, note)
-      values (v_s.id, v_s.workspace_id, v_s.member_id, v_due,
-              v_s.amount_cents, v_s.description)
-      on conflict (schedule_id, due_on) do nothing;
-      v_total := v_total + 1;
-      v_done := v_done + 1;
-      v_due := (v_due + (v_s.every || ' ' || v_s.unit)::interval)::date;
-    end loop;
-    -- Bounds may also close BETWEEN sweeps (a date-bound rule whose next
-    -- occurrence lies past the end): settle the status now.
-    if not v_ended then
-      v_ended := (v_s.ends_on is not null and v_due > v_s.ends_on)
-              or (v_s.repeat_count is not null and v_done >= v_s.repeat_count);
-    end if;
-    update public.expense_schedules
-       set occurrences_done = v_done,
-           next_due = case when v_ended then null else v_due end,
-           status = case when v_ended then 'ended' else status end
-     where id = v_s.id;
+    v_total := v_total + public.expense_schedule_run(v_s.id, v_s.today);
   end loop;
   return v_total;
 end;

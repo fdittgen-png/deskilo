@@ -16,6 +16,10 @@ begin
           or public.has_permission(v_s.workspace_id, 'approveExpenses')) then
     raise exception 'not allowed';
   end if;
+  if v_s.origin = 'workspace_contract' then
+    raise exception 'a contract ends where it is managed' using errcode = 'DKX13',
+      detail = case when public.is_business_contract(v_s.id) then 'contract' else 'lease' end;
+  end if;
   update public.expense_schedules set status = 'ended' where id = p_schedule_id;
 end;
 $function$
