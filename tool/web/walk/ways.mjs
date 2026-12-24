@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Ways through the app that several journeys take: signing in, creating a business, the menu, switching a feature on,
-// what a French business sets up before its first invoice, a customer, an invoice made of a quote, the bank and the
-// VAT return.
+// what a French business sets up before its first invoice, a customer, a supplier, an item of the stock, an invoice made
+// of a quote, the bank and the VAT return.
 import { fixedWords } from './guard.mjs';
 
 // Words the app takes from Flutter itself; they are not in its own file of words.
@@ -249,6 +249,41 @@ export async function addCustomer(person, t, customer) {
     await typeCustomer(app, t, customer);
     await app.tap(t('commonSave'));
     await app.see(customer.name);
+  });
+}
+
+/** Types a supplier by the [name] alone, in the form that adds one. */
+export async function typeSupplier(app, t, name) {
+  await open(app, [t('navPurchasesGroup')], t('bookRoleSuppliers'));
+  await app.tap(t('suppliersAdd'));
+  await app.fill(t('billingCustomerCompany'), name); // the form of a customer asks for it by the same name
+}
+
+/** Adds the supplier that typeSupplier types. */
+export async function addSupplier(person, t, name) {
+  await person.step('adds the supplier "' + name + '"', async (app) => {
+    await typeSupplier(app, t, name);
+    await app.tap(SAVE);
+    await app.see(t('suppliersSaved'));
+    await app.see(name);
+  });
+}
+
+/** Types an item of the stock: its [name], and its [list] price with VAT in it. */
+export async function typeItem(app, t, { name, list }) {
+  await open(app, [t('permModuleStock')], t('stockItemsTitle'));
+  // The business has no service that could become an item, so there is nothing to choose: the form opens at once.
+  await app.tap(t('stockItemAddButton'));
+  await app.fill(t('stockItemNewName'), name);
+  await app.fill(t('stockItemFormPriceVat', { currency: 'EUR' }), list);
+}
+
+/** Adds the item that typeItem types. */
+export async function addItem(person, t, item) {
+  await person.step('adds the item "' + item.name + '"', async (app) => {
+    await typeItem(app, t, item);
+    await app.tap(t('stockEditSave'));
+    await app.see(item.name);
   });
 }
 

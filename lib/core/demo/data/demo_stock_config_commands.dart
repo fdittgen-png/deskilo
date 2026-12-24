@@ -501,7 +501,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       terms: terms,
     );
     if (refused != null) throw refused;
-    final id = mappingId ?? 'demo-map-${_next++}';
+    final id = mappingId ?? 'demo-map-new-${_next++}'; // the seeded articles have numbers of their own
     final revision = (old?.revision ?? 0) + 1;
     _mappings[id] = SupplierItemMapping(
       id: id, revision: revision, supplierId: supplier!, itemId: itemId!,
