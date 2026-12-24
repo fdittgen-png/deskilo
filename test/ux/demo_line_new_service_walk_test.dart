@@ -4,7 +4,7 @@
 // form, and the line comes back with the service, its price and its unit, and with the quantity that was typed.
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
-import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
+import 'package:deskilo/features/money/presentation/standalone/standalone_line_editor.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

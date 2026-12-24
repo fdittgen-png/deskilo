@@ -7,6 +7,7 @@
 import 'package:deskilo/features/money/domain/invoice_goods.dart';
 import 'package:deskilo/features/money/domain/invoice_services.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
+import 'package:deskilo/features/money/presentation/standalone/standalone_line_editor.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';

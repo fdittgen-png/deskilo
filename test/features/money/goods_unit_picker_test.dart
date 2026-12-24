@@ -3,6 +3,7 @@
 // "define a conversion", no "New unit…" inside a sale), and a unit picked takes the line at that unit's price.
 import 'package:deskilo/features/money/domain/invoice_goods.dart';
 import 'package:deskilo/features/money/domain/line_unit.dart';
+import 'package:deskilo/features/money/presentation/standalone/standalone_line_editor.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart';
 import 'package:deskilo/features/money/providers/pickable_units_provider.dart';

@@ -11,6 +11,7 @@ import 'package:deskilo/features/money/domain/line_price.dart';
 import 'package:deskilo/features/money/domain/line_unit.dart';
 import 'package:deskilo/features/money/presentation/standalone/goods_unit_field.dart';
 import 'package:deskilo/features/money/presentation/standalone/line_pricing.dart';
+import 'package:deskilo/features/money/presentation/standalone/standalone_line_editor.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/unit_conversions.dart';

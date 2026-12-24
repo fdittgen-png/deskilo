@@ -31,6 +31,7 @@ import 'line_facts.dart';
 import 'line_pricing.dart';
 import 'numbered_lines.dart';
 import 'rental_line_card.dart';
+import 'standalone_line_editor.dart';
 import 'standalone_line_form.dart';
 
 /// What a commercial document holds while it is composed. The dates are what the person set: null until they do, so a screen

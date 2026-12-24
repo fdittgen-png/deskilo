@@ -31,6 +31,7 @@ import 'package:deskilo/features/money/presentation/e_invoice_identity.dart';
 import 'package:deskilo/features/money/presentation/invoice_document_locale.dart';
 import 'package:deskilo/features/money/presentation/invoice_documents.dart';
 import 'package:deskilo/features/money/presentation/invoice_factur_x_xml.dart';
+import 'package:deskilo/features/money/presentation/standalone/standalone_line_editor.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_line_measure.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
