@@ -116,7 +116,7 @@ class MatchBill {
       credit: r.stringOr('kind') == 'credit_note',
       withdrawn: const {'cancelled', 'rejected'}.contains(state),
       stateWire: state,
-      grossCents: r.objects('purchase_lines', (l) => JsonReader.of(l, context: 'order bill line').integer('gross_cents')).fold(0, (sum, c) => sum + c),
+      grossCents: r.objects('purchase_lines', (l) => l.integer('gross_cents')).fold(0, (sum, c) => sum + c),
       currency: r.stringOr('currency'),
       lines: r.objects('purchase_lines', MatchBillLine.fromJson),
     );
