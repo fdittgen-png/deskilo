@@ -25273,6 +25273,12 @@ abstract class AppLocalizations {
   /// **'A privacy incident was recorded: {kind, select, data_breach{a data breach} wrong_invoice{a wrong invoice} other{another incident}}. {note}'**
   String eventPrivacyIncident(String kind, String note);
 
+  /// History line: the number of the credit note and of the bill
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note {credit} ended the hold on bill {bill}.'**
+  String eventPurchaseHoldEnded(String credit, String bill);
+
   /// A line of the activity log: somebody stated the VAT of an approved supplier's bill afterwards. reference is the bill's own number.
   ///
   /// In en, this message translates to:
@@ -25776,6 +25782,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy incident'**
   String get eventTypePrivacyIncident;
+
+  /// Name of the event: a credit note ended the hold on a bill
+  ///
+  /// In en, this message translates to:
+  /// **'Hold on a bill ended'**
+  String get eventTypePurchaseHoldEnded;
 
   /// The name of a kind of entry in the activity log: somebody stated the VAT of an approved supplier's bill afterwards.
   ///
@@ -27438,6 +27450,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Purchase orders'**
   String get exportSheetNamePurchaseOrders;
+
+  /// exportSheetName: the label for case 'purchase_supplier_credits'.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed by suppliers'**
+  String get exportSheetNamePurchaseSupplierCredits;
 
   /// #3485 exportSheetName: the label for case 'quota_extensions'.
   ///
@@ -52754,6 +52772,12 @@ abstract class AppLocalizations {
   /// **'Cancelled'**
   String get orderEventCancelled;
 
+  /// History of an order: its rest was closed
+  ///
+  /// In en, this message translates to:
+  /// **'Rest closed'**
+  String get orderEventClosed;
+
   /// sales orders: history, a revision was confirmed
   ///
   /// In en, this message translates to:
@@ -53005,6 +53029,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The project book holds no project yet.'**
   String get orderProjectNone;
+
+  /// Action and form title: ends an order of which a part came
+  ///
+  /// In en, this message translates to:
+  /// **'Close the rest'**
+  String get orderRestClose;
+
+  /// State of an order whose rest is closed, without quantities
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get orderRestClosed;
+
+  /// Why the rest of an order was closed
+  ///
+  /// In en, this message translates to:
+  /// **'Rest closed: {reason}'**
+  String orderRestClosedBecause(String reason);
+
+  /// State of a sales order whose rest is closed
+  ///
+  /// In en, this message translates to:
+  /// **'Closed · {done} of {ordered} delivered'**
+  String orderRestClosedDelivered(String done, String ordered);
+
+  /// State of a purchase order whose rest is closed
+  ///
+  /// In en, this message translates to:
+  /// **'Closed · {done} of {ordered} received'**
+  String orderRestClosedReceived(String done, String ordered);
+
+  /// What closing the rest of a purchase order does
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing more is expected and nothing more can be received. The order keeps what was ordered and what arrived.'**
+  String get orderRestHintPurchase;
+
+  /// What closing the rest of a sales order does
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing more is delivered. The invoice takes what was delivered.'**
+  String get orderRestHintSales;
+
+  /// Field: the reason of closing the rest of an order
+  ///
+  /// In en, this message translates to:
+  /// **'Why is the rest closed?'**
+  String get orderRestReason;
+
+  /// Why the rest of an order is not closed; amount arrives formatted as money
+  ///
+  /// In en, this message translates to:
+  /// **'The customer paid {amount} more in advance than the delivered goods cost. Pay the difference back first.'**
+  String orderRestRefusedAdvance(String amount);
+
+  /// Why the rest of an order is not closed
+  ///
+  /// In en, this message translates to:
+  /// **'The order is cancelled: there is no rest to close.'**
+  String get orderRestRefusedCancelled;
+
+  /// Why the rest of an order is not closed
+  ///
+  /// In en, this message translates to:
+  /// **'The rest of this order is already closed.'**
+  String get orderRestRefusedClosed;
+
+  /// Why the rest of an order is not closed
+  ///
+  /// In en, this message translates to:
+  /// **'The whole order is invoiced, so it keeps its rest.'**
+  String get orderRestRefusedInvoiced;
+
+  /// Why the rest of an order is not closed
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been delivered yet. Cancel the order instead.'**
+  String get orderRestRefusedNothingDelivered;
+
+  /// Why the rest of an order is not closed
+  ///
+  /// In en, this message translates to:
+  /// **'The order is complete: there is no rest to close.'**
+  String get orderRestRefusedNothingLeft;
+
+  /// Why the rest of an order is not closed
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has arrived yet. Cancel the order instead.'**
+  String get orderRestRefusedNothingReceived;
+
+  /// The rest was not closed: the order changed meanwhile
+  ///
+  /// In en, this message translates to:
+  /// **'The order changed since you opened it. Open it again to see where it stands.'**
+  String get orderRestStale;
 
   /// said when a return order takes back a line that is not on the order returned, or more than was delivered and not returned yet
   ///

@@ -16608,6 +16608,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String eventPurchaseHoldEnded(String credit, String bill) {
+    return 'La nota di credito $credit ha tolto il blocco alla fattura $bill.';
+  }
+
+  @override
   String eventPurchaseTaxQualified(String actor, String reference) {
     return '$actor ha indicato l\'IVA della fattura $reference';
   }
@@ -16970,6 +16975,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Incidente sulla privacy';
+
+  @override
+  String get eventTypePurchaseHoldEnded => 'Blocco di una fattura terminato';
 
   @override
   String get eventTypePurchaseTaxQualified => 'IVA della fattura indicata';
@@ -17891,6 +17899,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get exportSheetNamePurchaseOrders => 'Ordini di acquisto';
+
+  @override
+  String get exportSheetNamePurchaseSupplierCredits => 'Dovuto dai fornitori';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Estensioni di quota';
@@ -34216,6 +34227,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderEventCancelled => 'Annullato';
 
   @override
+  String get orderEventClosed => 'Resto chiuso';
+
+  @override
   String orderEventConfirmed(String revision) {
     return 'Revisione $revision confermata';
   }
@@ -34378,6 +34392,71 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get orderProjectNone =>
       'Il registro dei progetti non contiene ancora alcun progetto.';
+
+  @override
+  String get orderRestClose => 'Chiudi il resto';
+
+  @override
+  String get orderRestClosed => 'Chiuso';
+
+  @override
+  String orderRestClosedBecause(String reason) {
+    return 'Resto chiuso: $reason';
+  }
+
+  @override
+  String orderRestClosedDelivered(String done, String ordered) {
+    return 'Chiuso · $done di $ordered consegnati';
+  }
+
+  @override
+  String orderRestClosedReceived(String done, String ordered) {
+    return 'Chiuso · $done di $ordered ricevuti';
+  }
+
+  @override
+  String get orderRestHintPurchase =>
+      'Non si attende altro e non si può ricevere altro. L’ordine conserva ciò che è stato ordinato e ciò che è arrivato.';
+
+  @override
+  String get orderRestHintSales =>
+      'Non si consegna altro. La fattura riprende ciò che è stato consegnato.';
+
+  @override
+  String get orderRestReason => 'Perché si chiude il resto?';
+
+  @override
+  String orderRestRefusedAdvance(String amount) {
+    return 'Il cliente ha versato in anticipo $amount in più del costo della merce consegnata. Rimborsi prima la differenza.';
+  }
+
+  @override
+  String get orderRestRefusedCancelled =>
+      'L’ordine è annullato: non c’è un resto da chiudere.';
+
+  @override
+  String get orderRestRefusedClosed =>
+      'Il resto di questo ordine è già chiuso.';
+
+  @override
+  String get orderRestRefusedInvoiced =>
+      'Tutto l’ordine è fatturato, perciò conserva il suo resto.';
+
+  @override
+  String get orderRestRefusedNothingDelivered =>
+      'Non è ancora stato consegnato nulla. Annulli invece l’ordine.';
+
+  @override
+  String get orderRestRefusedNothingLeft =>
+      'L’ordine è completo: non c’è un resto da chiudere.';
+
+  @override
+  String get orderRestRefusedNothingReceived =>
+      'Non è ancora arrivato nulla. Annulli invece l’ordine.';
+
+  @override
+  String get orderRestStale =>
+      'L’ordine è cambiato da quando Lei lo ha aperto. Lo riapra per vedere a che punto è.';
 
   @override
   String get orderReturnExceeds =>

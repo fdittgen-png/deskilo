@@ -9,7 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderBase;
 
+import '../cache/read_failure.dart';
 import '../l10n/context_l10n.dart';
+import '../state/kept_unless_refused.dart';
 import '../theme/app_spacing.dart';
 import 'inline_banner.dart';
 import 'loading_view.dart';
@@ -67,6 +69,8 @@ class ReadFailureBanner extends StatelessWidget {
 /// - a value: [data], with a thin progress line while it is refreshed and a
 ///   [ReadFailureBanner] above it when the refresh failed (the old content
 ///   stays);
+/// - a refresh the server refused, because this person may not read it (any
+///   more): the failure alone, until the server gives an answer again;
 /// - an error with nothing to show ([isEmpty] counts an empty answer of
 ///   before as nothing): [ReadFailureBanner] alone, replaced by
 ///   [LoadingView] while Try again is in flight.
@@ -134,6 +138,8 @@ class AsyncReadBody<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // what the server says this person may not read is not shown from before either
+    final value = keptUnlessRefused(this.value, refuses: refusesTheReader);
     final staleEmpty =
         value.hasValue &&
         value.hasError &&

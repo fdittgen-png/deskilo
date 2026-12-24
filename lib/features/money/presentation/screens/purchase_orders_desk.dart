@@ -161,7 +161,7 @@ class _OrdersTable extends StatelessWidget {
           sortKey: (o) => o.state.index,
           cell: (_, o) => Align(
             alignment: AlignmentDirectional.centerStart,
-            child: purchaseOrderStateChip(l, o),
+            child: purchaseOrderStateChip(l, o, format: format),
           ),
         ),
         RecordColumn(
@@ -187,11 +187,18 @@ class _OrdersTable extends StatelessWidget {
       cardBuilder: (context, o) => ListTile(
         key: ValueKey('purchase-order-${o.reference}'),
         title: Text(purchaseOrderHeading(l, format, o)),
-        subtitle: Text(
-          [
-            o.supplierName,
-            if (o.expectedOn case final day?) dates.format(day),
-          ].join(' · '),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              [
+                o.supplierName,
+                if (o.expectedOn case final day?) dates.format(day),
+              ].join(' · '),
+            ),
+            // how much came of a closed order takes a line of its own
+            if (o.state == PurchaseOrderState.closed) purchaseOrderStateChip(l, o, format: format),
+          ],
         ),
         // A state this app does not know is said with the server's text,
         // which may be long: the chip keeps to its share and is cut there.
@@ -200,7 +207,10 @@ class _OrdersTable extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.end,
-            children: [Text(total(o)), purchaseOrderStateChip(l, o)],
+            children: [
+              Text(total(o)),
+              if (o.state != PurchaseOrderState.closed) purchaseOrderStateChip(l, o, format: format),
+            ],
           ),
         ),
       ),

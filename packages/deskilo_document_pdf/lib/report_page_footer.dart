@@ -9,6 +9,9 @@ import 'report_style.dart';
 /// anchors its bottom to the page margin. Extra footer lines grow upward.
 const double _reportPageNumberBandHeight = 18;
 
+/// The room every page keeps free under its footer for the number, whether it carries one or not.
+pw.Widget pageNumberBand({pw.Widget? child}) => pw.SizedBox(height: _reportPageNumberBandHeight, child: child);
+
 pw.Widget reportPageFooter(
   pw.Context context, {
   required List<pw.Widget> content,
@@ -21,8 +24,7 @@ pw.Widget reportPageFooter(
   crossAxisAlignment: pw.CrossAxisAlignment.stretch,
   children: [
     ...content,
-    pw.SizedBox(
-      height: _reportPageNumberBandHeight,
+    pageNumberBand(
       child: numberFirstPage || context.pageNumber > 1
           ? pw.Align(
               alignment: pw.Alignment.bottomRight,

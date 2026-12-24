@@ -4,8 +4,11 @@
 // is invoiced with (invoice_from_document_sheet.dart): the invoice is made from
 // the revision in force, checked against the total the order froze, issued
 // once, and a lost answer is looked up in the order.
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 
+import '../../../../core/realtime/saved_to.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/previewed_document.dart';
 import '../../providers/customer_order_providers.dart';
@@ -56,14 +59,8 @@ abstract final class OrderInvoicing {
         documentOf: (prep) => prep.documentOfLines(frozen),
         refusalText: (l10n, cause) =>
             cause is OrderRefusal ? orderRefusalText(l10n, cause) : null,
-        settled: (ref) => ref
-          ..invalidate(customerOrdersProvider(workspaceId))
-          ..invalidate(
-            customerOrderProvider((
-              workspaceId: workspaceId,
-              orderId: order.id,
-            )),
-          ),
+        // the order, the list and its counts, and the invoice it became
+        settled: (ref) => unawaited(savedTo(ref, const ['customer_orders', 'invoices'])),
       ),
     );
   }

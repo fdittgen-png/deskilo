@@ -16661,6 +16661,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String eventPurchaseHoldEnded(String credit, String bill) {
+    return 'L’avoir $credit a levé le blocage de la facture $bill.';
+  }
+
+  @override
   String eventPurchaseTaxQualified(String actor, String reference) {
     return '$actor a indiqué la TVA de la facture $reference';
   }
@@ -17023,6 +17028,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Incident de confidentialité';
+
+  @override
+  String get eventTypePurchaseHoldEnded => 'Blocage d’une facture levé';
 
   @override
   String get eventTypePurchaseTaxQualified => 'TVA de la facture indiquée';
@@ -17946,6 +17954,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exportSheetNamePurchaseOrders => 'Bons de commande';
+
+  @override
+  String get exportSheetNamePurchaseSupplierCredits =>
+      'Dû par les fournisseurs';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Extensions de quota';
@@ -34303,6 +34315,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderEventCancelled => 'Annulée';
 
   @override
+  String get orderEventClosed => 'Reste soldé';
+
+  @override
   String orderEventConfirmed(String revision) {
     return 'Révision $revision confirmée';
   }
@@ -34466,6 +34481,71 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderProjectNone =>
       'Le carnet de projets ne contient encore aucun projet.';
+
+  @override
+  String get orderRestClose => 'Solder le reste';
+
+  @override
+  String get orderRestClosed => 'Soldée';
+
+  @override
+  String orderRestClosedBecause(String reason) {
+    return 'Reste soldé : $reason';
+  }
+
+  @override
+  String orderRestClosedDelivered(String done, String ordered) {
+    return 'Soldée · $done sur $ordered livrés';
+  }
+
+  @override
+  String orderRestClosedReceived(String done, String ordered) {
+    return 'Soldée · $done sur $ordered reçus';
+  }
+
+  @override
+  String get orderRestHintPurchase =>
+      'Plus rien n’est attendu et plus rien ne peut être reçu. La commande garde ce qui a été commandé et ce qui est arrivé.';
+
+  @override
+  String get orderRestHintSales =>
+      'Plus rien n’est livré. La facture reprend ce qui a été livré.';
+
+  @override
+  String get orderRestReason => 'Pourquoi le reste est-il soldé ?';
+
+  @override
+  String orderRestRefusedAdvance(String amount) {
+    return 'Le client a versé $amount de plus en acompte que le prix de la marchandise livrée. Remboursez d’abord la différence.';
+  }
+
+  @override
+  String get orderRestRefusedCancelled =>
+      'La commande est annulée : il n’y a pas de reste à solder.';
+
+  @override
+  String get orderRestRefusedClosed =>
+      'Le reste de cette commande est déjà soldé.';
+
+  @override
+  String get orderRestRefusedInvoiced =>
+      'Toute la commande est facturée, elle garde donc son reste.';
+
+  @override
+  String get orderRestRefusedNothingDelivered =>
+      'Rien n’a encore été livré. Annulez plutôt la commande.';
+
+  @override
+  String get orderRestRefusedNothingLeft =>
+      'La commande est complète : il n’y a pas de reste à solder.';
+
+  @override
+  String get orderRestRefusedNothingReceived =>
+      'Rien n’est encore arrivé. Annulez plutôt la commande.';
+
+  @override
+  String get orderRestStale =>
+      'La commande a changé depuis que vous l’avez ouverte. Rouvrez-la pour voir où elle en est.';
 
   @override
   String get orderReturnExceeds =>

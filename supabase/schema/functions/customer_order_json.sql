@@ -18,6 +18,10 @@ AS $function$
                        where p.workspace_id = o.workspace_id and p.id = o.project_id),
     'origin_quote_reference', (select q.reference from public.customer_quotes q where q.id = o.origin_quote_id),
     'cancelled_at', o.cancelled_at, 'cancel_reason', o.cancel_reason,
+    -- the closed rest: when, why, by which revision, and what was ordered and delivered (both empty over several units)
+    'closed', case when o.closed_at is not null then jsonb_build_object(
+      'at', o.closed_at, 'reason', o.close_reason, 'revision', o.closed_revision,
+      'ordered', trim_scale(o.closed_ordered)::text, 'delivered', trim_scale(o.closed_delivered)::text) end,
     -- a confirmed order whose amendment is open: the confirmed revision still holds, the change waits
     'has_open_change', o.status = 'confirmed' and exists (
       select 1 from public.customer_order_revisions d where d.order_id = o.id and d.status = 'draft'),

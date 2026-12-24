@@ -5,6 +5,8 @@
 // may be left for a later delivery. Lines that go to different addresses stand under their address, and each address gets
 // a delivery of its own. The rules of a typed quantity are the domain's (goods_delivery.dart); the server
 // decides again and its refusal is worded by the goods delivery's table (goods_delivery_refusal_words.dart).
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/backend/sent_requests.dart';
 import '../../../core/ids/request_id.dart' show SameIntent;
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
@@ -91,6 +94,8 @@ class _DeliveryForm {
     final typed = outcome;
     if (typed.empty) return l10n.goodsDeliverNothing;
     if (!typed.ok) return null; // the fields say it
+    // the deliveries, the order, the list of orders and its counts change together
+    final saves = SavedTables(ref, const ['goods_deliveries']);
     try {
       for (final (i, group) in groups.indexed) {
         final lines = {for (final r in group.lines) r.lineId: ?typed.lines[r.lineId]};
@@ -110,10 +115,12 @@ class _DeliveryForm {
         );
         await (_made.isEmpty ? deliver() : afterFirstWrite(deliver));
         _made.add(i);
-        ref.invalidate(goodsDeliveriesProvider(document));
       }
+      await saves.readAgain();
       return null;
     } on Object catch (e, st) {
+      // a delivery to another address may be made already, or somebody else delivered meanwhile
+      unawaited(saves.refresh());
       TraceLogger.instance.warn('money', 'a delivery was not made', error: e, stackTrace: st);
       return knownRefusalText(l10n, e) ?? l10n.goodsDeliveryRefusalNotDeliverable;
     }
