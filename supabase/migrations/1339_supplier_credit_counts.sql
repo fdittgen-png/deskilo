@@ -507,8 +507,8 @@ begin
     $b$  if a.kind <> 'payment' and not (a.kind = 'credit' and a.supplier_credit_id is not null) then raise$b$);
   v_new := pg_temp.anchor_replace(v_new, $a$     ledger_entry_id, reason, request_id, actor_member_id)$a$,
     $b$     credit_document_id, supplier_credit_id, ledger_entry_id, reason, request_id, actor_member_id)$b$);
-  v_new := pg_temp.anchor_replace(v_new, $a$          v_ledger, left(btrim(p_reason), 300)$a$,
-    $b$          a.credit_document_id, a.supplier_credit_id, v_ledger, left(btrim(p_reason), 300)$b$);
+  v_new := pg_temp.anchor_replace(v_new, $a$          v_ledger, left($a$,
+    $b$          a.credit_document_id, a.supplier_credit_id, v_ledger, left($b$);
   if v_new is null then
     raise exception 'reverse_purchase_allocation_v1 is not the function this patch was written for' using errcode = 'P0001';
   end if;

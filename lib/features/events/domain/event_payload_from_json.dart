@@ -106,6 +106,12 @@ extension EventPayloadValues on WorkspaceEvent {
     _ => '',
   };
 
+  /// The number of the credit note that ended the hold on a bill; empty where none is named.
+  String get creditReference => switch (payload['credit_reference']) {
+    final String reference => reference,
+    _ => '',
+  };
+
   /// A kiosk device was revoked, not enrolled.
   bool get kioskRevoked => payload['change'] == 'revoked';
 
