@@ -3994,6 +3994,13 @@
   "billServices": "Servizi consumati",
   "billServicesTotal": "Totale servizi",
   "billSettled": "Saldato",
+  "billStateColumn": "Stato",
+  "billStateHeldBecause": "differisce dalla merce accettata ({expected} IVA esclusa)",
+  "billStateLeft": "restano {amount}",
+  "billStatePaid": "Pagata",
+  "billStatePaidOn": "Pagata il {date}",
+  "billStateSettledByCredit": "Saldata con nota di credito",
+  "billStateSupplierOwes": "il fornitore deve {amount}",
   "billSubscription": "Abbonamento {pct}",
   "billSubscriptionMonth": "Abbonamento {month} {pct}",
   "@billSubscriptionMonth": {
@@ -21508,6 +21515,7 @@
   "purchaseTaxNotApproved": "Il documento non è più approvato. La sua IVA non è stata salvata.",
   "purchaseTaxNotQualified": "Imposta non qualificata",
   "purchaseTaxState": "Indicare l'IVA detraibile",
+  "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Non verificato (archiviato prima degli acquisti)",
   "purchasesAddBill": "Aggiungi fattura fornitore",
   "@purchasesAddBill": {
@@ -21870,11 +21878,13 @@
     "description": "#2574 supplier bills"
   },
   "purchasesReleaseAction": "Sblocca",
+  "purchasesReleaseOwe": "Sbloccare e dovere {amount}",
   "purchasesReleaseReason": "Perché può essere pagata",
   "purchasesReleaseReasonNeeded": "Indicate perché la fattura è sbloccata",
   "purchasesReleaseRefused": "La fattura non è stata sbloccata",
   "purchasesReleaseSaved": "Sbloccata: la fattura può essere pagata",
   "purchasesReleaseTitle": "Sblocca la fattura bloccata",
+  "purchasesReleaseWhole": "Dopo è dovuto al fornitore l’intero importo di {amount}.",
   "purchasesReleasedBecause": "Sbloccata: {reason}",
   "purchasesReversalLine": "Storno · {amount}",
   "@purchasesReversalLine": {

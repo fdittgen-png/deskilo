@@ -6,12 +6,11 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
-import '../../providers/purchase_approval_provider.dart';
-import '../../providers/purchase_providers.dart';
 import '../own_decision_words.dart';
 import 'purchase_payables.dart';
 import 'purchase_payment_dialogs.dart';
@@ -19,8 +18,8 @@ import 'purchase_release_dialog.dart';
 import 'purchase_reverse_dialog.dart';
 
 /// What the space owes for one document: each claim with the payments
-/// recorded against it, and for who may, the reversal of a payment and the
-/// release of a payable held for a variance (#4968).
+/// recorded against it, for who may the reversal of a payment, and the next
+/// step of each claim where the page does not offer it beside the state.
 class PurchaseClaimsSection extends ConsumerWidget {
   const PurchaseClaimsSection({
     required this.workspaceId,
@@ -28,6 +27,7 @@ class PurchaseClaimsSection extends ConsumerWidget {
     required this.canPay,
     this.canRelease = false,
     this.onCredit,
+    this.stepsAbove = false,
     super.key,
   });
 
@@ -41,16 +41,8 @@ class PurchaseClaimsSection extends ConsumerWidget {
   /// Records the credit note of a held bill; null for whoever may record none.
   final VoidCallback? onCredit;
 
-  Future<void> _release(BuildContext context, WidgetRef ref, PurchaseObligation claim) async {
-    final done = await showReleaseDialog(context, workspaceId, claim);
-    // Released or not, the claim is read again: a lost answer may have landed.
-    ref
-      ..invalidate(purchaseDecisionProvider)
-      ..invalidate(purchaseDetailProvider)
-      ..invalidate(payablesProvider(workspaceId));
-    if (done != true || !context.mounted) return;
-    AppSnack.success(context, context.l10n.purchasesReleaseSaved);
-  }
+  /// Whether the page offers the next step of each claim beside its state already; the claims then only tell what happened.
+  final bool stepsAbove;
 
   Future<void> _reverse(
     BuildContext context,
@@ -58,58 +50,22 @@ class PurchaseClaimsSection extends ConsumerWidget {
     PurchaseObligation claim,
     SettlementAllocation payment,
   ) async {
+    final saves = SavedTables(ref, const ['purchase_documents']);
     final done = await showReverseDialog(context, workspaceId, claim, payment);
     // Saved or not, the claim is read again: a lost answer may have landed.
-    ref
-      ..invalidate(purchaseDecisionProvider)
-      ..invalidate(purchaseDetailProvider)
-      ..invalidate(payablesProvider(workspaceId));
+    await saves.readAgain();
     if (done != true || !context.mounted) return;
     AppSnack.success(context, context.l10n.purchasesReverseSaved);
   }
 
-  /// The claim's state, why it was released, for an approver the release of a held one (#4968), and for whom the next
-  /// step waits when it is a decision on the reader's own.
-  List<Widget> _claimHead(BuildContext context, WidgetRef ref, PurchaseObligation o) {
-    final l10n = context.l10n;
-    final filming = ref.watch(recordingPrivacyProvider);
-    final live = payableLiveText(l10n, o, filming: filming);
-    return [
-      ListTile(
-        key: ValueKey('purchase-claim-${o.id}'),
-        contentPadding: EdgeInsets.zero,
-        title: Text(claimStatusLabel(l10n, o, appFormatOf(context))),
-        subtitle: o.hold.releaseReason.isEmpty ? null : Text(l10n.purchasesReleasedBecause(o.hold.releaseReason)),
-        trailing: Text(appFormatOf(context).moneyIn(o.currency).formatMinor(o.amountCents)),
-      ),
-      if (payableWaits(o))
-        Text(
-          decisionWaitingText(l10n, o.own!.waits, filming: filming),
-          key: ValueKey('purchase-claim-waiting-${o.id}'),
-        ),
-      if (live != null) Text(live, key: ValueKey('purchase-claim-live-${o.id}')),
-      if (canRelease && o.releasable && o.stepAllowed)
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: OutlinedButton.icon(
-            key: ValueKey('purchase-claim-release-${o.id}'),
-            onPressed: () => _release(context, ref, o),
-            icon: const Icon(Icons.lock_open_outlined),
-            label: Text(ownActionLabel(l10n, l10n.purchasesReleaseAction, o.own?.rule)),
-          ),
-        ),
-      if (onCredit case final record? when o.releasable && o.creditorKind == CreditorKind.supplier)
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: OutlinedButton.icon(
-            key: ValueKey('purchase-claim-credit-${o.id}'),
-            onPressed: record,
-            icon: const Icon(Icons.assignment_return_outlined),
-            label: Text(l10n.supplierCreditNoteRecord),
-          ),
-        ),
-    ];
-  }
+  /// Where the claim [o] stands and why it was released.
+  Widget _claimTile(BuildContext context, PurchaseObligation o) => ListTile(
+    key: ValueKey('purchase-claim-${o.id}'),
+    contentPadding: EdgeInsets.zero,
+    title: Text(claimStatusLabel(context.l10n, o, appFormatOf(context))),
+    subtitle: o.hold.releaseReason.isEmpty ? null : Text(context.l10n.purchasesReleasedBecause(o.hold.releaseReason)),
+    trailing: Text(appFormatOf(context).moneyIn(o.currency).formatMinor(o.amountCents)),
+  );
 
   /// What the allocation [a] of the claim [o] was: a credit note, an offset, a reversal or a payment, with its amount.
   String _allocationText(BuildContext context, PurchaseObligation o, SettlementAllocation a) {
@@ -160,7 +116,8 @@ class PurchaseClaimsSection extends ConsumerWidget {
           style: Theme.of(context).textTheme.titleSmall,
         ),
         for (final o in claims) ...[
-          ..._claimHead(context, ref, o),
+          if (!stepsAbove || !o.releasable) _claimTile(context, o),
+          if (!stepsAbove) PurchaseClaimSteps(workspaceId: workspaceId, claim: o, canRelease: canRelease, onCredit: onCredit),
           for (final a in o.allocations)
             _allocationTile(context, ref, o, a),
         ],
@@ -176,3 +133,81 @@ String _claimsTitle(AppLocalizations l10n, List<PurchaseObligation> claims) =>
     : claims.every((c) => c.creditorKind == CreditorKind.supplier)
     ? l10n.purchasesClaimsTitleSupplier
     : l10n.purchasesClaimsTitleMixed;
+
+/// The next step of the claim [claim], for whoever may take it: its payment, the two ways out of a hold (release it, or
+/// record the credit note), and for whom the step waits when it is a decision on the reader's own.
+class PurchaseClaimSteps extends ConsumerWidget {
+  const PurchaseClaimSteps({
+    required this.workspaceId,
+    required this.claim,
+    this.canPay = false,
+    this.canRelease = false,
+    this.onCredit,
+    super.key,
+  });
+
+  final String workspaceId;
+  final PurchaseObligation claim;
+
+  /// The signed-in person records payments; the server decides again.
+  final bool canPay;
+
+  /// The signed-in person holds approveExpenses; the server decides again.
+  final bool canRelease;
+
+  /// Records the credit note of a held bill; null for whoever may record none.
+  final VoidCallback? onCredit;
+
+  /// Opens the dialog [ask] and reads the claim again, saved or not: a lost answer may have landed. [done] is said once
+  /// it was saved.
+  Future<void> _step(BuildContext context, WidgetRef ref, Future<bool?> Function() ask, String done) async {
+    final saves = SavedTables(ref, const ['purchase_documents']);
+    final saved = await ask();
+    await saves.readAgain();
+    if (saved == true && context.mounted) AppSnack.success(context, done);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final o = claim;
+    final filming = ref.watch(recordingPrivacyProvider);
+    final live = payableLiveText(l10n, o, filming: filming);
+    final credit = o.releasable && o.creditorKind == CreditorKind.supplier ? onCredit : null;
+    final owed = appFormatOf(context).moneyIn(o.currency).formatMinor(o.remainingCents);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (payableWaits(o))
+          Text(decisionWaitingText(l10n, o.own!.waits, filming: filming), key: ValueKey('purchase-claim-waiting-${o.id}')),
+        if (live != null) Text(live, key: ValueKey('purchase-claim-live-${o.id}')),
+        Wrap(
+          spacing: AppSpacing.sm,
+          children: [
+            if (canPay && o.payable && o.stepAllowed)
+              FilledButton.icon(
+                key: ValueKey('purchase-claim-pay-${o.id}'),
+                onPressed: () => _step(context, ref, () => showReimbursementDialog(context, workspaceId, o), l10n.purchasesPaySaved),
+                icon: const Icon(Icons.payments_outlined),
+                label: Text(ownActionLabel(l10n, l10n.purchasesPayAction, o.own?.rule)),
+              ),
+            if (canRelease && o.releasable && o.stepAllowed)
+              OutlinedButton.icon(
+                key: ValueKey('purchase-claim-release-${o.id}'),
+                onPressed: () => _step(context, ref, () => showReleaseDialog(context, workspaceId, o), l10n.purchasesReleaseSaved),
+                icon: const Icon(Icons.lock_open_outlined),
+                label: Text(ownActionLabel(l10n, l10n.purchasesReleaseOwe(owed), o.own?.rule)),
+              ),
+            if (credit != null)
+              OutlinedButton.icon(
+                key: ValueKey('purchase-claim-credit-${o.id}'),
+                onPressed: credit,
+                icon: const Icon(Icons.assignment_return_outlined),
+                label: Text(l10n.supplierCreditNoteRecord),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}

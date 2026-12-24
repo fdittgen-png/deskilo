@@ -10306,6 +10306,48 @@ abstract class AppLocalizations {
   /// **'Settled'**
   String get billSettled;
 
+  /// The column of the purchases list that says where a bill stands
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get billStateColumn;
+
+  /// Why a bill is on hold, after the word On hold
+  ///
+  /// In en, this message translates to:
+  /// **'differs from the goods accepted ({expected} before VAT)'**
+  String billStateHeldBecause(String expected);
+
+  /// What is left of a partly paid bill
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String billStateLeft(String amount);
+
+  /// The state of a paid supplier bill
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get billStatePaid;
+
+  /// The state of a paid supplier bill with the day of its last payment
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on {date}'**
+  String billStatePaidOn(String date);
+
+  /// The state of a supplier bill whose rest a credit note took
+  ///
+  /// In en, this message translates to:
+  /// **'Settled by credit'**
+  String get billStateSettledByCredit;
+
+  /// What the supplier owes after a credit note took more than was left, after the state
+  ///
+  /// In en, this message translates to:
+  /// **'the supplier owes {amount}'**
+  String billStateSupplierOwes(String amount);
+
   /// Bill section header (#132): the member's percentage; the band fee renders as the trailing amount. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).
   ///
   /// In en, this message translates to:
@@ -61391,6 +61433,12 @@ abstract class AppLocalizations {
   /// **'State the VAT to deduct'**
   String get purchaseTaxState;
 
+  /// The title of a purchase document: what it is and its number
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} {number}'**
+  String purchaseTitleNumber(String kind, String number);
+
   /// #2577 the three status chips of a purchase document
   ///
   /// In en, this message translates to:
@@ -61979,6 +62027,12 @@ abstract class AppLocalizations {
   /// **'Release'**
   String get purchasesReleaseAction;
 
+  /// The button that releases a held bill, with what is then owed
+  ///
+  /// In en, this message translates to:
+  /// **'Release and owe {amount}'**
+  String purchasesReleaseOwe(String amount);
+
   /// #4968 purchase controls
   ///
   /// In en, this message translates to:
@@ -62008,6 +62062,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Release the held bill'**
   String get purchasesReleaseTitle;
+
+  /// What releasing a held bill means, in the dialog
+  ///
+  /// In en, this message translates to:
+  /// **'The whole amount of {amount} is then owed to the supplier.'**
+  String purchasesReleaseWhole(String amount);
 
   /// #4968 purchase controls
   ///

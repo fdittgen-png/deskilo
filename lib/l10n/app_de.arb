@@ -3994,6 +3994,13 @@
   "billServices": "Bezogene Leistungen",
   "billServicesTotal": "Summe Leistungen",
   "billSettled": "Beglichen",
+  "billStateColumn": "Stand",
+  "billStateHeldBecause": "weicht von der angenommenen Ware ab ({expected} ohne MwSt.)",
+  "billStateLeft": "noch {amount}",
+  "billStatePaid": "Bezahlt",
+  "billStatePaidOn": "Bezahlt am {date}",
+  "billStateSettledByCredit": "Durch Gutschrift ausgeglichen",
+  "billStateSupplierOwes": "der Lieferant schuldet {amount}",
   "billSubscription": "Abo {pct}",
   "billSubscriptionMonth": "Abonnement {month} {pct}",
   "@billSubscriptionMonth": {
@@ -21508,6 +21515,7 @@
   "purchaseTaxNotApproved": "Der Beleg ist nicht mehr genehmigt. Die Vorsteuer wurde nicht gespeichert.",
   "purchaseTaxNotQualified": "Steuer nicht qualifiziert",
   "purchaseTaxState": "Vorsteuer angeben",
+  "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Ungeprüft (vor dem Einkauf abgelegt)",
   "purchasesAddBill": "Lieferantenrechnung hinzufügen",
   "@purchasesAddBill": {
@@ -21870,11 +21878,13 @@
     "description": "#2574 supplier bills"
   },
   "purchasesReleaseAction": "Freigeben",
+  "purchasesReleaseOwe": "Freigeben und {amount} schulden",
   "purchasesReleaseReason": "Warum sie bezahlt werden darf",
   "purchasesReleaseReasonNeeded": "Geben Sie an, warum die Rechnung freigegeben wird",
   "purchasesReleaseRefused": "Die Rechnung wurde nicht freigegeben",
   "purchasesReleaseSaved": "Freigegeben: die Rechnung kann bezahlt werden",
   "purchasesReleaseTitle": "Gesperrte Rechnung freigeben",
+  "purchasesReleaseWhole": "Danach ist der ganze Betrag von {amount} dem Lieferanten geschuldet.",
   "purchasesReleasedBecause": "Freigegeben: {reason}",
   "purchasesReversalLine": "Stornierung · {amount}",
   "@purchasesReversalLine": {

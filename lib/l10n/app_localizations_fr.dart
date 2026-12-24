@@ -6996,6 +6996,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billSettled => 'Réglé';
 
   @override
+  String get billStateColumn => 'État';
+
+  @override
+  String billStateHeldBecause(String expected) {
+    return 'diffère des marchandises acceptées ($expected HT)';
+  }
+
+  @override
+  String billStateLeft(String amount) {
+    return 'reste $amount';
+  }
+
+  @override
+  String get billStatePaid => 'Payée';
+
+  @override
+  String billStatePaidOn(String date) {
+    return 'Payée le $date';
+  }
+
+  @override
+  String get billStateSettledByCredit => 'Réglée par avoir';
+
+  @override
+  String billStateSupplierOwes(String amount) {
+    return 'le fournisseur doit $amount';
+  }
+
+  @override
   String billSubscription(String pct) {
     return 'Abonnement $pct';
   }
@@ -39911,6 +39940,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseTaxState => 'Indiquer la TVA déductible';
 
   @override
+  String purchaseTitleNumber(String kind, String number) {
+    return '$kind $number';
+  }
+
+  @override
   String get purchaseUnverified => 'Non vérifié (classé avant les achats)';
 
   @override
@@ -40249,6 +40283,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchasesReleaseAction => 'Débloquer';
 
   @override
+  String purchasesReleaseOwe(String amount) {
+    return 'Débloquer et devoir $amount';
+  }
+
+  @override
   String get purchasesReleaseReason => 'Pourquoi elle peut être payée';
 
   @override
@@ -40263,6 +40302,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesReleaseTitle => 'Débloquer la facture bloquée';
+
+  @override
+  String purchasesReleaseWhole(String amount) {
+    return 'Le montant entier de $amount est alors dû au fournisseur.';
+  }
 
   @override
   String purchasesReleasedBecause(String reason) {

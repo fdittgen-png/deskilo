@@ -6916,6 +6916,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billSettled => 'Settled';
 
   @override
+  String get billStateColumn => 'State';
+
+  @override
+  String billStateHeldBecause(String expected) {
+    return 'differs from the goods accepted ($expected before VAT)';
+  }
+
+  @override
+  String billStateLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String get billStatePaid => 'Paid';
+
+  @override
+  String billStatePaidOn(String date) {
+    return 'Paid on $date';
+  }
+
+  @override
+  String get billStateSettledByCredit => 'Settled by credit';
+
+  @override
+  String billStateSupplierOwes(String amount) {
+    return 'the supplier owes $amount';
+  }
+
+  @override
   String billSubscription(String pct) {
     return 'Subscription $pct';
   }
@@ -39461,6 +39490,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseTaxState => 'State the VAT to deduct';
 
   @override
+  String purchaseTitleNumber(String kind, String number) {
+    return '$kind $number';
+  }
+
+  @override
   String get purchaseUnverified => 'Unverified (filed before purchases)';
 
   @override
@@ -39799,6 +39833,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchasesReleaseAction => 'Release';
 
   @override
+  String purchasesReleaseOwe(String amount) {
+    return 'Release and owe $amount';
+  }
+
+  @override
   String get purchasesReleaseReason => 'Why it may be paid';
 
   @override
@@ -39812,6 +39851,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesReleaseTitle => 'Release the held bill';
+
+  @override
+  String purchasesReleaseWhole(String amount) {
+    return 'The whole amount of $amount is then owed to the supplier.';
+  }
 
   @override
   String purchasesReleasedBecause(String reason) {

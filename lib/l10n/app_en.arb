@@ -9128,6 +9128,54 @@
   "@billSettled": {
     "description": "Footer state when the period balance is zero or positive"
   },
+  "billStateColumn": "State",
+  "@billStateColumn": {
+    "description": "The column of the purchases list that says where a bill stands"
+  },
+  "billStateHeldBecause": "differs from the goods accepted ({expected} before VAT)",
+  "@billStateHeldBecause": {
+    "description": "Why a bill is on hold, after the word On hold",
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "billStateLeft": "{amount} left",
+  "@billStateLeft": {
+    "description": "What is left of a partly paid bill",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billStatePaid": "Paid",
+  "@billStatePaid": {
+    "description": "The state of a paid supplier bill"
+  },
+  "billStatePaidOn": "Paid on {date}",
+  "@billStatePaidOn": {
+    "description": "The state of a paid supplier bill with the day of its last payment",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "billStateSettledByCredit": "Settled by credit",
+  "@billStateSettledByCredit": {
+    "description": "The state of a supplier bill whose rest a credit note took"
+  },
+  "billStateSupplierOwes": "the supplier owes {amount}",
+  "@billStateSupplierOwes": {
+    "description": "What the supplier owes after a credit note took more than was left, after the state",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "billSubscription": "Subscription {pct}",
   "@billSubscription": {
     "description": "Bill section header (#132): the member's percentage; the band fee renders as the trailing amount. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).",
@@ -52350,6 +52398,18 @@
   "@purchaseTaxState": {
     "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxState"
   },
+  "purchaseTitleNumber": "{kind} {number}",
+  "@purchaseTitleNumber": {
+    "description": "The title of a purchase document: what it is and its number",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseUnverified": "Unverified (filed before purchases)",
   "@purchaseUnverified": {
     "description": "#2577 the three status chips of a purchase document"
@@ -52825,6 +52885,15 @@
   "@purchasesReleaseAction": {
     "description": "#4968 purchase controls"
   },
+  "purchasesReleaseOwe": "Release and owe {amount}",
+  "@purchasesReleaseOwe": {
+    "description": "The button that releases a held bill, with what is then owed",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "purchasesReleaseReason": "Why it may be paid",
   "@purchasesReleaseReason": {
     "description": "#4968 purchase controls"
@@ -52844,6 +52913,15 @@
   "purchasesReleaseTitle": "Release the held bill",
   "@purchasesReleaseTitle": {
     "description": "#4968 purchase controls"
+  },
+  "purchasesReleaseWhole": "The whole amount of {amount} is then owed to the supplier.",
+  "@purchasesReleaseWhole": {
+    "description": "What releasing a held bill means, in the dialog",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "purchasesReleasedBecause": "Released: {reason}",
   "@purchasesReleasedBecause": {

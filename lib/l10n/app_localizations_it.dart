@@ -6978,6 +6978,35 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billSettled => 'Saldato';
 
   @override
+  String get billStateColumn => 'Stato';
+
+  @override
+  String billStateHeldBecause(String expected) {
+    return 'differisce dalla merce accettata ($expected IVA esclusa)';
+  }
+
+  @override
+  String billStateLeft(String amount) {
+    return 'restano $amount';
+  }
+
+  @override
+  String get billStatePaid => 'Pagata';
+
+  @override
+  String billStatePaidOn(String date) {
+    return 'Pagata il $date';
+  }
+
+  @override
+  String get billStateSettledByCredit => 'Saldata con nota di credito';
+
+  @override
+  String billStateSupplierOwes(String amount) {
+    return 'il fornitore deve $amount';
+  }
+
+  @override
   String billSubscription(String pct) {
     return 'Abbonamento $pct';
   }
@@ -39808,6 +39837,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseTaxState => 'Indicare l\'IVA detraibile';
 
   @override
+  String purchaseTitleNumber(String kind, String number) {
+    return '$kind $number';
+  }
+
+  @override
   String get purchaseUnverified =>
       'Non verificato (archiviato prima degli acquisti)';
 
@@ -40146,6 +40180,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchasesReleaseAction => 'Sblocca';
 
   @override
+  String purchasesReleaseOwe(String amount) {
+    return 'Sbloccare e dovere $amount';
+  }
+
+  @override
   String get purchasesReleaseReason => 'Perché può essere pagata';
 
   @override
@@ -40160,6 +40199,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchasesReleaseTitle => 'Sblocca la fattura bloccata';
+
+  @override
+  String purchasesReleaseWhole(String amount) {
+    return 'Dopo è dovuto al fornitore l’intero importo di $amount.';
+  }
 
   @override
   String purchasesReleasedBecause(String reason) {

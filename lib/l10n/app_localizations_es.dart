@@ -6966,6 +6966,35 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billSettled => 'Al día';
 
   @override
+  String get billStateColumn => 'Estado';
+
+  @override
+  String billStateHeldBecause(String expected) {
+    return 'difiere de las mercancías aceptadas ($expected sin IVA)';
+  }
+
+  @override
+  String billStateLeft(String amount) {
+    return 'quedan $amount';
+  }
+
+  @override
+  String get billStatePaid => 'Pagada';
+
+  @override
+  String billStatePaidOn(String date) {
+    return 'Pagada el $date';
+  }
+
+  @override
+  String get billStateSettledByCredit => 'Saldada con un abono';
+
+  @override
+  String billStateSupplierOwes(String amount) {
+    return 'el proveedor debe $amount';
+  }
+
+  @override
   String billSubscription(String pct) {
     return 'Suscripción $pct';
   }
@@ -39727,6 +39756,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseTaxState => 'Indicar el IVA deducible';
 
   @override
+  String purchaseTitleNumber(String kind, String number) {
+    return '$kind $number';
+  }
+
+  @override
   String get purchaseUnverified =>
       'Sin verificar (archivado antes de las compras)';
 
@@ -40065,6 +40099,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchasesReleaseAction => 'Liberar';
 
   @override
+  String purchasesReleaseOwe(String amount) {
+    return 'Liberar y deber $amount';
+  }
+
+  @override
   String get purchasesReleaseReason => 'Por qué puede pagarse';
 
   @override
@@ -40079,6 +40118,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchasesReleaseTitle => 'Liberar la factura retenida';
+
+  @override
+  String purchasesReleaseWhole(String amount) {
+    return 'Después se debe al proveedor el importe completo de $amount.';
+  }
 
   @override
   String purchasesReleasedBecause(String reason) {

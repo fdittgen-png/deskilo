@@ -6986,6 +6986,35 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billSettled => 'Beglichen';
 
   @override
+  String get billStateColumn => 'Stand';
+
+  @override
+  String billStateHeldBecause(String expected) {
+    return 'weicht von der angenommenen Ware ab ($expected ohne MwSt.)';
+  }
+
+  @override
+  String billStateLeft(String amount) {
+    return 'noch $amount';
+  }
+
+  @override
+  String get billStatePaid => 'Bezahlt';
+
+  @override
+  String billStatePaidOn(String date) {
+    return 'Bezahlt am $date';
+  }
+
+  @override
+  String get billStateSettledByCredit => 'Durch Gutschrift ausgeglichen';
+
+  @override
+  String billStateSupplierOwes(String amount) {
+    return 'der Lieferant schuldet $amount';
+  }
+
+  @override
   String billSubscription(String pct) {
     return 'Abo $pct';
   }
@@ -39865,6 +39894,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseTaxState => 'Vorsteuer angeben';
 
   @override
+  String purchaseTitleNumber(String kind, String number) {
+    return '$kind $number';
+  }
+
+  @override
   String get purchaseUnverified => 'Ungeprüft (vor dem Einkauf abgelegt)';
 
   @override
@@ -40203,6 +40237,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchasesReleaseAction => 'Freigeben';
 
   @override
+  String purchasesReleaseOwe(String amount) {
+    return 'Freigeben und $amount schulden';
+  }
+
+  @override
   String get purchasesReleaseReason => 'Warum sie bezahlt werden darf';
 
   @override
@@ -40218,6 +40257,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesReleaseTitle => 'Gesperrte Rechnung freigeben';
+
+  @override
+  String purchasesReleaseWhole(String amount) {
+    return 'Danach ist der ganze Betrag von $amount dem Lieferanten geschuldet.';
+  }
 
   @override
   String purchasesReleasedBecause(String reason) {

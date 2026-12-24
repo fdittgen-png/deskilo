@@ -3994,6 +3994,13 @@
   "billServices": "Services consommés",
   "billServicesTotal": "Total des services",
   "billSettled": "Réglé",
+  "billStateColumn": "État",
+  "billStateHeldBecause": "diffère des marchandises acceptées ({expected} HT)",
+  "billStateLeft": "reste {amount}",
+  "billStatePaid": "Payée",
+  "billStatePaidOn": "Payée le {date}",
+  "billStateSettledByCredit": "Réglée par avoir",
+  "billStateSupplierOwes": "le fournisseur doit {amount}",
   "billSubscription": "Abonnement {pct}",
   "billSubscriptionMonth": "Abonnement {month} {pct}",
   "@billSubscriptionMonth": {
@@ -21508,6 +21515,7 @@
   "purchaseTaxNotApproved": "Le document n'est plus approuvé. Sa TVA n'a pas été enregistrée.",
   "purchaseTaxNotQualified": "TVA non qualifiée",
   "purchaseTaxState": "Indiquer la TVA déductible",
+  "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Non vérifié (classé avant les achats)",
   "purchasesAddBill": "Ajouter une facture fournisseur",
   "@purchasesAddBill": {
@@ -21870,11 +21878,13 @@
     "description": "#2574 supplier bills"
   },
   "purchasesReleaseAction": "Débloquer",
+  "purchasesReleaseOwe": "Débloquer et devoir {amount}",
   "purchasesReleaseReason": "Pourquoi elle peut être payée",
   "purchasesReleaseReasonNeeded": "Indiquez pourquoi la facture est débloquée",
   "purchasesReleaseRefused": "La facture n’a pas été débloquée",
   "purchasesReleaseSaved": "Débloquée : la facture peut être payée",
   "purchasesReleaseTitle": "Débloquer la facture bloquée",
+  "purchasesReleaseWhole": "Le montant entier de {amount} est alors dû au fournisseur.",
   "purchasesReleasedBecause": "Débloquée : {reason}",
   "purchasesReversalLine": "Annulation · {amount}",
   "@purchasesReversalLine": {

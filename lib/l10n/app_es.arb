@@ -3994,6 +3994,13 @@
   "billServices": "Servicios consumidos",
   "billServicesTotal": "Total de servicios",
   "billSettled": "Al día",
+  "billStateColumn": "Estado",
+  "billStateHeldBecause": "difiere de las mercancías aceptadas ({expected} sin IVA)",
+  "billStateLeft": "quedan {amount}",
+  "billStatePaid": "Pagada",
+  "billStatePaidOn": "Pagada el {date}",
+  "billStateSettledByCredit": "Saldada con un abono",
+  "billStateSupplierOwes": "el proveedor debe {amount}",
   "billSubscription": "Suscripción {pct}",
   "billSubscriptionMonth": "Suscripción {month} {pct}",
   "@billSubscriptionMonth": {
@@ -21508,6 +21515,7 @@
   "purchaseTaxNotApproved": "El documento ya no está aprobado. Su IVA no se ha guardado.",
   "purchaseTaxNotQualified": "Impuesto no cualificado",
   "purchaseTaxState": "Indicar el IVA deducible",
+  "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Sin verificar (archivado antes de las compras)",
   "purchasesAddBill": "Añadir factura de proveedor",
   "@purchasesAddBill": {
@@ -21870,11 +21878,13 @@
     "description": "#2574 supplier bills"
   },
   "purchasesReleaseAction": "Liberar",
+  "purchasesReleaseOwe": "Liberar y deber {amount}",
   "purchasesReleaseReason": "Por qué puede pagarse",
   "purchasesReleaseReasonNeeded": "Indique por qué se libera la factura",
   "purchasesReleaseRefused": "La factura no se ha liberado",
   "purchasesReleaseSaved": "Liberada: la factura ya puede pagarse",
   "purchasesReleaseTitle": "Liberar la factura retenida",
+  "purchasesReleaseWhole": "Después se debe al proveedor el importe completo de {amount}.",
   "purchasesReleasedBecause": "Liberada: {reason}",
   "purchasesReversalLine": "Reversión · {amount}",
   "@purchasesReversalLine": {
