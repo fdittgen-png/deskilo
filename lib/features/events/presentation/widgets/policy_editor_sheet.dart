@@ -4,14 +4,18 @@
 // validation_settings_screen.dart until #840 added the chained-validation
 // switches and pushed that file past its budget; the screen keeps the
 // list and the summaries, this file keeps the form.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
+import '../../../../core/format/amount_input.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/amount_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
-import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/help_row.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/validation_policy.dart';
@@ -34,6 +38,7 @@ class PolicyEditorSheet extends StatefulWidget {
     required this.admins,
     required this.people,
     required this.ownerCount,
+    required this.currency,
     required this.scopesOn,
     required this.chainOn,
   });
@@ -45,6 +50,9 @@ class PolicyEditorSheet extends StatefulWidget {
   /// #732 — every active non-owner, for the LISTED scope.
   final List<AdminChoice> people;
   final int ownerCount;
+
+  /// The currency of the business, which the amount of a rule is in.
+  final String currency;
   final bool scopesOn;
 
   /// #840 — the owner exception and one-at-a-time asking.
@@ -64,11 +72,20 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
       }.contains(widget.initial.eventType);
 
   late int _requiredCount = widget.initial.requiredCount.clamp(1, _maxRequired);
-  // #982 — the amount threshold, in whole currency units on screen.
-  late final TextEditingController _minAmount = TextEditingController(
-      text: widget.initial.minAmountCents == 0
-          ? ''
-          : (widget.initial.minAmountCents ~/ 100).toString());
+
+  /// The format the amount is written and read in.
+  late final String _amountLocale = appFormatOf(context).locale;
+
+  /// The stored amount as the field first shows it; empty when the rule
+  /// holds for every amount.
+  late final String _shownAmount = widget.initial.minAmountCents == 0
+      ? ''
+      : amountInputText(widget.initial.minAmountCents,
+          currency: widget.currency, locale: _amountLocale);
+  late final TextEditingController _minAmount =
+      TextEditingController(text: _shownAmount);
+  final GlobalKey _amountPlace = GlobalKey();
+  bool _amountRefused = false;
   late bool _adminsMayValidate = widget.initial.adminsMayValidate;
   late bool _ownerRequired = widget.initial.ownerRequired;
 
@@ -120,7 +137,32 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
                 : _selectedAdminIds.length,
       };
 
+  /// The amount of the rule as entered, in the currency's smallest unit;
+  /// null when the text is no amount. Untouched, or not shown at all, it
+  /// is the stored number.
+  int? get _amount {
+    if (_minAmount.text == _shownAmount) return widget.initial.minAmountCents;
+    final read = readAmountInput(_minAmount.text,
+        locale: _amountLocale, currency: widget.currency, allowNegative: false);
+    return read.problem == null ? read.minor ?? 0 : null;
+  }
+
+  @override
+  void dispose() {
+    _minAmount.dispose();
+    super.dispose();
+  }
+
   void _save() {
+    final amount = _amount;
+    if (amount == null) {
+      setState(() => _amountRefused = true);
+      // the reason stands under the field, which a long rule scrolls away
+      if (_amountPlace.currentContext case final place?) {
+        unawaited(Scrollable.ensureVisible(place, alignment: 0.5));
+      }
+      return;
+    }
     // +1: on admin-initiated events the subject's accept counts too.
     if (_requiredCount > _poolSize + 1) {
       setState(() => _notEnough = true);
@@ -129,7 +171,7 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
     Navigator.of(context).pop(
       widget.initial.copyWith(
         requiredCount: _requiredCount,
-        minAmountCents: (int.tryParse(_minAmount.text.trim()) ?? 0) * 100,
+        minAmountCents: amount,
         adminsMayValidate: _adminsMayValidate,
         eligibleAdminIds: switch (_scope) {
           ValidatorScope.listed => _selectedPeople.toList()..sort(),
@@ -149,6 +191,23 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
       ),
     );
   }
+
+  /// The amount from which on the policy holds the act; empty means every
+  /// amount.
+  Widget _amountField(AppLocalizations l10n) => Padding(
+        key: _amountPlace,
+        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+        child: AppAmountField(
+          key: const Key('validation-min-amount'),
+          controller: _minAmount,
+          currency: widget.currency,
+          allowNegative: false,
+          locale: _amountLocale,
+          showProblem: _amountRefused,
+          label: l10n.validationMinAmount,
+          helper: l10n.validationMinAmountDesc,
+        ),
+      );
 
   /// Which admins may validate: all of them (none picked), or the ones picked.
   Widget _adminChips(AppLocalizations l10n) => AppFilterChips<String?>(
@@ -318,19 +377,7 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
                   onChanged: (value) =>
                       setState(() => _ownerMaySelfValidate = value),
                 ),
-                // #982 — only above this amount does the policy hold the act;
-                // empty means every amount.
-                if (_amountDomain)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                    child: AppTextField(
-                      key: const Key('validation-min-amount'),
-                      controller: _minAmount,
-                      keyboardType: TextInputType.number,
-                      label: l10n.validationMinAmount,
-                      helper: l10n.validationMinAmountDesc,
-                    ),
-                  ),
+                if (_amountDomain) _amountField(l10n),
                 HelpRow.toggle(
                   key: const Key('validation-sequential'),
                   contentPadding: EdgeInsets.zero,
@@ -381,8 +428,11 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
                   ),
                 ),
               const SizedBox(height: AppSpacing.sm),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
+              // one below the other where large text leaves no room side by side
+              OverflowBar(
+                alignment: MainAxisAlignment.end,
+                overflowAlignment: OverflowBarAlignment.end,
+                spacing: AppSpacing.sm,
                 children: [
                   TextButton(
                     key: const ValueKey('policy-editor-sheet-cancel'),
@@ -390,7 +440,6 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
                     onPressed: () => Navigator.of(context).maybePop(),
                     child: Text(l10n.commonCancel),
                   ),
-                  const SizedBox(width: AppSpacing.sm),
                   FilledButton(
                     key: const ValueKey('policy-editor-sheet-save'),
                     onPressed: _save,
