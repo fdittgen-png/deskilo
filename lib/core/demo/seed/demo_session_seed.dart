@@ -433,7 +433,6 @@ SessionHoldings demoSessionHoldings(DateTime today) {
   );
 }
 
-/// A free time with the practitioner's place in the fixed order and the rooms free for it.
 /// What [memberId] holds on [today] when the Demo starts. The clients on the rosters hold what the desk's table says of
 /// them and what paid their places there; the studio's other customers, those made at the desk ([made]) among them, hold
 /// nothing yet; everybody else holds what the Demo's person does ([demoSessionHoldings]).
@@ -484,6 +483,7 @@ const demoRosterUses = {
   '${_rosterUse}max': 'demo-roster-session-stretch',
 };
 
+/// A free time with the practitioner's place in the fixed order and the rooms free for it.
 typedef _Free = ({FreeTime time, int rank, List<String?> rooms});
 /// What an appointment of the Demo occupies: its practitioner, its room (none online) and its range, buffers included.
 typedef _Held = ({String sessionId, String practitionerId, String? room, DateTime from, DateTime to, String bookingId,
