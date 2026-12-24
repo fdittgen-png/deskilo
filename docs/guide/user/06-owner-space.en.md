@@ -729,6 +729,8 @@ You keep who gives your sessions, the services each one gives, and when they wor
 
 **Weekly hours**: each line is a day with a start and an end; **Add hours** adds the next day over the business's working day. **Exceptions**: a date with a start and an end, and **Works in these hours** switched on for extra hours or off for hours not worked. Two lines of one day may touch (9:00–12:00 and 12:00–14:00) but never overlap; an exception needs its date. A line that breaks a rule says so under it, and nothing is saved until it is corrected.
 
+**Taken elsewhere**: a practitioner can let your business know when they are taken at another business on the same server. You learn the start and the end only, as time away: no appointment is offered then, and a class is not moved to it. Of a business on another server nothing is known, which never means that the person is free. **Minutes needed between two places** (0 to 240): when a moved class leaves less time than that, the planner says that the time to get there is short. Go on with a reason, which is kept with the change, or go back to the draft. Customers are not affected.
+
 <!-- anchor: user.sessions.practitioners.engagements -->
 #### Engagements
 

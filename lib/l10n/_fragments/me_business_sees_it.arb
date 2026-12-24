@@ -207,6 +207,10 @@
       }
     }
   },
+  "meLeaveTeacher": "Se insegna lì, la sua scheda di insegnante resta presso l’attività e non è più collegata a lei.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
   "meEndBillingBody": "Non legge più queste fatture qui. L’attività le conserva e può invitarla di nuovo.",
   "@meEndBillingBody": {
     "description": "What ending an access to invoices does"
@@ -277,6 +281,8 @@
   "@meKnownOnTheWay": {
     "description": "A request to a business of another installation has no answer yet"
   },
+  "visibilityBusyTimes": "I miei orari occupati",
+  "visibilityBusyTimesNote": "Per un’attività in cui insegna: quando è occupato in un’altra attività di questo server. Conosce l’inizio e la fine, nient’altro, e pianifica di conseguenza. A un’attività di un altro server si risponde «non noto», mai «libero».",
   "meAudienceAlways": "Le attività di cui fa parte vedono sempre il suo nome e la sua foto. Questa scelta vale per tutti gli altri.",
   "@meAudienceAlways": {
     "description": "Who sees me, at Name and photo: whom the choice does not concern"

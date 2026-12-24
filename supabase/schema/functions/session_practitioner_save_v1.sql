@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb, p_expected_revision integer DEFAULT NULL::integer, p_engagements jsonb DEFAULT NULL::jsonb)
+CREATE OR REPLACE FUNCTION public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb, p_expected_revision integer DEFAULT NULL::integer, p_engagements jsonb DEFAULT NULL::jsonb, p_travel_minutes integer DEFAULT NULL::integer)
  RETURNS uuid
  LANGUAGE plpgsql
  SET search_path TO 'public'
@@ -40,6 +40,15 @@ begin
     if v_id is null then
       raise exception 'not a practitioner of this business' using errcode = 'DKO01', detail = 'practitioner_unknown';
     end if;
+  end if;
+  -- an app that does not know the minutes sends none and leaves them; no minutes is no row. The practitioner's own row is
+  -- written above in every case, so its revision moves on for a change of the minutes alone too
+  if p_travel_minutes = 0 then
+    delete from public.session_practitioner_travel where workspace_id = p_workspace_id and practitioner_id = v_id;
+  elsif p_travel_minutes is not null then
+    insert into public.session_practitioner_travel (practitioner_id, workspace_id, minutes)
+    values (v_id, p_workspace_id, p_travel_minutes)
+    on conflict (practitioner_id) do update set minutes = excluded.minutes;
   end if;
   -- the services and the week are written whole: what the sheet holds is what the practitioner keeps
   delete from public.session_practitioner_services where workspace_id = p_workspace_id and practitioner_id = v_id;

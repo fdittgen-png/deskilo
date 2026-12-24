@@ -207,6 +207,10 @@
       }
     }
   },
+  "meLeaveTeacher": "Wenn Sie dort unterrichten: Ihr Lehrereintrag bleibt beim Betrieb und ist nicht mehr mit Ihnen verknüpft.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
   "meEndBillingBody": "Sie lesen diese Rechnungen hier nicht mehr. Der Betrieb behält sie und kann Sie wieder einladen.",
   "@meEndBillingBody": {
     "description": "What ending an access to invoices does"
@@ -277,6 +281,8 @@
   "@meKnownOnTheWay": {
     "description": "A request to a business of another installation has no answer yet"
   },
+  "visibilityBusyTimes": "Meine belegten Zeiten",
+  "visibilityBusyTimesNote": "Für einen Betrieb, bei dem Sie unterrichten: wann Sie bei einem anderen Betrieb auf diesem Server belegt sind. Er erfährt Anfang und Ende, sonst nichts, und plant um diese Zeiten herum. Ein Betrieb auf einem anderen Server erfährt „nicht bekannt“, nie „frei“.",
   "meAudienceAlways": "Die Betriebe, zu denen Sie gehören, sehen Ihren Namen und Ihr Foto immer. Diese Wahl gilt für alle anderen.",
   "@meAudienceAlways": {
     "description": "Who sees me, at Name and photo: whom the choice does not concern"

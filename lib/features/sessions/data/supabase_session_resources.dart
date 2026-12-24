@@ -6,13 +6,17 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader,
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/dk_code.dart';
+import '../../../core/codes/pg_code.dart';
 import '../../../core/data/paged_fetch.dart' show fetchAllPages;
+import '../../../core/data/server_error.dart' show serverErrorCode;
+import '../../../core/trace/trace_logger.dart';
 import '../domain/session_resources.dart';
 
 const _rooms = 'session_rooms';
 const _practitioners = 'session_practitioners';
 const _services = 'session_practitioner_services';
 const _hours = 'session_practitioner_hours';
+const _travel = 'session_practitioner_travel';
 
 class SupabaseSessionResources implements SessionResourceRepository {
   SupabaseSessionResources(this._client);
@@ -84,6 +88,7 @@ class SupabaseSessionResources implements SessionResourceRepository {
             .eq('workspace_id', workspaceId)
             .order('practitioner_id', ascending: true)
             .order('starts', ascending: true));
+    final travelOf = await _travelMinutes(workspaceId);
     final servicesOf = <String, Set<String>>{};
     for (final s in services) {
       final r = JsonReader.of(s, context: _services);
@@ -106,12 +111,35 @@ class SupabaseSessionResources implements SessionResourceRepository {
     }
     return [
       for (final row in rows)
-        _practitionerOf(row, servicesOf, hoursOf, exceptionsOf),
+        _practitionerOf(row, servicesOf, hoursOf, exceptionsOf, travelOf),
     ];
   }
 
+  /// The minutes each practitioner of [workspaceId] needs between two places. Whoever does not manage the services is
+  /// answered no row, so nobody has any; a server from before the table answers the same.
+  Future<Map<String, int>> _travelMinutes(String workspaceId) async {
+    try {
+      final rows = await fetchAllPages(
+          table: _travel,
+          build: () => _client
+              .from(_travel)
+              .select('practitioner_id, minutes')
+              .eq('workspace_id', workspaceId)
+              .order('practitioner_id', ascending: true));
+      return {
+        for (final r in rows.map((row) => JsonReader.of(row, context: _travel))) r.string('practitioner_id'): r.integer('minutes'),
+      };
+    } on Object catch (e, st) {
+      if (serverErrorCode(e) case PgCode.pgrstTableNotFound || PgCode.undefinedTable) {
+        TraceLogger.instance.log(TraceLevel.debug, 'sessions', 'the server knows no minutes between two places', error: e, stackTrace: st);
+        return const {};
+      }
+      rethrow;
+    }
+  }
+
   SessionPractitioner _practitionerOf(Map<String, Object?> row, Map<String, Set<String>> servicesOf,
-      Map<String, List<WeeklyHours>> hoursOf, Map<String, List<HoursException>> exceptionsOf) {
+      Map<String, List<WeeklyHours>> hoursOf, Map<String, List<HoursException>> exceptionsOf, Map<String, int> travelOf) {
     final r = JsonReader.of(row, context: _practitioners);
     final id = r.string('id');
     return SessionPractitioner(
@@ -124,6 +152,7 @@ class SupabaseSessionResources implements SessionResourceRepository {
       serviceIds: servicesOf[id] ?? const {},
       hours: PractitionerHours.sortedWeekly(hoursOf[id] ?? const []),
       exceptions: PractitionerHours.sortedExceptions(exceptionsOf[id] ?? const []),
+      travelMinutes: travelOf[id] ?? 0,
       retired: r.stringOrNull('retired_at') != null,
       revision: r.intOrNull('revision') ?? 1,
     );
@@ -137,6 +166,7 @@ class SupabaseSessionResources implements SessionResourceRepository {
       'p_workspace_id': workspaceId,
       'p_id': id,
       'p_expected_revision': expectedRevision,
+      'p_travel_minutes': ?draft.travelMinutes,
       'p_display_name': draft.displayName.trim(),
       'p_public_lines': draft.publicLines.trim(),
       'p_service_ids': [...draft.serviceIds],

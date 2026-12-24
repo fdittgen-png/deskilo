@@ -80,9 +80,14 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   _ => null,
 };
 
-/// The room, the practitioner, or someone else who leads the class is occupied or away at that time.
+/// The change leaves too little time to come from another place and carries no reason.
+const _travelShort = 'travel_short';
+
+/// The room, the practitioner, or someone else who leads the class is occupied or away at that time, or has too short a way.
 String _takenWords(AppLocalizations l10n, String? details) => details == _roomTaken
     ? l10n.refusalSessionRoomTaken
+    : details == _travelShort
+    ? l10n.sessionPlannerTravelShort
     : absenceMeetsClassWords(l10n, details) ?? sessionLeaderRefusalWords(l10n, details) ?? l10n.refusalSessionPractitionerTaken;
 
 /// A change of what a person holds refused (1073, 1250): a freeze, or the desk's give-back of a session.

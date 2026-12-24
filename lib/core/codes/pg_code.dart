@@ -58,6 +58,9 @@ abstract final class PgCode {
   /// PostgREST: the function is not in the schema cache.
   static const pgrstFunctionNotFound = 'PGRST202';
 
+  /// PostgREST: the table is not in the schema cache (a server from before it).
+  static const pgrstTableNotFound = 'PGRST205';
+
   /// PostgREST: it could not connect to the database.
   static const pgrstNoConnection = 'PGRST000';
 
