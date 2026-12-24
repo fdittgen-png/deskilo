@@ -398,8 +398,7 @@ void main() {
     await tester.pumpAndSettle();
     final error = tester.widget<Text>(
         find.byKey(const ValueKey('report-designer-preview-error')));
-    expect(error.data, contains('Footer (under the totals — payment terms, legal mentions): '));
-    expect(error.data, contains('nosuchfilter'));
+    expect(error.data, allOf(contains('— Footer: '), contains('{{ number | nosuchfilter }}')));
 
     // The buttons that print the draft say it in the same words.
     await tester.tap(find.byKey(const ValueKey('invoice-template-quick-preview')));
