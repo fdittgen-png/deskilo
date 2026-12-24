@@ -160,6 +160,7 @@ class AppTextField extends StatelessWidget {
     prefixText: prefixText,
     filled: filled ? true : null,
     isDense: dense || bare || headed ? true : null,
+    contentPadding: headed ? HeadedField.padding : null,
     border: bare ? InputBorder.none : null,
     helperText: helper,
     helperMaxLines: 3,

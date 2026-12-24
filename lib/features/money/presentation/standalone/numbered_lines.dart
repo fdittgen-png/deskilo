@@ -207,14 +207,12 @@ class LineNumberBar extends StatelessWidget {
         ),
         IconButton(
           key: ValueKey('$keyPrefix-line-$index-up'),
-          visualDensity: VisualDensity.compact,
           tooltip: l.lineNumberMoveUp(number),
           onPressed: enabled && index > 0 ? () => move(-1) : null,
           icon: const Icon(Icons.arrow_upward),
         ),
         IconButton(
           key: ValueKey('$keyPrefix-line-$index-down'),
-          visualDensity: VisualDensity.compact,
           tooltip: l.lineNumberMoveDown(number),
           onPressed: enabled && index < draft.lines.length - 1
               ? () => move(1)

@@ -179,7 +179,7 @@ class StandaloneLineEditor extends ConsumerWidget {
     final end = _end(context, l, table, open: open);
     return Padding(
       key: ValueKey('standalone-line-$index'),
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -255,7 +255,7 @@ class StandaloneLineEditor extends ConsumerWidget {
   }
 
   /// [child], a plain text, on the line of the text in the fields beside it.
-  Widget _level(Widget child) => Padding(padding: const EdgeInsets.only(top: AppSpacing.xs), child: child);
+  Widget _level(Widget child) => Padding(padding: EdgeInsets.only(top: HeadedField.padding.top), child: child);
 
   /// The controls of the line: its number with the arrows, what else it has, and its removal.
   List<Widget> _end(BuildContext context, AppLocalizations l, LineTable table, {required bool open, bool inCard = false}) {
@@ -268,7 +268,6 @@ class StandaloneLineEditor extends ConsumerWidget {
         ),
       IconButton(
         key: ValueKey('standalone-line-$index-more'),
-        visualDensity: VisualDensity.compact,
         tooltip: open ? l.lineLess : (set.isEmpty ? l.lineMore : l.lineMoreSet(set.join(', '))),
         icon: Badge(
           key: ValueKey('standalone-line-$index-more-mark'),
@@ -280,7 +279,6 @@ class StandaloneLineEditor extends ConsumerWidget {
       if (onRemove != null)
         IconButton(
           key: ValueKey('standalone-line-$index-remove'),
-          visualDensity: VisualDensity.compact,
           tooltip: l.standaloneInvoiceRemoveLine,
           icon: const Icon(Icons.delete_outline),
           onPressed: enabled ? onRemove : null,

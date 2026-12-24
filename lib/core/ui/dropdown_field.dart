@@ -80,6 +80,7 @@ class AppDropdownField<T> extends StatelessWidget {
       decoration: InputDecoration(
         labelText: headed ? null : label,
         isDense: headed ? true : null,
+        contentPadding: headed ? HeadedField.padding : null,
         errorText: shown,
         errorMaxLines: 4,
         helperText: helper,

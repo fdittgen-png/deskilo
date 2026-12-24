@@ -245,6 +245,7 @@ class _AppDateFieldState extends State<AppDateField> {
         decoration: InputDecoration(
           labelText: headed ? null : widget.label,
           isDense: headed ? true : null,
+          contentPadding: headed ? HeadedField.padding : null,
           helperText: headed ? null : date == null
               ? widget.helper
               : context.l10n.dateFieldReadAs(

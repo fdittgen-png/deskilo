@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 
 /// The measures of the table, at the size the person reads in: a larger text needs wider columns and leaves room for fewer.
 class LineTable {
@@ -26,9 +27,9 @@ class LineTable {
   // content-fit: a page of 768 less its margins holds every column and a readable text
   static const double _rowMinRoom = 768 - 2 * AppSpacing.lg;
   // content-fit: the controls of a line fit behind its total and leave the text its width
-  static const double _endMinRoom = 940;
+  static const double _endMinRoom = 972;
   // content-fit: the same with the day each line is wanted by
-  static const double _datedEndMinRoom = 1120;
+  static const double _datedEndMinRoom = 1152;
 
   double get _measure => _room / _scale;
 
@@ -51,7 +52,7 @@ class LineTable {
   double get number => (endInRow ? 72 : 128) * _scale;
 
   // the buttons do not grow with the text
-  static const double _button = 40;
+  static const double _button = KitMetrics.minTarget;
 
   /// The width of the controls behind the total: the number and its two arrows, more, and the removal.
   double get end => (numbered ? number + 2 * _button : 0) + 2 * _button;
