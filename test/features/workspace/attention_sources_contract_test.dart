@@ -53,6 +53,7 @@ import 'package:deskilo/features/profile/application/privacy_admin.dart';
 import 'package:deskilo/features/reservations/domain/booking_intent.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
+import 'package:deskilo/features/sessions/providers/member_absence_providers.dart';
 import 'package:deskilo/features/sessions/providers/open_places_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_booking_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_cycle_counts.dart';
@@ -602,6 +603,33 @@ final _fixtures = <String, _Fixture>{
               status: status,
               receivedAt: status == 'completed' ? _since(20) : _since(i),
               dueOn: _now.add(Duration(days: 30 - i)),
+            ),
+        ],
+      ),
+    ],
+  ),
+  // the sessions nobody is left to teach: due when the first starts, with no age of their own
+  'openSessions': _Fixture(
+    _Shape.count,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace()),
+      sessionsWithoutTeacherProvider.overrideWith(
+        (ref, id) async => [
+          for (var i = 0; i < n; i++)
+            (
+              absence: MemberAbsence(id: 'absence', memberId: 'm-2', state: AbsenceState.approved, startsAt: _now),
+              session: TouchedSession(
+                sessionId: 'session-$i',
+                kind: TouchedKind.lesson,
+                service: 'Yoga',
+                startsAt: _now.add(Duration(days: 3 - i)),
+                endsAt: _now.add(Duration(days: 3 - i, hours: 1)),
+                practitionerId: 'p-2',
+                teaches: true,
+                otherTeacher: false,
+                booked: 4,
+              ),
             ),
         ],
       ),

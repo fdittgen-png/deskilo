@@ -2057,6 +2057,8 @@ Antes de guardar, el diseñador imprime como prueba cada diseño que usted ha ca
 
 Dos datos le evitan sorpresas. La norma de la carta imprime el destinatario en la ventana de la derecha para un espacio francés y en la de la izquierda para uno alemán, salvo que usted lo modifique. Y un diseño que no se consigue generar nunca bloquea un documento: entra en su lugar el diseño incorporado. Si era su propio diseño, la aplicación se lo dice; el registro de la pantalla [Desarrollador](https://fdittgen-png.github.io/deskilo/#/developer) indica el motivo y el lugar del diseño.
 
+**Quién puede diseñar.** El propietario y toda persona que tenga el permiso **Diseñar los documentos** en la página [Roles](https://fdittgen-png.github.io/deskilo/#/roles). El permiso incluye las imágenes: quien lo tiene añade imágenes a la biblioteca y las sustituye. **Gestionar la biblioteca de documentos** es otro permiso: se refiere a los enlaces de la biblioteca de documentos y no abre el editor de informes.
+
 > **Atención** El texto de un diseño no es asesoramiento jurídico. El aspecto y la traducción por sí solos no establecen el cumplimiento legal ni satisfacen una obligación de facturación electrónica. Lo que debe decir una factura se decide en [Su identidad legal](Guia-de-usuario#su-identidad-legal) y lo confirma su gestor.
 
 **Véase también:** [El editor de informes](Guia-de-usuario#el-editor-de-informes) · [Plantillas listas para usar](Guia-de-usuario#plantillas-ya-preparadas) · [Un diseño por idioma](Guia-de-usuario#un-diseño-por-idioma)

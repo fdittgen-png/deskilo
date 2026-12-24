@@ -1,3 +1,6 @@
+signed-out on  /absences/:absenceId -> /auth
+signed-out on  /absences/mine -> /auth
+signed-out on  /absences/sessions -> /auth
 signed-out on  /accessories -> /auth
 signed-out on  /account-activity -> /auth
 signed-out on  /account-activity/history -> /auth
@@ -73,6 +76,7 @@ signed-out on  /me/spaces/manage -> /auth
 signed-out on  /member/:memberId -> /auth
 signed-out on  /members -> /auth
 signed-out on  /members/:id -> /auth
+signed-out on  /members/client-records/disposal -> /auth
 signed-out on  /members/managed -> /auth
 signed-out on  /members/plans -> /auth
 signed-out on  /members/plans/:id -> /auth
@@ -227,6 +231,9 @@ signed-out on  /vat-declarations/:id -> /auth
 signed-out on  /workspace-code -> /auth
 signed-out on  /workspace-overview -> /auth
 signed-out on  /workspace-settings -> /auth
+signed-out off /absences/:absenceId -> /auth
+signed-out off /absences/mine -> /auth
+signed-out off /absences/sessions -> /auth
 signed-out off /accessories -> /auth
 signed-out off /account-activity -> /auth
 signed-out off /account-activity/history -> /auth
@@ -302,6 +309,7 @@ signed-out off /me/spaces/manage -> /auth
 signed-out off /member/:memberId -> /auth
 signed-out off /members -> /auth
 signed-out off /members/:id -> /auth
+signed-out off /members/client-records/disposal -> /auth
 signed-out off /members/managed -> /auth
 signed-out off /members/plans -> /auth
 signed-out off /members/plans/:id -> /auth
@@ -456,6 +464,9 @@ signed-out off /vat-declarations/:id -> /auth
 signed-out off /workspace-code -> /auth
 signed-out off /workspace-overview -> /auth
 signed-out off /workspace-settings -> /auth
+no-space on  /absences/:absenceId -> /me
+no-space on  /absences/mine -> /me
+no-space on  /absences/sessions -> /me
 no-space on  /accessories -> /me
 no-space on  /account-activity -> (open)
 no-space on  /account-activity/history -> (open)
@@ -531,6 +542,7 @@ no-space on  /me/spaces/manage -> /profiles
 no-space on  /member/:memberId -> /me
 no-space on  /members -> /me
 no-space on  /members/:id -> /me
+no-space on  /members/client-records/disposal -> /me
 no-space on  /members/managed -> /me
 no-space on  /members/plans -> /me
 no-space on  /members/plans/:id -> /me
@@ -685,6 +697,9 @@ no-space on  /vat-declarations/:id -> /me
 no-space on  /workspace-code -> /me
 no-space on  /workspace-overview -> /me
 no-space on  /workspace-settings -> /me
+no-space off /absences/:absenceId -> /me
+no-space off /absences/mine -> /me
+no-space off /absences/sessions -> /me
 no-space off /accessories -> /me
 no-space off /account-activity -> (open)
 no-space off /account-activity/history -> (open)
@@ -760,6 +775,7 @@ no-space off /me/spaces/manage -> /profiles
 no-space off /member/:memberId -> /me
 no-space off /members -> /me
 no-space off /members/:id -> /me
+no-space off /members/client-records/disposal -> /me
 no-space off /members/managed -> /me
 no-space off /members/plans -> /me
 no-space off /members/plans/:id -> /me
@@ -914,6 +930,9 @@ no-space off /vat-declarations/:id -> /me
 no-space off /workspace-code -> /me
 no-space off /workspace-overview -> /me
 no-space off /workspace-settings -> /me
+member on  /absences/:absenceId -> /reserve
+member on  /absences/mine -> /reserve
+member on  /absences/sessions -> /reserve
 member on  /accessories -> /reserve
 member on  /account-activity -> (open)
 member on  /account-activity/history -> (open)
@@ -989,6 +1008,7 @@ member on  /me/spaces/manage -> /profiles
 member on  /member/:memberId -> (open)
 member on  /members -> /reserve
 member on  /members/:id -> /reserve
+member on  /members/client-records/disposal -> /reserve
 member on  /members/managed -> /reserve
 member on  /members/plans -> /reserve
 member on  /members/plans/:id -> /reserve
@@ -1143,6 +1163,9 @@ member on  /vat-declarations/:id -> /reserve
 member on  /workspace-code -> /reserve
 member on  /workspace-overview -> /reserve
 member on  /workspace-settings -> /reserve
+member off /absences/:absenceId -> /messages
+member off /absences/mine -> /messages
+member off /absences/sessions -> /messages
 member off /accessories -> /messages
 member off /account-activity -> (open)
 member off /account-activity/history -> (open)
@@ -1218,6 +1241,7 @@ member off /me/spaces/manage -> /profiles
 member off /member/:memberId -> /messages
 member off /members -> /messages
 member off /members/:id -> /messages
+member off /members/client-records/disposal -> /messages
 member off /members/managed -> /messages
 member off /members/plans -> /messages
 member off /members/plans/:id -> /messages
@@ -1372,6 +1396,9 @@ member off /vat-declarations/:id -> /messages
 member off /workspace-code -> /messages
 member off /workspace-overview -> /messages
 member off /workspace-settings -> /messages
+admin on  /absences/:absenceId -> /calendar
+admin on  /absences/mine -> /calendar
+admin on  /absences/sessions -> /calendar
 admin on  /accessories -> /calendar
 admin on  /account-activity -> (open)
 admin on  /account-activity/history -> (open)
@@ -1447,6 +1474,7 @@ admin on  /me/spaces/manage -> /profiles
 admin on  /member/:memberId -> (open)
 admin on  /members -> (open)
 admin on  /members/:id -> (open)
+admin on  /members/client-records/disposal -> /calendar
 admin on  /members/managed -> (open)
 admin on  /members/plans -> (open)
 admin on  /members/plans/:id -> (open)
@@ -1511,7 +1539,7 @@ admin on  /plan -> /reserve
 admin on  /privacy -> (open)
 admin on  /profiles -> (open)
 admin on  /projects -> /calendar
-admin on  /report-editor -> (open)
+admin on  /report-editor -> /calendar
 admin on  /reports -> (open)
 admin on  /res/:id -> (open)
 admin on  /reservations/period -> /calendar
@@ -1602,6 +1630,9 @@ admin on  /workspace-code -> /calendar
 admin on  /workspace-overview -> /calendar
 admin on  /workspace-settings -> /calendar
 admin on  /money/cash @desk -> /money
+admin off /absences/:absenceId -> /messages
+admin off /absences/mine -> /messages
+admin off /absences/sessions -> /messages
 admin off /accessories -> /messages
 admin off /account-activity -> (open)
 admin off /account-activity/history -> (open)
@@ -1677,6 +1708,7 @@ admin off /me/spaces/manage -> /profiles
 admin off /member/:memberId -> /messages
 admin off /members -> (open)
 admin off /members/:id -> (open)
+admin off /members/client-records/disposal -> /messages
 admin off /members/managed -> /members
 admin off /members/plans -> /members
 admin off /members/plans/:id -> /members
@@ -1831,6 +1863,9 @@ admin off /vat-declarations/:id -> /messages
 admin off /workspace-code -> /messages
 admin off /workspace-overview -> /messages
 admin off /workspace-settings -> /messages
+owner on  /absences/:absenceId -> /calendar
+owner on  /absences/mine -> /calendar
+owner on  /absences/sessions -> /calendar
 owner on  /accessories -> /calendar
 owner on  /account-activity -> (open)
 owner on  /account-activity/history -> (open)
@@ -1906,6 +1941,7 @@ owner on  /me/spaces/manage -> /profiles
 owner on  /member/:memberId -> (open)
 owner on  /members -> (open)
 owner on  /members/:id -> (open)
+owner on  /members/client-records/disposal -> /calendar
 owner on  /members/managed -> (open)
 owner on  /members/plans -> (open)
 owner on  /members/plans/:id -> (open)
@@ -2061,6 +2097,9 @@ owner on  /workspace-code -> (open)
 owner on  /workspace-overview -> /calendar
 owner on  /workspace-settings -> (open)
 owner on  /money/cash @desk -> /money
+owner off /absences/:absenceId -> /messages
+owner off /absences/mine -> /messages
+owner off /absences/sessions -> /messages
 owner off /accessories -> /messages
 owner off /account-activity -> (open)
 owner off /account-activity/history -> (open)
@@ -2136,6 +2175,7 @@ owner off /me/spaces/manage -> /profiles
 owner off /member/:memberId -> /messages
 owner off /members -> (open)
 owner off /members/:id -> (open)
+owner off /members/client-records/disposal -> /messages
 owner off /members/managed -> /members
 owner off /members/plans -> /members
 owner off /members/plans/:id -> /members

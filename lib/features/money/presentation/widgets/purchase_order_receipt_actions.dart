@@ -13,6 +13,7 @@ import '../purchase_order_stock_seam.dart';
 import 'purchase_order_bill_action.dart';
 import 'purchase_order_lines.dart';
 import 'purchase_order_receive_button.dart';
+import 'supplier_credit_note_opener.dart';
 
 /// The lines of an order, what is in stock of them, and what is recorded next: a delivery, the supplier's bill.
 class PurchaseOrderReceiptActions extends ConsumerWidget {
@@ -41,6 +42,8 @@ class PurchaseOrderReceiptActions extends ConsumerWidget {
         if (canWrite && order.receivable) PurchaseOrderReceiveButton(order: order, workspaceId: workspaceId),
         if (canWrite && PurchaseOrderBillAction.chargeable(order))
           PurchaseOrderBillAction(order: order, workspaceId: workspaceId),
+        if (canWrite && PurchaseOrderCreditAction.rejected(order))
+          PurchaseOrderCreditAction(order: order, workspaceId: workspaceId),
       ],
     );
   }

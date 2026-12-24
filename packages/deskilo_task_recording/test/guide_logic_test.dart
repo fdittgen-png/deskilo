@@ -42,10 +42,24 @@ const _workshop = ActionRegistry(
       generic: GenericAction.openWindow,
     ),
     ActionSpec(
+      'shop.type',
+      surface: 'shop.any',
+      kind: ActionKind.fieldCommit,
+      generic: GenericAction.commitField,
+      targets: {'length'},
+    ),
+    ActionSpec(
       'bench.cut',
       surface: 'shop.bench',
       kind: ActionKind.submit,
       outcomes: {'cut.done', 'cut.refused'},
+    ),
+    ActionSpec(
+      'bench.sort',
+      surface: 'shop.bench',
+      kind: ActionKind.submit,
+      outcomes: {'cut.done', 'cut.refused'},
+      replacesPress: true,
     ),
   ],
   outcomes: [
@@ -88,6 +102,9 @@ class _Pages implements PageCatalogue {
   @override
   String? pageOfAction(String? id) =>
       pageOfSurface(_workshop.action(id)?.surface);
+
+  @override
+  String? entryOf(String page) => page == '/order/:id' ? '/store' : page;
 }
 
 const _pages = _Pages();
@@ -109,6 +126,9 @@ TaskRecording _recording(List<Map<String, Object?>> rows) => TaskRecording(
         actionVersion: 1,
         target: row['target'] as String?,
         op: row['op'] as String?,
+        state: row['op'] != null && row['outcome'] == null
+            ? ObservationState.attempted
+            : null,
         outcome: row['outcome'] as String?,
         payload: SafePayload.minimize(
           const {'label', 'drawer'},
@@ -160,6 +180,40 @@ void main() {
     expect(cut.anchor, 'saw');
     expect(cut.destination, '/bench');
     expect(cut.recovery.single.isAdvice, isTrue);
+  });
+
+  test('a command reported in place of its press has no button before it', () {
+    Map<String, Object?> sort(String op) => {
+      'action': 'bench.sort',
+      'surface': 'shop.bench',
+      'op': op,
+    };
+    const saw = {'action': 'shop.press', 'target': 'saw'};
+    final [_, sorted] = _compiled([saw, sort('a')]).steps;
+    expect((sorted.action, sorted.anchor), ('bench.sort', null));
+    // Refused and repeated: what was pressed before it has not led to it.
+    final again = _compiled([
+      saw,
+      sort('a'),
+      {
+        'kind': StepKind.observation,
+        'surface': 'shop.bench',
+        'op': 'a',
+        'outcome': 'cut.refused',
+      },
+      sort('b'),
+    ]);
+    expect(again.steps.map((s) => s.action), ['shop.press', 'bench.sort']);
+  });
+
+  test('a command sent from a field has no button', () {
+    final guide = _compiled([
+      {'action': 'shop.press', 'target': 'saw'},
+      {'action': 'shop.type', 'target': 'length'},
+      {'action': 'bench.cut', 'surface': 'shop.bench', 'op': 'a'},
+    ]);
+    expect(guide.steps.last.action, 'bench.cut');
+    expect(guide.steps.last.anchor, isNull);
   });
 
   test('a control without one name becomes a step for the reader alone', () {
@@ -236,6 +290,46 @@ void main() {
       expect(refused.accepted, isFalse);
       expect(refused.issues.single.path, path);
     }
+  });
+
+  test('the control of a step: its action\'s, its target\'s, its anchor', () {
+    final registry = ActionRegistry(
+      contractVersion: 1,
+      surfaces: const [RecorderSurface('shop.any')],
+      actions: [
+        const ActionSpec(
+          'fixed',
+          surface: 'shop.any',
+          kind: ActionKind.select,
+          control: 'lever',
+        ),
+        ActionSpec(
+          'chosen',
+          surface: 'shop.any',
+          kind: ActionKind.select,
+          controlOf: (target) => target == 'saw' ? 'saw-button' : null,
+        ),
+      ],
+      outcomes: const [],
+      prerequisites: const [],
+      safeFields: const {},
+      acceptsPage: _isPage,
+    );
+    String? control(String? action, {String? target}) => guideStepControl(
+      GuideStep(
+        id: 'g1',
+        kind: GuideStepKind.perform,
+        action: action,
+        target: target,
+        anchor: 'anchor',
+      ),
+      registry: registry,
+    );
+    expect(control('fixed', target: 'saw'), 'lever');
+    expect(control('chosen', target: 'saw'), 'saw-button');
+    expect(control('chosen', target: 'drill'), 'anchor');
+    expect(control('chosen'), 'anchor');
+    expect(control(null), 'anchor');
   });
 
   group('pages and edits', () {

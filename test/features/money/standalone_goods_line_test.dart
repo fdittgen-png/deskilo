@@ -12,6 +12,7 @@ import 'package:deskilo/features/money/domain/line_unit.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/standalone/document_customer_field.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
+import 'package:deskilo/features/money/presentation/standalone/standalone_line_editor.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart';
 import 'package:deskilo/features/money/providers/item_rates_provider.dart';
@@ -28,6 +29,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/open_line.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/replacing_overrides.dart';
 import '../../helpers/unit_line_prices.dart';
@@ -80,6 +82,7 @@ Future<BuildContext> _pump(WidgetTester tester, StandaloneLineForm form, {requir
 }
 
 Future<void> _choose(WidgetTester tester, String name) async {
+  await openLine(tester, 0);
   await tester.tap(find.byKey(const ValueKey('standalone-line-0-goods')));
   await tester.pumpAndSettle();
   await tester.tap(find.text(name).last);
@@ -119,6 +122,7 @@ Future<_Prices> _openInvoice(
   Size size = const Size(900, 2400),
   ({bool exempt, String wording})? noVat,
   StandaloneLine? draft,
+  Set<String> features = const {'standaloneInvoicing', 'stockManagement', 'customerQuotes'},
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -141,7 +145,7 @@ Future<_Prices> _openInvoice(
             },
     ),
     overrides: replacingOverrides(standardTestOverrides(), [
-      enabledFeatureKeysProvider.overrideWithValue(const {'standaloneInvoicing', 'stockManagement', 'customerQuotes'}),
+      enabledFeatureKeysProvider.overrideWithValue(features),
       linePriceReaderProvider.overrideWithValue(prices),
       invoiceGoodsItemsProvider.overrideWith(
         (ref, ws) async => const [
@@ -173,6 +177,7 @@ void _customer(WidgetTester tester, String id) =>
 
 /// Picks the item called [name] on the first line of the invoice.
 Future<void> _pickGoods(WidgetTester tester, String name) async {
+  await openLine(tester, 0);
   await _settle(tester);
   final field = tester.widget<AppDropdownField<String?>>(find.byKey(const ValueKey('standalone-line-0-goods')));
   field.onChanged!(field.items.firstWhere((i) => i.$2 == name).$1);
@@ -264,6 +269,25 @@ void main() {
       expect(find.text(_en.linePriceList), findsOneWidget);
     });
 
+    testWidgets('the agreed price stands with quotes and orders off too', (tester) async {
+      final world = await _openInvoice(tester, features: const {'standaloneInvoicing', 'stockManagement'});
+      _customer(tester, 'm-agreed');
+      await _pickGoods(tester, 'Garrigue 33 cl');
+      expect(_priceShown(tester), '3.80');
+      expect(find.text(_en.linePriceBesideList(_en.linePriceNegotiated, '€4.00')), findsOneWidget);
+      expect(world.asked.last.memberId, 'm-agreed');
+
+      // unread, no list price takes its place, and a typed price stays
+      world.down = true;
+      await _pickGoods(tester, 'Magnesium');
+      expect(_priceShown(tester), isEmpty);
+      expect(find.text(_en.linePriceUnread), findsOneWidget);
+      await tester.enterText(find.byKey(const ValueKey('standalone-line-0-price')), '3.10');
+      _customer(tester, 'm-other');
+      await _settle(tester);
+      expect(_priceShown(tester), '3.10');
+    });
+
     testWidgets('another item brings its own rate, and a rate chosen by hand stays', (tester) async {
       await _openInvoice(tester);
       _customer(tester, 'm-other');
@@ -314,7 +338,7 @@ void main() {
   });
 
   for (final width in const [390.0, 768.0, 1440.0]) {
-    testWidgets('at ${width.toInt()} px the line is one card with price and unit side by side', (tester) async {
+    testWidgets('at ${width.toInt()} px the quantity and its unit stand side by side, and the price beside them where there is room', (tester) async {
       await loadSheetFonts(always: true);
       await _openInvoice(tester, size: Size(width, 1800));
       expect(tester.takeException(), isNull);
@@ -325,12 +349,13 @@ void main() {
       final unit = tester.getRect(find.byKey(const ValueKey('standalone-line-0-unit')));
       expect(card.top, greaterThan(customer.bottom));
       expect(card.right, lessThanOrEqualTo(width));
-      expect((price.top - unit.top).abs(), lessThan(2), reason: 'side by side');
-      expect(unit.left, greaterThan(price.right));
+      expect((quantity.top - unit.top).abs(), lessThan(2), reason: 'side by side');
+      expect(unit.left, greaterThan(quantity.right));
       if (width == 390) {
         expect(price.top, greaterThan(quantity.bottom), reason: 'under the quantity on a phone');
       } else {
         expect((quantity.top - price.top).abs(), lessThan(2), reason: 'one row with room for it');
+        expect(price.left, greaterThan(unit.right));
       }
     });
   }

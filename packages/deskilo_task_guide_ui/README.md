@@ -1,11 +1,14 @@
 # deskilo_task_guide_ui
 
-What a running task guide shows, as Flutter widgets for any host. Internal,
+What a running task guide shows, as Flutter widgets for any host, and what a
+person does on the host's screens, captured for a recording. Internal,
 `publish_to: none`. The guide itself, its steps and its state machine are in
 `deskilo_task_recording`; nothing here knows an application.
 
 ## What is in the package
 
+- `GuideHost` (`guide_host.dart`): the layer over the app. It places the pane,
+  the circle and the ring, and does what the reader asks of them.
 - `GuidePane` (`guide_pane.dart`): the step, what stands in its way, the
   buttons, and the list of all steps.
 - `GuideBubble` and `GuideBubbleMenu` (`guide_bubble.dart`,
@@ -14,24 +17,60 @@ What a running task guide shows, as Flutter widgets for any host. Internal,
   from the pane, so that both always offer the same.
 - `GuideAttention` (`guide_attention.dart`): the ring, the arrow and the flash
   that lead the eye to one control.
-- `GuideWords` (`guide_words.dart`): every sentence the widgets show or read
-  out, as a question to the host.
+- `ControlWatch` (`control_watch.dart`): where that control is. It looks only
+  after a frame the app drew anyway, and searches at most twice a second.
+- `ui_tree.dart`: what is read of the element tree - the controls of a name,
+  the control under a pointer, the words a widget shows.
+- `ControlCapture` (`control_capture.dart`): notes taps, fields, pages, windows
+  and commands in the recorder, by the names and the words of the host.
+- `GuideListener` (`guide_listener.dart`): tells a follower of the same work done
+  by pointer, by keyboard or by a screen reader, each press once.
+- `toggle_capture.dart`, `TypedText` (`typed_text.dart`) and `WindowObserver`
+  (`window_observer.dart`): the on/off controls and their state, the text that is
+  typed and not saved, and the dialogs, sheets and menus of a navigator.
+- `RecordingBar` (`recording_bar.dart`): the sign that a task is recorded, with
+  pause, resume and stop, and the notice of a recording that ended by itself.
+- `GuideSessionState` and `GuidePauseReason` (`guide_session_state.dart`): what
+  a session says of the guide that is open.
 
-Not in the package: every sentence, the search for a control on the page, the
-navigation, and the decision what a button does.
+Not in the package: every sentence, the host's router and its session, the rule
+whether a person may follow a guide, and which pages are protected.
 
-## Host adapter obligations
+## What a new app has to provide
 
-A host that shows these widgets must:
+`example/` is a whole app of two pages, a shelf of books, that records its own
+task and follows the guide of it. It uses Flutter and the two packages, nothing
+else. `example/shelf.dart` puts the ports together; each has one class or value:
 
-1. Implement `GuideWords` in the language of its reader.
-2. Hand `GuidePane` the `GuideRun`, the page of each step (`pageOf`), the page
-   the step's button opens (`entry`), and one callback for each thing the
-   reader may do. The pane changes nothing itself.
-3. Place the layer above its navigator, give the pane an `Overlay` for its
-   tooltips, and keep `GuideAttention` out of the way of taps
-   (`IgnorePointer`).
-4. Say whether anything may move (`GuideAttention.motion`): the reader's own
+| Port | What the app says with it | In the example |
+|---|---|---|
+| `ActionRegistry` | the actions, results and words a recording may hold | `shelfRegistry` |
+| `CaptureActions` | the ids of a tap, a field, a command, a page, a window | `shelfActions` |
+| `ControlNames` | which keys are names, and which controls are its own | `shelfNames` |
+| `PageCatalogue` | the pages a step can stand on | `ShelfPages` |
+| `GuideNavigator` | which page is open; opens another, asks before text is lost | `ShelfNavigator` |
+| `GuideCommands`, `ControlFollower` | its session: the open guide, and what it hears | `ShelfSession` |
+| `RecordingSink`, `RecordingWriter` | where a recording is kept | `MemoryRecordings`, `MemoryRecording` |
+| `RecordingCommands` | open, pause, resume and stop, asked by the bar | `Shelf` |
+| `GuideWords`, `RecordingWords`, `ControlWords` | every sentence, and the key of a text of its own | `ShelfGuideWords`, `ShelfRecordingWords`, `ShelfControlWords` |
+| `TaskLog` | where a fault of the capture is noted | `SilentTaskLog`, of the core |
+
+And it has to do this:
+
+1. Place `GuideHost` and `RecordingBar` above its navigator, over the whole
+   app, and hand `ControlCapture` each pointer, the `Actions` dispatcher and
+   the life of that layer (`ShelfLayers`).
+2. Say when a page was opened (`screenOpened`), after the recorder knows the
+   page (`setPage`), and give the navigator a `WindowObserver`.
+3. Report each command before it runs and when it ended (`commandStarted`,
+   `commandEnded`), and call `typedText.saved` when it succeeded. The text that
+   was typed and the button that was pressed for it are noted first.
+4. Make a new `GuideSessionState` only when a person would see something else:
+   the layer is built for each of them.
+5. Keep what is typed and switched only in a recording a person started for
+   that. Any other says which field and which switch, and nothing else.
+6. Say what is private (`protectedNow`), whether another help speaks first
+   (`blocked`) and whether anything may move (`motion`); the reader's own
    setting for reduced motion counts.
 
 Colours and text styles come from the host's `Theme`; the few distances and
@@ -40,7 +79,7 @@ corners are in `lib/src/guide_sizes.dart`.
 ## Dependencies and licence
 
 Runtime: Flutter and `deskilo_task_recording`. No state management, no router,
-no `package:deskilo`; `test/independence_test.dart` pins this. The package is
+no `package:deskilo`; `test/independence_test.dart` pins this for the example too. The package is
 part of the repository and carries its licence (AGPL-3.0-or-later, see the root
 `LICENSE` and `LICENSE-EXCEPTIONS.md`); every source file has the SPDX line.
 

@@ -165,7 +165,7 @@ void main() {
     expect(find.text(_en.ordersIntro), findsOneWidget);
     expect(find.textContaining('ORD-2026-0001'), findsOneWidget);
     expect(find.textContaining('Atelier Lumi'), findsWidgets);
-    expect(find.widgetWithText(StatusChip, _en.orderStatusConfirmed), findsOneWidget);
+    expect(find.widgetWithText(StatusChip, _en.orderStandNotInvoicedAlone), findsOneWidget);
     expect(find.widgetWithText(StatusChip, _en.orderStatusOpen), findsOneWidget);
     // 12 aprons at 24.00 net, 20 % VAT: EUR 345.60, worked out when it was confirmed
     expect(find.textContaining('345'), findsWidgets);
@@ -271,11 +271,9 @@ void main() {
     setup.orders.failNext = const OrderRefusal(OrderRefusalKind.incomplete, missing: ['line_1_quantity']);
     await tester.tap(_inBar('order-confirm'));
     await _settle(tester);
-    // #5002 -- worded, never the identifier
-    expect(
-      find.text(_en.orderIncomplete(_en.standaloneInvoiceMissingLine('1', _en.standaloneFieldQuantity))),
-      findsOneWidget,
-    );
+    // the line and what to do there, never the identifier
+    expect(find.text(_en.orderNotConfirmedMissing('1', _en.lineAskQuantity)), findsOneWidget);
+    expect(find.byKey(const ValueKey('order-show-missing')), findsOneWidget);
     expect((await setup.orders.orderById(setup.workspaceId, 'order-2')).status, OrderStatus.draft);
   });
 

@@ -12,9 +12,11 @@ import 'app/attention_wiring.dart';
 import 'app/board_install_wiring.dart';
 import 'app/bootstrap.dart';
 import 'app/business_day_wiring.dart';
+import 'app/client_record_disposal_wiring.dart';
 import 'app/country_coverage_wiring.dart';
 import 'app/feature_sheets_wiring.dart';
 import 'app/finance_hosts_wiring.dart';
+import 'app/me_money_wiring.dart';
 import 'app/member_roles_wiring.dart';
 import 'app/overview_today_wiring.dart';
 import 'app/private_values_wiring.dart';
@@ -158,7 +160,7 @@ Future<void> main() async {
         myReservationsSourcesFromMe, ...mySessionsFromMe, // #2553, #3634
         pendingAdmissionsFromMe, // #3696
         financeHostsFromMe, ...memberRolesFromFeatures, ...overviewTodayFromFeatures, ...attentionFromFeatures, countryChoiceNoticeFromMoney, // #2557, #4690, #4935; the coverage beside a country choice
-        financeHomeFromMe, // #3556
+        financeHomeFromMe, ...meMoneyFromApp, // #3556; the open invoices of a business and ending an access, for Me
         financeWorkspaceEntryFromApp, // #3556 1b
         financeBilledEntryFromApp, // #4165
         businessWorkspacesFromApp, // #4167
@@ -180,7 +182,7 @@ Future<void> main() async {
         eventSourceOpenersFromMoney, // #2573
         ...realtimeWiringFromApp, // #2495
         ...recorderTargetsFromApp, // #4158
-        ...featureSheetsFromApp, clientRecordsFromApp, // #2495, #4182
+        ...featureSheetsFromApp, clientRecordsFromApp, clientRecordDisposalFromApp, // #2495, #4182
       ],
       child: const DeskiloRoot(),
     ),

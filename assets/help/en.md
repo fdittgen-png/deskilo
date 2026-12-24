@@ -399,6 +399,24 @@ On a wide screen (a tablet on its side or a computer), the businesses and the gr
 
 **See also:** [Keep your spaces in order](help:user.me.organise)
 
+### Time away
+
+**Audience:** Member
+
+**Steps**
+
+1. In **Me**, open the **Calendar** and tap **Time away** at the top. Whoever gives classes finds the same in the week of the attendance page.
+2. Tap **Ask for time away**, choose the days, or the morning or afternoon of one day, and a reason. Send it.
+3. If you cannot come now, tap **Report that I am away now**. It counts at once and has no end until you tap **I am back**.
+4. Read where each request stands. **Stay away longer** asks for more days, **Withdraw** takes back what has not begun.
+
+**Good to know**
+
+- A request nobody answered is not approved. The page says so.
+- Only you and whoever decides read the reason. Everybody else who plans sees the word “away”.
+- An absence changes no class by itself. Whoever plans finds the sessions without a teacher under **What needs you** and opens the list from there.
+- Who decides is set in the approvals, under **Absence of a member**.
+
 ### My fees
 
 **Audience:** Member
@@ -2197,22 +2215,32 @@ You want to decide, one item at a time, who sees your name, bio, contact details
 
 **See also:** [Public profile](help:user.privacy.public-profile) · [Who can see my data](help:user.privacy.visibility)
 
-### What a business you join can see
+### See which businesses know me
 
 **Audience:** Everyone
 
-You want to know what a business learns about you when you ask to join it, and once you are a member.
+You want to know which businesses know you, in what capacity and since when, and which parts of your profile reach them.
 
 **Steps**
 
 1. Open [Me](app:/me?tab=me) and scroll to **Privacy**.
-2. Tap **What a business you join can see**.
+2. Go to **Businesses that know me**. Each business stands there once, with what you are to it: **Member**, **Asked to join**, **Practitioner**, **Invoice access** or **Class guest**.
+3. Tap a business. **How it knows you** gives the days of each capacity, **What reaches it from your profile** the parts it can read.
+4. End what is yours to end: **Leave this place** at a membership, **End this access** at an invoice access, **Take out** at a part for which you chose the business. The question names the places you booked there and the open invoices, or says that they are not known. If you teach there, leaving also ends the link to your teacher's record, which stays with the business. Confirm.
 
 **Good to know**
 
+- Something that ended stays in the list, with the day it ended. If the business did not record a day, the list says so.
+- The parts follow your choices in **Who sees me**: change one, and the list changes with it.
+- The list is about this installation. A booking you made as a guest without signing in is not in it, and other installations you connected answer for themselves.
 - When you ask to join, the business sees your name and photo. Your e-mail address is not shown with a request.
 - Once you are a member, everyone in the space sees your name and photo. Your WhatsApp number, your status and when you were last seen follow your choices in **Who sees me**.
 - The administrators who invoice you or keep the member records see the details they need to invoice you: name, company, address, phone, e-mail, VAT number, legal id and preferred language. Your birthday, if you gave it, is seen only by those who keep the member records.
+- Ending something cancels no booking and no invoice. It ends at this business only: your account and the other capacities stay.
+- The business ends an engagement, not you, and it answers a request to join. The owner hands the business over before leaving.
+- Three things are separate: an access you end here ends at once; a request to a business of another installation is still on its way until it answers; and the business keeps the invoices and documents it has a duty to keep.
+- The businesses you belong to always see your name and photo. The choice at **Name and photo** is for everybody else.
+- **My busy times** is for a business you teach for. Choose it, and it learns when you are taken at another business on this server: the start and the end, nothing else. It then offers no appointment and moves no class onto that time. A business on another server is told “not known”, never “free”. Switch it off, and nothing is told from that moment.
 
 **See also:** [Choose who sees me](help:user.privacy.audiences)
 
@@ -2798,6 +2826,7 @@ You bought something for the space, or a supplier sent a bill, and you want to r
    - **I paid personally**: the expense form opens. Once approved, the space owes it to you.
    - **Not paid yet**: a supplier bill the space still has to pay.
    - **The space already paid**: capture the bill. Once it is approved, record its payment from **To pay**.
+   - **Credit note of a supplier**: the supplier takes back part of a bill. See [Record a supplier's credit note](help:user.money.purchases.credit-note).
 4. Fill in the form that opens and save it.
 
 **Good to know**
@@ -2831,10 +2860,43 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 - If nobody else can decide, you do: the button says **Approve (you are the only one who can)**. Somebody who was invited but has not joined, a paused member and a member without a login do not count. The decision is kept on the page of the bill, under **Decided by the only person who could**, and under **Events**. As soon as a second person can decide, the next bill of yours waits for them.
 - On a test side that was never live, the owner approves and pays their own bill alone, even when somebody else could. The page says who would decide on the live side: see [What a test space is for](help:user.advanced.test-space).
 - **Allow yourself up to an amount** on a waiting bill opens the setting **Amount below which one person may decide their own bills and reimbursements (currency units)**. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.
-- Each document shows its approval, its settlement (**Unpaid**, **Partly settled**, **Settled**, **Nothing owed**) and its accounting state apart.
+- One word says where the bill stands, on its page and in the list: see [Where a supplier bill stands](help:user.money.purchases.bill-state).
+- A bill that charges more than the goods you accepted is **On hold** once it is approved. When the supplier corrects it, tap **Record the credit note** on its page: see [Record a supplier's credit note](help:user.money.purchases.credit-note).
 - Capturing a bill needs **Capture supplier bills**. Deciding one needs **Approve expenses**.
 
 **See also:** [What the space owes: To pay](help:user.money.purchases.to-pay) · [Supplier balances](help:user.money.suppliers.balance)
+
+### Where a supplier bill stands
+
+**Audience:** Administrator · Owner
+
+You want to see at a glance what a supplier bill waits for, and take the next step.
+
+**Steps**
+
+1. Open [Purchases](app:/money/purchases) and tap **Purchases**. The column **State** says where each bill stands; on a phone the state is on the bill's card.
+2. Tap the bill. The first line of its page says the same state, with the next step under it.
+3. Do what the state asks for, as the table says.
+
+| State | What it means | What to do |
+|---|---|---|
+| **Draft** | The bill is not sent yet. | Tap **Edit** to correct it, then **Send for approval**. |
+| **Awaiting approval** | Another person decides. The page names who can. | Whoever can taps **Approve** or **Reject**. |
+| **On hold** | The bill differs from the goods accepted, and nothing is paid until you decide. | Tap the button that starts with **Release and owe** and give the reason: the whole amount is then owed. Or tap **Record the credit note**. |
+| **To pay** | You read what is left and when it is due. | Tap **Record payment**. |
+| **Paid** | Nothing is left. You read the day of the last payment. | Nothing. |
+| **Settled by credit** | Nothing is left, and a credit note took the last of it. | Nothing. What the supplier still owes you can pay their next bill. |
+
+**When the supplier owes you money.** A credit note can take back more than was left of its bill. The next bill of that supplier **To pay** then says it, for example "Atelier Plume owes you €97.59". Tap **Use it for this bill**, check the amount and confirm. The page says what the bill then owes, and what the supplier still owes you.
+
+**Good to know**
+
+- Nothing is settled before you confirm, and you can use a part of the credit only. Of several credits the oldest is offered first, one at a time. A credit pays bills in its own currency.
+- A partly paid bill stays **To pay** and says what is left.
+- A credit used by mistake is taken back like a payment, with **Reverse**.
+- Releasing a bill needs **Approve expenses**, recording a credit note **Capture supplier bills**, and paying or using a credit **Record payments to members**.
+
+**See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills) · [What the space owes: To pay](help:user.money.purchases.to-pay)
 
 ### Fill in a supplier bill
 
@@ -2912,8 +2974,32 @@ The goods of an order have come and you want to say what arrived, and have it in
 - The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT. Tap the quantity in stock to see where the goods went.
 - A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
 - Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
+- Did the supplier bill goods you rejected? Once that bill is approved, the order shows **Record the credit note**: see [Record a supplier's credit note](help:user.money.purchases.credit-note).
 
 **See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills)
+
+### Record a supplier's credit note
+
+**Audience:** Administrator · Owner
+
+A supplier takes back part of a bill, for example goods you rejected, and you want what is owed to be right again.
+
+**Steps**
+
+1. Start where you are. On the page of a bill on hold, or of the order whose rejected goods were billed, tap **Record the credit note**. For any other approved bill, tap **Add purchase / expense** in **Purchases**, choose **Credit note of a supplier**, then the **Supplier** and the bill under **Which bill does it correct?**.
+2. Enter the **Number of the credit note** and check the **Date of the credit note**: both stand on the paper.
+3. Compare **What is taken back** with the paper. Goods that were billed but not accepted are filled in already; every other line starts at nothing. Correct the **Quantity taken back**, or, on a line without a quantity, the **Amount taken back, with VAT**.
+4. Read the last line. It says what the bill then owes, or what the supplier then owes you.
+5. Tap **Save and apply**. The credit note counts at once, and its page opens. To apply it later, tap **Save draft**.
+
+**Good to know**
+
+- **You may not apply it yourself?** Then only **Save draft** is there, and the form says who can apply it. That person opens the draft in **Purchases** and taps **Apply to its bill**. Recording needs **Capture supplier bills**, applying needs **Approve expenses**.
+- **A bill on hold** is released by itself once what it still charges agrees with the goods you accepted.
+- **A paid bill** stays paid: the supplier owes you what the credit note takes back. When the money arrives, choose the credit note at that movement: see [Map the bank movements](help:user.money.bank.lines).
+- **The bill and its credit notes name each other.** The bill lists them under **Credit notes of this bill**, each as **Applied**, **Not applied yet** or **Withdrawn**; the credit note names the bill it corrects. Tap one to open it. While a draft already takes back all the rejected goods, the order shows **Open the draft credit note** instead.
+
+**See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills) · [Record a delivery](help:user.money.purchases.delivery)
 
 ### The category of a supplier bill
 
@@ -2948,14 +3034,14 @@ You want to see what the space still owes, and record what was paid.
 2. Read **Owed to suppliers** for approved bills and **Owed to members** for the reimbursements of approved receipts.
 3. Tap **Record payment** on a line. Enter the **Amount paid**, the date (**Paid on**), the **Method** and, if you wish, a **Reference (optional)**.
 4. For a member who also owes the space, tap **Offset against an invoice** instead. Choose the **Invoice**: the claim settles that open invoice rather than being paid out.
-5. To apply a supplier credit note, tap **Apply to its bill** on the credit note.
+5. To apply a supplier credit note, tap **Apply to its bill** on the credit note. To enter one, see [Record a supplier's credit note](help:user.money.purchases.credit-note).
 
 **Good to know**
 
 - Record only money that was actually paid. The payment is reported by you; it is not confirmed by the bank.
 - A wrong payment is never deleted. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed.
 - An offset keeps the invoice's sales and VAT; only its payment is explained.
-- A credit note goes to an approved bill of the same supplier that still owes at least that much. Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below **Amount below which one person may decide their own bills and reimbursements (currency units)**. That amount is in the space's own currency; a reimbursement or a credit note in another currency is not measured against it.
+- A credit note goes to an approved bill of the same supplier, also one that is on hold or paid, and never takes back more than the bill charged. What goes beyond the open amount, the supplier owes you: see [Where a supplier bill stands](help:user.money.purchases.bill-state). Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below **Amount below which one person may decide their own bills and reimbursements (currency units)**. That amount is in the space's own currency; a reimbursement or a credit note in another currency is not measured against it.
 - In the workspace settings, **Payments a second person records from (currency units)** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.
 - Recording a payment needs **Record payments to members**; an offset needs **Issue invoices & match payments**.
 
@@ -3296,7 +3382,7 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 - A supplier's old contact text can be made its first contact with **Make a contact of the old contact text**.
 - The roles are Orders, Invoices and payments, Delivery, Accounting and Other until you keep a list of your own.
 - A new bill from the supplier proposes its due date: the bill's date (or today) plus the days a bill is due. The purchase order and its e-mail name the preferred purchasing contact.
-- The mapping of a supplier's article to an item (**Stock → Items → Edit supplier items**) also carries what a purchase needs, all optional: a **Purchase description**, the **Net price per purchase unit** with its **Currency of the price**, the **Minimum order quantity** (a multiple of the **Order multiple**) and the **Lead time in days**. When you choose that item on an order to the supplier, an empty line starts from them: the description, the unit, the quantity raised to the minimum and the multiple, the price and, from the lead time, the expected day (the longest of the lines, else the supplier's own). What you typed stays, and the order keeps what it was started with: a later change to the article never rewrites it. A price in another currency than the order's is shown under the field and not applied.
+- The mapping of a supplier's article to an item (**Stock → Items → Edit supplier items**) also carries what a purchase needs, all optional: a **Purchase description**, the **Price before VAT** of one unit you buy in, the **Minimum order quantity** (a multiple of the **Order multiple**) and the **Lead time in days**. When you choose that item on an order to the supplier, an empty line starts from them: the description, the unit, the quantity raised to the minimum and the multiple, the price and, from the lead time, the expected day (the longest of the lines, else the supplier's own). What you typed stays, and the order keeps what it was started with: a later change to the article never rewrites it. A price in another currency than the order's is shown under the field and not applied.
 
 ### Supplier balances
 
@@ -3374,7 +3460,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 
 1. Open **Invoices**, tap **New** and choose **Invoice for goods or services**. The other choice, **Bill of a member’s month**, is for a month of bookings and services; where your business can use only one of them, it opens at once.
 2. Choose the **Customer**. The list shows your billing customers first, then the members; from eight names on you can search it by name or town. **New customer**, the last row, adds one and comes back with it chosen. Name, address and VAT number then stand under the field and again on the checked invoice; **Change** opens the record they come from. Then set the service date and the due date.
-3. Add the lines: a description, a quantity, a unit and a price. Choosing an item from the catalogue is optional, so an ad hoc service can be written in words. An item brings its price, **The price includes tax** and its rate. Under the price stands where it comes from: **Negotiated price** for this customer, or **List price**.
+3. Add the lines: a description, a quantity, a unit and a price. Choosing an item from the catalogue is optional, so an ad hoc service can be written in words. An item brings its price, **The price includes tax** and its rate. Under the price stands where it comes from: **Negotiated price** for this customer, or **List price**. The lines are the same table as on [a quote](help:user.money.quotes): Enter in the unit price of the last line begins the next one.
 4. Choose **Check the invoice**. The preview shows the amounts and the tax exactly as they will be issued, or what is still missing.
 5. Choose **Issue the invoice** to confirm. The invoice is numbered, kept as issued and opened.
 
@@ -3383,7 +3469,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 - Another customer or another service date brings the price that holds for them. A price you typed stays, and so does the price of a saved draft. A price that could not be read is said under the price.
 - The VAT rate always shows its figure and where it comes from: the item, the service or the business's usual rate. A business that charges no VAT sees no rate, only the reason in force.
 - The **Unit** list holds the units of your business and, with them, hour, day, week, month, year and flat rate. A new line starts as a piece.
-- The price agreed with a customer is read where the business uses quotes or orders; otherwise the line takes the list price.
+- The price agreed with a customer holds on an invoice too, also when the business uses neither quotes nor orders. When the price cannot be read, a price you typed stays, and the line says **The configured price could not be read. Try again.**; no other price takes its place.
 - The same customer field stands on a quote and on an order. Somebody listed as **Customer without a name** has no name yet: choose them, and their record opens so that you can enter it.
 - The invoice has no billing month: a second, separate invoice of the same customer in the same month is its own invoice, and the monthly invoice, if there is one, is untouched.
 - Amounts and tax are always computed by the server, never taken from the screen; the price is in the business's currency.
@@ -3493,6 +3579,10 @@ Open **Sales & collections** and then **Quotes**. This is where you make an offe
 
 Choose **New quote**, pick the customer, set the dates and add the lines. **Save draft** keeps it; **Send** freezes that revision, takes the next reference from the quote series and works the amounts out from your own tax settings. A draft shows no amounts: they exist only once it is sent. A sent quote never changes: **Amend** makes another revision, and **Cancel the quote** withdraws it. An offer past its date reads as expired. Nothing is invoiced, booked or paid by a quote; invoicing an accepted one comes next.
 
+**The lines are a table.** On a computer or a tablet each line is one row: **Description**, **Quantity**, **Unit**, **Unit price**, **VAT rate** and **Total**; **Wanted by** is a column only while the lines have days of their own. On a phone each line is a card. A line you have not begun offers its item and its service at once. What else a line can have (its item, service and variant, where the goods go, **The price includes tax**, how many units the price is for, where the price comes from) opens under it with the button **More about this line**; a mark on the button says that something is set there, and a line that lacks one of these opens by itself. Tab goes through a row as you read it, and Enter in the unit price of the last line, or in its number, begins the next line. An order and an invoice without a month are written the same way.
+
+**A draft may wait unfinished.** **Save draft** also keeps a quote whose lines still lack a text, an item, a variant, a quantity, a price or a unit. Nothing is filled in for you: a price you leave out stays empty, it is not 0, and an item whose variants have prices of their own has no price until you choose the variant. In place of the total the quote then reads **Total once every line has a price**. The page names the first line with something missing and says what to do there; **Go to the field** takes you to it. **Send** sends nothing while a part is missing, neither in the editor nor on the quote's own page, where **Go to the field** opens the editor at that field.
+
 When the customer wants the goods by a certain day, set **Wanted by**. That day then holds for every line: each line shows it, locked, until you clear it and give the lines days of their own. It cannot be before the quote's date. An order made from the quote takes the day over, unless it is already past.
 
 **Where a line's price comes from.** A line that sells an item or a service of your catalogue takes its configured price, for the document's customer and date, and says under the line where it comes from. A price agreed with this customer for the item comes first (**Negotiated price**). Otherwise it is the lower of today's promotion (**Promotion price**), or the **List price** without one, and the list price less the percentage agreed with the customer (**Negotiated discount**). The list price, and the percentage when there is one, stand beside it. Tap where the price comes from to see the price used, the list price it replaced and the day the agreement with the customer started. Type another price and the line reads **Price entered by hand**: it stays, also when you change the quantity, until you choose **Use the configured price**. With **Price negotiations** or **Promotions** switched off, that part does not count. If a configured price changed since you saved the draft, sending the quote is refused with both prices: open the draft and save it to take the new ones, look at them, then send it.
@@ -3513,9 +3603,21 @@ Open **Sales & collections** and then **Sales orders**. This is where you write 
 
 Choose **New order**, pick the customer, set **Ordered on** and, when the customer asked for a day, **Wanted by**, add the **Customer reference** if they gave one, and the lines. **Save draft** keeps it; **Confirm the order** freezes that revision, takes the next number from the order series (ORD- and the year, to begin with) and works the amounts out from your own tax settings. A draft shows no amounts: they exist only once it is confirmed. The prices of its lines work as on [a quote](help:user.money.quotes), by the order's customer and **Ordered on**, and are checked the same way when you confirm; a line that came from an accepted quote keeps the quoted price.
 
+**Type and project first.** The **Order type** stands beside the customer and the **Project** under it. When exactly one project is running for the customer you choose, a new order proposes it: it becomes a **Project order**, and the field says that this is the only project running for this customer. Choose **Not for a project** to refuse it; it then stays refused, also when you change the customer. Before you have chosen, another customer brings their own proposal, or none. With several running projects nothing is proposed. A draft you open again keeps what you saved. When the projects cannot be read, the field says so and nothing is proposed: **Try again** reads them again. The currency, the **Payment method**, the discount, the delivery and the **Contact** stand under the lines as **More about this order**.
+
+An order may wait unfinished as a quote does: **Save draft** keeps it, the page names what is missing, **Go to the field** leads there, and **Confirm the order** confirms nothing until every line is complete.
+
 A confirmed order never changes. Under **Corrections**, **Amend** opens another revision to edit and confirm, **Discard the draft** drops a revision you no longer want (an order never confirmed is gone with it), and **Cancel the order** withdraws a confirmed order, with the reason you give. An order that was confirmed is never deleted. Every line keeps the price it was confirmed at, also when you change its quantity, its day or its text. Only a new line, or one whose item, variant or unit you change, takes the configured price of the day. To give a kept line the price of the day, choose **Use the configured price** under its price.
 
-**Where it stands.** The list and the order say where each order stands: **Open** (not confirmed yet), **Confirmed**, **Invoiced** or **Cancelled**. A confirmed order whose amendment is not confirmed yet reads **Confirmed · change open**: its confirmed revision holds until the change is confirmed or discarded. The chips above the list filter by state and say how many orders each holds. On the order, **History** tells who created it, opened each change, confirmed each revision, delivered, invoiced or cancelled it, and when, newest first; **Show earlier** adds the events before those shown.
+**Where it stands.** An order that is not confirmed yet reads **Open**, a withdrawn one **Cancelled**. A confirmed order says in the first line of its page and in the list what was delivered and what is still to pay, for example **12 of 20 delivered · not invoiced** or **Delivered · INV-0098, €288.00 to pay**, and **Done** once everything is delivered and paid. An order of services alone says nothing of a delivery, and goods in different units are counted as lines. An order whose amendment is not confirmed yet reads **Revision 2 in draft** in the list and **Confirmed · change open** on its page: its confirmed revision holds until the change is confirmed or discarded. The chips above the list filter by state and say how many orders each holds. On the order, **History** tells who created it, opened each change, confirmed each revision, delivered, invoiced or cancelled it, and when, newest first; **Show earlier** adds the events before those shown. A delivery and the invoice named there are links: the delivery leads to its row on the same page, the invoice to its own page.
+
+**From the accepted quote to the paid invoice.** The page of a quote and of an order offers the step that comes next as its filled button, and another step you may take beside it. A sent quote offers **Record the answer**. An accepted quote with goods offers **Create the order** while sales orders are on, with **Invoice this quote** beside it; one with services alone offers **Invoice this quote** first. A confirmed order with goods left offers, for example, **Deliver · 12 of 20 left**, with **Invoice this order** beside it; with nothing left, or with services alone, it offers **Invoice this order**. An order invoiced and delivered offers **Open the invoice**. Who may not issue invoices finds no button for these steps: the page names the next one and says who can do it.
+
+**Deliver, then invoice.** The delivery sheet starts with the day and the place the goods leave from, for example **Today · from MAIN**: a delivery is made today, from the place your business sells from (a workspace setting). Once everything has left, the goods stand under **Delivered** instead of **To deliver**. You may invoice first: **Check the invoice** then says under the agreed total what has not left yet, for example **126 of 126 still to deliver**. It does not stop you.
+
+**Everything in one press.** When all goods of an accepted quote or a confirmed order lie at the place you sell from, the filled button is **Deliver all and invoice**, with the single steps beside it or under **More**. Its sheet says what will be made, for example **Order, delivery of 3 lines today from MAIN, invoice €3,736.80 incl. VAT**; press the button there, or choose **Something is different** to go back to the single steps. Order, delivery and invoice each keep their own number and their place in the history, and sending the invoice stays a step of its own. When a step does not go through, the ones before it stand: the sheet says what is missing and why, and its button makes the rest, never anything twice. When the invoice would come to another amount than the one said, nothing is invoiced and its check opens. The button is not offered when too little is in stock, when goods are wanted on a later day or go to several addresses, when the order has a payment in advance, on a return order, when a goods line names no item or is in another unit than your stock counts in, or when you may not see the stock.
+
+**Amend what was sent or confirmed.** Under **More**, **Amend** opens the editor on the next revision, a copy of the last. Until that revision goes out, the page says that it is a draft and which revision the customer has or is in force, and keeps the total of that one, for example **Revision 1: €240.00 incl. VAT** (without the last words when there is no VAT in it). The filled button is **Go on editing**; beside it stand **Send revision 2** on a quote and **Confirm revision 2** on an order. The list reads **Revision 2 in draft**.
 
 **What kind it is.** An order is a **Sales order**, a **Return order**, a **Project order** or a **Retail order**; choose it under **Order type** in the editor. An order made from a quote, and every order taken before the kinds existed, is a sales order. The kind can change until the order is confirmed for the first time, then it is fixed, also when you amend the order. A **return order** names, under **Order returned**, a confirmed or invoiced order of the same customer, and takes back only lines of that order, no more than was delivered and not returned yet by another return order; a cancelled return order frees what it held. For now a return order is a document: you confirm, print and cancel it, but no goods are delivered on it and it is not invoiced. A **project order** names one of your projects and is offered only while the project book is available (standalone invoicing on). A **retail order** is taken at the counter for later. All kinds share the order numbers. The list filters by kind with the picker above it, and the order and its printed title name the kind ("Return order" and its number).
 
@@ -3559,6 +3661,8 @@ On a quote and on an invoice without a month, each line can be picked from your 
 
 **Good to know**
 
+- The service brings the unit its price is for: the unit it is sold in, else a day for a service of 8 hours and an hour for one of 60 minutes. A service of any other length counts as one piece, at the price of the whole. A unit you choose afterwards stays. When your business does not offer the unit, the line counts pieces and says so.
+- **New service**, at the end of the list, makes a service from the line, for whoever may manage the services. You come back to the line with the new service chosen, and what you had typed stays.
 - Everything the service filled in can still be changed on the line. What stays on the line is what you agreed with the customer.
 - Changing or retiring the service in the catalogue afterwards never changes a quote, a draft or an invoice already written. A retired service stays shown on the line that holds it and is no longer offered for a new line.
 - Items kept in stock are not services: choose them with **Sold from stock** on the line.
@@ -3686,7 +3790,7 @@ Tap an item's card in **Stock → Items** on a phone: it opens as a page of its 
 - **Stock**: what is on hand and the home place, of the item or of each variant, and **Where it is**: the first places that hold it (**See every place** lists them all). **Change home place** says where the item belongs: its aisle, shelf or bin. It is advice for putting away, counting and picking: stock may sit elsewhere, and changing it moves nothing. **Edit units, codes and tracking** opens the item's stock settings.
 - **Group and tags**, where the business uses them: the group the item is in. **Change group** moves it and shows where each setting comes from; **Edit tags** binds or retires its tags.
 - **Variants**: the variants on sale, with their own prices. **Edit variants** adds or changes them.
-- **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group. **What to order** and the draft order made from it buy in that unit, in whole units.
+- **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group. **What to order** and the draft order made from it buy in that unit, in whole units. The price stands in the currency of the supplier's orders, else in your business's own; **Other currency** changes it. The list says what each supplier charges, for example **Atelier Plume · AP-204 · €215.00 per piece · 5 days**. **Stop using this article** takes effect at once, and **Undo** takes it back: a stopped article stands under **No longer used**, proposes no price and no order, and **Use this article again** brings it back.
 
 **Good to know**
 
@@ -4931,6 +5035,8 @@ You keep who gives your sessions, the services each one gives, and when they wor
 
 **Weekly hours**: each line is a day with a start and an end; **Add hours** adds the next day over the business's working day. **Exceptions**: a date with a start and an end, and **Works in these hours** switched on for extra hours or off for hours not worked. Two lines of one day may touch (9:00–12:00 and 12:00–14:00) but never overlap; an exception needs its date. A line that breaks a rule says so under it, and nothing is saved until it is corrected.
 
+**Taken elsewhere**: a practitioner can let your business know when they are taken at another business on the same server. You learn the start and the end only, as time away: no appointment is offered then, and a class is not moved to it. Of a business on another server nothing is known, which never means that the person is free. **Minutes needed between two places** (0 to 240): when a moved class leaves less time than that, the planner says that the time to get there is short. Go on with a reason, which is kept with the change, or go back to the draft. Customers are not affected.
+
 #### Engagements
 
 How the person works for the business, each with its dates; several can run at once. Tap **Add an engagement**, choose **How they work here** — **Owner**, **Employee** (linked to a member of the business), **Independent contractor** or **Supplied by another business** (each linked to one of your suppliers) — and the day it starts **From**; **End** ends one today. Two engagements of one kind never overlap, while one ending on a day and the next starting that day do. A contractor or a supplied practitioner needs **Purchases**: while it is off, those two are shown greyed with the reason. **Also an employee** opens the member and **Also a supplier** opens the supplier, for whoever may read them: the member with the pay right, the supplier with the purchases right. A practitioner from before, or one with no engagement, reads **Not stated**. Nothing here bills or pays anyone. Under **Services under this engagement** an engagement may name the services the person gives under it — employed for the classes, contracted for the private lessons; none chosen covers every service they give. To change them, end the engagement and add another that day.
@@ -5209,6 +5315,44 @@ A customer's client record keeps notes about them for one purpose, and the conse
 - A correction never overwrites: each version stays. If someone changed the note since you opened it, you are told and open it again.
 - Every opening of a record is recorded. A page you may not open only says that it is closed to you.
 - A consent covers the version of the document it names; a new version is asked again. A withdrawal is a new decision, and the earlier ones stay.
+- **Who read this client's record** opens a list of who opened something, when, on what ground, what was opened and how many note revisions, the newest first; tap a line to see what that person read. Only people with the right **See who read client records** see it: the owner, and whoever the owner gives it to on the roles page. The list never says what a record holds, and it opens none.
+- The record administrator can **Export the record for the client**, for example when the client asks for it. Say why: the reason is kept, and the client can read it in the export of their own data. The file (JSON) holds the records, every version of the notes, the consents and the assignments. It leaves out, and says so, whether the business has to keep a record longer and who read it. Every export stands in the list of who read.
+- A file that was exported, printed or passed on lies outside DesKilo: what is changed or removed here later does not change those copies.
+
+### Dispose of client records
+
+**Audience:** Administrator · Owner
+
+The page is there for whoever administers the client records, while the client records are on. The line "Client records that have reached the end of their policy" stands on the members' page and on the privacy desk.
+
+A record that has reached the end of its retention policy is **due**. The page lists what is due today, by the day of the business: whose record it is, its kind, when it was created, under which policy and version it is kept, what will be done with it and since when it is due. It never shows what a record says. When somebody's membership was erased, the records about them are due as well.
+
+**What each action does**
+
+- **Made anonymous:** the content and the link to the client are removed. What stays of a record made anonymous is its kind, the policy it was kept under and the day the record was created.
+- **Erased:** the record is removed with everything in it.
+- **Archived:** the record stays and can be read, and no longer changes.
+
+Making anonymous and erasing cannot be taken back.
+
+**Steps**
+
+1. Open the page. Nothing is chosen beforehand.
+2. Tick the records, or choose all that are shown and can go.
+3. Tap the button. The question says for each action how many records it concerns. Confirm.
+4. Read what became of each record: done, left as it is with the reason, or failed. Every record is judged again at that moment: one that changed since, is held or is no longer due stays as it is.
+
+If the answer does not arrive, the page says that it does not know the outcome. Ask again: it is the same disposal and nothing is done twice.
+
+**Good to know**
+
+- Nothing is disposed of by itself. A disposal always starts with a person on this page.
+- Choose a later day to see what will be due by then. That view only looks ahead; nothing can be disposed of from it.
+- A record kept by a **hold** is shown and says so. It cannot be chosen and stays as long as the hold does.
+- **To review** lists the records no policy disposes of, each with its reason: it names no policy, its policy is retired, not in force yet, was changed since, or sets no period.
+- What stays after a disposal: the consents, the list of who opened a record, and the entry that the disposal was done.
+- What is not covered: copies outside DesKilo, such as exported files and printouts, and backups until they run out.
+- The business sets its periods and answers for them. DesKilo suggests none.
 
 ### Roster
 
@@ -11063,6 +11207,8 @@ Before it stores anything, Save prints every design you changed as a trial: with
 | Design exchange | A design written to a file and read back | A person or a tool outside the app edits it |
 
 Two facts keep you from surprises. The letter standard prints a recipient in the window on the right for a French space and on the left for a German one, unless you override it. And a design that fails to render never blocks a document: the built-in layout takes over. The app says so when it was your own design, and the trace on the [Developer](app:/developer) screen gives the reason with its place in the design.
+
+**Who may design.** The owner, and everyone who holds the right **Design the documents** on the page [Roles](app:/roles). The right includes the pictures: whoever holds it adds images to the library and replaces them. **Manage the document library** is a different right: it is about the links of the document library and does not open the designer.
 
 > **Careful** The wording in a design is not legal advice. Appearance and translation alone do not establish legal compliance or satisfy an electronic-invoicing obligation. What an invoice must say is decided under [Your legal identity](help:user.money.legal.identity), and confirmed by your accountant.
 

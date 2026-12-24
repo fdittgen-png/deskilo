@@ -1,18 +1,294 @@
 {
-  "meBusinessSeesTitle": "Lo que ve un negocio al que se une",
-  "@meBusinessSeesTitle": {
-    "description": "#3594 Me › Privacy: the card that says what a business a person joins can see"
+  "meKnownTitle": "Negocios que me conocen",
+  "@meKnownTitle": {
+    "description": "Me, Who sees me: the title of the list of businesses that know the person"
   },
-  "meBusinessSeesAsk": "Cuando pide unirse: su nombre y su foto.",
-  "@meBusinessSeesAsk": {
-    "description": "#3594 what a business sees when the person asks to join"
+  "meKnownIntro": "Cada negocio de esta instalación que le conoce, en qué calidad y qué partes de su perfil le llegan.",
+  "@meKnownIntro": {
+    "description": "What the list shows"
   },
-  "meBusinessSeesSpace": "Una vez miembro, todos allí: su nombre y su foto. Su número de WhatsApp, su estado y cuándo estuvo por última vez solo según lo que elija en Quién me ve.",
-  "@meBusinessSeesSpace": {
-    "description": "#3594 what the members of a space see"
+  "meKnownNone": "Ningún negocio de esta instalación le conoce todavía.",
+  "@meKnownNone": {
+    "description": "The list is empty"
   },
-  "meBusinessSeesAdmins": "Sus administradores que le facturan o llevan el registro de miembros: su nombre, empresa, dirección, teléfono, correo, número de IVA, identificador legal e idioma preferido, que necesitan para facturarle, y su cumpleaños si lo indicó, para quienes llevan el registro de miembros.",
-  "@meBusinessSeesAdmins": {
-    "description": "#3594 what the administrators who invoice or keep the member records see"
+  "meKnownGuests": "Una reserva que hizo como invitado sin iniciar sesión no está en esta lista.",
+  "@meKnownGuests": {
+    "description": "What the list leaves out: a booking made without an account"
+  },
+  "meKnownElsewhere": "Las otras instalaciones que conectó responden por sí mismas: lo que un negocio de allí sabe de usted no se conoce aquí.",
+  "@meKnownElsewhere": {
+    "description": "Shown when the person connected other installations"
+  },
+  "meKnownTerms": "Cuando pide unirse, un negocio ve su nombre y su foto. Una vez miembro, sus administradores que le facturan o llevan el registro de miembros ven también los datos que necesitan: empresa, dirección, teléfono, correo, número de IVA, identificador legal, idioma preferido y su cumpleaños si lo indicó.",
+  "@meKnownTerms": {
+    "description": "What a business sees of a request to join, and its administrators of a member"
+  },
+  "meKnownMember": "Miembro",
+  "@meKnownMember": {
+    "description": "A capacity: a member of the business"
+  },
+  "meKnownRequest": "Solicitud para unirse",
+  "@meKnownRequest": {
+    "description": "A capacity: a request to join the business"
+  },
+  "meKnownPractitioner": "Profesional",
+  "@meKnownPractitioner": {
+    "description": "A capacity: somebody who gives sessions there"
+  },
+  "meKnownBilling": "Acceso a facturas",
+  "@meKnownBilling": {
+    "description": "A capacity: reading the invoices made out to one of its customers"
+  },
+  "meKnownGuest": "Invitado en una clase",
+  "@meKnownGuest": {
+    "description": "A capacity: a guest of one of its classes"
+  },
+  "meKnownOther": "Otra calidad",
+  "@meKnownOther": {
+    "description": "A capacity of a newer server"
+  },
+  "meKnownAhead": "{capacity}, aún sin empezar",
+  "@meKnownAhead": {
+    "description": "In a row: a capacity that begins later",
+    "placeholders": {
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownOver": "{capacity}, terminado",
+  "@meKnownOver": {
+    "description": "In a row: a capacity that ended",
+    "placeholders": {
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownSince": "Desde el {since}",
+  "@meKnownSince": {
+    "description": "A capacity that holds, with its first day",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownSinceUntil": "Desde el {since} hasta el {until}",
+  "@meKnownSinceUntil": {
+    "description": "A capacity that holds, with its first day and the day it ends",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownUntil": "Hasta el {until}",
+  "@meKnownUntil": {
+    "description": "A capacity that holds, with the day it ends",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownNoDay": "El primer día no consta",
+  "@meKnownNoDay": {
+    "description": "A capacity that holds without a recorded first day"
+  },
+  "meKnownBegins": "Empieza el {since}",
+  "@meKnownBegins": {
+    "description": "A capacity still to begin",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEnded": "Terminó el {until}",
+  "@meKnownEnded": {
+    "description": "A capacity that ended, without its first day",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEndedFrom": "Desde el {since}, terminó el {until}",
+  "@meKnownEndedFrom": {
+    "description": "A capacity that ended, with both days",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEndedNoDay": "Terminó; el día no consta",
+  "@meKnownEndedNoDay": {
+    "description": "A capacity that ended on a day the business did not record"
+  },
+  "meKnownAs": "Cómo le conoce",
+  "@meKnownAs": {
+    "description": "Detail heading: the capacities"
+  },
+  "meKnownParts": "Lo que le llega de su perfil",
+  "@meKnownParts": {
+    "description": "Detail heading: the parts of the profile that reach the business"
+  },
+  "meKnownNoParts": "Ninguna parte de su perfil le llega.",
+  "@meKnownNoParts": {
+    "description": "Detail: nothing of the profile reaches the business"
+  },
+  "meKnownOtherPart": "Una parte para la que esta versión de la aplicación no tiene nombre",
+  "@meKnownOtherPart": {
+    "description": "Detail: a part of the profile a newer server names"
+  },
+  "meOpenPlaces": "{count, plural, =0{Ningún lugar reservado hasta el {date}.} one{1 lugar reservado hasta el {date}.} other{{count} lugares reservados hasta el {date}.}}",
+  "@meOpenPlaces": {
+    "description": "Before an act: the booked places still to come at the business, up to a day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesMore": "{count, plural, one{Al menos 1 lugar reservado hasta el {date}.} other{Al menos {count} lugares reservados hasta el {date}.}}",
+  "@meOpenPlacesMore": {
+    "description": "Before an act: the business holds more bookings than were read",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesUnknown": "No se sabe si tiene lugares reservados allí.",
+  "@meOpenPlacesUnknown": {
+    "description": "Before an act: the bookings could not be read"
+  },
+  "meOpenInvoices": "{count, plural, =0{Ninguna factura pendiente.} one{1 factura pendiente.} other{{count} facturas pendientes.}}",
+  "@meOpenInvoices": {
+    "description": "Before an act: the invoices still owed at the business",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meOpenInvoicesUnknown": "No se sabe si hay facturas pendientes allí.",
+  "@meOpenInvoicesUnknown": {
+    "description": "Before an act: the invoices could not be read"
+  },
+  "meOpenStays": "Esto no cancela ninguna reserva ni factura: lo que está pendiente sigue pendiente.",
+  "@meOpenStays": {
+    "description": "Before an act: it cancels neither bookings nor invoices"
+  },
+  "meEndBillingAction": "Terminar este acceso",
+  "@meEndBillingAction": {
+    "description": "The act that ends an access to invoices"
+  },
+  "meEndBillingTitle": "¿Terminar su acceso a las facturas de {name}?",
+  "@meEndBillingTitle": {
+    "description": "The question before ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meLeaveTeacher": "Si da clases allí, su ficha de docente se queda en el negocio y deja de estar vinculada a usted.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
+  "meEndBillingBody": "Ya no lee estas facturas aquí. El negocio las conserva y puede volver a invitarle.",
+  "@meEndBillingBody": {
+    "description": "What ending an access to invoices does"
+  },
+  "meEndBillingDone": "Su acceso a las facturas de {name} ha terminado.",
+  "@meEndBillingDone": {
+    "description": "After ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meEndBillingFailed": "No se pudo terminar el acceso a las facturas. Inténtelo de nuevo.",
+  "@meEndBillingFailed": {
+    "description": "Ending an access to invoices failed"
+  },
+  "meTakeOutAction": "Quitar",
+  "@meTakeOutAction": {
+    "description": "The act that takes a business out of the chosen places of a part"
+  },
+  "meTakeOutTitle": "¿Quitar {name} de «{part}»?",
+  "@meTakeOutTitle": {
+    "description": "The question before taking a business out of the chosen places of a part",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "meTakeOutBody": "{name} deja de ser uno de los lugares que eligió para esta parte.",
+  "@meTakeOutBody": {
+    "description": "What taking a business out does",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meTakeOutLast": "Es el único lugar que eligió: después, su elección para esta parte es «Nadie».",
+  "@meTakeOutLast": {
+    "description": "The business is the only chosen place of the part"
+  },
+  "meKnownChosenFor": "Eligió este negocio para",
+  "@meKnownChosenFor": {
+    "description": "The detail of a business: the parts whose chosen places name it"
+  },
+  "meKnownEngagementEnds": "El negocio termina esta colaboración, no usted.",
+  "@meKnownEngagementEnds": {
+    "description": "An engagement has no act for the person"
+  },
+  "meKnownRequestWaits": "Su solicitud espera la respuesta del negocio.",
+  "@meKnownRequestWaits": {
+    "description": "A request to join has no act here"
+  },
+  "meKnownEndsHere": "Lo que termina aquí termina solo en este negocio. Su cuenta y las demás formas en que le conoce siguen igual.",
+  "@meKnownEndsHere": {
+    "description": "What an act in the detail of a business ends"
+  },
+  "meKnownKeeps": "El negocio conserva sus facturas y los demás documentos que está obligado a guardar.",
+  "@meKnownKeeps": {
+    "description": "Documents the business keeps by its own duty"
+  },
+  "meKnownOnTheWay": "Una solicitud que envió a un negocio de otra instalación sigue en camino. Nada de lo que termina aquí la retira.",
+  "@meKnownOnTheWay": {
+    "description": "A request to a business of another installation has no answer yet"
+  },
+  "visibilityBusyTimes": "Mis horas ocupadas",
+  "visibilityBusyTimesNote": "Para un negocio en el que usted enseña: cuándo está ocupado en otro negocio de este servidor. Conoce el inicio y el fin, nada más, y planifica en torno a ellos. A un negocio de otro servidor se le responde «no se sabe», nunca «libre».",
+  "meAudienceAlways": "Los negocios a los que pertenece siempre ven su nombre y su foto. Esta elección es para todos los demás.",
+  "@meAudienceAlways": {
+    "description": "Who sees me, at Name and photo: whom the choice does not concern"
+  },
+  "meKnownNoCapacity": "Ahora no le conoce en ninguna calidad.",
+  "@meKnownNoCapacity": {
+    "description": "The detail of a business that is no longer in the list"
   }
 }

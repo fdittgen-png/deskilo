@@ -298,6 +298,8 @@ String _attentionTitle(AppLocalizations l10n, Attention item, AppFormat format) 
         l10n.attentionApproveStockCounts(item.count),
       AttentionAction.makeStockCounts =>
         l10n.attentionMakeStockCounts(item.count),
+      AttentionAction.staffSessions =>
+        l10n.attentionSessionsWithoutTeacher(item.count),
       AttentionAction.receiveTransfers =>
         l10n.attentionReceiveTransfers(item.count),
       AttentionAction.answerRightsRequests =>
@@ -432,6 +434,7 @@ String _usualRoute(AttentionAction action) => switch (action) {
       AttentionAction.reorderStock => '/stock/reorder',
       AttentionAction.approveStockCounts => '/stock/counts',
       AttentionAction.makeStockCounts => '/stock/cycle-counts',
+      AttentionAction.staffSessions => Routes.openSessions,
       AttentionAction.receiveTransfers => '/stock/transfers',
       AttentionAction.answerRightsRequests => '/members/privacy',
       AttentionAction.answerLinkRequests => '/settings/customer-links',

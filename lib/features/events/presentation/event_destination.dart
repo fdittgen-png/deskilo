@@ -48,6 +48,8 @@ String? eventDestination(WorkspaceEvent event) =>
         (:final reservationId?, :final startsAt, endsAt: _) => Routes.sessionMyRoomsOn(reservationId, startsAt),
         _ => Routes.sessionMyRooms,
       },
+      // time away opens that absence, with the sessions it touches
+      (EventType.memberAbsence, _) when askedAbsenceIdOf(event) != null => Routes.absenceOf(askedAbsenceIdOf(event)!),
       // A pass that ends soon opens what the person holds, where it is renewed.
       (EventType.sessionPassEnding, _) => Routes.sessionHoldings,
       _ => null,

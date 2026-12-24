@@ -527,22 +527,32 @@ You want to decide, one item at a time, who sees your name, bio, contact details
 **See also:** [Public profile](help:user.privacy.public-profile) · [Who can see my data](help:user.privacy.visibility)
 
 <!-- anchor: user.privacy.business-sees -->
-### What a business you join can see
+### See which businesses know me
 
 **Audience:** Everyone
 
-You want to know what a business learns about you when you ask to join it, and once you are a member.
+You want to know which businesses know you, in what capacity and since when, and which parts of your profile reach them.
 
 **Steps**
 
 1. Open [Me](app:/me?tab=me) and scroll to **Privacy**.
-2. Tap **What a business you join can see**.
+2. Go to **Businesses that know me**. Each business stands there once, with what you are to it: **Member**, **Asked to join**, **Practitioner**, **Invoice access** or **Class guest**.
+3. Tap a business. **How it knows you** gives the days of each capacity, **What reaches it from your profile** the parts it can read.
+4. End what is yours to end: **Leave this place** at a membership, **End this access** at an invoice access, **Take out** at a part for which you chose the business. The question names the places you booked there and the open invoices, or says that they are not known. If you teach there, leaving also ends the link to your teacher's record, which stays with the business. Confirm.
 
 **Good to know**
 
+- Something that ended stays in the list, with the day it ended. If the business did not record a day, the list says so.
+- The parts follow your choices in **Who sees me**: change one, and the list changes with it.
+- The list is about this installation. A booking you made as a guest without signing in is not in it, and other installations you connected answer for themselves.
 - When you ask to join, the business sees your name and photo. Your e-mail address is not shown with a request.
 - Once you are a member, everyone in the space sees your name and photo. Your WhatsApp number, your status and when you were last seen follow your choices in **Who sees me**.
 - The administrators who invoice you or keep the member records see the details they need to invoice you: name, company, address, phone, e-mail, VAT number, legal id and preferred language. Your birthday, if you gave it, is seen only by those who keep the member records.
+- Ending something cancels no booking and no invoice. It ends at this business only: your account and the other capacities stay.
+- The business ends an engagement, not you, and it answers a request to join. The owner hands the business over before leaving.
+- Three things are separate: an access you end here ends at once; a request to a business of another installation is still on its way until it answers; and the business keeps the invoices and documents it has a duty to keep.
+- The businesses you belong to always see your name and photo. The choice at **Name and photo** is for everybody else.
+- **My busy times** is for a business you teach for. Choose it, and it learns when you are taken at another business on this server: the start and the end, nothing else. It then offers no appointment and moves no class onto that time. A business on another server is told “not known”, never “free”. Switch it off, and nothing is told from that moment.
 
 **See also:** [Choose who sees me](help:user.privacy.audiences)
 

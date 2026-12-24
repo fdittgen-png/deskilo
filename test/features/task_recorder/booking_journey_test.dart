@@ -18,6 +18,7 @@ import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/domain/task_recording_codec.dart';
+import 'package:deskilo/features/task_recorder/providers/recorder_alive.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo_task_recording/recording_sink.dart';
 import 'package:deskilo_task_recording/task_recording.dart';
@@ -122,6 +123,8 @@ _pumpHub(
   );
   // The task starts before the app does, so entering the form is in it.
   if (record) {
+    // Its page was open before: the layer that listens is there.
+    container.read(recorderOpenedProvider.notifier).open();
     expect(
       await container
           .read(recorderControllerProvider)
@@ -236,8 +239,9 @@ void main() {
     await _openReserve(tester);
     await _bookA1(tester);
     final r = (await controller.stop())!;
-    expect(r.steps.last.outcome, RecorderOutcomes.bookingUnknown);
-    expect(r.steps.last.state, ObservationState.outcomeUnknown);
+    final last = r.steps.lastWhere((s) => s.kind == StepKind.observation);
+    expect(last.outcome, RecorderOutcomes.bookingUnknown);
+    expect(last.state, ObservationState.outcomeUnknown);
     await _done(tester, hub.container);
   });
 

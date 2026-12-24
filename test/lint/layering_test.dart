@@ -66,7 +66,8 @@ const Set<String> _knownPairs = {
   // a guest who buys a class pass confirms who the invoice names in the one identity form (profile's own widget)
   'sessions -> profile',
   'sessions -> workspace', // #3630 the studio's rooms and practitioners are read with the selected business's client
-  // The task recorder reads the workspace's flag and the active workspace for its scope.
+  // The task recorder reads the workspace's flag and the active workspace for its scope (recorder_providers.dart),
+  // and names features, permissions and roles in the words of the workspace (recorder_labels.dart).
   'task_recorder -> workspace',
   // #1823 — the Me layer is the account's home: it shows the account
   // messenger and discovery (directory), my spaces and memberships
@@ -415,6 +416,7 @@ void main() {
   const doors = {
     'lib/core/demo/data/till': (name: 'demo_till_domain.dart', allowed: domainOnly),
     'lib/core/demo/data/reservations': (name: 'demo_reservations_domain.dart', allowed: domainOnly),
+    'lib/core/demo/data/me': (name: 'demo_me_domain.dart', allowed: domainOnly),
     'lib/core/demo/data/messenger': (name: 'demo_messenger_domain.dart', allowed: domainOnly),
     'lib/core/demo/data/quotes': (name: 'demo_quotes_domain.dart', allowed: domainOnly),
     'lib/core/demo/data/money/standalone': (name: 'demo_standalone_domain.dart', allowed: domainOnly),

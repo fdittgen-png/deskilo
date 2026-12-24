@@ -13,12 +13,12 @@ import '../core/navigation/feature_sheets.dart'
     show FeatureSheet, clientRecordsOfferedProvider, clientRecordsOpenerProvider, featureSheetsProvider,
         memberProfileOpenerProvider, settingEditOpenerProvider;
 import '../core/navigation/note_money_records.dart';
+import '../core/state/keeps_shown_people.dart';
+import '../core/state/settled_value.dart';
 import '../core/time/business_calendar.dart';
-import '../core/time/clock.dart';
 import '../features/calendar/presentation/widgets/access_sheet.dart';
 import '../features/events/providers/event_providers.dart';
 import '../features/mcp/presentation/national_channels_sheet.dart';
-import '../features/members/data/in_memory_client_records.dart';
 import '../features/members/data/supabase_client_record_repository.dart';
 import '../features/members/domain/client_record_repository.dart';
 import '../features/members/presentation/member_profile_link.dart';
@@ -26,6 +26,7 @@ import '../features/members/presentation/widgets/client_records_tab.dart';
 import '../features/members/providers/client_record_providers.dart';
 import '../features/money/domain/line_unit.dart';
 import '../features/money/domain/line_variant.dart';
+import '../features/money/domain/order_project_choice.dart';
 import '../features/money/domain/supplier_item_terms.dart';
 import '../features/money/presentation/expense_category_names.dart';
 import '../features/money/presentation/invoicing/credit_goods_places_seam.dart';
@@ -38,12 +39,11 @@ import '../features/money/presentation/widgets/money_settings_rows.dart';
 import '../features/money/providers/agreed_articles_provider.dart' show agreedArticleSaverProvider;
 import '../features/money/providers/billing_customer_names.dart';
 import '../features/money/providers/book_profile_providers.dart' show holdRetentionPoliciesProvider;
-import '../features/money/providers/customer_order_providers.dart' show orderProjectChoicesProvider;
+import '../features/money/providers/customer_order_providers.dart' show orderProjectChoicesProvider, orderProjectsReadAgainProvider;
 import '../features/money/providers/expense_category_providers.dart';
 import '../features/money/providers/item_rates_provider.dart';
 import '../features/money/providers/item_variants_provider.dart';
 import '../features/money/providers/lease_site_names_provider.dart';
-import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/pickable_units_provider.dart';
 import '../features/money/providers/purchase_order_providers.dart' show purchaseUnitStepProvider;
 import '../features/money/providers/service_sale_unit_provider.dart';
@@ -75,12 +75,15 @@ import '../features/workspace/providers/setting_services_provider.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'billing_place_tariffs.dart';
 import 'credit_note_switch_on.dart';
+import 'goods_leave_from.dart';
 import 'stock_expiry_print.dart';
 import 'stock_service_creator.dart';
 
 /// Puts the openers in a scope's overrides (main.dart, the demonstration,
 /// the widget tests' standard scope).
 final List<Override> featureSheetsFromApp = [
+  goodsLeaveFromApp,
+  goodsInStockApp,
   featureSheetsProvider.overrideWithValue({
     FeatureSheet.dataAccess: showAccessSheet,
     FeatureSheet.taxReferenceEditor: (context, ref) =>
@@ -105,6 +108,10 @@ final List<Override> featureSheetsFromApp = [
     featureOn: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.clientRecords),
     held: ref.watch(myPermissionsProvider),
   )),
+  // the names a client of the list of reads is shown by: those of every other page (the workspace's, handed to the members' pages here).
+  clientRecordNamesProvider.overrideWith(
+    (ref) => ref.watch(memberNamesProvider).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
+  ),
   // #4795 -- the business's calendar for any feature, from its captured context (they never import the workspace).
   businessCalendarProvider.overrideWith((ref) => ref.watch(readyWorkspaceContextProvider)?.calendar),
   // #4766 -- the invoices and payments a message references, from money (the workspace never imports it).
@@ -226,32 +233,18 @@ final List<Override> featureSheetsFromApp = [
       return true;
     };
   }),
-  // #4479 — the price of one unit of an item sold on a quote or an invoice: its own, else the item's price times its factor.
-  itemUnitPriceProvider.overrideWith((ref, key) async {
-    // everything is watched before the first await, as the units of the item are
-    final commands = ref.watch(stockConfigCommandsProvider);
-    final servicesRead = ref.watch(servicesProvider.future)..ignore();
-    final generalRead = ref.watch(stock_units.unitConversionListProvider(key.workspaceId).future)..ignore();
-    final groupRead = _groupUnits(ref, key.workspaceId, key.itemId)..ignore();
-    final config = await commands.item(key.workspaceId, key.itemId);
-    final item = (await servicesRead).where((s) => s.id == key.itemId).firstOrNull;
-    if (config == null || item == null) return null;
-    final general = await generalRead;
-    final group = await groupRead;
-    return group.priceOf(key.unit, config.units) ??
-        unitPriceCents(
-          itemPriceCents: item.priceCents,
-          unit: key.unit,
-          inventoryUnit: config.inventoryUnit,
-          itemUnits: group.unitsWith([...config.units, ...config.ownUnitDrafts]),
-          general: general,
-        );
-  }),
   // The projects a project order may name: the project book's (money never imports the projects).
   orderProjectChoicesProvider.overrideWith((ref, workspaceId) async {
+    // a failure is handed on at once: the book's own next tries would hold its future back
+    final read = ref.watch(projectBookProvider(workspaceId));
+    if (read.error case final error?) Error.throwWithStackTrace(error, read.stackTrace ?? StackTrace.empty);
     final book = await ref.watch(projectBookProvider(workspaceId).future);
-    return [for (final p in book.projects) (id: p.id, title: p.title)];
+    return [
+      for (final p in book.projects)
+        OrderProjectChoice(id: p.id, title: p.title, customerId: p.customer, starts: p.starts, ends: p.ends),
+    ];
   }),
+  orderProjectsReadAgainProvider.overrideWith((ref) => (workspaceId) => ref.invalidate(projectBookProvider(workspaceId))),
   // #4479 — the VAT rates an item is under, its own or its group's (money never imports the stock).
   itemRatesInForceProvider.overrideWith((ref, workspaceId) async {
     if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockItemGroups)) return const {};
@@ -317,15 +310,21 @@ ClientRecordRights clientRecordRightsOf(WidgetRef ref, String memberId) {
     canWrite: held.contains(WorkspacePermission.writeClientRecords),
     canRecordConsent: held.contains(WorkspacePermission.recordClientConsent),
     isCustomer: ref.read(myMemberProvider).value?.id == memberId,
+    seesRecords: clientRecordsReadable(held),
+    canAudit: held.contains(WorkspacePermission.auditClientRecords),
+    canExport: held.contains(WorkspacePermission.administerClientRecords),
   );
 }
+
+/// Those of the rights [held] in the business that open something of the client records to read, in the records' words.
+Set<ClientRecordRight> clientRecordRightsHeld(Set<WorkspacePermission> held) => {
+  if (held.contains(WorkspacePermission.readClientRecords)) ClientRecordRight.read,
+  if (held.contains(WorkspacePermission.administerClientRecords)) ClientRecordRight.administer,
+  if (held.contains(WorkspacePermission.recordClientConsent)) ClientRecordRight.recordConsent,
+  if (held.contains(WorkspacePermission.auditClientRecords)) ClientRecordRight.audit,
+};
 
 /// #4182 -- the live client records, on the selected business's client (main.dart).
 final Override clientRecordsFromApp = clientRecordRepositoryProvider.overrideWith(
   (ref) => SupabaseClientRecordRepository(ref.watch(selectedWorkspaceClientProvider)),
-);
-
-/// #4182 -- the Demo's client records, kept in memory under the server's rules (the app reads the server).
-final Override clientRecordsFromDemo = clientRecordRepositoryProvider.overrideWith(
-  (ref) => InMemoryClientRecords(now: ref.read(clockProvider).now),
 );

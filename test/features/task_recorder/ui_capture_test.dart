@@ -16,10 +16,13 @@ import 'package:deskilo/core/trace/guarded.dart';
 import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
+import 'package:deskilo/features/task_recorder/domain/page_catalogue.dart';
 import 'package:deskilo/features/task_recorder/domain/task_recording_codec.dart';
+import 'package:deskilo/features/task_recorder/guide/app_guides.dart';
+import 'package:deskilo/features/task_recorder/presentation/recorder_gate.dart';
 import 'package:deskilo/features/task_recorder/presentation/ui_capture.dart';
 import 'package:deskilo/features/task_recorder/presentation/ui_labels.g.dart';
-import 'package:deskilo/features/task_recorder/presentation/widgets/recording_indicator.dart';
+import 'package:deskilo/features/task_recorder/providers/recorder_alive.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_task_recording/task_recording.dart';
@@ -126,7 +129,7 @@ Future<(ProviderContainer, RecorderController, GoRouter)> _pumpHarness(
         supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: router,
         builder: (context, child) =>
-            RecordingIndicator(router: router, child: child!),
+            RecorderFrame(router: router, child: child!),
       ),
     ),
   );
@@ -135,6 +138,12 @@ Future<(ProviderContainer, RecorderController, GoRouter)> _pumpHarness(
   expect(await controller.start(scope: canaryScope), isTrue);
   await tester.pumpAndSettle();
   return (c, controller, router);
+}
+
+/// Taps the control with [key] and lets the app come to rest.
+Future<void> _tap(WidgetTester tester, String key) async {
+  await tester.tap(find.byKey(ValueKey(key)));
+  await tester.pumpAndSettle();
 }
 
 Future<TaskRecording> _stop(
@@ -206,8 +215,7 @@ void main() {
     tester,
   ) async {
     final (c, controller, _) = await _pumpHarness(tester);
-    await tester.tap(find.byKey(const ValueKey('me-help')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'me-help');
     final r = await _stop(tester, c, controller);
     final attempt = r.steps.singleWhere((s) => s.isAttempt);
     expect(attempt.action, RecorderActions.uiCommand);
@@ -216,6 +224,26 @@ void main() {
       (s) => s.op == attempt.op && !s.isAttempt,
     );
     expect(outcome.outcome, RecorderOutcomes.commandDone);
+  });
+
+  testWidgets('a guide points at the button that saved, after the text that '
+      'was typed for it', (tester) async {
+    final (c, controller, _) = await _pumpHarness(tester);
+    await _tap(tester, 'drawer-members');
+    // As on a phone: the field keeps the focus while the button is pressed.
+    await tester.enterText(find.byKey(const ValueKey('me-workspaces')), 'x');
+    await _tap(tester, 'me-help');
+    final guide = compileGuide(await _stop(tester, c, controller));
+    expect(
+      [for (final s in guide.steps) (s.action, pageCatalogue.controlOf(s))],
+      [
+        (RecorderActions.uiOpenScreen, null),
+        (RecorderActions.uiTap, 'drawer-members'),
+        (RecorderActions.uiCommitField, 'me-workspaces'),
+        (RecorderActions.uiTap, 'me-help'),
+        (RecorderActions.uiCommand, 'me-help'),
+      ],
+    );
   });
 
   testWidgets('a screen\'s own seam wins over the generic tap', (tester) async {

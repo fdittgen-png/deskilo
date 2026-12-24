@@ -7,8 +7,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// Every source file of the package.
-Iterable<File> _sources() => Directory('lib')
+/// Every source file below [folder].
+Iterable<File> _sources(String folder) => Directory(folder)
     .listSync(recursive: true)
     .whereType<File>()
     .where((f) => f.path.endsWith('.dart'));
@@ -30,9 +30,9 @@ void main() {
     expect(pubspec, contains('publish_to: none'));
   });
 
-  test('no source imports the app or another package', () {
+  test('no source imports the app or another package, nor does the example', () {
     final bad = <String>[];
-    for (final f in _sources()) {
+    for (final f in _sources('lib').followedBy(_sources('example'))) {
       final text = f.readAsStringSync();
       if (!text.startsWith('// SPDX-License-Identifier:')) {
         bad.add('${f.path}: no SPDX line');
@@ -43,8 +43,13 @@ void main() {
       ).allMatches(text)) {
         final uri = m.group(1)!;
         if (uri.contains(':') &&
+            // Dart's own timer; files and the network stay out.
+            uri != 'dart:async' &&
             !uri.startsWith('package:flutter/') &&
-            !uri.startsWith('package:deskilo_task_recording/')) {
+            !uri.startsWith('package:deskilo_task_recording/') &&
+            // The example is a user of this package; lib names its own files.
+            !(f.path.startsWith('example') &&
+                uri.startsWith('package:deskilo_task_guide_ui/'))) {
           bad.add('${f.path}: $uri');
         }
       }
@@ -52,10 +57,12 @@ void main() {
     expect(bad, isEmpty);
   });
 
-  test('no source holds a sentence: the host says every word', () {
+  test('no source of the package holds a sentence: the host says every word',
+      () {
     final literal = RegExp(r"'([^'\n]*)'");
     final bad = <String>[];
-    for (final f in _sources()) {
+    // Of the package alone: an app, and so the example, has words.
+    for (final f in _sources('lib')) {
       for (final line in f.readAsLinesSync()) {
         final code = line.trimLeft();
         if (code.startsWith('//') ||

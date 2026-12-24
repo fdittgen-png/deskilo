@@ -410,6 +410,7 @@ Sie haben etwas für den Raum gekauft, oder ein Lieferant hat eine Rechnung gesc
    - **Ich habe selbst bezahlt**: Das Ausgabenformular öffnet sich. Nach der Genehmigung schuldet der Raum Ihnen den Betrag.
    - **Noch nicht bezahlt**: eine Lieferantenrechnung, die der Raum noch bezahlen muss.
    - **Der Raum hat schon bezahlt**: Erfassen Sie die Rechnung. Nach der Genehmigung erfassen Sie ihre Zahlung unter **Zu zahlen**.
+   - **Gutschrift eines Lieferanten**: Der Lieferant nimmt einen Teil einer Rechnung zurück. Siehe [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
 4. Füllen Sie das Formular aus, das sich öffnet, und speichern Sie es.
 
 **Gut zu wissen**
@@ -444,10 +445,44 @@ Ein Lieferant hat eine Rechnung geschickt, und der Raum soll sie schulden, mit d
 - Kann sonst niemand entscheiden, tun Sie es: Auf der Schaltfläche steht **Genehmigen (nur Sie können das)**. Wer eingeladen, aber noch nicht beigetreten ist, ein pausiertes Mitglied und ein Mitglied ohne Anmeldung zählen nicht. Die Entscheidung bleibt auf der Seite der Rechnung unter **Entschieden von der einzigen Person, die es konnte** und in den Ereignissen. Sobald eine zweite Person entscheiden kann, wartet Ihre nächste Rechnung auf sie.
 - Auf einer Testseite, die nie echt war, genehmigt und bezahlt der Inhaber die eigene Rechnung allein, auch wenn jemand anderes es könnte. Die Seite sagt, wer auf der echten Seite entscheiden würde: siehe [Wofür ein Testspace da ist](help:user.advanced.test-space).
 - **Sich selbst bis zu einem Betrag erlauben** auf einer wartenden Rechnung öffnet die Einstellung **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Darunter entscheiden Sie über eigene Rechnungen, Gutschriften und Erstattungen, wenn Sie das Recht haben. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen braucht immer eine andere Person, außer Sie sind die einzige.
-- Jeder Beleg zeigt seine Genehmigung, seine Begleichung (**Unbezahlt**, **Teilweise beglichen**, **Beglichen**, **Nichts geschuldet**) und seinen Buchhaltungsstand getrennt.
+- Ein Wort sagt, wo die Rechnung steht, auf ihrer Seite und in der Liste: siehe [Wo eine Lieferantenrechnung steht](help:user.money.purchases.bill-state).
+- Eine Rechnung, die mehr berechnet als die angenommene Ware, ist nach der Genehmigung **Gesperrt**. Berichtigt der Lieferant sie, tippen Sie auf ihrer Seite auf **Gutschrift erfassen**: siehe [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
 - Eine Rechnung zu erfassen braucht **Lieferantenrechnungen erfassen**. Über sie zu entscheiden braucht **Ausgaben genehmigen**.
 
 **Siehe auch:** [Was der Raum schuldet: Zu zahlen](help:user.money.purchases.to-pay) · [Lieferantensalden](help:user.money.suppliers.balance)
+
+<!-- anchor: user.money.purchases.bill-state -->
+### Wo eine Lieferantenrechnung steht
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie möchten auf einen Blick sehen, worauf eine Lieferantenrechnung wartet, und den nächsten Schritt tun.
+
+**Schritte**
+
+1. Öffnen Sie [Einkauf](app:/money/purchases) und tippen Sie auf **Einkäufe**. Die Spalte **Stand** sagt, wo jede Rechnung steht; auf dem Telefon steht es auf der Karte der Rechnung.
+2. Tippen Sie auf die Rechnung. Die erste Zeile ihrer Seite nennt denselben Stand, darunter den nächsten Schritt.
+3. Tun Sie, was der Stand verlangt, wie in der Tabelle.
+
+| Stand | Was er bedeutet | Was zu tun ist |
+|---|---|---|
+| **Entwurf** | Die Rechnung ist noch nicht eingereicht. | Tippen Sie auf **Bearbeiten**, um sie zu korrigieren, dann auf **Zur Genehmigung einreichen**. |
+| **Wartet auf Genehmigung** | Eine andere Person entscheidet. Die Seite nennt, wer es kann. | Wer es kann, tippt auf **Genehmigen** oder **Ablehnen**. |
+| **Gesperrt** | Die Rechnung weicht von der angenommenen Ware ab, und nichts wird bezahlt, bis Sie entscheiden. | Tippen Sie auf die Schaltfläche, die mit **Freigeben und** beginnt, und nennen Sie den Grund: Danach ist der ganze Betrag geschuldet. Oder tippen Sie auf **Gutschrift erfassen**. |
+| **Zu zahlen** | Sie lesen, was noch offen ist und wann es fällig ist. | Tippen Sie auf **Zahlung erfassen**. |
+| **Bezahlt** | Nichts ist mehr offen. Sie lesen den Tag der letzten Zahlung. | Nichts. |
+| **Durch Gutschrift ausgeglichen** | Nichts ist mehr offen, und eine Gutschrift hat den Rest ausgeglichen. | Nichts. Was der Lieferant Ihnen noch schuldet, kann seine nächste Rechnung bezahlen. |
+
+**Wenn der Lieferant Ihnen Geld schuldet.** Eine Gutschrift kann mehr zurücknehmen, als von ihrer Rechnung noch offen war. Die nächste Rechnung dieses Lieferanten im Stand **Zu zahlen** sagt es dann, zum Beispiel „Atelier Plume schuldet Ihnen 97,59 €“. Tippen Sie auf **Für diese Rechnung verwenden**, prüfen Sie den Betrag und bestätigen Sie. Die Seite sagt, was von der Rechnung danach noch offen ist und was der Lieferant Ihnen noch schuldet.
+
+**Gut zu wissen**
+
+- Nichts wird ausgeglichen, bevor Sie bestätigen, und Sie können auch nur einen Teil des Guthabens verwenden. Von mehreren Guthaben wird das älteste zuerst angeboten, eines nach dem anderen. Ein Guthaben bezahlt Rechnungen in seiner eigenen Währung.
+- Eine teilweise bezahlte Rechnung bleibt **Zu zahlen** und sagt, was noch offen ist.
+- Ein versehentlich verwendetes Guthaben nehmen Sie wie eine Zahlung zurück, mit **Stornieren**.
+- Eine Rechnung freizugeben braucht **Ausgaben genehmigen**, eine Gutschrift zu erfassen **Lieferantenrechnungen erfassen**, und zu zahlen oder ein Guthaben zu verwenden **Zahlungen an Mitglieder erfassen**.
+
+**Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills) · [Was der Raum schuldet: Zu zahlen](help:user.money.purchases.to-pay)
 
 <!-- anchor: user.money.purchases.bill-form -->
 ### Eine Lieferantenrechnung ausfüllen
@@ -528,8 +563,33 @@ Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekomme
 - Die Seite der Bestellung zeigt jeden Artikel einmal: was bestellt, erhalten, abgelehnt und im Lager ist, den Preis und die Summe vor MwSt. Tippen Sie auf die Menge im Lager, um zu sehen, wohin die Ware ging.
 - Ein Entwurf hat noch keine Nummer. Er nennt den Tag, an dem er begonnen wurde, seine Zeilen und seine Summe, damit Sie zwei Entwürfe unterscheiden.
 - Sobald Ware angenommen ist und keine Rechnung die Bestellung nennt, öffnet **Lieferantenrechnung erfassen** die Rechnung mit Lieferant und Bestellung.
+- Hat der Lieferant abgelehnte Ware berechnet? Sobald diese Rechnung genehmigt ist, zeigt die Bestellung **Gutschrift erfassen**: siehe [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
 
 **Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills)
+
+<!-- anchor: user.money.purchases.credit-note -->
+### Die Gutschrift eines Lieferanten erfassen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein Lieferant nimmt einen Teil einer Rechnung zurück, zum Beispiel für abgelehnte Ware, und der geschuldete Betrag soll wieder stimmen.
+
+**Schritte**
+
+1. Beginnen Sie dort, wo Sie sind. Tippen Sie auf der Seite einer gesperrten Rechnung, oder der Bestellung, deren abgelehnte Ware berechnet wurde, auf **Gutschrift erfassen**. Für jede andere genehmigte Rechnung tippen Sie in **Einkäufe** auf **Einkauf / Ausgabe hinzufügen**, wählen **Gutschrift eines Lieferanten**, dann unter **Lieferant** den Lieferanten und unter **Welche Rechnung berichtigt sie?** die Rechnung.
+2. Geben Sie die **Nummer der Gutschrift** ein und prüfen Sie das **Datum der Gutschrift**: Beides steht auf dem Papier.
+3. Vergleichen Sie **Was zurückgenommen wird** mit dem Papier. Ware, die berechnet, aber nicht angenommen wurde, ist schon eingetragen; jede andere Zeile beginnt bei nichts. Korrigieren Sie das Feld **Zurückgenommene Menge** oder, bei einer Zeile ohne Menge, das Feld **Zurückgenommener Betrag mit MwSt.**
+4. Lesen Sie die letzte Zeile. Sie sagt, was auf der Rechnung danach noch offen ist, oder was der Lieferant Ihnen danach schuldet.
+5. Tippen Sie auf **Speichern und anwenden**. Die Gutschrift zählt sofort, und ihre Seite öffnet sich. Um sie später anzuwenden, tippen Sie auf **Entwurf speichern**.
+
+**Gut zu wissen**
+
+- **Sie dürfen sie nicht selbst anwenden?** Dann gibt es nur **Entwurf speichern**, und das Formular sagt, wer sie anwenden kann. Diese Person öffnet den Entwurf in **Einkäufe** und tippt auf **Auf die Rechnung anwenden**. Erfassen braucht **Lieferantenrechnungen erfassen**, Anwenden braucht **Ausgaben genehmigen**.
+- **Eine gesperrte Rechnung** wird von selbst frei, sobald das, was sie noch berechnet, zur angenommenen Ware passt.
+- **Eine bezahlte Rechnung** bleibt bezahlt: Der Lieferant schuldet Ihnen, was die Gutschrift zurücknimmt. Kommt das Geld, wählen Sie bei dieser Bewegung die Gutschrift: siehe [Bankbewegungen zuordnen](help:user.money.bank.lines).
+- **Rechnung und Gutschriften nennen einander.** Die Rechnung führt sie unter **Gutschriften zu dieser Rechnung** auf, jede als **Angewendet**, **Noch nicht angewendet** oder **Zurückgezogen**; die Gutschrift nennt die Rechnung, die sie korrigiert. Tippen Sie darauf, um sie zu öffnen. Solange ein Entwurf schon alle abgelehnte Ware zurücknimmt, zeigt die Bestellung stattdessen **Entwurf der Gutschrift öffnen**.
+
+**Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills) · [Eine Lieferung erfassen](help:user.money.purchases.delivery)
 
 <!-- anchor: user.money.purchases.category -->
 ### Die Kategorie einer Lieferantenrechnung
@@ -566,14 +626,14 @@ Sie möchten sehen, was der Raum noch schuldet, und erfassen, was bezahlt wurde.
 2. Lesen Sie **Lieferanten geschuldet** für genehmigte Rechnungen und **Den Mitgliedern geschuldet** für die Erstattungen genehmigter Belege.
 3. Tippen Sie in einer Zeile auf **Zahlung erfassen**. Geben Sie den **Gezahlter Betrag**, das Datum (**Bezahlt am**), die **Zahlungsart** und, wenn Sie möchten, eine **Referenz (optional)** ein.
 4. Für ein Mitglied, das dem Raum ebenfalls Geld schuldet, tippen Sie stattdessen auf **Mit einer Rechnung verrechnen**. Wählen Sie die **Rechnung**: Die Forderung begleicht diese offene Rechnung, statt ausgezahlt zu werden.
-5. Um eine Lieferantengutschrift anzuwenden, tippen Sie bei der Gutschrift auf **Auf die Rechnung anwenden**.
+5. Um eine Lieferantengutschrift anzuwenden, tippen Sie bei der Gutschrift auf **Auf die Rechnung anwenden**. Wie Sie eine eingeben: siehe [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
 
 **Gut zu wissen**
 
 - Erfassen Sie nur Geld, das tatsächlich gezahlt wurde. Die Zahlung wird von Ihnen gemeldet; die Bank bestätigt sie nicht.
 - Eine falsche Zahlung wird nie gelöscht. Tippen Sie auf **Stornieren** und nennen Sie den Grund. Eine Zahlung, die schon einer Rechnung zugeordnet ist, kann nicht storniert werden.
 - Eine Verrechnung lässt Umsatz und Umsatzsteuer der Rechnung unverändert; nur ihre Zahlung wird erklärt.
-- Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, die noch mindestens diesen Betrag schuldet. Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung wird nicht daran gemessen.
+- Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auch für eine gesperrte oder bezahlte, und nimmt nie mehr zurück, als die Rechnung berechnet hat. Was über den offenen Betrag hinausgeht, schuldet der Lieferant Ihnen: siehe [Wo eine Lieferantenrechnung steht](help:user.money.purchases.bill-state). Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung wird nicht daran gemessen.
 - In den Einstellungen des Raums bedeutet **Zahlungen, die eine zweite Person erfasst, ab (Währungseinheiten)**: Eine Zahlung ab diesem Betrag kann nicht von der Person erfasst werden, die die bezahlte Rechnung genehmigt hat. 0 schaltet die Regel aus. Kann nur die genehmigende Person Zahlungen erfassen, erfasst sie sie selbst, und das bleibt in den Ereignissen.
 - Eine Zahlung zu erfassen braucht **Zahlungen an Mitglieder erfassen**; eine Verrechnung braucht **Rechnungen ausstellen & Zahlungen zuordnen**.
 
@@ -927,7 +987,7 @@ Ein Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter 
 - Der alte Kontakttext eines Lieferanten kann mit **Aus dem alten Kontakttext einen Kontakt machen** sein erster Kontakt werden.
 - Die Rollen sind Bestellungen, Rechnungen und Zahlungen, Lieferung, Buchhaltung und Sonstiges, bis Sie eine eigene Liste führen.
 - Eine neue Rechnung des Lieferanten schlägt ihr Fälligkeitsdatum vor: das Rechnungsdatum (oder heute) plus die Tage bis zur Fälligkeit. Die Bestellung und ihre E-Mail nennen den bevorzugten Einkaufskontakt.
-- Die Zuordnung eines Lieferantenartikels zu einem Artikel (**Lager → Artikel → Lieferantenartikel bearbeiten**) trägt auch, was ein Einkauf braucht, alles optional: eine **Einkaufsbeschreibung**, den **Nettopreis je Einkaufseinheit** mit der **Währung des Preises**, die **Mindestbestellmenge** (ein Vielfaches des **Bestellvielfachen**) und die **Lieferzeit in Tagen**. Wählen Sie diesen Artikel in einer Bestellung beim Lieferanten, beginnt eine leere Zeile damit: Beschreibung, Einheit, die auf Mindestmenge und Vielfaches angehobene Menge, Preis und, aus der Lieferzeit, der erwartete Tag (der längste der Zeilen, sonst der des Lieferanten). Was Sie eingegeben haben, bleibt, und die Bestellung behält, womit sie begann: Eine spätere Änderung des Artikels schreibt sie nie um. Ein Preis in einer anderen Währung als der der Bestellung wird unter dem Feld gezeigt und nicht angewendet.
+- Die Zuordnung eines Lieferantenartikels zu einem Artikel (**Lager → Artikel → Lieferantenartikel bearbeiten**) trägt auch, was ein Einkauf braucht, alles optional: eine **Einkaufsbeschreibung**, den **Preis ohne MwSt.** je Einheit, in der Sie einkaufen, die **Mindestbestellmenge** (ein Vielfaches des **Bestellvielfachen**) und die **Lieferzeit in Tagen**. Wählen Sie diesen Artikel in einer Bestellung beim Lieferanten, beginnt eine leere Zeile damit: Beschreibung, Einheit, die auf Mindestmenge und Vielfaches angehobene Menge, Preis und, aus der Lieferzeit, der erwartete Tag (der längste der Zeilen, sonst der des Lieferanten). Was Sie eingegeben haben, bleibt, und die Bestellung behält, womit sie begann: Eine spätere Änderung des Artikels schreibt sie nie um. Ein Preis in einer anderen Währung als der der Bestellung wird unter dem Feld gezeigt und nicht angewendet.
 
 <!-- anchor: user.money.suppliers.balance -->
 ### Lieferantensalden
@@ -1010,7 +1070,7 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 
 1. Öffnen Sie **Rechnungen**, tippen Sie auf **Neu** und wählen Sie **Rechnung für Waren oder Leistungen**. Die andere Möglichkeit, **Monatsrechnung eines Mitglieds**, gilt für einen Monat mit Buchungen und Leistungen; kann Ihr Betrieb nur eine von beiden nutzen, öffnet sie sich sofort.
 2. Wählen Sie den **Kunden**. Die Liste zeigt zuerst Ihre Rechnungskunden, dann die Mitglieder; ab acht Namen können Sie nach Name oder Ort suchen. **Neuer Kunde**, die letzte Zeile, legt einen an und kehrt mit ihm als Auswahl zurück. Name, Adresse und USt-IdNr. stehen danach unter dem Feld und noch einmal auf der geprüften Rechnung; **Ändern** öffnet den Datensatz, aus dem sie stammen. Setzen Sie dann Leistungsdatum und Fälligkeit.
-3. Fügen Sie die Zeilen hinzu: eine Beschreibung, eine Menge, eine Einheit und einen Preis. Ein Artikel aus dem Katalog ist optional, eine Einzelleistung schreiben Sie in Worten. Ein Artikel bringt seinen Preis, **Der Preis enthält die Steuer** und seinen Satz mit. Unter dem Preis steht, woher er kommt: **Verhandelter Preis** mit diesem Kunden oder **Listenpreis**.
+3. Fügen Sie die Zeilen hinzu: eine Beschreibung, eine Menge, eine Einheit und einen Preis. Ein Artikel aus dem Katalog ist optional, eine Einzelleistung schreiben Sie in Worten. Ein Artikel bringt seinen Preis, **Der Preis enthält die Steuer** und seinen Satz mit. Unter dem Preis steht, woher er kommt: **Verhandelter Preis** mit diesem Kunden oder **Listenpreis**. Die Positionen sind dieselbe Tabelle wie in [einem Angebot](help:user.money.quotes): Die Eingabetaste im Einzelpreis der letzten Position beginnt die nächste.
 4. Wählen Sie **Rechnung prüfen**. Die Vorschau zeigt Beträge und Steuer genau so, wie sie ausgestellt werden, oder was noch fehlt.
 5. Wählen Sie **Rechnung ausstellen**, um zu bestätigen. Die Rechnung wird nummeriert, wie ausgestellt aufbewahrt und geöffnet.
 
@@ -1019,7 +1079,7 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 - Ein anderer Kunde oder ein anderes Leistungsdatum bringt den Preis, der dafür gilt. Ein eingetippter Preis bleibt, ebenso der Preis eines gespeicherten Entwurfs. Konnte ein Preis nicht gelesen werden, steht das unter dem Preis.
 - Der MwSt.-Satz zeigt immer seine Zahl und woher er kommt: vom Artikel, von der Leistung oder als üblicher Satz des Betriebs. Ein Betrieb ohne MwSt. sieht keinen Satz, nur den geltenden Grund.
 - Die Liste **Einheit** enthält die Einheiten Ihres Betriebs und dazu Stunde, Tag, Woche, Monat, Jahr und Pauschale. Eine neue Zeile beginnt mit Stück.
-- Der mit einem Kunden vereinbarte Preis wird gelesen, wenn der Betrieb Angebote oder Aufträge nutzt; sonst nimmt die Zeile den Listenpreis.
+- Der mit einem Kunden vereinbarte Preis gilt auch auf einer Rechnung, auch wenn der Betrieb weder Angebote noch Aufträge nutzt. Kann der Preis nicht gelesen werden, bleibt ein von Ihnen eingegebener Preis stehen, und die Position sagt **Der hinterlegte Preis konnte nicht gelesen werden. Versuchen Sie es erneut.**; kein anderer Preis tritt an seine Stelle.
 - Dasselbe Kundenfeld steht auf einem Angebot und auf einem Auftrag. Wer als **Kunde ohne Namen** aufgeführt ist, hat noch keinen Namen: Wählen Sie ihn, und sein Datensatz öffnet sich, damit Sie ihn eintragen können.
 - Die Rechnung hat keinen Abrechnungsmonat: Eine zweite, eigene Rechnung desselben Kunden im selben Monat ist eine eigene Rechnung, und die Monatsrechnung, falls vorhanden, bleibt unberührt.
 - Beträge und Steuer berechnet immer der Server, nie der Bildschirm; der Preis steht in der Währung des Betriebs.
@@ -1134,6 +1194,10 @@ Der Kunde kauft wieder ein und ist einverstanden, den Betrag einer Gutschrift f�
 
 Wählen Sie **Neues Angebot**, den Kunden, die Daten und fügen Sie die Positionen hinzu. **Entwurf speichern** behält ihn; **Senden** friert diese Revision ein, nimmt die nächste Referenz der Angebotsreihe und berechnet die Beträge aus Ihren eigenen Steuereinstellungen. Ein Entwurf zeigt keine Beträge: Sie entstehen erst beim Senden. Ein gesendetes Angebot ändert sich nie: **Ändern** erzeugt eine weitere Revision, **Angebot stornieren** zieht es zurück. Ein Angebot nach seinem Datum gilt als abgelaufen. Ein Angebot berechnet, bucht und bezahlt nichts; die Rechnung zu einem angenommenen kommt danach.
 
+**Die Positionen sind eine Tabelle.** Am Computer oder Tablet ist jede Position eine Zeile: **Beschreibung**, **Menge**, **Einheit**, **Einzelpreis**, **Steuersatz** und **Gesamt**; **Gewünscht bis** ist nur dann eine Spalte, wenn die Positionen eigene Tage haben. Auf dem Telefon ist jede Position eine Karte. Eine Position, die Sie noch nicht begonnen haben, bietet Artikel und Leistung sofort an. Was eine Position sonst haben kann (Artikel, Leistung und Variante, wohin die Ware geht, **Der Preis enthält die Steuer**, für wie viele Einheiten der Preis gilt, woher der Preis kommt), öffnet die Schaltfläche **Mehr zu dieser Position** darunter; eine Markierung an der Schaltfläche zeigt, dass dort etwas angegeben ist, und eine Position, der davon etwas fehlt, öffnet sich von selbst. Die Tabulatortaste geht in Leserichtung durch die Zeile, und die Eingabetaste im Einzelpreis der letzten Position oder in ihrer Nummer beginnt die nächste. Ein Auftrag und eine Rechnung ohne Monat werden genauso geschrieben.
+
+**Ein Entwurf darf unfertig warten.** **Entwurf speichern** behält auch ein Angebot, in dessen Positionen noch ein Text, ein Artikel, eine Variante, eine Menge, ein Preis oder eine Einheit fehlt. Nichts wird für Sie eingesetzt: Ein Preis, den Sie weglassen, bleibt leer, er ist nicht 0, und ein Artikel, dessen Varianten eigene Preise haben, hat keinen Preis, bis Sie die Variante wählen. Anstelle der Summe steht dann **Summe, sobald jede Position einen Preis hat**. Die Seite nennt die erste Position, in der etwas fehlt, und sagt, was dort zu tun ist; **Zum Feld** führt Sie hin. **Senden** sendet nichts, solange etwas fehlt, weder im Editor noch auf der eigenen Seite des Angebots; dort öffnet **Zum Feld** den Editor an diesem Feld.
+
 Möchte der Kunde die Ware bis zu einem bestimmten Tag, setzen Sie **Gewünscht bis**. Dieser Tag gilt dann für jede Position: Jede zeigt ihn gesperrt an, bis Sie ihn leeren und den Positionen eigene Tage geben. Er darf nicht vor dem Datum des Angebots liegen. Ein Auftrag aus dem Angebot übernimmt den Tag, sofern er nicht schon vorbei ist.
 
 **Woher der Preis einer Position kommt.** Eine Position, die einen Artikel oder eine Leistung Ihres Katalogs verkauft, nimmt den hinterlegten Preis für den Kunden und das Datum des Dokuments und sagt unter der Position, woher er kommt. Ein mit diesem Kunden für den Artikel vereinbarter Preis geht vor (**Verhandelter Preis**). Sonst gilt der niedrigere Preis aus der heutigen Aktion (**Aktionspreis**), oder ohne Aktion dem **Listenpreis**, und dem Listenpreis abzüglich des mit dem Kunden vereinbarten Prozentsatzes (**Verhandelter Rabatt**). Der Listenpreis und gegebenenfalls der Prozentsatz stehen daneben. Tippen Sie auf die Herkunft des Preises, um den verwendeten Preis, den ersetzten Listenpreis und den ersten Tag der Vereinbarung mit dem Kunden zu sehen. Geben Sie einen anderen Preis ein, steht dort **Preis von Hand eingegeben**: Er bleibt, auch wenn Sie die Menge ändern, bis Sie **Hinterlegten Preis übernehmen** wählen. Sind **Preisverhandlungen** oder **Aktionen** ausgeschaltet, zählt dieser Teil nicht. Hat sich ein hinterlegter Preis seit dem Speichern des Entwurfs geändert, wird das Senden des Angebots mit beiden Preisen abgelehnt: Öffnen und speichern Sie den Entwurf, um die neuen zu übernehmen, prüfen Sie sie und senden Sie ihn dann.
@@ -1155,9 +1219,21 @@ Bei einem gesendeten Angebot öffnet **PDF teilen** das Angebot als Dokument: ei
 
 Wählen Sie **Neuer Auftrag**, den Kunden, **Bestellt am** und, wenn der Kunde einen Tag genannt hat, **Gewünscht bis**, die **Referenz des Kunden**, falls er eine angegeben hat, und die Positionen. **Entwurf speichern** behält ihn; **Auftrag bestätigen** friert diese Revision ein, nimmt die nächste Nummer der Auftragsreihe (zu Beginn ORD- und das Jahr) und berechnet die Beträge nach Ihren eigenen Steuereinstellungen. Ein Entwurf zeigt keine Beträge: Sie entstehen erst mit der Bestätigung. Die Preise seiner Positionen funktionieren wie bei [einem Angebot](help:user.money.quotes), nach dem Kunden des Auftrags und **Bestellt am**, und werden beim Bestätigen ebenso geprüft; eine Position aus einem angenommenen Angebot behält den angebotenen Preis.
 
+**Zuerst Art und Projekt.** Die **Auftragsart** steht neben dem Kunden, das **Projekt** darunter. Läuft für den gewählten Kunden genau ein Projekt, schlägt ein neuer Auftrag es vor: Er wird zum **Projektauftrag**, und das Feld sagt, dass es das einzige laufende Projekt dieses Kunden ist. Mit **Nicht für ein Projekt** lehnen Sie es ab; das bleibt so, auch wenn Sie den Kunden wechseln. Solange Sie nicht gewählt haben, bringt ein anderer Kunde seinen eigenen Vorschlag mit oder keinen. Bei mehreren laufenden Projekten wird nichts vorgeschlagen. Ein Entwurf, den Sie wieder öffnen, behält, was Sie gespeichert haben. Können die Projekte nicht gelesen werden, sagt das Feld es, und nichts wird vorgeschlagen: **Erneut versuchen** liest sie noch einmal. Die Währung, die **Zahlungsart**, der Rabatt, die Lieferung und der **Ansprechpartner** stehen unter den Positionen als **Mehr zu diesem Auftrag**.
+
+Ein Auftrag darf unfertig warten wie ein Angebot: **Entwurf speichern** behält ihn, die Seite nennt, was fehlt, **Zum Feld** führt hin, und **Auftrag bestätigen** bestätigt nichts, bis jede Position vollständig ist.
+
 Ein bestätigter Auftrag ändert sich nie. Unter **Korrekturen** öffnet **Ändern** eine weitere Revision zum Bearbeiten und Bestätigen, **Entwurf verwerfen** gibt eine Revision auf, die Sie nicht mehr wollen (ein nie bestätigter Auftrag verschwindet mit ihr), und **Auftrag stornieren** zieht einen bestätigten Auftrag zurück, mit dem Grund, den Sie angeben. Ein bestätigter Auftrag wird nie gelöscht. Jede Position behält den Preis, zu dem sie bestätigt wurde, auch wenn Sie Menge, Tag oder Text ändern. Nur eine neue Position oder eine, deren Artikel, Variante oder Einheit Sie ändern, nimmt den hinterlegten Preis des Tages. Soll eine unveränderte Position den Preis des Tages erhalten, wählen Sie unter ihrem Preis **Hinterlegten Preis übernehmen**.
 
-**Wo er steht.** Die Liste und der Auftrag sagen, wo jeder Auftrag steht: **Offen** (noch nicht bestätigt), **Bestätigt**, **In Rechnung gestellt** oder **Storniert**. Ein bestätigter Auftrag, dessen Änderung noch nicht bestätigt ist, zeigt **Bestätigt · Änderung offen**: seine bestätigte Revision gilt, bis die Änderung bestätigt oder verworfen ist. Die Filter über der Liste wählen nach Stand und sagen, wie viele Aufträge jeder umfasst. Im Auftrag sagt **Verlauf**, wer ihn angelegt, jede Änderung begonnen, jede Revision bestätigt, geliefert, in Rechnung gestellt oder storniert hat, und wann, das Neueste zuerst; **Frühere anzeigen** ergänzt die Ereignisse davor.
+**Wo er steht.** Ein noch nicht bestätigter Auftrag zeigt **Offen**, ein zurückgezogener **Storniert**. Ein bestätigter Auftrag sagt in der ersten Zeile seiner Seite und in der Liste, was geliefert und was noch zu zahlen ist, zum Beispiel **12 von 20 geliefert · nicht berechnet** oder **Geliefert · INV-0098, 288,00 € zu zahlen**, und **Erledigt**, sobald alles geliefert und bezahlt ist. Ein Auftrag nur mit Dienstleistungen sagt nichts von einer Lieferung, und Waren in verschiedenen Einheiten werden als Positionen gezählt. Ein Auftrag, dessen Änderung noch nicht bestätigt ist, zeigt in der Liste **Revision 2 im Entwurf** und auf seiner Seite **Bestätigt · Änderung offen**: seine bestätigte Revision gilt, bis die Änderung bestätigt oder verworfen ist. Die Filter über der Liste wählen nach Stand und sagen, wie viele Aufträge jeder umfasst. Im Auftrag sagt **Verlauf**, wer ihn angelegt, jede Änderung begonnen, jede Revision bestätigt, geliefert, in Rechnung gestellt oder storniert hat, und wann, das Neueste zuerst; **Frühere anzeigen** ergänzt die Ereignisse davor. Eine Lieferung und die Rechnung, die dort stehen, sind Links: die Lieferung führt zu ihrer Zeile auf derselben Seite, die Rechnung zu ihrer eigenen Seite.
+
+**Vom angenommenen Angebot zur bezahlten Rechnung.** Die Seite eines Angebots und eines Auftrags bietet den nächsten Schritt als gefüllte Schaltfläche an und daneben einen weiteren Schritt, den Sie gehen können. Ein gesendetes Angebot bietet **Antwort festhalten** an. Ein angenommenes Angebot mit Waren bietet **Auftrag anlegen** an, solange Aufträge eingeschaltet sind, und daneben **Dieses Angebot berechnen**; eines nur mit Dienstleistungen bietet zuerst **Dieses Angebot berechnen** an. Ein bestätigter Auftrag, von dem noch Waren zu liefern sind, bietet zum Beispiel **Liefern · noch 12 von 20** an und daneben **Diesen Auftrag berechnen**; ist nichts mehr zu liefern oder enthält er nur Dienstleistungen, bietet er **Diesen Auftrag berechnen** an. Ein berechneter und gelieferter Auftrag bietet **Rechnung öffnen** an. Wer keine Rechnungen ausstellen darf, findet für diese Schritte keine Schaltfläche: die Seite nennt den nächsten Schritt und sagt, wer ihn gehen kann.
+
+**Liefern, dann berechnen.** Das Formular der Lieferung beginnt mit dem Tag und dem Ort, von dem die Waren abgehen, zum Beispiel **Heute · ab MAIN**: eine Lieferung geschieht heute, ab dem Ort, von dem Ihr Betrieb verkauft (eine Einstellung des Betriebs). Sobald alles geliefert ist, stehen die Waren unter **Geliefert** statt unter **Zu liefern**. Sie dürfen auch zuerst berechnen: **Rechnung prüfen** sagt dann unter der vereinbarten Summe, was noch nicht abgegangen ist, zum Beispiel **126 von 126 noch zu liefern**. Das hält Sie nicht auf.
+
+**Alles mit einem Druck.** Liegen alle Waren eines angenommenen Angebots oder eines bestätigten Auftrags an dem Ort, von dem Sie verkaufen, heißt die gefüllte Schaltfläche **Alles liefern und berechnen**, die einzelnen Schritte stehen daneben oder unter **Mehr**. Ihr Blatt sagt, was entsteht, zum Beispiel **Auftrag, Lieferung von 3 Positionen heute ab MAIN, Rechnung 3.736,80 € inkl. USt.**; drücken Sie dort die Schaltfläche, oder wählen Sie **Etwas ist anders**, um zu den einzelnen Schritten zurückzukehren. Auftrag, Lieferung und Rechnung behalten je ihre eigene Nummer und ihren Platz im Verlauf, und das Senden der Rechnung bleibt ein eigener Schritt. Geht ein Schritt nicht durch, bleiben die davor bestehen: Das Blatt sagt, was fehlt und warum, und seine Schaltfläche macht den Rest, nie etwas doppelt. Ergäbe die Rechnung einen anderen Betrag als gesagt, wird nichts berechnet, und ihre Prüfung öffnet sich. Die Schaltfläche fehlt, wenn zu wenig auf Lager ist, wenn Ware für einen späteren Tag gewünscht ist oder an mehrere Adressen geht, wenn der Auftrag eine Anzahlung hat, bei einem Rückgabeauftrag, wenn eine Warenposition keinen Artikel nennt oder in einer anderen Einheit steht, als Ihr Lager zählt, und wenn Sie den Bestand nicht sehen dürfen.
+
+**Gesendetes oder Bestätigtes ändern.** Unter **Mehr** öffnet **Ändern** den Editor mit der nächsten Revision, einer Kopie der letzten. Bis diese Revision hinausgeht, sagt die Seite, dass sie ein Entwurf ist und welche Revision der Kunde hat oder gilt, und behält deren Summe, zum Beispiel **Revision 1: 240,00 € inkl. MwSt.** (ohne die letzten Worte, wenn keine MwSt. darin ist). Die gefüllte Schaltfläche heißt **Weiter bearbeiten**; daneben stehen **Revision 2 senden** bei einem Angebot und **Revision 2 bestätigen** bei einem Auftrag. Die Liste zeigt **Revision 2 im Entwurf**.
 
 **Welche Art er ist.** Ein Auftrag ist ein **Kundenauftrag**, ein **Rücksendeauftrag**, ein **Projektauftrag** oder ein **Thekenauftrag**; wählen Sie die Art unter **Auftragsart** im Editor. Ein Auftrag aus einem Angebot und jeder Auftrag aus der Zeit vor den Arten ist ein Kundenauftrag. Die Art kann sich ändern, bis der Auftrag zum ersten Mal bestätigt ist; danach steht sie fest, auch wenn Sie den Auftrag ändern. Ein **Rücksendeauftrag** nennt unter **Zurückgegebener Auftrag** einen bestätigten oder berechneten Auftrag desselben Kunden und nimmt nur Positionen dieses Auftrags zurück, nicht mehr als geliefert und noch nicht von einem anderen Rücksendeauftrag zurückgenommen wurde; ein stornierter Rücksendeauftrag gibt frei, was er hielt. Vorerst ist ein Rücksendeauftrag ein Beleg: Sie bestätigen, drucken und stornieren ihn, aber auf ihn wird keine Ware geliefert und er wird nicht berechnet. Ein **Projektauftrag** nennt eines Ihrer Projekte und wird nur angeboten, solange das Projektbuch verfügbar ist (Einzelrechnungen eingeschaltet). Ein **Thekenauftrag** wird an der Theke für später aufgenommen. Alle Arten teilen die Auftragsnummern. Die Liste filtert mit der Auswahl darüber nach Art, und der Auftrag wie sein gedruckter Titel nennen die Art („Rücksendeauftrag“ und seine Nummer).
 
@@ -1202,6 +1278,8 @@ Auf einem Angebot und auf einer Rechnung ohne Monat kann jede Zeile aus Ihrem Le
 
 **Gut zu wissen**
 
+- Die Leistung bringt die Einheit mit, für die ihr Preis gilt: die Einheit, in der sie verkauft wird, sonst einen Tag bei einer Leistung von 8 Stunden und eine Stunde bei einer von 60 Minuten. Eine Leistung jeder anderen Dauer zählt als ein Stück, zum Preis des Ganzen. Eine Einheit, die Sie danach wählen, bleibt. Bietet Ihr Betrieb die Einheit nicht an, zählt die Zeile Stück und sagt es.
+- **Neue Leistung** am Ende der Liste legt eine Leistung aus der Zeile heraus an, für alle, die die Leistungen verwalten dürfen. Sie kommen zur Zeile zurück, die neue Leistung ist gewählt, und was Sie getippt hatten, bleibt.
 - Alles, was die Leistung eingetragen hat, bleibt in der Zeile änderbar. In der Zeile steht, was Sie mit dem Kunden vereinbart haben.
 - Eine spätere Änderung oder Stilllegung der Leistung im Katalog ändert kein bereits geschriebenes Angebot, keinen Entwurf und keine Rechnung. Eine stillgelegte Leistung bleibt in der Zeile sichtbar, die sie enthält, und wird für neue Zeilen nicht mehr angeboten.
 - Artikel im Bestand sind keine Leistungen: Wählen Sie sie in der Zeile mit **Aus dem Bestand verkauft**.
@@ -1335,7 +1413,7 @@ Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel*
 - **Bestand**: der Bestand und der feste Lagerort des Artikels oder jeder Variante, und **Wo er liegt**: die ersten Orte, an denen er liegt (**Alle Orte ansehen** zeigt alle). **Festen Lagerort ändern** sagt, wohin der Artikel gehört: Gang, Fach oder Behälter. Es ist ein Hinweis für Einlagerung, Zählung und Kommissionierung: Bestand kann anderswo liegen, und eine Änderung bewegt nichts. **Einheiten, Codes und Verfolgung bearbeiten** öffnet die Lagereinstellungen des Artikels.
 - **Gruppe und Tags**, wo das Unternehmen sie nutzt: die Gruppe des Artikels. **Gruppe ändern** verschiebt ihn und zeigt, woher jede Einstellung kommt; **Tags bearbeiten** bindet seine Tags oder nimmt sie außer Dienst.
 - **Varianten**: die Varianten im Verkauf mit ihren eigenen Preisen. **Varianten bearbeiten** fügt welche hinzu oder ändert sie.
-- **Lieferantenartikel**: die Artikel von Lieferanten, die auf diesen Artikel verweisen. **Lieferantenartikel bearbeiten** ordnet einen weiteren zu. Ein Artikel ohne eigene Einheit folgt der Einheit, in der die Gruppe seines Artikels einkauft; die erste Wahl der Liste, **Von der Artikelgruppe**, führt zurück zur Gruppe. **Was zu bestellen ist** und der daraus erzeugte Bestellentwurf kaufen in dieser Einheit, in ganzen Einheiten.
+- **Lieferantenartikel**: die Artikel von Lieferanten, die auf diesen Artikel verweisen. **Lieferantenartikel bearbeiten** ordnet einen weiteren zu. Ein Artikel ohne eigene Einheit folgt der Einheit, in der die Gruppe seines Artikels einkauft; die erste Wahl der Liste, **Von der Artikelgruppe**, führt zurück zur Gruppe. **Was zu bestellen ist** und der daraus erzeugte Bestellentwurf kaufen in dieser Einheit, in ganzen Einheiten. Der Preis steht in der Währung der Bestellungen bei diesem Lieferanten, sonst in der Ihres Betriebs; **Andere Währung** ändert sie. Die Liste sagt, was jeder Lieferant verlangt, zum Beispiel **Atelier Plume · AP-204 · 215,00 € je Stück · 5 Tage**. **Diesen Artikel nicht mehr verwenden** gilt sofort, und **Rückgängig** nimmt es zurück: Ein solcher Artikel steht unter **Nicht mehr verwendet**, schlägt weder Preis noch Bestellung vor, und **Diesen Artikel wieder verwenden** holt ihn zurück.
 
 **Gut zu wissen**
 

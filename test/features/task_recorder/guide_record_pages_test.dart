@@ -11,6 +11,7 @@ import 'package:deskilo/features/task_recorder/domain/page_catalogue.dart';
 import 'package:deskilo/features/task_recorder/domain/task_recording_codec.dart';
 import 'package:deskilo/features/task_recorder/guide/app_guides.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';
+import 'package:deskilo/features/task_recorder/providers/recorder_alive.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/l10n/app_localizations_de.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';

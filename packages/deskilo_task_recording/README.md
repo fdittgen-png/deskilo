@@ -17,10 +17,10 @@ nothing here knows an application.
 - The guide model and its state machine (`task_guide.dart`, `guide_run.dart`).
 - What makes, reads and changes a guide: the compiler from a recording
   (`guide_compiler.dart`), the codec and validator (`guide_codec.dart`), the
-  page of a step (`guide_destination.dart`) and the author's edits
+  page and the control of a step (`guide_destination.dart`) and the author's edits
   (`guide_edits.dart`).
-- The question which pages a guide may name, `PageCatalogue`
-  (`page_catalogue.dart`).
+- The question which pages a guide may name and which one can be opened for a
+  step, `PageCatalogue` (`page_catalogue.dart`).
 - The question whether a guide's command may be done now, `ReplayAuthorizer`
   (`replay.dart`).
 - The log a fault of the recorder is noted in, `TaskLog` (`task_log.dart`).
@@ -49,9 +49,10 @@ A host that binds this package must:
 1. Build one `ActionRegistry` with every surface, action (with its version),
    outcome and payload vocabulary it records. Nothing outside the registry is
    captured; an unknown name is dropped, never stored. Say of the actions any
-   screen may report what they stand for (`ActionSpec.generic`), and which
-   word stands for a control without a name (`unnamedControl`): a guide is
-   made from these.
+   screen may report what they stand for (`ActionSpec.generic`), which
+   commands a screen reports in place of their press
+   (`ActionSpec.replacesPress`), and which word stands for a control without a
+   name (`unnamedControl`): a guide is made from these.
 2. Provide a `RecordingWriter` that is bounded and never blocks the caller:
    a failed or stalled write costs completeness, never the user's action.
 3. Provide a `ReplayAuthorizer` that answers from the CURRENT account,

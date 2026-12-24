@@ -189,7 +189,8 @@ void main() {
     await _type(tester, 'billing-customer-city', 'Sète');
     await _tap(tester, 'order-save-draft');
     expect(setup.orders.calls, contains('saveDraft'));
-    expect(find.text(_en.quoteDraftSaved), findsOneWidget);
+    // its line is still empty: the draft is kept and the page says what is missing first
+    expect(find.text(_en.draftSavedMissing('1', _en.lineAskText)), findsOneWidget);
 
     // the order made its customer, marked one-time: the list leaves it out, the order names it
     final all = await setup.customers.fetch(setup.workspaceId, includeOneTime: true);

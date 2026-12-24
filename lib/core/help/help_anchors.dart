@@ -305,6 +305,7 @@ abstract final class HelpAnchor {
   static const sessionNotices = 'user.sessions.notices'; // #3639
   static const sessionAppointments = 'user.sessions.appointments'; // #3637
   static const clientRecords = 'user.members.client-records'; // #4182
+  static const clientRecordDisposal = 'user.members.client-record-disposal';
   static const sessionRoster = 'user.sessions.roster'; // #3635
   /// Reserving a room, on the day page and in the planner.
   static const sessionRoomReserve = 'user.sessions.reserve-room';
@@ -320,6 +321,8 @@ abstract final class HelpAnchor {
   static const sessionFees = 'user.sessions.fees';
   /// A freelance teacher's own confirmed statements.
   static const mySessionFees = 'user.sessions.my-fees';
+  /// Time away: asked for, reported, and the sessions it touches.
+  static const absences = 'user.sessions.absences';
   static const serviceSession = 'user.money.services.session';
   /// #3631 -- the timetable of the weekly classes.
   static const sessionTimetable = 'user.sessions.timetable';

@@ -8,6 +8,7 @@ import 'purchase_line.dart';
 import 'purchase_obligation.dart';
 import 'purchase_tax_points.dart';
 import 'supplier_credit.dart';
+import 'supplier_credit_note.dart';
 
 export 'document_exchange_rate.dart';
 export 'own_decision.dart';
@@ -18,6 +19,7 @@ export 'purchase_line.dart';
 export 'purchase_match.dart';
 export 'purchase_obligation.dart';
 export 'supplier_credit.dart';
+export 'supplier_credit_note.dart';
 
 /// The permission that captures supplier bills; pinned to
 /// `WorkspacePermission.managePurchases.wireName` by test, so the money
@@ -114,6 +116,7 @@ class PurchaseSummary {
     this.taxCents,
     this.receipts = 0,
     this.taxMissing = false,
+    this.purpose,
   });
 
   /// A table row (lines embedded as `purchase_lines`) or a detail document
@@ -126,10 +129,12 @@ class PurchaseSummary {
     int? net = 0;
     int? tax = 0;
     var taxMissing = false;
+    final purposes = <PurchasePurpose>{};
     for (final key in const ['purchase_lines', 'lines']) {
       for (final l in r.listOrAbsent(key)) {
         final line = JsonReader.of(l, context: 'purchase line');
         gross += line.integer('gross_cents');
+        if (line.stringOrNull('recognition_kind') case final kind?) purposes.add(PurchasePurpose.fromWire(kind));
         final n = line.intOrNull('net_cents');
         final t = line.intOrNull('tax_cents');
         net = net == null || n == null ? null : net + n;
@@ -141,6 +146,7 @@ class PurchaseSummary {
       grossCents: gross,
       netCents: net,
       taxCents: tax,
+      purpose: purposes.singleOrNull,
       receipts: r.listOrAbsent('purchase_sources').length,
       taxMissing: taxMissing && PurchaseKind.of(r.stringOrNull('kind')) != PurchaseKind.memberReceipt && r.stringOr('legacy_qualification', 'none') == 'none',
       id: r.string('id'),
@@ -169,6 +175,9 @@ class PurchaseSummary {
 
   /// Whether a bill or credit note has a line with VAT whose rate or deductible share nobody stated.
   final bool taxMissing;
+
+  /// What the document is for; null when its lines differ or do not say it.
+  final PurchasePurpose? purpose;
   final PurchaseKind kind;
   final PurchaseState state;
 
@@ -217,6 +226,7 @@ class PurchaseSummary {
     taxCents: taxCents,
     receipts: receipts,
     taxMissing: taxMissing,
+    purpose: purpose,
   );
 
   /// The day the document is dated: the supplier's, else when it came in.
@@ -237,6 +247,9 @@ class PurchaseDetail {
     this.booking = const PurchaseBooking(),
     this.originalDocumentId,
     this.credit,
+    this.correctedBill,
+    this.creditNotes = const [],
+    this.creditNoteRule,
   });
 
   factory PurchaseDetail.fromJson(Object? raw) {
@@ -255,8 +268,11 @@ class PurchaseDetail {
       supplierNumber: supplier?.stringOrNull('supplier_number'),
       dueOn: DateTime.tryParse(r.stringOr('due_on')),
       booking: PurchaseBooking.fromJson(raw),
-      originalDocumentId: credit?.billId,
+      originalDocumentId: r.stringOrNull('original_document_id') ?? credit?.billId,
       credit: credit,
+      correctedBill: r.objectOrNull('original_document') == null ? null : CorrectedBill.fromJson(r.raw('original_document')),
+      creditNotes: [for (final n in r.listOrAbsent('credit_notes')) BillCreditNote.fromJson(n)],
+      creditNoteRule: r.objectOrNull('credit_note_rule') == null ? null : CreditNoteRule.fromJson(r.raw('credit_note_rule')),
     );
   }
 
@@ -271,11 +287,20 @@ class PurchaseDetail {
   final String? supplierNumber;
   final DateTime? dueOn;
 
-  /// The bill a credit note was written for. For a document read from the server it is known once the note was applied.
+  /// The bill a credit note was written for.
   final String? originalDocumentId;
 
   /// What an applied credit note did; null for every other document and from a server that does not say.
   final SupplierCredit? credit;
+
+  /// The bill a credit note names, with its number; null for every other document.
+  final CorrectedBill? correctedBill;
+
+  /// On a bill, the credit notes that name it, by their date.
+  final List<BillCreditNote> creditNotes;
+
+  /// On an approved bill, who may apply a note for it; null for a person who may record none.
+  final CreditNoteRule? creditNoteRule;
 
   /// What the books take from the document beside its lines.
   final PurchaseBooking booking;
@@ -314,6 +339,7 @@ class PurchaseDetail {
       taxCents: taxPartial ? null : taxCents,
       receipts: sources.length,
       taxMissing: purchaseTaxProblem(this)?.blocksLedger ?? false,
+      purpose: {for (final l in lines) l.purpose}.singleOrNull,
     );
   }
 }

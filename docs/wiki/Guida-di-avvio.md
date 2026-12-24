@@ -2057,6 +2057,8 @@ Prima di salvare, il designer stampa per prova ogni modello che Lei ha modificat
 
 Due fatti Le evitano sorprese. Lo standard della lettera stampa il destinatario nella finestra a destra per uno spazio francese e a sinistra per uno tedesco, salvo Sua diversa impostazione. E un progetto che non riesce a essere generato non blocca mai un documento: subentra il layout incorporato. Se era il Suo layout, l'app glielo dice; il registro della schermata [Sviluppatore](https://fdittgen-png.github.io/deskilo/#/developer) indica il motivo e il punto del layout.
 
+**Chi può progettare.** Il proprietario e chiunque abbia il permesso **Progettare i documenti** nella pagina [Ruoli](https://fdittgen-png.github.io/deskilo/#/roles). Il permesso comprende le immagini: chi lo ha aggiunge immagini alla libreria e le sostituisce. Se Lei ha soltanto **Gestire la libreria dei documenti**, si occupa dei link di quella libreria: è un altro permesso e non apre l'editor dei report.
+
 > **Attenzione** Le parole di un progetto non sono una consulenza legale. L'aspetto e la traduzione da soli non stabiliscono la conformità legale né soddisfano un obbligo di fatturazione elettronica. Ciò che una fattura deve dire si decide in [La Sua identità legale](Guida-utente#la-sua-identità-legale) e lo conferma il Suo commercialista.
 
 **Vedi anche:** [L'editor dei report](Guida-utente#leditor-dei-report) · [Modelli pronti](Guida-utente#modelli-già-pronti) · [Un progetto per lingua](Guida-utente#un-modello-per-lingua)

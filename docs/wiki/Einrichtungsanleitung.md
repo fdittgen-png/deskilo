@@ -2057,6 +2057,8 @@ Bevor etwas gespeichert wird, druckt Speichern jede Gestaltung, die Sie geänder
 
 Zwei Tatsachen bewahren Sie vor Überraschungen. Der Briefstandard druckt den Empfänger im Fenster rechts für einen französischen Space und links für einen deutschen, sofern Sie das nicht ändern. Und ein Layout, das sich nicht darstellen lässt, blockiert nie ein Dokument: Dann übernimmt das eingebaute Layout. War es Ihr eigenes Layout, sagt die App es Ihnen; den Grund und die Stelle im Layout nennt das Protokoll auf dem Bildschirm [Entwickler](https://fdittgen-png.github.io/deskilo/#/developer).
 
+**Wer gestalten darf.** Der Inhaber und alle, die auf der Seite [Rollen](https://fdittgen-png.github.io/deskilo/#/roles) das Recht **Dokumente gestalten** haben. Die Bilder gehören dazu: Wer das Recht hat, fügt der Bildbibliothek Bilder hinzu und ersetzt sie. **Dokumentbibliothek verwalten** ist ein anderes Recht: Es betrifft die Links der Dokumentbibliothek und öffnet den Berichtseditor nicht.
+
 > **Achtung** Die Formulierungen in einem Layout sind keine Rechtsberatung. Aussehen und Übersetzung allein stellen weder rechtliche Konformität her noch erfüllen sie eine Pflicht zur elektronischen Rechnung. Was eine Rechnung enthalten muss, legen Sie unter [Ihre rechtliche Identität](Benutzerhandbuch#ihre-rechtliche-identität) fest; Ihr Steuerberater bestätigt es.
 
 **Siehe auch:** [Der Berichtseditor](Benutzerhandbuch#der-berichtseditor) · [Fertige Vorlagen](Benutzerhandbuch#fertige-vorlagen) · [Ein Layout pro Sprache](Benutzerhandbuch#ein-entwurf-pro-sprache)

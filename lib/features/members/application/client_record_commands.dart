@@ -10,6 +10,7 @@ import '../../../core/failure/app_failure.dart';
 import '../../../core/ids/request_id.dart';
 import '../domain/client_consent.dart';
 import '../domain/client_record.dart';
+import '../domain/client_record_reads.dart';
 import '../domain/client_record_repository.dart';
 
 /// What one open form keeps across its sends: a request id per content it asked for, and which had no answer.
@@ -113,6 +114,25 @@ class ClientRecordCommands {
        draft.evidence?.trim()],
       (requestId) => _repository.recordConsent(workspaceId, memberId, draft, expectedVersion: expected, requestId: requestId),
       what: 'client consent not recorded',
+    );
+  }
+
+  /// Exports the record of the client [memberId] for the client, with the [reason]. The same reason sent again with the
+  /// same [attempt] is the same export; the server asks again whether the person may have it.
+  Future<CommandOutcome<ClientRecordExport>> export(
+    String workspaceId, {
+    required String memberId,
+    required String reason,
+    required ClientRecordAttempt attempt,
+  }) {
+    final sent = reason.trim();
+    if (sent.isEmpty || sent.length > ClientRecordLimits.exportReason) {
+      return Future.value(const CommandRefused(Refusal(cause: ClientRecordDraftInvalid({}))));
+    }
+    return attempt._send(
+      ['export', memberId, sent],
+      (requestId) => _repository.export(workspaceId, memberId: memberId, reason: sent, requestId: requestId),
+      what: 'client record not exported',
     );
   }
 }

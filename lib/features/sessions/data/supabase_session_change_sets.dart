@@ -118,6 +118,7 @@ PlanChange _changeOf(JsonReader item) {
     entryId: item.string('entry_id'),
     expectedRevision: item.integer('expected_revision'),
     recurrenceDate: DateTime.parse(item.string('recurrence_date')),
+    travelReason: c?.stringOrNull('travel_reason'),
     booked: BookedAnswer.of(item.stringOrNull('booked')),
     change: switch (c?.stringOrNull('kind')) {
       null => null,

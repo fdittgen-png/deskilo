@@ -310,10 +310,6 @@
   "@stockDimensionAddValue": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockMappingsEdit": "Articles fournisseur",
-  "@stockMappingsEdit": {
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockMappingsTitle": "Articles fournisseur de {item}",
   "@stockMappingsTitle": {
     "description": "#4169 the stock editors: a label or message",

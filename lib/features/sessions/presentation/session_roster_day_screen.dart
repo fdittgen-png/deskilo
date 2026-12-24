@@ -36,7 +36,9 @@ import '../../workspace/providers/workspace_providers.dart'
 import '../domain/session_room_reservations.dart';
 import '../providers/session_room_reservation_providers.dart';
 import '../providers/session_roster_providers.dart';
+import 'absence_week.dart';
 import 'appointment_book_button.dart' show AppointmentForClientButton;
+import 'my_absences.dart';
 import 'session_join_requests_panel.dart';
 import 'session_roster_day_list.dart';
 import 'session_roster_screen.dart' show SessionRosterView;
@@ -201,6 +203,13 @@ class _SessionRosterDayScreenState
           selected: beside ? widget.sessionId : null,
           onOpen: beside ? _openBeside : null,
         ),
+        // the reader's own time away in the week shown, and the people who are away in it
+        MyAbsences(
+          days: (workspaceId: workspaceId, from: weekStart, to: addCalendarDays(weekStart, 6)),
+          business: ref.watch(currentWorkspaceProvider).settled?.name ?? '',
+          openOnly: true,
+        ),
+        AbsenceWeek(workspaceId: workspaceId, weekStart: weekStart),
       ],
     );
     if (!beside) {

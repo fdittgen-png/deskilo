@@ -410,6 +410,7 @@ Vous avez acheté quelque chose pour l'espace, ou un fournisseur a envoyé une f
    - **J'ai payé moi-même** : le formulaire de dépense s'ouvre. Une fois la dépense approuvée, l'espace vous la doit.
    - **Pas encore payé** : une facture fournisseur que l'espace doit encore payer.
    - **L'espace a déjà payé** : saisissez la facture. Une fois approuvée, enregistrez son paiement depuis **À payer**.
+   - **Avoir d'un fournisseur** : le fournisseur reprend une partie d'une facture. Voir [Enregistrer l'avoir d'un fournisseur](help:user.money.purchases.credit-note).
 4. Remplissez le formulaire qui s'ouvre et enregistrez-le.
 
 **Bon à savoir**
@@ -444,10 +445,44 @@ Un fournisseur a envoyé une facture et vous voulez que l'espace la doive, avec 
 - Si personne d'autre ne peut décider, c'est vous : le bouton indique **Approuver (vous êtes la seule personne à pouvoir le faire)**. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. La décision reste sur la page de la facture, sous **Décidé par la seule personne qui le pouvait**, et dans les événements. Dès qu'une deuxième personne peut décider, votre prochaine facture l'attend.
 - Sur un côté test qui n'a jamais été réel, le propriétaire approuve et paie seul sa propre facture, même si une autre personne le pouvait. La page dit qui déciderait du côté réel : voir [À quoi sert un espace de test](help:user.advanced.test-space).
 - **Vous l'autoriser jusqu'à un montant**, sur une facture en attente, ouvre le réglage **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. En dessous, vous décidez de vos propres factures, avoirs et remboursements, si vous en avez le droit. 0 conserve la règle selon laquelle une autre personne décide. Refuser la vôtre demande toujours une autre personne, sauf si vous êtes la seule.
-- Chaque pièce montre à part son approbation, son règlement (**Non réglé**, **Réglé en partie**, **Réglé**, **Rien de dû**) et son état comptable.
+- Un mot dit où en est la facture, sur sa page et dans la liste : voir [Où en est une facture fournisseur](help:user.money.purchases.bill-state).
+- Une facture qui demande plus que les marchandises acceptées est **En attente** une fois approuvée. Quand le fournisseur la corrige, touchez **Enregistrer l'avoir** sur sa page : voir [Enregistrer l'avoir d'un fournisseur](help:user.money.purchases.credit-note).
 - Saisir une facture demande **Saisir les factures fournisseur**. La décider demande **Approuver les dépenses**.
 
 **Voir aussi:** [Ce que l'espace doit : À payer](help:user.money.purchases.to-pay) · [Soldes des fournisseurs](help:user.money.suppliers.balance)
+
+<!-- anchor: user.money.purchases.bill-state -->
+### Où en est une facture fournisseur
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez voir d'un coup d'œil ce qu'attend une facture fournisseur, et faire l'étape suivante.
+
+**Étapes**
+
+1. Ouvrez [Achats](app:/money/purchases) et touchez **Achats**. La colonne **État** dit où en est chaque facture ; sur un téléphone, l'état est sur la carte de la facture.
+2. Touchez la facture. La première ligne de sa page dit le même état, avec l'étape suivante en dessous.
+3. Faites ce que demande l'état, comme l'indique le tableau.
+
+| État | Ce qu'il signifie | Ce qu'il faut faire |
+|---|---|---|
+| **Brouillon** | La facture n'est pas encore envoyée. | Touchez **Modifier** pour la corriger, puis **Envoyer pour approbation**. |
+| **En attente d'approbation** | Une autre personne décide. La page nomme qui le peut. | Qui le peut touche **Approuver** ou **Refuser**. |
+| **En attente** | La facture diffère des marchandises acceptées, et rien n'est payé tant que vous n'avez pas décidé. | Touchez le bouton qui commence par **Débloquer et devoir** et donnez la raison : le montant entier est alors dû. Ou touchez **Enregistrer l'avoir**. |
+| **À payer** | Vous lisez ce qu'il reste et l'échéance. | Touchez **Enregistrer le paiement**. |
+| **Payée** | Il ne reste rien. Vous lisez le jour du dernier paiement. | Rien. |
+| **Réglée par avoir** | Il ne reste rien, et un avoir a réglé le reste. | Rien. Ce que le fournisseur vous doit encore peut payer sa prochaine facture. |
+
+**Quand le fournisseur vous doit de l'argent.** Un avoir peut reprendre plus que ce qu'il restait de sa facture. La prochaine facture de ce fournisseur à l'état **À payer** le dit alors, par exemple « Atelier Plume vous doit 97,59 € ». Touchez **L'utiliser pour cette facture**, vérifiez le montant et confirmez. La page dit ce qu'il reste ensuite à payer, et ce que le fournisseur vous doit encore.
+
+**Bon à savoir**
+
+- Rien n'est réglé avant votre confirmation, et vous pouvez n'utiliser qu'une partie de l'avoir. De plusieurs avoirs, le plus ancien est proposé d'abord, un à la fois. Un avoir paie les factures dans sa propre devise.
+- Une facture payée en partie reste **À payer** et dit ce qu'il reste.
+- Un avoir utilisé par erreur se reprend comme un paiement, avec **Annuler**.
+- Débloquer une facture demande **Approuver les dépenses**, enregistrer un avoir **Saisir les factures fournisseur**, et payer ou utiliser un avoir **Enregistrer les paiements aux membres**.
+
+**Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](help:user.money.purchases.bills) · [Ce que l'espace doit : À payer](help:user.money.purchases.to-pay)
 
 <!-- anchor: user.money.purchases.bill-form -->
 ### Remplir une facture fournisseur
@@ -528,8 +563,33 @@ Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est a
 - La page de la commande montre chaque article une fois : ce qui est commandé, reçu, refusé et en stock, son prix et son total hors TVA. Touchez la quantité en stock pour voir où sont allées les marchandises.
 - Un brouillon n’a pas encore de numéro. Il indique le jour où il a été commencé, ses lignes et son total, pour distinguer deux brouillons.
 - Dès que des marchandises sont acceptées et qu’aucune facture ne nomme la commande, **Saisir la facture du fournisseur** ouvre la facture avec le fournisseur et la commande choisis.
+- Le fournisseur a facturé des marchandises refusées ? Une fois cette facture approuvée, la commande montre **Enregistrer l'avoir** : voir [Enregistrer l'avoir d'un fournisseur](help:user.money.purchases.credit-note).
 
 **Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](help:user.money.purchases.bills)
+
+<!-- anchor: user.money.purchases.credit-note -->
+### Enregistrer l'avoir d'un fournisseur
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un fournisseur reprend une partie d'une facture, par exemple des marchandises que vous avez refusées, et vous voulez que ce qui est dû soit de nouveau juste.
+
+**Étapes**
+
+1. Partez de là où vous êtes. Sur la page d'une facture bloquée, ou de la commande dont les marchandises refusées ont été facturées, touchez **Enregistrer l'avoir**. Pour toute autre facture approuvée, touchez **Ajouter un achat / une dépense** dans **Achats**, choisissez **Avoir d'un fournisseur**, puis le **Fournisseur** et la facture sous **Quelle facture corrige-t-il ?**.
+2. Saisissez le **Numéro de l'avoir** et vérifiez la **Date de l'avoir** : les deux figurent sur le papier.
+3. Comparez **Ce qui est repris** avec le papier. Les marchandises facturées mais non acceptées sont déjà remplies ; toute autre ligne part de zéro. Corrigez la **Quantité reprise** ou, sur une ligne sans quantité, le **Montant repris, TVA comprise**.
+4. Lisez la dernière ligne. Elle dit ce qu'il restera à payer sur la facture, ou ce que le fournisseur vous devra.
+5. Touchez **Enregistrer et imputer**. L'avoir compte aussitôt et sa page s'ouvre. Pour l'imputer plus tard, touchez **Enregistrer le brouillon**.
+
+**Bon à savoir**
+
+- **Vous ne pouvez pas l'imputer vous-même ?** Alors seul **Enregistrer le brouillon** est là, et le formulaire dit qui peut l'imputer. Cette personne ouvre le brouillon dans **Achats** et touche **Appliquer à sa facture**. Enregistrer l'avoir demande **Saisir les factures fournisseur**, l'imputer demande **Approuver les dépenses**.
+- **Une facture bloquée** se débloque d'elle-même dès que ce qu'elle facture encore correspond aux marchandises acceptées.
+- **Une facture payée** reste payée : le fournisseur vous doit ce que l'avoir reprend. Quand l'argent arrive, choisissez l'avoir sur ce mouvement : voir [Affecter les mouvements bancaires](help:user.money.bank.lines).
+- **La facture et ses avoirs se nomment l'un l'autre.** La facture les liste sous **Avoirs de cette facture**, chacun comme **Imputé**, **Pas encore imputé** ou **Retiré** ; l'avoir nomme la facture qu'il corrige. Touchez l'un pour l'ouvrir. Tant qu'un brouillon reprend déjà toutes les marchandises refusées, la commande montre **Ouvrir le brouillon de l'avoir** à la place.
+
+**Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](help:user.money.purchases.bills) · [Enregistrer une livraison](help:user.money.purchases.delivery)
 
 <!-- anchor: user.money.purchases.category -->
 ### La catégorie d'une facture fournisseur
@@ -566,14 +626,14 @@ Vous voulez voir ce que l'espace doit encore, et enregistrer ce qui a été pay�
 2. Lisez **Dû aux fournisseurs** pour les factures approuvées et **Dû aux membres** pour les remboursements des justificatifs approuvés.
 3. Touchez **Enregistrer le paiement** sur une ligne. Saisissez le **Montant versé**, la date (**Payé le**), le **Mode de paiement** et, si vous le souhaitez, une **Référence (facultatif)**.
 4. Pour un membre qui doit aussi de l'argent à l'espace, touchez plutôt **Compenser avec une facture**. Choisissez la **Facture** : la créance règle cette facture ouverte au lieu d'être versée.
-5. Pour appliquer un avoir fournisseur, touchez **Appliquer à sa facture** sur l'avoir.
+5. Pour appliquer un avoir fournisseur, touchez **Appliquer à sa facture** sur l'avoir. Pour en saisir un, voir [Enregistrer l'avoir d'un fournisseur](help:user.money.purchases.credit-note).
 
 **Bon à savoir**
 
 - N'enregistrez que de l'argent réellement versé. Le paiement est déclaré par vous ; il n'est pas confirmé par la banque.
 - Un paiement erroné n'est jamais supprimé. Touchez **Annuler** et donnez la raison. Un paiement déjà appliqué à une facture ne peut pas être annulé.
 - Une compensation garde les ventes et la TVA de la facture ; seul son paiement est expliqué.
-- Un avoir s'applique à une facture approuvée du même fournisseur qui doit encore au moins ce montant. Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise n'y est pas comparé.
+- Un avoir s'applique à une facture approuvée du même fournisseur, même en attente ou payée, et ne reprend jamais plus que ce qu'elle a facturé. Ce qui dépasse le montant ouvert, le fournisseur vous le doit: voir [Où en est une facture fournisseur](help:user.money.purchases.bill-state). Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise n'y est pas comparé.
 - Dans les paramètres de l'espace, **Paiements enregistrés par une seconde personne à partir de (unités monétaires)** signifie qu'un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il paie. 0 désactive la règle. Si la personne qui a approuvé est la seule à pouvoir enregistrer des paiements, elle l'enregistre, et cela reste dans les événements.
 - Enregistrer un paiement demande **Enregistrer les paiements aux membres** ; une compensation demande **Émettre les factures et rapprocher les paiements**.
 
@@ -927,7 +987,7 @@ Un fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son c
 - L’ancien texte de contact d’un fournisseur peut devenir son premier contact avec **Faire un contact de l’ancien texte de contact**.
 - Les rôles sont Commandes, Factures et paiements, Livraison, Comptabilité et Autre jusqu’à ce que vous teniez votre propre liste.
 - Une nouvelle facture du fournisseur propose son échéance : la date de la facture (ou aujourd’hui) plus les jours d’échéance. Le bon de commande et son e-mail nomment le contact d’achat préféré.
-- L'association d'un article du fournisseur à un article en stock (**Stock → Articles → Modifier les articles fournisseur**) porte aussi ce qu'un achat demande, le tout facultatif : une **Description d'achat**, le **Prix net par unité d'achat** avec la **Devise du prix**, la **Quantité minimale de commande** (un multiple du **Multiple de commande**) et le **Délai en jours**. Quand vous choisissez cet article sur une commande au fournisseur, une ligne vide part de ces valeurs : la description, l'unité, la quantité portée au minimum et au multiple, le prix et, d'après le délai, la date attendue (la plus longue des lignes, sinon celle du fournisseur). Ce que vous avez saisi reste, et la commande garde ce avec quoi elle a démarré : une modification ultérieure de l'article ne la réécrit jamais. Un prix dans une autre devise que celle de la commande est montré sous le champ et n'est pas appliqué.
+- L'association d'un article du fournisseur à un article en stock (**Stock → Articles → Modifier les articles fournisseur**) porte aussi ce qu'un achat demande, le tout facultatif : une **Description d'achat**, le **Prix hors TVA** d'une unité d'achat, la **Quantité minimale de commande** (un multiple du **Multiple de commande**) et le **Délai en jours**. Quand vous choisissez cet article sur une commande au fournisseur, une ligne vide part de ces valeurs : la description, l'unité, la quantité portée au minimum et au multiple, le prix et, d'après le délai, la date attendue (la plus longue des lignes, sinon celle du fournisseur). Ce que vous avez saisi reste, et la commande garde ce avec quoi elle a démarré : une modification ultérieure de l'article ne la réécrit jamais. Un prix dans une autre devise que celle de la commande est montré sous le champ et n'est pas appliqué.
 
 <!-- anchor: user.money.suppliers.balance -->
 ### Soldes des fournisseurs
@@ -1010,7 +1070,7 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 
 1. Ouvrez **Factures**, touchez **Nouvelle** et choisissez **Facture de biens ou de services**. L’autre choix, **Facture du mois d’un membre**, concerne un mois de réservations et de services ; si votre entreprise ne peut utiliser que l’un des deux, il s’ouvre directement.
 2. Choisissez le **client**. La liste montre d'abord vos clients à facturer, puis les membres ; à partir de huit noms, vous pouvez chercher par nom ou par ville. **Nouveau client**, la dernière ligne, en ajoute un et revient avec lui déjà choisi. Le nom, l'adresse et le numéro de TVA figurent ensuite sous le champ, puis sur la facture vérifiée ; **Modifier** ouvre la fiche d'où ils viennent. Indiquez ensuite la date de la prestation et l'échéance.
-3. Ajoutez les lignes : une description, une quantité, une unité et un prix. Choisir un article du catalogue est facultatif : une prestation ponctuelle s'écrit en toutes lettres. Un article apporte son prix, **Le prix est TTC** et son taux. Sous le prix figure son origine : **Prix négocié** avec ce client, ou **Prix catalogue**.
+3. Ajoutez les lignes : une description, une quantité, une unité et un prix. Choisir un article du catalogue est facultatif : une prestation ponctuelle s'écrit en toutes lettres. Un article apporte son prix, **Le prix est TTC** et son taux. Sous le prix figure son origine : **Prix négocié** avec ce client, ou **Prix catalogue**. Les lignes forment le même tableau que sur [un devis](help:user.money.quotes) : la touche Entrée dans le prix unitaire de la dernière ligne commence la suivante.
 4. Choisissez **Vérifier la facture**. L'aperçu montre les montants et la taxe exactement comme ils seront émis, ou ce qui manque encore.
 5. Choisissez **Émettre la facture** pour confirmer. La facture est numérotée, conservée telle qu'émise et ouverte.
 
@@ -1019,7 +1079,7 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 - Un autre client ou une autre date de prestation apporte le prix qui vaut pour eux. Un prix que vous avez saisi reste, tout comme le prix d’un brouillon enregistré. Un prix qui n’a pas pu être lu est signalé sous le prix.
 - Le taux de TVA montre toujours son chiffre et son origine : l’article, le service ou le taux habituel de l’entreprise. Une entreprise qui ne facture pas de TVA ne voit aucun taux, seulement le motif en vigueur.
 - La liste **Unité** contient les unités de votre entreprise et, avec elles, heure, jour, semaine, mois, année et forfait. Une nouvelle ligne commence à la pièce.
-- Le prix convenu avec un client est lu si l’entreprise utilise les devis ou les commandes ; sinon la ligne prend le prix catalogue.
+- Le prix convenu avec un client vaut aussi sur une facture, même si l’entreprise n’utilise ni devis ni commandes. Si le prix ne peut pas être lu, un prix que vous avez saisi reste, et la ligne indique **Le prix configuré n'a pas pu être lu. Réessayez.** ; aucun autre prix ne prend sa place.
 - Le même champ client figure sur un devis et sur une commande. Un **Client sans nom** n'a pas encore de nom : choisissez-le, et sa fiche s'ouvre pour que vous puissiez le saisir.
 - La facture n'a pas de mois de facturation : une seconde facture distincte du même client le même mois est sa propre facture, et la facture mensuelle, s'il y en a une, reste intacte.
 - Les montants et la taxe sont toujours calculés par le serveur, jamais repris de l'écran ; le prix est dans la devise de l'établissement.
@@ -1134,6 +1194,10 @@ Ouvrez **Ventes et encaissements** puis **Devis**. C'est ici que vous faites une
 
 Choisissez **Nouveau devis**, le client, les dates et ajoutez les lignes. **Enregistrer le brouillon** le garde ; **Envoyer** fige cette révision, prend la référence suivante de la série des devis et calcule les montants d'après vos propres réglages fiscaux. Un brouillon n'affiche aucun montant : ils n'existent qu'une fois le devis envoyé. Un devis envoyé ne change jamais : **Modifier** crée une autre révision et **Annuler le devis** le retire. Une offre dont la date est passée est lue comme expirée. Un devis ne facture, ne comptabilise et n'encaisse rien ; la facturation d'un devis accepté vient ensuite.
 
+**Les lignes forment un tableau.** Sur un ordinateur ou une tablette, chaque ligne est une rangée : **Description**, **Quantité**, **Unité**, **Prix unitaire**, **Taux de TVA** et **Total** ; **Souhaitée pour le** n'est une colonne que si les lignes ont leurs propres jours. Sur un téléphone, chaque ligne est une carte. Une ligne que vous n'avez pas commencée propose tout de suite son article et son service. Ce qu'une ligne peut avoir d'autre (son article, son service et sa variante, où va la marchandise, **Le prix est TTC**, pour combien d'unités vaut le prix, d'où vient le prix) s'ouvre dessous avec le bouton **Plus sur cette ligne** ; une marque sur le bouton dit que quelque chose y est renseigné, et une ligne à laquelle il en manque un élément s'ouvre d'elle-même. La touche Tab parcourt la rangée dans l'ordre de lecture, et la touche Entrée dans le prix unitaire de la dernière ligne, ou dans son numéro, commence la suivante. Une commande et une facture sans mois s'écrivent de la même façon.
+
+**Un brouillon peut attendre inachevé.** **Enregistrer le brouillon** garde aussi un devis dont les lignes n'ont pas encore de texte, d'article, de variante, de quantité, de prix ou d'unité. Rien n'est rempli à votre place : un prix que vous laissez de côté reste vide, il n'est pas de 0, et un article dont les variantes ont leurs propres prix n'a pas de prix tant que vous n'avez pas choisi la variante. À la place du total, le devis indique alors **Total dès que chaque ligne a un prix**. La page nomme la première ligne à laquelle il manque quelque chose et dit quoi y faire ; **Aller au champ** vous y conduit. **Envoyer** n'envoie rien tant qu'il manque une partie, ni dans l'éditeur ni sur la page du devis, où **Aller au champ** ouvre l'éditeur sur ce champ.
+
 Si le client veut les articles pour un jour précis, indiquez **Souhaitée pour le**. Ce jour vaut alors pour chaque ligne : chacune l'affiche, verrouillé, jusqu'à ce que vous l'effaciez pour donner aux lignes leurs propres jours. Il ne peut pas précéder la date du devis. Une commande faite du devis reprend ce jour, sauf s'il est déjà passé.
 
 **D'où vient le prix d'une ligne.** Une ligne qui vend un article ou une prestation de votre catalogue prend son prix configuré, pour le client et la date du document, et indique sous la ligne d'où il vient. Un prix convenu avec ce client pour l'article passe en premier (**Prix négocié**). Sinon, c'est le plus bas entre la promotion du jour (**Prix promotionnel**), ou le **Prix catalogue** sans promotion, et le prix catalogue moins le pourcentage convenu avec le client (**Remise négociée**). Le prix catalogue, et le pourcentage s'il y en a un, figurent à côté. Touchez l'origine du prix pour voir le prix appliqué, le prix catalogue qu'il remplace et le premier jour de l'accord avec le client. Saisissez un autre prix et la ligne affiche **Prix saisi à la main** : il reste, même quand vous changez la quantité, jusqu'à ce que vous choisissiez **Reprendre le prix configuré**. Quand **Négociations tarifaires** ou **Promotions** est désactivé, cette partie ne compte pas. Si un prix configuré a changé depuis l'enregistrement du brouillon, l'envoi du devis est refusé avec les deux prix : ouvrez le brouillon et enregistrez-le pour reprendre les nouveaux, vérifiez-les, puis envoyez-le.
@@ -1155,9 +1219,21 @@ Ouvrez **Ventes et encaissements** puis **Commandes clients**. C'est ici que vou
 
 Choisissez **Nouvelle commande**, le client, la date **Commandée le** et, si le client a demandé un jour, **Souhaitée pour le**, la **Référence du client** s'il en a donné une, puis les lignes. **Enregistrer le brouillon** la garde ; **Confirmer la commande** fige cette révision, prend le numéro suivant de la série des commandes (ORD- et l'année, pour commencer) et calcule les montants selon vos propres réglages fiscaux. Un brouillon n'affiche aucun montant : ils n'existent qu'une fois la commande confirmée. Les prix de ses lignes fonctionnent comme sur [un devis](help:user.money.quotes), selon le client de la commande et **Commandée le**, et sont vérifiés de la même façon à la confirmation ; une ligne issue d'un devis accepté garde le prix du devis.
 
+**D'abord le type et le projet.** Le **Type de commande** se trouve à côté du client et le **Projet** en dessous. Quand un seul projet est en cours pour le client choisi, une nouvelle commande le propose : elle devient une **Commande de projet**, et le champ dit que c'est le seul projet en cours de ce client. Choisissez **Pour aucun projet** pour le refuser ; il reste alors refusé, même si vous changez de client. Tant que vous n'avez pas choisi, un autre client amène sa propre proposition, ou aucune. Avec plusieurs projets en cours, rien n'est proposé. Un brouillon que vous rouvrez garde ce que vous avez enregistré. Quand les projets n'ont pas pu être lus, le champ le dit et rien n'est proposé : **Réessayer** les relit. La devise, le **Moyen de paiement**, la remise, la livraison et l'**Interlocuteur** se trouvent sous les lignes, dans **Plus sur cette commande**.
+
+Une commande peut attendre inachevée comme un devis : **Enregistrer le brouillon** la garde, la page nomme ce qui manque, **Aller au champ** y conduit, et **Confirmer la commande** ne confirme rien tant que chaque ligne n'est pas complète.
+
 Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouvre une autre révision à modifier et confirmer, **Supprimer le brouillon** abandonne une révision dont vous ne voulez plus (une commande jamais confirmée disparaît avec elle) et **Annuler la commande** retire une commande confirmée, avec le motif que vous donnez. Une commande confirmée n'est jamais supprimée. Chaque ligne garde le prix auquel elle a été confirmée, même quand vous changez sa quantité, son jour ou son texte. Seule une nouvelle ligne, ou une ligne dont vous changez l'article, la variante ou l'unité, prend le prix configuré du jour. Pour donner le prix du jour à une ligne conservée, choisissez **Reprendre le prix configuré** sous son prix.
 
-**Où elle en est.** La liste et la commande disent où en est chaque commande : **Ouverte** (pas encore confirmée), **Confirmée**, **Facturée** ou **Annulée**. Une commande confirmée dont la modification n'est pas encore confirmée affiche **Confirmée · modification en cours** : sa révision confirmée reste en vigueur jusqu'à ce que la modification soit confirmée ou abandonnée. Les filtres au-dessus de la liste trient par état et disent combien de commandes chacun compte. Sur la commande, **Historique** indique qui l'a créée, qui a ouvert chaque modification, confirmé chaque révision, livré, facturé ou annulé la commande, et quand, du plus récent au plus ancien ; **Afficher les précédents** ajoute les événements d'avant.
+**Où elle en est.** Une commande pas encore confirmée affiche **Ouverte**, une commande retirée **Annulée**. Une commande confirmée dit sur la première ligne de sa page et dans la liste ce qui est livré et ce qui reste à payer, par exemple **12 sur 20 livrés · non facturé** ou **Livré · INV-0098, 288,00 € à payer**, puis **Terminé** quand tout est livré et payé. Une commande de services seuls ne dit rien de la livraison, et les biens d'unités différentes se comptent en lignes. Une commande dont la modification n'est pas encore confirmée affiche **Révision 2 en brouillon** dans la liste et **Confirmée · modification en cours** sur sa page : sa révision confirmée reste en vigueur jusqu'à ce que la modification soit confirmée ou abandonnée. Les filtres au-dessus de la liste trient par état et disent combien de commandes chacun compte. Sur la commande, **Historique** indique qui l'a créée, qui a ouvert chaque modification, confirmé chaque révision, livré, facturé ou annulé la commande, et quand, du plus récent au plus ancien ; **Afficher les précédents** ajoute les événements d'avant. Une livraison et la facture qui y sont nommées sont des liens : la livraison mène à sa ligne sur la même page, la facture à sa propre page.
+
+**Du devis accepté à la facture payée.** La page d'un devis et d'une commande propose l'étape suivante sur son bouton plein, et à côté une autre étape possible. Un devis envoyé propose **Enregistrer la réponse**. Un devis accepté avec des biens propose **Créer la commande** tant que les commandes clients sont activées, avec **Facturer ce devis** à côté ; un devis de services seuls propose d'abord **Facturer ce devis**. Une commande confirmée dont il reste des biens à livrer propose par exemple **Livrer · reste 12 sur 20**, avec **Facturer cette commande** à côté ; quand il ne reste rien, ou pour des services seuls, elle propose **Facturer cette commande**. Une commande facturée et livrée propose **Ouvrir la facture**. Qui ne peut pas émettre de factures ne trouve pas de bouton pour ces étapes : la page nomme la suivante et dit qui peut la faire.
+
+**Livrer, puis facturer.** Le formulaire de livraison commence par le jour et le lieu d'où partent les biens, par exemple **Aujourd’hui · depuis MAIN** : une livraison se fait aujourd'hui, depuis le lieu d'où votre entreprise vend (un paramètre de l'espace). Quand tout est parti, les biens figurent sous **Livré** au lieu de **À livrer**. Vous pouvez facturer d'abord : **Vérifier la facture** indique alors sous le total convenu ce qui n'est pas encore parti, par exemple **126 sur 126 encore à livrer**. Cela ne vous arrête pas.
+
+**Tout en une fois.** Quand toutes les marchandises d'un devis accepté ou d'une commande confirmée se trouvent au lieu d'où vous vendez, le bouton plein est **Tout livrer et facturer**, avec les étapes séparées à côté ou sous **Plus**. Sa fiche dit ce qui sera fait, par exemple **Commande, livraison de 3 lignes aujourd'hui depuis MAIN, facture 3 736,80 € TTC** ; appuyez sur son bouton, ou choisissez **Quelque chose est différent** pour revenir aux étapes séparées. La commande, la livraison et la facture gardent chacune leur numéro et leur place dans l'historique, et l'envoi de la facture reste une étape à part. Si une étape n'aboutit pas, les précédentes restent acquises : la fiche dit ce qui manque et pourquoi, et son bouton fait le reste, jamais rien deux fois. Si la facture s'élevait à un autre montant que celui annoncé, rien n'est facturé et sa vérification s'ouvre. Le bouton n'est pas proposé quand le stock est insuffisant, quand des articles sont souhaités pour un jour ultérieur ou vont à plusieurs adresses, quand la commande a un acompte, pour une commande de retour, quand une ligne de marchandises ne nomme aucun article ou est dans une autre unité que celle de votre stock, ou quand vous n'avez pas le droit de voir le stock.
+
+**Modifier ce qui est envoyé ou confirmé.** Sous **Plus**, **Modifier** ouvre l'éditeur sur la révision suivante, une copie de la dernière. Tant que cette révision n'est pas partie, la page dit qu'elle est un brouillon et quelle révision le client a ou est en vigueur, et garde le total de celle-ci, par exemple **Révision 1 : 240,00 € TTC** (sans le dernier mot quand il n'y a pas de TVA). Le bouton plein est **Continuer la modification** ; à côté se trouvent **Envoyer la révision 2** sur un devis et **Confirmer la révision 2** sur une commande. La liste affiche **Révision 2 en brouillon**.
 
 **De quel type elle est.** Une commande est une **Commande de vente**, une **Commande de retour**, une **Commande de projet** ou une **Commande comptoir** ; choisissez-le sous **Type de commande** dans l'éditeur. Une commande issue d'un devis, et toute commande prise avant l'existence des types, est une commande de vente. Le type peut changer jusqu'à la première confirmation de la commande, puis il est fixé, même quand vous la modifiez. Une **commande de retour** désigne, sous **Commande retournée**, une commande confirmée ou facturée du même client, et ne reprend que des lignes de cette commande, pas plus que ce qui a été livré et pas encore repris par une autre commande de retour ; une commande de retour annulée libère ce qu'elle tenait. Pour l'instant une commande de retour est un document : vous la confirmez, l'imprimez et l'annulez, mais aucune marchandise n'est livrée sur elle et elle n'est pas facturée. Une **commande de projet** désigne l'un de vos projets et n'est proposée que si le carnet de projets est disponible (factures hors mois activées). Une **commande comptoir** est prise au comptoir pour plus tard. Tous les types partagent les numéros de commande. La liste se filtre par type avec le sélecteur au-dessus, et la commande comme son titre imprimé nomment le type (« Commande de retour » et son numéro).
 
@@ -1202,6 +1278,8 @@ Sur un devis et sur une facture sans mois, chaque ligne peut être choisie dans 
 
 **Bon à savoir**
 
+- Le service apporte l’unité pour laquelle vaut son prix : celle dans laquelle il se vend, sinon un jour pour un service de 8 heures et une heure pour un service de 60 minutes. Un service de toute autre durée compte pour une pièce, au prix de l’ensemble. Une unité que vous choisissez ensuite reste. Quand votre entreprise ne propose pas l’unité, la ligne compte des pièces et le dit.
+- **Nouveau service**, à la fin de la liste, crée un service depuis la ligne, pour qui peut gérer les services. Vous revenez à la ligne avec le nouveau service choisi, et ce que vous aviez saisi reste.
 - Tout ce que le service a rempli reste modifiable sur la ligne. Ce qui reste sur la ligne, c’est ce que vous avez convenu avec le client.
 - Modifier ou retirer ensuite le service du catalogue ne change jamais un devis, un brouillon ou une facture déjà écrits. Un service retiré reste affiché sur la ligne qui le porte et n’est plus proposé pour une nouvelle ligne.
 - Les articles gardés en stock ne sont pas des services : choisissez-les avec **Vendu depuis le stock** sur la ligne.
@@ -1335,7 +1413,7 @@ Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** 
 - **Stock** : ce qui est en stock et l’emplacement de rangement, de l’article ou de chaque variante, et **Où il se trouve** : les premiers emplacements qui le contiennent (**Voir tous les emplacements** les montre tous). **Changer l’emplacement de rangement** dit où l’article est rangé : son allée, son étagère ou son bac. C’est un conseil pour le rangement, l’inventaire et le prélèvement : le stock peut être ailleurs, et le changer ne déplace rien. **Modifier les unités, les codes et le suivi** ouvre les réglages du stock de l’article.
 - **Groupe et puces**, là où l’entreprise les utilise : le groupe de l’article. **Changer de groupe** le déplace et montre d’où vient chaque réglage ; **Modifier les puces** lie ou retire ses puces.
 - **Variantes** : les variantes en vente, avec leurs propres prix. **Modifier les variantes** en ajoute ou les change.
-- **Articles fournisseur** : les articles de fournisseurs qui désignent cet article. **Modifier les articles fournisseur** en associe un autre. Un article qui ne nomme pas d'unité propre suit l'unité dans laquelle le groupe de son article l'achète ; le premier choix de la liste, **Du groupe de l'article**, ramène au groupe. **Que commander** et la commande brouillon qui en est tirée achètent dans cette unité, en unités entières.
+- **Articles fournisseur** : les articles de fournisseurs qui désignent cet article. **Modifier les articles fournisseur** en associe un autre. Un article qui ne nomme pas d'unité propre suit l'unité dans laquelle le groupe de son article l'achète ; le premier choix de la liste, **Du groupe de l'article**, ramène au groupe. **Que commander** et la commande brouillon qui en est tirée achètent dans cette unité, en unités entières. Le prix est dans la devise des commandes à ce fournisseur, sinon dans celle de votre entreprise ; **Autre devise** la change. La liste dit ce que demande chaque fournisseur, par exemple **Atelier Plume · AP-204 · 215,00 € par pièce · 5 jours**. **Ne plus utiliser cet article** prend effet aussitôt, et **Annuler** revient en arrière : un article arrêté figure sous **Plus utilisés**, ne propose ni prix ni commande, et **Utiliser de nouveau cet article** le remet en usage.
 
 **Bon à savoir**
 

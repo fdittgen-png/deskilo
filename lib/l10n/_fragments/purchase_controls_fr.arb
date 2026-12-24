@@ -1,7 +1,6 @@
 {
   "purchaseOrderReceiveRejectionReason": "Motif du refus",
   "purchaseOrderReceiveRejectionReasonNeeded": "Indiquez pourquoi ces marchandises sont refusées",
-  "purchasesClaimHeldVariance": "Bloquée : diffère des marchandises acceptées ({expected} HT)",
   "purchasesReleaseAction": "Débloquer",
   "purchasesReleaseTitle": "Débloquer la facture bloquée",
   "purchasesReleaseReason": "Pourquoi elle peut être payée",

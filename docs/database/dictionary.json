@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 447,
-            "columns": 7190,
+            "tables": 448,
+            "columns": 7206,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1229
+            "foreignKeys": 1234
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "0bc8f02f68f08d20d2f2eb22eedc70c2efc55a29e8afd9e05dbeb17fb70107fe",
+        "checksum": "c0d9c43a517d5849574bd7204f2b2ca62a176a7b23196551e19b5af5169bdbb3",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1343,
+        "schemaMarker": 1347,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -76717,6 +76717,376 @@
                     "definition": "FOREIGN KEY (workspace_id, supplier_id) REFERENCES suppliers(workspace_id, id)",
                     "references": {
                         "table": "suppliers",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "purchase_supplier_refunds",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "supplier_credit_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "line_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "amount_cents",
+                    "type": "bigint",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "received_on",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "original_refund_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "reason",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "actor_member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "purchase_supplier_refunds_credit",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX purchase_supplier_refunds_credit ON public.purchase_supplier_refunds USING btree (supplier_credit_id)"
+                },
+                {
+                    "name": "purchase_supplier_refunds_line",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX purchase_supplier_refunds_line ON public.purchase_supplier_refunds USING btree (line_id)"
+                },
+                {
+                    "name": "purchase_supplier_refunds_once",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX purchase_supplier_refunds_once ON public.purchase_supplier_refunds USING btree (original_refund_id)"
+                },
+                {
+                    "name": "purchase_supplier_refunds_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX purchase_supplier_refunds_pkey ON public.purchase_supplier_refunds USING btree (id)"
+                },
+                {
+                    "name": "purchase_supplier_refunds_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX purchase_supplier_refunds_workspace_id_id_key ON public.purchase_supplier_refunds USING btree (workspace_id, id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "purchase_supplier_refunds_amount_cents_check",
+                    "type": "check",
+                    "columns": [
+                        "amount_cents"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((amount_cents <> 0))"
+                },
+                {
+                    "name": "purchase_supplier_refunds_check",
+                    "type": "check",
+                    "columns": [
+                        "original_refund_id",
+                        "amount_cents"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((original_refund_id IS NULL) = (amount_cents > 0)))"
+                },
+                {
+                    "name": "purchase_supplier_refunds_check1",
+                    "type": "check",
+                    "columns": [
+                        "original_refund_id",
+                        "reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((original_refund_id IS NULL) = (reason = ''::text)))"
+                },
+                {
+                    "name": "purchase_supplier_refunds_line_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "line_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (line_id) REFERENCES bank_statement_lines(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "bank_statement_lines",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "purchase_supplier_refunds_once",
+                    "type": "unique",
+                    "columns": [
+                        "original_refund_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (original_refund_id)"
+                },
+                {
+                    "name": "purchase_supplier_refunds_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "purchase_supplier_refunds_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(reason) <= 300))"
+                },
+                {
+                    "name": "purchase_supplier_refunds_workspace_id_actor_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "actor_member_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, actor_member_id) REFERENCES members(workspace_id, id)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "purchase_supplier_refunds_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "purchase_supplier_refunds_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "purchase_supplier_refunds_workspace_id_original_refund_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "original_refund_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, original_refund_id) REFERENCES purchase_supplier_refunds(workspace_id, id)",
+                    "references": {
+                        "table": "purchase_supplier_refunds",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "purchase_supplier_refunds_workspace_id_supplier_credit_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "supplier_credit_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, supplier_credit_id) REFERENCES purchase_supplier_credits(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "purchase_supplier_credits",
                         "schema": "public",
                         "columns": [
                             "workspace_id",

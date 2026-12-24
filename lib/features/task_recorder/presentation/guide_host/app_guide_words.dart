@@ -5,7 +5,6 @@ import 'package:deskilo_task_recording/task_guide.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../guide/app_guides.dart';
-import '../../guide/guide_session.dart';
 import 'guide_step_text.dart';
 
 /// The words of the guide in the language of the app, for the guide as

@@ -34,8 +34,8 @@ class DraftLinesSummary extends StatelessWidget {
     final format = appFormatOf(context);
     final currency = format.currencyCode;
     final lines = [
-      for (final line in draft.toLines(context))
-        if (line.description.trim().isNotEmpty || line.quantity.isNotEmpty) line,
+      for (final (i, line) in draft.toLines(context).indexed)
+        if (!draft.lines[i].isUntouched) line,
     ];
     final nets = [for (final line in lines) quoteLineNetMinor(line, currency)]; // #4938 the currency's own decimals
     final theme = Theme.of(context);
@@ -69,7 +69,9 @@ class DraftLinesSummary extends StatelessWidget {
             key: ValueKey('$keyPrefix-net-so-far'),
             style: theme.textTheme.titleLarge?.copyWith(color: theme.colorScheme.primary),
             textAlign: TextAlign.end,
-          ),
+          )
+        else
+          Text(l10n.draftTotalOpen, key: ValueKey('$keyPrefix-total-open'), textAlign: TextAlign.end),
         const Divider(),
         Text(note, key: noteKey, style: theme.textTheme.bodySmall),
       ],

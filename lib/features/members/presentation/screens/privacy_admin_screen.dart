@@ -24,12 +24,15 @@ import '../../../profile/application/privacy_admin.dart';
 import '../widgets/privacy_admin_sheets.dart';
 
 class PrivacyAdminScreen extends ConsumerWidget {
-  const PrivacyAdminScreen({super.key, this.desk});
+  const PrivacyAdminScreen({super.key, this.desk, this.notice});
 
   /// The desk's requests table, composed by the route (it reads the
   /// requests of the profile feature and is therefore app-layer
   /// composition); without it the page is the phone's cards.
   final Widget Function(PrivacyAdminSpace space)? desk;
+
+  /// What the route places above the requests, on a phone and at the desk: a line that leads elsewhere.
+  final Widget? notice;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -58,6 +61,7 @@ class PrivacyAdminScreen extends ConsumerWidget {
                 ],
               ),
             ),
+            ?notice,
             Expanded(child: desk!(space)),
           ],
         ),
@@ -65,15 +69,18 @@ class PrivacyAdminScreen extends ConsumerWidget {
     }
     return Scaffold(
       appBar: pageBar(context, title: l10n.privacyAdminTitle),
-      body: space == null ? const LoadingView() : _Body(space: space),
+      body: space == null ? const LoadingView() : _Body(space: space, notice: notice),
     );
   }
 }
 
 class _Body extends ConsumerWidget {
-  const _Body({required this.space});
+  const _Body({required this.space, this.notice});
 
   final PrivacyAdminSpace space;
+
+  /// See [PrivacyAdminScreen.notice].
+  final Widget? notice;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -95,6 +102,7 @@ class _Body extends ConsumerWidget {
             _IncidentButton(space: space),
           ],
         ),
+        ?notice,
         const SizedBox(height: AppSpacing.lg),
         requests.when(
           loading: () => const LoadingView(),

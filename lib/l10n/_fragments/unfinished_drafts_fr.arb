@@ -1,0 +1,14 @@
+{
+  "@@locale": "fr",
+  "lineAskText": "Saisissez un texte",
+  "lineAskItem": "Choisissez un article",
+  "lineAskVariant": "Choisissez une variante",
+  "lineAskQuantity": "Saisissez une quantité",
+  "lineAskPrice": "Saisissez un prix",
+  "lineAskUnit": "Choisissez une unité",
+  "draftSavedMissing": "Brouillon enregistré. Il manque encore à la ligne {line} : {what}.",
+  "quoteNotSentMissing": "Non envoyé. Il manque encore à la ligne {line} : {what}.",
+  "orderNotConfirmedMissing": "Non confirmée. Il manque encore à la ligne {line} : {what}.",
+  "draftShowMissing": "Aller au champ",
+  "draftTotalOpen": "Total dès que chaque ligne a un prix"
+}

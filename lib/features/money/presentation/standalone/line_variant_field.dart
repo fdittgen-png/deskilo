@@ -9,12 +9,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/dropdown_field.dart';
-import '../../../../core/ui/form_kit.dart' show FormGap;
 import '../../domain/line_variant.dart';
 import '../../providers/item_variants_provider.dart';
+import 'line_asks.dart';
 import 'line_pricing.dart';
 import 'standalone_line_form.dart';
 
+/// Which variant of its item the line [form] sells; nothing for an item without variants.
 class LineVariantField extends ConsumerWidget {
   const LineVariantField({super.key, required this.index, required this.workspaceId, required this.form, required this.enabled, required this.onChanged, this.pricing});
 
@@ -35,17 +36,14 @@ class LineVariantField extends ConsumerWidget {
     if (variants.isEmpty) return const SizedBox.shrink();
     final l = context.l10n;
     final held = form.variantId;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const FormGap(),
-        AppDropdownField<String>(
-        key: ValueKey('standalone-line-$index-variant'),
-        label: l.standaloneFieldVariant,
-        hint: l.standaloneInvoiceLineVariantHint,
-        value: variants.any((v) => v.id == held) ? held : null,
-        items: [for (final v in variants) (v.id, v.label)],
-        onChanged: enabled
+    return AppDropdownField<String>(
+      key: ValueKey('standalone-line-$index-variant'),
+      label: l.standaloneFieldVariant,
+      hint: l.standaloneInvoiceLineVariantHint,
+      error: form.ask(l, StandaloneLineFact.variant),
+      value: variants.any((v) => v.id == held) ? held : null,
+      items: [for (final v in variants) (v.id, v.label)],
+      onChanged: enabled
             ? (id) {
                 final picked = variants.where((v) => v.id == id).firstOrNull;
                 form.variantId = picked?.id;
@@ -53,8 +51,6 @@ class LineVariantField extends ConsumerWidget {
                 onChanged();
               }
             : null,
-        ),
-      ],
     );
   }
 }

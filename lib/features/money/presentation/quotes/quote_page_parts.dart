@@ -5,6 +5,7 @@
 // lines), the revisions, and the document the customer holds. A sent
 // revision is shown as it was frozen; a draft shows no amount, they are
 // worked out when it is sent.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show CommercialSupply;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -14,6 +15,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../domain/customer_quote.dart';
+import '../../domain/order_next_step.dart';
 import '../engagements/follow_line_button.dart';
 import '../quote_print.dart';
 import '../standalone/line_facts.dart';
@@ -26,7 +28,11 @@ import 'quote_text.dart';
 /// Who the offer is for, how much it comes to once sent, and where it
 /// stands: the state is said here and nowhere else on the page.
 class QuoteSummaryCard extends StatelessWidget {
-  const QuoteSummaryCard({super.key, required this.quote, this.customer});
+  const QuoteSummaryCard({super.key, required this.quote, this.customer, this.next});
+
+  /// The step that comes next, said to a person who may not take it; null for one who finds its button.
+  final SalesStep? next;
+
 
   final CustomerQuote quote;
 
@@ -56,18 +62,38 @@ class QuoteSummaryCard extends StatelessWidget {
             runSpacing: AppSpacing.sm,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              if (shown?.totals case final totals?)
+              if (quote.amendment != null && shown!.missing.isNotEmpty)
+                Text(l10n.draftTotalOpen, key: const ValueKey('quote-total-open')),
+              if (quote.saidTotals case final totals?)
                 Text(
-                  quoteAmount(context, totals),
+                  quote.amendment == null
+                      ? quoteAmount(context, totals)
+                      : revisionTotalText(context, quote.current!.revision, totals),
                   key: const ValueKey('quote-total'),
                   style: theme.textTheme.headlineMedium?.emphasised.copyWith(
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
-                ),
+                )
+              else if (shown?.missing.isNotEmpty ?? false)
+                Text(l10n.draftTotalOpen, key: const ValueKey('quote-total-open')),
               quoteStatusChip(l10n, quote, key: const ValueKey('quote-status')),
             ],
           ),
-          if (shown?.totals case final totals?) DocumentVatLines(totals: totals),
+          if (quote.saidTotals case final totals?) DocumentVatLines(totals: totals),
+          if (quote.amendment case final next?) ...[
+            Text(
+              l10n.salesAmendedQuote('${next.revision}', '${quote.current!.revision}'),
+              key: const ValueKey('quote-amendment'),
+            ),
+            if (next.missing.isEmpty)
+              Text(draftNetText(context, next.lines), key: const ValueKey('quote-amendment-net'), style: quiet),
+          ],
+          if (next case final step?)
+            Text(
+              l10n.salesNextStepByOthers(quoteStepLabel(l10n, quote, step)),
+              key: const ValueKey('quote-next-by-others'),
+              style: quiet,
+            ),
           if (shown != null) ...[
             Text(
               l10n.quoteValidUntil(quoteDate(context, shown.validUntil)),
@@ -99,7 +125,10 @@ class QuoteSummaryCard extends StatelessWidget {
               key: const ValueKey('quote-decision'),
               style: quiet,
             ),
-          if (quote.current != null && quote.reference != null)
+          if (quote.decision?.evidence case final note? when note.isNotEmpty)
+            Text(l10n.quoteDecisionNote(note), key: const ValueKey('quote-decision-note'), style: quiet),
+          // while an amendment is written the page is about the draft, which does change
+          if (quote.current != null && quote.reference != null && quote.amendment == null)
             Text(
               l10n.quoteSentAs(quote.reference!),
               key: const ValueKey('quote-sent-as'),
@@ -168,7 +197,7 @@ class QuoteLinesCard extends StatelessWidget {
                   ),
                 ),
                 // An accepted line is followed as an engagement of its own.
-                if (canFollow && line.lineId != null)
+                if (canFollow && line.lineId != null && CommercialSupply.fromWire(line.supply) != CommercialSupply.goods)
                   FollowLineButton(
                     workspaceId: workspaceId,
                     quoteId: quote.id,

@@ -1,0 +1,5 @@
+# restates purchase_detail_v1 (1334, patched by 1341 and 1344) from its snapshot (supabase/schema/functions,
+# pg_get_functiondef of the replayed schema), which carries both patches (what an applied note did, the id of the bill a
+# note names); against it the change is the bill a note names, the notes of a bill and who may apply one. pgTAP 982, 983
+# and 984 read them.
+purchase_detail_v1@1345

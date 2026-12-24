@@ -8,10 +8,12 @@ select plan(10);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004544' || lpad(n::text, 4, '0'))::uuid;
 $$;
--- what the business's catalogue check says of one goods line (the line is the 1st)
+-- what the two questions about a variant say of one goods line (the line is the 1st): is the one it names right, is one still to choose
 create function pg_temp.missing(p_ws int, p_item int, p_variant int) returns jsonb language sql as $f$
-  select to_jsonb(public.catalogue_service_lines_missing(pg_temp.u(p_ws), jsonb_build_array(jsonb_build_object('supply', 'goods', 'item_id', pg_temp.u(p_item)::text) ||
-    case when p_variant is null then '{}'::jsonb else jsonb_build_object('variant_id', pg_temp.u(p_variant)::text) end), '[]'::jsonb))
+  select to_jsonb(public.catalogue_service_lines_missing(pg_temp.u(p_ws), t.lines, '[]'::jsonb)
+                  || public.document_lines_variants_open(pg_temp.u(p_ws), t.lines))
+    from (select jsonb_build_array(jsonb_build_object('supply', 'goods', 'item_id', pg_temp.u(p_item)::text) ||
+      case when p_variant is null then '{}'::jsonb else jsonb_build_object('variant_id', pg_temp.u(p_variant)::text) end) as lines) t
 $f$;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)

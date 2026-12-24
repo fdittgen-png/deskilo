@@ -5,8 +5,9 @@
 // feed: the entries serve this app's own writes (savedTo).
 import '../../../core/realtime/invalidation_registry.dart';
 import 'stock_item_providers.dart';
+import 'stock_providers.dart' show stockReplenishmentProvider;
 
 /// The reads of the stock feature that show each table.
 final stockInvalidations = [
-  InvalidationContribution(const ['supplier_item_mappings'], [stockItemMappingsProvider]),
+  InvalidationContribution(const ['supplier_item_mappings'], [stockItemMappingsProvider, stockReplenishmentProvider]),
 ];

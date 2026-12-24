@@ -1,0 +1,12 @@
+{
+  "purchaseTitleNumber": "{kind} {number}",
+  "billStateColumn": "Stato",
+  "billStateHeldBecause": "differisce dalla merce accettata ({expected} IVA esclusa)",
+  "billStateLeft": "restano {amount}",
+  "billStatePaid": "Pagata",
+  "billStatePaidOn": "Pagata il {date}",
+  "billStateSettledByCredit": "Saldata con nota di credito",
+  "billStateSupplierOwes": "il fornitore deve {amount}",
+  "purchasesReleaseOwe": "Sbloccare e dovere {amount}",
+  "purchasesReleaseWhole": "Dopo è dovuto al fornitore l’intero importo di {amount}."
+}

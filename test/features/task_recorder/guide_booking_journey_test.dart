@@ -15,10 +15,13 @@ import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
-import 'package:deskilo/features/task_recorder/guide/app_guides.dart';
+import 'package:deskilo/features/task_recorder/guide/app_guides.dart'
+    hide GuideRun;
 import 'package:deskilo/features/task_recorder/guide/builtin_guides.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';
+import 'package:deskilo/features/task_recorder/providers/recorder_alive.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
+import 'package:deskilo_task_recording/guide_run.dart' show GuideRun;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -151,6 +154,7 @@ void main() {
       'real answer completes the guide', (tester) async {
     // 1. Someone records booking a place.
     final author = await _pump(tester);
+    author.container.read(recorderOpenedProvider.notifier).open();
     final recorder = author.container.read(recorderControllerProvider);
     expect(await recorder.start(scope: canaryScope), isTrue);
     await _openReserve(tester);

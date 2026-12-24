@@ -81,6 +81,7 @@ class OrderRevision {
     this.lineOrigins = const {},
     this.lineDates = const {},
     this.acceptedLines = const {},
+    this.missing = const [],
   });
 
   factory OrderRevision.fromJson(JsonReader r) {
@@ -115,8 +116,12 @@ class OrderRevision {
       lineOrigins: lineOriginsOf(r),
       lineDates: lineDatesOf(r),
       acceptedLines: acceptedLinesOf(r),
+      missing: r.strings('missing'),
     );
   }
+
+  /// What an unfinished draft lacks, by the server's names (`line_1_unit_price`); the places follow [lines].
+  final List<String> missing;
 
   final int revision;
 
@@ -286,6 +291,11 @@ class CustomerOrder {
 
   /// What the order delivered and what is left, line by line; null when it delivers no goods.
   final OrderDelivery? delivery;
+
+  /// Goods are left to deliver, by the server's figures and in a state this app knows.
+  bool get somethingLeft =>
+      movesGoods && closed == null && delivery != null && delivery!.state != OrderDeliveryState.unknown &&
+      delivery!.lines.any((l) => !l.left.isZero);
 
   /// The header of the working draft with the order's kind in it, so a save
   /// sends the kind the order has unless the issuer changes it.

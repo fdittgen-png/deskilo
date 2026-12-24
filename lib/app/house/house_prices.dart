@@ -35,7 +35,9 @@ import '../../features/money/providers/money_providers.dart';
 import '../../features/workspace/domain/organisation.dart';
 import '../../features/workspace/domain/workspace.dart';
 import '../../features/workspace/providers/organisation_providers.dart';
+import '../../features/workspace/providers/workspace_providers.dart';
 import '../../features/workspace/providers/workspace_tax_reference.dart';
+import '../page_opening.dart';
 
 /// Whether [workspace]'s country taxes sales without VAT (sales tax), by
 /// the reference its context captured.
@@ -143,6 +145,8 @@ class HousePricesPage extends ConsumerStatefulWidget {
   ConsumerState<HousePricesPage> createState() => _HousePricesPageState();
 }
 
+/// The state of [HousePricesPage]: the prices, rates and problems being typed,
+/// and the lines to the pages this person may open.
 class _HousePricesPageState extends ConsumerState<HousePricesPage> {
   final _prices = <String, TextEditingController>{};
   final _rates = <String, TextEditingController>{};
@@ -253,11 +257,19 @@ class _HousePricesPageState extends ConsumerState<HousePricesPage> {
         ),
       );
     }
+    // Watched here because pageOpens only reads them: the lines appear and go
+    // when a right or a function changes under the open page.
+    ref
+      ..watch(enabledFeaturesSyncProvider)
+      ..watch(myPermissionsProvider);
     final own = [
-      (l10n.houseOwnFeeBands, '/billing'),
-      (l10n.houseOwnLayout, '/report-editor'),
-      (l10n.houseOwnLinks, '/documents'),
-      (l10n.houseOwnPayment, '/payment-methods'),
+      for (final way in [
+        (l10n.houseOwnFeeBands, Routes.billing),
+        (l10n.houseOwnLayout, '/report-editor'),
+        (l10n.houseOwnLinks, Routes.documents),
+        (l10n.houseOwnPayment, Routes.paymentMethods),
+      ])
+        if (pageOpens(context, way.$2)) way,
     ];
     return SafeArea(
       child: ListView(
@@ -281,10 +293,11 @@ class _HousePricesPageState extends ConsumerState<HousePricesPage> {
             ),
             const FormGap(),
           ],
-          Text(
-            l10n.houseOwnTitle,
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
+          if (own.isNotEmpty)
+            Text(
+              l10n.houseOwnTitle,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
           for (final (label, route) in own)
             Align(
               alignment: AlignmentDirectional.centerStart,

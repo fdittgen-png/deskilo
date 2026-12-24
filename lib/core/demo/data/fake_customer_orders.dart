@@ -25,6 +25,7 @@ import 'fake_customer_order_seams.dart';
 import 'fake_customer_order_story.dart';
 import 'quotes/demo_frozen_line.dart';
 import 'quotes/demo_invoice_through_money.dart';
+import 'quotes/demo_quote_rules.dart' show demoLinesMissing;
 import 'quotes/demo_quotes_domain.dart' show LinePriceReader, StandaloneDraft, StandaloneInvoiceCommands;
 
 export 'fake_customer_order_rows.dart' show DemoOrderKind;
@@ -200,6 +201,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _story.note(orderId, OrderEventKind.delivered);
   }
 
+  /// Notes in the history of the order [orderId] that the delivery [id] was made [at].
+  void noteDelivered(String orderId, String id, DateTime at) =>
+      _story.noteDelivery(orderId, OrderEventKind.delivered, id, at: at);
+
   /// Who delivers the order [id], or the order invoiced as [id], asks how its goods change hands and where each line goes,
   /// as its revision in force says; null when there is no such order.
   ({DocumentHandover handover, Map<String, HandoverAddress> to})? destinationsOf(String workspaceId, String id) {
@@ -210,8 +215,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     return (handover: handover, to: lineDestinations(handover, inForce.lines));
   }
 
-  /// Notes in the history of the order [orderId] that somebody said who carries a delivery.
-  void noteTracked(String orderId) => _story.note(orderId, OrderEventKind.tracked);
+  /// Notes in the history of the order [orderId] that somebody said who carries the delivery [id].
+  void noteTracked(String orderId, String id) =>
+      _story.noteDelivery(orderId, OrderEventKind.tracked, id);
 
   /// #4623 SO5 -- the lines of [orderId]'s revision in force, as entered (their item and unit): what the Demo delivers.
   List<StandaloneLine> linesInForce(String workspaceId, String orderId) =>
@@ -494,12 +500,14 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       stored: rev.lines,
       document: _priced(workspaceId, o, rev, on: on, currency: input.header?.currency, discount: discount),
     );
+    final variantsOpen = await demoVariantsOpen(linePrices, workspaceId, priced);
     rev
       ..orderedOn = on
       ..requestedOn = wanted
       ..buyerReference = input.buyerReference
       ..notes = input.notes
       ..lines = priced
+      ..variantsOpen = variantsOpen
       // as the server: a line keeps the quote line it came from by its identity
       ..keepOrigins();
     if (input.terms case final terms?) rev.termsProfileId = terms.profileId;
@@ -513,7 +521,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     } else {
       rev.version++;
     }
-    return OrderSaved(orderId: o.id, revision: rev.revision, version: rev.version);
+    final missing = demoLinesMissing(rev.lines, variantsOpen: rev.variantsOpen);
+    return OrderSaved(orderId: o.id, revision: rev.revision, version: rev.version, missing: missing);
   }
 
   /// What the lines of revision [rev] of [o] are priced for, on [on] in [currency] (null: the one it states). The
@@ -581,9 +590,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       throw const OrderRefusal(OrderRefusalKind.state);
     }
     if (rev.version != version) throw const OrderRefusal(OrderRefusalKind.stale);
-    if (rev.lines.isEmpty || rev.lines.any((l) => l.description.isEmpty || l.quantity.isEmpty || l.unitPrice.isEmpty)) {
-      throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['line_1']);
-    }
+    final missing = demoLinesMissing(rev.lines, variantsOpen: rev.variantsOpen);
+    if (missing.isNotEmpty) throw OrderRefusal(OrderRefusalKind.incomplete, missing: missing);
     // as the server: a configured price that moved since the draft was saved is seen before it is binding
     final discount = demoOrderDiscount(o, rev.header, most: discountMost());
     final moved = await demoPricesMoved(

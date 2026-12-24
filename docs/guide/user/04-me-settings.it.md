@@ -527,22 +527,32 @@ Vuole decidere, voce per voce, chi vede il suo nome, la sua biografia, i suoi re
 **Vedi anche:** [Profilo pubblico](help:user.privacy.public-profile) · [Chi può vedere i miei dati](help:user.privacy.visibility)
 
 <!-- anchor: user.privacy.business-sees -->
-### Cosa vede un'attività a cui si unisce
+### Vedere quali attività mi conoscono
 
 **Destinatari:** Tutti
 
-Vuole sapere cosa apprende di lei un'attività quando chiede di unirsi e una volta socio.
+Vuole sapere quali attività la conoscono, a quale titolo e da quando, e quali parti del suo profilo arrivano loro.
 
 **Passaggi**
 
 1. Apra [Io](app:/me?tab=me) e scorra fino a **Privacy**.
-2. Tocchi **Cosa vede un'attività a cui si unisce**.
+2. Vada a **Attività che mi conoscono**. Ogni attività vi compare una volta, con ciò che lei è per essa: **Membro**, **Richiesta di adesione**, **Professionista**, **Accesso alle fatture** o **Ospite di un corso**.
+3. Tocchi un'attività. **Come la conosce** indica i giorni di ogni titolo, **Che cosa le arriva dal suo profilo** le parti che può leggere.
+4. Termini ciò che dipende da lei: **Lascia questo posto** per un'adesione, **Termina questo accesso** per un accesso alle fatture, **Togli** per una parte per cui ha scelto l'attività. La domanda indica i posti che ha prenotato lì e le fatture aperte, o dice che non si conoscono. Se insegna lì, lasciando il posto termina anche il collegamento con la sua scheda di insegnante, che resta presso l'attività. Confermi.
 
 **Da sapere**
 
+- Ciò che è terminato resta nell'elenco, con il giorno in cui è terminato. Se l'attività non ha registrato il giorno, l'elenco lo dice.
+- Le parti seguono le sue scelte in **Chi mi vede**: ne cambi una, e l'elenco cambia con essa.
+- L'elenco riguarda questa installazione. Una prenotazione fatta come ospite senza accedere non vi compare, e le altre installazioni che ha collegato rispondono per sé.
 - Quando chiede di unirsi, l'attività vede il suo nome e la sua foto. Il suo indirizzo e-mail non accompagna la richiesta.
 - Una volta socio, tutti nello spazio vedono il suo nome e la sua foto. Il suo numero WhatsApp, il suo stato e quando è stato presente l'ultima volta seguono le sue scelte in **Chi mi vede**.
 - Gli amministratori che le fatturano o tengono il registro dei soci vedono ciò che serve per fatturarle: nome, società, indirizzo, telefono, e-mail, partita IVA, identificativo legale e lingua preferita. Il suo compleanno, se lo ha indicato, lo vede solo chi tiene il registro dei soci.
+- Terminare qualcosa non annulla né prenotazioni né fatture. Termina solo in questa attività: il suo account e gli altri titoli restano.
+- Una collaborazione la termina l'attività, non lei, ed è l'attività a rispondere a una richiesta di adesione. Il proprietario cede l'attività prima di uscire.
+- Tre cose sono distinte: un accesso che termina qui finisce subito; una richiesta a un'attività di un'altra installazione è in viaggio finché questa non risponde; e l'attività conserva le fatture e i documenti che ha il dovere di conservare.
+- Le attività di cui fa parte vedono sempre il suo nome e la sua foto. La scelta in **Nome e foto** vale per tutti gli altri.
+- **I miei orari occupati** riguarda un’attività in cui insegna. La scelga e saprà quando è occupato in un’altra attività di questo server: l’inizio e la fine, nient’altro. Non propone allora alcun appuntamento e non sposta alcuna lezione in quegli orari. A un’attività di un altro server si risponde «non noto», mai «libero». Lo disattivi e da quel momento non si comunica più nulla.
 
 **Vedi anche:** [Scegliere chi mi vede](help:user.privacy.audiences)
 

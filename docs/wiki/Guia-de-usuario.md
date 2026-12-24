@@ -416,6 +416,25 @@ En una pantalla ancha (una tableta en horizontal o un ordenador), las empresas y
 
 **Véase también:** [Mantener sus espacios en orden](#mantener-sus-espacios-en-orden)
 
+<!-- anchor: user.sessions.absences -->
+### Ausencias
+
+**Público:** Miembro
+
+**Pasos**
+
+1. En **Yo**, abra el **Calendario** y toque **Ausencias** arriba. Quien da clases encuentra lo mismo en la semana de la página de asistencia.
+2. Toque **Pedir una ausencia**, elija los días, o la mañana o la tarde de un día, y un motivo. Envíe la petición.
+3. Si no puede venir ahora, toque **Avisar de que falto desde ahora**. Vale enseguida y no tiene final hasta que toque **He vuelto**.
+4. Lea cómo está cada petición. **Prolongar la ausencia** pide más días, **Retirar** anula lo que no ha empezado.
+
+**Conviene saber**
+
+- Una petición sin respuesta no está aprobada. La página lo dice.
+- Solo usted y quien decide leen el motivo. Las demás personas que planifican ven la palabra «ausente».
+- Una ausencia no cambia ninguna clase por sí sola. Quien planifica encuentra las sesiones sin profesor entre lo que le espera y abre la lista desde ahí.
+- Quién decide se fija en las aprobaciones, en **Ausencia de un miembro**.
+
 <!-- anchor: user.sessions.my-fees -->
 ### Mis honorarios
 
@@ -2292,22 +2311,32 @@ Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía,
 **Véase también:** [Perfil público](#publicar-un-perfil-público) · [Quién puede ver mis datos](#privacidad-quién-puede-ver-mis-datos)
 
 <!-- anchor: user.privacy.business-sees -->
-### Lo que ve un negocio al que se une
+### Ver qué negocios me conocen
 
 **Público:** Todos
 
-Quiere saber qué sabe de usted un negocio cuando pide unirse y una vez que es miembro.
+Quiere saber qué negocios le conocen, en qué calidad y desde cuándo, y qué partes de su perfil les llegan.
 
 **Pasos**
 
 1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me?tab=me) y baje hasta **Privacidad**.
-2. Toque **Lo que ve un negocio al que se une**.
+2. Vaya a **Negocios que me conocen**. Cada negocio aparece una vez, con lo que usted es para él: **Miembro**, **Solicitud para unirse**, **Profesional**, **Acceso a facturas** o **Invitado en una clase**.
+3. Toque un negocio. **Cómo le conoce** da los días de cada calidad; **Lo que le llega de su perfil**, las partes que puede leer.
+4. Termine lo que le corresponde: **Salir de este lugar** en una membresía, **Terminar este acceso** en un acceso a facturas, **Quitar** en una parte para la que eligió el negocio. La pregunta indica los lugares que reservó allí y las facturas pendientes, o dice que no se conocen. Si da clases allí, al dejar el lugar también termina el vínculo con su ficha de docente, que se queda en el negocio. Confirme.
 
 **Conviene saber**
 
+- Lo que terminó sigue en la lista, con el día en que terminó. Si el negocio no anotó el día, la lista lo dice.
+- Las partes siguen lo que elija en **Quién me ve**: si cambia algo, la lista cambia también.
+- La lista es de esta instalación. Una reserva que hizo como invitado sin iniciar sesión no está en ella, y las otras instalaciones que conectó responden por sí mismas.
 - Cuando pide unirse, el negocio ve su nombre y su foto. Su dirección de correo no se muestra con la solicitud.
 - Una vez miembro, todos en el espacio ven su nombre y su foto. Su número de WhatsApp, su estado y cuándo estuvo por última vez siguen lo que elija en **Quién me ve**.
 - Los administradores que le facturan o llevan el registro de miembros ven lo que necesitan para facturarle: nombre, empresa, dirección, teléfono, correo, número de IVA, identificador legal e idioma preferido. Su cumpleaños, si lo indicó, solo lo ven quienes llevan el registro de miembros.
+- Terminar algo no cancela ninguna reserva ni factura. Termina solo en este negocio: su cuenta y las demás calidades siguen.
+- Una colaboración la termina el negocio, no usted, y es él quien responde a una solicitud para unirse. El propietario traspasa el negocio antes de irse.
+- Tres cosas son distintas: un acceso que termina aquí acaba enseguida; una solicitud a un negocio de otra instalación sigue en camino hasta que responda; y el negocio conserva las facturas y los documentos que está obligado a guardar.
+- Los negocios a los que pertenece siempre ven su nombre y su foto. La elección en **Nombre y foto** es para todos los demás.
+- **Mis horas ocupadas** es para un negocio en el que usted enseña. Elíjalo y conocerá cuándo está ocupado en otro negocio de este servidor: el inicio y el fin, nada más. Entonces no ofrece ninguna cita ni mueve ninguna clase a esas horas. A un negocio de otro servidor se le responde «no se sabe», nunca «libre». Desactívelo y desde ese momento no se comunica nada.
 
 **Véase también:** [Elegir quién me ve](#elegir-quién-me-ve)
 
@@ -2926,6 +2955,7 @@ Compró algo para el espacio, o un proveedor envió una factura, y quiere regist
    - **Pagué yo**: se abre el formulario de gasto. Una vez aprobado, el espacio se lo debe.
    - **Aún sin pagar**: una factura de proveedor que el espacio todavía debe pagar.
    - **El espacio ya pagó**: registre la factura. Una vez aprobada, registre su pago desde **Por pagar**.
+   - **Abono de un proveedor**: el proveedor devuelve parte de una factura. Véase [Registrar el abono de un proveedor](#registrar-el-abono-de-un-proveedor).
 4. Rellene el formulario que se abre y guárdelo.
 
 **Conviene saber**
@@ -2960,10 +2990,44 @@ Un proveedor envió una factura y quiere que el espacio la deba, con la aprobaci
 - Si nadie más puede decidir, decide usted: el botón dice **Aprobar (usted es la única persona que puede)**. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. La decisión queda en la página de la factura, en **Decidido por la única persona que podía**, y en los eventos. En cuanto una segunda persona puede decidir, su próxima factura la espera.
 - En un lado de prueba que nunca fue real, el propietario aprueba y paga en solitario su propia factura, aunque otra persona pudiera hacerlo. La página dice quién decidiría en el lado real: véase [Para qué sirve un espacio de prueba](#para-qué-sirve-un-espacio-de-prueba).
 - **Permitírselo hasta un importe**, en una factura en espera, abre el ajuste **Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)**. Por debajo, usted decide sobre sus propias facturas, notas de crédito y reembolsos, si tiene el derecho. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere otra persona, salvo que usted sea la única.
-- Cada documento muestra por separado su aprobación, su liquidación (**Sin pagar**, **Saldado en parte**, **Saldado**, **Nada adeudado**) y su estado contable.
+- Una palabra dice en qué estado está la factura, en su página y en la lista: vea [En qué estado está una factura de proveedor](#en-qué-estado-está-una-factura-de-proveedor).
+- Una factura que cobra más que la mercancía aceptada queda **En espera** una vez aprobada. Cuando el proveedor la corrija, toque **Registrar el abono** en su página: véase [Registrar el abono de un proveedor](#registrar-el-abono-de-un-proveedor).
 - Registrar una factura requiere **Registrar facturas de proveedor**. Decidirla requiere **Aprobar gastos**.
 
 **Véase también:** [Lo que debe el espacio: Por pagar](#lo-que-debe-el-espacio-por-pagar) · [Saldos de proveedores](#saldos-de-proveedores)
+
+<!-- anchor: user.money.purchases.bill-state -->
+### En qué estado está una factura de proveedor
+
+**Público:** Administrador/a · Propietario
+
+Quiere ver de un vistazo qué espera una factura de proveedor y dar el siguiente paso.
+
+**Pasos**
+
+1. Abra [Compras](https://fdittgen-png.github.io/deskilo/#/money/purchases) y toque **Compras**. La columna **Estado** dice cómo está cada factura; en un teléfono, el estado está en la tarjeta de la factura.
+2. Toque la factura. La primera línea de su página dice el mismo estado, con el siguiente paso debajo.
+3. Haga lo que pide el estado, como indica la tabla.
+
+| Estado | Qué significa | Qué hacer |
+|---|---|---|
+| **Borrador** | La factura todavía no se ha enviado. | Toque **Editar** para corregirla y después **Enviar a aprobación**. |
+| **Pendiente de aprobación** | Decide otra persona. La página nombra quién puede. | Quien puede toca **Aprobar** o **Rechazar**. |
+| **En espera** | La factura difiere de las mercancías aceptadas, y no se paga nada hasta que usted decida. | Toque el botón que empieza por **Liberar y deber** e indique el motivo: entonces se debe el importe completo. O toque **Registrar el abono**. |
+| **Por pagar** | Lee lo que queda y cuándo vence. | Toque **Registrar pago**. |
+| **Pagada** | No queda nada. Lee el día del último pago. | Nada. |
+| **Saldada con un abono** | No queda nada, y un abono saldó el resto. | Nada. Lo que el proveedor aún le debe puede pagar su próxima factura. |
+
+**Cuando el proveedor le debe dinero.** Un abono puede devolver más de lo que quedaba de su factura. La próxima factura de ese proveedor en estado **Por pagar** lo dice, por ejemplo «Atelier Plume le debe 97,59 €». Toque **Usarlo para esta factura**, compruebe el importe y confirme. La página dice lo que queda después por pagar y lo que el proveedor todavía le debe.
+
+**Conviene saber**
+
+- Nada se salda antes de que usted confirme, y puede usar solo una parte. De varios saldos a favor se ofrece primero el más antiguo, uno cada vez. Un saldo paga facturas en su propia moneda.
+- Una factura pagada en parte sigue **Por pagar** y dice lo que queda.
+- Un saldo usado por error se recupera como un pago, con **Revertir**.
+- Liberar una factura requiere **Aprobar gastos**, registrar un abono **Registrar facturas de proveedor**, y pagar o usar un saldo **Registrar pagos a miembros**.
+
+**Véase también:** [Una factura de proveedor, del registro a la aprobación](#una-factura-de-proveedor-del-registro-a-la-aprobación) · [Lo que debe el espacio: Por pagar](#lo-que-debe-el-espacio-por-pagar)
 
 <!-- anchor: user.money.purchases.bill-form -->
 ### Rellenar una factura de proveedor
@@ -3044,8 +3108,33 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 - La página del pedido muestra cada artículo una vez: lo pedido, lo recibido, lo rechazado y lo que está en existencias, su precio y su total sin IVA. Toque la cantidad en existencias para ver adónde fue la mercancía.
 - Un borrador aún no tiene número. Indica el día en que se empezó, sus líneas y su total, para distinguir dos borradores.
 - Cuando se ha aceptado mercancía y ninguna factura nombra el pedido, **Registrar la factura del proveedor** abre la factura con el proveedor y el pedido elegidos.
+- ¿El proveedor facturó mercancía rechazada? Una vez aprobada esa factura, el pedido muestra **Registrar el abono**: véase [Registrar el abono de un proveedor](#registrar-el-abono-de-un-proveedor).
 
 **Véase también:** [Una factura de proveedor, del registro a la aprobación](#una-factura-de-proveedor-del-registro-a-la-aprobación)
+
+<!-- anchor: user.money.purchases.credit-note -->
+### Registrar el abono de un proveedor
+
+**Público:** Administrador/a · Propietario
+
+Un proveedor devuelve parte de una factura, por ejemplo por mercancía que usted rechazó, y usted quiere que lo debido vuelva a ser correcto.
+
+**Pasos**
+
+1. Empiece donde esté. En la página de una factura retenida, o del pedido cuya mercancía rechazada se facturó, toque **Registrar el abono**. Para cualquier otra factura aprobada, toque **Añadir compra / gasto** en **Compras**, elija **Abono de un proveedor**, después el **Proveedor** y la factura en **¿Qué factura corrige?**.
+2. Introduzca el **Número del abono** y compruebe la **Fecha del abono**: ambos figuran en el papel.
+3. Compare **Lo que se devuelve** con el papel. La mercancía facturada pero no aceptada ya está rellenada; cualquier otra línea empieza sin nada. Corrija la **Cantidad devuelta** o, en una línea sin cantidad, el **Importe devuelto, con IVA**.
+4. Lea la última línea. Dice lo que quedará por pagar de la factura, o lo que el proveedor le deberá.
+5. Toque **Guardar y aplicar**. El abono cuenta enseguida y se abre su página. Para aplicarlo más tarde, toque **Guardar borrador**.
+
+**Conviene saber**
+
+- **¿No puede aplicarlo usted?** Entonces solo está **Guardar borrador**, y el formulario dice quién puede aplicarlo. Esa persona abre el borrador en **Compras** y toca **Aplicar a su factura**. Registrarlo requiere **Registrar facturas de proveedor**, aplicarlo requiere **Aprobar gastos**.
+- **Una factura retenida** se libera sola en cuanto lo que todavía cobra coincide con la mercancía aceptada.
+- **Una factura pagada** sigue pagada: el proveedor le debe lo que el abono devuelve. Cuando llegue el dinero, elija el abono en ese movimiento: véase [Asignar los movimientos bancarios](#asignar-los-movimientos-bancarios).
+- **La factura y sus abonos se nombran entre sí.** La factura los muestra en **Abonos de esta factura**, cada uno como **Aplicado**, **Aún no aplicado** o **Retirado**; el abono nombra la factura que corrige. Toque uno para abrirlo. Mientras un borrador ya devuelva toda la mercancía rechazada, el pedido muestra en su lugar **Abrir el borrador del abono**.
+
+**Véase también:** [Una factura de proveedor, del registro a la aprobación](#una-factura-de-proveedor-del-registro-a-la-aprobación) · [Registrar una entrega](#registrar-una-entrega)
 
 <!-- anchor: user.money.purchases.category -->
 ### La categoría de una factura de proveedor
@@ -3082,14 +3171,14 @@ Quiere ver lo que el espacio todavía debe y registrar lo que se pagó.
 2. Lea **Debido a proveedores** para las facturas aprobadas y **Debido a miembros** para los reembolsos de justificantes aprobados.
 3. Toque **Registrar pago** en una línea. Introduzca el **Importe pagado**, la fecha (**Pagado el**), el **Método** y, si lo desea, una **Referencia (opcional)**.
 4. Para un miembro que también debe dinero al espacio, toque en su lugar **Compensar con una factura**. Elija la **Factura**: el crédito liquida esa factura abierta en lugar de pagarse.
-5. Para aplicar una nota de crédito de proveedor, toque **Aplicar a su factura** en la nota de crédito.
+5. Para aplicar el abono de un proveedor, toque **Aplicar a su factura** en el abono. Para introducir uno, véase [Registrar el abono de un proveedor](#registrar-el-abono-de-un-proveedor).
 
 **Conviene saber**
 
 - Registre solo el dinero realmente pagado. El pago lo declara usted; el banco no lo confirma.
 - Un pago erróneo nunca se borra. Toque **Revertir** e indique el motivo. Un pago ya aplicado a una factura no puede revertirse.
 - Una compensación mantiene las ventas y el IVA de la factura; solo se explica su pago.
-- Una nota de crédito se aplica a una factura aprobada del mismo proveedor que todavía deba al menos ese importe. La aplica una persona distinta de quien la registró, y una persona distinta del miembro a quien se le debe paga, compensa o revierte un reembolso, salvo que nadie más pueda o el importe sea inferior a **Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)**. Ese importe está en la moneda del espacio; un reembolso o una nota de crédito en otra moneda no se mide con él.
+- Un abono se aplica a una factura aprobada del mismo proveedor, también a una en espera o pagada, y nunca devuelve más de lo que la factura cobró. Lo que supere el importe pendiente se lo debe el proveedor: vea [En qué estado está una factura de proveedor](#en-qué-estado-está-una-factura-de-proveedor). Lo aplica una persona distinta de quien lo registró, y una persona distinta del miembro a quien se le debe paga, compensa o revierte un reembolso, salvo que nadie más pueda o el importe sea inferior a **Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)**. Ese importe está en la moneda del espacio; un reembolso o un abono en otra moneda no se mide con él.
 - En los ajustes del espacio, **Pagos que registra una segunda persona desde (unidades monetarias)** significa que un pago de al menos ese importe no puede registrarlo la persona que aprobó la factura que paga. 0 desactiva la regla. Si quien aprobó es la única persona que puede registrar pagos, lo registra, y eso queda en los eventos.
 - Registrar un pago requiere **Registrar pagos a miembros**; una compensación requiere **Emitir facturas y conciliar pagos**.
 
@@ -3261,7 +3350,7 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 10. Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en **Reembolsos de facturas rectificativas** y toque el botón que indica el importe. Una rectificativa reembolsada en varias partes aparece una vez por cada parte: cada movimiento reembolsa una parte, y DesKilo muestra lo que queda por reembolsar.
 11. Una transferencia entre sus propias cuentas: toque el movimiento que salió de una cuenta. **¿Una transferencia entre sus propias cuentas?** propone los movimientos de sus otras cuentas del mismo importe dentro de los días de la ventana de conciliación, las transferencias del banco primero, la primera elegida. Toque **Emparejarlos**, o **Decidir de otro modo** para pasar a las demás opciones.
 12. Dinero devuelto: toque el movimiento de entrada. **¿Un pago devuelto?** propone los pagos salidos de la misma cuenta del mismo importe, el día más cercano primero, y aparece primero cuando la etiqueta del banco indica un adeudo devuelto. Rellene **Por qué se devolvió** y toque **Confirmar la devolución**, o **Decidir de otro modo** para pasar a las demás opciones.
-13. Dinero recibido que un proveedor le devuelve: toque el movimiento. **¿Le devuelve dinero un proveedor?** muestra lo que sus proveedores aún deben por sus notas de crédito, primero las de quien paga, cada una con su importe: *Reembolso de Fibre Nord, nota de crédito GS-7*. Toque la que se devuelve y el movimiento queda conciliado, o **Decidir de otro modo** para pasar a las demás opciones. En una ventana ancha, las mismas notas de crédito aparecen junto al movimiento, encima de las facturas.
+13. Dinero recibido que un proveedor le devuelve: toque el movimiento. **¿Le devuelve dinero un proveedor?** muestra lo que sus proveedores aún deben por sus abonos, primero las de quien paga, cada una con su importe: *Reembolso de Fibre Nord, abono GS-7*. Toque la que se devuelve y el movimiento queda conciliado, o **Decidir de otro modo** para pasar a las demás opciones. En una ventana ancha, los mismos abonos aparecen junto al movimiento, encima de las facturas.
 14. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](https://fdittgen-png.github.io/deskilo/#/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
 
 **Conviene saber**
@@ -3284,7 +3373,7 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 - Una factura o un reembolso cuyo número figura en el texto del banco ya está elegido al abrir el movimiento: compruebe el importe antes de confirmar. Si solo coincide el importe, aparece como **Propuesto** y elige usted.
 - El movimiento de un reembolso tampoco registra nada nuevo: el reembolso ya está registrado en la rectificativa, y él, o una de sus partes, debe estar confirmado por ese importe. Deshacerlo vuelve a abrir el movimiento con un motivo; el reembolso queda.
 - Pagar una factura o deshacer ese pago requiere **Registrar pagos a miembros**; conciliar dinero recibido o registrar el pago de un cliente requiere **Emitir facturas y conciliar pagos**.
-- El reembolso de un proveedor toma el menor de los dos importes: lo que queda del movimiento o lo que queda de la nota de crédito. Un movimiento mayor sigue abierto con el resto, para otra nota de crédito del mismo proveedor. No se registra ningún gasto ni IVA: ya lo hizo la nota de crédito. Para deshacerlo, toque el movimiento, luego **Deshacer el reembolso** si una parte sigue abierta, y diga por qué: el proveedor vuelve a deber el importe. Dentro de un periodo contable cerrado no es posible ninguna de las dos cosas. Ambas requieren **Registrar pagos a miembros**.
+- El reembolso de un proveedor toma el menor de los dos importes: lo que queda del movimiento o lo que queda del abono. Un movimiento mayor sigue abierto con el resto, para otro abono del mismo proveedor. No se registra ningún gasto ni IVA: ya lo hizo el abono. Para deshacerlo, toque el movimiento, luego **Deshacer el reembolso** si una parte sigue abierta, y diga por qué: el proveedor vuelve a deber el importe. Dentro de un periodo contable cerrado no es posible ninguna de las dos cosas. Ambas requieren **Registrar pagos a miembros**.
 
 <!-- anchor: user.money.use.catalogue -->
 ### Catálogo de abonos y bonos
@@ -3443,7 +3532,7 @@ Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto
 - El texto de contacto antiguo de un proveedor puede ser su primer contacto con **Hacer un contacto del texto de contacto antiguo**.
 - Los roles son Pedidos, Facturas y pagos, Entrega, Contabilidad y Otro hasta que lleve una lista propia.
 - Una factura nueva del proveedor propone su vencimiento: la fecha de la factura (o hoy) más los días de vencimiento. El pedido y su correo nombran al contacto de compras preferido.
-- La asociación de un artículo del proveedor con un artículo (**Existencias → Artículos → Editar artículos del proveedor**) lleva además lo que una compra necesita, todo opcional: una **Descripción de compra**, el **Precio neto por unidad de compra** con la **Moneda del precio**, la **Cantidad mínima de pedido** (un múltiplo del **Múltiplo de pedido**) y el **Plazo en días**. Al elegir ese artículo en un pedido al proveedor, una línea vacía parte de ellos: la descripción, la unidad, la cantidad subida al mínimo y al múltiplo, el precio y, según el plazo, el día esperado (el más largo de las líneas, si no el del proveedor). Lo que usted escribió se queda, y el pedido conserva con lo que empezó: un cambio posterior del artículo nunca lo reescribe. Un precio en otra moneda que la del pedido se muestra bajo el campo y no se aplica.
+- La asociación de un artículo del proveedor con un artículo (**Existencias → Artículos → Editar artículos del proveedor**) lleva además lo que una compra necesita, todo opcional: una **Descripción de compra**, el **Precio sin IVA** de una unidad de compra, la **Cantidad mínima de pedido** (un múltiplo del **Múltiplo de pedido**) y el **Plazo en días**. Al elegir ese artículo en un pedido al proveedor, una línea vacía parte de ellos: la descripción, la unidad, la cantidad subida al mínimo y al múltiplo, el precio y, según el plazo, el día esperado (el más largo de las líneas, si no el del proveedor). Lo que usted escribió se queda, y el pedido conserva con lo que empezó: un cambio posterior del artículo nunca lo reescribe. Un precio en otra moneda que la del pedido se muestra bajo el campo y no se aplica.
 
 <!-- anchor: user.money.suppliers.balance -->
 ### Saldos de proveedores
@@ -3526,7 +3615,7 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 
 1. Abra **Facturas**, toque **Nueva** y elija **Factura de bienes o servicios**. La otra opción, **Factura del mes de un miembro**, es para un mes de reservas y servicios; si su empresa solo puede usar una de las dos, se abre directamente.
 2. Elija el **cliente**. La lista muestra primero sus clientes de facturación y después los miembros; a partir de ocho nombres puede buscar por nombre o ciudad. **Nuevo cliente**, la última fila, añade uno y vuelve con él ya elegido. El nombre, la dirección y el número de IVA aparecen después bajo el campo y de nuevo en la factura comprobada; **Cambiar** abre la ficha de la que proceden. Indique después la fecha del servicio y el vencimiento.
-3. Añada las líneas: una descripción, una cantidad, una unidad y un precio. Elegir un artículo del catálogo es opcional; un servicio puntual se escribe con palabras. Un artículo trae su precio, **El precio incluye el impuesto** y su tipo. Bajo el precio figura su origen: **Precio negociado** con este cliente o **Precio de lista**.
+3. Añada las líneas: una descripción, una cantidad, una unidad y un precio. Elegir un artículo del catálogo es opcional; un servicio puntual se escribe con palabras. Un artículo trae su precio, **El precio incluye el impuesto** y su tipo. Bajo el precio figura su origen: **Precio negociado** con este cliente o **Precio de lista**. Las líneas forman la misma tabla que en [un presupuesto](#presupuestos): la tecla Intro en el precio unitario de la última línea empieza la siguiente.
 4. Elija **Revisar la factura**. La vista previa muestra los importes y el impuesto exactamente como se emitirán, o lo que aún falta.
 5. Elija **Emitir la factura** para confirmar. La factura se numera, se guarda tal como se emitió y se abre.
 
@@ -3535,7 +3624,7 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 - Otro cliente u otra fecha de prestación trae el precio que vale para ellos. Un precio que usted escribió se mantiene, igual que el precio de un borrador guardado. Si un precio no se pudo leer, se dice bajo el precio.
 - El tipo de IVA muestra siempre su cifra y su origen: el artículo, el servicio o el tipo habitual de la empresa. Una empresa que no cobra IVA no ve ningún tipo, solo el motivo vigente.
 - La lista **Unidad** contiene las unidades de su empresa y, con ellas, hora, día, semana, mes, año y tarifa fija. Una línea nueva empieza por pieza.
-- El precio acordado con un cliente se lee si la empresa usa presupuestos o pedidos; si no, la línea toma el precio de lista.
+- El precio acordado con un cliente vale también en una factura, aunque la empresa no use ni presupuestos ni pedidos. Si el precio no se puede leer, un precio que usted escribió se queda, y la línea dice **No se pudo leer el precio configurado. Inténtelo de nuevo.**; ningún otro precio ocupa su lugar.
 - El mismo campo de cliente aparece en un presupuesto y en un pedido. Un **Cliente sin nombre** todavía no tiene nombre: elíjalo y se abrirá su ficha para que pueda escribirlo.
 - La factura no tiene mes de facturación: una segunda factura distinta del mismo cliente el mismo mes es una factura propia, y la factura mensual, si la hay, queda intacta.
 - Los importes y el impuesto los calcula siempre el servidor, nunca se toman de la pantalla; el precio está en la moneda del negocio.
@@ -3650,6 +3739,10 @@ Abra **Ventas y cobros** y luego **Presupuestos**. Aquí hace una oferta a un cl
 
 Elija **Nuevo presupuesto**, el cliente, las fechas y añada las líneas. **Guardar borrador** lo conserva; **Enviar** congela esa revisión, toma la siguiente referencia de la serie de presupuestos y calcula los importes según su propia configuración fiscal. Un borrador no muestra importes: existen solo cuando se envía. Un presupuesto enviado nunca cambia: **Modificar** crea otra revisión y **Cancelar el presupuesto** lo retira. Una oferta pasada de fecha se lee como caducada. Un presupuesto no factura, no contabiliza ni cobra nada; facturar uno aceptado viene después.
 
+**Las líneas forman una tabla.** En un ordenador o una tableta cada línea es una fila: **Descripción**, **Cantidad**, **Unidad**, **Precio unitario**, **Tipo de IVA** y **Total**; **Deseado para el** es una columna solo mientras las líneas tienen días propios. En un teléfono cada línea es una tarjeta. Una línea que aún no ha empezado ofrece enseguida su artículo y su servicio. Lo demás que puede tener una línea (su artículo, su servicio y su variante, adónde va la mercancía, **El precio incluye el impuesto**, para cuántas unidades es el precio, de dónde viene el precio) se abre debajo con el botón **Más sobre esta línea**; una marca en el botón dice que ahí hay algo indicado, y una línea a la que le falta algo de esto se abre sola. El tabulador recorre la fila en el orden de lectura, y la tecla Intro en el precio unitario de la última línea, o en su número, empieza la siguiente. Un pedido y una factura sin mes se escriben igual.
+
+**Un borrador puede esperar sin terminar.** **Guardar borrador** conserva también un presupuesto a cuyas líneas aún les falta un texto, un artículo, una variante, una cantidad, un precio o una unidad. Nada se rellena por usted: un precio que deja sin indicar queda vacío, no es 0, y un artículo cuyas variantes tienen precios propios no tiene precio hasta que elija la variante. En lugar del total, el presupuesto dice entonces **Total cuando cada línea tenga un precio**. La página nombra la primera línea en la que falta algo y dice qué hacer allí; **Ir al campo** le lleva hasta él. **Enviar** no envía nada mientras falte una parte, ni en el editor ni en la página del presupuesto, donde **Ir al campo** abre el editor en ese campo.
+
 Si el cliente quiere los artículos para un día concreto, indique **Deseado para el**. Ese día vale entonces para cada línea: todas lo muestran, bloqueado, hasta que usted lo borre y dé a las líneas sus propios días. No puede ser anterior a la fecha del presupuesto. Un pedido hecho a partir del presupuesto toma ese día, salvo que ya haya pasado.
 
 **De dónde viene el precio de una línea.** Una línea que vende un artículo o un servicio de su catálogo toma su precio configurado, para el cliente y la fecha del documento, e indica debajo de la línea de dónde viene. Un precio acordado con ese cliente para el artículo va primero (**Precio negociado**). Si no lo hay, es el más bajo entre la promoción del día (**Precio de promoción**), o el **Precio de lista** sin promoción, y el precio de lista menos el porcentaje acordado con el cliente (**Descuento negociado**). El precio de lista, y el porcentaje si lo hay, figuran al lado. Toque el origen del precio para ver el precio aplicado, el precio de lista que sustituye y el primer día del acuerdo con el cliente. Escriba otro precio y la línea muestra **Precio introducido a mano**: se mantiene, también al cambiar la cantidad, hasta que elija **Usar el precio configurado**. Con **Negociaciones de precios** o **Promociones** desactivadas, esa parte no cuenta. Si un precio configurado cambió desde que guardó el borrador, el envío del presupuesto se rechaza con ambos precios: abra el borrador y guárdelo para tomar los nuevos, compruébelos y envíelo.
@@ -3671,9 +3764,21 @@ Abra **Ventas y cobros** y luego **Pedidos de clientes**. Aquí anota lo que pid
 
 Elija **Nuevo pedido**, el cliente, **Pedido el** y, si el cliente pidió un día, **Deseado para el**, la **Referencia del cliente** si dio una, y las líneas. **Guardar borrador** lo conserva; **Confirmar el pedido** congela esa revisión, toma el número siguiente de la serie de pedidos (ORD- y el año, para empezar) y calcula los importes según su propia configuración fiscal. Un borrador no muestra importes: solo existen una vez confirmado. Los precios de sus líneas funcionan como en [un presupuesto](#presupuestos), según el cliente del pedido y **Pedido el**, y se comprueban igual al confirmar; una línea que viene de un presupuesto aceptado conserva el precio ofrecido.
 
+**Primero el tipo y el proyecto.** El **Tipo de pedido** está junto al cliente y el **Proyecto** debajo. Cuando hay exactamente un proyecto en curso para el cliente elegido, un pedido nuevo lo propone: pasa a ser un **Pedido de proyecto**, y el campo dice que es el único proyecto en curso de este cliente. Elija **Para ningún proyecto** para rechazarlo; queda rechazado, también si cambia de cliente. Mientras no haya elegido, otro cliente trae su propia propuesta, o ninguna. Con varios proyectos en curso no se propone nada. Un borrador que vuelve a abrir conserva lo que guardó. Si no se pueden leer los proyectos, el campo lo dice y no se propone nada: **Reintentar** los lee otra vez. La moneda, la **Forma de pago**, el descuento, la entrega y el **Contacto** están debajo de las líneas, en **Más sobre este pedido**.
+
+Un pedido puede esperar sin terminar igual que un presupuesto: **Guardar borrador** lo conserva, la página nombra lo que falta, **Ir al campo** lleva hasta ello, y **Confirmar el pedido** no confirma nada hasta que cada línea esté completa.
+
 Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra revisión para editar y confirmar, **Descartar el borrador** abandona una revisión que ya no quiere (un pedido nunca confirmado desaparece con ella) y **Cancelar el pedido** retira un pedido confirmado, con el motivo que indique. Un pedido confirmado nunca se borra. Cada línea conserva el precio con el que se confirmó, también al cambiar la cantidad, el día o el texto. Solo una línea nueva, o una cuyo artículo, variante o unidad cambie, toma el precio configurado del día. Para dar a una línea conservada el precio del día, elija **Usar el precio configurado** debajo de su precio.
 
-**Dónde está.** La lista y el pedido dicen dónde está cada pedido: **Abierto** (aún sin confirmar), **Confirmado**, **Facturado** o **Cancelado**. Un pedido confirmado cuyo cambio aún no está confirmado muestra **Confirmado · cambio abierto**: su revisión confirmada sigue vigente hasta que el cambio se confirme o se descarte. Los filtros sobre la lista eligen por estado y dicen cuántos pedidos tiene cada uno. En el pedido, **Historial** indica quién lo creó, abrió cada cambio, confirmó cada revisión, lo entregó, lo facturó o lo canceló, y cuándo, lo más reciente primero; **Mostrar anteriores** añade los hechos de antes.
+**Dónde está.** Un pedido aún sin confirmar muestra **Abierto**, uno retirado **Cancelado**. Un pedido confirmado dice en la primera línea de su página y en la lista qué se entregó y qué queda por pagar, por ejemplo **12 de 20 entregados · sin facturar** o **Entregado · INV-0098, 288,00 € por pagar**, y **Terminado** cuando todo está entregado y pagado. Un pedido solo de servicios no dice nada de la entrega, y los bienes en unidades distintas se cuentan por líneas. Un pedido cuyo cambio aún no está confirmado muestra **Revisión 2 en borrador** en la lista y **Confirmado · cambio abierto** en su página: su revisión confirmada sigue vigente hasta que el cambio se confirme o se descarte. Los filtros sobre la lista eligen por estado y dicen cuántos pedidos tiene cada uno. En el pedido, **Historial** indica quién lo creó, abrió cada cambio, confirmó cada revisión, lo entregó, lo facturó o lo canceló, y cuándo, lo más reciente primero; **Mostrar anteriores** añade los hechos de antes. Una entrega y la factura nombradas allí son enlaces: la entrega lleva a su fila en la misma página, la factura a su propia página.
+
+**Del presupuesto aceptado a la factura pagada.** La página de un presupuesto y la de un pedido ofrecen el paso siguiente en su botón relleno y, al lado, otro paso que usted puede dar. Un presupuesto enviado ofrece **Registrar la respuesta**. Un presupuesto aceptado con bienes ofrece **Crear el pedido** mientras los pedidos de venta estén activados, con **Facturar este presupuesto** al lado; uno solo de servicios ofrece primero **Facturar este presupuesto**. Un pedido confirmado con bienes pendientes ofrece, por ejemplo, **Entregar · quedan 12 de 20**, con **Facturar este pedido** al lado; cuando no queda nada, o si es solo de servicios, ofrece **Facturar este pedido**. Un pedido facturado y entregado ofrece **Abrir la factura**. Quien no puede emitir facturas no encuentra botón para estos pasos: la página nombra el siguiente y dice quién puede darlo.
+
+**Entregar y luego facturar.** El formulario de entrega empieza con el día y el lugar de donde salen los bienes, por ejemplo **Hoy · desde MAIN**: una entrega se hace hoy, desde el lugar desde el que vende su negocio (un ajuste del espacio). Cuando todo ha salido, los bienes figuran bajo **Entregado** en lugar de **Por entregar**. Puede facturar primero: **Comprobar la factura** dice entonces bajo el total acordado lo que aún no ha salido, por ejemplo **126 de 126 aún por entregar**. No se lo impide.
+
+**Todo de una vez.** Cuando todos los artículos de un presupuesto aceptado o de un pedido confirmado están en el lugar desde el que usted vende, el botón relleno es **Entregar todo y facturar**, con los pasos sueltos al lado o en **Más**. Su hoja dice lo que se hará, por ejemplo **Pedido, entrega de 3 líneas hoy desde MAIN, factura 3.736,80 € IVA incl.**; pulse allí el botón, o elija **Algo es distinto** para volver a los pasos sueltos. El pedido, la entrega y la factura conservan cada uno su número y su lugar en el historial, y enviar la factura sigue siendo un paso aparte. Si un paso no sale adelante, los anteriores se mantienen: la hoja dice qué falta y por qué, y su botón hace el resto, nunca nada dos veces. Si la factura diera otro importe que el indicado, no se factura nada y se abre su revisión. El botón no se ofrece cuando hay poca existencia, cuando hay artículos solicitados para un día posterior o van a varias direcciones, cuando el pedido tiene un anticipo, en un pedido de devolución, cuando una línea de artículos no nombra ninguno o está en otra unidad que la de su almacén, ni cuando usted no puede ver las existencias.
+
+**Modificar lo enviado o confirmado.** En **Más**, **Modificar** abre el editor en la revisión siguiente, una copia de la última. Hasta que esa revisión salga, la página dice que es un borrador y qué revisión tiene el cliente o está vigente, y conserva el total de esta, por ejemplo **Revisión 1: 240,00 € IVA incluido** (sin las últimas palabras cuando no lleva IVA). El botón relleno es **Seguir editando**; al lado están **Enviar la revisión 2** en un presupuesto y **Confirmar la revisión 2** en un pedido. La lista muestra **Revisión 2 en borrador**.
 
 **De qué tipo es.** Un pedido es un **Pedido de venta**, un **Pedido de devolución**, un **Pedido de proyecto** o un **Pedido de mostrador**; elíjalo en **Tipo de pedido** en el editor. Un pedido hecho a partir de un presupuesto, y todo pedido tomado antes de que existieran los tipos, es un pedido de venta. El tipo puede cambiar hasta que el pedido se confirma por primera vez; después queda fijado, también al modificar el pedido. Un **pedido de devolución** indica, en **Pedido devuelto**, un pedido confirmado o facturado del mismo cliente, y solo recoge líneas de ese pedido, no más de lo entregado y aún no recogido por otro pedido de devolución; un pedido de devolución anulado libera lo que tenía. Por ahora un pedido de devolución es un documento: lo confirma, lo imprime y lo anula, pero no se entrega mercancía con él y no se factura. Un **pedido de proyecto** indica uno de sus proyectos y solo se ofrece mientras el libro de proyectos está disponible (facturas sueltas activadas). Un **pedido de mostrador** se toma en el mostrador para más tarde. Todos los tipos comparten los números de pedido. La lista se filtra por tipo con el selector de encima, y el pedido y su título impreso nombran el tipo («Pedido de devolución» y su número).
 
@@ -3718,6 +3823,8 @@ En un presupuesto y en una factura sin mes, cada línea puede elegirse de su cat
 
 **Conviene saber**
 
+- El servicio trae la unidad para la que vale su precio: aquella en la que se vende o, si no, un día para un servicio de 8 horas y una hora para uno de 60 minutos. Un servicio de cualquier otra duración cuenta como una pieza, al precio del conjunto. Una unidad que elija después se queda. Si su empresa no ofrece la unidad, la línea cuenta piezas y lo dice.
+- **Nuevo servicio**, al final de la lista, crea un servicio desde la línea, para quien puede gestionar los servicios. Vuelve a la línea con el servicio nuevo elegido, y lo que había escrito se queda.
 - Todo lo que rellenó el servicio sigue siendo modificable en la línea. Lo que queda en la línea es lo que acordó con el cliente.
 - Cambiar o retirar después el servicio del catálogo nunca modifica un presupuesto, un borrador ni una factura ya escritos. Un servicio retirado sigue mostrándose en la línea que lo tiene y ya no se ofrece para una línea nueva.
 - Los artículos en existencias no son servicios: elíjalos con **Vendido de las existencias** en la línea.
@@ -3851,7 +3958,7 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 - **Existencias**: lo que hay disponible y la ubicación habitual, del artículo o de cada variante, y **Dónde está**: las primeras ubicaciones que lo tienen (**Ver todas las ubicaciones** las muestra todas). **Cambiar la ubicación habitual** dice dónde va el artículo: su pasillo, estante o cajón. Es una indicación para colocar, contar y preparar: el stock puede estar en otro sitio, y cambiarla no mueve nada. **Editar unidades, códigos y seguimiento** abre los ajustes de existencias del artículo.
 - **Grupo y etiquetas**, donde el negocio los usa: el grupo del artículo. **Cambiar de grupo** lo mueve y muestra de dónde viene cada ajuste; **Editar etiquetas** vincula o retira sus etiquetas.
 - **Variantes**: las variantes a la venta, con sus propios precios. **Editar variantes** añade o cambia variantes.
-- **Artículos del proveedor**: los artículos de proveedores que designan este artículo. **Editar artículos del proveedor** asocia otro. Un artículo sin unidad propia sigue la unidad en la que el grupo de su artículo lo compra; la primera opción de la lista, **Del grupo del artículo**, vuelve al grupo. **Qué pedir** y el pedido borrador que se hace con la lista compran en esa unidad, en unidades enteras.
+- **Artículos del proveedor**: los artículos de proveedores que designan este artículo. **Editar artículos del proveedor** asocia otro. Un artículo sin unidad propia sigue la unidad en la que el grupo de su artículo lo compra; la primera opción de la lista, **Del grupo del artículo**, vuelve al grupo. **Qué pedir** y el pedido borrador que se hace con la lista compran en esa unidad, en unidades enteras. El precio está en la moneda de los pedidos a ese proveedor, si no en la de su empresa; **Otra moneda** la cambia. La lista dice lo que cobra cada proveedor, por ejemplo **Atelier Plume · AP-204 · 215,00 € por pieza · 5 días**. **Dejar de usar este artículo** vale de inmediato, y **Deshacer** lo revierte: un artículo así figura en **Ya no se usan**, no propone precio ni pedido, y **Volver a usar este artículo** lo recupera.
 
 **Conviene saber**
 
@@ -5178,6 +5285,8 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 
 **Horario semanal**: cada línea es un día con un inicio y un final; **Añadir horario** añade el día siguiente con la jornada de la empresa. **Excepciones**: una fecha con un inicio y un final, y **Trabaja en este horario** activado para horas de más o desactivado para horas no trabajadas. Dos líneas del mismo día pueden tocarse (9:00–12:00 y 12:00–14:00) pero nunca solaparse; una excepción necesita su fecha. Una línea que incumple una regla lo dice debajo, y no se guarda nada hasta corregirla.
 
+**Ocupado en otro lugar**: quien enseña en su negocio puede hacerle saber cuándo está ocupado en otro negocio del mismo servidor. Usted conoce solo el inicio y el fin, como tiempo de ausencia: entonces no se ofrece ninguna cita ni se mueve una clase a esas horas. De un negocio de otro servidor no se sabe nada, y eso nunca significa que la persona esté libre. **Minutos necesarios entre dos lugares** (de 0 a 240): cuando una clase movida deja menos tiempo, la planificación indica que el tiempo para llegar es corto. Continúe con un motivo, que se conserva con el cambio, o vuelva al borrador. A los clientes no les afecta.
+
 <!-- anchor: user.sessions.practitioners.engagements -->
 #### Vínculos
 
@@ -5470,6 +5579,45 @@ El expediente de un cliente guarda notas sobre él para una finalidad, y los con
 - Una corrección nunca sobrescribe: cada versión queda. Si alguien cambió la nota desde que la abrió, se le avisa y la vuelve a abrir.
 - Cada apertura de un expediente queda registrada. Una página que no puede abrir solo dice que le está cerrada.
 - Un consentimiento cubre la versión del documento que nombra; una nueva versión se pide de nuevo. Una retirada es una nueva decisión, y las anteriores quedan.
+- **Quién leyó el expediente de este cliente** abre una lista: quién abrió algo, cuándo, por qué motivo, qué se abrió y cuántas versiones de notas, lo más reciente primero; toque una línea para ver lo que leyó esa persona. Solo la ven las personas con el derecho **Ver quién leyó los expedientes**: el propietario y a quien él se lo dé en la página de roles. La lista nunca dice qué contiene un expediente y no abre ninguno.
+- El administrador de expedientes puede **Exportar el expediente para el cliente**, por ejemplo cuando el cliente lo pide. Indique el motivo: se guarda, y el cliente puede leerlo en la exportación de sus propios datos. El archivo (JSON) contiene los expedientes, cada versión de las notas, los consentimientos y las asignaciones. Deja fuera, y lo dice, si la empresa tiene que guardar un expediente más tiempo y quién lo leyó. Cada exportación figura en la lista de quién leyó.
+- Un archivo exportado, impreso o entregado queda fuera de DesKilo: lo que se cambie o elimine aquí más tarde no cambia esas copias.
+
+<!-- anchor: user.members.client-record-disposal -->
+### Eliminar expedientes de clientes
+
+**Público:** Administrador/a · Propietario
+
+La página es para quien administra los expedientes de clientes, mientras estén activados. La línea «Expedientes que han llegado al final de su política» está en la página de miembros y en la página de privacidad.
+
+Un expediente que ha llegado al final de su política de retención está **vencido**. La página muestra lo que ha vencido hoy, según el día del negocio: de quién es el expediente, su tipo, cuándo se creó, con qué política y versión se conserva, qué se hará con él y desde cuándo está vencido. Nunca muestra lo que dice un expediente. Cuando se borró una membresía, también vencen los expedientes sobre esa persona.
+
+**Qué hace cada acción**
+
+- **Hecho anónimo:** se quitan el contenido y el vínculo con el cliente. De un expediente hecho anónimo quedan su tipo, la política bajo la que se conservaba y el día en que se creó el expediente.
+- **Borrado:** el expediente se quita con todo lo que contiene.
+- **Archivado:** el expediente queda y se puede leer, y ya no cambia.
+
+Hacer anónimo y borrar no se pueden deshacer.
+
+**Pasos**
+
+1. Abrir la página. No hay nada elegido de antemano.
+2. Marcar los expedientes, o elegir todos los que se muestran y pueden irse.
+3. Tocar el botón. La pregunta dice para cada acción cuántos expedientes son. Confirmar.
+4. Leer qué fue de cada expediente: hecho, dejado como está con el motivo, o fallido. Cada expediente se examina de nuevo en ese momento: el que cambió desde entonces, está retenido o ya no está vencido queda como está.
+
+Si la respuesta no llega, la página dice que no conoce el resultado. Preguntar otra vez: es la misma eliminación y nada se hace dos veces.
+
+**Conviene saber**
+
+- Nada se elimina solo. Una eliminación empieza siempre con una persona en esta página.
+- Un día posterior muestra lo que habrá vencido para entonces. Esa vista solo mira hacia delante; desde ella no se puede eliminar nada.
+- Un expediente con una **retención** se muestra y lo dice. No se puede elegir y queda mientras dure la retención.
+- **Por revisar** muestra los expedientes que ninguna política elimina, cada uno con su motivo: no nombra ninguna política, su política está retirada, aún no está en vigor, cambió desde entonces o no fija ningún plazo.
+- Lo que queda tras una eliminación: los consentimientos, la lista de quién abrió un expediente y la constancia de que se eliminó.
+- Lo que no abarca: las copias fuera de DesKilo, como archivos exportados e impresiones, y las copias de seguridad hasta que caduquen.
+- El negocio fija sus plazos y responde de ellos. DesKilo no propone ninguno.
 
 <!-- anchor: user.sessions.roster -->
 ### Lista de asistencia

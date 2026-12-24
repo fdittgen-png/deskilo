@@ -127,6 +127,43 @@ void main() {
     );
   });
 
+  testWidgets('a short way asks for a reason: back changes nothing, a reason goes on and stays with the change', (tester) async {
+    await _open(tester);
+    await _dragToWednesday(tester);
+    final port = _scope(tester).read(sessionChangeSetPortProvider) as InMemorySessionChangeSets;
+    final asked = <DatePlanned>[];
+    port.shortWay = (change) {
+      asked.add(change);
+      return true;
+    };
+    await tester.tap(find.byKey(deskPlannerPublishKey));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('planner-travel-short')), findsOneWidget);
+    expect(find.byKey(const ValueKey('planner-conflict')), findsNothing);
+    final goOn = find.byKey(const ValueKey('planner-travel-go-on'));
+    expect(tester.widget<FilledButton>(goOn).onPressed, isNull, reason: 'a reason is needed');
+    await tester.tap(find.byKey(const ValueKey('planner-travel-back')));
+    await _settle(tester);
+    expect((await _draft(tester))!.changes, hasLength(1), reason: 'the draft waits as it was');
+
+    await tester.tap(find.byKey(deskPlannerPublishKey));
+    await _settle(tester);
+    await tester.enterText(find.byKey(const ValueKey('planner-travel-reason')), 'She comes by bicycle');
+    await _settle(tester);
+    port.shortWay = (change) {
+      asked.add(change);
+      return change.travelReason == null;
+    };
+    await tester.tap(goOn);
+    await _settle(tester);
+    expect(await _draft(tester), isNull, reason: 'published');
+    expect(asked, hasLength(2), reason: 'with its reason the change is asked nothing');
+    final sent = asked.last.withTravelReason('She comes by bicycle');
+    expect((sent.toItem()['change']! as Map)['travel_reason'], 'She comes by bicycle');
+    expect((sent.withBooked(BookedAnswer.move) as DatePlanned).travelReason, 'She comes by bicycle');
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a publication that touches a booked date names it after Publish, kept as it was', (tester) async {
     await _open(tester);
     expect(_block(_thursday, _thu()), findsOneWidget, reason: 'the Demo\'s booked Thursday');

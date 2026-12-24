@@ -137,6 +137,10 @@ void main() {
   test('the tab is offered only with the feature on and one of the record rights', () {
     expect(clientRecordsShown(featureOn: true, held: {WorkspacePermission.readClientRecords}), isTrue);
     expect(clientRecordsShown(featureOn: false, held: {WorkspacePermission.administerClientRecords}), isFalse);
+    expect(clientRecordsShown(featureOn: true, held: {WorkspacePermission.auditClientRecords}), isTrue);
+    expect(clientRecordsShown(featureOn: false, held: {WorkspacePermission.auditClientRecords}), isFalse);
+    expect(clientRecordsReadable({WorkspacePermission.auditClientRecords}), isFalse,
+        reason: 'the right to see who read opens no record');
     expect(clientRecordsShown(featureOn: true, held: {WorkspacePermission.viewFinances, WorkspacePermission.viewRoster}),
         isFalse, reason: 'billing, finances and rosters give no access');
   });

@@ -20,6 +20,7 @@ class DropdownWithNew extends StatefulWidget {
     this.onNew,
     this.fieldKey,
     this.helper,
+    this.help,
     this.dropdownKey,
     this.newKey,
   });
@@ -42,6 +43,9 @@ class DropdownWithNew extends StatefulWidget {
   /// The key of the form's error this field shows.
   final String? fieldKey;
   final String? helper;
+
+  /// A help symbol at the end of the field, for a choice the guide explains on its own.
+  final Widget? help;
   final Key? dropdownKey;
 
   /// The key of the last choice.
@@ -75,6 +79,7 @@ class _DropdownWithNewState extends State<DropdownWithNew> {
       label: widget.label,
       value: widget.value,
       helper: widget.helper,
+      help: widget.help,
       itemKey: (id) => id == _new ? widget.newKey : null,
       items: [...widget.items, if (widget.onNew != null) (_new, widget.newLabel)],
       onChanged: widget.onChanged == null ? null : _choose,

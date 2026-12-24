@@ -26,20 +26,14 @@ import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/app_recorder.dart';
 import '../data/guide_store.dart';
-import '../data/recorder_log_backends.dart';
 import '../data/recorder_store.dart';
 import '../domain/stored_guide.dart';
 import '../export/output_registry.dart';
 import '../guide/guide_replay.dart';
 import '../package/task_output.dart';
+import 'recordings_on_device.dart';
 
 part 'recorder_providers.g.dart';
-
-/// Where recordings are kept on this device: a file per recording, or
-/// the browser's own storage.
-@Riverpod(keepAlive: true)
-RecorderLogBackend recorderLogBackend(Ref ref) =>
-    kIsWeb ? PrefsRecorderLogBackend() : FileRecorderLogBackend();
 
 /// The signed-in account's private recordings; null when signed out.
 /// Kept alive with the recorder that reads it.
@@ -136,10 +130,10 @@ Stream<RecorderStatus> recorderStatus(Ref ref) async* {
   yield* controller.changes;
 }
 
-/// Takes this account's expired recordings away, once after each start of the
-/// app and again when another account signs in, and answers how many went. The
-/// root of the app listens to it: a page that lists the recordings never
-/// deletes. A storage that fails now is asked at the next start.
+/// Takes this account's expired recordings away and answers how many went. The
+/// gate asks for it at the start of the app (recorder_gate.dart): a page that
+/// lists the recordings never deletes. A storage that fails now is asked at the
+/// next start.
 final expiredRecordingsGoneProvider = FutureProvider<int>((ref) async {
   final store = ref.watch(recorderStoreProvider);
   if (store == null) return 0;
@@ -176,16 +170,6 @@ class _AccountSink implements RecordingSink {
     if (store == null) throw StateError('no account to record in');
     return store.begin(header);
   }
-}
-
-/// Whether the recorder was opened in this run. Until it was, the
-/// indicator renders its child and nothing else, and reads nothing.
-@Riverpod(keepAlive: true)
-class RecorderOpened extends _$RecorderOpened {
-  @override
-  bool build() => false;
-
-  void open() => state = true;
 }
 
 /// #1872 — the outputs the workbench offers. Capability-detected by each

@@ -76,5 +76,310 @@
   "erasureStoreAbsences": "Your absences and requests for time away",
   "@erasureStoreAbsences": {
     "description": "an erasure preview: the absences of the person, which go"
+  },
+  "absenceMine": "Time away",
+  "@absenceMine": {
+    "description": "Heading of a person's own absences"
+  },
+  "absenceAt": "Your time away at {business}",
+  "@absenceAt": {
+    "description": "whose business the person is away from",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceNone": "You have not asked for time away.",
+  "@absenceNone": {
+    "description": "no absence to show"
+  },
+  "absenceAsk": "Ask for time away",
+  "@absenceAsk": {
+    "description": "button and title: ask for time away"
+  },
+  "absenceAskLead": "{business} decides. Until there is an answer, nothing changes.",
+  "@absenceAskLead": {
+    "description": "what asking does",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceSend": "Send the request",
+  "@absenceSend": {
+    "description": "sends the request"
+  },
+  "absenceAsked": "Your request was sent. It waits for an answer.",
+  "@absenceAsked": {
+    "description": "after the request was sent"
+  },
+  "absenceReport": "Report that I am away now",
+  "@absenceReport": {
+    "description": "button and title: report an urgent absence"
+  },
+  "absenceReportLead": "You are away from now on, until you say that you are back. {business} sees it at once.",
+  "@absenceReportLead": {
+    "description": "what reporting does",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceReportSend": "Report it",
+  "@absenceReportSend": {
+    "description": "reports the absence"
+  },
+  "absenceReported": "Your absence is reported.",
+  "@absenceReported": {
+    "description": "after the report"
+  },
+  "absenceExtend": "Stay away longer",
+  "@absenceExtend": {
+    "description": "button and title: more days"
+  },
+  "absenceExtendLead": "The approved end stays as it is until there is an answer.",
+  "@absenceExtendLead": {
+    "description": "what asking for more days does"
+  },
+  "absenceExtendOpenLead": "Your absence has no end yet. Say when to look at it again.",
+  "@absenceExtendOpenLead": {
+    "description": "a reported absence: only the day somebody looks again moves"
+  },
+  "absenceExtended": "It is saved.",
+  "@absenceExtended": {
+    "description": "after more days were asked for, or the next look was moved"
+  },
+  "absenceBack": "I am back",
+  "@absenceBack": {
+    "description": "button and title: the person is back"
+  },
+  "absenceBackLead": "The absence ends now. Classes given to somebody else stay with them.",
+  "@absenceBackLead": {
+    "description": "what returning does"
+  },
+  "absenceBackDone": "Welcome back. The absence is over.",
+  "@absenceBackDone": {
+    "description": "after returning"
+  },
+  "absenceWithdraw": "Withdraw",
+  "@absenceWithdraw": {
+    "description": "button and title: take the request back"
+  },
+  "absenceWithdrawLead": "You are no longer away on these days.",
+  "@absenceWithdrawLead": {
+    "description": "what withdrawing does"
+  },
+  "absenceWithdrawn": "It is withdrawn.",
+  "@absenceWithdrawn": {
+    "description": "after withdrawing"
+  },
+  "absenceKindLabel": "Reason",
+  "@absenceKindLabel": {
+    "description": "the choice of the reason"
+  },
+  "absenceKindHelper": "Only you and whoever decides read it.",
+  "@absenceKindHelper": {
+    "description": "who reads the reason"
+  },
+  "absenceKindLeave": "Leave",
+  "@absenceKindLeave": {
+    "description": "a reason"
+  },
+  "absenceKindSick": "Sick",
+  "@absenceKindSick": {
+    "description": "a reason"
+  },
+  "absenceKindOther": "Other",
+  "@absenceKindOther": {
+    "description": "a reason"
+  },
+  "absenceKindMissing": "Choose a reason.",
+  "@absenceKindMissing": {
+    "description": "no reason chosen"
+  },
+  "absenceUntilDay": "Until",
+  "@absenceUntilDay": {
+    "description": "a date field: the new last day, or the day of the next look"
+  },
+  "absenceDayMissing": "Choose a day that is not before the first.",
+  "@absenceDayMissing": {
+    "description": "a date is missing or before the first"
+  },
+  "absencePartDay": "Whole day",
+  "@absencePartDay": {
+    "description": "how much of the day"
+  },
+  "absencePartMorning": "Morning",
+  "@absencePartMorning": {
+    "description": "how much of the day"
+  },
+  "absencePartAfternoon": "Afternoon",
+  "@absencePartAfternoon": {
+    "description": "how much of the day"
+  },
+  "absenceLost": "No answer came. Send it again: it is never saved twice.",
+  "@absenceLost": {
+    "description": "the answer did not arrive"
+  },
+  "absenceStateRequested": "Waiting for an answer",
+  "@absenceStateRequested": {
+    "description": "where a request stands"
+  },
+  "absenceStateApproved": "Approved",
+  "@absenceStateApproved": {
+    "description": "where a request stands"
+  },
+  "absenceStateDeclined": "Declined",
+  "@absenceStateDeclined": {
+    "description": "where a request stands"
+  },
+  "absenceStateUnanswered": "Not answered, so it does not stand",
+  "@absenceStateUnanswered": {
+    "description": "nobody answered in time"
+  },
+  "absenceStateWithdrawn": "Withdrawn",
+  "@absenceStateWithdrawn": {
+    "description": "where a request stands"
+  },
+  "absenceStateInForce": "Reported, no end yet",
+  "@absenceStateInForce": {
+    "description": "reported and running"
+  },
+  "absenceStateEnded": "Over",
+  "@absenceStateEnded": {
+    "description": "an absence that is over"
+  },
+  "absenceAway": "away",
+  "@absenceAway": {
+    "description": "the one word for a person who is not available"
+  },
+  "absenceSince": "Since {when}",
+  "@absenceSince": {
+    "description": "an absence without an end",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceReviewOn": "Next look on {day}",
+  "@absenceReviewOn": {
+    "description": "the day of the next look",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceAlsoAsked": "Also asked for, until {day}: not answered yet",
+  "@absenceAlsoAsked": {
+    "description": "more days asked for beside the approved end",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceWeek": "Who is away this week",
+  "@absenceWeek": {
+    "description": "heading of the people away in a week"
+  },
+  "absenceSpoken": "{person}, {away}: {days}",
+  "@absenceSpoken": {
+    "description": "the days of a person, to a screen reader",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "away": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceSessions": "Sessions concerned",
+  "@absenceSessions": {
+    "description": "heading of the sessions an absence touches"
+  },
+  "absenceSessionsLead": "None of them changes by itself. Decide for each one.",
+  "@absenceSessionsLead": {
+    "description": "an absence changes no session"
+  },
+  "absenceSessionsNone": "No session is concerned.",
+  "@absenceSessionsNone": {
+    "description": "no session is touched"
+  },
+  "absenceOtherTeacher": "Another teacher is there.",
+  "@absenceOtherTeacher": {
+    "description": "another teacher remains"
+  },
+  "absenceNoTeacher": "Nobody is left to teach it.",
+  "@absenceNoTeacher": {
+    "description": "nobody is left to teach"
+  },
+  "absenceBooked": "{count, plural, =0{Nobody booked} one{1 person booked} other{{count} people booked}}",
+  "@absenceBooked": {
+    "description": "how many people are booked",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "absenceReassign": "Give to somebody else",
+  "@absenceReassign": {
+    "description": "an act on an appointment"
+  },
+  "absencePlanner": "Replace, move or call off",
+  "@absencePlanner": {
+    "description": "opens the planner on the day of a class"
+  },
+  "absencePeople": "People booked",
+  "@absencePeople": {
+    "description": "opens the people of a session, where an appointment is moved or called off"
+  },
+  "absenceDecideFirst": "See the sessions concerned",
+  "@absenceDecideFirst": {
+    "description": "whoever decides opens the sessions before the answer"
+  },
+  "absenceOpenTitle": "Sessions without a teacher",
+  "@absenceOpenTitle": {
+    "description": "page title: the sessions without a teacher"
+  },
+  "absenceOpenNone": "Every session has a teacher.",
+  "@absenceOpenNone": {
+    "description": "the list is empty"
+  },
+  "attentionSessionsWithoutTeacher": "{count, plural, one{1 session has no teacher after an absence} other{{count} sessions have no teacher after an absence}}",
+  "@attentionSessionsWithoutTeacher": {
+    "description": "What needs you: one entry for all of them",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "absenceReason": "Reason: {kind}",
+  "@absenceReason": {
+    "description": "the reason, to the person and to whoever decides",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "absencePersonAway": "{person} · away",
+  "@absencePersonAway": {
+    "description": "who is away, in the list of sessions without a teacher",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
   }
 }

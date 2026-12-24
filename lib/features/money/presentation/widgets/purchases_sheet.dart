@@ -2,39 +2,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/i18n/app_format.dart';
-import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/state/keeps_shown_people.dart';
-import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_sheet.dart';
+import '../../../../core/ui/kit/bar_title.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/purchase.dart';
-import '../../domain/purchase_approval_reads.dart';
 import '../../providers/purchase_approval_provider.dart';
 import '../../providers/purchase_providers.dart';
-import '../purchase_order_stock_seam.dart';
-import 'purchase_approval_evidence.dart';
-import 'purchase_bank_lines_section.dart';
-import 'purchase_category_detail.dart';
-import 'purchase_claims.dart';
-import 'purchase_decision_section.dart';
+import 'purchase_detail_view.dart';
 import 'purchase_dialogs.dart';
 import 'purchase_document_list.dart';
-import 'purchase_exchange_rate.dart';
 import 'purchase_labels.dart';
-import 'purchase_line_match_section.dart';
-import 'purchase_link_inbox.dart';
 import 'purchase_payables.dart';
 import 'purchase_receipt_sheet.dart';
-import 'purchase_recurring_offer.dart';
-import 'purchase_status_chips.dart';
 import 'supplier_payables_view.dart';
 
 /// Opens the purchase documents of [workspaceId]. The caller decides when to
@@ -206,31 +192,39 @@ Future<void> _showDetailSheet(
 ) => showAppSheet<void>(
   context: context,
   isScrollControlled: true,
-  builder: (_) => _PurchaseDetailView(
-    workspaceId: workspaceId,
-    purchaseId: purchaseId,
-    canPay: view.canPay,
-    canCapture: view.canCapture,
-    canDecide: view.canDecide,
+  // As high as the window: the list below, with a title and a close button of its own, is covered.
+  builder: (sheet) => Container(
+    height: double.infinity,
+    padding: EdgeInsets.only(top: MediaQueryData.fromView(View.of(sheet)).viewPadding.top),
+    child: PurchaseDetailView(
+      workspaceId: workspaceId,
+      purchaseId: purchaseId,
+      canPay: view.canPay,
+      canCapture: view.canCapture,
+      canDecide: view.canDecide,
+    ),
   ),
 );
 
 /// #2573 — one document, read only, opened from elsewhere (the decision on
 /// the expense request it was filed from): paying, capturing and deciding
-/// stay on the purchases page.
+/// stay on the purchases page. [canDecide] offers the decision as well, on a credit note; [notice] stands above the document.
 Future<void> showPurchaseDetail(
   BuildContext context,
   String workspaceId,
-  String purchaseId,
-) => showAppSheet<void>(
+  String purchaseId, {
+  bool canDecide = false,
+  String? notice,
+}) => showAppSheet<void>(
   context: context,
   isScrollControlled: true,
-  builder: (_) => _PurchaseDetailView(
+  builder: (_) => PurchaseDetailView(
     workspaceId: workspaceId,
     purchaseId: purchaseId,
     canPay: false,
     canCapture: false,
-    canDecide: false,
+    canDecide: canDecide,
+    notice: notice,
   ),
 );
 
@@ -258,17 +252,22 @@ class PurchaseRecord extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final detail = shownPurchaseDetail(ref, workspaceId, purchaseId);
+    final title = detail == null
+        ? const BarTitle.loading()
+        : BarTitle(purchaseTitle(context.l10n, detail), whenCut: purchaseNumberTitle(context.l10n, detail.summary));
     return Scaffold(
       appBar: switch (onClose) {
-        final close? => recordPaneBar(context, title: context.l10n.purchasesTitle, onClose: close, closeKey: const ValueKey('purchase-close')),
-        null => pageBar(context, title: context.l10n.purchasesTitle),
+        final close? => titledRecordPaneBar(context, title: title, onClose: close, closeKey: const ValueKey('purchase-close')),
+        null => titledPageBar(context, title: title),
       },
-      body: _PurchaseDetailView(
+      body: PurchaseDetailView(
         workspaceId: workspaceId,
         purchaseId: purchaseId,
         canPay: held.contains(purchasePayPermission),
         canCapture: held.contains(purchaseManagePermission),
         canDecide: held.contains(purchaseDecidePermission),
+        titled: false,
       ),
     );
   }
@@ -322,152 +321,13 @@ class _ApprovalPurchaseDetailView extends ConsumerWidget {
         ],
       );
     }
-    return _PurchaseDetailView(
+    return PurchaseDetailView(
       workspaceId: workspaceId,
       purchaseId: purchaseId,
       canPay: false,
       canCapture: false,
       canDecide: true,
       approval: result.requireValue,
-    );
-  }
-}
-
-/// One purchase document as the server read it.
-class _PurchaseDetailView extends ConsumerWidget {
-  const _PurchaseDetailView({
-    required this.workspaceId,
-    required this.purchaseId,
-    required this.canPay,
-    required this.canCapture,
-    required this.canDecide,
-    this.approval,
-  });
-
-  final String workspaceId;
-  final String purchaseId;
-  final bool canPay;
-  final bool canCapture;
-  final bool canDecide;
-  final PurchaseApprovalDetail? approval;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final detail = approval?.detail ??
-        ref.watch(purchaseDetailProvider((workspaceId: workspaceId, purchaseId: purchaseId))).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value;
-    if (detail == null) {
-      return SheetShell(
-        title: l10n.purchasesTitle,
-        children: const [LoadingView()],
-      );
-    }
-    final s = detail.summary;
-    final money = appFormatOf(context).moneyIn(s.currency);
-    final supplier = detail.supplierName == null
-        ? l10n.purchasesNoSupplier
-        : '${detail.supplierNumber} · ${detail.supplierName}';
-    return SheetShell(
-      title: purchaseKindLabel(l10n, s.kind),
-      children: [
-        const SizedBox(height: AppSpacing.sm),
-        // #2577 — approval, settlement and qualification, apart.
-        PurchaseStatusChips(workspaceId: workspaceId, detail: detail),
-        if (s.state == PurchaseState.draft &&
-            s.kind != PurchaseKind.memberReceipt)
-          Text(l10n.purchasesDraftNote),
-        if (s.legacy) Text(l10n.purchasesLegacyTag),
-        if (approval case final scoped?) ...[
-          const PurchaseApprovalEvidenceNote(), // #5002
-          ApprovalExchangeRateTile(fx: scoped.fx),
-        ],
-        PurchaseDecisionSection(workspaceId: workspaceId, detail: detail, canCapture: canCapture, canDecide: canDecide, closeOnDecision: approval != null),
-        PurchaseLineMatchSection(workspaceId: workspaceId, bill: s, canCapture: canCapture, canDecide: canDecide), // #4964
-        PurchaseBankLinesSection(workspaceId: workspaceId, purchaseId: purchaseId), // #5201
-        PurchaseRecurringOffer(workspaceId: workspaceId, detail: detail), // #5203 -- this comes back every month
-        // #4173 — the goods put away against this bill's order, each opening its movement.
-        ?ref.watch(purchaseOrderStockSeamProvider)?.goodsOfDocument(context, ref, workspaceId: workspaceId, kind: 'bill', id: purchaseId),
-        const SizedBox(height: AppSpacing.sm),
-        Text(l10n.labelWithValue(l10n.purchasesSupplier, supplier)),
-        if (s.reference.isNotEmpty)
-          Text(l10n.labelWithValue(l10n.purchasesReference, s.reference)),
-        PurchaseCategoryDetail(workspaceId: workspaceId, detail: detail, canCapture: canCapture),
-        if (detail.dueOn != null)
-          Text(
-            l10n.purchasesDueOn(
-              appFormatOf(context).dates(DateShape.date).format(detail.dueOn!),
-            ),
-          ),
-        const SizedBox(height: AppSpacing.lg),
-        Text(l10n.purchasesLines, style: theme.textTheme.titleSmall),
-        for (final line in detail.lines)
-          ListTile(
-            key: ValueKey('purchase-line-${line.lineNo}'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(line.description),
-            subtitle: Text(
-              [
-                if (line.taxStated)
-                  money.formatMinor(line.taxCents!)
-                else
-                  l10n.purchasesTaxNotStated,
-                // #2573 — what it is for and where its cost belongs.
-                purchasePurposeLabel(l10n, line.purpose),
-                if (line.placeName.isNotEmpty) line.placeName,
-              ].join(' · '),
-            ),
-            trailing: Text(money.formatMinor(line.grossCents)),
-          ),
-        Text(
-          l10n.labelWithValue(l10n.purchasesTotal, money.formatMinor(detail.grossCents)),
-          key: const ValueKey('purchase-total'),
-        ),
-        // Another currency than the space's: the rate the books read it at.
-        if (approval == null)
-          PurchaseExchangeRateTile(
-            workspaceId: workspaceId,
-            summary: s,
-            canEdit: canCapture || canDecide,
-          ),
-        if (detail.taxPartial && detail.lines.any((l) => l.taxStated))
-          Text(l10n.purchasesTaxPartial),
-        if (detail.obligations.isNotEmpty)
-          PurchaseClaimsSection(
-            workspaceId: workspaceId,
-            claims: detail.obligations,
-            canPay: canPay,
-            canRelease: canDecide,
-          ),
-        // #2573 — a received supplier invoice as its evidence.
-        if (canCapture &&
-            s.state != PurchaseState.rejected &&
-            s.state != PurchaseState.cancelled)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton.icon(
-              key: const ValueKey('purchase-link-inbox'),
-              onPressed: () =>
-                  showLinkInboxDialog(context, workspaceId, detail),
-              icon: const Icon(Icons.link),
-              label: Text(l10n.purchaseLinkInbox),
-            ),
-          ),
-        if (detail.sources.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.lg),
-          Text(l10n.purchasesEvidence, style: theme.textTheme.titleSmall),
-          for (final src in detail.sources)
-            ListTile(
-              key: ValueKey('purchase-source-${src.id}'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(
-                src.fromInbox
-                    ? l10n.purchasesSourceInbox(src.reference)
-                    : l10n.purchasesSourceExpense,
-              ),
-            ),
-        ],
-      ],
     );
   }
 }

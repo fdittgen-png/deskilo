@@ -24,6 +24,17 @@ class PurchaseCommands {
     return _repository.saveDraft(workspaceId, requestId, draft);
   }
 
+  /// Saves [draft], a credit note of a supplier for its bill, as a draft under [requestId] (the same id retries the same
+  /// save). Null, nothing sent, when it takes nothing back.
+  Future<String?> saveCreditNote(String workspaceId, String requestId, SupplierCreditNoteDraft draft) async =>
+      draft.grossCents <= 0 ? null : _repository.saveDraft(workspaceId, requestId, draft);
+
+  /// Applies the credit note [noteId] just saved by [saveCreditNote] to its bill under [requestId] (the same id retries the
+  /// same step). A refusal propagates.
+  Future<PurchaseState> applySavedCreditNote(String workspaceId, String noteId, String requestId) =>
+      // a draft that was only saved once is at its first revision
+      _repository.applyCreditNote(workspaceId, noteId, 1, requestId);
+
   /// Files the draft bill [change] names under its new category, and changes nothing else, under [requestId] (the same
   /// id retries the same change). Returns the bill's next revision and category; null, nothing sent, for a document
   /// that is not a draft bill. A refusal (a stale revision, a category the business does not offer, no right)
@@ -110,6 +121,31 @@ class PurchaseCommands {
       return null;
     }
     return _repository.recordReimbursement(workspaceId, command);
+  }
+
+  /// Settles [amountCents] of [claim] with [credit], which its supplier owes. Null, nothing sent, when the bill is not to be
+  /// paid, the credit is not its supplier's in its currency, or the amount is more than either has left. A refusal propagates.
+  Future<PurchaseObligation?> useCredit(
+    String workspaceId,
+    PurchaseObligation claim,
+    SupplierCredit credit, {
+    required int amountCents,
+    required String requestId,
+  }) async {
+    final fits = usableSupplierCredits([credit], supplierId: claim.creditorId, currency: claim.currency).isNotEmpty;
+    if (!claim.payable || !fits || amountCents <= 0 || amountCents > claim.remainingCents || amountCents > credit.leftCents) {
+      return null;
+    }
+    return _repository.useSupplierCredit(
+      workspaceId,
+      SupplierCreditCommand(
+        creditId: credit.creditId!,
+        obligationId: claim.id,
+        revision: claim.revision,
+        amountCents: amountCents,
+        requestId: requestId,
+      ),
+    );
   }
 
   /// Reverses one recorded payment of [claim] for [reason].

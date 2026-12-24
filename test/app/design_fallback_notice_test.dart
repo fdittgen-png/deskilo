@@ -58,11 +58,11 @@ final _invoice = Invoice(
 );
 
 /// Pumps the app with the notice host over one page, for a business that
-/// designed [template]; [mayDesign] holds the right. Returns the page.
+/// designed [template]; the person holds [rights]. Returns the page.
 Future<(BuildContext, WidgetRef)> _pump(
   WidgetTester tester,
   InvoicePdfTemplate template, {
-  bool mayDesign = true,
+  Set<WorkspacePermission> rights = const {WorkspacePermission.designDocuments},
   bool designer = true,
 }) async {
   late (BuildContext, WidgetRef) page;
@@ -85,7 +85,7 @@ Future<(BuildContext, WidgetRef)> _pump(
         WorkspaceFeature.invoicePdfTemplate, WorkspaceFeature.reportLayouts,
         if (designer) WorkspaceFeature.reportDesigner,
       }),
-      myPermissionsProvider.overrideWithValue({if (mayDesign) WorkspacePermission.designDocuments}),
+      myPermissionsProvider.overrideWithValue(rights),
       invoicePdfTemplateProvider.overrideWith((ref) async => template),
     ],
     child: MaterialApp.router(
@@ -152,9 +152,14 @@ void main() {
   });
 
   testWidgets('who may not design is told the fact, without a button', (tester) async {
-    for (final (mayDesign, designer) in [(false, true), (true, false)]) {
+    for (final (rights, designer) in const [
+      (<WorkspacePermission>{}, true),
+      // Keeps the links of the document library, and could not save a design.
+      ({WorkspacePermission.manageDocuments}, true),
+      ({WorkspacePermission.designDocuments}, false),
+    ]) {
       final (_, ref) = await _pump(tester, const InvoicePdfTemplate(layouts: {'agreement': _broken}),
-          mayDesign: mayDesign, designer: designer);
+          rights: rights, designer: designer);
       await _make(tester, () => _letter(ref, _broken));
       expect(business, findsOneWidget);
       expect(own, findsNothing);

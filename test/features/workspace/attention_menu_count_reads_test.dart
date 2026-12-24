@@ -24,6 +24,7 @@ import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
 import 'package:deskilo/features/money/providers/finance_overview_provider.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
+import 'package:deskilo/features/sessions/providers/member_absence_providers.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/attention.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -183,6 +184,9 @@ final class _Reads extends ProviderObserver {
     final provider = context.provider;
     // Has no name: it only sorts the rentals, which are counted themselves.
     if (provider == customersWithRentalsDueProvider) return;
+    // Has no name either: it only picks from the absences, which are counted
+    // themselves.
+    if (provider.from == sessionsWithoutTeacherProvider) return;
     final name = provider.name ?? '${provider.from ?? provider}';
     if (_composed.contains(name) || newValue is AsyncValue<List<List<Attention>>>) {
       return;
@@ -293,7 +297,7 @@ Future<ProviderContainer> _menu(
 
 void main() {
   testWidgets('one matched bank line: no bill, no setup status, at most one '
-      'finance overview and at most twelve reads in all', (tester) async {
+      'finance overview and at most thirteen reads in all', (tester) async {
     final money = _Money();
     final setup = _Setup(finished: true);
     var finances = 0;
@@ -344,7 +348,9 @@ void main() {
     expect(setup.asked, 0);
     expect(finances, lessThanOrEqualTo(1));
     expect(reads.byName, contains('eventsProvider'), reason: 'it did read');
-    expect(reads.total, lessThanOrEqualTo(12), reason: '${reads.byName}');
+    // Twelve, and one for the absences: one is approved as an event, and may
+    // leave a session without a teacher.
+    expect(reads.total, lessThanOrEqualTo(13), reason: '${reads.byName}');
     container.dispose();
   });
 

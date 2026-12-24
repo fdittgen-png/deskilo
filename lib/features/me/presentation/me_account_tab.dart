@@ -15,7 +15,7 @@ import '../../profile/presentation/screens/settings_screen.dart';
 import '../../profile/presentation/widgets/settings_section_header.dart';
 import '../providers/personal_shell_providers.dart';
 import 'blocked_people_card.dart';
-import 'business_sees_card.dart';
+import 'known_businesses_list.dart';
 import 'linked_visibility_card.dart';
 import 'me_calendar_entry.dart';
 import 'me_functions_card.dart';
@@ -115,7 +115,7 @@ class _MeAccountTabState extends ConsumerState<MeAccountTab> {
         else
           const VisibilityCard(),
         const LinkedVisibilityCard(),
-        const BusinessSeesCard(),
+        const KnownBusinessesList(),
         const BlockedPeopleCard(),
         _Door('me-privacy', Icons.shield_outlined,
             l10n.privacyTitle, '/privacy'),

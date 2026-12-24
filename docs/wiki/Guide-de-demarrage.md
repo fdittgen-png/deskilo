@@ -2057,6 +2057,8 @@ Avant d'enregistrer, le designer imprime à l'essai chaque modèle que vous avez
 
 Deux faits vous évitent les surprises. La norme de courrier imprime le destinataire dans la fenêtre à droite pour un espace français et à gauche pour un espace allemand, sauf si vous la modifiez. Et une conception qui ne s'affiche pas ne bloque jamais un document : la mise en page intégrée prend le relais. Si c'était votre propre mise en page, l'application vous le dit ; le journal de l'écran [Développeur](https://fdittgen-png.github.io/deskilo/#/developer) donne la raison et l'endroit dans la mise en page.
 
+**Qui peut concevoir.** Le propriétaire, et toute personne qui a le droit **Concevoir les documents** sur la page [Rôles](https://fdittgen-png.github.io/deskilo/#/roles). Ce droit comprend les images : qui l'a ajoute des images à la bibliothèque et les remplace. **Gérer la bibliothèque de documents** est un autre droit : il concerne les liens de la bibliothèque de documents et n'ouvre pas l'éditeur de rapports.
+
 > **Attention** Les termes d'une conception ne sont pas un conseil juridique. L'apparence et la traduction ne suffisent pas à établir la conformité légale ni à satisfaire une obligation de facturation électronique. Ce qu'une facture doit mentionner se décide sous [Votre identité légale](Guide-utilisateur#votre-identité-légale), et se confirme avec votre expert-comptable.
 
 **Voir aussi:** [L'éditeur de rapports](Guide-utilisateur#léditeur-de-rapports) · [Modèles prêts à l'emploi](Guide-utilisateur#modèles-prêts-à-lemploi) · [Une conception par langue](Guide-utilisateur#une-maquette-par-langue)

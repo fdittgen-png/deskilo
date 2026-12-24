@@ -54,6 +54,9 @@ class QuoteTotals {
   /// The VAT per rate and category; empty when the server named none.
   final List<InvoiceVatTotal> vatTotals;
 
+  /// Whether there is VAT in the total: not for a business that charges none, nor where the server named none.
+  bool get hasVat => vatTotals.any((t) => t.vatCents != 0);
+
   /// The total without its VAT.
   int get netCents => vatTotals.fold(totalCents, (left, t) => left - t.vatCents);
 }
@@ -80,6 +83,7 @@ class QuoteRevision {
     this.paymentTermProfileId,
     this.header = const QuoteHeader(),
     this.taxPlaceWarning = false,
+    this.missing = const [],
   });
 
   factory QuoteRevision.fromJson(JsonReader r) {
@@ -113,8 +117,12 @@ class QuoteRevision {
     paymentTermProfileId: r.stringOrNull('payment_term_profile_id'),
     header: QuoteHeader.fromJson(r.raw('header')),
     taxPlaceWarning: r.isTrue('tax_place_warning'),
+    missing: r.strings('missing'),
   );
   }
+
+  /// What an unfinished draft lacks, by the server's names (`line_1_unit_price`); the places follow [lines].
+  final List<String> missing;
 
   final int revision;
 
@@ -316,6 +324,7 @@ class QuoteSaved {
     required this.quoteId,
     required this.revision,
     required this.version,
+    this.missing = const [],
   });
 
   factory QuoteSaved.fromJson(Object? json) {
@@ -324,8 +333,12 @@ class QuoteSaved {
       quoteId: r.string('quote_id'),
       revision: r.integer('revision'),
       version: r.integer('version'),
+      missing: r.strings('missing'),
     );
   }
+
+  /// What the saved draft still lacks, by the server's names.
+  final List<String> missing;
 
   final String quoteId;
   final int revision;

@@ -47,7 +47,7 @@ const Map<String, Set<WorkspaceFeature>> setupStepTakesIn = {
     _F.memberEnvironments,
   },
   // The validation rules the approvals page shows and opens.
-  'approvals': {_F.validationScopes, _F.validationChain, _F.deletionRequests},
+  'approvals': {_F.validationScopes, _F.validationChain, _F.deletionRequests, _F.memberAbsences},
   // The questions the identity form asks.
   'new_members': {_F.customFields},
   'notifications': {_F.memberNotifications, _F.pushNotifications},

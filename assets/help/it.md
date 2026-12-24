@@ -399,6 +399,24 @@ Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i 
 
 **Vedi anche:** [Tenere in ordine i propri spazi](help:user.me.organise)
 
+### Assenze
+
+**Destinatari:** Membro
+
+**Passaggi**
+
+1. In **Io**, apra il **Calendario** e tocchi **Assenze** in alto. Chi tiene lezioni trova lo stesso nella settimana della pagina delle presenze.
+2. Tocchi **Chiedere un’assenza**, scelga i giorni, o la mattina o il pomeriggio di un giorno, e un motivo. Invii la richiesta.
+3. Se ora non può venire, tocchi **Segnalare che sono assente da ora**. Vale subito e non ha fine finché non tocca **Sono tornato**.
+4. Legga a che punto è ogni richiesta. **Prolungare l’assenza** chiede altri giorni, **Ritirare** annulla ciò che non è iniziato.
+
+**Da sapere**
+
+- Una richiesta senza risposta non è approvata. La pagina lo dice.
+- Il motivo lo leggono solo lei e chi decide. Le altre persone che pianificano vedono la parola «assente».
+- Un’assenza non cambia nessuna lezione da sola. Chi pianifica trova le sessioni senza insegnante tra ciò che lo attende e apre l’elenco da lì.
+- Chi decide si imposta nelle approvazioni, alla voce **Assenza di un membro**.
+
 ### I miei compensi
 
 **Destinatari:** Membro
@@ -2197,22 +2215,32 @@ Vuole decidere, voce per voce, chi vede il suo nome, la sua biografia, i suoi re
 
 **Vedi anche:** [Profilo pubblico](help:user.privacy.public-profile) · [Chi può vedere i miei dati](help:user.privacy.visibility)
 
-### Cosa vede un'attività a cui si unisce
+### Vedere quali attività mi conoscono
 
 **Destinatari:** Tutti
 
-Vuole sapere cosa apprende di lei un'attività quando chiede di unirsi e una volta socio.
+Vuole sapere quali attività la conoscono, a quale titolo e da quando, e quali parti del suo profilo arrivano loro.
 
 **Passaggi**
 
 1. Apra [Io](app:/me?tab=me) e scorra fino a **Privacy**.
-2. Tocchi **Cosa vede un'attività a cui si unisce**.
+2. Vada a **Attività che mi conoscono**. Ogni attività vi compare una volta, con ciò che lei è per essa: **Membro**, **Richiesta di adesione**, **Professionista**, **Accesso alle fatture** o **Ospite di un corso**.
+3. Tocchi un'attività. **Come la conosce** indica i giorni di ogni titolo, **Che cosa le arriva dal suo profilo** le parti che può leggere.
+4. Termini ciò che dipende da lei: **Lascia questo posto** per un'adesione, **Termina questo accesso** per un accesso alle fatture, **Togli** per una parte per cui ha scelto l'attività. La domanda indica i posti che ha prenotato lì e le fatture aperte, o dice che non si conoscono. Se insegna lì, lasciando il posto termina anche il collegamento con la sua scheda di insegnante, che resta presso l'attività. Confermi.
 
 **Da sapere**
 
+- Ciò che è terminato resta nell'elenco, con il giorno in cui è terminato. Se l'attività non ha registrato il giorno, l'elenco lo dice.
+- Le parti seguono le sue scelte in **Chi mi vede**: ne cambi una, e l'elenco cambia con essa.
+- L'elenco riguarda questa installazione. Una prenotazione fatta come ospite senza accedere non vi compare, e le altre installazioni che ha collegato rispondono per sé.
 - Quando chiede di unirsi, l'attività vede il suo nome e la sua foto. Il suo indirizzo e-mail non accompagna la richiesta.
 - Una volta socio, tutti nello spazio vedono il suo nome e la sua foto. Il suo numero WhatsApp, il suo stato e quando è stato presente l'ultima volta seguono le sue scelte in **Chi mi vede**.
 - Gli amministratori che le fatturano o tengono il registro dei soci vedono ciò che serve per fatturarle: nome, società, indirizzo, telefono, e-mail, partita IVA, identificativo legale e lingua preferita. Il suo compleanno, se lo ha indicato, lo vede solo chi tiene il registro dei soci.
+- Terminare qualcosa non annulla né prenotazioni né fatture. Termina solo in questa attività: il suo account e gli altri titoli restano.
+- Una collaborazione la termina l'attività, non lei, ed è l'attività a rispondere a una richiesta di adesione. Il proprietario cede l'attività prima di uscire.
+- Tre cose sono distinte: un accesso che termina qui finisce subito; una richiesta a un'attività di un'altra installazione è in viaggio finché questa non risponde; e l'attività conserva le fatture e i documenti che ha il dovere di conservare.
+- Le attività di cui fa parte vedono sempre il suo nome e la sua foto. La scelta in **Nome e foto** vale per tutti gli altri.
+- **I miei orari occupati** riguarda un’attività in cui insegna. La scelga e saprà quando è occupato in un’altra attività di questo server: l’inizio e la fine, nient’altro. Non propone allora alcun appuntamento e non sposta alcuna lezione in quegli orari. A un’attività di un altro server si risponde «non noto», mai «libero». Lo disattivi e da quel momento non si comunica più nulla.
 
 **Vedi anche:** [Scegliere chi mi vede](help:user.privacy.audiences)
 
@@ -2798,6 +2826,7 @@ Ha comprato qualcosa per lo spazio, o un fornitore ha mandato una fattura, e vuo
    - **Ho pagato io**: si apre il modulo della spesa. Una volta approvata, lo spazio Le deve l'importo.
    - **Non ancora pagato**: una fattura fornitore che lo spazio deve ancora pagare.
    - **Lo spazio ha già pagato**: registri la fattura. Una volta approvata, registri il suo pagamento da **Da pagare**.
+   - **Nota di credito di un fornitore**: il fornitore storna una parte di una fattura. Veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
 4. Compili il modulo che si apre e lo salvi.
 
 **Da sapere**
@@ -2831,10 +2860,43 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 - Se nessun altro può decidere, decide Lei: il pulsante dice **Approva (Lei è l'unica persona che può farlo)**. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. La decisione resta nella pagina della fattura, sotto **Deciso dall'unica persona che poteva**, e negli eventi. Appena una seconda persona può decidere, la Sua prossima fattura la aspetta.
 - Su un lato di prova che non è mai stato reale, il proprietario approva e paga da solo la propria fattura, anche se un'altra persona potrebbe farlo. La pagina dice chi deciderebbe sul lato reale: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
 - **Consentirselo fino a un importo**, su una fattura in attesa, apre l'impostazione **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Al di sotto Lei decide sulle proprie fatture, note di credito e rimborsi, se ne ha il diritto. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona, a meno che Lei sia l'unica.
-- Ogni documento mostra separatamente la sua approvazione, il suo saldo (**Non pagato**, **Saldato in parte**, **Saldato**, **Nulla di dovuto**) e il suo stato contabile.
+- Una parola dice a che punto è la fattura, sulla sua pagina e nella lista: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state).
+- Una fattura che addebita più della merce accettata è **In sospeso** una volta approvata. Quando il fornitore la corregge, tocchi **Registra la nota di credito** nella sua pagina: veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
 - Registrare una fattura richiede **Registrare le fatture dei fornitori**. Deciderla richiede **Approvare le spese**.
 
 **Vedi anche:** [Ciò che lo spazio deve: Da pagare](help:user.money.purchases.to-pay) · [Saldi dei fornitori](help:user.money.suppliers.balance)
+
+### A che punto è una fattura fornitore
+
+**Destinatari:** Amministratore · Proprietario
+
+Vuole vedere a colpo d'occhio che cosa attende una fattura fornitore e fare il passo successivo.
+
+**Passaggi**
+
+1. Apra [Acquisti](app:/money/purchases) e tocchi **Acquisti**. La colonna **Stato** dice a che punto è ogni fattura; su un telefono lo stato è sulla scheda della fattura.
+2. Tocchi la fattura. La prima riga della sua pagina dice lo stesso stato, con il passo successivo sotto.
+3. Faccia ciò che lo stato richiede, come indica la tabella.
+
+| Stato | Che cosa significa | Che cosa fare |
+|---|---|---|
+| **Bozza** | La fattura non è ancora stata inviata. | Tocchi **Modifica** per correggerla, poi **Invia all'approvazione**. |
+| **In attesa di approvazione** | Decide un'altra persona. La pagina nomina chi può. | Chi può tocca **Approva** o **Rifiuta**. |
+| **In sospeso** | La fattura differisce dalla merce accettata, e nulla viene pagato finché Lei non decide. | Tocchi il pulsante che inizia con **Sbloccare e dovere** e indichi il motivo: è poi dovuto l'intero importo. Oppure tocchi **Registra la nota di credito**. |
+| **Da pagare** | Legge quanto resta e quando scade. | Tocchi **Registra pagamento**. |
+| **Pagata** | Non resta nulla. Legge il giorno dell'ultimo pagamento. | Nulla. |
+| **Saldata con nota di credito** | Non resta nulla, e una nota di credito ha saldato il resto. | Nulla. Ciò che il fornitore Le deve ancora può pagare la sua prossima fattura. |
+
+**Quando il fornitore Le deve denaro.** Una nota di credito può riprendere più di quanto restava della sua fattura. La prossima fattura di quel fornitore nello stato **Da pagare** lo dice, per esempio «Atelier Plume Le deve 97,59 €». Tocchi **Usarlo per questa fattura**, controlli l'importo e confermi. La pagina dice quanto resta poi da pagare e quanto il fornitore Le deve ancora.
+
+**Da sapere**
+
+- Nulla viene saldato prima della Sua conferma, e può usare anche solo una parte del credito. Di più crediti viene proposto prima il più vecchio, uno alla volta. Un credito paga fatture nella propria valuta.
+- Una fattura pagata in parte resta **Da pagare** e dice quanto resta.
+- Un credito usato per errore si riprende come un pagamento, con **Storna**.
+- Sbloccare una fattura richiede **Approvare le spese**, registrare una nota di credito **Registrare le fatture dei fornitori**, e pagare o usare un credito **Registrare i pagamenti ai soci**.
+
+**Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills) · [Ciò che lo spazio deve: Da pagare](help:user.money.purchases.to-pay)
 
 ### Compilare una fattura fornitore
 
@@ -2912,8 +2974,32 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 - La pagina dell’ordine mostra ogni articolo una volta: quanto è ordinato, ricevuto, rifiutato e a magazzino, il prezzo e il totale senza IVA. Tocchi la quantità a magazzino per vedere dove è andata la merce.
 - Una bozza non ha ancora un numero. Indica il giorno in cui è stata iniziata, le righe e il totale, per distinguere due bozze.
 - Quando della merce è stata accettata e nessuna fattura nomina l’ordine, **Registrare la fattura del fornitore** apre la fattura con il fornitore e l’ordine scelti.
+- Il fornitore ha fatturato merce rifiutata? Una volta approvata quella fattura, l’ordine mostra **Registra la nota di credito**: veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
 
 **Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills)
+
+### Registrare la nota di credito di un fornitore
+
+**Destinatari:** Amministratore · Proprietario
+
+Un fornitore storna una parte di una fattura, per esempio per merce che Lei ha rifiutato, e Lei vuole che il dovuto sia di nuovo giusto.
+
+**Passaggi**
+
+1. Cominci da dove si trova. Nella pagina di una fattura bloccata, o dell'ordine la cui merce rifiutata è stata fatturata, tocchi **Registra la nota di credito**. Per ogni altra fattura approvata, tocchi **Aggiungi acquisto / spesa** in **Acquisti**, scelga **Nota di credito di un fornitore**, poi il **Fornitore** e la fattura sotto **Quale fattura corregge?**.
+2. Inserisca il **Numero della nota di credito** e controlli la **Data della nota di credito**: entrambi sono sul documento.
+3. Confronti **Che cosa viene stornato** con il documento. La merce fatturata ma non accettata è già compilata; ogni altra riga parte da niente. Corregga la **Quantità stornata** oppure, su una riga senza quantità, l'**Importo stornato, IVA inclusa**.
+4. Legga l'ultima riga. Dice quanto resterà da pagare sulla fattura, o quanto il fornitore Le dovrà.
+5. Tocchi **Salva e applica**. La nota di credito conta subito e si apre la sua pagina. Per applicarla più tardi, tocchi **Salva bozza**.
+
+**Da sapere**
+
+- **Non può applicarla Lei?** Allora c'è solo **Salva bozza**, e il modulo dice chi può applicarla. Quella persona apre la bozza in **Acquisti** e tocca **Applica alla sua fattura**. Registrarla richiede **Registrare le fatture dei fornitori**, applicarla richiede **Approvare le spese**.
+- **Una fattura bloccata** si sblocca da sola appena ciò che addebita ancora corrisponde alla merce accettata.
+- **Una fattura pagata** resta pagata: il fornitore Le deve ciò che la nota di credito storna. Quando arriva il denaro, scelga la nota di credito su quel movimento: veda [Assegnare i movimenti bancari](help:user.money.bank.lines).
+- **La fattura e le sue note di credito si nominano a vicenda.** La fattura le elenca sotto **Note di credito di questa fattura**, ciascuna come **Applicata**, **Non ancora applicata** o **Ritirata**; la nota di credito nomina la fattura che corregge. Ne tocchi una per aprirla. Finché una bozza storna già tutta la merce rifiutata, l'ordine mostra invece **Apri la bozza della nota di credito**.
+
+**Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills) · [Registrare una consegna](help:user.money.purchases.delivery)
 
 ### La categoria di una fattura fornitore
 
@@ -2948,14 +3034,14 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 2. Legga **Dovuto ai fornitori** per le fatture approvate e **Dovuto ai soci** per i rimborsi delle ricevute approvate.
 3. Tocchi **Registra pagamento** su una riga. Inserisca l'**Importo pagato**, la data (**Pagato il**), il **Metodo** e, se vuole, un **Riferimento (facoltativo)**.
 4. Per un socio che deve anche denaro allo spazio, tocchi invece **Compensa con una fattura**. Scelga la **Fattura**: il credito salda quella fattura aperta invece di essere pagato.
-5. Per applicare una nota di credito del fornitore, tocchi **Applica alla sua fattura** sulla nota di credito.
+5. Per applicare una nota di credito del fornitore, tocchi **Applica alla sua fattura** sulla nota di credito. Per inserirne una, veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
 
 **Da sapere**
 
 - Registri solo il denaro effettivamente pagato. Il pagamento è dichiarato da Lei; la banca non lo conferma.
 - Un pagamento errato non viene mai cancellato. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato.
 - Una compensazione mantiene le vendite e l'IVA della fattura; ne spiega solo il pagamento.
-- Una nota di credito si applica a una fattura approvata dello stesso fornitore che deve ancora almeno quell'importo. La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.
+- Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche in sospeso o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state). La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.
 - Nelle impostazioni dello spazio, **Pagamenti registrati da una seconda persona a partire da (unità monetarie)** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
 - Registrare un pagamento richiede **Registrare i pagamenti ai soci**; una compensazione richiede **Emettere fatture e riconciliare pagamenti**.
 
@@ -3296,7 +3382,7 @@ Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatt
 - Il vecchio testo di contatto di un fornitore può diventare il suo primo contatto con **Fare un contatto dal vecchio testo di contatto**.
 - I ruoli sono Ordini, Fatture e pagamenti, Consegna, Contabilità e Altro finché non si tiene un elenco proprio.
 - Una nuova fattura del fornitore propone la sua scadenza: la data della fattura (o oggi) più i giorni di scadenza. L’ordine e la sua e-mail nominano il contatto di acquisto preferito.
-- L'associazione di un articolo del fornitore a un articolo (**Magazzino → Articoli → Modifica gli articoli del fornitore**) porta anche ciò che serve a un acquisto, tutto facoltativo: una **Descrizione di acquisto**, il **Prezzo netto per unità di acquisto** con la **Valuta del prezzo**, la **Quantità minima d'ordine** (un multiplo del **Multiplo d'ordine**) e i **Tempi di consegna in giorni**. Quando sceglie quell'articolo in un ordine al fornitore, una riga vuota parte da questi valori: la descrizione, l'unità, la quantità portata al minimo e al multiplo, il prezzo e, dai tempi di consegna, il giorno atteso (il più lungo delle righe, altrimenti quello del fornitore). Ciò che ha digitato resta, e l'ordine conserva ciò con cui è partito: una modifica successiva dell'articolo non lo riscrive mai. Un prezzo in una valuta diversa da quella dell'ordine è mostrato sotto il campo e non viene applicato.
+- L'associazione di un articolo del fornitore a un articolo (**Magazzino → Articoli → Modifica gli articoli del fornitore**) porta anche ciò che serve a un acquisto, tutto facoltativo: una **Descrizione di acquisto**, il **Prezzo senza IVA** di un'unità di acquisto, la **Quantità minima d'ordine** (un multiplo del **Multiplo d'ordine**) e i **Tempi di consegna in giorni**. Quando sceglie quell'articolo in un ordine al fornitore, una riga vuota parte da questi valori: la descrizione, l'unità, la quantità portata al minimo e al multiplo, il prezzo e, dai tempi di consegna, il giorno atteso (il più lungo delle righe, altrimenti quello del fornitore). Ciò che ha digitato resta, e l'ordine conserva ciò con cui è partito: una modifica successiva dell'articolo non lo riscrive mai. Un prezzo in una valuta diversa da quella dell'ordine è mostrato sotto il campo e non viene applicato.
 
 ### Saldi dei fornitori
 
@@ -3374,7 +3460,7 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 
 1. Apra **Fatture**, tocchi **Nuova** e scelga **Fattura per beni o servizi**. L’altra scelta, **Fattura del mese di un membro**, vale per un mese di prenotazioni e servizi; se la sua azienda può usarne una sola, si apre subito.
 2. Scelga il **cliente**. L'elenco mostra prima i clienti da fatturare, poi i membri; da otto nomi in su può cercare per nome o città. **Nuovo cliente**, l'ultima riga, ne aggiunge uno e torna con quello già scelto. Nome, indirizzo e partita IVA compaiono poi sotto il campo e di nuovo sulla fattura verificata; **Modifica** apre la scheda da cui provengono. Indichi poi la data della prestazione e la scadenza.
-3. Aggiunga le righe: una descrizione, una quantità, un'unità e un prezzo. Scegliere un articolo dal catalogo è facoltativo; una prestazione occasionale si scrive a parole. Un articolo porta il suo prezzo, **Il prezzo include l’imposta** e la sua aliquota. Sotto il prezzo è indicata l’origine: **Prezzo negoziato** con questo cliente o **Prezzo di listino**.
+3. Aggiunga le righe: una descrizione, una quantità, un'unità e un prezzo. Scegliere un articolo dal catalogo è facoltativo; una prestazione occasionale si scrive a parole. Un articolo porta il suo prezzo, **Il prezzo include l’imposta** e la sua aliquota. Sotto il prezzo è indicata l’origine: **Prezzo negoziato** con questo cliente o **Prezzo di listino**. Le righe formano la stessa tabella che in [un preventivo](help:user.money.quotes): il tasto Invio nel prezzo unitario dell'ultima riga inizia la successiva.
 4. Scelga **Verificare la fattura**. L'anteprima mostra importi e imposta esattamente come saranno emessi, oppure ciò che manca ancora.
 5. Scelga **Emettere la fattura** per confermare. La fattura viene numerata, conservata così come emessa e aperta.
 
@@ -3383,7 +3469,7 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 - Un altro cliente o un’altra data della prestazione porta il prezzo che vale per loro. Un prezzo digitato resta, come il prezzo di una bozza salvata. Se un prezzo non è stato letto, è detto sotto il prezzo.
 - L’aliquota IVA mostra sempre la sua cifra e l’origine: l’articolo, il servizio o l’aliquota abituale dell’azienda. Un’azienda che non applica l’IVA non vede alcuna aliquota, solo il motivo in vigore.
 - L’elenco **Unità** contiene le unità della sua azienda e, insieme, ora, giorno, settimana, mese, anno e forfait. Una nuova riga parte dal pezzo.
-- Il prezzo concordato con un cliente è letto se l’azienda usa preventivi o ordini; altrimenti la riga prende il prezzo di listino.
+- Il prezzo concordato con un cliente vale anche su una fattura, anche se l’azienda non usa né preventivi né ordini. Se il prezzo non può essere letto, un prezzo digitato resta, e la riga dice **Impossibile leggere il prezzo configurato. Riprovare.**; nessun altro prezzo prende il suo posto.
 - Lo stesso campo cliente si trova su un preventivo e su un ordine. Un **Cliente senza nome** non ha ancora un nome: lo scelga e si apre la sua scheda, dove può inserirlo.
 - La fattura non ha un mese di fatturazione: una seconda fattura distinta dello stesso cliente nello stesso mese è una fattura a sé, e la fattura mensile, se c'è, resta intatta.
 - Importi e imposta li calcola sempre il server, mai presi dalla schermata; il prezzo è nella valuta dell'attività.
@@ -3493,6 +3579,10 @@ Aprire **Vendite e incassi** e poi **Preventivi**. Qui si fa un'offerta a un cli
 
 Scegliere **Nuovo preventivo**, il cliente, le date e aggiungere le righe. **Salva bozza** la conserva; **Invia** congela quella revisione, prende il riferimento successivo della serie dei preventivi e calcola gli importi in base alle impostazioni fiscali proprie. Una bozza non mostra importi: esistono solo dopo l'invio. Un preventivo inviato non cambia mai: **Modifica** crea un'altra revisione e **Annulla il preventivo** lo ritira. Un'offerta oltre la sua data risulta scaduta. Un preventivo non fattura, non registra e non incassa nulla; la fatturazione di uno accettato viene dopo.
 
+**Le righe formano una tabella.** Su un computer o un tablet ogni riga sta su una linea: **Descrizione**, **Quantità**, **Unità**, **Prezzo unitario**, **Aliquota IVA** e **Totale**; **Desiderato entro il** è una colonna solo finché le righe hanno giorni propri. Su un telefono ogni riga è una scheda. Una riga non ancora iniziata offre subito il suo articolo e il suo servizio. Il resto che una riga può avere (l'articolo, il servizio e la variante, dove va la merce, **Il prezzo include l’imposta**, per quante unità vale il prezzo, da dove viene il prezzo) si apre sotto con il pulsante **Altro su questa riga**; un segno sul pulsante dice che lì è indicato qualcosa, e una riga a cui manca uno di questi dati si apre da sola. Il tasto Tab percorre la riga nell'ordine di lettura, e il tasto Invio nel prezzo unitario dell'ultima riga, o nel suo numero, inizia la successiva. Un ordine e una fattura senza mese si scrivono allo stesso modo.
+
+**Una bozza può attendere incompleta.** **Salva bozza** conserva anche un preventivo alle cui righe manca ancora un testo, un articolo, una variante, una quantità, un prezzo o un'unità. Nulla viene inserito al Suo posto: un prezzo tralasciato resta vuoto, non è 0, e un articolo le cui varianti hanno prezzi propri non ha prezzo finché non si sceglie la variante. Al posto del totale il preventivo indica allora **Totale appena ogni riga ha un prezzo**. La pagina nomina la prima riga a cui manca qualcosa e dice che cosa fare; **Vai al campo** porta fin lì. **Invia** non invia nulla finché manca una parte, né nell'editor né nella pagina del preventivo, dove **Vai al campo** apre l'editor su quel campo.
+
 Se il cliente vuole gli articoli entro un certo giorno, indicare **Desiderato entro il**. Quel giorno vale allora per ogni riga: ciascuna lo mostra, bloccato, finché non lo si cancella per dare alle righe i loro giorni. Non può precedere la data del preventivo. Un ordine fatto dal preventivo riprende quel giorno, a meno che sia già passato.
 
 **Da dove viene il prezzo di una riga.** Una riga che vende un articolo o un servizio del catalogo prende il suo prezzo configurato, per il cliente e la data del documento, e indica sotto la riga da dove viene. Un prezzo concordato con quel cliente per l'articolo viene per primo (**Prezzo negoziato**). Altrimenti è il più basso tra la promozione del giorno (**Prezzo promozionale**), o il **Prezzo di listino** senza promozione, e il prezzo di listino meno la percentuale concordata con il cliente (**Sconto negoziato**). Il prezzo di listino, e la percentuale se c'è, stanno accanto. Toccare l'origine del prezzo per vedere il prezzo applicato, il prezzo di listino che sostituisce e il primo giorno dell'accordo con il cliente. Inserendo un altro prezzo la riga mostra **Prezzo inserito a mano**: resta, anche cambiando la quantità, finché non si sceglie **Usa il prezzo configurato**. Con **Negoziazioni di prezzo** o **Promozioni** disattivate, quella parte non conta. Se un prezzo configurato è cambiato da quando la bozza è stata salvata, l'invio del preventivo è rifiutato con entrambi i prezzi: aprire la bozza e salvarla per riprendere i nuovi, controllarli e poi inviarla.
@@ -3513,9 +3603,21 @@ Aprire **Vendite e incassi** e poi **Ordini clienti**. Qui si annota ciò che un
 
 Scegliere **Nuovo ordine**, il cliente, **Ordinato il** e, se il cliente ha chiesto un giorno, **Desiderato entro il**, il **Riferimento del cliente** se ne ha dato uno, e le righe. **Salva bozza** la conserva; **Conferma l'ordine** congela quella revisione, prende il numero successivo della serie degli ordini (ORD- e l'anno, per cominciare) e calcola gli importi secondo le proprie impostazioni fiscali. Una bozza non mostra importi: esistono solo una volta confermato l'ordine. I prezzi delle sue righe funzionano come su [un preventivo](help:user.money.quotes), secondo il cliente dell'ordine e **Ordinato il**, e sono controllati allo stesso modo alla conferma; una riga che viene da un preventivo accettato mantiene il prezzo offerto.
 
+**Prima il tipo e il progetto.** Il **Tipo di ordine** sta accanto al cliente e il **Progetto** sotto. Quando per il cliente scelto è in corso esattamente un progetto, un nuovo ordine lo propone: diventa un **Ordine di progetto**, e il campo dice che è l'unico progetto in corso di questo cliente. Scegliere **Per nessun progetto** per rifiutarlo; resta rifiutato, anche se si cambia cliente. Finché non è stata fatta una scelta, un altro cliente porta la propria proposta, o nessuna. Con più progetti in corso non viene proposto nulla. Una bozza riaperta conserva ciò che è stato salvato. Se i progetti non si possono leggere, il campo lo dice e non viene proposto nulla: **Riprova** li legge di nuovo. La valuta, il **Metodo di pagamento**, lo sconto, la consegna e il **Referente** stanno sotto le righe, in **Altro su questo ordine**.
+
+Un ordine può attendere incompleto come un preventivo: **Salva bozza** lo conserva, la pagina nomina ciò che manca, **Vai al campo** porta fin lì, e **Conferma l'ordine** non conferma nulla finché ogni riga non è completa.
+
 Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'altra revisione da modificare e confermare, **Scarta la bozza** abbandona una revisione che non si vuole più (un ordine mai confermato sparisce con essa) e **Annulla l'ordine** ritira un ordine confermato, con il motivo indicato. Un ordine confermato non viene mai cancellato. Ogni riga mantiene il prezzo a cui è stata confermata, anche cambiando la quantità, il giorno o il testo. Solo una riga nuova, o una di cui si cambia l'articolo, la variante o l'unità, prende il prezzo configurato del giorno. Per dare a una riga mantenuta il prezzo del giorno, scegliere **Usa il prezzo configurato** sotto il suo prezzo.
 
-**A che punto è.** L'elenco e l'ordine dicono a che punto è ogni ordine: **Aperto** (non ancora confermato), **Confermato**, **Fatturato** o **Annullato**. Un ordine confermato la cui modifica non è ancora confermata mostra **Confermato · modifica aperta**: la sua revisione confermata vale finché la modifica non viene confermata o scartata. I filtri sopra l'elenco scelgono per stato e dicono quanti ordini comprende ciascuno. Nell'ordine, **Cronologia** dice chi lo ha creato, ha aperto ogni modifica, confermato ogni revisione, consegnato, fatturato o annullato, e quando, dal più recente; **Mostra precedenti** aggiunge gli eventi di prima.
+**A che punto è.** Un ordine non ancora confermato mostra **Aperto**, uno ritirato **Annullato**. Un ordine confermato dice nella prima riga della sua pagina e nell'elenco che cosa è stato consegnato e che cosa resta da pagare, per esempio **12 di 20 consegnati · non fatturato** o **Consegnato · INV-0098, 288,00 € da pagare**, e **Concluso** quando tutto è consegnato e pagato. Un ordine di soli servizi non dice nulla della consegna, e i beni in unità diverse si contano per righe. Un ordine la cui modifica non è ancora confermata mostra **Revisione 2 in bozza** nell'elenco e **Confermato · modifica aperta** nella sua pagina: la sua revisione confermata vale finché la modifica non viene confermata o scartata. I filtri sopra l'elenco scelgono per stato e dicono quanti ordini comprende ciascuno. Nell'ordine, **Cronologia** dice chi lo ha creato, ha aperto ogni modifica, confermato ogni revisione, consegnato, fatturato o annullato, e quando, dal più recente; **Mostra precedenti** aggiunge gli eventi di prima. Una consegna e la fattura nominate lì sono collegamenti: la consegna porta alla sua riga nella stessa pagina, la fattura alla propria pagina.
+
+**Dal preventivo accettato alla fattura pagata.** La pagina di un preventivo e quella di un ordine offrono il passo successivo nel pulsante pieno e, accanto, un altro passo possibile. Un preventivo inviato offre **Registrare la risposta**. Un preventivo accettato con beni offre **Creare l'ordine** finché gli ordini di vendita sono attivi, con **Fatturare questo preventivo** accanto; uno di soli servizi offre prima **Fatturare questo preventivo**. Un ordine confermato con beni da consegnare offre, per esempio, **Consegna · restano 12 di 20**, con **Fatturare questo ordine** accanto; quando non resta nulla, o per soli servizi, offre **Fatturare questo ordine**. Un ordine fatturato e consegnato offre **Aprire la fattura**. Chi non può emettere fatture non trova un pulsante per questi passi: la pagina nomina il successivo e dice chi può farlo.
+
+**Consegnare, poi fatturare.** Il modulo della consegna comincia con il giorno e il luogo da cui partono i beni, per esempio **Oggi · da MAIN**: una consegna si fa oggi, dal luogo da cui vende la Sua attività (un'impostazione dello spazio). Quando tutto è partito, i beni stanno sotto **Consegnato** invece che sotto **Da consegnare**. Può fatturare prima: **Controllare la fattura** dice allora sotto il totale concordato che cosa non è ancora partito, per esempio **126 di 126 ancora da consegnare**. Non La ferma.
+
+**Tutto in una volta.** Quando tutta la merce di un preventivo accettato o di un ordine confermato si trova nel luogo da cui Lei vende, il pulsante pieno è **Consegnare tutto e fatturare**, con i singoli passi accanto o in **Altro**. La sua scheda dice che cosa verrà fatto, per esempio **Ordine, consegna di 3 righe oggi da MAIN, fattura 3.736,80 € IVA incl.**; prema lì il pulsante, oppure scelga **Qualcosa è diverso** per tornare ai singoli passi. Ordine, consegna e fattura mantengono ciascuno il proprio numero e il proprio posto nella cronologia, e l'invio della fattura resta un passo a sé. Se un passo non riesce, quelli precedenti restano validi: la scheda dice che cosa manca e perché, e il suo pulsante fa il resto, mai qualcosa due volte. Se la fattura desse un importo diverso da quello detto, non viene fatturato nulla e si apre il suo controllo. Il pulsante non è offerto quando la giacenza è insufficiente, quando della merce è richiesta per un giorno successivo o va a più indirizzi, quando l'ordine ha un acconto, per un ordine di reso, quando una riga di merce non nomina un articolo o è in un'unità diversa da quella del Suo magazzino, o quando Lei non può vedere le giacenze.
+
+**Modificare ciò che è inviato o confermato.** In **Altro**, **Modifica** apre l'editor sulla revisione successiva, una copia dell'ultima. Finché quella revisione non esce, la pagina dice che è una bozza e quale revisione ha il cliente o è in vigore, e conserva il totale di questa, per esempio **Revisione 1: 240,00 € IVA inclusa** (senza le ultime parole quando non c'è IVA). Il pulsante pieno è **Continua a modificare**; accanto ci sono **Invia la revisione 2** per un preventivo e **Conferma la revisione 2** per un ordine. L'elenco mostra **Revisione 2 in bozza**.
 
 **Di che tipo è.** Un ordine è un **Ordine di vendita**, un **Ordine di reso**, un **Ordine di progetto** o un **Ordine al banco**; sceglietelo in **Tipo di ordine** nell'editor. Un ordine creato da un preventivo, e ogni ordine preso prima che esistessero i tipi, è un ordine di vendita. Il tipo può cambiare finché l'ordine non è confermato la prima volta; poi è fissato, anche quando modificate l'ordine. Un **ordine di reso** indica, in **Ordine reso**, un ordine confermato o fatturato dello stesso cliente, e riprende solo righe di quell'ordine, non più di quanto consegnato e non ancora ripreso da un altro ordine di reso; un ordine di reso annullato libera ciò che teneva. Per ora un ordine di reso è un documento: lo confermate, lo stampate e lo annullate, ma non si consegna merce su di esso e non viene fatturato. Un **ordine di progetto** indica uno dei vostri progetti ed è proposto solo finché il registro dei progetti è disponibile (fatture singole attive). Un **ordine al banco** è preso al banco per dopo. Tutti i tipi condividono i numeri d'ordine. L'elenco si filtra per tipo con il selettore sopra, e l'ordine e il suo titolo stampato nominano il tipo («Ordine di reso» e il suo numero).
 
@@ -3559,6 +3661,8 @@ In un preventivo e in una fattura senza mese, ogni riga può essere scelta dal c
 
 **Da sapere**
 
+- Il servizio porta l’unità per cui vale il suo prezzo: quella in cui si vende, altrimenti un giorno per un servizio di 8 ore e un’ora per uno di 60 minuti. Un servizio di qualunque altra durata conta come un pezzo, al prezzo dell’insieme. Un’unità scelta in seguito resta. Quando l’azienda non offre l’unità, la riga conta pezzi e lo dice.
+- **Nuovo servizio**, alla fine dell’elenco, crea un servizio dalla riga, per chi può gestire i servizi. Si torna alla riga con il nuovo servizio scelto, e ciò che era stato scritto resta.
 - Tutto ciò che il servizio ha compilato resta modificabile nella riga. Nella riga resta ciò che è stato concordato con il cliente.
 - Modificare o ritirare poi il servizio dal catalogo non cambia mai un preventivo, una bozza o una fattura già scritti. Un servizio ritirato resta visibile nella riga che lo contiene e non viene più proposto per una riga nuova.
 - Gli articoli tenuti in magazzino non sono servizi: si scelgono con **Venduto dalle scorte** nella riga.
@@ -3686,7 +3790,7 @@ Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: s
 - **Magazzino**: ciò che è disponibile e l’ubicazione abituale, dell’articolo o di ogni variante, e **Dove si trova**: le prime ubicazioni che lo contengono (**Tutte le ubicazioni** le mostra tutte). **Modifica l’ubicazione abituale** dice dove va l’articolo: la sua corsia, scaffale o cassetto. È un’indicazione per sistemare, contare e prelevare: la merce può stare altrove e cambiarla non sposta nulla. **Modifica unità, codici e tracciamento** apre le impostazioni di magazzino dell’articolo.
 - **Gruppo e tag**, dove l’attività li usa: il gruppo dell’articolo. **Modifica il gruppo** lo sposta e mostra da dove viene ogni impostazione; **Modifica i tag** associa o ritira i suoi tag.
 - **Varianti**: le varianti in vendita, con i loro prezzi. **Modifica le varianti** ne aggiunge o le cambia.
-- **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro. Un articolo senza unità propria segue l'unità in cui il gruppo del suo articolo lo acquista; la prima scelta dell'elenco, **Dal gruppo dell'articolo**, riporta al gruppo. **Cosa ordinare** e l'ordine in bozza che ne nasce acquistano in quell'unità, in unità intere.
+- **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro. Un articolo senza unità propria segue l'unità in cui il gruppo del suo articolo lo acquista; la prima scelta dell'elenco, **Dal gruppo dell'articolo**, riporta al gruppo. **Cosa ordinare** e l'ordine in bozza che ne nasce acquistano in quell'unità, in unità intere. Il prezzo è nella valuta degli ordini a quel fornitore, altrimenti in quella della Sua attività; **Altra valuta** la cambia. L'elenco dice che cosa chiede ciascun fornitore, per esempio **Atelier Plume · AP-204 · 215,00 € per pezzo · 5 giorni**. **Non usare più questo articolo** vale subito, e **Annulla** torna indietro: un articolo così sta sotto **Non più usati**, non propone né prezzo né ordine, e **Usare di nuovo questo articolo** lo riporta in uso.
 
 **Da sapere**
 
@@ -4931,6 +5035,8 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 
 **Orari settimanali**: ogni riga è un giorno con un inizio e una fine; **Aggiungi orari** aggiunge il giorno seguente con la giornata lavorativa dell'attività. **Eccezioni**: una data con un inizio e una fine, e **Lavora in questi orari** attivo per ore in più o spento per ore non lavorate. Due righe dello stesso giorno possono toccarsi (9:00–12:00 e 12:00–14:00) ma mai sovrapporsi; un'eccezione ha bisogno della sua data. Una riga che viola una regola lo dice sotto di sé, e nulla si salva prima della correzione.
 
+**Occupato altrove**: chi insegna da lei può far sapere alla sua attività quando è occupato in un’altra attività dello stesso server. Lei conosce solo l’inizio e la fine, come tempo di assenza: allora non si propone alcun appuntamento e nessuna lezione viene spostata in quegli orari. Di un’attività di un altro server non si sa nulla, e questo non significa mai che la persona sia libera. **Minuti necessari tra due luoghi** (da 0 a 240): quando una lezione spostata lascia meno tempo, la pianificazione dice che il tempo per arrivare è poco. Continui con un motivo, conservato con la modifica, oppure torni alla bozza. I clienti non ne sono toccati.
+
 #### Rapporti di lavoro
 
 Come la persona lavora per l'attività, ciascun rapporto con le sue date; possono valerne diversi insieme. Tocca **Aggiungi un rapporto**, scegli **Come lavora qui** — **Titolare**, **Dipendente** (collegato a un membro dell'attività), **Libero professionista** o **Messo a disposizione da un'altra attività** (ciascuno collegato a uno dei tuoi fornitori) — e il giorno in cui inizia in **Dal**; **Termina** ne chiude uno oggi. Due rapporti dello stesso tipo non si sovrappongono mai, ma uno che termina un giorno e il successivo che inizia quel giorno sì. Un libero professionista o una persona messa a disposizione richiede gli **Acquisti**: finché sono disattivati, quelle due scelte sono in grigio con il motivo. **Anche dipendente** apre il membro e **Anche fornitore** il fornitore, per chi può leggerli: il membro con il diritto sulle paghe, il fornitore con il diritto sugli acquisti. Una persona di prima, o senza rapporto, si legge **Non indicato**. Nulla qui fattura o paga qualcuno. In **Servizi di questo rapporto** un rapporto può nominare i servizi che la persona offre con esso — dipendente per i corsi, libero professionista per le lezioni private; nessuno scelto li copre tutti. Per cambiarli, termina il rapporto e aggiungine un altro quel giorno.
@@ -5209,6 +5315,44 @@ La scheda di un cliente conserva note su di lui per una finalità, e i consensi 
 - Una correzione non sovrascrive mai: ogni versione resta. Se qualcuno ha cambiato la nota da quando l’ha aperta, Le viene detto e la riapre.
 - Ogni apertura di una scheda viene registrata. Una pagina che non può aprire dice solo che Le è chiusa.
 - Un consenso copre la versione del documento che nomina; una nuova versione si chiede di nuovo. Una revoca è una nuova decisione, e le precedenti restano.
+- **Chi ha letto la scheda di questo cliente** apre un elenco: chi ha aperto qualcosa, quando, per quale motivo, che cosa è stato aperto e quante versioni di note, il più recente per primo; tocchi una riga per vedere che cosa ha letto quella persona. Lo vedono solo le persone con il diritto **Vedere chi ha letto le schede clienti**: il proprietario e chi lo riceve da lui nella pagina dei ruoli. L’elenco non dice mai che cosa contiene una scheda e non ne apre nessuna.
+- L’amministratore delle schede può toccare **Esporta la scheda per il cliente**, per esempio quando il cliente la chiede. Indichi il motivo: è conservato, e il cliente può leggerlo nell’esportazione dei propri dati. Il file (JSON) contiene le schede, ogni versione delle note, i consensi e le assegnazioni. Lascia fuori, e lo dice, se l’azienda deve conservare una scheda più a lungo e chi l’ha letta. Ogni esportazione sta nell’elenco di chi ha letto.
+- Un file esportato, stampato o consegnato si trova fuori da DesKilo: ciò che qui viene poi cambiato o rimosso non cambia quelle copie.
+
+### Eliminare schede clienti
+
+**Destinatari:** Amministratore · Proprietario
+
+La pagina è per chi amministra le schede dei clienti, finché sono attive. La riga «Schede arrivate al termine della loro politica» si trova nella pagina dei membri e nella pagina della privacy.
+
+Una scheda arrivata al termine della sua politica di conservazione è **scaduta**. La pagina elenca ciò che è scaduto oggi, secondo il giorno dell’attività: di chi è la scheda, il suo tipo, quando è stata creata, con quale politica e versione è conservata, che cosa ne sarà fatto e da quando è scaduta. Non mostra mai che cosa dice una scheda. Quando un’iscrizione è stata cancellata, sono scadute anche le schede su quella persona.
+
+**Che cosa fa ogni azione**
+
+- **Resa anonima:** il contenuto e il legame con il cliente vengono tolti. Di una scheda resa anonima restano il suo tipo, la politica con cui era conservata e il giorno in cui è stata creata.
+- **Cancellata:** la scheda viene tolta con tutto ciò che contiene.
+- **Archiviata:** la scheda resta e si può leggere, e non cambia più.
+
+Rendere anonimo e cancellare non si possono annullare.
+
+**Passaggi**
+
+1. Aprire la pagina. Nulla è scelto in anticipo.
+2. Spuntare le schede, o scegliere tutte quelle mostrate che possono andare.
+3. Toccare il pulsante. La domanda dice per ogni azione quante schede sono. Confermare.
+4. Leggere che cosa è stato di ogni scheda: fatto, lasciata com’è con il motivo, o non riuscito. Ogni scheda viene esaminata di nuovo in quel momento: quella cambiata nel frattempo, bloccata o non più scaduta resta com’è.
+
+Se la risposta non arriva, la pagina dice che non conosce l’esito. Chiedere di nuovo: è la stessa eliminazione e nulla avviene due volte.
+
+**Da sapere**
+
+- Nulla si elimina da solo. Un’eliminazione comincia sempre con una persona su questa pagina.
+- Un giorno successivo mostra ciò che sarà scaduto entro allora. Quella vista guarda solo avanti; da lì non si può eliminare nulla.
+- Una scheda tenuta da un **blocco** è mostrata e lo dice. Non si può scegliere e resta finché dura il blocco.
+- **Da rivedere** elenca le schede che nessuna politica elimina, ognuna con il suo motivo: non nomina una politica, la sua politica è ritirata, non ancora in vigore, è cambiata nel frattempo o non fissa alcun termine.
+- Che cosa resta dopo un’eliminazione: i consensi, l’elenco di chi ha aperto una scheda e la nota che l’eliminazione è avvenuta.
+- Che cosa non è compreso: le copie fuori da DesKilo, come i file esportati e le stampe, e i backup finché non scadono.
+- L’attività fissa i suoi termini e ne risponde. DesKilo non ne propone.
 
 ### Elenco presenze
 
@@ -11063,6 +11207,8 @@ Prima di salvare, il designer stampa per prova ogni modello che Lei ha modificat
 | Scambio di modelli | Un progetto scritto in un file e riletto | Una persona o uno strumento esterno all'app lo modifica |
 
 Due fatti Le evitano sorprese. Lo standard della lettera stampa il destinatario nella finestra a destra per uno spazio francese e a sinistra per uno tedesco, salvo Sua diversa impostazione. E un progetto che non riesce a essere generato non blocca mai un documento: subentra il layout incorporato. Se era il Suo layout, l'app glielo dice; il registro della schermata [Sviluppatore](app:/developer) indica il motivo e il punto del layout.
+
+**Chi può progettare.** Il proprietario e chiunque abbia il permesso **Progettare i documenti** nella pagina [Ruoli](app:/roles). Il permesso comprende le immagini: chi lo ha aggiunge immagini alla libreria e le sostituisce. Se Lei ha soltanto **Gestire la libreria dei documenti**, si occupa dei link di quella libreria: è un altro permesso e non apre l'editor dei report.
 
 > **Attenzione** Le parole di un progetto non sono una consulenza legale. L'aspetto e la traduzione da soli non stabiliscono la conformità legale né soddisfano un obbligo di fatturazione elettronica. Ciò che una fattura deve dire si decide in [La Sua identità legale](help:user.money.legal.identity) e lo conferma il Suo commercialista.
 

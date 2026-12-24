@@ -5,16 +5,8 @@
 // the lists.
 import 'package:go_router/go_router.dart';
 
-import '../../features/task_recorder/presentation/route_classification.dart'
-    show
-        businessTaskWizardRoute,
-        taskRecorderRoute,
-        taskWizardRoute,
-        taskWorkbenchRoute;
-import '../../features/task_recorder/presentation/screens/task_recorder_screen.dart';
-import '../../features/task_recorder/presentation/screens/task_wizard_screen.dart';
-import '../../features/task_recorder/presentation/screens/task_workbench_screen.dart';
-import '../../features/task_recorder/presentation/ui_label_words.dart';
+import '../../features/task_recorder/presentation/recorder_addresses.dart';
+import '../../features/task_recorder/presentation/recorder_gate.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../route_access.dart';
 import '../route_env.dart';
@@ -26,7 +18,7 @@ List<RouteBase> taskRecorderRoutes(RouteEnv env) {
     GoRoute(
       path: taskWizardRoute,
       builder: (context, state) =>
-          const RecorderLabelsGate(child: TaskWizardScreen()),
+          const RecorderGate(RecorderGatePage.wizard),
     ),
     // #4057 — the same screen from a business's sidebar, inside its shell.
     GoRoute(
@@ -38,7 +30,7 @@ List<RouteBase> taskRecorderRoutes(RouteEnv env) {
         ),
       ),
       builder: (context, state) =>
-          const RecorderLabelsGate(child: TaskWizardScreen()),
+          const RecorderGate(RecorderGatePage.wizard),
     ),
     // #1865 — this account's own recordings on this device. Account-
     // level: reading, exporting and deleting them never needs a flag;
@@ -46,13 +38,13 @@ List<RouteBase> taskRecorderRoutes(RouteEnv env) {
     GoRoute(
       path: taskRecorderRoute,
       builder: (context, state) =>
-          const RecorderLabelsGate(child: TaskRecorderScreen()),
+          const RecorderGate(RecorderGatePage.recorder),
     ),
     // #1872 — the local task workbench: no account, no workspace.
     GoRoute(
       path: taskWorkbenchRoute,
       builder: (context, state) =>
-          const RecorderLabelsGate(child: TaskWorkbenchScreen()),
+          const RecorderGate(RecorderGatePage.workbench),
     ),
   ];
 }
