@@ -19,12 +19,14 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/business_link.dart' show NewLinkedRecordKind;
 import '../../domain/purchase.dart';
 import '../../domain/supplier_standing.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
 import '../screens/money_view_data.dart';
+import 'new_from_code.dart';
 import 'new_supplier.dart' show suppliersToCompare;
 import 'supplier_balance_line.dart';
 import 'supplier_bank_dialog.dart';
@@ -93,6 +95,7 @@ class SuppliersView extends ConsumerWidget {
     // compared with what is typed, never shown as a list: the true suppliers, filmed or not
     final compared = await suppliersToCompare(ref, workspaceId);
     if (!context.mounted) return;
+    final byCode = NewByCode(ref, workspaceId: workspaceId, kind: NewLinkedRecordKind.supplier);
     final result = await showSupplierDialog(
       context,
       supplier,
@@ -100,6 +103,7 @@ class SuppliersView extends ConsumerWidget {
       business: (
         country: MoneyViewData.homeCountry(ref),
         lookupWorkspaceId: lookupOn ? workspaceId : null,
+        byCode: byCode.ask,
       ),
       compared: compared,
       onSave: (draft) => command.save(workspaceId, draft),
@@ -110,6 +114,15 @@ class SuppliersView extends ConsumerWidget {
       // one, create none.
       case SupplierDialogOpenExisting(:final supplier):
         return edit(context, ref, supplier);
+      // its record says that the link waits for the business
+      case SupplierDialogLinked(:final record):
+        _refresh(ref);
+        byCode.tell(context, record);
+        if (onOpenPayables case final open?) {
+          open(record.recordId);
+        } else {
+          await _openSaved(context, ref, record.recordId);
+        }
       case SupplierDialogSaved(:final id):
         _refresh(ref);
         final l10n = context.l10n;

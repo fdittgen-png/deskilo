@@ -3580,7 +3580,7 @@ Wählen Sie **Lieferantenverbindlichkeiten anzeigen**, um dessen Rechnungen und 
 
 Ein Lieferant, der auch eines Ihrer Mitglieder oder einer Ihrer Rechnungskunden ist (eine Lehrkraft, die Ihnen Matten verkauft, ein Unternehmen, dem Sie Rechnungen stellen und das Ihre Lampen repariert), kann damit als dieselbe Person verknüpft werden: Wählen Sie im Lieferantendatensatz **Mit Mitglied oder Kunde verknüpfen** und dann das Mitglied oder den Kunden; wer den Namen des Lieferanten trägt, steht zuerst. Der Datensatz zeigt dann **Auch Mitglied** oder **Auch Rechnungskunde**, der Datensatz des Mitglieds oder Kunden **Auch Lieferant**. Die Verknüpfung bewegt kein Geld: Was Sie dem Lieferanten schulden und was die Person Ihnen schuldet, bleiben zwei getrennte Beträge. Verknüpfen und Trennen brauchen die Rechte für Einkauf und Rechnungskunden; hat jemand die Verknüpfung inzwischen geändert, erfahren Sie es und sehen sie so, wie sie jetzt ist.
 
-Ein Lieferant oder eine Lehrkraft mit eigenem Unternehmen in der App kann auch mit diesem Unternehmen verknüpft werden, mit dessen Zustimmung: Bitten Sie das Unternehmen um einen Verknüpfungscode (sein Administrator erstellt ihn unter **Workspace**, **Verknüpfungscodes für Lieferanten**), geben Sie ihn dann im Lieferantendatensatz oder im Blatt der Lehrkraft unter **Eigenes Unternehmen** ein und wählen Sie **Unternehmen anfragen**. Ein Administrator dieses Unternehmens bestätigt oder lehnt ab, unter **Angefragte Kundenverknüpfungen**, in **Lehrkräfte und Lieferanten**; nach der Bestätigung zeigt der Datensatz **Verknüpft mit** und den Namen des Unternehmens. Die Verknüpfung sagt, wer der Lieferant oder die Lehrkraft ist, und gewährt keiner Seite etwas; jede Seite beendet sie mit **Verknüpfung beenden**. Fragen braucht für einen Lieferanten das Recht, Einkäufe zu verwalten, für eine Lehrkraft das Recht, Leistungen zu verwalten.
+Ein Lieferant oder eine Lehrkraft mit eigenem Unternehmen bei DesKilo kann auch mit diesem Unternehmen verknüpft werden, mit dessen Zustimmung. Der Datensatz oder das Blatt der Lehrkraft zeigt es dann unter **Verknüpftes Unternehmen**: siehe [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten).
 
 Ist die Verknüpfung einer Lehrkraft mit ihrem Unternehmen bestätigt, können Sie diesem Unternehmen auch erlauben, die von der Lehrkraft bei Ihnen gehaltenen Kurse zu lesen, um Ihnen Rechnungen zu stellen: Schalten Sie an der Verknüpfung der Lehrkraft **Gehaltene Kurse und ihre Stunden mit …** ein. Gelesen wird Monat für Monat jeder gehaltene Kurs (beendet und nicht abgesagt) mit Tag, Zeiten und Leistung sowie die Stunden insgesamt; sonst nichts von Ihrem Unternehmen: kein Raum, keine Teilnehmenden, kein Preis. Schalten Sie es aus, um die Freigabe zurückzunehmen. Im Unternehmen der Lehrkraft erscheinen die Kurse in Ihrem Datensatz als Rechnungskunde unter **Für diesen Kunden gehaltene Kurse**, sobald dieser Kunde mit Ihrem Unternehmen verknüpft ist.
 
@@ -3601,6 +3601,8 @@ Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wähl
 
 Ein Kunde kann auch einer Ihrer Lieferanten sein. Dürfen Sie Einkäufe und Rechnungskunden verwalten, fragt sein Datensatz **Ist dieser Kunde auch einer Ihrer Lieferanten?**: Wählen Sie **Mit Lieferant verknüpfen** und dann den Lieferanten; ein Lieferant mit dem Namen des Kunden steht zuerst. Der Datensatz zeigt dann **Auch Lieferant** und was Sie diesem Lieferanten schulden, eine Zeile je Währung; es wird nie von dem abgezogen, was der Kunde Ihnen schuldet. Wählen Sie die Zeile, um den Lieferanten zu öffnen, und gehen Sie zurück, um wieder beim Kunden zu sein. Nur wer Lieferanten öffnen darf, sieht etwas davon.
 
+Ein Kunde, der selbst DesKilo nutzt, kann mit seinem Unternehmen verknüpft werden: siehe [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten).
+
 <!-- anchor: user.money.customers.access -->
 ### Kontozugang für einen Rechnungskunden
 
@@ -3615,25 +3617,29 @@ Die Liste zeigt jede Einladung als eingeladen, liest, abgelaufen oder beendet. *
 **Siehe auch:** [Rechnungskunden](#rechnungskunden)
 
 <!-- anchor: user.money.customers.link -->
-### Einen Rechnungskunden mit seinem Unternehmen verknüpfen
+### Mit einem verknüpften Unternehmen arbeiten
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Wenn ein Kunde, dem Sie Rechnungen stellen, ein Unternehmen ist, das die App ebenfalls nutzt, können Sie es bitten zu bestätigen, dass Ihr Kundendatensatz dieses Unternehmen ist. Eine Verknüpfung sagt beiden Seiten, wer wer ist, und gewährt keiner etwas: Was der Kunde von Ihren Rechnungen liest, kommt weiterhin aus dem **Kontozugang**.
+Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist, das ebenfalls DesKilo nutzt, können Sie beide verknüpfen. Eine Verknüpfung sagt, wer wer ist, und gibt keiner Seite ein Recht im Unternehmen der anderen: Was ein Kunde von Ihren Rechnungen liest, kommt weiterhin aus dem **Kontozugang**.
 
 **Schritte**
 
-1. Bitten Sie den Kunden um einen Verknüpfungscode. Ein Administrator dieses Unternehmens öffnet **Workspace** und dann **Verknüpfungscodes für Lieferanten**, wählt **Code erstellen** und kopiert ihn mit **Code kopieren**. Der Code wird nur dann angezeigt; er gilt einmal, zwei Wochen lang.
-2. Öffnen Sie **Verkauf & Zahlungseingang** und dann **Rechnungskunden**, öffnen Sie den Kunden und wählen Sie **Verwalten** unter **Unternehmensverknüpfung**. Sie brauchen das Recht, Rechnungskunden zu verwalten.
-3. Geben Sie den Code ein oder fügen Sie ihn ein und wählen Sie **Unternehmen anfragen**. Sobald das Unternehmen bestätigt, zeigt der Kunde **Bestätigtes Unternehmen**.
-4. Im angefragten Unternehmen wird der Inhaber im Posteingang informiert. Ein Administrator öffnet **Workspace** und dann **Angefragte Kundenverknüpfungen**, liest, wer für welchen Kunden anfragt, und wählt **Bestätigen** oder **Ablehnen**.
+1. Bitten Sie das andere Unternehmen um einen Verknüpfungscode. Dessen Administrator öffnet **Workspace**, dann **Verknüpfungscodes für Lieferanten**, wählt **Code erstellen** und kopiert ihn mit **Code kopieren**. Der Code wird nur dann gezeigt; er gilt einmal, zwei Wochen lang.
+2. Bei einem Kunden oder Lieferanten, den Sie schon haben, wählen Sie **Verwalten** unter **Verknüpftes Unternehmen**, geben den Code ein und wählen **Unternehmen anfragen**. Bei einer Lehrkraft tun Sie dasselbe in ihrem Blatt.
+3. Haben Sie den Kunden oder Lieferanten noch nicht, beginnen Sie einen neuen, geben den Code unter **Ist das Unternehmen bei DesKilo? Geben Sie seinen Code ein** ein und wählen **Verknüpfung anfragen**. Der Datensatz entsteht nur mit dem Namen; die übrigen Angaben folgen mit der Bestätigung.
+4. Das andere Unternehmen erfährt es in seinem Posteingang. Sein Administrator öffnet **Workspace**, dann **Verknüpfte Unternehmen**, und wählt **Bestätigen** oder **Ablehnen**. Beim Bestätigen wird gefragt, ob Sie zu den eigenen Lieferanten oder Kunden hinzukommen: als neuer Datensatz, als ein vorhandener oder **Nicht hinzufügen**. Eine Antwort verknüpft dann beide Richtungen.
+5. Sie erfahren die Antwort. Der Datensatz sagt danach, mit welchem Unternehmen er verknüpft ist und seit wann.
 
 **Gut zu wissen**
 
-- Ein falsch eingegebener, verwendeter, abgelaufener oder widerrufener Code und ein Code Ihres eigenen Unternehmens werden mit denselben Worten abgelehnt: Ein Code verrät nie, ob es ihn gab. Leerzeichen, Bindestriche und Groß- oder Kleinschreibung spielen keine Rolle.
-- Das Unternehmen, das einen Code erstellt hat, sieht seine Codes auf demselben Bildschirm, mit dem Tag, an dem jeder abläuft, und widerruft einen nicht mehr gewünschten mit **Widerrufen**.
-- Wenn Sie nach einer verlorenen Antwort erneut **Unternehmen anfragen** wählen, wird nur einmal angefragt. Nach einer Ablehnung können Sie erneut anfragen: Das ist eine neue Anfrage.
-- Jede Seite beendet eine Verknüpfung mit **Verknüpfung beenden**. Nichts wird gelöscht: Die Anfrage und ihre Antwort bleiben erhalten.
+- **Deren Angaben.** Steht im Datensatz etwas anderes, als das Unternehmen über sich angibt, erscheint **Die eigenen Angaben des Unternehmens weichen ab**, mit beiden Angaben nebeneinander. **Deren Angaben übernehmen** speichert sie in Ihrem Datensatz; von selbst ändert sich nichts. Eine ausgestellte Rechnung behält, was sie sagte. Bankdaten kommen nie über eine Verknüpfung: Nehmen Sie sie von der Rechnung. Ein neuer Datensatz, den Sie beim Bestätigen einer Verknüpfung anlegen, enthält die Angaben sofort, wenn der Administrator des anderen Unternehmens angefragt hat; sonst enthält er nur den Namen, bis dieser Administrator zustimmt.
+- **Schreiben.** **Schreiben** im Datensatz schickt eine Nachricht an die Person, die der Verknüpfung zugestimmt hat. Auch das Menü einer Rechnung, eines Auftrags oder einer Lieferantenrechnung hat es; die Nachricht beginnt dann mit der Nummer des Dokuments.
+- **Geschäfte mit diesem Kunden.** Der Datensatz eines Kunden zeigt **Schuldet** (noch offen, vor nicht zugeordneten Zahlungen), **Offene Aufträge** (Entwürfe und bestätigte) und **Neu**; damit beginnen Sie ein Angebot, einen Auftrag oder eine Rechnung für diesen Kunden.
+- **Was Sie mieten.** Führt ein Unternehmen Sie als verknüpften Kunden, zeigt **Verknüpfte Unternehmen** unter **Was Sie bei verknüpften Unternehmen mieten** jeden Platz, die Zeit und was berechnet wurde. Dafür brauchen Sie das Recht, Einkäufe zu verwalten.
+- Zum Anfragen brauchen Sie für einen Kunden das Recht, Rechnungskunden zu verwalten, für einen Lieferanten das für Einkäufe und für eine Lehrkraft das für Leistungen.
+- Ein vertippter, benutzter, abgelaufener oder widerrufener Code wird mit denselben Worten abgelehnt. Eine erneute Anfrage nach einer verlorenen Antwort fragt nur einmal; nach einer Ablehnung nehmen Sie einen neuen Code.
+- Jede Seite beendet die Verknüpfung mit **Verknüpfung beenden**. Deren Angaben, das Schreiben aus dem Datensatz und die Liste des Gemieteten enden dann. Ihre Datensätze und Dokumente bleiben.
 
 **Siehe auch:** [Rechnungskunden](#rechnungskunden) · [Kontozugang für einen Rechnungskunden](#kontozugang-für-einen-rechnungskunden)
 
@@ -5327,7 +5333,7 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 - Wählbar sind nur Leistungen, die als Sitzung angeboten werden: Gibt es keine, sagt es das Blatt.
 - Die öffentliche Seite zeigt eine Fachkraft erst, wenn sie selbst zugestimmt hat; ein geänderter Name oder Text fragt erneut.
 - Eine Fachkraft wird nie gelöscht: Nehmen Sie sie außer Betrieb und holen Sie sie aus der Liste zurück.
-- Eine Lehrkraft mit eigenem Unternehmen in der App kann mit diesem verknüpft werden, mit dessen Zustimmung: Öffnen Sie die Lehrkraft und nutzen Sie **Eigenes Unternehmen** (zum Code siehe [Einen Rechnungskunden mit seinem Unternehmen verknüpfen](#einen-rechnungskunden-mit-seinem-unternehmen-verknüpfen)).
+- Eine Lehrkraft mit eigenem Unternehmen in der App kann mit diesem verknüpft werden, mit dessen Zustimmung: Öffnen Sie die Lehrkraft und nutzen Sie **Verknüpftes Unternehmen** (zum Code siehe [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten)).
 
 <!-- anchor: user.sessions.practitioners.hours -->
 #### Zeiten und Ausnahmen

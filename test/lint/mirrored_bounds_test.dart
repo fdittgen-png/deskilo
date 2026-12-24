@@ -152,6 +152,7 @@ const _mirrors = <Mirror>[
   Mirror('TextLimits.inviteCode (0051)', _text, 'inviteCode', r'\^\[A-Z0-9\]\{4,(\d+)\}\$', migration: '0051'),
   Mirror('TextLimits.lexiconTerm (0223)', _text, 'lexiconTerm', r'length\(p_text\) > (\d+)', migration: '0223'),
   Mirror('TextLimits.applicationMessage (0303)', _text, 'applicationMessage', r'char_length\(btrim\(p_body\)\) not between 1 and (\d+)', migration: '0303'),
+  Mirror('TextLimits.accountMessage (0388)', _text, 'accountMessage', r'length\(btrim\(p_body\)\) not between 1 and (\d+)', migration: '0388'),
   Mirror('TextLimits.applicationComment (0303)', _text, 'applicationComment', r'char_length\(p_comment\)>(\d+)', migration: '0303'),
   Mirror('TextLimits.conversationDescription (0383)', _text, 'conversationDescription', r"description = left\(btrim\(coalesce\(p_description, ''\)\), (\d+)\)", migration: '0383'),
   Mirror('TextLimits.workspaceSymbol (0397)', _text, 'workspaceSymbol', r'\[\[:alnum:\]\]\{1,(\d+)\}\$', migration: '0397'),

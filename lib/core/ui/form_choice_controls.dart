@@ -79,6 +79,54 @@ class AppChoiceChips<T> extends StatelessWidget {
   );
 }
 
+/// One row of [AppRadioRows]: the value it stands for, the key a test finds it by, its words as widgets, and what belongs
+/// to it and stands under it while it is drawn.
+class AppRadioRow<T> {
+  const AppRadioRow({required this.value, required this.key, required this.title, this.subtitle, this.below});
+
+  final T value;
+  final Key key;
+  final Widget title;
+  final Widget? subtitle;
+  final Widget? below;
+}
+
+/// One choice among rows that need more words than a chip holds; one is always set, and a tap tells the task it changed.
+class AppRadioRows<T> extends StatelessWidget {
+  const AppRadioRows({super.key, required this.rows, required this.selected, required this.onSelected});
+
+  final List<AppRadioRow<T>> rows;
+  final T selected;
+
+  /// Null while nothing can be chosen.
+  final ValueChanged<T>? onSelected;
+
+  @override
+  Widget build(BuildContext context) => RadioGroup<T>(
+    groupValue: selected,
+    onChanged: (value) {
+      if (value == null || onSelected == null) return;
+      TaskSession.maybeOf(context)?.markChanged();
+      onSelected!(value);
+    },
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final row in rows) ...[
+          RadioListTile<T>(
+            key: row.key,
+            contentPadding: EdgeInsets.zero,
+            value: row.value,
+            title: row.title,
+            subtitle: row.subtitle,
+          ),
+          ?row.below,
+        ],
+      ],
+    ),
+  );
+}
+
 /// #4372 -- a row of many-choice chips: each chosen one is selected; a tap names the choice and tells the task it changed.
 class AppFilterChips<T> extends StatelessWidget {
   const AppFilterChips({super.key, required this.choices, required this.selected, required this.onToggled});

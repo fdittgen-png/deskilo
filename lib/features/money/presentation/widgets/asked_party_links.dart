@@ -16,6 +16,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../domain/party_link.dart';
 import '../../providers/billing_customer_providers.dart';
 import 'billing_party_link_texts.dart';
+import 'business_link_sheet.dart';
 
 class AskedPartyLinks extends ConsumerStatefulWidget {
   const AskedPartyLinks({super.key, required this.workspaceId});
@@ -75,12 +76,23 @@ class _AskedPartyLinksState extends ConsumerState<AskedPartyLinks> {
   Widget _tile(BuildContext context, AskedPartyLink link) {
     final l10n = context.l10n;
     final commands = ref.read(partyLinkCommandProvider);
+    final host = filmedName(ref, link.id, link.host);
+    // a teacher's link has no opposite direction; whoever buys from this business may become its customer
+    void confirm() => switch (link.kind) {
+      PartyLinkKind.teacher => _run(() => commands.decide(link.id, accept: true)),
+      PartyLinkKind.supplier => showBusinessLinkSheet(
+        context,
+        workspaceId: widget.workspaceId,
+        question: (linkId: link.id, business: link.host, record: OppositeRecord.customer, match: link.match),
+        decide: (mirror) => commands.decide(link.id, accept: true, mirror: mirror),
+      ),
+    };
     final day = personalFormatOf(context).dates(DateShape.date).format(link.requestedAt);
     return ListTile(
       key: ValueKey('party-link-asked-${link.id}'),
       title: Text(switch (link.kind) {
-        PartyLinkKind.teacher => l10n.partyLinkAskedTeacher(link.host, link.subject),
-        PartyLinkKind.supplier => l10n.partyLinkAskedSupplier(link.host, link.subject),
+        PartyLinkKind.teacher => l10n.partyLinkAskedTeacher(host, link.subject),
+        PartyLinkKind.supplier => l10n.partyLinkAskedSupplier(host, link.subject),
       }),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,7 +110,7 @@ class _AskedPartyLinksState extends ConsumerState<AskedPartyLinks> {
                 ),
                 FilledButton(
                   key: ValueKey('party-link-confirm-${link.id}'),
-                  onPressed: _busy ? null : () => _run(() => commands.decide(link.id, accept: true)),
+                  onPressed: _busy ? null : confirm,
                   child: Text(l10n.businessLinkConfirm),
                 ),
               ],

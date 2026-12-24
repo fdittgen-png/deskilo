@@ -20,6 +20,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
+import '../../domain/linked_details.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../customer_name_text.dart';
 import '../screens/money_view_data.dart';
@@ -27,9 +28,13 @@ import 'billing_access_dialog.dart';
 import 'billing_customer_sheet.dart' show billingCustomerProblemText;
 import 'billing_customers_table.dart';
 import 'billing_party_link_dialog.dart';
+import 'billing_party_link_texts.dart';
 import 'customer_addresses_section.dart';
 import 'customer_contacts_section.dart';
+import 'customer_figures_section.dart';
 import 'held_classes_card.dart';
+import 'linked_business_details.dart';
+import 'linked_business_write.dart';
 import 'supplier_party_member_card.dart';
 
 /// A line of a section: what it is and its value.
@@ -88,6 +93,17 @@ class BillingCustomerRecord extends ConsumerWidget {
     if (billingCustomerProblemText(l10n, outcome) case final problem?) AppSnack.error(context, problem);
   }
 
+  /// Saves the details [taken] from the linked business in the customer, at the revision it was read; the list is read
+  /// again either way.
+  Future<String?> _useTheirs(BuildContext context, WidgetRef ref, List<DetailDifference> taken) async {
+    final l10n = context.l10n;
+    final outcome = await ref
+        .read(billingCustomerCommandProvider)
+        .save(workspaceId, customer, customerWithTheirs(customer, taken), capacity: customer.capacity);
+    if (context.mounted) ref.invalidate(billingCustomersProvider(workspaceId));
+    return billingCustomerProblemText(l10n, outcome);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -123,6 +139,7 @@ class BillingCustomerRecord extends ConsumerWidget {
             child: Text(l10n.billingCustomerArchivedNote, key: const ValueKey('billing-customer-archived-note')),
           ),
         if (canManage) _actions(context, ref),
+        CustomerFiguresSection(workspaceId: workspaceId, customer: customer),
         _Section(
           title: l10n.billingCustomerIdentity,
           fields: [
@@ -166,9 +183,21 @@ class BillingCustomerRecord extends ConsumerWidget {
           CustomerContactsSection(workspaceId: workspaceId, subjectId: id, canManage: mayChange),
         // #4168 — the link to the business the customer is.
         _Section(
-          title: l10n.billingCustomerLinkSection,
+          title: l10n.linkedBusinessTitle,
           children: [
-            _linkState(context),
+            _linkState(context, ref),
+            if (link case BillingPartyLink(state: BillingPartyLinkState.confirmed, :final id))
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.sm),
+                child: LinkedBusinessDetails(
+                  key: ValueKey('linked-business-$id'),
+                  linkId: id,
+                  mine: customerDetails(customer),
+                  region: d.subdivision,
+                  onUse: mayChange ? (taken) => _useTheirs(context, ref, taken) : null,
+                ),
+              ),
+            LinkedWriteButton(party: (workspaceId: workspaceId, kind: NewLinkedRecordKind.customer, recordId: id)),
             if (canManage)
               _door(
                 key: ValueKey('billing-customer-link-$id'),
@@ -256,19 +285,20 @@ class BillingCustomerRecord extends ConsumerWidget {
   }
 
   /// Where the link stands and since when, or that there is none.
-  Widget _linkState(BuildContext context) {
+  Widget _linkState(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final live = link;
     if (live == null) return Text(l10n.billingCustomerLinkNone);
-    final dates = personalFormatOf(context).dates(DateShape.date);
-    return Wrap(
-      spacing: AppSpacing.sm,
-      runSpacing: AppSpacing.xs,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        billingLinkChip(l10n, live.state),
-        Text(l10n.businessLinkAskedOn(dates.format(live.requestedAt))),
-      ],
+    return Text(
+      liveLinkText(
+        l10n,
+        personalFormatOf(context).dates(DateShape.date).format,
+        state: live.state,
+        business: filmedName(ref, customer.subjectId, live.business),
+        requestedAt: live.requestedAt,
+        decidedAt: live.decidedAt,
+      ),
+      key: const ValueKey('billing-customer-link-state'),
     );
   }
 

@@ -64,7 +64,14 @@ class _BillingCustomersScreenState
 
   /// Opens the editor of [existing], or of a new customer.
   Future<void> _edit(String workspaceId, BillingParty? existing) =>
-      BillingCustomerFlow(ref, workspaceId: workspaceId).edit(context, existing: existing);
+      BillingCustomerFlow(ref, workspaceId: workspaceId).edit(
+        context,
+        existing: existing,
+        // a customer from a code opens: its record says that the link waits
+        onLinked: (id) {
+          if (mounted) _show(id);
+        },
+      );
 
   @override
   Widget build(BuildContext context) {
