@@ -14,7 +14,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/action_registry.dart';
 import '../../domain/page_catalogue.dart' show pageCatalogue;
-import '../../guide/guide_compiler.dart';
+import '../../guide/app_guides.dart';
 import '../../guide/guide_session.dart';
 import '../guide_host/guide_step_text.dart' show guideDestinationLabel;
 import '../recorder_labels.dart';

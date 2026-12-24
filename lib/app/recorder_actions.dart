@@ -178,4 +178,5 @@ const ActionRegistry recorderRegistry = ActionRegistry(
   ],
   safeFields: safeFields,
   acceptsPage: isCataloguePage,
+  unnamedControl: uiUnkeyed,
 );

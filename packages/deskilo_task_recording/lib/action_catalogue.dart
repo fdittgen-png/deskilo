@@ -65,6 +65,26 @@ enum ActionKind {
   final String wire;
 }
 
+/// What an action that any screen of the host may report stands for, whatever
+/// the host calls it. A guide is made from these the same way on every screen.
+enum GenericAction {
+  /// A page was opened; the target is the pattern of its address.
+  openScreen,
+
+  /// A control was tapped; the target is its name.
+  tap,
+
+  /// A field was filled in and left; the target is its name.
+  commitField,
+
+  /// A command no screen has registered as its own.
+  command,
+
+  /// A dialog, a sheet or a menu opened or closed over the page.
+  openWindow,
+  closeWindow,
+}
+
 /// The typed state of an observation.
 enum ObservationState {
   /// The command was asked for; nothing is known about its result yet.
@@ -136,6 +156,7 @@ class ActionSpec {
     this.targets = const <String>{},
     this.outcomes = const <String>{},
     this.softTargets = false,
+    this.generic,
     this.control,
     this.controlOf,
     this.ask,
@@ -148,6 +169,10 @@ class ActionSpec {
   /// #2142 — a target this build does not know is dropped on reading,
   /// not refused: the generic layer's names grow with the source.
   final bool softTargets;
+
+  /// What this action stands for when any screen may report it; null for an
+  /// action a screen has registered as its own.
+  final GenericAction? generic;
   final int version;
 
   /// The safe payload fields (safe_payload.dart) this action may carry.
@@ -210,6 +235,7 @@ class ActionRegistry {
     required this.prerequisites,
     required this.safeFields,
     required this.acceptsPage,
+    this.unnamedControl,
   });
 
   final int contractVersion;
@@ -223,6 +249,26 @@ class ActionRegistry {
 
   /// Whether a recorded page reference is one the host can navigate to.
   final bool Function(String page) acceptsPage;
+
+  /// What a recording writes as the target when the control that was used has
+  /// no listed name; null for a host whose controls all have one.
+  final String? unnamedControl;
+
+  /// Whether [target] is the name of one thing: neither missing, nor the word
+  /// for a control without a name, nor the pattern of many.
+  bool isOneTarget(String? target) =>
+      target != null && target != unnamedControl && !target.contains('{}');
+
+  /// Whether [target] names one control a guide can point at.
+  bool namesControl(String? target) =>
+      isOneTarget(target) &&
+      actions.any(
+        (a) => a.generic == GenericAction.tap && a.targets.contains(target),
+      );
+
+  /// Whether [label] is one of the messages a control of the host can show.
+  bool isLabel(Object? label) =>
+      safeFields['label']?.values.contains(label) ?? false;
 
   RecorderSurface? surface(Object? id) =>
       surfaces.where((s) => s.id == id).firstOrNull;

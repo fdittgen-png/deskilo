@@ -6,8 +6,7 @@ import 'package:deskilo/features/task_recorder/application/recorder_controller.d
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/domain/page_catalogue.dart';
-import 'package:deskilo/features/task_recorder/guide/guide_codec.dart';
-import 'package:deskilo/features/task_recorder/guide/guide_compiler.dart';
+import 'package:deskilo/features/task_recorder/guide/app_guides.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';
 import 'package:deskilo_task_recording/task_guide.dart';
 import 'package:flutter/foundation.dart' show ValueKey;

@@ -856,7 +856,6 @@
     {"id":"lib/features/task_recorder/data/recorder_store.dart#recoverRecordingLog(String id,String text,{RecordingLimits limits})","cog":46,"cyc":38,"len":133,"params":3},
     {"id":"lib/features/task_recorder/export/task_document.dart#buildTaskDocument(TaskRecording r,AppLocalizations l,{TaskDocumentOptions options,RecordingLimits limits,StoryboardPictures? illustrations})","cog":33,"cyc":29,"len":103,"params":5},
     {"id":"lib/features/task_recorder/export/task_export_labels.dart#TaskExportLabels.value(String key,String value)","cog":1,"cyc":32,"len":35,"params":2},
-    {"id":"lib/features/task_recorder/guide/guide_codec.dart#_GuideDecoder._step(Object? raw,String path,{required bool inRecovery})","cog":40,"cyc":44,"len":135,"params":3},
     {"id":"lib/features/task_recorder/package/storyboard_review.dart#StoryboardReview.parse(String text,{StoryboardLimits limits})","cog":21,"cyc":32,"len":86,"params":2},
     {"id":"lib/features/task_recorder/package/task_package.dart#readTaskPackage(Uint8List bytes,{TaskPackageLimits limits,RecordingLimits recordingLimits})","cog":32,"cyc":20,"len":95,"params":3},
     {"id":"lib/features/task_recorder/presentation/recorder_labels.dart#actionLabel(AppLocalizations l10n,String? action)","cog":1,"cyc":39,"len":75,"params":2},

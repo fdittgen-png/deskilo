@@ -5,10 +5,12 @@
 // which control an action is done with is said by the feature that owns them,
 // and read here from the app's list of all.
 import 'package:deskilo_task_recording/action_catalogue.dart';
+import 'package:deskilo_task_recording/page_catalogue.dart';
 import 'package:deskilo_task_recording/task_guide.dart' show GuideStep;
 
 import '../../../app/recorder_actions.dart' show recorderRegistry;
 import 'coverage_manifest.dart';
+import 'safe_payload.dart' show meTabField;
 
 /// Me's tabs a guide can name, each with the message key of its name: Me is
 /// one route, so they have no row of their own in the manifest.
@@ -20,7 +22,7 @@ const Map<String, String> _meTabs = {
 };
 
 /// The catalogue of this app.
-final PageCatalogue pageCatalogue = PageCatalogue(
+final AppPageCatalogue pageCatalogue = AppPageCatalogue(
   rows: routeCoverage,
   tabs: _meTabs,
   registry: recorderRegistry,
@@ -30,12 +32,13 @@ final PageCatalogue pageCatalogue = PageCatalogue(
 /// registry asks, which is a constant and so needs a function by name.
 bool isCataloguePage(String page) => pageCatalogue.holds(page);
 
-/// The pages a guide can stand on, and what is known of each.
-class PageCatalogue {
+/// The pages a guide can stand on, and what is known of each. The recording
+/// package asks it what a guide may name; the rest is what the app shows.
+class AppPageCatalogue implements PageCatalogue {
   /// A catalogue of [rows] and of the [tabs] of a page that is one route (by
   /// address, with the message key of their name); [registry] says where the
   /// surfaces are and how the actions are done.
-  PageCatalogue({
+  AppPageCatalogue({
     required List<RouteCoverage> rows,
     required this._tabs,
     required this._registry,
@@ -52,11 +55,21 @@ class PageCatalogue {
   /// ("/money/quotes/:id") or one of the tabs. The pattern is the whole rule:
   /// an address with an id in it, a query or an external link is not among
   /// them, so it can never be written down.
+  @override
   bool holds(String page) => _rows.containsKey(page) || _tabs.containsKey(page);
 
   /// [pattern], as the router matched it, when it names a page of the app.
+  @override
   String? pageOf(String? pattern) =>
       pattern != null && holds(pattern) ? pattern : null;
+
+  /// The page a recorded opening of [target] led to. Me is one route: which of
+  /// its tabs it was stands in the [payload].
+  @override
+  String? pageOpened(String? target, Map<String, String> payload) {
+    final tab = '/me?tab=${payload[meTabField]}';
+    return target == '/me' && holds(tab) ? tab : pageOf(target);
+  }
 
   /// The message key of what [page] is called: the title the page itself
   /// shows. Null on a page of one record, which is called by its [recordOf],
@@ -86,9 +99,11 @@ class PageCatalogue {
   String? entryOf(String page) => isPagePattern(page) ? listOf(page) : page;
 
   /// The page the surface [id] is on; null for a surface of no page.
+  @override
   String? pageOfSurface(String? id) => _registry.surface(id)?.page;
 
   /// The page the action [id] is done on, when its surface names one.
+  @override
   String? pageOfAction(String? id) =>
       pageOfSurface(_registry.action(id)?.surface);
 

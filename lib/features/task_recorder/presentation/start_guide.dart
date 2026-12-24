@@ -12,8 +12,8 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/unsaved_changes_guard.dart';
-import '../guide/guide_codec.dart';
-import '../guide/guide_destination.dart';
+import '../domain/page_catalogue.dart';
+import '../guide/app_guides.dart';
 import '../guide/guide_session.dart';
 
 /// Starts [guide] at [at] (its first step when null) and opens that step's

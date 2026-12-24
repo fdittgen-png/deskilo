@@ -16,7 +16,7 @@ import '../../domain/page_catalogue.dart';
 import '../recorder_labels.dart';
 import '../ui_label_words.dart';
 
-export '../../guide/guide_destination.dart' show guideStepRoute;
+export '../../guide/app_guides.dart' show guideStepRoute;
 
 /// The words for [step].
 String guideStepText(AppLocalizations l10n, GuideStep step) {

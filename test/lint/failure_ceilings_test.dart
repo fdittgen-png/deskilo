@@ -66,7 +66,7 @@ const _exceptionClassCeiling = <String, int>{
   'features/profile': 1,
   'features/reservations': 6,
   'features/stock': 2,
-  'features/task_recorder': 8,
+  'features/task_recorder': 7,
   'features/workspace': 19,
   'lib': 1,
   'packages/deskilo_document_model': 1,
@@ -76,6 +76,9 @@ const _exceptionClassCeiling = <String, int>{
   'packages/deskilo_jurisdiction_es': 1,
   'packages/deskilo_jurisdiction_it': 1,
   'packages/deskilo_money_kernel': 3,
+  // The guide codec moved here with the private exception that ends the
+  // reading of a file; it never leaves the codec.
+  'packages/deskilo_task_recording': 1,
   'packages/deskilo_tax_reference': 1,
 };
 

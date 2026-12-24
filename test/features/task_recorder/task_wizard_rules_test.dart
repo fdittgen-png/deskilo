@@ -4,7 +4,7 @@
 import 'dart:convert';
 
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
-import 'package:deskilo/features/task_recorder/guide/guide_codec.dart';
+import 'package:deskilo/features/task_recorder/guide/app_guides.dart';
 import 'package:deskilo/features/task_recorder/presentation/screens/task_wizard/task_wizard_rules.dart';
 import 'package:deskilo_task_recording/task_guide.dart';
 import 'package:flutter_test/flutter_test.dart';

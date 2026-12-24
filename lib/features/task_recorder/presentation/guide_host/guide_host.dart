@@ -34,7 +34,7 @@ import '../../../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/action_registry.dart';
 import '../../domain/page_catalogue.dart';
-import '../../guide/guide_runner.dart';
+import '../../guide/app_guides.dart';
 import '../../guide/guide_session.dart';
 import '../ui_capture.dart';
 import '../ui_label_words.dart' show uiLabelsReadyProvider;

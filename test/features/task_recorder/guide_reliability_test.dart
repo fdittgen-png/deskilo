@@ -8,7 +8,7 @@ import 'package:deskilo/features/task_recorder/data/guide_store.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_log_backends.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
-import 'package:deskilo/features/task_recorder/guide/guide_runner.dart';
+import 'package:deskilo/features/task_recorder/guide/app_guides.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';
 import 'package:deskilo/features/task_recorder/presentation/ui_capture.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';

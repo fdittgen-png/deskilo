@@ -10,7 +10,7 @@ import 'package:deskilo/core/help/help_arbiter.dart';
 import 'package:deskilo/core/observe/task_observer.dart';
 import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
-import 'package:deskilo/features/task_recorder/guide/guide_runner.dart';
+import 'package:deskilo/features/task_recorder/guide/app_guides.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';
 import 'package:deskilo/features/task_recorder/presentation/guide_host/guide_host.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';

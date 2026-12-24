@@ -84,10 +84,13 @@ class GuideRun {
 
   bool get _live => _state == GuideRunState.running;
 
-  /// Whether the action and target of [step] say WHICH thing was done. A host
-  /// answers false for a control it cannot name: such a step is heard while it
-  /// is the current one, and never carries the run ahead.
-  bool identifies(GuideStep step) => true;
+  /// Whether the action and target of [step] say WHICH thing was done. A tap on
+  /// a control without a listed name, or a generic step without a target,
+  /// happens in many places: such a step is heard while it is the current one,
+  /// and never carries the run ahead.
+  bool _identifies(GuideStep step) => step.target == null
+      ? registry.action(step.action)?.generic == null
+      : step.target != registry.unnamedControl;
 
   /// The person did [actionId] on a form — on [target] when the recorder
   /// could name the control. A step that names its control completes only
@@ -150,7 +153,7 @@ class GuideRun {
       if (ahead && _finished(step)) continue;
       if (_matches(step, actionId, target) &&
           !_waiting(step) &&
-          (!ahead || identifies(step))) {
+          (!ahead || _identifies(step))) {
         return step;
       }
       if (ahead && !step.optional) break;
@@ -178,7 +181,7 @@ class GuideRun {
   GuideStep? _heardOutOfOrder(String actionId, String? target) {
     if (!_live) return null;
     final same = guide.steps
-        .where((s) => _matches(s, actionId, target) && identifies(s))
+        .where((s) => _matches(s, actionId, target) && _identifies(s))
         .toList();
     for (final step in same) {
       if (statusOf(step.id) == GuideStepStatus.passed) return step;
