@@ -201,7 +201,7 @@ void main() {
 }
 
 /// The Demo's book, where every booking is closed: the server's refusal as it raises it.
-class _Closing extends DemoSessionBooking {
+class _Closing extends ClassBook {
   _Closing(super.now);
 
   @override

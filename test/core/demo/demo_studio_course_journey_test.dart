@@ -572,7 +572,7 @@ void main() {
             bookingId: priya.bookingId,
             how: SettleHow.invoice,
           );
-      expect(await open(), (3, 5300), reason: 'its classes alone');
+      expect(await demo.read(openPlacesPortProvider).open(_ws), isEmpty, reason: 'nobody owes a class of the studio');
       expect(tester.takeException(), isNull);
     },
   );

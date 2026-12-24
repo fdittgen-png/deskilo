@@ -21,20 +21,33 @@ int classOnRequestDay(DateTime today) {
 const classCalledOffId = 'demo-session-barre-4';
 
 /// A book on the clock [now] with those classes put in, and each state of a booking once for whoever reads theirs.
-DemoSessionBooking classBook(DateTime Function() now, {int Function(String serviceId)? priceOf}) {
-  final day = demoDateOf(now());
+DemoSessionBooking classBook(DateTime Function() now, {int Function(String serviceId)? priceOf}) =>
+    ClassBook(now, priceOf: priceOf);
+
+/// That book, for a test that answers one of its acts another way.
+class ClassBook extends DemoSessionBooking {
+  ClassBook(super.now, {super.priceOf}) : super(held: _held) {
+    _putClasses(this, priceOf);
+  }
+}
+
+DemoHeldClass _has(String id, SessionBookingState state, {int? position, bool late = false}) =>
+    (sessionId: 'demo-session-$id', state: state, position: position, late: late);
+
+final _held = [
+  _has('yoga-2', SessionBookingState.booked),
+  _has('pilates-3', SessionBookingState.waiting, position: 1),
+  _has('pilates-5', SessionBookingState.booked),
+  _has('barre-4', SessionBookingState.cancelled),
+  _has('yoga-1', SessionBookingState.cancelled, late: true),
+];
+
+/// Puts the fixed classes into [book], each priced by [priceOf].
+void _putClasses(DemoSessionBooking book, int Function(String serviceId)? priceOf) {
+  final day = demoDateOf(book.now());
   DateTime at(int d, int hour, [int minute = 0]) => demoAt(day.year, day.month, day.day + d, hour, minute);
   const lumiere = (room: 'Studio Lumière', practitionerId: 'demo-practitioner-ines');
   const cabine = (room: 'Cabine 2', practitionerId: 'demo-practitioner-tom');
-  DemoHeldClass has(String id, SessionBookingState state, {int? position, bool late = false}) =>
-      (sessionId: 'demo-session-$id', state: state, position: position, late: late);
-  final book = DemoSessionBooking(now, priceOf: priceOf, held: [
-    has('yoga-2', SessionBookingState.booked),
-    has('pilates-3', SessionBookingState.waiting, position: 1),
-    has('pilates-5', SessionBookingState.booked),
-    has('barre-4', SessionBookingState.cancelled),
-    has('yoga-1', SessionBookingState.cancelled, late: true),
-  ]);
   void put(String id, String name, DateTime start, ({String room, String practitionerId}) where, int capacity, int taken,
       {int waiting = 0, String level = ''}) {
     final service = 'demo-service-${name.toLowerCase().replaceAll(' ', '-')}';
@@ -57,5 +70,4 @@ DemoSessionBooking classBook(DateTime Function() now, {int Function(String servi
   put('inversions-w1', classOnRequestName, at(-(back == 0 ? 7 : back), 11, 30), studioA, classOnRequestPlaces, 0,
       level: 'Advanced');
   book.calledOff.add(classCalledOffId);
-  return book;
 }
