@@ -288,7 +288,7 @@ void main() {
       final id = await purchases.saveDraft(
         'ws-1',
         'req-1',
-        const PurchaseBillDraft(grossCents: 115000, supplierId: _lessor, description: 'Rent of January'),
+        PurchaseBillDraft(grossCents: 115000, supplierId: _lessor, description: 'Rent of January', originalDate: DateTime(2027, 1, 2)),
       );
       final match = ExpectedBillMatch(purchases, CommitmentCommands(commitments), both.together);
       expect(await match('ws-1', id), isTrue);

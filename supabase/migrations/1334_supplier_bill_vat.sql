@@ -875,6 +875,33 @@ $function$;
 revoke execute on function public.compute_postings(uuid, uuid, date, date) from public, anon;
 grant execute on function public.compute_postings(uuid, uuid, date, date) to authenticated;
 
+-- The account of a role is looked up for every line of the books, so its query is planned once and kept (plpgsql); a
+-- function in plain SQL is planned again at each call. The answer is the same.
+-- restates 0518
+create or replace function public.posting_account(p_issuer_site_id uuid, p_role text, p_qualifier text, p_day date)
+returns table (code text, problem text) language plpgsql stable security definer set search_path to 'public' as $function$
+declare
+  v_account uuid;
+begin
+  select m.account_id into v_account
+    from public.book_mappings m
+   where m.issuer_site_id = p_issuer_site_id
+     and m.effective_from <= p_day
+     and (m.role = p_role || ':' || coalesce(nullif(p_qualifier, ''), '-') or m.role = p_role)
+   order by (m.role = p_role) asc, m.effective_from desc
+   limit 1;
+  return query
+    select a.code,
+           case when v_account is null then 'unmappedRole'
+                when a.id is null or a.issuer_site_id <> p_issuer_site_id or not a.is_posting
+                     or a.account_type <> public.book_role_account_type(p_role) then 'badAccount'
+           end
+      from (select 1) one
+      left join public.book_accounts a on a.id = v_account;
+end;
+$function$;
+revoke execute on function public.posting_account(uuid, text, text, date) from public, anon, authenticated;
+
 -- The check of a period reads the books of the period in one go.
 -- restates 1307
 CREATE OR REPLACE FUNCTION public.period_check_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_tz text, p_utc_days datemultirange)
