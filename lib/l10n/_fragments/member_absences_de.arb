@@ -1,0 +1,20 @@
+{
+  "@@locale": "de",
+  "featureMemberAbsencesTitle": "Abwesenheiten",
+  "featureMemberAbsencesDesc": "Eine Person bittet um freie Zeit oder meldet eine dringende Abwesenheit. Wer in der Prüfregel genannt ist, entscheidet. Kurse und Termine zeigen, wer nicht da ist, und sonst erfährt niemand den Grund.",
+  "eventTypeMemberAbsence": "Abwesenheit eines Mitglieds",
+  "eventMemberAbsenceLine": "{person} ist nicht da",
+  "refusalAbsenceAway": "Diese Person ist dann nicht da. Wählen Sie eine andere Zeit oder eine andere Person.",
+  "refusalAbsenceClassAssigned": "Dieser Person wurde inzwischen ein Kurs zugeteilt. Sehen Sie sich die betroffenen Kurse an und entscheiden Sie dann erneut.",
+  "refusalAbsenceUnknown": "Diese Abwesenheit gibt es nicht.",
+  "refusalAbsencePast": "Diese Zeit ist schon vorbei.",
+  "refusalAbsenceNoHours": "An diesem Tag gibt es keine Arbeitszeit, also auch keinen halben Tag. Bitten Sie um den ganzen Tag.",
+  "refusalAbsenceAsked": "Es sind schon weitere Tage angefragt. Warten Sie zuerst die Antwort ab.",
+  "refusalAbsenceBegun": "Diese Abwesenheit hat begonnen. Beenden Sie sie mit der Rückkehr.",
+  "refusalAbsenceNotBegun": "Diese Abwesenheit hat noch nicht begonnen. Ziehen Sie sie stattdessen zurück.",
+  "refusalAbsenceOver": "Diese Abwesenheit ist schon vorbei.",
+  "refusalAbsenceEarlier": "Wählen Sie einen späteren Tag.",
+  "refusalAbsenceSettled": "Diese Abwesenheit lässt sich so nicht mehr ändern.",
+  "refusalAbsenceShape": "Wählen Sie einen Grund und die Tage, vom ersten bis zum letzten.",
+  "refusalAbsenceNotSaved": "Die Abwesenheit wurde nicht gespeichert."
+}

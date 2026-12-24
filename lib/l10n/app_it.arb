@@ -9411,6 +9411,7 @@
   },
   "eventLineForSubject": "{line} per {name}",
   "eventLineRepeated": "{line} ×{count}",
+  "eventMemberAbsenceLine": "{person} sarà assente",
   "eventMemberRolesLeft": "{actor} se n'è andato: {roles}. Restano senza questa persona.",
   "eventOpenSource": "Apri il documento di acquisto",
   "eventOutcomeApplied": "Fatto",
@@ -9610,6 +9611,7 @@
   "@eventTypeMatrixChange": {
     "description": "#982 validation domains: eventTypeMatrixChange"
   },
+  "eventTypeMemberAbsence": "Assenza di un membro",
   "eventTypeMemberJoin": "Nuovo membro",
   "eventTypeMemberRolesLeft": "Ruoli rimasti senza la loro persona",
   "eventTypeMemberStatusChange": "Cambio di adesione",
@@ -10579,6 +10581,8 @@
   "@featureMeetingRoomsTitle": {
     "description": "#2631 meeting rooms: featureMeetingRoomsTitle"
   },
+  "featureMemberAbsencesDesc": "Una persona chiede del tempo libero o segnala un’assenza urgente. Decidono le persone indicate nella regola di convalida. I corsi e gli appuntamenti mostrano chi è assente, e nessun altro sa perché.",
+  "featureMemberAbsencesTitle": "Assenze",
   "featureMemberAccountMenuDesc": "Un membro che non amministra nulla incontra Il mio account invece di Impostazioni — la stessa schermata, che già gli mostra solo il suo account, la sua adesione e le sue preferenze, con il nome che lo dice. Chi ha un ruolo che concede amministrazione conserva Impostazioni e tutto ciò che apre. Questo rinomina una voce; non concede e non toglie nulla.",
   "@featureMemberAccountMenuDesc": {
     "description": "#1598 member account menu: featureMemberAccountMenuDesc"
@@ -22381,6 +22385,19 @@
   "refStatusPaid": "Pagata",
   "refStatusRefunded": "Rimborsata",
   "refTypeCreditNote": "Nota di credito",
+  "refusalAbsenceAsked": "Sono già stati chiesti altri giorni. Aspetti prima la risposta.",
+  "refusalAbsenceAway": "Questa persona è assente in quel momento. Scelga un altro orario o un’altra persona.",
+  "refusalAbsenceBegun": "Questa assenza è iniziata. La concluda segnalando il rientro.",
+  "refusalAbsenceClassAssigned": "Nel frattempo è stato assegnato un corso a questa persona. Guardi i corsi interessati, poi decida di nuovo.",
+  "refusalAbsenceEarlier": "Scelga un giorno successivo.",
+  "refusalAbsenceNoHours": "Quel giorno non ci sono ore di lavoro, quindi non c’è mezza giornata. Chieda la giornata intera.",
+  "refusalAbsenceNotBegun": "Questa assenza non è iniziata. La ritiri invece.",
+  "refusalAbsenceNotSaved": "L’assenza non è stata salvata.",
+  "refusalAbsenceOver": "Questa assenza è già finita.",
+  "refusalAbsencePast": "Questo periodo è già passato.",
+  "refusalAbsenceSettled": "Questa assenza non si può più modificare così.",
+  "refusalAbsenceShape": "Scelga un motivo e i giorni, dal primo all’ultimo.",
+  "refusalAbsenceUnknown": "Questa assenza non esiste.",
   "refusalAccountingClosed": "Questo collegamento non lo consente più: è stato revocato o ha già inviato documenti. Lo revochi e si colleghi di nuovo. Non è stato salvato nulla.",
   "refusalAccountingExportProfile": "Questo profilo di esportazione non può essere usato: scegliere uno che l’attività conserva, oppure chiedere al titolare di ripristinarlo.",
   "@refusalAccountingExportProfile": {

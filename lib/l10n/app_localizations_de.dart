@@ -16550,6 +16550,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventMemberAbsenceLine(String person) {
+    return '$person ist nicht da';
+  }
+
+  @override
   String eventMemberRolesLeft(Object actor, Object roles) {
     return '$actor ist gegangen: $roles. Diese bleiben ohne die Person.';
   }
@@ -16970,6 +16975,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeMatrixChange => 'Änderung der Berechtigungsmatrix';
+
+  @override
+  String get eventTypeMemberAbsence => 'Abwesenheit eines Mitglieds';
 
   @override
   String get eventTypeMemberJoin => 'Neues Mitglied';
@@ -18895,6 +18903,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureMeetingRoomsTitle => 'Besprechungsräume';
+
+  @override
+  String get featureMemberAbsencesDesc =>
+      'Eine Person bittet um freie Zeit oder meldet eine dringende Abwesenheit. Wer in der Prüfregel genannt ist, entscheidet. Kurse und Termine zeigen, wer nicht da ist, und sonst erfährt niemand den Grund.';
+
+  @override
+  String get featureMemberAbsencesTitle => 'Abwesenheiten';
 
   @override
   String get featureMemberAccountMenuDesc =>
@@ -41081,6 +41096,54 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get refTypeCreditNote => 'Gutschrift';
+
+  @override
+  String get refusalAbsenceAsked =>
+      'Es sind schon weitere Tage angefragt. Warten Sie zuerst die Antwort ab.';
+
+  @override
+  String get refusalAbsenceAway =>
+      'Diese Person ist dann nicht da. Wählen Sie eine andere Zeit oder eine andere Person.';
+
+  @override
+  String get refusalAbsenceBegun =>
+      'Diese Abwesenheit hat begonnen. Beenden Sie sie mit der Rückkehr.';
+
+  @override
+  String get refusalAbsenceClassAssigned =>
+      'Dieser Person wurde inzwischen ein Kurs zugeteilt. Sehen Sie sich die betroffenen Kurse an und entscheiden Sie dann erneut.';
+
+  @override
+  String get refusalAbsenceEarlier => 'Wählen Sie einen späteren Tag.';
+
+  @override
+  String get refusalAbsenceNoHours =>
+      'An diesem Tag gibt es keine Arbeitszeit, also auch keinen halben Tag. Bitten Sie um den ganzen Tag.';
+
+  @override
+  String get refusalAbsenceNotBegun =>
+      'Diese Abwesenheit hat noch nicht begonnen. Ziehen Sie sie stattdessen zurück.';
+
+  @override
+  String get refusalAbsenceNotSaved =>
+      'Die Abwesenheit wurde nicht gespeichert.';
+
+  @override
+  String get refusalAbsenceOver => 'Diese Abwesenheit ist schon vorbei.';
+
+  @override
+  String get refusalAbsencePast => 'Diese Zeit ist schon vorbei.';
+
+  @override
+  String get refusalAbsenceSettled =>
+      'Diese Abwesenheit lässt sich so nicht mehr ändern.';
+
+  @override
+  String get refusalAbsenceShape =>
+      'Wählen Sie einen Grund und die Tage, vom ersten bis zum letzten.';
+
+  @override
+  String get refusalAbsenceUnknown => 'Diese Abwesenheit gibt es nicht.';
 
   @override
   String get refusalAccountingClosed =>

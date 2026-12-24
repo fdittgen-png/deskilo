@@ -181,6 +181,10 @@ enum EventType {
   /// read and decide it; the session keeps its practitioner until a planner changes it (1221).
   sessionSubstitute('session_substitute'),
 
+  /// A member asks to be away, or for more days of an absence that was approved: whoever the rule names decides. The event
+  /// holds the time and never the reason.
+  memberAbsence('member_absence'),
+
   /// A practitioner's room reservation that waits for a validation: the room is held meanwhile, kept when it is accepted
   /// and free again when it is refused or left unanswered.
   sessionRoomReservation('session_room_reservation'),

@@ -16378,6 +16378,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventMemberAbsenceLine(String person) {
+    return '$person will be away';
+  }
+
+  @override
   String eventMemberRolesLeft(Object actor, Object roles) {
     return '$actor left: $roles. These stay without them.';
   }
@@ -16788,6 +16793,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeMatrixChange => 'Permission matrix change';
+
+  @override
+  String get eventTypeMemberAbsence => 'Absence of a member';
 
   @override
   String get eventTypeMemberJoin => 'New member';
@@ -18700,6 +18708,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureMeetingRoomsTitle => 'Meeting rooms';
+
+  @override
+  String get featureMemberAbsencesDesc =>
+      'A person asks for time off or reports an urgent absence. The people named in the validation rule decide. Classes and appointments show who is away, and nobody else learns why.';
+
+  @override
+  String get featureMemberAbsencesTitle => 'Absences';
 
   @override
   String get featureMemberAccountMenuDesc =>
@@ -40665,6 +40680,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refTypeCreditNote => 'Credit note';
+
+  @override
+  String get refusalAbsenceAsked =>
+      'More days are already asked for. Wait for the answer first.';
+
+  @override
+  String get refusalAbsenceAway =>
+      'This person is away then. Choose another time or another person.';
+
+  @override
+  String get refusalAbsenceBegun =>
+      'This absence has begun. End it by returning.';
+
+  @override
+  String get refusalAbsenceClassAssigned =>
+      'A class was given to this person in the meantime. Look at the classes concerned, then decide again.';
+
+  @override
+  String get refusalAbsenceEarlier => 'Choose a later day.';
+
+  @override
+  String get refusalAbsenceNoHours =>
+      'There are no working hours that day, so it has no half. Ask for the whole day.';
+
+  @override
+  String get refusalAbsenceNotBegun =>
+      'This absence has not begun. Withdraw it instead.';
+
+  @override
+  String get refusalAbsenceNotSaved => 'The absence was not saved.';
+
+  @override
+  String get refusalAbsenceOver => 'This absence is already over.';
+
+  @override
+  String get refusalAbsencePast => 'This time is already over.';
+
+  @override
+  String get refusalAbsenceSettled =>
+      'This absence can no longer be changed that way.';
+
+  @override
+  String get refusalAbsenceShape =>
+      'Choose a reason and the days, from the first to the last.';
+
+  @override
+  String get refusalAbsenceUnknown => 'There is no such absence.';
 
   @override
   String get refusalAccountingClosed =>

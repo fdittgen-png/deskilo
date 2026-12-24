@@ -1918,6 +1918,13 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       }
     },
   ),
+  // An absence asked for: when, never why.
+  WorkspaceFeature.memberAbsences: _state(
+    _owner,
+    'Chiara asks for a morning off next week; the request waits for Ada and says when she will be away, not why',
+    (w) => w.f.events.events.any((e) =>
+        e.type == EventType.memberAbsence && e.status == EventStatus.pending && !e.payload.containsKey('kind')),
+  ),
   // Freelance fees: who can earn one. A fee is stated for the business behind a freelance teacher, never for an employee.
   WorkspaceFeature.sessionFreelanceFees: _state(
     _owner,
