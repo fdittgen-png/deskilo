@@ -43,8 +43,8 @@ AS $function$
                          'reference', d.original_reference, 'amount_cents', k.amount_cents) order by d.original_reference, k.id)
           from carried k join public.suppliers su on su.id = k.supplier_id join public.purchase_documents d on d.id = k.credit_document_id), '[]'::jsonb)
       else '[]'::jsonb end,
-    'refund_left_cents', case when line.money_in then line.left_cents else 0 end,
-    'refund_candidates', coalesce((
+    'supplier_refund_left_cents', case when line.money_in then line.left_cents else 0 end,
+    'supplier_credit_candidates', coalesce((
         select jsonb_agg(jsonb_build_object('credit_id', c.id, 'purchase_id', c.credit_document_id, 'supplier_id', c.supplier_id, 'supplier', su.name,
                          'reference', d.original_reference, 'left_cents', c.left_cents, 'amount_cents', least(c.left_cents, line.left_cents), 'payer', c.payer)
                          order by c.payer desc, c.left_cents = line.left_cents desc, c.created_datetime, c.id)

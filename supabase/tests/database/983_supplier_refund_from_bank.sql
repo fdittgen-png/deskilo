@@ -200,14 +200,14 @@ do $s$ begin
   update public.purchase_obligations set state = 'held', hold_reason = 'variance', hold_expected_cents = 69584 where purchase_id = pg_temp.k('PAID');
   perform pg_temp.doc('WAITS', 'bill', 4400, 0, null, 'EUR', 'f1', 'pending'), pg_temp.doc('SKETCH', 'bill', 4500, 0, null, 'EUR', 'f1', 'draft');
 end $s$;
-select is(split_part(pg_temp.offers('from plume', 'refund_candidates', 'supplier', 'reference', 'amount_cents', 'payer'), ', ', 1),
+select is(split_part(pg_temp.offers('from plume', 'supplier_credit_candidates', 'supplier', 'reference', 'amount_cents', 'payer'), ', ', 1),
           'Atelier Plume/P2/1200/true', 'the payer''s credit of the same amount comes first');
-select matches(pg_temp.offers('from plume', 'refund_candidates', 'reference', 'payer'), '^P2/true, (P1/true, N3/true|N3/true, P1/true), B2/false$', 'then the payer''s others, then another supplier''s of that amount');
-select is(pg_temp.offers('equal', 'refund_candidates', 'reference', 'payer'), 'P1/false', 'a credit of the amount is offered for an unknown payer');
-select is(pg_temp.offers('no one', 'refund_candidates', 'reference'), null, 'an unknown payer and amount get no offer');
-select is(pg_temp.offers('whole', 'refund_candidates', 'reference'), null, 'a movement matched whole gets none');
+select matches(pg_temp.offers('from plume', 'supplier_credit_candidates', 'reference', 'payer'), '^P2/true, (P1/true, N3/true|N3/true, P1/true), B2/false$', 'then the payer''s others, then another supplier''s of that amount');
+select is(pg_temp.offers('equal', 'supplier_credit_candidates', 'reference', 'payer'), 'P1/false', 'a credit of the amount is offered for an unknown payer');
+select is(pg_temp.offers('no one', 'supplier_credit_candidates', 'reference'), null, 'an unknown payer and amount get no offer');
+select is(pg_temp.offers('whole', 'supplier_credit_candidates', 'reference'), null, 'a movement matched whole gets none');
 select is(pg_temp.offers('whole', 'supplier_refunds', 'supplier', 'reference', 'amount_cents'), 'Atelier Plume/N1/9759', 'it says what it is');
-select unalike(pg_temp.offers('larger', 'refund_candidates', 'supplier'), '%Bern AG%', 'a movement with a rest is offered further credits of its supplier only');
+select unalike(pg_temp.offers('larger', 'supplier_credit_candidates', 'supplier'), '%Bern AG%', 'a movement with a rest is offered further credits of its supplier only');
 select is(pg_temp.offers('held', 'waiting_bills', 'supplier', 'reference', 'amount_cents', 'state', 'hold_reason'), 'Atelier Plume/PAID/79343/held/variance',
           'money out names the held bill of its payee and amount, with the reason');
 select is(pg_temp.offers('waits', 'waiting_bills', 'reference', 'state'), 'WAITS/pending', 'and the bill that waits for approval');
