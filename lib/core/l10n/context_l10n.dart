@@ -2,6 +2,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../l10n/app_localizations_en.dart';
 
 /// The strings of the app, never null (#2388).
 ///
@@ -17,4 +18,4 @@ extension ContextL10n on BuildContext {
 
 /// The English strings, from the ARB — what a context without delegates
 /// reads.
-final AppLocalizations englishL10n = lookupAppLocalizations(const Locale('en'));
+final AppLocalizations englishL10n = AppLocalizationsEn();

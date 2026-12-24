@@ -28749,6 +28749,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String languageBeingFetched(String language) {
+    return 'Loading $language …';
+  }
+
+  @override
   String get languageNameCS => 'Czech';
 
   @override
@@ -28798,6 +28803,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageNameSV => 'Swedish';
+
+  @override
+  String languageNotFetched(String language) {
+    return 'DesKilo could not be loaded in $language. For now you see it in English.';
+  }
 
   @override
   String get languageSystemDefault => 'System default';

@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../browser/page_reload.dart';
+import '../l10n/app_language.dart';
 import '../l10n/context_l10n.dart';
 import 'demo_persona.dart';
 import 'demo_runtime.dart' deferred as runtime;
@@ -158,20 +159,23 @@ class _GateFrame extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    localizationsDelegates: const [
-      AppLocalizations.delegate,
-      GlobalMaterialLocalizations.delegate,
-      GlobalWidgetsLocalizations.delegate,
-      GlobalCupertinoLocalizations.delegate,
-    ],
-    supportedLocales: AppLocalizations.supportedLocales,
-    theme: DeskiloTheme.light(),
-    darkTheme: DeskiloTheme.dark(),
-    // No navigator: the address the visitor arrived on belongs to the Demo's
-    // own router, which takes it once the library is there. A `home` would
-    // make this frame try that address itself and report it as unknown.
-    builder: (context, _) => Scaffold(body: child),
+  Widget build(BuildContext context) => AppLanguage(
+    builder: (context, locale) => MaterialApp(
+      debugShowCheckedModeBanner: false,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: locale,
+      theme: DeskiloTheme.light(),
+      darkTheme: DeskiloTheme.dark(),
+      // No navigator: the address the visitor arrived on belongs to the Demo's
+      // own router, which takes it once the library is there. A `home` would
+      // make this frame try that address itself and report it as unknown.
+      builder: (context, _) => Scaffold(body: LanguageNotice(child: child)),
+    ),
   );
 }

@@ -15960,6 +15960,7 @@
   "kitScrollForward": "Scorri avanti",
   "labelWithValue": "{label}: {value}",
   "languageAvailableHint": "DesKilo è disponibile nelle lingue seguenti. Su un dispositivo impostato in un'altra lingua, viene mostrato in {fallback}.",
+  "languageBeingFetched": "Caricamento della lingua: {language} …",
   "languageNameCS": "Ceco",
   "@languageNameCS": {
     "description": "#713 - language name in the format picker"
@@ -16028,6 +16029,7 @@
   "@languageNameSV": {
     "description": "#713 - language name in the format picker"
   },
+  "languageNotFetched": "Impossibile caricare DesKilo in questa lingua: {language}. Per ora è mostrato in inglese.",
   "languageSystemDefault": "Predefinita di sistema",
   "languageTitle": "Lingua",
   "lateDepositAmounts": "{late} ricevuti per l’acconto {number} di {deposit}",

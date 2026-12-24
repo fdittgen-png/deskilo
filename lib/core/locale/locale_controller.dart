@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../storage/prefs_stores.dart';
+import '../trace/trace_logger.dart';
 
 part 'locale_controller.g.dart';
 
@@ -19,6 +20,18 @@ abstract class LocaleStore {
 
 class _PrefsLocaleStore extends PrefsStringStore implements LocaleStore {
   const _PrefsLocaleStore() : super('locale_override');
+}
+
+/// The language chosen on this device, read before any provider exists; null
+/// follows the device, also when the choice cannot be read.
+Future<Locale?> languageChosenHere() async {
+  try {
+    final code = await const _PrefsLocaleStore().read();
+    return code == null ? null : Locale(code);
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('l10n', 'the chosen language could not be read', error: e, stackTrace: st);
+    return null;
+  }
 }
 
 @Riverpod(keepAlive: true)

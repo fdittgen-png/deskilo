@@ -44277,6 +44277,12 @@ abstract class AppLocalizations {
   /// **'DesKilo is available in the languages below. A device set to any other language shows it in {fallback}.'**
   String languageAvailableHint(String fallback);
 
+  /// The same line while the language is fetched again.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading {language} …'**
+  String languageBeingFetched(String language);
+
   /// #713 - language name in the format picker
   ///
   /// In en, this message translates to:
@@ -44378,6 +44384,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Swedish'**
   String get languageNameSV;
+
+  /// One line above the page: the app is shown in English because the person's language could not be fetched. The button beside it says Try again.
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo could not be loaded in {language}. For now you see it in English.'**
+  String languageNotFetched(String language);
 
   /// Language option that follows the device locale instead of an override
   ///
