@@ -48,5 +48,6 @@
   "clientConsentNothingToWithdraw": "Nur eine gegebene Einwilligung kann widerrufen werden.",
   "clientConsentBySubject": "Vom Kunden in seinem Konto erfasst",
   "clientConsentByStaff": "Vom Team für den Kunden erfasst: {evidence}",
-  "clientConsentLine": "{purpose} ({document}): {decision}"
+  "clientConsentLine": "{purpose} ({document}): {decision}",
+  "erasureStoreClientRecords": "Der Bereich behält, was er aus eigener Pflicht aufbewahren muss"
 }

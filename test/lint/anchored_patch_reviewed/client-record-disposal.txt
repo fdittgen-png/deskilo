@@ -1,0 +1,4 @@
+# Restates erase_my_membership from the live definition (the snapshot of pg_get_functiondef after 1349), with the custom
+# answers of 0323, the scheduled terms, the birthday of 0668, the addresses and the absences, compared line by line: one line
+# more, the client records erased after the absences. pgTAP 350, 351, 425, 954 and 980 run the earlier rules, 899 the new one.
+erase_my_membership@1350
