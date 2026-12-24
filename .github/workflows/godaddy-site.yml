@@ -47,9 +47,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # The build runs a third-party action, and the package is tried in a browser that a third-party
-  # library drives: neither job holds write access or keeps credentials. The job that pushes runs
-  # only GitHub's own actions.
+  # The build runs a third-party action, and a third-party library drives the browser of the trial:
+  # no job but the last holds write access or keeps credentials, and the trial gets a copy of a
+  # package that is stored already. The job that pushes runs only GitHub's own actions.
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -177,10 +177,41 @@ jobs:
           SOURCE_SHA: ${{ needs.build.outputs.sha }}
         run: bash source/scripts/godaddy_site_smoke_refuses.sh site "$SOURCE_SHA"
 
+      - uses: actions/upload-artifact@v7
+        with:
+          name: deskilo-site-${{ needs.build.outputs.sha }}
+          path: deskilo-site.zip
+          retention-days: 30
+
+      # The branch as it is tried and then committed. Hidden files stay out: git's own folder, and
+      # .gitignore, which no step here changes.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site-branch
+          path: site
+          retention-days: 1
+
+  browser:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: site-branch
+          path: site
+
       - name: Come back with a browser that keeps scripts, and open the workbench without a network
         # The runner's own Chrome; a browser is installed only where the image has none.
         # SITE_SERVER: the server of the package, which this job has beside the source.
-        timeout-minutes: 10
         env:
           SITE_SERVER: site/server.js
         run: |
@@ -196,22 +227,8 @@ jobs:
           node --test source/tool/web/two_builds_test.mjs
           node source/tool/web/task_offline_probe.mjs --site site/public --base /app/
 
-      - uses: actions/upload-artifact@v7
-        with:
-          name: deskilo-site-${{ needs.build.outputs.sha }}
-          path: deskilo-site.zip
-          retention-days: 30
-
-      # The branch as the next job commits it. Hidden files stay out: git's own folder, and
-      # .gitignore, which no step here changes.
-      - uses: actions/upload-artifact@v7
-        with:
-          name: site-branch
-          path: site
-          retention-days: 1
-
   publish:
-    needs: [build, package]
+    needs: [build, package, browser]
     if: inputs.push == true
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -237,13 +254,16 @@ jobs:
           SOURCE_SHA: ${{ needs.build.outputs.sha }}
         run: |
           set -euo pipefail
-          # The folders are exchanged whole: what the tried package no longer has leaves the branch.
-          rm -rf site/public site/build site/web
-          cp -R tried/. site/
+          # The three folders the builder writes are exchanged whole: what the package no longer has
+          # leaves the branch. The server and its own files stay those of the branch.
+          for folder in public build web; do
+            rm -rf "site/$folder"
+            cp -R "tried/$folder" "site/$folder"
+          done
           cd site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add -A -- public build web
           if git diff --cached --quiet; then echo "the package is unchanged — nothing to commit"; exit 0; fi
           git commit -q -m "site: build from ${SOURCE_SHA:0:8}"
           git push origin "HEAD:$SITE_BRANCH"
