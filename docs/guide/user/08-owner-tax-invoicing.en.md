@@ -1643,6 +1643,8 @@ You look at how the workspace performs.
 - You only see analyses you are allowed to read.
 - Collected is payments matched to invoices. It is not a profit: no costs are in the figure.
 - The current period is partial; its figures still change.
+- Under a figure stands at most one line: the one that changes its meaning, for example that the period is not over or that something is left out.
+- **How this is counted**, at the end of the page, opens everything else: what the figures share first, once, then each figure's own notes under its name. The PDF prints the notes with each figure.
 
 **See also:** [The Invoicing screen](help:user.invoicing.hub)
 

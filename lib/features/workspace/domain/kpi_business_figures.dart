@@ -8,6 +8,7 @@ library;
 
 import 'kpi_bank.dart';
 import 'kpi_customers.dart';
+import 'kpi_first_figures.dart';
 import 'kpi_items.dart';
 import 'kpi_sales.dart';
 import 'kpi_vendors.dart';
@@ -20,4 +21,5 @@ const businessFigureKpis = <KpiDefinition>[
   ...salesKpis,
   ...itemKpis,
   ...bankKpis,
+  ...firstFigureKpis,
 ];

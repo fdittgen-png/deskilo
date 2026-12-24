@@ -35,6 +35,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
+import '../helpers/device_answers.dart';
 import '../helpers/mock_providers.dart';
 
 /// Counts the live session's sign-outs: a visit must cause none.
@@ -169,6 +170,9 @@ Future<void> _consent(WidgetTester tester) async {
 }
 
 void main() {
+  setUp(answerForTheDevice);
+  tearDown(noDeviceAnswers);
+
   testWidgets('the example opens while signed in; a change lands in the demo '
       'only; Return brings the person back to the same setup screen, still '
       'signed in', (tester) async {

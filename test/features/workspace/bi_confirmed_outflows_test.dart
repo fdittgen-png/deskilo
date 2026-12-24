@@ -14,6 +14,7 @@ import 'package:deskilo/features/workspace/domain/bi_modules.dart';
 import 'package:deskilo/features/workspace/domain/bi_query.dart';
 import 'package:deskilo/features/workspace/domain/kpi_purchases.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/bi_how_counted.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/bi_module_section.dart';
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -82,9 +83,12 @@ Future<void> _pumpCard(WidgetTester tester, Map<String, Object?> row) async {
             children: [
               BiModuleSection(
                 module: biModules.firstWhere((m) => m.id == _outflows),
-                query: const BiQueryContext(
-                  period: BiPeriodRef.fixed(BiPeriod(BiGrain.month, 2026, 12)),
-                ),
+                query: _december,
+              ),
+              BiHowCounted(
+                workspaceId: 'ws-1',
+                modules: [biModules.firstWhere((m) => m.id == _outflows)],
+                query: _december,
               ),
             ],
           ),
@@ -94,6 +98,11 @@ Future<void> _pumpCard(WidgetTester tester, Map<String, Object?> row) async {
   );
   await _settle(tester);
 }
+
+/// The month the card shows.
+const _december = BiQueryContext(
+  period: BiPeriodRef.fixed(BiPeriod(BiGrain.month, 2026, 12)),
+);
 
 void main() {
   test('the confirmed amount is read exactly; one that cannot travel '
@@ -138,6 +147,8 @@ void main() {
       ),
       findsOneWidget,
     );
+    await tester.tap(find.byKey(const ValueKey('bi-how-counted')));
+    await tester.pump();
     expect(
       find.textContaining(
         'counted in the month the payment was reported',

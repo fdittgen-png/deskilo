@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// A test of the whole app runs the app's own composition, so it asks the device: for the settings it keeps, for a folder, to
+// set the title of its window. The test process has no device, and there a question stays open for good: whatever waits for
+// the answer, and with it the whole app of that test, stays in memory until the last test of the process has ended.
+import 'package:deskilo/core/privacy/switcher_cover.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// What each of these channels answers with: nothing, in its own encoding.
+final Map<String, ByteData?> _nothing = {
+  SystemChannels.platform.name: SystemChannels.platform.codec.encodeSuccessEnvelope(null),
+  for (final name in const [SwitcherCover.channelName, 'plugins.flutter.io/path_provider'])
+    name: const StandardMethodCodec().encodeSuccessEnvelope(null),
+};
+
+/// Answers for a device that has kept no setting, has no folder to offer, and takes every title and cover; a channel a test
+/// answers itself stays with that test. To be taken back with [noDeviceAnswers].
+void answerForTheDevice() {
+  SharedPreferences.setMockInitialValues(const {});
+  final messenger = TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
+  messenger.allMessagesHandler = (channel, handler, message) {
+    if (handler != null) return handler(message);
+    if (_nothing.containsKey(channel)) return Future.value(_nothing[channel]);
+    return messenger.delegate.send(channel, message);
+  };
+}
+
+/// Leaves the questions of the next test to the test process again.
+void noDeviceAnswers() => TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger.allMessagesHandler = null;

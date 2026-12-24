@@ -102,7 +102,7 @@ const _allowed = <String, (int, String)>{
     "a document: the analytics export's issue date prints in the document's locale",
   ),
   'lib/features/workspace/presentation/widgets/bi_module_section.dart': (
-    5,
+    3,
     "BI renderers shared by the screens and the printed export: they format in the locale they are handed, and every screen hands them the member's format locale (appFormatOf(context).locale)",
   ),
   'lib/features/workspace/presentation/widgets/bi_overview_views.dart': (

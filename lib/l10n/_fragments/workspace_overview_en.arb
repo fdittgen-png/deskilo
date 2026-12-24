@@ -281,5 +281,62 @@
   "passesEndingEmpty": "No pass ends soon.",
   "@passesEndingEmpty": {
     "description": "The figures on memberships, places and passes, and the lists behind them"
+  },
+  "overviewMoreFigures": "More figures",
+  "@overviewMoreFigures": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewOpenReceivables": "Still to be paid",
+  "@overviewOpenReceivables": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewOpenReceivablesDefinition": "What customers owe today on every open invoice, due or not. What you pay back is not part of it.",
+  "@overviewOpenReceivablesDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewCounterToday": "Sales today",
+  "@overviewCounterToday": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewCounterTodayDefinition": "The sales finished at the till today. A correction is not a sale.",
+  "@overviewCounterTodayDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewOpenQuotes": "Open quotes",
+  "@overviewOpenQuotes": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewOpenQuotesDefinition": "The quotes sent, still valid and not yet answered.",
+  "@overviewOpenQuotesDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewOpenPayablesDefinition": "What the business still owes on its purchases, to suppliers and to its own people.",
+  "@overviewOpenPayablesDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewAppointmentsTitle": "Appointments ahead",
+  "@overviewAppointmentsTitle": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewAppointmentsAhead": "{days, plural, one{Appointments today} other{Appointments, next {days} days}}",
+  "@overviewAppointmentsAhead": {
+    "description": "A figure the Overview puts first for a kind of business",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewAppointmentsDefinition": "The appointments that take place today and on the days after it. A cancelled one is not counted.",
+  "@overviewAppointmentsDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewStockBelowMinimum": "Goods to order again",
+  "@overviewStockBelowMinimum": {
+    "description": "A figure the Overview puts first for a kind of business"
+  },
+  "overviewStockBelowMinimumDefinition": "The goods at or under the level at which you order them again.",
+  "@overviewStockBelowMinimumDefinition": {
+    "description": "A figure the Overview puts first for a kind of business"
   }
 }
