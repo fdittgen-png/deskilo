@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/sessions/domain/first_class.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
@@ -58,10 +59,16 @@ Future<_Timetable> _open(
   List<String> classes = const [],
   List<String> teachers = const [],
   List<String> rooms = const [],
+  double textScale = 1,
+  Locale? locale,
+  bool filmed = false,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  tester.platformDispatcher.textScaleFactorTestValue = textScale;
+  addTearDown(tester.platformDispatcher.clearAllTestValues);
+  if (locale != null) tester.platformDispatcher.localesTestValue = [locale];
   final money = DemoMoney();
   final ids = <String>[];
   for (final name in classes) {
@@ -95,6 +102,7 @@ Future<_Timetable> _open(
             },
           ),
         ),
+        if (filmed) recordingPrivacyProvider.overrideWithValue(true),
         enabledFeaturesSyncProvider.overrideWithValue(
           WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy),
         ),
@@ -111,9 +119,9 @@ Future<_Timetable> _open(
 }
 
 /// Types the class's name and price, and taps [days].
-Future<void> _fill(WidgetTester tester, {List<int> days = const [2]}) async {
+Future<void> _fill(WidgetTester tester, {List<int> days = const [2], String price = '18.00'}) async {
   await tester.enterText(_key('session-timetable-class-name'), 'Vinyasa flow');
-  await tester.enterText(_key('session-timetable-class-price'), '18.00');
+  await tester.enterText(_key('session-timetable-class-price'), price);
   for (final day in days) {
     await _tap(tester, _key('session-timetable-day-$day'));
   }
@@ -174,6 +182,56 @@ void main() {
     expect(timetable.requests, isEmpty);
     expect(find.text('Choose a room.'), findsOneWidget);
     expect(find.text('No room yet'), findsOneWidget);
+  });
+
+  for (final (what, scale, locale, words) in const [
+    ('text twice as large', 2.0, Locale('en'), 'New class'),
+    ('German', 1.0, Locale('de'), 'Neuer Kurs'),
+  ]) {
+    testWidgets('on a phone in $what nothing overflows, and it is saved', (tester) async {
+      final timetable = await _open(tester, size: const Size(390, 844), textScale: scale, locale: locale);
+      expect(find.text(words), findsOneWidget);
+      await _fill(tester, price: locale.languageCode == 'de' ? '18,00' : '18.00');
+      await _save(tester);
+      expect(timetable.requests.single.draft.made!.priceMinor, 1800);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('while the app is filmed the person filling it in is not named', (tester) async {
+    await _open(tester, filmed: true);
+    expect(find.text('You'), findsOneWidget);
+    expect(find.textContaining('You ('), findsNothing);
+  });
+
+  testWidgets('a teacher and a room taken elsewhere are said beside their fields', (tester) async {
+    final timetable = await _open(tester);
+    await _fill(tester);
+    for (final (detail, field) in const [('room_taken', 'room'), ('practitioner_taken', 'practitioner')]) {
+      timetable.next = PostgrestException(message: 'no', code: DkCode.dko02, details: detail);
+      await _save(tester);
+      expect(
+        find.descendant(of: _key('session-timetable-$field-error'), matching: find.byType(Text)),
+        findsOneWidget,
+        reason: field,
+      );
+    }
+    expect(find.text('Vinyasa flow'), findsOneWidget);
+  });
+
+  testWidgets('a class without a name or a price names both and sends nothing', (tester) async {
+    final timetable = await _open(tester);
+    await _save(tester);
+    expect(timetable.requests, isEmpty);
+    expect(find.text('Please answer this.'), findsWidgets);
+  });
+
+  testWidgets('a server that cannot do it says that nothing was saved, and the form stays', (tester) async {
+    final timetable = await _open(tester)..makesClass = null;
+    await _fill(tester);
+    await _save(tester);
+    expect(await timetable.entries('ws-1'), isEmpty);
+    expect(find.text('Vinyasa flow'), findsOneWidget);
   });
 
   testWidgets('two days make two entries', (tester) async {

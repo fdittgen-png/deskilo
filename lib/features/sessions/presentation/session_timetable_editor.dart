@@ -24,13 +24,13 @@ import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../application/session_timetable_commands.dart';
 import '../domain/session_leader_refusal.dart';
 import '../domain/session_timetable.dart';
+import '../domain/timetable_field_refusal.dart';
 import '../providers/session_course_providers.dart' show sessionCoursesProvider;
 import '../providers/session_providers.dart';
 import 'session_timetable_booked_note.dart';
 import 'session_timetable_course_fields.dart';
 import 'session_timetable_fields.dart';
 import 'session_timetable_new_class.dart';
-import 'session_timetable_refused_fields.dart';
 
 /// Where a new weekly class was drawn: its day and hour, its length where it was drawn and not tapped, and the room or the
 /// teacher in whose row.
@@ -103,7 +103,7 @@ abstract final class TimetableEditor {
       // with the day a leader is taken elsewhere
       'practitioner': _refusalWords(l10n, refusal)
     else
-      ?timetableRefusedField(refusal): _refusalWords(l10n, refusal),
+      ?TimetableFieldRefusal.of(refusal?.details)?.fieldKey: _refusalWords(l10n, refusal),
   };
 
   /// Saves what the sheet says: a new class with its days in one write, or the entry [held] alone. [intent] keeps the

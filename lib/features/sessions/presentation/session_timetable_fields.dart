@@ -17,6 +17,7 @@ import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/field_pair.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../profile/providers/profile_providers.dart' show myProfileProvider;
@@ -177,6 +178,49 @@ class _WhoAndWhere extends ConsumerWidget {
         ),
       );
 
+  /// The classes to choose from, and "New class" where the form can make one.
+  Widget _service(BuildContext context, List<ServiceItem> services, List<SessionPractitioner> asRead) {
+    final l10n = context.l10n, draft = f.draft;
+    return _ChipGroup(
+      key: const ValueKey('session-timetable-service-group'),
+      title: lexiconText(context, key: 'sessionTimetableService', fallback: l10n.sessionTimetableService),
+      fieldKey: 'service',
+      choices: {
+        for (final s in services) s.id: s.name,
+        if (draft.heldId == null && draft.newClass != null) newClassId: l10n.sessionClassNew,
+      },
+      selected: draft.serviceId,
+      onSelected: (id) => id == newClassId
+          ? _makeNew()
+          : _pick(
+              services.firstWhere((s) => s.id == id),
+              services,
+              draft.heldId != null || draft.newClass == null
+                  ? asRead
+                  : teachersOffered(asRead, serviceId: id, me: ''),
+            ),
+      refresh: f.refresh,
+    );
+  }
+
+  /// The rooms in use and "No room yet".
+  Widget _room(AppLocalizations l10n, List<SessionRoom> rooms) {
+    final draft = f.draft;
+    return _ChipGroup(
+      key: const ValueKey('session-timetable-room-group'),
+      title: l10n.sessionTimetableRoom,
+      fieldKey: 'room',
+      choices: {
+        for (final r in rooms)
+          if (!r.retired || r.id == draft.roomId) r.id: r.name,
+        noRoomRow: l10n.sessionNoRoomYet,
+      },
+      selected: draft.roomChoice,
+      onSelected: (id) => draft.roomChoice = id,
+      refresh: f.refresh,
+    );
+  }
+
   Widget _choices(
     BuildContext context,
     WidgetRef ref,
@@ -212,26 +256,7 @@ class _WhoAndWhere extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _ChipGroup(
-          key: const ValueKey('session-timetable-service-group'),
-          title: lexiconText(context, key: 'sessionTimetableService', fallback: l10n.sessionTimetableService),
-          fieldKey: 'service',
-          choices: {
-            for (final s in services) s.id: s.name,
-            if (draft.heldId == null && draft.newClass != null) newClassId: l10n.sessionClassNew,
-          },
-          selected: draft.serviceId,
-          onSelected: (id) => id == newClassId
-              ? _makeNew()
-              : _pick(
-                  services.firstWhere((s) => s.id == id),
-                  services,
-                  draft.heldId != null || draft.newClass == null
-                      ? asRead
-                      : teachersOffered(asRead, serviceId: id, me: ''),
-                ),
-          refresh: f.refresh,
-        ),
+        _service(context, services, asRead),
         if (draft.makesClass) ...[
           const FormGap(),
           NewClassFields(key: const ValueKey('session-timetable-new-class'), draft: draft.newClass!, fields: f.fields),
@@ -267,22 +292,7 @@ class _WhoAndWhere extends ConsumerWidget {
         else if (outside)
           Text(l10n.sessionTimetableOutsideHours(chosen.displayName), key: const ValueKey('session-timetable-outside-hours')),
         SessionTeacherNameAsk(workspaceId: f.workspaceId, practitioner: chosen),
-        if (draft.roomNeeded) ...[
-          const FormGap(),
-          _ChipGroup(
-            key: const ValueKey('session-timetable-room-group'),
-            title: l10n.sessionTimetableRoom,
-            fieldKey: 'room',
-            choices: {
-              for (final r in rooms)
-                if (!r.retired || r.id == draft.roomId) r.id: r.name,
-              noRoomRow: l10n.sessionNoRoomYet,
-            },
-            selected: draft.roomChoice,
-            onSelected: (id) => draft.roomChoice = id,
-            refresh: f.refresh,
-          ),
-        ],
+        if (draft.roomNeeded) ...[const FormGap(), _room(l10n, rooms)],
       ],
     );
   }
