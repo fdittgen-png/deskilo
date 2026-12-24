@@ -355,6 +355,25 @@ Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i 
 
 **Vedi anche:** [Tenere in ordine i propri spazi](help:user.me.organise)
 
+<!-- anchor: user.sessions.absences -->
+### Assenze
+
+**Destinatari:** Membro
+
+**Passaggi**
+
+1. In **Io**, apra il **Calendario** e tocchi **Assenze** in alto. Chi tiene lezioni trova lo stesso nella settimana della pagina delle presenze.
+2. Tocchi **Chiedere un’assenza**, scelga i giorni, o la mattina o il pomeriggio di un giorno, e un motivo. Invii la richiesta.
+3. Se ora non può venire, tocchi **Segnalare che sono assente da ora**. Vale subito e non ha fine finché non tocca **Sono tornato**.
+4. Legga a che punto è ogni richiesta. **Prolungare l’assenza** chiede altri giorni, **Ritirare** annulla ciò che non è iniziato.
+
+**Da sapere**
+
+- Una richiesta senza risposta non è approvata. La pagina lo dice.
+- Il motivo lo leggono solo lei e chi decide. Le altre persone che pianificano vedono la parola «assente».
+- Un’assenza non cambia nessuna lezione da sola. Chi pianifica trova le sessioni senza insegnante tra ciò che lo attende e apre l’elenco da lì.
+- Chi decide si imposta nelle approvazioni, alla voce **Assenza di un membro**.
+
 <!-- anchor: user.sessions.my-fees -->
 ### I miei compensi
 

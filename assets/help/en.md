@@ -399,6 +399,24 @@ On a wide screen (a tablet on its side or a computer), the businesses and the gr
 
 **See also:** [Keep your spaces in order](help:user.me.organise)
 
+### Time away
+
+**Audience:** Member
+
+**Steps**
+
+1. In **Me**, open the **Calendar** and tap **Time away** at the top. Whoever gives classes finds the same in the week of the attendance page.
+2. Tap **Ask for time away**, choose the days, or the morning or afternoon of one day, and a reason. Send it.
+3. If you cannot come now, tap **Report that I am away now**. It counts at once and has no end until you tap **I am back**.
+4. Read where each request stands. **Stay away longer** asks for more days, **Withdraw** takes back what has not begun.
+
+**Good to know**
+
+- A request nobody answered is not approved. The page says so.
+- Only you and whoever decides read the reason. Everybody else who plans sees the word “away”.
+- An absence changes no class by itself. Whoever plans finds the sessions without a teacher under **What needs you** and opens the list from there.
+- Who decides is set in the approvals, under **Absence of a member**.
+
 ### My fees
 
 **Audience:** Member
