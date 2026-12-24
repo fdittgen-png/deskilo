@@ -1,76 +1,34 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The bar over the invented shop while a task is recorded: it says how it
-// goes, pauses, goes on, opens the recorder and ends it.
+// The bar over the example app while a task is recorded: it says how it goes,
+// pauses, goes on, tells the count and ends the recording.
 
-import 'package:deskilo_task_guide_ui/deskilo_task_guide_ui.dart';
 import 'package:deskilo_task_recording/deskilo_task_recording.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'captured_shop.dart';
+import '../example/shelf.dart';
+import '../example/shelf_app.dart';
+import '../example/shelf_catalogue.dart';
+import '../example/shelf_words.dart';
 
-/// Words nobody would write, so a test sees where each of them is shown.
-class _Words implements RecordingWords {
-  const _Words();
+const _words = ShelfRecordingWords();
 
-  @override
-  String get paused => 'w-paused';
-  @override
-  String get recording => 'w-recording';
-  @override
-  String recordingWith(int steps) => 'w-steps $steps';
-  @override
-  String get pause => 'w-pause';
-  @override
-  String get resume => 'w-resume';
-  @override
-  String get stop => 'w-stop';
-  @override
-  String get pageMissing => 'w-page-missing';
-  @override
-  String get close => 'w-close';
+/// Shows a new shelf with the bar over it.
+Future<Shelf> _show(WidgetTester tester) async {
+  final shelf = Shelf();
+  await tester.pumpWidget(ShelfApp(shelf: shelf));
+  await tester.pumpAndSettle();
+  return shelf;
 }
 
-/// Does with the shop's recorder what the bar asks.
-class _Commands implements RecordingCommands {
-  _Commands(this._recorder);
-
-  final RecorderController _recorder;
-
-  /// How often the recorder's page was asked for.
-  int opened = 0;
-
-  @override
-  void open() => opened++;
-  @override
-  void pause() => _recorder.pause();
-  @override
-  void resume() => _recorder.resume();
-  @override
-  Future<void> stop() => _recorder.stop();
+/// Starts a recording of the steps alone.
+Future<void> _record(WidgetTester tester, Shelf shelf) async {
+  await shelf.record(values: false);
+  await tester.pumpAndSettle();
 }
 
-/// Shows [shop] with the bar over it; the answer is what the bar asked.
-Future<_Commands> _show(WidgetTester tester, CapturedShop shop) async {
-  final commands = _Commands(shop.recorder);
-  await shop.show(
-    tester,
-    over: Positioned.fill(
-      child: StreamBuilder(
-        stream: shop.recorder.changes,
-        builder: (_, status) => RecordingBar(
-          status: status.data,
-          words: const _Words(),
-          commands: commands,
-        ),
-      ),
-    ),
-  );
-  return commands;
-}
-
-/// Taps the control with [key] and lets the shop come to rest.
+/// Taps the control with [key] and lets the app come to rest.
 Future<void> _tap(WidgetTester tester, String key) async {
   await tester.tap(find.byKey(ValueKey(key)));
   await tester.pumpAndSettle();
@@ -82,69 +40,67 @@ void main() {
   testWidgets('the bar is there while a task is recorded, and counts', (
     tester,
   ) async {
-    final shop = CapturedShop();
-    final commands = await _show(tester, shop);
+    final shelf = await _show(tester);
     expect(_bar, findsNothing);
-    await shop.record();
-    await tester.pumpAndSettle();
-    expect(find.text('w-recording'), findsOneWidget);
-    expect(find.bySemanticsLabel('w-steps 0'), findsOneWidget);
-    await _tap(tester, 'pay');
-    expect(find.bySemanticsLabel('w-steps 1'), findsOneWidget);
+    await _record(tester, shelf);
+    expect(find.text(_words.recording), findsOneWidget);
+    expect(find.bySemanticsLabel(_words.recordingWith(0)), findsOneWidget);
+    // The button and the page it opened.
+    await _tap(tester, 'book-add');
+    expect(find.bySemanticsLabel(_words.recordingWith(2)), findsOneWidget);
 
     await _tap(tester, 'recording-indicator-task-recorder-recording');
-    expect(commands.opened, 1);
-    expect(shop.steps, hasLength(1));
+    expect(find.text(_words.recordingWith(2)), findsOneWidget);
+    expect(shelf.recorder.status.stepCount, 2);
   });
 
   testWidgets('a pause leaves out what is done, and it goes on after it', (
     tester,
   ) async {
-    final shop = CapturedShop();
-    await _show(tester, shop);
-    await shop.record();
-    await tester.pumpAndSettle();
-    expect(find.bySemanticsLabel('w-pause'), findsOneWidget);
+    final shelf = await _show(tester);
+    await _record(tester, shelf);
+    expect(find.bySemanticsLabel(_words.pause), findsOneWidget);
     await _tap(tester, 'recording-indicator-pause');
-    expect(shop.recorder.state, RecorderState.paused);
-    expect(find.text('w-paused'), findsOneWidget);
-    await _tap(tester, 'pay');
-    expect(shop.steps, isEmpty);
+    expect(shelf.recorder.state, RecorderState.paused);
+    expect(find.text(_words.paused), findsOneWidget);
+    await _tap(tester, 'book-add');
+    expect(shelf.recorder.status.stepCount, 0);
 
-    expect(find.bySemanticsLabel('w-resume'), findsOneWidget);
+    expect(find.bySemanticsLabel(_words.resume), findsOneWidget);
     await _tap(tester, 'recording-indicator-pause');
-    expect(find.text('w-recording'), findsOneWidget);
-    await _tap(tester, 'pay');
-    expect(shop.steps.map((s) => s.target), ['pay']);
+    expect(find.text(_words.recording), findsOneWidget);
+    await _tap(tester, 'book-save');
+    // The page opened during the pause is known all the same.
+    final first = shelf.recorder.snapshot!.steps.first;
+    expect((first.target, first.page), ('book-save', bookPage));
   });
 
-  testWidgets('the bar ends the task and goes away', (tester) async {
-    final shop = CapturedShop();
-    await _show(tester, shop);
-    await shop.record();
-    await tester.pumpAndSettle();
-    await _tap(tester, 'pay');
+  testWidgets('the bar ends the task, goes away and a guide is offered', (
+    tester,
+  ) async {
+    final shelf = await _show(tester);
+    await _record(tester, shelf);
+    await _tap(tester, 'book-add');
+    expect(shelf.session.offered.value, isNull);
     await _tap(tester, 'recording-indicator-stop');
-    expect(shop.recorder.state, RecorderState.ended);
-    expect(shop.steps.map((s) => s.target), ['pay']);
+    expect(shelf.recorder.state, RecorderState.ended);
+    expect(shelf.session.offered.value!.steps, hasLength(2));
     expect(_bar, findsNothing);
-    expect(find.text('w-page-missing'), findsNothing);
+    expect(find.text(_words.pageMissing), findsNothing);
   });
 
   testWidgets('a task that ended without a page says so until it is closed, '
       'and again the next time', (tester) async {
-    final shop = CapturedShop(initialPage: null);
-    await _show(tester, shop);
+    final shelf = await _show(tester);
+    await _tap(tester, 'book-add');
     for (var time = 0; time < 2; time++) {
-      await shop.record();
-      await tester.pumpAndSettle();
-      await _tap(tester, 'gift');
-      await _tap(tester, 'pay');
+      await _record(tester, shelf);
+      shelf.recorder.setPage(null);
+      await _tap(tester, 'book-save');
       expect(_bar, findsNothing);
-      expect(find.text('w-page-missing'), findsOneWidget);
+      expect(find.text(_words.pageMissing), findsOneWidget);
       await _tap(tester, 'recording-reference-error-close');
-      expect(find.text('w-page-missing'), findsNothing);
+      expect(find.text(_words.pageMissing), findsNothing);
     }
-    expect(shop.paid, 2);
   });
 }

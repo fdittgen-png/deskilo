@@ -49,9 +49,10 @@ A host that binds this package must:
 1. Build one `ActionRegistry` with every surface, action (with its version),
    outcome and payload vocabulary it records. Nothing outside the registry is
    captured; an unknown name is dropped, never stored. Say of the actions any
-   screen may report what they stand for (`ActionSpec.generic`), and which
-   word stands for a control without a name (`unnamedControl`): a guide is
-   made from these.
+   screen may report what they stand for (`ActionSpec.generic`), which
+   commands a screen reports in place of their press
+   (`ActionSpec.replacesPress`), and which word stands for a control without a
+   name (`unnamedControl`): a guide is made from these.
 2. Provide a `RecordingWriter` that is bounded and never blocks the caller:
    a failed or stalled write costs completeness, never the user's action.
 3. Provide a `ReplayAuthorizer` that answers from the CURRENT account,
