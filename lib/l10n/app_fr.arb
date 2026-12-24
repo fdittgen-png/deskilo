@@ -23513,6 +23513,18 @@
   "@reportFieldMeaningAccountHolder": {
     "description": "#966 report guide: meaning of account_holder"
   },
+  "reportFieldMeaningBalanceAmount": "Le solde avec son signe : en dessous de zéro, c’est ce qui reste à payer (facture mensuelle)",
+  "@reportFieldMeaningBalanceAmount": {
+    "description": "Report guide: meaning of balance_amount"
+  },
+  "reportFieldMeaningBalanceNote": "Ce que le solde ne comprend pas tant qu’un document attend sa vérification (facture mensuelle)",
+  "@reportFieldMeaningBalanceNote": {
+    "description": "Report guide: meaning of balance_note"
+  },
+  "reportFieldMeaningBalanceState": "Où en est le solde : réglé, à régler ou non vérifié (facture mensuelle)",
+  "@reportFieldMeaningBalanceState": {
+    "description": "Report guide: meaning of balance_state"
+  },
   "reportFieldMeaningBankAccount": "Le numéro de compte",
   "@reportFieldMeaningBankAccount": {
     "description": "#966 report guide: meaning of bank_account"
@@ -23594,6 +23606,10 @@
   "@reportFieldMeaningDueDate": {
     "description": "#966 report guide: meaning of due_date"
   },
+  "reportFieldMeaningEntitlement": "Les demi-journées utilisées sur celles que le mois comprend (facture mensuelle)",
+  "@reportFieldMeaningEntitlement": {
+    "description": "Report guide: meaning of entitlement"
+  },
   "reportFieldMeaningEscompte": "La mention d'escompte",
   "@reportFieldMeaningEscompte": {
     "description": "#966 report guide: meaning of escompte"
@@ -23615,6 +23631,10 @@
     "description": "#966 report guide: meaning of insurance"
   },
   "reportFieldMeaningInvoiceReference": "La référence de paiement propre à la facture, fixée à son émission",
+  "reportFieldMeaningInvoicedSeparately": "Frais sur une facture à part, avec son numéro ; dans aucun total du mois",
+  "@reportFieldMeaningInvoicedSeparately": {
+    "description": "Report guide: meaning of invoiced_separately"
+  },
   "reportFieldMeaningIssued": "La date d'émission",
   "@reportFieldMeaningIssued": {
     "description": "#966 report guide: meaning of issued"
@@ -23643,6 +23663,14 @@
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
   },
+  "reportFieldMeaningOpenPositions": "Ce qui attend encore une validation, avec son montant (facture mensuelle)",
+  "@reportFieldMeaningOpenPositions": {
+    "description": "Report guide: meaning of open_positions"
+  },
+  "reportFieldMeaningPackages": "Les forfaits de jours achetés dans le mois, chacun avec son montant (facture mensuelle)",
+  "@reportFieldMeaningPackages": {
+    "description": "Report guide: meaning of packages"
+  },
   "reportFieldMeaningPaidSoFar": "Ce qui a déjà été payé, dès qu'un paiement a eu lieu",
   "@reportFieldMeaningPaidSoFar": {
     "description": "#4892 report guide: meaning of paid_so_far"
@@ -23662,6 +23690,10 @@
   "reportFieldMeaningPayments": "Les règlements déjà reçus",
   "@reportFieldMeaningPayments": {
     "description": "#966 report guide: meaning of payments"
+  },
+  "reportFieldMeaningPaymentsCredits": "Chaque paiement et crédit du mois, avec sa date et son montant (facture mensuelle)",
+  "@reportFieldMeaningPaymentsCredits": {
+    "description": "Report guide: meaning of payments_credits"
   },
   "reportFieldMeaningPendingExpensesTotal": "Dépenses encore à valider",
   "@reportFieldMeaningPendingExpensesTotal": {
@@ -23762,6 +23794,14 @@
   "reportFieldMeaningSellerVatId": "Le numéro de TVA du vendeur",
   "@reportFieldMeaningSellerVatId": {
     "description": "#966 report guide: meaning of seller_vat_id"
+  },
+  "reportFieldMeaningServices": "Les services du mois, chacun avec son montant (facture mensuelle)",
+  "@reportFieldMeaningServices": {
+    "description": "Report guide: meaning of services"
+  },
+  "reportFieldMeaningServicesTotal": "Ce que coûtent ensemble les services du mois (facture mensuelle)",
+  "@reportFieldMeaningServicesTotal": {
+    "description": "Report guide: meaning of services_total"
   },
   "reportFieldMeaningSiteAddress": "L'adresse du site du document",
   "@reportFieldMeaningSiteAddress": {

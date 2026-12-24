@@ -12,9 +12,9 @@
   "paid_so_far": "",
   "credited": "",
   "remaining_to_pay": "",
-  "net_total": "€195.00",
+  "net_total": "€227.00",
   "vat_total": "€0.00",
-  "charges": "€195.00",
+  "charges": "€227.00",
   "payments": "-€100.00",
   "voided": false,
   "proforma": false,
@@ -24,37 +24,51 @@
     {
       "label": "Abonnement 50%",
       "amount": "€150.00",
-      "negative": false
+      "negative": false,
+      "signed": "−€150.00",
+      "listed": false
     },
     {
       "label": "3 demi-journées supplémentaires",
       "amount": "€45.00",
-      "negative": false
+      "negative": false,
+      "signed": "−€45.00",
+      "listed": false
     },
     {
       "label": "Suppléments d'accessoires",
       "amount": "€12.00",
-      "negative": false
+      "negative": false,
+      "signed": "−€12.00",
+      "listed": false
     },
     {
       "label": "Réservations de niveau",
       "amount": "€8.00",
-      "negative": false
+      "negative": false,
+      "signed": "−€8.00",
+      "listed": false
     },
     {
       "label": "Réservations de bureau",
       "amount": "€9.00",
-      "negative": false
+      "negative": false,
+      "signed": "−€9.00",
+      "listed": false
     },
     {
       "label": "Réservations de table",
       "amount": "€3.00",
-      "negative": false
+      "negative": false,
+      "signed": "−€3.00",
+      "listed": false
     },
     {
       "label": "Paiements et crédits",
       "amount": "-€100.00",
-      "negative": false
+      "negative": false,
+      "signed": "−€100.00",
+      "listed": false
     }
   ],
   "vat": [],

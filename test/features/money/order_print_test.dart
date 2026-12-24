@@ -397,8 +397,8 @@ void main() {
         expect(bands, contains('$kind ORD-2026-0007'), reason: '$language bands');
         expect(bands, isNot(contains(l10n.reportDocOrder)), reason: '$language bands');
         final letter = await _letterWords(data, l10n);
-        expect(letter, contains(kind.toUpperCase()), reason: '$language letter');
-        expect(letter, isNot(contains(l10n.reportDocOrder.toUpperCase())), reason: '$language letter');
+        expect(letter, contains('$kind ORD-2026-0007'), reason: '$language letter');
+        expect(letter, isNot(contains(l10n.reportDocOrder)), reason: '$language letter');
       }
     });
 
