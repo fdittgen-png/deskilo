@@ -23348,6 +23348,19 @@
   "reportDesignErrorVersion": "Cette maquette vient d’une version plus récente de DesKilo.",
   "reportDesignErrorWrongKind": "Cette maquette appartient à un autre rapport. Ouvrez ce rapport et importez-la là.",
   "reportDesignExport": "Exporter cette maquette",
+  "reportDesignFileLanguageBody": "Ce fichier est la maquette pour la langue « {language} ». L’importer là ?",
+  "@reportDesignFileLanguageBody": {
+    "description": "Question before a design file is imported into another language than the one on the screen: {language} is the one the file names",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignFileLanguageReplaces": "La maquette qui s’y trouve est remplacée. Annuler la restaure.",
+  "@reportDesignFileLanguageReplaces": {
+    "description": "Second paragraph of the question before a design file is imported into another language, when that language has a design"
+  },
   "reportDesignFileTypeLabel": "JSON",
   "reportDesignImport": "Importer une maquette",
   "reportDesignImported": "Maquette importée. Enregistrez pour la conserver.",
@@ -23971,6 +23984,23 @@
   "@reportFieldMeaningWorkspaceAddress": {
     "description": "#966 report guide: meaning of workspace_address"
   },
+  "reportFileLanguageConfirm": "Importer là",
+  "@reportFileLanguageConfirm": {
+    "description": "Button of the question before a file is imported into the language it names"
+  },
+  "reportFileLanguageNotOffered": "Ce fichier est pour la langue « {language} ». L’éditeur de rapports ne propose pas cette langue.",
+  "@reportFileLanguageNotOffered": {
+    "description": "Refusal of a design or layout file: {language} is the language it names, which the report editor does not have",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportFileLanguageTitle": "Importer dans une autre langue ?",
+  "@reportFileLanguageTitle": {
+    "description": "Title of the question before a design or layout file is imported into the language it names, which is not the one on the screen"
+  },
   "reportGuideInsertField": "Insérer un champ…",
   "@reportGuideInsertField": {
     "description": "#966 report guide: reportGuideInsertField"
@@ -24166,6 +24196,19 @@
   "reportLayoutExport": "Exporter le XML",
   "@reportLayoutExport": {
     "description": "Button: export the layout as XML (#875)"
+  },
+  "reportLayoutFileLanguageBody": "Ce fichier est la maquette pour la langue « {language} ». L’importer là ?",
+  "@reportLayoutFileLanguageBody": {
+    "description": "Question before a layout file is imported into another language than the one on the screen: {language} is the one the file names",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutFileLanguageReplaces": "La maquette qui s’y trouve est remplacée. Annuler la restaure.",
+  "@reportLayoutFileLanguageReplaces": {
+    "description": "Second paragraph of the question before a layout file is imported into another language, when that language has a layout"
   },
   "reportLayoutFileTypeLabel": "XML",
   "@reportLayoutFileTypeLabel": {

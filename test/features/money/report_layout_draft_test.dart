@@ -11,6 +11,7 @@ import 'package:deskilo/features/money/domain/report_design_file.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/domain/report_layout_file.dart';
 import 'package:deskilo/features/money/presentation/report_defaults.dart' show defaultBandsForDoc, presetsForDoc;
+import 'package:deskilo/features/money/presentation/widgets/report_editor_dialogs.dart' show reportLanguageName;
 import 'package:file_selector/file_selector.dart' show XFile;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -176,6 +177,99 @@ void main() {
       await tap(tester, _confirm);
       expect((await save(tester)).header, '# Theirs');
     });
+  });
+
+  group('a file lands in the language it names', () {
+    const base = InvoicePdfTemplate(header: '# Mine');
+    final french = base.withTranslation('fr', const InvoicePdfTemplate(header: '# A moi'));
+
+    testWidgets('a French design asks once and names French; "No" changes nothing', (tester) async {
+      await pump(tester, template: base);
+      picked = _designFile(const ReportBands(header: '# Bonjour'), language: 'fr');
+      await tap(tester, _importDesign);
+      expect(find.text('This file is the design for French. Import it there?'), findsOneWidget);
+      await tap(tester, _cancel);
+      expect(find.textContaining('Design imported'), findsNothing);
+      expect(tester.widget<ChoiceChip>(find.byKey(_french)).selected, isFalse);
+      expect((await save(tester)).toJson(), base.toJson());
+    });
+
+    testWidgets('"Yes" opens French and imports there, as one step of undo', (tester) async {
+      await pump(tester, template: french);
+      picked = _designFile(const ReportBands(header: '# Bonjour', continuation: 'Page 2'), language: 'fr');
+      await tap(tester, _importDesign);
+      expect(find.textContaining('The design that stands there is replaced.'), findsOneWidget);
+      await tap(tester, _confirm);
+      expect(find.byKey(_confirm), findsNothing, reason: 'one question, never two');
+      expect(tester.widget<ChoiceChip>(find.byKey(_french)).selected, isTrue);
+      await tap(tester, _undo);
+      await tap(tester, const ValueKey('report-design-export'));
+      expect(parseReportDesignFile(exported).bands.header, '# A moi');
+      await tap(tester, _redo);
+      final saved = await save(tester);
+      expect(saved.header, '# Mine');
+      final overlay = saved.translations['fr']!;
+      expect((overlay.header, overlay.continuation), ('# Bonjour', 'Page 2'));
+    });
+
+    testWidgets('a design of the default language finds its way back from French', (tester) async {
+      await pump(tester, template: french);
+      await tap(tester, _french);
+      picked = _designFile(const ReportBands(header: '# Theirs'));
+      await tap(tester, _importDesign);
+      expect(find.textContaining('the design for Default (all languages).'), findsOneWidget);
+      await tap(tester, _confirm);
+      final saved = await save(tester);
+      expect((saved.header, saved.translations['fr']?.header), ('# Theirs', '# A moi'));
+    });
+
+    testWidgets('a layout and the texts it brings land in its language too', (tester) async {
+      await pump(tester, template: InvoicePdfTemplate(layouts: {'invoice': _layout('Base')}, texts: {'greeting': 'Hello'}));
+      picked = _layoutFile('Bonjour', language: 'fr', texts: {'greeting': 'Salut'});
+      await tap(tester, _import);
+      expect(find.text('This file is the layout for French. Import it there?'), findsOneWidget,
+          reason: 'French has no layout of its own to replace');
+      await tap(tester, _confirm);
+      final saved = await save(tester);
+      expect(saved.layoutFor('invoice'), _layout('Base'));
+      expect(saved.texts, {'greeting': 'Hello'});
+      expect(saved.forLocale('fr').layoutFor('invoice'), _layout('Bonjour'));
+      expect(saved.translations['fr']?.texts, {'greeting': 'Salut'});
+    });
+
+    testWidgets('a layout that replaces the one of the other language says so in the same question', (tester) async {
+      await pump(tester,
+          template: base.withTranslation('fr', InvoicePdfTemplate(layouts: {'invoice': _layout('Ancien')})));
+      picked = _layoutFile('Bonjour', language: 'fr');
+      await tap(tester, _import);
+      expect(find.textContaining('The layout that stands there is replaced.'), findsOneWidget);
+      await tap(tester, _confirm);
+      expect(find.byKey(_confirm), findsNothing, reason: 'one question, never two');
+      expect((await save(tester)).forLocale('fr').layoutFor('invoice'), _layout('Bonjour'));
+    });
+
+    testWidgets('a language the editor does not offer is refused by its name', (tester) async {
+      await pump(tester, template: base);
+      for (final (key, file) in [
+        (_importDesign, _designFile(const ReportBands(header: '# Hallo'), language: 'nl')),
+        (_import, _layoutFile('Hallo', language: 'nl')),
+      ]) {
+        picked = file;
+        await tap(tester, key);
+        expect(find.byKey(_confirm), findsNothing);
+        expect(find.text('This file is for Dutch. The report editor does not offer that language.'), findsOneWidget);
+        ScaffoldMessenger.of(tester.element(find.byKey(const ValueKey('report-editor-page')))).clearSnackBars();
+        await tester.pumpAndSettle();
+      }
+      expect((await save(tester)).toJson(), base.toJson());
+    });
+  });
+
+  test('a language is named in words, an unknown code as the file writes it, cut to a sentence', () {
+    expect(reportLanguageName(englishL10n, ''), 'Default (all languages)');
+    expect(reportLanguageName(englishL10n, 'it'), 'Italian');
+    expect(reportLanguageName(englishL10n, 'fr-CA'), 'fr-CA');
+    expect(reportLanguageName(englishL10n, 'x' * 5000), '${'x' * 40}…');
   });
 
   group('the strip of page 2 belongs to the design', () {

@@ -149,5 +149,48 @@
   "reportLayoutRemoveConfirm": "Quitar",
   "@reportLayoutRemoveConfirm": {
     "description": "Button of the question before a layout is removed"
+  },
+  "reportFileLanguageTitle": "¿Importar en otro idioma?",
+  "@reportFileLanguageTitle": {
+    "description": "Title of the question before a design or layout file is imported into the language it names, which is not the one on the screen"
+  },
+  "reportDesignFileLanguageBody": "Este archivo es el diseño para el idioma «{language}». ¿Importarlo allí?",
+  "@reportDesignFileLanguageBody": {
+    "description": "Question before a design file is imported into another language than the one on the screen: {language} is the one the file names",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutFileLanguageBody": "Este archivo es la maqueta para el idioma «{language}». ¿Importarla allí?",
+  "@reportLayoutFileLanguageBody": {
+    "description": "Question before a layout file is imported into another language than the one on the screen: {language} is the one the file names",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignFileLanguageReplaces": "El diseño que hay allí se reemplaza. Deshacer lo recupera.",
+  "@reportDesignFileLanguageReplaces": {
+    "description": "Second paragraph of the question before a design file is imported into another language, when that language has a design"
+  },
+  "reportLayoutFileLanguageReplaces": "La maqueta que hay allí se reemplaza. Deshacer la recupera.",
+  "@reportLayoutFileLanguageReplaces": {
+    "description": "Second paragraph of the question before a layout file is imported into another language, when that language has a layout"
+  },
+  "reportFileLanguageConfirm": "Importar allí",
+  "@reportFileLanguageConfirm": {
+    "description": "Button of the question before a file is imported into the language it names"
+  },
+  "reportFileLanguageNotOffered": "Este archivo es para el idioma «{language}». El editor de informes no ofrece ese idioma.",
+  "@reportFileLanguageNotOffered": {
+    "description": "Refusal of a design or layout file: {language} is the language it names, which the report editor does not have",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
   }
 }

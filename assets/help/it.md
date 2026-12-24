@@ -11122,6 +11122,7 @@ Una persona tecnica La sta aiutando e un progetto va modificato o verificato fuo
 
 - Lo scambio di modelli è una funzione (**Esporta e importa i modelli di report**), tra le funzioni dei report in [Funzionalità](app:/features). La attivi per prima.
 - Un layout posizionato ha un proprio file: **Esporta XML** e **Importa XML**. Senza un layout proprio, un documento fornisce la sua lettera standard come punto di partenza. Il file torna esattamente come è stato scritto, con i suoi cicli e le sue condizioni. Un layout non leggibile viene rifiutato e l'app indica il punto dell'errore.
+- Un file di modello e un file di layout indicano la propria lingua. Se non è la lingua sullo schermo, l'app chiede una sola volta, apre quella lingua e importa lì il file. Una lingua che l'editor non offre viene rifiutata. Il file di modello contiene anche la fascia in alto nella pagina 2.
 - Lo strumento richiede il codice sorgente dell'app; è per la persona che gestisce la Sua installazione, non per l'uso quotidiano.
 
 **Vedi anche:** [L'editor dei report](help:user.money.reports.editor) · [Il modello PDF della fattura](help:user.money.reports.invoice-template)

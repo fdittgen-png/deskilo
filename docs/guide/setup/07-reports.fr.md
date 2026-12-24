@@ -218,6 +218,7 @@ Une personne technique vous aide, et une conception doit être modifiée ou épr
 
 - L'échange de conceptions est une fonction (**Exporter et importer les maquettes**), parmi les fonctions de rapports de [Fonctionnalités](app:/features). Activez-la d'abord.
 - Une maquette positionnée a son propre fichier : **Exporter le XML** et **Importer un XML**. Sans maquette propre, un document donne sa lettre standard comme point de départ. Le fichier revient exactement comme il a été écrit, avec ses boucles et ses conditions. Une maquette illisible est refusée, et l'app nomme l'endroit de l'erreur.
+- Un fichier de maquette, en JSON comme en XML, nomme sa langue. Quand ce n'est pas la langue à l'écran, l'application pose une seule question, ouvre cette langue et y importe le fichier. Une langue que l'éditeur ne propose pas est refusée. Le fichier JSON contient aussi le bandeau en haut de la page 2.
 - L'outil a besoin du code source de l'app ; il est destiné à la personne qui fait tourner votre installation, pas à un usage quotidien.
 
 **Voir aussi:** [L'éditeur de rapports](help:user.money.reports.editor) · [Le modèle PDF de facture](help:user.money.reports.invoice-template)

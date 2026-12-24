@@ -42718,6 +42718,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportDesignExport => 'Export this design';
 
   @override
+  String reportDesignFileLanguageBody(String language) {
+    return 'This file is the design for $language. Import it there?';
+  }
+
+  @override
+  String get reportDesignFileLanguageReplaces =>
+      'The design that stands there is replaced. Undo brings it back.';
+
+  @override
   String get reportDesignFileTypeLabel => 'JSON';
 
   @override
@@ -43350,6 +43359,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'The workspace\'s address, or the document site\'s';
 
   @override
+  String get reportFileLanguageConfirm => 'Import there';
+
+  @override
+  String reportFileLanguageNotOffered(String language) {
+    return 'This file is for $language. The report editor does not offer that language.';
+  }
+
+  @override
+  String get reportFileLanguageTitle => 'Import into another language?';
+
+  @override
   String get reportGuideInsertField => 'Insert a field…';
 
   @override
@@ -43505,6 +43525,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportLayoutExport => 'Export XML';
+
+  @override
+  String reportLayoutFileLanguageBody(String language) {
+    return 'This file is the layout for $language. Import it there?';
+  }
+
+  @override
+  String get reportLayoutFileLanguageReplaces =>
+      'The layout that stands there is replaced. Undo brings it back.';
 
   @override
   String get reportLayoutFileTypeLabel => 'XML';

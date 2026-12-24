@@ -43083,6 +43083,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportDesignExport => 'Esporta questo modello';
 
   @override
+  String reportDesignFileLanguageBody(String language) {
+    return 'Questo file è il modello per la lingua «$language». Vuole importarlo lì?';
+  }
+
+  @override
+  String get reportDesignFileLanguageReplaces =>
+      'Il modello presente lì viene sostituito. Annulla lo riporta.';
+
+  @override
   String get reportDesignFileTypeLabel => 'JSON';
 
   @override
@@ -43726,6 +43735,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'indirizzo dello spazio, o quello della sede del documento';
 
   @override
+  String get reportFileLanguageConfirm => 'Importa lì';
+
+  @override
+  String reportFileLanguageNotOffered(String language) {
+    return 'Questo file è per la lingua «$language». L’editor dei report non offre questa lingua.';
+  }
+
+  @override
+  String get reportFileLanguageTitle => 'Importare in un’altra lingua?';
+
+  @override
   String get reportGuideInsertField => 'Inserisci un campo…';
 
   @override
@@ -43885,6 +43905,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportLayoutExport => 'Esporta XML';
+
+  @override
+  String reportLayoutFileLanguageBody(String language) {
+    return 'Questo file è il layout per la lingua «$language». Vuole importarlo lì?';
+  }
+
+  @override
+  String get reportLayoutFileLanguageReplaces =>
+      'Il layout presente lì viene sostituito. Annulla lo riporta.';
 
   @override
   String get reportLayoutFileTypeLabel => 'XML';

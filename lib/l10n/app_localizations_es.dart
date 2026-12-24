@@ -43002,6 +43002,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportDesignExport => 'Exportar este diseño';
 
   @override
+  String reportDesignFileLanguageBody(String language) {
+    return 'Este archivo es el diseño para el idioma «$language». ¿Importarlo allí?';
+  }
+
+  @override
+  String get reportDesignFileLanguageReplaces =>
+      'El diseño que hay allí se reemplaza. Deshacer lo recupera.';
+
+  @override
   String get reportDesignFileTypeLabel => 'JSON';
 
   @override
@@ -43641,6 +43650,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'La dirección del espacio, o la de la sede del documento';
 
   @override
+  String get reportFileLanguageConfirm => 'Importar allí';
+
+  @override
+  String reportFileLanguageNotOffered(String language) {
+    return 'Este archivo es para el idioma «$language». El editor de informes no ofrece ese idioma.';
+  }
+
+  @override
+  String get reportFileLanguageTitle => '¿Importar en otro idioma?';
+
+  @override
   String get reportGuideInsertField => 'Insertar un campo…';
 
   @override
@@ -43798,6 +43818,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportLayoutExport => 'Exportar XML';
+
+  @override
+  String reportLayoutFileLanguageBody(String language) {
+    return 'Este archivo es la maqueta para el idioma «$language». ¿Importarla allí?';
+  }
+
+  @override
+  String get reportLayoutFileLanguageReplaces =>
+      'La maqueta que hay allí se reemplaza. Deshacer la recupera.';
 
   @override
   String get reportLayoutFileTypeLabel => 'XML';

@@ -66305,6 +66305,18 @@ abstract class AppLocalizations {
   /// **'Export this design'**
   String get reportDesignExport;
 
+  /// Question before a design file is imported into another language than the one on the screen: {language} is the one the file names
+  ///
+  /// In en, this message translates to:
+  /// **'This file is the design for {language}. Import it there?'**
+  String reportDesignFileLanguageBody(String language);
+
+  /// Second paragraph of the question before a design file is imported into another language, when that language has a design
+  ///
+  /// In en, this message translates to:
+  /// **'The design that stands there is replaced. Undo brings it back.'**
+  String get reportDesignFileLanguageReplaces;
+
   /// #864 - file type in the design import picker
   ///
   /// In en, this message translates to:
@@ -67403,6 +67415,24 @@ abstract class AppLocalizations {
   /// **'The workspace\'s address, or the document site\'s'**
   String get reportFieldMeaningWorkspaceAddress;
 
+  /// Button of the question before a file is imported into the language it names
+  ///
+  /// In en, this message translates to:
+  /// **'Import there'**
+  String get reportFileLanguageConfirm;
+
+  /// Refusal of a design or layout file: {language} is the language it names, which the report editor does not have
+  ///
+  /// In en, this message translates to:
+  /// **'This file is for {language}. The report editor does not offer that language.'**
+  String reportFileLanguageNotOffered(String language);
+
+  /// Title of the question before a design or layout file is imported into the language it names, which is not the one on the screen
+  ///
+  /// In en, this message translates to:
+  /// **'Import into another language?'**
+  String get reportFileLanguageTitle;
+
   /// #966 report guide: reportGuideInsertField
   ///
   /// In en, this message translates to:
@@ -67642,6 +67672,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Export XML'**
   String get reportLayoutExport;
+
+  /// Question before a layout file is imported into another language than the one on the screen: {language} is the one the file names
+  ///
+  /// In en, this message translates to:
+  /// **'This file is the layout for {language}. Import it there?'**
+  String reportLayoutFileLanguageBody(String language);
+
+  /// Second paragraph of the question before a layout file is imported into another language, when that language has a layout
+  ///
+  /// In en, this message translates to:
+  /// **'The layout that stands there is replaced. Undo brings it back.'**
+  String get reportLayoutFileLanguageReplaces;
 
   /// File-picker type label for layout files (#875)
   ///
