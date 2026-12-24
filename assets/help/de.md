@@ -5312,11 +5312,11 @@ Eine Akte, die das Ende ihrer Aufbewahrungsrichtlinie erreicht hat, ist **fälli
 
 **Was jede Handlung tut**
 
-- **Anonymisiert:** der Inhalt und die Verbindung zum Kunden werden entfernt. Von einer anonymisierten Akte bleiben ihre Art, die Richtlinie, nach der sie aufbewahrt wurde, und der Tag, an dem sie angelegt wurde.
+- **Anonym gemacht:** der Inhalt und die Verbindung zum Kunden werden entfernt. Von einer anonym gemachten Akte bleiben ihre Art, die Richtlinie, nach der sie aufbewahrt wurde, und der Tag, an dem sie angelegt wurde.
 - **Gelöscht:** die Akte wird mit allem, was darin steht, entfernt.
 - **Archiviert:** die Akte bleibt und ist lesbar, wird aber nicht mehr geändert.
 
-Anonymisieren und Löschen lassen sich nicht zurücknehmen.
+Anonym machen und Löschen lassen sich nicht zurücknehmen.
 
 **Schritte**
 

@@ -10,15 +10,15 @@ import 'package:go_router/go_router.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/list_detail_route.dart';
 import '../../core/navigation/routes.dart';
-import '../../features/members/presentation/screens/client_record_disposal_screen.dart';
 import '../../features/members/presentation/screens/managed_profile_screen.dart';
 import '../../features/members/presentation/screens/member_page.dart';
 import '../../features/members/presentation/screens/privacy_admin_screen.dart';
-import '../../features/members/presentation/widgets/client_record_disposal_link.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/screens/members_screen.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
+import '../client_record_disposal_link.dart';
+import '../client_record_disposal_page.dart';
 import '../desk_members/first_plan_field.dart';
 import '../desk_members/member_record.dart';
 import '../desk_members/members_desk.dart';
@@ -70,7 +70,10 @@ List<RouteBase> membersRoutes(RouteEnv env) {
           to: '/settings',
         ),
       ),
-      builder: (context, state) => PrivacyAdminScreen(desk: (space) => PrivacyDesk(space: space)),
+      builder: (context, state) => PrivacyAdminScreen(
+        desk: (space) => PrivacyDesk(space: space),
+        notice: const ClientRecordDisposalLink(),
+      ),
       // #3628 — a request's address: beside the table on a large window,
       // its card as a page otherwise.
       routes: [
@@ -94,7 +97,7 @@ List<RouteBase> membersRoutes(RouteEnv env) {
           permission: WorkspacePermission.administerClientRecords,
         ),
       ),
-      builder: (context, state) => const ClientRecordDisposalScreen(),
+      builder: (context, state) => const ClientRecordDisposalPage(),
     ),
     // #3618 — the plans: the fee bands with their members, a plan beside
     // the table on a large window, a page otherwise. Before '/members', so

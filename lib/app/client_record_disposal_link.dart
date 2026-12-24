@@ -6,11 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/navigation/routes.dart';
-import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/providers/workspace_providers.dart';
+import '../core/l10n/context_l10n.dart';
+import '../core/navigation/routes.dart';
+import '../features/workspace/domain/workspace_feature.dart';
+import '../features/workspace/domain/workspace_permission.dart';
+import '../features/workspace/providers/workspace_providers.dart';
 
 /// Opens the disposal of client records; nothing without the right or while the client records are off.
 class ClientRecordDisposalLink extends ConsumerWidget {

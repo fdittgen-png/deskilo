@@ -5,15 +5,16 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:deskilo/app/client_record_disposal_page.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
+import 'package:deskilo/core/session/session_source.dart';
 import 'package:deskilo/features/members/data/in_memory_client_record_disposal.dart';
 import 'package:deskilo/features/members/domain/client_record.dart';
 import 'package:deskilo/features/members/domain/client_record_disposal.dart';
-import 'package:deskilo/features/members/presentation/screens/client_record_disposal_screen.dart';
 import 'package:deskilo/features/members/providers/client_record_disposal_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -87,6 +88,21 @@ class Keeper implements DisposableRecords {
   }
 }
 
+/// A signed-in person who can change.
+class SessionOf implements SessionSource {
+  SessionOf(this.currentUserId);
+
+  @override
+  String? currentUserId;
+  final _changes = StreamController<String?>.broadcast();
+
+  @override
+  Stream<String?> authStateChanges() => _changes.stream;
+
+  /// Signs [id] in in place of the person before.
+  void change(String id) => _changes.add(currentUserId = id);
+}
+
 /// The store, saying what it was asked and failing on demand.
 class DisposalDoor extends InMemoryClientRecordDisposal {
   DisposalDoor(this.keeper, {required super.now, super.timezoneOf = _paris, super.mayAdminister}) : super(records: keeper);
@@ -150,6 +166,9 @@ const closedPage = PostgrestException(message: 'this page is closed to you', cod
 class DisposalPage {
   DisposalPage(this.tester);
 
+  /// Who is signed in.
+  final session = SessionOf('user-1');
+
   final WidgetTester tester;
   final keeper = Keeper();
 
@@ -174,7 +193,7 @@ class DisposalPage {
   Future<void> show(Size size, {Locale? locale, double? textScale, bool filmed = false}) async {
     await pumpApp(
       tester,
-      const ClientRecordDisposalScreen(),
+      const ClientRecordDisposalPage(),
       size: size,
       locale: locale,
       textScale: textScale,
@@ -185,6 +204,7 @@ class DisposalPage {
         ),
         clientRecordDisposalRepositoryProvider.overrideWithValue(door),
         recordingPrivacyProvider.overrideWithValue(filmed),
+        sessionSourceProvider.overrideWithValue(session),
         // a person who reads German writes the day before the month
         if (locale == const Locale('de'))
           appFormatProvider.overrideWithValue(const AppFormat(locale: 'de_DE', currencyCode: 'EUR')),

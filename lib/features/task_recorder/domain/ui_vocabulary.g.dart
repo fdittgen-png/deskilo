@@ -8849,6 +8849,7 @@ const List<String> uiKeyPatterns = [
   'record-disposal-of-{}',
   'record-disposal-result-{}',
   'record-disposal-review-{}',
+  'record-disposal-row-{}',
   'record-disposal-tick-{}',
   'recorded-payment-{}',
   'recorded-payments-{}-{}-{}',

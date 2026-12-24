@@ -41451,22 +41451,46 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String recordDisposalChooseAll(int count) {
-    return 'Elegir todos los que pueden irse ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Elegir los $count expedientes que pueden irse',
+      one: 'Elegir el expediente que puede irse',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordDisposalConfirmAnonymise(int count) {
-    return 'Se hacen anónimos: $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expedientes se hacen anónimos.',
+      one: '$count expediente se hace anónimo.',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordDisposalConfirmArchive(int count) {
-    return 'Se archivan: $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expedientes se archivan.',
+      one: '$count expediente se archiva.',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordDisposalConfirmErase(int count) {
-    return 'Se borran: $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expedientes se borran.',
+      one: '$count expediente se borra.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -41487,7 +41511,7 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other: '¿Eliminar $count expedientes?',
-      one: '¿Eliminar 1 expediente?',
+      one: '¿Eliminar $count expediente?',
     );
     return '$_temp0';
   }
@@ -41518,7 +41542,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String recordDisposalDue(int count) {
-    return 'Vencidos ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vencidos: $count expedientes',
+      one: 'Vencido: $count expediente',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -41651,7 +41681,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String recordDisposalReview(int count) {
-    return 'Por revisar ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Por revisar: $count expedientes',
+      one: 'Por revisar: $count expediente',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -41671,7 +41707,7 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Eliminar $count expedientes',
-      one: 'Eliminar 1 expediente',
+      one: 'Eliminar $count expediente',
       zero: 'Elija primero expedientes',
     );
     return '$_temp0';
@@ -41686,7 +41722,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String recordDisposalShown(int shown, int total) {
-    return 'Se muestran $shown de $total.';
+    String _temp0 = intl.Intl.pluralLogic(
+      shown,
+      locale: localeName,
+      other: 'Se muestran $shown',
+      one: 'Se muestra $shown',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total',
+      one: '$total',
+    );
+    return '$_temp0 de $_temp1.';
   }
 
   @override
@@ -41697,12 +41745,36 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String recordDisposalTotalUntold(int count) {
-    return 'No están en la respuesta: $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expedientes no están en la respuesta.',
+      one: '$count expediente no está en la respuesta.',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordDisposalTotals(int done, int left, int failed) {
-    return 'Hechos: $done. Dejados como están: $left. Fallidos: $failed.';
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done expedientes',
+      one: '$done expediente',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left expedientes',
+      one: '$left expediente',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      failed,
+      locale: localeName,
+      other: '$failed expedientes',
+      one: '$failed expediente',
+    );
+    return 'Hechos: $_temp0. Dejados como están: $_temp1. Fallidos: $_temp2.';
   }
 
   @override

@@ -86,6 +86,7 @@ class DueRecordRow extends StatelessWidget {
     );
     return MergeSemantics(
       child: InkWell(
+        key: ValueKey('record-disposal-row-${due.record.recordId}'),
         onTap: choose == null ? null : () => choose(!(chosen ?? false)),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),

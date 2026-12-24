@@ -2,6 +2,7 @@
 //
 // The way to the disposal of client records: one line on the privacy desk, on a phone and at the desk, for whoever
 // administers the client records while they are on, and for nobody else.
+import 'package:deskilo/app/client_record_disposal_link.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/members/presentation/screens/privacy_admin_screen.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -25,7 +26,7 @@ void main() {
       size: size,
       router: GoRouter(
         routes: [
-          GoRoute(path: '/', builder: (_, _) => PrivacyAdminScreen(desk: (_) => const SizedBox.shrink())),
+          GoRoute(path: '/', builder: (_, _) => PrivacyAdminScreen(desk: (_) => const SizedBox.shrink(), notice: const ClientRecordDisposalLink())),
           GoRoute(path: Routes.membersRecordDisposal, builder: (_, _) => const Text('the disposal')),
         ],
       ),

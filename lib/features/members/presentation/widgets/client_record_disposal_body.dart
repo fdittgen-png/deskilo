@@ -7,9 +7,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/codes/dk_code.dart';
-import '../../../../core/data/app_failure_from.dart';
-import '../../../../core/failure/app_failure.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
@@ -26,6 +23,7 @@ import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../application/client_record_commands.dart';
+import '../../application/client_record_disposal_commands.dart';
 import '../../domain/client_record_disposal.dart';
 import '../../providers/client_record_disposal_providers.dart';
 import 'client_record_disposal_outcome.dart';
@@ -260,16 +258,15 @@ class _Failed extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return switch (appFailureFrom(error)) {
-      // midnight passed while the page stood open
-      Refusal(code: DkCode.dko01, details: 'day') => InlineBanner(
-        key: const ValueKey('record-disposal-day-over'),
-        icon: Icons.event_busy_outlined,
-        text: l10n.recordDisposalDayRefused,
-        actionLabel: l10n.recordDisposalToday,
-        onAction: onToday,
-      ),
-      _ => ReadFailureBanner(key: const ValueKey('record-disposal-failed'), error: error, onRetry: onRetry),
-    };
+    if (!ClientRecordDisposalCommands.isDayOver(error)) {
+      return ReadFailureBanner(key: const ValueKey('record-disposal-failed'), error: error, onRetry: onRetry);
+    }
+    return InlineBanner(
+      key: const ValueKey('record-disposal-day-over'),
+      icon: Icons.event_busy_outlined,
+      text: l10n.recordDisposalDayRefused,
+      actionLabel: l10n.recordDisposalToday,
+      onAction: onToday,
+    );
   }
 }

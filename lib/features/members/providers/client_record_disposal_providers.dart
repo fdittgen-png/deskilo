@@ -10,7 +10,7 @@ import 'package:flutter_riverpod/misc.dart' show KeepAliveLink;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/realtime/saved_to.dart';
-import '../../auth/providers/auth_providers.dart';
+import '../../../core/session/session_source.dart';
 import '../application/client_record_disposal_commands.dart';
 import '../domain/client_record_disposal.dart';
 
@@ -71,7 +71,8 @@ class ClientRecordDisposal extends _$ClientRecordDisposal {
   @override
   DisposalStage build(String workspaceId) {
     _kept = null; // what a build held is let go with it
-    ref.watch(authStateProvider.select((state) => state.value));
+    final session = ref.watch(sessionSourceProvider);
+    ref.watch(sessionStateProvider.select((id) => id.hasValue ? id.value : session.currentUserId));
     return const DisposalChoosing();
   }
 

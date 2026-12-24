@@ -6,16 +6,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/state/settled_value.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/loading_view.dart';
-import '../../../workspace/providers/workspace_providers.dart';
-import '../widgets/client_record_disposal_body.dart';
+import '../core/state/settled_value.dart';
+import '../core/theme/app_spacing.dart';
+import '../core/ui/async_read_body.dart';
+import '../core/ui/loading_view.dart';
+import '../features/members/presentation/widgets/client_record_disposal_body.dart';
+import '../features/workspace/providers/workspace_providers.dart';
 
 /// The page of the disposal, for whoever administers the client records of the selected business.
-class ClientRecordDisposalScreen extends ConsumerWidget {
-  const ClientRecordDisposalScreen({super.key});
+class ClientRecordDisposalPage extends ConsumerWidget {
+  const ClientRecordDisposalPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

@@ -41524,22 +41524,46 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String recordDisposalChooseAll(int count) {
-    return 'Scegli tutte quelle che possono andare ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Scegli tutte le $count schede che possono andare',
+      one: 'Scegli la scheda che può andare',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordDisposalConfirmAnonymise(int count) {
-    return 'Rese anonime: $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count schede vengono rese anonime.',
+      one: '$count scheda viene resa anonima.',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordDisposalConfirmArchive(int count) {
-    return 'Archiviate: $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count schede vengono archiviate.',
+      one: '$count scheda viene archiviata.',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordDisposalConfirmErase(int count) {
-    return 'Cancellate: $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count schede vengono cancellate.',
+      one: '$count scheda viene cancellata.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -41560,7 +41584,7 @@ class AppLocalizationsIt extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Eliminare $count schede clienti?',
-      one: 'Eliminare 1 scheda cliente?',
+      one: 'Eliminare $count scheda cliente?',
     );
     return '$_temp0';
   }
@@ -41591,7 +41615,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String recordDisposalDue(int count) {
-    return 'Scadute ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Scadute: $count schede',
+      one: 'Scaduta: $count scheda',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -41725,7 +41755,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String recordDisposalReview(int count) {
-    return 'Da rivedere ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Da rivedere: $count schede',
+      one: 'Da rivedere: $count scheda',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -41746,7 +41782,7 @@ class AppLocalizationsIt extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Elimina $count schede',
-      one: 'Elimina 1 scheda',
+      one: 'Elimina $count scheda',
       zero: 'Scelga prima le schede',
     );
     return '$_temp0';
@@ -41760,7 +41796,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String recordDisposalShown(int shown, int total) {
-    return 'Ne sono mostrate $shown su $total.';
+    String _temp0 = intl.Intl.pluralLogic(
+      shown,
+      locale: localeName,
+      other: '$shown mostrate',
+      one: '$shown mostrata',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total',
+      one: '$total',
+    );
+    return '$_temp0 su $_temp1.';
   }
 
   @override
@@ -41771,12 +41819,36 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String recordDisposalTotalUntold(int count) {
-    return 'Non presenti nella risposta: $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count schede non sono nella risposta.',
+      one: '$count scheda non è nella risposta.',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordDisposalTotals(int done, int left, int failed) {
-    return 'Fatte: $done. Lasciate come sono: $left. Non riuscite: $failed.';
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done schede',
+      one: '$done scheda',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left schede',
+      one: '$left scheda',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      failed,
+      locale: localeName,
+      other: '$failed schede',
+      one: '$failed scheda',
+    );
+    return 'Fatte: $_temp0. Lasciate come sono: $_temp1. Non riuscite: $_temp2.';
   }
 
   @override

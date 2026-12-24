@@ -64244,25 +64244,25 @@ abstract class AppLocalizations {
   /// Ticks every record shown that can go
   ///
   /// In en, this message translates to:
-  /// **'Choose all that can go ({count})'**
+  /// **'{count, plural, one{Choose the {count} that can go} other{Choose all {count} that can go}}'**
   String recordDisposalChooseAll(int count);
 
   /// How many of the chosen records are made anonymous
   ///
   /// In en, this message translates to:
-  /// **'Made anonymous: {count}'**
+  /// **'{count, plural, one{{count} record is made anonymous.} other{{count} records are made anonymous.}}'**
   String recordDisposalConfirmAnonymise(int count);
 
   /// How many of the chosen records are archived
   ///
   /// In en, this message translates to:
-  /// **'Archived: {count}'**
+  /// **'{count, plural, one{{count} record is archived.} other{{count} records are archived.}}'**
   String recordDisposalConfirmArchive(int count);
 
   /// How many of the chosen records are erased
   ///
   /// In en, this message translates to:
-  /// **'Erased: {count}'**
+  /// **'{count, plural, one{{count} record is erased.} other{{count} records are erased.}}'**
   String recordDisposalConfirmErase(int count);
 
   /// Which of the actions cannot be taken back
@@ -64286,7 +64286,7 @@ abstract class AppLocalizations {
   /// Title of the question before the disposal
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Dispose of 1 client record?} other{Dispose of {count} client records?}}'**
+  /// **'{count, plural, one{Dispose of {count} client record?} other{Dispose of {count} client records?}}'**
   String recordDisposalConfirmTitle(int count);
 
   /// Label of the field for the day the list is of
@@ -64334,7 +64334,7 @@ abstract class AppLocalizations {
   /// Heading of the records that are due, with how many
   ///
   /// In en, this message translates to:
-  /// **'Due ({count})'**
+  /// **'{count, plural, one{Due: {count} record} other{Due: {count} records}}'**
   String recordDisposalDue(int count);
 
   /// From which later day a record is due
@@ -64496,10 +64496,10 @@ abstract class AppLocalizations {
   /// Heading over what became of the records chosen
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{What became of the record} other{What became of the {count} records}}'**
+  /// **'{count, plural, one{What became of the record} other{What became of the {count} records}}'**
   String recordDisposalOutcome(int count);
 
-  /// The policy a record is kept under, with its version
+  /// The policy a record is kept under, with its version [not a count: version]
   ///
   /// In en, this message translates to:
   /// **'Policy: {name}, version {version}'**
@@ -64526,7 +64526,7 @@ abstract class AppLocalizations {
   /// Heading of the records a person has to look at, with how many
   ///
   /// In en, this message translates to:
-  /// **'To review ({count})'**
+  /// **'{count, plural, one{To review: {count} record} other{To review: {count} records}}'**
   String recordDisposalReview(int count);
 
   /// Under the heading of the records to review
@@ -64550,7 +64550,7 @@ abstract class AppLocalizations {
   /// Button that asks to confirm the disposal of the records chosen
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{Choose records first} =1{Dispose of 1 record} other{Dispose of {count} records}}'**
+  /// **'{count, plural, =0{Choose records first} one{Dispose of {count} record} other{Dispose of {count} records}}'**
   String recordDisposalRun(int count);
 
   /// While the server disposes of the records
@@ -64568,7 +64568,7 @@ abstract class AppLocalizations {
   /// When more records are there than one list shows
   ///
   /// In en, this message translates to:
-  /// **'{shown} of {total} are shown.'**
+  /// **'{shown, plural, one{{shown} is shown} other{{shown} are shown}} of {total, plural, one{{total}} other{{total}}}.'**
   String recordDisposalShown(int shown, int total);
 
   /// Title of the page that disposes of client records, and of the line that leads to it
@@ -64586,13 +64586,13 @@ abstract class AppLocalizations {
   /// How many of the chosen records the answer does not name
   ///
   /// In en, this message translates to:
-  /// **'Not in the answer: {count}.'**
+  /// **'{count, plural, one{{count} record is not in the answer.} other{{count} records are not in the answer.}}'**
   String recordDisposalTotalUntold(int count);
 
   /// How many of the chosen records were done, left out and failed
   ///
   /// In en, this message translates to:
-  /// **'Done: {done}. Left as they are: {left}. Failed: {failed}.'**
+  /// **'Done: {done, plural, one{{done} record} other{{done} records}}. Left as they are: {left, plural, one{{left} record} other{{left} records}}. Failed: {failed, plural, one{{failed} record} other{{failed} records}}.'**
   String recordDisposalTotals(int done, int left, int failed);
 
   /// The answer does not name this record

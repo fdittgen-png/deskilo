@@ -36,7 +36,7 @@
   "@recordDisposalDayRefused": {
     "description": "The day asked for is over by the clock of the business"
   },
-  "recordDisposalDue": "Due ({count})",
+  "recordDisposalDue": "{count, plural, one{Due: {count} record} other{Due: {count} records}}",
   "@recordDisposalDue": {
     "description": "Heading of the records that are due, with how many",
     "placeholders": {
@@ -45,7 +45,7 @@
       }
     }
   },
-  "recordDisposalReview": "To review ({count})",
+  "recordDisposalReview": "{count, plural, one{To review: {count} record} other{To review: {count} records}}",
   "@recordDisposalReview": {
     "description": "Heading of the records a person has to look at, with how many",
     "placeholders": {
@@ -54,7 +54,7 @@
       }
     }
   },
-  "recordDisposalShown": "{shown} of {total} are shown.",
+  "recordDisposalShown": "{shown, plural, one{{shown} is shown} other{{shown} are shown}} of {total, plural, one{{total}} other{{total}}}.",
   "@recordDisposalShown": {
     "description": "When more records are there than one list shows",
     "placeholders": {
@@ -111,7 +111,7 @@
   },
   "recordDisposalPolicy": "Policy: {name}, version {version}",
   "@recordDisposalPolicy": {
-    "description": "The policy a record is kept under, with its version",
+    "description": "The policy a record is kept under, with its version [not a count: version]",
     "placeholders": {
       "name": {
         "type": "String"
@@ -187,7 +187,7 @@
   "@recordDisposalReviewOther": {
     "description": "A reason this app does not know"
   },
-  "recordDisposalChooseAll": "Choose all that can go ({count})",
+  "recordDisposalChooseAll": "{count, plural, one{Choose the {count} that can go} other{Choose all {count} that can go}}",
   "@recordDisposalChooseAll": {
     "description": "Ticks every record shown that can go",
     "placeholders": {
@@ -196,7 +196,7 @@
       }
     }
   },
-  "recordDisposalRun": "{count, plural, =0{Choose records first} =1{Dispose of 1 record} other{Dispose of {count} records}}",
+  "recordDisposalRun": "{count, plural, =0{Choose records first} one{Dispose of {count} record} other{Dispose of {count} records}}",
   "@recordDisposalRun": {
     "description": "Button that asks to confirm the disposal of the records chosen",
     "placeholders": {
@@ -205,7 +205,7 @@
       }
     }
   },
-  "recordDisposalConfirmTitle": "{count, plural, =1{Dispose of 1 client record?} other{Dispose of {count} client records?}}",
+  "recordDisposalConfirmTitle": "{count, plural, one{Dispose of {count} client record?} other{Dispose of {count} client records?}}",
   "@recordDisposalConfirmTitle": {
     "description": "Title of the question before the disposal",
     "placeholders": {
@@ -214,7 +214,7 @@
       }
     }
   },
-  "recordDisposalConfirmAnonymise": "Made anonymous: {count}",
+  "recordDisposalConfirmAnonymise": "{count, plural, one{{count} record is made anonymous.} other{{count} records are made anonymous.}}",
   "@recordDisposalConfirmAnonymise": {
     "description": "How many of the chosen records are made anonymous",
     "placeholders": {
@@ -223,7 +223,7 @@
       }
     }
   },
-  "recordDisposalConfirmErase": "Erased: {count}",
+  "recordDisposalConfirmErase": "{count, plural, one{{count} record is erased.} other{{count} records are erased.}}",
   "@recordDisposalConfirmErase": {
     "description": "How many of the chosen records are erased",
     "placeholders": {
@@ -232,7 +232,7 @@
       }
     }
   },
-  "recordDisposalConfirmArchive": "Archived: {count}",
+  "recordDisposalConfirmArchive": "{count, plural, one{{count} record is archived.} other{{count} records are archived.}}",
   "@recordDisposalConfirmArchive": {
     "description": "How many of the chosen records are archived",
     "placeholders": {
@@ -289,7 +289,7 @@
   "@recordDisposalNotDoneClosed": {
     "description": "A disposal was refused because the person may not do it"
   },
-  "recordDisposalOutcome": "{count, plural, =1{What became of the record} other{What became of the {count} records}}",
+  "recordDisposalOutcome": "{count, plural, one{What became of the record} other{What became of the {count} records}}",
   "@recordDisposalOutcome": {
     "description": "Heading over what became of the records chosen",
     "placeholders": {
@@ -298,7 +298,7 @@
       }
     }
   },
-  "recordDisposalTotals": "Done: {done}. Left as they are: {left}. Failed: {failed}.",
+  "recordDisposalTotals": "Done: {done, plural, one{{done} record} other{{done} records}}. Left as they are: {left, plural, one{{left} record} other{{left} records}}. Failed: {failed, plural, one{{failed} record} other{{failed} records}}.",
   "@recordDisposalTotals": {
     "description": "How many of the chosen records were done, left out and failed",
     "placeholders": {
@@ -313,7 +313,7 @@
       }
     }
   },
-  "recordDisposalTotalUntold": "Not in the answer: {count}.",
+  "recordDisposalTotalUntold": "{count, plural, one{{count} record is not in the answer.} other{{count} records are not in the answer.}}",
   "@recordDisposalTotalUntold": {
     "description": "How many of the chosen records the answer does not name",
     "placeholders": {

@@ -41632,22 +41632,46 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String recordDisposalChooseAll(int count) {
-    return 'Choisir tous ceux qui peuvent partir ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Choisir les $count dossiers qui peuvent partir',
+      one: 'Choisir le dossier ($count) qui peut partir',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordDisposalConfirmAnonymise(int count) {
-    return 'Rendus anonymes : $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dossiers sont rendus anonymes.',
+      one: '$count dossier est rendu anonyme.',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordDisposalConfirmArchive(int count) {
-    return 'Archivés : $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dossiers sont archivés.',
+      one: '$count dossier est archivé.',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordDisposalConfirmErase(int count) {
-    return 'Effacés : $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dossiers sont effacés.',
+      one: '$count dossier est effacé.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -41668,7 +41692,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Éliminer $count dossiers clients ?',
-      one: 'Éliminer 1 dossier client ?',
+      one: 'Éliminer $count dossier client ?',
     );
     return '$_temp0';
   }
@@ -41699,7 +41723,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String recordDisposalDue(int count) {
-    return 'Échus ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Échus : $count dossiers',
+      one: 'Échu : $count dossier',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -41810,7 +41840,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Ce que sont devenus les $count dossiers',
-      one: 'Ce qu’est devenu le dossier',
+      one: 'Ce qu’est devenu $count dossier',
     );
     return '$_temp0';
   }
@@ -41833,7 +41863,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String recordDisposalReview(int count) {
-    return 'À revoir ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'À revoir : $count dossiers',
+      one: 'À revoir : $count dossier',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -41853,7 +41889,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Éliminer $count dossiers',
-      one: 'Éliminer 1 dossier',
+      one: 'Éliminer $count dossier',
       zero: 'Choisissez d’abord des dossiers',
     );
     return '$_temp0';
@@ -41868,7 +41904,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String recordDisposalShown(int shown, int total) {
-    return '$shown sur $total sont affichés.';
+    String _temp0 = intl.Intl.pluralLogic(
+      shown,
+      locale: localeName,
+      other: '$shown affichés',
+      one: '$shown affiché',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total',
+      one: '$total',
+    );
+    return '$_temp0 sur $_temp1.';
   }
 
   @override
@@ -41879,12 +41927,36 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String recordDisposalTotalUntold(int count) {
-    return 'Absents de la réponse : $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dossiers ne sont pas dans la réponse.',
+      one: '$count dossier n’est pas dans la réponse.',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordDisposalTotals(int done, int left, int failed) {
-    return 'Faits : $done. Laissés tels quels : $left. En échec : $failed.';
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done dossiers',
+      one: '$done dossier',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left dossiers',
+      one: '$left dossier',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      failed,
+      locale: localeName,
+      other: '$failed dossiers',
+      one: '$failed dossier',
+    );
+    return 'Faits : $_temp0. Laissés tels quels : $_temp1. En échec : $_temp2.';
   }
 
   @override

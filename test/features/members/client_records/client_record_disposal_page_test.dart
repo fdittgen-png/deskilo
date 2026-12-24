@@ -7,12 +7,16 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/members/domain/client_record_disposal.dart';
+import 'package:deskilo/features/members/presentation/widgets/client_record_disposal_question.dart';
 import 'package:deskilo/l10n/app_localizations_de.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../../helpers/pump_app.dart';
 import 'client_record_disposal_kit.dart';
 
 const _phone = Size(390, 844);
@@ -145,6 +149,32 @@ void main() {
     expect(find.textContaining('Ada'), findsNothing);
   });
 
+  testWidgets('a day that has passed by the business clock leads back to today', (tester) async {
+    final page = DisposalPage(tester)..seed();
+    page.door.failPreview = const PostgrestException(message: 'day', code: DkCode.dko01, details: 'day');
+    await page.show(_phone);
+    expect(find.text(en.recordDisposalDayRefused), findsOneWidget);
+    expect(page.key('record-disposal-failed'), findsNothing);
+    expect(find.text(en.recordDisposalDueNone), findsNothing);
+  });
+
+  testWidgets('the question names one record by its action and says what is final only where it is', (tester) async {
+    await pumpApp(tester, const Scaffold());
+    final context = tester.element(find.byType(Scaffold));
+    final keeper = Keeper()..keep(recordOf('a', 'Ada', policy: policyOf(DisposalAction.archive)));
+    final due = (await DisposalDoor(keeper, now: () => DateTime.utc(2026, 12, 24)).preview('ws-1')).due;
+    final answer = confirmRecordDisposal(context, due);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text(en.recordDisposalConfirmTitle(1)), findsOneWidget);
+    expect(find.text(en.recordDisposalConfirmArchive(1)), findsOneWidget);
+    expect(find.text(en.recordDisposalConfirmFinal), findsNothing);
+    expect(find.text(en.recordDisposalConfirmLeaves), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('record-disposal-cancel')));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(await answer, isFalse);
+  });
+
   testWidgets('with nothing due and nothing to review both are said', (tester) async {
     final page = DisposalPage(tester);
     await page.show(_phone);
@@ -181,6 +211,20 @@ void main() {
     page.door.gate!.complete();
     await page.frames();
     expect(find.text(en.recordDisposalTotals(3, 0, 0)), findsOneWidget);
+  });
+
+  testWidgets('a disposal belongs to the person who sent it: whoever signs in next does not see its outcome', (tester) async {
+    final page = DisposalPage(tester)..seed();
+    page.door.gate = Completer<void>();
+    await page.show(_phone);
+    await page.disposeOfAll();
+    page.session.change('user-2');
+    await page.frames();
+    expect(find.text(en.recordDisposalRunning), findsNothing);
+    page.door.gate!.complete();
+    await page.frames();
+    expect(find.text(en.recordDisposalOutcome(3)), findsNothing);
+    expect(find.text(en.recordDisposalDue(1)), findsOneWidget, reason: 'the list is read again: only the held one is left');
   });
 
   testWidgets('words of a newer server are said neutrally, cannot be chosen, and break nothing', (tester) async {

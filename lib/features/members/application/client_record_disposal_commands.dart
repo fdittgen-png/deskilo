@@ -65,6 +65,11 @@ class ClientRecordDisposalCommands {
 
   final ClientRecordDisposalRepository _repository;
 
+  /// Whether [error] says that the day asked about has passed by the clock of the business: midnight went by while the
+  /// page stood open.
+  static bool isDayOver(Object error) =>
+      switch (appFailureFrom(error)) { Refusal(code: DkCode.dko01, details: 'day') => true, _ => false };
+
   /// Sends [intent], for the first time or again.
   Future<DisposalSent> run(String workspaceId, DisposalIntent intent) async {
     final outcome = intent._sent.read(

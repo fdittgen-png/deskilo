@@ -41586,31 +41586,55 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String recordDisposalChooseAll(int count) {
-    return 'Alle auswählen, die gehen können ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Alle $count Akten auswählen, die gehen können',
+      one: 'Die $count Akte auswählen, die gehen kann',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordDisposalConfirmAnonymise(int count) {
-    return 'Anonymisiert: $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Akten werden anonym gemacht.',
+      one: '$count Akte wird anonym gemacht.',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordDisposalConfirmArchive(int count) {
-    return 'Archiviert: $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Akten werden archiviert.',
+      one: '$count Akte wird archiviert.',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordDisposalConfirmErase(int count) {
-    return 'Gelöscht: $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Akten werden gelöscht.',
+      one: '$count Akte wird gelöscht.',
+    );
+    return '$_temp0';
   }
 
   @override
   String get recordDisposalConfirmFinal =>
-      'Anonymisieren und Löschen lassen sich nicht rückgängig machen.';
+      'Anonym machen und Löschen lassen sich nicht rückgängig machen.';
 
   @override
   String get recordDisposalConfirmLeaves =>
-      'Von einer anonymisierten Akte bleiben ihre Art, die Richtlinie, unter der sie stand, und der Tag, an dem die Akte angelegt wurde.';
+      'Von einer anonym gemachten Akte bleiben ihre Art, die Richtlinie, unter der sie stand, und der Tag, an dem die Akte angelegt wurde.';
 
   @override
   String get recordDisposalConfirmStays =>
@@ -41622,7 +41646,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Kundenakten aussondern?',
-      one: '1 Kundenakte aussondern?',
+      one: '$count Kundenakte aussondern?',
     );
     return '$_temp0';
   }
@@ -41639,7 +41663,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Tag ist vorbei. Wählen Sie heute oder einen späteren Tag.';
 
   @override
-  String get recordDisposalDoneAnonymise => 'Anonymisiert';
+  String get recordDisposalDoneAnonymise => 'Anonym gemacht';
 
   @override
   String get recordDisposalDoneArchive => 'Archiviert';
@@ -41653,7 +41677,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String recordDisposalDue(int count) {
-    return 'Fällig ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Fällig: $count Akten',
+      one: 'Fällig: $count Akte',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -41790,7 +41820,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String recordDisposalReview(int count) {
-    return 'Zu prüfen ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zu prüfen: $count Akten',
+      one: 'Zu prüfen: $count Akte',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -41810,7 +41846,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Akten aussondern',
-      one: '1 Akte aussondern',
+      one: '$count Akte aussondern',
       zero: 'Zuerst Akten auswählen',
     );
     return '$_temp0';
@@ -41825,7 +41861,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String recordDisposalShown(int shown, int total) {
-    return '$shown von $total werden angezeigt.';
+    String _temp0 = intl.Intl.pluralLogic(
+      shown,
+      locale: localeName,
+      other: '$shown werden gezeigt',
+      one: '$shown wird gezeigt',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total',
+      one: '$total',
+    );
+    return '$_temp0 von $_temp1.';
   }
 
   @override
@@ -41836,19 +41884,43 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String recordDisposalTotalUntold(int count) {
-    return 'Nicht in der Antwort: $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Akten stehen nicht in der Antwort.',
+      one: '$count Akte steht nicht in der Antwort.',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordDisposalTotals(int done, int left, int failed) {
-    return 'Erledigt: $done. Unverändert gelassen: $left. Fehlgeschlagen: $failed.';
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done Akten',
+      one: '$done Akte',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left Akten',
+      one: '$left Akte',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      failed,
+      locale: localeName,
+      other: '$failed Akten',
+      one: '$failed Akte',
+    );
+    return 'Erledigt: $_temp0. Unverändert gelassen: $_temp1. Fehlgeschlagen: $_temp2.';
   }
 
   @override
   String get recordDisposalUntold => 'Die Antwort nennt diese Akte nicht';
 
   @override
-  String get recordDisposalWillAnonymise => 'Wird anonymisiert';
+  String get recordDisposalWillAnonymise => 'Wird anonym gemacht';
 
   @override
   String get recordDisposalWillArchive => 'Wird archiviert';
