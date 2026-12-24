@@ -57615,7 +57615,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String supplierCreditUseFrom(String reference) {
-    return 'De la nota de crédito $reference';
+    return 'Del abono $reference';
   }
 
   @override
@@ -57638,12 +57638,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String supplierCreditUsedOwes(String amount, String supplier, String left) {
-    return '$amount saldados con nota de crédito. $supplier todavía le debe $left.';
+    return '$amount saldados con un abono. $supplier todavía le debe $left.';
   }
 
   @override
   String supplierCreditUsedUp(String amount, String supplier) {
-    return '$amount saldados con nota de crédito. No queda nada de lo que $supplier le debía.';
+    return '$amount saldados con un abono. No queda nada de lo que $supplier le debía.';
   }
 
   @override

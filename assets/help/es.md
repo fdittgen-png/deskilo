@@ -2831,10 +2831,42 @@ Un proveedor envió una factura y quiere que el espacio la deba, con la aprobaci
 - Si nadie más puede decidir, decide usted: el botón dice **Aprobar (usted es la única persona que puede)**. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. La decisión queda en la página de la factura, en **Decidido por la única persona que podía**, y en los eventos. En cuanto una segunda persona puede decidir, su próxima factura la espera.
 - En un lado de prueba que nunca fue real, el propietario aprueba y paga en solitario su propia factura, aunque otra persona pudiera hacerlo. La página dice quién decidiría en el lado real: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
 - **Permitírselo hasta un importe**, en una factura en espera, abre el ajuste **Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)**. Por debajo, usted decide sobre sus propias facturas, notas de crédito y reembolsos, si tiene el derecho. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere otra persona, salvo que usted sea la única.
-- Cada documento muestra por separado su aprobación, su liquidación (**Sin pagar**, **Saldado en parte**, **Saldado**, **Nada adeudado**) y su estado contable.
+- Una palabra dice en qué estado está la factura, en su página y en la lista: vea [En qué estado está una factura de proveedor](help:user.money.purchases.bill-state).
 - Registrar una factura requiere **Registrar facturas de proveedor**. Decidirla requiere **Aprobar gastos**.
 
 **Véase también:** [Lo que debe el espacio: Por pagar](help:user.money.purchases.to-pay) · [Saldos de proveedores](help:user.money.suppliers.balance)
+
+### En qué estado está una factura de proveedor
+
+**Público:** Administrador/a · Propietario
+
+Quiere ver de un vistazo qué espera una factura de proveedor y dar el siguiente paso.
+
+**Pasos**
+
+1. Abra [Compras](app:/money/purchases) y toque **Compras**. La columna **Estado** dice cómo está cada factura; en un teléfono, el estado está en la tarjeta de la factura.
+2. Toque la factura. La primera línea de su página dice el mismo estado, con el siguiente paso debajo.
+3. Haga lo que pide el estado, como indica la tabla.
+
+| Estado | Qué significa | Qué hacer |
+|---|---|---|
+| **Borrador** | La factura todavía no se ha enviado. | Toque **Editar** para corregirla y después **Enviar a aprobación**. |
+| **Pendiente de aprobación** | Decide otra persona. La página nombra quién puede. | Quien puede toca **Aprobar** o **Rechazar**. |
+| **En espera** | La factura difiere de las mercancías aceptadas, y no se paga nada hasta que usted decida. | Toque el botón que empieza por **Liberar y deber** e indique el motivo: entonces se debe el importe completo. O toque **Registrar el abono**. |
+| **Por pagar** | Lee lo que queda y cuándo vence. | Toque **Registrar pago**. |
+| **Pagada** | No queda nada. Lee el día del último pago. | Nada. |
+| **Saldada con un abono** | No queda nada, y un abono saldó el resto. | Nada. Lo que el proveedor aún le debe puede pagar su próxima factura. |
+
+**Cuando el proveedor le debe dinero.** Un abono puede devolver más de lo que quedaba de su factura. La próxima factura de ese proveedor en estado **Por pagar** lo dice, por ejemplo «Atelier Plume le debe 97,59 €». Toque **Usarlo para esta factura**, compruebe el importe y confirme. La página dice lo que queda después por pagar y lo que el proveedor todavía le debe.
+
+**Conviene saber**
+
+- Nada se salda antes de que usted confirme, y puede usar solo una parte. De varios saldos a favor se ofrece primero el más antiguo, uno cada vez. Un saldo paga facturas en su propia moneda.
+- Una factura pagada en parte sigue **Por pagar** y dice lo que queda.
+- Un saldo usado por error se recupera como un pago, con **Revertir**.
+- Liberar una factura requiere **Aprobar gastos**, registrar un abono **Registrar facturas de proveedor**, y pagar o usar un saldo **Registrar pagos a miembros**.
+
+**Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills) · [Lo que debe el espacio: Por pagar](help:user.money.purchases.to-pay)
 
 ### Rellenar una factura de proveedor
 
@@ -2955,7 +2987,7 @@ Quiere ver lo que el espacio todavía debe y registrar lo que se pagó.
 - Registre solo el dinero realmente pagado. El pago lo declara usted; el banco no lo confirma.
 - Un pago erróneo nunca se borra. Toque **Revertir** e indique el motivo. Un pago ya aplicado a una factura no puede revertirse.
 - Una compensación mantiene las ventas y el IVA de la factura; solo se explica su pago.
-- Una nota de crédito se aplica a una factura aprobada del mismo proveedor que todavía deba al menos ese importe. La aplica una persona distinta de quien la registró, y una persona distinta del miembro a quien se le debe paga, compensa o revierte un reembolso, salvo que nadie más pueda o el importe sea inferior a **Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)**. Ese importe está en la moneda del espacio; un reembolso o una nota de crédito en otra moneda no se mide con él.
+- Una nota de crédito se aplica a la factura aprobada del mismo proveedor que nombra. Lo que devuelve por encima de lo que queda se lo debe a usted el proveedor: vea [En qué estado está una factura de proveedor](help:user.money.purchases.bill-state). La aplica una persona distinta de quien la registró, y una persona distinta del miembro a quien se le debe paga, compensa o revierte un reembolso, salvo que nadie más pueda o el importe sea inferior a **Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)**. Ese importe está en la moneda del espacio; un reembolso o una nota de crédito en otra moneda no se mide con él.
 - En los ajustes del espacio, **Pagos que registra una segunda persona desde (unidades monetarias)** significa que un pago de al menos ese importe no puede registrarlo la persona que aprobó la factura que paga. 0 desactiva la regla. Si quien aprobó es la única persona que puede registrar pagos, lo registra, y eso queda en los eventos.
 - Registrar un pago requiere **Registrar pagos a miembros**; una compensación requiere **Emitir facturas y conciliar pagos**.
 

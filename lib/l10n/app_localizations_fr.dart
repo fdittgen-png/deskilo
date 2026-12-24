@@ -57895,12 +57895,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String supplierCreditUsedOwes(String amount, String supplier, String left) {
-    return '$amount soldés par avoir. $supplier vous doit encore $left.';
+    return '$amount réglés par avoir. $supplier vous doit encore $left.';
   }
 
   @override
   String supplierCreditUsedUp(String amount, String supplier) {
-    return '$amount soldés par avoir. Il ne reste rien de ce que $supplier vous devait.';
+    return '$amount réglés par avoir. Il ne reste rien de ce que $supplier vous devait.';
   }
 
   @override

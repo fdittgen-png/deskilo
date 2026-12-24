@@ -3,12 +3,12 @@
   "supplierCreditUse": "Usarlo para esta factura",
   "supplierCreditUseTitle": "Pagar con el saldo a favor del proveedor",
   "supplierCreditUseHint": "El proveedor le debe {amount}. Lo que use aquí salda esta factura sin un pago.",
-  "supplierCreditUseFrom": "De la nota de crédito {reference}",
+  "supplierCreditUseFrom": "Del abono {reference}",
   "supplierCreditUseAmount": "Importe que se usa",
   "supplierCreditUseThenOwes": "Después quedan {amount} por pagar de esta factura",
   "supplierCreditUseRefused": "El saldo no se ha usado. Compruebe el importe e inténtelo de nuevo; un nuevo intento envía la misma solicitud.",
-  "supplierCreditUsedOwes": "{amount} saldados con nota de crédito. {supplier} todavía le debe {left}.",
-  "supplierCreditUsedUp": "{amount} saldados con nota de crédito. No queda nada de lo que {supplier} le debía.",
+  "supplierCreditUsedOwes": "{amount} saldados con un abono. {supplier} todavía le debe {left}.",
+  "supplierCreditUsedUp": "{amount} saldados con un abono. No queda nada de lo que {supplier} le debía.",
   "refusalAboveSupplierCredit": "Es más de lo que el proveedor debe ahora. No se cambió nada. Cierre esta ventana y use el importe que la factura muestre después.",
   "refusalAboveWhatIsOwed": "Es más de lo que queda por pagar. No se cambió nada. Cierre esta ventana y use el importe que la factura muestre después."
 }

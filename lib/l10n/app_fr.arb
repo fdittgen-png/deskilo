@@ -31446,8 +31446,8 @@
   "supplierCreditUseRefused": "L'avoir n'a pas été utilisé. Vérifiez le montant et réessayez ; un nouvel essai envoie la même demande.",
   "supplierCreditUseThenOwes": "Il reste ensuite {amount} à payer sur cette facture",
   "supplierCreditUseTitle": "Payer avec l'avoir du fournisseur",
-  "supplierCreditUsedOwes": "{amount} soldés par avoir. {supplier} vous doit encore {left}.",
-  "supplierCreditUsedUp": "{amount} soldés par avoir. Il ne reste rien de ce que {supplier} vous devait.",
+  "supplierCreditUsedOwes": "{amount} réglés par avoir. {supplier} vous doit encore {left}.",
+  "supplierCreditUsedUp": "{amount} réglés par avoir. Il ne reste rien de ce que {supplier} vous devait.",
   "supplierFieldEdited": "Modifié par vous",
   "@supplierFieldEdited": {
     "description": "#2863 supplier lookup"

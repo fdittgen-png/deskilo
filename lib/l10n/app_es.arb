@@ -31441,13 +31441,13 @@
   "supplierCreditOffer": "{supplier} le debe {amount}",
   "supplierCreditUse": "Usarlo para esta factura",
   "supplierCreditUseAmount": "Importe que se usa",
-  "supplierCreditUseFrom": "De la nota de crédito {reference}",
+  "supplierCreditUseFrom": "Del abono {reference}",
   "supplierCreditUseHint": "El proveedor le debe {amount}. Lo que use aquí salda esta factura sin un pago.",
   "supplierCreditUseRefused": "El saldo no se ha usado. Compruebe el importe e inténtelo de nuevo; un nuevo intento envía la misma solicitud.",
   "supplierCreditUseThenOwes": "Después quedan {amount} por pagar de esta factura",
   "supplierCreditUseTitle": "Pagar con el saldo a favor del proveedor",
-  "supplierCreditUsedOwes": "{amount} saldados con nota de crédito. {supplier} todavía le debe {left}.",
-  "supplierCreditUsedUp": "{amount} saldados con nota de crédito. No queda nada de lo que {supplier} le debía.",
+  "supplierCreditUsedOwes": "{amount} saldados con un abono. {supplier} todavía le debe {left}.",
+  "supplierCreditUsedUp": "{amount} saldados con un abono. No queda nada de lo que {supplier} le debía.",
   "supplierFieldEdited": "Editado por usted",
   "@supplierFieldEdited": {
     "description": "#2863 supplier lookup"

@@ -11,6 +11,7 @@ import 'package:deskilo/core/realtime/realtime_wiring.dart' show invalidationLoo
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/money_refusal_words.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchases_sheet.dart';
+import 'package:deskilo/features/money/presentation/widgets/supplier_credit_use.dart';
 import 'package:deskilo/features/money/providers/realtime_invalidations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -146,6 +147,28 @@ void main() {
     expect(find.text('This bill then owes €743.43'), findsOneWidget);
     await tapBill(tester, 'supplier-credit-save');
     expect((await _owed(repo)).remainingCents, 74343);
+  });
+
+  testWidgets('left without the click, the dialog settles nothing', (tester) async {
+    final repo = await _owing(_Unsteady());
+    final credit = (await repo.fetchSupplierCredits('ws')).single;
+    final claim = await _owed(repo);
+    int? used = -1;
+    await pumpBill(
+      tester,
+      Builder(
+        builder: (context) => TextButton(
+          key: const ValueKey('open'),
+          onPressed: () async => used = await showSupplierCreditDialog(context, 'ws', claim, credit),
+          child: const Text('open'),
+        ),
+      ),
+      purchases: repo,
+    );
+    await tapBill(tester, 'open');
+    await tapBill(tester, 'supplier-credit-cancel');
+    expect(used, isNull);
+    expect(repo.sent, isEmpty);
   });
 
   testWidgets('nothing is offered to who may not pay, for a held bill, or in another currency', (tester) async {
