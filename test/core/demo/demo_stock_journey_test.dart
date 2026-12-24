@@ -11,6 +11,7 @@ import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/stock/domain/stock_operations.dart';
 import 'package:deskilo/features/stock/domain/stock_receiving.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
@@ -136,6 +137,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(_path(container), '/stock/movements/nothing');
     expect(find.byKey(const ValueKey('stock-movement-none')), findsOneWidget);
+  });
+
+  testWidgets('the address of a new count opens the counts with the count asked, the plain one does not', (tester) async {
+    final (_, container) = await _open(tester, persona: DemoPersona.owner, to: '/stock');
+    container.read(routerProvider).go('/stock/counts');
+    await tester.pumpAndSettle();
+    expect(_path(container), '/stock/counts');
+    expect(find.byKey(const ValueKey('stock-count-observed')), findsNothing);
+
+    container.read(routerProvider).go('/stock');
+    await tester.pumpAndSettle();
+    container.read(routerProvider).go(Routes.stockCountsAdd);
+    await tester.pumpAndSettle();
+    expect(_path(container), '/stock/counts');
+    expect(find.byKey(const ValueKey('stock-count-observed')), findsOneWidget);
   });
 
   testWidgets('a member who may not see the stock is turned away, whether by a link or a tap on the address', (tester) async {

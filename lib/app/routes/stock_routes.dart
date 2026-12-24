@@ -7,6 +7,7 @@
 // here too, so the entry, the link and the read agree.
 import 'package:go_router/go_router.dart';
 
+import '../../core/navigation/routes.dart';
 import '../../features/stock/application/stock_view.dart';
 import '../../features/stock/presentation/item_groups_screen.dart';
 import '../../features/stock/presentation/stock_count_task_screen.dart';
@@ -111,7 +112,7 @@ List<RouteBase> stockRoutes(RouteEnv env) {
         GoRoute(
           path: 'counts',
           redirect: env.guard(countsAccess),
-          builder: (context, state) => StockCountsScreen(addFirst: state.uri.queryParameters['add'] == '1'),
+          builder: (context, state) => StockCountsScreen(addFirst: state.uri == Uri.parse(Routes.stockCountsAdd)),
         ),
         // #4295 — scheduled cycle counts: what to count (blind), the plans and the history.
         GoRoute(
