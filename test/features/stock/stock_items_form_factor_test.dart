@@ -291,13 +291,13 @@ void main() {
               );
               await settleStock(tester);
               await tester.enterText(
-                find.byKey(const ValueKey('services-price')),
+                find.byKey(const ValueKey('stock-new-item-price')),
                 '4',
               );
               await tester.ensureVisible(
-                find.byKey(const ValueKey('services-save')),
+                find.byKey(const ValueKey('stock-new-item-save')),
               );
-              await tester.tap(find.byKey(const ValueKey('services-save')));
+              await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
               await settleStock(tester);
               expect(
                 tester
@@ -328,12 +328,13 @@ void main() {
           });
 
           testWidgets(
-            'who manages the stock but not the services has no price chip; a reader has no chips',
+            'who manages the stock but not the services may change the item; a reader has no chips',
             (tester) async {
               await _open(tester, width, dark: dark, held: _manage);
               expect(
                 find.byKey(const ValueKey('stock-item-edit-i-Wine')),
-                findsNothing,
+                findsOneWidget,
+                reason: 'unit, barcode and place are the stock\'s part of the form',
               );
               expect(
                 find.byKey(const ValueKey('stock-home-i-Wine')),
@@ -384,8 +385,8 @@ void main() {
               );
               expect(
                 _enabled(tester, _tool('stock-item-edit-i-Wine')),
-                isFalse,
-                reason: 'no right to the services',
+                isTrue,
+                reason: 'unit, barcode and place are the stock\'s part of the form',
               );
               for (final key in [
                 'stock-home-i-Wine',
@@ -454,13 +455,13 @@ void main() {
               await tester.tap(_tool('stock-item-edit-i-Tea'));
               await settleStock(tester);
               await tester.enterText(
-                find.byKey(const ValueKey('services-price')),
+                find.byKey(const ValueKey('stock-new-item-price')),
                 '4',
               );
               await tester.ensureVisible(
-                find.byKey(const ValueKey('services-save')),
+                find.byKey(const ValueKey('stock-new-item-save')),
               );
-              await tester.tap(find.byKey(const ValueKey('services-save')));
+              await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
               await settleStock(tester);
               expect(
                 money.services.singleWhere((s) => s.id == 'i-Tea').priceCents,

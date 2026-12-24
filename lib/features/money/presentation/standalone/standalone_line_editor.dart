@@ -327,6 +327,8 @@ class StandaloneLineEditor extends ConsumerWidget {
     focusNode: form.asking.nodes[StandaloneLineFact.unitPrice],
     error: form.ask(l, StandaloneLineFact.unitPrice),
     label: l.standaloneInvoiceLinePrice,
+    // said beside the price itself: the switch for it stands in the opened part of the line
+    helper: form.gross && noVat == null ? l.standaloneInvoiceLineGrossMark : null,
     enabled: enabled,
     onSubmitted: switch (onNextLine) {
       final next? => (_) => next(),

@@ -107,7 +107,7 @@ class ItemUnitsChange {
 
 /// A code of one item: a GTIN (with its check digit) or the business's own.
 class StockCodeDraft {
-  const StockCodeDraft({required this.code, required this.kind, this.unit});
+  const StockCodeDraft({required this.code, required this.kind, this.unit, this.variantId});
 
   final String code;
 
@@ -117,7 +117,10 @@ class StockCodeDraft {
   /// The package unit the code names; null is the inventory unit.
   final String? unit;
 
-  Map<String, Object?> toJson() => {'code': code, 'kind': kind, 'unit': unit};
+  /// The variant the code names; null for a code of the item itself. A save sends it back, else the variant loses it.
+  final String? variantId;
+
+  Map<String, Object?> toJson() => {'code': code, 'kind': kind, 'unit': unit, 'variant_id': ?variantId};
 
   factory StockCodeDraft.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'item_codes');
@@ -125,6 +128,7 @@ class StockCodeDraft {
       code: r.string('code'),
       kind: r.string('kind'),
       unit: r.stringOrNull('unit'),
+      variantId: r.stringOrNull('variant_id'),
     );
   }
 }
