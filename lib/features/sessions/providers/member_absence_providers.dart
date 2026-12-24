@@ -94,10 +94,10 @@ final absencesProvider = FutureProvider.autoDispose.family<List<MemberAbsence>, 
 });
 
 /// One absence of a business.
-typedef AbsenceKey = ({String workspaceId, String absenceId});
+typedef _AbsenceKey = ({String workspaceId, String absenceId});
 
 /// The sessions one absence touches; none, and nothing asked, where the business has no sessions.
-final absenceSessionsProvider = FutureProvider.autoDispose.family<List<TouchedSession>, AbsenceKey>((ref, key) async {
+final absenceSessionsProvider = FutureProvider.autoDispose.family<List<TouchedSession>, _AbsenceKey>((ref, key) async {
   if (!ref.watch(absencesOnProvider)) return const [];
   if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessions)) return const [];
   return shownWithClients(
@@ -113,8 +113,8 @@ final absenceSessionsProvider = FutureProvider.autoDispose.family<List<TouchedSe
   );
 });
 
-/// The reason of one absence. Watched by the page of that absence alone, once somebody opened it.
-final absenceKindProvider = FutureProvider.autoDispose.family<AbsenceKind, AbsenceKey>(
+/// The reason of one absence, null for a word this build does not know. Watched by the page of that absence alone, once somebody opened it.
+final absenceKindProvider = FutureProvider.autoDispose.family<AbsenceKind?, _AbsenceKey>(
   (ref, key) => ref.watch(memberAbsencePortProvider).kind(key.workspaceId, absenceId: key.absenceId),
   // a reader who does not decide is refused: asking again changes nothing
   retry: (_, _) => null,

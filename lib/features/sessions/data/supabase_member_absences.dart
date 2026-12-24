@@ -90,12 +90,12 @@ class SupabaseMemberAbsences implements MemberAbsencePort {
   }
 
   @override
-  Future<AbsenceKind> kind(String workspaceId, {required String absenceId}) async {
+  Future<AbsenceKind?> kind(String workspaceId, {required String absenceId}) async {
     final answer = await _client.rpc<Object?>(
       'absence_kind_v1',
       params: {'p_workspace_id': workspaceId, 'p_absence_id': absenceId},
     );
     final word = JsonReader.of(answer, context: 'absence_kind_v1').string('kind');
-    return AbsenceKind.values.firstWhere((k) => k.wire == word, orElse: () => AbsenceKind.other);
+    return AbsenceKind.values.where((k) => k.wire == word).firstOrNull;
   }
 }

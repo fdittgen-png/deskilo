@@ -49,7 +49,7 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
   final Map<String, AbsenceKind> _kinds = {};
   final Map<String, ({String digest, MemberAbsence answer})> _answers = {};
 
-  /// The absences whose reason was read, in the order it was asked for.
+  /// The absences whose reason was asked for, in that order, a refused question included.
   final List<String> kindsRead = [];
 
   /// How often the list was read.
@@ -279,9 +279,9 @@ class InMemoryMemberAbsences implements MemberAbsencePort {
 
   @override
   Future<AbsenceKind> kind(String workspaceId, {required String absenceId}) async {
+    kindsRead.add(absenceId);
     final a = _kept.where((a) => a.id == absenceId).firstOrNull;
     if (a == null || (a.memberId != reader().memberId && !reader().decides)) _refuse(AbsenceRefusal.absent);
-    kindsRead.add(absenceId);
     return _kinds[absenceId]!;
   }
 }

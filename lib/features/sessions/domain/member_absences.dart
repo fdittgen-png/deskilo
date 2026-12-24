@@ -175,7 +175,10 @@ class MemberAbsence {
 enum TouchedKind {
   lesson('class'),
   course('course'),
-  appointment('appointment');
+  appointment('appointment'),
+
+  /// A kind this build does not know: shown, and changed nowhere from here.
+  unknown('');
 
   const TouchedKind(this.wire);
 
@@ -208,7 +211,7 @@ class TouchedSession {
     final what = r.string('what');
     return TouchedSession(
       sessionId: r.string('session_id'),
-      kind: TouchedKind.values.where((k) => k.wire == what).firstOrNull ?? TouchedKind.lesson,
+      kind: TouchedKind.values.where((k) => k.wire == what).firstOrNull ?? TouchedKind.unknown,
       service: r.stringOr('service'),
       startsAt: r.dateTime('starts_at'),
       endsAt: r.dateTime('ends_at'),
@@ -317,8 +320,9 @@ abstract interface class MemberAbsencePort {
   /// The sessions [absenceId] touches.
   Future<List<TouchedSession>> sessions(String workspaceId, {required String absenceId});
 
-  /// The reason of [absenceId], for the person and for whoever decides; refused to anybody else.
-  Future<AbsenceKind> kind(String workspaceId, {required String absenceId});
+  /// The reason of [absenceId], for the person and for whoever decides; refused to anybody else. Null for a word this
+  /// build does not know.
+  Future<AbsenceKind?> kind(String workspaceId, {required String absenceId});
 }
 
 /// The day as a parameter of the server's functions.
