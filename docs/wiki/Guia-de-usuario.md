@@ -5566,6 +5566,42 @@ El expediente de un cliente guarda notas sobre él para una finalidad, y los con
 - Cada apertura de un expediente queda registrada. Una página que no puede abrir solo dice que le está cerrada.
 - Un consentimiento cubre la versión del documento que nombra; una nueva versión se pide de nuevo. Una retirada es una nueva decisión, y las anteriores quedan.
 
+<!-- anchor: user.members.client-record-disposal -->
+### Eliminar expedientes de clientes
+
+**Público:** Administrador/a · Propietario
+
+La página es para quien administra los expedientes de clientes, mientras estén activados. La línea «Expedientes que han llegado al final de su política» está en la página de miembros y en la página de privacidad.
+
+Un expediente que ha llegado al final de su política de retención está **vencido**. La página muestra lo que ha vencido hoy, según el día del negocio: de quién es el expediente, su tipo, cuándo se creó, con qué política y versión se conserva, qué se hará con él y desde cuándo está vencido. Nunca muestra lo que dice un expediente. Cuando se borró una membresía, también vencen los expedientes sobre esa persona.
+
+**Qué hace cada acción**
+
+- **Hecho anónimo:** se quitan el contenido y el vínculo con el cliente. De un expediente hecho anónimo quedan su tipo, la política bajo la que se conservaba y el día en que se creó el expediente.
+- **Borrado:** el expediente se quita con todo lo que contiene.
+- **Archivado:** el expediente queda y se puede leer, y ya no cambia.
+
+Hacer anónimo y borrar no se pueden deshacer.
+
+**Pasos**
+
+1. Abrir la página. No hay nada elegido de antemano.
+2. Marcar los expedientes, o elegir todos los que se muestran y pueden irse.
+3. Tocar el botón. La pregunta dice para cada acción cuántos expedientes son. Confirmar.
+4. Leer qué fue de cada expediente: hecho, dejado como está con el motivo, o fallido. Cada expediente se examina de nuevo en ese momento: el que cambió desde entonces, está retenido o ya no está vencido queda como está.
+
+Si la respuesta no llega, la página dice que no conoce el resultado. Preguntar otra vez: es la misma eliminación y nada se hace dos veces.
+
+**Conviene saber**
+
+- Nada se elimina solo. Una eliminación empieza siempre con una persona en esta página.
+- Un día posterior muestra lo que habrá vencido para entonces. Esa vista solo mira hacia delante; desde ella no se puede eliminar nada.
+- Un expediente con una **retención** se muestra y lo dice. No se puede elegir y queda mientras dure la retención.
+- **Por revisar** muestra los expedientes que ninguna política elimina, cada uno con su motivo: no nombra ninguna política, su política está retirada, aún no está en vigor, cambió desde entonces o no fija ningún plazo.
+- Lo que queda tras una eliminación: los consentimientos, la lista de quién abrió un expediente y la constancia de que se eliminó.
+- Lo que no abarca: las copias fuera de DesKilo, como archivos exportados e impresiones, y las copias de seguridad hasta que caduquen.
+- El negocio fija sus plazos y responde de ellos. DesKilo no propone ninguno.
+
 <!-- anchor: user.sessions.roster -->
 ### Lista de asistencia
 

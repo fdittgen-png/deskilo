@@ -1024,6 +1024,42 @@ Le dossier client d’un client garde des notes sur lui pour une finalité, et l
 - Chaque ouverture d’un dossier est enregistrée. Une page que vous ne pouvez pas ouvrir dit seulement qu’elle vous est fermée.
 - Un consentement couvre la version du document qu’il nomme ; une nouvelle version se demande à nouveau. Un retrait est une nouvelle décision, et les précédentes restent.
 
+<!-- anchor: user.members.client-record-disposal -->
+### Éliminer des dossiers clients
+
+**Public:** Administrateur·rice · Propriétaire
+
+La page s’adresse à la personne qui administre les dossiers clients, tant que ces dossiers sont activés. La ligne « Dossiers clients arrivés au terme de leur politique » se trouve sur la page des membres et sur la page de confidentialité.
+
+Un dossier arrivé au terme de sa politique de conservation est **échu**. La page liste ce qui l’est aujourd’hui, selon le jour de l’établissement : de qui parle le dossier, son type, sa date de création, la politique et la version sous lesquelles il est conservé, ce qui en sera fait et depuis quand il est échu. Elle ne montre jamais le contenu d’un dossier. Quand une adhésion a été effacée, les dossiers sur cette personne sont échus eux aussi.
+
+**Ce que fait chaque action**
+
+- **Rendu anonyme :** le contenu et le lien avec le client sont retirés. D’un dossier rendu anonyme, il reste son type, la politique sous laquelle il était conservé et le jour où il a été créé.
+- **Effacé :** le dossier est retiré avec tout ce qu’il contient.
+- **Archivé :** le dossier reste lisible et ne change plus.
+
+Rendre anonyme et effacer sont irréversibles.
+
+**Étapes**
+
+1. Ouvrir la page. Rien n’est choisi d’avance.
+2. Cocher les dossiers, ou choisir tous ceux qui sont affichés et peuvent partir.
+3. Appuyer sur le bouton. La question indique pour chaque action le nombre de dossiers. Confirmer.
+4. Lire ce qu’est devenu chaque dossier : fait, laissé tel quel avec la raison, ou échoué. Chaque dossier est examiné de nouveau à ce moment : celui qui a changé depuis, qui fait l’objet d’une conservation imposée ou qui n’est plus échu reste tel quel.
+
+Si la réponse n’arrive pas, la page dit qu’elle ne connaît pas le résultat. Demander de nouveau : c’est la même élimination et rien n’est fait deux fois.
+
+**Bon à savoir**
+
+- Rien n’est éliminé tout seul. Une élimination commence toujours par une personne sur cette page.
+- Un jour ultérieur montre ce qui sera échu d’ici là. Cette vue regarde seulement en avant ; rien ne peut y être éliminé.
+- Un dossier sous **conservation imposée** est affiché et le dit. Il ne peut pas être choisi et reste aussi longtemps qu’elle dure.
+- **À revoir** liste les dossiers qu’aucune politique n’élimine, chacun avec sa raison : il ne nomme aucune politique, sa politique est retirée, pas encore en vigueur, a changé depuis, ou ne fixe aucune durée.
+- Ce qui reste après une élimination : les consentements, la liste des personnes qui ont ouvert un dossier et la mention que l’élimination a eu lieu.
+- Ce qui n’est pas couvert : les copies hors de DesKilo, comme les fichiers exportés et les impressions, et les sauvegardes jusqu’à leur expiration.
+- L’établissement fixe ses durées et en répond. DesKilo n’en propose aucune.
+
 <!-- anchor: user.sessions.roster -->
 ### Liste d'appel
 
