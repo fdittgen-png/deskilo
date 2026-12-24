@@ -80,7 +80,7 @@ List<InkAt> textPositions(Uint8List bytes, {Paper paper = Paper.a4}) {
     // a roll is measured from the top of its own page, as long as its content
     final heightPt = page < rollHeights.length ? rollHeights[page] : _heightPt(paper);
     final stack = <List<double>>[];
-    var tx = 0.0, ty = 0.0;
+    var tx = 0.0, ty = 0.0, sx = 1.0, sy = 1.0;
     final token = RegExp(
       r'(q)\b|(Q)\b|'
       r'([-\d.]+) ([-\d.]+) ([-\d.]+) ([-\d.]+) ([-\d.]+) ([-\d.]+) cm|'
@@ -88,20 +88,28 @@ List<InkAt> textPositions(Uint8List bytes, {Paper paper = Paper.a4}) {
     );
     for (final m in token.allMatches(streams[page])) {
       if (m.group(1) != null) {
-        stack.add([tx, ty]);
+        stack.add([tx, ty, sx, sy]);
       } else if (m.group(2) != null) {
         if (stack.isNotEmpty) {
           final prev = stack.removeLast();
           tx = prev[0];
           ty = prev[1];
+          sx = prev[2];
+          sy = prev[3];
         }
       } else if (m.group(7) != null) {
-        // Only translation is used by this document's layout.
-        tx += double.parse(m.group(7)!);
-        ty += double.parse(m.group(8)!);
+        tx += sx * double.parse(m.group(7)!);
+        ty += sy * double.parse(m.group(8)!);
+        // A letterhead taller than its band is scaled into it; nothing of the layout is turned, only the watermark,
+        // whose place is none that anybody measures.
+        final a = double.parse(m.group(3)!), d = double.parse(m.group(6)!);
+        if (a > 0 && d > 0 && double.parse(m.group(4)!) == 0 && double.parse(m.group(5)!) == 0) {
+          sx *= a;
+          sy *= d;
+        }
       } else if (m.group(9) != null) {
-        final x = tx + double.parse(m.group(9)!);
-        final y = ty + double.parse(m.group(10)!);
+        final x = tx + sx * double.parse(m.group(9)!);
+        final y = ty + sy * double.parse(m.group(10)!);
         found.add(InkAt(
           xMm: x / _mmPt,
           // PDF measures up from the bottom; a spec measures down.

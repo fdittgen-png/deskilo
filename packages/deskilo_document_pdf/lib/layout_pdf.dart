@@ -156,7 +156,7 @@ pw.Widget _rollColumn(LayoutDocument document, _Box ctx, RecipientPlacement plac
       ],
     );
 
-/// The letterhead on the first page (cut at [headerH] when the window sets it, the body kept below [reserve]), the
+/// The letterhead on the first page (scaled into [headerH] when the window sets it, the body kept below [reserve]), the
 /// continuation header on the others.
 pw.BuildCallback _headerOf(LayoutDocument document, _Box ctx, double? headerH, double reserve, double contentH,
         PageFlow flow) =>
@@ -250,9 +250,9 @@ class _Box {
   /// vanish entirely — rule, bank block, reference, all of it — because
   /// the engine was handed a box the content did not fit, and a footer
   /// that is not there is worse than one that is a little tall. When
-  /// [clip] is set the box IS fixed and the overflow is cut instead:
-  /// that is the page-1 letterhead, which must stop above the envelope
-  /// window whatever it contains.
+  /// [clip] is set the box IS fixed and taller content is scaled down as
+  /// a whole: that is the page-1 letterhead, which must stop above the
+  /// envelope window and still say everything it says.
   pw.Widget zone(
     LayoutZone zone, {
     double? height,
@@ -261,15 +261,8 @@ class _Box {
     pw.Context? context,
   }) {
     if (zone.isEmpty) return pw.SizedBox(height: height ?? 0);
-    var widgets = children(zone.children, height: height ?? h);
-    if (height != null && clip && context != null) {
-      // A clip path would hide the overflow on paper but the text
-      // operators would still be in the file — a screen reader, a
-      // search, or the conformance harness would all find a letterhead
-      // "in the window". So the overflow is never emitted: children are
-      // laid out one by one and kept only while they fit the box.
-      widgets = _fitting(widgets, context, height);
-    }
+    final fixed = height != null && clip;
+    final widgets = children(zone.children, height: height ?? h, whole: fixed ? context : null);
     final column = pw.Column(
       mainAxisAlignment: bottomAligned ? pw.MainAxisAlignment.end : pw.MainAxisAlignment.start,
       crossAxisAlignment: pw.CrossAxisAlignment.stretch,
@@ -277,33 +270,29 @@ class _Box {
       children: widgets,
     );
     if (height == null) return column;
-    if (clip) return pw.SizedBox(height: height, child: column);
+    if (fixed) {
+      // a margin that reaches down to the window leaves no letterhead
+      if (height <= 0) return pw.SizedBox();
+      return pw.SizedBox(
+        height: height,
+        child: pw.FittedBox(
+          fit: pw.BoxFit.scaleDown,
+          alignment: pw.Alignment.topLeft,
+          child: pw.SizedBox(width: w, child: column),
+        ),
+      );
+    }
     return pw.ConstrainedBox(
       constraints: pw.BoxConstraints(minHeight: height),
       child: column,
     );
   }
 
-  /// The longest prefix of [widgets] whose laid-out heights fit [height]
-  /// at this box's width.
-  List<pw.Widget> _fitting(
-      List<pw.Widget> widgets, pw.Context context, double height) {
-    final kept = <pw.Widget>[];
-    var used = 0.0;
-    for (final widget in widgets) {
-      widget.layout(context, pw.BoxConstraints(maxWidth: w));
-      final own = widget.box?.height ?? 0;
-      if (used + own > height + 0.01) break;
-      used += own;
-      kept.add(widget);
-    }
-    return kept;
-  }
-
   /// The widgets of [elements]: those with a place of their own in one stack of at most [height], then the flowing ones,
-  /// each under its name in the design.
+  /// each under its name in the design. With [whole], the context of a page, the stack is as tall as what it holds, so
+  /// that the caller can scale it.
   List<pw.Widget> children(List<LayoutElement> elements,
-      {required double height}) {
+      {required double height, pw.Context? whole}) {
     final flowing = <pw.Widget>[];
     final positioned = <pw.Widget>[];
     var lowest = 0.0;
@@ -316,18 +305,15 @@ class _Box {
       final y = el.frame.y?.resolve(height) ?? 0;
       final ew = el.frame.w?.resolve(w);
       final eh = el.frame.h?.resolve(height);
-      lowest = math.max(lowest, y + (eh ?? reportBodySize * 1.4));
-      positioned.add(pw.Positioned(
-        left: x,
-        top: y,
-        child: pw.SizedBox(width: ew ?? (w - x), height: eh,
-            child: inner(ew, eh).element(el, sized: true)),
-      ));
+      final placed = pw.SizedBox(width: ew ?? (w - x), height: eh, child: inner(ew, eh).element(el, sized: true));
+      if (whole != null) placed.layout(whole, pw.BoxConstraints(maxWidth: w));
+      lowest = math.max(lowest, y + (eh ?? placed.box?.height ?? reportBodySize * 1.4));
+      positioned.add(pw.Positioned(left: x, top: y, child: placed));
     }
     return [
       if (positioned.isNotEmpty)
         pw.SizedBox(
-          height: math.min(lowest, height),
+          height: whole != null ? lowest : math.min(lowest, height),
           child: pw.Stack(children: positioned),
         ),
       ...flowing,
