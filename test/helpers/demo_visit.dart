@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// A visit to the Demo without its pages: the real session and, one after the other, the container of each person the
+// visitor looks as. What a test finds after "View as" is what the next person finds.
+import 'package:deskilo/core/demo/demo_persona.dart';
+import 'package:deskilo/core/demo/demo_scope.dart';
+import 'package:deskilo/core/demo/demo_session.dart';
+import 'package:deskilo/features/workspace/providers/settings_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'demo_journey.dart';
+
+/// The Demo as one visitor walks it: one session, and one container at a time for the person they look through,
+/// made as the Demo makes it. For tests that read the ports and need no page.
+class DemoVisit {
+  DemoVisit() : _journey = DemoJourney.start() {
+    addTearDown(() {
+      _container?.dispose();
+      _journey.dispose();
+    });
+  }
+
+  final DemoJourney _journey;
+  ProviderContainer? _container;
+
+  /// Looks as [persona]: the container before is gone and a new one stands over the same session, as "View as" does.
+  Future<ProviderContainer> lookAs(DemoPersona persona) {
+    _journey.root.read(demoSessionControllerProvider.notifier).viewAs(persona);
+    return _open();
+  }
+
+  /// Starts the Demo over: a new session with data of its own.
+  Future<ProviderContainer> startOver() {
+    _journey.root.read(demoSessionControllerProvider.notifier).reset();
+    return _open();
+  }
+
+  /// A container over the session as it stands, with its business, its person and its settings known.
+  Future<ProviderContainer> _open() async {
+    _container?.dispose();
+    final container = _container = ProviderContainer(overrides: demoOverrides(_journey.fixture))
+      // the app's pages keep these alive; a reader without a listener would wait for a paused provider
+      ..listen(currentWorkspaceProvider, (_, _) {});
+    await container.read(currentWorkspaceProvider.future);
+    container
+      ..listen(myPermissionsProvider, (_, _) {})
+      ..listen(currentSettingsProvider, (_, _) {});
+    await container.read(myMemberProvider.future);
+    await container.read(currentSettingsProvider.future);
+    return container;
+  }
+}

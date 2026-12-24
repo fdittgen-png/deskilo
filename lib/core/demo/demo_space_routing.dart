@@ -125,7 +125,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
   final drawers = demoSpacesOf((key) => DemoTillDrawer(currency: key.currency));
   final tills = demoTills(fixture, drawers);
   final myReservations = _myReservations(fixture);
-  final stocks = DemoStocks(fixture);
+  final stocks = DemoStocks.on(fixture); // the session's, not this container's
   // #3865 — each space's last bank statement lives on the fixture.
   final banks = demoMapSpaces(fixture.stores, (s) => s.bank);
   // #3853 — the stored originals, one store for the Demo's invoices.

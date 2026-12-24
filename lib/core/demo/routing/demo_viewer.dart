@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Who looks at the Demo now. "View as" ends one container and opens the next over the same session, and what a visitor
+// made outlives both: a rule those records ask of the person or of the settings goes through the viewer of the container
+// that is open, never through a ref of the one that is gone.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../settings/settings.dart' show SettingsSet;
+import 'demo_routing_features.dart';
+
+/// One viewer per container. It watches nothing, so it lives exactly as long as its container does.
+final _viewer = Provider<DemoViewer>(DemoViewer._);
+
+/// The person and the settings one container of the Demo looks through, read anew at each question. Once its container
+/// is gone it knows nobody and no settings: work still under way then goes on under the defaults instead of failing.
+class DemoViewer {
+  DemoViewer._(this._ref);
+
+  /// The viewer of the container [ref] belongs to.
+  factory DemoViewer.of(Ref ref) => ref.read(_viewer);
+
+  final Ref _ref;
+
+  /// What the person looking may do in the open business.
+  Set<WorkspacePermission> get permissions => _ref.mounted ? _ref.read(myPermissionsProvider) : const {};
+
+  /// The settings of the open business; null while they are not known.
+  SettingsSet? get settings => _ref.mounted ? _ref.read(currentSettingsProvider).value : null;
+}
