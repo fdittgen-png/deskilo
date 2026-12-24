@@ -24,11 +24,11 @@ import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
 import '../screens/money_view_data.dart';
-import '../widgets/service_sheet.dart' show ServiceEditor;
 import 'document_customer_field.dart';
 import 'document_terms_field.dart';
 import 'line_facts.dart';
 import 'line_pricing.dart';
+import 'line_service_field.dart' show newLineService;
 import 'line_table.dart';
 import 'numbered_lines.dart';
 import 'rental_line_card.dart';
@@ -249,15 +249,6 @@ class DocumentComposer extends ConsumerWidget {
     return untaxed.exempt ? context.l10n.documentNoVatExempt : context.l10n.documentNoVatNotSubject;
   }
 
-  /// Opens the form of a new service and answers it as a line takes it; null when none was made, or one that is not on
-  /// offer.
-  Future<InvoiceService?> _newService(BuildContext context, WidgetRef ref) async {
-    final id = await ServiceEditor.open(context, ref, workspaceId: workspaceId);
-    if (id == null || !context.mounted) return null;
-    final services = await ref.read(invoiceServicesProvider(workspaceId).future);
-    return services.where((s) => s.id == id).firstOrNull;
-  }
-
   /// Who the document is for: the shared customer field. A new document starts here.
   Widget _customerField() => LongTaskStart(
     active: draft.subject == null,
@@ -402,7 +393,7 @@ class DocumentComposer extends ConsumerWidget {
             rates: rates,
             goods: goods,
             services: services,
-            onNewService: makesServices ? () => _newService(context, ref) : null,
+            onNewService: makesServices ? () => newLineService(context, ref, workspaceId) : null,
             pieces: namesPieces,
             units: units,
             workspaceId: workspaceId,
@@ -416,6 +407,13 @@ class DocumentComposer extends ConsumerWidget {
             },
             dated: dated,
             more: lineFields?.call(i, line),
+            // an empty last line is written before another follows it
+            onNextLine: locked || line != draft.lines.last || line.isUntouched
+                ? null
+                : () {
+                    draft.addLineAndGoOn();
+                    onChanged();
+                  },
             noVat: noVat,
             enabled: !locked,
             onChanged: onChanged,

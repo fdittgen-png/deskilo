@@ -13,6 +13,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/line_numbering.dart';
 import '../../domain/standalone_invoice.dart';
 import 'document_composer.dart';
+import 'line_asks.dart' show StandaloneLineFact;
 import 'standalone_line_form.dart';
 
 /// Why a typed number is refused, in words.
@@ -102,6 +103,17 @@ extension NumberedLines on CommercialDocumentDraft {
     if (numberStep != null) form.lineNo.text = _next();
     lines.add(form);
     renumbered = const [];
+  }
+
+  /// A new line at the end with the cursor in its first field, once the page shows it.
+  void addLineAndGoOn() {
+    addLine();
+    final added = lines.last;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // taken off again before the page showed it
+      if (!lines.contains(added)) return;
+      added.asking.nodes[StandaloneLineFact.description]?.requestFocus();
+    });
   }
 
   /// Moves line [index] up ([delta] -1) or down (1): it takes a number between its new neighbours; false when it cannot move.

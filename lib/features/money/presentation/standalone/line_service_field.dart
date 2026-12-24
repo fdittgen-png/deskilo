@@ -11,14 +11,37 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/dropdown_new_item.dart';
 import '../../domain/invoice_services.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
+import '../../providers/standalone_invoice_providers.dart' show invoiceServicesProvider;
+import '../widgets/service_sheet.dart' show ServiceEditor;
 import 'line_pricing.dart';
 import 'standalone_line_form.dart';
 
 /// Opens the form of a new service and answers the one that was made; null when none was.
 typedef NewLineService = Future<InvoiceService?> Function();
+
+/// Opens the form of a new service in [workspaceId] and answers it as a line takes it. Null when none was made or it is
+/// not on offer, and when the services could not be read again, which is said: the line then keeps what was typed, and
+/// the service is there to choose later.
+Future<InvoiceService?> newLineService(BuildContext context, WidgetRef ref, String workspaceId) async {
+  final id = await ServiceEditor.open(context, ref, workspaceId: workspaceId);
+  if (id == null || !context.mounted) return null;
+  InvoiceService? made;
+  await runGuarded(
+    context,
+    domain: 'money',
+    message: 'services read after a new one failed',
+    errorText: context.l10n.workspaceGenericError,
+    action: () async {
+      final services = await ref.read(invoiceServicesProvider(workspaceId).future);
+      made = services.where((s) => s.id == id).firstOrNull;
+    },
+  );
+  return made;
+}
 
 /// The catalogue service the line [form] is picked from: its name, price, unit, rate and supply fill the line in; "no
 /// service" keeps a line of the person's own.
