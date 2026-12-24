@@ -1,0 +1,5 @@
+# restates customer_order_json and amend_customer_order_v1 from their snapshots (supabase/schema/functions,
+# pg_get_functiondef of the replayed schema), which carry every earlier patch; against them the change is the key
+# "closed" in the answer and the refusal to amend an order whose rest is closed. pgTAP 359, 726 and 980 run both.
+amend_customer_order_v1@1338
+customer_order_json@1338

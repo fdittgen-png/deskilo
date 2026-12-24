@@ -13,6 +13,7 @@ AS $function$
       from public.purchase_orders o
       join public.purchase_order_lines l on l.order_id = o.id
      where o.workspace_id = p_workspace_id and o.state in ('draft', 'sent', 'partly_received')
+       and o.closed_at is null
        and l.service_id is not null
     union all
     select g.item_id, g.unit, g.quantity_left, 'promise'

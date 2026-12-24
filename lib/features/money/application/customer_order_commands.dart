@@ -53,6 +53,18 @@ class CustomerOrderCommands {
   Future<CommandOutcome<void>> cancel(String workspaceId, String orderId, {required String reason}) =>
       runCommand(() => _repository.cancel(workspaceId, orderId, reason: reason), what: 'order not cancelled');
 
+  /// Closes the rest of [orderId], read at [revision], with [reason].
+  Future<CommandOutcome<void>> closeRest(
+    String workspaceId,
+    String orderId, {
+    required int revision,
+    required String reason,
+    required String requestId,
+  }) => runCommand(
+    () => _repository.closeRest(workspaceId, orderId, revision: revision, reason: reason, requestId: requestId),
+    what: 'order rest not closed',
+  );
+
   Future<CommandOutcome<void>> discardDraft(String workspaceId, String orderId) =>
       runCommand(() => _repository.discardDraft(workspaceId, orderId), what: 'order draft not discarded');
 

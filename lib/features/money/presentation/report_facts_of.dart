@@ -23,15 +23,19 @@ import '../../plan/providers/accessory_providers.dart';
 import '../../plan/providers/floor_plan_providers.dart';
 import '../../workspace/presentation/feature_names.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../domain/bill_sections.dart';
 import '../domain/invoice_balance.dart';
 import '../domain/invoice_print_people.dart';
 import '../domain/package.dart';
 import '../domain/payment_term_profile.dart';
+import '../domain/report_data_bill.dart';
 import '../domain/report_data_sample.dart';
 import '../domain/report_facts.dart';
 import '../domain/seller_address.dart';
+import '../domain/statement.dart';
 import '../providers/money_providers.dart';
 import '../providers/payment_term_profile_providers.dart';
+import 'bill_words.dart';
 import 'document_policies.dart';
 
 AgreementFacts agreementFactsOf(WidgetRef ref) {
@@ -129,6 +133,46 @@ Future<PaymentsFacts> readPaymentsFacts(WidgetRef ref, String period) async =>
       ledger: await ref.read(myLedgerProvider.future),
       events: await ref.read(eventsProvider.future),
       statement: await ref.read(myStatementProvider(period).future),
+    );
+
+/// What the member's bill of [statement] lists beside its figures, READ as [readAgreementFacts]: [nowPeriod] is the
+/// month a payment made now belongs to.
+Future<BillFacts> readBillFacts(
+  WidgetRef ref,
+  AppLocalizations l10n,
+  Statement statement, {
+  required String memberId,
+  required String nowPeriod,
+}) async =>
+    _billFacts(ref, l10n, statement, buildBillSections(
+      period: statement.period,
+      memberId: memberId,
+      ledger: await ref.read(myLedgerProvider.future),
+      pendingEvents: await ref.read(eventsProvider.future),
+      nowPeriod: nowPeriod,
+    ));
+
+/// [readBillFacts] from what is already read, for a preview; null while the account or the events are not.
+BillFacts? billFactsOf(
+  WidgetRef ref,
+  AppLocalizations l10n,
+  Statement statement, {
+  required String memberId,
+  required String nowPeriod,
+}) {
+  final ledger = ref.read(myLedgerProvider).value;
+  final events = ref.read(eventsProvider).value;
+  if (ledger == null || events == null) return null;
+  return _billFacts(ref, l10n, statement, buildBillSections(
+    period: statement.period, memberId: memberId, ledger: ledger, pendingEvents: events, nowPeriod: nowPeriod,
+  ));
+}
+
+/// The [sections] the screen shows with their words and the business's calendar.
+BillFacts _billFacts(WidgetRef ref, AppLocalizations l10n, Statement statement, BillSections sections) => BillFacts(
+      sections: sections,
+      words: billWordsOf(l10n, statement),
+      timezone: ref.read(currentWorkspaceProvider).value?.timezone,
     );
 
 /// #3680 — the workspace document's facts READ, as [readAgreementFacts].

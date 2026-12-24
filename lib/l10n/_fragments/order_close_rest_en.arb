@@ -1,0 +1,97 @@
+{
+  "@@locale": "en",
+  "orderRestClose": "Close the rest",
+  "@orderRestClose": {
+    "description": "Action and form title: ends an order of which a part came"
+  },
+  "orderRestReason": "Why is the rest closed?",
+  "@orderRestReason": {
+    "description": "Field: the reason of closing the rest of an order"
+  },
+  "orderRestHintPurchase": "Nothing more is expected and nothing more can be received. The order keeps what was ordered and what arrived.",
+  "@orderRestHintPurchase": {
+    "description": "What closing the rest of a purchase order does"
+  },
+  "orderRestHintSales": "Nothing more is delivered. The invoice takes what was delivered.",
+  "@orderRestHintSales": {
+    "description": "What closing the rest of a sales order does"
+  },
+  "orderRestClosed": "Closed",
+  "@orderRestClosed": {
+    "description": "State of an order whose rest is closed, without quantities"
+  },
+  "orderRestClosedReceived": "Closed · {done} of {ordered} received",
+  "@orderRestClosedReceived": {
+    "description": "State of a purchase order whose rest is closed",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderRestClosedDelivered": "Closed · {done} of {ordered} delivered",
+  "@orderRestClosedDelivered": {
+    "description": "State of a sales order whose rest is closed",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderRestClosedBecause": "Rest closed: {reason}",
+  "@orderRestClosedBecause": {
+    "description": "Why the rest of an order was closed",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "orderRestStale": "The order changed since you opened it. Open it again to see where it stands.",
+  "@orderRestStale": {
+    "description": "The rest was not closed: the order changed meanwhile"
+  },
+  "orderRestRefusedClosed": "The rest of this order is already closed.",
+  "@orderRestRefusedClosed": {
+    "description": "Why the rest of an order is not closed"
+  },
+  "orderRestRefusedNothingLeft": "The order is complete: there is no rest to close.",
+  "@orderRestRefusedNothingLeft": {
+    "description": "Why the rest of an order is not closed"
+  },
+  "orderRestRefusedNothingReceived": "Nothing has arrived yet. Cancel the order instead.",
+  "@orderRestRefusedNothingReceived": {
+    "description": "Why the rest of an order is not closed"
+  },
+  "orderRestRefusedNothingDelivered": "Nothing has been delivered yet. Cancel the order instead.",
+  "@orderRestRefusedNothingDelivered": {
+    "description": "Why the rest of an order is not closed"
+  },
+  "orderRestRefusedCancelled": "The order is cancelled: there is no rest to close.",
+  "@orderRestRefusedCancelled": {
+    "description": "Why the rest of an order is not closed"
+  },
+  "orderRestRefusedInvoiced": "The whole order is invoiced, so it keeps its rest.",
+  "@orderRestRefusedInvoiced": {
+    "description": "Why the rest of an order is not closed"
+  },
+  "orderRestRefusedAdvance": "The customer paid {amount} more in advance than the delivered goods cost. Pay the difference back first.",
+  "@orderRestRefusedAdvance": {
+    "description": "Why the rest of an order is not closed; amount arrives formatted as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventClosed": "Rest closed",
+  "@orderEventClosed": {
+    "description": "History of an order: its rest was closed"
+  }
+}

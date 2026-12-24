@@ -259,10 +259,10 @@ class InvoicePdfTemplate {
   /// The statement's own bands, or null for the built-in bill PDF.
   ReportBands? get statementBands => statement.hasBands ? statement : null;
 
-  /// An extra document's own bands (#494), or null to use the shipped
-  /// default for that document.
+  /// The own bands of the document [docId] (#494), the statement's among
+  /// them, or null to use the shipped default for that document.
   ReportBands? docBands(String docId) {
-    final bands = extraDocs[docId];
+    final bands = docId == keyStatement ? statement : extraDocs[docId];
     return bands != null && bands.hasBands ? bands : null;
   }
 
