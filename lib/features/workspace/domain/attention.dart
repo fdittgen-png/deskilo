@@ -131,6 +131,9 @@ enum AttentionAction {
   /// Make the cycle counts that are due or overdue.
   makeStockCounts,
 
+  /// Find somebody for the sessions an absence left without a teacher.
+  staffSessions,
+
   /// Receive the transfers on their way.
   receiveTransfers,
 
