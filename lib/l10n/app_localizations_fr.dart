@@ -41417,6 +41417,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get refTypeCreditNote => 'Avoir';
 
   @override
+  String get refusalAboveSupplierCredit =>
+      'C\'est plus que ce que le fournisseur doit encore. Rien n\'a été modifié. Fermez cette fenêtre et utilisez le montant que la facture affiche ensuite.';
+
+  @override
+  String get refusalAboveWhatIsOwed =>
+      'C\'est plus que ce qu\'il reste à payer. Rien n\'a été modifié. Fermez cette fenêtre et utilisez le montant que la facture affiche ensuite.';
+
+  @override
   String get refusalAbsenceAsked =>
       'D’autres jours sont déjà demandés. Attendez d’abord la réponse.';
 
@@ -57850,6 +57858,49 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String supplierCreditNoteWaitsWho(String who) {
     return 'L\'avoir est enregistré comme brouillon. Peut l\'imputer : $who.';
+  }
+
+  @override
+  String supplierCreditOffer(String supplier, String amount) {
+    return '$supplier vous doit $amount';
+  }
+
+  @override
+  String get supplierCreditUse => 'L\'utiliser pour cette facture';
+
+  @override
+  String get supplierCreditUseAmount => 'Montant à utiliser';
+
+  @override
+  String supplierCreditUseFrom(String reference) {
+    return 'De l\'avoir $reference';
+  }
+
+  @override
+  String supplierCreditUseHint(String amount) {
+    return 'Le fournisseur vous doit $amount. Ce que vous utilisez ici règle cette facture sans paiement.';
+  }
+
+  @override
+  String get supplierCreditUseRefused =>
+      'L\'avoir n\'a pas été utilisé. Vérifiez le montant et réessayez ; un nouvel essai envoie la même demande.';
+
+  @override
+  String supplierCreditUseThenOwes(String amount) {
+    return 'Il reste ensuite $amount à payer sur cette facture';
+  }
+
+  @override
+  String get supplierCreditUseTitle => 'Payer avec l\'avoir du fournisseur';
+
+  @override
+  String supplierCreditUsedOwes(String amount, String supplier, String left) {
+    return '$amount soldés par avoir. $supplier vous doit encore $left.';
+  }
+
+  @override
+  String supplierCreditUsedUp(String amount, String supplier) {
+    return '$amount soldés par avoir. Il ne reste rien de ce que $supplier vous devait.';
   }
 
   @override

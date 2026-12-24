@@ -16,6 +16,7 @@ import 'purchase_payables.dart';
 import 'purchase_payment_dialogs.dart';
 import 'purchase_release_dialog.dart';
 import 'purchase_reverse_dialog.dart';
+import 'supplier_credit_use.dart';
 
 /// What the space owes for one document: each claim with the payments
 /// recorded against it, for who may the reversal of a payment, and the next
@@ -134,7 +135,7 @@ String _claimsTitle(AppLocalizations l10n, List<PurchaseObligation> claims) =>
     ? l10n.purchasesClaimsTitleSupplier
     : l10n.purchasesClaimsTitleMixed;
 
-/// The next step of the claim [claim], for whoever may take it: its payment, the two ways out of a hold (release it, or
+/// The next step of the claim [claim], for whoever may take it: its payment, or what the supplier owes used for it, the two ways out of a hold (release it, or
 /// record the credit note), and for whom the step waits when it is a decision on the reader's own.
 class PurchaseClaimSteps extends ConsumerWidget {
   const PurchaseClaimSteps({
@@ -165,6 +166,24 @@ class PurchaseClaimSteps extends ConsumerWidget {
     final saved = await ask();
     await saves.readAgain();
     if (saved == true && context.mounted) AppSnack.success(context, done);
+  }
+
+  /// Asks how much of [credit] pays the bill, reads the claim again, and says what the supplier still owes of the [owed]
+  /// they owed in this currency before.
+  Future<void> _useCredit(BuildContext context, WidgetRef ref, SupplierCredit credit, int owed) async {
+    final saves = SavedTables(ref, const ['purchase_documents']);
+    final used = await showSupplierCreditDialog(context, workspaceId, claim, credit);
+    await saves.readAgain();
+    if (used == null || !context.mounted) return;
+    final l10n = context.l10n;
+    final money = appFormatOf(context).moneyIn(claim.currency);
+    final supplier = credit.supplierName ?? claim.creditorName ?? l10n.purchasesSupplier;
+    AppSnack.success(
+      context,
+      used < owed
+          ? l10n.supplierCreditUsedOwes(money.formatMinor(used), supplier, money.formatMinor(owed - used))
+          : l10n.supplierCreditUsedUp(money.formatMinor(used), supplier),
+    );
   }
 
   @override
@@ -207,6 +226,12 @@ class PurchaseClaimSteps extends ConsumerWidget {
               ),
           ],
         ),
+        if (canPay && o.payable && o.stepAllowed && o.creditorKind == CreditorKind.supplier)
+          SupplierCreditOffer(
+            workspaceId: workspaceId,
+            claim: o,
+            onUse: (credit, owedCents) => _useCredit(context, ref, credit, owedCents),
+          ),
       ],
     );
   }

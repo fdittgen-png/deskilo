@@ -1,0 +1,14 @@
+{
+  "supplierCreditOffer": "{supplier} vous doit {amount}",
+  "supplierCreditUse": "L'utiliser pour cette facture",
+  "supplierCreditUseTitle": "Payer avec l'avoir du fournisseur",
+  "supplierCreditUseHint": "Le fournisseur vous doit {amount}. Ce que vous utilisez ici règle cette facture sans paiement.",
+  "supplierCreditUseFrom": "De l'avoir {reference}",
+  "supplierCreditUseAmount": "Montant à utiliser",
+  "supplierCreditUseThenOwes": "Il reste ensuite {amount} à payer sur cette facture",
+  "supplierCreditUseRefused": "L'avoir n'a pas été utilisé. Vérifiez le montant et réessayez ; un nouvel essai envoie la même demande.",
+  "supplierCreditUsedOwes": "{amount} soldés par avoir. {supplier} vous doit encore {left}.",
+  "supplierCreditUsedUp": "{amount} soldés par avoir. Il ne reste rien de ce que {supplier} vous devait.",
+  "refusalAboveSupplierCredit": "C'est plus que ce que le fournisseur doit encore. Rien n'a été modifié. Fermez cette fenêtre et utilisez le montant que la facture affiche ensuite.",
+  "refusalAboveWhatIsOwed": "C'est plus que ce qu'il reste à payer. Rien n'a été modifié. Fermez cette fenêtre et utilisez le montant que la facture affiche ensuite."
+}

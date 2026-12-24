@@ -103,6 +103,13 @@ class SupplierCredit {
   bool get usable => creditId != null && leftCents > 0;
 }
 
+/// What of [credits] a bill of the supplier [supplierId] in [currency] can still use, the oldest first. The server lists
+/// what is left with the newest first (supplier_credits_v1).
+List<SupplierCredit> usableSupplierCredits(List<SupplierCredit> credits, {required String supplierId, required String currency}) => [
+  for (final c in credits.reversed)
+    if (c.usable && c.supplierId == supplierId && c.currency == currency) c,
+];
+
 /// Settles a part of an open payable with what its supplier owes. [revision] is the payable's, as it was read.
 class SupplierCreditCommand {
   const SupplierCreditCommand({

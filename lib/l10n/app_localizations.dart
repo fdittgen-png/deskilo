@@ -63887,6 +63887,18 @@ abstract class AppLocalizations {
   /// **'Credit note'**
   String get refTypeCreditNote;
 
+  /// The server refuses to use more than what is left of a supplier's credit
+  ///
+  /// In en, this message translates to:
+  /// **'This is more than the supplier owes by now. Nothing was changed. Close this and use the amount the bill then shows.'**
+  String get refusalAboveSupplierCredit;
+
+  /// The server refuses a payment or a credit above what is left to pay
+  ///
+  /// In en, this message translates to:
+  /// **'This is more than what is left to pay by now. Nothing was changed. Close this and use the amount the bill then shows.'**
+  String get refusalAboveWhatIsOwed;
+
   /// an absence refused: Asked
   ///
   /// In en, this message translates to:
@@ -88643,6 +88655,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It is saved as a draft. {who} can apply it.'**
   String supplierCreditNoteWaitsWho(String who);
+
+  /// On a supplier bill to pay: what the supplier owes the business from a credit note; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{supplier} owes you {amount}'**
+  String supplierCreditOffer(String supplier, String amount);
+
+  /// The button that pays a supplier bill with what the supplier owes
+  ///
+  /// In en, this message translates to:
+  /// **'Use it for this bill'**
+  String get supplierCreditUse;
+
+  /// The field for the amount of the supplier's credit to use
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to use'**
+  String get supplierCreditUseAmount;
+
+  /// Which credit note of the supplier the credit comes from, by the supplier's number
+  ///
+  /// In en, this message translates to:
+  /// **'From credit note {reference}'**
+  String supplierCreditUseFrom(String reference);
+
+  /// What using a supplier's credit means, in the dialog; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier owes you {amount}. What you use here settles this bill without a payment.'**
+  String supplierCreditUseHint(String amount);
+
+  /// The supplier's credit could not be used for the bill
+  ///
+  /// In en, this message translates to:
+  /// **'The credit was not used. Check the amount and try again; a retry sends the same request.'**
+  String get supplierCreditUseRefused;
+
+  /// What is left of the bill once the typed amount is used; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'This bill then owes {amount}'**
+  String supplierCreditUseThenOwes(String amount);
+
+  /// The title of the dialog that pays a supplier bill with what the supplier owes
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with the supplier\'s credit'**
+  String get supplierCreditUseTitle;
+
+  /// Said once a supplier's credit settled a part or all of a bill and something is left of it; the amounts arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} settled by credit. {supplier} still owes you {left}.'**
+  String supplierCreditUsedOwes(String amount, String supplier, String left);
+
+  /// Said once a supplier's credit settled a part or all of a bill and nothing is left of it; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} settled by credit. Nothing is left of what {supplier} owed you.'**
+  String supplierCreditUsedUp(String amount, String supplier);
 
   /// #2863 supplier lookup
   ///

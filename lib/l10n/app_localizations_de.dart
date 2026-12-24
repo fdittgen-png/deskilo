@@ -41372,6 +41372,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get refTypeCreditNote => 'Gutschrift';
 
   @override
+  String get refusalAboveSupplierCredit =>
+      'Das ist mehr, als der Lieferant inzwischen noch schuldet. Nichts wurde geändert. Schließen Sie dieses Fenster und verwenden Sie den Betrag, den die Rechnung dann zeigt.';
+
+  @override
+  String get refusalAboveWhatIsOwed =>
+      'Das ist mehr, als inzwischen noch zu zahlen ist. Nichts wurde geändert. Schließen Sie dieses Fenster und verwenden Sie den Betrag, den die Rechnung dann zeigt.';
+
+  @override
   String get refusalAbsenceAsked =>
       'Es sind schon weitere Tage angefragt. Warten Sie zuerst die Antwort ab.';
 
@@ -57773,6 +57781,50 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String supplierCreditNoteWaitsWho(String who) {
     return 'Sie wird als Entwurf gespeichert. Anwenden kann sie: $who.';
+  }
+
+  @override
+  String supplierCreditOffer(String supplier, String amount) {
+    return '$supplier schuldet Ihnen $amount';
+  }
+
+  @override
+  String get supplierCreditUse => 'Für diese Rechnung verwenden';
+
+  @override
+  String get supplierCreditUseAmount => 'Betrag, den Sie verwenden';
+
+  @override
+  String supplierCreditUseFrom(String reference) {
+    return 'Aus Gutschrift $reference';
+  }
+
+  @override
+  String supplierCreditUseHint(String amount) {
+    return 'Der Lieferant schuldet Ihnen $amount. Was Sie hier verwenden, gleicht diese Rechnung ohne Zahlung aus.';
+  }
+
+  @override
+  String get supplierCreditUseRefused =>
+      'Das Guthaben wurde nicht verwendet. Prüfen Sie den Betrag und versuchen Sie es erneut; ein neuer Versuch sendet dieselbe Anfrage.';
+
+  @override
+  String supplierCreditUseThenOwes(String amount) {
+    return 'Danach sind von dieser Rechnung noch $amount offen';
+  }
+
+  @override
+  String get supplierCreditUseTitle =>
+      'Mit dem Guthaben beim Lieferanten bezahlen';
+
+  @override
+  String supplierCreditUsedOwes(String amount, String supplier, String left) {
+    return '$amount durch Gutschrift ausgeglichen. $supplier schuldet Ihnen noch $left.';
+  }
+
+  @override
+  String supplierCreditUsedUp(String amount, String supplier) {
+    return '$amount durch Gutschrift ausgeglichen. Von dem, was $supplier Ihnen schuldete, ist nichts mehr übrig.';
   }
 
   @override

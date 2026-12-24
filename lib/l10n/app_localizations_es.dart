@@ -41235,6 +41235,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get refTypeCreditNote => 'Nota de crédito';
 
   @override
+  String get refusalAboveSupplierCredit =>
+      'Es más de lo que el proveedor debe ahora. No se cambió nada. Cierre esta ventana y use el importe que la factura muestre después.';
+
+  @override
+  String get refusalAboveWhatIsOwed =>
+      'Es más de lo que queda por pagar. No se cambió nada. Cierre esta ventana y use el importe que la factura muestre después.';
+
+  @override
   String get refusalAbsenceAsked =>
       'Ya se han pedido más días. Espere primero la respuesta.';
 
@@ -57592,6 +57600,50 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String supplierCreditNoteWaitsWho(String who) {
     return 'Se guarda como borrador. Puede aplicarlo: $who.';
+  }
+
+  @override
+  String supplierCreditOffer(String supplier, String amount) {
+    return '$supplier le debe $amount';
+  }
+
+  @override
+  String get supplierCreditUse => 'Usarlo para esta factura';
+
+  @override
+  String get supplierCreditUseAmount => 'Importe que se usa';
+
+  @override
+  String supplierCreditUseFrom(String reference) {
+    return 'De la nota de crédito $reference';
+  }
+
+  @override
+  String supplierCreditUseHint(String amount) {
+    return 'El proveedor le debe $amount. Lo que use aquí salda esta factura sin un pago.';
+  }
+
+  @override
+  String get supplierCreditUseRefused =>
+      'El saldo no se ha usado. Compruebe el importe e inténtelo de nuevo; un nuevo intento envía la misma solicitud.';
+
+  @override
+  String supplierCreditUseThenOwes(String amount) {
+    return 'Después quedan $amount por pagar de esta factura';
+  }
+
+  @override
+  String get supplierCreditUseTitle =>
+      'Pagar con el saldo a favor del proveedor';
+
+  @override
+  String supplierCreditUsedOwes(String amount, String supplier, String left) {
+    return '$amount saldados con nota de crédito. $supplier todavía le debe $left.';
+  }
+
+  @override
+  String supplierCreditUsedUp(String amount, String supplier) {
+    return '$amount saldados con nota de crédito. No queda nada de lo que $supplier le debía.';
   }
 
   @override

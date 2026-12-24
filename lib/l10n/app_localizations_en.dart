@@ -40951,6 +40951,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refTypeCreditNote => 'Credit note';
 
   @override
+  String get refusalAboveSupplierCredit =>
+      'This is more than the supplier owes by now. Nothing was changed. Close this and use the amount the bill then shows.';
+
+  @override
+  String get refusalAboveWhatIsOwed =>
+      'This is more than what is left to pay by now. Nothing was changed. Close this and use the amount the bill then shows.';
+
+  @override
   String get refusalAbsenceAsked =>
       'More days are already asked for. Wait for the answer first.';
 
@@ -57163,6 +57171,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String supplierCreditNoteWaitsWho(String who) {
     return 'It is saved as a draft. $who can apply it.';
+  }
+
+  @override
+  String supplierCreditOffer(String supplier, String amount) {
+    return '$supplier owes you $amount';
+  }
+
+  @override
+  String get supplierCreditUse => 'Use it for this bill';
+
+  @override
+  String get supplierCreditUseAmount => 'Amount to use';
+
+  @override
+  String supplierCreditUseFrom(String reference) {
+    return 'From credit note $reference';
+  }
+
+  @override
+  String supplierCreditUseHint(String amount) {
+    return 'The supplier owes you $amount. What you use here settles this bill without a payment.';
+  }
+
+  @override
+  String get supplierCreditUseRefused =>
+      'The credit was not used. Check the amount and try again; a retry sends the same request.';
+
+  @override
+  String supplierCreditUseThenOwes(String amount) {
+    return 'This bill then owes $amount';
+  }
+
+  @override
+  String get supplierCreditUseTitle => 'Pay with the supplier\'s credit';
+
+  @override
+  String supplierCreditUsedOwes(String amount, String supplier, String left) {
+    return '$amount settled by credit. $supplier still owes you $left.';
+  }
+
+  @override
+  String supplierCreditUsedUp(String amount, String supplier) {
+    return '$amount settled by credit. Nothing is left of what $supplier owed you.';
   }
 
   @override
