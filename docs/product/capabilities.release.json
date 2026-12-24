@@ -1748,6 +1748,12 @@
       ]
     },
     {
+      "key": "employees",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "environmentPairs",
       "maturity": "beta",
       "lifecycle": "active",

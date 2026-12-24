@@ -10,6 +10,7 @@ const recordLists = {
   '/invoices/customer',
   '/members',
   '/members/plans',
+  '/members/employees',
   '/members/privacy',
   '/money/engagements',
   '/money/orders',

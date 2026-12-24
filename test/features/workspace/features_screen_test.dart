@@ -139,7 +139,8 @@ void main() {
     // sessionRoomHire: a price for a room reserved for own work is asked for.
     // sessionFreelanceFees: asked for.
     // memberAbsences: asked for.
-    expect(onCount, featureManifest.length - 111);
+    // employees: asked for.
+    expect(onCount, featureManifest.length - 112);
   });
 
   testWidgets(

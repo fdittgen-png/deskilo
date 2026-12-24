@@ -218,3 +218,4 @@ sessionRoomReservations | everywhere | y y y y y y y y y y
 sessionRoomHire | everywhere | y y y y y y y y y y
 sessionFreelanceFees | everywhere | y y y y y y y y y y
 memberAbsences | everywhere | y y y y y y y y y y
+employees | everywhere | y y y y y y y y y y

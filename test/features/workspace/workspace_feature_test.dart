@@ -229,6 +229,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.sessionFreelanceFees,
   // Absences: asked for.
   WorkspaceFeature.memberAbsences,
+  // Employment terms: asked for.
+  WorkspaceFeature.employees,
 };
 
 /// #2566 — what a key nobody has chosen resolves to: a core feature that
@@ -388,6 +390,7 @@ void main() {
       'serviceFulfilment': true,
       'sessionFreelanceFees': true,
       'memberAbsences': true,
+      'employees': true,
     });
 
     expect(enabled.contains(WorkspaceFeature.adminSeatBlocking), isTrue);

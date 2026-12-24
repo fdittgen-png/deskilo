@@ -4,6 +4,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/core/public_network/public_network_negotiator.dart';
 import 'package:deskilo/core/ui/kit/form_scroll.dart';
@@ -26,6 +27,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
@@ -508,6 +510,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(repo.employed['admin'], isTrue);
   });
+  testWidgets('an employment with dates or an amount is not switched, and the switch says where it is changed',
+      (tester) async {
+    await showPortal(
+      tester,
+      const Scaffold(
+        body: MemberEmploymentTile(member: 'admin', editable: true),
+      ),
+      contacts: _TermsKept(),
+    );
+    await tester.tap(find.byType(SwitchListTile));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('This employment has dates or an amount. Change it on the employment page.'), findsOneWidget);
+    expect(tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value, isFalse);
+  });
+}
+
+/// A business that keeps the terms of a member's employment: the switch is refused.
+class _TermsKept extends FakeAccountContactRepository {
+  @override
+  Future<bool> employment(String member, {bool? employed}) => employed == null
+      ? super.employment(member)
+      : throw const PostgrestException(message: 'employment', code: DkCode.dko01, details: 'employment_page');
 }
 
 class _IncompatibleDirectory extends FakeDirectoryRepository {

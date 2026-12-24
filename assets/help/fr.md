@@ -5418,6 +5418,32 @@ Si quelqu’un a modifié le dossier entre-temps, la page le dit et le montre à
 - Ce qui n’est pas couvert : les copies hors de DesKilo, comme les fichiers exportés et les impressions, et les sauvegardes jusqu’à leur expiration.
 - L’établissement fixe ses durées et en répond. DesKilo n’en propose aucune.
 
+### Emploi et salariés
+
+**Public:** Propriétaire · Administrateur·rice
+Quand la fonction « Salariés » est activée, la fiche d’un membre a la section **Emploi** à la place de l’interrupteur. Elle montre les conditions d’aujourd’hui, le **prochain changement**, l’**historique** et si un **compte bancaire** est indiqué. Rien n’est payé ni comptabilisé d’ici, et l’application ne calcule ni brut, ni net, ni impôt : le montant est celui qu’indique le bureau de paie.
+
+**Qui lit quoi**
+
+- Vous lisez vos propres conditions et votre propre compte bancaire.
+- « Voir la paie » lit les conditions de tous, et si un compte est indiqué.
+- « Gérer la paie » lit les conditions et les comptes, et les modifie.
+- Un propriétaire dont le rôle n’a aucun des deux droits lit seulement si un compte est indiqué.
+- Personne d’autre n’a la section.
+
+**Modifier un emploi** (avec « Gérer la paie »)
+
+- **Ajouter des conditions** à partir d’un jour. Les conditions encore ouvertes se terminent la veille ; le formulaire le dit avant l’enregistrement.
+- **Corriger ces conditions** quand quelque chose a été mal indiqué.
+- **Mettre fin à l’emploi** à son dernier jour. Les conditions qui commenceraient plus tard sont annulées ; le formulaire les nomme.
+- **Indiquer le compte bancaire**, ou dire qu’il n’y en a plus. Un compte qui ne passe pas le contrôle est conservé et marqué.
+
+L’historique garde chaque version. Un montant que personne n’a donné s’affiche « Montant non indiqué » et ne compte jamais pour zéro. Si quelqu’un d’autre a modifié l’emploi pendant votre saisie, le formulaire le dit, relit les données et garde votre saisie.
+
+**La page Salariés** est dans le menu pour qui détient l’un des deux droits. Elle liste pour chaque personne : depuis quand, le montant, la base, l’échéance, le compte et le prochain changement, avec un total par devise. Qui n’a pas de montant est nommé à côté du total.
+
+**Les absences** figurent sur la même fiche pour qui peut gérer les membres, quand les absences sont activées : demander une absence pour cette personne, la signaler absente maintenant, et y mettre fin à son retour. La personne le voit dans Moi. Le motif n’est pas affiché sur la fiche.
+
 ### Liste d'appel
 
 **Public:** Administrateur·rice · Propriétaire
