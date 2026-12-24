@@ -20,11 +20,6 @@ const Map<String, String> _allowed = {
   // #5210 (held for the owner): the one condition an exact reference match
   // is, named so a later caller reads it here and never states a second one.
   'lib/features/money/domain/bank/bank_match.dart::exactReferenceMatch': '#5210',
-  // The calendar of the business writes the same files from its own pages and
-  // calls an entry by the same name, so a calendar never holds one twice.
-  'lib/features/reservations/domain/reservation_calendar_file.dart::reservationUid': '#5532',
-  'lib/features/reservations/providers/reservation_providers.dart::installationProvider': '#5532',
-  'lib/features/sessions/domain/class_calendar_file.dart::classUid': '#5532',
 };
 
 void main() {
