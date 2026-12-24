@@ -88314,7 +88314,7 @@ abstract class AppLocalizations {
   /// **'At most {most}'**
   String supplierCreditNoteAtMost(String most);
 
-  /// Under the total of a credit note for an unpaid bill.
+  /// Under the total of a credit note for an unpaid bill; the amount arrives formatted with its currency.
   ///
   /// In en, this message translates to:
   /// **'The bill then owes {amount}'**
@@ -88428,13 +88428,7 @@ abstract class AppLocalizations {
   /// **'The credit note was not saved. Your entries are still here; try again.'**
   String get supplierCreditNoteRefused;
 
-  /// Button of the form of a credit note.
-  ///
-  /// In en, this message translates to:
-  /// **'Save draft'**
-  String get supplierCreditNoteSaveDraft;
-
-  /// Under the total of a credit note that goes beyond what the bill still owes.
+  /// Under the total of a credit note that goes beyond what the bill still owes; the amount arrives formatted with its currency.
   ///
   /// In en, this message translates to:
   /// **'The supplier then owes you {amount}'**

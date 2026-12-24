@@ -4,6 +4,7 @@
 // on a wide form, with the total and what is owed afterwards.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../../core/format/cents.dart';
 import '../../../../core/format/decimal_input.dart';
@@ -12,6 +13,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
@@ -78,15 +80,13 @@ class CreditNoteLineEntry {
 
 /// What is owed once a note of [noteCents] is applied to a bill that still owes [owedCents]: by the bill, or by the supplier
 /// when the note goes beyond it.
+@visibleForTesting
 String creditNoteOutcomeText(AppLocalizations l10n, MoneyFormat money, {required int owedCents, required int noteCents}) {
   final after = afterCreditNote(billLeftCents: owedCents, noteCents: noteCents);
   return after.supplierOwesCents > 0
       ? l10n.supplierCreditNoteSupplierOwes(money.formatMinor(after.supplierOwesCents))
       : l10n.supplierCreditNoteBillOwes(money.formatMinor(after.billOwesCents));
 }
-
-/// The width from which the lines stand in a table: that of the form in a window of 768 px.
-const double _tableMinWidth = 640;
 
 /// The lines with their fields, their total, and what is owed afterwards.
 class SupplierCreditNoteLines extends StatelessWidget {
@@ -116,33 +116,30 @@ class SupplierCreditNoteLines extends StatelessWidget {
       final money = format.moneyIn(currency);
       final theme = Theme.of(context);
       final total = lines.fold(0, (sum, l) => sum + (l.draft(format, currency)?.grossCents ?? 0));
-      return LayoutBuilder(
-        builder: (context, box) {
-          final wide = box.maxWidth >= _tableMinWidth;
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppSpacing.md,
-            children: [
-              for (final (i, line) in lines.indexed)
-                if (wide) _row(context, format, line, i) else _card(context, format, line, i),
-              if (nothing && total == 0)
-                Text(
-                  l10n.supplierCreditNoteNothing,
-                  key: const ValueKey('credit-note-nothing'),
-                  style: TextStyle(color: theme.colorScheme.error),
-                ),
-              Text(
-                l10n.labelWithValue(l10n.purchasesTotal, money.formatMinor(total)),
-                key: const ValueKey('credit-note-total'),
-                style: theme.textTheme.titleSmall,
-              ),
-              Text(
-                creditNoteOutcomeText(l10n, money, owedCents: owedCents, noteCents: total),
-                key: const ValueKey('credit-note-outcome'),
-              ),
-            ],
-          );
-        },
+      // a phone shows a card per line, every wider window a table
+      final wide = WindowClass.of(context) != WindowClass.compact;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.md,
+        children: [
+          for (final (i, line) in lines.indexed)
+            if (wide) _row(context, format, line, i) else _card(context, format, line, i),
+          if (nothing && total == 0)
+            Text(
+              l10n.supplierCreditNoteNothing,
+              key: const ValueKey('credit-note-nothing'),
+              style: TextStyle(color: theme.colorScheme.error),
+            ),
+          Text(
+            l10n.labelWithValue(l10n.purchasesTotal, money.formatMinor(total)),
+            key: const ValueKey('credit-note-total'),
+            style: theme.textTheme.titleSmall,
+          ),
+          Text(
+            creditNoteOutcomeText(l10n, money, owedCents: owedCents, noteCents: total),
+            key: const ValueKey('credit-note-outcome'),
+          ),
+        ],
       );
     },
   );
@@ -182,11 +179,24 @@ class SupplierCreditNoteLines extends StatelessWidget {
             : purchaseQuantityInUnit(l10n, format, entry.of.left, entry.of.line.unit),
       ),
     };
+    final key = ValueKey('credit-note-take-$i');
+    if (entry.of.byAmount) {
+      return AppAmountField(
+        key: key,
+        controller: entry.text,
+        label: l10n.supplierCreditNoteAmount,
+        currency: currency,
+        allowNegative: false,
+        textInputAction: TextInputAction.next,
+        error: error,
+      );
+    }
     return AppTextField(
-      key: ValueKey('credit-note-take-$i'),
+      key: key,
       controller: entry.text,
-      label: entry.of.byAmount ? l10n.supplierCreditNoteAmount : l10n.supplierCreditNoteQuantity,
+      label: l10n.supplierCreditNoteQuantity,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))],
       textInputAction: TextInputAction.next,
       error: error,
     );

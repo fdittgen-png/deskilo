@@ -31400,7 +31400,6 @@
   "supplierCreditNoteQuantity": "Cantidad devuelta",
   "supplierCreditNoteRecord": "Registrar el abono",
   "supplierCreditNoteRefused": "El abono no se guardó. Sus datos siguen aquí; inténtelo de nuevo.",
-  "supplierCreditNoteSaveDraft": "Guardar borrador",
   "supplierCreditNoteSupplierOwes": "El proveedor le deberá {amount}",
   "supplierCreditNoteTitle": "Abono de un proveedor",
   "supplierCreditNoteUnreadable": "Introduzca un número, por ejemplo 5",

@@ -57545,9 +57545,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'La nota di credito non è stata salvata. I dati inseriti sono ancora qui; riprovi.';
 
   @override
-  String get supplierCreditNoteSaveDraft => 'Salva bozza';
-
-  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'Il fornitore Le dovrà $amount';
   }

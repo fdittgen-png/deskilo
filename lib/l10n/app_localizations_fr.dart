@@ -57713,9 +57713,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'avoir n\'a pas été enregistré. Vos saisies sont toujours là ; réessayez.';
 
   @override
-  String get supplierCreditNoteSaveDraft => 'Enregistrer le brouillon';
-
-  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'Le fournisseur vous devra $amount';
   }

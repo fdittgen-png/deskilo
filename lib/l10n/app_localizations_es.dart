@@ -57455,9 +57455,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'El abono no se guardó. Sus datos siguen aquí; inténtelo de nuevo.';
 
   @override
-  String get supplierCreditNoteSaveDraft => 'Guardar borrador';
-
-  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'El proveedor le deberá $amount';
   }

@@ -547,7 +547,6 @@ Map<String, _Getter> _part0() => {
   'subprocessAvailabilityDesc': (l) => l.subprocessAvailabilityDesc,
   'subprocessReservationsDesc': (l) => l.subprocessReservationsDesc,
   'subprocessStockTrackingDesc': (l) => l.subprocessStockTrackingDesc,
-  'supplierCreditNoteSaveDraft': (l) => l.supplierCreditNoteSaveDraft,
   'supplierPartyGone': (l) => l.supplierPartyGone,
   'suppliersReviewTitle': (l) => l.suppliersReviewTitle,
   'symbolLettersRule': (l) => l.symbolLettersRule,

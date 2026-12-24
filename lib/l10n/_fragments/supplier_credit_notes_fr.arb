@@ -22,6 +22,5 @@
   "supplierCreditNoteNothing": "Rien n'est encore repris. Indiquez-le sur au moins une ligne.",
   "supplierCreditNoteBillOwes": "Il restera {amount} à payer sur la facture",
   "supplierCreditNoteSupplierOwes": "Le fournisseur vous devra {amount}",
-  "supplierCreditNoteSaveDraft": "Enregistrer le brouillon",
   "supplierCreditNoteRefused": "L'avoir n'a pas été enregistré. Vos saisies sont toujours là ; réessayez."
 }

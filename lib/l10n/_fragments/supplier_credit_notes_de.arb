@@ -22,6 +22,5 @@
   "supplierCreditNoteNothing": "Noch nichts wird zurückgenommen. Geben Sie es in mindestens einer Zeile ein.",
   "supplierCreditNoteBillOwes": "Die Rechnung ist danach noch mit {amount} offen",
   "supplierCreditNoteSupplierOwes": "Der Lieferant schuldet Ihnen danach {amount}",
-  "supplierCreditNoteSaveDraft": "Entwurf speichern",
   "supplierCreditNoteRefused": "Die Gutschrift wurde nicht gespeichert. Ihre Eingaben sind noch da; versuchen Sie es erneut."
 }

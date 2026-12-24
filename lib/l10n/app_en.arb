@@ -74532,7 +74532,7 @@
   },
   "supplierCreditNoteBillOwes": "The bill then owes {amount}",
   "@supplierCreditNoteBillOwes": {
-    "description": "Under the total of a credit note for an unpaid bill.",
+    "description": "Under the total of a credit note for an unpaid bill; the amount arrives formatted with its currency.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -74626,13 +74626,9 @@
   "@supplierCreditNoteRefused": {
     "description": "A credit note was refused by the server; the form stays open."
   },
-  "supplierCreditNoteSaveDraft": "Save draft",
-  "@supplierCreditNoteSaveDraft": {
-    "description": "Button of the form of a credit note."
-  },
   "supplierCreditNoteSupplierOwes": "The supplier then owes you {amount}",
   "@supplierCreditNoteSupplierOwes": {
-    "description": "Under the total of a credit note that goes beyond what the bill still owes.",
+    "description": "Under the total of a credit note that goes beyond what the bill still owes; the amount arrives formatted with its currency.",
     "placeholders": {
       "amount": {
         "type": "String"

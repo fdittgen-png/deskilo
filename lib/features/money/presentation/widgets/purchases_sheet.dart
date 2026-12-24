@@ -35,6 +35,7 @@ import 'purchase_payables.dart';
 import 'purchase_receipt_sheet.dart';
 import 'purchase_recurring_offer.dart';
 import 'purchase_status_chips.dart';
+import 'supplier_credit_note_opener.dart';
 import 'supplier_payables_view.dart';
 
 /// Opens the purchase documents of [workspaceId]. The caller decides when to
@@ -217,12 +218,13 @@ Future<void> _showDetailSheet(
 
 /// #2573 — one document, read only, opened from elsewhere (the decision on
 /// the expense request it was filed from): paying, capturing and deciding
-/// stay on the purchases page.
+/// stay on the purchases page. [canDecide] offers the decision as well, on a credit note that was just recorded.
 Future<void> showPurchaseDetail(
   BuildContext context,
   String workspaceId,
-  String purchaseId,
-) => showAppSheet<void>(
+  String purchaseId, {
+  bool canDecide = false,
+}) => showAppSheet<void>(
   context: context,
   isScrollControlled: true,
   builder: (_) => _PurchaseDetailView(
@@ -230,7 +232,7 @@ Future<void> showPurchaseDetail(
     purchaseId: purchaseId,
     canPay: false,
     canCapture: false,
-    canDecide: false,
+    canDecide: canDecide,
   ),
 );
 
@@ -351,6 +353,11 @@ class _PurchaseDetailView extends ConsumerWidget {
   final bool canDecide;
   final PurchaseApprovalDetail? approval;
 
+  /// Records the credit note of the bill [detail]; the server names a rule only to who may record one.
+  VoidCallback? _creditOf(BuildContext context, PurchaseDetail detail) => canCapture && detail.creditNoteRule != null
+      ? () => recordSupplierCreditNote(context, workspaceId, billId: purchaseId)
+      : null;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -438,6 +445,7 @@ class _PurchaseDetailView extends ConsumerWidget {
             claims: detail.obligations,
             canPay: canPay,
             canRelease: canDecide,
+            onCredit: _creditOf(context, detail),
           ),
         // #2573 — a received supplier invoice as its evidence.
         if (canCapture &&

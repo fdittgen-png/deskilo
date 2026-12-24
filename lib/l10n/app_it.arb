@@ -31400,7 +31400,6 @@
   "supplierCreditNoteQuantity": "Quantità stornata",
   "supplierCreditNoteRecord": "Registra la nota di credito",
   "supplierCreditNoteRefused": "La nota di credito non è stata salvata. I dati inseriti sono ancora qui; riprovi.",
-  "supplierCreditNoteSaveDraft": "Salva bozza",
   "supplierCreditNoteSupplierOwes": "Il fornitore Le dovrà {amount}",
   "supplierCreditNoteTitle": "Nota di credito di un fornitore",
   "supplierCreditNoteUnreadable": "Inserisca un numero, ad esempio 5",

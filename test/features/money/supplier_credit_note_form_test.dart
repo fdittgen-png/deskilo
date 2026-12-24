@@ -4,8 +4,12 @@
 // that a lost answer never records a second note.
 import 'dart:async';
 
+import 'package:deskilo/core/i18n/format_controller.dart';
+import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/widgets/supplier_credit_note_form.dart';
+import 'package:deskilo/features/money/presentation/widgets/supplier_credit_note_lines.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -25,6 +29,26 @@ Future<void> openNote(WidgetTester tester, NotePurchases purchases, {String? bil
 );
 
 void main() {
+  testWidgets('what is owed afterwards is one sentence: by the bill up to its last cent, beyond it by the supplier', (tester) async {
+    late String Function(int owed, int note) says;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: Builder(
+          builder: (context) {
+            final money = appFormatOf(context).moneyIn('EUR');
+            says = (owed, note) => creditNoteOutcomeText(context.l10n, money, owedCents: owed, noteCents: note);
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
+    expect(says(79343, 9759), 'The bill then owes €695.84');
+    expect(says(9759, 9759), 'The bill then owes €0.00');
+    expect(says(5000, 9759), 'The supplier then owes you €47.59');
+    expect(says(0, 9759), 'The supplier then owes you €97.59');
+  });
+
   for (final (size, line) in [(const Size(390, 844), 'credit-note-card-0'), (const Size(768, 1024), 'credit-note-row-0'), (const Size(1440, 900), 'credit-note-row-0')]) {
     testWidgets('the five rejected bags are filled in from the held bill, at ${size.width.round()} px', (tester) async {
       final purchases = NotePurchases([noteBill('bill-1')]);

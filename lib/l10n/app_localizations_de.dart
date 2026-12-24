@@ -57636,9 +57636,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Gutschrift wurde nicht gespeichert. Ihre Eingaben sind noch da; versuchen Sie es erneut.';
 
   @override
-  String get supplierCreditNoteSaveDraft => 'Entwurf speichern';
-
-  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'Der Lieferant schuldet Ihnen danach $amount';
   }

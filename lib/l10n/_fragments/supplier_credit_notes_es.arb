@@ -22,6 +22,5 @@
   "supplierCreditNoteNothing": "Todavía no se devuelve nada. Indíquelo al menos en una línea.",
   "supplierCreditNoteBillOwes": "Quedarán {amount} por pagar de la factura",
   "supplierCreditNoteSupplierOwes": "El proveedor le deberá {amount}",
-  "supplierCreditNoteSaveDraft": "Guardar borrador",
   "supplierCreditNoteRefused": "El abono no se guardó. Sus datos siguen aquí; inténtelo de nuevo."
 }

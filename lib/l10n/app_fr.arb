@@ -31400,7 +31400,6 @@
   "supplierCreditNoteQuantity": "Quantité reprise",
   "supplierCreditNoteRecord": "Enregistrer l'avoir",
   "supplierCreditNoteRefused": "L'avoir n'a pas été enregistré. Vos saisies sont toujours là ; réessayez.",
-  "supplierCreditNoteSaveDraft": "Enregistrer le brouillon",
   "supplierCreditNoteSupplierOwes": "Le fournisseur vous devra {amount}",
   "supplierCreditNoteTitle": "Avoir d'un fournisseur",
   "supplierCreditNoteUnreadable": "Saisissez un nombre, par exemple 5",

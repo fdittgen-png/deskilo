@@ -81,7 +81,22 @@ class NotePurchases extends BillPurchases {
 
   @override
   Future<PurchaseDetail> fetchDetail(String workspaceId, String purchaseId) async =>
-      bills.firstWhere((b) => b.summary.id == purchaseId);
+      bills.where((b) => b.summary.id == purchaseId).firstOrNull ?? _noteAsRead(purchaseId);
+
+  /// The saved note [id] as its page reads it: a draft of the bill it corrects.
+  PurchaseDetail _noteAsRead(String id) {
+    final note = notes[int.parse(id.split('-').last) - 1];
+    return PurchaseDetail(
+      summary: PurchaseSummary.fromRow({
+        'id': id, 'kind': 'credit_note', 'state': 'draft', 'currency': 'EUR', 'original_reference': note.reference,
+        'gross_cents': note.grossCents, 'supplier_id': 's-1',
+      }),
+      revision: 1,
+      lines: const [],
+      sources: const [],
+      originalDocumentId: note.billId,
+    );
+  }
 
   @override
   Future<List<PayableRow>> fetchPayables(String workspaceId, {CreditorKind? kind}) async => [

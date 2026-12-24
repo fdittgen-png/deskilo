@@ -22,6 +22,5 @@
   "supplierCreditNoteNothing": "Non viene ancora stornato nulla. Lo indichi in almeno una riga.",
   "supplierCreditNoteBillOwes": "Resteranno {amount} da pagare sulla fattura",
   "supplierCreditNoteSupplierOwes": "Il fornitore Le dovrà {amount}",
-  "supplierCreditNoteSaveDraft": "Salva bozza",
   "supplierCreditNoteRefused": "La nota di credito non è stata salvata. I dati inseriti sono ancora qui; riprovi."
 }

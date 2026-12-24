@@ -13,6 +13,8 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/realtime/saved_to.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
@@ -72,6 +74,9 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
   String? _attempted;
   String _requestId = newRequestId();
 
+  /// Shows [change].
+  void _show(VoidCallback change) => setState(change);
+
   @override
   void initState() {
     super.initState();
@@ -90,7 +95,7 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
 
   /// Takes the bill [id], or lets another one be chosen.
   void _pick(String? id) {
-    setState(() {
+    _show(() {
       _billId = id;
       _start = null;
       _gone.addAll(_lines);
@@ -102,18 +107,18 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
   /// Reads the chosen bill and fills in what the note takes back.
   Future<void> _read() async {
     final id = _billId!;
-    setState(() => _failure = null);
+    _show(() => _failure = null);
     try {
       final start = await readCreditNoteStart(ref, widget.workspaceId, id);
       if (!mounted || _billId != id) return;
-      setState(() {
+      _show(() {
         _start = start;
         _supplierId = start.bill.summary.supplierId;
         _lines = [for (final l in start.lines) CreditNoteLineEntry(l)];
       });
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'the bill of a credit note was not read', error: e, stackTrace: st);
-      if (mounted && _billId == id) setState(() => _failure = e);
+      if (mounted && _billId == id) _show(() => _failure = e);
     }
   }
 
@@ -147,12 +152,12 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
     final start = _start;
     if (_busy || start == null) return;
     final draft = _draft(start, appFormatOf(context));
-    if (draft == null) return setState(() => _invalid = true);
+    if (draft == null) return _show(() => _invalid = true);
     // the same entries keep their id, so that a lost answer is replayed and not recorded twice
     final sent = jsonEncode(draft.toPayload());
     if (_attempted != null && _attempted != sent) _requestId = newRequestId();
     _attempted = sent;
-    setState(() => _busy = true);
+    _show(() => _busy = true);
     final navigator = Navigator.of(context);
     final saves = SavedTables(ref, const ['purchase_documents']);
     String? id;
@@ -169,15 +174,16 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
     if (ok) await saves.readAgain();
     if (!mounted) return;
     if (ok && id != null) return navigator.pop(id);
-    setState(() => _busy = false);
+    _show(() => _busy = false);
   }
 
   /// The supplier and its bills, while no bill is chosen.
   List<Widget> _choice() {
     final l10n = context.l10n;
     final purchases = ref.watch(purchasesProvider(widget.workspaceId));
-    final payables = ref.watch(payablesProvider(widget.workspaceId));
-    final suppliers = ref.watch(suppliersProvider(widget.workspaceId));
+    final keep = ref.watch(keepsShownPeopleProvider);
+    final payables = ref.watch(payablesProvider(widget.workspaceId)).shownRead(keep: keep);
+    final suppliers = ref.watch(suppliersProvider(widget.workspaceId)).shownRead(keep: keep);
     final standIn = ReadsAnswer.of([purchases, payables, suppliers]).standIn(
       onRetry: () => ref
         ..invalidate(purchasesProvider(widget.workspaceId))
@@ -195,7 +201,7 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
           for (final s in suppliers.requireValue)
             if (s.isActive || s.id == _supplierId) (s.id, s.name),
         ],
-        onChanged: (id) => setState(() => _supplierId = id),
+        onChanged: (id) => _show(() => _supplierId = id),
       ),
       if (_supplierId != null) ...[
         const FormGap(),
@@ -253,7 +259,7 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
         value: _date.date,
         pickerHelpText: l10n.purchasesPickDate,
         showProblem: _invalid,
-        onChanged: (date) => setState(() => _date = date),
+        onChanged: (date) => _show(() => _date = date),
       ),
       if (early)
         Text(
@@ -306,7 +312,7 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
         FilledButton(
           key: const ValueKey('credit-note-save'),
           onPressed: _busy || start == null ? null : _save,
-          child: Text(l10n.supplierCreditNoteSaveDraft),
+          child: Text(l10n.purchasesSave),
         ),
       ],
     );
