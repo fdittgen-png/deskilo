@@ -78,6 +78,220 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String absenceAlsoAsked(String day) {
+    return 'También pedido, hasta el $day: aún sin respuesta';
+  }
+
+  @override
+  String get absenceAsk => 'Pedir una ausencia';
+
+  @override
+  String absenceAskLead(String business) {
+    return '$business decide. Hasta la respuesta no cambia nada.';
+  }
+
+  @override
+  String get absenceAsked => 'Su petición se ha enviado. Espera una respuesta.';
+
+  @override
+  String absenceAt(String business) {
+    return 'Sus ausencias en $business';
+  }
+
+  @override
+  String get absenceAway => 'ausente';
+
+  @override
+  String get absenceBack => 'He vuelto';
+
+  @override
+  String get absenceBackDone =>
+      'Bienvenido de nuevo. La ausencia ha terminado.';
+
+  @override
+  String get absenceBackLead =>
+      'La ausencia termina ahora. Las clases dadas a otra persona siguen con ella.';
+
+  @override
+  String absenceBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personas apuntadas',
+      one: '1 persona apuntada',
+      zero: 'Nadie apuntado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceDayMissing =>
+      'Elija un día que no sea anterior al primero.';
+
+  @override
+  String get absenceDecideFirst => 'Ver las sesiones afectadas';
+
+  @override
+  String get absenceExtend => 'Prolongar la ausencia';
+
+  @override
+  String get absenceExtendLead =>
+      'El final aprobado se mantiene hasta que haya respuesta.';
+
+  @override
+  String get absenceExtendOpenLead =>
+      'Su ausencia aún no tiene final. Diga cuándo revisarla.';
+
+  @override
+  String get absenceExtended => 'Está guardado.';
+
+  @override
+  String get absenceKindHelper => 'Solo lo leen usted y quien decide.';
+
+  @override
+  String get absenceKindLabel => 'Motivo';
+
+  @override
+  String get absenceKindLeave => 'Vacaciones';
+
+  @override
+  String get absenceKindMissing => 'Elija un motivo.';
+
+  @override
+  String get absenceKindOther => 'Otro';
+
+  @override
+  String get absenceKindSick => 'Enfermedad';
+
+  @override
+  String get absenceLost =>
+      'No llegó respuesta. Envíelo otra vez: nunca se guarda dos veces.';
+
+  @override
+  String get absenceMine => 'Ausencias';
+
+  @override
+  String get absenceNoTeacher => 'No queda nadie para darla.';
+
+  @override
+  String get absenceNone => 'No ha pedido ninguna ausencia.';
+
+  @override
+  String get absenceOpenNone => 'Cada sesión tiene profesor.';
+
+  @override
+  String get absenceOpenTitle => 'Sesiones sin profesor';
+
+  @override
+  String get absenceOtherTeacher => 'Hay otro profesor.';
+
+  @override
+  String get absencePartAfternoon => 'Tarde';
+
+  @override
+  String get absencePartDay => 'Todo el día';
+
+  @override
+  String get absencePartMorning => 'Mañana';
+
+  @override
+  String get absencePeople => 'Personas apuntadas';
+
+  @override
+  String absencePersonAway(String person) {
+    return '$person · ausente';
+  }
+
+  @override
+  String get absencePlanner => 'Sustituir, mover o anular';
+
+  @override
+  String absenceReason(String kind) {
+    return 'Motivo: $kind';
+  }
+
+  @override
+  String get absenceReassign => 'Dar a otra persona';
+
+  @override
+  String get absenceReport => 'Avisar de que falto desde ahora';
+
+  @override
+  String absenceReportLead(String business) {
+    return 'Falta desde ahora, hasta que avise de su vuelta. $business lo ve enseguida.';
+  }
+
+  @override
+  String get absenceReportSend => 'Avisar';
+
+  @override
+  String get absenceReported => 'Su ausencia está avisada.';
+
+  @override
+  String absenceReviewOn(String day) {
+    return 'Próxima revisión el $day';
+  }
+
+  @override
+  String get absenceSend => 'Enviar la petición';
+
+  @override
+  String get absenceSessions => 'Sesiones afectadas';
+
+  @override
+  String get absenceSessionsLead =>
+      'Ninguna cambia sola. Decida para cada una.';
+
+  @override
+  String get absenceSessionsNone => 'Ninguna sesión está afectada.';
+
+  @override
+  String absenceSince(String when) {
+    return 'Desde $when';
+  }
+
+  @override
+  String absenceSpoken(String person, String away, String days) {
+    return '$person, $away: $days';
+  }
+
+  @override
+  String get absenceStateApproved => 'Aprobada';
+
+  @override
+  String get absenceStateDeclined => 'Rechazada';
+
+  @override
+  String get absenceStateEnded => 'Terminada';
+
+  @override
+  String get absenceStateInForce => 'Avisada, aún sin final';
+
+  @override
+  String get absenceStateRequested => 'Espera una respuesta';
+
+  @override
+  String get absenceStateUnanswered => 'Sin respuesta, así que no vale';
+
+  @override
+  String get absenceStateWithdrawn => 'Retirada';
+
+  @override
+  String get absenceUntilDay => 'Hasta';
+
+  @override
+  String get absenceWeek => 'Quién falta esta semana';
+
+  @override
+  String get absenceWithdraw => 'Retirar';
+
+  @override
+  String get absenceWithdrawLead => 'Ya no falta esos días.';
+
+  @override
+  String get absenceWithdrawn => 'Está retirado.';
+
+  @override
   String get accessKindNegotiations => 'Negociaciones de precios';
 
   @override
@@ -2220,6 +2434,17 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: 'Revisar $count informes de liquidación retenidos',
       one: 'Revisar 1 informe de liquidación retenido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSessionsWithoutTeacher(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sesiones están sin profesor por una ausencia',
+      one: '1 sesión está sin profesor por una ausencia',
     );
     return '$_temp0';
   }
@@ -4439,12 +4664,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String bankSupplierRefund(String supplier, String number) {
-    return 'Reembolso de $supplier, nota de crédito $number';
+    return 'Reembolso de $supplier, abono $number';
   }
 
   @override
   String get bankSupplierRefundBody =>
-      'Un proveedor debe dinero a la empresa por una nota de crédito. Si usted concilia el movimiento, salda lo que debe el proveedor; no se registra ningún gasto ni IVA.';
+      'Un proveedor debe dinero a la empresa por un abono. Si usted concilia el movimiento, salda lo que debe el proveedor; no se registra ningún gasto ni IVA.';
 
   @override
   String get bankSupplierRefundTitle => '¿Le devuelve dinero un proveedor?';
@@ -6964,6 +7189,35 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get billSettled => 'Al día';
+
+  @override
+  String get billStateColumn => 'Estado';
+
+  @override
+  String billStateHeldBecause(String expected) {
+    return 'difiere de las mercancías aceptadas ($expected sin IVA)';
+  }
+
+  @override
+  String billStateLeft(String amount) {
+    return 'quedan $amount';
+  }
+
+  @override
+  String get billStatePaid => 'Pagada';
+
+  @override
+  String billStatePaidOn(String date) {
+    return 'Pagada el $date';
+  }
+
+  @override
+  String get billStateSettledByCredit => 'Saldada con un abono';
+
+  @override
+  String billStateSupplierOwes(String amount) {
+    return 'el proveedor debe $amount';
+  }
 
   @override
   String billSubscription(String pct) {
@@ -21662,6 +21916,7 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String guideHostOpenRecord(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
+      'absence': 'Abra la ausencia deseada.',
       'bill': 'Abra la factura deseada.',
       'booking': 'Abra la reserva deseada.',
       'conversation': 'Abra la conversación deseada.',
@@ -21791,6 +22046,7 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String guideRecordKind(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
+      'absence': 'Ausencia',
       'bill': 'Factura',
       'booking': 'Reserva',
       'conversation': 'Conversación',
@@ -30665,20 +30921,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meAvatarMenu => 'Su cuenta';
 
   @override
-  String get meBusinessSeesAdmins =>
-      'Sus administradores que le facturan o llevan el registro de miembros: su nombre, empresa, dirección, teléfono, correo, número de IVA, identificador legal e idioma preferido, que necesitan para facturarle, y su cumpleaños si lo indicó, para quienes llevan el registro de miembros.';
-
-  @override
-  String get meBusinessSeesAsk => 'Cuando pide unirse: su nombre y su foto.';
-
-  @override
-  String get meBusinessSeesSpace =>
-      'Una vez miembro, todos allí: su nombre y su foto. Su número de WhatsApp, su estado y cuándo estuvo por última vez solo según lo que elija en Quién me ve.';
-
-  @override
-  String get meBusinessSeesTitle => 'Lo que ve un negocio al que se une';
-
-  @override
   String get meCalendarAllBusinesses => 'Todas las empresas';
 
   @override
@@ -31092,6 +31334,106 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get meKeysSwitchDetail =>
       'En este dispositivo. Desactivados, solo responden las teclas con Ctrl (⌘ en Mac), como Ctrl+K.';
+
+  @override
+  String meKnownAhead(String capacity) {
+    return '$capacity, aún sin empezar';
+  }
+
+  @override
+  String get meKnownAs => 'Cómo le conoce';
+
+  @override
+  String meKnownBegins(String since) {
+    return 'Empieza el $since';
+  }
+
+  @override
+  String get meKnownBilling => 'Acceso a facturas';
+
+  @override
+  String get meKnownElsewhere =>
+      'Las otras instalaciones que conectó responden por sí mismas: lo que un negocio de allí sabe de usted no se conoce aquí.';
+
+  @override
+  String meKnownEnded(String until) {
+    return 'Terminó el $until';
+  }
+
+  @override
+  String meKnownEndedFrom(String since, String until) {
+    return 'Desde el $since, terminó el $until';
+  }
+
+  @override
+  String get meKnownEndedNoDay => 'Terminó; el día no consta';
+
+  @override
+  String get meKnownGuest => 'Invitado en una clase';
+
+  @override
+  String get meKnownGuests =>
+      'Una reserva que hizo como invitado sin iniciar sesión no está en esta lista.';
+
+  @override
+  String get meKnownIntro =>
+      'Cada negocio de esta instalación que le conoce, en qué calidad y qué partes de su perfil le llegan.';
+
+  @override
+  String get meKnownMember => 'Miembro';
+
+  @override
+  String get meKnownNoDay => 'El primer día no consta';
+
+  @override
+  String get meKnownNoParts => 'Ninguna parte de su perfil le llega.';
+
+  @override
+  String get meKnownNone =>
+      'Ningún negocio de esta instalación le conoce todavía.';
+
+  @override
+  String get meKnownOther => 'Otra calidad';
+
+  @override
+  String get meKnownOtherPart =>
+      'Una parte para la que esta versión de la aplicación no tiene nombre';
+
+  @override
+  String meKnownOver(String capacity) {
+    return '$capacity, terminado';
+  }
+
+  @override
+  String get meKnownParts => 'Lo que le llega de su perfil';
+
+  @override
+  String get meKnownPractitioner => 'Profesional';
+
+  @override
+  String get meKnownRequest => 'Solicitud para unirse';
+
+  @override
+  String meKnownSince(String since) {
+    return 'Desde el $since';
+  }
+
+  @override
+  String meKnownSinceUntil(String since, String until) {
+    return 'Desde el $since hasta el $until';
+  }
+
+  @override
+  String get meKnownTerms =>
+      'Cuando pide unirse, un negocio ve su nombre y su foto. Una vez miembro, sus administradores que le facturan o llevan el registro de miembros ven también los datos que necesitan: empresa, dirección, teléfono, correo, número de IVA, identificador legal, idioma preferido y su cumpleaños si lo indicó.';
+
+  @override
+  String get meKnownTitle => 'Negocios que me conocen';
+
+  @override
+  String meKnownUntil(String until) {
+    return 'Hasta el $until';
+  }
 
   @override
   String get meLeaveAction => 'Salir de este lugar';
@@ -39789,6 +40131,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseTaxState => 'Indicar el IVA deducible';
 
   @override
+  String purchaseTitleNumber(String kind, String number) {
+    return '$kind $number';
+  }
+
+  @override
   String get purchaseUnverified =>
       'Sin verificar (archivado antes de las compras)';
 
@@ -39816,11 +40163,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchasesClaimHeld => 'En espera';
 
   @override
-  String purchasesClaimHeldVariance(String expected) {
-    return 'Retenida: difiere de las mercancías aceptadas ($expected sin IVA)';
-  }
-
-  @override
   String purchasesClaimOpen(String amount) {
     return 'Abierto · quedan $amount';
   }
@@ -39841,16 +40183,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchasesCreditApplied =>
-      'Aplicado: la deuda se reduce con la nota de crédito';
+      'Aplicado: la deuda se reduce con el abono';
 
   @override
   String purchasesCreditLine(String amount, String reference) {
-    return 'Nota de crédito · $amount · $reference';
+    return 'Abono · $amount · $reference';
   }
 
   @override
   String get purchasesCreditRefused =>
-      'No se aplicó. Una nota de crédito se aplica a una factura aprobada del mismo proveedor que aún deba al menos ese importe, o tiene que aplicarlo otra persona.';
+      'No se aplicó. Un abono se aplica a una factura aprobada del mismo proveedor y devuelve como máximo lo que esta cobró; también puede que tenga que aplicarlo otra persona.';
 
   @override
   String get purchasesDecisionRefused =>
@@ -39958,7 +40300,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchasesKindBill => 'Factura de proveedor';
 
   @override
-  String get purchasesKindCreditNote => 'Nota de crédito';
+  String get purchasesKindCreditNote => 'Abono';
 
   @override
   String get purchasesKindReceipt => 'Recibo de miembro';
@@ -40127,6 +40469,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchasesReleaseAction => 'Liberar';
 
   @override
+  String purchasesReleaseOwe(String amount) {
+    return 'Liberar y deber $amount';
+  }
+
+  @override
   String get purchasesReleaseReason => 'Por qué puede pagarse';
 
   @override
@@ -40141,6 +40488,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchasesReleaseTitle => 'Liberar la factura retenida';
+
+  @override
+  String purchasesReleaseWhole(String amount) {
+    return 'Después se debe al proveedor el importe completo de $amount.';
+  }
 
   @override
   String purchasesReleasedBecause(String reason) {
@@ -40237,7 +40589,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchasesToPayIntro =>
-      'Lo que el espacio aún debe por las compras aprobadas. La reclamación de un miembro es el crédito que su justificante aprobado ya registró; se aplica cuando una factura lo incluye. El registro de pagos y compensaciones llegará más adelante.';
+      'Lo que el espacio aún debe por las compras aprobadas. La reclamación de un miembro es el crédito que su justificante aprobado ya registró; se aplica cuando una factura lo incluye.';
 
   @override
   String get purchasesTotal => 'Total';
@@ -41261,6 +41613,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refTypeCreditNote => 'Nota de crédito';
+
+  @override
+  String get refusalAboveSupplierCredit =>
+      'Es más de lo que el proveedor debe ahora. No se cambió nada. Cierre esta ventana y use el importe que la factura muestre después.';
+
+  @override
+  String get refusalAboveWhatIsOwed =>
+      'Es más de lo que queda por pagar. No se cambió nada. Cierre esta ventana y use el importe que la factura muestre después.';
 
   @override
   String get refusalAbsenceAsked =>
@@ -42536,7 +42896,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refusalSupplierCreditUsedUp =>
-      'No queda nada de esta nota de crédito: una factura u otro movimiento la ha utilizado entretanto. No se cambió nada.';
+      'No queda nada de este abono: una factura u otro movimiento lo ha utilizado entretanto. No se cambió nada.';
 
   @override
   String get refusalSupplierReferenceTaken =>
@@ -42544,7 +42904,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refusalSupplierRefundClosedPeriod =>
-      'Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con la nota de crédito. No se cambió nada; solo el propietario puede reabrir el periodo.';
+      'Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con el abono. No se cambió nada; solo el propietario puede reabrir el periodo.';
 
   @override
   String get refusalTillEnforceByCommand =>
@@ -57498,6 +57858,172 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String supplierContactsTitle(String supplier) {
     return 'Contactos de $supplier';
+  }
+
+  @override
+  String get supplierCreditNoteAmount => 'Importe devuelto, con IVA';
+
+  @override
+  String supplierCreditNoteAtMost(String most) {
+    return 'Como máximo $most';
+  }
+
+  @override
+  String supplierCreditNoteBillOwes(String amount) {
+    return 'Quedarán $amount por pagar de la factura';
+  }
+
+  @override
+  String get supplierCreditNoteBillPick => '¿Qué factura corrige?';
+
+  @override
+  String supplierCreditNoteBilled(String what) {
+    return 'En la factura: $what';
+  }
+
+  @override
+  String supplierCreditNoteCorrects(String reference) {
+    return 'Corrige la factura $reference';
+  }
+
+  @override
+  String get supplierCreditNoteDate => 'Fecha del abono';
+
+  @override
+  String supplierCreditNoteDateBefore(String date) {
+    return 'Es anterior a la fecha de la factura, $date.';
+  }
+
+  @override
+  String supplierCreditNoteForBill(String reference) {
+    return 'Para la factura $reference';
+  }
+
+  @override
+  String get supplierCreditNoteHint =>
+      'El proveedor anula parte de una factura';
+
+  @override
+  String get supplierCreditNoteLines => 'Lo que se devuelve';
+
+  @override
+  String get supplierCreditNoteListed => 'Abonos de esta factura';
+
+  @override
+  String get supplierCreditNoteNoBills =>
+      'No hay ninguna factura aprobada que corregir. Un abono siempre nombra la factura que corrige.';
+
+  @override
+  String get supplierCreditNoteNothing =>
+      'Todavía no se devuelve nada. Indíquelo al menos en una línea.';
+
+  @override
+  String get supplierCreditNoteNothingLeft => 'Ya abonado';
+
+  @override
+  String get supplierCreditNoteNumber => 'Número del abono';
+
+  @override
+  String get supplierCreditNoteNumberMissing =>
+      'Introduzca el número impreso en el abono';
+
+  @override
+  String get supplierCreditNoteOpenBills => 'Facturas abiertas y retenidas';
+
+  @override
+  String get supplierCreditNoteOpenDraft => 'Abrir el borrador del abono';
+
+  @override
+  String get supplierCreditNoteOtherBill => 'Elegir otra factura';
+
+  @override
+  String get supplierCreditNotePaidBills => 'Facturas pagadas';
+
+  @override
+  String get supplierCreditNoteQuantity => 'Cantidad devuelta';
+
+  @override
+  String get supplierCreditNoteRecord => 'Registrar el abono';
+
+  @override
+  String get supplierCreditNoteRefused =>
+      'El abono no se guardó. Sus datos siguen aquí; inténtelo de nuevo.';
+
+  @override
+  String get supplierCreditNoteSaveApply => 'Guardar y aplicar';
+
+  @override
+  String get supplierCreditNoteStateApplied => 'Aplicado';
+
+  @override
+  String get supplierCreditNoteStateWaiting => 'Aún no aplicado';
+
+  @override
+  String get supplierCreditNoteStateWithdrawn => 'Retirado';
+
+  @override
+  String supplierCreditNoteSupplierOwes(String amount) {
+    return 'El proveedor le deberá $amount';
+  }
+
+  @override
+  String get supplierCreditNoteTitle => 'Abono de un proveedor';
+
+  @override
+  String get supplierCreditNoteUnreadable =>
+      'Introduzca un número, por ejemplo 5';
+
+  @override
+  String get supplierCreditNoteWaits =>
+      'Se guarda como borrador. Otra persona que apruebe gastos debe aplicarlo.';
+
+  @override
+  String supplierCreditNoteWaitsWho(String who) {
+    return 'Se guarda como borrador. Puede aplicarlo: $who.';
+  }
+
+  @override
+  String supplierCreditOffer(String supplier, String amount) {
+    return '$supplier le debe $amount';
+  }
+
+  @override
+  String get supplierCreditUse => 'Usarlo para esta factura';
+
+  @override
+  String get supplierCreditUseAmount => 'Importe que se usa';
+
+  @override
+  String supplierCreditUseFrom(String reference) {
+    return 'Del abono $reference';
+  }
+
+  @override
+  String supplierCreditUseHint(String amount) {
+    return 'El proveedor le debe $amount. Lo que use aquí salda esta factura sin un pago.';
+  }
+
+  @override
+  String get supplierCreditUseRefused =>
+      'El saldo no se ha usado. Compruebe el importe e inténtelo de nuevo; un nuevo intento envía la misma solicitud.';
+
+  @override
+  String supplierCreditUseThenOwes(String amount) {
+    return 'Después quedan $amount por pagar de esta factura';
+  }
+
+  @override
+  String get supplierCreditUseTitle =>
+      'Pagar con el saldo a favor del proveedor';
+
+  @override
+  String supplierCreditUsedOwes(String amount, String supplier, String left) {
+    return '$amount saldados con un abono. $supplier todavía le debe $left.';
+  }
+
+  @override
+  String supplierCreditUsedUp(String amount, String supplier) {
+    return '$amount saldados con un abono. No queda nada de lo que $supplier le debía.';
   }
 
   @override

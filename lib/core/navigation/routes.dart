@@ -137,6 +137,15 @@ abstract final class Routes {
   /// The confirmed fee statements of the teacher who reads them.
   static const sessionMyFees = '/sessions/my-fees';
 
+  /// The reader's own time away, opened from Me; it needs no classes.
+  static const myAbsences = '/absences/mine';
+
+  /// The sessions an absence left without a teacher.
+  static const openSessions = '/absences/sessions';
+
+  /// One absence and the sessions it touches.
+  static const absenceOne = '/absences/:absenceId';
+
   /// The studio's customers at the desk: what each holds, their visits, their late cancellations and no-shows.
   static const sessionCustomers = '/sessions/customers';
   // #1247 — one place that answers "does anything need me?"
@@ -247,6 +256,7 @@ abstract final class Routes {
   /// #3636 -- the calendar's sessions board on [day].
   static String calendarSessionsOn(DateTime day) => '/calendar?day=${isoDay(day)}&board=sessions';
   static String sessionRosterOf(String sessionId) => '/sessions/roster/$sessionId';
+  static String absenceOf(String absenceId) => '/absences/${Uri.encodeComponent(absenceId)}';
   static String reservation(String id) => '/res/$id';
   static String setupStep(String id) => '/setup/step/$id';
   static String stockCycleCount(String taskId) => '/stock/cycle-counts/$taskId';

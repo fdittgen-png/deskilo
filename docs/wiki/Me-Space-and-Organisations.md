@@ -75,7 +75,7 @@ A business can list a public page with its presentation, opening hours, conditio
 
 From Ada's Me, the picture above becomes one list of her places (the organisation's houses, the practice and the studio), one calendar and money in EUR, GBP, USD and CHF. From Bruno's Me, it becomes the houses where he is a member and books desks, the classes he teaches at the practice, the bill he owes the Atelier and the two businesses he runs.
 
-**What a business you join can see:** your name and photo once you ask to join. Your WhatsApp number, your status and when you were last seen are shown only as you choose under **Who sees me**. Leaving a place ends your membership. Your bookings, invoices and messages stay with the business, and erasing your data is a separate step under Privacy.
+**What a business you join can see:** your name and photo once you ask to join. Your WhatsApp number, your status and when you were last seen are shown only as you choose under **Who sees me**. **Businesses that know me**, on the same page, lists every business of the installation that knows you, in what capacity, since when, and which parts of your profile reach it. Leaving a place ends your membership. Your bookings, invoices and messages stay with the business, and erasing your data is a separate step under Privacy.
 
 **Me has no feature switches.** A business switches its own modules on and off, but no business and no installation can switch off a person's Me functions. Each person hides what they do not use (calendar, shared meetings, calendar export, Discover, messages) in their own profile. Hidden functions leave the menu on every device and come back unchanged when shown again.
 

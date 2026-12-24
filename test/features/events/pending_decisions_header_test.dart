@@ -53,6 +53,27 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('beside a request for time away stands the way to the sessions concerned', (tester) async {
+    final asked = WorkspaceEvent(
+      id: 'e',
+      workspaceId: 'ws-1',
+      type: EventType.memberAbsence,
+      action: EventAction.submitted,
+      status: EventStatus.pending,
+      actorMemberId: 'member-2',
+      subjectMemberId: 'member-2',
+      payload: const {'absence_id': 'a-1'},
+      createdAt: kTestNow,
+    );
+    await pumpApp(
+      tester,
+      Scaffold(body: SingleChildScrollView(child: PendingDecisionsSection(pending: [asked]))),
+      overrides: standardTestOverrides(),
+    );
+    await tester.pump();
+    expect(find.byKey(const ValueKey('pending-absence-e')), findsOneWidget);
+  });
+
   testWidgets('a payment whose credit is in use is not rejected: the screen says '
       'which invoice uses it', (tester) async {
     final request = WorkspaceEvent(

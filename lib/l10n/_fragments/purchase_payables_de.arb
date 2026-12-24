@@ -4,7 +4,7 @@
   "@purchasesTabDocuments": {
     "description": "#2574 purchase payables"
   },
-  "purchasesToPayIntro": "Was der Space für genehmigte Einkäufe noch schuldet. Der Anspruch eines Mitglieds ist die Gutschrift, die sein genehmigter Beleg bereits gebucht hat; sie gilt als angewendet, sobald eine Rechnung sie enthält. Zahlungen und Verrechnungen folgen in einem späteren Schritt.",
+  "purchasesToPayIntro": "Was der Space für genehmigte Einkäufe noch schuldet. Der Anspruch eines Mitglieds ist die Gutschrift, die sein genehmigter Beleg bereits gebucht hat; sie gilt als angewendet, sobald eine Rechnung sie enthält.",
   "@purchasesToPayIntro": {
     "description": "#2574 purchase payables"
   },

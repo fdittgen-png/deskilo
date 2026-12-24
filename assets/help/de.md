@@ -399,6 +399,24 @@ Auf einem großen Bildschirm (ein Tablet quer oder ein Computer) stehen die Unte
 
 **Siehe auch:** [Ihre Spaces ordnen](help:user.me.organise)
 
+### Abwesenheit
+
+**Zielgruppe:** Mitglied
+
+**Schritte**
+
+1. Öffnen Sie in **Ich** den **Kalender** und tippen Sie oben auf **Abwesenheit**. Wer Kurse gibt, findet dasselbe in der Woche der Anwesenheitsseite.
+2. Tippen Sie auf **Abwesenheit anfragen**, wählen Sie die Tage oder den Vormittag oder Nachmittag eines Tages und einen Grund. Senden Sie die Anfrage.
+3. Wenn Sie jetzt nicht kommen können, tippen Sie auf **Melden, dass ich ab jetzt fehle**. Das gilt sofort und hat kein Ende, bis Sie auf **Ich bin zurück** tippen.
+4. Lesen Sie, wo jede Anfrage steht. **Länger wegbleiben** fragt weitere Tage an, **Zurückziehen** nimmt zurück, was noch nicht begonnen hat.
+
+**Gut zu wissen**
+
+- Eine Anfrage, die niemand beantwortet hat, ist nicht genehmigt. Die Seite sagt das.
+- Den Grund lesen nur Sie und wer entscheidet. Alle anderen, die planen, sehen das Wort „abwesend“.
+- Eine Abwesenheit ändert von selbst keinen Kurs. Wer plant, findet die Termine ohne Lehrkraft unter **Was Sie erledigen müssen** und öffnet dort die Liste.
+- Wer entscheidet, wird bei den Freigaben unter **Abwesenheit eines Mitglieds** festgelegt.
+
 ### Meine Honorare
 
 **Zielgruppe:** Mitglied
@@ -2197,19 +2215,23 @@ Sie möchten Punkt für Punkt entscheiden, wer Ihren Namen, Ihre Kurzbiografie, 
 
 **Siehe auch:** [Öffentliches Profil](help:user.privacy.public-profile) · [Wer meine Daten sehen kann](help:user.privacy.visibility)
 
-### Was ein Betrieb sieht, dem Sie beitreten
+### Sehen, welche Betriebe mich kennen
 
 **Zielgruppe:** Alle
 
-Sie möchten wissen, was ein Betrieb über Sie erfährt, wenn Sie den Beitritt anfragen, und sobald Sie Mitglied sind.
+Sie möchten wissen, welche Betriebe Sie kennen, in welcher Eigenschaft und seit wann, und welche Teile Ihres Profils sie erreichen.
 
 **Schritte**
 
 1. Öffnen Sie [Ich](app:/me?tab=me) und scrollen Sie zu **Datenschutz**.
-2. Tippen Sie auf **Was ein Betrieb sieht, dem Sie beitreten**.
+2. Gehen Sie zu **Betriebe, die mich kennen**. Jeder Betrieb steht dort einmal, mit dem, was Sie für ihn sind: **Mitglied**, **Beitritt angefragt**, **Fachkraft**, **Zugang zu Rechnungen** oder **Gast in einem Kurs**.
+3. Tippen Sie auf einen Betrieb. **Woher er Sie kennt** nennt die Tage jeder Eigenschaft, **Was ihn aus Ihrem Profil erreicht** die Teile, die er lesen kann.
 
 **Gut zu wissen**
 
+- Was beendet ist, bleibt in der Liste, mit dem Tag, an dem es endete. Hat der Betrieb keinen Tag festgehalten, sagt die Liste das.
+- Die Teile folgen Ihrer Wahl unter **Wer mich sieht**: Ändern Sie etwas, ändert sich die Liste mit.
+- Die Liste gilt für diese Installation. Eine Buchung, die Sie als Gast ohne Anmeldung gemacht haben, steht nicht darin, und andere Installationen, die Sie verbunden haben, antworten für sich selbst.
 - Wenn Sie den Beitritt anfragen, sieht der Betrieb Ihren Namen und Ihr Foto. Ihre E-Mail-Adresse wird mit der Anfrage nicht gezeigt.
 - Als Mitglied sehen alle im Bereich Ihren Namen und Ihr Foto. Ihre WhatsApp-Nummer, Ihr Status und wann Sie zuletzt da waren folgen Ihrer Wahl unter **Wer mich sieht**.
 - Die Administratoren, die Ihnen Rechnungen stellen oder das Mitgliederverzeichnis führen, sehen, was sie zum Abrechnen brauchen: Name, Firma, Adresse, Telefon, E-Mail, USt-IdNr., rechtliche Kennung und bevorzugte Sprache. Ihren Geburtstag sehen, wenn Sie ihn angegeben haben, nur die, die das Mitgliederverzeichnis führen.
@@ -2798,6 +2820,7 @@ Sie haben etwas für den Raum gekauft, oder ein Lieferant hat eine Rechnung gesc
    - **Ich habe selbst bezahlt**: Das Ausgabenformular öffnet sich. Nach der Genehmigung schuldet der Raum Ihnen den Betrag.
    - **Noch nicht bezahlt**: eine Lieferantenrechnung, die der Raum noch bezahlen muss.
    - **Der Raum hat schon bezahlt**: Erfassen Sie die Rechnung. Nach der Genehmigung erfassen Sie ihre Zahlung unter **Zu zahlen**.
+   - **Gutschrift eines Lieferanten**: Der Lieferant nimmt einen Teil einer Rechnung zurück. Siehe [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
 4. Füllen Sie das Formular aus, das sich öffnet, und speichern Sie es.
 
 **Gut zu wissen**
@@ -2831,10 +2854,43 @@ Ein Lieferant hat eine Rechnung geschickt, und der Raum soll sie schulden, mit d
 - Kann sonst niemand entscheiden, tun Sie es: Auf der Schaltfläche steht **Genehmigen (nur Sie können das)**. Wer eingeladen, aber noch nicht beigetreten ist, ein pausiertes Mitglied und ein Mitglied ohne Anmeldung zählen nicht. Die Entscheidung bleibt auf der Seite der Rechnung unter **Entschieden von der einzigen Person, die es konnte** und in den Ereignissen. Sobald eine zweite Person entscheiden kann, wartet Ihre nächste Rechnung auf sie.
 - Auf einer Testseite, die nie echt war, genehmigt und bezahlt der Inhaber die eigene Rechnung allein, auch wenn jemand anderes es könnte. Die Seite sagt, wer auf der echten Seite entscheiden würde: siehe [Wofür ein Testspace da ist](help:user.advanced.test-space).
 - **Sich selbst bis zu einem Betrag erlauben** auf einer wartenden Rechnung öffnet die Einstellung **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Darunter entscheiden Sie über eigene Rechnungen, Gutschriften und Erstattungen, wenn Sie das Recht haben. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen braucht immer eine andere Person, außer Sie sind die einzige.
-- Jeder Beleg zeigt seine Genehmigung, seine Begleichung (**Unbezahlt**, **Teilweise beglichen**, **Beglichen**, **Nichts geschuldet**) und seinen Buchhaltungsstand getrennt.
+- Ein Wort sagt, wo die Rechnung steht, auf ihrer Seite und in der Liste: siehe [Wo eine Lieferantenrechnung steht](help:user.money.purchases.bill-state).
+- Eine Rechnung, die mehr berechnet als die angenommene Ware, ist nach der Genehmigung **Gesperrt**. Berichtigt der Lieferant sie, tippen Sie auf ihrer Seite auf **Gutschrift erfassen**: siehe [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
 - Eine Rechnung zu erfassen braucht **Lieferantenrechnungen erfassen**. Über sie zu entscheiden braucht **Ausgaben genehmigen**.
 
 **Siehe auch:** [Was der Raum schuldet: Zu zahlen](help:user.money.purchases.to-pay) · [Lieferantensalden](help:user.money.suppliers.balance)
+
+### Wo eine Lieferantenrechnung steht
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie möchten auf einen Blick sehen, worauf eine Lieferantenrechnung wartet, und den nächsten Schritt tun.
+
+**Schritte**
+
+1. Öffnen Sie [Einkauf](app:/money/purchases) und tippen Sie auf **Einkäufe**. Die Spalte **Stand** sagt, wo jede Rechnung steht; auf dem Telefon steht es auf der Karte der Rechnung.
+2. Tippen Sie auf die Rechnung. Die erste Zeile ihrer Seite nennt denselben Stand, darunter den nächsten Schritt.
+3. Tun Sie, was der Stand verlangt, wie in der Tabelle.
+
+| Stand | Was er bedeutet | Was zu tun ist |
+|---|---|---|
+| **Entwurf** | Die Rechnung ist noch nicht eingereicht. | Tippen Sie auf **Bearbeiten**, um sie zu korrigieren, dann auf **Zur Genehmigung einreichen**. |
+| **Wartet auf Genehmigung** | Eine andere Person entscheidet. Die Seite nennt, wer es kann. | Wer es kann, tippt auf **Genehmigen** oder **Ablehnen**. |
+| **Gesperrt** | Die Rechnung weicht von der angenommenen Ware ab, und nichts wird bezahlt, bis Sie entscheiden. | Tippen Sie auf die Schaltfläche, die mit **Freigeben und** beginnt, und nennen Sie den Grund: Danach ist der ganze Betrag geschuldet. Oder tippen Sie auf **Gutschrift erfassen**. |
+| **Zu zahlen** | Sie lesen, was noch offen ist und wann es fällig ist. | Tippen Sie auf **Zahlung erfassen**. |
+| **Bezahlt** | Nichts ist mehr offen. Sie lesen den Tag der letzten Zahlung. | Nichts. |
+| **Durch Gutschrift ausgeglichen** | Nichts ist mehr offen, und eine Gutschrift hat den Rest ausgeglichen. | Nichts. Was der Lieferant Ihnen noch schuldet, kann seine nächste Rechnung bezahlen. |
+
+**Wenn der Lieferant Ihnen Geld schuldet.** Eine Gutschrift kann mehr zurücknehmen, als von ihrer Rechnung noch offen war. Die nächste Rechnung dieses Lieferanten im Stand **Zu zahlen** sagt es dann, zum Beispiel „Atelier Plume schuldet Ihnen 97,59 €“. Tippen Sie auf **Für diese Rechnung verwenden**, prüfen Sie den Betrag und bestätigen Sie. Die Seite sagt, was von der Rechnung danach noch offen ist und was der Lieferant Ihnen noch schuldet.
+
+**Gut zu wissen**
+
+- Nichts wird ausgeglichen, bevor Sie bestätigen, und Sie können auch nur einen Teil des Guthabens verwenden. Von mehreren Guthaben wird das älteste zuerst angeboten, eines nach dem anderen. Ein Guthaben bezahlt Rechnungen in seiner eigenen Währung.
+- Eine teilweise bezahlte Rechnung bleibt **Zu zahlen** und sagt, was noch offen ist.
+- Ein versehentlich verwendetes Guthaben nehmen Sie wie eine Zahlung zurück, mit **Stornieren**.
+- Eine Rechnung freizugeben braucht **Ausgaben genehmigen**, eine Gutschrift zu erfassen **Lieferantenrechnungen erfassen**, und zu zahlen oder ein Guthaben zu verwenden **Zahlungen an Mitglieder erfassen**.
+
+**Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills) · [Was der Raum schuldet: Zu zahlen](help:user.money.purchases.to-pay)
 
 ### Eine Lieferantenrechnung ausfüllen
 
@@ -2912,8 +2968,32 @@ Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekomme
 - Die Seite der Bestellung zeigt jeden Artikel einmal: was bestellt, erhalten, abgelehnt und im Lager ist, den Preis und die Summe vor MwSt. Tippen Sie auf die Menge im Lager, um zu sehen, wohin die Ware ging.
 - Ein Entwurf hat noch keine Nummer. Er nennt den Tag, an dem er begonnen wurde, seine Zeilen und seine Summe, damit Sie zwei Entwürfe unterscheiden.
 - Sobald Ware angenommen ist und keine Rechnung die Bestellung nennt, öffnet **Lieferantenrechnung erfassen** die Rechnung mit Lieferant und Bestellung.
+- Hat der Lieferant abgelehnte Ware berechnet? Sobald diese Rechnung genehmigt ist, zeigt die Bestellung **Gutschrift erfassen**: siehe [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
 
 **Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills)
+
+### Die Gutschrift eines Lieferanten erfassen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein Lieferant nimmt einen Teil einer Rechnung zurück, zum Beispiel für abgelehnte Ware, und der geschuldete Betrag soll wieder stimmen.
+
+**Schritte**
+
+1. Beginnen Sie dort, wo Sie sind. Tippen Sie auf der Seite einer gesperrten Rechnung, oder der Bestellung, deren abgelehnte Ware berechnet wurde, auf **Gutschrift erfassen**. Für jede andere genehmigte Rechnung tippen Sie in **Einkäufe** auf **Einkauf / Ausgabe hinzufügen**, wählen **Gutschrift eines Lieferanten**, dann unter **Lieferant** den Lieferanten und unter **Welche Rechnung berichtigt sie?** die Rechnung.
+2. Geben Sie die **Nummer der Gutschrift** ein und prüfen Sie das **Datum der Gutschrift**: Beides steht auf dem Papier.
+3. Vergleichen Sie **Was zurückgenommen wird** mit dem Papier. Ware, die berechnet, aber nicht angenommen wurde, ist schon eingetragen; jede andere Zeile beginnt bei nichts. Korrigieren Sie das Feld **Zurückgenommene Menge** oder, bei einer Zeile ohne Menge, das Feld **Zurückgenommener Betrag mit MwSt.**
+4. Lesen Sie die letzte Zeile. Sie sagt, was auf der Rechnung danach noch offen ist, oder was der Lieferant Ihnen danach schuldet.
+5. Tippen Sie auf **Speichern und anwenden**. Die Gutschrift zählt sofort, und ihre Seite öffnet sich. Um sie später anzuwenden, tippen Sie auf **Entwurf speichern**.
+
+**Gut zu wissen**
+
+- **Sie dürfen sie nicht selbst anwenden?** Dann gibt es nur **Entwurf speichern**, und das Formular sagt, wer sie anwenden kann. Diese Person öffnet den Entwurf in **Einkäufe** und tippt auf **Auf die Rechnung anwenden**. Erfassen braucht **Lieferantenrechnungen erfassen**, Anwenden braucht **Ausgaben genehmigen**.
+- **Eine gesperrte Rechnung** wird von selbst frei, sobald das, was sie noch berechnet, zur angenommenen Ware passt.
+- **Eine bezahlte Rechnung** bleibt bezahlt: Der Lieferant schuldet Ihnen, was die Gutschrift zurücknimmt. Kommt das Geld, wählen Sie bei dieser Bewegung die Gutschrift: siehe [Bankbewegungen zuordnen](help:user.money.bank.lines).
+- **Rechnung und Gutschriften nennen einander.** Die Rechnung führt sie unter **Gutschriften zu dieser Rechnung** auf, jede als **Angewendet**, **Noch nicht angewendet** oder **Zurückgezogen**; die Gutschrift nennt die Rechnung, die sie korrigiert. Tippen Sie darauf, um sie zu öffnen. Solange ein Entwurf schon alle abgelehnte Ware zurücknimmt, zeigt die Bestellung stattdessen **Entwurf der Gutschrift öffnen**.
+
+**Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills) · [Eine Lieferung erfassen](help:user.money.purchases.delivery)
 
 ### Die Kategorie einer Lieferantenrechnung
 
@@ -2948,14 +3028,14 @@ Sie möchten sehen, was der Raum noch schuldet, und erfassen, was bezahlt wurde.
 2. Lesen Sie **Lieferanten geschuldet** für genehmigte Rechnungen und **Den Mitgliedern geschuldet** für die Erstattungen genehmigter Belege.
 3. Tippen Sie in einer Zeile auf **Zahlung erfassen**. Geben Sie den **Gezahlter Betrag**, das Datum (**Bezahlt am**), die **Zahlungsart** und, wenn Sie möchten, eine **Referenz (optional)** ein.
 4. Für ein Mitglied, das dem Raum ebenfalls Geld schuldet, tippen Sie stattdessen auf **Mit einer Rechnung verrechnen**. Wählen Sie die **Rechnung**: Die Forderung begleicht diese offene Rechnung, statt ausgezahlt zu werden.
-5. Um eine Lieferantengutschrift anzuwenden, tippen Sie bei der Gutschrift auf **Auf die Rechnung anwenden**.
+5. Um eine Lieferantengutschrift anzuwenden, tippen Sie bei der Gutschrift auf **Auf die Rechnung anwenden**. Wie Sie eine eingeben: siehe [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
 
 **Gut zu wissen**
 
 - Erfassen Sie nur Geld, das tatsächlich gezahlt wurde. Die Zahlung wird von Ihnen gemeldet; die Bank bestätigt sie nicht.
 - Eine falsche Zahlung wird nie gelöscht. Tippen Sie auf **Stornieren** und nennen Sie den Grund. Eine Zahlung, die schon einer Rechnung zugeordnet ist, kann nicht storniert werden.
 - Eine Verrechnung lässt Umsatz und Umsatzsteuer der Rechnung unverändert; nur ihre Zahlung wird erklärt.
-- Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, die noch mindestens diesen Betrag schuldet. Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung wird nicht daran gemessen.
+- Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auch für eine gesperrte oder bezahlte, und nimmt nie mehr zurück, als die Rechnung berechnet hat. Was über den offenen Betrag hinausgeht, schuldet der Lieferant Ihnen: siehe [Wo eine Lieferantenrechnung steht](help:user.money.purchases.bill-state). Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung wird nicht daran gemessen.
 - In den Einstellungen des Raums bedeutet **Zahlungen, die eine zweite Person erfasst, ab (Währungseinheiten)**: Eine Zahlung ab diesem Betrag kann nicht von der Person erfasst werden, die die bezahlte Rechnung genehmigt hat. 0 schaltet die Regel aus. Kann nur die genehmigende Person Zahlungen erfassen, erfasst sie sie selbst, und das bleibt in den Ereignissen.
 - Eine Zahlung zu erfassen braucht **Zahlungen an Mitglieder erfassen**; eine Verrechnung braucht **Rechnungen ausstellen & Zahlungen zuordnen**.
 

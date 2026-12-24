@@ -11,6 +11,12 @@ String? noticeSessionIdOf(WorkspaceEvent event) =>
       _ => null,
     };
 
+/// The absence [event] asks for, or null when its payload names none.
+String? askedAbsenceIdOf(WorkspaceEvent event) => switch (event.payload['absence_id']) {
+  final String id when id.isNotEmpty => id,
+  _ => null,
+};
+
 /// Whether a called-off session's [event] says what paid for it comes back.
 bool noticePaidBackOf(WorkspaceEvent event) =>
     event.payload['paid_back'] == true;

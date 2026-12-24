@@ -73,6 +73,20 @@ final payablesProvider = FutureProvider.autoDispose
         ref.watch(purchaseRepositoryProvider).fetchPayables(workspaceId),
         (rows, keys) => [for (final r in rows) recordingPayable(r, keys)],
       ),
+      name: 'payablesProvider',
+    );
+
+/// What the suppliers owe the space for credit notes, as the server lists it: what is left first, the newest first. The
+/// suppliers are invented while the app is filmed.
+final supplierCreditsProvider = FutureProvider.autoDispose
+    .family<List<SupplierCredit>, String>(
+      (ref, workspaceId) => shownWithSuppliers(
+        ref,
+        workspaceId,
+        ref.watch(purchaseRepositoryProvider).fetchSupplierCredits(workspaceId),
+        (credits, keys) => [for (final c in credits) recordingSupplierCredit(c, keys)],
+      ),
+      name: 'supplierCreditsProvider',
     );
 
 /// #2573 — the sites, levels and offices a purchase line can name.

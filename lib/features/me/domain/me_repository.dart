@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'account_favorite.dart';
+import 'business_capacities.dart';
 import 'personal_export.dart';
 import 'personal_workspace_refs.dart';
 import 'public_person.dart';
@@ -25,6 +26,12 @@ abstract interface class MeRepository {
   /// my data on my personal home, with no workspace. A typed refusal is
   /// [PersonalExportRefused]; anything else is the transport's failure.
   Future<PersonalExport> exportMyPersonalData();
+
+  /// `my_business_capacities_v1()`: every business of my personal home that
+  /// knows me, in which capacity, and the parts of my profile that reach it,
+  /// in one answer. An answer of another shape is an error, never an empty
+  /// list.
+  Future<List<KnowingBusiness>> businessCapacities();
 
   /// `my_visibility_network_v1()` (#2558): the chosen spaces by network
   /// reference, and the home that holds them.

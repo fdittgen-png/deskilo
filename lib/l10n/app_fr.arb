@@ -47,6 +47,66 @@
       }
     }
   },
+  "absenceAlsoAsked": "Prolongation demandée jusqu’au {day} : pas encore de réponse",
+  "absenceAsk": "Demander une absence",
+  "absenceAskLead": "{business} décide. Rien ne change avant la réponse.",
+  "absenceAsked": "Votre demande est envoyée. Elle attend une réponse.",
+  "absenceAt": "Vos absences chez {business}",
+  "absenceAway": "absent",
+  "absenceBack": "Je suis de retour",
+  "absenceBackDone": "Bon retour. L’absence est terminée.",
+  "absenceBackLead": "L’absence se termine maintenant. Les cours confiés à quelqu’un d’autre lui restent.",
+  "absenceBooked": "{count, plural, =0{Personne d’inscrit} one{{count} personne inscrite} other{{count} personnes inscrites}}",
+  "absenceDayMissing": "Choisissez un jour qui ne précède pas le premier.",
+  "absenceDecideFirst": "Voir les séances concernées",
+  "absenceExtend": "Prolonger l’absence",
+  "absenceExtendLead": "La fin approuvée reste valable jusqu’à la réponse.",
+  "absenceExtendOpenLead": "Votre absence n’a pas encore de fin. Dites quand refaire le point.",
+  "absenceExtended": "C’est enregistré.",
+  "absenceKindHelper": "Seuls vous et la personne qui décide le lisez.",
+  "absenceKindLabel": "Motif",
+  "absenceKindLeave": "Congé",
+  "absenceKindMissing": "Choisissez un motif.",
+  "absenceKindOther": "Autre",
+  "absenceKindSick": "Maladie",
+  "absenceLost": "Aucune réponse. Renvoyez : rien n’est enregistré deux fois.",
+  "absenceMine": "Absences",
+  "absenceNoTeacher": "Il n’y a plus personne pour l’assurer.",
+  "absenceNone": "Vous n’avez demandé aucune absence.",
+  "absenceOpenNone": "Chaque séance a un professeur.",
+  "absenceOpenTitle": "Séances sans professeur",
+  "absenceOtherTeacher": "Un autre professeur est présent.",
+  "absencePartAfternoon": "Après-midi",
+  "absencePartDay": "Journée",
+  "absencePartMorning": "Matin",
+  "absencePeople": "Personnes inscrites",
+  "absencePersonAway": "{person} · absent",
+  "absencePlanner": "Remplacer, déplacer ou annuler",
+  "absenceReason": "Motif : {kind}",
+  "absenceReassign": "Confier à quelqu’un d’autre",
+  "absenceReport": "Signaler que je suis absent",
+  "absenceReportLead": "Vous êtes absent dès maintenant, jusqu’à votre retour. {business} le voit aussitôt.",
+  "absenceReportSend": "Signaler",
+  "absenceReported": "Votre absence est signalée.",
+  "absenceReviewOn": "Prochain point le {day}",
+  "absenceSend": "Envoyer la demande",
+  "absenceSessions": "Séances concernées",
+  "absenceSessionsLead": "Aucune ne change d’elle-même. Décidez pour chacune.",
+  "absenceSessionsNone": "Aucune séance n’est concernée.",
+  "absenceSince": "Depuis {when}",
+  "absenceSpoken": "{person}, {away} : {days}",
+  "absenceStateApproved": "Approuvée",
+  "absenceStateDeclined": "Refusée",
+  "absenceStateEnded": "Terminée",
+  "absenceStateInForce": "Signalée, sans fin connue",
+  "absenceStateRequested": "En attente d’une réponse",
+  "absenceStateUnanswered": "Sans réponse, donc sans effet",
+  "absenceStateWithdrawn": "Retirée",
+  "absenceUntilDay": "Jusqu’au",
+  "absenceWeek": "Qui est absent cette semaine",
+  "absenceWithdraw": "Retirer",
+  "absenceWithdrawLead": "Vous n’êtes plus absent ces jours-là.",
+  "absenceWithdrawn": "C’est retiré.",
   "accessKindNegotiations": "Négociations tarifaires",
   "accessKindProfile": "votre fiche",
   "@accessKindProfile": {
@@ -1019,6 +1079,7 @@
   "@attentionReviewSettlements": {
     "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review"
   },
+  "attentionSessionsWithoutTeacher": "{count, plural, one{{count} séance est sans professeur après une absence} other{{count} séances sont sans professeur après une absence}}",
   "attentionSetUp": "À configurer : {area}",
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
@@ -3994,6 +4055,13 @@
   "billServices": "Services consommés",
   "billServicesTotal": "Total des services",
   "billSettled": "Réglé",
+  "billStateColumn": "État",
+  "billStateHeldBecause": "diffère des marchandises acceptées ({expected} HT)",
+  "billStateLeft": "reste {amount}",
+  "billStatePaid": "Payée",
+  "billStatePaidOn": "Payée le {date}",
+  "billStateSettledByCredit": "Réglée par avoir",
+  "billStateSupplierOwes": "le fournisseur doit {amount}",
   "billSubscription": "Abonnement {pct}",
   "billSubscriptionMonth": "Abonnement {month} {pct}",
   "@billSubscriptionMonth": {
@@ -12185,7 +12253,7 @@
   },
   "guideHostNotOnScreen": "Ouvrez la page de l’étape, puis suivez les étapes précédentes pour afficher ce contrôle.",
   "guideHostOpenLabel": "Ouvrez « {label} ».",
-  "guideHostOpenRecord": "{kind, select, bill{Ouvrez la facture voulue.} booking{Ouvrez la réservation voulue.} conversation{Ouvrez la conversation voulue.} count{Ouvrez le comptage voulu.} customer{Ouvrez le client voulu.} engagement{Ouvrez la prestation voulue.} invoice{Ouvrez la facture voulue.} item{Ouvrez l’article voulu.} level{Ouvrez l’étage voulu.} member{Ouvrez le membre voulu.} movement{Ouvrez le mouvement voulu.} order{Ouvrez la commande voulue.} organisation{Ouvrez l’organisation voulue.} place{Ouvrez la place voulue.} plan{Ouvrez la formule voulue.} project{Ouvrez le projet voulu.} purchaseOrder{Ouvrez le bon de commande voulu.} quote{Ouvrez le devis voulu.} report{Ouvrez le rapport voulu.} request{Ouvrez la demande voulue.} session{Ouvrez la séance voulue.} step{Ouvrez l’étape voulue.} supplier{Ouvrez le fournisseur voulu.} till{Ouvrez la caisse voulue.} vatReturn{Ouvrez la déclaration de TVA voulue.} other{Ouvrez l’élément voulu.}}",
+  "guideHostOpenRecord": "{kind, select, absence{Ouvrez l’absence voulue.} bill{Ouvrez la facture voulue.} booking{Ouvrez la réservation voulue.} conversation{Ouvrez la conversation voulue.} count{Ouvrez le comptage voulu.} customer{Ouvrez le client voulu.} engagement{Ouvrez la prestation voulue.} invoice{Ouvrez la facture voulue.} item{Ouvrez l’article voulu.} level{Ouvrez l’étage voulu.} member{Ouvrez le membre voulu.} movement{Ouvrez le mouvement voulu.} order{Ouvrez la commande voulue.} organisation{Ouvrez l’organisation voulue.} place{Ouvrez la place voulue.} plan{Ouvrez la formule voulue.} project{Ouvrez le projet voulu.} purchaseOrder{Ouvrez le bon de commande voulu.} quote{Ouvrez le devis voulu.} report{Ouvrez le rapport voulu.} request{Ouvrez la demande voulue.} session{Ouvrez la séance voulue.} step{Ouvrez l’étape voulue.} supplier{Ouvrez le fournisseur voulu.} till{Ouvrez la caisse voulue.} vatReturn{Ouvrez la déclaration de TVA voulue.} other{Ouvrez l’élément voulu.}}",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -12251,7 +12319,7 @@
   "guideHostUncertain": "La réponse n'est pas arrivée. Vérifiez si l'action a eu lieu avant de réessayer.",
   "guideHostWaiting": "En attente du résultat…",
   "guidePageUnnamed": "une autre page",
-  "guideRecordKind": "{kind, select, bill{Facture} booking{Réservation} conversation{Conversation} count{Comptage} customer{Client} engagement{Prestation} invoice{Facture} item{Article} level{Étage} member{Membre} movement{Mouvement} order{Commande} organisation{Organisation} place{Place} plan{Formule} project{Projet} purchaseOrder{Bon de commande} quote{Devis} report{Rapport} request{Demande} session{Séance} step{Étape} supplier{Fournisseur} till{Caisse} vatReturn{Déclaration de TVA} other{Élément}}",
+  "guideRecordKind": "{kind, select, absence{Absence} bill{Facture} booking{Réservation} conversation{Conversation} count{Comptage} customer{Client} engagement{Prestation} invoice{Facture} item{Article} level{Étage} member{Membre} movement{Mouvement} order{Commande} organisation{Organisation} place{Place} plan{Formule} project{Projet} purchaseOrder{Bon de commande} quote{Devis} report{Rapport} request{Demande} session{Séance} step{Étape} supplier{Fournisseur} till{Caisse} vatReturn{Déclaration de TVA} other{Élément}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -17379,22 +17447,6 @@
   "meAccountInMeBody": "Photo, langue, thème et connexions sont à vous, dans chaque espace.",
   "meAddressSaveFailed": "Impossible d'enregistrer votre adresse. Veuillez réessayer.",
   "meAvatarMenu": "Votre compte",
-  "meBusinessSeesAdmins": "Ses administrateurs qui vous facturent ou tiennent le registre des membres : votre nom, votre société, votre adresse, votre téléphone, votre e-mail, votre numéro de TVA, votre identifiant légal et votre langue préférée, dont ils ont besoin pour vous facturer, et votre date d’anniversaire si vous l’avez indiquée, pour ceux qui tiennent le registre des membres.",
-  "@meBusinessSeesAdmins": {
-    "description": "#3594 what the administrators who invoice or keep the member records see"
-  },
-  "meBusinessSeesAsk": "Quand vous demandez à la rejoindre : votre nom et votre photo.",
-  "@meBusinessSeesAsk": {
-    "description": "#3594 what a business sees when the person asks to join"
-  },
-  "meBusinessSeesSpace": "Une fois membre, tout le monde sur place : votre nom et votre photo. Votre numéro WhatsApp, votre statut et votre dernière présence seulement selon vos choix dans Qui me voit.",
-  "@meBusinessSeesSpace": {
-    "description": "#3594 what the members of a space see"
-  },
-  "meBusinessSeesTitle": "Ce que voit une entreprise que vous rejoignez",
-  "@meBusinessSeesTitle": {
-    "description": "#3594 Me › Privacy: the card that says what a business a person joins can see"
-  },
   "meCalendarAllBusinesses": "Toutes les entreprises",
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
@@ -17558,6 +17610,156 @@
   "meJoinSpace": "Rejoindre avec un code",
   "meKeysSwitch": "Raccourcis à une touche",
   "meKeysSwitchDetail": "Sur cet appareil. Désactivés, seules les touches avec Ctrl (⌘ sur Mac) répondent, comme Ctrl+K.",
+  "meKnownAhead": "{capacity}, pas encore commencé",
+  "@meKnownAhead": {
+    "description": "In a row: a capacity that begins later",
+    "placeholders": {
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownAs": "À quel titre elle vous connaît",
+  "@meKnownAs": {
+    "description": "Detail heading: the capacities"
+  },
+  "meKnownBegins": "Commence le {since}",
+  "@meKnownBegins": {
+    "description": "A capacity still to begin",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownBilling": "Accès aux factures",
+  "@meKnownBilling": {
+    "description": "A capacity: reading the invoices made out to one of its customers"
+  },
+  "meKnownElsewhere": "Les autres installations que vous avez connectées répondent pour elles-mêmes : ce qu’une entreprise y sait de vous n’est pas connu ici.",
+  "@meKnownElsewhere": {
+    "description": "Shown when the person connected other installations"
+  },
+  "meKnownEnded": "Terminé le {until}",
+  "@meKnownEnded": {
+    "description": "A capacity that ended, without its first day",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEndedFrom": "À partir du {since}, terminé le {until}",
+  "@meKnownEndedFrom": {
+    "description": "A capacity that ended, with both days",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEndedNoDay": "Terminé ; le jour n’est pas enregistré",
+  "@meKnownEndedNoDay": {
+    "description": "A capacity that ended on a day the business did not record"
+  },
+  "meKnownGuest": "Invité d’un cours",
+  "@meKnownGuest": {
+    "description": "A capacity: a guest of one of its classes"
+  },
+  "meKnownGuests": "Une réservation faite en tant qu’invité sans vous connecter n’est pas dans cette liste.",
+  "@meKnownGuests": {
+    "description": "What the list leaves out: a booking made without an account"
+  },
+  "meKnownIntro": "Chaque entreprise de cette installation qui vous connaît, à quel titre, et les parties de votre profil qui lui parviennent.",
+  "@meKnownIntro": {
+    "description": "What the list shows"
+  },
+  "meKnownMember": "Membre",
+  "@meKnownMember": {
+    "description": "A capacity: a member of the business"
+  },
+  "meKnownNoDay": "Le premier jour n’est pas enregistré",
+  "@meKnownNoDay": {
+    "description": "A capacity that holds without a recorded first day"
+  },
+  "meKnownNoParts": "Aucune partie de votre profil ne lui parvient.",
+  "@meKnownNoParts": {
+    "description": "Detail: nothing of the profile reaches the business"
+  },
+  "meKnownNone": "Aucune entreprise de cette installation ne vous connaît encore.",
+  "@meKnownNone": {
+    "description": "The list is empty"
+  },
+  "meKnownOther": "Un autre titre",
+  "@meKnownOther": {
+    "description": "A capacity of a newer server"
+  },
+  "meKnownOtherPart": "Une partie que cette version de l’application ne sait pas nommer",
+  "@meKnownOtherPart": {
+    "description": "Detail: a part of the profile a newer server names"
+  },
+  "meKnownOver": "{capacity}, terminé",
+  "@meKnownOver": {
+    "description": "In a row: a capacity that ended",
+    "placeholders": {
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownParts": "Ce qui lui parvient de votre profil",
+  "@meKnownParts": {
+    "description": "Detail heading: the parts of the profile that reach the business"
+  },
+  "meKnownPractitioner": "Intervenant",
+  "@meKnownPractitioner": {
+    "description": "A capacity: somebody who gives sessions there"
+  },
+  "meKnownRequest": "Demande à rejoindre",
+  "@meKnownRequest": {
+    "description": "A capacity: a request to join the business"
+  },
+  "meKnownSince": "Depuis le {since}",
+  "@meKnownSince": {
+    "description": "A capacity that holds, with its first day",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownSinceUntil": "Depuis le {since}, jusqu’au {until}",
+  "@meKnownSinceUntil": {
+    "description": "A capacity that holds, with its first day and the day it ends",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownTerms": "Quand vous demandez à la rejoindre, une entreprise voit votre nom et votre photo. Une fois membre, ses administrateurs qui vous facturent ou tiennent le registre des membres voient aussi les données dont ils ont besoin : société, adresse, téléphone, e-mail, numéro de TVA, identifiant légal, langue préférée, et votre date d’anniversaire si vous l’avez indiquée.",
+  "@meKnownTerms": {
+    "description": "What a business sees of a request to join, and its administrators of a member"
+  },
+  "meKnownTitle": "Entreprises qui me connaissent",
+  "@meKnownTitle": {
+    "description": "Me, Who sees me: the title of the list of businesses that know the person"
+  },
+  "meKnownUntil": "Jusqu’au {until}",
+  "@meKnownUntil": {
+    "description": "A capacity that holds, with the day it ends",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
   "meLeaveAction": "Quitter ce lieu",
   "meLeaveBody": "Vous cessez d'être membre. Vos réservations, factures et messages restent chez l'entreprise. Pour effacer aussi vos données, passez par Confidentialité.",
   "meLeaveDone": "Vous avez quitté {name}.",
@@ -21533,6 +21735,7 @@
   "purchaseTaxNotApproved": "Le document n'est plus approuvé. Sa TVA n'a pas été enregistrée.",
   "purchaseTaxNotQualified": "TVA non qualifiée",
   "purchaseTaxState": "Indiquer la TVA déductible",
+  "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Non vérifié (classé avant les achats)",
   "purchasesAddBill": "Ajouter une facture fournisseur",
   "@purchasesAddBill": {
@@ -21567,7 +21770,6 @@
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
   },
-  "purchasesClaimHeldVariance": "Bloquée : diffère des marchandises acceptées ({expected} HT)",
   "purchasesClaimOpen": "Ouvert · {amount} restant",
   "@purchasesClaimOpen": {
     "description": "#2574 purchase payables",
@@ -21608,7 +21810,7 @@
       }
     }
   },
-  "purchasesCreditRefused": "Il n'a pas été appliqué. Un avoir s'applique à une facture approuvée du même fournisseur dont le reste dû est au moins égal, ou une autre personne doit l'appliquer.",
+  "purchasesCreditRefused": "Il n'a pas été appliqué. Un avoir s'applique à une facture approuvée du même fournisseur et reprend au plus ce qu'elle a facturé ; ou une autre personne doit l'appliquer.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
@@ -21895,11 +22097,13 @@
     "description": "#2574 supplier bills"
   },
   "purchasesReleaseAction": "Débloquer",
+  "purchasesReleaseOwe": "Débloquer et devoir {amount}",
   "purchasesReleaseReason": "Pourquoi elle peut être payée",
   "purchasesReleaseReasonNeeded": "Indiquez pourquoi la facture est débloquée",
   "purchasesReleaseRefused": "La facture n’a pas été débloquée",
   "purchasesReleaseSaved": "Débloquée : la facture peut être payée",
   "purchasesReleaseTitle": "Débloquer la facture bloquée",
+  "purchasesReleaseWhole": "Le montant entier de {amount} est alors dû au fournisseur.",
   "purchasesReleasedBecause": "Débloquée : {reason}",
   "purchasesReversalLine": "Annulation · {amount}",
   "@purchasesReversalLine": {
@@ -22013,7 +22217,7 @@
   "@purchasesTitle": {
     "description": "#2573 purchases"
   },
-  "purchasesToPayIntro": "Ce que l'espace doit encore pour les achats approuvés. La créance d'un membre est le crédit que son justificatif approuvé a déjà inscrit ; elle est appliquée dès qu'une facture le reprend. L'enregistrement des paiements et des compensations viendra plus tard.",
+  "purchasesToPayIntro": "Ce que l'espace doit encore pour les achats approuvés. La créance d'un membre est le crédit que son justificatif approuvé a déjà inscrit ; elle est appliquée dès qu'une facture le reprend.",
   "@purchasesToPayIntro": {
     "description": "#2574 purchase payables"
   },
@@ -22526,6 +22730,8 @@
   "refStatusPaid": "Payée",
   "refStatusRefunded": "Remboursée",
   "refTypeCreditNote": "Avoir",
+  "refusalAboveSupplierCredit": "C'est plus que ce que le fournisseur doit encore. Rien n'a été modifié. Fermez cette fenêtre et utilisez le montant que la facture affiche ensuite.",
+  "refusalAboveWhatIsOwed": "C'est plus que ce qu'il reste à payer. Rien n'a été modifié. Fermez cette fenêtre et utilisez le montant que la facture affiche ensuite.",
   "refusalAbsenceAsked": "D’autres jours sont déjà demandés. Attendez d’abord la réponse.",
   "refusalAbsenceAway": "Cette personne est absente à ce moment. Choisissez une autre heure ou une autre personne.",
   "refusalAbsenceBegun": "Cette absence a commencé. Terminez-la en signalant le retour.",
@@ -31420,6 +31626,49 @@
       }
     }
   },
+  "supplierCreditNoteAmount": "Montant repris, TVA comprise",
+  "supplierCreditNoteAtMost": "Au plus {most}",
+  "supplierCreditNoteBillOwes": "Il restera {amount} à payer sur la facture",
+  "supplierCreditNoteBillPick": "Quelle facture corrige-t-il ?",
+  "supplierCreditNoteBilled": "Sur la facture : {what}",
+  "supplierCreditNoteCorrects": "Corrige la facture {reference}",
+  "supplierCreditNoteDate": "Date de l'avoir",
+  "supplierCreditNoteDateBefore": "C'est avant la date de la facture, {date}.",
+  "supplierCreditNoteForBill": "Pour la facture {reference}",
+  "supplierCreditNoteHint": "Le fournisseur annule une partie d'une facture",
+  "supplierCreditNoteLines": "Ce qui est repris",
+  "supplierCreditNoteListed": "Avoirs de cette facture",
+  "supplierCreditNoteNoBills": "Aucune facture approuvée à corriger. Un avoir nomme toujours la facture qu'il corrige.",
+  "supplierCreditNoteNothing": "Rien n'est encore repris. Indiquez-le sur au moins une ligne.",
+  "supplierCreditNoteNothingLeft": "Déjà crédité",
+  "supplierCreditNoteNumber": "Numéro de l'avoir",
+  "supplierCreditNoteNumberMissing": "Saisissez le numéro imprimé sur l'avoir",
+  "supplierCreditNoteOpenBills": "Factures ouvertes et bloquées",
+  "supplierCreditNoteOpenDraft": "Ouvrir le brouillon de l'avoir",
+  "supplierCreditNoteOtherBill": "Choisir une autre facture",
+  "supplierCreditNotePaidBills": "Factures payées",
+  "supplierCreditNoteQuantity": "Quantité reprise",
+  "supplierCreditNoteRecord": "Enregistrer l'avoir",
+  "supplierCreditNoteRefused": "L'avoir n'a pas été enregistré. Vos saisies sont toujours là ; réessayez.",
+  "supplierCreditNoteSaveApply": "Enregistrer et imputer",
+  "supplierCreditNoteStateApplied": "Imputé",
+  "supplierCreditNoteStateWaiting": "Pas encore imputé",
+  "supplierCreditNoteStateWithdrawn": "Retiré",
+  "supplierCreditNoteSupplierOwes": "Le fournisseur vous devra {amount}",
+  "supplierCreditNoteTitle": "Avoir d'un fournisseur",
+  "supplierCreditNoteUnreadable": "Saisissez un nombre, par exemple 5",
+  "supplierCreditNoteWaits": "L'avoir est enregistré comme brouillon. Une autre personne qui approuve les dépenses doit l'imputer.",
+  "supplierCreditNoteWaitsWho": "L'avoir est enregistré comme brouillon. Peut l'imputer : {who}.",
+  "supplierCreditOffer": "{supplier} vous doit {amount}",
+  "supplierCreditUse": "L'utiliser pour cette facture",
+  "supplierCreditUseAmount": "Montant à utiliser",
+  "supplierCreditUseFrom": "De l'avoir {reference}",
+  "supplierCreditUseHint": "Le fournisseur vous doit {amount}. Ce que vous utilisez ici règle cette facture sans paiement.",
+  "supplierCreditUseRefused": "L'avoir n'a pas été utilisé. Vérifiez le montant et réessayez ; un nouvel essai envoie la même demande.",
+  "supplierCreditUseThenOwes": "Il reste ensuite {amount} à payer sur cette facture",
+  "supplierCreditUseTitle": "Payer avec l'avoir du fournisseur",
+  "supplierCreditUsedOwes": "{amount} réglés par avoir. {supplier} vous doit encore {left}.",
+  "supplierCreditUsedUp": "{amount} réglés par avoir. Il ne reste rien de ce que {supplier} vous devait.",
   "supplierFieldEdited": "Modifié par vous",
   "@supplierFieldEdited": {
     "description": "#2863 supplier lookup"

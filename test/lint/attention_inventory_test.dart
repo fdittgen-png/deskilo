@@ -80,6 +80,8 @@ final Map<String, _Row> _inventory = {
   'P3': _in('linkRequests'),
   // A pending late check-in is a decision on its event.
   'P4': _in('events'),
+  // The sessions nobody gives while the person who leads them is away.
+  'P5': _in('openSessions'),
   // Installation and assistant.
   'I1': _out(
     'while the schema is behind, the schema gate sends every route but the '

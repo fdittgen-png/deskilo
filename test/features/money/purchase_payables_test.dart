@@ -5,7 +5,9 @@
 // open and one applied to an invoice, the supplier group empty), and the
 // claim in the document's detail.
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
+import 'package:deskilo/features/money/presentation/widgets/purchase_payables.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchases_sheet.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
@@ -97,6 +99,19 @@ void main() {
     expect(o.remainingCents, 0);
     expect(o.appliedInvoice?.number, 'INV-2026-0001');
     expect(o.appliedInvoice?.totalCents, -6500);
+  });
+
+  test('a claim with nothing left is paid, a supplier\'s in the words of its bill', () {
+    final en = lookupAppLocalizations(const Locale('en'));
+    PurchaseObligation claim(CreditorKind kind, int left) => PurchaseObligation(
+      id: 'o', purchaseId: 'p', creditorKind: kind, creditorId: 'c', amountCents: 5000, currency: 'EUR',
+      appliedCents: 5000 - left, remainingCents: left,
+    );
+    expect(claimStatusLabel(en, claim(CreditorKind.member, 0), AppFormat.fallback), 'Paid');
+    expect(claimStatusLabel(en, claim(CreditorKind.supplier, 0), AppFormat.fallback), 'Paid');
+    expect(claimStatusLabel(en, claim(CreditorKind.supplier, 2000), AppFormat.fallback), allOf(startsWith('To pay'), contains('20.00 left')));
+    expect(en.purchasesToPayIntro, isNot(contains('later')));
+    expect(en.purchasesOwedSuppliers, 'Owed to suppliers');
   });
 
   test('an open claim has no invoice and keeps its amount remaining', () {

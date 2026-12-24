@@ -416,6 +416,25 @@ Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i 
 
 **Vedi anche:** [Tenere in ordine i propri spazi](#tenere-in-ordine-i-propri-spazi)
 
+<!-- anchor: user.sessions.absences -->
+### Assenze
+
+**Destinatari:** Membro
+
+**Passaggi**
+
+1. In **Io**, apra il **Calendario** e tocchi **Assenze** in alto. Chi tiene lezioni trova lo stesso nella settimana della pagina delle presenze.
+2. Tocchi **Chiedere un’assenza**, scelga i giorni, o la mattina o il pomeriggio di un giorno, e un motivo. Invii la richiesta.
+3. Se ora non può venire, tocchi **Segnalare che sono assente da ora**. Vale subito e non ha fine finché non tocca **Sono tornato**.
+4. Legga a che punto è ogni richiesta. **Prolungare l’assenza** chiede altri giorni, **Ritirare** annulla ciò che non è iniziato.
+
+**Da sapere**
+
+- Una richiesta senza risposta non è approvata. La pagina lo dice.
+- Il motivo lo leggono solo lei e chi decide. Le altre persone che pianificano vedono la parola «assente».
+- Un’assenza non cambia nessuna lezione da sola. Chi pianifica trova le sessioni senza insegnante tra ciò che lo attende e apre l’elenco da lì.
+- Chi decide si imposta nelle approvazioni, alla voce **Assenza di un membro**.
+
 <!-- anchor: user.sessions.my-fees -->
 ### I miei compensi
 
@@ -2292,19 +2311,23 @@ Vuole decidere, voce per voce, chi vede il suo nome, la sua biografia, i suoi re
 **Vedi anche:** [Profilo pubblico](#pubblicare-un-profilo-pubblico) · [Chi può vedere i miei dati](#privacy-chi-può-vedere-i-miei-dati)
 
 <!-- anchor: user.privacy.business-sees -->
-### Cosa vede un'attività a cui si unisce
+### Vedere quali attività mi conoscono
 
 **Destinatari:** Tutti
 
-Vuole sapere cosa apprende di lei un'attività quando chiede di unirsi e una volta socio.
+Vuole sapere quali attività la conoscono, a quale titolo e da quando, e quali parti del suo profilo arrivano loro.
 
 **Passaggi**
 
 1. Apra [Io](https://fdittgen-png.github.io/deskilo/#/me?tab=me) e scorra fino a **Privacy**.
-2. Tocchi **Cosa vede un'attività a cui si unisce**.
+2. Vada a **Attività che mi conoscono**. Ogni attività vi compare una volta, con ciò che lei è per essa: **Membro**, **Richiesta di adesione**, **Professionista**, **Accesso alle fatture** o **Ospite di un corso**.
+3. Tocchi un'attività. **Come la conosce** indica i giorni di ogni titolo, **Che cosa le arriva dal suo profilo** le parti che può leggere.
 
 **Da sapere**
 
+- Ciò che è terminato resta nell'elenco, con il giorno in cui è terminato. Se l'attività non ha registrato il giorno, l'elenco lo dice.
+- Le parti seguono le sue scelte in **Chi mi vede**: ne cambi una, e l'elenco cambia con essa.
+- L'elenco riguarda questa installazione. Una prenotazione fatta come ospite senza accedere non vi compare, e le altre installazioni che ha collegato rispondono per sé.
 - Quando chiede di unirsi, l'attività vede il suo nome e la sua foto. Il suo indirizzo e-mail non accompagna la richiesta.
 - Una volta socio, tutti nello spazio vedono il suo nome e la sua foto. Il suo numero WhatsApp, il suo stato e quando è stato presente l'ultima volta seguono le sue scelte in **Chi mi vede**.
 - Gli amministratori che le fatturano o tengono il registro dei soci vedono ciò che serve per fatturarle: nome, società, indirizzo, telefono, e-mail, partita IVA, identificativo legale e lingua preferita. Il suo compleanno, se lo ha indicato, lo vede solo chi tiene il registro dei soci.
@@ -2926,6 +2949,7 @@ Ha comprato qualcosa per lo spazio, o un fornitore ha mandato una fattura, e vuo
    - **Ho pagato io**: si apre il modulo della spesa. Una volta approvata, lo spazio Le deve l'importo.
    - **Non ancora pagato**: una fattura fornitore che lo spazio deve ancora pagare.
    - **Lo spazio ha già pagato**: registri la fattura. Una volta approvata, registri il suo pagamento da **Da pagare**.
+   - **Nota di credito di un fornitore**: il fornitore storna una parte di una fattura. Veda [Registrare la nota di credito di un fornitore](#registrare-la-nota-di-credito-di-un-fornitore).
 4. Compili il modulo che si apre e lo salvi.
 
 **Da sapere**
@@ -2960,10 +2984,44 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 - Se nessun altro può decidere, decide Lei: il pulsante dice **Approva (Lei è l'unica persona che può farlo)**. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. La decisione resta nella pagina della fattura, sotto **Deciso dall'unica persona che poteva**, e negli eventi. Appena una seconda persona può decidere, la Sua prossima fattura la aspetta.
 - Su un lato di prova che non è mai stato reale, il proprietario approva e paga da solo la propria fattura, anche se un'altra persona potrebbe farlo. La pagina dice chi deciderebbe sul lato reale: veda [A che cosa serve uno spazio di prova](#a-che-cosa-serve-uno-spazio-di-prova).
 - **Consentirselo fino a un importo**, su una fattura in attesa, apre l'impostazione **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Al di sotto Lei decide sulle proprie fatture, note di credito e rimborsi, se ne ha il diritto. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona, a meno che Lei sia l'unica.
-- Ogni documento mostra separatamente la sua approvazione, il suo saldo (**Non pagato**, **Saldato in parte**, **Saldato**, **Nulla di dovuto**) e il suo stato contabile.
+- Una parola dice a che punto è la fattura, sulla sua pagina e nella lista: veda [A che punto è una fattura fornitore](#a-che-punto-è-una-fattura-fornitore).
+- Una fattura che addebita più della merce accettata è **In sospeso** una volta approvata. Quando il fornitore la corregge, tocchi **Registra la nota di credito** nella sua pagina: veda [Registrare la nota di credito di un fornitore](#registrare-la-nota-di-credito-di-un-fornitore).
 - Registrare una fattura richiede **Registrare le fatture dei fornitori**. Deciderla richiede **Approvare le spese**.
 
 **Vedi anche:** [Ciò che lo spazio deve: Da pagare](#ciò-che-lo-spazio-deve-da-pagare) · [Saldi dei fornitori](#saldi-dei-fornitori)
+
+<!-- anchor: user.money.purchases.bill-state -->
+### A che punto è una fattura fornitore
+
+**Destinatari:** Amministratore · Proprietario
+
+Vuole vedere a colpo d'occhio che cosa attende una fattura fornitore e fare il passo successivo.
+
+**Passaggi**
+
+1. Apra [Acquisti](https://fdittgen-png.github.io/deskilo/#/money/purchases) e tocchi **Acquisti**. La colonna **Stato** dice a che punto è ogni fattura; su un telefono lo stato è sulla scheda della fattura.
+2. Tocchi la fattura. La prima riga della sua pagina dice lo stesso stato, con il passo successivo sotto.
+3. Faccia ciò che lo stato richiede, come indica la tabella.
+
+| Stato | Che cosa significa | Che cosa fare |
+|---|---|---|
+| **Bozza** | La fattura non è ancora stata inviata. | Tocchi **Modifica** per correggerla, poi **Invia all'approvazione**. |
+| **In attesa di approvazione** | Decide un'altra persona. La pagina nomina chi può. | Chi può tocca **Approva** o **Rifiuta**. |
+| **In sospeso** | La fattura differisce dalla merce accettata, e nulla viene pagato finché Lei non decide. | Tocchi il pulsante che inizia con **Sbloccare e dovere** e indichi il motivo: è poi dovuto l'intero importo. Oppure tocchi **Registra la nota di credito**. |
+| **Da pagare** | Legge quanto resta e quando scade. | Tocchi **Registra pagamento**. |
+| **Pagata** | Non resta nulla. Legge il giorno dell'ultimo pagamento. | Nulla. |
+| **Saldata con nota di credito** | Non resta nulla, e una nota di credito ha saldato il resto. | Nulla. Ciò che il fornitore Le deve ancora può pagare la sua prossima fattura. |
+
+**Quando il fornitore Le deve denaro.** Una nota di credito può riprendere più di quanto restava della sua fattura. La prossima fattura di quel fornitore nello stato **Da pagare** lo dice, per esempio «Atelier Plume Le deve 97,59 €». Tocchi **Usarlo per questa fattura**, controlli l'importo e confermi. La pagina dice quanto resta poi da pagare e quanto il fornitore Le deve ancora.
+
+**Da sapere**
+
+- Nulla viene saldato prima della Sua conferma, e può usare anche solo una parte del credito. Di più crediti viene proposto prima il più vecchio, uno alla volta. Un credito paga fatture nella propria valuta.
+- Una fattura pagata in parte resta **Da pagare** e dice quanto resta.
+- Un credito usato per errore si riprende come un pagamento, con **Storna**.
+- Sbloccare una fattura richiede **Approvare le spese**, registrare una nota di credito **Registrare le fatture dei fornitori**, e pagare o usare un credito **Registrare i pagamenti ai soci**.
+
+**Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](#una-fattura-fornitore-dalla-registrazione-allapprovazione) · [Ciò che lo spazio deve: Da pagare](#ciò-che-lo-spazio-deve-da-pagare)
 
 <!-- anchor: user.money.purchases.bill-form -->
 ### Compilare una fattura fornitore
@@ -3044,8 +3102,33 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 - La pagina dell’ordine mostra ogni articolo una volta: quanto è ordinato, ricevuto, rifiutato e a magazzino, il prezzo e il totale senza IVA. Tocchi la quantità a magazzino per vedere dove è andata la merce.
 - Una bozza non ha ancora un numero. Indica il giorno in cui è stata iniziata, le righe e il totale, per distinguere due bozze.
 - Quando della merce è stata accettata e nessuna fattura nomina l’ordine, **Registrare la fattura del fornitore** apre la fattura con il fornitore e l’ordine scelti.
+- Il fornitore ha fatturato merce rifiutata? Una volta approvata quella fattura, l’ordine mostra **Registra la nota di credito**: veda [Registrare la nota di credito di un fornitore](#registrare-la-nota-di-credito-di-un-fornitore).
 
 **Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](#una-fattura-fornitore-dalla-registrazione-allapprovazione)
+
+<!-- anchor: user.money.purchases.credit-note -->
+### Registrare la nota di credito di un fornitore
+
+**Destinatari:** Amministratore · Proprietario
+
+Un fornitore storna una parte di una fattura, per esempio per merce che Lei ha rifiutato, e Lei vuole che il dovuto sia di nuovo giusto.
+
+**Passaggi**
+
+1. Cominci da dove si trova. Nella pagina di una fattura bloccata, o dell'ordine la cui merce rifiutata è stata fatturata, tocchi **Registra la nota di credito**. Per ogni altra fattura approvata, tocchi **Aggiungi acquisto / spesa** in **Acquisti**, scelga **Nota di credito di un fornitore**, poi il **Fornitore** e la fattura sotto **Quale fattura corregge?**.
+2. Inserisca il **Numero della nota di credito** e controlli la **Data della nota di credito**: entrambi sono sul documento.
+3. Confronti **Che cosa viene stornato** con il documento. La merce fatturata ma non accettata è già compilata; ogni altra riga parte da niente. Corregga la **Quantità stornata** oppure, su una riga senza quantità, l'**Importo stornato, IVA inclusa**.
+4. Legga l'ultima riga. Dice quanto resterà da pagare sulla fattura, o quanto il fornitore Le dovrà.
+5. Tocchi **Salva e applica**. La nota di credito conta subito e si apre la sua pagina. Per applicarla più tardi, tocchi **Salva bozza**.
+
+**Da sapere**
+
+- **Non può applicarla Lei?** Allora c'è solo **Salva bozza**, e il modulo dice chi può applicarla. Quella persona apre la bozza in **Acquisti** e tocca **Applica alla sua fattura**. Registrarla richiede **Registrare le fatture dei fornitori**, applicarla richiede **Approvare le spese**.
+- **Una fattura bloccata** si sblocca da sola appena ciò che addebita ancora corrisponde alla merce accettata.
+- **Una fattura pagata** resta pagata: il fornitore Le deve ciò che la nota di credito storna. Quando arriva il denaro, scelga la nota di credito su quel movimento: veda [Assegnare i movimenti bancari](#assegnare-i-movimenti-bancari).
+- **La fattura e le sue note di credito si nominano a vicenda.** La fattura le elenca sotto **Note di credito di questa fattura**, ciascuna come **Applicata**, **Non ancora applicata** o **Ritirata**; la nota di credito nomina la fattura che corregge. Ne tocchi una per aprirla. Finché una bozza storna già tutta la merce rifiutata, l'ordine mostra invece **Apri la bozza della nota di credito**.
+
+**Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](#una-fattura-fornitore-dalla-registrazione-allapprovazione) · [Registrare una consegna](#registrare-una-consegna)
 
 <!-- anchor: user.money.purchases.category -->
 ### La categoria di una fattura fornitore
@@ -3082,14 +3165,14 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 2. Legga **Dovuto ai fornitori** per le fatture approvate e **Dovuto ai soci** per i rimborsi delle ricevute approvate.
 3. Tocchi **Registra pagamento** su una riga. Inserisca l'**Importo pagato**, la data (**Pagato il**), il **Metodo** e, se vuole, un **Riferimento (facoltativo)**.
 4. Per un socio che deve anche denaro allo spazio, tocchi invece **Compensa con una fattura**. Scelga la **Fattura**: il credito salda quella fattura aperta invece di essere pagato.
-5. Per applicare una nota di credito del fornitore, tocchi **Applica alla sua fattura** sulla nota di credito.
+5. Per applicare una nota di credito del fornitore, tocchi **Applica alla sua fattura** sulla nota di credito. Per inserirne una, veda [Registrare la nota di credito di un fornitore](#registrare-la-nota-di-credito-di-un-fornitore).
 
 **Da sapere**
 
 - Registri solo il denaro effettivamente pagato. Il pagamento è dichiarato da Lei; la banca non lo conferma.
 - Un pagamento errato non viene mai cancellato. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato.
 - Una compensazione mantiene le vendite e l'IVA della fattura; ne spiega solo il pagamento.
-- Una nota di credito si applica a una fattura approvata dello stesso fornitore che deve ancora almeno quell'importo. La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.
+- Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche in sospeso o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore: veda [A che punto è una fattura fornitore](#a-che-punto-è-una-fattura-fornitore). La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.
 - Nelle impostazioni dello spazio, **Pagamenti registrati da una seconda persona a partire da (unità monetarie)** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
 - Registrare un pagamento richiede **Registrare i pagamenti ai soci**; una compensazione richiede **Emettere fatture e riconciliare pagamenti**.
 

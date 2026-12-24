@@ -1,0 +1,12 @@
+{
+  "purchaseTitleNumber": "{kind} {number}",
+  "billStateColumn": "Stand",
+  "billStateHeldBecause": "weicht von der angenommenen Ware ab ({expected} ohne MwSt.)",
+  "billStateLeft": "noch {amount}",
+  "billStatePaid": "Bezahlt",
+  "billStatePaidOn": "Bezahlt am {date}",
+  "billStateSettledByCredit": "Durch Gutschrift ausgeglichen",
+  "billStateSupplierOwes": "der Lieferant schuldet {amount}",
+  "purchasesReleaseOwe": "Freigeben und {amount} schulden",
+  "purchasesReleaseWhole": "Danach ist der ganze Betrag von {amount} dem Lieferanten geschuldet."
+}

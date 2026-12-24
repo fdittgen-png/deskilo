@@ -89,6 +89,302 @@
       }
     }
   },
+  "absenceAlsoAsked": "Also asked for, until {day}: not answered yet",
+  "@absenceAlsoAsked": {
+    "description": "more days asked for beside the approved end",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceAsk": "Ask for time away",
+  "@absenceAsk": {
+    "description": "button and title: ask for time away"
+  },
+  "absenceAskLead": "{business} decides. Until there is an answer, nothing changes.",
+  "@absenceAskLead": {
+    "description": "what asking does",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceAsked": "Your request was sent. It waits for an answer.",
+  "@absenceAsked": {
+    "description": "after the request was sent"
+  },
+  "absenceAt": "Your time away at {business}",
+  "@absenceAt": {
+    "description": "whose business the person is away from",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceAway": "away",
+  "@absenceAway": {
+    "description": "the one word for a person who is not available"
+  },
+  "absenceBack": "I am back",
+  "@absenceBack": {
+    "description": "button and title: the person is back"
+  },
+  "absenceBackDone": "Welcome back. The absence is over.",
+  "@absenceBackDone": {
+    "description": "after returning"
+  },
+  "absenceBackLead": "The absence ends now. Classes given to somebody else stay with them.",
+  "@absenceBackLead": {
+    "description": "what returning does"
+  },
+  "absenceBooked": "{count, plural, =0{Nobody booked} one{1 person booked} other{{count} people booked}}",
+  "@absenceBooked": {
+    "description": "how many people are booked",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "absenceDayMissing": "Choose a day that is not before the first.",
+  "@absenceDayMissing": {
+    "description": "a date is missing or before the first"
+  },
+  "absenceDecideFirst": "See the sessions concerned",
+  "@absenceDecideFirst": {
+    "description": "whoever decides opens the sessions before the answer"
+  },
+  "absenceExtend": "Stay away longer",
+  "@absenceExtend": {
+    "description": "button and title: more days"
+  },
+  "absenceExtendLead": "The approved end stays as it is until there is an answer.",
+  "@absenceExtendLead": {
+    "description": "what asking for more days does"
+  },
+  "absenceExtendOpenLead": "Your absence has no end yet. Say when to look at it again.",
+  "@absenceExtendOpenLead": {
+    "description": "a reported absence: only the day somebody looks again moves"
+  },
+  "absenceExtended": "It is saved.",
+  "@absenceExtended": {
+    "description": "after more days were asked for, or the next look was moved"
+  },
+  "absenceKindHelper": "Only you and whoever decides read it.",
+  "@absenceKindHelper": {
+    "description": "who reads the reason"
+  },
+  "absenceKindLabel": "Reason",
+  "@absenceKindLabel": {
+    "description": "the choice of the reason"
+  },
+  "absenceKindLeave": "Leave",
+  "@absenceKindLeave": {
+    "description": "a reason"
+  },
+  "absenceKindMissing": "Choose a reason.",
+  "@absenceKindMissing": {
+    "description": "no reason chosen"
+  },
+  "absenceKindOther": "Other",
+  "@absenceKindOther": {
+    "description": "a reason"
+  },
+  "absenceKindSick": "Sick",
+  "@absenceKindSick": {
+    "description": "a reason"
+  },
+  "absenceLost": "No answer came. Send it again: it is never saved twice.",
+  "@absenceLost": {
+    "description": "the answer did not arrive"
+  },
+  "absenceMine": "Time away",
+  "@absenceMine": {
+    "description": "Heading of a person's own absences"
+  },
+  "absenceNoTeacher": "Nobody is left to teach it.",
+  "@absenceNoTeacher": {
+    "description": "nobody is left to teach"
+  },
+  "absenceNone": "You have not asked for time away.",
+  "@absenceNone": {
+    "description": "no absence to show"
+  },
+  "absenceOpenNone": "Every session has a teacher.",
+  "@absenceOpenNone": {
+    "description": "the list is empty"
+  },
+  "absenceOpenTitle": "Sessions without a teacher",
+  "@absenceOpenTitle": {
+    "description": "page title: the sessions without a teacher"
+  },
+  "absenceOtherTeacher": "Another teacher is there.",
+  "@absenceOtherTeacher": {
+    "description": "another teacher remains"
+  },
+  "absencePartAfternoon": "Afternoon",
+  "@absencePartAfternoon": {
+    "description": "how much of the day"
+  },
+  "absencePartDay": "Whole day",
+  "@absencePartDay": {
+    "description": "how much of the day"
+  },
+  "absencePartMorning": "Morning",
+  "@absencePartMorning": {
+    "description": "how much of the day"
+  },
+  "absencePeople": "People booked",
+  "@absencePeople": {
+    "description": "opens the people of a session, where an appointment is moved or called off"
+  },
+  "absencePersonAway": "{person} · away",
+  "@absencePersonAway": {
+    "description": "who is away, in the list of sessions without a teacher",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "absencePlanner": "Replace, move or call off",
+  "@absencePlanner": {
+    "description": "opens the planner on the day of a class"
+  },
+  "absenceReason": "Reason: {kind}",
+  "@absenceReason": {
+    "description": "the reason, to the person and to whoever decides",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceReassign": "Give to somebody else",
+  "@absenceReassign": {
+    "description": "an act on an appointment"
+  },
+  "absenceReport": "Report that I am away now",
+  "@absenceReport": {
+    "description": "button and title: report an urgent absence"
+  },
+  "absenceReportLead": "You are away from now on, until you say that you are back. {business} sees it at once.",
+  "@absenceReportLead": {
+    "description": "what reporting does",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceReportSend": "Report it",
+  "@absenceReportSend": {
+    "description": "reports the absence"
+  },
+  "absenceReported": "Your absence is reported.",
+  "@absenceReported": {
+    "description": "after the report"
+  },
+  "absenceReviewOn": "Next look on {day}",
+  "@absenceReviewOn": {
+    "description": "the day of the next look",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceSend": "Send the request",
+  "@absenceSend": {
+    "description": "sends the request"
+  },
+  "absenceSessions": "Sessions concerned",
+  "@absenceSessions": {
+    "description": "heading of the sessions an absence touches"
+  },
+  "absenceSessionsLead": "None of them changes by itself. Decide for each one.",
+  "@absenceSessionsLead": {
+    "description": "an absence changes no session"
+  },
+  "absenceSessionsNone": "No session is concerned.",
+  "@absenceSessionsNone": {
+    "description": "no session is touched"
+  },
+  "absenceSince": "Since {when}",
+  "@absenceSince": {
+    "description": "an absence without an end",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceSpoken": "{person}, {away}: {days}",
+  "@absenceSpoken": {
+    "description": "the days of a person, to a screen reader",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "away": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "absenceStateApproved": "Approved",
+  "@absenceStateApproved": {
+    "description": "where a request stands"
+  },
+  "absenceStateDeclined": "Declined",
+  "@absenceStateDeclined": {
+    "description": "where a request stands"
+  },
+  "absenceStateEnded": "Over",
+  "@absenceStateEnded": {
+    "description": "an absence that is over"
+  },
+  "absenceStateInForce": "Reported, no end yet",
+  "@absenceStateInForce": {
+    "description": "reported and running"
+  },
+  "absenceStateRequested": "Waiting for an answer",
+  "@absenceStateRequested": {
+    "description": "where a request stands"
+  },
+  "absenceStateUnanswered": "Not answered, so it does not stand",
+  "@absenceStateUnanswered": {
+    "description": "nobody answered in time"
+  },
+  "absenceStateWithdrawn": "Withdrawn",
+  "@absenceStateWithdrawn": {
+    "description": "where a request stands"
+  },
+  "absenceUntilDay": "Until",
+  "@absenceUntilDay": {
+    "description": "a date field: the new last day, or the day of the next look"
+  },
+  "absenceWeek": "Who is away this week",
+  "@absenceWeek": {
+    "description": "heading of the people away in a week"
+  },
+  "absenceWithdraw": "Withdraw",
+  "@absenceWithdraw": {
+    "description": "button and title: take the request back"
+  },
+  "absenceWithdrawLead": "You are no longer away on these days.",
+  "@absenceWithdrawLead": {
+    "description": "what withdrawing does"
+  },
+  "absenceWithdrawn": "It is withdrawn.",
+  "@absenceWithdrawn": {
+    "description": "after withdrawing"
+  },
   "accessKindNegotiations": "Price negotiations",
   "@accessKindNegotiations": {
     "description": "Shown as a title in access sheet (calendar), and 1 other place."
@@ -2823,6 +3119,15 @@
   "attentionReviewSettlements": "{count, plural, one{Look at 1 settlement report kept for review} other{Look at {count} settlement reports kept for review}}",
   "@attentionReviewSettlements": {
     "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionSessionsWithoutTeacher": "{count, plural, one{1 session has no teacher after an absence} other{{count} sessions have no teacher after an absence}}",
+  "@attentionSessionsWithoutTeacher": {
+    "description": "What needs you: one entry for all of them",
     "placeholders": {
       "count": {
         "type": "int"
@@ -9127,6 +9432,54 @@
   "billSettled": "Settled",
   "@billSettled": {
     "description": "Footer state when the period balance is zero or positive"
+  },
+  "billStateColumn": "State",
+  "@billStateColumn": {
+    "description": "The column of the purchases list that says where a bill stands"
+  },
+  "billStateHeldBecause": "differs from the goods accepted ({expected} before VAT)",
+  "@billStateHeldBecause": {
+    "description": "Why a bill is on hold, after the word On hold; the amount arrives formatted",
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "billStateLeft": "{amount} left",
+  "@billStateLeft": {
+    "description": "What is left of a partly paid bill; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billStatePaid": "Paid",
+  "@billStatePaid": {
+    "description": "The state of a paid supplier bill"
+  },
+  "billStatePaidOn": "Paid on {date}",
+  "@billStatePaidOn": {
+    "description": "The state of a paid supplier bill with the day of its last payment; the date arrives formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "billStateSettledByCredit": "Settled by credit",
+  "@billStateSettledByCredit": {
+    "description": "The state of a supplier bill whose rest a credit note took"
+  },
+  "billStateSupplierOwes": "the supplier owes {amount}",
+  "@billStateSupplierOwes": {
+    "description": "What the supplier owes after a credit note took more than was left, after the state; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "billSubscription": "Subscription {pct}",
   "@billSubscription": {
@@ -28622,7 +28975,7 @@
       }
     }
   },
-  "guideHostOpenRecord": "Open the {kind, select, bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.",
+  "guideHostOpenRecord": "Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -28773,7 +29126,7 @@
   "@guidePageUnnamed": {
     "description": "Said of a page whose own title is not known to a guide, as in: Open: another page"
   },
-  "guideRecordKind": "{kind, select, bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}",
+  "guideRecordKind": "{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -40362,22 +40715,6 @@
   "@meAvatarMenu": {
     "description": "The person's avatar in the Me dock and header, which opens the menu with the account, my data and help (#4921)."
   },
-  "meBusinessSeesAdmins": "Its administrators who invoice you or keep its member records: your name, company, address, phone, e-mail, VAT number, legal id and preferred language, which they need to invoice you, and your birthday if you gave it, for those who keep the member records.",
-  "@meBusinessSeesAdmins": {
-    "description": "#3594 what the administrators who invoice or keep the member records see"
-  },
-  "meBusinessSeesAsk": "When you ask to join: your name and photo.",
-  "@meBusinessSeesAsk": {
-    "description": "#3594 what a business sees when the person asks to join"
-  },
-  "meBusinessSeesSpace": "Once you are a member, everyone there: your name and photo. Your WhatsApp number, your status and when you were last seen only as you choose under Who sees me.",
-  "@meBusinessSeesSpace": {
-    "description": "#3594 what the members of a space see"
-  },
-  "meBusinessSeesTitle": "What a business you join can see",
-  "@meBusinessSeesTitle": {
-    "description": "#3594 Me › Privacy: the card that says what a business a person joins can see"
-  },
   "meCalendarAllBusinesses": "All businesses",
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
@@ -40938,6 +41275,156 @@
   "meKeysSwitchDetail": "On this device. Off, only keys with Ctrl (⌘ on a Mac) answer, such as Ctrl+K.",
   "@meKeysSwitchDetail": {
     "description": "#4921 under the single-key switch: it is this device's, and what still answers when off"
+  },
+  "meKnownAhead": "{capacity}, not begun yet",
+  "@meKnownAhead": {
+    "description": "In a row: a capacity that begins later",
+    "placeholders": {
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownAs": "How it knows you",
+  "@meKnownAs": {
+    "description": "Detail heading: the capacities"
+  },
+  "meKnownBegins": "Begins on {since}",
+  "@meKnownBegins": {
+    "description": "A capacity still to begin",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownBilling": "Invoice access",
+  "@meKnownBilling": {
+    "description": "A capacity: reading the invoices made out to one of its customers"
+  },
+  "meKnownElsewhere": "The other installations you connected answer for themselves: what a business there knows of you is not known here.",
+  "@meKnownElsewhere": {
+    "description": "Shown when the person connected other installations"
+  },
+  "meKnownEnded": "Ended on {until}",
+  "@meKnownEnded": {
+    "description": "A capacity that ended, without its first day",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEndedFrom": "From {since}, ended on {until}",
+  "@meKnownEndedFrom": {
+    "description": "A capacity that ended, with both days",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEndedNoDay": "Ended; the day is not recorded",
+  "@meKnownEndedNoDay": {
+    "description": "A capacity that ended on a day the business did not record"
+  },
+  "meKnownGuest": "Class guest",
+  "@meKnownGuest": {
+    "description": "A capacity: a guest of one of its classes"
+  },
+  "meKnownGuests": "A booking you made as a guest without signing in is not in this list.",
+  "@meKnownGuests": {
+    "description": "What the list leaves out: a booking made without an account"
+  },
+  "meKnownIntro": "Each business of this installation that knows you, in what capacity, and which parts of your profile reach it.",
+  "@meKnownIntro": {
+    "description": "What the list shows"
+  },
+  "meKnownMember": "Member",
+  "@meKnownMember": {
+    "description": "A capacity: a member of the business"
+  },
+  "meKnownNoDay": "The first day is not recorded",
+  "@meKnownNoDay": {
+    "description": "A capacity that holds without a recorded first day"
+  },
+  "meKnownNoParts": "No part of your profile reaches it.",
+  "@meKnownNoParts": {
+    "description": "Detail: nothing of the profile reaches the business"
+  },
+  "meKnownNone": "No business of this installation knows you yet.",
+  "@meKnownNone": {
+    "description": "The list is empty"
+  },
+  "meKnownOther": "Another capacity",
+  "@meKnownOther": {
+    "description": "A capacity of a newer server"
+  },
+  "meKnownOtherPart": "A part this version of the app has no name for",
+  "@meKnownOtherPart": {
+    "description": "Detail: a part of the profile a newer server names"
+  },
+  "meKnownOver": "{capacity}, ended",
+  "@meKnownOver": {
+    "description": "In a row: a capacity that ended",
+    "placeholders": {
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownParts": "What reaches it from your profile",
+  "@meKnownParts": {
+    "description": "Detail heading: the parts of the profile that reach the business"
+  },
+  "meKnownPractitioner": "Practitioner",
+  "@meKnownPractitioner": {
+    "description": "A capacity: somebody who gives sessions there"
+  },
+  "meKnownRequest": "Asked to join",
+  "@meKnownRequest": {
+    "description": "A capacity: a request to join the business"
+  },
+  "meKnownSince": "Since {since}",
+  "@meKnownSince": {
+    "description": "A capacity that holds, with its first day",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownSinceUntil": "Since {since}, until {until}",
+  "@meKnownSinceUntil": {
+    "description": "A capacity that holds, with its first day and the day it ends",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownTerms": "When you ask to join, a business sees your name and photo. Once you are a member, its administrators who invoice you or keep its member records also see the details they need: company, address, phone, e-mail, VAT number, legal id, preferred language, and your birthday if you gave it.",
+  "@meKnownTerms": {
+    "description": "What a business sees of a request to join, and its administrators of a member"
+  },
+  "meKnownTitle": "Businesses that know me",
+  "@meKnownTitle": {
+    "description": "Me, Who sees me: the title of the list of businesses that know the person"
+  },
+  "meKnownUntil": "Until {until}",
+  "@meKnownUntil": {
+    "description": "A capacity that holds, with the day it ends",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
   },
   "meLeaveAction": "Leave this place",
   "@meLeaveAction": {
@@ -52449,6 +52936,18 @@
   "@purchaseTaxState": {
     "description": "Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxState"
   },
+  "purchaseTitleNumber": "{kind} {number}",
+  "@purchaseTitleNumber": {
+    "description": "The title of a purchase document: what it is and its number; the number arrives as the reference the supplier gave it",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseUnverified": "Unverified (filed before purchases)",
   "@purchaseUnverified": {
     "description": "#2577 the three status chips of a purchase document"
@@ -52485,15 +52984,6 @@
   "purchasesClaimHeld": "On hold",
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
-  },
-  "purchasesClaimHeldVariance": "Held: differs from the goods accepted ({expected} before VAT)",
-  "@purchasesClaimHeldVariance": {
-    "description": "#4968 purchase controls",
-    "placeholders": {
-      "expected": {
-        "type": "String"
-      }
-    }
   },
   "purchasesClaimOpen": "Open · {amount} remaining",
   "@purchasesClaimOpen": {
@@ -52541,7 +53031,7 @@
       }
     }
   },
-  "purchasesCreditRefused": "It was not applied. A credit note goes to an approved bill of the same supplier that still owes at least that much, or another person has to apply it.",
+  "purchasesCreditRefused": "It was not applied. A credit note goes to an approved bill of the same supplier and takes back at most what that bill charged; or another person has to apply it.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
@@ -52924,6 +53414,15 @@
   "@purchasesReleaseAction": {
     "description": "#4968 purchase controls"
   },
+  "purchasesReleaseOwe": "Release and owe {amount}",
+  "@purchasesReleaseOwe": {
+    "description": "The button that releases a held bill, with what is then owed; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "purchasesReleaseReason": "Why it may be paid",
   "@purchasesReleaseReason": {
     "description": "#4968 purchase controls"
@@ -52943,6 +53442,15 @@
   "purchasesReleaseTitle": "Release the held bill",
   "@purchasesReleaseTitle": {
     "description": "#4968 purchase controls"
+  },
+  "purchasesReleaseWhole": "The whole amount of {amount} is then owed to the supplier.",
+  "@purchasesReleaseWhole": {
+    "description": "What releasing a held bill means, in the dialog; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "purchasesReleasedBecause": "Released: {reason}",
   "@purchasesReleasedBecause": {
@@ -53071,7 +53579,7 @@
   "@purchasesTitle": {
     "description": "#2573 purchases"
   },
-  "purchasesToPayIntro": "What the space still owes for approved purchases. A member's claim is the credit their approved receipt already booked; it is applied once an invoice carries it. Recording payments and offsets comes in a later step.",
+  "purchasesToPayIntro": "What the space still owes for approved purchases. A member's claim is the credit their approved receipt already booked; it is applied once an invoice carries it.",
   "@purchasesToPayIntro": {
     "description": "#2574 purchase payables"
   },
@@ -54411,6 +54919,14 @@
   "refTypeCreditNote": "Credit note",
   "@refTypeCreditNote": {
     "description": "Shown as the label in note record choices (workspace)."
+  },
+  "refusalAboveSupplierCredit": "This is more than the supplier owes by now. Nothing was changed. Close this and use the amount the bill then shows.",
+  "@refusalAboveSupplierCredit": {
+    "description": "The server refuses to use more than what is left of a supplier's credit"
+  },
+  "refusalAboveWhatIsOwed": "This is more than what is left to pay by now. Nothing was changed. Close this and use the amount the bill then shows.",
+  "@refusalAboveWhatIsOwed": {
+    "description": "The server refuses a payment or a credit above what is left to pay"
   },
   "refusalAbsenceAsked": "More days are already asked for. Wait for the answer first.",
   "@refusalAbsenceAsked": {
@@ -74683,6 +75199,260 @@
   "@supplierContactsTitle": {
     "description": "#4518 supplier contacts: supplierContactsTitle",
     "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteAmount": "Amount taken back, with VAT",
+  "@supplierCreditNoteAmount": {
+    "description": "Field of a line of a credit note that has no quantity."
+  },
+  "supplierCreditNoteAtMost": "At most {most}",
+  "@supplierCreditNoteAtMost": {
+    "description": "Refuses more than what is left of a line of the bill.",
+    "placeholders": {
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteBillOwes": "The bill then owes {amount}",
+  "@supplierCreditNoteBillOwes": {
+    "description": "Under the total of a credit note for an unpaid bill; the amount arrives formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteBillPick": "Which bill does it correct?",
+  "@supplierCreditNoteBillPick": {
+    "description": "Heading over the bills a credit note can name."
+  },
+  "supplierCreditNoteBilled": "On the bill: {what}",
+  "@supplierCreditNoteBilled": {
+    "description": "Quantity and amount the bill charges for a line.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteCorrects": "Corrects bill {reference}",
+  "@supplierCreditNoteCorrects": {
+    "description": "On a credit note: the bill it names; leads to that bill.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteDate": "Date of the credit note",
+  "@supplierCreditNoteDate": {
+    "description": "Field for the date printed on the credit note."
+  },
+  "supplierCreditNoteDateBefore": "This is before the date of the bill, {date}.",
+  "@supplierCreditNoteDateBefore": {
+    "description": "Said under the date of a credit note that is earlier than its bill; it may be saved all the same.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteForBill": "For bill {reference}",
+  "@supplierCreditNoteForBill": {
+    "description": "The bill a credit note corrects.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteHint": "The supplier takes back part of a bill",
+  "@supplierCreditNoteHint": {
+    "description": "Under the entry of a supplier's credit note in Add purchase."
+  },
+  "supplierCreditNoteLines": "What is taken back",
+  "@supplierCreditNoteLines": {
+    "description": "Heading over the lines of a credit note."
+  },
+  "supplierCreditNoteListed": "Credit notes of this bill",
+  "@supplierCreditNoteListed": {
+    "description": "Heading on a bill, above the credit notes that name it."
+  },
+  "supplierCreditNoteNoBills": "No approved bill to correct. A credit note always names the bill it corrects.",
+  "@supplierCreditNoteNoBills": {
+    "description": "Said in the form of a credit note when there is no bill to choose."
+  },
+  "supplierCreditNoteNothing": "Nothing is taken back yet. Enter it on at least one line.",
+  "@supplierCreditNoteNothing": {
+    "description": "Refuses a credit note whose lines are all at zero."
+  },
+  "supplierCreditNoteNothingLeft": "Already credited",
+  "@supplierCreditNoteNothingLeft": {
+    "description": "In place of the field of a line that earlier credit notes took back whole."
+  },
+  "supplierCreditNoteNumber": "Number of the credit note",
+  "@supplierCreditNoteNumber": {
+    "description": "Field for the number printed on the credit note."
+  },
+  "supplierCreditNoteNumberMissing": "Enter the number printed on the credit note",
+  "@supplierCreditNoteNumberMissing": {
+    "description": "Under the empty number field of a credit note."
+  },
+  "supplierCreditNoteOpenBills": "Open and held bills",
+  "@supplierCreditNoteOpenBills": {
+    "description": "Heading over the unpaid bills a credit note can name."
+  },
+  "supplierCreditNoteOpenDraft": "Open the draft credit note",
+  "@supplierCreditNoteOpenDraft": {
+    "description": "Button on an order whose rejected goods a draft credit note already takes back."
+  },
+  "supplierCreditNoteOtherBill": "Choose another bill",
+  "@supplierCreditNoteOtherBill": {
+    "description": "Button beside the chosen bill."
+  },
+  "supplierCreditNotePaidBills": "Paid bills",
+  "@supplierCreditNotePaidBills": {
+    "description": "Heading over the paid bills a credit note can name."
+  },
+  "supplierCreditNoteQuantity": "Quantity taken back",
+  "@supplierCreditNoteQuantity": {
+    "description": "Field of one line of a credit note."
+  },
+  "supplierCreditNoteRecord": "Record the credit note",
+  "@supplierCreditNoteRecord": {
+    "description": "Button on a supplier's bill and on an order whose rejected goods were billed."
+  },
+  "supplierCreditNoteRefused": "The credit note was not saved. Your entries are still here; try again.",
+  "@supplierCreditNoteRefused": {
+    "description": "A credit note was refused by the server; the form stays open."
+  },
+  "supplierCreditNoteSaveApply": "Save and apply",
+  "@supplierCreditNoteSaveApply": {
+    "description": "Button: saves the credit note and sets it against its bill."
+  },
+  "supplierCreditNoteStateApplied": "Applied",
+  "@supplierCreditNoteStateApplied": {
+    "description": "State of a credit note listed on its bill: set against it."
+  },
+  "supplierCreditNoteStateWaiting": "Not applied yet",
+  "@supplierCreditNoteStateWaiting": {
+    "description": "State of a credit note listed on its bill: only a draft."
+  },
+  "supplierCreditNoteStateWithdrawn": "Withdrawn",
+  "@supplierCreditNoteStateWithdrawn": {
+    "description": "State of a credit note listed on its bill: given up."
+  },
+  "supplierCreditNoteSupplierOwes": "The supplier then owes you {amount}",
+  "@supplierCreditNoteSupplierOwes": {
+    "description": "Under the total of a credit note that goes beyond what the bill still owes; the amount arrives formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteTitle": "Credit note of a supplier",
+  "@supplierCreditNoteTitle": {
+    "description": "Title of the form that records a supplier's credit note, and its entry in Add purchase."
+  },
+  "supplierCreditNoteUnreadable": "Enter a number, for example 5",
+  "@supplierCreditNoteUnreadable": {
+    "description": "Refuses a quantity that cannot be read."
+  },
+  "supplierCreditNoteWaits": "It is saved as a draft. Another person who approves expenses has to apply it.",
+  "@supplierCreditNoteWaits": {
+    "description": "As supplierCreditNoteWaitsWho, when nobody can be named."
+  },
+  "supplierCreditNoteWaitsWho": "It is saved as a draft. {who} can apply it.",
+  "@supplierCreditNoteWaitsWho": {
+    "description": "Under the credit note form of a person who may not apply it; who names the people who can.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditOffer": "{supplier} owes you {amount}",
+  "@supplierCreditOffer": {
+    "description": "On a supplier bill to pay: what the supplier owes the business from a credit note; the amount arrives formatted",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditUse": "Use it for this bill",
+  "@supplierCreditUse": {
+    "description": "The button that pays a supplier bill with what the supplier owes"
+  },
+  "supplierCreditUseAmount": "Amount to use",
+  "@supplierCreditUseAmount": {
+    "description": "The field for the amount of the supplier's credit to use"
+  },
+  "supplierCreditUseFrom": "From credit note {reference}",
+  "@supplierCreditUseFrom": {
+    "description": "Which credit note of the supplier the credit comes from, by the supplier's number",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditUseHint": "The supplier owes you {amount}. What you use here settles this bill without a payment.",
+  "@supplierCreditUseHint": {
+    "description": "What using a supplier's credit means, in the dialog; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditUseRefused": "The credit was not used. Check the amount and try again; a retry sends the same request.",
+  "@supplierCreditUseRefused": {
+    "description": "The supplier's credit could not be used for the bill"
+  },
+  "supplierCreditUseThenOwes": "This bill then owes {amount}",
+  "@supplierCreditUseThenOwes": {
+    "description": "What is left of the bill once the typed amount is used; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditUseTitle": "Pay with the supplier's credit",
+  "@supplierCreditUseTitle": {
+    "description": "The title of the dialog that pays a supplier bill with what the supplier owes"
+  },
+  "supplierCreditUsedOwes": "{amount} settled by credit. {supplier} still owes you {left}.",
+  "@supplierCreditUsedOwes": {
+    "description": "Said once a supplier's credit settled a part or all of a bill and something is left of it; the amounts arrive formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "supplier": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditUsedUp": "{amount} settled by credit. Nothing is left of what {supplier} owed you.",
+  "@supplierCreditUsedUp": {
+    "description": "Said once a supplier's credit settled a part or all of a bill and nothing is left of it; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
       "supplier": {
         "type": "String"
       }

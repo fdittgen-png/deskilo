@@ -153,9 +153,9 @@ tapped just before the command, which the ring points at while the step waits. A
 guide with neither is written as schema 3; a file that states 4 and has neither
 is read all the same.
 
-What the player shows, its pane, its circle and its ring, comes from
-`packages/deskilo_task_guide_ui`; the app places it and gives it its words
-(`presentation/guide_host/`).
+What the player shows, its pane, its circle and its ring, and the layer that
+places them come from `packages/deskilo_task_guide_ui`; the app gives the layer
+its words, its pages, its router and its session (`presentation/guide_host/`).
 
 The player compares the pattern with the page on top. While a record of the kind
 is open, "Show me" stays on it, and another page of the same record opens for
@@ -246,8 +246,13 @@ Back, Resume, Stop).
 
 ## The generic layer (#2142)
 
-On every screen that is neither protected nor the recorder's own,
-`presentation/ui_capture.dart` notes, while a recording is live:
+On every screen that is neither protected nor the recorder's own, the app notes
+the steps below while a recording is live. How they are read off the screen is in
+`packages/deskilo_task_guide_ui` (`ControlCapture`); `presentation/ui_capture.dart`
+gives it the app's names, words, actions, recorder and log, and reports commands and
+windows to it from the app's one observer. The bar with pause, resume and stop is
+the package's `RecordingBar`; whether it is there, and which page is protected,
+`presentation/widgets/recording_indicator.dart` decides.
 
 | Step | Named by | Never |
 |---|---|---|

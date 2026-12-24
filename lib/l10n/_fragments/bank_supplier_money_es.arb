@@ -1,8 +1,8 @@
 {
   "@@locale": "es",
-  "bankSupplierRefund": "Reembolso de {supplier}, nota de crédito {number}",
+  "bankSupplierRefund": "Reembolso de {supplier}, abono {number}",
   "bankSupplierRefundTitle": "¿Le devuelve dinero un proveedor?",
-  "bankSupplierRefundBody": "Un proveedor debe dinero a la empresa por una nota de crédito. Si usted concilia el movimiento, salda lo que debe el proveedor; no se registra ningún gasto ni IVA.",
+  "bankSupplierRefundBody": "Un proveedor debe dinero a la empresa por un abono. Si usted concilia el movimiento, salda lo que debe el proveedor; no se registra ningún gasto ni IVA.",
   "bankSupplierRefundUndo": "Deshacer el reembolso",
   "bankUndoSupplierRefundBody": "El movimiento vuelve a estar abierto y el proveedor vuelve a deber el importe. La anulación queda registrada.",
   "bankOutBillHeld": "{number}, {amount}, está retenida: {reason}",
@@ -10,6 +10,6 @@
   "bankOutBillDraft": "{number}, {amount}, todavía es un borrador",
   "bankOutHoldVariance": "difiere de la mercancía aceptada",
   "bankOutHoldOther": "el motivo figura en la factura",
-  "refusalSupplierCreditUsedUp": "No queda nada de esta nota de crédito: una factura u otro movimiento la ha utilizado entretanto. No se cambió nada.",
-  "refusalSupplierRefundClosedPeriod": "Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con la nota de crédito. No se cambió nada; solo el propietario puede reabrir el periodo."
+  "refusalSupplierCreditUsedUp": "No queda nada de este abono: una factura u otro movimiento lo ha utilizado entretanto. No se cambió nada.",
+  "refusalSupplierRefundClosedPeriod": "Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con el abono. No se cambió nada; solo el propietario puede reabrir el periodo."
 }

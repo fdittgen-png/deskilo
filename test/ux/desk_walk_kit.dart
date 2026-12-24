@@ -45,6 +45,7 @@ import 'package:deskilo/features/money/domain/fee_band.dart';
 import 'package:deskilo/features/money/domain/guest_pass.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
+import 'package:deskilo/features/money/domain/purchase_status.dart' show BillState;
 import 'package:deskilo/features/money/domain/recorded_payments.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
@@ -511,7 +512,7 @@ Future<void> openWalkPage(
 }
 
 /// A row of the purchases table (purchases_desk.dart), by its shape.
-typedef _PurchaseRow = ({PurchaseSummary doc, String supplier, int? open});
+typedef _PurchaseRow = ({PurchaseSummary doc, String supplier, int? open, BillState state});
 /// One closed quarter, and the file handed out for it.
 class _OneQuarter implements BookPeriodRepository {
   @override

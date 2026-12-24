@@ -399,6 +399,24 @@ On a wide screen (a tablet on its side or a computer), the businesses and the gr
 
 **See also:** [Keep your spaces in order](help:user.me.organise)
 
+### Time away
+
+**Audience:** Member
+
+**Steps**
+
+1. In **Me**, open the **Calendar** and tap **Time away** at the top. Whoever gives classes finds the same in the week of the attendance page.
+2. Tap **Ask for time away**, choose the days, or the morning or afternoon of one day, and a reason. Send it.
+3. If you cannot come now, tap **Report that I am away now**. It counts at once and has no end until you tap **I am back**.
+4. Read where each request stands. **Stay away longer** asks for more days, **Withdraw** takes back what has not begun.
+
+**Good to know**
+
+- A request nobody answered is not approved. The page says so.
+- Only you and whoever decides read the reason. Everybody else who plans sees the word “away”.
+- An absence changes no class by itself. Whoever plans finds the sessions without a teacher under **What needs you** and opens the list from there.
+- Who decides is set in the approvals, under **Absence of a member**.
+
 ### My fees
 
 **Audience:** Member
@@ -2197,19 +2215,23 @@ You want to decide, one item at a time, who sees your name, bio, contact details
 
 **See also:** [Public profile](help:user.privacy.public-profile) · [Who can see my data](help:user.privacy.visibility)
 
-### What a business you join can see
+### See which businesses know me
 
 **Audience:** Everyone
 
-You want to know what a business learns about you when you ask to join it, and once you are a member.
+You want to know which businesses know you, in what capacity and since when, and which parts of your profile reach them.
 
 **Steps**
 
 1. Open [Me](app:/me?tab=me) and scroll to **Privacy**.
-2. Tap **What a business you join can see**.
+2. Go to **Businesses that know me**. Each business stands there once, with what you are to it: **Member**, **Asked to join**, **Practitioner**, **Invoice access** or **Class guest**.
+3. Tap a business. **How it knows you** gives the days of each capacity, **What reaches it from your profile** the parts it can read.
 
 **Good to know**
 
+- Something that ended stays in the list, with the day it ended. If the business did not record a day, the list says so.
+- The parts follow your choices in **Who sees me**: change one, and the list changes with it.
+- The list is about this installation. A booking you made as a guest without signing in is not in it, and other installations you connected answer for themselves.
 - When you ask to join, the business sees your name and photo. Your e-mail address is not shown with a request.
 - Once you are a member, everyone in the space sees your name and photo. Your WhatsApp number, your status and when you were last seen follow your choices in **Who sees me**.
 - The administrators who invoice you or keep the member records see the details they need to invoice you: name, company, address, phone, e-mail, VAT number, legal id and preferred language. Your birthday, if you gave it, is seen only by those who keep the member records.
@@ -2798,6 +2820,7 @@ You bought something for the space, or a supplier sent a bill, and you want to r
    - **I paid personally**: the expense form opens. Once approved, the space owes it to you.
    - **Not paid yet**: a supplier bill the space still has to pay.
    - **The space already paid**: capture the bill. Once it is approved, record its payment from **To pay**.
+   - **Credit note of a supplier**: the supplier takes back part of a bill. See [Record a supplier's credit note](help:user.money.purchases.credit-note).
 4. Fill in the form that opens and save it.
 
 **Good to know**
@@ -2831,10 +2854,43 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 - If nobody else can decide, you do: the button says **Approve (you are the only one who can)**. Somebody who was invited but has not joined, a paused member and a member without a login do not count. The decision is kept on the page of the bill, under **Decided by the only person who could**, and under **Events**. As soon as a second person can decide, the next bill of yours waits for them.
 - On a test side that was never live, the owner approves and pays their own bill alone, even when somebody else could. The page says who would decide on the live side: see [What a test space is for](help:user.advanced.test-space).
 - **Allow yourself up to an amount** on a waiting bill opens the setting **Amount below which one person may decide their own bills and reimbursements (currency units)**. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.
-- Each document shows its approval, its settlement (**Unpaid**, **Partly settled**, **Settled**, **Nothing owed**) and its accounting state apart.
+- One word says where the bill stands, on its page and in the list: see [Where a supplier bill stands](help:user.money.purchases.bill-state).
+- A bill that charges more than the goods you accepted is **On hold** once it is approved. When the supplier corrects it, tap **Record the credit note** on its page: see [Record a supplier's credit note](help:user.money.purchases.credit-note).
 - Capturing a bill needs **Capture supplier bills**. Deciding one needs **Approve expenses**.
 
 **See also:** [What the space owes: To pay](help:user.money.purchases.to-pay) · [Supplier balances](help:user.money.suppliers.balance)
+
+### Where a supplier bill stands
+
+**Audience:** Administrator · Owner
+
+You want to see at a glance what a supplier bill waits for, and take the next step.
+
+**Steps**
+
+1. Open [Purchases](app:/money/purchases) and tap **Purchases**. The column **State** says where each bill stands; on a phone the state is on the bill's card.
+2. Tap the bill. The first line of its page says the same state, with the next step under it.
+3. Do what the state asks for, as the table says.
+
+| State | What it means | What to do |
+|---|---|---|
+| **Draft** | The bill is not sent yet. | Tap **Edit** to correct it, then **Send for approval**. |
+| **Awaiting approval** | Another person decides. The page names who can. | Whoever can taps **Approve** or **Reject**. |
+| **On hold** | The bill differs from the goods accepted, and nothing is paid until you decide. | Tap the button that starts with **Release and owe** and give the reason: the whole amount is then owed. Or tap **Record the credit note**. |
+| **To pay** | You read what is left and when it is due. | Tap **Record payment**. |
+| **Paid** | Nothing is left. You read the day of the last payment. | Nothing. |
+| **Settled by credit** | Nothing is left, and a credit note took the last of it. | Nothing. What the supplier still owes you can pay their next bill. |
+
+**When the supplier owes you money.** A credit note can take back more than was left of its bill. The next bill of that supplier **To pay** then says it, for example "Atelier Plume owes you €97.59". Tap **Use it for this bill**, check the amount and confirm. The page says what the bill then owes, and what the supplier still owes you.
+
+**Good to know**
+
+- Nothing is settled before you confirm, and you can use a part of the credit only. Of several credits the oldest is offered first, one at a time. A credit pays bills in its own currency.
+- A partly paid bill stays **To pay** and says what is left.
+- A credit used by mistake is taken back like a payment, with **Reverse**.
+- Releasing a bill needs **Approve expenses**, recording a credit note **Capture supplier bills**, and paying or using a credit **Record payments to members**.
+
+**See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills) · [What the space owes: To pay](help:user.money.purchases.to-pay)
 
 ### Fill in a supplier bill
 
@@ -2912,8 +2968,32 @@ The goods of an order have come and you want to say what arrived, and have it in
 - The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT. Tap the quantity in stock to see where the goods went.
 - A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
 - Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
+- Did the supplier bill goods you rejected? Once that bill is approved, the order shows **Record the credit note**: see [Record a supplier's credit note](help:user.money.purchases.credit-note).
 
 **See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills)
+
+### Record a supplier's credit note
+
+**Audience:** Administrator · Owner
+
+A supplier takes back part of a bill, for example goods you rejected, and you want what is owed to be right again.
+
+**Steps**
+
+1. Start where you are. On the page of a bill on hold, or of the order whose rejected goods were billed, tap **Record the credit note**. For any other approved bill, tap **Add purchase / expense** in **Purchases**, choose **Credit note of a supplier**, then the **Supplier** and the bill under **Which bill does it correct?**.
+2. Enter the **Number of the credit note** and check the **Date of the credit note**: both stand on the paper.
+3. Compare **What is taken back** with the paper. Goods that were billed but not accepted are filled in already; every other line starts at nothing. Correct the **Quantity taken back**, or, on a line without a quantity, the **Amount taken back, with VAT**.
+4. Read the last line. It says what the bill then owes, or what the supplier then owes you.
+5. Tap **Save and apply**. The credit note counts at once, and its page opens. To apply it later, tap **Save draft**.
+
+**Good to know**
+
+- **You may not apply it yourself?** Then only **Save draft** is there, and the form says who can apply it. That person opens the draft in **Purchases** and taps **Apply to its bill**. Recording needs **Capture supplier bills**, applying needs **Approve expenses**.
+- **A bill on hold** is released by itself once what it still charges agrees with the goods you accepted.
+- **A paid bill** stays paid: the supplier owes you what the credit note takes back. When the money arrives, choose the credit note at that movement: see [Map the bank movements](help:user.money.bank.lines).
+- **The bill and its credit notes name each other.** The bill lists them under **Credit notes of this bill**, each as **Applied**, **Not applied yet** or **Withdrawn**; the credit note names the bill it corrects. Tap one to open it. While a draft already takes back all the rejected goods, the order shows **Open the draft credit note** instead.
+
+**See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills) · [Record a delivery](help:user.money.purchases.delivery)
 
 ### The category of a supplier bill
 
@@ -2948,14 +3028,14 @@ You want to see what the space still owes, and record what was paid.
 2. Read **Owed to suppliers** for approved bills and **Owed to members** for the reimbursements of approved receipts.
 3. Tap **Record payment** on a line. Enter the **Amount paid**, the date (**Paid on**), the **Method** and, if you wish, a **Reference (optional)**.
 4. For a member who also owes the space, tap **Offset against an invoice** instead. Choose the **Invoice**: the claim settles that open invoice rather than being paid out.
-5. To apply a supplier credit note, tap **Apply to its bill** on the credit note.
+5. To apply a supplier credit note, tap **Apply to its bill** on the credit note. To enter one, see [Record a supplier's credit note](help:user.money.purchases.credit-note).
 
 **Good to know**
 
 - Record only money that was actually paid. The payment is reported by you; it is not confirmed by the bank.
 - A wrong payment is never deleted. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed.
 - An offset keeps the invoice's sales and VAT; only its payment is explained.
-- A credit note goes to an approved bill of the same supplier that still owes at least that much. Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below **Amount below which one person may decide their own bills and reimbursements (currency units)**. That amount is in the space's own currency; a reimbursement or a credit note in another currency is not measured against it.
+- A credit note goes to an approved bill of the same supplier, also one that is on hold or paid, and never takes back more than the bill charged. What goes beyond the open amount, the supplier owes you: see [Where a supplier bill stands](help:user.money.purchases.bill-state). Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below **Amount below which one person may decide their own bills and reimbursements (currency units)**. That amount is in the space's own currency; a reimbursement or a credit note in another currency is not measured against it.
 - In the workspace settings, **Payments a second person records from (currency units)** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.
 - Recording a payment needs **Record payments to members**; an offset needs **Issue invoices & match payments**.
 
