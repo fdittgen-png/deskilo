@@ -3,7 +3,7 @@
 -- the core by hand, so the expected values below hold on any day the file runs. Money: 24.99 a month from 22 June is
 -- six periods by 21 December, 149.94, the next on 22 December.
 begin;
-select plan(55);
+select plan(72);
 
 create function pg_temp.act_as(p_user uuid) returns void language plpgsql as $$
 begin
@@ -101,8 +101,9 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(i), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
        'u' || i || '@recurring-cost.test', '', now(), now(), now()
-  from generate_series(1, 3) i;
--- 1 owner of A, 2 a member of A who approves expenses and does not manage the purchases, 3 owner of B
+  from generate_series(1, 5) i;
+-- 1 owner of A, 2 a member of A who approves expenses and does not manage the purchases, 3 owner of B, 4 a member of A
+-- who manages the purchases and nothing else, 5 a member of A without any such right
 do $seed$
 declare
   r uuid;
@@ -124,12 +125,19 @@ begin
   perform set_config('t.owner', (select id from public.members
     where workspace_id = current_setting('t.a')::uuid and user_id = pg_temp.u(1))::text, true);
   insert into public.members (workspace_id, user_id, is_owner, is_admin, status, subscription_pct, joined_at) values
-   (current_setting('t.a')::uuid, pg_temp.u(2), false, false, 'active', 100, '2026-01-01'::date);
+   (current_setting('t.a')::uuid, pg_temp.u(2), false, false, 'active', 100, '2026-01-01'::date),
+   (current_setting('t.a')::uuid, pg_temp.u(4), false, false, 'active', 100, '2026-01-01'::date),
+   (current_setting('t.a')::uuid, pg_temp.u(5), false, false, 'active', 100, '2026-01-01'::date);
   insert into public.workspace_roles (workspace_id, key, permissions)
   values (current_setting('t.a')::uuid, 'approver', array['approveExpenses']) returning id into r;
   insert into public.workspace_role_members (workspace_id, role_id, member_id)
   values (current_setting('t.a')::uuid, r,
           (select id from public.members where workspace_id = current_setting('t.a')::uuid and user_id = pg_temp.u(2)));
+  insert into public.workspace_roles (workspace_id, key, permissions)
+  values (current_setting('t.a')::uuid, 'buyer', array['managePurchases']) returning id into r;
+  insert into public.workspace_role_members (workspace_id, role_id, member_id)
+  values (current_setting('t.a')::uuid, r,
+          (select id from public.members where workspace_id = current_setting('t.a')::uuid and user_id = pg_temp.u(4)));
   insert into public.suppliers (id, workspace_id, supplier_number, name, status)
   select pg_temp.u(8000 + i), current_setting('t.a')::uuid, i::text, 'Supplier ' || i, 'active' from generate_series(1, 20) i;
 end;
@@ -298,7 +306,7 @@ do $j$ begin perform public.expense_schedule_run(pg_temp.u(9011), '2026-05-31');
 select is(pg_temp.periods(pg_temp.u(9011), '2026-05-31'), '01-31=1000 02-28=1000 03-28=1000 04-30=1000 05-31=1000',
   'J: what was written stays, and March is expected once');
 
--- ── K: categories, and nobody's account ─────────────────────────────────
+-- ── K: categories ──────────────────────────────────────────────────────
 do $k$ begin
   alter table public.expense_categories disable trigger expense_categories_rules;
   delete from public.expense_categories where workspace_id = current_setting('t.b')::uuid and code in ('rent', 'subscriptions');
@@ -309,7 +317,111 @@ end $k$;
 select is((select string_agg(code, ' ' order by sort_order) from public.expense_categories
             where workspace_id = current_setting('t.b')::uuid and code in ('rent', 'subscriptions', 'c_loyer')),
   'subscriptions c_loyer', 'K: a business with its own category "Loyer" gets Subscriptions and no second Rent');
-select is((select count(*) from public.ledger_entries), (select ledger from seed), 'K: no entry was written on any member''s account');
+-- ── L: a lease writes its periods when it is activated ──────────────────
+create function pg_temp.lease(p_n int, p_starts date, p_req int) returns text language sql as $$
+  select (pg_temp.say(pg_temp.u(1), format('select public.save_premises_lease_v1(%L, null, 0, %L::jsonb, %L)::text', current_setting('t.a'),
+    jsonb_build_object('supplier_id', pg_temp.u(8000 + p_n), 'premises', 'Shop ' || p_n, 'starts_on', p_starts, 'notice_months', 3)::text,
+    pg_temp.rq(p_req)))::jsonb) ->> 'id';
+$$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+-- a charge of a lease from a day on; answers the lease's status, or the refusal
+create function pg_temp.term(p_lease text, p_rev int, p_kind text, p_cents int, p_from date, p_req int) returns text language plpgsql as $$
+declare v text := pg_temp.say(pg_temp.u(1), format('select public.add_lease_term_v1(%L, %L, %s, %L, %L, %s, 1, %L, %L)::text',
+  current_setting('t.a'), p_lease, p_rev, p_kind, '', p_cents, p_from, pg_temp.rq(p_req)));
+begin
+  return case when left(v, 1) = '{' then v::jsonb ->> 'status' else v end;
+end;
+$$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+-- the price of a lease from [p_from]: cents, last day, next due day, status
+create function pg_temp.price_from(p_lease text, p_from date) returns text language sql as $$
+  select concat_ws('/', amount_cents, coalesce(ends_on::text, 'open'), coalesce(next_due::text, 'none'), status)
+    from public.expense_schedules where contract_id = p_lease::uuid and starts_on = p_from;
+$$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+create function pg_temp.written(p_lease text) returns int language sql as $$
+  select count(*)::int from public.expense_occurrences o join public.expense_schedules s on s.id = o.schedule_id
+   where s.contract_id = p_lease::uuid;
+$$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+
+do $l$ begin
+  perform set_config('t.l', pg_temp.lease(12, '2026-01-31', 60), true);
+  perform set_config('t.day', public.workspace_today(current_setting('t.a')::uuid)::text, true);
+end $l$;
+select is(pg_temp.term(current_setting('t.l'), 1, 'rent', 100000, '2026-01-31', 61), 'active', 'L: a rent from 31 January activates the lease');
+select is(pg_temp.periods(current_setting('t.l')::uuid, '2026-04-30'), '01-31=100000 02-28=100000 03-31=100000 04-30=100000',
+  'L: its past periods stand on the right days when the activation returns');
+select is(pg_temp.written(current_setting('t.l')), public.expense_schedule_index('2026-01-31', 'month', 1, current_setting('t.day')::date + 1),
+  'L: every period up to today, and none after');
+do $l$ begin
+  perform pg_temp.match(12, (select id from public.expense_schedules where contract_id = current_setting('t.l')::uuid), '2026-03-31', 100000, 62);
+end $l$;
+select is(pg_temp.term(current_setting('t.l'), 2, 'rent', 110000, '2026-03-15', 63), 'active', 'L: a new rent from a past day');
+select is(pg_temp.periods(current_setting('t.l')::uuid, '2026-05-15'), '01-31=100000 02-28=100000 03-15=110000 03-31=100000 04-15=110000 05-15=110000',
+  'L: takes the place of the open periods and leaves the matched one');
+select is(pg_temp.price_from(current_setting('t.l'), '2026-01-31'), '100000/2026-03-14/none/ended', 'L: the replaced rent has ended and expects nothing');
+do $l$ declare v_before int := pg_temp.written(current_setting('t.l')); begin
+  perform pg_temp.say(pg_temp.u(1), format('select public.sweep_expense_schedules(%L)::text', current_setting('t.a')));
+  perform set_config('t.added', (pg_temp.written(current_setting('t.l')) - v_before)::text, true);
+end $l$;
+select is(current_setting('t.added'), '0', 'L: a later sweep adds none');
+select is((pg_temp.say(pg_temp.u(1), format('select public.give_lease_notice_v1(%L, %L, 3, %L, %L, %L, %L)::text', current_setting('t.a'),
+  current_setting('t.l'), '2026-04-01', '2026-04-30', 'moved', pg_temp.rq(64)))::jsonb) ->> 'status', 'ended', 'L: the lease ended on 30 April');
+select is(pg_temp.periods(current_setting('t.l')::uuid, '2099-12-31'), '01-31=100000 02-28=100000 03-15=110000 03-31=100000 04-15=110000',
+  'L: no period is expected after its end');
+select is(pg_temp.price_from(current_setting('t.l'), '2026-03-15'), '110000/2026-04-30/none/ended', 'L: and the rent in force has ended with it');
+
+-- a change confirmed after the scheduled expenses were switched off: the replaced price expects nothing more, the new
+-- one is written by the sweep once they are on again
+do $l$ declare v_event uuid; begin
+  perform set_config('t.l2', pg_temp.lease(13, '2026-01-31', 65), true);
+  perform pg_temp.term(current_setting('t.l2'), 1, 'service_charge_advance', 5000, '2026-01-31', 66);
+  insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
+  values (current_setting('t.a')::uuid, 'lease_change', 'submitted', current_setting('t.owner')::uuid, current_setting('t.owner')::uuid,
+    jsonb_build_object('fn', 'add_term', 'lease_id', current_setting('t.l2'), 'kind', 'service_charge_advance', 'label', '',
+      'new_amount_cents', 6000, 'every_months', 1, 'effective_from', '2026-03-31'), 'pending') returning id into v_event;
+  update public.workspaces set feature_flags = feature_flags || '{"scheduledExpenses": false}' where id = current_setting('t.a')::uuid;
+  update public.events set status = 'confirmed' where id = v_event;
+end $l$;
+select is(pg_temp.periods(current_setting('t.l2')::uuid, '2099-12-31'), '01-31=5000 02-28=5000',
+  'L: a change confirmed while the scheduled expenses are off writes no period');
+do $l$ begin
+  update public.workspaces set feature_flags = feature_flags || '{"scheduledExpenses": true}' where id = current_setting('t.a')::uuid;
+  perform pg_temp.say(pg_temp.u(1), format('select public.sweep_expense_schedules(%L)::text', current_setting('t.a')));
+end $l$;
+select is(pg_temp.periods(current_setting('t.l2')::uuid, '2026-04-30'), '01-31=5000 02-28=5000 03-31=6000 04-30=6000',
+  'L: switched on again, the sweep writes them at the new price');
+do $l$ begin
+  perform pg_temp.say(pg_temp.u(1), format('select public.settle_lease_charges_v1(%L, %L, 3, %L, %L, 20000, %L, %L)::text', current_setting('t.a'),
+    current_setting('t.l2'), '2026-02-01', '2026-03-31', '2026-04-15', pg_temp.rq(68)));
+end $l$;
+select is(pg_temp.periods(current_setting('t.l2')::uuid, '2026-04-30'), '01-31=5000 02-28=5000 03-31=6000 04-15=9000 04-30=6000',
+  'L: a settlement of 200.00 against 110.00 of advances has its period of 90.00 when it returns');
+
+-- ── M: who reads ────────────────────────────────────────────────────────
+-- the contract of section B, made by the owner, with its five periods, and the own schedule of the member 2 with one period
+do $m$ begin
+  insert into public.expense_schedules (id, workspace_id, member_id, title, amount_cents, starts_on, unit, every, status, next_due)
+  select pg_temp.u(9020), workspace_id, id, 'Own outlay', 700, '2026-06-01', 'month', 1, 'ended', null
+    from public.members where user_id = pg_temp.u(2) and workspace_id = current_setting('t.a')::uuid;
+  insert into public.expense_occurrences (schedule_id, workspace_id, member_id, due_on, amount_cents)
+  select id, workspace_id, member_id, '2026-06-01', 700 from public.expense_schedules where id = pg_temp.u(9020);
+end $m$;
+-- what the person [p_user] reads of the contract and of the own schedule, each as schedules/periods
+create function pg_temp.reads(p_user int) returns text language sql as $$
+  select pg_temp.say(pg_temp.u(p_user), format('select concat_ws('' '',
+    (select count(*) from public.expense_schedules where id = %1$L) || ''/'' || (select count(*) from public.expense_occurrences where schedule_id = %1$L),
+    (select count(*) from public.expense_schedules where id = %2$L) || ''/'' || (select count(*) from public.expense_occurrences where schedule_id = %2$L))',
+    pg_temp.u(9001), pg_temp.u(9020)));
+$$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+select is(pg_temp.reads(4), '1/5 0/0', 'M: who manages the purchases reads the contract another person made, and not a colleague''s own schedule');
+select is(pg_temp.reads(5), '0/0 0/0', 'M: a member without such a right reads neither');
+select is(pg_temp.reads(3), '0/0 0/0', 'M: nor does another business');
+select is(pg_temp.reads(2), '1/5 1/1', 'M: who approves expenses reads both, as before');
+
+select is((select count(*) from public.ledger_entries), (select ledger from seed), 'N: no entry was written on any member''s account');
 
 select * from finish();
 rollback;

@@ -10,11 +10,14 @@
 --     31 March, 30 April. The anchor is starts_on, or anchor_on when a schedule continues another one at a new price.
 --     expense_schedule_due works out the k-th date, expense_schedule_index the first k on or after a day.
 --   * expense_schedule_run writes the due periods of ONE schedule up to a day given to it. The sweep, the saving of a
---     contract, a lease's settlement and a rented room all call it, so their past periods exist when the command
---     answers. The day is the business's own (workspace_today).
+--     contract, a lease's charge and settlement and a rented room all call it, so their past periods exist when the
+--     command answers. The day is the business's own (workspace_today).
+--   * expense_schedule_cut takes the open periods after a day away: a lease's charge replaced by a later one, a lease
+--     and a contract that end expect nothing after their last day.
 --   * change_business_contract_v1 gives a contract another price from a period on; end_business_contract_v1 ends it on
 --     a day. Both keep the contract's identity (contract_id) and every period a bill is matched to.
 --   * cancel_expense_schedule ends a person's own schedule; a contract has its own command.
+--   * Whoever manages the purchases reads the contracts of the business and their periods.
 --   * Rent and Subscriptions join the categories every business starts with.
 --
 -- Nothing here writes a payment, an invoice, a tax amount or an entry on a member's account.
@@ -113,6 +116,33 @@ end;
 $fn$;
 revoke execute on function public.expense_schedule_run(uuid, date) from public, anon, authenticated;
 
+-- Takes the periods of a schedule after its last day away
+-- and ends the schedule when its next period would fall after that day. A period a bill is matched to stays; one whose
+-- match was reversed keeps that history and is no longer expected. Answers how many expected periods went.
+create or replace function public.expense_schedule_cut(p_schedule_id uuid, p_last date)
+returns int language plpgsql security definer set search_path = public as $fn$
+declare
+  v_dropped int;
+  v_rejected int;
+begin
+  delete from public.expense_occurrences o
+   where o.schedule_id = p_schedule_id and o.due_on > p_last
+     and not exists (select 1 from public.purchase_commitment_matches x where x.occurrence_id = o.id);
+  get diagnostics v_dropped = row_count;
+  update public.expense_occurrences o set status = 'rejected'
+   where o.schedule_id = p_schedule_id and o.due_on > p_last and o.status <> 'rejected'
+     and public.expense_occurrence_matched_cents(o.id) = 0;
+  get diagnostics v_rejected = row_count;
+  update public.expense_schedules s
+     set status = 'ended', next_due = null,
+         occurrences_done = (select count(*) from public.expense_occurrences o
+                              where o.schedule_id = s.id and o.status <> 'rejected')
+   where s.id = p_schedule_id and s.status = 'active' and s.next_due > p_last;
+  return v_dropped + v_rejected;
+end;
+$fn$;
+revoke execute on function public.expense_schedule_cut(uuid, date) from public, anon, authenticated;
+
 -- restates 0141 with the feature switch of 0227: the body for one schedule is expense_schedule_run, and the day is the business's own
 -- Writes the due periods of every active schedule: of one business for an active member, of all for the server's clock.
 create or replace function public.sweep_expense_schedules(p_workspace_id uuid default null)
@@ -189,6 +219,32 @@ begin
     $n$    returning id into v_schedule;
     perform public.expense_schedule_run(v_schedule, public.workspace_today(l.workspace_id));$n$);
   if v_def is null then raise exception '1364: settle_lease_charges_v1 anchor missing' using errcode = 'P0001'; end if;
+  execute v_def;
+
+  -- The charge replaced expects nothing from the new one's first day on. A lease needs the scheduled expenses, but a
+  -- change held for a confirmation may be applied after they were switched off: its periods then wait for the sweep.
+  v_def := pg_temp.anchor_replace(
+    pg_get_functiondef('public.add_lease_term_v1(uuid, uuid, integer, text, text, integer, integer, date, uuid)'::regprocedure),
+    $o$    update public.expense_schedules set ends_on = p_effective_from - 1 where id = v_prev.schedule_id;$o$,
+    $n$    update public.expense_schedules set ends_on = p_effective_from - 1 where id = v_prev.schedule_id;
+    perform public.expense_schedule_cut(v_prev.schedule_id, p_effective_from - 1);$n$);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$          p_effective_from, v_schedule, v_me);$o$,
+    $n$          p_effective_from, v_schedule, v_me);
+  if public.feature_effective(l.workspace_id, 'scheduledExpenses') then
+    perform public.expense_schedule_run(v_prev.schedule_id, public.workspace_today(l.workspace_id));
+    perform public.expense_schedule_run(v_schedule, public.workspace_today(l.workspace_id));
+  end if;$n$);
+  if v_def is null then raise exception '1364: add_lease_term_v1 anchor missing' using errcode = 'P0001'; end if;
+  execute v_def;
+
+  -- a lease that ended before today has its later periods written already: they go
+  v_def := pg_temp.anchor_replace(
+    pg_get_functiondef('public.give_lease_notice_v1(uuid, uuid, integer, date, date, text, uuid)'::regprocedure),
+    $o$   where es.id in (select t.schedule_id from public.lease_terms t where t.lease_id = l.id);$o$,
+    $n$   where es.id in (select t.schedule_id from public.lease_terms t where t.lease_id = l.id);
+  perform public.expense_schedule_cut(t.schedule_id, p_effective_end) from public.lease_terms t where t.lease_id = l.id;$n$);
+  if v_def is null then raise exception '1364: give_lease_notice_v1 anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- a rented room does not need the scheduled expenses, so its periods are written only while they are switched on
@@ -397,7 +453,6 @@ declare
   v_done jsonb;
   s public.expense_schedules;
   es public.expense_schedules;
-  v_dropped int;
   v_removed int := 0;
   v_ends date;
 begin
@@ -420,21 +475,9 @@ begin
     select * from public.expense_schedules
      where contract_id = s.contract_id and workspace_id = p_workspace_id order by id for update
   loop
-    delete from public.expense_occurrences o
-     where o.schedule_id = es.id and o.due_on > p_ends_on
-       and not exists (select 1 from public.purchase_commitment_matches x where x.occurrence_id = o.id);
-    get diagnostics v_dropped = row_count;
-    v_removed := v_removed + v_dropped;
-    -- a period whose match was reversed keeps that history and is no longer expected
-    update public.expense_occurrences o set status = 'rejected'
-     where o.schedule_id = es.id and o.due_on > p_ends_on and o.status <> 'rejected'
-       and public.expense_occurrence_matched_cents(o.id) = 0;
-    get diagnostics v_dropped = row_count;
-    v_removed := v_removed + v_dropped;
+    v_removed := v_removed + public.expense_schedule_cut(es.id, p_ends_on);
     update public.expense_schedules
        set ends_on = greatest(starts_on, least(coalesce(ends_on, p_ends_on), p_ends_on)),
-           status = case when starts_on > p_ends_on then 'ended' else status end,
-           next_due = case when starts_on > p_ends_on then null else next_due end,
            end_reason = case when es.status = 'active' or es.id = s.id then v_reason else end_reason end,
            ended_by_member_id = case when es.status = 'active' or es.id = s.id then v_me else ended_by_member_id end
      where id = es.id;
@@ -477,6 +520,24 @@ end;
 $fn$;
 revoke execute on function public.cancel_expense_schedule(uuid) from public, anon;
 grant execute on function public.cancel_expense_schedule(uuid) to authenticated;
+
+-- ── who reads ───────────────────────────────────────────────────────────────────────────────────────────
+
+-- A person reads their own schedules, whoever approves expenses or views the finances those of the business, and
+-- whoever manages the purchases the contracts the business pays, whoever made them.
+alter policy expense_schedules_select on public.expense_schedules using (
+  exists (select 1 from public.members m where m.id = member_id and m.user_id = (select auth.uid()))
+  or public.has_permission(workspace_id, 'approveExpenses')
+  or public.has_permission(workspace_id, 'viewFinances')
+  or (origin = 'workspace_contract' and public.has_permission(workspace_id, 'managePurchases')));
+
+-- The periods are read as their schedules are.
+alter policy expense_occurrences_select on public.expense_occurrences using (
+  exists (select 1 from public.members m where m.id = member_id and m.user_id = (select auth.uid()))
+  or public.has_permission(workspace_id, 'approveExpenses')
+  or public.has_permission(workspace_id, 'viewFinances')
+  or (public.has_permission(workspace_id, 'managePurchases')
+      and exists (select 1 from public.expense_schedules s where s.id = schedule_id and s.origin = 'workspace_contract')));
 
 -- ── the categories every business starts with ───────────────────────────────────────────────────────────
 

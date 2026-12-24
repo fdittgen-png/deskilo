@@ -13,7 +13,6 @@ declare
   v_done jsonb;
   s public.expense_schedules;
   es public.expense_schedules;
-  v_dropped int;
   v_removed int := 0;
   v_ends date;
 begin
@@ -36,21 +35,9 @@ begin
     select * from public.expense_schedules
      where contract_id = s.contract_id and workspace_id = p_workspace_id order by id for update
   loop
-    delete from public.expense_occurrences o
-     where o.schedule_id = es.id and o.due_on > p_ends_on
-       and not exists (select 1 from public.purchase_commitment_matches x where x.occurrence_id = o.id);
-    get diagnostics v_dropped = row_count;
-    v_removed := v_removed + v_dropped;
-    -- a period whose match was reversed keeps that history and is no longer expected
-    update public.expense_occurrences o set status = 'rejected'
-     where o.schedule_id = es.id and o.due_on > p_ends_on and o.status <> 'rejected'
-       and public.expense_occurrence_matched_cents(o.id) = 0;
-    get diagnostics v_dropped = row_count;
-    v_removed := v_removed + v_dropped;
+    v_removed := v_removed + public.expense_schedule_cut(es.id, p_ends_on);
     update public.expense_schedules
        set ends_on = greatest(starts_on, least(coalesce(ends_on, p_ends_on), p_ends_on)),
-           status = case when starts_on > p_ends_on then 'ended' else status end,
-           next_due = case when starts_on > p_ends_on then null else next_due end,
            end_reason = case when es.status = 'active' or es.id = s.id then v_reason else end_reason end,
            ended_by_member_id = case when es.status = 'active' or es.id = s.id then v_me else ended_by_member_id end
      where id = es.id;

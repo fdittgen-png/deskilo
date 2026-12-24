@@ -59,6 +59,7 @@ begin
   update public.expense_schedules es
      set ends_on = least(coalesce(es.ends_on, p_effective_end), p_effective_end)
    where es.id in (select t.schedule_id from public.lease_terms t where t.lease_id = l.id);
+  perform public.expense_schedule_cut(t.schedule_id, p_effective_end) from public.lease_terms t where t.lease_id = l.id;
   update public.lease_terms
      set effective_to = least(coalesce(effective_to, p_effective_end), p_effective_end)
    where lease_id = l.id and effective_from <= p_effective_end;
