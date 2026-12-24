@@ -16,10 +16,32 @@ import '../data/purchase_order_repository.dart';
 import '../data/supplier_repository.dart';
 import '../demo_names.dart';
 
-/// The Demo shop's own items, by order number (the shop keeps them in stock).
-const _shopItem = {3: 'demo-item-mugs', 5: 'demo-item-beans'};
-Map<int, String> get _shopName => {3: DemoNames.of(DemoName.mugs), 5: DemoNames.of(DemoName.coffeeBeans)}; // #4819
-const _shopUnit = {3: 'box', 5: 'kg'};
+/// What an order is for: the item it names (null when the business keeps none of it), its name and its unit.
+typedef _Goods = ({String? item, String name, String unit});
+
+/// What each order is for, by its number. The mugs and the beans are items the Demo shop keeps in stock, so a delivery
+/// of them can be put away; an order that is missing here names an item of the business's own catalogue.
+Map<int, _Goods> get _goodsOf {
+  const cleaning = (item: null, name: 'Cleaning products', unit: 'piece');
+  final beans = (item: 'demo-item-beans', name: DemoNames.of(DemoName.coffeeBeans), unit: 'kg');
+  return {
+    1: cleaning,
+    2: cleaning,
+    3: (item: 'demo-item-mugs', name: DemoNames.of(DemoName.mugs), unit: 'box'),
+    5: beans,
+    6: beans,
+  };
+}
+
+/// What goes with it: paper towels with the cleaning products, paper filters with what is for the coffee.
+({String name, String unit}) _besides(int order) =>
+    order <= 2 ? (name: 'Paper towels', unit: 'roll') : (name: 'Paper filters', unit: 'box');
+
+/// Who sells what is for the coffee: the Demo's roaster, or a city's drinks wholesaler.
+const _coffeeSellers = {'demo-supplier-coffee', 'uk-drinks', 'ny-drinks'};
+
+/// Who sells what a business is cleaned with: the Demo's cleaning company, or a city's wholesaler.
+const _cleaningSellers = {'demo-supplier-cleaning', 'uk-stock', 'ny-stock'};
 
 void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
   final suppliers = [
@@ -38,23 +60,30 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
   final items = orders.services();
   String? item(int i) => items.isEmpty ? null : items[i % items.length].id;
   String name(int i) => items.isEmpty ? '' : items[i % items.length].name;
+  // Another list of suppliers has no roaster and no cleaner: its orders go to its first and its second.
+  Supplier seller(Set<String> ids, int otherwise) =>
+      suppliers.where((s) => ids.contains(s.id)).firstOrNull ?? suppliers[otherwise % suppliers.length];
+  final roaster = seller(_coffeeSellers, 0);
+  final cleaner = seller(_cleaningSellers, 1);
   PurchaseOrder order(
     int n,
     PurchaseOrderState state,
     DateTime created, {
-    required int supplier,
+    required Supplier supplier,
     DateTime? expected,
     DateTime? sent,
     Map<int, int> received = const {},
     int rejected = 0,
     String note = '',
   }) {
-    final s = suppliers[supplier % suppliers.length];
+    final goods =
+        _goodsOf[n] ?? (item: item(n), name: name(n).isEmpty ? DemoNames.of(DemoName.coffeeBeans) : name(n), unit: 'piece');
+    final besides = _besides(n);
     return PurchaseOrder(
       id: 'demo-order-${created.year}-$n',
       reference: '${created.year}-${n.toString().padLeft(4, '0')}',
-      supplierId: s.id,
-      supplierName: s.name,
+      supplierId: supplier.id,
+      supplierName: supplier.name,
       state: state,
       currency: orders.currency,
       revision: 1,
@@ -71,12 +100,10 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
       lines: [
         PurchaseOrderLine(
           lineNo: 1,
-          // #4171 -- the awaited and the partly received orders are for goods
-          // the Demo shop keeps in stock, so a delivery can be put away.
-          serviceId: _shopItem[n] ?? item(n),
-          description: _shopName[n] ?? (name(n).isEmpty ? DemoNames.of(DemoName.coffeeBeans) : name(n)),
+          serviceId: goods.item,
+          description: goods.name,
           quantity: 40,
-          unit: _shopUnit[n] ?? 'piece',
+          unit: goods.unit,
           unitPriceCents: 90,
           vatRatePercent: 20,
           receivedQuantity: _exact(received[1] ?? 0),
@@ -84,9 +111,9 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
         ),
         PurchaseOrderLine(
           lineNo: 2,
-          description: 'Paper towels',
+          description: besides.name,
           quantity: 12,
-          unit: 'roll',
+          unit: besides.unit,
           unitPriceCents: 150,
           vatRatePercent: 20,
           receivedQuantity: _exact(received[2] ?? 0),
@@ -102,7 +129,7 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
       1,
       PurchaseOrderState.received,
       lastMonth,
-      supplier: 0,
+      supplier: cleaner,
       expected: addCalendarDays(lastMonth, 7),
       sent: lastMonth,
       received: {1: 40, 2: 12},
@@ -111,13 +138,13 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
       2,
       PurchaseOrderState.cancelled,
       addCalendarDays(lastMonth, 2),
-      supplier: 1,
+      supplier: cleaner,
     ),
     order(
       3,
       PurchaseOrderState.sent,
       thisMonth,
-      supplier: 1,
+      supplier: roaster,
       expected: addCalendarDays(thisMonth, 10),
       sent: thisMonth,
     ),
@@ -125,14 +152,14 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
       4,
       PurchaseOrderState.draft,
       thisMonth,
-      supplier: 0,
+      supplier: roaster,
       expected: addCalendarDays(thisMonth, 14),
     ),
     order(
       5,
       PurchaseOrderState.partlyReceived,
       addCalendarDays(lastMonth, 15),
-      supplier: 0,
+      supplier: roaster,
       expected: addCalendarDays(lastMonth, 20),
       note: 'Please deliver before noon',
       sent: addCalendarDays(lastMonth, 15),
@@ -140,7 +167,7 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
       rejected: 4,
     ),
     // #4819 -- this month's order, delivered in full before its day: the month's delivery figure measures it
-    order(6, PurchaseOrderState.received, _sentThisMonth(now), supplier: 0,
+    order(6, PurchaseOrderState.received, _sentThisMonth(now), supplier: roaster,
         expected: addCalendarDays(now, -6), sent: _sentThisMonth(now), received: {1: 40, 2: 12}),
   ]);
   // What arrived: the first order in two deliveries, the fifth in one.
