@@ -28,7 +28,7 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/workbench_import.dart';
 import '../../export/task_document.dart' show recordingRevision;
-import '../../guide/guide_compiler.dart';
+import '../../guide/app_guides.dart';
 import '../../offline/offline_card.dart';
 import '../../package/storyboard_review.dart';
 import '../../package/task_output.dart';

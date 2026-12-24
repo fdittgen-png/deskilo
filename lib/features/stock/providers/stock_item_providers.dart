@@ -5,8 +5,7 @@
 // use (StockReads, the item groups), so the page and its editors agree.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/privacy/recording_providers.dart';
-import '../../money/providers/supplier_providers.dart' show recordedSupplierKeysProvider, shownWithSuppliers;
+import '../../money/providers/supplier_providers.dart' show shownWithSuppliers;
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/stock_reads.dart';
@@ -58,13 +57,20 @@ final stockItemVariantsProvider = FutureProvider.autoDispose
               .activeVariants(key.workspaceId, key.itemId),
     );
 
-/// The supplier articles of the item, with the suppliers they name, invented while the app is filmed.
+/// The supplier articles of the item, with the suppliers they name, invented while the app is filmed, and the unit its
+/// group buys it in: what the item's page and the articles' editor both show. An article is saved with the id of its
+/// supplier.
 final stockItemMappingsProvider = FutureProvider.autoDispose
     .family<StockMappingsRead, ({String workspaceId, String itemId})>(
       (ref, key) => shownWithSuppliers(
         ref,
         key.workspaceId,
-        StockReads(ref.watch(stockConfigCommandsProvider)).mappingsOf(key.workspaceId, key.itemId),
+        StockReads(
+          ref.watch(stockConfigCommandsProvider),
+          groups: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockItemGroups)
+              ? ref.watch(itemGroupsProvider)
+              : null,
+        ).mappingsOf(key.workspaceId, key.itemId),
         (read, keys) => (
           item: read.item,
           mappings: read.mappings,
@@ -74,15 +80,5 @@ final stockItemMappingsProvider = FutureProvider.autoDispose
         ),
       ),
       name: 'stockItemMappingsProvider',
+      retry: (_, _) => null,
     );
-
-/// The suppliers a person chooses from, as a page shows them.
-typedef ShownStockSuppliers = Future<List<StockSupplierRef>> Function(List<StockSupplierRef> sent);
-
-/// What the editor of the supplier articles makes of the suppliers it reads: the server's own words, and invented ones
-/// while the app is filmed. An article is saved with the id of its supplier.
-final shownStockSuppliersProvider = Provider.autoDispose.family<ShownStockSuppliers, String>((ref, workspaceId) {
-  if (!ref.watch(recordingPrivacyProvider)) return (sent) async => sent;
-  final keys = ref.watch(recordedSupplierKeysProvider(workspaceId).future);
-  return (sent) async => recordingStockSuppliers(sent, await keys);
-});

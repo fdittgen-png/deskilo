@@ -32,6 +32,7 @@
 // what stays here is the LIQUID expansion, the invoice placeholder defaults
 // and the report-kind policy. This file re-exports the neutral names so the
 // in-repository callers keep working.
+import 'package:deskilo_document_model/markup_guard.dart';
 import 'package:deskilo_document_model/report_blocks.dart';
 import 'package:liquify/liquify.dart';
 
@@ -51,6 +52,23 @@ extension InvoiceReportKind on RenderedReport {
       withNumberFirstPage(reportKindById(kindId)?.numbersFirstPage ?? false);
 }
 
+/// [data] of a report with every value in it passed through [change], the values inside lists and rows too; whatever is
+/// no text stays as it is. The owner's own wording is a part of the design and no value: it passes through [wording], or
+/// stays as it was typed.
+Object? mapReportTexts(
+  Object? data,
+  String Function(String value) change, {
+  String Function(String text)? wording,
+}) => switch (data) {
+      final OwnerTexts texts => wording == null ? texts : texts.mapValues(wording),
+      final String text => change(text),
+      final List<dynamic> list => [for (final entry in list) mapReportTexts(entry, change, wording: wording)],
+      final Map<dynamic, dynamic> row => <String, Object?>{
+          for (final entry in row.entries) '${entry.key}': mapReportTexts(entry.value, change, wording: wording),
+        },
+      _ => data,
+    };
+
 /// Renders ONE band set (#472: the invoice's own, or a reminder
 /// level's). Same contract: null on empty or broken bands.
 RenderedReport? renderReportBands({
@@ -62,10 +80,11 @@ RenderedReport? renderReportBands({
     // #875 — seed every known placeholder first. An absent one must
     // be EMPTY, not nil, or `{% if x != "" %}` passes and the band
     // prints a bare label. The caller's data always wins.
-    final seeded = <String, Object?>{
+    // A value is never markup: a customer called "A | B" is no table row.
+    final seeded = mapReportTexts({
       ...InvoicePdfTemplate.placeholderDefaults,
       ...data,
-    };
+    }, guardMarkup)! as Map<String, Object?>;
     List<ReportBlock> band(String source) => parseReportMarkup(
           Template.parse(source, data: Map.of(seeded)).render(),
         );

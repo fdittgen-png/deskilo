@@ -28,7 +28,7 @@ class SupabasePurchaseRepository implements PurchaseRepository {
           .select(
             'id, kind, state, category, original_reference, currency, '
             'received_on, original_date, legacy_qualification, supplier_id, category_id, '
-            'purchase_lines(gross_cents, net_cents, tax_cents), '
+            'purchase_lines(gross_cents, net_cents, tax_cents, tax_rate_percent, recoverable_tax_cents), '
             'purchase_sources(id)',
           )
           .eq('workspace_id', workspaceId)
@@ -259,6 +259,32 @@ class SupabasePurchaseRepository implements PurchaseRepository {
       JsonReader.of(json, context: 'apply_supplier_credit_note_v1')
           .string('state'),
     );
+  }
+
+  @override
+  Future<PurchaseObligation> useSupplierCredit(String workspaceId, SupplierCreditCommand command) async {
+    final json = await _client.rpc<Object?>(
+      'use_supplier_credit_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_credit_id': command.creditId,
+        'p_obligation_id': command.obligationId,
+        'p_revision': command.revision,
+        'p_amount_cents': command.amountCents,
+        'p_request_id': command.requestId,
+      },
+    );
+    return PurchaseObligation.fromJson(
+      JsonReader.of(json, context: 'use_supplier_credit_v1').raw('obligation'),
+    );
+  }
+
+  @override
+  Future<List<SupplierCredit>> fetchSupplierCredits(String workspaceId) async {
+    final json = await _client.rpc<Object?>('supplier_credits_v1', params: {'p_workspace_id': workspaceId});
+    return [
+      for (final row in JsonReader.of(json, context: 'supplier_credits_v1').list('rows')) SupplierCredit.fromJson(row),
+    ];
   }
 
   @override

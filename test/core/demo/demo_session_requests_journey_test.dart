@@ -13,18 +13,20 @@ import 'package:deskilo/features/sessions/domain/session_join_requests.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/class_book.dart';
+
 void main() {
   // Monday 14 December 2026, 09:00 in Paris: the class is on Saturday 19 December
   final now = DateTime.utc(2026, 12, 14, 8);
   const ws = 'ws-1';
-  const id = DemoSessionBooking.demoInversionsId;
+  const id = classOnRequestId;
   late DemoSessionBooking book;
   late DemoSessionJoinRequests requests;
   late String me;
   late bool decides;
 
   setUp(() {
-    book = DemoSessionBooking(() => now);
+    book = classBook(() => now);
     me = 'member-2';
     decides = false;
     requests = DemoSessionJoinRequests(
@@ -58,7 +60,7 @@ void main() {
     );
     expect(
       book
-          .sessionOf(DemoSessionBooking.demoInversionsLastWeekId)!
+          .sessionOf(classOnRequestLastWeekId)!
           .startsAt
           .isBefore(now),
       isTrue,
@@ -84,7 +86,7 @@ void main() {
     final lapsed = byPerson['Sam Carter']!;
     expect(
       (lapsed.state, lapsed.sessionId),
-      (JoinRequestState.lapsed, DemoSessionBooking.demoInversionsLastWeekId),
+      (JoinRequestState.lapsed, classOnRequestLastWeekId),
     );
   });
 
@@ -164,7 +166,7 @@ void main() {
       requests.send(
         ws,
         requestId: 'b',
-        sessionId: DemoSessionBooking.demoInversionsLastWeekId,
+        sessionId: classOnRequestLastWeekId,
         memberId: me,
       ),
       refused(DkCode.dko08, 'requests_closed'),

@@ -1,13 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4718 -- what settles an obligation, as the server settles it: a reimbursement, an offset against an invoice, a
-// supplier's credit note applied to its bill, a reversal; each guarded by its revision, never beyond what remains,
-// and replayed under its request id.
+// What settles an obligation, as the server settles it: a reimbursement, an offset against an invoice, a reversal; each
+// guarded by its revision, never beyond what remains, and replayed under its request id. A supplier's credit note has
+// its own unit (demo_supplier_credits.dart).
 import '../../../codes/dk_code.dart';
-import '../book_profile_repository.dart' show demoDayOf;
 import 'demo_purchase_book.dart';
 import 'demo_purchase_rules.dart';
-import 'demo_purchase_tax.dart';
 import 'demo_purchases_domain.dart';
 
 class DemoPurchaseSettlements {
@@ -121,47 +119,7 @@ class DemoPurchaseSettlements {
     return _b.settled[requestId] = next;
   }
 
-  PurchaseState applyCreditNote(String purchaseId, int revision) {
-    final i = _b.doc(purchaseId);
-    final d = _b.held[i]; // RangeError for an unknown purchase
-    if (d.summary.kind != PurchaseKind.creditNote ||
-        d.summary.state != PurchaseState.draft ||
-        d.revision != revision) {
-      throw StateError('only a draft credit note is applied');
-    }
-    demoRefuseTaxOffRate(d);
-    final p = _b.payables.indexWhere(
-      (r) =>
-          r.obligation.creditorKind == CreditorKind.supplier &&
-          r.obligation.creditorName == d.supplierName &&
-          r.obligation.remainingCents >= d.grossCents,
-    );
-    if (p < 0) throw StateError('the bill has no payable large enough');
-    final o = _b.payables[p].obligation;
-    _b.store(
-      p,
-      demoRestate(
-        o,
-        paid: o.paidCents + d.grossCents,
-        allocations: [
-          ...o.allocations,
-          SettlementAllocation(
-            id: demoCreditAllocationId(purchaseId),
-            isReversal: false,
-            isCredit: true,
-            amountCents: d.grossCents,
-            method: 'credit',
-            reference: d.summary.reference,
-            paidOn: demoDayOf(_b.clock()),
-          ),
-        ],
-      ),
-    );
-    _b.held[i] = demoInState(d, PurchaseState.approved);
-    _b.approvedOn[purchaseId] = demoDayOf(_b.clock());
-    return PurchaseState.approved;
-  }
-
+  /// Takes back the payment, or the use of what a supplier owes, that [allocationId] names.
   PurchaseObligation reverse({
     required String allocationId,
     required int revision,

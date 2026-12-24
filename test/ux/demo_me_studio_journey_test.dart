@@ -17,6 +17,7 @@ import 'package:deskilo/features/sessions/providers/my_sessions_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/demo_classes.dart';
 import '../helpers/screens/studio_in_me.dart';
 
 Finder _key(String k) => find.byKey(ValueKey(k));
@@ -38,22 +39,22 @@ void main() {
 
       await tester.tap(_key('me-discover-classes'));
       await tester.pumpAndSettle();
-      await _show(tester, _key('class-book-demo-session-pilates-1'));
-      expect(tester.widget<FilledButton>(_key('class-book-demo-session-pilates-1')).onPressed, isNull,
+      await _show(tester, _key('class-book-$demoFullClass'));
+      expect(tester.widget<FilledButton>(_key('class-book-$demoFullClass')).onPressed, isNull,
           reason: 'a full class offers no booking');
-      await _show(tester, _key('class-calendar-demo-session-yoga-2'));
-      await _show(tester, _key('published-class-demo-session-pilates-3'));
-      expect(_key('class-calendar-demo-session-pilates-3'), findsNothing,
+      await _show(tester, _key('class-calendar-$demoBookedClass'));
+      await _show(tester, _key('published-class-$demoWaitedClass'));
+      expect(_key('class-calendar-$demoWaitedClass'), findsNothing,
           reason: 'a waiting place is not a booked class: it has no calendar entry');
 
       // the level narrows the classes: Barre is the beginner class
       await _show(tester, _key('class-filter-level-Beginner'), up: true);
       await tester.tap(_key('class-filter-level-Beginner'));
       await tester.pumpAndSettle();
-      expect(_key('published-class-demo-session-yoga-2'), findsNothing);
-      expect(_key('published-class-demo-session-pilates-1'), findsNothing);
+      expect(_key('published-class-$demoBookedClass'), findsNothing);
+      expect(_key('published-class-$demoFullClass'), findsNothing);
 
-      await _tap(tester, _key('class-book-demo-session-barre-2'));
+      await _tap(tester, _key('class-book-$demoFreeClass'));
       expect(_key('class-booked'), findsOneWidget);
       expect(find.descendant(of: _key('class-booked'), matching: find.text(business.name)), findsOneWidget,
           reason: 'the confirmation names the business it is booked with');
@@ -67,13 +68,13 @@ void main() {
       await tester.tap(_key('class-booked-done'));
       await tester.pumpAndSettle();
 
-      expect(_key('class-calendar-demo-session-barre-2'), findsOneWidget, reason: 'the booked class keeps its calendar entry');
-      await _tap(tester, _key('class-cancel-demo-session-barre-2'));
+      expect(_key('class-calendar-$demoFreeClass'), findsOneWidget, reason: 'the booked class keeps its calendar entry');
+      await _tap(tester, _key('class-cancel-$demoFreeClass'));
       expect(find.descendant(of: _key('class-cancel-what'), matching: find.textContaining(business.name), matchRoot: true), findsOneWidget,
           reason: 'the cancellation names the business before anything changes');
       await tester.tap(_key('class-cancel-confirm'));
       await tester.pumpAndSettle();
-      expect(_key('class-book-demo-session-barre-2'), findsOneWidget, reason: 'the place is given back');
+      expect(_key('class-book-$demoFreeClass'), findsOneWidget, reason: 'the place is given back');
       expect(tester.takeException(), isNull);
     });
   }

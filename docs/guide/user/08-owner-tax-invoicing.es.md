@@ -626,6 +626,7 @@ Quiere el IVA de un periodo calculado a partir de sus facturas y cobros, listo p
 
 **Conviene saber**
 
+- **En una declaración pueden faltar facturas.** La declaración nombra cada una, y antes de presentar la aplicación le pregunta: consulte [Facturas que faltan en la declaración de IVA](help:user.money.vat.left-out).
 - Solo existe con el régimen de sujeto a IVA. La nota de arriba indica cuándo se devenga el IVA del periodo.
 - El servidor calcula los importes a partir de las facturas, de los cobros registrados uno a uno y del devengo de cada factura. Cada tipo se desglosa por categoría: tipo general, inversión del sujeto pasivo, exenta y tipo cero quedan separadas. Las facturas de agrupación se excluyen; su cobro cuenta para las facturas que agrupan.
 - Una declaración pasa de **Borrador** a **Preparada** y luego a **Presentada**. Prepararla de nuevo sustituye los importes; una vez presentada, nada la modifica. Si una factura o un cobro del periodo ha cambiado desde la preparación, la aplicación se niega a marcarla como presentada hasta que la prepare de nuevo.
@@ -638,6 +639,34 @@ Quiere el IVA de un periodo calculado a partir de sus facturas y cobros, listo p
 - Es una ayuda para la presentación, no un asesoramiento fiscal. Verifíquela con su contabilidad antes de presentarla.
 
 **Véase también:** [Cuándo se devenga el IVA](help:user.money.vat.due) · [Exportaciones contables](help:user.invoicing.accounting-export)
+
+<!-- anchor: user.money.vat.left-out -->
+### Facturas que faltan en la declaración de IVA
+
+**Público:** Administrador/a · Propietario
+
+Quiere que cada factura de proveedor aprobada cuente en la declaración de IVA. DesKilo deja fuera una factura mientras su IVA no es seguro, se la nombra y le permite indicar lo que falta.
+
+**Pasos**
+
+1. Abra [Declaración de IVA](app:/vat-declarations) y pulse **Abrir la declaración**. Encima de las casillas se lee, por ejemplo: «1 factura no está en esta declaración: IVA 444,00 €». Debajo está cada factura con su proveedor, su número y el motivo.
+2. Pulse **Indicar el IVA deducible** junto a la factura.
+3. Compruebe en cada línea el tipo de IVA, el IVA y la **Parte deducible (%)**, y active **Servicio comprado** si la línea lo es. Si la factura no tiene fecha, introduzca la **Fecha del documento**.
+4. Pulse **Guardar**. La factura desaparece de la lista.
+5. Si la declaración ya estaba preparada, pulse de nuevo **Preparar**, para que sus importes incluyan la factura.
+
+**Conviene saber**
+
+- **Por qué una factura queda fuera.** Lleva IVA, pero algo falta o no concuerda: «No se ha indicado el tipo de IVA.», «No se ha indicado la parte deducible.» o «El IVA no corresponde a su tipo.» Eso se corrige aquí. Si falta el tipo de cambio, o si la deducción del IVA está desactivada en la empresa, indicar el IVA no sirve y no se ofrece ningún botón.
+- **Una factura sin fecha sí cuenta**, el día de su aprobación. Se nombra aparte, para que pueda introducir la fecha del papel.
+- **Dónde más se encuentra.** **Indicar el IVA deducible** está también en la página de la factura y en **Compras**. En la tabla de una pantalla grande, la factura lleva una marca junto a su proveedor y el botón está en su fila. La lista de las facturas que faltan aparece también en [¿Cuadra el periodo?](help:user.money.accounting.period-check) una vez comprobado el periodo.
+- **Quién puede hacerlo.** Quien tiene el permiso **Aprobar gastos**. Los demás leen lo que falta y quién puede indicarlo. Si usted mismo presentó la factura, otra persona con ese permiso indica su IVA; la aplicación dice quién puede.
+- **Lo pagado y lo debido no cambia.** Solo se indica el IVA. El importe de la factura sigue igual.
+- **Antes de presentar, la aplicación pregunta.** Mientras falte una factura, o si no se ha podido leer la lista, **Marcar como presentada**, el archivo de presentación y **Presentar por MTD** preguntan primero. **Cancelar** no presenta nada. **Presentar de todos modos** continúa sin las facturas que faltan.
+- **Una factura de un periodo ya presentado** sigue en la lista de las declaraciones posteriores hasta que se indique su IVA. La siguiente declaración que prepare la recoge entonces como corrección.
+- Una empresa que no cobra IVA no lo deduce: sus facturas no piden nada.
+
+**Véase también:** [Preparar la declaración del IVA](help:user.money.vat.declaration) · [Rellenar una factura de proveedor](help:user.money.purchases.bill-form)
 
 <!-- anchor: user.money.einvoice.overview -->
 ### La plataforma de facturación electrónica

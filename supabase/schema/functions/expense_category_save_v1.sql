@@ -13,6 +13,9 @@ declare
   v_row public.expense_categories;
   v_label text;
   v_order int;
+  v_rate numeric;
+  v_share numeric;
+  v_key text;
   v_out jsonb;
 begin
   v_me := public.command_actor(p_workspace_id, 'workspaceSettings', 'expenseCategories', 'not allowed to maintain the expense categories', 'the expense categories are off');
@@ -44,15 +47,28 @@ begin
           and c.id is distinct from v_row.id) then
     raise exception 'another active expense category has this name' using errcode = 'DKX01', detail = 'label_taken';
   end if;
+  -- the usual VAT of what is filed here: each a percent or null; one that is not sent stays what it was
+  foreach v_key in array array['vat_rate_percent', 'deductible_percent'] loop
+    if coalesce(jsonb_typeof(p_category -> v_key), 'null') not in ('null', 'number') then
+      perform public.refuse('DKG11', jsonb_build_object('field', v_key, 'reason', 'not_a_number'), 'the usual VAT of a category is a percent');
+    end if;
+    if (p_category ->> v_key)::numeric not between 0 and 100 then
+      perform public.refuse('DKG11', jsonb_build_object('field', v_key, 'reason', 'out_of_range'), 'the usual VAT of a category lies between 0 and 100 percent');
+    end if;
+  end loop;
+  v_rate := case when p_category ? 'vat_rate_percent' then (p_category ->> 'vat_rate_percent')::numeric else v_row.vat_rate_percent end;
+  v_share := case when p_category ? 'deductible_percent' then (p_category ->> 'deductible_percent')::numeric else v_row.deductible_percent end;
   if v_row.id is null then
-    insert into public.expense_categories (workspace_id, code, label, sort_order)
-    values (p_workspace_id, 'c_' || replace(left(gen_random_uuid()::text, 8), '-', ''), v_label, v_order)
+    insert into public.expense_categories (workspace_id, code, label, sort_order, vat_rate_percent, deductible_percent)
+    values (p_workspace_id, 'c_' || replace(left(gen_random_uuid()::text, 8), '-', ''), v_label, v_order, v_rate, v_share)
     returning * into v_row;
   else
-    update public.expense_categories set label = v_label, sort_order = v_order where id = v_row.id returning * into v_row;
+    update public.expense_categories set label = v_label, sort_order = v_order, vat_rate_percent = v_rate, deductible_percent = v_share
+     where id = v_row.id returning * into v_row;
   end if;
   v_out := jsonb_build_object('id', v_row.id, 'code', v_row.code, 'label', v_row.label, 'sort_order', v_row.sort_order,
-                              'built_in', v_row.built_in, 'retired', v_row.retired_at is not null);
+                              'built_in', v_row.built_in, 'retired', v_row.retired_at is not null,
+                              'vat_rate_percent', v_row.vat_rate_percent, 'deductible_percent', v_row.deductible_percent);
   return public.request_finish(p_workspace_id, p_request_id, 'expense_category_save', v_digest, v_out);
 end;
 $function$

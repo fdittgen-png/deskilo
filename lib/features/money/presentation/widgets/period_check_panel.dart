@@ -23,6 +23,7 @@ import '../../providers/money_workspace_seam.dart';
 import '../../providers/period_check_providers.dart';
 import 'period_check_again.dart';
 import 'period_check_result.dart';
+import 'vat_left_out_section.dart';
 
 /// The permission the server asks for, by its name in the role matrix.
 const String _seesFinances = 'viewFinances';
@@ -288,6 +289,8 @@ class _PeriodCheckPanelState extends ConsumerState<PeriodCheckPanel> {
           ),
           const SizedBox(height: AppSpacing.sm),
         ],
+        // the bills without entry for want of their VAT, each with the way to state it
+        VatLeftOutSection(workspaceId: widget.workspaceId, start: _period.start, end: _period.end),
         PeriodCheckResult(
           check: check,
           siteName: siteName,

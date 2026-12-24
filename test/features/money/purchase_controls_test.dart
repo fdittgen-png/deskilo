@@ -20,6 +20,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import 'purchase_bill_form_kit.dart';
+
 const _held = 'demo-payable-demo-bill-held';
 
 FakePurchaseRepository _repo() => FakePurchaseRepository(workspaceId: 'ws')
@@ -140,7 +142,7 @@ void main() {
 
   test('a supplier invoice reference is recorded once per supplier', () async {
     final r = FakePurchaseRepository(workspaceId: 'ws');
-    PurchaseBillDraft bill(String ref, {String supplier = 's1'}) => PurchaseBillDraft(
+    PurchaseBillDraft bill(String ref, {String supplier = 's1'}) => oneLineBill(
       grossCents: 1200,
       supplierId: supplier,
       reference: ref,

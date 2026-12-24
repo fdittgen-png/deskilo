@@ -626,6 +626,7 @@ Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da
 
 **Da sapere**
 
+- **In una dichiarazione possono mancare fatture.** La dichiarazione le nomina una per una, e prima della presentazione l'app Le chiede conferma: veda [Fatture che mancano nella dichiarazione IVA](help:user.money.vat.left-out).
 - Esiste solo con il regime di soggetto IVA. La nota in alto indica quando l'IVA del periodo diventa esigibile.
 - Il server calcola gli importi dalle fatture, dagli incassi registrati uno per uno e dall'esigibilità di ogni fattura. Ogni aliquota è suddivisa per categoria: aliquota ordinaria, inversione contabile, esente e aliquota zero restano separate. Le fatture di raggruppamento sono escluse; il loro pagamento conta per le fatture che raggruppano.
 - Una dichiarazione passa da **Bozza** a **Preparata** e poi a **Presentata**. Prepararla di nuovo sostituisce gli importi; una volta presentata, nulla la modifica. Se una fattura o un incasso del periodo è cambiato dopo la preparazione, l'app si rifiuta di segnarla come presentata finché non la prepara di nuovo.
@@ -638,6 +639,34 @@ Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da
 - È un ausilio alla presentazione, non una consulenza fiscale. La verifichi sulla Sua contabilità prima di presentarla.
 
 **Vedi anche:** [Quando l'IVA diventa esigibile](help:user.money.vat.due) · [Esportazioni contabili](help:user.invoicing.accounting-export)
+
+<!-- anchor: user.money.vat.left-out -->
+### Fatture che mancano nella dichiarazione IVA
+
+**Destinatari:** Amministratore · Proprietario
+
+Vuole che ogni fattura fornitore approvata conti nella dichiarazione IVA. DesKilo lascia fuori una fattura finché la sua IVA non è certa, gliela indica e Le permette di indicare ciò che manca.
+
+**Passaggi**
+
+1. Apra [Dichiarazione IVA](app:/vat-declarations) e tocchi **Apri la dichiarazione**. Sopra i riquadri si legge, per esempio: «1 fattura non è in questa dichiarazione: IVA 444,00 €». Sotto c'è ogni fattura con il fornitore, il numero e il motivo.
+2. Tocchi **Indicare l'IVA detraibile** accanto alla fattura.
+3. Controlli per ogni riga l'aliquota IVA, l'IVA e la **Quota detraibile (%)**, e attivi **Servizio acquistato** se la riga lo è. Se la fattura non ha una data, inserisca la **Data sul documento**.
+4. Tocchi **Salva**. La fattura esce dall'elenco.
+5. Se la dichiarazione era già preparata, tocchi di nuovo **Prepara**, perché i suoi importi comprendano la fattura.
+
+**Da sapere**
+
+- **Perché una fattura resta fuori.** Ha dell'IVA, ma qualcosa manca o non torna: «Non è indicata l'aliquota IVA.», «Non è indicata la quota detraibile.» o «L'IVA non corrisponde alla sua aliquota.» Questo si corregge qui. Se manca il tasso di cambio, o se la detrazione dell'IVA è disattivata per l'attività, indicare l'IVA non serve e non viene offerto alcun pulsante.
+- **Una fattura senza data conta**, nel giorno della sua approvazione. È indicata a parte, perché Lei possa inserire la data che sta sulla carta.
+- **Dove si trova ancora.** **Indicare l'IVA detraibile** è anche nella pagina della fattura e in **Acquisti**. Nella tabella di uno schermo grande la fattura ha un segno accanto al fornitore e il pulsante è nella sua riga. L'elenco delle fatture mancanti compare anche in [Il periodo quadra?](help:user.money.accounting.period-check) una volta controllato il periodo.
+- **Chi può farlo.** Chi ha il permesso **Approvare le spese**. Gli altri leggono che cosa manca e chi può indicarlo. Se la fattura l'ha inviata Lei, un'altra persona con questo permesso ne indica l'IVA; l'app dice chi può.
+- **Ciò che è pagato e dovuto non cambia.** Si indica solo l'IVA. L'importo della fattura resta lo stesso.
+- **Prima della presentazione l'app chiede conferma.** Finché manca una fattura, o se l'elenco non è stato letto, **Segna come presentata**, il file di presentazione e **Inviare tramite MTD** chiedono prima. **Annulla** non presenta nulla. **Presentare comunque** prosegue senza le fatture mancanti.
+- **Una fattura di un periodo già presentato** resta nell'elenco delle dichiarazioni successive finché non se ne indica l'IVA. La prossima dichiarazione che prepara la riporta allora come correzione.
+- Un'attività che non applica l'IVA non la detrae: le sue fatture non chiedono nulla.
+
+**Vedi anche:** [Preparare la dichiarazione IVA](help:user.money.vat.declaration) · [Compilare una fattura fornitore](help:user.money.purchases.bill-form)
 
 <!-- anchor: user.money.einvoice.overview -->
 ### La piattaforma di fatturazione elettronica

@@ -23,9 +23,13 @@
 //   right — the classic seller-left/client-right address row and the
 //   right-aligned totals block of a French facture.
 //
+// A value filled into a template is guarded first (markup_guard.dart): it is
+// never read as markup, and is opened again when a block stores its text.
+//
 // No template language, tracing, report-kind registry or application type is
 // here: the host expands its own template and hands over the rendered text, or
 // the finished bands.
+import 'markup_guard.dart';
 import 'paper.dart';
 
 /// One renderable block of a band.
@@ -94,7 +98,7 @@ class ReportImage extends ReportBlock {
               .firstOrNull ??
           align;
     }
-    return ReportImage(parts.first, size: size, align: align);
+    return ReportImage(openMarkup(parts.first), size: size, align: align);
   }
 
   final String name;
@@ -206,7 +210,12 @@ Set<String> reportImageRefs(RenderedReport report) {
 
 /// Line-by-line markup → blocks; see the header comment for the rules.
 List<ReportBlock> parseReportMarkup(String rendered) =>
-    _parseLines(rendered.split('\n'));
+    _parseLines([for (final line in rendered.split('\n')) ..._linesOf(line)]);
+
+/// The lines a [line] of a filled template stands for: the line breaks of a guarded value divide it, but not in a row,
+/// where the lines of a value stay together in their cell.
+List<String> _linesOf(String line) =>
+    line.contains(guardedLineBreak) && !line.contains('|') ? line.split(guardedLineBreak) : [line];
 
 List<ReportBlock> _parseLines(List<String> lines) {
   final blocks = <ReportBlock>[];
@@ -220,9 +229,9 @@ List<ReportBlock> _parseLines(List<String> lines) {
       pendingSpace = blocks.isNotEmpty;
       continue;
     }
-    // A heading or a small-print line whose field was empty arrives as a bare marker: no line, and the space around it
-    // stays one.
-    if (const {'#', '##', '>'}.contains(trimmed)) continue;
+    // A heading, a total, a bold or a small-print line whose field was empty arrives as a bare marker: no line, and the
+    // space around it stays one.
+    if (const {'#', '##', '>', '=', '****'}.contains(trimmed)) continue;
     if (pendingSpace) {
       blocks.add(const ReportSpacer());
       pendingSpace = false;
@@ -272,7 +281,9 @@ ReportBlock _lineBlock(String trimmed) {
 }
 
 /// #4861 -- `**text**`, the bold a person writes in a band, is never printed as such: a table row whose every filled cell is
-/// wrapped in it is a bold row (`= a | b`), and the markers are dropped from whatever else carries them.
+/// wrapped in it is a bold row (`= a | b`), and the markers are dropped from whatever else carries them. The two stars of
+/// a guarded value are text and stay.
 bool _strong(String cell) => cell.length > 4 && cell.startsWith('**') && cell.endsWith('**');
 
-String _plain(String text) => text.contains('**') ? text.replaceAll('**', '') : text;
+/// The words of a block: without the bold markers of the designer, with every guarded value opened.
+String _plain(String text) => openMarkup(text.contains('**') ? text.replaceAll('**', '') : text);

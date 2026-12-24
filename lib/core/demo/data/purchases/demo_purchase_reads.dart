@@ -8,6 +8,7 @@ import 'demo_purchase_book.dart';
 import 'demo_purchase_rules.dart';
 import 'demo_purchase_tax.dart';
 import 'demo_purchases_domain.dart';
+import 'demo_supplier_credits.dart';
 
 class DemoPurchaseReads {
   DemoPurchaseReads(this._b);
@@ -28,9 +29,9 @@ class DemoPurchaseReads {
       if (d.summary.id != purchaseId) continue;
       final owed = [
         for (final r in _b.payables)
-          if (r.purchase.id == purchaseId) r.obligation,
+          if (r.purchase.id == purchaseId) demoAsRead(_b, r.obligation),
       ];
-      return demoWithObligations(d, owed, booking: demoBookingOf(_b, d, owed));
+      return demoWithObligations(d, owed, booking: demoBookingOf(_b, d, owed), credit: demoCreditOf(_b, d));
     }
     final row = _b.payables.firstWhere(
       (r) => r.purchase.id == purchaseId,
@@ -50,6 +51,7 @@ class DemoPurchaseReads {
       ? const []
       : [
           for (final p in _b.payables)
-            if (kind == null || p.obligation.creditorKind == kind) p,
+            if (kind == null || p.obligation.creditorKind == kind)
+              PayableRow(obligation: demoAsRead(_b, p.obligation), purchase: p.purchase),
         ];
 }

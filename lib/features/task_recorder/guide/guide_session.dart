@@ -4,17 +4,15 @@
 //
 // The session holds ONE run of a reviewed guide and feeds it what really
 // happens: the actions and outcomes the recorder's own capture already
-// resolves (the screen seams of recorder_seam.dart and the generic layer
-// of ui_capture.dart, #2142). They reach the session through
-// [GuideEvents.sink] — the same static-hook idiom as `UiCapture.current`
-// and `guardedCommandWatcher`, so there is no second event bus, and
-// nothing is listened to while no guide runs.
+// resolves (what the screens report and the generic layer of
+// ui_capture.dart). They reach the session through the app's one observer
+// (core/observe/), to which it listens only while a guide runs.
 //
 // The run is bound to the installation and account it was started in, and
 // to one business: the one in which its first step on a business page was
 // done. When one of them changes, or the workspace turns the task recorder
 // off, the run pauses with its reason; resuming rechecks them and a command
-// step that was waiting is asked again, never assumed (guide_runner.dart).
+// step that was waiting is asked again, never assumed (guide_run.dart in the package).
 // Nothing here enters a value or starts a command, so whether the person may
 // follow the guide is asked at the start and on resuming, not at each step:
 // the server decides about every command itself.
@@ -28,24 +26,13 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../app/route_classes.dart' show isPersonalLayer;
 import '../../../core/help/help_arbiter.dart';
+import '../../../core/observe/task_observer.dart';
 import '../application/recorder_controller.dart' show RecorderScope;
 import '../providers/recorder_providers.dart';
-import 'guide_destination.dart';
+import 'app_guides.dart';
 import 'guide_replay.dart';
-import 'guide_runner.dart';
 
 part 'guide_session.g.dart';
-
-/// What the live capture tells a running guide.
-abstract interface class GuideEventSink {
-  Object? action(String actionId, {String? target});
-  void outcome(String outcomeId, {required Object? token});
-}
-
-/// The running guide's event hook; null while no guide runs.
-abstract final class GuideEvents {
-  static GuideEventSink? sink;
-}
 
 /// Why a run is paused.
 enum GuidePauseReason {
@@ -96,7 +83,7 @@ class GuideSessionState {
 
 /// Holds the running guide and feeds it what the person really does.
 @Riverpod(keepAlive: true)
-class GuideSession extends _$GuideSession implements GuideEventSink {
+class GuideSession extends _$GuideSession with TaskListener {
   RecorderScope? _startScope;
   late DeskiloReplayAuthorizer _authorizer;
 
@@ -110,6 +97,9 @@ class GuideSession extends _$GuideSession implements GuideEventSink {
   /// is open, as soon as that one is known.
   bool _bound = false;
   ProviderSubscription<GuideReplayFacts?>? _factsWatch;
+
+  /// Ends the listening of the run that is going on; null while none is.
+  void Function()? _stopListening;
 
   @override
   GuideSessionState build() {
@@ -146,7 +136,7 @@ class GuideSession extends _$GuideSession implements GuideEventSink {
       guideReplayFactsProvider,
       (_, _) => _checkBusiness(),
     );
-    GuideEvents.sink = this;
+    _stopListening = taskObserver.listen(this);
     _set(GuideRun(linked), pauseReason: null);
     return true;
   }
@@ -172,7 +162,31 @@ class GuideSession extends _$GuideSession implements GuideEventSink {
 
   // ── what really happened ──────────────────────────────────────────────
 
+  /// A guide points at controls and pages, so it follows each of them.
   @override
+  bool get followsControls => true;
+
+  @override
+  void step(TaskStep step) => action(step.action, target: step.target);
+
+  /// Every command is answered with a token, also one that no step waits for:
+  /// its result is a moment to look at which business is open.
+  @override
+  Object? attempt(TaskStep step) => (asked: action(step.action, target: step.target));
+
+  @override
+  void result(
+    Object token,
+    String outcome, {
+    Map<String, Object?> payload = const {},
+  }) {
+    if (token case (asked: final Object? asked)) {
+      this.outcome(outcome, token: asked);
+    }
+  }
+
+  /// The person did [actionId]; the answer is the token of a command that a
+  /// step of the guide waits for.
   Object? action(String actionId, {String? target}) {
     _checkBusiness();
     Object? token;
@@ -183,7 +197,7 @@ class GuideSession extends _$GuideSession implements GuideEventSink {
     return token;
   }
 
-  @override
+  /// The command of [token] ended with [outcomeId].
   void outcome(String outcomeId, {required Object? token}) {
     _checkBusiness();
     _change((run) {
@@ -327,6 +341,7 @@ class GuideSession extends _$GuideSession implements GuideEventSink {
     _askedIn.clear();
     _factsWatch?.close();
     _factsWatch = null;
-    if (identical(GuideEvents.sink, this)) GuideEvents.sink = null;
+    _stopListening?.call();
+    _stopListening = null;
   }
 }

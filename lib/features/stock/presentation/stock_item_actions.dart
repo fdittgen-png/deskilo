@@ -275,19 +275,7 @@ class StockItemActions {
     _reloadStockRegistry(ref);
   }
 
-  /// The supplier articles that name the item; they are read again.
-  Future<void> editSuppliers(StockRegistryRow row) async {
-    await showStockMappings(
-      context,
-      ref.read(stockConfigCommandsProvider),
-      workspaceId: workspaceId,
-      itemId: row.itemId,
-      itemName: nameOf(row),
-      groups: itemGroupsIfOn(ref),
-    );
-    if (!context.mounted) return;
-    ref.invalidate(
-      stockItemMappingsProvider((workspaceId: workspaceId, itemId: row.itemId)),
-    );
-  }
+  /// The supplier articles that name the item; each save reads them again for the item's page too.
+  Future<void> editSuppliers(StockRegistryRow row) =>
+      showStockMappings(context, workspaceId: workspaceId, itemId: row.itemId, itemName: nameOf(row));
 }

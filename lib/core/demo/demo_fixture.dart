@@ -23,6 +23,7 @@ import 'data/calendar_repository.dart';
 import 'data/conversation_visibility.dart';
 import 'data/credit_repository.dart';
 import 'data/decision_effects.dart';
+import 'data/demo_class_week.dart' show demoClassesAt;
 import 'data/demo_money.dart';
 import 'data/demo_sessions.dart' show demoSessionCalendar;
 import 'data/deployment_repository.dart';
@@ -246,6 +247,9 @@ class DemoFixture implements DemoSpaceParts {
     seedDemoConversations(workspaces, today);
     seedDemoNegotiations(money, today);
     seedDemoVatDeclarations(money, today);
+    demoClassesAt(money, demoFirstSpaceId,
+        zoneName: () => workspaces.workspaces.where((w) => w.id == demoFirstSpaceId).firstOrNull?.timezone,
+        closedDays: () => workspaces.closureDays.where((c) => c.workspaceId == demoFirstSpaceId).map((c) => c.day));
     seedDemoCalendar(calendar, reservations: reservations, money: money, events: events,
         sessions: () => demoSessionCalendar(money, actor.memberId)); // #3636 the persona's classes
     wireDecisionEffects(events,

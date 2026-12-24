@@ -2964,16 +2964,17 @@ Un fournisseur a envoyé une facture et vous voulez que l'espace la doive, avec 
 
 **Étapes**
 
-1. Dans **Achats**, touchez **Ajouter une facture fournisseur**, ou passez par **Ajouter un achat / une dépense**.
-2. Choisissez le **Fournisseur** et saisissez le **Numéro de facture**, les lignes et le **Total**. Une facture enregistrée incomplète reste un brouillon : « Un brouillon : envoyez-le pour approbation une fois complet. »
-3. Touchez **Envoyer pour approbation**.
-4. Une autre personne ouvre [Factures fournisseurs à approuver](https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals) et touche **Approuver**, ou **Refuser** en donnant la raison. Vous travaillez seul ? Ouvrez-la vous-même.
-5. Une fois approuvée, la facture est due au fournisseur jusqu'à son paiement.
+1. Après une livraison, ouvrez la commande et touchez **Saisir la facture du fournisseur** : le formulaire s'ouvre avec les lignes de la commande. Sans commande, touchez **Ajouter une facture fournisseur** dans **Achats**, ou passez par **Ajouter un achat / une dépense**.
+2. Remplissez le formulaire : voir [Remplir une facture fournisseur](#remplir-une-facture-fournisseur).
+3. Touchez **Enregistrer le brouillon**. La page de la facture indique : « Un brouillon : envoyez-le pour approbation une fois complet. »
+4. Touchez **Envoyer pour approbation**.
+5. Une autre personne ouvre [Factures fournisseurs à approuver](https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals) et touche **Approuver**, ou **Refuser** en donnant la raison. Vous travaillez seul ? Ouvrez-la vous-même.
+6. Une fois approuvée, la facture est due au fournisseur jusqu'à son paiement.
 
 **Bon à savoir**
 
-- Une facture a besoin de son fournisseur et d'un montant avant d'être envoyée.
-- Choisissez le **Bon de commande** de la facture et ses montants partent de ce que la marchandise acceptée laisse à facturer, factures précédentes déduites ; tant que rien n'est accepté, du total de la commande. Corrigez-les d'après le papier. Sous **Comparaison avec la commande**, une ligne qui facture plus que l'accepté propose **Reprendre la quantité acceptée** pendant la saisie.
+- Une facture a besoin de son fournisseur, de sa date et d'un montant avant d'être envoyée. Jusque-là, vous pouvez la corriger : voir [Modifier une facture en brouillon](#modifier-une-facture-en-brouillon).
+- Le bouton de la page de la commande est là dès que de la marchandise a été acceptée et tant qu'aucune facture ne nomme la commande.
 - Une autre personne décide d'une facture que vous avez saisie ou envoyée : sa page montre **En attente de :** et les noms de celles qui le peuvent.
 - Si personne d'autre ne peut décider, c'est vous : le bouton indique **Approuver (vous êtes la seule personne à pouvoir le faire)**. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. La décision reste sur la page de la facture, sous **Décidé par la seule personne qui le pouvait**, et dans les événements. Dès qu'une deuxième personne peut décider, votre prochaine facture l'attend.
 - Sur un côté test qui n'a jamais été réel, le propriétaire approuve et paie seul sa propre facture, même si une autre personne le pouvait. La page dit qui déciderait du côté réel : voir [À quoi sert un espace de test](#à-quoi-sert-un-espace-de-test).
@@ -2982,6 +2983,59 @@ Un fournisseur a envoyé une facture et vous voulez que l'espace la doive, avec 
 - Saisir une facture demande **Saisir les factures fournisseur**. La décider demande **Approuver les dépenses**.
 
 **Voir aussi:** [Ce que l'espace doit : À payer](#ce-que-lespace-doit--à-payer) · [Soldes des fournisseurs](#soldes-des-fournisseurs)
+
+<!-- anchor: user.money.purchases.bill-form -->
+### Remplir une facture fournisseur
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous avez le papier du fournisseur devant vous et vous voulez enregistrer ce qu'il facture, ainsi que la TVA que l'entreprise peut déduire.
+
+**Étapes**
+
+1. Choisissez le **Fournisseur**.
+2. Saisissez le **Numéro de facture** et la **Date de la facture** inscrits sur le papier.
+3. Si la facture règle une commande, choisissez-la sous **Bon de commande**. Ses lignes sont remplies pour vous.
+4. Saisissez le **Total TTC** de la ligne.
+5. Choisissez le taux sous **TVA sur cette dépense**, ou **Sans TVA**.
+6. Sous **À quoi cela sert-il ?**, dites pourquoi vous l'avez acheté : par exemple **Usage courant**, **Prestation achetée**, **Marchandises à revendre** ou **Équipement durable**.
+7. Si une partie de la TVA ne peut pas être déduite, touchez **Plus de détails sur cette ligne** et baissez la **Part déductible (%)**.
+8. Touchez **Ajouter une ligne** pour chaque autre chose inscrite sur le papier.
+9. Comparez **TVA** et **Total**, sous les lignes, avec le papier.
+10. Choisissez la **Catégorie**, vérifiez l'**Échéance** et touchez **Enregistrer le brouillon**.
+
+**Bon à savoir**
+
+- **Ce que l'application propose.** Le taux de TVA, la part déductible et l'usage viennent de la commande, de l'article, de la dernière facture de ce fournisseur ou de la catégorie. Ce que vous choisissez vous-même reste, même si vous changez ensuite autre chose. Pour un fournisseur à l'étranger, seule la commande ou une facture précédente propose un taux ; sinon, choisissez-le vous-même.
+- **Ce qui est déduit.** La phrase sous une ligne donne son taux, sa TVA et la part de cette TVA qui est déductible. Une facture dont une ligne n'a pas de taux de TVA ne déduit rien tant que sa TVA n'est pas indiquée : voir [Les factures absentes de la déclaration de TVA](#les-factures-absentes-de-la-déclaration-de-tva).
+- **Plus de détails sur cette ligne** contient aussi **Dont taxe**, pour un papier qui diffère d'un centime, la **Description**, l'**Article acheté** avec sa quantité et son unité, et **Où imputer le coût**. Les deux derniers sont là quand l'entreprise s'en sert.
+- **La commande.** Les montants partent de ce que la marchandise acceptée laisse à facturer, factures précédentes déduites ; tant que rien n'est accepté, du total de la commande. Corrigez-les d'après le papier. Les lignes que vous aviez saisies restent à côté de celles de la commande : supprimez ce qui serait compté deux fois. Sous **Comparaison avec la commande**, une ligne qui facture plus que l'accepté propose **Reprendre la quantité acceptée**.
+- **L'échéance** est calculée d'après la date de la facture et le délai de paiement du fournisseur, sinon le délai habituel de l'entreprise. Un jour que vous saisissez vous-même reste.
+- Une entreprise sans TVA ne voit ni taux, ni part, ni total de TVA.
+
+**Voir aussi:** [La catégorie d'une facture fournisseur](#la-catégorie-dune-facture-fournisseur) · [Catégories de dépenses](#catégories-de-dépenses) · [Enregistrer une livraison](#enregistrer-une-livraison)
+
+<!-- anchor: user.money.purchases.bill-draft -->
+### Modifier une facture en brouillon
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous avez enregistré une facture fournisseur et vous voulez la corriger avant de l'envoyer pour approbation.
+
+**Étapes**
+
+1. Ouvrez le brouillon dans **Achats** et touchez **Modifier**. Le formulaire montre tout ce que vous avez enregistré.
+2. Corrigez ce qui est faux et touchez **Enregistrer le brouillon**.
+3. Touchez **Envoyer pour approbation** quand la facture est complète.
+
+**Bon à savoir**
+
+- **Quelqu'un d'autre a modifié le brouillon entre-temps.** Rien n'est enregistré, et le formulaire le dit. Vos saisies sont toujours là : notez ce dont vous avez besoin, touchez **Recharger et abandonner mes saisies** et saisissez-le de nouveau.
+- **Quelqu'un a envoyé le brouillon entre-temps.** Ce n'est plus un brouillon : le formulaire se ferme et indique que vos saisies n'ont pas été enregistrées.
+- **Une facture sans date n'est pas envoyée.** L'application indique que la date manque. Touchez **Modifier**, saisissez la **Date de la facture** inscrite sur le papier, enregistrez et envoyez de nouveau la facture.
+- Seul un brouillon peut être modifié, et cela demande **Saisir les factures fournisseur**.
+
+**Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](#une-facture-fournisseur-de-la-saisie-à-lapprobation) · [Remplir une facture fournisseur](#remplir-une-facture-fournisseur)
 
 <!-- anchor: user.money.purchases.delivery -->
 ### Enregistrer une livraison
@@ -3276,20 +3330,26 @@ Tout ce qu'un client achète pour utiliser l'entreprise figure sur une seule pag
 
 **Public:** Administrateur·rice · Propriétaire
 
-Les catégories sous lesquelles une dépense ou un justificatif est classé forment la liste propre de l’entreprise, avec ses propres mots. Une entreprise commence avec quatre : Café et cuisine, Fournitures, Équipement et Autre.
+Les catégories sous lesquelles une dépense, un justificatif ou une facture fournisseur est classé forment la liste propre de l’entreprise, avec ses propres mots. Une entreprise commence avec quatre : Café et cuisine, Fournitures, Équipement et Autre.
 
 **Étapes**
 
 1. Ouvrez **Paramètres**, puis **Données de référence**, puis **Catégories de dépenses**.
 2. Touchez **Nouvelle catégorie**, donnez son **Nom** et enregistrez. Touchez une catégorie pour la renommer, ou utilisez **Monter** et **Descendre** pour les ranger dans l’ordre où le formulaire de dépense les propose.
-3. Touchez **Retirer** sur une catégorie qui ne sert plus : elle n’est plus proposée pour une nouvelle dépense. **Catégories retirées** les liste, avec **Rétablir**.
+3. Si l’entreprise facture la TVA, vous pouvez aussi saisir le **Taux de TVA habituel (%)** et la **Part déductible habituelle (%)** des factures classées ici. Les deux sont facultatifs.
+4. Touchez **Retirer** sur une catégorie qui ne sert plus : elle n’est plus proposée pour une nouvelle dépense. **Catégories retirées** les liste, avec **Rétablir**.
 
 **Bon à savoir**
 
 - Une dépense garde la catégorie sous laquelle elle a été classée : renommer ou retirer une catégorie ne change jamais ce qui est déjà classé.
 - Une catégorie intégrée se lit avec les mots de l’application jusqu’à ce que vous lui donniez un nom à vous ; enregistrer un nom vide rend les mots de l’application.
 - Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
-- Le formulaire de dépense et celui du justificatif ne proposent que les catégories de cette liste.
+- Le formulaire de dépense, celui du justificatif et celui d’une facture fournisseur ne proposent que les catégories de cette liste.
+- **Le taux de TVA habituel** est rempli sur une facture fournisseur de cette catégorie quand ni la commande, ni l’article, ni la dernière facture de ce fournisseur ne donnent un taux. S’il est vide, c’est le taux normal de l’entreprise. Pour un fournisseur à l’étranger, il n’est pas proposé.
+- **La part déductible habituelle** est remplie quand la dernière facture de ce fournisseur n’en donne pas. Si elle est vide, toute la TVA est déductible.
+- Sur la facture, vous pouvez choisir autre chose, et votre choix reste. Un nouveau taux habituel ou une nouvelle part habituelle ne change aucune facture déjà enregistrée.
+
+**Voir aussi:** [Remplir une facture fournisseur](#remplir-une-facture-fournisseur)
 
 <!-- anchor: user.money.service.categories -->
 ### Catégories de services
@@ -7736,6 +7796,7 @@ Vous voulez la TVA d'une période calculée à partir de vos factures et de vos 
 
 **Bon à savoir**
 
+- **Des factures peuvent manquer dans une déclaration.** Elle nomme chacune d'elles, et l'application vous interroge avant le dépôt : voir [Les factures absentes de la déclaration de TVA](#les-factures-absentes-de-la-déclaration-de-tva).
 - Elle n'existe que sous le régime des assujettis à la TVA. La note en haut indique quand la TVA de la période devient exigible.
 - Le serveur calcule les montants, à partir des factures, des encaissements enregistrés un à un et de l'exigibilité de chaque facture. Chaque taux est ventilé par catégorie : taux normal, autoliquidation, exonération et taux zéro restent séparés. Les factures de regroupement sont écartées ; leur paiement compte pour les factures qu'elles regroupent.
 - Une déclaration passe de **Brouillon** à **Préparée** puis **Déposée**. La préparer à nouveau remplace les montants ; une fois déposée, plus rien ne la modifie. Si une facture ou un encaissement de la période a changé depuis la préparation, l'application refuse de la marquer déposée tant qu'elle n'a pas été préparée à nouveau.
@@ -7748,6 +7809,34 @@ Vous voulez la TVA d'une période calculée à partir de vos factures et de vos 
 - C'est une aide au dépôt, pas un conseil fiscal. Vérifiez-la avec votre comptabilité avant de la déposer.
 
 **Voir aussi:** [Exigibilité de la TVA](#exigibilité-de-la-tva) · [Exports comptables](#exports-comptables)
+
+<!-- anchor: user.money.vat.left-out -->
+### Les factures absentes de la déclaration de TVA
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez que chaque facture fournisseur approuvée compte dans la déclaration de TVA. DesKilo laisse une facture de côté tant que sa TVA n'est pas certaine, vous la nomme et vous permet d'indiquer ce qui manque.
+
+**Étapes**
+
+1. Ouvrez [Déclaration de TVA](https://fdittgen-png.github.io/deskilo/#/vat-declarations) et touchez **Ouvrir la déclaration**. Au-dessus des cases, vous lisez par exemple : « 1 facture n'est pas dans cette déclaration : TVA 444,00 € ». Chaque facture suit, avec son fournisseur, son numéro et la raison.
+2. Touchez **Indiquer la TVA déductible** à côté de la facture.
+3. Vérifiez pour chaque ligne le taux de TVA, la TVA et la **Part déductible (%)**, et activez **Prestation achetée** si la ligne en est une. Si la facture n'a pas de date, saisissez la **Date figurant sur le document**.
+4. Touchez **Enregistrer**. La facture quitte la liste.
+5. Si la déclaration était déjà préparée, touchez de nouveau **Préparer**, pour que ses montants comprennent la facture.
+
+**Bon à savoir**
+
+- **Pourquoi une facture est laissée de côté.** Elle porte de la TVA, mais quelque chose manque ou ne va pas : « Aucun taux de TVA n'est indiqué. », « La part déductible n'est pas indiquée. » ou « La TVA ne correspond pas à son taux. » Cela se répare ici. Si le taux de change manque, ou si la déduction de la TVA est désactivée pour l'entreprise, indiquer la TVA n'y change rien et aucun bouton n'est proposé.
+- **Une facture sans date est comptée**, au jour de son approbation. Elle est nommée à part, pour que vous puissiez saisir la date du papier.
+- **Où la trouver encore.** **Indiquer la TVA déductible** se trouve aussi sur la page de la facture et dans **Achats**. Dans le tableau d'un grand écran, la facture porte un signe à côté de son fournisseur, et le bouton est dans sa ligne. La liste des factures absentes apparaît aussi sous [La période est-elle juste ?](#la-période-est-elle-juste) une fois la période vérifiée.
+- **Qui peut le faire.** Toute personne qui a le droit **Approuver les dépenses**. Les autres lisent ce qui manque et qui peut l'indiquer. Si vous avez soumis la facture vous-même, une autre personne ayant ce droit indique sa TVA ; l'application dit qui le peut.
+- **Ce qui est payé et dû ne change pas.** Seule la TVA est indiquée. Le montant de la facture reste le même.
+- **Avant le dépôt, l'application demande confirmation.** Tant qu'une facture manque, ou que la liste n'a pas pu être lue, **Marquer comme déposée**, le fichier de dépôt et **Déposer via MTD** posent d'abord la question. **Annuler** ne dépose rien. **Déclarer quand même** continue sans les factures absentes.
+- **Une facture d'une période déjà déposée** reste dans la liste des déclarations suivantes jusqu'à ce que sa TVA soit indiquée. La prochaine déclaration que vous préparez la reprend alors comme correction.
+- Une entreprise qui ne facture pas de TVA n'en déduit pas : ses factures ne demandent rien.
+
+**Voir aussi:** [Préparer la déclaration de TVA](#préparer-la-déclaration-de-tva) · [Remplir une facture fournisseur](#remplir-une-facture-fournisseur)
 
 <!-- anchor: user.money.einvoice.overview -->
 ### La plateforme de facturation électronique

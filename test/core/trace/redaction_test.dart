@@ -29,7 +29,7 @@ void main() {
 
     test('an IBAN', () {
       expect(
-        redactTraceLine('payment_instructions FR7610278090530002067120122'),
+        redactTraceLine('payment_instructions FR7630006000011234567890189'),
         contains('<iban>'),
       );
     });

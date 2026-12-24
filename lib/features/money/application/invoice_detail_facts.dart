@@ -29,7 +29,7 @@ class InvoiceDetailFacts {
     required bool showMemberName,
     String? heldReason,
   }) => InvoiceDetailFacts(
-    // #910 — "Billed to: , SASU KaloA, …": the name was empty and its
+    // #910 — "Billed to: , SASU Exemple, …": the name was empty and its
     // comma stayed behind. Build the parts, then join.
     billedTo: [
       invoice.clientName,

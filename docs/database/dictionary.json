@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 445,
-            "columns": 7141,
+            "columns": 7157,
             "domains": 0,
             "partitions": 0,
             "foreignKeys": 1222
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "af228ff9ecc985a8055355e2dcedfc6ef411d573e025b41afcca47ff5a5d8d6a",
+        "checksum": "aa10c20250df1eb9f6fd07dadae95e8fcfeb8b23e8376bbb723304c5965cc2da",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1331,
+        "schemaMarker": 1340,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -29269,6 +29269,51 @@
                     "comment": "The member who cancelled the order; null for an order not cancelled, or cancelled by an account that is no member.",
                     "notNull": false,
                     "position": 19
+                },
+                {
+                    "name": "closed_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "close_reason",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 21
+                },
+                {
+                    "name": "closed_by_member_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 22
+                },
+                {
+                    "name": "closed_revision",
+                    "type": "integer",
+                    "comment": "the revision that holds what was delivered when the rest was closed; the one before it keeps what was ordered",
+                    "notNull": false,
+                    "position": 23
+                },
+                {
+                    "name": "close_request_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 24
+                },
+                {
+                    "name": "closed_ordered",
+                    "type": "numeric",
+                    "comment": "the goods ordered when the rest was closed; empty when they are counted in several units",
+                    "notNull": false,
+                    "position": 25
+                },
+                {
+                    "name": "closed_delivered",
+                    "type": "numeric",
+                    "notNull": false,
+                    "position": 26
                 }
             ],
             "indexes": [
@@ -29350,6 +29395,31 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((status = 'cancelled'::text) = (cancelled_at IS NOT NULL)))"
+                },
+                {
+                    "name": "customer_orders_close_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "close_reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(close_reason) <= 500))"
+                },
+                {
+                    "name": "customer_orders_closed_rest",
+                    "type": "check",
+                    "columns": [
+                        "closed_at",
+                        "closed_revision",
+                        "close_request_id",
+                        "close_reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((closed_at IS NULL) = (closed_revision IS NULL)) AND ((closed_at IS NULL) = (close_request_id IS NULL)) AND ((closed_at IS NULL) = (close_reason = ''::text))))"
                 },
                 {
                     "name": "customer_orders_order_type_check",
@@ -34142,7 +34212,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK (((type = 'sole_decision'::text) OR ((type = 'session_room_moved'::text) OR ((type = 'session_room_reserved'::text) OR ((type = 'session_room_reservation'::text) OR ((type = 'session_join_request'::text) OR ((type = 'session_request_declined'::text) OR ((type = 'session_request_accepted'::text) OR ((type = 'session_pass_ending'::text) OR ((type = 'session_below_minimum'::text) OR ((type = 'session_cancelled_late'::text) OR ((type = 'session_booked_late'::text) OR ((type = 'session_substitute'::text) OR ((type = 'session_late_check_in'::text) OR ((type = 'session_moved'::text) OR ((type = 'session_called_off'::text) OR ((type = 'session_place_offered'::text) OR ((type = 'session_reminder'::text) OR ((type = 'session_booked'::text) OR ((type = 'party_link_requested'::text) OR ((type = 'member_roles_left'::text) OR ((type = 'supplier_party_link'::text) OR ((type = 'billing_party_link_requested'::text) OR ((type = 'stock_count_overdue'::text) OR ((type = 'einvoice_outcome_unknown'::text) OR ((type = 'stock_low'::text) OR ((type = 'payment_attempt_unreadable'::text) OR ((type = 'credential_change'::text) OR ((type = 'kiosk_device'::text) OR ((type = 'invoice_issued'::text) OR ((type = 'settlement_review'::text) OR ((type = 'privacy_incident'::text) OR ((type = 'invoice_payment_reversed'::text) OR ((type = 'payment_instructions_change'::text) OR ((type = 'badge_security_alert'::text) OR (type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text])))))))))))))))))))))))))))))))))))))"
+                    "definition": "CHECK (((type = 'purchase_tax_qualified'::text) OR ((type = 'sole_decision'::text) OR ((type = 'session_room_moved'::text) OR ((type = 'session_room_reserved'::text) OR ((type = 'session_room_reservation'::text) OR ((type = 'session_join_request'::text) OR ((type = 'session_request_declined'::text) OR ((type = 'session_request_accepted'::text) OR ((type = 'session_pass_ending'::text) OR ((type = 'session_below_minimum'::text) OR ((type = 'session_cancelled_late'::text) OR ((type = 'session_booked_late'::text) OR ((type = 'session_substitute'::text) OR ((type = 'session_late_check_in'::text) OR ((type = 'session_moved'::text) OR ((type = 'session_called_off'::text) OR ((type = 'session_place_offered'::text) OR ((type = 'session_reminder'::text) OR ((type = 'session_booked'::text) OR ((type = 'party_link_requested'::text) OR ((type = 'member_roles_left'::text) OR ((type = 'supplier_party_link'::text) OR ((type = 'billing_party_link_requested'::text) OR ((type = 'stock_count_overdue'::text) OR ((type = 'einvoice_outcome_unknown'::text) OR ((type = 'stock_low'::text) OR ((type = 'payment_attempt_unreadable'::text) OR ((type = 'credential_change'::text) OR ((type = 'kiosk_device'::text) OR ((type = 'invoice_issued'::text) OR ((type = 'settlement_review'::text) OR ((type = 'privacy_incident'::text) OR ((type = 'invoice_payment_reversed'::text) OR ((type = 'payment_instructions_change'::text) OR ((type = 'badge_security_alert'::text) OR (type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text]))))))))))))))))))))))))))))))))))))))"
                 },
                 {
                     "name": "events_workspace_id_fkey",
@@ -41637,6 +41707,14 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 18
+                },
+                {
+                    "name": "recipient_replaced",
+                    "type": "boolean",
+                    "comment": "Begun on the test side: the address is that of the sender, not of the customer.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 19
                 }
             ],
             "comment": "#3673 -- the e-mail sends of issued invoices: one row per attempt (first or sent again), its recipient, language, provider answer and who decided an unconfirmed one.",
@@ -72314,6 +72392,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 26
+                },
+                {
+                    "name": "is_service",
+                    "type": "boolean",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 27
                 }
             ],
             "indexes": [
@@ -72583,6 +72668,18 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "purchase_lines_service_operating",
+                    "type": "check",
+                    "columns": [
+                        "is_service",
+                        "recognition_kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((NOT is_service) OR (recognition_kind = 'operating'::text)))"
                 },
                 {
                     "name": "purchase_lines_tax_cents_check",
@@ -74436,6 +74533,14 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 16
+                },
+                {
+                    "name": "recipient_replaced",
+                    "type": "boolean",
+                    "comment": "Begun on the test side: the address is that of the sender, not of the supplier.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 17
                 }
             ],
             "indexes": [
@@ -74771,6 +74876,20 @@
                     "type": "text",
                     "notNull": false,
                     "position": 24
+                },
+                {
+                    "name": "closed_at",
+                    "type": "timestamp with time zone",
+                    "comment": "when the rest of a partly received order was closed: nothing more is expected and nothing more is received",
+                    "notNull": false,
+                    "position": 25
+                },
+                {
+                    "name": "close_reason",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 26
                 }
             ],
             "indexes": [
@@ -74851,6 +74970,30 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((state = 'cancelled'::text) = (cancelled_at IS NOT NULL)))"
+                },
+                {
+                    "name": "purchase_orders_close_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "close_reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(close_reason) <= 300))"
+                },
+                {
+                    "name": "purchase_orders_closed_rest",
+                    "type": "check",
+                    "columns": [
+                        "closed_at",
+                        "close_reason",
+                        "state"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((closed_at IS NULL) AND (close_reason = ''::text)) OR ((closed_at IS NOT NULL) AND (close_reason <> ''::text) AND (state = 'partly_received'::text))))"
                 },
                 {
                     "name": "purchase_orders_currency_check",
@@ -77248,6 +77391,14 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 20
+                },
+                {
+                    "name": "recipient_replaced",
+                    "type": "boolean",
+                    "comment": "Begun on the test side: the address is that of the sender, not of the customer.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 21
                 }
             ],
             "comment": "#3673 -- the e-mail sends of payment reminders: one row per attempt, its recipient, language, provider answer and who decided an unconfirmed one.",
@@ -90425,6 +90576,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 29
+                },
+                {
+                    "name": "owner_known",
+                    "type": "boolean",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 30
                 }
             ],
             "indexes": [
@@ -96164,6 +96322,13 @@
                     "default": "1",
                     "notNull": true,
                     "position": 14
+                },
+                {
+                    "name": "had_account",
+                    "type": "boolean",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 15
                 }
             ],
             "indexes": [
@@ -118129,7 +118294,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK (((event_type = 'sole_decision'::text) OR ((event_type = 'session_room_moved'::text) OR ((event_type = 'session_room_reserved'::text) OR ((event_type = 'session_room_reservation'::text) OR ((event_type = 'session_join_request'::text) OR ((event_type = 'session_request_declined'::text) OR ((event_type = 'session_request_accepted'::text) OR ((event_type = 'session_pass_ending'::text) OR ((event_type = 'session_below_minimum'::text) OR ((event_type = 'session_cancelled_late'::text) OR ((event_type = 'session_booked_late'::text) OR ((event_type = 'session_substitute'::text) OR ((event_type = 'session_late_check_in'::text) OR ((event_type = 'session_moved'::text) OR ((event_type = 'session_called_off'::text) OR ((event_type = 'session_place_offered'::text) OR ((event_type = 'session_reminder'::text) OR ((event_type = 'session_booked'::text) OR ((event_type = 'party_link_requested'::text) OR ((event_type = 'member_roles_left'::text) OR ((event_type = 'supplier_party_link'::text) OR ((event_type = 'billing_party_link_requested'::text) OR ((event_type = 'stock_count_overdue'::text) OR ((event_type = 'einvoice_outcome_unknown'::text) OR ((event_type = 'stock_low'::text) OR ((event_type = 'payment_attempt_unreadable'::text) OR ((event_type = 'credential_change'::text) OR ((event_type = 'kiosk_device'::text) OR ((event_type = 'invoice_issued'::text) OR ((event_type = 'settlement_review'::text) OR ((event_type = 'privacy_incident'::text) OR ((event_type = 'payment_instructions_change'::text) OR ((event_type = 'badge_security_alert'::text) OR ((event_type IS NULL) OR (event_type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text])))))))))))))))))))))))))))))))))))))"
+                    "definition": "CHECK (((event_type = 'purchase_tax_qualified'::text) OR ((event_type = 'sole_decision'::text) OR ((event_type = 'session_room_moved'::text) OR ((event_type = 'session_room_reserved'::text) OR ((event_type = 'session_room_reservation'::text) OR ((event_type = 'session_join_request'::text) OR ((event_type = 'session_request_declined'::text) OR ((event_type = 'session_request_accepted'::text) OR ((event_type = 'session_pass_ending'::text) OR ((event_type = 'session_below_minimum'::text) OR ((event_type = 'session_cancelled_late'::text) OR ((event_type = 'session_booked_late'::text) OR ((event_type = 'session_substitute'::text) OR ((event_type = 'session_late_check_in'::text) OR ((event_type = 'session_moved'::text) OR ((event_type = 'session_called_off'::text) OR ((event_type = 'session_place_offered'::text) OR ((event_type = 'session_reminder'::text) OR ((event_type = 'session_booked'::text) OR ((event_type = 'party_link_requested'::text) OR ((event_type = 'member_roles_left'::text) OR ((event_type = 'supplier_party_link'::text) OR ((event_type = 'billing_party_link_requested'::text) OR ((event_type = 'stock_count_overdue'::text) OR ((event_type = 'einvoice_outcome_unknown'::text) OR ((event_type = 'stock_low'::text) OR ((event_type = 'payment_attempt_unreadable'::text) OR ((event_type = 'credential_change'::text) OR ((event_type = 'kiosk_device'::text) OR ((event_type = 'invoice_issued'::text) OR ((event_type = 'settlement_review'::text) OR ((event_type = 'privacy_incident'::text) OR ((event_type = 'payment_instructions_change'::text) OR ((event_type = 'badge_security_alert'::text) OR ((event_type IS NULL) OR (event_type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text]))))))))))))))))))))))))))))))))))))))"
                 },
                 {
                     "name": "validation_policies_min_amount_check",
@@ -125862,6 +126027,13 @@
                     "type": "timestamp with time zone",
                     "notNull": false,
                     "position": 53
+                },
+                {
+                    "name": "live_since",
+                    "type": "timestamp with time zone",
+                    "comment": "Since when the business was live for the first time; empty for a side that only ever was a test side. Kept by a trigger, never emptied.",
+                    "notNull": false,
+                    "position": 54
                 }
             ],
             "indexes": [

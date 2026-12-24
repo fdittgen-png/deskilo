@@ -2834,16 +2834,17 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 
 **Steps**
 
-1. In **Purchases**, tap **Add supplier bill**, or use **Add purchase / expense**.
-2. Choose the **Supplier** and enter the **Invoice number**, the lines and the **Total**. A bill saved incomplete stays a draft: "A draft: send it for approval when it is complete."
-3. Tap **Send for approval**.
-4. Another person opens [Supplier bills to approve](app:/money/purchases/approvals) and taps **Approve**, or **Reject** with the reason. Working alone? Open it yourself.
-5. Once approved, the bill is owed to the supplier until it is paid.
+1. After a delivery, open the order and tap **Record the supplier's bill**: the form opens filled with the order's lines. Without an order, tap **Add supplier bill** in **Purchases**, or use **Add purchase / expense**.
+2. Fill in the form: see [Fill in a supplier bill](help:user.money.purchases.bill-form).
+3. Tap **Save draft**. The bill's page says: "A draft: send it for approval when it is complete."
+4. Tap **Send for approval**.
+5. Another person opens [Supplier bills to approve](app:/money/purchases/approvals) and taps **Approve**, or **Reject** with the reason. Working alone? Open it yourself.
+6. Once approved, the bill is owed to the supplier until it is paid.
 
 **Good to know**
 
-- A bill needs its supplier and an amount before it can be sent.
-- Choose the **Purchase order** the bill is for and its amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Under **Compared with the order**, a line that charges more than was accepted offers **Take the accepted quantity** while you enter the bill.
+- A bill needs its supplier, its date and an amount before it can be sent. Until then you can correct it: see [Change a draft bill](help:user.money.purchases.bill-draft).
+- The button on the order's page is there once goods were accepted and while no bill names the order.
 - Somebody else decides a bill you captured or sent: its page shows **Waiting for:** and the names of those who can.
 - If nobody else can decide, you do: the button says **Approve (you are the only one who can)**. Somebody who was invited but has not joined, a paused member and a member without a login do not count. The decision is kept on the page of the bill, under **Decided by the only person who could**, and under **Events**. As soon as a second person can decide, the next bill of yours waits for them.
 - On a test side that was never live, the owner approves and pays their own bill alone, even when somebody else could. The page says who would decide on the live side: see [What a test space is for](help:user.advanced.test-space).
@@ -2852,6 +2853,57 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 - Capturing a bill needs **Capture supplier bills**. Deciding one needs **Approve expenses**.
 
 **See also:** [What the space owes: To pay](help:user.money.purchases.to-pay) · [Supplier balances](help:user.money.suppliers.balance)
+
+### Fill in a supplier bill
+
+**Audience:** Administrator · Owner
+
+You have the supplier's paper in front of you and want to record what it charges, and the VAT the business may deduct.
+
+**Steps**
+
+1. Choose the **Supplier**.
+2. Enter the **Invoice number** and the **Invoice date** that stand on the paper.
+3. If the bill charges an order, choose it under **Purchase order**. Its lines are filled in for you.
+4. Enter the **Total including tax** of the line.
+5. Choose the VAT rate under **VAT on this expense**, or **No VAT**.
+6. Under **What is it for?**, say what you bought it for: for example **Day-to-day use**, **Service bought**, **Goods for resale** or **Long-lasting equipment**.
+7. If part of the VAT may not be deducted, tap **More about this line** and lower the **Deductible share (%)**.
+8. Tap **Add a line** for each further thing on the paper.
+9. Compare **VAT** and **Total** under the lines with the paper.
+10. Choose the **Category**, check the **Due date** and tap **Save draft**.
+
+**Good to know**
+
+- **What the app proposes.** The VAT rate, the deductible share and the purpose come from the order, the item, this supplier's last bill or the category. What you choose yourself stays, even when you change something else afterwards. For a supplier abroad only the order or an earlier bill proposes a rate; otherwise choose it yourself.
+- **What is deducted.** The sentence under a line names its rate, its VAT and how much of that VAT is deductible. A bill whose line has no VAT rate deducts nothing until its VAT is stated: see [Bills missing from the VAT return](help:user.money.vat.left-out).
+- **More about this line** also holds the **Tax included**, for a paper that differs by a cent, the **Description**, the **Item bought** with its quantity and unit, and **Where the cost belongs**. The last two are there when the business uses them.
+- **The order.** The amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Lines you typed before stay beside those of the order: remove what would be charged twice. Under **Compared with the order**, a line that charges more than was accepted offers **Take the accepted quantity**.
+- **The due date** is worked out from the invoice date and the payment term of the supplier, or else the usual term of the business. A day you enter yourself stays.
+- A business without VAT sees no rate, no share and no VAT total.
+
+**See also:** [The category of a supplier bill](help:user.money.purchases.category) · [Expense categories](help:user.money.expense.categories) · [Record a delivery](help:user.money.purchases.delivery)
+
+### Change a draft bill
+
+**Audience:** Administrator · Owner
+
+You saved a supplier bill and want to correct it before it is sent for approval.
+
+**Steps**
+
+1. Open the draft in **Purchases** and tap **Edit**. The form shows everything you saved.
+2. Correct what is wrong and tap **Save draft**.
+3. Tap **Send for approval** when the bill is complete.
+
+**Good to know**
+
+- **Somebody else changed the draft meanwhile.** Nothing is saved, and the form says so. Your entries are still there: note what you need, tap **Load it again and drop my entries** and enter it once more.
+- **Somebody sent the draft meanwhile.** It is no draft any more: the form closes and says that your entries were not saved.
+- **A bill without a date is not sent.** The app says that the date is missing. Tap **Edit**, enter the **Invoice date** from the paper, save, and send the bill again.
+- Only a draft can be edited, and it needs **Capture supplier bills**.
+
+**See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills) · [Fill in a supplier bill](help:user.money.purchases.bill-form)
 
 ### Record a delivery
 
@@ -3134,20 +3186,26 @@ Everything a customer buys to use the business is listed on one page: the member
 
 **Audience:** Administrator · Owner
 
-The categories an expense or a receipt is filed under are the business's own list, in its own words. A business starts with four: Coffee & kitchen, Supplies, Equipment and Other.
+The categories an expense, a receipt or a supplier bill is filed under are the business's own list, in its own words. A business starts with four: Coffee & kitchen, Supplies, Equipment and Other.
 
 **Steps**
 
 1. Open **Settings**, then **Master data**, then **Expense categories**.
 2. Tap **New category**, give its **Name** and save. Tap a category to rename it, or use **Move up** and **Move down** to put them in the order the expense form offers.
-3. Tap **Retire** on a category that is no longer used: it is no longer offered for a new expense. **Retired categories** lists them, with **Bring back**.
+3. Where the business charges VAT, you can also enter the **Usual VAT rate (%)** and the **Usual deductible share (%)** of the bills filed here. Both are optional.
+4. Tap **Retire** on a category that is no longer used: it is no longer offered for a new expense. **Retired categories** lists them, with **Bring back**.
 
 **Good to know**
 
 - An expense keeps the category it was filed under: renaming or retiring a category never changes what was already filed.
 - A built-in category reads in the words of the app until you give it a name of your own; saving an empty name gives the app's words back.
 - Two active categories cannot share a name. A category is never deleted, only retired.
-- The expense form and the receipt form offer only the categories on this list.
+- The expense form, the receipt form and the form of a supplier bill offer only the categories on this list.
+- **The usual VAT rate** is filled in on a supplier bill filed under the category, when neither the order, the item nor this supplier's last bill names a rate. Left empty, the business's standard rate is taken. For a supplier abroad it is not proposed.
+- **The usual deductible share** is filled in when this supplier's last bill names none. Left empty, all of the VAT is deductible.
+- On the bill you can choose otherwise, and your choice stays. A new usual rate or share changes no bill already saved.
+
+**See also:** [Fill in a supplier bill](help:user.money.purchases.bill-form)
 
 ### Service categories
 
@@ -7358,6 +7416,7 @@ You want the VAT of a period computed from your invoices and payments, ready to 
 
 **Good to know**
 
+- **Bills can be missing from a return.** The return names each one, and filing asks you first: see [Bills missing from the VAT return](help:user.money.vat.left-out).
 - It exists only under the VAT-registered regime. The note at the top says when the period's VAT falls due.
 - The server computes the figures, from the invoices, the payments recorded one by one and each invoice's tax point. Each rate is split by category: standard, reverse charge, exempt and zero-rated stay apart. Settlements are left out; their payment counts for the invoices they regroup.
 - A return goes **Draft** → **Prepared** → **Filed**. Preparing again replaces the figures; once filed, nothing changes it. If an invoice or a payment of the period changed since you prepared it, the app refuses to mark it filed until you prepare it again.
@@ -7370,6 +7429,33 @@ You want the VAT of a period computed from your invoices and payments, ready to 
 - It is a filing aid, not tax advice. Verify it against your accounting before filing.
 
 **See also:** [When VAT falls due](help:user.money.vat.due) · [Accounting exports](help:user.invoicing.accounting-export)
+
+### Bills missing from the VAT return
+
+**Audience:** Administrator · Owner
+
+You want every approved supplier bill to count in the VAT return. DesKilo leaves a bill out while its VAT is not certain, names it, and lets you state what is missing.
+
+**Steps**
+
+1. Open [VAT declaration](app:/vat-declarations) and tap **Open the return**. Above the boxes stands, for example: "1 bill is not in this return: VAT €444.00". Below it is each bill with its supplier, its number and the reason.
+2. Tap **State the VAT to deduct** beside the bill.
+3. Check the VAT rate, the VAT and the **Deductible share (%)** of each line, and switch on **Service bought** where the line is one. If the bill has no date, enter the **Date on the document**.
+4. Tap **Save**. The bill leaves the list.
+5. If the return was already prepared, tap **Prepare** again, so that its figures include the bill.
+
+**Good to know**
+
+- **Why a bill is left out.** It has VAT, but one of these is missing or wrong: "No VAT rate is stated.", "The deductible share is not stated." or "The VAT does not match its rate." These you repair here. If the exchange rate is missing, or deducting VAT is switched off for the business, stating the VAT does not help, and no button is offered.
+- **A bill without a date is counted**, on the day it was approved. It is named by itself, so that you can enter the date on the paper.
+- **Where else you find it.** **State the VAT to deduct** also stands on the bill's page and in **Purchases**. In the table on a large screen the bill has a mark beside its supplier, and the button is in its row. The list of missing bills also appears under [Does the period add up?](help:user.money.accounting.period-check) once you have checked the period.
+- **Who may do it.** Whoever has the right **Approve expenses**. Everybody else reads what is missing and who can state it. If you submitted the bill yourself, another person who may approve states its VAT; the app names who can.
+- **What is paid and owed stays as it is.** Only the VAT is stated. The amount of the bill does not change.
+- **Before filing, the app asks.** While a bill is missing, or the list could not be read, **Mark as filed**, the filing file and **Submit through MTD** ask first. **Cancel** files nothing. **File all the same** goes on without the missing bills.
+- **A bill of a period already filed** stays on the list of later returns until its VAT is stated. The next return you prepare then carries it as a correction.
+- A business that charges no VAT deducts none: its bills ask for nothing.
+
+**See also:** [Preparing the VAT return](help:user.money.vat.declaration) · [Fill in a supplier bill](help:user.money.purchases.bill-form)
 
 ### The e-invoicing platform
 

@@ -25651,6 +25651,12 @@ abstract class AppLocalizations {
   /// **'A privacy incident was recorded: {kind, select, data_breach{a data breach} wrong_invoice{a wrong invoice} other{another incident}}. {note}'**
   String eventPrivacyIncident(String kind, String note);
 
+  /// History line: the number of the credit note and of the bill
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note {credit} ended the hold on bill {bill}.'**
+  String eventPurchaseHoldEnded(String credit, String bill);
+
   /// A line of the activity log: somebody stated the VAT of an approved supplier's bill afterwards. reference is the bill's own number.
   ///
   /// In en, this message translates to:
@@ -26161,6 +26167,12 @@ abstract class AppLocalizations {
   /// **'Privacy incident'**
   String get eventTypePrivacyIncident;
 
+  /// Name of the event: a credit note ended the hold on a bill
+  ///
+  /// In en, this message translates to:
+  /// **'Hold on a bill ended'**
+  String get eventTypePurchaseHoldEnded;
+
   /// The name of a kind of entry in the activity log: somebody stated the VAT of an approved supplier's bill afterwards.
   ///
   /// In en, this message translates to:
@@ -26449,6 +26461,12 @@ abstract class AppLocalizations {
   /// **'New category'**
   String get expenseCategoryAdd;
 
+  /// expense categories: a usual VAT rate outside 0 to 100
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a rate between 0 and 100.'**
+  String get expenseCategoryBadVatRate;
+
   /// #4512 expense categories: expenseCategoryBuiltInMark
   ///
   /// In en, this message translates to:
@@ -26460,6 +26478,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coffee & kitchen'**
   String get expenseCategoryCoffee;
+
+  /// expense categories: the usual deductible share of an expense category
+  ///
+  /// In en, this message translates to:
+  /// **'Usual deductible share (%), optional'**
+  String get expenseCategoryDeductible;
+
+  /// expense categories: what the usual deductible share of a category does
+  ///
+  /// In en, this message translates to:
+  /// **'How much of that VAT the business deducts. Empty: all of it.'**
+  String get expenseCategoryDeductibleHint;
 
   /// #4512 expense categories: expenseCategoryEditTitle
   ///
@@ -26562,6 +26592,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Supplies'**
   String get expenseCategorySupplies;
+
+  /// expense categories: the usual VAT rate of an expense category
+  ///
+  /// In en, this message translates to:
+  /// **'Usual VAT rate (%), optional'**
+  String get expenseCategoryVatRate;
+
+  /// expense categories: what the usual VAT rate of a category does
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in on a supplier\'s bill filed here. Empty: the business\'s standard rate.'**
+  String get expenseCategoryVatRateHint;
 
   /// #1449 expense_rules
   ///
@@ -27822,6 +27864,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Purchase orders'**
   String get exportSheetNamePurchaseOrders;
+
+  /// exportSheetName: the label for case 'purchase_supplier_credits'.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed by suppliers'**
+  String get exportSheetNamePurchaseSupplierCredits;
 
   /// #3485 exportSheetName: the label for case 'quota_extensions'.
   ///
@@ -60568,17 +60616,59 @@ abstract class AppLocalizations {
   /// **'Proposed from this supplier\'s last bill'**
   String get purchaseBillCategoryProposed;
 
+  /// Shown in the form when the draft was saved by someone else since it was opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody changed this draft meanwhile. Nothing was saved, and your entries are still here.'**
+  String get purchaseBillChanged;
+
+  /// Said when a draft bill without a date is sent for approval; a button Edit stands beside it.
+  ///
+  /// In en, this message translates to:
+  /// **'This bill has no date yet. It needs the date that stands on the paper before it can be sent.'**
+  String get purchaseBillDateMissing;
+
+  /// Title of the form of a supplier's bill when a saved draft is changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the supplier\'s bill'**
+  String get purchaseBillEditTitle;
+
   /// #3307 goods receipts
   ///
   /// In en, this message translates to:
   /// **'Purchase order {reference}'**
   String purchaseBillForOrder(String reference);
 
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'The lines you typed were kept beside those of the order. Remove what would be charged twice.'**
+  String get purchaseBillLinesKept;
+
+  /// Button beside that message: fills the form with the draft as it is now.
+  ///
+  /// In en, this message translates to:
+  /// **'Load it again and drop my entries'**
+  String get purchaseBillLoadAgain;
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'More about this line'**
+  String get purchaseBillMore;
+
   /// #5201 Bill dialog: the category choice that files the bill under none.
   ///
   /// In en, this message translates to:
   /// **'No category'**
   String get purchaseBillNoCategory;
+
+  /// Said when the form of a draft closes because somebody sent or decided the bill meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'This bill was sent meanwhile, so it is no draft any more. What you entered was not saved.'**
+  String get purchaseBillNoDraft;
 
   /// #3307 goods receipts
   ///
@@ -60604,6 +60694,12 @@ abstract class AppLocalizations {
   /// **'The order this bill charges: its amounts are taken and stay editable'**
   String get purchaseBillOrderHint;
 
+  /// A saved draft bill could not be read to be edited or loaded again.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft could not be read. Nothing was changed; try again.'**
+  String get purchaseBillReadFailed;
+
   /// #4065 — a heading of the supplier-bill form.
   ///
   /// In en, this message translates to:
@@ -60627,6 +60723,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Supplier and document'**
   String get purchaseBillSectionSupplier;
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'Only where the paper differs by a cent. Empty: worked out from the rate.'**
+  String get purchaseBillTaxHelper;
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'At this rate the VAT is between {low} and {high}.'**
+  String purchaseBillTaxRange(String low, String high);
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'VAT {rate} · {tax} · deductible {deductible}'**
+  String purchaseBillVatLine(String rate, String tax, String deductible);
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a VAT rate, or \"No VAT\".'**
+  String get purchaseBillVatUndecided;
 
   /// Purchase list: the category filter's choice that shows every purchase.
   ///
@@ -61505,11 +61625,71 @@ abstract class AppLocalizations {
   /// **'Unpaid'**
   String get purchaseSettlementUnpaid;
 
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxAlreadySent
+  ///
+  /// In en, this message translates to:
+  /// **'This was already sent with other figures. Close the page and open it again to see what was saved.'**
+  String get purchaseTaxAlreadySent;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxDate
+  ///
+  /// In en, this message translates to:
+  /// **'Date on the document'**
+  String get purchaseTaxDate;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxDateNeeded
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the date on the document, not after today.'**
+  String get purchaseTaxDateNeeded;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxFieldRefused
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT was not saved. Check the date, and the rate, the VAT and the share of each line.'**
+  String get purchaseTaxFieldRefused;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxGrossStays
+  ///
+  /// In en, this message translates to:
+  /// **'The amount of the document does not change. Only its VAT is stated.'**
+  String get purchaseTaxGrossStays;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxMissing
+  ///
+  /// In en, this message translates to:
+  /// **'VAT to deduct not stated. Somebody who approves expenses can state it.'**
+  String get purchaseTaxMissing;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxMissingOpen
+  ///
+  /// In en, this message translates to:
+  /// **'VAT to deduct not stated. It can be stated once the document is approved.'**
+  String get purchaseTaxMissingOpen;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxNoRight
+  ///
+  /// In en, this message translates to:
+  /// **'You may not state the VAT of this document. Somebody who approves expenses can.'**
+  String get purchaseTaxNoRight;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxNotApproved
+  ///
+  /// In en, this message translates to:
+  /// **'The document is no longer approved. Its VAT was not saved.'**
+  String get purchaseTaxNotApproved;
+
   /// #2577 the three status chips of a purchase document
   ///
   /// In en, this message translates to:
   /// **'Tax not qualified'**
   String get purchaseTaxNotQualified;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxState
+  ///
+  /// In en, this message translates to:
+  /// **'State the VAT to deduct'**
+  String get purchaseTaxState;
 
   /// #2577 the three status chips of a purchase document
   ///
@@ -62032,6 +62212,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Needs review'**
   String get purchasesPurposeReview;
+
+  /// The form of a supplier's bill
+  ///
+  /// In en, this message translates to:
+  /// **'Service bought'**
+  String get purchasesPurposeService;
 
   /// #2576 equipment register: what a purchase line is for
   ///
@@ -99037,6 +99223,12 @@ abstract class AppLocalizations {
   /// **'VAT falls due'**
   String get vatExigibilityTitle;
 
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatFileAnyway
+  ///
+  /// In en, this message translates to:
+  /// **'File all the same'**
+  String get vatFileAnyway;
+
   /// #4533 VAT filing profiles: vatFilingFactsNotRecorded
   ///
   /// In en, this message translates to:
@@ -99192,6 +99384,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A rate still used by an invoice or a service is kept, deactivated.'**
   String get vatKeptRate;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutCount
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} bill is not in this return: VAT {tax}} other{{count} bills are not in this return: VAT {tax}}}'**
+  String vatLeftOutCount(int count, String tax);
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutReason
+  ///
+  /// In en, this message translates to:
+  /// **'{reason, select, input_vat_off{Deducting VAT is switched off for this business.} no_rate{No VAT rate is stated.} no_share{The deductible share is not stated.} tax_not_rate{The VAT does not match its rate.} no_exchange_rate{The exchange rate is missing.} no_date{The document has no date.} other{The VAT is not stated.}}'**
+  String vatLeftOutReason(String reason);
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutUndated
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} bill is counted without a date, on the day it was approved} other{{count} bills are counted without a date, on the day they were approved}}'**
+  String vatLeftOutUndated(int count);
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutUnread
+  ///
+  /// In en, this message translates to:
+  /// **'Whether bills are missing from this return could not be read.'**
+  String get vatLeftOutUnread;
 
   /// Validation: exactly one default is required
   ///

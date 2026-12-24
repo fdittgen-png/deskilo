@@ -60,7 +60,7 @@ void main() {
       expect(widgets[5], isA<pw.Padding>(), reason: 'a table row');
       expect(widgets[6], isA<pw.Padding>());
       expect(widgets[7], isA<pw.SizedBox>(), reason: 'the blank line');
-      expect(widgets[8], isA<pw.Row>(), reason: 'the columns');
+      expect(widgets[8], isA<PageColumns>(), reason: 'the columns');
     });
 
     test('an image the host did not resolve draws nothing', () {
