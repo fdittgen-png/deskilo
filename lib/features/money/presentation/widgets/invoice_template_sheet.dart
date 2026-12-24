@@ -319,7 +319,7 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
         showSave: !widget.asPage,
         onPreset: (preset) async {
           if (!await editorConfirmReplace() || !mounted) return;
-          editorApply(preset.bands);
+          editorApplyPreset(preset.bands);
         },
         onInsertImage: editorInsertImage,
         onQuickPreview: editorQuickPreview,

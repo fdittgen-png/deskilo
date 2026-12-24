@@ -281,6 +281,7 @@ mixin ReportTemplateEditorActions on ReportDraftActions {
         header: editorHeader,
         body: editorBody,
         footer: editorFooter,
+        continuation: editorCurrentBands.continuation,
         headerLabel: l10n.invoiceTemplateHeaderLabel,
         bodyLabel: l10n.invoiceTemplateBodyLabel,
         footerLabel: l10n.invoiceTemplateFooterLabel,

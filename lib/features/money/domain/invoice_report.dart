@@ -114,6 +114,7 @@ String? reportBandsError({
     ('header', bands.header),
     ('body', bands.body),
     ('footer', bands.footer),
+    ('continuation', bands.continuation),
   ]) {
     try {
       boundedTemplate(source)(Map.of(data));

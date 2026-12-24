@@ -16,11 +16,12 @@ String reportDraftKey(String lang, String doc) =>
 ///
 /// It starts FROM the stored template, so what this session did not
 /// touch is kept as it was: the positioned layouts of other documents,
-/// the address window, overlays in languages the editor does not offer,
-/// and each document's continuation strip (#872), which the band
-/// editors do not show and therefore never change.
+/// the address window and overlays in languages the editor does not
+/// offer.
 ///
-/// [drafts] are band edits and [layoutDrafts] layouts by [reportDraftKey],
+/// [drafts] are the bands by [reportDraftKey], each with its strip of
+/// page 2, which is stored as the draft has it: an empty one takes the
+/// stored one away. They come with [layoutDrafts], layouts by the same key,
 /// '' removing the layout of that language; [textDrafts] the owner's
 /// texts by language, '' being the default language.
 InvoicePdfTemplate assembleReportTemplate({
@@ -41,10 +42,7 @@ InvoicePdfTemplate assembleReportTemplate({
       final layout = layoutDrafts[key];
       if (layout != null) next = withLayout(next, kind, layout);
       final draft = drafts[key];
-      if (draft == null) continue;
-      final kept = bandsOf(next, kind).continuation;
-      next = withBands(next, kind,
-          draft.continuation.isEmpty ? bandsWithStrip(draft, kept) : draft);
+      if (draft != null) next = withBands(next, kind, draft);
     }
     return next;
   }
@@ -62,6 +60,12 @@ InvoicePdfTemplate assembleReportTemplate({
   }
   return template;
 }
+
+/// [bands] as a document is printed with them: none when only the strip
+/// of page 2 is left, because a strip alone would print empty pages
+/// where the built-in layout, or the default language, belongs.
+ReportBands bandsThatPrint(ReportBands bands) =>
+    bandsWithStrip(bands, '').hasBands ? bands : ReportBands.empty;
 
 /// [bands] with [strip] at the top of every page after the first.
 ReportBands bandsWithStrip(ReportBands bands, String strip) => ReportBands(

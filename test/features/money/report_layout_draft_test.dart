@@ -5,10 +5,12 @@
 import 'dart:convert';
 
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/l10n/context_l10n.dart' show englishL10n;
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/report_design_file.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/domain/report_layout_file.dart';
+import 'package:deskilo/features/money/presentation/report_defaults.dart' show defaultBandsForDoc, presetsForDoc;
 import 'package:file_selector/file_selector.dart' show XFile;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -53,6 +55,9 @@ void main() {
   /// What the next pick of a file gives.
   late String picked;
 
+  /// What the last export wrote.
+  late String exported;
+
   /// Opens the editor of a workspace whose report template is [template].
   Future<void> pump(WidgetTester tester, {InvoicePdfTemplate template = InvoicePdfTemplate.empty}) async {
     money = await seededMoney()
@@ -62,6 +67,10 @@ void main() {
       money: money,
       workspace: FakeWorkspaceRepository.withWorkspace(featureFlags: {'reportLayouts': true}),
       picker: (group) async => XFile.fromData(Uint8List.fromList(utf8.encode(picked)), name: 'file'),
+      saver: ({required bytes, required fileName}) async {
+        exported = utf8.decode(bytes);
+        return fileName;
+      },
     );
     await openEditor(tester);
   }
@@ -166,6 +175,83 @@ void main() {
       await tap(tester, _importDesign);
       await tap(tester, _confirm);
       expect((await save(tester)).header, '# Theirs');
+    });
+  });
+
+  group('the strip of page 2 belongs to the design', () {
+    const mine = InvoicePdfTemplate(header: '# Mine', body: 'B', footer: 'F', continuation: 'My strip');
+
+    testWidgets('the export writes it, and the file brings it back', (tester) async {
+      await pump(tester, template: mine);
+      await tap(tester, const ValueKey('report-design-export'));
+      expect(parseReportDesignFile(exported).bands.continuation, 'My strip');
+    });
+
+    testWidgets('an import brings the strip of the file, and undo the old one', (tester) async {
+      await pump(tester, template: mine);
+      picked = _designFile(const ReportBands(header: '# Theirs', continuation: 'Their strip'));
+      await tap(tester, _importDesign);
+      await tap(tester, _confirm);
+      await tap(tester, _undo);
+      await tap(tester, const ValueKey('report-design-export'));
+      expect(parseReportDesignFile(exported).bands.continuation, 'My strip');
+      await tap(tester, _redo);
+      final saved = await save(tester);
+      expect((saved.header, saved.continuation), ('# Theirs', 'Their strip'));
+    });
+
+    testWidgets('a file whose strip is empty empties it', (tester) async {
+      await pump(tester, template: mine);
+      picked = _designFile(const ReportBands(header: '# Theirs'));
+      await tap(tester, _importDesign);
+      await tap(tester, _confirm);
+      expect((await save(tester)).continuation, '');
+    });
+
+    testWidgets('"Reset" takes the strip of the standard', (tester) async {
+      const old = ReportBands(header: '# Mine', continuation: 'My strip');
+      final standard = defaultBandsForDoc('statement', englishL10n).continuation;
+      expect(standard, isNotEmpty);
+      await pump(tester, template: mine.copyWith(statement: old));
+      await tap(tester, const ValueKey('invoice-template-doc-statement'));
+      await tap(tester, const ValueKey('invoice-template-reset'));
+      await tap(tester, _confirm);
+      final saved = await save(tester);
+      expect(saved.statement.continuation, standard);
+      expect(saved.continuation, 'My strip', reason: 'another document');
+    });
+
+    testWidgets('a preset without a strip leaves the one that is there', (tester) async {
+      final preset = presetsForDoc('invoice', englishL10n).firstWhere((p) => p.bands.continuation.isEmpty);
+      await pump(tester, template: mine);
+      await tap(tester, const ValueKey('invoice-template-presets'));
+      await tap(tester, ValueKey('invoice-template-preset-${preset.id}'));
+      await tap(tester, _confirm);
+      final saved = await save(tester);
+      expect(saved.header, preset.bands.header.trim());
+      expect(saved.continuation, 'My strip');
+    });
+
+    testWidgets('a language that is cleared prints the default design again', (tester) async {
+      await pump(tester,
+          template: mine.withTranslation('fr', const InvoicePdfTemplate(header: '# A moi', continuation: 'Ma bande')));
+      await tap(tester, _french);
+      await tap(tester, const ValueKey('invoice-template-clear-overlay'));
+      final french = (await save(tester)).forLocale('fr');
+      expect((french.header, french.continuation), ('# Mine', 'My strip'));
+    });
+
+    testWidgets('a strip alone is no design: emptied fields print the built-in layout', (tester) async {
+      await pump(tester, template: mine);
+      await tester.tap(find.byIcon(Icons.code));
+      await tester.pumpAndSettle();
+      for (final band in ['header', 'body', 'footer']) {
+        final field = find.byKey(ValueKey('invoice-template-$band'));
+        await tester.ensureVisible(field);
+        await tester.enterText(field, '');
+        await tester.pumpAndSettle();
+      }
+      expect((await save(tester)).invoiceBands.hasBands, isFalse);
     });
   });
 }

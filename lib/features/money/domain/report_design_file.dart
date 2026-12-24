@@ -68,7 +68,7 @@ enum ReportDesignError {
   /// A design for one report imported into another.
   wrongKind,
 
-  /// The `design` block is missing or is not three strings.
+  /// The `design` block is missing, or a band in it is not a string.
   invalidDesign,
 }
 
@@ -104,9 +104,10 @@ class ReportDesignFile {
 @visibleForTesting
 Map<String, Object> reportDesignInstructions() => {
       'summary':
-          'This file is one report design from DesKilo. Edit the three '
-              'strings under "design" and import the file back into the '
-              'same report. Everything under "howToEdit" is documentation '
+          'This file is one report design from DesKilo. Edit the '
+              'strings under "design" ("header", "body", "footer" and '
+              '"continuation", the strip at the top of page 2 and after) '
+              'and import the file back into the same report. Everything under "howToEdit" is documentation '
               'regenerated on every export: changing it has no effect.',
       'bands': {
         'header': 'Fixed at the top of the FIRST page: the letterhead, '

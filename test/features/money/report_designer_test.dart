@@ -82,6 +82,11 @@ void main() {
               data: const {'number': '1'}),
           isNull);
     });
+
+    test('a broken strip of page 2 names itself too', () {
+      const broken = ReportBands(header: '# ok', continuation: '{{ number | nosuchfilter }}');
+      expect(reportBandsError(bands: broken, data: const {}), startsWith('continuation:'));
+    });
   });
 
   group('edit history (#822)', () {

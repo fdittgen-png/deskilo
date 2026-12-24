@@ -39,13 +39,11 @@ void main() {
     final saved = assembleReportTemplate(
       stored: _stored,
       drafts: const {
-        'invoice': ReportBands(header: 'H2', body: 'B', footer: 'F'),
+        'invoice': ReportBands(header: 'H2', body: 'B', footer: 'F', continuation: 'page {{ page }}'),
       },
       reminderLevels: 2,
     );
     expect(saved.header, 'H2');
-    // The band editors do not show the continuation strip, so a save
-    // must not erase it (#872).
     expect(saved.continuation, 'page {{ page }}');
     // Another document's positioned layout, untouched this session.
     expect(saved.layoutFor('statement'), _layout);
@@ -116,12 +114,18 @@ void main() {
     expect(removed.forLocale('fr').layoutFor('statement'), _layout, reason: 'it prints the base again');
   });
 
-  test('a draft that brings its own continuation keeps it', () {
+  test('the strip of page 2 is stored as the draft has it, an empty one too', () {
     final saved = assembleReportTemplate(
       stored: _stored,
       drafts: const {'invoice': ReportBands(header: 'H', continuation: 'C2')},
       reminderLevels: 0,
     );
     expect(saved.continuation, 'C2');
+    final emptied = assembleReportTemplate(
+      stored: _stored,
+      drafts: const {'invoice': ReportBands(header: 'H')},
+      reminderLevels: 0,
+    );
+    expect(emptied.continuation, '');
   });
 }

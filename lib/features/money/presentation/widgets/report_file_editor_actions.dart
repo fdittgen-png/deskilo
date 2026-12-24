@@ -72,7 +72,7 @@ mixin ReportFileEditorActions on ReportTemplateEditorActions {
     if (sure && mounted) editorStep(editorDraft.withLayout(''));
   }
 
-  /// #864 — write the open design out. The file names the report it
+  /// #864 — write the open design out, its strip of page 2 included. The file names the report it
   /// belongs to, so importing it into another one is refused rather
   /// than silently retargeted.
   Future<void> editorExportDesign() async {

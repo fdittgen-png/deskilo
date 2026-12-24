@@ -46,19 +46,19 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
         () => ReportEditHistory(editorStoredDraft(editorLang, editorDoc)),
       );
 
-  /// The bands as they are typed.
-  ReportBands get editorCurrentBands => ReportBands(
-        header: editorHeader.text.trim(),
-        body: editorBody.text.trim(),
-        footer: editorFooter.text.trim(),
-      );
+  /// The bands of the open draft as it stands, with its strip of page 2: what is shown, printed and written to a file.
+  ReportBands get editorCurrentBands => bandsThatPrint(editorDraft.bands);
 
   /// The open draft as it stands.
   ReportDraft get editorDraft => _typedInto(editorHistory.current);
 
   /// [draft] with the bands as the fields give them back. Its strip of page 2 has no field and stays.
-  ReportDraft _typedInto(ReportDraft draft) =>
-      draft.withBands(bandsWithStrip(editorCurrentBands, draft.bands.continuation));
+  ReportDraft _typedInto(ReportDraft draft) => draft.withBands(ReportBands(
+        header: editorHeader.text.trim(),
+        body: editorBody.text.trim(),
+        footer: editorFooter.text.trim(),
+        continuation: draft.bands.continuation,
+      ));
 
   /// The draft of [doc] in [lang], unsaved edits included.
   ReportDraft editorDraftOf(String lang, String doc) =>
@@ -139,11 +139,13 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
     _exchangeTexts(draft.bringTexts(editorTextsFor(editorLang), earlier: earlier));
   }
 
-  /// Replaces the bands of the open draft; its strip of page 2 and its layout stay.
-  void editorApply(ReportBands bands) {
-    final draft = editorDraft;
-    editorStep(draft.withBands(bandsWithStrip(bands, draft.bands.continuation)));
-  }
+  /// Replaces the bands of the open draft, its strip of page 2 included; its layout stays.
+  void editorApply(ReportBands bands) => editorStep(editorDraft.withBands(bands));
+
+  /// Replaces the bands of the open draft by those of a ready-made report. One that has no strip of page 2 leaves the
+  /// strip that is there.
+  void editorApplyPreset(ReportBands bands) => editorApply(
+      bands.continuation.isEmpty ? bandsWithStrip(bands, editorDraft.bands.continuation) : bands);
 
   /// Takes the last change of the open draft back, its layout and the texts it brought included.
   void editorUndo() {
@@ -169,7 +171,7 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
   /// the current document (unsaved edits included).
   bool editorOverridden(String lang) {
     final draft = editorDraftOf(lang, editorDoc);
-    return draft.bands.hasBands || draft.layout.isNotEmpty;
+    return bandsThatPrint(draft.bands).hasBands || draft.layout.isNotEmpty;
   }
 
   /// Opens document [doc] in the same language; the draft that was open keeps its place.
@@ -198,7 +200,7 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
     }
     return assembleReportTemplate(
       stored: widget.initial,
-      drafts: {for (final entry in edited.entries) entry.key: entry.value.bands},
+      drafts: {for (final entry in edited.entries) entry.key: bandsThatPrint(entry.value.bands)},
       layoutDrafts: {for (final entry in edited.entries) entry.key: entry.value.layout},
       textDrafts: editorTextDrafts,
       reminderLevels: maxLevels,
