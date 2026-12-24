@@ -31,9 +31,7 @@ begin
     v_rule := jsonb_build_object(
         'decides', public.has_permission(p_workspace_id, 'approveExpenses'),
         'any_amount', public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, null, d.currency) is not null,
-        'below_cents', case when d.currency = (select w.currency_code from public.workspaces w where w.id = p_workspace_id)
-                            then public.purchase_own_limit_units(p_workspace_id) * power(10, public.currency_minor_digits(d.currency))::bigint
-                            else 0 end)
+        'below_cents', public.purchase_own_limit_in_document(d.id, v_me))
       || public.decision_waits_for(p_workspace_id, 'approveExpenses', v_me);
   end if;
   return jsonb_build_object(

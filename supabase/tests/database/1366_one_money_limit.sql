@@ -2,11 +2,11 @@
 -- A limit in money means the same amount in every currency and at every step of a purchase. Olga owns three businesses,
 -- in euros, yen and dinars, and Marc may decide and pay there too. Every expected number is worked out by hand beside it:
 -- A the approval in yen; B a foreign bill, at a rate, at the edge and without a rate; C other decimals; D the other
--- person; E what is one's own after the approval; F who pays, in the three places that ask; G the credit note; H alone;
--- I nobody calls the helpers. A rate counts when another member than the one who decides or pays recorded it: unless a
+-- person; E what is one's own after the approval; F who pays, in the three places that ask; G the credit note; H the
+-- recorder follows the value of the rate; I alone; J nobody calls the helpers. A rate counts when another member than the one who decides or pays recorded it: unless a
 -- case says otherwise, Marc records the rates and Olga is measured.
 begin;
-select plan(67);
+select plan(75);
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-0000496601'||s)::uuid,'00000000-0000-0000-0000-000000000000','authenticated','authenticated',s||'@onelimit.test','',now(),now(),now()
   from unnest(array['a1','a2']) s;
@@ -78,7 +78,8 @@ begin
   insert into kept values (current_setting('t.n'), ref, v);
 end $$;
 create function pg_temp.decide(ref text) returns text language sql as $$
-  select format('select public.decide_purchase_v1(%L, %L, 1, true, '''', %L)', pg_temp.w(), pg_temp.k(ref), gen_random_uuid());
+  select format('select public.decide_purchase_v1(%L, %L, %s, true, '''', %L)', pg_temp.w(), pg_temp.k(ref),
+    (select d.revision from public.purchase_documents d where d.id = pg_temp.k(ref)), gen_random_uuid());
 $$;
 create function pg_temp.state(p_user text, ref text) returns jsonb language sql as $$
   select pg_temp.as_user(p_user, format('select public.purchase_decision_state_v1(%L, %L)', pg_temp.w(), pg_temp.k(ref)));
@@ -308,34 +309,66 @@ do $s$ begin
   perform pg_temp.approve('F-USD', 'a2'), pg_temp.approve('F-KWD', 'a2'), pg_temp.approve('F-EUR', 'a2');
   perform pg_temp.doc('N-USD 9523', 'USD', 9523, 1.05, 'c', 'F-USD'), pg_temp.doc('N-USD 9524', 'USD', 9524, 1.05, 'c', 'F-USD'), pg_temp.doc('N-USD own rate', 'USD', 9000, 1.2, 'c', 'F-USD'),
     pg_temp.doc('N-KWD 33331', 'KWD', 33331, 3, 'c', 'F-KWD'), pg_temp.doc('N-KWD 33332', 'KWD', 33332, 3, 'c', 'F-KWD'), pg_temp.doc('N-lost', 'USD', 100, null, 'c', 'F-USD');
-  -- a note as its form saves it: Olga sends the rate of the bill with it, and so she is who recorded the note's rate
-  insert into kept select '1', 'N-saved', (pg_temp.as_user('a1', format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)', pg_temp.w(), gen_random_uuid(),
-    jsonb_build_object('kind', 'credit_note', 'supplier_id', pg_temp.u('f1'), 'original_document_id', pg_temp.k('F-USD'), 'original_reference', 'N-saved', 'payer_kind', 'unpaid',
-      'currency', 'USD', 'exchange_rate', '{"rate": "1.05", "rate_date": "2026-06-01", "source": "manual"}'::jsonb,
-      'lines', jsonb_build_array(jsonb_build_object('description', 'Returned', 'gross_cents', 1000))))) ->> 'purchase_id')::uuid;
+  perform pg_temp.doc('F-mine', 'USD', 50000, 1.05, 'c', null, 'c'), pg_temp.doc('F-JPY', 'JPY', 50000, 0.0061);
+  perform pg_temp.approve('F-mine', 'a2'), pg_temp.approve('F-JPY', 'a2');
 end $s$;
+-- the draft ref in dollars at p_rate, as its form saves it for p_user: new, or saved again; a note when it names a bill
+create function pg_temp.saves(p_user text, ref text, p_rate text, p_bill text default null) returns void language plpgsql as $$
+declare v uuid := pg_temp.k(ref);
+begin
+  v := (pg_temp.as_user(p_user, format('select public.save_purchase_draft_v1(%L, %L, %s, %L::jsonb)', pg_temp.w(), gen_random_uuid(),
+    coalesce((select d.revision from public.purchase_documents d where d.id = v), 0),
+    jsonb_build_object('kind', case when p_bill is null then 'bill' else 'credit_note' end, 'purchase_id', v, 'supplier_id', pg_temp.u('f1'),
+      'original_document_id', pg_temp.k(p_bill), 'original_reference', ref, 'original_date', '2026-06-01', 'payer_kind', 'unpaid', 'currency', 'USD',
+      'exchange_rate', jsonb_build_object('rate', p_rate, 'rate_date', '2026-06-01', 'source', 'manual'),
+      'lines', jsonb_build_array(jsonb_build_object('description', 'Goods', 'gross_cents', 9000))))) ->> 'purchase_id')::uuid;
+  insert into kept values ('1', ref, v) on conflict do nothing;
+end $$;
+select pg_temp.saves('a1', 'N-carried', '1.05', 'F-USD'), pg_temp.saves('a1', 'N-changed', '1.04', 'F-USD'), pg_temp.saves('a1', 'N-mine', '1.05', 'F-mine');
 create function pg_temp.note(ref text) returns text language sql as $$
   select pg_temp.would('a1', pg_temp.apply(ref)) || case when (pg_temp.state('a1', ref) ->> 'can_approve')::boolean then ' offered' else ' not offered' end;
 $$;
 select is(pg_temp.below('F-EUR'), '10000', 'a note in euros may be applied by who records it below 100.00');
-select is(pg_temp.below('F-USD'), '0', 'one in another currency carries the rate of who records it, so the bill promises nothing');
-select is(pg_temp.note('N-saved'), 'DKX11 not offered', 'and the note Olga saved is not hers to apply, on its page and in the command alike');
-select is(pg_temp.records('a2', 'N-saved', 1.05)::numeric || ' ' || pg_temp.note('N-saved'), '1.05 done offered', 'once Marc records its rate, 10.50 EUR are');
+select is(pg_temp.below('F-USD') || ' ' || pg_temp.below('F-KWD') || ' ' || pg_temp.below('F-JPY'), '9524 33332 16393', 'in another currency the same at the rate Marc recorded for the bill: 95.24 USD at 1.05, 33.332 KWD at 3, 16393 yen at 0.0061');
+select is(pg_temp.below('F-mine'), '0', 'and nothing at the rate Olga recorded for it');
+select is(pg_temp.note('N-carried'), 'done offered', 'a note Olga saves at the rate of its bill has the recorder of that rate: 94.50 EUR are hers to apply');
+select is(pg_temp.note('N-mine'), 'DKX11 not offered', 'at a rate of her own on the bill they are not, on the page and in the command alike');
+select is(pg_temp.note('N-changed'), 'DKX11 not offered', 'nor at another rate than that of the bill, which she recorded with the note');
+select is(pg_temp.records('a2', 'N-changed', 1.04)::numeric || ' ' || pg_temp.note('N-changed'), '1.04 done offered', 'until Marc states it');
 select is(pg_temp.note('N-USD 9523') || ', ' || pg_temp.note('N-USD 9524'), 'done offered, DKX11 not offered', '95.23 USD at 1.05 are 99.9915 EUR, rounded 99.99: below; 95.24 USD are 100.002, rounded 100.00: not');
 select is(pg_temp.note('N-KWD 33331') || ', ' || pg_temp.note('N-KWD 33332'), 'done offered, DKX11 not offered', '33.331 KWD at 3 are 99.993 EUR, rounded 99.99: below; 33.332 KWD are 99.996, rounded 100.00: not');
 select is(pg_temp.note('N-lost'), 'DKX11 not offered', 'without a rate another person applies the note');
 select is(pg_temp.note('N-USD own rate'), 'DKX11 not offered', '90.00 USD at the 1.2 of the note are 108.00 EUR, though they are 94.50 at the rate of its bill: the note counts');
 
--- ── H · alone, nothing waits for a second person ──
+-- ── H · the recorder follows the value: saving a draft again is no statement about its rate ──
+-- who recorded the rate of ref, and how often its value changed
+create function pg_temp.recorder(ref text) returns text language sql as $$
+  select case x.recorded_by_member_id when pg_temp.u('c1') then 'Olga' when pg_temp.u('d1') then 'Marc' else 'nobody' end || ' ' || x.revision
+    from public.document_exchange_rates x where x.document_id = pg_temp.k(ref);
+$$;
+do $s$ begin
+  perform pg_temp.saves('a1', 'again', '0.95'), pg_temp.saves('a1', 'stated', '0.95'), pg_temp.saves('a1', 'changed', '0.95'), pg_temp.saves('a1', 'from Marc', '0.94');
+  perform pg_temp.saves('a2', 'again', '0.950'), pg_temp.saves('a2', 'stated', '0.95'), pg_temp.saves('a2', 'changed', '0.96'), pg_temp.saves('a2', 'from Marc', '0.95');
+  perform pg_temp.saves('a1', 'from Marc', '0.95');
+end $s$;
+select is(pg_temp.recorder('again') || ', ' || pg_temp.recorder('changed') || ', ' || pg_temp.recorder('from Marc'), 'Olga 1, Marc 2, Marc 2',
+  'Marc saves the draft with the rate as it is: still Olga''s; with another: his, also after Olga saves it as it is');
+select is(pg_temp.records('a2', 'stated', 0.95)::numeric || ' ' || pg_temp.recorder('stated'), '0.95 Marc 1', 'the command states a rate: also for the same value its caller is the recorder');
+update public.purchase_documents set state = 'pending' where id in (pg_temp.k('again'), pg_temp.k('stated'), pg_temp.k('changed'), pg_temp.k('from Marc'));
+select is(pg_temp.approval('again'), 'DKX11 not listed not offered -', 'the rate Marc only saved again is Olga''s: another person decides');
+select is(pg_temp.approval('stated'), 'done listed offered limit', 'the one he stated counts for her: 85.50 EUR');
+select is(pg_temp.approval('changed') || ', ' || pg_temp.approval('from Marc'), 'done listed offered limit, done listed offered limit', 'and so does the one he changed');
+
+-- ── I · alone, nothing waits for a second person ──
 update public.members set status = 'exited' where id = pg_temp.u('d1');
 select is(pg_temp.approval('over'), 'done listed offered sole', 'alone, Olga approves above the limit');
 select is(pg_temp.payer('P-over', 'credit USD'), 'done, done, sole', 'pays what she approved');
 select is(pg_temp.payer('P-lost', 'credit USD'), 'done, done, sole', 'also without a rate');
 select is(pg_temp.note('N-USD 9524'), 'done offered', 'and applies her own note');
 
--- ── I · nobody signed in calls the helpers ──
+-- ── J · nobody signed in calls the helpers ──
 select is((select string_agg(f, ', ' order by f) from unnest(array['workspace_limit_minor(uuid, text)', 'money_at_rate(bigint, text, text, numeric)', 'purchase_amount_functional(uuid, bigint, uuid)',
-    'purchase_gross_functional(uuid, uuid)', 'rate_counts_for_limit(public.document_exchange_rates, uuid)', 'purchase_needs_other_payer(public.purchase_obligations, uuid)']) f
+    'purchase_gross_functional(uuid, uuid)', 'purchase_own_limit_in_document(uuid, uuid)', 'rate_counts_for_limit(public.document_exchange_rates, uuid)', 'purchase_needs_other_payer(public.purchase_obligations, uuid)']) f
    where to_regprocedure('public.' || f) is null or has_function_privilege('authenticated', to_regprocedure('public.' || f), 'execute')
       or has_function_privilege('anon', to_regprocedure('public.' || f), 'execute')), null, 'the six helpers exist and are for the functions of the purchases alone');
 select * from finish();
