@@ -4,7 +4,6 @@
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/country/country_catalog.dart';
 import 'package:deskilo/features/workspace/domain/payment_details_check.dart';
-import 'package:deskilo/features/workspace/domain/payment_instructions.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 PaymentDetailProblem? ibanProblem(String raw) => paymentDetailProblems(

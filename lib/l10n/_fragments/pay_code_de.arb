@@ -1,0 +1,8 @@
+{
+  "@@locale": "de",
+  "payCodeScan": "Mit der Banking-App scannen",
+  "payCodeCopy": "Zahlungsdaten kopieren",
+  "payCodeCopied": "Zahlungsdaten kopiert",
+  "payCodeShow": "Code für die Banking-App anzeigen",
+  "payCodeDetails": "Empfänger: {name}\nKonto: {account}\nBetrag: {amount}\nReferenz: {number}"
+}
