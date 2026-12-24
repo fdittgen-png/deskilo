@@ -217,7 +217,7 @@ Jemand Technisches hilft Ihnen, und ein Layout muss außerhalb der App bearbeite
 **Gut zu wissen**
 
 - Der Layout-Austausch ist eine Funktion (**Berichtsvorlagen exportieren und importieren**) unter den Berichtsfunktionen in [Funktionen](app:/features). Schalten Sie sie zuerst ein.
-- Ein positioniertes Layout hat eine eigene Datei: **XML exportieren** und **XML importieren**. Ohne eigenes Layout gibt ein Dokument seinen Standardbrief als Ausgangspunkt aus. Die Datei kommt genau so zurück, wie es geschrieben wurde, mit seinen Schleifen und Bedingungen. Ein Layout, das nicht lesbar ist, wird abgelehnt, und die App nennt die Stelle des Fehlers.
+- Ein positioniertes Layout hat eine eigene Datei: **XML exportieren** und **XML importieren**. Ohne eigenes Layout gibt ein Dokument seinen Standardbrief als Ausgangspunkt aus. Die Datei kommt genau so zurück, wie sie geschrieben wurde, mit ihren Schleifen und Bedingungen. Ein Layout, das nicht lesbar ist, wird abgelehnt, und die App nennt die Stelle des Fehlers.
 - Das Werkzeug braucht den Quellcode der App; es ist für die Person gedacht, die Ihre Installation betreibt, nicht für den täglichen Gebrauch.
 
 **Siehe auch:** [Der Berichtseditor](help:user.money.reports.editor) · [Die PDF-Vorlage der Rechnung](help:user.money.reports.invoice-template)
