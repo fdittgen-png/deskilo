@@ -47120,6 +47120,249 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchTextClear => 'Clear the text';
 
   @override
+  String get searchWordsFunctionAccountingBook =>
+      'bookkeeping, ledger, accountant';
+
+  @override
+  String get searchWordsFunctionAccountingExportProfiles => 'fec';
+
+  @override
+  String get searchWordsFunctionBadgeSignIn => 'card, key, access';
+
+  @override
+  String get searchWordsFunctionBankImport =>
+      'reconciliation, incoming payments';
+
+  @override
+  String get searchWordsFunctionBillingCustomers => 'client, address book';
+
+  @override
+  String get searchWordsFunctionCalendarFileExport => 'ical, outlook';
+
+  @override
+  String get searchWordsFunctionCounterReceipts => 'cash register, shop, sell';
+
+  @override
+  String get searchWordsFunctionCounterTillSessions => 'cash up, end of day';
+
+  @override
+  String get searchWordsFunctionCustomRoles => 'rights, who may';
+
+  @override
+  String get searchWordsFunctionCustomerQuotes => 'estimate';
+
+  @override
+  String get searchWordsFunctionDocuments => 'files, contracts, folder';
+
+  @override
+  String get searchWordsFunctionDunning => 'unpaid, overdue, chase';
+
+  @override
+  String get searchWordsFunctionInvoiceCreditNotes =>
+      'refund, cancel an invoice';
+
+  @override
+  String get searchWordsFunctionMemberDataExport => 'delete my data';
+
+  @override
+  String get searchWordsFunctionMultiSite => 'branch, second shop';
+
+  @override
+  String get searchWordsFunctionNfcBadges => 'key, access';
+
+  @override
+  String get searchWordsFunctionOnlinePayments => 'card, stripe, mollie';
+
+  @override
+  String get searchWordsFunctionParking => 'car';
+
+  @override
+  String get searchWordsFunctionPaymentReminders => 'unpaid, overdue, chase';
+
+  @override
+  String get searchWordsFunctionPromotions => 'sale, special offer';
+
+  @override
+  String get searchWordsFunctionPublicHolidays => 'bank holiday, closed days';
+
+  @override
+  String get searchWordsFunctionPurchaseOrders => 'buy, reorder';
+
+  @override
+  String get searchWordsFunctionRoleManagement =>
+      'rights, who may, permissions';
+
+  @override
+  String get searchWordsFunctionSalesOrders => 'order confirmation';
+
+  @override
+  String get searchWordsFunctionSessionAppointments =>
+      'consultation, treatment';
+
+  @override
+  String get searchWordsFunctionSessionPasses =>
+      'punch card, credits, ten classes';
+
+  @override
+  String get searchWordsFunctionSessionRoomHire => 'rent a room';
+
+  @override
+  String get searchWordsFunctionSessions => 'lesson, timetable, yoga';
+
+  @override
+  String get searchWordsFunctionSpaceRental => 'rent a room';
+
+  @override
+  String get searchWordsFunctionStockManagement =>
+      'inventory, warehouse, products';
+
+  @override
+  String get searchWordsFunctionStockReorder => 'low stock, run out';
+
+  @override
+  String get searchWordsFunctionSubscriptionInvoices =>
+      'recurring, every month';
+
+  @override
+  String get searchWordsFunctionSupplyExpenses => 'receipt, pay back';
+
+  @override
+  String get searchWordsFunctionWorkingHours => 'opening hours, closed';
+
+  @override
+  String get searchWordsFunctionWorkspaceBranding => 'logo, look';
+
+  @override
+  String get searchWordsSettingBookingCheckInLeewayMinutes => 'arrive early';
+
+  @override
+  String get searchWordsSettingCalendarHours => 'opening hours, day starts';
+
+  @override
+  String get searchWordsSettingCalendarWeekdays => 'weekend, saturday, sunday';
+
+  @override
+  String get searchWordsSettingClientRecordsAccessWindowMonths =>
+      'notes, health';
+
+  @override
+  String get searchWordsSettingCounterBlindCount =>
+      'cash up, close the till, end of day';
+
+  @override
+  String get searchWordsSettingCounterCustomerlessSales => 'walk-in, anonymous';
+
+  @override
+  String get searchWordsSettingCounterFiscalYearStartMonth =>
+      'financial year, accounting year';
+
+  @override
+  String get searchWordsSettingCounterMaxDiscountPercent =>
+      'rebate, cash register';
+
+  @override
+  String get searchWordsSettingCounterPaidOutLimitMinor =>
+      'petty cash, money out of the drawer';
+
+  @override
+  String get searchWordsSettingDunningFirstAfterDays =>
+      'unpaid, overdue, late payment, chase';
+
+  @override
+  String get searchWordsSettingLocaleDefaultCurrency => 'euro, pound, dollar';
+
+  @override
+  String get searchWordsSettingMenuMemberFirstActivity =>
+      'home page, start page';
+
+  @override
+  String get searchWordsSettingMenuStaffFirstActivity =>
+      'home page, start page';
+
+  @override
+  String get searchWordsSettingPurchaseItemCostMethod => 'profit';
+
+  @override
+  String get searchWordsSettingPurchasePaymentCheckerFromUnits =>
+      'four eyes, pay a supplier';
+
+  @override
+  String get searchWordsSettingPurchaseSingleApprovalBelowUnits =>
+      'sign, signature, four eyes';
+
+  @override
+  String get searchWordsSettingQuotesDefaultValidityDays =>
+      'offer, valid until';
+
+  @override
+  String get searchWordsSettingQuotesMaxValidityDays => 'valid until';
+
+  @override
+  String get searchWordsSettingSalesDefaultDeliveryMode =>
+      'pick up, collect, shipping';
+
+  @override
+  String get searchWordsSettingSalesDeliveryCharges => 'shipping, postage';
+
+  @override
+  String get searchWordsSettingSalesMaxOrderDiscountPercent =>
+      'rebate, price reduction';
+
+  @override
+  String get searchWordsSettingSalesPartialDelivery => 'back order, rest later';
+
+  @override
+  String get searchWordsSettingSecurityBadgeLockoutFailures => 'blocked';
+
+  @override
+  String get searchWordsSettingSecurityBadgePinMinLength => 'password, code';
+
+  @override
+  String get searchWordsSettingSecurityInvitationExpiryDays =>
+      'invite, link, new member';
+
+  @override
+  String get searchWordsSettingSessionsAppointmentDepositPercent =>
+      'down payment, prepayment';
+
+  @override
+  String get searchWordsSettingSessionsBookingOpensDays =>
+      'sign up, register, in advance';
+
+  @override
+  String get searchWordsSettingSessionsCancelDeadlineHours =>
+      'call off, cancellation';
+
+  @override
+  String get searchWordsSettingSessionsFeePeriod => 'coach, pay, salary';
+
+  @override
+  String get searchWordsSettingSessionsLateCancelCost => 'penalty, fee, absent';
+
+  @override
+  String get searchWordsSettingSessionsNoShowCost => 'penalty, fee, absent';
+
+  @override
+  String get searchWordsSettingSessionsReminderLeadMinutes =>
+      'alert, notification';
+
+  @override
+  String get searchWordsSettingSessionsSelfCheckInMinutes => 'arrive, presence';
+
+  @override
+  String get searchWordsSettingSessionsWaitingList => 'queue, sold out';
+
+  @override
+  String get searchWordsSettingStockAllowNegative =>
+      'sold out, oversell, minus';
+
+  @override
+  String get searchWordsSettingStockPriceRounding => 'cents, round up';
+
+  @override
+  String get searchWordsSettingStockWeighedGoods => 'scales';
+
+  @override
   String get seatDayAhead => 'Ahead';
 
   @override

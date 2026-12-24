@@ -13,6 +13,7 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/domain/workspace_process.dart';
 import 'package:deskilo/features/workspace/presentation/feature_names.dart';
+import 'package:deskilo/features/workspace/presentation/search_words.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -21,6 +22,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../tool/settings/seed.dart';
 import '../../helpers/mock_providers.dart';
 
 /// The amount below which one person may approve a bill.
@@ -29,7 +31,13 @@ const _approve = 'purchase.single_approval_below_units';
 /// A value of the whole platform.
 const _platform = 'trace.reports_per_hour';
 
-/// The two definitions as the registry holds them.
+/// The days before the first reminder.
+const _reminder = 'dunning.first_after_days';
+
+/// Whether the drawer is counted blind.
+const _drawer = 'counter.blind_count';
+
+/// The definitions as the registry holds them.
 final _definitions = [
   SettingDefinition(
     key: _approve,
@@ -50,6 +58,25 @@ final _definitions = [
     max: 500,
     group: 'limits',
     scopes: const {SettingScope.platform},
+    editPermission: 'workspaceSettings',
+  ),
+  SettingDefinition(
+    key: _reminder,
+    type: SettingType.integer,
+    defaultValue: 14,
+    min: 1,
+    max: 365,
+    unit: 'days',
+    group: 'dunning',
+    scopes: const {SettingScope.platform, SettingScope.workspace},
+    editPermission: 'workspaceSettings',
+  ),
+  SettingDefinition(
+    key: _drawer,
+    type: SettingType.boolean,
+    defaultValue: true,
+    group: 'business',
+    scopes: const {SettingScope.workspace},
     editPermission: 'workspaceSettings',
   ),
 ];
@@ -134,7 +161,33 @@ List<String> _said(WidgetTester tester, String id) => [
 /// Where the app is.
 String _path(_App app) => app.c.read(routerProvider).routeInformationProvider.value.uri.path;
 
+/// How many settings and how many functions have no everyday words yet. Both may only fall: a new setting or function
+/// brings its words (search_words.dart), and whoever adds words to an old one lowers the number.
+const _settingsWithout = 165, _functionsWithout = 182;
+
 void main() {
+  test('no more settings and functions than before are without everyday words', () {
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    final settings = [
+      for (final s in liveSettingSeeds)
+        if (settingWords(l10n, s.row.key) == null) s.row.key,
+    ];
+    final functions = [
+      for (final f in featureManifest.keys)
+        if (!internalCapabilities.containsKey(f) && featureWords(l10n, f) == null) f.name,
+    ];
+    expect(
+      settings.length,
+      lessThanOrEqualTo(_settingsWithout),
+      reason: 'settings without everyday words:\n${settings.join('\n')}',
+    );
+    expect(
+      functions.length,
+      lessThanOrEqualTo(_functionsWithout),
+      reason: 'functions without everyday words:\n${functions.join('\n')}',
+    );
+  });
+
   testWidgets('"approve" finds the setting with its value and its group for the owner', (tester) async {
     await _pump(tester);
     await _find(tester, 'approve below');
@@ -255,6 +308,34 @@ void main() {
     await _tap(tester, 'sheet-close');
     await _find(tester, '');
     expect(_said(tester, id).last, 'on');
+  });
+
+  for (final (language, word) in [
+    ('en', 'unpaid'),
+    ('fr', 'impayé'),
+    ('de', 'überfällig'),
+    ('it', 'scaduto'),
+    ('es', 'vencido'),
+  ]) {
+    testWidgets('"$word" finds the days before a reminder and the reminders themselves on a screen in $language', (tester) async {
+      await _pump(tester, locale: Locale(language));
+      await _find(tester, word);
+      expect(_k('search-result-setting:$_reminder'), findsOneWidget);
+      expect(_k('search-result-function:paymentReminders'), findsOneWidget);
+      // the word leads there and is not shown
+      expect(_said(tester, 'setting:$_reminder').join(' ').toLowerCase(), isNot(contains(word)));
+      expect(_said(tester, 'function:paymentReminders').join(' ').toLowerCase(), isNot(contains(word)));
+    });
+  }
+
+  testWidgets('"cash up" finds the count of the drawer, "refund" the credit notes', (tester) async {
+    await _pump(tester);
+    await _find(tester, 'cash up');
+    expect(_k('search-result-setting:$_drawer'), findsOneWidget);
+    await tester.enterText(_k('search-field'), 'refund');
+    await tester.pump(searchDebounce);
+    await tester.pumpAndSettle();
+    expect(_said(tester, 'function:invoiceCreditNotes').first, 'Credit notes for invoices');
   });
 
   testWidgets('no function is found without the right to configure', (tester) async {

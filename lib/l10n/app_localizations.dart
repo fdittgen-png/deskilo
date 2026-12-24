@@ -73011,6 +73011,438 @@ abstract class AppLocalizations {
   /// **'Clear the text'**
   String get searchTextClear;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Accounting book"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'bookkeeping, ledger, accountant'**
+  String get searchWordsFunctionAccountingBook;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Accounting export profiles"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'fec'**
+  String get searchWordsFunctionAccountingExportProfiles;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Sign in with a badge"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'card, key, access'**
+  String get searchWordsFunctionBadgeSignIn;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Bank statements"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'reconciliation, incoming payments'**
+  String get searchWordsFunctionBankImport;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Billing customers"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'client, address book'**
+  String get searchWordsFunctionBillingCustomers;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Calendar file of a booking"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'ical, outlook'**
+  String get searchWordsFunctionCalendarFileExport;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Counter receipts"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'cash register, shop, sell'**
+  String get searchWordsFunctionCounterReceipts;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Till sessions and day close"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'cash up, end of day'**
+  String get searchWordsFunctionCounterTillSessions;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Roles this space defines"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'rights, who may'**
+  String get searchWordsFunctionCustomRoles;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Customer quotes"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'estimate'**
+  String get searchWordsFunctionCustomerQuotes;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Document library"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'files, contracts, folder'**
+  String get searchWordsFunctionDocuments;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Payment reminders"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'unpaid, overdue, chase'**
+  String get searchWordsFunctionDunning;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Credit notes for invoices"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'refund, cancel an invoice'**
+  String get searchWordsFunctionInvoiceCreditNotes;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Export & erasure"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'delete my data'**
+  String get searchWordsFunctionMemberDataExport;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Sites"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'branch, second shop'**
+  String get searchWordsFunctionMultiSite;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "RFID / NFC badges"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'key, access'**
+  String get searchWordsFunctionNfcBadges;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Online payments"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'card, stripe, mollie'**
+  String get searchWordsFunctionOnlinePayments;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Parking"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'car'**
+  String get searchWordsFunctionParking;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Automatic payment reminders"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'unpaid, overdue, chase'**
+  String get searchWordsFunctionPaymentReminders;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Promotional prices"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'sale, special offer'**
+  String get searchWordsFunctionPromotions;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Public holidays"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'bank holiday, closed days'**
+  String get searchWordsFunctionPublicHolidays;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Order from suppliers"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'buy, reorder'**
+  String get searchWordsFunctionPurchaseOrders;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Role management"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'rights, who may, permissions'**
+  String get searchWordsFunctionRoleManagement;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Sales orders"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'order confirmation'**
+  String get searchWordsFunctionSalesOrders;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Appointments"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'consultation, treatment'**
+  String get searchWordsFunctionSessionAppointments;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Session passes"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'punch card, credits, ten classes'**
+  String get searchWordsFunctionSessionPasses;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Room hire"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'rent a room'**
+  String get searchWordsFunctionSessionRoomHire;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Classes and appointments"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'lesson, timetable, yoga'**
+  String get searchWordsFunctionSessions;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Renting out spaces"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'rent a room'**
+  String get searchWordsFunctionSpaceRental;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Stock: items, places, deliveries, moves"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'inventory, warehouse, products'**
+  String get searchWordsFunctionStockManagement;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Reorder points"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'low stock, run out'**
+  String get searchWordsFunctionStockReorder;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Subscription invoices"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'recurring, every month'**
+  String get searchWordsFunctionSubscriptionInvoices;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Supplies from expenses"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'receipt, pay back'**
+  String get searchWordsFunctionSupplyExpenses;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Working hours"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'opening hours, closed'**
+  String get searchWordsFunctionWorkingHours;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Workspace colours"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'logo, look'**
+  String get searchWordsFunctionWorkspaceBranding;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Check-in opens before the start"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'arrive early'**
+  String get searchWordsSettingBookingCheckInLeewayMinutes;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Hours shown"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'opening hours, day starts'**
+  String get searchWordsSettingCalendarHours;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Days of a week"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'weekend, saturday, sunday'**
+  String get searchWordsSettingCalendarWeekdays;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Client records: months after the last appointment"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'notes, health'**
+  String get searchWordsSettingClientRecordsAccessWindowMonths;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Count the drawer blind"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'cash up, close the till, end of day'**
+  String get searchWordsSettingCounterBlindCount;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Sales without a named customer"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'walk-in, anonymous'**
+  String get searchWordsSettingCounterCustomerlessSales;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Month the fiscal year starts in"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'financial year, accounting year'**
+  String get searchWordsSettingCounterFiscalYearStartMonth;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Largest discount at the till"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'rebate, cash register'**
+  String get searchWordsSettingCounterMaxDiscountPercent;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Largest paid-out without approval"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'petty cash, money out of the drawer'**
+  String get searchWordsSettingCounterPaidOutLimitMinor;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Days to pay before the first reminder"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'unpaid, overdue, late payment, chase'**
+  String get searchWordsSettingDunningFirstAfterDays;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Default currency"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'euro, pound, dollar'**
+  String get searchWordsSettingLocaleDefaultCurrency;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Menu: what members see first"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'home page, start page'**
+  String get searchWordsSettingMenuMemberFirstActivity;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Menu: what the staff see first"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'home page, start page'**
+  String get searchWordsSettingMenuStaffFirstActivity;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "How an item's unit cost is read in the margins"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'profit'**
+  String get searchWordsSettingPurchaseItemCostMethod;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Payments a second person records from (currency units)"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'four eyes, pay a supplier'**
+  String get searchWordsSettingPurchasePaymentCheckerFromUnits;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Amount below which one person may decide their own bills and reimbursements (currency units)"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'sign, signature, four eyes'**
+  String get searchWordsSettingPurchaseSingleApprovalBelowUnits;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Default validity of a quote"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'offer, valid until'**
+  String get searchWordsSettingQuotesDefaultValidityDays;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Longest validity of a quote"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'valid until'**
+  String get searchWordsSettingQuotesMaxValidityDays;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "How goods of new quotes and orders change hands"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'pick up, collect, shipping'**
+  String get searchWordsSettingSalesDefaultDeliveryMode;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Charge for delivery"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'shipping, postage'**
+  String get searchWordsSettingSalesDeliveryCharges;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Largest discount on an order (%)"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'rebate, price reduction'**
+  String get searchWordsSettingSalesMaxOrderDiscountPercent;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Deliver orders in parts"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'back order, rest later'**
+  String get searchWordsSettingSalesPartialDelivery;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Badge PIN attempts before a lock"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'blocked'**
+  String get searchWordsSettingSecurityBadgeLockoutFailures;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Shortest badge PIN"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'password, code'**
+  String get searchWordsSettingSecurityBadgePinMinLength;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Invitation validity"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'invite, link, new member'**
+  String get searchWordsSettingSecurityInvitationExpiryDays;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Appointments: deposit (% of the price)"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'down payment, prepayment'**
+  String get searchWordsSettingSessionsAppointmentDepositPercent;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Classes: booking opens (days before)"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'sign up, register, in advance'**
+  String get searchWordsSettingSessionsBookingOpensDays;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Classes: cancel in time until (hours before)"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'call off, cancellation'**
+  String get searchWordsSettingSessionsCancelDeadlineHours;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Teachers’ fees: one statement for"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'coach, pay, salary'**
+  String get searchWordsSettingSessionsFeePeriod;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Classes: what a late cancellation costs"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'penalty, fee, absent'**
+  String get searchWordsSettingSessionsLateCancelCost;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Classes: what a booking nobody came to costs"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'penalty, fee, absent'**
+  String get searchWordsSettingSessionsNoShowCost;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Classes: remind a person who booked"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'alert, notification'**
+  String get searchWordsSettingSessionsReminderLeadMinutes;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Classes: self check-in (minutes before)"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'arrive, presence'**
+  String get searchWordsSettingSessionsSelfCheckInMinutes;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Classes: a full class keeps a waiting list"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'queue, sold out'**
+  String get searchWordsSettingSessionsWaitingList;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Stock may go below zero"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'sold out, oversell, minus'**
+  String get searchWordsSettingStockAllowNegative;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Price rounding"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'cents, round up'**
+  String get searchWordsSettingStockPriceRounding;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Goods are sold by weight"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'scales'**
+  String get searchWordsSettingStockWeighedGoods;
+
   /// #903 seat day timeline: seatDayAhead
   ///
   /// In en, this message translates to:

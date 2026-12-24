@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The values and the functions of the business among what search finds, in the reader's language: a value by its name,
-// by what it does and by its group, with the value it has now; a function by its name and description, on or off. Only
-// what this person may change is found, and a value of the whole platform only by its operator. A tap opens the task
-// of that one value or function over the page.
+// by what it does and by its group, with the value it has now; a function by its name and description, on or off; both
+// also by the everyday words a person types who does not know the name (search_words.dart). Only what this person may
+// change is found, and a value of the whole platform only by its operator. A tap opens the task of that one value or
+// function over the page.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -25,6 +26,7 @@ import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/domain/workspace_process.dart';
 import '../features/workspace/presentation/feature_copy.dart';
 import '../features/workspace/presentation/feature_names.dart';
+import '../features/workspace/presentation/search_words.dart';
 import '../features/workspace/presentation/setting_value_text.dart';
 import '../features/workspace/presentation/settings_labels.dart';
 import '../features/workspace/presentation/widgets/feature_switch_flow.dart';
@@ -96,7 +98,7 @@ class _SettingSource implements SearchTaskSource {
       query,
       own.definitions.values.where((d) => d.allows(SettingScope.workspace) ? _mayChange(own, d) : d.editable),
       name: (d) => settingLabel(l10n, d.key),
-      more: (d) => [settingHint(l10n, d.key), settingGroupLabel(l10n, d.group)],
+      more: (d) => [settingHint(l10n, d.key), settingGroupLabel(l10n, d.group), settingWords(l10n, d.key)],
     );
     // the platform is asked only when one of its values was found
     final platform = found.any((d) => !d.allows(SettingScope.workspace)) &&
@@ -209,7 +211,7 @@ class _FunctionSource implements SearchTaskSource {
         query,
         states.keys,
         name: (f) => featureName(l10n, f),
-        more: (f) => [featureDescription(l10n, f)],
+        more: (f) => [featureDescription(l10n, f), featureWords(l10n, f)],
       ))
         _result(f, on: states[f]!),
     ];

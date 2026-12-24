@@ -47649,6 +47649,277 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchTextClear => 'Effacer le texte';
 
   @override
+  String get searchWordsFunctionAccountingBook =>
+      'grand livre, expert-comptable';
+
+  @override
+  String get searchWordsFunctionAccountingExportProfiles =>
+      'expert-comptable, comptabilité, fec';
+
+  @override
+  String get searchWordsFunctionBadgeSignIn => 'carte, clé, accès';
+
+  @override
+  String get searchWordsFunctionBankImport => 'compte bancaire, virement';
+
+  @override
+  String get searchWordsFunctionBillingCustomers =>
+      'carnet, répertoire, fichier client';
+
+  @override
+  String get searchWordsFunctionCalendarFileExport =>
+      'ical, outlook, google agenda';
+
+  @override
+  String get searchWordsFunctionCounterReceipts =>
+      'boutique, magasin, vendre, caisse enregistreuse';
+
+  @override
+  String get searchWordsFunctionCounterTillSessions =>
+      'fermer la caisse, compter la caisse, fin de journée';
+
+  @override
+  String get searchWordsFunctionCustomRoles => 'droits, autorisations';
+
+  @override
+  String get searchWordsFunctionCustomerQuotes => 'estimation, proposition';
+
+  @override
+  String get searchWordsFunctionDocuments => 'fichiers, contrats, dossier';
+
+  @override
+  String get searchWordsFunctionDunning => 'impayé, relancer';
+
+  @override
+  String get searchWordsFunctionInvoiceCreditNotes =>
+      'remboursement, rembourser, annuler une facture';
+
+  @override
+  String get searchWordsFunctionMemberDataExport =>
+      'supprimer mes données, supprimer mon compte';
+
+  @override
+  String get searchWordsFunctionMultiSite =>
+      'succursale, agence, deuxième boutique';
+
+  @override
+  String get searchWordsFunctionNfcBadges => 'clé, accès, puce';
+
+  @override
+  String get searchWordsFunctionOnlinePayments =>
+      'carte bancaire, stripe, mollie';
+
+  @override
+  String get searchWordsFunctionParking => 'voiture, garage, stationnement';
+
+  @override
+  String get searchWordsFunctionPaymentReminders =>
+      'impayé, en retard, relancer';
+
+  @override
+  String get searchWordsFunctionPromotions =>
+      'soldes, offre spéciale, réduction';
+
+  @override
+  String get searchWordsFunctionPublicHolidays => 'fermé, congés, pont, noël';
+
+  @override
+  String get searchWordsFunctionPurchaseOrders => 'acheter, achat';
+
+  @override
+  String get searchWordsFunctionRoleManagement =>
+      'droits, autorisations, qui peut';
+
+  @override
+  String get searchWordsFunctionSalesOrders =>
+      'bon de commande, confirmation, précommande';
+
+  @override
+  String get searchWordsFunctionSessionAppointments =>
+      'consultation, soin, massage';
+
+  @override
+  String get searchWordsFunctionSessionPasses =>
+      'carnet, dix cours, forfait, crédits';
+
+  @override
+  String get searchWordsFunctionSessionRoomHire =>
+      'louer une salle, louer un studio, sous-louer';
+
+  @override
+  String get searchWordsFunctionSessions => 'leçon, planning, yoga, atelier';
+
+  @override
+  String get searchWordsFunctionSpaceRental => 'louer une salle, louer, bail';
+
+  @override
+  String get searchWordsFunctionStockManagement =>
+      'inventaire, entrepôt, produits';
+
+  @override
+  String get searchWordsFunctionStockReorder => 'rupture, réassort';
+
+  @override
+  String get searchWordsFunctionSubscriptionInvoices =>
+      'récurrent, tous les mois, mensuel';
+
+  @override
+  String get searchWordsFunctionSupplyExpenses =>
+      'reçu, note de frais, rembourser';
+
+  @override
+  String get searchWordsFunctionWorkingHours => 'ouverture, fermeture, fermé';
+
+  @override
+  String get searchWordsFunctionWorkspaceBranding =>
+      'logo, apparence, charte graphique';
+
+  @override
+  String get searchWordsSettingBookingCheckInLeewayMinutes =>
+      'arriver en avance, arrivée, trop tôt';
+
+  @override
+  String get searchWordsSettingCalendarHours =>
+      'horaires, ouverture, début de journée';
+
+  @override
+  String get searchWordsSettingCalendarWeekdays => 'week-end, samedi, dimanche';
+
+  @override
+  String get searchWordsSettingClientRecordsAccessWindowMonths =>
+      'notes, santé, fiche, patient';
+
+  @override
+  String get searchWordsSettingCounterBlindCount =>
+      'fermer la caisse, faire la caisse, fin de journée';
+
+  @override
+  String get searchWordsSettingCounterCustomerlessSales =>
+      'client de passage, anonyme, vente au comptant';
+
+  @override
+  String get searchWordsSettingCounterFiscalYearStartMonth =>
+      'année fiscale, année comptable, exercice comptable';
+
+  @override
+  String get searchWordsSettingCounterMaxDiscountPercent =>
+      'réduction, rabais, caisse enregistreuse';
+
+  @override
+  String get searchWordsSettingCounterPaidOutLimitMinor =>
+      'petite caisse, sortie de caisse, espèces';
+
+  @override
+  String get searchWordsSettingDunningFirstAfterDays =>
+      'impayé, en retard, retard de paiement, relancer';
+
+  @override
+  String get searchWordsSettingLocaleDefaultCurrency =>
+      'euro, franc suisse, livre sterling, dollar, monnaie';
+
+  @override
+  String get searchWordsSettingMenuMemberFirstActivity =>
+      'accueil, page de départ, première page';
+
+  @override
+  String get searchWordsSettingMenuStaffFirstActivity =>
+      'accueil, page de départ, première page';
+
+  @override
+  String get searchWordsSettingPurchaseItemCostMethod =>
+      'coût moyen, prix de revient, bénéfice';
+
+  @override
+  String get searchWordsSettingPurchasePaymentCheckerFromUnits =>
+      'double signature, valider un paiement, payer un fournisseur, virement';
+
+  @override
+  String get searchWordsSettingPurchaseSingleApprovalBelowUnits =>
+      'validation, signature, signer';
+
+  @override
+  String get searchWordsSettingQuotesDefaultValidityDays =>
+      'offre de prix, proposition, date limite';
+
+  @override
+  String get searchWordsSettingQuotesMaxValidityDays =>
+      'offre de prix, proposition, date limite';
+
+  @override
+  String get searchWordsSettingSalesDefaultDeliveryMode =>
+      'retrait en magasin, venir chercher, expédition';
+
+  @override
+  String get searchWordsSettingSalesDeliveryCharges =>
+      'frais de port, frais de livraison, expédition';
+
+  @override
+  String get searchWordsSettingSalesMaxOrderDiscountPercent =>
+      'réduction, rabais, ristourne';
+
+  @override
+  String get searchWordsSettingSalesPartialDelivery =>
+      'livraison partielle, reliquat, reste plus tard';
+
+  @override
+  String get searchWordsSettingSecurityBadgeLockoutFailures =>
+      'mauvais code, code faux, bloqué';
+
+  @override
+  String get searchWordsSettingSecurityBadgePinMinLength =>
+      'mot de passe, code secret';
+
+  @override
+  String get searchWordsSettingSecurityInvitationExpiryDays =>
+      'inviter, lien, nouveau membre';
+
+  @override
+  String get searchWordsSettingSessionsAppointmentDepositPercent =>
+      'arrhes, avance, prépaiement';
+
+  @override
+  String get searchWordsSettingSessionsBookingOpensDays =>
+      'inscription, réserver, en avance';
+
+  @override
+  String get searchWordsSettingSessionsCancelDeadlineHours =>
+      'se désinscrire, désistement';
+
+  @override
+  String get searchWordsSettingSessionsFeePeriod =>
+      'coach, salaire, rémunération, paie';
+
+  @override
+  String get searchWordsSettingSessionsLateCancelCost =>
+      'pénalité, frais, désistement, dernière minute';
+
+  @override
+  String get searchWordsSettingSessionsNoShowCost =>
+      'absent, absence, pénalité, frais';
+
+  @override
+  String get searchWordsSettingSessionsReminderLeadMinutes =>
+      'alerte, prévenir';
+
+  @override
+  String get searchWordsSettingSessionsSelfCheckInMinutes =>
+      'présence, arrivée, émarger';
+
+  @override
+  String get searchWordsSettingSessionsWaitingList =>
+      'plus de place, cours plein, désistement';
+
+  @override
+  String get searchWordsSettingStockAllowNegative =>
+      'épuisé, rupture de stock, survente';
+
+  @override
+  String get searchWordsSettingStockPriceRounding => 'arrondir, centimes';
+
+  @override
+  String get searchWordsSettingStockWeighedGoods => 'balance, peser, vrac';
+
+  @override
   String get seatDayAhead => 'À venir';
 
   @override
