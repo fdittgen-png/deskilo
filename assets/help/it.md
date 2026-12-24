@@ -2816,16 +2816,17 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 
 **Passaggi**
 
-1. In **Acquisti**, tocchi **Aggiungi fattura fornitore**, oppure usi **Aggiungi acquisto / spesa**.
-2. Scelga il **Fornitore** e inserisca il **Numero di fattura**, le righe e il **Totale**. Una fattura salvata incompleta resta una bozza: «Una bozza: la invii all'approvazione quando è completa.»
-3. Tocchi **Invia all'approvazione**.
-4. Un'altra persona apre [Fatture fornitori da approvare](app:/money/purchases/approvals) e tocca **Approva**, oppure **Rifiuta** indicando il motivo. Lavora da solo? La apra Lei.
-5. Una volta approvata, la fattura è dovuta al fornitore finché non viene pagata.
+1. Dopo una consegna, apra l'ordine e tocchi **Registrare la fattura del fornitore**: il modulo si apre con le righe dell'ordine. Senza ordine, tocchi **Aggiungi fattura fornitore** in **Acquisti**, oppure usi **Aggiungi acquisto / spesa**.
+2. Compili il modulo: veda [Compilare una fattura fornitore](help:user.money.purchases.bill-form).
+3. Tocchi **Salva bozza**. La pagina della fattura dice: «Una bozza: la invii all'approvazione quando è completa.»
+4. Tocchi **Invia all'approvazione**.
+5. Un'altra persona apre [Fatture fornitori da approvare](app:/money/purchases/approvals) e tocca **Approva**, oppure **Rifiuta** indicando il motivo. Lavora da solo? La apra Lei.
+6. Una volta approvata, la fattura è dovuta al fornitore finché non viene pagata.
 
 **Da sapere**
 
-- Una fattura ha bisogno del suo fornitore e di un importo prima di poter essere inviata.
-- Scelga l'**Ordine di acquisto** della fattura e i suoi importi partono da ciò che la merce accettata lascia da fatturare, tolte le fatture precedenti; finché nulla è accettato, dal totale dell'ordine. Li corregga secondo il documento. In **Confronto con l'ordine**, una riga che fattura più dell'accettato offre **Usa la quantità accettata** mentre registra la fattura.
+- Una fattura ha bisogno del suo fornitore, della sua data e di un importo prima di poter essere inviata. Fino ad allora può correggerla: veda [Modificare una fattura in bozza](help:user.money.purchases.bill-draft).
+- Il pulsante nella pagina dell'ordine c'è appena della merce è stata accettata e finché nessuna fattura nomina l'ordine.
 - Un'altra persona decide una fattura che Lei ha registrato o inviato: la sua pagina mostra **In attesa di:** e i nomi di chi può.
 - Se nessun altro può decidere, decide Lei: il pulsante dice **Approva (Lei è l'unica persona che può farlo)**. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. La decisione resta nella pagina della fattura, sotto **Deciso dall'unica persona che poteva**, e negli eventi. Appena una seconda persona può decidere, la Sua prossima fattura la aspetta.
 - Su un lato di prova che non è mai stato reale, il proprietario approva e paga da solo la propria fattura, anche se un'altra persona potrebbe farlo. La pagina dice chi deciderebbe sul lato reale: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
@@ -2834,6 +2835,57 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 - Registrare una fattura richiede **Registrare le fatture dei fornitori**. Deciderla richiede **Approvare le spese**.
 
 **Vedi anche:** [Ciò che lo spazio deve: Da pagare](help:user.money.purchases.to-pay) · [Saldi dei fornitori](help:user.money.suppliers.balance)
+
+### Compilare una fattura fornitore
+
+**Destinatari:** Amministratore · Proprietario
+
+Ha davanti il documento del fornitore e vuole registrare ciò che addebita e l'IVA che l'azienda può detrarre.
+
+**Passaggi**
+
+1. Scelga il **Fornitore**.
+2. Inserisca il **Numero di fattura** e la **Data della fattura** riportati sul documento.
+3. Se la fattura addebita un ordine, lo scelga in **Ordine di acquisto**. Le sue righe vengono compilate per Lei.
+4. Inserisca il **Totale imposte incluse** della riga.
+5. Scelga l'aliquota in **IVA su questa spesa**, oppure **Senza IVA**.
+6. In **A cosa serve?**, dica per che cosa l'ha comprato: per esempio **Uso quotidiano**, **Servizio acquistato**, **Merci per la rivendita** o **Attrezzatura durevole**.
+7. Se una parte dell'IVA non si può detrarre, tocchi **Altro su questa riga** e abbassi la **Quota detraibile (%)**.
+8. Tocchi **Aggiungi una riga** per ogni altra cosa riportata sul documento.
+9. Confronti **IVA** e **Totale**, sotto le righe, con il documento.
+10. Scelga la **Categoria**, controlli la **Scadenza** e tocchi **Salva bozza**.
+
+**Da sapere**
+
+- **Ciò che l'app propone.** L'aliquota IVA, la quota detraibile e l'uso vengono dall'ordine, dall'articolo, dall'ultima fattura di questo fornitore o dalla categoria. Ciò che sceglie Lei resta, anche se poi cambia altro. Per un fornitore all'estero solo l'ordine o una fattura precedente propone un'aliquota; altrimenti la scelga Lei.
+- **Ciò che si detrae.** La frase sotto una riga indica la sua aliquota, la sua IVA e quanta di questa IVA è detraibile. Una fattura con una riga senza aliquota IVA non detrae nulla finché la sua IVA non è indicata.
+- **Altro su questa riga** contiene anche **Imposta inclusa**, per un documento che differisce di un centesimo, la **Descrizione**, l'**Articolo acquistato** con quantità e unità, e **Dove si imputa il costo**. Gli ultimi due ci sono quando l'azienda li usa.
+- **L'ordine.** Gli importi partono da ciò che la merce accettata lascia da fatturare, tolte le fatture precedenti; finché nulla è accettato, dal totale dell'ordine. Li corregga secondo il documento. Le righe che aveva già inserito restano accanto a quelle dell'ordine: rimuova ciò che sarebbe addebitato due volte. In **Confronto con l'ordine**, una riga che fattura più dell'accettato offre **Usa la quantità accettata**.
+- **La scadenza** si calcola dalla data della fattura e dal termine di pagamento del fornitore, altrimenti dal termine abituale dell'azienda. Un giorno inserito da Lei resta.
+- Un'azienda senza IVA non vede né aliquota, né quota, né totale IVA.
+
+**Vedi anche:** [La categoria di una fattura fornitore](help:user.money.purchases.category) · [Categorie di spesa](help:user.money.expense.categories) · [Registrare una consegna](help:user.money.purchases.delivery)
+
+### Modificare una fattura in bozza
+
+**Destinatari:** Amministratore · Proprietario
+
+Ha salvato una fattura fornitore e vuole correggerla prima di inviarla all'approvazione.
+
+**Passaggi**
+
+1. Apra la bozza in **Acquisti** e tocchi **Modifica**. Il modulo mostra tutto ciò che ha salvato.
+2. Corregga ciò che è sbagliato e tocchi **Salva bozza**.
+3. Tocchi **Invia all'approvazione** quando la fattura è completa.
+
+**Da sapere**
+
+- **Un'altra persona ha modificato la bozza nel frattempo.** Non viene salvato nulla, e il modulo lo dice. I Suoi dati sono ancora lì: annoti ciò che Le serve, tocchi **Ricaricare e scartare i miei dati** e lo inserisca di nuovo.
+- **Qualcuno ha inviato la bozza nel frattempo.** Non è più una bozza: il modulo si chiude e dice che i Suoi dati non sono stati salvati.
+- **Una fattura senza data non viene inviata.** L'app dice che manca la data. Tocchi **Modifica**, inserisca la **Data della fattura** riportata sul documento, salvi e invii di nuovo la fattura.
+- Si può modificare solo una bozza, e richiede **Registrare le fatture dei fornitori**.
+
+**Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills) · [Compilare una fattura fornitore](help:user.money.purchases.bill-form)
 
 ### Registrare una consegna
 
@@ -3116,20 +3168,26 @@ Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gl
 
 **Destinatari:** Amministratore · Proprietario
 
-Le categorie sotto cui si registra una spesa o un giustificativo sono l’elenco proprio dell’attività, con parole proprie. Un’attività inizia con quattro: Caffè e cucina, Materiale, Attrezzatura e Altro.
+Le categorie sotto cui si registra una spesa, un giustificativo o una fattura fornitore sono l’elenco proprio dell’attività, con parole proprie. Un’attività inizia con quattro: Caffè e cucina, Materiale, Attrezzatura e Altro.
 
 **Passaggi**
 
-1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di spesa**.
-2. Toccare **Nuova categoria**, indicare il **Nome** e salvare. Toccare una categoria per rinominarla, oppure usare **Sposta su** e **Sposta giù** per ordinarle come le propone il modulo di spesa.
-3. Toccare **Ritirare** su una categoria non più usata: non viene più proposta per una spesa nuova. **Categorie ritirate** le elenca, con **Ripristinare**.
+1. Apra **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di spesa**.
+2. Tocchi **Nuova categoria**, indichi il **Nome** e salvi. Tocchi una categoria per rinominarla, oppure usi **Sposta su** e **Sposta giù** per ordinarle come le propone il modulo di spesa.
+3. Se l’attività addebita l’IVA, può inserire anche l’**Aliquota IVA abituale (%)** e la **Quota detraibile abituale (%)** delle fatture archiviate qui. Entrambe sono facoltative.
+4. Tocchi **Ritirare** su una categoria non più usata: non viene più proposta per una spesa nuova. **Categorie ritirate** le elenca, con **Ripristinare**.
 
 **Da sapere**
 
 - Una spesa conserva la categoria sotto cui è stata registrata: rinominare o ritirare una categoria non cambia mai ciò che è già registrato.
-- Una categoria predefinita si legge con le parole dell’app finché non le si dà un nome proprio; salvare un nome vuoto restituisce le parole dell’app.
+- Una categoria predefinita si legge con le parole dell’app finché Lei non le dà un nome proprio; salvare un nome vuoto restituisce le parole dell’app.
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
-- Il modulo di spesa e quello del giustificativo propongono solo le categorie di questo elenco.
+- Il modulo di spesa, quello del giustificativo e quello di una fattura fornitore propongono solo le categorie di questo elenco.
+- **L’aliquota IVA abituale** viene compilata su una fattura fornitore di questa categoria quando né l’ordine, né l’articolo, né l’ultima fattura di questo fornitore indicano un’aliquota. Se è vuota, vale l’aliquota ordinaria dell’attività. Per un fornitore all’estero non viene proposta.
+- **La quota detraibile abituale** viene compilata quando l’ultima fattura di questo fornitore non ne indica una. Se è vuota, tutta l’IVA è detraibile.
+- Sulla fattura può scegliere diversamente, e la Sua scelta resta. Una nuova aliquota o una nuova quota abituale non cambia alcuna fattura già salvata.
+
+**Vedi anche:** [Compilare una fattura fornitore](help:user.money.purchases.bill-form)
 
 ### Categorie di servizi
 
@@ -3486,6 +3544,8 @@ Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e n
 
 **Ciò che resta.** L'elenco dice **Consegnato in parte** o **Consegnato** accanto a ogni ordine, e il filtro **Consegnato in parte** mostra solo gli ordini partiti in parte. **Ancora da consegnare**, sopra l'elenco, lo trasforma in una voce per ogni riga di cui resta qualcosa, prima il giorno desiderato più vicino; toccate una voce per aprire il suo ordine. Nella Demo, Atelier Lumi, un cliente di un gruppo, ha ordinato sei tazze e ne ha ricevute quattro: ne restano due.
 
+**Quando il resto non arriva più.** Un ordine confermato e consegnato in parte si può chiudere: lo apra e scelga **Chiudi il resto** sotto **Altro**, con il motivo. L'ordine dice allora **Chiuso · 6 di 8 consegnati**, lascia **Ancora da consegnare**, e la sua fattura prende ciò che è stato consegnato. Un ordine che ha già una fattura conserva il suo resto. Se il cliente ha pagato in anticipo più di quanto costano i beni consegnati, l'app nomina la differenza: la rimborsi prima.
+
 **La conferma d'ordine.** Un ordine confermato ha il suo documento: sotto **Conferma d'ordine** scelga **Vedi** per mostrarlo, salvarlo o condividerlo, come per un preventivo. Riporta il numero dell'ordine, il giorno in cui è stato preso e il giorno desiderato, il riferimento del Suo cliente, il preventivo da cui proviene, le righe con il loro importo come sono state confermate, l'IVA per aliquota e le condizioni di pagamento che l'ordine indica. Non è una fattura e non riporta alcun numero di fattura. Quando lo standard di lettera è attivo, l'indirizzo del Suo cliente si trova nella finestra della busta. Quando un prezzo è inferiore a quello di listino, il prezzo di listino sta accanto, con la percentuale tolta se c'è. Se c'è uno sconto sull'ordine, è stampato sotto le date dell'ordine.
 
 ### Scegliere una riga tra i propri servizi
@@ -3575,6 +3635,8 @@ Apra **Magazzino → Riordino** (la funzione *Punti di riordino* deve essere att
 - **Cosa ordinare** raggruppa ciò che è basso per fornitore il cui articolo è indicato come **preferito**, nell’unità d’acquisto di quell’articolo, arrotondata a unità intere. Un articolo senza articolo del fornitore preferito compare sotto **Nessun fornitore scelto**: ne indichi uno negli articoli del fornitore dell’articolo. Un articolo basso che un ordine inviato copre già indica **In arrivo** al posto del pulsante.
 
 **Crea bozza d’ordine** crea una bozza d’ordine d’acquisto da un gruppo. Prende il prezzo, la descrizione, il minimo e il multiplo d’ordine dell’articolo del fornitore, e attende la merce dopo il tempo di consegna più lungo. Una riga il cui articolo non ha un prezzo nella valuta dell’ordine resta a 0: la pagina dice quante righe hanno bisogno di un prezzo, e **Apri la bozza d'ordine** porta lì. È solo una bozza: nulla viene ordinato o inviato finché non la conferma negli ordini d’acquisto. Serve il diritto di gestire gli acquisti; chiedere due volte la stessa bozza la crea una sola volta.
+
+**Quando il resto di una consegna non arriva più.** Apra l'ordine d'acquisto di cui è arrivata una parte e scelga **Chiudi il resto**, con il motivo. L'ordine dice allora **Chiuso · 6 di 8 ricevuti**, e il magazzino non attende più i beni mancanti. Non vi si può ricevere altro: ciò che arriva ancora si ordina di nuovo.
 
 I **punti di riordino** (sotto le due liste) rendono basso un articolo. Ognuno mostra l’articolo, la sede, il livello e che cosa ordinare allora: una quantità, *fino a* un livello, o niente (segnala soltanto). Chi può gestire il magazzino ne aggiunge uno con **Aggiungi un punto di riordino** o ne apre uno per modificarlo. Il livello e la quantità sono numeri esatti (la virgola decimale va bene); un livello fino a cui ordinare deve essere sopra il punto, un punto indica una quantità o un livello, non entrambi, e un articolo ha un punto per sede (e variante). L’articolo, la variante e la sede di un punto non si cambiano dopo: ne crei un altro. Un punto disattivato viene conservato e non segnala nulla.
 

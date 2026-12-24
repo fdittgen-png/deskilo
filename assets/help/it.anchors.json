@@ -123,6 +123,8 @@
   "user.money.guest-passes": "Vendere e revocare un pass ospite",
   "user.money.purchases": "La pagina Acquisti e Aggiungi acquisto / spesa",
   "user.money.purchases.bills": "Una fattura fornitore, dalla registrazione all'approvazione",
+  "user.money.purchases.bill-form": "Compilare una fattura fornitore",
+  "user.money.purchases.bill-draft": "Modificare una fattura in bozza",
   "user.money.purchases.delivery": "Registrare una consegna",
   "user.money.purchases.category": "La categoria di una fattura fornitore",
   "user.money.purchases.to-pay": "Ciò che lo spazio deve: Da pagare",

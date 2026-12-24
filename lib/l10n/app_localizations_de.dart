@@ -34275,6 +34275,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderEventCancelled => 'Storniert';
 
   @override
+  String get orderEventClosed => 'Rest abgeschlossen';
+
+  @override
   String orderEventConfirmed(String revision) {
     return 'Revision $revision bestätigt';
   }
@@ -34436,6 +34439,70 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderProjectNone => 'Das Projektbuch enthält noch kein Projekt.';
+
+  @override
+  String get orderRestClose => 'Rest abschließen';
+
+  @override
+  String get orderRestClosed => 'Abgeschlossen';
+
+  @override
+  String orderRestClosedBecause(String reason) {
+    return 'Rest abgeschlossen: $reason';
+  }
+
+  @override
+  String orderRestClosedDelivered(String done, String ordered) {
+    return 'Abgeschlossen · $done von $ordered geliefert';
+  }
+
+  @override
+  String orderRestClosedReceived(String done, String ordered) {
+    return 'Abgeschlossen · $done von $ordered erhalten';
+  }
+
+  @override
+  String get orderRestHintPurchase =>
+      'Es wird nichts mehr erwartet, und es kann nichts mehr eingehen. Die Bestellung behält, was bestellt wurde und was angekommen ist.';
+
+  @override
+  String get orderRestHintSales =>
+      'Es wird nichts mehr geliefert. Die Rechnung übernimmt, was geliefert wurde.';
+
+  @override
+  String get orderRestReason => 'Warum wird der Rest abgeschlossen?';
+
+  @override
+  String orderRestRefusedAdvance(String amount) {
+    return 'Der Kunde hat $amount mehr angezahlt, als die gelieferte Ware kostet. Zahlen Sie zuerst die Differenz zurück.';
+  }
+
+  @override
+  String get orderRestRefusedCancelled =>
+      'Die Bestellung ist storniert: Es gibt keinen Rest zum Abschließen.';
+
+  @override
+  String get orderRestRefusedClosed => 'Der Rest ist bereits abgeschlossen.';
+
+  @override
+  String get orderRestRefusedInvoiced =>
+      'Der ganze Auftrag ist berechnet und behält deshalb seinen Rest.';
+
+  @override
+  String get orderRestRefusedNothingDelivered =>
+      'Es wurde noch nichts geliefert. Stornieren Sie stattdessen den Auftrag.';
+
+  @override
+  String get orderRestRefusedNothingLeft =>
+      'Alles ist vollständig: Es gibt keinen Rest zum Abschließen.';
+
+  @override
+  String get orderRestRefusedNothingReceived =>
+      'Es ist noch nichts angekommen. Stornieren Sie stattdessen die Bestellung.';
+
+  @override
+  String get orderRestStale =>
+      'Der Auftrag hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen Stand zu sehen.';
 
   @override
   String get orderReturnExceeds =>
@@ -43402,6 +43469,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportFieldMeaningAccountHolder => 'Der Kontoinhaber';
 
   @override
+  String get reportFieldMeaningBalanceAmount =>
+      'Der Saldo mit Vorzeichen: unter null ist noch zu zahlen (Monatsrechnung)';
+
+  @override
+  String get reportFieldMeaningBalanceNote =>
+      'Was der Saldo nicht enthält, solange ein Dokument auf Prüfung wartet (Monatsrechnung)';
+
+  @override
+  String get reportFieldMeaningBalanceState =>
+      'Wie der Saldo steht: beglichen, offen oder ungeprüft (Monatsrechnung)';
+
+  @override
   String get reportFieldMeaningBankAccount => 'Die Kontonummer';
 
   @override
@@ -43484,6 +43563,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportFieldMeaningDueDate => 'Das Fälligkeitsdatum';
 
   @override
+  String get reportFieldMeaningEntitlement =>
+      'Die verbrauchten Halbtage von denen, die der Monat enthält (Monatsrechnung)';
+
+  @override
   String get reportFieldMeaningEscompte => 'Der Hinweis zum Skonto';
 
   @override
@@ -43502,6 +43585,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reportFieldMeaningInvoiceReference =>
       'Die eigene Zahlungsreferenz der Rechnung, bei der Ausstellung festgelegt';
+
+  @override
+  String get reportFieldMeaningInvoicedSeparately =>
+      'Posten auf einer eigenen Rechnung, mit deren Nummer; in keiner Summe des Monats';
 
   @override
   String get reportFieldMeaningIssued => 'Das Ausstellungsdatum';
@@ -43525,6 +43612,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportFieldMeaningNumber => 'Die Nummer des Dokuments';
 
   @override
+  String get reportFieldMeaningOpenPositions =>
+      'Was noch auf Bestätigung wartet, jeweils mit seinem Betrag (Monatsrechnung)';
+
+  @override
+  String get reportFieldMeaningPackages =>
+      'Die im Monat gekauften Tagespakete, jedes mit seinem Betrag (Monatsrechnung)';
+
+  @override
   String get reportFieldMeaningPaidSoFar =>
       'Was bisher bezahlt wurde, sobald etwas bezahlt ist';
 
@@ -43542,6 +43637,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportFieldMeaningPayments => 'Bereits erhaltene Zahlungen';
+
+  @override
+  String get reportFieldMeaningPaymentsCredits =>
+      'Jede Zahlung und Gutschrift des Monats mit Datum und Betrag (Monatsrechnung)';
 
   @override
   String get reportFieldMeaningPendingExpensesTotal =>
@@ -43647,6 +43746,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportFieldMeaningSellerVatId => 'Die USt-IdNr. des Verkäufers';
+
+  @override
+  String get reportFieldMeaningServices =>
+      'Die Leistungen des Monats, jede mit ihrem Betrag (Monatsrechnung)';
+
+  @override
+  String get reportFieldMeaningServicesTotal =>
+      'Was die Leistungen des Monats zusammen kosten (Monatsrechnung)';
 
   @override
   String get reportFieldMeaningSiteAddress =>

@@ -34157,6 +34157,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderEventCancelled => 'Cancelado';
 
   @override
+  String get orderEventClosed => 'Resto cerrado';
+
+  @override
   String orderEventConfirmed(String revision) {
     return 'Revisión $revision confirmada';
   }
@@ -34319,6 +34322,71 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get orderProjectNone =>
       'El libro de proyectos aún no tiene ningún proyecto.';
+
+  @override
+  String get orderRestClose => 'Cerrar el resto';
+
+  @override
+  String get orderRestClosed => 'Cerrado';
+
+  @override
+  String orderRestClosedBecause(String reason) {
+    return 'Resto cerrado: $reason';
+  }
+
+  @override
+  String orderRestClosedDelivered(String done, String ordered) {
+    return 'Cerrado · $done de $ordered entregados';
+  }
+
+  @override
+  String orderRestClosedReceived(String done, String ordered) {
+    return 'Cerrado · $done de $ordered recibidos';
+  }
+
+  @override
+  String get orderRestHintPurchase =>
+      'No se espera nada más y no se puede recibir nada más. El pedido conserva lo que se pidió y lo que llegó.';
+
+  @override
+  String get orderRestHintSales =>
+      'No se entrega nada más. La factura recoge lo entregado.';
+
+  @override
+  String get orderRestReason => '¿Por qué se cierra el resto?';
+
+  @override
+  String orderRestRefusedAdvance(String amount) {
+    return 'El cliente pagó por adelantado $amount más de lo que cuesta la mercancía entregada. Devuelva primero la diferencia.';
+  }
+
+  @override
+  String get orderRestRefusedCancelled =>
+      'El pedido está cancelado: no hay resto que cerrar.';
+
+  @override
+  String get orderRestRefusedClosed =>
+      'El resto de este pedido ya está cerrado.';
+
+  @override
+  String get orderRestRefusedInvoiced =>
+      'Todo el pedido está facturado, por eso conserva su resto.';
+
+  @override
+  String get orderRestRefusedNothingDelivered =>
+      'Todavía no se ha entregado nada. Cancele el pedido en su lugar.';
+
+  @override
+  String get orderRestRefusedNothingLeft =>
+      'El pedido está completo: no hay resto que cerrar.';
+
+  @override
+  String get orderRestRefusedNothingReceived =>
+      'Todavía no ha llegado nada. Cancele el pedido en su lugar.';
+
+  @override
+  String get orderRestStale =>
+      'El pedido ha cambiado desde que usted lo abrió. Ábralo de nuevo para ver cómo está.';
 
   @override
   String get orderReturnExceeds =>
@@ -43250,6 +43318,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportFieldMeaningAccountHolder => 'El titular de la cuenta';
 
   @override
+  String get reportFieldMeaningBalanceAmount =>
+      'El saldo con su signo: por debajo de cero es lo que queda por pagar (factura mensual)';
+
+  @override
+  String get reportFieldMeaningBalanceNote =>
+      'Lo que el saldo no incluye mientras un documento espera verificación (factura mensual)';
+
+  @override
+  String get reportFieldMeaningBalanceState =>
+      'Cómo está el saldo: al día, pendiente o sin verificar (factura mensual)';
+
+  @override
   String get reportFieldMeaningBankAccount => 'El número de cuenta';
 
   @override
@@ -43332,6 +43412,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportFieldMeaningDueDate => 'La fecha de vencimiento';
 
   @override
+  String get reportFieldMeaningEntitlement =>
+      'Las medias jornadas usadas de las que incluye el mes (factura mensual)';
+
+  @override
   String get reportFieldMeaningEscompte =>
       'La mención de descuento por pronto pago';
 
@@ -43351,6 +43435,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reportFieldMeaningInvoiceReference =>
       'La referencia de pago propia de la factura, fijada al emitirla';
+
+  @override
+  String get reportFieldMeaningInvoicedSeparately =>
+      'Cargos en una factura propia, con su número; no cuentan en ningún total del mes';
 
   @override
   String get reportFieldMeaningIssued => 'La fecha de emisión';
@@ -43375,6 +43463,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportFieldMeaningNumber => 'El número del documento';
 
   @override
+  String get reportFieldMeaningOpenPositions =>
+      'Lo que aún espera validación, con su importe (factura mensual)';
+
+  @override
+  String get reportFieldMeaningPackages =>
+      'Los paquetes de días comprados en el mes, cada uno con su importe (factura mensual)';
+
+  @override
   String get reportFieldMeaningPaidSoFar =>
       'Lo pagado hasta ahora, en cuanto se ha pagado algo';
 
@@ -43392,6 +43488,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportFieldMeaningPayments => 'Los pagos ya recibidos';
+
+  @override
+  String get reportFieldMeaningPaymentsCredits =>
+      'Cada pago y abono del mes, con su fecha y su importe (factura mensual)';
 
   @override
   String get reportFieldMeaningPendingExpensesTotal => 'Gastos aún por validar';
@@ -43496,6 +43596,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportFieldMeaningSellerVatId => 'El número de IVA del vendedor';
+
+  @override
+  String get reportFieldMeaningServices =>
+      'Los servicios del mes, cada uno con su importe (factura mensual)';
+
+  @override
+  String get reportFieldMeaningServicesTotal =>
+      'Lo que cuestan juntos los servicios del mes (factura mensual)';
 
   @override
   String get reportFieldMeaningSiteAddress =>

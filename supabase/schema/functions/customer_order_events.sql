@@ -17,9 +17,12 @@ AS $function$
            where m.workspace_id = o.workspace_id and m.user_id = r.created_by_user limit 1),
          r.revision, null, null, null, null
     from public.customer_order_revisions r where r.order_id = o.id and r.revision > 1
+     -- the revision a closed rest wrote is told as the closing
+     and r.revision is distinct from o.closed_revision
   union all
   select 'confirmed', r.confirmed_at, 2 * r.revision, r.id, r.confirmed_by_member_id, r.revision, null, null, null, null
     from public.customer_order_revisions r where r.order_id = o.id and r.status = 'confirmed'
+     and r.revision is distinct from o.closed_revision
   union all
   select 'delivered', d.delivered_at, 1000000, d.id, d.delivered_by_member_id, null, null, d.id, null, null
     from public.goods_deliveries d
@@ -33,6 +36,9 @@ AS $function$
   select 'invoiced', i.invoiced_at, 2000000, i.invoice_id, i.invoiced_by_member_id, null, null, null, i.invoice_id, v.number
     from public.customer_order_invoicings i join public.invoices v on v.id = i.invoice_id
    where i.order_id = o.id
+  union all
+  select 'closed', o.closed_at, 1500000, o.id, o.closed_by_member_id, o.closed_revision, o.close_reason, null, null, null
+   where o.closed_at is not null
   union all
   select 'cancelled', o.cancelled_at, 3000000, o.id, o.cancelled_by_member_id, null, o.cancel_reason, null, null, null
    where o.cancelled_at is not null;

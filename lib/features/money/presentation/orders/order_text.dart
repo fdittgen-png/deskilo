@@ -16,6 +16,7 @@ import '../invoicing/invoicing_words.dart' show statusToneOf;
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart' show linePricesRefusalText;
 import '../standalone/standalone_missing_text.dart' show salesDocumentMissingList;
+import 'close_rest_sheet.dart';
 
 /// How a stored state is said: the server's `draft` is an order still open (it
 /// keeps its stored word in checks, exports and frozen rows).
@@ -39,9 +40,14 @@ StatusTone _statusTone(OrderStatus s) => statusToneOf(switch (s) {
 
 /// The state of [o] as the list and the order's own page say it: a confirmed
 /// order whose amendment is open says so, its confirmed revision still holding.
-StatusChip orderStatusChip(AppLocalizations l10n, CustomerOrder o, {Key? key}) => StatusChip(
+StatusChip orderStatusChip(AppLocalizations l10n, CustomerOrder o, {required AppFormat format, Key? key}) => StatusChip(
   key: key,
-  label: o.hasOpenChange && o.status == OrderStatus.confirmed ? l10n.orderStatusChangeOpen : orderStatusLabel(l10n, o.status),
+  label: switch (o) {
+    CustomerOrder(status: OrderStatus.confirmed, hasOpenChange: true) => l10n.orderStatusChangeOpen,
+    // a closed rest says how much came of the order, until its invoice stands
+    CustomerOrder(status: OrderStatus.confirmed, :final closed?) => salesRestClosedText(l10n, format, closed.count),
+    _ => orderStatusLabel(l10n, o.status),
+  },
   tone: _statusTone(o.status),
 );
 
@@ -77,6 +83,7 @@ String orderEventText(AppLocalizations l10n, OrderEvent e) => switch (e.kind) {
     final number? => l10n.orderEventInvoiced(number),
     null => l10n.orderStatusInvoiced,
   },
+  OrderEventKind.closed => l10n.orderEventClosed,
   OrderEventKind.cancelled => l10n.orderEventCancelled,
   OrderEventKind.unknown => l10n.orderEventOther,
 };
@@ -161,6 +168,12 @@ String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal, {AppFormat 
     format.money(int.tryParse(refusal.missing.firstOrNull ?? '') ?? 0),
   ),
   OrderRefusalKind.addressMissing => l10n.orderAddressRefused,
+  OrderRefusalKind.restKept => restRefusalWords(
+      l10n,
+      refusal.missing.firstOrNull,
+      // the server names what was paid above the delivered goods
+      amount: format.money(int.tryParse(refusal.missing.elementAtOrNull(1) ?? '') ?? 0),
+    ) ?? l10n.orderRestStale,
   OrderRefusalKind.featureOff => l10n.orderFeatureOff,
   OrderRefusalKind.notAllowed => l10n.orderNotAllowedAction,
   OrderRefusalKind.returnNotMoved => l10n.orderReturnNotMoved,

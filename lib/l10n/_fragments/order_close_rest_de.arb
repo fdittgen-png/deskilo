@@ -1,0 +1,20 @@
+{
+  "@@locale": "de",
+  "orderRestClose": "Rest abschließen",
+  "orderRestReason": "Warum wird der Rest abgeschlossen?",
+  "orderRestHintPurchase": "Es wird nichts mehr erwartet, und es kann nichts mehr eingehen. Die Bestellung behält, was bestellt wurde und was angekommen ist.",
+  "orderRestHintSales": "Es wird nichts mehr geliefert. Die Rechnung übernimmt, was geliefert wurde.",
+  "orderRestClosed": "Abgeschlossen",
+  "orderRestClosedReceived": "Abgeschlossen · {done} von {ordered} erhalten",
+  "orderRestClosedDelivered": "Abgeschlossen · {done} von {ordered} geliefert",
+  "orderRestClosedBecause": "Rest abgeschlossen: {reason}",
+  "orderRestStale": "Der Auftrag hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen Stand zu sehen.",
+  "orderRestRefusedClosed": "Der Rest ist bereits abgeschlossen.",
+  "orderRestRefusedNothingLeft": "Alles ist vollständig: Es gibt keinen Rest zum Abschließen.",
+  "orderRestRefusedNothingReceived": "Es ist noch nichts angekommen. Stornieren Sie stattdessen die Bestellung.",
+  "orderRestRefusedNothingDelivered": "Es wurde noch nichts geliefert. Stornieren Sie stattdessen den Auftrag.",
+  "orderRestRefusedCancelled": "Die Bestellung ist storniert: Es gibt keinen Rest zum Abschließen.",
+  "orderRestRefusedInvoiced": "Der ganze Auftrag ist berechnet und behält deshalb seinen Rest.",
+  "orderRestRefusedAdvance": "Der Kunde hat {amount} mehr angezahlt, als die gelieferte Ware kostet. Zahlen Sie zuerst die Differenz zurück.",
+  "orderEventClosed": "Rest abgeschlossen"
+}
