@@ -9451,6 +9451,7 @@
       }
     }
   },
+  "eventPurchaseHoldEnded": "La nota de crédito {credit} terminó la retención de la factura {bill}.",
   "eventPurchaseTaxQualified": "{actor} ha indicado el IVA de la factura {reference}",
   "eventQuotaRequested": "{actor} solicita {halfDays, plural, one{1 media jornada extra} other{{halfDays} medias jornadas extra}} para {period}",
   "eventReject": "Rechazar",
@@ -9626,6 +9627,7 @@
   },
   "eventTypePriceNegotiation": "Negociación de precios",
   "eventTypePrivacyIncident": "Incidente de privacidad",
+  "eventTypePurchaseHoldEnded": "Retención de una factura terminada",
   "eventTypePurchaseTaxQualified": "IVA de una factura indicado",
   "eventTypeQuota": "Medias jornadas extra",
   "eventTypeRefund": "Reembolso",
@@ -10043,6 +10045,7 @@
   "exportSheetNamePurchaseOrderReceipts": "Recepciones",
   "exportSheetNamePurchaseOrderSends": "Envíos de pedidos",
   "exportSheetNamePurchaseOrders": "Pedidos de compra",
+  "exportSheetNamePurchaseSupplierCredits": "Adeudado por proveedores",
   "exportSheetNameQuotaExtensions": "Ampliaciones de cuota",
   "exportSheetNameRightsRequests": "Solicitudes de privacidad",
   "exportSheetNameRoomRentalFees": "Tarifas de alquiler",

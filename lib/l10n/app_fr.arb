@@ -9451,6 +9451,7 @@
       }
     }
   },
+  "eventPurchaseHoldEnded": "L’avoir {credit} a levé le blocage de la facture {bill}.",
   "eventPurchaseTaxQualified": "{actor} a indiqué la TVA de la facture {reference}",
   "eventQuotaRequested": "{actor} demande {halfDays, plural, one{{halfDays} demi-journée supplémentaire} other{{halfDays} demi-journées supplémentaires}} pour {period}",
   "eventReject": "Refuser",
@@ -9626,6 +9627,7 @@
   },
   "eventTypePriceNegotiation": "Négociation tarifaire",
   "eventTypePrivacyIncident": "Incident de confidentialité",
+  "eventTypePurchaseHoldEnded": "Blocage d’une facture levé",
   "eventTypePurchaseTaxQualified": "TVA de la facture indiquée",
   "eventTypeQuota": "Demi-journées supplémentaires",
   "eventTypeRefund": "Remboursement",
@@ -10043,6 +10045,7 @@
   "exportSheetNamePurchaseOrderReceipts": "Réceptions",
   "exportSheetNamePurchaseOrderSends": "Envois de commandes",
   "exportSheetNamePurchaseOrders": "Bons de commande",
+  "exportSheetNamePurchaseSupplierCredits": "Dû par les fournisseurs",
   "exportSheetNameQuotaExtensions": "Extensions de quota",
   "exportSheetNameRightsRequests": "Demandes RGPD",
   "exportSheetNameRoomRentalFees": "Tarifs des locations",

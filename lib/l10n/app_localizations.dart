@@ -25273,6 +25273,12 @@ abstract class AppLocalizations {
   /// **'A privacy incident was recorded: {kind, select, data_breach{a data breach} wrong_invoice{a wrong invoice} other{another incident}}. {note}'**
   String eventPrivacyIncident(String kind, String note);
 
+  /// History line: the number of the credit note and of the bill
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note {credit} ended the hold on bill {bill}.'**
+  String eventPurchaseHoldEnded(String credit, String bill);
+
   /// A line of the activity log: somebody stated the VAT of an approved supplier's bill afterwards. reference is the bill's own number.
   ///
   /// In en, this message translates to:
@@ -25776,6 +25782,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy incident'**
   String get eventTypePrivacyIncident;
+
+  /// Name of the event: a credit note ended the hold on a bill
+  ///
+  /// In en, this message translates to:
+  /// **'Hold on a bill ended'**
+  String get eventTypePurchaseHoldEnded;
 
   /// The name of a kind of entry in the activity log: somebody stated the VAT of an approved supplier's bill afterwards.
   ///
@@ -27438,6 +27450,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Purchase orders'**
   String get exportSheetNamePurchaseOrders;
+
+  /// exportSheetName: the label for case 'purchase_supplier_credits'.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed by suppliers'**
+  String get exportSheetNamePurchaseSupplierCredits;
 
   /// #3485 exportSheetName: the label for case 'quota_extensions'.
   ///

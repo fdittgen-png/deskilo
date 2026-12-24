@@ -9,7 +9,7 @@ AS $function$
   with ws as (
     select coalesce(nullif(w.timezone, ''), 'UTC') as tz from public.workspaces w where w.id = p_workspace_id
   ), live as (
-    select a.id, a.amount_cents, a.created_datetime, o.purchase_id as settles, a.credit_document_id,
+    select a.id, a.amount_cents, a.created_datetime, o.purchase_id as settles, a.credit_document_id, a.supplier_credit_id,
            coalesce(p.reported_paid_on, (a.created_datetime at time zone ws.tz)::date) as day
       from ws
       join public.purchase_settlement_allocations a on a.workspace_id = p_workspace_id and a.amount_cents > 0
@@ -21,6 +21,10 @@ AS $function$
   select x.doc, x.id, x.day, x.amount_cents, x.created_datetime
     from (select live.settles as doc, live.* from live
           union all
-          select live.credit_document_id, live.* from live where live.credit_document_id is not null) x
+          -- the later use of what a supplier owes settles the later bill; the note itself was settled when it was applied
+          select live.credit_document_id, live.* from live where live.credit_document_id is not null and live.supplier_credit_id is null
+          union all
+          select c.credit_document_id, c.id, c.amount_cents, c.created_datetime, null, null, null, (c.created_datetime at time zone ws.tz)::date
+            from ws join public.purchase_supplier_credits c on c.workspace_id = p_workspace_id) x
    where p_purchase_id is null or x.doc = p_purchase_id;
 $function$

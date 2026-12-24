@@ -408,6 +408,8 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('purchase_documents'),
   ExportSource.everyColumn('purchase_lines'),
   ExportSource.everyColumn('purchase_obligations'),
+  // What a supplier owes for a credit note above its bill.
+  ExportSource.everyColumn('purchase_supplier_credits'),
   // #3307 — the orders to the suppliers.
   ExportSource.everyColumn('purchase_orders'),
   ExportSource.everyColumn('purchase_order_lines'),
