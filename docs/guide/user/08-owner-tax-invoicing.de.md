@@ -51,7 +51,7 @@ Sie möchten, dass Ihre Rechnungen Sie richtig benennen: wer Sie sind, wie Sie e
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings) und tippen Sie auf **Rechtliche Identität & E-Rechnung**, oder gehen Sie direkt zu [Rechtliche Identität & E-Rechnung](app:/legal-identity).
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=payments) und tippen Sie auf **Rechtliche Identität & E-Rechnung**, oder gehen Sie direkt zu [Rechtliche Identität & E-Rechnung](app:/legal-identity).
 2. Arbeiten Sie von oben nach unten: zuerst das Steuerregime, dann die Kennungen, die Adresse und die **Rechnungsangaben**.
 3. Tippen Sie auf **Speichern**: Die Schaltfläche bleibt unter der Seite sichtbar und wird angeboten, sobald sich etwas geändert hat. In einem breiten Fenster steht der Name jedes Abschnitts neben seinen Feldern.
 
