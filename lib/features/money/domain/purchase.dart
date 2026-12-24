@@ -7,6 +7,7 @@ import 'purchase_draft.dart';
 import 'purchase_line.dart';
 import 'purchase_obligation.dart';
 import 'supplier_credit.dart';
+import 'supplier_credit_note.dart';
 
 export 'document_exchange_rate.dart';
 export 'own_decision.dart';
@@ -228,6 +229,9 @@ class PurchaseDetail {
     this.booking = const PurchaseBooking(),
     this.originalDocumentId,
     this.credit,
+    this.correctedBill,
+    this.creditNotes = const [],
+    this.creditNoteRule,
   });
 
   factory PurchaseDetail.fromJson(Object? raw) {
@@ -246,8 +250,11 @@ class PurchaseDetail {
       supplierNumber: supplier?.stringOrNull('supplier_number'),
       dueOn: DateTime.tryParse(r.stringOr('due_on')),
       booking: PurchaseBooking.fromJson(raw),
-      originalDocumentId: credit?.billId,
+      originalDocumentId: r.stringOrNull('original_document_id') ?? credit?.billId,
       credit: credit,
+      correctedBill: r.objectOrNull('original_document') == null ? null : CorrectedBill.fromJson(r.raw('original_document')),
+      creditNotes: [for (final n in r.listOrAbsent('credit_notes')) BillCreditNote.fromJson(n)],
+      creditNoteRule: r.objectOrNull('credit_note_rule') == null ? null : CreditNoteRule.fromJson(r.raw('credit_note_rule')),
     );
   }
 
@@ -262,11 +269,20 @@ class PurchaseDetail {
   final String? supplierNumber;
   final DateTime? dueOn;
 
-  /// The bill a credit note was written for. For a document read from the server it is known once the note was applied.
+  /// The bill a credit note was written for.
   final String? originalDocumentId;
 
   /// What an applied credit note did; null for every other document and from a server that does not say.
   final SupplierCredit? credit;
+
+  /// The bill a credit note names, with its number; null for every other document.
+  final CorrectedBill? correctedBill;
+
+  /// On a bill, the credit notes that name it, by their date.
+  final List<BillCreditNote> creditNotes;
+
+  /// On an approved bill, who may apply a note for it; null for a person who may record none.
+  final CreditNoteRule? creditNoteRule;
 
   /// What the books take from the document beside its lines.
   final PurchaseBooking booking;
