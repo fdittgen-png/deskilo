@@ -9,6 +9,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import '../../codes/dk_code.dart';
 import '../../failure/app_failure.dart';
 import '../demo_clock.dart';
+import '../demo_fixture.dart';
 import '../demo_table.dart';
 
 /// One JSON object of the door.
@@ -20,13 +21,21 @@ DemoTable<_Row> _tasks([Iterable<_Row> rows = const []]) => DemoTable((task) => 
 /// The tasks of one project and what waits for what.
 typedef _Plan = ({DemoTable<_Row> tasks, List<_Row> links});
 
-/// The schedules of the projects that [projects] lists, in memory for this demo scope. As on the server a task that changed
+/// The plans of a visit, by project, kept beside its fixture as the projects themselves are.
+final _plansOf = Expando<Map<Object?, _Plan>>('demo project schedules');
+
+/// The plans a visit begins with.
+Map<Object?, _Plan> _seeded() => {'kessler-project-website': _website()};
+
+/// The schedules of the projects that [projects] lists, in memory for the [visit], whichever person looks; without one, for
+/// this door alone. As on the server a task that changed
 /// since it was read is refused, a link somebody else made since stays, one they took out stays out, and tasks never wait
 /// for each other in a circle.
 Future<Map<String, Object?>> Function(String w, String op, Map<String, Object?> data) demoProjectSchedule(
-  Future<Map<String, Object?>> Function(String w, String op, Map<String, Object?> data) projects,
-) {
-  final plans = <Object?, _Plan>{'kessler-project-website': _website()};
+  Future<Map<String, Object?>> Function(String w, String op, Map<String, Object?> data) projects, {
+  DemoFixture? visit,
+}) {
+  final plans = visit == null ? _seeded() : _plansOf[visit] ??= _seeded();
   return (w, op, data) async {
     final listed = (await projects(w, 'list', const {}))['projects']! as List<_Row>;
     final project = listed.where((p) => p['id'] == data['project']).firstOrNull;
