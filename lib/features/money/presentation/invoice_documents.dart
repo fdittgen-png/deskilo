@@ -298,6 +298,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     localeName: localeName,
   );
   final stem = _invoiceFileStem(invoice, proforma: proforma, periodLabel: periodLabel, l10n: l10n);
+  final what = invoice.number.isEmpty ? stem : invoice.number;
   final layoutXml = invoiceLayoutXmlOf(invoice, options, template, features, l10n);
   // #3852 — the paper frozen at issue; an invoice issued before it, A4.
   final paper = Paper.fromWire(invoice.paper) ?? Paper.a4;
@@ -360,7 +361,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     final bytes = await tryLayoutPdf(
       layoutXml: layoutXml,
       data: withOwnerTexts(reportData, template.texts),
-      what: invoice.number.isEmpty ? stem : invoice.number,
+      what: what,
       print: LayoutPrint(
         documentTitle: strings.titleLine(invoice.number),
         pageLabel: strings.page,
@@ -389,16 +390,24 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   final report = renderReportBands(bands: bands, data: withOwnerTexts(reportData, template.texts));
   if (report == null && bands.hasBands) designFallbacks.add();
   final request = printedWith(report, await reportImagesOf(report, options.reportImage));
+  return (bytes: await _bandedInvoicePdf(request, what: what, builtIn: () => printedWith(null)), fileName: '$stem.pdf');
+}
+
+/// The PDF of [banded]. Own bands that the page has no room for are traced
+/// under the document's name [what] and reported, and the invoice comes out on
+/// the [builtIn] sheet, which breaks where it has to.
+Future<List<int>> _bandedInvoicePdf(
+  InvoicePdfRequest banded, {
+  required String what,
+  required InvoicePdfRequest Function() builtIn,
+}) async {
   try {
-    return (bytes: await buildInvoicePdf(request), fileName: '$stem.pdf');
+    return await buildInvoicePdf(banded);
   } on LayoutException catch (e, st) {
-    // Only the own bands can be too tall for the page; the built-in sheet
-    // breaks where it has to, so the invoice comes out on that.
-    if (report == null) rethrow;
-    traceRefusedDesign('report bands for ${invoice.number.isEmpty ? stem : invoice.number}', e, st,
-        instead: 'printing the built-in sheet');
+    if (banded.report == null) rethrow;
+    traceRefusedDesign('report bands for $what', e, st, instead: 'printing the built-in sheet');
     designFallbacks.add();
-    return (bytes: await buildInvoicePdf(printedWith(null)), fileName: '$stem.pdf');
+    return buildInvoicePdf(builtIn());
   }
 }
 

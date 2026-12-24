@@ -8,10 +8,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../providers/money_providers.dart';
+import '../providers/money_workspace_seam.dart';
 
 /// Holds that an own design was not printed, until the person was told.
 class DesignFallbacks extends ChangeNotifier {
