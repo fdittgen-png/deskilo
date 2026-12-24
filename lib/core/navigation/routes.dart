@@ -242,7 +242,7 @@ abstract final class Routes {
   static String moneyQuoteEditMissing(String id) => '/money/quotes/$id/edit?show=missing';
 
   /// Whether [address] asks its editor to open at the first part the draft still lacks.
-  static bool showsMissing(Uri address) => address.queryParameters['show'] == 'missing';
+  static bool showsMissing(Uri address) => address.query == 'show=missing';
 
   /// #3636 -- the calendar's sessions board on [day].
   static String calendarSessionsOn(DateTime day) => '/calendar?day=${isoDay(day)}&board=sessions';
