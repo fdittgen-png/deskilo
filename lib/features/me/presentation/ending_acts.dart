@@ -9,13 +9,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../domain/business_capacities.dart';
 import '../domain/personal_workspace_refs.dart';
 import '../domain/visibility.dart';
-import '../providers/business_capacities_provider.dart';
 import '../providers/me_money_ports.dart';
 import '../providers/me_providers.dart';
 import 'end_question.dart';
@@ -50,9 +49,9 @@ class EndingActs {
     required bool isOwner,
   }) async {
     final l10n = context.l10n;
-    // The container outlives this page: the lists are refreshed whether or not the page is still there once the server
-    // has answered.
-    final container = ProviderScope.containerOf(context);
+    // Taken before the question: the lists are read again whether or not the page is still there once the server has
+    // answered.
+    final saved = SavedTables(_ref, const ['members', 'workspaces']);
     final confirmed = await askToEnd(
       context,
       id: 'me-leave',
@@ -70,11 +69,7 @@ class EndingActs {
       action: () => _ref.read(meActionsProvider).leave(id, isOwner: isOwner),
     );
     if (!ok) return;
-    container
-      ..invalidate(myWorkspacesProvider)
-      ..invalidate(myMembershipsProvider)
-      ..invalidate(personalWorkspaceRefsProvider)
-      ..invalidate(businessCapacitiesProvider);
+    unawaited(saved.refresh());
     if (!context.mounted) return;
     AppSnack.success(context, l10n.meLeaveDone(name));
   }
@@ -87,7 +82,7 @@ class EndingActs {
   }) async {
     final l10n = context.l10n;
     final name = business.name ?? l10n.meRefUnnamed;
-    final container = ProviderScope.containerOf(context);
+    final saved = SavedTables(_ref, const ['billing_access_grants']);
     final confirmed = await askToEnd(
       context,
       id: 'me-end-billing',
@@ -99,9 +94,7 @@ class EndingActs {
     if (!confirmed || !context.mounted) return;
     final ended = await _ref.read(endBillingAccessProvider)(grant.grantId);
     // Read again after a failure too: an answer lost on the way back may have ended the access.
-    container
-      ..invalidate(personalWorkspaceRefsProvider)
-      ..invalidate(businessCapacitiesProvider);
+    unawaited(saved.refresh());
     if (!context.mounted) return;
     if (ended) {
       AppSnack.success(context, l10n.meEndBillingDone(name));

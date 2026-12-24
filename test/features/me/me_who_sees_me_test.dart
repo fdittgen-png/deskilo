@@ -648,7 +648,7 @@ void main() {
     );
     await atelier.open(tester, _phone);
     await _act(tester, 'known-business-take-out-about');
-    expect(find.textContaining('nobody but you sees this part'), findsOneWidget);
+    expect(find.textContaining('your choice for this part is “Nobody”'), findsOneWidget);
     await _act(tester, 'me-take-out-confirm');
     expect(me.accounts['user-1']!.visibility.of(VisibilityField.about).audience, VisibilityAudience.nobody);
   });
