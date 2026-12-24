@@ -535,7 +535,7 @@ revoke execute on function public.employment_terms_v1(uuid, uuid) from public, a
 grant execute on function public.employment_terms_v1(uuid, uuid) to authenticated;
 
 -- ── 6. the switch ───────────────────────────────────────────────────────────────────────────────────────────────────
--- BEGIN UPGRADE 1353_employment_terms.sql
+-- BEGIN UPGRADE 1356_employment_terms.sql
 -- who was marked as employed is employed, since nobody knows when; who was not has no terms
 insert into public.employment_terms (workspace_id, member_id, revision, term_id, cause)
 select m.workspace_id, m.id, 1, gen_random_uuid(), 'carried_over'
@@ -705,4 +705,4 @@ revoke execute on function public.setup_level_catalogue() from public, anon, aut
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1353);
+select public.set_deskilo_schema_version(1356);

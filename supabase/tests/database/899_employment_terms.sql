@@ -100,7 +100,7 @@ grant execute on all functions in schema pg_temp to authenticated;
 -- the switch as an app of the last release left it, and what the migration makes of it
 insert into public.member_employment (member_id, employed) values
   (pg_temp.u(206), true), (pg_temp.u(210), false), (pg_temp.u(246), true);
--- BEGIN UPGRADE 1353_employment_terms.sql
+-- BEGIN UPGRADE 1356_employment_terms.sql
 -- who was marked as employed is employed, since nobody knows when; who was not has no terms
 insert into public.employment_terms (workspace_id, member_id, revision, term_id, cause)
 select m.workspace_id, m.id, 1, gen_random_uuid(), 'carried_over'
