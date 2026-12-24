@@ -2,6 +2,7 @@
 //
 // The pages of an invoice and of its credit note: what settled it, the link
 // from one to the other, the reason, and what was or is to be paid back.
+import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/money/application/unassigned_money.dart';
@@ -13,6 +14,7 @@ import 'package:deskilo/features/money/providers/reminder_evidence_providers.dar
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../helpers/pump_app.dart';
 
@@ -25,14 +27,14 @@ Invoice _doc(
 }) => Invoice(
   id: id,
   workspaceId: 'ws-1',
-  memberId: 'kalo',
+  memberId: 'exemple',
   number: 'INV-$id',
   issuedAt: on,
   title: '',
   lines: [InvoiceLine(label: 'Chair', amountCents: total)],
   totalCents: total,
   currency: 'EUR',
-  memberName: 'SASU KaloA',
+  memberName: 'SASU Exemple',
   memberAddress: '',
   workspaceName: 'Space',
   workspaceAddress: '',
@@ -56,6 +58,7 @@ Finder _k(String key) => find.byKey(ValueKey(key));
 Finder _in(String key, String text) =>
     find.descendant(of: _k(key), matching: find.textContaining(text));
 
+/// Opens the page of document [id] at its address; every other document opens at its own, as in the app.
 Future<void> _pump(
   WidgetTester tester,
   String id, {
@@ -65,9 +68,20 @@ Future<void> _pump(
   List<CreditNoteRefund> parts = const [],
   bool partsFail = false,
 }) async {
+  final router = GoRouter(
+    initialLocation: Routes.invoice(id),
+    routes: [
+      GoRoute(
+        path: Routes.invoice(':id'),
+        builder: (_, state) => InvoicePage(invoiceId: state.pathParameters['id']!),
+      ),
+    ],
+  );
+  addTearDown(router.dispose);
   await pumpApp(
     tester,
-    InvoicePage(invoiceId: id),
+    null,
+    router: router,
     overrides: [
       clockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 22, 12))),
       invoicesProvider.overrideWith((ref) async => [_sold, taken ?? _taken, _paidSold, _owed]),

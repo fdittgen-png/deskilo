@@ -10,8 +10,6 @@ import 'dart:typed_data';
 
 import 'package:deskilo/core/i18n/money_format.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
-import 'package:deskilo/features/money/domain/bill_pdf.dart';
-import 'package:deskilo/features/money/domain/bill_sections.dart';
 import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/domain/report_data.dart';
@@ -30,6 +28,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import '../../helpers/bill_report.dart';
 import '../../helpers/pdf_text.dart';
 import '../../helpers/real_async.dart';
 
@@ -214,31 +213,17 @@ void main() {
       });
 
       test('a $name month prints the remainder as its balance (bill)', () {
-        final rows = _rows(buildBillReport(BillDocument(
-          statement: statement,
-          sections: buildBillSections(period: '2026-07', memberId: 'member-1',
-              ledger: const [], pendingEvents: const [], nowPeriod: '2026-08'),
-          currencyCode: 'EUR', workspaceName: 'Test Space',
-          memberName: 'Ana Martin', periodLabel: 'July 2026',
-          strings: _billStrings, locale: 'en', settlement: settlement,
-        )));
+        final rows = _rows(billReportOf(billDataOf(statement, settlement: settlement)));
         expect(rows, contains('= Balance | Outstanding | '
             '${_money(-balance.remainingCents)}'));
         expect(rows, contains(balance.paidCents != 0
-            ? 'Paid so far | ${_money(balance.paidCents)}'
-            : 'Credited | ${_money(-balance.creditedCents)}'));
+            ? '${_en.billInvoicePaid} | ${_money(balance.paidCents)}'
+            : '${_en.billInvoiceCredited} | ${_money(-balance.creditedCents)}'));
       });
     }
 
     test('without an invoice the ledger balance prints, as before', () {
-      final rows = _rows(buildBillReport(BillDocument(
-        statement: statement,
-        sections: buildBillSections(period: '2026-07', memberId: 'member-1',
-            ledger: const [], pendingEvents: const [], nowPeriod: '2026-08'),
-        currencyCode: 'EUR', workspaceName: 'Test Space',
-        memberName: 'Ana Martin', periodLabel: 'July 2026',
-        strings: _billStrings, locale: 'en',
-      )));
+      final rows = _rows(billReportOf(billDataOf(statement)));
       expect(rows, contains('= Balance | Outstanding | ${_money(-12000)}'));
     });
   });
@@ -299,14 +284,7 @@ void main() {
         // The phone and the desk.
         expect(monthBalanceCents(statement.balanceCents, settlement), expected, reason: 'phone and desk');
         // The bill PDF of the document list.
-        final rows = _rows(buildBillReport(BillDocument(
-          statement: statement,
-          sections: buildBillSections(period: '2026-07', memberId: 'member-1',
-              ledger: const [], pendingEvents: const [], nowPeriod: '2026-08'),
-          currencyCode: 'EUR', workspaceName: 'Test Space',
-          memberName: 'Ana Martin', periodLabel: 'July 2026',
-          strings: _billStrings, locale: 'en', settlement: settlement,
-        )));
+        final rows = _rows(billReportOf(billDataOf(statement, settlement: settlement)));
         expect(rows, contains('= Balance | Outstanding | ${_money(expected)}'), reason: 'bill PDF');
         // The exported statement.
         final data = statementReportData(
@@ -322,11 +300,11 @@ void main() {
           final month = monthBalanceOf(settlement);
           expect(month.remainingCents, -expected);
           if (month.moved && month.paidCents != 0) {
-            expect(rows, contains('Paid so far | ${_money(month.paidCents)}'));
+            expect(rows, contains('${_en.billInvoicePaid} | ${_money(month.paidCents)}'));
             expect(data['paid_so_far'], _money(month.paidCents));
           }
           if (month.moved && month.creditedCents != 0) {
-            expect(rows, contains('Credited | ${_money(-month.creditedCents)}'));
+            expect(rows, contains('${_en.billInvoiceCredited} | ${_money(-month.creditedCents)}'));
             expect(data['credited'], _money(-month.creditedCents));
           }
         }
@@ -354,14 +332,7 @@ void main() {
     final usage = _invoice('u', 2000).copyWith(kind: InvoiceKind.usage, issuedAt: DateTime(2026, 8));
     PeriodSettlement? month(String resolution) => settlementOfPeriod(
         '2026-07', 'member-1', [sub, usage], {'s': _match('s', 3000, resolution)}, currency: 'EUR');
-    List<String> billRows(PeriodSettlement? settlement) => _rows(buildBillReport(BillDocument(
-      statement: statement,
-      sections: buildBillSections(period: '2026-07', memberId: 'member-1',
-          ledger: const [], pendingEvents: const [], nowPeriod: '2026-08'),
-      currencyCode: 'EUR', workspaceName: 'Test Space',
-      memberName: 'Ana Martin', periodLabel: 'July 2026',
-      strings: _billStrings, locale: 'en', settlement: settlement,
-    )));
+    List<String> billRows(PeriodSettlement? settlement) => _rows(billReportOf(billDataOf(statement, settlement: settlement)));
     Map<String, Object?> export(PeriodSettlement? settlement) => statementReportData(
       _strings,
       StatementFacts(statement: statement, workspaceName: 'Test Space',
@@ -375,8 +346,8 @@ void main() {
       expect(monthCoverageIncomplete(settlement), isTrue);
       expect(monthBalanceCents(statement.balanceCents, settlement), -2000, reason: 'never -€90: no €70 is invented');
       final rows = billRows(settlement);
-      expect(rows, contains('= Balance | Awaiting verification | ${_money(-2000)}'));
-      expect(rows, contains('Not in this balance: a document awaiting verification'));
+      expect(rows, contains('= Balance | ${_en.invoiceStatusUnverified} | ${_money(-2000)}'));
+      expect(billRowsOf(billReportOf(billDataOf(statement, settlement: settlement))), contains('> ${_en.billBalanceIncomplete}'));
       expect(rows.where((r) => r.contains('Settled')), isEmpty);
       expect(export(settlement)['remaining_to_pay'], _strings.awaitingVerification);
     });
@@ -393,7 +364,7 @@ void main() {
       expect(monthBalanceCents(statement.balanceCents, settlement), -(7000 + 2000));
       final rows = billRows(settlement);
       expect(rows, contains('= Balance | Outstanding | ${_money(-9000)}'));
-      expect(rows, contains('Paid so far | ${_money(3000)}'));
+      expect(rows, contains('${_en.billInvoicePaid} | ${_money(3000)}'));
       expect(export(settlement)['remaining_to_pay'], _money(9000));
     });
 
@@ -438,17 +409,6 @@ void main() {
     }
   });
 }
-
-const _billStrings = BillPdfStrings(
-  title: 'Monthly bill', subscription: 'Subscription', entitlement: '',
-  overage: '', accessorySupplements: '', services: '', servicesTotal: '',
-  serviceFallback: '', packages: '', openPositions: '', pendingBadge: '',
-  paymentsCredits: '', paymentFallback: '', expenseFallback: '',
-  adjustmentFallback: '', eventPayment: '', eventExpense: '',
-  eventAdjustment: '', balance: 'Balance', settled: 'Settled',
-  outstanding: 'Outstanding', paidSoFar: 'Paid so far', credited: 'Credited',
-  unverified: 'Awaiting verification', incomplete: 'Not in this balance: a document awaiting verification',
-);
 
 /// [invoice] printed through the app's own document path, as its text.
 Future<String> _print(

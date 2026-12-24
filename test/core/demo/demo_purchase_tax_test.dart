@@ -18,6 +18,7 @@ import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../features/money/purchase_bill_form_kit.dart';
 import '../../features/money/supplier_bill_vat_fixture.dart';
 
 const _ws = 'ws-1';
@@ -63,7 +64,7 @@ void main() {
   group('sending a bill', () {
     Future<PurchaseDetail> draft(DateTime? date) async => purchases.fetchDetail(
       _ws,
-      await purchases.saveDraft(_ws, 'r', PurchaseBillDraft(grossCents: 12000, supplierId: 's', originalDate: date)),
+      await purchases.saveDraft(_ws, 'r', oneLineBill(grossCents: 12000, supplierId: 's', originalDate: date)),
     );
 
     test('without a date is refused at its field, and stays a draft', () async {
@@ -148,7 +149,7 @@ void main() {
     final id = await purchases.saveDraft(
       _ws,
       'r',
-      PurchaseBillDraft(grossCents: 12000, supplierId: 's', reference: 'OWN', originalDate: _day),
+      oneLineBill(grossCents: 12000, supplierId: 's', reference: 'OWN', originalDate: _day),
     );
     await expectLater(
       purchases.taxes.stateTax(_ws, id, lines: [_line(2000, 0)], requestId: 'a'),

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/time/clock.dart';
 import '../../domain/payment_term_profile.dart';
+import '../../domain/purchase_bill_due.dart';
 import '../../domain/purchase_order_proposals.dart';
 import '../../domain/supplier_contact.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
@@ -17,13 +18,19 @@ abstract final class SupplierOrderDefaults {
   /// Today on the business's calendar (not the device's).
   static DateTime today(WidgetRef ref) => ref.read(invoicingBusinessProvider).dayOf(ref.read(clockProvider).now());
 
-  /// The day a bill from [supplierId] is due: [from] (the bill's date, or today) plus the days the supplier agreed; null where it agreed none.
+  /// The day a bill from [supplierId] is due: [from] (the bill's date, or today) plus the days the supplier agreed, else after the
+  /// business's default term; null where neither says one.
   static Future<DateTime?> dueOn(WidgetRef ref, String workspaceId, String supplierId, {DateTime? from}) async {
     final terms = await ref.read(supplierTermsProvider((workspaceId: workspaceId, supplierId: supplierId)).future);
-    // #4522 -- the supplier's profile first, where the business keeps profiles; then its days
-    final profileId = ref.read(paymentTermProfilesOnProvider) ? terms.paymentTermProfileId : null;
-    final profiles = profileId == null ? const <PaymentTermProfile>[] : await ref.read(paymentTermProfilesProvider(workspaceId).future);
-    return billDueOn(from ?? today(ref), profileId: profileId, days: terms.paymentTermDays, profiles: profiles);
+    // #4522 -- the profiles count only where the business keeps them
+    final profilesOn = ref.read(paymentTermProfilesOnProvider);
+    final profiles = profilesOn ? await ref.read(paymentTermProfilesProvider(workspaceId).future) : const <PaymentTermProfile>[];
+    return proposeBillDue(
+      from ?? today(ref),
+      supplierProfileId: profilesOn ? terms.paymentTermProfileId : null,
+      supplierDays: terms.paymentTermDays,
+      profiles: profiles,
+    );
   }
 
   /// What [supplierId] gave once: its preferred purchasing contact, the days its orders take and the currency they are placed in.

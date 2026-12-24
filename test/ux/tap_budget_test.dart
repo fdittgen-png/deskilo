@@ -33,6 +33,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../features/me/me_app.dart' show goTo, pumpMeApp;
+import '../helpers/demo_classes.dart';
 import '../helpers/demo_money.dart';
 import '../helpers/fake_event_repository.dart';
 import '../helpers/mock_providers.dart';
@@ -288,7 +289,7 @@ void main() {
       final taps = Taps();
 
       await taps.on(tester, find.byKey(const ValueKey('me-discover-classes')));
-      await taps.inList(tester, find.byKey(const ValueKey('class-book-demo-session-barre-2')));
+      await taps.inList(tester, find.byKey(ValueKey('class-book-$demoFreeClass')));
 
       expect(find.byKey(const ValueKey('class-booked')), findsOneWidget, reason: 'the booking was made and said');
       expect(taps.count, lessThanOrEqualTo(classBookingBudget),
@@ -302,12 +303,12 @@ void main() {
 
       await taps.on(tester, find.byKey(const ValueKey('me-discover-classes')));
       // Bruno holds a place in the Demo's second yoga class
-      await taps.inList(tester, find.byKey(const ValueKey('class-cancel-demo-session-yoga-2')));
+      await taps.inList(tester, find.byKey(ValueKey('class-cancel-$demoBookedClass')));
       expect(find.byKey(const ValueKey('class-cancel-what')), findsOneWidget, reason: 'what is cancelled is said first');
       await taps.on(tester, find.byKey(const ValueKey('class-cancel-confirm')));
 
-      await showInClasses(tester, find.byKey(const ValueKey('class-book-demo-session-yoga-2')), up: true);
-      expect(find.byKey(const ValueKey('class-book-demo-session-yoga-2')), findsOneWidget, reason: 'the place was given back');
+      await showInClasses(tester, find.byKey(ValueKey('class-book-$demoBookedClass')), up: true);
+      expect(find.byKey(ValueKey('class-book-$demoBookedClass')), findsOneWidget, reason: 'the place was given back');
       expect(taps.count, lessThanOrEqualTo(classCancelBudget),
           reason: 'cancelling a class from Me took ${taps.count} taps at ${size.width.toInt()}, budget $classCancelBudget '
               '(#3634): Classes, Cancel, confirm.');

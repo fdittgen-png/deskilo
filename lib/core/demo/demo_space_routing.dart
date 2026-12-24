@@ -76,7 +76,16 @@ Iterable<DemoReservationSource> _everySpace(DemoFixture fixture) sync* {
 /// #3634 — the visitor's own classes, read and acted on in the reference business.
 List<Override> _mySessions(DemoFixture fixture) => demoMySessionsOverride(
   fixture.money,
-  () => fixture.actor.memberId,
+  // who the persona is in each business of the Demo; null where they are no active member
+  (id) {
+    if (id == demoFirstSpaceId) return fixture.actor.memberId;
+    final key = DemoSpaceKey.values.where((k) => k.id == id).firstOrNull;
+    if (key == null) return null;
+    final mine = fixture.space(key).workspaces.myMember;
+    return mine.userId == fixture.profiles.myUserId && mine.workspaceId == id && mine.status.name == 'active'
+        ? mine.id
+        : null;
+  },
   demoFirstSpaceId,
   nameOf: (id) => fixture.workspaces.workspaces.where((w) => w.id == id).firstOrNull?.name ?? id,
   zoneOf: (id) => fixture.workspaces.workspaces.where((w) => w.id == id).firstOrNull?.timezone,

@@ -6,6 +6,7 @@
 // refusal stays in the sheet in the server's words.
 import 'package:flutter/material.dart';
 
+import '../../../core/backend/connection_outcome.dart' show leftOutcomeUnknown;
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -41,7 +42,7 @@ Future<bool> showSessionNoteSheet(
               );
         } on Object catch (e, st) {
           // the same note sent again keeps the same note: a lost answer is saved again safely
-          if (isTransientNetworkFailure(e)) return l10n.sessionNoteLost;
+          if (leftOutcomeUnknown(e)) return l10n.sessionNoteLost;
           TraceLogger.instance.warn(
             'sessions',
             'the session note was refused',

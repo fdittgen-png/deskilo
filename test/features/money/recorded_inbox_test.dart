@@ -10,7 +10,6 @@ import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/files/file_picker.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
-import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/widgets/einvoice_inbox_section.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_link_inbox.dart';
 import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
@@ -27,6 +26,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/fake_file_drop.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/recording_switch.dart';
+import 'purchase_bill_form_kit.dart';
 
 /// The words of the received invoices no page may show while the app is filmed.
 const _true = ['Vraie', 'Inconnu', 'R-2026-0012', 'R-77', 'F-5', 'told Marie'];
@@ -211,7 +211,7 @@ void main() {
 
   testWidgets('a purchase is linked to the true invoice picked under an invented sender', (tester) async {
     final b = await _business();
-    final purchase = await b.purchases.saveDraft('ws', 'r1', PurchaseBillDraft(grossCents: 125000, supplierId: b.supplier));
+    final purchase = await b.purchases.saveDraft('ws', 'r1', oneLineBill(grossCents: 125000, supplierId: b.supplier));
     final detail = await b.purchases.fetchDetail('ws', purchase);
     await _open(
       tester,

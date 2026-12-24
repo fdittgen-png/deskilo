@@ -1,0 +1,21 @@
+{
+  "@@locale": "fr",
+  "featureMemberAbsencesTitle": "Absences du personnel",
+  "featureMemberAbsencesDesc": "Une personne demande du temps libre ou signale une absence urgente. Les personnes désignées par la règle de validation décident. Les cours et les rendez-vous montrent qui est absent, et personne d’autre n’apprend pourquoi.",
+  "eventTypeMemberAbsence": "Absence d’un membre",
+  "eventMemberAbsenceLine": "Absence de {person}",
+  "refusalAbsenceAway": "Cette personne est absente à ce moment. Choisissez une autre heure ou une autre personne.",
+  "refusalAbsenceClassAssigned": "Un cours a été confié à cette personne entre-temps. Regardez les cours concernés, puis décidez à nouveau.",
+  "refusalAbsenceUnknown": "Cette absence n’existe pas.",
+  "refusalAbsencePast": "Cette période est déjà passée.",
+  "refusalAbsenceNoHours": "Il n’y a pas d’heures de travail ce jour-là, donc pas de demi-journée. Demandez la journée entière.",
+  "refusalAbsenceAsked": "D’autres jours sont déjà demandés. Attendez d’abord la réponse.",
+  "refusalAbsenceBegun": "Cette absence a commencé. Terminez-la en signalant le retour.",
+  "refusalAbsenceNotBegun": "Cette absence n’a pas commencé. Retirez-la plutôt.",
+  "refusalAbsenceOver": "Cette absence est déjà terminée.",
+  "refusalAbsenceEarlier": "Choisissez un jour plus tard.",
+  "refusalAbsenceSettled": "Cette absence ne peut plus être modifiée ainsi.",
+  "refusalAbsenceShape": "Choisissez un motif et les jours, du premier au dernier.",
+  "refusalAbsenceNotSaved": "L’absence n’a pas été enregistrée.",
+  "erasureStoreAbsences": "Vos absences et demandes d’absence"
+}

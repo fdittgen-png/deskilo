@@ -10,6 +10,8 @@ import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../../helpers/class_book.dart';
+
 /// The Demo's book, whose answers can be lost on the way back: the server did the work, the app never heard.
 class _Dropping implements SessionBookingPort {
   _Dropping(this.inner);
@@ -75,7 +77,7 @@ void main() {
 
   setUp(() {
     now = DateTime(2026, 12, 4, 10);
-    demo = DemoSessionBooking(() => now);
+    demo = classBook(() => now);
     port = _Dropping(demo);
     commands = SessionBookingCommands(port, newId: () => 'req-${++n}', isLost: (e) => e is _Lost);
   });

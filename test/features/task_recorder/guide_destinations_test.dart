@@ -3,9 +3,7 @@
 // Every guide step retains a safe destination through compilation, editing and import; visiting steps preserves unfinished work.
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/domain/safe_payload.dart';
-import 'package:deskilo/features/task_recorder/guide/guide_codec.dart';
-import 'package:deskilo/features/task_recorder/guide/guide_compiler.dart';
-import 'package:deskilo/features/task_recorder/guide/guide_runner.dart';
+import 'package:deskilo/features/task_recorder/guide/app_guides.dart';
 import 'package:deskilo_task_recording/task_guide.dart';
 import 'package:deskilo_task_recording/task_recording.dart';
 import 'package:flutter_test/flutter_test.dart';

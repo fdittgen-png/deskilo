@@ -9,6 +9,7 @@ import '../data/app_failure_from.dart';
 import '../failure/app_failure.dart';
 import '../failure/problem_report.dart';
 import '../l10n/context_l10n.dart';
+import '../observe/task_observer.dart';
 import '../realtime/saved_to.dart';
 import '../ui/app_snack.dart';
 import '../validation/pending_validation.dart';
@@ -17,20 +18,6 @@ import 'refusal_text.dart';
 import 'server_answer_text.dart';
 import 'trace_logger.dart';
 import 'workspace_context_not_ready.dart';
-
-/// #2142 — told about each guarded command while something listens: the
-/// task recorder, while it records, sets it and clears it again. With
-/// nothing set, [runGuarded] does exactly what it did before.
-abstract interface class GuardedCommandWatcher {
-  /// Before the action. A null token means "not watched".
-  Object? started(String domain, String message);
-
-  /// After it: [error] when it failed, [pending] when a policy held it.
-  void ended(Object token, {Object? error, bool pending = false});
-}
-
-/// The watcher, when one listens.
-GuardedCommandWatcher? guardedCommandWatcher;
 
 /// Runs a mutating [action] with THE error boilerplate every call site
 /// used to open-code: on failure the error is debug-printed, traced to
@@ -63,15 +50,14 @@ Future<bool> runGuarded(
   // and a device that pretends shows what it actually did.
   final what = message.replaceFirst(RegExp(r'\s+failed$'), '');
   TraceLogger.instance.log(TraceLevel.info, domain, '$what — started');
-  final watcher = guardedCommandWatcher;
-  final watched = watcher?.started(domain, message);
+  final watched = taskObserver.started(domain, message);
   try {
     await (requestId == null ? action() : sentRequests.send(requestId, action));
     TraceLogger.instance.log(TraceLevel.info, domain, '$what — done');
-    if (watched != null) watcher?.ended(watched);
+    watched?.ended();
     return true;
   } on PendingValidationException catch (e, st) {
-    if (watched != null) watcher?.ended(watched, pending: true);
+    watched?.ended(pending: true);
     // #982 — not a failure: the policy holds the act for a decision. One
     // notice, the same everywhere, and the caller treats it as "not
     // done" (the feed shows the pending request).
@@ -84,7 +70,7 @@ Future<bool> runGuarded(
     }
     return false;
   } on Object catch (e, st) {
-    if (watched != null) watcher?.ended(watched, error: e);
+    watched?.ended(error: e);
     _traceCaught(domain, message, e, st, otherwise: TraceLevel.error);
     final unready = _notReadyText(e);
     if (unready != null && context.mounted) {
@@ -163,7 +149,7 @@ Future<String?> guardSubmit(
 }
 
 /// #4402 -- a form's save on the same guarded path as [runGuarded]: its start
-/// and end in the trace, the watcher told, and what it threw traced under
+/// and end in the trace, the observer told, and what it threw traced under
 /// [domain]/[message]. It answers instead of showing a snackbar: null when
 /// [action] succeeded, else [problem]'s sentence for what it threw, which a
 /// sheet says under its fields (or the caller shows). The one place a save
@@ -185,14 +171,13 @@ Future<String?> guardSave({
 }) async {
   final what = message.replaceFirst(RegExp(r'\s+failed$'), '');
   TraceLogger.instance.log(TraceLevel.info, domain, '$what — started');
-  final watcher = guardedCommandWatcher;
-  final watched = watcher?.started(domain, message);
+  final watched = taskObserver.started(domain, message);
   try {
     await (requestId == null ? action() : sentRequests.send(requestId, action));
     TraceLogger.instance.log(TraceLevel.info, domain, '$what — done');
-    if (watched != null) watcher?.ended(watched);
+    watched?.ended();
   } on Object catch (e, st) {
-    if (watched != null) watcher?.ended(watched, error: e);
+    watched?.ended(error: e);
     _traceCaught(domain, message, e, st, otherwise: TraceLevel.warn);
     return problem(e);
   }

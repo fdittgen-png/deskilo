@@ -1968,6 +1968,12 @@
       "capabilities": []
     },
     {
+      "key": "memberAbsences",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "memberAccountMenu",
       "maturity": "beta",
       "lifecycle": "active",

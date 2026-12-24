@@ -5,7 +5,7 @@
 // nothing leaves the device and nothing is shared between sessions.
 // #3639 -- and what the server's session outbox told the Demo person, in their account: a place held for them from the
 // waiting list, a class called off, a pass ending soon, each as the Demo's classes and holdings stand.
-import 'package:deskilo/core/demo/data/demo_sessions.dart';
+import 'package:deskilo/core/demo/data/demo_class_week.dart';
 import 'package:deskilo/core/demo/data/money/demo_outbox.dart';
 import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/core/demo/seed/demo_flags.dart';
@@ -196,7 +196,7 @@ void main() {
       final ending = mine.singleWhere((e) => e.type == EventType.sessionPassEnding);
 
       // the place held from the waiting list is the one they took, told booked after it was offered
-      final classes = DemoSessionBooking(f.money.clock);
+      final classes = demoClassesOf(f.money).book;
       final bookings = await classes.bookingsOf('ws-1', 'member-1');
       final taken = bookings.singleWhere((b) => b.sessionId == noticeSessionIdOf(offered));
       expect(taken.state, SessionBookingState.booked);

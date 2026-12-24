@@ -12,13 +12,13 @@
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const _kaloa = PersonalInfo(
-  firstName: ' Guilhem ',
-  lastName: 'martin',
-  company: 'SASU KaloA',
-  street: '209 rue Jean Bart, Immeuble AGORA 1B',
-  postalCode: '31670',
-  city: 'Labège',
+const _exemple = PersonalInfo(
+  firstName: ' Gaspard ',
+  lastName: 'moreau',
+  company: 'SASU Exemple',
+  street: '12 rue des Exemples, Bâtiment B 1',
+  postalCode: '34500',
+  city: 'Béziers',
   countryCode: 'FR',
 );
 
@@ -27,7 +27,7 @@ void main() {
     test(
       '"Prénom NOM": family name in capitals, trimmed — as SQL renders it',
       () {
-        expect(_kaloa.personName, 'Guilhem MARTIN');
+        expect(_exemple.personName, 'Gaspard MOREAU');
       },
     );
 
@@ -38,25 +38,25 @@ void main() {
     });
 
     test('#910 — a client with no personal name IS its company', () {
-      const company = PersonalInfo(company: 'SASU KaloA');
-      expect(company.fullName, 'SASU KaloA');
+      const company = PersonalInfo(company: 'SASU Exemple');
+      expect(company.fullName, 'SASU Exemple');
       expect(company.personName, '', reason: 'nobody is named');
     });
 
     test('#912 — the COMPANY is the addressee when there is one: an '
         'invoice is owed by the organisation, and the person is named '
         'on the line below it', () {
-      expect(_kaloa.fullName, 'SASU KaloA');
-      expect(_kaloa.personName, 'Guilhem MARTIN');
+      expect(_exemple.fullName, 'SASU Exemple');
+      expect(_exemple.personName, 'Gaspard MOREAU');
     });
   });
 
   group('the company and the block (#910)', () {
     const company = PersonalInfo(
-      company: 'SASU KaloA',
-      street: '209 rue Jean Bart, Immeuble AGORA 1B',
-      postalCode: '31670',
-      city: 'Labège',
+      company: 'SASU Exemple',
+      street: '12 rue des Exemples, Bâtiment B 1',
+      postalCode: '34500',
+      city: 'Béziers',
       countryCode: 'FR',
     );
 
@@ -64,39 +64,39 @@ void main() {
         'that repeats its own addressee is not an address', () {
       expect(
         company.postalBlock(workspaceCountry: 'FR'),
-        '209 rue Jean Bart, Immeuble AGORA 1B\n31670 LABÈGE',
+        '12 rue des Exemples, Bâtiment B 1\n34500 BÉZIERS',
       );
     });
 
     test('#912 — the person moves INTO the block, under the company', () {
       expect(
-        _kaloa.postalBlock(workspaceCountry: 'FR'),
-        'Guilhem MARTIN\n209 rue Jean Bart, Immeuble AGORA 1B\n'
-            '31670 LABÈGE',
+        _exemple.postalBlock(workspaceCountry: 'FR'),
+        'Gaspard MOREAU\n12 rue des Exemples, Bâtiment B 1\n'
+            '34500 BÉZIERS',
       );
     });
 
     test('#912 — with the title they asked for, in the reader\'s word', () {
       expect(
-        _kaloa
+        _exemple
             .copyWith(courtesy: Courtesy.mr)
             .postalBlock(workspaceCountry: 'FR', courtesyWord: 'Monsieur'),
-        startsWith('Monsieur Guilhem MARTIN\n'),
+        startsWith('Monsieur Gaspard MOREAU\n'),
       );
       expect(
-        _kaloa
+        _exemple
             .copyWith(courtesy: Courtesy.mrs)
             .postalBlock(workspaceCountry: 'FR', courtesyWord: 'Frau'),
-        startsWith('Frau Guilhem MARTIN\n'),
+        startsWith('Frau Gaspard MOREAU\n'),
       );
     });
 
     test('#912 — Courtesy.none prints the name alone; a title is never '
         'inferred from a name', () {
-      expect(_kaloa.courtesy, Courtesy.none);
+      expect(_exemple.courtesy, Courtesy.none);
       expect(
-        _kaloa.postalBlock(workspaceCountry: 'FR'),
-        startsWith('Guilhem MARTIN\n'),
+        _exemple.postalBlock(workspaceCountry: 'FR'),
+        startsWith('Gaspard MOREAU\n'),
       );
     });
 
@@ -107,9 +107,9 @@ void main() {
       expect(
         company.postalBlock(
           workspaceCountry: 'FR',
-          nameAbove: 'Guilhem MARTIN',
+          nameAbove: 'Gaspard MOREAU',
         ),
-        startsWith('SASU KaloA\n'),
+        startsWith('SASU Exemple\n'),
       );
     });
 
@@ -121,16 +121,16 @@ void main() {
   group('postal block', () {
     test('the country code closes the block only when abroad', () {
       expect(
-        _kaloa.postalBlock(workspaceCountry: 'DE'),
-        endsWith('\n31670 LABÈGE\nFR'),
+        _exemple.postalBlock(workspaceCountry: 'DE'),
+        endsWith('\n34500 BÉZIERS\nFR'),
       );
       expect(
-        _kaloa.postalBlock(workspaceCountry: 'fr'),
+        _exemple.postalBlock(workspaceCountry: 'fr'),
         isNot(endsWith('FR')),
         reason: 'case must not make a French address look foreign',
       );
       expect(
-        _kaloa.postalBlock(),
+        _exemple.postalBlock(),
         isNot(endsWith('FR')),
         reason: 'an unknown workspace country cannot call anything abroad',
       );
@@ -150,8 +150,8 @@ void main() {
   group('the value', () {
     test('isEmpty and isPostalComplete', () {
       expect(PersonalInfo.empty.isEmpty, isTrue);
-      expect(_kaloa.isEmpty, isFalse);
-      expect(_kaloa.isPostalComplete, isTrue);
+      expect(_exemple.isEmpty, isFalse);
+      expect(_exemple.isPostalComplete, isTrue);
       expect(
         const PersonalInfo(firstName: 'A', lastName: 'B').isPostalComplete,
         isFalse,
@@ -170,10 +170,10 @@ void main() {
 
     test('round-trips through the wire keys shared with profiles and '
         'managed members', () {
-      final back = PersonalInfo.fromDb(_kaloa.toDb());
-      expect(back, _kaloa);
+      final back = PersonalInfo.fromDb(_exemple.toDb());
+      expect(back, _exemple);
       expect(
-        _kaloa.toDb().keys,
+        _exemple.toDb().keys,
         containsAll([
           'first_name',
           'last_name',

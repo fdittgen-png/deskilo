@@ -16297,6 +16297,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get erasurePreviewTitle => 'Cosa fa qui la cancellazione';
 
   @override
+  String get erasureStoreAbsences => 'Le sue assenze e richieste di assenza';
+
+  @override
   String get erasureStoreAccounts =>
       'Fatture e registro — prova contabile, conservata per il periodo di legge; i documenti emessi non vengono riscritti';
 
@@ -16554,6 +16557,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String eventLineRepeated(String line, int count) {
     return '$line ×$count';
+  }
+
+  @override
+  String eventMemberAbsenceLine(String person) {
+    return '$person sarà assente';
   }
 
   @override
@@ -16985,6 +16993,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get eventTypeMatrixChange => 'Modifica della matrice dei permessi';
 
   @override
+  String get eventTypeMemberAbsence => 'Assenza di un membro';
+
+  @override
   String get eventTypeMemberJoin => 'Nuovo membro';
 
   @override
@@ -17214,10 +17225,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get expenseCategoryAdd => 'Nuova categoria';
 
   @override
+  String get expenseCategoryBadVatRate => 'Inserisca un\'aliquota tra 0 e 100.';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Predefinita';
 
   @override
   String get expenseCategoryCoffee => 'Caffè e cucina';
+
+  @override
+  String get expenseCategoryDeductible =>
+      'Quota detraibile abituale (%), facoltativa';
+
+  @override
+  String get expenseCategoryDeductibleHint =>
+      'Quanto di questa IVA l\'azienda detrae. Vuoto: tutta.';
 
   @override
   String get expenseCategoryEditTitle => 'Modificare la categoria';
@@ -17272,6 +17294,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get expenseCategorySupplies => 'Materiale';
+
+  @override
+  String get expenseCategoryVatRate => 'Aliquota IVA abituale (%), facoltativa';
+
+  @override
+  String get expenseCategoryVatRateHint =>
+      'Compilata su una fattura fornitore archiviata qui. Vuoto: l\'aliquota ordinaria dell\'azienda.';
 
   @override
   String get expenseInvalidAmount => 'Inserisca un importo maggiore di zero.';
@@ -18917,6 +18946,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureMeetingRoomsTitle => 'Sale riunioni';
+
+  @override
+  String get featureMemberAbsencesDesc =>
+      'Una persona chiede del tempo libero o segnala un’assenza urgente. Decidono le persone indicate nella regola di convalida. I corsi e gli appuntamenti mostrano chi è assente, e nessun altro sa perché.';
+
+  @override
+  String get featureMemberAbsencesTitle => 'Assenze';
 
   @override
   String get featureMemberAccountMenuDesc =>
@@ -34270,6 +34306,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderEventCancelled => 'Annullato';
 
   @override
+  String get orderEventClosed => 'Resto chiuso';
+
+  @override
   String orderEventConfirmed(String revision) {
     return 'Revisione $revision confermata';
   }
@@ -34432,6 +34471,71 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get orderProjectNone =>
       'Il registro dei progetti non contiene ancora alcun progetto.';
+
+  @override
+  String get orderRestClose => 'Chiudi il resto';
+
+  @override
+  String get orderRestClosed => 'Chiuso';
+
+  @override
+  String orderRestClosedBecause(String reason) {
+    return 'Resto chiuso: $reason';
+  }
+
+  @override
+  String orderRestClosedDelivered(String done, String ordered) {
+    return 'Chiuso · $done di $ordered consegnati';
+  }
+
+  @override
+  String orderRestClosedReceived(String done, String ordered) {
+    return 'Chiuso · $done di $ordered ricevuti';
+  }
+
+  @override
+  String get orderRestHintPurchase =>
+      'Non si attende altro e non si può ricevere altro. L’ordine conserva ciò che è stato ordinato e ciò che è arrivato.';
+
+  @override
+  String get orderRestHintSales =>
+      'Non si consegna altro. La fattura riprende ciò che è stato consegnato.';
+
+  @override
+  String get orderRestReason => 'Perché si chiude il resto?';
+
+  @override
+  String orderRestRefusedAdvance(String amount) {
+    return 'Il cliente ha versato in anticipo $amount in più del costo della merce consegnata. Rimborsi prima la differenza.';
+  }
+
+  @override
+  String get orderRestRefusedCancelled =>
+      'L’ordine è annullato: non c’è un resto da chiudere.';
+
+  @override
+  String get orderRestRefusedClosed =>
+      'Il resto di questo ordine è già chiuso.';
+
+  @override
+  String get orderRestRefusedInvoiced =>
+      'Tutto l’ordine è fatturato, perciò conserva il suo resto.';
+
+  @override
+  String get orderRestRefusedNothingDelivered =>
+      'Non è ancora stato consegnato nulla. Annulli invece l’ordine.';
+
+  @override
+  String get orderRestRefusedNothingLeft =>
+      'L’ordine è completo: non c’è un resto da chiudere.';
+
+  @override
+  String get orderRestRefusedNothingReceived =>
+      'Non è ancora arrivato nulla. Annulli invece l’ordine.';
+
+  @override
+  String get orderRestStale =>
+      'L’ordine è cambiato da quando Lei lo ha aperto. Lo riapra per vedere a che punto è.';
 
   @override
   String get orderReturnExceeds =>
@@ -39024,12 +39128,37 @@ class AppLocalizationsIt extends AppLocalizations {
       'Proposta dall\'ultima fattura di questo fornitore';
 
   @override
+  String get purchaseBillChanged =>
+      'Qualcuno ha modificato questa bozza nel frattempo. Non è stato salvato nulla e i Suoi dati sono ancora qui.';
+
+  @override
+  String get purchaseBillDateMissing =>
+      'Questa fattura non ha ancora una data. Le serve la data riportata sul documento prima di poter essere inviata.';
+
+  @override
+  String get purchaseBillEditTitle => 'Modificare la fattura del fornitore';
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Ordine di acquisto $reference';
   }
 
   @override
+  String get purchaseBillLinesKept =>
+      'Le righe inserite da Lei restano accanto a quelle dell’ordine. Rimuova ciò che sarebbe addebitato due volte.';
+
+  @override
+  String get purchaseBillLoadAgain => 'Ricaricare e scartare i miei dati';
+
+  @override
+  String get purchaseBillMore => 'Altro su questa riga';
+
+  @override
   String get purchaseBillNoCategory => 'Nessuna categoria';
+
+  @override
+  String get purchaseBillNoDraft =>
+      'Questa fattura è stata inviata nel frattempo e non è più una bozza. I Suoi dati non sono stati salvati.';
 
   @override
   String get purchaseBillNoOrder => 'Nessun ordine';
@@ -39047,6 +39176,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'L’ordine che questa fattura addebita: i suoi importi vengono ripresi e restano modificabili';
 
   @override
+  String get purchaseBillReadFailed =>
+      'Non è stato possibile leggere la bozza. Non è stato modificato nulla; riprovi.';
+
+  @override
   String get purchaseBillSectionAccounting => 'Contabilità';
 
   @override
@@ -39057,6 +39190,24 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchaseBillSectionSupplier => 'Fornitore e documento';
+
+  @override
+  String get purchaseBillTaxHelper =>
+      'Solo se il documento differisce di un centesimo. Vuoto: calcolata dall’aliquota.';
+
+  @override
+  String purchaseBillTaxRange(String low, String high) {
+    return 'Con questa aliquota l’IVA è compresa tra $low e $high.';
+  }
+
+  @override
+  String purchaseBillVatLine(String rate, String tax, String deductible) {
+    return 'IVA $rate · $tax · detraibile $deductible';
+  }
+
+  @override
+  String get purchaseBillVatUndecided =>
+      'Scelga un’aliquota IVA o indichi che non c’è IVA.';
 
   @override
   String get purchaseCategoryAll => 'Tutte le categorie';
@@ -39921,6 +40072,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchasesPurposeReview => 'Da verificare';
+
+  @override
+  String get purchasesPurposeService => 'Servizio acquistato';
 
   @override
   String get purchasesPurposeStock => 'Merci per la rivendita';
@@ -41078,6 +41232,53 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refTypeCreditNote => 'Nota di credito';
+
+  @override
+  String get refusalAbsenceAsked =>
+      'Sono già stati chiesti altri giorni. Aspetti prima la risposta.';
+
+  @override
+  String get refusalAbsenceAway =>
+      'Questa persona è assente in quel momento. Scelga un altro orario o un’altra persona.';
+
+  @override
+  String get refusalAbsenceBegun =>
+      'Questa assenza è iniziata. La concluda segnalando il rientro.';
+
+  @override
+  String get refusalAbsenceClassAssigned =>
+      'Nel frattempo è stato assegnato un corso a questa persona. Guardi i corsi interessati, poi decida di nuovo.';
+
+  @override
+  String get refusalAbsenceEarlier => 'Scelga un giorno successivo.';
+
+  @override
+  String get refusalAbsenceNoHours =>
+      'Quel giorno non ci sono ore di lavoro, quindi non c’è mezza giornata. Chieda la giornata intera.';
+
+  @override
+  String get refusalAbsenceNotBegun =>
+      'Questa assenza non è iniziata. La ritiri invece.';
+
+  @override
+  String get refusalAbsenceNotSaved => 'L’assenza non è stata salvata.';
+
+  @override
+  String get refusalAbsenceOver => 'Questa assenza è già finita.';
+
+  @override
+  String get refusalAbsencePast => 'Questo periodo è già passato.';
+
+  @override
+  String get refusalAbsenceSettled =>
+      'Questa assenza non si può più modificare così.';
+
+  @override
+  String get refusalAbsenceShape =>
+      'Scelga un motivo e i giorni, dal primo all’ultimo.';
+
+  @override
+  String get refusalAbsenceUnknown => 'Questa assenza non esiste.';
 
   @override
   String get refusalAccountingClosed =>
@@ -43288,6 +43489,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportFieldMeaningAccountHolder => 'L\'intestatario del conto';
 
   @override
+  String get reportFieldMeaningBalanceAmount =>
+      'Il saldo con il suo segno: sotto lo zero è quanto resta da pagare (fattura mensile)';
+
+  @override
+  String get reportFieldMeaningBalanceNote =>
+      'Ciò che il saldo non comprende finché un documento attende la verifica (fattura mensile)';
+
+  @override
+  String get reportFieldMeaningBalanceState =>
+      'Come sta il saldo: saldato, aperto o non verificato (fattura mensile)';
+
+  @override
   String get reportFieldMeaningBankAccount => 'Il numero di conto';
 
   @override
@@ -43370,6 +43583,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportFieldMeaningDueDate => 'La data di scadenza';
 
   @override
+  String get reportFieldMeaningEntitlement =>
+      'Le mezze giornate usate di quelle comprese nel mese (fattura mensile)';
+
+  @override
   String get reportFieldMeaningEscompte =>
       'La dicitura dello sconto per pagamento anticipato';
 
@@ -43390,6 +43607,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get reportFieldMeaningInvoiceReference =>
       'Il riferimento di pagamento proprio della fattura, fissato alla sua emissione';
+
+  @override
+  String get reportFieldMeaningInvoicedSeparately =>
+      'Addebiti su una fattura propria, con il suo numero; in nessun totale del mese';
 
   @override
   String get reportFieldMeaningIssued => 'La data di emissione';
@@ -43414,6 +43635,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportFieldMeaningNumber => 'Il numero del documento';
 
   @override
+  String get reportFieldMeaningOpenPositions =>
+      'Ciò che attende ancora la convalida, con il suo importo (fattura mensile)';
+
+  @override
+  String get reportFieldMeaningPackages =>
+      'I pacchetti di giorni acquistati nel mese, ciascuno con il suo importo (fattura mensile)';
+
+  @override
   String get reportFieldMeaningPaidSoFar =>
       'Quanto pagato finora, appena è stato pagato qualcosa';
 
@@ -43431,6 +43660,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportFieldMeaningPayments => 'I pagamenti già ricevuti';
+
+  @override
+  String get reportFieldMeaningPaymentsCredits =>
+      'Ogni pagamento e accredito del mese, con data e importo (fattura mensile)';
 
   @override
   String get reportFieldMeaningPendingExpensesTotal =>
@@ -43537,6 +43770,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportFieldMeaningSellerVatId => 'La partita IVA del venditore';
+
+  @override
+  String get reportFieldMeaningServices =>
+      'I servizi del mese, ciascuno con il suo importo (fattura mensile)';
+
+  @override
+  String get reportFieldMeaningServicesTotal =>
+      'Quanto costano insieme i servizi del mese (fattura mensile)';
 
   @override
   String get reportFieldMeaningSiteAddress =>

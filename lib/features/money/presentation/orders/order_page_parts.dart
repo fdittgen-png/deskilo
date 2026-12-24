@@ -25,6 +25,7 @@ import '../quotes/quote_text.dart';
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart' show savedLinePriceFacts;
 import '../widgets/document_handover_lines.dart';
+import 'close_rest_sheet.dart';
 import 'order_contact_field.dart' show orderContactLine, shownOrderContact;
 import 'order_dates_parts.dart';
 import 'order_text.dart';
@@ -66,7 +67,7 @@ class OrderSummaryCard extends ConsumerWidget {
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
-              orderStatusChip(l10n, order, key: const ValueKey('order-status')),
+              orderStatusChip(l10n, order, format: appFormatOf(context), key: const ValueKey('order-status')),
               // whether its invoice was paid, read from the invoice; nothing before there is one
               ?orderPaymentChip(context, order, key: const ValueKey('order-payment')),
             ],
@@ -138,6 +139,16 @@ class OrderSummaryCard extends ConsumerWidget {
               key: const ValueKey('order-cancel-reason'),
               style: quiet,
             ),
+          // how the order ended, also once its invoice stands
+          if (order.closed case final closed?) ...[
+            if (order.status != OrderStatus.confirmed)
+              Text(
+                salesRestClosedText(l10n, appFormatOf(context), closed.count),
+                key: const ValueKey('order-closed-count'),
+                style: quiet,
+              ),
+            Text(l10n.orderRestClosedBecause(closed.reason), key: const ValueKey('order-closed-reason'), style: quiet),
+          ],
           if (order.status == OrderStatus.confirmed && order.movesGoods)
             Text(l10n.orderNoInvoiceYet, key: const ValueKey('order-no-invoice-yet'), style: quiet),
         ],

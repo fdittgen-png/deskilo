@@ -18,7 +18,7 @@ import '../../../../../core/ui/read_failure_words.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../application/workbench_import.dart';
 import '../../../domain/stored_recording.dart';
-import '../../../guide/guide_compiler.dart';
+import '../../../guide/app_guides.dart';
 import '../../../providers/recorder_providers.dart';
 import '../../../providers/recording_left_out.dart';
 import '../../recorder_pages.dart';

@@ -22,6 +22,9 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/realtime/saved_to.dart';
+import '../../../../core/state/settled_value.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -35,6 +38,7 @@ import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../goods_delivery_section.dart';
 import '../order_print.dart' show orderDocumentRevision;
+import '../orders/close_rest_sheet.dart';
 import '../orders/order_advance_card.dart';
 import '../orders/order_dates_parts.dart';
 import '../orders/order_history_card.dart';
@@ -71,12 +75,16 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
       _busy = true;
       _said = null;
     });
+    final saves = SavedTables(ref, const ['customer_orders']);
     final outcome = await act(ref.read(customerOrderCommandProvider));
+    if (leave && outcome is CommandDone) {
+      // the order is gone: its page is left first, and the list is read again
+      if (mounted) context.go(Routes.moneyOrders);
+      return saves.refresh();
+    }
+    // the buttons rest until the order, the list and its counts are there; a refusal may mean that they changed
+    await saves.readAgain();
     if (!mounted) return;
-    ref
-      ..invalidate(customerOrdersProvider(workspaceId))
-      ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: widget.orderId)))
-      ..invalidate(customerOrderHistoryProvider((workspaceId: workspaceId, orderId: widget.orderId)));
     final l10n = context.l10n;
     setState(() {
       _busy = false;
@@ -87,7 +95,6 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
         _ => l10n.orderUnreached,
       };
     });
-    if (leave && outcome is CommandDone) context.go(Routes.moneyOrders);
   }
 
   /// Asks for the reason, then cancels; nothing happens when the issuer keeps the order.
@@ -96,6 +103,30 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     if (reason == null || !mounted) return;
     await _run(workspaceId, (c) => c.cancel(workspaceId, order.id, reason: reason));
   }
+
+  /// Asks why the rest is closed and closes it; a refusal is told in the form.
+  Future<void> _closeRest(String workspaceId, CustomerOrder order, int revision) => showCloseRestSheet(
+    context,
+    hint: context.l10n.orderRestHintSales,
+    maxLength: TextLimits.salesOrderCancelReason,
+    close: (_, reason, requestId) async {
+      final saves = SavedTables(ref, const ['customer_orders']);
+      final outcome = await ref
+          .read(customerOrderCommandProvider)
+          .closeRest(workspaceId, order.id, revision: revision, reason: reason, requestId: requestId);
+      // the form closes over an order that already says so; a refusal may mean that the order changed
+      await saves.readAgain();
+      if (!mounted) return null;
+      return switch (outcome) {
+        CommandDone() => null,
+        CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)) =>
+          refusal.kind == OrderRefusalKind.stale
+              ? context.l10n.orderRestStale
+              : orderRefusalText(context.l10n, refusal, format: appFormatOf(context)),
+        _ => context.l10n.orderUnreached,
+      };
+    },
+  );
 
   /// The corrections of the order, behind More: a draft is discarded (a first
   /// draft takes the order with it), a confirmed order is amended or cancelled.
@@ -117,32 +148,36 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
           ),
         ),
       if (draft == null && order.status == OrderStatus.confirmed) ...[
-        PageMoreEntry(
-          key: const ValueKey('order-amend'),
-          label: l10n.quoteAmend,
-          onSelected: () => unawaited(_run(workspaceId, (c) => c.amend(workspaceId, order.id))),
-        ),
-        PageMoreEntry(
-          key: const ValueKey('order-cancel'),
-          label: l10n.orderCancelAction,
-          onSelected: () => unawaited(_cancel(workspaceId, order)),
-        ),
+        if (order.current case final inForce? when order.restClosable)
+          PageMoreEntry(
+            key: const ValueKey('order-close-rest'),
+            label: l10n.orderRestClose,
+            onSelected: () => unawaited(_closeRest(workspaceId, order, inForce.revision)),
+          ),
+        // a closed order holds what was delivered: it is neither changed nor cancelled again
+        if (order.closed == null) ...[
+          PageMoreEntry(
+            key: const ValueKey('order-amend'),
+            label: l10n.quoteAmend,
+            onSelected: () => unawaited(_run(workspaceId, (c) => c.amend(workspaceId, order.id))),
+          ),
+          PageMoreEntry(
+            key: const ValueKey('order-cancel'),
+            label: l10n.orderCancelAction,
+            onSelected: () => unawaited(_cancel(workspaceId, order)),
+          ),
+        ],
       ],
     ];
   }
 
-  /// The invoicing sheet; the order is read again when it closes with something done.
-  Future<void> _invoice(String workspaceId, CustomerOrder order) async {
-    final done = await OrderInvoicing.show(context, workspaceId: workspaceId, order: order);
-    if (!done || !mounted) return;
-    ref
-      ..invalidate(customerOrdersProvider(workspaceId))
-      ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: widget.orderId)))
-      ..invalidate(customerOrderHistoryProvider((workspaceId: workspaceId, orderId: widget.orderId)));
-  }
+  /// The invoicing sheet, which reads the order and the list again once the invoice is issued.
+  Future<void> _invoice(String workspaceId, CustomerOrder order) =>
+      OrderInvoicing.show(context, workspaceId: workspaceId, order: order);
 
-  /// What the issuer does now, the main action last: a draft is edited and confirmed.
-  List<RecordPageAction> _actions(String workspaceId, CustomerOrder order) {
+  /// What the issuer does now, the main action last: a draft is edited and confirmed. While [rests], nothing that writes
+  /// can be pressed: an action is on its way, or the order is being read again.
+  List<RecordPageAction> _actions(String workspaceId, CustomerOrder order, {required bool rests}) {
     final l10n = context.l10n;
     final draft = order.draft;
     // #4623 SO3 -- a confirmed order is invoiced; an invoiced one opens its invoice
@@ -162,7 +197,7 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
         RecordPageAction(
           key: const ValueKey('order-invoice'),
           label: l10n.orderInvoice,
-          onPressed: _busy ? null : () => unawaited(_invoice(workspaceId, order)),
+          onPressed: rests ? null : () => unawaited(_invoice(workspaceId, order)),
         ),
       ];
     }
@@ -170,12 +205,12 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
       RecordPageAction(
         key: const ValueKey('order-edit'),
         label: l10n.quoteEditDraft,
-        onPressed: _busy ? null : () => context.go(Routes.moneyOrderEdit(order.id)),
+        onPressed: rests ? null : () => context.go(Routes.moneyOrderEdit(order.id)),
       ),
       RecordPageAction(
         key: const ValueKey('order-confirm'),
         label: l10n.orderConfirm,
-        onPressed: _busy
+        onPressed: rests
             ? null
             : () => unawaited(
                 _run(
@@ -199,7 +234,8 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     // #4414 kept: a guard on the actions, the failure is drawn by AsyncReadBody
     final order = read == null || read.hasError ? null : read.value;
     final acts = id != null && order != null && canIssue && (order.openForActions || order.invoice != null);
-    final actions = acts ? _actions(id, order) : const <RecordPageAction>[];
+    final rests = _busy || read == null || !read.isCurrent;
+    final actions = acts ? _actions(id, order, rests: rests) : const <RecordPageAction>[];
     // #4996 an order is numbered when created; a server before 1160 left a draft without one. An order of another
     // kind than a sales order is named by its kind.
     final title = switch (order) {
@@ -212,7 +248,7 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
       if (acts)
         PageMoreMenu(
           key: const ValueKey('order-more'),
-          enabled: !_busy,
+          enabled: !rests,
           // a confirmed return order has no action of the moment, only its corrections
           entries: [if (actions.isNotEmpty) ...recordMoreEntries(context, actions), ..._corrections(id, order)],
         ),
@@ -315,12 +351,6 @@ class _Content extends ConsumerWidget {
             delivery: order.delivery,
             destinations: lineDestinations(inForce.header.handover, inForce.lines),
             canTrack: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
-            // the list, the backlog and the order say what is left
-            onClosed: () => ref
-              ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: order.id)))
-              ..invalidate(customerOrderHistoryProvider((workspaceId: workspaceId, orderId: order.id)))
-              ..invalidate(customerOrdersProvider(workspaceId))
-              ..invalidate(orderBacklogProvider(workspaceId)),
           ),
         ],
         if (order.revisions.length > 1) ...[const SizedBox(height: AppSpacing.md), OrderRevisionsCard(order: order)],

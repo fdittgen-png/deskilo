@@ -62,6 +62,7 @@ class StatementFacts {
     this.workspace,
     this.memberTerms,
     this.settlement,
+    this.printedAt,
   });
 
   final Statement statement;
@@ -77,6 +78,10 @@ class StatementFacts {
   /// #4892 — the invoice that covers the month and what it still owes
   /// (`settlementOfPeriod`); null before one does: the ledger's balance.
   final PeriodSettlement? settlement;
+
+  /// The day the statement is made, which it is dated by; null dates it by its
+  /// month alone.
+  final DateTime? printedAt;
 }
 
 /// The monthly payments sheet (#494): what the member paid or declared.

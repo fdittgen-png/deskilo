@@ -429,16 +429,17 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 
 **Steps**
 
-1. In **Purchases**, tap **Add supplier bill**, or use **Add purchase / expense**.
-2. Choose the **Supplier** and enter the **Invoice number**, the lines and the **Total**. A bill saved incomplete stays a draft: "A draft: send it for approval when it is complete."
-3. Tap **Send for approval**.
-4. Another person opens [Supplier bills to approve](app:/money/purchases/approvals) and taps **Approve**, or **Reject** with the reason. Working alone? Open it yourself.
-5. Once approved, the bill is owed to the supplier until it is paid.
+1. After a delivery, open the order and tap **Record the supplier's bill**: the form opens filled with the order's lines. Without an order, tap **Add supplier bill** in **Purchases**, or use **Add purchase / expense**.
+2. Fill in the form: see [Fill in a supplier bill](help:user.money.purchases.bill-form).
+3. Tap **Save draft**. The bill's page says: "A draft: send it for approval when it is complete."
+4. Tap **Send for approval**.
+5. Another person opens [Supplier bills to approve](app:/money/purchases/approvals) and taps **Approve**, or **Reject** with the reason. Working alone? Open it yourself.
+6. Once approved, the bill is owed to the supplier until it is paid.
 
 **Good to know**
 
-- A bill needs its supplier and an amount before it can be sent.
-- Choose the **Purchase order** the bill is for and its amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Under **Compared with the order**, a line that charges more than was accepted offers **Take the accepted quantity** while you enter the bill.
+- A bill needs its supplier, its date and an amount before it can be sent. Until then you can correct it: see [Change a draft bill](help:user.money.purchases.bill-draft).
+- The button on the order's page is there once goods were accepted and while no bill names the order.
 - Somebody else decides a bill you captured or sent: its page shows **Waiting for:** and the names of those who can.
 - If nobody else can decide, you do: the button says **Approve (you are the only one who can)**. Somebody who was invited but has not joined, a paused member and a member without a login do not count. The decision is kept on the page of the bill, under **Decided by the only person who could**, and under **Events**. As soon as a second person can decide, the next bill of yours waits for them.
 - On a test side that was never live, the owner approves and pays their own bill alone, even when somebody else could. The page says who would decide on the live side: see [What a test space is for](help:user.advanced.test-space).
@@ -447,6 +448,59 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 - Capturing a bill needs **Capture supplier bills**. Deciding one needs **Approve expenses**.
 
 **See also:** [What the space owes: To pay](help:user.money.purchases.to-pay) · [Supplier balances](help:user.money.suppliers.balance)
+
+<!-- anchor: user.money.purchases.bill-form -->
+### Fill in a supplier bill
+
+**Audience:** Administrator · Owner
+
+You have the supplier's paper in front of you and want to record what it charges, and the VAT the business may deduct.
+
+**Steps**
+
+1. Choose the **Supplier**.
+2. Enter the **Invoice number** and the **Invoice date** that stand on the paper.
+3. If the bill charges an order, choose it under **Purchase order**. Its lines are filled in for you.
+4. Enter the **Total including tax** of the line.
+5. Choose the VAT rate under **VAT on this expense**, or **No VAT**.
+6. Under **What is it for?**, say what you bought it for: for example **Day-to-day use**, **Service bought**, **Goods for resale** or **Long-lasting equipment**.
+7. If part of the VAT may not be deducted, tap **More about this line** and lower the **Deductible share (%)**.
+8. Tap **Add a line** for each further thing on the paper.
+9. Compare **VAT** and **Total** under the lines with the paper.
+10. Choose the **Category**, check the **Due date** and tap **Save draft**.
+
+**Good to know**
+
+- **What the app proposes.** The VAT rate, the deductible share and the purpose come from the order, the item, this supplier's last bill or the category. What you choose yourself stays, even when you change something else afterwards. For a supplier abroad only the order or an earlier bill proposes a rate; otherwise choose it yourself.
+- **What is deducted.** The sentence under a line names its rate, its VAT and how much of that VAT is deductible. A bill whose line has no VAT rate deducts nothing until its VAT is stated.
+- **More about this line** also holds the **Tax included**, for a paper that differs by a cent, the **Description**, the **Item bought** with its quantity and unit, and **Where the cost belongs**. The last two are there when the business uses them.
+- **The order.** The amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Lines you typed before stay beside those of the order: remove what would be charged twice. Under **Compared with the order**, a line that charges more than was accepted offers **Take the accepted quantity**.
+- **The due date** is worked out from the invoice date and the payment term of the supplier, or else the usual term of the business. A day you enter yourself stays.
+- A business without VAT sees no rate, no share and no VAT total.
+
+**See also:** [The category of a supplier bill](help:user.money.purchases.category) · [Expense categories](help:user.money.expense.categories) · [Record a delivery](help:user.money.purchases.delivery)
+
+<!-- anchor: user.money.purchases.bill-draft -->
+### Change a draft bill
+
+**Audience:** Administrator · Owner
+
+You saved a supplier bill and want to correct it before it is sent for approval.
+
+**Steps**
+
+1. Open the draft in **Purchases** and tap **Edit**. The form shows everything you saved.
+2. Correct what is wrong and tap **Save draft**.
+3. Tap **Send for approval** when the bill is complete.
+
+**Good to know**
+
+- **Somebody else changed the draft meanwhile.** Nothing is saved, and the form says so. Your entries are still there: note what you need, tap **Load it again and drop my entries** and enter it once more.
+- **Somebody sent the draft meanwhile.** It is no draft any more: the form closes and says that your entries were not saved.
+- **A bill without a date is not sent.** The app says that the date is missing. Tap **Edit**, enter the **Invoice date** from the paper, save, and send the bill again.
+- Only a draft can be edited, and it needs **Capture supplier bills**.
+
+**See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills) · [Fill in a supplier bill](help:user.money.purchases.bill-form)
 
 <!-- anchor: user.money.purchases.delivery -->
 ### Record a delivery
@@ -744,20 +798,26 @@ Everything a customer buys to use the business is listed on one page: the member
 
 **Audience:** Administrator · Owner
 
-The categories an expense or a receipt is filed under are the business's own list, in its own words. A business starts with four: Coffee & kitchen, Supplies, Equipment and Other.
+The categories an expense, a receipt or a supplier bill is filed under are the business's own list, in its own words. A business starts with four: Coffee & kitchen, Supplies, Equipment and Other.
 
 **Steps**
 
 1. Open **Settings**, then **Master data**, then **Expense categories**.
 2. Tap **New category**, give its **Name** and save. Tap a category to rename it, or use **Move up** and **Move down** to put them in the order the expense form offers.
-3. Tap **Retire** on a category that is no longer used: it is no longer offered for a new expense. **Retired categories** lists them, with **Bring back**.
+3. Where the business charges VAT, you can also enter the **Usual VAT rate (%)** and the **Usual deductible share (%)** of the bills filed here. Both are optional.
+4. Tap **Retire** on a category that is no longer used: it is no longer offered for a new expense. **Retired categories** lists them, with **Bring back**.
 
 **Good to know**
 
 - An expense keeps the category it was filed under: renaming or retiring a category never changes what was already filed.
 - A built-in category reads in the words of the app until you give it a name of your own; saving an empty name gives the app's words back.
 - Two active categories cannot share a name. A category is never deleted, only retired.
-- The expense form and the receipt form offer only the categories on this list.
+- The expense form, the receipt form and the form of a supplier bill offer only the categories on this list.
+- **The usual VAT rate** is filled in on a supplier bill filed under the category, when neither the order, the item nor this supplier's last bill names a rate. Left empty, the business's standard rate is taken. For a supplier abroad it is not proposed.
+- **The usual deductible share** is filled in when this supplier's last bill names none. Left empty, all of the VAT is deductible.
+- On the bill you can choose otherwise, and your choice stays. A new usual rate or share changes no bill already saved.
+
+**See also:** [Fill in a supplier bill](help:user.money.purchases.bill-form)
 
 <!-- anchor: user.money.service.categories -->
 ### Service categories
@@ -1129,6 +1189,8 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 
 **What is left.** The list says **Partly delivered** or **Delivered** beside each order, and the chip **Partly delivered** shows only the orders that left in part. **Remaining to deliver** above the list turns it into one row per line with something left, the earliest day wanted first; tap a row to open its order. In the Demo, Atelier Lumi, a customer of a group, ordered six mugs and received four: two are left.
 
+**When the rest never comes.** A confirmed order of which a part was delivered can be closed: open it and choose **Close the rest** under **More**, with the reason. The order then reads **Closed · 6 of 8 delivered**, leaves **Remaining to deliver**, and its invoice takes what was delivered. An order that already has an invoice keeps its rest. When the customer paid more in advance than the delivered goods come to, the app names the difference: pay it back first.
+
 **The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window. Where a price is below the list price, the list price stands beside it, with the percentage taken off when there is one. When there is a discount on the order, it is printed under the order's dates.
 
 <!-- anchor: user.money.lines.service -->
@@ -1223,6 +1285,8 @@ Open **Stock → Reorder** (the feature *Reorder points* must be on). The page h
 - **What to order** groups what is low by the supplier whose article is marked **preferred** for it, in that article's purchase unit, rounded up to whole units. An item with no preferred supplier article is listed under **No supplier chosen**: mark one in the item's supplier articles. An item that is low but that a sent order already covers says **On its way** in place of the button.
 
 **Create draft order** makes a draft purchase order from a group. It takes the supplier article's price, description, minimum and order multiple, and expects the goods after the longest lead time. A line whose article has no price in the order's currency stays at 0: the page says how many lines need a price, and **Open the draft order** takes you there. It is only a draft: nothing is ordered or sent until you confirm it in the purchase orders. It needs the right to manage purchases; asking twice for the same draft makes it once.
+
+**When the rest of a delivery never comes.** Open the purchase order of which a part arrived and choose **Close the rest**, with the reason. The order then reads **Closed · 6 of 8 received**, and the stock no longer expects the missing goods. Nothing more can be received on it: goods that still come are ordered anew.
 
 **Reorder points** (below the two lists) are what makes an item low. Each shows the item, the site, the level and what to order then: a quantity, *up to* a level, or nothing (it only flags). Whoever may manage the stock adds one with **Add a reorder point** or opens one to change it. The level and the quantity are exact numbers (a decimal comma is fine); a level to order up to must be above the point, a point names a quantity or a level, not both, and an item has one point per site (and variant). The item, variant and site of a point cannot be changed afterwards: make another. A point switched off is kept and flags nothing.
 <!-- anchor: user.money.stock.registry -->

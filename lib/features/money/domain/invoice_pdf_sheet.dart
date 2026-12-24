@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:typed_data';
 
+import 'package:deskilo_document_pdf/page_flow.dart';
 import 'package:deskilo_document_pdf/paper_format.dart';
 import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:deskilo_document_pdf/report_block_widgets.dart';
@@ -36,6 +37,18 @@ class InvoiceSheet {
     // address window; an annex is documentation behind it.
     this.primary = false,
   });
+
+  /// The sheet of the invoice [request] is about, the one that goes in the
+  /// envelope; the invoices behind it are sheets of their own.
+  InvoiceSheet.primary(this.request, this.theme)
+      : invoice = request.invoice,
+        proforma = request.proforma,
+        copy = request.copy,
+        report = request.report,
+        dateLabel = request.dateLabel,
+        periodLabel = request.periodLabel,
+        watermarkOverride = null,
+        primary = true;
 
   final InvoicePdfRequest request;
   final pw.ThemeData theme;
@@ -249,20 +262,27 @@ class InvoiceSheet {
 
   /// Adds this invoice's sheet to [doc].
   void addTo(pw.Document doc) {
+    final pageTheme = _pageTheme();
+    final flow = PageFlow.on(pageTheme);
     doc.addPage(
       pw.MultiPage(
-        pageTheme: _pageTheme(),
+        pageTheme: pageTheme,
+        maxPages: endlessPages,
         // #872 — the letterhead is page furniture, not flow: page one
         // carries it (and reserves the envelope window under it), every
         // later page carries the short strip that says which document
         // this is instead of repeating an address block nobody rereads.
-        header: _header,
+        header: (context) {
+          flow.turn(context);
+          return _header(context);
+        },
         // #872 — and the footer is pinned to EVERY page, so the terms,
         // the account to pay into and the page number are on whichever
         // sheet the reader is holding.
         footer: (context) => reportPageFooter(context,
             content: footerWidgets, pageLabel: strings.page),
-        build: _body,
+        build: (context) => flow.fit(context, _body(context),
+            head: [_continuationHeader()], foot: [..._footerWidgets(), pageNumberBand()]),
       ),
     );
   }
@@ -340,7 +360,7 @@ class InvoiceSheet {
     final code = primary ? request.paymentCode : null;
     return [
       ..._identification(),
-      ..._voidedBanner(),
+      ...legalBefore,
       // #470: the body band replaces billed-to, positions and
       // totals — the detail band of the report.
       ...(report == null
@@ -352,7 +372,7 @@ class InvoiceSheet {
               if (code == null) _sections.totals() else besidePaymentCode([_sections.totals()], code),
             ]
           : bodyWithPaymentCode(report.body, code, images: reportImages)),
-      ..._sections.annex(),
+      ...legalAfter,
       pw.SizedBox(height: 24),
       ..._signature(),
     ];
@@ -384,8 +404,9 @@ class InvoiceSheet {
     ];
   }
 
-  /// ── Erroneous banner (0061) ──
-  List<pw.Widget> _voidedBanner() {
+  /// What stands before the body of every design, a business's own layout too:
+  /// the sentence that a voided invoice is void, and since when (0061).
+  List<pw.Widget> get legalBefore {
     if (!(invoice.isVoided && !proforma)) return const <pw.Widget>[];
     return [
             pw.Container(
@@ -404,6 +425,10 @@ class InvoiceSheet {
             )
     ];
   }
+
+  /// What stands after the body of every design: the detail pages of a detailed
+  /// invoice, its attendance and its activity.
+  List<pw.Widget> get legalAfter => _sections.annex();
 
   /// ── Digital signature ── A proforma has none: nothing was issued, so
   /// there is nothing to fingerprint.

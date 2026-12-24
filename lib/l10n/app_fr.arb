@@ -9253,6 +9253,7 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureStoreAbsences": "Vos absences et demandes d’absence",
   "erasureStoreAccounts": "Factures et grand livre — pièces comptables, conservées pendant la durée légale ; les documents émis ne sont pas réécrits",
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
@@ -9421,6 +9422,7 @@
   },
   "eventLineForSubject": "{line} pour {name}",
   "eventLineRepeated": "{line} ×{count}",
+  "eventMemberAbsenceLine": "Absence de {person}",
   "eventMemberRolesLeft": "{actor} est parti : {roles}. Ils restent sans cette personne.",
   "eventOpenSource": "Ouvrir le document d'achat",
   "eventOutcomeApplied": "Fait",
@@ -9621,6 +9623,7 @@
   "@eventTypeMatrixChange": {
     "description": "#982 validation domains: eventTypeMatrixChange"
   },
+  "eventTypeMemberAbsence": "Absence d’un membre",
   "eventTypeMemberJoin": "Nouveau membre",
   "eventTypeMemberRolesLeft": "Rôles laissés sans leur personne",
   "eventTypeMemberStatusChange": "Changement d'adhésion",
@@ -9710,11 +9713,23 @@
   "@expenseCategoryAdd": {
     "description": "#4512 expense categories: expenseCategoryAdd"
   },
+  "expenseCategoryBadVatRate": "Saisissez un taux entre 0 et 100.",
+  "@expenseCategoryBadVatRate": {
+    "description": "expense categories: a usual VAT rate outside 0 to 100"
+  },
   "expenseCategoryBuiltInMark": "Intégrée",
   "@expenseCategoryBuiltInMark": {
     "description": "#4512 expense categories: expenseCategoryBuiltInMark"
   },
   "expenseCategoryCoffee": "Café et cuisine",
+  "expenseCategoryDeductible": "Part déductible habituelle (%), facultative",
+  "@expenseCategoryDeductible": {
+    "description": "expense categories: the usual deductible share of an expense category"
+  },
+  "expenseCategoryDeductibleHint": "La part de cette TVA que l'entreprise déduit. Vide : la totalité.",
+  "@expenseCategoryDeductibleHint": {
+    "description": "expense categories: what the usual deductible share of a category does"
+  },
   "expenseCategoryEditTitle": "Modifier la catégorie",
   "@expenseCategoryEditTitle": {
     "description": "#4512 expense categories: expenseCategoryEditTitle"
@@ -9774,6 +9789,14 @@
     "description": "#4512 expense categories: the built-in category scheduled occurrences are filed under"
   },
   "expenseCategorySupplies": "Fournitures",
+  "expenseCategoryVatRate": "Taux de TVA habituel (%), facultatif",
+  "@expenseCategoryVatRate": {
+    "description": "expense categories: the usual VAT rate of an expense category"
+  },
+  "expenseCategoryVatRateHint": "Rempli sur une facture fournisseur classée ici. Vide : le taux normal de l'entreprise.",
+  "@expenseCategoryVatRateHint": {
+    "description": "expense categories: what the usual VAT rate of a category does"
+  },
   "expenseInvalidAmount": "Saisissez un montant supérieur à zéro.",
   "expenseInvalidDeductible": "Saisissez une part entre 0 et 100.",
   "@expenseInvalidDeductible": {
@@ -10593,6 +10616,8 @@
   "@featureMeetingRoomsTitle": {
     "description": "#2631 meeting rooms: featureMeetingRoomsTitle"
   },
+  "featureMemberAbsencesDesc": "Une personne demande du temps libre ou signale une absence urgente. Les personnes désignées par la règle de validation décident. Les cours et les rendez-vous montrent qui est absent, et personne d’autre n’apprend pourquoi.",
+  "featureMemberAbsencesTitle": "Absences du personnel",
   "featureMemberAccountMenuDesc": "Un membre qui n'administre rien rencontre Mon compte au lieu de Réglages — le même écran, qui ne lui montre déjà que son compte, son adhésion et ses préférences, sous le nom qui le dit. Toute personne dont le rôle accorde une administration garde Réglages et tout ce qu'il ouvre. Ceci renomme une entrée ; cela n'accorde et ne retire rien.",
   "@featureMemberAccountMenuDesc": {
     "description": "#1598 member account menu: featureMemberAccountMenuDesc"
@@ -18968,6 +18993,7 @@
   "orderEditTitle": "Modifier la commande",
   "orderEventAmended": "Modification {revision} ouverte",
   "orderEventCancelled": "Annulée",
+  "orderEventClosed": "Reste soldé",
   "orderEventConfirmed": "Révision {revision} confirmée",
   "orderEventCreated": "Créée",
   "orderEventDelivered": "Marchandises livrées",
@@ -19047,6 +19073,22 @@
   "orderPaymentVoid": "Facture annulée",
   "orderProjectLine": "Projet : {title}",
   "orderProjectNone": "Le carnet de projets ne contient encore aucun projet.",
+  "orderRestClose": "Solder le reste",
+  "orderRestClosed": "Soldée",
+  "orderRestClosedBecause": "Reste soldé : {reason}",
+  "orderRestClosedDelivered": "Soldée · {done} sur {ordered} livrés",
+  "orderRestClosedReceived": "Soldée · {done} sur {ordered} reçus",
+  "orderRestHintPurchase": "Plus rien n’est attendu et plus rien ne peut être reçu. La commande garde ce qui a été commandé et ce qui est arrivé.",
+  "orderRestHintSales": "Plus rien n’est livré. La facture reprend ce qui a été livré.",
+  "orderRestReason": "Pourquoi le reste est-il soldé ?",
+  "orderRestRefusedAdvance": "Le client a versé {amount} de plus en acompte que le prix de la marchandise livrée. Remboursez d’abord la différence.",
+  "orderRestRefusedCancelled": "La commande est annulée : il n’y a pas de reste à solder.",
+  "orderRestRefusedClosed": "Le reste de cette commande est déjà soldé.",
+  "orderRestRefusedInvoiced": "Toute la commande est facturée, elle garde donc son reste.",
+  "orderRestRefusedNothingDelivered": "Rien n’a encore été livré. Annulez plutôt la commande.",
+  "orderRestRefusedNothingLeft": "La commande est complète : il n’y a pas de reste à solder.",
+  "orderRestRefusedNothingReceived": "Rien n’est encore arrivé. Annulez plutôt la commande.",
+  "orderRestStale": "La commande a changé depuis que vous l’avez ouverte. Rouvrez-la pour voir où elle en est.",
   "orderReturnExceeds": "Un retour ne reprend que des lignes de la commande retournée, et pas plus que ce qui a été livré et pas encore retourné.",
   "orderReturnNotMoved": "Une commande de retour n'est qu'un document : aucune marchandise n'est livrée sur elle et elle n'est pas facturée.",
   "orderReturnsField": "Commande retournée",
@@ -21187,16 +21229,65 @@
   "purchaseBankFrom": "Saisie depuis la ligne bancaire du {day} : {amount}",
   "purchaseBankPaidBy": "Payée par la ligne bancaire du {day} : {amount}",
   "purchaseBillCategoryProposed": "Proposée d'après la dernière facture de ce fournisseur",
+  "purchaseBillChanged": "Quelqu'un a modifié ce brouillon entre-temps. Rien n'a été enregistré, et vos saisies sont toujours là.",
+  "purchaseBillDateMissing": "Cette facture n'a pas encore de date. Il lui faut la date inscrite sur le papier avant de pouvoir être envoyée.",
+  "purchaseBillEditTitle": "Modifier la facture du fournisseur",
   "purchaseBillForOrder": "Bon de commande {reference}",
+  "purchaseBillLinesKept": "Les lignes que vous avez saisies restent à côté de celles de la commande. Supprimez ce qui serait compté deux fois.",
+  "@purchaseBillLinesKept": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillLoadAgain": "Recharger et abandonner mes saisies",
+  "purchaseBillMore": "Plus de détails sur cette ligne",
+  "@purchaseBillMore": {
+    "description": "The form of a supplier's bill"
+  },
   "purchaseBillNoCategory": "Sans catégorie",
+  "purchaseBillNoDraft": "Cette facture a été envoyée entre-temps et n'est plus un brouillon. Vos saisies n'ont pas été enregistrées.",
   "purchaseBillNoOrder": "Aucune commande",
   "purchaseBillOptional": "{label} (facultatif)",
   "purchaseBillOrder": "Bon de commande",
   "purchaseBillOrderHint": "La commande que cette facture règle : ses montants sont repris et restent modifiables",
+  "purchaseBillReadFailed": "Le brouillon n'a pas pu être lu. Rien n'a été modifié ; réessayez.",
   "purchaseBillSectionAccounting": "Comptabilité",
   "purchaseBillSectionAmount": "Montant et taxe",
   "purchaseBillSectionDescription": "Description et article",
   "purchaseBillSectionSupplier": "Fournisseur et document",
+  "purchaseBillTaxHelper": "Seulement si le document diffère d’un centime. Vide : calculée d’après le taux.",
+  "@purchaseBillTaxHelper": {
+    "description": "The form of a supplier's bill"
+  },
+  "purchaseBillTaxRange": "À ce taux, la TVA est comprise entre {low} et {high}.",
+  "@purchaseBillTaxRange": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatLine": "TVA {rate} · {tax} · déductible {deductible}",
+  "@purchaseBillVatLine": {
+    "description": "The form of a supplier's bill",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "tax": {
+        "type": "String"
+      },
+      "deductible": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillVatUndecided": "Choisissez un taux de TVA, ou l’absence de TVA.",
+  "@purchaseBillVatUndecided": {
+    "description": "The form of a supplier's bill"
+  },
   "purchaseCategoryAll": "Toutes les catégories",
   "purchaseCategoryNone": "Aucun achat dans cette catégorie.",
   "purchaseCategoryNotChanged": "La catégorie n'a pas été modifiée. Réessayez.",
@@ -21733,6 +21824,10 @@
   "purchasesPurposeReview": "À vérifier",
   "@purchasesPurposeReview": {
     "description": "#2576 equipment register: what a purchase line is for"
+  },
+  "purchasesPurposeService": "Prestation achetée",
+  "@purchasesPurposeService": {
+    "description": "The form of a supplier's bill"
   },
   "purchasesPurposeStock": "Marchandises à revendre",
   "@purchasesPurposeStock": {
@@ -22395,6 +22490,19 @@
   "refStatusPaid": "Payée",
   "refStatusRefunded": "Remboursée",
   "refTypeCreditNote": "Avoir",
+  "refusalAbsenceAsked": "D’autres jours sont déjà demandés. Attendez d’abord la réponse.",
+  "refusalAbsenceAway": "Cette personne est absente à ce moment. Choisissez une autre heure ou une autre personne.",
+  "refusalAbsenceBegun": "Cette absence a commencé. Terminez-la en signalant le retour.",
+  "refusalAbsenceClassAssigned": "Un cours a été confié à cette personne entre-temps. Regardez les cours concernés, puis décidez à nouveau.",
+  "refusalAbsenceEarlier": "Choisissez un jour plus tard.",
+  "refusalAbsenceNoHours": "Il n’y a pas d’heures de travail ce jour-là, donc pas de demi-journée. Demandez la journée entière.",
+  "refusalAbsenceNotBegun": "Cette absence n’a pas commencé. Retirez-la plutôt.",
+  "refusalAbsenceNotSaved": "L’absence n’a pas été enregistrée.",
+  "refusalAbsenceOver": "Cette absence est déjà terminée.",
+  "refusalAbsencePast": "Cette période est déjà passée.",
+  "refusalAbsenceSettled": "Cette absence ne peut plus être modifiée ainsi.",
+  "refusalAbsenceShape": "Choisissez un motif et les jours, du premier au dernier.",
+  "refusalAbsenceUnknown": "Cette absence n’existe pas.",
   "refusalAccountingClosed": "Cette connexion n'accepte plus cela : elle a été révoquée, ou elle a déjà envoyé des pièces. Révoquez-la et connectez-vous de nouveau. Rien n'a été enregistré.",
   "refusalAccountingExportProfile": "Ce profil d’export ne peut pas être utilisé : choisissez-en un que l’entreprise conserve, ou demandez au propriétaire de le rétablir.",
   "@refusalAccountingExportProfile": {
@@ -23529,6 +23637,18 @@
   "@reportFieldMeaningAccountHolder": {
     "description": "#966 report guide: meaning of account_holder"
   },
+  "reportFieldMeaningBalanceAmount": "Le solde avec son signe : en dessous de zéro, c’est ce qui reste à payer (facture mensuelle)",
+  "@reportFieldMeaningBalanceAmount": {
+    "description": "Report guide: meaning of balance_amount"
+  },
+  "reportFieldMeaningBalanceNote": "Ce que le solde ne comprend pas tant qu’un document attend sa vérification (facture mensuelle)",
+  "@reportFieldMeaningBalanceNote": {
+    "description": "Report guide: meaning of balance_note"
+  },
+  "reportFieldMeaningBalanceState": "Où en est le solde : réglé, à régler ou non vérifié (facture mensuelle)",
+  "@reportFieldMeaningBalanceState": {
+    "description": "Report guide: meaning of balance_state"
+  },
   "reportFieldMeaningBankAccount": "Le numéro de compte",
   "@reportFieldMeaningBankAccount": {
     "description": "#966 report guide: meaning of bank_account"
@@ -23610,6 +23730,10 @@
   "@reportFieldMeaningDueDate": {
     "description": "#966 report guide: meaning of due_date"
   },
+  "reportFieldMeaningEntitlement": "Les demi-journées utilisées sur celles que le mois comprend (facture mensuelle)",
+  "@reportFieldMeaningEntitlement": {
+    "description": "Report guide: meaning of entitlement"
+  },
   "reportFieldMeaningEscompte": "La mention d'escompte",
   "@reportFieldMeaningEscompte": {
     "description": "#966 report guide: meaning of escompte"
@@ -23631,6 +23755,10 @@
     "description": "#966 report guide: meaning of insurance"
   },
   "reportFieldMeaningInvoiceReference": "La référence de paiement propre à la facture, fixée à son émission",
+  "reportFieldMeaningInvoicedSeparately": "Frais sur une facture à part, avec son numéro ; dans aucun total du mois",
+  "@reportFieldMeaningInvoicedSeparately": {
+    "description": "Report guide: meaning of invoiced_separately"
+  },
   "reportFieldMeaningIssued": "La date d'émission",
   "@reportFieldMeaningIssued": {
     "description": "#966 report guide: meaning of issued"
@@ -23659,6 +23787,14 @@
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
   },
+  "reportFieldMeaningOpenPositions": "Ce qui attend encore une validation, avec son montant (facture mensuelle)",
+  "@reportFieldMeaningOpenPositions": {
+    "description": "Report guide: meaning of open_positions"
+  },
+  "reportFieldMeaningPackages": "Les forfaits de jours achetés dans le mois, chacun avec son montant (facture mensuelle)",
+  "@reportFieldMeaningPackages": {
+    "description": "Report guide: meaning of packages"
+  },
   "reportFieldMeaningPaidSoFar": "Ce qui a déjà été payé, dès qu'un paiement a eu lieu",
   "@reportFieldMeaningPaidSoFar": {
     "description": "#4892 report guide: meaning of paid_so_far"
@@ -23678,6 +23814,10 @@
   "reportFieldMeaningPayments": "Les règlements déjà reçus",
   "@reportFieldMeaningPayments": {
     "description": "#966 report guide: meaning of payments"
+  },
+  "reportFieldMeaningPaymentsCredits": "Chaque paiement et crédit du mois, avec sa date et son montant (facture mensuelle)",
+  "@reportFieldMeaningPaymentsCredits": {
+    "description": "Report guide: meaning of payments_credits"
   },
   "reportFieldMeaningPendingExpensesTotal": "Dépenses encore à valider",
   "@reportFieldMeaningPendingExpensesTotal": {
@@ -23778,6 +23918,14 @@
   "reportFieldMeaningSellerVatId": "Le numéro de TVA du vendeur",
   "@reportFieldMeaningSellerVatId": {
     "description": "#966 report guide: meaning of seller_vat_id"
+  },
+  "reportFieldMeaningServices": "Les services du mois, chacun avec son montant (facture mensuelle)",
+  "@reportFieldMeaningServices": {
+    "description": "Report guide: meaning of services"
+  },
+  "reportFieldMeaningServicesTotal": "Ce que coûtent ensemble les services du mois (facture mensuelle)",
+  "@reportFieldMeaningServicesTotal": {
+    "description": "Report guide: meaning of services_total"
   },
   "reportFieldMeaningSiteAddress": "L'adresse du site du document",
   "@reportFieldMeaningSiteAddress": {

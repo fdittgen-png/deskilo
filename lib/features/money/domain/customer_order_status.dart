@@ -103,6 +103,9 @@ enum OrderEventKind {
   /// Somebody said who carries a delivery, or its tracking code.
   tracked,
   invoiced,
+
+  /// The rest was closed: nothing more is delivered.
+  closed,
   cancelled,
   unknown;
 
@@ -178,7 +181,7 @@ class OrderEvent {
   /// The revision a creation, an amendment or a confirmation is about.
   final int? revision;
 
-  /// Why a cancelled order was cancelled.
+  /// Why a cancelled order was cancelled, or a rest closed.
   final String? reason;
 
   /// The number of the invoice the order became.

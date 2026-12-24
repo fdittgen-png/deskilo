@@ -12,6 +12,7 @@ import '../../../core/failure/app_failure.dart';
 import '../../../core/privacy/recording_privacy.dart';
 import '../../../core/privacy/recording_providers.dart';
 import 'invoice_book_providers.dart';
+import 'invoice_by_id_provider.dart';
 
 /// The invoices as a page shows them: [invoicesProvider]'s own answer, and while the app is being filmed the same
 /// answer with its customers invented. It waits, fails and refreshes exactly as the archive does.
@@ -19,6 +20,13 @@ final shownInvoicesProvider = Provider<AsyncValue<List<Invoice>>>((ref) {
   final read = ref.watch(invoicesProvider);
   return ref.watch(recordingPrivacyProvider) ? read.whenData(_recordingInvoices) : read;
 }, name: 'shownInvoicesProvider');
+
+/// One invoice as its page shows it when the list does not have it: [invoiceByIdProvider]'s own answer, with its customer
+/// invented while the app is being filmed.
+final shownInvoiceByIdProvider = Provider.autoDispose.family<AsyncValue<Invoice?>, String>((ref, invoiceId) {
+  final read = ref.watch(invoiceByIdProvider(invoiceId));
+  return ref.watch(recordingPrivacyProvider) ? read.whenData((i) => i == null ? null : recordingInvoice(i)) : read;
+}, name: 'shownInvoiceByIdProvider');
 
 /// The same invoices for a page that waits for them once, as a search or a tap does.
 final shownInvoicesReadProvider = Provider<Future<List<Invoice>>>((ref) {

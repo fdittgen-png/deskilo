@@ -83,14 +83,14 @@ Invoice _invoice(
 }) => Invoice(
   id: id,
   workspaceId: 'ws-1',
-  memberId: 'kalo',
+  memberId: 'exemple',
   number: 'F-$id',
   issuedAt: DateTime(2026, 11, 30),
   title: '2026-11-30',
   lines: [for (final l in lines) invoiceLineFromSnapshot(l)],
   totalCents: lines.fold(0, (s, l) => s + (l['amount_cents']! as int)),
   currency: 'EUR',
-  memberName: 'SASU KaloA',
+  memberName: 'SASU Exemple',
   memberAddress: '',
   workspaceName: 'Space',
   workspaceAddress: '',
@@ -104,8 +104,8 @@ final _sale = _invoice('1', [_snapshot('l-1', '3', 3600)]);
 
 Receivable _receivable() => Receivable(
   invoiceId: '1',
-  customerId: 'kalo',
-  customerName: 'SASU KaloA',
+  customerId: 'exemple',
+  customerName: 'SASU Exemple',
   number: 'F-1',
   currency: 'EUR',
   totalMinor: 3600,

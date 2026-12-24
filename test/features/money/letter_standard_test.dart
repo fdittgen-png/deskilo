@@ -23,8 +23,8 @@ pw.Font _ttf(String path) =>
 
 Map<String, Object?> _data() => {
       ...sampleReportData(englishL10n),
-      'client_name': 'Guilhem MARTIN',
-      'client_address': 'SASU KaloA\n209 rue Jean Bart\n31670 LABÈGE',
+      'client_name': 'Gaspard MOREAU',
+      'client_address': 'SASU Exemple\n12 rue des Exemples\n34500 BÉZIERS',
       'reminder_level': '1',
       'days_open': '12 days',
       'reminder_date': '2026-09-05',

@@ -77,7 +77,7 @@ class DemoPurchaseDocuments {
     };
     // a bill and a receipt alike keep the text the server writes beside the id, which the vendor figures group by
     final filedUnder = resolved == null ? null : (id: resolved.id, filed: resolved.filed);
-    final detail = demoDraftDetail(id, draft, filedUnder: filedUnder);
+    final detail = demoDraftDetail(id, draft, filedUnder: filedUnder, held: at < 0 ? null : _b.held[at]);
     _refuseTakenReference(detail);
     if (at < 0) {
       _b.held.add(detail);

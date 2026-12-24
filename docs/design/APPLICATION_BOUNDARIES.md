@@ -32,7 +32,6 @@ The direction is the dependency: `a -> b` means files in `a` import `b`. A pair 
 - `calendar -> money`
 - `calendar -> plan`
 - `calendar -> reservations`
-- `calendar -> task_recorder`
 - `calendar -> workspace`
 - `directory -> auth`
 - `directory -> reservations`
@@ -42,7 +41,6 @@ The direction is the dependency: `a -> b` means files in `a` import `b`. A pair 
 - `editor -> workspace`
 - `events -> money`
 - `events -> plan`
-- `events -> task_recorder`
 - `events -> workspace`
 - `help -> auth`
 - `help -> workspace`
@@ -60,7 +58,6 @@ The direction is the dependency: `a -> b` means files in `a` import `b`. A pair 
 - `me -> profile`
 - `me -> reservations`
 - `me -> sessions`
-- `me -> task_recorder`
 - `me -> visits`
 - `me -> workspace`
 - `members -> money`
@@ -90,7 +87,6 @@ The direction is the dependency: `a -> b` means files in `a` import `b`. A pair 
 - `reservations -> money`
 - `reservations -> plan`
 - `reservations -> profile`
-- `reservations -> task_recorder`
 - `reservations -> visits`
 - `reservations -> workspace`
 - `search -> workspace`
@@ -108,7 +104,6 @@ The direction is the dependency: `a -> b` means files in `a` import `b`. A pair 
 - `workspace -> plan`
 - `workspace -> profile`
 - `workspace -> reservations`
-- `workspace -> task_recorder`
 
 Reciprocal:
 
@@ -123,19 +118,19 @@ Reciprocal:
 - `profile <-> reservations`
 - `profile <-> workspace`
 - `reservations <-> workspace`
-- `task_recorder <-> workspace`
 
 ## Strongly connected components (#2495)
 
 Mutual pairs are only the shortest cycles; a component is a set of features that can all reach each other through imports. The architecture is acyclic only when this list is empty.
 
-- `calendar`, `directory`, `events`, `mcp`, `money`, `plan`, `profile`, `reservations`, `task_recorder`, `workspace` — e.g. `calendar -> reservations -> calendar`
+- `calendar`, `directory`, `events`, `mcp`, `money`, `plan`, `profile`, `reservations`, `workspace` — e.g. `calendar -> reservations -> calendar`
 
 ## Hand-written files over 600 lines
 
 The budget line of `test/lint/file_length_test.dart`. A file here is not necessarily wrong; it is where a decomposition would pay, and the budgets there say what each one costs today.
 
 - `lib/core/demo/data/bank_line_ends.dart`
+- `lib/core/demo/data/demo_money.dart`
 - `lib/core/demo/data/demo_session_courses.dart`
 - `lib/core/demo/data/demo_sessions.dart`
 - `lib/core/demo/data/event_repository.dart`

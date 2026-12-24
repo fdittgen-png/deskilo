@@ -134,7 +134,7 @@ class _GalleryState extends State<_Gallery> {
     final customers = RowList(
       rows: [
         customer(
-          'SASU KaloA',
+          'SASU Exemple',
           action: FilledButton.tonal(
             key: const ValueKey('kit-remind'),
             onPressed: () {},

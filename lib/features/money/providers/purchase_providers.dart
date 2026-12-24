@@ -76,6 +76,7 @@ final purchaseExchangeRateProvider = FutureProvider.autoDispose
       (ref, key) => ref
           .watch(purchaseRepositoryProvider)
           .fetchExchangeRate(key.workspaceId, key.purchaseId),
+      name: 'purchaseExchangeRateProvider',
     );
 
 /// The sources an exchange rate may name, in display order.

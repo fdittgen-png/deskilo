@@ -1,0 +1,80 @@
+{
+  "@@locale": "en",
+  "featureMemberAbsencesTitle": "Absences",
+  "@featureMemberAbsencesTitle": {
+    "description": "the name of the feature switch memberAbsences"
+  },
+  "featureMemberAbsencesDesc": "A person asks for time off or reports an urgent absence. The people named in the validation rule decide. Classes and appointments show who is away, and nobody else learns why.",
+  "@featureMemberAbsencesDesc": {
+    "description": "what the feature switch memberAbsences does, on the features page"
+  },
+  "eventTypeMemberAbsence": "Absence of a member",
+  "@eventTypeMemberAbsence": {
+    "description": "validation domain: a member asks to be away"
+  },
+  "eventMemberAbsenceLine": "{person} will be away",
+  "@eventMemberAbsenceLine": {
+    "description": "events feed: who asks to be away; the time stands beside it, never the reason",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalAbsenceAway": "This person is away then. Choose another time or another person.",
+  "@refusalAbsenceAway": {
+    "description": "an absence refused: Away"
+  },
+  "refusalAbsenceClassAssigned": "A class was given to this person in the meantime. Look at the classes concerned, then decide again.",
+  "@refusalAbsenceClassAssigned": {
+    "description": "an absence refused: ClassAssigned"
+  },
+  "refusalAbsenceUnknown": "There is no such absence.",
+  "@refusalAbsenceUnknown": {
+    "description": "an absence refused: Unknown"
+  },
+  "refusalAbsencePast": "This time is already over.",
+  "@refusalAbsencePast": {
+    "description": "an absence refused: Past"
+  },
+  "refusalAbsenceNoHours": "There are no working hours that day, so it has no half. Ask for the whole day.",
+  "@refusalAbsenceNoHours": {
+    "description": "an absence refused: NoHours"
+  },
+  "refusalAbsenceAsked": "More days are already asked for. Wait for the answer first.",
+  "@refusalAbsenceAsked": {
+    "description": "an absence refused: Asked"
+  },
+  "refusalAbsenceBegun": "This absence has begun. End it by returning.",
+  "@refusalAbsenceBegun": {
+    "description": "an absence refused: Begun"
+  },
+  "refusalAbsenceNotBegun": "This absence has not begun. Withdraw it instead.",
+  "@refusalAbsenceNotBegun": {
+    "description": "an absence refused: NotBegun"
+  },
+  "refusalAbsenceOver": "This absence is already over.",
+  "@refusalAbsenceOver": {
+    "description": "an absence refused: Over"
+  },
+  "refusalAbsenceEarlier": "Choose a later day.",
+  "@refusalAbsenceEarlier": {
+    "description": "an absence refused: Earlier"
+  },
+  "refusalAbsenceSettled": "This absence can no longer be changed that way.",
+  "@refusalAbsenceSettled": {
+    "description": "an absence refused: Settled"
+  },
+  "refusalAbsenceShape": "Choose a reason and the days, from the first to the last.",
+  "@refusalAbsenceShape": {
+    "description": "an absence refused: Shape"
+  },
+  "refusalAbsenceNotSaved": "The absence was not saved.",
+  "@refusalAbsenceNotSaved": {
+    "description": "an absence refused for a reason this build does not know"
+  },
+  "erasureStoreAbsences": "Your absences and requests for time away",
+  "@erasureStoreAbsences": {
+    "description": "an erasure preview: the absences of the person, which go"
+  }
+}

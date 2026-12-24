@@ -124,3 +124,12 @@ extension EventPayloadValues on WorkspaceEvent {
   /// #4008 -- this house's welcome decided the join.
   bool get houseWelcomed => payload['by'] == 'house_welcome';
 }
+
+/// What a consumption that awaits validation is of: the service's name and how many.
+extension ServiceChargePayload on WorkspaceEvent {
+  /// The service as the event names it, '' when it does not.
+  String get servedName => payload['name'] as String? ?? '';
+
+  /// How many were served, 0 when the event does not say.
+  int get servedQuantity => (payload['quantity'] as num?)?.toInt() ?? 0;
+}
