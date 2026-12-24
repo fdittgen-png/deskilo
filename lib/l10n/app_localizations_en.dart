@@ -17519,7 +17519,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportFixAgain => 'Enter the details again';
 
   @override
+  String get exportFixClosed =>
+      'The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.';
+
+  @override
   String get exportFixCustomers => 'Open the billing customers';
+
+  @override
+  String exportFixNone(String url, String email) {
+    return 'Nothing you enter in the app changes this. Report it at $url or write to $email.';
+  }
 
   @override
   String get exportFixPaymentMethods => 'Open the payment instructions';

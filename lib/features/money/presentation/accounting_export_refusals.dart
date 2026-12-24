@@ -8,6 +8,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show PostingPart
 import 'package:flutter/material.dart';
 
 import '../../../app/page_opening.dart';
+import '../../../core/failure/problem_report.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/trace/refusal_action.dart';
@@ -114,6 +115,54 @@ RefusalAction? exportWayOut(BuildContext context, ExportFix? fix, {VoidCallback?
   final open = openExportFix(context, fix);
   return open == null ? null : RefusalAction.open(open.label(context.l10n), open.route!);
 }
+
+/// Why an export was refused, as its notice says it: [why], and after it the
+/// reason that no button follows. Either the page of [fix] is closed to this
+/// person, or nothing entered in the app would change it ([forMakers]) and it
+/// is reported. A refusal whose own words leave nothing open stands alone.
+String exportRefusalText(BuildContext context, String why, {required ExportFix? fix, required bool forMakers}) {
+  final l10n = context.l10n;
+  return switch (fix) {
+    null when forMakers => '$why ${l10n.exportFixNone(ProblemReport.issuesUrl, ProblemReport.contact)}',
+    null || ExportFix.again => why,
+    _ => openExportFix(context, fix) == null ? '$why ${l10n.exportFixClosed}' : why,
+  };
+}
+
+/// Whether what stopped [journal] is for the makers of the app to put right:
+/// books that contradict themselves, or a rate or a code its own tables miss.
+bool journalForMakers(GenericJournal? journal) => switch (journal) {
+  JournalBlocked(:final roles, :final documents) => roles.isEmpty && documents.isNotEmpty,
+  JournalWithoutIssuer() || JournalTaxCodesMissing() || JournalContractBroken() => true,
+  JournalOpeningRefused(:final cause) => journalForMakers(cause),
+  JournalSafTRefused(:final gaps, :final standardsAsked) => gaps.any(
+    (g) => switch (g.kind) {
+      SafTGapKind.standardTaxCode || SafTGapKind.taxRate => true,
+      SafTGapKind.standardAccount => !standardsAsked,
+      _ => false,
+    },
+  ),
+  JournalSageRefused(:final blockers) => blockers.any((b) => b.block == SageBlock.taxCode),
+  JournalInterchangeRefused(:final problems) => problems.any(
+    (p) => switch (p.block) {
+      InterchangeBlock.missingRevision ||
+      InterchangeBlock.unbalancedEntry ||
+      InterchangeBlock.unknownDocument => true,
+      _ => false,
+    },
+  ),
+  _ => false,
+};
+
+/// Whether one of the DATEV [problems] is for the makers of the app: a tax key
+/// its table misses, or books that [journalForMakers] says are.
+bool datevForMakers(List<DatevProblem> problems, GenericJournal? posted) => problems.any(
+  (p) => switch (p) {
+    DatevTaxKeyMissing() => true,
+    DatevBooksBlocked() => journalForMakers(posted),
+    _ => false,
+  },
+);
 
 /// The first place of [fixes]: a refusal that names several things leads to
 /// the first one that can be put right.

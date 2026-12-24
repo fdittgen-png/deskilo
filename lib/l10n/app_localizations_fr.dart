@@ -17730,7 +17730,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportFixAgain => 'Saisir à nouveau les informations';
 
   @override
+  String get exportFixClosed =>
+      'La page où cela se saisit vous est fermée : sa fonction est désactivée, ou elle demande un droit que vous n\'avez pas.';
+
+  @override
   String get exportFixCustomers => 'Ouvrir les clients facturés';
+
+  @override
+  String exportFixNone(String url, String email) {
+    return 'Aucune saisie dans l\'application n\'y change rien. Signalez-le sur $url ou écrivez à $email.';
+  }
 
   @override
   String get exportFixPaymentMethods => 'Ouvrir les instructions de paiement';

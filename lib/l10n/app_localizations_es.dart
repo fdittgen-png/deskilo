@@ -17641,7 +17641,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exportFixAgain => 'Introducir de nuevo los datos';
 
   @override
+  String get exportFixClosed =>
+      'La página donde se introduce esto está cerrada para usted: su función está desactivada o requiere un derecho que usted no tiene.';
+
+  @override
   String get exportFixCustomers => 'Abrir los clientes facturados';
+
+  @override
+  String exportFixNone(String url, String email) {
+    return 'Nada de lo que introduzca en la aplicación lo cambia. Comuníquelo en $url o escriba a $email.';
+  }
 
   @override
   String get exportFixPaymentMethods => 'Abrir las instrucciones de pago';

@@ -1387,6 +1387,7 @@ Map<String, _Getter> _part2() => {
   'exportColumnNameIssuedBy': (l) => l.exportColumnNameIssuedBy,
   'exportColumnNamePhone': (l) => l.exportColumnNamePhone,
   'exportColumnNameSignedAmount': (l) => l.exportColumnNameSignedAmount,
+  'exportFixClosed': (l) => l.exportFixClosed,
   'exportFixPaymentMethods': (l) => l.exportFixPaymentMethods,
   'exportFixPurchases': (l) => l.exportFixPurchases,
   'exportSheetNameAssetValuationBatches': (l) => l.exportSheetNameAssetValuationBatches,

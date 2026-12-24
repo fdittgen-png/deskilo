@@ -119,5 +119,7 @@
   "exportFixPurchases": "Abrir las compras",
   "exportFixCustomers": "Abrir los clientes facturados",
   "exportFixPaymentMethods": "Abrir las instrucciones de pago",
-  "exportFixAgain": "Introducir de nuevo los datos"
+  "exportFixAgain": "Introducir de nuevo los datos",
+  "exportFixClosed": "La página donde se introduce esto está cerrada para usted: su función está desactivada o requiere un derecho que usted no tiene.",
+  "exportFixNone": "Nada de lo que introduzca en la aplicación lo cambia. Comuníquelo en {url} o escriba a {email}."
 }

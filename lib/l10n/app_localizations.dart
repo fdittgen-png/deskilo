@@ -27043,11 +27043,23 @@ abstract class AppLocalizations {
   /// **'Enter the details again'**
   String get exportFixAgain;
 
+  /// Follows the reason of a refused accounting export when the page that would put it right does not open for the reader, so that no button is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.'**
+  String get exportFixClosed;
+
   /// Button of a refused accounting export: opens the billing customers.
   ///
   /// In en, this message translates to:
   /// **'Open the billing customers'**
   String get exportFixCustomers;
+
+  /// Follows the reason of a refused accounting export that only the makers of the app can put right, so that no button is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing you enter in the app changes this. Report it at {url} or write to {email}.'**
+  String exportFixNone(String url, String email);
 
   /// Button of a refused accounting export: opens the payment instructions, where the bank account is entered.
   ///

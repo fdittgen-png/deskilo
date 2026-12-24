@@ -13578,6 +13578,7 @@ const Set<String> uiLabelKeys = {
   'exportColumnNameX',
   'exportColumnNameY',
   'exportFixAgain',
+  'exportFixClosed',
   'exportFixCustomers',
   'exportFixPaymentMethods',
   'exportFixPurchases',

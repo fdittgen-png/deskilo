@@ -597,5 +597,21 @@
   "exportFixAgain": "Enter the details again",
   "@exportFixAgain": {
     "description": "Button of a refused accounting export: asks the questions of the export again."
+  },
+  "exportFixClosed": "The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.",
+  "@exportFixClosed": {
+    "description": "Follows the reason of a refused accounting export when the page that would put it right does not open for the reader, so that no button is shown."
+  },
+  "exportFixNone": "Nothing you enter in the app changes this. Report it at {url} or write to {email}.",
+  "@exportFixNone": {
+    "description": "Follows the reason of a refused accounting export that only the makers of the app can put right, so that no button is shown.",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      },
+      "email": {
+        "type": "String"
+      }
+    }
   }
 }

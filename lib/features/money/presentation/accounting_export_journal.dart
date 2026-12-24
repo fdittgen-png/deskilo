@@ -33,7 +33,8 @@ export '../application/generic_journal_export.dart'
 
 /// #3884 -- whether [read] says the books hold entries (or chart accounts)
 /// this build cannot read; if so the person is told how many and nothing is
-/// exported. For the exports that take the books as they are read (DATEV).
+/// exported. For the exports that take the books as they are read (DATEV). No
+/// button: only a newer app reads those entries, and the sentence asks for it.
 bool refuseUnreadableBooks(BuildContext context, GenericJournal? read) {
   if (read is! JournalUnreadable) return false;
   if (context.mounted) {
@@ -63,14 +64,11 @@ Future<void> exportGenericJournal(
   );
   if (!read || !context.mounted) return;
   final l10n = context.l10n;
+  final fix = exportFixOf(journal, parties: parties, asked: again != null);
   void refuse(String why) => AppSnack.error(
     context,
-    why,
-    wayOut: exportWayOut(
-      context,
-      exportFixOf(journal, parties: parties, asked: again != null),
-      again: again,
-    ),
+    exportRefusalText(context, why, fix: fix, forMakers: journalForMakers(journal)),
+    wayOut: exportWayOut(context, fix, again: again),
   );
   switch (journal) {
     case JournalFile(:final content):

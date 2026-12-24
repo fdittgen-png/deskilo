@@ -189,6 +189,28 @@ final _journals = <(String, GenericJournal, String?, String?)>[
   ('no MWST code', const JournalTaxCodesMissing(['tax:standard']), null, null),
 ];
 
+/// Why no button follows, for a refusal that nothing entered in the app changes.
+const _forMakers = 'Nothing you enter in the app changes this. Report it at';
+
+/// Why no button follows, where the page is closed to the reader.
+const _closed = 'The page where this is entered is closed to you';
+
+/// The refusals of [_journals] for the makers of the app. Every other one
+/// without a button says all there is: another currency than the file takes, a
+/// text too long for it, a newer app, a number the member's own record holds.
+const _reported = {
+  'documents that could not be booked',
+  'no address of the business',
+  'SAF-T standard account of the reference',
+  'SAF-T standardTaxCode',
+  'SAF-T taxRate',
+  'Sage taxCode',
+  'journal file missingRevision',
+  'journal file unbalancedEntry',
+  'journal file unknownDocument',
+  'no MWST code',
+};
+
 /// Every DATEV problem, and the place that puts it right.
 final _datev = <(DatevProblem, ExportFix?)>[
   (const DatevConsultantNumber('1'), ExportFix.again),
@@ -376,6 +398,8 @@ void main() {
     testWidgets('$name: ${place == null ? 'no button' : 'the button leads to $place'}', (tester) async {
       await _pump(tester, (context) => _refuse(context, journal));
       expect(_labelShown(tester), label);
+      expect(find.textContaining(_forMakers), _reported.contains(name) ? findsOneWidget : findsNothing);
+      expect(find.textContaining(_closed), findsNothing);
       if (place == null) return;
       // it waits for the person
       await tester.pump(const Duration(minutes: 1));
@@ -384,6 +408,21 @@ void main() {
       expect(find.text(place == _again ? _again : 'at $place'), findsOneWidget);
     });
   }
+
+  test('every refusal for the makers of the app is one without a button', () {
+    final without = {for (final (name, _, _, place) in _journals) if (place == null) name};
+    expect(_reported.difference(without), isEmpty);
+  });
+
+  test('a DATEV tax key the app misses, and books it could not post, are for its makers', () {
+    for (final (problem, _) in _datev) {
+      expect(datevForMakers([problem], const JournalNeedsRates(['BILL-1 (USD)'])), problem is DatevTaxKeyMissing, reason: '${problem.runtimeType}');
+    }
+    expect(
+      datevForMakers(const [DatevBooksBlocked(['BILL-1'])], const JournalBlocked([], documents: ['BILL-1'])),
+      isTrue,
+    );
+  });
 
   test('every DATEV problem leads to its place, or nowhere', () {
     for (final (problem, fix) in _datev) {
@@ -419,6 +458,7 @@ void main() {
       owner: false,
     );
     expect(find.textContaining('BILL-1 (USD)'), findsOneWidget);
+    expect(find.textContaining(_closed), findsOneWidget, reason: 'why there is no button');
     expect(_labelShown(tester), isNull);
   });
 
