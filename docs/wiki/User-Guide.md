@@ -5575,6 +5575,42 @@ A customer's client record keeps notes about them for one purpose, and the conse
 - The record administrator can **Export the record for the client**, for example when the client asks for it. Say why: the reason is kept, and the client can read it in the export of their own data. The file (JSON) holds the records, every version of the notes, the consents and the assignments. It leaves out, and says so, whether the business has to keep a record longer and who read it. Every export stands in the list of who read.
 - A file that was exported, printed or passed on lies outside DesKilo: what is changed or removed here later does not change those copies.
 
+<!-- anchor: user.members.client-record-disposal -->
+### Dispose of client records
+
+**Audience:** Administrator · Owner
+
+The page is there for whoever administers the client records, while the client records are on. The line "Client records that have reached the end of their policy" stands on the members' page and on the privacy desk.
+
+A record that has reached the end of its retention policy is **due**. The page lists what is due today, by the day of the business: whose record it is, its kind, when it was created, under which policy and version it is kept, what will be done with it and since when it is due. It never shows what a record says. When somebody's membership was erased, the records about them are due as well.
+
+**What each action does**
+
+- **Made anonymous:** the content and the link to the client are removed. What stays of a record made anonymous is its kind, the policy it was kept under and the day the record was created.
+- **Erased:** the record is removed with everything in it.
+- **Archived:** the record stays and can be read, and no longer changes.
+
+Making anonymous and erasing cannot be taken back.
+
+**Steps**
+
+1. Open the page. Nothing is chosen beforehand.
+2. Tick the records, or choose all that are shown and can go.
+3. Tap the button. The question says for each action how many records it concerns. Confirm.
+4. Read what became of each record: done, left as it is with the reason, or failed. Every record is judged again at that moment: one that changed since, is held or is no longer due stays as it is.
+
+If the answer does not arrive, the page says that it does not know the outcome. Ask again: it is the same disposal and nothing is done twice.
+
+**Good to know**
+
+- Nothing is disposed of by itself. A disposal always starts with a person on this page.
+- Choose a later day to see what will be due by then. That view only looks ahead; nothing can be disposed of from it.
+- A record kept by a **hold** is shown and says so. It cannot be chosen and stays as long as the hold does.
+- **To review** lists the records no policy disposes of, each with its reason: it names no policy, its policy is retired, not in force yet, was changed since, or sets no period.
+- What stays after a disposal: the consents, the list of who opened a record, and the entry that the disposal was done.
+- What is not covered: copies outside DesKilo, such as exported files and printouts, and backups until they run out.
+- The business sets its periods and answers for them. DesKilo suggests none.
+
 <!-- anchor: user.sessions.roster -->
 ### Roster
 

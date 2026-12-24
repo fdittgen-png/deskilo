@@ -1027,6 +1027,42 @@ La scheda di un cliente conserva note su di lui per una finalità, e i consensi 
 - L’amministratore delle schede può toccare **Esporta la scheda per il cliente**, per esempio quando il cliente la chiede. Indichi il motivo: è conservato, e il cliente può leggerlo nell’esportazione dei propri dati. Il file (JSON) contiene le schede, ogni versione delle note, i consensi e le assegnazioni. Lascia fuori, e lo dice, se l’azienda deve conservare una scheda più a lungo e chi l’ha letta. Ogni esportazione sta nell’elenco di chi ha letto.
 - Un file esportato, stampato o consegnato si trova fuori da DesKilo: ciò che qui viene poi cambiato o rimosso non cambia quelle copie.
 
+<!-- anchor: user.members.client-record-disposal -->
+### Eliminare schede clienti
+
+**Destinatari:** Amministratore · Proprietario
+
+La pagina è per chi amministra le schede dei clienti, finché sono attive. La riga «Schede arrivate al termine della loro politica» si trova nella pagina dei membri e nella pagina della privacy.
+
+Una scheda arrivata al termine della sua politica di conservazione è **scaduta**. La pagina elenca ciò che è scaduto oggi, secondo il giorno dell’attività: di chi è la scheda, il suo tipo, quando è stata creata, con quale politica e versione è conservata, che cosa ne sarà fatto e da quando è scaduta. Non mostra mai che cosa dice una scheda. Quando un’iscrizione è stata cancellata, sono scadute anche le schede su quella persona.
+
+**Che cosa fa ogni azione**
+
+- **Resa anonima:** il contenuto e il legame con il cliente vengono tolti. Di una scheda resa anonima restano il suo tipo, la politica con cui era conservata e il giorno in cui è stata creata.
+- **Cancellata:** la scheda viene tolta con tutto ciò che contiene.
+- **Archiviata:** la scheda resta e si può leggere, e non cambia più.
+
+Rendere anonimo e cancellare non si possono annullare.
+
+**Passaggi**
+
+1. Aprire la pagina. Nulla è scelto in anticipo.
+2. Spuntare le schede, o scegliere tutte quelle mostrate che possono andare.
+3. Toccare il pulsante. La domanda dice per ogni azione quante schede sono. Confermare.
+4. Leggere che cosa è stato di ogni scheda: fatto, lasciata com’è con il motivo, o non riuscito. Ogni scheda viene esaminata di nuovo in quel momento: quella cambiata nel frattempo, bloccata o non più scaduta resta com’è.
+
+Se la risposta non arriva, la pagina dice che non conosce l’esito. Chiedere di nuovo: è la stessa eliminazione e nulla avviene due volte.
+
+**Da sapere**
+
+- Nulla si elimina da solo. Un’eliminazione comincia sempre con una persona su questa pagina.
+- Un giorno successivo mostra ciò che sarà scaduto entro allora. Quella vista guarda solo avanti; da lì non si può eliminare nulla.
+- Una scheda tenuta da un **blocco** è mostrata e lo dice. Non si può scegliere e resta finché dura il blocco.
+- **Da rivedere** elenca le schede che nessuna politica elimina, ognuna con il suo motivo: non nomina una politica, la sua politica è ritirata, non ancora in vigore, è cambiata nel frattempo o non fissa alcun termine.
+- Che cosa resta dopo un’eliminazione: i consensi, l’elenco di chi ha aperto una scheda e la nota che l’eliminazione è avvenuta.
+- Che cosa non è compreso: le copie fuori da DesKilo, come i file esportati e le stampe, e i backup finché non scadono.
+- L’attività fissa i suoi termini e ne risponde. DesKilo non ne propone.
+
 <!-- anchor: user.sessions.roster -->
 ### Elenco presenze
 

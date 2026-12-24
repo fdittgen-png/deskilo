@@ -256,6 +256,7 @@
   "user.sessions.notices": "Avvisi che ricevo",
   "user.sessions.appointments": "Prenota un appuntamento",
   "user.members.client-records": "Tenere la scheda di un cliente",
+  "user.members.client-record-disposal": "Eliminare schede clienti",
   "user.sessions.roster": "Elenco presenze",
   "user.sessions.reserve-room": "Prenotare una sala",
   "user.sessions.room-hire": "Noleggiare una sala per i propri clienti",

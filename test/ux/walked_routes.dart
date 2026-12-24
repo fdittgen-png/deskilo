@@ -287,6 +287,7 @@ const List<DeskWalkPage> deskWalkMorePages = [
   // the studio's customers, walked as the appointment page is: the walk's workspace keeps no classes, so it lands where
   // the router sends it
   ('/sessions/customers', PageKind.task, 'sessions', 'customers'),
+  ('/members/client-records/disposal', PageKind.task, 'people', 'record-disposal'),
 ];
 
 /// Every page the walk renders.
