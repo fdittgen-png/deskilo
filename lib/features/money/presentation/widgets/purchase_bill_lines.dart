@@ -113,6 +113,14 @@ class BillLineEntry {
     if (share.text == _shareGiven) share.text = _shareGiven = _plain(preset.deductiblePct);
   }
 
+  /// Starts at what a line already booked says, with the VAT [taxCents] of its paper; nothing of it was typed.
+  void start({required int grossCents, required double? percent, required int? taxCents, required double sharePct}) {
+    propose(cents: grossCents);
+    this.percent = percent;
+    share.text = _shareGiven = _plain(sharePct);
+    _keepPrinted(grossCents, percent == 0 ? null : taxCents);
+  }
+
   /// Takes the line [l] of the order.
   void fill(PurchaseLineDraft l) {
     propose(cents: l.grossCents, text: l.description);

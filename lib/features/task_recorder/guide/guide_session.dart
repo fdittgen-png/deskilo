@@ -27,7 +27,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../app/route_classes.dart' show isPersonalLayer;
 import '../../../core/help/help_arbiter.dart';
 import '../../../core/observe/task_observer.dart';
-import '../application/recorder_controller.dart' show RecorderScope;
+import '../application/app_recorder.dart' show RecorderScope;
 import '../providers/recorder_providers.dart';
 import 'app_guides.dart';
 import 'guide_replay.dart';

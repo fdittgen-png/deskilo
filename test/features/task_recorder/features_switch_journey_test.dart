@@ -8,7 +8,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
-import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
+import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';

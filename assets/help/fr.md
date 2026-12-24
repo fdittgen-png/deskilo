@@ -2858,7 +2858,7 @@ Vous avez le papier du fournisseur devant vous et vous voulez enregistrer ce qu'
 **Bon à savoir**
 
 - **Ce que l'application propose.** Le taux de TVA, la part déductible et l'usage viennent de la commande, de l'article, de la dernière facture de ce fournisseur ou de la catégorie. Ce que vous choisissez vous-même reste, même si vous changez ensuite autre chose. Pour un fournisseur à l'étranger, seule la commande ou une facture précédente propose un taux ; sinon, choisissez-le vous-même.
-- **Ce qui est déduit.** La phrase sous une ligne donne son taux, sa TVA et la part de cette TVA qui est déductible. Une facture dont une ligne n'a pas de taux de TVA ne déduit rien tant que sa TVA n'est pas indiquée.
+- **Ce qui est déduit.** La phrase sous une ligne donne son taux, sa TVA et la part de cette TVA qui est déductible. Une facture dont une ligne n'a pas de taux de TVA ne déduit rien tant que sa TVA n'est pas indiquée : voir [Les factures absentes de la déclaration de TVA](help:user.money.vat.left-out).
 - **Plus de détails sur cette ligne** contient aussi **Dont taxe**, pour un papier qui diffère d'un centime, la **Description**, l'**Article acheté** avec sa quantité et son unité, et **Où imputer le coût**. Les deux derniers sont là quand l'entreprise s'en sert.
 - **La commande.** Les montants partent de ce que la marchandise acceptée laisse à facturer, factures précédentes déduites ; tant que rien n'est accepté, du total de la commande. Corrigez-les d'après le papier. Les lignes que vous aviez saisies restent à côté de celles de la commande : supprimez ce qui serait compté deux fois. Sous **Comparaison avec la commande**, une ligne qui facture plus que l'accepté propose **Reprendre la quantité acceptée**.
 - **L'échéance** est calculée d'après la date de la facture et le délai de paiement du fournisseur, sinon le délai habituel de l'entreprise. Un jour que vous saisissez vous-même reste.
@@ -3120,6 +3120,8 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 10. Un décaissement qui a remboursé un avoir : touchez le mouvement, choisissez l'avoir sous **Remboursements d'avoirs** et touchez le bouton qui nomme le montant. Un avoir remboursé en plusieurs parts figure une fois pour chaque part : chaque mouvement rembourse une part, et DesKilo montre ce qui reste à rembourser.
 11. Un virement entre vos propres comptes : touchez le mouvement qui a quitté un compte. **Un virement entre vos propres comptes ?** propose les mouvements de vos autres comptes du même montant dans les jours de la fenêtre de rapprochement, les virements de la banque d'abord, le premier choisi. Touchez **Les apparier**, ou **Décider autrement** pour passer aux autres choix.
 12. De l'argent revenu : touchez le mouvement entrant. **Un paiement revenu ?** propose les paiements sortis du même compte du même montant, le jour le plus proche d'abord, et vient en premier quand le libellé de la banque indique un prélèvement retourné. Remplissez **Pourquoi il est revenu** et touchez **Confirmer le retour**, ou **Décider autrement** pour passer aux autres choix.
+13. Argent reçu qu'un fournisseur vous rembourse : touchez le mouvement. **Un fournisseur vous rembourse ?** liste ce que vos fournisseurs doivent encore à la suite de leurs avoirs, ceux du payeur d'abord, chacun avec son montant : *Remboursement de Fibre Nord, avoir GS-7*. Touchez celui qui est remboursé et le mouvement est rapproché, ou **Décider autrement** pour passer aux autres choix. Dans une fenêtre large, les mêmes avoirs figurent à côté du mouvement, au-dessus des factures.
+14. Argent sorti pour une facture qui ne peut pas encore être payée : touchez le mouvement. DesKilo nomme la facture de ce fournisseur pour le même montant et dit pourquoi elle attend, par exemple *FN-9, 49,90 €, est bloquée : elle diffère des marchandises acceptées*. Touchez **Ouvrir la facture** pour la lire. Débloquez-la, approuvez-la ou complétez-la dans [Achats](app:/money/purchases), puis confirmez le paiement ici. **Saisir la facture du fournisseur** sert pour une facture que vous n'avez pas encore saisie.
 
 **Bon à savoir**
 
@@ -3141,6 +3143,7 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 - Une facture ou un remboursement dont le numéro figure dans le libellé de la banque est déjà choisi à l'ouverture du mouvement : vérifiez le montant avant de confirmer. Si seul le montant correspond, la mention **Proposé** l'indique et le choix vous revient.
 - Le mouvement d'un remboursement n'enregistre rien de nouveau non plus : le remboursement est déjà enregistré sur l'avoir, et lui-même, ou l'une de ses parts, doit être confirmé pour ce montant. L'annulation rouvre le mouvement avec une raison ; le remboursement reste.
 - Payer une facture ou annuler ce paiement demande **Enregistrer les paiements aux membres** ; rapprocher l'argent reçu ou enregistrer le paiement d'un client demande **Émettre les factures et rapprocher les paiements**.
+- Le remboursement d'un fournisseur prend le plus petit des deux montants : ce qui reste du mouvement ou ce qui reste de l'avoir. Un mouvement plus grand reste ouvert avec le reste, pour un autre avoir du même fournisseur. Aucune charge ni TVA n'est comptabilisée : l'avoir l'a déjà fait. Pour revenir en arrière, touchez le mouvement, puis **Annuler le remboursement** si une partie est encore ouverte, et dites pourquoi : le fournisseur doit de nouveau le montant. Dans une période comptable clôturée, ni l'un ni l'autre n'est possible. Les deux demandent **Enregistrer les paiements aux membres**.
 
 ### Catalogue des abonnements et carnets
 
@@ -7402,6 +7405,7 @@ Vous voulez la TVA d'une période calculée à partir de vos factures et de vos 
 
 **Bon à savoir**
 
+- **Des factures peuvent manquer dans une déclaration.** Elle nomme chacune d'elles, et l'application vous interroge avant le dépôt : voir [Les factures absentes de la déclaration de TVA](help:user.money.vat.left-out).
 - Elle n'existe que sous le régime des assujettis à la TVA. La note en haut indique quand la TVA de la période devient exigible.
 - Le serveur calcule les montants, à partir des factures, des encaissements enregistrés un à un et de l'exigibilité de chaque facture. Chaque taux est ventilé par catégorie : taux normal, autoliquidation, exonération et taux zéro restent séparés. Les factures de regroupement sont écartées ; leur paiement compte pour les factures qu'elles regroupent.
 - Une déclaration passe de **Brouillon** à **Préparée** puis **Déposée**. La préparer à nouveau remplace les montants ; une fois déposée, plus rien ne la modifie. Si une facture ou un encaissement de la période a changé depuis la préparation, l'application refuse de la marquer déposée tant qu'elle n'a pas été préparée à nouveau.
@@ -7414,6 +7418,33 @@ Vous voulez la TVA d'une période calculée à partir de vos factures et de vos 
 - C'est une aide au dépôt, pas un conseil fiscal. Vérifiez-la avec votre comptabilité avant de la déposer.
 
 **Voir aussi:** [Exigibilité de la TVA](help:user.money.vat.due) · [Exports comptables](help:user.invoicing.accounting-export)
+
+### Les factures absentes de la déclaration de TVA
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez que chaque facture fournisseur approuvée compte dans la déclaration de TVA. DesKilo laisse une facture de côté tant que sa TVA n'est pas certaine, vous la nomme et vous permet d'indiquer ce qui manque.
+
+**Étapes**
+
+1. Ouvrez [Déclaration de TVA](app:/vat-declarations) et touchez **Ouvrir la déclaration**. Au-dessus des cases, vous lisez par exemple : « 1 facture n'est pas dans cette déclaration : TVA 444,00 € ». Chaque facture suit, avec son fournisseur, son numéro et la raison.
+2. Touchez **Indiquer la TVA déductible** à côté de la facture.
+3. Vérifiez pour chaque ligne le taux de TVA, la TVA et la **Part déductible (%)**, et activez **Prestation achetée** si la ligne en est une. Si la facture n'a pas de date, saisissez la **Date figurant sur le document**.
+4. Touchez **Enregistrer**. La facture quitte la liste.
+5. Si la déclaration était déjà préparée, touchez de nouveau **Préparer**, pour que ses montants comprennent la facture.
+
+**Bon à savoir**
+
+- **Pourquoi une facture est laissée de côté.** Elle porte de la TVA, mais quelque chose manque ou ne va pas : « Aucun taux de TVA n'est indiqué. », « La part déductible n'est pas indiquée. » ou « La TVA ne correspond pas à son taux. » Cela se répare ici. Si le taux de change manque, ou si la déduction de la TVA est désactivée pour l'entreprise, indiquer la TVA n'y change rien et aucun bouton n'est proposé.
+- **Une facture sans date est comptée**, au jour de son approbation. Elle est nommée à part, pour que vous puissiez saisir la date du papier.
+- **Où la trouver encore.** **Indiquer la TVA déductible** se trouve aussi sur la page de la facture et dans **Achats**. Dans le tableau d'un grand écran, la facture porte un signe à côté de son fournisseur, et le bouton est dans sa ligne. La liste des factures absentes apparaît aussi sous [La période est-elle juste ?](help:user.money.accounting.period-check) une fois la période vérifiée.
+- **Qui peut le faire.** Toute personne qui a le droit **Approuver les dépenses**. Les autres lisent ce qui manque et qui peut l'indiquer. Si vous avez soumis la facture vous-même, une autre personne ayant ce droit indique sa TVA ; l'application dit qui le peut.
+- **Ce qui est payé et dû ne change pas.** Seule la TVA est indiquée. Le montant de la facture reste le même.
+- **Avant le dépôt, l'application demande confirmation.** Tant qu'une facture manque, ou que la liste n'a pas pu être lue, **Marquer comme déposée**, le fichier de dépôt et **Déposer via MTD** posent d'abord la question. **Annuler** ne dépose rien. **Déclarer quand même** continue sans les factures absentes.
+- **Une facture d'une période déjà déposée** reste dans la liste des déclarations suivantes jusqu'à ce que sa TVA soit indiquée. La prochaine déclaration que vous préparez la reprend alors comme correction.
+- Une entreprise qui ne facture pas de TVA n'en déduit pas : ses factures ne demandent rien.
+
+**Voir aussi:** [Préparer la déclaration de TVA](help:user.money.vat.declaration) · [Remplir une facture fournisseur](help:user.money.purchases.bill-form)
 
 ### La plateforme de facturation électronique
 
@@ -11029,7 +11060,7 @@ Un document est une page faite de **bandes**. L'*en-tête* porte votre papier à
 | Bibliothèque d'images | Un logo, un tampon ou une signature réutilisés dans plusieurs conceptions | Vous avez un logo |
 | Échange de conceptions | Une conception écrite dans un fichier puis relue | Une personne ou un outil extérieur à l'app la modifie |
 
-Deux faits vous évitent les surprises. La norme de courrier imprime le destinataire dans la fenêtre à droite pour un espace français et à gauche pour un espace allemand, sauf si vous la modifiez. Et une conception qui ne s'affiche pas ne bloque jamais un document : la mise en page intégrée prend le relais.
+Deux faits vous évitent les surprises. La norme de courrier imprime le destinataire dans la fenêtre à droite pour un espace français et à gauche pour un espace allemand, sauf si vous la modifiez. Et une conception qui ne s'affiche pas ne bloque jamais un document : la mise en page intégrée prend le relais. Si c'était votre propre mise en page, l'application vous le dit ; le journal de l'écran [Développeur](app:/developer) donne la raison et l'endroit dans la mise en page.
 
 > **Attention** Les termes d'une conception ne sont pas un conseil juridique. L'apparence et la traduction ne suffisent pas à établir la conformité légale ni à satisfaire une obligation de facturation électronique. Ce qu'une facture doit mentionner se décide sous [Votre identité légale](help:user.money.legal.identity), et se confirme avec votre expert-comptable.
 

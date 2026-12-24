@@ -29,6 +29,7 @@ import '../l10n/app_localizations.dart';
 import 'active_tax_reference.dart';
 import 'boot_splash.dart';
 import 'closed_page_notice.dart';
+import 'design_fallback_notice.dart';
 import 'notification_tap_routing.dart';
 import 'open_pages.dart';
 import 'page_frame.dart';
@@ -146,7 +147,7 @@ class DeskiloApp extends ConsumerWidget {
             child: LayerChrome(
               router: router,
               animations: animations,
-              child: ClosedPageNoticeHost(router: router, child: PdfGlyphGapNoticeHost(router: router, child: BootSplash(child: SystemInsetsGuard(child: RoutedBuilder(
+              child: ClosedPageNoticeHost(router: router, child: PdfGlyphGapNoticeHost(router: router, child: DesignFallbackNoticeHost(router: router, child: BootSplash(child: SystemInsetsGuard(child: RoutedBuilder(
                 router: router,
                 builder: (context, path) => Consumer(
                   builder: (context, ref, _) {
@@ -200,7 +201,7 @@ class DeskiloApp extends ConsumerWidget {
                     );
                   },
                 ),
-              ))))),
+              )))))),
             ),
             ),
           ),

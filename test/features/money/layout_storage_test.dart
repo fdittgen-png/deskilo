@@ -67,7 +67,7 @@ void main() {
       'withReminder': before.withReminder(1, const ReportBands(footer: 'f')),
       'forLocale(unknown)': before.forLocale('xx'),
       'forLocale(fr)': before
-          .withTranslation('fr', const InvoicePdfTemplate(header: 'fr'))
+          .withTranslation('fr', const InvoicePdfTemplate(extraDocs: {'agreement': ReportBands(header: 'fr')}))
           .forLocale('fr'),
     };
     for (final entry in rebuilt.entries) {
@@ -89,5 +89,19 @@ void main() {
     expect(seen.layoutFor('statement'), 'base-statement');
     expect(fr.forLocale('').layoutFor('invoice'), 'base-invoice',
         reason: 'no language → the base');
+  });
+
+  test('a language\'s own bands print, whatever the base language has as a layout', () {
+    const own = ReportBands(body: 'eigene');
+    final all = InvoicePdfTemplate(layouts: {for (final kind in reportKinds(reminderLevels: 2)) kind.id: 'base-${kind.id}'});
+    for (final kind in reportKinds(reminderLevels: 2)) {
+      final seen = all.withTranslation('de', withBands(InvoicePdfTemplate.empty, kind, own)).forLocale('de');
+      expect(seen.layoutFor(kind.id), isNull, reason: '${kind.id}: its own bands print');
+      expect(bandsOf(seen, kind).body, 'eigene');
+      expect(seen.layouts, hasLength(all.layouts.length - 1), reason: 'no other kind loses its layout');
+      final both = all.withTranslation('de',
+          withLayout(withBands(InvoicePdfTemplate.empty, kind, own), kind, 'de')).forLocale('de');
+      expect(both.layoutFor(kind.id), 'de', reason: 'a layout in the same language still wins');
+    }
   });
 }

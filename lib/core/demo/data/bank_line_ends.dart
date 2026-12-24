@@ -19,10 +19,11 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/money/domain/bank/bank_records.dart';
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
+import 'bank_supplier_refunds.dart' show DemoBankSupplierMoney;
 import 'bank_unmatch_in.dart';
+import 'demo_bank_domain.dart';
 import 'demo_money.dart';
 import 'money/demo_payment_apply.dart' show demoAllOrNone, demoStillDue;
 import 'purchase_repository.dart';
@@ -61,7 +62,7 @@ abstract interface class DemoBankBillSources {
 }
 
 /// [DemoBankBills] over a Demo space's own purchases.
-class DemoPurchaseBankBills implements DemoBankBills, DemoBankBillSources {
+class DemoPurchaseBankBills implements DemoBankBills, DemoBankBillSources, DemoBankSupplierMoney {
   const DemoPurchaseBankBills(this._purchases, this._workspaceId);
 
   final FakePurchaseRepository _purchases;
@@ -133,6 +134,45 @@ class DemoPurchaseBankBills implements DemoBankBills, DemoBankBillSources {
   @override
   String? purchaseOf(String obligationId) =>
       _purchases.payables.where((r) => r.obligation.id == obligationId).firstOrNull?.obligation.purchaseId;
+
+  @override
+  List<SupplierCredit> credits() => _purchases.supplierCredits;
+
+  @override
+  List<WaitingBill> waitingBills(String currency) => [
+    for (final row in _purchases.payables)
+      if (row.obligation case final o
+          when o.creditorKind == CreditorKind.supplier && o.state == ObligationState.held && o.currency == currency)
+        if (!_purchases.sourceLines.containsKey(row.purchase.id))
+          WaitingBill(
+            purchaseId: row.purchase.id,
+            supplier: o.creditorName ?? '',
+            reference: row.purchase.reference,
+            amountCents: o.remainingCents,
+            state: WaitingBillState.held,
+            holdReason: o.hold.reason,
+          ),
+    for (final d in _purchases.held)
+      if (d.summary case final s
+          when s.kind == PurchaseKind.bill &&
+              (s.state == PurchaseState.draft || s.state == PurchaseState.pending) &&
+              (s.currency.isEmpty ? _purchases.functionalCurrency : s.currency) == currency &&
+              !_purchases.sourceLines.containsKey(s.id))
+        WaitingBill(
+          purchaseId: s.id,
+          supplier: d.supplierName ?? '',
+          reference: s.reference,
+          amountCents: d.grossCents,
+          state: s.state == PurchaseState.draft ? WaitingBillState.draft : WaitingBillState.pending,
+        ),
+  ];
+
+  @override
+  void refund(String lineId, String creditId, int cents) =>
+      _purchases.refunds.add((creditId: creditId, lineId: lineId, amountCents: cents));
+
+  @override
+  void takeBack(String lineId) => _purchases.refunds.removeWhere((r) => r.lineId == lineId);
 
   @override
   String? sourceLineOf(String purchaseId) => _purchases.sourceLines[purchaseId];

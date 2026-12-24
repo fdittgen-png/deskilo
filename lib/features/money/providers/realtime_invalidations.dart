@@ -4,6 +4,7 @@
 // lib/app/realtime_invalidations.dart.
 import '../../../core/realtime/invalidation_map.dart' show kResyncSignal;
 import '../../../core/realtime/invalidation_registry.dart';
+import 'bank_statement_providers.dart';
 import 'billing_customer_providers.dart';
 import 'customer_order_providers.dart';
 import 'customer_quote_providers.dart';
@@ -18,6 +19,7 @@ import 'supplier_balance_provider.dart';
 import 'supplier_item_terms_provider.dart';
 import 'supplier_providers.dart';
 import 'use_catalogue_providers.dart';
+import 'vat_declaration_providers.dart';
 
 final moneyInvalidations = [
   // Membership/feature changes and the existing resume resync clear both
@@ -27,6 +29,12 @@ final moneyInvalidations = [
     purchaseApprovalDetailProvider,
     // somebody who joins, leaves or gets a right changes who decides
     purchaseDecisionProvider,
+  ]),
+  // the VAT of a bill, stated afterwards: what the VAT return and the check of a period show
+  InvalidationContribution(const ['purchase_documents'], [
+    vatLeftOutProvider,
+    vatDeclarationsProvider,
+    vatReturnBoxesProvider,
   ]),
   InvalidationContribution(
     const ['ledger_entries', 'payment_intents', 'quota_extensions'],
@@ -82,6 +90,11 @@ final moneyInvalidations = [
       supplierPayablesPageProvider,
       purchaseExchangeRateProvider,
     ],
+  ),
+  // Money a supplier paid back changes what the credit note still has.
+  InvalidationContribution(
+    const ['purchase_supplier_refunds'],
+    [bankWorkListProvider, purchasesProvider, purchaseDetailProvider, supplierBalancesProvider],
   ),
   InvalidationContribution(
     const ['purchase_documents', 'purchase_orders'],

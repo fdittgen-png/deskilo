@@ -1568,8 +1568,11 @@
   "bankMatchPick": "La fattura che questo pagamento salda",
   "bankMatchTitle": "Abbinare {amount}",
   "bankNoticeMap": "Assegnare i suoi movimenti",
+  "bankOutBillDraft": "{number}, {amount}, è ancora una bozza",
   "bankOutBillDue": "scade il {day}",
+  "bankOutBillHeld": "{number}, {amount}, è bloccata: {reason}",
   "bankOutBillLeft": "{what} · restano {amount}",
+  "bankOutBillWaits": "{number}, {amount}, attende l'approvazione",
   "bankOutBillsHeading": "Fatture aperte che paga",
   "bankOutConfirmBill": "Confermi {amount} per la fattura {number}",
   "@bankOutConfirmBill": {
@@ -1631,6 +1634,8 @@
   "bankOutExpectedNamedIban": "Pagato all'IBAN di {supplier}",
   "bankOutExpectedNamedName": "Pagato a {supplier}, per nome",
   "bankOutExpectedPeriod": "{what} di {month}",
+  "bankOutHoldOther": "il motivo è sulla fattura",
+  "bankOutHoldVariance": "differisce dalla merce accettata",
   "bankOutNone": "Nessun pagamento di questo importo risulta registrato come effettuato.",
   "bankOutOpenBill": "Aprire la fattura",
   "bankOutPaymentsHeading": "Pagamenti dichiarati come eseguiti",
@@ -2034,6 +2039,10 @@
   "bankStatementsIntro": "Importi i file prodotti dalla Sua banca. Ogni movimento viene letto una sola volta; i pagamenti vengono abbinati alle fatture quando Lei conferma.",
   "bankStatementsLoadFailed": "Non è stato possibile caricare gli estratti conto.",
   "bankStatementsTitle": "Estratti conto",
+  "bankSupplierRefund": "Rimborso di {supplier}, nota di credito {number}",
+  "bankSupplierRefundBody": "Un fornitore deve denaro all'azienda per una nota di credito. Se Lei riconcilia il movimento, questo salda quanto deve il fornitore; non viene registrato alcun costo né IVA.",
+  "bankSupplierRefundTitle": "Un fornitore Le restituisce denaro?",
+  "bankSupplierRefundUndo": "Annulla il rimborso",
   "bankTakeBackBody": "Il pagamento è annullato sul conto del cliente con una correzione e il movimento è di nuovo aperto. Il motivo resta registrato.",
   "bankTakeBackTitle": "Ritirare questo pagamento?",
   "bankUnattachedAssign": "Aggiungere a un conto",
@@ -2049,6 +2058,7 @@
   "bankUndoReasonRequired": "Indichi perché la riconciliazione viene annullata.",
   "bankUndoRefundBody": "Il movimento torna aperto. Il rimborso della nota di credito resta registrato. La riconciliazione e il motivo dell'annullamento restano registrati.",
   "bankUndoReverseBill": "Annulla anche il pagamento della fattura: la fattura torna aperta",
+  "bankUndoSupplierRefundBody": "Il movimento è di nuovo aperto e il fornitore deve di nuovo l'importo. L'annullamento resta registrato.",
   "bankUndoTitle": "Annullare questa riconciliazione?",
   "bankUndoWhichPayment": "Quale pagamento viene annullato?",
   "bankUnmatchBody": "La fattura torna aperta. Il pagamento resta registrato e questo movimento può essere abbinato di nuovo ad esso. L'abbinamento e il motivo dell'annullamento restano registrati. Il pagamento resta presso questo membro: può essere abbinato di nuovo a una delle sue fatture, non a quella di un altro membro.",
@@ -10072,6 +10082,7 @@
   "exportSheetNamePurchaseOrderSends": "Invii degli ordini",
   "exportSheetNamePurchaseOrders": "Ordini di acquisto",
   "exportSheetNamePurchaseSupplierCredits": "Dovuto dai fornitori",
+  "exportSheetNamePurchaseSupplierRefunds": "Rimborsi dai fornitori",
   "exportSheetNameQuotaExtensions": "Estensioni di quota",
   "exportSheetNameRightsRequests": "Richieste privacy",
   "exportSheetNameRoomRentalFees": "Tariffe di affitto",
@@ -21496,7 +21507,17 @@
   "purchaseSettlementPartly": "Saldato in parte",
   "purchaseSettlementSettled": "Saldato",
   "purchaseSettlementUnpaid": "Non pagato",
+  "purchaseTaxAlreadySent": "Questo è già stato inviato con altri importi. Chiuda la pagina e la riapra per vedere che cosa è stato salvato.",
+  "purchaseTaxDate": "Data sul documento",
+  "purchaseTaxDateNeeded": "Inserisca la data del documento, non successiva a oggi.",
+  "purchaseTaxFieldRefused": "L'IVA non è stata salvata. Controlli la data, e l'aliquota, l'IVA e la quota di ogni riga.",
+  "purchaseTaxGrossStays": "L'importo del documento non cambia. Si indica solo la sua IVA.",
+  "purchaseTaxMissing": "IVA detraibile non indicata. Può indicarla chi approva le spese.",
+  "purchaseTaxMissingOpen": "IVA detraibile non indicata. Si potrà indicare quando il documento sarà approvato.",
+  "purchaseTaxNoRight": "Lei non può indicare l'IVA di questo documento. Può farlo chi approva le spese.",
+  "purchaseTaxNotApproved": "Il documento non è più approvato. La sua IVA non è stata salvata.",
   "purchaseTaxNotQualified": "Imposta non qualificata",
+  "purchaseTaxState": "Indicare l'IVA detraibile",
   "purchaseUnverified": "Non verificato (archiviato prima degli acquisti)",
   "purchasesAddBill": "Aggiungi fattura fornitore",
   "@purchasesAddBill": {
@@ -22963,7 +22984,9 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditUsedUp": "Di questa nota di credito non resta nulla: una fattura o un altro movimento l'ha utilizzata nel frattempo. Nulla è stato modificato.",
   "refusalSupplierReferenceTaken": "Questo numero di fattura è già registrato per questo fornitore, anche se quella fattura è stata annullata o stornata.",
+  "refusalSupplierRefundClosedPeriod": "Questo movimento ha una data compresa in un periodo contabile chiuso: non può essere abbinato alla nota di credito. Nulla è stato modificato; solo il proprietario può riaprire il periodo.",
   "refusalTillEnforceByCommand": "Solo il titolare attiva l'obbligo, dalla messa in servizio della cassa.",
   "refusalTillEnforceRefused": "La messa in servizio si può imporre solo quando sono registrate le prove dell'attività e di ogni cassa, o un'esenzione.",
   "refusalTillNotCommissioned": "Questa cassa non è messa in servizio qui: registrate le sue prove, oppure il titolare concede un'esenzione.",
@@ -23399,6 +23422,7 @@
   "@reportBadgesTitle": {
     "description": "#671 - report document text (reportBadgesTitle)"
   },
+  "reportBusinessDesignNotPrinted": "Non è stato possibile stampare il layout proprio dell'attività; ne è stato usato un altro.",
   "reportCoaAccounts": "Conti suggeriti",
   "@reportCoaAccounts": {
     "description": "#671 - report document text (reportCoaAccounts)"
@@ -24279,6 +24303,8 @@
   "@reportMarkupTable": {
     "description": "#966 report guide: reportMarkupTable"
   },
+  "reportOpenEditor": "Apri l'editor dei report",
+  "reportOwnDesignNotPrinted": "Non è stato possibile stampare il Suo layout; ne è stato usato un altro.",
   "reportPaymentsPeriodTotal": "Pagamenti del periodo",
   "@reportPaymentsPeriodTotal": {
     "description": "#955/#956 audit follow-ups: reportPaymentsPeriodTotal"
@@ -35273,6 +35299,7 @@
   "@vatExigibilityTitle": {
     "description": "#896 vat exigibility: vatExigibilityTitle"
   },
+  "vatFileAnyway": "Presentare comunque",
   "vatFilingFactsNotRecorded": "Questa dichiarazione è stata presentata prima che i suoi dati fossero registrati: li confermi per questo file.",
   "@vatFilingFactsNotRecorded": {
     "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
@@ -35379,6 +35406,10 @@
   },
   "vatIntro": "In DesKilo i prezzi sono IVA inclusa. Aggiungere aliquote non cambia nulla di ciò che i membri pagano: l'imposta viene estratta dal prezzo già applicato e mostrata in fattura.",
   "vatKeptRate": "Un'aliquota ancora usata da una fattura o da un servizio viene conservata, disattivata.",
+  "vatLeftOutCount": "{count, plural, one{{count} fattura non è in questa dichiarazione: IVA {tax}} other{{count} fatture non sono in questa dichiarazione: IVA {tax}}}",
+  "vatLeftOutReason": "{reason, select, input_vat_off{La detrazione dell'IVA è disattivata per questa attività.} no_rate{Non è indicata l'aliquota IVA.} no_share{Non è indicata la quota detraibile.} tax_not_rate{L'IVA non corrisponde alla sua aliquota.} no_exchange_rate{Manca il tasso di cambio.} no_date{Il documento non ha una data.} other{L'IVA non è indicata.}}",
+  "vatLeftOutUndated": "{count, plural, one{{count} fattura senza data conta nel giorno della sua approvazione} other{{count} fatture senza data contano nel giorno della loro approvazione}}",
+  "vatLeftOutUnread": "Non è stato possibile leggere se mancano fatture in questa dichiarazione.",
   "vatNeedsDefault": "Segni esattamente un'aliquota come predefinita.",
   "vatNewPercent": "Nuova aliquota %",
   "@vatNewPercent": {

@@ -29,7 +29,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../application/recorder_controller.dart';
+import '../../application/app_recorder.dart';
 import '../../domain/stored_recording.dart';
 import '../../providers/recorder_providers.dart';
 import '../recorder_labels.dart';

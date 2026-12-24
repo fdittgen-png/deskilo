@@ -369,6 +369,7 @@
   "user.money.vat.ch-return": "La declaración suiza: casillas 205 y 383",
   "user.money.vat.change-by-law": "Cambiar un tipo por ley",
   "user.money.vat.declaration": "Preparar la declaración del IVA",
+  "user.money.vat.left-out": "Facturas que faltan en la declaración de IVA",
   "user.money.einvoice.overview": "La plataforma de facturación electrónica",
   "user.money.einvoice.endpoint": "URL de subida",
   "user.money.einvoice.token": "Token o credencial",

@@ -89,6 +89,9 @@ class PurchaseTaxRefused implements TypedRefusal {
   final String reason;
   final DecisionWaits waits;
 
+  /// Whether the date of the document is what was refused.
+  bool get isAboutDate => field == 'original_date';
+
   /// The refusal [failure] is; null for one with a code that is none of these, or that is no refusal.
   static PurchaseTaxRefused? of(AppFailure failure) {
     if (failure is! Refusal) return null;

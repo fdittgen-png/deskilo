@@ -131,4 +131,5 @@ final vatReturnBoxesProvider = FutureProvider.autoDispose
           ),
         );
       },
+      name: 'vatReturnBoxesProvider',
     );

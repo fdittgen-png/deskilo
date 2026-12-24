@@ -1,7 +1,7 @@
 {
   "thresholds": {"cognitive":30,"cyclomatic":25,"length":150,"parameters":7},
   "budgets": {
-    "partOfFiles": 6,
+    "partOfFiles": 3,
     "fileLength": {
       "lib/features/auth/presentation/screens/auth_screen.dart": 525,
 
@@ -586,8 +586,6 @@
 
       "lib/features/search/presentation/search_palette.dart": 1,
 
-      "lib/features/task_recorder/presentation/guide_host/guide_attention.dart": 2,
-
       "lib/features/task_recorder/presentation/guide_host/guide_host.dart": 1,
 
       "lib/features/workspace/presentation/widgets/conversation_thread.dart": 1,
@@ -612,12 +610,6 @@
       "lib/features/profile/presentation/screens/consent_screen.dart": 1,
 
       "lib/features/reservations/presentation/widgets/booking_controls.dart": 1,
-
-      "lib/features/task_recorder/presentation/guide_host/guide_bubble.dart": 1,
-
-      "lib/features/task_recorder/presentation/guide_host/guide_bubble_menu.dart": 1,
-
-      "lib/features/task_recorder/presentation/guide_host/guide_host.dart": 1,
 
       "lib/features/task_recorder/presentation/widgets/recording_indicator.dart": 2,
 
@@ -665,8 +657,6 @@
       "lib/features/reservations/presentation/widgets/week_grid.dart": 2,
 
       "lib/features/reservations/presentation/widgets/week_grid_cells.dart": 2,
-
-      "lib/features/task_recorder/presentation/guide_host/guide_attention.dart": 3,
 
       "lib/features/workspace/presentation/widgets/bi_charts.dart": 4
     },

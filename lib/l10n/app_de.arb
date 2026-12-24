@@ -1568,8 +1568,11 @@
   "bankMatchPick": "Die Rechnung, die diese Zahlung begleicht",
   "bankMatchTitle": "{amount} zuordnen",
   "bankNoticeMap": "Bewegungen zuordnen",
+  "bankOutBillDraft": "{number}, {amount}, ist noch ein Entwurf",
   "bankOutBillDue": "fällig am {day}",
+  "bankOutBillHeld": "{number}, {amount}, ist angehalten: {reason}",
   "bankOutBillLeft": "{what} · {amount} offen",
+  "bankOutBillWaits": "{number}, {amount}, wartet auf Genehmigung",
   "bankOutBillsHeading": "Offene Rechnungen, die sie bezahlt",
   "bankOutConfirmBill": "{amount} für Rechnung {number} bestätigen",
   "@bankOutConfirmBill": {
@@ -1631,6 +1634,8 @@
   "bankOutExpectedNamedIban": "An die IBAN von {supplier} gezahlt",
   "bankOutExpectedNamedName": "An {supplier} gezahlt, nach Namen",
   "bankOutExpectedPeriod": "{what} für {month}",
+  "bankOutHoldOther": "der Grund steht auf der Rechnung",
+  "bankOutHoldVariance": "sie weicht von der angenommenen Ware ab",
   "bankOutNone": "Keine Zahlung dieses Betrags ist als geleistet erfasst.",
   "bankOutOpenBill": "Rechnung öffnen",
   "bankOutPaymentsHeading": "Als geleistet gemeldete Zahlungen",
@@ -2034,6 +2039,10 @@
   "bankStatementsIntro": "Importieren Sie die Dateien, die Ihre Bank erstellt. Jede Bewegung wird nur einmal gelesen; die Zahlungen werden ihren Rechnungen zugeordnet, sobald Sie bestätigen.",
   "bankStatementsLoadFailed": "Die Kontoauszüge konnten nicht geladen werden.",
   "bankStatementsTitle": "Kontoauszüge",
+  "bankSupplierRefund": "Erstattung von {supplier}, Gutschrift {number}",
+  "bankSupplierRefundBody": "Ein Lieferant schuldet dem Unternehmen Geld aus einer Gutschrift. Ordnen Sie die Bewegung zu, gleicht sie aus, was der Lieferant schuldet; Kosten und Umsatzsteuer werden nicht gebucht.",
+  "bankSupplierRefundTitle": "Zahlt ein Lieferant Geld zurück?",
+  "bankSupplierRefundUndo": "Erstattung rückgängig machen",
   "bankTakeBackBody": "Die Zahlung wird auf dem Konto des Kunden durch eine Korrektur aufgehoben und die Bewegung ist wieder offen. Der Grund bleibt festgehalten.",
   "bankTakeBackTitle": "Diese Zahlung zurücknehmen?",
   "bankUnattachedAssign": "Einem Konto hinzufügen",
@@ -2049,6 +2058,7 @@
   "bankUndoReasonRequired": "Geben Sie an, warum der Abgleich rückgängig gemacht wird.",
   "bankUndoRefundBody": "Die Buchung ist wieder offen. Die Erstattung der Gutschrift bleibt erfasst. Der Abgleich und der Grund der Rücknahme bleiben erfasst.",
   "bankUndoReverseBill": "Auch die Zahlung der Rechnung aufheben: Die Rechnung ist wieder offen",
+  "bankUndoSupplierRefundBody": "Die Bewegung ist wieder offen, und der Lieferant schuldet den Betrag wieder. Das Rückgängigmachen bleibt festgehalten.",
   "bankUndoTitle": "Diesen Abgleich rückgängig machen?",
   "bankUndoWhichPayment": "Welche Zahlung wird rückgängig gemacht?",
   "bankUnmatchBody": "Die Rechnung ist wieder offen. Die Zahlung bleibt erfasst, und diese Bewegung kann ihr erneut zugeordnet werden. Die Zuordnung und der Grund der Rücknahme bleiben festgehalten. Die Zahlung bleibt bei diesem Mitglied: Sie kann erneut einer seiner Rechnungen zugeordnet werden, nicht der eines anderen Mitglieds.",
@@ -10072,6 +10082,7 @@
   "exportSheetNamePurchaseOrderSends": "Bestellversand",
   "exportSheetNamePurchaseOrders": "Bestellungen",
   "exportSheetNamePurchaseSupplierCredits": "Von Lieferanten geschuldet",
+  "exportSheetNamePurchaseSupplierRefunds": "Rückzahlungen von Lieferanten",
   "exportSheetNameQuotaExtensions": "Kontingenterweiterungen",
   "exportSheetNameRightsRequests": "Datenschutzanfragen",
   "exportSheetNameRoomRentalFees": "Mietgebühren",
@@ -21496,7 +21507,17 @@
   "purchaseSettlementPartly": "Teilweise beglichen",
   "purchaseSettlementSettled": "Beglichen",
   "purchaseSettlementUnpaid": "Unbezahlt",
+  "purchaseTaxAlreadySent": "Dies wurde schon mit anderen Zahlen gesendet. Schließen Sie die Seite und öffnen Sie sie erneut, um zu sehen, was gespeichert wurde.",
+  "purchaseTaxDate": "Datum auf dem Beleg",
+  "purchaseTaxDateNeeded": "Geben Sie das Datum auf dem Beleg ein, nicht nach heute.",
+  "purchaseTaxFieldRefused": "Die Vorsteuer wurde nicht gespeichert. Prüfen Sie das Datum sowie Satz, Steuer und Anteil jeder Zeile.",
+  "purchaseTaxGrossStays": "Der Betrag des Belegs ändert sich nicht. Nur seine Vorsteuer wird angegeben.",
+  "purchaseTaxMissing": "Vorsteuer nicht angegeben. Wer Ausgaben genehmigt, kann sie angeben.",
+  "purchaseTaxMissingOpen": "Vorsteuer nicht angegeben. Sie kann angegeben werden, sobald der Beleg genehmigt ist.",
+  "purchaseTaxNoRight": "Sie dürfen die Vorsteuer dieses Belegs nicht angeben. Wer Ausgaben genehmigt, kann es.",
+  "purchaseTaxNotApproved": "Der Beleg ist nicht mehr genehmigt. Die Vorsteuer wurde nicht gespeichert.",
   "purchaseTaxNotQualified": "Steuer nicht qualifiziert",
+  "purchaseTaxState": "Vorsteuer angeben",
   "purchaseUnverified": "Ungeprüft (vor dem Einkauf abgelegt)",
   "purchasesAddBill": "Lieferantenrechnung hinzufügen",
   "@purchasesAddBill": {
@@ -22963,7 +22984,9 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditUsedUp": "Von dieser Gutschrift ist nichts mehr übrig: Eine Rechnung oder eine andere Bewegung hat sie inzwischen aufgebraucht. Nichts wurde geändert.",
   "refusalSupplierReferenceTaken": "Diese Rechnungsnummer ist für diesen Lieferanten bereits erfasst, auch wenn jene Rechnung storniert oder gutgeschrieben wurde.",
+  "refusalSupplierRefundClosedPeriod": "Diese Bewegung liegt in einem abgeschlossenen Buchungszeitraum und kann der Gutschrift nicht zugeordnet werden. Nichts wurde geändert; nur der Inhaber kann den Zeitraum wieder öffnen.",
   "refusalTillEnforceByCommand": "Nur der Inhaber schaltet die Durchsetzung ein, in der Inbetriebnahme der Kasse.",
   "refusalTillEnforceRefused": "Die Inbetriebnahme lässt sich erst durchsetzen, wenn die Nachweise des Betriebs und jeder Kasse oder eine Befreiung vorliegen.",
   "refusalTillNotCommissioned": "Diese Kasse ist hier nicht in Betrieb genommen: Erfassen Sie ihre Nachweise, oder der Inhaber erteilt eine Befreiung.",
@@ -23399,6 +23422,7 @@
   "@reportBadgesTitle": {
     "description": "#671 - report document text (reportBadgesTitle)"
   },
+  "reportBusinessDesignNotPrinted": "Das eigene Layout des Unternehmens konnte nicht gedruckt werden; ein anderes wurde verwendet.",
   "reportCoaAccounts": "Vorgeschlagene Konten",
   "@reportCoaAccounts": {
     "description": "#671 - report document text (reportCoaAccounts)"
@@ -24279,6 +24303,8 @@
   "@reportMarkupTable": {
     "description": "#966 report guide: reportMarkupTable"
   },
+  "reportOpenEditor": "Berichtseditor öffnen",
+  "reportOwnDesignNotPrinted": "Ihr eigenes Layout konnte nicht gedruckt werden; ein anderes wurde verwendet.",
   "reportPaymentsPeriodTotal": "Zahlungen im Zeitraum",
   "@reportPaymentsPeriodTotal": {
     "description": "#955/#956 audit follow-ups: reportPaymentsPeriodTotal"
@@ -35273,6 +35299,7 @@
   "@vatExigibilityTitle": {
     "description": "#896 vat exigibility: vatExigibilityTitle"
   },
+  "vatFileAnyway": "Trotzdem abgeben",
   "vatFilingFactsNotRecorded": "Diese Erklärung wurde abgegeben, bevor ihre Angaben gespeichert wurden: Bestätigen Sie sie für diese Datei.",
   "@vatFilingFactsNotRecorded": {
     "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
@@ -35379,6 +35406,10 @@
   },
   "vatIntro": "Preise in DesKilo sind Bruttopreise. Sätze anzulegen ändert nichts daran, was Mitglieder zahlen — die Steuer wird aus dem bestehenden Preis herausgerechnet und auf der Rechnung ausgewiesen.",
   "vatKeptRate": "Ein Satz, den eine Rechnung oder eine Leistung noch nutzt, bleibt erhalten und wird deaktiviert.",
+  "vatLeftOutCount": "{count, plural, one{{count} Rechnung fehlt in dieser Meldung: Vorsteuer {tax}} other{{count} Rechnungen fehlen in dieser Meldung: Vorsteuer {tax}}}",
+  "vatLeftOutReason": "{reason, select, input_vat_off{Der Vorsteuerabzug ist für diesen Betrieb ausgeschaltet.} no_rate{Es ist kein Steuersatz angegeben.} no_share{Der abziehbare Anteil ist nicht angegeben.} tax_not_rate{Die Steuer passt nicht zum Steuersatz.} no_exchange_rate{Der Wechselkurs fehlt.} no_date{Der Beleg hat kein Datum.} other{Die Vorsteuer ist nicht angegeben.}}",
+  "vatLeftOutUndated": "{count, plural, one{{count} Rechnung ohne Datum zählt am Tag ihrer Genehmigung} other{{count} Rechnungen ohne Datum zählen am Tag ihrer Genehmigung}}",
+  "vatLeftOutUnread": "Ob Rechnungen in dieser Meldung fehlen, konnte nicht gelesen werden.",
   "vatNeedsDefault": "Genau einen Satz als Standard markieren.",
   "vatNewPercent": "Neuer Satz %",
   "@vatNewPercent": {

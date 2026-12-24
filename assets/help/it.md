@@ -2858,7 +2858,7 @@ Ha davanti il documento del fornitore e vuole registrare ciò che addebita e l'I
 **Da sapere**
 
 - **Ciò che l'app propone.** L'aliquota IVA, la quota detraibile e l'uso vengono dall'ordine, dall'articolo, dall'ultima fattura di questo fornitore o dalla categoria. Ciò che sceglie Lei resta, anche se poi cambia altro. Per un fornitore all'estero solo l'ordine o una fattura precedente propone un'aliquota; altrimenti la scelga Lei.
-- **Ciò che si detrae.** La frase sotto una riga indica la sua aliquota, la sua IVA e quanta di questa IVA è detraibile. Una fattura con una riga senza aliquota IVA non detrae nulla finché la sua IVA non è indicata.
+- **Ciò che si detrae.** La frase sotto una riga indica la sua aliquota, la sua IVA e quanta di questa IVA è detraibile. Una fattura con una riga senza aliquota IVA non detrae nulla finché la sua IVA non è indicata: veda [Fatture che mancano nella dichiarazione IVA](help:user.money.vat.left-out).
 - **Altro su questa riga** contiene anche **Imposta inclusa**, per un documento che differisce di un centesimo, la **Descrizione**, l'**Articolo acquistato** con quantità e unità, e **Dove si imputa il costo**. Gli ultimi due ci sono quando l'azienda li usa.
 - **L'ordine.** Gli importi partono da ciò che la merce accettata lascia da fatturare, tolte le fatture precedenti; finché nulla è accettato, dal totale dell'ordine. Li corregga secondo il documento. Le righe che aveva già inserito restano accanto a quelle dell'ordine: rimuova ciò che sarebbe addebitato due volte. In **Confronto con l'ordine**, una riga che fattura più dell'accettato offre **Usa la quantità accettata**.
 - **La scadenza** si calcola dalla data della fattura e dal termine di pagamento del fornitore, altrimenti dal termine abituale dell'azienda. Un giorno inserito da Lei resta.
@@ -3120,6 +3120,8 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 10. Un'uscita che ha rimborsato una nota di credito: toccate il movimento, scegliete la nota di credito in **Rimborsi su note di credito** e toccate il pulsante che indica l'importo. Una nota di credito rimborsata in più parti compare una volta per ogni parte: ogni movimento rimborsa una parte, e DesKilo mostra quanto resta da rimborsare.
 11. Un giroconto tra i vostri conti: toccate il movimento che ha lasciato un conto. **Un giroconto tra i Suoi conti?** propone i movimenti degli altri conti dello stesso importo entro i giorni della finestra di abbinamento, prima i bonifici della banca, il primo scelto. Toccate **Abbinarli**, oppure **Decidere diversamente** per passare alle altre scelte.
 12. Denaro tornato: toccate il movimento in entrata. **Un pagamento tornato?** propone i pagamenti usciti dallo stesso conto dello stesso importo, il giorno più vicino per primo, e viene per primo quando l'etichetta della banca indica un addebito diretto respinto. Compilate **Perché è tornato** e toccate **Conferma il ritorno**, oppure **Decidere diversamente** per passare alle altre scelte.
+13. Denaro in entrata che un fornitore Le restituisce: tocchi il movimento. **Un fornitore Le restituisce denaro?** elenca quanto i Suoi fornitori devono ancora per le loro note di credito, prima quelle di chi paga, ognuna con il suo importo: *Rimborso di Fibre Nord, nota di credito GS-7*. Tocchi quella rimborsata e il movimento è abbinato, oppure **Decidere diversamente** per passare alle altre scelte. In una finestra larga le stesse note di credito stanno accanto al movimento, sopra le fatture.
+14. Denaro in uscita per una fattura che non si può ancora pagare: tocchi il movimento. DesKilo indica la fattura di quel fornitore dello stesso importo e dice perché attende, per esempio *FN-9, 49,90 €, è bloccata: differisce dalla merce accettata*. Tocchi **Aprire la fattura** per leggerla. La sblocchi, la approvi o la completi in [Acquisti](app:/money/purchases), poi confermi qui il pagamento. **Registrare la fattura del fornitore** serve per una fattura che non ha ancora registrato.
 
 **Da sapere**
 
@@ -3141,6 +3143,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 - Una fattura o un rimborso il cui numero si trova nel testo della banca è già scelto quando apri il movimento: controlla l'importo prima di confermare. Se corrisponde solo l'importo, è indicato come **Proposto** e scegli tu.
 - Anche il movimento di un rimborso non registra nulla di nuovo: il rimborso è già registrato sulla nota di credito, e il rimborso stesso, o una sua parte, deve essere confermato per quell'importo. L'annullamento riapre il movimento con un motivo; il rimborso resta.
 - Pagare una fattura o annullare quel pagamento richiede **Registrare i pagamenti ai soci**; abbinare denaro in entrata o registrare il pagamento di un cliente richiede **Emettere fatture e riconciliare pagamenti**.
+- Il rimborso di un fornitore prende il minore dei due importi: quanto resta del movimento o quanto resta della nota di credito. Un movimento più grande resta aperto con il resto, per un'altra nota di credito dello stesso fornitore. Non viene registrato alcun costo né IVA: lo ha già fatto la nota di credito. Per tornare indietro, tocchi il movimento, poi **Annulla il rimborso** se una parte è ancora aperta, e dica perché: il fornitore deve di nuovo l'importo. In un periodo contabile chiuso non è possibile né l'una né l'altra cosa. Entrambe richiedono **Registrare i pagamenti ai soci**.
 
 ### Catalogo di abbonamenti e carnet
 
@@ -7402,6 +7405,7 @@ Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da
 
 **Da sapere**
 
+- **In una dichiarazione possono mancare fatture.** La dichiarazione le nomina una per una, e prima della presentazione l'app Le chiede conferma: veda [Fatture che mancano nella dichiarazione IVA](help:user.money.vat.left-out).
 - Esiste solo con il regime di soggetto IVA. La nota in alto indica quando l'IVA del periodo diventa esigibile.
 - Il server calcola gli importi dalle fatture, dagli incassi registrati uno per uno e dall'esigibilità di ogni fattura. Ogni aliquota è suddivisa per categoria: aliquota ordinaria, inversione contabile, esente e aliquota zero restano separate. Le fatture di raggruppamento sono escluse; il loro pagamento conta per le fatture che raggruppano.
 - Una dichiarazione passa da **Bozza** a **Preparata** e poi a **Presentata**. Prepararla di nuovo sostituisce gli importi; una volta presentata, nulla la modifica. Se una fattura o un incasso del periodo è cambiato dopo la preparazione, l'app si rifiuta di segnarla come presentata finché non la prepara di nuovo.
@@ -7414,6 +7418,33 @@ Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da
 - È un ausilio alla presentazione, non una consulenza fiscale. La verifichi sulla Sua contabilità prima di presentarla.
 
 **Vedi anche:** [Quando l'IVA diventa esigibile](help:user.money.vat.due) · [Esportazioni contabili](help:user.invoicing.accounting-export)
+
+### Fatture che mancano nella dichiarazione IVA
+
+**Destinatari:** Amministratore · Proprietario
+
+Vuole che ogni fattura fornitore approvata conti nella dichiarazione IVA. DesKilo lascia fuori una fattura finché la sua IVA non è certa, gliela indica e Le permette di indicare ciò che manca.
+
+**Passaggi**
+
+1. Apra [Dichiarazione IVA](app:/vat-declarations) e tocchi **Apri la dichiarazione**. Sopra i riquadri si legge, per esempio: «1 fattura non è in questa dichiarazione: IVA 444,00 €». Sotto c'è ogni fattura con il fornitore, il numero e il motivo.
+2. Tocchi **Indicare l'IVA detraibile** accanto alla fattura.
+3. Controlli per ogni riga l'aliquota IVA, l'IVA e la **Quota detraibile (%)**, e attivi **Servizio acquistato** se la riga lo è. Se la fattura non ha una data, inserisca la **Data sul documento**.
+4. Tocchi **Salva**. La fattura esce dall'elenco.
+5. Se la dichiarazione era già preparata, tocchi di nuovo **Prepara**, perché i suoi importi comprendano la fattura.
+
+**Da sapere**
+
+- **Perché una fattura resta fuori.** Ha dell'IVA, ma qualcosa manca o non torna: «Non è indicata l'aliquota IVA.», «Non è indicata la quota detraibile.» o «L'IVA non corrisponde alla sua aliquota.» Questo si corregge qui. Se manca il tasso di cambio, o se la detrazione dell'IVA è disattivata per l'attività, indicare l'IVA non serve e non viene offerto alcun pulsante.
+- **Una fattura senza data conta**, nel giorno della sua approvazione. È indicata a parte, perché Lei possa inserire la data che sta sulla carta.
+- **Dove si trova ancora.** **Indicare l'IVA detraibile** è anche nella pagina della fattura e in **Acquisti**. Nella tabella di uno schermo grande la fattura ha un segno accanto al fornitore e il pulsante è nella sua riga. L'elenco delle fatture mancanti compare anche in [Il periodo quadra?](help:user.money.accounting.period-check) una volta controllato il periodo.
+- **Chi può farlo.** Chi ha il permesso **Approvare le spese**. Gli altri leggono che cosa manca e chi può indicarlo. Se la fattura l'ha inviata Lei, un'altra persona con questo permesso ne indica l'IVA; l'app dice chi può.
+- **Ciò che è pagato e dovuto non cambia.** Si indica solo l'IVA. L'importo della fattura resta lo stesso.
+- **Prima della presentazione l'app chiede conferma.** Finché manca una fattura, o se l'elenco non è stato letto, **Segna come presentata**, il file di presentazione e **Inviare tramite MTD** chiedono prima. **Annulla** non presenta nulla. **Presentare comunque** prosegue senza le fatture mancanti.
+- **Una fattura di un periodo già presentato** resta nell'elenco delle dichiarazioni successive finché non se ne indica l'IVA. La prossima dichiarazione che prepara la riporta allora come correzione.
+- Un'attività che non applica l'IVA non la detrae: le sue fatture non chiedono nulla.
+
+**Vedi anche:** [Preparare la dichiarazione IVA](help:user.money.vat.declaration) · [Compilare una fattura fornitore](help:user.money.purchases.bill-form)
 
 ### La piattaforma di fatturazione elettronica
 
@@ -11029,7 +11060,7 @@ Un documento è una pagina composta da **bande**. L'*intestazione* porta la Sua 
 | Libreria di immagini | Un logo, un timbro o una firma riutilizzati in più progetti | Ha un logo |
 | Scambio di modelli | Un progetto scritto in un file e riletto | Una persona o uno strumento esterno all'app lo modifica |
 
-Due fatti Le evitano sorprese. Lo standard della lettera stampa il destinatario nella finestra a destra per uno spazio francese e a sinistra per uno tedesco, salvo Sua diversa impostazione. E un progetto che non riesce a essere generato non blocca mai un documento: subentra il layout incorporato.
+Due fatti Le evitano sorprese. Lo standard della lettera stampa il destinatario nella finestra a destra per uno spazio francese e a sinistra per uno tedesco, salvo Sua diversa impostazione. E un progetto che non riesce a essere generato non blocca mai un documento: subentra il layout incorporato. Se era il Suo layout, l'app glielo dice; il registro della schermata [Sviluppatore](app:/developer) indica il motivo e il punto del layout.
 
 > **Attenzione** Le parole di un progetto non sono una consulenza legale. L'aspetto e la traduzione da soli non stabiliscono la conformità legale né soddisfano un obbligo di fatturazione elettronica. Ciò che una fattura deve dire si decide in [La Sua identità legale](help:user.money.legal.identity) e lo conferma il Suo commercialista.
 

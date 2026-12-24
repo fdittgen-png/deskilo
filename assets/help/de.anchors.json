@@ -369,6 +369,7 @@
   "user.money.vat.ch-return": "Die Schweizer Abrechnung: Ziffern 205 und 383",
   "user.money.vat.change-by-law": "Einen Satz per Gesetz ändern",
   "user.money.vat.declaration": "Die Umsatzsteuer-Voranmeldung vorbereiten",
+  "user.money.vat.left-out": "Rechnungen, die in der Voranmeldung fehlen",
   "user.money.einvoice.overview": "Die E-Rechnungs-Plattform",
   "user.money.einvoice.endpoint": "Upload-URL",
   "user.money.einvoice.token": "Token oder Zugangsdaten",

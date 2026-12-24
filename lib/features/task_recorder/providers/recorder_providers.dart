@@ -24,7 +24,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
-import '../application/recorder_controller.dart';
+import '../application/app_recorder.dart';
 import '../data/guide_store.dart';
 import '../data/recorder_log_backends.dart';
 import '../data/recorder_store.dart';
@@ -49,7 +49,7 @@ RecorderStore? recorderStore(Ref ref) {
   if (account == null || account.isEmpty) return null;
   return RecorderStore(
     backend: ref.watch(recorderLogBackendProvider),
-    namespace: RecorderScope.accountNamespace(
+    namespace: recorderAccountNamespace(
       backendUrl: ref.watch(bootedBackendUrlProvider),
       userId: account,
     ),
@@ -65,7 +65,7 @@ GuideStore? guideStore(Ref ref) {
   if (account == null || account.isEmpty) return null;
   return GuideStore(
     backend: ref.watch(recorderLogBackendProvider),
-    accountNamespace: RecorderScope.accountNamespace(
+    accountNamespace: recorderAccountNamespace(
       backendUrl: ref.watch(bootedBackendUrlProvider),
       userId: account,
     ),
@@ -87,7 +87,7 @@ Future<GuideLibrary> myGuides(Ref ref) async {
 RecorderScope? recorderScope(Ref ref) {
   final account = ref.watch(currentAccountIdProvider);
   if (account == null || account.isEmpty) return null;
-  return RecorderScope.of(
+  return recorderScopeOf(
     backendUrl: ref.watch(bootedBackendUrlProvider),
     userId: account,
   );

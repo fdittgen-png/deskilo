@@ -1568,8 +1568,11 @@
   "bankMatchPick": "La facture que règle ce paiement",
   "bankMatchTitle": "Rapprocher {amount}",
   "bankNoticeMap": "Affecter ses mouvements",
+  "bankOutBillDraft": "{number}, {amount}, est encore un brouillon",
   "bankOutBillDue": "échéance {day}",
+  "bankOutBillHeld": "{number}, {amount}, est bloquée : {reason}",
   "bankOutBillLeft": "{what} · reste {amount}",
+  "bankOutBillWaits": "{number}, {amount}, attend une approbation",
   "bankOutBillsHeading": "Factures ouvertes qu'il règle",
   "bankOutConfirmBill": "Confirmer {amount} pour la facture {number}",
   "@bankOutConfirmBill": {
@@ -1631,6 +1634,8 @@
   "bankOutExpectedNamedIban": "Payé à l'IBAN de {supplier}",
   "bankOutExpectedNamedName": "Payé à {supplier}, par son nom",
   "bankOutExpectedPeriod": "{what} de {month}",
+  "bankOutHoldOther": "le motif figure sur la facture",
+  "bankOutHoldVariance": "elle diffère des marchandises acceptées",
   "bankOutNone": "Aucun paiement de ce montant n'est enregistré comme effectué.",
   "bankOutOpenBill": "Ouvrir la facture",
   "bankOutPaymentsHeading": "Paiements déclarés effectués",
@@ -2034,6 +2039,10 @@
   "bankStatementsIntro": "Importez les fichiers que produit votre banque. Chaque mouvement est lu une seule fois ; les paiements sont rapprochés de leurs factures quand vous confirmez.",
   "bankStatementsLoadFailed": "Les relevés bancaires n'ont pas pu être chargés.",
   "bankStatementsTitle": "Relevés bancaires",
+  "bankSupplierRefund": "Remboursement de {supplier}, avoir {number}",
+  "bankSupplierRefundBody": "Un fournisseur doit de l'argent à l'entreprise à la suite d'un avoir. Si vous rapprochez le mouvement, il solde ce que le fournisseur doit ; aucune charge ni TVA n'est comptabilisée.",
+  "bankSupplierRefundTitle": "Un fournisseur vous rembourse ?",
+  "bankSupplierRefundUndo": "Annuler le remboursement",
   "bankTakeBackBody": "Le paiement est annulé sur le compte du client par une correction et le mouvement est de nouveau ouvert. La raison reste consignée.",
   "bankTakeBackTitle": "Reprendre ce paiement ?",
   "bankUnattachedAssign": "Ajouter à un compte",
@@ -2049,6 +2058,7 @@
   "bankUndoReasonRequired": "Indiquez pourquoi le rapprochement est annulé.",
   "bankUndoRefundBody": "Le mouvement redevient ouvert. Le remboursement de l'avoir reste enregistré. Le rapprochement et la raison de son annulation restent enregistrés.",
   "bankUndoReverseBill": "Annuler aussi le paiement de la facture : la facture est de nouveau ouverte",
+  "bankUndoSupplierRefundBody": "Le mouvement est de nouveau ouvert et le fournisseur doit de nouveau le montant. L'annulation reste enregistrée.",
   "bankUndoTitle": "Annuler ce rapprochement ?",
   "bankUndoWhichPayment": "Quel paiement est annulé ?",
   "bankUnmatchBody": "La facture redevient ouverte. Le paiement reste enregistré, et ce mouvement peut de nouveau lui être rapproché. Le rapprochement et la raison de son annulation restent conservés. Le paiement reste chez ce membre : il peut de nouveau être rapproché d'une de ses factures, pas de celle d'un autre membre.",
@@ -10072,6 +10082,7 @@
   "exportSheetNamePurchaseOrderSends": "Envois de commandes",
   "exportSheetNamePurchaseOrders": "Bons de commande",
   "exportSheetNamePurchaseSupplierCredits": "Dû par les fournisseurs",
+  "exportSheetNamePurchaseSupplierRefunds": "Remboursements des fournisseurs",
   "exportSheetNameQuotaExtensions": "Extensions de quota",
   "exportSheetNameRightsRequests": "Demandes RGPD",
   "exportSheetNameRoomRentalFees": "Tarifs des locations",
@@ -21496,7 +21507,17 @@
   "purchaseSettlementPartly": "Réglé en partie",
   "purchaseSettlementSettled": "Réglé",
   "purchaseSettlementUnpaid": "Non réglé",
+  "purchaseTaxAlreadySent": "Ceci a déjà été envoyé avec d'autres montants. Fermez la page et rouvrez-la pour voir ce qui a été enregistré.",
+  "purchaseTaxDate": "Date figurant sur le document",
+  "purchaseTaxDateNeeded": "Saisissez la date du document, au plus tard aujourd'hui.",
+  "purchaseTaxFieldRefused": "La TVA n'a pas été enregistrée. Vérifiez la date, ainsi que le taux, la TVA et la part de chaque ligne.",
+  "purchaseTaxGrossStays": "Le montant du document ne change pas. Seule sa TVA est indiquée.",
+  "purchaseTaxMissing": "TVA déductible non indiquée. Une personne qui approuve les dépenses peut l'indiquer.",
+  "purchaseTaxMissingOpen": "TVA déductible non indiquée. Elle pourra l'être une fois le document approuvé.",
+  "purchaseTaxNoRight": "Vous ne pouvez pas indiquer la TVA de ce document. Une personne qui approuve les dépenses le peut.",
+  "purchaseTaxNotApproved": "Le document n'est plus approuvé. Sa TVA n'a pas été enregistrée.",
   "purchaseTaxNotQualified": "TVA non qualifiée",
+  "purchaseTaxState": "Indiquer la TVA déductible",
   "purchaseUnverified": "Non vérifié (classé avant les achats)",
   "purchasesAddBill": "Ajouter une facture fournisseur",
   "@purchasesAddBill": {
@@ -22963,7 +22984,9 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditUsedUp": "Il ne reste rien de cet avoir : une facture ou un autre mouvement l'a utilisé entre-temps. Rien n'a été modifié.",
   "refusalSupplierReferenceTaken": "Ce numéro de facture est déjà enregistré pour ce fournisseur, même si cette facture a été annulée ou créditée.",
+  "refusalSupplierRefundClosedPeriod": "Ce mouvement est daté dans une période comptable clôturée : il ne peut pas être rapproché de l'avoir. Rien n'a été modifié ; seul le propriétaire peut rouvrir la période.",
   "refusalTillEnforceByCommand": "Seul le propriétaire active l'obligation, depuis la mise en service de la caisse.",
   "refusalTillEnforceRefused": "La mise en service ne peut être imposée qu'une fois les preuves de l'entreprise et de chaque caisse, ou une exemption, en place.",
   "refusalTillNotCommissioned": "Cette caisse n'est pas mise en service ici : enregistrez ses preuves, ou le propriétaire accorde une exemption.",
@@ -23399,6 +23422,7 @@
   "@reportBadgesTitle": {
     "description": "#671 - report document text (reportBadgesTitle)"
   },
+  "reportBusinessDesignNotPrinted": "La mise en page propre à l'entreprise n'a pas pu être imprimée ; une autre a été utilisée.",
   "reportCoaAccounts": "Comptes suggérés",
   "@reportCoaAccounts": {
     "description": "#671 - report document text (reportCoaAccounts)"
@@ -24279,6 +24303,8 @@
   "@reportMarkupTable": {
     "description": "#966 report guide: reportMarkupTable"
   },
+  "reportOpenEditor": "Ouvrir l'éditeur de rapports",
+  "reportOwnDesignNotPrinted": "Votre propre mise en page n'a pas pu être imprimée ; une autre a été utilisée.",
   "reportPaymentsPeriodTotal": "Paiements de la période",
   "@reportPaymentsPeriodTotal": {
     "description": "#955/#956 audit follow-ups: reportPaymentsPeriodTotal"
@@ -35273,6 +35299,7 @@
   "@vatExigibilityTitle": {
     "description": "#896 vat exigibility: vatExigibilityTitle"
   },
+  "vatFileAnyway": "Déclarer quand même",
   "vatFilingFactsNotRecorded": "Cette déclaration a été déposée avant que ses informations soient enregistrées : confirmez-les pour ce fichier.",
   "@vatFilingFactsNotRecorded": {
     "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
@@ -35379,6 +35406,10 @@
   },
   "vatIntro": "Dans DesKilo les prix sont TTC. Ajouter des taux ne change rien à ce que les membres paient : la taxe est extraite du prix déjà facturé et affichée sur la facture.",
   "vatKeptRate": "Un taux encore utilisé par une facture ou un service est conservé, désactivé.",
+  "vatLeftOutCount": "{count, plural, one{{count} facture n'est pas dans cette déclaration : TVA {tax}} other{{count} factures ne sont pas dans cette déclaration : TVA {tax}}}",
+  "vatLeftOutReason": "{reason, select, input_vat_off{La déduction de la TVA est désactivée pour cette entreprise.} no_rate{Aucun taux de TVA n'est indiqué.} no_share{La part déductible n'est pas indiquée.} tax_not_rate{La TVA ne correspond pas à son taux.} no_exchange_rate{Le taux de change manque.} no_date{Le document n'a pas de date.} other{La TVA n'est pas indiquée.}}",
+  "vatLeftOutUndated": "{count, plural, one{{count} facture sans date est comptée au jour de son approbation} other{{count} factures sans date sont comptées au jour de leur approbation}}",
+  "vatLeftOutUnread": "Impossible de lire si des factures manquent dans cette déclaration.",
   "vatNeedsDefault": "Marquez exactement un taux comme taux par défaut.",
   "vatNewPercent": "Nouveau taux %",
   "@vatNewPercent": {

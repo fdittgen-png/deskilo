@@ -178,6 +178,7 @@ StoredBankLine _recordedLine(StoredBankLine line, _RecordedPeople people) {
     allocations: line.allocations,
     creditLeftCents: line.creditLeftCents,
     refund: line.refund,
+    supplierMoney: line.supplierMoney.called(people.named),
   );
 }
 
