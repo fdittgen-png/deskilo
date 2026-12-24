@@ -28,17 +28,14 @@ genericError lib/features/workspace/presentation/member_admin/member_command.dar
 pairBudget calendar -> events // #1306 S2 — the calendar carries the pending decisions when the events bell is off: one import of the events feature's widget.
 pairBudget calendar -> plan // #2276: feed rows reuse authorized location providers.
 pairBudget calendar -> reservations // #2276: feed rows reuse the month reservation cache.
-pairBudget calendar -> task_recorder // #1881 B — the calendar's seams (hub and classic), the decision seam, and the recorder's calendar-kind label.
 pairBudget calendar -> workspace // #2495 +1 downward: the day timeline reads the member names from the workspace, where they moved from reservations (in the same change cross-feature imports fell from 1054 to 1009 and mutual pairs from 25 to 13).
 pairBudget editor -> plan // 2026-10-25 #2494 +22: the level canvas (one library with two parts that counted as one) became a screen, pure rules, edits, flows, a canvas view and three small widgets, each importing the plan types it uses; the plan files are the same plus the floor-plan repository interface whose provider the screen already read (the edits take it as a parameter)
 pairBudget editor -> plan // the measure counts exports (#4746): 42 -> 43, the coupling itself is unchanged
 pairBudget editor -> workspace // 2026-10-25 #2494 +2: the level canvas flows and canvas view read the current workspace the screen read before (one library became several); no new dependency
 pairBudget events -> plan // #1306 — +1 each on plan, reservations and workspace: the pending-decisions section left events_screen.dart so the calendar can carry it when the bell is off, and names, targets and
-pairBudget events -> task_recorder // #1884 B +2: the validation rules
 pairBudget events -> workspace // #2495 +1 downward: the validation trail reads the member names from the workspace, where they moved from reservations; events <-> reservations is no longer a pair.
 pairBudget kiosk -> reservations // #1234 — `SpaceAction`/`SpaceActChoice` moved from `presentation/widgets/space_act_form.dart` to `domain/space_act.dart` so the application layer could name them without importing a
 pairBudget me -> money // ADR 0035: the home's finance summary reads the overview and opens the finances route
-pairBudget me -> task_recorder // task wizard: the Me menu and the account tab both open /task-wizard (a route constant)
 pairBudget members -> money // #1279 the member page hosts the carnet tile 8→9; 2026-11-05 #2380 9→10: the member page moves a payment booked on the wrong member (MoveCreditButton)
 pairBudget members -> profile // 2026-10-25 #2494 +1: the directory (one library with two parts) became several libraries; the profile sheet and the row import the profile types the parts used; no new dependency; 2026-11-03 #3278 +2: the personal data admin's screen and its sheets are a members screen (the Members area, a route of their own) that reads the profile feature's rights requests through ONE door, profile/application/privacy_admin.dart; the profile feature takes no new import from the workspace feature.
 pairBudget members -> reservations // 2026-10-25 #2494 +4: the directory (one library with two parts) became several libraries; the row, the profile sheet and DirectoryCard import the reservation types the parts used; no new dependency; 2026-11-03 #2494 +1: the member page cards (a part file) became four libraries; the header cards import the reservation types the parts used; no new dependency
@@ -55,8 +52,6 @@ pairBudget reservations -> events // 2026-10-25 #2494 +1: the space sheet (one l
 pairBudget reservations -> events // the measure counts exports (#4746): 5 -> 6, the coupling itself is unchanged
 pairBudget reservations -> plan // #2494 the Reserve hub screen (one library with three parts) became a screen, a header, a views file, a host seam, a recorder and the window rules, each importing what it uses; no n; 2026-10-25 #2494 +3: the space sheet (one library with two parts) became the sheet, its booking, whole-space section and tile libraries, each importing the plan types it uses; same plan files, no new dependency
 pairBudget reservations -> plan // the measure counts exports (#4746): 79 -> 87, the coupling itself is unchanged
-pairBudget reservations -> task_recorder // #2495 +1: the booking feature maps its own outcome to the recorder's registered outcomes, so the recorder imports no booking type and reservations <-> task_recorder is no longer a pair.
-pairBudget reservations -> task_recorder // the measure counts exports (#4746): 6 -> 9, the coupling itself is unchanged
 pairBudget reservations -> workspace // #2495 +3 downward: the period list, the week grid and the conflict actions read the member names from the workspace, where they moved (in the same change cross-feature imports fell from 1054 to 1009); #2494 the Reserve hub screen became a screen, a header, a views file, a host seam, a recorder and the window rules, each importing what it uses.; 2026-10-25 #2494 +3: the space sheet (one library with two parts) became four libraries, each importing what it uses; same workspace files, no new dependency
 pairBudget reservations -> workspace // the measure counts exports (#4746): 73 -> 78, the coupling itself is unchanged
 pairBudget task_recorder -> workspace // #1884 B +2: a permission and its label
@@ -66,7 +61,6 @@ pairBudget workspace -> money // the reference picker derives an invoice's stand
 pairBudget workspace -> plan // #1923 the Web-BI query groups capacity by the workspace's levels (levelsProvider), the one level seam.
 pairBudget workspace -> profile // #2495 +2 downward: the members' profiles of a space (with the names) moved from the members feature to the workspace and read the profile repository and type; four mutual pairs with members went. #1652 the invitation review names who is joining.
 pairBudget workspace -> reservations // #2383 the legacy new-conversation sheet left lib/
-pairBudget workspace -> task_recorder // #1884 — the seam moved with the switch into feature_switch_flow.dart (+errorObservation); B +6: the role matrix, the space's roles, their holders
 repositoryInWidgets members // #1449 A2 inventory correction (scanner, not growth): the scanner now matches ref.read/watch across line breaks and ignores block comments and strings, which made these pre-existing
 repositoryInWidgets money // #2494 the money screen's operations are classes now
 repositoryInWidgets profile // #1449 A2 inventory correction (scanner, not growth): the scanner now matches ref.read/watch across line breaks and ignores block comments and strings, which made these pre-existing
