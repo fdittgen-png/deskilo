@@ -16,6 +16,9 @@ import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/help/presentation/help_gate.dart';
 import 'package:deskilo/features/task_recorder/presentation/recorder_gate.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'helpers/provider_log.dart';
 
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   ActiveTaxReference.install(TaxReferenceSet.parse(
@@ -35,5 +38,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   await loadRecorder();
   // #4413 — the features' refusal words, as main.dart registers them.
   registerFeatureRefusals();
+  // Without this the app of every test stays in memory until the last test of the process has ended.
+  tearDown(ProviderLog.open().empty);
   await testMain();
 }

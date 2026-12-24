@@ -25,6 +25,8 @@ import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_session.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'device_answers.dart';
+
 /// One demonstration session, and the container the app runs in.
 class DemoJourney {
   DemoJourney._(this.root);
@@ -32,6 +34,7 @@ class DemoJourney {
   /// Starts a session at the canonical baseline, as a visitor's first
   /// moment in the space. [persona] is who they are looking through.
   factory DemoJourney.start({DemoPersona persona = initialDemoPersona}) {
+    answerForTheDevice();
     final root = ProviderContainer();
     root.read(demoEntryProvider.notifier).enter();
     root.read(demoSessionControllerProvider.notifier).viewAs(persona);
@@ -51,5 +54,8 @@ class DemoJourney {
   /// Who the visitor is looking through right now.
   DemoPersona get persona => session.persona;
 
-  void dispose() => root.dispose();
+  void dispose() {
+    root.dispose();
+    noDeviceAnswers();
+  }
 }
