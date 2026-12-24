@@ -13,7 +13,8 @@ name: Publish · GoDaddy site package
 # The result lands in two places, both always current:
 #   * the branch `hosting/godaddy` (protected, must be kept) — the host can pull it;
 #   * `deskilo-site.zip` on the rolling pre-release `godaddy-site` — unzip it on the host.
-# The package's own files (server.js, build/build-site.mjs, README) live on that branch.
+# The package's own files (server.js, package.json, README) live on that branch; what builds
+# its public/ is tool/site/build_site.mjs here, and the package carries a copy of it.
 
 on:
   workflow_dispatch:
@@ -111,8 +112,8 @@ jobs:
           ref: ${{ env.SITE_BRANCH }}
           path: site
 
-      # The smoke script follows the dispatched workflow revision even when
-      # the caller deliberately builds an older application ref.
+      # The site builder and the smoke script follow the dispatched workflow revision
+      # even when the caller deliberately builds an older application ref.
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
@@ -125,7 +126,11 @@ jobs:
           SITE_URL: ${{ inputs.site_url }}
         run: |
           set -euo pipefail
-          node site/build/build-site.mjs --web web
+          node source/tool/site/build_site.mjs --web web --out site/public
+          # The branch shows what made it: the builder, with the one file it needs.
+          mkdir -p site/build site/web
+          cp source/tool/site/build_site.mjs site/build/build-site.mjs
+          cp source/tool/web/build_layout.mjs site/web/build_layout.mjs
           rm -f deskilo-site.zip
           (cd site && zip -qr ../deskilo-site.zip server.js package.json README.md public)
           ls -lh deskilo-site.zip
