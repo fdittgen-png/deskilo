@@ -35,6 +35,13 @@ enum LayoutError {
 
   /// An element no page can hold and that cannot be divided.
   tooTall,
+
+  /// Text that stands straight in a zone or in the root, where no element prints it. Only a strict reading refuses it.
+  looseText,
+
+  /// A second zone of the same name or a second recipient: only the last one would print. Only a strict reading refuses
+  /// it.
+  doubledZone,
 }
 
 class LayoutException implements Exception {

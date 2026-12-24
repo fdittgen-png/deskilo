@@ -11,62 +11,12 @@ import 'package:xml/xml.dart';
 
 import 'address_window_kind.dart';
 import 'layout_model.dart';
+import 'layout_strict.dart';
 import 'layout_units.dart';
+import 'layout_vocabulary.dart';
 import 'markup_guard.dart';
 
-/// The vocabulary, as tag and attribute names. `describe` and the
-/// generated how-to block read THESE, so documentation cannot list an
-/// element the reader does not accept.
-abstract final class LayoutXml {
-  static const String root = 'report-layout';
-  static const String version = '1';
-
-  static const String attrVersion = 'version';
-  static const String attrPage = 'page';
-  static const String attrMargin = 'margin';
-  static const String attrMarginTop = 'margin-top';
-  static const String attrMarginBottom = 'margin-bottom';
-
-  static const String header = 'header';
-  static const String continuation = 'continuation';
-  static const String body = 'body';
-  static const String footer = 'footer';
-  static const String recipient = 'recipient';
-
-  static const String text = 'text';
-  static const String image = 'image';
-  static const String rule = 'rule';
-  static const String spacer = 'spacer';
-  static const String table = 'table';
-  static const String col = 'col';
-  static const String row = 'row';
-  static const String cell = 'cell';
-  static const String box = 'box';
-  static const String columns = 'columns';
-  static const String column = 'column';
-  static const String markup = 'markup';
-
-  static const String attrX = 'x';
-  static const String attrY = 'y';
-  static const String attrW = 'w';
-  static const String attrH = 'h';
-  static const String attrHeight = 'height';
-  static const String attrStyle = 'style';
-  static const String attrAlign = 'align';
-  static const String attrBold = 'bold';
-  static const String attrName = 'name';
-  static const String attrFit = 'fit';
-  static const String attrSize = 'size';
-  static const String attrWindow = 'window';
-
-  /// Elements allowed inside a zone, a box or a column.
-  static const List<String> content = [
-    text, image, rule, spacer, table, box, columns, markup, //
-  ];
-
-  /// The attributes every content element accepts.
-  static const List<String> frameAttributes = [attrX, attrY, attrW, attrH];
-}
+export 'layout_vocabulary.dart';
 
 // ─── Reading ─────────────────────────────────────────────────────────
 
@@ -97,7 +47,11 @@ void _checkBounds(XmlElement root) {
 
 /// Parses a `<report-layout>` document. [source] must already be past
 /// the Liquid pass: the reader knows nothing about `{{ }}`.
-LayoutDocument parseLayoutXml(String source) {
+///
+/// With [strict] it also refuses what it would pass over in silence: an unknown attribute, loose text in the root or in a
+/// zone, a second zone of the same name. A design is checked that way before it is stored; printing stays tolerant, so
+/// the designs that are stored go on printing.
+LayoutDocument parseLayoutXml(String source, {bool strict = false}) {
   if (source.length > layoutMaxSourceLength) {
     throw const LayoutException(
         LayoutError.malformed, 'the layout is larger than the reader accepts');
@@ -154,6 +108,7 @@ LayoutDocument parseLayoutXml(String source) {
         throw LayoutException(LayoutError.unknownElement, path);
     }
   }
+  if (strict) refuseWhatIsPassedOver(root);
   return LayoutDocument(
     page: page,
     margin: margin,

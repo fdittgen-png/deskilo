@@ -36,10 +36,13 @@ export 'package:deskilo_document_pdf/deskilo_document_pdf.dart'
 /// is no longer XML. The template itself is never escaped: it IS the
 /// XML. Placeholders are seeded first (#875), so an absent one is empty
 /// rather than nil and a guarded element vanishes cleanly.
+///
+/// [strict] is for checking a design, never for printing one: see [parseLayoutXml].
 LayoutDocument renderLayoutDocument(
   String xml,
-  Map<String, Object?> data,
-) {
+  Map<String, Object?> data, {
+  bool strict = false,
+}) {
   final seeded = mapReportTexts({
     ...InvoicePdfTemplate.placeholderDefaults,
     ...data,
@@ -50,7 +53,7 @@ LayoutDocument renderLayoutDocument(
   } catch (e, st) {
     throw LayoutException(LayoutError.liquid, '$e', cause: e, stackTrace: st);
   }
-  return parseLayoutXml(rendered);
+  return parseLayoutXml(rendered, strict: strict);
 }
 
 /// [text] as the text of an element or of a quoted attribute.

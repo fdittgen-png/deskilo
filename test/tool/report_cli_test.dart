@@ -102,6 +102,17 @@ void main() {
     expect(result.stdout, contains('ISSUE'));
   }, timeout: const Timeout(Duration(minutes: 3)));
 
+  test('check refuses an attribute no element has, render prints the page', () async {
+    final out = Directory.systemTemp.createTempSync('report-cli');
+    final design = File('${out.path}/colour.xml')
+      ..writeAsStringSync(File(_sample).readAsStringSync().replaceFirst('<text ', '<text colour="red" '));
+    final checked = await _run(['check', design.path, '--out', '${out.path}/checked.pdf']);
+    expect(checked.exitCode, 2, reason: '${checked.stdout}');
+    expect(checked.stderr, contains('/text/@colour'));
+    final rendered = await _run(['render', design.path, '--out', '${out.path}/rendered.pdf']);
+    expect(rendered.exitCode, 0, reason: '${rendered.stderr}');
+  }, timeout: const Timeout(Duration(minutes: 3)));
+
   // #3981 — ink at 60 mm outside the Letter field, and a sixth address
   // line, are reported on Letter.
   test('on Letter, ink at 60 mm outside the field FAILS check with exit 1',
