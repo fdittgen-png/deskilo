@@ -27,6 +27,7 @@ final customerQuotesProvider = FutureProvider.autoDispose
       (ref, workspaceId) =>
           ref.watch(customerQuoteRepositoryProvider).quotes(workspaceId),
       retry: (_, _) => null,
+      name: 'customerQuotesProvider',
     );
 
 /// One quote with its revisions, as the server answers it now.
@@ -36,6 +37,7 @@ final customerQuoteProvider = FutureProvider.autoDispose
           .watch(customerQuoteRepositoryProvider)
           .quote(key.workspaceId, key.quoteId),
       retry: (_, _) => null,
+      name: 'customerQuoteProvider',
     );
 
 /// #4291 -- how long a new quote stays valid and the longest it may, from the

@@ -29,6 +29,7 @@ final purchasesProvider = FutureProvider.autoDispose
     .family<List<PurchaseSummary>, String>(
       (ref, workspaceId) =>
           ref.watch(purchaseRepositoryProvider).fetchPurchases(workspaceId),
+      name: 'purchasesProvider',
     );
 
 /// One document with its lines and evidence, as the pages show it: its supplier is invented while the app is filmed.
@@ -40,6 +41,7 @@ final purchaseDetailProvider = FutureProvider.autoDispose
         ref.watch(purchaseRepositoryProvider).fetchDetail(key.workspaceId, key.purchaseId),
         recordingPurchaseDetail,
       ),
+      name: 'purchaseDetailProvider',
     );
 
 /// What the space owes for approved purchases: a member's own claims, a

@@ -10,4 +10,4 @@ import '../domain/supplier_item_terms.dart';
 typedef _Key = ({String workspaceId, String supplierId, String itemId});
 
 /// The active mapping's terms for one item of one supplier; null where the supplier has none, the stock is off, or nothing is wired.
-final supplierItemTermsProvider = FutureProvider.autoDispose.family<SupplierItemTerms?, _Key>((ref, key) async => null);
+final supplierItemTermsProvider = FutureProvider.autoDispose.family<SupplierItemTerms?, _Key>((ref, key) async => null, name: 'supplierItemTermsProvider');
