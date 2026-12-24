@@ -10,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import '../../codes/dk_code.dart';
 import '../../failure/app_failure.dart';
 import '../demo_clock.dart';
+import '../demo_fixture.dart';
 import '../demo_space_ids.dart';
 import 'money/demo_standalone_invoice_commands.dart';
 import 'money/standalone/demo_standalone_domain.dart';
@@ -18,18 +19,24 @@ import 'purchases/demo_purchases_domain.dart';
 /// One JSON object of the projects door.
 typedef _Row = Map<String, Object?>;
 
+/// The projects of one business and what was recorded on them.
 typedef _Book = ({List<_Row> projects, List<_Row> entries});
 
-/// The Demo's projects door, in memory for this demo scope; its drafts go
-/// through Money's own [sales] and [purchases], as the server's do. [vatPercent] is the business's own rate, which the
-/// bill of a cost before VAT states.
+/// The books of a visit, by business. They belong to the visit and not to the person it is looked at through; kept beside
+/// the fixture and not in it: the fixture knows no projects.
+final _booksOf = Expando<Map<String, _Book>>('demo projects');
+
+/// The Demo's projects door, in memory for the [visit], whichever person looks; without one, for this door alone. Its
+/// drafts go through Money's own [sales] and [purchases], as the server's do. [vatPercent] is the business's own rate,
+/// which the bill of a cost before VAT states.
 Future<Map<String, Object?>> Function(String, String, Map<String, Object?>)
 demoProjects(
   StandaloneInvoiceCommands Function() sales,
   PurchaseRepository Function() purchases, {
   double Function()? vatPercent,
+  DemoFixture? visit,
 }) {
-  final books = <String, _Book>{};
+  final books = visit == null ? <String, _Book>{} : _booksOf[visit] ??= {};
   return (w, op, data) async {
     final book = books.putIfAbsent(
       w,

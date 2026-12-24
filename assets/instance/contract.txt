@@ -2543,6 +2543,24 @@ constraint project_entries.project_entries_sell_check CHECK ((sell > (0)::numeri
 constraint project_entries.project_entries_workspace_id_project_fkey FOREIGN KEY (workspace_id, project) REFERENCES freelance_projects(workspace_id, id)
 constraint project_entries.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint project_entries.system_company_present CHECK ((company_id IS NOT NULL))
+constraint project_task_links.project_task_links_check CHECK ((from_task <> to_task))
+constraint project_task_links.project_task_links_kind_check CHECK ((kind = ANY (ARRAY['finish_start'::text, 'start_start'::text, 'finish_finish'::text, 'start_finish'::text])))
+constraint project_task_links.project_task_links_lag_check CHECK (((lag >= '-2000'::integer) AND (lag <= 2000)))
+constraint project_task_links.project_task_links_pkey PRIMARY KEY (from_task, to_task)
+constraint project_task_links.project_task_links_workspace_id_project_from_task_fkey FOREIGN KEY (workspace_id, project, from_task) REFERENCES project_tasks(workspace_id, project, id) ON DELETE CASCADE
+constraint project_task_links.project_task_links_workspace_id_project_to_task_fkey FOREIGN KEY (workspace_id, project, to_task) REFERENCES project_tasks(workspace_id, project, id) ON DELETE CASCADE
+constraint project_task_links.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint project_task_links.system_company_present CHECK ((company_id IS NOT NULL))
+constraint project_tasks.project_tasks_check CHECK (((promised IS NULL) OR (days = 0)))
+constraint project_tasks.project_tasks_check1 CHECK ((((done_from IS NULL) = (done_to IS NULL)) AND (done_to >= done_from)))
+constraint project_tasks.project_tasks_days_check CHECK (((days >= 0) AND (days <= 2000)))
+constraint project_tasks.project_tasks_phase_check CHECK ((length(phase) <= 60))
+constraint project_tasks.project_tasks_pkey PRIMARY KEY (id)
+constraint project_tasks.project_tasks_title_check CHECK (((length(TRIM(BOTH FROM title)) >= 1) AND (length(TRIM(BOTH FROM title)) <= 120)))
+constraint project_tasks.project_tasks_workspace_id_project_fkey FOREIGN KEY (workspace_id, project) REFERENCES freelance_projects(workspace_id, id) ON DELETE CASCADE
+constraint project_tasks.project_tasks_workspace_id_project_id_key UNIQUE (workspace_id, project, id)
+constraint project_tasks.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint project_tasks.system_company_present CHECK ((company_id IS NOT NULL))
 constraint provenance_envelopes.provenance_envelopes_pkey PRIMARY KEY (result_kind, result_id)
 constraint provenance_envelopes.provenance_envelopes_result_kind_check CHECK ((result_kind = ANY (ARRAY['invoice'::text, 'book_export'::text, 'file_delivery'::text, 'accounting_delivery'::text, 'transmission'::text, 'invoice_original'::text])))
 constraint provenance_envelopes.provenance_envelopes_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -6435,6 +6453,7 @@ routine public.profiles_auth_locale() -> trigger | function | definer | volatile
 routine public.profiles_default_workspace_ref() -> trigger | function | definer | volatile | exec:service_role | body:8ca04a9d8556
 routine public.project_bill_line(title text, e project_entries) -> jsonb | function | invoker | stable | exec:service_role | body:a217f3c0ad50
 routine public.project_book_readable_by(p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:710349739b5f
+routine public.project_schedule_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:44957ec638fa
 routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6bd8696229c9
 routine public.propose_price_negotiation(p_member_id uuid, p_fee_cents integer, p_overage_fee_cents integer, p_discount_percent numeric, p_note text, p_valid_from date, p_subscription_pct integer, p_items jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:629fe93a2903
 routine public.protect_enrolled_installation() -> trigger | function | invoker | volatile | exec: | body:1bfa66ade934
@@ -7277,7 +7296,7 @@ routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | fu
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_journey_write(p_workspace_id uuid, p_answers jsonb, p_levels jsonb, p_expected_version integer, p_request_id uuid, p_answer_sources jsonb, p_level_sources jsonb, p_undecided text[], p_catalogue_version integer) -> jsonb | function | definer | volatile | exec:service_role | body:50376451aa13
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:ee404aa15ad6
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:06b69d417100
+routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:f140d8eaa16d
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:7ee9f450cc63
 routine public.setup_member_rights_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:fa33dc1d0dfa
@@ -8341,6 +8360,8 @@ trigger profiles.public_person_card_on_name CREATE TRIGGER public_person_card_on
 trigger profiles.refresh_public_profile CREATE TRIGGER refresh_public_profile AFTER UPDATE OF display_name ON public.profiles FOR EACH ROW EXECUTE FUNCTION refresh_public_profile_cards()
 trigger profiles.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger project_entries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.project_entries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger project_task_links.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.project_task_links FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger project_tasks.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.project_tasks FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger provenance_envelopes.provenance_envelopes_immutable CREATE TRIGGER provenance_envelopes_immutable BEFORE DELETE OR UPDATE ON public.provenance_envelopes FOR EACH ROW EXECUTE FUNCTION provenance_envelopes_immutable()
 trigger provenance_envelopes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.provenance_envelopes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger provider_payouts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.provider_payouts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()

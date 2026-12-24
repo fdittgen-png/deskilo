@@ -1090,6 +1090,29 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 **Voir aussi:** [Émettre une facture](help:user.invoicing.new-invoice)
 
+<!-- anchor: user.invoicing.project-schedule -->
+### Planifier un projet
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous voulez savoir quand un projet peut se terminer, et quelle tâche en décide. Le planning dessine les tâches, ce qui dépend de quoi, et les jalons.
+
+**Étapes**
+
+1. Ouvrez un projet et touchez **Planning**.
+2. Touchez **Nouvelle tâche**. Dites **Ce qu'il y a à faire** et combien de **Jours ouvrés** il faut ; 0 en fait un jalon. Sous **Commence après**, choisissez les tâches qu'elle attend.
+3. Lisez au-dessus du diagramme quand le projet se termine. Une tâche marquée **Détermine la date de fin** déplace la fin avec chaque jour qu'elle dure en plus ; les autres montrent leurs **Jours de marge**.
+4. Faites glisser une tâche vers un autre jour, tirez sur sa fin, ou faites-la glisser sur une autre tâche pour qu'elle commence après elle. Tout ce qui l'attend suit tant que vous la tenez. **Annuler** défait la modification.
+
+**Bon à savoir**
+
+- Le travail est prévu les jours où votre entreprise est ouverte. **Pas avant** empêche une tâche de commencer trop tôt.
+- Un jalon peut porter le jour que vous avez **Promis pour le** ; s'il recule, le diagramme continue de montrer ce jour. La **Fin** du projet est son **Échéance** dans le diagramme.
+- Quand une tâche est faite, saisissez **Réellement commencé le** et **Réellement terminé le** : ce qui l'attend est planifié à partir de ces jours.
+- Le planning existe dès que **Planning de projet** est activé, sous [Fonctionnalités](app:/features). **Enregistrer comme fichier d'agenda** transmet ses jours à Outlook, Calendrier Apple ou Google Agenda.
+
+**Voir aussi:** [Mener un projet client](help:user.invoicing.projects) · [Jour, semaine, mois et liste dans le Calendrier](help:user.reserve.calendar-views)
+
 <!-- anchor: user.invoicing.open -->
 ### Suivre une facture
 

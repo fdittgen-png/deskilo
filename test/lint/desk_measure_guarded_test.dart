@@ -40,6 +40,7 @@ const _notGuardedYet = <String, String>{
   '/sessions/appointment/client': '#4356 a board with a panel beside it, a form on a phone: appointment_desk_test and session_clients_screen_test render it at phone and desk widths; joins the guards with the sessions guard',
   '/sessions/held': '#3633 a list: session_holdings_screen_test renders it at desk width and on a phone; joins the guards with the sessions guard (S2)',
   '/settings/devices': '#4466 a form: its widget tests measure it at phone and desk widths; joins the guards with the till guard',
+  '/money/projects/:id/schedule': '#5073 a chart, a list of it on a phone and a form: project_schedule_screen_test renders it at phone and desk widths, with the phone guards',
   // A record at its address under a guarded list.
   // The purchase orders: guarded by their own leaf.
   // Each had two causes, fixed on two branches (#3946 its Tab order, #3947

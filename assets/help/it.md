@@ -8092,6 +8092,28 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 
 **Vedi anche:** [Emettere una fattura](help:user.invoicing.new-invoice)
 
+### Pianificare un progetto
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Vuole sapere quando un progetto può finire e quale attività lo decide. La pianificazione disegna le attività, che cosa dipende da che cosa, e le tappe.
+
+**Passaggi**
+
+1. Apra un progetto e tocchi **Pianificazione**.
+2. Tocchi **Nuova attività**. Dica **Che cosa c'è da fare** e quanti **Giorni lavorativi** richiede; 0 ne fa una tappa. In **Inizia dopo** scelga le attività che attende.
+3. Legga sopra il diagramma quando finisce il progetto. Un'attività segnata **Determina la data di fine** sposta la fine con ogni giorno in più; le altre mostrano i loro **Giorni di margine**.
+4. Trascini un'attività su un altro giorno, ne tiri la fine, oppure la trascini su un'altra attività perché inizi dopo di essa. Tutto ciò che l'attende la segue mentre la tiene. **Annulla** toglie la modifica.
+
+**Da sapere**
+
+- Il lavoro è pianificato nei giorni in cui la Sua attività è aperta. **Non prima del** evita che un'attività inizi troppo presto.
+- Una tappa può portare il giorno che ha promesso: **Promesso per il**. Se slitta, il diagramma continua a mostrare quel giorno. La **Fine** del progetto è la sua **Scadenza** nel diagramma.
+- Quando un'attività è fatta, inserisca **Iniziata davvero il** e **Finita davvero il**: ciò che l'attende è pianificato da questi giorni.
+- La pianificazione c'è non appena **Pianificazione dei progetti** è attiva, in [Funzionalità](app:/features). **Salva come file di calendario** passa i suoi giorni a Outlook, Calendario Apple o Google Calendar.
+
+**Vedi anche:** [Seguire un progetto cliente](help:user.invoicing.projects) · [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views)
+
 ### Seguire una fattura
 
 **Destinatari:** Proprietario · Amministratore fatturazione

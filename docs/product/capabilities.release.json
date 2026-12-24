@@ -2233,6 +2233,12 @@
       "capabilities": []
     },
     {
+      "key": "projectSchedule",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "promotions",
       "maturity": "beta",
       "lifecycle": "active",

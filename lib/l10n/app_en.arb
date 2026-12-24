@@ -26789,6 +26789,14 @@
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
+  "featureProjectScheduleDesc": "Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.",
+  "@featureProjectScheduleDesc": {
+    "description": "calendar: description of the feature that plans a project's tasks and shows its critical path"
+  },
+  "featureProjectScheduleTitle": "Project schedule",
+  "@featureProjectScheduleTitle": {
+    "description": "calendar: name of the feature that plans a project's tasks and shows its critical path"
+  },
   "featurePromotionsDesc": "An item may carry a promotional price with a start and an end date. While the business's own date is within them, the till, a quote or an invoice line and the price tag take the promotional price; a receipt or an invoice keeps the price it charged.",
   "@featurePromotionsDesc": {
     "description": "#4681 promotional prices: featurePromotionsDesc"
@@ -52850,6 +52858,70 @@
   "@profilesTitle": {
     "description": "Profile switcher screen (#89): one profile per workspace membership"
   },
+  "projectScheduleChangeTask": "Change task",
+  "@projectScheduleChangeTask": {
+    "description": "calendar: title of the form of a task of a project schedule"
+  },
+  "projectScheduleDaysProblem": "Enter a whole number from 0 to 2000.",
+  "@projectScheduleDaysProblem": {
+    "description": "calendar: problem under the field of the working days of a task"
+  },
+  "projectScheduleDoneProblem": "Give both days, the end not before the beginning.",
+  "@projectScheduleDoneProblem": {
+    "description": "calendar: problem under the days a finished task really took"
+  },
+  "projectScheduleFieldAfter": "Starts after",
+  "@projectScheduleFieldAfter": {
+    "description": "calendar: field: the task that has to end before this one starts"
+  },
+  "projectScheduleFieldDays": "Working days",
+  "@projectScheduleFieldDays": {
+    "description": "calendar: field: how many working days a task takes"
+  },
+  "projectScheduleFieldDaysHelp": "0 makes it a milestone.",
+  "@projectScheduleFieldDaysHelp": {
+    "description": "calendar: help under the field of the working days of a task"
+  },
+  "projectScheduleFieldDoneFrom": "Really began on",
+  "@projectScheduleFieldDoneFrom": {
+    "description": "calendar: field: the day a finished task really began"
+  },
+  "projectScheduleFieldDoneTo": "Really ended on",
+  "@projectScheduleFieldDoneTo": {
+    "description": "calendar: field: the day a finished task really ended"
+  },
+  "projectScheduleFieldNotBefore": "Not before",
+  "@projectScheduleFieldNotBefore": {
+    "description": "calendar: field: the first day a task may start on"
+  },
+  "projectScheduleFieldPhase": "Phase",
+  "@projectScheduleFieldPhase": {
+    "description": "calendar: field: the heading a task of a project stands under"
+  },
+  "projectScheduleFieldPromised": "Promised for",
+  "@projectScheduleFieldPromised": {
+    "description": "calendar: field: the day a milestone was promised to the customer for"
+  },
+  "projectScheduleFieldTitle": "What is to be done",
+  "@projectScheduleFieldTitle": {
+    "description": "calendar: field: the name of a task of a project schedule"
+  },
+  "projectScheduleNewTask": "New task",
+  "@projectScheduleNewTask": {
+    "description": "calendar: button and title: adds a task to a project schedule"
+  },
+  "projectScheduleNone": "No task yet. With the first ones you see when the project can end.",
+  "@projectScheduleNone": {
+    "description": "calendar: said on the page of a project schedule without a task"
+  },
+  "projectScheduleRemove": "Remove task",
+  "@projectScheduleRemove": {
+    "description": "calendar: button in the form of a task: takes it out of the schedule. It can be undone"
+  },
+  "projectScheduleTitle": "Schedule",
+  "@projectScheduleTitle": {
+    "description": "calendar: title and button of the page with the tasks of a project on their days"
+  },
   "projectsAddKind": "+ {kind}",
   "@projectsAddKind": {
     "description": "Chip that adds an entry of a kind (time, sale, purchase, partner) to the open project.",
@@ -63165,6 +63237,10 @@
   "searchWordsFunctionPaymentReminders": "unpaid, overdue, chase",
   "@searchWordsFunctionPaymentReminders": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Automatic payment reminders\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionProjectSchedule": "gantt, timeline, deadline, to-do list",
+  "@searchWordsFunctionProjectSchedule": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Project schedule\"; words a person would type, not a translation"
   },
   "searchWordsFunctionPromotions": "sale, special offer",
   "@searchWordsFunctionPromotions": {
