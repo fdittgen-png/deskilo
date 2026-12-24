@@ -6,11 +6,31 @@
 import 'package:deskilo/core/demo/data/demo_money.dart'
     show demoBrightonClasses, demoStudioPilatesMatId, demoStudioYogaFlowId;
 import 'package:deskilo/core/demo/data/fixture_clock.dart';
+import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart' show demoStudioSpaceId;
 import 'package:deskilo/core/demo/seed/demo_session_facts.dart' show demoSessionCancelHours;
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoSessionProducts, demoSessionTimetable;
 import 'package:deskilo/core/demo/seed/demo_studio_course.dart' show demoStudioCourseEntryId;
+import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_history_seed.dart';
+import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/features/events/providers/event_providers.dart';
+import 'package:deskilo/features/money/application/receivables_answers.dart';
+import 'package:deskilo/features/money/presentation/invoicing/invoicing_reads.dart';
+import 'package:deskilo/features/money/providers/customer_statement_providers.dart';
+import 'package:deskilo/features/money/providers/invoice_book_providers.dart';
+import 'package:deskilo/features/money/providers/member_account_providers.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/recorded_payments_providers.dart';
+import 'package:deskilo/features/workspace/domain/bi_query.dart';
+import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/providers/bi_providers.dart';
+import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The bank holidays of England that fall on a weekday, as published, for every year a span below touches.
@@ -174,6 +194,37 @@ void _nobodyWaitsBesideAFreePlace(DemoStudioHistory h) {
     }
   }
   expect(h.bookings.where((b) => b.fromWaitingList).length, h.waits.where((w) => w.placed).length);
+}
+
+/// The Demo's [fixture] looking at Studio Brighton as Ada, who owns it, with everything the invoicing page reads answered.
+Future<ProviderContainer> _studioOf(DemoFixture fixture) async {
+  fixture.revealStudio(); // the Demo's link to the studio opens it
+  final studio = fixture.workspaces.workspaces.firstWhere((w) => w.id == demoStudioSpaceId);
+  final container = ProviderContainer(
+    overrides: [...demoOverrides(fixture), currentWorkspaceProvider.overrideWith((ref) async => studio)],
+  );
+  addTearDown(container.dispose);
+  await container.read(currentWorkspaceProvider.future);
+  container.read(enabledFeaturesSyncProvider);
+  await container.read(enabledFeaturesProvider.future);
+  for (final keep in [
+    container.listen(invoiceMatchesProvider, (_, _) {}),
+    container.listen(invoiceRemindersProvider, (_, _) {}),
+    container.listen(invoiceTransmissionsProvider, (_, _) {}),
+    container.listen(eventsProvider, (_, _) {}),
+    container.listen(dunningHoldsProvider, (_, _) {}),
+    container.listen(myMemberProvider, (_, _) {}),
+    container.listen(invoicingReaderProvider, (_, _) {}),
+  ]) {
+    addTearDown(keep.close);
+  }
+  await container.read(invoiceMatchesProvider.future);
+  await container.read(invoiceRemindersProvider.future);
+  await container.read(invoiceTransmissionsProvider.future);
+  await container.read(eventsProvider.future);
+  await container.read(dunningHoldsProvider.future);
+  await container.read(myMemberProvider.future);
+  return container;
 }
 
 void main() {
@@ -360,5 +411,137 @@ void main() {
     expect(people.every((c) => c.id.startsWith('brighton-customer-')), isTrue);
     expect(people.where((c) => c.left != null), isNotEmpty);
     expect(people.where((c) => c.left == null).length, greaterThan(10));
+  });
+
+  group('in the Demo', () {
+    // ten in the morning in Paris, nine in Brighton, on the day of the tests
+    final fixture = DemoFixture.build(now: DateTime.utc(kTestNow.year, kTestNow.month, kTestNow.day, 8));
+    final facts = demoStudioHistory(kTestNow);
+
+    /// The invoices of the history among those the studio's page lists.
+    Future<List<Invoice>> listed(ProviderContainer studio) async => [
+      for (final i in await studio.read(invoicesProvider.future))
+        if (i.number.startsWith('SBC-')) i,
+    ];
+
+    test('its customers are members of the studio, and who left has left', () async {
+      final studio = await _studioOf(fixture);
+      final members = {for (final m in await studio.read(workspaceMembersProvider.future)) m.id: m};
+      final names = fixture.space(DemoSpaceKey.studio).workspaces.memberNames;
+      for (final c in facts.customers) {
+        expect(members[c.id]?.status, c.left == null ? MemberStatus.active : MemberStatus.exited, reason: c.name);
+        expect(members[c.id]!.joinedAt, c.joined, reason: c.name);
+        expect(names[c.id], c.name);
+      }
+      expect(members.values.map((m) => m.id).toSet(), hasLength(members.length));
+    });
+
+    test('its invoices page lists one invoice for each sale, beside the course and the rooms', () async {
+      final studio = await _studioOf(fixture);
+      final books = await listed(studio);
+      expect(
+        books.map((i) => (i.number, i.memberId, i.totalCents, i.currency)),
+        unorderedEquals(facts.invoices.map((i) => (i.number, i.sale.customerId, i.totalMinor, 'GBP'))),
+      );
+      for (final i in books) {
+        expect(i.lines.fold(0, (sum, l) => sum + l.amountCents), i.totalCents, reason: i.number);
+        expect(i.title, isNotEmpty);
+      }
+      final all = await studio.read(invoicesProvider.future);
+      expect({for (final i in all) i.number}, hasLength(all.length), reason: 'no number twice');
+      expect(all.map((i) => i.number), containsAll(['SB-2026-0001', 'SB-2026-0002']), reason: 'their own series');
+      final owed = studio.read(invoicingReaderProvider).read(books).fold(0, (int sum, r) => sum + r.openMinor);
+      expect(owed, facts.count().openMinor);
+    });
+
+    for (final (name, from, until) in [
+      ('one month', DateTime(2026, 3), DateTime(2026, 3, 31)),
+      ('the whole span', DateTime(2023), DateTime(2026, 5, 12)),
+    ]) {
+      test('its invoices, its payments and its analysis give the sums of the facts for $name', () async {
+        final studio = await _studioOf(fixture);
+        final count = facts.count(from: from, until: until);
+        expect(count.invoicedMinor, greaterThan(0));
+        final inside = [
+          for (final i in await listed(studio))
+            if (!i.issuedAt.isBefore(from) && i.issuedAt.isBefore(_next(until))) i,
+        ];
+        expect(inside.fold(0, (sum, i) => sum + i.totalCents), count.invoicedMinor);
+        final matches = await studio.read(invoiceMatchesProvider.future);
+        expect(inside.fold(0, (sum, i) => sum + (matches[i.id]?.paidCents ?? 0)), count.paidMinor);
+        final window = (workspaceId: demoStudioSpaceId, from: from, to: until);
+        final received = await studio.read(receivedPaymentsProvider(window).future);
+        expect(received.fold(0, (sum, p) => sum + p.minor), count.receivedMinor);
+        expect(received.map((p) => p.currency).toSet(), {'GBP'});
+        final summary = await studio
+            .read(financeKpiRepositoryProvider)
+            .summary(
+              demoStudioSpaceId,
+              fromMonth: yearMonth(from.year, from.month),
+              toMonth: yearMonth(until.year, until.month),
+            );
+        expect(summary.invoicedMinor, count.invoicedMinor);
+        expect(summary.collectedMinor, count.receivedMinor);
+      });
+    }
+
+    test('the page of its analysis shows last month as the facts have it', () async {
+      final studio = await _studioOf(fixture);
+      final count = facts.count(from: DateTime(2026, 4), until: DateTime(2026, 4, 30));
+      for (final (id, minor) in [
+        ('finance.invoiced', count.invoicedMinor),
+        ('finance.collected', count.receivedMinor),
+      ]) {
+        final keep = studio.listen(
+          biModuleResultProvider(demoStudioSpaceId, id, const BiQueryContext(period: BiPeriodRef.relative(-1))),
+          (_, _) {},
+        );
+        addTearDown(keep.close);
+        final r = await studio.read(
+          biModuleResultProvider(demoStudioSpaceId, id, const BiQueryContext(period: BiPeriodRef.relative(-1))).future,
+        );
+        expect(r.total.current.numerator, minor, reason: id);
+      }
+    });
+
+    test('each customer finds their own sums on their page', () async {
+      final studio = await _studioOf(fixture);
+      final now = studio.read(clockProvider).now();
+      for (final c in facts.customers) {
+        final mine = facts.invoices.where((i) => i.sale.customerId == c.id).toList();
+        final books = [
+          for (final i in await studio.read(memberInvoicesProvider(c.id).future))
+            if (i.number.startsWith('SBC-')) i,
+        ];
+        expect(books.fold(0, (sum, i) => sum + i.totalCents), mine.fold(0, (sum, i) => sum + i.totalMinor), reason: c.name);
+        // Ellie's place in the course is invoiced too, and still open
+        final open = mine.where((i) => i.paidOn == null).fold(0, (sum, i) => sum + i.totalMinor);
+        final others = [
+          for (final i in await studio.read(memberInvoicesProvider(c.id).future))
+            if (!i.number.startsWith('SBC-')) i.totalCents,
+        ].fold(0, (int sum, cents) => sum + cents);
+        final account = await studio.read(memberAccountProvider(c.id).future);
+        expect(account.openTotalCents, open + others, reason: c.name);
+        expect(account.creditCents, 0, reason: '${c.name}: every payment settled its invoice');
+        final paid = [
+          for (final e in await studio.read(memberLedgerProvider(c.id).future))
+            if (e.kind == LedgerKind.credit) e.amountCents,
+        ].fold(0, (int sum, cents) => sum + cents);
+        expect(paid, mine.where((i) => i.paidOn != null).fold(0, (sum, i) => sum + i.totalMinor), reason: c.name);
+        final statement = await studio.read(customerStatementReaderProvider).read(demoStudioSpaceId, c.id, now);
+        expect(statement.currencies.fold(0, (sum, s) => sum + s.stillDueCents), open + others, reason: c.name);
+        expect(statement.currencies.fold(0, (sum, s) => sum + s.unappliedCents), 0, reason: c.name);
+      }
+    });
+
+    test('is worked out when the studio is opened, and leaves the reference business as it was', () async {
+      final fresh = DemoFixture.build(now: DateTime.utc(kTestNow.year, kTestNow.month, kTestNow.day, 8));
+      final money = fresh.space(DemoSpaceKey.home).money;
+      final before = (money.invoices.length, money.ledger.length, money.invoiceMatchesStore.length);
+      expect(fresh.builtSpaces, isNot(contains(DemoSpaceKey.studio)));
+      expect(fresh.space(DemoSpaceKey.studio).money.invoices.length, greaterThan(facts.invoices.length));
+      expect((money.invoices.length, money.ledger.length, money.invoiceMatchesStore.length), before);
+      expect(money.invoices.where((i) => i.workspaceId == demoStudioSpaceId), isEmpty);
+    });
   });
 }
