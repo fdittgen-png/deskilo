@@ -4,7 +4,7 @@
 import 'package:deskilo_document_model/deskilo_document_model.dart';
 import 'package:pdf/widgets.dart' as pw;
 
-import 'layout_pdf.dart' show layoutImageNames;
+import 'layout_image_names.dart';
 
 /// A drawing the host adds to a document: an `<image>` of its [name] draws it
 /// there; a design that names none gets it under its body.
