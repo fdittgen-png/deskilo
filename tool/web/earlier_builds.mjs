@@ -65,15 +65,37 @@ async function take(build, earlier, dir) {
   return true;
 }
 
+/// More bytes than this on top of the build before, and the run warns.
+const growthLimit = 100000;
+
+/// What the first load of [bytes] is beside that of the build [before], if
+/// there is one: the sentence for the summary, and the warning when it grew
+/// by more than the limit.
+function growthOf(bytes, before) {
+  const words = (number) => number.toLocaleString('en-US');
+  if (!before) return {sentence: `First load: ${words(bytes)} bytes.`, warning: null};
+  const more = bytes - before.first_load_bytes;
+  const difference = more === 0 ? 'as much as' : `${words(Math.abs(more))} ${more > 0 ? 'more' : 'less'} than`;
+  return {
+    sentence: `First load: ${words(bytes)} bytes, ${difference} the build before it.`,
+    warning: more > growthLimit
+      ? `::warning title=First load::The first load grew from ${words(before.first_load_bytes)} to ${words(bytes)} bytes.`
+      : null,
+  };
+}
+
 /// One line of the summary for a build in the list.
 const line = (build, what) => `| \`${build.commit.slice(0, 10)}\` | ${build.time} | ${build.first_load_bytes} | ${what} |`;
 
 /// Puts the [earlier] builds of the list beside the new one and writes the
-/// new list; returns the summary.
+/// new list; returns the summary. A warning goes to stderr: the runner reads
+/// it there, and the summary, which is made of stdout, does not hold it.
 async function publish(live, builds, {dir, commit, run, trace, earlier}) {
   const {first_frame_bytes: bytes} = JSON.parse(await readFile(trace, 'utf8'));
   const added = entryOf({commit, run: Number(run), time: new Date().toISOString(), first_load_bytes: bytes});
   if (!added) throw new Error(`the new build has no commit, run or first-load bytes: '${commit}', '${run}', '${bytes}'`);
+  const growth = growthOf(bytes, wanted(live.builds, commit, 1)[0]);
+  if (growth.warning) console.error(growth.warning);
   const list = [added];
   const lines = [line(added, 'new')];
   for (const build of builds) {
@@ -86,6 +108,7 @@ async function publish(live, builds, {dir, commit, run, trace, earlier}) {
     '### Builds side by side', '',
     ...(live.note ? [live.note, ''] : []),
     ...(live.bad ? [`${live.bad} entries of the live list could not be read and were left out.`, ''] : []),
+    growth.sentence, '',
     '| Build | Published | First load, bytes | |', '| --- | --- | ---: | --- |', ...lines,
   ].join('\n');
 }

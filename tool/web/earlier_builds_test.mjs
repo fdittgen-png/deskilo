@@ -37,16 +37,19 @@ function withSite({status = '200', live = '', artifacts = []}, body) {
     put(`earlier/${commit}/index.html`, 'older page');
     put(`earlier/${commit}/assets/assets/help/images/a.jpg`, 'older picture');
   }
+  let warned = '';
   const call = (...args) => {
     const r = spawnSync(process.execPath,
       [script, ...args, '--build', now, '--keep', '2', '--live', join(root, 'live.json'), '--status', status], {encoding: 'utf8'});
     assert.equal(r.status, 0, r.stderr);
+    warned = r.stderr;
     return r.stdout;
   };
   const site = join(root, 'site');
   try {
     body({
       site,
+      warned: () => warned,
       plan: () => call('plan').split('\n').filter(Boolean),
       publish: () => call('publish', '--dir', site, '--run', '77', '--trace', join(root, 'trace.json'), '--earlier', join(root, 'earlier')),
       list: () => JSON.parse(readFileSync(join(site, 'builds.json'), 'utf8')).builds,
@@ -129,4 +132,39 @@ test('the same commit published again stands in the list once', () => {
       publish();
       assert.deepEqual(list().map((b) => b.commit), [now, two, one]);
     });
+});
+
+/// The live list with [bytes] as the first load of its newest other build.
+const liveWith = (bytes) => ({builds: [
+  entry(now, 24, {first_load_bytes: 1}), entry(one, 21, {first_load_bytes: 2}), entry(two, 23, {first_load_bytes: bytes}),
+]});
+
+test('the summary says how much the first download grew since the newest other build', () => {
+  for (const [before, words] of [
+    [10117109, '12,345 more than the build before it'],
+    [10129554, '100 less than the build before it'],
+    [10129454, 'as much as the build before it'],
+    [10029454, '100,000 more than the build before it'],
+  ]) {
+    withSite({live: liveWith(before)}, ({publish, warned}) => {
+      assert.ok(publish().includes(`First load: 10,129,454 bytes, ${words}.`), words);
+      assert.equal(warned(), '', words);
+    });
+  }
+});
+
+test('a first download that grew by more than 100,000 bytes is a warning beside the summary', () => {
+  withSite({live: liveWith(10029453)}, ({publish, warned}) => {
+    const said = publish();
+    assert.match(said, /First load: 10,129,454 bytes, 100,001 more than/);
+    assert.doesNotMatch(said, /::warning/);
+    assert.match(warned(), /^::warning title=First load::[^\n]*10,029,453[^\n]*10,129,454[^\n]*\n$/);
+  });
+});
+
+test('without a list there is nothing to compare, and nothing warns', () => {
+  withSite({status: '404', live: null}, ({publish, warned}) => {
+    assert.match(publish(), /First load: 10,129,454 bytes\.\n/);
+    assert.equal(warned(), '');
+  });
 });
