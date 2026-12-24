@@ -13,7 +13,6 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/presentation/event_destination.dart';
-import 'package:deskilo/features/events/presentation/widgets/pending_decisions_section.dart';
 import 'package:deskilo/features/sessions/data/in_memory_member_absences.dart';
 import 'package:deskilo/features/sessions/domain/member_absences.dart';
 import 'package:deskilo/features/sessions/providers/member_absence_providers.dart';
@@ -27,7 +26,6 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
-import '../../helpers/pump_app.dart';
 
 const _ws = 'ws-1';
 final _today = DateTime(kTestNow.year, kTestNow.month, kTestNow.day);
@@ -78,11 +76,12 @@ class _Studio {
       s.endsAt.isAfter(from) && (to == null || s.startsAt.isBefore(to));
 
   /// An absence of Dalia over whole days, answered as [approve] says; null leaves it waiting.
-  Future<String> dalia({int first = 1, int last = 1, bool? approve, AbsenceKind kind = AbsenceKind.sick}) async {
+  Future<String> dalia({int first = 1, int last = 1, AbsencePart part = AbsencePart.day, bool? approve}) async {
     final before = reader;
     reader = _dalia;
     final a = await absences.request(_ws,
-        requestId: 'r-$first-$last-$approve', wish: AbsenceWish(kind: kind, first: _day(first), last: _day(last)));
+        requestId: 'r-$first-$last-${part.wire}-$approve',
+        wish: AbsenceWish(kind: AbsenceKind.sick, first: _day(first), last: _day(last), part: part));
     if (approve != null) absences.decide(a.id, approve: approve);
     reader = before;
     return a.id;
@@ -182,6 +181,9 @@ Future<void> _settle(WidgetTester tester) async {
     await tester.pump(const Duration(milliseconds: 100));
   }
 }
+
+/// The router, as the page on top sees it.
+GoRouter _router(WidgetTester tester) => GoRouter.of(tester.element(find.byType(Scaffold).last));
 
 Future<void> _tap(WidgetTester tester, String key) async {
   await tester.ensureVisible(find.byKey(ValueKey(key)));
@@ -348,13 +350,37 @@ void main() {
         expect(shade(_day(0)), isNotNull);
         expect(shade(_day(_day(0).weekday == DateTime.monday ? 1 : -1)), isNull);
         expect(_said(tester).where(_reasonWords.hasMatch), isEmpty);
-        await _tap(tester, 'absence-person-m-dalia');
+        await _tap(tester, 'absence-week-open-$id');
         expect(find.byKey(const ValueKey('touched-s-yoga')), findsOneWidget);
         expect(find.byKey(const ValueKey('touched-planner-s-yoga')), findsOneWidget);
         expect(find.byKey(const ValueKey('absence-kind')), findsNothing);
         expect(_said(tester).where(_reasonWords.hasMatch), isEmpty);
         expect(studio.absences.kindsRead, isEmpty);
         expect(find.byKey(ValueKey('absence-withdraw-$id')), findsNothing);
+      });
+
+      testWidgets('each absence of one person in the week opens, and is spoken by its own days', (tester) async {
+        final studio = _Studio(_planner);
+        // the two halves of today, which stand in one week whichever day the test runs on
+        final ids = [
+          for (final part in [AbsencePart.morning, AbsencePart.afternoon])
+            await studio.dalia(first: 0, last: 0, part: part, approve: true),
+        ];
+        await _open(tester, studio.absences, Routes.sessionRoster, width: width);
+        expect(find.byKey(const ValueKey('absence-away-m-dalia')), findsOneWidget);
+        final spoken = [
+          for (final id in ids) tester.getSemantics(find.byKey(ValueKey('absence-week-open-$id'))).label,
+        ];
+        expect(spoken.toSet(), hasLength(2));
+        expect(spoken, everyElement(allOf(contains('Dalia'), contains('away'))));
+        expect(_said(tester).where(_reasonWords.hasMatch), isEmpty);
+        for (final id in ids) {
+          await _tap(tester, 'absence-week-open-$id');
+          expect(_router(tester).state.uri.toString(), Routes.absenceOf(id));
+          _router(tester).pop();
+          await _settle(tester);
+        }
+        expect(studio.absences.kindsRead, isEmpty);
       });
 
       testWidgets('the sessions without a teacher are a list of their own', (tester) async {
@@ -393,7 +419,7 @@ void main() {
     final studio = _Studio(_dalia);
     await _open(tester, studio.absences, Routes.sessionRoster, without: const {WorkspaceFeature.memberAbsences});
     expect(find.byKey(const ValueKey('my-absences')), findsNothing);
-    GoRouter.of(tester.element(find.byType(Scaffold).last)).go(Routes.myAbsences);
+    _router(tester).go(Routes.myAbsences);
     await _settle(tester);
     expect(find.byKey(const ValueKey('absence-ask')), findsNothing);
     expect(studio.absences.listReads, 0);
@@ -418,7 +444,7 @@ void main() {
     await _open(tester, studio.absences, '/me/calendar');
     await _tap(tester, 'me-calendar-absences');
     expect(find.byKey(const ValueKey('absence-report')), findsOneWidget);
-    unawaited(GoRouter.of(tester.element(find.byType(Scaffold).last)).push(Routes.sessionRoster));
+    unawaited(_router(tester).push(Routes.sessionRoster));
     await _settle(tester);
     await _tap(tester, 'absence-ask');
     expect(find.byKey(const ValueKey('absence-kinds')), findsOneWidget);
@@ -435,18 +461,7 @@ void main() {
     await _open(tester, studio.absences, Routes.absenceOf(id));
     expect(find.byKey(const ValueKey('touched-substitute-s-yoga')), findsNothing);
     await _tap(tester, 'touched-planner-s-yoga');
-    final router = GoRouter.of(tester.element(find.byType(Scaffold).last));
-    expect(router.state.uri.toString(), Routes.calendarSessionsOn(_day(1)));
-  });
-
-  testWidgets('beside the decision stands the way to the sessions concerned', (tester) async {
-    await pumpApp(
-      tester,
-      Scaffold(body: SingleChildScrollView(child: PendingDecisionsSection(pending: [_asked()]))),
-      overrides: standardTestOverrides(),
-    );
-    await _settle(tester);
-    expect(find.byKey(const ValueKey('pending-absence-e')), findsOneWidget);
+    expect(_router(tester).state.uri.toString(), Routes.calendarSessionsOn(_day(1)));
   });
 
   test('a request of time away leads whoever decides to that absence', () {

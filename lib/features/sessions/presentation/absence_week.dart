@@ -50,7 +50,8 @@ class AbsenceWeek extends ConsumerWidget {
   }
 }
 
-/// The week of one person: their name, "away", and the seven days with the ones they are away on shaded.
+/// The week of one person: their name, "away", the seven days with the ones they are away on shaded, and each absence
+/// as a button that opens it with the sessions it touches.
 class _PersonWeek extends StatelessWidget {
   const _PersonWeek({required this.absences, required this.weekStart});
 
@@ -75,59 +76,56 @@ class _PersonWeek extends StatelessWidget {
     });
     final week = [for (var i = 0; i < 7; i++) addCalendarDays(weekStart, i)];
     final person = absences.first.person;
-    final said = [
-      for (final a in absences) absenceWhen(l10n, format, a),
-    ].join(', ');
-    return Semantics(
-      container: true,
-      button: true,
-      label: l10n.absenceSpoken(person, l10n.absenceAway, said),
-      excludeSemantics: true,
-      // recorder-key-exempt: the row inside it is the control and carries the key
-      onTap: () => _open(context),
-      child: InkWell(
-        key: ValueKey('absence-person-${absences.first.memberId}'),
-        onTap: () => _open(context),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Padding(
+      key: ValueKey('absence-person-${absences.first.memberId}'),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: AppSpacing.sm,
             children: [
-              Wrap(
-                spacing: AppSpacing.sm,
-                children: [
-                  Text(person, style: theme.textTheme.titleSmall),
-                  Text(l10n.absenceAway, key: ValueKey('absence-away-${absences.first.memberId}')),
-                ],
-              ),
-              Text(said, style: theme.textTheme.bodySmall),
-              const SizedBox(height: AppSpacing.xs),
-              Row(
-                children: [
-                  for (final day in week)
-                    Expanded(
-                      child: Container(
-                        key: ValueKey('absence-day-${absences.first.memberId}-${absenceDay(day)}'),
-                        margin: const EdgeInsetsDirectional.only(end: AppSpacing.xs),
-                        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          borderRadius: AppRadius.smAll,
-                          color: away(day) ? theme.colorScheme.surfaceContainerHighest : null,
-                          border: Border.all(color: theme.colorScheme.outlineVariant),
-                        ),
-                        child: Text('${day.day}', style: theme.textTheme.labelSmall),
-                      ),
-                    ),
-                ],
-              ),
+              Text(person, style: theme.textTheme.titleSmall),
+              Text(l10n.absenceAway, key: ValueKey('absence-away-${absences.first.memberId}')),
             ],
           ),
-        ),
+          const SizedBox(height: AppSpacing.xs),
+          // drawn only: the buttons below say the same days
+          ExcludeSemantics(
+            child: Row(
+              children: [
+                for (final day in week)
+                  Expanded(
+                    child: Container(
+                      key: ValueKey('absence-day-${absences.first.memberId}-${absenceDay(day)}'),
+                      margin: const EdgeInsetsDirectional.only(end: AppSpacing.xs),
+                      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        borderRadius: AppRadius.smAll,
+                        color: away(day) ? theme.colorScheme.surfaceContainerHighest : null,
+                        border: Border.all(color: theme.colorScheme.outlineVariant),
+                      ),
+                      child: Text('${day.day}', style: theme.textTheme.labelSmall),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          for (final a in absences)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                key: ValueKey('absence-week-open-${a.id}'),
+                onPressed: () => unawaited(context.push(Routes.absenceOf(a.id))),
+                child: Text(
+                  absenceWhen(l10n, format, a),
+                  semanticsLabel: l10n.absenceSpoken(person, l10n.absenceAway, absenceWhen(l10n, format, a)),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
-
-  /// Opens the absence that starts first, with the sessions it touches.
-  void _open(BuildContext context) => unawaited(context.push(Routes.absenceOf(absences.first.id)));
 }

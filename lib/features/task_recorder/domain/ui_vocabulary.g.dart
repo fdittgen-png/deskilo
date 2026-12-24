@@ -7108,6 +7108,7 @@ const List<String> uiKeyPatterns = [
   'absence-part-{}',
   'absence-person-{}',
   'absence-state-{}',
+  'absence-week-open-{}',
   'absence-withdraw-{}',
   'absence-{}',
   'absence-{}-lead',
