@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The list: a line keeps its button beside its words as long as both have room, its parts stand under each other where the
+// window is wide, and days without anything lead on.
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:schedule_board/schedule_board.dart';
+
+import 'support.dart';
+
+void main() {
+  final yoga = item('Yoga', place(tuesday, 600, 660), detail: 'Ana, Studio 1\nBeginner, 3 places left\n€15.00');
+  final pilates = item('Pilates', place(tuesday, 720, 780), detail: 'Ben, Hall\nfull');
+
+  Future<BoardController> list(
+    WidgetTester tester,
+    List<BoardItem<String>> items, {
+    required Size size,
+    double textScale = 1,
+    TextDirection direction = TextDirection.ltr,
+    Day? day,
+    BoardPeriod period = BoardPeriod.week,
+  }) async {
+    final controller = BoardController(anchor: day ?? tuesday, period: period, form: BoardForm.list);
+    addTearDown(controller.dispose);
+    await pumpBoard(
+      tester,
+      ScheduleBoard<String>(
+        controller: controller,
+        items: items,
+        action: (_, item) =>
+            TextButton(onPressed: () {}, child: Text(item.id == 'Yoga' ? 'Book' : 'Join the waiting list')),
+        sign: (item) => item.id == 'Yoga' ? Icons.check : null,
+      ),
+      size: size,
+      textScale: textScale,
+      direction: direction,
+    );
+    return controller;
+  }
+
+  testWidgets('with room to spare the parts of the lines stand under each other, whatever their buttons say', (
+    tester,
+  ) async {
+    await list(tester, [yoga, pilates], size: const Size(1100, 700));
+    double left(String words) => tester.getTopLeft(find.text(words)).dx;
+    expect(left('Ben, Hall'), left('Ana, Studio 1'));
+    expect(left('full'), left('Beginner, 3 places left'));
+    expect(left('full'), greaterThan(left('Ben, Hall')));
+    expect(
+      tester.getTopRight(find.widgetWithText(TextButton, 'Book')).dx,
+      tester.getTopRight(find.widgetWithText(TextButton, 'Join the waiting list')).dx,
+    );
+  });
+
+  testWidgets('on a phone the parts stand below each other and the button at the end of the line', (tester) async {
+    await list(tester, [yoga], size: const Size(390, 700));
+    expect(tester.getTopLeft(find.text('€15.00')).dx, tester.getTopLeft(find.text('Ana, Studio 1')).dx);
+    final button = tester.getRect(find.widgetWithText(TextButton, 'Book'));
+    expect(button.left, greaterThan(tester.getTopRight(find.text('Beginner, 3 places left')).dx));
+    expect(button.top, lessThan(tester.getBottomLeft(find.text('€15.00')).dy), reason: 'beside its words');
+  });
+
+  for (final direction in TextDirection.values) {
+    testWidgets('where a button would leave the words too little it goes below them, ${direction.name}', (
+      tester,
+    ) async {
+      await list(tester, [pilates], size: const Size(320, 700), textScale: 1.6, direction: direction);
+      final button = tester.getRect(find.widgetWithText(TextButton, 'Join the waiting list'));
+      expect(button.top, greaterThanOrEqualTo(tester.getBottomLeft(find.text('full')).dy));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('the sign of the host stands before the title', (tester) async {
+    await list(tester, [yoga, pilates], size: const Size(390, 700));
+    expect(find.byIcon(Icons.check), findsOneWidget);
+    expect(tester.getTopRight(find.byIcon(Icons.check)).dx, lessThan(tester.getTopLeft(find.text('Yoga')).dx));
+  });
+
+  testWidgets('a day without anything leads to the next one that has something', (tester) async {
+    final off = item('Off', place(tuesday + 1, 600, 660), status: ItemStatus.cancelled);
+    final later = item('Later', place(tuesday + 9, 600, 660));
+    final controller = await list(
+      tester,
+      [off, later],
+      size: const Size(390, 700),
+      day: tuesday,
+      period: BoardPeriod.day,
+    );
+    final words = BoardWords(await DefaultMaterialLocalizations.load(const Locale('en')));
+    await tester.tap(find.text(words.nextOn(tuesday + 9)));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(controller.anchor, tuesday + 9);
+    expect(find.text('Later'), findsOneWidget);
+  });
+
+  testWidgets('where nothing follows, nothing is promised', (tester) async {
+    await list(tester, const [], size: const Size(390, 700));
+    expect(find.byType(TextButton), findsNothing);
+  });
+}

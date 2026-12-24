@@ -1,0 +1,23 @@
+name: schedule_board
+description: >-
+  One set of widgets for everything that has a time: calendar, timetable, room
+  board, agenda and project chart. Items are made, moved and resized by mouse,
+  touch, keyboard and screen reader. The host brings its records, words, colours
+  and rules.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  schedule_board_core:
+    path: ../schedule_board_core
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
