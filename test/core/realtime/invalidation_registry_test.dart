@@ -26,6 +26,8 @@ void main() {
   const accountProviders = {
     'myMembershipsProvider',
     'myWorkspacesProvider',
+    'personalWorkspaceRefsProvider',
+    'businessCapacitiesProvider',
     'defaultWorkspaceIdProvider',
     'conversationsProvider',
     'conversationMessagesProvider',

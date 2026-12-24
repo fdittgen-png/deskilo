@@ -2226,6 +2226,7 @@ Quiere saber qué negocios le conocen, en qué calidad y desde cuándo, y qué p
 1. Abra [Yo](app:/me?tab=me) y baje hasta **Privacidad**.
 2. Vaya a **Negocios que me conocen**. Cada negocio aparece una vez, con lo que usted es para él: **Miembro**, **Solicitud para unirse**, **Profesional**, **Acceso a facturas** o **Invitado en una clase**.
 3. Toque un negocio. **Cómo le conoce** da los días de cada calidad; **Lo que le llega de su perfil**, las partes que puede leer.
+4. Termine lo que le corresponde: **Salir de este lugar** en una membresía, **Terminar este acceso** en un acceso a facturas, **Quitar** en una parte para la que eligió el negocio. La pregunta indica los lugares que reservó allí y las facturas pendientes, o dice que no se conocen. Confirme.
 
 **Conviene saber**
 
@@ -2235,6 +2236,10 @@ Quiere saber qué negocios le conocen, en qué calidad y desde cuándo, y qué p
 - Cuando pide unirse, el negocio ve su nombre y su foto. Su dirección de correo no se muestra con la solicitud.
 - Una vez miembro, todos en el espacio ven su nombre y su foto. Su número de WhatsApp, su estado y cuándo estuvo por última vez siguen lo que elija en **Quién me ve**.
 - Los administradores que le facturan o llevan el registro de miembros ven lo que necesitan para facturarle: nombre, empresa, dirección, teléfono, correo, número de IVA, identificador legal e idioma preferido. Su cumpleaños, si lo indicó, solo lo ven quienes llevan el registro de miembros.
+- Terminar algo no cancela ninguna reserva ni factura. Termina solo en este negocio: su cuenta y las demás calidades siguen.
+- Una colaboración la termina el negocio, no usted, y es él quien responde a una solicitud para unirse. El propietario traspasa el negocio antes de irse.
+- Tres cosas son distintas: un acceso que termina aquí acaba enseguida; una solicitud a un negocio de otra instalación sigue en camino hasta que responda; y el negocio conserva las facturas y los documentos que está obligado a guardar.
+- Los negocios a los que pertenece siempre ven su nombre y su foto. La elección en **Nombre y foto** es para todos los demás.
 
 **Véase también:** [Elegir quién me ve](help:user.privacy.audiences)
 

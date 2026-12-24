@@ -20,7 +20,6 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/personal_theme.dart';
 import '../../../core/ui/kit/copy_value.dart';
-import '../../../core/ui/kit/kit_card.dart';
 import '../../../core/ui/kit/kit_metrics.dart';
 import '../../../core/ui/kit/status_chip.dart';
 import '../../../core/ui/kit/tile_row.dart';
@@ -35,6 +34,7 @@ import '../application/personal_overview.dart';
 import '../domain/personal_workspace_refs.dart';
 import '../providers/me_providers.dart';
 import '../providers/me_snooze_provider.dart' show meSnoozeProvider;
+import 'kit/me_card.dart';
 import 'kit/me_item_keys.dart';
 import 'kit/me_stagger.dart';
 import 'me_money_card.dart';
@@ -214,7 +214,7 @@ class NeedsAttentionSection extends ConsumerWidget {
         if (reading)
           const SectionLoading(key: ValueKey('me-overview-attention-loading'))
         else if (settled && items.isEmpty && businessLines.isEmpty && !partialDocuments && !partialInbox)
-          QuietLine(
+          MeAllClear(
             l10n.meOverviewAttentionNone,
             key: const ValueKey('me-overview-attention-none'),
           ),

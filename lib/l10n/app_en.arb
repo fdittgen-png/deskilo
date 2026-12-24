@@ -40711,6 +40711,10 @@
   "@meAddressSaveFailed": {
     "description": "Error when saving the postal address from My account failed."
   },
+  "meAudienceAlways": "The businesses you belong to always see your name and photo. This choice is for everybody else.",
+  "@meAudienceAlways": {
+    "description": "Who sees me, at Name and photo: whom the choice does not concern"
+  },
   "meAvatarMenu": "Your account",
   "@meAvatarMenu": {
     "description": "The person's avatar in the Me dock and header, which opens the menu with the account, my data and help (#4921)."
@@ -41121,6 +41125,36 @@
   "@meDockHelloNoName": {
     "description": "The greeting at the head of the Me dock while the person has no name in their profile (#4921)."
   },
+  "meEndBillingAction": "End this access",
+  "@meEndBillingAction": {
+    "description": "The act that ends an access to invoices"
+  },
+  "meEndBillingBody": "You no longer read these invoices here. The business keeps them and can invite you again.",
+  "@meEndBillingBody": {
+    "description": "What ending an access to invoices does"
+  },
+  "meEndBillingDone": "Your invoice access at {name} is ended.",
+  "@meEndBillingDone": {
+    "description": "After ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meEndBillingFailed": "Could not end the invoice access. Please try again.",
+  "@meEndBillingFailed": {
+    "description": "Ending an access to invoices failed"
+  },
+  "meEndBillingTitle": "End your invoice access at {name}?",
+  "@meEndBillingTitle": {
+    "description": "The question before ending an access to invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meFinanceGlanceOwed": "To pay:",
   "@meFinanceGlanceOwed": {
     "description": "The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)"
@@ -41302,6 +41336,10 @@
   "@meKnownBilling": {
     "description": "A capacity: reading the invoices made out to one of its customers"
   },
+  "meKnownChosenFor": "You chose this business for",
+  "@meKnownChosenFor": {
+    "description": "The detail of a business: the parts whose chosen places name it"
+  },
   "meKnownElsewhere": "The other installations you connected answer for themselves: what a business there knows of you is not known here.",
   "@meKnownElsewhere": {
     "description": "Shown when the person connected other installations"
@@ -41331,6 +41369,14 @@
   "@meKnownEndedNoDay": {
     "description": "A capacity that ended on a day the business did not record"
   },
+  "meKnownEndsHere": "What you end here ends at this business only. Your account and the other ways it knows you stay as they are.",
+  "@meKnownEndsHere": {
+    "description": "What an act in the detail of a business ends"
+  },
+  "meKnownEngagementEnds": "The business ends this engagement, not you.",
+  "@meKnownEngagementEnds": {
+    "description": "An engagement has no act for the person"
+  },
   "meKnownGuest": "Class guest",
   "@meKnownGuest": {
     "description": "A capacity: a guest of one of its classes"
@@ -41343,9 +41389,17 @@
   "@meKnownIntro": {
     "description": "What the list shows"
   },
+  "meKnownKeeps": "The business keeps its invoices and the other documents it has a duty to keep.",
+  "@meKnownKeeps": {
+    "description": "Documents the business keeps by its own duty"
+  },
   "meKnownMember": "Member",
   "@meKnownMember": {
     "description": "A capacity: a member of the business"
+  },
+  "meKnownNoCapacity": "It holds no capacity for you now.",
+  "@meKnownNoCapacity": {
+    "description": "The detail of a business that is no longer in the list"
   },
   "meKnownNoDay": "The first day is not recorded",
   "@meKnownNoDay": {
@@ -41358,6 +41412,10 @@
   "meKnownNone": "No business of this installation knows you yet.",
   "@meKnownNone": {
     "description": "The list is empty"
+  },
+  "meKnownOnTheWay": "A request you sent to a business of another installation is still on its way. Nothing you end here takes it back.",
+  "@meKnownOnTheWay": {
+    "description": "A request to a business of another installation has no answer yet"
   },
   "meKnownOther": "Another capacity",
   "@meKnownOther": {
@@ -41387,6 +41445,10 @@
   "meKnownRequest": "Asked to join",
   "@meKnownRequest": {
     "description": "A capacity: a request to join the business"
+  },
+  "meKnownRequestWaits": "Your request waits for the answer of the business.",
+  "@meKnownRequestWaits": {
+    "description": "A request to join has no act here"
   },
   "meKnownSince": "Since {since}",
   "@meKnownSince": {
@@ -41842,6 +41904,51 @@
   "@meNoSpaceTitle": {
     "description": "Empty state title on the Me home when the person has no space."
   },
+  "meOpenInvoices": "{count, plural, =0{No open invoice.} one{1 open invoice.} other{{count} open invoices.}}",
+  "@meOpenInvoices": {
+    "description": "Before an act: the invoices still owed at the business",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meOpenInvoicesUnknown": "Whether invoices are open there is not known.",
+  "@meOpenInvoicesUnknown": {
+    "description": "Before an act: the invoices could not be read"
+  },
+  "meOpenPlaces": "{count, plural, =0{No booked place until {date}.} one{1 booked place until {date}.} other{{count} booked places until {date}.}}",
+  "@meOpenPlaces": {
+    "description": "Before an act: the booked places still to come at the business, up to a day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesMore": "{count, plural, one{At least 1 booked place until {date}.} other{At least {count} booked places until {date}.}}",
+  "@meOpenPlacesMore": {
+    "description": "Before an act: the business holds more bookings than were read",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meOpenPlacesUnknown": "Whether you have booked places there is not known.",
+  "@meOpenPlacesUnknown": {
+    "description": "Before an act: the bookings could not be read"
+  },
+  "meOpenStays": "This cancels no booking and no invoice: what is open stays open.",
+  "@meOpenStays": {
+    "description": "Before an act: it cancels neither bookings nor invoices"
+  },
   "meOverviewAttentionApplication": "Your request to join {name} is pending.",
   "@meOverviewAttentionApplication": {
     "description": "#2554 Overview: my request to join a space is undecided",
@@ -42177,6 +42284,35 @@
   "meTabToday": "Today",
   "@meTabToday": {
     "description": "Me's first destination in the dock and the bar: today's personal overview across every business (#4921)."
+  },
+  "meTakeOutAction": "Take out",
+  "@meTakeOutAction": {
+    "description": "The act that takes a business out of the chosen places of a part"
+  },
+  "meTakeOutBody": "{name} is then no longer one of the places you chose for this part.",
+  "@meTakeOutBody": {
+    "description": "What taking a business out does",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meTakeOutLast": "It is the only place you chose: after this, your choice for this part is “Nobody”.",
+  "@meTakeOutLast": {
+    "description": "The business is the only chosen place of the part"
+  },
+  "meTakeOutTitle": "Take {name} out of “{part}”?",
+  "@meTakeOutTitle": {
+    "description": "The question before taking a business out of the chosen places of a part",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "part": {
+        "type": "String"
+      }
+    }
   },
   "meTestBusiness": "Test business",
   "@meTestBusiness": {

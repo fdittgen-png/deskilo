@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import 'kit/me_menu.dart';
 import 'kit/me_tokens.dart';
 
 /// One way out of a space: the menu lists one per side of the row.
@@ -115,14 +116,21 @@ class SpaceRowControls extends StatelessWidget {
             style: Theme.of(context).textTheme.labelMedium,
           ),
         ],
-        PopupMenuButton<_MenuAction>(
-          style: IconButton.styleFrom(
-            foregroundColor: scheme.onSurfaceVariant,
-            backgroundColor: MeTokens.none,
-            side: BorderSide.none,
-          ),
+        MeMenuButton<_MenuAction>(
           key: ValueKey(key),
+          title: name,
           tooltip: l10n.spaceOptions(name),
+          note: switch (hostedOn) {
+            final server? => Row(
+              key: ValueKey('$key-host'),
+              children: [
+                const Icon(Icons.dns_outlined, size: 18),
+                const SizedBox(width: AppSpacing.sm),
+                Flexible(child: Text(l10n.spaceHostedOn(server))),
+              ],
+            ),
+            null => null,
+          },
           onSelected: (action) {
             switch (action) {
               case _Favorite():
@@ -139,26 +147,8 @@ class SpaceRowControls extends StatelessWidget {
                 item.onLeave();
             }
           },
-          itemBuilder: (_) => [
-            if (hostedOn case final server?) ...[
-              PopupMenuItem(
-                key: ValueKey('$key-host'),
-                enabled: false,
-                child: Row(
-                  children: [
-                    const Icon(Icons.dns_outlined, size: 18),
-                    const SizedBox(width: AppSpacing.sm),
-                    Flexible(
-                      child: Text(
-                        context.l10n.spaceHostedOn(server),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const PopupMenuDivider(),
-            ],
-            PopupMenuItem(
+          entries: [
+            MeMenuEntry(
               key: ValueKey('$key-favorite'),
               value: const _Favorite(),
               child: Text(
@@ -168,41 +158,40 @@ class SpaceRowControls extends StatelessWidget {
               ),
             ),
             if (onMoveToGroup != null)
-              PopupMenuItem(
+              MeMenuEntry(
                 key: ValueKey('$key-group'),
                 value: const _MoveToGroup(),
                 child: Text(l10n.meGroupMove),
               ),
-            PopupMenuItem(
+            MeMenuEntry(
               key: ValueKey('$key-up'),
               value: const _Up(),
               enabled: onUp != null,
               child: Text(l10n.spaceMoveUp),
             ),
-            PopupMenuItem(
+            MeMenuEntry(
               key: ValueKey('$key-down'),
               value: const _Down(),
               enabled: onDown != null,
               child: Text(l10n.spaceMoveDown),
             ),
-            const PopupMenuDivider(),
             for (var n = 5; n >= 1; n--)
-              PopupMenuItem(
+              MeMenuEntry(
                 key: ValueKey('$key-rate-$n'),
                 value: _Rate(n),
+                checked: n == rating,
+                startsGroup: n == 5,
                 child: SpaceStars(n),
               ),
-            PopupMenuItem(
+            MeMenuEntry(
               key: ValueKey('$key-clear'),
               value: const _Rate(null),
               child: Text(l10n.spaceRatingClear),
             ),
-            if (leave.isNotEmpty) const PopupMenuDivider(),
             // An owner cannot leave either side: say it once, not per side.
-            for (final l in leave.every((l) => !l.enabled)
-                ? leave.take(1)
-                : leave)
-              PopupMenuItem(
+            for (final (i, l) in (leave.every((l) => !l.enabled) ? leave.take(1) : leave).indexed)
+              MeMenuEntry(
+                startsGroup: i == 0,
                 key: ValueKey('$key-leave-${l.id}'),
                 value: _Leave(l),
                 enabled: l.enabled,

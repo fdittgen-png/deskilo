@@ -2322,6 +2322,7 @@ You want to know which businesses know you, in what capacity and since when, and
 1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me?tab=me) and scroll to **Privacy**.
 2. Go to **Businesses that know me**. Each business stands there once, with what you are to it: **Member**, **Asked to join**, **Practitioner**, **Invoice access** or **Class guest**.
 3. Tap a business. **How it knows you** gives the days of each capacity, **What reaches it from your profile** the parts it can read.
+4. End what is yours to end: **Leave this place** at a membership, **End this access** at an invoice access, **Take out** at a part for which you chose the business. The question names the places you booked there and the open invoices, or says that they are not known. Confirm.
 
 **Good to know**
 
@@ -2331,6 +2332,10 @@ You want to know which businesses know you, in what capacity and since when, and
 - When you ask to join, the business sees your name and photo. Your e-mail address is not shown with a request.
 - Once you are a member, everyone in the space sees your name and photo. Your WhatsApp number, your status and when you were last seen follow your choices in **Who sees me**.
 - The administrators who invoice you or keep the member records see the details they need to invoice you: name, company, address, phone, e-mail, VAT number, legal id and preferred language. Your birthday, if you gave it, is seen only by those who keep the member records.
+- Ending something cancels no booking and no invoice. It ends at this business only: your account and the other capacities stay.
+- The business ends an engagement, not you, and it answers a request to join. The owner hands the business over before leaving.
+- Three things are separate: an access you end here ends at once; a request to a business of another installation is still on its way until it answers; and the business keeps the invoices and documents it has a duty to keep.
+- The businesses you belong to always see your name and photo. The choice at **Name and photo** is for everybody else.
 
 **See also:** [Choose who sees me](#choose-who-sees-me)
 
