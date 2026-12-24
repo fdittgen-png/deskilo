@@ -335,8 +335,10 @@ $fn$;
 revoke execute on function public.bank_line_names_supplier(public.bank_statement_lines, uuid) from public, anon, authenticated;
 
 -- What a movement has to do with a supplier's money: the refunds it carries; for money in that is open, the credits it
--- could be the refund of; for money out that is open, the bills of its payee and amount that nobody may pay yet.
-create function public.bank_line_supplier_money(l public.bank_statement_lines, p_matches boolean, p_reads boolean) returns jsonb
+-- could be the refund of; for money out that is open, the bills of its payee and amount that nobody may pay yet. Those
+-- bills are named only to a person who may open them ([p_opens_bills]): the bank page says no more than the bill's page.
+create function public.bank_line_supplier_money(
+  l public.bank_statement_lines, p_matches boolean, p_reads boolean, p_opens_bills boolean) returns jsonb
 language sql stable security definer set search_path = public as $fn$
   with line as (
     select l.amount_cents > 0 as money_in, case when l.amount_cents > 0 then l.amount_cents - public.bank_line_refunded_cents(l.id)
@@ -362,7 +364,7 @@ language sql stable security definer set search_path = public as $fn$
                 else (select coalesce(sum(pl.gross_cents), 0) from public.purchase_lines pl where pl.purchase_id = d.id) end as amount_cents
       from line, public.purchase_documents d
       left join public.purchase_obligations o on o.purchase_id = d.id and o.creditor_kind = 'supplier'
-     where p_matches and p_reads and not line.money_in and line.open and line.left_cents > 0
+     where p_matches and p_opens_bills and not line.money_in and line.open and line.left_cents > 0
        and d.workspace_id = l.workspace_id and d.kind = 'bill' and d.payer_kind = 'unpaid' and d.currency = l.currency
        -- a bill recorded from a movement belongs to that movement
        and d.source_bank_line_id is null
@@ -388,7 +390,7 @@ language sql stable security definer set search_path = public as $fn$
           from waiting w join public.suppliers su on su.id = w.supplier_id where w.amount_cents = line.left_cents), '[]'::jsonb))
     from line;
 $fn$;
-revoke execute on function public.bank_line_supplier_money(public.bank_statement_lines, boolean, boolean) from public, anon, authenticated;
+revoke execute on function public.bank_line_supplier_money(public.bank_statement_lines, boolean, boolean, boolean) from public, anon, authenticated;
 
 do $patch$
 declare
@@ -406,7 +408,14 @@ begin
   v_new := pg_temp.anchor_replace(v_new, $a$      || public.bank_line_money_in(l)$a$,
     $b$      || public.bank_line_money_in(l)
       -- the money of a supplier: refunds carried, credits to match, bills that wait
-      || public.bank_line_supplier_money(l, v_pays_bills, v_reads_bills)$b$);
+      || public.bank_line_supplier_money(l, v_pays_bills, v_reads_bills, v_opens_bills)$b$);
+  -- who may open any bill, as purchase_detail_v1 decides it
+  v_new := pg_temp.anchor_replace(v_new, '  v_expects boolean;', $b$  v_expects boolean;
+  v_opens_bills boolean;$b$);
+  v_new := pg_temp.anchor_replace(v_new, $a$  v_expects := public.has_permission(v_ws, 'managePurchases')$a$,
+    $b$  v_opens_bills := public.is_owner_of(v_ws) or public.has_permission(v_ws, 'viewFinances')
+    or public.has_permission(v_ws, 'managePurchases');
+  v_expects := public.has_permission(v_ws, 'managePurchases')$b$);
   if v_new is null then
     raise exception 'bank_statement_lines_v1 is not the function this patch was written for' using errcode = 'P0001';
   end if;

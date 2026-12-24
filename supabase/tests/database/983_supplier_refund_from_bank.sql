@@ -3,7 +3,7 @@
 -- refused; D the same request again, the undo and the closed period; E the books and the return; F what the page offers.
 -- NOT RUN here: a bill and money that use one credit at once (scripts/supplier_refund_race.sh).
 begin;
-select plan(56);
+select plan(60);
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-0000005442a'||s)::uuid,'00000000-0000-0000-0000-000000000000','authenticated','authenticated',s||'@refund.test','',now(),now(),now()
   from generate_series(1, 3) s;
@@ -214,6 +214,20 @@ select is(pg_temp.offers('waits', 'waiting_bills', 'reference', 'state'), 'WAITS
 select is(pg_temp.offers('drafted', 'waiting_bills', 'reference', 'state'), 'SKETCH/draft', 'and the bill that is a draft');
 select is(pg_temp.offers('other payee', 'waiting_bills', 'reference'), null, 'not for another payee');
 select is(pg_temp.offers('other amount', 'waiting_bills', 'reference'), null, 'not for another amount');
+
+-- a person who pays bills but may not open them learns nothing of a bill that waits; the credits stay on offer
+do $s$ begin
+  update public.workspaces set role_permissions = '{"member": ["issueInvoices", "recordOutgoingPayments"]}' where id = pg_temp.w();
+  perform pg_temp.me(2);
+end $s$;
+select is((select l ->> 'waiting_bills' from jsonb_array_elements(public.bank_statement_lines_v1('00000000-0000-4000-8000-0000005442e1')) l
+            where l ->> 'id' = pg_temp.k('held')::text), '[]', 'who may not open a held bill reads neither its number nor why it is held');
+select is(pg_temp.offers('equal', 'supplier_credit_candidates', 'reference'), 'P1', 'the credit to match is offered');
+do $s$ begin update public.workspaces set role_permissions = '{"member": ["issueInvoices", "recordOutgoingPayments", "viewFinances"]}' where id = pg_temp.w(); end $s$;
+select is(pg_temp.offers('held', 'waiting_bills', 'reference', 'hold_reason'), 'PAID/variance', 'who reads the finances is told of the held bill');
+do $s$ begin update public.workspaces set role_permissions = '{"member": ["issueInvoices", "recordOutgoingPayments", "managePurchases"]}' where id = pg_temp.w(); end $s$;
+select is(pg_temp.offers('held', 'waiting_bills', 'reference', 'hold_reason'), 'PAID/variance', 'and so is who manages the purchases');
+do $s$ begin perform pg_temp.me(1); end $s$;
 
 -- ── the closed period ──
 insert into public.book_periods (workspace_id, period_from, period_to, reason) values (pg_temp.w(), '2026-04-01', '2026-04-30', 'owner');

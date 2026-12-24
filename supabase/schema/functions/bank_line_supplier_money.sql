@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.bank_line_supplier_money(l bank_statement_lines, p_matches boolean, p_reads boolean)
+CREATE OR REPLACE FUNCTION public.bank_line_supplier_money(l bank_statement_lines, p_matches boolean, p_reads boolean, p_opens_bills boolean)
  RETURNS jsonb
  LANGUAGE sql
  STABLE SECURITY DEFINER
@@ -30,7 +30,7 @@ AS $function$
                 else (select coalesce(sum(pl.gross_cents), 0) from public.purchase_lines pl where pl.purchase_id = d.id) end as amount_cents
       from line, public.purchase_documents d
       left join public.purchase_obligations o on o.purchase_id = d.id and o.creditor_kind = 'supplier'
-     where p_matches and p_reads and not line.money_in and line.open and line.left_cents > 0
+     where p_matches and p_opens_bills and not line.money_in and line.open and line.left_cents > 0
        and d.workspace_id = l.workspace_id and d.kind = 'bill' and d.payer_kind = 'unpaid' and d.currency = l.currency
        -- a bill recorded from a movement belongs to that movement
        and d.source_bank_line_id is null
