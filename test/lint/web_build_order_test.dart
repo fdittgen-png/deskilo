@@ -51,7 +51,14 @@ void main() {
   });
 
   test('earlier builds are fetched only for a publication', () {
-    final step = _steps().singleWhere((s) => s.contains('earlier_builds.mjs'));
+    final step = _steps().singleWhere((s) => s.contains('earlier_builds.mjs plan'));
     expect(step, contains('inputs.deploy == true'));
+  });
+
+  test('a commit from before the folders can still be built and published', () {
+    for (final script in const ['versioned_build.mjs', 'earlier_builds.mjs']) {
+      final step = _steps().singleWhere((s) => s.contains('node tool/web/$script'));
+      expect(step, contains("hashFiles('tool/web/$script') != ''"));
+    }
   });
 }

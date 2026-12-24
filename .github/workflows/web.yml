@@ -185,8 +185,9 @@ jobs:
         # A tab that is open while the next build is published keeps asking
         # for the parts of its own build: they lie in b/<commit>/. Before
         # everything that reads the build, so that what is checked and kept
-        # is what is published.
-        if: env.WEB_REQUIRED == 'true'
+        # is what is published. An older commit, published again after a bad
+        # one, has no such script: it goes out in the plain layout, alone.
+        if: env.WEB_REQUIRED == 'true' && hashFiles('tool/web/versioned_build.mjs') != ''
         env:
           BUILD_SHA: ${{ steps.source.outputs.sha }}
         run: node tool/web/versioned_build.mjs --dir build/web --build "$BUILD_SHA"
@@ -238,7 +239,7 @@ jobs:
       - name: Keep the earlier builds beside the new one
         # After the artifact, which holds this build alone. A live site or an
         # artifact that does not answer stops nothing: the summary names it.
-        if: env.WEB_REQUIRED == 'true' && inputs.deploy == true
+        if: env.WEB_REQUIRED == 'true' && inputs.deploy == true && hashFiles('tool/web/earlier_builds.mjs') != ''
         shell: bash
         env:
           BUILD_SHA: ${{ steps.source.outputs.sha }}
