@@ -60,7 +60,7 @@ Future<void> openMySeat(
     windowOpen: windowOpen,
   );
   if (action == null && context.mounted) {
-    recordTaskStep(ref, RecorderActions.closeMyReservation); // #1881
+    taskObserver.step(BookingActions.closeMyReservation); // #1881
   }
   if (action == null || !context.mounted) return;
   if (action == MySeatAction.requestDeletion) {
@@ -73,7 +73,7 @@ Future<void> openMySeat(
   final command = myReservationCommand(action);
   final recorded = command == null
       ? null
-      : recordTaskAttempt(ref, command.action);
+      : taskObserver.attempt(command.action);
   try {
     await bound.perform(action, mine.id);
     if (command != null) recorded?.resolve(command.done);
@@ -81,8 +81,8 @@ Future<void> openMySeat(
     recorded?.resolveWith(
       errorObservation(
         e,
-        refused: RecorderOutcomes.reservationRefused,
-        unknown: RecorderOutcomes.reservationUnknown,
+        refused: ReservationOutcomes.refused,
+        unknown: ReservationOutcomes.unknown,
       ),
     );
     // #1030 — the server's own code/message/details/hint, so an action that

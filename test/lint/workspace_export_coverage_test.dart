@@ -77,6 +77,7 @@ final Set<String> _exported = {
 /// quietly becomes partial, so each one is an argument somebody has to
 /// disagree with in review.
 const Map<String, String> _notExported = {
+  'member_absences': 'when a member is away and why: read through absences_v1, and the kind only by the person and whoever decides; a person\'s own export carries their rows',
   'client_records': 'a customer\'s client record (#4182): read only through its recorded reader by whoever reaches the customer; never written into a workbook, which would carry note content past that reader and the record of reads; the staff-assisted export with actor and reason is #4183\'s',
   'client_record_note_revisions': 'a customer\'s client record (#4182): read only through its recorded reader by whoever reaches the customer; never written into a workbook, which would carry note content past that reader and the record of reads; the staff-assisted export with actor and reason is #4183\'s',
   'client_record_consents': 'a customer\'s client record (#4182): read only through its recorded reader by whoever reaches the customer; never written into a workbook, which would carry note content past that reader and the record of reads; the staff-assisted export with actor and reason is #4183\'s',

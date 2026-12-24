@@ -35,4 +35,6 @@ String soleDecisionLine(AppLocalizations l10n, WorkspaceEvent event, String acto
 String billTaxOrFallbackLine(AppLocalizations l10n, WorkspaceEvent event, String actor) =>
     event.type == EventType.purchaseTaxQualified
     ? l10n.eventPurchaseTaxQualified(actor, event.billReference)
+    : event.type == EventType.purchaseHoldEnded
+    ? l10n.eventPurchaseHoldEnded(event.creditReference, event.billReference)
     : eventFallbackLine(l10n, event);

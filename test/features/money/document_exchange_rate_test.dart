@@ -31,6 +31,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'purchase_bill_form_kit.dart';
+
 FxRate _rate(String rate, {String base = 'CHF', String quote = 'EUR'}) =>
     FxRate(
       base: base,
@@ -337,7 +339,7 @@ void main() {
   });
 
   test('a bill in another currency sends its currency and its rate', () {
-    final payload = PurchaseBillDraft(
+    final payload = oneLineBill(
       grossCents: 48000,
       currency: 'CHF',
       exchangeRate: _entry('1.0657', 'tax_authority'),
@@ -348,7 +350,7 @@ void main() {
       'rate_date': '2026-05-12',
       'source': 'tax_authority',
     });
-    final own = const PurchaseBillDraft(grossCents: 100).toPayload();
+    final own = oneLineBill(grossCents: 100).toPayload();
     expect(own.containsKey('currency'), isFalse);
     expect(own.containsKey('exchange_rate'), isFalse);
   });
@@ -416,6 +418,7 @@ void main() {
         foreignCurrencyPurchasesKey,
       }),
       spaceCurrencyProvider.overrideWithValue('EUR'),
+      vatRatesProvider.overrideWith((ref) async => billRates),
     ]);
 
     Future<void> pickDay(WidgetTester tester) async {

@@ -272,7 +272,7 @@ class _ThemeDialog extends ConsumerWidget {
   }
 }
 
-/// "Guilhem MARTIN · SASU KaloA, 209 rue Jean Bart…, 31670 LABÈGE" — the
+/// "Gaspard MOREAU · SASU Exemple, 12 rue des Exemples…, 34500 BÉZIERS" — the
 /// tile's one-glance summary; null when nothing is filled in yet.
 String? _identitySummary(Profile? profile) {
   if (profile == null || profile.identity.isEmpty) return null;

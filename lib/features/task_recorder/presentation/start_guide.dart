@@ -12,8 +12,8 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/unsaved_changes_guard.dart';
-import '../guide/guide_codec.dart';
-import '../guide/guide_destination.dart';
+import '../domain/page_catalogue.dart';
+import '../guide/app_guides.dart';
 import '../guide/guide_session.dart';
 
 /// Starts [guide] at [at] (its first step when null) and opens that step's
@@ -57,7 +57,7 @@ Future<bool> startGuide(
   if (at != null) notifier.visit(at.id);
   final route = guideStepRoute(guide.steps, at ?? guide.steps.first);
   // Of a record page the list opens: the reader chooses the record.
-  final entry = route == null ? null : guideEntryOf(route);
+  final entry = route == null ? null : pageCatalogue.entryOf(route);
   final router = GoRouter.maybeOf(context);
   final navigator = Navigator.of(context);
   beforeLeaving?.call();

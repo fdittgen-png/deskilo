@@ -10,19 +10,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/observe/command_outcome.dart';
+import '../../../../core/observe/task_ids.dart';
+import '../../../../core/observe/task_observer.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/open_modal.dart';
-import '../../../task_recorder/application/booking_observation.dart'
-    show errorObservation;
-import '../../../task_recorder/domain/action_registry.dart';
-import '../../../task_recorder/presentation/recorder_seam.dart';
 import '../../application/feature_switch.dart';
 import '../../domain/feature_flags_write.dart';
 import '../../domain/feature_lifecycle.dart';
 import '../../domain/feature_operation.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
+import '../../domain/workspace_tasks.dart';
 import '../../providers/workspace_providers.dart';
 import '../feature_names.dart';
 import 'feature_maturity_badge.dart';
@@ -58,14 +58,12 @@ Future<void> switchWorkspaceFeature(
   // Without a question nothing is awaited: the attempt has to be noted before the recorder looks whether the tap
   // was already told by its own screen, or the same press stands twice in the recording.
   if (_asks(plan, enabled) &&
-      !await _asked(context, plan, the, onDeclined: () => recordTaskStep(ref, RecorderActions.declineOptIn))) {
+      !await _asked(context, plan, the, onDeclined: () => taskObserver.step(WorkspaceActions.declineOptIn))) {
     return;
   }
   if (!context.mounted) return;
   // #1884 — the task recorder notes the attempt, then the real result.
-  final recorded = recordTaskAttempt(
-    ref,
-    RecorderActions.switchFeature,
+  final recorded = taskObserver.attempt(WorkspaceActions.switchFeature,
     target: feature.name,
     payload: {'switch_to': value ? 'on' : 'off'},
   );
@@ -73,7 +71,7 @@ Future<void> switchWorkspaceFeature(
     await applyFeatureSwitch(ref, workspace: workspace, plan: plan);
   } on FeatureFlagsConflict catch (e, st) {
     recorded?.resolve(
-      RecorderOutcomes.settingNotSaved,
+      SettingOutcomes.notSaved,
       payload: const {'refusal': 'conflict'},
     );
     // The decision is stale and nothing was written: read the row again
@@ -94,7 +92,7 @@ Future<void> switchWorkspaceFeature(
     }
     return;
   } on FeatureFlagsUnconfirmed catch (e, st) {
-    recorded?.resolve(RecorderOutcomes.settingUnknown);
+    recorded?.resolve(SettingOutcomes.unknown);
     TraceLogger.instance.warn(
       'workspace',
       'feature switch unconfirmed',
@@ -113,8 +111,8 @@ Future<void> switchWorkspaceFeature(
     recorded?.resolveWith(
       errorObservation(
         e,
-        refused: RecorderOutcomes.settingNotSaved,
-        unknown: RecorderOutcomes.settingUnknown,
+        refused: SettingOutcomes.notSaved,
+        unknown: SettingOutcomes.unknown,
       ),
     );
     TraceLogger.instance.error(
@@ -131,7 +129,7 @@ Future<void> switchWorkspaceFeature(
     }
     return;
   }
-  recorded?.resolve(RecorderOutcomes.settingSaved);
+  recorded?.resolve(SettingOutcomes.saved);
   if (context.mounted) _tellAlsoOn(context, plan);
 }
 

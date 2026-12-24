@@ -173,6 +173,7 @@ const Map<EventType, _Event> _eventTypes = {
   EventType.supplierPartyLink: _notice,
   EventType.soleDecision: _notice,
   EventType.purchaseTaxQualified: _notice,
+  EventType.purchaseHoldEnded: _notice,
   EventType.partyLinkRequested: _Condition('linkRequests'),
   EventType.memberRolesLeft: _notice,
   EventType.sessionBooked: _notice,
@@ -191,6 +192,7 @@ const Map<EventType, _Event> _eventTypes = {
   EventType.sessionJoinRequest: _notice,
   EventType.sessionLateCheckIn: _decision,
   EventType.sessionSubstitute: _decision,
+  EventType.memberAbsence: _decision,
   EventType.sessionRoomReservation: _decision,
   EventType.unknown: _Notice('a type this build does not know'),
 };

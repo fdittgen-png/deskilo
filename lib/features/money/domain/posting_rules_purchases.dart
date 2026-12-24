@@ -7,15 +7,17 @@
 //     for a line bought as equipment, stock, a prepayment or a deposit, its
 //     own role, #2573) the net plus the tax that cannot be recovered, Dr `vat_input:<group>` the
 //     recoverable tax / Cr `suppliers` the gross. A supplier's credit note
-//     mirrors it.
+//     mirrors it, once it was applied, also when its bill was paid already
+//     and the supplier owes all of it.
 //   * supplier payment (a paid allocation on the supplier's payable, not
 //     reversed): Dr `suppliers` / Cr `bank` on the day it was paid. A credit
-//     note applied to the payable and an offset move no money and book
-//     nothing here.
+//     note applied to the payable, the later use of what the supplier owes
+//     and an offset move no money and book nothing here: both sides are
+//     the supplier's account.
 //   * the tax of a bought service that comes due with the money waits on
 //     `vat_pending`; each day the bill is settled releases its share
-//     (purchase_tax_points.dart). A credit note set against a bill is settled
-//     that day too.
+//     (purchase_tax_points.dart). A credit note is settled whole on the day it
+//     was applied, and a later use of it settles the later bill only.
 //   * a taxed line without a rate or a deductible share, or with a tax off
 //     its rate, blocks its bill (unclassifiedTax, named by the reference):
 //     never guessed.

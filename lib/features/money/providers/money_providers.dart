@@ -18,6 +18,7 @@ import 'money_workspace_seam.dart';
 export '../domain/bill_sections.dart' show currentPeriod;
 export 'credit_providers.dart' show InvoicingBusiness, invoicingBusinessProvider;
 export 'invoice_book_providers.dart';
+export 'invoice_by_id_provider.dart'; // an invoice the list does not have
 export 'invoicing_overview_providers.dart';
 export 'late_deposit_providers.dart'; // #3637 the deposits paid after their hold ended
 export 'member_account_providers.dart';
@@ -25,7 +26,7 @@ export 'money_catalogue_providers.dart';
 export 'money_command_providers.dart';
 export 'money_queries_providers.dart';
 export 'payment_term_profile_providers.dart' show paymentTermProfileRepositoryProvider;
-export 'recorded_invoices.dart' show shownInvoicesProvider, shownInvoicesReadProvider; // the invoices as the pages show them
+export 'recorded_invoices.dart' show shownInvoiceByIdProvider, shownInvoicesProvider, shownInvoicesReadProvider; // the invoices as the pages show them
 export 'rental_charge_providers.dart' show rentalChargeRepositoryProvider;
 export 'withdrawal_providers.dart';
 

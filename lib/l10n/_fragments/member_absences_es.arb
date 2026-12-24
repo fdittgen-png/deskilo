@@ -1,0 +1,21 @@
+{
+  "@@locale": "es",
+  "featureMemberAbsencesTitle": "Ausencias",
+  "featureMemberAbsencesDesc": "Una persona pide tiempo libre o avisa de una ausencia urgente. Deciden las personas que indica la regla de validación. Las clases y las citas muestran quién no está, y nadie más sabe por qué.",
+  "eventTypeMemberAbsence": "Ausencia de un miembro",
+  "eventMemberAbsenceLine": "{person} estará ausente",
+  "refusalAbsenceAway": "Esta persona está ausente a esa hora. Elija otra hora u otra persona.",
+  "refusalAbsenceClassAssigned": "Mientras tanto se asignó una clase a esta persona. Mire las clases afectadas y decida de nuevo.",
+  "refusalAbsenceUnknown": "Esa ausencia no existe.",
+  "refusalAbsencePast": "Ese tiempo ya ha pasado.",
+  "refusalAbsenceNoHours": "Ese día no hay horas de trabajo, así que no hay medio día. Pida el día entero.",
+  "refusalAbsenceAsked": "Ya se han pedido más días. Espere primero la respuesta.",
+  "refusalAbsenceBegun": "Esta ausencia ya ha empezado. Termínela indicando el regreso.",
+  "refusalAbsenceNotBegun": "Esta ausencia no ha empezado. Retírela en su lugar.",
+  "refusalAbsenceOver": "Esta ausencia ya ha terminado.",
+  "refusalAbsenceEarlier": "Elija un día posterior.",
+  "refusalAbsenceSettled": "Esta ausencia ya no se puede cambiar así.",
+  "refusalAbsenceShape": "Elija un motivo y los días, del primero al último.",
+  "refusalAbsenceNotSaved": "La ausencia no se ha guardado.",
+  "erasureStoreAbsences": "Sus ausencias y solicitudes de ausencia"
+}

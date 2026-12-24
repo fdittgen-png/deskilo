@@ -47,7 +47,57 @@ Future<void> _approve(PartialDelivery f, String id) =>
 MatchBillLine _line(double quantity, int net, {String? item = 'demo-item-beans', String unit = 'pcs', String text = 'Goods'}) =>
     MatchBillLine(serviceId: item, description: text, quantity: orderQuantityOf(quantity), unit: unit, netCents: net);
 
+/// What the lines a new bill against the order of [of] starts with come to.
+BillAmounts _startOf(OrderBills of) {
+  final lines = billLinesOf(of, useOf: (_) => (purpose: PurchasePurpose.stock, isService: false, deductiblePct: 100));
+  return (grossCents: lines.fold(0, (s, l) => s + l.grossCents), taxCents: lines.fold(0, (s, l) => s + (l.taxCents ?? 0)));
+}
+
 void main() {
+  group('a bill that takes the lines of its order', () {
+    BillLineUse use(PurchaseOrderLine _) => (purpose: PurchasePurpose.stock, isService: false, deductiblePct: 100);
+
+    test('three delivered lines come over with item, unit, price and VAT, and match the order', () {
+      final of = _threeLines(received: const [8, 2, 1.5]);
+      final lines = billLinesOf(of, useOf: use);
+      expect(lines, hasLength(3));
+      expect(
+        (lines.first.item, lines.first.grossCents, lines.first.taxCents, lines.first.taxRatePercent, lines.first.recoverableTaxCents),
+        (const PurchaseItem(serviceId: 'beans', quantity: 8, unit: 'kg'), 24000, 4000, 20.0, 4000),
+      );
+      expect((lines[1].chargedQuantity, lines[1].chargedUnit, lines[1].description), (2.0, 'h', 'Set-up'));
+      expect(lines.last.taxCents, 0, reason: 'an order line without VAT is "No VAT"');
+      final compared = compareBill(of: of, billCurrency: 'EUR', proposed: [for (final l in lines) MatchBillLine.ofDraft(l)]);
+      expect(compared.lines, hasLength(3));
+      expect(compared.matches, isTrue);
+    });
+
+    test('6 of 8 delivered at 25.00 starts at 150.00 net, and what did not arrive is left out', () {
+      final lines = billLinesOf(_threeLines(received: const [6, 0, 0]), useOf: use);
+      expect(lines.single.grossCents - lines.single.taxCents!, 15000);
+      expect(lines.single.chargedQuantity, 6);
+    });
+
+    test('what an earlier bill charged is taken off; nothing accepted yet charges all that was ordered', () {
+      final earlier = MatchBill(
+        id: 'b1',
+        approved: true,
+        lines: [MatchBillLine(serviceId: 'beans', quantity: orderQuantityOf(5), unit: 'kg', netCents: 12500)],
+      );
+      expect(billLinesOf(_threeLines(received: const [6, 0, 0], bills: [earlier]), useOf: use).single.chargedQuantity, 1);
+      final all = billLinesOf(_threeLines(received: const [0, 0, 0]), useOf: use);
+      expect([for (final l in all) l.chargedQuantity], [8, 2, 1.5]);
+    });
+
+    test('the lines come to what the bill as a whole starts at', () {
+      final unnamed = MatchBill(id: 'b1', approved: true, lines: [MatchBillLine(quantity: orderQuantityOf(1), netCents: 20500)]);
+      final of = _threeLines(received: const [8, 2, 1.5], bills: [unnamed]);
+      final lines = billLinesOf(of, useOf: use);
+      expect(lines, hasLength(2), reason: 'the earlier bill took the first line whole');
+      expect(lines.fold(0, (s, l) => s + l.grossCents), _startOf(of).grossCents);
+    });
+  });
+
   group('order 10 at EUR 5 net, receive 6', () {
     test('a bill for 8 shows 2 unmatched and EUR 10 net exposure', () async {
       final f = await _tenAtFive();
@@ -198,12 +248,12 @@ void main() {
   group('what a new bill starts at', () {
     test('nothing accepted: the order total, which the dialog takes', () async {
       final f = await _tenAtFive();
-      expect(billStartOf((await f.orders.fetchOrderBills('ws-1', (await theOrder(f)).id))!), isNull);
+      expect(_startOf((await f.orders.fetchOrderBills('ws-1', (await theOrder(f)).id))!), (grossCents: 5000, taxCents: 0));
     });
 
     test('the accepted goods, less what approved bills charged; nothing once all of it is billed', () async {
       final f = await _tenAtFive();
-      Future<BillAmounts?> start() async => billStartOf((await f.orders.fetchOrderBills('ws-1', (await theOrder(f)).id))!);
+      Future<BillAmounts> start() async => _startOf((await f.orders.fetchOrderBills('ws-1', (await theOrder(f)).id))!);
       await deliver(f, '6');
       expect(await start(), (grossCents: 3000, taxCents: 0));
       await _bill(f, 'waiting', 2, 1000);
@@ -220,7 +270,7 @@ void main() {
       await billOrder(f, 'plain', quantity: 1, netCents: 1200, state: PurchaseState.approved,
           line: (kind: PurchaseKind.bill, item: null, unit: ''));
       final of = (await f.orders.fetchOrderBills('ws-1', (await theOrder(f)).id))!;
-      expect(billStartOf(of), (grossCents: 1800, taxCents: 0));
+      expect(_startOf(of), (grossCents: 1800, taxCents: 0));
     });
   });
 
@@ -274,6 +324,7 @@ void main() {
     expect(typed('purchase-gross'), '150');
 
     // the paper says 8: the comparison offers the 6 that were accepted
+    await tap(field('purchase-line-more'));
     await tap(field('purchase-item'));
     await tap(find.text('Goods').last);
     await tester.enterText(field('purchase-quantity'), '6');
@@ -323,7 +374,7 @@ void main() {
     expect(orders.reads, greaterThan(0));
 
     final orderId = (await theOrder(f)).id;
-    await pump(PurchaseBillEntryMatch(workspaceId: 'ws-1', orderId: orderId, currency: 'EUR', proposed: _line(6, 3000)));
+    await pump(PurchaseBillEntryMatch(workspaceId: 'ws-1', orderId: orderId, currency: 'EUR', proposed: [_line(6, 3000)]));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('purchase-match-ok')), findsOneWidget);
     expect(find.byKey(const ValueKey('purchase-match-bill-b8')), findsOneWidget, reason: 'the bill awaiting approval is linked');
@@ -349,4 +400,36 @@ class _CountingOrders extends FakePurchaseOrderRepository {
     reads++;
     return _of.fetchOrderBills(workspaceId, orderId);
   }
+}
+
+/// An order of 8 kg of beans at 25.00, 2 hours at 50.00 and 1.5 of a line without VAT at 10.00, with what was accepted of each.
+OrderBills _threeLines({required List<num> received, List<MatchBill> bills = const []}) {
+  PurchaseOrderLine line(int n, String text, double quantity, int price, {String? item, String unit = '', double? vat}) => PurchaseOrderLine(
+    lineNo: n,
+    description: text,
+    quantity: quantity,
+    unitPriceCents: price,
+    serviceId: item,
+    unit: unit,
+    vatRatePercent: vat,
+    receivedQuantity: orderQuantityOf(received[n - 1]),
+  );
+  return OrderBills(
+    order: PurchaseOrder(
+      id: 'o-1',
+      reference: 'PO-1',
+      supplierId: 'sup-1',
+      supplierName: 'Atelier Plume',
+      state: PurchaseOrderState.sent,
+      currency: 'EUR',
+      revision: 1,
+      lines: [
+        line(1, 'Beans', 8, 2500, item: 'beans', unit: 'kg', vat: 20),
+        line(2, 'Set-up', 2, 5000, unit: 'h', vat: 20),
+        line(3, 'Stamps', 1.5, 1000),
+      ],
+    ),
+    receipts: const [],
+    bills: bills,
+  );
 }

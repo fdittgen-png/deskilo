@@ -1,0 +1,5 @@
+# restates save_purchase_draft_v1 (0590, patched by 0998 and 1208) from its snapshot (supabase/schema/functions,
+# pg_get_functiondef of the replayed schema), which carries both patches (the category by id, the bank line a bill is
+# recorded from); against it the change is a code for every refusal and what an edit that does not send it leaves as it
+# was. pgTAP 206, 213, 606, 866 and 981 run it.
+save_purchase_draft_v1@1343

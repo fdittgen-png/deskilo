@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4065 — the supplier-bill form groups its fields under five headings, in
+// #4065 — the supplier-bill form groups its fields under three headings, in
 // the order a bill is read: supplier and document, amount and tax, payment,
 // accounting, description and item. The fields that may stay empty say so.
 // A refused save names each field in error at the top, and each name takes
@@ -10,11 +10,13 @@ import 'dart:async';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_dialogs.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,6 +31,7 @@ Future<void> _open(WidgetTester tester, Size size) async {
     ProviderScope(
       overrides: [
         purchaseRepositoryProvider.overrideWithValue(FakePurchaseRepository()),
+        vatRatesProvider.overrideWith((ref) async => const [VatRate(id: 'r-20', label: 'Standard', percent: 20, isDefault: true)]),
         suppliersProvider.overrideWith(
           (ref, ws) async => const [
             Supplier(id: 's-1', number: '401', name: 'Papeterie Martin'),
@@ -78,14 +81,15 @@ void main() {
         _en.purchaseBillSectionSupplier,
         _en.purchaseBillSectionAmount,
         _en.invoicePageMorePayment,
-        _en.purchaseBillSectionAccounting,
-        _en.purchaseBillSectionDescription,
       ]);
       final tops = [
         for (final e in find.byType(FormSection).evaluate())
           tester.getTopLeft(find.byWidget(e.widget)).dy,
       ];
       expect(tops, [...tops]..sort(), reason: 'drawn in that order');
+      await tester.ensureVisible(find.byKey(const ValueKey('purchase-line-more')));
+      await tester.tap(find.byKey(const ValueKey('purchase-line-more')));
+      await tester.pumpAndSettle();
       Finder within(String section, String key) => find.descendant(
         of: find.ancestor(
           of: find.text(section),
@@ -118,11 +122,11 @@ void main() {
         findsOneWidget,
       );
       expect(
-        within(_en.purchaseBillSectionAccounting, 'purchase-purpose'),
+        within(_en.purchaseBillSectionAmount, 'purchase-purpose'),
         findsOneWidget,
       );
       expect(
-        within(_en.purchaseBillSectionDescription, 'purchase-description'),
+        within(_en.purchaseBillSectionAmount, 'purchase-description'),
         findsOneWidget,
       );
       for (final label in [

@@ -12,8 +12,7 @@ import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../domain/action_registry.dart' show uiRoutes;
-import '../../guide/guide_destination.dart';
+import '../../domain/page_catalogue.dart';
 import '../guide_host/guide_step_text.dart'
     show guideDestinationLabel, guideStepText;
 import '../recorder_labels.dart';
@@ -126,10 +125,7 @@ class GuideStepCard extends StatelessWidget {
                   ? (l10n.guideHostDestinationMissing)
                   : null,
               items: [
-                for (final page in ({
-                  ...uiRoutes.where(isGuideDestination),
-                  ...guideMeDestinations,
-                }.toList()..sort()))
+                for (final page in pageCatalogue.pages.toList()..sort())
                   (page, guideDestinationLabel(l10n, page)),
               ],
               onChanged: (value) {

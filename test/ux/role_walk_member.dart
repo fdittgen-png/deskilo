@@ -5,6 +5,7 @@ import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_booking_providers.dart';
 
+import '../helpers/demo_classes.dart';
 import 'role_walk_kit.dart';
 
 const Walker _walker = (persona: DemoPersona.member, space: 'pezenas', signedIn: true);
@@ -67,7 +68,7 @@ final memberWalks = [
     'a class called off',
     row: 'lib/features/sessions/presentation/session_booking_act.dart::SessionActs._cancel::showAppDialog>-',
     page: '/sessions/book',
-    taps: const ['session-cancel-demo-session-yoga-2'],
+    taps: ['session-cancel-$demoBookedClass'],
     facts: (app) async => ['Yoga'],
     last: 'session-cancel-confirm',
     leave: 'session-cancel-keep',

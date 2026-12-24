@@ -4,10 +4,11 @@
 -- Expected values are written by hand (a 144.00 bill, a 24.00 credit note,
 -- 120.00 paid afterwards).
 --   A refusals   B applying the credit   C paying what remains   D what a
---   credit is not (reversed, repeated, edited)
+--   credit is not (reversed, repeated, edited)   E a held, a paid and a
+--   partly paid bill (793.43 billed, 97.59 credited)
 -- NOT RUN here: two sessions racing the last of a payable.
 begin;
-select plan(27);
+select plan(43);
 
 
 create function pg_temp.act_as(p_user uuid) returns void language plpgsql as $$
@@ -188,7 +189,7 @@ select ok((pg_temp.apply(pg_temp.u(4), current_setting('t.p1'), 1, 24)::text) li
 select ok((pg_temp.apply(pg_temp.u(4), current_setting('t.cnone'), 1, 25)::text) like '%name the bill%', 'A: a credit note without its bill is refused');
 select ok((pg_temp.apply(pg_temp.u(4), current_setting('t.cpend'), 1, 26)::text) like '%approved first%', 'A: the bill must be approved first');
 select ok((pg_temp.apply(pg_temp.u(4), current_setting('t.cother'), 1, 27)::text) like '%same supplier%', 'A: another supplier''s credit note is refused');
-select ok((pg_temp.apply(pg_temp.u(4), current_setting('t.cbig'), 1, 28)::text) like '%exceeds what remains%', 'A: a credit note larger than the payable is refused');
+select ok((pg_temp.apply(pg_temp.u(4), current_setting('t.cbig'), 1, 28)::text) like '%larger than its bill%', 'A: a credit note larger than its bill is refused');
 select ok((pg_temp.apply(pg_temp.u(4), current_setting('t.czero'), 1, 29)::text) like '%needs an amount%', 'A: a credit note without an amount is refused');
 select is((select count(*)::int from public.purchase_settlement_allocations where kind = 'credit'), 0, 'A: readback: no refusal wrote an allocation');
 select is((select string_agg(distinct state, ',') from public.purchase_documents where kind = 'credit_note'), 'draft', 'A: and every credit note is still a draft');
@@ -224,11 +225,103 @@ select ok(pg_temp.owner_err(format('update public.purchase_documents set categor
 select ok(pg_temp.owner_err(format($q$insert into public.purchase_settlement_allocations
   (workspace_id, obligation_id, kind, amount_cents, credit_document_id, request_id, actor_member_id)
   values (%L, %L, 'credit', 100, %L, gen_random_uuid(), %L)$q$, current_setting('t.a'), current_setting('t.ob'), current_setting('t.c1'), pg_temp.mem(4, 't.a')))
-  like '%one_credit%', 'D: one credit note feeds one allocation, even for an owner of the table');
+  like '%never more than its amount%', 'D: a credit note settles never more than its amount in all, even for an owner of the table');
 select ok(pg_temp.owner_err(format($q$insert into public.purchase_settlement_allocations
   (workspace_id, obligation_id, kind, amount_cents, request_id, actor_member_id)
   values (%L, %L, 'credit', 100, gen_random_uuid(), %L)$q$, current_setting('t.a'), current_setting('t.ob'), pg_temp.mem(4, 't.a')))
   like '%source_check%', 'D: a credit without its document is refused by the table');
+
+-- ── E: a held, a paid and a partly paid bill ──────────────────────────
+-- 793.43 billed (net 752.07 at 5.5 %), 97.59 credited (net 92.50); the order's accepted goods come to 659.57
+create function pg_temp.goods(p_ref text, p_net int, p_tax int, p_original text default null) returns text language sql as $$
+  select (pg_temp.bill(p_ref, p_net + p_tax)::jsonb || jsonb_build_object('lines', jsonb_build_array(jsonb_build_object('description', 'Coffee',
+            'gross_cents', p_net + p_tax, 'net_cents', p_net, 'tax_cents', p_tax, 'tax_rate_percent', 5.5)))
+          || case when p_original is null then '{}'::jsonb else jsonb_build_object('kind', 'credit_note', 'original_document_id', p_original) end)::text;
+$$;
+-- the bill [p_ref] sent by the owner and approved by the admin, of the order [p_order] when one is named: its obligation
+create function pg_temp.billed(p_ref text, p_req int, p_order uuid default null) returns text language plpgsql as $$
+declare v text;
+begin
+  v := pg_temp.draft(pg_temp.goods(p_ref, 75207, 4136), p_req);
+  if p_order is not null then update public.purchase_documents set purchase_order_id = p_order where id = v::uuid; end if;
+  perform pg_temp.call(pg_temp.u(1), format('select public.submit_purchase_v1(%L, %L, 1, %L)', current_setting('t.a'), v, pg_temp.rq(p_req + 1)));
+  perform pg_temp.decide(pg_temp.u(4), v, (select revision from public.purchase_documents where id = v::uuid), true, '', p_req + 2);
+  return v;
+end;
+$$;
+create function pg_temp.ob(p_bill text) returns public.purchase_obligations language sql as $$
+  select o from public.purchase_obligations o where o.purchase_id = p_bill::uuid;
+$$;
+create function pg_temp.credited(p_user int, p_ref text, p_bill text, p_req int) returns jsonb language plpgsql as $$
+begin
+  return pg_temp.apply(pg_temp.u(p_user), pg_temp.draft(pg_temp.goods(p_ref, 9250, 509, p_bill), p_req), 1, p_req + 1);
+end;
+$$;
+insert into public.purchase_orders (id, workspace_id, year, number, supplier_id, state, currency, created_by_member_id)
+values ('00000000-0000-4000-8000-0000257600c1', current_setting('t.a')::uuid, 2026, 2, '00000000-0000-4000-8000-0000257600a1', 'draft', 'EUR', pg_temp.mem(1, 't.a'));
+insert into public.purchase_order_lines (workspace_id, order_id, line_no, description, quantity, unit_price_cents, received_quantity)
+values (current_setting('t.a')::uuid, '00000000-0000-4000-8000-0000257600c1', 1, 'Coffee', 1, 65957, 1);
+update public.purchase_orders set state = 'sent', sent_at = now(), sent_via = 'print' where id = '00000000-0000-4000-8000-0000257600c1';
+
+select set_config('t.held', pg_temp.billed('H-1', 100, '00000000-0000-4000-8000-0000257600c1'), true);
+select is((select concat_ws('/', state, hold_reason, hold_expected_cents) from pg_temp.ob(current_setting('t.held'))), 'held/variance/65957', 'E: the bill of rejected goods is held');
+select set_config('t.r', pg_temp.credited(4, 'AV-H', current_setting('t.held'), 110)::text, true);
+select is(concat_ws('/', current_setting('t.r')::jsonb #>> '{obligation,state}', current_setting('t.r')::jsonb #>> '{obligation,remaining_cents}', current_setting('t.r')::jsonb ->> 'hold_ended'), 'open/69584/true',
+  'E: the note of 97.59 ends the hold and 695.84 is owed');
+select is((select string_agg(concat_ws('/', e.payload ->> 'reference', e.payload ->> 'credit_reference', e.payload ->> 'amount_cents'), ',') from public.events e
+            where e.workspace_id = current_setting('t.a')::uuid and e.type = 'purchase_hold_ended'), 'H-1/AV-H/9759', 'E: one event says that the note ended the hold');
+
+select is((select concat_ws('/', coalesce(released_by_member_id::text, 'nobody'), coalesce(released_at::text, 'never'), release_reason) from pg_temp.ob(current_setting('t.held'))), 'nobody/never/',
+  'E: nobody released it, the comparison ended the hold');
+
+-- the owner captured both bills; the admin captures the notes and the owner applies them
+insert into public.purchase_orders (id, workspace_id, year, number, supplier_id, state, currency, created_by_member_id)
+select ('00000000-0000-4000-8000-0000257600c' || n)::uuid, current_setting('t.a')::uuid, 2026, 10 + n, '00000000-0000-4000-8000-0000257600a1', 'draft', 'EUR', pg_temp.mem(1, 't.a') from generate_series(2, 3) n;
+insert into public.purchase_order_lines (workspace_id, order_id, line_no, description, quantity, unit_price_cents, received_quantity)
+select current_setting('t.a')::uuid, ('00000000-0000-4000-8000-0000257600c' || n)::uuid, 1, 'Coffee', 1, 65957, 1 from generate_series(2, 3) n;
+update public.purchase_orders set state = 'sent', sent_at = now(), sent_via = 'print' where id in ('00000000-0000-4000-8000-0000257600c2', '00000000-0000-4000-8000-0000257600c3');
+-- a note whose capturer is the admin, set by the table's owner because the admin of this fixture captures no bills
+create function pg_temp.by_admin(p_ref text, p_net int, p_tax int, p_bill text, p_req int) returns text language plpgsql as $$
+declare v text;
+begin
+  v := pg_temp.draft(pg_temp.goods(p_ref, p_net, p_tax, p_bill), p_req);
+  update public.purchase_documents set submitter_member_id = pg_temp.mem(4, 't.a') where id = v::uuid;
+  return v;
+end;
+$$;
+select set_config('t.h2', pg_temp.billed('H-2', 180, '00000000-0000-4000-8000-0000257600c2'), true);
+select set_config('t.h3', pg_temp.billed('H-3', 185, '00000000-0000-4000-8000-0000257600c3'), true);
+select is((pg_temp.ob(current_setting('t.h2'))).state || '/' || (pg_temp.ob(current_setting('t.h3'))).state, 'held/held', 'E: two more bills of the owner are held');
+select set_config('t.r', pg_temp.apply(pg_temp.u(1), pg_temp.by_admin('AV-H2', 9250, 509, current_setting('t.h2'), 190), 1, 191)::text, true);
+select is(concat_ws('/', current_setting('t.r')::jsonb #>> '{obligation,state}', current_setting('t.r')::jsonb ->> 'hold_ended'), 'open/true',
+  'E: who captured the bill applies another person''s note, and the hold ends when the amounts agree');
+select set_config('t.r', pg_temp.apply(pg_temp.u(1), pg_temp.by_admin('AV-H3', 5000, 275, current_setting('t.h3'), 192), 1, 193)::text, true);
+select is(concat_ws('/', current_setting('t.r')::jsonb #>> '{obligation,state}', current_setting('t.r')::jsonb ->> 'hold_ended'), 'held/false', 'E: it stays when they do not agree');
+select ok(pg_temp.as_json(pg_temp.u(1), format('select public.release_purchase_hold_v1(%L, %L, %s, ''agreed by phone'', %L)', current_setting('t.a'),
+  (pg_temp.ob(current_setting('t.h3'))).id, (pg_temp.ob(current_setting('t.h3'))).revision, pg_temp.rq(194)))::text like '%another person releases a bill you submitted%',
+  'E: and that person still does not release it');
+
+select set_config('t.paid', pg_temp.billed('P-1', 120), true);
+select is(pg_temp.paysup(pg_temp.u(1), (pg_temp.ob(current_setting('t.paid'))).id::text, 79343, 1, 125) #>> '{obligation,remaining_cents}', '0', 'E: a second bill is paid in full');
+select set_config('t.r', pg_temp.credited(4, 'AV-P1', current_setting('t.paid'), 130)::text, true);
+select is(concat_ws('/', current_setting('t.r')::jsonb ->> 'state', current_setting('t.r')::jsonb ->> 'allocation_id', current_setting('t.r')::jsonb #>> '{credit,applied_cents}', current_setting('t.r')::jsonb #>> '{credit,owed_cents}',
+  current_setting('t.r')::jsonb #>> '{credit,left_cents}', current_setting('t.r')::jsonb #>> '{obligation,remaining_cents}'), 'approved/0/9759/9759/0', 'E: the supplier owes us the 97.59 of its note');
+
+select set_config('t.part', pg_temp.billed('T-1', 140), true);
+select is(pg_temp.paysup(pg_temp.u(1), (pg_temp.ob(current_setting('t.part'))).id::text, 75000, 1, 145) #>> '{obligation,remaining_cents}', '4343', 'E: a third bill is paid but for 43.43');
+select set_config('t.r', pg_temp.credited(4, 'AV-T', current_setting('t.part'), 150)::text, true);
+select is(concat_ws('/', current_setting('t.r')::jsonb #>> '{credit,applied_cents}', current_setting('t.r')::jsonb #>> '{credit,owed_cents}', current_setting('t.r')::jsonb #>> '{obligation,remaining_cents}'), '4343/5416/0',
+  'E: 43.43 settles the bill and 54.16 is owed to us');
+
+select set_config('t.own', pg_temp.billed('O-1', 160), true);
+insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', current_setting('t.a')::uuid, 'purchase.single_approval_below_units', '50');
+select set_config('t.ownnote', pg_temp.draft(pg_temp.goods('AV-O', 9250, 509, current_setting('t.own')), 170), true);
+select ok(pg_temp.apply(pg_temp.u(1), current_setting('t.ownnote'), 1, 171)::text like '%another person must apply%', 'E: a note of one''s own above the limit waits for another person');
+update public.setting_values set value = '100' where workspace_id = current_setting('t.a')::uuid and key = 'purchase.single_approval_below_units';
+select is(pg_temp.apply(pg_temp.u(1), current_setting('t.ownnote'), 1, 172) #>> '{obligation,remaining_cents}', '69584', 'E: below the limit one person applies it');
+select ok(pg_temp.apply(pg_temp.u(4), pg_temp.draft(pg_temp.goods('AV-O2', 71000, 3905, current_setting('t.own')), 173), 1, 174)::text like '%larger than its bill%',
+  'E: a note that is larger than its bill together with the note before it is refused');
+select ok(pg_temp.as_err(pg_temp.u(1), 'update public.purchase_supplier_credits set amount_cents = 1') like '%permission denied%', 'E: what a supplier owes is written by no one directly');
 
 select * from finish();
 rollback;

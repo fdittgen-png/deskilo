@@ -71,7 +71,7 @@ void main() {
     () {
       expect(pdfText(_decomposed), _composed);
       expect(pdfText('c\u0327'), 'ç');
-      const plain = 'Guilhem MARTIN, 209 rue Jean Bart';
+      const plain = 'Gaspard MOREAU, 12 rue des Exemples';
       expect(identical(pdfText(plain), plain), isTrue);
     },
   );

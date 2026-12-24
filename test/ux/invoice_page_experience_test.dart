@@ -36,7 +36,7 @@ Invoice _invoice(String id, {required DateTime due, int total = 10000}) =>
     Invoice(
       id: id,
       workspaceId: 'ws-1',
-      memberId: 'kalo',
+      memberId: 'exemple',
       number: '2026-$id',
       issuedAt: due.subtract(const Duration(days: 14)),
       period: '2026-09',
@@ -50,7 +50,7 @@ Invoice _invoice(String id, {required DateTime due, int total = 10000}) =>
       ],
       totalCents: total,
       currency: 'CHF',
-      memberName: 'SASU KaloA',
+      memberName: 'SASU Exemple',
       memberAddress: '',
       workspaceName: 'Space',
       workspaceAddress: '',
@@ -393,7 +393,9 @@ void main() {
         builder: (context) => Scaffold(
           body: TextButton(
             key: const ValueKey('open-gone'),
-            onPressed: () => openInvoicePage(context, 'gone'),
+            onPressed: () => unawaited(
+              Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const InvoicePage(invoiceId: 'gone'))),
+            ),
             child: const Text('open'),
           ),
         ),
@@ -401,15 +403,16 @@ void main() {
       overrides: [
         clockProvider.overrideWithValue(FixedClock(_now)),
         invoicesProvider.overrideWith((ref) async => [_late]),
+        invoiceByIdProvider.overrideWith((ref, id) async => null),
       ],
       size: const Size(390, 800),
     );
     await _answer(tester);
     await tester.tap(find.byKey(const ValueKey('open-gone')));
-    await _answer(tester);
+    await tester.pumpAndSettle();
     expect(find.text('This invoice can no longer be read.'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('invoice-page-close')));
-    await _answer(tester);
+    await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('invoice-page-gone')), findsNothing);
     expect(find.byKey(const ValueKey('open-gone')), findsOneWidget);
   });

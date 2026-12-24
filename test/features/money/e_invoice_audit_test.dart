@@ -14,21 +14,21 @@ const _seller = InvoiceParty(
   name: 'COWORKONTI', street: '4 avenue de Castelnau', city: 'Pézenas',
   postalCode: '34120', country: 'FR', legalId: '10825191900016', taxExemptionReason: 'TVA non applicable, article 293 B du CGI',
 );
-const _kaloa = InvoiceParty(
-  name: 'SASU KaloA', company: 'SASU KaloA', street: '209 rue Jean Bart',
-  city: 'Labège', postalCode: '31670', country: 'FR',
+const _exemple = InvoiceParty(
+  name: 'SASU Exemple', company: 'SASU Exemple', street: '12 rue des Exemples',
+  city: 'Béziers', postalCode: '34500', country: 'FR',
 );
 
 Invoice _invoice() => Invoice(
       id: 'inv-1', workspaceId: 'ws-1', memberId: 'member-1', number: 'INV-2026-0057',
       issuedAt: DateTime(2026, 9, 6), period: '2026-09', title: '2026-09',
       lines: const [InvoiceLine(kind: 'subscription', label: '100', amountCents: 10000)],
-      totalCents: 10000, currency: 'EUR', memberName: 'SASU KaloA',
+      totalCents: 10000, currency: 'EUR', memberName: 'SASU Exemple',
       memberAddress: '', workspaceName: 'COWORKONTI', workspaceAddress: '',
       issuerName: 'Flo', signature: 'f' * 64, sellerParty: _seller,
     );
 
-XmlDocument _xml({InvoiceParty buyer = _kaloa, DateTime? dueDate, String terms = ''}) =>
+XmlDocument _xml({InvoiceParty buyer = _exemple, DateTime? dueDate, String terms = ''}) =>
     XmlDocument.parse(buildInvoiceCii(EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, invoice: _invoice(), seller: _seller, buyer: buyer,
       lineText: (l) => 'Abonnement 100 %', dueDate: dueDate, paymentTerms: terms, reference: ActiveTaxReference.current)));
 
@@ -50,7 +50,7 @@ void main() {
 
   test('the BUYER\'s legal registration is emitted when known (BT-47) — '
       'it never was', () {
-    final withSiren = _xml(buyer: _kaloa.copyWith(legalId: '901 234 567'));
+    final withSiren = _xml(buyer: _exemple.copyWith(legalId: '901 234 567'));
     final buyerOrgs = _els(withSiren, 'BuyerTradeParty').first
         .findAllElements('SpecifiedLegalOrganization', namespace: '*');
     expect(buyerOrgs, hasLength(1));
@@ -89,7 +89,7 @@ void main() {
     test('#972 — a French business buyer without a SIREN: ADVICE from a '
         'seller the reform does not bind (an association), a REFUSAL from a '
         'VAT-registered French seller; with one it is clean', () {
-      final advice = checkEInvoiceReadiness(account: installedInvoiceAccount(), invoice: _invoice(), seller: _seller, buyer: _kaloa, reference: ActiveTaxReference.current);
+      final advice = checkEInvoiceReadiness(account: installedInvoiceAccount(), invoice: _invoice(), seller: _seller, buyer: _exemple, reference: ActiveTaxReference.current);
       expect(advice.blocking, isEmpty,
           reason: 'EN 16931 never required BT-47; the file is valid');
       expect(advice.warnings, contains(EInvoiceGap.buyerLegalIdAdvisable));
@@ -97,22 +97,22 @@ void main() {
 
       final registered = _seller.copyWith(vatRegime: 'vat_registered', vatId: 'FR12345678901');
       final refusal = checkEInvoiceReadiness(account: installedInvoiceAccount(), 
-          invoice: _invoice(), seller: registered, buyer: _kaloa, reference: ActiveTaxReference.current);
+          invoice: _invoice(), seller: registered, buyer: _exemple, reference: ActiveTaxReference.current);
       expect(refusal.blocking, contains(EInvoiceGap.missingBuyerLegalId));
       expect(EInvoiceGap.missingBuyerLegalId.fixableInSettings, isFalse,
           reason: 'it is the member\'s data, not a workspace setting');
 
       final with_ = checkEInvoiceReadiness(account: installedInvoiceAccount(), 
-          invoice: _invoice(), seller: _seller, buyer: _kaloa.copyWith(legalId: '901234567'), reference: ActiveTaxReference.current);
+          invoice: _invoice(), seller: _seller, buyer: _exemple.copyWith(legalId: '901234567'), reference: ActiveTaxReference.current);
       expect(with_.gaps, isNot(contains(EInvoiceGap.missingBuyerLegalId)));
       expect(with_.gaps, isNot(contains(EInvoiceGap.buyerLegalIdAdvisable)));
     });
 
     test('a private person, or a foreign buyer, is not asked for a SIREN', () {
-      final person = _kaloa.copyWith(company: '', name: 'Guilhem MARTIN');
+      final person = _exemple.copyWith(company: '', name: 'Gaspard MOREAU');
       expect(checkEInvoiceReadiness(account: installedInvoiceAccount(), invoice: _invoice(), seller: _seller, buyer: person, reference: ActiveTaxReference.current).gaps,
           isNot(contains(EInvoiceGap.missingBuyerLegalId)));
-      final abroad = _kaloa.copyWith(country: 'DE');
+      final abroad = _exemple.copyWith(country: 'DE');
       expect(checkEInvoiceReadiness(account: installedInvoiceAccount(), invoice: _invoice(), seller: _seller, buyer: abroad, reference: ActiveTaxReference.current).gaps,
           isNot(contains(EInvoiceGap.missingBuyerLegalId)));
     });

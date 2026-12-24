@@ -28,6 +28,7 @@ import '../data/floor_plan_repository.dart';
 import '../data/reservation_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_clock.dart';
+import 'demo_class_bookings.dart';
 import 'demo_people_seed.dart';
 import 'demo_session_seed.dart' show demoSessionHoldings;
 import 'demo_space_seed.dart';
@@ -344,24 +345,23 @@ void seedDemoHistoryDecisions(FakeEventRepository events, DateTime now) {
 /// The account entry of [type] about [session] starting at [start], told to [member] [daysAgo] days before [now].
 WorkspaceEvent _sessionTold(
   EventType type,
-  String session,
-  DateTime start,
+  DemoClassDate session,
   int daysAgo,
   DateTime now, {
   String member = 'member-1',
 }) => WorkspaceEvent(
   // one entry per notice: a session may be told of more than once, each time as another kind
-  id: 'demo-session-notice-${type.dbName}-$session',
+  id: 'demo-session-notice-${type.dbName}-${session.sessionId}',
   workspaceId: 'ws-1',
   type: type,
   action: EventAction.created,
   actorMemberId: member,
   subjectMemberId: member,
   payload: {
-    'notice_id': 'demo-notice-$session',
-    'session_id': 'demo-session-$session',
-    'starts_at': start.toUtc().toIso8601String(),
-    'ends_at': start.add(const Duration(hours: 1)).toUtc().toIso8601String(),
+    'notice_id': 'demo-notice-${session.sessionId}',
+    'session_id': session.sessionId,
+    'starts_at': session.startsAt.toIso8601String(),
+    'ends_at': session.endsAt.toIso8601String(),
   },
   status: EventStatus.applied,
   createdAt: addCalendarDays(now, -daysAgo),
@@ -380,8 +380,7 @@ void seedDemoSessionNotices(FakeEventRepository events, DateTime now) {
     ..add(
       _sessionTold(
         EventType.sessionBooked,
-        'yoga-2',
-        demoAt(day.year, day.month, day.day + 2, 9),
+        demoClassBooked(day),
         1,
         now,
       ),
@@ -389,8 +388,7 @@ void seedDemoSessionNotices(FakeEventRepository events, DateTime now) {
     ..add(
       _sessionTold(
         EventType.sessionPlaceOffered,
-        'pilates-5',
-        demoAt(day.year, day.month, day.day + 5, 18),
+        demoClassGiven(day),
         1,
         now,
       ),
@@ -398,8 +396,7 @@ void seedDemoSessionNotices(FakeEventRepository events, DateTime now) {
     ..add(
       _sessionTold(
         EventType.sessionBooked,
-        'pilates-5',
-        demoAt(day.year, day.month, day.day + 5, 18),
+        demoClassGiven(day),
         0,
         now,
       ),
@@ -407,8 +404,7 @@ void seedDemoSessionNotices(FakeEventRepository events, DateTime now) {
     ..add(
       _sessionTold(
         EventType.sessionCalledOff,
-        'barre-4',
-        demoAt(day.year, day.month, day.day + 4, 12, 30),
+        demoClassCalledOff(day),
         1,
         now,
       ).paidBack(),
@@ -455,8 +451,7 @@ void seedDemoPractitionerNotices(FakeEventRepository events, DateTime now) {
   events.events.add(
     _sessionTold(
       EventType.sessionCancelledLate,
-      'yoga-1',
-      demoAt(day.year, day.month, day.day + 1, 9),
+      demoClassCancelledLate(day),
       0,
       now,
       member: 'member-3',
@@ -470,7 +465,7 @@ void seedDemoPractitionerNotices(FakeEventRepository events, DateTime now) {
 /// Adds the pending substitute request to the Demo's [events].
 void seedDemoSubstituteRequest(FakeEventRepository events, DateTime now) {
   final day = demoDateOf(now);
-  final start = demoAt(day.year, day.month, day.day + 3, 9);
+  final asked = demoClassToReplace(day);
   events.events.add(
     WorkspaceEvent(
       id: 'demo-substitute',
@@ -480,14 +475,39 @@ void seedDemoSubstituteRequest(FakeEventRepository events, DateTime now) {
       actorMemberId: 'member-3',
       subjectMemberId: 'member-3',
       payload: {
-        'session_id': 'demo-session-yoga-3',
+        'session_id': asked.sessionId,
         'service': 'Yoga flow',
-        'starts_at': start.toUtc().toIso8601String(),
-        'ends_at': start.add(const Duration(hours: 1)).toUtc().toIso8601String(),
+        'starts_at': asked.startsAt.toIso8601String(),
+        'ends_at': asked.endsAt.toIso8601String(),
         'note': '',
       },
       status: EventStatus.pending,
       createdAt: now.subtract(const Duration(hours: 2)),
+    ),
+  );
+}
+
+/// Adds Chiara's request for a morning off, in a week from [now], to the Demo's [events]. It waits for whoever decides, and
+/// says when she will be away and not why.
+void seedDemoAbsenceRequest(FakeEventRepository events, DateTime now) {
+  final day = demoDateOf(now);
+  final from = demoAt(day.year, day.month, day.day + 7), to = demoAt(day.year, day.month, day.day + 7, 13);
+  events.events.add(
+    WorkspaceEvent(
+      id: 'demo-absence',
+      workspaceId: 'ws-1',
+      type: EventType.memberAbsence,
+      action: EventAction.submitted,
+      actorMemberId: 'member-3',
+      subjectMemberId: 'member-3',
+      payload: {
+        'absence_id': 'demo-absence-chiara',
+        'starts_at': from.toUtc().toIso8601String(),
+        'ends_at': to.toUtc().toIso8601String(),
+        'extends': false,
+      },
+      status: EventStatus.pending,
+      createdAt: now.subtract(const Duration(hours: 3)),
     ),
   );
 }

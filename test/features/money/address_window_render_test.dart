@@ -28,7 +28,7 @@ Future<Uint8List> _sheet(AddressWindow window) async {
           window,
           pageNumber: context.pageNumber,
           child: addressWindowRecipient(
-              name: 'SASU KaloA', address: '31670 Labege'),
+              name: 'SASU Exemple', address: '34500 Beziers'),
         ),
       ),
       build: (context) => [pw.Text('body')],

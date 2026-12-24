@@ -23,6 +23,8 @@ class ExpenseCategory {
     required this.sortOrder,
     required this.builtIn,
     required this.retired,
+    this.vatRatePercent,
+    this.deductiblePercent,
   });
 
   factory ExpenseCategory.fromJson(Object? json) {
@@ -34,6 +36,8 @@ class ExpenseCategory {
       sortOrder: r.integer('sort_order'),
       builtIn: r.isTrue('built_in'),
       retired: r.isTrue('retired') || r.stringOrNull('retired_at') != null,
+      vatRatePercent: r.doubleOrNull('vat_rate_percent'),
+      deductiblePercent: r.doubleOrNull('deductible_percent'),
     );
   }
 
@@ -50,18 +54,36 @@ class ExpenseCategory {
   /// Retired: not offered for a new expense, kept on what was filed under it.
   final bool retired;
 
+  /// The VAT rate a bill filed here usually has, in percent; null where the business gave none.
+  final double? vatRatePercent;
+
+  /// The percent of that VAT the business usually deducts; null where it gave none.
+  final double? deductiblePercent;
+
   /// The text a purchase filed under this category holds (`expense_category_resolve`): its own label, or its code for a
   /// built-in one never renamed. A cost allocation rule names the category it spreads by this text.
   String get filedText => label.trim().isEmpty ? code : label.trim();
 
-  ExpenseCategory copyWith({String? label, int? sortOrder, bool? retired}) => ExpenseCategory(
+  /// This category with other parts; [vat] replaces both of its percents, null leaves them.
+  ExpenseCategory copyWith({String? label, int? sortOrder, bool? retired, CategoryVat? vat}) => ExpenseCategory(
     id: id,
     code: code,
     label: label ?? this.label,
     sortOrder: sortOrder ?? this.sortOrder,
     builtIn: builtIn,
     retired: retired ?? this.retired,
+    vatRatePercent: vat == null ? vatRatePercent : vat.ratePercent,
+    deductiblePercent: vat == null ? deductiblePercent : vat.deductiblePercent,
   );
+}
+
+/// The usual VAT of a category as it is saved, in percent; null takes a value off.
+typedef CategoryVat = ({double? ratePercent, double? deductiblePercent});
+
+/// The percents of [vat] outside 0 to 100, as the server checks them; false for one in range or not given.
+({bool rate, bool deductible}) categoryVatProblems(CategoryVat vat) {
+  bool outside(double? percent) => percent != null && (percent < 0 || percent > 100);
+  return (rate: outside(vat.ratePercent), deductible: outside(vat.deductiblePercent));
 }
 
 /// Reads and keeps the expense categories of a business.
@@ -70,7 +92,8 @@ abstract interface class ExpenseCategoryRepository {
   Future<List<ExpenseCategory>> categories(String workspaceId);
 
   /// A new category (no [id]), or a rename and a new place of [id]. An empty [label] on a built-in one gives it the app's words back.
-  Future<ExpenseCategory> save(String workspaceId, {String? id, required String label, int? sortOrder, required String requestId});
+  /// [vat] is its usual VAT; null leaves what it has.
+  Future<ExpenseCategory> save(String workspaceId, {String? id, required String label, int? sortOrder, CategoryVat? vat, required String requestId});
 
   /// Retires [id], or brings it back.
   Future<void> setRetired(String workspaceId, String id, {required bool retired, required String requestId});

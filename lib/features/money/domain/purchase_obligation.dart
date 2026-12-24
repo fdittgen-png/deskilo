@@ -64,6 +64,7 @@ class SettlementAllocation {
     required this.reference,
     this.paidOn,
     this.reversed = false,
+    this.supplierCreditId,
   });
 
   factory SettlementAllocation.fromJson(Object? raw) {
@@ -78,6 +79,7 @@ class SettlementAllocation {
       reference: r.stringOr('reference'),
       paidOn: DateTime.tryParse(r.stringOr('paid_on')),
       reversed: r.boolOr('reversed', fallback: false),
+      supplierCreditId: r.stringOrNull('supplier_credit_id'),
     );
   }
 
@@ -99,8 +101,13 @@ class SettlementAllocation {
   /// A payment that a later reversal cancelled.
   final bool reversed;
 
-  /// A payment that can still be reversed.
-  bool get reversible => !isReversal && !isOffset && !isCredit && !reversed;
+  /// What the supplier owed that settled this part, for a later bill of theirs; null for a payment and for a credit
+  /// note set against its own bill.
+  final String? supplierCreditId;
+
+  /// A payment, or a use of what the supplier owes, that can still be taken back. A credit note set against its own
+  /// bill stays.
+  bool get reversible => !isReversal && !isOffset && (!isCredit || supplierCreditId != null) && !reversed;
 }
 
 /// What the space owes a creditor for one approved purchase. It indexes the
@@ -125,6 +132,7 @@ class PurchaseObligation {
     this.dueOn,
     this.appliedInvoice,
     this.hold = const ObligationHold(),
+    this.creditNotes = const [],
     // a claim of the reader with nothing said about it is another person's to settle
   }) : own = own ?? (mine ? const ObligationOwn() : null);
 
@@ -161,6 +169,9 @@ class PurchaseObligation {
         expectedCents: r.intOrNull('hold_expected_cents'),
         releaseReason: r.stringOr('release_reason'),
       ),
+      creditNotes: r.raw('credit_notes') is! List
+          ? const []
+          : [for (final n in r.list('credit_notes')) SupplierCredit.fromJson(n)],
     );
   }
 
@@ -206,6 +217,9 @@ class PurchaseObligation {
 
   /// Why it is or was held, and its release (#4968).
   final ObligationHold hold;
+
+  /// The credit notes applied to the bill, in the order they were; none from a server that does not send them.
+  final List<SupplierCredit> creditNotes;
 
   /// Held for a variance: a person who approves expenses may release it, with a reason (#4968).
   bool get releasable => state == ObligationState.held && hold.reason == ObligationHold.variance;

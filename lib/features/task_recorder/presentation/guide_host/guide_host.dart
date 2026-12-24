@@ -27,13 +27,14 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/help/help_arbiter.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/motion/motion.dart';
+import '../../../../core/observe/task_observer.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/action_registry.dart';
-import '../../domain/recording_reference.dart';
-import '../../guide/guide_runner.dart';
+import '../../domain/page_catalogue.dart';
+import '../../guide/app_guides.dart';
 import '../../guide/guide_session.dart';
 import '../ui_capture.dart';
 import '../ui_label_words.dart' show uiLabelsReadyProvider;
@@ -204,7 +205,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
       return;
     }
     if (step.id != run.current?.id) session.visit(step.id);
-    _follow(guideStepAnchor(step));
+    _follow(pageCatalogue.controlOf(step));
     setState(() {
       _showSteps = false;
       _attentionRevision++;
@@ -232,7 +233,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
       _afterOpening(step, route);
       return;
     }
-    final typed = UiCapture.current?.typedText.unsaved ?? false;
+    final typed = taskObserver.holdsUnsavedText;
     unawaited(
       LeaveGuards.leave(
         () => router.go(address),
@@ -288,7 +289,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
         step != null && run.statusOf(step.id) == GuideStepStatus.waiting;
     final route = step == null ? null : guideStepRoute(steps, step);
     final entry = route != null && _recordClosed(step)
-        ? guideEntryOf(route)
+        ? pageCatalogue.entryOf(route)
         : route;
     return [
       GuideBubbleAction(
@@ -369,7 +370,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
     }
     final step = run.current;
     final live = run.state == GuideRunState.running;
-    _follow(live && step != null ? guideStepAnchor(step) : null);
+    _follow(live && step != null ? pageCatalogue.controlOf(step) : null);
     final blocked = ref.watch(helpSlotProvider) == HelpSlot.blocker;
     final target = _target;
     final ended =
