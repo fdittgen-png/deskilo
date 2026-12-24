@@ -346,7 +346,7 @@ Future<bool> addressWindowState() async {
 /// What the New York house's first invoice prints, the way the app prints
 /// it: the engine the app picks for it (the banded sheet, as the Demo's
 /// New York space has no layout design and the positioned engine is used
-/// only when `invoiceLayoutXmlOf` yields one), on the
+/// only when `invoiceDesignOf` answers one), on the
 /// paper frozen on the invoice; `inField` says the first page's ink between
 /// 50 and 93 mm is all inside the field.
 Future<({bool positioned, Paper paper, bool inField})>
@@ -369,13 +369,8 @@ _newYorkInvoice(DemoFixture f) async {
     resolveEnabledFeatures(workspace.featureFlags),
   );
   final paper = Paper.fromWire(invoice.paper) ?? Paper.a4;
-  final layoutXml = invoiceLayoutXmlOf(
-    invoice,
-    options,
-    template,
-    features,
-    englishL10n,
-  );
+  final design = invoiceDesignOf(invoice, options, language: 'en', features: features, l10n: englishL10n);
+  final layoutXml = design is LayoutDesign ? design.xml : null;
   final window = invoiceAddressWindowOf(options, features);
   final Uint8List bytes;
   if (layoutXml == null) {

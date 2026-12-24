@@ -17,7 +17,7 @@ class BankReconciliationPdf {
   Future<({Uint8List bytes, String fileName})> build({
     required InvoiceReport report,
     required String title,
-    required String? layoutXml,
+    required LayoutDesign? layoutXml,
     required Map<String, Object?> data,
     required List<String> mandatoryNotices,
   }) => letterPdfOf(

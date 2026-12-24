@@ -13,7 +13,7 @@ import 'lint_sources.dart';
 
 /// The calls that read the template synchronously, directly or inside.
 final _draws = RegExp(
-  r'\b(invoicePdfTemplateFor|invoiceDueAt|renderLetterDoc|letterLayoutXml)\(',
+  r'\b(invoicePdfTemplateFor|invoiceDueAt|renderLetterDoc|letterLayoutXml|workspaceDesignOf)\(',
 );
 final _reads = RegExp(r'\b(readDocumentPolicies|readPolicy)\(');
 

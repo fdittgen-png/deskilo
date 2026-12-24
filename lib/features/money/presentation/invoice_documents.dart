@@ -51,7 +51,7 @@ import 'invoice_pdf_file_options.dart';
 import 'invoice_pdf_file_parts.dart';
 import 'invoice_status.dart';
 import 'period_label.dart';
-import 'report_defaults.dart';
+import 'printed_design.dart';
 import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
 import 'report_strings_l10n.dart';
@@ -63,6 +63,7 @@ export 'invoice_payment_code.dart' show owedNow;
 export 'invoice_pdf_file_options.dart';
 export 'invoice_reminder_letter.dart';
 export 'letter_doc_pdf.dart';
+export 'printed_design.dart' show LayoutDesign;
 export 'report_facts_of.dart'
     show invoiceBalanceFor, memberCapacityFor, memberTermsFor;
 export 'report_image_resolve.dart' show resolveReportImages;
@@ -204,17 +205,18 @@ InvoiceReport renderLetterDoc(
       ? context.l10n
       : l10nForLanguage(language);
   final template = invoicePdfTemplateFor(ref).forLocale(language);
-  final own = template.docBands(docId);
+  final design = workspaceDesignOf(ref, docId, language: language, l10n: l10n);
+  final BandDesign(:bands, :own, shipped: shippedBands) = design.onBands;
   // #880 — the owner's texts ride beside the data for every document.
   final texted = withOwnerTexts(data, template.texts);
-  final printed = own == null ? null : renderReportBands(bands: own, data: texted);
+  InvoiceReport shipped() => renderReportBands(bands: shippedBands, data: texted)!.numberedFor(docId);
+  if (!own) return shipped();
+  final printed = renderReportBands(bands: bands, data: texted);
+  if (printed != null) return printed.numberedFor(docId).backedBy(shipped);
   // Bands behind a layout are only its substitute: which design the paper then
   // lost is known where the layout is printed, and is reported there.
-  if (own != null && printed == null && letterLayoutXml(ref, docId: docId, language: language, l10n: l10n) == null) {
-    designFallbacks.add();
-  }
-  return (printed ?? renderReportBands(
-      bands: defaultBandsForDoc(docId, l10n), data: texted)!).numberedFor(docId);
+  if (design is BandDesign) designFallbacks.add();
+  return shipped();
 }
 
 /// #917 — the word every document of a DEVELOPMENT workspace carries,
@@ -280,11 +282,6 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     ...invoiceBalanceData(said, invoice.currency, options.balance),
     if (code != null) paymentCodeName: true,
   };
-  // #476: a proforma renders its OWN bands when the owner set them —
-  // else the invoice's, as it always did.
-  final bands = proforma
-      ? (template.proformaBands ?? template.invoiceBands)
-      : template.invoiceBands;
   final features = effectiveFeatures(
     resolveEnabledFeatures(workspace?.featureFlags ?? const {}),
   );
@@ -299,7 +296,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   final stem = _invoiceFileStem(invoice, proforma: proforma, periodLabel: periodLabel, l10n: l10n);
   // Not the file's name: it holds the customer's, which has no place in a trace.
   final what = invoice.number.isEmpty ? 'a proforma of $periodLabel' : invoice.number;
-  final layoutXml = invoiceLayoutXmlOf(invoice, options, template, features, l10n);
+  final design = invoiceDesignOf(invoice, options, language: language, features: features, l10n: l10n);
   // #3852 — the paper frozen at issue; an invoice issued before it, A4.
   final paper = Paper.fromWire(invoice.paper) ?? Paper.a4;
   final dateFormat = DateFormat.yMMMd(language);
@@ -355,11 +352,11 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     baseFont: baseFont,
     boldFont: boldFont,
   );
-  if (layoutXml != null) {
+  if (design is LayoutDesign) {
     final request = printedWith(null);
     final sheet = InvoiceSheet.primary(request, pw.ThemeData.withFont(base: baseFont, bold: boldFont));
     final bytes = await tryLayoutPdf(
-      layoutXml: layoutXml,
+      layoutXml: design.xml,
       data: withOwnerTexts(reportData, template.texts),
       what: what,
       print: LayoutPrint(
@@ -380,10 +377,12 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
       image: options.reportImage,
     );
     if (bytes != null) return (bytes: bytes, fileName: '$stem.pdf');
-    if (template.ownsLayout(layoutXml)) designFallbacks.add();
+    reportRefusedDesign(design);
   }
-  final report = renderReportBands(bands: bands, data: withOwnerTexts(reportData, template.texts));
-  if (report == null && bands.hasBands) designFallbacks.add();
+  // The design an invoice is shipped with is the built-in sheet: only own bands are rendered.
+  final BandDesign(:bands, :own) = design.onBands;
+  final report = own ? renderReportBands(bands: bands, data: withOwnerTexts(reportData, template.texts)) : null;
+  if (own && report == null) designFallbacks.add();
   final request = printedWith(report, await reportImagesOf(report, options.reportImage));
   return (bytes: await _bandedInvoicePdf(request, what: what, builtIn: () => printedWith(null)), fileName: '$stem.pdf');
 }

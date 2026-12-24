@@ -5,6 +5,9 @@
 // ([buildReminderPdfFile]) and the on-screen preview of the by-hand queue.
 // Moved unchanged out of invoice_documents.dart, which it took under its
 // length budget.
+import 'dart:typed_data';
+
+import 'package:deskilo_document_pdf/named_drawing.dart' show NamedDrawing;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +22,7 @@ import '../domain/invoice_pdf.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_data_letters.dart';
-import '../domain/report_kind.dart';
+import 'design_fallbacks.dart' show designFallbacks, reportRefusedDesign;
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart'
     show
@@ -29,10 +32,11 @@ import 'invoice_documents.dart'
         l10nForLanguage,
         resolveMemberReportLanguage;
 import 'invoice_payment_code.dart';
+import 'printed_design.dart';
 import 'report_defaults.dart';
 import 'report_facts_of.dart';
 import 'report_image_resolve.dart';
-import 'report_layout_actions.dart' show businessPaperOf, kindPaperOf;
+import 'report_layout_actions.dart';
 
 /// The document language of [invoice]'s customer (#496): their preference
 /// → the business's document language → its country's (#3850). The reminder
@@ -59,7 +63,18 @@ Future<String> customerDocumentLanguage(WidgetRef ref, Invoice invoice) async {
 /// language of the invoice it reminds of (#3850). A broken custom band set
 /// falls back to the default: a reminder must never fail on a template.
 /// [language] is that language: the e-mail's text is written in it too.
-Future<({InvoiceReport report, String title, AppLocalizations l10n, String language})>
+///
+/// The `design` is what prints it on paper; with a layout there, the report is
+/// the bands behind it, and `data` is what the layout prints. An own band set
+/// that does not render is reported to the person when it is what prints.
+Future<({
+  InvoiceReport report,
+  PrintedDesign design,
+  Map<String, Object?> data,
+  String title,
+  AppLocalizations l10n,
+  String language,
+})>
 reminderLetterReport(
   WidgetRef ref,
   BuildContext context,
@@ -85,28 +100,35 @@ reminderLetterReport(
     reference: reference,
   );
   final template = invoicePdfTemplateFor(ref).forLocale(language);
-  final bands = draftBands ?? template.reminderBands(level);
-  final fallback = defaultReminderBands(level, l10n);
+  // The editor prints the bands on its screen, whatever the business saved.
+  final design = draftBands == null
+      ? workspaceDesignOf(ref, 'r$level', language: language, l10n: l10n)
+      : BandDesign(draftBands, own: true, shipped: defaultReminderBands(level, l10n));
+  final BandDesign(:bands, :own, shipped: shippedBands) = design.onBands;
   final texted = withOwnerTexts(data, template.texts);
-  final report =
-      (bands == null ? null : renderReportBands(bands: bands, data: texted)) ??
-      renderReportBands(bands: fallback, data: texted)!;
+  InvoiceReport shipped() => renderReportBands(bands: shippedBands, data: texted)!;
+  final printed = own ? renderReportBands(bands: bands, data: texted)?.backedBy(shipped) : null;
+  if (own && printed == null && design is BandDesign) designFallbacks.add();
+  final report = printed ?? shipped();
   // #4119 -- a reminder is a letter written today, on the business's paper:
   // the sheet the preview draws is the one the PDF prints.
   return (
     report: report.onPaper(
       kindPaperOf(ref, 'r$level', reminderLevels: level),
     ),
+    design: design,
+    data: texted,
     title: title,
     l10n: l10n,
     language: language,
   );
 }
 
-/// Renders the reminder LETTER for [invoice] at [level] (#472): the
-/// owner's band set for that level, else the shipped localized default.
-/// A broken custom band set falls back to the default — a reminder must
-/// never fail on a template.
+/// The file of the reminder LETTER for [invoice] at [level] (#472), printed by
+/// the design [printedDesignOf] answers: a layout with the payment code where
+/// it has a place for it, or bands. A design that is refused, or bands taller
+/// than a page, give way to the ones behind: a reminder must never fail on a
+/// template. The [draftBands] of the editor stand before all of them.
 Future<({List<int> bytes, String fileName, String title, String language})>
 buildReminderPdfFile(
   BuildContext context,
@@ -128,24 +150,49 @@ buildReminderPdfFile(
     reference: reference,
     draftBands: draftBands,
   );
-  // #3852 — a reminder is a letter written today: the business's paper.
-  final report = letter.report.onPaper(
-      reportKindById('r$level', reminderLevels: level)?.printedOn(businessPaperOf(ref)));
-  final title = letter.title;
-  final l10n = letter.l10n;
+  final (:title, :l10n, :design, :data, :report, language: _) = letter;
+  final kind = 'r$level';
+  final documentTitle = '$title ${invoice.number}';
   final pageLabel = l10n.invoicePdfPage;
+  final paymentCode = printedPaymentCode(code, invoice.currency, l10n, formatLocale);
+  // #3852 — a reminder is a letter written today: the business's paper.
+  final paper = kindPaperOf(ref, kind, reminderLevels: level);
   Future<pw.Font> font(String asset) async =>
       pw.Font.ttf(await rootBundle.load(asset));
-  final bytes = await BandedLetter(
+  Uint8List? laidOut;
+  if (design is LayoutDesign) {
+    Future<Uint8List?> drawn(pw.Widget? code) => tryLayoutPdf(
+      layoutXml: design.xml,
+      data: {...data, if (code != null) paymentCodeName: true},
+      what: kind,
+      print: LayoutPrint(
+        documentTitle: documentTitle,
+        pageLabel: pageLabel,
+        watermark: mark,
+        additionalBody: [if (code != null) NamedDrawing(paymentCodeName, code)],
+        paper: paper,
+      ),
+      font: font,
+      image: (name) => layoutImage(ref, name),
+    );
+    laidOut = await drawn(paymentCode);
+    // The code never costs a page: a letter it would lengthen goes out without it.
+    if (paymentCode != null && laidOut != null && pdfPageCount(laidOut) > 1) {
+      final plain = await drawn(null);
+      if (plain != null && pdfPageCount(laidOut) > pdfPageCount(plain)) laidOut = plain;
+    }
+    if (laidOut == null) reportRefusedDesign(design);
+  }
+  final bytes = laidOut ?? await printReportBands<Uint8List>(report, kind: kind, print: (report) async => BandedLetter(
     report: report,
     reportImages: await resolveReportImages(ref, report),
-    paymentCode: printedPaymentCode(code, invoice.currency, l10n, formatLocale),
+    paymentCode: paymentCode,
     pageLabel: pageLabel,
-    documentTitle: '$title ${invoice.number}',
+    documentTitle: documentTitle,
     baseFont: await font('assets/fonts/Roboto-Regular.ttf'),
     boldFont: await font('assets/fonts/Roboto-Bold.ttf'),
     watermark: mark,
-  ).toPdf();
+  ).toPdf());
   return (
     bytes: bytes,
     fileName: '${safeFileSlug('$title ${invoice.number}')}.pdf',

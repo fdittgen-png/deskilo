@@ -32,7 +32,6 @@ import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
 import 'invoice_original_document.dart';
 import 'period_label.dart';
-import 'report_defaults.dart';
 import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
 import 'sent_invoice.dart';
@@ -229,8 +228,7 @@ Future<void> quickViewInvoice(
       ...invoiceBalanceData(documentStringsOf(locale), invoice.currency,
             invoiceBalanceFor(ref, invoice)),
     }, template.texts);
-    var bands = template.invoiceBands;
-    if (!bands.hasBands) bands = defaultBandsForDoc('invoice', words);
+    final bands = workspaceDesignOf(ref, 'invoice', language: locale.language, l10n: words).onBands.bands;
     // #4119 -- the sheet is the paper the invoice froze at issue.
     final paper = Paper.fromWire(invoice.paper) ?? Paper.a4;
     final report = renderReportBands(bands: bands, data: data)?.onPaper(paper);

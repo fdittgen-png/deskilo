@@ -28,7 +28,6 @@ import 'invoice_actions.dart' show workspaceTaxReference;
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
 import 'report_actions.dart';
-import 'report_defaults.dart';
 import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
 import 'sent_invoice.dart';
@@ -73,8 +72,8 @@ Future<void> shareProforma(
         // #3850 — a proforma has no frozen language: the business's.
         final locale = businessDocumentLocale(ref);
         final template = invoicePdfTemplateFor(ref).forLocale(locale.language);
-        var bands = template.proformaBands ?? template.invoiceBands;
-        if (!bands.hasBands) bands = defaultBandsForDoc('proforma', l10nForLanguage(locale.language));
+        final bands = workspaceDesignOf(ref, 'proforma', language: locale.language,
+            l10n: l10nForLanguage(locale.language)).onBands.bands;
         return renderReportBands(
           bands: bands,
           data: withOwnerTexts(

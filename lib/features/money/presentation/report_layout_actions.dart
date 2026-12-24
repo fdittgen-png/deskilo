@@ -24,13 +24,14 @@ import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/address_window.dart';
 import '../domain/invoice_issuer_country.dart';
-import '../domain/invoice_pdf_template.dart';
+import '../domain/invoice_report.dart';
 import '../domain/pinned_pdf.dart';
 import '../domain/report_kind.dart';
 import '../domain/report_layout/layout_render.dart';
 import '../providers/money_providers.dart';
+import 'design_fallbacks.dart' show designFallbacks;
 import 'invoice_documents.dart';
-import 'report_layout_defaults.dart';
+import 'printed_design.dart';
 
 /// #3852 — how a positioned design is printed this time: the words and
 /// marks every page carries, what the document adds to the design, and
@@ -90,6 +91,25 @@ void traceRefusedDesign(String design, LayoutException e, StackTrace st, {requir
       error: e.cause ?? e,
       stackTrace: e.stackTrace ?? st,
     );
+
+/// The file that [print] makes of [report], a letter on bands. Own bands that
+/// the page has no room for are traced under the [kind] of the letter and
+/// reported, and the letter comes out on the bands behind them.
+Future<T> printReportBands<T>(
+  InvoiceReport report, {
+  required String kind,
+  required Future<T> Function(InvoiceReport report) print,
+}) async {
+  try {
+    return await print(report);
+  } on LayoutException catch (e, st) {
+    final behind = report.behind;
+    if (behind == null) rethrow;
+    traceRefusedDesign('report bands for $kind', e, st, instead: 'printing the shipped bands');
+    designFallbacks.add();
+    return print(behind().onPaper(report.paper).withNumberFirstPage(report.numberFirstPage));
+  }
+}
 
 /// Renders [layoutXml] against [data] into a PDF, printed as [print]
 /// says, or returns null after
@@ -169,25 +189,34 @@ Paper? kindPaperOf(WidgetRef ref, String kindId, {int reminderLevels = 9}) =>
     reportKindById(kindId, reminderLevels: reminderLevels)
         ?.printedOn(businessPaperOf(ref));
 
-/// The positioned layout for letter [docId] in [language], or null when
-/// that document still uses its bands (or the feature is off).
-String? letterLayoutXml(
+/// The design that prints the document [kindId] of the open workspace now, in
+/// [language] and with the words of [l10n]: [printedDesignOf] with the template,
+/// the features and the country that were read.
+PrintedDesign workspaceDesignOf(
+  WidgetRef ref,
+  String kindId, {
+  String language = '',
+  AppLocalizations? l10n,
+}) => printedDesignOf(
+  invoicePdfTemplateFor(ref),
+  kindId,
+  language: language,
+  features: ref.read(enabledFeaturesSyncProvider),
+  countryCode: ref.read(currentWorkspaceProvider).value?.countryCode ?? '',
+  l10n: l10n,
+);
+
+/// The positioned layout that prints letter [docId] in [language], or null
+/// when its bands do ([workspaceDesignOf]).
+LayoutDesign? letterLayoutXml(
   WidgetRef ref, {
   required String docId,
   String language = '',
   AppLocalizations? l10n,
-}) {
-  final features = ref.read(enabledFeaturesSyncProvider);
-  if (!features.contains(WorkspaceFeature.reportLayouts)) return null;
-  // #874 — no design → the letter standard's default for a person-facing kind.
-  return resolveLayoutXmlFor(
-    template: invoicePdfTemplateFor(ref).forLocale(language),
-    kindId: docId,
-    countryCode: ref.read(currentWorkspaceProvider).value?.countryCode ?? '',
-    letterStandard: features.contains(WorkspaceFeature.letterStandard),
-    l10n: l10n,
-  );
-}
+}) => switch (workspaceDesignOf(ref, docId, language: language, l10n: l10n)) {
+  final LayoutDesign layout => layout,
+  BandDesign() => null,
+};
 
 /// The library image named [name], for a layout rendered with a [ref].
 Future<Uint8List?> layoutImage(WidgetRef ref, String name) async {
@@ -216,35 +245,26 @@ Future<Uint8List?> layoutImage(WidgetRef ref, String name) async {
 /// The name the shipped layouts use for "the workspace's own mark".
 const String _logoRole = 'logo';
 
-// #3673 — moved from invoice_documents.dart (its 500-line budget): the
-// invoice's positioned layout and envelope window, beside the other layouts.
-/// A positioned layout wins over bands. A proforma without a design of its
-/// own borrows the invoice's layout, as it borrows its bands; one that was
-/// designed as bands keeps them, as every other kind does. Annexes stay banded
-/// — they are documentation appended behind, and the layout engine renders
-/// one document. Undesigned documents use the enabled letter standard.
-String? invoiceLayoutXmlOf(
+/// The design that prints the file of [invoice] (or its proforma) in
+/// [language], with the seller's country as the invoice froze it. With the pages
+/// of regrouped invoices behind it, it prints on bands: the layout engine makes
+/// one document.
+PrintedDesign invoiceDesignOf(
   Invoice invoice,
-  InvoicePdfFileOptions options,
-  InvoicePdfTemplate template,
-  Set<WorkspaceFeature> features,
-  AppLocalizations l10n,
-) {
-  final workspace = options.workspace;
-  final letterStandard = features.contains(WorkspaceFeature.letterStandard);
-  if (!features.contains(WorkspaceFeature.reportLayouts) ||
-      options.annexInvoices.isNotEmpty) {
-    return null;
-  }
-  String? standard() => resolveLayoutXmlFor(
-    template: template,
-    kindId: 'invoice',
-    countryCode: invoiceIssuerCountry(invoice, businessCountry: workspace?.countryCode ?? ''),
-    letterStandard: letterStandard,
+  InvoicePdfFileOptions options, {
+  required String language,
+  required Set<WorkspaceFeature> features,
+  required AppLocalizations l10n,
+}) {
+  final design = printedDesignOf(
+    options.template,
+    options.proforma ? 'proforma' : 'invoice',
+    language: language,
+    features: features,
+    countryCode: invoiceIssuerCountry(invoice, businessCountry: options.workspace?.countryCode ?? ''),
     l10n: l10n,
   );
-  if (!options.proforma) return standard();
-  return template.layoutFor('proforma') ?? (template.proformaBands == null ? standard() : null);
+  return options.annexInvoices.isEmpty ? design : design.onBands;
 }
 
 /// #869 — the envelope window: the template's explicit choice wins,

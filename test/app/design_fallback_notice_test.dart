@@ -12,6 +12,7 @@ import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/presentation/design_fallbacks.dart';
 import 'package:deskilo/features/money/presentation/invoice_documents.dart';
+import 'package:deskilo/features/money/presentation/printed_design.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -112,12 +113,14 @@ Future<void> _make(WidgetTester tester, Future<void> Function() documents) async
   await tester.pump(const Duration(milliseconds: 500));
 }
 
-/// The letter of a kind printed by [layoutXml]; its file must come out, and
+/// The letter of a kind printed by [layoutXml], which is the business's [own]; its file must come out, and
 /// its title, which names a person, stays out of the trace.
-Future<void> _letter(WidgetRef ref, String layoutXml) async {
+Future<void> _letter(WidgetRef ref, String layoutXml, {bool own = true}) async {
   final made = await letterPdfOf(ref, (
     report: const RenderedReport(header: [], body: [], footer: []),
-    title: 'Agreement Ana Martin', layoutXml: layoutXml, data: const {}, images: const {},
+    title: 'Agreement Ana Martin', data: const {},
+    layoutXml: LayoutDesign(layoutXml, own: own,
+        onBands: const BandDesign(ReportBands.empty, own: false, shipped: ReportBands.empty)), images: const {},
   ), kind: 'agreement', pageLabel: 'Page');
   expect(made.bytes, isNotEmpty);
   expect(TraceLogger.instance.entries.map((entry) => entry.message), everyElement(isNot(contains('Ana Martin'))));
@@ -190,7 +193,7 @@ void main() {
 
   testWidgets('a refused layout that is not the business\'s own says nothing', (tester) async {
     final (_, ref) = await _pump(tester, const InvoicePdfTemplate(layouts: {'agreement': _sound}));
-    await _make(tester, () => _letter(ref, _broken));
+    await _make(tester, () => _letter(ref, _broken, own: false));
     expect(find.byType(SnackBar), findsNothing);
   });
 

@@ -21,8 +21,9 @@ import '../../../core/theme/app_spacing.dart';
 import '../domain/invoice_pdf.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_kind.dart';
-import 'design_fallbacks.dart' show reportRefusedLayout;
+import 'design_fallbacks.dart' show reportRefusedDesign;
 import 'invoice_documents.dart' show developmentMark;
+import 'printed_design.dart';
 import 'report_image_resolve.dart';
 import 'report_layout_actions.dart';
 
@@ -44,7 +45,7 @@ Future<({Uint8List bytes, String fileName})> letterDocPdf(
   WidgetRef ref, {
   required InvoiceReport report,
   required PrintedLetter letter,
-  String? layoutXml,
+  LayoutDesign? layoutXml,
   Map<String, Object?> data = const {},
 }) => letterPdfOf(
   ref,
@@ -68,13 +69,14 @@ Future<({Uint8List bytes, String fileName})> letterDocPdf(
 /// markup gives them, in the positioned layout and the bands alike.
 /// #3852 — both engines print it on the business's paper when its [kind]
 /// declares that paper, else on its design's own. An own layout that is
-/// refused is reported to the person, and the bands are printed.
+/// refused is reported to the person, and the bands are printed; own bands
+/// taller than a page give way to the shipped ones ([printReportBands]).
 Future<({Uint8List bytes, String fileName})> letterPdfOf(
   WidgetRef ref,
   ({
     InvoiceReport report,
     String title,
-    String? layoutXml,
+    LayoutDesign? layoutXml,
     Map<String, Object?> data,
     Map<String, Uint8List> images,
   })
@@ -91,7 +93,7 @@ Future<({Uint8List bytes, String fileName})> letterPdfOf(
       pw.Font.ttf(await rootBundle.load(asset));
   if (layoutXml != null) {
     final bytes = await tryLayoutPdf(
-      layoutXml: layoutXml,
+      layoutXml: layoutXml.xml,
       data: data,
       what: kind,
       print: LayoutPrint(
@@ -116,9 +118,9 @@ Future<({Uint8List bytes, String fileName})> letterPdfOf(
     if (bytes != null) {
       return (bytes: bytes, fileName: '${safeFileSlug(title)}.pdf');
     }
-    reportRefusedLayout(ref, layoutXml);
+    reportRefusedDesign(layoutXml);
   }
-  final bytes = await buildBandedLetterPdf(
+  final bytes = await printReportBands(report, kind: kind, print: (report) async => buildBandedLetterPdf(
     report: InvoiceReport(
       header: report.header,
       body: [
@@ -141,7 +143,7 @@ Future<({Uint8List bytes, String fileName})> letterPdfOf(
     baseFont: await font('assets/fonts/Roboto-Regular.ttf'),
     boldFont: await font('assets/fonts/Roboto-Bold.ttf'),
     watermark: watermark,
-  );
+  ));
   return (
     bytes: Uint8List.fromList(bytes),
     fileName: '${safeFileSlug(title)}.pdf',
