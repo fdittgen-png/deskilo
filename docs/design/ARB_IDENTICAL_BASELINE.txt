@@ -474,6 +474,7 @@ fr searchKindPage
 fr servicesDescription
 fr servicesTitle
 fr sessionRosterParticipants
+fr settingChoiceCalendarDensityCompact
 fr settingUnitMinutes
 fr settingUnitPages
 fr settingsSectionAdministration

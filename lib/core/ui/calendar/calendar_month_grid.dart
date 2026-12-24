@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import '../../calendar/calendar_item.dart';
 import '../../i18n/format_controller.dart';
 import '../../i18n/week_start.dart';
-import '../../l10n/context_l10n.dart';
 import '../../theme/app_radius.dart';
 import '../../theme/app_spacing.dart';
 import '../weekday_header.dart';
@@ -149,53 +148,6 @@ class CalendarMonthGrid extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// #818 — the three colours, named — under the grid and the strip.
-class CalendarLegend extends StatelessWidget {
-  const CalendarLegend({super.key, this.showClosed = true});
-
-  final bool showClosed;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final scheme = Theme.of(context).colorScheme;
-    final style = Theme.of(context).textTheme.labelSmall;
-    return Padding(
-      key: const ValueKey('calendar-legend'),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.xs,
-      ),
-      child: Wrap(
-        spacing: AppSpacing.md,
-        runSpacing: AppSpacing.xs,
-        children: [
-          for (final group in CalendarGroup.values)
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(Icons.circle,
-                  size: 8, color: calendarGroupColor(scheme, group)),
-              const SizedBox(width: AppSpacing.xs),
-              Text(calendarGroupLabel(l10n, group), style: style),
-            ]),
-          if (showClosed)
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              Container(
-                width: 8,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: scheme.surfaceContainerHighest,
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.xs),
-              Text(l10n.calendarClosedDay, style: style),
-            ]),
-        ],
       ),
     );
   }
