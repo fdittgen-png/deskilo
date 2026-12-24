@@ -11,7 +11,6 @@ import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/ui/async_read_body.dart' show ReadFailureBanner;
 import 'package:deskilo/core/ui/loading_view.dart';
 import 'package:deskilo/features/sessions/domain/session_change_set.dart';
-import 'package:deskilo/features/sessions/domain/session_plan.dart';
 import 'package:deskilo/features/sessions/domain/session_room_reservations.dart';
 import 'package:deskilo/features/sessions/providers/session_plan_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
