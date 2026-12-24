@@ -17355,22 +17355,6 @@
   "meAccountInMeBody": "Foto, idioma, tema e inicios de sesión son suyos en todos los espacios.",
   "meAddressSaveFailed": "No se pudo guardar su dirección. Inténtelo de nuevo.",
   "meAvatarMenu": "Su cuenta",
-  "meBusinessSeesAdmins": "Sus administradores que le facturan o llevan el registro de miembros: su nombre, empresa, dirección, teléfono, correo, número de IVA, identificador legal e idioma preferido, que necesitan para facturarle, y su cumpleaños si lo indicó, para quienes llevan el registro de miembros.",
-  "@meBusinessSeesAdmins": {
-    "description": "#3594 what the administrators who invoice or keep the member records see"
-  },
-  "meBusinessSeesAsk": "Cuando pide unirse: su nombre y su foto.",
-  "@meBusinessSeesAsk": {
-    "description": "#3594 what a business sees when the person asks to join"
-  },
-  "meBusinessSeesSpace": "Una vez miembro, todos allí: su nombre y su foto. Su número de WhatsApp, su estado y cuándo estuvo por última vez solo según lo que elija en Quién me ve.",
-  "@meBusinessSeesSpace": {
-    "description": "#3594 what the members of a space see"
-  },
-  "meBusinessSeesTitle": "Lo que ve un negocio al que se une",
-  "@meBusinessSeesTitle": {
-    "description": "#3594 Me › Privacy: the card that says what a business a person joins can see"
-  },
   "meCalendarAllBusinesses": "Todas las empresas",
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
@@ -17534,6 +17518,156 @@
   "meJoinSpace": "Unirse con un código",
   "meKeysSwitch": "Atajos de una tecla",
   "meKeysSwitchDetail": "En este dispositivo. Desactivados, solo responden las teclas con Ctrl (⌘ en Mac), como Ctrl+K.",
+  "meKnownAhead": "{capacity}, aún sin empezar",
+  "@meKnownAhead": {
+    "description": "In a row: a capacity that begins later",
+    "placeholders": {
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownAs": "Cómo le conoce",
+  "@meKnownAs": {
+    "description": "Detail heading: the capacities"
+  },
+  "meKnownBegins": "Empieza el {since}",
+  "@meKnownBegins": {
+    "description": "A capacity still to begin",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownBilling": "Acceso a facturas",
+  "@meKnownBilling": {
+    "description": "A capacity: reading the invoices made out to one of its customers"
+  },
+  "meKnownElsewhere": "Las otras instalaciones que conectó responden por sí mismas: lo que un negocio de allí sabe de usted no se conoce aquí.",
+  "@meKnownElsewhere": {
+    "description": "Shown when the person connected other installations"
+  },
+  "meKnownEnded": "Terminó el {until}",
+  "@meKnownEnded": {
+    "description": "A capacity that ended, without its first day",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEndedFrom": "Desde el {since}, terminó el {until}",
+  "@meKnownEndedFrom": {
+    "description": "A capacity that ended, with both days",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEndedNoDay": "Terminó; el día no consta",
+  "@meKnownEndedNoDay": {
+    "description": "A capacity that ended on a day the business did not record"
+  },
+  "meKnownGuest": "Invitado en una clase",
+  "@meKnownGuest": {
+    "description": "A capacity: a guest of one of its classes"
+  },
+  "meKnownGuests": "Una reserva que hizo como invitado sin iniciar sesión no está en esta lista.",
+  "@meKnownGuests": {
+    "description": "What the list leaves out: a booking made without an account"
+  },
+  "meKnownIntro": "Cada negocio de esta instalación que le conoce, en qué calidad y qué partes de su perfil le llegan.",
+  "@meKnownIntro": {
+    "description": "What the list shows"
+  },
+  "meKnownMember": "Miembro",
+  "@meKnownMember": {
+    "description": "A capacity: a member of the business"
+  },
+  "meKnownNoDay": "El primer día no consta",
+  "@meKnownNoDay": {
+    "description": "A capacity that holds without a recorded first day"
+  },
+  "meKnownNoParts": "Ninguna parte de su perfil le llega.",
+  "@meKnownNoParts": {
+    "description": "Detail: nothing of the profile reaches the business"
+  },
+  "meKnownNone": "Ningún negocio de esta instalación le conoce todavía.",
+  "@meKnownNone": {
+    "description": "The list is empty"
+  },
+  "meKnownOther": "Otra calidad",
+  "@meKnownOther": {
+    "description": "A capacity of a newer server"
+  },
+  "meKnownOtherPart": "Una parte para la que esta versión de la aplicación no tiene nombre",
+  "@meKnownOtherPart": {
+    "description": "Detail: a part of the profile a newer server names"
+  },
+  "meKnownOver": "{capacity}, terminado",
+  "@meKnownOver": {
+    "description": "In a row: a capacity that ended",
+    "placeholders": {
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownParts": "Lo que le llega de su perfil",
+  "@meKnownParts": {
+    "description": "Detail heading: the parts of the profile that reach the business"
+  },
+  "meKnownPractitioner": "Profesional",
+  "@meKnownPractitioner": {
+    "description": "A capacity: somebody who gives sessions there"
+  },
+  "meKnownRequest": "Solicitud para unirse",
+  "@meKnownRequest": {
+    "description": "A capacity: a request to join the business"
+  },
+  "meKnownSince": "Desde el {since}",
+  "@meKnownSince": {
+    "description": "A capacity that holds, with its first day",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownSinceUntil": "Desde el {since} hasta el {until}",
+  "@meKnownSinceUntil": {
+    "description": "A capacity that holds, with its first day and the day it ends",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownTerms": "Cuando pide unirse, un negocio ve su nombre y su foto. Una vez miembro, sus administradores que le facturan o llevan el registro de miembros ven también los datos que necesitan: empresa, dirección, teléfono, correo, número de IVA, identificador legal, idioma preferido y su cumpleaños si lo indicó.",
+  "@meKnownTerms": {
+    "description": "What a business sees of a request to join, and its administrators of a member"
+  },
+  "meKnownTitle": "Negocios que me conocen",
+  "@meKnownTitle": {
+    "description": "Me, Who sees me: the title of the list of businesses that know the person"
+  },
+  "meKnownUntil": "Hasta el {until}",
+  "@meKnownUntil": {
+    "description": "A capacity that holds, with the day it ends",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
   "meLeaveAction": "Salir de este lugar",
   "meLeaveBody": "Deja de ser miembro. Sus reservas, facturas y mensajes se quedan en el negocio. Para borrar también sus datos, use Privacidad.",
   "meLeaveDone": "Ha salido de {name}.",

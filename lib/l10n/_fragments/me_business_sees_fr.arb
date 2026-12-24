@@ -1,18 +1,152 @@
 {
-  "meBusinessSeesTitle": "Ce que voit une entreprise que vous rejoignez",
-  "@meBusinessSeesTitle": {
-    "description": "#3594 Me › Privacy: the card that says what a business a person joins can see"
+  "meKnownTitle": "Entreprises qui me connaissent",
+  "@meKnownTitle": {
+    "description": "Me, Who sees me: the title of the list of businesses that know the person"
   },
-  "meBusinessSeesAsk": "Quand vous demandez à la rejoindre : votre nom et votre photo.",
-  "@meBusinessSeesAsk": {
-    "description": "#3594 what a business sees when the person asks to join"
+  "meKnownIntro": "Chaque entreprise de cette installation qui vous connaît, à quel titre, et les parties de votre profil qui lui parviennent.",
+  "@meKnownIntro": {
+    "description": "What the list shows"
   },
-  "meBusinessSeesSpace": "Une fois membre, tout le monde sur place : votre nom et votre photo. Votre numéro WhatsApp, votre statut et votre dernière présence seulement selon vos choix dans Qui me voit.",
-  "@meBusinessSeesSpace": {
-    "description": "#3594 what the members of a space see"
+  "meKnownNone": "Aucune entreprise de cette installation ne vous connaît encore.",
+  "@meKnownNone": {
+    "description": "The list is empty"
   },
-  "meBusinessSeesAdmins": "Ses administrateurs qui vous facturent ou tiennent le registre des membres : votre nom, votre société, votre adresse, votre téléphone, votre e-mail, votre numéro de TVA, votre identifiant légal et votre langue préférée, dont ils ont besoin pour vous facturer, et votre date d’anniversaire si vous l’avez indiquée, pour ceux qui tiennent le registre des membres.",
-  "@meBusinessSeesAdmins": {
-    "description": "#3594 what the administrators who invoice or keep the member records see"
+  "meKnownGuests": "Une réservation faite en tant qu’invité sans vous connecter n’est pas dans cette liste.",
+  "@meKnownGuests": {
+    "description": "What the list leaves out: a booking made without an account"
+  },
+  "meKnownElsewhere": "Les autres installations que vous avez connectées répondent pour elles-mêmes : ce qu’une entreprise y sait de vous n’est pas connu ici.",
+  "@meKnownElsewhere": {
+    "description": "Shown when the person connected other installations"
+  },
+  "meKnownTerms": "Quand vous demandez à la rejoindre, une entreprise voit votre nom et votre photo. Une fois membre, ses administrateurs qui vous facturent ou tiennent le registre des membres voient aussi les données dont ils ont besoin : société, adresse, téléphone, e-mail, numéro de TVA, identifiant légal, langue préférée, et votre date d’anniversaire si vous l’avez indiquée.",
+  "@meKnownTerms": {
+    "description": "What a business sees of a request to join, and its administrators of a member"
+  },
+  "meKnownMember": "Membre",
+  "@meKnownMember": {
+    "description": "A capacity: a member of the business"
+  },
+  "meKnownRequest": "Demande à rejoindre",
+  "@meKnownRequest": {
+    "description": "A capacity: a request to join the business"
+  },
+  "meKnownPractitioner": "Intervenant",
+  "@meKnownPractitioner": {
+    "description": "A capacity: somebody who gives sessions there"
+  },
+  "meKnownBilling": "Accès aux factures",
+  "@meKnownBilling": {
+    "description": "A capacity: reading the invoices made out to one of its customers"
+  },
+  "meKnownGuest": "Invité d’un cours",
+  "@meKnownGuest": {
+    "description": "A capacity: a guest of one of its classes"
+  },
+  "meKnownOther": "Un autre titre",
+  "@meKnownOther": {
+    "description": "A capacity of a newer server"
+  },
+  "meKnownAhead": "{capacity}, pas encore commencé",
+  "@meKnownAhead": {
+    "description": "In a row: a capacity that begins later",
+    "placeholders": {
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownOver": "{capacity}, terminé",
+  "@meKnownOver": {
+    "description": "In a row: a capacity that ended",
+    "placeholders": {
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownSince": "Depuis le {since}",
+  "@meKnownSince": {
+    "description": "A capacity that holds, with its first day",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownSinceUntil": "Depuis le {since}, jusqu’au {until}",
+  "@meKnownSinceUntil": {
+    "description": "A capacity that holds, with its first day and the day it ends",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownUntil": "Jusqu’au {until}",
+  "@meKnownUntil": {
+    "description": "A capacity that holds, with the day it ends",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownNoDay": "Le premier jour n’est pas enregistré",
+  "@meKnownNoDay": {
+    "description": "A capacity that holds without a recorded first day"
+  },
+  "meKnownBegins": "Commence le {since}",
+  "@meKnownBegins": {
+    "description": "A capacity still to begin",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEnded": "Terminé le {until}",
+  "@meKnownEnded": {
+    "description": "A capacity that ended, without its first day",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEndedFrom": "À partir du {since}, terminé le {until}",
+  "@meKnownEndedFrom": {
+    "description": "A capacity that ended, with both days",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEndedNoDay": "Terminé ; le jour n’est pas enregistré",
+  "@meKnownEndedNoDay": {
+    "description": "A capacity that ended on a day the business did not record"
+  },
+  "meKnownAs": "À quel titre elle vous connaît",
+  "@meKnownAs": {
+    "description": "Detail heading: the capacities"
+  },
+  "meKnownParts": "Ce qui lui parvient de votre profil",
+  "@meKnownParts": {
+    "description": "Detail heading: the parts of the profile that reach the business"
+  },
+  "meKnownNoParts": "Aucune partie de votre profil ne lui parvient.",
+  "@meKnownNoParts": {
+    "description": "Detail: nothing of the profile reaches the business"
+  },
+  "meKnownOtherPart": "Une partie que cette version de l’application ne sait pas nommer",
+  "@meKnownOtherPart": {
+    "description": "Detail: a part of the profile a newer server names"
   }
 }

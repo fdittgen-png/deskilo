@@ -17,6 +17,7 @@ import '../domain/audience_space.dart';
 import '../domain/visibility.dart';
 import '../domain/visibility_write.dart';
 import '../providers/audience_spaces_provider.dart';
+import '../providers/business_capacities_provider.dart';
 import '../providers/me_providers.dart';
 import '../providers/visibility_epoch_provider.dart';
 import 'about_dialog.dart';
@@ -73,7 +74,10 @@ class VisibilityEditing {
                 context.mounted ? ref.read(visibilityEpochProvider) : '',
           );
       if (saved != null && context.mounted) {
-        ref.invalidate(myVisibilityProvider);
+        // which part reaches which business follows the choice just saved
+        ref
+          ..invalidate(myVisibilityProvider)
+          ..invalidate(businessCapacitiesProvider);
       }
     } on VisibilityConflict {
       if (context.mounted) ref.invalidate(myVisibilityProvider);

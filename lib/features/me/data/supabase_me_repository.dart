@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/pg_code.dart';
 import '../domain/account_favorite.dart';
+import '../domain/business_capacities.dart';
 import '../domain/me_repository.dart';
 import '../domain/personal_export.dart';
 import '../domain/personal_workspace_refs.dart';
@@ -55,6 +56,12 @@ class SupabaseMeRepository implements MeRepository {
     }
     return PersonalExport.decode(raw);
   }
+
+  /// The businesses that know me, read in one call.
+  @override
+  Future<List<KnowingBusiness>> businessCapacities() async =>
+      knowingBusinessesOf(
+          await _client.rpc<Object?>('my_business_capacities_v1'));
 
   @override
   Future<MyVisibility> myVisibility() => readMyNetworkVisibility(_client);

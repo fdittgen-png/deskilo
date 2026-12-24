@@ -8,6 +8,7 @@
 // "chosen spaces" when they share one of the chosen ones, "signed in"
 // always, "nobody" never.
 import 'package:deskilo/features/me/domain/account_favorite.dart';
+import 'package:deskilo/features/me/domain/business_capacities.dart';
 import 'package:deskilo/features/me/domain/linked_me_repository.dart';
 import 'package:deskilo/features/me/domain/me_repository.dart';
 import 'package:deskilo/features/me/domain/my_spaces.dart';
@@ -209,6 +210,69 @@ class FakeMeRepository implements MeRepository, WorkspaceAccessRepository {
   Future<void> leaveSpace(String workspaceId) async {
     if (failure != null) throw failure!;
     left.add(workspaceId);
+  }
+
+  /// The businesses that know my account, with what each holds and without the parts of the profile, which
+  /// [businessCapacities] works out. Null derives them: a membership in every space of my account.
+  List<KnowingBusiness> Function()? knowingBusinesses;
+
+  /// When set, [businessCapacities] throws it. Clearing it lets a retry succeed.
+  Exception? businessesFailure;
+
+  /// How many times [businessCapacities] was asked.
+  int businessesReads = 0;
+
+  /// The businesses that know me, each with the parts the saved choices let reach it. As on the server, only a
+  /// membership that holds lets a business read the profile, and a request only the name and photo. A business of
+  /// [knowingBusinesses] that names its parts itself keeps them.
+  @override
+  Future<List<KnowingBusiness>> businessCapacities() async {
+    businessesReads++;
+    if (businessesFailure != null) throw businessesFailure!;
+    final known =
+        knowingBusinesses?.call() ??
+        [
+          for (final id in _me.spaces)
+            KnowingBusiness(
+              workspaceId: id,
+              name: spaceLabels[id],
+              capacities: const [
+                BusinessCapacity(
+                  BusinessCapacityKind.member,
+                  BusinessCapacityState.holds,
+                ),
+              ],
+            ),
+        ];
+    return [
+      for (final b in known)
+        KnowingBusiness(
+          workspaceId: b.workspaceId,
+          name: b.name,
+          testSide: b.testSide,
+          capacities: b.capacities,
+          parts: b.parts.isEmpty ? _partsReaching(b) : b.parts,
+        ),
+    ];
+  }
+
+  /// The parts of my profile that reach [business] (see [businessCapacities]).
+  List<VisibilityField> _partsReaching(KnowingBusiness business) {
+    bool holds(BusinessCapacityKind kind) => business.capacities.any(
+      (c) => c.kind == kind && c.state == BusinessCapacityState.holds,
+    );
+    final here = {business.workspaceId};
+    if (holds(BusinessCapacityKind.member)) {
+      return [
+        for (final field in VisibilityField.values)
+          if (field == VisibilityField.identity ||
+              _meets(_me.visibility.of(field), here, here, signedIn: true))
+            field,
+      ];
+    }
+    return [
+      if (holds(BusinessCapacityKind.request)) VisibilityField.identity,
+    ];
   }
 
   @override

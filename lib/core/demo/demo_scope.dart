@@ -145,6 +145,7 @@ import '../storage/space_prefs_store.dart';
 import '../theme/theme_controller.dart';
 import '../time/clock.dart';
 import '../webmcp/webmcp_device_switch.dart';
+import 'data/demo_business_capacities.dart';
 import 'data/demo_me_calendar.dart';
 import 'data/demo_me_calendar_feed.dart';
 import 'data/demo_me_functions.dart';
@@ -422,7 +423,7 @@ FakeMeRepository _demoMe(DemoFixture fixture) => FakeMeRepository(
       homeInstallationId: _kDemoInstallationId,
       // The one list holds every space's row.
       spaceLabels: {for (final w in fixture.workspaces.workspaces) w.id: w.name},
-    );
+    )..knowingBusinesses = () => demoKnowingBusinesses(fixture);
 
 /// #2472 — this server's directory is both spaces' cast, read at each
 /// call so a persona switch is followed; any other server's is empty.
