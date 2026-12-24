@@ -272,4 +272,4 @@ end;
 $function$;
 revoke execute on function public.create_replenishment_draft_v1(uuid, uuid, uuid, jsonb) from public, anon;
 
-select public.set_deskilo_schema_version(1358);
+select public.set_deskilo_schema_version(1359);
