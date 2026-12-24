@@ -7,7 +7,9 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/dk_code.dart';
+import '../../../core/codes/pg_code.dart';
 import '../../../core/data/app_failure_from.dart';
+import '../../../core/data/server_error.dart' show serverErrorCode;
 import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/customer_order.dart';
@@ -61,6 +63,25 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
       ),
     ),
   );
+
+  @override
+  Future<OrderSupply?> supply(String workspaceId, String orderId) async {
+    try {
+      return OrderSupply.read(
+        await _asRefusal(
+          () => _client.rpc<Object?>(
+            'order_supply_v1',
+            params: {'p_workspace_id': workspaceId, 'p_order_id': orderId},
+          ),
+        ),
+      );
+    } on Object catch (e, st) {
+      if (serverErrorCode(e) != PgCode.pgrstFunctionNotFound) rethrow;
+      // an older server: the order's page is as it was before the question existed
+      TraceLogger.instance.log(TraceLevel.info, 'money', 'the server does not know order_supply_v1', error: e, stackTrace: st);
+      return null;
+    }
+  }
 
   @override
   Future<List<OrderBacklogLine>> backlog(String workspaceId) async {

@@ -11,6 +11,7 @@
 // #4623 SO5 -- the Demo delivers from orders too: four of the telephone
 // order's six mugs leave the store on the Thursday of its week, two are left
 // to deliver (seedDemoOrderDelivery).
+// Atelier Lumi ordered more coffee today than the store has and expects: that order says what it still needs.
 import '../time/calendar_days.dart';
 import 'data/demo_document_handover.dart' show DemoDocumentHandover;
 import 'data/demo_money.dart';
@@ -76,6 +77,13 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
       _seedTelephoneOrders(orders, key.id, handover, monday: _mondayOf(now), today: today);
       return orders
         ..seedConfirmedFromQuote(key.id, quotes.seededId(key.id, demoQuoteWithOrder), on: addCalendarDays(today, -7))
+        ..seedConfirmed(
+          key.id,
+          subjectId: 'demo-customer-lumi',
+          lines: [_beansOrdered],
+          orderedOn: today,
+          extras: (requestedOn: addCalendarDays(today, 2), buyerReference: '', notes: ''),
+        )
         // last: a seeded order must not ask the space's settings, which a screen closed by now may have read
         ..handover = handover;
     });
@@ -134,12 +142,19 @@ Future<void> seedDemoOrderDelivery(
   for (final order in orders.owing(key.id).toList()) {
     // the telephone order: confirmed, taken without a quote, with goods
     if (order.status.name != 'confirmed' || order.quoteId != null) continue;
-    if (!orders.linesInForce(key.id, order.id).any((l) => l.supply == 'goods')) continue;
+    // not the order of coffee, which waits for its goods
+    final lines = orders.linesInForce(key.id, order.id);
+    if (!lines.any((l) => l.itemId == 'demo-item-mugs')) continue;
     await port.deliverOrderGoods(key.id, order.id,
         quantities: {DemoNames.of(DemoName.mugs): _mugsDelivered},
         requestId: 'demo-seed-order-delivery-${order.id}', at: thursday.isAfter(now) ? now : thursday);
   }
 }
+
+/// More coffee than the store has and expects together, wanted a day before its supplier can bring the rest: the order
+/// that shows what is still needed.
+StandaloneLine get _beansOrdered => StandaloneLine(description: DemoNames.of(DemoName.coffeeBeans), quantity: '40',
+    unitCode: 'kg', unitLabel: 'kg', unEceCode: 'KGM', unitPrice: '28', supply: 'goods', itemId: 'demo-item-beans');
 
 /// How many of the telephone order's mugs left the store.
 const _mugsDelivered = '4';

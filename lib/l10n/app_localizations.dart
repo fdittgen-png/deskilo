@@ -55202,6 +55202,222 @@ abstract class AppLocalizations {
   /// **'Open'**
   String get orderStatusOpen;
 
+  /// An offer against the first one, earlier
+  ///
+  /// In en, this message translates to:
+  /// **'{price}, {count, plural, one{{count} day} other{{count} days}} earlier'**
+  String orderSupplyAgainstEarlier(int count, String price);
+
+  /// An offer against the first one, later
+  ///
+  /// In en, this message translates to:
+  /// **'{price}, {count, plural, one{{count} day} other{{count} days}} later'**
+  String orderSupplyAgainstLater(int count, String price);
+
+  /// An offer against the first one; price is one of the three texts above
+  ///
+  /// In en, this message translates to:
+  /// **'{price}, on the same day'**
+  String orderSupplyAgainstSameDay(String price);
+
+  /// An offer without a lead time
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival unknown'**
+  String get orderSupplyArrivalUnknown;
+
+  /// The day an offer arrives
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives {day}'**
+  String orderSupplyArrives(String day);
+
+  /// An offer that arrives before the wanted day
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives {day}, {count, plural, one{{count} day} other{{count} days}} before the wanted day'**
+  String orderSupplyArrivesEarly(int count, String day);
+
+  /// An offer that arrives after the wanted day
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives {day}, {count, plural, one{{count} day} other{{count} days}} late'**
+  String orderSupplyArrivesLate(int count, String day);
+
+  /// An offer that arrives on the wanted day
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives {day}, on the wanted day'**
+  String orderSupplyArrivesOnTime(String day);
+
+  /// What an offer brings and its total; every quantity and amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} for {total}'**
+  String orderSupplyBuys(String quantity, String total);
+
+  /// What an offer brings when its article has no price; every quantity and amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity}, no price recorded'**
+  String orderSupplyBuysUnpriced(String quantity);
+
+  /// Notice after drafts were made, with their numbers; numbers is one reference or several
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Draft order {numbers} created. Nothing was ordered or sent.} other{Draft orders {numbers} created. Nothing was ordered or sent.}}'**
+  String orderSupplyDraftsCreated(int count, String numbers);
+
+  /// How much of what is needed purchase drafts hold; every quantity and amount arrives formatted, count is 1 for exactly one, else 2
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{quantity} stands in a purchase draft already.} other{{quantity} stand in a purchase draft already.}}'**
+  String orderSupplyInDrafts(int count, String quantity);
+
+  /// What an offer costs less than the first one; every quantity and amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} less'**
+  String orderSupplyLess(String amount);
+
+  /// Button: one purchase draft per supplier of the chosen offers
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Create purchase draft} other{Create {count} purchase drafts}}'**
+  String orderSupplyMake(int count);
+
+  /// What an offer costs more than the first one; every quantity and amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} more'**
+  String orderSupplyMore(String amount);
+
+  /// What a line needs when nothing is there or on its way; every quantity and amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{needed} of {left} still needed'**
+  String orderSupplyNeeded(String needed, String left);
+
+  /// What a line needs, with what is in stock; every quantity and amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{needed} of {left} still needed: {stock} in stock'**
+  String orderSupplyNeededStock(String needed, String left, String stock);
+
+  /// What a line needs, with stock and what is on its way, no day known; every quantity and amount arrives formatted, count is 1 for exactly one, else 2
+  ///
+  /// In en, this message translates to:
+  /// **'{needed} of {left} still needed: {stock} in stock, {count, plural, one{{way} on its way} other{{way} on their way}}'**
+  String orderSupplyNeededStockWay(
+    int count,
+    String needed,
+    String left,
+    String stock,
+    String way,
+  );
+
+  /// What a line needs, with stock, what is on its way and the first day; every quantity and amount arrives formatted, count is 1 for exactly one, else 2
+  ///
+  /// In en, this message translates to:
+  /// **'{needed} of {left} still needed: {stock} in stock, {count, plural, one{{way} on its way} other{{way} on their way}}, first on {day}'**
+  String orderSupplyNeededStockWayDay(
+    int count,
+    String needed,
+    String left,
+    String stock,
+    String way,
+    String day,
+  );
+
+  /// What a line needs, with what is on its way, no day known; every quantity and amount arrives formatted, count is 1 for exactly one, else 2
+  ///
+  /// In en, this message translates to:
+  /// **'{needed} of {left} still needed: {count, plural, one{{way} on its way} other{{way} on their way}}'**
+  String orderSupplyNeededWay(
+    int count,
+    String needed,
+    String left,
+    String way,
+  );
+
+  /// What a line needs, with what is on its way and the first day; every quantity and amount arrives formatted, count is 1 for exactly one, else 2
+  ///
+  /// In en, this message translates to:
+  /// **'{needed} of {left} still needed: {count, plural, one{{way} on its way} other{{way} on their way}}, first on {day}'**
+  String orderSupplyNeededWayDay(
+    int count,
+    String needed,
+    String left,
+    String way,
+    String day,
+  );
+
+  /// A goods line of a draft that names no item yet
+  ///
+  /// In en, this message translates to:
+  /// **'No item is chosen for this line yet, so what is missing cannot be worked out.'**
+  String get orderSupplyNoItem;
+
+  /// An item nobody sells
+  ///
+  /// In en, this message translates to:
+  /// **'No supplier is recorded for this item.'**
+  String get orderSupplyNoSupplier;
+
+  /// Which supplier’s draft was refused, and why
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase draft was made for {supplier}: {why}'**
+  String orderSupplyNotMade(String supplier, String why);
+
+  /// The card could not be read; Try again stands beside it
+  ///
+  /// In en, this message translates to:
+  /// **'What is still needed could not be read.'**
+  String get orderSupplyNotRead;
+
+  /// The notice of the drafts, then how many lines need a price
+  ///
+  /// In en, this message translates to:
+  /// **'{created} {unpriced}.'**
+  String orderSupplyNoticeWith(String created, String unpriced);
+
+  /// Link to the one purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Open the draft'**
+  String get orderSupplyOpenDraft;
+
+  /// Link to the item, where a supplier is recorded
+  ///
+  /// In en, this message translates to:
+  /// **'Open the item'**
+  String get orderSupplyOpenItem;
+
+  /// Link to the list when several drafts hold the goods
+  ///
+  /// In en, this message translates to:
+  /// **'Open the purchase orders'**
+  String get orderSupplyOpenOrders;
+
+  /// An offer that costs what the first one costs
+  ///
+  /// In en, this message translates to:
+  /// **'Same price'**
+  String get orderSupplySamePrice;
+
+  /// Title of the card of an order that names what of its goods is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Still needed'**
+  String get orderSupplyTitle;
+
+  /// A line whose unit cannot be converted
+  ///
+  /// In en, this message translates to:
+  /// **'The stock of this item is counted in another unit, so what is missing cannot be worked out.'**
+  String get orderSupplyUnread;
+
   /// the choice of the order list's kind filter that shows every kind
   ///
   /// In en, this message translates to:
