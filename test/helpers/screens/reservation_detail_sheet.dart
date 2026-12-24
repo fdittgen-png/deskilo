@@ -57,6 +57,22 @@ Future<void> openFromCalendar(WidgetTester tester, Reservation booking) async {
   await tester.pumpAndSettle();
 }
 
+/// What the calendar reads from a server that knows the bookings [seed].
+FakeCalendarRepository calendarOf(List<Reservation> seed) => FakeCalendarRepository()
+  ..items.addAll([
+    for (final booking in seed)
+      CalendarItem(
+        kind: CalendarKind.reservation,
+        id: booking.id,
+        at: booking.startsAt,
+        until: booking.endsAt,
+        memberId: booking.memberId,
+        title: booking.spaceLabel ?? '',
+        status: booking.status.name,
+        link: ReservationLink(booking.id),
+      ),
+  ]);
+
 /// Pumps the app with the small seeded plan (level-1 'Ground floor',
 /// office-2 'Main room', desk-3 'Window desk', seat-4 'A1') and switches
 /// to the Calendar tab.
@@ -89,21 +105,7 @@ Future<InMemoryDefaultLevelStore> pumpCalendarApp(
       overrides: standardTestOverrides(
         workspace: FakeWorkspaceRepository.withWorkspace()
           ..myMember = decides ? _owner : _owner.copyWith(isAdmin: false, isOwner: false),
-        // the calendar's rows are the server's, which knows the same bookings
-        calendar: FakeCalendarRepository()
-          ..items.addAll([
-            for (final booking in seed)
-              CalendarItem(
-                kind: CalendarKind.reservation,
-                id: booking.id,
-                at: booking.startsAt,
-                until: booking.endsAt,
-                memberId: booking.memberId,
-                title: booking.spaceLabel ?? '',
-                status: booking.status.name,
-                link: ReservationLink(booking.id),
-              ),
-          ]),
+        calendar: calendarOf(seed),
         floorPlan: plans,
         reservations: FakeReservationRepository()..reservations.addAll(seed),
         accessories: accessories ?? FakeAccessoryRepository(),
