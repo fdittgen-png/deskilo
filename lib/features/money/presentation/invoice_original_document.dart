@@ -60,10 +60,12 @@ class InvoiceDocumentFlow {
     List<Invoice> annexes,
   ) async {
     if (annexes.isNotEmpty) {
+      final words = await invoiceWordsOf(ref, invoice);
+      if (!context.mounted) return (bytes: const <int>[], fileName: '');
       return buildInvoicePdfFile(
         context,
         invoice,
-        invoiceShareOptions(context, ref, invoice, annexes, copy: true),
+        invoiceShareOptions(context, ref, invoice, annexes, words: words, copy: true),
       );
     }
     final document = await documentOf(invoice);
@@ -277,10 +279,12 @@ class InvoiceDocumentFlow {
     if (!context.mounted) return;
     final invoice = await SentInvoice(context, ref).of(shown);
     if (invoice == null || !context.mounted) return;
+    final words = await invoiceWordsOf(ref, invoice);
+    if (!context.mounted) return;
     final made = await buildInvoicePdfFile(
       context,
       invoice,
-      invoiceShareOptions(context, ref, invoice, const [], copy: true),
+      invoiceShareOptions(context, ref, invoice, const [], words: words, copy: true),
     );
     if (!context.mounted) return;
     await savePdfToDownloads(
@@ -299,7 +303,7 @@ class InvoiceDocumentFlow {
     var xml = '';
     Uint8List? icc;
     if (!copy && workspace != null && context.mounted) {
-      xml = facturXmlOf(
+      xml = await facturXmlOf(
         ref,
         invoice,
         seller: sellerOf(invoice, workspace),

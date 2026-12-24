@@ -88,12 +88,14 @@ reminderLetterReport(
   // jurisdiction's rule (French in Quebec) holds for its reminders too.
   final locale = invoiceDocumentLocale(ref, invoice);
   final language = locale.language;
-  final l10n = l10nForLanguage(language);
+  final l10n = await l10nForLanguage(language);
+  // Thrown into the action's own guard: no reminder is made without its page.
+  if (!context.mounted) throw StateError('the page closed before the reminder was made');
   final title = level <= 1
       ? (l10n.reminderPdfTitleFriendly)
       : l10n.reminderPdfTitleLevel(level);
   final data = reminderReportData(
-    documentStringsOf(locale),
+    documentStringsIn(l10n, locale),
     reminderFactsOf(ref, invoice),
     invoice,
     level: level,

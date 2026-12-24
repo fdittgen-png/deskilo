@@ -45,7 +45,8 @@ class DeliveryNotePrint {
     if (!context.mounted) return;
     // the note is written in the business's document language and its country's conventions
     final locale = businessDocumentLocale(ref);
-    final l10n = l10nForLanguage(locale.language);
+    final l10n = await l10nForLanguage(locale.language);
+    if (!context.mounted) return;
     final letterhead = quoteLetterheadOf(ref);
     // the quote's formats: a day and an exact quantity in the business's document language and conventions
     final formats = quoteFormatsFor(

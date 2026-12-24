@@ -22,7 +22,9 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../../../core/files/file_names.dart';
 import '../../../core/i18n/money_format.dart';
+import '../../../core/l10n/app_language.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/l10n/language_words.dart';
 import '../../../core/locale/report_language.dart';
 import '../../../core/trace/timings/timing_hooks.dart' show traceTask;
 import '../../../core/trace/trace_logger.dart';
@@ -102,9 +104,24 @@ DateTime invoiceDueAt(WidgetRef ref, Invoice invoice) =>
     );
 
 /// The l10n bundle of a target DOCUMENT language (#496) — what a
-/// letter renders with when its reader's language differs from the UI.
-AppLocalizations l10nForLanguage(String language) =>
-    lookupAppLocalizations(Locale(language));
+/// letter renders with when its reader's language differs from the UI. Throws
+/// when the language cannot be fetched: no document is made in another one.
+Future<AppLocalizations> l10nForLanguage(String language) =>
+    loadAppLocalizations(Locale(language));
+
+/// The words of a letter in [language], which its maker has waited for; '' is
+/// the reader's, and refused while the page only stands in English for it.
+AppLocalizations letterWordsOf(BuildContext context, String language) {
+  if (language.isNotEmpty) return wordsInMemory(language);
+  if (AppLanguage.missingOf(context) case final missing?) {
+    throw StateError('the reader\'s language "$missing" could not be fetched');
+  }
+  return context.l10n;
+}
+
+/// The words the document of [invoice] is written in.
+Future<AppLocalizations> invoiceWordsOf(WidgetRef ref, Invoice invoice) =>
+    l10nForLanguage(invoiceDocumentLocale(ref, invoice).language);
 
 /// Resolves a document's language for a reader (#496): member's
 /// preferred → the business's document language → its country's (#3850).
@@ -201,9 +218,7 @@ InvoiceReport renderLetterDoc(
   // #496 — the TARGET language; '' renders in the UI language.
   String language = '',
 }) {
-  final l10n = language.isEmpty
-      ? context.l10n
-      : l10nForLanguage(language);
+  final l10n = letterWordsOf(context, language);
   final template = invoicePdfTemplateFor(ref).forLocale(language);
   final design = workspaceDesignOf(ref, docId, language: language, l10n: l10n);
   final BandDesign(:bands, :own, shipped: shippedBands) = design.onBands;
@@ -236,12 +251,12 @@ Future<({List<int> bytes, String fileName})> buildInvoicePdfFile(
   Invoice invoice,
   InvoicePdfFileOptions options,
 ) => traceTask('invoice pdf', () async { // #4731
-  final code = invoicePaymentCode(invoice, options);
-  if (code == null) return _invoicePdfFile(context, invoice, options);
+  final code = await invoicePaymentCode(invoice, options);
+  if (code == null) return _invoicePdfFile(invoice, options);
   // The code never costs a page: a document it would lengthen goes out without it.
-  final coded = await _invoicePdfFile(context, invoice, options, code: code);
+  final coded = await _invoicePdfFile(invoice, options, code: code);
   if (pdfPageCount(coded.bytes) == 1 || !context.mounted) return coded;
-  final plain = await _invoicePdfFile(context, invoice, options);
+  final plain = await _invoicePdfFile(invoice, options);
   return pdfPageCount(coded.bytes) > pdfPageCount(plain.bytes) ? plain : coded;
 });
 
@@ -249,7 +264,6 @@ Future<({List<int> bytes, String fileName})> buildInvoicePdfFile(
 /// design never holds it back: one that is refused is reported to the person,
 /// and the built-in sheet stands behind it.
 Future<({List<int> bytes, String fileName})> _invoicePdfFile(
-  BuildContext context,
   Invoice invoice,
   InvoicePdfFileOptions options, {
   pw.Widget? code,
@@ -260,12 +274,12 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   final locale = invoiceDocumentLocaleOf(invoice, country: workspace?.countryCode ?? '',
       locale: workspace?.defaultLocale ?? '', reference: options.reference);
   final language = locale.language;
-  final l10n = l10nForLanguage(language);
+  final l10n = await l10nForLanguage(language);
   final proforma = options.proforma;
   final template = options.template.forLocale(language);
   final formatLocale = locale.formatLocale;
   final periodLabel = invoicePeriodLabelOf(language, invoice);
-  final said = documentStringsOf(locale);
+  final said = documentStringsIn(l10n, locale);
   final reportData = {
     ...invoiceReportData(
       said,
@@ -286,7 +300,6 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     resolveEnabledFeatures(workspace?.featureFlags ?? const {}),
   );
   final strings = invoicePdfStringsOf(
-    context,
     invoice,
     settledIn: options.settledIn,
     development: workspace?.isDevelopment ?? false,
@@ -301,7 +314,6 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   final paper = Paper.fromWire(invoice.paper) ?? Paper.a4;
   final dateFormat = DateFormat.yMMMd(language);
   final annexes = invoiceAnnexesOf(
-    context,
     invoice,
     options.annexInvoices,
     dateFormat,
@@ -433,7 +445,9 @@ Future<({List<int> bytes, String fileName})> buildFacturXFile(
   // Read once: the XML and the PDF both state this reference, whatever
   // happens to the context while the PDF is built.
   final reference = requireWorkspaceTaxReference(ref);
-  final xml = facturXmlOf(ref, invoice,
+  final words = await invoiceWordsOf(ref, invoice);
+  if (!context.mounted) return (bytes: const <int>[], fileName: '');
+  final xml = await facturXmlOf(ref, invoice,
       seller: seller, buyer: buyer, iban: iban, reference: reference);
   // PDF/A-3 cannot exist without an embedded output intent.
   final icc = await rootBundle.load('assets/pdf/sRGB2014.icc');
@@ -449,7 +463,7 @@ Future<({List<int> bytes, String fileName})> buildFacturXFile(
       people: invoicePrintPeopleOf(ref, invoice),
     dueAt: invoiceDueAt(ref, invoice),
     copy: rendersCopy(ref),
-    settledIn: settledStampOf(context, ref, invoice),
+    settledIn: settledStampOf(ref, invoice, words),
     owed: owedNow(ref, invoice),
     facturXml: xml,
     colorProfile: icc.buffer.asUint8List(),
@@ -475,14 +489,10 @@ bool rendersCopy(WidgetRef ref) {
 /// device offers.
 /// #831 — the watermark of a regrouped source: "Regrouped in INV-…", or
 /// '' for every other document.
-String settledStampOf(
-  BuildContext context,
-  WidgetRef ref,
-  Invoice invoice, {
-  AppLocalizations? l10n,
-}) {
+///
+/// It is written in [words], those of the document it is printed on.
+String settledStampOf(WidgetRef ref, Invoice invoice, AppLocalizations words) {
   if (!invoice.isFolded) return '';
-  final words = l10n ?? context.l10n;
   final number = settledByNumberOf(
     invoice,
     // #3680 — a settled stamp is printed from the archive as read.

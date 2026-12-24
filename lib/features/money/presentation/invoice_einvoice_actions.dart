@@ -125,7 +125,7 @@ Future<({List<int> bytes, String fileName})> _channelXmlFile(
   required InvoiceParty buyer,
   required String iban,
 }) async {
-  final words = documentStringsOf(invoiceDocumentLocale(ref, invoice));
+  final said = documentStringsOf(invoiceDocumentLocale(ref, invoice))..ignore();
   final association = ref.read(sellerIsAssociationProvider);
   final archive = ref.read(invoicesProvider.future)..ignore();
   final dueDate = invoiceDueAt(ref, invoice);
@@ -133,6 +133,7 @@ Future<({List<int> bytes, String fileName})> _channelXmlFile(
       memberTermsFor(ref, invoice.memberId)?.paymentTerms ??
       '';
   final reference = requireWorkspaceTaxReference(ref);
+  final words = await said;
   final input = EInvoiceInput(
     paymentReferenceRules: installedPaymentReferenceRules,
     nationalRules: installedNationalInvoiceRules,
@@ -452,7 +453,7 @@ class _EInvoiceExportRun {
   Future<void> ublXml({required bool share}) {
     final association = ref.read(sellerIsAssociationProvider);
     final l10n = context.l10n;
-    final words = documentStringsOf(invoiceDocumentLocale(ref, s.invoice)); // #3850
+    final locale = invoiceDocumentLocale(ref, s.invoice); // #3850
     return runGuarded(
       context,
       domain: 'money',
@@ -462,6 +463,7 @@ class _EInvoiceExportRun {
         // read before the archive a credit note cites is awaited (#4558)
         final reference = requireWorkspaceTaxReference(ref);
         final archive = ref.read(invoicesProvider.future)..ignore();
+        final words = await documentStringsOf(locale);
         final preceding = await precedingInvoiceForSend(s.invoice, () => archive);
         final xml = buildInvoiceUbl(EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, 
           preceding: preceding,

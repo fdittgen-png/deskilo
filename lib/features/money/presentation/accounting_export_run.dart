@@ -71,7 +71,6 @@ class AccountingExportRun {
     required this.label,
     this.asked,
   }) : l10n = context.l10n,
-       words = reportStringsOf(l10nForLanguage(businessDocumentLocale(ref).language), formatLocale: null), // #3850 no amount or date
        association = ref.read(sellerIsAssociationProvider);
 
   final BuildContext context;
@@ -82,7 +81,7 @@ class AccountingExportRun {
   /// The format chosen before the run; null asks with the sheet.
   final AccountingFormat? asked;
   final AppLocalizations l10n;
-  final ReportStrings words;
+  late final ReportStrings words; // the business's language, waited for by [start]
   final bool association;
 
   late final workspace = ref.read(currentWorkspaceProvider).value!;
@@ -153,6 +152,9 @@ class AccountingExportRun {
     AppSnack.info(context, l10n.invoiceAccountingExportEmpty);
     return;
   }
+  // #3850 no amount or date
+  words = reportStringsOf(await l10nForLanguage(businessDocumentLocale(ref).language), formatLocale: null);
+  if (!context.mounted) return;
   year = invoices
       .map((invoice) => invoice.issuedAt.year)
       .reduce((a, b) => a > b ? a : b);

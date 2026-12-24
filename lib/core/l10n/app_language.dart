@@ -76,6 +76,11 @@ Future<AppLocalizations> readerWords(BuildContext context) async {
   return missing == null ? shown : loadAppLocalizations(missing);
 }
 
+/// The locale the person reads in, also while the page stands in English for a
+/// language that could not be fetched; null without localizations.
+Locale? readerLocaleOf(BuildContext context) =>
+    AppLanguage.missingOf(context) ?? Localizations.maybeLocaleOf(context);
+
 /// Holds which language is wanted, which is shown, and the fetch between them.
 class _AppLanguageState extends State<AppLanguage> with WidgetsBindingObserver {
   /// The language the person reads.

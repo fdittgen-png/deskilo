@@ -74,7 +74,8 @@ class OrderPrint {
     // A customer has no language here: the order is written in the business's document language and its country's
     // conventions, as a quote is.
     final locale = businessDocumentLocale(ref);
-    final l10n = l10nForLanguage(locale.language);
+    final l10n = await l10nForLanguage(locale.language);
+    if (!context.mounted) return;
     final letterhead = quoteLetterheadOf(ref);
     final party = customers.where((c) => c.subjectId == order.subjectId).firstOrNull;
     final customer = documentCustomerBlock(party);

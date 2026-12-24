@@ -11,6 +11,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/app_date_picker.dart';
@@ -109,10 +110,15 @@ class CustomerStatementPeriodPrint {
     PeriodCurrency one,
     Invoice? customer,
     Invoice? space,
-    String language,
+    String customerLanguage,
     DateTime now,
   ) async {
-    final l10n = language.isEmpty ? context.l10n : l10nForLanguage(language);
+    // Without a customer it is the reader's, also while the page stands in English for a language that is not here.
+    final language = customerLanguage.isEmpty
+        ? AppLanguage.missingOf(context)?.languageCode ?? ''
+        : customerLanguage;
+    final l10n = language.isEmpty ? context.l10n : await l10nForLanguage(language);
+    if (!context.mounted) return;
     final data = customerStatementPeriodReportData(
       one,
       StatementLetter(

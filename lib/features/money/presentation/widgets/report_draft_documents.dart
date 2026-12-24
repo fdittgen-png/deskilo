@@ -9,6 +9,7 @@ import 'package:deskilo_document_model/layout_units.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/language_words.dart';
 import '../../../../core/share/file_sharer.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -189,7 +190,7 @@ mixin ReportDraftDocuments on ReportDraftActions {
               data: [
                 for (final data in [
                   ?liveReportData(context, ref, kind.id),
-                  sampleReportData(lang.isEmpty ? context.l10n : l10nForLanguage(lang)),
+                  sampleReportData(lang.isEmpty ? context.l10n : wordsInMemory(lang)),
                   const <String, Object?>{},
                 ])
                   withOwnerTexts(data, {

@@ -97,21 +97,26 @@ class InvoiceEmailFlow {
         : await languageOf!(invoice);
     if (!context.mounted) return;
     ({List<int> bytes, String fileName})? pdf;
+    late final AppLocalizations words;
     if (!await runGuarded(
           context,
           domain: 'money',
           message: 'invoice e-mail document failed',
           errorText: context.l10n.invoiceEmailFailed,
-          action: () async => pdf = documentOf == null
-              ? await _document(invoice)
-              : await documentOf!(invoice, language),
+          action: () async {
+            words = await l10nForLanguage(language);
+            if (!context.mounted) return;
+            pdf = documentOf == null
+                ? await _document(invoice)
+                : await documentOf!(invoice, language);
+          },
         ) ||
         !context.mounted ||
         pdf == null) {
       return;
     }
     final letter = _commands.letter(
-      l10n: l10nForLanguage(language),
+      l10n: words,
       document: (
         title: '',
         language: language,

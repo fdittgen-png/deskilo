@@ -18,6 +18,7 @@ import '../../l10n/app_localizations.dart';
 import '../browser/page_reload.dart';
 import '../l10n/app_language.dart';
 import '../l10n/context_l10n.dart';
+import '../locale/locale_controller.dart';
 import 'demo_persona.dart';
 import 'demo_runtime.dart' deferred as runtime;
 
@@ -61,8 +62,16 @@ bool demoNeedsReload(WidgetRef ref, Object error) =>
 /// through [persona] when one is named. The entry sheet calls it before
 /// anything is committed, so a Demo that cannot start changes nothing.
 Future<void> startDemoSession(WidgetRef ref, DemoPersona? persona) async {
-  await ref.read(demoLibraryLoaderProvider)();
+  await _loadForDemo(ref);
   runtime.startDemoSession(ref, persona);
+}
+
+/// Fetches what a Demo session is built from: its library, and the language its
+/// places and goods are named in. Without that language they are in English.
+Future<void> _loadForDemo(WidgetRef ref) async {
+  final chosen = ref.read(localeControllerProvider.future)..ignore();
+  await ref.read(demoLibraryLoaderProvider)();
+  await fetchFirstLanguage(await chosen.catchError((Object _) => null));
 }
 
 /// The Demo environment around [child], once its library is fetched.
@@ -83,10 +92,10 @@ class DemoGate extends ConsumerStatefulWidget {
 }
 
 class _DemoGateState extends ConsumerState<DemoGate> {
-  late Future<void> _load = ref.read(demoLibraryLoaderProvider)();
+  late Future<void> _load = _loadForDemo(ref);
 
   void _retry() {
-    final again = ref.read(demoLibraryLoaderProvider)();
+    final again = _loadForDemo(ref);
     setState(() {
       _load = again;
     });

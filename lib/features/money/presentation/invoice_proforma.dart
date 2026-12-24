@@ -61,6 +61,10 @@ Future<void> shareProforma(
       AppSnack.error(context, l10n.workspaceTaxContextNotReady);
       return;
     }
+    // #3850 — a proforma has no frozen language: the business's.
+    final locale = businessDocumentLocale(ref);
+    final words = await l10nForLanguage(locale.language);
+    if (!context.mounted) return;
     final options = InvoicePdfFileOptions(
       reference: reference,
       // #920 — through layoutImage, so the shipped layouts' `logo`
@@ -82,16 +86,15 @@ Future<void> shareProforma(
       logMessage: 'proforma share failed',
       document: SheetDocument(
         view: () {
-          // #3850 — a proforma has no frozen language: the business's.
-          final locale = businessDocumentLocale(ref);
           return invoiceLetter(
             ref,
             invoice,
             options,
             locale: locale,
+            words: words,
             data: {
               ...invoiceReportData(
-                documentStringsOf(locale),
+                documentStringsIn(words, locale),
                 invoice,
                 memberTerms: options.memberTerms,
                 memberCapacity: options.memberCapacity,

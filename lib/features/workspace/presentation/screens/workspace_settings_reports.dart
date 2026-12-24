@@ -91,7 +91,8 @@ class WorkspaceSettingsReports {
         // #496 — the workspace report prints in the workspace's own
         // language chain (no member involved).
         final language = resolveMemberReportLanguage(ref);
-        final docL10n = l10nForLanguage(language);
+        final docL10n = await l10nForLanguage(language);
+        if (!context.mounted) return;
         // #3680 — the workspace's facts as read, awaited.
         final facts = await readWorkspaceFacts(ref, docL10n);
         if (!context.mounted) return;

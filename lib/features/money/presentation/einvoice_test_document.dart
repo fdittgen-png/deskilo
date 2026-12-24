@@ -74,8 +74,9 @@ Future<({List<int> bytes, String fileName})?> _buildEInvoiceTestDocument(
   if (format == EInvoiceFormat.verifactu) {
     return _verifactuTestRecord(ref, invoice, sellerOf(invoice, workspace));
   }
-  final words = documentStringsOf(invoiceDocumentLocale(ref, invoice));
   final association = ref.read(sellerIsAssociationProvider);
+  final reference = requireWorkspaceTaxReference(ref);
+  final words = await documentStringsOf(invoiceDocumentLocale(ref, invoice));
   final xml = buildChannelEInvoiceXml(
     format,
     EInvoiceInput(
@@ -91,7 +92,7 @@ Future<({List<int> bytes, String fileName})?> _buildEInvoiceTestDocument(
         line,
         liveAssociation: association,
       ),
-      reference: requireWorkspaceTaxReference(ref),
+      reference: reference,
     ),
   );
   return (

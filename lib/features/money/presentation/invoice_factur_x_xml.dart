@@ -17,17 +17,26 @@ import 'invoice_documents.dart'
     show invoiceDocumentLocale, invoiceDueAt, memberTermsFor;
 
 /// The structured e-invoice (CII) of [invoice], the XML a Factur-X PDF
-/// embeds: the same positions, due date and terms the PDF prints.
-String facturXmlOf(
+/// embeds: the same positions, due date and terms the PDF prints. Everything
+/// is read before the wait for the PDF's language.
+Future<String> facturXmlOf(
   WidgetRef ref,
   Invoice invoice, {
   required InvoiceParty seller,
   required InvoiceParty buyer,
   required String iban,
   required TaxReferenceSet reference,
-}) {
+}) async {
   final association = ref.read(sellerIsAssociationProvider);
-  final words = documentStringsOf(
+  // #4558 -- BG-3 of a credit note, from the invoices as read (all of them)
+  final preceding = precedingInvoiceOf(invoice, ref.read(invoicesProvider).value);
+  // #941 — the same due date and terms the PDF prints.
+  final dueDate = invoiceDueAt(ref, invoice);
+  // #1916 — an issued invoice states the terms frozen with it.
+  final paymentTerms = invoice.legalClauses?.clauses.paymentTerms ??
+      memberTermsFor(ref, invoice.memberId)?.paymentTerms ??
+      '';
+  final words = await documentStringsOf(
     invoiceDocumentLocale(ref, invoice),
   ); // #3850 the PDF's own
   return buildInvoiceCii(
@@ -35,8 +44,7 @@ String facturXmlOf(
       paymentReferenceRules: installedPaymentReferenceRules,
       nationalRules: installedNationalInvoiceRules,
       invoice: invoice,
-      // #4558 -- BG-3 of a credit note, from the invoices as read (all of them)
-      preceding: precedingInvoiceOf(invoice, ref.read(invoicesProvider).value),
+      preceding: preceding,
       // #4162 -- the line each credit-note line credits, in the PDF's language
       creditedLineNote: words.creditedLine,
       seller: seller,
@@ -48,13 +56,8 @@ String facturXmlOf(
         line,
         liveAssociation: association,
       ),
-      // #941 — the same due date and terms the PDF prints.
-      dueDate: invoiceDueAt(ref, invoice),
-      // #1916 — an issued invoice states the terms frozen with it.
-      paymentTerms:
-          invoice.legalClauses?.clauses.paymentTerms ??
-          memberTermsFor(ref, invoice.memberId)?.paymentTerms ??
-          '',
+      dueDate: dueDate,
+      paymentTerms: paymentTerms,
       reference: reference,
     ),
   );
