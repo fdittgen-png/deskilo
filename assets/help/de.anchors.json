@@ -246,6 +246,7 @@
   "user.sessions.practitioners.engagements": "Tätigkeitsverhältnisse",
   "user.sessions.practitioners.waiting": "Termine ohne Tätigkeitsverhältnis",
   "user.sessions.timetable": "Stundenplan",
+  "user.sessions.timetable.first": "Ihr erster Kurs",
   "user.sessions.timetable.course": "Eine Kursreihe im Stundenplan",
   "user.sessions.timetable.leaders": "Lehrende und Organisierende",
   "user.sessions.planner": "Kurse im Kalender planen",

@@ -246,6 +246,7 @@
   "user.sessions.practitioners.engagements": "Engagements",
   "user.sessions.practitioners.waiting": "Sessions waiting for an engagement",
   "user.sessions.timetable": "Timetable",
+  "user.sessions.timetable.first": "Your first class",
   "user.sessions.timetable.course": "A course on the timetable",
   "user.sessions.timetable.leaders": "Teachers and organisers",
   "user.sessions.planner": "Plan classes in the Calendar",
