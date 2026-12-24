@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2142 — what the generic capture reads of the element tree: a walk without recursion, the innermost tap
-// detector under a pointer, the string key that names a control, the words a widget shows, and (#1867) the one
-// mounted control a guide points at. Reads only; it records nothing. #4746 -- apart from the capture's state.
+// What is read of the element tree of any app: a walk without recursion, the
+// innermost tap detector under a pointer, the string key that names a control,
+// the words a widget shows, and the one mounted control a guide points at.
+// Reads only; it records nothing.
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
-import 'ui_key_names.dart';
+import 'control_names.dart';
 
 /// Visits the element tree from [from] (the root by default) in document order without recursion, so a deep tree
 /// costs no stack; [visit] returning false stops the walk, [skip] prunes a subtree.
@@ -25,16 +26,16 @@ void walkElements(Object? Function(Element e) visit, {Element? from, bool Functi
   }
 }
 
-/// The mounted controls the recorder would name [target] (its key or its pattern), on the route on top. One that is
+/// The mounted controls that [names] calls [target] (by their key or its pattern), on the route on top. One that is
 /// there once counts wherever it is scrolled to. Of several only those a person can see count: one is the control
 /// that is meant, more than one is for the person to choose from.
-List<Element> controlsNamed(String target) {
+List<Element> controlsNamed(String target, ControlNames names) {
   final found = <Element>[];
   var seen = 0;
   walkElements(
     (e) {
       final key = e.widget.key;
-      if (key is ValueKey<String> && (key.value == target || nameOfUiKey(key.value) == target)) {
+      if (key is ValueKey<String> && (key.value == target || names.nameOf(key.value) == target)) {
         final route = ModalRoute.of(e);
         // A name inside a control of the same name is that one control.
         if ((route == null || route.isCurrent) && !found.any((outer) => _holds(outer, e))) found.add(e);
@@ -46,9 +47,9 @@ List<Element> controlsNamed(String target) {
   return found.length < 2 ? found : found.where(_canBeSeen).toList();
 }
 
-/// The one control [target] means; null when it is not on screen or cannot be told from another. The live guide
+/// The one control [target] means among [names]; null when it is not on screen or cannot be told from another. The live guide
 /// points at it; it never guesses.
-Element? controlNamed(String target) => switch (controlsNamed(target)) {
+Element? controlNamed(String target, ControlNames names) => switch (controlsNamed(target, names)) {
   [final only] => only,
   _ => null,
 };

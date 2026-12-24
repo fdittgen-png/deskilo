@@ -6381,7 +6381,7 @@ routine public.purchase_credit_note_json(p_purchase_id uuid) -> jsonb | function
 routine public.purchase_credit_paid(p_credit_id uuid) -> bigint | function | definer | stable | exec:service_role | body:a4613107ec97
 routine public.purchase_day(d purchase_documents, p_tz text) -> date | function | invoker | stable | exec:authenticated,service_role | body:4ff398d5375e
 routine public.purchase_decision_state_v1(p_workspace_id uuid, p_purchase_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:70990a6b0a19
-routine public.purchase_detail_v1(p_workspace_id uuid, p_purchase_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c348685cd229
+routine public.purchase_detail_v1(p_workspace_id uuid, p_purchase_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:93b645c3ff0f
 routine public.purchase_documents_guard() -> trigger | function | invoker | volatile | exec:service_role | body:96d169a828b7
 routine public.purchase_documents_reference_unique() -> trigger | function | definer | volatile | exec:service_role | body:0b95dbf58349
 routine public.purchase_exchange_rate_write(p_workspace_id uuid, p_purchase_id uuid, p_member_id uuid, p_rate jsonb) -> document_exchange_rates | function | definer | volatile | exec:service_role | body:8c9331e67a32

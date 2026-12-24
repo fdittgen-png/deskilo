@@ -57836,6 +57836,128 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get supplierCreditNoteAmount => 'Zurückgenommener Betrag mit MwSt.';
+
+  @override
+  String supplierCreditNoteAtMost(String most) {
+    return 'Höchstens $most';
+  }
+
+  @override
+  String supplierCreditNoteBillOwes(String amount) {
+    return 'Die Rechnung ist danach noch mit $amount offen';
+  }
+
+  @override
+  String get supplierCreditNoteBillPick => 'Welche Rechnung berichtigt sie?';
+
+  @override
+  String supplierCreditNoteBilled(String what) {
+    return 'Auf der Rechnung: $what';
+  }
+
+  @override
+  String supplierCreditNoteCorrects(String reference) {
+    return 'Korrigiert die Rechnung $reference';
+  }
+
+  @override
+  String get supplierCreditNoteDate => 'Datum der Gutschrift';
+
+  @override
+  String supplierCreditNoteDateBefore(String date) {
+    return 'Das ist vor dem Datum der Rechnung, $date.';
+  }
+
+  @override
+  String supplierCreditNoteForBill(String reference) {
+    return 'Zur Rechnung $reference';
+  }
+
+  @override
+  String get supplierCreditNoteHint =>
+      'Der Lieferant nimmt einen Teil einer Rechnung zurück';
+
+  @override
+  String get supplierCreditNoteLines => 'Was zurückgenommen wird';
+
+  @override
+  String get supplierCreditNoteListed => 'Gutschriften zu dieser Rechnung';
+
+  @override
+  String get supplierCreditNoteNoBills =>
+      'Keine freigegebene Rechnung zum Berichtigen. Eine Gutschrift nennt immer die Rechnung, die sie berichtigt.';
+
+  @override
+  String get supplierCreditNoteNothing =>
+      'Noch nichts wird zurückgenommen. Geben Sie es in mindestens einer Zeile ein.';
+
+  @override
+  String get supplierCreditNoteNothingLeft => 'Bereits gutgeschrieben';
+
+  @override
+  String get supplierCreditNoteNumber => 'Nummer der Gutschrift';
+
+  @override
+  String get supplierCreditNoteNumberMissing =>
+      'Geben Sie die Nummer ein, die auf der Gutschrift steht';
+
+  @override
+  String get supplierCreditNoteOpenBills => 'Offene und angehaltene Rechnungen';
+
+  @override
+  String get supplierCreditNoteOpenDraft => 'Entwurf der Gutschrift öffnen';
+
+  @override
+  String get supplierCreditNoteOtherBill => 'Andere Rechnung wählen';
+
+  @override
+  String get supplierCreditNotePaidBills => 'Bezahlte Rechnungen';
+
+  @override
+  String get supplierCreditNoteQuantity => 'Zurückgenommene Menge';
+
+  @override
+  String get supplierCreditNoteRecord => 'Gutschrift erfassen';
+
+  @override
+  String get supplierCreditNoteRefused =>
+      'Die Gutschrift wurde nicht gespeichert. Ihre Eingaben sind noch da; versuchen Sie es erneut.';
+
+  @override
+  String get supplierCreditNoteSaveApply => 'Speichern und anwenden';
+
+  @override
+  String get supplierCreditNoteStateApplied => 'Angewendet';
+
+  @override
+  String get supplierCreditNoteStateWaiting => 'Noch nicht angewendet';
+
+  @override
+  String get supplierCreditNoteStateWithdrawn => 'Zurückgezogen';
+
+  @override
+  String supplierCreditNoteSupplierOwes(String amount) {
+    return 'Der Lieferant schuldet Ihnen danach $amount';
+  }
+
+  @override
+  String get supplierCreditNoteTitle => 'Gutschrift eines Lieferanten';
+
+  @override
+  String get supplierCreditNoteUnreadable =>
+      'Geben Sie eine Zahl ein, zum Beispiel 5';
+
+  @override
+  String get supplierCreditNoteWaits =>
+      'Sie wird als Entwurf gespeichert. Eine andere Person, die Ausgaben genehmigt, muss sie anwenden.';
+
+  @override
+  String supplierCreditNoteWaitsWho(String who) {
+    return 'Sie wird als Entwurf gespeichert. Anwenden kann sie: $who.';
+  }
+
+  @override
   String get supplierFieldEdited => 'Von Ihnen geändert';
 
   @override

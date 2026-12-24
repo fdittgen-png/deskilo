@@ -84,6 +84,9 @@ class _Pages implements PageCatalogue {
   @override
   String? pageOfAction(String? id) =>
       pageOfSurface(_workshop.action(id)?.surface);
+
+  @override
+  String? entryOf(String page) => page;
 }
 
 /// A clock the tests advance by hand.

@@ -17,10 +17,10 @@ nothing here knows an application.
 - The guide model and its state machine (`task_guide.dart`, `guide_run.dart`).
 - What makes, reads and changes a guide: the compiler from a recording
   (`guide_compiler.dart`), the codec and validator (`guide_codec.dart`), the
-  page of a step (`guide_destination.dart`) and the author's edits
+  page and the control of a step (`guide_destination.dart`) and the author's edits
   (`guide_edits.dart`).
-- The question which pages a guide may name, `PageCatalogue`
-  (`page_catalogue.dart`).
+- The question which pages a guide may name and which one can be opened for a
+  step, `PageCatalogue` (`page_catalogue.dart`).
 - The question whether a guide's command may be done now, `ReplayAuthorizer`
   (`replay.dart`).
 - The log a fault of the recorder is noted in, `TaskLog` (`task_log.dart`).

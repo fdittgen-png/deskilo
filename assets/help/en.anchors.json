@@ -126,6 +126,7 @@
   "user.money.purchases.bill-form": "Fill in a supplier bill",
   "user.money.purchases.bill-draft": "Change a draft bill",
   "user.money.purchases.delivery": "Record a delivery",
+  "user.money.purchases.credit-note": "Record a supplier's credit note",
   "user.money.purchases.category": "The category of a supplier bill",
   "user.money.purchases.to-pay": "What the space owes: To pay",
   "user.money.purchases.lease": "The premises lease",

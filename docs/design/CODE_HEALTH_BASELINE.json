@@ -78,8 +78,6 @@
 
       "lib/features/reservations/presentation/widgets/space_act_form.dart": 6,
 
-      "lib/features/task_recorder/presentation/guide_host/guide_host.dart": 9,
-
       "lib/features/workspace/presentation/screens/colours_screen.dart": 11,
 
       "lib/features/workspace/presentation/screens/deployment_screen.dart": 6,
@@ -676,8 +674,6 @@
       "lib/features/money/presentation/widgets/report_preview.dart": 1,
 
       "lib/features/reservations/presentation/widgets/booking_controls.dart": 1,
-
-      "lib/features/task_recorder/presentation/guide_host/guide_host.dart": 1,
 
       "lib/features/workspace/presentation/screens/pending_approval_screen.dart": 1,
 

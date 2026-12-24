@@ -74876,6 +74876,178 @@
       }
     }
   },
+  "supplierCreditNoteAmount": "Amount taken back, with VAT",
+  "@supplierCreditNoteAmount": {
+    "description": "Field of a line of a credit note that has no quantity."
+  },
+  "supplierCreditNoteAtMost": "At most {most}",
+  "@supplierCreditNoteAtMost": {
+    "description": "Refuses more than what is left of a line of the bill.",
+    "placeholders": {
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteBillOwes": "The bill then owes {amount}",
+  "@supplierCreditNoteBillOwes": {
+    "description": "Under the total of a credit note for an unpaid bill; the amount arrives formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteBillPick": "Which bill does it correct?",
+  "@supplierCreditNoteBillPick": {
+    "description": "Heading over the bills a credit note can name."
+  },
+  "supplierCreditNoteBilled": "On the bill: {what}",
+  "@supplierCreditNoteBilled": {
+    "description": "Quantity and amount the bill charges for a line.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteCorrects": "Corrects bill {reference}",
+  "@supplierCreditNoteCorrects": {
+    "description": "On a credit note: the bill it names; leads to that bill.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteDate": "Date of the credit note",
+  "@supplierCreditNoteDate": {
+    "description": "Field for the date printed on the credit note."
+  },
+  "supplierCreditNoteDateBefore": "This is before the date of the bill, {date}.",
+  "@supplierCreditNoteDateBefore": {
+    "description": "Said under the date of a credit note that is earlier than its bill; it may be saved all the same.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteForBill": "For bill {reference}",
+  "@supplierCreditNoteForBill": {
+    "description": "The bill a credit note corrects.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteHint": "The supplier takes back part of a bill",
+  "@supplierCreditNoteHint": {
+    "description": "Under the entry of a supplier's credit note in Add purchase."
+  },
+  "supplierCreditNoteLines": "What is taken back",
+  "@supplierCreditNoteLines": {
+    "description": "Heading over the lines of a credit note."
+  },
+  "supplierCreditNoteListed": "Credit notes of this bill",
+  "@supplierCreditNoteListed": {
+    "description": "Heading on a bill, above the credit notes that name it."
+  },
+  "supplierCreditNoteNoBills": "No approved bill to correct. A credit note always names the bill it corrects.",
+  "@supplierCreditNoteNoBills": {
+    "description": "Said in the form of a credit note when there is no bill to choose."
+  },
+  "supplierCreditNoteNothing": "Nothing is taken back yet. Enter it on at least one line.",
+  "@supplierCreditNoteNothing": {
+    "description": "Refuses a credit note whose lines are all at zero."
+  },
+  "supplierCreditNoteNothingLeft": "Already credited",
+  "@supplierCreditNoteNothingLeft": {
+    "description": "In place of the field of a line that earlier credit notes took back whole."
+  },
+  "supplierCreditNoteNumber": "Number of the credit note",
+  "@supplierCreditNoteNumber": {
+    "description": "Field for the number printed on the credit note."
+  },
+  "supplierCreditNoteNumberMissing": "Enter the number printed on the credit note",
+  "@supplierCreditNoteNumberMissing": {
+    "description": "Under the empty number field of a credit note."
+  },
+  "supplierCreditNoteOpenBills": "Open and held bills",
+  "@supplierCreditNoteOpenBills": {
+    "description": "Heading over the unpaid bills a credit note can name."
+  },
+  "supplierCreditNoteOpenDraft": "Open the draft credit note",
+  "@supplierCreditNoteOpenDraft": {
+    "description": "Button on an order whose rejected goods a draft credit note already takes back."
+  },
+  "supplierCreditNoteOtherBill": "Choose another bill",
+  "@supplierCreditNoteOtherBill": {
+    "description": "Button beside the chosen bill."
+  },
+  "supplierCreditNotePaidBills": "Paid bills",
+  "@supplierCreditNotePaidBills": {
+    "description": "Heading over the paid bills a credit note can name."
+  },
+  "supplierCreditNoteQuantity": "Quantity taken back",
+  "@supplierCreditNoteQuantity": {
+    "description": "Field of one line of a credit note."
+  },
+  "supplierCreditNoteRecord": "Record the credit note",
+  "@supplierCreditNoteRecord": {
+    "description": "Button on a supplier's bill and on an order whose rejected goods were billed."
+  },
+  "supplierCreditNoteRefused": "The credit note was not saved. Your entries are still here; try again.",
+  "@supplierCreditNoteRefused": {
+    "description": "A credit note was refused by the server; the form stays open."
+  },
+  "supplierCreditNoteSaveApply": "Save and apply",
+  "@supplierCreditNoteSaveApply": {
+    "description": "Button: saves the credit note and sets it against its bill."
+  },
+  "supplierCreditNoteStateApplied": "Applied",
+  "@supplierCreditNoteStateApplied": {
+    "description": "State of a credit note listed on its bill: set against it."
+  },
+  "supplierCreditNoteStateWaiting": "Not applied yet",
+  "@supplierCreditNoteStateWaiting": {
+    "description": "State of a credit note listed on its bill: only a draft."
+  },
+  "supplierCreditNoteStateWithdrawn": "Withdrawn",
+  "@supplierCreditNoteStateWithdrawn": {
+    "description": "State of a credit note listed on its bill: given up."
+  },
+  "supplierCreditNoteSupplierOwes": "The supplier then owes you {amount}",
+  "@supplierCreditNoteSupplierOwes": {
+    "description": "Under the total of a credit note that goes beyond what the bill still owes; the amount arrives formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteTitle": "Credit note of a supplier",
+  "@supplierCreditNoteTitle": {
+    "description": "Title of the form that records a supplier's credit note, and its entry in Add purchase."
+  },
+  "supplierCreditNoteUnreadable": "Enter a number, for example 5",
+  "@supplierCreditNoteUnreadable": {
+    "description": "Refuses a quantity that cannot be read."
+  },
+  "supplierCreditNoteWaits": "It is saved as a draft. Another person who approves expenses has to apply it.",
+  "@supplierCreditNoteWaits": {
+    "description": "As supplierCreditNoteWaitsWho, when nobody can be named."
+  },
+  "supplierCreditNoteWaitsWho": "It is saved as a draft. {who} can apply it.",
+  "@supplierCreditNoteWaitsWho": {
+    "description": "Under the credit note form of a person who may not apply it; who names the people who can.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
   "supplierFieldEdited": "Edited by you",
   "@supplierFieldEdited": {
     "description": "#2863 supplier lookup"
