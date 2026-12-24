@@ -406,7 +406,7 @@ void main() {
       expect(tester.takeException(), isNull);
 
       await _openSales(tester, orders, size, list: true);
-      expect(find.text(_en.orderRestClosedDelivered('6', '8')), findsWidgets);
+      expect(find.textContaining(_en.orderRestClosedDelivered('6', '8')), findsWidgets);
       expect(tester.takeException(), isNull);
     });
 

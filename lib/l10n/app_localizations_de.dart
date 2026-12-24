@@ -21533,6 +21533,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get goodsDeliverSheetTitle => 'Waren liefern';
 
   @override
+  String get goodsDeliverToday => 'Heute';
+
+  @override
+  String goodsDeliverTodayFrom(String place) {
+    return 'Heute · ab $place';
+  }
+
+  @override
+  String get goodsDeliveredTitle => 'Geliefert';
+
+  @override
   String get goodsDeliveriesTitle => 'Lieferungen';
 
   @override
@@ -34863,6 +34874,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderConfirm => 'Auftrag bestätigen';
 
   @override
+  String orderConfirmRevision(String revision) {
+    return 'Revision $revision bestätigen';
+  }
+
+  @override
   String get orderContactEmail => 'E-Mail des Ansprechpartners';
 
   @override
@@ -34917,6 +34933,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String orderCurrencyLine(String currency) {
     return 'Währung: $currency';
+  }
+
+  @override
+  String orderDeliverLeft(String left, String ordered) {
+    return 'Liefern · noch $left von $ordered';
+  }
+
+  @override
+  String orderDeliverLinesLeft(String left, String ordered) {
+    return 'Liefern · noch $left von $ordered Positionen';
   }
 
   @override
@@ -35276,6 +35302,33 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get orderStale =>
       'Dieser Entwurf hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen zu sehen.';
+
+  @override
+  String get orderStandAllDelivered => 'Geliefert';
+
+  @override
+  String orderStandDelivered(String delivered, String ordered) {
+    return '$delivered von $ordered geliefert';
+  }
+
+  @override
+  String get orderStandDone => 'Erledigt';
+
+  @override
+  String orderStandLinesDelivered(String delivered, String ordered) {
+    return '$delivered von $ordered Positionen geliefert';
+  }
+
+  @override
+  String get orderStandNotInvoiced => 'nicht berechnet';
+
+  @override
+  String get orderStandNotInvoicedAlone => 'Nicht berechnet';
+
+  @override
+  String orderStandToPay(String number, String amount) {
+    return '$number, $amount zu zahlen';
+  }
 
   @override
   String get orderStateRefused =>
@@ -41309,6 +41362,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String quoteDecisionNote(String note) {
+    return 'Notiz: $note';
+  }
+
+  @override
   String get quoteDiscardDraft => 'Entwurf verwerfen';
 
   @override
@@ -41441,6 +41499,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quoteSend => 'Senden';
+
+  @override
+  String quoteSendRevision(String revision) {
+    return 'Revision $revision senden';
+  }
 
   @override
   String get quoteSendSavedBody => 'Es geht mit diesen Positionen hinaus:';
@@ -42093,6 +42156,137 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get recordDisposalWillOther =>
       'Diese Version der App kann nicht sagen, was geschehen würde. Hier nicht auswählbar.';
+
+  @override
+  String get recordHoldInPlace =>
+      'Diese Sperre bestand schon. Es kam nichts hinzu.';
+
+  @override
+  String get recordHoldNotReached =>
+      'Die Antwort kam nicht an. Senden Sie es erneut: Es zählt nur einmal.';
+
+  @override
+  String get recordHoldOnBusiness => 'Alle Kundenakten des Unternehmens';
+
+  @override
+  String get recordHoldOnOther => 'Etwas, das diese App noch nicht kennt';
+
+  @override
+  String get recordHoldPlace => 'Sperre setzen';
+
+  @override
+  String get recordHoldPlaceBusiness => 'Alle Akten sperren';
+
+  @override
+  String get recordHoldPlaceBusinessSays =>
+      'Solange diese Sperre besteht, wird von keinem Kunden etwas ausgesondert, auch wenn es fällig ist.';
+
+  @override
+  String get recordHoldPlaceSays =>
+      'Diese Akte wird nicht ausgesondert, solange die Sperre besteht.';
+
+  @override
+  String recordHoldPlacedBy(String name, String day) {
+    return 'Gesetzt von $name am $day';
+  }
+
+  @override
+  String recordHoldPlacedByNobody(String day) {
+    return 'Gesetzt am $day von jemandem, dessen Name nicht mehr bekannt ist';
+  }
+
+  @override
+  String get recordHoldRecordGone =>
+      'Es gibt nichts mehr zu bewahren: Die Akte wurde inzwischen ausgesondert.';
+
+  @override
+  String get recordHoldRelease => 'Sperre aufheben';
+
+  @override
+  String get recordHoldReleaseSays =>
+      'Das Aufheben sondert nichts aus. Eine fällige Akte, die keine Sperre mehr bewahrt, kann danach zum Aussondern gewählt werden.';
+
+  @override
+  String get recordHoldReleased => 'Diese Sperre wurde schon aufgehoben.';
+
+  @override
+  String get recordHoldWhy => 'Warum sie bewahrt wird';
+
+  @override
+  String get recordHoldWhyGone => 'Keine Sperre bewahrt diese Akte mehr.';
+
+  @override
+  String get recordHoldWhyTitle => 'Was diese Akte bewahrt';
+
+  @override
+  String get recordHoldsIntro =>
+      'Eine Aufbewahrungssperre schützt eine Kundenakte vor dem Aussondern, bis jemand sie aufhebt. Wer die Kundenakten verwaltet, sieht die Sperren.';
+
+  @override
+  String get recordHoldsMore => 'Weitere Sperren anzeigen';
+
+  @override
+  String get recordHoldsNone => 'Es besteht keine Aufbewahrungssperre.';
+
+  @override
+  String get recordHoldsOldServer =>
+      'Aufbewahrungssperren und das Zuweisen einer Richtlinie stehen hier nicht bereit: Der Server des Unternehmens muss zuerst aktualisiert werden.';
+
+  @override
+  String get recordHoldsTitle => 'Aufbewahrungssperren';
+
+  @override
+  String get recordPolicyChanged =>
+      'Jemand hat diese Akte inzwischen geändert, daher wurde keine Richtlinie zugewiesen. Die Seite zeigt sie jetzt, wie sie ist.';
+
+  @override
+  String get recordPolicyEndAnonymise => 'Am Ende wird sie anonym gemacht';
+
+  @override
+  String get recordPolicyEndArchive => 'Am Ende wird sie archiviert';
+
+  @override
+  String get recordPolicyEndErase => 'Am Ende wird sie gelöscht';
+
+  @override
+  String get recordPolicyErasing =>
+      'Diese Akte geht mit der gelöschten Mitgliedschaft ihres Kunden: Ihr wird keine Richtlinie zugewiesen.';
+
+  @override
+  String recordPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Bewahrt eine Akte $months Monate',
+      one: 'Bewahrt eine Akte $months Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordPolicyName => 'Richtlinie zuweisen';
+
+  @override
+  String get recordPolicyNeeded => 'Wählen Sie eine Richtlinie.';
+
+  @override
+  String get recordPolicyNone =>
+      'Keine geltende Richtlinie bewahrt Akten dieser Art.';
+
+  @override
+  String get recordPolicyNoneOpen => 'Aufbewahrungsrichtlinien öffnen';
+
+  @override
+  String get recordPolicyNoneWho =>
+      'Wer die Einstellungen des Unternehmens ändern darf, legt die Aufbewahrungsrichtlinien fest.';
+
+  @override
+  String get recordPolicyRefused =>
+      'Diese Richtlinie bewahrt keine Akten dieser Art mehr. Wählen Sie eine andere.';
+
+  @override
+  String get recordPolicySays =>
+      'Das Zuweisen sondert nichts aus. Von da an bestimmt die Richtlinie, wann die Akte fällig wird.';
 
   @override
   String get recordedPaymentsColMatched => 'Zugeordnet am';
@@ -46604,6 +46798,114 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sageTaxCode => 'Steuerschlüssel (T1 / T0 / T9)';
+
+  @override
+  String salesAmendedOrder(String draft, String current) {
+    return 'Revision $draft · Entwurf, nicht bestätigt. Es gilt Revision $current.';
+  }
+
+  @override
+  String salesAmendedQuote(String draft, String current) {
+    return 'Revision $draft · Entwurf, nicht gesendet. Der Kunde hat Revision $current.';
+  }
+
+  @override
+  String get salesAtOnce => 'Alles liefern und berechnen';
+
+  @override
+  String salesAtOnceConfirmMissing(String why) {
+    return 'Der Auftrag ist angelegt, aber nicht bestätigt. $why';
+  }
+
+  @override
+  String salesAtOnceDeliveryMissing(String why) {
+    return 'Der Auftrag ist bestätigt, die Lieferung fehlt. $why';
+  }
+
+  @override
+  String get salesAtOnceDifferent => 'Etwas ist anders';
+
+  @override
+  String salesAtOnceDiffers(String now, String said) {
+    return 'Die Rechnung ergäbe $now, nicht $said wie zuvor gesagt. Auftrag und Lieferung stehen, berechnet ist noch nichts: Prüfen Sie die Rechnung, bevor Sie sie ausstellen.';
+  }
+
+  @override
+  String get salesAtOnceDone => 'Geliefert und berechnet.';
+
+  @override
+  String salesAtOnceInvoiceMissing(String why) {
+    return 'Auftrag und Lieferung stehen, die Rechnung fehlt. $why';
+  }
+
+  @override
+  String get salesAtOnceLater =>
+      'Ware ist für einen späteren Tag gewünscht: Bestätigen und liefern Sie den Auftrag von seiner Seite aus.';
+
+  @override
+  String salesAtOnceOfOrder(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines Positionen',
+      one: '$lines Position',
+    );
+    return 'Lieferung von $_temp0 heute ab $place, Rechnung $total';
+  }
+
+  @override
+  String salesAtOnceOfQuote(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines Positionen',
+      one: '$lines Position',
+    );
+    return 'Auftrag, Lieferung von $_temp0 heute ab $place, Rechnung $total';
+  }
+
+  @override
+  String salesAtOnceOrderMissing(String why) {
+    return 'Der Auftrag wurde nicht angelegt. $why';
+  }
+
+  @override
+  String salesAtOnceWithVat(String amount) {
+    return '$amount inkl. USt.';
+  }
+
+  @override
+  String get salesGoOnEditing => 'Weiter bearbeiten';
+
+  @override
+  String salesLinesStillToDeliver(String left, String ordered) {
+    return '$left von $ordered Positionen noch zu liefern';
+  }
+
+  @override
+  String salesNextStepByOthers(String step) {
+    return 'Nächster Schritt: „$step“. Das kann, wer Rechnungen ausstellen darf.';
+  }
+
+  @override
+  String salesRevisionInDraft(String revision) {
+    return 'Revision $revision im Entwurf';
+  }
+
+  @override
+  String salesRevisionTotal(String revision, String total) {
+    return 'Revision $revision: $total inkl. MwSt.';
+  }
+
+  @override
+  String salesRevisionTotalPlain(String revision, String total) {
+    return 'Revision $revision: $total';
+  }
+
+  @override
+  String salesStillToDeliver(String left, String ordered) {
+    return '$left von $ordered noch zu liefern';
+  }
 
   @override
   String get salesTaxWorksheetCsv => 'Sales-Tax-Arbeitsblatt (CSV)';
@@ -56556,6 +56858,27 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockMappingArticle => 'Artikelnummer';
 
   @override
+  String stockMappingAt(String item, String supplier) {
+    return '$item bei $supplier';
+  }
+
+  @override
+  String get stockMappingChangedMeanwhile =>
+      'Jemand anderes hat diesen Artikel inzwischen geändert. Nichts wurde überschrieben. Die Liste zeigt ihn, wie er jetzt ist.';
+
+  @override
+  String stockMappingDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days Tage',
+      one: '$days Tag',
+      zero: 'am selben Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get stockMappingDescription => 'Einkaufsbeschreibung';
 
   @override
@@ -56568,16 +56891,46 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockMappingMultiple => 'Bestellvielfaches';
 
   @override
+  String stockMappingNewFor(String item) {
+    return 'Neuer Lieferantenartikel für $item';
+  }
+
+  @override
+  String get stockMappingNoLongerUsed => 'Nicht mehr verwendet';
+
+  @override
   String get stockMappingNoVariant => 'Ohne Variante';
 
   @override
   String get stockMappingNone => 'Noch kein Lieferantenartikel zugeordnet.';
 
   @override
-  String get stockMappingPrice => 'Nettopreis je Einkaufseinheit';
+  String get stockMappingNoneInUse =>
+      'Kein Lieferantenartikel ist in Verwendung.';
+
+  @override
+  String get stockMappingOtherCurrency => 'Andere Währung';
+
+  @override
+  String stockMappingPrice(String unit) {
+    return 'Preis ohne MwSt. je $unit';
+  }
 
   @override
   String get stockMappingPriceCurrency => 'Währung des Preises';
+
+  @override
+  String stockMappingPriceOf(String price, String unit) {
+    return '$price je $unit';
+  }
+
+  @override
+  String get stockMappingStop => 'Diesen Artikel nicht mehr verwenden';
+
+  @override
+  String stockMappingStopped(String article) {
+    return '$article wird nicht mehr verwendet. Sein Preis wird nicht mehr vorgeschlagen.';
+  }
 
   @override
   String get stockMappingSupplier => 'Lieferant des Artikels';
@@ -56599,10 +56952,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Artikel hat eine eigene Einheit. Wählen Sie „Von der Artikelgruppe“, um der Gruppe wieder zu folgen.';
 
   @override
-  String get stockMappingVariant => 'Variante';
+  String get stockMappingUseAgain => 'Diesen Artikel wieder verwenden';
 
   @override
-  String get stockMappingsEdit => 'Lieferantenartikel';
+  String get stockMappingUseUnchanged => 'Nichts wurde geändert.';
+
+  @override
+  String stockMappingUsedAgain(String article) {
+    return '$article wird wieder verwendet.';
+  }
+
+  @override
+  String get stockMappingVariant => 'Variante';
 
   @override
   String stockMappingsTitle(String item) {
@@ -57198,6 +57559,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stockReasonPointTwice =>
       'Dieser Artikel hat an diesem Standort bereits einen Meldebestand.';
+
+  @override
+  String get stockReasonPreferredTwice =>
+      'Ein anderer Lieferantenartikel dieses Artikels ist der bevorzugte. Verwenden Sie zuerst diesen nicht mehr.';
 
   @override
   String get stockReasonPriceInvalid => 'Ein Preis ist null oder größer.';

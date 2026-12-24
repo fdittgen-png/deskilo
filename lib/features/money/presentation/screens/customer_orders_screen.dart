@@ -15,7 +15,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
-import '../../../../core/i18n/format_controller.dart' show appFormatOf;
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
@@ -34,6 +33,7 @@ import '../../../../core/ui/view_toggle.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/customer_quote.dart' show QuoteTotals;
+import '../../domain/order_next_step.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../orders/order_backlog_view.dart';
@@ -274,7 +274,7 @@ class _OrdersTable extends StatelessWidget {
     String customer(CustomerOrder o) => names[o.subjectId] ?? '';
     String day(DateTime? d) => d == null ? '' : quoteDate(context, d);
     String wanted(CustomerOrder o) => day(o.shown?.requestedOn);
-    String amount(CustomerOrder o) => switch (o.shown?.totals) {
+    String amount(CustomerOrder o) => switch (o.saidTotals) {
       final totals? => quoteAmount(context, totals),
       null when o.shown?.missing.isNotEmpty ?? false => l10n.draftTotalOpen,
       null => '',
@@ -288,7 +288,7 @@ class _OrdersTable extends StatelessWidget {
       onOpen: (o) => openRecord(context, Routes.moneyOrders, o.id),
       empty: EmptyState(key: const ValueKey('orders-empty'), icon: Icons.shopping_bag_outlined, title: l10n.ordersEmpty),
       chips: _chips(l10n),
-      amountOf: (o) => switch (o.shown?.totals) {
+      amountOf: (o) => switch (o.saidTotals) {
         final totals? => (currency: totals.currency, minor: totals.totalCents),
         null => null,
       },
@@ -323,7 +323,7 @@ class _OrdersTable extends StatelessWidget {
           label: l10n.invoicingColStatus,
           flex: 3,
           sortKey: (o) => o.status.index,
-          cell: (_, o) => Align(alignment: AlignmentDirectional.centerStart, child: orderStatusChip(l10n, o, format: appFormatOf(context))),
+          cell: (_, o) => Align(alignment: AlignmentDirectional.centerStart, child: orderRowChip(context, o, deliveriesOn: deliveriesOn)),
         ),
         if (deliveriesOn) _deliveryColumn(l10n),
         // whether the order's invoice was paid, read from the invoice; empty before there is one
@@ -360,7 +360,7 @@ class _OrdersTable extends StatelessWidget {
           label: l10n.invoiceRegisterTotal,
           numeric: true,
           flex: 3,
-          sortKey: (o) => o.shown?.totals?.totalCents ?? 0,
+          sortKey: (o) => o.saidTotals?.totalCents ?? 0,
           cell: (_, o) => Text(amount(o)),
         ),
       ],
@@ -372,31 +372,32 @@ class _OrdersTable extends StatelessWidget {
           ?o.reference,
           if (customer(o).isNotEmpty) customer(o),
         ];
-        final status = orderStatusChip(l10n, o, format: appFormatOf(context));
+        final status = orderRowChip(context, o, deliveriesOn: deliveriesOn);
         // How much came of a closed order takes a line of its own; every other state stands beside the amount.
-        final closed = o.closed != null;
+        // where an order stands takes a line of its own; a stored state fits beside the name
+        final standing = o.closed != null || orderStandingText(context, o, deliveriesOn: deliveriesOn) != null;
         return ListTile(
           key: ValueKey('order-row-${o.id}'),
           title: Text(head.isEmpty ? l10n.orderDocName : head.join(' · ')),
-          subtitle: _cardFacts(context, o, wanted(o), closed ? status : null),
+          subtitle: _cardFacts(context, o, wanted(o), standing ? status : null),
           trailing: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.end,
-            children: [if (amount(o).isNotEmpty) Text(amount(o)), if (!closed) status],
+            children: [if (amount(o).isNotEmpty) Text(amount(o)), if (!standing) status],
           ),
         );
       },
     );
   }
 
-  /// Under the name of a card: the day it is wanted by, how much came of a [closed] order or else what is delivered,
-  /// and how it is paid; null when there is nothing to say.
-  Widget? _cardFacts(BuildContext context, CustomerOrder o, String wanted, StatusChip? closed) {
+  /// Under the name of a card: the day it is wanted by and where the order stands ([standing] says its delivery and its
+  /// invoice at once), else what is delivered and how it is paid; null when there is nothing to say.
+  Widget? _cardFacts(BuildContext context, CustomerOrder o, String wanted, StatusChip? standing) {
     final l10n = context.l10n;
     final facts = [
       if (wanted.isNotEmpty) Text(l10n.orderWantedBy(wanted)),
-      ?closed ?? (deliveriesOn ? orderDeliveryChip(l10n, o.delivery) : null),
-      ?orderPaymentChip(context, o),
+      ?standing ?? (deliveriesOn ? orderDeliveryChip(l10n, o.delivery) : null),
+      if (standing == null || o.amendment != null) ?orderPaymentChip(context, o),
     ];
     return facts.isEmpty
         ? null

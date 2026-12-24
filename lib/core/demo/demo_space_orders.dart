@@ -124,6 +124,7 @@ Future<void> seedDemoOrderDelivery(
     ..orderLines = orders.linesInForce
     ..orderDelivery = orders.deliveryOf
     ..destinations = orders.destinationsOf
+    ..onDelivered = orders.noteDelivered
     ..onTracked = orders.noteTracked;
   orders.deliveredOf = port.takenOf;
   if (key != DemoSpaceKey.home) return;

@@ -430,16 +430,9 @@ void main() {
     expect(_inBar('quote-record-answer'), findsOneWidget);
     expect(find.byKey(const ValueKey('quote-amend')), findsNothing);
     await _more(tester, 'quote-amend');
-    // the amendment is another revision, a draft with no amounts of its own
+    // the amendment is another revision, a draft, opened in the editor
     expect(setup.quotes.calls, contains('amend'));
-    expect(find.byKey(const ValueKey('quote-amounts-on-send')), findsOneWidget);
-    expect(find.byKey(const ValueKey('quote-revision-2')), findsOneWidget);
-    expect(_inBar('quote-send'), findsOneWidget);
-    // #4795 -- at the desk the main action is the bar's; editing the draft is the first line of More
-    expect(_inBar('quote-edit'), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('quote-more')));
-    await _settle(tester);
-    expect(find.byKey(const ValueKey('quote-edit')), findsOneWidget);
+    expect(find.text('edit-quote-1'), findsOneWidget);
   });
 
   testWidgets('a sent quote is cancelled by the issuer; a refusal is said and '

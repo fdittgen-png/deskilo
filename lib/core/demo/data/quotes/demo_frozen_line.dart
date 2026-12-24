@@ -25,6 +25,8 @@ Map<String, Object?> demoFrozenLine(
     'kind': 'service',
     'label': l.description,
     'supply': l.supply,
+    // the item it sells, beside the commercial facts as the server keeps it
+    if (l.itemId != null) 'stock': {'item_id': l.itemId, 'variant_id': ?l.variantId},
     'quantity': 1,
     'vat_percent': percent,
     'amount_cents': net + tax,

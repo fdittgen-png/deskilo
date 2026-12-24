@@ -33263,6 +33263,24 @@ abstract class AppLocalizations {
   /// **'Deliver goods'**
   String get goodsDeliverSheetTitle;
 
+  /// the first line of the delivery sheet: the delivery is made today; the place the goods leave from is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get goodsDeliverToday;
+
+  /// the first line of the delivery sheet: the delivery is made today and the goods leave from this place
+  ///
+  /// In en, this message translates to:
+  /// **'Today · from {place}'**
+  String goodsDeliverTodayFrom(String place);
+
+  /// the title of a document's goods once nothing of them is left to deliver
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get goodsDeliveredTitle;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
@@ -53678,6 +53696,12 @@ abstract class AppLocalizations {
   /// **'Confirm the order'**
   String get orderConfirm;
 
+  /// button: confirms the amended order
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm revision {revision}'**
+  String orderConfirmRevision(String revision);
+
   /// the label of the e-mail of a person typed as the order's contact
   ///
   /// In en, this message translates to:
@@ -53767,6 +53791,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Currency: {currency}'**
   String orderCurrencyLine(String currency);
+
+  /// button of an order: opens the delivery; how much is left of how much
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver · {left} of {ordered} left'**
+  String orderDeliverLeft(String left, String ordered);
+
+  /// button of an order whose goods lie in different units: how many lines are left of how many
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver · {left} of {ordered} lines left'**
+  String orderDeliverLinesLeft(String left, String ordered);
 
   /// the column of the order list that says how much of the goods left
   ///
@@ -54319,6 +54355,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This draft changed since you opened it. Open it again to see the current one.'**
   String get orderStale;
+
+  /// where an order stands: all its goods left
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get orderStandAllDelivered;
+
+  /// where an order stands: pieces delivered of pieces ordered
+  ///
+  /// In en, this message translates to:
+  /// **'{delivered} of {ordered} delivered'**
+  String orderStandDelivered(String delivered, String ordered);
+
+  /// where an order stands: all delivered and its invoice paid
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get orderStandDone;
+
+  /// where an order stands when its goods lie in different units: lines delivered of lines ordered
+  ///
+  /// In en, this message translates to:
+  /// **'{delivered} of {ordered} lines delivered'**
+  String orderStandLinesDelivered(String delivered, String ordered);
+
+  /// where an order stands, after its delivery: 12 of 20 delivered · not invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'not invoiced'**
+  String get orderStandNotInvoiced;
+
+  /// where an order of services stands
+  ///
+  /// In en, this message translates to:
+  /// **'Not invoiced'**
+  String get orderStandNotInvoicedAlone;
+
+  /// where an order stands: the number of its invoice and what is still open on it; number is the invoice's reference, amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{number}, {amount} to pay'**
+  String orderStandToPay(String number, String amount);
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -63785,6 +63863,12 @@ abstract class AppLocalizations {
   /// **'Recorded by you, as the issuer: {source}, on {date}. It is your record of the answer, not the customer\'s signature.'**
   String quoteDecisionByIssuer(String date, String source);
 
+  /// under the customer's answer to a quote: the reference or note typed with it
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {note}'**
+  String quoteDecisionNote(String note);
+
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
   /// In en, this message translates to:
@@ -64000,6 +64084,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send'**
   String get quoteSend;
+
+  /// button: sends the amended quote to the customer
+  ///
+  /// In en, this message translates to:
+  /// **'Send revision {revision}'**
+  String quoteSendRevision(String revision);
 
   /// #4817 under the send question: the lines that will go out follow
   ///
@@ -64888,6 +64978,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This version of the app cannot tell what would be done. It cannot be chosen here.'**
   String get recordDisposalWillOther;
+
+  /// This hold was already in place. Nothing was added.
+  ///
+  /// In en, this message translates to:
+  /// **'This hold was already in place. Nothing was added.'**
+  String get recordHoldInPlace;
+
+  /// The answer did not come. Send it again: it counts only once.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not come. Send it again: it counts only once.'**
+  String get recordHoldNotReached;
+
+  /// All client records of the business
+  ///
+  /// In en, this message translates to:
+  /// **'All client records of the business'**
+  String get recordHoldOnBusiness;
+
+  /// Something this app does not know yet
+  ///
+  /// In en, this message translates to:
+  /// **'Something this app does not know yet'**
+  String get recordHoldOnOther;
+
+  /// Place a hold
+  ///
+  /// In en, this message translates to:
+  /// **'Place a hold'**
+  String get recordHoldPlace;
+
+  /// Place a hold on all records
+  ///
+  /// In en, this message translates to:
+  /// **'Place a hold on all records'**
+  String get recordHoldPlaceBusiness;
+
+  /// While this hold stands, nothing of any client is disposed of, whatever is due.
+  ///
+  /// In en, this message translates to:
+  /// **'While this hold stands, nothing of any client is disposed of, whatever is due.'**
+  String get recordHoldPlaceBusinessSays;
+
+  /// This record is not disposed of while the hold stands.
+  ///
+  /// In en, this message translates to:
+  /// **'This record is not disposed of while the hold stands.'**
+  String get recordHoldPlaceSays;
+
+  /// Placed by {name} on {day}
+  ///
+  /// In en, this message translates to:
+  /// **'Placed by {name} on {day}'**
+  String recordHoldPlacedBy(String name, String day);
+
+  /// Placed on {day} by somebody whose name is no longer known
+  ///
+  /// In en, this message translates to:
+  /// **'Placed on {day} by somebody whose name is no longer known'**
+  String recordHoldPlacedByNobody(String day);
+
+  /// There is nothing left to hold: the record was disposed of in the meantime.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing left to hold: the record was disposed of in the meantime.'**
+  String get recordHoldRecordGone;
+
+  /// Release the hold
+  ///
+  /// In en, this message translates to:
+  /// **'Release the hold'**
+  String get recordHoldRelease;
+
+  /// The release disposes of nothing. A record that is due and that no hold keeps can then be chosen for disposal.
+  ///
+  /// In en, this message translates to:
+  /// **'The release disposes of nothing. A record that is due and that no hold keeps can then be chosen for disposal.'**
+  String get recordHoldReleaseSays;
+
+  /// This hold was released already.
+  ///
+  /// In en, this message translates to:
+  /// **'This hold was released already.'**
+  String get recordHoldReleased;
+
+  /// Why it is kept
+  ///
+  /// In en, this message translates to:
+  /// **'Why it is kept'**
+  String get recordHoldWhy;
+
+  /// No hold keeps this record any more.
+  ///
+  /// In en, this message translates to:
+  /// **'No hold keeps this record any more.'**
+  String get recordHoldWhyGone;
+
+  /// What keeps this record
+  ///
+  /// In en, this message translates to:
+  /// **'What keeps this record'**
+  String get recordHoldWhyTitle;
+
+  /// A hold keeps a client record from being disposed of until somebody releases it. Whoever administers the client records sees the holds.
+  ///
+  /// In en, this message translates to:
+  /// **'A hold keeps a client record from being disposed of until somebody releases it. Whoever administers the client records sees the holds.'**
+  String get recordHoldsIntro;
+
+  /// Show more holds
+  ///
+  /// In en, this message translates to:
+  /// **'Show more holds'**
+  String get recordHoldsMore;
+
+  /// No hold is in place.
+  ///
+  /// In en, this message translates to:
+  /// **'No hold is in place.'**
+  String get recordHoldsNone;
+
+  /// Holds and the naming of a policy are not offered here: the server of the business has to be updated first.
+  ///
+  /// In en, this message translates to:
+  /// **'Holds and the naming of a policy are not offered here: the server of the business has to be updated first.'**
+  String get recordHoldsOldServer;
+
+  /// Holds in place
+  ///
+  /// In en, this message translates to:
+  /// **'Holds in place'**
+  String get recordHoldsTitle;
+
+  /// Somebody changed this record in the meantime, so no policy was named. The page now shows it as it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody changed this record in the meantime, so no policy was named. The page now shows it as it is.'**
+  String get recordPolicyChanged;
+
+  /// At the end it is made anonymous
+  ///
+  /// In en, this message translates to:
+  /// **'At the end it is made anonymous'**
+  String get recordPolicyEndAnonymise;
+
+  /// At the end it is archived
+  ///
+  /// In en, this message translates to:
+  /// **'At the end it is archived'**
+  String get recordPolicyEndArchive;
+
+  /// At the end it is erased
+  ///
+  /// In en, this message translates to:
+  /// **'At the end it is erased'**
+  String get recordPolicyEndErase;
+
+  /// This record goes with the erased membership of its client: no policy is named for it.
+  ///
+  /// In en, this message translates to:
+  /// **'This record goes with the erased membership of its client: no policy is named for it.'**
+  String get recordPolicyErasing;
+
+  /// How long a policy keeps a record
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, one{Keeps a record for {months} month} other{Keeps a record for {months} months}}'**
+  String recordPolicyMonths(int months);
+
+  /// Name a policy
+  ///
+  /// In en, this message translates to:
+  /// **'Name a policy'**
+  String get recordPolicyName;
+
+  /// Choose a policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a policy.'**
+  String get recordPolicyNeeded;
+
+  /// No policy in force keeps records of this kind.
+  ///
+  /// In en, this message translates to:
+  /// **'No policy in force keeps records of this kind.'**
+  String get recordPolicyNone;
+
+  /// Open the retention policies
+  ///
+  /// In en, this message translates to:
+  /// **'Open the retention policies'**
+  String get recordPolicyNoneOpen;
+
+  /// Whoever may change the settings of the business sets the retention policies.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever may change the settings of the business sets the retention policies.'**
+  String get recordPolicyNoneWho;
+
+  /// This policy no longer keeps records of this kind. Choose another one.
+  ///
+  /// In en, this message translates to:
+  /// **'This policy no longer keeps records of this kind. Choose another one.'**
+  String get recordPolicyRefused;
+
+  /// Naming a policy disposes of nothing. From then on the policy says when the record is due.
+  ///
+  /// In en, this message translates to:
+  /// **'Naming a policy disposes of nothing. From then on the policy says when the record is due.'**
+  String get recordPolicySays;
 
   /// #3627 payments table column: the day the payment was matched to its invoice
   ///
@@ -71608,6 +71908,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAT code (T1 / T0 / T9)'**
   String get sageTaxCode;
+
+  /// the line of an order being amended: its next revision is a draft, the confirmed one before still holds
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {draft} · draft, not confirmed. Revision {current} is in force.'**
+  String salesAmendedOrder(String draft, String current);
+
+  /// the line of a quote being amended: its next revision is a draft, the customer still holds the one before
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {draft} · draft, not sent. The customer has revision {current}.'**
+  String salesAmendedQuote(String draft, String current);
+
+  /// button and title of the sheet that makes everything still missing of order, delivery and invoice in one go
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver all and invoice'**
+  String get salesAtOnce;
+
+  /// the sheet that makes order, delivery and invoice in one go stopped: the order is a draft; why is the server's reason, a whole sentence
+  ///
+  /// In en, this message translates to:
+  /// **'The order is made, but not confirmed. {why}'**
+  String salesAtOnceConfirmMissing(String why);
+
+  /// the sheet that makes order, delivery and invoice in one go stopped: no delivery; why is the server's reason, a whole sentence
+  ///
+  /// In en, this message translates to:
+  /// **'The order is confirmed, the delivery is missing. {why}'**
+  String salesAtOnceDeliveryMissing(String why);
+
+  /// leaves the sheet of the one press for the single steps beside it
+  ///
+  /// In en, this message translates to:
+  /// **'Something is different'**
+  String get salesAtOnceDifferent;
+
+  /// opens the check of the invoice when its total is not the one the one press said
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice would come to {now}, not to {said} as said before. The order and the delivery stand, nothing is invoiced yet: check the invoice before you issue it.'**
+  String salesAtOnceDiffers(String now, String said);
+
+  /// said once order, delivery and invoice stand
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered and invoiced.'**
+  String get salesAtOnceDone;
+
+  /// the sheet that makes order, delivery and invoice in one go stopped: no invoice; why is the server's reason, a whole sentence
+  ///
+  /// In en, this message translates to:
+  /// **'The order and the delivery stand, the invoice is missing. {why}'**
+  String salesAtOnceInvoiceMissing(String why);
+
+  /// the sheet that makes order, delivery and invoice in one go stopped: goods of the order just made are wanted later than today
+  ///
+  /// In en, this message translates to:
+  /// **'Goods are wanted on a later day: confirm and deliver the order from its page.'**
+  String get salesAtOnceLater;
+
+  /// what the one press makes of a confirmed order
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery of {lines, plural, one{{lines} line} other{{lines} lines}} today from {place}, invoice {total}'**
+  String salesAtOnceOfOrder(int lines, String place, String total);
+
+  /// what the one press makes of an accepted quote
+  ///
+  /// In en, this message translates to:
+  /// **'Order, delivery of {lines, plural, one{{lines} line} other{{lines} lines}} today from {place}, invoice {total}'**
+  String salesAtOnceOfQuote(int lines, String place, String total);
+
+  /// the sheet that makes order, delivery and invoice in one go stopped: no order; why is the server's reason, a whole sentence
+  ///
+  /// In en, this message translates to:
+  /// **'The order was not made. {why}'**
+  String salesAtOnceOrderMissing(String why);
+
+  /// an invoice total that holds VAT; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} incl. VAT'**
+  String salesAtOnceWithVat(String amount);
+
+  /// button: opens the editor on the draft of an amended quote or order
+  ///
+  /// In en, this message translates to:
+  /// **'Go on editing'**
+  String get salesGoOnEditing;
+
+  /// the check of an invoice made from a quote or an order, its goods in different units: how many of the lines have not left yet
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {ordered} lines still to deliver'**
+  String salesLinesStillToDeliver(String left, String ordered);
+
+  /// told on a quote or an order to a person without the right to issue invoices; step is the words of the button, e.g. Create the order
+  ///
+  /// In en, this message translates to:
+  /// **'Next step: “{step}”. Someone who may issue invoices can do it.'**
+  String salesNextStepByOthers(String step);
+
+  /// the state of a quote or an order in its list while its next revision is a draft
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {revision} in draft'**
+  String salesRevisionInDraft(String revision);
+
+  /// the total of the revision the customer has, while the next one is a draft
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {revision}: {total} incl. VAT'**
+  String salesRevisionTotal(String revision, String total);
+
+  /// the total of the revision the customer has, while the next one is a draft, on a document with no VAT in it
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {revision}: {total}'**
+  String salesRevisionTotalPlain(String revision, String total);
+
+  /// the check of an invoice made from a quote or an order: how much of its goods has not left yet
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {ordered} still to deliver'**
+  String salesStillToDeliver(String left, String ordered);
 
   /// #2362 sales tax: salesTaxWorksheetCsv
   ///
@@ -86595,6 +87021,24 @@ abstract class AppLocalizations {
   /// **'Article reference'**
   String get stockMappingArticle;
 
+  /// the title of the form of one supplier article: the item and who sells it
+  ///
+  /// In en, this message translates to:
+  /// **'{item} at {supplier}'**
+  String stockMappingAt(String item, String supplier);
+
+  /// said when somebody else changed a supplier article before it was stopped, used again or saved
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else has changed this article in the meantime. Nothing was overwritten. The list shows it as it is now.'**
+  String get stockMappingChangedMeanwhile;
+
+  /// the days a supplier takes for an article, in the list
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{same day} one{{days} day} other{{days} days}}'**
+  String stockMappingDays(int days);
+
   /// #4521 supplier item purchasing terms: stockMappingDescription
   ///
   /// In en, this message translates to:
@@ -86619,6 +87063,18 @@ abstract class AppLocalizations {
   /// **'Order multiple'**
   String get stockMappingMultiple;
 
+  /// the title of the form of a new supplier article before its supplier is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'New supplier article for {item}'**
+  String stockMappingNewFor(String item);
+
+  /// the heading over the supplier articles that were stopped
+  ///
+  /// In en, this message translates to:
+  /// **'No longer used'**
+  String get stockMappingNoLongerUsed;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
@@ -86631,17 +87087,47 @@ abstract class AppLocalizations {
   /// **'No supplier article is mapped yet.'**
   String get stockMappingNone;
 
-  /// #4521 supplier item purchasing terms: stockMappingPrice
+  /// said where every supplier article of an item was stopped
   ///
   /// In en, this message translates to:
-  /// **'Net price per purchase unit'**
-  String get stockMappingPrice;
+  /// **'No supplier article is in use.'**
+  String get stockMappingNoneInUse;
+
+  /// the small button under the price of a supplier article that opens the choice of another currency
+  ///
+  /// In en, this message translates to:
+  /// **'Other currency'**
+  String get stockMappingOtherCurrency;
+
+  /// the price of a supplier article, before VAT, for one of the unit it is bought in
+  ///
+  /// In en, this message translates to:
+  /// **'Price before VAT per {unit}'**
+  String stockMappingPrice(String unit);
 
   /// #4521 supplier item purchasing terms: stockMappingPriceCurrency
   ///
   /// In en, this message translates to:
   /// **'Currency of the price'**
   String get stockMappingPriceCurrency;
+
+  /// the price of a supplier article in the list, before VAT, for one of the unit it is bought in: €215.00 per piece
+  ///
+  /// In en, this message translates to:
+  /// **'{price} per {unit}'**
+  String stockMappingPriceOf(String price, String unit);
+
+  /// the button under a supplier article that is not to be bought any more
+  ///
+  /// In en, this message translates to:
+  /// **'Stop using this article'**
+  String get stockMappingStop;
+
+  /// said after a supplier article was stopped, beside Undo
+  ///
+  /// In en, this message translates to:
+  /// **'{article} is no longer used. Its price is not proposed any more.'**
+  String stockMappingStopped(String article);
 
   /// #4169 the stock editors: a label or message
   ///
@@ -86673,17 +87159,29 @@ abstract class AppLocalizations {
   /// **'This article has a unit of its own. Choose \"From the item\'s group\" to follow the group again.'**
   String get stockMappingUnitOwnHelp;
 
+  /// the button under a stopped supplier article that puts it back in use
+  ///
+  /// In en, this message translates to:
+  /// **'Use this article again'**
+  String get stockMappingUseAgain;
+
+  /// what did not happen when a supplier article could not be stopped or used again
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed.'**
+  String get stockMappingUseUnchanged;
+
+  /// said after a stopped supplier article was put back in use
+  ///
+  /// In en, this message translates to:
+  /// **'{article} is used again.'**
+  String stockMappingUsedAgain(String article);
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Variant'**
   String get stockMappingVariant;
-
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
-  /// **'Supplier articles'**
-  String get stockMappingsEdit;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -87590,6 +88088,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This item already has a reorder point at this site.'**
   String get stockReasonPointTwice;
+
+  /// the server refused a supplier article because another one of the item is the preferred one
+  ///
+  /// In en, this message translates to:
+  /// **'Another supplier article of this item is the preferred one. Stop using that one first.'**
+  String get stockReasonPreferredTwice;
 
   /// #4169 the stock editors: a text under a field the server refused
   ///

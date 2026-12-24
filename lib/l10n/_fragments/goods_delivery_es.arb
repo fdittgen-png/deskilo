@@ -141,5 +141,8 @@
   "deliveryNoteLeftLabel": "Por entregar",
   "@deliveryNoteLeftLabel": {
     "description": "#4561 the delivery note"
-  }
+  },
+  "goodsDeliveredTitle": "Entregado",
+  "goodsDeliverToday": "Hoy",
+  "goodsDeliverTodayFrom": "Hoy · desde {place}"
 }
