@@ -11,7 +11,7 @@
 //     never "verified"), Skip (skipped, never done), Back, Show me, the
 //     accessible list of all steps, Stop; Resume while paused;
 //   * a ring around the control the step points at, found by the same
-//     key the recorder names it with (control_watch.dart) on the route on
+//     key the recorder names it with (ControlWatch) on the route on
 //     top. The ring never takes a tap: the app stays fully usable, there
 //     is no focus trap and nothing is entered for the person. When the
 //     control is not on screen the pane says so instead of guessing.
@@ -37,9 +37,9 @@ import '../../domain/action_registry.dart';
 import '../../domain/page_catalogue.dart';
 import '../../guide/app_guides.dart';
 import '../../guide/guide_session.dart';
+import '../ui_capture/ui_key_names.dart' show uiControlNames;
 import '../ui_label_words.dart' show uiLabelsReadyProvider;
 import 'app_guide_words.dart';
-import 'control_watch.dart';
 import 'guide_page.dart';
 
 /// The layer above the navigator that shows the running guide.
@@ -57,6 +57,7 @@ class GuideHostLayer extends ConsumerStatefulWidget {
 class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
   /// Follows the control of the step and says when it is not to be found.
   late final ControlWatch _watch = ControlWatch(
+    names: uiControlNames,
     layerOf: () => context.findRenderObject(),
     isHere: _isOnPage,
     isAwaited: () => _revealTimer != null,

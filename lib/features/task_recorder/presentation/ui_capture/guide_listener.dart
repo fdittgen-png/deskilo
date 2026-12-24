@@ -7,6 +7,7 @@
 // change, a field by what it holds when the person goes on. Reads only.
 import 'dart:async';
 
+import 'package:deskilo_task_guide_ui/ui_tree.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -17,7 +18,6 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../domain/action_registry.dart';
 import '../toggle_capture.dart';
 import 'ui_key_names.dart';
-import 'ui_tree.dart';
 
 /// Tells the running guide, if there is one, which control was used and
 /// which field was filled in.

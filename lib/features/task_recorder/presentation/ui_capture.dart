@@ -25,6 +25,7 @@
 // understands, and writes nothing anywhere.
 import 'dart:async';
 
+import 'package:deskilo_task_guide_ui/ui_tree.dart';
 import 'package:deskilo_task_recording/step_values.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -42,7 +43,6 @@ import 'toggle_capture.dart';
 import 'ui_capture/guide_listener.dart';
 import 'ui_capture/typed_text.dart';
 import 'ui_capture/ui_key_names.dart';
-import 'ui_capture/ui_tree.dart';
 import 'ui_label_words.dart';
 export 'ui_capture_observer.dart' show RecorderWindowObserver;
 
@@ -132,9 +132,6 @@ class UiCapture with TaskListener {
 
   /// A key as the recorder may name it: listed, its pattern, or a gap.
   static String nameOfKey(String? key) => nameOfUiKey(key);
-
-  /// #1867 — the one mounted control the recorder would name [target], on the route on top; null otherwise.
-  static Element? findControl(String target) => controlNamed(target);
 
   // ── taps ────────────────────────────────────────────────────────────
 
