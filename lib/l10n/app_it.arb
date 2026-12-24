@@ -19673,6 +19673,38 @@
   "orderStatusConfirmed": "Confermato",
   "orderStatusInvoiced": "Fatturato",
   "orderStatusOpen": "Aperto",
+  "orderSupplyAgainstEarlier": "{price}, {count, plural, one{{count} giorno} other{{count} giorni}} prima",
+  "orderSupplyAgainstLater": "{price}, {count, plural, one{{count} giorno} other{{count} giorni}} dopo",
+  "orderSupplyAgainstSameDay": "{price}, nello stesso giorno",
+  "orderSupplyArrivalUnknown": "Arrivo sconosciuto",
+  "orderSupplyArrives": "Arriva il {day}",
+  "orderSupplyArrivesEarly": "Arriva il {day}, {count, plural, one{{count} giorno} other{{count} giorni}} prima del giorno desiderato",
+  "orderSupplyArrivesLate": "Arriva il {day}, con {count, plural, one{{count} giorno} other{{count} giorni}} di ritardo",
+  "orderSupplyArrivesOnTime": "Arriva il {day}, nel giorno desiderato",
+  "orderSupplyBuys": "{quantity} per {total}",
+  "orderSupplyBuysUnpriced": "{quantity}, nessun prezzo registrato",
+  "orderSupplyDraftsCreated": "{count, plural, one{Bozza d’ordine {numbers} creata. Non è stato ordinato né inviato nulla.} other{Bozze d’ordine {numbers} create. Non è stato ordinato né inviato nulla.}}",
+  "orderSupplyInDrafts": "{count, plural, one{{quantity} è già in una bozza d’ordine.} other{{quantity} sono già in una bozza d’ordine.}}",
+  "orderSupplyLess": "{amount} in meno",
+  "orderSupplyMake": "{count, plural, one{Crea bozza d’ordine} other{Crea {count} bozze d’ordine}}",
+  "orderSupplyMore": "{amount} in più",
+  "orderSupplyNeeded": "Mancano ancora {needed} su {left}",
+  "orderSupplyNeededStock": "Mancano ancora {needed} su {left}: {stock} a magazzino",
+  "orderSupplyNeededStockWay": "Mancano ancora {needed} su {left}: {stock} a magazzino, {count, plural, one{{way} in arrivo} other{{way} in arrivo}}",
+  "orderSupplyNeededStockWayDay": "Mancano ancora {needed} su {left}: {stock} a magazzino, {count, plural, one{{way} in arrivo} other{{way} in arrivo}}, i primi il {day}",
+  "orderSupplyNeededWay": "Mancano ancora {needed} su {left}: {count, plural, one{{way} in arrivo} other{{way} in arrivo}}",
+  "orderSupplyNeededWayDay": "Mancano ancora {needed} su {left}: {count, plural, one{{way} in arrivo} other{{way} in arrivo}}, i primi il {day}",
+  "orderSupplyNoItem": "Per questa riga non è ancora stato scelto un articolo, quindi non si può calcolare che cosa manca.",
+  "orderSupplyNoSupplier": "Per questo articolo non è registrato alcun fornitore.",
+  "orderSupplyNotMade": "Non è stata creata alcuna bozza d’ordine per {supplier}: {why}",
+  "orderSupplyNotRead": "Non è stato possibile leggere che cosa manca ancora.",
+  "orderSupplyNoticeWith": "{created} {unpriced}.",
+  "orderSupplyOpenDraft": "Apri la bozza",
+  "orderSupplyOpenItem": "Apri l’articolo",
+  "orderSupplyOpenOrders": "Apri gli ordini ai fornitori",
+  "orderSupplySamePrice": "Stesso prezzo",
+  "orderSupplyTitle": "Ancora necessario",
+  "orderSupplyUnread": "La giacenza di questo articolo è contata in un’altra unità, quindi non si può calcolare che cosa manca.",
   "orderTypeAll": "Tutti i tipi",
   "orderTypeFactProject": "il progetto",
   "orderTypeFactReturns": "l'ordine reso",
@@ -26411,6 +26443,14 @@
   "searchActionInvite": "Invita un membro",
   "searchActionNewPurchase": "Nuovo acquisto",
   "searchFieldName": "Cerca ({shortcut})",
+  "searchFunctionOff": "non attiva",
+  "@searchFunctionOff": {
+    "description": "a found function: it is switched off"
+  },
+  "searchFunctionOn": "attiva",
+  "@searchFunctionOn": {
+    "description": "a found function: it is switched on"
+  },
   "searchHint": "Una pagina, un'azione, un membro, una fattura…",
   "searchKindAction": "Azione",
   "searchKindBookingToday": "Prenotazione di oggi",
@@ -26420,7 +26460,113 @@
   "searchNothing": "Nessun risultato per «{query}».",
   "searchRecent": "Recenti",
   "searchRecordUnreadable": "Questa scheda non si può aprire: non esiste o non può leggerla.",
+  "searchRecordWhere": "{kind} · {who}",
+  "@searchRecordWhere": {
+    "description": "a found record: what it is, then the customer or the supplier it is for (Quote · Atelier Lumi)",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSettingSaved": "Salvato: {what}",
+  "@searchSettingSaved": {
+    "description": "a value changed from the search was saved: its name and new value",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSettingWhere": "{value} · {group}",
+  "@searchSettingWhere": {
+    "description": "a found setting: its value, then its group",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
   "searchTextClear": "Cancella il testo",
+  "searchWordsFunctionAccountingBook": "commercialista, libro mastro",
+  "searchWordsFunctionAccountingExportProfiles": "contabilità, fec",
+  "searchWordsFunctionBadgeSignIn": "tessera, chiave, entrare",
+  "searchWordsFunctionBankImport": "riconciliazione, conto bancario, bonifico",
+  "searchWordsFunctionBillingCustomers": "rubrica, anagrafica, indirizzario",
+  "searchWordsFunctionCalendarFileExport": "ical, outlook, google calendar",
+  "searchWordsFunctionCounterReceipts": "negozio, vendere, registratore di cassa",
+  "searchWordsFunctionCounterTillSessions": "chiudere la cassa, contare la cassa, fine giornata",
+  "searchWordsFunctionCustomRoles": "diritti, chi può",
+  "searchWordsFunctionCustomerQuotes": "stima, proposta",
+  "searchWordsFunctionDocuments": "file, contratti, cartella",
+  "searchWordsFunctionDunning": "scaduto, non pagato, insoluto",
+  "searchWordsFunctionEmployees": "personale, stipendio, salario, contratto di lavoro",
+  "searchWordsFunctionInvoiceCreditNotes": "rimborso, rimborsare, annullare una fattura, storno",
+  "searchWordsFunctionMemberDataExport": "eliminare i miei dati, eliminare account",
+  "searchWordsFunctionMultiSite": "filiale, succursale, secondo negozio",
+  "searchWordsFunctionNfcBadges": "chiave, accesso",
+  "searchWordsFunctionOnlinePayments": "carta di credito, stripe, mollie",
+  "searchWordsFunctionParking": "auto, macchina, garage",
+  "searchWordsFunctionPaymentReminders": "scaduto, non pagato, insoluto",
+  "searchWordsFunctionPromotions": "saldi, offerta speciale, sconto",
+  "searchWordsFunctionPublicHolidays": "festa, ponte, natale, chiuso",
+  "searchWordsFunctionPurchaseOrders": "comprare, acquisto, riordinare",
+  "searchWordsFunctionRoleManagement": "diritti, permessi, chi può",
+  "searchWordsFunctionSalesOrders": "ordinazione, prenotare merce",
+  "searchWordsFunctionSessionAppointments": "consulenza, trattamento, visita",
+  "searchWordsFunctionSessionPasses": "tessera, dieci lezioni, crediti, pacchetto",
+  "searchWordsFunctionSessionRoomHire": "affittare una sala, affitto, studio",
+  "searchWordsFunctionSessions": "orario, yoga, palestra",
+  "searchWordsFunctionSpaceRental": "affittare una sala, affittare, noleggiare",
+  "searchWordsFunctionStockManagement": "inventario, giacenza, prodotti",
+  "searchWordsFunctionStockReorder": "scorta minima, esaurito, rifornire",
+  "searchWordsFunctionSubscriptionInvoices": "ricorrente, ogni mese, mensile",
+  "searchWordsFunctionSupplyExpenses": "scontrino, ricevuta, rimborso",
+  "searchWordsFunctionWorkingHours": "orari di apertura, aperto, chiuso",
+  "searchWordsFunctionWorkspaceBranding": "logo, aspetto, grafica",
+  "searchWordsSettingBookingCheckInLeewayMinutes": "arrivare prima, in anticipo, arrivo",
+  "searchWordsSettingCalendarHours": "orari di apertura, orario, inizio giornata",
+  "searchWordsSettingCalendarWeekdays": "fine settimana, weekend, sabato, domenica",
+  "searchWordsSettingClientRecordsAccessWindowMonths": "note, salute, cartella, paziente",
+  "searchWordsSettingCounterBlindCount": "chiudere la cassa, fondo cassa, fine giornata",
+  "searchWordsSettingCounterCustomerlessSales": "cliente di passaggio, anonimo, vendita al banco",
+  "searchWordsSettingCounterFiscalYearStartMonth": "anno fiscale, anno contabile",
+  "searchWordsSettingCounterMaxDiscountPercent": "riduzione, ribasso, registratore di cassa",
+  "searchWordsSettingCounterPaidOutLimitMinor": "piccola cassa, uscita di cassa, contanti",
+  "searchWordsSettingDunningFirstAfterDays": "scaduto, non pagato, insoluto, in ritardo",
+  "searchWordsSettingLocaleDefaultCurrency": "euro, franco svizzero, sterlina, dollaro",
+  "searchWordsSettingMenuMemberFirstActivity": "pagina iniziale, home, prima pagina",
+  "searchWordsSettingMenuStaffFirstActivity": "pagina iniziale, home, prima pagina",
+  "searchWordsSettingPurchaseItemCostMethod": "costo medio, guadagno, utile",
+  "searchWordsSettingPurchasePaymentCheckerFromUnits": "doppia firma, approvare un pagamento, pagare un fornitore, bonifico",
+  "searchWordsSettingPurchaseSingleApprovalBelowUnits": "firma, firmare",
+  "searchWordsSettingQuotesDefaultValidityDays": "offerta, valido fino, scadenza",
+  "searchWordsSettingQuotesMaxValidityDays": "valido fino, scadenza",
+  "searchWordsSettingSalesDefaultDeliveryMode": "ritiro in negozio, ritirare, spedizione",
+  "searchWordsSettingSalesDeliveryCharges": "spese di spedizione, trasporto, corriere",
+  "searchWordsSettingSalesMaxOrderDiscountPercent": "riduzione, ribasso, abbuono",
+  "searchWordsSettingSalesPartialDelivery": "consegna parziale, resto dopo, arretrato",
+  "searchWordsSettingSecurityBadgeLockoutFailures": "pin sbagliato, codice errato, bloccato",
+  "searchWordsSettingSecurityBadgePinMinLength": "password, codice segreto",
+  "searchWordsSettingSecurityInvitationExpiryDays": "invitare, link, nuovo membro",
+  "searchWordsSettingSessionsAppointmentDepositPercent": "caparra, anticipo, pagamento anticipato",
+  "searchWordsSettingSessionsBookingOpensDays": "iscriversi, iscrizione, in anticipo",
+  "searchWordsSettingSessionsCancelDeadlineHours": "disdire, disdetta",
+  "searchWordsSettingSessionsFeePeriod": "istruttore, stipendio, paga",
+  "searchWordsSettingSessionsLateCancelCost": "penale, disdetta, ultimo minuto",
+  "searchWordsSettingSessionsNoShowCost": "assente, assenza, penale",
+  "searchWordsSettingSessionsReminderLeadMinutes": "avviso, allerta, avvisare",
+  "searchWordsSettingSessionsSelfCheckInMinutes": "presenza, arrivo, check-in",
+  "searchWordsSettingSessionsWaitingList": "tutto esaurito, coda, posti finiti",
+  "searchWordsSettingStockAllowNegative": "esaurito, non disponibile, sottozero",
+  "searchWordsSettingStockPriceRounding": "arrotondare, centesimi, cifra tonda",
+  "searchWordsSettingStockWeighedGoods": "bilancia, pesare, chili, sfuso",
   "seatDayAhead": "Più tardi",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"
@@ -28823,6 +28969,23 @@
   "settingServiceGone": "Il servizio scelto non è più offerto. Ne scelga un altro.",
   "settingServiceNone": "Nessun servizio scelto",
   "settingServicePick": "Scegliere un servizio",
+  "settingSwitchOnAndChange": "Attivare e modificare",
+  "@settingSwitchOnAndChange": {
+    "description": "button: switches the function on and goes on to the value"
+  },
+  "settingSwitchedOff": "La modifica dei singoli valori è disattivata",
+  "@settingSwitchedOff": {
+    "description": "one setting opened while the function that changes single values is off"
+  },
+  "settingSwitchedOffWho": "Può attivarla il titolare dell’attività o una persona con il diritto «{right}».",
+  "@settingSwitchedOffWho": {
+    "description": "who can switch the changing of single values on; right = the name of the right",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "settingUnitAttempts": "tentativi",
   "@settingUnitAttempts": {
     "description": "#2485 settings: Unit."
@@ -28897,6 +29060,22 @@
   "settingUnitYears": "anni",
   "@settingUnitYears": {
     "description": "#2571 retention settings"
+  },
+  "settingUseStandard": "Usare il valore standard",
+  "@settingUseStandard": {
+    "description": "button in the sheet of one setting: puts the standard value into the field"
+  },
+  "settingValueWithUnit": "{value} {unit}",
+  "@settingValueWithUnit": {
+    "description": "a setting's value with its unit",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "settingVersionLine": "{value} {unit} · dal {from}",
   "@settingVersionLine": {

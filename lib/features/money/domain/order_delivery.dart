@@ -7,6 +7,9 @@ import 'package:meta/meta.dart';
 
 import 'sales_policy.dart';
 
+// what an order delivered and what it still needs are read together
+export 'order_supply.dart';
+
 /// How much of an order's goods left.
 enum OrderDeliveryState {
   none,

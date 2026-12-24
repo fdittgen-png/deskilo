@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/l10n/context_l10n.dart';
 import '../core/ui/open_modal.dart';
-import '../features/workspace/domain/feature_lifecycle.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/feature_switch_flow.dart';
@@ -34,7 +33,6 @@ Future<bool> switchCreditNotesOn(BuildContext context, WidgetRef ref) async {
     enabled: resolveEnabledFeatures(workspace.featureFlags),
     feature: WorkspaceFeature.invoiceCreditNotes,
     value: true,
-    assessments: featureAssessments,
   );
   if (!context.mounted) return false;
   // What the business has stored now decides, not what was asked for: the

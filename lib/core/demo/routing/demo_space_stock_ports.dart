@@ -5,6 +5,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../data/demo_order_supply.dart' show DemoSupplyOf;
+import '../data/demo_orders_domain.dart' show OrderRefusal, OrderRefusalKind;
 import '../data/demo_stock_queries.dart';
 import '../data/demo_stock_trace.dart';
 import '../data/demo_stock_trace_chain.dart';
@@ -13,11 +15,31 @@ import '../data/demo_stock_where_is.dart';
 import '../data/demo_till_lots.dart' show DemoTillStock;
 import '../data/purchase_order_repository.dart';
 import '../data/purchase_repository.dart';
+import '../demo_fixture.dart';
 import '../demo_space_pick.dart';
 import '../demo_unit_overrides.dart';
 import 'demo_routing_features.dart';
 import 'demo_space_stock_kit.dart';
 import 'demo_space_till_ports.dart' show DemoTills;
+
+/// Who answers what an order of the open business still needs, for the person looking at it: refused without a right
+/// over stock or purchases, with offers only for whoever may buy. Null where the business keeps no stock.
+DemoSupplyOf? demoSupplyOf(Ref ref, DemoFixture fixture) {
+  if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement)) return null;
+  if (demoOpenSpace(ref) case DemoSpaceKey.home || DemoSpaceKey.shop) {
+    final kit = DemoStocks.on(fixture).of(ref);
+    return (orderId, needs, {required promised}) async {
+      final may = kit.viewer.permissions;
+      final buys = may.contains(WorkspacePermission.managePurchases);
+      if (!buys && !may.contains(WorkspacePermission.viewStock) && !may.contains(WorkspacePermission.manageStock)) {
+        throw const OrderRefusal(OrderRefusalKind.notAllowed);
+      }
+      await kit.seeded;
+      return kit.supply.of(orderId, needs, promised: promised, buys: buys);
+    };
+  }
+  return null;
+}
 
 /// What a figure over the open business's money waits for: opening its stock writes the sales and credits it is seeded
 /// with, and a business may open on its overview, before any page read the stock. Null where a business keeps none.
