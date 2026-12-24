@@ -43,7 +43,7 @@ LayoutDocument renderLayoutDocument(
   final seeded = mapReportTexts({
     ...InvoicePdfTemplate.placeholderDefaults,
     ...data,
-  }, _filledIn)! as Map<String, Object?>;
+  }, (value) => _escaped(guardMarkup(value)), wording: _escaped)! as Map<String, Object?>;
   final String rendered;
   try {
     rendered = Template.parse(xml, data: seeded).render();
@@ -53,8 +53,8 @@ LayoutDocument renderLayoutDocument(
   return parseLayoutXml(rendered);
 }
 
-/// [value] as the text of an element or of a quoted attribute, and guarded: inside a `<markup>` it is no markup.
-String _filledIn(String value) => guardMarkup(value)
+/// [text] as the text of an element or of a quoted attribute.
+String _escaped(String text) => text
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')

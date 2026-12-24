@@ -52,14 +52,19 @@ extension InvoiceReportKind on RenderedReport {
       withNumberFirstPage(reportKindById(kindId)?.numbersFirstPage ?? false);
 }
 
-/// [data] of a report with every text in it passed through [change], the texts inside lists and rows and the owner's own
-/// texts too; whatever is no text stays as it is.
-Object? mapReportTexts(Object? data, String Function(String text) change) => switch (data) {
-      final OwnerTexts texts => texts.mapValues(change),
+/// [data] of a report with every value in it passed through [change], the values inside lists and rows too; whatever is
+/// no text stays as it is. The owner's own wording is a part of the design and no value: it passes through [wording], or
+/// stays as it was typed.
+Object? mapReportTexts(
+  Object? data,
+  String Function(String value) change, {
+  String Function(String text)? wording,
+}) => switch (data) {
+      final OwnerTexts texts => wording == null ? texts : texts.mapValues(wording),
       final String text => change(text),
-      final List<dynamic> list => [for (final entry in list) mapReportTexts(entry, change)],
+      final List<dynamic> list => [for (final entry in list) mapReportTexts(entry, change, wording: wording)],
       final Map<dynamic, dynamic> row => <String, Object?>{
-          for (final entry in row.entries) '${entry.key}': mapReportTexts(entry.value, change),
+          for (final entry in row.entries) '${entry.key}': mapReportTexts(entry.value, change, wording: wording),
         },
       _ => data,
     };

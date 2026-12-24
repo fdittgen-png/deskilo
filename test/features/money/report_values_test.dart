@@ -34,11 +34,23 @@ void main() {
     expect((row as ReportTableRow).cells, ['Room\nTuesday', '10']);
   });
 
-  test('the values of a list and the texts of the owner are guarded too', () {
-    final rows = _body('{% for l in lines %}{{ l.label }} | {{ l.amount }}\n{% endfor %}{{ text.note }}',
-        withOwnerTexts({'lines': [{'label': 'Desk | window', 'amount': '10'}]}, const {'note': '# 1 of 2'}));
-    expect((rows.first as ReportTableRow).cells, ['Desk | window', '10']);
-    expect((rows.last as ReportText).text, '# 1 of 2');
+  test('the values of a list are guarded too', () {
+    final rows = _body('{% for l in lines %}{{ l.label }} | {{ l.amount }}\n{% endfor %}',
+        {'lines': [{'label': 'Desk | window', 'amount': '10'}]});
+    expect((rows.single as ReportTableRow).cells, ['Desk | window', '10']);
+  });
+
+  test('the own wording of the owner belongs to the design: its markup counts, in the bands and in a layout', () {
+    final data = withOwnerTexts(const {'note': '# 5'}, const {'terms': '# Terms & more\n> Pay | in 14 days'});
+    final blocks = _body('{{ text.terms }}\n{{ note }}', data);
+    final markup = _element('<markup>{{ text.terms }}\n{{ note }}</markup>', data) as LayoutMarkup;
+    for (final said in [blocks, parseReportMarkup(markup.source)]) {
+      expect((said[0] as ReportHeading).text, 'Terms & more');
+      expect(said[1], isNot(isA<ReportText>()));
+      expect((said.last as ReportText).text, '# 5');
+    }
+    final text = _element('<text>{{ text.terms }}</text>', data) as LayoutText;
+    expect(text.text, '# Terms & more\n> Pay | in 14 days');
   });
 
   test('an empty value leaves no marker behind', () {
