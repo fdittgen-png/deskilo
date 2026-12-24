@@ -30,6 +30,17 @@ Deno.test("an address that answers serves its dates as a calendar", async () => 
   assert(!text.includes(address), "the answer never repeats the address");
 });
 
+Deno.test("a day without an hour is a date, whatever hour its business's midnight is", () => {
+  const text = calendarText([
+    { uid: "3@deskilo.app", start: "2026-10-24T22:00:00Z", day: "2026-10-25", all_day: true, title: "Fair", business: "Studio" },
+    { uid: "4@deskilo.app", start: "2026-12-31T05:00:00Z", end: "2026-12-31T05:00:00Z", day: "2026-12-31", all_day: true, title: "Fair" },
+    { uid: "5@deskilo.app", start: "2026-10-25T13:00:00Z", end: "2026-10-25T14:30:00Z", day: "2026-10-25", all_day: false, title: "Kick-off" },
+  ], new Date("2026-05-12T10:00:00Z"));
+  assert(text.includes("DTSTART;VALUE=DATE:20261025\r\nDTEND;VALUE=DATE:20261026\r\nSUMMARY:Fair\r\nLOCATION:Studio\r\nTRANSP:TRANSPARENT\r\n"));
+  assert(text.includes("DTSTART;VALUE=DATE:20261231\r\nDTEND;VALUE=DATE:20270101\r\nSUMMARY:Fair\r\nTRANSP:TRANSPARENT\r\n"), "never as an hour");
+  assert(text.includes("DTSTART:20261025T130000Z\r\nDTEND:20261025T143000Z\r\nSUMMARY:Kick-off\r\nTRANSP:OPAQUE\r\n"), "work at an hour keeps it");
+});
+
 Deno.test("everything else is the same not found", async () => {
   for (const [path, method] of [
     [`/${"b".repeat(64)}.ics`, "GET"],

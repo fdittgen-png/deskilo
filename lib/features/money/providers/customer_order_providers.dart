@@ -39,6 +39,7 @@ final customerOrdersProvider = FutureProvider.autoDispose.family<CustomerOrderLi
   (ref, workspaceId) =>
       ref.watch(customerOrderRepositoryProvider).orders(workspaceId, type: ref.watch(orderListTypeProvider)),
   retry: (_, _) => null,
+  name: 'customerOrdersProvider',
 );
 
 /// What the order list shows: the orders, or what is left to deliver of them.
@@ -60,6 +61,7 @@ class _OrderListViewChoice extends Notifier<OrderListView> {
 final orderBacklogProvider = FutureProvider.autoDispose.family<List<OrderBacklogLine>, String>(
   (ref, workspaceId) => ref.watch(customerOrderRepositoryProvider).backlog(workspaceId),
   retry: (_, _) => null,
+  name: 'orderBacklogProvider',
 );
 
 /// Every order of one workspace, whatever the list shows: the orders the editor
@@ -67,6 +69,7 @@ final orderBacklogProvider = FutureProvider.autoDispose.family<List<OrderBacklog
 final businessOrdersProvider = FutureProvider.autoDispose.family<CustomerOrderList, String>(
   (ref, workspaceId) => ref.watch(customerOrderRepositoryProvider).orders(workspaceId),
   retry: (_, _) => null,
+  name: 'businessOrdersProvider',
 );
 
 /// The projects a project order may name, as (id, title), of one workspace. The composition root wires it from the
@@ -80,6 +83,7 @@ final customerOrderProvider = FutureProvider.autoDispose
     .family<CustomerOrder, ({String workspaceId, String orderId})>(
       (ref, key) => ref.watch(customerOrderRepositoryProvider).orderById(key.workspaceId, key.orderId),
       retry: (_, _) => null,
+      name: 'customerOrderProvider',
     );
 
 /// Who moved one order and when, newest first, a page at a time. A refusal of the first page stays an error the card
@@ -88,6 +92,7 @@ final customerOrderHistoryProvider = AsyncNotifierProvider.autoDispose
     .family<_OrderHistoryWalk, OrderHistoryShown, ({String workspaceId, String orderId})>(
       _OrderHistoryWalk.new,
       retry: (_, _) => null,
+      name: 'customerOrderHistoryProvider',
     );
 
 /// The part of an order's history that was read so far.

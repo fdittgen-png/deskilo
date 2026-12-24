@@ -23,6 +23,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'purchase_bill_form_kit.dart';
+
 final _en = AppLocalizationsEn();
 const _ws = 'ws';
 
@@ -47,9 +49,9 @@ Future<_Recording> _open(
   addTearDown(tester.view.reset);
   final repo = _Recording();
   // The last bill of each supplier: Martin's under supplies, Durand's under equipment.
-  await repo.saveDraft(_ws, 'r-1', const PurchaseBillDraft(grossCents: 1000, supplierId: 's-1', categoryId: '$_ws-cat-coffee'));
-  await repo.saveDraft(_ws, 'r-2', const PurchaseBillDraft(grossCents: 1000, supplierId: 's-1', categoryId: '$_ws-cat-supplies'));
-  await repo.saveDraft(_ws, 'r-3', const PurchaseBillDraft(grossCents: 1000, supplierId: 's-2', categoryId: '$_ws-cat-equipment'));
+  await repo.saveDraft(_ws, 'r-1', oneLineBill(grossCents: 1000, supplierId: 's-1', categoryId: '$_ws-cat-coffee'));
+  await repo.saveDraft(_ws, 'r-2', oneLineBill(grossCents: 1000, supplierId: 's-1', categoryId: '$_ws-cat-supplies'));
+  await repo.saveDraft(_ws, 'r-3', oneLineBill(grossCents: 1000, supplierId: 's-2', categoryId: '$_ws-cat-equipment'));
   repo.sent.clear();
   await tester.pumpWidget(
     ProviderScope(

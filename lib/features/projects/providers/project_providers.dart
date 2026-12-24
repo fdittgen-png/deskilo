@@ -27,6 +27,7 @@ final _projectRepositoryProvider = Provider<ProjectRepository>(
 final projectBookProvider = FutureProvider.autoDispose
     .family<ProjectBook, String>(
       (ref, workspace) => ref.watch(_projectRepositoryProvider).book(workspace),
+      name: 'projectBookProvider',
     );
 
 /// What a person does with the projects.

@@ -60,6 +60,7 @@ class DeskPlannerGrid extends StatelessWidget {
     required this.sessions,
     required this.dayOf,
     required this.otherName,
+    this.leadersOf,
     this.focusDay,
     this.onDay,
     this.actions,
@@ -84,6 +85,9 @@ class DeskPlannerGrid extends StatelessWidget {
 
   /// The name a block shows under its class: the practitioner by room, the room by practitioner.
   final String Function(PlannedSession session) otherName;
+
+  /// The names of everybody who leads a session, the lead first; null where a session has one person only.
+  final List<String> Function(PlannedSession session)? leadersOf;
 
   /// null: the week is read only.
   final PlannerActions? actions;
@@ -152,6 +156,7 @@ class DeskPlannerGrid extends StatelessWidget {
                               column: column,
                               height: height,
                               otherName: otherName,
+                              leadersOf: leadersOf,
                               held: _heldOn(day, axes[i], column, height),
                               waiting: waiting,
                             ),
@@ -307,6 +312,7 @@ class _Day extends StatelessWidget {
     required this.column,
     required this.height,
     required this.otherName,
+    this.leadersOf,
     this.booked = const [],
     this.held = const [],
     this.waiting = false,
@@ -321,6 +327,7 @@ class _Day extends StatelessWidget {
   final double column;
   final double height;
   final String Function(PlannedSession session) otherName;
+  final List<String> Function(PlannedSession session)? leadersOf;
   final List<RoomBookedSpan> booked;
 
   /// The blocks of the rooms held that day.
@@ -404,7 +411,12 @@ class _Day extends StatelessWidget {
                   dropped: actions?.onDrop != null,
                   size: Size(column - AppSpacing.xs, ((axis.offsetOf(s.endsAt) - axis.offsetOf(s.startsAt)) * _Metrics.pixelsPerMinute)
                       .clamp(AppSpacing.lg, height)),
-                  child: PlannerBlock(session: s, other: otherName(s), format: format),
+                  child: PlannerBlock(
+                    session: s,
+                    other: otherName(s),
+                    leaders: leadersOf?.call(s) ?? const [],
+                    format: format,
+                  ),
                 ),
               ),
         ],

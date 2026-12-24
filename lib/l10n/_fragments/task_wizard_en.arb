@@ -91,5 +91,123 @@
   "taskWizardSaveChanges": "Save the changes",
   "@taskWizardSaveChanges": {
     "description": "Task wizard: taskWizardSaveChanges"
+  },
+  "guideEditMoveUp": "Move up",
+  "@guideEditMoveUp": {
+    "description": "The guides and their editor: guideEditMoveUp"
+  },
+  "guideEditMoveDown": "Move down",
+  "@guideEditMoveDown": {
+    "description": "The guides and their editor: guideEditMoveDown"
+  },
+  "guideEditAddNote": "Add a note below",
+  "@guideEditAddNote": {
+    "description": "The guides and their editor: guideEditAddNote"
+  },
+  "guideEditJoin": "Join with the next step",
+  "@guideEditJoin": {
+    "description": "The guides and their editor: guideEditJoin"
+  },
+  "guideEditDelete": "Delete the step",
+  "@guideEditDelete": {
+    "description": "The guides and their editor: guideEditDelete"
+  },
+  "guideEditDeleted": "Step deleted.",
+  "@guideEditDeleted": {
+    "description": "The guides and their editor: guideEditDeleted"
+  },
+  "guideEditMoved": "Step moved.",
+  "@guideEditMoved": {
+    "description": "The guides and their editor: guideEditMoved"
+  },
+  "guideEditJoined": "Steps joined.",
+  "@guideEditJoined": {
+    "description": "The guides and their editor: guideEditJoined"
+  },
+  "guideEditNoteAdded": "Note added.",
+  "@guideEditNoteAdded": {
+    "description": "The guides and their editor: guideEditNoteAdded"
+  },
+  "guideEditFull": "A guide takes {max, plural, one{{max} step} other{{max} steps}} at most. Delete one first.",
+  "@guideEditFull": {
+    "description": "The guides and their editor: guideEditFull",
+    "placeholders": {"max": {"type": "int"}}
+  },
+  "guideEditTooLong": "Together the words are longer than {max, plural, one{{max} character} other{{max} characters}}. Shorten one of the steps first.",
+  "@guideEditTooLong": {
+    "description": "The guides and their editor: guideEditTooLong",
+    "placeholders": {"max": {"type": "int"}}
+  },
+  "guideAdviceTitle": "If it is refused",
+  "@guideAdviceTitle": {
+    "description": "The guides and their editor: guideAdviceTitle"
+  },
+  "guideAdviceAdd": "Add advice",
+  "@guideAdviceAdd": {
+    "description": "The guides and their editor: guideAdviceAdd"
+  },
+  "guideAdviceEdit": "Edit the advice",
+  "@guideAdviceEdit": {
+    "description": "The guides and their editor: guideAdviceEdit"
+  },
+  "guideAdviceDelete": "Delete the advice",
+  "@guideAdviceDelete": {
+    "description": "The guides and their editor: guideAdviceDelete"
+  },
+  "guideAdviceDeleted": "Advice deleted.",
+  "@guideAdviceDeleted": {
+    "description": "The guides and their editor: guideAdviceDeleted"
+  },
+  "guideDraftOpen": "Not kept yet: {name}",
+  "@guideDraftOpen": {
+    "description": "The guides and their editor: guideDraftOpen",
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "guideDraftContinue": "Go on editing",
+  "@guideDraftContinue": {
+    "description": "The guides and their editor: guideDraftContinue"
+  },
+  "guideSecondTitle": "Another guide is running",
+  "@guideSecondTitle": {
+    "description": "The guides and their editor: guideSecondTitle"
+  },
+  "guideSecondBody": "“{running}” is not finished. Which guide goes on?",
+  "@guideSecondBody": {
+    "description": "The guides and their editor: guideSecondBody",
+    "placeholders": {"running": {"type": "String"}}
+  },
+  "guideSecondKeep": "Go on with “{name}”",
+  "@guideSecondKeep": {
+    "description": "The guides and their editor: guideSecondKeep",
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "guideSecondStart": "Start “{name}”",
+  "@guideSecondStart": {
+    "description": "The guides and their editor: guideSecondStart",
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "guideHostTwice": "This is on the page more than once. Choose the one you mean.",
+  "@guideHostTwice": {
+    "description": "The guides and their editor: guideHostTwice"
+  },
+  "taskWizardUnreadableGuide": "A guide that cannot be read",
+  "@taskWizardUnreadableGuide": {
+    "description": "The guides and their editor: taskWizardUnreadableGuide"
+  },
+  "taskWizardUnreadableGuideHint": "It may come from a newer version of the app. It stays until you delete it.",
+  "@taskWizardUnreadableGuideHint": {
+    "description": "The guides and their editor: taskWizardUnreadableGuideHint"
+  },
+  "taskWizardUnreadableGuideBody": "A newer version of the app may still be able to read it. Once deleted, it cannot be brought back.",
+  "@taskWizardUnreadableGuideBody": {
+    "description": "The guides and their editor: taskWizardUnreadableGuideBody"
+  },
+  "taskWizardGuideNotDeleted": "The guide could not be deleted.",
+  "@taskWizardGuideNotDeleted": {
+    "description": "The guides and their editor: taskWizardGuideNotDeleted"
+  },
+  "guidePageUnnamed": "another page",
+  "@guidePageUnnamed": {
+    "description": "Said of a page whose own title is not known to a guide, as in: Open: another page"
   }
 }

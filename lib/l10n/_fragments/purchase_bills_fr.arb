@@ -93,5 +93,11 @@
   "purchaseBillLinesKept": "Les lignes que vous avez saisies restent à côté de celles de la commande. Supprimez ce qui serait compté deux fois.",
   "@purchaseBillLinesKept": {
     "description": "The form of a supplier's bill"
-  }
+  },
+  "purchaseBillEditTitle": "Modifier la facture du fournisseur",
+  "purchaseBillChanged": "Quelqu'un a modifié ce brouillon entre-temps. Rien n'a été enregistré, et vos saisies sont toujours là.",
+  "purchaseBillLoadAgain": "Recharger et abandonner mes saisies",
+  "purchaseBillDateMissing": "Cette facture n'a pas encore de date. Il lui faut la date inscrite sur le papier avant de pouvoir être envoyée.",
+  "purchaseBillNoDraft": "Cette facture a été envoyée entre-temps et n'est plus un brouillon. Vos saisies n'ont pas été enregistrées.",
+  "purchaseBillReadFailed": "Le brouillon n'a pas pu être lu. Rien n'a été modifié ; réessayez."
 }

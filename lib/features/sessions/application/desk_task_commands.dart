@@ -4,6 +4,7 @@
 // everything that changes its outcome), kept until the server has answered, so a resend gets the first answer and never
 // sells, grants, freezes or gives back twice. An answer or a refusal ends the intent: the same content sent again later
 // is a new sale or a new give-back, as the person meant it.
+import '../../../core/backend/connection_outcome.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -15,7 +16,7 @@ typedef DeskTaskDraft = ({DeskTask task, String memberId, String choice, String 
 /// Sends the desk's tasks through [_port], one request id per intent until it is answered.
 class DeskTaskCommands {
   DeskTaskCommands(this._port, {this._newId = newRequestId, bool Function(Object)? isLost})
-    : _isLost = isLost ?? isTransientNetworkFailure;
+    : _isLost = isLost ?? leftOutcomeUnknown;
 
   final DeskTasksPort _port;
   final String Function() _newId;

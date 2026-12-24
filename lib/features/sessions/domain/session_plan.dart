@@ -6,6 +6,7 @@
 // publication come with the change set (S7 PR 2).
 import 'package:meta/meta.dart';
 
+import 'session_leaders.dart';
 import 'session_resources.dart';
 
 /// The state of a session (1065). [unknown] answers a state this app does not know.
@@ -46,12 +47,21 @@ class PlannedSession {
     this.entryId,
     this.recurrenceDate,
     this.booked = 0,
+    this.leaders = const [],
   });
 
   final String id;
   final String serviceId;
   final String serviceName;
   final String practitionerId;
+
+  /// Who leads it in their order, by id; empty from a server that knows [practitionerId] alone. By practitioner the
+  /// session stands in the column of its lead only: a move or an edit acts on it once.
+  final List<SessionLeader> leaders;
+
+  /// The names of its leaders by [names], the lead first.
+  List<String> leaderNamesIn(Map<String, String> names) =>
+      leaderNamesBy(names, leaders, practitionerId: practitionerId);
 
   /// The timetable entry that made it and the date it recurs on (1074); null for a session made by hand. A change to
   /// one session is a change to this date of this entry.

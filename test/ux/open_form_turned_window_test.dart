@@ -368,7 +368,8 @@ void main() {
       overrides: [
         ...standardTestOverrides(auth: FakeAuthRepository.signedIn(), workspace: FakeWorkspaceRepository.withWorkspace()),
         testReadyWorkspaceContext(),
-        enabledFeaturesSyncProvider.overrideWithValue(const {WorkspaceFeature.accountingBook}),
+        // the page of the books opens only with the finances on
+        enabledFeaturesSyncProvider.overrideWithValue(const {WorkspaceFeature.moneyTab, WorkspaceFeature.accountingBook}),
         bookProfilesProvider.overrideWith((ref) async => const []),
         accountingExportSourceProvider.overrideWithValue(_NoBook()),
       ],

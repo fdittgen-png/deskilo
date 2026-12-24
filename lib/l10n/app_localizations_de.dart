@@ -8986,15 +8986,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zum Beispiel: Ihre Rechnungen weisen Umsatzsteuer aus, und Sie geben Umsatzsteuererklärungen ab.';
 
   @override
-  String businessKindAndMore(String list, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$list und $count weitere',
-      one: '$list und 1 weitere',
-    );
-    return '$_temp0';
+  String get businessKindBetaOnce =>
+      'Diese Funktionen sind in der Beta: Sagen Sie uns, wenn etwas nicht stimmt.';
+
+  @override
+  String businessKindBrings(String feature, String features) {
+    return 'Auch angekreuzt, weil $feature es braucht: $features';
   }
+
+  @override
+  String get businessKindComesOn => 'Kommt dazu';
 
   @override
   String get businessKindConsentLater =>
@@ -9032,12 +9033,30 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kurse und Unterricht: Yoga, Tanz, Musik, Kunst.';
 
   @override
+  String businessKindFallsWith(String feature, String features) {
+    return 'Ohne $feature nicht eingeschaltet: $features';
+  }
+
+  @override
   String get businessKindFlagsMoved =>
       'Nichts wurde gespeichert: Die Funktionen haben sich geändert, seit Sie dies geöffnet haben. Sehen Sie sich die Auswahl erneut an und bestätigen Sie sie.';
 
   @override
+  String get businessKindGoesOff => 'Fällt weg';
+
+  @override
+  String businessKindGoesWith(String feature, String features) {
+    return 'Fällt zusammen mit $feature weg: $features';
+  }
+
+  @override
   String get businessKindHidesNeverDeletes =>
       'Eine Funktion auszuschalten blendet sie aus; nichts wird gelöscht, und wieder eingeschaltet zeigt sie alles wie zuvor.';
+
+  @override
+  String businessKindInvoicesWait(String country) {
+    return 'Rechnungen warten, bis diese App den nationalen Kanal nutzen kann ($country).';
+  }
 
   @override
   String businessKindKeepPlaces(int floors) {
@@ -9049,6 +9068,11 @@ class AppLocalizationsDe extends AppLocalizations {
       one: 'Platzbuchung behalten: die Etage und ihre Buchungen bleiben, wie sie sind',
     );
     return '$_temp0';
+  }
+
+  @override
+  String businessKindListAnd(String list, String last) {
+    return '$list und $last';
   }
 
   @override
@@ -9076,22 +9100,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get businessKindNameStudio => 'Studio';
 
   @override
-  String get businessKindNoBookingYet =>
-      'Die Buchung von Kursen und Terminen ist nicht Teil dieser Version. Heute erhalten Sie: Ihre Leistungen mit Preisen, Rechnungen, Online-Zahlung, Nachrichten und Ihre öffentliche Seite.';
-
-  @override
   String get businessKindNoChange => 'Die Funktionen bleiben, wie sie sind.';
 
   @override
-  String businessKindPlacesOff(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'alles rund um Plätze — Sitzplätze, Raumplan, Kiosk, Räume ($count Funktionen)',
-      one: 'alles rund um Plätze — Sitzplätze, Raumplan, Kiosk, Räume (1 Funktion)',
-    );
-    return '$_temp0';
+  String businessKindNoTill(String country) {
+    return 'Für dieses Land gibt es noch keine Kasse: $country.';
   }
 
   @override
@@ -9103,20 +9116,33 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Art wurde gespeichert, ihre Funktionen aber nicht geändert: Sie haben sich inzwischen geändert. Prüfen Sie sie unter Funktionen.';
 
   @override
-  String get businessKindShowAll => 'Alle anzeigen';
+  String get businessKindShopTypeNotSaved =>
+      'Die Art des Betriebs ist gespeichert. Die Art des Ladens nicht: Ihr Server ist älter als diese App. Wählen Sie sie noch einmal, sobald der Server aktualisiert ist.';
 
   @override
-  String businessKindSwitchesOff(String features) {
-    return 'Schaltet aus: $features';
-  }
+  String get businessKindStaysOn => 'Bleibt an';
 
   @override
-  String businessKindSwitchesOn(String features) {
-    return 'Schaltet ein: $features';
+  String businessKindStaysWith(String feature, String features) {
+    return 'Bleibt zusammen mit $feature an: $features';
   }
 
   @override
   String get businessKindTitle => 'Was für ein Unternehmen ist es?';
+
+  @override
+  String get businessKindUse => 'Das nehmen';
+
+  @override
+  String businessKindWorksHere(int count, String features) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Das geht hier: $features.',
+      one: 'Das geht hier: $features.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get businessLinkAlreadyDecided =>
@@ -9758,6 +9784,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String calendarSessionInRoom(String name, String room) {
     return '$name · $room';
   }
+
+  @override
+  String get calendarSessionYouOrganise => 'Sie organisieren ihn';
+
+  @override
+  String get calendarSessionYouTeach => 'Sie geben ihn';
 
   @override
   String get calendarShowOnPlan => 'Auf dem Plan anzeigen';
@@ -10522,11 +10554,30 @@ class AppLocalizationsDe extends AppLocalizations {
       'Es kann noch keine Leistung gebucht werden.';
 
   @override
+  String closedPageFunctionOff(String function) {
+    return 'Die Funktion „$function“ ist ausgeschaltet.';
+  }
+
+  @override
+  String closedPageFunctionOffAskOwner(String function) {
+    return 'Die Funktion „$function“ ist ausgeschaltet. Fragen Sie den Inhaber.';
+  }
+
+  @override
+  String closedPageFunctionOffIn(String function, String business) {
+    return 'Die Funktion „$function“ ist in $business ausgeschaltet.';
+  }
+
+  @override
+  String closedPageFunctionOffInAskOwner(String function, String business) {
+    return 'Die Funktion „$function“ ist in $business ausgeschaltet. Fragen Sie den Inhaber.';
+  }
+
+  @override
   String get closedPageNotOpen => 'Diese Seite ist für Sie nicht geöffnet.';
 
   @override
-  String get closedPageSwitchedOff =>
-      'Diese Funktion ist in diesem Betrieb ausgeschaltet.';
+  String get closedPageSwitchOn => 'Einschalten';
 
   @override
   String closureDayImportedFrom(
@@ -12777,8 +12828,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get datevProfileNone => 'Nummern eintippen';
 
   @override
-  String get datevProfileNotKept =>
-      'Die Nummern wurden für diesen Export verwendet, aber nicht festgehalten.';
+  String datevProfileNotKept(String why) {
+    return 'Die Nummern wurden für diesen Export verwendet, aber nicht festgehalten. $why';
+  }
 
   @override
   String get datevVoucherLinks =>
@@ -12940,6 +12992,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get demoEntryFailed =>
       'Die Demo konnte nicht geöffnet werden. Ihr Bereich ist unverändert.';
+
+  @override
+  String get demoEntryNoStorage =>
+      'Die Demo konnte nicht geöffnet werden: Dieser Browser erlaubt der Seite nicht, sich zu merken, dass die Demo offen ist. Erlauben Sie Websitedaten für diese Seite und versuchen Sie es erneut. Ihr Bereich ist unverändert.';
 
   @override
   String get demoEntryPreparing => 'Die Demo wird geöffnet …';
@@ -17711,6 +17767,31 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get exportFixAgain => 'Angaben erneut eingeben';
+
+  @override
+  String exportFixClosed(String why) {
+    return '$why Die Seite, auf der dies eingegeben wird, ist für Sie geschlossen: Ihre Funktion ist ausgeschaltet, oder sie verlangt ein Recht, das Sie nicht haben.';
+  }
+
+  @override
+  String get exportFixCustomers => 'Rechnungskunden öffnen';
+
+  @override
+  String exportFixNone(String why, String url, String email) {
+    return '$why Keine Eingabe in der App ändert das. Melden Sie es unter $url oder schreiben Sie an $email.';
+  }
+
+  @override
+  String get exportFixPaymentMethods => 'Zahlungshinweise öffnen';
+
+  @override
+  String get exportFixPurchases => 'Einkäufe öffnen';
+
+  @override
+  String get exportFixSuppliers => 'Lieferanten öffnen';
+
+  @override
   String exportImportedVia(String products, int count, String format) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -19878,6 +19959,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featuresTitle => 'Funktionen';
 
   @override
+  String get featuresTogetherFind => 'Funktion suchen';
+
+  @override
+  String get featuresTogetherIntro =>
+      'Kreuzen Sie die Funktionen an, die Sie möchten. Was sie brauchen, kommt mit.';
+
+  @override
+  String get featuresTogetherNone =>
+      'Alle Funktionen, die dieser Betrieb nutzen kann, sind an.';
+
+  @override
+  String get featuresTogetherTitle => 'Zusammen einschalten';
+
+  @override
   String get featuresViewProcesses => 'Prozesse';
 
   @override
@@ -21386,6 +21481,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'einen Platz auf dem Plan oder in der Liste wählen';
 
   @override
+  String get guideAdviceAdd => 'Rat hinzufügen';
+
+  @override
+  String get guideAdviceDelete => 'Rat löschen';
+
+  @override
+  String get guideAdviceDeleted => 'Rat gelöscht.';
+
+  @override
+  String get guideAdviceEdit => 'Rat bearbeiten';
+
+  @override
+  String get guideAdviceTitle => 'Wenn es abgelehnt wird';
+
+  @override
   String get guideBookingRefusedRecovery =>
       'Die Buchung wurde abgelehnt (Platz belegt oder eine Regel verbietet es). Wählen Sie einen anderen Platz oder Zeitraum und bestätigen Sie erneut.';
 
@@ -21395,6 +21505,63 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get guideBuiltinBookingIntro =>
       'Diese Anleitung zeigt, wie Sie einen Platz buchen: Tag und Zeitraum wählen, einen Platz auswählen, dann bestätigen. Nichts wird gebucht, bevor Sie bestätigen.';
+
+  @override
+  String get guideDraftContinue => 'Weiter bearbeiten';
+
+  @override
+  String guideDraftOpen(String name) {
+    return 'Noch nicht gespeichert: $name';
+  }
+
+  @override
+  String get guideEditAddNote => 'Notiz darunter hinzufügen';
+
+  @override
+  String get guideEditDelete => 'Schritt löschen';
+
+  @override
+  String get guideEditDeleted => 'Schritt gelöscht.';
+
+  @override
+  String guideEditFull(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max Schritte',
+      one: '$max Schritt',
+    );
+    return 'Eine Anleitung fasst höchstens $_temp0. Löschen Sie zuerst einen.';
+  }
+
+  @override
+  String get guideEditJoin => 'Mit dem nächsten Schritt verbinden';
+
+  @override
+  String get guideEditJoined => 'Schritte verbunden.';
+
+  @override
+  String get guideEditMoveDown => 'Nach unten';
+
+  @override
+  String get guideEditMoveUp => 'Nach oben';
+
+  @override
+  String get guideEditMoved => 'Schritt verschoben.';
+
+  @override
+  String get guideEditNoteAdded => 'Notiz hinzugefügt.';
+
+  @override
+  String guideEditTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max Zeichen',
+      one: '$max Zeichen',
+    );
+    return 'Zusammen ist der Text länger als $_temp0. Kürzen Sie zuerst einen der Schritte.';
+  }
 
   @override
   String get guideHostBack => 'Zurück';
@@ -21599,11 +21766,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get guideHostTitle => 'Geführte Aufgabe';
 
   @override
+  String get guideHostTwice =>
+      'Das steht mehrfach auf der Seite. Wählen Sie das gemeinte.';
+
+  @override
   String get guideHostUncertain =>
       'Die Antwort kam nicht an. Prüfen Sie, ob es geklappt hat, bevor Sie es erneut versuchen.';
 
   @override
   String get guideHostWaiting => 'Auf das Ergebnis wird gewartet …';
+
+  @override
+  String get guidePageUnnamed => 'eine andere Seite';
 
   @override
   String guideRecordKind(String kind) {
@@ -21637,6 +21811,24 @@ class AppLocalizationsDe extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String guideSecondBody(String running) {
+    return '„$running“ ist nicht beendet. Welche Anleitung läuft weiter?';
+  }
+
+  @override
+  String guideSecondKeep(String name) {
+    return 'Mit „$name“ fortfahren';
+  }
+
+  @override
+  String guideSecondStart(String name) {
+    return '„$name“ starten';
+  }
+
+  @override
+  String get guideSecondTitle => 'Eine andere Anleitung läuft';
 
   @override
   String get guideStart => 'Anleitung starten';
@@ -30465,6 +30657,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meCalendarAllBusinesses => 'Alle Unternehmen';
 
   @override
+  String get meCalendarAllDay => 'Ganztägig';
+
+  @override
   String get meCalendarBusinessFilter => 'Unternehmen';
 
   @override
@@ -30575,6 +30770,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meCalendarKindMeeting => 'Besprechung';
+
+  @override
+  String get meCalendarKindOrganising => 'Kurs, den Sie organisieren';
 
   @override
   String get meCalendarKindReminder => 'Mahnung erhalten';
@@ -37364,8 +37562,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get preferencesWorkspaceOnly => 'Nur für diesen Arbeitsbereich';
 
   @override
-  String get priceGrossHint =>
-      'Bruttopreis — was das Mitglied zahlt; die USt steckt darin.';
+  String get priceGrossHint => 'Preis inkl. USt';
 
   @override
   String priceUnitDays(int count) {
@@ -38842,6 +39039,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vorgeschlagen aus der letzten Rechnung dieses Lieferanten';
 
   @override
+  String get purchaseBillChanged =>
+      'Dieser Entwurf wurde inzwischen von jemandem geändert. Es wurde nichts gespeichert, und Ihre Eingaben sind noch da.';
+
+  @override
+  String get purchaseBillDateMissing =>
+      'Diese Rechnung hat noch kein Datum. Sie braucht das Datum, das auf dem Papier steht, bevor sie gesendet werden kann.';
+
+  @override
+  String get purchaseBillEditTitle => 'Lieferantenrechnung bearbeiten';
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Bestellung $reference';
   }
@@ -38851,10 +39059,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihre eingegebenen Zeilen stehen weiter neben denen der Bestellung. Entfernen Sie, was doppelt berechnet würde.';
 
   @override
+  String get purchaseBillLoadAgain => 'Neu laden und meine Eingaben verwerfen';
+
+  @override
   String get purchaseBillMore => 'Mehr zu dieser Zeile';
 
   @override
   String get purchaseBillNoCategory => 'Keine Kategorie';
+
+  @override
+  String get purchaseBillNoDraft =>
+      'Diese Rechnung wurde inzwischen eingereicht und ist kein Entwurf mehr. Ihre Eingaben wurden nicht gespeichert.';
 
   @override
   String get purchaseBillNoOrder => 'Keine Bestellung';
@@ -38870,6 +39085,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get purchaseBillOrderHint =>
       'Die Bestellung, die diese Rechnung abrechnet: ihre Beträge werden übernommen und bleiben änderbar';
+
+  @override
+  String get purchaseBillReadFailed =>
+      'Der Entwurf konnte nicht gelesen werden. Es wurde nichts geändert; versuchen Sie es noch einmal.';
 
   @override
   String get purchaseBillSectionAccounting => 'Buchhaltung';
@@ -47021,6 +47240,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionLeadersLead => 'Leitet den Kurs';
 
   @override
+  String sessionLeadersMore(int more) {
+    return '+$more';
+  }
+
+  @override
   String sessionLeadersMoveDown(String name) {
     return '$name nach unten';
   }
@@ -47183,6 +47407,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sessionPlannerBookedNotNotified =>
       'Die Mitglieder werden nicht benachrichtigt: Die Hinweise sind ausgeschaltet.';
+
+  @override
+  String get sessionPlannerBookedNotNotifiedClients =>
+      'Die Kundschaft wird nicht benachrichtigt: Die Hinweise sind ausgeschaltet.';
 
   @override
   String get sessionPlannerBookedQuestion =>
@@ -48849,7 +49077,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingHintBusinessShopType =>
-      'Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen oder Späti. Es ändert die Wörter und Beispiele der App, nie ihr Verhalten.';
+      'Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen, Späti, Großhandel oder ein anderer Laden. Es ändert die Wörter und Beispiele der App, nie ihr Verhalten.';
 
   @override
   String get settingHintCalendarRangeDays =>
@@ -52684,6 +52912,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shopTypeGrocery => 'Lebensmittelgeschäft';
+
+  @override
+  String get shopTypeOther => 'Anderer Laden';
+
+  @override
+  String get shopTypeWholesale => 'Großhandel';
 
   @override
   String get shortcutClose => 'Schließen';
@@ -58895,6 +59129,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taskWizardGuideName => 'Name der Anleitung';
 
   @override
+  String get taskWizardGuideNotDeleted =>
+      'Die Anleitung konnte nicht gelöscht werden.';
+
+  @override
   String get taskWizardGuideNotSaved =>
       'Die Anleitung konnte nicht gespeichert werden.';
 
@@ -58931,6 +59169,17 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get taskWizardUnavailable =>
       'Der Aufgaben-Recorder ist in diesem Arbeitsbereich ausgeschaltet: Anleitungen können hier gelesen und bearbeitet, aber nicht befolgt werden.';
+
+  @override
+  String get taskWizardUnreadableGuide => 'Eine nicht lesbare Anleitung';
+
+  @override
+  String get taskWizardUnreadableGuideBody =>
+      'Eine neuere Version der App kann sie vielleicht noch lesen. Gelöscht lässt sie sich nicht zurückholen.';
+
+  @override
+  String get taskWizardUnreadableGuideHint =>
+      'Sie kann aus einer neueren Version der App stammen. Sie bleibt, bis Sie sie löschen.';
 
   @override
   String taskWorkbenchAccepted(int megabytes) {

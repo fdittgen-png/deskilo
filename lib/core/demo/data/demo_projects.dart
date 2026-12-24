@@ -278,11 +278,9 @@ Future<void> _bill(
     e['bill'] = await purchases.saveDraft(
       w,
       entryId,
-      PurchaseBillDraft(
-        grossCents: asked + (tax ?? 0),
-        taxCents: tax,
+      PurchaseBillDraft.withLines(
         supplierId: e['supplier'] as String,
-        description: description,
+        lines: [PurchaseLineDraft(grossCents: asked + (tax ?? 0), taxCents: tax, description: description)],
       ),
     );
   }

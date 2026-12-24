@@ -392,7 +392,6 @@ InMemorySessionRoomHire demoRoomHire({
 }
 
 /// The practitioner the member [memberId] of the Demo business [workspaceId] is; null when they give no sessions there.
-@visibleForTesting
 String? demoPractitionerOf(String workspaceId, String? memberId) => memberId == null
     ? null
     : _practitioners(workspaceId).where((p) => p.memberId == memberId && !p.retired).firstOrNull?.id;
@@ -735,6 +734,9 @@ class DemoSessionBooking implements SessionBookingPort {
   List<MySessionItem> mineOf(String memberId, {required String workspaceId, required String workspaceName}) {
     _seed(memberId);
     final now = _now();
+    final people = demoSessionPractitioners[workspaceId] ?? const <SessionPractitioner>[];
+    List<SessionLeader> leadersOf(BookableSession s) =>
+        demoNamedLeaders(s.id, people, everyone: namesEveryTeacher?.call() ?? false);
     return [
       for (final b in _bookings)
         if (b.memberId == memberId)
@@ -746,7 +748,8 @@ class DemoSessionBooking implements SessionBookingPort {
               sessionId: s.id,
               serviceId: s.id,
               serviceName: s.serviceName,
-              practitionerName: '',
+              practitionerName: leadersOf(s).firstOrNull?.name ?? '',
+              leaders: leadersOf(s),
               roomName: s.roomName,
               startsAt: s.startsAt,
               endsAt: s.endsAt,
@@ -1033,6 +1036,13 @@ BookableSession? _demoLedClass(DemoMoney owner, DateTime now) {
   final room = demoSessionRooms[demoStudioSpaceId]?.where((r) => r.id == demoStudioARoomId).firstOrNull;
   return service == null ? null : demoStudioLedClass(demoDateOf(now), service: service.name, room: room?.name ?? '');
 }
+
+/// The classes that name everybody who leads them, in the Demo business [workspaceId] whose money is [money]: the ones its
+/// rosters open.
+List<SessionRoster> demoLedRosters(String workspaceId, DemoMoney money) => [
+  if (workspaceId == demoStudioSpaceId)
+    if (_demoLedClass(money, money.clock()) case final led?) demoStudioLedRoster(led, _practitioners(workspaceId)),
+];
 
 /// The courses of the Demo's business, answering the person who looks.
 DemoSessionCourses _demoCoursesOf(Ref ref, DemoMoney owner) =>
@@ -1445,6 +1455,7 @@ class DemoSessionJoinRequests implements SessionJoinRequestPort {
         level: s.level,
         appointment: s.appointment,
         join: mode,
+        leaders: s.leaders,
       ),
     );
     // the Demo's services and business set no way of their own: a session without one is booked

@@ -138,6 +138,8 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     required String requestId,
     required DateTime at,
   }) async {
+    // a request said again delivers nothing twice: a switch of persona seeds the same business a second time
+    if (_requests[requestId] case final made?) return DeliveryMade(deliveryId: made.deliveryId, replayed: true);
     final entered = orderLines(workspaceId, orderId);
     final made = await deliveries(workspaceId, GoodsDeliverySource.order, orderId);
     final open = deliverableLines(goodsLinesOfQuote(entered), made);

@@ -1,4 +1,6 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+
+import 'class_role.dart';
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 /// The kinds of dated fact the calendar hub shows (#718). Wire names
@@ -97,7 +99,7 @@ sealed class CalendarLink {
       ('invoice', final String id) => InvoiceLink(id),
       ('ledger', _) => LedgerLink(json['period'] as String),
       // #3636 — a class: the classes for whoever booked it, the timetable for who runs it.
-      ('session', final String id) => SessionLink(id),
+      ('session', final String id) => SessionLink(id, roster: JsonReader(json, context: 'calendar_link').isTrue('roster')),
       ('timetable', final String id) => SessionLink(id, staff: true),
       _ => null,
     };
@@ -131,12 +133,15 @@ class LedgerLink extends CalendarLink {
   final String period;
 }
 
-/// #3636 — a class: the timetable for who runs it ([staff]), else the classes
+/// #3636 — a class: the timetable for who runs it ([staff]), its roster for who leads it ([roster]), else the classes
 /// to book.
 class SessionLink extends CalendarLink {
-  const SessionLink(this.id, {this.staff = false});
+  const SessionLink(this.id, {this.staff = false, this.roster = false});
   final String id;
   final bool staff;
+
+  /// The person leads the class: it opens who comes.
+  final bool roster;
 }
 
 /// #5012 -- a project's dated work: the project's record.
@@ -212,6 +217,7 @@ class CalendarItem implements SystemStamped {
     this.currency,
     this.category = '',
     this.link,
+    this.role,
     this.system = SystemColumns.none,
   });
 
@@ -231,6 +237,9 @@ class CalendarItem implements SystemStamped {
   final String? currency;
   final String category;
   final CalendarLink? link;
+
+  /// How the person leads the class of a [CalendarKind.session] row; null when they do not.
+  final ClassRole? role;
 
   /// A lease row marking the notice deadline, not the lease's end.
   bool get isLeaseNotice => status == _leaseNoticeDeadline;
@@ -257,6 +266,7 @@ class CalendarItem implements SystemStamped {
         amountCents: row['amount_cents'] as int?,
         currency: row['currency'] as String?,
         category: row['category'] as String? ?? '',
+        role: ClassRole.of(JsonReader(row, context: 'calendar_item').stringOrNull('role')),
         link: CalendarLink.fromJson(
           (row['link'] as Map?)?.cast<String, dynamic>(),
         ),

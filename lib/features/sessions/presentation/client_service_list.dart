@@ -17,6 +17,7 @@ import '../../workspace/providers/workspace_providers.dart' show enabledFeatures
 import '../domain/client_booking.dart';
 import 'client_place_lines.dart' show clientDateText;
 import 'session_add_client_sheet.dart';
+import 'session_leader_words.dart';
 
 /// The classes and the appointments of [options]; a tap opens one.
 class ClientServiceList extends StatelessWidget {
@@ -64,7 +65,7 @@ class ClientServiceList extends StatelessWidget {
   );
 }
 
-/// The coming dates of [offered]: day and time, teacher, places taken. A date opens the sheet that adds the client.
+/// The coming dates of [offered]: day and time, who leads it, places taken. A date opens the sheet that adds the client.
 class ClientClassDates extends StatelessWidget {
   const ClientClassDates({required this.workspaceId, required this.offered, super.key});
 
@@ -87,7 +88,10 @@ class ClientClassDates extends StatelessWidget {
             key: ValueKey('client-date-${d.sessionId}'),
             leading: const Icon(Icons.event_outlined),
             title: Text(clientDateText(format, d.startsAt)),
-            subtitle: Text([if (d.practitioner.isNotEmpty) d.practitioner, l10n.clientClassTaken(d.taken, d.capacity)].join(' · ')),
+            subtitle: Text([
+              if (d.leaderNames.isNotEmpty) leaderNamesJoined(l10n, d.leaderNames),
+              l10n.clientClassTaken(d.taken, d.capacity),
+            ].join(' · ')),
             onTap: () => showAddClientSheet(context, workspaceId: workspaceId, sessionId: d.sessionId),
           ),
       ],

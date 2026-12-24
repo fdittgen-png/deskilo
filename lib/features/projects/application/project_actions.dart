@@ -17,9 +17,13 @@ class ProjectActions {
   Future<void> create(String workspace, ProjectDraft draft) =>
       _repository.create(workspace, draft);
 
-  /// Files [draft] as the change of the project with its id.
-  Future<void> update(String workspace, ProjectDraft draft) =>
-      _repository.update(workspace, draft);
+  /// Files what [draft] changes of [opened], the project its form opened on. The project is read once more first, so a
+  /// field the person left alone is filed as it stands now, not as it stood when the form opened. When it cannot be
+  /// read, nothing is filed and the failure is the caller's to say.
+  Future<void> update(String workspace, ProjectDraft draft, {required Project opened}) async {
+    final now = (await _repository.book(workspace)).project(opened.id) ?? opened;
+    await _repository.update(workspace, draft.changedOn(opened: opened, now: now));
+  }
 
   /// Files [draft] as a new entry, or ([converting]) as the time the
   /// scheduled event with its id becomes.

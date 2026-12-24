@@ -183,6 +183,23 @@ class ResumeKeeper {
   /// Whether this process's start was decided.
   bool get started => _started;
 
+  /// Whether the person stands on [kDefaultHome] only because their business was not read yet: they go on to their
+  /// start page as soon as it is known (route_env.dart).
+  bool awaitsHome = false;
+
+  /// Whether the app itself just sent the person to [kDefaultHome]: the next look at that page is this arrival.
+  bool sentThere = false;
+
+  /// Whether the router only asks again about the page that is open (router.dart), as opposed to somebody going there.
+  bool reasking = false;
+
+  /// Whether a link opened the app at [kDefaultHome]: then the page was asked for, and is kept through a sign-in once.
+  bool openedByLink = false;
+
+  /// The start page the person had last. Standing there is no request: signing out on it keeps nothing to come back to
+  /// (entry_resumption.dart).
+  String? startPage;
+
   /// The router arrived at [location].
   void arrive(Uri location) {
     _at = location;
@@ -205,6 +222,8 @@ class ResumeKeeper {
 
   void _start(StartPlace start) {
     _started = true;
+    // The place the person left wins over the start page, also where it is the default location itself.
+    if (start.location != null) awaitsHome = false;
     if (start.personal case final personal?) {
       _ref
           .read(personalReturnProvider)

@@ -55,9 +55,9 @@ void main() {
     );
     expect(tester.getSize(head).height, greaterThanOrEqualTo(48));
 
-    // Tab reaches it.
+    // Tab reaches it, after the figures of the overview this business opens on.
     var reached = false;
-    for (var i = 0; i < 40 && !reached; i++) {
+    for (var i = 0; i < 80 && !reached; i++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump();
       final focus = FocusManager.instance.primaryFocus?.context;

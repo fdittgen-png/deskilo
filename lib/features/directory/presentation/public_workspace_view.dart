@@ -16,6 +16,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/personal_theme.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/kit/copy_value.dart';
 import '../../../core/ui/kit/kit_card.dart';
 import '../../../core/ui/kit/page_back_button.dart';
@@ -218,12 +219,7 @@ class PublicWorkspaceView extends ConsumerWidget {
         'request public workspace profile not negotiated: ${refusal!.reason.name}',
       );
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            key: const ValueKey('action-not-negotiated'),
-            content: Text(l.portalActionNotNegotiated),
-          ),
-        );
+        AppSnack.error(context, l.portalActionNotNegotiated);
       }
       return false;
     }
@@ -232,8 +228,7 @@ class PublicWorkspaceView extends ConsumerWidget {
       container.read(admissionRequestsSentProvider.notifier).sent();
     }
     if (ok && context.mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l.portalRequestSent)));
+      AppSnack.success(context, l.portalRequestSent);
     }
     return ok;
   }

@@ -6,6 +6,7 @@
 // ends the intent; the next tap is a new one.
 // #5254 -- a check-in or an attendance mark whose answer is lost goes to the roster's queue (when one is wired) under the
 // same request id: it is delivered when the connection is back, and the place says "not sent yet" until then.
+import '../../../core/backend/connection_outcome.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -49,7 +50,7 @@ class SessionRosterCommands {
     this._newId = newRequestId,
     bool Function(Object)? isLost,
     this._queue,
-  }) : _isLost = isLost ?? isTransientNetworkFailure;
+  }) : _isLost = isLost ?? leftOutcomeUnknown;
 
   final SessionRosterPort _port;
 

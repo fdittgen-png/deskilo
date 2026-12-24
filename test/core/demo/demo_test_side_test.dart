@@ -20,6 +20,8 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../features/money/purchase_bill_form_kit.dart';
+
 /// Matches a refusal of the server with [code].
 Matcher _refused(String code) => throwsA(predicate((e) => serverErrorCode(e!) == code, 'refused with $code'));
 
@@ -51,7 +53,7 @@ void main() {
     final id = await purchases.saveDraft(
       space,
       'draft-$reference',
-      PurchaseBillDraft(grossCents: 4200, supplierId: 'supplier-of-$space', reference: reference, originalDate: DateTime(2026, 1, 5)),
+      oneLineBill(grossCents: 4200, supplierId: 'supplier-of-$space', reference: reference, originalDate: DateTime(2026, 1, 5)),
     );
     await purchases.submitBill(space, id, (await purchases.fetchDetail(space, id)).revision, 'submit-$reference');
     return id;

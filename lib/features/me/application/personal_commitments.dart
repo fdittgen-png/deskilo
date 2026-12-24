@@ -102,7 +102,7 @@ PersonalCommitment? commitmentOfSession(
     canCheckIn: item.canCheckIn,
     source: source,
     cancelDeadline: item.cancelDeadline,
-    givenBy: item.practitionerName,
+    leaderNames: item.leaderNames,
   );
 }
 

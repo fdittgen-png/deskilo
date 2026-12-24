@@ -22,7 +22,7 @@ import 'form_kit.dart';
 /// builder, `validate` and `onSubmit` then goes through the sheet, and a page
 /// rebuilt under it cannot break them. [sheet] runs once, when the sheet first
 /// builds, as the sheet given to [showAppFormSheet] is made once. True when it
-/// was submitted.
+/// was submitted. [size] chooses the container; a form is a standard task.
 ///
 /// #4943 -- `ref.context` is the sheet's own context, mounted while the sheet
 /// is open: guard a save, show a message or navigate through it, never
@@ -30,11 +30,12 @@ import 'form_kit.dart';
 /// into a local before it opens.
 Future<bool> showScopedFormSheet(
   BuildContext context,
-  AppFormSheet Function(WidgetRef ref) sheet,
-) async =>
+  AppFormSheet Function(WidgetRef ref) sheet, {
+  TaskSize size = TaskSize.standard,
+}) async =>
     await showTask<bool>(
       context,
-      size: TaskSize.standard,
+      size: size,
       builder: (_) => _ScopedFormSheet(sheet),
     ) ??
     false;

@@ -102,7 +102,7 @@ THE MACHINE
 - One wrapper books memory for every heavy job of all sessions (tests, analyzer, generators, database) and
   lets a job wait until there is room. Budget: at most 45 percent of the memory. A hook refuses the bare
   commands.
-- Switch off git's automatic maintenance in the shared clone. The Lead tidies it once a day, when nothing
+- Switch off git's automatic maintenance in the shared clone. The Lead tidies it twice a day, when nothing
   else runs.
 - Remove a working copy as soon as its item is merged. Below 15 GB of free disk, clean up before anything else.
 - Write memory, disk and waiting jobs to a log every five minutes.

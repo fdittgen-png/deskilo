@@ -22,11 +22,13 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/recorder_controller.dart';
 import '../../domain/stored_recording.dart';
 import '../../providers/recorder_providers.dart';
@@ -346,8 +348,16 @@ class _RecordingsList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final recordings =
-        ref.watch(myRecordingsProvider).value ?? const <StoredRecording>[];
+    return AsyncReadBody<List<StoredRecording>>.part(
+      value: ref.watch(myRecordingsProvider),
+      onRetry: () => ref.invalidate(myRecordingsProvider),
+      isEmpty: (recordings) => recordings.isEmpty,
+      data: (recordings) => _list(l10n, recordings),
+    );
+  }
+
+  /// The recordings, or the words that there are none.
+  Widget _list(AppLocalizations l10n, List<StoredRecording> recordings) {
     if (recordings.isEmpty) {
       return EmptyState(
         icon: Icons.history,

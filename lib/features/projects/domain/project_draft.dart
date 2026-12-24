@@ -3,8 +3,10 @@
 // What the projects editor files. Amounts stay the decimal text the person
 // typed (point-separated); the server reads them as numbers.
 import 'project.dart';
+import 'project_dates.dart' show projectDay;
+import 'project_rules.dart' show projectNumberInput;
 
-/// A project as the editor files it: a new one, or the change of one.
+/// A project as the form files it: a new one, or the change of one.
 class ProjectDraft {
   const ProjectDraft({
     required this.id,
@@ -32,6 +34,48 @@ class ProjectDraft {
   /// The hours planned for the whole project.
   final num? hours;
   final String? budget;
+
+  /// What [p] holds, as a form that changes nothing would file it.
+  factory ProjectDraft.of(Project p) => ProjectDraft(
+    id: p.id,
+    title: p.title,
+    category: p.category.isEmpty ? null : p.category,
+    categoryId: p.categoryId,
+    customer: p.customer,
+    starts: DateTime.parse(p.starts),
+    ends: switch (p.ends) {
+      final e? => DateTime.parse(e),
+      null => null,
+    },
+    hours: p.hours,
+    budget: switch (p.budget) {
+      final b? => projectNumberInput(b),
+      null => null,
+    },
+  );
+
+  /// The project as it stands [now], with only the fields a person changed in the form that opened on [opened]. What
+  /// they left alone keeps the value it has now, whoever gave it. The server takes a project whole, so this is how one
+  /// changed field is filed as one. The category is its id and its label, changed together.
+  ProjectDraft changedOn({required Project opened, required Project now}) {
+    final before = ProjectDraft.of(opened);
+    final kept = ProjectDraft.of(now);
+    final categoryChanged = categoryId != before.categoryId || category != before.category;
+    return ProjectDraft(
+      id: id,
+      title: title != before.title ? title : kept.title,
+      category: categoryChanged ? category : kept.category,
+      categoryId: categoryChanged ? categoryId : kept.categoryId,
+      customer: customer != before.customer ? customer : kept.customer,
+      starts: _day(starts) != _day(before.starts) ? starts : kept.starts,
+      ends: _day(ends) != _day(before.ends) ? ends : kept.ends,
+      hours: hours != before.hours ? hours : kept.hours,
+      budget: budget != before.budget ? budget : kept.budget,
+    );
+  }
+
+  /// [day] without its time, to compare two dates by.
+  static String? _day(DateTime? day) => day == null ? null : projectDay(day);
 }
 
 /// A new entry on a project, or the time a scheduled event becomes (its

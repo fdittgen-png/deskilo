@@ -25,8 +25,10 @@ import '../../../core/backend/connection_outcome.dart';
 import '../../../core/backend/secondary_federation.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/trace/refusal_action.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_sheet.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/inline_banner.dart';
 import '../../../core/ui/server_label.dart';
 import '../../directory/presentation/connect_with_identity_sheet.dart';
@@ -91,7 +93,7 @@ class LinkedSpacesSection extends ConsumerWidget {
     required bool offerSignIn,
   }) async {
     final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
+    final page = AppSnack.pageOf(context);
     try {
       final entered = await ref
           .read(connectedSpaceEntryProvider.notifier)
@@ -104,17 +106,16 @@ class LinkedSpacesSection extends ConsumerWidget {
           error: failure, stackTrace: st);
       final signIn = offerSignIn &&
           connectionRecovery(failure.reason) == ConnectionRecovery.signIn;
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(connectionFailureText(l10n, failure)),
-          action: signIn
-              ? SnackBarAction(
-                  key: const ValueKey('linked-space-continue-identity'),
-                  label: l10n.identityConnectContinue,
-                  onPressed: () => _signInAgain(context, ref, server, space),
-                )
-              : null,
-        ),
+      if (!page.mounted) return;
+      AppSnack.error(
+        page,
+        connectionFailureText(l10n, failure),
+        wayOut: signIn
+            ? RefusalAction.run(
+                l10n.identityConnectContinue,
+                () => _signInAgain(context, ref, server, space),
+              )
+            : null,
       );
     }
   }

@@ -1,5 +1,9 @@
 {
   "@@locale": "it",
   "closedPageNotOpen": "Questa pagina non è aperta per lei.",
-  "closedPageSwitchedOff": "Questa funzione è disattivata in questa attività."
+  "closedPageFunctionOffIn": "La funzione «{function}» è disattivata in {business}.",
+  "closedPageFunctionOff": "La funzione «{function}» è disattivata.",
+  "closedPageSwitchOn": "Attivare",
+  "closedPageFunctionOffInAskOwner": "La funzione «{function}» è disattivata in {business}. Chieda al proprietario.",
+  "closedPageFunctionOffAskOwner": "La funzione «{function}» è disattivata. Chieda al proprietario."
 }

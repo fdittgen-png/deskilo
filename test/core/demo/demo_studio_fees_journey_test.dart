@@ -29,6 +29,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../features/money/purchase_bill_form_kit.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/screens/demo_studio.dart';
@@ -72,7 +73,7 @@ Future<String> _invoice(DemoFixture fixture, String supplierId, String number, i
   final id = await purchases.saveDraft(
     demoStudioSpaceId,
     'invoice-$number',
-    PurchaseBillDraft(
+    oneLineBill(
       grossCents: cents,
       supplierId: supplierId,
       reference: number,

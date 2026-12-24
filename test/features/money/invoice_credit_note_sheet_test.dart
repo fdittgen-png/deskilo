@@ -10,10 +10,14 @@
 import 'dart:async';
 
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/money/application/issue_credit_note.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
+import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
+import 'package:deskilo/features/money/domain/invoice_queries.dart';
 import 'package:deskilo/features/money/domain/previewed_document.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_page_parts.dart';
@@ -137,6 +141,10 @@ StockPlaceConfig _place(String id, String name, {bool active = true, bool virtua
 
 class _Commands implements StandaloneInvoiceCommands {
   final List<String> sent = [];
+
+  /// The credit notes that exist, by the request that made them: as on the
+  /// server, a request sent again makes no second one.
+  final Set<String> issued = {};
   final List<String> reasons = [];
   final List<CreditNoteGoods?> goodsSent = [];
   final List<CreditNoteGoods?> goodsAsked = [];
@@ -177,6 +185,7 @@ class _Commands implements StandaloneInvoiceCommands {
     if (heldBack case final wait?) await wait.future;
     final e = failWith;
     if (e != null) Error.throwWithStackTrace(e, StackTrace.current);
+    issued.add(requestId);
     return StandaloneIssued(
       invoiceId: 'cn-1',
       number: 'AV-0001',
@@ -204,6 +213,15 @@ class _Commands implements StandaloneInvoiceCommands {
     required String draftId,
     required int revision,
   }) => throw UnimplementedError();
+}
+
+/// The server stopped the statement and undid it.
+const _stopped = PostgrestException(message: 'canceling statement due to statement timeout', code: PgCode.queryCanceled);
+
+/// Reads whose server stops the look for a receipt.
+class _StoppedLook extends Fake implements InvoiceQueries {
+  @override
+  Future<CommandReceipt> invoiceCommandOutcome({required String workspaceId, required String requestId}) async => throw _stopped;
 }
 
 const _sizes = {
@@ -562,6 +580,61 @@ void main() {
     expect(find.text('Credit note AV-0001 issued.'), findsOneWidget);
   });
 
+  testWidgets('a server that stopped (57014) issued nothing: the check stays, and the same request issues one credit note', (tester) async {
+    final commands = await _pump(tester, _sizes['phone']!);
+    commands.failWith = _stopped;
+    await _openSheet(tester);
+    await _toCheck(tester);
+    await _submit(tester);
+    expect(find.text('The server was too slow and stopped. Nothing was saved. Try again.'), findsOneWidget);
+    expect(find.textContaining('can no longer be credited'), findsNothing);
+    expect(find.textContaining('it is not known whether'), findsNothing);
+    expect(find.byKey(const ValueKey('invoice-action-check-again')), findsNothing, reason: 'there is nothing to look for');
+    expect(find.text('Check the credit note for F-1'), findsOneWidget);
+    expect(find.byKey(const ValueKey('invoice-credit-change')), findsOneWidget, reason: 'nothing is outstanding');
+    commands.failWith = null;
+    await _submit(tester);
+    expect(commands.sent, hasLength(2));
+    expect(commands.sent.toSet(), hasLength(1), reason: 'the same request id and lines');
+    expect(commands.issued, hasLength(1), reason: 'one credit note');
+    expect(find.text('Credit note AV-0001 issued.'), findsOneWidget);
+  });
+
+  testWidgets('after a server that stopped, the entries are as they were typed', (tester) async {
+    final commands = await _pump(tester, _sizes['phone']!);
+    commands.failWith = _stopped;
+    await _openSheet(tester);
+    await _toCheck(tester);
+    await _submit(tester);
+    await _tap(tester, 'invoice-credit-change');
+    expect(tester.widget<TextField>(find.descendant(of: _qty, matching: find.byType(TextField))).controller!.text, '1');
+  });
+
+  testWidgets('a server that stopped the second attempt does not settle the first, whose answer was lost', (tester) async {
+    final commands = await _pump(tester, _sizes['phone']!);
+    commands.failWith = const JsonShapeException('rpc', 'invoice_id', 'String', 'null');
+    await _openSheet(tester);
+    await _toCheck(tester);
+    for (final failure in [commands.failWith!, _stopped]) {
+      commands.failWith = failure;
+      await tester.ensureVisible(find.byKey(const ValueKey('invoice-credit-submit')));
+      await tester.tap(find.byKey(const ValueKey('invoice-credit-submit')));
+      await _frames(tester);
+      await tester.tap(find.byKey(const ValueKey('invoice-action-unknown-close')));
+      await _frames(tester);
+      expect(find.textContaining('it is not known whether'), findsOneWidget);
+      expect(find.textContaining('Nothing was saved'), findsNothing);
+    }
+    expect(commands.sent.toSet(), hasLength(1), reason: 'the same request id and lines');
+  });
+
+  test('a server that stopped the look for a credit note says nothing of the credit note', () async {
+    const attempt = CreditNoteAttempt(workspaceId: 'ws-1', invoiceId: '1', requestId: 'r-1', lines: []);
+    const lost = CommandUnreached<StandaloneIssued>(TransportFailure('lost'));
+    final looked = await CreditNoteIssuance(_Commands(), _StoppedLook()).look(attempt, lost);
+    expect((looked as CommandUnreached<StandaloneIssued>).nothingDone, isFalse);
+  });
+
   testWidgets('places that could not be read are said, and read again', (tester) async {
     var fail = true;
     await _pump(tester, _sizes['phone']!, placesFail: () => fail);
@@ -730,8 +803,6 @@ void main() {
     final business = await _pumpOff(tester, {WorkspacePermission.workspaceSettings});
     expect(find.text('Credit notes are switched off'), findsOneWidget);
     await _tap(tester, 'credit-notes-off-switch');
-    // the consent every feature under test asks for
-    await _tap(tester, 'feature-opt-in-confirm');
     expect(business.workspaces.single.featureFlags[WorkspaceFeature.invoiceCreditNotes.dbKey], isTrue);
     expect(business.workspaces.single.featureFlags[WorkspaceFeature.standaloneInvoicing.dbKey], isTrue);
     expect(find.text('Credit note for F-1'), findsOneWidget);

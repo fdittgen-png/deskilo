@@ -40,9 +40,7 @@ class AccessoriesScreen extends ConsumerWidget {
     final currency = appFormatOf(context).moneyIn(workspace?.currencyCode);
     // #537/#542 — each row names the rate ITS supplement carries: the accessory's own rate, or the workspace default
     // when it has none.
-    final chargesVat =
-        workspace?.vatRegime ==
-            'vat_registered';
+    final chargesVat = workspace != null && vatRegimeFromWire(workspace.vatRegime) == VatRegime.vatRegistered;
     final vatRates = ref.watch(vatRatesProvider).value ?? const <VatRate>[]; // empty-ok: no rate named, the amount still shows
 
     String supplement(Accessory a) {
@@ -186,7 +184,10 @@ abstract final class _AccessoryEditor {
             fieldKey: 'accessorySupplement',
             label: l10n.accessoriesSupplement,
             // #537 — gross, like every DesKilo price.
-            helper: l10n.priceGrossHint,
+            helper: priceVatHint(
+              l10n,
+              chargesVat: workspace != null && vatRegimeFromWire(workspace.vatRegime) == VatRegime.vatRegistered,
+            ),
             currency: currency,
             allowNegative: false,
             isRequired: true,

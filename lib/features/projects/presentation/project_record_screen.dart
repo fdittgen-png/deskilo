@@ -6,6 +6,8 @@
 // created with, its figures and its entries. Each change is the server's: the
 // page reads the book again after it, and a refusal is said, never shown as
 // done.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,6 +15,8 @@ import '../../../core/cache/read_failure.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/list_detail_route.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/realtime/saved_to.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/business_calendar.dart';
 import '../../../core/time/clock.dart';
@@ -22,7 +26,6 @@ import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/kit/record_pane_bar.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../money/presentation/screens/purchases_desk.dart' show purchaseDocPath;
-import '../../money/providers/purchase_providers.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/project.dart';
 import '../domain/project_draft.dart';
@@ -72,14 +75,11 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
     action: action,
   );
 
-  void _reread(String w) => ref.invalidate(projectBookProvider(w));
-
+  /// Files the bill of the purchase [entry] and reads the project and the purchases again.
   Future<void> _bill(String w, ProjectEntry entry) => _busyWith(w, () async {
     final repo = ref.read(projectActionsProvider);
-    if (!await _guarded('bill', () => repo.bill(w, entry))) return;
-    if (!mounted) return;
-    ref.invalidate(purchasesProvider(w));
-    _reread(w);
+    if (!await _guarded('bill', () => repo.bill(w, entry)) || !mounted) return;
+    await savedTo(ref, const ['project_entries', 'purchase_documents']);
   });
 
   Future<void> _remove(String w, ProjectEntry entry) async {
@@ -101,7 +101,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
     await _busyWith(w, () async {
       final repo = ref.read(projectActionsProvider);
       if (!await _guarded('remove', () => repo.remove(w, entry))) return;
-      if (mounted) _reread(w);
+      if (mounted) await savedTo(ref, const ['project_entries']);
     });
   }
 
@@ -134,8 +134,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
     if (!await _guarded('invoice', () async => draft = await repo.invoice(w, project.id))) return;
     final opening = draft;
     if (opening == null || !mounted) return;
-    ref.invalidate(purchasesProvider(w));
-    _reread(w);
+    unawaited(savedTo(ref, const ['project_entries', 'purchase_documents']));
     if (_space != w) return;
     await projectDraftPage.open<void>(context, opening.draft);
   });
@@ -151,7 +150,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
     ProjectEntry? event,
     bool change = false,
   }) async {
-    if (_busy || _space != w) return;
+    if (_busy || _space != w || !ref.read(projectBookProvider(w)).isCurrent) return;
     final today = projectToday(ref.read(businessCalendarProvider), ref.read(clockProvider).now());
     final request = ProjectEditorRequest(
       workspaceId: w,
@@ -182,16 +181,18 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
           ? const SizedBox.shrink()
           : AsyncReadBody<ProjectBook>(
               value: read,
-              onRetry: () => _reread(w),
+              onRetry: () => ref.invalidate(projectBookProvider(w)),
               retryKey: const ValueKey('projects-retry'),
               refusal: (error) =>
                   classifyReadFailure(error) == ReadFailure.transient ? null : l10n.projectsUnavailable,
-              data: (book) => _content(w, book),
+              data: (book) => _content(w, book, current: read.isCurrent),
             ),
     );
   }
 
-  Widget _content(String w, ProjectBook book) {
+  /// The project of [book] with what can be done on it. While the book is not [current] (it is read again after a save,
+  /// or that read failed) nothing can be changed: an editor would open on the values of before.
+  Widget _content(String w, ProjectBook book, {required bool current}) {
     final l10n = context.l10n;
     final project = book.project(widget.projectId);
     if (project == null) {
@@ -202,20 +203,21 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
     }
     final contacts = watchProjectContacts(ref, w);
     void edit(ProjectKind kind, {ProjectEntry? event}) => _edit(w, kind, ProjectEditorScope(book: book, active: project.id), project, event: event);
-    return AbsorbPointer(
-      absorbing: _busy,
-      child: ListView(
-        padding: AppSpacing.mdAll,
-        children: [
-          if (_busy) const LinearProgressIndicator(),
-          if (contacts.partial) Text(l10n.projectsContactsPartial),
-          ProjectDetail(
+    return ListView(
+      padding: AppSpacing.mdAll,
+      children: [
+        // the page's own line shows a book that is read again
+        if (_busy && current) const LinearProgressIndicator(),
+        if (contacts.partial) Text(l10n.projectsContactsPartial),
+        AbsorbPointer(
+          absorbing: _busy || !current,
+          child: ProjectDetail(
             project: project,
             entries: book.entriesOf(project.id),
             contacts: contacts,
             onAdd: edit,
             onInvoice: () => _invoice(w, project),
-            onEdit: () => _edit(w, ProjectKind.project, ProjectEditorScope(book: book, active: project.id), project, change: true),
+            onEdit: current && !_busy ? () => _edit(w, ProjectKind.project, ProjectEditorScope(book: book, active: project.id), project, change: true) : null,
             actions: ProjectEntryActions(
               logTime: (e) => edit(ProjectKind.time, event: e),
               bill: (e) => _bill(w, e),
@@ -224,8 +226,8 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
               openBill: (e) => openRecordFrom(context, '$purchaseDocPath/${e.bill}'),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

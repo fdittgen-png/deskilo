@@ -214,7 +214,7 @@ void main() {
 
       await tester.tap(_key('my-space-open-$_home:$_one'));
       await tester.pumpAndSettle();
-      expect(router.state.uri.path, '/reserve');
+      expect(router.state.uri.path, '/calendar', reason: 'their start page there');
       final container = ProviderScope.containerOf(
           tester.element(find.byType(ShellScreen)));
       expect(container.read(currentWorkspaceProvider).value?.id, 'ws-1');

@@ -28,8 +28,34 @@ class BillLineEntry {
   /// An empty line, or the one of an [orderLine] when `fill` follows.
   BillLineEntry({this.orderLine});
 
+  /// The line [l] of a saved draft. The presets change nothing in it, and it is sent as it was until a person does.
+  factory BillLineEntry.ofSaved(PurchaseLineDraft l) {
+    final e = BillLineEntry()..fill(l);
+    final taxed = (l.taxCents ?? 0) > 0;
+    final share = deductibleShareOf(taxCents: l.taxCents, deductibleCents: l.recoverableTaxCents);
+    e
+      ..percent = l.taxRatePercent ?? (l.taxCents == 0 ? 0 : null)
+      // what may be deducted of a stated VAT stays a question where nobody answered it
+      ..share.text = share != null ? _plain(share) : (taxed ? '' : '100')
+      ..place = l.place
+      ..purpose = PurchasePurpose.fromWire(l.recognitionKind)
+      ..isService = l.isService
+      ..vatTouched = true
+      ..purposeTouched = true;
+    return e
+      .._saved = l
+      .._savedAs = e._now;
+  }
+
   /// The line of the order this one charges; null for a line of its own.
-  final PurchaseOrderLine? orderLine;
+  PurchaseOrderLine? orderLine;
+
+  // the line as it was saved, and what its fields said then
+  PurchaseLineDraft? _saved;
+  Object? _savedAs;
+
+  /// Everything the fields say, to tell whether any of it changed.
+  Object get _now => (gross.text, tax.text, share.text, description.text, item.value, place, purpose, isService, percent);
 
   final gross = TextEditingController();
 
@@ -50,9 +76,11 @@ class BillLineEntry {
   bool purposeTouched = false;
   String _shareGiven = '100';
 
-  // the amount and the words the form gave: other ones were typed
+  // what the form gave: anything else was typed
   String _grossGiven = '';
   String _descriptionGiven = '';
+  String _taxGiven = '';
+  PurchaseItemEntry _itemGiven = (itemId: null, quantity: '', unit: '');
 
   /// Whether a person changed anything of the line.
   bool get isTouched =>
@@ -61,6 +89,8 @@ class BillLineEntry {
       place != null ||
       gross.text != _grossGiven ||
       description.text != _descriptionGiven ||
+      tax.text != _taxGiven ||
+      item.value != _itemGiven ||
       share.text != _shareGiven;
 
   /// Everything of the line that is typed, to rebuild what is worked out from it.
@@ -74,7 +104,12 @@ class BillLineEntry {
 
   /// Takes what [preset] says of the VAT where nobody chose it.
   void follow(BillVatPreset preset) {
-    if (!vatTouched) percent = preset.percent;
+    if (_saved != null) return;
+    if (!vatTouched && percent != preset.percent) {
+      percent = preset.percent;
+      // the VAT of the order was printed for its own rate
+      if (tax.text == _taxGiven) tax.text = _taxGiven = '';
+    }
     if (share.text == _shareGiven) share.text = _shareGiven = _plain(preset.deductiblePct);
   }
 
@@ -90,8 +125,9 @@ class BillLineEntry {
   void fill(PurchaseLineDraft l) {
     propose(cents: l.grossCents, text: l.description);
     percent = l.taxRatePercent;
-    item.value = (itemId: l.item?.serviceId, quantity: _plain(l.chargedQuantity), unit: l.chargedUnit);
+    item.value = _itemGiven = (itemId: l.item?.serviceId, quantity: _plain(l.chargedQuantity), unit: l.chargedUnit);
     _keepPrinted(l.grossCents, l.taxCents);
+    _taxGiven = tax.text;
   }
 
   /// Charges [quantity] of the order line [l] instead of what stands here.
@@ -144,6 +180,7 @@ class BillLineEntry {
 
   /// The line as the draft holds it; null while its amount is missing. A rate nobody chose yet states no tax.
   PurchaseLineDraft? draft(AppFormat format, String currency, {required bool withVat}) {
+    if (_saved case final saved? when _savedAs == _now) return saved;
     final cents = grossCents(format, currency);
     if (cents == null) return null;
     final rate = withVat ? percent : 0.0;
@@ -206,23 +243,26 @@ class BillLines extends ChangeNotifier {
     return gone;
   }
 
-  /// Puts [next] in place of the lines nobody touched and answers those; the touched ones stay in front. An empty line
-  /// stands there where nothing else would.
+  /// Puts [next] in place of the lines nobody touched and answers those; the touched ones stay in front and charge no order
+  /// line any more. An empty line stands there where nothing else would.
   List<BillLineEntry> replaceUntouched(List<BillLineEntry> next) {
     final gone = [for (final l in all) if (!l.isTouched) l];
-    all
-      ..removeWhere(gone.contains)
-      ..addAll(next);
+    all.removeWhere(gone.contains);
+    for (final l in all) {
+      l.orderLine = null;
+    }
+    all.addAll(next);
     kept = next.isNotEmpty && all.length > next.length;
     if (all.isEmpty) all.add(BillLineEntry());
     notifyListeners();
     return gone;
   }
 
-  /// The line that charges the order line [l]: its own copy, else the one of the same item, else the first.
+  /// The line that charges the order line [l]: its own copy, else the one of the same item or the same words, else the first.
   BillLineEntry charging(PurchaseOrderLine l) =>
       all.where((e) => e.orderLine?.lineNo == l.lineNo).firstOrNull ??
       all.where((e) => l.serviceId != null && e.item.value.itemId == l.serviceId).firstOrNull ??
+      all.where((e) => l.description.isNotEmpty && e.description.text == l.description).firstOrNull ??
       all.first;
 
   @override

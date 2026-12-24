@@ -93,5 +93,11 @@
   "purchaseBillLinesKept": "Las líneas que usted escribió siguen junto a las del pedido. Elimine lo que se cobraría dos veces.",
   "@purchaseBillLinesKept": {
     "description": "The form of a supplier's bill"
-  }
+  },
+  "purchaseBillEditTitle": "Editar la factura del proveedor",
+  "purchaseBillChanged": "Alguien ha cambiado este borrador entretanto. No se ha guardado nada y sus datos siguen aquí.",
+  "purchaseBillLoadAgain": "Volver a cargar y descartar mis datos",
+  "purchaseBillDateMissing": "Esta factura todavía no tiene fecha. Necesita la fecha que figura en el papel antes de poder enviarse.",
+  "purchaseBillNoDraft": "Esta factura se ha enviado entretanto y ya no es un borrador. Sus datos no se han guardado.",
+  "purchaseBillReadFailed": "No se ha podido leer el borrador. No se ha cambiado nada; inténtelo de nuevo."
 }

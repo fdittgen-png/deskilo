@@ -159,22 +159,18 @@ export async function switchOn(person, t, titles) {
       await findFeature(app, t, title);
       await app.tap(t('recordsMoreActions'), { beside: title });
       await app.tap(t('processSwitchOn'));
-      await app.see(t('featureOptInTitle')); // these features are not marked stable, so the app asks
-      await app.tap(t('featureOptInConfirm'));
+      await app.idle(); // a function in beta carries its mark and asks nothing
     });
   }
 }
 
-/** Says that the business is a studio, and accepts its classes and passes, which are not marked stable. */
+/** Says that the business is a studio: one yes switches on its classes, its passes and all a studio needs. */
 export async function becomeStudio(person, t) {
   await person.step('says that the business is a studio', async (app) => {
     await openSetting(app, t, t('workspaceSettingsTitle'));
     await app.tap(t('settingLabelBusinessKind'));
     await app.tap(t('businessKindDescStudio')); // the name "Studio" stands there twice, its description once
-    for (const feature of ['featureSessionsTitle', 'featureSessionPassesTitle']) {
-      await app.tap(t('featureOptInStage', { feature: t(feature), stage: '' }).trim());
-    }
-    await app.tap(t('commonSave'));
+    await app.tap(t('businessKindUse'));
   });
 }
 
