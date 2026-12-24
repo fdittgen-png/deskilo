@@ -60,13 +60,19 @@ class BillOrders extends FakePurchaseOrderRepository {
   Future<void> linkBill(String workspaceId, String purchaseId, String? orderId) async => links.add((purchaseId, orderId));
 }
 
-/// An order [id] of the supplier 's-1' with one line per price of [prices], taxed at [vat]; [received] of each has arrived.
-PurchaseOrder billOrder(String id, List<int> prices, {double? vat = 20, String received = '0'}) => PurchaseOrder(
+/// An order [id] of the supplier 's-1' in [state] with one line per price of [prices], taxed at [vat]; [received] of each has arrived.
+PurchaseOrder billOrder(
+  String id,
+  List<int> prices, {
+  double? vat = 20,
+  String received = '0',
+  PurchaseOrderState state = PurchaseOrderState.sent,
+}) => PurchaseOrder(
   id: id,
   reference: id,
   supplierId: 's-1',
   supplierName: 'Agence Numa',
-  state: PurchaseOrderState.sent,
+  state: state,
   currency: 'EUR',
   revision: 1,
   lines: [
