@@ -14,6 +14,9 @@ typedef DemoCategory = ({String id, String code, String filed, bool retired});
 /// What a supplier owes for the part of the credit note [noteId] its bill could not take, since [day].
 typedef DemoOwedCredit = ({String id, String noteId, int amountCents, DateTime day});
 
+/// What the bank movement [lineId] paid back of the supplier's credit [creditId].
+typedef DemoSupplierRefund = ({String creditId, String lineId, int amountCents});
+
 /// The credit notes applied to the bill [billId] in [b].
 Iterable<PurchaseDetail> demoNotesOf(DemoPurchaseBook b, String billId) => b.held.where(
   (d) =>
@@ -87,6 +90,9 @@ abstract class DemoPurchaseBook {
 
   /// What the suppliers owe, in the order the notes were applied. What was used of it stands in the allocations.
   final List<DemoOwedCredit> owedCredits = [];
+
+  /// What the suppliers paid back of their credits, by the bank movement that brought it; a refund taken back is gone.
+  final List<DemoSupplierRefund> refunds = [];
 
   /// The purchase each document request answered.
   final Map<String, String> requests = {};

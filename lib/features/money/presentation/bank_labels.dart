@@ -46,6 +46,9 @@ String bankLineStatusLabel(
   String Function(DateTime day)? date,
 }) =>
     switch (line.status) {
+      // A supplier's refund: whose, on which credit note, and what is still free of a movement partly used.
+      BankLineStatus.open || BankLineStatus.matched when line.supplierMoney.refunds.isNotEmpty =>
+        _supplierRefundLabel(l10n, line, money),
       BankLineStatus.open => _openLabel(l10n, line, money),
       // Several invoices, or something beside the one: how many, how much of the money, and what is still credit.
       BankLineStatus.recorded || BankLineStatus.pending || BankLineStatus.matched
@@ -100,6 +103,13 @@ String _oneInvoice(StoredBankLine line) => line.invoiceNumber ?? line.allocation
 
 /// An open movement: money in waiting, or money out; #5202 how much of it is
 /// left once partly mapped; #5201 the bill recorded from it, waiting or approved.
+String _supplierRefundLabel(AppLocalizations l10n, StoredBankLine line, String Function(int cents)? money) => [
+  for (final r in line.supplierMoney.refunds) l10n.bankSupplierRefund(r.supplier, r.reference),
+  if (line.supplierMoney.leftCents > 0 && money != null)
+    l10n.bankLineLeftToMap(money(line.supplierMoney.leftCents), money(line.amountCents)),
+].join(' · ');
+
+/// Where a movement still open stands: nothing, partly used, or its bill waiting.
 String _openLabel(AppLocalizations l10n, StoredBankLine line, String Function(int cents)? money) {
   if (line.isMoneyIn) return l10n.bankLineOpen;
   if (line.isPartlyMapped && money != null) {

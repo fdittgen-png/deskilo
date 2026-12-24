@@ -3719,13 +3719,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankNoticeMap => 'Map its movements';
 
   @override
+  String bankOutBillDraft(String number, String amount) {
+    return '$number, $amount, is still a draft';
+  }
+
+  @override
   String bankOutBillDue(String day) {
     return 'due $day';
   }
 
   @override
+  String bankOutBillHeld(String number, String amount, String reason) {
+    return '$number, $amount, is on hold: $reason';
+  }
+
+  @override
   String bankOutBillLeft(String what, String amount) {
     return '$what · $amount left';
+  }
+
+  @override
+  String bankOutBillWaits(String number, String amount) {
+    return '$number, $amount, waits for approval';
   }
 
   @override
@@ -3791,6 +3806,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String bankOutExpectedPeriod(String what, String month) {
     return '$what of $month';
   }
+
+  @override
+  String get bankOutHoldOther => 'the reason is on the bill';
+
+  @override
+  String get bankOutHoldVariance => 'it differs from the goods accepted';
 
   @override
   String get bankOutNone => 'No payment of this amount is recorded as made.';
@@ -4378,6 +4399,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankStatementsTitle => 'Bank statements';
 
   @override
+  String bankSupplierRefund(String supplier, String number) {
+    return 'Refund of $supplier, credit note $number';
+  }
+
+  @override
+  String get bankSupplierRefundBody =>
+      'A supplier owes the business money from a credit note. Matched, the movement settles what the supplier owes; it books no cost and no VAT.';
+
+  @override
+  String get bankSupplierRefundTitle => 'Money a supplier pays back?';
+
+  @override
+  String get bankSupplierRefundUndo => 'Undo the refund';
+
+  @override
   String get bankTakeBackBody =>
       'The payment is reversed on the customer\'s account by a correction and the movement is open again. Why it was taken back stays on record.';
 
@@ -4439,6 +4475,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bankUndoReverseBill =>
       'Also reverse the payment of the bill: the bill is open again';
+
+  @override
+  String get bankUndoSupplierRefundBody =>
+      'The movement is open again and the supplier owes the amount again. The undoing stays on record.';
 
   @override
   String get bankUndoTitle => 'Undo this reconciliation?';

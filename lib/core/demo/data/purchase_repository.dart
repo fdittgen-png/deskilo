@@ -351,6 +351,9 @@ class FakePurchaseRepository extends DemoPurchaseBook
     return demoAsRead(this, done);
   }
 
+  /// What the suppliers owe, read at once by the bank page of the same space.
+  List<SupplierCredit> get supplierCredits => _credits.list();
+
   /// What the suppliers owe, for the space these documents belong to.
   @override
   Future<List<SupplierCredit>> fetchSupplierCredits(String workspaceId) async =>

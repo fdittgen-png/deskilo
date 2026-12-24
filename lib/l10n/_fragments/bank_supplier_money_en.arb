@@ -1,0 +1,78 @@
+{
+  "@@locale": "en",
+  "bankSupplierRefund": "Refund of {supplier}, credit note {number}",
+  "@bankSupplierRefund": {
+    "description": "Offer and status of money in: a supplier pays back what is left of a credit note. supplier is the name, number the credit note number.",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankSupplierRefundTitle": "Money a supplier pays back?",
+  "@bankSupplierRefundTitle": {
+    "description": "Title of the dialog that offers to match money in to a supplier credit."
+  },
+  "bankSupplierRefundBody": "A supplier owes the business money from a credit note. Matched, the movement settles what the supplier owes; it books no cost and no VAT.",
+  "@bankSupplierRefundBody": {
+    "description": "Body of the dialog that offers to match money in to a supplier credit."
+  },
+  "bankSupplierRefundUndo": "Undo the refund",
+  "@bankSupplierRefundUndo": {
+    "description": "Button: take back the refunds a movement carries."
+  },
+  "bankUndoSupplierRefundBody": "The movement is open again and the supplier owes the amount again. The undoing stays on record.",
+  "@bankUndoSupplierRefundBody": {
+    "description": "Body of the undo dialog for a supplier refund, above the reason field."
+  },
+  "bankOutBillHeld": "{number}, {amount}, is on hold: {reason}",
+  "@bankOutBillHeld": {
+    "description": "Money out: the bill of the payee and the amount is on hold. reason is bankOutHoldVariance or bankOutHoldOther.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutBillWaits": "{number}, {amount}, waits for approval",
+  "@bankOutBillWaits": {
+    "description": "Money out: the bill of the payee and the amount is not approved yet.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutBillDraft": "{number}, {amount}, is still a draft",
+  "@bankOutBillDraft": {
+    "description": "Money out: the bill of the payee and the amount is a draft.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutHoldVariance": "it differs from the goods accepted",
+  "@bankOutHoldVariance": {
+    "description": "Reason of a hold inside bankOutBillHeld: the bill and the accepted goods differ."
+  },
+  "bankOutHoldOther": "the reason is on the bill",
+  "@bankOutHoldOther": {
+    "description": "Reason of a hold inside bankOutBillHeld that has no words of its own."
+  }
+}

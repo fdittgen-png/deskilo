@@ -37,6 +37,7 @@ import 'bank_payer_dialog.dart';
 import 'bank_review_sending.dart';
 import 'bank_split_review.dart';
 import 'bank_split_review_parts.dart' show BankOtherEnd;
+import 'bank_supplier_refund_dialog.dart';
 import 'purchase_dialogs.dart' show showPurchaseBillDialog;
 import 'purchases_sheet.dart' show showPurchaseDetail;
 
@@ -53,6 +54,8 @@ class BankLineAsk {
     this.proposed,
     this.names = const {},
     this.bills,
+    this.canMatch = true,
+    this.credit,
   });
 
   final BankImportCommands commands;
@@ -62,6 +65,12 @@ class BankLineAsk {
   final Map<String, String> names;
   final ({String workspaceId, bool canRecordBill})? bills;
 
+  /// The person may match money in to customers' invoices.
+  final bool canMatch;
+
+  /// The supplier's credit chosen beside the movement at the desk: matched at once.
+  final SupplierRefund? credit;
+
   StoredBankLine get line => item.line;
 }
 
@@ -69,6 +78,8 @@ class BankLineAsk {
 /// decided nothing (or went to Invoices).
 Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankLineAsk ask) async {
   final line = ask.line;
+  final refund = await _askSupplierRefund(context, ask);
+  if (refund.decided || !context.mounted) return refund.write;
   final proposed = await _askProposals(context, ask);
   if (proposed.decided || !context.mounted) return proposed.write;
   // An invoice chosen beside the movement at the desk is matched at once.
@@ -148,6 +159,37 @@ Future<Future<void> Function()?> _undoPart(BuildContext context, BankLineAsk ask
 /// What the proposals of a line decided: [decided] when the person confirmed one ([write]) or cancelled; not when
 /// they decide otherwise, or nothing was proposed.
 typedef _Proposed = ({bool decided, Future<void> Function()? write});
+
+/// The refund of a supplier the line of [ask] is, first of all: matched to the credit chosen, or taken back with a
+/// reason. At the desk the credits stand beside the movement, so nothing is asked again there.
+Future<_Proposed> _askSupplierRefund(BuildContext context, BankLineAsk ask) async {
+  final (:line, :commands) = (line: ask.line, commands: ask.commands);
+  final money = line.supplierMoney;
+  final requestId = newRequestId();
+  _Proposed match(SupplierRefund credit) => (
+    decided: true,
+    write: () => commands.matchSupplierCredit(line, creditId: credit.creditId, requestId: requestId),
+  );
+  if (ask.credit case final credit?) return match(credit);
+  final carries = money.refunds.isNotEmpty;
+  final shownBeside = ask.page.listBeside && ask.canMatch;
+  if (!carries && (money.credits.isEmpty || shownBeside)) return (decided: false, write: null);
+  var undo = line.status == BankLineStatus.matched;
+  if (!undo) {
+    final choice = await showBankSupplierRefundDialog(context, line, offerOthers: ask.canMatch);
+    if (choice == null || !context.mounted) return (decided: true, write: null);
+    if (choice.credit case final credit?) return match(credit);
+    if (!choice.undo) return (decided: false, write: null);
+    undo = true;
+  }
+  final why = await showBankUndoDialog(context, ask: const BankUndoAsk(link: BankLinkUndo.supplierRefund));
+  return (
+    decided: true,
+    write: why == null
+        ? null
+        : () => commands.unmatchSupplierCredit(line, reason: why.reason, requestId: requestId),
+  );
+}
 
 /// The other side proposed for the line of [ask]: #5286 the payment out it brought back, first when the bank's label
 /// says a direct debit was returned; #5285 the other side of a transfer between own accounts; else the return.
@@ -261,6 +303,12 @@ Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask) 
   if (answer == null || !context.mounted) return null;
   // The supplier's bill recorded from the line, then matched to it.
   if (answer.expected case final expected?) return recordExpectedBill(context, workspaceId, line, expected);
+  // A bill that waits: released, approved or completed on its own page, then the movements are read again.
+  if (answer.waiting case final bill?) {
+    await showPurchaseDetail(context, workspaceId, bill.purchaseId);
+    await ask.page.readAgain();
+    return null;
+  }
   switch (answer.next) {
     case BankOutNext.recordBill:
       final saved = await showPurchaseBillDialog(context, workspaceId, proposal: ask.item.billProposal);

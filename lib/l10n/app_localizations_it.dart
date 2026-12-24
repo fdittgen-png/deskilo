@@ -3762,13 +3762,28 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankNoticeMap => 'Assegnare i suoi movimenti';
 
   @override
+  String bankOutBillDraft(String number, String amount) {
+    return '$number, $amount, è ancora una bozza';
+  }
+
+  @override
   String bankOutBillDue(String day) {
     return 'scade il $day';
   }
 
   @override
+  String bankOutBillHeld(String number, String amount, String reason) {
+    return '$number, $amount, è bloccata: $reason';
+  }
+
+  @override
   String bankOutBillLeft(String what, String amount) {
     return '$what · restano $amount';
+  }
+
+  @override
+  String bankOutBillWaits(String number, String amount) {
+    return '$number, $amount, attende l\'approvazione';
   }
 
   @override
@@ -3834,6 +3849,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String bankOutExpectedPeriod(String what, String month) {
     return '$what di $month';
   }
+
+  @override
+  String get bankOutHoldOther => 'il motivo è sulla fattura';
+
+  @override
+  String get bankOutHoldVariance => 'differisce dalla merce accettata';
 
   @override
   String get bankOutNone =>
@@ -4425,6 +4446,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankStatementsTitle => 'Estratti conto';
 
   @override
+  String bankSupplierRefund(String supplier, String number) {
+    return 'Rimborso di $supplier, nota di credito $number';
+  }
+
+  @override
+  String get bankSupplierRefundBody =>
+      'Un fornitore deve denaro all\'azienda per una nota di credito. Se Lei riconcilia il movimento, questo salda quanto deve il fornitore; non viene registrato alcun costo né IVA.';
+
+  @override
+  String get bankSupplierRefundTitle => 'Un fornitore Le restituisce denaro?';
+
+  @override
+  String get bankSupplierRefundUndo => 'Annulla il rimborso';
+
+  @override
   String get bankTakeBackBody =>
       'Il pagamento è annullato sul conto del cliente con una correzione e il movimento è di nuovo aperto. Il motivo resta registrato.';
 
@@ -4487,6 +4523,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get bankUndoReverseBill =>
       'Annulla anche il pagamento della fattura: la fattura torna aperta';
+
+  @override
+  String get bankUndoSupplierRefundBody =>
+      'Il movimento è di nuovo aperto e il fornitore deve di nuovo l\'importo. L\'annullamento resta registrato.';
 
   @override
   String get bankUndoTitle => 'Annullare questa riconciliazione?';

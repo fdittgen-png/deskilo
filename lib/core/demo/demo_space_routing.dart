@@ -177,6 +177,10 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     bankStatementRepositoryProvider.overrideWith((ref) {
       return demoPickSpace<FakeBankStatementRepository>(ref, banks)
         ..actingMemberId = (() => fixture.activeMemberId)
+        ..mayPaySuppliers = (() => ref.read(myPermissionsProvider).contains(WorkspacePermission.recordOutgoingPayments))
+        ..mayOpenBills = (() => ref
+            .read(myPermissionsProvider)
+            .any((p) => p == WorkspacePermission.viewFinances || p == WorkspacePermission.managePurchases))
         ..mayUnmatch = (() => ref
             .read(myPermissionsProvider)
             .contains(WorkspacePermission.issueInvoices));

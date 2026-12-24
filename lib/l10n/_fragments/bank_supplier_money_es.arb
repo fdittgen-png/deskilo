@@ -1,0 +1,13 @@
+{
+  "@@locale": "es",
+  "bankSupplierRefund": "Reembolso de {supplier}, nota de crédito {number}",
+  "bankSupplierRefundTitle": "¿Le devuelve dinero un proveedor?",
+  "bankSupplierRefundBody": "Un proveedor debe dinero a la empresa por una nota de crédito. Si usted concilia el movimiento, salda lo que debe el proveedor; no se registra ningún gasto ni IVA.",
+  "bankSupplierRefundUndo": "Deshacer el reembolso",
+  "bankUndoSupplierRefundBody": "El movimiento vuelve a estar abierto y el proveedor vuelve a deber el importe. La anulación queda registrada.",
+  "bankOutBillHeld": "{number}, {amount}, está retenida: {reason}",
+  "bankOutBillWaits": "{number}, {amount}, espera aprobación",
+  "bankOutBillDraft": "{number}, {amount}, todavía es un borrador",
+  "bankOutHoldVariance": "difiere de la mercancía aceptada",
+  "bankOutHoldOther": "el motivo figura en la factura"
+}
