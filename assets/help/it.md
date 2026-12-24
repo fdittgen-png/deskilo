@@ -10967,7 +10967,7 @@ Un documento è una pagina composta da **bande**. L'*intestazione* porta la Sua 
 | Libreria di immagini | Un logo, un timbro o una firma riutilizzati in più progetti | Ha un logo |
 | Scambio di modelli | Un progetto scritto in un file e riletto | Una persona o uno strumento esterno all'app lo modifica |
 
-Due fatti Le evitano sorprese. Lo standard della lettera stampa il destinatario nella finestra a destra per uno spazio francese e a sinistra per uno tedesco, salvo Sua diversa impostazione. E un progetto che non riesce a essere generato non blocca mai un documento: subentra il layout incorporato.
+Due fatti Le evitano sorprese. Lo standard della lettera stampa il destinatario nella finestra a destra per uno spazio francese e a sinistra per uno tedesco, salvo Sua diversa impostazione. E un progetto che non riesce a essere generato non blocca mai un documento: subentra il layout incorporato. Se era il Suo layout, l'app glielo dice; il registro della schermata [Sviluppatore](app:/developer) indica il motivo e il punto del layout.
 
 > **Attenzione** Le parole di un progetto non sono una consulenza legale. L'aspetto e la traduzione da soli non stabiliscono la conformità legale né soddisfano un obbligo di fatturazione elettronica. Ciò che una fattura deve dire si decide in [La Sua identità legale](help:user.money.legal.identity) e lo conferma il Suo commercialista.
 
