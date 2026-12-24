@@ -57,6 +57,17 @@ void main() {
     }
   });
 
+  test('a record made from a code is read whole or not at all', () {
+    const answer = {'record_id': 'r', 'link_id': 'l', 'state': 'requested', 'name': 'Atelier Plume', 'replayed': false};
+    final read = NewLinkedRecord.fromJson(JsonReader(answer));
+    expect((read.recordId, read.linkId, read.state), ('r', 'l', BillingPartyLinkState.requested));
+    expect((read.name, read.replayed), ('Atelier Plume', false));
+    for (final key in answer.keys) {
+      expect(() => NewLinkedRecord.fromJson(JsonReader({...answer}..remove(key))), unreadable, reason: key);
+    }
+    expect(() => NewLinkedRecord.fromJson(JsonReader({...answer, 'state': 'later'})), unreadable);
+  });
+
   test('a rental without a charge has none; a business without its list is a failed read', () {
     const rental = {'place': 'Salle', 'from': '2027-01-12T08:00:00Z', 'until': '2027-01-12T10:00:00Z', 'charge_cents': null, 'currency': 'EUR'};
     final read = LinkedRentals.fromJson(JsonReader(const {'link_id': 'l', 'business': 'Coworkonti', 'rentals': [rental]}));

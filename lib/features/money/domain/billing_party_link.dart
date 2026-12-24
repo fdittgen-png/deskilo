@@ -10,22 +10,6 @@ import 'business_link.dart';
 
 export 'business_link.dart';
 
-/// Where a link stands.
-enum BillingPartyLinkState {
-  requested,
-  confirmed,
-  refused,
-  revoked;
-
-  /// The wire word; an unknown word reads as [requested], which grants nothing.
-  static BillingPartyLinkState fromWire(Object? word) => switch (word) {
-    'confirmed' => confirmed,
-    'refused' => refused,
-    'revoked' => revoked,
-    _ => requested,
-  };
-}
-
 /// One of the seller's links, as the seller reads it.
 class BillingPartyLink {
   const BillingPartyLink({

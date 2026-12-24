@@ -3,9 +3,11 @@
 -- or a new one, and the opposite link is confirmed with it. The same decision again makes nothing more; what could not be
 -- made is said, and the decision stands. A confirmed link gives the details a business prints on its invoices, a message
 -- to the person who agreed to it, and to the customer what it rents: place, times and charge. An ended link gives none of
--- them, and a third business reads nothing. The business that asked is told the answer once. Rolled back.
+-- them, and a third business reads nothing. The business that asked is told the answer once. A code also makes a new
+-- customer or supplier with its link asked, in one step: only the name is known then, and a refusal leaves nothing.
+-- Rolled back.
 begin;
-select plan(85);
+select plan(108);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -340,6 +342,75 @@ select set_config('t.l6', pg_temp.ask_party(1, 'teacher', 451, pg_temp.code(2, 1
 select is(pg_temp.decide_party(2, current_setting('t.l6'), true, 'new'), 'ERR DKU07', 'a teacher''s link has no opposite one');
 select is(pg_temp.j(pg_temp.as_user(2, format('select public.decide_party_link_v1(%L, true)::text', current_setting('t.l6')))) #>> '{mirror,state}',
   'none', 'and is confirmed without');
+
+-- ── a new customer or supplier from a code ──
+create or replace function pg_temp.fresh(n int, p_ws int, p_kind text, p_code text, p_req int, p_client boolean default false)
+returns text language sql as $f$
+  select pg_temp.as_user(n, format('select public.link_new_record_by_code_v1(%L, %L, %L, %L)::text',
+    pg_temp.u(p_ws), p_kind, p_code, pg_temp.u(p_req)), p_client)
+$f$;
+-- what business 103 holds: suppliers, billing customers, links asked of others
+create or replace function pg_temp.held() returns text language sql as $f$
+  select concat_ws('|', (select count(*) from public.suppliers where workspace_id = pg_temp.u(103)),
+    (select count(*) from public.billing_parties where workspace_id = pg_temp.u(103)),
+    (select count(*) from public.party_links where workspace_id = pg_temp.u(103)),
+    (select count(*) from public.billing_party_links where workspace_id = pg_temp.u(103)))
+$f$;
+create or replace function pg_temp.unused(p_code text) returns boolean language sql as $f$
+  select used_at is null and link_id is null and party_link_id is null from public.billing_party_link_codes
+   where code_hash = public.billing_party_link_code_hash(p_code)
+$f$;
+select set_config('t.c1', pg_temp.code(2, 102, 921), false), set_config('t.c2', pg_temp.code(2, 102, 922), false),
+       set_config('t.c3', pg_temp.code(2, 102, 923), false), set_config('t.c4', pg_temp.code(2, 102, 924), false),
+       set_config('t.own', pg_temp.code(5, 103, 925), false), set_config('t.old', pg_temp.code(2, 102, 926), false);
+update public.billing_party_link_codes set created_at = now() - interval '15 days', expires_at = now() - interval '1 day'
+ where code_hash = public.billing_party_link_code_hash(current_setting('t.old'));
+select is(pg_temp.fresh(5, 103, 'supplier', 'AAAAA-AAAAA', 820), 'ERR DKU06', 'a code of nobody is refused');
+select is(pg_temp.fresh(5, 103, 'supplier', current_setting('t.old'), 820), 'ERR DKU06', 'an expired code the same');
+select is(pg_temp.fresh(5, 103, 'customer', current_setting('t.own'), 820), 'ERR DKU06', 'and the code of the own business');
+select is(pg_temp.fresh(3, 102, 'supplier', current_setting('t.own'), 820) || pg_temp.fresh(3, 102, 'customer', current_setting('t.own'), 820),
+  'ERR DKN01ERR DKN01', 'who manages neither the suppliers nor the customers makes none');
+select is(pg_temp.fresh(5, 103, 'supplier', current_setting('t.c1'), 820, true) || pg_temp.fresh(5, 103, 'customer', current_setting('t.c1'), 820, true),
+  'ERR DKN01ERR DKN01', 'nor does an assistant');
+select is(pg_temp.fresh(5, 103, 'teacher', current_setting('t.c1'), 820), 'ERR DKU07', 'a teacher is not made from a code');
+select is(pg_temp.as_user(5, format('select public.link_new_record_by_code_v1(%L, %L, %L, null)::text', pg_temp.u(103), 'supplier',
+  current_setting('t.c1'))), 'ERR DKU07', 'a request names its id');
+select is(pg_temp.held(), '1|0|0|0', 'a refusal leaves neither a record nor a link');
+select ok(pg_temp.unused(current_setting('t.c1')) and pg_temp.unused(current_setting('t.own')), 'nor a used code');
+
+select set_config('t.n1', pg_temp.fresh(5, 103, 'supplier', current_setting('t.c1'), 821), false);
+select is(pg_temp.j(current_setting('t.n1')) - 'record_id' - 'link_id', '{"state": "requested", "name": "Atelier Plume", "replayed": false}'::jsonb,
+  'a code makes a supplier with the name the other business prints, and its link is asked');
+select is(pg_temp.keys(pg_temp.j(current_setting('t.n1'))), 'link_id name record_id replayed state', 'the answer says nothing else');
+select is((select concat_ws('|', s.name, s.tax_id_entered || s.tax_identifier || s.street || s.postal_code || s.city || s.country_code || s.contact,
+                    l.state, l.target_workspace_id, l.requested_by)
+             from public.suppliers s join public.party_links l on l.supplier_id = s.id
+            where s.id::text = pg_temp.j(current_setting('t.n1')) ->> 'record_id' and l.id::text = pg_temp.j(current_setting('t.n1')) ->> 'link_id'),
+  concat_ws('|', 'Atelier Plume', '', 'requested', pg_temp.u(102), pg_temp.u(205)), 'the supplier carries the name alone');
+select is(pg_temp.card(5, pg_temp.j(current_setting('t.n1')) ->> 'link_id'), 'ERR DKU04', 'and its details are not read before the other business confirms');
+select set_config('t.n2', pg_temp.fresh(5, 103, 'customer', current_setting('t.c2'), 822), false);
+select is((select concat_ws('|', b.company, b.first_name || b.last_name || b.street || b.postal_code || b.city || b.country_code || b.vat_id
+                    || b.legal_id || b.email || b.phone, m.status, l.state, l.target_workspace_id)
+             from public.billing_parties b join public.members m on m.id = b.member_id join public.billing_party_links l on l.member_id = b.member_id
+            where b.member_id::text = pg_temp.j(current_setting('t.n2')) ->> 'record_id' and l.id::text = pg_temp.j(current_setting('t.n2')) ->> 'link_id'),
+  concat_ws('|', 'Atelier Plume', '', 'customer', 'requested', pg_temp.u(102)), 'a code makes a billing customer the same way');
+select is(pg_temp.held(), '2|1|1|1', 'one record and one link of each kind');
+select is(pg_temp.j(pg_temp.fresh(5, 103, 'supplier', current_setting('t.c1'), 821)), pg_temp.j(current_setting('t.n1')) || '{"replayed": true}',
+  'the same request again answers the same supplier and link');
+select is(pg_temp.j(pg_temp.fresh(5, 103, 'customer', current_setting('t.c2'), 822)), pg_temp.j(current_setting('t.n2')) || '{"replayed": true}',
+  'and the same customer and link');
+select is(pg_temp.fresh(5, 103, 'supplier', current_setting('t.c3'), 821), 'ERR DKU07', 'a request id stands for one code');
+select is(pg_temp.fresh(5, 103, 'supplier', current_setting('t.c1'), 823) || pg_temp.fresh(1, 101, 'supplier', current_setting('t.c1'), 823),
+  'ERR DKU06ERR DKU06', 'a used code names nobody again, here or in another business');
+update public.suppliers set name = 'Plume, printer' where id::text = pg_temp.j(current_setting('t.n1')) ->> 'record_id';
+select is(pg_temp.j(pg_temp.fresh(5, 103, 'supplier', current_setting('t.c3'), 824)),
+  pg_temp.j(current_setting('t.n1')) || '{"replayed": true, "name": "Plume, printer"}', 'a supplier already linked to that business is the answer, by its own name');
+select is(pg_temp.j(pg_temp.fresh(5, 103, 'customer', current_setting('t.c3'), 825)), pg_temp.j(current_setting('t.n2')) || '{"replayed": true}',
+  'and so is a customer');
+select is(pg_temp.held() || pg_temp.unused(current_setting('t.c3')), '2|1|1|1true', 'no second record is made, and the code stays unused');
+select pg_temp.as_user(5, format('select public.revoke_party_link_v1(%L)::text', pg_temp.j(current_setting('t.n1')) ->> 'link_id'));
+select isnt(pg_temp.j(pg_temp.fresh(5, 103, 'supplier', current_setting('t.c4'), 826)) ->> 'record_id', pg_temp.j(current_setting('t.n1')) ->> 'record_id',
+  'after the end of that link a code makes a new supplier');
 
 select * from finish();
 rollback;

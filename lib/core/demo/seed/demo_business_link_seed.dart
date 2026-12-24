@@ -4,6 +4,7 @@
 // or customers, the asking business is told the answer once, and a confirmed link gives the other's details.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 
+import '../data/demo_customers_domain.dart';
 import '../data/fake_billing_customers.dart';
 import '../data/fake_business_links.dart';
 import '../data/supplier_repository.dart';
@@ -29,6 +30,7 @@ FakeBusinessLinkRepository _wire(DemoFixture fixture) {
     customers: _customerRecords(fixture),
     suppliers: _supplierRecords(fixture),
     cardOf: (id) => _cardOf(fixture, id),
+    businessOfCode: customerLinks.businessOfCode,
     mayRead: (id, {required customer}) async {
       for (final right in customer ? _customerReaders : const ['managePurchases']) {
         if (await demoHoldsRight(fixture, id, right)) return true;

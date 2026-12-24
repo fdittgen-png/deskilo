@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What a confirmed link gives, read from the server.
+// What a link between two businesses gives, read from the server, and a new record from a code.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -35,5 +35,15 @@ class SupabaseBusinessLinkRepository implements BusinessLinkRepository {
     final rows = await _client.rpc<Object?>(fn, params: {'p_workspace_id': workspaceId});
     if (rows is! List) throw JsonShapeException(fn, 'links', 'List', '${rows.runtimeType}');
     return [for (final row in rows) LinkedRentals.fromJson(JsonReader.of(row, context: fn))];
+  }
+
+  @override
+  Future<NewLinkedRecord> newRecord(String workspaceId, NewLinkedRecordKind kind, String code, String requestId) async {
+    const fn = 'link_new_record_by_code_v1';
+    final answer = await _client.rpc<Object?>(
+      fn,
+      params: {'p_workspace_id': workspaceId, 'p_kind': kind.wire, 'p_code': code, 'p_request_id': requestId},
+    );
+    return NewLinkedRecord.fromJson(JsonReader.of(answer, context: fn));
   }
 }

@@ -4,6 +4,7 @@
 // VAT number, a person who buys for themselves, and a business abroad, so the
 // customer list reads like a freelancer's. They are synthetic and belong to the
 // Demo's seller space alone.
+import '../data/demo_customers_domain.dart';
 import '../data/fake_billing_customers.dart';
 
 const _customers = <BillingParty>[

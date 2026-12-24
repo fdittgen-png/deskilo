@@ -2,6 +2,7 @@
 //
 // The two kinds of links as one relation, in memory: the Demo and the tests decide, read and write over a link with the
 // server's rules. One decision confirms the opposite link too; what could not be made is said, and the decision stands.
+// A code of another business makes a customer or a supplier with its name alone, and asks for the link.
 import 'dart:async';
 
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
@@ -83,6 +84,18 @@ abstract interface class FakeLinkSide {
 
   /// Tells the business that asked its [answer], once.
   Future<void> tellAnswer(FakeLinkAnswer answer);
+
+  /// The record whose link the request [requestId] of [mine] asked; null when it asked none.
+  String? recordOfRequest(String mine, String requestId);
+
+  /// Asks for the link of the record [recordId], called [name], with [code], as the record's own request does.
+  Future<({String id, BillingPartyLinkState state})> askFor(
+    String mine,
+    String recordId,
+    String name,
+    String code,
+    String requestId,
+  );
 }
 
 /// Refuses a mirror no decision takes: one on a refusal, or of a teacher's link.
@@ -136,7 +149,7 @@ typedef _Opposite = ({
   bool oneTaxId,
 });
 
-/// What a confirmed link gives, and the making of its opposite.
+/// What a confirmed link gives, the making of its opposite, and a new record from a code.
 class FakeBusinessLinkRepository implements BusinessLinkRepository {
   FakeBusinessLinkRepository({
     required this.customerLinks,
@@ -144,6 +157,7 @@ class FakeBusinessLinkRepository implements BusinessLinkRepository {
     required this.customers,
     required this.suppliers,
     required this.cardOf,
+    required this.businessOfCode,
     required this.mayRead,
     required this.mayPurchase,
     required this.send,
@@ -158,6 +172,9 @@ class FakeBusinessLinkRepository implements BusinessLinkRepository {
 
   /// What a business states about itself.
   final BusinessCard Function(String workspaceId) cardOf;
+
+  /// The business a typed code names, for a business that asks; null for every code that does not work. It uses nothing.
+  final String? Function(String typed, String askingWorkspaceId) businessOfCode;
 
   /// Whether the signed-in person may read the customers (or the suppliers) of a business.
   final FutureOr<bool> Function(String workspaceId, {required bool customer}) mayRead;
@@ -312,4 +329,49 @@ class FakeBusinessLinkRepository implements BusinessLinkRepository {
           LinkedRentals(linkId: l.id, business: cardOf(l.mine).legalName, rentals: rentals(l.mine, l.recordId)),
     ];
   }
+
+  @override
+  Future<NewLinkedRecord> newRecord(String workspaceId, NewLinkedRecordKind kind, String code, String requestId) async {
+    final (side, records) = switch (kind) {
+      NewLinkedRecordKind.customer => (customerLinks, customers),
+      NewLinkedRecordKind.supplier => (supplierLinks, suppliers),
+    };
+    if (!await records.mayManage(workspaceId)) {
+      throw const BillingPartyLinkRefusal(BillingPartyLinkRefusalKind.notAllowed);
+    }
+    NewLinkedRecord answer(String recordId, String linkId, BillingPartyLinkState state, {required bool replayed}) =>
+        NewLinkedRecord(
+          recordId: recordId,
+          linkId: linkId,
+          state: state,
+          name: records.nameOf(workspaceId, recordId) ?? '',
+          replayed: replayed,
+        );
+    var record = side.recordOfRequest(workspaceId, requestId);
+    final again = record != null;
+    if (record == null) {
+      final other = businessOfCode(code, workspaceId);
+      if (other == null) throw const BillingPartyLinkRefusal(BillingPartyLinkRefusalKind.unknownBusiness);
+      final live = side.rows.where((l) => l.mine == workspaceId && l.other == other && _isLive(l.state));
+      final standing = live.where((l) => l.state == BillingPartyLinkState.confirmed).firstOrNull ?? live.firstOrNull;
+      // answered here: the request of a record would use the code up
+      if (standing != null) return answer(standing.recordId, standing.id, standing.state, replayed: true);
+      record = await records.create(workspaceId, _nameOnly(cardOf(other)));
+    }
+    final link = await side.askFor(workspaceId, record, records.nameOf(workspaceId, record) ?? '', code, requestId);
+    return answer(record, link.id, link.state, replayed: again);
+  }
+
+  /// What is known of a business before it confirms a link: its name.
+  static BusinessCard _nameOnly(BusinessCard card) => BusinessCard(
+    legalName: card.legalName,
+    street: '',
+    postalCode: '',
+    city: '',
+    countryCode: '',
+    vatId: '',
+    legalId: '',
+    currency: card.currency,
+    chargesVat: false,
+  );
 }
