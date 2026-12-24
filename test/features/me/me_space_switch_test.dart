@@ -10,7 +10,14 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/mock_providers.dart';
 import 'me_app.dart';
+
+/// Lets the first business of [repo] open on its plan: it has no calendar, which its people would start on.
+void _onThePlan(FakeWorkspaceRepository repo) {
+  final first = repo.workspaces.first;
+  repo.workspaces[0] = first.copyWith(featureFlags: {...first.featureFlags, 'calendarTab': false});
+}
 
 void main() {
   for (final (reducedMotion, delayed, overview) in [
@@ -33,11 +40,13 @@ void main() {
         repo.workspaces[1] = repo.workspaces[1].copyWith(
           featureFlags: {
             ...repo.workspaces.first.featureFlags,
+            'calendarTab': true,
             'placeBooking': false,
             'workspaceOverview': overview,
             if (!overview) 'calendarHub': false,
           },
         );
+        _onThePlan(repo);
         final targetReady = Completer<void>();
         final router = await pumpMeApp(
           tester,
@@ -68,7 +77,8 @@ void main() {
         }
         expect(
           router.state.uri.path,
-          overview ? '/workspace-overview' : '/messages',
+          '/calendar',
+          reason: 'a member starts there, also where the business has an overview',
         );
         expect(find.byType(ReserveScreen), findsNothing);
 
@@ -86,6 +96,7 @@ void main() {
     tester,
   ) async {
     final repo = twoSpaces();
+    _onThePlan(repo);
     final targetReady = Completer<void>();
     final router = await pumpMeApp(
       tester,

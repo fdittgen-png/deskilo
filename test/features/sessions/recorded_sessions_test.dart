@@ -5,17 +5,19 @@
 import 'package:deskilo/core/data/host_read.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/features/sessions/domain/session_engagement_choice.dart';
+import 'package:deskilo/features/sessions/domain/session_leaders.dart';
 import 'package:deskilo/features/sessions/presentation/session_practitioners_screen.dart';
 import 'package:deskilo/features/sessions/providers/my_sessions_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_booking_providers.dart'
     show appointmentServicesProvider, sessionClientSearchProvider, sessionTeachersProvider;
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
-import 'package:deskilo/features/sessions/providers/session_roster_providers.dart' show sessionRosterProvider;
+import 'package:deskilo/features/sessions/providers/session_roster_providers.dart' show rosterDayProvider, sessionRosterProvider;
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
@@ -24,6 +26,25 @@ import '../../helpers/recording_switch.dart';
 /// Ana is a member of the business who teaches, Ben teaches and is no member.
 const _ana = SessionPractitioner(id: 'p-ana', displayName: 'Ana Vraie', memberId: 'm-ana', linkedToMember: true);
 const _ben = SessionPractitioner(id: 'p-ben', displayName: 'Ben Vrai', publicLines: 'Ben teaches on Mondays');
+
+/// Ana leads and Ben organises, as an answer names them.
+const _led = [
+  SessionLeader('p-ana', name: 'Ana Vraie'),
+  SessionLeader('p-ben', role: LeaderRole.organiser, name: 'Ben Vrai'),
+];
+
+/// The timetable of a business: one entry the two lead, and one date of it.
+class _Timetable extends InMemorySessionTimetable {
+  _Timetable() : super(today: () => DateTime(2026, 12, 24), location: () => tz.UTC);
+
+  @override
+  Future<EntryLeaders?> leadersOf(String workspaceId, String entryId, {DateTime? on}) async => const EntryLeaders(
+    leaders: _led,
+    capacity: 5,
+    maxLeaders: 4,
+    date: DateLeaders(leaders: _led, capacity: 3, ownCapacity: true, booked: 2),
+  );
+}
 
 /// The bookings of a business, answering only what these tests read.
 class _Bookings implements SessionBookingPort {
@@ -69,6 +90,27 @@ class _Waiting implements SessionEngagementPort {
 /// The roster of one session of Ana's with one client on it, who also owes a course they gave up.
 class _Roster implements SessionRosterPort {
   @override
+  Future<List<RosterDaySession>> day(
+    String workspaceId, {
+    required DateTime from,
+    required DateTime to,
+    bool mine = false,
+  }) async => [
+    RosterDaySession(
+      id: 'x',
+      startsAt: DateTime(2026, 12, 24, 9),
+      endsAt: DateTime(2026, 12, 24, 10),
+      state: RosterSessionState.scheduled,
+      service: 'Yoga',
+      practitioner: 'Ana Vraie',
+      capacity: 5,
+      booked: 1,
+      attended: 0,
+      leaders: _led,
+    ),
+  ];
+
+  @override
   Future<SessionRoster> roster(String workspaceId, String sessionId) async => SessionRoster(
     sessionId: sessionId,
     startsAt: DateTime(2026, 12, 24, 9),
@@ -77,6 +119,7 @@ class _Roster implements SessionRosterPort {
     service: 'Yoga',
     practitioner: 'Ana Vraie',
     capacity: 5,
+    leaders: _led,
     places: const [
       RosterPlace(bookingId: 'b', memberId: 'm-cleo', person: 'Cleo Vraie', state: RosterPlaceState.booked),
     ],
@@ -117,6 +160,7 @@ class _Directory implements ClassDirectory {
       capacity: 5,
       left: 2,
       teacher: 'Ana Vraie',
+      leaders: _led,
     ),
   ]);
 
@@ -148,6 +192,8 @@ ProviderContainer _filmed(InMemorySessionResources resources) => ProviderContain
     sessionRosterPortProvider.overrideWithValue(_Roster()),
     sessionClientsPortProvider.overrideWithValue(_Clients()),
     classDirectoryProvider.overrideWith((ref, _) => _Directory()),
+    sessionTimetableRepositoryProvider.overrideWithValue(_Timetable()),
+    workspaceContextProvider.overrideWith((ref) async => null),
   ],
 );
 
@@ -174,6 +220,20 @@ void main() {
     expect(services.single.practitioners.map((p) => p.name), [ana, ben]);
     expect((await _read(c, sessionEngagementsWaitingProvider('ws'))).single.practitionerName, ana);
     expect((await c.read(classFeedReaderProvider('ws'))(0)).items.single.teacher, ana);
+  });
+
+  test('everybody who leads a class keeps their role and has their invented name on every page', () async {
+    final c = _filmed(_resources());
+    void invented(List<SessionLeader> leaders) =>
+        expect([for (final l in leaders) (l.name, l.role)], [(ana, LeaderRole.teacher), (ben, LeaderRole.organiser)]);
+
+    final entry = (await _read(c, sessionEntryLeadersProvider((workspaceId: 'ws', entryId: 'e', on: DateTime(2026, 12, 24)))))!;
+    invented(entry.leaders);
+    invented(entry.date!.leaders);
+    expect((entry.maxLeaders, entry.date!.capacity, entry.date!.ownCapacity, entry.date!.booked), (4, 3, true, 2));
+    invented((await _read(c, sessionRosterProvider((workspaceId: 'ws', sessionId: 'x')))).leaders);
+    invented((await _read(c, rosterDayProvider((workspaceId: 'ws', day: DateTime(2026, 12, 24), mine: false)))).single.leaders);
+    invented((await c.read(classFeedReaderProvider('ws'))(0)).items.single.leaders);
   });
 
   test('a client has the invented name of the members in a roster and in the search', () async {

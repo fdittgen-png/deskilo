@@ -135,6 +135,7 @@ You want to find an invoice, see whether it is paid and get its PDF.
 
 - The statuses are **Open**, **Awaiting validation**, **Paid**, **Partially paid**, **Partially paid · remainder cancelled** and **Refunded**. An open invoice says when it is due or how many days it is overdue, and how many reminders you have received. On the due day itself it says **Due today**; it is overdue from the day after.
 - Tap the payment icon on an open invoice to go to **Payments**.
+- An open invoice in euros can be paid by bank transfer without typing: tap **Copy payment details**, or scan the code with your bank app. The code is also on the invoice and on a reminder, and asks for what is still to pay.
 - If the list is empty, the workspace has not invoiced you yet; it invoices a month once it closes.
 - Invoices cannot be edited. A wrong invoice is marked **Erroneous** and replaced by a new one, and the erroneous one leaves your list. When invoices are regrouped into one, the regrouped invoice replaces them in your list.
 - A line invoiced by the hour, the day or a weight (for example *1.5 h at 90 EUR*, or *0.75 kg at 12.5 EUR per 10 kg*) shows under its label the exact quantity, its unit and the price it was entered at, as the PDF prints them; its amount is the one fixed when the invoice was issued. A line recorded by a newer version of the app is shown as written and says it cannot be used here: update the app to work with it.
@@ -440,6 +441,7 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 - Choose the **Purchase order** the bill is for and its amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Under **Compared with the order**, a line that charges more than was accepted offers **Take the accepted quantity** while you enter the bill.
 - Somebody else decides a bill you captured or sent: its page shows **Waiting for:** and the names of those who can.
 - If nobody else can decide, you do: the button says **Approve (you are the only one who can)**. Somebody who was invited but has not joined, a paused member and a member without a login do not count. The decision is kept on the page of the bill, under **Decided by the only person who could**, and under **Events**. As soon as a second person can decide, the next bill of yours waits for them.
+- On a test side that was never live, the owner approves and pays their own bill alone, even when somebody else could. The page says who would decide on the live side: see [What a test space is for](help:user.advanced.test-space).
 - **Allow yourself up to an amount** on a waiting bill opens the setting **Amount below which one person may decide their own bills and reimbursements (currency units)**. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.
 - Each document shows its approval, its settlement (**Unpaid**, **Partly settled**, **Settled**, **Nothing owed**) and its accounting state apart.
 - Capturing a bill needs **Capture supplier bills**. Deciding one needs **Approve expenses**.
@@ -462,6 +464,8 @@ The goods of an order have come and you want to say what arrived, and have it in
 
 **Good to know**
 
+- **Goods you bought and brought back yourself** need no order beforehand: under **New order** choose the supplier, the items and the quantities, then tap **Already here**. The order is saved and marked as sent, without a mail, and this form opens. Close it and the order waits for its delivery.
+- A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. **Last paid** shows the price of the latest bill. When you change the price, **Remember for this supplier** keeps it for the next order once this one is sent.
 - What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
 - **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
 - **Place for the whole delivery** sends every line to one place. With a single place it is not shown.

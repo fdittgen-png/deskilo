@@ -86,8 +86,8 @@ String meCalendarUid(MeCalendarItem item) =>
 /// The product identifier of the person's calendar file.
 const _meCalendarProdId = '-//DesKilo//Calendar//EN';
 
-/// The file of [items]: each date with its title ([titleOf]) and business; a date without an end is a whole day, the
-/// day [dayOf] gives it.
+/// The file of [items]: each date with its title ([titleOf]) and business; an all-day item is its own day, and a date
+/// without an end is a whole day too, the day [dayOf] gives it.
 String meCalendarFileText(
   List<MeCalendarItem> items, {
   required DateTime now,
@@ -95,7 +95,7 @@ String meCalendarFileText(
   required DateTime Function(DateTime) dayOf,
 }) => serializeCalendarEvents([
   for (final i in items)
-    if (i.until case final until?)
+    if (i.until case final until? when !i.allDay)
       CalendarSnapshot(
         uid: meCalendarUid(i),
         stampUtc: now.toUtc(),
@@ -105,7 +105,7 @@ String meCalendarFileText(
         location: i.business,
         status: CalendarEventStatus.confirmed,
       )
-    else if (dayOf(i.at) case final day)
+    else if (i.day ?? dayOf(i.at) case final day)
       CalendarSnapshot(
         uid: meCalendarUid(i),
         stampUtc: now.toUtc(),

@@ -129,6 +129,7 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 - Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla. La única otra excepción: un propietario que es la única persona que puede decidir la decide ([reglas de validación](help:user.validation.overview)).
 - Su propia solicitud en espera dice qué se propuso y **A la espera de:** con los nombres. Si muestra **Retirar**, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva o un gasto se recupera donde usted lo hizo; al cancelar una reserva se retira también su solicitud.
 - Si usted es el propietario y nadie más puede decidir, la solicitud ofrece **Decidirlo usted mismo**, y la lista de lo que le espera la muestra. La decisión queda registrada como tomada a solas. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. En cuanto una segunda persona puede decidir, su próxima solicitud la espera.
+- En un lado de prueba que nunca fue real, el propietario decide su propia solicitud aunque otra persona pudiera hacerlo: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
 - Una reserva, un pago, un servicio o la eliminación de un registro de uso que usted introduce para una persona con cuenta espera a esa persona, también si está en pausa o se ha ido. La solicitud lo dice, y usted puede recuperarla.
 - Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación o un cargo caduca en su lugar.
 - Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.
@@ -393,6 +394,8 @@ Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 - Encuentra a las personas que han elegido ser localizables: cada persona decide en **Quién puede iniciar una conversación conmigo**.
 - En un grupo, toque su nombre para ver los miembros; un administrador puede añadir o quitar personas, cambiarle el nombre o permitir que solo escriban los administradores (**Solo los admins pueden escribir**). Cualquiera puede **Salir del grupo**.
 - Un mensaje largo está limitado a 4000 caracteres.
+- Un espacio aparece una sola vez. Si usted solo comparte su lado de prueba, su nombre lleva la marca **DEV**, igual que cada conversación dentro de él.
+- Quien gestiona los miembros lee también cuántas personas del espacio no tienen cuenta: no reciben mensajes. **Invitarlas** las muestra en una lista, **Escribir un correo** abre su propio programa de correo con las direcciones en copia oculta.
 
 **Véase también:** [Solicitudes de mensaje](help:user.collaborate.message-requests)
 

@@ -77,6 +77,9 @@ Vous allez changer des prix, des règles ou le plan et vous voulez d'abord voir 
 - L'interrupteur **Type d’espace** dans [Réglages](app:/settings) (sous **Gouvernance**) indique de quel type est un espace. Seuls les propriétaires le voient.
 - Déclarer un espace en production demande **Déclarer cet espace en production ?** — la bannière disparaît et les documents perdent leur filigrane. Les factures déjà émises gardent le filigrane qu'elles avaient.
 - Ne déclarez la production que lorsque les factures qui quittent l'espace sont vraiment dues.
+- **Décider comme deuxième personne (côté test)** : sur un côté test qui n'a jamais été réel, son propriétaire prend les décisions qui attendent une deuxième personne : une demande, une facture de fournisseur, un paiement, une créance, un avoir. La page nomme qui déciderait du côté réel, et l'historique indique que la décision a été prise seul du côté test. Un espace qui a été réel continue de demander à sa deuxième personne, même après son passage en test.
+- Une facture, une relance ou une commande que vous envoyez par e-mail depuis le côté test vous parvient à vous, jamais au client ni au fournisseur. Son objet commence par [Test], et la page le dit avant l'envoi. Une notification du côté test dit dès le début qu'il s'agit d'un test.
+- Sous l'interrupteur **Type d’espace**, le côté test d'une paire dit ce qu'il contient. **Afficher ici des noms inventés** remplace à l'écran les noms, les adresses et les photos par des inventés, de ce côté seulement ; rien de ce qui est enregistré ne change.
 - Quand vous invitez quelqu'un, vous pouvez choisir s'il accède aussi à l'espace de production : **Espace de test** ou **Espace de production**. Dans les deux cas, il rejoint l'espace de test.
 
 **Voir aussi:** [Un espace a deux côtés](help:user.advanced.environments)
@@ -424,7 +427,7 @@ Vous voulez garder la trace de ce que vous faites, pour en tirer un document ou 
 
 **Bon à savoir**
 
-- Un enregistrement dure jusqu'à 500 étapes ou 30 minutes, et il est supprimé de l'appareil après 30 jours. Un fichier que vous avez exporté reste là où vous l'avez enregistré.
+- Un enregistrement dure jusqu'à 500 étapes ou 30 minutes, et il est supprimé de l'appareil après 30 jours. Un fichier que vous avez exporté reste là où vous l'avez enregistré. La suppression a lieu au prochain démarrage de l’application, pas pendant que vous consultez la liste. Un enregistrement illisible reste dans la liste jusqu’à ce que vous le supprimiez.
 - Chaque étape nomme l'écran, l'action et ce que l'app a répondu, comme **Réservé** ou **Refusé**.
 - La connexion, le paiement, les messages et les autres écrans protégés ne laissent qu'un repère.
 - Si vous passez à un autre compte ou à un autre espace, l'enregistrement s'arrête.
@@ -538,11 +541,13 @@ Un guide se lit mal, ou une étape pointe vers la mauvaise page. Corrigez-le dan
 1. Dans l'[Assistant de tâches](app:/task-wizard), touchez **Modifier** à côté de votre guide.
 2. Sur une étape, touchez **Écrire le texte** et saisissez votre propre texte.
 3. Sous **Destination de l’étape**, choisissez la page à laquelle l'étape renvoie. Touchez **Ouvrir et mettre en évidence** pour vérifier.
-4. Activez **Le lecteur peut la passer** pour une étape facultative.
-5. Touchez **Enregistrer les modifications**.
+4. Avec les boutons d’une étape, déplacez-la vers le haut ou le bas, ajoutez une note en dessous, réunissez-la avec l’étape suivante ou supprimez-la. Sous **En cas de refus**, écrivez ce qu’il faut faire alors. **Annuler** revient sur la dernière modification.
+5. Activez **Le lecteur peut la passer** pour une étape facultative.
+6. Touchez **Enregistrer les modifications**.
 
 **Bon à savoir**
 
+- Quitter avec des modifications pose d’abord la question. Démarrer le guide ou montrer une étape conserve vos modifications : l’[assistant de tâches](app:/task-wizard) les affiche sous **Pas encore enregistré**. Fermer l’application les perd ; enregistrez-les à la fin.
 - Une étape marquée **Une instruction encore à écrire** attend vos mots. **Une étape que l'enregistreur ne sait pas décrire** et **Faites cette étape vous-même** sont faites par le lecteur.
 - Les étapes sur des écrans protégés, comme le paiement, demandent au lecteur de les faire seul.
 - Vous ne pouvez pas faire attendre à un guide un résultat que son action n'a pas ; cette partie est fixée.

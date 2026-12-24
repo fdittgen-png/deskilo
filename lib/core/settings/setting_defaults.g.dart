@@ -67,7 +67,7 @@ abstract final class SettingDefaults {
   /// `business.more_kinds`
   static const String businessMoreKinds = '';
   /// `business.shop_type`
-  static const String businessShopType = 'grocery';
+  static const String businessShopType = 'other';
   /// `calendar.range_days`
   static const int calendarRangeDays = 400;
   /// `client_records.access_window_months`

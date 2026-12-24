@@ -16,11 +16,11 @@ begin
      or p_workspace_id is null
      or not public.has_permission(p_workspace_id, 'viewFinances') then
     raise exception 'accounting_source_snapshot_v1: not allowed'
-      using errcode = '42501';
+      using errcode = 'DKN01';
   end if;
   if p_from is null or p_to is null or p_to < p_from or p_to - p_from > 366 then
     raise exception 'accounting_source_snapshot_v1: the period must be at most one year'
-      using errcode = '22023';
+      using errcode = 'DKN02', detail = 'period';
   end if;
 
   -- ONE statement: every CTE below reads the same snapshot.
@@ -74,9 +74,9 @@ begin
     -- #2573/#2587: the approved purchase documents of the period, by the
     -- date the document bears (the only date it knows), in the same
     -- snapshot as the sales side.
-    select d.* from public.purchase_documents d
+    select d.*, public.purchase_day(d, ws.tz) as booked_on from ws, public.purchase_documents d
      where d.workspace_id = p_workspace_id and d.state = 'approved'
-       and coalesce(d.original_date, d.received_on) between p_from and p_to
+       and public.purchase_day(d, ws.tz) between p_from and p_to
   ), pln as (
     select l.* from public.purchase_lines l
      where l.workspace_id = p_workspace_id
@@ -188,7 +188,7 @@ begin
           'purchases', coalesce((select jsonb_agg(jsonb_build_object(
               'id', d.id, 'kind', d.kind, 'supplier_id', d.supplier_id,
               'original_reference', d.original_reference,
-              'original_date', d.original_date, 'received_on', d.received_on,
+              'original_date', d.original_date, 'received_on', d.received_on, 'booked_on', d.booked_on,
               'due_on', d.due_on, 'currency', d.currency, 'category', d.category,
               'payer_kind', d.payer_kind, 'payer_member_id', d.payer_member_id,
               'original_document_id', d.original_document_id,
@@ -226,7 +226,7 @@ begin
 
   if v_out is null then
     raise exception 'accounting_source_snapshot_v1: unknown workspace'
-      using errcode = '42501';
+      using errcode = 'DKN01';
   end if;
   return v_out;
 end;

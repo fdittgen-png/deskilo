@@ -29,6 +29,7 @@ import '../../helpers/mock_providers.dart';
 Future<DemoMoney> _pump(
   WidgetTester tester, {
   DemoMoney? money,
+  FakeWorkspaceRepository? workspace,
   Size size = const Size(800, 1600),
   List<Override> extra = const [],
   ServiceCategoryRepository? categories,
@@ -40,7 +41,7 @@ Future<DemoMoney> _pump(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(money: money, serviceCategories: categories),
+        ...standardTestOverrides(money: money, workspace: workspace, serviceCategories: categories),
         ...extra,
       ],
       child: const DeskiloApp(),
@@ -66,7 +67,7 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
-Finder _key(String k) => find.byKey(ValueKey(k));
+Finder _key(String k, {bool skipOffstage = true}) => find.byKey(ValueKey(k), skipOffstage: skipOffstage);
 
 /// The currency written beside the amount in the field of key [k].
 String? _currencyOf(WidgetTester tester, String k) =>
@@ -78,6 +79,24 @@ void main() {
     await _openNew(tester);
     expect(_currencyOf(tester, 'services-price'), 'EUR');
   });
+
+  for (final (regime, hint) in [('vat_registered', 'Price, VAT included'), ('exempt', null)]) {
+    for (final width in [390.0, 768.0, 1440.0]) {
+      testWidgets('the price fields say ${hint ?? 'only their name'}: $regime, ${width.round()} wide', (tester) async {
+        final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: {'promotions': true});
+        workspace.workspaces[0] = workspace.workspaces[0].copyWith(vatRegime: regime);
+        await _pump(tester, workspace: workspace, size: Size(width, 1600));
+        await _openNew(tester);
+        for (final (key, label) in [('services-price', 'Price'), ('services-promo-price', 'Promotional price')]) {
+          final field = find.descendant(of: _key(key, skipOffstage: false), matching: find.byType(TextField, skipOffstage: false));
+          final decoration = tester.widget<TextField>(field).decoration!;
+          expect(decoration.labelText, startsWith(label));
+          expect(decoration.helperText, hint);
+        }
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
 
   testWidgets('each problem is said under its field, and nothing is stored', (
     tester,

@@ -15,11 +15,12 @@
 // at the door: [EntryIntent.open] rejects a location that carries one,
 // and no constructor takes one.
 import 'package:meta/meta.dart';
+import '../core/navigation/routes.dart' show kHomeAddress;
 import 'route_classes.dart';
 
 /// What was asked for.
 enum EntryPurpose {
-  /// The app's home: [kDefaultHome].
+  /// The business itself, no page of it: [kHomeAddress].
   defaultEntry,
 
   /// A registered route the person asked for before they could open it.
@@ -122,7 +123,7 @@ final class EntryIntent {
   /// The route this intent opens once the facts allow — or null when no
   /// current route serves it, which the router treats as "nothing asked".
   String? get destination => switch (purpose) {
-        EntryPurpose.defaultEntry => kDefaultHome,
+        EntryPurpose.defaultEntry => kHomeAddress,
         EntryPurpose.open => target,
         // #1652 — the errand selects Join on arrival: the intent is spent
         // when the person arrives, so the mode rides on the location.

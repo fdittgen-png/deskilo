@@ -36,6 +36,10 @@ enum TaskSize {
   /// A form: a side panel at the desk, the page behind it readable.
   standard,
 
+  /// A choice with long lists to read: a page on a phone, a wide side panel
+  /// from the medium class on, the page behind it readable.
+  review,
+
   /// More than a panel holds: a page of its own with the form in its column
   /// and a summary beside it (a deep link, the browser's back).
   long,

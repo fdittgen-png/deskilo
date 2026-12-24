@@ -378,6 +378,8 @@ Un solo calendario riunisce le date di tutte le attività a cui è collegato: le
 4. Restringa con **Attività** (o **Tutte le attività**) e con **Prenotazioni e presenza**, **Avvisi e messaggi** o **Finanze**.
 5. Tocchi una data. In un'attività di cui è membro, questa si apre. Una fattura o un sollecito di un'altra attività si apre in **Le mie finanze**, come l'ha ricevuto.
 
+Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Lezione che organizza**. In un'attività di cui può leggere i progetti compaiono anche le loro date: il lavoro con un orario a quell'ora, l'altro lavoro e il primo e l'ultimo giorno di un progetto in cima alla giornata, come **Tutto il giorno**, **Primo giorno** o **Ultimo giorno**. Ognuna indica il titolo e l'attività, mai un importo o un cliente. **Progetti** restringe il calendario a queste date, e aprirne una porta al progetto nella sua attività. L'indirizzo del suo calendario trasmette questi giorni come date senza orario, e li omette finché mostra solo quando è occupato.
+
 Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i gruppi stanno a sinistra, la settimana, il mese o l'agenda occupano il centro, e il giorno scelto è elencato a destra. Faccia clic su una data per vederla lì con la sua attività, l'ora e, per un documento ricevuto, il numero e l'importo, e la apra da lì. I tasti T (oggi), ← e → (il periodo precedente e quello successivo), W (settimana) e M (mese) funzionano in questa pagina.
 
 **Il Suo calendario altrove.** Il pulsante di download in alto salva le date sullo schermo come file di calendario (.ics) che Outlook, Calendario Apple o Google Calendar importano, ogni data per intero. Per tenere aggiornato un altro calendario, tocchi **Si abboni da un altro calendario** e **Crea il mio indirizzo**: mostra **Solo orari occupati** (quando è impegnato, con la parola «Occupato», e nient'altro), a meno che non scelga **Ogni data per intero**. L'indirizzo viene mostrato una sola volta: **Copia l'indirizzo** e lo aggiunga come abbonamento nell'altro calendario. Segue ciò che cambia qui. **Nuovo indirizzo** lo sostituisce (quello attuale smette di funzionare) e **Rimuovi l'indirizzo** lo chiude. Passare un indirizzo in uso a tutti i dettagli, crearne uno nuovo o rimuoverlo chiede prima conferma, dicendo cosa cambia.
@@ -459,6 +461,7 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 
 - Le destinazioni vanno e vengono con le funzioni attivate dal proprietario e con il suo ruolo. Un semplice membro non vede nessuno dei gruppi di amministrazione.
 - Il menu e la barra iniziano con le vostre attività principali, nell'ordine in cui lavora il vostro ruolo: un membro inizia con **Prenota**, poi il **Calendario** e i corsi; lo staff inizia con il **Calendario**, poi **Prenota**, i corsi e la cassa; i titolari iniziano con la panoramica. Dove il menu mostra anche **Lezioni e appuntamenti**, i corsi da prenotare si chiamano **Prenota una lezione**: la pagina porta questo nome ed è la prima pagina del gruppo, quindi il suo percorso si legge **Lezioni e appuntamenti › Prenota una lezione**. Con **Attività principale per prima** attivata, l'azienda sceglie nelle impostazioni quale viene per prima per il suo staff e per i suoi membri.
+- Un'attività si apre sulla prima di queste attività principali, da qualunque parte Lei entri: da **Me**, da **Le mie attività**, dopo averla creata o avervi aderito, o all'avvio dell'app. Chi gestisce un'attività con la panoramica attivata inizia dalla panoramica; senza, dalla successiva attività principale disponibile. Un link che Lei apre ha la precedenza, e così l'ultima pagina lasciata su questo dispositivo.
 - Se il suo spazio ha attivato gli Eventi, **Eventi** in alto a destra (l'icona del vassoio con un conteggio) raccoglie ciò che è successo e ciò che attende la sua decisione; quando il Calendario contiene gli avvisi, usi la sua vista **Avvisi**. **Scansiona un codice spazio** e **Modifica spazio** compaiono nella schermata Prenota quando può usarli.
 - In una finestra larga, il menu resta aperto come barra laterale. Una finestra stretta o un testo ingrandito usano il menu ☰.
 - Nelle app per telefoni e computer, lo [Stile di navigazione](help:user.profile.settings.navigation) nelle Impostazioni le permette di scegliere la classica barra in basso con il pulsante rotondo **Prenota**. Faccia scorrere quella barra verso il basso per una vista a schermo intero; verso l'alto, o con una pressione lunga sul pulsante **Prenota**, per riportarla. Un browser usa sempre il menu.
@@ -487,7 +490,7 @@ Apre lo spazio e vuole vedere prima ciò che La aspetta, poi le cifre che può l
 
 **Da sapere**
 
-- Un’attività senza luoghi si apre su **La sua attività**: **Fatturare a un cliente**, **Preventivi**, **Clienti**, **Fatture** e **Me**, ciascuno solo quando la sua funzione è attiva e il suo ruolo può usarla.
+- In un’attività senza luoghi la pagina inizia con **La sua attività**: **Fatturare a un cliente**, **Preventivi**, **Clienti**, **Fatture** e **Me**, ciascuno solo quando la sua funzione è attiva e il suo ruolo può usarla.
 - Vede solo le cifre che il Suo ruolo può leggere. Una cifra che non è stato possibile leggere mostra **Non disponibile**, mai zero.
 - **Iscrizioni attive** conta iscrizioni, non persone. **Crediti scaduti** esclude le fatture senza scadenza provata o in sospeso e le conta a parte. Sono cifre di oggi: non se ne conserva lo storico.
 - **Personalizzi** richiede il diritto di leggere le cifre dello spazio e il designer dei report.
@@ -1277,6 +1280,7 @@ Qualcuno Le ha chiesto di confermare qualcosa e Lei vuole rispondere.
 - Nessuno conferma la propria richiesta: attende un'altra persona, oppure l'eccezione prevista dalla regola. L'unica altra eccezione: un proprietario che è l'unica persona a poter decidere la decide ([regole di convalida](help:user.validation.overview)).
 - La Sua richiesta in attesa dice che cosa è stato proposto e **In attesa di:** con i nomi. Se mostra **Ritira**, può riprenderla finché non è decisa: non cambia nulla e nessuno viene più interpellato. Una prenotazione o una spesa si riprende dove è stata fatta; annullando una prenotazione si ritira anche la sua richiesta.
 - Se Lei è il proprietario e nessun altro può decidere, la richiesta offre **Decidere da sé**, e l'elenco di ciò che La attende la mostra. La decisione viene registrata come presa da soli. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. Appena una seconda persona può decidere, la Sua prossima richiesta la aspetta.
+- Su un lato di prova che non è mai stato reale, il proprietario decide la propria richiesta anche se un'altra persona potrebbe farlo: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
 - Una prenotazione, un pagamento, un servizio o la rimozione di una registrazione d'uso che Lei inserisce per una persona con un account attende quella persona, anche se è in pausa o se n'è andata. La richiesta lo dice, e Lei può riprenderla.
 - Dopo sette giorni senza risposta, un atto che crea o modifica qualcosa (un amministratore che prenota per Lei, ad esempio) viene confermato automaticamente; un'eliminazione o un addebito scade invece.
 - Una riga può mostrare un avanzamento come « 1/2 convalide » quando la regola ne richiede diverse.
@@ -1530,6 +1534,8 @@ Vuole scrivere a qualcuno di nuovo, o a più persone insieme.
 - Trova le persone che hanno scelto di essere raggiungibili: ciascuna decide sotto **Chi può iniziare una conversazione con me**.
 - In un gruppo, tocchi il suo nome per vedere i membri; un amministratore può aggiungere o rimuovere persone, rinominarlo o consentire di scrivere solo agli amministratori (**Solo gli admin possono scrivere**). Chiunque può **Esci dal gruppo**.
 - Un messaggio lungo è limitato a 4000 caratteri.
+- Uno spazio compare una sola volta. Se Lei ne condivide solo il lato di prova, il suo nome porta il segno **DEV**, come ogni conversazione al suo interno.
+- Chi gestisce i membri legge anche quante persone dello spazio non hanno un account: non ricevono messaggi. **Invitarle** le elenca, **Scrivere un’e-mail** apre il Suo programma di posta con i loro indirizzi in copia nascosta.
 
 **Vedi anche:** [Richieste di messaggio](help:user.collaborate.message-requests)
 
@@ -2535,6 +2541,7 @@ Vuole trovare una fattura, vedere se è pagata e ottenerne il PDF.
 
 - Gli stati sono **Aperta**, **In attesa di convalida**, **Pagata**, **Parzialmente pagata**, **Parzialmente pagata · saldo annullato** e **Rimborsata**. Una fattura aperta indica la scadenza o i giorni di ritardo e quanti solleciti ha ricevuto. Il giorno stesso della scadenza indica **Scade oggi**; è in ritardo dal giorno dopo.
 - Tocchi l'icona del pagamento su una fattura aperta per passare a **Pagamenti**.
+- Una fattura aperta in euro si paga con bonifico senza digitare nulla: tocchi **Copia i dati di pagamento** oppure scansioni il codice con l’app della Sua banca. Il codice è anche sulla fattura e su un sollecito, e chiede quanto resta da pagare.
 - Se l'elenco è vuoto, lo spazio non Le ha ancora fatturato nulla; fattura un mese solo dopo la sua chiusura.
 - Le fatture non si possono modificare. Una fattura sbagliata è contrassegnata come **Errata** e sostituita da una nuova, e quella errata scompare dal Suo elenco. Quando più fatture vengono raggruppate in una, la fattura raggruppata le sostituisce nel suo elenco.
 - Una riga fatturata a ore, a giorni o a peso (ad esempio *1.5 h a 90 EUR*, oppure *0.75 kg a 12.5 EUR per 10 kg*) mostra sotto la descrizione la quantità esatta, la sua unità e il prezzo inserito, come li stampa il PDF; il suo importo è quello fissato all'emissione della fattura. Una riga registrata da una versione più recente dell'app è mostrata così com'è e indica che non può essere usata qui: per lavorarci occorre aggiornare l'app.
@@ -2821,6 +2828,7 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 - Scelga l'**Ordine di acquisto** della fattura e i suoi importi partono da ciò che la merce accettata lascia da fatturare, tolte le fatture precedenti; finché nulla è accettato, dal totale dell'ordine. Li corregga secondo il documento. In **Confronto con l'ordine**, una riga che fattura più dell'accettato offre **Usa la quantità accettata** mentre registra la fattura.
 - Un'altra persona decide una fattura che Lei ha registrato o inviato: la sua pagina mostra **In attesa di:** e i nomi di chi può.
 - Se nessun altro può decidere, decide Lei: il pulsante dice **Approva (Lei è l'unica persona che può farlo)**. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. La decisione resta nella pagina della fattura, sotto **Deciso dall'unica persona che poteva**, e negli eventi. Appena una seconda persona può decidere, la Sua prossima fattura la aspetta.
+- Su un lato di prova che non è mai stato reale, il proprietario approva e paga da solo la propria fattura, anche se un'altra persona potrebbe farlo. La pagina dice chi deciderebbe sul lato reale: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
 - **Consentirselo fino a un importo**, su una fattura in attesa, apre l'impostazione **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Al di sotto Lei decide sulle proprie fatture, note di credito e rimborsi, se ne ha il diritto. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona, a meno che Lei sia l'unica.
 - Ogni documento mostra separatamente la sua approvazione, il suo saldo (**Non pagato**, **Saldato in parte**, **Saldato**, **Nulla di dovuto**) e il suo stato contabile.
 - Registrare una fattura richiede **Registrare le fatture dei fornitori**. Deciderla richiede **Approvare le spese**.
@@ -2842,6 +2850,8 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 
 **Da sapere**
 
+- **La merce che hai comprato e portato tu** non ha bisogno di un ordine prima: in **Nuovo ordine** scegli il fornitore, gli articoli e le quantità, poi tocca **Già qui**. L’ordine è salvato e segnato come inviato, senza e-mail, e si apre questo modulo. Se lo chiudi, l’ordine aspetta la sua consegna.
+- Una riga di un nuovo ordine parte con l’unità, il prezzo e l’IVA con cui si compra l’articolo; per un fornitore estero l’IVA la scegli tu. **Ultimo prezzo pagato** mostra il prezzo dell’ultima fattura. Se cambi il prezzo, **Ricorda per questo fornitore** lo conserva per il prossimo ordine, appena questo è inviato.
 - È accettato ciò che è arrivato meno ciò che è rifiutato. La merce rifiutata non entra mai a magazzino.
 - **Metti la merce a magazzino** è attivo quando l’attività tiene a magazzino un articolo dell’ordine. La merce va al posto abituale di ogni articolo, al prezzo dell’ordine. Disattivalo per registrare solo la consegna.
 - **Posto per tutta la consegna** manda ogni riga in un solo posto. Con un solo posto il campo non compare.
@@ -4645,7 +4655,8 @@ Vuole attivare o disattivare una singola funzionalità.
 - Attivi una funzionalità e ne compare ogni parte: la scheda, il pulsante, il link. La disattivi e non ne resta nulla, nemmeno un link salvato.
 - Una funzionalità che ne richiede un'altra sta sotto di essa con **Richiede** e indica *In attesa della funzione qui sopra* finché quella principale è disattivata. La sua scelta viene conservata.
 - Attivare una funzionalità può attivare anche ciò che le serve. L'app la avvisa.
-- Una funzionalità non ancora verificata come stabile chiede prima una conferma: può cambiare e ha limiti noti.
+- Una funzionalità in **Alfa** chiede prima una conferma: può cambiare e ha limiti noti. Una funzionalità **Beta** porta un piccolo segno e si attiva subito.
+- Per attivarne più di una in una volta, tocchi **Attiva insieme**, le spunti e tocchi **Attiva**. Si attivano tutte in un passo, con ciò di cui hanno bisogno, oppure nessuna.
 - Ciò che è già stato fatto resta com'è. Una fattura emessa mentre una funzionalità era attiva conserva ciò che riporta.
 
 **Vedi anche:** [Attivare o disattivare interi processi](help:user.features.processes)
@@ -4662,19 +4673,19 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 1. Apra [Spazio di lavoro](app:/workspace-settings).
 2. Tocchi **Che tipo di attività è?**, scelga un tipo e, se l’attività è più cose, spunti altri tipi sotto (facoltativo).
-3. Legga cosa **Attiva** e **Disattiva** e tocchi **Salva**.
+3. Legga gli elenchi **Si attiva** e **Si disattiva**, tolga la spunta a ciò che non vuole e tocchi **Usa questo**.
 
 **Da sapere**
 
 - Ogni tipo ha ciò che serve al primo giorno: servizi con categorie e prezzi, **Clienti fatturati**, fatture del mese e **Fatture singole**, **Note di credito sulle fatture**, **Gestione IVA**, **Acquisti** e **Scorte dalle spese**. **Studio**, **Ambulatorio**, **Salone** e **Impresa di servizi** hanno anche il pagamento online, i messaggi e una pagina pubblica.
 - Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)) e, con **Appuntamenti**, un’ora libera ([Appuntamenti](help:user.sessions.appointments)); può anche prenotare per un cliente ([Prenotare per un cliente](help:user.sessions.book-for-client)). Con **Carnet di sessioni**, vende carnet, prove e sessioni singole con la loro fattura ([Carnet e abbonamenti](help:user.sessions.products)).
-- Un tipo senza posti disattiva tutto ciò che riguarda i posti — sedute, planimetria, chiosco, sale. **Mostra tutto** elenca ogni funzione.
+- Un tipo senza posti disattiva tutto ciò che riguarda i posti — sedute, planimetria, chiosco, sale. Ciò che resta figura sotto **Resta attivo**.
 - Nulla cambia prima di **Salva**; **Annulla** lascia tutto com’è. Scegliere un tipo più tardi propone di nuovo e non cambia mai nulla in silenzio.
 - Una funzione non ancora stabile si attiva solo se la spunta; altrimenti la attivi più tardi in **Funzioni**.
 - Il coworking propone i suoi posti, e disattivare i posti non cancella nulla: li riattivi e planimetria e prenotazioni tornano.
 
 - **Libero professionista** è per una persona che vende servizi ai clienti: tiene disattivati i luoghi e attiva la fatturazione, i clienti di fatturazione, i preventivi e gli acquisti, mai un fornitore, i messaggi o una pagina pubblica.
-- **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista o negozio di quartiere: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.
+- **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista, negozio di quartiere, ingrosso o altro negozio: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.
 - Me indica il tipo che ciascuna delle sue attività ha scelto, accanto al paese e alla valuta.
 
 **Vedi anche:** [Funzioni](help:user.features.processes)
@@ -4874,7 +4885,7 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 **Passaggi**
 
 1. Apri **Dati anagrafici** e tocca **Orario**.
-2. Tocca **Aggiungi una lezione alla settimana**, scegli la **Lezione**, il **Professionista**, la **Sala** e il **Giorno**, e l'ora.
+2. Tocca **Aggiungi una lezione alla settimana**, scegli la **Lezione**, gli **Insegnanti e organizzatori** (o il **Professionista**, quando una sola persona guida ogni lezione), la **Sala** e il **Giorno**, e l'ora.
 3. Controlla **Durata in minuti** e **Posti** (presi dalla lezione) e il **Primo giorno**, poi salva: la pagina dice quante sessioni sono state create.
 
 **Da sapere**
@@ -4913,6 +4924,23 @@ Un corso è una serie di sessioni che si prenotano e si pagano come una cosa sol
 
 **Vedi anche:** [Prenotare un corso](help:user.sessions.course) · [Elenco presenze](help:user.sessions.roster)
 
+#### Insegnanti e organizzatori
+
+Più persone possono guidare insieme una lezione: insegnanti, che la danno, e organizzatori, che accolgono le persone e ne registrano l'arrivo.
+
+1. In **Orario**, apra la lezione e vada a **Insegnanti e organizzatori**.
+2. Sotto **Aggiungi**, tocchi la persona. Chi dà questa lezione entra come insegnante, chiunque altro come organizzatore.
+3. Scelga **Insegnante** o **Organizzatore** accanto a ogni nome e imposti l'ordine con le frecce. Al primo posto c'è un insegnante: **Guida il corso**.
+4. Salvi.
+
+- Chi prenota legge i nomi in quest'ordine, quelli di chi ha accettato di essere nominato.
+- Nella **Pianificazione settimanale** una lezione mostra chi la conduce e quante altre persone lo fanno, per esempio **+2**. La indichi per leggere tutti i nomi.
+- Un organizzatore trova la lezione tra le proprie, legge l'elenco presenze e registra gli arrivi. La nota della lezione e le schede dei clienti restano agli insegnanti.
+- Una data può avere persone e posti propri: tocchi la lezione nella **Pianificazione settimanale**, cambi **Insegnanti e organizzatori** o **Posti**, tocchi **Aggiungi alla bozza**, poi **Pubblica**. **Usa gli insegnanti e gli organizzatori dell’orario** e **Usa i posti dell’orario** ridanno alla data ciò che dice l'orario.
+- Per chiudere una data alle prenotazioni, metta in **Posti** il numero di quelli già prenotati. Nessun altro può prenotare, e chi lo chiede attende un posto.
+
+**Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Elenco presenze](help:user.sessions.roster)
+
 ### Carnet e abbonamenti
 
 **Destinatari:** Amministratore · Proprietario
@@ -4947,7 +4975,7 @@ Prenota un posto nelle lezioni delle prossime settimane (8, se l'attività non i
 
 **Passaggi**
 
-1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Se un professionista non ha accettato di essere mostrato, si legge **Professionista non indicato**. I giorni delle prossime due settimane hanno un pulsante ciascuno, e **Più tardi** mostra le lezioni successive. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto. Una lezione con un prezzo lo mostra con la sua IVA, oppure **Coperta dal Suo carnet** quando qualcosa che possiede la paga; una lezione gratuita non dice nulla di denaro.
+1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, chi lo conduce e i posti — e su un telefono ogni corso è una scheda. Una lezione condotta da più persone nomina tutte quelle che hanno accettato di essere mostrate, prima la responsabile; se nessuna ha accettato, si legge **Professionista non indicato**. I giorni delle prossime due settimane hanno un pulsante ciascuno, e **Più tardi** mostra le lezioni successive. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto. Una lezione con un prezzo lo mostra con la sua IVA, oppure **Coperta dal Suo carnet** quando qualcosa che possiede la paga; una lezione gratuita non dice nulla di denaro.
 2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo.
 3. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
 
@@ -7739,6 +7767,7 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 **Da sapere**
 
 - **Via e-mail** invia la fattura all'e-mail di contatto del cliente, e **Invia di nuovo** la invia ancora una volta. Un'e-mail accettata dal fornitore non prova che sia stata letta.
+- Dal lato di prova la fattura arriva a Lei, non al cliente, e la pagina lo dice prima dell'invio: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
 - Sospesa, nessun sollecito parte finché non la riattiva.
 - La sostituzione o l'annullamento sono proposti finché niente è abbinato alla fattura, **Stralcia il resto** appena una parte è stata pagata. Una fattura non si modifica mai.
 - Un cliente che dice di aver pagato attende la sua risposta: controlli la banca, poi **Conferma il pagamento** o **Non ricevuto**. Solo chi può deciderlo adesso ha questi pulsanti; gli altri leggono **Attende una seconda approvazione**.
@@ -8031,7 +8060,7 @@ Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 - Con il CSV contabile, le differenze partono solo dopo che ha spuntato di averle viste. Se i libri sono cambiati dopo il controllo, lo ripeta. Il risultato è nella cartella come `period-check.json`.
 - Ogni formato dichiara ciò che sostiene. «Perché il tuo commercialista lo importi e lo verifichi — non è una dichiarazione» non è una dichiarazione dei redditi.
 - DesKilo non tiene una contabilità in partita doppia: i file sono ricostruiti dalle fatture e dai pagamenti e il Suo commercialista li completa.
-- Un file è bloccato finché non si risolvono i problemi nella fonte.
+- Un file è bloccato finché non si risolvono i problemi nella fonte. Il messaggio indica che cosa manca e il suo pulsante apre la pagina in cui Lei lo inserisce. Se non c'è un pulsante, il messaggio dice perché, per esempio che la pagina è chiusa per Lei.
 - Alcuni formati ricordano che DesKilo non è un software certificato nel Suo Paese.
 - I documenti dell'archivio dell'esercizio sono stampati con il suo modello di fattura. Se il modello non si può leggere, nessun archivio viene salvato, e **Riprova** ricomincia.
 
@@ -8288,6 +8317,9 @@ Sta per cambiare prezzi, regole o la piantina e vuole vedere prima l'effetto. Lo
 - L'interruttore **Tipo di spazio** in [Impostazioni](app:/settings) (sotto **Governance**) indica di che tipo è uno spazio. Lo vedono solo i proprietari.
 - Dichiarare uno spazio di produzione fa comparire **Dichiarare questo spazio di produzione?** — il banner scompare e i documenti perdono la filigrana. Le fatture già emesse conservano la filigrana che avevano.
 - Dichiari la produzione solo quando le fatture che escono dallo spazio sono davvero dovute.
+- **Decidere come seconda persona (lato di prova)**: su un lato di prova che non è mai stato reale, il suo proprietario prende le decisioni che attendono una seconda persona: una richiesta, una fattura fornitore, un pagamento, un credito, una nota di credito. La pagina dice chi deciderebbe sul lato reale, e la cronologia riporta che si è deciso da soli sul lato di prova. Uno spazio che è stato reale continua a chiedere alla sua seconda persona, anche dopo il passaggio a prova.
+- Una fattura, un sollecito o un ordine d'acquisto che Lei invia per e-mail dal lato di prova arriva a Lei, mai al cliente o al fornitore. Il suo oggetto comincia con [Test], e la pagina lo dice prima dell'invio. Una notifica dal lato di prova dice all'inizio che è una prova.
+- Sotto l'interruttore **Tipo di spazio**, il lato di prova di una coppia dice che cosa contiene. **Mostrare qui nomi inventati** sostituisce sullo schermo nomi, indirizzi e foto con altri inventati, solo su questo lato; nulla di ciò che è salvato cambia.
 - Quando invita qualcuno, può scegliere se raggiunge anche lo spazio di produzione: **Spazio di prova** o **Spazio di produzione**. In ogni caso la persona entra nello spazio di prova.
 
 **Vedi anche:** [Uno spazio ha due lati](help:user.advanced.environments)
@@ -8620,7 +8652,7 @@ Vuole catturare ciò che fa, perché diventi un documento o una guida.
 
 **Da sapere**
 
-- Una registrazione dura fino a 500 passaggi o 30 minuti e viene eliminata dal dispositivo dopo 30 giorni. Un file esportato resta dove l'ha salvato.
+- Una registrazione dura fino a 500 passaggi o 30 minuti e viene eliminata dal dispositivo dopo 30 giorni. Un file esportato resta dove l'ha salvato. Viene eliminata al successivo avvio dell’app, non mentre guarda l’elenco. Una registrazione illeggibile resta nell’elenco finché non la elimina.
 - Ogni passaggio indica la schermata, l'azione e ciò che l'app ha risposto, come **Prenotato** o **Rifiutato**.
 - Accesso, pagamento, messaggi e altre schermate protette lasciano soltanto un segnaposto.
 - Se passa a un altro account o a un altro spazio, la registrazione termina.
@@ -8729,11 +8761,13 @@ Una guida si legge male, oppure un passaggio rimanda alla pagina sbagliata. La c
 1. Nella [Procedura guidata delle attività](app:/task-wizard), tocchi **Modifica** accanto alla Sua guida.
 2. Su un passaggio, tocchi **Scrivi il testo** e digiti il Suo testo.
 3. Sotto **Destinazione del passaggio**, scelga la pagina a cui il passaggio si riferisce. Tocchi **Apri ed evidenzia** per verificare.
-4. Attivi **Il lettore può saltarlo** per un passaggio facoltativo.
-5. Tocchi **Salva le modifiche**.
+4. Con i pulsanti di un passaggio può spostarlo su o giù, aggiungere una nota sotto, unirlo al passaggio successivo o eliminarlo. In **Se viene rifiutato** scriva che cosa fare in quel caso. **Annulla** ripristina l’ultima modifica.
+5. Attivi **Il lettore può saltarlo** per un passaggio facoltativo.
+6. Tocchi **Salva le modifiche**.
 
 **Da sapere**
 
+- Uscendo con modifiche viene prima chiesta conferma. Avviare la guida o mostrare un passaggio conserva le modifiche: l'[Assistente attività](app:/task-wizard) le elenca in **Non ancora salvata**. Chiudendo l’app si perdono; le salvi alla fine.
 - Un passaggio contrassegnato **Un'istruzione ancora da scrivere** richiede le Sue parole. **Un passaggio che il registratore non sa descrivere** ed **Esegua questo passaggio da sé** li esegue il lettore.
 - I passaggi su schermate protette, come il pagamento, chiedono al lettore di eseguirli da solo.
 - Non può far attendere a una guida un esito che la sua azione non ha; quella parte è fissa.
@@ -9027,13 +9061,14 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 
 1. Apra [Spazio di lavoro](app:/workspace-settings), oppure faccia il primo passo della guida alla configurazione.
 2. Tocchi **Che tipo di attività è?** e scelga un tipo. Se l’attività è più cose insieme, spunti altri tipi sotto **È anche… (facoltativo)**.
-3. Legga che cosa **Attiva** e **Disattiva**, poi tocchi **Salva**. **Mostra tutto** elenca ogni funzione.
+3. Legga i due elenchi, **Si attiva** e **Si disattiva**. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un **Negozio** sceglie qui anche il suo tipo. Poi tocchi **Usa questo**.
 
 **Da sapere**
 
-- Nulla cambia prima di **Salva**. Scegliere un tipo più tardi propone di nuovo e non cambia mai nulla in silenzio.
+- Nulla cambia prima di **Usa questo**; allora il tipo di attività, il tipo di negozio e le funzioni vengono salvati insieme. Scegliere un tipo più tardi propone di nuovo e non cambia mai nulla in silenzio.
 - **Spazio di coworking** propone i suoi posti e ciò che serve al primo giorno. Ciò che un’attività ha già non viene proposto di nuovo.
-- Una funzione non ancora esaminata come stabile viene attivata solo se la spunta; altrimenti la attivi più tardi in **Funzioni**.
+- La maggior parte delle funzioni è in **Beta**. L’app lo dice una volta sopra l’elenco e non chiede altro; solo una funzione **Alfa** ha una casella propria, che spunta Lei.
+- Ciò che il suo paese non ha ancora è indicato prima del consenso: una cassa che manca, o fatture che attendono il canale nazionale. Ciò che mantiene figura sotto **Resta attivo**.
 - Ogni tipo ha ciò che serve al primo giorno: servizi con categorie e prezzi, **Clienti fatturati**, fatture del mese e **Fatture singole**, **Note di credito sulle fatture**, **Gestione IVA**, **Acquisti** e **Scorte dalle spese**. **Studio**, **Ambulatorio**, **Salone** e **Impresa di servizi** hanno anche il pagamento online, i messaggi e una pagina pubblica.
 - **Studio**, **Ambulatorio** e **Salone** propongono anche **Lezioni e appuntamenti**, **Carnet di sessioni**, **Appuntamenti** e **Avvisi di sessione**; uno studio, inoltre, **Corsi su richiesta** e **Prenotazioni delle sale**. Uno studio offre i suoi servizi prima come lezioni, un ambulatorio o un salone come appuntamenti ([Offerto come sessione](help:user.money.services.session)).
 - Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)), corsi interi, ognuno con il suo titolo, il suo numero di sessioni e il suo prezzo ([Un corso nell’orario](help:user.sessions.timetable.course)), e, con **Appuntamenti**, un’ora libera ([Appuntamenti](help:user.sessions.appointments)); può anche prenotare per un cliente ([Prenotare per un cliente](help:user.sessions.book-for-client)). Con **Carnet di sessioni**, vende carnet, prove e sessioni singole con la loro fattura ([Carnet e abbonamenti](help:user.sessions.products)).
@@ -9080,7 +9115,7 @@ Vuole vedere una configurazione intera per un’attività senza posti, dal tipo 
 
 **Passaggi**
 
-1. **Che tipo di attività è?** Scelga **Ambulatorio**. La proposta disattiva i posti e lascia attive la fatturazione, il pagamento online, i messaggi e la pagina pubblica. Tocchi **Salva**.
+1. **Che tipo di attività è?** Scelga **Ambulatorio**. La proposta disattiva i posti e lascia attive la fatturazione, il pagamento online, i messaggi e la pagina pubblica. Tocchi **Usa questo**.
 2. **Nome, paese e fuso orario.** Lo chiami *Lindner Beratung*, paese Germania, valuta EUR, fuso orario Europe/Berlin (vedi [Paese, valuta, fuso orario e lingua](help:setup.place.where)).
 3. **Orari di apertura** e **Cosa possono fare i membri.** I clienti dell’ambulatorio sono i suoi membri: stabilisca i giorni di apertura e che cosa un cliente vede del proprio conto. Non c’è un passo **Posti sulla pianta**.
 4. **Servizi.** Elenchi ciò che l’ambulatorio vende, ciascuno con nome, prezzo e aliquota IVA (vedi [Un servizio](help:user.money.services.overview)). Non c’è un passo **Prezzi e piani**: un servizio ha il proprio prezzo.
@@ -9135,7 +9170,7 @@ Vuole avere un quadro d’insieme prima di scegliere qualsiasi cosa. DesKilo rag
 
 - Un nuovo spazio parte con un insieme ragionevole di funzionalità attive: non deve deciderle una per una. Disattivare una funzionalità blocca solo le nuove operazioni e non cancella nulla.
 - Una funzionalità che ne richiede un’altra attiva anche quella, e la schermata indica che cosa si è attivato. Veda [Un interruttore di funzionalità](help:user.features.switch).
-- Le funzionalità contrassegnate come alpha o beta chiedono il suo consenso quando le attiva.
+- Le funzionalità contrassegnate come alpha chiedono il suo consenso quando le attiva. Quelle in beta portano un piccolo segno e non chiedono nulla.
 
 **Vedi anche:** [Attivare e disattivare le funzionalità](help:user.features.processes)
 
@@ -9599,15 +9634,15 @@ Al momento in cui scriviamo, la maggior parte delle funzionalità risulta **Non 
 
 *Che cosa chiede l’app*
 
-1. Sposti l’interruttore di una funzionalità **Alfa** o **Beta**.
+1. Sposti l’interruttore di una funzionalità **Alfa**.
 2. L’app chiede **Attivare una funzione sperimentale?** e dice: «Non ancora valutata come stabile: … Può cambiare e ha limiti noti. Attivala solo se questo spazio lo accetta.»
 3. Indica lo stadio di ogni funzionalità e quelle che si attiverebbero con essa perché necessarie.
 4. Tocchi **Attiva** per accettare, oppure **Annulla**: non viene scritto nulla.
 
 **Da sapere**
 
-- Le funzionalità **Non valutata** non fanno domande. Solo **Alfa** e **Beta** le fanno.
-- La domanda viene posta su un singolo interruttore. Un **Attiva** su un intero processo mostra che cosa attiverà, ma non pone questa domanda: attivi le funzionalità **Beta** una per una.
+- Solo le funzionalità **Alfa** fanno domande. Le funzionalità **Beta** portano un piccolo segno accanto al nome e si attivano subito.
+- Per attivare più funzionalità in una volta, tocchi **Attiva insieme** nella pagina Funzioni, le spunti e tocchi **Attiva**. Ciò di cui hanno bisogno si attiva con loro. Se nel frattempo qualcuno ha cambiato le funzioni, non si attiva nulla e l’app lo dice.
 - Al momento in cui scriviamo, tra le funzionalità Beta ci sono **Fatture**, **Pagamenti online**, **Gestione IVA**, **Carnet**, **Spese condivise**, **Rilevamenti di utilizzo**, **Regole di prenotazione**, **Prenotazione in serie**, **Controllo prenotazione**, **Richieste di eliminazione prenotazioni**, **Finanze in quattro viste**, **Scorte dalle spese**, **Convalidatori per ruolo o persona**, **Convalide concatenate**, **Check-in/out automatico a fine giornata**, **Esportazione dati (Excel)**, **Recapito delle fatture al cliente** e lo spazio dimostrativo. Legga i limiti di ciascuna funzionalità con **Altro** prima di farci affidamento per il denaro.
 - Molte di queste sono Essenziali e già attive in un nuovo spazio. Partono attive senza la domanda; la domanda compare solo quando ne riattiva una.
 - **Maturità** restringe l’elenco a uno stadio, un modo rapido per vedere tutto ciò che è sperimentale e che il suo spazio già usa.

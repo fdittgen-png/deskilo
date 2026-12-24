@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The payload of a sole_decision event, read once: what somebody decided on their own as the only person who could.
+// The payload of a sole_decision event, read once: what somebody decided on their own, as the only person who could or on the test side.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import '../../../core/codes/sole_decision_kind.dart';
@@ -15,6 +15,7 @@ final class SoleDecisionNotice {
     required this.purchaseId,
     required this.reference,
     this.requestType,
+    this.testSide = false,
   });
 
   factory SoleDecisionNotice.fromJson(Map<String, Object?> payload) {
@@ -29,6 +30,7 @@ final class SoleDecisionNotice {
         '' => null,
         final type => EventType.fromDb(type),
       },
+      testSide: row.boolOr('test_side', fallback: false),
     );
   }
 
@@ -49,4 +51,7 @@ final class SoleDecisionNotice {
 
   /// The kind of request it was about; null when it was about a document.
   final EventType? requestType;
+
+  /// Whether it was decided on the test side.
+  final bool testSide;
 }

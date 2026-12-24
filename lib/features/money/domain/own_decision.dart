@@ -13,23 +13,41 @@ export '../../../core/codes/sole_decision_kind.dart';
 /// Why somebody may take a decision on what is their own.
 enum OwnDecisionRule {
   /// Nobody else of the business can take it; it is recorded as taken alone.
-  sole,
+  sole('sole'),
 
   /// The amount is below what the business lets one person decide.
-  limit;
+  limit('limit'),
+
+  /// The owner tries it on a side that only ever was a test side; it is recorded as taken alone there.
+  testSide('test_side');
+
+  const OwnDecisionRule(this.wire);
+
+  /// The server's word for it.
+  final String wire;
+
+  /// Whether a decision under this rule is kept in the history as taken alone.
+  bool get recorded => this != limit;
 
   /// The rule [raw] names. Null: no rule lifts it, and so for a word this app does not know, which offers nothing.
-  static OwnDecisionRule? fromWire(String? raw) => values.where((v) => v.name == raw).firstOrNull;
+  static OwnDecisionRule? fromWire(String? raw) => values.where((v) => v.wire == raw).firstOrNull;
 }
+
+/// Who would take the decision on the live side: the `live` of [json], given only where the test side lets the owner decide.
+DecisionWaits _liveOf(JsonReader json) => switch (json.objectOrNull('live')) {
+  final live? => decisionWaitsOf(live),
+  null => noDecisionWaits,
+};
 
 /// The next step on a payable when it is a decision on what is the reader's own.
 class ObligationOwn {
-  const ObligationOwn({this.rule, this.offsetRule, this.waits = noDecisionWaits});
+  const ObligationOwn({this.rule, this.offsetRule, this.waits = noDecisionWaits, this.live = noDecisionWaits});
 
   factory ObligationOwn.fromJson(JsonReader json) => ObligationOwn(
     rule: OwnDecisionRule.fromWire(json.stringOrNull('rule')),
     offsetRule: OwnDecisionRule.fromWire(json.stringOrNull('offset_rule')),
     waits: decisionWaitsOf(json),
+    live: _liveOf(json),
   );
 
   /// Why the reader may take it all the same; null: another person does.
@@ -40,6 +58,9 @@ class ObligationOwn {
 
   /// For whom it waits when the reader may not take it.
   final DecisionWaits waits;
+
+  /// Who would take it on the live side, when the reader may only because this is the test side.
+  final DecisionWaits live;
 }
 
 /// One decision taken alone on a document, as its page lists it.
@@ -51,6 +72,7 @@ class SoleDecision {
     required this.currency,
     required this.at,
     required this.who,
+    this.testSide = false,
   });
 
   factory SoleDecision.fromJson(Object? raw) {
@@ -62,6 +84,7 @@ class SoleDecision {
       currency: r.stringOr('currency'),
       at: DateTime.tryParse(r.stringOr('at')),
       who: r.stringOr('who'),
+      testSide: r.boolOr('test_side', fallback: false),
     );
   }
 
@@ -75,6 +98,9 @@ class SoleDecision {
 
   /// The name of the person who decided; empty when they have none.
   final String who;
+
+  /// Whether it was decided on the test side.
+  final bool testSide;
 }
 
 /// What the reader can do now with a bill or a credit note, and for whom it waits otherwise.
@@ -86,6 +112,7 @@ class PurchaseDecisionState {
     this.canReject = false,
     this.maySetLimit = false,
     this.waits = noDecisionWaits,
+    this.live = noDecisionWaits,
     this.history = const [],
   });
 
@@ -98,6 +125,7 @@ class PurchaseDecisionState {
       canReject: r.boolOr('can_reject', fallback: false),
       maySetLimit: r.boolOr('may_set_limit', fallback: false),
       waits: decisionWaitsOf(r),
+      live: _liveOf(r),
       history: [for (final h in r.list('history')) SoleDecision.fromJson(h)],
     );
   }
@@ -115,6 +143,9 @@ class PurchaseDecisionState {
   /// The reader may change the amount below which one person decides their own.
   final bool maySetLimit;
   final DecisionWaits waits;
+
+  /// Who would decide it on the live side, when the reader may only because this is the test side.
+  final DecisionWaits live;
 
   /// What was decided alone on the document, newest first.
   final List<SoleDecision> history;

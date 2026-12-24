@@ -69,10 +69,10 @@ select is((pg_temp.snap('b3')->'book_profiles')::text || (pg_temp.snap('b3')#>>'
   'a workspace with no profile answers an empty list and a zero total');
 
 select pg_temp.act_as('a2');
-select throws_ok($$ select pg_temp.snap('b1') $$, '42501', 'accounting_source_snapshot_v1: not allowed',
+select throws_ok($$ select pg_temp.snap('b1') $$, 'DKN01', 'accounting_source_snapshot_v1: not allowed',
   'a plain member without viewFinances is refused');
 select pg_temp.act_as('a3');
-select throws_ok($$ select pg_temp.snap('b1') $$, '42501', 'accounting_source_snapshot_v1: not allowed',
+select throws_ok($$ select pg_temp.snap('b1') $$, 'DKN01', 'accounting_source_snapshot_v1: not allowed',
   'another workspace''s owner is refused');
 reset role;
 

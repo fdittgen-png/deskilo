@@ -1096,6 +1096,7 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 **Gut zu wissen**
 
 - **Per E-Mail** sendet die Rechnung an die Kontakt-E-Mail des Kunden, und **Erneut senden** sendet sie noch einmal. Eine vom Anbieter angenommene E-Mail beweist nicht, dass sie gelesen wurde.
+- Von der Testseite geht die Rechnung an Sie, nicht an den Kunden, und die Seite sagt es vor dem Senden: siehe [Wofür ein Testspace da ist](help:user.advanced.test-space).
 - Ist sie angehalten, geht keine Mahnung hinaus, bis Sie sie freigeben.
 - Ersetzen oder Stornieren wird angeboten, solange der Rechnung nichts zugeordnet ist, **Den Rest abschreiben**, sobald ein Teil bezahlt wurde. Eine Rechnung wird nie bearbeitet.
 - Ein Kunde, der eine Zahlung meldet, wartet auf Sie: Prüfen Sie Ihre Bank, dann **Zahlung bestätigen** oder **Nicht erhalten**. Diese Knöpfe hat nur, wer jetzt darüber entscheiden darf; alle anderen lesen **Wartet auf eine zweite Freigabe**.
@@ -1428,7 +1429,7 @@ Sie übergeben Ihrer Buchhaltung die Rechnungen und Zahlungen des Jahres.
 - Bei der Buchhaltungs-CSV gehen Abweichungen erst hinaus, wenn Sie angekreuzt haben, dass Sie sie gesehen haben. Haben sich die Bücher seit der Prüfung geändert, führen Sie sie erneut aus. Ihr Ergebnis liegt als `period-check.json` im Ordner.
 - Jedes Format sagt, was es beansprucht. „Zum Import und zur Prüfung durch Ihre Buchhaltung – keine Einreichung“ ist keine Steuererklärung.
 - DesKilo führt kein doppeltes Hauptbuch: Die Dateien werden aus Rechnungen und Zahlungen neu aufgebaut, und Ihre Buchhaltung vervollständigt sie.
-- Eine Datei ist gesperrt, bis Probleme in der Quelle behoben sind.
+- Eine Datei ist gesperrt, bis Probleme in der Quelle behoben sind. Die Meldung nennt, was fehlt, und ihre Schaltfläche öffnet die Seite, auf der Sie es eingeben. Gibt es keine Schaltfläche, sagt die Meldung, warum, zum Beispiel, dass die Seite für Sie geschlossen ist.
 - Bei einigen Formaten steht der Hinweis, dass DesKilo in Ihrem Land keine zertifizierte Software ist.
 - Die Dokumente im Jahresarchiv werden mit Ihrer eigenen Rechnungsvorlage gedruckt. Lässt sich die Vorlage nicht lesen, wird kein Archiv gespeichert, und **Erneut versuchen** beginnt noch einmal.
 

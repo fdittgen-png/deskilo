@@ -11,12 +11,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../app/route_classes.dart' show kDefaultHome;
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/page_spec.dart';
+import '../../../../core/navigation/routes.dart' show kHomeAddress;
 import '../../../../core/session/session_source.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
@@ -166,7 +166,7 @@ class _OverviewBody extends ConsumerWidget {
         .select(house.workspaceId);
     if (!context.mounted) return;
     if (ref.read(sessionStateProvider).value != principal) return;
-    router.go(house.withheld == null ? '/bi' : kDefaultHome);
+    router.go(house.withheld == null ? '/bi' : kHomeAddress);
   }
 
   @override

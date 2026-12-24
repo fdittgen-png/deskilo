@@ -348,7 +348,9 @@ List<RouteBase> _configurationRoutes(RouteEnv env) {
       redirect: env.guard(
         const RouteAccess(permission: WorkspacePermission.manageConfiguration),
       ),
-      builder: (context, state) => const FeaturesScreen(),
+      builder: (context, state) => FeaturesScreen(
+        asked: FeaturesScreen.featureNamed(state.uri.queryParameters[FeaturesScreen.featureQuery]),
+      ),
     ),
     GoRoute(
       path: '/workspace-settings',

@@ -56,7 +56,7 @@ void main() {
   group('destination', () {
     test('each purpose opens its own screen; future references open none',
         () {
-      expect(const EntryIntent.defaultEntry('1').destination, '/reserve');
+      expect(const EntryIntent.defaultEntry('1').destination, '/');
       expect(const EntryIntent.openValidated('1', '/money').destination,
           '/money');
       expect(const EntryIntent.join('1', workspaceHint: 'Pézenas').destination,

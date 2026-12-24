@@ -10,6 +10,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/retry.dart';
 import '../domain/session_change_set.dart';
+import '../domain/session_leaders.dart';
 import '../domain/session_timetable.dart';
 import '../domain/timetable_course.dart';
 
@@ -105,6 +106,7 @@ PlanChange _changeOf(JsonReader item) {
         dstPolicy: DstPolicy.of(e.stringOrNull('dst_policy')),
         retired: e.isTrue('retired'),
         copiedFrom: copiedFromOf(e),
+        leaders: e.raw('leaders') == null ? null : sessionLeadersOf(e),
       ),
       entryId: item.stringOrNull('entry_id'),
       expectedRevision: item.intOrNull('expected_revision'),
@@ -125,8 +127,14 @@ PlanChange _changeOf(JsonReader item) {
         startMinute: _minuteOf(c.string('moved_to_time')),
         practitionerId: c.stringOrNull('practitioner_id'),
         roomId: c.stringOrNull('room_id'),
+        own: DateOwn.of(c),
       ),
-      _ => DateRestaffed(practitionerId: c!.stringOrNull('practitioner_id'), roomId: c.stringOrNull('room_id')),
+      'places' => DatePlacesSet(c!.integer('capacity')),
+      _ => DateRestaffed(
+        practitionerId: c!.stringOrNull('practitioner_id'),
+        roomId: c.stringOrNull('room_id'),
+        own: DateOwn.of(c),
+      ),
     },
   );
 }

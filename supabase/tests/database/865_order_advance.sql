@@ -40,9 +40,9 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
        'orderadvance' || n || '@example.test', '', now(), now(), now() from generate_series(1, 4) n;
 -- 1 owner and issuer; 2 an admin who only reads the finances; 3 a coworker; 4 the owner of another business
-insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags,
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address, role_permissions)
-select pg_temp.u(w.id), w.name, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(w.owner),
+select pg_temp.u(w.id), w.name, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(w.owner), 'prod',
        '{"invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "salesOrders": true}'::jsonb,
        'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
        '4 avenue de Castelnau, 34120 Pézenas', '{"admin": ["viewFinances"], "member": ["makeReservations"]}'::jsonb

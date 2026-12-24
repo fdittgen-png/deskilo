@@ -14,9 +14,9 @@ update public.profiles p set display_name = n.name
  where p.id = ('00000000-0000-4000-8000-0000543910'||n.suffix)::uuid;
 
 insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment,role_permissions,feature_flags) values
- ('00000000-0000-4000-8000-0000543910b1','One person','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000543910a1','dev','{}',
+ ('00000000-0000-4000-8000-0000543910b1','One person','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000543910a1','prod','{}',
   '{"moneyTab":true,"services":true,"supplyExpenses":true,"purchases":true,"configurableSettings":true,"customRoles":true}'),
- ('00000000-0000-4000-8000-0000543910b2','Next door','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000543910a9','dev','{}',
+ ('00000000-0000-4000-8000-0000543910b2','Next door','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000543910a9','prod','{}',
   '{"moneyTab":true,"purchases":true}');
 insert into public.members(id,workspace_id,user_id,is_owner,is_admin,status) values
  ('00000000-0000-4000-8000-0000543910c1','00000000-0000-4000-8000-0000543910b1','00000000-0000-4000-8000-0000543910a1',true,true,'active'),
@@ -67,7 +67,7 @@ create function pg_temp.pending(p_ref text, p_gross int, p_user text default 'a1
 declare v_id text;
 begin
   v_id := pg_temp.as_user(p_user, format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)', pg_temp.u('b1'), gen_random_uuid(),
-    jsonb_build_object('kind', 'bill', 'supplier_id', pg_temp.u('f1'), 'original_reference', p_ref, 'payer_kind', 'unpaid',
+    jsonb_build_object('kind', 'bill', 'original_date', public.workspace_today(pg_temp.u('b1')), 'supplier_id', pg_temp.u('f1'), 'original_reference', p_ref, 'payer_kind', 'unpaid',
       'lines', jsonb_build_array(jsonb_build_object('description', 'Goods', 'gross_cents', p_gross))))) ->> 'purchase_id';
   perform pg_temp.as_user(p_user, format('select public.submit_purchase_v1(%L, %L, 1, %L)', pg_temp.u('b1'), v_id, gen_random_uuid()));
   return v_id;

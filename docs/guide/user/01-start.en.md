@@ -334,6 +334,8 @@ One calendar holds the dates of every business you are connected to: your bookin
 4. Narrow the dates with **Business** (or **All businesses**) and with **Bookings & presence**, **Alerts & messages** or **Money**.
 5. Tap a date. In a business you belong to, that business opens. An invoice or a reminder another business sent you opens in **My finances**, as you received it.
 
+A class you lead shows once, as **Class you teach** or **Class you organise**. In a business whose projects you may read, the dates of its projects show too: work with an hour at that hour, other work and the first and last day of a project as **All day**, **First day** or **Last day** at the head of the day. Each gives the title and the business, never an amount or a customer. **Projects** narrows the calendar to them, and opening one leads to the project in its business. Your calendar address passes on such days as dates without an hour, and leaves them out while it shows only when you are busy.
+
 On a wide screen (a tablet on its side or a computer), the businesses and the groups stand on the left, the week, the month or the agenda fills the middle, and the day you pick is listed on the right. Click a date to see it there with its business, its time and, for a document received, its number and amount, then open it from there. The keys T (today), ← and → (the previous and the next period), W (week) and M (month) work on this page.
 
 **Your calendar elsewhere.** The download button at the top saves the dates on screen as a calendar file (.ics) that Outlook, Apple Calendar or Google Calendar imports, every date in full. To keep another calendar up to date instead, tap **Subscribe from another calendar** and **Make my address**: it shows **Busy times only** (when you are taken, called "Busy", and nothing else) unless you choose **Every date in full**. The address is shown once: **Copy the address** and add it to your other calendar as a subscription. It follows what changes here. **New address** replaces it (the current one stops working), and **Remove the address** ends it. Switching an address in use to **Every date in full**, **New address** and **Remove the address** each ask first, saying what changes.
@@ -418,6 +420,7 @@ You are in a space and want to reach a screen. Everything is in one menu, and a 
 
 - Destinations come and go with the features the owner switched on and with your role. A plain member sees none of the administration groups.
 - The menu and the bar open with your main activities, in the order your role works in: a member starts with **Reserve**, then the **Calendar** and the classes; the staff start with the **Calendar**, then **Reserve**, the classes and the till; the owners start with the overview. Where the menu also shows **Classes and appointments**, the classes to book read **Book a class**: the page has that name and is the group's first page, so its path reads **Classes and appointments › Book a class**. With **Main activity first** switched on, the business chooses which one comes first for its staff and for its members in the settings.
+- A business opens on the first of these activities, whichever way you come into it: from **Me**, from **My businesses**, after you created or joined it, or when you start the app. Someone who runs a business with the overview switched on starts on the overview; without it, on the next activity the business has. A link you open comes first, and so does the page you left last on this device.
 - When your space has Events switched on, **Events** at the top right (the tray icon with a count) collects what happened and what awaits your decision; when the Calendar holds the alerts, use its **Alerts** view. **Scan a space code** and **Edit workspace** appear on the Reserve screen when you may use them.
 - On a wide window, the menu stays open as a sidebar. A narrow window or enlarged text uses the ☰ menu.
 - In the apps for phones and computers, [Navigation style](help:user.profile.settings.navigation) in Settings lets you choose the classic bottom bar with the round **Reserve** button. Swipe that bar down for a full-screen view; swipe up, or long-press the **Reserve** button, to bring it back. A browser always uses the menu.
@@ -447,7 +450,7 @@ You open the space and want to see first what needs you, then the figures you ma
 
 **Good to know**
 
-- A business without places opens on **Your business**: **Invoice a customer**, **Quotes**, **Customers**, **Invoices** and **Me**, each only when its feature is on and your role may use it.
+- In a business without places, the page begins with **Your business**: **Invoice a customer**, **Quotes**, **Customers**, **Invoices** and **Me**, each only when its feature is on and your role may use it.
 - You see only the figures your role may read. A figure that could not be read shows **Not available**, never zero.
 - **Active memberships** counts memberships, not people. **Overdue receivables** leaves out invoices with no proven due date or on hold and counts them apart. Both are today's figures: no history is kept.
 - **Customize** needs the right to read the workspace figures and the report designer.

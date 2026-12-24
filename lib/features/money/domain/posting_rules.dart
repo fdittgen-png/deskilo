@@ -35,6 +35,7 @@ import '../../../core/trace/trace_logger.dart';
 import 'accounting_view.dart';
 import 'book_chart.dart';
 import 'posting_goods.dart';
+import 'release_numbers.dart';
 
 /// The issuer's chart a posting resolves on.
 class PostingBook {
@@ -131,7 +132,7 @@ PostingSet postingsOf({
         groupOf,
         deferred: deferred,
       ),
-      if (deferred) ..._released(invoice, taxPoints!, book, groupOf),
+      if (deferred) ..._released(invoice, view.matches[invoice.id], taxPoints!, book, groupOf),
     ]);
   }
   postings.sort(comparePostings);
@@ -322,9 +323,11 @@ bool _deferred(Invoice i, VatTaxPointIndex? taxPoints) {
 }
 
 /// The tax of [i] released on each tax point, one entry per day and rate
-/// group (as `compute_postings` groups them).
+/// group (as `compute_postings` groups them), with the number of the payment
+/// in [m] it follows.
 List<Posting> _released(
   Invoice i,
+  InvoiceMatch? m,
   VatTaxPointIndex taxPoints,
   PostingBook book,
   String Function(InvoiceVatTotal) groupOf,
@@ -345,6 +348,7 @@ List<Posting> _released(
     day[key] = (day[key] ?? 0) + a.vatCents;
   }
   final days = byDay.keys.toList()..sort();
+  final numbers = releaseNumbers(i, m, days);
   return [
     for (final on in days)
       for (final MapEntry(key: group, value: vat) in byDay[on]!.entries)
@@ -353,6 +357,7 @@ List<Posting> _released(
             journal: PostingJournal.other,
             date: on,
             kind: PostingKind.vatRelease,
+            part: numbers[on]!,
             documentId: i.id,
             documentNumber: i.number,
             lines: [

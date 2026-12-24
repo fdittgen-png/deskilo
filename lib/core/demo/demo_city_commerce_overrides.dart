@@ -49,6 +49,7 @@ import 'demo_space_pick.dart';
 import 'demo_space_rentals.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
 import 'routing/demo_routing_features.dart' show goodsOnDeliveryProvider;
+import 'routing/demo_space_stock_ports.dart' show demoStockSeeded;
 import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks;
 import 'seed/demo_party_link_seed.dart' show demoPartyLinks;
 import 'seed/demo_purchase_seed.dart';
@@ -152,7 +153,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
       (ref) => demoServiceFulfilments(fixture, demoOpenSpace(ref)),
     ),
     // #3307 — the orders to their suppliers.
-    ...demoPurchaseOrderOverrides(orderSpaces),
+    ...demoPurchaseOrderOverrides(fixture, orderSpaces),
     // #3866 — every space reads its own books and accounting connection.
     bookProfileRepositoryProvider.overrideWith(
       (ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.books)),
@@ -215,6 +216,7 @@ List<Override> _contractOverrides(
           .contains(WorkspaceFeature.externalRooms),
       now: fixture.seededAt,
       currency: key.currency,
+      ready: demoStockSeeded(ref),
     );
   }),
 ];
@@ -251,6 +253,7 @@ List<Override> _kpiOverrides(
         dunningEnabled: () => ref
             .read(enabledFeaturesSyncProvider)
             .contains(WorkspaceFeature.dunning),
+        ready: demoStockSeeded(ref),
       );
     }),
     purchaseKpiRepositoryProvider.overrideWith(
@@ -267,6 +270,7 @@ List<Override> _kpiOverrides(
         services: () => money.services,
         now: now,
         currency: key.currency,
+        ready: demoStockSeeded(ref),
       );
     }),
     // #3294 step 2 — the vendor figures over each space's own purchases and

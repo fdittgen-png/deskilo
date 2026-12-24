@@ -5,6 +5,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import 'class_feed.dart';
 import 'session_booking.dart';
+import 'session_leaders.dart' show sessionLeadersOf;
 
 const _context = 'class_feed_v1';
 
@@ -47,4 +48,5 @@ ClassListing _listing(JsonReader c) => ClassListing(
   level: c.stringOrNull('level'),
   practitioner: c.stringOrNull('practitioner'),
   timeZone: c.stringOrNull('time_zone'),
+  leaders: sessionLeadersOf(c),
 );

@@ -1,33 +1,30 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3307 — the purchase order form's state and fields: the supplier, the expected delivery, a note, where it is e-mailed, and its
-// lines (a catalogue item or free text, the quantity, the unit, the unit price before VAT and the VAT rate, which a new line
-// leaves undecided until a rate or "No VAT" is picked, #5226). The draft is checked first (`PurchaseOrderDraft.problems`), each
-// problem under its field; a retry of the same entries sends the same request id, so it never saves twice.
-// #3608 — the order is a long task (purchase_order_page.dart); the summary
-// beside its form follows what is typed ([PurchaseOrderForm.changes]).
-import 'dart:async';
-
-import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
+// The state of the purchase order form: the supplier, the expected delivery, a note, where it is e-mailed, and its lines (a
+// catalogue item or free text, the quantity, the unit, the unit price before VAT and the VAT rate, undecided until one is proposed
+// or picked). The draft is checked first (`PurchaseOrderDraft.problems`), each problem under its field; a retry of the same entries
+// sends the same request id, so it never saves twice. Its fields are in purchase_order_fields.dart and purchase_order_lines_editor.dart,
+// its totals in purchase_order_totals.dart; both follow [PurchaseOrderForm.changes].
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/format/amount_input.dart';
 import '../../../../core/format/decimal_input.dart';
-import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
-import '../../../../core/text/text_limits.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/line_unit.dart';
 import '../../domain/purchase_order.dart';
+import '../../domain/purchase_order_proposals.dart';
 import '../../domain/service_item.dart';
+import '../../providers/agreed_articles_provider.dart';
 import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
-import 'line_unit_picker.dart';
+import '../../providers/supplier_item_terms_provider.dart';
+import '../screens/money_view_data.dart';
+import 'line_unit_picker.dart' show unitIsListed;
 import 'master_data_pickers.dart';
 import 'purchase_order_starts.dart';
 
@@ -70,7 +67,9 @@ class PurchaseOrderForm {
       });
 
   final PurchaseOrder? order;
-  final List<ServiceItem> items;
+
+  /// The items a line can name; a new one is added to them.
+  List<ServiceItem> items;
 
   /// The business whose units and VAT rates the lines are picked from (#4471).
   final String workspaceId;
@@ -96,7 +95,6 @@ class PurchaseOrderForm {
   /// The rate each line holds, by identity; null for none, or for a line stored before it named a rate (#4479).
   final List<String?> vatRateIds;
 
-  /// What the pickers offered the last time the form was drawn: a unit or a percent outside them cannot be saved (#4471).
   /// What each line offers as its unit (#4545), read where the form is built.
   List<LineUnitOffer> _unitOffers = const [];
   List<VatRate>? _ratesOffered;
@@ -121,6 +119,12 @@ class PurchaseOrderForm {
       }
     }
   }
+
+  /// What is typed as the address the order is mailed to.
+  TextEditingController get emailField => fields['email'];
+
+  /// What is typed as the note of the order.
+  TextEditingController get noteField => fields['note'];
 
   /// The address the order is to be mailed to, as it stands in the form.
   String get typedAddress => fields.values['email'] ?? '';
@@ -233,58 +237,10 @@ class PurchaseOrderForm {
     return out;
   }
 
-  /// What the order comes to as it is typed: the lines, the total before
-  /// VAT, the VAT and the total. Beside the form on a wide page, after the
-  /// fields on a narrow one.
-  Widget summary(AppLocalizations l10n) => ValueListenableBuilder<int>(
-    valueListenable: changes,
-    builder: (context, _, _) {
-      final format = appFormatOf(context);
-      final money = format.moneyIn(currency);
-      final d = draft(format.locale);
-      final theme = Theme.of(context);
-      Widget row(String label, int cents, {bool strong = false}) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-        child: Row(
-          children: [
-            Expanded(child: Text(label)),
-            Text(
-              money.formatMinor(cents),
-              style: strong
-                  ? theme.textTheme.titleMedium
-                  : theme.textTheme.bodyLarge,
-            ),
-          ],
-        ),
-      );
-      return Column(
-        key: const ValueKey('purchase-order-summary'),
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l10n.purchaseOrderSummaryTitle,
-            style: theme.textTheme.titleMedium,
-          ),
-          const FormGap.small(),
-          Text(l10n.purchaseOrderSummaryLines(d.lines.length)),
-          const FormGap.small(),
-          row(l10n.purchaseOrderSummaryNet, d.netCents),
-          row(l10n.purchaseOrderSummaryVat, d.vatCents),
-          const Divider(),
-          row(l10n.purchasesTotal, d.totalCents, strong: true),
-        ],
-      );
-    },
-  );
-
-  List<Widget> build(
-    BuildContext context,
-    WidgetRef ref,
-    AppLocalizations l10n,
-    List<Supplier> suppliers,
-    VoidCallback refresh,
-  ) {
+  /// Reads what the pickers offer, for the checks and the fields; called where the form is built.
+  void watch(WidgetRef ref) {
     _watchLines();
+    offersRemembering = ref.watch(agreedArticleSaverProvider) != null;
     _unitOffers = [
       for (final id in itemIds)
         ref.watch(lineUnitOfferProvider((workspaceId: workspaceId, itemId: id, supplierId: supplierId, use: LineUnitUse.buy, builtIn: const <LineUnit>[]))),
@@ -295,204 +251,185 @@ class PurchaseOrderForm {
       ],
       _ => null,
     };
-    return [
-      AppDropdownField<String?>(
-        key: const ValueKey('purchase-order-supplier'),
-        label: l10n.purchaseOrderSupplier,
-        error: supplierId == null ? shown['supplier'] : null,
-        value: supplierId,
-        items: [for (final s in suppliers) (s.id, '${s.number} · ${s.name}')],
-        onChanged: (v) {
-          supplierId = v;
-          refresh();
-          if (v != null && order == null) unawaited(_propose(context, ref, refresh, order: true));
-        },
-      ),
-      const FormGap(),
-      AppDateField(
-        key: const ValueKey('purchase-order-expected'),
-        fieldKey: 'expected',
-        label: l10n.purchaseOrderExpected,
-        value: expectedOn,
-        first: DateTime(2000),
-        last: DateTime(2100),
-        pickerHelpText: l10n.purchaseOrderPickDate,
-        onChanged: (read) {
-          expectedOn = read.date;
-          expectedProblem = read.problem;
-        },
-      ),
-      const FormGap(),
-      AppTextField(
-        key: const ValueKey('purchase-order-email'),
-        controller: fields['email'],
-        fieldKey: 'email',
-        label: l10n.purchaseOrderEmail,
-        readOnly: starts.standIn != null, // half an invented address would be saved as it stands
-        helper: recipientFrom == null ? null : l10n.purchaseOrderRecipientFromContact(recipientFrom!),
-        keyboardType: TextInputType.emailAddress,
-        autofillHints: const [AutofillHints.email],
-        maxLength: TextLimits.orderRecipientEmail,
-      ),
-      AppTextField(
-        key: const ValueKey('purchase-order-note'),
-        controller: fields['note'],
-        label: l10n.purchaseOrderNote,
-        maxLength: TextLimits.orderNote,
-      ),
-      for (var i = 0; i < lines; i++) ..._line(context, ref, l10n, i, refresh),
-      const FormGap(),
-      TextButton.icon(
-        key: const ValueKey('purchase-order-add-line'),
-        onPressed: lines >= 200
-            ? null
-            : () {
-                lines++;
-                itemIds.add(null);
-                starts.add();
-                vatPercents.add(null);
-                vatRateIds.add(null);
-                _bump();
-                refresh();
-              },
-        icon: const Icon(Icons.add),
-        label: Text(l10n.purchaseOrderAddLine),
-      ),
-    ];
   }
 
-  /// A line that names an item starts from the supplier's article, then in the unit and under the purchase rate the item is bought with.
-  /// #5226 -- and is described as the item, unless the person typed a description: a description given from the item before
-  /// gives way to the new item's; a rate or "No VAT" picked on purpose is kept.
-  Future<void> _startLine(BuildContext context, WidgetRef ref, int i, String itemId, VoidCallback refresh) async {
-    final desc = fields['desc-$i'];
-    final given = desc.text.isEmpty || desc.text == starts[i].description;
-    if (given) desc.text = '';
-    if (supplierId != null) await _propose(context, ref, refresh, order: true);
-    if (!context.mounted) return;
-    final start = await lineStartOf(ProviderScope.containerOf(context), workspaceId: workspaceId, supplierId: supplierId, itemId: itemId, unitNow: () => fields['unit-$i'].text);
-    if (itemIds[i] != itemId) return;
-    if (given && desc.text.isEmpty) desc.text = items.where((s) => s.id == itemId).firstOrNull?.name ?? '';
-    if (given) starts[i] = starts[i].described(desc.text);
-    if (start.unit case final unit?) fields['unit-$i'].text = unit;
-    if (start.rate case final rate? when vatRateIds[i] == null && vatPercents[i] == null && !starts[i].vatDecided) {
-      vatRateIds[i] = rate.id;
-      vatPercents[i] = rate.percent;
-      starts[i] = starts[i].decided();
+  /// Chooses [supplier]: a new order and its lines start from it, a rate that was proposed follows it.
+  Future<void> chooseSupplier(BuildContext context, WidgetRef ref, String? supplier, VoidCallback refresh) async {
+    supplierId = supplier;
+    refresh();
+    if (supplier == null || order != null) return;
+    final container = ProviderScope.containerOf(context);
+    final home = MoneyViewData.homeCountry(ref);
+    await _propose(context, ref, refresh, order: true);
+    for (final (i, itemId) in [...itemIds].indexed) {
+      if (itemId != null) await _proposeVat(container, home, i, itemId);
     }
     refresh();
   }
 
-  List<Widget> _line(
-    BuildContext context,
-    WidgetRef ref,
-    AppLocalizations l10n,
-    int i,
-    VoidCallback refresh,
-  ) => [
-    const FormGap.large(),
-    Row(
-      children: [
-        Expanded(
-          child: Text(
-            l10n.purchaseOrderLine('${i + 1}'),
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
-        ),
-        if (lines > 1)
-          IconButton(
-            key: ValueKey('purchase-order-remove-$i'),
-            tooltip: l10n.purchaseOrderRemoveLine,
-            icon: const Icon(Icons.delete_outline),
-            onPressed: () {
-              // Shift the later lines up, then drop the last one.
-              for (var j = i; j < lines - 1; j++) {
-                for (final k in ['desc', 'qty', 'unit', 'price']) {
-                  fields['$k-$j'].text = fields['$k-${j + 1}'].text;
-                }
-                itemIds[j] = itemIds[j + 1];
-                starts[j] = starts[j + 1];
-                vatPercents[j] = vatPercents[j + 1];
-                vatRateIds[j] = vatRateIds[j + 1];
-              }
-              lines--;
-              itemIds.removeLast();
-              starts.removeLast();
-              vatPercents.removeLast();
-              vatRateIds.removeLast();
-              _bump();
-              refresh();
-            },
-          ),
-      ],
-    ),
-    // #4078 — the label stands above its field, never against it.
-    const FormGap.small(),
-    AppDropdownField<String?>(
-      key: ValueKey('purchase-order-item-$i'),
-      label: l10n.purchaseOrderItem,
-      value: itemIds[i],
-      items: [(null, l10n.purchaseOrderFreeText), for (final item in items) (item.id, item.name)],
-      onChanged: (v) {
-        itemIds[i] = v;
-        refresh();
-        if (v != null) unawaited(_startLine(context, ref, i, v, refresh));
-      },
-    ),
-    AppTextField(
-      key: ValueKey('purchase-order-desc-$i'),
-      controller: fields['desc-$i'],
-      fieldKey: 'desc-$i',
-      label: l10n.purchaseOrderDescription,
-      maxLength: TextLimits.orderLineDescription,
-    ),
-    AppTextField(
-      key: ValueKey('purchase-order-qty-$i'),
-      controller: fields['qty-$i'],
-      fieldKey: 'qty-$i',
-      label: l10n.purchasesQuantity,
-      keyboardType: const TextInputType.numberWithOptions(decimal: true),
-    ),
-    LineUnitPicker(use: LineUnitUse.buy, 
-      key: ValueKey('purchase-order-unit-$i'),
-      workspaceId: workspaceId,
-      itemId: itemIds[i],
-      supplierId: supplierId,
-      value: fields['unit-$i'].text,
-      label: l10n.purchaseOrderUnit,
-      errorText: shown['unit-$i'],
-      onChanged: (code) {
-        fields['unit-$i'].text = code;
-        shown = {...shown}..remove('unit-$i');
-        refresh();
-      },
-    ),
-    AppAmountField(
-      key: ValueKey('purchase-order-price-$i'),
-      controller: fields['price-$i'],
-      fieldKey: 'price-$i',
-      label: l10n.purchaseOrderUnitPrice,
-      helper: switch (starts[i].elsewhere) {
-        final other? => l10n.purchaseOrderPriceElsewhere(appFormatOf(context).moneyIn(other.currency).formatMinor(other.cents), currency),
-        null => null,
-      },
+  /// Puts [itemId] on line [i], or makes it a line of free text.
+  Future<void> chooseItem(BuildContext context, WidgetRef ref, int i, String? itemId, VoidCallback refresh) async {
+    itemIds[i] = itemId;
+    refresh();
+    if (itemId != null) await _startLine(context, ref, i, itemId, refresh);
+  }
+
+  /// A line that names an item starts from the supplier's article, then in the unit and under the VAT rate it is bought with.
+  /// It is described as the item, unless the person typed a description: one given from the item before gives way to the new
+  /// item's.
+  Future<void> _startLine(BuildContext context, WidgetRef ref, int i, String itemId, VoidCallback refresh) async {
+    final container = ProviderScope.containerOf(context);
+    final home = MoneyViewData.homeCountry(ref);
+    final desc = fields['desc-$i'];
+    final given = desc.text.isEmpty || desc.text == starts[i].description;
+    if (given) desc.text = '';
+    if (supplierId != null) await _propose(context, ref, refresh, order: true);
+    if (!context.mounted || !_holds(i, itemId)) return;
+    final unit = await startUnitOf(container, workspaceId: workspaceId, supplierId: supplierId, itemId: itemId, unitNow: () => fields['unit-$i'].text);
+    if (!_holds(i, itemId)) return;
+    if (given && desc.text.isEmpty) desc.text = _itemOf(itemId)?.name ?? '';
+    if (given) starts[i] = starts[i].described(desc.text);
+    if (unit != null) fields['unit-$i'].text = unit;
+    await _proposeVat(container, home, i, itemId);
+    refresh();
+  }
+
+  /// Whether line [i] still names [itemId]: lines are removed and changed while something is read.
+  bool _holds(int i, String itemId) => i < lines && itemIds[i] == itemId;
+
+  ServiceItem? _itemOf(String id) => items.where((s) => s.id == id).firstOrNull;
+
+  /// Puts line [i] under the rate its item is proposed; a rate or "No VAT" the person picked is kept, one proposed before is not.
+  Future<void> _proposeVat(ProviderContainer container, String homeCountry, int i, String itemId) async {
+    final item = _itemOf(itemId);
+    if (item == null || _vatPicked(i)) return;
+    final supplier = supplierId;
+    final rate = await lineVatOf(container, workspaceId: workspaceId, homeCountry: homeCountry, supplierId: supplier, item: item);
+    if (!_holds(i, itemId) || supplierId != supplier || _vatPicked(i)) return;
+    _setVat(i, rate);
+    starts[i] = starts[i].proposedVat(rate?.id);
+  }
+
+  bool _vatPicked(int i) => starts[i].vatDecided && starts[i].vatProposed == null;
+
+  void _setVat(int i, VatRate? rate) {
+    vatPercents[i] = rate?.percent;
+    vatRateIds[i] = rate?.id;
+    _bump();
+  }
+
+  /// Puts line [i] under the [rate] the person picked; null is "No VAT".
+  void pickVat(int i, VatRate? rate) {
+    _setVat(i, rate);
+    starts[i] = starts[i].decided();
+  }
+
+  /// Puts line [i] in the unit [code].
+  void pickUnit(int i, String code) {
+    fields['unit-$i'].text = code;
+    shown = {...shown}..remove('unit-$i');
+    _bump();
+  }
+
+  /// The most lines one order takes.
+  static const int _linesMax = 200;
+
+  bool get takesMoreLines => lines < _linesMax;
+
+  /// Adds an empty line at the end.
+  void addLine() {
+    lines++;
+    itemIds.add(null);
+    starts.add();
+    vatPercents.add(null);
+    vatRateIds.add(null);
+    _bump();
+  }
+
+  /// Removes line [i]: the later lines move up.
+  void removeLine(int i) {
+    for (var j = i; j < lines - 1; j++) {
+      for (final k in ['desc', 'qty', 'unit', 'price']) {
+        fields['$k-$j'].text = fields['$k-${j + 1}'].text;
+      }
+      itemIds[j] = itemIds[j + 1];
+      starts[j] = starts[j + 1];
+      vatPercents[j] = vatPercents[j + 1];
+      vatRateIds[j] = vatRateIds[j + 1];
+    }
+    lines--;
+    // the next line that is added starts empty
+    for (final k in ['desc', 'qty', 'unit', 'price']) {
+      fields['$k-$lines'].clear();
+    }
+    itemIds.removeLast();
+    starts.removeLast();
+    vatPercents.removeLast();
+    vatRateIds.removeLast();
+    _bump();
+  }
+
+  /// Whether the description of line [i] is open: always on a line of free text or with a problem, else as the person left it; a
+  /// description they typed themselves is open until they close it.
+  bool showsDescription(int i) {
+    if (itemIds[i] == null || shown['desc-$i'] != null) return true;
+    return starts[i].describes ?? fields['desc-$i'].text != (starts[i].description ?? _itemOf(itemIds[i]!)?.name);
+  }
+
+  /// What line [i] comes to before VAT, as it is typed.
+  int netOf(int i, String locale) => draft(locale).lines[i].netCents;
+
+  /// Whether the person may write supplier articles here.
+  bool offersRemembering = false;
+
+  /// What line [i] says that the supplier's article does not; null where there is nothing to remember, or nobody to remember it for.
+  AgreedArticle? newTerms(int i, String locale) {
+    final (itemId, supplier) = (itemIds[i], supplierId);
+    if (!offersRemembering || itemId == null || supplier == null || !starts[i].articleRead) return null;
+    final offer = i < _unitOffers.length ? _unitOffers[i] : null;
+    // an item that is not kept in stock has no article
+    if (offer == null || offer.loading || offer.inventoryUnit == null) return null;
+    final line = draft(locale).lines[i];
+    if (line.unitPriceCents < 0) return null;
+    final terms = starts[i].article;
+    final articleUnit = terms?.purchaseUnit ?? offer.startUnit ?? offer.inventoryUnit;
+    final differs = differsFromArticle(terms: terms, articleUnit: articleUnit, priceCents: line.unitPriceCents, unit: line.unit, orderCurrency: currency);
+    if (!differs) return null;
+    return (
+      supplierId: supplier,
+      itemId: itemId,
+      itemName: _itemOf(itemId)?.name ?? line.description,
+      unit: line.unit.isEmpty || line.unit == articleUnit ? null : line.unit,
+      netPriceCents: line.unitPriceCents,
       currency: currency,
-      allowNegative: false,
-    ),
-    VatRatePicker(
-      key: ValueKey('purchase-order-vat-$i'),
-      rateId: vatRateIds[i],
-      percent: vatPercents[i],
-      label: l10n.purchaseOrderVatRate,
-      fieldKey: 'vat-$i',
-      undecided: !starts[i].vatDecided,
-      onChanged: (rate) {
-        vatPercents[i] = rate?.percent;
-        vatRateIds[i] = rate?.id;
-        starts[i] = starts[i].decided();
-        _bump();
-        refresh();
-      },
-    ),
-  ];
+    );
+  }
+
+  /// What is to be remembered once the order is sent, and what the person does not want remembered.
+  OrderAgreement agreement(String locale) => (
+    articles: [
+      for (var i = 0; i < lines; i++)
+        if (starts[i].remembers) ?newTerms(i, locale),
+    ],
+    declined: {
+      for (var i = 0; i < lines; i++)
+        if (!starts[i].remembers) ?itemIds[i],
+    },
+  );
+
+  /// Reads the supplier's articles for the lines of a stored order, so that they can say what is new; [declined] are the items the
+  /// person did not want remembered.
+  Future<void> readArticles(WidgetRef ref, Set<String> declined) async {
+    final supplier = supplierId;
+    if (supplier == null) return;
+    for (final (i, itemId) in [...itemIds].indexed) {
+      if (itemId == null) continue;
+      try {
+        final terms = await ref.read(supplierItemTermsProvider((workspaceId: workspaceId, supplierId: supplier, itemId: itemId)).future);
+        if (_holds(i, itemId) && supplierId == supplier) starts[i] = starts[i].ofArticle(terms).remembering(on: !declined.contains(itemId));
+      } on Object catch (e, st) {
+        TraceLogger.instance.warn('money', 'the supplier article of an order line was not read', error: e, stackTrace: st);
+      }
+    }
+  }
 }

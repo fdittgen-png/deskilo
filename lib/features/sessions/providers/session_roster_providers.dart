@@ -118,8 +118,8 @@ Future<DateTime Function(DateTime day, int days)> _midnights(Ref ref) async {
       calendar?.at(day.year, day.month, day.day + days) ?? DateTime(day.year, day.month, day.day + days);
 }
 
-/// The sessions of [day] (a business date), from its midnight to the next: [mine] only those of the caller's
-/// practitioner.
+/// The sessions of [day] (a business date), from its midnight to the next: [mine] only those the caller
+/// leads, as teacher or organiser.
 final rosterDayProvider = FutureProvider.autoDispose
     .family<
       List<RosterDaySession>,

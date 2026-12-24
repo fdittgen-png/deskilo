@@ -9,10 +9,14 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/pg_code.dart';
 import '../../../core/data/paged_fetch.dart' show fetchAllPages;
 import '../../../core/data/retry.dart';
+import '../../../core/data/server_error.dart' show serverErrorCode;
+import '../../../core/trace/trace_logger.dart';
 import '../domain/session_booking.dart';
 import '../domain/session_join_requests.dart' show SessionJoinMode;
+import '../domain/session_leaders.dart';
 import '../domain/session_plan.dart';
 
 /// The most rows one read answers: two weeks of a business's sessions, or a person's bookings, stay far below it.
@@ -21,6 +25,29 @@ const _rowCap = 1000;
 /// #3631 -- the session and booking tables, spelled once: the timetable reads how many of an entry's sessions are booked.
 const sessionsTable = 'sessions';
 const sessionBookingsTable = 'session_bookings';
+
+/// Who leads each session, embedded in a read of `sessions`: every member may read it, and the names are read apart.
+const _leadersEmbedded = ', session_leaders(practitioner_id, role, position)';
+
+/// The answer of [read] with the leaders embedded; from a server that has no such table, the same read without them.
+Future<T> _withLeaders<T>(Future<T> Function(String embedded) read) async {
+  try {
+    return await read(_leadersEmbedded);
+  } on Object catch (e, st) {
+    if (serverErrorCode(e) != PgCode.pgrstNoRelationship) rethrow;
+    TraceLogger.instance.log(TraceLevel.debug, 'sessions', 'the server knows no leaders', error: e, stackTrace: st);
+    return read('');
+  }
+}
+
+/// The leaders embedded in a row of `sessions`, in their order; empty where the row holds none.
+List<SessionLeader> _leadersIn(Map<String, Object?> row) {
+  final read = [
+    for (final l in JsonReader.of(row, context: 'sessions').list('session_leaders'))
+      JsonReader.of(l, context: 'session_leaders'),
+  ]..sort((a, b) => a.integer('position').compareTo(b.integer('position')));
+  return [for (final l in read) SessionLeader(l.string('practitioner_id'), role: LeaderRole.of(l.stringOrNull('role')))];
+}
 
 class SupabaseSessionBooking implements SessionBookingPort {
   SupabaseSessionBooking(this._client);
@@ -31,17 +58,19 @@ class SupabaseSessionBooking implements SessionBookingPort {
   Future<List<BookableSession>> upcoming(String workspaceId, {required DateTime from, required DateTime to}) async {
     // #4689 -- the room's name and the practitioner's id (1065); the practitioner's name is read through 1103. #3634 -- the
     // service and its level, which Classes filters by; how the session is joined, its own way before its service's
-    final rows = await retryTransient(
-      'sessions_upcoming',
-      () => _client
-          .from(sessionsTable)
-          .select('id, starts_at, ends_at, capacity, offered_price_minor, course_series_id, practitioner_id, service_id, origin, join_mode, services(name, level, session_join), session_rooms(name)')
-          .eq('workspace_id', workspaceId)
-          .eq('state', 'scheduled')
-          .gte('starts_at', from.toUtc().toIso8601String())
-          .lt('starts_at', to.toUtc().toIso8601String())
-          .order('starts_at', ascending: true)
-          .limit(_rowCap),
+    final rows = await _withLeaders(
+      (leaders) => retryTransient(
+        'sessions_upcoming',
+        () => _client
+            .from(sessionsTable)
+            .select('id, starts_at, ends_at, capacity, offered_price_minor, course_series_id, practitioner_id, service_id, origin, join_mode, services(name, level, session_join), session_rooms(name)$leaders')
+            .eq('workspace_id', workspaceId)
+            .eq('state', 'scheduled')
+            .gte('starts_at', from.toUtc().toIso8601String())
+            .lt('starts_at', to.toUtc().toIso8601String())
+            .order('starts_at', ascending: true)
+            .limit(_rowCap),
+      ),
     );
     final places = await retryTransient(
       'session_places_v1',
@@ -74,6 +103,7 @@ class SupabaseSessionBooking implements SessionBookingPort {
             serviceId: r.stringOr('service_id'),
             level: JsonReader.of(row['services'] ?? const {}, context: 'services').stringOr('level'),
             appointment: r.stringOrNull('origin') == 'appointment',
+            leaders: _leadersIn(row),
             join: SessionJoinMode.of(r.stringOrNull('join_mode')) ??
                 SessionJoinMode.of(
                   JsonReader.of(row['services'] ?? const {}, context: 'services').stringOrNull('session_join'),
@@ -163,21 +193,23 @@ class SupabaseSessionPlan implements SessionPlanReader {
 
   @override
   Future<List<PlannedSession>> sessions(String workspaceId, {required DateTime from, required DateTime to}) async {
-    final rows = await fetchAllPages(
-      table: sessionsTable,
-      maxRows: _planRowCap,
-      build: () => _client
-          .from(sessionsTable)
-          .select(
-            'id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, state, revision, entry_id, '
-            'recurrence_date, services(name), session_bookings(state)',
-          )
-          .eq('workspace_id', workspaceId)
-          .neq('state', PlannedSessionState.draft.wire)
-          .gte('starts_at', from.toUtc().toIso8601String())
-          .lt('starts_at', to.toUtc().toIso8601String())
-          .order('starts_at', ascending: true)
-          .order('id', ascending: true),
+    final rows = await _withLeaders(
+      (leaders) => fetchAllPages(
+        table: sessionsTable,
+        maxRows: _planRowCap,
+        build: () => _client
+            .from(sessionsTable)
+            .select(
+              'id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, state, revision, entry_id, '
+              'recurrence_date, services(name), session_bookings(state)$leaders',
+            )
+            .eq('workspace_id', workspaceId)
+            .neq('state', PlannedSessionState.draft.wire)
+            .gte('starts_at', from.toUtc().toIso8601String())
+            .lt('starts_at', to.toUtc().toIso8601String())
+            .order('starts_at', ascending: true)
+            .order('id', ascending: true),
+      ),
     );
     return [for (final row in rows) plannedSessionOf(row)];
   }
@@ -199,6 +231,7 @@ PlannedSession plannedSessionOf(Map<String, Object?> row) {
     capacity: r.intOrNull('capacity') ?? 0,
     state: PlannedSessionState.of(r.stringOrNull('state')),
     revision: r.intOrNull('revision') ?? 1,
+    leaders: _leadersIn(row),
     entryId: r.stringOrNull('entry_id'),
     // #3636 the people holding a place: every booking not cancelled
     booked: [

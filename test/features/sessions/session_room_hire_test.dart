@@ -130,6 +130,8 @@ Future<void> _pump(
   await tester.pumpWidget(ProviderScope(
     overrides: [
       ...standardTestOverrides(
+        // who only reserves rooms may not open the plan, and its notice would lie over the answers read here
+        opensOnPlan: false,
         sessionRoomReservations: business.port,
         sessionResources: InMemorySessionResources(offered: (_, _) async => true, practitioners: const {
           'ws-1': [SessionPractitioner(id: 'emil', displayName: 'Emil Brandt')],

@@ -16,7 +16,23 @@ import 'package:deskilo/features/workspace/domain/workspace_settings_save.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
+import '../../trace/trace_logger.dart';
 import 'fake_workspace_state.dart';
+
+/// The write of a business's switches in the Demo, refused when `expected` is no longer what is stored.
+typedef DemoSwitchWrite =
+    Future<void> Function(String workspaceId, Map<String, bool> flags, {Map<String, bool>? expected});
+
+/// Runs [write]; false when the switches moved meanwhile, and then nothing was written.
+Future<bool> demoSwitchesWritten(Future<void> Function() write) async {
+  try {
+    await write();
+    return true;
+  } on FeatureFlagsConflict catch (e, st) {
+    TraceLogger.instance.log(TraceLevel.debug, 'demo', 'the switches moved meanwhile', error: e, stackTrace: st);
+    return false;
+  }
+}
 
 mixin FakeWorkspaceLifecycle on FakeWorkspaceState
     implements
@@ -136,6 +152,7 @@ mixin FakeWorkspaceLifecycle on FakeWorkspaceState
     lastEnvironment = environment.wire;
     final index = workspaces.indexWhere((w) => w.id == workspaceId);
     if (index >= 0) {
+      if (!workspaces[index].isDevelopment) onceLive.add(workspaceId);
       workspaces[index] = workspaces[index].copyWith(
         environment: environment.wire,
       );

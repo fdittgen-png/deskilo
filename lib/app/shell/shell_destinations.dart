@@ -193,17 +193,6 @@ ShellCenterAction shellCenterActionFor(
       : ShellCenterAction.none;
 }
 
-/// #3551 — where a workspace opens when nothing more specific was asked for:
-/// the floor plan of a business that books places; the overview (what needs
-/// the person, then the figures) of one that books none — a practice, a
-/// studio, a salon; the inbox when the overview is switched off too.
-String landingRouteFor(Set<WorkspaceFeature> features) =>
-    features.contains(WorkspaceFeature.placeBooking)
-        ? '/reserve'
-        : features.contains(WorkspaceFeature.workspaceOverview)
-        ? '/workspace-overview'
-        : '/messages';
-
 /// The icon a destination shows, outlined or filled when [selected] — one
 /// table for the bar and the drawer.
 IconData shellBranchIcon(int branch, {bool selected = false}) =>

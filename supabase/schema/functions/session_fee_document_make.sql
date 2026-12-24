@@ -18,7 +18,7 @@ begin
   v_bill := public.save_purchase_draft_v1(t.workspace_id, gen_random_uuid(), 0, jsonb_build_object(
     'kind', 'bill', 'supplier_id', t.supplier_id, 'currency', t.currency, 'payer_kind', 'unpaid',
     -- booked on the day it is recorded: the period it is about may be closed by then
-    'received_on', public.workspace_today(t.workspace_id), 'service_from', t.period_start, 'service_to', t.period_end - 1,
+    'original_date', public.workspace_today(t.workspace_id), 'received_on', public.workspace_today(t.workspace_id), 'service_from', t.period_start, 'service_to', t.period_end - 1,
     'lines', jsonb_build_array(jsonb_build_object('description', left(concat_ws(' · ', v_names, to_char(t.period_start, 'YYYY-MM')), 500),
                                                   'gross_cents', public.session_fee_total(t.id), 'recognition_kind', 'operating'))));
   perform public.submit_purchase_v1(t.workspace_id, (v_bill ->> 'purchase_id')::uuid, (v_bill ->> 'revision')::int, gen_random_uuid());

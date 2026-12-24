@@ -47,6 +47,7 @@ import '../routing/demo_routing_features.dart'
 import '../seed/demo_pass_invoice.dart';
 import '../seed/demo_session_seed.dart';
 import '../seed/demo_studio_course.dart';
+import '../seed/demo_studio_leaders.dart';
 import 'demo_money.dart';
 import 'demo_session_clients.dart';
 import 'demo_session_courses.dart';
@@ -126,9 +127,14 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
     // a place is owed in the currency the business invoices in, as its courses are
     final currency = money(ref).standaloneInvoiceCommands.currency;
     final seed = demoSessionRosters(clock(), currency: currency);
-    return InMemorySessionRoster(sessions: seed.sessions, mine: seed.mine, now: clock, badgeHolder: demoDoorHolder,
+    final led = _demoLedClass(money(ref), clock());
+    return InMemorySessionRoster(sessions: [...seed.sessions, if (led != null) demoStudioLedRoster(led,
+        _practitioners(demoStudioSpaceId))], mine: seed.mine, now: clock, badgeHolder: demoDoorHolder,
       payments: demoRosterPayments(currency: currency), tellsMoney: () => ref.read(myPermissionsProvider).any(
         (p) => p == WorkspacePermission.manageBilling || p == WorkspacePermission.manageServices))
+      // a class is one's own for each of its leaders, whether they teach or organise it
+      ..practitioner = (() => demoPractitionerOf(ref.read(currentWorkspaceProvider).value?.id ?? '',
+          ref.read(myMemberProvider).value?.id))
       ..checkInOpens = const Duration(minutes: SettingDefaults.sessionsCheckInOpensMinutes)
       ..onClientMade = _demoClientsOf(ref).add
       ..courses = _demoCoursesOf(ref, money(ref));
@@ -209,6 +215,9 @@ InMemorySessionTimetable _demoTimetable(Ref ref, DemoMoney money, tz.Location Fu
   booked: demoSessionBooked(money.clock()),
   dates: demoSessionDateChanges(money.clock()),
 )
+  ..practitioners = ((ws) => ref.read(sessionResourceRepositoryProvider).practitioners(ws))
+  // the most the sheets offer, so the Demo refuses what they do not
+  ..maxLeaders = ((ws) => ref.read(sessionMaxLeadersProvider(ws)))
   ..isCourse = ((ws, id) async => money.services.any((s) => s.id == id && s.session.offeredAs?.wire == 'course'))
   ..onCourseSaved = (ws, entry) async {
     final closed = {for (final c in await ref.read(closureDaysProvider.future)) c.day};
@@ -383,7 +392,6 @@ InMemorySessionRoomHire demoRoomHire({
 }
 
 /// The practitioner the member [memberId] of the Demo business [workspaceId] is; null when they give no sessions there.
-@visibleForTesting
 String? demoPractitionerOf(String workspaceId, String? memberId) => memberId == null
     ? null
     : _practitioners(workspaceId).where((p) => p.memberId == memberId && !p.retired).firstOrNull?.id;
@@ -726,6 +734,9 @@ class DemoSessionBooking implements SessionBookingPort {
   List<MySessionItem> mineOf(String memberId, {required String workspaceId, required String workspaceName}) {
     _seed(memberId);
     final now = _now();
+    final people = demoSessionPractitioners[workspaceId] ?? const <SessionPractitioner>[];
+    List<SessionLeader> leadersOf(BookableSession s) =>
+        demoNamedLeaders(s.id, people, everyone: namesEveryTeacher?.call() ?? false);
     return [
       for (final b in _bookings)
         if (b.memberId == memberId)
@@ -737,7 +748,8 @@ class DemoSessionBooking implements SessionBookingPort {
               sessionId: s.id,
               serviceId: s.id,
               serviceName: s.serviceName,
-              practitionerName: '',
+              practitionerName: leadersOf(s).firstOrNull?.name ?? '',
+              leaders: leadersOf(s),
               roomName: s.roomName,
               startsAt: s.startsAt,
               endsAt: s.endsAt,
@@ -956,17 +968,24 @@ List<CalendarItem> demoSessionCalendar(DemoMoney money, String memberId) =>
     _demoSessionBookingOf(money, money.clock).calendarOf(memberId);
 
 /// #3634 -- Me's sessions in the Demo, read and acted on: [memberId]'s bookings of the reference business's classes ([workspaceId], whose
-/// money is [money]), named and zoned as its workspace row says.
+/// money is [money]), named and zoned as its workspace row says; [moneyOf] a business whose own list of classes is shown.
 List<Override> demoMySessionsOverride(DemoMoney money, String Function() memberId, String workspaceId, {
   required String Function(String workspaceId) nameOf,
   required String? Function(String workspaceId) zoneOf,
+  DemoMoney? Function(String workspaceId)? moneyOf,
 }) => [
   classDirectoryProvider.overrideWith((ref, selected) => InMemoryClassDirectory(
-    _demoSessionBookingOf(money, money.clock), money.clock, selected ?? workspaceId, nameOf, memberId,
+    // a business shows its own classes, Me those of the reference business
+    switch (selected == null ? null : moneyOf?.call(selected)) {
+      final own? => _bookingNamedFor(ref, _demoSessionBookingOf(own, own.clock)),
+      null => _demoSessionBookingOf(money, money.clock),
+    },
+    money.clock, selected ?? workspaceId, nameOf, memberId,
     manager: selected != null,
     zoneOf: zoneOf,
     // the reference studio shows its classes to its members until its manager chooses otherwise
     audience: ClassAudience.members,
+    leadersOf: demoLeadersOfSession,
   )),
   mySessionsRepositoryProvider.overrideWithValue(InMemoryMySessions(
     items: () => _demoMySessions(money, memberId(), workspaceId: workspaceId, workspaceName: nameOf(workspaceId)),
@@ -998,6 +1017,7 @@ DemoSessionBooking _demoSessionBookingOf(
 @visibleForTesting
 DemoSessionBooking demoBookOf(DemoMoney owner, DateTime Function() now) {
   final book = DemoSessionBooking(now, priceOf: (id) => _demoPriceOf(owner, id));
+  if (_demoLedClass(owner, now()) case final led?) book.put(led);
   final courses = book.courses = DemoSessionCourses(owner, book);
   if (!owner.services.any((s) => s.id == demoBrightonCourse.id)) return book;
   courses
@@ -1008,6 +1028,21 @@ DemoSessionBooking demoBookOf(DemoMoney owner, DateTime Function() now) {
     ..start(demoStudioCourseSeriesId, memberId: demoStudioCourseOpen.memberId, person: demoStudioCourseOpen.name);
   return book;
 }
+
+/// The next date of the class three people lead, seen at [now]; null for a business whose money, [owner], does not sell
+/// Studio Brighton's classes.
+BookableSession? _demoLedClass(DemoMoney owner, DateTime now) {
+  final service = owner.services.where((s) => s.id == demoStudioPilatesMatId).firstOrNull;
+  final room = demoSessionRooms[demoStudioSpaceId]?.where((r) => r.id == demoStudioARoomId).firstOrNull;
+  return service == null ? null : demoStudioLedClass(demoDateOf(now), service: service.name, room: room?.name ?? '');
+}
+
+/// The classes that name everybody who leads them, in the Demo business [workspaceId] whose money is [money]: the ones its
+/// rosters open.
+List<SessionRoster> demoLedRosters(String workspaceId, DemoMoney money) => [
+  if (workspaceId == demoStudioSpaceId)
+    if (_demoLedClass(money, money.clock()) case final led?) demoStudioLedRoster(led, _practitioners(workspaceId)),
+];
 
 /// The courses of the Demo's business, answering the person who looks.
 DemoSessionCourses _demoCoursesOf(Ref ref, DemoMoney owner) =>
@@ -1420,6 +1455,7 @@ class DemoSessionJoinRequests implements SessionJoinRequestPort {
         level: s.level,
         appointment: s.appointment,
         join: mode,
+        leaders: s.leaders,
       ),
     );
     // the Demo's services and business set no way of their own: a session without one is booked

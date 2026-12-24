@@ -22,6 +22,19 @@ import 'report_style.dart';
 typedef LayoutMarkupBuilder =
     List<pw.Widget> Function(String source, Map<String, Uint8List> images);
 
+/// A drawing the host adds to a document: an `<image>` of its [name] draws it
+/// there; a design that names none gets it under its body.
+class NamedDrawing extends pw.StatelessWidget {
+  NamedDrawing(this.name, this.child);
+
+  /// The name a design places it by, as it places a library picture.
+  final String name;
+  final pw.Widget child;
+
+  @override
+  pw.Widget build(pw.Context context) => child;
+}
+
 /// Renders [document] to pages of its paper (#3852).
 ///
 /// [recipientName] and [recipientAddress] are the plain text the window
@@ -56,9 +69,9 @@ Future<Uint8List> buildLayoutPdf({
   // bottom one; the text column keeps the side margin.
   final marginTop = document.topMargin.resolve(pageH);
   final marginBottom = document.bottomMargin.resolve(pageH);
-  final contentW = pageW - 2 * margin;
-  final contentH = pageH - marginTop - marginBottom;
-  final ctx = _Box(contentW, contentH, images, markup, diagnostics);
+  final contentW = pageW - 2 * margin, contentH = pageH - marginTop - marginBottom;
+  final (:placed, :under) = _drawingsOf(document, additionalBody);
+  final ctx = _Box(contentW, contentH, images, placed, markup, diagnostics);
 
   final theme = pw.ThemeData.withFont(base: baseFont, bold: boldFont);
   final place = RecipientPlacement(document, measure, contentH, marginTop,
@@ -78,7 +91,7 @@ Future<Uint8List> buildLayoutPdf({
           pageFormat: format,
           theme: theme,
           margin: pw.EdgeInsets.fromLTRB(margin, marginTop, margin, marginBottom),
-          build: (context) => _rollColumn(document, ctx, place, contentH, additionalBody),
+          build: (context) => _rollColumn(document, ctx, place, contentH, under),
         )
       : pw.MultiPage(
       pageTheme: pw.PageTheme(
@@ -97,7 +110,7 @@ Future<Uint8List> buildLayoutPdf({
       build: (context) => [
         ...place.recipientInFlow(),
         ...ctx.children(document.body.children, height: contentH),
-        ...additionalBody,
+        ...under,
         if (signature.isNotEmpty) ...[
           pw.SizedBox(height: 24),
           pw.Container(
@@ -123,6 +136,19 @@ Future<Uint8List> buildLayoutPdf({
   );
   if (lastPage != null) doc.addPage(lastPage);
   return doc.save();
+}
+
+/// The drawings among [additions] that [document] places by name, and what is left to stand under its body.
+({Map<String, NamedDrawing> placed, List<pw.Widget> under}) _drawingsOf(
+  LayoutDocument document,
+  List<pw.Widget> additions,
+) {
+  final names = layoutImageNames(document);
+  bool named(pw.Widget w) => w is NamedDrawing && names.contains(w.name);
+  return (
+    placed: {for (final w in additions.whereType<NamedDrawing>().where(named)) w.name: w},
+    under: [...additions.where((w) => !named(w))],
+  );
 }
 
 /// #4481 -- a roll's page has no height of its own: lengths resolve against its paper's nominal one.
@@ -197,15 +223,16 @@ pw.BuildCallback? _watermarkOf(String watermark, double markSize) => watermark.i
 /// The box an element resolves against: its parent's width and height,
 /// and the image library.
 class _Box {
-  const _Box(this.w, this.h, this.images, this.markup, this.diagnostics);
+  const _Box(this.w, this.h, this.images, this.drawings, this.markup, this.diagnostics);
   final double w;
   final double h;
   final Map<String, Uint8List> images;
+  final Map<String, NamedDrawing> drawings;
   final LayoutMarkupBuilder? markup;
   final List<String>? diagnostics;
 
   _Box inner(double? w, double? h) =>
-      _Box(w ?? this.w, h ?? this.h, images, markup, diagnostics);
+      _Box(w ?? this.w, h ?? this.h, images, drawings, markup, diagnostics);
 
   /// A zone: flowing children stacked, positioned children in a Stack
   /// of the zone's height — or, in a zone without one, tall enough for
@@ -302,6 +329,7 @@ class _Box {
     final widget = switch (el) {
       LayoutText(:final text, :final style, :final align, :final bold) =>
         PdfText(text, textAlign: _align(align), style: _style(style, bold)),
+      LayoutImage(:final name) when drawings[name] != null => drawings[name]!,
       LayoutImage(:final name, :final fit, :final align) =>
         images[name] == null
             ? pw.SizedBox()

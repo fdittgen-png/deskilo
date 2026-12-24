@@ -68,5 +68,16 @@ AS $function$
    where ev.payload #>> '{vat,source}' = 'lines'
      and l.tax_rate_percent > 0 and l.tax_cents > 0 and l.recoverable_tax_cents is not null
    group by ev.id, ev.tax_point, trim_scale(l.tax_rate_percent),
-            case when l.recognition_kind = 'asset' then 'asset' else 'S' end;
+            case when l.recognition_kind = 'asset' then 'asset' else 'S' end
+  union all
+  -- The approved bills and credit notes of suppliers, a credit note negative,
+  -- on the day each part of their tax counts (`purchase_tax_points`).
+  -- expense_id is the id of the purchase document here.
+  select t.purchase_id, t.tax_point, t.percent, t.category,
+         sum(t.net_cents + t.deductible_cents)::bigint, sum(t.net_cents)::bigint
+    from public.purchase_tax_points(p_workspace_id) t
+   where t.tax_point between p_start and p_end
+     and public.feature_effective(p_workspace_id, 'inputVat')
+   group by t.purchase_id, t.tax_point, t.percent, t.category
+  having sum(t.net_cents) <> 0 or sum(t.deductible_cents) <> 0;
 $function$

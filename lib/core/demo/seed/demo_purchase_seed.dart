@@ -33,6 +33,7 @@ class DemoPurchasing {
     required this.purchases,
   }) {
     inbox.evidenceOf = (id) => purchases.inboxEvidence[id];
+    purchases.supplierCountry = (id) => suppliers.suppliers.where((s) => s.id == id).firstOrNull?.countryCode;
   }
 
   final FakeSupplierRepository suppliers;

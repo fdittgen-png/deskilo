@@ -72,9 +72,9 @@ select pg_temp.u(i), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 -- 1 owner of A, 2 and 3 plain members of A, 4 a second admin of A, 5 owner of B.
 
 select pg_temp.act_as(pg_temp.u(1));
-select set_config('t.a', public.create_workspace('Supplier A', 'FR', 'EUR', 'Europe/Paris', 'dev', false, null)::text, true);
+select set_config('t.a', public.create_workspace('Supplier A', 'FR', 'EUR', 'Europe/Paris', 'prod', false, null)::text, true);
 select pg_temp.act_as(pg_temp.u(5));
-select set_config('t.b', public.create_workspace('Supplier B', 'FR', 'EUR', 'Europe/Paris', 'dev', false, null)::text, true);
+select set_config('t.b', public.create_workspace('Supplier B', 'FR', 'EUR', 'Europe/Paris', 'prod', false, null)::text, true);
 reset role;
 update public.workspaces
    set feature_flags = coalesce(feature_flags, '{}'::jsonb)
@@ -112,7 +112,7 @@ end;
 $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 create function pg_temp.bill(p_ref text, p_gross int) returns text language sql as $$
-  select jsonb_build_object('kind', 'bill', 'supplier_id', '00000000-0000-4000-8000-0000257600a1',
+  select jsonb_build_object('kind', 'bill', 'original_date', public.workspace_today(current_setting('t.a')::uuid), 'supplier_id', '00000000-0000-4000-8000-0000257600a1',
     'original_reference', p_ref, 'due_on', '2026-12-15', 'payer_kind', 'unpaid',
     'lines', jsonb_build_array(jsonb_build_object('description', 'Cleaning', 'gross_cents', p_gross,
       'net_cents', p_gross * 5 / 6, 'tax_cents', p_gross - p_gross * 5 / 6, 'tax_rate_percent', 20)))::text;
