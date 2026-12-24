@@ -3,7 +3,7 @@
 -- whoever manages the services and the members, both, never by an assistant, over the revision they read. The person finds
 -- the class among their own while the link stands, and is told of it, unless they did it themself. Rolled back.
 begin;
-select plan(38);
+select plan(39);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00546640' || lpad(n::text, 4, '0'))::uuid;
@@ -122,7 +122,9 @@ select is(pg_temp.run_as(6, format('select count(*)::text from public.events whe
 select is(pg_temp.link(1, 501, 206), '206', 'the owner links Mila to Ben instead');
 select is(concat_ws(' ', pg_temp.own(5), pg_temp.own(6)), '0 1', 'the class is his and no longer hers');
 select is(pg_temp.told(), '205 linked sent, 205 no longer queued, 206 linked queued', 'both are told');
+update public.session_practitioners set public_consent = true where id = pg_temp.u(501);
 select is(pg_temp.link(4, 501, null), 'nobody', 'Rob takes the link back');
+select is((select public_consent from public.session_practitioners where id = pg_temp.u(501)), false, 'and the consent Ben gave to the public page ends with it');
 select is(pg_temp.own(6), '0', 'Ben no longer finds the class under his own');
 select is((select (public.session_notices_dispatch() - 'answered' - 'retried' - 'reminders_queued')::text), '{"sent": 2, "dropped": 1}', 'the notices go');
 select is(pg_temp.told(), '205 linked sent, 205 no longer sent, 206 linked dropped:superseded, 206 no longer sent',

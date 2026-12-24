@@ -133,12 +133,24 @@ insert into public.session_practitioner_accounts (practitioner_id, workspace_id,
 select p.id, p.workspace_id, p.member_id, p.created_by_user, p.created_datetime
   from public.session_practitioners p where p.member_id is not null;
 
+-- Whether the account of a teacher counts for something made at [p_at]: it was linked by then, or somebody else than the person
+-- themself linked it. Null, nobody known, is not somebody else. Every rule that opens something by a teacher's account asks here.
+create function public.session_practitioner_account_counts(p_practitioner_id uuid, p_at timestamptz)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select exists (select 1 from public.session_practitioner_accounts a
+                   join public.members m on m.workspace_id = a.workspace_id and m.id = a.member_id
+                  where a.practitioner_id = p_practitioner_id
+                    and (a.linked_at <= p_at or (a.linked_by is not null and a.linked_by is distinct from m.user_id)));
+$fn$;
+revoke execute on function public.session_practitioner_account_counts(uuid, timestamptz) from public, anon, authenticated;
+
 -- After a teacher got their first account: the statements confirmed before it are theirs to read, when somebody else linked it.
 -- restates 1333
 create or replace function public.session_practitioners_first_account()
 returns trigger language plpgsql security definer set search_path = public as $function$
 begin
-  if exists (select 1 from public.members m where m.id = new.member_id and m.user_id = auth.uid()) then return null; end if;
+  -- the link is made just now, so for what stands already it counts only when somebody else made it
+  if not public.session_practitioner_account_counts(new.id, '-infinity') then return null; end if;
   update public.session_fee_lines l set member_id = new.member_id, owner_known = true
     from public.session_fee_statements t
    where l.workspace_id = new.workspace_id and l.practitioner_id = new.id and not l.owner_known
@@ -200,15 +212,13 @@ begin
             -- led when it was booked, or put there by somebody else; null, nobody known, is not somebody else
             join public.session_teacher_placements t on t.session_id = s.id and t.practitioner_id = p.id
                  and ((not t.taken_over and t.placed_at <= b.created_datetime) or t.placed_by <> auth.uid())
-            -- linked to the reader when it was booked, linked by somebody else, or put there with the account by somebody else;
-            -- null, nobody known, is not somebody else
-            join public.session_practitioner_accounts a on a.practitioner_id = p.id and a.member_id = p.member_id
-                 and (a.linked_at <= b.created_datetime or a.linked_by <> auth.uid()
-                      or (a.linked_at <= t.placed_at and t.placed_by <> auth.uid()))
            where s.workspace_id = p_workspace_id and s.origin = 'appointment'
              and s.state not in ('draft', 'cancelled', 'expired')
              and b.member_id = p_member_id and b.state in ('booked', 'held', 'attended', 'no_show')
              and p.member_id = v_me
+             -- the account counts since the booking, or since somebody else put the teacher there
+             and (public.session_practitioner_account_counts(p.id, b.created_datetime)
+                  or (t.placed_by <> auth.uid() and public.session_practitioner_account_counts(p.id, t.placed_at)))
              and (b.created_by_user is distinct from auth.uid()
                   or (b.state = 'attended' and b.checked_in_by is distinct from v_me)));
 end;
@@ -228,13 +238,45 @@ returns void language sql volatile security definer set search_path = public as 
      and not exists (select 1 from public.session_teacher_placements o
                       where o.session_id = b.session_id and o.practitioner_id = t.practitioner_id
                         and (not o.taken_over and o.placed_at <= b.created_datetime or o.placed_by <> t.placed_by)
-                        and not exists (select 1 from public.session_practitioner_accounts a
-                                          join public.members m on m.workspace_id = a.workspace_id and m.id = a.member_id
-                                         where a.practitioner_id = o.practitioner_id and m.user_id = t.placed_by and a.linked_by = t.placed_by
-                                           and a.linked_at > b.created_datetime
-                                           and not coalesce(o.placed_by <> t.placed_by and a.linked_at <= o.placed_at, false)));
+                        and (not exists (select 1 from public.session_practitioner_accounts a
+                                           join public.members m on m.workspace_id = a.workspace_id and m.id = a.member_id
+                                          where a.practitioner_id = o.practitioner_id and m.user_id = t.placed_by)
+                             or public.session_practitioner_account_counts(o.practitioner_id, b.created_datetime)
+                             or (o.placed_by <> t.placed_by
+                                 and public.session_practitioner_account_counts(o.practitioner_id, o.placed_at))));
 $fn$;
 revoke execute on function public.session_teacher_moved(uuid, uuid) from public, anon, authenticated;
+
+-- A teacher reads what a room costs them: of a reservation made at [p_at] by the same rule.
+create function public.session_room_hire_reads(p_workspace_id uuid, p_practitioner_id uuid, p_at timestamptz)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select not public.mcp_is_delegated()
+     and (public.has_permission(p_workspace_id, 'viewFinances')
+          or exists (select 1 from public.session_practitioners p
+                      where p.workspace_id = p_workspace_id and p.id = p_practitioner_id
+                        and p.member_id = public.session_caller_member(p_workspace_id)
+                        and public.session_practitioner_account_counts(p.id, p_at)));
+$fn$;
+revoke execute on function public.session_room_hire_reads(uuid, uuid, timestamptz) from public, anon, authenticated;
+
+do $do$
+declare v_def text;
+begin
+  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.session_room_hire_v1(uuid, uuid)'::regprocedure),
+    'public.session_room_hire_reads(p_workspace_id, v_r.practitioner_id)',
+    'public.session_room_hire_reads(p_workspace_id, v_r.practitioner_id, v_r.created_datetime)');
+  if v_def is null then raise exception 'session_room_hire_v1 is not where it was' using errcode = 'DKG07'; end if;
+  execute v_def;
+  -- the price of a reservation there is, or of one that would be made now
+  v_def := pg_temp.anchor_replace(
+    pg_get_functiondef('public.session_room_hire_quote_v1(uuid, uuid, timestamptz, timestamptz, uuid, uuid)'::regprocedure),
+    'public.session_room_hire_reads(p_workspace_id, v_who.id)',
+    'public.session_room_hire_reads(p_workspace_id, v_who.id, coalesce(v_moved.created_datetime, now()))');
+  if v_def is null then raise exception 'session_room_hire_quote_v1 is not where it was' using errcode = 'DKG07'; end if;
+  execute v_def;
+end;
+$do$;
+drop function public.session_room_hire_reads(uuid, uuid);
 
 -- ── 3. the notice ───────────────────────────────────────────────────────────────────────────────────────────────────
 -- `session_teacher_account`: the person is told that they were linked to a teacher, or no longer are. It goes the way of the
@@ -390,7 +432,8 @@ begin
   begin
     -- the rule on links is opened for this one row and closed again
     perform set_config('deskilo.role_link', 'on', true);
-    update public.session_practitioners set member_id = p_member_id where id = v_p.id returning * into v_p;
+    -- the consent to the public page was the person's of the link before: it ends with that link, also when nobody follows
+    update public.session_practitioners set member_id = p_member_id, public_consent = false where id = v_p.id returning * into v_p;
     perform set_config('deskilo.role_link', v_open, true);
   exception when unique_violation then
     -- session_practitioners_one_member: one member is one teacher

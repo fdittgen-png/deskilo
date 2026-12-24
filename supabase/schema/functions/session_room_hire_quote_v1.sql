@@ -47,7 +47,7 @@ begin
   end if;
   if v_hire is null then
     return '{"charged": false}'::jsonb;
-  elsif not public.session_room_hire_reads(p_workspace_id, v_who.id) then
+  elsif not public.session_room_hire_reads(p_workspace_id, v_who.id, coalesce(v_moved.created_datetime, now())) then
     return '{"charged": true, "hidden": true}'::jsonb;
   end if;
   return jsonb_build_object('charged', true, 'unit', v_hire -> 'unit', 'mode', v_hire -> 'mode', 'units', v_hire -> 'units',
