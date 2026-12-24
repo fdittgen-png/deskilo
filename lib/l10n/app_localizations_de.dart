@@ -29856,6 +29856,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get linkedDetailsYours => 'Ihre Angaben';
 
   @override
+  String get linkedRentalsNoCharge => 'noch keine Kosten';
+
+  @override
+  String linkedRentalsSpan(String from, String until) {
+    return 'Von $from bis $until';
+  }
+
+  @override
+  String get linkedRentalsTitle => 'Was Sie bei verknüpften Unternehmen mieten';
+
+  @override
   String linkedWriteAbout(String document) {
     return '$document:';
   }

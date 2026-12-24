@@ -56,5 +56,8 @@
   "linkedWriteUnreachable": "Non può scrivere a questa persona. Non è stato inviato nulla.",
   "linkedWriteLimit": "Ha inviato molti messaggi in poco tempo. Non è stato inviato nulla. Riprovi più tardi.",
   "linkedWriteMaybeSent": "Non è arrivata alcuna risposta. Il Suo messaggio potrebbe essere arrivato. Guardi nei Suoi messaggi prima di inviarlo di nuovo.",
-  "linkedWriteFailed": "Il messaggio non è stato inviato."
+  "linkedWriteFailed": "Il messaggio non è stato inviato.",
+  "linkedRentalsTitle": "Che cosa noleggia dalle aziende collegate",
+  "linkedRentalsSpan": "Dal {from} al {until}",
+  "linkedRentalsNoCharge": "ancora nessun addebito"
 }

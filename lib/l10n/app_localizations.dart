@@ -45656,6 +45656,24 @@ abstract class AppLocalizations {
   /// **'Yours'**
   String get linkedDetailsYours;
 
+  /// Stands where the charge of a rental would be while there is none.
+  ///
+  /// In en, this message translates to:
+  /// **'no charge yet'**
+  String get linkedRentalsNoCharge;
+
+  /// When a rented place is booked; both are a date and a time.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from} until {until}'**
+  String linkedRentalsSpan(String from, String until);
+
+  /// Heading on the page of linked businesses, over what this business rents from those that hold it as a linked customer.
+  ///
+  /// In en, this message translates to:
+  /// **'What you rent from linked businesses'**
+  String get linkedRentalsTitle;
+
   /// The first words of a message about a document, for instance Invoice 2026-012; the person writes on behind it.
   ///
   /// In en, this message translates to:

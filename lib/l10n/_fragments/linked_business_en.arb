@@ -313,5 +313,25 @@
   "linkedWriteFailed": "The message was not sent.",
   "@linkedWriteFailed": {
     "description": "Sending failed for a reason the app does not know; the sentence that the cause is not known follows."
+  },
+  "linkedRentalsTitle": "What you rent from linked businesses",
+  "@linkedRentalsTitle": {
+    "description": "Heading on the page of linked businesses, over what this business rents from those that hold it as a linked customer."
+  },
+  "linkedRentalsSpan": "From {from} until {until}",
+  "@linkedRentalsSpan": {
+    "description": "When a rented place is booked; both are a date and a time.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedRentalsNoCharge": "no charge yet",
+  "@linkedRentalsNoCharge": {
+    "description": "Stands where the charge of a rental would be while there is none."
   }
 }

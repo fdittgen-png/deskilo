@@ -14,6 +14,7 @@
 //   * the way to the codes and the requests is shown to an admin only.
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_billing_party_links.dart';
+import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_links_screen.dart';

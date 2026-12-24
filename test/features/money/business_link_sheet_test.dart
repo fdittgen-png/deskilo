@@ -214,6 +214,20 @@ PartyLink _confirmed(String subjectId) => PartyLink(
 String _outcome(WidgetTester tester) => tester.widget<Text>(_key('business-link-outcome')).data!;
 
 void main() {
+  testWidgets('with large text on a phone, Confirm of a request in the table is in reach', (tester) async {
+    await _page(tester, _Asked(match: _match), textScale: 2);
+    // the table scrolls inside the page: the first call moves both by the place from before, the second finds the button
+    // where it is by then, as a person who scrolls the page after the table
+    for (var i = 0; i < 2; i++) {
+      await tester.ensureVisible(_key('customer-link-confirm-link-1'));
+      await tester.pumpAndSettle();
+    }
+    expect(_key('customer-link-confirm-link-1').hitTestable(), findsOneWidget);
+    await tester.tap(_key('customer-link-confirm-link-1'));
+    await _frames(tester);
+    expect(_key('business-link-confirm'), findsOneWidget);
+  });
+
   for (final width in const [390.0, 768.0, 1440.0]) {
     testWidgets('at $width: the supplier with the same tax number is preset, both names beside each other', (tester) async {
       final asked = _Asked(match: _match, answer: const MirrorOutcome(MirrorState.linked, linkId: 'l', recordId: 's-plume'));

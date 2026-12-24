@@ -56,5 +56,8 @@
   "linkedWriteUnreachable": "Vous ne pouvez pas écrire à cette personne. Rien n’a été envoyé.",
   "linkedWriteLimit": "Vous avez envoyé beaucoup de messages en peu de temps. Rien n’a été envoyé. Veuillez réessayer plus tard.",
   "linkedWriteMaybeSent": "Aucune réponse n’est arrivée. Votre message est peut-être parvenu. Veuillez regarder dans vos messages avant de l’envoyer à nouveau.",
-  "linkedWriteFailed": "Le message n’a pas été envoyé."
+  "linkedWriteFailed": "Le message n’a pas été envoyé.",
+  "linkedRentalsTitle": "Ce que vous louez aux entreprises liées",
+  "linkedRentalsSpan": "Du {from} au {until}",
+  "linkedRentalsNoCharge": "pas encore de frais"
 }

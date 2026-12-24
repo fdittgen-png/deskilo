@@ -39282,6 +39282,26 @@
   "@linkedDetailsYours": {
     "description": "Column: what this business has on the record."
   },
+  "linkedRentalsNoCharge": "no charge yet",
+  "@linkedRentalsNoCharge": {
+    "description": "Stands where the charge of a rental would be while there is none."
+  },
+  "linkedRentalsSpan": "From {from} until {until}",
+  "@linkedRentalsSpan": {
+    "description": "When a rented place is booked; both are a date and a time.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedRentalsTitle": "What you rent from linked businesses",
+  "@linkedRentalsTitle": {
+    "description": "Heading on the page of linked businesses, over what this business rents from those that hold it as a linked customer."
+  },
   "linkedWriteAbout": "{document}:",
   "@linkedWriteAbout": {
     "description": "The first words of a message about a document, for instance Invoice 2026-012; the person writes on behind it.",

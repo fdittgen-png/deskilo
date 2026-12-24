@@ -56,5 +56,8 @@
   "linkedWriteUnreachable": "Dieser Person können Sie nicht schreiben. Es wurde nichts gesendet.",
   "linkedWriteLimit": "Sie haben in kurzer Zeit viele Nachrichten gesendet. Es wurde nichts gesendet. Bitte versuchen Sie es später erneut.",
   "linkedWriteMaybeSent": "Es kam keine Antwort. Ihre Nachricht ist vielleicht angekommen. Bitte sehen Sie in Ihren Nachrichten nach, bevor Sie sie erneut senden.",
-  "linkedWriteFailed": "Die Nachricht wurde nicht gesendet."
+  "linkedWriteFailed": "Die Nachricht wurde nicht gesendet.",
+  "linkedRentalsTitle": "Was Sie bei verknüpften Unternehmen mieten",
+  "linkedRentalsSpan": "Von {from} bis {until}",
+  "linkedRentalsNoCharge": "noch keine Kosten"
 }

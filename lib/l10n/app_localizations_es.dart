@@ -29753,6 +29753,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get linkedDetailsYours => 'Los suyos';
 
   @override
+  String get linkedRentalsNoCharge => 'aún sin cargo';
+
+  @override
+  String linkedRentalsSpan(String from, String until) {
+    return 'Desde $from hasta $until';
+  }
+
+  @override
+  String get linkedRentalsTitle => 'Lo que alquila a empresas vinculadas';
+
+  @override
   String linkedWriteAbout(String document) {
     return '$document:';
   }
