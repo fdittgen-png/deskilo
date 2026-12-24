@@ -41618,6 +41618,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseOrderSave => 'Entwurf speichern';
 
   @override
+  String get purchaseOrderSaveSent => 'Speichern und als gesendet markieren';
+
+  @override
+  String purchaseOrderSavedNotSent(String reason) {
+    return 'Der Entwurf ist gespeichert, aber nicht als gesendet markiert. $reason';
+  }
+
+  @override
+  String get purchaseOrderSendAgain =>
+      'Drücken Sie „Als gesendet markieren“, um es erneut zu versuchen.';
+
+  @override
   String get purchaseOrderSendArrived => 'Sie ist angekommen';
 
   @override

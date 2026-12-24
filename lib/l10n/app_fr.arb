@@ -22135,6 +22135,23 @@
   },
   "purchaseOrderRemoveLine": "Retirer la ligne",
   "purchaseOrderSave": "Enregistrer le brouillon",
+  "purchaseOrderSaveSent": "Enregistrer et marquer comme envoyée",
+  "@purchaseOrderSaveSent": {
+    "description": "Order form: the button beside Save that saves and marks the order as sent (purchaseOrderSaveSent)"
+  },
+  "purchaseOrderSavedNotSent": "Le brouillon est enregistré, mais la commande n'est pas marquée comme envoyée. {reason}",
+  "@purchaseOrderSavedNotSent": {
+    "description": "Order form: the draft was saved, marking it as sent was refused; {reason} is a whole sentence (purchaseOrderSavedNotSent)",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSendAgain": "Appuyez sur « Marquer comme envoyée » pour réessayer.",
+  "@purchaseOrderSendAgain": {
+    "description": "The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)"
+  },
   "purchaseOrderSendArrived": "Il est arrivé",
   "purchaseOrderSendAwaits": "Un e-mail à {recipient} n’a pas de résultat confirmé. Est-il arrivé ?",
   "purchaseOrderSendDecideFirst": "Un e-mail précédent de cette commande n'a pas de résultat confirmé. Indiquez ci-dessous s'il est arrivé avant de renvoyer.",

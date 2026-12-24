@@ -41200,6 +41200,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseOrderSave => 'Save the draft';
 
   @override
+  String get purchaseOrderSaveSent => 'Save and mark as sent';
+
+  @override
+  String purchaseOrderSavedNotSent(String reason) {
+    return 'The draft is saved, but it was not marked as sent. $reason';
+  }
+
+  @override
+  String get purchaseOrderSendAgain => 'Press \"Mark as sent\" to try again.';
+
+  @override
   String get purchaseOrderSendArrived => 'It arrived';
 
   @override

@@ -63863,6 +63863,24 @@ abstract class AppLocalizations {
   /// **'Save the draft'**
   String get purchaseOrderSave;
 
+  /// Order form: the button beside Save that saves and marks the order as sent (purchaseOrderSaveSent)
+  ///
+  /// In en, this message translates to:
+  /// **'Save and mark as sent'**
+  String get purchaseOrderSaveSent;
+
+  /// Order form: the draft was saved, marking it as sent was refused; {reason} is a whole sentence (purchaseOrderSavedNotSent)
+  ///
+  /// In en, this message translates to:
+  /// **'The draft is saved, but it was not marked as sent. {reason}'**
+  String purchaseOrderSavedNotSent(String reason);
+
+  /// The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)
+  ///
+  /// In en, this message translates to:
+  /// **'Press \"Mark as sent\" to try again.'**
+  String get purchaseOrderSendAgain;
+
   /// #3307 purchase order e-mail
   ///
   /// In en, this message translates to:

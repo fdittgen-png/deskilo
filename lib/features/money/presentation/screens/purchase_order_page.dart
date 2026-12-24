@@ -15,17 +15,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/codes/pg_code.dart';
+import '../../../../core/data/server_error.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/refusal_text.dart';
+import '../../../../core/trace/server_answer_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/purchase_order_commands.dart';
+import '../../domain/purchase.dart' show purchaseManagePermission;
 import '../../domain/purchase_order.dart';
 import '../../providers/agreed_articles_provider.dart';
 import '../../providers/money_providers.dart';
@@ -200,11 +207,19 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
         submitKey: const ValueKey('purchase-order-save'),
         summary: summary,
         validate: () => form.errors(l10n, locale),
-        alternative: (
-          label: l10n.purchaseOrderAlreadyHere,
-          key: const ValueKey('purchase-order-here'),
-          onSubmit: () => _alreadyHere(form, workspaceId, locale),
-        ),
+        alternatives: [
+          (
+            label: l10n.purchaseOrderAlreadyHere,
+            key: const ValueKey('purchase-order-here'),
+            onSubmit: () => _saveAndSend(form, workspaceId, locale, alreadyHere: true),
+          ),
+          if (MoneyViewData.purchasePermissionNames(ref).contains(purchaseManagePermission))
+            (
+              label: l10n.purchaseOrderSaveSent,
+              key: const ValueKey('purchase-order-save-sent'),
+              onSubmit: () => _saveAndSend(form, workspaceId, locale),
+            ),
+        ],
         onSubmit: () async => await _save(form, workspaceId, locale) == null ? l10n.purchaseOrderRefused : null,
         builder: (context, refresh) {
           form.watch(ref);
@@ -243,6 +258,16 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
     if (mounted) setState(() {});
   });
 
+  /// Why a saved order was not marked as sent, in words that say what helps: an e-mail of it that has no outcome yet, a change
+  /// made elsewhere, no connection, a missing right; else to press again.
+  static String _whyNotSent(AppLocalizations l10n, Object refusal) => switch (serverErrorCode(refusal)) {
+    PgCode.objectNotInPrerequisiteState => l10n.purchaseOrderSendDecideFirst,
+    PgCode.serializationFailure => l10n.refusalChangedMeanwhile,
+    _ =>
+      serverAnswerText(l10n, refusal) ??
+          (isTransientNetworkFailure(refusal) ? l10n.errorOffline : knownRefusalText(l10n, refusal) ?? l10n.purchaseOrderSendAgain),
+  };
+
   /// Saves the order as it is typed and keeps what is to be remembered of it until it is sent; null when it was refused, which is
   /// told.
   Future<PurchaseOrder?> _save(PurchaseOrderForm form, String workspaceId, String locale) async {
@@ -262,28 +287,37 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
     return saved;
   }
 
-  /// The goods are here already: the order is saved and marked as sent, without a mail, and its page opens the form of the delivery.
-  /// Once the order is saved the person goes to its page whatever comes next, so it is never made a second time.
-  Future<String?> _alreadyHere(PurchaseOrderForm form, String workspaceId, String locale) async {
+  /// The order is saved and marked as sent, without a mail, and its page follows; for goods that are [alreadyHere] that page opens
+  /// the form of the delivery. Once the order is saved the person goes to its page whatever comes next, so it is never made a
+  /// second time: a draft that was not marked as sent is marked there.
+  Future<String?> _saveAndSend(PurchaseOrderForm form, String workspaceId, String locale, {bool alreadyHere = false}) async {
     final l10n = context.l10n;
     final router = GoRouter.of(context);
     final order = await _save(form, workspaceId, locale);
     if (order == null) return l10n.purchaseOrderRefused;
     if (!mounted) return null;
     final requestId = newRequestId();
+    Object? refusal;
     final sent = await runGuarded(
       context,
       domain: 'money',
-      message: 'an order whose goods are here was not marked as sent',
+      message: alreadyHere ? 'an order whose goods are here was not marked as sent' : 'an order just saved was not marked as sent',
       requestId: requestId,
-      errorText: l10n.purchaseOrderHereNotSent,
+      // without the goods the words are ours: they say what was saved and why it went no further
+      errorText: alreadyHere ? l10n.purchaseOrderHereNotSent : null,
       action: () async {
-        await ref.read(purchaseOrderCommandsProvider).markSent(workspaceId, order, requestId);
+        try {
+          await ref.read(purchaseOrderCommandsProvider).markSent(workspaceId, order, requestId);
+        } on Object catch (e, st) {
+          refusal = e;
+          Error.throwWithStackTrace(e, st);
+        }
       },
     );
     if (!mounted) return null;
+    if (refusal case final why? when !alreadyHere) AppSnack.error(context, l10n.purchaseOrderSavedNotSent(_whyNotSent(l10n, why)));
     if (sent) {
-      ref.read(orderAlreadyHereProvider.notifier).announce(order.id);
+      if (alreadyHere) ref.read(orderAlreadyHereProvider.notifier).announce(order.id);
       final missed = await ref.read(agreedArticlesProvider.notifier).remember(workspaceId, order.id);
       if (mounted) tellNotRemembered(context, missed);
     } else {

@@ -22135,6 +22135,23 @@
   },
   "purchaseOrderRemoveLine": "Position entfernen",
   "purchaseOrderSave": "Entwurf speichern",
+  "purchaseOrderSaveSent": "Speichern und als gesendet markieren",
+  "@purchaseOrderSaveSent": {
+    "description": "Order form: the button beside Save that saves and marks the order as sent (purchaseOrderSaveSent)"
+  },
+  "purchaseOrderSavedNotSent": "Der Entwurf ist gespeichert, aber nicht als gesendet markiert. {reason}",
+  "@purchaseOrderSavedNotSent": {
+    "description": "Order form: the draft was saved, marking it as sent was refused; {reason} is a whole sentence (purchaseOrderSavedNotSent)",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSendAgain": "Drücken Sie „Als gesendet markieren“, um es erneut zu versuchen.",
+  "@purchaseOrderSendAgain": {
+    "description": "The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)"
+  },
   "purchaseOrderSendArrived": "Sie ist angekommen",
   "purchaseOrderSendAwaits": "Eine E-Mail an {recipient} hat kein bestätigtes Ergebnis. Ist sie angekommen?",
   "purchaseOrderSendDecideFirst": "Eine frühere E-Mail dieser Bestellung hat kein bestätigtes Ergebnis. Geben Sie unten an, ob sie angekommen ist, bevor Sie erneut senden.",
