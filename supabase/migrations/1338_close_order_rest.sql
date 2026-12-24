@@ -457,4 +457,4 @@ revoke execute on function public.close_customer_order_rest_v1(uuid, uuid, integ
 grant execute on function public.close_customer_order_rest_v1(uuid, uuid, integer, text, uuid) to authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1337);
+select public.set_deskilo_schema_version(1338);
