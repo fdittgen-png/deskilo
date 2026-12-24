@@ -96,7 +96,7 @@ The assignment comes from [`tool/quality_rows/shard_of.dart`](https://github.com
 | `reservations` | `quality · test · reservations` | `test/features/reservations/`, `test/a11y/`, `test/app/shell/`, `test/ux/desk_guard_rest_pages*` and `test/ux/desk_guard_settings_pages*` | 30 min |
 | `money2` | `quality · test · money n-z, me and auth` | `test/features/money/` files from `n` on, `test/features/me/` and `auth/`, and `test/ux/demo_*` | 30 min |
 | `workspace` | `quality · test · workspace` | `test/features/workspace/` and the demo files from `demo_m` on | 30 min |
-| `rest` | `quality · test · other features` | All remaining feature tests, including `events/` | 30 min |
+| `rest` | `quality · test · other features` | All remaining feature tests, including `events/`; the tests of the calendar board: `test/app/calendar/` and `test/core/ui/board/` | 30 min |
 | `core` | `quality · test · core, app, profile and a11y` | `test/core/`, `test/app/` and `test/features/profile/`, except what the shards above take | 30 min |
 
 The split follows measured file times. On 22 December 2026 one full run carried 9,350 test-seconds in eight shards, from 800 (core) to 2,270 (UX); the role walks, the demo walks, the nested pages and the invoicing walks moved by path prefix, so the shards carry 800 to 1,340 each. Core keeps the fewest, because its bundles need the most memory. Money is split by the first character of the file's path under it, and a new file always falls into a shard by rule.
@@ -264,6 +264,7 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 24 December 2026 | A provider whose body changes needs a new hash in its generated file, and the generator takes 3 GB for it. Of the 132 generated provider files that changed within a month, 93 differed in hashes alone | A small tool writes the hash in five seconds, in all 93 cases as the generator had done. The generator runs when the tool names a provider: its parameters, its type or its description changed |
 | 24 December 2026 | One change of the lines of an invoice stopped four journeys of the browser walk. They run at night and for a batch, so the change had been merged for hours when they said so | A change that takes away or moves a word a journey taps or reads has that journey walked beside its own check. Of the 154 changes before, 18 would have had one or more |
 | 24 December 2026 | The shard with the money tests from `n` on, Me and signing in had 839 MB left at its lowest, on a runner of 16 GB | It runs three processes, like the workspace shard. Other shards take longer, so the merge run does not. A part of a preview with more than 300 test files does the same: with four, one had 199 MB left and was stopped |
+| 24 December 2026 | The core shard ran out of memory three times within an hour: a new calendar board had brought 15 test files that need much of it, and 145 to 180 MB were left | It runs three processes too, and the tests of that board run with the other features, whose runner has more than 4 GB free |
 
 ## Scheduled health and maintenance
 
