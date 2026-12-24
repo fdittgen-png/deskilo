@@ -1063,6 +1063,33 @@ Se la risposta non arriva, la pagina dice che non conosce l’esito. Chiedere di
 - Che cosa non è compreso: le copie fuori da DesKilo, come i file esportati e le stampe, e i backup finché non scadono.
 - L’attività fissa i suoi termini e ne risponde. DesKilo non ne propone.
 
+<!-- anchor: user.members.employment -->
+### Impiego e dipendenti
+
+**Destinatari:** Proprietario · Amministratore
+Con la funzione «Dipendenti» attiva, la scheda di un membro ha la sezione **Impiego** al posto dell’interruttore. Mostra le condizioni di oggi, la **prossima modifica**, la **cronologia** e se è indicato un **conto bancario**. Da qui non si paga né si contabilizza nulla, e l’app non calcola lordo, netto o imposte: l’importo è quello indicato dall’ufficio paghe.
+
+**Chi legge che cosa**
+
+- Tu leggi le tue condizioni e il tuo conto bancario.
+- «Vedere le paghe» legge le condizioni di tutti e se è indicato un conto.
+- «Gestire le paghe» legge le condizioni e i conti, e li modifica.
+- Un proprietario il cui ruolo non ha nessuno dei due diritti legge solo se è indicato un conto.
+- Nessun altro ha la sezione.
+
+**Modificare un impiego** (con «Gestire le paghe»)
+
+- **Aggiungi condizioni** da un giorno. Quelle ancora aperte terminano il giorno prima; il modulo lo dice prima di salvare.
+- **Correggi queste condizioni** quando qualcosa è stato indicato male.
+- **Termina l’impiego** nel suo ultimo giorno. Le condizioni che inizierebbero dopo vengono ritirate; il modulo le nomina.
+- **Indica il conto bancario**, o di’ che non c’è più. Un conto che non supera il controllo resta ed è contrassegnato.
+
+La cronologia conserva ogni versione. Un importo che nessuno ha indicato si legge «Importo non indicato» e non conta mai come zero. Se qualcun altro ha modificato l’impiego mentre scrivevi, il modulo lo dice, rilegge e conserva i tuoi dati.
+
+**La pagina Dipendenti** è nel menu per chi ha uno dei due diritti. Elenca per ogni persona da quando, l’importo, la base, la scadenza, il conto e la prossima modifica, con un totale per valuta. Chi non ha un importo è nominato accanto al totale.
+
+**Le assenze** stanno sulla stessa scheda per chi può gestire i membri, con le assenze attive: chiedere un’assenza per questa persona, segnalarla assente ora e terminarla al ritorno. La persona lo vede in Io. Il motivo non è mostrato sulla scheda.
+
 <!-- anchor: user.sessions.roster -->
 ### Elenco presenze
 

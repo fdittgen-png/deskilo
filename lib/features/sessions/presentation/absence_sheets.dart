@@ -39,6 +39,9 @@ Future<String?> _submit(WidgetRef ref, SameIntent intent, String key, {required 
   return null;
 }
 
+/// Somebody else an absence is about: whoever manages the members acts for them, and the sheet names them.
+typedef AbsentPerson = ({String memberId, String name});
+
 /// The choice of the reason, with who reads it.
 class _KindChoice extends StatelessWidget {
   const _KindChoice({super.key, required this.value, required this.onChanged});
@@ -69,12 +72,13 @@ class _KindChoice extends StatelessWidget {
   }
 }
 
-/// Asks [business] for days away, or for the morning or the afternoon of one. True once it was sent.
+/// Asks [business] for days away, or for the morning or the afternoon of one, for the reader or for [person]. True once it was sent.
 Future<bool> showAbsenceAskSheet(
   BuildContext context, {
   required String workspaceId,
   required String business,
   required DateTime today,
+  AbsentPerson? person,
 }) {
   final l10n = context.l10n;
   final intent = SameIntent();
@@ -87,13 +91,13 @@ Future<bool> showAbsenceAskSheet(
   return showScopedFormSheet(
     context,
     (ref) => AppFormSheet(
-      title: l10n.absenceAsk,
+      title: person == null ? l10n.absenceAsk : l10n.employmentAbsenceAskFor(person.name),
       submitLabel: l10n.absenceSend,
       submitKey: const ValueKey('absence-ask-send'),
       onSubmit: () async {
         if (kind == null) return l10n.absenceKindMissing;
         if (first == null || last == null || last!.isBefore(first!)) return l10n.absenceDayMissing;
-        final wish = AbsenceWish(kind: kind!, first: first!, last: last!, part: oneDay() ? part : AbsencePart.day);
+        final wish = AbsenceWish(kind: kind!, first: first!, last: last!, part: oneDay() ? part : AbsencePart.day, memberId: person?.memberId);
         return _submit(
           ref,
           intent,
@@ -103,7 +107,7 @@ Future<bool> showAbsenceAskSheet(
         );
       },
       builder: (context, refresh) => [
-        Text(l10n.absenceAskLead(business), key: const ValueKey('absence-ask-lead')),
+        Text(person == null ? l10n.absenceAskLead(business) : l10n.employmentAbsenceSeen(person.name), key: const ValueKey('absence-ask-lead')),
         const FormGap(),
         AppDateField(
           key: const ValueKey('absence-first'),
@@ -160,15 +164,20 @@ Future<bool> showAbsenceAskSheet(
   );
 }
 
-/// Reports to [business] that the reader is away from now on. True once it was sent.
-Future<bool> showAbsenceReportSheet(BuildContext context, {required String workspaceId, required String business}) {
+/// Reports to [business] that the reader, or [person], is away from now on. True once it was sent.
+Future<bool> showAbsenceReportSheet(
+  BuildContext context, {
+  required String workspaceId,
+  required String business,
+  AbsentPerson? person,
+}) {
   final l10n = context.l10n;
   final intent = SameIntent();
   AbsenceKind? kind;
   return showScopedFormSheet(
     context,
     (ref) => AppFormSheet(
-      title: l10n.absenceReport,
+      title: person == null ? l10n.absenceReport : l10n.employmentAbsenceReportFor(person.name),
       submitLabel: l10n.absenceReportSend,
       submitKey: const ValueKey('absence-report-send'),
       onSubmit: () async {
@@ -180,11 +189,11 @@ Future<bool> showAbsenceReportSheet(BuildContext context, {required String works
           intent,
           'report',
           done: l10n.absenceReported,
-          send: (port, id) => port.report(workspaceId, requestId: id, kind: chosen),
+          send: (port, id) => port.report(workspaceId, requestId: id, kind: chosen, memberId: person?.memberId),
         );
       },
       builder: (context, refresh) => [
-        Text(l10n.absenceReportLead(business), key: const ValueKey('absence-report-lead')),
+        Text(person == null ? l10n.absenceReportLead(business) : l10n.employmentAbsenceSeen(person.name), key: const ValueKey('absence-report-lead')),
         const FormGap(),
         _KindChoice(
           key: const ValueKey('absence-report-kind'),
@@ -249,15 +258,20 @@ Future<bool> showAbsenceExtendSheet(
   );
 }
 
-/// Ends [absence]: the person is back. True once it was sent.
-Future<bool> showAbsenceBackSheet(BuildContext context, {required String workspaceId, required MemberAbsence absence}) {
+/// Ends [absence]: the reader, or [person], is back. True once it was sent.
+Future<bool> showAbsenceBackSheet(
+  BuildContext context, {
+  required String workspaceId,
+  required MemberAbsence absence,
+  AbsentPerson? person,
+}) {
   final l10n = context.l10n;
   final intent = SameIntent();
   return showScopedFormSheet(
     context,
     (ref) => _confirmSheet(
-      title: l10n.absenceBack,
-      lead: l10n.absenceBackLead,
+      title: person == null ? l10n.absenceBack : l10n.employmentAbsenceBackFor(person.name),
+      lead: person == null ? l10n.absenceBackLead : l10n.employmentAbsenceBackLead,
       name: 'back',
       onSubmit: () => _submit(
         ref,

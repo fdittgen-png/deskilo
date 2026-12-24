@@ -25,9 +25,13 @@ import '../../../workspace/presentation/widgets/member_roles_card.dart';
 import '../../../workspace/presentation/widgets/open_conversation.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/directory_status.dart';
+import '../../domain/employment_overview.dart';
 import '../../domain/member_page_sections.dart';
 import '../../providers/directory_providers.dart';
+import '../../providers/employment_providers.dart';
+import '../../providers/member_absence_seam.dart';
 import '../../providers/member_role_tiles.dart';
+import '../widgets/employment_section.dart';
 import '../widgets/member_activity_tiles.dart';
 import '../widgets/member_admin_tiles.dart';
 import '../widgets/member_contact_card.dart';
@@ -127,6 +131,10 @@ class _MemberPageBody extends ConsumerWidget {
         negotiationsOn: features.contains(WorkspaceFeature.priceNegotiations),
         rolesOn: features.contains(WorkspaceFeature.roleAssignment),
         paymentTermsOn: features.contains(WorkspaceFeature.memberPaymentTerms),
+        seesEmployment: ref.watch(employmentReachProvider(member.id)) != EmploymentReach.none,
+        managesAbsences:
+            features.contains(WorkspaceFeature.memberAbsences) &&
+            perms.contains(WorkspacePermission.manageMembers),
       ),
     );
     final canMessage = sections.contains(MemberPageSection.message);
@@ -314,6 +322,13 @@ class _MemberPageBody extends ConsumerWidget {
                   _groupCard(theme, title, tiles),
               ],
             ),
+          if (sections.contains(MemberPageSection.employment))
+            _MemberSection('employment', l10n.employmentTitle, [
+              EmploymentSection(workspaceId: member.workspaceId, memberId: member.id),
+            ]),
+          if (sections.contains(MemberPageSection.absences))
+            if (ref.watch(memberAbsenceSectionProvider) case final absences?)
+              _MemberSection('absences', l10n.employmentAbsences, [absences(member.workspaceId, member.id, name)]),
           if (sections.contains(MemberPageSection.paymentTerms))
             _MemberSection(
               'payment-terms',

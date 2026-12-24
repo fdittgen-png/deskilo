@@ -16301,6 +16301,294 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quell’immagine è troppo pesante per un segno mostrato a 28 pixel.';
 
   @override
+  String get employeesColDue => 'Scadenza';
+
+  @override
+  String get employeesColPerson => 'Persona';
+
+  @override
+  String get employeesColSince => 'Dal';
+
+  @override
+  String get employeesGiven => 'Indicato';
+
+  @override
+  String get employeesMissing => 'Mancante';
+
+  @override
+  String get employeesNone =>
+      'Nessuno ha ancora condizioni di impiego. Apri un membro per aggiungerle.';
+
+  @override
+  String employeesTotal(String amount, String currency) {
+    return '$amount al mese in $currency';
+  }
+
+  @override
+  String employeesWithoutAmount(String names) {
+    return 'Fuori dal totale, importo non indicato: $names';
+  }
+
+  @override
+  String employmentAbsenceAskFor(String name) {
+    return 'Chiedi un’assenza per $name';
+  }
+
+  @override
+  String employmentAbsenceBackFor(String name) {
+    return '$name è di ritorno';
+  }
+
+  @override
+  String get employmentAbsenceBackLead => 'L’assenza termina ora.';
+
+  @override
+  String get employmentAbsenceNone => 'Nessuna assenza in corso o in attesa.';
+
+  @override
+  String employmentAbsenceReportFor(String name) {
+    return 'Segnala $name assente ora';
+  }
+
+  @override
+  String employmentAbsenceSeen(String name) {
+    return '$name lo vede in Io. Il motivo lo leggono $name e chi decide.';
+  }
+
+  @override
+  String get employmentAbsences => 'Assenze';
+
+  @override
+  String get employmentAccount => 'Conto bancario';
+
+  @override
+  String get employmentAccountEdit => 'Indica il conto bancario';
+
+  @override
+  String get employmentAccountGiven => 'Conto bancario indicato';
+
+  @override
+  String get employmentAccountMissing => 'Conto bancario mancante';
+
+  @override
+  String get employmentAccountSaved => 'Il conto bancario è salvato';
+
+  @override
+  String get employmentAccountUnchecked =>
+      'Questo conto non ha superato il controllo. Confrontalo con quanto indicato dalla persona.';
+
+  @override
+  String get employmentAdd => 'Aggiungi condizioni';
+
+  @override
+  String get employmentAmount => 'Importo mensile';
+
+  @override
+  String get employmentAmountHelper =>
+      'Come lo indica l’ufficio paghe. Lascia vuoto se non è noto.';
+
+  @override
+  String get employmentAmountMissing => 'Importo non indicato';
+
+  @override
+  String get employmentBasis => 'Base retributiva';
+
+  @override
+  String get employmentBasisHelper => 'Con le parole dell’ufficio paghe';
+
+  @override
+  String employmentBasisIs(String basis) {
+    return 'Base: $basis';
+  }
+
+  @override
+  String get employmentBic => 'BIC';
+
+  @override
+  String get employmentChanged =>
+      'Qualcuno l’ha modificato nel frattempo. È stato riletto e i tuoi dati restano: confrontali e salva di nuovo.';
+
+  @override
+  String get employmentCorrect => 'Correggi queste condizioni';
+
+  @override
+  String get employmentCurrency => 'Valuta';
+
+  @override
+  String get employmentDayMissing => 'Indica il giorno';
+
+  @override
+  String get employmentDueDay => 'Giorno di scadenza del mese';
+
+  @override
+  String get employmentDueDayWrong => 'Un giorno da 1 a 31';
+
+  @override
+  String employmentDueOn(int day) {
+    return 'Scadenza il giorno $day del mese';
+  }
+
+  @override
+  String get employmentEnd => 'Termina l’impiego';
+
+  @override
+  String get employmentEndLead =>
+      'La cronologia resta. Dopo questo giorno la persona non è più impiegata.';
+
+  @override
+  String employmentEndTakesBack(String terms) {
+    return 'Questo viene ritirato: $terms';
+  }
+
+  @override
+  String employmentEndsOpen(String day) {
+    return 'Le condizioni in corso terminano il $day.';
+  }
+
+  @override
+  String get employmentFirstDay => 'Primo giorno';
+
+  @override
+  String get employmentHistory => 'Cronologia';
+
+  @override
+  String employmentHistoryBy(String when, String name) {
+    return 'Scritto il $when da $name';
+  }
+
+  @override
+  String employmentHistoryCarried(String when) {
+    return 'Ripreso il $when dall’interruttore di impiego';
+  }
+
+  @override
+  String get employmentHolder => 'Intestatario del conto';
+
+  @override
+  String get employmentIban => 'IBAN';
+
+  @override
+  String get employmentIbanMissing => 'Indica l’IBAN';
+
+  @override
+  String get employmentLastDay => 'Ultimo giorno';
+
+  @override
+  String get employmentLastDayHelper =>
+      'Lascia vuoto finché nessuno lo conosce.';
+
+  @override
+  String get employmentLost =>
+      'Non è arrivata risposta. Salva di nuovo: non viene scritto due volte.';
+
+  @override
+  String employmentMonthly(String amount) {
+    return '$amount al mese';
+  }
+
+  @override
+  String get employmentNext => 'Prossima modifica';
+
+  @override
+  String employmentNextEnd(String day) {
+    return 'L’impiego termina il $day';
+  }
+
+  @override
+  String employmentNextFrom(String day, String terms) {
+    return 'Dal $day: $terms';
+  }
+
+  @override
+  String get employmentNextNone => 'Nessuna modifica prevista';
+
+  @override
+  String get employmentNoAccount => 'Non c’è più un conto';
+
+  @override
+  String get employmentNotToday => 'Oggi non è in servizio';
+
+  @override
+  String get employmentNumber => 'Numero dipendente';
+
+  @override
+  String employmentNumberIs(String number) {
+    return 'Numero dipendente: $number';
+  }
+
+  @override
+  String employmentPeriod(String from, String day) {
+    return '$from, fino al $day';
+  }
+
+  @override
+  String get employmentRefusedAccount =>
+      'L’intestatario, l’IBAN o il BIC è troppo lungo.';
+
+  @override
+  String get employmentRefusedAmount =>
+      'L’importo non va bene. È zero o più, in una valuta.';
+
+  @override
+  String get employmentRefusedClosed => 'Questa pagina è chiusa per te.';
+
+  @override
+  String get employmentRefusedDates =>
+      'I giorni non vanno bene: le condizioni hanno un primo giorno e terminano dopo.';
+
+  @override
+  String get employmentRefusedDetails =>
+      'La base retributiva, il numero dipendente o il giorno di scadenza non va bene.';
+
+  @override
+  String get employmentRefusedEnd =>
+      'Nessuna condizione di questa persona dura oltre quel giorno.';
+
+  @override
+  String get employmentRefusedErased =>
+      'Questa persona ha cancellato la propria iscrizione. Per lei non si conserva alcun conto.';
+
+  @override
+  String get employmentRefusedOverlap =>
+      'Questi giorni si sovrappongono ad altre condizioni della stessa persona.';
+
+  @override
+  String get employmentRefusedRequest =>
+      'Questo è già stato inviato con altri dati. Chiudi il modulo, guarda lo stato attuale e ricomincia.';
+
+  @override
+  String get employmentRefusedSwitch =>
+      'Questo impiego ha date o un importo. Modificalo nella pagina dell’impiego.';
+
+  @override
+  String get employmentRefusedTerm => 'Queste condizioni non esistono più.';
+
+  @override
+  String get employmentRefusedUnknown => 'Non è stato salvato.';
+
+  @override
+  String get employmentSaved => 'L’impiego è salvato';
+
+  @override
+  String employmentSince(String day) {
+    return 'Dal $day';
+  }
+
+  @override
+  String get employmentSinceUnknown => 'Inizio non noto';
+
+  @override
+  String employmentTakenBack(String terms) {
+    return 'Ritirato: $terms';
+  }
+
+  @override
+  String get employmentTitle => 'Impiego';
+
+  @override
+  String get employmentToday => 'Oggi';
+
+  @override
   String get engagementBilledOn => 'Fatturato su';
 
   @override

@@ -16160,6 +16160,293 @@ class AppLocalizationsEn extends AppLocalizations {
       'That image is too heavy for a mark shown at 28 pixels.';
 
   @override
+  String get employeesColDue => 'Due day';
+
+  @override
+  String get employeesColPerson => 'Person';
+
+  @override
+  String get employeesColSince => 'Since';
+
+  @override
+  String get employeesGiven => 'Given';
+
+  @override
+  String get employeesMissing => 'Missing';
+
+  @override
+  String get employeesNone =>
+      'Nobody has terms of employment yet. Open a member to add them.';
+
+  @override
+  String employeesTotal(String amount, String currency) {
+    return '$amount a month in $currency';
+  }
+
+  @override
+  String employeesWithoutAmount(String names) {
+    return 'Not in the total, amount not given: $names';
+  }
+
+  @override
+  String employmentAbsenceAskFor(String name) {
+    return 'Ask for time away for $name';
+  }
+
+  @override
+  String employmentAbsenceBackFor(String name) {
+    return '$name is back';
+  }
+
+  @override
+  String get employmentAbsenceBackLead => 'The absence ends now.';
+
+  @override
+  String get employmentAbsenceNone => 'No absence stands or waits.';
+
+  @override
+  String employmentAbsenceReportFor(String name) {
+    return 'Report $name away now';
+  }
+
+  @override
+  String employmentAbsenceSeen(String name) {
+    return '$name sees this in Me. The reason is read by $name and by whoever decides.';
+  }
+
+  @override
+  String get employmentAbsences => 'Absences';
+
+  @override
+  String get employmentAccount => 'Bank account';
+
+  @override
+  String get employmentAccountEdit => 'State the bank account';
+
+  @override
+  String get employmentAccountGiven => 'Bank account given';
+
+  @override
+  String get employmentAccountMissing => 'Bank account missing';
+
+  @override
+  String get employmentAccountSaved => 'The bank account is saved';
+
+  @override
+  String get employmentAccountUnchecked =>
+      'This account did not pass the check. Compare it with the person\'s own statement.';
+
+  @override
+  String get employmentAdd => 'Add terms';
+
+  @override
+  String get employmentAmount => 'Monthly amount';
+
+  @override
+  String get employmentAmountHelper =>
+      'As the pay office states it. Leave it empty if it is not known.';
+
+  @override
+  String get employmentAmountMissing => 'Amount not given';
+
+  @override
+  String get employmentBasis => 'Pay basis';
+
+  @override
+  String get employmentBasisHelper => 'In the words of the pay office';
+
+  @override
+  String employmentBasisIs(String basis) {
+    return 'Basis: $basis';
+  }
+
+  @override
+  String get employmentBic => 'BIC';
+
+  @override
+  String get employmentChanged =>
+      'Somebody changed this in the meantime. It has been read again and your entries are kept: compare them and save again.';
+
+  @override
+  String get employmentCorrect => 'Correct these terms';
+
+  @override
+  String get employmentCurrency => 'Currency';
+
+  @override
+  String get employmentDayMissing => 'State the day';
+
+  @override
+  String get employmentDueDay => 'Due day of the month';
+
+  @override
+  String get employmentDueDayWrong => 'A day from 1 to 31';
+
+  @override
+  String employmentDueOn(int day) {
+    return 'Due on day $day of the month';
+  }
+
+  @override
+  String get employmentEnd => 'End the employment';
+
+  @override
+  String get employmentEndLead =>
+      'The history stays. After this day the person is no longer employed.';
+
+  @override
+  String employmentEndTakesBack(String terms) {
+    return 'This is taken back: $terms';
+  }
+
+  @override
+  String employmentEndsOpen(String day) {
+    return 'The terms that run now end on $day.';
+  }
+
+  @override
+  String get employmentFirstDay => 'First day';
+
+  @override
+  String get employmentHistory => 'History';
+
+  @override
+  String employmentHistoryBy(String when, String name) {
+    return 'Written on $when by $name';
+  }
+
+  @override
+  String employmentHistoryCarried(String when) {
+    return 'Taken over on $when from the employment switch';
+  }
+
+  @override
+  String get employmentHolder => 'Account holder';
+
+  @override
+  String get employmentIban => 'IBAN';
+
+  @override
+  String get employmentIbanMissing => 'State the IBAN';
+
+  @override
+  String get employmentLastDay => 'Last day';
+
+  @override
+  String get employmentLastDayHelper => 'Leave it empty while nobody knows it.';
+
+  @override
+  String get employmentLost =>
+      'No answer came. Save again: it is not written twice.';
+
+  @override
+  String employmentMonthly(String amount) {
+    return '$amount a month';
+  }
+
+  @override
+  String get employmentNext => 'Next change';
+
+  @override
+  String employmentNextEnd(String day) {
+    return 'The employment ends on $day';
+  }
+
+  @override
+  String employmentNextFrom(String day, String terms) {
+    return 'From $day: $terms';
+  }
+
+  @override
+  String get employmentNextNone => 'No change is planned';
+
+  @override
+  String get employmentNoAccount => 'There is no account any more';
+
+  @override
+  String get employmentNotToday => 'Not employed today';
+
+  @override
+  String get employmentNumber => 'Employee number';
+
+  @override
+  String employmentNumberIs(String number) {
+    return 'Employee number: $number';
+  }
+
+  @override
+  String employmentPeriod(String from, String day) {
+    return '$from, until $day';
+  }
+
+  @override
+  String get employmentRefusedAccount =>
+      'The holder, the IBAN or the BIC is too long.';
+
+  @override
+  String get employmentRefusedAmount =>
+      'The amount does not fit. It is zero or more, in a currency.';
+
+  @override
+  String get employmentRefusedClosed => 'This page is closed to you.';
+
+  @override
+  String get employmentRefusedDates =>
+      'The days do not fit: terms have a first day and end after it.';
+
+  @override
+  String get employmentRefusedDetails =>
+      'The pay basis, the employee number or the due day does not fit.';
+
+  @override
+  String get employmentRefusedEnd =>
+      'No terms of this person last beyond that day.';
+
+  @override
+  String get employmentRefusedErased =>
+      'This person erased their membership. No account is kept for them.';
+
+  @override
+  String get employmentRefusedOverlap =>
+      'These days overlap other terms of the same person.';
+
+  @override
+  String get employmentRefusedRequest =>
+      'This was already sent with other entries. Close the form, look at the current state and start again.';
+
+  @override
+  String get employmentRefusedSwitch =>
+      'This employment has dates or an amount. Change it on the employment page.';
+
+  @override
+  String get employmentRefusedTerm => 'These terms do not exist any more.';
+
+  @override
+  String get employmentRefusedUnknown => 'That was not saved.';
+
+  @override
+  String get employmentSaved => 'The employment is saved';
+
+  @override
+  String employmentSince(String day) {
+    return 'Since $day';
+  }
+
+  @override
+  String get employmentSinceUnknown => 'Start not known';
+
+  @override
+  String employmentTakenBack(String terms) {
+    return 'Taken back: $terms';
+  }
+
+  @override
+  String get employmentTitle => 'Employment';
+
+  @override
+  String get employmentToday => 'Today';
+
+  @override
   String get engagementBilledOn => 'Billed on';
 
   @override

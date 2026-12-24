@@ -91,6 +91,11 @@ class MembersScreen extends ConsumerWidget {
       levelBookingOn: enabled.contains(WorkspaceFeature.levelBooking),
       kioskOn: enabled.contains(WorkspaceFeature.kioskMode),
       coOwnerOn: enabled.contains(WorkspaceFeature.coOwner),
+      employeesOn: enabled.contains(WorkspaceFeature.employees),
+      seesEmployment: isSelf ||
+          isOwner ||
+          perms.contains(WorkspacePermission.viewPay) ||
+          perms.contains(WorkspacePermission.managePay),
     );
     final tiles = MemberSheetTiles(
       context,
@@ -98,6 +103,7 @@ class MembersScreen extends ConsumerWidget {
       member,
       name,
       isOwner: isOwner,
+      employeesOn: facts.employeesOn,
       negotiationVisible: negotiationVisible,
     );
     final actions = <Widget>[

@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
 import '../domain/employment.dart';
+import '../domain/employment_overview.dart';
 import '../domain/employment_repository.dart';
 
 /// One business's line of employment for one member.
@@ -32,6 +33,7 @@ class InMemoryEmploymentRepository implements EmploymentRepository {
     required this.currencyOf,
     required this.author,
     required this.ibanProblem,
+    this.reach = _everything,
   });
 
   final DateTime Function() now;
@@ -39,6 +41,27 @@ class InMemoryEmploymentRepository implements EmploymentRepository {
   final String Function(String workspaceId) currencyOf;
   final String author;
   final String? Function(String iban) ibanProblem;
+
+  /// How much the reader of the moment sees of a member's employment.
+  final EmploymentReach Function(String memberId) reach;
+
+  /// A reader who sees everything.
+  static EmploymentReach _everything(String memberId) => EmploymentReach.whole;
+
+  /// Employs [memberId] as the old switch did: with an unknown start and no amount, written by nobody.
+  void carryOver(String workspaceId, String memberId) => _line(workspaceId, memberId).terms.add(
+    EmploymentRevision(
+      term: EmploymentTerm(
+        id: 'term-${++_next}',
+        revision: 1,
+        validFrom: null,
+        validUntil: null,
+        pay: const EmploymentPay(),
+      ),
+      withdrawn: false,
+      changedAt: now(),
+    ),
+  );
 
   final Map<(String, String), _Line> _lines = {};
 
@@ -91,20 +114,21 @@ class InMemoryEmploymentRepository implements EmploymentRepository {
         : EmploymentStanding.past,
   );
 
-  /// What is told of [memberId], with the history and the account when [whole].
-  Employment _answer(String workspaceId, String memberId, {required bool whole}) {
+  /// What is told of [memberId] with [seen], in the list of all or, with the history, alone.
+  Employment _answer(String workspaceId, String memberId, EmploymentReach seen, {required bool alone}) {
+    if (seen == EmploymentReach.none) throw _refused(DkCode.dkn01, 'employment_closed');
     final line = _line(workspaceId, memberId);
     final terms = [for (final term in line.current) _judged(term)];
     final account = line.accounts.lastOrNull;
     return Employment(
       memberId: memberId,
       accountGiven: account != null,
-      revision: line.terms.length,
-      employed: terms.any((term) => term.standing == EmploymentStanding.inForce),
-      terms: terms,
-      history: whole ? line.terms.reversed.toList() : null,
-      accountRevision: whole ? line.accounts.length : null,
-      account: whole ? account : null,
+      revision: seen.seesTerms ? line.terms.length : null,
+      employed: seen.seesTerms ? terms.any((term) => term.standing == EmploymentStanding.inForce) : null,
+      terms: seen.seesTerms ? terms : null,
+      history: alone && seen.seesTerms ? line.terms.reversed.toList() : null,
+      accountRevision: alone && seen == EmploymentReach.whole ? line.accounts.length : null,
+      account: alone && seen == EmploymentReach.whole ? account : null,
     );
   }
 
@@ -112,11 +136,11 @@ class InMemoryEmploymentRepository implements EmploymentRepository {
   Future<List<Employment>> all(String workspaceId) async => [
     for (final MapEntry(key: (workspace, member), value: line) in _lines.entries.toList())
       if (workspace == workspaceId && (line.terms.isNotEmpty || line.accounts.isNotEmpty))
-        _answer(workspaceId, member, whole: false),
+        _answer(workspaceId, member, reach(member), alone: false),
   ];
 
   @override
-  Future<Employment> of(String workspaceId, String memberId) async => _answer(workspaceId, memberId, whole: true);
+  Future<Employment> of(String workspaceId, String memberId) async => _answer(workspaceId, memberId, reach(memberId), alone: true);
 
   @override
   Future<int> saveTerm(

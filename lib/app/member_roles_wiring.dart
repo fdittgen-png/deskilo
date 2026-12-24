@@ -5,10 +5,12 @@
 // where the features are, so members and sessions import none of them.
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../features/members/providers/member_absence_seam.dart';
 import '../features/members/providers/member_role_tiles.dart';
 import '../features/money/domain/party_link.dart';
 import '../features/money/presentation/widgets/party_link_card.dart';
 import '../features/money/presentation/widgets/supplier_party_member_card.dart';
+import '../features/sessions/presentation/person_absences.dart';
 import '../features/sessions/presentation/widgets/session_room_hire_customer_card.dart';
 import '../features/sessions/presentation/widgets/teacher_role_tile.dart';
 import '../features/sessions/providers/practitioner_record_cards.dart';
@@ -20,6 +22,10 @@ final List<Override> memberRolesFromFeatures = [
     (workspaceId, memberId) => TeacherRoleTile(workspaceId: workspaceId, memberId: memberId),
     (workspaceId, memberId) => SupplierRoleTile(workspaceId: workspaceId, memberId: memberId),
   ]),
+  memberAbsenceSectionProvider.overrideWithValue(
+    (workspaceId, memberId, name) =>
+        PersonAbsences(workspaceId: workspaceId, person: (memberId: memberId, name: name)),
+  ),
   practitionerRecordCardsProvider.overrideWithValue([
     (workspaceId, id, name) =>
         PartyLinkCard(workspaceId: workspaceId, kind: PartyLinkKind.teacher, subjectId: id, subjectName: name),

@@ -4,6 +4,7 @@
 // unchanged).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
@@ -32,6 +33,7 @@ class MemberSheetTiles {
     this.name, {
     required this.isOwner,
     required this.negotiationVisible,
+    this.employeesOn = false,
   });
 
   final BuildContext context;
@@ -41,10 +43,19 @@ class MemberSheetTiles {
   final bool isOwner;
   final bool negotiationVisible;
 
+  /// The employment has a section in the member's record, and the tile here leads to it.
+  final bool employeesOn;
+
   /// The tile of [action].
   Widget of(MemberSheetAction action) {
     final l10n = context.l10n;
     return switch (action) {
+      MemberSheetAction.employment when employeesOn => _sheetAction((
+        'members-action-employment',
+        Icons.work_outline,
+        l10n.employmentTitle,
+        () => context.push('/members/${member.id}'),
+      )),
       MemberSheetAction.employment =>
         MemberEmploymentTile(member: member.id, editable: isOwner),
       MemberSheetAction.negotiation => Row(

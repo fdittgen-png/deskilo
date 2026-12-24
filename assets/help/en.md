@@ -5346,6 +5346,32 @@ If the answer does not arrive, the page says that it does not know the outcome. 
 - What is not covered: copies outside DesKilo, such as exported files and printouts, and backups until they run out.
 - The business sets its periods and answers for them. DesKilo suggests none.
 
+### Employment and employees
+
+**Audience:** Owner · Administrator
+While the feature "Employees" is on, a member's record has the section **Employment** in place of the switch "Employed by this workspace". It shows the terms that hold today, the **next change**, the **history** and whether a **bank account** is given. Nothing is paid or booked from here, and the app works out no gross, net or tax: the amount is what the pay office states.
+
+**Who reads what**
+
+- You read your own terms and your own bank account.
+- "See pay" reads everybody's terms, and whether an account is given.
+- "Manage pay" reads the terms and the accounts, and changes them.
+- An owner whose role holds neither right reads only whether an account is given.
+- Nobody else has the section.
+
+**Change an employment** (with "Manage pay")
+
+- **Add terms** from a day. Terms that are still open end the day before; the form says so before you save.
+- **Correct these terms** when something was stated wrongly.
+- **End the employment** on its last day. Terms that would begin later are taken back; the form names them.
+- **State the bank account**, or say that there is none any more. An account that does not pass the check is kept and marked.
+
+The history keeps every version. An amount nobody gave reads "Amount not given" and is never counted as zero. If somebody else changed the employment while you were typing, the form says so, reads it again and keeps your entries.
+
+**The page Employees** stands in the menu for whoever holds one of the two rights. It lists since when, the amount, the basis, the due day, the account and the next change of each person, with a total for each currency. Whoever has no amount is named beside the total.
+
+**Absences** stand on the same record for whoever holds the right to manage members, while absences are on: ask for time away for this person, report them away now, and end it when they are back. The person sees it in Me. The reason is not shown on the record.
+
 ### Roster
 
 **Audience:** Administrator · Owner
