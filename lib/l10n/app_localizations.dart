@@ -56783,6 +56783,12 @@ abstract class AppLocalizations {
   /// **'Approve the adjustment a stock count proposes.'**
   String get permAllowsApproveStockAdjustments;
 
+  /// the roles page: what the right to the list of who read a client's record allows
+  ///
+  /// In en, this message translates to:
+  /// **'See who read a client\'s record, when, on what ground and which revisions. It opens no record and no note.'**
+  String get permAllowsAuditClientRecords;
+
   /// #4356 the roles page: what booking for one's clients allows
   ///
   /// In en, this message translates to:
@@ -57076,6 +57082,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Approve stock adjustments'**
   String get permApproveStockAdjustments;
+
+  /// the roles page: the right to the list of who read a client's record
+  ///
+  /// In en, this message translates to:
+  /// **'See who read client records'**
+  String get permAuditClientRecords;
 
   /// #4356 the roles page: the right to book appointments for one's clients
   ///

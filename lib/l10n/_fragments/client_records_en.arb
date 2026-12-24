@@ -39,6 +39,14 @@
   "@permAllowsAdministerClientRecords": {
     "description": "#4182 the roles page: what administering client records allows"
   },
+  "permAuditClientRecords": "See who read client records",
+  "@permAuditClientRecords": {
+    "description": "the roles page: the right to the list of who read a client's record"
+  },
+  "permAllowsAuditClientRecords": "See who read a client's record, when, on what ground and which revisions. It opens no record and no note.",
+  "@permAllowsAuditClientRecords": {
+    "description": "the roles page: what the right to the list of who read a client's record allows"
+  },
   "settingLabelClientRecordsAccessWindowMonths": "Client records: months after the last appointment",
   "@settingLabelClientRecordsAccessWindowMonths": {
     "description": "#4182 the setting: the window after a practitioner's last appointment"
