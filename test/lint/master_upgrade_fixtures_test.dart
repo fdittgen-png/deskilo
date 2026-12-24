@@ -226,6 +226,9 @@ const Map<String, _Proof> _shapeChanges = {
   '1095_session_copy_provenance.sql': _NoOwnerRows(
     '#3636 new columns on the timetable entries, empty; their write is session_entry_save when a week is copied',
   ),
+  '1342_expense_category_vat.sql': _NoOwnerRows(
+    '#5440 two optional columns on the expense categories, empty; their write is expense_category_save_v1',
+  ),
 };
 
 /// The owed fixtures: lower it in the same commit that adds one.
