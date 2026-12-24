@@ -35,6 +35,13 @@ class OrderSupply {
   final String? draftId;
   final List<OrderSupplyLine> lines;
 
+  /// The same answer with the supplier of each offer called what [name] says.
+  OrderSupply naming(String Function(SupplyOffer offer) name) => OrderSupply(
+    orderId: orderId,
+    draftId: draftId,
+    lines: [for (final l in lines) l._naming(name)],
+  );
+
   /// Whether something of the order has still to be got.
   bool get lacks => lines.any((l) => l.lacks);
 }
@@ -106,6 +113,21 @@ class OrderSupplyLine {
   /// when no supplier's article is recorded.
   final List<SupplyOffer>? offers;
 
+  /// The same line with the supplier of each offer called what [name] says.
+  OrderSupplyLine _naming(String Function(SupplyOffer offer) name) => OrderSupplyLine(
+    lineId: lineId,
+    itemId: itemId,
+    variantId: variantId,
+    unit: unit,
+    left: left,
+    available: available,
+    onOrder: onOrder,
+    expectedOn: expectedOn,
+    needed: needed,
+    inDrafts: inDrafts,
+    offers: offers?.map((o) => o._from(name(o))).toList(),
+  );
+
   /// Whether a unit could not be converted, so that only [left] is known.
   bool get unread => needed == null;
 
@@ -148,6 +170,22 @@ class SupplyOffer {
     currency: r.stringOrNull('currency'),
     arrivesOn: r.dateTimeOrNull('arrives_on'),
     daysLate: r.intOrNull('days_late'),
+  );
+
+  /// The same offer from a supplier called [name].
+  SupplyOffer _from(String name) => SupplyOffer(
+    mappingId: mappingId,
+    supplierId: supplierId,
+    supplierName: name,
+    articleRef: articleRef,
+    preferred: preferred,
+    quantity: quantity,
+    purchaseUnit: purchaseUnit,
+    unitPriceCents: unitPriceCents,
+    totalCents: totalCents,
+    currency: currency,
+    arrivesOn: arrivesOn,
+    daysLate: daysLate,
   );
 
   /// The article, as the purchase draft names it.

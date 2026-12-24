@@ -36,7 +36,9 @@ class _Pool {
 
   /// Takes up to [need], first from the shelf: an earlier line of the order takes before a later one. What the drafts
   /// hold is a part of what is needed.
-  ({ExactQuantity available, ExactQuantity coming, ExactQuantity needed, ExactQuantity drafted}) take(ExactQuantity need) {
+  ({ExactQuantity available, ExactQuantity coming, ExactQuantity needed, ExactQuantity drafted}) take(
+    ExactQuantity need,
+  ) {
     final available = _least(need, shelf);
     final coming = _least(need - available, way);
     shelf -= available;
@@ -75,7 +77,8 @@ class DemoOrderSupply {
       pools[item] = await _poolOf(item, [for (final n in needs) if (n.itemId == item) n], promised: promised);
     }
     final lines = [for (final n in needs) await _lineOf(n, pools[n.itemId], buys: buys)];
-    return OrderSupply(orderId: orderId, draftId: _draftOf({for (final l in lines) if (l.lacks) l.itemId}), lines: lines);
+    final needed = {for (final l in lines) if (l.lacks) l.itemId};
+    return OrderSupply(orderId: orderId, draftId: _draftOf(needed), lines: lines);
   }
 
   /// The one purchase draft that holds something of [items]; null when none does, or several do.
