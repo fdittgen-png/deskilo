@@ -82,6 +82,10 @@ bool demoIssuesInvoices(Map<String, Object?> featureFlags) =>
 bool demoKeepsPurchases(Map<String, Object?> featureFlags) =>
     effectiveFeatures(resolveEnabledFeatures(featureFlags)).contains(WorkspaceFeature.purchases);
 
+/// Whether a business with [featureFlags] deducts the VAT of its purchases in the return.
+bool demoDeductsVat(Map<String, Object?> featureFlags) =>
+    effectiveFeatures(resolveEnabledFeatures(featureFlags)).contains(WorkspaceFeature.inputVat);
+
 /// ws-2: exactly what a space created today is given, and the German TSE at its till with what that needs (#4369): the
 /// organisation's one house in Germany, where the TSE's scenario is performed.
 final Map<String, bool> demoSecondSpaceFeatureFlags = {

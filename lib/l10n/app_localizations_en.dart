@@ -16437,6 +16437,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventPurchaseTaxQualified(String actor, String reference) {
+    return '$actor stated the VAT of bill $reference';
+  }
+
+  @override
   String eventQuotaRequested(String actor, int halfDays, String period) {
     String _temp0 = intl.Intl.pluralLogic(
       halfDays,
@@ -16781,6 +16786,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Privacy incident';
+
+  @override
+  String get eventTypePurchaseTaxQualified => 'VAT of a bill stated';
 
   @override
   String get eventTypeQuota => 'Extra half-days';
@@ -52275,6 +52283,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'claimPaid': 'Own reimbursement paid',
       'paymentReversed': 'Payment of own reimbursement reversed',
       'billPaid': 'Bill paid',
+      'billTaxStated': 'VAT of a bill stated',
       'requestAccepted': 'Own request accepted',
       'requestDeclined': 'Own request declined',
       'other': 'Decided',

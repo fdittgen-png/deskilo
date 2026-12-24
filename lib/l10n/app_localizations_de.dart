@@ -16609,6 +16609,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventPurchaseTaxQualified(String actor, String reference) {
+    return '$actor hat die Umsatzsteuer der Rechnung $reference angegeben';
+  }
+
+  @override
   String eventQuotaRequested(String actor, int halfDays, String period) {
     String _temp0 = intl.Intl.pluralLogic(
       halfDays,
@@ -16964,6 +16969,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Datenschutzvorfall';
+
+  @override
+  String get eventTypePurchaseTaxQualified =>
+      'Umsatzsteuer einer Rechnung angegeben';
 
   @override
   String get eventTypeQuota => 'Zusätzliche halbe Tage';
@@ -52815,6 +52824,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'claimPaid': 'Eigene Erstattung bezahlt',
       'paymentReversed': 'Zahlung der eigenen Erstattung storniert',
       'billPaid': 'Rechnung bezahlt',
+      'billTaxStated': 'Umsatzsteuer einer Rechnung angegeben',
       'requestAccepted': 'Eigene Anfrage angenommen',
       'requestDeclined': 'Eigene Anfrage abgelehnt',
       'other': 'Entschieden',

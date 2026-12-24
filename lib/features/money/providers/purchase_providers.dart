@@ -3,7 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../application/purchase_commands.dart';
 import '../data/supabase_purchase_repository.dart';
-import '../domain/purchase.dart';
+import '../data/supabase_purchase_tax_repository.dart';
+import '../domain/purchase_tax_repository.dart';
 import 'credit_providers.dart';
 import 'recorded_purchases.dart';
 import 'supplier_providers.dart' show shownWithSuppliers;
@@ -17,6 +18,11 @@ export 'vat_filing_profile_providers.dart';
 
 final purchaseRepositoryProvider = Provider<PurchaseRepository>(
   (ref) => SupabasePurchaseRepository(ref.watch(moneyClientProvider)),
+);
+
+/// The tax of an approved bill, stated afterwards, and the bills a return leaves out.
+final purchaseTaxRepositoryProvider = Provider<PurchaseTaxRepository>(
+  (ref) => SupabasePurchaseTaxRepository(ref.watch(moneyClientProvider)),
 );
 
 /// Capturing a supplier bill or a member's receipt.

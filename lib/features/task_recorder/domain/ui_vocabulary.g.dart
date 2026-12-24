@@ -13415,6 +13415,7 @@ const Set<String> uiLabelKeys = {
   'eventTypePaymentTermsChange',
   'eventTypePriceNegotiation',
   'eventTypePrivacyIncident',
+  'eventTypePurchaseTaxQualified',
   'eventTypeQuota',
   'eventTypeRefund',
   'eventTypeReservation',

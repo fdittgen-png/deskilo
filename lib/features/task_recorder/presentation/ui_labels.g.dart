@@ -10117,6 +10117,7 @@ Map<String, _Getter> _part17() => {
   'eventSessionCalledOff': (l) => l.eventSessionCalledOff,
   'eventSourceNotFound': (l) => l.eventSourceNotFound,
   'eventStockLowEnded': (l) => l.eventStockLowEnded,
+  'eventTypePurchaseTaxQualified': (l) => l.eventTypePurchaseTaxQualified,
   'eventTypeSessionBookedLate': (l) => l.eventTypeSessionBookedLate,
   'expenseCategoryNameRequired': (l) => l.expenseCategoryNameRequired,
   'expenseCategoryRetiredMark': (l) => l.expenseCategoryRetiredMark,

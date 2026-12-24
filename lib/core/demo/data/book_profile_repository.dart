@@ -22,6 +22,7 @@ import 'demo_money.dart';
 import 'money/demo_book_matches.dart' show demoBooksOf;
 import 'purchase_exchange_rates.dart';
 import 'purchase_repository.dart';
+import 'purchases/demo_purchase_tax.dart';
 
 /// #1869 — book profiles in memory, with the server's revision rule:
 /// a save names the revision it read (0 for a new version).
@@ -34,7 +35,9 @@ TaxReferenceSet demoTaxReference() => ActiveTaxReference.current;
 DateTime demoDayOf(DateTime instant) => WorkspaceTime.dateOf(instant);
 
 class FakeBookProfileRepository implements BookProfileRepository {
-  FakeBookProfileRepository({this.money, this.purchases, this.country = 'FR'});
+  FakeBookProfileRepository({this.money, this.purchases, this.country = 'FR'}) {
+    if ((money, purchases) case (final m?, final FakePurchaseRepository p)) wireDemoInputVat(m, p, country);
+  }
 
   /// #2365 — the demo's invoices and matches the books are posted from; none
   /// in tests that only read profiles and charts.

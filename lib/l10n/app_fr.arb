@@ -9441,6 +9441,7 @@
       }
     }
   },
+  "eventPurchaseTaxQualified": "{actor} a indiqué la TVA de la facture {reference}",
   "eventQuotaRequested": "{actor} demande {halfDays, plural, one{{halfDays} demi-journée supplémentaire} other{{halfDays} demi-journées supplémentaires}} pour {period}",
   "eventReject": "Refuser",
   "eventRejectedBy": "Refusé par {name} · {when}",
@@ -9615,6 +9616,7 @@
   },
   "eventTypePriceNegotiation": "Négociation tarifaire",
   "eventTypePrivacyIncident": "Incident de confidentialité",
+  "eventTypePurchaseTaxQualified": "TVA de la facture indiquée",
   "eventTypeQuota": "Demi-journées supplémentaires",
   "eventTypeRefund": "Remboursement",
   "@eventTypeRefund": {
@@ -28599,7 +28601,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} other{Décidé}}",
+  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} billTaxStated{TVA de la facture indiquée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} other{Décidé}}",
   "spaceAlreadyCheckedInHere": "Vous êtes déjà pointé ici. Choisissez « Pointer la sortie » pour libérer la place.",
   "spaceBackToMe": "Retour à Moi",
   "spaceBlockedByYou": "Vous détenez déjà cet espace pour cette période.",

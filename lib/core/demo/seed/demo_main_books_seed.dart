@@ -10,6 +10,7 @@
 import '../../../features/money/domain/book_chart.dart';
 import '../data/book_profile_repository.dart';
 import '../demo_fixture.dart';
+import 'demo_commerce_seed.dart';
 import 'demo_purchase_seed.dart';
 import 'demo_setup_seed.dart';
 
@@ -88,5 +89,9 @@ FakeBookProfileRepository demoMainBooks(
     issuerSiteId: profile.issuerSiteId,
     from: profile.effectiveFrom,
   );
+  // The bills are here only now, so the returns of the past quarters are prepared again: they deduct them.
+  fixture.money.vatDeclarations.clear();
+  fixture.money.vatDeclared.clear();
+  seedDemoVatDeclarations(fixture.money, fixture.seededAt);
   return books;
 }
