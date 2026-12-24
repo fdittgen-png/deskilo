@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #5253 -- the session notes in memory, for the Demo and the tests, as 1230 keeps them: whoever books for any
-// practitioner reads and writes every session's note; a holder of viewRoster only those of the sessions their
-// practitioner gives; nobody else any. At most 500 characters, trimmed; an empty note removes it; who wrote it last and
+// practitioner reads and writes every session's note; a holder of viewRoster only those of the sessions they teach (an
+// organiser of a session does not); nobody else any. At most 500 characters, trimmed; an empty note removes it; who wrote it last and
 // when are kept.
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -76,7 +76,7 @@ class InMemorySessionNotes implements SessionNotePort {
             session.state != RosterSessionState.completed)) {
       throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire);
     }
-    if (!any && _roster.ownSession(sessionId) == null) {
+    if (!any && !_roster.teaches(sessionId)) {
       throw _refused(DkCode.dko14, SessionRosterRefusal.notAssigned.wire);
     }
   }

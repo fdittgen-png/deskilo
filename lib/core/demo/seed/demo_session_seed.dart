@@ -26,6 +26,7 @@ import 'demo_course_features.dart';
 import 'demo_session_facts.dart';
 import 'demo_space_seed.dart' show DemoSpace;
 import 'demo_studio_course.dart';
+import 'demo_studio_leaders.dart';
 
 export 'demo_session_facts.dart'; // the booked dates, the setup evidence and whom the engagements name
 
@@ -118,6 +119,7 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
         (weekday: DateTime.thursday, startMinute: 18 * 60, endMinute: 21 * 60),
       ],
     ),
+    demoStudioOrganiser,
   ],
 };
 
@@ -196,19 +198,22 @@ Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today) {
     ],
     demoStudioSpaceId: [
       for (final day in [DateTime.monday, DateTime.wednesday, DateTime.friday])
-        _studioClass(demoStudioYogaFlowId, day, 18 * 60, 60, 12, from),
+        _studioClass(demoStudioYogaFlowId, day, (startMinute: 18 * 60, minutes: 60, places: 12), from),
       for (final day in [DateTime.tuesday, DateTime.thursday])
-        _studioClass(demoStudioPilatesMatId, day, 12 * 60 + 30, 45, 8, from),
+        _studioClass(demoStudioPilatesMatId, day, demoStudioThursdayMat, from,
+            leaders: day == DateTime.thursday ? demoStudioThursdayLeaders : const []),
       demoStudioCourseEntry(today),
     ],
   };
 }
 
-/// A class of Studio Brighton's week: Dalia gives it in Studio A.
-TimetableEntry _studioClass(String service, int weekday, int startMinute, int minutes, int places, DateTime from) =>
+/// A class of Studio Brighton's week, held [at] its time for its places: Dalia gives it in Studio A, alone or with
+/// [leaders].
+TimetableEntry _studioClass(String service, int weekday, ({int startMinute, int minutes, int places}) at, DateTime from,
+        {List<SessionLeader> leaders = const []}) =>
     TimetableEntry(id: 'demo-studio-$service-$weekday', serviceId: service, practitionerId: 'demo-studio-dalia',
-        roomId: 'demo-studio-room-a', weekday: weekday, startMinute: startMinute, durationMinutes: minutes,
-        capacity: places, validFrom: from);
+        roomId: 'demo-studio-room-a', weekday: weekday, startMinute: at.startMinute, durationMinutes: at.minutes,
+        capacity: at.places, validFrom: from, leaders: leaders);
 
 /// What becomes of single dates of the timetable, by entry: Studio Brighton's Friday class of next week runs Saturday 10:00.
 Map<String, Map<DateTime, DateChange>> demoSessionDateChanges(DateTime today) => {

@@ -4881,7 +4881,7 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 **Étapes**
 
 1. Ouvrez **Données de base** et touchez **Emploi du temps**.
-2. Touchez **Ajouter un cours à la semaine**, choisissez le **Cours**, l'**Intervenant**, la **Salle** et le **Jour**, puis l'heure.
+2. Touchez **Ajouter un cours à la semaine**, choisissez le **Cours**, les **Enseignants et organisateurs** (ou l'**Intervenant**, quand une seule personne mène chaque cours), la **Salle** et le **Jour**, puis l'heure.
 3. Vérifiez **Durée en minutes** et **Places** (repris du cours) et le **Premier jour**, puis enregistrez : la page dit combien de séances ont été créées.
 
 **Bon à savoir**
@@ -4919,6 +4919,22 @@ Un cycle est une suite de séances que l'on réserve et que l'on règle comme un
 - Un nouveau prix vaut pour qui réserve ensuite. Qui a réservé garde le montant accepté.
 
 **Voir aussi:** [Réserver un cycle](help:user.sessions.course) · [Liste d'appel](help:user.sessions.roster)
+
+#### Enseignants et organisateurs
+
+Plusieurs personnes peuvent mener un cours ensemble : des enseignants, qui le donnent, et des organisateurs, qui accueillent les participants et pointent leur arrivée.
+
+1. Dans **Emploi du temps**, ouvrez le cours et allez à **Enseignants et organisateurs**.
+2. Sous **Ajouter**, touchez la personne. Qui donne ce cours arrive comme enseignant, toute autre personne comme organisateur.
+3. Choisissez **Enseignant** ou **Organisateur** à côté de chaque nom et réglez l'ordre avec les flèches. En premier se trouve un enseignant : il **Mène le cours**.
+4. Enregistrez.
+
+- Les personnes qui réservent lisent les noms dans cet ordre, ceux des personnes qui ont accepté d'être nommées.
+- Un organisateur trouve le cours parmi les siens, lit sa liste d'appel et pointe les arrivées. La note du cours et les fiches des clients restent aux enseignants.
+- Une date peut avoir ses propres personnes et ses propres places : touchez le cours dans le **Planning de la semaine**, changez **Enseignants et organisateurs** ou **Nombre de places**, touchez **Ajouter au brouillon**, puis **Publier**. **Reprendre les enseignants et organisateurs du planning** et **Reprendre les places du planning** rendent à la date ce que dit l'emploi du temps.
+- Pour fermer une date à la réservation, mettez son **Nombre de places** au nombre déjà réservé. Personne d'autre ne peut réserver, et qui le demande attend une place.
+
+**Voir aussi:** [Intervenants](help:user.sessions.practitioners) · [Liste d'appel](help:user.sessions.roster)
 
 ### Cartes et abonnements
 
