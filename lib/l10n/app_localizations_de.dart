@@ -29262,6 +29262,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Entwurf gespeichert, aber seine Preise konnten nicht zurückgelesen werden. Speichern Sie ihn erneut, bevor Sie fortfahren.';
 
   @override
+  String lineServiceUnitNotOffered(String unit) {
+    return 'Die Leistung wird in „$unit“ verkauft, einer Einheit, die Ihr Betrieb nicht anbietet. Die Zeile zählt Stück.';
+  }
+
+  @override
   String get lineUnitAddConversion => 'Umrechnung hinzufügen…';
 
   @override

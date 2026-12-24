@@ -10,5 +10,14 @@
   "standaloneFieldService": "a service of the catalogue that is on offer",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
+  },
+  "lineServiceUnitNotOffered": "The service is sold in “{unit}”, a unit your business does not offer. The line counts pieces.",
+  "@lineServiceUnitNotOffered": {
+    "description": "Under the unit of a line whose service is sold in a unit the business does not offer",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
   }
 }

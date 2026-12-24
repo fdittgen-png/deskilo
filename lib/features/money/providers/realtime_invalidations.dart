@@ -15,6 +15,7 @@ import 'pickable_units_provider.dart';
 import 'purchase_approval_provider.dart';
 import 'purchase_order_providers.dart';
 import 'purchase_providers.dart';
+import 'standalone_invoice_providers.dart' show invoiceServicesProvider;
 import 'supplier_balance_provider.dart';
 import 'supplier_item_terms_provider.dart';
 import 'supplier_providers.dart';
@@ -61,7 +62,7 @@ final moneyInvalidations = [
   InvalidationContribution(const ['ledger_entries', 'reservations'], [billedChangeProvider]),
   InvalidationContribution(
     const ['services'],
-    [servicesProvider, allServicesProvider],
+    [servicesProvider, allServicesProvider, invoiceServicesProvider],
   ),
   InvalidationContribution(const ['fee_bands'], [feeBandsProvider]),
   InvalidationContribution(

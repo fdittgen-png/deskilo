@@ -29295,6 +29295,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Brouillon enregistré, mais ses prix n\'ont pas pu être relus. Enregistrez-le de nouveau avant de continuer.';
 
   @override
+  String lineServiceUnitNotOffered(String unit) {
+    return 'Le service se vend en « $unit », une unité que votre entreprise ne propose pas. La ligne compte des pièces.';
+  }
+
+  @override
   String get lineUnitAddConversion => 'Ajouter une conversion…';
 
   @override

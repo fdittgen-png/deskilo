@@ -23,6 +23,8 @@ import '../../providers/credit_providers.dart' show businessChargesVatProvider, 
 import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
+import '../screens/money_view_data.dart';
+import '../widgets/service_sheet.dart' show ServiceEditor;
 import 'document_customer_field.dart';
 import 'document_terms_field.dart';
 import 'line_facts.dart';
@@ -232,6 +234,15 @@ class DocumentComposer extends ConsumerWidget {
     return untaxed.exempt ? context.l10n.documentNoVatExempt : context.l10n.documentNoVatNotSubject;
   }
 
+  /// Opens the form of a new service and answers it as a line takes it; null when none was made, or one that is not on
+  /// offer.
+  Future<InvoiceService?> _newService(BuildContext context, WidgetRef ref) async {
+    final id = await ServiceEditor.open(context, ref, workspaceId: workspaceId);
+    if (id == null || !context.mounted) return null;
+    final services = await ref.read(invoiceServicesProvider(workspaceId).future);
+    return services.where((s) => s.id == id).firstOrNull;
+  }
+
   /// Who the document is for: the shared customer field. A new document starts here.
   Widget _customerField() => LongTaskStart(
     active: draft.subject == null,
@@ -268,6 +279,7 @@ class DocumentComposer extends ConsumerWidget {
     final services = featureOn(keys, 'services', byDefault: true)
         ? ref.watch(invoiceServicesProvider(workspaceId)).value ?? const <InvoiceService>[] // empty-ok: the catalogue only offers a choice; none leaves every line free
         : const <InvoiceService>[];
+    final makesServices = featureOn(keys, 'services', byDefault: true) && MoneyViewData.mayManageServices(ref);
     final namesPieces = pieces && featureOn(keys, 'stockTags', byDefault: false);
     final units = ref.watch(lineUnitOfferProvider((workspaceId: workspaceId, itemId: null, supplierId: null, use: LineUnitUse.sell, builtIn: const <LineUnit>[]))).units;
     final typed = onReferenceChanged ?? () {};
@@ -365,6 +377,7 @@ class DocumentComposer extends ConsumerWidget {
             rates: rates,
             goods: goods,
             services: services,
+            onNewService: makesServices ? () => _newService(context, ref) : null,
             pieces: namesPieces,
             units: units,
             workspaceId: workspaceId,

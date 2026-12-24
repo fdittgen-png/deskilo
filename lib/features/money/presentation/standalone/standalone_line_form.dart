@@ -11,8 +11,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/format/decimal_input.dart';
-import '../../../../core/help/help_anchors.dart';
-import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -25,14 +23,14 @@ import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
 import '../../domain/sales_policy.dart';
 import '../../domain/standalone_invoice.dart';
-import '../../providers/line_unit_offer.dart' show freeLineUnits;
-import '../../providers/money_providers.dart' show invoicingBusinessProvider;
+import '../../providers/line_unit_offer.dart' show freeLineUnits, offeredLineUnit;
 import '../widgets/line_unit_picker.dart';
 import 'goods_unit_field.dart';
 import 'line_asks.dart';
 import 'line_facts.dart';
 import 'line_pricing.dart';
 import 'line_rate_field.dart';
+import 'line_service_field.dart';
 import 'line_unit_text.dart';
 import 'line_variant_field.dart';
 
@@ -103,11 +101,28 @@ class StandaloneLineForm {
   /// The service picked on this line before: while the description still holds its name, picking another replaces it.
   String? pickedName;
 
+  /// The unit the picked service is sold in and the business does not offer, so that the line counts pieces; null when
+  /// there is nothing to say about it.
+  String? unitNotOffered;
+
+  /// Whether the person chose the unit, rather than the service or the new line.
+  bool _unitChosen = false;
+
+  /// The person chose the unit [code]: it is theirs from now on.
+  void chooseUnit(String code) {
+    unit = code;
+    unitNotOffered = null;
+    _unitChosen = true;
+  }
+
   /// Fills the line in from [service] (or frees it, for none): its name when the description is empty or still the previous
-  /// service's, its price as the gross price in [locale], its VAT rate and what it supplies. Every field stays editable and is
-  /// what the line saves: the catalogue is read to fill the line in, never to compute it.
-  void pick(InvoiceService? service, {required String priceText}) {
+  /// service's, its price as the gross price in [locale], the unit that price is for, its VAT rate and what it supplies.
+  /// Every field stays editable and is what the line saves: the catalogue is read to fill the line in, never to compute it.
+  /// With [keepTyped] (a service made from this line) a price and a unit the person gave the line stay.
+  void pick(InvoiceService? service, {required String priceText, bool keepTyped = false}) {
     final typed = description.text.trim();
+    final priceOfTheirs = keepTyped && price.text.trim().isNotEmpty && price.text.trim() != autoPrice;
+    unitNotOffered = null;
     // the catalogue's price stands in the field until the customer's own is read
     priced = LinePrice.none;
     priceRequest++;
@@ -119,10 +134,24 @@ class StandaloneLineForm {
     }
     if (typed.isEmpty || typed == pickedName) description.text = service.name;
     pickedName = service.name;
-    price.text = priceText;
-    autoPrice = priceText;
-    gross = true;
+    if (!keepTyped || !_unitChosen) _takeUnit(service.soldIn);
+    if (priceOfTheirs) {
+      priced = LinePrice.manual;
+    } else {
+      price.text = priceText;
+      autoPrice = priceText;
+      gross = true;
+    }
     rateId = pickedRateId = service.vatRateId;
+  }
+
+  /// Counts the line in the unit [code] its service is sold in, or in pieces, with a word about it, where the business
+  /// does not offer that unit.
+  void _takeUnit(String code) {
+    final offers = offeredLineUnit(units, code);
+    unit = offers?.code ?? lineUnitPiece;
+    unitNotOffered = offers == null ? code : null;
+    _unitChosen = false;
   }
 
   /// Gives the line the [rate] its item is sold under (null: none of its own), unless the person chose one.
@@ -205,7 +234,7 @@ class StandaloneLineForm {
     priceRequest++;
     priced = item == null ? LinePrice.none : (typed ? LinePrice.manual : priced ?? LinePrice.none);
     itemId = item?.id;
-    if (item != null) serviceId = null;
+    if (item != null) serviceId = unitNotOffered = null;
     goodsUnit = item == null ? null : (code: item.unit, label: item.unit, un: '');
     if (item != null && description.text.trim().isEmpty) description.text = item.name;
     if (item == null) tags.clear();
@@ -279,6 +308,7 @@ class StandaloneLineEditor extends StatelessWidget {
     this.pricing,
     this.priceFacts = const [],
     this.noVat,
+    this.onNewService,
   });
 
   final int index;
@@ -312,6 +342,9 @@ class StandaloneLineEditor extends StatelessWidget {
   /// Why the business charges no VAT, said in place of the rate; null when it charges it.
   final String? noVat;
 
+  /// Makes a new service for the line; null for a person who may not, or while the catalogue is off.
+  final NewLineService? onNewService;
+
   /// What the line is counted in: the item's own unit on a goods line, else the units to pick from.
   Widget _unitField(BuildContext context) {
     final l = context.l10n;
@@ -326,44 +359,16 @@ class StandaloneLineEditor extends StatelessWidget {
         enabled: enabled,
         builtIn: form.units,
         wordOf: (u) => freeLineUnitName(l, u),
+        helper: switch (form.unitNotOffered) {
+          final unit? => l.lineServiceUnitNotOffered(lineUnitName(l, code: unit)),
+          null => null,
+        },
         onChanged: (code) {
-          form.unit = code.isEmpty ? form.unit : code;
+          if (code.isNotEmpty) form.chooseUnit(code);
           onChanged();
         },
       ),
     };
-  }
-
-  /// #4510 -- the catalogue service the line is picked from: its name, price, rate and supply fill the line in; "no service" keeps an ad-hoc one.
-  Widget _serviceField(BuildContext context) {
-    final l = context.l10n;
-    final held = form.serviceId;
-    final known = services.any((s) => s.id == held);
-    return AppDropdownField<String?>(
-      key: ValueKey('standalone-line-$index-service'),
-      value: held,
-      label: l.standaloneInvoiceLineService,
-      help: HelpDot(l.standaloneInvoiceLineService, anchor: MoneyHelpAnchor.moneyLineService),
-      items: [
-        (null, l.standaloneInvoiceLineNoService),
-        // a service that is retired since stays shown on the line that holds it
-        if (held != null && !known) (held, form.description.text),
-        for (final s in services) (s.id, s.name),
-      ],
-      onChanged: enabled
-          ? (v) {
-              final picked = services.where((s) => s.id == v).firstOrNull;
-              final locale = appFormatOf(context).locale;
-              final text = picked == null
-                  ? ''
-                  : amountInputText(picked.priceCents, currency: ProviderScope.containerOf(context).read(invoicingBusinessProvider).currency, locale: locale);
-              if (v == held) return;
-              form.pick(picked, priceText: text);
-              onChanged();
-              if (pricing case final prices?) unawaited(prices.ask(form));
-            }
-          : null,
-    );
   }
 
   @override
@@ -421,9 +426,9 @@ class StandaloneLineEditor extends StatelessWidget {
               ),
             ],
             LineVariantField(key: ValueKey('standalone-line-$index-variant-field'), index: index, workspaceId: workspaceId, form: form, enabled: enabled, onChanged: onChanged, pricing: pricing),
-            if ((services.isNotEmpty || form.serviceId != null) && form.itemId == null) ...[
+            if ((services.isNotEmpty || form.serviceId != null || onNewService != null) && form.itemId == null) ...[
               const FormGap(),
-              _serviceField(context),
+              LineServiceField(key: ValueKey('standalone-line-$index-service-field'), index: index, form: form, services: services, enabled: enabled, onChanged: onChanged, pricing: pricing, onNew: onNewService),
             ],
             const FormGap(),
             // one tree for every width: on a phone the price and its unit stay side by side under the quantity

@@ -28963,6 +28963,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Draft saved, but its prices could not be read back. Save it again before you go on.';
 
   @override
+  String lineServiceUnitNotOffered(String unit) {
+    return 'The service is sold in “$unit”, a unit your business does not offer. The line counts pieces.';
+  }
+
+  @override
   String get lineUnitAddConversion => 'Add a conversion…';
 
   @override

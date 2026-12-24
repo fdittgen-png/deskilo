@@ -44714,6 +44714,12 @@ abstract class AppLocalizations {
   /// **'Draft saved, but its prices could not be read back. Save it again before you go on.'**
   String get linePricesUnchecked;
 
+  /// Under the unit of a line whose service is sold in a unit the business does not offer
+  ///
+  /// In en, this message translates to:
+  /// **'The service is sold in “{unit}”, a unit your business does not offer. The line counts pieces.'**
+  String lineServiceUnitNotOffered(String unit);
+
   /// #4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet
   ///
   /// In en, this message translates to:

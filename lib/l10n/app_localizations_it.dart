@@ -29211,6 +29211,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Bozza salvata, ma non è stato possibile rileggere i suoi prezzi. Salvarla di nuovo prima di continuare.';
 
   @override
+  String lineServiceUnitNotOffered(String unit) {
+    return 'Il servizio si vende in «$unit», un’unità che la Sua azienda non offre. La riga conta pezzi.';
+  }
+
+  @override
   String get lineUnitAddConversion => 'Aggiungi una conversione…';
 
   @override

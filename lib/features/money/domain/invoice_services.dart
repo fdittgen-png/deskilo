@@ -6,6 +6,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'item_promotion.dart';
+import 'standalone_invoice.dart' show lineUnitDay, lineUnitHour, lineUnitPiece;
 
 /// One service of the catalogue, as a line offers it.
 class InvoiceService {
@@ -16,6 +17,8 @@ class InvoiceService {
     this.vatRateId,
     this.supply = 'property',
     this.promotion = ItemPromotion.none,
+    this.saleUnit,
+    this.durationMinutes,
   });
 
   factory InvoiceService.fromJson(Object? json) {
@@ -26,6 +29,8 @@ class InvoiceService {
       priceCents: r.integer('price_cents'),
       vatRateId: r.stringOrNull('vat_rate_id'),
       supply: r.stringOr('supply_class', 'property') == 'general' ? 'general' : 'property',
+      saleUnit: r.stringOrNull('default_sale_unit'),
+      durationMinutes: r.intOrNull('duration_minutes'),
     );
   }
 
@@ -44,15 +49,44 @@ class InvoiceService {
   /// #4681 -- its promotional price and dates.
   final ItemPromotion promotion;
 
+  /// The unit the business says the service is sold in; null when it says none.
+  final String? saleUnit;
+
+  /// How long one of the service lasts, in minutes; null when it has no length.
+  final int? durationMinutes;
+
+  /// The unit the price of the service is for: the one the business gave it, else the one its length amounts to, else a
+  /// piece.
+  String get soldIn {
+    if (saleUnit case final unit? when unit.isNotEmpty) return unit;
+    return switch (durationMinutes) {
+      480 => lineUnitDay,
+      // no unit stands for half a day: its price is said per hour, and the quantity is left as typed
+      240 || 60 => lineUnitHour,
+      _ => lineUnitPiece,
+    };
+  }
+
   /// #4681 -- the service as a line picked on [day] (a business date) takes it: at its promotional price while
   /// [promotionsOn] and the promotion runs that day.
   InvoiceService on(DateTime day, {required bool promotionsOn}) => promotionsOn && promotion.runsOn(day)
-      ? InvoiceService(id: id, name: name, priceCents: promotion.priceCents!, vatRateId: vatRateId, supply: supply)
+      ? _priced(promotion.priceCents!, ItemPromotion.none)
       : this;
 
   /// The same service carrying [p], as its row is read.
-  InvoiceService promoted(ItemPromotion p) =>
-      InvoiceService(id: id, name: name, priceCents: priceCents, vatRateId: vatRateId, supply: supply, promotion: p);
+  InvoiceService promoted(ItemPromotion p) => _priced(priceCents, p);
+
+  /// The same service at the price [cents] under the promotion [p].
+  InvoiceService _priced(int cents, ItemPromotion p) => InvoiceService(
+    id: id,
+    name: name,
+    priceCents: cents,
+    vatRateId: vatRateId,
+    supply: supply,
+    promotion: p,
+    saleUnit: saleUnit,
+    durationMinutes: durationMinutes,
+  );
 }
 
 /// Reads the services a business has on offer that are not kept in stock.
