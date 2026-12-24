@@ -81,8 +81,8 @@ of short names to **typed** values (`domain/step_values.dart`):
 | `true` / `false` | the state a switch, checkbox or chip was left in |
 | `{"redacted": true, "length": n}` | something was entered and is **not kept** |
 
-What is read: a text field's text when it loses focus; a switch, checkbox or
-chip's state after its tap; the day, period, resource and window of the
+What is read: a text field's text when the person goes on from it; a switch,
+checkbox or chip's state after its tap; the day, period, resource and window of the
 booking seams. What is **never** kept, with the switch on or off: a field that
 hides what is typed (`obscureText`), and a field whose autofill hint, key or
 label says it holds a credential, a payment identifier, a tax or national

@@ -63,13 +63,12 @@ And it has to do this:
 2. Say when a page was opened (`screenOpened`), after the recorder knows the
    page (`setPage`), and give the navigator a `WindowObserver`.
 3. Report each command before it runs and when it ended (`commandStarted`,
-   `commandEnded`), and call `typedText.saved` when it succeeded. A command
-   begins after the tap that started it is noted: one `await` is enough
-   (`Shelf.save`).
+   `commandEnded`), and call `typedText.saved` when it succeeded. The text that
+   was typed and the button that was pressed for it are noted first.
 4. Make a new `GuideSessionState` only when a person would see something else:
    the layer is built for each of them.
 5. Keep what is typed and switched only in a recording a person started for
-   that. A recording without it has no step for a switch either.
+   that. Any other says which field and which switch, and nothing else.
 6. Say what is private (`protectedNow`), whether another help speaks first
    (`blocked`) and whether anything may move (`motion`); the reader's own
    setting for reduced motion counts.

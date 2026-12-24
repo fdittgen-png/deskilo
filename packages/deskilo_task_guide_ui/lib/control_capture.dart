@@ -11,10 +11,12 @@
 //   * a command: an attempt before it runs and its real result after;
 //   * a page opened, and a window opened or closed over it.
 //
-// A screen's own report wins: a tap whose handler recorded a step itself, and
-// a command that was already attempted, are not noted twice. On a protected
-// page nothing is noted, and the recorder's own controls never are. Every call
-// is guarded: the capture can fail, the host never does.
+// The steps stand in the order of the task: the text a person typed, the button
+// they pressed after it, the command it started. A screen's own report wins: a
+// tap whose handler recorded a step itself, and a command that was already
+// attempted, are not noted twice. On a protected page nothing is noted, and the
+// recorder's own controls never are. Every call is guarded: the capture can
+// fail, the host never does.
 import 'dart:async';
 
 import 'package:deskilo_task_recording/recorder_controller.dart';
@@ -86,6 +88,15 @@ class ControlCapture {
   FocusNode? _focused;
   String? _focusedPage;
 
+  /// In which recording each field was noted last, and what it held. One that
+  /// keeps the focus while its button is pressed, and is left after that, is
+  /// one step.
+  final Expando<(int, String)> _notedText = Expando();
+
+  /// Notes the tap whose handlers are running, unless it is noted by then;
+  /// null when none is waiting.
+  VoidCallback? _tapInHand;
+
   bool get _recording => controller().state == RecorderState.recording;
 
   bool get _listening => follower() != null || _recording;
@@ -133,42 +144,46 @@ class ControlCapture {
       WidgetsBinding.instance.hitTestInView(hit, e.position, e.viewId);
       guideListener.onPointer(hit);
       if (!_recording) return;
-      final tap = _resolveTap(hit);
-      if (tap == null) return;
-      _noteTap(tap.target, tap.label, tap.element, page: down.$3);
+      final control = controlAt(hit);
+      if (control == null) return;
+      _noteFocusedField(next: control);
+      _noteTap(control, page: down.$3);
     } on Object catch (_, st) {
       log.warn('tap_not_noted', stackTrace: st);
     }
   }
 
   /// Notes the tap on [element] after its own handlers ran: a screen that
-  /// noted the tap itself wins, and nothing is noted twice.
-  void _noteTap(
-    String target,
-    String? label,
-    Element element, {
-    required String? page,
-  }) {
+  /// noted the tap itself wins, and nothing is noted twice. A command that a
+  /// handler starts at once is noted after its tap: see [_noteCommand].
+  void _noteTap(Element element, {required String? page}) {
+    final keyed = keyedAncestor(element);
+    if (names.isOwn(keyed?.key)) return;
+    final label = _labelWithin(keyed?.element ?? element) ?? _labelAbove(element);
     final c = controller();
     final before = c.status.stepCount;
-    void note(StepValues values) => c.record(
-      actions.tap,
-      target: target,
-      page: page,
-      payload: {_label: ?label},
-      values: values,
-    );
-    scheduleMicrotask(() {
+    void note([StepValues values = StepValues.none]) {
+      _tapInHand = null;
       if (c.status.stepCount != before) return;
+      c.record(
+        actions.tap,
+        target: names.nameOf(keyed?.key),
+        page: page,
+        payload: {_label: ?label},
+        values: values,
+      );
+    }
+
+    _tapInHand = note;
+    scheduleMicrotask(() {
       if (!c.capturesValues || toggleStateOf(element) == null) {
-        note(StepValues.none);
+        note();
         return;
       }
-      // A switch, a checkbox or a chip: its new state is known once the
-      // frame that applies the tap has been built.
+      // A switch, a checkbox or a chip: its new state is a value, and known
+      // once the frame that applies the tap has been built.
       WidgetsBinding.instance.addPostFrameCallback((_) {
         try {
-          if (c.status.stepCount != before) return;
           final on = element.mounted ? toggleStateOf(element) : null;
           note(on == null ? StepValues.none : StepValues.of({'checked': on}));
         } on Object catch (_, st) {
@@ -176,27 +191,6 @@ class ControlCapture {
         }
       });
     });
-  }
-
-  /// The control a recording notes for the pointer over [result].
-  ({String target, String? label, Element element})? _resolveTap(
-    HitTestResult result,
-  ) {
-    // A switch, a checkbox or a chip has no tap detector of its own that
-    // this finds; while a recording captures values their tap is noted too,
-    // because their new state is exactly such a value.
-    final element =
-        tappedElement(result) ??
-        (controller().capturesValues ? toggleElementAt(result) : null);
-    if (element == null) return null;
-    final keyed = keyedAncestor(element);
-    final key = keyed?.key;
-    if (names.isOwn(key)) return null;
-    return (
-      target: names.nameOf(key),
-      label: _labelWithin(keyed?.element ?? element) ?? _labelAbove(element),
-      element: element,
-    );
   }
 
   /// The key of the first message of the host shown inside [root].
@@ -240,26 +234,37 @@ class ControlCapture {
       if (field == null) return;
       final element = context as Element;
       if (left != null) guideListener.onFieldLeft(left, element);
-      if (_recording) _noteField(field, element, page: page);
+      if (_recording) _noteField(element, page: page);
     } on Object catch (_, st) {
       log.warn('field_not_noted', stackTrace: st);
     }
   }
 
-  /// Notes that [field], shown at [element], was filled in and left.
-  void _noteField(
-    EditableText field,
-    Element element, {
-    required String? page,
-  }) {
+  /// Notes the field the person is still in and goes on from: on a touch
+  /// screen it keeps the focus while they press [next]. A press into the field
+  /// itself is not going on.
+  void _noteFocusedField({Element? next}) {
+    final context = FocusManager.instance.primaryFocus?.context;
+    if (context is! Element || !context.mounted) return;
+    if (next != null && isWithin(context, next)) return;
+    _noteField(context, page: _focusedPage);
+  }
+
+  /// Notes the field shown at [element], once for each text it held.
+  void _noteField(Element element, {required String? page}) {
+    final state = element.findAncestorStateOfType<EditableTextState>();
     final key = keyedAncestor(element, control: false)?.key;
-    if (names.isOwn(key)) return;
+    if (state == null || names.isOwn(key)) return;
+    final field = state.widget;
+    final c = controller();
+    final now = (c.epoch, field.controller.text);
+    if (_notedText[state] == now) return;
+    _notedText[state] = now;
     final decoration = element
         .findAncestorWidgetOfExactType<TextField>()
         ?.decoration;
     final label =
         words.keyOf(decoration?.labelText) ?? words.keyOf(decoration?.hintText);
-    final c = controller();
     // What was typed — only when the person started this recording to
     // capture values, and never for a field that hides what is typed or
     // that holds a secret, a payment or a personal contact (step_values).
@@ -350,7 +355,9 @@ class ControlCapture {
   /// recording nor a follower waits for the result.
   Object? commandStarted(String? target) {
     try {
+      final typed = typedText.unsaved;
       final guide = protectedNow() ? null : follower();
+      if (guide != null) guideListener.beforeCommand(typed: typed);
       final told = guide?.attempt(actions.command, target: target);
       final c = controller();
       final recorded =
@@ -358,13 +365,25 @@ class ControlCapture {
               protectedNow() ||
               c.awaitingOutcome
           ? null
-          : c.attempt(actions.command, target: target);
+          : _noteCommand(target, typed: typed);
       if (guide == null && recorded == null) return null;
       return _Command(told, recorded);
     } on Object catch (_, st) {
       log.warn('command_not_noted', stackTrace: st);
       return null;
     }
+  }
+
+  /// Notes the command [target] after what the person did for it: the tap that
+  /// starts it or, when the key of the keyboard sent what they [typed], the
+  /// field they are still in.
+  OperationToken? _noteCommand(String? target, {required bool typed}) {
+    if (_tapInHand case final tap?) {
+      tap();
+    } else if (typed) {
+      _noteFocusedField();
+    }
+    return controller().attempt(actions.command, target: target);
   }
 
   /// The command that was answered with [token] ended with [outcome]; the

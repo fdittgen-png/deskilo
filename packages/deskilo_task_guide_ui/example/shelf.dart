@@ -97,9 +97,6 @@ class Shelf implements RecordingCommands {
   /// Keeps [book], or refuses it when it has no title. The capture hears of the
   /// command before it runs and of its result after it.
   Future<bool> save(Book book) async {
-    // The tap on the button is noted when its handlers are done. A command that
-    // begins earlier takes its place, and the guide could not point at it.
-    await Future<void>.value();
     final command = capture.commandStarted('save');
     final accepted = book.title.isNotEmpty;
     if (accepted) {

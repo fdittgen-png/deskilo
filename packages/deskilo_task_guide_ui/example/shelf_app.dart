@@ -212,12 +212,6 @@ class _BookFormPageState extends State<BookFormPage> {
 
   /// Saves the book and goes back to the list, or says what is missing.
   Future<void> _save() async {
-    // On a touch screen the field keeps the focus while the button is pressed.
-    // It is left first, so that a recording has the text before the command.
-    if (_titleFocus.hasFocus) {
-      _titleFocus.unfocus();
-      FocusManager.instance.applyFocusChangesIfNeeded();
-    }
     final book = Book(_title.text.trim(), lent: _lent);
     final kept = await widget.shelf.save(book);
     if (!mounted) return;

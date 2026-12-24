@@ -60,8 +60,7 @@ Future<TaskRecording> _record(
   return shelf.recorder.snapshot!;
 }
 
-/// The guide of the task, recorded in an app of its own. The switch is a step
-/// only where its state is kept, so the recording is one with what is entered.
+/// The guide of the task, recorded in an app of its own.
 Future<TaskGuide> _guide(WidgetTester tester) async {
   final shelf = await _open(tester);
   final guide = compileGuide(

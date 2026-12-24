@@ -16,7 +16,9 @@ import 'package:deskilo/core/trace/guarded.dart';
 import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
+import 'package:deskilo/features/task_recorder/domain/page_catalogue.dart';
 import 'package:deskilo/features/task_recorder/domain/task_recording_codec.dart';
+import 'package:deskilo/features/task_recorder/guide/app_guides.dart';
 import 'package:deskilo/features/task_recorder/presentation/recorder_gate.dart';
 import 'package:deskilo/features/task_recorder/presentation/ui_capture.dart';
 import 'package:deskilo/features/task_recorder/presentation/ui_labels.g.dart';
@@ -217,6 +219,28 @@ void main() {
       (s) => s.op == attempt.op && !s.isAttempt,
     );
     expect(outcome.outcome, RecorderOutcomes.commandDone);
+  });
+
+  testWidgets('a guide points at the button that saved, after the text that '
+      'was typed for it', (tester) async {
+    final (c, controller, _) = await _pumpHarness(tester);
+    await tester.tap(find.byKey(const ValueKey('drawer-members')));
+    await tester.pumpAndSettle();
+    // As on a phone: the field keeps the focus while the button is pressed.
+    await tester.enterText(find.byKey(const ValueKey('me-workspaces')), 'x');
+    await tester.tap(find.byKey(const ValueKey('me-help')));
+    await tester.pumpAndSettle();
+    final guide = compileGuide(await _stop(tester, c, controller));
+    expect(
+      [for (final s in guide.steps) (s.action, pageCatalogue.controlOf(s))],
+      [
+        (RecorderActions.uiOpenScreen, null),
+        (RecorderActions.uiTap, 'drawer-members'),
+        (RecorderActions.uiCommitField, 'me-workspaces'),
+        (RecorderActions.uiTap, 'me-help'),
+        (RecorderActions.uiCommand, 'me-help'),
+      ],
+    );
   });
 
   testWidgets('a screen\'s own seam wins over the generic tap', (tester) async {

@@ -113,7 +113,15 @@ class _Shelf extends Shelf {
             onChanged: (next) => lent.value = next,
           ),
         ),
-        const TextField(key: ValueKey('book-title')),
+        TextField(
+          key: const ValueKey('book-title'),
+          onSubmitted: (title) => save(Book(title, lent: false)),
+        ),
+        TextButton(
+          key: const ValueKey('book-save'),
+          onPressed: () => save(const Book('', lent: false)),
+          child: const Text('Save'),
+        ),
         const TextField(key: ValueKey('mail')),
         const TextField(key: ValueKey('hall-7')),
         TextButton(
@@ -270,6 +278,56 @@ void main() {
     );
   });
 
+  testWidgets('a button that saves at once comes before its command, and the '
+      'field that keeps the focus before the button', (tester) async {
+    final shelf = _Shelf();
+    await shelf.show(tester);
+    await shelf.record(values: false);
+    await tester.tap(_at('book-add'));
+    await tester.enterText(_at('book-title'), 'Dune');
+    await tester.tap(_at('book-save'));
+    await tester.pumpAndSettle();
+    // Left only now: the field still holds what was noted.
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    expect(shelf.steps.where((s) => s.op == null || s.isAttempt).map(_what), [
+      ('shelf.tap', 'book-add', shelfPage),
+      ('shelf.fill', 'book-title', shelfPage),
+      ('shelf.tap', 'book-save', shelfPage),
+      ('shelf.command', 'save', shelfPage),
+    ]);
+  });
+
+  testWidgets('a text sent with the key of the keyboard comes before its '
+      'command', (tester) async {
+    final shelf = _Shelf();
+    await shelf.show(tester);
+    await shelf.record(values: true);
+    await tester.enterText(_at('book-title'), 'Dune');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(shelf.steps.where((s) => s.op == null || s.isAttempt).map(_what), [
+      ('shelf.fill', 'book-title', shelfPage),
+      ('shelf.command', 'save', shelfPage),
+    ]);
+    expect(shelf.steps.first.values.entries['value'], TextValue('Dune'));
+  });
+
+  testWidgets('a field is one step for each text it held', (tester) async {
+    final shelf = _Shelf();
+    await shelf.show(tester);
+    await shelf.record(values: true);
+    await _fill(tester, 'book-title', 'Dune');
+    await tester.tap(_at('book-add'));
+    await _fill(tester, 'book-title', 'Dune');
+    await _fill(tester, 'book-title', 'Emma');
+    expect(shelf.steps.map(_what), [
+      ('shelf.fill', 'book-title', shelfPage),
+      ('shelf.tap', 'book-add', shelfPage),
+      ('shelf.fill', 'book-title', shelfPage),
+    ]);
+  });
+
   testWidgets('who follows hears pointer and keyboard once, and nothing is '
       'recorded for them', (tester) async {
     final shelf = _Shelf()..listener = _HeardFollower();
@@ -296,6 +354,28 @@ void main() {
     ]);
     expect(shelf.pressed, 2);
     expect(shelf.steps, isEmpty);
+  });
+
+  testWidgets('who follows hears the text and the button before the command', (
+    tester,
+  ) async {
+    final shelf = _Shelf()..listener = _HeardFollower();
+    await shelf.show(tester);
+    await tester.enterText(_at('book-title'), 'Dune');
+    await tester.tap(_at('book-save'));
+    await tester.pumpAndSettle();
+    await tester.enterText(_at('book-title'), 'Emma');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(shelf.listener!.heard, [
+      'shelf.fill book-title',
+      'shelf.tap book-save',
+      'shelf.command save?',
+      'shelf.command save shelf.refused',
+      'shelf.fill book-title',
+      'shelf.command save?',
+      'shelf.command save shelf.kept',
+    ]);
   });
 
   testWidgets('a protected page is not noted, the page after it is', (
