@@ -2,11 +2,16 @@
 //
 // The events feed narrates activity and offers a pending decision only to
 // someone allowed to take it (#107, #434).
+import 'dart:async';
+
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/theme/status_colors.dart';
 import 'package:deskilo/features/events/domain/event_decision.dart';
 import 'package:deskilo/features/events/domain/validation_policy.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -697,4 +702,144 @@ void main() {
       expect(find.text('Accept'), findsOneWidget);
     });
   });
+
+  // A decision is one request: the buttons wait for its answer, and with the answer the row and the count go, before the
+  // lists that follow are read.
+  group('a decision shows with its answer', () {
+    final forMe = event(id: 'evt-mine', actor: 'member-2', status: EventStatus.pending);
+    const accept = ValueKey('pending-decisions-section-event-accept-evt-mine');
+    const reject = ValueKey('pending-decisions-section-event-reject-evt-mine');
+
+    /// Lets what is ready be drawn; a list still being read never settles.
+    Future<void> frames(WidgetTester tester) async {
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    /// Opens the alerts over [repo].
+    Future<void> open(WidgetTester tester, _SlowEvents repo, {List<Member> others = const []}) async {
+      await tester.pumpWidget(ProviderScope(
+        overrides: standardTestOverrides(
+          events: repo..events.add(forMe),
+          workspace: FakeWorkspaceRepository.withWorkspace()
+            ..memberNames = {'member-1': 'Flo', 'member-2': 'Ana'}
+            ..otherMembers.addAll(others),
+        ),
+        child: const DeskiloApp(),
+      ));
+      await frames(tester);
+      await openAlertsTab(tester);
+    }
+
+    int waiting(WidgetTester tester) => ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)))
+        .read(myPendingEventCountProvider)
+        .requireValue;
+
+    /// Whether [button] cannot be tapped now.
+    bool rests(WidgetTester tester, Key button) => switch (tester.widget(find.byKey(button))) {
+      ButtonStyleButton(:final onPressed) || IconButton(:final onPressed) => onPressed == null,
+      final other => throw StateError('no button: $other'),
+    };
+
+    for (final (name, refusal) in [
+      ('taken', null),
+      ('decided before', const Refusal(code: DkCode.dkd01, message: 'this request is decided')),
+    ]) {
+      testWidgets('accepted once, the row is gone, DKD01 is no error: $name', (tester) async {
+        final repo = _SlowEvents()
+          ..refusal = refusal
+          ..answer = Completer<void>();
+        await open(tester, repo);
+        expect(waiting(tester), 1);
+
+        await tester.tap(find.byKey(accept));
+        await tester.pump();
+        expect(rests(tester, accept), isTrue);
+        expect(rests(tester, reject), isTrue);
+        await tester.tap(find.byKey(accept), warnIfMissed: false);
+        await tester.tap(find.byKey(reject), warnIfMissed: false);
+
+        repo.lists = Completer<void>();
+        repo.answer!.complete();
+        await frames(tester);
+        expect(repo.sent, 1);
+        expect(find.byKey(accept), findsNothing, reason: 'the lists are not there yet, the answer is');
+        expect(waiting(tester), 0);
+        expect(find.textContaining('this request is decided'), findsNothing);
+        expect(find.byIcon(Icons.error_outline), findsNothing);
+
+        repo.lists!.complete();
+        await frames(tester);
+        expect(find.byKey(accept), findsNothing);
+      });
+    }
+
+    testWidgets('a decision that was not taken keeps its row, says why and reads again', (tester) async {
+      final repo = _SlowEvents()..refusal = TimeoutException('no answer');
+      await open(tester, repo);
+      final before = repo.reads;
+
+      await tester.tap(find.byKey(accept));
+      await frames(tester);
+      expect(find.byKey(accept), findsOneWidget);
+      expect(waiting(tester), 1);
+      expect(rests(tester, accept), isFalse);
+      expect(repo.reads, greaterThan(before));
+      expect(find.byType(SnackBar), findsOneWidget);
+      await frames(tester);
+    });
+
+    testWidgets('a request that more people decide leaves my pile and then waits for others', (tester) async {
+      final repo = _SlowEvents()
+        ..policies.add(const ValidationPolicy(
+          workspaceId: 'ws-1',
+          requiredCount: 2,
+          adminsMayValidate: true,
+          eligibleAdminIds: [],
+          ownerRequired: false,
+        ));
+      await open(tester, repo, others: [adminMember('member-3')]);
+
+      repo.lists = Completer<void>();
+      await tester.tap(find.byKey(accept));
+      await frames(tester);
+      expect(find.byKey(accept), findsNothing);
+      expect(waiting(tester), 0);
+
+      repo.lists!.complete();
+      await frames(tester);
+      expect(repo.events.single.status, EventStatus.pending);
+      expect(find.byKey(accept), findsNothing);
+      expect(find.text('Waiting for others (1)'), findsOneWidget);
+    });
+  });
+}
+
+/// Events whose answers the test holds back: [answer] a decision's, [lists] the reads'. [refusal] is what a decision
+/// gets instead of being taken.
+class _SlowEvents extends FakeEventRepository {
+  Completer<void>? answer, lists;
+  Exception? refusal;
+
+  /// How many decisions were sent, and how often the events were read.
+  int sent = 0, reads = 0;
+
+  @override
+  Future<void> respond(String eventId, {required bool accept}) async {
+    sent++;
+    await answer?.future;
+    if (refusal case final refusal?) {
+      if (refusal is Refusal && refusal.code == DkCode.dkd01) await super.respond(eventId, accept: accept);
+      throw refusal;
+    }
+    await super.respond(eventId, accept: accept);
+  }
+
+  @override
+  Future<List<WorkspaceEvent>> fetchEvents(String workspaceId, {int limit = 100}) async {
+    reads++;
+    await lists?.future;
+    return super.fetchEvents(workspaceId, limit: limit);
+  }
 }

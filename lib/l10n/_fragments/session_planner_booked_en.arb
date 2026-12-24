@@ -46,5 +46,9 @@
   "sessionPlannerBookedNotNotified": "Members are not notified: notices are off.",
   "@sessionPlannerBookedNotNotified": {
     "description": "#3636 the planner: after Publish, with the session notices off, the people moved or called off were not told"
+  },
+  "sessionPlannerBookedNotNotifiedClients": "Clients are not notified: notices are off.",
+  "@sessionPlannerBookedNotNotifiedClients": {
+    "description": "The same warning in a business whose people are clients (a practice, a salon): kind_words.dart"
   }
 }

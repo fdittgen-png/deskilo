@@ -2,9 +2,10 @@
 -- #3636 (1085): a person's classes are in their calendar. calendar_items() answers the kind 'session' while the sessions
 -- are on: a member sees the classes they booked or wait for, never a cancelled booking; who manages the services also
 -- sees every scheduled session once, never a draft; who manages the bookings sees a member's classes in that member's
--- calendar; a business with the sessions off answers none; asking for other kinds answers none. Rolled back.
+-- calendar; whoever leads a class sees it without any right, once, with their role; a business with the sessions off
+-- answers none; asking for other kinds answers none. Rolled back.
 begin;
-select plan(11);
+select plan(20);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003636' || lpad(n::text, 4, '0'))::uuid;
@@ -22,6 +23,23 @@ begin
     into v
     from jsonb_array_elements((public.calendar_items(pg_temp.u(p_ws), '2030-03-02 00:00Z', '2030-03-09 00:00Z', p_kinds,
                                                      case when p_member is not null then pg_temp.u(p_member) end))->'items') i
+   where i->>'kind' = 'session';
+  execute 'reset role';
+  perform set_config('request.jwt.claims', '', true);
+  return v;
+end $f$;
+-- the same rows of the caller's own calendar with their hour, their link, whether it opens the roster, and the role led in
+create function pg_temp.led(n int, p_ws int) returns text language plpgsql as $f$
+declare v text;
+begin
+  perform set_config('request.jwt.claims',
+    jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  execute 'set local role authenticated';
+  select coalesce(string_agg(concat_ws('/', i->>'title', to_char((i->>'at')::timestamptz at time zone 'UTC', 'DD'), i->>'status',
+                                       i->'link'->>'type', i->'link'->>'roster', coalesce(i->>'role', '-')),
+                             ', ' order by i->>'at', i->>'title'), '')
+    into v
+    from jsonb_array_elements((public.calendar_items(pg_temp.u(p_ws), '2030-03-02 00:00Z', '2030-03-09 00:00Z'))->'items') i
    where i->>'kind' = 'session';
   execute 'reset role';
   perform set_config('request.jwt.claims', '', true);
@@ -90,7 +108,38 @@ select is((select count(*)::int from jsonb_array_elements(
 select is(pg_temp.sessions_seen(1, 101, 202), 'Yoga/Studio 1/booked/session',
           'in a member''s calendar, the owner sees that member''s classes, and none of the business''s');
 
+-- ── who leads a class ──
+insert into public.session_practitioners (id, workspace_id, display_name, member_id) values
+  (pg_temp.u(503), pg_temp.u(101), 'Cleo', pg_temp.u(203));
+insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id) values
+  (pg_temp.u(101), pg_temp.u(503), pg_temp.u(301)), (pg_temp.u(101), pg_temp.u(503), pg_temp.u(302));
+insert into public.session_leaders (workspace_id, session_id, practitioner_id, role, position) values
+  (pg_temp.u(101), pg_temp.u(701), pg_temp.u(503), 'teacher', 1),
+  (pg_temp.u(101), pg_temp.u(702), pg_temp.u(503), 'organiser', 1),
+  (pg_temp.u(101), pg_temp.u(703), pg_temp.u(503), 'teacher', 1);
+select is(pg_temp.led(3, 101), 'Yoga/04/scheduled/session/true/teacher, Pilates/05/scheduled/session/true/organiser',
+          'a co-teacher without any right sees the classes they lead with their role and the way to the roster, never a draft');
+select is(pg_temp.led(2, 101), 'Yoga/04/booked/session/-', 'a member who only booked leads nothing');
+insert into public.session_bookings (id, workspace_id, session_id, member_id) values
+  (pg_temp.u(805), pg_temp.u(101), pg_temp.u(701), pg_temp.u(203));
+select is(pg_temp.led(3, 101), 'Yoga/04/booked/session/teacher, Pilates/05/scheduled/session/true/organiser',
+          'a class one leads and booked too shows once, as the booking, with the role');
+select is(pg_temp.sessions_seen(1, 101, 203), 'Yoga/Studio 1/booked/session',
+          'in a member''s calendar, who manages the bookings sees what that member booked');
+update public.session_practitioners set member_id = pg_temp.u(201) where id = pg_temp.u(501);
+select is(pg_temp.led(1, 101), 'Yoga/04/scheduled/timetable/teacher, Pilates/05/booked/session/teacher',
+          'the lead who manages the services too sees each class once');
+update public.sessions set starts_at = '2030-03-07 08:00Z', ends_at = '2030-03-07 09:00Z' where id = pg_temp.u(702);
+select is(pg_temp.led(3, 101), 'Yoga/04/booked/session/teacher, Pilates/07/scheduled/session/true/organiser',
+          'a class moved to another day shows once, on its new day');
+delete from public.session_leaders where practitioner_id = pg_temp.u(503) and session_id = pg_temp.u(702);
+select is(pg_temp.led(3, 101), 'Yoga/04/booked/session/teacher', 'a class one no longer leads is gone');
+update public.members set status = 'exited' where id = pg_temp.u(203);
+select throws_ok($$select pg_temp.led(3, 101)$$, null, null, 'who is no longer an active member reads no calendar there');
+
 -- ── the sessions off ──
+update public.session_practitioners set member_id = pg_temp.u(204) where id = pg_temp.u(502);
+select is(pg_temp.led(2, 102), '', 'nor the classes one leads there');
 select is(pg_temp.sessions_seen(2, 102), '', 'a business with the sessions off answers no class, booked or not');
 select is((select count(*)::int from public.session_bookings where id = pg_temp.u(804)), 1,
           'the booking there is still stored: only the calendar leaves it out');

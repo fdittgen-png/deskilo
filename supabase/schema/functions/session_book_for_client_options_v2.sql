@@ -20,6 +20,7 @@ begin
       select jsonb_agg(jsonb_build_object('id', sv.id, 'name', sv.name, 'dates', coalesce((
                select jsonb_agg(jsonb_build_object('session_id', s.id, 'starts_at', s.starts_at, 'ends_at', s.ends_at,
                         'practitioner', (select p.display_name from public.session_practitioners p where p.id = s.practitioner_id),
+                        'leaders', public.session_leaders_json(s.id),
                         'capacity', s.capacity, 'taken', public.session_places_taken(s.id)) order by s.starts_at, s.id)
                  from public.sessions s
                 where s.workspace_id = p_workspace_id and s.service_id = sv.id and s.state = 'scheduled'

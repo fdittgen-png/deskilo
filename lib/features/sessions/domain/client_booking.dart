@@ -10,6 +10,7 @@ import 'appointments.dart';
 import 'class_price.dart';
 import 'session_booking.dart' show SessionBookingState;
 import 'session_clients.dart';
+import 'session_leaders.dart';
 
 /// The pass or membership that pays for a class; [left] is what it holds before this booking, null for one without a
 /// number.
@@ -158,6 +159,7 @@ class ClientClassDate {
     required this.practitioner,
     required this.capacity,
     required this.taken,
+    this.leaders = const [],
   });
 
   final String sessionId;
@@ -166,6 +168,12 @@ class ClientClassDate {
   final String practitioner;
   final int capacity;
   final int taken;
+
+  /// Who leads it, the lead first; empty from a server that names the [practitioner] alone.
+  final List<SessionLeader> leaders;
+
+  /// The names shown with the date, the lead first.
+  List<String> get leaderNames => leaderNamesOf(leaders, lead: practitioner);
 }
 
 /// A class offered for clients, with its coming dates by start.
@@ -188,6 +196,7 @@ class ClientClass {
               practitioner: q.stringOr('practitioner'),
               capacity: q.integer('capacity'),
               taken: q.integer('taken'),
+              leaders: sessionLeadersOf(q),
             ),
       ],
     );

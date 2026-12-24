@@ -6,6 +6,7 @@
 // codes here once, at start, and `knownRefusalText` asks the tables in turn.
 // Core names no feature's code.
 import '../../l10n/app_localizations.dart';
+import 'refusal_action.dart';
 
 /// The sentence for a refusal [code] a feature owns, with the refusal's
 /// [details] (the server's JSON detail, when it said one), or null when the
@@ -16,9 +17,13 @@ typedef RefusalWords = String? Function(
   String? details,
 );
 
-/// The page of the app a refusal [code] points to (the stock of the item a
-/// sale was refused for), or null.
-typedef RefusalLink = String? Function(String code, String? details);
+/// The way out of a refusal [code], worded by the feature that owns it (the
+/// page of the item a sale was refused for, and what its button says), or null.
+typedef RefusalLink = RefusalAction? Function(
+  AppLocalizations l10n,
+  String code,
+  String? details,
+);
 
 /// The registered tables, in the order they were registered.
 abstract final class FeatureRefusals {
@@ -41,11 +46,15 @@ abstract final class FeatureRefusals {
     return null;
   }
 
-  /// The first registered table's page for [code].
-  static String? linkFor(String code, String? details) {
+  /// The first registered table's way out of [code].
+  static RefusalAction? linkFor(
+    AppLocalizations l10n,
+    String code,
+    String? details,
+  ) {
     for (final link in _links) {
-      final page = link(code, details);
-      if (page != null) return page;
+      final action = link(l10n, code, details);
+      if (action != null) return action;
     }
     return null;
   }

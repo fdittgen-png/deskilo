@@ -21,9 +21,11 @@
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/seed/demo_newcomers_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
+import 'package:deskilo/features/money/providers/invoice_book_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -148,6 +150,11 @@ void main() {
       'figures agreeing after each', (tester) async {
     final journey = await pumpDemo(tester, openHub: false, size: _phone);
     final f = journey.fixture;
+    // The business opens on its overview, which opens the Demo's stock: what
+    // the stock sold is on invoices written since the list was first read.
+    ProviderScope.containerOf(
+      tester.element(find.byType(Scaffold).first),
+    ).invalidate(invoicesProvider);
     await _home(tester);
     final start = _card(tester);
 

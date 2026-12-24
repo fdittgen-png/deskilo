@@ -241,5 +241,7 @@
     }
   },
   "calendarKindSession": "Clases",
-  "calendarSessionInRoom": "{name} · {room}"
+  "calendarSessionInRoom": "{name} · {room}",
+  "calendarSessionYouTeach": "La imparte usted",
+  "calendarSessionYouOrganise": "La organiza usted"
 }

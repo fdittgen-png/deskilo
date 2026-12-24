@@ -5,7 +5,10 @@
 // therapists, a salon appointments with stylists. These are the kind's
 // defaults; the business's own word for a key (the wording editor, #1277)
 // wins over them, and a kind that says nothing leaves the product's word.
-// Only allow-listed keys of the sessions surface are answered here.
+// Answered here are the allow-listed keys of the sessions surface, and whole
+// sentences about the people of the business, which a kind says in its word for
+// them (a practice's and a salon's are clients, not members). A sentence is no
+// word of the wording editor, so its key is not on the allow-list.
 import '../../../l10n/app_localizations.dart';
 import '../domain/known_business_kind.dart';
 
@@ -58,5 +61,10 @@ String? kindWord(KnownBusinessKind kind, AppLocalizations l10n, String key) =>
         'sessionRosterParticipants',
       ) =>
         l10n.lexiconWordClients,
+      (
+        KnownBusinessKind.practice || KnownBusinessKind.salon,
+        'sessionPlannerBookedNotNotified',
+      ) =>
+        l10n.sessionPlannerBookedNotNotifiedClients,
       _ => null,
     };

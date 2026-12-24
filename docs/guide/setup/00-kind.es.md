@@ -33,13 +33,14 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 
 1. Abra [Espacio](app:/workspace-settings), o dé el primer paso de la guía de configuración.
 2. Pulse **¿Qué tipo de negocio es?** y elija un tipo. Si el negocio es varias cosas, marque otros tipos en **También es… (opcional)**.
-3. Lea lo que **Activa** y **Desactiva** y pulse **Guardar**. **Mostrar todo** lista todas las funciones.
+3. Lea las dos listas, **Se activa** y **Se desactiva**. Todas las líneas están marcadas: desmarque lo que no quiera. Lo que una línea necesita, o lo que cae con ella, se indica debajo. Una **Tienda** elige aquí también su tipo. Después pulse **Usar esto**.
 
 **Conviene saber**
 
-- Nada cambia hasta **Guardar**. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.
+- Nada cambia hasta **Usar esto**; entonces el tipo de negocio, el tipo de tienda y las funciones se guardan juntos. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.
 - **Espacio de coworking** propone sus plazas y lo que necesita su primer día. Lo que un negocio ya tiene no se propone de nuevo.
-- Una función aún no revisada como estable solo se activa si la marca; si no, actívela más tarde en **Funciones**.
+- La mayoría de las funciones están en **Beta**. La aplicación lo dice una vez encima de la lista y no pregunta más; solo una función **Alfa** tiene su propia casilla, que marca usted.
+- Lo que su país todavía no tiene se indica antes de que acepte: una caja que falta o facturas que esperan el canal nacional. Lo que conserva figura en **Sigue activado**.
 - Cada tipo obtiene lo que necesita su primer día: servicios con categorías y precios, **Clientes facturados**, facturas del mes y **Facturas independientes**, **Facturas rectificativas**, **Gestión del IVA**, **Compras** y **Suministros desde gastos**. **Estudio**, **Consulta**, **Salón** y **Empresa de servicios** obtienen además pago en línea, mensajes y una página pública.
 - **Estudio**, **Consulta** y **Salón** proponen además **Clases y citas**, **Bonos de sesiones**, **Citas** y **Avisos de sesión**; un estudio, también **Clases bajo solicitud** y **Reservas de salas**. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas ([Ofrecido como sesión](help:user.money.services.session)).
 - Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](help:user.sessions.booking)), cursos completos, cada uno con su título, su número de sesiones y su precio ([Un curso en el horario](help:user.sessions.timetable.course)), y, con **Citas**, una hora libre ([Citas](help:user.sessions.appointments)); también puede reservar para un cliente ([Reservar para un cliente](help:user.sessions.book-for-client)). Con **Bonos de sesiones**, vende bonos, pruebas y sesiones sueltas con su factura ([Bonos y membresías](help:user.sessions.products)).
@@ -88,7 +89,7 @@ Quiere ver una configuración entera para un negocio sin plazas, desde el tipo h
 
 **Pasos**
 
-1. **¿Qué tipo de negocio es?** Elija **Consulta**. La propuesta desactiva las plazas y deja activadas la facturación, el pago en línea, los mensajes y la página pública. Pulse **Guardar**.
+1. **¿Qué tipo de negocio es?** Elija **Consulta**. La propuesta desactiva las plazas y deja activadas la facturación, el pago en línea, los mensajes y la página pública. Pulse **Usar esto**.
 2. **Nombre, país y zona horaria.** Llámela *Lindner Beratung*, país Alemania, moneda EUR, zona horaria Europe/Berlin (véase [País, moneda, zona horaria e idioma](help:setup.place.where)).
 3. **Horario de apertura** y **Qué pueden hacer los miembros.** Los clientes de la consulta son sus miembros: fije los días de apertura y lo que un cliente ve de su propia cuenta. No hay un paso **Puestos en el plano**.
 4. **Servicios.** Liste lo que vende la consulta, cada uno con nombre, precio y tipo de IVA (véase [Un servicio](help:user.money.services.overview)). No hay un paso **Precios y planes**: un servicio tiene su propio precio.

@@ -4,6 +4,7 @@
 // workbench reads it; a guide file opens as a draft). #4746 -- apart from the wizard screen.
 import 'dart:async';
 
+import 'package:deskilo_task_recording/recording_edit.dart';
 import 'package:deskilo_task_recording/task_guide.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
@@ -13,11 +14,13 @@ import '../../../../../core/l10n/context_l10n.dart';
 import '../../../../../core/trace/trace_logger.dart';
 import '../../../../../core/ui/app_snack.dart';
 import '../../../../../core/ui/kit/choice_menu.dart';
+import '../../../../../core/ui/read_failure_words.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../application/workbench_import.dart';
 import '../../../domain/stored_recording.dart';
 import '../../../guide/guide_compiler.dart';
 import '../../../providers/recorder_providers.dart';
+import '../../../providers/recording_left_out.dart';
 import '../../recorder_pages.dart';
 import '../../widgets/guide_steps_choice.dart';
 import '../guide_draft_screen.dart';
@@ -64,10 +67,18 @@ enum _AddChoice { recording, file }
 
 Future<void> _pickRecording(BuildContext context, WidgetRef ref, BuildContext? anchor) async {
   final l10n = context.l10n;
-  final recordings =
-      (ref.read(myRecordingsProvider).value ?? const <StoredRecording>[])
-          .where((r) => r.recording != null)
-          .toList();
+  final List<StoredRecording> recordings;
+  try {
+    recordings = [
+      for (final r in await ref.read(myRecordingsProvider.future))
+        if (r.recording != null) r,
+    ];
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('recorder', 'recordings not read (${e.runtimeType})', error: e, stackTrace: st);
+    if (context.mounted) AppSnack.error(context, readFailureWords(l10n, e).text);
+    return;
+  }
+  if (!context.mounted) return;
   if (recordings.isEmpty) {
     AppSnack.error(
       context,
@@ -90,35 +101,44 @@ Future<void> _pickRecording(BuildContext context, WidgetRef ref, BuildContext? a
   await makeGuide(context, ref, picked);
 }
 
-/// A recording becomes a guide in the library at once; the person can edit
-/// it from the library whenever they like.
+/// A recording becomes a guide in the library at once, with the steps its
+/// review left in; the person can edit it from the library whenever they
+/// like. The message is shown wherever the person is by then.
 Future<void> makeGuide(
   BuildContext context,
   WidgetRef ref,
   StoredRecording stored,
 ) async {
   final l10n = context.l10n;
-  final recording = stored.recording;
+  final source = stored.recording;
   final store = ref.read(guideStoreProvider);
-  if (recording == null || store == null) return;
+  if (source == null || store == null) return;
+  final leftOut = ref.read(recordingLeftOutProvider)[stored.id] ?? const {};
+  final recording = leftOut.isEmpty ? source : editedCopy(source, leftOut);
+  // Both outlive the page the person started this from.
+  final providers = ProviderScope.containerOf(context, listen: false);
+  final app = Navigator.of(context, rootNavigator: true).context;
   try {
     final guide = await guideWithinLimit(context, compileGuide(recording));
     if (guide == null) return;
     final id = await store.add(guide);
-    ref.invalidate(myGuidesProvider);
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        key: const ValueKey('task-wizard-guide-added'),
-        content: Text(l10n.taskWizardGuideAdded),
-        action: SnackBarAction(
-          key: const ValueKey('task-wizard-guide-added-edit'),
-          label: l10n.taskWizardEdit,
-          onPressed: () => guideDraftPage.open<void>(
-            context,
-            GuideDraftScreen(guide: guide, libraryId: id),
-          ),
-        ),
+    providers.invalidate(myGuidesProvider);
+    if (!app.mounted) return;
+    AppSnack.success(
+      app,
+      l10n.taskWizardGuideAdded,
+      action: SnackBarAction(
+        key: const ValueKey('task-wizard-guide-added-edit'),
+        label: l10n.taskWizardEdit,
+        onPressed: () {
+          if (!app.mounted) return;
+          unawaited(
+            guideDraftPage.open<void>(
+              app,
+              GuideDraftScreen(guide: guide, libraryId: id),
+            ),
+          );
+        },
       ),
     );
   } on Object catch (e, st) {
@@ -127,9 +147,9 @@ Future<void> makeGuide(
       'guide not made (${e.runtimeType})',
       stackTrace: st,
     );
-    if (!context.mounted) return;
+    if (!app.mounted) return;
     AppSnack.error(
-      context,
+      app,
       l10n.taskWizardGuideNotSaved,
     );
   }

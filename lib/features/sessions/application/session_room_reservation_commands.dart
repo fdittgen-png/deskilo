@@ -4,8 +4,8 @@
 // per intent (everything the confirmation says), kept until the server has answered. A second confirmation while the first
 // is under way waits for the same answer. When the answer is lost, the server is asked what became of the request; when
 // it cannot say, the id stays, and the next confirmation of the same thing gets the first one's answer.
-import 'dart:async';
 
+import '../../../core/backend/connection_outcome.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -46,14 +46,12 @@ final class RoomCommandEarlierMade extends RoomCommandOutcome {
 /// The commands on room reservations, over one [SessionRoomReservationPort].
 class SessionRoomReservationCommands {
   SessionRoomReservationCommands(this._port, {this._newId = newRequestId, bool Function(Object)? isLost})
-    : _isLost = isLost ?? _lost;
+    : _isLost = isLost ?? leftOutcomeUnknown;
 
   final SessionRoomReservationPort _port;
   final String Function() _newId;
   final bool Function(Object) _isLost;
 
-  /// No connection, or no answer in time: either way the server may have done it.
-  static bool _lost(Object e) => e is TimeoutException || isTransientNetworkFailure(e);
 
   /// The request id of each intent whose answer never came.
   final Map<String, String> _pending = {};

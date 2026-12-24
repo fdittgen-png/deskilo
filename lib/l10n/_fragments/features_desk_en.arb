@@ -19,11 +19,35 @@
   "featureSwitchOffTitle": "Switch off {feature}?",
   "@featureSwitchOffTitle": {
     "description": "#4876: title of the question before switching off a feature others need",
-    "placeholders": {"feature": {"type": "String"}}
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
   },
   "featureSwitchOffWaits": "These stay switched on but wait until it is back on: {features}.",
   "@featureSwitchOffWaits": {
     "description": "#4876: the switched-on features that need the one being switched off, comma-separated",
-    "placeholders": {"features": {"type": "String"}}
+    "placeholders": {
+      "features": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresTogetherTitle": "Switch on together",
+  "@featuresTogetherTitle": {
+    "description": "Features page: the button and the title of the task that switches several functions on with one press"
+  },
+  "featuresTogetherIntro": "Tick the functions you want. What they need comes on with them.",
+  "@featuresTogetherIntro": {
+    "description": "under that title"
+  },
+  "featuresTogetherNone": "Every function this business can use is on.",
+  "@featuresTogetherNone": {
+    "description": "its text when no function is off"
+  },
+  "featuresTogetherFind": "Find a function",
+  "@featuresTogetherFind": {
+    "description": "the search field in it"
   }
 }

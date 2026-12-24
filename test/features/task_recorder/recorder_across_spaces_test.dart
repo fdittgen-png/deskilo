@@ -45,7 +45,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('me-space-ws-1')));
     await tester.pumpAndSettle();
     expect(container.read(recorderScopeProvider), scope);
-    expect(recorder.currentPage, '/reserve');
+    expect(recorder.currentPage, '/calendar', reason: 'the start page of who runs it');
     final recording = (await recorder.stop())!;
     expect(recording.endReason, RecordingEndReason.stopped);
     final notes = recording.steps.where((s) => s.note != null);

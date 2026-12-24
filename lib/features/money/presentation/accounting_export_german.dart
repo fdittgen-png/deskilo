@@ -26,9 +26,11 @@ import '../providers/accounting_export_profile_providers.dart';
 import '../providers/book_period_providers.dart';
 import '../providers/book_profile_providers.dart' show accountingSystemsScopeProvider;
 import 'accounting_export_journal.dart' show refuseUnreadableBooks;
+import 'accounting_export_refusals.dart';
 import 'accounting_export_run.dart';
 import 'datev_profile.dart';
 import 'e_invoice_identity.dart';
+import 'export_profile_words.dart';
 import 'gobd_procedure_document.dart';
 import 'invoice_actions.dart';
 import 'invoice_factur_x_xml.dart';
@@ -90,9 +92,16 @@ extension GermanAccountingExports on AccountingExportRun {
         );
         if (!context.mounted) return;
         if (package.problems.isNotEmpty) {
+          final fix = datevFixOf(package.problems, posted);
           return AppSnack.error(
             context,
-            l10n.datevBlocked(datevProblemsText(l10n, package.problems)),
+            exportRefusalText(
+              context,
+              l10n.datevBlocked(datevProblemsText(l10n, package.problems)),
+              fix: fix,
+              forMakers: datevForMakers(package.problems, posted),
+            ),
+            wayOut: exportWayOut(context, fix, again: askAgain),
           );
         }
         // The vouchers the rows link, named by their Beleglink id.
@@ -310,7 +319,9 @@ extension GermanAccountingExports on AccountingExportRun {
     final problem = await commands.save(workspace.id, id: datev.profileId, settings: settings);
     ref.invalidate(accountingExportProfilesProvider(workspace.id));
     if (problem != null) {
-      if (context.mounted) AppSnack.error(context, l10n.datevProfileNotKept);
+      if (context.mounted) {
+        AppSnack.error(context, l10n.datevProfileNotKept(exportProfileProblemText(l10n, problem)));
+      }
       return datev.profileId;
     }
     if (datev.profileId != null) return datev.profileId;

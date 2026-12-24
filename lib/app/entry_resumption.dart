@@ -13,6 +13,7 @@ import '../features/auth/providers/auth_providers.dart';
 import '../features/profile/providers/profile_providers.dart';
 import 'entry_intent.dart';
 import 'entry_intents.dart';
+import 'resume_places.dart';
 import 'route_classes.dart';
 
 /// A refresh makes GoRouter re-ask the top-level redirect about the LAST
@@ -41,10 +42,16 @@ void reaskRedirect(GoRouter router) {
 /// mid-redirect is modifying state while the tree is building.
 void captureRequest(Ref ref, Uri requested, EntryIntent? current) {
   final location = EntryIntent.validatedLocation(requested.toString());
-  if (location == null ||
-      Uri.parse(location).path == kDefaultHome ||
-      location == current?.destination) {
-    return;
+  if (location == null || location == current?.destination) return;
+  final keeper = ref.read(resumeKeeperProvider);
+  // Who signs out on their own start page asked for nothing, and the next person has their own.
+  final left = keeper.startPage;
+  keeper.startPage = null;
+  if (location == left) return;
+  // The default location is an ask only when a link opened the app there.
+  if (Uri.parse(location).path == kDefaultHome) {
+    if (!keeper.openedByLink) return;
+    keeper.openedByLink = false;
   }
   final intents = ref.read(entryIntentsProvider.notifier);
   unawaited(Future.microtask(

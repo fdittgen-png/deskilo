@@ -71,6 +71,18 @@ void main() {
     );
   });
 
+  test('a sentence about the people of the business names them as the kind does', () {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l10n = lookupAppLocalizations(locale);
+      String? said(KnownBusinessKind k) => kindWord(k, l10n, 'sessionPlannerBookedNotNotified');
+      for (final kind in [KnownBusinessKind.practice, KnownBusinessKind.salon]) {
+        expect(said(kind), l10n.sessionPlannerBookedNotNotifiedClients);
+        expect(said(kind)!.toLowerCase(), contains(l10n.lexiconWordClients.toLowerCase()));
+      }
+      expect(said(KnownBusinessKind.studio), isNull, reason: 'a studio has members');
+    }
+  });
+
   test('a kind without words, or none, installs nothing', () {
     expect(kindWordsOf('coworking'), isNull);
     expect(kindWordsOf(null), isNull);

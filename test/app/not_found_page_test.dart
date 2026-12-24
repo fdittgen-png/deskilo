@@ -63,7 +63,7 @@ void main() {
 
         await tester.tap(_key('not-found-home'));
         await tester.pumpAndSettle();
-        expect(_path(router), '/reserve');
+        expect(_path(router), '/calendar', reason: 'the start page of who runs this business');
         expect(tester.takeException(), isNull);
       },
     );
@@ -84,7 +84,7 @@ void main() {
       expect(_key('shell-sidebar'), findsOneWidget);
       await tester.tap(_key('not-found-home'));
       await tester.pumpAndSettle();
-      expect(_path(router), '/reserve');
+      expect(_path(router), '/calendar', reason: 'the start page of who runs this business');
       expect(_key('shell-sidebar'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },

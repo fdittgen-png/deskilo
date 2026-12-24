@@ -30,6 +30,7 @@ import '../../core/ui/loading_view.dart';
 import '../../features/money/domain/service_item.dart';
 import '../../features/money/providers/money_providers.dart' show allServicesProvider;
 import '../../features/sessions/domain/session_plan.dart';
+import '../../features/sessions/presentation/session_leader_words.dart';
 import '../../features/sessions/presentation/widgets/session_room_holds.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
@@ -174,7 +175,7 @@ class _Day extends ConsumerWidget {
       reads: reads,
       child: _overview(context, ref, sessions, span, (s) => [
             if (s.roomId == null) online else ?names.rooms[s.roomId],
-            ?names.practitioners[s.practitionerId],
+            if (s.leaderNamesIn(names.practitioners) case final who when who.isNotEmpty) leaderNamesJoined(context.l10n, who),
           ].join(' · ')),
     );
   }
@@ -238,7 +239,7 @@ class _Day extends ConsumerWidget {
                     for (final s in ordered)
                       _tile(context, s, (
                         room: s.roomId == null ? l10n.sessionPlannerOnline : names.rooms[s.roomId] ?? '',
-                        practitioner: names.practitioners[s.practitionerId] ?? '',
+                        practitioner: leaderNamesJoined(l10n, s.leaderNamesIn(names.practitioners)),
                         onTap: editor != null && s.entryId != null && s.state == PlannedSessionState.scheduled
                             ? () => editor.actions.onSessionTap(s)
                             : null,

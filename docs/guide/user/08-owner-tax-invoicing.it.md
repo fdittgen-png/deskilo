@@ -1429,7 +1429,7 @@ Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 - Con il CSV contabile, le differenze partono solo dopo che ha spuntato di averle viste. Se i libri sono cambiati dopo il controllo, lo ripeta. Il risultato è nella cartella come `period-check.json`.
 - Ogni formato dichiara ciò che sostiene. «Perché il tuo commercialista lo importi e lo verifichi — non è una dichiarazione» non è una dichiarazione dei redditi.
 - DesKilo non tiene una contabilità in partita doppia: i file sono ricostruiti dalle fatture e dai pagamenti e il Suo commercialista li completa.
-- Un file è bloccato finché non si risolvono i problemi nella fonte.
+- Un file è bloccato finché non si risolvono i problemi nella fonte. Il messaggio indica che cosa manca e il suo pulsante apre la pagina in cui Lei lo inserisce. Se non c'è un pulsante, il messaggio dice perché, per esempio che la pagina è chiusa per Lei.
 - Alcuni formati ricordano che DesKilo non è un software certificato nel Suo Paese.
 - I documenti dell'archivio dell'esercizio sono stampati con il suo modello di fattura. Se il modello non si può leggere, nessun archivio viene salvato, e **Riprova** ricomincia.
 

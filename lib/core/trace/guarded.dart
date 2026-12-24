@@ -2,7 +2,6 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
     show CommercialOutputBlocked;
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../backend/sent_requests.dart';
@@ -10,6 +9,7 @@ import '../data/app_failure_from.dart';
 import '../failure/app_failure.dart';
 import '../failure/problem_report.dart';
 import '../l10n/context_l10n.dart';
+import '../realtime/saved_to.dart';
 import '../ui/app_snack.dart';
 import '../validation/pending_validation.dart';
 import 'referenced_invoice_unknown.dart';
@@ -110,8 +110,6 @@ Future<bool> runGuarded(
       // session ended", "someone already decided" each say what to do,
       // where the caller's generic text would only say "try again".
       final l10n = context.l10n;
-      // #4170 — a sale refused for what the main store holds links to that item's stock
-      final stockLink = isTransientNetworkFailure(e) ? null : refusalLinkOf(e);
       AppSnack.error(
         context,
         // a server that stopped names itself: the details of its answer may read like a lost connection
@@ -119,9 +117,8 @@ Future<bool> runGuarded(
             (isTransientNetworkFailure(e)
                 ? l10n.errorOffline
                 : knownRefusalText(l10n, e) ?? errorText),
-        action: stockLink == null
-            ? null
-            : SnackBarAction(label: l10n.refusalOpenStock, onPressed: () => context.go(stockLink)),
+        // a lost connection may read like a refusal: nothing was refused, so there is no way out to offer
+        wayOut: isTransientNetworkFailure(e) ? null : refusalLinkOf(l10n, e),
       );
     }
     return false;
@@ -172,12 +169,19 @@ Future<String?> guardSubmit(
 /// sheet says under its fields (or the caller shows). The one place a save
 /// catches, so a screen never writes its own try/catch. [requestId] as in
 /// [runGuarded].
+///
+/// [saves] are the tables the form writes. After a success their reads are
+/// repeated, and the answer comes when the ones on the screen are there, at
+/// the latest after [savedReadsWait]: the form closes over a page that shows
+/// what was saved, or that shows it is still reading. A form that names no
+/// tables refreshes its page itself.
 Future<String?> guardSave({
   required String domain,
   required String message,
   required Future<void> Function() action,
   required String Function(Object error) problem,
   String? requestId,
+  SavedTables? saves,
 }) async {
   final what = message.replaceFirst(RegExp(r'\s+failed$'), '');
   TraceLogger.instance.log(TraceLevel.info, domain, '$what — started');
@@ -187,12 +191,14 @@ Future<String?> guardSave({
     await (requestId == null ? action() : sentRequests.send(requestId, action));
     TraceLogger.instance.log(TraceLevel.info, domain, '$what — done');
     if (watched != null) watcher?.ended(watched);
-    return null;
   } on Object catch (e, st) {
     if (watched != null) watcher?.ended(watched, error: e);
     _traceCaught(domain, message, e, st, otherwise: TraceLevel.warn);
     return problem(e);
   }
+  // It is saved, whatever becomes of the reads: outside of what turns an error into "not saved".
+  await saves?.readAgain();
+  return null;
 }
 
 /// #4402 -- a read a screen needs before it can go on (the item behind an

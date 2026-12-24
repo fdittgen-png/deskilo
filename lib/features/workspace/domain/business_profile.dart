@@ -20,19 +20,21 @@ enum ShopType {
   bakery('bakery'),
   butcher('butcher'),
   florist('florist'),
-  cornerShop('corner_shop');
+  cornerShop('corner_shop'),
+  wholesale('wholesale'),
+  other('other');
 
   const ShopType(this.wire);
 
   /// The value of [businessShopTypeKey].
   final String wire;
 
-  /// [raw] as this app reads it; anything else is a [grocery], the default.
+  /// [raw] as this app reads it; anything else is [other], the default.
   static ShopType fromWire(String? raw) {
     for (final t in values) {
       if (t.wire == raw) return t;
     }
-    return grocery;
+    return other;
   }
 }
 

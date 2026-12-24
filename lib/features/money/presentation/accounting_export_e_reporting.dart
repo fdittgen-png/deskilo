@@ -8,6 +8,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../application/jurisdiction/installed_vat_filings.dart';
 import '../domain/fr_ereporting.dart';
+import 'accounting_export_refusals.dart';
 import 'accounting_export_run.dart';
 import 'fr_ereporting_blocked_text.dart';
 import 'vat_report_actions.dart';
@@ -47,6 +48,7 @@ extension EReportingAccountingExports on AccountingExportRun {
           return AppSnack.error(
             context,
             frEReportingBlockedText(l10n, report.unresolved),
+            wayOut: exportWayOut(context, eReportingFixOf(report.unresolved)),
           );
         }
         await save(report.toXml(), named('e-reporting'));

@@ -27,6 +27,7 @@
 // The work was the previous context's; showing it to the next person or
 // business would be the loss.
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
@@ -39,7 +40,18 @@ import 'window_class.dart';
 export 'task_session.dart';
 
 /// The container a task is shown in.
-enum _TaskContainer { sheet, dialog, sidePanel }
+enum _TaskContainer { sheet, page, dialog, sidePanel, widePanel }
+
+/// Around the body of a task that fills its container: its actions stand at the bottom of it, however short the rest is.
+class TaskFills extends InheritedWidget {
+  const TaskFills({required super.child, super.key});
+
+  /// Whether the task [context] is in fills its container.
+  static bool of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<TaskFills>() != null;
+
+  @override
+  bool updateShouldNotify(TaskFills oldWidget) => false;
+}
 
 /// The measures of the task containers.
 @visibleForTesting
@@ -52,6 +64,10 @@ abstract final class TaskSurfaceMetrics {
 
   /// The widest dialog of a form with a table of lines.
   static const double wideDialogMaxWidth = 960;
+
+  /// The widest a panel with long lists grows, and the share of the window it leaves to the page beside it.
+  static const double widePanelMaxWidth = 720;
+  static const double widePanelPageShare = 0.2;
 
   /// The scrim over the page beside a side panel: light, the page stays
   /// readable.
@@ -71,12 +87,14 @@ abstract final class TaskSurfaceMetrics {
 /// The container a task of [size] takes in a window of [windowClass].
 _TaskContainer _containerFor(TaskSize size, WindowClass windowClass) =>
     switch (windowClass) {
+      WindowClass.compact when size == TaskSize.review => _TaskContainer.page,
+      _ when size == TaskSize.review => _TaskContainer.widePanel,
       WindowClass.compact => _TaskContainer.sheet,
       WindowClass.medium => _TaskContainer.dialog,
       _ => switch (size) {
         TaskSize.short || TaskSize.wide => _TaskContainer.dialog,
         // A long task is a page (long_task_page.dart), never this route.
-        TaskSize.standard || TaskSize.long => _TaskContainer.sidePanel,
+        TaskSize.standard || TaskSize.review || TaskSize.long => _TaskContainer.sidePanel,
       },
     };
 
@@ -86,6 +104,16 @@ final Map<Object, _TaskRoute<Object?>> _openTasks = {};
 
 /// The tasks on screen now, whatever their key.
 int _tasksOnScreen = 0;
+
+/// Whether a task is open, for what stands outside the navigator and is not under a task's barrier (the bar back to the
+/// setup guide). It follows one frame later: a route comes and goes while widgets are being built.
+final ValueNotifier<bool> taskShown = ValueNotifier(false);
+
+/// Tells [taskShown] after the frame that opened or closed a task.
+void _tellTaskShown() => WidgetsBinding.instance
+  ..addPostFrameCallback((_) => taskShown.value = taskOnScreen)
+  // a closed task is disposed of after its last frame: without a new one nobody would hear of it
+  ..ensureVisualUpdate();
 
 /// Moves on each time a task has been drawn or has ended: two requests made on
 /// the same turn are one request repeated.
@@ -180,6 +208,7 @@ class _TaskRoute<T> extends PopupRoute<T> {
   void install() {
     super.install();
     _tasksOnScreen++;
+    _tellTaskShown();
   }
 
   /// Ends the turn as the task closes, before its caller hears the answer: a
@@ -193,6 +222,7 @@ class _TaskRoute<T> extends PopupRoute<T> {
   @override
   void dispose() {
     _tasksOnScreen--;
+    _tellTaskShown();
     super.dispose();
   }
 
@@ -203,7 +233,7 @@ class _TaskRoute<T> extends PopupRoute<T> {
   bool get barrierDismissible => true;
 
   @override
-  Color get barrierColor => container == _TaskContainer.sidePanel
+  Color get barrierColor => container == _TaskContainer.sidePanel || container == _TaskContainer.widePanel
       ? TaskSurfaceMetrics.sidePanelScrim
       : TaskSurfaceMetrics.modalScrim;
 
@@ -294,7 +324,15 @@ class _TaskPresenterState extends State<_TaskPresenter> {
       child: switch (container) {
         _TaskContainer.sheet => _sheet(body),
         _TaskContainer.dialog => _dialog(body),
-        _TaskContainer.sidePanel => _sidePanel(body),
+        _TaskContainer.sidePanel => _sidePanel(body, width: TaskSurfaceMetrics.sidePanelWidth),
+        _TaskContainer.page => _page(body),
+        _TaskContainer.widePanel => _sidePanel(
+          TaskFills(child: body),
+          width: math.min(
+            TaskSurfaceMetrics.widePanelMaxWidth,
+            MediaQuery.sizeOf(context).width * (1 - TaskSurfaceMetrics.widePanelPageShare),
+          ),
+        ),
       },
     );
   }
@@ -332,7 +370,18 @@ class _TaskPresenterState extends State<_TaskPresenter> {
     ),
   );
 
-  Widget _sidePanel(Widget body) {
+  /// The whole window: the task is the page.
+  Widget _page(Widget body) => FadeTransition(
+    opacity: _curve,
+    child: SizedBox.expand(
+      child: Material(
+        key: const ValueKey('task-page'),
+        child: SafeArea(bottom: false, child: TaskFills(child: body)),
+      ),
+    ),
+  );
+
+  Widget _sidePanel(Widget body, {required double width}) {
     final from = Directionality.of(context) == TextDirection.rtl ? -1.0 : 1.0;
     return Align(
       alignment: AlignmentDirectional.centerEnd,
@@ -342,7 +391,7 @@ class _TaskPresenterState extends State<_TaskPresenter> {
           end: Offset.zero,
         ).animate(_curve),
         child: SizedBox(
-          width: TaskSurfaceMetrics.sidePanelWidth,
+          width: width,
           height: double.infinity,
           child: Material(
             key: const ValueKey('task-side-panel'),

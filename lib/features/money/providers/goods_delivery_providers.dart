@@ -25,4 +25,5 @@ final goodsDeliveriesProvider = FutureProvider.autoDispose
           .watch(goodsDeliveryPortProvider)
           .deliveries(key.workspaceId, key.source, key.sourceId),
       retry: (_, _) => null,
+      name: 'goodsDeliveriesProvider',
     );
