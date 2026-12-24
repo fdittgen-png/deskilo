@@ -6977,7 +6977,7 @@ routine public.session_fee_statement_propose_v1(p_workspace_id uuid, p_supplier_
 routine public.session_fee_statements_guard() -> trigger | function | definer | volatile | exec:service_role | body:8e7dad008691
 routine public.session_fee_statements_v1(p_workspace_id uuid, p_day date, p_supplier_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:cf6ff7bc2040
 routine public.session_fee_total(p_statement_id uuid) -> bigint | function | definer | stable | exec:service_role | body:daed3183b068
-routine public.session_first_class_v1(p_workspace_id uuid, p_request_id uuid, p_class jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6707a26e0640
+routine public.session_first_class_v1(p_workspace_id uuid, p_request_id uuid, p_class jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:851e82b664ba
 routine public.session_free_times_core(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_day date) -> TABLE(practitioner_id uuid, starts_at timestamp with time zone, ends_at timestamp with time zone, rank integer) | function | definer | stable | exec:service_role | body:dbedbc4a3c3d
 routine public.session_free_times_v1(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_day date) -> TABLE(practitioner_id uuid, starts_at timestamp with time zone, ends_at timestamp with time zone) | function | definer | stable | exec:authenticated,service_role | body:df2f6064f5d6
 routine public.session_generate(p_entry_id uuid, p_until date, p_booked text) -> jsonb | function | definer | volatile | exec:service_role | body:44798ff402fc

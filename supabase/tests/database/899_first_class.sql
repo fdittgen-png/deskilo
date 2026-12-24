@@ -4,7 +4,7 @@
 -- a teacher keeps their hours, services and engagements; nobody writes it without the right to the services, no assistant,
 -- not while the sessions are off, and nothing of another business is taken. Rolled back.
 begin;
-select plan(38);
+select plan(49);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005466' || lpad(n::text, 4, '0'))::uuid;
@@ -57,7 +57,7 @@ grant execute on all functions in schema pg_temp to authenticated;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'first5466-' || n || '@example.test',
        '', now(), now(), now() from generate_series(1, 4) n;
-insert into public.profiles (id, display_name) values (pg_temp.u(1), 'Mila Soler'), (pg_temp.u(2), 'Tom'), (pg_temp.u(4), '')
+insert into public.profiles (id, display_name) values (pg_temp.u(1), 'Mila Soler'), (pg_temp.u(2), 'Tom'), (pg_temp.u(3), 'Nora'), (pg_temp.u(4), '')
 on conflict (id) do update set display_name = excluded.display_name;
 -- 101 is empty, 102 has teachers and a room, 103 has the sessions off, 104 belongs to somebody else
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags)
@@ -68,7 +68,9 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
   (pg_temp.u(202), pg_temp.u(102), pg_temp.u(1), true, true, 'active', '2026-01-01'),
   (pg_temp.u(203), pg_temp.u(103), pg_temp.u(1), true, true, 'active', '2026-01-01'),
   (pg_temp.u(204), pg_temp.u(104), pg_temp.u(4), true, true, 'active', '2026-01-01'),
-  (pg_temp.u(205), pg_temp.u(101), pg_temp.u(2), false, false, 'active', '2026-01-01');
+  (pg_temp.u(205), pg_temp.u(101), pg_temp.u(2), false, false, 'active', '2026-01-01'),
+  (pg_temp.u(206), pg_temp.u(101), pg_temp.u(3), true, true, 'active', '2026-01-01'),
+  (pg_temp.u(207), pg_temp.u(102), pg_temp.u(3), true, true, 'exited', '2026-01-01');
 insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery) values
   (pg_temp.u(301), pg_temp.u(102), 'Yoga', 1500, 60, 'class', 12, 'on_site'),
   (pg_temp.u(302), pg_temp.u(102), 'Pilates', 1500, 60, 'class', 12, 'on_site'),
@@ -98,7 +100,14 @@ select is((select concat_ws(' ', name, price_cents, offered_as, usual_capacity, 
              from public.services where workspace_id = pg_temp.u(101)),
           'Vinyasa flow 1800 class 12 on_site 60 general f', 'the service is a class with its price, places and length');
 select is((select display_name || ' ' || coalesce(member_id::text, 'unlinked') from public.session_practitioners where workspace_id = pg_temp.u(101)),
-          'Mila Soler unlinked', 'the caller is a practitioner under their name, and no link to the member is written');
+          'Mila Soler ' || pg_temp.u(201), 'the caller is a practitioner under their name, linked to their own member');
+select is((select public_consent from public.session_practitioners where workspace_id = pg_temp.u(101)), false,
+          'nobody consented to the public page');
+select is(coalesce(current_setting('deskilo.role_link', true), ''), '', 'the link is open for that one write only');
+select is(pg_temp.run_as(1, format('update public.session_practitioners set member_id = %L where workspace_id = %L returning ''ok''',
+            pg_temp.u(205), pg_temp.u(101))), 'ERR DKO01 member_link_elsewhere', 'a link to somebody else is refused afterwards');
+select is(pg_temp.run_as(1, format('update public.session_practitioners set member_id = null where workspace_id = %L returning ''ok''',
+            pg_temp.u(101))), 'ERR DKO01 member_link_elsewhere', 'and so is taking the link away');
 select is((select count(*)::int from public.sessions where workspace_id = pg_temp.u(101) and offered_price_minor = 1800), 8,
           'every session costs 1800');
 select is((select count(*)::int from public.sessions where workspace_id = pg_temp.u(101)
@@ -151,7 +160,29 @@ select is((select count(*)::int from public.session_practitioner_services ps joi
           'the caller linked to a member is found, and both give the class');
 select is((select count(*)::int from public.session_practitioners where workspace_id = pg_temp.u(102)), 2, 'nobody is made twice');
 
+-- ── whose teacher it is ──
+update public.profiles set display_name = 'Mila S.' where id = pg_temp.u(1);
+select isnt(left(pg_temp.call(1, 101, 913, pg_temp.fresh('Morning'), '[1]', pg_temp.entry('me', null)), 3), 'ERR',
+          'the caller, who goes by another name now, gives one more class');
+select is((select count(*)::int from public.session_practitioners where workspace_id = pg_temp.u(101)), 1, 'as the linked teacher they are');
+select isnt(left(pg_temp.call(3, 101, 914, pg_temp.fresh('Evening'), '[2]', pg_temp.entry('me', null)), 3), 'ERR',
+          'a second manager gives their first class');
+select is((select string_agg(display_name || ' ' || coalesce(member_id::text, 'unlinked') || ' ' || public_consent, ', ' order by display_name)
+             from public.session_practitioners where workspace_id = pg_temp.u(101)),
+          format('Mila Soler %s false, Nora %s false', pg_temp.u(201), pg_temp.u(206)), 'and is a teacher of their own');
+update public.profiles set display_name = 'Paul' where id = pg_temp.u(4);
+do $$ begin
+  perform pg_temp.run_as(4, format('insert into public.session_practitioners (workspace_id, display_name) values (%L, ''Paul'') returning ''ok''', pg_temp.u(104)));
+end $$;
+select isnt(left(pg_temp.call(4, 104, 915, pg_temp.fresh('Noon'), '[3]', pg_temp.entry('me', null)), 3), 'ERR',
+          'whoever wrote themselves down before gives a class');
+select is((select string_agg(display_name || ' ' || coalesce(member_id::text, 'unlinked'), ', ' order by display_name)
+             from public.session_practitioners where workspace_id = pg_temp.u(104)), 'Paul unlinked, Zoe unlinked',
+          'and a teacher who was there already stays as they were');
+
 -- ── refused ──
+select is(pg_temp.call(3, 102, 920, pg_temp.fresh('No'), '[1]', pg_temp.entry('me', null)), 'ERR DKN01',
+          'a manager who left has no rights here, so no teacher is ever made without a member');
 select is(pg_temp.call(4, 101, 921, pg_temp.fresh('No'), '[1]', pg_temp.entry('me', null)), 'ERR DKN01', 'a stranger');
 select is(pg_temp.call(2, 101, 922, pg_temp.fresh('No'), '[1]', pg_temp.entry('me', null)), 'ERR DKN01', 'a member without the right');
 select is(pg_temp.call(1, 101, 923, pg_temp.fresh('No'), '[1]', pg_temp.entry('me', null), true), 'ERR DKN01', 'the assistant');

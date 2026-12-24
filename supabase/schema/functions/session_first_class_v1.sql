@@ -8,6 +8,7 @@ CREATE OR REPLACE FUNCTION public.session_first_class_v1(p_workspace_id uuid, p_
 AS $function$
 declare
   v_digest text := md5(p_class::text);
+  v_member uuid;
   v_done jsonb;
   v_given jsonb := p_class -> 'service';
   v_entry jsonb := p_class -> 'entry';
@@ -21,7 +22,7 @@ declare
   v_saved jsonb;
   v_entries jsonb := '[]'::jsonb;
 begin
-  perform public.command_actor(p_workspace_id, 'manageServices', 'sessions',
+  v_member := public.command_actor(p_workspace_id, 'manageServices', 'sessions',
     p_refusal => 'the timetable is written by whoever manages the services, never by an assistant',
     p_off_refusal => 'the sessions are off', p_off_code => 'DKN01');
   if coalesce(jsonb_typeof(v_given), '') <> 'object' or coalesce(jsonb_typeof(v_entry), '') <> 'object'
@@ -58,6 +59,10 @@ begin
       end if;
       v_made := public.session_practitioner_save_v1(p_workspace_id, null, v_name, '', array[]::uuid[], '[]'::jsonb);
       v_me := v_made;
+      -- the caller's own member and nobody else's: the rule on links is opened for this one row and closed again
+      perform set_config('deskilo.role_link', 'on', true);
+      update public.session_practitioners set member_id = v_member where id = v_made and workspace_id = p_workspace_id;
+      perform set_config('deskilo.role_link', '', true);
     end if;
     if v_entry ->> 'practitioner_id' = 'me' then
       v_entry := v_entry || jsonb_build_object('practitioner_id', v_me);

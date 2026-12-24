@@ -12,8 +12,10 @@
 --     `practitioner_id`, and that of each of its `leaders`, is a practitioner or `"me"`, the caller.
 --   * p_class.weekdays: the days of the week, each once. Every day becomes an entry of its own.
 -- The caller becomes a practitioner under the name of their account when they are none yet. They are found by the member a
--- practitioner is linked to, or as the practitioner they wrote down under their own name before. The new practitioner is NOT linked
--- to the member: that link opens the records of clients, and no manager of services writes it (session_practitioners_consent_rule).
+-- practitioner is linked to, or as the practitioner they wrote down under their own name before. The practitioner made here is linked
+-- to the caller's own active member, read from the session and never from the call: whoever gives the class is its teacher with
+-- their own account. One who is there already keeps the link they have or have not; nobody else's link and no consent is written
+-- (session_practitioners_consent_rule).
 -- A teacher who does not give the service yet gives it from now on; their hours, engagements and other services stay.
 -- Refusals: DKN01 (no right, an assistant, the sessions are off); DKO01 class_malformed, weekdays_malformed,
 -- practitioner_unknown, practitioner_name_missing; DKG07 (the request id was used for something else); and those of
@@ -64,6 +66,7 @@ create function public.session_first_class_v1(p_workspace_id uuid, p_request_id 
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
   v_digest text := md5(p_class::text);
+  v_member uuid;
   v_done jsonb;
   v_given jsonb := p_class -> 'service';
   v_entry jsonb := p_class -> 'entry';
@@ -77,7 +80,7 @@ declare
   v_saved jsonb;
   v_entries jsonb := '[]'::jsonb;
 begin
-  perform public.command_actor(p_workspace_id, 'manageServices', 'sessions',
+  v_member := public.command_actor(p_workspace_id, 'manageServices', 'sessions',
     p_refusal => 'the timetable is written by whoever manages the services, never by an assistant',
     p_off_refusal => 'the sessions are off', p_off_code => 'DKN01');
   if coalesce(jsonb_typeof(v_given), '') <> 'object' or coalesce(jsonb_typeof(v_entry), '') <> 'object'
@@ -114,6 +117,10 @@ begin
       end if;
       v_made := public.session_practitioner_save_v1(p_workspace_id, null, v_name, '', array[]::uuid[], '[]'::jsonb);
       v_me := v_made;
+      -- the caller's own member and nobody else's: the rule on links is opened for this one row and closed again
+      perform set_config('deskilo.role_link', 'on', true);
+      update public.session_practitioners set member_id = v_member where id = v_made and workspace_id = p_workspace_id;
+      perform set_config('deskilo.role_link', '', true);
     end if;
     if v_entry ->> 'practitioner_id' = 'me' then
       v_entry := v_entry || jsonb_build_object('practitioner_id', v_me);
