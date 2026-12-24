@@ -22,6 +22,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -110,7 +111,7 @@ class _MyReservationCardState extends ConsumerState<MyReservationCard> {
   Future<void> _run(_Act act) async {
     final e = widget.entry;
     final composer = ref.read(myReservationsComposerProvider(widget.query).notifier);
-    final messenger = ScaffoldMessenger.maybeOf(context);
+    final page = AppSnack.pageOf(context);
     final l10n = context.l10n;
     _set(busy: act);
     try {
@@ -128,13 +129,13 @@ class _MyReservationCardState extends ConsumerState<MyReservationCard> {
       if (mounted) _set(failed: act, error: error);
       return;
     }
-    // The row may have left this tab: the messenger was taken before.
-    messenger?.showSnackBar(SnackBar(
-      content: Text(switch (act) {
+    // The row may have left this tab: the page was taken before.
+    if (page.mounted) {
+      AppSnack.success(page, switch (act) {
         _Act.checkIn => l10n.myReservationsCheckInDone,
         _Act.cancel => l10n.myReservationsCancelDone,
-      }),
-    ));
+      });
+    }
     if (mounted) _set();
   }
 

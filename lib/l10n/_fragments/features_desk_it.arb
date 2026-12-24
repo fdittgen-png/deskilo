@@ -5,5 +5,9 @@
   "featuresColState": "Attiva o no",
   "featuresColDepends": "Dipende da",
   "featureSwitchOffTitle": "Disattivare {feature}?",
-  "featureSwitchOffWaits": "Queste restano attive ma attendono che torni attiva: {features}."
+  "featureSwitchOffWaits": "Queste restano attive ma attendono che torni attiva: {features}.",
+  "featuresTogetherTitle": "Attiva insieme",
+  "featuresTogetherIntro": "Spunti le funzioni che desidera. Ciò di cui hanno bisogno si attiva con loro.",
+  "featuresTogetherNone": "Tutte le funzioni che questa attività può usare sono attive.",
+  "featuresTogetherFind": "Cerca una funzione"
 }

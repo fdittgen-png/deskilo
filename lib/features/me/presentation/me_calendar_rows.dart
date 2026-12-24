@@ -27,7 +27,7 @@ class MeCalendarRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = personalFormatOf(context);
-    final kind = meCalendarKindLabel(l10n, item.kind);
+    final kind = meCalendarItemKind(l10n, item);
     // #5224 -- a business on another clock: its time there too, seen and read out
     final site = meCalendarSiteTimeText(l10n, format, item, ref.watch(meCalendarZonesProvider));
     final amount = item.amountMinor;
@@ -54,7 +54,7 @@ class MeCalendarRow extends ConsumerWidget {
       // the amount on a line of its own: beside the title it would take the tile's width on a narrow phone
       subtitle: Text(
         [
-          [format.time(item.at), if (item.business.isNotEmpty) item.business, if (item.title.isNotEmpty && kind.isNotEmpty) kind].join(' · '),
+          [meCalendarTimeOf(l10n, format, item), if (item.business.isNotEmpty) item.business, if (item.title.isNotEmpty && kind.isNotEmpty) kind].join(' · '),
           ?site,
           if (money != null && number != null) l10n.meCalendarInvoiceLine(number, money),
         ].join('\n'),

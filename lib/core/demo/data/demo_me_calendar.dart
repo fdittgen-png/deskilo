@@ -4,26 +4,31 @@
 // house where the persona is an active member, their bookings (not a cancelled one); from a business that bills them
 // through a grant they accepted and that stands (Kessler Conseil, for Lindner Beratung), the invoices they received on
 // their issue and due days, with their amounts, and the reminders sent for them. Ordered by when, then kind, then id,
-// one page at a time. And the persona's meetings (#4735 M3).
+// one page at a time. And the persona's meetings (#4735 M3); the classes they lead; and in a house of their own whose
+// project book is on, its projects' work, first and last days.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
 
 import '../../../features/me/domain/me_calendar.dart';
+import '../../calendar/class_role.dart';
 import '../demo_fixture.dart';
 import '../demo_space_ids.dart' show demoFirstSpaceId;
 import '../demo_spaces.dart';
 import 'demo_me_meetings.dart';
 import 'demo_money.dart';
-import 'demo_sessions.dart' show demoSessionCalendar;
+import 'demo_sessions.dart' show demoLedRosters, demoPractitionerOf, demoSessionCalendar;
 import 'fake_billing_access.dart';
 
 class DemoMeCalendarRepository implements MeCalendarRepository {
-  DemoMeCalendarRepository(this.fixture, this.grants, {this.meetings});
+  DemoMeCalendarRepository(this.fixture, this.grants, {this.meetings, this.projects});
 
   final DemoFixture fixture;
   final FakeBillingAccessRepository grants;
 
   /// #4735 M3 -- the persona's meetings, of no business.
   final DemoMeMeetings? meetings;
+
+  /// The projects of a business the persona owns, where the app is assembled; null leaves them out.
+  final MeBusinessDates? projects;
 
   String _name(String workspaceId) =>
       [
@@ -126,6 +131,40 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
     }
   }
 
+  /// Whether the persona may read the project book of the house [key]: their own, with the book on.
+  bool _readsProjects(DemoSpaceKey key) =>
+      _memberOf(key) &&
+      fixture.space(key).workspaces.myMember.isOwner &&
+      fixture.workspaces.workspaces.any(
+        (w) => w.id == key.id && w.featureFlags['standaloneInvoicing'] == true,
+      );
+
+  /// The classes the persona leads in each house where they are an active member, as teacher or organiser.
+  Iterable<MeCalendarItem> _teaching(DateTime from, DateTime to) sync* {
+    for (final key in DemoSpaceKey.values) {
+      if (!_memberOf(key)) continue;
+      final space = fixture.space(key);
+      final me = demoPractitionerOf(key.id, space.workspaces.myMember.id);
+      if (me == null) continue;
+      for (final c in demoLedRosters(key.id, space.money)) {
+        final led = c.leaders.where((l) => l.practitionerId == me).firstOrNull;
+        if (led == null || !c.startsAt.isBefore(to) || !c.endsAt.isAfter(from)) continue;
+        yield MeCalendarItem(
+          kind: MeCalendarKind.teaching, id: c.sessionId, businessId: key.id, business: _name(key.id), member: true,
+          at: c.startsAt, until: c.endsAt, title: c.service, state: c.state.wire, role: ClassRole.of(led.role.wire),
+          key: '${MeCalendarKind.teaching.wire}:${c.sessionId}',
+        );
+      }
+    }
+  }
+
+  /// The projects of each house whose project book the persona may read.
+  Future<List<MeCalendarItem>> _projects(DateTime from, DateTime to) async => [
+    if (projects case final read?)
+      for (final key in DemoSpaceKey.values)
+        if (_readsProjects(key)) ...await read(key.id, _name(key.id), from, to),
+  ];
+
   @override
   Future<MeCalendarPage> page(DateTime from, DateTime to, {MeCalendarCursor? after, int limit = 200}) async {
     final classes = demoSessionCalendar(fixture.money, fixture.actor.memberId);
@@ -137,7 +176,8 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
             business: _name(demoFirstSpaceId), member: true, at: c.at, until: c.until,
             title: c.title, state: c.status, key: 'class:${c.id}',
           ),
-      ..._bookings(from, to), ..._received(from, to), ..._meetings(from, to)]
+      ..._bookings(from, to), ..._received(from, to), ..._meetings(from, to),
+      ..._teaching(from, to), ...await _projects(from, to)]
       ..sort((a, b) {
         final c = a.at.compareTo(b.at);
         return c != 0 ? c : a.key.compareTo(b.key);

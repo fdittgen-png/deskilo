@@ -298,12 +298,13 @@ class InvoiceCreditNoteSheet {
   }
 
   /// A lost answer is looked for by its request id: the outcome, or null
-  /// while it is still not known.
+  /// while it is still not known. After a server that stopped there is nothing
+  /// to look for.
   Future<CommandOutcome<StandaloneIssued>?> _settle(
     CreditNoteAttempt attempt,
     CommandOutcome<StandaloneIssued> outcome,
   ) async {
-    if (outcome is! CommandUnreached<StandaloneIssued>) return outcome;
+    if (outcome is! CommandUnreached<StandaloneIssued> || outcome.nothingDone) return outcome;
     final context = _step.context;
     if (!context.mounted) return null;
     var current = outcome;
@@ -322,7 +323,8 @@ class InvoiceCreditNoteSheet {
   }
 
   /// Where a known answer leads: the credit note named, or the refusal in
-  /// words beside figures read afresh (null closes the sheet).
+  /// words beside figures read afresh (null closes the sheet). A server that
+  /// stopped leaves the check as it is, and Issue sends the same attempt again.
   Future<String?> _arrive(CommandOutcome<StandaloneIssued> outcome) async {
     switch (outcome) {
       case CommandDone(:final value):
@@ -348,6 +350,10 @@ class InvoiceCreditNoteSheet {
         _unknown = false;
         if (_step.context.mounted) await _readFigures();
         return creditNoteRefusalText(l10n, refusal);
+      case CommandUnreached(nothingDone: true):
+        _outstanding.remove(invoice.id);
+        _unknown = false;
+        return l10n.failureServerTooSlow;
       case CommandHeld() || CommandUnreached():
         _unknown = true;
         return l10n.invoiceCreditNoteUnknown;

@@ -5,6 +5,7 @@
 // id, drawn when the person confirmed) is sent once; a lost answer is UNKNOWN,
 // and the only thing offered is to look for the receipt of THAT request. The
 // same request id never credits twice: the server answers the first credit.
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -43,18 +44,23 @@ class CreditNoteIssuance {
   final InvoiceQueries _queries;
 
   /// Sends [attempt] once: the credit note, a refusal in the server's words,
-  /// or not reached, which is never a reason to send it again by itself.
-  Future<CommandOutcome<StandaloneIssued>> issue(CreditNoteAttempt attempt) =>
-      runCommand(
-        () => _commands.issueCreditNote(
-          workspaceId: attempt.workspaceId,
-          invoiceId: attempt.invoiceId,
-          requestId: attempt.requestId,
-          lines: attempt.lines,
-          reason: attempt.reason,
-          goods: attempt.goods,
+  /// or not reached, which is never a reason to send it again by itself. A
+  /// server that stopped issued nothing, unless an earlier answer to the same
+  /// request was lost: then that one may stand.
+  Future<CommandOutcome<StandaloneIssued>> issue(CreditNoteAttempt attempt) async =>
+      sentRequests.read(
+        attempt.requestId,
+        await runCommand(
+          () => _commands.issueCreditNote(
+            workspaceId: attempt.workspaceId,
+            invoiceId: attempt.invoiceId,
+            requestId: attempt.requestId,
+            lines: attempt.lines,
+            reason: attempt.reason,
+            goods: attempt.goods,
+          ),
+          what: 'invoice credit note failed',
         ),
-        what: 'invoice credit note failed',
       );
 
   /// The figures of a credit note over [lines] before it is issued, each of
@@ -102,7 +108,7 @@ class CreditNoteIssuance {
         error: e,
         stackTrace: st,
       );
-      return CommandUnreached(appFailureFrom(e));
+      return lookUnreached(e);
     }
   }
 }

@@ -14,11 +14,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../app/route_classes.dart' show kDefaultHome;
 import '../../../features/auth/providers/auth_providers.dart';
 import '../../../features/workspace/domain/workspace_feature.dart';
 import '../../../features/workspace/providers/workspace_providers.dart';
 import '../../l10n/context_l10n.dart';
+import '../../navigation/routes.dart' show kHomeAddress;
 import '../../theme/app_spacing.dart';
 import '../../trace/trace_logger.dart';
 import '../../ui/kit/page_back_button.dart';
@@ -50,7 +50,7 @@ class _DemoEntryScreenState extends ConsumerState<DemoEntryScreen> {
       if (!mounted) return;
       if (DemoEnvironment.maybeOf(context) != null) {
         // Already exploring: the entry has nothing to offer.
-        context.go(kDefaultHome);
+        context.go(kHomeAddress);
       }
       // #4795 slice 9 (#4824) -- the page is the one explanation; no sheet repeats it.
     });
@@ -120,7 +120,7 @@ class _DemoEntryScreenState extends ConsumerState<DemoEntryScreen> {
                         key: DemoEntryScreen.leaveKey,
                         onPressed: () {
                           ref.read(demoReloadMarkerProvider)?.clear();
-                          context.go(kDefaultHome);
+                          context.go(kHomeAddress);
                         },
                         child: Text(
                           signedIn ? l10n.demoEntryBack : l10n.demoEntrySignIn,

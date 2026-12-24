@@ -13,6 +13,7 @@ import 'package:deskilo/features/money/domain/book_profile_repository.dart';
 import 'package:deskilo/features/money/presentation/accounting_export_journal.dart';
 import 'package:deskilo/features/money/presentation/books/book_chart_words.dart';
 import 'package:deskilo/features/money/presentation/widgets/accounting_export_sheet.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
@@ -295,6 +296,7 @@ void main() {
       expect(refused.period.from, DateTime(2025, 10));
       expect(refused.period.to, DateTime(2026, 3, 31));
       expect(refused.subjects, ['write_off']);
+      expect(refused.cause, isA<JournalBlocked>());
     },
   );
 
@@ -325,18 +327,26 @@ void main() {
       final l10n = lookupAppLocalizations(const Locale('en'));
       var saved = false;
       await tester.pumpWidget(
-        MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(
-            body: Builder(
-              builder: (context) => TextButton(
-                onPressed: () => exportGenericJournal(
-                  context,
-                  () async => journal,
-                  save: (_) async => saved = true,
+        ProviderScope(
+          // a person who may open none of the pages: the words alone
+          overrides: [
+            enabledFeaturesSyncProvider.overrideWithValue(const {}),
+            myPermissionsProvider.overrideWithValue(const {}),
+            myMemberProvider.overrideWith((ref) async => null),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => TextButton(
+                  onPressed: () => exportGenericJournal(
+                    context,
+                    () async => journal,
+                    save: (_) async => saved = true,
+                  ),
+                  child: const Text('export'),
                 ),
-                child: const Text('export'),
               ),
             ),
           ),

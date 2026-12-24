@@ -544,7 +544,8 @@ void main() {
     workspace.myMember =
         workspace.myMember.copyWith(isOwner: false, isAdmin: true);
     workspace.workspaces[0] = workspace.workspaces[0]
-        .copyWith(rolePermissions: {'admin': adminPerms});
+        // like every member they may book a place, so the app opens on the plan, where the menu is
+        .copyWith(rolePermissions: {'admin': ['makeReservations', ...adminPerms]});
     workspace.otherMembers.add(const Member(
       id: 'member-2',
       workspaceId: 'ws-1',

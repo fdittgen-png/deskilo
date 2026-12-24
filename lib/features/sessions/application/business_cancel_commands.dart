@@ -3,6 +3,7 @@
 // The business cancels a booking from its sheet, with recovery after a lost answer: one request id per intent (this
 // booking), kept until the server has answered, so a resend gets the first answer and never cancels or compensates
 // twice. An answer or a refusal ends the intent.
+import '../../../core/backend/connection_outcome.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -38,7 +39,7 @@ final class BusinessCancelLost extends BusinessCancelOutcome {
 /// Sends the business's cancellations through [_port], one request id per booking until it is answered.
 class BusinessCancelCommands {
   BusinessCancelCommands(this._port, {this._newId = newRequestId, bool Function(Object)? isLost})
-    : _isLost = isLost ?? isTransientNetworkFailure;
+    : _isLost = isLost ?? leftOutcomeUnknown;
 
   final BusinessCancelPort _port;
   final String Function() _newId;

@@ -295,16 +295,20 @@ begin
   end if;
 
   -- #3636 -- the classes, while the sessions are on: the ones the person booked, waits for or holds (seen by them, or by
-  -- who manages the bookings), and every scheduled one of the business for who may manage the services.
+  -- who manages the bookings), the scheduled ones they lead, and every scheduled one of the business for who may manage the
+  -- services. Each shows once; role says how the person leads it, and roster that its link opens the roster.
   if 'session' = any(v_want) and public.feature_effective(p_workspace_id, 'sessions') then
     select coalesce(jsonb_agg(x order by x->>'at'), '[]'::jsonb) into v_rows from (
       select jsonb_build_object(
         'kind', 'session', 'id', b.id, 'at', s.starts_at, 'until', s.ends_at,
         'member_id', b.member_id, 'title', coalesce(sv.name, ''), 'body', coalesce(r.name, ''),
-        'status', b.state,
+        'status', b.state, 'role', led.role,
         'link', jsonb_build_object('type', 'session', 'id', s.id)) x
         from public.session_bookings b
         join public.sessions s on s.id = b.session_id
+        left join lateral (select max(l.role) as role from public.session_leaders l
+                             join public.session_practitioners p on p.id = l.practitioner_id
+                            where l.session_id = s.id and p.member_id = v_subject) led on true
         left join public.services sv on sv.id = s.service_id
         left join public.session_rooms r on r.id = s.room_id
        where b.workspace_id = p_workspace_id and b.member_id = v_subject
@@ -315,13 +319,18 @@ begin
       select jsonb_build_object(
         'kind', 'session', 'id', s.id, 'at', s.starts_at, 'until', s.ends_at,
         'member_id', v_subject, 'title', coalesce(sv.name, ''), 'body', coalesce(r.name, ''),
-        'status', s.state,
-        'link', jsonb_build_object('type', 'timetable', 'id', s.id))
+        'status', s.state, 'role', led.role,
+        'link', case when may.manage then jsonb_build_object('type', 'timetable', 'id', s.id)
+                     else jsonb_build_object('type', 'session', 'id', s.id, 'roster', true) end)
         from public.sessions s
+        cross join (select public.has_permission(p_workspace_id, 'manageServices') as manage) may
+        left join lateral (select max(l.role) as role from public.session_leaders l
+                             join public.session_practitioners p on p.id = l.practitioner_id
+                            where l.session_id = s.id and p.member_id = v_subject) led on true
         left join public.services sv on sv.id = s.service_id
         left join public.session_rooms r on r.id = s.room_id
        where s.workspace_id = p_workspace_id and v_self
-         and public.has_permission(p_workspace_id, 'manageServices')
+         and (may.manage or led.role is not null)
          and s.state = 'scheduled'
          and s.starts_at < p_to and s.ends_at > p_from
          and not exists (select 1 from public.session_bookings b

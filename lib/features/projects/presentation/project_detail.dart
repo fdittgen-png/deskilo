@@ -31,7 +31,9 @@ class ProjectDetail extends StatelessWidget {
   final List<ProjectEntry> entries;
   final ProjectContacts contacts;
   final ValueChanged<ProjectKind> onAdd;
-  final VoidCallback onEdit;
+
+  /// Opens the editor on the project; null while the values shown are not the server's present ones.
+  final VoidCallback? onEdit;
   final ProjectEntryActions actions;
 
   /// Puts the open time and sales into one invoice draft; offered while there are some.

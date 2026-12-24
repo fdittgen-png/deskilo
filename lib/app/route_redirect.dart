@@ -15,6 +15,7 @@ import '../core/backend/app_floor.dart';
 import '../core/backend/schema_version.dart';
 import '../core/instance/app_compatibility.dart';
 import '../core/instance/schema_compatibility.dart';
+import '../core/navigation/routes.dart' show kHomeAddress;
 import '../features/auth/providers/auth_providers.dart';
 import '../features/kiosk/providers/kiosk_mode.dart';
 import '../features/money/application/arrived_accounting_sign_in.dart';
@@ -31,7 +32,6 @@ import 'entry_intents.dart';
 import 'entry_resumption.dart';
 import 'resume_places.dart';
 import 'route_access.dart';
-import 'route_classes.dart';
 import 'route_env.dart';
 import 'route_policy.dart';
 
@@ -70,11 +70,15 @@ String? appRedirect(RouteEnv env, GoRouterState state) {
   final request =
       RouteRequest(state.uri.path, query: state.uri.queryParameters);
   final decision = settleDestination(request, facts);
+  if (_asksNothing(intent)) env.sentHome(decision.redirect);
   // #1650 — the one write the redirect asks for: a signed-out
   // person's request, kept as the place to come back to. Spending
   // happens on arrival (entry_resumption.dart), never here.
   if (decision.reason == RouteReason.signInRequired) {
     captureRequest(ref, state.uri, intent);
+  }
+  if (decision.redirect == null) {
+    if (env.homeFrom(state.uri) case final home?) return home;
   }
   // #4866 — a page the person's role does not open: their own start page,
   // with the word why.
@@ -160,6 +164,12 @@ RouteFacts _factsOf(
             KioskModeDecision.rejected => KioskFact.released,
           },
     featureEnabled: env.featureEnabled,
-    home: intent?.destination ?? kDefaultHome,
+    home: _asksNothing(intent) ? env.home : intent!.destination!,
   );
 }
+
+/// Whether [intent] names no page: nothing was asked for, or only the business itself.
+bool _asksNothing(EntryIntent? intent) => switch (intent?.destination) {
+      null || kHomeAddress => true,
+      _ => false,
+    };

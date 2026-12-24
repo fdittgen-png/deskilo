@@ -4844,7 +4844,9 @@
   "businessExampleSeveralRoomsOrSites": "Par exemple : un open space, deux salles de réunion et une seconde adresse en ville.",
   "businessExampleTracksPurchases": "Par exemple : le loyer, le ménage et la machine à café que vous achetez pour l'espace.",
   "businessExampleVatRegistered": "Par exemple : vos factures portent la TVA et vous déposez des déclarations de TVA.",
-  "businessKindAndMore": "{count, plural, one{{list} et {count} autre} other{{list} et {count} autres}}",
+  "businessKindBetaOnce": "Ces fonctions sont en bêta : dites-nous quand quelque chose ne va pas.",
+  "businessKindBrings": "Coché aussi, car {feature} en a besoin : {features}",
+  "businessKindComesOn": "S’active",
   "businessKindConsentLater": "Vous pourrez les activer plus tard dans Fonctions.",
   "businessKindConsentTitle": "Pas encore stable — activé seulement si vous cochez",
   "businessKindDescCoworking": "Les membres réservent places, bureaux et salles sur un plan.",
@@ -4854,12 +4856,17 @@
   "businessKindDescService": "Toute autre entreprise qui vend ses services.",
   "businessKindDescShop": "Des marchandises achetées, tenues en stock et vendues : une épicerie, une boulangerie, une boucherie, un fleuriste ou une supérette.",
   "businessKindDescStudio": "Cours et ateliers : yoga, danse, musique, art.",
+  "businessKindFallsWith": "Pas activé sans {feature} : {features}",
   "businessKindFlagsMoved": "Rien n’a été enregistré : les fonctions ont changé depuis que vous avez ouvert ceci. Revoyez le choix et confirmez-le.",
   "@businessKindFlagsMoved": {
     "description": "#3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved"
   },
+  "businessKindGoesOff": "Se désactive",
+  "businessKindGoesWith": "Se désactive avec {feature} : {features}",
   "businessKindHidesNeverDeletes": "Désactiver une fonction la masque ; rien n'est supprimé, et la réactiver la montre telle qu'elle était.",
+  "businessKindInvoicesWait": "Les factures attendent que cette application puisse utiliser le canal national ({country}).",
   "businessKindKeepPlaces": "{floors, plural, one{Garder la réservation de places : {floors} étage et ses réservations restent tels quels} other{Garder la réservation de places : les {floors} étages et leurs réservations restent tels quels}}",
+  "businessKindListAnd": "{list} et {last}",
   "businessKindMoreTitle": "C’est aussi… (facultatif)",
   "businessKindNameCoworking": "Espace de coworking",
   "businessKindNameFreelancer": "Indépendant·e",
@@ -4868,15 +4875,16 @@
   "businessKindNameService": "Entreprise de services",
   "businessKindNameShop": "Commerce",
   "businessKindNameStudio": "Studio",
-  "businessKindNoBookingYet": "La réservation de cours et de rendez-vous ne fait pas partie de cette version. Aujourd’hui, vous avez : vos prestations avec leurs prix, les factures, le paiement en ligne, les messages et votre page publique.",
   "businessKindNoChange": "Les fonctions restent telles quelles.",
-  "businessKindPlacesOff": "{count, plural, one{tout ce qui concerne les places — sièges, plan, borne, salles ({count} fonction)} other{tout ce qui concerne les places — sièges, plan, borne, salles ({count} fonctions)}}",
+  "businessKindNoTill": "Il n’y a pas encore de caisse pour ce pays : {country}.",
   "businessKindProfileChanged": "Ce genre d'activité a été mis à jour pendant votre choix. Fermez cette fenêtre et rouvrez-la pour revoir ce qu'il propose maintenant.",
   "businessKindSavedFlagsRefused": "Le genre a été enregistré, mais ses fonctions n'ont pas été modifiées : elles ont changé entre-temps. Revoyez-les dans Fonctions.",
-  "businessKindShowAll": "Tout afficher",
-  "businessKindSwitchesOff": "Désactive : {features}",
-  "businessKindSwitchesOn": "Active : {features}",
+  "businessKindShopTypeNotSaved": "Le type d’activité est enregistré. Le type de commerce ne l’est pas : votre serveur est plus ancien que cette application. Choisissez-le de nouveau quand le serveur sera à jour.",
+  "businessKindStaysOn": "Reste activé",
+  "businessKindStaysWith": "Reste activé avec {feature} : {features}",
   "businessKindTitle": "Quel genre d’activité est-ce ?",
+  "businessKindUse": "Utiliser cela",
+  "businessKindWorksHere": "{count, plural, =0{Rien ne fonctionne encore ici.} one{Fonctionne ici : {features}.} other{Fonctionnent ici : {features}.}}",
   "businessLinkAlreadyDecided": "Cette demande a déjà reçu une réponse. La liste indique où elle en est.",
   "businessLinkAskedLine": "{seller} · son client « {customer} »",
   "businessLinkAskedOn": "Demandé le {date}",
@@ -5261,6 +5269,8 @@
     }
   },
   "calendarSessionInRoom": "{name} · {room}",
+  "calendarSessionYouOrganise": "Vous l’organisez",
+  "calendarSessionYouTeach": "Vous le donnez",
   "calendarShowOnPlan": "Voir sur le plan",
   "calendarTimelineAllEmpty": "Aucune réservation à aucun étage ce jour-là.",
   "calendarTimelineEmpty": "Aucune réservation à cet étage ce jour-là.",
@@ -5622,8 +5632,12 @@
   "clientRecordsNew": "Nouveau dossier",
   "clientRecordsOpen": "Ouvrir les dossiers clients",
   "clientServicesNone": "Aucune prestation ne peut encore être réservée.",
+  "closedPageFunctionOff": "La fonction « {function} » est désactivée.",
+  "closedPageFunctionOffAskOwner": "La fonction « {function} » est désactivée. Demandez au propriétaire.",
+  "closedPageFunctionOffIn": "La fonction « {function} » est désactivée dans {business}.",
+  "closedPageFunctionOffInAskOwner": "La fonction « {function} » est désactivée dans {business}. Demandez au propriétaire.",
   "closedPageNotOpen": "Cette page ne vous est pas ouverte.",
-  "closedPageSwitchedOff": "Cette fonction est désactivée dans cette entreprise.",
+  "closedPageSwitchOn": "Activer",
   "closureDayImportedFrom": "Importé de {source} ({year}, {region}), confirmé pour la dernière fois le {date}",
   "@closureDayImportedFrom": {
     "description": "#5119 holiday re-import",
@@ -6867,7 +6881,7 @@
   "@datevProfileNone": {
     "description": "#4532 accounting export profiles: datevProfileNone"
   },
-  "datevProfileNotKept": "Les numéros ont servi à cet export mais n’ont pas été conservés.",
+  "datevProfileNotKept": "Les numéros ont servi à cet export mais n’ont pas été conservés. {why}",
   "@datevProfileNotKept": {
     "description": "#4532 accounting export profiles: datevProfileNotKept"
   },
@@ -6964,6 +6978,10 @@
   "demoEntryFailed": "La démo n'a pas pu s'ouvrir. Votre espace n'a pas changé.",
   "@demoEntryFailed": {
     "description": "#3235 demo visit: demoEntryFailed"
+  },
+  "demoEntryNoStorage": "La démo n'a pas pu s'ouvrir : ce navigateur n'autorise pas la page à retenir que la démo est ouverte. Autorisez les données de site pour cette page, puis réessayez. Votre espace n'a pas changé.",
+  "@demoEntryNoStorage": {
+    "description": "The demo did not start because the browser refuses the page its tab storage, without which a reload would show the live app behind the demo. Says what the person can change."
   },
   "demoEntryPreparing": "Ouverture de la démo…",
   "demoEntrySignIn": "Se connecter",
@@ -9969,6 +9987,13 @@
   "exportColumnNameX": "X",
   "exportColumnNameY": "Y",
   "exportDenmarkRegisteredSystem": "Danemark : la loi impose un système de comptabilité numérique enregistré, et DesKilo n’en est pas un. Transmettez vos factures à un système enregistré ({systems}) ou remettez à votre comptable l’export standard SAF-T DK qu’il produit. Aucun fichier ici ne remplit cette obligation à lui seul.",
+  "exportFixAgain": "Saisir à nouveau les informations",
+  "exportFixClosed": "{why} La page où cela se saisit vous est fermée : sa fonction est désactivée, ou elle demande un droit que vous n'avez pas.",
+  "exportFixCustomers": "Ouvrir les clients facturés",
+  "exportFixNone": "{why} Aucune saisie dans l'application n'y change rien. Signalez-le sur {url} ou écrivez à {email}.",
+  "exportFixPaymentMethods": "Ouvrir les instructions de paiement",
+  "exportFixPurchases": "Ouvrir les achats",
+  "exportFixSuppliers": "Ouvrir les fournisseurs",
   "exportImportedVia": "{products} {count, plural, =0{importent} one{importe} other{importent}} ce fichier : choisissez « {format} » ci-dessous.",
   "exportLocalBookOnly": "Établi à partir des écritures de votre comptabilité locale : votre comptabilité complète seulement si toutes les opérations de l’entreprise passent par DesKilo.",
   "exportNoCompleteBooks": "Reconstitué à partir des factures et des paiements — DesKilo ne tient pas de comptabilité en partie double, ce ne sont donc pas vos livres complets. Votre comptable le complète.",
@@ -11213,6 +11238,10 @@
   "featuresNoMatch": "Aucune fonctionnalité ne correspond.",
   "featuresSearchLabel": "Rechercher une fonctionnalité",
   "featuresTitle": "Fonctionnalités",
+  "featuresTogetherFind": "Chercher une fonction",
+  "featuresTogetherIntro": "Cochez les fonctions souhaitées. Ce dont elles ont besoin s’active avec elles.",
+  "featuresTogetherNone": "Toutes les fonctions que cette activité peut utiliser sont activées.",
+  "featuresTogetherTitle": "Activer ensemble",
   "featuresViewProcesses": "Processus",
   "featuresViewSwitches": "Interrupteurs",
   "fecAccountCustomers": "Clients",
@@ -12057,9 +12086,27 @@
   "guideActionSelectDate": "choisissez le jour",
   "guideActionSelectPeriod": "choisissez la période",
   "guideActionSelectResource": "choisissez une place sur le plan ou dans la liste",
+  "guideAdviceAdd": "Ajouter un conseil",
+  "guideAdviceDelete": "Supprimer le conseil",
+  "guideAdviceDeleted": "Conseil supprimé.",
+  "guideAdviceEdit": "Modifier le conseil",
+  "guideAdviceTitle": "En cas de refus",
   "guideBookingRefusedRecovery": "La réservation a été refusée (place prise ou règle). Choisissez une autre place ou période, puis confirmez à nouveau.",
   "guideBuiltinBooking": "Réserver une place",
   "guideBuiltinBookingIntro": "Ce guide montre comment réserver une place : choisissez le jour et la période, une place, puis confirmez. Rien n'est réservé avant votre confirmation.",
+  "guideDraftContinue": "Continuer la modification",
+  "guideDraftOpen": "Pas encore enregistré : {name}",
+  "guideEditAddNote": "Ajouter une note en dessous",
+  "guideEditDelete": "Supprimer l’étape",
+  "guideEditDeleted": "Étape supprimée.",
+  "guideEditFull": "Un guide contient au plus {max, plural, one{{max} étape} other{{max} étapes}}. Supprimez-en d’abord une.",
+  "guideEditJoin": "Réunir avec l’étape suivante",
+  "guideEditJoined": "Étapes réunies.",
+  "guideEditMoveDown": "Descendre",
+  "guideEditMoveUp": "Monter",
+  "guideEditMoved": "Étape déplacée.",
+  "guideEditNoteAdded": "Note ajoutée.",
+  "guideEditTooLong": "Ensemble, les textes dépassent {max, plural, one{{max} caractère} other{{max} caractères}}. Raccourcissez d’abord l’une des étapes.",
   "guideHostBack": "Retour",
   "guideHostBlocked": "Réglez d'abord le message à l'écran ; le guide attend.",
   "guideHostClose": "Fermer",
@@ -12161,8 +12208,10 @@
   "guideHostTapControl": "Touchez le contrôle mis en évidence.",
   "guideHostTapLabel": "Touchez « {label} ».",
   "guideHostTitle": "Tâche guidée",
+  "guideHostTwice": "Cet élément figure plusieurs fois sur la page. Choisissez celui que vous voulez.",
   "guideHostUncertain": "La réponse n'est pas arrivée. Vérifiez si l'action a eu lieu avant de réessayer.",
   "guideHostWaiting": "En attente du résultat…",
+  "guidePageUnnamed": "une autre page",
   "guideRecordKind": "{kind, select, bill{Facture} booking{Réservation} conversation{Conversation} count{Comptage} customer{Client} engagement{Prestation} invoice{Facture} item{Article} level{Étage} member{Membre} movement{Mouvement} order{Commande} organisation{Organisation} place{Place} plan{Formule} project{Projet} purchaseOrder{Bon de commande} quote{Devis} report{Rapport} request{Demande} session{Séance} step{Étape} supplier{Fournisseur} till{Caisse} vatReturn{Déclaration de TVA} other{Élément}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
@@ -12172,6 +12221,10 @@
       }
     }
   },
+  "guideSecondBody": "« {running} » n’est pas terminé. Quel guide continue ?",
+  "guideSecondKeep": "Continuer « {name} »",
+  "guideSecondStart": "Lancer « {name} »",
+  "guideSecondTitle": "Un autre guide est en cours",
   "guideStart": "Lancer le guide",
   "guideStartNotRunnable": "Ce guide contient des étapes que cette version de l'application ne connaît pas ; il peut être lu, pas suivi.",
   "guideStartRefused": "Ce guide ne peut pas démarrer ici : connectez-vous et activez l'enregistreur de tâches dans cet espace.",
@@ -17286,6 +17339,7 @@
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
   },
+  "meCalendarAllDay": "Toute la journée",
   "meCalendarBusinessFilter": "Entreprise",
   "@meCalendarBusinessFilter": {
     "description": "#4735 the business filter's label"
@@ -17348,6 +17402,7 @@
     "description": "#4735 an item's kind"
   },
   "meCalendarKindMeeting": "Réunion",
+  "meCalendarKindOrganising": "Cours que vous organisez",
   "meCalendarKindReminder": "Relance reçue",
   "@meCalendarKindReminder": {
     "description": "#4735 an item's kind"
@@ -20443,9 +20498,9 @@
   "preferencesScopeHint": "Langue, apparence et formats régionaux. Désactivé : modifier mes valeurs par défaut.",
   "preferencesUseDefaults": "Utiliser mes valeurs par défaut",
   "preferencesWorkspaceOnly": "Uniquement pour cet espace",
-  "priceGrossHint": "Prix TTC — ce que paie le membre ; la TVA en fait partie.",
+  "priceGrossHint": "Prix, TVA comprise",
   "@priceGrossHint": {
-    "description": "Helper under price inputs clarifying gross-inclusive pricing (#537)"
+    "description": "Helper under a price field of a business that charges VAT: the price typed there includes it. A business without VAT shows no helper."
   },
   "priceUnitDays": "{count, plural, one{{count} jour} other{{count} jours}}",
   "priceUnitFlat": "{count, plural, one{{count} forfait} other{{count} forfaits}}",
@@ -25968,6 +26023,7 @@
   "sessionLeadersLast": "{before} et {last}",
   "sessionLeadersLastBeforeI": "{before} et {last}",
   "sessionLeadersLead": "Mène le cours",
+  "sessionLeadersMore": "+{more}",
   "sessionLeadersMoveDown": "Descendre {name}",
   "sessionLeadersMoveUp": "Monter {name}",
   "sessionLeadersNameOrganiser": "{name}, organisateur",
@@ -26028,6 +26084,7 @@
   "sessionPlannerBookedMove": "Le déplacer avec les personnes inscrites",
   "sessionPlannerBookedMovedBody": "Déplacés avec les personnes inscrites, qui gardent leur place :",
   "sessionPlannerBookedNotNotified": "Les membres ne sont pas prévenus : les avis sont désactivés.",
+  "sessionPlannerBookedNotNotifiedClients": "Les clients ne sont pas prévenus : les avis sont désactivés.",
   "sessionPlannerBookedQuestion": "Quelqu’un a réservé ce cours. Que devient sa réservation ?",
   "sessionPlannerBookedTitle": "Les cours réservés",
   "sessionPlannerCancelDate": "Annuler cette date",
@@ -26822,7 +26879,7 @@
   },
   "settingHintBusinessKind": "Ce qu'est l'activité : un espace de coworking, un studio, un cabinet, un salon ou une autre activité de service. Elle propose les fonctionnalités et les mots dont elle a besoin ; un espace de coworking garde tout comme avant.",
   "settingHintBusinessMoreKinds": "Les autres types d'activité exercés en plus du principal, le cas échéant.",
-  "settingHintBusinessShopType": "Épicerie, boulangerie, boucherie, fleuriste ou supérette. Cela change les mots et les exemples de l’application, jamais ce qu’elle fait.",
+  "settingHintBusinessShopType": "Épicerie, boulangerie, boucherie, fleuriste, supérette, commerce de gros ou autre commerce. Cela change les mots et les exemples de l’application, jamais ce qu’elle fait.",
   "settingHintCalendarRangeDays": "Fixée par la plateforme : la période la plus longue qu’une requête de calendrier peut demander. Elle borne la requête.",
   "@settingHintCalendarRangeDays": {
     "description": "#2487 settings: Setting hint."
@@ -28454,6 +28511,8 @@
   "shopTypeCornerShop": "Supérette",
   "shopTypeFlorist": "Fleuriste",
   "shopTypeGrocery": "Épicerie",
+  "shopTypeOther": "Autre commerce",
+  "shopTypeWholesale": "Commerce de gros",
   "shortcutClose": "Fermer",
   "shortcutDeclineItem": "Refuser l'invitation",
   "shortcutDoItem": "Faire ce que l'élément demande",
@@ -32043,6 +32102,7 @@
   "@taskWizardGuideName": {
     "description": "Task wizard: taskWizardGuideName"
   },
+  "taskWizardGuideNotDeleted": "Le guide n’a pas pu être supprimé.",
   "taskWizardGuideNotSaved": "Le guide n'a pas pu être conservé.",
   "@taskWizardGuideNotSaved": {
     "description": "Task wizard: taskWizardGuideNotSaved"
@@ -32087,6 +32147,9 @@
   "@taskWizardUnavailable": {
     "description": "Task wizard: taskWizardUnavailable"
   },
+  "taskWizardUnreadableGuide": "Un guide illisible",
+  "taskWizardUnreadableGuideBody": "Une version plus récente de l’application pourra peut-être le lire. Une fois supprimé, il ne peut pas être récupéré.",
+  "taskWizardUnreadableGuideHint": "Il vient peut-être d’une version plus récente de l’application. Il reste jusqu’à ce que vous le supprimiez.",
   "taskWorkbenchAccepted": "Acceptés : .json et .deskilo-task.zip, jusqu'à {megabytes} Mo.",
   "taskWorkbenchChoose": "Choisir un fichier de tâche",
   "taskWorkbenchClaim": "Le fichier indique {key} : {value}",

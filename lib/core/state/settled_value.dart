@@ -17,6 +17,12 @@ extension SettledValue<T> on AsyncValue<T> {
   ///   the value it still carries answers. The page shows the failure.
   T? get settled => isReloading || hasError ? null : value;
 
+  /// Whether the page holds the server's present answer: nothing is being read again and the last read did not fail.
+  ///
+  /// A button that opens an editor on this answer, or that writes from it, rests while this is false. After a save the
+  /// page still holds what was there before it; an editor opened on that would write the old value back.
+  bool get isCurrent => hasValue && !isLoading && !hasError;
+
   /// The read itself with no other value in it than [settled], for a page that shows the progress and the failure too:
   /// while it reads for another input, and after a failed read, what the read held before is gone.
   AsyncValue<T> get settledRead => isReloading || hasError ? unwrapPrevious() : this;

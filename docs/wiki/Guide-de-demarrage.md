@@ -80,13 +80,14 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 
 1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), ou suivez la première étape du guide de configuration.
 2. Touchez **Quel genre d’activité est-ce ?** et choisissez un genre. Si l’activité est plusieurs choses à la fois, cochez d’autres genres sous **C’est aussi… (facultatif)**.
-3. Lisez ce qu’il **Active** et **Désactive**, puis touchez **Enregistrer**. **Tout afficher** liste chaque fonction.
+3. Lisez les deux listes, **S’active** et **Se désactive**. Chaque ligne est cochée : décochez ce que vous ne voulez pas. Ce dont une ligne a besoin, ou ce qui part avec elle, est indiqué dessous. Un **Commerce** choisit aussi son type ici. Touchez ensuite **Utiliser cela**.
 
 **Bon à savoir**
 
-- Rien ne change avant **Enregistrer**. Choisir un genre plus tard propose de nouveau et ne change jamais rien en silence.
+- Rien ne change avant **Utiliser cela** ; le genre, le type de commerce et les fonctions sont alors enregistrés ensemble. Choisir un genre plus tard propose de nouveau et ne change jamais rien en silence.
 - **Espace de coworking** propose ses places et ce qu’il faut pour son premier jour. Ce qu’une activité a déjà n’est pas proposé de nouveau.
-- Une fonction pas encore revue comme stable n’est activée que si vous la cochez ; sinon, activez-la plus tard dans **Fonctions**.
+- La plupart des fonctions sont en **Bêta**. L’application le dit une fois au-dessus de la liste et ne demande rien de plus ; seule une fonction **Alpha** a sa propre case, que vous cochez vous-même.
+- Ce que votre pays n’a pas encore est indiqué avant votre accord : une caisse qui manque, ou des factures qui attendent le canal national. Ce que vous gardez figure sous **Reste activé**.
 - Chaque genre reçoit ce qu’il faut pour son premier jour : les prestations avec leurs catégories et leurs prix, **Clients facturés**, les factures du mois et **Factures ponctuelles**, **Avoirs sur factures**, **Gestion de la TVA**, **Achats** et **Fournitures via les dépenses**. **Studio**, **Cabinet**, **Salon** et **Entreprise de services** reçoivent aussi le paiement en ligne, les messages et une page publique.
 - **Studio**, **Cabinet** et **Salon** proposent aussi **Cours et rendez-vous**, **Cartes de séances**, **Rendez-vous** et **Avis de séance** ; un studio, en plus, **Cours sur demande** et **Réservations de salles**. Un studio propose ses prestations d’abord en cours collectifs, un cabinet ou un salon en rendez-vous ([Proposée en séance](Guide-utilisateur#proposée-en-séance)).
 - Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](Guide-utilisateur#cours)), des cycles entiers, chacun avec son titre, son nombre de séances et son prix ([Un cycle dans l’emploi du temps](Guide-utilisateur#un-cycle-dans-lemploi-du-temps)), et, avec **Rendez-vous**, une heure libre ([Rendez-vous](Guide-utilisateur#prendre-rendez-vous)) ; vous pouvez aussi réserver pour un client ([Réserver pour un client](Guide-utilisateur#réserver-pour-un-client)). Avec **Cartes de séances**, vous vendez les cartes, les essais et les séances uniques avec leur facture ([Cartes et abonnements](Guide-utilisateur#cartes-et-abonnements)).
@@ -135,7 +136,7 @@ Vous voulez voir une configuration complète pour une activité sans places, du 
 
 **Étapes**
 
-1. **Quel genre d’activité est-ce ?** Choisissez **Cabinet**. La proposition désactive les places et laisse activés la facturation, le paiement en ligne, les messages et la page publique. Touchez **Enregistrer**.
+1. **Quel genre d’activité est-ce ?** Choisissez **Cabinet**. La proposition désactive les places et laisse activés la facturation, le paiement en ligne, les messages et la page publique. Touchez **Utiliser cela**.
 2. **Nom, pays et fuseau horaire.** Nommez-le *Lindner Beratung*, pays Allemagne, devise EUR, fuseau Europe/Berlin (voir [Pays, devise, fuseau horaire et langue](#pays-devise-fuseau-horaire-et-langue)).
 3. **Horaires d’ouverture** et **Ce que les membres peuvent faire.** Les clients du cabinet sont ses membres : fixez les jours d’ouverture et ce qu’un client voit de son propre compte. Il n’y a pas d’étape **Places sur le plan**.
 4. **Services.** Listez ce que le cabinet vend, chacun avec un nom, un prix et le taux de TVA (voir [Un service](Guide-utilisateur#un-service)). Il n’y a pas d’étape **Tarifs et formules** : un service a son propre prix.
@@ -192,7 +193,7 @@ Vous voulez une vue d’ensemble avant de choisir quoi que ce soit. DesKilo regr
 
 - Un nouvel espace démarre avec un ensemble raisonnable de fonctionnalités activées ; vous n’avez pas à les décider une par une. Désactiver une fonctionnalité arrête seulement les nouvelles opérations et ne supprime rien.
 - Une fonctionnalité qui en nécessite une autre l’active avec elle, et l’écran nomme ce qui s’est activé. Voir [Un interrupteur de fonctionnalité](Guide-utilisateur#un-interrupteur-de-fonctionnalité).
-- Les fonctionnalités marquées alpha ou bêta demandent votre consentement quand vous les activez.
+- Les fonctionnalités marquées alpha demandent votre consentement quand vous les activez. Celles en bêta portent une petite marque et ne demandent rien.
 
 **Voir aussi :** [Activer et désactiver des fonctionnalités](Guide-utilisateur#activer-ou-désactiver-des-processus-entiers)
 
@@ -674,15 +675,15 @@ Chaque ligne de **Interrupteurs** porte un badge de maturité, qui dit jusqu’o
 
 *Ce que demande l’application*
 
-1. Basculez l’interrupteur d’une fonctionnalité **Alpha** ou **Bêta**.
+1. Basculez l’interrupteur d’une fonctionnalité **Alpha**.
 2. L’application demande **Activer une fonctionnalité expérimentale ?** et dit : « Pas encore évaluée comme stable : … Elle peut changer et a des limites connues. N’activez que si cet espace l’accepte. »
 3. Elle nomme le stade de chaque fonctionnalité et celles qui s’activeraient avec elle parce qu’elles sont nécessaires.
 4. Touchez **Activer** pour accepter, ou **Annuler** : rien n’est enregistré.
 
 **Bon à savoir**
 
-- Les fonctionnalités **Non évaluée** ne demandent rien. Seules **Alpha** et **Bêta** demandent.
-- La question se pose sur un seul interrupteur. Un **Activer** de processus entier montre ce qu’il va activer, mais ne pose pas cette question : activez les fonctionnalités **Bêta** une par une.
+- Seules les fonctionnalités **Alpha** demandent. Les fonctionnalités **Bêta** portent une petite marque à côté de leur nom et s’activent aussitôt.
+- Pour activer plusieurs fonctionnalités d’un coup, touchez **Activer ensemble** sur la page Fonctions, cochez-les et touchez **Activer**. Ce dont elles ont besoin s’active avec elles. Si quelqu’un a modifié les fonctions entre-temps, rien ne change et l’application le dit.
 - Parmi les fonctionnalités bêta, à l’heure où nous écrivons : **Factures**, **Paiements en ligne**, **Gestion de la TVA**, **Carnets**, **Dépenses partagées**, **Relevés d'usage**, **Règles de réservation**, **Réservation en série**, **Garde-fou de réservation**, **Demandes de suppression de réservation**, **Finances en quatre volets**, **Fournitures via les dépenses**, **Validateurs par rôle ou par personne**, **Validations enchaînées**, **Arrivée/départ auto en fin de journée**, **Export des données (Excel)**, **Remise des factures au client** et **L'espace de démonstration**. Lisez les limites de chaque fonctionnalité avec **Plus** avant de vous y fier pour de l’argent.
 - Plusieurs d’entre elles sont de niveau Essentiel et déjà activées dans un nouvel espace. Elles démarrent activées, sans la question ; elle n’apparaît que si vous en réactivez une.
 - **Maturité** réduit la liste à un seul stade : c’est un moyen rapide de voir tout ce qui est expérimental et que votre espace utilise déjà.

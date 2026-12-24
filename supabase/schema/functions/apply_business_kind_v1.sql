@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.apply_business_kind_v1(p_workspace uuid, p_request_id uuid, p_kind text, p_more_kinds text, p_reviewed_version integer, p_reviewed_digest text, p_flags jsonb DEFAULT '{}'::jsonb, p_expected jsonb DEFAULT NULL::jsonb)
+CREATE OR REPLACE FUNCTION public.apply_business_kind_v1(p_workspace uuid, p_request_id uuid, p_kind text, p_more_kinds text, p_reviewed_version integer, p_reviewed_digest text, p_flags jsonb DEFAULT '{}'::jsonb, p_expected jsonb DEFAULT NULL::jsonb, p_shop_type text DEFAULT NULL::text)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -21,6 +21,8 @@ declare
   v_prior jsonb;
   v_moved text[];
   v_left_off text[] := '{}';
+  v_type_before text;
+  v_type_stored boolean := false;
 begin
   perform public.command_actor(p_workspace, 'manageConfiguration', null,
     'not allowed to change this setting', 'not allowed to change this setting');
@@ -38,6 +40,11 @@ begin
   select * into v_row from public.business_kinds k where k.code = p_kind and k.active;
   if v_row.code is null then
     perform public.refuse('DKX11', jsonb_build_object('problem', 'kind', 'kind', p_kind), 'unknown business kind');
+  end if;
+  -- a type of shop the registry does not offer refuses the whole request, before anything is written
+  if p_shop_type is not null and not exists (select 1 from public.setting_definitions d
+      where d.key = 'business.shop_type' and d.choices ? p_shop_type) then
+    perform public.refuse('DKX11', jsonb_build_object('problem', 'shop_type', 'shop_type', p_shop_type), 'unknown type of shop');
   end if;
   v_source := jsonb_build_object('source', 'business_kind', 'kind', v_row.code,
     'profile_version', v_row.profile_version, 'profile_digest', v_row.profile_digest);
@@ -62,6 +69,16 @@ begin
   -- #3713 -- the kind and the features together: a refused feature write rolls the kind back with it
   begin
     v_kind := public.set_business_kind(p_workspace, p_kind, p_more_kinds);
+    -- the type of shop belongs to the kind: it is stored with it, whether or not the business edits its settings itself
+    if p_shop_type is not null then
+      v_type_before := public.setting_value(p_workspace, 'business.shop_type') #>> '{}';
+      v_type_stored := public.store_setting(p_workspace, 'business.shop_type', to_jsonb(p_shop_type), '', auth.uid());
+      if v_type_stored then
+        insert into public.database_authority_audit (installation_id, action, actor, detail)
+        values (public.installation_id(), 'setting_set', 'member:' || auth.uid(),
+                jsonb_build_object('key', 'business.shop_type', 'workspace_id', p_workspace, 'value', to_jsonb(p_shop_type)));
+      end if;
+    end if;
     if p_flags is not null and p_flags <> '{}'::jsonb then
       perform public.set_feature_flags(p_workspace, p_flags, p_expected);
     end if;
@@ -81,7 +98,7 @@ begin
       'moved', to_jsonb(v_moved));
   end;
   -- both written: each stage recorded with what it changed
-  v_kind_outcome := case when v_kind ->> 'status' = 'saved' then 'applied' else 'no_change' end;
+  v_kind_outcome := case when v_kind ->> 'status' = 'saved' or v_type_stored then 'applied' else 'no_change' end;
   v_after := p_kind;
   insert into public.configuration_choice_events
     (workspace_id, request_id, stage, outcome, actor_user_id, source, changed, target_fingerprint)
@@ -89,6 +106,9 @@ begin
     case when v_kind_outcome = 'applied'
          then jsonb_build_object('business.kind', jsonb_build_object('before', to_jsonb(v_before), 'after', to_jsonb(v_after)),
                                  'business.more_kinds', jsonb_build_object('after', to_jsonb(v_kind ->> 'more_kinds')))
+              || case when v_type_stored
+                      then jsonb_build_object('business.shop_type', jsonb_build_object('before', to_jsonb(v_type_before), 'after', to_jsonb(p_shop_type)))
+                      else '{}'::jsonb end
          else '{}'::jsonb end,
     md5(v_kind::text));
   if p_flags is not null and p_flags <> '{}'::jsonb then

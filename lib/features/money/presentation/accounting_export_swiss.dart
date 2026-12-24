@@ -15,6 +15,7 @@ import '../application/generic_journal_export.dart';
 import '../domain/archive_bundle.dart';
 import '../domain/swiss_qr_bill_invoice.dart';
 import 'accounting_export_journal.dart';
+import 'accounting_export_refusals.dart';
 import 'accounting_export_run.dart';
 import 'e_invoice_identity.dart';
 import 'gobd_procedure_document.dart';
@@ -77,7 +78,7 @@ extension SwissAccountingExports on AccountingExportRun {
     final keys = ref.read(enabledFeatureKeysProvider);
     if (!featureOn(keys, accountingPeriodsKey, byDefault: false) &&
         !featureOn(keys, accountingConnectorsKey, byDefault: false)) {
-      AppSnack.error(context, l10n.archiveSwissNeedsExportLog);
+      AppSnack.error(context, l10n.archiveSwissNeedsExportLog, wayOut: exportWayOut(context, ExportFix.exportLog));
       return null;
     }
     final reference = taxReference;

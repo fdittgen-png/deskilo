@@ -81,51 +81,51 @@ class GuideStore {
     final existing = await _read(key);
     await _backend.replace(
       key,
-      '${jsonEncode({'created': (existing?.createdAt ?? _now()).millisecondsSinceEpoch, 'guide': encodeGuide(guide)})}\n',
+      '${jsonEncode({'created': (existing.createdAt ?? _now()).millisecondsSinceEpoch, 'guide': encodeGuide(guide)})}\n',
     );
   }
 
-  /// The library, newest first. An entry this build cannot read is left
-  /// out (it stays on the device until deleted by hand or overwritten).
-  Future<List<StoredGuide>> list() async {
-    final out = <StoredGuide>[];
+  /// The guides of the library that can be read, newest first.
+  Future<List<StoredGuide>> list() async => (await library()).guides;
+
+  /// The whole library. An entry this build cannot read is told apart, never
+  /// left out silently.
+  Future<GuideLibrary> library() async {
+    final guides = <StoredGuide>[];
+    final unreadable = <UnreadableGuide>[];
     for (final key in await _backend.keys(_prefix)) {
       if (!recorderKeyPattern.hasMatch(key)) continue;
-      final guide = await _read(key);
-      if (guide != null) out.add(guide);
+      final (:guide, :createdAt) = await _read(key);
+      final id = key.substring(_prefix.length);
+      guide == null
+          ? unreadable.add(UnreadableGuide(id: id, createdAt: createdAt))
+          : guides.add(StoredGuide(id: id, guide: guide, createdAt: createdAt));
     }
-    out.sort(
-      (a, b) => (b.createdAt?.millisecondsSinceEpoch ?? 0).compareTo(
-        a.createdAt?.millisecondsSinceEpoch ?? 0,
-      ),
+    int newest(DateTime? a, DateTime? b) => (b?.millisecondsSinceEpoch ?? 0)
+        .compareTo(a?.millisecondsSinceEpoch ?? 0);
+    return GuideLibrary(
+      guides: guides..sort((a, b) => newest(a.createdAt, b.createdAt)),
+      unreadable: unreadable..sort((a, b) => newest(a.createdAt, b.createdAt)),
     );
-    return out;
   }
 
   Future<void> delete(String id) => _backend.delete(_key(id));
 
-  Future<StoredGuide?> _read(String key) async {
-    final raw = await _backend.read(key);
-    if (raw == null) return null;
+  /// What stands under [key]: the guide, null when it cannot be read, and the
+  /// date as far as that can be.
+  Future<({TaskGuide? guide, DateTime? createdAt})> _read(String key) async {
+    DateTime? createdAt;
     try {
-      final map = jsonDecode(raw.trim()) as Map<String, Object?>;
+      final map = jsonDecode((await _backend.read(key) ?? '').trim());
+      if (map is! Map) return (guide: null, createdAt: null);
+      if (map['created'] case final int created) {
+        createdAt = DateTime.fromMillisecondsSinceEpoch(created);
+      }
       final decoded = decodeGuideText(jsonEncode(map['guide']));
-      final guide = decoded.guide;
-      if (guide == null) return null;
-      final created = map['created'];
-      return StoredGuide(
-        id: key.substring(_prefix.length),
-        guide: guide,
-        createdAt: created is int
-            ? DateTime.fromMillisecondsSinceEpoch(created)
-            : null,
-      );
-    } on FormatException catch (e, st) {
-      TraceLogger.instance.log(TraceLevel.debug, 'task_recorder', 'guide_store: FormatException handled', error: e, stackTrace: st);
-      return null;
-    } on TypeError catch (e, st) {
-      TraceLogger.instance.log(TraceLevel.debug, 'task_recorder', 'guide_store: TypeError handled', error: e, stackTrace: st);
-      return null;
+      return (guide: decoded.guide, createdAt: createdAt);
+    } on Object catch (e, st) {
+      TraceLogger.instance.log(TraceLevel.debug, 'task_recorder', 'guide_store: a guide was not read', error: e, stackTrace: st);
+      return (guide: null, createdAt: createdAt);
     }
   }
 }

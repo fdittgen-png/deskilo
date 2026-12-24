@@ -8,7 +8,7 @@ import '../../../../core/navigation/event_sources.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/status_colors.dart';
 import '../../../../core/time/clock.dart' show clockProvider;
-import '../../../../core/trace/refusal_text.dart';
+import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
@@ -31,7 +31,7 @@ import 'waiting_request.dart';
 /// same section when a workspace switches the events bell off: the
 /// decision signal must survive the bell, and one row layout means one
 /// wording and one decide path wherever the question is asked.
-class PendingDecisionsSection extends ConsumerWidget {
+class PendingDecisionsSection extends ConsumerStatefulWidget {
   const PendingDecisionsSection({
     super.key,
     required this.pending,
@@ -45,32 +45,54 @@ class PendingDecisionsSection extends ConsumerWidget {
   /// calendar, yes; inside the inbox, whose feed is protected, never.
   final bool recorded;
 
-  Future<void> _decide(BuildContext context, WidgetRef ref,
-      WorkspaceEvent event, bool accept, String line) async {
+  @override
+  ConsumerState<PendingDecisionsSection> createState() => _PendingDecisionsSectionState();
+}
+
+class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSection> {
+  /// The requests whose decision is on its way: their buttons wait for the answer, so one tap is one decision.
+  final _sent = <String>{};
+
+  /// Sends the decision on [event] and says what became of it. The row is gone by then when the server took it, so the
+  /// page says it.
+  Future<void> _decide(WorkspaceEvent event, String line, {required bool accept}) async {
+    if (!_sent.add(event.id)) return;
+    setState(() {});
     final l10n = context.l10n;
-    final attempt = recorded
+    final page = AppSnack.pageOf(context);
+    final attempt = widget.recorded
         ? recordTaskAttempt(ref, RecorderActions.decideEvent,
             payload: {'decision': accept ? 'accept' : 'decline'})
         : null;
     // A refusal the app knows is said in its own sentence, such as the invoice that already uses a payment's credit.
     String? sentence;
+    var before = false;
     final reason = await decideEvent(
       ref,
       event.id,
       accept: accept,
-      onRefused: (e) => sentence = knownRefusalText(l10n, e),
+      onRefused: (e) => sentence = guardedFailureText(l10n, e, otherwise: ''),
+      onDecidedBefore: () => before = true,
     );
+    _sent.remove(event.id);
+    if (mounted) setState(() {});
     attempt?.resolve(reason == null
         ? RecorderOutcomes.eventDecided
         : RecorderOutcomes.eventNotConfirmed);
-    if (!context.mounted) return;
+    if (!page.mounted) return;
+    if (before) {
+      // done, though perhaps not by this person or not this way: what was asked for is not claimed
+      AppSnack.info(page, l10n.refusalAlreadyDecided);
+      return;
+    }
     if (reason == null) {
-      // #4813 -- a decision says what it did, naming the request
-      AppSnack.success(context, accept ? l10n.eventDecidedAccepted(line) : l10n.eventDecidedDeclined(line));
+      // a decision says what it did, naming the request
+      AppSnack.success(page, accept ? l10n.eventDecidedAccepted(line) : l10n.eventDecidedDeclined(line));
       return;
     }
     final base = l10n.workspaceGenericError;
-    AppSnack.error(context, sentence ?? (reason.isEmpty ? base : '$base\n$reason'));
+    final known = sentence ?? '';
+    AppSnack.error(page, known.isNotEmpty ? known : (reason.isEmpty ? base : '$base\n$reason'));
   }
 
   /// #2573 — the record the request was filed as (an expense's purchase
@@ -85,8 +107,54 @@ class PendingDecisionsSection extends ConsumerWidget {
     }
   }
 
+  /// Decline and Accept for [event], which [line] names; both rest while a decision on it is on its way.
+  List<Widget> _answers(BuildContext context, WorkspaceEvent event, String line) {
+    final l10n = context.l10n;
+    final sent = _sent.contains(event.id);
+    return [
+      IconButton(
+        key: ValueKey('pending-decisions-section-event-reject-${event.id}'),
+        tooltip: l10n.eventReject,
+        color: Theme.of(context).colorScheme.error,
+        onPressed: sent
+            ? null
+            : () => _decide(event, line, accept: false),
+        icon: const Icon(Icons.close),
+      ),
+      FilledButton.icon(
+        key: ValueKey('pending-decisions-section-event-accept-${event.id}'),
+        style: FilledButton.styleFrom(
+          // The desk's compact density is for the desk window; on
+          // a touch-sized one the button keeps its 48 dp (#4036).
+          visualDensity:
+              WindowClass.of(context).atLeast(WindowClass.expanded)
+              ? VisualDensity.compact
+              : VisualDensity.standard,
+          minimumSize: Size(
+            64,
+            WindowClass.of(context).atLeast(WindowClass.expanded)
+                ? 0
+                : kMinInteractiveDimension,
+          ),
+          backgroundColor: AppStatusColors.successOf(
+            Theme.of(context).brightness,
+          ),
+          foregroundColor:
+              AppStatusColors.onSuccessOf(
+            Theme.of(context).brightness,
+          ),
+        ),
+        onPressed: sent
+            ? null
+            : () => _decide(event, line, accept: true),
+        icon: const Icon(Icons.check, size: 18),
+        label: Text(l10n.eventAccept),
+      ),
+    ];
+  }
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final openers = ref.watch(eventSourceOpenersProvider);
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
@@ -124,7 +192,7 @@ class PendingDecisionsSection extends ConsumerWidget {
       // one metadata line (time · quorum), actions inline on
       // the trailing edge. The old layout spent ~300px per
       // card on a full-width button row of dead space.
-      for (final event in pending)
+      for (final event in widget.pending)
         Card(
           margin: const EdgeInsets.symmetric(
             horizontal: AppSpacing.md,
@@ -190,40 +258,7 @@ class PendingDecisionsSection extends ConsumerWidget {
                     onPressed: () => _openSource(context, opener, ws, event),
                     icon: const Icon(Icons.receipt_long_outlined),
                   ),
-                IconButton(
-                  key: ValueKey('pending-decisions-section-event-reject-${event.id}'),
-                  tooltip: l10n.eventReject,
-                  color: Theme.of(context).colorScheme.error,
-                  onPressed: () => _decide(context, ref, event, false, eventLine(l10n, event, names, targets, currency)),
-                  icon: const Icon(Icons.close),
-                ),
-                FilledButton.icon(
-                  key: ValueKey('pending-decisions-section-event-accept-${event.id}'),
-                  style: FilledButton.styleFrom(
-                    // The desk's compact density is for the desk window; on
-                    // a touch-sized one the button keeps its 48 dp (#4036).
-                    visualDensity:
-                        WindowClass.of(context).atLeast(WindowClass.expanded)
-                        ? VisualDensity.compact
-                        : VisualDensity.standard,
-                    minimumSize: Size(
-                      64,
-                      WindowClass.of(context).atLeast(WindowClass.expanded)
-                          ? 0
-                          : kMinInteractiveDimension,
-                    ),
-                    backgroundColor: AppStatusColors.successOf(
-                      Theme.of(context).brightness,
-                    ),
-                    foregroundColor:
-                        AppStatusColors.onSuccessOf(
-                      Theme.of(context).brightness,
-                    ),
-                  ),
-                  onPressed: () => _decide(context, ref, event, true, eventLine(l10n, event, names, targets, currency)),
-                  icon: const Icon(Icons.check, size: 18),
-                  label: Text(l10n.eventAccept),
-                ),
+                ..._answers(context, event, eventLine(l10n, event, names, targets, currency)),
               ],
             ),
           ),
