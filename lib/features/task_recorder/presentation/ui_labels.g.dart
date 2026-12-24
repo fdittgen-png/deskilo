@@ -37,6 +37,8 @@ final Map<String, _Getter> _getters = {
 };
 
 Map<String, _Getter> _part0() => {
+  'absenceExtend': (l) => l.absenceExtend,
+  'absenceWithdrawLead': (l) => l.absenceWithdrawLead,
   'accessoriesInactive': (l) => l.accessoriesInactive,
   'accountImputationHintTheirs': (l) => l.accountImputationHintTheirs,
   'accountingExportProfileCostCentreInvalid': (l) => l.accountingExportProfileCostCentreInvalid,
@@ -621,6 +623,8 @@ Map<String, _Getter> _part0() => {
 
 Map<String, _Getter> _part1() => {
   'a11yIncrease': (l) => l.a11yIncrease,
+  'absenceAsk': (l) => l.absenceAsk,
+  'absenceKindLeave': (l) => l.absenceKindLeave,
   'accessoriesEdit': (l) => l.accessoriesEdit,
   'accessoriesNew': (l) => l.accessoriesNew,
   'accountingJournalSales': (l) => l.accountingJournalSales,
@@ -1254,6 +1258,7 @@ Map<String, _Getter> _part1() => {
 
 Map<String, _Getter> _part2() => {
   'a11yZoomOut': (l) => l.a11yZoomOut,
+  'absenceAway': (l) => l.absenceAway,
   'accountActivityEmpty': (l) => l.accountActivityEmpty,
   'accountingExportProfileAdd': (l) => l.accountingExportProfileAdd,
   'accountingStatusVatToFile': (l) => l.accountingStatusVatToFile,
@@ -1833,6 +1838,7 @@ Map<String, _Getter> _part2() => {
 };
 
 Map<String, _Getter> _part3() => {
+  'absenceBack': (l) => l.absenceBack,
   'accessLogTitle': (l) => l.accessLogTitle,
   'accountPaymentPreference': (l) => l.accountPaymentPreference,
   'accountingExportDevelopment': (l) => l.accountingExportDevelopment,
@@ -2417,6 +2423,8 @@ Map<String, _Getter> _part3() => {
 
 Map<String, _Getter> _part4() => {
   'a11ySeatBlocked': (l) => l.a11ySeatBlocked,
+  'absenceOtherTeacher': (l) => l.absenceOtherTeacher,
+  'absenceWeek': (l) => l.absenceWeek,
   'accountingJournalDuplicate': (l) => l.accountingJournalDuplicate,
   'accountingJournalsRenumber': (l) => l.accountingJournalsRenumber,
   'acctRedeliver': (l) => l.acctRedeliver,
@@ -3016,6 +3024,7 @@ Map<String, _Getter> _part4() => {
 
 Map<String, _Getter> _part5() => {
   'a11yDecrease': (l) => l.a11yDecrease,
+  'absenceSessions': (l) => l.absenceSessions,
   'accessNobodyElse': (l) => l.accessNobodyElse,
   'accountingExportProfilesEmpty': (l) => l.accountingExportProfilesEmpty,
   'accountingExportsFingerprint': (l) => l.accountingExportsFingerprint,
@@ -3592,6 +3601,12 @@ Map<String, _Getter> _part5() => {
 };
 
 Map<String, _Getter> _part6() => {
+  'absenceDayMissing': (l) => l.absenceDayMissing,
+  'absenceDecideFirst': (l) => l.absenceDecideFirst,
+  'absenceExtendLead': (l) => l.absenceExtendLead,
+  'absenceExtendOpenLead': (l) => l.absenceExtendOpenLead,
+  'absenceLost': (l) => l.absenceLost,
+  'absenceOpenTitle': (l) => l.absenceOpenTitle,
   'accessRuleReservations': (l) => l.accessRuleReservations,
   'accountInvoiceIssued': (l) => l.accountInvoiceIssued,
   'accountUsageCorrected': (l) => l.accountUsageCorrected,
@@ -4149,6 +4164,7 @@ Map<String, _Getter> _part7() => {
   'a11yRecentre': (l) => l.a11yRecentre,
   'a11ySeatMine': (l) => l.a11ySeatMine,
   'aboutAttribution': (l) => l.aboutAttribution,
+  'absencePartAfternoon': (l) => l.absencePartAfternoon,
   'accessKindNegotiations': (l) => l.accessKindNegotiations,
   'accountNet': (l) => l.accountNet,
   'accountPaymentAsk': (l) => l.accountPaymentAsk,
@@ -4724,6 +4740,8 @@ Map<String, _Getter> _part7() => {
 };
 
 Map<String, _Getter> _part8() => {
+  'absenceAsked': (l) => l.absenceAsked,
+  'absenceKindOther': (l) => l.absenceKindOther,
   'accountInvoiceVoided': (l) => l.accountInvoiceVoided,
   'acctConnRevocationUnconfirmed': (l) => l.acctConnRevocationUnconfirmed,
   'acctDeliverySent': (l) => l.acctDeliverySent,
@@ -5357,6 +5375,7 @@ Map<String, _Getter> _part8() => {
 
 Map<String, _Getter> _part9() => {
   'aboutSupportTitle': (l) => l.aboutSupportTitle,
+  'absenceExtended': (l) => l.absenceExtended,
   'accountCardTitleTheirs': (l) => l.accountCardTitleTheirs,
   'accountingExportContextNotReady': (l) => l.accountingExportContextNotReady,
   'accountingExportsAgain': (l) => l.accountingExportsAgain,
@@ -5956,6 +5975,9 @@ Map<String, _Getter> _part9() => {
 };
 
 Map<String, _Getter> _part10() => {
+  'absenceNone': (l) => l.absenceNone,
+  'absenceUntilDay': (l) => l.absenceUntilDay,
+  'absenceWithdraw': (l) => l.absenceWithdraw,
   'accessKindProfile': (l) => l.accessKindProfile,
   'accountingJournalCode': (l) => l.accountingJournalCode,
   'acctDeliverFailed': (l) => l.acctDeliverFailed,
@@ -6568,6 +6590,10 @@ Map<String, _Getter> _part10() => {
 
 Map<String, _Getter> _part11() => {
   'aboutOpenSource': (l) => l.aboutOpenSource,
+  'absenceMine': (l) => l.absenceMine,
+  'absenceSessionsNone': (l) => l.absenceSessionsNone,
+  'absenceStateRequested': (l) => l.absenceStateRequested,
+  'absenceStateWithdrawn': (l) => l.absenceStateWithdrawn,
   'accountingExportProfileEditTitle': (l) => l.accountingExportProfileEditTitle,
   'acctConnRefresh': (l) => l.acctConnRefresh,
   'acctConnSignInOpened': (l) => l.acctConnSignInOpened,
@@ -7139,6 +7165,7 @@ Map<String, _Getter> _part11() => {
 };
 
 Map<String, _Getter> _part12() => {
+  'absencePlanner': (l) => l.absencePlanner,
   'accessRuleEvents': (l) => l.accessRuleEvents,
   'accountCardTitle': (l) => l.accountCardTitle,
   'accountRefundDue': (l) => l.accountRefundDue,
@@ -7751,6 +7778,9 @@ Map<String, _Getter> _part12() => {
 
 Map<String, _Getter> _part13() => {
   'aboutSupportBody': (l) => l.aboutSupportBody,
+  'absencePartDay': (l) => l.absencePartDay,
+  'absenceStateInForce': (l) => l.absenceStateInForce,
+  'absenceStateUnanswered': (l) => l.absenceStateUnanswered,
   'accessRuleMessages': (l) => l.accessRuleMessages,
   'accessoriesNoSupplement': (l) => l.accessoriesNoSupplement,
   'accountActivityTitle': (l) => l.accountActivityTitle,
@@ -8344,6 +8374,7 @@ Map<String, _Getter> _part13() => {
 };
 
 Map<String, _Getter> _part14() => {
+  'absenceKindMissing': (l) => l.absenceKindMissing,
   'accessoriesName': (l) => l.accessoriesName,
   'accountingExportsBy': (l) => l.accountingExportsBy,
   'accountingJournalsTitle': (l) => l.accountingJournalsTitle,
@@ -8944,6 +8975,7 @@ Map<String, _Getter> _part14() => {
 };
 
 Map<String, _Getter> _part15() => {
+  'absenceBackDone': (l) => l.absenceBackDone,
   'accessoriesActive': (l) => l.accessoriesActive,
   'accessoriesNameRequired': (l) => l.accessoriesNameRequired,
   'accountActivityScope': (l) => l.accountActivityScope,
@@ -9521,6 +9553,9 @@ Map<String, _Getter> _part15() => {
 Map<String, _Getter> _part16() => {
   'a11ySeatOccupied': (l) => l.a11ySeatOccupied,
   'a11ySeatReserved': (l) => l.a11ySeatReserved,
+  'absenceKindLabel': (l) => l.absenceKindLabel,
+  'absenceReassign': (l) => l.absenceReassign,
+  'absenceReportSend': (l) => l.absenceReportSend,
   'accessLogEmpty': (l) => l.accessLogEmpty,
   'accountInvoiceRegrouped': (l) => l.accountInvoiceRegrouped,
   'accountingStatusLastExport': (l) => l.accountingStatusLastExport,
@@ -10666,6 +10701,9 @@ Map<String, _Getter> _part17() => {
 Map<String, _Getter> _part18() => {
   'a11yClearDate': (l) => l.a11yClearDate,
   'a11ySeatFree': (l) => l.a11ySeatFree,
+  'absenceOpenNone': (l) => l.absenceOpenNone,
+  'absenceReport': (l) => l.absenceReport,
+  'absenceStateApproved': (l) => l.absenceStateApproved,
   'accessoriesSupplement': (l) => l.accessoriesSupplement,
   'accountingExportProfilesTitle': (l) => l.accountingExportProfilesTitle,
   'accountingJournalCharacter': (l) => l.accountingJournalCharacter,
@@ -11249,6 +11287,10 @@ Map<String, _Getter> _part18() => {
 };
 
 Map<String, _Getter> _part19() => {
+  'absenceNoTeacher': (l) => l.absenceNoTeacher,
+  'absencePeople': (l) => l.absencePeople,
+  'absenceReported': (l) => l.absenceReported,
+  'absenceStateEnded': (l) => l.absenceStateEnded,
   'accountPaymentConfirmed': (l) => l.accountPaymentConfirmed,
   'accountingExportProfileRetiredSection': (l) => l.accountingExportProfileRetiredSection,
   'accountingExportsTitle': (l) => l.accountingExportsTitle,
@@ -11843,6 +11885,8 @@ Map<String, _Getter> _part19() => {
 };
 
 Map<String, _Getter> _part20() => {
+  'absenceKindSick': (l) => l.absenceKindSick,
+  'absenceWithdrawn': (l) => l.absenceWithdrawn,
   'accessRuleReminders': (l) => l.accessRuleReminders,
   'accountingJournalsDeliveries': (l) => l.accountingJournalsDeliveries,
   'accountingStatusDue': (l) => l.accountingStatusDue,
@@ -12445,6 +12489,7 @@ Map<String, _Getter> _part20() => {
 };
 
 Map<String, _Getter> _part21() => {
+  'absenceBackLead': (l) => l.absenceBackLead,
   'accountingExportProfileAccountLengthInvalid': (l) => l.accountingExportProfileAccountLengthInvalid,
   'accountingJournalPurchases': (l) => l.accountingJournalPurchases,
   'acctConnReplaceToken': (l) => l.acctConnReplaceToken,
@@ -13017,6 +13062,8 @@ Map<String, _Getter> _part22() => {
   'aboutOpenSourceDesc': (l) => l.aboutOpenSourceDesc,
   'aboutPrivacy': (l) => l.aboutPrivacy,
   'aboutReportBug': (l) => l.aboutReportBug,
+  'absenceKindHelper': (l) => l.absenceKindHelper,
+  'absenceSend': (l) => l.absenceSend,
   'accessoriesEmpty': (l) => l.accessoriesEmpty,
   'accountingExportProfileAccountBaseInvalid': (l) => l.accountingExportProfileAccountBaseInvalid,
   'accountingExportProfileTaken': (l) => l.accountingExportProfileTaken,
@@ -13598,6 +13645,9 @@ Map<String, _Getter> _part22() => {
 
 Map<String, _Getter> _part23() => {
   'aboutAttributionNote': (l) => l.aboutAttributionNote,
+  'absencePartMorning': (l) => l.absencePartMorning,
+  'absenceSessionsLead': (l) => l.absenceSessionsLead,
+  'absenceStateDeclined': (l) => l.absenceStateDeclined,
   'accountingSignInFailed': (l) => l.accountingSignInFailed,
   'accountingSourceRefused': (l) => l.accountingSourceRefused,
   'acctEntraEnvironment': (l) => l.acctEntraEnvironment,

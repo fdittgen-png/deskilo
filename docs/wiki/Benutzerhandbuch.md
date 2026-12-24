@@ -416,6 +416,25 @@ Auf einem großen Bildschirm (ein Tablet quer oder ein Computer) stehen die Unte
 
 **Siehe auch:** [Ihre Spaces ordnen](#ihre-spaces-ordnen)
 
+<!-- anchor: user.sessions.absences -->
+### Abwesenheit
+
+**Zielgruppe:** Mitglied
+
+**Schritte**
+
+1. Öffnen Sie in **Ich** den **Kalender** und tippen Sie oben auf **Abwesenheit**. Wer Kurse gibt, findet dasselbe in der Woche der Anwesenheitsseite.
+2. Tippen Sie auf **Abwesenheit anfragen**, wählen Sie die Tage oder den Vormittag oder Nachmittag eines Tages und einen Grund. Senden Sie die Anfrage.
+3. Wenn Sie jetzt nicht kommen können, tippen Sie auf **Melden, dass ich ab jetzt fehle**. Das gilt sofort und hat kein Ende, bis Sie auf **Ich bin zurück** tippen.
+4. Lesen Sie, wo jede Anfrage steht. **Länger wegbleiben** fragt weitere Tage an, **Zurückziehen** nimmt zurück, was noch nicht begonnen hat.
+
+**Gut zu wissen**
+
+- Eine Anfrage, die niemand beantwortet hat, ist nicht genehmigt. Die Seite sagt das.
+- Den Grund lesen nur Sie und wer entscheidet. Alle anderen, die planen, sehen das Wort „abwesend“.
+- Eine Abwesenheit ändert von selbst keinen Kurs. Wer plant, findet die Termine ohne Lehrkraft unter **Was Sie erledigen müssen** und öffnet dort die Liste.
+- Wer entscheidet, wird bei den Freigaben unter **Abwesenheit eines Mitglieds** festgelegt.
+
 <!-- anchor: user.sessions.my-fees -->
 ### Meine Honorare
 

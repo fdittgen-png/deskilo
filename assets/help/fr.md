@@ -399,6 +399,24 @@ Sur un grand écran (une tablette à l'horizontale ou un ordinateur), les entrep
 
 **Voir aussi :** [Mettre de l'ordre dans vos espaces](help:user.me.organise)
 
+### Absences
+
+**Public:** Membre
+
+**Étapes**
+
+1. Dans **Moi**, ouvrez le **Calendrier** et touchez **Absences** en haut. Qui donne des cours trouve la même chose dans la semaine de la page des présences.
+2. Touchez **Demander une absence**, choisissez les jours, ou le matin ou l’après-midi d’un jour, et un motif. Envoyez.
+3. Si vous ne pouvez pas venir, touchez **Signaler que je suis absent**. Cela vaut aussitôt, sans fin, jusqu’à ce que vous touchiez **Je suis de retour**.
+4. Lisez où en est chaque demande. **Prolonger l’absence** demande d’autres jours, **Retirer** reprend ce qui n’a pas commencé.
+
+**Bon à savoir**
+
+- Une demande sans réponse n’est pas approuvée. La page le dit.
+- Seuls vous et la personne qui décide lisez le motif. Les autres personnes qui planifient voient le mot « absent ».
+- Une absence ne change aucun cours d’elle-même. Qui planifie trouve les séances sans professeur dans ce qui l’attend et ouvre la liste de là.
+- Qui décide se règle dans les validations, sous **Absence d’un membre**.
+
 ### Mes honoraires
 
 **Public:** Membre

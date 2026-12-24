@@ -1,3 +1,6 @@
+signed-out on  /absences/:absenceId -> /auth
+signed-out on  /absences/mine -> /auth
+signed-out on  /absences/sessions -> /auth
 signed-out on  /accessories -> /auth
 signed-out on  /account-activity -> /auth
 signed-out on  /account-activity/history -> /auth
@@ -227,6 +230,9 @@ signed-out on  /vat-declarations/:id -> /auth
 signed-out on  /workspace-code -> /auth
 signed-out on  /workspace-overview -> /auth
 signed-out on  /workspace-settings -> /auth
+signed-out off /absences/:absenceId -> /auth
+signed-out off /absences/mine -> /auth
+signed-out off /absences/sessions -> /auth
 signed-out off /accessories -> /auth
 signed-out off /account-activity -> /auth
 signed-out off /account-activity/history -> /auth
@@ -456,6 +462,9 @@ signed-out off /vat-declarations/:id -> /auth
 signed-out off /workspace-code -> /auth
 signed-out off /workspace-overview -> /auth
 signed-out off /workspace-settings -> /auth
+no-space on  /absences/:absenceId -> /me
+no-space on  /absences/mine -> /me
+no-space on  /absences/sessions -> /me
 no-space on  /accessories -> /me
 no-space on  /account-activity -> (open)
 no-space on  /account-activity/history -> (open)
@@ -685,6 +694,9 @@ no-space on  /vat-declarations/:id -> /me
 no-space on  /workspace-code -> /me
 no-space on  /workspace-overview -> /me
 no-space on  /workspace-settings -> /me
+no-space off /absences/:absenceId -> /me
+no-space off /absences/mine -> /me
+no-space off /absences/sessions -> /me
 no-space off /accessories -> /me
 no-space off /account-activity -> (open)
 no-space off /account-activity/history -> (open)
@@ -914,6 +926,9 @@ no-space off /vat-declarations/:id -> /me
 no-space off /workspace-code -> /me
 no-space off /workspace-overview -> /me
 no-space off /workspace-settings -> /me
+member on  /absences/:absenceId -> /reserve
+member on  /absences/mine -> /reserve
+member on  /absences/sessions -> /reserve
 member on  /accessories -> /reserve
 member on  /account-activity -> (open)
 member on  /account-activity/history -> (open)
@@ -1143,6 +1158,9 @@ member on  /vat-declarations/:id -> /reserve
 member on  /workspace-code -> /reserve
 member on  /workspace-overview -> /reserve
 member on  /workspace-settings -> /reserve
+member off /absences/:absenceId -> /messages
+member off /absences/mine -> /messages
+member off /absences/sessions -> /messages
 member off /accessories -> /messages
 member off /account-activity -> (open)
 member off /account-activity/history -> (open)
@@ -1372,6 +1390,9 @@ member off /vat-declarations/:id -> /messages
 member off /workspace-code -> /messages
 member off /workspace-overview -> /messages
 member off /workspace-settings -> /messages
+admin on  /absences/:absenceId -> /calendar
+admin on  /absences/mine -> /calendar
+admin on  /absences/sessions -> /calendar
 admin on  /accessories -> /calendar
 admin on  /account-activity -> (open)
 admin on  /account-activity/history -> (open)
@@ -1602,6 +1623,9 @@ admin on  /workspace-code -> /calendar
 admin on  /workspace-overview -> /calendar
 admin on  /workspace-settings -> /calendar
 admin on  /money/cash @desk -> /money
+admin off /absences/:absenceId -> /messages
+admin off /absences/mine -> /messages
+admin off /absences/sessions -> /messages
 admin off /accessories -> /messages
 admin off /account-activity -> (open)
 admin off /account-activity/history -> (open)
@@ -1831,6 +1855,9 @@ admin off /vat-declarations/:id -> /messages
 admin off /workspace-code -> /messages
 admin off /workspace-overview -> /messages
 admin off /workspace-settings -> /messages
+owner on  /absences/:absenceId -> /calendar
+owner on  /absences/mine -> /calendar
+owner on  /absences/sessions -> /calendar
 owner on  /accessories -> /calendar
 owner on  /account-activity -> (open)
 owner on  /account-activity/history -> (open)
@@ -2061,6 +2088,9 @@ owner on  /workspace-code -> (open)
 owner on  /workspace-overview -> /calendar
 owner on  /workspace-settings -> (open)
 owner on  /money/cash @desk -> /money
+owner off /absences/:absenceId -> /messages
+owner off /absences/mine -> /messages
+owner off /absences/sessions -> /messages
 owner off /accessories -> /messages
 owner off /account-activity -> (open)
 owner off /account-activity/history -> (open)

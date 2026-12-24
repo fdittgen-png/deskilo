@@ -422,6 +422,15 @@ class DemoSessionRoster extends InMemorySessionRoster {
     return super.sessions;
   }
 
+  /// The reader's own class, or an appointment they give: that has no roster, and they ask for a substitute all the same.
+  @override
+  SessionRoster? ownSession(String sessionId) => super.ownSession(sessionId) ?? switch (book.sessionOf(sessionId)) {
+    final s? when s.appointment && s.practitionerId == practitionerId && book.isOffered(sessionId) => SessionRoster(
+        sessionId: s.id, startsAt: s.startsAt, endsAt: s.endsAt, state: RosterSessionState.scheduled,
+        service: s.serviceName, practitioner: '', room: s.roomName, capacity: s.capacity, places: const []),
+    _ => null,
+  };
+
   @override
   Future<List<RosterDaySession>> day(
     String workspaceId, {

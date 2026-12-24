@@ -78,6 +78,221 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String absenceAlsoAsked(String day) {
+    return 'Zusätzlich angefragt, bis $day: noch nicht beantwortet';
+  }
+
+  @override
+  String get absenceAsk => 'Abwesenheit anfragen';
+
+  @override
+  String absenceAskLead(String business) {
+    return '$business entscheidet. Bis zur Antwort ändert sich nichts.';
+  }
+
+  @override
+  String get absenceAsked =>
+      'Ihre Anfrage wurde gesendet. Sie wartet auf eine Antwort.';
+
+  @override
+  String absenceAt(String business) {
+    return 'Ihre Abwesenheit bei $business';
+  }
+
+  @override
+  String get absenceAway => 'abwesend';
+
+  @override
+  String get absenceBack => 'Ich bin zurück';
+
+  @override
+  String get absenceBackDone =>
+      'Willkommen zurück. Die Abwesenheit ist beendet.';
+
+  @override
+  String get absenceBackLead =>
+      'Die Abwesenheit endet jetzt. Kurse, die jemand übernommen hat, bleiben dort.';
+
+  @override
+  String absenceBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Personen gebucht',
+      one: '1 Person gebucht',
+      zero: 'Niemand gebucht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceDayMissing =>
+      'Wählen Sie einen Tag, der nicht vor dem ersten liegt.';
+
+  @override
+  String get absenceDecideFirst => 'Betroffene Termine ansehen';
+
+  @override
+  String get absenceExtend => 'Länger wegbleiben';
+
+  @override
+  String get absenceExtendLead =>
+      'Das genehmigte Ende bleibt, bis es eine Antwort gibt.';
+
+  @override
+  String get absenceExtendOpenLead =>
+      'Ihre Abwesenheit hat noch kein Ende. Sagen Sie, wann wieder nachgesehen wird.';
+
+  @override
+  String get absenceExtended => 'Es ist gespeichert.';
+
+  @override
+  String get absenceKindHelper => 'Nur Sie und wer entscheidet lesen ihn.';
+
+  @override
+  String get absenceKindLabel => 'Grund';
+
+  @override
+  String get absenceKindLeave => 'Urlaub';
+
+  @override
+  String get absenceKindMissing => 'Wählen Sie einen Grund.';
+
+  @override
+  String get absenceKindOther => 'Anderes';
+
+  @override
+  String get absenceKindSick => 'Krank';
+
+  @override
+  String get absenceLost =>
+      'Es kam keine Antwort. Senden Sie erneut: Es wird nie doppelt gespeichert.';
+
+  @override
+  String get absenceMine => 'Abwesenheit';
+
+  @override
+  String get absenceNoTeacher => 'Niemand ist mehr da, der unterrichtet.';
+
+  @override
+  String get absenceNone => 'Sie haben keine Abwesenheit angefragt.';
+
+  @override
+  String get absenceOpenNone => 'Jeder Termin hat eine Lehrkraft.';
+
+  @override
+  String get absenceOpenTitle => 'Termine ohne Lehrkraft';
+
+  @override
+  String get absenceOtherTeacher => 'Eine andere Lehrkraft ist da.';
+
+  @override
+  String get absencePartAfternoon => 'Nachmittag';
+
+  @override
+  String get absencePartDay => 'Ganzer Tag';
+
+  @override
+  String get absencePartMorning => 'Vormittag';
+
+  @override
+  String get absencePeople => 'Gebuchte Personen';
+
+  @override
+  String absencePersonAway(String person) {
+    return '$person · abwesend';
+  }
+
+  @override
+  String get absencePlanner => 'Ersetzen, verschieben oder absagen';
+
+  @override
+  String absenceReason(String kind) {
+    return 'Grund: $kind';
+  }
+
+  @override
+  String get absenceReassign => 'Jemand anderem geben';
+
+  @override
+  String get absenceReport => 'Melden, dass ich ab jetzt fehle';
+
+  @override
+  String absenceReportLead(String business) {
+    return 'Sie fehlen ab jetzt, bis Sie sich zurückmelden. $business sieht es sofort.';
+  }
+
+  @override
+  String get absenceReportSend => 'Melden';
+
+  @override
+  String get absenceReported => 'Ihre Abwesenheit ist gemeldet.';
+
+  @override
+  String absenceReviewOn(String day) {
+    return 'Nächster Blick am $day';
+  }
+
+  @override
+  String get absenceSend => 'Anfrage senden';
+
+  @override
+  String get absenceSessions => 'Betroffene Termine';
+
+  @override
+  String get absenceSessionsLead =>
+      'Keiner ändert sich von selbst. Entscheiden Sie für jeden.';
+
+  @override
+  String get absenceSessionsNone => 'Kein Termin ist betroffen.';
+
+  @override
+  String absenceSince(String when) {
+    return 'Seit $when';
+  }
+
+  @override
+  String absenceSpoken(String person, String away, String days) {
+    return '$person, $away: $days';
+  }
+
+  @override
+  String get absenceStateApproved => 'Genehmigt';
+
+  @override
+  String get absenceStateDeclined => 'Abgelehnt';
+
+  @override
+  String get absenceStateEnded => 'Beendet';
+
+  @override
+  String get absenceStateInForce => 'Gemeldet, noch ohne Ende';
+
+  @override
+  String get absenceStateRequested => 'Wartet auf eine Antwort';
+
+  @override
+  String get absenceStateUnanswered => 'Nicht beantwortet, gilt also nicht';
+
+  @override
+  String get absenceStateWithdrawn => 'Zurückgezogen';
+
+  @override
+  String get absenceUntilDay => 'Bis';
+
+  @override
+  String get absenceWeek => 'Wer diese Woche fehlt';
+
+  @override
+  String get absenceWithdraw => 'Zurückziehen';
+
+  @override
+  String get absenceWithdrawLead => 'Sie fehlen an diesen Tagen nicht mehr.';
+
+  @override
+  String get absenceWithdrawn => 'Es ist zurückgezogen.';
+
+  @override
   String get accessKindNegotiations => 'Preisverhandlungen';
 
   @override
@@ -2225,6 +2440,17 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$count zur Prüfung zurückgehaltene Abrechnungen ansehen',
       one: '1 zur Prüfung zurückgehaltene Abrechnung ansehen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSessionsWithoutTeacher(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Termine sind nach einer Abwesenheit ohne Lehrkraft',
+      one: '1 Termin ist nach einer Abwesenheit ohne Lehrkraft',
     );
     return '$_temp0';
   }
@@ -21738,6 +21964,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String guideHostOpenRecord(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
+      'absence': 'Öffnen Sie die gemeinte Abwesenheit.',
       'bill': 'Öffnen Sie die gemeinte Rechnung.',
       'booking': 'Öffnen Sie die gemeinte Buchung.',
       'conversation': 'Öffnen Sie die gemeinte Unterhaltung.',
@@ -21869,6 +22096,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String guideRecordKind(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
+      'absence': 'Abwesenheit',
       'bill': 'Rechnung',
       'booking': 'Buchung',
       'conversation': 'Unterhaltung',

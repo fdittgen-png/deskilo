@@ -416,6 +416,25 @@ En una pantalla ancha (una tableta en horizontal o un ordenador), las empresas y
 
 **Véase también:** [Mantener sus espacios en orden](#mantener-sus-espacios-en-orden)
 
+<!-- anchor: user.sessions.absences -->
+### Ausencias
+
+**Público:** Miembro
+
+**Pasos**
+
+1. En **Yo**, abra el **Calendario** y toque **Ausencias** arriba. Quien da clases encuentra lo mismo en la semana de la página de asistencia.
+2. Toque **Pedir una ausencia**, elija los días, o la mañana o la tarde de un día, y un motivo. Envíe la petición.
+3. Si no puede venir ahora, toque **Avisar de que falto desde ahora**. Vale enseguida y no tiene final hasta que toque **He vuelto**.
+4. Lea cómo está cada petición. **Prolongar la ausencia** pide más días, **Retirar** anula lo que no ha empezado.
+
+**Conviene saber**
+
+- Una petición sin respuesta no está aprobada. La página lo dice.
+- Solo usted y quien decide leen el motivo. Las demás personas que planifican ven la palabra «ausente».
+- Una ausencia no cambia ninguna clase por sí sola. Quien planifica encuentra las sesiones sin profesor entre lo que le espera y abre la lista desde ahí.
+- Quién decide se fija en las aprobaciones, en **Ausencia de un miembro**.
+
 <!-- anchor: user.sessions.my-fees -->
 ### Mis honorarios
 
