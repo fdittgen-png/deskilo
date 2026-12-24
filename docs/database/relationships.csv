@@ -331,6 +331,10 @@ defined,public.einvoice_inbox,decided_by,public.members,id,einvoice_inbox_decide
 defined,public.einvoice_inbox,matched_event_id,public.events,id,einvoice_inbox_matched_event_id_fkey,NO ACTION,NO ACTION,true
 defined,public.einvoice_inbox,supplier_id,public.suppliers,id,einvoice_inbox_supplier_id_fkey,NO ACTION,NO ACTION,true
 defined,public.einvoice_inbox,workspace_id,public.workspaces,id,einvoice_inbox_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.employee_bank_revisions,workspace_id,public.workspaces,id,employee_bank_revisions_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.employee_bank_revisions,workspace_id member_id,public.members,workspace_id id,employee_bank_revisions_workspace_id_member_id_fkey,CASCADE,NO ACTION,true
+defined,public.employment_terms,workspace_id,public.workspaces,id,employment_terms_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.employment_terms,workspace_id member_id,public.members,workspace_id id,employment_terms_workspace_id_member_id_fkey,CASCADE,NO ACTION,true
 defined,public.event_decisions,event_id,public.events,id,event_decisions_event_id_fkey,CASCADE,NO ACTION,true
 defined,public.event_decisions,member_id,public.members,id,event_decisions_member_id_fkey,RESTRICT,NO ACTION,true
 defined,public.event_decisions,workspace_id,public.workspaces,id,event_decisions_workspace_id_fkey,CASCADE,NO ACTION,true
