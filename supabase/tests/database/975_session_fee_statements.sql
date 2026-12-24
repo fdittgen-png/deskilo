@@ -393,20 +393,27 @@ create function pg_temp.pia() returns int language sql as $f$
 $f$;
 select ok(pg_temp.pia() > 0 and not exists (select 1 from public.session_fee_lines where practitioner_id = pg_temp.u(303) and (owner_known or member_id is not null)),
           'a statement of a teacher without an account waits for their first one');
--- 7 names themself as Pia's account: what they read then; the link is undone again
+-- person [p_by] names 7 as Pia's account
+create function pg_temp.pia_is_7(p_by int) returns void language plpgsql as $f$
+begin
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(p_by), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  perform set_config('deskilo.role_link', 'on', true);
+  update public.session_practitioners set member_id = pg_temp.u(207) where id = pg_temp.u(303);
+  perform set_config('deskilo.role_link', '', true);
+  perform set_config('request.jwt.claims', '', true);
+end $f$;
+-- 7 names themself: what they read then; the link is undone again
 create function pg_temp.named_by_themself() returns text language plpgsql as $f$
 declare v text;
 begin
-  perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(7), 'role', 'authenticated', 'aal', 'aal2')::text, true);
-  perform set_config('deskilo.role_link', 'on', true);
-  update public.session_practitioners set member_id = pg_temp.u(207) where id = pg_temp.u(303);
+  perform pg_temp.pia_is_7(7);
   v := (select right(member_id::text, 3) from public.session_practitioners where id = pg_temp.u(303)) || ' ' || pg_temp.f(pg_temp.mine(7), 's');
   raise exception 'undone';
 exception when raise_exception then
   return v;
 end $f$;
 select is(pg_temp.named_by_themself(), '207 []', 'an account somebody gives themself reads the statements confirmed from then on');
-update public.session_practitioners set member_id = pg_temp.u(207) where id = pg_temp.u(303);
+select pg_temp.pia_is_7(1);
 select is(jsonb_array_length(pg_temp.mine(7)::jsonb -> 's'), pg_temp.pia(), 'the first account reads what was confirmed before it');
 update public.session_practitioners set member_id = pg_temp.u(208) where id = pg_temp.u(303);
 select is(pg_temp.f(pg_temp.mine(8), 's') || (jsonb_array_length(pg_temp.mine(7)::jsonb -> 's') = pg_temp.pia()), '[]true', 'a second one reads none of it, and the first still does');
