@@ -243,8 +243,12 @@ void main() {
 
     testWidgets('and is refused like the default: it is said that nothing was printed', (tester) async {
       // no font, no document: neither design can be drawn
-      tester.binding.defaultBinaryMessenger.setMockMessageHandler('flutter/assets', (_) async => null);
-      addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMessageHandler('flutter/assets', null));
+      // asked before the test's own source of assets, which stays in place for the tests after this one
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.allMessagesHandler = (channel, handler, message) => channel == 'flutter/assets'
+          ? Future.value()
+          : handler?.call(message) ?? messenger.delegate.send(channel, message);
+      addTearDown(() => messenger.allMessagesHandler = null);
       final dialog = _Dialog();
       final host = await _pump(tester, size, _web(DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20), dialog,
           DemoReceiptPrinter(), more: _designed('<report-layout><body><nosuch/></body></report-layout>')));
