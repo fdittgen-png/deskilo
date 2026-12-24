@@ -29,14 +29,12 @@ final _factsProvider = NotifierProvider<_Facts, GuideReplayFacts?>(_Facts.new);
 GuideReplayFacts _facts({
   String workspace = 'ws-a',
   bool member = true,
-  bool staff = false,
   bool feature = true,
 }) => GuideReplayFacts(
   accountDigest: canaryScope.digest,
   workspaceId: workspace,
   featureOn: feature,
   activeMember: member,
-  actsForReservations: staff,
 );
 
 TaskGuide _bookingGuide() => TaskGuide(
@@ -53,26 +51,18 @@ TaskGuide _bookingGuide() => TaskGuide(
 );
 
 void main() {
-  test('a booking recorded for another member needs the staff right today', () {
+  test('what was asked in one workspace is refused in another', () {
     GuideReplayFacts? facts = _facts();
     final authorizer = DeskiloReplayAuthorizer(() => facts);
-    const other = ReplayRequest(
-      action: RecorderActions.confirmBooking,
-      payload: {'for_whom': 'other_member'},
-    );
+    const booking = ReplayRequest(action: RecorderActions.confirmBooking);
     final scope = authorizer.currentScope()!;
     expect(
-      authorizer.authorizeNow(other, scope).verdict,
-      ReplayVerdict.refused,
-    );
-    facts = _facts(staff: true);
-    expect(
-      authorizer.authorizeNow(other, scope).verdict,
+      authorizer.authorizeNow(booking, scope).verdict,
       ReplayVerdict.allowed,
     );
-    facts = _facts(workspace: 'ws-b', staff: true);
+    facts = _facts(workspace: 'ws-b');
     expect(
-      authorizer.authorizeNow(other, scope).reason,
+      authorizer.authorizeNow(booking, scope).reason,
       ReplayRefusal.scopeChanged,
     );
   });

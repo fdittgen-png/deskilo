@@ -11,8 +11,8 @@ The host supplies an `ActionRegistry`; nothing here knows an application.
 - The writer and sink contracts (`recording_sink.dart`).
 - The versioned catalogue types (`action_catalogue.dart`).
 - The guide model and its state machine (`task_guide.dart`, `guide_run.dart`).
-- `CapturePolicy` and `CataloguePolicy` (`capture_policy.dart`).
-- `ReplayAuthorizer`, `ActionExecutor` and `ReplayCoordinator` (`replay.dart`).
+- The question whether a guide's command may be done now, `ReplayAuthorizer`
+  (`replay.dart`).
 
 Not in the package: the guide codec and compiler (they need the app's
 destination registry), every surface, action, outcome and payload name, and
@@ -44,13 +44,11 @@ A host that binds this package must:
 3. Provide a `ReplayAuthorizer` that answers from the CURRENT account,
    membership, rights, feature and workspace at the moment of the question.
    A recording or a guide is never a permission.
-4. Provide an `ActionExecutor` that runs the existing command (with its own
-   confirmation and its own server-side checks), and reports the actual
-   outcome. An unknown outcome is never repeated.
-5. Keep the fixed replay order of `ReplayCoordinator`: known action and
-   version, current scope, authorize now, confirmation, execute, record the
-   outcome.
-6. Keep the guide codec/compiler (if any) decoding every schema the package
+4. Let the person run the command itself, with its own confirmation and its
+   own server-side checks, and tell the `GuideRun` its actual outcome. The
+   package never runs a command, and an unknown outcome is never taken for a
+   success.
+5. Keep the guide codec/compiler (if any) decoding every schema the package
    still reads.
 
 The neutral host in `example/inspection_checklist.dart` implements all of

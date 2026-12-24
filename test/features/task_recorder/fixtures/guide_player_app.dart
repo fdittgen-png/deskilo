@@ -86,7 +86,6 @@ class FactsNotifier extends Notifier<GuideReplayFacts?> {
         workspaceName: name,
         featureOn: true,
         activeMember: member,
-        actsForReservations: false,
       );
 }
 

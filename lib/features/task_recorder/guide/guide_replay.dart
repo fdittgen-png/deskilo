@@ -18,7 +18,6 @@ class GuideReplayFacts {
     required this.workspaceId,
     required this.featureOn,
     required this.activeMember,
-    required this.actsForReservations,
     this.workspaceName,
   });
 
@@ -37,9 +36,6 @@ class GuideReplayFacts {
   /// I am an active member of that workspace. False only when that is known
   /// not to be so: a membership still loading refuses nobody.
   final bool activeMember;
-
-  /// I act for reservations as staff (book for others).
-  final bool actsForReservations;
 }
 
 class DeskiloReplayAuthorizer implements ReplayAuthorizer {
@@ -72,12 +68,6 @@ class DeskiloReplayAuthorizer implements ReplayAuthorizer {
     // In a workspace a command acts as an active member of it; in Me it
     // acts for the person alone.
     if (f.workspaceId != null && !f.activeMember) {
-      return const ReplayDecision.refused();
-    }
-    // A booking recorded "for another member" needs the staff right today,
-    // whatever the role was when it was recorded.
-    if (request.payload['for_whom'] == 'other_member' &&
-        !f.actsForReservations) {
       return const ReplayDecision.refused();
     }
     return const ReplayDecision.allowed();

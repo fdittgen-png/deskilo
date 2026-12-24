@@ -5,7 +5,6 @@
 // outcomes and payload vocabulary); nothing here knows an application.
 
 export 'action_catalogue.dart';
-export 'capture_policy.dart';
 export 'guide_run.dart';
 export 'recording_edit.dart';
 export 'recording_sink.dart';
