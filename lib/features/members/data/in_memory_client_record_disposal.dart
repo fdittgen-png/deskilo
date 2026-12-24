@@ -16,6 +16,8 @@ import '../domain/client_record_disposal.dart';
 /// The terms a policy has now.
 class DisposalPolicy {
   const DisposalPolicy({
+    this.id = '',
+    this.category = ClientRecordCategory.operational,
     required this.name,
     required this.version,
     required this.effectiveFrom,
@@ -25,6 +27,10 @@ class DisposalPolicy {
     this.retired = false,
   });
 
+  final String id;
+
+  /// The kind of record it keeps.
+  final ClientRecordCategory category;
   final String name;
   final int version;
 
@@ -94,18 +100,6 @@ abstract interface class DisposableRecords {
   void dispose(String workspaceId, String recordId, DisposalAction action);
 }
 
-/// A keeper without any record.
-class NoDisposableRecords implements DisposableRecords {
-  const NoDisposableRecords();
-
-  @override
-  Iterable<DisposableRecord> recordsOf(String workspaceId) => const [];
-
-  @override
-  void dispose(String workspaceId, String recordId, DisposalAction action) =>
-      throw StateError('no such client record');
-}
-
 /// How a record stands on a day: due with its action, cause and day, to review with a reason, or neither.
 typedef _Verdict = ({DueRecord? due, ReviewRecord? review});
 
@@ -117,12 +111,19 @@ class InMemoryClientRecordDisposal implements ClientRecordDisposalRepository {
     required this._now,
     required this._timezoneOf,
     bool Function(String workspaceId)? mayAdminister,
+    this._holds,
   }) : _mayAdminister = mayAdminister ?? ((_) => true);
 
   final DisposableRecords _records;
   final DateTime Function() _now;
   final String? Function(String workspaceId) _timezoneOf;
   final bool Function(String workspaceId) _mayAdminister;
+
+  /// Whether a hold keeps a record, asked of whoever keeps the holds; without them only the record's own word counts.
+  final bool Function(String workspaceId, String recordId)? _holds;
+
+  /// Whether a hold keeps [r] now.
+  bool _held(String workspaceId, DisposableRecord r) => r.held || (_holds?.call(workspaceId, r.recordId) ?? false);
 
   /// request id -> what it asked, what it answered.
   final Map<String, (String, DisposalAnswer)> _requests = {};
@@ -162,7 +163,7 @@ class InMemoryClientRecordDisposal implements ClientRecordDisposalRepository {
       noteRevisions: r.noteRevisions,
       policyName: policy?.name ?? '',
       policyVersion: r.policyVersion,
-      held: r.held,
+      held: _held(workspaceId, r),
     );
     _Verdict due(DisposalAction action, DisposalCause cause, DateTime on) =>
         (due: DueRecord(record: record, action: action, cause: cause, dueOn: on), review: null);
@@ -251,7 +252,7 @@ class InMemoryClientRecordDisposal implements ClientRecordDisposalRepository {
         now.policyVersion != seen.policyVersion) {
       return const DisposalLeftOut(DisposalLeftOutReason.changed);
     }
-    if (now.held) return const DisposalLeftOut(DisposalLeftOutReason.held);
+    if (_held(workspaceId, now)) return const DisposalLeftOut(DisposalLeftOutReason.held);
     final verdict = _judge(workspaceId, now, today);
     final due = verdict.due;
     if (due == null) {

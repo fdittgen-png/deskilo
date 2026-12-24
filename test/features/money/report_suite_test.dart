@@ -25,6 +25,7 @@ import '../../helpers/fake_floor_plan_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
 import '../../helpers/screens/invoices.dart' show pumpInvoices, seededMoney;
+import '../../helpers/screens/report_designer.dart' show pickPreset;
 
 /// Builds the agreement's data model off a floor plan, in English —
 /// the document body itself is rendered by the shared report engine, so
@@ -161,8 +162,7 @@ void main() {
     await tester
         .tap(find.byKey(const ValueKey('invoice-template-doc-agreement')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('invoice-template-reset')));
-    await tester.pump();
+    await pickPreset(tester, 'simple');
     await tester.ensureVisible(
         find.byKey(const ValueKey('invoice-template-save')));
     await tester.tap(find.byKey(const ValueKey('invoice-template-save')));
@@ -243,6 +243,6 @@ void main() {
         findsOneWidget);
     // #496 — the DE fixture workspace resolves the document language to
     // German: the member's self-service agreement is a Finanzvereinbarung.
-    expect(find.textContaining('Finanzvereinbarung'), findsWidgets);
+    expect(find.textContaining(RegExp('finanzvereinbarung', caseSensitive: false)), findsWidgets);
   });
 }

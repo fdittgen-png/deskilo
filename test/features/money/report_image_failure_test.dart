@@ -28,6 +28,33 @@ Matcher failure(ReportImageFailureKind kind) => throwsA(
     isA<ReportImageFailure>().having((e) => e.kind, 'kind', kind));
 
 void main() {
+  group('writeReportImage', () {
+    test('the refusal of the bucket is forbidden and keeps its cause', () async {
+      const refused = StorageException('new row violates row-level security policy',
+          statusCode: '403', error: 'Unauthorized');
+      await expectLater(
+        writeReportImage('logo', () async => throw refused),
+        throwsA(isA<ReportImageFailure>()
+            .having((e) => e.kind, 'kind', ReportImageFailureKind.forbidden)
+            .having((e) => e.name, 'name', 'logo')
+            .having((e) => e.cause, 'cause', refused)),
+      );
+    });
+
+    test('an expired session and a fault of the server stay what they are', () async {
+      for (final failure in const [
+        StorageException('"exp" claim timestamp check failed', statusCode: '403', error: 'Unauthorized'),
+        StorageException('internal', statusCode: '500'),
+      ]) {
+        await expectLater(writeReportImage('logo', () async => throw failure), throwsA(same(failure)));
+      }
+    });
+
+    test('a stored picture answers nothing', () async {
+      await expectLater(writeReportImage('logo', () async {}), completes);
+    });
+  });
+
   group('readReportImage', () {
     test('valid bytes load (png, jpeg, webp)', () async {
       for (final bytes in [_png, _jpeg, _webp]) {

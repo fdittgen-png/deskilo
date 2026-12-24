@@ -5352,6 +5352,21 @@ Hacer anónimo y borrar no se pueden deshacer.
 
 Si la respuesta no llega, la página dice que no conoce el resultado. Preguntar otra vez: es la misma eliminación y nada se hace dos veces.
 
+**Conservar un expediente: la retención**
+
+Una retención impide eliminar expedientes hasta que alguien la levanta. Vale para un expediente o para todos los expedientes de clientes del negocio. La página muestra las vigentes debajo de los expedientes, primero la de todo el negocio: quién la puso, cuándo y por qué, y de un expediente su cliente, su tipo, su día y su estado. Quien administra los expedientes de clientes las ve, las pone y las levanta; no se muestran a nadie más.
+
+- **Poner:** toca **Poner una retención** junto a un expediente, o **Retener todos los expedientes** debajo de la lista, y escribe el motivo. La de todos los expedientes detiene la eliminación para todos los clientes mientras dure, venza lo que venza.
+- **Ver por qué:** toca **Por qué se conserva** junto a un expediente retenido.
+- **Levantar:** toca **Levantar la retención** y escribe el motivo. Levantarla no elimina nada; un expediente vencido que ninguna otra retención conserva se puede elegir después. Si alguien la levantó antes, la página lo dice.
+
+**Asignar una política a un expediente por revisar**
+
+1. Junto al expediente, toca **Asignar una política**. Se muestran las políticas en vigor para expedientes de su tipo, cada una con sus meses y lo que ocurre al final.
+2. Elige una y confirma. Asignarla no elimina nada; desde entonces la política dice cuándo vence el expediente.
+
+Si alguien cambió el expediente entretanto, la página lo dice y lo muestra de nuevo. Si ninguna política encaja, la fija quien puede cambiar los ajustes del negocio en **Políticas de conservación**.
+
 **Conviene saber**
 
 - Nada se elimina solo. Una eliminación empieza siempre con una persona en esta página.
@@ -11199,6 +11214,8 @@ Quiere una carta que se parezca a la suya sin aprender un lenguaje de marcado.
 
 Un documento es una página hecha de **bandas**. La *cabecera* lleva su membrete y el destinatario. El *cuerpo* lleva las líneas. La franja de *continuación* empieza en la segunda página, y el *pie* se repite en cada página con sus condiciones de pago y sus menciones legales. Las edita en **Diseño** y las comprueba en **Vista previa**; **Marcado** muestra las mismas bandas como texto para el día en que lo necesite.
 
+El diseñador se abre con lo que se imprime hoy. Un documento que nadie ha diseñado muestra el diseño estándar, y una línea encima lo dice. Su primer cambio se añade a ese diseño y lo convierte en el suyo; hasta entonces no se guarda nada. Un idioma sin diseño propio muestra del mismo modo el del idioma predeterminado, y una proforma el de la factura. Cuando la carta estándar imprime un documento, su primer cambio sustituye la carta. **Restablecer al modelo por defecto** retira su propio diseño: el documento vuelve al estándar y un idioma, al idioma predeterminado. Solo pregunta si hay un diseño propio que perder, y Deshacer lo recupera.
+
 | Pieza | Qué le da | Elíjala cuando |
 |---|---|---|
 | Ajustes preestablecidos (**Profesional**, **Clásico**, **Sencillo**, **Detallado**, **Carta formal**) | Un diseño terminado para empezar. Los ajustes difieren para facturas, proformas, extractos, acuerdos y recordatorios; los documentos estructurales tienen un único diseño incluido | Siempre: empiece por **Profesional** y cambie poco |
@@ -11209,6 +11226,8 @@ Un documento es una página hecha de **bandas**. La *cabecera* lleva su membrete
 | Intercambio de diseños | Un diseño escrito en un archivo y leído de nuevo | Una persona o una herramienta ajena a la aplicación lo edita |
 
 Dos datos le evitan sorpresas. La norma de la carta imprime el destinatario en la ventana de la derecha para un espacio francés y en la de la izquierda para uno alemán, salvo que usted lo modifique. Y un diseño que no se consigue generar nunca bloquea un documento: entra en su lugar el diseño incorporado. Si era su propio diseño, la aplicación se lo dice; el registro de la pantalla [Desarrollador](app:/developer) indica el motivo y el lugar del diseño.
+
+**Quién puede diseñar.** El propietario y toda persona que tenga el permiso **Diseñar los documentos** en la página [Roles](app:/roles). El permiso incluye las imágenes: quien lo tiene añade imágenes a la biblioteca y las sustituye. **Gestionar la biblioteca de documentos** es otro permiso: se refiere a los enlaces de la biblioteca de documentos y no abre el editor de informes.
 
 > **Atención** El texto de un diseño no es asesoramiento jurídico. El aspecto y la traducción por sí solos no establecen el cumplimiento legal ni satisfacen una obligación de facturación electrónica. Lo que debe decir una factura se decide en [Su identidad legal](help:user.money.legal.identity) y lo confirma su gestor.
 
@@ -11362,6 +11381,8 @@ Una persona técnica le ayuda y hay que editar o comprobar un diseño fuera de l
 **Conviene saber**
 
 - El intercambio de diseños es una función (**Exportar e importar diseños de informe**), entre las funciones de informes de [Funciones](app:/features). Actívela primero.
+- Una maqueta posicionada tiene su propio archivo: **Exportar XML** e **Importar XML**. Sin maqueta propia, un documento entrega su carta estándar como punto de partida. El archivo vuelve exactamente como se escribió, con sus bucles y condiciones. Una maqueta que no se puede leer se rechaza, y la aplicación indica el lugar del error.
+- Un archivo de diseño y un archivo de maqueta indican su idioma. Si no es el idioma en pantalla, la aplicación pregunta una sola vez, abre ese idioma e importa allí el archivo. Un idioma que el editor no ofrece se rechaza. El archivo de diseño contiene también la franja superior de la página 2.
 - La herramienta necesita el código fuente de la aplicación; es para la persona que gestiona su instalación, no para el uso diario.
 
 **Véase también:** [El editor de informes](help:user.money.reports.editor) · [La plantilla PDF de factura](help:user.money.reports.invoice-template)

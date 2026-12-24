@@ -15,6 +15,8 @@ import 'dart:io';
 
 import 'package:deskilo/features/money/domain/configuration_report_bands.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
+import 'package:deskilo/features/money/domain/report_kind.dart';
+import 'package:deskilo/features/money/domain/report_layout_file.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/pdf_text.dart';
@@ -43,6 +45,16 @@ void main() {
         reason: 'compile failed:\n${compiled.stdout}\n${compiled.stderr}');
   });
   tearDownAll(() => _build.deleteSync(recursive: true));
+
+  test('check refuses a text beside the layout of a file, and render accepts it', () async {
+    final file = File('${_build.path}/beside.xml')
+      ..writeAsStringSync('<deskilo-report-layout>Thank you<report-layout><body><text>a</text></body></report-layout>'
+          '</deskilo-report-layout>');
+    final checked = await _run(['check', file.path]);
+    expect(checked.exitCode, 2);
+    expect(checked.stderr, contains('Thank you'));
+    expect((await _run(['render', file.path])).exitCode, 0);
+  });
 
   test('the runner imports no Flutter and no generated l10n', () {
     final src = File('tool/report.dart').readAsStringSync();
@@ -100,6 +112,32 @@ void main() {
     final result = await _run(['check', bad.path]);
     expect(result.exitCode, 1, reason: '${result.stdout}');
     expect(result.stdout, contains('ISSUE'));
+  }, timeout: const Timeout(Duration(minutes: 3)));
+
+  test('check refuses an attribute no element has, render prints the page', () async {
+    final out = Directory.systemTemp.createTempSync('report-cli');
+    final design = File('${out.path}/colour.xml')
+      ..writeAsStringSync(File(_sample).readAsStringSync().replaceFirst('<text ', '<text colour="red" '));
+    final checked = await _run(['check', design.path, '--out', '${out.path}/checked.pdf']);
+    expect(checked.exitCode, 2, reason: '${checked.stdout}');
+    expect(checked.stderr, contains('/text/@colour'));
+    final rendered = await _run(['render', design.path, '--out', '${out.path}/rendered.pdf']);
+    expect(rendered.exitCode, 0, reason: '${rendered.stderr}');
+  }, timeout: const Timeout(Duration(minutes: 3)));
+
+  test('check takes a file as the app exports it', () async {
+    final out = Directory.systemTemp.createTempSync('report-cli');
+    final exported = File('${out.path}/exported.xml')
+      ..writeAsStringSync(buildReportLayoutFile(
+        kind: reportKindById('invoice')!,
+        language: '',
+        workspaceName: 'Atelier',
+        layoutXml: File(_sample).readAsStringSync(),
+        exportedAt: DateTime.utc(2026, 12, 23),
+      ));
+    final result = await _run(['check', exported.path, '--out', '${out.path}/exported.pdf']);
+    expect(result.exitCode, 0, reason: '${result.stdout}\n${result.stderr}');
+    expect(result.stdout, contains('CONFORMS'));
   }, timeout: const Timeout(Duration(minutes: 3)));
 
   // #3981 — ink at 60 mm outside the Letter field, and a sixth address

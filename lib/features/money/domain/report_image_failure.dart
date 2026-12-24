@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-/// #2586 — why a report image could not be read, when the object is not
+/// #2586 — why a report image could not be read, or not be stored, when the object is not
 /// simply absent. `null` from `fetchReportImage` means ONLY "the optional
 /// image is not there"; everything below is a failure that must not render
 /// as a deleted image.
 enum ReportImageFailureKind {
-  /// The server refused the read (401/403): denied or the session expired.
+  /// The server refused: a read (401/403) that is denied or whose session
+  /// expired, or a write without the right to design the documents.
   forbidden,
 
   /// The read did not complete: transport, timeout or a server fault.

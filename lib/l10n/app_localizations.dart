@@ -41021,12 +41021,6 @@ abstract class AppLocalizations {
   /// **'Intro (above the billed-to block)'**
   String get invoiceTemplateIntroLabel;
 
-  /// Invoice report editor (#470)
-  ///
-  /// In en, this message translates to:
-  /// **'Issue an invoice first — the preview renders your newest one.'**
-  String get invoiceTemplateNoPreview;
-
   /// Report UX: presets, quick preview, download (#474)
   ///
   /// In en, this message translates to:
@@ -65171,6 +65165,216 @@ abstract class AppLocalizations {
   /// **'This version of the app cannot tell what would be done. It cannot be chosen here.'**
   String get recordDisposalWillOther;
 
+  /// This hold was already in place. Nothing was added.
+  ///
+  /// In en, this message translates to:
+  /// **'This hold was already in place. Nothing was added.'**
+  String get recordHoldInPlace;
+
+  /// The answer did not come. Send it again: it counts only once.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not come. Send it again: it counts only once.'**
+  String get recordHoldNotReached;
+
+  /// All client records of the business
+  ///
+  /// In en, this message translates to:
+  /// **'All client records of the business'**
+  String get recordHoldOnBusiness;
+
+  /// Something this app does not know yet
+  ///
+  /// In en, this message translates to:
+  /// **'Something this app does not know yet'**
+  String get recordHoldOnOther;
+
+  /// Place a hold
+  ///
+  /// In en, this message translates to:
+  /// **'Place a hold'**
+  String get recordHoldPlace;
+
+  /// Place a hold on all records
+  ///
+  /// In en, this message translates to:
+  /// **'Place a hold on all records'**
+  String get recordHoldPlaceBusiness;
+
+  /// While this hold stands, nothing of any client is disposed of, whatever is due.
+  ///
+  /// In en, this message translates to:
+  /// **'While this hold stands, nothing of any client is disposed of, whatever is due.'**
+  String get recordHoldPlaceBusinessSays;
+
+  /// This record is not disposed of while the hold stands.
+  ///
+  /// In en, this message translates to:
+  /// **'This record is not disposed of while the hold stands.'**
+  String get recordHoldPlaceSays;
+
+  /// Placed by {name} on {day}
+  ///
+  /// In en, this message translates to:
+  /// **'Placed by {name} on {day}'**
+  String recordHoldPlacedBy(String name, String day);
+
+  /// Placed on {day} by somebody whose name is no longer known
+  ///
+  /// In en, this message translates to:
+  /// **'Placed on {day} by somebody whose name is no longer known'**
+  String recordHoldPlacedByNobody(String day);
+
+  /// There is nothing left to hold: the record was disposed of in the meantime.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing left to hold: the record was disposed of in the meantime.'**
+  String get recordHoldRecordGone;
+
+  /// Release the hold
+  ///
+  /// In en, this message translates to:
+  /// **'Release the hold'**
+  String get recordHoldRelease;
+
+  /// The release disposes of nothing. A record that is due and that no hold keeps can then be chosen for disposal.
+  ///
+  /// In en, this message translates to:
+  /// **'The release disposes of nothing. A record that is due and that no hold keeps can then be chosen for disposal.'**
+  String get recordHoldReleaseSays;
+
+  /// This hold was released already.
+  ///
+  /// In en, this message translates to:
+  /// **'This hold was released already.'**
+  String get recordHoldReleased;
+
+  /// Why it is kept
+  ///
+  /// In en, this message translates to:
+  /// **'Why it is kept'**
+  String get recordHoldWhy;
+
+  /// No hold keeps this record any more.
+  ///
+  /// In en, this message translates to:
+  /// **'No hold keeps this record any more.'**
+  String get recordHoldWhyGone;
+
+  /// What keeps this record
+  ///
+  /// In en, this message translates to:
+  /// **'What keeps this record'**
+  String get recordHoldWhyTitle;
+
+  /// A hold keeps a client record from being disposed of until somebody releases it. Whoever administers the client records sees the holds.
+  ///
+  /// In en, this message translates to:
+  /// **'A hold keeps a client record from being disposed of until somebody releases it. Whoever administers the client records sees the holds.'**
+  String get recordHoldsIntro;
+
+  /// Show more holds
+  ///
+  /// In en, this message translates to:
+  /// **'Show more holds'**
+  String get recordHoldsMore;
+
+  /// No hold is in place.
+  ///
+  /// In en, this message translates to:
+  /// **'No hold is in place.'**
+  String get recordHoldsNone;
+
+  /// Holds and the naming of a policy are not offered here: the server of the business has to be updated first.
+  ///
+  /// In en, this message translates to:
+  /// **'Holds and the naming of a policy are not offered here: the server of the business has to be updated first.'**
+  String get recordHoldsOldServer;
+
+  /// Holds in place
+  ///
+  /// In en, this message translates to:
+  /// **'Holds in place'**
+  String get recordHoldsTitle;
+
+  /// Somebody changed this record in the meantime, so no policy was named. The page now shows it as it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody changed this record in the meantime, so no policy was named. The page now shows it as it is.'**
+  String get recordPolicyChanged;
+
+  /// At the end it is made anonymous
+  ///
+  /// In en, this message translates to:
+  /// **'At the end it is made anonymous'**
+  String get recordPolicyEndAnonymise;
+
+  /// At the end it is archived
+  ///
+  /// In en, this message translates to:
+  /// **'At the end it is archived'**
+  String get recordPolicyEndArchive;
+
+  /// At the end it is erased
+  ///
+  /// In en, this message translates to:
+  /// **'At the end it is erased'**
+  String get recordPolicyEndErase;
+
+  /// This record goes with the erased membership of its client: no policy is named for it.
+  ///
+  /// In en, this message translates to:
+  /// **'This record goes with the erased membership of its client: no policy is named for it.'**
+  String get recordPolicyErasing;
+
+  /// How long a policy keeps a record
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, one{Keeps a record for {months} month} other{Keeps a record for {months} months}}'**
+  String recordPolicyMonths(int months);
+
+  /// Name a policy
+  ///
+  /// In en, this message translates to:
+  /// **'Name a policy'**
+  String get recordPolicyName;
+
+  /// Choose a policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a policy.'**
+  String get recordPolicyNeeded;
+
+  /// No policy in force keeps records of this kind.
+  ///
+  /// In en, this message translates to:
+  /// **'No policy in force keeps records of this kind.'**
+  String get recordPolicyNone;
+
+  /// Open the retention policies
+  ///
+  /// In en, this message translates to:
+  /// **'Open the retention policies'**
+  String get recordPolicyNoneOpen;
+
+  /// Whoever may change the settings of the business sets the retention policies.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever may change the settings of the business sets the retention policies.'**
+  String get recordPolicyNoneWho;
+
+  /// This policy no longer keeps records of this kind. Choose another one.
+  ///
+  /// In en, this message translates to:
+  /// **'This policy no longer keeps records of this kind. Choose another one.'**
+  String get recordPolicyRefused;
+
+  /// Naming a policy disposes of nothing. From then on the policy says when the record is due.
+  ///
+  /// In en, this message translates to:
+  /// **'Naming a policy disposes of nothing. From then on the policy says when the record is due.'**
+  String get recordPolicySays;
+
   /// #3627 payments table column: the day the payment was matched to its invoice
   ///
   /// In en, this message translates to:
@@ -68375,6 +68579,12 @@ abstract class AppLocalizations {
   /// **'That file is not a DesKilo report design.'**
   String get reportDesignErrorNotADesign;
 
+  /// Refusal of a file that brings a layout for a document printed from its bands only
+  ///
+  /// In en, this message translates to:
+  /// **'This document is always printed from its bands. A layout cannot be used for it.'**
+  String get reportDesignErrorTakesNoLayout;
+
   /// #864 - import refusal: no such report here
   ///
   /// In en, this message translates to:
@@ -68399,6 +68609,18 @@ abstract class AppLocalizations {
   /// **'Export this design'**
   String get reportDesignExport;
 
+  /// Question before a design file is imported into another language than the one on the screen: {language} is the one the file names
+  ///
+  /// In en, this message translates to:
+  /// **'This file is the design for {language}. Import it there?'**
+  String reportDesignFileLanguageBody(String language);
+
+  /// Second paragraph of the question before a design file is imported into another language, when that language has a design
+  ///
+  /// In en, this message translates to:
+  /// **'The design that stands there is replaced. Undo brings it back.'**
+  String get reportDesignFileLanguageReplaces;
+
   /// #864 - file type in the design import picker
   ///
   /// In en, this message translates to:
@@ -68416,6 +68638,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Design imported. Save to keep it.'**
   String get reportDesignImported;
+
+  /// Report editor, when every band of the open document was emptied
+  ///
+  /// In en, this message translates to:
+  /// **'Every band is empty. The document prints as if it had no design of its own.'**
+  String get reportDesignNoticeEmptied;
+
+  /// Report editor, above a proforma without a design of its own
+  ///
+  /// In en, this message translates to:
+  /// **'The proforma prints the design of the invoice. Your first change makes a design of its own.'**
+  String get reportDesignNoticeInvoice;
+
+  /// Report editor, above a document in a language that has no design of its own
+  ///
+  /// In en, this message translates to:
+  /// **'This language prints the design of the default language. Your first change makes a design for this language.'**
+  String get reportDesignNoticeLanguage;
+
+  /// Report editor, above the bands of a document whose own layout prints it
+  ///
+  /// In en, this message translates to:
+  /// **'The layout of this document prints it. These standard bands print only when the layout cannot be used.'**
+  String get reportDesignNoticeLayout;
+
+  /// Report editor, above a document that the shipped letter layout prints
+  ///
+  /// In en, this message translates to:
+  /// **'The standard letter prints this document. Your first change replaces it by your own design.'**
+  String get reportDesignNoticeLetter;
+
+  /// Report editor, above a document nobody has designed yet
+  ///
+  /// In en, this message translates to:
+  /// **'This is the standard design. Your first change makes it your own.'**
+  String get reportDesignNoticeStandard;
 
   /// Report page designer: the editable-fields mode (#548)
   ///
@@ -69497,6 +69755,24 @@ abstract class AppLocalizations {
   /// **'The workspace\'s address, or the document site\'s'**
   String get reportFieldMeaningWorkspaceAddress;
 
+  /// Button of the question before a file is imported into the language it names
+  ///
+  /// In en, this message translates to:
+  /// **'Import there'**
+  String get reportFileLanguageConfirm;
+
+  /// Refusal of a design or layout file: {language} is the language it names, which the report editor does not have
+  ///
+  /// In en, this message translates to:
+  /// **'This file is for {language}. The report editor does not offer that language.'**
+  String reportFileLanguageNotOffered(String language);
+
+  /// Title of the question before a design or layout file is imported into the language it names, which is not the one on the screen
+  ///
+  /// In en, this message translates to:
+  /// **'Import into another language?'**
+  String get reportFileLanguageTitle;
+
   /// #966 report guide: reportGuideInsertField
   ///
   /// In en, this message translates to:
@@ -69611,6 +69887,12 @@ abstract class AppLocalizations {
   /// **'Upload image'**
   String get reportImageUpload;
 
+  /// Notice when the server refuses to store a picture of the image library of the reports.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture was not stored. That takes the right “{right}”; an owner of the space can grant it in Role management.'**
+  String reportImageUploadForbidden(String right);
+
   /// #3984 the pictures a replacement did not change, by name; each stays as it was stored
   ///
   /// In en, this message translates to:
@@ -69671,11 +69953,83 @@ abstract class AppLocalizations {
   /// **'Bands'**
   String get reportLayoutBands;
 
+  /// Refusal of a layout import: {place} is the path of an attribute that is unknown, missing or wrong
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be read: at \"{place}\" an attribute is unknown, missing or has a wrong value.'**
+  String reportLayoutErrorAttribute(String place);
+
+  /// Refusal of a layout import: {place} is the path of the zone that stands there twice
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be read: \"{place}\" may stand in it only once.'**
+  String reportLayoutErrorDoubled(String place);
+
+  /// Refusal of a layout import: {place} is the path of an element no layout has
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be read: \"{place}\" is not an element of a layout.'**
+  String reportLayoutErrorElement(String place);
+
+  /// Refusal of a layout import: {place} is the placeholder or condition Liquid cannot read
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be read: the placeholder or condition \"{place}\" is not correct.'**
+  String reportLayoutErrorLiquid(String place);
+
+  /// Refusal of a layout import: {place} is the path and the text that stands outside every element
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be read: this text stands outside every element and would not print: \"{place}\".'**
+  String reportLayoutErrorLooseText(String place);
+
+  /// Refusal of a layout import: the XML of the layout stops being XML; {place} is the line
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be read: its XML is not correct near \"{place}\".'**
+  String reportLayoutErrorMalformed(String place);
+
+  /// Refusal of a layout import: the file holds another element than a layout; {place} is its name
+  ///
+  /// In en, this message translates to:
+  /// **'The file does not hold a layout. It begins with \"{place}\".'**
+  String reportLayoutErrorNotALayout(String place);
+
+  /// Refusal of a layout import: {place} is the element that is taller than a page
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be printed: \"{place}\" is taller than a page.'**
+  String reportLayoutErrorTooTall(String place);
+
+  /// Refusal of a layout import: {place} is the attribute with a length that cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be read: \"{place}\" is not a length. Use mm, cm, px, pt or %.'**
+  String reportLayoutErrorUnit(String place);
+
+  /// Refusal of a layout import: the layout is of a version this app does not read; {place} is the version
+  ///
+  /// In en, this message translates to:
+  /// **'The layout cannot be read: version \"{place}\" is not known here. Update DesKilo, then import it again.'**
+  String reportLayoutErrorVersion(String place);
+
   /// Button: export the layout as XML (#875)
   ///
   /// In en, this message translates to:
   /// **'Export XML'**
   String get reportLayoutExport;
+
+  /// Question before a layout file is imported into another language than the one on the screen: {language} is the one the file names
+  ///
+  /// In en, this message translates to:
+  /// **'This file is the layout for {language}. Import it there?'**
+  String reportLayoutFileLanguageBody(String language);
+
+  /// Second paragraph of the question before a layout file is imported into another language, when that language has a layout
+  ///
+  /// In en, this message translates to:
+  /// **'The layout that stands there is replaced. Undo brings it back.'**
+  String get reportLayoutFileLanguageReplaces;
 
   /// File-picker type label for layout files (#875)
   ///
@@ -69695,17 +70049,41 @@ abstract class AppLocalizations {
   /// **'Layout imported. Save to keep it.'**
   String get reportLayoutImported;
 
-  /// Button: open the page-true preview of the layout (#875)
+  /// Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed
   ///
   /// In en, this message translates to:
-  /// **'Page preview'**
-  String get reportLayoutPreview;
+  /// **'This language has no layout of its own: the layout of the default language is printed.'**
+  String get reportLayoutInherited;
 
   /// Button: remove the layout so the bands print again (#875)
   ///
   /// In en, this message translates to:
   /// **'Remove layout (use bands)'**
   String get reportLayoutRemove;
+
+  /// Question before a layout is removed: what happens then
+  ///
+  /// In en, this message translates to:
+  /// **'This document is then printed without this layout. Undo brings it back.'**
+  String get reportLayoutRemoveBody;
+
+  /// Button of the question before a layout is removed
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get reportLayoutRemoveConfirm;
+
+  /// Title of the question before a layout is removed
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the layout?'**
+  String get reportLayoutRemoveTitle;
+
+  /// Question before an imported layout replaces the one that stands there
+  ///
+  /// In en, this message translates to:
+  /// **'The layout of this document is replaced. Undo brings it back.'**
+  String get reportLayoutReplaceBody;
 
   /// Explains export/edit/check/import and that a layout wins over the bands (#875)
   ///

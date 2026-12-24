@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The Demo's client records, in the practice: a client of its practitioner with a record, a sensitive one, a consent
-// given and one withdrawn, and who read them. Kept in memory under the server's rules for as long as the Demo is open,
+// given and one withdrawn, and who read them; three more clients with a record that is due, one that a hold keeps and one
+// without a policy, for the disposal and the holds. Kept in memory under the server's rules for as long as the Demo is open,
 // so that what one person of the cast opens stands in the list another one reads.
 import 'dart:async';
 
@@ -24,8 +25,12 @@ import '../feature_sheets_wiring.dart' show clientRecordRightsHeld;
 @visibleForTesting
 const demoRecordClient = 'practice-member-1';
 
-/// The policy the seeded records are kept under.
-const _policy = 'practice-client-record-policy';
+/// The clients of the disposal: one whose record is due, one whose record a hold keeps, one whose record has no policy.
+@visibleForTesting
+const demoDueClient = 'practice-member-2', demoHeldClient = 'practice-member-3', demoReviewClient = 'practice-member-4';
+
+/// The policies of the practice for its ordinary and its sensitive records, by their ids.
+const demoPolicyOfRecords = 'practice-client-record-policy', demoPolicyOfSensitive = 'practice-sensitive-record-policy';
 
 /// The client records of the Demo in place of the server's: whoever looks at the Demo acts as that member, with the
 /// rights they hold at that moment. It lives as long as the Demo does.
@@ -55,15 +60,17 @@ final Override clientRecordsFromDemo = clientRecordRepositoryProvider.overrideWi
   return store;
 });
 
-/// Writes the practitioner's records of one client, each act [at] so many days ago. The store acts at once, before its
+/// Writes the practitioner's records, each act [at] so many days ago. The store acts at once, before its
 /// answers are waited for, so the seed is whole when this returns.
 void _seed(InMemoryClientRecords store, {required void Function(int days) at}) {
   const space = demoPracticeSpaceId;
-  void create(String id, String purpose, ClientRecordCategory category) => unawaited(store.create(space,
-      memberId: demoRecordClient,
+  void create(String id, String purpose, ClientRecordCategory category,
+          {String client = demoRecordClient, String? policy = demoPolicyOfRecords}) =>
+      unawaited(store.create(space,
+      memberId: client,
       purpose: purpose,
       category: category,
-      policyId: _policy,
+      policyId: policy,
       requestId: 'demo-record-$id'));
   void note(int record, String id, String body, ClientRecordCategory category, {int over = 0}) =>
       unawaited(store.writeNote(
@@ -89,10 +96,19 @@ void _seed(InMemoryClientRecords store, {required void Function(int days) at}) {
   consent('Newsletter', ConsentDecision.given);
   at(33);
   note(0, 'papers', 'Wants the papers by post.', ClientRecordCategory.operational, over: 1);
-  create('1', 'Personal arrangements', ClientRecordCategory.sensitive);
+  create('1', 'Personal arrangements', ClientRecordCategory.sensitive, policy: demoPolicyOfSensitive);
   note(1, 'calls', 'Would rather not be called at work.', ClientRecordCategory.sensitive);
   at(12);
   consent('Newsletter', ConsentDecision.withdrawn, over: 1);
   unawaited(store.recordsOf(space, demoRecordClient));
   unawaited(store.read(space, '$space-client-record-0'));
+  // more than the 24 months of the policy ago, on whatever day the Demo is opened
+  at(800);
+  create('2', 'First advice', ClientRecordCategory.operational, client: demoDueClient);
+  note(2, 'first', 'Asked how to begin.', ClientRecordCategory.operational);
+  at(790);
+  create('3', 'Advice on moving', ClientRecordCategory.operational, client: demoHeldClient);
+  note(3, 'moving', 'Moves in spring.', ClientRecordCategory.operational);
+  at(20);
+  create('4', 'New enquiry', ClientRecordCategory.operational, client: demoReviewClient, policy: null);
 }

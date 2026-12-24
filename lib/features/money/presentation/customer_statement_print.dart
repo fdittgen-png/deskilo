@@ -24,7 +24,6 @@ import '../providers/money_workspace_seam.dart';
 import 'invoice_documents.dart';
 import 'report_actions.dart';
 import 'report_facts_of.dart';
-import 'report_layout_actions.dart';
 
 /// Prints a customer's statement of account.
 class CustomerStatementPrint {
@@ -93,38 +92,24 @@ class CustomerStatementPrint {
       asOf: statement.asOf,
       locale: language.isEmpty ? l10n.localeName : language,
     );
-    final rendered = renderLetterDoc(
-      context,
-      ref,
-      docId: 'customer_statement',
-      data: data,
-      language: language,
-    );
     final name = customer?.memberName ?? '';
     final title = [
       l10n.reportDocCustomerStatement,
       if (name.isNotEmpty) name,
     ].join(' · ');
+    final letter = prepareLetter(
+      context,
+      ref,
+      letter: PrintedLetter(kind: 'customer_statement', title: title),
+      data: data,
+      language: language,
+    );
     await runReportActions(
       context,
       ref,
       keyPrefix: 'customer-statement',
       logMessage: 'customer statement pdf failed',
-      render: () => rendered,
-      buildPdf: () async {
-        final pdf = await letterDocPdf(
-          context,
-          ref,
-          report: rendered,
-          letter: PrintedLetter(kind: 'customer_statement', title: title),
-          layoutXml: letterLayoutXml(ref, docId: 'customer_statement'),
-          data: data,
-        );
-        return (
-          bytes: pdf.bytes,
-          fileName: 'statement-${one.currency.toLowerCase()}.pdf',
-        );
-      },
+      document: SheetDocument.letter(ref, letter, fileName: 'statement-${one.currency.toLowerCase()}.pdf'),
     );
   }
 
