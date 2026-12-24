@@ -6,5 +6,6 @@ export 'address_window_kind.dart';
 export 'layout_model.dart';
 export 'layout_units.dart';
 export 'layout_xml.dart';
+export 'markup_guard.dart';
 export 'paper.dart';
 export 'report_blocks.dart';

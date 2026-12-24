@@ -32,6 +32,7 @@
 // what stays here is the LIQUID expansion, the invoice placeholder defaults
 // and the report-kind policy. This file re-exports the neutral names so the
 // in-repository callers keep working.
+import 'package:deskilo_document_model/markup_guard.dart';
 import 'package:deskilo_document_model/report_blocks.dart';
 import 'package:liquify/liquify.dart';
 
@@ -51,6 +52,18 @@ extension InvoiceReportKind on RenderedReport {
       withNumberFirstPage(reportKindById(kindId)?.numbersFirstPage ?? false);
 }
 
+/// [data] of a report with every text in it passed through [change], the texts inside lists and rows and the owner's own
+/// texts too; whatever is no text stays as it is.
+Object? mapReportTexts(Object? data, String Function(String text) change) => switch (data) {
+      final OwnerTexts texts => texts.mapValues(change),
+      final String text => change(text),
+      final List<dynamic> list => [for (final entry in list) mapReportTexts(entry, change)],
+      final Map<dynamic, dynamic> row => <String, Object?>{
+          for (final entry in row.entries) '${entry.key}': mapReportTexts(entry.value, change),
+        },
+      _ => data,
+    };
+
 /// Renders ONE band set (#472: the invoice's own, or a reminder
 /// level's). Same contract: null on empty or broken bands.
 RenderedReport? renderReportBands({
@@ -62,10 +75,11 @@ RenderedReport? renderReportBands({
     // #875 — seed every known placeholder first. An absent one must
     // be EMPTY, not nil, or `{% if x != "" %}` passes and the band
     // prints a bare label. The caller's data always wins.
-    final seeded = <String, Object?>{
+    // A value is never markup: a customer called "A | B" is no table row.
+    final seeded = mapReportTexts({
       ...InvoicePdfTemplate.placeholderDefaults,
       ...data,
-    };
+    }, guardMarkup)! as Map<String, Object?>;
     List<ReportBlock> band(String source) => parseReportMarkup(
           Template.parse(source, data: Map.of(seeded)).render(),
         );
