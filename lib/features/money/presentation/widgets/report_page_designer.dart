@@ -312,7 +312,9 @@ class ReportPageDesignerState extends ConsumerState<ReportPageDesigner> {
     final showDesign = widget.sideBySide || !_preview;
     final showPreview = widget.sideBySide || _preview;
     if (showDesign) _measurePages();
-    final design = _page(_designContent(),
+    // Tab walks the lines as they stand in the design. Led by their places on the page it can pass one over where the
+    // lines of two columns stand at almost the same height.
+    final design = _page(FocusTraversalGroup(policy: WidgetOrderTraversalPolicy(), child: _designContent()),
         key: const ValueKey('report-designer-page'));
     final preview = _page(_previewContent(l10n));
     return Column(
