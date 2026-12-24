@@ -10,6 +10,27 @@ import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../providers/credit_providers.dart';
 import 'purchase_tax_sheet.dart';
 
+/// Opens the sheet that states the VAT of [purchaseId]: what the button does, and the action of a row in the table.
+Future<void> showPurchaseTaxSheet(BuildContext context, {required String workspaceId, required String purchaseId}) => showTask<void>(
+  context,
+  size: TaskSize.standard,
+  builder: (_) => PurchaseTaxSheet(workspaceId: workspaceId, purchaseId: purchaseId),
+);
+
+/// A small mark in a row of the purchases table for a bill whose VAT is missing. Its words say what is missing and who
+/// can state it, or that the document is not [approved] yet.
+class PurchaseVatMissingMark extends StatelessWidget {
+  const PurchaseVatMissingMark({required this.approved, super.key});
+
+  final bool approved;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: approved ? context.l10n.purchaseTaxMissing : context.l10n.purchaseTaxMissingOpen,
+    child: const Icon(Icons.rule_outlined, size: 18),
+  );
+}
+
 /// The button for who approves expenses; for everybody else, and while the document is not [approved], a chip that says what is
 /// missing and who can state it. Nothing in a business that charges no VAT: it deducts none.
 class PurchaseTaxButton extends ConsumerWidget {
@@ -32,11 +53,7 @@ class PurchaseTaxButton extends ConsumerWidget {
     }
     return OutlinedButton.icon(
       key: ValueKey('purchase-tax-state-$purchaseId'),
-      onPressed: () => showTask<void>(
-        context,
-        size: TaskSize.standard,
-        builder: (_) => PurchaseTaxSheet(workspaceId: workspaceId, purchaseId: purchaseId),
-      ),
+      onPressed: () => showPurchaseTaxSheet(context, workspaceId: workspaceId, purchaseId: purchaseId),
       icon: const Icon(Icons.rule_outlined, size: 18),
       label: Text(l10n.purchaseTaxState),
     );

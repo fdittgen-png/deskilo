@@ -7,7 +7,8 @@
 // currency, never across. A row opens its document beside the table at its
 // address, `/money/purchases/doc/<id>` (#3607). N records a purchase: the
 // same "Add a purchase" as on a phone, its supplier bill a side panel
-// (#3608). The other doors of the purchases page stand above the table.
+// (#3608). The other doors of the purchases page stand above the table. A bill
+// whose VAT is missing is marked by its supplier, and its row's action states it.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart'
     show Supplier;
 import 'package:flutter/material.dart';
@@ -28,11 +29,12 @@ import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
-import '../../providers/money_providers.dart';
+import '../../providers/credit_providers.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
 import '../widgets/purchase_category_filter.dart';
 import '../widgets/purchase_labels.dart';
+import '../widgets/purchase_tax_button.dart';
 import '../widgets/purchases_sheet.dart';
 
 /// The purchases list's address; a document opens under [purchaseDocPath].
@@ -179,6 +181,9 @@ class _PurchasesDeskState extends ConsumerState<PurchasesDesk> {
         ),
         Expanded(
           child: _PurchasesTable(
+            workspaceId: workspaceId,
+            asksVat: ref.watch(businessChargesVatProvider),
+            mayStateVat: ref.watch(purchaseApprovalAccessProvider(workspaceId)),
             rows: rows,
             suppliersRead: switch (supplierRead) {
               AsyncData() => _SuppliersRead.read,
@@ -205,6 +210,9 @@ class _PurchasesDeskState extends ConsumerState<PurchasesDesk> {
 
 class _PurchasesTable extends StatelessWidget {
   const _PurchasesTable({
+    required this.workspaceId,
+    required this.asksVat,
+    required this.mayStateVat,
     required this.rows,
     required this.suppliersRead,
     required this.state,
@@ -214,6 +222,13 @@ class _PurchasesTable extends StatelessWidget {
     required this.onOpen,
   });
 
+  final String workspaceId;
+
+  /// Whether the business charges VAT, so that a bill without its VAT is marked.
+  final bool asksVat;
+
+  /// Whether the person may state the VAT of an approved bill.
+  final bool mayStateVat;
   final List<_Row> rows;
   final _SuppliersRead suppliersRead;
   final RecordsState state;
@@ -225,6 +240,24 @@ class _PurchasesTable extends StatelessWidget {
   /// The business's day: what "this month" is.
   final DateTime today;
   final ValueChanged<String> onOpen;
+
+  /// Whether the VAT of [r] is missing and this business asks for it.
+  bool _vatMissing(_Row r) => asksVat && r.doc.taxMissing;
+
+  /// The [supplier] of [r], with the mark of a missing VAT after it.
+  Widget _marked(_Row r, Widget supplier) => !_vatMissing(r)
+      ? supplier
+      : Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: AppSpacing.xs,
+          children: [
+            Flexible(child: supplier),
+            PurchaseVatMissingMark(
+              key: ValueKey('purchase-vat-missing-${r.doc.id}'),
+              approved: r.doc.state == PurchaseState.approved,
+            ),
+          ],
+        );
 
   @override
   Widget build(BuildContext context) {
@@ -244,6 +277,16 @@ class _PurchasesTable extends StatelessWidget {
       keyOf: (r) => r.doc.id,
       searchText: (r) => '${r.supplier} ${r.doc.category} ${r.doc.reference}',
       onOpen: (r) => onOpen(r.doc.id),
+      nameOf: (r) => r.doc.reference.isEmpty ? r.supplier : r.doc.reference,
+      rowActions: (r) => [
+        if (mayStateVat && _vatMissing(r) && r.doc.state == PurchaseState.approved)
+          RecordAction(
+            id: 'state-vat',
+            label: l.purchaseTaxState,
+            icon: Icons.rule_outlined,
+            onRun: (r) => showPurchaseTaxSheet(context, workspaceId: workspaceId, purchaseId: r.doc.id),
+          ),
+      ],
       empty: Center(child: Text(l.purchasesEmpty)),
       initialQuery: const RecordsQuery(sortColumn: 'date', ascending: false),
       chips: [
@@ -283,7 +326,8 @@ class _PurchasesTable extends StatelessWidget {
           flex: 4,
           hideable: false,
           sortKey: (r) => r.supplier.toLowerCase(),
-          cell: (context, r) => _supplierText(context, l, r, suppliersRead),
+          // the one column that is always there, in a narrow window and beside an open bill too, so the mark never goes with it
+          cell: (context, r) => _marked(r, _supplierText(context, l, r, suppliersRead)),
         ),
         RecordColumn(
           id: 'category',
@@ -358,6 +402,9 @@ class _PurchasesTable extends StatelessWidget {
         subtitle: Text(r.doc.category),
         trailing: Text(figure(r, r.doc.grossCents)),
       ),
+      cardAction: (_, r) => r.doc.taxMissing
+          ? PurchaseTaxButton(workspaceId: workspaceId, purchaseId: r.doc.id, approved: r.doc.state == PurchaseState.approved)
+          : const SizedBox.shrink(),
     );
   }
 }
