@@ -389,6 +389,18 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  test('the invoices of the month are there with the Overview or the status page, and open no page by themselves', () {
+    bool there(Set<WorkspaceFeature> on) =>
+        visibleBiModules(on, WorkspacePermission.values.toSet()).any((m) => m.id == 'finance.invoiced');
+    expect(there({WorkspaceFeature.invoicing, WorkspaceFeature.workspaceOverview}), isTrue);
+    expect(there({WorkspaceFeature.invoicing, WorkspaceFeature.workspaceStatus}), isTrue);
+    expect(there({WorkspaceFeature.workspaceOverview, WorkspaceFeature.workspaceStatus}), isFalse);
+    expect(
+      biAvailable(features: {WorkspaceFeature.invoicing}, permissions: WorkspacePermission.values.toSet()),
+      isFalse,
+    );
+  });
+
   test('each of the six opens the list its number comes from', () {
     final routes = {for (final m in biModules) if (m.drill?.fromTile ?? false) m.id: m.drill!.address};
     expect(routes, {

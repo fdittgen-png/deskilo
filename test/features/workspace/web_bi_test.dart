@@ -57,8 +57,7 @@ Future<_Kpis> _pump(
       overrides: [
         ...standardTestOverrides(
           workspace: FakeWorkspaceRepository.withWorkspace(
-            // The invoiced figure belongs to the invoices, which are on by default: off here, capacity stands alone.
-            featureFlags: {'capacityKpi': on, 'invoicing': false},
+            featureFlags: {'capacityKpi': on},
           ),
         ),
         platformIsWebProvider.overrideWithValue(web),

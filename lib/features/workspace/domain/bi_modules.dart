@@ -47,6 +47,7 @@ class BiModule {
     this.groupings = const {},
     this.drill,
     this.alsoRequires = const <WorkspaceFeature>{},
+    this.shownWith = const <WorkspaceFeature>{},
   });
 
   /// Stable id — the KPI id when the module shows one KPI.
@@ -80,6 +81,9 @@ class BiModule {
   /// needs dunning as well as the workspace status); the server checks
   /// them again.
   final Set<WorkspaceFeature> alsoRequires;
+
+  /// Pages that show the module: one of them is on, or it is nowhere. Empty when [feature] brings its own page.
+  final Set<WorkspaceFeature> shownWith;
 
   /// Why [context] cannot be answered by this module; empty when it can.
   Set<BiUnsupported> unsupported(BiQueryContext context) => {
@@ -177,10 +181,9 @@ const biModules = <BiModule>[
     id: 'finance.invoiced',
     area: BiArea.finance,
     feature: WorkspaceFeature.invoicing,
-    permissions: {
-      WorkspacePermission.viewAnalytics,
-      WorkspacePermission.viewFinances,
-    },
+    // Invoicing alone opens no analysis: a business that switched both pages off keeps them off.
+    shownWith: {WorkspaceFeature.workspaceOverview, WorkspaceFeature.workspaceStatus},
+    permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewFinances},
     // #2578 — the invoices that make the figure, for its months.
     drill: BiDrill(
       route: '/invoice-register',
@@ -192,10 +195,7 @@ const biModules = <BiModule>[
     id: biCollectedModuleId,
     area: BiArea.finance,
     feature: WorkspaceFeature.workspaceStatus,
-    permissions: {
-      WorkspacePermission.viewAnalytics,
-      WorkspacePermission.viewFinances,
-    },
+    permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewFinances},
     drill: BiDrill(
       route: '/money/payments',
       permission: WorkspacePermission.viewFinances,
@@ -208,10 +208,7 @@ const biModules = <BiModule>[
     id: 'purchases.ap_outstanding',
     area: BiArea.finance,
     feature: WorkspaceFeature.purchaseAnalytics,
-    permissions: {
-      WorkspacePermission.viewAnalytics,
-      WorkspacePermission.viewFinances,
-    },
+    permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewFinances},
     // #2577 — the purchases page: the documents behind the figure.
     drill: BiDrill(
       route: '/money/purchases',
@@ -487,6 +484,7 @@ List<BiModule> visibleBiModules(
   for (final m in biModules)
     if (features.contains(m.feature) &&
         features.containsAll(m.alsoRequires) &&
+        (m.shownWith.isEmpty || m.shownWith.any(features.contains)) &&
         permissions.containsAll(m.permissions))
       m,
 ];
