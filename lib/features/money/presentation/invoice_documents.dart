@@ -298,7 +298,8 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     localeName: localeName,
   );
   final stem = _invoiceFileStem(invoice, proforma: proforma, periodLabel: periodLabel, l10n: l10n);
-  final what = invoice.number.isEmpty ? stem : invoice.number;
+  // Not the file's name: it holds the customer's, which has no place in a trace.
+  final what = invoice.number.isEmpty ? 'a proforma of $periodLabel' : invoice.number;
   final layoutXml = invoiceLayoutXmlOf(invoice, options, template, features, l10n);
   // #3852 — the paper frozen at issue; an invoice issued before it, A4.
   final paper = Paper.fromWire(invoice.paper) ?? Paper.a4;
@@ -394,7 +395,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
 }
 
 /// The PDF of [banded]. Own bands that the page has no room for are traced
-/// under the document's name [what] and reported, and the invoice comes out on
+/// under what the document is called in a trace ([what]) and reported, and the invoice comes out on
 /// the [builtIn] sheet, which breaks where it has to.
 Future<List<int>> _bandedInvoicePdf(
   InvoicePdfRequest banded, {

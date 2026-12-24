@@ -94,9 +94,10 @@ void traceRefusedDesign(String design, LayoutException e, StackTrace st, {requir
 /// Renders [layoutXml] against [data] into a PDF, printed as [print]
 /// says, or returns null after
 /// tracing why — the #470 contract that a broken design never blocks a
-/// document. [what] names the document in the trace ("INV-2026-0047",
-/// "Financial agreement Guilhem"), because a trace that cannot say which
-/// document failed is a trace someone has to reproduce.
+/// document. [what] names the document in the trace, because a trace that
+/// cannot say which document failed is a trace someone has to reproduce: an
+/// invoice by its number ("INV-2026-0047"), every other one by its kind
+/// ("agreement"), never by its title, which often holds a person's name.
 Future<Uint8List?> tryLayoutPdf({
   required String layoutXml,
   required Map<String, Object?> data,

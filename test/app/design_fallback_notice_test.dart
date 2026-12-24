@@ -6,6 +6,7 @@
 // refused layout of the app's own is nobody's design and is not said.
 import 'package:deskilo/app/design_fallback_notice.dart';
 import 'package:deskilo/core/files/pdf_glyph_gap_notice.dart' show pdfGlyphGapNotices;
+import 'package:deskilo/core/trace/trace_logger.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
@@ -111,13 +112,15 @@ Future<void> _make(WidgetTester tester, Future<void> Function() documents) async
   await tester.pump(const Duration(milliseconds: 500));
 }
 
-/// The letter of a kind printed by [layoutXml]; its file must come out.
+/// The letter of a kind printed by [layoutXml]; its file must come out, and
+/// its title, which names a person, stays out of the trace.
 Future<void> _letter(WidgetRef ref, String layoutXml) async {
   final made = await letterPdfOf(ref, (
     report: const RenderedReport(header: [], body: [], footer: []),
-    title: 'agreement', layoutXml: layoutXml, data: const {}, images: const {},
+    title: 'Agreement Ana Martin', layoutXml: layoutXml, data: const {}, images: const {},
   ), kind: 'agreement', pageLabel: 'Page');
   expect(made.bytes, isNotEmpty);
+  expect(TraceLogger.instance.entries.map((entry) => entry.message), everyElement(isNot(contains('Ana Martin'))));
 }
 
 /// The invoice of a business that designed [template]; its file must come out.

@@ -35,9 +35,9 @@ const _workspace = Workspace(
   },
 );
 
-/// One invoice of one line.
-final _invoice = Invoice(
-  id: 'i1', workspaceId: 'ws-1', memberId: 'member-1', number: 'INV-2026-0042',
+/// One invoice of one line; without a [number] it is one that was not issued.
+Invoice _invoiceOf({String number = 'INV-2026-0042'}) => Invoice(
+  id: 'i1', workspaceId: 'ws-1', memberId: 'member-1', number: number,
   issuedAt: DateTime(2026, 7, 31), title: '2026-07', period: '2026-07',
   lines: const [InvoiceLine(kind: 'adjustment', label: 'Desk', amountCents: 1000)],
   totalCents: 1000, currency: 'EUR', memberName: 'Ana Martin', memberAddress: '1 Rue Test, 34120 Pezenas',
@@ -45,15 +45,15 @@ final _invoice = Invoice(
   signature: 'f' * 64, documentLanguage: 'en', formatLocale: 'en',
 );
 
-/// The invoice (or its proforma) printed the way the app prints it, as the
+/// The [invoice] (or its proforma) printed the way the app prints it, as the
 /// text of its pages.
-Future<String> _print(WidgetTester tester, InvoicePdfTemplate template, {bool proforma = false}) async {
+Future<String> _print(WidgetTester tester, InvoicePdfTemplate template, {bool proforma = false, Invoice? invoice}) async {
   late BuildContext page;
   await pumpApp(tester, Builder(builder: (context) {
     page = context;
     return const SizedBox();
   }));
-  final made = await tester.runAsync(() => buildInvoicePdfFile(page, _invoice, InvoicePdfFileOptions(
+  final made = await tester.runAsync(() => buildInvoicePdfFile(page, invoice ?? _invoiceOf(), InvoicePdfFileOptions(
     reference: ActiveTaxReference.current, workspace: _workspace, template: template, proforma: proforma)));
   return pdfPageLines(Uint8List.fromList(made!.bytes)).join('\n');
 }
@@ -68,6 +68,15 @@ void main() {
     expect(designFallbacks.take(), isTrue);
     final traced = TraceLogger.instance.entries.map((entry) => entry.message);
     expect(traced, contains(allOf(contains('INV-2026-0042'), contains('is taller than a page'), contains('tooTall'))));
+  });
+
+  testWidgets('a proforma that has no number yet is traced by its month, without the customer\'s name', (tester) async {
+    const refused = InvoicePdfTemplate(layouts: {'invoice': '<report-layout><body><no-such-element/></body></report-layout>'});
+    final text = await _print(tester, refused, proforma: true, invoice: _invoiceOf(number: ''));
+    expect(text, contains('Ana Martin'));
+    final traced = TraceLogger.instance.entries.map((entry) => entry.message);
+    expect(traced, contains(contains('a proforma of')));
+    expect(traced, everyElement(isNot(anyOf(contains('Ana'), contains('Martin')))));
   });
 
   testWidgets('own bands that fit are printed and nothing is said', (tester) async {

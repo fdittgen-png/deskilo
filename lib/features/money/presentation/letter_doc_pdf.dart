@@ -93,7 +93,7 @@ Future<({Uint8List bytes, String fileName})> letterPdfOf(
     final bytes = await tryLayoutPdf(
       layoutXml: layoutXml,
       data: data,
-      what: title,
+      what: kind,
       print: LayoutPrint(
         documentTitle: title,
         pageLabel: pageLabel,
