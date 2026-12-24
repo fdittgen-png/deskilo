@@ -1,0 +1,195 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The ways into the form for goods: a new item, and the change of one, from the stock pages and from the services.
+// What the form starts from is read here, once, before it opens.
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/l10n/context_l10n.dart';
+import '../../../core/realtime/saved_to.dart';
+import '../../../core/trace/guarded.dart';
+import '../../../core/ui/app_snack.dart';
+import '../../workspace/domain/workspace_permission.dart';
+import '../../workspace/providers/workspace_providers.dart';
+import '../application/stock_item_save.dart';
+import '../application/stock_reads.dart';
+import '../domain/group_unit_defaults.dart';
+import '../domain/stock_config.dart';
+import '../domain/stock_config_commands.dart';
+import '../domain/stock_service_creator.dart';
+import '../domain/workspace_units.dart';
+import '../providers/stock_providers.dart';
+import '../providers/workspace_units_providers.dart';
+import 'stock_item_form.dart';
+
+/// The lists of the form, read; each says for itself when it could not be.
+Future<({StockFormRead<StockVatChoice> vat, StockFormRead<StockPlaceConfig> places})> _lists(
+  BuildContext context,
+  StockServiceCreator services,
+  String workspaceId, {
+  String? keepRate,
+}) async {
+  // the form may be read again after the page under it was rebuilt: the container stays, the page's ref does not
+  final container = ProviderScope.containerOf(context, listen: false);
+  final vat = StockFormRead<StockVatChoice>(() => services.vatChoices(workspaceId, keep: keepRate));
+  final places = StockFormRead<StockPlaceConfig>(() => container.refresh(stockPlaceConfigsProvider(workspaceId).future));
+  await Future.wait([vat.read(), places.read()]);
+  return (vat: vat, places: places);
+}
+
+/// The saves of one form, over the ports of the business.
+StockItemSave _saves(WidgetRef ref, StockServiceCreator services, String workspaceId, {String? itemId, StockItemFormStart? start}) => StockItemSave(
+  services: services,
+  commands: ref.read(stockConfigCommandsProvider),
+  registry: ref.read(stockRegistryProvider),
+  workspaceId: workspaceId,
+  itemId: itemId,
+  stored: start?.values,
+  config: start?.config,
+);
+
+/// Says that the form could not be opened, and answers that nothing was saved.
+bool _notRead(BuildContext context) {
+  if (context.mounted) AppSnack.error(context, context.l10n.stockReadFailed);
+  return false;
+}
+
+/// Opens the form for a new item; true when it was made.
+Future<bool> openNewStockItem(BuildContext context, WidgetRef ref, String workspaceId) async {
+  final services = ref.read(stockServiceCreatorProvider);
+  if (services == null) return false;
+  return guardRead(
+    domain: 'stock',
+    message: 'the form of a new item could not read what it needs',
+    read: () async {
+      final lists = await _lists(context, services, workspaceId);
+      final chargesVat = await services.chargesVat(workspaceId);
+      final units = await pickableUnitsOf(ref, workspaceId);
+      final lastRate = await guardRead<String?>(
+        domain: 'stock',
+        message: 'the rate of the last item was not read',
+        read: () => services.lastItemRate(workspaceId),
+        fallback: (_) => null,
+      );
+      if (!context.mounted) return false;
+      final made = await showStockItemForm(
+        context,
+        _saves(ref, services, workspaceId),
+        StockItemFormSetup(
+          vat: lists.vat,
+          places: lists.places,
+          units: units,
+          separator: ref.read(stockAddressSeparatorProvider),
+          currency: ref.read(currentWorkspaceProvider).value?.currencyCode ?? '',
+          unit: ref.read(stockWeighedGoodsProvider) ? 'kg' : 'piece',
+          chargesVat: chargesVat,
+          lastRate: lastRate,
+        ),
+      );
+      if (made && context.mounted) await savedTo(ref, const ['services']);
+      return made;
+    },
+    fallback: (_) => _notRead(context),
+  );
+}
+
+/// Opens the form for the item [itemId]; true when something of it was saved. A person who may change only a part
+/// sees all of it and is told who may change the rest. [onServiceSettings] opens what else its service holds.
+Future<bool> openStockItemForm(
+  BuildContext context,
+  WidgetRef ref, {
+  required String workspaceId,
+  required String itemId,
+  Future<void> Function()? onServiceSettings,
+}) async {
+  final services = ref.read(stockServiceCreatorProvider);
+  if (services == null) return false;
+  final held = ref.read(myPermissionsProvider);
+  final mayStock = held.contains(WorkspacePermission.manageStock);
+  return guardRead(
+    domain: 'stock',
+    message: 'the form of an item could not read what it needs',
+    read: () async {
+      final commands = ref.read(stockConfigCommandsProvider);
+      final groups = itemGroupsIfOn(ref);
+      final facts = await services.facts(itemId);
+      final stock = await _stockSide(commands, workspaceId, itemId, needed: mayStock);
+      if (!context.mounted) return false;
+      if (facts == null || (mayStock && stock == null)) return _notRead(context);
+      final group = await guardRead<GroupUnitDefaults>(
+        domain: 'stock',
+        message: 'the group units of an item were not read for its form',
+        read: () => StockReads(commands, groups: groups).groupUnits(workspaceId, itemId),
+        fallback: (_) => GroupUnitDefaults.none,
+      );
+      if (!context.mounted) return false;
+      final lists = await _lists(context, services, workspaceId, keepRate: facts.vatRateId);
+      final chargesVat = await services.chargesVat(workspaceId);
+      final config = stock?.config;
+      final units = <String, WorkspaceUnit>{};
+      for (final keep in {config?.inventoryUnit, config?.ownSale?.unit, group.saleUnit}) {
+        for (final u in await pickableUnitsOf(ref, workspaceId, keep: keep)) {
+          units.putIfAbsent(u.code, () => u);
+        }
+      }
+      if (!context.mounted) return false;
+      final StockItemFormStart start = (
+        values: StockItemValues(
+          name: facts.name,
+          priceCents: facts.priceCents,
+          vatRateId: facts.vatRateId,
+          description: facts.description,
+          unit: config?.inventoryUnit ?? '',
+          barcode: config == null ? '' : itemBarcode(config)?.code ?? '',
+          home: stock?.home,
+          saleUnit: config?.ownSale?.unit ?? '',
+        ),
+        config: config,
+      );
+      final saved = await showStockItemForm(
+        context,
+        _saves(ref, services, workspaceId, itemId: itemId, start: start),
+        StockItemFormSetup(
+          vat: lists.vat,
+          places: lists.places,
+          units: units.values.toList(),
+          separator: ref.read(stockAddressSeparatorProvider),
+          currency: ref.read(currentWorkspaceProvider).value?.currencyCode ?? '',
+          unit: start.values.unit,
+          chargesVat: chargesVat,
+          groupSaleUnit: group.saleUnit,
+          mayServices: held.contains(WorkspacePermission.manageServices),
+          mayStock: mayStock,
+        ),
+        start: start,
+        onServiceSettings: onServiceSettings,
+      );
+      if (saved && context.mounted) await savedTo(ref, const ['services']);
+      return saved;
+    },
+    fallback: (_) => _notRead(context),
+  );
+}
+
+/// The stock settings and the home place of an item. Where the person may not change them ([needed] is false) a read
+/// that fails leaves them out of the form instead of closing it.
+Future<({StockItemConfig config, String? home})?> _stockSide(
+  StockConfigCommands commands,
+  String workspaceId,
+  String itemId, {
+  required bool needed,
+}) async {
+  Future<({StockItemConfig config, String? home})?> read() async {
+    final config = await commands.item(workspaceId, itemId);
+    if (config == null) return null;
+    return (config: config, home: (await commands.homes(workspaceId, [itemId])).items[itemId]);
+  }
+
+  if (needed) return read();
+  return guardRead(
+    domain: 'stock',
+    message: 'the stock settings of an item were not read for its form',
+    read: read,
+    fallback: (_) => null,
+  );
+}

@@ -30,6 +30,7 @@ import '../../providers/bank_statement_providers.dart'
     show WorkspaceFeature, currentWorkspaceProvider, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider,
         readyWorkspaceContextProvider;
 import '../../providers/credit_providers.dart' show spaceChargesVatProvider, spaceCurrencyProvider;
+import '../../providers/goods_form_provider.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/service_sale_unit_provider.dart';
 import '../vat_price_label.dart';
@@ -45,12 +46,27 @@ abstract final class ServiceEditor {
   /// Edits [service], or creates one when it is null, in the current
   /// workspace; its category is picked among the business's own (#4529).
   /// Answers the id of what was saved; null when the sheet was left or refused.
+  /// A service whose stock is kept is changed in the form for goods; [asService] opens this editor all the same, for
+  /// what only it asks.
   static Future<String?> open(
     BuildContext context,
     WidgetRef ref, {
     required String workspaceId,
     ServiceItem? service,
+    bool asService = false,
   }) async {
+    final goods = service != null && service.stockable && !asService ? ref.read(goodsFormOpenerProvider) : null;
+    if (goods != null) {
+      String? saved;
+      final changed = await goods(
+        context,
+        ref,
+        workspaceId: workspaceId,
+        serviceId: service!.id,
+        onServiceSettings: () async => saved = await open(context, ref, workspaceId: workspaceId, service: service, asService: true),
+      );
+      return changed ? service.id : saved;
+    }
     final l10n = context.l10n;
     // #4376 — one request id per sheet: a retry of the same save is the same request.
     final requestId = newRequestId();
@@ -372,6 +388,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
             // how much of it is tax.
             _vat(rates),
             // #2354 — the place of supply: a desk is taxed where it stands.
+            const FormGap(),
             SupplyClassField(
               key: const ValueKey('services-supply-class-field'),
               value: _supplyClass,
@@ -433,14 +450,17 @@ class _SaleUnitField extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (ref.watch(serviceSaleUnitSaverProvider) == null) return const SizedBox.shrink();
     final held = ref.watch(serviceSaleUnitProvider((workspaceId: workspaceId, serviceId: serviceId))).value ?? ''; // empty-ok: only the start of a picker; an unread unit shows none
-    return ValueListenableBuilder<String?>(
-      valueListenable: picked,
-      builder: (context, value, _) => LineUnitPicker(
-        key: const ValueKey('services-sale-unit'),
-        workspaceId: workspaceId,
-        value: value ?? held,
-        label: context.l10n.servicesSaleUnit,
-        onChanged: (code) => picked.value = code,
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.md),
+      child: ValueListenableBuilder<String?>(
+        valueListenable: picked,
+        builder: (context, value, _) => LineUnitPicker(
+          key: const ValueKey('services-sale-unit'),
+          workspaceId: workspaceId,
+          value: value ?? held,
+          label: context.l10n.servicesSaleUnit,
+          onChanged: (code) => picked.value = code,
+        ),
       ),
     );
   }

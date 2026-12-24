@@ -55736,7 +55736,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockItemAttentionNoPrice => 'Sin precio';
 
   @override
-  String get stockItemEditDetails => 'Editar nombre, precio e IVA';
+  String get stockItemEditDetails => 'Editar el artículo';
 
   @override
   String get stockItemEditGroup => 'Cambiar de grupo';
@@ -55772,6 +55772,39 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockItemFilterNoHome => 'Sin ubicación habitual';
 
   @override
+  String stockItemFormBeforeVat(String net, String rate) {
+    return '$net sin IVA · IVA $rate';
+  }
+
+  @override
+  String get stockItemFormMore => 'Más';
+
+  @override
+  String stockItemFormPartly(String saved, String open) {
+    return 'Guardado: $saved. Sin guardar: $open.';
+  }
+
+  @override
+  String get stockItemFormPrice => 'Precio';
+
+  @override
+  String get stockItemFormPriceVat => 'Precio con IVA';
+
+  @override
+  String get stockItemFormServiceSettings =>
+      'Categoría, promoción y página pública';
+
+  @override
+  String stockItemFormServicesBy(String permission) {
+    return 'El nombre, el precio, el tipo de IVA y la descripción los cambia quien tiene el permiso «$permission».';
+  }
+
+  @override
+  String stockItemFormStockBy(String permission) {
+    return 'La unidad, el código de barras, la ubicación y la unidad de venta los cambia quien tiene el permiso «$permission».';
+  }
+
+  @override
   String get stockItemNewBarcode => 'Código de barras (opcional)';
 
   @override
@@ -55788,11 +55821,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockItemNewOption => 'Crear un artículo nuevo';
-
-  @override
-  String stockItemNewPrice(String currency) {
-    return 'Precio ($currency)';
-  }
 
   @override
   String get stockItemNewPriceInvalid => 'Introduzca un precio o déjelo vacío.';
@@ -55815,6 +55843,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockItemNothingOnHand => 'No hay nada en existencias.';
+
+  @override
+  String get stockItemPartHome => 'ubicación';
+
+  @override
+  String get stockItemPartItem => 'el artículo nuevo';
+
+  @override
+  String get stockItemPartSaleUnit => 'unidad de venta';
+
+  @override
+  String get stockItemPartService =>
+      'nombre, precio, tipo de IVA y descripción';
+
+  @override
+  String get stockItemPartSettings => 'unidad y código de barras';
 
   @override
   String get stockItemPlacesTitle => 'Dónde está';

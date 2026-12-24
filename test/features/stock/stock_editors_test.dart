@@ -92,9 +92,9 @@ void main() {
         expect(tester.getSize(edit).shortestSide, greaterThanOrEqualTo(48));
         expect(find.descendant(of: edit, matching: find.text(_en.stockItemEditDetails)), findsOneWidget, reason: 'the edit says what it edits');
         await tapItemAction(tester, 'stock-item-edit-i-Tea');
-        await tester.enterText(find.byKey(const ValueKey('services-price')), '15');
-        await tester.ensureVisible(find.byKey(const ValueKey('services-save')));
-        await tester.tap(find.byKey(const ValueKey('services-save')));
+        await tester.enterText(find.byKey(const ValueKey('stock-new-item-price')), '15');
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-new-item-save')));
+        await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
         await _settle(tester);
         expect(money.services.singleWhere((s) => s.id == 'i-Tea').priceCents, 1500);
         final overview = find.byKey(const ValueKey('stock-item-section-overview'));

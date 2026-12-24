@@ -85668,7 +85668,7 @@ abstract class AppLocalizations {
   /// #4470 Stock items: tooltip of the button that opens the service editor for the item
   ///
   /// In en, this message translates to:
-  /// **'Edit name, price and VAT'**
+  /// **'Edit item'**
   String get stockItemEditDetails;
 
   /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
@@ -85737,6 +85737,54 @@ abstract class AppLocalizations {
   /// **'Without a home place'**
   String get stockItemFilterNoHome;
 
+  /// Under the price of an item: what it is before VAT, and the rate
+  ///
+  /// In en, this message translates to:
+  /// **'{net} before VAT · VAT {rate}'**
+  String stockItemFormBeforeVat(String net, String rate);
+
+  /// Opens the description and the sale unit in the form of an item
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get stockItemFormMore;
+
+  /// A save of an item that stopped after some of its parts; the reason follows
+  ///
+  /// In en, this message translates to:
+  /// **'Saved: {saved}. Not saved: {open}.'**
+  String stockItemFormPartly(String saved, String open);
+
+  /// The label of an item's price in a business that charges no VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get stockItemFormPrice;
+
+  /// The label of an item's price in a business that charges VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Price incl. VAT'**
+  String get stockItemFormPriceVat;
+
+  /// The way from the form of an item to what only its service holds
+  ///
+  /// In en, this message translates to:
+  /// **'Category, promotion and public page'**
+  String get stockItemFormServiceSettings;
+
+  /// Who changes the fields of an item the reader may not change
+  ///
+  /// In en, this message translates to:
+  /// **'Name, price, VAT rate and description are changed by someone with the permission “{permission}”.'**
+  String stockItemFormServicesBy(String permission);
+
+  /// Who changes the fields of an item the reader may not change
+  ///
+  /// In en, this message translates to:
+  /// **'Unit, barcode, home place and sale unit are changed by someone with the permission “{permission}”.'**
+  String stockItemFormStockBy(String permission);
+
   /// #4350 a new item from the Stock page
   ///
   /// In en, this message translates to:
@@ -85772,12 +85820,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create a new item'**
   String get stockItemNewOption;
-
-  /// #4350 a new item from the Stock page
-  ///
-  /// In en, this message translates to:
-  /// **'Price ({currency})'**
-  String stockItemNewPrice(String currency);
 
   /// #4350 a new item from the Stock page
   ///
@@ -85820,6 +85862,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'None of it is in stock.'**
   String get stockItemNothingOnHand;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'home place'**
+  String get stockItemPartHome;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'the new item'**
+  String get stockItemPartItem;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'sale unit'**
+  String get stockItemPartSaleUnit;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'name, price, VAT rate and description'**
+  String get stockItemPartService;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'unit and barcode'**
+  String get stockItemPartSettings;
 
   /// #4480 the page of one stock item: a line or a message
   ///
