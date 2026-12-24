@@ -58,6 +58,12 @@ VatRate _rateOfKind(String kindId, {required String id, required double percent}
 /// The client who came to the practice last month: who builds the practice names them to its money.
 const demoPracticeNewClient = 'practice-member-5';
 
+/// The name of the practice's client [memberId]; null for anybody else.
+String? demoPracticeClientName(String memberId) {
+  final number = int.tryParse(memberId.replaceFirst('practice-member-', ''));
+  return number == null || number < 1 || number > _clients ? null : demoCityPersonName(39 + number);
+}
+
 /// The practice's features: a new space's, the kind's profile applied on top
 /// (with the parents it needs), and the Overview it opens on.
 Map<String, bool> _practiceFlags() {
@@ -151,7 +157,7 @@ void seedPracticePeople(FakeWorkspaceRepository space) {
         subscriptionPct: 0,
       ),
     );
-    space.memberNames[id] = demoCityPersonName(40 + i);
+    space.memberNames[id] = demoPracticeClientName(id)!;
     space.memberEmails[id] = 'practice.client${i + 1}@example.test';
   }
   final customer = DemoPersona.member.person;

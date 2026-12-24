@@ -23,6 +23,7 @@ import 'package:deskilo/features/money/domain/report_conformance.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/domain/report_layout/layout_render.dart';
 import 'package:deskilo/features/money/domain/report_layout/pdf_geometry.dart';
+import 'package:deskilo/features/money/domain/report_layout_file.dart';
 import 'package:deskilo/features/money/domain/report_letter_layouts.dart';
 import 'package:deskilo/features/money/domain/report_till_layouts.dart';
 import 'package:deskilo_document_model/layout_model.dart';
@@ -30,6 +31,7 @@ import 'package:deskilo_document_model/layout_units.dart';
 import 'package:deskilo_document_model/layout_xml.dart';
 import 'package:deskilo_document_model/paper.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:xml/xml.dart' show XmlException;
 
 Future<void> main(List<String> argv) async {
   final args = _Args(argv);
@@ -48,6 +50,10 @@ Future<void> main(List<String> argv) async {
     // say what caused it — never a Dart stack for an XML mistake.
     stderr.writeln('LAYOUT ERROR (${e.error.name}): ${e.detail}');
     if (e.cause != null) stderr.writeln('  caused by: ${e.cause}');
+    exit(2);
+  } on XmlException catch (e) {
+    // the file around the layout, when it is no XML
+    stderr.writeln('LAYOUT ERROR (malformed): $e');
     exit(2);
   }
 }
@@ -76,7 +82,9 @@ usage: dart run tool/report.dart <command> [options]
 Future<int> _render(_Args args, {required bool check}) async {
   final path = args.positional.firstOrNull;
   if (path == null) return _usage();
-  final xml = File(path).readAsStringSync();
+  // An exported file is taken as it is: the layout inside it is what is drawn.
+  final written = File(path).readAsStringSync();
+  final xml = layoutTextOf(written) ?? written;
   final kindId = args.option('kind') ?? 'invoice';
   final kind = reportKindById(kindId, reminderLevels: kMaxReminderLevels);
   if (kind == null) {
@@ -91,7 +99,9 @@ Future<int> _render(_Args args, {required bool check}) async {
   pw.Font font(String file) => pw.Font.ttf(
       ByteData.sublistView(File('$fonts/$file').readAsBytesSync()));
 
-  final document = renderLayoutDocument(xml, data);
+  // What printing passes over in silence, a check says: an unknown attribute, loose text, a second zone, an open block.
+  final document = renderLayoutDocument(xml, data, strict: check);
+  if (check) refuseTextBesideLayout(written);
   final bytes = await buildLayoutPdf(
     document: document,
     data: data,

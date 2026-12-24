@@ -11,6 +11,7 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../application/stock_reads.dart';
 import '../domain/item_groups.dart';
 import '../domain/stock_reorder.dart';
+import '../domain/stock_sites.dart';
 import '../domain/stock_variants.dart';
 import 'recorded_stock.dart';
 import 'stock_providers.dart';
@@ -82,3 +83,10 @@ final stockItemMappingsProvider = FutureProvider.autoDispose
       name: 'stockItemMappingsProvider',
       retry: (_, _) => null,
     );
+
+/// Whether the business keeps goods in more than one place: only then does an item without a home place say so. False
+/// while the places load or when they could not be read.
+final stockSeveralPlacesProvider = Provider.autoDispose.family<bool, String>((ref, workspaceId) {
+  final places = ref.watch(stockPlaceConfigsProvider(workspaceId)).value; // empty-ok: nothing is said about places nobody read
+  return places != null && stockRealPlaces(places).length > 1;
+});

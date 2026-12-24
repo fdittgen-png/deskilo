@@ -7,66 +7,18 @@
 // strict: an element or unit the vocabulary lacks is an error, not a
 // silent skip — a design that says something the engine cannot draw
 // must say so before it is imported, not on paper.
+import 'dart:math' show max;
+
 import 'package:xml/xml.dart';
 
 import 'address_window_kind.dart';
 import 'layout_model.dart';
+import 'layout_strict.dart';
 import 'layout_units.dart';
+import 'layout_vocabulary.dart';
 import 'markup_guard.dart';
 
-/// The vocabulary, as tag and attribute names. `describe` and the
-/// generated how-to block read THESE, so documentation cannot list an
-/// element the reader does not accept.
-abstract final class LayoutXml {
-  static const String root = 'report-layout';
-  static const String version = '1';
-
-  static const String attrVersion = 'version';
-  static const String attrPage = 'page';
-  static const String attrMargin = 'margin';
-  static const String attrMarginTop = 'margin-top';
-  static const String attrMarginBottom = 'margin-bottom';
-
-  static const String header = 'header';
-  static const String continuation = 'continuation';
-  static const String body = 'body';
-  static const String footer = 'footer';
-  static const String recipient = 'recipient';
-
-  static const String text = 'text';
-  static const String image = 'image';
-  static const String rule = 'rule';
-  static const String spacer = 'spacer';
-  static const String table = 'table';
-  static const String col = 'col';
-  static const String row = 'row';
-  static const String cell = 'cell';
-  static const String box = 'box';
-  static const String columns = 'columns';
-  static const String column = 'column';
-  static const String markup = 'markup';
-
-  static const String attrX = 'x';
-  static const String attrY = 'y';
-  static const String attrW = 'w';
-  static const String attrH = 'h';
-  static const String attrHeight = 'height';
-  static const String attrStyle = 'style';
-  static const String attrAlign = 'align';
-  static const String attrBold = 'bold';
-  static const String attrName = 'name';
-  static const String attrFit = 'fit';
-  static const String attrSize = 'size';
-  static const String attrWindow = 'window';
-
-  /// Elements allowed inside a zone, a box or a column.
-  static const List<String> content = [
-    text, image, rule, spacer, table, box, columns, markup, //
-  ];
-
-  /// The attributes every content element accepts.
-  static const List<String> frameAttributes = [attrX, attrY, attrW, attrH];
-}
+export 'layout_vocabulary.dart';
 
 // ─── Reading ─────────────────────────────────────────────────────────
 
@@ -83,11 +35,11 @@ void _checkBounds(XmlElement root) {
     final (element, depth) = pending.removeLast();
     if (depth > layoutMaxDepth) {
       throw const LayoutException(
-          LayoutError.malformed, 'elements are nested too deeply');
+          LayoutError.malformed, 'elements are nested too deeply', place: LayoutXml.root);
     }
     if (++count > layoutMaxElements) {
       throw const LayoutException(
-          LayoutError.malformed, 'the layout has too many elements');
+          LayoutError.malformed, 'the layout has too many elements', place: LayoutXml.root);
     }
     for (final child in element.childElements) {
       pending.add((child, depth + 1));
@@ -97,33 +49,39 @@ void _checkBounds(XmlElement root) {
 
 /// Parses a `<report-layout>` document. [source] must already be past
 /// the Liquid pass: the reader knows nothing about `{{ }}`.
-LayoutDocument parseLayoutXml(String source) {
+///
+/// With [strict] it also refuses what it would pass over in silence: an unknown attribute, loose text in an element
+/// that holds others, a second zone of the same name. A design is checked that way before it is stored; printing stays tolerant, so
+/// the designs that are stored go on printing.
+LayoutDocument parseLayoutXml(String source, {bool strict = false}) {
   if (source.length > layoutMaxSourceLength) {
     throw const LayoutException(
-        LayoutError.malformed, 'the layout is larger than the reader accepts');
+        LayoutError.malformed, 'the layout is larger than the reader accepts', place: LayoutXml.root);
   }
   final XmlDocument doc;
   try {
     doc = XmlDocument.parse(source);
   } on XmlException catch (e, st) {
     throw LayoutException(LayoutError.malformed, e.message,
-        cause: e, stackTrace: st);
+        place: _lineOf(e), cause: e, stackTrace: st);
   }
   _checkBounds(doc.rootElement);
   final root = doc.rootElement;
   if (root.name.local != LayoutXml.root) {
     throw LayoutException(
-        LayoutError.notALayout, '<${root.name.local}> is not <report-layout>');
+        LayoutError.notALayout, '<${root.name.local}> is not <report-layout>',
+        place: '<${root.name.local}>');
   }
   final version = root.getAttribute(LayoutXml.attrVersion) ?? LayoutXml.version;
   if (version != LayoutXml.version) {
-    throw LayoutException(LayoutError.unsupportedVersion, 'version $version');
+    throw LayoutException(LayoutError.unsupportedVersion, 'version $version', place: version);
   }
   final page = root.getAttribute(LayoutXml.attrPage) ?? 'A4';
   if (!LayoutDocument.pageFormats.contains(page)) {
     throw LayoutException(
         LayoutError.badAttribute,
-        'page="$page" is not one of ${LayoutDocument.pageFormats.join(', ')}');
+        'page="$page" is not one of ${LayoutDocument.pageFormats.join(', ')}',
+        place: '${LayoutXml.root}/@${LayoutXml.attrPage}="$page"');
   }
   final margin = Length.tryParse(root.getAttribute(LayoutXml.attrMargin),
           attribute: 'report-layout/@margin') ??
@@ -154,6 +112,7 @@ LayoutDocument parseLayoutXml(String source) {
         throw LayoutException(LayoutError.unknownElement, path);
     }
   }
+  if (strict) refuseWhatIsPassedOver(root);
   return LayoutDocument(
     page: page,
     margin: margin,
@@ -165,6 +124,21 @@ LayoutDocument parseLayoutXml(String source) {
     footer: footer ?? LayoutZone.empty,
     recipient: recipient,
   );
+}
+
+/// The line at which the XML of a layout stops being XML, as the place of the refusal: the parser speaks of offsets and
+/// in English, and after a loop its line numbers are not those of the file.
+String _lineOf(XmlException error) {
+  if (error case XmlFormatException(:final buffer?, :final position?)) {
+    final before = buffer.substring(0, position);
+    final from = max(before.lastIndexOf('\n') + 1, position - 40);
+    final line = layoutExcerpt(buffer.substring(from));
+    if (line.isNotEmpty) return line;
+    // the end of the text: the last line with words
+    final said = before.trimRight();
+    if (said.isNotEmpty) return layoutExcerpt(said.substring(said.lastIndexOf('\n') + 1));
+  }
+  return LayoutXml.root;
 }
 
 LayoutZone _zone(XmlElement e, String path) => LayoutZone(
@@ -179,7 +153,8 @@ LayoutRecipient _recipient(XmlElement e, String path) {
   final frame = _frame(e, path);
   if (window == null && frame.isEmpty) {
     throw LayoutException(LayoutError.badAttribute,
-        '$path needs window="fr|din|off" or x/y/w/h');
+        '$path needs window="fr|din|off" or x/y/w/h',
+        place: '$path/@${LayoutXml.attrWindow}');
   }
   return LayoutRecipient(
     window: switch (window) {
@@ -214,7 +189,8 @@ LayoutElement _element(XmlElement e, String path) {
     LayoutXml.image => LayoutImage(
         openMarkup(e.getAttribute(LayoutXml.attrName) ??
             (throw LayoutException(
-                LayoutError.badAttribute, '$path needs name="…"'))),
+                LayoutError.badAttribute, '$path needs name="…"',
+                place: '$path/@${LayoutXml.attrName}'))),
         fit: _enum(e, LayoutXml.attrFit, LayoutFit.values, path,
             fallback: LayoutFit.contain),
         align: _enum(e, LayoutXml.attrAlign, LayoutAlign.values, path,
@@ -276,7 +252,8 @@ LayoutTable _table(XmlElement e, String path, LayoutFrame frame) {
         ];
         if (columns.isNotEmpty && cells.length > columns.length) {
           throw LayoutException(LayoutError.badAttribute,
-              '$p has ${cells.length} cells for ${columns.length} columns');
+              '$p has ${cells.length} cells for ${columns.length} columns',
+              place: '$p: ${cells.length} <cell>, ${columns.length} <col>');
         }
         rows.add(LayoutRow(cells, bold: _bool(c, LayoutXml.attrBold, p)));
       default:
@@ -306,7 +283,8 @@ T _enum<T extends Enum>(
     if (v.name == raw) return v;
   }
   throw LayoutException(LayoutError.badAttribute,
-      '$path/@$attr="$raw" is not one of ${values.map((v) => v.name).join('|')}');
+      '$path/@$attr="$raw" is not one of ${values.map((v) => v.name).join('|')}',
+      place: '$path/@$attr="$raw"');
 }
 
 bool _bool(XmlElement e, String attr, String path) {
@@ -315,7 +293,8 @@ bool _bool(XmlElement e, String attr, String path) {
     null || 'false' => false,
     'true' => true,
     _ => throw LayoutException(
-        LayoutError.badAttribute, '$path/@$attr="$raw" is not true|false'),
+        LayoutError.badAttribute, '$path/@$attr="$raw" is not true|false',
+        place: '$path/@$attr="$raw"'),
   };
 }
 

@@ -1054,7 +1054,7 @@
 <tr>
 <td>1</td>
 <td>Attivi <strong>Magazzino: articoli, posizioni, consegne, spostamenti</strong> (sotto <strong>Servizi</strong>).</td>
-<td>Nel menu compare un gruppo <strong>Magazzino</strong>: Magazzino, Movimenti, Trasferimenti e Articoli subito, Posizioni e Impostazioni del magazzino sotto <strong>Configurazione</strong>.</td>
+<td>Nel menu compare un gruppo <strong>Magazzino</strong>: Magazzino (con la scheda Movimenti), Trasferimenti e Articoli subito, Posizioni e Impostazioni del magazzino sotto <strong>Configurazione</strong>.</td>
 </tr>
 <tr>
 <td>2</td>
@@ -3030,6 +3030,9 @@
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-reports-hub.it.b8fa17aa9.jpg" alt="I documenti prodotti dall'app"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: I documenti prodotti dall'app">⤢</button></figure></div></article><article class="section" id="setup.reports.designer" data-roles="owner billing"><header><h3>L'editor, in termini da proprietario <a class="permalink" href="#setup.reports.designer" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span><span class="role role-billing">Amministratore fatturazione</span></div></header><div class="body"><p>Vuole una lettera che somigli alla Sua senza imparare un linguaggio di marcatura.</p>
 
 <p>Un documento è una pagina composta da <strong>bande</strong>. L'<em>intestazione</em> porta la Sua carta intestata e il destinatario. Il <em>corpo</em> porta le righe. La striscia di <em>continuazione</em> parte dalla seconda pagina, e il <em>piè di pagina</em> si ripete su ogni pagina con i Suoi termini di pagamento e le menzioni legali. Le modifica in <strong>Progetto</strong> e le verifica in <strong>Anteprima</strong>; <strong>Markup</strong> mostra le stesse bande come testo per il giorno in cui servirà.</p>
+<p>Il designer si apre su ciò che oggi viene stampato. Un documento che nessuno ha progettato mostra il modello standard, e una riga in alto lo dice. La Sua prima modifica si aggiunge a quel modello e lo rende Suo; fino ad allora non viene salvato nulla. Una lingua senza un modello proprio mostra allo stesso modo quello della lingua predefinita, una proforma quello della fattura. Dove la lettera standard stampa un documento, la Sua prima modifica sostituisce la lettera. <strong>Ripristina il modello predefinito</strong> toglie di nuovo il Suo modello: il documento torna allo standard, una lingua torna alla lingua predefinita. La domanda compare solo se c'è un modello Suo da perdere, e Annulla lo riporta.</p>
+<p>Due persone possono lavorare ai modelli nello stesso momento. Salva cambia solo ciò che Lei ha modificato: ciò che un'altra persona ha salvato mentre la Sua pagina era aperta resta. Se entrambe hanno modificato lo stesso documento nella stessa lingua, vale l'ultimo salvataggio. Se i modelli salvati non si possono leggere, non viene salvato nulla e il Suo lavoro resta aperto sulla pagina.</p>
+<p>Prima di salvare, il designer stampa per prova ogni modello che Lei ha modificato: con il Suo documento più recente di quel tipo, se ce n'è uno, con un esempio in cui ogni campo è compilato e senza dati. Se uno non si può stampare, non viene salvato nulla. Il messaggio indica il documento, la lingua, il punto e la causa, e si apre quel documento. Un modello che Lei non ha modificato non viene controllato e non La blocca mai. Le immagini non fanno parte della prova.</p>
 <table>
 <thead>
 <tr>
@@ -3072,6 +3075,7 @@
 </tbody>
 </table>
 <p>Due fatti Le evitano sorprese. Lo standard della lettera stampa il destinatario nella finestra a destra per uno spazio francese e a sinistra per uno tedesco, salvo Sua diversa impostazione. E un progetto che non riesce a essere generato non blocca mai un documento: subentra il layout incorporato. Se era il Suo layout, l'app glielo dice; il registro della schermata <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/developer">Sviluppatore</a> indica il motivo e il punto del layout.</p>
+<p><strong>Chi può progettare.</strong> Il proprietario e chiunque abbia il permesso <strong>Progettare i documenti</strong> nella pagina <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/roles">Ruoli</a>. Il permesso comprende le immagini: chi lo ha aggiunge immagini alla libreria e le sostituisce. Se Lei ha soltanto <strong>Gestire la libreria dei documenti</strong>, si occupa dei link di quella libreria: è un altro permesso e non apre l'editor dei report.</p>
 <blockquote class="warn"><p><strong>Attenzione</strong> Le parole di un progetto non sono una consulenza legale. L'aspetto e la traduzione da soli non stabiliscono la conformità legale né soddisfano un obbligo di fatturazione elettronica. Ciò che una fattura deve dire si decide in <a href="it.html">La Sua identità legale</a> e lo conferma il Suo commercialista.</p>
 </blockquote>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="it.html#user.money.reports.editor">L'editor dei report</a> · <a href="it.html">Modelli pronti</a> · <a href="it.html#user.money.reports.languages">Un progetto per lingua</a></p>
@@ -3237,6 +3241,8 @@
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>Lo scambio di modelli è una funzione (<strong>Esporta e importa i modelli di report</strong>), tra le funzioni dei report in <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/features">Funzionalità</a>. La attivi per prima.</li>
+<li>Un layout posizionato ha un proprio file: <strong>Esporta XML</strong> e <strong>Importa XML</strong>. Senza un layout proprio, un documento fornisce la sua lettera standard come punto di partenza. Il file torna esattamente come è stato scritto, con i suoi cicli e le sue condizioni. Un layout non leggibile viene rifiutato e l'app indica il punto dell'errore.</li>
+<li>Un file di modello e un file di layout indicano la propria lingua. Se non è la lingua sullo schermo, l'app chiede una sola volta, apre quella lingua e importa lì il file. Una lingua che l'editor non offre viene rifiutata. Il file di modello contiene anche la fascia in alto nella pagina 2.</li>
 <li>Lo strumento richiede il codice sorgente dell'app; è per la persona che gestisce la Sua installazione, non per l'uso quotidiano.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="it.html#user.money.reports.editor">L'editor dei report</a> · <a href="it.html#user.money.reports.invoice-template">Il modello PDF della fattura</a></p>

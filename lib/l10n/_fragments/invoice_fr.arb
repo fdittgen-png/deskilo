@@ -413,7 +413,6 @@
   "invoiceTemplateBodyLabel": "Bande de corps (les lignes de la facture)",
   "invoiceTemplateReset": "Réinitialiser au modèle par défaut",
   "invoiceTemplatePreview": "Aperçu",
-  "invoiceTemplateNoPreview": "Émettez d'abord une facture — l'aperçu rend la plus récente.",
   "reminderPdfTitleFriendly": "Rappel de paiement",
   "reminderPdfTitleFirm": "Relance",
   "reminderPdfTitleLevel": "Relance {level}",
@@ -1273,6 +1272,17 @@
   "reportImageUnavailable": "L'image n'a pas pu être lue pour le moment",
   "@reportImageUnavailable": {
     "description": "#2586 report image failure"
+  },
+  "reportImageUploadForbidden": "L'image n'a pas été enregistrée. Il faut pour cela le droit « {right} » ; un propriétaire de l'espace peut l'accorder dans Gestion des rôles.",
+  "@reportImageUploadForbidden": {
+    "description": "Notice when the server refuses to store a picture of the image library of the reports.",
+    "placeholders": {
+      "right": {
+        "type": "String",
+        "example": "Design the documents",
+        "description": "The name of the right that is missing, as the page of the roles shows it (permDesignDocuments)."
+      }
+    }
   },
   "reportImageInvalid": "Le fichier n'est pas une image utilisable",
   "@reportImageInvalid": {

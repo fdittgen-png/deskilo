@@ -58,7 +58,7 @@ Future<void> printTillDocument(
     font: (asset) async => pw.Font.ttf(await rootBundle.load(asset)),
   );
   var bytes = await printed(xml);
-  if (bytes == null && template.ownsLayout(xml)) {
+  if (bytes == null && template.layoutFor(kindId) != null) {
     bytes = await printed(defaultTillLayoutXml(kindId, paper: roll));
     // said only of a paper that came out: without one the caller says that nothing was printed
     if (bytes != null) designFallbacks.add();

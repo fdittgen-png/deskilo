@@ -792,7 +792,7 @@ Vende merce o tiene un magazzino e vuole sapere dove trovare articoli, posizioni
 
 | # | Faccia questo | Dove si trova dopo |
 |---|---|---|
-| 1 | Attivi **Magazzino: articoli, posizioni, consegne, spostamenti** (sotto **Servizi**). | Nel menu compare un gruppo **Magazzino**: Magazzino, Movimenti, Trasferimenti e Articoli subito, Posizioni e Impostazioni del magazzino sotto **Configurazione**. |
+| 1 | Attivi **Magazzino: articoli, posizioni, consegne, spostamenti** (sotto **Servizi**). | Nel menu compare un gruppo **Magazzino**: Magazzino (con la scheda Movimenti), Trasferimenti e Articoli subito, Posizioni e Impostazioni del magazzino sotto **Configurazione**. |
 | 2 | Aggiunga la sua prima posizione: **Magazzino → Configurazione → Posizioni → Aggiungi una posizione** (per esempio il magazzino principale, poi gli scaffali al suo interno). | **Magazzino → Configurazione → Posizioni** |
 | 3 | Aggiunga il suo primo articolo: **Magazzino → Articoli → Aggiungi un articolo**. Un articolo è un servizio che tiene in magazzino: lo scelga e le sue impostazioni di magazzino si aprono con l’impostazione già attiva (unità, unità di confezione, codici). Aggiunga prima il servizio in **Servizi** se non esiste. | **Magazzino → Articoli** |
 | 4 | Attivi **Acquisti** e **Ordinare ai fornitori** per ordinare merce, poi **Ricezione a magazzino** per sistemare una consegna dal suo ordine. | **Acquisti e fornitori → Ordini**, poi **Registra la consegna** |
@@ -2040,6 +2040,12 @@ Vuole una lettera che somigli alla Sua senza imparare un linguaggio di marcatura
 
 Un documento è una pagina composta da **bande**. L'*intestazione* porta la Sua carta intestata e il destinatario. Il *corpo* porta le righe. La striscia di *continuazione* parte dalla seconda pagina, e il *piè di pagina* si ripete su ogni pagina con i Suoi termini di pagamento e le menzioni legali. Le modifica in **Progetto** e le verifica in **Anteprima**; **Markup** mostra le stesse bande come testo per il giorno in cui servirà.
 
+Il designer si apre su ciò che oggi viene stampato. Un documento che nessuno ha progettato mostra il modello standard, e una riga in alto lo dice. La Sua prima modifica si aggiunge a quel modello e lo rende Suo; fino ad allora non viene salvato nulla. Una lingua senza un modello proprio mostra allo stesso modo quello della lingua predefinita, una proforma quello della fattura. Dove la lettera standard stampa un documento, la Sua prima modifica sostituisce la lettera. **Ripristina il modello predefinito** toglie di nuovo il Suo modello: il documento torna allo standard, una lingua torna alla lingua predefinita. La domanda compare solo se c'è un modello Suo da perdere, e Annulla lo riporta.
+
+Due persone possono lavorare ai modelli nello stesso momento. Salva cambia solo ciò che Lei ha modificato: ciò che un'altra persona ha salvato mentre la Sua pagina era aperta resta. Se entrambe hanno modificato lo stesso documento nella stessa lingua, vale l'ultimo salvataggio. Se i modelli salvati non si possono leggere, non viene salvato nulla e il Suo lavoro resta aperto sulla pagina.
+
+Prima di salvare, il designer stampa per prova ogni modello che Lei ha modificato: con il Suo documento più recente di quel tipo, se ce n'è uno, con un esempio in cui ogni campo è compilato e senza dati. Se uno non si può stampare, non viene salvato nulla. Il messaggio indica il documento, la lingua, il punto e la causa, e si apre quel documento. Un modello che Lei non ha modificato non viene controllato e non La blocca mai. Le immagini non fanno parte della prova.
+
 | Elemento | Che cosa Le dà | Lo scelga quando |
 |---|---|---|
 | Modelli predefiniti (**Professionale**, **Classico**, **Semplice**, **Dettagliato**, **Lettera formale**) | Un progetto finito da cui partire. I modelli differiscono per fatture, proforma, estratti conto, accordi e solleciti; i documenti strutturali hanno un solo layout fornito | Sempre: parta da **Professionale** e cambi poco |
@@ -2050,6 +2056,8 @@ Un documento è una pagina composta da **bande**. L'*intestazione* porta la Sua 
 | Scambio di modelli | Un progetto scritto in un file e riletto | Una persona o uno strumento esterno all'app lo modifica |
 
 Due fatti Le evitano sorprese. Lo standard della lettera stampa il destinatario nella finestra a destra per uno spazio francese e a sinistra per uno tedesco, salvo Sua diversa impostazione. E un progetto che non riesce a essere generato non blocca mai un documento: subentra il layout incorporato. Se era il Suo layout, l'app glielo dice; il registro della schermata [Sviluppatore](https://fdittgen-png.github.io/deskilo/#/developer) indica il motivo e il punto del layout.
+
+**Chi può progettare.** Il proprietario e chiunque abbia il permesso **Progettare i documenti** nella pagina [Ruoli](https://fdittgen-png.github.io/deskilo/#/roles). Il permesso comprende le immagini: chi lo ha aggiunge immagini alla libreria e le sostituisce. Se Lei ha soltanto **Gestire la libreria dei documenti**, si occupa dei link di quella libreria: è un altro permesso e non apre l'editor dei report.
 
 > **Attenzione** Le parole di un progetto non sono una consulenza legale. L'aspetto e la traduzione da soli non stabiliscono la conformità legale né soddisfano un obbligo di fatturazione elettronica. Ciò che una fattura deve dire si decide in [La Sua identità legale](Guida-utente#la-sua-identità-legale) e lo conferma il Suo commercialista.
 
@@ -2208,6 +2216,8 @@ Una persona tecnica La sta aiutando e un progetto va modificato o verificato fuo
 **Da sapere**
 
 - Lo scambio di modelli è una funzione (**Esporta e importa i modelli di report**), tra le funzioni dei report in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features). La attivi per prima.
+- Un layout posizionato ha un proprio file: **Esporta XML** e **Importa XML**. Senza un layout proprio, un documento fornisce la sua lettera standard come punto di partenza. Il file torna esattamente come è stato scritto, con i suoi cicli e le sue condizioni. Un layout non leggibile viene rifiutato e l'app indica il punto dell'errore.
+- Un file di modello e un file di layout indicano la propria lingua. Se non è la lingua sullo schermo, l'app chiede una sola volta, apre quella lingua e importa lì il file. Una lingua che l'editor non offre viene rifiutata. Il file di modello contiene anche la fascia in alto nella pagina 2.
 - Lo strumento richiede il codice sorgente dell'app; è per la persona che gestisce la Sua installazione, non per l'uso quotidiano.
 
 **Vedi anche:** [L'editor dei report](Guida-utente#leditor-dei-report) · [Il modello PDF della fattura](Guida-utente#il-modello-pdf-della-fattura)

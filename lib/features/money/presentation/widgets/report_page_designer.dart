@@ -15,6 +15,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/invoice_pdf_template.dart';
 import '../../domain/invoice_report.dart';
 import '../../providers/money_providers.dart';
+import 'report_band_words.dart';
 import 'report_image_notice.dart';
 import 'report_page_style.dart';
 import 'report_preview.dart';
@@ -39,6 +40,7 @@ class ReportPageDesigner extends ConsumerStatefulWidget {
     required this.header,
     required this.body,
     required this.footer,
+    this.continuation = '',
     required this.headerLabel,
     required this.bodyLabel,
     required this.footerLabel,
@@ -56,6 +58,9 @@ class ReportPageDesigner extends ConsumerStatefulWidget {
   final TextEditingController header;
   final TextEditingController body;
   final TextEditingController footer;
+
+  /// The strip of page 2, which has no field here: the preview reads it, so that a fault in it is named before printing.
+  final String continuation;
   final String headerLabel;
   final String bodyLabel;
   final String footerLabel;
@@ -97,10 +102,12 @@ class ReportPageDesignerState extends ConsumerState<ReportPageDesigner> {
   /// '100 %' — a number, not a translatable phrase.
   String _zoomLabel(double zoom) => appFormatOf(context).fractionPercent(zoom);
 
+  /// The bands the preview merges with the data.
   ReportBands get _bands => ReportBands(
         header: widget.header.text,
         body: widget.body.text,
         footer: widget.footer.text,
+        continuation: widget.continuation,
       );
 
   GlobalKey<ReportVisualEditorState> _keyOf(String band) =>
@@ -252,7 +259,8 @@ class ReportPageDesignerState extends ConsumerState<ReportPageDesigner> {
     final report = renderReportBands(bands: _bands, data: data);
     if (report == null) {
       // #822 — say WHAT is wrong, not that something is.
-      final why = reportBandsError(bands: _bands, data: data) ?? '';
+      final fault = reportBandsError(bands: _bands, data: data);
+      final why = fault == null ? '' : reportBandFaultText(fault, l10n);
       return Text(
         l10n.reportDesignerError(why),
         key: const ValueKey('report-designer-preview-error'),
@@ -306,8 +314,7 @@ class ReportPageDesignerState extends ConsumerState<ReportPageDesigner> {
     final showDesign = widget.sideBySide || !_preview;
     final showPreview = widget.sideBySide || _preview;
     if (showDesign) _measurePages();
-    final design = _page(_designContent(),
-        key: const ValueKey('report-designer-page'));
+    final design = _page(_designContent(), key: const ValueKey('report-designer-page'));
     final preview = _page(_previewContent(l10n));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

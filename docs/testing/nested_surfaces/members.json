@@ -4,5 +4,7 @@
     "lib/features/members/presentation/widgets/privacy_admin_sheets.dart::showAppDatePicker>inline": 1,
     "lib/features/members/presentation/widgets/privacy_admin_sheets.dart::showAppFormSheet>inline": 5
   },
-  "excluded": {}
+  "excluded": {
+    "lib/features/members/presentation/widgets/client_record_hold_sheets.dart::showScopedFormSheet>inline": "the one sheet that asks a reason, opened by showHoldPlace and showHoldRelease and walked in test/features/members/client_records/client_record_holds_page_test.dart"
+  }
 }

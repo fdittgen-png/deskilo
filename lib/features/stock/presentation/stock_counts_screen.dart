@@ -8,6 +8,8 @@
 // cancels. Nothing moves by recording: only an applied count posts its
 // difference. A refusal says why and changes nothing. A failed read says so
 // and can be asked again, never shown as empty.
+import 'dart:async' show unawaited;
+
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -46,15 +48,37 @@ import 'stock_quantity_field.dart';
 import 'stock_read_failed.dart';
 import 'stock_sheet_opener.dart';
 
-class StockCountsScreen extends ConsumerWidget {
-  const StockCountsScreen({super.key});
+/// The counts of the stock: recorded, waiting for their approval, and decided.
+class StockCountsScreen extends ConsumerStatefulWidget {
+  const StockCountsScreen({super.key, this.addFirst = false});
+
+  /// The way in from the empty stock page: the page opens with a new count already asked.
+  final bool addFirst;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<StockCountsScreen> createState() => _StockCountsScreenState();
+}
+
+class _StockCountsScreenState extends ConsumerState<StockCountsScreen> {
+  /// Whether the count of the way in was asked: once, however often the page is drawn.
+  bool _asked = false;
+
+  /// Asks the count the address wants, as soon as the business is known and the person may count in it.
+  void _askFirst(String workspaceId) {
+    if (!widget.addFirst || _asked) return;
+    _asked = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_count(workspaceId));
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final held = ref.watch(myPermissionsProvider);
     final mayCount = held.contains(WorkspacePermission.manageStock);
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    if (workspaceId != null && mayCount) _askFirst(workspaceId);
     // #4795 slice 4 -- a Records page: the counts in a table at the desk, cards on a phone, "Count stock" in the bar
     return MasterListPage(
       title: l10n.stockCountsTitle,
@@ -62,7 +86,7 @@ class StockCountsScreen extends ConsumerWidget {
           ? ListNew(
               key: const ValueKey('stock-count-open'),
               label: l10n.stockCountsOpen,
-              onPressed: workspaceId == null ? null : () => _count(context, ref, workspaceId),
+              onPressed: workspaceId == null ? null : () => _count(workspaceId),
             )
           : null,
       actions: [
@@ -83,7 +107,8 @@ class StockCountsScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _count(BuildContext context, WidgetRef ref, String workspaceId) async {
+  /// Asks a new count in its sheet; the list is read again when one was recorded.
+  Future<void> _count(String workspaceId) async {
     // #4537 -- the business's reasons of a stock count's difference, where count reasons are on: a failed read opens the
     // sheet with the words alone
     final reasons = ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockCountReasons)
@@ -94,7 +119,7 @@ class StockCountsScreen extends ConsumerWidget {
             fallback: (_) => const <CashReason>[], // empty-ok: unread, the count takes its words alone
           )
         : const <CashReason>[];
-    if (!context.mounted) return;
+    if (!mounted) return;
     await StockSheetOpener(ref).open(
       context,
       workspaceId,

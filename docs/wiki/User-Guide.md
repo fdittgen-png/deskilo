@@ -3864,12 +3864,13 @@ If a step is refused because the engagement moved on meanwhile, it is read again
 
 Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything about items and stock is reached there, and only there is it set up. Its daily pages stand directly under its name; **Reports** holds the stock value and the expiry report, and **Setup** the places, the handling units, the item groups and the stock settings.
 
-- **Stock** shows what is on hand by item, variant, lot and place, with the exact quantity.
-- **Movements** is the log of every movement; open one to see what moved, as stored and as entered.
+- **Stock** shows what is on hand by item, variant, lot and place, with the exact quantity. The page has two tabs, **On hand** and **Movements**. **Movements** is the log of every movement; open one to see what moved, as stored and as entered.
 - **Transfers** shows the goods that are on their way between two sites, and is where you move goods, receive what arrived and take goods out.
 - **Items** is the item registry: each item's stock settings, its variants and its supplier articles.
 - **Places** holds the sites, zones, shelves and bins with their addresses.
 - **Stock settings** keeps every stock parameter on one page: the stock features with their switches, and the stock rules. A stock setting you find elsewhere links here. Each rule is changed by whoever holds its own right (most by **Edit workspace settings**, the count and expiry rules by **Move goods in and out of stock**); a rule you may not change shows its value and says which right changes it.
+
+**When nothing is in stock yet.** Without a place or an item, the page **Stock** offers **Add your first place** and **Add your first item**. With both, it says *Nothing is in stock yet.* and offers two ways to begin. **Enter what is on your shelves** opens a new stock count: choose the item and the place, type how much lies there and record it. Once the count is applied, the goods are in stock. An item kept by lot or with variants comes in with a delivery instead. **New purchase order** orders goods from a supplier. Each button appears only where its feature is on (*Stock counts*, *Order from suppliers*) and your role allows it. The empty tab **Movements** says *Every delivery, transfer, sale and correction of your goods will stand here.*
 
 **Moving goods.** On **Transfers**, **Move goods** takes an item from one place to another. Two places of the same site move the goods at once; places of different sites load them onto the way, and they stay on the way, visible on **Transfers**, until the other site receives them. **Receive** on a load takes all or part of it onto a place of the destination site; what you leave out stays on the way. A quantity is exact as you type it, and a request that asks for more than is on hand is refused whole: nothing moves.
 
@@ -3921,11 +3922,12 @@ Open **Stock → Reorder** (the feature *Reorder points* must be on). The page h
 
 You want one list that says, for every item and variant, what it is, what it costs and sells for, where it belongs and how much there is.
 
-Open **Stock → Items**. Each item shows its name, then its price, what is on hand and its home place, and a badge when the item needs something: *Low stock*, *No price* or *No place*. On a phone each item is a card; on a tablet held sideways or a computer the items are a table with the columns **Name**, **Price**, **On hand**, **Home place**, **Group** and **Status**, sorted by a click on **Name**, **Price** or **On hand**. Open an item to see and change everything about it ([An item's page](#an-items-page)), or act on it from the list ([Acting on an item from the list](#acting-on-an-item-from-the-list)).
+Open **Stock → Items**. Each item shows its name, its price, what is on hand and its home place, and a badge when the item needs something: *Low stock* or *No price*. On a phone each item is a card; on a tablet held sideways or a computer the items are a table with the columns **Name**, **Price incl. VAT**, **VAT**, **On hand**, **Home place**, **Group** and **Status**, sorted by a click on **Name**, **Price incl. VAT** or **On hand**. A business that charges no VAT sees **Price** and no column **VAT**. One click on an item opens it, to see and change everything about it ([An item's page](#an-items-page)); you can also act on it from the list ([Acting on an item from the list](#acting-on-an-item-from-the-list)).
 
-- **Filter** by a place to see what is homed in it and in the places below it, or choose the chip *Without a home place* to see what still needs one.
+- **Filter** by a place to see what is homed in it and in the places below it, or choose the chip *Without a home place* to see what has none. The chip appears only while you have more than one place, and so does the grey *No home place* on an item: it is no warning.
 - **Search** by name, barcode or address. Typing or scanning a barcode into the search and confirming opens that item.
 - Long lists load by pages: choose *Show more*.
+- While there is no item, the page says *No items yet. Add what you sell or keep in stock.* and offers **Add an item**.
 - The last known cost appears on the item's page only if your role may see finances or manage purchases; otherwise it says *cost not shown*. A cost that no delivery has given yet stays *cost unknown*, never zero.
 
 <!-- anchor: user.money.stock.actions -->
@@ -3936,13 +3938,13 @@ Open **Stock → Items**. Each item shows its name, then its price, what is on h
 You want to change one thing about an item — its price, its place, its group — without opening its page.
 
 - **On a phone**, each card ends with a row of chips, each an icon and a word: **Edit** (name, price and VAT), **Place**, **Group**, **Tags**, **Settings**, **Variants** and **Suppliers**. Swipe the row sideways when it does not fit. A chip opens the same editor as the item's page; tap the card itself to open the page.
-- **On a tablet held sideways or a computer**, click a line to select it: it is highlighted and marked with a tick. The bar above the table then names the item and offers **Edit name, price and VAT**, **Place**, **Group**, **Tags**, **Stock settings**, **Variants**, **Supplier items** and **Open**. The arrow keys move the selection; Enter or a double click opens the item beside the list; **Clear the selection** lets go of it.
-- With nothing selected, the bar says *Select an item to act on it* and offers **Add an item**. The search, the place and *Without a home place* sit at its left.
+- **On a tablet held sideways or a computer**, tick the box at the start of a line. The bar above the table then names the item and offers **Edit item**, **Place**, **Group**, **Tags**, **Stock settings**, **Variants**, **Supplier items** and **Open**. The box only chooses the item for the bar; a click anywhere else on the line opens the item beside the list. The arrow keys walk the lines, Space ticks one and Enter opens it; **Clear the selection** takes the tick away. The same actions stand in the menu of each line: click its three dots, or right-click the line.
+- With nothing ticked, the bar says *Tick an item to act on it* and offers **Add an item**. The search, the place and *Without a home place* sit at its left.
 
 **Good to know**
 
-- Only what your role allows is offered: on a phone the other chips are not shown, so whoever may only see the stock has none; on a computer they are greyed out. **Edit name, price and VAT** needs the right to manage services, the rest the right to manage the stock.
-- After a save the list reads the item again: the line stays selected and shows its new values.
+- Only what your role allows is offered: on a phone and in the menu of a line the other actions are not shown, so whoever may only see the stock has none; in the bar on a computer they are greyed out. **Edit item** needs the right to manage services or the right to manage the stock, the rest the right to manage the stock.
+- After a save the list reads the item again: the line stays ticked and shows its new values.
 - **Group** and **Tags** appear where the business uses item groups and tags.
 
 **See also:** [The item registry](#the-item-registry) · [An item's page](#an-items-page)
@@ -3954,9 +3956,9 @@ You want to change one thing about an item — its price, its place, its group �
 
 You want everything about one item in one place, and to change each part where you read it.
 
-Tap an item's card in **Stock → Items** on a phone: it opens as a page of its own. On a tablet held sideways or a computer, double-click its line, press Enter on it or choose **Open**: it opens beside the list, which keeps its search, filters and selection. Each part of the page has its own action, named for what it changes:
+Tap an item's card in **Stock → Items** on a phone: it opens as a page of its own. On a tablet held sideways or a computer, click its line or press Enter on it: it opens beside the list, which keeps its search, filters and tick. The address names the item that is open: a link or a reload opens the same one, and going back closes it. Each part of the page has its own action, named for what it changes:
 
-- **Overview**: the price, the VAT, the unit, the barcode and the last known cost. **Edit name, price and VAT** opens the form **Edit item**.
+- **Overview**: the price, the VAT, the unit, the barcode and the last known cost. **Edit item** opens the form of the same name.
 - **Stock**: what is on hand and the home place, of the item or of each variant, and **Where it is**: the first places that hold it (**See every place** lists them all). **Change home place** says where the item belongs: its aisle, shelf or bin. It is advice for putting away, counting and picking: stock may sit elsewhere, and changing it moves nothing. **Edit units, codes and tracking** opens the item's stock settings.
 - **Group and tags**, where the business uses them: the group the item is in. **Change group** moves it and shows where each setting comes from; **Edit tags** binds or retires its tags.
 - **Variants**: the variants on sale, with their own prices. **Edit variants** adds or changes them.
@@ -3972,7 +3974,7 @@ Tap an item's card in **Stock → Items** on a phone: it opens as a page of its 
 
 **Good to know**
 
-- **Edit name, price and VAT** needs the right to manage services; every other action needs the right to manage the stock. Whoever may only see the stock reads the overview, the stock and the variants, without any action.
+- **Edit item** needs the right to manage services or the right to manage the stock; every other action needs the right to manage the stock. Whoever may only see the stock reads the overview, the stock and the variants, without any action.
 - **Sale unit** and **Purchase unit** in the item's editor are the units a line starts in. Left empty they follow the item's group, live: the field reads *Group: <unit>*. One you pick is the item's own, and **Use the group's** gives it back. The inventory unit is fixed once the stock has moved in it.
 - The badges at the top of the page name what the item still needs.
 - After a save the page shows the new value at once, and so does the list.
@@ -5618,6 +5620,21 @@ Making anonymous and erasing cannot be taken back.
 4. Read what became of each record: done, left as it is with the reason, or failed. Every record is judged again at that moment: one that changed since, is held or is no longer due stays as it is.
 
 If the answer does not arrive, the page says that it does not know the outcome. Ask again: it is the same disposal and nothing is done twice.
+
+**Keep a record: the hold**
+
+A hold keeps records from being disposed of until somebody releases it. It stands on one record, or on all client records of the business. The page lists the holds in place below the records, the one on the whole business first: who placed it, when and why, and of a record its client, kind, day and state. Whoever administers the client records sees the holds, places them and releases them; nobody else is shown one.
+
+- **Place a hold:** tap **Place a hold** at a record, or **Place a hold on all records** below the list, and write the reason. A hold on all records stops the disposal for every client while it stands, whatever is due.
+- **See why:** tap **Why it is kept** at a record a hold keeps.
+- **Release it:** tap **Release the hold** and write the reason. The release itself disposes of nothing; a record that is due and that no other hold keeps can then be chosen. If somebody else released it first, the page says so.
+
+**Name a policy for a record to review**
+
+1. At the record, tap **Name a policy**. The policies in force for records of its kind are shown, each with its months and what happens at the end.
+2. Choose one and confirm. Naming a policy disposes of nothing; from then on it says when the record is due.
+
+If somebody changed the record in the meantime, the page says so and shows it anew. If no policy fits, whoever may change the settings of the business sets one under **Retention policies**.
 
 **Good to know**
 

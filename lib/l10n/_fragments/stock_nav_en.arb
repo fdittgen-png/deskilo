@@ -2,7 +2,7 @@
   "@@locale": "en",
   "stockItemsTitle": "Items",
   "stockItemsIntro": "The items the business keeps and sells: each one's settings, variants and supplier articles.",
-  "stockItemsEmpty": "No items yet. An item is a service you keep in stock: choose Add an item.",
+  "stockItemsEmpty": "No items yet. Add what you sell or keep in stock.",
   "stockSettingsTitle": "Stock settings",
   "stockSettingsFeatures": "Stock features",
   "stockSettingsValues": "Stock rules",

@@ -114,7 +114,7 @@ enum ReportDocument {
 /// One report the designer can edit and the exchange format can carry.
 class ReportKind {
   const ReportKind({required this.id, required this.slot,
-      this.numbersFirstPage = false, this.papers = Paper.sheets});
+      this.numbersFirstPage = false, this.papers = Paper.sheets, this.takesLayout = true});
 
   /// The id used in the editor, the export file and every widget key.
   final String id;
@@ -128,10 +128,17 @@ class ReportKind {
   /// paper is never scaled to it.
   final List<Paper> papers;
 
+  /// Whether a positioned layout can print this report. One that cannot is always printed from its bands.
+  final bool takesLayout;
+
   /// #3852 — the paper this kind is printed on for a business whose
   /// documents are printed on [business]: that paper when the kind declares
   /// it, else null, its design's own.
   Paper? printedOn(Paper? business) => business != null && papers.contains(business) ? business : null;
+
+  /// The ids of the reports whose design may print this one, its own before the other: a proforma without a design of its
+  /// own takes the invoice's.
+  List<String> get designedBy => [id, if (slot is ReportProformaSlot) 'invoice'];
 
   bool get isReminder => slot is ReportReminderSlot;
 
@@ -186,8 +193,9 @@ const List<ReportKind> fixedReportKinds = [
   ReportKind(id: 'customer_statement_period', slot: ReportDocSlot('customer_statement_period')),
   // #4431 — the stock's expiry report, from the stock page.
   ReportKind(id: 'stock_expiry', slot: ReportDocSlot('stock_expiry')),
-  ReportKind(id: 'badges', slot: ReportDocSlot('badges')),
-  ReportKind(id: 'space_codes', slot: ReportDocSlot('space_codes')),
+  // The two cover sheets go before pages of codes and are drawn from their bands alone.
+  ReportKind(id: 'badges', slot: ReportDocSlot('badges'), takesLayout: false),
+  ReportKind(id: 'space_codes', slot: ReportDocSlot('space_codes'), takesLayout: false),
   // #4481 — the till's receipt and its day report, on a roll; #4367 — the day report also on A4, for the books.
   ReportKind(id: 'till_receipt', slot: ReportDocSlot('till_receipt'), papers: Paper.rolls),
   ReportKind(id: 'till_day_report', slot: ReportDocSlot('till_day_report'), papers: [...Paper.rolls, Paper.a4]),

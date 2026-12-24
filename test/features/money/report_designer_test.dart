@@ -11,14 +11,16 @@ import 'dart:convert' show base64Decode;
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/presentation/report_edit_history.dart';
+import 'package:deskilo/features/money/presentation/widgets/report_band_words.dart';
 import 'package:deskilo/features/money/presentation/widgets/report_page_style.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
 import '../../helpers/screens/invoices.dart' show pumpInvoices, seededMoney;
-import '../../helpers/screens/report_designer.dart' show openEditor;
+import '../../helpers/screens/report_designer.dart' show openEditor, pickPreset;
 
 final _png = base64Decode(
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQ'
@@ -26,6 +28,8 @@ final _png = base64Decode(
 
 
 Future<void> reset(WidgetTester tester) async {
+  await tester.ensureVisible(find.byKey(const ValueKey('invoice-template-reset')));
+  await tester.pump();
   await tester.tap(find.byKey(const ValueKey('invoice-template-reset')));
   await tester.pumpAndSettle();
 }
@@ -50,6 +54,9 @@ Finder _keyPrefix(String prefix) => find.byWidgetPredicate((w) {
       return key is ValueKey<String> && key.value.startsWith(prefix);
     });
 
+/// A placeholder no band can fill.
+const _fault = '{{ number | nosuchfilter }}';
+
 void main() {
   group('image markup (#822)', () {
     test('![name|size|align] parses and round-trips; a bare name stays '
@@ -69,18 +76,56 @@ void main() {
       expect(reportImageAlignment(block.align), Alignment.centerRight);
     });
 
-    test('a broken band names itself and the engine\'s reason; a sound '
+    test('a broken band names itself and the placeholder at fault; a sound '
         'one reports nothing', () {
       const broken =
           ReportBands(header: '# ok', footer: '{{ number | nosuchfilter }}');
       final why = reportBandsError(bands: broken, data: const {'voided': false});
       expect(why, isNotNull);
-      expect(why, startsWith('footer:'));
+      expect(why!.band, ReportBandPart.footer);
+      expect(why.refusal.place, '{{ number | nosuchfilter }}');
       expect(
           reportBandsError(
               bands: const ReportBands(header: '# {{ number }}'),
               data: const {'number': '1'}),
           isNull);
+    });
+
+    test('a broken strip of page 2 names itself too', () {
+      const broken = ReportBands(header: '# ok', continuation: '{{ number | nosuchfilter }}');
+      expect(reportBandsError(bands: broken, data: const {})?.band, ReportBandPart.continuation);
+    });
+
+    test('a field without a value is no mistake, and what cannot print always has a reason', () {
+      const sound = ReportBands(body: '{% if number contains "A" %}x{% endif %}');
+      expect(renderReportBands(bands: sound, data: const {}), isNotNull);
+      expect(reportBandsError(bands: sound, data: const {}), isNull);
+      const broken = ReportBands(body: '{{ total | times: 2 }}');
+      expect(renderReportBands(bands: broken, data: const {}), isNull);
+      expect(reportBandsError(bands: broken, data: const {})?.band, ReportBandPart.body);
+    });
+
+    test('a mistake is told with its band and the placeholder at fault, in each language', () {
+      for (final locale in AppLocalizations.supportedLocales) {
+        final l10n = lookupAppLocalizations(locale);
+        final names = {for (final band in ReportBandPart.values) band: reportBandName(band, l10n)};
+        expect(names.values.toSet(), hasLength(4), reason: '$locale');
+        for (final MapEntry(key: band, value: name) in names.entries) {
+          final fault = reportBandsError(
+            bands: switch (band) {
+              ReportBandPart.header => const ReportBands(header: _fault),
+              ReportBandPart.body => const ReportBands(body: _fault),
+              ReportBandPart.footer => const ReportBands(footer: _fault),
+              ReportBandPart.continuation => const ReportBands(header: '# ok', continuation: _fault),
+            },
+            data: const {},
+          )!;
+          expect(fault.band, band);
+          final text = reportBandFaultText(fault, l10n);
+          expect(text, allOf(startsWith(name), contains(_fault)), reason: '$locale');
+          expect(text, isNot(contains(band.name)), reason: '$locale');
+        }
+      }
     });
   });
 
@@ -88,50 +133,53 @@ void main() {
     test('typing coalesces into one step, a structural change is its own, '
         'undo and redo walk the stack, a redo tail dies on a new push', () {
       final t0 = DateTime.utc(2026, 9, 2, 10);
-      final h = ReportEditHistory(const ReportBands())
-        ..push(const ReportBands(header: 'a'), at: t0)
-        ..push(const ReportBands(header: 'ab'),
+      final h = ReportEditHistory(const ReportDraft())
+        ..push(const ReportDraft(bands: ReportBands(header: 'a')), at: t0)
+        ..push(const ReportDraft(bands: ReportBands(header: 'ab')),
           at: t0.add(const Duration(milliseconds: 200)))
-        ..push(const ReportBands(header: 'abc'),
+        ..push(const ReportDraft(bands: ReportBands(header: 'abc')),
           at: t0.add(const Duration(milliseconds: 400)));
       expect(h.length, 2, reason: 'three keystrokes, one step');
-      h.push(const ReportBands(header: 'PRESET'),
+      h.push(const ReportDraft(bands: ReportBands(header: 'PRESET')),
           at: t0.add(const Duration(milliseconds: 500)), step: true);
       expect(h.length, 3);
-      expect(h.undo().header, 'abc');
-      expect(h.undo().header, '');
+      expect(h.undo().bands.header, 'abc');
+      expect(h.undo().bands.header, '');
       expect(h.canUndo, isFalse);
-      expect(h.redo().header, 'abc');
-      h.push(const ReportBands(header: 'new'),
+      expect(h.redo().bands.header, 'abc');
+      h.push(const ReportDraft(bands: ReportBands(header: 'new')),
           at: t0.add(const Duration(seconds: 5)));
       expect(h.canRedo, isFalse);
-      expect(h.current.header, 'new');
+      expect(h.current.bands.header, 'new');
       // Unchanged bands push nothing.
-      h.push(const ReportBands(header: 'new'),
+      h.push(const ReportDraft(bands: ReportBands(header: 'new')),
           at: t0.add(const Duration(seconds: 9)));
       expect(h.length, 3);
     });
   });
 
   testWidgets('the editor opens as a PAGE in Visual mode with undo / redo '
-      'in the toolbar; reset is a step undo takes back', (tester) async {
+      'in the toolbar; a preset is a step undo takes back', (tester) async {
     await pumpInvoices(tester, money: await seededMoney());
     await openEditor(tester);
     expect(find.byKey(const ValueKey('report-designer-page')), findsOneWidget);
     IconButton undo() => tester
         .widget<IconButton>(find.byKey(const ValueKey('report-designer-undo')));
     expect(undo().onPressed, isNull);
-
-    await reset(tester);
-    expect(undo().onPressed, isNotNull);
     expect(await markupOf(tester, 'header'), contains('{{ number }}'));
+    final standard = await markupOf(tester, 'body');
+
+    await pickPreset(tester, 'simple');
+    expect(undo().onPressed, isNotNull);
+    final simple = await markupOf(tester, 'body');
+    expect(simple, isNot(standard));
 
     await tester.tap(find.byKey(const ValueKey('report-designer-undo')));
     await tester.pumpAndSettle();
-    expect(await markupOf(tester, 'header'), isEmpty);
+    expect(await markupOf(tester, 'body'), standard);
     await tester.tap(find.byKey(const ValueKey('report-designer-redo')));
     await tester.pumpAndSettle();
-    expect(await markupOf(tester, 'header'), contains('{{ number }}'));
+    expect(await markupOf(tester, 'body'), simple);
     // The page counts its pages.
     expect(find.byKey(const ValueKey('report-designer-pages')), findsOneWidget);
   });
@@ -180,14 +228,17 @@ void main() {
     );
   });
 
-  testWidgets('Reset and Templates ask before replacing a layout that '
-      'exists — and not before an empty one', (tester) async {
+  testWidgets('Reset and Templates ask before replacing a design of its own '
+      '— and not before the standard one', (tester) async {
     await pumpInvoices(tester, money: await seededMoney());
     await openEditor(tester);
     await reset(tester);
     expect(find.byKey(const ValueKey('report-designer-replace-confirm')),
         findsNothing);
-    // A second reset over a filled layout asks.
+    await pickPreset(tester, 'verbose');
+    expect(find.byKey(const ValueKey('report-designer-replace-confirm')),
+        findsNothing);
+    // A reset over a design of its own asks.
     await tester.ensureVisible(
         find.byKey(const ValueKey('invoice-template-reset')));
     await tester.pump();
@@ -347,14 +398,20 @@ void main() {
     await tester.pumpAndSettle();
     final error = tester.widget<Text>(
         find.byKey(const ValueKey('report-designer-preview-error')));
-    expect(error.data, contains('footer:'));
+    expect(error.data, allOf(contains('— Footer: '), contains('{{ number | nosuchfilter }}')));
+
+    // The buttons that print the draft say it in the same words.
+    await tester.tap(find.byKey(const ValueKey('invoice-template-quick-preview')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.descendant(of: find.byType(SnackBar), matching: find.text(error.data!)), findsOneWidget);
   });
 
   testWidgets('leaving with unsaved work asks; Keep editing stays, Discard '
       'leaves', (tester) async {
     await pumpInvoices(tester, money: await seededMoney());
     await openEditor(tester);
-    await reset(tester);
+    await pickPreset(tester, 'simple');
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('report-designer-discard')), findsOneWidget);
@@ -376,7 +433,7 @@ void main() {
         findsNothing);
     await tester.tap(find.byKey(const ValueKey('invoice-template-lang-fr')));
     await tester.pumpAndSettle();
-    await reset(tester);
+    await pickPreset(tester, 'simple');
     expect(find.byKey(const ValueKey('invoice-template-lang-own-fr')),
         findsOneWidget);
     await tester.ensureVisible(

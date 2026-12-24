@@ -146,21 +146,20 @@ Future<void> exportBiPdf(
     final pageLabel = l10n.invoicePdfPage;
     Uint8List? bytes;
     if (layout != null) {
-      bytes = await traceTask('bi report pdf', () => tryLayoutPdf(layoutXml: layout, data: data, what: title, // #4731
+      bytes = await traceTask('bi report pdf', () => tryLayoutPdf(layoutXml: layout.xml, data: data, what: 'bi_analytics', // #4731
           print: LayoutPrint(documentTitle: title, pageLabel: pageLabel, watermark: mark,
               additionalBody: biReportBodyWidgets(sections, estimateNote)),
           font: (asset) async => pw.Font.ttf(asset.contains('Bold') ? bold : regular),
           image: (name) => layoutImage(ref, name)));
-      if (bytes == null) reportRefusedLayout(ref, layout);
+      if (bytes == null) reportRefusedDesign(layout);
     }
-    final images = await resolveReportImages(ref, report, strict: true);
-    bytes ??= await traceTask<Uint8List>('bi report pdf', () => buildBiReportPdf( // #4731
+    bytes ??= await traceTask<Uint8List>('bi report pdf', () => printReportBands(report, kind: 'bi_analytics', print: (report) async => buildBiReportPdf( // #4731
       title: title, workspaceName: workspaceName, subtitle: subtitle,
       producedOn: producedOn, estimateNote: estimateNote, sections: sections,
-      report: report, images: images,
+      report: report, images: await resolveReportImages(ref, report, strict: true),
       pageLabel: pageLabel, watermark: mark,
       baseFont: pw.Font.ttf(regular), boldFont: pw.Font.ttf(bold),
-    ));
+    )));
     if (!context.mounted || ref.read(currentWorkspaceProvider).value?.id != workspaceId) return;
     final path = await ref.read(fileSaverProvider)(
       bytes: bytes,
@@ -221,9 +220,9 @@ class BiSnapshotPrinter {
     final layout = letterLayoutXml(ref, docId: 'bi_analytics', l10n: l10n);
     if (layout != null) {
       final bytes = await tryLayoutPdf(
-        layoutXml: layout,
+        layoutXml: layout.xml,
         data: data,
-        what: document.title,
+        what: 'bi_analytics',
         print: LayoutPrint(
           documentTitle: document.title,
           pageLabel: l10n.invoicePdfPage,
@@ -235,17 +234,17 @@ class BiSnapshotPrinter {
       );
       if (bytes != null) return bytes;
       if (!context.mounted) throw const BiExportRefused(BiExportFailure.stale);
-      reportRefusedLayout(ref, layout);
+      reportRefusedDesign(layout);
     }
     if (!context.mounted) throw const BiExportRefused(BiExportFailure.stale);
     final letterhead = renderLetterDoc(context, ref, docId: 'bi_analytics', data: data);
-    return buildBiPrintPdf(
+    return printReportBands(letterhead, kind: 'bi_analytics', print: (letterhead) async => buildBiPrintPdf(
       document,
       fonts: (base: pw.Font.ttf(regular), bold: pw.Font.ttf(bold)),
       pageLabel: l10n.invoicePdfPage,
       letterhead: letterhead,
       images: await resolveReportImages(ref, letterhead, strict: true),
       watermark: mark,
-    );
+    ));
   }
 }

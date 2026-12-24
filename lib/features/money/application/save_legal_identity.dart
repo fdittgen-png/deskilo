@@ -30,6 +30,7 @@ import '../domain/address_window.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/report_template_repository.dart';
 import '../domain/tax_reporting_repository.dart';
+import 'save_designs.dart';
 
 /// Everything one Save of the legal identity carries.
 ///
@@ -64,14 +65,13 @@ class LegalIdentity {
   /// Writes the template when its window changed, then the identity and
   /// its mentions.
   ///
-  /// [currentTemplate] is the template as it was READ, or null when it was
-  /// not: a template that was never read is never written, so nothing
-  /// stands in for a design the caller did not see. It is read-modify-
-  /// written rather than replaced, so a design saved from the report editor
-  /// is not clobbered by a screen that only means to move the address
-  /// window (#869), and it is left alone when the window of the request is
-  /// the one it already holds. A null window in the request follows the
-  /// country, and clears a stored one.
+  /// [currentTemplate] is the template the page showed, or null when it
+  /// could not be read. It only answers whether the person moved the
+  /// window: without it, or with the window of the request, no design is
+  /// written. A moved window goes into the designs as they are stored now
+  /// ([SaveDesigns]), so a design saved from the report editor while the
+  /// page was open stays. A null window in the request follows the country,
+  /// and clears a stored one.
   ///
   /// A business that has no VAT rate gets [usualRates], whatever it answers:
   /// one that charges no VAT still buys with VAT.
@@ -86,9 +86,9 @@ class LegalIdentity {
   }) async {
     if (currentTemplate != null &&
         currentTemplate.addressWindow != request.addressWindow) {
-      await _templates.setInvoicePdfTemplate(
+      await SaveDesigns(_templates)(
         request.workspaceId,
-        currentTemplate.copyWith(addressWindow: () => request.addressWindow),
+        (stored) => stored.copyWith(addressWindow: () => request.addressWindow),
       );
     }
     // Before the identity: rates alone change no document, while a business that charges VAT without one can issue none.

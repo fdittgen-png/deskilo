@@ -124,7 +124,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('$_band-up-0')), findsOneWidget);
     expect(
-      await _tabTo(tester, '$_band-up-0', limit: 20),
+      // The first line cannot go up: that arrow is off and takes no focus.
+      await _tabTo(tester, '$_band-insert-0', limit: 20),
       isTrue,
       reason: 'its toolbar',
     );

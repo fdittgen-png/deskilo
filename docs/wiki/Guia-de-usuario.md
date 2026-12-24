@@ -3864,12 +3864,13 @@ Si un paso se rechaza porque el servicio ha cambiado entretanto, se vuelve a lee
 
 Abra **Existencias** en el menú, justo debajo de **Compras y proveedores**. Todo lo relativo a artículos y existencias se alcanza allí, y solo allí se configura. Sus páginas de cada día están directamente bajo su nombre; **Informes** reúne el valor de las existencias y el informe de caducidad, y **Configuración** las ubicaciones, las unidades de manipulación, los grupos de artículos y los ajustes de existencias.
 
-- **Existencias** muestra lo que hay por artículo, variante, lote y ubicación, con la cantidad exacta.
-- **Movimientos** es el registro de cada movimiento; abra uno para ver qué se movió, tal como se guardó y tal como se introdujo.
+- **Existencias** muestra lo que hay por artículo, variante, lote y ubicación, con la cantidad exacta. La página tiene dos pestañas, **En existencias** y **Movimientos**. **Movimientos** es el registro de cada movimiento; abra uno para ver qué se movió, tal como se guardó y tal como se introdujo.
 - **Traslados** muestra la mercancía que está en camino entre dos sedes; desde allí mueve mercancía, recibe lo que llegó y retira mercancía.
 - **Artículos** es el registro de artículos: los ajustes de existencias de cada uno, sus variantes y sus artículos de proveedor.
 - **Ubicaciones** reúne los sitios, zonas, estantes y cajones con sus direcciones.
 - **Ajustes de existencias** guarda cada parámetro de existencias en una página: las funciones de existencias con sus interruptores y las reglas de existencias. Un ajuste de existencias que encuentre en otro lugar enlaza aquí. Cada regla la cambia quien tiene su propio derecho (la mayoría **Editar la configuración del espacio**, las reglas de recuento y caducidad **Entrar y sacar mercancías del almacén**); una regla que no puede cambiar muestra su valor y dice qué derecho la cambia.
+
+**Cuando todavía no hay nada en existencias.** Sin una ubicación o sin un artículo, la página **Existencias** ofrece **Añadir su primera ubicación** y **Añadir su primer artículo**. Con ambos, dice *Todavía no hay nada en existencias.* y ofrece dos formas de empezar. **Introducir lo que hay en sus estanterías** abre un nuevo recuento de stock: elija el artículo y la ubicación, escriba cuánto hay allí y regístrelo. Una vez aplicado el recuento, la mercancía está en existencias. Un artículo que se lleva por lotes o con variantes entra en cambio con una entrega. **Nuevo pedido de compra** pide mercancía a un proveedor. Cada botón aparece solo donde su función está activada (*Recuentos de stock*, *Pedir a los proveedores*) y su rol lo permite. La pestaña **Movimientos**, vacía, dice *Aquí aparecerá cada entrega, traslado, venta y corrección de su mercancía.*
 
 **Mover mercancía.** En **Traslados**, **Mover mercancía** lleva un artículo de un lugar a otro. Dos lugares de una misma sede mueven la mercancía de inmediato; lugares de sedes distintas la cargan «en camino», y allí queda, visible en **Traslados**, hasta que la otra sede la reciba. **Recibir** en una carga toma todo o parte en un lugar de la sede de destino; lo que deje fuera sigue en camino. Una cantidad es exacta tal como la escribe, y una solicitud de más de lo disponible se rechaza entera: nada se mueve.
 
@@ -3921,11 +3922,12 @@ Los **puntos de reposición** (bajo las dos listas) hacen que un artículo esté
 
 Quiere una sola lista que diga, de cada artículo y variante, qué es, cuánto cuesta y se vende, dónde va y cuánto hay.
 
-Abra **Existencias → Artículos**. Cada artículo muestra su nombre, luego su precio, lo que hay disponible y su ubicación habitual, y una insignia cuando al artículo le falta algo: *Existencias bajas*, *Sin precio* o *Sin ubicación*. En un teléfono cada artículo es una tarjeta; en una tableta en horizontal o un ordenador los artículos forman una tabla con las columnas **Nombre**, **Precio**, **En existencias**, **Ubicación habitual**, **Grupo** y **Estado**, ordenada con un clic en **Nombre**, **Precio** o **En existencias**. Abra un artículo para verlo y cambiarlo todo ([La página de un artículo](#la-página-de-un-artículo)), o actúe desde la lista ([Actuar sobre un artículo desde la lista](#actuar-sobre-un-artículo-desde-la-lista)).
+Abra **Existencias → Artículos**. Cada artículo muestra su nombre, su precio, lo que hay disponible y su ubicación habitual, y una insignia cuando al artículo le falta algo: *Existencias bajas* o *Sin precio*. En un teléfono cada artículo es una tarjeta; en una tableta en horizontal o un ordenador los artículos forman una tabla con las columnas **Nombre**, **Precio con IVA**, **IVA**, **En existencias**, **Ubicación habitual**, **Grupo** y **Estado**, ordenada con un clic en **Nombre**, **Precio con IVA** o **En existencias**. Un negocio que no cobra IVA ve **Precio** y ninguna columna **IVA**. Un solo clic en un artículo lo abre, para verlo y cambiarlo todo ([La página de un artículo](#la-página-de-un-artículo)); también puede actuar desde la lista ([Actuar sobre un artículo desde la lista](#actuar-sobre-un-artículo-desde-la-lista)).
 
-- **Filtre** por una ubicación para ver lo que tiene allí y en las ubicaciones de debajo, o elija el chip *Sin ubicación habitual* para ver lo que aún la necesita.
+- **Filtre** por una ubicación para ver lo que tiene allí y en las ubicaciones de debajo, o elija el chip *Sin ubicación habitual* para ver lo que no tiene ninguna. El chip aparece solo mientras tiene más de una ubicación, igual que el *Sin ubicación habitual* en gris de un artículo: no es una advertencia.
 - **Busque** por nombre, código de barras o dirección. Escribir o escanear un código de barras en la búsqueda y confirmar abre ese artículo.
 - Las listas largas se cargan por páginas: elija *Mostrar más*.
+- Mientras no hay ningún artículo, la página dice *Todavía no hay artículos. Añada lo que vende o mantiene en existencias.* y ofrece **Añadir un artículo**.
 - El último coste conocido aparece en la página del artículo solo si su rol puede ver las finanzas o gestionar las compras; si no, dice *coste no mostrado*. Un coste que ninguna entrega ha dado aún sigue como *coste desconocido*, nunca cero.
 
 <!-- anchor: user.money.stock.actions -->
@@ -3936,13 +3938,13 @@ Abra **Existencias → Artículos**. Cada artículo muestra su nombre, luego su 
 Quiere cambiar una cosa de un artículo —su precio, su ubicación, su grupo— sin abrir su página.
 
 - **En un teléfono**, cada tarjeta termina con una fila de chips, cada uno un icono y una palabra: **Editar** (nombre, precio e IVA), **Ubicación**, **Grupo**, **Etiquetas**, **Ajustes**, **Variantes** y **Proveedores**. Deslice la fila de lado cuando no cabe. Un chip abre el mismo editor que la página del artículo; toque la tarjeta para abrir la página.
-- **En una tableta en horizontal o un ordenador**, haga clic en una línea para seleccionarla: queda resaltada y marcada. La barra sobre la tabla nombra entonces el artículo y ofrece **Editar nombre, precio e IVA**, **Ubicación**, **Grupo**, **Etiquetas**, **Ajustes de existencias**, **Variantes**, **Artículos del proveedor** y **Abrir**. Las flechas mueven la selección; Intro o un doble clic abre el artículo junto a la lista; **Borrar la selección** lo suelta.
-- Sin nada seleccionado, la barra dice *Seleccione un artículo para actuar sobre él* y ofrece **Añadir un artículo**. La búsqueda, la ubicación y *Sin ubicación habitual* están a su izquierda.
+- **En una tableta en horizontal o un ordenador**, marque la casilla al principio de una línea. La barra sobre la tabla nombra entonces el artículo y ofrece **Editar el artículo**, **Ubicación**, **Grupo**, **Etiquetas**, **Ajustes de existencias**, **Variantes**, **Artículos del proveedor** y **Abrir**. La casilla solo elige el artículo para la barra; un clic en cualquier otro punto de la línea abre el artículo junto a la lista. Las flechas recorren las líneas, Espacio marca una e Intro la abre; **Borrar la selección** quita la marca. Las mismas acciones están en el menú de cada línea: haga clic en sus tres puntos, o con el botón derecho en la línea.
+- Sin nada marcado, la barra dice *Marque un artículo para actuar sobre él* y ofrece **Añadir un artículo**. La búsqueda, la ubicación y *Sin ubicación habitual* están a su izquierda.
 
 **Conviene saber**
 
-- Solo se ofrece lo que su rol permite: en un teléfono los demás chips no aparecen, así que quien solo puede ver las existencias no tiene ninguno; en un ordenador aparecen atenuados. **Editar nombre, precio e IVA** requiere el derecho de gestionar servicios; lo demás, el de gestionar las existencias.
-- Tras guardar, la lista vuelve a leer el artículo: la línea sigue seleccionada y muestra sus nuevos valores.
+- Solo se ofrece lo que su rol permite: en un teléfono y en el menú de una línea las demás acciones no aparecen, así que quien solo puede ver las existencias no tiene ninguna; en la barra de un ordenador aparecen atenuadas. **Editar el artículo** requiere el derecho de gestionar servicios o el de gestionar las existencias; lo demás, el de gestionar las existencias.
+- Tras guardar, la lista vuelve a leer el artículo: la línea sigue marcada y muestra sus nuevos valores.
 - **Grupo** y **Etiquetas** aparecen donde el negocio usa grupos de artículos y etiquetas.
 
 **Véase también:** [El registro de artículos](#el-registro-de-artículos) · [La página de un artículo](#la-página-de-un-artículo)
@@ -3954,9 +3956,9 @@ Quiere cambiar una cosa de un artículo —su precio, su ubicación, su grupo—
 
 Quiere todo lo de un artículo en un solo sitio, y cambiar cada parte donde la lee.
 
-En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículos**: se abre como una página propia. En una tableta en horizontal o un ordenador, haga doble clic en su línea, pulse Intro sobre ella o elija **Abrir**: se abre junto a la lista, que conserva su búsqueda, sus filtros y su selección. Cada parte de la página tiene su propia acción, nombrada por lo que cambia:
+En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículos**: se abre como una página propia. En una tableta en horizontal o un ordenador, haga clic en su línea o pulse Intro sobre ella: se abre junto a la lista, que conserva su búsqueda, sus filtros y la marca. La dirección nombra el artículo abierto: un enlace o una recarga abre el mismo, y volver atrás lo cierra. Cada parte de la página tiene su propia acción, nombrada por lo que cambia:
 
-- **Resumen**: el precio, el IVA, la unidad, el código de barras y el último coste conocido. **Editar nombre, precio e IVA** abre el formulario **Editar el artículo**.
+- **Resumen**: el precio, el IVA, la unidad, el código de barras y el último coste conocido. **Editar el artículo** abre el formulario del mismo nombre.
 - **Existencias**: lo que hay disponible y la ubicación habitual, del artículo o de cada variante, y **Dónde está**: las primeras ubicaciones que lo tienen (**Ver todas las ubicaciones** las muestra todas). **Cambiar la ubicación habitual** dice dónde va el artículo: su pasillo, estante o cajón. Es una indicación para colocar, contar y preparar: el stock puede estar en otro sitio, y cambiarla no mueve nada. **Editar unidades, códigos y seguimiento** abre los ajustes de existencias del artículo.
 - **Grupo y etiquetas**, donde el negocio los usa: el grupo del artículo. **Cambiar de grupo** lo mueve y muestra de dónde viene cada ajuste; **Editar etiquetas** vincula o retira sus etiquetas.
 - **Variantes**: las variantes a la venta, con sus propios precios. **Editar variantes** añade o cambia variantes.
@@ -3972,7 +3974,7 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 
 **Conviene saber**
 
-- **Editar nombre, precio e IVA** necesita el derecho de gestionar los servicios; cualquier otra acción, el de gestionar las existencias. Quien solo puede ver las existencias lee el resumen, las existencias y las variantes, sin ninguna acción.
+- **Editar el artículo** necesita el derecho de gestionar los servicios o el de gestionar las existencias; cualquier otra acción, el de gestionar las existencias. Quien solo puede ver las existencias lee el resumen, las existencias y las variantes, sin ninguna acción.
 - **Unidad de venta** y **Unidad de compra**, en el editor del artículo, son las unidades en las que empieza una línea. Si se dejan vacías, siguen al grupo del artículo en directo: el campo muestra *Grupo: <unidad>*. La que se elige es la del artículo, y **Usar la del grupo** la devuelve. La unidad de stock queda fija cuando el stock ya se ha movido en ella.
 - Las insignias de arriba dicen lo que aún le falta al artículo.
 - Tras guardar, la página muestra el nuevo valor enseguida, y la lista también.
@@ -5618,6 +5620,21 @@ Hacer anónimo y borrar no se pueden deshacer.
 4. Leer qué fue de cada expediente: hecho, dejado como está con el motivo, o fallido. Cada expediente se examina de nuevo en ese momento: el que cambió desde entonces, está retenido o ya no está vencido queda como está.
 
 Si la respuesta no llega, la página dice que no conoce el resultado. Preguntar otra vez: es la misma eliminación y nada se hace dos veces.
+
+**Conservar un expediente: la retención**
+
+Una retención impide eliminar expedientes hasta que alguien la levanta. Vale para un expediente o para todos los expedientes de clientes del negocio. La página muestra las vigentes debajo de los expedientes, primero la de todo el negocio: quién la puso, cuándo y por qué, y de un expediente su cliente, su tipo, su día y su estado. Quien administra los expedientes de clientes las ve, las pone y las levanta; no se muestran a nadie más.
+
+- **Poner:** toca **Poner una retención** junto a un expediente, o **Retener todos los expedientes** debajo de la lista, y escribe el motivo. La de todos los expedientes detiene la eliminación para todos los clientes mientras dure, venza lo que venza.
+- **Ver por qué:** toca **Por qué se conserva** junto a un expediente retenido.
+- **Levantar:** toca **Levantar la retención** y escribe el motivo. Levantarla no elimina nada; un expediente vencido que ninguna otra retención conserva se puede elegir después. Si alguien la levantó antes, la página lo dice.
+
+**Asignar una política a un expediente por revisar**
+
+1. Junto al expediente, toca **Asignar una política**. Se muestran las políticas en vigor para expedientes de su tipo, cada una con sus meses y lo que ocurre al final.
+2. Elige una y confirma. Asignarla no elimina nada; desde entonces la política dice cuándo vence el expediente.
+
+Si alguien cambió el expediente entretanto, la página lo dice y lo muestra de nuevo. Si ninguna política encaja, la fija quien puede cambiar los ajustes del negocio en **Políticas de conservación**.
 
 **Conviene saber**
 

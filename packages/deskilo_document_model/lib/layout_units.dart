@@ -9,6 +9,8 @@
 // Everything resolves to PostScript points once, here, so the renderer
 // and the on-screen mirror can never disagree about what "45mm" is.
 
+import 'markup_guard.dart';
+
 /// What happened when a layout could not be read. Mirrors
 /// `ReportDesignError` so the two exchange formats fail the same way.
 enum LayoutError {
@@ -35,16 +37,27 @@ enum LayoutError {
 
   /// An element no page can hold and that cannot be divided.
   tooTall,
+
+  /// Text that stands straight in a zone or in the root, where no element prints it. Only a strict reading refuses it.
+  looseText,
+
+  /// A second zone of the same name or a second recipient: only the last one would print. Only a strict reading refuses
+  /// it.
+  doubledZone,
 }
 
+/// Why a layout was refused, with the place of the fault.
 class LayoutException implements Exception {
-  const LayoutException(this.error, this.detail, {this.cause, this.stackTrace});
+  const LayoutException(this.error, this.detail, {String? place, this.cause, this.stackTrace}) : place = place ?? detail;
 
   final LayoutError error;
 
   /// Where and what — an element path or an attribute — so the failure
   /// can be read back without reproducing it.
   final String detail;
+
+  /// The place alone, without a word of English: what the sentence of a refusal shows in the reader's language.
+  final String place;
 
   /// The underlying failure when one exists (the Liquid engine's own
   /// error, the XML parser's), and where it was thrown from. A trace
@@ -57,6 +70,15 @@ class LayoutException implements Exception {
       'LayoutException(${error.name}: $detail'
       '${cause == null ? '' : ' — caused by $cause'})';
 }
+
+/// [text] as the place of a refusal: its first line with words, cut to what a sentence can carry, with the values that
+/// were filled in as a person wrote them.
+String layoutExcerpt(String text) {
+  final line = openMarkup(text).split('\n').map((l) => l.trim()).firstWhere((l) => l.isNotEmpty, orElse: () => '');
+  return line.length <= _excerptLength ? line : '${line.substring(0, _excerptLength)}…';
+}
+
+const int _excerptLength = 80;
 
 /// The units a length may carry. Order is the order `describe` lists.
 enum LengthUnit { mm, cm, px, pt, percent }
@@ -84,12 +106,14 @@ class Length {
     final match = _pattern.firstMatch(text);
     if (match == null) {
       throw LayoutException(
-          LayoutError.badUnit, '$attribute="$raw" is not a length');
+          LayoutError.badUnit, '$attribute="$raw" is not a length',
+          place: '$attribute="$raw"');
     }
     final number = double.tryParse(match.group(1)!);
     if (number == null) {
       throw LayoutException(
-          LayoutError.badAttribute, '$attribute="$raw" has no number');
+          LayoutError.badAttribute, '$attribute="$raw" has no number',
+          place: '$attribute="$raw"');
     }
     final suffix = match.group(2) ?? '';
     final unit = switch (suffix) {
@@ -99,7 +123,8 @@ class Length {
       'pt' => LengthUnit.pt,
       '%' => LengthUnit.percent,
       _ => throw LayoutException(
-          LayoutError.badUnit, '$attribute="$raw": unknown unit "$suffix"'),
+          LayoutError.badUnit, '$attribute="$raw": unknown unit "$suffix"',
+          place: '$attribute="$raw"'),
     };
     return Length(number, unit);
   }

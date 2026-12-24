@@ -14718,7 +14718,6 @@
   "invoiceTemplateHeaderLabel": "Kopfband",
   "invoiceTemplateHint": "Drei Berichtsbänder auf dem PDF — das E-Rechnungs-XML bleibt unangetastet. Liquid-Bedingungen und -Schleifen, dann Zeilen-Markup:",
   "invoiceTemplateIntroLabel": "Einleitung (über dem Empfängerblock)",
-  "invoiceTemplateNoPreview": "Stellen Sie zuerst eine Rechnung aus — die Vorschau rendert die neueste.",
   "invoiceTemplatePresets": "Vorlagen",
   "invoiceTemplatePreview": "Vorschau",
   "invoiceTemplateQuickPreview": "Schnellvorschau",
@@ -21964,6 +21963,10 @@
   "@purchasesApprovedDone": {
     "description": "#2574 supplier bills"
   },
+  "purchasesApprovedHeld": "Genehmigt. Sie ist noch nicht zu zahlen: sie weicht von der angenommenen Ware ab",
+  "@purchasesApprovedHeld": {
+    "description": "The notice after approving a supplier bill that waits because it differs from the goods accepted for its order"
+  },
   "purchasesClaimApplied": "Auf Rechnung {number} angewendet",
   "@purchasesClaimApplied": {
     "description": "#2574 purchase payables",
@@ -22919,6 +22922,41 @@
   "recordDisposalWillArchive": "Wird archiviert",
   "recordDisposalWillErase": "Wird gelöscht",
   "recordDisposalWillOther": "Diese Version der App kann nicht sagen, was geschehen würde. Hier nicht auswählbar.",
+  "recordHoldInPlace": "Diese Sperre bestand schon. Es kam nichts hinzu.",
+  "recordHoldNotReached": "Die Antwort kam nicht an. Senden Sie es erneut: Es zählt nur einmal.",
+  "recordHoldOnBusiness": "Alle Kundenakten des Unternehmens",
+  "recordHoldOnOther": "Etwas, das diese App noch nicht kennt",
+  "recordHoldPlace": "Sperre setzen",
+  "recordHoldPlaceBusiness": "Alle Akten sperren",
+  "recordHoldPlaceBusinessSays": "Solange diese Sperre besteht, wird von keinem Kunden etwas ausgesondert, auch wenn es fällig ist.",
+  "recordHoldPlaceSays": "Diese Akte wird nicht ausgesondert, solange die Sperre besteht.",
+  "recordHoldPlacedBy": "Gesetzt von {name} am {day}",
+  "recordHoldPlacedByNobody": "Gesetzt am {day} von jemandem, dessen Name nicht mehr bekannt ist",
+  "recordHoldRecordGone": "Es gibt nichts mehr zu bewahren: Die Akte wurde inzwischen ausgesondert.",
+  "recordHoldRelease": "Sperre aufheben",
+  "recordHoldReleaseSays": "Das Aufheben sondert nichts aus. Eine fällige Akte, die keine Sperre mehr bewahrt, kann danach zum Aussondern gewählt werden.",
+  "recordHoldReleased": "Diese Sperre wurde schon aufgehoben.",
+  "recordHoldWhy": "Warum sie bewahrt wird",
+  "recordHoldWhyGone": "Keine Sperre bewahrt diese Akte mehr.",
+  "recordHoldWhyTitle": "Was diese Akte bewahrt",
+  "recordHoldsIntro": "Eine Aufbewahrungssperre schützt eine Kundenakte vor dem Aussondern, bis jemand sie aufhebt. Wer die Kundenakten verwaltet, sieht die Sperren.",
+  "recordHoldsMore": "Weitere Sperren anzeigen",
+  "recordHoldsNone": "Es besteht keine Aufbewahrungssperre.",
+  "recordHoldsOldServer": "Aufbewahrungssperren und das Zuweisen einer Richtlinie stehen hier nicht bereit: Der Server des Unternehmens muss zuerst aktualisiert werden.",
+  "recordHoldsTitle": "Aufbewahrungssperren",
+  "recordPolicyChanged": "Jemand hat diese Akte inzwischen geändert, daher wurde keine Richtlinie zugewiesen. Die Seite zeigt sie jetzt, wie sie ist.",
+  "recordPolicyEndAnonymise": "Am Ende wird sie anonym gemacht",
+  "recordPolicyEndArchive": "Am Ende wird sie archiviert",
+  "recordPolicyEndErase": "Am Ende wird sie gelöscht",
+  "recordPolicyErasing": "Diese Akte geht mit der gelöschten Mitgliedschaft ihres Kunden: Ihr wird keine Richtlinie zugewiesen.",
+  "recordPolicyMonths": "{months, plural, one{Bewahrt eine Akte {months} Monat} other{Bewahrt eine Akte {months} Monate}}",
+  "recordPolicyName": "Richtlinie zuweisen",
+  "recordPolicyNeeded": "Wählen Sie eine Richtlinie.",
+  "recordPolicyNone": "Keine geltende Richtlinie bewahrt Akten dieser Art.",
+  "recordPolicyNoneOpen": "Aufbewahrungsrichtlinien öffnen",
+  "recordPolicyNoneWho": "Wer die Einstellungen des Unternehmens ändern darf, legt die Aufbewahrungsrichtlinien fest.",
+  "recordPolicyRefused": "Diese Richtlinie bewahrt keine Akten dieser Art mehr. Wählen Sie eine andere.",
+  "recordPolicySays": "Das Zuweisen sondert nichts aus. Von da an bestimmt die Richtlinie, wann die Akte fällig wird.",
   "recordedPaymentsColMatched": "Zugeordnet am",
   "recordedPaymentsEmpty": "In diesem Zeitraum wurde keine Zahlung einer Rechnung zugeordnet.",
   "recordedPaymentsMore": "Weitere Zahlungen anzeigen",
@@ -23922,6 +23960,15 @@
   "@reportBadgesTitle": {
     "description": "#671 - report document text (reportBadgesTitle)"
   },
+  "reportBandErrorLiquid": "Der Platzhalter oder die Bedingung „{place}“ stimmt nicht.",
+  "@reportBandErrorLiquid": {
+    "description": "Why a band of a design cannot be filled, after the name of the band: {place} is the placeholder or condition at fault",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "reportBusinessDesignNotPrinted": "Das eigene Layout des Unternehmens konnte nicht gedruckt werden; ein anderes wurde verwendet.",
   "reportCoaAccounts": "Vorgeschlagene Konten",
   "@reportCoaAccounts": {
@@ -23963,6 +24010,37 @@
   "reportCoversOverview": "Was auf Sie wartet, dann die Zahlen, die Sie lesen dürfen.",
   "reportCoversRegister": "Jede Rechnung in einer Zeile: Datum, Name, Betrag und Status.",
   "reportCoversVat": "Die Umsatzsteuererklärungen jedes Zeitraums, aus den ausgestellten Rechnungen erstellt.",
+  "reportDesignCannotPrint": "Nicht gespeichert. {document} ({language}) lässt sich nicht drucken. {cause}",
+  "@reportDesignCannotPrint": {
+    "description": "Refusal of Save in the report editor: {document} is the document, {language} the language of its design, {cause} the sentence that names the place and the reason",
+    "placeholders": {
+      "document": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignCauseIn": "{place}: {cause}",
+  "@reportDesignCauseIn": {
+    "description": "Where a band of a design is at fault: {place} is the band, {cause} the reason as a sentence",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignCauseUnknown": "Aus diesem Design lässt sich keine Seite machen.",
+  "@reportDesignCauseUnknown": {
+    "description": "Reason why a design cannot be printed when no place in it is known"
+  },
   "reportDesignEmpty": "Leeres Band — fügen Sie unten ein Element hinzu.",
   "@reportDesignEmpty": {
     "description": "True WYSIWYG design surface (#498)"
@@ -23970,13 +24048,74 @@
   "reportDesignErrorInvalidDesign": "Diese Datei enthält keine lesbare Vorlage.",
   "reportDesignErrorMalformed": "Diese Datei ist kein lesbares JSON.",
   "reportDesignErrorNotADesign": "Diese Datei ist keine DesKilo-Berichtsvorlage.",
+  "reportDesignErrorTakesNoLayout": "Dieses Dokument wird immer aus seinen Bändern gedruckt. Ein Layout ist dafür nicht verwendbar.",
+  "@reportDesignErrorTakesNoLayout": {
+    "description": "Refusal of a file that brings a layout for a document printed from its bands only"
+  },
   "reportDesignErrorUnknownKind": "Diese Vorlage gehört zu einem Bericht, den dieser Space nicht hat.",
   "reportDesignErrorVersion": "Diese Vorlage stammt aus einer neueren DesKilo-Version.",
   "reportDesignErrorWrongKind": "Diese Vorlage gehört zu einem anderen Bericht. Öffnen Sie diesen und importieren Sie sie dort.",
   "reportDesignExport": "Diese Vorlage exportieren",
+  "reportDesignFileLanguageBody": "Diese Datei ist die Vorlage für {language}. Dort importieren?",
+  "@reportDesignFileLanguageBody": {
+    "description": "Question before a design file is imported into another language than the one on the screen: {language} is the one the file names",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignFileLanguageReplaces": "Die Vorlage, die dort steht, wird ersetzt. Rückgängig holt sie zurück.",
+  "@reportDesignFileLanguageReplaces": {
+    "description": "Second paragraph of the question before a design file is imported into another language, when that language has a design"
+  },
   "reportDesignFileTypeLabel": "JSON",
   "reportDesignImport": "Vorlage importieren",
   "reportDesignImported": "Vorlage importiert. Zum Behalten speichern.",
+  "reportDesignNotSaved": "Nicht gespeichert. Ihre Änderungen sind hier noch offen. Versuchen Sie es noch einmal.",
+  "@reportDesignNotSaved": {
+    "description": "Said when Save in the report editor failed for a reason the app does not know: nothing was stored, the draft is still on the page"
+  },
+  "reportDesignNoticeEmptied": "Alle Bänder sind leer. Das Dokument wird gedruckt, als hätte es keine eigene Gestaltung.",
+  "@reportDesignNoticeEmptied": {
+    "description": "Report editor, when every band of the open document was emptied"
+  },
+  "reportDesignNoticeInvoice": "Die Proforma druckt die Gestaltung der Rechnung. Ihre erste Änderung gibt ihr eine eigene Gestaltung.",
+  "@reportDesignNoticeInvoice": {
+    "description": "Report editor, above a proforma without a design of its own"
+  },
+  "reportDesignNoticeLanguage": "Diese Sprache druckt die Gestaltung der Standardsprache. Ihre erste Änderung macht eine Gestaltung für diese Sprache.",
+  "@reportDesignNoticeLanguage": {
+    "description": "Report editor, above a document in a language that has no design of its own"
+  },
+  "reportDesignNoticeLayout": "Das Layout dieses Dokuments druckt es. Diese Standardbänder werden nur gedruckt, wenn das Layout nicht verwendbar ist.",
+  "@reportDesignNoticeLayout": {
+    "description": "Report editor, above the bands of a document whose own layout prints it"
+  },
+  "reportDesignNoticeLetter": "Der Standardbrief druckt dieses Dokument. Ihre erste Änderung ersetzt ihn durch Ihre eigene Gestaltung.",
+  "@reportDesignNoticeLetter": {
+    "description": "Report editor, above a document that the shipped letter layout prints"
+  },
+  "reportDesignNoticeStandard": "Das ist die Standardgestaltung. Ihre erste Änderung macht sie zu Ihrer eigenen.",
+  "@reportDesignNoticeStandard": {
+    "description": "Report editor, above a document nobody has designed yet"
+  },
+  "reportDesignPlaceBody": "Hauptteil",
+  "@reportDesignPlaceBody": {
+    "description": "The body band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceFooter": "Fuß",
+  "@reportDesignPlaceFooter": {
+    "description": "The footer band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceHeader": "Kopf",
+  "@reportDesignPlaceHeader": {
+    "description": "The header band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceStrip": "Streifen ab Seite 2",
+  "@reportDesignPlaceStrip": {
+    "description": "The strip at the top of every page after the first, as the place of a fault in a design"
+  },
   "reportDesignerDesign": "Entwurf",
   "@reportDesignerDesign": {
     "description": "Report page designer: the editable-fields mode (#548)"
@@ -24597,6 +24736,23 @@
   "@reportFieldMeaningWorkspaceAddress": {
     "description": "#966 report guide: meaning of workspace_address"
   },
+  "reportFileLanguageConfirm": "Dort importieren",
+  "@reportFileLanguageConfirm": {
+    "description": "Button of the question before a file is imported into the language it names"
+  },
+  "reportFileLanguageNotOffered": "Diese Datei ist für {language}. Diese Sprache bietet der Berichtseditor nicht an.",
+  "@reportFileLanguageNotOffered": {
+    "description": "Refusal of a design or layout file: {language} is the language it names, which the report editor does not have",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportFileLanguageTitle": "In eine andere Sprache importieren?",
+  "@reportFileLanguageTitle": {
+    "description": "Title of the question before a design or layout file is imported into the language it names, which is not the one on the screen"
+  },
   "reportGuideInsertField": "Feld einfügen…",
   "@reportGuideInsertField": {
     "description": "#966 report guide: reportGuideInsertField"
@@ -24674,6 +24830,17 @@
   "@reportImageUpload": {
     "description": "Report WYSIWYG editor + image library (#488)"
   },
+  "reportImageUploadForbidden": "Das Bild wurde nicht gespeichert. Dafür braucht es das Recht „{right}“; ein Inhaber des Space kann es in der Rollenverwaltung erteilen.",
+  "@reportImageUploadForbidden": {
+    "description": "Notice when the server refuses to store a picture of the image library of the reports.",
+    "placeholders": {
+      "right": {
+        "type": "String",
+        "example": "Design the documents",
+        "description": "The name of the right that is missing, as the page of the roles shows it (permDesignDocuments)."
+      }
+    }
+  },
   "reportImagesBringFailed": "Diese Bilder wurden nicht geändert und liegen wie zuvor gespeichert: {names}",
   "reportImagesBringToPrint": "Auf Druckgröße bringen",
   "reportImagesBringing": "Die Bilder werden auf Druckgröße gebracht …",
@@ -24699,9 +24866,112 @@
   "@reportLayoutBands": {
     "description": "Chip: this document is drawn by its bands (#875)"
   },
+  "reportLayoutErrorAttribute": "Das Layout ist nicht lesbar: Bei „{place}“ ist ein Attribut unbekannt, fehlt oder hat einen falschen Wert.",
+  "@reportLayoutErrorAttribute": {
+    "description": "Refusal of a layout import: {place} is the path of an attribute that is unknown, missing or wrong",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorDoubled": "Das Layout ist nicht lesbar: „{place}“ darf darin nur einmal stehen.",
+  "@reportLayoutErrorDoubled": {
+    "description": "Refusal of a layout import: {place} is the path of the zone that stands there twice",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorElement": "Das Layout ist nicht lesbar: „{place}“ ist kein Element eines Layouts.",
+  "@reportLayoutErrorElement": {
+    "description": "Refusal of a layout import: {place} is the path of an element no layout has",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorLiquid": "Das Layout ist nicht lesbar: Der Platzhalter oder die Bedingung „{place}“ stimmt nicht.",
+  "@reportLayoutErrorLiquid": {
+    "description": "Refusal of a layout import: {place} is the placeholder or condition Liquid cannot read",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorLooseText": "Das Layout ist nicht lesbar: Dieser Text steht außerhalb jedes Elements und würde nicht gedruckt: „{place}“.",
+  "@reportLayoutErrorLooseText": {
+    "description": "Refusal of a layout import: {place} is the path and the text that stands outside every element",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorMalformed": "Das Layout ist nicht lesbar: Sein XML stimmt nicht bei „{place}“.",
+  "@reportLayoutErrorMalformed": {
+    "description": "Refusal of a layout import: the XML of the layout stops being XML; {place} is the line",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorNotALayout": "Die Datei enthält kein Layout. Sie beginnt mit „{place}“.",
+  "@reportLayoutErrorNotALayout": {
+    "description": "Refusal of a layout import: the file holds another element than a layout; {place} is its name",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorTooTall": "Das Layout kann nicht gedruckt werden: „{place}“ ist höher als eine Seite.",
+  "@reportLayoutErrorTooTall": {
+    "description": "Refusal of a layout import: {place} is the element that is taller than a page",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorUnit": "Das Layout ist nicht lesbar: „{place}“ ist keine Länge. Verwenden Sie mm, cm, px, pt oder %.",
+  "@reportLayoutErrorUnit": {
+    "description": "Refusal of a layout import: {place} is the attribute with a length that cannot be read",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorVersion": "Das Layout ist nicht lesbar: Die Version „{place}“ ist hier nicht bekannt. Aktualisieren Sie DesKilo und importieren Sie die Datei noch einmal.",
+  "@reportLayoutErrorVersion": {
+    "description": "Refusal of a layout import: the layout is of a version this app does not read; {place} is the version",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "reportLayoutExport": "XML exportieren",
   "@reportLayoutExport": {
     "description": "Button: export the layout as XML (#875)"
+  },
+  "reportLayoutFileLanguageBody": "Diese Datei ist das Layout für {language}. Dort importieren?",
+  "@reportLayoutFileLanguageBody": {
+    "description": "Question before a layout file is imported into another language than the one on the screen: {language} is the one the file names",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutFileLanguageReplaces": "Das Layout, das dort steht, wird ersetzt. Rückgängig holt es zurück.",
+  "@reportLayoutFileLanguageReplaces": {
+    "description": "Second paragraph of the question before a layout file is imported into another language, when that language has a layout"
   },
   "reportLayoutFileTypeLabel": "XML",
   "@reportLayoutFileTypeLabel": {
@@ -24715,13 +24985,29 @@
   "@reportLayoutImported": {
     "description": "Snack after a successful import; save is still required (#875)"
   },
-  "reportLayoutPreview": "Seitenvorschau",
-  "@reportLayoutPreview": {
-    "description": "Button: open the page-true preview of the layout (#875)"
+  "reportLayoutInherited": "Diese Sprache hat kein eigenes Layout: Gedruckt wird das Layout der Standardsprache.",
+  "@reportLayoutInherited": {
+    "description": "Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed"
   },
   "reportLayoutRemove": "Layout entfernen (Bänder)",
   "@reportLayoutRemove": {
     "description": "Button: remove the layout so the bands print again (#875)"
+  },
+  "reportLayoutRemoveBody": "Dieses Dokument wird dann ohne dieses Layout gedruckt. Rückgängig holt es zurück.",
+  "@reportLayoutRemoveBody": {
+    "description": "Question before a layout is removed: what happens then"
+  },
+  "reportLayoutRemoveConfirm": "Entfernen",
+  "@reportLayoutRemoveConfirm": {
+    "description": "Button of the question before a layout is removed"
+  },
+  "reportLayoutRemoveTitle": "Layout entfernen?",
+  "@reportLayoutRemoveTitle": {
+    "description": "Title of the question before a layout is removed"
+  },
+  "reportLayoutReplaceBody": "Das Layout dieses Dokuments wird ersetzt. Rückgängig holt es zurück.",
+  "@reportLayoutReplaceBody": {
+    "description": "Question before an imported layout replaces the one that stands there"
   },
   "reportLayoutSubtitle": "Ein Layout legt fest, wo jedes Element sitzt – in mm, cm, px oder %. Exportieren, bearbeiten, mit `dart run tool/report.dart check` prüfen, wieder importieren. Gibt es ein Layout, wird es gedruckt; wird es entfernt, drucken wieder die Bänder.",
   "@reportLayoutSubtitle": {
@@ -30400,7 +30686,9 @@
     "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Es ist noch nichts auf Lager.",
+  "stockEmptyCount": "Eingeben, was in Ihren Regalen liegt",
   "stockEmptyFiltered": "Zu diesen Filtern gibt es nichts.",
+  "stockEmptyOrder": "Neue Bestellung",
   "stockEnteredLabel": "Erfasst",
   "stockExpiryAny": "Alle",
   "@stockExpiryAny": {
@@ -30502,7 +30790,6 @@
   "stockItemAddOpenServices": "Leistungen öffnen",
   "stockItemAddTitle": "Artikel hinzufügen",
   "stockItemAttentionLow": "Niedriger Bestand",
-  "stockItemAttentionNoPlace": "Kein Lagerort",
   "stockItemAttentionNoPrice": "Kein Preis",
   "stockItemEditDetails": "Artikel bearbeiten",
   "stockItemEditGroup": "Gruppe ändern",
@@ -30548,7 +30835,7 @@
   "stockItemSectionSuppliers": "Lieferantenartikel",
   "stockItemSectionVariants": "Varianten",
   "stockItemSeeWhere": "Alle Orte ansehen",
-  "stockItemsEmpty": "Noch keine Artikel. Ein Artikel ist eine Leistung, die Sie im Lager führen: Wählen Sie Artikel hinzufügen.",
+  "stockItemsEmpty": "Noch keine Artikel. Fügen Sie hinzu, was Sie verkaufen oder auf Lager halten.",
   "@stockItemsEmpty": {
     "description": "the stock pages and group (#4299)"
   },
@@ -30556,7 +30843,7 @@
   "@stockItemsIntro": {
     "description": "the stock pages and group (#4299)"
   },
-  "stockItemsSelectHint": "Wählen Sie einen Artikel aus, um ihn zu bearbeiten",
+  "stockItemsSelectHint": "Haken Sie einen Artikel an, um ihn zu bearbeiten",
   "stockItemsTitle": "Artikel",
   "@stockItemsTitle": {
     "description": "the stock pages and group (#4299)"
@@ -30785,7 +31072,7 @@
   },
   "stockMovementNotFound": "Diese Bewegung gibt es nicht, oder Sie dürfen sie nicht sehen.",
   "stockMovementTitle": "Bewegung",
-  "stockMovementsEmpty": "Noch keine Bewegungen.",
+  "stockMovementsEmpty": "Hier steht künftig jede Lieferung, jede Umlagerung, jeder Verkauf und jede Korrektur Ihrer Ware.",
   "stockNoLot": "Ohne Charge",
   "stockOrderNothingInStock": "Von dieser Bestellung ist nichts im Lager.",
   "stockPlaceActive": "In Gebrauch",
@@ -30815,6 +31102,7 @@
   "@stockPlaceKindBin": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceKindOther": "Andere Art von Lagerort",
   "stockPlaceKindShelf": "Regal",
   "@stockPlaceKindShelf": {
     "description": "#4169 the stock editors: a label or message"
@@ -31361,7 +31649,7 @@
   "stockRegistryHomePlace": "Fester Lagerort",
   "stockRegistryHomeTitle": "Fester Lagerort von {item}",
   "stockRegistryMore": "Mehr anzeigen",
-  "stockRegistryNoHome": "kein fester Lagerort",
+  "stockRegistryNoHome": "Kein fester Lagerort",
   "stockRegistryOnHand": "{quantity} vorrätig",
   "stockRegistryPlaceFilter": "Lagerort",
   "stockRegistrySearch": "Artikel nach Name, Barcode oder Adresse suchen",

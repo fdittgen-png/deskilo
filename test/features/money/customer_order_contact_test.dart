@@ -316,7 +316,7 @@ void main() {
             ref,
             keyPrefix: 'order-print',
             shareTo: 'ines@lumi.test',
-            buildPdf: () async => throw StateError('not built in this test'),
+            document: SheetDocument(file: () async => throw StateError('not built in this test')),
           ),
           child: const Text('print'),
         ),
