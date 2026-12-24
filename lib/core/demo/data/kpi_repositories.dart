@@ -310,6 +310,7 @@ class DemoBankKpiRepository implements BankKpiRepository {
                     amount: l.amountCents,
                     left: l.leftCents,
                     status: l.status.wire,
+                    ownTransfer: l.setAside?.kind.wire == 'own_transfer',
                   ),
           ],
           start: start,

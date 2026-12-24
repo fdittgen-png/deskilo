@@ -2216,6 +2216,8 @@
       }
     }
   },
+  "biBankAccountsAdded": "{count, plural, one{{count} cuenta} other{{count} cuentas}}, traspasos propios excluidos",
+  "biBankAccountsAddedIn": "{amount}: {count, plural, one{{count} cuenta} other{{count} cuentas}}, traspasos propios excluidos",
   "biBankCoverage": "{account}: los extractos cubren del {first} al {last}.",
   "@biBankCoverage": {
     "description": "#5206 bank figures on the analytics page",
@@ -2235,7 +2237,7 @@
   "@biBankCoveragePartial": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankDateBasis": "Por día de contabilización del banco, por cuenta en su propia moneda.",
+  "biBankDateBasis": "Fechado por el día de asiento del banco. Las cuentas de una misma moneda se suman, dos monedas nunca.",
   "@biBankDateBasis": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -2259,10 +2261,12 @@
   "@biBankOutflowsTitle": {
     "description": "#5206 bank figures on the analytics page"
   },
+  "biBankOwnTransferApart": "{amount} movidos entre cuentas propias, no contados aquí.",
   "biBankOwnTransfers": "Una transferencia entre dos cuentas propias del espacio aparece en ambas.",
   "@biBankOwnTransfers": {
     "description": "#5206 bank figures on the analytics page"
   },
+  "biBankPartialSum": "Parcial: algunos días no tienen extracto",
   "biBankRecordedApart": "{amount} registrados como pago de un cliente cuya factura falta por indicar, contados aquí.",
   "@biBankRecordedApart": {
     "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
@@ -2281,7 +2285,7 @@
       }
     }
   },
-  "biBankSeveralAccounts": "Varias cuentas: cada una se muestra por separado. Las cuentas y las monedas nunca se suman.",
+  "biBankSeveralAccounts": "Varias cuentas: cada una se muestra por separado. Este servidor aún no dice qué líneas son traspasos entre ellas, por eso no se suman.",
   "@biBankSeveralAccounts": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -5702,6 +5706,11 @@
   "classTeacherConsent": "Ofrecer mis clases a todas las cuentas de Deskilo",
   "classWeekly": "Cada semana desde {day}",
   "classWorkspacePublic": "Permitir clases públicas para usuarios registrados",
+  "classesAheadColClass": "Clase",
+  "classesAheadColPlaces": "Plazas ocupadas",
+  "classesAheadColStarts": "Inicio",
+  "classesAheadEmpty": "No hay ninguna clase prevista en estos días.",
+  "classesAheadTitle": "Clases de los próximos días",
   "clientClassDates": "{count, plural, =0{Ninguna fecha próxima} one{{count} fecha próxima} other{{count} fechas próximas}}",
   "clientClassNoDates": "Esta clase no tiene ninguna fecha próxima.",
   "clientClassTaken": "Plazas ocupadas: {taken} de {capacity}",
@@ -19765,6 +19774,10 @@
   },
   "overviewAllIndicators": "Todos los indicadores",
   "overviewAttentionAll": "{count, plural, one{Todo ({count})} other{Todo ({count})}}",
+  "overviewClassPlacesAhead": "Plazas reservadas, {days, plural, one{próximo {days} día} other{próximos {days} días}}",
+  "overviewClassPlacesDefinition": "Las clases previstas {days, plural, one{del próximo {days} día} other{de los próximos {days} días}}, hoy incluido: cuántas de sus plazas están ocupadas. Las clases canceladas y las citas no cuentan.",
+  "overviewClassPlacesOf": "{taken} de {places}",
+  "overviewClassPlacesTitle": "Plazas reservadas en los próximos días",
   "overviewCopiedAsReport": "Guardado como el informe «{name}».",
   "@overviewCopiedAsReport": {
     "description": "#2583 C2 overview layout",
@@ -19816,7 +19829,7 @@
   "@overviewLayoutSaved": {
     "description": "#2583 C2 overview layout"
   },
-  "overviewMembershipsDefinition": "Las membresías del espacio activas hoy, todos los roles incluidos: membresías, no personas distintas.",
+  "overviewMembershipsDefinition": "Las personas activas con un plan superior a 0 o una membresía del estudio en curso, cada una contada una vez. Quien está en pausa o se ha ido no cuenta, ni tampoco una membresía que no ha empezado o que ha terminado. El número de personas de al lado incluye a todas las que están activas.",
   "overviewMoveEarlier": "Adelantar {title}",
   "@overviewMoveEarlier": {
     "description": "#2583 C2 overview layout",
@@ -19845,9 +19858,13 @@
   "overviewOverdueBasis": "{count, plural, one{1 factura vencida; {unknown} sin vencimiento probado y {held} en suspenso, aparte} other{{count} facturas vencidas; {unknown} sin vencimiento probado y {held} en suspenso, aparte}}",
   "overviewOverdueDefinition": "Lo que los miembros aún deben de facturas emitidas pasado su vencimiento probado, tras abonos, pagos parciales y pérdidas, según las reglas de recordatorio. Una factura sin vencimiento probado, o en suspenso, se cuenta aparte y no entra en el importe.",
   "overviewOverdueTitle": "Cobros vencidos",
+  "overviewPassesEnding": "Bonos que terminan pronto",
+  "overviewPassesEndingDefinition": "Los bonos en curso a los que les quedan pocas clases o pocos días. Un bono agotado, vencido, congelado o que aún no ha empezado no cuenta.",
+  "overviewPassesEndingRule": "Como máximo {sessions, plural, one{{sessions} clase} other{{sessions} clases}} o {days, plural, one{{days} día} other{{days} días}} restantes",
   "overviewPendingActions": "En espera de una decisión",
   "overviewPendingActionsDefinition": "Las solicitudes que los validadores del espacio aún no han decidido y las personas que piden unirse, hoy.",
   "overviewPendingInSpace": "{count, plural, one{1 solicitud espera una decisión en el espacio.} other{{count} solicitudes esperan una decisión en el espacio.}}",
+  "overviewPeople": "{count, plural, one{{count} persona} other{{count} personas}}",
   "overviewPinned": "Sus mosaicos fijados",
   "@overviewPinned": {
     "description": "#2583 C2 overview layout"
@@ -19859,6 +19876,7 @@
   "overviewPlacesPlan": "Plano",
   "overviewPlacesRooms": "Salas de reuniones",
   "overviewPlacesSeats": "Puestos",
+  "overviewReadFailed": "No se pudo leer",
   "overviewThisMonth": "Este mes",
   "overviewTilePosition": "{title}, mosaico {position} de {count}",
   "@overviewTilePosition": {
@@ -19936,6 +19954,12 @@
   "partyLinkShareHours": "Compartir las clases impartidas y sus horas con {business}",
   "partyLinkTitle": "Su propia empresa",
   "partyLinksAskedTitle": "Profesores y proveedores",
+  "passesEndingClassesLeft": "{count, plural, one{Queda {count} clase} other{Quedan {count} clases}}",
+  "passesEndingColLeft": "Queda",
+  "passesEndingColPass": "Bono",
+  "passesEndingEmpty": "Ningún bono termina pronto.",
+  "passesEndingNoLastDay": "Sin último día",
+  "passesEndingNotCounted": "No se cuenta por clases",
   "payBackAccountUnconfirmed": "No se ha enviado nada: no se ha podido confirmar la cuenta que abrió este formulario. Cierre el formulario y ábralo de nuevo.",
   "payBackAction": "Devolver",
   "payBackAmount": "Importe",

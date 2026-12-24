@@ -2216,6 +2216,8 @@
       }
     }
   },
+  "biBankAccountsAdded": "{count, plural, one{{count} compte} other{{count} comptes}}, virements internes exclus",
+  "biBankAccountsAddedIn": "{amount} : {count, plural, one{{count} compte} other{{count} comptes}}, virements internes exclus",
   "biBankCoverage": "{account} : les relevés couvrent du {first} au {last}.",
   "@biBankCoverage": {
     "description": "#5206 bank figures on the analytics page",
@@ -2235,7 +2237,7 @@
   "@biBankCoveragePartial": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankDateBasis": "Par jour de comptabilisation de la banque, par compte dans sa propre devise.",
+  "biBankDateBasis": "Daté au jour d'écriture de la banque. Les comptes d'une même devise sont additionnés, deux devises jamais.",
   "@biBankDateBasis": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -2259,10 +2261,12 @@
   "@biBankOutflowsTitle": {
     "description": "#5206 bank figures on the analytics page"
   },
+  "biBankOwnTransferApart": "{amount} déplacés entre comptes propres, non comptés ici.",
   "biBankOwnTransfers": "Un virement entre deux comptes de l'espace apparaît dans les deux.",
   "@biBankOwnTransfers": {
     "description": "#5206 bank figures on the analytics page"
   },
+  "biBankPartialSum": "Partiel : certains jours n'ont pas de relevé",
   "biBankRecordedApart": "{amount} enregistrés comme paiement d'un client dont la facture reste à désigner, comptés ici.",
   "@biBankRecordedApart": {
     "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
@@ -2281,7 +2285,7 @@
       }
     }
   },
-  "biBankSeveralAccounts": "Plusieurs comptes : chacun est présenté séparément. Les comptes et les devises ne sont jamais additionnés.",
+  "biBankSeveralAccounts": "Plusieurs comptes : chacun est montré à part. Ce serveur ne dit pas encore quelles lignes sont des virements entre eux, ils ne sont donc pas additionnés.",
   "@biBankSeveralAccounts": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -5702,6 +5706,11 @@
   "classTeacherConsent": "Ouvrir mes cours à tous les comptes Deskilo",
   "classWeekly": "Chaque semaine à partir de {day}",
   "classWorkspacePublic": "Autoriser les cours ouverts aux utilisateurs inscrits",
+  "classesAheadColClass": "Cours",
+  "classesAheadColPlaces": "Places prises",
+  "classesAheadColStarts": "Début",
+  "classesAheadEmpty": "Aucun cours n'est prévu ces jours-là.",
+  "classesAheadTitle": "Cours des prochains jours",
   "clientClassDates": "{count, plural, =0{Aucune date à venir} one{{count} date à venir} other{{count} dates à venir}}",
   "clientClassNoDates": "Ce cours n’a aucune date à venir.",
   "clientClassTaken": "Places prises : {taken} sur {capacity}",
@@ -19765,6 +19774,10 @@
   },
   "overviewAllIndicators": "Tous les indicateurs",
   "overviewAttentionAll": "{count, plural, one{Tout ({count})} other{Tout ({count})}}",
+  "overviewClassPlacesAhead": "Places réservées, {days, plural, one{{days} prochain jour} other{{days} prochains jours}}",
+  "overviewClassPlacesDefinition": "Les cours prévus {days, plural, one{du {days} prochain jour} other{des {days} prochains jours}}, aujourd'hui compris : combien de leurs places sont prises. Les cours annulés et les rendez-vous ne comptent pas.",
+  "overviewClassPlacesOf": "{taken} sur {places}",
+  "overviewClassPlacesTitle": "Places réservées ces prochains jours",
   "overviewCopiedAsReport": "Enregistré comme le rapport « {name} ».",
   "@overviewCopiedAsReport": {
     "description": "#2583 C2 overview layout",
@@ -19816,7 +19829,7 @@
   "@overviewLayoutSaved": {
     "description": "#2583 C2 overview layout"
   },
-  "overviewMembershipsDefinition": "Les adhésions de l'espace actives aujourd'hui, tous rôles compris : des adhésions, pas des personnes distinctes.",
+  "overviewMembershipsDefinition": "Les personnes actives qui ont une formule supérieure à 0 ou un abonnement du studio en cours, chacune comptée une fois. Une personne en pause ou partie ne compte pas, ni un abonnement qui n'a pas commencé ou qui est terminé. Le nombre de personnes indiqué à côté comprend toutes celles qui sont actives.",
   "overviewMoveEarlier": "Avancer {title}",
   "@overviewMoveEarlier": {
     "description": "#2583 C2 overview layout",
@@ -19845,9 +19858,13 @@
   "overviewOverdueBasis": "{count, plural, one{{count} facture échue ; {unknown} sans échéance prouvée et {held} suspendues, à part} other{{count} factures échues ; {unknown} sans échéance prouvée et {held} suspendues, à part}}",
   "overviewOverdueDefinition": "Ce que les membres doivent encore sur les factures émises dont l'échéance prouvée est dépassée, après avoirs, paiements partiels et pertes, selon les règles de relance. Une facture sans échéance prouvée, ou suspendue, est comptée à part et n'entre pas dans le montant.",
   "overviewOverdueTitle": "Créances échues",
+  "overviewPassesEnding": "Cartes bientôt terminées",
+  "overviewPassesEndingDefinition": "Les cartes en cours auxquelles il reste peu de cours ou peu de jours. Une carte épuisée, expirée, gelée ou pas encore commencée ne compte pas.",
+  "overviewPassesEndingRule": "Au plus {sessions, plural, one{{sessions} cours} other{{sessions} cours}} ou {days, plural, one{{days} jour} other{{days} jours}} restants",
   "overviewPendingActions": "En attente d'une décision",
   "overviewPendingActionsDefinition": "Les demandes que les validateurs de l'espace n'ont pas encore tranchées et les personnes qui demandent à rejoindre, aujourd'hui.",
   "overviewPendingInSpace": "{count, plural, one{{count} demande attend une décision dans l'espace.} other{{count} demandes attendent une décision dans l'espace.}}",
+  "overviewPeople": "{count, plural, one{{count} personne} other{{count} personnes}}",
   "overviewPinned": "Vos tuiles épinglées",
   "@overviewPinned": {
     "description": "#2583 C2 overview layout"
@@ -19859,6 +19876,7 @@
   "overviewPlacesPlan": "Voir le plan",
   "overviewPlacesRooms": "Salles de réunion",
   "overviewPlacesSeats": "Places",
+  "overviewReadFailed": "Lecture impossible",
   "overviewThisMonth": "Ce mois-ci",
   "overviewTilePosition": "{title}, tuile {position} sur {count}",
   "@overviewTilePosition": {
@@ -19936,6 +19954,12 @@
   "partyLinkShareHours": "Partager les cours donnés et leurs heures avec {business}",
   "partyLinkTitle": "Son entreprise",
   "partyLinksAskedTitle": "Enseignants et fournisseurs",
+  "passesEndingClassesLeft": "{count, plural, one{{count} cours restant} other{{count} cours restants}}",
+  "passesEndingColLeft": "Reste",
+  "passesEndingColPass": "Carte",
+  "passesEndingEmpty": "Aucune carte ne se termine bientôt.",
+  "passesEndingNoLastDay": "Pas de dernier jour",
+  "passesEndingNotCounted": "Non comptée en cours",
   "payBackAccountUnconfirmed": "Rien n’a été envoyé : le compte qui a ouvert ce formulaire n’a pas pu être confirmé. Fermez le formulaire et ouvrez-le de nouveau.",
   "payBackAction": "Rembourser",
   "payBackAmount": "Montant",

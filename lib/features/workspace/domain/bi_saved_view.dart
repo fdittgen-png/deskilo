@@ -265,6 +265,8 @@ class BiViewCheck {
 const _readsSavedFrom = <String, int>{
   // v2 spreads each cost line once; a v1 card asked the same question.
   'finance.cost_allocation': 1,
+  // v2 counts memberships where v1 counted the active people; a saved card stores no figure, so none is compared.
+  'people.active_memberships_current': 1,
 };
 
 /// Whether a card saved at [saved] opens as the current version of [card].

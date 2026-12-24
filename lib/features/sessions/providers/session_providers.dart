@@ -58,6 +58,7 @@ export '../domain/appointments.dart'; // #3637: the Demo's appointments answer t
 export '../domain/my_sessions.dart' show MySessionItem; // #3634: my sessions in Me
 export '../domain/practitioner_engagements.dart' show EngagementKind, PractitionerEngagement; // #4352: the Demo's seed
 export '../domain/roster_payment.dart' show CourseOwed, PlacePaidBy, PlacePaidKind, PlacePayment, SettleHow;
+export '../domain/session_analysis_lists.dart';
 export '../domain/session_booking.dart';
 export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
 // #3631 -- what becomes of a single date of the timetable, as the Demo's seed writes it
@@ -84,6 +85,7 @@ export 'class_price_providers.dart' show ClassPrice, ClassPricePort, InMemoryCla
 export 'client_booking_providers.dart' show clientBookingPortProvider;
 export 'my_course_providers.dart' show mySessionCoursePortProvider;
 export 'my_sessions_providers.dart' show mySessionBookingPortProvider, mySessionsRepositoryProvider; // #3634
+export 'session_analysis_providers.dart'; // the Demo answers the lists behind the figures on classes
 export 'session_booking_providers.dart'
     show appointmentPortProvider, appointmentReassignPortProvider, sessionBookingPortProvider, sessionClientsPortProvider;
 export 'session_course_providers.dart'

@@ -191,11 +191,6 @@ double _gridWidth(double window, double padding) {
 const _overviewUnknown = {
   'assets.book_depreciation': 'book_coverage_incomplete',
   'finance.contribution_after_depreciation': 'book_coverage_incomplete',
-  // #5285 -- the Demo has a savings account beside the current account, and
-  // a bank figure is per account: the overview says it is not one number.
-  'cash.bank_inflows': 'several_accounts',
-  'cash.bank_outflows': 'several_accounts',
-  'cash.bank_unallocated': 'several_accounts',
 };
 
 final _overviewFigures = <double, Map<String, String>>{};
@@ -274,11 +269,12 @@ void main() {
         expect(
           text,
           known
-              ? biModuleViews[id]!.value(
-                  result.total.current.value(modules[id]!.aggregation),
-                  locale,
-                  result.currency,
-                )
+              ? biModuleViews[id]!.tile?.call(result.total.current, AppLocalizationsEn(), locale).figure ??
+                    biModuleViews[id]!.value(
+                      result.total.current.value(modules[id]!.aggregation),
+                      locale,
+                      result.currency,
+                    )
               : AppLocalizationsEn().overviewUnavailable,
           reason: '$id at $width',
         );
