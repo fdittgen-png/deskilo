@@ -66,6 +66,9 @@ class SupabaseExpenseRepository implements ExpenseRepository {
         ExpenseSchedule.fromDb(
           r as Map<String, dynamic>,
           contractId: r['contract_id'] as String?,
+          anchorOn: DateTime.tryParse(r['anchor_on'] as String? ?? ''),
+          endReason: r['end_reason'] as String? ?? '',
+          endedByMemberId: r['ended_by_member_id'] as String?,
         ),
     ];
   }
@@ -115,6 +118,48 @@ class SupabaseExpenseRepository implements ExpenseRepository {
     );
     return JsonReader.of(answer, context: 'business contract').string('id');
   }
+
+  /// Sends the new price and reads which schedule carries it.
+  @override
+  Future<BusinessContractChanged> changeBusinessContract(
+    String workspaceId, {
+    required String scheduleId,
+    required int amountCents,
+    required DateTime effectiveFrom,
+    required String requestId,
+  }) async => BusinessContractChanged.fromJson(
+    await _client.rpc<Object?>(
+      'change_business_contract_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_schedule_id': scheduleId,
+        'p_amount_cents': amountCents,
+        'p_effective_from': isoDay(effectiveFrom),
+        'p_request_id': requestId,
+      },
+    ),
+  );
+
+  /// Sends the last day and the reason, and reads how the contract ends.
+  @override
+  Future<BusinessContractEnded> endBusinessContract(
+    String workspaceId, {
+    required String scheduleId,
+    required DateTime endsOn,
+    required String reason,
+    required String requestId,
+  }) async => BusinessContractEnded.fromJson(
+    await _client.rpc<Object?>(
+      'end_business_contract_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_schedule_id': scheduleId,
+        'p_ends_on': isoDay(endsOn),
+        'p_reason': reason,
+        'p_request_id': requestId,
+      },
+    ),
+  );
 
   @override
   Future<void> cancelExpenseSchedule(String scheduleId) => _client.rpc(

@@ -98,6 +98,10 @@ const Map<String, _Proof> _shapeChanges = {
   '1366_room_kinds.sql': _Fixture(
     'supabase/tests/database/899_room_kinds.sql',
   ),
+  // a live recurring cost keeps every period it has written and continues on the day of its series
+  '1365_recurring_cost_dates.sql': _Fixture(
+    'supabase/tests/database/1365_recurring_cost_dates.sql',
+  ),
   // whoever was marked as employed is employed since a day nobody knows
   '1356_employment_terms.sql': _Fixture(
     'supabase/tests/database/899_employment_terms.sql',

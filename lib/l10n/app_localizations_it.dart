@@ -18195,6 +18195,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get expenseCategoryOther => 'Altro';
 
   @override
+  String get expenseCategoryRent => 'Affitto';
+
+  @override
   String get expenseCategoryRestore => 'Ripristinare';
 
   @override
@@ -18212,6 +18215,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get expenseCategoryScheduled => 'Spese pianificate';
+
+  @override
+  String get expenseCategorySubscriptions => 'Abbonamenti';
 
   @override
   String get expenseCategorySupplies => 'Materiale';
