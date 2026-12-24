@@ -2,6 +2,8 @@
 //
 // Save writes what was changed on the page over what is stored now: two people who save keep each other's work, a design
 // somebody picked is stored although it says what the standard says, and a save that fails leaves the draft open.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/l10n/context_l10n.dart' show englishL10n;
 import 'package:deskilo/features/money/application/save_designs.dart';
@@ -9,8 +11,11 @@ import 'package:deskilo/features/money/application/save_invoice_look.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/presentation/printed_design.dart';
 import 'package:deskilo/features/money/presentation/report_defaults.dart' show defaultBandsForDoc;
+import 'package:deskilo/features/money/presentation/screens/report_editor_screen.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
-import 'package:deskilo/features/money/providers/money_workspace_seam.dart' show WorkspaceFeature;
+import 'package:deskilo/features/money/providers/money_workspace_seam.dart' show WorkspaceFeature, currentWorkspaceProvider;
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart' show activeWorkspaceIdProvider;
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,13 +38,22 @@ class _Designs extends DemoReportTemplates {
   /// How often something was stored.
   int writes = 0;
 
-  @override
-  Future<InvoicePdfTemplate> fetchInvoicePdfTemplate(String workspaceId) =>
-      silent ? Future.error(StateError('no answer')) : super.fetchInvoicePdfTemplate(workspaceId);
+  /// The designs of a second business.
+  InvoicePdfTemplate second = const InvoicePdfTemplate(header: 'Second');
 
   @override
-  Future<void> setInvoicePdfTemplate(String workspaceId, InvoicePdfTemplate template) {
+  Future<InvoicePdfTemplate> fetchInvoicePdfTemplate(String workspaceId) async {
+    if (silent) throw StateError('no answer');
+    return workspaceId == 'ws-2' ? second : await super.fetchInvoicePdfTemplate(workspaceId);
+  }
+
+  @override
+  Future<void> setInvoicePdfTemplate(String workspaceId, InvoicePdfTemplate template) async {
     writes++;
+    if (workspaceId == 'ws-2') {
+      second = template;
+      return;
+    }
     return super.setInvoicePdfTemplate(workspaceId, template);
   }
 }
@@ -192,6 +206,45 @@ void main() {
     await tap(tester, 'invoice-template-save');
     expect(money.pdfTemplate.header, 'Mine');
     expect(money.pdfTemplate.statement.body, 'S');
+  });
+
+  testWidgets('another business is selected while a draft is open: its designs are shown, and nothing of the first is '
+      'saved into it', (tester) async {
+    // the page alone: what the rest of the app shows after the change is not asked here
+    money = _Money()..pdfTemplate = const InvoicePdfTemplate(header: 'First');
+    final workspace = FakeWorkspaceRepository.withWorkspace();
+    workspace.workspaces.add(workspace.workspaces.single.copyWith(id: 'ws-2', name: 'Second'));
+    await tester.binding.setSurfaceSize(const Size(800, 2400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final navigator = GlobalKey<NavigatorState>();
+    await tester.pumpWidget(ProviderScope(
+      overrides: standardTestOverrides(workspace: workspace, money: money),
+      child: MaterialApp(
+        navigatorKey: navigator,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(),
+      ),
+    ));
+    unawaited(navigator.currentState!.push(MaterialPageRoute<void>(builder: (_) => const ReportEditorScreen())));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.code).first);
+    await tester.pumpAndSettle();
+    await type(tester, 'Draft of the first');
+    final container = ProviderScope.containerOf(tester.element(find.byKey(_editor)), listen: false);
+    await container.read(activeWorkspaceIdProvider.notifier).select('ws-2');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.code).first);
+    await tester.pumpAndSettle();
+    expect(container.read(currentWorkspaceProvider).value!.id, 'ws-2');
+    expect(tester.widget<EditableText>(header()).controller.text, 'Second');
+
+    await tap(tester, 'invoice-template-doc-statement');
+    await type(tester, 'Statement of the second');
+    await tap(tester, 'invoice-template-save');
+    expect(money.reportTemplates.second.header, 'Second');
+    expect(money.reportTemplates.second.statement.header, 'Statement of the second');
+    expect(money.pdfTemplate.header, 'First');
   });
 
   test('the look of the invoice goes over what is stored now', () async {
