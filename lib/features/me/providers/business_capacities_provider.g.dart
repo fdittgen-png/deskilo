@@ -9,13 +9,13 @@ part of 'business_capacities_provider.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// Every business of my personal home that knows me, with its capacities and what reaches it; none while signed out.
-/// A failed read is an error the page names. A saved "Who sees me" choice reads it again (VisibilityEditing).
+/// A failed read is an error the page names. It is read again when the choices of "Who sees me" have changed.
 
 @ProviderFor(businessCapacities)
 final businessCapacitiesProvider = BusinessCapacitiesProvider._();
 
 /// Every business of my personal home that knows me, with its capacities and what reaches it; none while signed out.
-/// A failed read is an error the page names. A saved "Who sees me" choice reads it again (VisibilityEditing).
+/// A failed read is an error the page names. It is read again when the choices of "Who sees me" have changed.
 
 final class BusinessCapacitiesProvider
     extends
@@ -28,7 +28,7 @@ final class BusinessCapacitiesProvider
         $FutureModifier<List<KnowingBusiness>>,
         $FutureProvider<List<KnowingBusiness>> {
   /// Every business of my personal home that knows me, with its capacities and what reaches it; none while signed out.
-  /// A failed read is an error the page names. A saved "Who sees me" choice reads it again (VisibilityEditing).
+  /// A failed read is an error the page names. It is read again when the choices of "Who sees me" have changed.
   BusinessCapacitiesProvider._()
     : super(
         from: null,
@@ -56,4 +56,4 @@ final class BusinessCapacitiesProvider
 }
 
 String _$businessCapacitiesHash() =>
-    r'3c1f9548bee5539d7bb5968d9a1565893799f8ef';
+    r'20d234f9359d45f15095fe41b1a5369a511f848b';
