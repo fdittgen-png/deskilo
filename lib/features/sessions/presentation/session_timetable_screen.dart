@@ -28,6 +28,7 @@ import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../providers/session_providers.dart';
 import 'class_directory_panel.dart';
+import 'session_leader_words.dart';
 import 'session_timetable_board.dart';
 import 'session_timetable_editor.dart';
 
@@ -282,7 +283,7 @@ class _Entries extends ConsumerWidget {
           title: Text('$clock · ${services[e.serviceId] ?? ''}'),
           subtitle: Text(
             [
-              practitioners[e.practitionerId] ?? '',
+              timetableLeaderNames(l10n, e, practitioners),
               ?rooms[e.roomId],
               l10n.sessionTimetablePlaces(e.capacity),
             ].join(' · '),

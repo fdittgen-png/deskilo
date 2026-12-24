@@ -32,6 +32,7 @@ import '../providers/reminder_mail_providers.dart';
 import 'invoice_documents.dart' show l10nForLanguage;
 import 'mail_refusal_text.dart';
 import 'sent_invoice.dart';
+import 'widgets/test_side_mail_note.dart';
 
 /// How a reminder leaves.
 enum ReminderChannel { email, share }
@@ -81,11 +82,13 @@ class ReminderEmailFlow {
       return null;
     }
     final target = reach!.target;
-    return _ask(target, _shown(invoice, target.recipient));
+    final customer = mailNameShown(invoice, filming: ref.read(recordingPrivacyProvider));
+    return _ask(target, _shown(invoice, target.recipient), customer);
   }
 
-  /// Asks how the reminder leaves; [recipient] is the address of [target] as the page may show it.
-  Future<ReminderChannel?> _ask(ReminderMailTarget target, String recipient) =>
+  /// Asks how the reminder leaves; [recipient] is the address of [target] as the page may show it, [customer] whose
+  /// reminder it is, by the name the page may show.
+  Future<ReminderChannel?> _ask(ReminderMailTarget target, String recipient, String customer) =>
       showAppSheet<ReminderChannel>(
         context: context,
         showDragHandle: true,
@@ -100,11 +103,12 @@ class ReminderEmailFlow {
                   enabled: target.available,
                   leading: const Icon(Icons.alternate_email),
                   title: Text(l10n.purchaseOrderSendEmail),
-                  subtitle: Text(
-                    target.available
-                        ? l10n.reminderEmailTo(recipient)
-                        : _unavailable(l10n, target.reason),
-                  ),
+                  subtitle: target.available
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [Text(l10n.reminderEmailTo(recipient)), TestSideMailNote(name: customer)],
+                        )
+                      : Text(_unavailable(l10n, target.reason)),
                   onTap: () => Navigator.of(sheet).pop(ReminderChannel.email),
                 ),
                 ListTile(

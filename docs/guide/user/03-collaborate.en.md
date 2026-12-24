@@ -129,6 +129,7 @@ Somebody asked you to confirm something, and you want to answer.
 - Nobody confirms their own request: it waits for another person, or for the rule's exception. The one other exception: an owner who is the only person able to decide decides it ([validation rules](help:user.validation.overview)).
 - Your own waiting request says what was proposed and **Waiting for:** with the names. Where it shows **Withdraw**, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking or an expense is taken back where you made it; a booking you cancel takes its request with it.
 - If you are the owner and nobody else can decide, the request offers **Decide it yourself**, and **What needs you** lists it. The decision is recorded as taken alone. Somebody who was invited but has not joined, a paused member and a member without a login do not count. As soon as a second person can decide, your next request waits for them.
+- On a test side that was never live, the owner decides their own request even when somebody else could: see [What a test space is for](help:user.advanced.test-space).
 - A booking, a payment, a service or a removed usage record that you enter for a person with an account waits for that person, also while they are paused or after they left. The request says so, and you can take it back.
 - After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion or a charge expires instead.
 - A row can show progress such as "1/2 validations" when the rule asks for several.
@@ -393,6 +394,8 @@ You want to write to someone new, or to several people at once.
 - You find people who chose to be reachable: each person decides under **Who can start a conversation with me**.
 - In a group, tap its name to see the members; an administrator can add or remove people, rename it or allow only administrators to post (**Only admins can post**). Anyone can **Leave group**.
 - A long message is limited to 4000 characters.
+- A space is listed once. When you share only its test side, its name carries the mark **DEV**, and so does every conversation inside it.
+- Whoever manages the members also reads how many people of the space have no account: they get no messages. **Invite them** lists them, **Write an e-mail** opens your own mail program with their addresses as blind copies.
 
 **See also:** [Message requests](help:user.collaborate.message-requests)
 

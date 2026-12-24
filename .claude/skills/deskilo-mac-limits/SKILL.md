@@ -16,7 +16,7 @@ python3 ~/.claude/lane-tools/ram.py status   # who holds what, who waits, what i
 - One budget of 7 GB for the heavy jobs of all sessions. `analyze.sh`, `tests.sh`, `check.sh`, `preview.sh`, `db.py`, `rules.py` and the test guard book by themselves and wait. The budget is not raised to go faster.
 - Any other job over 1 GB: `python3 ~/.claude/lane-tools/ram.py run NAME MB -- COMMAND`, for example `ram.py run build_runner 3000 -- dart run build_runner build`.
 - Never: `git gc`, `git repack`, `git maintenance`, bare `flutter test`, bare `dart analyze`, local Android builds, loops that ask GitHub.
-- Automatic git maintenance stays off (`maintenance.auto=false`, `gc.auto=0`). Only the Lead packs, once a day, with `git_tidy.sh`.
+- Automatic git maintenance stays off (`maintenance.auto=false`, `gc.auto=0`). Only the Lead packs, at the start and in the middle of the day, with `git_tidy.sh`.
 - A waiting job is normal. Never start a second copy, never stop another session's job.
 
 | Exit | Meaning |

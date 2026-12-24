@@ -11,6 +11,7 @@ declare
   v_invoice public.invoices;
   v_send public.invoice_email_sends;
   v_recipient text;
+  v_replaced boolean;
   -- A technical bound, not a business value: far beyond any live attempt;
   -- resolve_invoice_email_v1 decides by hand after the same bound.
   c_stuck constant interval := interval '10 minutes';
@@ -48,7 +49,8 @@ begin
   if v_invoice.voided_at is not null then
     raise exception 'a voided invoice is not e-mailed' using errcode = '22023';
   end if;
-  v_recipient := public.invoice_customer_email(p_invoice_id);
+  select o.address, o.replaced into v_recipient, v_replaced
+    from public.outgoing_recipient(p_workspace_id, public.invoice_customer_email(p_invoice_id)) o;
   if v_recipient is null then
     raise exception 'the customer has no e-mail address on file' using errcode = '22023';
   end if;
@@ -72,8 +74,8 @@ begin
     raise exception 'this invoice was not e-mailed yet' using errcode = '22023';
   end if;
   insert into public.invoice_email_sends
-    (id, workspace_id, invoice_id, kind, recipient, language, actor_member_id)
-  values (p_attempt_id, p_workspace_id, p_invoice_id, p_kind, v_recipient, p_language, v_actor.id)
+    (id, workspace_id, invoice_id, kind, recipient, recipient_replaced, language, actor_member_id)
+  values (p_attempt_id, p_workspace_id, p_invoice_id, p_kind, v_recipient, v_replaced, p_language, v_actor.id)
   returning * into v_send;
   return public.invoice_email_send_json(v_send.id)
     || jsonb_build_object('opened', true, 'sendable', true);

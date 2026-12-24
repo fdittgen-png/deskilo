@@ -5,6 +5,8 @@
 // take, the currency they are placed in). The precedence is the same everywhere: a typed value, then the article's, then the supplier's,
 // then nothing. Each proposal fills only an entry that is still empty (or still the one proposed before), so what was typed stays; an
 // order stores what was entered, never a reference to these, so a later change never rewrites one.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
+
 import 'supplier_item_terms.dart';
 
 /// What a line holds before a proposal: the text of its fields, and whether its price is still the one proposed before.
@@ -51,6 +53,65 @@ LineProposal proposeLine({
     elsewhere: price != null && !sameCurrency ? (cents: price, currency: currency) : null,
     leadDays: terms.leadDays,
   );
+}
+
+/// Where a supplier is, seen from the business.
+enum SupplierPlace {
+  /// In the business's own country.
+  home,
+
+  /// In another country.
+  abroad,
+
+  /// One of the two countries is not stored.
+  unknown;
+
+  /// The place of a supplier in country [supplier] for a business in country [business], both as their codes.
+  static SupplierPlace of({required String supplier, required String business}) {
+    final (s, b) = (supplier.trim().toUpperCase(), business.trim().toUpperCase());
+    if (s.isEmpty || b.isEmpty) return unknown;
+    return s == b ? home : abroad;
+  }
+}
+
+/// The VAT rate a line that names an item is proposed, among the active ones of [rates]: the purchase rate of the item's group
+/// ([groupRateId]), else the rate the item itself is under ([itemRateId], empty for the business's default) when the supplier is in the
+/// business's country, else the one rate of [lastBillPercent], what the supplier's last bill charged. A supplier abroad is proposed
+/// nothing: what its line is taxed at is for a person to say.
+VatRate? proposeVatRate({
+  required List<VatRate> rates,
+  required SupplierPlace place,
+  required String? groupRateId,
+  required String? itemRateId,
+  double? lastBillPercent,
+}) {
+  if (place == SupplierPlace.abroad) return null;
+  final active = [for (final r in rates) if (r.active) r];
+  VatRate? byId(String id) => active.where((r) => r.id == id).firstOrNull;
+  final ofGroup = groupRateId == null ? null : byId(groupRateId);
+  if (ofGroup != null) return ofGroup;
+  if (place == SupplierPlace.home && itemRateId != null) {
+    final own = itemRateId.isEmpty ? active.where((r) => r.isDefault).firstOrNull : byId(itemRateId);
+    if (own != null) return own;
+  }
+  // two rates of the same percent (books and food) are told apart by a person
+  final billed = [for (final r in active) if (r.percent == lastBillPercent) r];
+  return billed.length == 1 ? billed.single : null;
+}
+
+/// Whether a line bought at [priceCents] in [orderCurrency] per [unit] says something the supplier's article does not: there is no
+/// article, or its price or its unit is another. [articleUnit] is the unit the article is bought in. An article priced in another
+/// currency is never overwritten by an order.
+bool differsFromArticle({
+  required SupplierItemTerms? terms,
+  required String? articleUnit,
+  required int priceCents,
+  required String unit,
+  required String orderCurrency,
+}) {
+  if (terms == null) return true;
+  if (terms.netPriceCents != null && (terms.priceCurrency ?? orderCurrency) != orderCurrency) return false;
+  return terms.netPriceCents != priceCents || (articleUnit != null && articleUnit != unit);
 }
 
 /// The quantity a new line starts at: the article's minimum raised to its order multiple, else the multiple itself; null where the

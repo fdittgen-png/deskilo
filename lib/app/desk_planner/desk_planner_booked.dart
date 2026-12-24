@@ -13,26 +13,53 @@ import '../../core/l10n/context_l10n.dart';
 import '../../core/ui/app_snack.dart';
 import '../../core/ui/form_choice_controls.dart';
 import '../../features/sessions/domain/session_change_set.dart';
+import '../../features/sessions/domain/session_date_statement.dart';
 import '../../features/sessions/domain/session_plan.dart';
+import '../../features/sessions/domain/session_timetable.dart';
+import '../../features/sessions/domain/session_week_copy.dart' show WallOf;
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../l10n/app_localizations.dart';
 import 'desk_planner_edits.dart' show PlannerEdits;
 
 /// Whether [change] touches a class of [sessions] somebody booked: the date it changes, or any date of the entry it
-/// changes whole. A new class touches none.
-bool plannerTouchesBooked(PlanChange change, List<PlannedSession> sessions) =>
+/// changes whole. A new class touches none, and neither do other places or other people beside the lead of one date, as
+/// far as [entries] and [wall], the business's clock, tell how the date runs now.
+bool plannerTouchesBooked(
+  PlanChange change,
+  List<PlannedSession> sessions, {
+  Map<String, TimetableEntry> entries = const {},
+  WallOf? wall,
+}) =>
     switch (change) {
-      DatePlanned(:final entryId, :final recurrenceDate) => sessions.any(
+      DatePlanned(:final entryId, :final recurrenceDate, :final change) => sessions.any(
         (s) =>
             s.booked > 0 &&
             s.entryId == entryId &&
-            s.recurrenceDate == recurrenceDate,
+            s.recurrenceDate == recurrenceDate &&
+            _touchesPeople(change, s, entries[entryId], wall),
       ),
       EntryPlanned(entryId: final id?) => sessions.any(
         (s) => s.booked > 0 && s.entryId == id,
       ),
       EntryPlanned() => false,
     };
+
+/// Whether [change] of the date of [session] concerns its people; it does while [entry] or [wall] is not known, unless
+/// it changes the places alone.
+bool _touchesPeople(DateChange? change, PlannedSession session, TimetableEntry? entry, WallOf? wall) {
+  if (entry == null || wall == null) return change is! DatePlacesSet;
+  return dateTouchesPeople(
+    change,
+    entry: entry,
+    recurrenceDate: session.recurrenceDate!,
+    now: DateStand(
+      day: wall.dateOf(session.startsAt),
+      minute: wall.minuteOf(session.startsAt),
+      practitionerId: session.practitionerId,
+      roomId: session.roomId,
+    ),
+  );
+}
 
 /// The words of [answer].
 String _bookedAnswerWords(AppLocalizations l10n, BookedAnswer answer) =>

@@ -72,7 +72,7 @@ begin
   update public.outgoing_payments set state = 'reversed', revision = revision + 1
    where id = a.payment_id;
   update public.purchase_obligations set revision = revision + 1 where id = o.id;
-  if v_rule = 'sole' then
+  if v_rule in ('sole', 'test_side') then
     perform public.record_sole_decision(p_workspace_id, v_me, 'payment_reversed', a.amount_cents, o.currency, o.purchase_id);
   end if;
 

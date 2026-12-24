@@ -18,6 +18,7 @@ import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/providers/test_side_mail_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:flutter/material.dart';
@@ -27,6 +28,7 @@ import 'package:supabase_flutter/supabase_flutter.dart'
     show FunctionException, PostgrestException;
 
 import '../../helpers/screens/purchase_orders_app.dart';
+import '../../helpers/test_side.dart';
 
 const PurchaseOrderMail _mail = (
   subject: 'Purchase order 2026-0001',
@@ -309,6 +311,31 @@ void main() {
       );
     },
   );
+
+  testWidgets('from the test side the order page says before the tap that the order comes to the sender', (tester) async {
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final (repo, suppliers, order) = await _withOrder();
+    repo.mail = const PurchaseOrderMailSettings(senderEmail: 'a@b.co', hasApiKey: true, revision: 1);
+    await tester.pumpWidget(
+      _scope([
+        ...onSide('dev', schema: testSideMailsSince),
+        myMemberProvider.overrideWith((ref) async => null),
+        myPermissionsProvider.overrideWithValue({WorkspacePermission.managePurchases, WorkspacePermission.manageBilling}),
+        enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.purchases, WorkspaceFeature.purchaseOrders}),
+        supplierRepositoryProvider.overrideWithValue(suppliers),
+        purchaseOrderRepositoryProvider.overrideWithValue(repo),
+        servicesProvider.overrideWith((ref) async => const <ServiceItem>[]),
+      ]),
+    );
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+    await openOrder(tester, '2026-0001');
+    expect(find.byKey(const ValueKey('purchase-order-email-2026-0001')), findsOneWidget);
+    expect(find.text('Test side: this goes to you, not to ${order.supplierName}.'), findsOneWidget);
+  });
 
   testWidgets(
     'a pending attempt with no outcome is decided by a person too (#3774)',

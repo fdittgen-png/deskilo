@@ -12,6 +12,7 @@ import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_drafts.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier, SupplierRepository;
 
 import '../demo_names.dart';
 import 'demo_stock_candidates.dart';
@@ -20,6 +21,9 @@ import 'demo_stock_ids.dart';
 /// The in-memory configuration of the reference business.
 class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReader {
   DemoStockConfigCommands(this.workspaceId, {this.candidates});
+
+  /// The suppliers the business buys from, as its purchases keep them: an article may be of any of them.
+  SupplierRepository? purchasing;
 
   /// #4350 -- the services that may start being kept in stock, and the ones that have.
   final DemoStockCandidates? candidates;
@@ -359,7 +363,12 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
 
   @override
   Future<List<StockSupplierRef>> suppliers(String workspaceId) async => _mine(workspaceId)
-      ? const [StockSupplierRef(id: 'demo-supplier-1', name: 'Textiles Nord'), StockSupplierRef(id: 'demo-supplier-2', name: 'Café Import')]
+      ? [
+          const StockSupplierRef(id: 'demo-supplier-1', name: 'Textiles Nord'),
+          const StockSupplierRef(id: 'demo-supplier-2', name: 'Café Import'),
+          for (final s in await purchasing?.fetchSuppliers(workspaceId) ?? const <Supplier>[])
+            StockSupplierRef(id: s.id, name: s.name),
+        ]
       : const [];
 
   @override

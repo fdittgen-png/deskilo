@@ -88,6 +88,12 @@ class FakeEventRepository implements EventRepository {
     _responding = memberId;
   }
 
+  /// Whether the business is on its test side now, which the history of a decision taken alone says.
+  bool Function() testSide = () => false;
+
+  /// Whether the business only ever was a test side: there its owner decides their own requests alone.
+  bool Function() practises = () => false;
+
   /// Files the entry of a decision [actorId] took alone on what is their own, decided when it is written, as the server
   /// records it (record_sole_decision).
   void recordSoleDecision(String actorId, Map<String, Object?> payload) => events.add(
@@ -98,7 +104,7 @@ class FakeEventRepository implements EventRepository {
       action: EventAction.created,
       actorMemberId: actorId,
       subjectMemberId: actorId,
-      payload: payload,
+      payload: {...payload, if (testSide()) 'test_side': true},
       status: EventStatus.applied,
       createdAt: now(),
     ),
@@ -196,7 +202,8 @@ class FakeEventRepository implements EventRepository {
     final required = policyFor(event.type.dbName, policies).requiredCount;
     final accepts =
         decisions.where((d) => d.eventId == eventId && d.accept).length;
-    if (accepts >= required) {
+    // where the owner decides alone on the test side, their yes is all their own request needs
+    if (accepts >= required || (alone && practises())) {
       events[i] = event.copyWith(
         status: EventStatus.confirmed,
         decidedAt: _clock(),
@@ -232,8 +239,13 @@ class FakeEventRepository implements EventRepository {
     });
   }
 
-  _RequestRules get _rules =>
-      _RequestRules(people: people?.call() ?? const [], policies: policies, decisions: decisions);
+  _RequestRules get _rules => _RequestRules(
+    people: people?.call() ?? const [],
+    policies: policies,
+    decisions: decisions,
+    testSide: testSide(),
+    practises: practises(),
+  );
 
   /// The signed-in member among the space's [people]; null when they are not
   /// an active one.
@@ -720,11 +732,23 @@ bool _withdrawable(WorkspaceEvent e) =>
 
 /// What one space knows when it says who decides: its [people], its [policies] and the [decisions] taken.
 class _RequestRules {
-  const _RequestRules({required this.people, required this.policies, required this.decisions});
+  const _RequestRules({
+    required this.people,
+    required this.policies,
+    required this.decisions,
+    this.testSide = false,
+    this.practises = false,
+  });
 
   final List<DemoSpacePerson> people;
   final List<ValidationPolicy> policies;
   final List<EventDecision> decisions;
+
+  /// The business is on its test side now.
+  final bool testSide;
+
+  /// The business only ever was a test side: its owner decides their own requests alone.
+  final bool practises;
 
   ValidationPolicy _rule(WorkspaceEvent e) => policyFor(e.type.dbName, policies);
 
@@ -756,6 +780,7 @@ class _RequestRules {
   bool hasItsYeses(WorkspaceEvent e) {
     final rule = _rule(e);
     final yes = {for (final d in decisions) if (d.eventId == e.id && d.accept) d.memberId};
+    if (practises && alone(e, e.actorMemberId) && yes.contains(e.actorMemberId)) return true;
     return yes.length >= (rule.requiredCount < 1 ? 1 : rule.requiredCount) &&
         (!rule.ownerRequired || yes.any((id) => id != null && (_member(id)?.isOwner ?? false)));
   }
@@ -842,17 +867,19 @@ class _RequestRules {
     };
   }
 
-  /// Whether [memberId], the owner who asked for [e], is the only one who can decide it under a rule for one person. The
-  /// say of a person with a login is never replaced, also while they cannot give it.
+  /// Whether [memberId], the owner who asked for [e], decides it alone: as the only one who can under a rule for one
+  /// person, where the say of a person with a login is never replaced, also while they cannot give it; or because the
+  /// business only ever was a test side.
   bool alone(WorkspaceEvent e, String memberId) {
     final me = _member(memberId);
     return e.actorMemberId == memberId &&
         me != null &&
         me.isOwner &&
         me.status == MemberStatus.active &&
-        _rule(e).requiredCount <= 1 &&
-        deciders(e).isEmpty &&
-        !(_subjectDecides(e) && !(_member(e.subjectMemberId)?.isManaged ?? true));
+        (practises ||
+            (_rule(e).requiredCount <= 1 &&
+                deciders(e).isEmpty &&
+                !(_subjectDecides(e) && !(_member(e.subjectMemberId)?.isManaged ?? true))));
   }
 
   /// What [me] reads of the waiting request [e].
@@ -872,6 +899,7 @@ class _RequestRules {
     return RequestWaits(
       eventId: e.id,
       alone: isAlone,
+      testSide: isAlone && testSide,
       short: !isAlone && _short(e, rule, yes),
       required: rule.requiredCount,
       able: yes.length,

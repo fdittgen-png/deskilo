@@ -36,6 +36,14 @@ Future<DemoDecisionFacts> demoDecisionFacts(Ref ref, String workspaceId) async {
     limitUnits: units('purchase.single_approval_below_units'),
     checkerUnits: units('purchase.payment_checker_from_units'),
     settingsOn: (await features).any((f) => f.name == 'configurableSettings'),
+    testSide: switch (stores.$1) {
+      final FakeWorkspaceRepository spaces => spaces.testSideIds.contains(workspaceId),
+      _ => false,
+    },
+    practises: switch (stores.$1) {
+      final FakeWorkspaceRepository spaces => spaces.myMember.isOwner && spaces.practisesAlone(workspaceId),
+      _ => false,
+    },
     now: now,
   );
 }

@@ -67,6 +67,13 @@ final suppliersAsSentProvider = FutureProvider.autoDispose.family<List<Supplier>
   return ref.watch(supplierRepositoryProvider).fetchSuppliers(workspaceId);
 });
 
+/// The country a supplier is really in, empty where none is said: the VAT of an order follows it, also while the app is being filmed
+/// and the pages show an invented supplier. It carries no name.
+final supplierCountryProvider = FutureProvider.autoDispose.family<String, ({String workspaceId, String supplierId})>((ref, key) async {
+  final suppliers = await ref.watch(suppliersAsSentProvider(key.workspaceId).future);
+  return suppliers.where((s) => s.id == key.supplierId).firstOrNull?.countryCode ?? '';
+});
+
 /// Which present members and billing customers each linked supplier of a business is: one row for each of them, a row
 /// without a member when the person has left.
 final supplierPartyMembersProvider = FutureProvider.autoDispose.family<List<SupplierPartyMember>, String>(
