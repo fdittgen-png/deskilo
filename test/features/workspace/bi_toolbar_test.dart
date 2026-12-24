@@ -141,7 +141,12 @@ void main() {
     expect(find.textContaining('not actual attendance'), findsOneWidget);
     expect(find.byKey(const ValueKey('capacity-computed-at')), findsOneWidget);
     final calls = kpis.calls.length;
-    await tester.tap(find.byKey(const ValueKey('bi-refresh')));
+    await tester.tap(
+      find.descendant(
+        of: find.byKey(const ValueKey('bi-module-capacity.seat_utilisation')),
+        matching: find.byKey(const ValueKey('bi-refresh')),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(kpis.calls.length, calls + 1);
     expect(_uri(tester).queryParameters, {'view': 'table'});

@@ -3352,6 +3352,7 @@
   "biGrainQuarter": "Quartal",
   "biGroupBy": "Gruppieren nach",
   "biGroupNone": "Keine Gruppierung",
+  "biHowCounted": "So wird gezählt",
   "biIncompatible": "Der Server definiert diese Kennzahl inzwischen anders, als diese App-Version sie kennt: Aktualisieren Sie die App, um sie zu sehen.",
   "biInvalidAddress": "Diese Adresse verlangt eine Analyse, die es nicht gibt; es wurde nichts gelesen.",
   "biItemMethodAverage": "Durchschnittskosten",

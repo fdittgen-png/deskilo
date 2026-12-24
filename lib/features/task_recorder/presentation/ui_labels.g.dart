@@ -91,6 +91,7 @@ Map<String, _Getter> _part0() => {
   'biEditorPublish': (l) => l.biEditorPublish,
   'biEditorVisualFilters': (l) => l.biEditorVisualFilters,
   'biExportFailedOff': (l) => l.biExportFailedOff,
+  'biHowCounted': (l) => l.biHowCounted,
   'biItemPricesDefinition': (l) => l.biItemPricesDefinition,
   'biPrintCurrency': (l) => l.biPrintCurrency,
   'biPrintWorkspace': (l) => l.biPrintWorkspace,

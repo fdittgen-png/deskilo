@@ -3352,6 +3352,7 @@
   "biGrainQuarter": "Trimestre",
   "biGroupBy": "Raggruppa per",
   "biGroupNone": "Nessun raggruppamento",
+  "biHowCounted": "Come si conta",
   "biIncompatible": "Il server definisce ora questo indicatore in modo diverso da come lo conosce questa versione dell'app: aggiorni l'app per vederlo.",
   "biInvalidAddress": "Questo indirizzo chiede un’analisi che non esiste; non è stato letto nulla.",
   "biItemMethodAverage": "costo medio",

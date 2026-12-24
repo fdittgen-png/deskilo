@@ -185,5 +185,6 @@
   "biChangeVsYearAgo": "{change} vs año pasado",
   "biPaceVsPrevious": "A este ritmo {change} vs periodo anterior",
   "biPaceVsYearAgo": "A este ritmo {change} vs año pasado",
-  "biChangeAtPace": "{change} a este ritmo"
+  "biChangeAtPace": "{change} a este ritmo",
+  "biHowCounted": "Cómo se cuenta"
 }

@@ -11,6 +11,7 @@ import '../../domain/bi_result.dart';
 import '../../domain/kpi_overview.dart';
 import 'bi_first_figure_views.dart';
 import 'bi_module_section.dart';
+import 'bi_notes.dart';
 import 'bi_tile_face.dart';
 
 OverviewFigure? _figure(BiMeasure m) => m.detail as OverviewFigure?;
@@ -34,6 +35,13 @@ String? _passRule(BiMeasure m, AppLocalizations l10n) => switch (_figure(m)) {
   _ => null,
 };
 
+/// What changes the meaning of the overdue receivables: why there is no sum, or that it is today's.
+List<String> _overdueMeaning(BiMeasure m, AppLocalizations l10n) => biMeaning(
+  m,
+  l10n,
+  partly: [if (m.reasons.contains('current_state')) l10n.overviewCurrentState],
+);
+
 /// The overview modules' views (#2583).
 final overviewModuleViews = <String, BiModuleView>{
   ...firstFigureViews,
@@ -41,9 +49,8 @@ final overviewModuleViews = <String, BiModuleView>{
     title: (l10n) => l10n.overviewActiveMemberships,
     value: overviewCountCell,
     basis: (m, l10n, locale) => '',
-    notes: (m, l10n, locale) => [
-      if (m.reasons.contains('current_state')) l10n.overviewCurrentState,
-    ],
+    note: (m, l10n, locale) => m.reasons.contains('current_state') ? l10n.overviewCurrentState : null,
+    counted: (m, l10n, locale) => const [],
     tile: (m, l10n, locale) => BiTileFace(
       lines: [
         if (_figure(m)?.people case final people?) l10n.overviewPeople(people),
@@ -62,7 +69,8 @@ final overviewModuleViews = <String, BiModuleView>{
     title: (l10n) => l10n.overviewClassPlacesTitle,
     value: overviewCountCell,
     basis: (m, l10n, locale) => _classPlacesOf(m, l10n, locale) ?? '',
-    notes: (m, l10n, locale) => const [],
+    note: (m, l10n, locale) => null,
+    counted: (m, l10n, locale) => const [],
     tile: (m, l10n, locale) => BiTileFace(
       label: switch (_figure(m)?.days) {
         final days? => l10n.overviewClassPlacesAhead(days),
@@ -78,7 +86,8 @@ final overviewModuleViews = <String, BiModuleView>{
     title: (l10n) => l10n.overviewPassesEnding,
     value: overviewCountCell,
     basis: (m, l10n, locale) => _passRule(m, l10n) ?? '',
-    notes: (m, l10n, locale) => const [],
+    note: (m, l10n, locale) => null,
+    counted: (m, l10n, locale) => const [],
     tile: (m, l10n, locale) => BiTileFace(
       label: l10n.overviewPassesEnding,
       lines: [?_passRule(m, l10n)],
@@ -89,9 +98,8 @@ final overviewModuleViews = <String, BiModuleView>{
     title: (l10n) => l10n.overviewPendingActions,
     value: overviewCountCell,
     basis: (m, l10n, locale) => '',
-    notes: (m, l10n, locale) => [
-      if (m.reasons.contains('current_state')) l10n.overviewCurrentState,
-    ],
+    note: (m, l10n, locale) => m.reasons.contains('current_state') ? l10n.overviewCurrentState : null,
+    counted: (m, l10n, locale) => const [],
     details: (m, l10n, format) => [
       l10n.overviewPendingActionsDefinition,
       if (_figure(m) case final f?)
@@ -111,11 +119,8 @@ final overviewModuleViews = <String, BiModuleView>{
       ),
       _ => '',
     },
-    notes: (m, l10n, locale) => [
-      if (m.reasons.contains('currency_mix')) l10n.biFinanceCurrencyMix,
-      if (m.reasons.contains('amount_not_exact')) l10n.biFinanceNotExact,
-      if (m.reasons.contains('current_state')) l10n.overviewCurrentState,
-    ],
+    note: (m, l10n, locale) => _overdueMeaning(m, l10n).firstOrNull,
+    counted: (m, l10n, locale) => _overdueMeaning(m, l10n).skip(1).toList(),
     details: (m, l10n, format) => [
       l10n.overviewOverdueDefinition,
       if (_figure(m) case final f?)

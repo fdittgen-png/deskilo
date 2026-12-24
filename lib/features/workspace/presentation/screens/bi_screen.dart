@@ -29,6 +29,7 @@ import '../../domain/bi_saved_view.dart';
 import '../../providers/bi_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/bi_export_sheet.dart';
+import '../widgets/bi_how_counted.dart';
 import '../widgets/bi_module_section.dart';
 import '../widgets/bi_report_section.dart';
 import '../widgets/bi_toolbar.dart';
@@ -173,7 +174,7 @@ class BiScreen extends ConsumerWidget {
         ),
         children: [
           if (query != null)
-            _Analyses(shown: shown, query: query, unavailable: unavailable),
+            _Analyses(workspaceId: workspaceId, shown: shown, query: query, unavailable: unavailable),
         ],
       ),
     );
@@ -217,14 +218,18 @@ abstract final class _AnalysesDefault {
 }
 
 /// The analyses on the page's grid, under the heading of their area, after
-/// the count of the chosen ones the reader may not see.
+/// the count of the chosen ones the reader may not see; below them, once,
+/// how they are counted.
 class _Analyses extends StatelessWidget {
   const _Analyses({
+    required this.workspaceId,
     required this.shown,
     required this.query,
     required this.unavailable,
   });
 
+  /// Null until the business is known: no card reads before it either.
+  final String? workspaceId;
   final List<BiModule> shown;
   final BiQueryContext query;
   final int unavailable;
@@ -271,6 +276,13 @@ class _Analyses extends StatelessWidget {
             ],
           ),
         ],
+        if (workspaceId case final id?)
+          BiHowCounted(
+            key: const ValueKey('bi-how-counted-section'),
+            workspaceId: id,
+            modules: shown,
+            query: query,
+          ),
       ],
     );
   }

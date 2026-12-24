@@ -21,16 +21,16 @@ String? _perCurrency(BiMeasure m, String locale) => switch (m.detail) {
 };
 
 /// That a past period is answered with today's value.
-List<String> _todayOnly(BiMeasure m, AppLocalizations l10n, String locale) => [
-  if (m.reasons.contains('current_state')) l10n.overviewCurrentState,
-];
+String? _todayOnly(BiMeasure m, AppLocalizations l10n, String locale) =>
+    m.reasons.contains('current_state') ? l10n.overviewCurrentState : null;
 
 /// The view of an amount of today under [title], explained by [definition].
 BiModuleView _amountView(_Words title, _Words definition) => BiModuleView(
   title: title,
   value: biMoneyCell,
   basis: (m, l10n, locale) => _perCurrency(m, locale)?.replaceAll('\n', ' · ') ?? '',
-  notes: _todayOnly,
+  note: _todayOnly,
+  counted: (m, l10n, locale) => const [],
   tile: (m, l10n, locale) => BiTileFace(label: title(l10n), figure: _perCurrency(m, locale)),
   details: (m, l10n, format) => [definition(l10n)],
 );
@@ -44,7 +44,8 @@ BiModuleView _countView(
   title: title,
   value: overviewCountCell,
   basis: (m, l10n, locale) => '',
-  notes: _todayOnly,
+  note: _todayOnly,
+  counted: (m, l10n, locale) => const [],
   tile: (m, l10n, locale) => BiTileFace(
     label: switch ((ahead, m.detail)) {
       (final named?, OverviewFigure(:final days?)) => named(l10n, days),

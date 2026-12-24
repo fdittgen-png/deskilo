@@ -12,6 +12,7 @@ import '../../domain/bi_result.dart';
 import '../../domain/cost_allocation_rules.dart';
 import '../../domain/kpi_purchases.dart';
 import 'bi_module_section.dart';
+import 'bi_notes.dart';
 import 'cost_allocation_editor.dart';
 import 'cost_allocation_lines_dialog.dart';
 
@@ -29,12 +30,7 @@ BiModuleView _purchaseView(
   bool count = false,
   String Function(PurchaseSummaryKpi k, AppLocalizations l10n, String locale)?
   basis,
-  List<String> Function(
-    PurchaseSummaryKpi? k,
-    AppLocalizations l10n,
-    String locale,
-  )?
-  also,
+  List<String> Function(AppLocalizations l10n)? method,
 }) => BiModuleView(
   title: title,
   value: count ? _countCell : biMoneyCell,
@@ -42,14 +38,10 @@ BiModuleView _purchaseView(
     final k? when basis != null && !m.unknown => basis(k, l10n, locale),
     _ => '',
   },
-  notes: (m, l10n, locale) => [
-    if (m.reasons.contains('currency_mix') && !count) l10n.biFinanceCurrencyMix,
-    if (m.reasons.contains('amount_not_exact')) l10n.biFinanceNotExact,
-    if (m.reasons.contains('period_not_over')) l10n.biFinancePartial,
-    if (count && m.reasons.contains('current_queue'))
-      l10n.biPurchasesCurrentQueue,
-    if (also != null)
-      ...also(m.unknown ? null : _purchase(m), l10n, locale),
+  note: (m, l10n, locale) => _purchaseMeaning(m, l10n, count).firstOrNull,
+  counted: (m, l10n, locale) => [
+    ..._purchaseMeaning(m, l10n, count).skip(1),
+    ...?method?.call(l10n),
   ],
   details: (m, l10n, format) => [
     definition(l10n),
@@ -60,6 +52,17 @@ BiModuleView _purchaseView(
   ],
 );
 
+/// What changes the meaning of a figure of the purchases; the queue of the
+/// papers waiting for a review ([count]) is always today's.
+List<String> _purchaseMeaning(BiMeasure m, AppLocalizations l10n, bool count) => biMeaning(
+  m,
+  l10n,
+  currencies: !count,
+  partly: [
+    if (count && m.reasons.contains('current_queue')) l10n.biPurchasesCurrentQueue,
+  ],
+);
+
 CostSummaryKpi? _cost(BiMeasure m) => m.detail as CostSummaryKpi?;
 
 /// #2582 C2 — a cost card: what it leaves out or cannot know, and how it is
@@ -67,7 +70,8 @@ CostSummaryKpi? _cost(BiMeasure m) => m.detail as CostSummaryKpi?;
 BiModuleView _costView(
   String Function(AppLocalizations l10n) title,
   String Function(AppLocalizations l10n) definition, {
-  String Function(AppLocalizations l10n)? always,
+  String Function(AppLocalizations l10n)? leftOut,
+  String Function(AppLocalizations l10n)? method,
   String Function(CostSummaryKpi k, AppLocalizations l10n, String locale)?
   basis,
 }) => BiModuleView(
@@ -77,21 +81,12 @@ BiModuleView _costView(
     final k? when basis != null => basis(k, l10n, locale),
     _ => '',
   },
-  notes: (m, l10n, locale) => [
-    if (m.reasons.contains('currency_mix')) l10n.biFinanceCurrencyMix,
-    if (m.reasons.contains('amount_not_exact')) l10n.biFinanceNotExact,
-    if (m.reasons.contains('period_not_over')) l10n.biFinancePartial,
-    if (_cost(m) case final k? when k.unresolvedLines > 0)
-      l10n.biCostsUnresolved(k.unresolvedLines),
+  note: (m, l10n, locale) => _costMeaning(m, l10n, leftOut).firstOrNull,
+  counted: (m, l10n, locale) => [
+    ..._costMeaning(m, l10n, leftOut).skip(1),
     if (_cost(m) case final k? when k.unqualifiedLines > 0)
       l10n.biCostsUnqualified(k.unqualifiedLines),
-    if (m.unknown && m.reasons.contains('asset_register_off'))
-      l10n.biAssetsRegisterOff,
-    if (m.unknown && m.reasons.contains('book_coverage_incomplete'))
-      l10n.biDepreciationIncomplete,
-    if (m.unknown && m.reasons.contains('no_contracts'))
-      l10n.biCommitmentsNoContracts,
-    if (always != null) always(l10n),
+    if (method != null) method(l10n),
   ],
   details: (m, l10n, format) => [
     definition(l10n),
@@ -102,8 +97,46 @@ BiModuleView _costView(
   ],
 );
 
+/// What changes the meaning of a figure of the costs: why there is none, the
+/// lines it leaves out, and [always], what it leaves out by its nature.
+List<String> _costMeaning(
+  BiMeasure m,
+  AppLocalizations l10n,
+  String Function(AppLocalizations l10n)? always,
+) => biMeaning(
+  m,
+  l10n,
+  dash: [
+    if (m.unknown && m.reasons.contains('asset_register_off'))
+      l10n.biAssetsRegisterOff,
+    if (m.unknown && m.reasons.contains('book_coverage_incomplete'))
+      l10n.biDepreciationIncomplete,
+    if (m.unknown && m.reasons.contains('no_contracts'))
+      l10n.biCommitmentsNoContracts,
+  ],
+  leftOut: [
+    if (_cost(m) case final k? when k.unresolvedLines > 0)
+      l10n.biCostsUnresolved(k.unresolvedLines),
+    if (always != null) always(l10n),
+  ],
+);
+
 CostAllocationKpi? _allocation(BiMeasure m) =>
     m.detail as CostAllocationKpi?;
+
+/// What changes the meaning of the spread costs: what no rule spreads.
+List<String> _allocationMeaning(BiMeasure m, AppLocalizations l10n, String locale) => biMeaning(
+  m,
+  l10n,
+  leftOut: [
+    if (_allocation(m) case final k? when (k.unallocatedMinor ?? 0) != 0)
+      l10n.biAllocationUnallocated(
+        biMoneyCell(k.unallocatedMinor, locale, k.currency),
+      ),
+    if (_allocation(m) case final k? when k.conflictingLines > 0)
+      l10n.biAllocationConflicts(k.conflictingLines),
+  ],
+);
 
 /// #2582 C2 — the shared costs spread over the resources: what went where,
 /// what no rule spreads, and the rule revisions behind it. An analysis:
@@ -119,16 +152,9 @@ final _allocationView = BiModuleView(
     ),
     _ => '',
   },
-  notes: (m, l10n, locale) => [
-    if (m.reasons.contains('currency_mix')) l10n.biFinanceCurrencyMix,
-    if (m.reasons.contains('amount_not_exact')) l10n.biFinanceNotExact,
-    if (m.reasons.contains('period_not_over')) l10n.biFinancePartial,
-    if (_allocation(m) case final k? when (k.unallocatedMinor ?? 0) != 0)
-      l10n.biAllocationUnallocated(
-        biMoneyCell(k.unallocatedMinor, locale, k.currency),
-      ),
-    if (_allocation(m) case final k? when k.conflictingLines > 0)
-      l10n.biAllocationConflicts(k.conflictingLines),
+  note: (m, l10n, locale) => _allocationMeaning(m, l10n, locale).firstOrNull,
+  counted: (m, l10n, locale) => [
+    ..._allocationMeaning(m, l10n, locale).skip(1),
     l10n.biAllocationNotBilled,
   ],
   details: (m, l10n, format) => [
@@ -175,15 +201,14 @@ final purchaseModuleViews = <String, BiModuleView>{
   'cash.recorded_outflows': _purchaseView(
     (l10n) => l10n.biCashOutflowsTitle,
     (l10n) => l10n.biCashOutflowsDefinition,
-    basis: (k, l10n, locale) => l10n.biCashOutflowsBasis(k.outflows),
-    also: (k, l10n, locale) => [
-      l10n.biCashNotBankBalance,
-      // How much of it the bank confirmed, when known, and what confirmed
-      // means.
-      if ((k, k?.outflowsConfirmedMinor) case (final k?, final c?))
+    // How much of it the bank confirmed is an amount, no method: it stays
+    // beside the figure.
+    basis: (k, l10n, locale) => [
+      l10n.biCashOutflowsBasis(k.outflows),
+      if (k.outflowsConfirmedMinor case final c?)
         l10n.biCashOutflowsConfirmed(biMoneyCell(c, locale, k.currency)),
-      l10n.biCashConfirmedDefinition,
-    ],
+    ].join(' · '),
+    method: (l10n) => [l10n.biCashNotBankBalance, l10n.biCashConfirmedDefinition],
   ),
   'purchases.operating_costs': _costView(
     (l10n) => l10n.biCostsOperatingTitle,
@@ -192,22 +217,22 @@ final purchaseModuleViews = <String, BiModuleView>{
   'assets.acquisitions': _costView(
     (l10n) => l10n.biAssetsAcquisitionsTitle,
     (l10n) => l10n.biAssetsAcquisitionsDefinition,
-    always: (l10n) => l10n.biAssetsNotCost,
+    method: (l10n) => l10n.biAssetsNotCost,
   ),
   'finance.recorded_contribution': _costView(
     (l10n) => l10n.biContributionTitle,
     (l10n) => l10n.biContributionDefinition,
-    always: (l10n) => l10n.biContributionNotProfit,
+    leftOut: (l10n) => l10n.biContributionNotProfit,
   ),
   'assets.book_depreciation': _costView(
     (l10n) => l10n.biDepreciationTitle,
     (l10n) => l10n.biDepreciationDefinition,
-    always: (l10n) => l10n.biDepreciationNoCash,
+    method: (l10n) => l10n.biDepreciationNoCash,
   ),
   'finance.contribution_after_depreciation': _costView(
     (l10n) => l10n.biAfterDepreciationTitle,
     (l10n) => l10n.biAfterDepreciationDefinition,
-    always: (l10n) => l10n.biContributionNotProfit,
+    leftOut: (l10n) => l10n.biContributionNotProfit,
   ),
   'purchases.unbilled_commitments': _costView(
     (l10n) => l10n.biCommitmentsTitle,
@@ -216,7 +241,7 @@ final purchaseModuleViews = <String, BiModuleView>{
       biMoneyCell(k.unbilledOverdueMinor, locale, k.currency),
       biMoneyCell(k.unbilledUpcomingMinor, locale, k.currency),
     ),
-    always: (l10n) => l10n.biCommitmentsNotForecast,
+    method: (l10n) => l10n.biCommitmentsNotForecast,
   ),
   'finance.cost_allocation': _allocationView,
   'purchases.forecast_outflows': _costView(
@@ -226,6 +251,6 @@ final purchaseModuleViews = <String, BiModuleView>{
       biMoneyCell(k.unbilledOverdueMinor, locale, k.currency),
       biMoneyCell(k.unbilledUpcomingMinor, locale, k.currency),
     ),
-    always: (l10n) => l10n.biCommitmentsNotForecast,
+    method: (l10n) => l10n.biCommitmentsNotForecast,
   ),
 };

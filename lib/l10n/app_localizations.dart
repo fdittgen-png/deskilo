@@ -9111,6 +9111,12 @@ abstract class AppLocalizations {
   /// **'No grouping'**
   String get biGroupNone;
 
+  /// The button at the end of the analysis page that opens, once for all figures, how they are counted
+  ///
+  /// In en, this message translates to:
+  /// **'How this is counted'**
+  String get biHowCounted;
+
   /// #2578 a batched figure answered for another version, unit, date basis or coverage of its metric
   ///
   /// In en, this message translates to:

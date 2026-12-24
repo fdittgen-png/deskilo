@@ -6147,6 +6147,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biGroupNone => 'Nessun raggruppamento';
 
   @override
+  String get biHowCounted => 'Come si conta';
+
+  @override
   String get biIncompatible =>
       'Il server definisce ora questo indicatore in modo diverso da come lo conosce questa versione dell\'app: aggiorni l\'app per vederlo.';
 

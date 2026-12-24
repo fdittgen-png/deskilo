@@ -245,5 +245,9 @@
         "type": "String"
       }
     }
+  },
+  "biHowCounted": "How this is counted",
+  "@biHowCounted": {
+    "description": "The button at the end of the analysis page that opens, once for all figures, how they are counted"
   }
 }

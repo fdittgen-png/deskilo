@@ -6154,6 +6154,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biGroupNone => 'Keine Gruppierung';
 
   @override
+  String get biHowCounted => 'So wird gezählt';
+
+  @override
   String get biIncompatible =>
       'Der Server definiert diese Kennzahl inzwischen anders, als diese App-Version sie kennt: Aktualisieren Sie die App, um sie zu sehen.';
 

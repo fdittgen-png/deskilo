@@ -464,8 +464,8 @@ void main() {
         'reasons': ['purchase_orders_off'],
       });
       expect(
-        view.notes(vendorMeasure(off, 'vendors.delivery'), l10n, 'en'),
-        contains('Purchase orders are switched off: no delivery is measured.'),
+        view.note(vendorMeasure(off, 'vendors.delivery'), l10n, 'en'),
+        'Purchase orders are switched off: no delivery is measured.',
       );
       final mixed = vendorMeasure(
         vendorQualityFromJson(_row(mixed: true)),

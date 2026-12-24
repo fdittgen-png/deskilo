@@ -7,18 +7,20 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_sales.dart';
 import 'bi_module_section.dart';
+import 'bi_notes.dart';
 
 SalesQualityKpi? _kpi(BiMeasure m) => m.detail as SalesQualityKpi?;
 
-/// What every sales card says about its period and its amounts.
-List<String> _notes(BiMeasure m, AppLocalizations l10n) => [
-  if (m.reasons.contains('currency_mix')) l10n.biFinanceCurrencyMix,
-  if (m.reasons.contains('amount_not_exact')) l10n.biFinanceNotExact,
-  if (m.reasons.contains('period_not_over')) l10n.biFinancePartial,
-  if (m.reasons.contains('external_rooms_off')) l10n.biSalesRoomsOff,
-  if (_kpi(m) case final k? when k.netUnknownLines > 0)
-    l10n.biSalesNetUnknown(k.netUnknownLines),
-];
+/// What changes the meaning of a sales figure, the weightiest first.
+List<String> _meaning(BiMeasure m, AppLocalizations l10n) => biMeaning(
+  m,
+  l10n,
+  dash: [if (m.reasons.contains('external_rooms_off')) l10n.biSalesRoomsOff],
+  leftOut: [
+    if (_kpi(m) case final k? when k.netUnknownLines > 0)
+      l10n.biSalesNetUnknown(k.netUnknownLines),
+  ],
+);
 
 /// The name of a kind of invoice line.
 String? _salesKindName(String kind, AppLocalizations l10n) => switch (SalesLineKind.fromWire(kind)) {
@@ -49,7 +51,8 @@ final salesModuleViews = <String, BiModuleView>{
             ),
             null => '',
           },
-    notes: (m, l10n, locale) => _notes(m, l10n),
+    note: (m, l10n, locale) => _meaning(m, l10n).firstOrNull,
+    counted: (m, l10n, locale) => _meaning(m, l10n).skip(1).toList(),
     details: (m, l10n, format) => [l10n.biSalesKindDefinition],
     rowLabel: (row, l10n, locale) => _salesKindName(row.key, l10n),
   ),
@@ -60,7 +63,8 @@ final salesModuleViews = <String, BiModuleView>{
       final k? => l10n.biSalesServiceBasis(k.serviceCount),
       null => '',
     },
-    notes: (m, l10n, locale) => _notes(m, l10n),
+    note: (m, l10n, locale) => _meaning(m, l10n).firstOrNull,
+    counted: (m, l10n, locale) => _meaning(m, l10n).skip(1).toList(),
     details: (m, l10n, format) => [l10n.biSalesServiceDefinition],
     rowLabel: (row, l10n, locale) =>
         row.label == null ? l10n.biSalesNoDescription : null,
@@ -79,7 +83,8 @@ final salesModuleViews = <String, BiModuleView>{
             ),
             null => '',
           },
-    notes: (m, l10n, locale) => _notes(m, l10n),
+    note: (m, l10n, locale) => _meaning(m, l10n).firstOrNull,
+    counted: (m, l10n, locale) => _meaning(m, l10n).skip(1).toList(),
     details: (m, l10n, format) => switch (_kpi(m)) {
       final k? => [
         l10n.biSalesRoomDefinition,

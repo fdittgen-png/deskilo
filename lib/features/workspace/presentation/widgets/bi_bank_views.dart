@@ -8,6 +8,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_bank.dart';
 import 'bi_module_section.dart';
+import 'bi_notes.dart';
 import 'bi_tile_face.dart';
 
 BankMovementsKpi? _bank(BiMeasure m) => m.detail as BankMovementsKpi?;
@@ -67,12 +68,30 @@ int _ownTransfer(BankAccountMovements a, String moduleId) => switch (moduleId) {
   _ => 0,
 };
 
-/// One line per currency of [k] that adds several accounts: the amount, how many accounts, and what was left out.
-List<String> _addedLines(BankMovementsKpi k, String moduleId, AppLocalizations l10n, String locale) => [
-  for (final s in k.sums)
-    if (s.accounts > 1)
-      l10n.biBankAccountsAddedIn(biMoneyCell(s.figure(moduleId), locale, s.currency), s.accounts),
-];
+/// What changes the meaning of a bank figure: the amounts of two currencies, which make no one figure; the days without a
+/// statement; and that several accounts are added without the transfers between them.
+List<String> _bankMeaning(BiMeasure m, String moduleId, AppLocalizations l10n, String locale) {
+  final sums = _bank(m)?.sums ?? const <BankCurrencySum>[];
+  String amount(BankCurrencySum s) => biMoneyCell(s.figure(moduleId), locale, s.currency);
+  return biMeaning(
+    m,
+    l10n,
+    currencies: false,
+    dash: [
+      if (m.reasons.contains('no_statements')) l10n.biBankNoStatements,
+      if (m.reasons.contains('several_accounts')) l10n.biBankSeveralAccounts,
+      if (sums.length > 1)
+        [
+          for (final s in sums)
+            if (s.accounts > 1) l10n.biBankAccountsAddedIn(amount(s), s.accounts) else amount(s),
+        ].join(' · '),
+    ],
+    partly: [if (m.reasons.contains('coverage_partial')) l10n.biBankCoveragePartial],
+    leftOut: [
+      if (sums case [final one] when one.accounts > 1) l10n.biBankAccountsAdded(one.accounts),
+    ],
+  );
+}
 
 /// The tile of a bank figure: the accounts it adds, one line per currency when there are several (never one amount), and
 /// that days are missing when the statements do not cover the month.
@@ -118,17 +137,11 @@ BiModuleView _bankView(
             ),
     _ => '',
   },
-  notes: (m, l10n, locale) => [
+  note: (m, l10n, locale) => _bankMeaning(m, moduleId, l10n, locale).firstOrNull,
+  counted: (m, l10n, locale) => [
+    ..._bankMeaning(m, moduleId, l10n, locale).skip(1),
     l10n.biBankDateBasis,
-    if (m.reasons.contains('several_accounts')) l10n.biBankSeveralAccounts,
-    if (_bank(m) case final k?) ...[
-      ..._addedLines(k, moduleId, l10n, locale),
-      ..._accountLines(k, moduleId, l10n, locale),
-    ],
-    if (m.reasons.contains('no_statements')) l10n.biBankNoStatements,
-    if (m.reasons.contains('coverage_partial')) l10n.biBankCoveragePartial,
-    if (m.reasons.contains('amount_not_exact')) l10n.biFinanceNotExact,
-    if (m.reasons.contains('period_not_over')) l10n.biFinancePartial,
+    if (_bank(m) case final k?) ..._accountLines(k, moduleId, l10n, locale),
     if (!(_bank(m)?.sums.any((s) => s.ownTransfersLeftOut) ?? false)) l10n.biBankOwnTransfers,
   ],
   tile: (m, l10n, locale) => _bankTile(m, moduleId, l10n, locale),

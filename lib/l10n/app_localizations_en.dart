@@ -6086,6 +6086,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biGroupNone => 'No grouping';
 
   @override
+  String get biHowCounted => 'How this is counted';
+
+  @override
   String get biIncompatible =>
       'The server now defines this figure differently from what this version of the app knows: update the app to see it.';
 

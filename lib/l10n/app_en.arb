@@ -7998,6 +7998,10 @@
   "@biGroupNone": {
     "description": "#1923 B Web-BI toolbar and module section"
   },
+  "biHowCounted": "How this is counted",
+  "@biHowCounted": {
+    "description": "The button at the end of the analysis page that opens, once for all figures, how they are counted"
+  },
   "biIncompatible": "The server now defines this figure differently from what this version of the app knows: update the app to see it.",
   "@biIncompatible": {
     "description": "#2578 a batched figure answered for another version, unit, date basis or coverage of its metric"
