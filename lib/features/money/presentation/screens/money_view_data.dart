@@ -22,6 +22,8 @@ import '../../../workspace/domain/payment_instructions.dart';
 import '../../../workspace/domain/workspace.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/business_link.dart' show NewLinkedRecordKind;
+import '../../domain/linked_write_refusal.dart';
 import '../../domain/member_account.dart';
 import '../../domain/money_tool_rights.dart';
 import '../../domain/payment_intent.dart';
@@ -146,6 +148,10 @@ class MoneyViewData {
   /// The permission names used by the purchase entry points.
   /// #4643 -- the rights a money page asks, by their enum behind one door.
   static bool mayIssueInvoices(WidgetRef ref) => ref.watch(mayIssueInvoicesProvider);
+
+  /// Whether the person reads what customers owe and what they ordered: who issues invoices or reads the finances does.
+  static bool mayReadCustomerMoney(WidgetRef ref) =>
+      mayIssueInvoices(ref) || purchasePermissionNames(ref).contains('viewFinances');
   static bool mayManageBillingCustomers(WidgetRef ref) => ref.watch(mayManageBillingCustomersProvider);
 
   /// Whether the person may add to the business's own lists: a service category, for one.
@@ -156,6 +162,17 @@ class MoneyViewData {
 
   /// Whether the person may add a supplier.
   static bool mayManagePurchases(WidgetRef ref) => ref.watch(mayManagePurchasesProvider);
+
+  /// Whether the person may write to a linked customer or supplier: messages are on, and the server lets them read the link.
+  static bool mayWriteToLinked(WidgetRef ref, NewLinkedRecordKind kind) {
+    final gates = MoneyViewData.gates(ref);
+    return gates.features.contains(WorkspaceFeature.memberNotifications) &&
+        gates._holdsAny(const {messagesPermission}) &&
+        gates._holdsAny(switch (kind) {
+          NewLinkedRecordKind.customer => customerLinkReaders,
+          NewLinkedRecordKind.supplier => const {purchaseManagePermission},
+        });
+  }
 
   /// Whether the person may change the legal identity: the right its page asks at the door.
   static bool mayChangeLegalIdentity(WidgetRef ref) => ref.watch(mayChangeLegalIdentityProvider);
@@ -194,6 +211,9 @@ class MoneyViewData {
 
   /// Whether the project book is available: its pages are shown, and an order may be a project order.
   bool get projectBookOn => features.contains(WorkspaceFeature.standaloneInvoicing);
+
+  /// Whether the business writes invoices for goods or services.
+  bool get itemisedInvoicesOn => features.contains(WorkspaceFeature.standaloneInvoicing);
 
   bool _on(WorkspaceFeature f) => features.contains(f);
 

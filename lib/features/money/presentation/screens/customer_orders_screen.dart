@@ -43,7 +43,10 @@ import 'customer_order_screen.dart';
 import 'money_view_data.dart';
 
 class CustomerOrdersScreen extends ConsumerWidget {
-  const CustomerOrdersScreen({super.key});
+  const CustomerOrdersScreen({super.key, this.customerId});
+
+  /// The customer whose orders alone are shown at first; null: those of every customer.
+  final String? customerId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -80,7 +83,7 @@ class CustomerOrdersScreen extends ConsumerWidget {
               builder: (context, id) => ListDetailScaffold(
                 id: 'customer-orders',
                 paneStore: ref.watch(paneWidthStoreProvider),
-                list: _Body(workspaceId: workspace.id),
+                list: _Body(workspaceId: workspace.id, customerId: customerId),
                 selected: recordBesideList(context) ? id : null,
                 onClose: () => closeRecord(context, Routes.moneyOrders),
                 onMove: (id) => moveToRecord(context, Routes.moneyOrders, id),
@@ -95,13 +98,32 @@ class CustomerOrdersScreen extends ConsumerWidget {
   }
 }
 
-class _Body extends ConsumerWidget {
-  const _Body({required this.workspaceId});
+/// The order list with what stands above it.
+class _Body extends ConsumerStatefulWidget {
+  const _Body({required this.workspaceId, this.customerId});
 
   final String workspaceId;
+  final String? customerId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_Body> createState() => _BodyState();
+}
+
+/// Holds the customer the list is narrowed to, until the person takes that away.
+class _BodyState extends ConsumerState<_Body> {
+  late String? _customer = widget.customerId;
+
+  String get workspaceId => widget.workspaceId;
+
+  @override
+  void didUpdateWidget(_Body old) {
+    super.didUpdateWidget(old);
+    // the address of an open record names no customer: the list beside it stays as it is
+    if (widget.customerId != null && widget.customerId != old.customerId) _customer = widget.customerId;
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final deliveriesOn = MoneyViewData.gates(ref).goodsDeliveryOn;
     final remaining = deliveriesOn && ref.watch(orderListViewProvider) == OrderListView.remaining;
@@ -126,6 +148,18 @@ class _Body extends ConsumerWidget {
           padding: const EdgeInsetsDirectional.only(start: AppSpacing.md, end: AppSpacing.md, bottom: AppSpacing.sm),
           child: _ListChoices(deliveriesOn: deliveriesOn, remaining: remaining),
         ),
+        if (_customer case final customer? when !remaining)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: AppSpacing.md, end: AppSpacing.md, bottom: AppSpacing.sm),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: InputChip(
+                key: const ValueKey('orders-customer'),
+                label: Text(l10n.ordersOfCustomer(names[customer] ?? '')),
+                onDeleted: () => setState(() => _customer = null),
+              ),
+            ),
+          ),
         Expanded(
           child: remaining
               ? OrderBacklogView(workspaceId: workspaceId, names: names)
@@ -150,8 +184,12 @@ class _Body extends ConsumerWidget {
         ),
       ),
       _ => _OrdersTable(
-        orders: orders.value?.orders ?? const <CustomerOrder>[], // empty-ok: the table shows loading while it is not read
-        counts: orders.value?.counts,
+        orders: [
+          for (final o in orders.value?.orders ?? const <CustomerOrder>[]) // empty-ok: the table shows loading while it is not read
+            if (_customer == null || o.subjectId == _customer) o,
+        ],
+        // the server counts the orders of every customer: no number is said over those of one
+        counts: _customer == null ? orders.value?.counts : null,
         state: orders.hasValue ? RecordsState.ready : RecordsState.loading,
         names: names,
         deliveriesOn: deliveriesOn,

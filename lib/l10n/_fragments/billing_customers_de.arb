@@ -19,7 +19,6 @@
   "billingCustomerStreet": "Straße und Hausnummer",
   "billingCustomerCity": "Ort",
   "billingCustomerIdentity": "Identität",
-  "billingCustomerLinkSection": "Unternehmensverknüpfung",
   "billingCustomerManage": "Verwalten",
   "billingCustomerVatId": "USt-IdNr.",
   "billingCustomerLegalId": "Handelsregisternummer",

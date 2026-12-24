@@ -118,7 +118,13 @@ class QuoteEditorForm extends ChangeNotifier {
       'notes': i.notes,
       'terms': i.terms?.profileId,
       'header': i.header?.toWire(),
-      'lines': [for (final l in i.lines) {...l.toDatedWire()}..remove('line_id')],
+      'lines': [
+        for (final (at, l) in i.lines.indexed)
+          {...l.toDatedWire()}
+            ..remove('line_id')
+            // the empty line a quote starts with is numbered by the app, not by the person
+            ..remove(doc.lines[at].isUntouched ? 'line_no' : null),
+      ],
     });
   }
 

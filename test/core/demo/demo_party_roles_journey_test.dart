@@ -11,7 +11,11 @@ import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_session.dart';
 import 'package:deskilo/features/money/domain/customer_statement.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_quote_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/suppliers_desk.dart';
+import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
 import 'package:deskilo/features/money/providers/customer_statement_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_balance_provider.dart';
@@ -99,6 +103,7 @@ void main() {
     expect((lumi.currency, lumi.remainingCents), ('EUR', 9600));
     final tile = find.byKey(const ValueKey('member-role-supplier-$_supplier'));
     await tester.ensureVisible(tile);
+    await _settle(tester); // what stands above it, the business with the customer, moved it below the fold
     expect(find.descendant(of: tile, matching: find.text('Also a supplier: Atelier Lumi')), findsOneWidget);
     expect(find.descendant(of: tile, matching: find.text('You owe this supplier: €96.00')), findsOneWidget);
 
@@ -112,6 +117,61 @@ void main() {
     await _settle(tester);
     expect(find.byType(SupplierRecord), findsNothing);
     expect(find.byKey(const ValueKey('billing-customer-record-$_customer')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the record leads to the account and the orders of the customer, and New opens for it', (tester) async {
+    final journey = DemoJourney.start();
+    addTearDown(journey.dispose);
+    final container = await _openLumi(tester, journey);
+    String at() => container.read(routerProvider).routerDelegate.state.uri.toString();
+    Future<void> press(String key) async {
+      final target = find.byKey(ValueKey(key));
+      await tester.ensureVisible(target);
+      await _settle(tester);
+      await tester.tap(target);
+      await _settle(tester);
+    }
+
+    await press('customer-figure-owes');
+    expect(at(), '/invoices/customer/$_customer');
+    await tester.pageBack();
+    await _settle(tester);
+
+    // the list stays with this customer while one of its orders is open beside it
+    await press('customer-figure-orders');
+    expect(find.text('Orders of Atelier Lumi'), findsOneWidget);
+    final rows = find.descendant(of: find.byType(CustomerOrdersScreen), matching: find.text('Atelier Lumi'));
+    expect(rows, findsWidgets);
+    await tester.tap(rows.first);
+    await _settle(tester);
+    expect(at(), startsWith('/money/orders/'));
+    expect(find.text('Orders of Atelier Lumi'), findsOneWidget);
+    container.read(routerProvider).pop();
+    await _settle(tester);
+    container.read(routerProvider).pop();
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('billing-customer-record-$_customer')), findsOneWidget);
+
+    for (final (line, page, prefix) in const [
+      ('customer-new-quote', CustomerQuoteEditorScreen, 'quote'),
+      ('customer-new-order', CustomerOrderEditorScreen, 'order'),
+      ('customer-new-invoice', StandaloneInvoiceScreen, 'standalone'),
+    ]) {
+      await press('customer-new');
+      await press(line);
+      final editor = find.byType(page);
+      expect(editor, findsOneWidget, reason: line);
+      expect(
+        find.descendant(of: editor, matching: find.textContaining('Atelier Lumi')),
+        findsWidgets,
+        reason: 'the $prefix is for the customer already',
+      );
+      // nothing was typed: Back leads to the record
+      container.read(routerProvider).pop();
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('billing-customer-record-$_customer')), findsOneWidget, reason: line);
+    }
     expect(tester.takeException(), isNull);
   });
 

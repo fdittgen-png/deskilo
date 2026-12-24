@@ -10,14 +10,17 @@ import '../trace/trace_logger.dart';
 import 'data/demo_booking_refusal.dart';
 import 'data/demo_rental_charges.dart';
 import 'data/demo_rentals_domain.dart';
+import 'data/fake_business_links.dart';
 import 'data/floor_plan_repository.dart';
 import 'data/money/standalone/demo_rental_lines.dart' show demoRentalInvoiced;
 import 'data/reservations/demo_reservation_create.dart';
+import 'data/reservations/demo_reservations_domain.dart';
 import 'data/space_rental_repository.dart';
 import 'demo_fixture.dart';
 import 'demo_past_rentals.dart';
 import 'demo_space_ids.dart';
 import 'demo_spaces.dart';
+import 'seed/demo_billing_customer_seed.dart' show demoKesslerCustomerId;
 import 'seed/demo_session_facts.dart' show demoStudioARoomId, demoTreatmentRoomId;
 import 'seed/demo_space_seed.dart';
 
@@ -151,6 +154,44 @@ DemoRentalCharges demoRentalCharges(DemoFixture fixture, DemoSpaceKey key) =>
 /// asks this one: laying the rentals down books places, which a read must not do.
 DemoRentalCharges? demoRentalChargesMade(DemoFixture fixture, DemoSpaceKey key) => _made[fixture]?[key]?.charges;
 
+/// What the billing customer [customerId] of the space [workspaceId] rents there, as the server tells a linked business: of
+/// every booking that is not cancelled its place, its times and what was charged, the latest first.
+List<LinkedRental> demoLinkedRentals(DemoFixture fixture, String workspaceId, String customerId) {
+  final key = DemoSpaceKey.of(workspaceId);
+  final charges = demoRentalCharges(fixture, key).charges;
+  final plan = fixture.space(key).floorPlan;
+  final booked = [
+    for (final r in fixture.spaceReservations.at(key).reservations)
+      if (r.workspaceId == workspaceId && r.memberId == customerId && r.status != ReservationStatus.cancelled) r,
+  ]..sort((a, b) => a.startsAt == b.startsAt ? a.id.compareTo(b.id) : b.startsAt.compareTo(a.startsAt));
+  return [
+    for (final r in booked)
+      LinkedRental(
+        place: _pathOf(plan, r),
+        from: r.startsAt,
+        until: r.endsAt,
+        chargeCents: charges.where((c) => c.reservationId == r.id).firstOrNull?.quote.amountMinor,
+        currency: key.currency,
+      ),
+  ];
+}
+
+/// The place of [r] from its floor down, as another business reads it. A seat is a letter by its position at the table,
+/// never its own name: that may name a person.
+String _pathOf(FakeFloorPlanRepository plan, Reservation r) {
+  final chain = _chainOf(plan, seat: r.seatId, desk: r.deskId, office: r.officeId, level: r.levelId);
+  final desk = plan.desks.where((d) => chain.contains(d.id)).firstOrNull;
+  final seats = plan.seats.where((s) => s.deskId == desk?.id).toList()
+    ..sort((a, b) => a.y != b.y ? a.y.compareTo(b.y) : a.x != b.x ? a.x.compareTo(b.x) : a.id.compareTo(b.id));
+  final before = seats.takeWhile((s) => s.id != r.seatId).length;
+  return [
+    for (final l in plan.levels) if (chain.contains(l.id)) l.name,
+    for (final o in plan.offices) if (chain.contains(o.id)) o.name,
+    ?desk?.name,
+    if (r.seatId != null) 'Seat ${String.fromCharCode('A'.codeUnitAt(0) + before)}',
+  ].where((name) => name.isNotEmpty).join(' · ');
+}
+
 /// The number of the invoice the rent of [reservationId] stands on in the space [workspaceId]; null when it is on none.
 Future<String?> demoRentInvoiceOf(DemoFixture fixture, String workspaceId, String reservationId) async {
   for (final key in DemoSpaceKey.values) {
@@ -209,7 +250,8 @@ FakeRentalSeriesRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey ke
             held: (startsAt: startsAt, endsAt: endsAt),
           ),
         );
-        layPastRentals(fixture, rentals, customerId: 'demo-customer-lumi', location: _location);
+        layPastRentals(fixture, rentals, customerId: 'demo-customer-lumi');
+        layLinkedCustomerRentals(fixture, rentals, customerId: demoKesslerCustomerId);
       }
       if (key.id == demoStudioSpaceId) {
         // the rooms the studio hires out to the practitioners who give their own classes there

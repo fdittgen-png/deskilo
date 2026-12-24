@@ -34,6 +34,7 @@ import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/kit/record_actions.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../application/customer_quote_commands.dart';
+import '../../domain/business_link.dart';
 import '../../domain/customer_order.dart' show OrderRefusal;
 import '../../domain/customer_quote.dart';
 import '../../domain/delivery_destination.dart';
@@ -56,6 +57,7 @@ import '../quotes/quote_send_question.dart';
 import '../quotes/quote_text.dart';
 import '../sent_invoice.dart';
 import '../standalone/line_asks.dart';
+import '../widgets/linked_business_write.dart';
 import '../widgets/seller_facts_way.dart';
 import 'money_view_data.dart';
 
@@ -310,7 +312,14 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
       null => l10n.reportDocQuote,
     };
     // #4795 -- the action of the moment in the bar at the desk, under the quote on a phone
-    final more = [if (acts) ...recordMoreEntries(context, actions), if (acts) ..._corrections(id, quote)];
+    final more = [if (acts) ...recordMoreEntries(context, actions), if (acts) ..._corrections(id, quote),
+      if (id != null && quote != null)
+        ...linkedWriteEntries(context, ref, (
+          workspaceId: id,
+          kind: NewLinkedRecordKind.customer,
+          recordId: quote.subjectId,
+        ), title),
+    ];
     final barActions = [
       ...recordBarActions(context, actions),
       if (more.isNotEmpty)

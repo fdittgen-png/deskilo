@@ -5,6 +5,26 @@
 // only what cannot be a supplier at all.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 
+import '../../../core/data/app_failure_from.dart';
+import '../../../core/failure/app_failure.dart';
+import '../domain/linked_details.dart';
+
+/// Why the details of a linked business were not taken over in a supplier.
+enum TakeDetailsRefusalKind {
+  /// Somebody changed the supplier since it was read.
+  changed,
+
+  /// Another supplier already carries the tax number.
+  taxIdTaken,
+}
+
+/// The refusal of [SupplierCommands.takeTheirs], before anything is saved.
+class TakeDetailsRefusal implements TypedRefusal {
+  const TakeDetailsRefusal(this.kind);
+
+  final TakeDetailsRefusalKind kind;
+}
+
 class SupplierCommands {
   const SupplierCommands(this._repository);
 
@@ -15,6 +35,37 @@ class SupplierCommands {
     if (draft.name.trim().isEmpty) return null;
     return _repository.save(workspaceId, draft);
   }
+
+  /// Saves the differences [taken] from the linked business in [seen], through the normal save. A supplier has no
+  /// revision, so [readAgain] reads the suppliers first: one that changed since [seen] was shown is refused, never overwritten.
+  Future<CommandOutcome<void>> takeTheirs(
+    String workspaceId,
+    Supplier seen,
+    List<DetailDifference> taken, {
+    required Future<List<Supplier>> Function() readAgain,
+  }) => runCommand(
+    () async {
+      final now = await readAgain();
+      final current = now.where((s) => s.id == seen.id).firstOrNull;
+      if (current == null || _content(current) != _content(seen)) {
+        throw const TakeDetailsRefusal(TakeDetailsRefusalKind.changed);
+      }
+      final draft = supplierWithTheirs(seen, taken);
+      final number = draft.taxId.trim();
+      if (number.isNotEmpty &&
+          draft.taxIdKind == SupplierIdKind.vat &&
+          now.any((s) => s.id != seen.id && s.taxIdKind == SupplierIdKind.vat && sameTaxNumber(s.taxIdEntered, number))) {
+        throw const TakeDetailsRefusal(TakeDetailsRefusalKind.taxIdTaken);
+      }
+      await _repository.save(workspaceId, draft);
+    },
+    what: 'details of a linked business not taken over',
+  );
+
+  /// What a save of [s] would write, to tell whether it is still the one that was shown.
+  static Object _content(Supplier s) => (
+    s.name, s.number, s.taxIdEntered, s.taxIdKind, s.street, s.postalCode, s.city, s.countryCode, s.subdivision, s.contact, s.status,
+  );
 
   /// #3855 -- links [supplierId] to the member [memberId] as the same person, over the link seen ([expectedPersonId]).
   Future<void> linkToMember(String supplierId, String memberId, {String? expectedPersonId}) =>

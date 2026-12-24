@@ -15,6 +15,7 @@ import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/my_finances_screen.dart';
+import 'package:deskilo/features/money/presentation/widgets/billing_customer_record.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -90,6 +91,11 @@ Future<void> _openAccessDialog(WidgetTester tester) async {
   if (door.evaluate().isEmpty) {
     await tester.tap(find.byKey(const ValueKey('billing-customer-row-c-1')));
     await _settle(tester);
+  }
+  if (door.evaluate().isEmpty) {
+    // the record's list builds only what is near the window, and the door stands below its figures and details
+    final list = find.descendant(of: find.byType(BillingCustomerRecord), matching: find.byType(Scrollable));
+    await tester.scrollUntilVisible(door, 200, scrollable: list.first);
   }
   await tester.ensureVisible(door);
   await _settle(tester);

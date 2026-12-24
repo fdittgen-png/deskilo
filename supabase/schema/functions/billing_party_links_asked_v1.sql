@@ -18,7 +18,8 @@ begin
                      order by l.requested_at desc, l.id)
       from public.billing_party_links l join public.workspaces w on w.id = l.workspace_id
       left join lateral (select public.business_link_match('supplier', p_workspace_id, l.workspace_id) as match
-                          where l.state in ('requested', 'confirmed')) f on true
+                          where l.state in ('requested', 'confirmed')
+                            and public.business_link_asker_agrees(l.requested_by, l.workspace_id)) f on true
      where l.target_workspace_id = p_workspace_id), '[]'::jsonb);
 end;
 $function$
