@@ -16,7 +16,6 @@ import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart' show workspaceLocationOf;
 import 'package:deskilo/core/ui/async_read_body.dart' show ReadFailureBanner;
 import 'package:deskilo/features/sessions/domain/session_change_set.dart';
-import 'package:deskilo/features/sessions/domain/session_plan.dart';
 import 'package:deskilo/features/sessions/domain/session_room_reservations.dart';
 import 'package:deskilo/features/sessions/providers/session_plan_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
