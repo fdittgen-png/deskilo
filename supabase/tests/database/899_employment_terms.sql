@@ -67,7 +67,7 @@ insert into public.workspace_roles (id, workspace_id, key, permissions, names, a
 insert into public.workspace_role_members (workspace_id, role_id, member_id) values
   (pg_temp.u(101), pg_temp.u(301), pg_temp.u(204)), (pg_temp.u(101), pg_temp.u(302), pg_temp.u(205));
 
--- a supplier's bill that is owed, so that the books are not empty
+-- a supplier's bill that is owed and a payment reported to them, so that the books are not empty
 insert into public.sites (id, workspace_id, name, legal_id, country_code, is_default) values
   (pg_temp.u(401), pg_temp.u(101), 'Studio', '111', 'FR', true);
 insert into public.suppliers (id, workspace_id, supplier_number, name, status, country_code) values
@@ -81,6 +81,8 @@ update public.purchase_documents set state = 'pending' where id = pg_temp.u(403)
 update public.purchase_documents set state = 'approved', decided_by_member_id = pg_temp.u(201), decided_at = '2026-03-11 10:00+01' where id = pg_temp.u(403);
 insert into public.purchase_obligations (workspace_id, purchase_id, creditor_kind, creditor_supplier_id, amount_cents, currency)
 values (pg_temp.u(101), pg_temp.u(403), 'supplier', pg_temp.u(402), 1000, 'EUR');
+insert into public.outgoing_payments (workspace_id, payee_kind, payee_supplier_id, currency, amount_cents, method, reported_paid_on, state, actor_member_id, request_id)
+values (pg_temp.u(101), 'supplier', pg_temp.u(402), 'EUR', 640, 'bank_transfer', '2026-03-12', 'reported', pg_temp.u(201), pg_temp.u(404));
 -- the postings, the purchase obligations and the outgoing payments of the first business, as one text
 create function pg_temp.books() returns text language plpgsql as $f$
 declare v text;
@@ -106,8 +108,8 @@ select m.workspace_id, m.id, 1, gen_random_uuid(), 'carried_over'
  where e.employed and m.status <> 'customer';
 -- END UPGRADE
 
-select ok(pg_temp.books() like '%1000%',
-  'the books hold the bill');
+select ok(pg_temp.books() like '%1000%' and pg_temp.books() like '%"amount_cents": 640%',
+  'the books hold the bill and the payment');
 select is(public.role_default_permissions('co_owner'), public.role_permission_catalog(),
   'a co-owner holds the whole catalogue by default');
 select ok('viewPay' = any (public.role_permission_catalog()) and 'managePay' = any (public.role_permission_catalog()),
