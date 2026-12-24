@@ -3,8 +3,8 @@
 // The books of a French office with one site: its accounts, two invoices in the journal, their payment, the VAT return,
 // and a supplier's bill typed by hand, whose VAT comes off what is due.
 import {
-  addBankAccount, addCustomer, clock, createBusiness, expectVatReturn, findFeature, invoiceByQuote, invoiceNumber, open,
-  readStatement, reference, registerForVat, SAVE, signIn, startOver, switchOn, typeIdentity, visitOverview,
+  addBankAccount, addCustomer, addSupplier, clock, createBusiness, expectVatReturn, findFeature, invoiceByQuote,
+  invoiceNumber, open, readStatement, reference, registerForVat, signIn, startOver, switchOn, typeIdentity, visitOverview,
 } from '../ways.mjs';
 
 const BUSINESS = 'Cabinet Morel';
@@ -97,13 +97,7 @@ async function bePaid(owner, t) {
 
 /** A supplier's bill with VAT, typed by hand and approved by the owner, who is alone and so may decide on their own. */
 async function recordBill(owner, t) {
-  await owner.step('adds the supplier', async (app) => {
-    await open(app, [t('navPurchasesGroup')], t('bookRoleSuppliers'));
-    await app.tap(t('suppliersAdd'));
-    await app.fill(t('billingCustomerCompany'), SUPPLIER); // the form of a customer asks for it by the same name
-    await app.tap(SAVE);
-    await app.see(t('suppliersSaved'));
-  });
+  await addSupplier(owner, t, SUPPLIER);
   await owner.step('records the supplier\'s bill', async (app) => {
     await open(app, [t('navPurchasesGroup')], t('hubPurchasesTitle'));
     await app.tap(t('purchaseEntryAdd'));

@@ -224,16 +224,16 @@ void main() {
     expect(find.text(_rolesOff), findsOneWidget);
   });
 
-  for (final width in [390.0, 768.0, 1440.0]) {
-    testWidgets('at ${width.round()} the button stands '
-        '${width < 600 ? 'under' : 'beside'} the sentence', (tester) async {
+  // at the desk the notice is no wider than a dialog, so that it leaves the buttons of an open form free
+  for (final (width, under) in [(390.0, true), (768.0, false), (1440.0, true)]) {
+    testWidgets('at ${width.round()} the button stands ${under ? 'under' : 'beside'} the sentence', (tester) async {
       final router = await _pump(tester, off: {WorkspaceFeature.roleManagement}, width: width);
       router.go('/roles');
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       final said = tester.getRect(find.text(_rolesOff));
       final button = tester.getRect(find.text(_switchOn));
-      if (width < 600) {
+      if (under) {
         expect(button.top, greaterThanOrEqualTo(said.bottom));
       } else {
         expect(button.left, greaterThanOrEqualTo(said.right));

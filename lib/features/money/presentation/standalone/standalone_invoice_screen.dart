@@ -62,8 +62,8 @@ class StandaloneInvoiceScreen extends ConsumerStatefulWidget {
     : engagementId = uri.queryParameters[engagementQuery],
       rentals = RentalInvoiceRequest.of(uri.queryParametersAll),
       projectDraft = null,
-      customerId = uri.queryParameters[Routes.customerQuery],
-      super(key: ValueKey(uri.queryParameters.keys.every((k) => k == Routes.customerQuery) ? '' : uri.query));
+      customerId = uri.queryParameters[customerQuery],
+      super(key: ValueKey(uri.queryParameters.keys.every((k) => k == customerQuery) ? '' : uri.query));
 
   /// Whom a new invoice starts for; null for nobody. The rentals and the engagement name their own customer.
   final String? customerId;

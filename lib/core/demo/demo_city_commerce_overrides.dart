@@ -49,7 +49,7 @@ import 'demo_space_pick.dart';
 import 'demo_space_rentals.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
 import 'routing/demo_routing_features.dart' show goodsOnDeliveryProvider;
-import 'routing/demo_space_stock_ports.dart' show demoStockSeeded;
+import 'routing/demo_space_stock_ports.dart' show demoStockSeeded, demoSupplyOf;
 import 'seed/demo_business_link_seed.dart';
 import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks;
 import 'seed/demo_party_link_seed.dart' show demoPartyLinks;
@@ -152,6 +152,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
         ..goodsLeaveWithInvoice = demoGoodsLeaveWithInvoice(on: ref.watch(goodsOnDeliveryProvider))
         // the seed's deliveries are part of what an order says was delivered
         ..deliveriesSeeded = demoDeliveriesSeeded(ref)
+        // what its goods lack, from the business's own stock
+        ..supplyOf = demoSupplyOf(ref, fixture)
         ..linePrices = ref.watch(linePriceReaderProvider)
         // the largest discount on an order, as the space's settings say
         ..discountMost = (() => orderDiscountMost(ref.read(activeSettingsProvider))),

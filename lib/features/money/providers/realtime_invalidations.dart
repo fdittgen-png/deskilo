@@ -119,6 +119,8 @@ final moneyInvalidations = [
       customerOrderHistoryProvider,
     ],
   ),
+  // What an order needs changes with the orders, with what left on deliveries and with what suppliers were asked for.
+  InvalidationContribution(const ['customer_orders', 'goods_deliveries', 'purchase_orders'], [orderSupplyProvider]),
   InvalidationContribution(const ['goods_deliveries'], [goodsDeliveriesProvider]),
   InvalidationContribution(
     const ['billing_customers'],

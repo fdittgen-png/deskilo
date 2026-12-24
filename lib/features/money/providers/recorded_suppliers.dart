@@ -6,6 +6,7 @@
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 
 import '../../../core/privacy/recording_privacy.dart';
+import '../domain/order_supply.dart';
 import '../domain/premises_lease.dart';
 import '../domain/room_rental.dart';
 import '../domain/supplier_contact.dart';
@@ -38,6 +39,10 @@ SupplierContact recordingSupplierContact(SupplierContact contact, Map<String, St
     retired: contact.retired,
   );
 }
+
+/// [supply] with the suppliers of its offers invented under their key in [keys], as on their purchase orders.
+OrderSupply recordingOrderSupply(OrderSupply supply, Map<String, String> keys) =>
+    supply.naming((offer) => recordingName(keys[offer.supplierId] ?? offer.supplierId, offer.supplierName));
 
 /// The source record [review] waits on, its name and number invented under its own id: whose supplier it is, is what a
 /// person still decides. The decision names the record by its id, so it works on the true one.

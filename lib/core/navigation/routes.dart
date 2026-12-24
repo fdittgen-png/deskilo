@@ -18,13 +18,19 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 /// that business, or with the page they asked for before. Whoever opens a business goes here and names no page of it.
 const kHomeAddress = '/';
 
-/// The locations the app opens, by name.
 /// #4418 -- the id a quote's editor is opened with for a quote not yet made (`Routes.moneyQuoteNew`).
 const newQuoteId = 'new';
 
 /// #4623 -- the id an order's editor is opened with for an order not yet made (`Routes.moneyOrderNew`).
 const newOrderId = 'new';
 
+/// The query that names, in the address of a page or of a new document, the customer it is about: an id, never a name.
+const customerQuery = 'customer';
+
+/// The query that names the supplier a new purchase order goes to: an id, never a name.
+const supplierQuery = 'supplier';
+
+/// The locations the app opens, by name.
 abstract final class Routes {
   /// The task wizard: guides, recordings and tools in one place.
   static const taskWizard = '/task-wizard';
@@ -241,12 +247,6 @@ abstract final class Routes {
     path: invoicingStandaloneNew,
     queryParameters: {'customer': customerId, 'rental': reservationIds.isEmpty ? 'due' : reservationIds},
   ).toString();
-
-  /// The query that names, in the address of a page or of a new document, the customer it is about: an id, never a name.
-  static const customerQuery = 'customer';
-
-  /// The query that names the supplier a new purchase order goes to: an id, never a name.
-  static const supplierQuery = 'supplier';
 
   /// The customers with the record of [customerId] open.
   static String moneyCustomer(String customerId) => _about(moneyCustomers, customerQuery, customerId);

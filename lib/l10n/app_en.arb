@@ -47235,6 +47235,328 @@
   "@orderStatusOpen": {
     "description": "sales orders: the state of an order that was not confirmed yet (stored as draft)"
   },
+  "orderSupplyAgainstEarlier": "{price}, {count, plural, one{{count} day} other{{count} days}} earlier",
+  "@orderSupplyAgainstEarlier": {
+    "description": "An offer against the first one, earlier",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyAgainstLater": "{price}, {count, plural, one{{count} day} other{{count} days}} later",
+  "@orderSupplyAgainstLater": {
+    "description": "An offer against the first one, later",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyAgainstSameDay": "{price}, on the same day",
+  "@orderSupplyAgainstSameDay": {
+    "description": "An offer against the first one; price is one of the three texts above",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyArrivalUnknown": "Arrival unknown",
+  "@orderSupplyArrivalUnknown": {
+    "description": "An offer without a lead time"
+  },
+  "orderSupplyArrives": "Arrives {day}",
+  "@orderSupplyArrives": {
+    "description": "The day an offer arrives",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyArrivesEarly": "Arrives {day}, {count, plural, one{{count} day} other{{count} days}} before the wanted day",
+  "@orderSupplyArrivesEarly": {
+    "description": "An offer that arrives before the wanted day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyArrivesLate": "Arrives {day}, {count, plural, one{{count} day} other{{count} days}} late",
+  "@orderSupplyArrivesLate": {
+    "description": "An offer that arrives after the wanted day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyArrivesOnTime": "Arrives {day}, on the wanted day",
+  "@orderSupplyArrivesOnTime": {
+    "description": "An offer that arrives on the wanted day",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyBuys": "{quantity} for {total}",
+  "@orderSupplyBuys": {
+    "description": "What an offer brings and its total; every quantity and amount arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyBuysUnpriced": "{quantity}, no price recorded",
+  "@orderSupplyBuysUnpriced": {
+    "description": "What an offer brings when its article has no price; every quantity and amount arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyDraftsCreated": "{count, plural, one{Draft order {numbers} created. Nothing was ordered or sent.} other{Draft orders {numbers} created. Nothing was ordered or sent.}}",
+  "@orderSupplyDraftsCreated": {
+    "description": "Notice after drafts were made, with their numbers; numbers is one reference or several",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyInDrafts": "{count, plural, one{{quantity} stands in a purchase draft already.} other{{quantity} stand in a purchase draft already.}}",
+  "@orderSupplyInDrafts": {
+    "description": "How much of what is needed purchase drafts hold; every quantity and amount arrives formatted, count is 1 for exactly one, else 2",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyLess": "{amount} less",
+  "@orderSupplyLess": {
+    "description": "What an offer costs less than the first one; every quantity and amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyMake": "{count, plural, one{Create purchase draft} other{Create {count} purchase drafts}}",
+  "@orderSupplyMake": {
+    "description": "Button: one purchase draft per supplier of the chosen offers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderSupplyMore": "{amount} more",
+  "@orderSupplyMore": {
+    "description": "What an offer costs more than the first one; every quantity and amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyNeeded": "{needed} of {left} still needed",
+  "@orderSupplyNeeded": {
+    "description": "What a line needs when nothing is there or on its way; every quantity and amount arrives formatted",
+    "placeholders": {
+      "needed": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyNeededStock": "{needed} of {left} still needed: {stock} in stock",
+  "@orderSupplyNeededStock": {
+    "description": "What a line needs, with what is in stock; every quantity and amount arrives formatted",
+    "placeholders": {
+      "needed": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyNeededStockWay": "{needed} of {left} still needed: {stock} in stock, {count, plural, one{{way} on its way} other{{way} on their way}}",
+  "@orderSupplyNeededStockWay": {
+    "description": "What a line needs, with stock and what is on its way, no day known; every quantity and amount arrives formatted, count is 1 for exactly one, else 2",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "needed": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "String"
+      },
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyNeededStockWayDay": "{needed} of {left} still needed: {stock} in stock, {count, plural, one{{way} on its way} other{{way} on their way}}, first on {day}",
+  "@orderSupplyNeededStockWayDay": {
+    "description": "What a line needs, with stock, what is on its way and the first day; every quantity and amount arrives formatted, count is 1 for exactly one, else 2",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "needed": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "String"
+      },
+      "way": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyNeededWay": "{needed} of {left} still needed: {count, plural, one{{way} on its way} other{{way} on their way}}",
+  "@orderSupplyNeededWay": {
+    "description": "What a line needs, with what is on its way, no day known; every quantity and amount arrives formatted, count is 1 for exactly one, else 2",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "needed": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      },
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyNeededWayDay": "{needed} of {left} still needed: {count, plural, one{{way} on its way} other{{way} on their way}}, first on {day}",
+  "@orderSupplyNeededWayDay": {
+    "description": "What a line needs, with what is on its way and the first day; every quantity and amount arrives formatted, count is 1 for exactly one, else 2",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "needed": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      },
+      "way": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyNoItem": "No item is chosen for this line yet, so what is missing cannot be worked out.",
+  "@orderSupplyNoItem": {
+    "description": "A goods line of a draft that names no item yet"
+  },
+  "orderSupplyNoSupplier": "No supplier is recorded for this item.",
+  "@orderSupplyNoSupplier": {
+    "description": "An item nobody sells"
+  },
+  "orderSupplyNotMade": "No purchase draft was made for {supplier}: {why}",
+  "@orderSupplyNotMade": {
+    "description": "Which supplier’s draft was refused, and why",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyNotRead": "What is still needed could not be read.",
+  "@orderSupplyNotRead": {
+    "description": "The card could not be read; Try again stands beside it"
+  },
+  "orderSupplyNoticeWith": "{created} {unpriced}.",
+  "@orderSupplyNoticeWith": {
+    "description": "The notice of the drafts, then how many lines need a price",
+    "placeholders": {
+      "created": {
+        "type": "String"
+      },
+      "unpriced": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSupplyOpenDraft": "Open the draft",
+  "@orderSupplyOpenDraft": {
+    "description": "Link to the one purchase draft"
+  },
+  "orderSupplyOpenItem": "Open the item",
+  "@orderSupplyOpenItem": {
+    "description": "Link to the item, where a supplier is recorded"
+  },
+  "orderSupplyOpenOrders": "Open the purchase orders",
+  "@orderSupplyOpenOrders": {
+    "description": "Link to the list when several drafts hold the goods"
+  },
+  "orderSupplySamePrice": "Same price",
+  "@orderSupplySamePrice": {
+    "description": "An offer that costs what the first one costs"
+  },
+  "orderSupplyTitle": "Still needed",
+  "@orderSupplyTitle": {
+    "description": "Title of the card of an order that names what of its goods is missing"
+  },
+  "orderSupplyUnread": "The stock of this item is counted in another unit, so what is missing cannot be worked out.",
+  "@orderSupplyUnread": {
+    "description": "A line whose unit cannot be converted"
+  },
   "orderTypeAll": "All types",
   "@orderTypeAll": {
     "description": "the choice of the order list's kind filter that shows every kind"

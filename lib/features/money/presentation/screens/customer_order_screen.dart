@@ -51,6 +51,7 @@ import '../orders/order_history_card.dart';
 import '../orders/order_invoice_sheet.dart';
 import '../orders/order_one_time_customer.dart';
 import '../orders/order_page_parts.dart';
+import '../orders/order_supply_card.dart';
 import '../orders/order_text.dart';
 import '../quotes/quote_text.dart';
 import '../sent_invoice.dart';
@@ -431,7 +432,7 @@ class _Content extends ConsumerWidget {
             subjectId: order.subjectId,
             mayKeep: MoneyViewData.mayManageBillingCustomers(ref),
           ),
-          if (shown != null) ...[const SizedBox(height: AppSpacing.md), OrderLinesCard(shown: shown)],
+          if (shown != null) ...[const SizedBox(height: AppSpacing.md), OrderLinesCard(shown: shown), OrderSupplyCard(order: order, shown: shown, workspaceId: workspaceId)],
           // the days the seller promised to ship, set without a revision while the order is not cancelled
           const SizedBox(height: AppSpacing.md),
           OrderShipDatesCard(

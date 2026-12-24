@@ -43,7 +43,7 @@ List<RouteBase> customerQuoteRoutes(RouteEnv env) {
           CustomerQuoteEditorScreen(
             quoteId: state.pathParameters['id']!,
             showMissing: Routes.showsMissing(state.uri),
-            customerId: state.uri.queryParameters[Routes.customerQuery],
+            customerId: state.uri.queryParameters[customerQuery],
           ),
     ),
   ];

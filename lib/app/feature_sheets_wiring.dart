@@ -46,6 +46,7 @@ import '../features/money/providers/item_rates_provider.dart';
 import '../features/money/providers/item_variants_provider.dart';
 import '../features/money/providers/lease_site_names_provider.dart';
 import '../features/money/providers/pickable_units_provider.dart';
+import '../features/money/providers/purchase_draft_maker_provider.dart';
 import '../features/money/providers/purchase_order_providers.dart' show purchaseUnitStepProvider;
 import '../features/money/providers/service_sale_unit_provider.dart';
 import '../features/money/providers/standalone_invoice_providers.dart' show invoiceServiceCatalogueProvider;
@@ -78,12 +79,15 @@ import '../features/workspace/providers/workspace_providers.dart';
 import 'billing_place_tariffs.dart';
 import 'credit_note_switch_on.dart';
 import 'goods_leave_from.dart';
+import 'shell/start_page_menu.dart';
 import 'stock_expiry_print.dart';
+import 'stock_purchase_drafts.dart';
 import 'stock_service_creator.dart';
 
 /// Puts the openers in a scope's overrides (main.dart, the demonstration,
 /// the widget tests' standard scope).
 final List<Override> featureSheetsFromApp = [
+  startPageMenuFromApp,
   goodsLeaveFromApp,
   goodsInStockApp,
   featureSheetsProvider.overrideWithValue({
@@ -279,6 +283,13 @@ final List<Override> featureSheetsFromApp = [
       orderMultiple: t.orderMultiple,
       leadDays: t.leadDays,
     );
+  }),
+  // The purchase draft an order's page makes: for whoever may buy, where every function the server's command asks for is on.
+  purchaseDraftMakerProvider.overrideWith((ref) {
+    if (!ref.watch(myPermissionsProvider).contains(WorkspacePermission.managePurchases)) return null;
+    final on = ref.watch(enabledFeaturesSyncProvider);
+    const needed = {WorkspaceFeature.stockManagement, WorkspaceFeature.stockReorder, WorkspaceFeature.purchaseOrders};
+    return on.containsAll(needed) ? StockPurchaseDrafts(ref) : null;
   }),
   // A price agreed on an order is written to the supplier's article, by who may change the stock (money never imports it).
   agreedArticleSaverProvider.overrideWith((ref) {

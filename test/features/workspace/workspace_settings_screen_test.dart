@@ -62,7 +62,7 @@ void main() {
     testWidgets('a chosen section starts at the top of the page at ${width.toInt()}', (tester) async {
       await pumpWorkspaceSettings(tester, expand: false, size: Size(width, 900));
       await tapSection(tester, 'workspace-section-payments');
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 400));
       expect(_pageTexts(tester).take(2), ['Payments & billing', 'Payment instructions'],
           reason: 'its title, then its first row');
       for (final row in const ['business-kind-tile', 'workspace-settings-portal-publication']) {
