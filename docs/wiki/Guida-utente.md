@@ -3532,7 +3532,7 @@ Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatt
 - Il vecchio testo di contatto di un fornitore può diventare il suo primo contatto con **Fare un contatto dal vecchio testo di contatto**.
 - I ruoli sono Ordini, Fatture e pagamenti, Consegna, Contabilità e Altro finché non si tiene un elenco proprio.
 - Una nuova fattura del fornitore propone la sua scadenza: la data della fattura (o oggi) più i giorni di scadenza. L’ordine e la sua e-mail nominano il contatto di acquisto preferito.
-- L'associazione di un articolo del fornitore a un articolo (**Magazzino → Articoli → Modifica gli articoli del fornitore**) porta anche ciò che serve a un acquisto, tutto facoltativo: una **Descrizione di acquisto**, il **Prezzo netto per unità di acquisto** con la **Valuta del prezzo**, la **Quantità minima d'ordine** (un multiplo del **Multiplo d'ordine**) e i **Tempi di consegna in giorni**. Quando sceglie quell'articolo in un ordine al fornitore, una riga vuota parte da questi valori: la descrizione, l'unità, la quantità portata al minimo e al multiplo, il prezzo e, dai tempi di consegna, il giorno atteso (il più lungo delle righe, altrimenti quello del fornitore). Ciò che ha digitato resta, e l'ordine conserva ciò con cui è partito: una modifica successiva dell'articolo non lo riscrive mai. Un prezzo in una valuta diversa da quella dell'ordine è mostrato sotto il campo e non viene applicato.
+- L'associazione di un articolo del fornitore a un articolo (**Magazzino → Articoli → Modifica gli articoli del fornitore**) porta anche ciò che serve a un acquisto, tutto facoltativo: una **Descrizione di acquisto**, il **Prezzo senza IVA** di un'unità di acquisto, la **Quantità minima d'ordine** (un multiplo del **Multiplo d'ordine**) e i **Tempi di consegna in giorni**. Quando sceglie quell'articolo in un ordine al fornitore, una riga vuota parte da questi valori: la descrizione, l'unità, la quantità portata al minimo e al multiplo, il prezzo e, dai tempi di consegna, il giorno atteso (il più lungo delle righe, altrimenti quello del fornitore). Ciò che ha digitato resta, e l'ordine conserva ciò con cui è partito: una modifica successiva dell'articolo non lo riscrive mai. Un prezzo in una valuta diversa da quella dell'ordine è mostrato sotto il campo e non viene applicato.
 
 <!-- anchor: user.money.suppliers.balance -->
 ### Saldi dei fornitori
@@ -3958,7 +3958,7 @@ Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: s
 - **Magazzino**: ciò che è disponibile e l’ubicazione abituale, dell’articolo o di ogni variante, e **Dove si trova**: le prime ubicazioni che lo contengono (**Tutte le ubicazioni** le mostra tutte). **Modifica l’ubicazione abituale** dice dove va l’articolo: la sua corsia, scaffale o cassetto. È un’indicazione per sistemare, contare e prelevare: la merce può stare altrove e cambiarla non sposta nulla. **Modifica unità, codici e tracciamento** apre le impostazioni di magazzino dell’articolo.
 - **Gruppo e tag**, dove l’attività li usa: il gruppo dell’articolo. **Modifica il gruppo** lo sposta e mostra da dove viene ogni impostazione; **Modifica i tag** associa o ritira i suoi tag.
 - **Varianti**: le varianti in vendita, con i loro prezzi. **Modifica le varianti** ne aggiunge o le cambia.
-- **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro. Un articolo senza unità propria segue l'unità in cui il gruppo del suo articolo lo acquista; la prima scelta dell'elenco, **Dal gruppo dell'articolo**, riporta al gruppo. **Cosa ordinare** e l'ordine in bozza che ne nasce acquistano in quell'unità, in unità intere.
+- **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro. Un articolo senza unità propria segue l'unità in cui il gruppo del suo articolo lo acquista; la prima scelta dell'elenco, **Dal gruppo dell'articolo**, riporta al gruppo. **Cosa ordinare** e l'ordine in bozza che ne nasce acquistano in quell'unità, in unità intere. Il prezzo è nella valuta degli ordini a quel fornitore, altrimenti in quella della Sua attività; **Altra valuta** la cambia. L'elenco dice che cosa chiede ciascun fornitore, per esempio **Atelier Plume · AP-204 · 215,00 € per pezzo · 5 giorni**. **Non usare più questo articolo** vale subito, e **Annulla** torna indietro: un articolo così sta sotto **Non più usati**, non propone né prezzo né ordine, e **Usare di nuovo questo articolo** lo riporta in uso.
 
 **Da sapere**
 
@@ -5582,6 +5582,42 @@ La scheda di un cliente conserva note su di lui per una finalità, e i consensi 
 - **Chi ha letto la scheda di questo cliente** apre un elenco: chi ha aperto qualcosa, quando, per quale motivo, che cosa è stato aperto e quante versioni di note, il più recente per primo; tocchi una riga per vedere che cosa ha letto quella persona. Lo vedono solo le persone con il diritto **Vedere chi ha letto le schede clienti**: il proprietario e chi lo riceve da lui nella pagina dei ruoli. L’elenco non dice mai che cosa contiene una scheda e non ne apre nessuna.
 - L’amministratore delle schede può toccare **Esporta la scheda per il cliente**, per esempio quando il cliente la chiede. Indichi il motivo: è conservato, e il cliente può leggerlo nell’esportazione dei propri dati. Il file (JSON) contiene le schede, ogni versione delle note, i consensi e le assegnazioni. Lascia fuori, e lo dice, se l’azienda deve conservare una scheda più a lungo e chi l’ha letta. Ogni esportazione sta nell’elenco di chi ha letto.
 - Un file esportato, stampato o consegnato si trova fuori da DesKilo: ciò che qui viene poi cambiato o rimosso non cambia quelle copie.
+
+<!-- anchor: user.members.client-record-disposal -->
+### Eliminare schede clienti
+
+**Destinatari:** Amministratore · Proprietario
+
+La pagina è per chi amministra le schede dei clienti, finché sono attive. La riga «Schede arrivate al termine della loro politica» si trova nella pagina dei membri e nella pagina della privacy.
+
+Una scheda arrivata al termine della sua politica di conservazione è **scaduta**. La pagina elenca ciò che è scaduto oggi, secondo il giorno dell’attività: di chi è la scheda, il suo tipo, quando è stata creata, con quale politica e versione è conservata, che cosa ne sarà fatto e da quando è scaduta. Non mostra mai che cosa dice una scheda. Quando un’iscrizione è stata cancellata, sono scadute anche le schede su quella persona.
+
+**Che cosa fa ogni azione**
+
+- **Resa anonima:** il contenuto e il legame con il cliente vengono tolti. Di una scheda resa anonima restano il suo tipo, la politica con cui era conservata e il giorno in cui è stata creata.
+- **Cancellata:** la scheda viene tolta con tutto ciò che contiene.
+- **Archiviata:** la scheda resta e si può leggere, e non cambia più.
+
+Rendere anonimo e cancellare non si possono annullare.
+
+**Passaggi**
+
+1. Aprire la pagina. Nulla è scelto in anticipo.
+2. Spuntare le schede, o scegliere tutte quelle mostrate che possono andare.
+3. Toccare il pulsante. La domanda dice per ogni azione quante schede sono. Confermare.
+4. Leggere che cosa è stato di ogni scheda: fatto, lasciata com’è con il motivo, o non riuscito. Ogni scheda viene esaminata di nuovo in quel momento: quella cambiata nel frattempo, bloccata o non più scaduta resta com’è.
+
+Se la risposta non arriva, la pagina dice che non conosce l’esito. Chiedere di nuovo: è la stessa eliminazione e nulla avviene due volte.
+
+**Da sapere**
+
+- Nulla si elimina da solo. Un’eliminazione comincia sempre con una persona su questa pagina.
+- Un giorno successivo mostra ciò che sarà scaduto entro allora. Quella vista guarda solo avanti; da lì non si può eliminare nulla.
+- Una scheda tenuta da un **blocco** è mostrata e lo dice. Non si può scegliere e resta finché dura il blocco.
+- **Da rivedere** elenca le schede che nessuna politica elimina, ognuna con il suo motivo: non nomina una politica, la sua politica è ritirata, non ancora in vigore, è cambiata nel frattempo o non fissa alcun termine.
+- Che cosa resta dopo un’eliminazione: i consensi, l’elenco di chi ha aperto una scheda e la nota che l’eliminazione è avvenuta.
+- Che cosa non è compreso: le copie fuori da DesKilo, come i file esportati e le stampe, e i backup finché non scadono.
+- L’attività fissa i suoi termini e ne risponde. DesKilo non ne propone.
 
 <!-- anchor: user.sessions.roster -->
 ### Elenco presenze

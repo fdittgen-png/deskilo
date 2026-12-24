@@ -12,6 +12,7 @@ import 'app/attention_wiring.dart';
 import 'app/board_install_wiring.dart';
 import 'app/bootstrap.dart';
 import 'app/business_day_wiring.dart';
+import 'app/client_record_disposal_wiring.dart';
 import 'app/country_coverage_wiring.dart';
 import 'app/feature_sheets_wiring.dart';
 import 'app/finance_hosts_wiring.dart';
@@ -181,7 +182,7 @@ Future<void> main() async {
         eventSourceOpenersFromMoney, // #2573
         ...realtimeWiringFromApp, // #2495
         ...recorderTargetsFromApp, // #4158
-        ...featureSheetsFromApp, clientRecordsFromApp, // #2495, #4182
+        ...featureSheetsFromApp, clientRecordsFromApp, clientRecordDisposalFromApp, // #2495, #4182
       ],
       child: const DeskiloRoot(),
     ),

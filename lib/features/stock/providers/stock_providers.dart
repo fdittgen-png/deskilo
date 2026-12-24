@@ -192,6 +192,7 @@ final stockReplenishmentProvider = FutureProvider.autoDispose.family<Replenishme
     ref.watch(stockReorderProvider).replenishment(workspaceId),
     recordingReplenishment,
   ),
+  name: 'stockReplenishmentProvider',
   retry: (_, _) => null,
 );
 

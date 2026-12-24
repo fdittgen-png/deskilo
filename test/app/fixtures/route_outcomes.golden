@@ -76,6 +76,7 @@ signed-out on  /me/spaces/manage -> /auth
 signed-out on  /member/:memberId -> /auth
 signed-out on  /members -> /auth
 signed-out on  /members/:id -> /auth
+signed-out on  /members/client-records/disposal -> /auth
 signed-out on  /members/managed -> /auth
 signed-out on  /members/plans -> /auth
 signed-out on  /members/plans/:id -> /auth
@@ -308,6 +309,7 @@ signed-out off /me/spaces/manage -> /auth
 signed-out off /member/:memberId -> /auth
 signed-out off /members -> /auth
 signed-out off /members/:id -> /auth
+signed-out off /members/client-records/disposal -> /auth
 signed-out off /members/managed -> /auth
 signed-out off /members/plans -> /auth
 signed-out off /members/plans/:id -> /auth
@@ -540,6 +542,7 @@ no-space on  /me/spaces/manage -> /profiles
 no-space on  /member/:memberId -> /me
 no-space on  /members -> /me
 no-space on  /members/:id -> /me
+no-space on  /members/client-records/disposal -> /me
 no-space on  /members/managed -> /me
 no-space on  /members/plans -> /me
 no-space on  /members/plans/:id -> /me
@@ -772,6 +775,7 @@ no-space off /me/spaces/manage -> /profiles
 no-space off /member/:memberId -> /me
 no-space off /members -> /me
 no-space off /members/:id -> /me
+no-space off /members/client-records/disposal -> /me
 no-space off /members/managed -> /me
 no-space off /members/plans -> /me
 no-space off /members/plans/:id -> /me
@@ -1004,6 +1008,7 @@ member on  /me/spaces/manage -> /profiles
 member on  /member/:memberId -> (open)
 member on  /members -> /reserve
 member on  /members/:id -> /reserve
+member on  /members/client-records/disposal -> /reserve
 member on  /members/managed -> /reserve
 member on  /members/plans -> /reserve
 member on  /members/plans/:id -> /reserve
@@ -1236,6 +1241,7 @@ member off /me/spaces/manage -> /profiles
 member off /member/:memberId -> /messages
 member off /members -> /messages
 member off /members/:id -> /messages
+member off /members/client-records/disposal -> /messages
 member off /members/managed -> /messages
 member off /members/plans -> /messages
 member off /members/plans/:id -> /messages
@@ -1468,6 +1474,7 @@ admin on  /me/spaces/manage -> /profiles
 admin on  /member/:memberId -> (open)
 admin on  /members -> (open)
 admin on  /members/:id -> (open)
+admin on  /members/client-records/disposal -> /calendar
 admin on  /members/managed -> (open)
 admin on  /members/plans -> (open)
 admin on  /members/plans/:id -> (open)
@@ -1701,6 +1708,7 @@ admin off /me/spaces/manage -> /profiles
 admin off /member/:memberId -> /messages
 admin off /members -> (open)
 admin off /members/:id -> (open)
+admin off /members/client-records/disposal -> /messages
 admin off /members/managed -> /members
 admin off /members/plans -> /members
 admin off /members/plans/:id -> /members
@@ -1933,6 +1941,7 @@ owner on  /me/spaces/manage -> /profiles
 owner on  /member/:memberId -> (open)
 owner on  /members -> (open)
 owner on  /members/:id -> (open)
+owner on  /members/client-records/disposal -> /calendar
 owner on  /members/managed -> (open)
 owner on  /members/plans -> (open)
 owner on  /members/plans/:id -> (open)
@@ -2166,6 +2175,7 @@ owner off /me/spaces/manage -> /profiles
 owner off /member/:memberId -> /messages
 owner off /members -> (open)
 owner off /members/:id -> (open)
+owner off /members/client-records/disposal -> /messages
 owner off /members/managed -> /members
 owner off /members/plans -> /members
 owner off /members/plans/:id -> /members
