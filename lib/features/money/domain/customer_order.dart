@@ -81,6 +81,7 @@ class OrderRevision {
     this.lineOrigins = const {},
     this.lineDates = const {},
     this.acceptedLines = const {},
+    this.missing = const [],
   });
 
   factory OrderRevision.fromJson(JsonReader r) {
@@ -115,8 +116,12 @@ class OrderRevision {
       lineOrigins: lineOriginsOf(r),
       lineDates: lineDatesOf(r),
       acceptedLines: acceptedLinesOf(r),
+      missing: r.strings('missing'),
     );
   }
+
+  /// What an unfinished draft lacks, by the server's names (`line_1_unit_price`); the places follow [lines].
+  final List<String> missing;
 
   final int revision;
 

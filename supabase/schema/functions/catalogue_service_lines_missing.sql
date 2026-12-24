@@ -15,17 +15,12 @@ declare
 begin
   for e in select x from jsonb_array_elements(coalesce(p_new, '[]'::jsonb)) x loop
     v_idx := v_idx + 1;
-    -- #4544: a goods line of an item of this business that has active variants names one of them
+    -- a variant a goods line names is one of its item's; one left open is named by document_lines_variants_open
     if jsonb_typeof(e) = 'object' and coalesce(e ->> 'supply', '') = 'goods'
        and coalesce(e ->> 'item_id', '') ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
        and exists (select 1 from public.services s where s.id = (e ->> 'item_id')::uuid and s.workspace_id = p_workspace_id)
        and not ('line_' || v_idx || '_variant' = any (v_out)) then
-      if nullif(e ->> 'variant_id', '') is null then
-        if exists (select 1 from public.item_variants x
-                    where x.item_id = (e ->> 'item_id')::uuid and x.workspace_id = p_workspace_id and x.active) then
-          v_out := v_out || ('line_' || v_idx || '_variant');
-        end if;
-      elsif (e ->> 'variant_id') ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+      if (e ->> 'variant_id') ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
             and not exists (select 1 from public.item_variants x
                              where x.id = (e ->> 'variant_id')::uuid and x.item_id = (e ->> 'item_id')::uuid
                                and x.workspace_id = p_workspace_id and x.active) then

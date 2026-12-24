@@ -6,6 +6,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/list_detail_route.dart';
+import '../../core/navigation/routes.dart';
 import '../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
 import '../../features/money/presentation/screens/customer_quote_editor_screen.dart';
 import '../../features/money/presentation/screens/customer_quote_screen.dart';
@@ -39,7 +40,7 @@ List<RouteBase> customerQuoteRoutes(RouteEnv env) {
       redirect: guard,
       onExit: (_, _) => LeaveGuards.mayLeave(), // #4817 any way out asks as Back does
       builder: (context, state) =>
-          CustomerQuoteEditorScreen(quoteId: state.pathParameters['id']!),
+          CustomerQuoteEditorScreen(quoteId: state.pathParameters['id']!, showMissing: Routes.showsMissing(state.uri)),
     ),
   ];
 }

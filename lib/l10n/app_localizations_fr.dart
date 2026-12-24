@@ -78,6 +78,221 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String absenceAlsoAsked(String day) {
+    return 'Prolongation demandée jusqu’au $day : pas encore de réponse';
+  }
+
+  @override
+  String get absenceAsk => 'Demander une absence';
+
+  @override
+  String absenceAskLead(String business) {
+    return '$business décide. Rien ne change avant la réponse.';
+  }
+
+  @override
+  String get absenceAsked =>
+      'Votre demande est envoyée. Elle attend une réponse.';
+
+  @override
+  String absenceAt(String business) {
+    return 'Vos absences chez $business';
+  }
+
+  @override
+  String get absenceAway => 'absent';
+
+  @override
+  String get absenceBack => 'Je suis de retour';
+
+  @override
+  String get absenceBackDone => 'Bon retour. L’absence est terminée.';
+
+  @override
+  String get absenceBackLead =>
+      'L’absence se termine maintenant. Les cours confiés à quelqu’un d’autre lui restent.';
+
+  @override
+  String absenceBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personnes inscrites',
+      one: '$count personne inscrite',
+      zero: 'Personne d’inscrit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceDayMissing =>
+      'Choisissez un jour qui ne précède pas le premier.';
+
+  @override
+  String get absenceDecideFirst => 'Voir les séances concernées';
+
+  @override
+  String get absenceExtend => 'Prolonger l’absence';
+
+  @override
+  String get absenceExtendLead =>
+      'La fin approuvée reste valable jusqu’à la réponse.';
+
+  @override
+  String get absenceExtendOpenLead =>
+      'Votre absence n’a pas encore de fin. Dites quand refaire le point.';
+
+  @override
+  String get absenceExtended => 'C’est enregistré.';
+
+  @override
+  String get absenceKindHelper =>
+      'Seuls vous et la personne qui décide le lisez.';
+
+  @override
+  String get absenceKindLabel => 'Motif';
+
+  @override
+  String get absenceKindLeave => 'Congé';
+
+  @override
+  String get absenceKindMissing => 'Choisissez un motif.';
+
+  @override
+  String get absenceKindOther => 'Autre';
+
+  @override
+  String get absenceKindSick => 'Maladie';
+
+  @override
+  String get absenceLost =>
+      'Aucune réponse. Renvoyez : rien n’est enregistré deux fois.';
+
+  @override
+  String get absenceMine => 'Absences';
+
+  @override
+  String get absenceNoTeacher => 'Il n’y a plus personne pour l’assurer.';
+
+  @override
+  String get absenceNone => 'Vous n’avez demandé aucune absence.';
+
+  @override
+  String get absenceOpenNone => 'Chaque séance a un professeur.';
+
+  @override
+  String get absenceOpenTitle => 'Séances sans professeur';
+
+  @override
+  String get absenceOtherTeacher => 'Un autre professeur est présent.';
+
+  @override
+  String get absencePartAfternoon => 'Après-midi';
+
+  @override
+  String get absencePartDay => 'Journée';
+
+  @override
+  String get absencePartMorning => 'Matin';
+
+  @override
+  String get absencePeople => 'Personnes inscrites';
+
+  @override
+  String absencePersonAway(String person) {
+    return '$person · absent';
+  }
+
+  @override
+  String get absencePlanner => 'Remplacer, déplacer ou annuler';
+
+  @override
+  String absenceReason(String kind) {
+    return 'Motif : $kind';
+  }
+
+  @override
+  String get absenceReassign => 'Confier à quelqu’un d’autre';
+
+  @override
+  String get absenceReport => 'Signaler que je suis absent';
+
+  @override
+  String absenceReportLead(String business) {
+    return 'Vous êtes absent dès maintenant, jusqu’à votre retour. $business le voit aussitôt.';
+  }
+
+  @override
+  String get absenceReportSend => 'Signaler';
+
+  @override
+  String get absenceReported => 'Votre absence est signalée.';
+
+  @override
+  String absenceReviewOn(String day) {
+    return 'Prochain point le $day';
+  }
+
+  @override
+  String get absenceSend => 'Envoyer la demande';
+
+  @override
+  String get absenceSessions => 'Séances concernées';
+
+  @override
+  String get absenceSessionsLead =>
+      'Aucune ne change d’elle-même. Décidez pour chacune.';
+
+  @override
+  String get absenceSessionsNone => 'Aucune séance n’est concernée.';
+
+  @override
+  String absenceSince(String when) {
+    return 'Depuis $when';
+  }
+
+  @override
+  String absenceSpoken(String person, String away, String days) {
+    return '$person, $away : $days';
+  }
+
+  @override
+  String get absenceStateApproved => 'Approuvée';
+
+  @override
+  String get absenceStateDeclined => 'Refusée';
+
+  @override
+  String get absenceStateEnded => 'Terminée';
+
+  @override
+  String get absenceStateInForce => 'Signalée, sans fin connue';
+
+  @override
+  String get absenceStateRequested => 'En attente d’une réponse';
+
+  @override
+  String get absenceStateUnanswered => 'Sans réponse, donc sans effet';
+
+  @override
+  String get absenceStateWithdrawn => 'Retirée';
+
+  @override
+  String get absenceUntilDay => 'Jusqu’au';
+
+  @override
+  String get absenceWeek => 'Qui est absent cette semaine';
+
+  @override
+  String get absenceWithdraw => 'Retirer';
+
+  @override
+  String get absenceWithdrawLead => 'Vous n’êtes plus absent ces jours-là.';
+
+  @override
+  String get absenceWithdrawn => 'C’est retiré.';
+
+  @override
   String get accessKindNegotiations => 'Négociations tarifaires';
 
   @override
@@ -2231,6 +2446,17 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Examiner $count relevés de règlement mis en attente',
       one: 'Examiner $count relevé de règlement mis en attente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSessionsWithoutTeacher(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count séances sont sans professeur après une absence',
+      one: '$count séance est sans professeur après une absence',
     );
     return '$_temp0';
   }
@@ -14918,6 +15144,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String draftSavedMissing(String line, String what) {
+    return 'Brouillon enregistré. Il manque encore à la ligne $line : $what.';
+  }
+
+  @override
+  String get draftShowMissing => 'Aller au champ';
+
+  @override
+  String get draftTotalOpen => 'Total dès que chaque ligne a un prix';
+
+  @override
   String get dsfinvkAttach => 'Joindre l\'export du fournisseur de la TSE';
 
   @override
@@ -21758,6 +21995,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String guideHostOpenRecord(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
+      'absence': 'Ouvrez l’absence voulue.',
       'bill': 'Ouvrez la facture voulue.',
       'booking': 'Ouvrez la réservation voulue.',
       'conversation': 'Ouvrez la conversation voulue.',
@@ -21887,6 +22125,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String guideRecordKind(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
+      'absence': 'Absence',
       'bill': 'Facture',
       'booking': 'Réservation',
       'conversation': 'Conversation',
@@ -29131,6 +29370,24 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get lineAskItem => 'Choisissez un article';
+
+  @override
+  String get lineAskPrice => 'Saisissez un prix';
+
+  @override
+  String get lineAskQuantity => 'Saisissez une quantité';
+
+  @override
+  String get lineAskText => 'Saisissez un texte';
+
+  @override
+  String get lineAskUnit => 'Choisissez une unité';
+
+  @override
+  String get lineAskVariant => 'Choisissez une variante';
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Du devis $quote, ligne $line';
   }
@@ -34693,6 +34950,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderNotAllowedAction =>
       'Vous ne pouvez pas faire cela avec les commandes de cette entreprise.';
+
+  @override
+  String orderNotConfirmedMissing(String line, String what) {
+    return 'Non confirmée. Il manque encore à la ligne $line : $what.';
+  }
 
   @override
   String get orderOneTimeCustomer => 'Client occasionnel';
@@ -40971,6 +41233,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quoteNotChanged => 'Le devis n\'a pas été modifié.';
+
+  @override
+  String quoteNotSentMissing(String line, String what) {
+    return 'Non envoyé. Il manque encore à la ligne $line : $what.';
+  }
 
   @override
   String get quoteOpenOrder => 'Ouvrir la commande';

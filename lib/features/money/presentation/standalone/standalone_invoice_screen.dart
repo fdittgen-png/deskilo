@@ -33,7 +33,7 @@ import '../../domain/rental_invoiced_refusal_from_json.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../providers/business_day_provider.dart';
-import '../../providers/invoice_line_price_provider.dart';
+import '../../providers/line_price_provider.dart';
 import '../../providers/money_providers.dart'
     show invoicesProvider, invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart'
@@ -118,7 +118,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
   /// The configured prices of the lines, asked for the invoice's customer and its service date.
   LinePricing get _prices => _pricing ??= LinePricing(
     read: (question) =>
-        ref.read(invoiceLinePriceReaderProvider).linePrice(ref.read(invoicingBusinessProvider).id, question),
+        ref.read(linePriceReaderProvider).linePrice(ref.read(invoicingBusinessProvider).id, question),
     document: () => (memberId: _doc.subject, onDate: _doc.startDate, currency: null, discount: null),
     format: () => appFormatOf(context),
     currency: ref.read(invoicingBusinessProvider).currency,

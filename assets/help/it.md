@@ -399,6 +399,24 @@ Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i 
 
 **Vedi anche:** [Tenere in ordine i propri spazi](help:user.me.organise)
 
+### Assenze
+
+**Destinatari:** Membro
+
+**Passaggi**
+
+1. In **Io**, apra il **Calendario** e tocchi **Assenze** in alto. Chi tiene lezioni trova lo stesso nella settimana della pagina delle presenze.
+2. Tocchi **Chiedere un’assenza**, scelga i giorni, o la mattina o il pomeriggio di un giorno, e un motivo. Invii la richiesta.
+3. Se ora non può venire, tocchi **Segnalare che sono assente da ora**. Vale subito e non ha fine finché non tocca **Sono tornato**.
+4. Legga a che punto è ogni richiesta. **Prolungare l’assenza** chiede altri giorni, **Ritirare** annulla ciò che non è iniziato.
+
+**Da sapere**
+
+- Una richiesta senza risposta non è approvata. La pagina lo dice.
+- Il motivo lo leggono solo lei e chi decide. Le altre persone che pianificano vedono la parola «assente».
+- Un’assenza non cambia nessuna lezione da sola. Chi pianifica trova le sessioni senza insegnante tra ciò che lo attende e apre l’elenco da lì.
+- Chi decide si imposta nelle approvazioni, alla voce **Assenza di un membro**.
+
 ### I miei compensi
 
 **Destinatari:** Membro
@@ -3419,7 +3437,7 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 - Un altro cliente o un’altra data della prestazione porta il prezzo che vale per loro. Un prezzo digitato resta, come il prezzo di una bozza salvata. Se un prezzo non è stato letto, è detto sotto il prezzo.
 - L’aliquota IVA mostra sempre la sua cifra e l’origine: l’articolo, il servizio o l’aliquota abituale dell’azienda. Un’azienda che non applica l’IVA non vede alcuna aliquota, solo il motivo in vigore.
 - L’elenco **Unità** contiene le unità della sua azienda e, insieme, ora, giorno, settimana, mese, anno e forfait. Una nuova riga parte dal pezzo.
-- Il prezzo concordato con un cliente è letto se l’azienda usa preventivi o ordini; altrimenti la riga prende il prezzo di listino.
+- Il prezzo concordato con un cliente vale anche su una fattura, anche se l’azienda non usa né preventivi né ordini. Se il prezzo non può essere letto, un prezzo digitato resta, e la riga dice **Impossibile leggere il prezzo configurato. Riprovare.**; nessun altro prezzo prende il suo posto.
 - Lo stesso campo cliente si trova su un preventivo e su un ordine. Un **Cliente senza nome** non ha ancora un nome: lo scelga e si apre la sua scheda, dove può inserirlo.
 - La fattura non ha un mese di fatturazione: una seconda fattura distinta dello stesso cliente nello stesso mese è una fattura a sé, e la fattura mensile, se c'è, resta intatta.
 - Importi e imposta li calcola sempre il server, mai presi dalla schermata; il prezzo è nella valuta dell'attività.
@@ -3529,6 +3547,8 @@ Aprire **Vendite e incassi** e poi **Preventivi**. Qui si fa un'offerta a un cli
 
 Scegliere **Nuovo preventivo**, il cliente, le date e aggiungere le righe. **Salva bozza** la conserva; **Invia** congela quella revisione, prende il riferimento successivo della serie dei preventivi e calcola gli importi in base alle impostazioni fiscali proprie. Una bozza non mostra importi: esistono solo dopo l'invio. Un preventivo inviato non cambia mai: **Modifica** crea un'altra revisione e **Annulla il preventivo** lo ritira. Un'offerta oltre la sua data risulta scaduta. Un preventivo non fattura, non registra e non incassa nulla; la fatturazione di uno accettato viene dopo.
 
+**Una bozza può attendere incompleta.** **Salva bozza** conserva anche un preventivo alle cui righe manca ancora un testo, un articolo, una variante, una quantità, un prezzo o un'unità. Nulla viene inserito al Suo posto: un prezzo tralasciato resta vuoto, non è 0, e un articolo le cui varianti hanno prezzi propri non ha prezzo finché non si sceglie la variante. Al posto del totale il preventivo indica allora **Totale appena ogni riga ha un prezzo**. La pagina nomina la prima riga a cui manca qualcosa e dice che cosa fare; **Vai al campo** porta fin lì. **Invia** non invia nulla finché manca una parte, né nell'editor né nella pagina del preventivo, dove **Vai al campo** apre l'editor su quel campo.
+
 Se il cliente vuole gli articoli entro un certo giorno, indicare **Desiderato entro il**. Quel giorno vale allora per ogni riga: ciascuna lo mostra, bloccato, finché non lo si cancella per dare alle righe i loro giorni. Non può precedere la data del preventivo. Un ordine fatto dal preventivo riprende quel giorno, a meno che sia già passato.
 
 **Da dove viene il prezzo di una riga.** Una riga che vende un articolo o un servizio del catalogo prende il suo prezzo configurato, per il cliente e la data del documento, e indica sotto la riga da dove viene. Un prezzo concordato con quel cliente per l'articolo viene per primo (**Prezzo negoziato**). Altrimenti è il più basso tra la promozione del giorno (**Prezzo promozionale**), o il **Prezzo di listino** senza promozione, e il prezzo di listino meno la percentuale concordata con il cliente (**Sconto negoziato**). Il prezzo di listino, e la percentuale se c'è, stanno accanto. Toccare l'origine del prezzo per vedere il prezzo applicato, il prezzo di listino che sostituisce e il primo giorno dell'accordo con il cliente. Inserendo un altro prezzo la riga mostra **Prezzo inserito a mano**: resta, anche cambiando la quantità, finché non si sceglie **Usa il prezzo configurato**. Con **Negoziazioni di prezzo** o **Promozioni** disattivate, quella parte non conta. Se un prezzo configurato è cambiato da quando la bozza è stata salvata, l'invio del preventivo è rifiutato con entrambi i prezzi: aprire la bozza e salvarla per riprendere i nuovi, controllarli e poi inviarla.
@@ -3548,6 +3568,8 @@ Su un preventivo inviato, **Condividi il PDF** apre l’offerta come documento: 
 Aprire **Vendite e incassi** e poi **Ordini clienti**. Qui si annota ciò che un cliente fatturato ha ordinato (per telefono, per e-mail o al banco) prima di consegnarlo e fatturarlo. La funzione è disattivata finché non la si attiva in **Funzionalità**; richiede i clienti fatturati.
 
 Scegliere **Nuovo ordine**, il cliente, **Ordinato il** e, se il cliente ha chiesto un giorno, **Desiderato entro il**, il **Riferimento del cliente** se ne ha dato uno, e le righe. **Salva bozza** la conserva; **Conferma l'ordine** congela quella revisione, prende il numero successivo della serie degli ordini (ORD- e l'anno, per cominciare) e calcola gli importi secondo le proprie impostazioni fiscali. Una bozza non mostra importi: esistono solo una volta confermato l'ordine. I prezzi delle sue righe funzionano come su [un preventivo](help:user.money.quotes), secondo il cliente dell'ordine e **Ordinato il**, e sono controllati allo stesso modo alla conferma; una riga che viene da un preventivo accettato mantiene il prezzo offerto.
+
+Un ordine può attendere incompleto come un preventivo: **Salva bozza** lo conserva, la pagina nomina ciò che manca, **Vai al campo** porta fin lì, e **Conferma l'ordine** non conferma nulla finché ogni riga non è completa.
 
 Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'altra revisione da modificare e confermare, **Scarta la bozza** abbandona una revisione che non si vuole più (un ordine mai confermato sparisce con essa) e **Annulla l'ordine** ritira un ordine confermato, con il motivo indicato. Un ordine confermato non viene mai cancellato. Ogni riga mantiene il prezzo a cui è stata confermata, anche cambiando la quantità, il giorno o il testo. Solo una riga nuova, o una di cui si cambia l'articolo, la variante o l'unità, prende il prezzo configurato del giorno. Per dare a una riga mantenuta il prezzo del giorno, scegliere **Usa il prezzo configurato** sotto il suo prezzo.
 

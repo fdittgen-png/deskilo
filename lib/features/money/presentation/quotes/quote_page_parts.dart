@@ -63,7 +63,9 @@ class QuoteSummaryCard extends StatelessWidget {
                   style: theme.textTheme.headlineMedium?.emphasised.copyWith(
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
-                ),
+                )
+              else if (shown?.missing.isNotEmpty ?? false)
+                Text(l10n.draftTotalOpen, key: const ValueKey('quote-total-open')),
               quoteStatusChip(l10n, quote, key: const ValueKey('quote-status')),
             ],
           ),

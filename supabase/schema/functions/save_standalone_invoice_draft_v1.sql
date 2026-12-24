@@ -41,7 +41,8 @@ begin
   end if;
   v_lines := v_rentals -> 'lines';
   if p_draft_id is null then
-    v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, '[]'::jsonb);
+    v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, '[]'::jsonb)
+             || public.document_lines_variants_open(p_workspace_id, v_lines);
     if cardinality(v_chk) > 0 then
       raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = array_to_string(v_chk, ',');
     end if;
@@ -62,7 +63,8 @@ begin
     if v_draft.revision is distinct from p_expected_revision then
       raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'draft_stale';
     end if;
-    v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, v_draft.lines);
+    v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, v_draft.lines)
+             || public.document_lines_variants_open(p_workspace_id, v_lines);
     if cardinality(v_chk) > 0 then
       raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = array_to_string(v_chk, ',');
     end if;
