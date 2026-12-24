@@ -268,7 +268,7 @@ begin
       elsif (e$o$,
     $n$      if (e$n$);
   if v_def is null then
-    raise exception '1344: an anchor in catalogue_service_lines_missing is not found exactly once' using errcode = 'P0001';
+    raise exception '1345: an anchor in catalogue_service_lines_missing is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -289,7 +289,7 @@ begin
     $n$v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, v_draft.lines)
              || public.document_lines_variants_open(p_workspace_id, v_lines);$n$);
   if v_def is null then
-    raise exception '1344: an anchor in save_standalone_invoice_draft_v1 is not found exactly once' using errcode = 'P0001';
+    raise exception '1345: an anchor in save_standalone_invoice_draft_v1 is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -307,7 +307,7 @@ begin
     $n$'version', v_rev.draft_version,
                             'missing', to_jsonb(public.document_lines_missing(p_workspace_id, v_rev.lines)));$n$);
   if v_def is null then
-    raise exception '1344: an anchor in save_customer_quote_draft_v1 is not found exactly once' using errcode = 'P0001';
+    raise exception '1345: an anchor in save_customer_quote_draft_v1 is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -327,7 +327,7 @@ begin
     $n$'currency', v_rev.header ->> 'currency',
                             'missing', to_jsonb(public.document_lines_missing(p_workspace_id, v_rev.lines)));$n$);
   if v_def is null then
-    raise exception '1344: an anchor in save_customer_order_draft_v1 is not found exactly once' using errcode = 'P0001';
+    raise exception '1345: an anchor in save_customer_order_draft_v1 is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -344,7 +344,7 @@ begin
         'missing', case when r.status = 'draft' then to_jsonb(public.document_lines_missing(r.workspace_id, r.lines)) else '[]'::jsonb end,
         'totals', case when r.status = 'sent'$n$);
   if v_def is null then
-    raise exception '1344: an anchor in customer_quote_json is not found exactly once' using errcode = 'P0001';
+    raise exception '1345: an anchor in customer_quote_json is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -361,7 +361,7 @@ begin
         'missing', case when r.status = 'draft' then to_jsonb(public.document_lines_missing(r.workspace_id, r.lines)) else '[]'::jsonb end,
         'totals', case when r.status = 'confirmed'$n$);
   if v_def is null then
-    raise exception '1344: an anchor in customer_order_json is not found exactly once' using errcode = 'P0001';
+    raise exception '1345: an anchor in customer_order_json is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -384,7 +384,7 @@ begin
       v_line := (v_line - 'unit_price') || jsonb_build_object('price_source', 'none');
     elsif v_item is null then$n$);
   if v_def is null then
-    raise exception '1344: an anchor in document_lines_priced is not found exactly once' using errcode = 'P0001';
+    raise exception '1345: an anchor in document_lines_priced is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -472,7 +472,7 @@ begin
     $n$  perform public.document_lines_complete(p_workspace_id, v_rev.lines);
   if v_o.order_type = 'return' then$n$);
   if v_def is null then
-    raise exception '1344: an anchor in confirm_customer_order_v1 is not found exactly once' using errcode = 'P0001';
+    raise exception '1345: an anchor in confirm_customer_order_v1 is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -491,7 +491,7 @@ begin
   end if;
   if v_q.status <> 'accepted' then$n$);
   if v_def is null then
-    raise exception '1344: an anchor in create_order_from_quote_v1 is not found exactly once' using errcode = 'P0001';
+    raise exception '1345: an anchor in create_order_from_quote_v1 is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -584,7 +584,7 @@ begin
   end if;
   if v_q.status <> 'accepted' then$n$);
   if v_def is null then
-    raise exception '1344: an anchor in convert_customer_quote_v1 is not found exactly once' using errcode = 'P0001';
+    raise exception '1345: an anchor in convert_customer_quote_v1 is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -677,7 +677,7 @@ begin
   end if;
   if v_o.status <> 'confirmed' then$n$);
   if v_def is null then
-    raise exception '1344: an anchor in invoice_customer_order_v1 is not found exactly once' using errcode = 'P0001';
+    raise exception '1345: an anchor in invoice_customer_order_v1 is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -691,4 +691,4 @@ revoke execute on function public.send_customer_quote_v1(uuid, uuid, integer, in
 revoke execute on function public.prepare_quote_conversion_v1(uuid, uuid, date, date) from public, anon;
 revoke execute on function public.prepare_order_invoice_v1(uuid, uuid, date, date) from public, anon;
 
-select public.set_deskilo_schema_version(1344);
+select public.set_deskilo_schema_version(1345);
