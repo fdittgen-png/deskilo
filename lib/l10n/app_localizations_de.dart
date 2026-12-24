@@ -55312,6 +55312,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get standaloneInvoiceLineGross => 'Der Preis enthält die Steuer';
 
   @override
+  String get standaloneInvoiceLineGrossMark => 'inkl. MwSt.';
+
+  @override
   String get standaloneInvoiceLineNewUnit => 'Neue Einheit…';
 
   @override

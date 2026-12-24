@@ -55231,6 +55231,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get standaloneInvoiceLineGross => 'Il prezzo include l’imposta';
 
   @override
+  String get standaloneInvoiceLineGrossMark => 'IVA inclusa';
+
+  @override
   String get standaloneInvoiceLineNewUnit => 'Nuova unità…';
 
   @override

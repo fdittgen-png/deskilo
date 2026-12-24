@@ -21874,6 +21874,7 @@ const Set<String> uiLabelKeys = {
   'standaloneInvoiceLineDescription',
   'standaloneInvoiceLineGoods',
   'standaloneInvoiceLineGross',
+  'standaloneInvoiceLineGrossMark',
   'standaloneInvoiceLineNewUnit',
   'standaloneInvoiceLineNoGoods',
   'standaloneInvoiceLineNoService',

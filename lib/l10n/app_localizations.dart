@@ -84687,6 +84687,12 @@ abstract class AppLocalizations {
   /// **'The price includes tax'**
   String get standaloneInvoiceLineGross;
 
+  /// Under the unit price of a document line whose price has the VAT in it; as short as can be, the column is narrow
+  ///
+  /// In en, this message translates to:
+  /// **'incl. VAT'**
+  String get standaloneInvoiceLineGrossMark;
+
   /// #4516 the unit of a goods line: standaloneInvoiceLineNewUnit
   ///
   /// In en, this message translates to:
