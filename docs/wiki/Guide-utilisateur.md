@@ -5345,23 +5345,16 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 
 **Bon à savoir**
 
-- Sur un grand écran, l'emploi du temps est la semaine en tableau : une colonne par jour avec ses cours dans l'ordre des heures. Un appui sur un cours l'ouvre ; **Ajouter** au bas d'un jour ajoute un cours ce jour-là, qui commence à la fin du dernier, ou, un jour sans cours, au début de la journée de travail de l'entreprise (ses heures de travail). Les semaines à l'avance et les jours de fermeture se trouvent au-dessus du tableau. Sur un téléphone, c'est la liste par jour.
+- L'emploi du temps est une semaine qui vaut pour toutes. Affichez-le en calendrier, **Par salle**, **Par intervenant** ou en **Liste**. Un appui sur un cours l'ouvre, un appui sur un créneau libre y ajoute un cours. Les semaines à l'avance et les jours de fermeture figurent au-dessus.
+- Faites glisser un cours vers un autre jour ou une autre heure, tirez sur sa fin, ou faites-le glisser vers une autre salle ou un autre intervenant. C'est enregistré aussitôt pour toutes les dates à venir, et **Annuler** le défait. Un cours donné à une seule date figure dans le Calendrier, sous **Cours**.
 - Aucune séance n'est créée un jour de fermeture ni un jour férié ; un cours du samedi ou du dimanche est créé comme les autres.
 - Touchez la ligne du haut qui dit combien de semaines à l'avance, puis **Semaines à l'avance**, pour changer combien de semaines à l'avance les séances sont créées ; chaque heure, les suivantes s'ajoutent.
 - Un intervenant ou une salle déjà occupés à cette heure sont refusés, et le message nomme le jour.
 - **Quand l'heure change ce jour-là** décide d'une heure que le changement d'heure saute ou répète : **Heure d'avant le changement** ou **Heure d'après le changement**.
-- Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle.
-- Sur un grand écran, **Planning de la semaine** dans **Cours et rendez-vous** montre les séances de la semaine avec les **Salles des séances** ou les **Intervenants** en colonnes et les heures vers le bas ; les flèches et **Aujourd'hui** changent de semaine. Une entreprise qui réserve aussi des places passe de l'un à l'autre avec **Emplacements** et **Cours** en haut du **Calendrier**.
-- Avec **Cours** dans le **Calendrier**, **Alertes** se trouve à côté des vues et compte ce qui attend votre décision, lorsque votre espace propose des alertes. Elles s'affichent à la place des séances ; choisissez une vue pour revenir au jour où vous étiez.
-- Dans le **Planning de la semaine**, **Projets** à côté de **Intervenants** montre le travail de projet daté à la place des cours, une colonne par jour, chaque travail comme la ligne d'un cours ; un toucher ouvre son projet. Il est proposé à qui émet des factures depuis les Ventes.
-- Dans le **Planning de la semaine**, un clic sur un créneau libre (ou N) ajoute un nouveau cours, un cours déplacé vers un autre jour, une autre heure ou une autre colonne déplace cette date, et un appui sur un cours le déplace, lui donne une autre salle ou un autre intervenant, ou annule cette date. Chaque modification va dans le **Brouillon** à côté de la semaine, où elle peut être retirée ; rien n'atteint le planning ni les personnes qui réservent avant **Publier**, qui applique toutes les modifications ou aucune. Quand une modification ne peut plus être appliquée (le cours a changé entre-temps, une salle ou un intervenant est pris), le brouillon reste tel quel et le planning nomme cette modification, pour que vous puissiez la retirer ou revenir au brouillon.
-- Après **Publier**, une date que quelqu'un avait réservée garde son ancienne heure, sa salle et son intervenant, pour qu'aucune réservation ne bouge sous les pieds de personne. Le planning liste alors ces dates sous **Dates réservées gardées telles quelles**, chacune avec son cours, son jour et son heure ; modifiez-les une à une si elles doivent changer aussi.
-- Quand un changement du brouillon touche un cours que quelqu'un a réservé, il pose la question sous sa ligne dans le **Brouillon** (et dans le formulaire de cette date) : **Garder le cours tel quel**, **Le déplacer avec les personnes inscrites** ou **L’annuler pour les personnes inscrites**. La réponse est gardée avec le changement et appliquée à **Publier**, avec le reste ou pas du tout. Déplacer garde la place de chacun et le prévient une fois, dans son compte et par notification ; annuler libère les personnes, rend ce qui a payé leur place (le cours revient sur leur carnet) et prévient chacune une fois. Un **Publier** relancé ne prévient personne deux fois et ne rembourse personne deux fois. Une date retirée du planning est gardée ou annulée, jamais déplacée. Les deux réponses fonctionnent toujours. Avec les **Avis de séance** désactivés, le déplacement ou l’annulation est appliqué quand même et personne n’est prévenu : la liste après **Publier**, qui nomme les cours gardés, déplacés et annulés, indique alors **Les membres ne sont pas prévenus : les avis sont désactivés.**
-- Sur un téléphone, le **Planning de la semaine** montre un jour sous forme de liste ; les flèches mènent au jour précédent ou suivant. Un appui sur un cours ouvre les mêmes choix (une autre heure, salle ou un autre intervenant, un autre jour de sa semaine, ou cette date annulée), qui vont dans le brouillon ; **Publier** se trouve sous la liste. Les nouveaux cours et la copie d'une semaine se font au bureau.
-- **Copier la semaine dernière** ajoute au brouillon chaque cours de la semaine précédente que le planning ne ramène pas de lui-même (un cours donné à une seule date), à l'heure et dans la salle où il a eu lieu ; chaque copie nomme le cours dont elle vient, et un cours déjà copié sur ce jour ne l'est pas une seconde fois. Les cours hebdomadaires sont laissés de côté : ils reviennent d'eux-mêmes.
+- Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle. **Retirés** liste ces cours, pour les rétablir.
 - Quand vous planifiez un cours que vous donnez et que vous n'avez pas encore accepté d'être nommé, le formulaire du cours le demande une fois : **Montrer mon nom aux clients**. Vous seul pouvez accepter.
 
-**Voir aussi:** [Intervenants](#intervenants) · [Salles des séances](#salles-des-séances)
+**Voir aussi:** [Planifier les cours dans le Calendrier](#planifier-les-cours-dans-le-calendrier) · [Intervenants](#intervenants) · [Salles des séances](#salles-des-séances)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### Un cycle dans l'emploi du temps
@@ -5391,12 +5384,35 @@ Plusieurs personnes peuvent mener un cours ensemble : des enseignants, qui le do
 4. Enregistrez.
 
 - Les personnes qui réservent lisent les noms dans cet ordre, ceux des personnes qui ont accepté d'être nommées.
-- Dans le **Planning de la semaine**, un cours montre qui le dirige et combien d'autres personnes l'animent, par exemple **+2**. Pointez-le pour lire tous les noms.
+- Dans le Calendrier, sous **Cours**, un cours nomme toutes les personnes qui l'animent, la personne responsable en premier.
 - Un organisateur trouve le cours parmi les siens, lit sa liste d'appel et pointe les arrivées. La note du cours et les fiches des clients restent aux enseignants.
-- Une date peut avoir ses propres personnes et ses propres places : touchez le cours dans le **Planning de la semaine**, changez **Enseignants et organisateurs** ou **Nombre de places**, touchez **Ajouter au brouillon**, puis **Publier**. **Reprendre les enseignants et organisateurs du planning** et **Reprendre les places du planning** rendent à la date ce que dit l'emploi du temps.
+- Une date peut avoir ses propres personnes et ses propres places : touchez le cours dans le Calendrier, sous **Cours**, changez **Enseignants et organisateurs** ou **Nombre de places**, touchez **Ajouter au brouillon**, puis **Publier**. **Reprendre les enseignants et organisateurs du planning** et **Reprendre les places du planning** rendent à la date ce que dit l'emploi du temps.
 - Pour fermer une date à la réservation, mettez son **Nombre de places** au nombre déjà réservé. Personne d'autre ne peut réserver, et qui le demande attend une place.
 
 **Voir aussi:** [Intervenants](#intervenants) · [Liste d'appel](#liste-dappel)
+
+<!-- anchor: user.sessions.planner -->
+### Planifier les cours dans le Calendrier
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une semaine n'est pas comme les autres : un enseignant est absent, une salle est prise, un cours s'ajoute. Modifiez-la dans le Calendrier ; qui réserve n'en voit rien avant votre publication.
+
+**Étapes**
+
+1. Ouvrez le [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar) et choisissez **Cours**. Affichez les jours en calendrier, **Par salle**, **Par intervenant** ou en **Liste**.
+2. Faites glisser un cours vers son nouveau jour, sa nouvelle heure, sa nouvelle salle ou son nouvel intervenant. Le Calendrier demande si seule cette date change, ou chaque semaine à partir d'elle.
+3. Touchez un créneau libre, ou **Nouveau cours**, pour en ajouter un. Touchez un cours pour changer ses personnes ou ses places à cette date, ou pour choisir **Annuler cette date**.
+4. Chaque modification figure dans le brouillon, sous les jours. Touchez **Vérifier** pour lire les modifications ou en retirer une, puis **Publier**.
+
+**Bon à savoir**
+
+- Qui a réservé la date que vous déplacez suit le cours et en est informé une fois, sauf si les **Avis de séance** sont désactivés. Sous **Vérifier**, vous pouvez choisir autrement : **Garder le cours tel quel**, **Le déplacer avec les personnes inscrites** ou **L’annuler pour les personnes inscrites**, ce qui rend ce qui a payé leur place. Une modification pour chaque semaine laisse telles quelles les dates déjà réservées.
+- **Publier** applique toutes les modifications ou aucune : si l'une ne convient plus, le brouillon reste et la nomme. Ensuite, une liste nomme les cours réservés qui ont été gardés, déplacés ou annulés, et chaque date qui n'a pas été modifiée parce que sa salle est prise.
+- **Copier la semaine dernière** ajoute chaque cours de la semaine précédente que l'emploi du temps ne ramène pas de lui-même. Un cours déjà copié n'est pas copié de nouveau.
+- **Par projet** donne à chaque projet une ligne avec son travail daté ; un appui ouvre le projet. C'est proposé à qui émet des factures depuis les Ventes.
+
+**Voir aussi:** [Emploi du temps](#emploi-du-temps) · [Réserver une salle](#réserver-une-salle) · [Jour, semaine, mois et liste dans le Calendrier](#jour-semaine-mois-et-liste-dans-le-calendrier)
 
 <!-- anchor: user.sessions.products -->
 ### Cartes et abonnements
@@ -5640,6 +5656,21 @@ Rendre anonyme et effacer sont irréversibles.
 
 Si la réponse n’arrive pas, la page dit qu’elle ne connaît pas le résultat. Demander de nouveau : c’est la même élimination et rien n’est fait deux fois.
 
+**Garder un dossier : la conservation imposée**
+
+Une conservation imposée empêche d’éliminer des dossiers jusqu’à ce que quelqu’un la lève. Elle porte sur un dossier, ou sur tous les dossiers clients de l’établissement. La page liste celles en vigueur sous les dossiers, d’abord celle de tout l’établissement : qui l’a imposée, quand et pourquoi, et pour un dossier son client, son type, son jour et son état. La personne qui administre les dossiers clients les voit, les impose et les lève ; elles ne sont montrées à personne d’autre.
+
+- **Imposer :** touchez **Imposer la conservation** près d’un dossier, ou **Imposer la conservation de tous les dossiers** sous la liste, et écrivez la raison. Celle de tous les dossiers arrête l’élimination pour tous les clients tant qu’elle dure, quoi qu’il soit échu.
+- **Voir pourquoi :** touchez **Pourquoi il est gardé** près d’un dossier concerné.
+- **Lever :** touchez **Lever la conservation** et écrivez la raison. Lever n’élimine rien ; un dossier échu que rien d’autre ne garde peut ensuite être choisi. Si quelqu’un l’a levée avant vous, la page le dit.
+
+**Choisir une politique pour un dossier à revoir**
+
+1. Près du dossier, touchez **Choisir une politique**. Les politiques en vigueur pour ce type de dossier sont affichées, chacune avec ses mois et ce qui se passe à la fin.
+2. Choisissez-en une et confirmez. Ce choix n’élimine rien ; dès lors, la politique dit quand le dossier est échu.
+
+Si quelqu’un a modifié le dossier entre-temps, la page le dit et le montre à nouveau. Si aucune politique ne convient, une personne qui peut modifier les paramètres de l’établissement en définit une sous **Politiques de conservation**.
+
 **Bon à savoir**
 
 - Rien n’est éliminé tout seul. Une élimination commence toujours par une personne sur cette page.
@@ -5690,10 +5721,10 @@ Un intervenant garde une salle pour un moment, et personne d'autre n'y reçoit d
 
 **Étapes**
 
-1. Ouvrez **Liste d'appel** ou le **Planning de la semaine**, allez au jour voulu et touchez **Réserver une salle**.
+1. Ouvrez **Liste d'appel**, ou **Cours** dans le [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar), allez au jour voulu et touchez **Réserver une salle**.
 2. Dites à quoi sert la salle : **Séances de l’entreprise** ou **Les clients de l’intervenant lui-même**. Rien n'est choisi à votre place. La personne qui gère les services choisit aussi l'intervenant, ou **Ménage ou entretien** pour bloquer la salle sans personne.
 3. Réglez le jour et les heures. Toutes les salles sont listées : les libres se choisissent, les autres sont grisées avec la raison (ce qui occupe la salle et jusqu'à quand, ou une règle de l'entreprise).
-4. Choisissez une salle et touchez **Réserver**. Elle figure alors sous **Salles réservées** ce jour-là, dans le **Planning de la semaine**, et pour l'intervenant sous **Mes salles cette semaine** dans **Les miennes**.
+4. Choisissez une salle et touchez **Réserver**. Elle figure alors sous **Salles réservées** ce jour-là, dans le Calendrier sous **Cours**, et pour l'intervenant sous **Mes salles cette semaine** dans **Les miennes**.
 5. Touchez une réservation pour l'ouvrir. **Déplacer la réservation** lui donne une autre salle, un autre jour ou une autre heure ; **Annuler la réservation** libère la salle.
 6. Dans une réservation pour les séances de l'entreprise, la personne qui planifie touche **Planifier un cours ici** : le formulaire s'ouvre avec la salle, le jour, l'heure et l'intervenant déjà remplis.
 
@@ -5786,7 +5817,7 @@ L'équipe inscrit n'importe quel client à un cours à venir, ou réserve un ren
 - Une réservation que vous faites pour un client, à laquelle il n'est pas venu et qu'il n'a pas confirmée, ne vous ouvre aucun dossier client.
 - Les créneaux libres, l'acompte et les **Créneaux libres suivants** suivent les mêmes règles qu'un rendez-vous qu'une personne réserve pour elle-même.
 - Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion.
-- Au comptoir, sur une grande fenêtre, touchez un rendez-vous à venir puis **Réattribuer** pour le confier à un autre praticien à la même heure : choisissez le **Praticien** parmi ceux qui donnent le service, gardez la salle ou choisissez-en une autre libre du même type sous **Salle**, puis touchez **Réattribuer**. Le client garde la même réservation.
+- Au comptoir, sur une grande fenêtre, touchez un rendez-vous à venir puis **Réattribuer** pour le confier à un autre praticien à la même heure : choisissez le **Praticien** parmi ceux qui donnent le service, gardez la salle ou choisissez-en une autre libre du même type sous **Salle**, puis touchez **Réattribuer**. Le client garde la même réservation. Vous pouvez aussi faire glisser le rendez-vous sur la ligne de l'autre praticien.
 - Réattribuer demande **Gérer les réservations des autres** ou **Gérer les services et forfaits**. Le serveur refuse un praticien qui ne donne pas le service, qui ne travaille pas ou n'est pas libre à cette heure (il indique son prochain créneau libre), et une salle qui n'est pas libre ; rien ne change quand il refuse.
 
 <!-- anchor: user.sessions.customers -->

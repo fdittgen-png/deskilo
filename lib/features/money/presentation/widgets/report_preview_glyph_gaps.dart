@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_document_model/layout_model.dart';
 import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -8,6 +9,7 @@ import '../../../../core/files/pdf_glyph_gap_notice.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/invoice_report.dart';
+import '../../domain/report_layout/layout_render.dart' show layoutRecipientOf;
 
 /// The warning above the quick preview that names the characters of
 /// [reports] the PDF's embedded fonts have no glyph for. The PDF leaves them
@@ -30,6 +32,36 @@ class PreviewGlyphGapNotice extends StatefulWidget {
 
   @override
   State<PreviewGlyphGapNotice> createState() => _PreviewGlyphGapNoticeState();
+}
+
+/// Every word a filled layout says, as the report whose missing letters
+/// [PreviewGlyphGapNotice] looks for. The recipient is read from [data], as the
+/// page reads it.
+InvoiceReport layoutWords(LayoutDocument document, Map<String, Object?> data) {
+  List<ReportBlock> wordsOf(List<LayoutElement> elements) => [
+    for (final element in elements)
+      ...switch (element) {
+        LayoutText(:final text) => [ReportText(text)],
+        LayoutTable(:final rows) => [
+          for (final row in rows)
+            for (final cell in row.cells) ReportText(cell.text),
+        ],
+        LayoutBox(:final children) => wordsOf(children),
+        LayoutColumns(:final columns) => [for (final column in columns) ...wordsOf(column)],
+        LayoutMarkup(:final source) => parseReportMarkup(source),
+        LayoutImage() || LayoutRule() || LayoutSpacer() => const [],
+      },
+  ];
+  return InvoiceReport(
+    header: [
+      ...wordsOf(document.header.children),
+      ReportText(layoutRecipientOf(data).name),
+      ReportText(layoutRecipientOf(data).address),
+    ],
+    body: wordsOf(document.body.children),
+    footer: wordsOf(document.footer.children),
+    continuation: wordsOf(document.continuation.children),
+  );
 }
 
 /// Holds the one font read of a notice, so a rebuild does not read again.

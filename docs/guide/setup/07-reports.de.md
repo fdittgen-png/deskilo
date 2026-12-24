@@ -49,6 +49,8 @@ Sie möchten einen Brief, der nach Ihnen aussieht, ohne eine Auszeichnungssprach
 
 Ein Dokument ist eine Seite aus mehreren Streifen, in der App **Bänder** genannt. Der *Kopf* trägt Ihren Briefkopf und den Empfänger. Der *Rumpf* trägt die Zeilen. Der *Fortsetzungsstreifen* beginnt auf Seite zwei, und der *Fuß* wiederholt sich auf jeder Seite mit Ihren Zahlungsbedingungen und rechtlichen Angaben. Sie bearbeiten sie unter **Entwurf** und prüfen sie in der **Vorschau**; **Markup** zeigt dieselben Bänder als Text für den Tag, an dem Sie das brauchen.
 
+Der Designer öffnet mit dem, was heute gedruckt wird. Ein Dokument, das niemand gestaltet hat, zeigt die Standardgestaltung, und eine Zeile darüber sagt es. Ihre erste Änderung kommt zu dieser Gestaltung hinzu und macht sie zu Ihrer eigenen; bis dahin wird nichts gespeichert. Eine Sprache ohne eigene Gestaltung zeigt ebenso die der Standardsprache, eine Proforma die der Rechnung. Wo der Standardbrief ein Dokument druckt, ersetzt Ihre erste Änderung den Brief. **Auf Standard zurücksetzen** nimmt Ihre eigene Gestaltung wieder weg: Das Dokument kehrt zum Standard zurück, eine Sprache zur Standardsprache. Gefragt wird nur, wenn Sie etwas Eigenes verlieren würden, und Rückgängig holt es zurück.
+
 | Baustein | Was er Ihnen bringt | Wählen Sie ihn, wenn |
 |---|---|---|
 | Vorlagen (**Professionell**, **Klassisch**, **Einfach**, **Ausführlich**, **Formeller Brief**) | Ein fertiges Layout als Ausgangspunkt. Die Vorlagen unterscheiden sich für Rechnungen, Proforma-Rechnungen, Kontoauszüge, Vereinbarungen und Mahnungen; Dokumente mit fester Struktur haben ein einziges mitgeliefertes Layout | Immer: Beginnen Sie mit **Professionell** und ändern Sie wenig |
@@ -59,6 +61,8 @@ Ein Dokument ist eine Seite aus mehreren Streifen, in der App **Bänder** genann
 | Layout-Austausch | Ein Layout wird in eine Datei geschrieben und wieder eingelesen | Eine Person oder ein Werkzeug außerhalb der App bearbeitet es |
 
 Zwei Tatsachen bewahren Sie vor Überraschungen. Der Briefstandard druckt den Empfänger im Fenster rechts für einen französischen Space und links für einen deutschen, sofern Sie das nicht ändern. Und ein Layout, das sich nicht darstellen lässt, blockiert nie ein Dokument: Dann übernimmt das eingebaute Layout. War es Ihr eigenes Layout, sagt die App es Ihnen; den Grund und die Stelle im Layout nennt das Protokoll auf dem Bildschirm [Entwickler](app:/developer).
+
+**Wer gestalten darf.** Der Inhaber und alle, die auf der Seite [Rollen](app:/roles) das Recht **Dokumente gestalten** haben. Die Bilder gehören dazu: Wer das Recht hat, fügt der Bildbibliothek Bilder hinzu und ersetzt sie. **Dokumentbibliothek verwalten** ist ein anderes Recht: Es betrifft die Links der Dokumentbibliothek und öffnet den Berichtseditor nicht.
 
 > **Achtung** Die Formulierungen in einem Layout sind keine Rechtsberatung. Aussehen und Übersetzung allein stellen weder rechtliche Konformität her noch erfüllen sie eine Pflicht zur elektronischen Rechnung. Was eine Rechnung enthalten muss, legen Sie unter [Ihre rechtliche Identität](help:user.money.legal.identity) fest; Ihr Steuerberater bestätigt es.
 
@@ -217,6 +221,8 @@ Jemand Technisches hilft Ihnen, und ein Layout muss außerhalb der App bearbeite
 **Gut zu wissen**
 
 - Der Layout-Austausch ist eine Funktion (**Berichtsvorlagen exportieren und importieren**) unter den Berichtsfunktionen in [Funktionen](app:/features). Schalten Sie sie zuerst ein.
+- Ein positioniertes Layout hat eine eigene Datei: **XML exportieren** und **XML importieren**. Ohne eigenes Layout gibt ein Dokument seinen Standardbrief als Ausgangspunkt aus. Die Datei kommt genau so zurück, wie sie geschrieben wurde, mit ihren Schleifen und Bedingungen. Ein Layout, das nicht lesbar ist, wird abgelehnt, und die App nennt die Stelle des Fehlers.
+- Eine Vorlagendatei und eine Layoutdatei nennen ihre Sprache. Ist es nicht die Sprache auf dem Bildschirm, fragt die App einmal, öffnet diese Sprache und importiert die Datei dort. Eine Sprache, die der Editor nicht anbietet, wird abgelehnt. Die Vorlagendatei enthält auch den Streifen oben auf Seite 2.
 - Das Werkzeug braucht den Quellcode der App; es ist für die Person gedacht, die Ihre Installation betreibt, nicht für den täglichen Gebrauch.
 
 **Siehe auch:** [Der Berichtseditor](help:user.money.reports.editor) · [Die PDF-Vorlage der Rechnung](help:user.money.reports.invoice-template)

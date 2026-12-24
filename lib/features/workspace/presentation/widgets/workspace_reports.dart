@@ -15,6 +15,13 @@ import '../../providers/workspace_providers.dart';
 import 'report_pages.dart';
 import 'reports_table.dart';
 
+/// Whether the way to the designer of the printed documents is offered: to who
+/// may save a design. Managing the links of the document library does not open
+/// it, since the server would refuse that person's Save.
+bool _designsOffered(Set<WorkspaceFeature> features, Set<WorkspacePermission> permissions) =>
+    features.contains(WorkspaceFeature.invoicePdfTemplate) &&
+    permissions.contains(WorkspacePermission.designDocuments);
+
 /// Existing destinations keep their own feature and permission checks.
 bool workspaceReportsAvailable(Set<WorkspaceFeature> features,
     Set<WorkspacePermission> permissions, {bool isAdmin = false}) =>
@@ -24,8 +31,7 @@ bool workspaceReportsAvailable(Set<WorkspaceFeature> features,
     (isAdmin && features.contains(WorkspaceFeature.workspaceStatus) &&
       permissions.any({WorkspacePermission.viewMyMoney, WorkspacePermission.viewFinances, WorkspacePermission.issueInvoices, WorkspacePermission.manageBilling}.contains)) ||
     biAvailable(features: features, permissions: permissions) ||
-    (features.contains(WorkspaceFeature.invoicePdfTemplate) &&
-      permissions.any({WorkspacePermission.designDocuments, WorkspacePermission.manageDocuments}.contains));
+    _designsOffered(features, permissions);
 
 /// #2313 — the sections of the Reporting area this reader may open, in menu
 /// order: `finance`, `documents`, `analytics`, `templates`. The drawer's
@@ -49,10 +55,7 @@ List<String> reportingSections({
     if (has(ReportSection.finance)) 'finance',
     if (permissions.contains(WorkspacePermission.workspaceSettings)) 'documents',
     if (has(ReportSection.analytics)) 'analytics',
-    if (features.contains(WorkspaceFeature.invoicePdfTemplate) &&
-        (permissions.contains(WorkspacePermission.designDocuments) ||
-            permissions.contains(WorkspacePermission.manageDocuments)))
-      'templates',
+    if (_designsOffered(features, permissions)) 'templates',
   ];
 }
 
@@ -75,8 +78,7 @@ class WorkspaceReports extends ConsumerWidget {
       isAdmin: member?.isAdmin ?? false,
       actsAsOwner: member?.actsAsOwner ?? false,
     );
-    final templates = features.contains(WorkspaceFeature.invoicePdfTemplate) &&
-      permissions.any({WorkspacePermission.designDocuments, WorkspacePermission.manageDocuments}.contains);
+    final templates = _designsOffered(features, permissions);
     final templateTile = ListTile(key: const ValueKey('reports-templates'), leading: const Icon(Icons.edit_note_outlined),
       title: Text(features.contains(WorkspaceFeature.reportDesigner) ? l.reportEditorTitle : l.invoiceTemplateTitle),
       subtitle: Text(l.invoiceTemplateHint), trailing: const Icon(Icons.chevron_right),

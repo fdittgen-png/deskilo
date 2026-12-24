@@ -7,7 +7,8 @@ CREATE OR REPLACE FUNCTION public.client_record_update_v1(p_workspace_id uuid, p
  SET search_path TO 'public'
 AS $function$
 declare
-  -- whether a policy is named and nothing else asked: the one change an archived record takes
+  -- whether a policy is named and nothing else asked: the one change an archived record takes, and the one that
+  -- whoever administers the records makes without the right to write
   v_policy_only boolean := case when jsonb_typeof(p_changes) = 'object'
                                 then p_changes - 'retention_policy_id' = '{}'::jsonb
                                      and nullif(p_changes ->> 'retention_policy_id', '') is not null else false end;
@@ -35,9 +36,11 @@ begin
     raise exception 'the changes are an object' using errcode = 'DKO01', detail = 'changes';
   end if;
   if v_r.state = 'active' and v_r.erase_asked_at is null then
-    -- an administrator without the right to write passed the door for an archived record only
-    perform public.command_actor(p_workspace_id, 'writeClientRecords', 'clientRecords',
-                                 'this page is closed to you', 'this page is closed to you');
+    -- the rights are asked again: the lock above may have waited while one was taken away
+    if not (v_policy_only and public.has_permission(p_workspace_id, 'administerClientRecords')) then
+      perform public.command_actor(p_workspace_id, 'writeClientRecords', 'clientRecords',
+                                   'this page is closed to you', 'this page is closed to you');
+    end if;
   -- a record a hold keeps after its client's membership was erased goes by the erasure and by no policy. The erasure
   -- locks the record for update, so whoever waited for it above reads the mark: the client's row needs no lock here
   elsif v_r.erase_asked_at is not null or not (v_policy_only and public.has_permission(p_workspace_id, 'administerClientRecords')) then

@@ -101,6 +101,26 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('a line of a page shown as it prints may be as low as its print, '
+      'but needs a name; another control as low fails', (tester) async {
+    final semantics = tester.ensureSemantics();
+    Widget line(String key, {String? name}) => Semantics(
+      label: name,
+      child: InkWell(
+        key: ValueKey(key),
+        onTap: () {},
+        child: const SizedBox(width: 400, height: 10),
+      ),
+    );
+    await _pump(tester, line('visual-header-line-0', name: 'Columns'));
+    expect(_problems(tester), isEmpty);
+    await _pump(tester, line('visual-header-line-0'));
+    expect(_problems(tester), {'unnamed control'});
+    await _pump(tester, line('visual-header-add', name: 'Add a line'));
+    expect(_problems(tester), {'target under 48 dp'});
+    semantics.dispose();
+  });
+
   testWidgets('a table whose rows the arrows walk passes: Tab enters once, '
       'the arrows reach every row', (tester) async {
     final rows = [for (var i = 0; i < 3; i++) FocusNode(skipTraversal: i > 0)];

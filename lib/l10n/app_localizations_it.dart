@@ -10001,11 +10001,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get calendarDeskNoLevel => 'Senza livello';
 
   @override
-  String calendarDeskRepeatedHour(String time) {
-    return '$time, per la seconda volta: gli orologi sono tornati indietro';
-  }
-
-  @override
   String get calendarDeskViewLabel => 'Vista';
 
   @override
@@ -10184,9 +10179,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String calendarValidationValidated(String what) {
     return 'Convalidato: $what';
   }
-
-  @override
-  String get calendarViewAgenda => 'Agenda';
 
   @override
   String get calendarViewAlerts => 'Avvisi';
@@ -10598,6 +10590,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get classAudienceRegistered => 'Tutti gli account Deskilo';
 
   @override
+  String classBookedMove(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count persone hanno prenotato e si spostano con la lezione.',
+      one: '1 persona ha prenotato e si sposta con la lezione.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classBookedStay => 'Le date già prenotate restano come sono.';
+
+  @override
   String get classBookedTitle => 'Il suo posto è prenotato';
 
   @override
@@ -10720,7 +10726,52 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String classCancelBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count persone hanno prenotato e ricevono indietro quanto pagato.',
+      one: '1 persona ha prenotato e riceve indietro quanto pagato.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classCancelTitle(String service, String day) {
+    return 'Annullare $service, $day?';
+  }
+
+  @override
+  String classChangeEnded(String service, String day, String time) {
+    return '$service, $day $time: non si tiene più';
+  }
+
+  @override
+  String classChangeFrom(String service, String day, String time, String date) {
+    return '$service: $day $time da $date';
+  }
+
+  @override
+  String classChangeUntil(
+    String service,
+    String day,
+    String time,
+    String date,
+  ) {
+    return '$service, $day $time: ultima volta $date';
+  }
+
+  @override
+  String classDateRoster(int booked, int places) {
+    return 'Elenco presenze ($booked/$places)';
+  }
+
+  @override
   String get classDirectoryEmpty => 'Nessun corso in programma.';
+
+  @override
+  String get classDraftReview => 'Rivedi';
 
   @override
   String classFilterChosen(String filter, String value) {
@@ -10731,8 +10782,32 @@ class AppLocalizationsIt extends AppLocalizations {
   String get classFilterNone => 'Nessun corso corrisponde a questi filtri.';
 
   @override
+  String classFrom(String date) {
+    return 'dal $date';
+  }
+
+  @override
   String get classNeedsConsent =>
       'Serve il consenso dello spazio e del docente in Il mio spazio → Scopri → Corsi.';
+
+  @override
+  String get classNotGiven =>
+      'Non applicato, perché la sala è occupata in quel momento:';
+
+  @override
+  String get classNotGivenTitle => 'Alcune date non sono state modificate';
+
+  @override
+  String get classNotPublished => 'Non ancora pubblicato';
+
+  @override
+  String classOnce(String day) {
+    return 'Solo $day';
+  }
+
+  @override
+  String get classPlacesWeekly =>
+      'Il numero di posti per ogni settimana si cambia nell’orario.';
 
   @override
   String get classPriceBuyPlace => 'Acquista questo posto';
@@ -10763,6 +10838,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get classTeacherConsent =>
       'Offri i miei corsi a tutti gli account Deskilo';
+
+  @override
+  String classWeekly(String day) {
+    return 'Ogni settimana da $day';
+  }
 
   @override
   String get classWorkspacePublic =>
@@ -26691,10 +26771,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Introduzione (sopra il blocco del destinatario)';
 
   @override
-  String get invoiceTemplateNoPreview =>
-      'Emetta prima una fattura — l\'anteprima usa la più recente.';
-
-  @override
   String get invoiceTemplatePresets => 'Modelli';
 
   @override
@@ -42132,6 +42208,137 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa versione dell’app non sa dire che cosa verrebbe fatto. Qui non si può scegliere.';
 
   @override
+  String get recordHoldInPlace =>
+      'Questo blocco era già in vigore. Non è stato aggiunto nulla.';
+
+  @override
+  String get recordHoldNotReached =>
+      'La risposta non è arrivata. Invii di nuovo: conta una sola volta.';
+
+  @override
+  String get recordHoldOnBusiness => 'Tutte le schede clienti dell’attività';
+
+  @override
+  String get recordHoldOnOther => 'Qualcosa che questa app non conosce ancora';
+
+  @override
+  String get recordHoldPlace => 'Metti un blocco';
+
+  @override
+  String get recordHoldPlaceBusiness => 'Blocca tutte le schede';
+
+  @override
+  String get recordHoldPlaceBusinessSays =>
+      'Finché questo blocco è in vigore, non viene eliminato nulla di nessun cliente, anche se scaduto.';
+
+  @override
+  String get recordHoldPlaceSays =>
+      'Questa scheda non viene eliminata finché il blocco è in vigore.';
+
+  @override
+  String recordHoldPlacedBy(String name, String day) {
+    return 'Messo da $name il $day';
+  }
+
+  @override
+  String recordHoldPlacedByNobody(String day) {
+    return 'Messo il $day da qualcuno il cui nome non è più noto';
+  }
+
+  @override
+  String get recordHoldRecordGone =>
+      'Non c’è più nulla da bloccare: la scheda è stata eliminata nel frattempo.';
+
+  @override
+  String get recordHoldRelease => 'Togli il blocco';
+
+  @override
+  String get recordHoldReleaseSays =>
+      'Toglierlo non elimina nulla. Una scheda scaduta che nessun blocco conserva può poi essere scelta per l’eliminazione.';
+
+  @override
+  String get recordHoldReleased => 'Questo blocco è già stato tolto.';
+
+  @override
+  String get recordHoldWhy => 'Perché è conservata';
+
+  @override
+  String get recordHoldWhyGone => 'Nessun blocco conserva più questa scheda.';
+
+  @override
+  String get recordHoldWhyTitle => 'Che cosa conserva questa scheda';
+
+  @override
+  String get recordHoldsIntro =>
+      'Un blocco impedisce di eliminare una scheda cliente finché qualcuno non lo toglie. Chi amministra le schede clienti vede i blocchi.';
+
+  @override
+  String get recordHoldsMore => 'Mostra altri blocchi';
+
+  @override
+  String get recordHoldsNone => 'Nessun blocco è in vigore.';
+
+  @override
+  String get recordHoldsOldServer =>
+      'I blocchi e l’assegnazione di una politica non sono disponibili qui: prima va aggiornato il server dell’attività.';
+
+  @override
+  String get recordHoldsTitle => 'Blocchi in vigore';
+
+  @override
+  String get recordPolicyChanged =>
+      'Qualcuno ha modificato questa scheda nel frattempo, quindi nessuna politica è stata assegnata. La pagina la mostra ora com’è.';
+
+  @override
+  String get recordPolicyEndAnonymise => 'Alla fine viene resa anonima';
+
+  @override
+  String get recordPolicyEndArchive => 'Alla fine viene archiviata';
+
+  @override
+  String get recordPolicyEndErase => 'Alla fine viene cancellata';
+
+  @override
+  String get recordPolicyErasing =>
+      'Questa scheda segue l’iscrizione cancellata del suo cliente: non le viene assegnata alcuna politica.';
+
+  @override
+  String recordPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Conserva una scheda per $months mesi',
+      one: 'Conserva una scheda per $months mese',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordPolicyName => 'Assegna una politica';
+
+  @override
+  String get recordPolicyNeeded => 'Scelga una politica.';
+
+  @override
+  String get recordPolicyNone =>
+      'Nessuna politica in vigore conserva schede di questo tipo.';
+
+  @override
+  String get recordPolicyNoneOpen => 'Apri le politiche di conservazione';
+
+  @override
+  String get recordPolicyNoneWho =>
+      'Chi può modificare le impostazioni dell’attività definisce le politiche di conservazione.';
+
+  @override
+  String get recordPolicyRefused =>
+      'Questa politica non conserva più schede di questo tipo. Ne scelga un’altra.';
+
+  @override
+  String get recordPolicySays =>
+      'Assegnare una politica non elimina nulla. Da quel momento è la politica a dire quando la scheda scade.';
+
+  @override
   String get recordedPaymentsColMatched => 'Abbinato il';
 
   @override
@@ -43057,6 +43264,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionFreezeRefused =>
       'Questo carnet non può essere sospeso per queste date.';
+
+  @override
+  String get refusalSessionFromChangesMore =>
+      'Da una data in poi una lezione può cambiare ora, sala e insegnante. Modifichi il resto nell’orario.';
 
   @override
   String get refusalSessionGiveBackDone =>
@@ -44436,6 +44647,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo file non è un modello di report DesKilo.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'Questo documento viene sempre stampato a partire dalle sue bande. Un layout non può essere usato.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'Questo modello riguarda un report che questo spazio non ha.';
 
@@ -44451,6 +44666,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportDesignExport => 'Esporta questo modello';
 
   @override
+  String reportDesignFileLanguageBody(String language) {
+    return 'Questo file è il modello per la lingua «$language». Vuole importarlo in quella lingua?';
+  }
+
+  @override
+  String get reportDesignFileLanguageReplaces =>
+      'Il modello presente lì viene sostituito. Annulla lo riporta.';
+
+  @override
   String get reportDesignFileTypeLabel => 'JSON';
 
   @override
@@ -44459,6 +44683,30 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get reportDesignImported =>
       'Modello importato. Salvi per conservarlo.';
+
+  @override
+  String get reportDesignNoticeEmptied =>
+      'Tutte le bande sono vuote. Il documento viene stampato come se non avesse un modello proprio.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'La proforma stampa il modello della fattura. La Sua prima modifica le dà un modello proprio.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'Questa lingua stampa il modello della lingua predefinita. La Sua prima modifica crea un modello per questa lingua.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'Il layout di questo documento lo stampa. Queste bande standard vengono stampate solo se il layout non è utilizzabile.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'La lettera standard stampa questo documento. La Sua prima modifica la sostituisce con il Suo modello.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'Questo è il modello standard. La Sua prima modifica lo rende Suo.';
 
   @override
   String get reportDesignerDesign => 'Progetto';
@@ -45094,6 +45342,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'indirizzo dello spazio, o quello della sede del documento';
 
   @override
+  String get reportFileLanguageConfirm => 'Importa in quella lingua';
+
+  @override
+  String reportFileLanguageNotOffered(String language) {
+    return 'Questo file è per la lingua «$language». L’editor dei report non offre questa lingua.';
+  }
+
+  @override
+  String get reportFileLanguageTitle => 'Importare in un’altra lingua?';
+
+  @override
   String get reportGuideInsertField => 'Inserisci un campo…';
 
   @override
@@ -45160,6 +45419,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportImageUpload => 'Carica immagine';
 
   @override
+  String reportImageUploadForbidden(String right) {
+    return 'L\'immagine non è stata salvata. Serve il permesso «$right»; un proprietario dello spazio può concederlo in Gestione dei ruoli.';
+  }
+
+  @override
   String reportImagesBringFailed(String names) {
     return 'Queste immagini non sono state modificate e restano salvate come prima: $names';
   }
@@ -45202,7 +45466,66 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportLayoutBands => 'Bande';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'Il layout non è leggibile: in «$place» un attributo è sconosciuto, manca o ha un valore errato.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'Il layout non è leggibile: «$place» può comparire una sola volta.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'Il layout non è leggibile: «$place» non è un elemento di un layout.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'Il layout non è leggibile: il segnaposto o la condizione «$place» non è corretto.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'Il layout non è leggibile: questo testo sta fuori da ogni elemento e non verrebbe stampato: «$place».';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'Il layout non è leggibile: il suo XML non è corretto vicino a «$place».';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'Il file non contiene un layout. Inizia con «$place».';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'Il layout non si può stampare: «$place» è più alto di una pagina.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'Il layout non è leggibile: «$place» non è una lunghezza. Usi mm, cm, px, pt o %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'Il layout non è leggibile: la versione «$place» non è conosciuta qui. Aggiorni DesKilo e lo importi di nuovo.';
+  }
+
+  @override
   String get reportLayoutExport => 'Esporta XML';
+
+  @override
+  String reportLayoutFileLanguageBody(String language) {
+    return 'Questo file è il layout per la lingua «$language». Vuole importarlo in quella lingua?';
+  }
+
+  @override
+  String get reportLayoutFileLanguageReplaces =>
+      'Il layout presente lì viene sostituito. Annulla lo riporta.';
 
   @override
   String get reportLayoutFileTypeLabel => 'XML';
@@ -45214,10 +45537,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportLayoutImported => 'Layout importato. Salvi per conservarlo.';
 
   @override
-  String get reportLayoutPreview => 'Anteprima pagina';
+  String get reportLayoutInherited =>
+      'Questa lingua non ha un layout proprio: viene stampato il layout della lingua predefinita.';
 
   @override
   String get reportLayoutRemove => 'Rimuovi il layout (bande)';
+
+  @override
+  String get reportLayoutRemoveBody =>
+      'Questo documento viene poi stampato senza questo layout. Annulla lo riporta.';
+
+  @override
+  String get reportLayoutRemoveConfirm => 'Rimuovi';
+
+  @override
+  String get reportLayoutRemoveTitle => 'Rimuovere il layout?';
+
+  @override
+  String get reportLayoutReplaceBody =>
+      'Il layout di questo documento viene sostituito. Annulla lo riporta.';
 
   @override
   String get reportLayoutSubtitle =>
@@ -45748,9 +46086,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get resourceAgendaAll => 'Tutte le risorse';
-
-  @override
-  String get resourceAgendaOpen => 'Prenotazioni delle risorse';
 
   @override
   String get resourceAgendaOpenWide => 'Prenotazioni e corsi';
@@ -48662,11 +48997,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionLeadersLead => 'Guida il corso';
 
   @override
-  String sessionLeadersMore(int more) {
-    return '+$more';
-  }
-
-  @override
   String sessionLeadersMoveDown(String name) {
     return 'Sposta in giù $name';
   }
@@ -48805,9 +49135,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionPlannerAddToDraft => 'Aggiungi alla bozza';
 
   @override
-  String get sessionPlannerAllColumns => 'Tutti';
-
-  @override
   String get sessionPlannerBackToDraft => 'Torna alla bozza';
 
   @override
@@ -48931,9 +49258,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionPlannerCopyWeek => 'Copia la settimana scorsa';
 
   @override
-  String get sessionPlannerDayEmpty => 'Nessuna lezione in questo giorno.';
-
-  @override
   String get sessionPlannerDiscard => 'Scarta la bozza';
 
   @override
@@ -48952,18 +49276,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessuna modifica nella bozza. Clicchi su un orario libero, trascini un corso o prema N.';
 
   @override
-  String get sessionPlannerEmpty =>
-      'Non ci sono ancora sale o professionisti da pianificare.';
-
-  @override
   String get sessionPlannerKeptBody =>
       'Qualcuno ha prenotato queste date, quindi mantengono l’orario, la sala e il professionista di prima. Modificale una alla volta se devono cambiare anche loro.';
 
   @override
   String get sessionPlannerKeptTitle => 'Date prenotate lasciate com’erano';
-
-  @override
-  String get sessionPlannerLoading => 'Caricamento delle lezioni…';
 
   @override
   String get sessionPlannerNew => 'Nuovo corso';
@@ -50050,11 +50367,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionTimetableAdd => 'Aggiungi una lezione alla settimana';
 
   @override
-  String sessionTimetableAddOn(String day) {
-    return 'Aggiungi una lezione il $day';
-  }
-
-  @override
   String get sessionTimetableAddShort => 'Aggiungi';
 
   @override
@@ -50104,18 +50416,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionTimetableClockChange => 'Quando l\'ora cambia quel giorno';
-
-  @override
-  String sessionTimetableDayCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count lezioni',
-      one: '$count lezione',
-      zero: 'Nessuna lezione',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get sessionTimetableDuration => 'Durata in minuti';
@@ -50207,10 +50507,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String sessionTimetableStarts(String time) {
     return 'Inizia alle $time';
   }
-
-  @override
-  String get sessionTimetableSubtitle =>
-      'Le lezioni della settimana e le sessioni che creano per le prossime settimane.';
 
   @override
   String get sessionTimetableTitle => 'Orario';

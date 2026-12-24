@@ -7,7 +7,6 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:deskilo_document_model/paper.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,9 +29,9 @@ import '../providers/money_providers.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference, workspaceTaxReference;
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
+import 'invoice_on_screen.dart';
 import 'invoice_original_document.dart';
 import 'period_label.dart';
-import 'report_defaults.dart';
 import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
 import 'sent_invoice.dart';
@@ -212,7 +211,7 @@ Future<void> quickViewInvoice(
     final locale = invoiceDocumentLocale(ref, invoice);
     final words = l10nForLanguage(locale.language);
     final template = invoicePdfTemplateFor(ref).forLocale(locale.language);
-    final data = withOwnerTexts({
+    final data = {
       ...invoiceReportData(
         documentStringsOf(locale),
         invoice,
@@ -228,26 +227,21 @@ Future<void> quickViewInvoice(
       // #4892 — what is still owed, as the PDF prints it.
       ...invoiceBalanceData(documentStringsOf(locale), invoice.currency,
             invoiceBalanceFor(ref, invoice)),
-    }, template.texts);
-    var bands = template.invoiceBands;
-    if (!bands.hasBands) bands = defaultBandsForDoc('invoice', words);
-    // #4119 -- the sheet is the paper the invoice froze at issue.
-    final paper = Paper.fromWire(invoice.paper) ?? Paper.a4;
-    final report = renderReportBands(bands: bands, data: data)?.onPaper(paper);
-    if (report == null) {
-      AppSnack.error(
-        context,
-        l10n.workspaceGenericError,
-      );
-      return;
-    }
+    };
+    final letter = invoiceLetter(
+      ref,
+      invoice,
+      invoiceShareOptions(context, ref, invoice, annexes),
+      locale: locale,
+      data: data,
+    );
     // #837 — the regrouped invoices as further sheets, same stamp as the
     // PDF, each below the one before it.
     final stamp = words.invoicePdfSettledIn(invoice.number);
     final annexReports = <QuickPreviewAnnex>[];
     for (final source in annexes) {
       final sourceReport = renderReportBands(
-        bands: bands,
+        bands: letter.design.onBands.bands,
         data: withOwnerTexts(
           {...invoiceReportData(
             documentStringsOf(locale),
@@ -263,15 +257,12 @@ Future<void> quickViewInvoice(
         ),
       );
       if (sourceReport != null) {
-        annexReports.add((report: sourceReport.onPaper(paper), stamp: stamp));
+        annexReports.add((report: sourceReport.onPaper(letter.paper ?? sourceReport.paper), stamp: stamp));
       }
     }
-    final images = await resolveReportImages(ref, report);
-    if (!context.mounted) return;
     // #3853 — what an invoice that keeps its original shows is a preview
     final keeps = invoice.keepsOriginal;
-    await showReportQuickPreview(context, annexes: annexReports, report: report,
-      simulated: false, images: images,
+    await letter.show(context, ref, annexes: annexReports,
       named: _quickViewNamed(context, ref, invoice, keeps: keeps));
     }, refresh: () => ref.invalidate(invoicesProvider));
 

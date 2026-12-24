@@ -101,4 +101,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Layout imported'), findsOneWidget);
   });
+
+  testWidgets('a dropped layout with a fault is refused with its place, and nothing lands', (tester) async {
+    await pump(tester, layouts: true);
+    final file = buildReportLayoutFile(
+      kind: _invoice,
+      language: '',
+      workspaceName: 'Test Space',
+      layoutXml: '<report-layout><body><blink>Hello</blink></body></report-layout>',
+      exportedAt: DateTime.utc(2026, 11, 12),
+    );
+    await tester.dragUntilVisible(
+      find.byKey(const ValueKey('report-layout-panel')),
+      find.byType(Scrollable).first,
+      const Offset(0, -300),
+    );
+    await tester.pumpAndSettle();
+    drop.drop(DroppedItems([FakeDroppedFile('l.xml', bytes: utf8.encode(file))]));
+    await tester.pumpAndSettle();
+    expect(find.text('The layout cannot be read: "report-layout/body/blink" is not an element of a layout.'),
+        findsOneWidget);
+    expect(find.textContaining('Layout imported'), findsNothing);
+    expect(find.text('Layout active'), findsNothing);
+  });
 }

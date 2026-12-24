@@ -5091,23 +5091,16 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 
 **Conviene saber**
 
-- En una pantalla ancha, el horario es la semana como tablero: una columna por día con sus clases por hora. Un toque en una clase la abre; **Añadir** al final de un día añade una clase ese día, que empieza cuando termina la última o, en un día vacío, cuando empieza la jornada de la empresa (su horario de trabajo). Las semanas de antelación y los días de cierre están encima del tablero. En un teléfono es la lista por días.
+- El horario es una semana que vale para todas. Muéstrelo como calendario, **Por sala**, **Por profesional** o como **Lista**. Un toque en una clase la abre, un toque en un hueco libre añade allí una clase. Las semanas de antelación y los días de cierre están encima.
+- Arrastre una clase a otro día u otra hora, tire de su final o arrástrela a otra sala u otro profesional. Se guarda al momento para todas las fechas futuras, y **Deshacer** lo revierte. Una clase de una sola fecha está en el Calendario, bajo **Clases**.
 - No se crea ninguna sesión en un día de cierre ni en un festivo; una clase de sábado o domingo se crea como cualquier otra.
 - Toque la línea de arriba que dice con cuántas semanas de antelación, y luego **Semanas de antelación**, para cambiar con cuántas semanas de antelación se crean las sesiones; cada hora se añaden las siguientes.
 - Un profesional o una sala ya ocupados a esa hora se rechazan, y el mensaje dice el día.
 - **Cuando cambia la hora ese día** decide una hora que el cambio de hora salta o repite: **Hora de antes del cambio** o **Hora de después del cambio**.
-- Retirar una entrada quita sus sesiones sin reservas; una sesión reservada se queda como está.
-- En una pantalla ancha, **Planificador semanal** en **Clases y citas** muestra las sesiones de la semana con las **Salas de sesiones** o los **Profesionales** como columnas y las horas hacia abajo; las flechas y **Hoy** cambian de semana. Un negocio que también reserva plazas pasa de uno a otro con **Plazas** y **Clases** arriba del **Calendario**.
-- Con **Clases** en el **Calendario**, **Avisos** está junto a las vistas y cuenta lo que espera su decisión, cuando su espacio ofrece avisos. Se muestran en lugar de las sesiones; elija una vista para volver al día en que estaba.
-- En el **Planificador semanal**, **Proyectos** junto a **Profesionales** muestra el trabajo de proyecto con fecha en lugar de las clases, una columna por día, cada trabajo como la fila de una clase; un toque abre su proyecto. Se ofrece a quien emite facturas desde Ventas.
-- En el **Planificador semanal**, un clic en un hueco libre (o N) añade una clase nueva, una clase arrastrada a otro día, otra hora u otra columna mueve esa fecha, y un toque en una clase la mueve, le da otra sala u otro profesional, o cancela esa fecha. Cada cambio va al **Borrador** junto a la semana, donde puede quitarse; nada llega al horario ni a quienes reservan antes de **Publicar**, que aplica todos los cambios o ninguno. Cuando un cambio ya no puede aplicarse (la clase cambió entretanto, una sala o un profesional está ocupado), el borrador queda como estaba y el planificador nombra ese cambio, para que pueda quitarlo o volver al borrador.
-- Después de **Publicar**, una fecha que alguien había reservado conserva su hora, su sala y su profesional anteriores, para que ninguna reserva cambie sin aviso. El planificador lista entonces esas fechas en **Fechas reservadas sin cambios**, cada una con su clase, su día y su hora; cámbielas una a una si también deben cambiar.
-- Cuando un cambio del borrador toca una clase que alguien reservó, pregunta bajo su línea en el **Borrador** (y en el formulario de esa fecha): **Mantener la clase como estaba**, **Moverla con las personas inscritas** o **Cancelarla para las personas inscritas**. La respuesta se guarda con el cambio y se aplica al **Publicar**, con el resto o nada. Mover conserva la plaza de cada persona y la avisa una vez, en su cuenta y por notificación; cancelar libera a las personas, devuelve lo que pagó su plaza (la clase vuelve a su bono) y avisa a cada una una vez. Un **Publicar** repetido no avisa a nadie dos veces ni reembolsa a nadie dos veces. Una fecha retirada del horario se mantiene o se cancela, nunca se mueve. Las dos respuestas funcionan siempre. Con los **Avisos de sesión** desactivados, el cambio o la cancelación se aplica igualmente y nadie recibe aviso: la lista después de **Publicar**, que nombra las clases mantenidas, movidas y canceladas, indica entonces **Los miembros no reciben aviso: los avisos están desactivados.**
-- En un teléfono, el **Planificador semanal** muestra un día como lista; las flechas llevan al día anterior o al siguiente. Un toque en una clase abre las mismas opciones (otra hora, sala o profesional, otro día de su semana, o esa fecha cancelada), que van al borrador; **Publicar** está debajo de la lista. Las clases nuevas y la copia de una semana se hacen en el escritorio.
-- **Copiar la semana pasada** añade al borrador cada clase de la semana anterior que el horario no repite por sí mismo (una clase de una sola fecha), a la hora y en la sala en que tuvo lugar; cada copia nombra la clase de la que procede, y una clase ya copiada en ese día no se copia otra vez. Las clases semanales se dejan fuera: vuelven por sí mismas.
+- Retirar una entrada quita sus sesiones sin reservas; una sesión reservada se queda como está. **Retirados** enumera esas clases, para recuperarlas.
 - Cuando planifica una clase que da usted y aún no ha aceptado mostrarse, el formulario de la clase lo pregunta una vez: **Mostrar mi nombre a los clientes**. Solo usted puede aceptarlo.
 
-**Véase también:** [Profesionales](help:user.sessions.practitioners) · [Salas de sesiones](help:user.sessions.rooms)
+**Véase también:** [Planificar las clases en el Calendario](help:user.sessions.planner) · [Profesionales](help:user.sessions.practitioners) · [Salas de sesiones](help:user.sessions.rooms)
 
 #### Un curso en el horario
 
@@ -5135,12 +5128,34 @@ Varias personas pueden dirigir una clase juntas: docentes, que la dan, y organiz
 4. Guarde.
 
 - Quien reserva lee los nombres en este orden, los de quienes aceptaron ser nombrados.
-- En el **Planificador semanal**, una clase muestra quién la dirige y cuántas personas más lo hacen, por ejemplo **+2**. Señálela para leer todos los nombres.
+- En el Calendario, bajo **Clases**, una clase nombra a todas las personas que la dirigen, primero la responsable.
 - Un organizador encuentra la clase entre las suyas, lee su lista de asistencia y registra las llegadas. La nota de la clase y las fichas de los clientes quedan para los docentes.
-- Una fecha puede tener sus propias personas y plazas: toque la clase en el **Planificador semanal**, cambie **Docentes y organizadores** o **Plazas**, toque **Añadir al borrador** y luego **Publicar**. **Usar los docentes y organizadores del horario** y **Usar las plazas del horario** devuelven a la fecha lo que dice el horario.
+- Una fecha puede tener sus propias personas y plazas: toque la clase en el Calendario, bajo **Clases**, cambie **Docentes y organizadores** o **Plazas**, toque **Añadir al borrador** y luego **Publicar**. **Usar los docentes y organizadores del horario** y **Usar las plazas del horario** devuelven a la fecha lo que dice el horario.
 - Para cerrar una fecha a las reservas, ponga en **Plazas** el número de las ya reservadas. Nadie más puede reservar, y quien lo pida espera una plaza.
 
 **Véase también:** [Profesionales](help:user.sessions.practitioners) · [Lista de asistencia](help:user.sessions.roster)
+
+### Planificar las clases en el Calendario
+
+**Público:** Administrador/a · Propietario
+
+Una semana no es como las demás: falta un docente, una sala está ocupada, se añade una clase. Cámbiela en el Calendario; quien reserva no ve nada hasta que usted publique.
+
+**Pasos**
+
+1. Abra el [Calendario](app:/calendar) y elija **Clases**. Muestre los días como calendario, **Por sala**, **Por profesional** o como **Lista**.
+2. Arrastre una clase a su nuevo día, su nueva hora, su nueva sala o su nuevo profesional. El Calendario pregunta si cambia solo esta fecha o cada semana desde ella.
+3. Toque un hueco libre, o **Nueva clase**, para añadir una. Toque una clase para cambiar sus personas o sus plazas en esa fecha, o para elegir **Cancelar esta fecha**.
+4. Cada cambio está en el borrador, debajo de los días. Toque **Revisar** para leer los cambios o quitar uno, y luego **Publicar**.
+
+**Conviene saber**
+
+- Quien reservó la fecha que usted mueve se cambia con la clase y recibe un aviso, salvo que los **Avisos de sesión** estén desactivados. En **Revisar** puede elegir otra cosa: **Mantener la clase como estaba**, **Moverla con las personas inscritas** o **Cancelarla para las personas inscritas**, que devuelve lo que pagó su plaza. Un cambio para cada semana deja como están las fechas ya reservadas.
+- **Publicar** aplica todos los cambios o ninguno: si uno ya no encaja, el borrador se conserva y lo nombra. Después, una lista nombra las clases reservadas que se mantuvieron, se movieron o se cancelaron, y cada fecha que no se cambió porque su sala está ocupada.
+- **Copiar la semana pasada** añade cada clase de la semana anterior que el horario no repite por sí mismo. Una clase ya copiada no se copia de nuevo.
+- **Por proyecto** da a cada proyecto una fila con su trabajo fechado; un toque abre el proyecto. Se ofrece a quien emite facturas desde Ventas.
+
+**Véase también:** [Horario](help:user.sessions.timetable) · [Reservar una sala](help:user.sessions.reserve-room) · [Día, semana, mes y lista en el Calendario](help:user.reserve.calendar-views)
 
 ### Bonos y membresías
 
@@ -5374,6 +5389,21 @@ Hacer anónimo y borrar no se pueden deshacer.
 
 Si la respuesta no llega, la página dice que no conoce el resultado. Preguntar otra vez: es la misma eliminación y nada se hace dos veces.
 
+**Conservar un expediente: la retención**
+
+Una retención impide eliminar expedientes hasta que alguien la levanta. Vale para un expediente o para todos los expedientes de clientes del negocio. La página muestra las vigentes debajo de los expedientes, primero la de todo el negocio: quién la puso, cuándo y por qué, y de un expediente su cliente, su tipo, su día y su estado. Quien administra los expedientes de clientes las ve, las pone y las levanta; no se muestran a nadie más.
+
+- **Poner:** toca **Poner una retención** junto a un expediente, o **Retener todos los expedientes** debajo de la lista, y escribe el motivo. La de todos los expedientes detiene la eliminación para todos los clientes mientras dure, venza lo que venza.
+- **Ver por qué:** toca **Por qué se conserva** junto a un expediente retenido.
+- **Levantar:** toca **Levantar la retención** y escribe el motivo. Levantarla no elimina nada; un expediente vencido que ninguna otra retención conserva se puede elegir después. Si alguien la levantó antes, la página lo dice.
+
+**Asignar una política a un expediente por revisar**
+
+1. Junto al expediente, toca **Asignar una política**. Se muestran las políticas en vigor para expedientes de su tipo, cada una con sus meses y lo que ocurre al final.
+2. Elige una y confirma. Asignarla no elimina nada; desde entonces la política dice cuándo vence el expediente.
+
+Si alguien cambió el expediente entretanto, la página lo dice y lo muestra de nuevo. Si ninguna política encaja, la fija quien puede cambiar los ajustes del negocio en **Políticas de conservación**.
+
 **Conviene saber**
 
 - Nada se elimina solo. Una eliminación empieza siempre con una persona en esta página.
@@ -5422,10 +5452,10 @@ Un profesional guarda una sala durante un tiempo, y nadie más recibe allí una 
 
 **Pasos**
 
-1. Abra **Lista de asistencia** o el **Planificador semanal**, vaya al día y toque **Reservar una sala**.
+1. Abra **Lista de asistencia**, o **Clases** en el [Calendario](app:/calendar), vaya al día y toque **Reservar una sala**.
 2. Diga para qué es la sala: **Sesiones de la empresa** o **Clientes propios del profesional**. No hay nada elegido de antemano. Quien gestiona los servicios elige también al profesional, o **Limpieza o mantenimiento** para bloquear la sala sin nadie.
 3. Fije el día y las horas. Se muestran todas las salas: las libres se pueden elegir, las demás están en gris con el motivo (qué ocupa la sala y hasta cuándo, o una regla de la empresa).
-4. Elija una sala y toque **Reservar**. Aparece ese día en **Salas reservadas**, en el **Planificador semanal** y, para el profesional, en **Mis salas de esta semana** dentro de **Las mías**.
+4. Elija una sala y toque **Reservar**. Aparece ese día en **Salas reservadas**, en el Calendario bajo **Clases** y, para el profesional, en **Mis salas de esta semana** dentro de **Las mías**.
 5. Toque una reserva para abrirla. **Mover la reserva** le da otra sala, otro día u otra hora; **Cancelar la reserva** deja libre la sala.
 6. En una reserva para las sesiones de la empresa, quien planifica toca **Planificar una clase aquí**: el formulario se abre con la sala, el día, la hora y el profesional ya rellenos.
 
@@ -5515,7 +5545,7 @@ El equipo reserva para cualquier cliente una clase próxima, o una cita con cual
 - Una reserva que usted hace para un cliente, a la que el cliente no asistió ni confirmó, no le abre ningún expediente del cliente.
 - Las horas libres, el depósito y las **Siguientes horas libres** siguen las mismas reglas que una cita que una persona reserva para sí misma.
 - Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación.
-- En el mostrador, en una ventana grande, toque una cita próxima y luego **Reasignar** para darla a otro profesional a la misma hora: elija el **Profesional** entre quienes ofrecen el servicio, mantenga la sala o elija otra libre del mismo tipo en **Sala**, y toque **Reasignar**. El cliente conserva la misma reserva.
+- En el mostrador, en una ventana grande, toque una cita próxima y luego **Reasignar** para darla a otro profesional a la misma hora: elija el **Profesional** entre quienes ofrecen el servicio, mantenga la sala o elija otra libre del mismo tipo en **Sala**, y toque **Reasignar**. El cliente conserva la misma reserva. También puede arrastrar la cita a la fila del otro profesional.
 - Reasignar requiere **Gestionar reservas de otros** o **Gestionar servicios y paquetes**. El servidor rechaza un profesional que no ofrece el servicio, que no trabaja o no está libre a esa hora (indica su siguiente hora libre), y una sala que no está libre; nada cambia cuando lo rechaza.
 
 ### Clientes
@@ -11242,6 +11272,8 @@ Quiere una carta que se parezca a la suya sin aprender un lenguaje de marcado.
 
 Un documento es una página hecha de **bandas**. La *cabecera* lleva su membrete y el destinatario. El *cuerpo* lleva las líneas. La franja de *continuación* empieza en la segunda página, y el *pie* se repite en cada página con sus condiciones de pago y sus menciones legales. Las edita en **Diseño** y las comprueba en **Vista previa**; **Marcado** muestra las mismas bandas como texto para el día en que lo necesite.
 
+El diseñador se abre con lo que se imprime hoy. Un documento que nadie ha diseñado muestra el diseño estándar, y una línea encima lo dice. Su primer cambio se añade a ese diseño y lo convierte en el suyo; hasta entonces no se guarda nada. Un idioma sin diseño propio muestra del mismo modo el del idioma predeterminado, y una proforma el de la factura. Cuando la carta estándar imprime un documento, su primer cambio sustituye la carta. **Restablecer al modelo por defecto** retira su propio diseño: el documento vuelve al estándar y un idioma, al idioma predeterminado. Solo pregunta si hay un diseño propio que perder, y Deshacer lo recupera.
+
 | Pieza | Qué le da | Elíjala cuando |
 |---|---|---|
 | Ajustes preestablecidos (**Profesional**, **Clásico**, **Sencillo**, **Detallado**, **Carta formal**) | Un diseño terminado para empezar. Los ajustes difieren para facturas, proformas, extractos, acuerdos y recordatorios; los documentos estructurales tienen un único diseño incluido | Siempre: empiece por **Profesional** y cambie poco |
@@ -11252,6 +11284,8 @@ Un documento es una página hecha de **bandas**. La *cabecera* lleva su membrete
 | Intercambio de diseños | Un diseño escrito en un archivo y leído de nuevo | Una persona o una herramienta ajena a la aplicación lo edita |
 
 Dos datos le evitan sorpresas. La norma de la carta imprime el destinatario en la ventana de la derecha para un espacio francés y en la de la izquierda para uno alemán, salvo que usted lo modifique. Y un diseño que no se consigue generar nunca bloquea un documento: entra en su lugar el diseño incorporado. Si era su propio diseño, la aplicación se lo dice; el registro de la pantalla [Desarrollador](app:/developer) indica el motivo y el lugar del diseño.
+
+**Quién puede diseñar.** El propietario y toda persona que tenga el permiso **Diseñar los documentos** en la página [Roles](app:/roles). El permiso incluye las imágenes: quien lo tiene añade imágenes a la biblioteca y las sustituye. **Gestionar la biblioteca de documentos** es otro permiso: se refiere a los enlaces de la biblioteca de documentos y no abre el editor de informes.
 
 > **Atención** El texto de un diseño no es asesoramiento jurídico. El aspecto y la traducción por sí solos no establecen el cumplimiento legal ni satisfacen una obligación de facturación electrónica. Lo que debe decir una factura se decide en [Su identidad legal](help:user.money.legal.identity) y lo confirma su gestor.
 
@@ -11405,6 +11439,8 @@ Una persona técnica le ayuda y hay que editar o comprobar un diseño fuera de l
 **Conviene saber**
 
 - El intercambio de diseños es una función (**Exportar e importar diseños de informe**), entre las funciones de informes de [Funciones](app:/features). Actívela primero.
+- Una maqueta posicionada tiene su propio archivo: **Exportar XML** e **Importar XML**. Sin maqueta propia, un documento entrega su carta estándar como punto de partida. El archivo vuelve exactamente como se escribió, con sus bucles y condiciones. Una maqueta que no se puede leer se rechaza, y la aplicación indica el lugar del error.
+- Un archivo de diseño y un archivo de maqueta indican su idioma. Si no es el idioma en pantalla, la aplicación pregunta una sola vez, abre ese idioma e importa allí el archivo. Un idioma que el editor no ofrece se rechaza. El archivo de diseño contiene también la franja superior de la página 2.
 - La herramienta necesita el código fuente de la aplicación; es para la persona que gestiona su instalación, no para el uso diario.
 
 **Véase también:** [El editor de informes](help:user.money.reports.editor) · [La plantilla PDF de factura](help:user.money.reports.invoice-template)

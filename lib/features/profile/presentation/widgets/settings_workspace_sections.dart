@@ -35,7 +35,7 @@ bool _onPlaces(
     (also == null || features.contains(also));
 
 /// What the business is and the person may do in it: administer, own, a twin space, master data that opens (#4737).
-typedef SettingsWorkspaceFacts = ({bool canAdminister, bool isOwner, bool hasTwin, bool masterData});
+typedef SettingsWorkspaceFacts = ({bool canAdminister, bool isOwner, bool hasTwin, bool masterData, ({String route, String title})? members});
 
 List<Widget> workspaceSettingsTiles(
   BuildContext context,
@@ -45,19 +45,19 @@ List<Widget> workspaceSettingsTiles(
   required Set<WorkspaceFeature> features,
   required SettingsWorkspaceFacts facts,
 }) {
-  final (:canAdminister, :isOwner, :hasTwin, :masterData) = facts;
+  final (:canAdminister, :isOwner, :hasTwin, :masterData, :members) = facts;
   final workspace = _workspaceSectionTiles(context, l10n, perms, features, canAdminister: canAdminister, masterData: masterData);
 
   final administration = <Widget>[
     // Admins reach member management too (0044); owner-only controls gate
     // inside the screen, which still decides on canAdminister.
-    // #2137 — or whoever holds manageMembers, through a role.
-    if (perms.contains(WorkspacePermission.manageMembers))
+    // The menu's own entry, for whoever holds a right that opens one of its pages.
+    if (members != null)
       ListTile(
         key: const ValueKey('settings-workspace-sections-members-title'),
         leading: const Icon(Icons.group_outlined),
-        title: Text(l10n.membersTitle),
-        onTap: () => context.push(Routes.members),
+        title: Text(members.title),
+        onTap: () => context.push(members.route),
       ),
     if (perms.contains(WorkspacePermission.manageIntegrations) &&
         features.contains(WorkspaceFeature.onlinePayments))

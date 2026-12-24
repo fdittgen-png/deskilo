@@ -131,9 +131,9 @@ void main() {
     ], (context, ref) => quickViewInvoice(context, ref, invoice));
     expect(find.byKey(const ValueKey('report-quick-preview')), findsOneWidget);
     // The document's words; the preview's own frame is the interface's.
-    expect(find.text(_fr.invoicePdfBilledTo), findsOneWidget);
-    expect(find.text(_de.invoicePdfBilledTo), findsNothing);
-    expect(find.text(_it.invoicePdfBilledTo), findsNothing);
+    expect(find.textContaining(_fr.invoicePdfIssuedOn), findsOneWidget);
+    expect(find.textContaining(_de.invoicePdfIssuedOn), findsNothing);
+    expect(find.textContaining(_it.invoicePdfIssuedOn), findsNothing);
   });
 
   testWidgets('a reminder of it is written in the frozen language', (

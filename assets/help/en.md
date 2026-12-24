@@ -5091,23 +5091,16 @@ You put your classes on the week once; their sessions are made for the coming we
 
 **Good to know**
 
-- On a wide screen the timetable is the week as a board: a column per day with its classes in time order. A tap on a class opens it; **Add** at the end of a day adds a class on that day, starting when its last class ends, or on an empty day when the business's working day starts (its working hours). The weeks ahead and the closure days stand above the board. On a phone it is the list by day.
+- The timetable is one week that stands for every week. Show it as a calendar, **By room**, **By practitioner** or as a **List**. A tap on a class opens it, a tap on free time adds a class there. The weeks ahead and the closure days stand above it.
+- Drag a class to another day or hour, pull its end, or drag it to another room or practitioner. It is saved at once for every date to come, and **Undo** takes it back. A class given on one date only stands in the Calendar, under **Classes**.
 - A session is never made on a closure day or a public holiday; a Saturday or Sunday class is made like any other.
 - Tap the line at the top that says how many weeks ahead sessions are made, then **Weeks ahead**, to change how many weeks ahead the sessions are made; every hour the next ones are added.
 - A practitioner or a room already busy at that time is refused, and the message names the day.
 - **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
-- Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
-- On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
-- With **Classes** on the **Calendar**, **Alerts** stands beside the views and counts what awaits your decision, when your space offers alerts. It shows them in place of the sessions; choose a view to go back to the day you were on.
-- In the **Week planner**, **Projects** beside **Practitioners** shows the projects' dated work instead of the classes, one column a day, each piece of work as a class row; a tap opens its project. It is offered to who issues invoices from Sales.
-- In the **Week planner**, a click on a free time (or N) adds a new class, a class dragged to another day, hour or column moves that date, and a tap on a class moves it, gives it another room or practitioner, or cancels that date. Each change goes into the **Draft** beside the week, where it can be taken out; nothing reaches the timetable or the people who book until **Publish**, which applies every change or none. When one change can no longer be applied (the class changed meanwhile, a room or a practitioner is taken), the draft stays as it was and the planner names that change, so you can take it out or go back to the draft.
-- After **Publish**, a date somebody had booked keeps its old time, room and practitioner, so nobody's booking moves under them. The planner then lists those dates under **Booked dates kept as they were**, each with its class, its day and its time; change them one by one if they should move too.
-- When a change in the draft touches a class somebody booked, it asks under its line in the **Draft** (and in the form of that date): **Keep the class as it was**, **Move it with the people booked** or **Cancel it for the people booked**. The answer is kept with the change and applied at **Publish**, with the rest or not at all. Moving keeps each person's place and tells them once, in their account and by push; cancelling lets them go, gives back what paid for their place (the class comes back to their pass) and tells each of them once. A retried **Publish** tells nobody twice and pays nobody back twice. A date taken off the timetable is kept or cancelled, never moved. Both answers always work. With **Session notices** off, the move or the cancel is applied all the same and nobody is told: the list after **Publish**, which names the classes kept, moved and cancelled, then says **Members are not notified: notices are off.**
-- On a phone, the **Week planner** shows one day as a list; the arrows go to the day before or after. A tap on a class opens the same choices (another hour, room or practitioner, another day of its week, or that date cancelled), which go into the draft; **Publish** stands below the list. New classes and copying a week are done at the desk.
-- **Copy last week** adds to the draft each class of the week before that the timetable does not bring back by itself (a class given on one date only), at the hour and in the room it ran; each copy names the class it was copied from, and a class already copied into that day is not copied again. The weekly classes are left out: they come back on their own.
+- Retiring an entry takes away its sessions nobody booked; a booked session stays as it is. **Retired** lists such classes, to bring them back.
 - When you plan a class you give yourself and have not agreed to be named, the class form asks once: **Show my name to clients**. Only you can agree.
 
-**See also:** [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
+**See also:** [Plan classes in the Calendar](help:user.sessions.planner) · [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
 
 #### A course on the timetable
 
@@ -5135,12 +5128,34 @@ Several people can lead a class together: teachers, who give it, and organisers,
 4. Save.
 
 - People who book read the names in this order, of those who agreed to be named.
-- In the **Week planner** a class shows who leads it and how many more people do, such as **+2**. Point at it to read all the names.
+- In the Calendar, under **Classes**, a class names everyone who leads it, the lead first.
 - An organiser finds the class among their own, reads its roster and checks people in. The note of the class and the records of its clients stay with the teachers.
-- One date can have its own people and places: tap the class in the **Week planner**, change **Teachers and organisers** or **Places**, tap **Add to the draft**, then **Publish**. **Use the teachers and organisers of the timetable** and **Use the places of the timetable** give the date back what the timetable says.
+- One date can have its own people and places: tap the class in the Calendar, under **Classes**, change **Teachers and organisers** or **Places**, tap **Add to the draft**, then **Publish**. **Use the teachers and organisers of the timetable** and **Use the places of the timetable** give the date back what the timetable says.
 - To close a date for booking, set its **Places** to the number already booked. Nobody else can book, and whoever asks waits for a place.
 
 **See also:** [Practitioners](help:user.sessions.practitioners) · [Roster](help:user.sessions.roster)
+
+### Plan classes in the Calendar
+
+**Audience:** Administrator · Owner
+
+One week is not like the others: a teacher is away, a room is taken, a class is added. Change it in the Calendar; nobody who books sees anything until you publish.
+
+**Steps**
+
+1. Open the [Calendar](app:/calendar) and choose **Classes**. Show the days as a calendar, **By room**, **By practitioner** or as a **List**.
+2. Drag a class to its new day, hour, room or practitioner. The Calendar asks whether only this date changes or every week from it.
+3. Tap free time, or **New class**, to add one. Tap a class to change its people or its places on that date, or to choose **Cancel this date**.
+4. Every change stands in the draft below the days. Tap **Review** to read the changes or take one out, then **Publish**.
+
+**Good to know**
+
+- Who booked the date you move comes along and is told once, unless **Session notices** are off. In **Review** you can choose otherwise: **Keep the class as it was**, **Move it with the people booked** or **Cancel it for the people booked**, which gives back what paid for their place. A change for every week leaves the dates somebody booked as they are.
+- **Publish** applies every change or none: if one no longer fits, the draft stays and names it. Afterwards a list names the booked classes that were kept, moved or cancelled, and each date that was not changed because its room is taken.
+- **Copy last week** adds each class of the week before that the timetable does not bring back by itself. A class already copied is not copied again.
+- **By project** gives each project a row with its dated work; a tap opens the project. It is offered to who issues invoices from Sales.
+
+**See also:** [Timetable](help:user.sessions.timetable) · [Reserve a room](help:user.sessions.reserve-room) · [Day, week, month and list in the Calendar](help:user.reserve.calendar-views)
 
 ### Passes and memberships
 
@@ -5374,6 +5389,21 @@ Making anonymous and erasing cannot be taken back.
 
 If the answer does not arrive, the page says that it does not know the outcome. Ask again: it is the same disposal and nothing is done twice.
 
+**Keep a record: the hold**
+
+A hold keeps records from being disposed of until somebody releases it. It stands on one record, or on all client records of the business. The page lists the holds in place below the records, the one on the whole business first: who placed it, when and why, and of a record its client, kind, day and state. Whoever administers the client records sees the holds, places them and releases them; nobody else is shown one.
+
+- **Place a hold:** tap **Place a hold** at a record, or **Place a hold on all records** below the list, and write the reason. A hold on all records stops the disposal for every client while it stands, whatever is due.
+- **See why:** tap **Why it is kept** at a record a hold keeps.
+- **Release it:** tap **Release the hold** and write the reason. The release itself disposes of nothing; a record that is due and that no other hold keeps can then be chosen. If somebody else released it first, the page says so.
+
+**Name a policy for a record to review**
+
+1. At the record, tap **Name a policy**. The policies in force for records of its kind are shown, each with its months and what happens at the end.
+2. Choose one and confirm. Naming a policy disposes of nothing; from then on it says when the record is due.
+
+If somebody changed the record in the meantime, the page says so and shows it anew. If no policy fits, whoever may change the settings of the business sets one under **Retention policies**.
+
 **Good to know**
 
 - Nothing is disposed of by itself. A disposal always starts with a person on this page.
@@ -5422,10 +5452,10 @@ A practitioner holds a room for a time, and nobody else is given a class, an app
 
 **Steps**
 
-1. Open **Roster** or the **Week planner**, go to the day, and tap **Reserve a room**.
+1. Open **Roster**, or **Classes** in the [Calendar](app:/calendar), go to the day, and tap **Reserve a room**.
 2. Say what the room is for: **Sessions of the business**, or **The practitioner’s own clients**. Nothing is chosen for you. Whoever manages the services also chooses the practitioner, or **Cleaning or maintenance** to block the room for nobody.
 3. Set the day and the hours. Every room is listed: the free ones can be chosen, the others are greyed with the reason (what takes the room and until when, or a rule of the business).
-4. Choose a room and tap **Reserve**. It then stands under **Rooms reserved** on that day, in the **Week planner**, and for the practitioner under **My rooms this week** in **Mine**.
+4. Choose a room and tap **Reserve**. It then stands under **Rooms reserved** on that day, in the Calendar under **Classes**, and for the practitioner under **My rooms this week** in **Mine**.
 5. Tap a reservation to open it. **Move the reservation** gives it another room, day or time; **Cancel the reservation** frees the room.
 6. In a reservation for the sessions of the business, a planner taps **Plan a class here**: the class form opens with the room, the day, the time and the practitioner filled in.
 
@@ -5515,7 +5545,7 @@ Staff book any client into a coming class, or an appointment with any practition
 - A booking you make for a client, which the client neither attended nor confirmed, opens no client record to you.
 - The free times, the deposit and the **Next free times** follow the same rules as an appointment a person books for themselves.
 - A new client is kept with a name only: no sign-in, no subscription, no membership.
-- At the desk, on a large window, tap an appointment still to come and **Reassign** to hand it to another practitioner at the same time: pick the **Practitioner** among those who give the service, keep the room or pick another free one of the same kind under **Room**, and tap **Reassign**. The client keeps the same booking.
+- At the desk, on a large window, tap an appointment still to come and **Reassign** to hand it to another practitioner at the same time: pick the **Practitioner** among those who give the service, keep the room or pick another free one of the same kind under **Room**, and tap **Reassign**. You can also drag the appointment to the row of the other practitioner. The client keeps the same booking.
 - Reassigning needs **Manage reservations of others** or **Manage services & packages**. The server refuses a practitioner who does not give the service, one who is not working or not free then (it names their next free time), and a room that is not free then; nothing changes when it refuses.
 
 ### Clients
@@ -11242,6 +11272,8 @@ You want a letter that looks like yours without learning a language of markup.
 
 A document is a page made of **bands**. The *header* carries your letterhead and the recipient. The *body* carries the lines. The *continuation* strip starts on page two, and the *footer* repeats on every page with your payment terms and legal mentions. You edit them in **Design** and check them in **Preview**; **Markup** shows the same bands as text for the day you need it.
 
+The designer opens on what prints today. A document nobody has designed shows the standard design, with a line above it that says so. Your first change is added to that design and makes it your own; until then nothing is stored. A language without a design of its own shows the one of the default language in the same way, a proforma the one of the invoice. Where the standard letter prints a document, your first change replaces the letter. **Reset to default** takes your own design away again: the document goes back to the standard, a language to the default language. It asks first when there is something of your own to lose, and Undo brings it back.
+
 | Piece | What it gives you | Choose it when |
 |---|---|---|
 | Presets (**Professional**, **Classic**, **Simple**, **Detailed**, **Formal letter**) | A finished design to start from. The presets differ for invoices, proformas, statements, agreements and reminders; structural documents have one shipped layout | Always: start from **Professional** and change little |
@@ -11252,6 +11284,8 @@ A document is a page made of **bands**. The *header* carries your letterhead and
 | Design exchange | A design written to a file and read back | A person or a tool outside the app edits it |
 
 Two facts keep you from surprises. The letter standard prints a recipient in the window on the right for a French space and on the left for a German one, unless you override it. And a design that fails to render never blocks a document: the built-in layout takes over. The app says so when it was your own design, and the trace on the [Developer](app:/developer) screen gives the reason with its place in the design.
+
+**Who may design.** The owner, and everyone who holds the right **Design the documents** on the page [Roles](app:/roles). The right includes the pictures: whoever holds it adds images to the library and replaces them. **Manage the document library** is a different right: it is about the links of the document library and does not open the designer.
 
 > **Careful** The wording in a design is not legal advice. Appearance and translation alone do not establish legal compliance or satisfy an electronic-invoicing obligation. What an invoice must say is decided under [Your legal identity](help:user.money.legal.identity), and confirmed by your accountant.
 
@@ -11405,6 +11439,8 @@ Someone technical is helping you, and a design must be edited or proved outside 
 **Good to know**
 
 - The design exchange is a feature (**Export and import report designs**), under the report features of [Features](app:/features). Switch it on first.
+- A positioned layout has a file of its own: **Export XML** and **Import XML**. Without a layout of its own, a document gives its standard letter to start from. The file comes back exactly as it was written, with its loops and conditions. A layout that cannot be read is refused, and the app names the place of the fault.
+- A design file and a layout file name their language. When that is not the language on the screen, the app asks once, opens that language and imports the file there. A language the editor does not offer is refused. The design file also carries the strip at the top of page 2.
 - The tool needs the source code of the app; it is for the person who runs your installation, not for daily use.
 
 **See also:** [The report editor](help:user.money.reports.editor) · [The invoice PDF template](help:user.money.reports.invoice-template)

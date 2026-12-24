@@ -4,7 +4,6 @@
 // the reader's language, and the resolution with the owner's design
 // (positioned OR banded) in front. The layouts themselves are pure
 // Dart in the domain so the CLI prints them too.
-import '../../../core/l10n/context_l10n.dart';
 import '../../../core/vat/tax_reference_active.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/invoice_pdf_template.dart';
@@ -92,7 +91,7 @@ String? resolveLayoutXmlFor({
   required InvoicePdfTemplate template,
   required String kindId,
   required bool letterStandard,
-  AppLocalizations? l10n,
+  required AppLocalizations l10n,
   int reminderLevels = 9,
   String countryCode = 'FR',
 }) {
@@ -105,7 +104,7 @@ String? resolveLayoutXmlFor({
     bandsDesigned: bandsDesigned,
     // #2362 -- a seller whose country's gate says sales tax speaks of a
     // subtotal and a sales tax, never of VAT.
-    strings: _letterStringsOf(l10n ?? englishL10n,
+    strings: _letterStringsOf(l10n,
         salesTax: ActiveTaxReference.isInstalled &&
             (ActiveTaxReference.current.gateOf(countryCode)?.salesTaxMode ??
                 false)),
@@ -119,8 +118,8 @@ String? resolveLayoutXmlFor({
   // the bands, including reminder wording, pending payments and usage
   // detail, in the standard postal frame. The header of the bands stays
   // out, so the line under the title says whom and when.
-  final bands = defaultBandsForDoc(kindId, l10n ?? englishL10n);
-  final label = reportKindLabel(l10n ?? englishL10n, kind);
+  final bands = defaultBandsForDoc(kindId, l10n);
+  final label = reportKindLabel(l10n, kind);
   // an order is headed by its own kind, as its bands are
   final heading = kind.document == ReportDocument.order ? orderHeading(label) : label;
   final content = '## $heading\n'
