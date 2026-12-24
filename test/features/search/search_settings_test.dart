@@ -11,8 +11,11 @@ import 'package:deskilo/features/search/presentation/search_palette.dart';
 import 'package:deskilo/features/search/providers/search_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/domain/workspace_process.dart';
+import 'package:deskilo/features/workspace/presentation/feature_names.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -196,6 +199,7 @@ void main() {
     expect(app.settings.writes.single.value, 0);
   });
 
+  // the sheet of showSettingSwitchedOff, reached as a person reaches it
   testWidgets('while single values are switched off the task switches them on and goes on to the value', (tester) async {
     final app = await _pump(tester, on: const {});
     await _find(tester, 'approve');
@@ -229,5 +233,41 @@ void main() {
     await tester.pump(searchDebounce);
     await tester.pumpAndSettle();
     expect(_k('search-result-setting:$_approve'), findsNothing);
+  });
+
+  testWidgets('"credit notes" says off in a new business; switched on from there it is on, with its parents', (tester) async {
+    final app = await _pump(tester, on: const {});
+    final before = _path(app);
+    await _find(tester, 'credit notes');
+    const id = 'function:invoiceCreditNotes';
+    expect(_said(tester, id), ['Credit notes for invoices', 'off']);
+    await _tap(tester, 'search-result-$id');
+    expect(_k('feature-invoiceCreditNotes'), findsOneWidget);
+    await _tap(tester, 'feature-invoiceCreditNotes');
+    if (_k('feature-opt-in-confirm').evaluate().isNotEmpty) {
+      await _tap(tester, 'feature-opt-in-confirm');
+    }
+    expect(
+      app.c.read(enabledFeaturesSyncProvider),
+      containsAll([WorkspaceFeature.invoicing, WorkspaceFeature.invoiceCreditNotes]),
+    );
+    expect(_path(app), before);
+    await _tap(tester, 'sheet-close');
+    await _find(tester, '');
+    expect(_said(tester, id).last, 'on');
+  });
+
+  testWidgets('no function is found without the right to configure', (tester) async {
+    await _pump(tester, rights: {...WorkspacePermission.values}..remove(WorkspacePermission.manageConfiguration));
+    await _find(tester, 'credit notes');
+    expect(_k('search-result-function:invoiceCreditNotes'), findsNothing);
+  });
+
+  testWidgets('a function the platform keeps for itself is not found', (tester) async {
+    await _pump(tester);
+    final l10n = AppLocalizations.of(tester.element(find.byType(Scaffold).first))!;
+    final kept = internalCapabilities.keys.first;
+    await _find(tester, featureName(l10n, kept));
+    expect(_k('search-result-function:${kept.name}'), findsNothing);
   });
 }

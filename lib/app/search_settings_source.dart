@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The values of the business among what search finds: by name, by what they do and by group, in the reader's language,
-// each with its value now. Only a value this person may change is found, and a value of the whole platform only by its
-// operator. A tap opens the task of that one value over the page.
+// The values and the functions of the business among what search finds, in the reader's language: a value by its name,
+// by what it does and by its group, with the value it has now; a function by its name and description, on or off. Only
+// what this person may change is found, and a value of the whole platform only by its operator. A tap opens the task
+// of that one value or function over the page.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -10,17 +11,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/l10n/context_l10n.dart';
 import '../core/settings/settings.dart';
+import '../core/ui/adaptive/task_surface.dart';
 import '../core/ui/app_snack.dart';
+import '../core/ui/form_sheet.dart';
 import '../features/money/providers/till_providers.dart' show counterSettingsNotFor;
 import '../features/search/domain/search_result.dart';
 import '../features/workspace/domain/feature_lifecycle.dart';
 import '../features/workspace/domain/setting_place.dart';
 import '../features/workspace/domain/setting_service.dart';
+import '../features/workspace/domain/workspace.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
+import '../features/workspace/domain/workspace_process.dart';
+import '../features/workspace/presentation/feature_copy.dart';
+import '../features/workspace/presentation/feature_names.dart';
 import '../features/workspace/presentation/setting_value_text.dart';
 import '../features/workspace/presentation/settings_labels.dart';
 import '../features/workspace/presentation/widgets/feature_switch_flow.dart';
+import '../features/workspace/presentation/widgets/feature_switch_list.dart';
 import '../features/workspace/presentation/widgets/setting_edit_sheet.dart';
 import '../features/workspace/presentation/widgets/setting_place_sheet.dart';
 import '../features/workspace/presentation/widgets/setting_service_sheet.dart';
@@ -39,6 +47,9 @@ List<SearchSource> taskSearchSources(BuildContext context, WidgetRef ref, Search
   final workspaceId = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
   return [
     if (workspaceId != null) _SettingSource(context, ref, workspaceId, place),
+    // who opens the Features page
+    if (workspaceId != null && ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageConfiguration))
+      _FunctionSource(context, ref, place),
   ];
 }
 
@@ -160,6 +171,87 @@ class _SettingSource implements SearchTaskSource {
     final at = _place.later();
     if (d == null || at == null || !at.mounted) return;
     unawaited(_change(at, _place.appRef, d, d.allows(SettingScope.workspace) ? _workspaceId : null));
+  }
+}
+
+/// The functions the Features page lists for this business.
+class _FunctionSource implements SearchTaskSource {
+  const _FunctionSource(this._context, this._ref, this._place);
+
+  final BuildContext _context;
+  final WidgetRef _ref;
+  final SearchTaskPlace _place;
+
+  @override
+  String get id => 'functions';
+
+  /// The id of the result that is the function [f].
+  static String _idOf(WorkspaceFeature f) => 'function:${f.name}';
+
+  /// The functions [workspace] may switch, each with whether it works now: one that waits for another is off.
+  static Map<WorkspaceFeature, bool> _states(Workspace? workspace) {
+    if (workspace == null) return const {};
+    final raw = resolveEnabledFeatures(workspace.featureFlags);
+    final hidden = notSelectableIn(workspace.countryCode, raw);
+    final on = effectiveFeatures(raw);
+    return {
+      for (final f in featureManifest.keys)
+        if (!hidden.containsKey(f)) f: on.contains(f),
+    };
+  }
+
+  @override
+  Future<List<SearchResult>> search(String query) async {
+    final l10n = _context.l10n;
+    final states = _states(_ref.read(currentWorkspaceProvider).value);
+    return [
+      for (final f in _nameFirst(
+        query,
+        states.keys,
+        name: (f) => featureName(l10n, f),
+        more: (f) => [featureDescription(l10n, f)],
+      ))
+        _result(f, on: states[f]!),
+    ];
+  }
+
+  /// [f] as the search shows it: its name, then on or off.
+  SearchResult _result(WorkspaceFeature f, {required bool on}) => SearchResult(
+    id: _idOf(f),
+    kind: SearchKind.function,
+    source: id,
+    title: featureName(_context.l10n, f),
+    where: on ? _context.l10n.searchFunctionOn : _context.l10n.searchFunctionOff,
+  );
+
+  @override
+  SearchResult? now(SearchResult found) {
+    final states = _states(_ref.watch(currentWorkspaceProvider).value);
+    final f = _of(found);
+    final on = states[f];
+    return f == null || on == null ? null : _result(f, on: on);
+  }
+
+  /// The function [found] stands for.
+  static WorkspaceFeature? _of(SearchResult found) =>
+      WorkspaceFeature.values.where((f) => _idOf(f) == found.id).firstOrNull;
+
+  @override
+  void open(SearchResult found) {
+    final f = _of(found);
+    final at = _place.later();
+    if (f == null || at == null || !at.mounted) return;
+    unawaited(
+      showTask<void>(
+        at,
+        size: TaskSize.standard,
+        builder: (context) => SheetShell(
+          title: featureName(context.l10n, f),
+          // the row of the Features page: what the function does, what it needs, and its switch
+          children: [FeatureSwitchList(features: [f])],
+        ),
+      ),
+    );
   }
 }
 
