@@ -14,11 +14,9 @@
 // EUR 108.00 and paid; the printer's bill is EUR 120.00 and unpaid. They are
 // arithmetic fixtures, not a tax treatment of any jurisdiction.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay, yearMonth;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:meta/meta.dart';
 
-import '../../../features/events/domain/workspace_event.dart';
-import '../../../features/money/domain/billing_customer.dart';
 import '../../../features/money/domain/service_fulfilment.dart';
 import '../../../features/money/domain/standalone_invoice.dart';
 import '../../../features/workspace/domain/business_kind_proposal.dart';
@@ -28,6 +26,7 @@ import '../../../features/workspace/domain/workspace_feature.dart';
 import '../../../features/workspace/domain/workspace_permission.dart';
 import '../../time/calendar_days.dart';
 import '../data/business_kind_repository.dart';
+import '../data/demo_customers_domain.dart';
 import '../data/demo_money.dart';
 import '../data/fake_billing_customers.dart';
 import '../data/fake_billing_party_links.dart';
@@ -35,11 +34,11 @@ import '../data/fake_customer_quotes.dart';
 import '../data/fake_service_fulfilments.dart';
 import '../data/purchase_repository.dart';
 import '../data/workspace_repository.dart';
-import '../demo_dataset.dart';
 import '../demo_fixture.dart';
 import '../demo_persona.dart';
 import '../demo_space_ids.dart';
 import '../demo_spaces.dart';
+import 'demo_freelancer_notices.dart';
 import 'demo_practice_seed.dart' show demoPracticeSpace;
 import 'purchasing/demo_purchasing_domain.dart'; // #4404 the purchases through the Demo's door
 
@@ -309,25 +308,8 @@ void seedFreelancerInvoices(DemoMoney money, DateTime today) {
   // `evt-payment-` the Demo's own declarations take), so Me reads it as the
   // event she may take back and drops the claim once Bruno decides it.
   const declaredId = 'evt-payment-kessler-a2';
-  final declaredOn = addCalendarDays(today, -2);
   money.eventRepository?.events.add(
-    WorkspaceEvent(
-      id: declaredId,
-      workspaceId: demoFreelancerSpaceId,
-      type: EventType.payment,
-      action: EventAction.submitted,
-      actorMemberId: demoKesslerChiaraId,
-      subjectMemberId: demoKesslerChiaraId,
-      payload: {
-        'amount_cents': 6000,
-        'note': '',
-        'method': '',
-        'paid_on': isoDay(declaredOn),
-        'period': yearMonth(declaredOn.year, declaredOn.month),
-      },
-      status: EventStatus.pending,
-      createdAt: declaredOn,
-    ),
+    demoDeclaredPayment(declaredId, demoKesslerChiaraId, addCalendarDays(today, -2), cents: 6000),
   );
   money.claims[declaredId] = ['kessler-a2'];
 }
@@ -443,34 +425,6 @@ Future<bool> demoAdminOf(DemoFixture fixture, String workspaceId) async {
   return m != null && (m.isAdmin || m.isOwner);
 }
 
-/// A link asked of a business tells it in the inbox: its owner the actor and the subject, as 1049 and 1108 tell it.
-/// The Demo's only business that can be asked with an owner to tell is the practice.
-void demoTellLinkAsked(DemoFixture fixture, String targetWorkspaceId, String noticeId, String linkId, String type) {
-  if (targetWorkspaceId != demoPracticeSpaceId) return;
-  final owner = demoCast.first.memberId;
-  fixture.events.events.add(
-    WorkspaceEvent(
-      id: noticeId,
-      workspaceId: targetWorkspaceId,
-      type: EventType.fromDb(type),
-      action: EventAction.created,
-      actorMemberId: owner,
-      subjectMemberId: owner,
-      payload: {'link': linkId},
-      status: EventStatus.applied,
-      createdAt: fixture.seededAt,
-    ),
-  );
-}
-
-/// The notice of a link that was answered or withdrawn ends.
-void demoEndLinkNotice(DemoFixture fixture, String noticeId, String ended) {
-  final events = fixture.events.events;
-  for (var i = 0; i < events.length; i++) {
-    if (events[i].id == noticeId) events[i] = events[i].copyWith(payload: {...events[i].payload, 'ended': ended});
-  }
-}
-
 FakeBillingPartyLinkRepository _seedLinks(DemoFixture fixture) {
   String notice(String linkId) => 'demo-link-notice-$linkId';
   final repository = FakeBillingPartyLinkRepository(
@@ -479,7 +433,7 @@ FakeBillingPartyLinkRepository _seedLinks(DemoFixture fixture) {
     mayManage: (workspaceId) => demoHoldsRight(fixture, workspaceId, WorkspacePermission.manageBillingCustomers.name),
     isAdminOf: (workspaceId) => demoAdminOf(fixture, workspaceId),
     onRequested: (target, linkId) =>
-        demoTellLinkAsked(fixture, target, notice(linkId), linkId, EventType.billingPartyLinkRequested.dbName),
+        demoTellLinkAsked(fixture, target, notice(linkId), linkId, 'billing_party_link_requested'),
     onEnded: (linkId, state) => demoEndLinkNotice(fixture, notice(linkId), state.name),
   );
   for (final key in DemoSpaceKey.values) {
