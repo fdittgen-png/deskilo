@@ -21874,6 +21874,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get goodsDeliverSheetTitle => 'Livrer des marchandises';
 
   @override
+  String get goodsDeliverToday => 'Aujourd’hui';
+
+  @override
+  String goodsDeliverTodayFrom(String place) {
+    return 'Aujourd’hui · depuis $place';
+  }
+
+  @override
+  String get goodsDeliveredTitle => 'Livré';
+
+  @override
   String get goodsDeliveriesTitle => 'Livraisons';
 
   @override
@@ -35216,6 +35227,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderConfirm => 'Confirmer la commande';
 
   @override
+  String orderConfirmRevision(String revision) {
+    return 'Confirmer la révision $revision';
+  }
+
+  @override
   String get orderContactEmail => 'E-mail du contact';
 
   @override
@@ -35270,6 +35286,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String orderCurrencyLine(String currency) {
     return 'Devise : $currency';
+  }
+
+  @override
+  String orderDeliverLeft(String left, String ordered) {
+    return 'Livrer · reste $left sur $ordered';
+  }
+
+  @override
+  String orderDeliverLinesLeft(String left, String ordered) {
+    return 'Livrer · reste $left lignes sur $ordered';
   }
 
   @override
@@ -35633,6 +35659,33 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderStale =>
       'Ce brouillon a changé depuis que vous l\'avez ouvert. Ouvrez-le à nouveau pour voir la version actuelle.';
+
+  @override
+  String get orderStandAllDelivered => 'Livré';
+
+  @override
+  String orderStandDelivered(String delivered, String ordered) {
+    return '$delivered sur $ordered livrés';
+  }
+
+  @override
+  String get orderStandDone => 'Terminé';
+
+  @override
+  String orderStandLinesDelivered(String delivered, String ordered) {
+    return '$delivered lignes sur $ordered livrées';
+  }
+
+  @override
+  String get orderStandNotInvoiced => 'non facturé';
+
+  @override
+  String get orderStandNotInvoicedAlone => 'Non facturé';
+
+  @override
+  String orderStandToPay(String number, String amount) {
+    return '$number, $amount à payer';
+  }
 
   @override
   String get orderStateRefused =>
@@ -41665,6 +41718,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String quoteDecisionNote(String note) {
+    return 'Note : $note';
+  }
+
+  @override
   String get quoteDiscardDraft => 'Supprimer le brouillon';
 
   @override
@@ -41797,6 +41855,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quoteSend => 'Envoyer';
+
+  @override
+  String quoteSendRevision(String revision) {
+    return 'Envoyer la révision $revision';
+  }
 
   @override
   String get quoteSendSavedBody => 'Il part avec ces lignes :';
@@ -42444,6 +42507,141 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get recordDisposalWillOther =>
       'Cette version de l’application ne sait pas dire ce qui serait fait. Il ne peut pas être choisi ici.';
+
+  @override
+  String get recordHoldInPlace =>
+      'Cette conservation était déjà imposée. Rien n’a été ajouté.';
+
+  @override
+  String get recordHoldNotReached =>
+      'La réponse n’est pas arrivée. Envoyez de nouveau : cela ne compte qu’une fois.';
+
+  @override
+  String get recordHoldOnBusiness =>
+      'Tous les dossiers clients de l’établissement';
+
+  @override
+  String get recordHoldOnOther =>
+      'Un élément que cette application ne connaît pas encore';
+
+  @override
+  String get recordHoldPlace => 'Imposer la conservation';
+
+  @override
+  String get recordHoldPlaceBusiness =>
+      'Imposer la conservation de tous les dossiers';
+
+  @override
+  String get recordHoldPlaceBusinessSays =>
+      'Tant que cette conservation est imposée, rien d’aucun client n’est éliminé, même ce qui est échu.';
+
+  @override
+  String get recordHoldPlaceSays =>
+      'Ce dossier n’est pas éliminé tant que la conservation est imposée.';
+
+  @override
+  String recordHoldPlacedBy(String name, String day) {
+    return 'Posée par $name le $day';
+  }
+
+  @override
+  String recordHoldPlacedByNobody(String day) {
+    return 'Posée le $day par une personne dont le nom n’est plus connu';
+  }
+
+  @override
+  String get recordHoldRecordGone =>
+      'Il n’y a plus rien à garder : le dossier a été éliminé entre-temps.';
+
+  @override
+  String get recordHoldRelease => 'Lever la conservation';
+
+  @override
+  String get recordHoldReleaseSays =>
+      'Lever la conservation n’élimine rien. Un dossier échu que plus rien ne garde peut ensuite être choisi pour l’élimination.';
+
+  @override
+  String get recordHoldReleased => 'Cette conservation a déjà été levée.';
+
+  @override
+  String get recordHoldWhy => 'Pourquoi il est gardé';
+
+  @override
+  String get recordHoldWhyGone =>
+      'Aucune conservation imposée ne garde plus ce dossier.';
+
+  @override
+  String get recordHoldWhyTitle => 'Ce qui garde ce dossier';
+
+  @override
+  String get recordHoldsIntro =>
+      'Une conservation imposée empêche l’élimination d’un dossier client jusqu’à ce que quelqu’un la lève. Qui administre les dossiers clients voit ces conservations.';
+
+  @override
+  String get recordHoldsMore => 'Afficher d’autres conservations';
+
+  @override
+  String get recordHoldsNone => 'Aucune conservation imposée n’est en place.';
+
+  @override
+  String get recordHoldsOldServer =>
+      'Les conservations imposées et le choix d’une politique ne sont pas proposés ici : le serveur de l’établissement doit d’abord être mis à jour.';
+
+  @override
+  String get recordHoldsTitle => 'Conservations imposées';
+
+  @override
+  String get recordPolicyChanged =>
+      'Quelqu’un a modifié ce dossier entre-temps : aucune politique n’a été choisie. La page le montre maintenant tel qu’il est.';
+
+  @override
+  String get recordPolicyEndAnonymise => 'À la fin, il est rendu anonyme';
+
+  @override
+  String get recordPolicyEndArchive => 'À la fin, il est archivé';
+
+  @override
+  String get recordPolicyEndErase => 'À la fin, il est effacé';
+
+  @override
+  String get recordPolicyErasing =>
+      'Ce dossier part avec l’adhésion effacée de son client : aucune politique ne lui est choisie.';
+
+  @override
+  String recordPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Garde un dossier $months mois',
+      one: 'Garde un dossier $months mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordPolicyName => 'Choisir une politique';
+
+  @override
+  String get recordPolicyNeeded => 'Choisissez une politique.';
+
+  @override
+  String get recordPolicyNone =>
+      'Aucune politique en vigueur ne garde les dossiers de ce type.';
+
+  @override
+  String get recordPolicyNoneOpen => 'Ouvrir les politiques de conservation';
+
+  @override
+  String get recordPolicyNoneWho =>
+      'Qui peut modifier les réglages de l’établissement définit les politiques de conservation.';
+
+  @override
+  String get recordPolicyRefused =>
+      'Cette politique ne garde plus les dossiers de ce type. Choisissez-en une autre.';
+
+  @override
+  String get recordPolicySays =>
+      'Choisir une politique n’élimine rien. Dès lors, c’est elle qui dit quand le dossier est échu.';
 
   @override
   String get recordedPaymentsColMatched => 'Rapproché le';
@@ -46957,6 +47155,114 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sageTaxCode => 'Code TVA (T1 / T0 / T9)';
+
+  @override
+  String salesAmendedOrder(String draft, String current) {
+    return 'Révision $draft · brouillon, non confirmé. La révision $current est en vigueur.';
+  }
+
+  @override
+  String salesAmendedQuote(String draft, String current) {
+    return 'Révision $draft · brouillon, non envoyé. Le client a la révision $current.';
+  }
+
+  @override
+  String get salesAtOnce => 'Tout livrer et facturer';
+
+  @override
+  String salesAtOnceConfirmMissing(String why) {
+    return 'La commande est créée, mais pas confirmée. $why';
+  }
+
+  @override
+  String salesAtOnceDeliveryMissing(String why) {
+    return 'La commande est confirmée, la livraison manque. $why';
+  }
+
+  @override
+  String get salesAtOnceDifferent => 'Quelque chose est différent';
+
+  @override
+  String salesAtOnceDiffers(String now, String said) {
+    return 'La facture s\'élèverait à $now, et non à $said comme annoncé. La commande et la livraison sont faites, rien n\'est encore facturé : vérifiez la facture avant de l\'émettre.';
+  }
+
+  @override
+  String get salesAtOnceDone => 'Livré et facturé.';
+
+  @override
+  String salesAtOnceInvoiceMissing(String why) {
+    return 'La commande et la livraison sont faites, la facture manque. $why';
+  }
+
+  @override
+  String get salesAtOnceLater =>
+      'Des articles sont souhaités pour un jour ultérieur : confirmez et livrez la commande depuis sa page.';
+
+  @override
+  String salesAtOnceOfOrder(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines lignes',
+      one: '$lines ligne',
+    );
+    return 'Livraison de $_temp0 aujourd\'hui depuis $place, facture $total';
+  }
+
+  @override
+  String salesAtOnceOfQuote(int lines, String place, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines lignes',
+      one: '$lines ligne',
+    );
+    return 'Commande, livraison de $_temp0 aujourd\'hui depuis $place, facture $total';
+  }
+
+  @override
+  String salesAtOnceOrderMissing(String why) {
+    return 'La commande n\'a pas été créée. $why';
+  }
+
+  @override
+  String salesAtOnceWithVat(String amount) {
+    return '$amount TTC';
+  }
+
+  @override
+  String get salesGoOnEditing => 'Continuer la modification';
+
+  @override
+  String salesLinesStillToDeliver(String left, String ordered) {
+    return '$left lignes sur $ordered encore à livrer';
+  }
+
+  @override
+  String salesNextStepByOthers(String step) {
+    return 'Étape suivante : « $step ». Une personne autorisée à émettre des factures peut le faire.';
+  }
+
+  @override
+  String salesRevisionInDraft(String revision) {
+    return 'Révision $revision en brouillon';
+  }
+
+  @override
+  String salesRevisionTotal(String revision, String total) {
+    return 'Révision $revision : $total TTC';
+  }
+
+  @override
+  String salesRevisionTotalPlain(String revision, String total) {
+    return 'Révision $revision : $total';
+  }
+
+  @override
+  String salesStillToDeliver(String left, String ordered) {
+    return '$left sur $ordered encore à livrer';
+  }
 
   @override
   String get salesTaxWorksheetCsv => 'Feuille de taxe de vente (CSV)';
@@ -56963,6 +57269,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockMappingArticle => 'Référence de l’article';
 
   @override
+  String stockMappingAt(String item, String supplier) {
+    return '$item chez $supplier';
+  }
+
+  @override
+  String get stockMappingChangedMeanwhile =>
+      'Quelqu’un d’autre a modifié cet article entre-temps. Rien n’a été écrasé. La liste le montre tel qu’il est maintenant.';
+
+  @override
+  String stockMappingDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '$days jour',
+      zero: 'le jour même',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get stockMappingDescription => 'Description d\'achat';
 
   @override
@@ -56975,6 +57302,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockMappingMultiple => 'Multiple de commande';
 
   @override
+  String stockMappingNewFor(String item) {
+    return 'Nouvel article fournisseur pour $item';
+  }
+
+  @override
+  String get stockMappingNoLongerUsed => 'Plus utilisés';
+
+  @override
   String get stockMappingNoVariant => 'Sans variante';
 
   @override
@@ -56982,10 +57317,32 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucun article fournisseur n’est encore associé.';
 
   @override
-  String get stockMappingPrice => 'Prix net par unité d\'achat';
+  String get stockMappingNoneInUse =>
+      'Aucun article fournisseur n’est utilisé.';
+
+  @override
+  String get stockMappingOtherCurrency => 'Autre devise';
+
+  @override
+  String stockMappingPrice(String unit) {
+    return 'Prix hors TVA par $unit';
+  }
 
   @override
   String get stockMappingPriceCurrency => 'Devise du prix';
+
+  @override
+  String stockMappingPriceOf(String price, String unit) {
+    return '$price par $unit';
+  }
+
+  @override
+  String get stockMappingStop => 'Ne plus utiliser cet article';
+
+  @override
+  String stockMappingStopped(String article) {
+    return '$article n’est plus utilisé. Son prix n’est plus proposé.';
+  }
 
   @override
   String get stockMappingSupplier => 'Fournisseur de l’article';
@@ -57007,10 +57364,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cet article a une unité propre. Choisissez « Du groupe de l\'article » pour suivre de nouveau le groupe.';
 
   @override
-  String get stockMappingVariant => 'Variante';
+  String get stockMappingUseAgain => 'Utiliser de nouveau cet article';
 
   @override
-  String get stockMappingsEdit => 'Articles fournisseur';
+  String get stockMappingUseUnchanged => 'Rien n’a été modifié.';
+
+  @override
+  String stockMappingUsedAgain(String article) {
+    return '$article est de nouveau utilisé.';
+  }
+
+  @override
+  String get stockMappingVariant => 'Variante';
 
   @override
   String stockMappingsTitle(String item) {
@@ -57607,6 +57972,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stockReasonPointTwice =>
       'Cet article a déjà un seuil sur ce site.';
+
+  @override
+  String get stockReasonPreferredTwice =>
+      'Un autre article fournisseur de cet article est déjà le préféré. Cessez d’abord de l’utiliser.';
 
   @override
   String get stockReasonPriceInvalid => 'Un prix est nul ou positif.';

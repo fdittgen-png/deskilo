@@ -116,7 +116,7 @@ void main() {
     await tester.pump(config.wait);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('stock-mapping-article')), findsNothing);
-    expect(find.descendant(of: _row, matching: find.text('A-NEW')), findsOneWidget);
+    expect(find.descendant(of: _row, matching: find.textContaining('A-NEW')), findsOneWidget);
     expect(_mayAdd(tester), isTrue);
   });
 
@@ -138,7 +138,7 @@ void main() {
     expect(tester.widget<ListTile>(_row).onTap, isNull);
     await tester.pump(_slow);
     await tester.pumpAndSettle();
-    expect(find.text('A-NEW'), findsOneWidget);
+    expect(find.textContaining('A-NEW'), findsOneWidget);
     expect(_mayAdd(tester), isTrue);
   });
 }

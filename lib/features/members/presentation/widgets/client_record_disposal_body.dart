@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The disposal page of one business: the day, the records due with their ticks, the records to review, and in their
-// place what became of a disposal. The rows are built as they are scrolled to: a list holds up to two hundred of each.
+// place what became of a disposal; under them the holds in place. The rows are built as they are scrolled to: a list holds up to two hundred of each.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -25,10 +25,15 @@ import '../../../../core/ui/loading_view.dart';
 import '../../application/client_record_commands.dart';
 import '../../application/client_record_disposal_commands.dart';
 import '../../domain/client_record_disposal.dart';
+import '../../domain/client_record_holds.dart';
 import '../../providers/client_record_disposal_providers.dart';
+import '../../providers/client_record_hold_providers.dart';
 import 'client_record_disposal_outcome.dart';
 import 'client_record_disposal_question.dart';
 import 'client_record_disposal_rows.dart';
+import 'client_record_hold_facts.dart';
+import 'client_record_hold_sheets.dart';
+import 'client_record_hold_words.dart';
 
 /// The bar of the disposal page, with its help.
 PreferredSizeWidget disposalPageBar(BuildContext context) {
@@ -38,12 +43,15 @@ PreferredSizeWidget disposalPageBar(BuildContext context) {
 
 /// The disposal of the client records of [workspaceId].
 class ClientRecordDisposalBody extends ConsumerStatefulWidget {
-  const ClientRecordDisposalBody({super.key, required this.workspaceId, required this.timezone});
+  const ClientRecordDisposalBody({super.key, required this.workspaceId, required this.timezone, this.onPolicies});
 
   final String workspaceId;
 
   /// The business's time zone: every day on the page is one of its clock.
   final String? timezone;
+
+  /// Opens the page where retention policies are set; null for whoever may not set them.
+  final VoidCallback? onPolicies;
 
   @override
   ConsumerState<ClientRecordDisposalBody> createState() => _ClientRecordDisposalBodyState();
@@ -60,6 +68,9 @@ class _ClientRecordDisposalBodyState extends ConsumerState<ClientRecordDisposalB
 
   /// What is chosen, each as it stood ([DueRecord.choice]): a record that changed since is no longer among them.
   final _chosen = <String>{};
+
+  /// Why the last sheet closed without doing what it was for: said above the lists, which were read anew.
+  HoldRefusal? _notice;
 
   @override
   void dispose() {
@@ -94,6 +105,70 @@ class _ClientRecordDisposalBodyState extends ConsumerState<ClientRecordDisposalB
   /// Asks once more for the answer that did not come.
   void _askAgain() => unawaited(ref.read(_disposal.notifier).askAgain(saved: _saved));
 
+  /// Opens a sheet about a hold or a policy, and says what closed it when it did nothing.
+  Future<void> _inSheet(Future<HoldRefusal?> Function() sheet) async {
+    setState(() => _notice = null);
+    final refusal = await sheet();
+    if (refusal == null || !mounted) return;
+    setState(() => _notice = refusal);
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  /// Asks the reason and places a hold on [record], or on the whole business without one.
+  void _place(DisposalRecord? record) => unawaited(_inSheet(() => showHoldPlace(
+    context,
+    widget.workspaceId,
+    record: record == null ? null : HeldRecord.of(record),
+    timezone: widget.timezone,
+  )));
+
+  /// Asks the reason and releases [hold].
+  void _release(ClientRecordHold hold) =>
+      unawaited(_inSheet(() => showHoldRelease(context, widget.workspaceId, hold, timezone: widget.timezone)));
+
+  /// Shows what keeps [record], and goes on to the release of a hold chosen there.
+  Future<void> _why(DisposalRecord record) async {
+    final hold = await showWhyHeld(context, widget.workspaceId, record.recordId, timezone: widget.timezone);
+    if (hold != null && mounted) _release(hold);
+  }
+
+  /// Names the policy of [record].
+  void _namePolicy(DisposalRecord record) => unawaited(_inSheet(() => showPolicyNaming(
+    context,
+    widget.workspaceId,
+    record,
+    timezone: widget.timezone,
+    onPolicies: widget.onPolicies,
+  )));
+
+  /// What can be done about keeping [record], given the [holds] read; nothing until they were read.
+  List<Widget> _keeping(DisposalRecord record, ClientRecordHoldsShown? holds, {bool review = false}) {
+    if (holds == null) return const [];
+    final l10n = context.l10n;
+    final id = record.recordId;
+    return [
+      if (review)
+        TextButton(
+          key: ValueKey('record-policy-name-$id'),
+          onPressed: () => _namePolicy(record),
+          child: Text(l10n.recordPolicyName),
+        ),
+      if (record.held)
+        TextButton(
+          key: ValueKey('record-hold-why-$id'),
+          onPressed: () => unawaited(_why(record)),
+          child: Text(l10n.recordHoldWhy),
+        ),
+      // a record the hold on the business keeps can have one of its own, which stays when the other is released
+      if (!record.held || (holds.ofBusiness != null && holds.of(id) == null))
+        TextButton(
+          key: ValueKey('record-hold-place-$id'),
+          onPressed: () => _place(record),
+          child: Text(l10n.recordHoldPlace),
+        ),
+    ];
+  }
+
   /// A new stage is read from its start; what was disposed of is no longer chosen.
   void _staged(DisposalStage? before, DisposalStage now) {
     if (now is DisposalSettled) setState(_chosen.clear);
@@ -112,12 +187,26 @@ class _ClientRecordDisposalBodyState extends ConsumerState<ClientRecordDisposalB
     };
     final preview = read?.value;
     _today = preview?.today ?? _today;
+    final holds = read == null
+        ? null
+        : ref.watch(clientRecordHoldsProvider(widget.workspaceId))
+              .shownRead(keep: ref.watch(keepsShownPeopleProvider));
     final canGo = preview == null || preview.looksAhead ? const <DueRecord>[] : [...preview.due.where((d) => d.choosable)];
     final chosen = [...canGo.where((d) => _chosen.contains(d.choice))];
     final current = read?.isCurrent ?? false;
     final items = [
       ...disposalStageItems(context, stage, timezone: widget.timezone, onAskAgain: _askAgain, onLeave: _leave),
-      if (read != null) ..._listItems(read, canGo: canGo, chosen: chosen),
+      if (_notice case final refusal?)
+        (BuildContext context) => Semantics(
+          liveRegion: true,
+          child: InlineBanner(
+            key: const ValueKey('record-hold-notice'),
+            icon: Icons.info_outline,
+            severity: InlineBannerSeverity.info,
+            text: holdRefusalText(context.l10n, refusal),
+          ),
+        ),
+      if (read != null && holds != null) ..._listItems(read, holds, canGo: canGo, chosen: chosen),
     ];
     return Scaffold(
       appBar: disposalPageBar(context),
@@ -142,9 +231,10 @@ class _ClientRecordDisposalBodyState extends ConsumerState<ClientRecordDisposalB
     );
   }
 
-  /// The day, what failed, and the two lists of [read], each part built when it is scrolled to.
+  /// The day, what failed, the two lists of [read] and the [holds] in place, each part built when it is scrolled to.
   List<WidgetBuilder> _listItems(
-    AsyncValue<DisposalPreview> read, {
+    AsyncValue<DisposalPreview> read,
+    AsyncValue<ClientRecordHoldsShown> holds, {
     required List<DueRecord> canGo,
     required List<DueRecord> chosen,
   }) {
@@ -174,14 +264,26 @@ class _ClientRecordDisposalBodyState extends ConsumerState<ClientRecordDisposalB
           onRetry: () => ref.invalidate(clientRecordDisposalPreviewProvider(widget.workspaceId, _day)),
           onToday: () => _look(null),
         ),
-      if (preview != null) ..._previewItems(preview, canGo: canGo, chosen: chosen),
+      if (preview != null) ..._previewItems(preview, holds.value, canGo: canGo, chosen: chosen),
       if (preview == null && error == null) (_) => const LoadingView(),
+      ...holdsItems(
+        holds,
+        heading: Builder(builder: (context) => _Heading(context.l10n.recordHoldsTitle)),
+        timezone: widget.timezone,
+        onRetry: () => ref.invalidate(clientRecordHoldsProvider(widget.workspaceId)),
+        acts: (
+          onMore: () => unawaited(ref.read(clientRecordHoldsProvider(widget.workspaceId).notifier).more()),
+          onPlace: () => _place(null),
+          onRelease: _release,
+        ),
+      ),
     ];
   }
 
   /// What is due and what is to review in [preview].
   List<WidgetBuilder> _previewItems(
-    DisposalPreview preview, {
+    DisposalPreview preview,
+    ClientRecordHoldsShown? holds, {
     required List<DueRecord> canGo,
     required List<DueRecord> chosen,
   }) {
@@ -217,6 +319,7 @@ class _ClientRecordDisposalBodyState extends ConsumerState<ClientRecordDisposalB
           timezone: widget.timezone,
           chosen: preview.looksAhead ? null : picked.contains(due.choice),
           onChosen: preview.looksAhead ? null : (on) => _choose([due], on: on),
+          actions: _keeping(due.record, holds),
         ),
       (context) => _Heading(context.l10n.recordDisposalReview(preview.toReviewTotal)),
       (context) => Text(
@@ -229,6 +332,7 @@ class _ClientRecordDisposalBodyState extends ConsumerState<ClientRecordDisposalB
           key: ValueKey('record-disposal-review-${review.record.recordId}'),
           review: review,
           timezone: widget.timezone,
+          actions: _keeping(review.record, holds, review: true),
         ),
     ];
   }

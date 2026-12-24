@@ -201,6 +201,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _story.note(orderId, OrderEventKind.delivered);
   }
 
+  /// Notes in the history of the order [orderId] that the delivery [id] was made [at].
+  void noteDelivered(String orderId, String id, DateTime at) =>
+      _story.noteDelivery(orderId, OrderEventKind.delivered, id, at: at);
+
   /// Who delivers the order [id], or the order invoiced as [id], asks how its goods change hands and where each line goes,
   /// as its revision in force says; null when there is no such order.
   ({DocumentHandover handover, Map<String, HandoverAddress> to})? destinationsOf(String workspaceId, String id) {
@@ -211,8 +215,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     return (handover: handover, to: lineDestinations(handover, inForce.lines));
   }
 
-  /// Notes in the history of the order [orderId] that somebody said who carries a delivery.
-  void noteTracked(String orderId) => _story.note(orderId, OrderEventKind.tracked);
+  /// Notes in the history of the order [orderId] that somebody said who carries the delivery [id].
+  void noteTracked(String orderId, String id) =>
+      _story.noteDelivery(orderId, OrderEventKind.tracked, id);
 
   /// #4623 SO5 -- the lines of [orderId]'s revision in force, as entered (their item and unit): what the Demo delivers.
   List<StandaloneLine> linesInForce(String workspaceId, String orderId) =>

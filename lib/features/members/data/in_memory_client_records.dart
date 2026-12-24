@@ -12,9 +12,16 @@ import '../domain/client_record_reads.dart';
 import '../domain/client_record_repository.dart';
 
 class _Record {
-  _Record(this.summary, this.memberId, this.author);
+  _Record(this.summary, this.memberId, this.author, {required this.createdAt, this.policyId})
+    // the store knows no terms: a record starts under the first version of its policy
+    : policyVersion = policyId == null ? null : 1;
 
   ClientRecordSummary summary;
+  final DateTime createdAt;
+
+  /// The policy it is kept under, with the version it was put under; null for none.
+  String? policyId;
+  int? policyVersion;
   final String memberId;
 
   /// The member who opened it: the record stays open to them.
@@ -23,6 +30,17 @@ class _Record {
   /// note id -> its revisions, oldest first.
   final notes = <String, List<ClientNote>>{};
 }
+
+/// A record as the store keeps it, for whoever judges how long it is kept: no purpose and no note.
+typedef StoredClientRecord = ({
+  ClientRecordSummary summary,
+  String memberId,
+  DateTime createdAt,
+  String? policyId,
+  int? policyVersion,
+  int noteRevisions,
+  DateTime? lastNoteAt,
+});
 
 /// One read as the store keeps it. The reader is named when the list is asked, as on the server.
 typedef _Read = ({
@@ -86,6 +104,44 @@ class InMemoryClientRecords implements ClientRecordRepository {
       PostgrestException(message: 'client record: $message', code: code, details: detail);
 
   Map<String, _Record> _of(String workspaceId) => _records.putIfAbsent(workspaceId, () => {});
+
+  /// Every record of the business, whoever asks: for the store of the disposal, which has a door of its own.
+  Iterable<StoredClientRecord> stored(String workspaceId) => [
+    for (final r in _of(workspaceId).values)
+      (
+        summary: r.summary,
+        memberId: r.memberId,
+        createdAt: r.createdAt,
+        policyId: r.policyId,
+        policyVersion: r.policyVersion,
+        noteRevisions: r.notes.values.fold(0, (sum, revisions) => sum + revisions.length),
+        lastNoteAt: r.notes.values.expand((all) => all).fold<DateTime?>(
+          null,
+          (latest, n) => latest == null || n.writtenAt.isAfter(latest) ? n.writtenAt : latest,
+        ),
+      ),
+  ];
+
+  /// Takes the record [recordId] out, with its notes: of one made anonymous nothing leads to its client any more either.
+  void remove(String workspaceId, String recordId) => _of(workspaceId).remove(recordId);
+
+  /// Changes the record [recordId] as a new revision: its [state], or the policy it is kept under.
+  void change(String workspaceId, String recordId, {ClientRecordState? state, ({String id, int version})? policy}) {
+    final r = _of(workspaceId)[recordId]!;
+    if (policy != null) {
+      r
+        ..policyId = policy.id
+        ..policyVersion = policy.version;
+    }
+    r.summary = ClientRecordSummary(
+      id: r.summary.id,
+      purpose: r.summary.purpose,
+      category: r.summary.category,
+      state: state ?? r.summary.state,
+      revision: r.summary.revision + 1,
+      reviewNeeded: r.policyId == null,
+    );
+  }
 
   /// Whether the person holds [right] in the business now.
   bool _may(String workspaceId, ClientRecordRight right) => _held?.call(workspaceId).contains(right) ?? true;
@@ -214,6 +270,8 @@ class InMemoryClientRecords implements ClientRecordRepository {
       ),
       memberId,
       _writer(),
+      createdAt: _now(),
+      policyId: policyId,
     );
     return id;
   });

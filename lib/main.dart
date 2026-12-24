@@ -183,7 +183,8 @@ Future<void> main() async {
         eventSourceOpenersFromMoney, // #2573
         ...realtimeWiringFromApp, // #2495
         ...recorderTargetsFromApp, // #4158
-        ...featureSheetsFromApp, clientRecordsFromApp, clientRecordDisposalFromApp, employmentFromApp, // #2495, #4182
+        ...featureSheetsFromApp, clientRecordsFromApp, clientRecordDisposalFromApp, clientRecordHoldsFromApp, // #2495, #4182
+        employmentFromApp,
       ],
       child: const DeskiloRoot(),
     ),

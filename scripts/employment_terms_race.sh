@@ -13,7 +13,7 @@
 set -euo pipefail
 url=${1:?usage: employment_terms_race.sh DATABASE_URL}
 uid() { uuidgen | tr 'A-Z' 'a-z'; }
-ws=$(uid); owner=$(uid); emil=$(uid); erik=$(uid); pay=$(uid); role=$(uid)
+ws=$(uid); owner=$(uid); emil=$(uid); erik=$(uid); lena=$(uid); pay=$(uid); role=$(uid)
 scratch=$(mktemp -d)
 cleanup() {
   local original_status=$?
@@ -28,29 +28,29 @@ as() { echo "select set_config('request.jwt.claims', '{\"sub\":\"$1\",\"role\":\
 psql "$url" -X -q -v ON_ERROR_STOP=1 <<SQL
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select x, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', x || '@employment-race.test', '', now(), now(), now()
-  from unnest(array['$owner', '$emil', '$erik', '$pay']::uuid[]) x;
+  from unnest(array['$owner', '$emil', '$erik', '$lena', '$pay']::uuid[]) x;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags)
 values ('$ws', 'Employment race', 'FR', 'EUR', 'Europe/Paris', '$owner', '{"employees": true, "customRoles": true, "services": true, "sessions": true}');
 insert into public.members (workspace_id, user_id, is_owner, is_admin, status)
 values ('$ws', '$owner', true, true, 'active'), ('$ws', '$emil', false, false, 'active'), ('$ws', '$erik', false, false, 'active'),
-       ('$ws', '$pay', false, false, 'active');
+       ('$ws', '$lena', false, false, 'active'), ('$ws', '$pay', false, false, 'active');
 insert into public.workspace_roles (id, workspace_id, key, permissions, names, active, builtin)
 values ('$role', '$ws', 'pay', '{managePay}', '{"en": "Pay"}', true, false);
 insert into public.workspace_role_members (workspace_id, role_id, member_id)
 select '$ws', '$role', id from public.members where workspace_id = '$ws' and user_id = '$pay';
 SQL
 member() { q "select id from public.members where workspace_id = '$ws' and user_id = '$1'"; }
-emil_member=$(member "$emil"); erik_member=$(member "$erik")
+emil_member=$(member "$emil"); erik_member=$(member "$erik"); lena_member=$(member "$lena")
 
 # save PERSON FOLLOWS FROM: new terms of Emil's; ended FOLLOWS UNTIL: the end of his employment
 save() { echo "$(as "$1") select public.employment_term_save_v1('$ws', gen_random_uuid(), '$emil_member', $2, null, '$3')::text;"; }
 ended() { echo "$(as "$owner") select public.employment_end_v1('$ws', gen_random_uuid(), '$emil_member', $1, '$2')::text;"; }
-# account FOLLOWS: a bank account of Erik's; erased: he erases his membership
-account() { echo "$(as "$owner") select public.employee_bank_save_v1('$ws', gen_random_uuid(), '$erik_member', $1, 'Erik', 'FR7630006000011234567890189', '')::text;"; }
-erased() { echo "$(as "$erik") select public.erase_my_membership('$ws')::text;"; }
+# account MEMBER: a first bank account of theirs; erased PERSON: that person erases their membership
+account() { echo "$(as "$owner") select public.employee_bank_save_v1('$ws', gen_random_uuid(), '$1', 0, 'Race', 'FR7630006000011234567890189', '')::text;"; }
+erased() { echo "$(as "$1") select public.erase_my_membership('$ws')::text;"; }
 engaged() { echo "$(as "$owner") select public.session_practitioner_save_v1('$ws', null, 'Emil', '', '{}', '[]', null, '[{\"kind\":\"employee\",\"member_id\":\"$emil_member\",\"valid_from\":\"2030-06-01\"}]')::text;"; }
 revisions() { q "select count(*) from public.employment_terms where member_id = '$emil_member'"; }
-accounts() { q "select count(*) from public.employee_bank_revisions where member_id = '$erik_member'"; }
+accounts() { q "select count(*) from public.employee_bank_revisions where member_id = '$1'"; }
 
 wait_marker() {
   local i=0
@@ -110,11 +110,10 @@ race righted "select 1 from public.members where id = '$emil_member' for update;
 expect "nothing is written without the right" "$(revisions)" "4"
 echo "a right taken away first: its holder waited and was refused"
 
-race kept "$(account 0)" "$(erased)" ""
-expect "the account went with the membership" "$(accounts)" "0"
+race kept "$(account "$erik_member")" "$(erased "$erik")" ""
+expect "the account went with the membership" "$(accounts "$erik_member")" "0"
 echo "an account first: the erasure waited and took it along"
 
-q "update public.members set status = 'active' where id = '$erik_member'" >/dev/null
-race late "$(erased)" "$(account 0)" account_erased
-expect "no account is kept" "$(accounts)" "0"
+race late "$(erased "$lena")" "$(account "$lena_member")" account_erased
+expect "no account is kept" "$(accounts "$lena_member")" "0"
 echo "the erasure first: the account waited and was refused"

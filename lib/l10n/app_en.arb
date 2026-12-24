@@ -28838,6 +28838,23 @@
   "@goodsDeliverSheetTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverToday": "Today",
+  "@goodsDeliverToday": {
+    "description": "the first line of the delivery sheet: the delivery is made today; the place the goods leave from is not known"
+  },
+  "goodsDeliverTodayFrom": "Today · from {place}",
+  "@goodsDeliverTodayFrom": {
+    "description": "the first line of the delivery sheet: the delivery is made today and the goods leave from this place",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveredTitle": "Delivered",
+  "@goodsDeliveredTitle": {
+    "description": "the title of a document's goods once nothing of them is left to deliver"
+  },
   "goodsDeliveriesTitle": "Deliveries",
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -46229,6 +46246,15 @@
   "@orderConfirm": {
     "description": "sales orders: the orders list, editor and page (#4623)"
   },
+  "orderConfirmRevision": "Confirm revision {revision}",
+  "@orderConfirmRevision": {
+    "description": "button: confirms the amended order",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
   "orderContactEmail": "Contact's e-mail",
   "@orderContactEmail": {
     "description": "the label of the e-mail of a person typed as the order's contact"
@@ -46305,6 +46331,30 @@
     "description": "on an order's page: the currency the order is in, by its three-letter code, such as Currency: EUR",
     "placeholders": {
       "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeliverLeft": "Deliver · {left} of {ordered} left",
+  "@orderDeliverLeft": {
+    "description": "button of an order: opens the delivery; how much is left of how much",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeliverLinesLeft": "Deliver · {left} of {ordered} lines left",
+  "@orderDeliverLinesLeft": {
+    "description": "button of an order whose goods lie in different units: how many lines are left of how many",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
         "type": "String"
       }
     }
@@ -46813,6 +46863,58 @@
   "orderStale": "This draft changed since you opened it. Open it again to see the current one.",
   "@orderStale": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderStandAllDelivered": "Delivered",
+  "@orderStandAllDelivered": {
+    "description": "where an order stands: all its goods left"
+  },
+  "orderStandDelivered": "{delivered} of {ordered} delivered",
+  "@orderStandDelivered": {
+    "description": "where an order stands: pieces delivered of pieces ordered",
+    "placeholders": {
+      "delivered": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderStandDone": "Done",
+  "@orderStandDone": {
+    "description": "where an order stands: all delivered and its invoice paid"
+  },
+  "orderStandLinesDelivered": "{delivered} of {ordered} lines delivered",
+  "@orderStandLinesDelivered": {
+    "description": "where an order stands when its goods lie in different units: lines delivered of lines ordered",
+    "placeholders": {
+      "delivered": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "orderStandNotInvoiced": "not invoiced",
+  "@orderStandNotInvoiced": {
+    "description": "where an order stands, after its delivery: 12 of 20 delivered · not invoiced"
+  },
+  "orderStandNotInvoicedAlone": "Not invoiced",
+  "@orderStandNotInvoicedAlone": {
+    "description": "where an order of services stands"
+  },
+  "orderStandToPay": "{number}, {amount} to pay",
+  "@orderStandToPay": {
+    "description": "where an order stands: the number of its invoice and what is still open on it; number is the invoice's reference, amount arrives formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "orderStateRefused": "The order is no longer in a state that allows this. Open it again.",
   "@orderStateRefused": {
@@ -54755,6 +54857,15 @@
       }
     }
   },
+  "quoteDecisionNote": "Note: {note}",
+  "@quoteDecisionNote": {
+    "description": "under the customer's answer to a quote: the reference or note typed with it",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
   "quoteDiscardDraft": "Discard the draft",
   "@quoteDiscardDraft": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
@@ -54965,6 +55076,15 @@
   "quoteSend": "Send",
   "@quoteSend": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
+  },
+  "quoteSendRevision": "Send revision {revision}",
+  "@quoteSendRevision": {
+    "description": "button: sends the amended quote to the customer",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
   },
   "quoteSendSavedBody": "It goes out with these lines:",
   "@quoteSendSavedBody": {
@@ -55710,6 +55830,164 @@
   "recordDisposalWillOther": "This version of the app cannot tell what would be done. It cannot be chosen here.",
   "@recordDisposalWillOther": {
     "description": "A due record this app cannot say enough about to let it be chosen"
+  },
+  "recordHoldInPlace": "This hold was already in place. Nothing was added.",
+  "@recordHoldInPlace": {
+    "description": "This hold was already in place. Nothing was added."
+  },
+  "recordHoldNotReached": "The answer did not come. Send it again: it counts only once.",
+  "@recordHoldNotReached": {
+    "description": "The answer did not come. Send it again: it counts only once."
+  },
+  "recordHoldOnBusiness": "All client records of the business",
+  "@recordHoldOnBusiness": {
+    "description": "All client records of the business"
+  },
+  "recordHoldOnOther": "Something this app does not know yet",
+  "@recordHoldOnOther": {
+    "description": "Something this app does not know yet"
+  },
+  "recordHoldPlace": "Place a hold",
+  "@recordHoldPlace": {
+    "description": "Place a hold"
+  },
+  "recordHoldPlaceBusiness": "Place a hold on all records",
+  "@recordHoldPlaceBusiness": {
+    "description": "Place a hold on all records"
+  },
+  "recordHoldPlaceBusinessSays": "While this hold stands, nothing of any client is disposed of, whatever is due.",
+  "@recordHoldPlaceBusinessSays": {
+    "description": "While this hold stands, nothing of any client is disposed of, whatever is due."
+  },
+  "recordHoldPlaceSays": "This record is not disposed of while the hold stands.",
+  "@recordHoldPlaceSays": {
+    "description": "This record is not disposed of while the hold stands."
+  },
+  "recordHoldPlacedBy": "Placed by {name} on {day}",
+  "@recordHoldPlacedBy": {
+    "description": "Placed by {name} on {day}",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recordHoldPlacedByNobody": "Placed on {day} by somebody whose name is no longer known",
+  "@recordHoldPlacedByNobody": {
+    "description": "Placed on {day} by somebody whose name is no longer known",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recordHoldRecordGone": "There is nothing left to hold: the record was disposed of in the meantime.",
+  "@recordHoldRecordGone": {
+    "description": "There is nothing left to hold: the record was disposed of in the meantime."
+  },
+  "recordHoldRelease": "Release the hold",
+  "@recordHoldRelease": {
+    "description": "Release the hold"
+  },
+  "recordHoldReleaseSays": "The release disposes of nothing. A record that is due and that no hold keeps can then be chosen for disposal.",
+  "@recordHoldReleaseSays": {
+    "description": "The release disposes of nothing. A record that is due and that no hold keeps can then be chosen for disposal."
+  },
+  "recordHoldReleased": "This hold was released already.",
+  "@recordHoldReleased": {
+    "description": "This hold was released already."
+  },
+  "recordHoldWhy": "Why it is kept",
+  "@recordHoldWhy": {
+    "description": "Why it is kept"
+  },
+  "recordHoldWhyGone": "No hold keeps this record any more.",
+  "@recordHoldWhyGone": {
+    "description": "No hold keeps this record any more."
+  },
+  "recordHoldWhyTitle": "What keeps this record",
+  "@recordHoldWhyTitle": {
+    "description": "What keeps this record"
+  },
+  "recordHoldsIntro": "A hold keeps a client record from being disposed of until somebody releases it. Whoever administers the client records sees the holds.",
+  "@recordHoldsIntro": {
+    "description": "A hold keeps a client record from being disposed of until somebody releases it. Whoever administers the client records sees the holds."
+  },
+  "recordHoldsMore": "Show more holds",
+  "@recordHoldsMore": {
+    "description": "Show more holds"
+  },
+  "recordHoldsNone": "No hold is in place.",
+  "@recordHoldsNone": {
+    "description": "No hold is in place."
+  },
+  "recordHoldsOldServer": "Holds and the naming of a policy are not offered here: the server of the business has to be updated first.",
+  "@recordHoldsOldServer": {
+    "description": "Holds and the naming of a policy are not offered here: the server of the business has to be updated first."
+  },
+  "recordHoldsTitle": "Holds in place",
+  "@recordHoldsTitle": {
+    "description": "Holds in place"
+  },
+  "recordPolicyChanged": "Somebody changed this record in the meantime, so no policy was named. The page now shows it as it is.",
+  "@recordPolicyChanged": {
+    "description": "Somebody changed this record in the meantime, so no policy was named. The page now shows it as it is."
+  },
+  "recordPolicyEndAnonymise": "At the end it is made anonymous",
+  "@recordPolicyEndAnonymise": {
+    "description": "At the end it is made anonymous"
+  },
+  "recordPolicyEndArchive": "At the end it is archived",
+  "@recordPolicyEndArchive": {
+    "description": "At the end it is archived"
+  },
+  "recordPolicyEndErase": "At the end it is erased",
+  "@recordPolicyEndErase": {
+    "description": "At the end it is erased"
+  },
+  "recordPolicyErasing": "This record goes with the erased membership of its client: no policy is named for it.",
+  "@recordPolicyErasing": {
+    "description": "This record goes with the erased membership of its client: no policy is named for it."
+  },
+  "recordPolicyMonths": "{months, plural, one{Keeps a record for {months} month} other{Keeps a record for {months} months}}",
+  "@recordPolicyMonths": {
+    "description": "How long a policy keeps a record",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "recordPolicyName": "Name a policy",
+  "@recordPolicyName": {
+    "description": "Name a policy"
+  },
+  "recordPolicyNeeded": "Choose a policy.",
+  "@recordPolicyNeeded": {
+    "description": "Choose a policy."
+  },
+  "recordPolicyNone": "No policy in force keeps records of this kind.",
+  "@recordPolicyNone": {
+    "description": "No policy in force keeps records of this kind."
+  },
+  "recordPolicyNoneOpen": "Open the retention policies",
+  "@recordPolicyNoneOpen": {
+    "description": "Open the retention policies"
+  },
+  "recordPolicyNoneWho": "Whoever may change the settings of the business sets the retention policies.",
+  "@recordPolicyNoneWho": {
+    "description": "Whoever may change the settings of the business sets the retention policies."
+  },
+  "recordPolicyRefused": "This policy no longer keeps records of this kind. Choose another one.",
+  "@recordPolicyRefused": {
+    "description": "This policy no longer keeps records of this kind. Choose another one."
+  },
+  "recordPolicySays": "Naming a policy disposes of nothing. From then on the policy says when the record is due.",
+  "@recordPolicySays": {
+    "description": "Naming a policy disposes of nothing. From then on the policy says when the record is due."
   },
   "recordedPaymentsColMatched": "Matched on",
   "@recordedPaymentsColMatched": {
@@ -61121,6 +61399,203 @@
   "sageTaxCode": "VAT code (T1 / T0 / T9)",
   "@sageTaxCode": {
     "description": "#669 - accounting export formats"
+  },
+  "salesAmendedOrder": "Revision {draft} · draft, not confirmed. Revision {current} is in force.",
+  "@salesAmendedOrder": {
+    "description": "the line of an order being amended: its next revision is a draft, the confirmed one before still holds",
+    "placeholders": {
+      "draft": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAmendedQuote": "Revision {draft} · draft, not sent. The customer has revision {current}.",
+  "@salesAmendedQuote": {
+    "description": "the line of a quote being amended: its next revision is a draft, the customer still holds the one before",
+    "placeholders": {
+      "draft": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnce": "Deliver all and invoice",
+  "@salesAtOnce": {
+    "description": "button and title of the sheet that makes everything still missing of order, delivery and invoice in one go"
+  },
+  "salesAtOnceConfirmMissing": "The order is made, but not confirmed. {why}",
+  "@salesAtOnceConfirmMissing": {
+    "description": "the sheet that makes order, delivery and invoice in one go stopped: the order is a draft; why is the server's reason, a whole sentence",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceDeliveryMissing": "The order is confirmed, the delivery is missing. {why}",
+  "@salesAtOnceDeliveryMissing": {
+    "description": "the sheet that makes order, delivery and invoice in one go stopped: no delivery; why is the server's reason, a whole sentence",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceDifferent": "Something is different",
+  "@salesAtOnceDifferent": {
+    "description": "leaves the sheet of the one press for the single steps beside it"
+  },
+  "salesAtOnceDiffers": "The invoice would come to {now}, not to {said} as said before. The order and the delivery stand, nothing is invoiced yet: check the invoice before you issue it.",
+  "@salesAtOnceDiffers": {
+    "description": "opens the check of the invoice when its total is not the one the one press said",
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "said": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceDone": "Delivered and invoiced.",
+  "@salesAtOnceDone": {
+    "description": "said once order, delivery and invoice stand"
+  },
+  "salesAtOnceInvoiceMissing": "The order and the delivery stand, the invoice is missing. {why}",
+  "@salesAtOnceInvoiceMissing": {
+    "description": "the sheet that makes order, delivery and invoice in one go stopped: no invoice; why is the server's reason, a whole sentence",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceLater": "Goods are wanted on a later day: confirm and deliver the order from its page.",
+  "@salesAtOnceLater": {
+    "description": "the sheet that makes order, delivery and invoice in one go stopped: goods of the order just made are wanted later than today"
+  },
+  "salesAtOnceOfOrder": "Delivery of {lines, plural, one{{lines} line} other{{lines} lines}} today from {place}, invoice {total}",
+  "@salesAtOnceOfOrder": {
+    "description": "what the one press makes of a confirmed order",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceOfQuote": "Order, delivery of {lines, plural, one{{lines} line} other{{lines} lines}} today from {place}, invoice {total}",
+  "@salesAtOnceOfQuote": {
+    "description": "what the one press makes of an accepted quote",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceOrderMissing": "The order was not made. {why}",
+  "@salesAtOnceOrderMissing": {
+    "description": "the sheet that makes order, delivery and invoice in one go stopped: no order; why is the server's reason, a whole sentence",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceWithVat": "{amount} incl. VAT",
+  "@salesAtOnceWithVat": {
+    "description": "an invoice total that holds VAT; the amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "salesGoOnEditing": "Go on editing",
+  "@salesGoOnEditing": {
+    "description": "button: opens the editor on the draft of an amended quote or order"
+  },
+  "salesLinesStillToDeliver": "{left} of {ordered} lines still to deliver",
+  "@salesLinesStillToDeliver": {
+    "description": "the check of an invoice made from a quote or an order, its goods in different units: how many of the lines have not left yet",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "salesNextStepByOthers": "Next step: “{step}”. Someone who may issue invoices can do it.",
+  "@salesNextStepByOthers": {
+    "description": "told on a quote or an order to a person without the right to issue invoices; step is the words of the button, e.g. Create the order",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "salesRevisionInDraft": "Revision {revision} in draft",
+  "@salesRevisionInDraft": {
+    "description": "the state of a quote or an order in its list while its next revision is a draft",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "salesRevisionTotal": "Revision {revision}: {total} incl. VAT",
+  "@salesRevisionTotal": {
+    "description": "the total of the revision the customer has, while the next one is a draft",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesRevisionTotalPlain": "Revision {revision}: {total}",
+  "@salesRevisionTotalPlain": {
+    "description": "the total of the revision the customer has, while the next one is a draft, on a document with no VAT in it",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesStillToDeliver": "{left} of {ordered} still to deliver",
+  "@salesStillToDeliver": {
+    "description": "the check of an invoice made from a quote or an order: how much of its goods has not left yet",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
   },
   "salesTaxWorksheetCsv": "Sales tax worksheet (CSV)",
   "@salesTaxWorksheetCsv": {
@@ -73595,6 +74070,31 @@
   "@stockMappingArticle": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockMappingAt": "{item} at {supplier}",
+  "@stockMappingAt": {
+    "description": "the title of the form of one supplier article: the item and who sells it",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingChangedMeanwhile": "Somebody else has changed this article in the meantime. Nothing was overwritten. The list shows it as it is now.",
+  "@stockMappingChangedMeanwhile": {
+    "description": "said when somebody else changed a supplier article before it was stopped, used again or saved"
+  },
+  "stockMappingDays": "{days, plural, =0{same day} one{{days} day} other{{days} days}}",
+  "@stockMappingDays": {
+    "description": "the days a supplier takes for an article, in the list",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "stockMappingDescription": "Purchase description",
   "@stockMappingDescription": {
     "description": "#4521 supplier item purchasing terms: stockMappingDescription"
@@ -73611,6 +74111,19 @@
   "@stockMappingMultiple": {
     "description": "#4521 supplier item purchasing terms: stockMappingMultiple"
   },
+  "stockMappingNewFor": "New supplier article for {item}",
+  "@stockMappingNewFor": {
+    "description": "the title of the form of a new supplier article before its supplier is chosen",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingNoLongerUsed": "No longer used",
+  "@stockMappingNoLongerUsed": {
+    "description": "the heading over the supplier articles that were stopped"
+  },
   "stockMappingNoVariant": "No variant",
   "@stockMappingNoVariant": {
     "description": "#4169 the stock editors: a label or message"
@@ -73619,13 +74132,51 @@
   "@stockMappingNone": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockMappingPrice": "Net price per purchase unit",
+  "stockMappingNoneInUse": "No supplier article is in use.",
+  "@stockMappingNoneInUse": {
+    "description": "said where every supplier article of an item was stopped"
+  },
+  "stockMappingOtherCurrency": "Other currency",
+  "@stockMappingOtherCurrency": {
+    "description": "the small button under the price of a supplier article that opens the choice of another currency"
+  },
+  "stockMappingPrice": "Price before VAT per {unit}",
   "@stockMappingPrice": {
-    "description": "#4521 supplier item purchasing terms: stockMappingPrice"
+    "description": "the price of a supplier article, before VAT, for one of the unit it is bought in",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "stockMappingPriceCurrency": "Currency of the price",
   "@stockMappingPriceCurrency": {
     "description": "#4521 supplier item purchasing terms: stockMappingPriceCurrency"
+  },
+  "stockMappingPriceOf": "{price} per {unit}",
+  "@stockMappingPriceOf": {
+    "description": "the price of a supplier article in the list, before VAT, for one of the unit it is bought in: €215.00 per piece",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingStop": "Stop using this article",
+  "@stockMappingStop": {
+    "description": "the button under a supplier article that is not to be bought any more"
+  },
+  "stockMappingStopped": "{article} is no longer used. Its price is not proposed any more.",
+  "@stockMappingStopped": {
+    "description": "said after a supplier article was stopped, beside Undo",
+    "placeholders": {
+      "article": {
+        "type": "String"
+      }
+    }
   },
   "stockMappingSupplier": "Supplier of the article",
   "@stockMappingSupplier": {
@@ -73652,12 +74203,25 @@
   "@stockMappingUnitOwnHelp": {
     "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitOwnHelp)"
   },
+  "stockMappingUseAgain": "Use this article again",
+  "@stockMappingUseAgain": {
+    "description": "the button under a stopped supplier article that puts it back in use"
+  },
+  "stockMappingUseUnchanged": "Nothing was changed.",
+  "@stockMappingUseUnchanged": {
+    "description": "what did not happen when a supplier article could not be stopped or used again"
+  },
+  "stockMappingUsedAgain": "{article} is used again.",
+  "@stockMappingUsedAgain": {
+    "description": "said after a stopped supplier article was put back in use",
+    "placeholders": {
+      "article": {
+        "type": "String"
+      }
+    }
+  },
   "stockMappingVariant": "Variant",
   "@stockMappingVariant": {
-    "description": "#4169 the stock editors: a label or message"
-  },
-  "stockMappingsEdit": "Supplier articles",
-  "@stockMappingsEdit": {
     "description": "#4169 the stock editors: a label or message"
   },
   "stockMappingsTitle": "Supplier articles of {item}",
@@ -74378,6 +74942,10 @@
   "stockReasonPointTwice": "This item already has a reorder point at this site.",
   "@stockReasonPointTwice": {
     "description": "#4294 reorder points: a label or a message"
+  },
+  "stockReasonPreferredTwice": "Another supplier article of this item is the preferred one. Stop using that one first.",
+  "@stockReasonPreferredTwice": {
+    "description": "the server refused a supplier article because another one of the item is the preferred one"
   },
   "stockReasonPriceInvalid": "A price is zero or more.",
   "@stockReasonPriceInvalid": {

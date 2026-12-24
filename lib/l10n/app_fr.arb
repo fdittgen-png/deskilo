@@ -12112,6 +12112,9 @@
   "@goodsDeliverSheetTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverToday": "Aujourd’hui",
+  "goodsDeliverTodayFrom": "Aujourd’hui · depuis {place}",
+  "goodsDeliveredTitle": "Livré",
   "goodsDeliveriesTitle": "Livraisons",
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -19396,6 +19399,7 @@
   "orderCancelReason": "Pourquoi est-elle annulée ? (facultatif)",
   "orderCancelledBecause": "Annulée : {reason}",
   "orderConfirm": "Confirmer la commande",
+  "orderConfirmRevision": "Confirmer la révision {revision}",
   "orderContactEmail": "E-mail du contact",
   "orderContactFact": "le contact, qui a un nom et est un contact de ce client ou une personne saisie",
   "orderContactField": "Interlocuteur",
@@ -19411,6 +19415,8 @@
   "orderCurrencyField": "Devise",
   "orderCurrencyHelper": "Tous les prix de la commande sont dans cette devise. Elle est fixée dès que la commande est confirmée.",
   "orderCurrencyLine": "Devise : {currency}",
+  "orderDeliverLeft": "Livrer · reste {left} sur {ordered}",
+  "orderDeliverLinesLeft": "Livrer · reste {left} lignes sur {ordered}",
   "orderDeliveryColumn": "Livraison",
   "orderDeliveryComplete": "Livrée",
   "orderDeliveryPartial": "Livrée en partie",
@@ -19620,6 +19626,13 @@
     }
   },
   "orderStale": "Ce brouillon a changé depuis que vous l'avez ouvert. Ouvrez-le à nouveau pour voir la version actuelle.",
+  "orderStandAllDelivered": "Livré",
+  "orderStandDelivered": "{delivered} sur {ordered} livrés",
+  "orderStandDone": "Terminé",
+  "orderStandLinesDelivered": "{delivered} lignes sur {ordered} livrées",
+  "orderStandNotInvoiced": "non facturé",
+  "orderStandNotInvoicedAlone": "Non facturé",
+  "orderStandToPay": "{number}, {amount} à payer",
   "orderStateRefused": "La commande n'est plus dans un état qui le permet. Ouvrez-la à nouveau.",
   "orderStatusCancelled": "Annulée",
   "orderStatusChangeOpen": "Confirmée · modification en cours",
@@ -22731,6 +22744,7 @@
   "quoteConvertReviewed": "J'ai revu cette facture",
   "quoteConvertWouldBe": "La facture serait de {amount}",
   "quoteDecisionByIssuer": "Enregistré par vous, comme émetteur : {source}, le {date}. C'est votre trace de la réponse, pas la signature du client.",
+  "quoteDecisionNote": "Note : {note}",
   "quoteDiscardDraft": "Supprimer le brouillon",
   "quoteDraftSaved": "Brouillon enregistré.",
   "quoteEditDraft": "Modifier le brouillon",
@@ -22776,6 +22790,7 @@
   "quoteRevisionsTitle": "Révisions",
   "quoteSaveDraft": "Enregistrer le brouillon",
   "quoteSend": "Envoyer",
+  "quoteSendRevision": "Envoyer la révision {revision}",
   "quoteSendSavedBody": "Il part avec ces lignes :",
   "quoteSendSavedTitle": "Envoyer le devis tel qu’enregistré en dernier ?",
   "quoteSentAs": "Envoyé sous la référence {reference}. Cette révision ne change jamais.",
@@ -22967,6 +22982,41 @@
   "recordDisposalWillArchive": "Sera archivé",
   "recordDisposalWillErase": "Sera effacé",
   "recordDisposalWillOther": "Cette version de l’application ne sait pas dire ce qui serait fait. Il ne peut pas être choisi ici.",
+  "recordHoldInPlace": "Cette conservation était déjà imposée. Rien n’a été ajouté.",
+  "recordHoldNotReached": "La réponse n’est pas arrivée. Envoyez de nouveau : cela ne compte qu’une fois.",
+  "recordHoldOnBusiness": "Tous les dossiers clients de l’établissement",
+  "recordHoldOnOther": "Un élément que cette application ne connaît pas encore",
+  "recordHoldPlace": "Imposer la conservation",
+  "recordHoldPlaceBusiness": "Imposer la conservation de tous les dossiers",
+  "recordHoldPlaceBusinessSays": "Tant que cette conservation est imposée, rien d’aucun client n’est éliminé, même ce qui est échu.",
+  "recordHoldPlaceSays": "Ce dossier n’est pas éliminé tant que la conservation est imposée.",
+  "recordHoldPlacedBy": "Posée par {name} le {day}",
+  "recordHoldPlacedByNobody": "Posée le {day} par une personne dont le nom n’est plus connu",
+  "recordHoldRecordGone": "Il n’y a plus rien à garder : le dossier a été éliminé entre-temps.",
+  "recordHoldRelease": "Lever la conservation",
+  "recordHoldReleaseSays": "Lever la conservation n’élimine rien. Un dossier échu que plus rien ne garde peut ensuite être choisi pour l’élimination.",
+  "recordHoldReleased": "Cette conservation a déjà été levée.",
+  "recordHoldWhy": "Pourquoi il est gardé",
+  "recordHoldWhyGone": "Aucune conservation imposée ne garde plus ce dossier.",
+  "recordHoldWhyTitle": "Ce qui garde ce dossier",
+  "recordHoldsIntro": "Une conservation imposée empêche l’élimination d’un dossier client jusqu’à ce que quelqu’un la lève. Qui administre les dossiers clients voit ces conservations.",
+  "recordHoldsMore": "Afficher d’autres conservations",
+  "recordHoldsNone": "Aucune conservation imposée n’est en place.",
+  "recordHoldsOldServer": "Les conservations imposées et le choix d’une politique ne sont pas proposés ici : le serveur de l’établissement doit d’abord être mis à jour.",
+  "recordHoldsTitle": "Conservations imposées",
+  "recordPolicyChanged": "Quelqu’un a modifié ce dossier entre-temps : aucune politique n’a été choisie. La page le montre maintenant tel qu’il est.",
+  "recordPolicyEndAnonymise": "À la fin, il est rendu anonyme",
+  "recordPolicyEndArchive": "À la fin, il est archivé",
+  "recordPolicyEndErase": "À la fin, il est effacé",
+  "recordPolicyErasing": "Ce dossier part avec l’adhésion effacée de son client : aucune politique ne lui est choisie.",
+  "recordPolicyMonths": "{months, plural, one{Garde un dossier {months} mois} other{Garde un dossier {months} mois}}",
+  "recordPolicyName": "Choisir une politique",
+  "recordPolicyNeeded": "Choisissez une politique.",
+  "recordPolicyNone": "Aucune politique en vigueur ne garde les dossiers de ce type.",
+  "recordPolicyNoneOpen": "Ouvrir les politiques de conservation",
+  "recordPolicyNoneWho": "Qui peut modifier les réglages de l’établissement définit les politiques de conservation.",
+  "recordPolicyRefused": "Cette politique ne garde plus les dossiers de ce type. Choisissez-en une autre.",
+  "recordPolicySays": "Choisir une politique n’élimine rien. Dès lors, c’est elle qui dit quand le dossier est échu.",
   "recordedPaymentsColMatched": "Rapproché le",
   "recordedPaymentsEmpty": "Aucun paiement n'a été rapproché d'une facture sur cette période.",
   "recordedPaymentsMore": "Afficher d'autres paiements",
@@ -25879,6 +25929,27 @@
   "@sageTaxCode": {
     "description": "#669 - accounting export formats"
   },
+  "salesAmendedOrder": "Révision {draft} · brouillon, non confirmé. La révision {current} est en vigueur.",
+  "salesAmendedQuote": "Révision {draft} · brouillon, non envoyé. Le client a la révision {current}.",
+  "salesAtOnce": "Tout livrer et facturer",
+  "salesAtOnceConfirmMissing": "La commande est créée, mais pas confirmée. {why}",
+  "salesAtOnceDeliveryMissing": "La commande est confirmée, la livraison manque. {why}",
+  "salesAtOnceDifferent": "Quelque chose est différent",
+  "salesAtOnceDiffers": "La facture s'élèverait à {now}, et non à {said} comme annoncé. La commande et la livraison sont faites, rien n'est encore facturé : vérifiez la facture avant de l'émettre.",
+  "salesAtOnceDone": "Livré et facturé.",
+  "salesAtOnceInvoiceMissing": "La commande et la livraison sont faites, la facture manque. {why}",
+  "salesAtOnceLater": "Des articles sont souhaités pour un jour ultérieur : confirmez et livrez la commande depuis sa page.",
+  "salesAtOnceOfOrder": "Livraison de {lines, plural, one{{lines} ligne} other{{lines} lignes}} aujourd'hui depuis {place}, facture {total}",
+  "salesAtOnceOfQuote": "Commande, livraison de {lines, plural, one{{lines} ligne} other{{lines} lignes}} aujourd'hui depuis {place}, facture {total}",
+  "salesAtOnceOrderMissing": "La commande n'a pas été créée. {why}",
+  "salesAtOnceWithVat": "{amount} TTC",
+  "salesGoOnEditing": "Continuer la modification",
+  "salesLinesStillToDeliver": "{left} lignes sur {ordered} encore à livrer",
+  "salesNextStepByOthers": "Étape suivante : « {step} ». Une personne autorisée à émettre des factures peut le faire.",
+  "salesRevisionInDraft": "Révision {revision} en brouillon",
+  "salesRevisionTotal": "Révision {revision} : {total} TTC",
+  "salesRevisionTotalPlain": "Révision {revision} : {total}",
+  "salesStillToDeliver": "{left} sur {ordered} encore à livrer",
   "salesTaxWorksheetCsv": "Feuille de taxe de vente (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"
@@ -30600,6 +30671,31 @@
   "@stockMappingArticle": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockMappingAt": "{item} chez {supplier}",
+  "@stockMappingAt": {
+    "description": "the title of the form of one supplier article: the item and who sells it",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingChangedMeanwhile": "Quelqu’un d’autre a modifié cet article entre-temps. Rien n’a été écrasé. La liste le montre tel qu’il est maintenant.",
+  "@stockMappingChangedMeanwhile": {
+    "description": "said when somebody else changed a supplier article before it was stopped, used again or saved"
+  },
+  "stockMappingDays": "{days, plural, =0{le jour même} one{{days} jour} other{{days} jours}}",
+  "@stockMappingDays": {
+    "description": "the days a supplier takes for an article, in the list",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "stockMappingDescription": "Description d'achat",
   "@stockMappingDescription": {
     "description": "#4521 supplier item purchasing terms: stockMappingDescription"
@@ -30616,6 +30712,19 @@
   "@stockMappingMultiple": {
     "description": "#4521 supplier item purchasing terms: stockMappingMultiple"
   },
+  "stockMappingNewFor": "Nouvel article fournisseur pour {item}",
+  "@stockMappingNewFor": {
+    "description": "the title of the form of a new supplier article before its supplier is chosen",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingNoLongerUsed": "Plus utilisés",
+  "@stockMappingNoLongerUsed": {
+    "description": "the heading over the supplier articles that were stopped"
+  },
   "stockMappingNoVariant": "Sans variante",
   "@stockMappingNoVariant": {
     "description": "#4169 the stock editors: a label or message"
@@ -30624,13 +30733,51 @@
   "@stockMappingNone": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockMappingPrice": "Prix net par unité d'achat",
+  "stockMappingNoneInUse": "Aucun article fournisseur n’est utilisé.",
+  "@stockMappingNoneInUse": {
+    "description": "said where every supplier article of an item was stopped"
+  },
+  "stockMappingOtherCurrency": "Autre devise",
+  "@stockMappingOtherCurrency": {
+    "description": "the small button under the price of a supplier article that opens the choice of another currency"
+  },
+  "stockMappingPrice": "Prix hors TVA par {unit}",
   "@stockMappingPrice": {
-    "description": "#4521 supplier item purchasing terms: stockMappingPrice"
+    "description": "the price of a supplier article, before VAT, for one of the unit it is bought in",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "stockMappingPriceCurrency": "Devise du prix",
   "@stockMappingPriceCurrency": {
     "description": "#4521 supplier item purchasing terms: stockMappingPriceCurrency"
+  },
+  "stockMappingPriceOf": "{price} par {unit}",
+  "@stockMappingPriceOf": {
+    "description": "the price of a supplier article in the list, before VAT, for one of the unit it is bought in: €215.00 per piece",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingStop": "Ne plus utiliser cet article",
+  "@stockMappingStop": {
+    "description": "the button under a supplier article that is not to be bought any more"
+  },
+  "stockMappingStopped": "{article} n’est plus utilisé. Son prix n’est plus proposé.",
+  "@stockMappingStopped": {
+    "description": "said after a supplier article was stopped, beside Undo",
+    "placeholders": {
+      "article": {
+        "type": "String"
+      }
+    }
   },
   "stockMappingSupplier": "Fournisseur de l’article",
   "@stockMappingSupplier": {
@@ -30657,12 +30804,25 @@
   "@stockMappingUnitOwnHelp": {
     "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitOwnHelp)"
   },
+  "stockMappingUseAgain": "Utiliser de nouveau cet article",
+  "@stockMappingUseAgain": {
+    "description": "the button under a stopped supplier article that puts it back in use"
+  },
+  "stockMappingUseUnchanged": "Rien n’a été modifié.",
+  "@stockMappingUseUnchanged": {
+    "description": "what did not happen when a supplier article could not be stopped or used again"
+  },
+  "stockMappingUsedAgain": "{article} est de nouveau utilisé.",
+  "@stockMappingUsedAgain": {
+    "description": "said after a stopped supplier article was put back in use",
+    "placeholders": {
+      "article": {
+        "type": "String"
+      }
+    }
+  },
   "stockMappingVariant": "Variante",
   "@stockMappingVariant": {
-    "description": "#4169 the stock editors: a label or message"
-  },
-  "stockMappingsEdit": "Articles fournisseur",
-  "@stockMappingsEdit": {
     "description": "#4169 the stock editors: a label or message"
   },
   "stockMappingsTitle": "Articles fournisseur de {item}",
@@ -31152,6 +31312,10 @@
   },
   "stockReasonPointFixed": "L’article, la variante et le site d’un seuil ne se changent pas : créez-en un autre.",
   "stockReasonPointTwice": "Cet article a déjà un seuil sur ce site.",
+  "stockReasonPreferredTwice": "Un autre article fournisseur de cet article est déjà le préféré. Cessez d’abord de l’utiliser.",
+  "@stockReasonPreferredTwice": {
+    "description": "the server refused a supplier article because another one of the item is the preferred one"
+  },
   "stockReasonPriceInvalid": "Un prix est nul ou positif.",
   "@stockReasonPriceInvalid": {
     "description": "#4169 the stock editors: a text under a field the server refused"

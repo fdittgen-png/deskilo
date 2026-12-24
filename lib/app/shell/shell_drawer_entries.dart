@@ -19,6 +19,7 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../l10n/app_localizations.dart';
 import '../desk_members/employees_access.dart';
 import '../master_data/master_data_kinds.dart';
+import '../members_entry.dart';
 import '../route_classes.dart' show placeOf;
 import '../space_rental/rate_card_access.dart';
 import 'shell_attention_entries.dart';
@@ -308,15 +309,10 @@ class DrawerEntries {
   }
 
   List<DrawerEntry> administration() {
+    final members = membersEntry(l10n, features, permissions);
     return <DrawerEntry>[
-      if (may(WorkspacePermission.manageMembers))
-        DrawerEntry(
-          'drawer-members',
-          Icons.group_outlined,
-          l10n.membersTitle,
-          () => go('/members'),
-          route: '/members',
-        ),
+      if (members != null)
+        DrawerEntry('drawer-members', Icons.group_outlined, members.title, () => go(members.route), route: members.route),
       // the employees, for whoever reads or manages the pay
       if (readsPay(features, permissions))
         DrawerEntry('drawer-employees', Icons.work_outline, l10n.featureEmployeesTitle,

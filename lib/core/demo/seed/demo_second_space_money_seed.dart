@@ -15,6 +15,7 @@ import '../../time/calendar_days.dart';
 import '../data/book_profile_repository.dart' show demoTaxReference;
 import '../data/demo_money.dart';
 import '../data/event_repository.dart';
+import 'demo_history_seed.dart' show demoMembershipLine;
 import 'demo_second_space_seed.dart';
 
 /// The month's fee of each member who has one, in cents.
@@ -24,6 +25,9 @@ const _fees = {
   'de-member-mehmet': 9500,
   'member-1': 9500,
 };
+
+/// What a full membership costs a month: a smaller fee is that part of it.
+const _fullFeeCents = 19000;
 
 /// #4492 — ONE price rule, as the first space's (#3601): the fee bands the
 /// members' plan fee and the live statement read are the fees the invoices
@@ -129,7 +133,7 @@ void seedLeipzigMoney(DemoMoney money, DateTime now) {
         entry.key,
         number(month),
         month,
-        [InvoiceLine(label: _period(month), amountCents: entry.value)],
+        [demoMembershipLine(entry.value, percent: entry.value * 100 ~/ _fullFeeCents)],
       );
       money.invoices.add(invoice);
       _charge(money, invoice, 'Mitgliedschaft');
@@ -143,7 +147,7 @@ void seedLeipzigMoney(DemoMoney money, DateTime now) {
     'member-2',
     number(lastMonth),
     DateTime(lastMonth.year, lastMonth.month, 28),
-    [InvoiceLine(label: _period(lastMonth), amountCents: 3000)],
+    [const InvoiceLine(label: 'Halbtage', amountCents: 3000)],
   );
   money.invoices.add(bruno);
   _charge(money, bruno, 'Halbtage');

@@ -61,8 +61,8 @@ void main() {
     final container = await _open(tester, persona: DemoPersona.owner, to: '/reserve');
     final config = container.read(stockConfigCommandsProvider);
     final places = {for (final p in await config.places(demoFirstSpaceId)) p.code: p.id};
-    final done = await container.read(stockReceivingCommandsProvider).putAway(demoFirstSpaceId, 'demo-receipt-3', [
-      PutAwayAllocation(lineNo: 1, quantity: '20', locationId: places['MAIN']!),
+    final done = await container.read(stockReceivingCommandsProvider).putAway(demoFirstSpaceId, 'demo-receipt-4', [
+      PutAwayAllocation(lineNo: 1, quantity: '40', locationId: places['MAIN']!),
     ], 'req-trace');
     final movement = done.allocations.single.movementId;
     container.read(routerProvider).go('/stock/movements/$movement');
@@ -92,12 +92,12 @@ void main() {
       final container = await _open(tester, persona: DemoPersona.owner, to: '/stock', size: size);
       final config = container.read(stockConfigCommandsProvider);
       final places = {for (final p in await config.places(demoFirstSpaceId)) p.code: p.id};
-      final done = await container.read(stockReceivingCommandsProvider).putAway(demoFirstSpaceId, 'demo-receipt-3', [
-        PutAwayAllocation(lineNo: 1, quantity: '20', locationId: places['MAIN']!),
+      final done = await container.read(stockReceivingCommandsProvider).putAway(demoFirstSpaceId, 'demo-receipt-4', [
+        PutAwayAllocation(lineNo: 1, quantity: '40', locationId: places['MAIN']!),
       ], 'req-walk');
       final movement = done.allocations.single.movementId;
       final orders = container.read(purchaseOrderRepositoryProvider) as FakePurchaseOrderRepository;
-      final orderId = orders.receipts.firstWhere((r) => r.id == 'demo-receipt-3').orderId;
+      final orderId = orders.receipts.firstWhere((r) => r.id == 'demo-receipt-4').orderId;
 
       // the order reaches its goods
       container.read(routerProvider).go('/money/purchase-orders/order/$orderId');

@@ -1053,6 +1053,21 @@ Rendre anonyme et effacer sont irréversibles.
 
 Si la réponse n’arrive pas, la page dit qu’elle ne connaît pas le résultat. Demander de nouveau : c’est la même élimination et rien n’est fait deux fois.
 
+**Garder un dossier : la conservation imposée**
+
+Une conservation imposée empêche d’éliminer des dossiers jusqu’à ce que quelqu’un la lève. Elle porte sur un dossier, ou sur tous les dossiers clients de l’établissement. La page liste celles en vigueur sous les dossiers, d’abord celle de tout l’établissement : qui l’a imposée, quand et pourquoi, et pour un dossier son client, son type, son jour et son état. La personne qui administre les dossiers clients les voit, les impose et les lève ; elles ne sont montrées à personne d’autre.
+
+- **Imposer :** touchez **Imposer la conservation** près d’un dossier, ou **Imposer la conservation de tous les dossiers** sous la liste, et écrivez la raison. Celle de tous les dossiers arrête l’élimination pour tous les clients tant qu’elle dure, quoi qu’il soit échu.
+- **Voir pourquoi :** touchez **Pourquoi il est gardé** près d’un dossier concerné.
+- **Lever :** touchez **Lever la conservation** et écrivez la raison. Lever n’élimine rien ; un dossier échu que rien d’autre ne garde peut ensuite être choisi. Si quelqu’un l’a levée avant vous, la page le dit.
+
+**Choisir une politique pour un dossier à revoir**
+
+1. Près du dossier, touchez **Choisir une politique**. Les politiques en vigueur pour ce type de dossier sont affichées, chacune avec ses mois et ce qui se passe à la fin.
+2. Choisissez-en une et confirmez. Ce choix n’élimine rien ; dès lors, la politique dit quand le dossier est échu.
+
+Si quelqu’un a modifié le dossier entre-temps, la page le dit et le montre à nouveau. Si aucune politique ne convient, une personne qui peut modifier les paramètres de l’établissement en définit une sous **Politiques de conservation**.
+
 **Bon à savoir**
 
 - Rien n’est éliminé tout seul. Une élimination commence toujours par une personne sur cette page.

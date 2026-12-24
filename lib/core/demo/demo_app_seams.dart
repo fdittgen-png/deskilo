@@ -6,7 +6,8 @@
 // app (Settings › Devices once listed no board). test/lint/demo_seams_test.dart keeps this list whole.
 import 'package:flutter_riverpod/misc.dart' show Override;
 
-import '../../app/client_record_disposal_wiring.dart' show clientRecordDisposalFromDemo;
+import '../../app/desk_members/demo_client_record_disposal.dart'
+    show clientRecordDisposalFromDemo, clientRecordHoldsFromDemo;
 import '../../app/desk_members/demo_client_records.dart' show clientRecordsFromDemo;
 import '../../app/desk_members/demo_employment.dart' show employmentFromDemo;
 import '../../app/session_wiring.dart' show placeClassSpansFromDemo, planClassInRoomFromApp, sessionRoomPlacesFromApp;
@@ -29,6 +30,7 @@ import '../../app/till_wiring.dart'
         tillPrinterOnFromApp,
         tillSellingPlaceFromApp,
         tillSessionsFromApp;
+import 'seed/demo_practice_seed.dart' show demoPracticeClientName;
 import 'seed/demo_session_facts.dart' show demoStudioDaliaMemberId;
 
 /// The till's policies: its sessions, cash reasons, selling place, passes, board places, drawer settings, receipt
@@ -47,7 +49,9 @@ final List<Override> demoAppSeams = [
   clientRecordsFromDemo,
   // in place of employmentFromApp: the employees in memory, seeded in the reference business
   employmentFromDemo(currency: 'EUR', longEmployed: demoStudioDaliaMemberId),
-  clientRecordDisposalFromDemo, // in place of clientRecordDisposalFromApp: the disposal in memory
+  // in place of clientRecordDisposalFromApp and clientRecordHoldsFromApp: both over the records above
+  clientRecordDisposalFromDemo(demoPracticeClientName),
+  clientRecordHoldsFromDemo(demoPracticeClientName),
   tillSessionsFromApp,
   cashReasonsEditableFromApp,
   tillSellingPlaceFromApp,

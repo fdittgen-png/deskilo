@@ -56,6 +56,28 @@ void main() {
     expect(out, contains('boot status: 10 cases passed'));
   });
 
+  // The scripts that lay out the published web builds, each with the number of
+  // cases it has today: one that no longer runs is seen.
+  for (final (script, cases) in const [
+    ('versioned_build_test.mjs', 7),
+    ('build_layout_test.mjs', 4),
+    ('earlier_builds_test.mjs', 10),
+    ('demo_smoke_test.mjs', 13),
+  ]) {
+    test('the web builds side by side: $script', () {
+      final node = Process.runSync('node', ['--version']);
+      if (node.exitCode != 0) {
+        markTestSkipped('node is not on PATH');
+        return;
+      }
+      final r = Process.runSync('node', ['--test', '--test-reporter=tap', 'tool/web/$script']);
+      final out = '${r.stdout}${r.stderr}'.trim();
+      expect(r.exitCode, 0, reason: out);
+      final passed = RegExp(r'^# pass (\d+)$', multiLine: true).firstMatch(out)?.group(1);
+      expect(int.parse(passed ?? '0'), greaterThanOrEqualTo(cases), reason: out);
+    });
+  }
+
   test('#5447 the browser walk refuses any server but this machine', () {
     final node = Process.runSync('node', ['--version']);
     if (node.exitCode != 0) {
