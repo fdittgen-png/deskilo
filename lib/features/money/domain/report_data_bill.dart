@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/i18n/money_format.dart';
 import '../../../core/time/business_day.dart';
+import '../../events/domain/event_payload_from_json.dart';
 import '../../events/domain/workspace_event.dart';
 import 'bill_sections.dart';
 import 'invoice_balance.dart';
@@ -136,8 +137,7 @@ Map<String, Object?> _row(String label, String amount) => {'label': label, 'amou
 
 /// What a pending [event] is called among the open positions.
 String _openPositionLabel(BillWords words, WorkspaceEvent event) => switch (event.type) {
-      EventType.serviceCharge =>
-        '${event.payload['name'] as String? ?? ''} ×${(event.payload['quantity'] as num?)?.toInt() ?? 0}',
+      EventType.serviceCharge => '${event.servedName} ×${event.servedQuantity}',
       EventType.payment => words.eventPayment,
       EventType.expense => words.eventExpense,
       // All other event kinds carry no billable open position.

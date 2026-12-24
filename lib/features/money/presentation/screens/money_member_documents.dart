@@ -13,12 +13,10 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/print_or_retry.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../events/providers/event_providers.dart';
 import '../../../profile/providers/profile_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/bill_sections.dart';
 import '../../domain/invoice_balance.dart';
-import '../../domain/report_data_bill.dart';
 import '../../domain/report_data_letters.dart';
 import '../../domain/report_facts.dart';
 import '../../domain/report_kind.dart';
@@ -26,7 +24,6 @@ import '../../domain/statement.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/usage_providers.dart';
 import '../../providers/usage_read_providers.dart';
-import '../bill_words.dart';
 import '../invoice_actions.dart' show requireWorkspaceTaxReference;
 import '../invoice_documents.dart';
 import '../report_actions.dart';
@@ -177,8 +174,7 @@ class MoneyMemberDocuments {
     final member = _ref.read(myMemberProvider).value;
     if (workspace == null || member == null) return;
     // #3680 — the bill is printed from reads that answered, or not at all.
-    final ledger = await _ref.read(myLedgerProvider.future);
-    final pendingEvents = await _ref.read(eventsProvider.future);
+    final bill = await readBillFacts(_ref, l10n, statement, memberId: member.id, nowPeriod: nowPeriod);
     // #4892 — once an invoice covers the month, the bill prints what it still owes.
     final settlement = settlementOfPeriod(statement.period, member.id,
         await _ref.read(invoicesProvider.future),
@@ -202,14 +198,7 @@ class MoneyMemberDocuments {
       reportStringsFor(context),
       facts,
       reference: requireWorkspaceTaxReference(_ref),
-      bill: BillFacts(
-        sections: buildBillSections(
-          period: statement.period, memberId: member.id, ledger: ledger,
-          pendingEvents: pendingEvents, nowPeriod: nowPeriod,
-        ),
-        words: billWordsOf(l10n, statement),
-        timezone: workspace.timezone,
-      ),
+      bill: bill,
     );
     final docId = ReportDocument.statement.id;
     final language = l10n.localeName;
