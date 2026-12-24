@@ -19695,6 +19695,26 @@
       }
     }
   },
+  "draftSavedMissing": "Draft saved. Still missing in line {line}: {what}.",
+  "@draftSavedMissing": {
+    "description": "a quote or order draft was saved unfinished",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "draftShowMissing": "Go to the field",
+  "@draftShowMissing": {
+    "description": "button that leads to the first empty field"
+  },
+  "draftTotalOpen": "Total once every line has a price",
+  "@draftTotalOpen": {
+    "description": "in place of the total of an unfinished draft"
+  },
   "dsfinvkAttach": "Attach the TSE provider's export",
   "@dsfinvkAttach": {
     "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
@@ -38252,6 +38272,30 @@
       }
     }
   },
+  "lineAskItem": "Choose an item",
+  "@lineAskItem": {
+    "description": "under an empty item"
+  },
+  "lineAskPrice": "Enter a price",
+  "@lineAskPrice": {
+    "description": "under an empty price"
+  },
+  "lineAskQuantity": "Enter a quantity",
+  "@lineAskQuantity": {
+    "description": "under an empty quantity"
+  },
+  "lineAskText": "Enter a text",
+  "@lineAskText": {
+    "description": "under an empty line text"
+  },
+  "lineAskUnit": "Choose a unit",
+  "@lineAskUnit": {
+    "description": "under an empty unit"
+  },
+  "lineAskVariant": "Choose a variant",
+  "@lineAskVariant": {
+    "description": "under an empty variant"
+  },
   "lineFromQuote": "From {quote}, line {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -40323,22 +40367,6 @@
   "@meAvatarMenu": {
     "description": "The person's avatar in the Me dock and header, which opens the menu with the account, my data and help (#4921)."
   },
-  "meBusinessSeesAdmins": "Its administrators who invoice you or keep its member records: your name, company, address, phone, e-mail, VAT number, legal id and preferred language, which they need to invoice you, and your birthday if you gave it, for those who keep the member records.",
-  "@meBusinessSeesAdmins": {
-    "description": "#3594 what the administrators who invoice or keep the member records see"
-  },
-  "meBusinessSeesAsk": "When you ask to join: your name and photo.",
-  "@meBusinessSeesAsk": {
-    "description": "#3594 what a business sees when the person asks to join"
-  },
-  "meBusinessSeesSpace": "Once you are a member, everyone there: your name and photo. Your WhatsApp number, your status and when you were last seen only as you choose under Who sees me.",
-  "@meBusinessSeesSpace": {
-    "description": "#3594 what the members of a space see"
-  },
-  "meBusinessSeesTitle": "What a business you join can see",
-  "@meBusinessSeesTitle": {
-    "description": "#3594 Me › Privacy: the card that says what a business a person joins can see"
-  },
   "meCalendarAllBusinesses": "All businesses",
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
@@ -40899,6 +40927,156 @@
   "meKeysSwitchDetail": "On this device. Off, only keys with Ctrl (⌘ on a Mac) answer, such as Ctrl+K.",
   "@meKeysSwitchDetail": {
     "description": "#4921 under the single-key switch: it is this device's, and what still answers when off"
+  },
+  "meKnownAhead": "{capacity}, not begun yet",
+  "@meKnownAhead": {
+    "description": "In a row: a capacity that begins later",
+    "placeholders": {
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownAs": "How it knows you",
+  "@meKnownAs": {
+    "description": "Detail heading: the capacities"
+  },
+  "meKnownBegins": "Begins on {since}",
+  "@meKnownBegins": {
+    "description": "A capacity still to begin",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownBilling": "Invoice access",
+  "@meKnownBilling": {
+    "description": "A capacity: reading the invoices made out to one of its customers"
+  },
+  "meKnownElsewhere": "The other installations you connected answer for themselves: what a business there knows of you is not known here.",
+  "@meKnownElsewhere": {
+    "description": "Shown when the person connected other installations"
+  },
+  "meKnownEnded": "Ended on {until}",
+  "@meKnownEnded": {
+    "description": "A capacity that ended, without its first day",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEndedFrom": "From {since}, ended on {until}",
+  "@meKnownEndedFrom": {
+    "description": "A capacity that ended, with both days",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownEndedNoDay": "Ended; the day is not recorded",
+  "@meKnownEndedNoDay": {
+    "description": "A capacity that ended on a day the business did not record"
+  },
+  "meKnownGuest": "Class guest",
+  "@meKnownGuest": {
+    "description": "A capacity: a guest of one of its classes"
+  },
+  "meKnownGuests": "A booking you made as a guest without signing in is not in this list.",
+  "@meKnownGuests": {
+    "description": "What the list leaves out: a booking made without an account"
+  },
+  "meKnownIntro": "Each business of this installation that knows you, in what capacity, and which parts of your profile reach it.",
+  "@meKnownIntro": {
+    "description": "What the list shows"
+  },
+  "meKnownMember": "Member",
+  "@meKnownMember": {
+    "description": "A capacity: a member of the business"
+  },
+  "meKnownNoDay": "The first day is not recorded",
+  "@meKnownNoDay": {
+    "description": "A capacity that holds without a recorded first day"
+  },
+  "meKnownNoParts": "No part of your profile reaches it.",
+  "@meKnownNoParts": {
+    "description": "Detail: nothing of the profile reaches the business"
+  },
+  "meKnownNone": "No business of this installation knows you yet.",
+  "@meKnownNone": {
+    "description": "The list is empty"
+  },
+  "meKnownOther": "Another capacity",
+  "@meKnownOther": {
+    "description": "A capacity of a newer server"
+  },
+  "meKnownOtherPart": "A part this version of the app has no name for",
+  "@meKnownOtherPart": {
+    "description": "Detail: a part of the profile a newer server names"
+  },
+  "meKnownOver": "{capacity}, ended",
+  "@meKnownOver": {
+    "description": "In a row: a capacity that ended",
+    "placeholders": {
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownParts": "What reaches it from your profile",
+  "@meKnownParts": {
+    "description": "Detail heading: the parts of the profile that reach the business"
+  },
+  "meKnownPractitioner": "Practitioner",
+  "@meKnownPractitioner": {
+    "description": "A capacity: somebody who gives sessions there"
+  },
+  "meKnownRequest": "Asked to join",
+  "@meKnownRequest": {
+    "description": "A capacity: a request to join the business"
+  },
+  "meKnownSince": "Since {since}",
+  "@meKnownSince": {
+    "description": "A capacity that holds, with its first day",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownSinceUntil": "Since {since}, until {until}",
+  "@meKnownSinceUntil": {
+    "description": "A capacity that holds, with its first day and the day it ends",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "meKnownTerms": "When you ask to join, a business sees your name and photo. Once you are a member, its administrators who invoice you or keep its member records also see the details they need: company, address, phone, e-mail, VAT number, legal id, preferred language, and your birthday if you gave it.",
+  "@meKnownTerms": {
+    "description": "What a business sees of a request to join, and its administrators of a member"
+  },
+  "meKnownTitle": "Businesses that know me",
+  "@meKnownTitle": {
+    "description": "Me, Who sees me: the title of the list of businesses that know the person"
+  },
+  "meKnownUntil": "Until {until}",
+  "@meKnownUntil": {
+    "description": "A capacity that holds, with the day it ends",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
   },
   "meLeaveAction": "Leave this place",
   "@meLeaveAction": {
@@ -45286,6 +45464,18 @@
   "orderNotAllowedAction": "You may not do this with orders in this business.",
   "@orderNotAllowedAction": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderNotConfirmedMissing": "Not confirmed. Still missing in line {line}: {what}.",
+  "@orderNotConfirmedMissing": {
+    "description": "an unfinished order was not confirmed",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
   },
   "orderOneTimeCustomer": "One-time customer",
   "@orderOneTimeCustomer": {
@@ -53598,6 +53788,18 @@
   "quoteNotChanged": "The quote was not changed.",
   "@quoteNotChanged": {
     "description": "The server refused a change of a quote for a reason the app does not know. Followed by the sentence that the cause is not known."
+  },
+  "quoteNotSentMissing": "Not sent. Still missing in line {line}: {what}.",
+  "@quoteNotSentMissing": {
+    "description": "an unfinished quote was not sent",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
   },
   "quoteOpenOrder": "Open the order",
   "@quoteOpenOrder": {

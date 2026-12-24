@@ -31,6 +31,7 @@ begin
   if v_rev.draft_version is distinct from p_expected_version then
     raise exception 'the draft changed since it was read' using errcode = 'DKQ02';
   end if;
+  perform public.document_lines_complete(p_workspace_id, v_rev.lines);
   if v_o.order_type = 'return' then
     perform public.customer_order_return_check(p_workspace_id, v_o, v_rev.lines);
   end if;

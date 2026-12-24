@@ -1,0 +1,8 @@
+# restates customer_quote_line_clean, send_customer_quote_v1, prepare_quote_conversion_v1 and prepare_order_invoice_v1 from
+# their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry every earlier patch;
+# against them the change is that a part left out of a line is kept as absent, and that sending and converting refuse an
+# unfinished document. pgTAP 717, 853, 893 and 985 run them.
+customer_quote_line_clean@1347
+send_customer_quote_v1@1347
+prepare_quote_conversion_v1@1347
+prepare_order_invoice_v1@1347

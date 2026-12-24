@@ -200,6 +200,20 @@ final demoPractitionerEngagements = <String, List<PractitionerEngagement>>{
   ],
 };
 
+/// The days of each engagement of the member [memberId] as a practitioner of [workspaceId]: one entry without days for a
+/// practitioner whose engagements are not recorded, none for a member who is no practitioner there.
+List<({DateTime? since, DateTime? until})> demoEngagementDays(String workspaceId, String memberId) => [
+  for (final p in demoSessionPractitioners[workspaceId] ?? const <SessionPractitioner>[])
+    if (p.memberId == memberId)
+      ...switch ([
+        for (final e in demoPractitionerEngagements[workspaceId] ?? const <PractitionerEngagement>[])
+          if (e.practitionerId == p.id) (since: e.validFrom, until: e.validUntil),
+      ]) {
+        [] => const [(since: null, until: null)],
+        final days => days,
+      },
+];
+
 /// Studio Brighton's appointments of next Wednesday as the desk leaves them (Emil's 10:00 lesson handed to Dalia), each
 /// given under the engagement its practitioner holds for its service: Dalia's lessons under her contract, Emil's
 /// massage under his. The list of sessions waiting for an engagement starts empty, and fills when an engagement is ended.

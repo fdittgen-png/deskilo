@@ -22482,6 +22482,24 @@ abstract class AppLocalizations {
   /// **'{first} · {second}'**
   String dotPair(String first, String second);
 
+  /// a quote or order draft was saved unfinished
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved. Still missing in line {line}: {what}.'**
+  String draftSavedMissing(String line, String what);
+
+  /// button that leads to the first empty field
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the field'**
+  String get draftShowMissing;
+
+  /// in place of the total of an unfinished draft
+  ///
+  /// In en, this message translates to:
+  /// **'Total once every line has a price'**
+  String get draftTotalOpen;
+
   /// #4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file
   ///
   /// In en, this message translates to:
@@ -44504,6 +44522,42 @@ abstract class AppLocalizations {
   /// **'{line} goes to {address}'**
   String lineAddressLine(String line, String address);
 
+  /// under an empty item
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an item'**
+  String get lineAskItem;
+
+  /// under an empty price
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price'**
+  String get lineAskPrice;
+
+  /// under an empty quantity
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity'**
+  String get lineAskQuantity;
+
+  /// under an empty line text
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a text'**
+  String get lineAskText;
+
+  /// under an empty unit
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a unit'**
+  String get lineAskUnit;
+
+  /// under an empty variant
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a variant'**
+  String get lineAskVariant;
+
   /// #5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now
   ///
   /// In en, this message translates to:
@@ -47156,30 +47210,6 @@ abstract class AppLocalizations {
   /// **'Your account'**
   String get meAvatarMenu;
 
-  /// #3594 what the administrators who invoice or keep the member records see
-  ///
-  /// In en, this message translates to:
-  /// **'Its administrators who invoice you or keep its member records: your name, company, address, phone, e-mail, VAT number, legal id and preferred language, which they need to invoice you, and your birthday if you gave it, for those who keep the member records.'**
-  String get meBusinessSeesAdmins;
-
-  /// #3594 what a business sees when the person asks to join
-  ///
-  /// In en, this message translates to:
-  /// **'When you ask to join: your name and photo.'**
-  String get meBusinessSeesAsk;
-
-  /// #3594 what the members of a space see
-  ///
-  /// In en, this message translates to:
-  /// **'Once you are a member, everyone there: your name and photo. Your WhatsApp number, your status and when you were last seen only as you choose under Who sees me.'**
-  String get meBusinessSeesSpace;
-
-  /// #3594 Me › Privacy: the card that says what a business a person joins can see
-  ///
-  /// In en, this message translates to:
-  /// **'What a business you join can see'**
-  String get meBusinessSeesTitle;
-
   /// #4735 the business filter, nothing chosen
   ///
   /// In en, this message translates to:
@@ -47875,6 +47905,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On this device. Off, only keys with Ctrl (⌘ on a Mac) answer, such as Ctrl+K.'**
   String get meKeysSwitchDetail;
+
+  /// In a row: a capacity that begins later
+  ///
+  /// In en, this message translates to:
+  /// **'{capacity}, not begun yet'**
+  String meKnownAhead(String capacity);
+
+  /// Detail heading: the capacities
+  ///
+  /// In en, this message translates to:
+  /// **'How it knows you'**
+  String get meKnownAs;
+
+  /// A capacity still to begin
+  ///
+  /// In en, this message translates to:
+  /// **'Begins on {since}'**
+  String meKnownBegins(String since);
+
+  /// A capacity: reading the invoices made out to one of its customers
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice access'**
+  String get meKnownBilling;
+
+  /// Shown when the person connected other installations
+  ///
+  /// In en, this message translates to:
+  /// **'The other installations you connected answer for themselves: what a business there knows of you is not known here.'**
+  String get meKnownElsewhere;
+
+  /// A capacity that ended, without its first day
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on {until}'**
+  String meKnownEnded(String until);
+
+  /// A capacity that ended, with both days
+  ///
+  /// In en, this message translates to:
+  /// **'From {since}, ended on {until}'**
+  String meKnownEndedFrom(String since, String until);
+
+  /// A capacity that ended on a day the business did not record
+  ///
+  /// In en, this message translates to:
+  /// **'Ended; the day is not recorded'**
+  String get meKnownEndedNoDay;
+
+  /// A capacity: a guest of one of its classes
+  ///
+  /// In en, this message translates to:
+  /// **'Class guest'**
+  String get meKnownGuest;
+
+  /// What the list leaves out: a booking made without an account
+  ///
+  /// In en, this message translates to:
+  /// **'A booking you made as a guest without signing in is not in this list.'**
+  String get meKnownGuests;
+
+  /// What the list shows
+  ///
+  /// In en, this message translates to:
+  /// **'Each business of this installation that knows you, in what capacity, and which parts of your profile reach it.'**
+  String get meKnownIntro;
+
+  /// A capacity: a member of the business
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get meKnownMember;
+
+  /// A capacity that holds without a recorded first day
+  ///
+  /// In en, this message translates to:
+  /// **'The first day is not recorded'**
+  String get meKnownNoDay;
+
+  /// Detail: nothing of the profile reaches the business
+  ///
+  /// In en, this message translates to:
+  /// **'No part of your profile reaches it.'**
+  String get meKnownNoParts;
+
+  /// The list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No business of this installation knows you yet.'**
+  String get meKnownNone;
+
+  /// A capacity of a newer server
+  ///
+  /// In en, this message translates to:
+  /// **'Another capacity'**
+  String get meKnownOther;
+
+  /// Detail: a part of the profile a newer server names
+  ///
+  /// In en, this message translates to:
+  /// **'A part this version of the app has no name for'**
+  String get meKnownOtherPart;
+
+  /// In a row: a capacity that ended
+  ///
+  /// In en, this message translates to:
+  /// **'{capacity}, ended'**
+  String meKnownOver(String capacity);
+
+  /// Detail heading: the parts of the profile that reach the business
+  ///
+  /// In en, this message translates to:
+  /// **'What reaches it from your profile'**
+  String get meKnownParts;
+
+  /// A capacity: somebody who gives sessions there
+  ///
+  /// In en, this message translates to:
+  /// **'Practitioner'**
+  String get meKnownPractitioner;
+
+  /// A capacity: a request to join the business
+  ///
+  /// In en, this message translates to:
+  /// **'Asked to join'**
+  String get meKnownRequest;
+
+  /// A capacity that holds, with its first day
+  ///
+  /// In en, this message translates to:
+  /// **'Since {since}'**
+  String meKnownSince(String since);
+
+  /// A capacity that holds, with its first day and the day it ends
+  ///
+  /// In en, this message translates to:
+  /// **'Since {since}, until {until}'**
+  String meKnownSinceUntil(String since, String until);
+
+  /// What a business sees of a request to join, and its administrators of a member
+  ///
+  /// In en, this message translates to:
+  /// **'When you ask to join, a business sees your name and photo. Once you are a member, its administrators who invoice you or keep its member records also see the details they need: company, address, phone, e-mail, VAT number, legal id, preferred language, and your birthday if you gave it.'**
+  String get meKnownTerms;
+
+  /// Me, Who sees me: the title of the list of businesses that know the person
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses that know me'**
+  String get meKnownTitle;
+
+  /// A capacity that holds, with the day it ends
+  ///
+  /// In en, this message translates to:
+  /// **'Until {until}'**
+  String meKnownUntil(String until);
 
   /// Menu item and confirm button: leave this space.
   ///
@@ -53095,6 +53281,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You may not do this with orders in this business.'**
   String get orderNotAllowedAction;
+
+  /// an unfinished order was not confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed. Still missing in line {line}: {what}.'**
+  String orderNotConfirmedMissing(String line, String what);
 
   /// the switch of the order editor that replaces the customer picker by the customer's name and address, and the line on an order's page whose customer was made by the order
   ///
@@ -62956,6 +63148,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The quote was not changed.'**
   String get quoteNotChanged;
+
+  /// an unfinished quote was not sent
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. Still missing in line {line}: {what}.'**
+  String quoteNotSentMissing(String line, String what);
 
   /// sales orders: an order made from an accepted quote (#4623 SO2)
   ///

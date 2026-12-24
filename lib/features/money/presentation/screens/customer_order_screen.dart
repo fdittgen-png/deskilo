@@ -48,6 +48,7 @@ import '../orders/order_page_parts.dart';
 import '../orders/order_text.dart';
 import '../quotes/quote_text.dart';
 import '../sent_invoice.dart';
+import '../standalone/line_asks.dart';
 import 'money_view_data.dart';
 
 class CustomerOrderScreen extends ConsumerStatefulWidget {
@@ -66,6 +67,28 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
   bool _busy = false;
   String? _said;
 
+  /// Whether [_said] names a part of a line to be filled in, so that the editor opens at its field from here.
+  bool _asksForPart = false;
+
+  /// What the page says of an order that was not confirmed because [missing] is left out: the first part and its line,
+  /// or the facts themselves where no part of a line is among them.
+  void _sayMissing(List<String> missing) {
+    final l10n = context.l10n;
+    final part = missingSaid(l10n, missing, l10n.orderNotConfirmedMissing);
+    _asksForPart = part != null;
+    _said = part ?? orderRefusalText(l10n, OrderRefusal(OrderRefusalKind.incomplete, missing: missing));
+  }
+
+  /// Confirms [draft] as last saved, or says what it still lacks: the server would refuse it, so nothing is sent.
+  void _confirm(String workspaceId, CustomerOrder order, OrderRevision draft) => draft.missing.isNotEmpty
+      ? setState(() => _sayMissing(draft.missing))
+      : unawaited(
+          _run(
+            workspaceId,
+            (c) => c.confirm(workspaceId, order.id, revision: draft.revision, version: draft.draftVersion),
+          ),
+        );
+
   Future<void> _run(
     String workspaceId,
     Future<CommandOutcome<Object?>> Function(CustomerOrderCommands) act, {
@@ -74,6 +97,7 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     setState(() {
       _busy = true;
       _said = null;
+      _asksForPart = false;
     });
     final saves = SavedTables(ref, const ['customer_orders']);
     final outcome = await act(ref.read(customerOrderCommandProvider));
@@ -94,6 +118,9 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
           orderRefusalText(l10n, refusal, format: appFormatOf(context)),
         _ => l10n.orderUnreached,
       };
+      if (outcome case CommandRefused(refusal: Refusal(cause: OrderRefusal(kind: OrderRefusalKind.incomplete, :final missing)))) {
+        _sayMissing(missing);
+      }
     });
   }
 
@@ -210,14 +237,7 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
       RecordPageAction(
         key: const ValueKey('order-confirm'),
         label: l10n.orderConfirm,
-        onPressed: rests
-            ? null
-            : () => unawaited(
-                _run(
-                  workspaceId,
-                  (c) => c.confirm(workspaceId, order.id, revision: draft.revision, version: draft.draftVersion),
-                ),
-              ),
+        onPressed: rests ? null : () => _confirm(workspaceId, order, draft),
       ),
     ];
   }
@@ -272,7 +292,7 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
             refusal: (error) => error is OrderRefusal ? orderRefusalText(l10n, error) : null,
             retryKey: const ValueKey('order-retry'),
             onRetry: () => ref.invalidate(customerOrderProvider((workspaceId: id, orderId: widget.orderId))),
-            data: (order) => _Content(order: order, workspaceId: id, said: _said),
+            data: (order) => _Content(order: order, workspaceId: id, said: _said, asksForPart: _asksForPart),
           ),
     );
   }
@@ -280,13 +300,16 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
 
 /// The order's sections, each a card: the summary, the lines, the revisions and its history.
 class _Content extends ConsumerWidget {
-  const _Content({required this.order, required this.workspaceId, required this.said});
+  const _Content({required this.order, required this.workspaceId, required this.said, required this.asksForPart});
 
   final CustomerOrder order;
   final String workspaceId;
 
   /// What the last action answered when it was not done.
   final String? said;
+
+  /// Whether [said] names a part of a line, which the editor is then opened at.
+  final bool asksForPart;
 
   /// #4623 SO4 -- the revision the goods are delivered from: the one in force, once the order stands; none for a
   /// return order, on which no goods leave.
@@ -314,6 +337,7 @@ class _Content extends ConsumerWidget {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
+        if (asksForPart) MissingWay(address: Routes.moneyOrderEditMissing(order.id), keyPrefix: 'order'),
         OrderSummaryCard(order: order, customer: names[order.subjectId]),
         // what came in before the invoice, and its assignment once there is one
         OrderAdvanceCard(

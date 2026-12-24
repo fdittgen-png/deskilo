@@ -16,6 +16,7 @@ import 'demo_order_delivery.dart';
 import 'demo_orders_domain.dart';
 import 'fake_customer_order_dates.dart';
 import 'quotes/demo_frozen_line.dart' show demoFrozenVatTotals;
+import 'quotes/demo_quote_rules.dart' show demoLinesMissing;
 
 /// One Demo order: its customer, number, state, kind and revisions.
 class DemoOrderRow {
@@ -127,6 +128,9 @@ class DemoOrderRevision {
   DateTime orderedOn;
   DateTime? requestedOn;
   List<StandaloneLine> lines;
+
+  /// The identities of the lines whose variant was still to be chosen when the draft was last saved.
+  Set<String> variantsOpen = const {};
   String buyerReference = '';
   String notes = '';
   int version = 1;
@@ -278,6 +282,7 @@ CustomerOrder demoOrderView(
         'revision': r.revision,
         'status': r.confirmed ? 'confirmed' : 'draft',
         'draft_version': r.version,
+        'missing': r.confirmed ? const <String>[] : demoLinesMissing(r.lines, variantsOpen: r.variantsOpen),
         'ordered_on': _demoDay(r.orderedOn),
         'requested_on': r.requestedOn == null ? null : _demoDay(r.requestedOn!),
         'buyer_reference': r.buyerReference,

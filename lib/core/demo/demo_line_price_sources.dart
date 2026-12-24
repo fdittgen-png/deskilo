@@ -10,10 +10,40 @@ import '../time/clock.dart';
 import 'data/demo_line_prices.dart';
 import 'data/demo_money.dart';
 import 'data/demo_unit_conversions.dart' show demoUnitPriceCents;
+import 'data/quotes/demo_quotes_domain.dart';
 import 'routing/demo_routing_features.dart';
 
 /// The configured prices of the space whose store is [money], as [ref]'s scope has it open.
-DemoLinePrices demoLinePrices(Ref ref, DemoMoney money) => DemoLinePrices(_OpenSpacePrices(ref, money));
+DemoLinePrices demoLinePrices(Ref ref, DemoMoney money) => _OpenSpaceReader(ref, _OpenSpacePrices(ref, money));
+
+/// The open space's reader: it answers whom the server answers, and knows the variants of the space's stock.
+class _OpenSpaceReader extends DemoLinePrices implements DemoVariantChoices {
+  const _OpenSpaceReader(this._ref, super._sources);
+
+  final Ref _ref;
+
+  /// As the server: where neither quotes nor orders are on, the price is for whoever may issue the invoices, and only
+  /// while invoices are written.
+  @override
+  Future<ConfiguredLinePrice> linePrice(String workspaceId, LinePriceQuestion question) {
+    final keys = _ref.read(enabledFeatureKeysProvider);
+    bool on(String key) => featureOn(keys, key, byDefault: false);
+    // a scope that knows no features refuses nobody by them
+    if (keys != null && !on('salesOrders') && !on('customerQuotes')) {
+      if (!on('standaloneInvoicing')) throw const QuoteRefusal(QuoteRefusalKind.featureOff);
+      if (!_ref.read(myPermissionsProvider).any((p) => p.wireName == 'issueInvoices')) {
+        throw const QuoteRefusal(QuoteRefusalKind.notAllowed);
+      }
+    }
+    return super.linePrice(workspaceId, question);
+  }
+
+  @override
+  Future<List<int?>> variantPrices(String workspaceId, String itemId) async => [
+    for (final v in await _ref.read(stockConfigCommandsProvider).variants(workspaceId, itemId))
+      if (v.active && v.id != null) v.priceCents,
+  ];
+}
 
 class _OpenSpacePrices implements DemoPriceSources {
   const _OpenSpacePrices(this._ref, this._money);

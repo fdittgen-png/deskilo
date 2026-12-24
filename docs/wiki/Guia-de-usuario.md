@@ -2292,19 +2292,23 @@ Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía,
 **Véase también:** [Perfil público](#publicar-un-perfil-público) · [Quién puede ver mis datos](#privacidad-quién-puede-ver-mis-datos)
 
 <!-- anchor: user.privacy.business-sees -->
-### Lo que ve un negocio al que se une
+### Ver qué negocios me conocen
 
 **Público:** Todos
 
-Quiere saber qué sabe de usted un negocio cuando pide unirse y una vez que es miembro.
+Quiere saber qué negocios le conocen, en qué calidad y desde cuándo, y qué partes de su perfil les llegan.
 
 **Pasos**
 
 1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me?tab=me) y baje hasta **Privacidad**.
-2. Toque **Lo que ve un negocio al que se une**.
+2. Vaya a **Negocios que me conocen**. Cada negocio aparece una vez, con lo que usted es para él: **Miembro**, **Solicitud para unirse**, **Profesional**, **Acceso a facturas** o **Invitado en una clase**.
+3. Toque un negocio. **Cómo le conoce** da los días de cada calidad; **Lo que le llega de su perfil**, las partes que puede leer.
 
 **Conviene saber**
 
+- Lo que terminó sigue en la lista, con el día en que terminó. Si el negocio no anotó el día, la lista lo dice.
+- Las partes siguen lo que elija en **Quién me ve**: si cambia algo, la lista cambia también.
+- La lista es de esta instalación. Una reserva que hizo como invitado sin iniciar sesión no está en ella, y las otras instalaciones que conectó responden por sí mismas.
 - Cuando pide unirse, el negocio ve su nombre y su foto. Su dirección de correo no se muestra con la solicitud.
 - Una vez miembro, todos en el espacio ven su nombre y su foto. Su número de WhatsApp, su estado y cuándo estuvo por última vez siguen lo que elija en **Quién me ve**.
 - Los administradores que le facturan o llevan el registro de miembros ven lo que necesitan para facturarle: nombre, empresa, dirección, teléfono, correo, número de IVA, identificador legal e idioma preferido. Su cumpleaños, si lo indicó, solo lo ven quienes llevan el registro de miembros.
@@ -3595,7 +3599,7 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 - Otro cliente u otra fecha de prestación trae el precio que vale para ellos. Un precio que usted escribió se mantiene, igual que el precio de un borrador guardado. Si un precio no se pudo leer, se dice bajo el precio.
 - El tipo de IVA muestra siempre su cifra y su origen: el artículo, el servicio o el tipo habitual de la empresa. Una empresa que no cobra IVA no ve ningún tipo, solo el motivo vigente.
 - La lista **Unidad** contiene las unidades de su empresa y, con ellas, hora, día, semana, mes, año y tarifa fija. Una línea nueva empieza por pieza.
-- El precio acordado con un cliente se lee si la empresa usa presupuestos o pedidos; si no, la línea toma el precio de lista.
+- El precio acordado con un cliente vale también en una factura, aunque la empresa no use ni presupuestos ni pedidos. Si el precio no se puede leer, un precio que usted escribió se queda, y la línea dice **No se pudo leer el precio configurado. Inténtelo de nuevo.**; ningún otro precio ocupa su lugar.
 - El mismo campo de cliente aparece en un presupuesto y en un pedido. Un **Cliente sin nombre** todavía no tiene nombre: elíjalo y se abrirá su ficha para que pueda escribirlo.
 - La factura no tiene mes de facturación: una segunda factura distinta del mismo cliente el mismo mes es una factura propia, y la factura mensual, si la hay, queda intacta.
 - Los importes y el impuesto los calcula siempre el servidor, nunca se toman de la pantalla; el precio está en la moneda del negocio.
@@ -3710,6 +3714,8 @@ Abra **Ventas y cobros** y luego **Presupuestos**. Aquí hace una oferta a un cl
 
 Elija **Nuevo presupuesto**, el cliente, las fechas y añada las líneas. **Guardar borrador** lo conserva; **Enviar** congela esa revisión, toma la siguiente referencia de la serie de presupuestos y calcula los importes según su propia configuración fiscal. Un borrador no muestra importes: existen solo cuando se envía. Un presupuesto enviado nunca cambia: **Modificar** crea otra revisión y **Cancelar el presupuesto** lo retira. Una oferta pasada de fecha se lee como caducada. Un presupuesto no factura, no contabiliza ni cobra nada; facturar uno aceptado viene después.
 
+**Un borrador puede esperar sin terminar.** **Guardar borrador** conserva también un presupuesto a cuyas líneas aún les falta un texto, un artículo, una variante, una cantidad, un precio o una unidad. Nada se rellena por usted: un precio que deja sin indicar queda vacío, no es 0, y un artículo cuyas variantes tienen precios propios no tiene precio hasta que elija la variante. En lugar del total, el presupuesto dice entonces **Total cuando cada línea tenga un precio**. La página nombra la primera línea en la que falta algo y dice qué hacer allí; **Ir al campo** le lleva hasta él. **Enviar** no envía nada mientras falte una parte, ni en el editor ni en la página del presupuesto, donde **Ir al campo** abre el editor en ese campo.
+
 Si el cliente quiere los artículos para un día concreto, indique **Deseado para el**. Ese día vale entonces para cada línea: todas lo muestran, bloqueado, hasta que usted lo borre y dé a las líneas sus propios días. No puede ser anterior a la fecha del presupuesto. Un pedido hecho a partir del presupuesto toma ese día, salvo que ya haya pasado.
 
 **De dónde viene el precio de una línea.** Una línea que vende un artículo o un servicio de su catálogo toma su precio configurado, para el cliente y la fecha del documento, e indica debajo de la línea de dónde viene. Un precio acordado con ese cliente para el artículo va primero (**Precio negociado**). Si no lo hay, es el más bajo entre la promoción del día (**Precio de promoción**), o el **Precio de lista** sin promoción, y el precio de lista menos el porcentaje acordado con el cliente (**Descuento negociado**). El precio de lista, y el porcentaje si lo hay, figuran al lado. Toque el origen del precio para ver el precio aplicado, el precio de lista que sustituye y el primer día del acuerdo con el cliente. Escriba otro precio y la línea muestra **Precio introducido a mano**: se mantiene, también al cambiar la cantidad, hasta que elija **Usar el precio configurado**. Con **Negociaciones de precios** o **Promociones** desactivadas, esa parte no cuenta. Si un precio configurado cambió desde que guardó el borrador, el envío del presupuesto se rechaza con ambos precios: abra el borrador y guárdelo para tomar los nuevos, compruébelos y envíelo.
@@ -3730,6 +3736,8 @@ En un presupuesto enviado, **Compartir el PDF** abre la oferta como documento: u
 Abra **Ventas y cobros** y luego **Pedidos de clientes**. Aquí anota lo que pidió un cliente facturado (por teléfono, por correo o en el mostrador) antes de entregarlo y facturarlo. La función está desactivada hasta que la active en **Funciones**; necesita los clientes facturados.
 
 Elija **Nuevo pedido**, el cliente, **Pedido el** y, si el cliente pidió un día, **Deseado para el**, la **Referencia del cliente** si dio una, y las líneas. **Guardar borrador** lo conserva; **Confirmar el pedido** congela esa revisión, toma el número siguiente de la serie de pedidos (ORD- y el año, para empezar) y calcula los importes según su propia configuración fiscal. Un borrador no muestra importes: solo existen una vez confirmado. Los precios de sus líneas funcionan como en [un presupuesto](#presupuestos), según el cliente del pedido y **Pedido el**, y se comprueban igual al confirmar; una línea que viene de un presupuesto aceptado conserva el precio ofrecido.
+
+Un pedido puede esperar sin terminar igual que un presupuesto: **Guardar borrador** lo conserva, la página nombra lo que falta, **Ir al campo** lleva hasta ello, y **Confirmar el pedido** no confirma nada hasta que cada línea esté completa.
 
 Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra revisión para editar y confirmar, **Descartar el borrador** abandona una revisión que ya no quiere (un pedido nunca confirmado desaparece con ella) y **Cancelar el pedido** retira un pedido confirmado, con el motivo que indique. Un pedido confirmado nunca se borra. Cada línea conserva el precio con el que se confirmó, también al cambiar la cantidad, el día o el texto. Solo una línea nueva, o una cuyo artículo, variante o unidad cambie, toma el precio configurado del día. Para dar a una línea conservada el precio del día, elija **Usar el precio configurado** debajo de su precio.
 

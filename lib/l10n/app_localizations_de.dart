@@ -14927,6 +14927,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String draftSavedMissing(String line, String what) {
+    return 'Entwurf gespeichert. In Position $line fehlt noch etwas: $what.';
+  }
+
+  @override
+  String get draftShowMissing => 'Zum Feld';
+
+  @override
+  String get draftTotalOpen => 'Summe, sobald jede Position einen Preis hat';
+
+  @override
   String get dsfinvkAttach => 'Export des TSE-Anbieters beifügen';
 
   @override
@@ -29127,6 +29138,24 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get lineAskItem => 'Wählen Sie einen Artikel';
+
+  @override
+  String get lineAskPrice => 'Geben Sie einen Preis ein';
+
+  @override
+  String get lineAskQuantity => 'Geben Sie eine Menge ein';
+
+  @override
+  String get lineAskText => 'Geben Sie einen Text ein';
+
+  @override
+  String get lineAskUnit => 'Wählen Sie eine Einheit';
+
+  @override
+  String get lineAskVariant => 'Wählen Sie eine Variante';
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Aus Angebot $quote, Position $line';
   }
@@ -30744,21 +30773,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meAvatarMenu => 'Ihr Konto';
 
   @override
-  String get meBusinessSeesAdmins =>
-      'Seine Administratoren, die Ihnen Rechnungen stellen oder das Mitgliederverzeichnis führen: Ihren Namen, Ihre Firma, Adresse, Telefonnummer, E-Mail, USt-IdNr., rechtliche Kennung und bevorzugte Sprache, die sie zum Abrechnen brauchen, und Ihren Geburtstag, wenn Sie ihn angegeben haben, für die, die das Mitgliederverzeichnis führen.';
-
-  @override
-  String get meBusinessSeesAsk =>
-      'Wenn Sie den Beitritt anfragen: Ihren Namen und Ihr Foto.';
-
-  @override
-  String get meBusinessSeesSpace =>
-      'Als Mitglied alle dort: Ihren Namen und Ihr Foto. Ihre WhatsApp-Nummer, Ihren Status und wann Sie zuletzt da waren nur so, wie Sie es unter Wer mich sieht wählen.';
-
-  @override
-  String get meBusinessSeesTitle => 'Was ein Betrieb sieht, dem Sie beitreten';
-
-  @override
   String get meCalendarAllBusinesses => 'Alle Unternehmen';
 
   @override
@@ -31173,6 +31187,105 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get meKeysSwitchDetail =>
       'Auf diesem Gerät. Aus: Nur Tasten mit Strg (⌘ auf dem Mac) reagieren, etwa Strg+K.';
+
+  @override
+  String meKnownAhead(String capacity) {
+    return '$capacity, noch nicht begonnen';
+  }
+
+  @override
+  String get meKnownAs => 'Woher er Sie kennt';
+
+  @override
+  String meKnownBegins(String since) {
+    return 'Beginnt am $since';
+  }
+
+  @override
+  String get meKnownBilling => 'Zugang zu Rechnungen';
+
+  @override
+  String get meKnownElsewhere =>
+      'Die anderen Installationen, die Sie verbunden haben, antworten für sich selbst: Was ein Betrieb dort über Sie weiß, ist hier nicht bekannt.';
+
+  @override
+  String meKnownEnded(String until) {
+    return 'Beendet am $until';
+  }
+
+  @override
+  String meKnownEndedFrom(String since, String until) {
+    return 'Ab $since, beendet am $until';
+  }
+
+  @override
+  String get meKnownEndedNoDay => 'Beendet; der Tag ist nicht festgehalten';
+
+  @override
+  String get meKnownGuest => 'Gast in einem Kurs';
+
+  @override
+  String get meKnownGuests =>
+      'Eine Buchung, die Sie als Gast ohne Anmeldung gemacht haben, steht nicht in dieser Liste.';
+
+  @override
+  String get meKnownIntro =>
+      'Jeder Betrieb dieser Installation, der Sie kennt, in welcher Eigenschaft, und welche Teile Ihres Profils ihn erreichen.';
+
+  @override
+  String get meKnownMember => 'Mitglied';
+
+  @override
+  String get meKnownNoDay => 'Der erste Tag ist nicht festgehalten';
+
+  @override
+  String get meKnownNoParts => 'Kein Teil Ihres Profils erreicht ihn.';
+
+  @override
+  String get meKnownNone => 'Noch kennt Sie kein Betrieb dieser Installation.';
+
+  @override
+  String get meKnownOther => 'Eine andere Eigenschaft';
+
+  @override
+  String get meKnownOtherPart =>
+      'Ein Teil, für den diese Version der App keinen Namen hat';
+
+  @override
+  String meKnownOver(String capacity) {
+    return '$capacity, beendet';
+  }
+
+  @override
+  String get meKnownParts => 'Was ihn aus Ihrem Profil erreicht';
+
+  @override
+  String get meKnownPractitioner => 'Fachkraft';
+
+  @override
+  String get meKnownRequest => 'Beitritt angefragt';
+
+  @override
+  String meKnownSince(String since) {
+    return 'Seit $since';
+  }
+
+  @override
+  String meKnownSinceUntil(String since, String until) {
+    return 'Seit $since, bis $until';
+  }
+
+  @override
+  String get meKnownTerms =>
+      'Wenn Sie den Beitritt anfragen, sieht ein Betrieb Ihren Namen und Ihr Foto. Sind Sie Mitglied, sehen die Administratoren, die Ihnen Rechnungen stellen oder das Mitgliederverzeichnis führen, auch die Angaben, die sie brauchen: Firma, Adresse, Telefon, E-Mail, USt-IdNr., rechtliche Kennung, bevorzugte Sprache und Ihren Geburtstag, wenn Sie ihn angegeben haben.';
+
+  @override
+  String get meKnownTitle => 'Betriebe, die mich kennen';
+
+  @override
+  String meKnownUntil(String until) {
+    return 'Bis $until';
+  }
 
   @override
   String get meLeaveAction => 'Diesen Ort verlassen';
@@ -34478,6 +34591,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get orderNotAllowedAction =>
       'Sie dürfen das mit Aufträgen in diesem Unternehmen nicht tun.';
+
+  @override
+  String orderNotConfirmedMissing(String line, String what) {
+    return 'Nicht bestätigt. In Position $line fehlt noch etwas: $what.';
+  }
 
   @override
   String get orderOneTimeCustomer => 'Einmalkunde';
@@ -40763,6 +40881,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quoteNotChanged => 'Das Angebot wurde nicht geändert.';
+
+  @override
+  String quoteNotSentMissing(String line, String what) {
+    return 'Nicht gesendet. In Position $line fehlt noch etwas: $what.';
+  }
 
   @override
   String get quoteOpenOrder => 'Auftrag öffnen';

@@ -23,6 +23,10 @@ begin
   if exists (select 1 from public.customer_order_invoicings i where i.order_id = v_o.id) then
     raise exception 'this order was already invoiced' using errcode = 'DKQ03';
   end if;
+  if v_o.status = 'draft' then
+    perform public.document_lines_complete(p_workspace_id, (select r.lines from public.customer_order_revisions r
+                                             where r.order_id = v_o.id and r.status = 'draft'));
+  end if;
   if v_o.status <> 'confirmed' then
     raise exception 'only a confirmed order is invoiced' using errcode = 'DKQ03';
   end if;

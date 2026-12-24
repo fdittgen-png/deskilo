@@ -14947,6 +14947,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String draftSavedMissing(String line, String what) {
+    return 'Brouillon enregistré. Il manque encore à la ligne $line : $what.';
+  }
+
+  @override
+  String get draftShowMissing => 'Aller au champ';
+
+  @override
+  String get draftTotalOpen => 'Total dès que chaque ligne a un prix';
+
+  @override
   String get dsfinvkAttach => 'Joindre l\'export du fournisseur de la TSE';
 
   @override
@@ -29160,6 +29171,24 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get lineAskItem => 'Choisissez un article';
+
+  @override
+  String get lineAskPrice => 'Saisissez un prix';
+
+  @override
+  String get lineAskQuantity => 'Saisissez une quantité';
+
+  @override
+  String get lineAskText => 'Saisissez un texte';
+
+  @override
+  String get lineAskUnit => 'Choisissez une unité';
+
+  @override
+  String get lineAskVariant => 'Choisissez une variante';
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Du devis $quote, ligne $line';
   }
@@ -30785,22 +30814,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meAvatarMenu => 'Votre compte';
 
   @override
-  String get meBusinessSeesAdmins =>
-      'Ses administrateurs qui vous facturent ou tiennent le registre des membres : votre nom, votre société, votre adresse, votre téléphone, votre e-mail, votre numéro de TVA, votre identifiant légal et votre langue préférée, dont ils ont besoin pour vous facturer, et votre date d’anniversaire si vous l’avez indiquée, pour ceux qui tiennent le registre des membres.';
-
-  @override
-  String get meBusinessSeesAsk =>
-      'Quand vous demandez à la rejoindre : votre nom et votre photo.';
-
-  @override
-  String get meBusinessSeesSpace =>
-      'Une fois membre, tout le monde sur place : votre nom et votre photo. Votre numéro WhatsApp, votre statut et votre dernière présence seulement selon vos choix dans Qui me voit.';
-
-  @override
-  String get meBusinessSeesTitle =>
-      'Ce que voit une entreprise que vous rejoignez';
-
-  @override
   String get meCalendarAllBusinesses => 'Toutes les entreprises';
 
   @override
@@ -31215,6 +31228,106 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get meKeysSwitchDetail =>
       'Sur cet appareil. Désactivés, seules les touches avec Ctrl (⌘ sur Mac) répondent, comme Ctrl+K.';
+
+  @override
+  String meKnownAhead(String capacity) {
+    return '$capacity, pas encore commencé';
+  }
+
+  @override
+  String get meKnownAs => 'À quel titre elle vous connaît';
+
+  @override
+  String meKnownBegins(String since) {
+    return 'Commence le $since';
+  }
+
+  @override
+  String get meKnownBilling => 'Accès aux factures';
+
+  @override
+  String get meKnownElsewhere =>
+      'Les autres installations que vous avez connectées répondent pour elles-mêmes : ce qu’une entreprise y sait de vous n’est pas connu ici.';
+
+  @override
+  String meKnownEnded(String until) {
+    return 'Terminé le $until';
+  }
+
+  @override
+  String meKnownEndedFrom(String since, String until) {
+    return 'À partir du $since, terminé le $until';
+  }
+
+  @override
+  String get meKnownEndedNoDay => 'Terminé ; le jour n’est pas enregistré';
+
+  @override
+  String get meKnownGuest => 'Invité d’un cours';
+
+  @override
+  String get meKnownGuests =>
+      'Une réservation faite en tant qu’invité sans vous connecter n’est pas dans cette liste.';
+
+  @override
+  String get meKnownIntro =>
+      'Chaque entreprise de cette installation qui vous connaît, à quel titre, et les parties de votre profil qui lui parviennent.';
+
+  @override
+  String get meKnownMember => 'Membre';
+
+  @override
+  String get meKnownNoDay => 'Le premier jour n’est pas enregistré';
+
+  @override
+  String get meKnownNoParts => 'Aucune partie de votre profil ne lui parvient.';
+
+  @override
+  String get meKnownNone =>
+      'Aucune entreprise de cette installation ne vous connaît encore.';
+
+  @override
+  String get meKnownOther => 'Un autre titre';
+
+  @override
+  String get meKnownOtherPart =>
+      'Une partie que cette version de l’application ne sait pas nommer';
+
+  @override
+  String meKnownOver(String capacity) {
+    return '$capacity, terminé';
+  }
+
+  @override
+  String get meKnownParts => 'Ce qui lui parvient de votre profil';
+
+  @override
+  String get meKnownPractitioner => 'Intervenant';
+
+  @override
+  String get meKnownRequest => 'Demande à rejoindre';
+
+  @override
+  String meKnownSince(String since) {
+    return 'Depuis le $since';
+  }
+
+  @override
+  String meKnownSinceUntil(String since, String until) {
+    return 'Depuis le $since, jusqu’au $until';
+  }
+
+  @override
+  String get meKnownTerms =>
+      'Quand vous demandez à la rejoindre, une entreprise voit votre nom et votre photo. Une fois membre, ses administrateurs qui vous facturent ou tiennent le registre des membres voient aussi les données dont ils ont besoin : société, adresse, téléphone, e-mail, numéro de TVA, identifiant légal, langue préférée, et votre date d’anniversaire si vous l’avez indiquée.';
+
+  @override
+  String get meKnownTitle => 'Entreprises qui me connaissent';
+
+  @override
+  String meKnownUntil(String until) {
+    return 'Jusqu’au $until';
+  }
 
   @override
   String get meLeaveAction => 'Quitter ce lieu';
@@ -34522,6 +34635,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderNotAllowedAction =>
       'Vous ne pouvez pas faire cela avec les commandes de cette entreprise.';
+
+  @override
+  String orderNotConfirmedMissing(String line, String what) {
+    return 'Non confirmée. Il manque encore à la ligne $line : $what.';
+  }
 
   @override
   String get orderOneTimeCustomer => 'Client occasionnel';
@@ -40810,6 +40928,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quoteNotChanged => 'Le devis n\'a pas été modifié.';
+
+  @override
+  String quoteNotSentMissing(String line, String what) {
+    return 'Non envoyé. Il manque encore à la ligne $line : $what.';
+  }
 
   @override
   String get quoteOpenOrder => 'Ouvrir la commande';

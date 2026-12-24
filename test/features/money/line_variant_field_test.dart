@@ -11,7 +11,6 @@ import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/standalone/line_pricing.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart' show invoicingBusinessProvider;
-import 'package:deskilo/features/money/providers/invoice_line_price_provider.dart';
 import 'package:deskilo/features/money/providers/item_variants_provider.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -26,15 +25,19 @@ const _plain = InvoiceGoodsItem(id: 'item-plain', name: 'Plain mug', unit: 'piec
 const _red = LineVariant(id: 'v-red', label: 'Colour: Red', priceCents: 1250);
 const _blue = LineVariant(id: 'v-blue', label: 'Colour: Blue');
 
+/// The server's answer: the red mug has a price of its own, nothing else has one.
+ConfiguredLinePrice _answer(LinePriceQuestion question) => question.variantId == 'v-red'
+    ? const ConfiguredLinePrice(unitPrice: '12.5', price: LinePrice(LinePriceSource.list, listUnitPrice: '12.5'))
+    : const ConfiguredLinePrice(price: LinePrice.none);
+
 Future<BuildContext> _pump(WidgetTester tester, StandaloneLineForm form, {required Size size}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   late BuildContext context;
   VoidCallback rebuild = () {};
-  // the prices of an invoice in a business without quotations and orders: the catalogue's own
   final pricing = LinePricing(
-    read: (question) => ProviderScope.containerOf(context).read(invoiceLinePriceReaderProvider).linePrice('ws', question),
+    read: (question) async => _answer(question),
     document: () => (memberId: null, onDate: null, currency: null, discount: null),
     format: () => appFormatOf(context),
     currency: 'EUR',

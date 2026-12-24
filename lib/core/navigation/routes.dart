@@ -231,9 +231,19 @@ abstract final class Routes {
   static String moneyEngagement(String id) => '/money/engagements/$id';
   static String moneyOrder(String id) => '/money/orders/$id';
   static String moneyOrderEdit(String id) => '/money/orders/$id/edit';
+
+  /// The editor of the order [id], opened at the first part the draft still lacks.
+  static String moneyOrderEditMissing(String id) => '/money/orders/$id/edit?show=missing';
   static String moneyProject(String id) => '/money/projects/$id';
   static String moneyQuote(String id) => '/money/quotes/$id';
   static String moneyQuoteEdit(String id) => '/money/quotes/$id/edit';
+
+  /// The editor of the quote [id], opened at the first part the draft still lacks.
+  static String moneyQuoteEditMissing(String id) => '/money/quotes/$id/edit?show=missing';
+
+  /// Whether [address] asks its editor to open at the first part the draft still lacks.
+  static bool showsMissing(Uri address) => address.query == 'show=missing';
+
   /// #3636 -- the calendar's sessions board on [day].
   static String calendarSessionsOn(DateTime day) => '/calendar?day=${isoDay(day)}&board=sessions';
   static String sessionRosterOf(String sessionId) => '/sessions/roster/$sessionId';

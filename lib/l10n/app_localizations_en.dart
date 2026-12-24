@@ -14779,6 +14779,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String draftSavedMissing(String line, String what) {
+    return 'Draft saved. Still missing in line $line: $what.';
+  }
+
+  @override
+  String get draftShowMissing => 'Go to the field';
+
+  @override
+  String get draftTotalOpen => 'Total once every line has a price';
+
+  @override
   String get dsfinvkAttach => 'Attach the TSE provider\'s export';
 
   @override
@@ -28829,6 +28840,24 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get lineAskItem => 'Choose an item';
+
+  @override
+  String get lineAskPrice => 'Enter a price';
+
+  @override
+  String get lineAskQuantity => 'Enter a quantity';
+
+  @override
+  String get lineAskText => 'Enter a text';
+
+  @override
+  String get lineAskUnit => 'Choose a unit';
+
+  @override
+  String get lineAskVariant => 'Choose a variant';
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'From $quote, line $line';
   }
@@ -30421,20 +30450,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meAvatarMenu => 'Your account';
 
   @override
-  String get meBusinessSeesAdmins =>
-      'Its administrators who invoice you or keep its member records: your name, company, address, phone, e-mail, VAT number, legal id and preferred language, which they need to invoice you, and your birthday if you gave it, for those who keep the member records.';
-
-  @override
-  String get meBusinessSeesAsk => 'When you ask to join: your name and photo.';
-
-  @override
-  String get meBusinessSeesSpace =>
-      'Once you are a member, everyone there: your name and photo. Your WhatsApp number, your status and when you were last seen only as you choose under Who sees me.';
-
-  @override
-  String get meBusinessSeesTitle => 'What a business you join can see';
-
-  @override
   String get meCalendarAllBusinesses => 'All businesses';
 
   @override
@@ -30846,6 +30861,105 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get meKeysSwitchDetail =>
       'On this device. Off, only keys with Ctrl (⌘ on a Mac) answer, such as Ctrl+K.';
+
+  @override
+  String meKnownAhead(String capacity) {
+    return '$capacity, not begun yet';
+  }
+
+  @override
+  String get meKnownAs => 'How it knows you';
+
+  @override
+  String meKnownBegins(String since) {
+    return 'Begins on $since';
+  }
+
+  @override
+  String get meKnownBilling => 'Invoice access';
+
+  @override
+  String get meKnownElsewhere =>
+      'The other installations you connected answer for themselves: what a business there knows of you is not known here.';
+
+  @override
+  String meKnownEnded(String until) {
+    return 'Ended on $until';
+  }
+
+  @override
+  String meKnownEndedFrom(String since, String until) {
+    return 'From $since, ended on $until';
+  }
+
+  @override
+  String get meKnownEndedNoDay => 'Ended; the day is not recorded';
+
+  @override
+  String get meKnownGuest => 'Class guest';
+
+  @override
+  String get meKnownGuests =>
+      'A booking you made as a guest without signing in is not in this list.';
+
+  @override
+  String get meKnownIntro =>
+      'Each business of this installation that knows you, in what capacity, and which parts of your profile reach it.';
+
+  @override
+  String get meKnownMember => 'Member';
+
+  @override
+  String get meKnownNoDay => 'The first day is not recorded';
+
+  @override
+  String get meKnownNoParts => 'No part of your profile reaches it.';
+
+  @override
+  String get meKnownNone => 'No business of this installation knows you yet.';
+
+  @override
+  String get meKnownOther => 'Another capacity';
+
+  @override
+  String get meKnownOtherPart =>
+      'A part this version of the app has no name for';
+
+  @override
+  String meKnownOver(String capacity) {
+    return '$capacity, ended';
+  }
+
+  @override
+  String get meKnownParts => 'What reaches it from your profile';
+
+  @override
+  String get meKnownPractitioner => 'Practitioner';
+
+  @override
+  String get meKnownRequest => 'Asked to join';
+
+  @override
+  String meKnownSince(String since) {
+    return 'Since $since';
+  }
+
+  @override
+  String meKnownSinceUntil(String since, String until) {
+    return 'Since $since, until $until';
+  }
+
+  @override
+  String get meKnownTerms =>
+      'When you ask to join, a business sees your name and photo. Once you are a member, its administrators who invoice you or keep its member records also see the details they need: company, address, phone, e-mail, VAT number, legal id, preferred language, and your birthday if you gave it.';
+
+  @override
+  String get meKnownTitle => 'Businesses that know me';
+
+  @override
+  String meKnownUntil(String until) {
+    return 'Until $until';
+  }
 
   @override
   String get meLeaveAction => 'Leave this place';
@@ -34130,6 +34244,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get orderNotAllowedAction =>
       'You may not do this with orders in this business.';
+
+  @override
+  String orderNotConfirmedMissing(String line, String what) {
+    return 'Not confirmed. Still missing in line $line: $what.';
+  }
 
   @override
   String get orderOneTimeCustomer => 'One-time customer';
@@ -40351,6 +40470,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quoteNotChanged => 'The quote was not changed.';
+
+  @override
+  String quoteNotSentMissing(String line, String what) {
+    return 'Not sent. Still missing in line $line: $what.';
+  }
 
   @override
   String get quoteOpenOrder => 'Open the order';
