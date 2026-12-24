@@ -66,7 +66,13 @@ class _DemoFeeBills implements FeeBills {
         supplierId: supplierId,
         originalDate: from,
         currency: currency,
-        lines: [PurchaseLineDraft(grossCents: grossMinor, description: 'Fees of the month', recognitionKind: PurchasePurpose.operating.wire)],
+        lines: [
+          PurchaseLineDraft(
+            grossCents: grossMinor,
+            description: 'Fees of the month',
+            recognitionKind: PurchasePurpose.operating.wire,
+          ),
+        ],
       ),
     );
     await purchases.submitBill(workspaceId, id, _bill(id)!.revision, '$request-submit');
