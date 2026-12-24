@@ -17814,7 +17814,7 @@
   "meNextNothingWeek": "Nada reservado esta semana.",
   "meNoSpaceBody": "Busque uno cerca de usted, únase con un código de invitación o cree el suyo.",
   "meNoSpaceTitle": "Aún no tiene ningún lugar",
-  "meOpenInvoices": "{count, plural, =0{Ninguna factura pendiente.} =1{1 factura pendiente.} other{{count} facturas pendientes.}}",
+  "meOpenInvoices": "{count, plural, =0{Ninguna factura pendiente.} one{1 factura pendiente.} other{{count} facturas pendientes.}}",
   "@meOpenInvoices": {
     "description": "Before an act: the invoices still owed at the business",
     "placeholders": {
@@ -17827,7 +17827,7 @@
   "@meOpenInvoicesUnknown": {
     "description": "Before an act: the invoices could not be read"
   },
-  "meOpenPlaces": "{count, plural, =0{Ningún lugar reservado hasta el {date}.} =1{1 lugar reservado hasta el {date}.} other{{count} lugares reservados hasta el {date}.}}",
+  "meOpenPlaces": "{count, plural, =0{Ningún lugar reservado hasta el {date}.} one{1 lugar reservado hasta el {date}.} other{{count} lugares reservados hasta el {date}.}}",
   "@meOpenPlaces": {
     "description": "Before an act: the booked places still to come at the business, up to a day",
     "placeholders": {
@@ -17839,7 +17839,7 @@
       }
     }
   },
-  "meOpenPlacesMore": "Al menos {count} lugares reservados hasta el {date}.",
+  "meOpenPlacesMore": "{count, plural, one{Al menos 1 lugar reservado hasta el {date}.} other{Al menos {count} lugares reservados hasta el {date}.}}",
   "@meOpenPlacesMore": {
     "description": "Before an act: the business holds more bookings than were read",
     "placeholders": {

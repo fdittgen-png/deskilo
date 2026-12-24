@@ -41464,7 +41464,7 @@
   "@meNoSpaceTitle": {
     "description": "Empty state title on the Me home when the person has no space."
   },
-  "meOpenInvoices": "{count, plural, =0{No open invoice.} =1{1 open invoice.} other{{count} open invoices.}}",
+  "meOpenInvoices": "{count, plural, =0{No open invoice.} one{1 open invoice.} other{{count} open invoices.}}",
   "@meOpenInvoices": {
     "description": "Before an act: the invoices still owed at the business",
     "placeholders": {
@@ -41477,7 +41477,7 @@
   "@meOpenInvoicesUnknown": {
     "description": "Before an act: the invoices could not be read"
   },
-  "meOpenPlaces": "{count, plural, =0{No booked place until {date}.} =1{1 booked place until {date}.} other{{count} booked places until {date}.}}",
+  "meOpenPlaces": "{count, plural, =0{No booked place until {date}.} one{1 booked place until {date}.} other{{count} booked places until {date}.}}",
   "@meOpenPlaces": {
     "description": "Before an act: the booked places still to come at the business, up to a day",
     "placeholders": {
@@ -41489,7 +41489,7 @@
       }
     }
   },
-  "meOpenPlacesMore": "At least {count} booked places until {date}.",
+  "meOpenPlacesMore": "{count, plural, one{At least 1 booked place until {date}.} other{At least {count} booked places until {date}.}}",
   "@meOpenPlacesMore": {
     "description": "Before an act: the business holds more bookings than were read",
     "placeholders": {

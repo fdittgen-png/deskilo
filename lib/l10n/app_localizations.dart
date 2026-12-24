@@ -48509,7 +48509,7 @@ abstract class AppLocalizations {
   /// Before an act: the invoices still owed at the business
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No open invoice.} =1{1 open invoice.} other{{count} open invoices.}}'**
+  /// **'{count, plural, =0{No open invoice.} one{1 open invoice.} other{{count} open invoices.}}'**
   String meOpenInvoices(int count);
 
   /// Before an act: the invoices could not be read
@@ -48521,13 +48521,13 @@ abstract class AppLocalizations {
   /// Before an act: the booked places still to come at the business, up to a day
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No booked place until {date}.} =1{1 booked place until {date}.} other{{count} booked places until {date}.}}'**
+  /// **'{count, plural, =0{No booked place until {date}.} one{1 booked place until {date}.} other{{count} booked places until {date}.}}'**
   String meOpenPlaces(int count, String date);
 
   /// Before an act: the business holds more bookings than were read
   ///
   /// In en, this message translates to:
-  /// **'At least {count} booked places until {date}.'**
+  /// **'{count, plural, one{At least 1 booked place until {date}.} other{At least {count} booked places until {date}.}}'**
   String meOpenPlacesMore(int count, String date);
 
   /// Before an act: the bookings could not be read

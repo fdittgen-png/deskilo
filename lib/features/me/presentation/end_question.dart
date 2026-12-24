@@ -25,13 +25,15 @@ Future<bool> askToEnd(
 }) async =>
     await showAppDialog<bool>(
       context: context,
-      builder: (_) => _EndQuestion(id: id, businessId: businessId, title: title, body: body, action: action),
+      builder: (_) => EndQuestion(id: id, businessId: businessId, title: title, body: body, action: action),
     ) ??
     false;
 
 /// The dialog of [askToEnd].
-class _EndQuestion extends ConsumerWidget {
-  const _EndQuestion({
+@visibleForTesting
+class EndQuestion extends ConsumerWidget {
+  const EndQuestion({
+    super.key,
     required this.id,
     required this.businessId,
     required this.title,
@@ -48,6 +50,7 @@ class _EndQuestion extends ConsumerWidget {
     final l10n = context.l10n;
     final open = switch (ref.watch(openAtBusinessProvider(businessId))) {
       AsyncData(:final value) => value,
+      // #4414 kept: the question says that what is open is not known, and can still be answered
       AsyncError() => OpenAtBusiness.unknown,
       _ => null,
     };

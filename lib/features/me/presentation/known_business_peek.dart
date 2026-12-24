@@ -13,6 +13,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/scoped_messenger.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/business_capacities.dart';
@@ -35,7 +36,7 @@ class KnownBusinessPeek extends StatelessWidget {
   /// Draws the name over the body. The peek has a messenger of its own: what an act answers is said in the peek, where
   /// the page's own notice would lie under it.
   @override
-  Widget build(BuildContext context) => ScaffoldMessenger(
+  Widget build(BuildContext context) => ScopedMessenger(
     child: Scaffold(
       key: const ValueKey('known-business-peek'),
       backgroundColor: MeTokens.of(context).surface,
@@ -229,9 +230,7 @@ class _LeaveAct extends ConsumerWidget {
       key: const ValueKey('known-business-leave'),
       onPressed: current
           ? () => unawaited(
-              confirmLeaveSpace(
-                context,
-                ref,
+              EndingActs(ref).leave(context,
                 id: business.workspaceId,
                 name: business.name ?? l10n.meRefUnnamed,
                 isOwner: false,
@@ -277,7 +276,7 @@ class _EndBillingAct extends ConsumerWidget {
     return TextButton(
       key: ValueKey('known-business-end-billing-$index'),
       onPressed: current && refs.isCurrent && grant != null
-          ? () => unawaited(confirmEndBillingAccess(context, ref, business: business, grant: grant))
+          ? () => unawaited(EndingActs(ref).endBilling(context, business: business, grant: grant))
           : null,
       child: Text(context.l10n.meEndBillingAction),
     );
@@ -327,9 +326,7 @@ class _ChosenFor extends ConsumerWidget {
               key: ValueKey('known-business-take-out-${field.wire}'),
               onPressed: read.isCurrent
                   ? () => unawaited(
-                      confirmTakeOut(
-                        context,
-                        ref,
+                      EndingActs(ref).takeOut(context,
                         business: business,
                         networkId: place,
                         field: field,

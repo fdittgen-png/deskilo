@@ -31567,7 +31567,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String meOpenPlacesMore(int count, String date) {
-    return 'Almeno $count posti prenotati fino al $date.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Almeno $count posti prenotati fino al $date.',
+      one: 'Almeno 1 posto prenotato fino al $date.',
+    );
+    return '$_temp0';
   }
 
   @override

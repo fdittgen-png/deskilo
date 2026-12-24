@@ -247,9 +247,7 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
               id: space.id,
               label: _leaveLabel(l10n, space, member, group.length),
               enabled: !(member?.isOwner ?? false),
-              onLeave: () => confirmLeaveSpace(
-                context,
-                ref,
+              onLeave: () => EndingActs(ref).leave(context,
                 id: space.id,
                 name: space.name,
                 isOwner: member?.isOwner ?? false,

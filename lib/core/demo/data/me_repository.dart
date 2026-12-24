@@ -13,7 +13,6 @@ import 'package:deskilo/features/me/domain/linked_me_repository.dart';
 import 'package:deskilo/features/me/domain/me_repository.dart';
 import 'package:deskilo/features/me/domain/my_spaces.dart';
 import 'package:deskilo/features/me/domain/personal_export.dart';
-import 'package:deskilo/features/me/domain/personal_workspace_refs.dart';
 import 'package:deskilo/features/me/domain/public_person.dart';
 import 'package:deskilo/features/me/domain/visibility.dart';
 import 'package:deskilo/features/me/domain/visibility_write.dart';

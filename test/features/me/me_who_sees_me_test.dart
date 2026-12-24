@@ -4,6 +4,7 @@
 // viewer of the card sees what the server would show them; a change made meanwhile on another device shows the
 // existing conflict notice and writes nothing. At 390 and 1440, light and dark, text at 1.0 and 1.3. Every fake is set
 // here.
+import 'package:deskilo/app/me_money_wiring.dart';
 import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:deskilo/core/backend/connected_installations.dart';
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
@@ -11,6 +12,7 @@ import 'package:deskilo/core/demo/data/fake_billing_access.dart';
 import 'package:deskilo/features/me/domain/business_capacities.dart';
 import 'package:deskilo/features/me/domain/personal_workspace_refs.dart';
 import 'package:deskilo/features/me/domain/visibility.dart';
+import 'package:deskilo/features/me/presentation/end_question.dart' show EndQuestion;
 import 'package:deskilo/features/me/providers/me_providers.dart' show myReservationsSourcesFromMe;
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
@@ -249,6 +251,7 @@ class _Atelier {
         myReservationsSourcesFromMe,
         myReservationsRepositoryProvider.overrideWithValue(booked),
         personalBillingAccessRepositoryProvider.overrideWithValue(grants),
+        ...meMoneyFromApp,
       ],
     );
     await _open(tester, 'ws-1');
@@ -670,6 +673,7 @@ void main() {
     atelier.activity.unavailable = true;
     await atelier.open(tester, _phone);
     await _act(tester, 'known-business-leave');
+    expect(find.byType(EndQuestion), findsOneWidget);
     expect(find.text('Whether you have booked places there is not known.'), findsOneWidget);
     expect(find.text('Whether invoices are open there is not known.'), findsOneWidget);
     expect(find.textContaining('No booked place'), findsNothing);

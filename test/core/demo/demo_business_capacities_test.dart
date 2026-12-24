@@ -7,13 +7,12 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
-import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/me/domain/business_capacities.dart';
 import 'package:deskilo/features/me/domain/visibility.dart';
 import 'package:deskilo/features/me/providers/business_capacities_provider.dart';
+import 'package:deskilo/features/me/providers/me_money_ports.dart';
 import 'package:deskilo/features/me/providers/me_providers.dart';
-import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -84,8 +83,9 @@ void main() {
 
     final refs = await container.refresh(personalWorkspaceRefsProvider.future);
     final grant = refs.billingSources.singleWhere((g) => g.workspaceId == home);
-    final ended = await container.read(personalBillingAccessCommandProvider).revoke(grant.grantId);
-    expect(ended, isA<CommandDone<void>>());
+    // the invoices of the business are read, not "not known"
+    expect(await container.read(openInvoicesAtProvider)(home), isNonNegative);
+    expect(await container.read(endBillingAccessProvider)(grant.grantId), isTrue);
     expect(_of(await read(), 'Atelier du Marché'), ['member holds', 'billing ended']);
     expect(_of(await read(), 'Kessler Conseil'), ['billing holds']);
 
