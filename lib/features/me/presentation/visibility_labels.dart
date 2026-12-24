@@ -18,6 +18,7 @@ String visibilityFieldLabel(AppLocalizations l10n, VisibilityField field) =>
         l10n.visibilityPresence,
       VisibilityField.reachability =>
         l10n.visibilityReachability,
+      VisibilityField.busyTimes => l10n.visibilityBusyTimes,
     };
 
 IconData visibilityFieldIcon(VisibilityField field) => switch (field) {
@@ -26,6 +27,7 @@ IconData visibilityFieldIcon(VisibilityField field) => switch (field) {
       VisibilityField.contactChannels => Icons.contact_phone_outlined,
       VisibilityField.presence => Icons.location_on_outlined,
       VisibilityField.reachability => Icons.forum_outlined,
+      VisibilityField.busyTimes => Icons.event_busy_outlined,
     };
 
 String audienceLabel(AppLocalizations l10n, VisibilityAudience audience) =>

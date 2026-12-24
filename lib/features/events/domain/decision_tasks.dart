@@ -119,6 +119,7 @@ const List<ActionSpec> eventActionSpecs = [
       EventOutcomes.decided,
       EventOutcomes.notConfirmed,
     },
+    replacesPress: true,
   ),
   ActionSpec(
     EventActions.saveValidationRule,

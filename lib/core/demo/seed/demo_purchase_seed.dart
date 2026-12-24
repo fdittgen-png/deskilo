@@ -8,6 +8,8 @@
 //
 // #4718 -- the seeding is split by what it seeds: the suppliers, the e-invoice inbox, the bills and the claims live
 // in purchasing/, the documents' pure shapes beside them; this file wires them into one purchase side.
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
+
 import '../data/demo_money.dart';
 import '../data/einvoice_inbox_repository.dart';
 import '../data/floor_plan_repository.dart';
@@ -33,7 +35,9 @@ class DemoPurchasing {
     required this.purchases,
   }) {
     inbox.evidenceOf = (id) => purchases.inboxEvidence[id];
-    purchases.supplierCountry = (id) => suppliers.suppliers.where((s) => s.id == id).firstOrNull?.countryCode;
+    Supplier? byId(String id) => suppliers.suppliers.where((s) => s.id == id).firstOrNull;
+    purchases.supplierCountry = (id) => byId(id)?.countryCode;
+    purchases.supplierName = (id) => byId(id)?.name;
   }
 
   final FakeSupplierRepository suppliers;

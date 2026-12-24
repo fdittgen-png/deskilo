@@ -39,8 +39,10 @@ Set<String> successOutcomes(
 /// The place in [steps] of the tap that started the command at [at]: the
 /// last one before it on its page. Between them stand only what the tap
 /// brought about, a field that was left or another command. Null when the
-/// person did something else, or tapped nothing, just before.
+/// person did something else, or tapped nothing, just before, and when the
+/// command stands in the recording in place of its tap.
 int? _buttonOf(List<RecordedStep> steps, int at, ActionRegistry registry) {
+  if (registry.action(steps[at].action)?.replacesPress ?? false) return null;
   for (var i = at - 1; i >= 0; i--) {
     final step = steps[i];
     if (step.kind == StepKind.observation || step.isAttempt) continue;
@@ -97,10 +99,15 @@ Set<int> _repeatedLater(List<RecordedStep> steps, ActionRegistry registry) {
   return gone;
 }
 
-/// The control that started the command at [at] in [steps], by its name.
+/// The control that started the command at [at] in [steps], by its name. Null
+/// also when the person typed after the last tap: then a key sent the command.
 String? _anchorOf(List<RecordedStep> steps, int at, ActionRegistry registry) {
   final button = _buttonOf(steps, at, registry);
-  final target = button == null ? null : steps[button].target;
+  if (button == null) return null;
+  bool isTyping(RecordedStep s) =>
+      registry.action(s.action)?.generic == GenericAction.commitField;
+  if (steps.getRange(button + 1, at).any(isTyping)) return null;
+  final target = steps[button].target;
   return registry.namesControl(target) ? target : null;
 }
 

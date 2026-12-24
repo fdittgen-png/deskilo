@@ -207,6 +207,10 @@
       }
     }
   },
+  "meLeaveTeacher": "Si da clases allí, su ficha de docente se queda en el negocio y deja de estar vinculada a usted.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
   "meEndBillingBody": "Ya no lee estas facturas aquí. El negocio las conserva y puede volver a invitarle.",
   "@meEndBillingBody": {
     "description": "What ending an access to invoices does"
@@ -277,6 +281,8 @@
   "@meKnownOnTheWay": {
     "description": "A request to a business of another installation has no answer yet"
   },
+  "visibilityBusyTimes": "Mis horas ocupadas",
+  "visibilityBusyTimesNote": "Para un negocio en el que usted enseña: cuándo está ocupado en otro negocio de este servidor. Conoce el inicio y el fin, nada más, y planifica en torno a ellos. A un negocio de otro servidor se le responde «no se sabe», nunca «libre».",
   "meAudienceAlways": "Los negocios a los que pertenece siempre ven su nombre y su foto. Esta elección es para todos los demás.",
   "@meAudienceAlways": {
     "description": "Who sees me, at Name and photo: whom the choice does not concern"

@@ -17847,6 +17847,10 @@
       }
     }
   },
+  "meLeaveTeacher": "Se insegna lì, la sua scheda di insegnante resta presso l’attività e non è più collegata a lei.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
   "meLeaveTitle": "Lasciare {name}?",
   "meLinkedOpen": "Apri su {host}",
   "meLinkedOpenBody": "Questo posto si trova su {host}. Si apre qui, tramite la connessione propria di quel server; nulla viene cambiato e il suo server non viene usato.",
@@ -26681,6 +26685,9 @@
   "sessionPlannerRoomBooked": "Sala prenotata",
   "sessionPlannerSessionTitle": "{service} il {date}",
   "sessionPlannerTitle": "Pianificazione settimanale",
+  "sessionPlannerTravelGoOn": "Continuare con questo motivo",
+  "sessionPlannerTravelShort": "Il tempo per arrivare è inferiore ai minuti impostati per questa persona. Continui con un motivo oppure modifichi la lezione.",
+  "sessionPlannerTravelTitle": "Poco tempo per arrivare",
   "sessionPractitionerAdd": "Aggiungi un professionista",
   "sessionPractitionerEdit": "Modifica il professionista",
   "sessionPractitionerMemberTaken": "Questo membro è già un professionista dello studio.",
@@ -26692,6 +26699,9 @@
   "sessionPractitionerPublicLinesHint": "Mostrate sulla pagina pubblica solo con il loro consenso.",
   "sessionPractitionerServiceCount": "{count, plural, =0{Nessun servizio} one{{count} servizio} other{{count} servizi}}",
   "sessionPractitionerServices": "Servizi offerti",
+  "sessionPractitionerTravel": "Minuti necessari tra due luoghi",
+  "sessionPractitionerTravelHint": "Se una lezione lascia meno tempo per arrivare da un altro luogo, alla pianificazione si chiede un motivo. Con 0 non si chiede nulla.",
+  "sessionPractitionerTravelRange": "Inserisca da 0 a {max} minuti.",
   "sessionPractitionersEmpty": "Ancora nessun professionista.",
   "sessionPractitionersSubtitle": "Chi tiene le sessioni e quali servizi offre ciascuno.",
   "sessionPractitionersTitle": "Professionisti",
@@ -36076,6 +36086,8 @@
   "visibilityAskPublic": "Il mio profilo pubblico è pubblicato?",
   "visibilityAskWrite": "Chi può scrivermi?",
   "visibilityBio": "Qualche parola su di Lei",
+  "visibilityBusyTimes": "I miei orari occupati",
+  "visibilityBusyTimesNote": "Per un’attività in cui insegna: quando è occupato in un’altra attività di questo server. Conosce l’inizio e la fine, nient’altro, e pianifica di conseguenza. A un’attività di un altro server si risponde «non noto», mai «libero».",
   "visibilityChosenCount": "{count, plural, one{Membri di 1 posto scelto} other{Membri di {count} posti scelti}}",
   "visibilityChosenSpaces": "Membri di posti scelti",
   "visibilityConflictKeep": "Mantenere l’impostazione salvata",

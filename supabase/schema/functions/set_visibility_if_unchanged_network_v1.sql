@@ -17,7 +17,7 @@ begin
   perform public.mcp_require_native();
   v_me := auth.uid();
   if p_field is null or p_field not in
-     ('identity', 'about', 'contact_channels', 'presence', 'reachability') then
+     ('identity', 'about', 'contact_channels', 'presence', 'reachability', 'busy_times') then
     raise exception 'unknown field' using errcode = '22023';
   end if;
   if p_audience is null or not (p_audience = any (v_audiences)) then

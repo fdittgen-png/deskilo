@@ -180,7 +180,7 @@ import 'package:deskilo/features/sessions/domain/session_products.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
-import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
+import 'package:deskilo/features/task_recorder/providers/recordings_on_device.dart';
 import 'package:deskilo/features/visits/providers/visits_providers.dart';
 import 'package:deskilo/features/workspace/application/creation_intent.dart';
 import 'package:deskilo/features/workspace/application/pending_invitation.dart';

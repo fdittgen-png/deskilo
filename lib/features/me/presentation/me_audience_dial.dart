@@ -138,7 +138,7 @@ class MeAudienceDial extends StatelessWidget {
               padding: const EdgeInsets.only(top: MeSpace.s2),
               child: Text(
                 words,
-                key: const ValueKey('me-audience-always'),
+                key: ValueKey('me-audience-note-${field.wire}'),
                 style: text.bodySmall?.copyWith(color: t.secondaryText),
               ),
             ),

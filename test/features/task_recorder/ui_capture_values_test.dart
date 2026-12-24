@@ -8,7 +8,8 @@
 import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/task_recording_codec.dart';
-import 'package:deskilo/features/task_recorder/presentation/widgets/recording_indicator.dart';
+import 'package:deskilo/features/task_recorder/presentation/recorder_gate.dart';
+import 'package:deskilo/features/task_recorder/providers/recorder_alive.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_task_recording/step_values.dart';
@@ -98,7 +99,7 @@ Future<(ProviderContainer, RecorderController)> _pump(
         supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: router,
         builder: (context, child) =>
-            RecordingIndicator(router: router, child: child!),
+            RecorderFrame(router: router, child: child!),
       ),
     ),
   );
@@ -177,6 +178,8 @@ void main() {
 
     expect(r.capturesValues, isFalse);
     expect(r.steps.every((s) => s.values.isEmpty), isTrue);
+    // Which switch was used is no value: a guide has to ask for it.
+    expect(_byTarget(r).keys, contains('me-servers'));
     final text = encodeRecordingText(r);
     for (final s in [_typed, _secret, 'values']) {
       expect(text.contains(s), isFalse, reason: s);

@@ -33,6 +33,7 @@ import '../../../core/help/help_arbiter.dart';
 import '../../../core/observe/task_observer.dart';
 import '../application/app_recorder.dart' show RecorderScope;
 import '../domain/action_registry.dart' show RecorderActions;
+import '../providers/recorder_alive.dart';
 import '../providers/recorder_providers.dart';
 import 'app_guides.dart';
 import 'guide_replay.dart';
@@ -103,6 +104,8 @@ class GuideSession extends _$GuideSession
     );
     _stopListening = taskObserver.listen(this);
     _set(GuideRun(linked), pauseReason: null);
+    // The guide is followed and shown by the live layer.
+    ref.read(recorderOpenedProvider.notifier).open();
     return true;
   }
 

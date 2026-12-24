@@ -44,7 +44,7 @@ final class GuideSessionProvider
   }
 }
 
-String _$guideSessionHash() => r'78022958ce0ca7e3b964598450517ff725a6ea1a';
+String _$guideSessionHash() => r'963d5d9f1ba82efb526f508d98e7a06567255d5a';
 
 /// Holds the running guide and feeds it what the person really does.
 

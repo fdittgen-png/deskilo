@@ -80,6 +80,13 @@ bool _canBeSeen(Element e) {
   return shown;
 }
 
+/// Whether [inner] is [outer] or lies inside it.
+bool isWithin(Element inner, Element outer) {
+  var within = identical(inner, outer);
+  if (!within) inner.visitAncestorElements((e) => !(within = identical(e, outer)));
+  return within;
+}
+
 /// The innermost gesture detector under the pointer that handles taps: the hit render objects are matched to
 /// their elements in one walk, deepest first.
 Element? tappedElement(HitTestResult result) => tapDetectorsIn(result).firstOrNull;

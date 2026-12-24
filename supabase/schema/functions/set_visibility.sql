@@ -9,7 +9,7 @@ AS $function$
 begin
   perform public.mcp_require_native();
   if p_field is null or p_field not in
-     ('identity', 'about', 'contact_channels', 'presence', 'reachability') then
+     ('identity', 'about', 'contact_channels', 'presence', 'reachability', 'busy_times') then
     raise exception 'unknown field';
   end if;
   if p_audience is null or p_audience not in

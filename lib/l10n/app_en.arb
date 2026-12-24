@@ -41597,6 +41597,10 @@
       }
     }
   },
+  "meLeaveTeacher": "If you teach there, your teacher's record stays with the business and is no longer linked to you.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
   "meLeaveTitle": "Leave {name}?",
   "@meLeaveTitle": {
     "description": "Title of the confirmation before leaving a space.",
@@ -63233,6 +63237,18 @@
   "@sessionPlannerTitle": {
     "description": "#3636 the week planner at the desk"
   },
+  "sessionPlannerTravelGoOn": "Go on with this reason",
+  "@sessionPlannerTravelGoOn": {
+    "description": "The button that publishes with the reason"
+  },
+  "sessionPlannerTravelShort": "The time to get there is shorter than the minutes set for this person. Go on with a reason, or change the class.",
+  "@sessionPlannerTravelShort": {
+    "description": "Says that the time is short, and nothing of the other place"
+  },
+  "sessionPlannerTravelTitle": "Short time to get there",
+  "@sessionPlannerTravelTitle": {
+    "description": "The planner is asked for a reason: the class leaves too little time to come from another place"
+  },
   "sessionPractitionerAdd": "Add a practitioner",
   "@sessionPractitionerAdd": {
     "description": "#3630 the rooms and practitioners editors: sessionPractitionerAdd"
@@ -63282,6 +63298,23 @@
   "sessionPractitionerServices": "Services they give",
   "@sessionPractitionerServices": {
     "description": "#3630 the rooms and practitioners editors: sessionPractitionerServices"
+  },
+  "sessionPractitionerTravel": "Minutes needed between two places",
+  "@sessionPractitionerTravel": {
+    "description": "The sheet of a practitioner: the minutes between a class here and a time taken elsewhere"
+  },
+  "sessionPractitionerTravelHint": "If a class leaves less time to come from another place, the planner is asked for a reason. 0 asks nothing.",
+  "@sessionPractitionerTravelHint": {
+    "description": "What the minutes do"
+  },
+  "sessionPractitionerTravelRange": "Enter 0 to {max} minutes.",
+  "@sessionPractitionerTravelRange": {
+    "description": "Shown when the number is out of range [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "sessionPractitionersEmpty": "No practitioner yet.",
   "@sessionPractitionersEmpty": {
@@ -84821,6 +84854,14 @@
   "visibilityBio": "A few words about you",
   "@visibilityBio": {
     "description": "Field label: a short bio."
+  },
+  "visibilityBusyTimes": "My busy times",
+  "@visibilityBusyTimes": {
+    "description": "Who sees me: the part that lets a chosen business know when the person is taken elsewhere"
+  },
+  "visibilityBusyTimesNote": "For a business you teach for: when you are taken at another business on this server. It learns the start and the end, nothing else, and plans you around them. A business on another server is told “not known”, never “free”.",
+  "@visibilityBusyTimesNote": {
+    "description": "Under the dial of the busy times: what the business learns"
   },
   "visibilityChosenCount": "{count, plural, one{Members of 1 chosen place} other{Members of {count} chosen places}}",
   "@visibilityChosenCount": {

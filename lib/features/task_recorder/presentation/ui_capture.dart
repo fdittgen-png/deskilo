@@ -7,7 +7,6 @@
 // app's one observer.
 import 'package:deskilo_task_guide_ui/capture_ports.dart';
 import 'package:deskilo_task_guide_ui/control_capture.dart';
-import 'package:deskilo_task_guide_ui/window_observer.dart';
 
 import '../../../core/observe/command_outcome.dart';
 import '../../../core/observe/task_observer.dart';
@@ -130,11 +129,4 @@ class _ObservedFollower implements ControlFollower {
   @override
   void Function(String outcome)? attempt(String action, {String? target}) =>
       _audience.attempt(action, target: target)?.resolve;
-}
-
-/// Reports the windows of the navigator it watches to whoever listens; does
-/// nothing while nobody does.
-class RecorderWindowObserver extends WindowObserver {
-  /// The observer of the app's navigator.
-  RecorderWindowObserver() : super(taskObserver.windowChanged);
 }

@@ -729,6 +729,8 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 
 **Orari settimanali**: ogni riga è un giorno con un inizio e una fine; **Aggiungi orari** aggiunge il giorno seguente con la giornata lavorativa dell'attività. **Eccezioni**: una data con un inizio e una fine, e **Lavora in questi orari** attivo per ore in più o spento per ore non lavorate. Due righe dello stesso giorno possono toccarsi (9:00–12:00 e 12:00–14:00) ma mai sovrapporsi; un'eccezione ha bisogno della sua data. Una riga che viola una regola lo dice sotto di sé, e nulla si salva prima della correzione.
 
+**Occupato altrove**: chi insegna da lei può far sapere alla sua attività quando è occupato in un’altra attività dello stesso server. Lei conosce solo l’inizio e la fine, come tempo di assenza: allora non si propone alcun appuntamento e nessuna lezione viene spostata in quegli orari. Di un’attività di un altro server non si sa nulla, e questo non significa mai che la persona sia libera. **Minuti necessari tra due luoghi** (da 0 a 240): quando una lezione spostata lascia meno tempo, la pianificazione dice che il tempo per arrivare è poco. Continui con un motivo, conservato con la modifica, oppure torni alla bozza. I clienti non ne sono toccati.
+
 <!-- anchor: user.sessions.practitioners.engagements -->
 #### Rapporti di lavoro
 
