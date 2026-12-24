@@ -12,6 +12,7 @@ none: it is read as reassurance.
 
 | what it protects | file |
 |---|---|
+| The links every web build is tried with before it is published (`tool/web/demo_links.json`) name each business of the Demo a link can open and each person who belongs to it, with the business's own name and a page this person may open there: a business added without its links is a red test | `test/core/demo/demo_smoke_links_test.dart` |
 | The Demo's rentals are refused as the server refuses them: a place on a rented floor with the code and the rule (a whole floor, no lease, before or after the lease, open to members only), a place without a price, an unknown customer and a place taken then; a whole site too, which is refused with nothing booked (a changed site, a changed or missing price, a used request) and booked once for one request; and a price set is the price charged. Simulated Demo behaviour; the server's rules are pgTAP 710 and 720. | `test/core/demo/demo_rented_floor_refusal_test.dart` |
 | The charge of a Demo rental waits for an invoice of its customer, is on the invoice that takes it, waits again when that invoice is voided, and, cancelled while invoiced, stays on it until a credit note takes the whole line back | `test/core/demo/demo_rental_charges_test.dart` |
 | The desk of the Demo gives somebody's booking another place, new times or an end as the server lets it: without the right DKK29, a booking that waits for a decision keeps its place and times, and a rental of somebody else is refused | `test/core/demo/demo_desk_changes_booking_test.dart` |

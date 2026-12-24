@@ -299,6 +299,12 @@ Each release leg checks its checkout through [the source-identity action](https:
 | [Tools · Add iOS TestFlight tester](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/ios-testers.yml) | Manual tester/group inputs | Invites testers or creates an external group through App Store Connect; resend can replace a pending invitation. This changes tester access and can send invitation email. Timeout 15 min. |
 | [Tools · Dev APK (sideload)](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/dev-apk.yml) | Manual ref | Builds an arm64 **debug APK** and retains it for 14 days. It is a sideload/testing utility, not evidence of the signed store build. Timeout 30 min. |
 
+### Web builds side by side
+
+Every web build of this workflow lies in a folder named after its commit, `b/<commit>/`: the program with its parts, the assets and the engine; `index.html` and the pages beside the app stay at the root. A Pages deployment reads `builds.json` from the live site, fetches the artifacts of its two newest builds from the runs named there and publishes their folders beside the new one, so a tab that was open before finds the parts of its own build. The new `builds.json` lists each build with its commit, run, time and first-load bytes. An artifact that is gone (after 14 days) is skipped and named in the job summary, and a live site that does not answer means that the new build is published alone. The GoDaddy package and the browser walk keep the plain layout, and the tools that read a build accept both.
+
+Before a build is published, `tool/web/demo_smoke.mjs` opens the Demo in it: every business with each of its people (`tool/web/demo_links.json`), at the width of a phone and of a computer. It also keeps one tab open while its server changes to the site after a publication, and opens the help there. An error of the page, a failed request, a refused load or a page that does not come within 60 seconds stops the publication.
+
 ### Credentials and permissions
 
 Validation should be understood separately from delivery configuration. The workflow files state the exact secret names and conditions; values never belong in documentation or logs.
