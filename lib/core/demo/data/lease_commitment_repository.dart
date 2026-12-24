@@ -7,9 +7,10 @@ import '../../../features/money/domain/lease_commitment.dart';
 class FakeLeaseCommitmentRepository implements LeaseCommitmentRepository {
   FakeLeaseCommitmentRepository([
     Map<String, List<CommitmentOccurrence>> byLease = const {},
-    this.termOf = const {},
+    Map<String, String> termOf = const {},
     this.rejected = const {},
-  ]) : _byLease = {for (final e in byLease.entries) e.key: [...e.value]};
+  ]) : _byLease = {for (final e in byLease.entries) e.key: [...e.value]},
+       termOf = {...termOf};
 
   final Map<String, List<CommitmentOccurrence>> _byLease;
 
@@ -33,6 +34,38 @@ class FakeLeaseCommitmentRepository implements LeaseCommitmentRepository {
   };
   final Set<String> _requests = {};
   var _next = 1;
+
+  /// Writes the expected period of [dueOn] of the schedule [scheduleId] under its contract, once.
+  void addPeriod(
+    String contractId, {
+    required String scheduleId,
+    required DateTime dueOn,
+    required int cents,
+    required String label,
+  }) {
+    final list = _byLease.putIfAbsent(contractId, () => []);
+    if (list.any((o) => termOf[o.id] == scheduleId && o.dueOn == dueOn)) return;
+    final id = '$scheduleId-${dueOn.year}-${dueOn.month}-${dueOn.day}';
+    termOf[id] = scheduleId;
+    list
+      ..add(CommitmentOccurrence(id: id, dueOn: dueOn, expectedCents: cents, matchedCents: 0, termLabel: label))
+      ..sort((a, b) => b.dueOn.compareTo(a.dueOn)); // newest first, as the server's page
+  }
+
+  /// The periods expected of the schedule [scheduleId], the earliest first.
+  List<CommitmentOccurrence> periodsOf(String scheduleId) => [
+    for (final list in _byLease.values)
+      for (final o in list)
+        if (termOf[o.id] == scheduleId && !rejected.contains(o.id)) o,
+  ]..sort((a, b) => a.dueOn.compareTo(b.dueOn));
+
+  /// Takes the periods [ids] away: nothing expects them any more.
+  void removePeriods(Set<String> ids) {
+    for (final list in _byLease.values) {
+      list.removeWhere((o) => ids.contains(o.id));
+    }
+    termOf.removeWhere((id, _) => ids.contains(id));
+  }
 
   @override
   Future<CommitmentPage> fetchCommitments(

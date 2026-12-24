@@ -165,9 +165,65 @@ class ExpenseSchedules {
     return BusinessContractOutcome.saved;
   }
 
-  /// Ends [schedule]; false when there was nothing left to end.
+  /// Gives [schedule], a contract of the business, the price [amountCents] from the first period on or after
+  /// [effectiveFrom], and says what it came to. Nothing is sent without an amount above zero.
+  Future<BusinessContractChangeOutcome> changeContract({
+    required ExpenseSchedule schedule,
+    required int? amountCents,
+    required DateTime effectiveFrom,
+    required String requestId,
+  }) async {
+    if (amountCents == null || amountCents <= 0) return BusinessContractChangeOutcome.amount;
+    try {
+      await _money.changeBusinessContract(
+        schedule.workspaceId,
+        scheduleId: schedule.id,
+        amountCents: amountCents,
+        effectiveFrom: effectiveFrom,
+        requestId: requestId,
+      );
+    } on Object catch (e, st) {
+      final code = serverErrorCode(e);
+      if (code == DkCode.dkx14) return BusinessContractChangeOutcome.alreadyLive;
+      if (code == DkCode.dkx13) {
+        return switch (BusinessContractField.of(serverErrorDetails(e))) {
+          BusinessContractField.amount => BusinessContractChangeOutcome.amount,
+          BusinessContractField.effectiveFrom => BusinessContractChangeOutcome.effectiveFrom,
+          BusinessContractField.unknown => BusinessContractChangeOutcome.refused,
+        };
+      }
+      Error.throwWithStackTrace(e, st); // the guarded caller traces every other failure
+    }
+    return BusinessContractChangeOutcome.changed;
+  }
+
+  /// Ends [schedule], a contract of the business, on [endsOn] with its [reason] (may be empty).
+  Future<BusinessContractEndOutcome> endContract({
+    required ExpenseSchedule schedule,
+    required DateTime endsOn,
+    required String requestId,
+    String reason = '',
+  }) async {
+    if (reason.trim().length > contractEndReasonMax) return BusinessContractEndOutcome.reasonTooLong;
+    try {
+      await _money.endBusinessContract(
+        schedule.workspaceId,
+        scheduleId: schedule.id,
+        endsOn: endsOn,
+        reason: reason.trim(),
+        requestId: requestId,
+      );
+    } on Object catch (e, st) {
+      if (serverErrorCode(e) == DkCode.dkx13) return BusinessContractEndOutcome.refused;
+      Error.throwWithStackTrace(e, st); // the guarded caller traces every other failure
+    }
+    return BusinessContractEndOutcome.ended;
+  }
+
+  /// Ends [schedule], a person's own; false when there was nothing left to end, or when it is a contract, which
+  /// ends through [endContract] or with its lease.
   Future<bool> end(ExpenseSchedule schedule) async {
-    if (!canEndSchedule(schedule.status)) return false;
+    if (!canEndSchedule(schedule.status) || schedule.contractId != null) return false;
     await _money.cancelExpenseSchedule(schedule.id);
     return true;
   }

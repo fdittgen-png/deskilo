@@ -64,6 +64,9 @@ class ExpenseSchedule implements SystemStamped {
     this.system = SystemColumns.none,
     this.textFacts,
     this.contractId,
+    this.anchorOn,
+    this.endReason = '',
+    this.endedByMemberId,
   });
 
   /// #992 — the server's stamp on this row.
@@ -101,11 +104,59 @@ class ExpenseSchedule implements SystemStamped {
   /// room, or (#5203) the schedule itself; null for a member's outlay.
   final String? contractId;
 
-  /// #5203 -- a cost the business pays itself: a contract of the space that is its own contract.
-  bool get isBusinessContract => contractId == id;
+  /// The day the due dates are counted from when this schedule continues a contract at a new price; null: [startsOn].
+  final DateTime? anchorOn;
 
-  /// [contractId] is read by the data layer (`contract_id`).
-  factory ExpenseSchedule.fromDb(Map<String, dynamic> row, {String? contractId}) => ExpenseSchedule(
+  /// Why a contract of the business was ended, as typed; may be empty.
+  final String endReason;
+
+  /// Who ended a contract of the business; null while it runs.
+  final String? endedByMemberId;
+
+  /// A cost the business pays itself, at its first price (its own contract) or at a later one: only a changed price
+  /// of such a contract carries an [anchorOn], the terms of a lease never do.
+  bool get isBusinessContract => contractId != null && (contractId == id || anchorOn != null);
+
+  /// This schedule with its state moved on: its end, its status, its periods written and its next day.
+  ExpenseSchedule moved({
+    required ScheduleStatus status,
+    required int occurrencesDone,
+    required DateTime? nextDue,
+    DateTime? endsOn,
+    String? endReason,
+    String? endedByMemberId,
+  }) => ExpenseSchedule(
+    id: id,
+    workspaceId: workspaceId,
+    memberId: memberId,
+    title: title,
+    description: description,
+    amountCents: amountCents,
+    startsOn: startsOn,
+    endsOn: endsOn ?? this.endsOn,
+    unit: unit,
+    every: every,
+    repeatCount: repeatCount,
+    status: status,
+    occurrencesDone: occurrencesDone,
+    nextDue: nextDue,
+    supplierId: supplierId,
+    system: system,
+    textFacts: textFacts,
+    contractId: contractId,
+    anchorOn: anchorOn,
+    endReason: endReason ?? this.endReason,
+    endedByMemberId: endedByMemberId ?? this.endedByMemberId,
+  );
+
+  /// What a contract adds is read by the data layer: [contractId], [anchorOn], [endReason] and [endedByMemberId].
+  factory ExpenseSchedule.fromDb(
+    Map<String, dynamic> row, {
+    String? contractId,
+    DateTime? anchorOn,
+    String endReason = '',
+    String? endedByMemberId,
+  }) => ExpenseSchedule(
         system: SystemColumns.fromRow(row),
         id: row['id'] as String,
         workspaceId: row['workspace_id'] as String,
@@ -131,6 +182,9 @@ class ExpenseSchedule implements SystemStamped {
           _ => null,
         },
         contractId: contractId,
+        anchorOn: anchorOn,
+        endReason: endReason,
+        endedByMemberId: endedByMemberId,
       );
 }
 

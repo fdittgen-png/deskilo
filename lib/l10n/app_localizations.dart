@@ -27643,6 +27643,12 @@ abstract class AppLocalizations {
   /// **'Other'**
   String get expenseCategoryOther;
 
+  /// Expense category option: the rent of the premises
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get expenseCategoryRent;
+
   /// #4512 expense categories: expenseCategoryRestore
   ///
   /// In en, this message translates to:
@@ -27678,6 +27684,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scheduled expenses'**
   String get expenseCategoryScheduled;
+
+  /// Expense category option: costs that come back, such as internet or software
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get expenseCategorySubscriptions;
 
   /// Expense category option
   ///

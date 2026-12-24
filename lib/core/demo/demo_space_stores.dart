@@ -75,6 +75,9 @@ class DemoSpaceStores {
     required this.figures,
   });
 
+  /// The money store writes a contract's periods where the space's commitments page lists them.
+  void _shareContractPeriods() => bank.money.contractPeriods = figures.commitments;
+
   /// The bank names a customer who is no member, as the server does; the page knows the members' names itself.
   void _nameBankCustomers() => bank.memberName = (id) =>
       billingCustomers.of(key.id).where((p) => p.subjectId == id).map((p) => p.displayName).firstOrNull ?? '';
@@ -125,7 +128,9 @@ class DemoSpaceStores {
 /// The stores of the space [key], built for [fixture]'s session (when first
 /// read, see `DemoFixture.stores`).
 DemoSpaceStores buildDemoSpaceStores(DemoFixture fixture, DemoSpaceKey key) =>
-    _storesOf(fixture, key).._nameBankCustomers();
+    _storesOf(fixture, key)
+      .._nameBankCustomers()
+      .._shareContractPeriods();
 
 /// The stores of [key] as its seed makes them.
 DemoSpaceStores _storesOf(DemoFixture fixture, DemoSpaceKey key) =>

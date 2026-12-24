@@ -1,0 +1,5 @@
+# restates sweep_expense_schedules (0141, patched by 0227) from its snapshot (supabase/schema/functions,
+# pg_get_functiondef of the replayed schema), which carries the patch (feature_effective_in on the business's switches);
+# against it the change is the business's own day and the body of one schedule, now expense_schedule_run. pgTAP 291, 862
+# and 1364 run it.
+sweep_expense_schedules@1364

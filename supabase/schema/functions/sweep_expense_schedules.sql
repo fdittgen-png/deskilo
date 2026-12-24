@@ -11,11 +11,11 @@ declare
   v_total int := 0;
 begin
   if auth.uid() is not null then
-    if p_workspace_id is null then raise exception 'workspace required'; end if;
+    if p_workspace_id is null then raise exception 'workspace required' using errcode = 'DKX13', detail = 'request'; end if;
     if not exists (select 1 from public.members m
                     where m.workspace_id = p_workspace_id
                       and m.user_id = auth.uid() and m.status = 'active') then
-      raise exception 'not an active member';
+      raise exception 'not an active member' using errcode = 'DKN01';
     end if;
   end if;
 
@@ -23,8 +23,7 @@ begin
     select s.id, public.workspace_today(w.id) as today from public.expense_schedules s
       join public.workspaces w on w.id = s.workspace_id
      where s.status = 'active'
-       -- a business is at most a day ahead of the server: the index narrows first, the business's day decides
-       and s.next_due <= current_date + 1 and s.next_due <= public.workspace_today(w.id)
+       and s.next_due <= public.workspace_today(w.id)
        and (p_workspace_id is null or s.workspace_id = p_workspace_id)
        and public.feature_effective_in(w.feature_flags, 'scheduledExpenses')
      order by s.id

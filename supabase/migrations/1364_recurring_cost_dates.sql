@@ -113,7 +113,7 @@ end;
 $fn$;
 revoke execute on function public.expense_schedule_run(uuid, date) from public, anon, authenticated;
 
--- restates 0227: the body for one schedule is expense_schedule_run, and the day is the business's own
+-- restates 0141 with the feature switch of 0227: the body for one schedule is expense_schedule_run, and the day is the business's own
 -- Writes the due periods of every active schedule: of one business for an active member, of all for the server's clock.
 create or replace function public.sweep_expense_schedules(p_workspace_id uuid default null)
 returns int language plpgsql security definer set search_path = public as $fn$
@@ -122,11 +122,11 @@ declare
   v_total int := 0;
 begin
   if auth.uid() is not null then
-    if p_workspace_id is null then raise exception 'workspace required'; end if;
+    if p_workspace_id is null then raise exception 'workspace required' using errcode = 'DKX13', detail = 'request'; end if;
     if not exists (select 1 from public.members m
                     where m.workspace_id = p_workspace_id
                       and m.user_id = auth.uid() and m.status = 'active') then
-      raise exception 'not an active member';
+      raise exception 'not an active member' using errcode = 'DKN01';
     end if;
   end if;
 
@@ -134,8 +134,7 @@ begin
     select s.id, public.workspace_today(w.id) as today from public.expense_schedules s
       join public.workspaces w on w.id = s.workspace_id
      where s.status = 'active'
-       -- a business is at most a day ahead of the server: the index narrows first, the business's day decides
-       and s.next_due <= current_date + 1 and s.next_due <= public.workspace_today(w.id)
+       and s.next_due <= public.workspace_today(w.id)
        and (p_workspace_id is null or s.workspace_id = p_workspace_id)
        and public.feature_effective_in(w.feature_flags, 'scheduledExpenses')
      order by s.id
@@ -463,11 +462,11 @@ declare
   v_s public.expense_schedules;
 begin
   select * into v_s from public.expense_schedules where id = p_schedule_id;
-  if v_s.id is null then raise exception 'unknown schedule'; end if;
+  if v_s.id is null then raise exception 'unknown schedule' using errcode = 'DKX13', detail = 'schedule'; end if;
   if not (exists (select 1 from public.members m
                    where m.id = v_s.member_id and m.user_id = auth.uid())
           or public.has_permission(v_s.workspace_id, 'approveExpenses')) then
-    raise exception 'not allowed';
+    raise exception 'not allowed' using errcode = 'DKN01';
   end if;
   if v_s.origin = 'workspace_contract' then
     raise exception 'a contract ends where it is managed' using errcode = 'DKX13',

@@ -97,8 +97,38 @@ void main() {
   test('the first due dates follow the server: a month end kept as close as each month allows', () {
     expect(
       scheduleFirstDates(startsOn: DateTime(2026, 1, 31), unit: ScheduleUnit.month, every: 1),
-      [DateTime(2026, 1, 31), DateTime(2026, 2, 28), DateTime(2026, 3, 28)],
+      [DateTime(2026, 1, 31), DateTime(2026, 2, 28), DateTime(2026, 3, 31)],
     );
+    // the same cases as supabase/tests/database/1364_recurring_cost_dates.sql
+    expect(
+      scheduleFirstDates(startsOn: DateTime(2026, 1, 31), unit: ScheduleUnit.month, every: 1, count: 4).last,
+      DateTime(2026, 4, 30),
+    );
+    expect(
+      scheduleFirstDates(startsOn: DateTime(2024, 2, 29), unit: ScheduleUnit.year, every: 1, count: 5).last,
+      DateTime(2028, 2, 29),
+    );
+    expect(
+      [
+        for (var k = 1; k < 4; k++)
+          scheduleDueOn(anchor: DateTime(2026, 1, 31), unit: ScheduleUnit.month, every: 1, k: k),
+      ],
+      [DateTime(2026, 2, 28), DateTime(2026, 3, 31), DateTime(2026, 4, 30)],
+      reason: 'a price that continues a series of the 31st falls on the 31st again',
+    );
+    final indexes = [
+      for (final from in [
+        DateTime(2025, 12),
+        DateTime(2026, 1, 31),
+        DateTime(2026, 2),
+        DateTime(2026, 2, 28),
+        DateTime(2026, 3),
+        DateTime(2026, 3, 31),
+        DateTime(2026, 4),
+      ])
+        scheduleIndexOn(anchor: DateTime(2026, 1, 31), unit: ScheduleUnit.month, every: 1, from: from),
+    ];
+    expect(indexes, [0, 0, 1, 1, 2, 2, 3]);
     expect(
       scheduleFirstDates(startsOn: DateTime(2026, 5, 13), unit: ScheduleUnit.week, every: 2, repeatCount: 2),
       [DateTime(2026, 5, 13), DateTime(2026, 5, 27)],

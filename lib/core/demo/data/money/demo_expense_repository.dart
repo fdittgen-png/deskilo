@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/features/money/domain/expense_repository.dart';
-import 'package:deskilo/features/money/domain/expense_schedule.dart';
+import 'package:deskilo/features/money/domain/contract_schedules.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../demo_money.dart';
+import 'demo_contract_periods.dart';
 
 /// #2591 — the demo's expenses, schedules and repartitions, answered from one
 /// space's in-memory money store ([DemoMoney]); every other port of
@@ -153,31 +153,53 @@ class DemoExpenses implements ExpenseRepository {
         contractId: id,
       ),
     );
+    _contracts.run(id); // the past periods exist when the save returns
     _contractRequests[requestId] = id;
     return id;
   }
 
+  /// The contracts of the space, run by the business's day.
+  DemoContractPeriods get _contracts => DemoContractPeriods(
+    schedules: _m.expenseSchedules,
+    periods: _m.contractPeriods,
+    now: _m.clock(),
+    actorId: _m.eventRepository?.respondingMemberId ?? 'member-1',
+  );
+
+  /// What each request that changed or ended a contract was answered.
+  final _contractAnswers = <String, Object>{};
+
+  /// Another price for a contract from a period on; the same request answers the same.
+  @override
+  Future<BusinessContractChanged> changeBusinessContract(
+    String workspaceId, {
+    required String scheduleId,
+    required int amountCents,
+    required DateTime effectiveFrom,
+    required String requestId,
+  }) async =>
+      (_contractAnswers[requestId] ??= _contracts.change(workspaceId, scheduleId, amountCents, effectiveFrom))
+          as BusinessContractChanged;
+
+  /// The end of a contract on a day; the same request answers the same.
+  @override
+  Future<BusinessContractEnded> endBusinessContract(
+    String workspaceId, {
+    required String scheduleId,
+    required DateTime endsOn,
+    required String reason,
+    required String requestId,
+  }) async =>
+      (_contractAnswers[requestId] ??= _contracts.end(workspaceId, scheduleId, endsOn, reason))
+          as BusinessContractEnded;
+
   @override
   Future<void> cancelExpenseSchedule(String scheduleId) async {
-    final i = _m.expenseSchedules.indexWhere((s) => s.id == scheduleId);
-    if (i < 0) return;
-    final s = _m.expenseSchedules[i];
-    _m.expenseSchedules[i] = ExpenseSchedule(
-      id: s.id,
-      workspaceId: s.workspaceId,
-      memberId: s.memberId,
-      title: s.title,
-      description: s.description,
-      amountCents: s.amountCents,
-      startsOn: s.startsOn,
-      endsOn: s.endsOn,
-      unit: s.unit,
-      every: s.every,
-      repeatCount: s.repeatCount,
-      status: ScheduleStatus.ended,
-      occurrencesDone: s.occurrencesDone,
-      supplierId: s.supplierId,
-    );
+    final s = _m.expenseSchedules.where((s) => s.id == scheduleId).firstOrNull;
+    if (s == null) return;
+    // a contract has its own end, as the server refuses it here
+    if (s.contractId != null) throw DemoContractPeriods.refused(s.isBusinessContract ? 'contract' : 'lease');
+    _contracts.put(s.moved(status: ScheduleStatus.ended, occurrencesDone: s.occurrencesDone, nextDue: null));
   }
 
   @override
@@ -211,6 +233,9 @@ class DemoExpenses implements ExpenseRepository {
   @override
   Future<int> sweepExpenseSchedules(String workspaceId) async {
     _m.sweptSchedules++;
+    for (final s in [..._m.expenseSchedules.where((s) => s.isBusinessContract)]) {
+      _contracts.run(s.id);
+    }
     return 0;
   }
 
