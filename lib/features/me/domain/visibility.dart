@@ -25,7 +25,10 @@ enum VisibilityField {
   presence('presence', VisibilityAudience.nobody),
 
   /// Who can start a conversation with me.
-  reachability('reachability', VisibilityAudience.mySpaces);
+  reachability('reachability', VisibilityAudience.mySpaces),
+
+  /// When I am taken at another business, for a business I work for: a start and an end.
+  busyTimes('busy_times', VisibilityAudience.nobody);
 
   const VisibilityField(this.wire, this.defaultAudience);
 
@@ -35,7 +38,7 @@ enum VisibilityField {
   final VisibilityAudience defaultAudience;
 
   /// The four fields "how others see me" shows; reachability is asked
-  /// separately.
+  /// separately, and the busy times are no part of the profile.
   static const List<VisibilityField> seen = [
     identity,
     about,
@@ -54,6 +57,11 @@ enum VisibilityField {
     contactChannels || presence => const [
       VisibilityAudience.nobody,
       VisibilityAudience.mySpaces,
+      VisibilityAudience.chosenSpaces,
+    ],
+    // opened business by business, never to all of them at once: the server refuses the two wider ones
+    busyTimes => const [
+      VisibilityAudience.nobody,
       VisibilityAudience.chosenSpaces,
     ],
     _ => VisibilityAudience.values,
@@ -134,6 +142,11 @@ class FieldAudience {
   static bool isNetworkRef(String ref) => _networkRef.hasMatch(ref);
 
   static final RegExp _networkRef = RegExp(r'^[^:\s]+:[^:\s]+$');
+
+  /// Whether the part means something at a business of another installation. The busy times are read by the server
+  /// that holds the classes, so only a business of the home can be told them.
+  static bool crossesInstallations(VisibilityField field) =>
+      field != VisibilityField.busyTimes;
 
   /// A choice the server would refuse: chosen spaces, and none chosen.
   bool get incomplete =>

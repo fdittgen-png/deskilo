@@ -17820,6 +17820,10 @@
       }
     }
   },
+  "meLeaveTeacher": "Si vous y enseignez, votre fiche d’enseignant reste chez l’entreprise et n’est plus liée à vous.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
   "meLeaveTitle": "Quitter {name} ?",
   "meLinkedOpen": "Ouvrir sur {host}",
   "meLinkedOpenBody": "Ce lieu se trouve sur {host}. Il s'ouvre ici, par la connexion propre à ce serveur ; rien n'est basculé et votre propre serveur n'est pas utilisé pour cela.",
@@ -26652,6 +26656,9 @@
   "sessionPlannerRoomBooked": "Salle réservée",
   "sessionPlannerSessionTitle": "{service} le {date}",
   "sessionPlannerTitle": "Planning de la semaine",
+  "sessionPlannerTravelGoOn": "Continuer avec ce motif",
+  "sessionPlannerTravelShort": "Le temps pour venir est plus court que les minutes prévues pour cette personne. Continuez avec un motif, ou modifiez le cours.",
+  "sessionPlannerTravelTitle": "Peu de temps pour venir",
   "sessionPractitionerAdd": "Ajouter un intervenant",
   "sessionPractitionerEdit": "Modifier l'intervenant",
   "sessionPractitionerMemberTaken": "Ce membre est déjà intervenant du studio.",
@@ -26663,6 +26670,9 @@
   "sessionPractitionerPublicLinesHint": "Affichées sur la page publique seulement après leur propre accord.",
   "sessionPractitionerServiceCount": "{count, plural, =0{Aucune prestation} one{{count} prestation} other{{count} prestations}}",
   "sessionPractitionerServices": "Prestations assurées",
+  "sessionPractitionerTravel": "Minutes nécessaires entre deux lieux",
+  "sessionPractitionerTravelHint": "Si un cours laisse moins de temps pour venir d’un autre lieu, un motif est demandé à la planification. 0 ne demande rien.",
+  "sessionPractitionerTravelRange": "Saisissez de 0 à {max} minutes.",
   "sessionPractitionersEmpty": "Aucun intervenant pour l'instant.",
   "sessionPractitionersSubtitle": "Qui donne les séances, et quelles prestations chacun assure.",
   "sessionPractitionersTitle": "Intervenants",
@@ -36047,6 +36057,8 @@
   "visibilityAskPublic": "Mon profil public est-il publié ?",
   "visibilityAskWrite": "Qui peut m’écrire ?",
   "visibilityBio": "Quelques mots sur vous",
+  "visibilityBusyTimes": "Mes heures prises",
+  "visibilityBusyTimesNote": "Pour un établissement où vous enseignez : quand vous êtes pris dans un autre établissement de ce serveur. Il apprend le début et la fin, rien d’autre, et planifie autour. Un établissement d’un autre serveur reçoit la réponse « non connu », jamais « libre ».",
   "visibilityChosenCount": "{count, plural, one{Membres d'{count} lieu choisi} other{Membres de {count} lieux choisis}}",
   "visibilityChosenSpaces": "Membres de lieux choisis",
   "visibilityConflictKeep": "Garder le réglage enregistré",

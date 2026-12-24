@@ -165,6 +165,7 @@ class SessionPractitioner {
     this.serviceIds = const {},
     this.hours = const [],
     this.exceptions = const [],
+    this.travelMinutes = 0,
     this.retired = false,
     this.revision = 1,
   });
@@ -195,6 +196,9 @@ class SessionPractitioner {
 
   /// The dated exceptions to the week, in order of day and start.
   final List<HoursException> exceptions;
+
+  /// The minutes the practitioner needs between a class here and a time taken elsewhere; 0 asks for none.
+  final int travelMinutes;
   final bool retired;
 }
 
@@ -207,6 +211,7 @@ class PractitionerDraft {
     this.serviceIds = const {},
     this.hours = const [],
     this.exceptions = const [],
+    this.travelMinutes,
     this.engagements = const EngagementChanges(),
   });
 
@@ -215,6 +220,10 @@ class PractitionerDraft {
   final Set<String> serviceIds;
   final List<WeeklyHours> hours;
   final List<HoursException> exceptions;
+
+  /// The minutes needed between two places ([SessionResourceLimits.travelMinutesMax] at most); null leaves them as they
+  /// are, so that a server from before them still saves the rest.
+  final int? travelMinutes;
 
   /// #4352 -- the engagements the sheet ends and adds, saved with the practitioner in one transaction.
   final EngagementChanges engagements;
@@ -225,6 +234,9 @@ abstract final class SessionResourceLimits {
   static const int nameMaxLength = 80;
   static const int kindMaxLength = 40;
   static const int publicLinesMaxLength = 500;
+
+  /// The most minutes needed between two places.
+  static const int travelMinutesMax = 240;
   static const int maxCapacity = 1000;
 
   /// #4803 -- the smallest room, and what a new room holds until it is told more (the table's default, 1065).

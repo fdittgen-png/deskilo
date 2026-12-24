@@ -207,6 +207,10 @@
       }
     }
   },
+  "meLeaveTeacher": "Si vous y enseignez, votre fiche d’enseignant reste chez l’entreprise et n’est plus liée à vous.",
+  "@meLeaveTeacher": {
+    "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
   "meEndBillingBody": "Vous ne lisez plus ces factures ici. L’entreprise les conserve et peut vous inviter à nouveau.",
   "@meEndBillingBody": {
     "description": "What ending an access to invoices does"
@@ -277,6 +281,8 @@
   "@meKnownOnTheWay": {
     "description": "A request to a business of another installation has no answer yet"
   },
+  "visibilityBusyTimes": "Mes heures prises",
+  "visibilityBusyTimesNote": "Pour un établissement où vous enseignez : quand vous êtes pris dans un autre établissement de ce serveur. Il apprend le début et la fin, rien d’autre, et planifie autour. Un établissement d’un autre serveur reçoit la réponse « non connu », jamais « libre ».",
   "meAudienceAlways": "Les entreprises dont vous faites partie voient toujours votre nom et votre photo. Ce choix concerne toutes les autres personnes.",
   "@meAudienceAlways": {
     "description": "Who sees me, at Name and photo: whom the choice does not concern"

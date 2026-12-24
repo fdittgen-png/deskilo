@@ -273,7 +273,10 @@ class FakeMeRepository implements MeRepository, WorkspaceAccessRepository {
       return [
         for (final field in VisibilityField.values)
           if (field == VisibilityField.identity ||
-              _meets(_me.visibility.of(field), here, here, signedIn: true))
+              // the busy times reach a business for its practitioner, never for a member alone
+              (field != VisibilityField.busyTimes ||
+                      holds(BusinessCapacityKind.practitioner)) &&
+                  _meets(_me.visibility.of(field), here, here, signedIn: true))
             field,
       ];
     }

@@ -1,6 +1,5 @@
 {
   "debt": {
-    "lib/features/sessions/presentation/class_directory_panel.dart::showAppDialog>ClassBookedDialog": 1,
     "lib/features/sessions/presentation/class_directory_panel.dart::showAppDialog>inline": 1,
     "lib/features/sessions/presentation/class_directory_panel.dart::showTask>_Directory": 1,
     "lib/features/sessions/presentation/practitioner_engagement_dialog.dart::showAppDialog>_EngagementDialog": 1,
