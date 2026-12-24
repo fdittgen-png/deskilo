@@ -90,9 +90,8 @@ void _seedCaptured(FakePurchaseRepository purchases, _Days d) {
         'demo-credit-cleaning',
         PurchaseKind.creditNote,
         _draft,
-        demoMeta('NC-AV-12', today, supplier: cleaning),
+        demoMeta('NC-AV-12', today, supplier: cleaning, billId: 'demo-bill-cleaning'),
         [demoBought(1, 'Cleaning, missed visit', 2400, 20)],
-        originalDocumentId: 'demo-bill-cleaning',
       ),
     )
     ..add(

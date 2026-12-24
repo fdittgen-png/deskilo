@@ -108,6 +108,11 @@ abstract class DemoPurchaseBook {
   int row(String obligationId) =>
       payables.indexWhere((r) => r.obligation.id == obligationId);
 
+  /// The index of what the bill [billId] owes its supplier, or -1.
+  int supplierRow(String billId) => payables.indexWhere(
+    (r) => r.obligation.purchaseId == billId && r.obligation.creditorKind == CreditorKind.supplier,
+  );
+
   /// Puts [o] in place of payable [i]'s obligation.
   void store(int i, PurchaseObligation o) =>
       payables[i] = PayableRow(obligation: o, purchase: payables[i].purchase);

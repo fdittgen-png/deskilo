@@ -7,7 +7,8 @@
 # refused (above_credit). A single pgTAP transaction cannot show this, so each
 # session is its own psql process on a disposable database.
 # Afterwards one use of 97.59 stands, nothing is left, and the bill of the loser
-# is untouched. Fresh ids per run, on a database nobody keeps: nothing is removed.
+# is untouched. Fresh ids per run; a recorded settlement cannot be deleted, so
+# the cleanup removes what it can and a failure is a warning.
 # A holder that never took its lock or a contender that never waited fails the
 # script: nothing here can pass empty.
 set -euo pipefail
@@ -15,7 +16,18 @@ url=${1:?usage: supplier_credit_race.sh DATABASE_URL}
 uid() { uuidgen | tr 'A-Z' 'a-z'; }
 owner=$(uid)
 scratch=$(mktemp -d)
-trap 'rm -rf "$scratch"' EXIT
+cleanup() {
+  local original_status=$?
+  if [[ -n "${ws:-}" ]]; then
+    psql "$url" -X -q -v ON_ERROR_STOP=1 >/dev/null 2>&1 <<SQL ||
+delete from public.workspaces where id = '$ws';
+SQL
+      echo "::warning::supplier credit race fixture cleanup failed" >&2
+  fi
+  rm -rf "$scratch"
+  exit "$original_status"
+}
+trap cleanup EXIT
 fixture=$(psql "$url" -X -qAt -v ON_ERROR_STOP=1 <<SQL | tail -1
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 values ('$owner', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '$owner@credit-race.test', '', now(), now(), now());

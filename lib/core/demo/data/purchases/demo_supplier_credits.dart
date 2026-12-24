@@ -94,9 +94,7 @@ class DemoSupplierCredits {
     if (bill == null || bill.kind != PurchaseKind.bill || bill.state != PurchaseState.approved) {
       throw demoRefused(DkCode.dkd01, 'the bill must be approved first');
     }
-    final p = _b.payables.indexWhere(
-      (r) => r.obligation.purchaseId == billId && r.obligation.creditorKind == CreditorKind.supplier,
-    );
+    final p = _b.supplierRow(billId);
     final o = p < 0 ? null : _b.payables[p].obligation;
     // a bill handed over approved may name its supplier on the payable only
     if ((bill.supplierId ?? o?.creditorId) != supplier) {

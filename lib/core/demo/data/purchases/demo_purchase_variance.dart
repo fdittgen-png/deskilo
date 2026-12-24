@@ -59,7 +59,7 @@ mixin DemoPurchaseVariance on DemoPurchaseBook {
   /// Puts the payable of the bill [purchaseId], just approved, on hold when it does not agree with its order.
   void holdOnVariance(String purchaseId) {
     final variance = varianceOf(purchaseId);
-    final i = payables.indexWhere((r) => r.purchase.id == purchaseId);
+    final i = supplierRow(purchaseId);
     if (variance == null || variance.agrees || i < 0) return;
     store(i, demoHeld(payables[i].obligation, variance.expectedCents));
   }

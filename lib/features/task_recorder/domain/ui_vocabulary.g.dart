@@ -7497,6 +7497,7 @@ const List<String> uiKeyPatterns = [
   'demo-order-{}',
   'demo-order-{}-6',
   'demo-order-{}-{}',
+  'demo-owed-{}',
   'demo-package-{}',
   'demo-party-link-notice-{}',
   'demo-pass-notice-{}',
