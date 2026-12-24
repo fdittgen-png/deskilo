@@ -23348,7 +23348,7 @@
   "reportDesignErrorVersion": "Questo modello viene da una versione più recente di DesKilo.",
   "reportDesignErrorWrongKind": "Questo modello appartiene a un altro report. Lo apra e lo importi lì.",
   "reportDesignExport": "Esporta questo modello",
-  "reportDesignFileLanguageBody": "Questo file è il modello per la lingua «{language}». Vuole importarlo lì?",
+  "reportDesignFileLanguageBody": "Questo file è il modello per la lingua «{language}». Vuole importarlo in quella lingua?",
   "@reportDesignFileLanguageBody": {
     "description": "Question before a design file is imported into another language than the one on the screen: {language} is the one the file names",
     "placeholders": {
@@ -23984,7 +23984,7 @@
   "@reportFieldMeaningWorkspaceAddress": {
     "description": "#966 report guide: meaning of workspace_address"
   },
-  "reportFileLanguageConfirm": "Importa lì",
+  "reportFileLanguageConfirm": "Importa in quella lingua",
   "@reportFileLanguageConfirm": {
     "description": "Button of the question before a file is imported into the language it names"
   },
@@ -24197,7 +24197,7 @@
   "@reportLayoutExport": {
     "description": "Button: export the layout as XML (#875)"
   },
-  "reportLayoutFileLanguageBody": "Questo file è il layout per la lingua «{language}». Vuole importarlo lì?",
+  "reportLayoutFileLanguageBody": "Questo file è il layout per la lingua «{language}». Vuole importarlo in quella lingua?",
   "@reportLayoutFileLanguageBody": {
     "description": "Question before a layout file is imported into another language than the one on the screen: {language} is the one the file names",
     "placeholders": {

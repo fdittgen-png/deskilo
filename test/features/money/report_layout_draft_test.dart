@@ -248,6 +248,18 @@ void main() {
       expect((await save(tester)).forLocale('fr').layoutFor('invoice'), _layout('Bonjour'));
     });
 
+    testWidgets('a file that names no language is for the one on the screen, without a question', (tester) async {
+      await pump(tester, template: base);
+      await tap(tester, _french);
+      picked = _designFile(const ReportBands(header: '# Bonjour')).replaceFirst('  "language": "",\n', '');
+      await tap(tester, _importDesign);
+      picked = _layoutFile('Bonjour').replaceFirst(' language=""', '');
+      await tap(tester, _import);
+      expect(find.byKey(_confirm), findsNothing);
+      final french = (await save(tester)).translations['fr']!;
+      expect((french.header, french.layoutFor('invoice')), ('# Bonjour', _layout('Bonjour')));
+    });
+
     testWidgets('a language the editor does not offer is refused by its name', (tester) async {
       await pump(tester, template: base);
       for (final (key, file) in [

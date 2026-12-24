@@ -91,8 +91,8 @@ class ReportDesignFile {
 
   final String kindId;
 
-  /// '' for the base design, otherwise the language it overlays.
-  final String language;
+  /// '' for the base design, otherwise the language it overlays; null when the file names none.
+  final String? language;
   final ReportBands bands;
 }
 
@@ -270,7 +270,7 @@ ReportDesignFile parseReportDesignFile(
   final language = decoded[_ReportDesignSchema.keyLanguage];
   return ReportDesignFile(
     kindId: kind.id,
-    language: language is String ? language : '',
+    language: language is String ? language : null,
     bands: ReportBands(
       header: band(_ReportDesignSchema.keyHeader),
       body: band(_ReportDesignSchema.keyBody),

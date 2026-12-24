@@ -43084,7 +43084,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String reportDesignFileLanguageBody(String language) {
-    return 'Questo file è il modello per la lingua «$language». Vuole importarlo lì?';
+    return 'Questo file è il modello per la lingua «$language». Vuole importarlo in quella lingua?';
   }
 
   @override
@@ -43735,7 +43735,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'indirizzo dello spazio, o quello della sede del documento';
 
   @override
-  String get reportFileLanguageConfirm => 'Importa lì';
+  String get reportFileLanguageConfirm => 'Importa in quella lingua';
 
   @override
   String reportFileLanguageNotOffered(String language) {
@@ -43908,7 +43908,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String reportLayoutFileLanguageBody(String language) {
-    return 'Questo file è il layout per la lingua «$language». Vuole importarlo lì?';
+    return 'Questo file è il layout per la lingua «$language». Vuole importarlo in quella lingua?';
   }
 
   @override

@@ -50,8 +50,8 @@ class ReportLayoutFile {
 
   final String kindId;
 
-  /// '' for the base design, otherwise the language it overlays.
-  final String language;
+  /// '' for the base design, otherwise the language it overlays; null when the file names none.
+  final String? language;
   final String layoutXml;
 
   /// #880 — the owner's texts of the exported language, so the file
@@ -270,7 +270,7 @@ ReportLayoutFile parseReportLayoutFile(
   }
   return ReportLayoutFile(
     kindId: kind.id,
-    language: root.getAttribute(_ReportLayoutSchema.attrLanguage) ?? '',
+    language: root.getAttribute(_ReportLayoutSchema.attrLanguage),
     layoutXml: layoutXml,
     texts: texts,
   );

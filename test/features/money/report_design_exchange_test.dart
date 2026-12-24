@@ -83,7 +83,7 @@ void main() {
       final parsed = parseReportDesignFile(first, expectedKind: _invoice);
       final second = buildReportDesignFile(
         kind: _invoice,
-        language: parsed.language,
+        language: parsed.language!,
         workspaceName: 'My Space',
         bands: parsed.bands,
         exportedAt: DateTime.utc(2026, 9, 4, 12),

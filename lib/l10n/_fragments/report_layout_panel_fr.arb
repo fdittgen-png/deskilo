@@ -154,7 +154,7 @@
   "@reportFileLanguageTitle": {
     "description": "Title of the question before a design or layout file is imported into the language it names, which is not the one on the screen"
   },
-  "reportDesignFileLanguageBody": "Ce fichier est la maquette pour la langue « {language} ». L’importer là ?",
+  "reportDesignFileLanguageBody": "Ce fichier est la maquette pour la langue « {language} ». L’importer dans cette langue ?",
   "@reportDesignFileLanguageBody": {
     "description": "Question before a design file is imported into another language than the one on the screen: {language} is the one the file names",
     "placeholders": {
@@ -163,7 +163,7 @@
       }
     }
   },
-  "reportLayoutFileLanguageBody": "Ce fichier est la maquette pour la langue « {language} ». L’importer là ?",
+  "reportLayoutFileLanguageBody": "Ce fichier est la maquette pour la langue « {language} ». L’importer dans cette langue ?",
   "@reportLayoutFileLanguageBody": {
     "description": "Question before a layout file is imported into another language than the one on the screen: {language} is the one the file names",
     "placeholders": {
@@ -180,7 +180,7 @@
   "@reportLayoutFileLanguageReplaces": {
     "description": "Second paragraph of the question before a layout file is imported into another language, when that language has a layout"
   },
-  "reportFileLanguageConfirm": "Importer là",
+  "reportFileLanguageConfirm": "Importer dans cette langue",
   "@reportFileLanguageConfirm": {
     "description": "Button of the question before a file is imported into the language it names"
   },

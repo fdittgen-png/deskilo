@@ -20,20 +20,22 @@ import 'report_editor_dialogs.dart';
 
 /// What the report editor does with files, over its drafts.
 mixin ReportFileEditorActions on ReportTemplateEditorActions {
-  /// Opens [language], the one a file names, so that what the file brings lands there. False when it must not: the person
-  /// said no, or the editor does not offer that language, which is said.
+  /// Opens [named], the language a file names, so that what the file brings lands there; a file that names none is for the
+  /// language on the screen. False when it must not: the person said no, or the editor does not offer that language, which
+  /// is said.
   ///
   /// At most one question is asked. On the screen's own language it is [replaceBody], and only when there [isTaken] the
   /// place the file goes to. For another language it is [question] with its name, followed by [replaced] when the place
   /// is taken there.
   Future<bool> _openLanguageOfFile(
-    String language, {
+    String? named, {
     required bool Function(ReportDraft draft) isTaken,
     required String replaceBody,
     required String Function(String language) question,
     required String replaced,
   }) async {
     final l10n = context.l10n;
+    final language = named ?? editorLang;
     if (language.isNotEmpty && !reportTemplateLanguages.contains(language)) {
       AppSnack.error(context, l10n.reportFileLanguageNotOffered(reportLanguageName(l10n, language)));
       return false;
