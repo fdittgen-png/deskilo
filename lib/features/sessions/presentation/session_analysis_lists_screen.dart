@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -35,13 +37,20 @@ class ClassesAheadScreen extends ConsumerWidget {
     final l = context.l10n;
     final format = ref.watch(appFormatProvider);
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
-    if (workspaceId == null) return MasterListPage(title: l.classesAheadTitle, table: const LoadingView());
+    if (workspaceId == null) {
+      return MasterListPage(
+        title: l.classesAheadTitle,
+        actions: [HelpDot(l.classesAheadTitle, anchor: HelpAnchor.workspaceOverview)],
+        table: const LoadingView(),
+      );
+    }
     final read = ref.watch(classesAheadProvider(workspaceId)).settledRead;
     String starts(ClassAhead c) =>
         '${format.dates(DateShape.weekdayMonthDay).format(format.wall(c.startsAt))} · ${format.time(c.startsAt)}';
     String places(ClassAhead c) => l.overviewClassPlacesOf(format.number(c.taken), format.number(c.places));
     return MasterListPage(
       title: l.classesAheadTitle,
+      actions: [HelpDot(l.classesAheadTitle, anchor: HelpAnchor.workspaceOverview)],
       intro: switch (read.value?.days) {
         final days? => l.overviewClassPlacesDefinition(days),
         null => null,
@@ -101,7 +110,13 @@ class PassesEndingScreen extends ConsumerWidget {
     final l = context.l10n;
     final format = ref.watch(appFormatProvider);
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
-    if (workspaceId == null) return MasterListPage(title: l.overviewPassesEnding, table: const LoadingView());
+    if (workspaceId == null) {
+      return MasterListPage(
+        title: l.overviewPassesEnding,
+        actions: [HelpDot(l.overviewPassesEnding, anchor: HelpAnchor.workspaceOverview)],
+        table: const LoadingView(),
+      );
+    }
     final read = ref
         .watch(passesEndingProvider(workspaceId))
         .shownRead(keep: ref.watch(keepsShownPeopleProvider));
@@ -116,6 +131,7 @@ class PassesEndingScreen extends ConsumerWidget {
     };
     return MasterListPage(
       title: l.overviewPassesEnding,
+      actions: [HelpDot(l.overviewPassesEnding, anchor: HelpAnchor.workspaceOverview)],
       intro: switch (read.value) {
         PassesEnding(:final maxSessions, :final maxDays) => l.overviewPassesEndingRule(maxSessions, maxDays),
         null => null,

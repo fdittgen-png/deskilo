@@ -63,7 +63,7 @@ class OverviewIndicatorTile extends ConsumerWidget {
       _ => '…',
     };
     final trend = _trend(context, ref, result.value, view);
-    return KpiTile(
+    KpiTile tile({VoidCallback? onRetry}) => KpiTile(
       key: ValueKey('overview-tile-${module.id}'),
       tapKey: ValueKey('overview-open-${module.id}'),
       figureKey: ValueKey('overview-value-${module.id}'),
@@ -71,12 +71,13 @@ class OverviewIndicatorTile extends ConsumerWidget {
       figure: figure,
       lines: face?.lines ?? const [],
       note: face?.label == null ? l10n.overviewThisMonth : null,
-      onRetry: failed ? () => ref.invalidate(read) : null,
+      onRetry: onRetry,
       trend: trend?.direction,
       trendChange: trend?.words,
       trendPoints: trend?.points ?? const [],
       onTap: () => context.push(_target),
     );
+    return failed ? tile(onRetry: () => ref.invalidate(read)) : tile();
   }
 }
 
