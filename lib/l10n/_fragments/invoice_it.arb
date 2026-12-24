@@ -1363,7 +1363,5 @@
   "legalSectionEinvoice": "Fatturazione elettronica",
   "legalSectionWindow": "Finestra della busta",
   "legalSectionCountry": "Norme del suo paese",
-  "invoiceStatusUnverified": "In attesa di verifica",
-  "reportDesignerStripLabel": "Striscia in cima alla pagina 2",
-  "reportDesignerBandFault": "{band}: {reason}"
+  "invoiceStatusUnverified": "In attesa di verifica"
 }

@@ -188,7 +188,8 @@ Future<Uint8List?> tryLayoutPdf({
     TraceLogger.instance.warn(
       'money',
       'report layout for $what could not be built — rendering the bands instead',
-      error: e,
+      // the type alone: the text of an error may quote what the document says
+      error: e.runtimeType,
       stackTrace: st,
     );
     return null;

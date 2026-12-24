@@ -32,6 +32,7 @@
 // what stays here is the LIQUID expansion, the invoice placeholder defaults
 // and the report-kind policy. This file re-exports the neutral names so the
 // in-repository callers keep working.
+import 'package:deskilo_document_model/layout_units.dart';
 import 'package:deskilo_document_model/markup_guard.dart';
 import 'package:deskilo_document_model/report_blocks.dart';
 
@@ -86,9 +87,10 @@ RenderedReport? renderReportBands({
       continuation: band(bands.continuation),
     );
   } on Object catch (e, st) {
+    // The type alone: the words of the engine may quote what the document says.
     TraceLogger.instance.warn(
         'money', 'report bands failed — using the built-in layout',
-        error: e, stackTrace: st);
+        error: e.runtimeType, stackTrace: st);
     return null;
   }
 }
@@ -111,9 +113,9 @@ List<ReportBlock> _printedBand(String source, Map<String, Object?> fields) =>
 /// The parts of a document a design writes: the three bands of the page and the strip at the top of page 2.
 enum ReportBandPart { header, body, footer, continuation }
 
-/// A mistake in a design: the band it is in and the template engine's own words for it. The band is no word a person
-/// reads; the designer says its name.
-typedef ReportBandFault = ({ReportBandPart band, String reason});
+/// A mistake in a design: the [band] it is in, and why it cannot be filled, with the placeholder at fault as the place.
+/// The band is no word a person reads; the designer says its name.
+typedef ReportBandFault = ({ReportBandPart band, LayoutException refusal});
 
 /// Why [renderReportBands] answers null for [bands] with [data], for the designer to show. Null when every band renders.
 /// It fills the bands as the renderer does, so that a field without a value is no mistake here and none there.
@@ -131,9 +133,14 @@ ReportBandFault? reportBandsError({
     try {
       _printedBand(source, fields);
     } on Object catch (e, st) {
-      TraceLogger.instance.warn('money', 'report band ${band.name} failed',
-          error: e, stackTrace: st);
-      return (band: band, reason: '$e');
+      final refusal = e is LayoutException
+          ? e
+          : LayoutException(LayoutError.liquid, '$e',
+              place: brokenTagOf(source, fields) ?? layoutExcerpt(source), cause: e, stackTrace: st);
+      // The place is the design's own text. The words of the engine stay out: they may quote what the document says.
+      TraceLogger.instance.warn('money', 'report band ${band.name} failed at ${refusal.place}',
+          stackTrace: refusal.stackTrace ?? st);
+      return (band: band, refusal: refusal);
     }
   }
   return null;

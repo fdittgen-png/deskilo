@@ -5,6 +5,7 @@
 import 'package:deskilo/core/l10n/context_l10n.dart' show englishL10n;
 import 'package:deskilo/core/trace/trace_logger.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
+import 'package:deskilo/features/money/domain/invoice_report.dart' show ReportBandPart;
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/presentation/design_trial.dart';
 import 'package:deskilo/features/money/presentation/invoice_documents.dart' show l10nForLanguage;
@@ -52,7 +53,7 @@ void main() {
   test('a band that cannot be filled is named with its placeholder', () async {
     final refused = await tryDesigns(
         [_trial(invoice, lang: 'fr', bands: const ReportBands(header: '# ok', footer: '{{ number | nosuchfilter }}'))]);
-    expect(refused!.band, DesignBand.footer);
+    expect(refused!.band, ReportBandPart.footer);
     final said = refused.sentence(englishL10n);
     for (final part in ['Invoice', 'French', 'Footer', '{{ number | nosuchfilter }}']) {
       expect(said, contains(part));

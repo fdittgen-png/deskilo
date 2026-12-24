@@ -99,6 +99,15 @@
       }
     }
   },
+  "reportBandErrorLiquid": "Der Platzhalter oder die Bedingung „{place}“ stimmt nicht.",
+  "@reportBandErrorLiquid": {
+    "description": "Why a band of a design cannot be filled, after the name of the band: {place} is the placeholder or condition at fault",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "reportLayoutErrorTooTall": "Das Layout kann nicht gedruckt werden: „{place}“ ist höher als eine Seite.",
   "@reportLayoutErrorTooTall": {
     "description": "Refusal of a layout import: {place} is the element that is taller than a page",

@@ -99,6 +99,15 @@
       }
     }
   },
+  "reportBandErrorLiquid": "Il segnaposto o la condizione «{place}» non è corretto.",
+  "@reportBandErrorLiquid": {
+    "description": "Why a band of a design cannot be filled, after the name of the band: {place} is the placeholder or condition at fault",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "reportLayoutErrorTooTall": "Il layout non si può stampare: «{place}» è più alto di una pagina.",
   "@reportLayoutErrorTooTall": {
     "description": "Refusal of a layout import: {place} is the element that is taller than a page",

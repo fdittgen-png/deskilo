@@ -19599,7 +19599,6 @@ const Set<String> uiLabelKeys = {
   'reportDesignerReplace',
   'reportDesignerReplaceBody',
   'reportDesignerReplaceTitle',
-  'reportDesignerStripLabel',
   'reportDesignerUndo',
   'reportDesignerZoom',
   'reportDesignerZoomFit',

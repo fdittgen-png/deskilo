@@ -106,7 +106,7 @@ void main() {
     test('in a band it is a design that failed: the built-in one takes its place, and the designer says why', () {
       const bands = ReportBands(body: '{% for i in (1..20000) %}a{% endfor %}');
       expect(renderReportBands(bands: bands, data: const {}), isNull);
-      expect(reportBandsError(bands: bands, data: const {})?.reason, contains('(1..20000)'));
+      expect(reportBandsError(bands: bands, data: const {})?.refusal.place, contains('(1..20000)'));
       const few = ReportBands(body: '{% for i in (1..3) %}a\n{% endfor %}');
       expect(renderReportBands(bands: few, data: const {})!.body, hasLength(greaterThanOrEqualTo(3)));
     });

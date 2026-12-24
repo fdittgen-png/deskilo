@@ -54,6 +54,9 @@ Finder _keyPrefix(String prefix) => find.byWidgetPredicate((w) {
       return key is ValueKey<String> && key.value.startsWith(prefix);
     });
 
+/// A placeholder no band can fill.
+const _fault = '{{ number | nosuchfilter }}';
+
 void main() {
   group('image markup (#822)', () {
     test('![name|size|align] parses and round-trips; a bare name stays '
@@ -73,14 +76,14 @@ void main() {
       expect(reportImageAlignment(block.align), Alignment.centerRight);
     });
 
-    test('a broken band names itself and the engine\'s reason; a sound '
+    test('a broken band names itself and the placeholder at fault; a sound '
         'one reports nothing', () {
       const broken =
           ReportBands(header: '# ok', footer: '{{ number | nosuchfilter }}');
       final why = reportBandsError(bands: broken, data: const {'voided': false});
       expect(why, isNotNull);
       expect(why!.band, ReportBandPart.footer);
-      expect(why.reason, contains('nosuchfilter'));
+      expect(why.refusal.place, '{{ number | nosuchfilter }}');
       expect(
           reportBandsError(
               bands: const ReportBands(header: '# {{ number }}'),
@@ -102,17 +105,24 @@ void main() {
       expect(reportBandsError(bands: broken, data: const {})?.band, ReportBandPart.body);
     });
 
-    test('a mistake names its band by the label the designer shows, in each language', () {
+    test('a mistake is told with its band and the placeholder at fault, in each language', () {
       for (final locale in AppLocalizations.supportedLocales) {
         final l10n = lookupAppLocalizations(locale);
         final names = {for (final band in ReportBandPart.values) band: reportBandName(band, l10n)};
-        expect(names[ReportBandPart.header], l10n.invoiceTemplateHeaderLabel);
-        expect(names[ReportBandPart.body], l10n.invoiceTemplateBodyLabel);
-        expect(names[ReportBandPart.footer], l10n.invoiceTemplateFooterLabel);
         expect(names.values.toSet(), hasLength(4), reason: '$locale');
         for (final MapEntry(key: band, value: name) in names.entries) {
-          final text = reportBandFaultText((band: band, reason: 'why'), l10n);
-          expect(text, allOf(startsWith(name), endsWith('why')), reason: '$locale');
+          final fault = reportBandsError(
+            bands: switch (band) {
+              ReportBandPart.header => const ReportBands(header: _fault),
+              ReportBandPart.body => const ReportBands(body: _fault),
+              ReportBandPart.footer => const ReportBands(footer: _fault),
+              ReportBandPart.continuation => const ReportBands(header: '# ok', continuation: _fault),
+            },
+            data: const {},
+          )!;
+          expect(fault.band, band);
+          final text = reportBandFaultText(fault, l10n);
+          expect(text, allOf(startsWith(name), contains(_fault)), reason: '$locale');
           expect(text, isNot(contains(band.name)), reason: '$locale');
         }
       }

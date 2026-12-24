@@ -1363,7 +1363,5 @@
   "legalSectionEinvoice": "Facturation électronique",
   "legalSectionWindow": "Fenêtre d'enveloppe",
   "legalSectionCountry": "Règles de votre pays",
-  "invoiceStatusUnverified": "En attente de vérification",
-  "reportDesignerStripLabel": "Bandeau en haut de la page 2",
-  "reportDesignerBandFault": "{band} : {reason}"
+  "invoiceStatusUnverified": "En attente de vérification"
 }

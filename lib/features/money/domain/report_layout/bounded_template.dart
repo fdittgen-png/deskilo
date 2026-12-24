@@ -6,6 +6,7 @@
 // what it does. One thing is read in the text before the engine starts, because the engine passes over it in silence and
 // looks for the missing end again and again: a block that is not closed. The tags are found the way the engine finds them
 // (text in quotes, comments and raw passages, the lines of a liquid tag).
+import 'package:deskilo_document_model/layout_units.dart' show layoutExcerpt;
 import 'package:deskilo_document_model/layout_xml.dart';
 
 import 'template_work.dart';
@@ -26,6 +27,24 @@ String Function(Map<String, Object?> data) boundedTemplate(String source, {bool 
   _refuseUnbalanced(_tagsOf(source), strict: strict);
   return (data) => runTemplate(source, data);
 }
+
+/// The first placeholder or condition of [source], a layout or a band, that the engine cannot fill with [data], as short
+/// as a message has room for. Null when each of them can be filled by itself. The engine names line 1 for every fault, so
+/// each one is tried alone.
+String? brokenTagOf(String source, Map<String, Object?> data) {
+  for (final tag in _placeholders.allMatches(source)) {
+    try {
+      boundedTemplate(tag[0]!)(data);
+    } on Object {
+      // trace-exempt: the failure is the answer; the engine's own error travels with the refusal.
+      return layoutExcerpt(tag[0]!);
+    }
+  }
+  return null;
+}
+
+/// Every placeholder and condition of a design; one that is not closed runs to the end of its line.
+final RegExp _placeholders = RegExp(r'\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}|\{[{%][^\n]*');
 
 /// One placeholder or tag of a design.
 class _Tag {

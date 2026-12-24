@@ -1363,7 +1363,5 @@
   "legalSectionEinvoice": "E-Rechnung",
   "legalSectionWindow": "Fensterumschlag",
   "legalSectionCountry": "Regeln Ihres Landes",
-  "invoiceStatusUnverified": "Wartet auf Prüfung",
-  "reportDesignerStripLabel": "Streifen oben auf Seite 2",
-  "reportDesignerBandFault": "{band}: {reason}"
+  "invoiceStatusUnverified": "Wartet auf Prüfung"
 }
