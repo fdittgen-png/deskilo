@@ -14,6 +14,8 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/realtime/saved_to.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -25,147 +27,108 @@ import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/stock_reads.dart';
-import '../domain/item_groups.dart';
-import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
 import '../domain/stock_drafts.dart';
 import '../domain/stock_variants.dart';
-import '../providers/stock_item_providers.dart' show shownStockSuppliersProvider;
+import '../providers/stock_item_providers.dart' show stockItemMappingsProvider;
+import '../providers/stock_providers.dart' show stockConfigCommandsProvider;
 import 'stock_config_text.dart';
 import 'stock_quantity_field.dart';
 
 /// The supplier articles of [itemId], each opening its editor; one is added
 /// from the button.
-///
-/// [groups]: where the business has item groups, so an article without a unit of its own can show the one its item's group buys it in (#4479).
 Future<void> showStockMappings(
-  BuildContext context,
-  StockConfigCommands commands, {
+  BuildContext context, {
   required String workspaceId,
   required String itemId,
   required String itemName,
-  ItemGroups? groups,
 }) => showTask<void>(
   context,
   size: TaskSize.standard,
-  builder: (_) => _MappingsSheet(commands: commands, workspaceId: workspaceId, itemId: itemId, itemName: itemName, groups: groups),
+  builder: (_) => _MappingsSheet(workspaceId: workspaceId, itemId: itemId, itemName: itemName),
 );
 
-class _Loaded {
-  const _Loaded(this.item, this.mappings, this.suppliers, this.variants, this.inheritedUnit);
+/// The articles of one item as the item's page reads them too, so a saved one is in both when its editor closes.
+class _MappingsSheet extends ConsumerWidget {
+  const _MappingsSheet({required this.workspaceId, required this.itemId, required this.itemName});
 
-  final StockItemConfig item;
-  final List<SupplierItemMapping> mappings;
-  final List<StockSupplierRef> suppliers;
-  final List<StockVariant> variants;
-
-  /// #4479 -- the unit the item's group buys it in, as in force for the item: what an article without a unit of its own follows.
-  final String? inheritedUnit;
-}
-
-class _MappingsSheet extends ConsumerStatefulWidget {
-  const _MappingsSheet({
-    required this.commands,
-    required this.workspaceId,
-    required this.itemId,
-    required this.itemName,
-    required this.groups,
-  });
-
-  final ItemGroups? groups;
-  final StockConfigCommands commands;
   final String workspaceId;
   final String itemId;
   final String itemName;
 
   @override
-  ConsumerState<_MappingsSheet> createState() => _MappingsSheetState();
-}
-
-class _MappingsSheetState extends ConsumerState<_MappingsSheet> {
-  late Future<_Loaded> _loaded = _read();
-
-  /// Reads the articles and what their editor chooses from, the suppliers named as the pages show them.
-  Future<_Loaded> _read() async {
-    final shown = ref.read(shownStockSuppliersProvider(widget.workspaceId));
-    final read = await StockReads(widget.commands, groups: widget.groups).mappingsOf(widget.workspaceId, widget.itemId);
-    return _Loaded(read.item, read.mappings, await shown(read.suppliers), read.variants, read.inheritedUnit);
-  }
-
-  Future<void> _edit(_Loaded data, SupplierItemMapping? mapping) async {
-    final saved = await _showMappingEditor(context, widget.commands, workspaceId: widget.workspaceId, data: data, mapping: mapping);
-    if (saved && mounted) {
-      setState(() {
-        _loaded = _read();
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final provider = stockItemMappingsProvider((workspaceId: workspaceId, itemId: itemId));
+    ref.listen(provider, (_, next) {
+      if (next case AsyncError(:final error, :final stackTrace)) {
+        TraceLogger.instance.warn('stock', 'the supplier articles could not be read', error: error, stackTrace: stackTrace);
+      }
+    });
+    final read = ref.watch(provider).settledRead;
     return ReadTaskFrame(
-      title: l10n.stockMappingsTitle(widget.itemName),
-      child: FutureBuilder<_Loaded>(
-        future: _loaded,
-        builder: (context, snapshot) {
-          final reading = snapshot.connectionState != ConnectionState.done;
-          if (snapshot.error case final error? when !reading) {
-            TraceLogger.instance.warn('stock', 'the supplier articles could not be read', error: error, stackTrace: snapshot.stackTrace);
-            return ReadFailureBanner(
-              key: const ValueKey('stock-mappings-failed'),
-              error: error,
-              onRetry: () => setState(() {
-                _loaded = _read();
-              }),
-            );
-          }
-          // the articles of before stay while they are read again after an edit
-          final data = snapshot.data;
-          if (data == null) return const ReadTaskWaiting();
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (data.mappings.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-                  child: Text(l10n.stockMappingNone, key: const ValueKey('stock-mappings-none')),
-                ),
-              for (final m in data.mappings)
-                ListTile(
-                  key: ValueKey('stock-mapping-${m.id}'),
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(m.articleRef),
-                  subtitle: Text(
-                    data.suppliers.where((s) => s.id == m.supplierId).map((s) => s.name).firstOrNull ?? '',
-                  ),
-                  onTap: () => _edit(data, m),
-                ),
-              TextButton.icon(
-                key: const ValueKey('stock-mapping-add'),
-                icon: const Icon(Icons.add),
-                label: Text(l10n.stockMappingAdd),
-                onPressed: () => _edit(data, null),
-              ),
-            ],
-          );
-        },
-      ),
+      title: l10n.stockMappingsTitle(itemName),
+      child: switch (read) {
+        AsyncError(:final error) => ReadFailureBanner(
+          key: const ValueKey('stock-mappings-failed'),
+          error: error,
+          onRetry: () => ref.invalidate(provider),
+        ),
+        AsyncValue(hasValue: true, :final value?) => _list(context, ref, value, current: read.isCurrent),
+        _ => const ReadTaskWaiting(),
+      },
+    );
+  }
+
+  /// The articles of [data]. While they are read again ([current] is false) they stay, none of them opens, and a line
+  /// says that the page is reading.
+  Widget _list(BuildContext context, WidgetRef ref, StockMappingsRead data, {required bool current}) {
+    final l10n = context.l10n;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (!current) const LinearProgressIndicator(key: ValueKey('read-refreshing')),
+        // "none yet" is only what the present answer says
+        if (current && data.mappings.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+            child: Text(l10n.stockMappingNone, key: const ValueKey('stock-mappings-none')),
+          ),
+        for (final m in data.mappings)
+          ListTile(
+            key: ValueKey('stock-mapping-${m.id}'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(m.articleRef),
+            subtitle: Text(
+              data.suppliers.where((s) => s.id == m.supplierId).map((s) => s.name).firstOrNull ?? '',
+            ),
+            onTap: current ? () => _showMappingEditor(context, ref, workspaceId: workspaceId, data: data, mapping: m) : null,
+          ),
+        TextButton.icon(
+          key: const ValueKey('stock-mapping-add'),
+          icon: const Icon(Icons.add),
+          label: Text(l10n.stockMappingAdd),
+          onPressed: current ? () => _showMappingEditor(context, ref, workspaceId: workspaceId, data: data, mapping: null) : null,
+        ),
+      ],
     );
   }
 }
 
+/// Opens the editor of [mapping], or of a new article. It closes when the saved article is in the list.
 Future<bool> _showMappingEditor(
   BuildContext context,
-  StockConfigCommands commands, {
+  WidgetRef ref, {
   required String workspaceId,
-  required _Loaded data,
+  required StockMappingsRead data,
   required SupplierItemMapping? mapping,
 }) {
   final l10n = context.l10n;
   final format = appFormatOf(context);
   final draft = _MappingDraft(data, mapping, format);
+  final commands = ref.read(stockConfigCommandsProvider);
+  final saves = SavedTables(ref, const ['supplier_item_mappings']);
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -178,7 +141,7 @@ Future<bool> _showMappingEditor(
         if (draft.article.text.trim().isEmpty) 'article_ref': l10n.stockRequiredArticle,
         ...draft.termProblems(l10n),
       },
-      onSubmit: () => draft.save(l10n, commands, workspaceId),
+      onSubmit: () => draft.save(l10n, commands, workspaceId, saves),
       builder: draft.build,
     ),
   );
@@ -206,7 +169,7 @@ class _MappingDraft {
 
   static String _quantityText(double? q) => q == null ? '' : (q == q.roundToDouble() ? q.toInt().toString() : q.toString());
 
-  final _Loaded data;
+  final StockMappingsRead data;
   final SupplierItemMapping? mapping;
   final AppFormat format;
   final TextEditingController article;
@@ -257,8 +220,10 @@ class _MappingDraft {
     if (lead.text.trim().isNotEmpty && int.tryParse(lead.text.trim()) == null) 'lead_days': l10n.stockReasonMalformed,
   };
 
-  Future<String?> save(AppLocalizations l10n, StockConfigCommands commands, String workspaceId) async {
+  /// Saves the article and reads again what [saves] names; null once it is done, else the sentence for the form.
+  Future<String?> save(AppLocalizations l10n, StockConfigCommands commands, String workspaceId, SavedTables saves) async {
     return guardSave(
+      saves: saves,
       domain: 'stock',
       message: 'a supplier article was not saved',
       requestId: requestId,
