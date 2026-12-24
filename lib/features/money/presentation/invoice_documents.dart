@@ -41,6 +41,7 @@ import '../domain/seller_address.dart';
 import '../providers/money_providers.dart';
 import '../providers/money_workspace_seam.dart';
 import '../providers/usage_providers.dart';
+import 'design_fallbacks.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference, workspaceTaxReference;
 import 'invoice_document_locale.dart';
 import 'invoice_factur_x_xml.dart';
@@ -189,7 +190,7 @@ void refreshLetterDocSources(WidgetRef ref, String docId) {
 
 /// Renders letter document [docId] through the workspace's template
 /// bands (or the shipped default — a broken template never blocks, the
-/// #470 contract).
+/// #470 contract; own bands that do not render are reported to the person).
 InvoiceReport renderLetterDoc(
   BuildContext context,
   WidgetRef ref, {
@@ -202,10 +203,16 @@ InvoiceReport renderLetterDoc(
       ? context.l10n
       : l10nForLanguage(language);
   final template = invoicePdfTemplateFor(ref).forLocale(language);
-  final bands = template.docBands(docId) ?? defaultBandsForDoc(docId, l10n);
+  final own = template.docBands(docId);
   // #880 — the owner's texts ride beside the data for every document.
   final texted = withOwnerTexts(data, template.texts);
-  return (renderReportBands(bands: bands, data: texted) ?? renderReportBands(
+  final printed = own == null ? null : renderReportBands(bands: own, data: texted);
+  // Bands behind a layout are only its substitute: which design the paper then
+  // lost is known where the layout is printed, and is reported there.
+  if (own != null && printed == null && letterLayoutXml(ref, docId: docId, language: language, l10n: l10n) == null) {
+    designFallbacks.add();
+  }
+  return (printed ?? renderReportBands(
       bands: defaultBandsForDoc(docId, l10n), data: texted)!).numberedFor(docId);
 }
 
@@ -373,8 +380,10 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
       image: options.reportImage,
     );
     if (bytes != null) return (bytes: bytes, fileName: '$stem.pdf');
+    if (template.ownsLayout(layoutXml)) designFallbacks.add();
   }
   final report = renderReportBands(bands: bands, data: withOwnerTexts(reportData, template.texts));
+  if (report == null && bands.hasBands) designFallbacks.add();
   final bytes = await buildInvoicePdf(printedWith(report, await reportImagesOf(report, options.reportImage)));
   return (bytes: bytes, fileName: '$stem.pdf');
 }

@@ -42633,6 +42633,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportBadgesTitle => 'Member badges';
 
   @override
+  String get reportBusinessDesignNotPrinted =>
+      'The business\'s own design could not be printed; another one was used.';
+
+  @override
   String get reportCoaAccounts => 'Suggested accounts';
 
   @override
@@ -43521,6 +43525,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportMarkupTable => 'A table row, one cell per |';
+
+  @override
+  String get reportOpenEditor => 'Open the report editor';
+
+  @override
+  String get reportOwnDesignNotPrinted =>
+      'Your own design could not be printed; another one was used.';
 
   @override
   String get reportPaymentsPeriodTotal => 'Payments this period';

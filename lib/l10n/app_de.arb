@@ -23294,6 +23294,7 @@
   "@reportBadgesTitle": {
     "description": "#671 - report document text (reportBadgesTitle)"
   },
+  "reportBusinessDesignNotPrinted": "Das eigene Layout des Unternehmens konnte nicht gedruckt werden; ein anderes wurde verwendet.",
   "reportCoaAccounts": "Vorgeschlagene Konten",
   "@reportCoaAccounts": {
     "description": "#671 - report document text (reportCoaAccounts)"
@@ -24174,6 +24175,8 @@
   "@reportMarkupTable": {
     "description": "#966 report guide: reportMarkupTable"
   },
+  "reportOpenEditor": "Berichtseditor öffnen",
+  "reportOwnDesignNotPrinted": "Ihr eigenes Layout konnte nicht gedruckt werden; ein anderes wurde verwendet.",
   "reportPaymentsPeriodTotal": "Zahlungen im Zeitraum",
   "@reportPaymentsPeriodTotal": {
     "description": "#955/#956 audit follow-ups: reportPaymentsPeriodTotal"

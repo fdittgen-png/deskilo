@@ -56161,6 +56161,10 @@
   "@reportBadgesTitle": {
     "description": "#671 - report document text (reportBadgesTitle)"
   },
+  "reportBusinessDesignNotPrinted": "The business's own design could not be printed; another one was used.",
+  "@reportBusinessDesignNotPrinted": {
+    "description": "The same notice to someone who may not design: a fact about the business, without a button."
+  },
   "reportCoaAccounts": "Suggested accounts",
   "@reportCoaAccounts": {
     "description": "#671 - report document text (reportCoaAccounts)"
@@ -57254,6 +57258,14 @@
   "reportMarkupTable": "A table row, one cell per |",
   "@reportMarkupTable": {
     "description": "#966 report guide: reportMarkupTable"
+  },
+  "reportOpenEditor": "Open the report editor",
+  "@reportOpenEditor": {
+    "description": "Button of the notice reportOwnDesignNotPrinted: opens the page where reports are designed (reportEditorTitle)."
+  },
+  "reportOwnDesignNotPrinted": "Your own design could not be printed; another one was used.",
+  "@reportOwnDesignNotPrinted": {
+    "description": "Notice after a document was made, to someone who may design: the business's own report design was refused and another design printed in its place."
   },
   "reportPaymentsPeriodTotal": "Payments this period",
   "@reportPaymentsPeriodTotal": {

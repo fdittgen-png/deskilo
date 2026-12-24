@@ -43063,6 +43063,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportBadgesTitle => 'Mitglieder-Badges';
 
   @override
+  String get reportBusinessDesignNotPrinted =>
+      'Das eigene Layout des Unternehmens konnte nicht gedruckt werden; ein anderes wurde verwendet.';
+
+  @override
   String get reportCoaAccounts => 'Vorgeschlagene Konten';
 
   @override
@@ -43965,6 +43969,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportMarkupTable => 'Eine Tabellenzeile, eine Zelle je |';
+
+  @override
+  String get reportOpenEditor => 'Berichtseditor öffnen';
+
+  @override
+  String get reportOwnDesignNotPrinted =>
+      'Ihr eigenes Layout konnte nicht gedruckt werden; ein anderes wurde verwendet.';
 
   @override
   String get reportPaymentsPeriodTotal => 'Zahlungen im Zeitraum';

@@ -21,6 +21,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../domain/invoice_pdf.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_kind.dart';
+import 'design_fallbacks.dart' show reportRefusedLayout;
 import 'invoice_documents.dart' show developmentMark;
 import 'report_image_resolve.dart';
 import 'report_layout_actions.dart';
@@ -66,7 +67,8 @@ Future<({Uint8List bytes, String fileName})> letterDocPdf(
 /// source's `images` are the document's own pictures, by the name its
 /// markup gives them, in the positioned layout and the bands alike.
 /// #3852 — both engines print it on the business's paper when its [kind]
-/// declares that paper, else on its design's own.
+/// declares that paper, else on its design's own. An own layout that is
+/// refused is reported to the person, and the bands are printed.
 Future<({Uint8List bytes, String fileName})> letterPdfOf(
   WidgetRef ref,
   ({
@@ -114,6 +116,7 @@ Future<({Uint8List bytes, String fileName})> letterPdfOf(
     if (bytes != null) {
       return (bytes: bytes, fileName: '${safeFileSlug(title)}.pdf');
     }
+    reportRefusedLayout(ref, layoutXml);
   }
   final bytes = await buildBandedLetterPdf(
     report: InvoiceReport(
