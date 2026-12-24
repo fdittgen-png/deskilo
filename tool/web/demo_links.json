@@ -18,6 +18,7 @@
     {"space":"milan","business":"Navigli Coworking Milano","persona":"admin","to":"/reserve"},
     {"space":"milan","business":"Navigli Coworking Milano","persona":"member","to":"/money"},
     {"space":"practice","business":"Lindner Beratung","persona":"owner","to":"/money"},
+    {"space":"practice","business":"Lindner Beratung","persona":"admin","to":"/calendar"},
     {"space":"practice","business":"Lindner Beratung","persona":"member","to":"/calendar"},
     {"space":"freelancer","business":"Kessler Conseil","persona":"member","to":"/money"},
     {"space":"shop","business":"Épicerie du Marché","persona":"member","to":"/workspace-overview"},

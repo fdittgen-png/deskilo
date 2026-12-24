@@ -7,7 +7,7 @@
 //   node tool/web/demo_smoke.mjs --site https://host/path/ ...   a site that is there already
 //   BROWSER_EXECUTABLE=<path> picks a browser the machine already has.
 //
-// Each link opens at BOTH widths: the list has 23 links, which is 46 loads,
+// Each link opens at BOTH widths: the list has 24 links, which is 48 loads,
 // four at a time. Beyond 60 loads a link opens once and the widths take turns
 // within a business (loadsOf), so that the step keeps to about four minutes.
 //
