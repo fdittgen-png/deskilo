@@ -61532,7 +61532,7 @@ abstract class AppLocalizations {
   /// #2574 supplier credit notes
   ///
   /// In en, this message translates to:
-  /// **'It was not applied. A credit note goes to an approved bill of the same supplier that still owes at least that much, or another person has to apply it.'**
+  /// **'It was not applied. A credit note goes to an approved bill of the same supplier and takes back at most what that bill charged; or another person has to apply it.'**
   String get purchasesCreditRefused;
 
   /// #2574 supplier bills

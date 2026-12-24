@@ -5,6 +5,8 @@
 // which control an action is done with is said by the feature that owns them,
 // and read here from the app's list of all.
 import 'package:deskilo_task_recording/action_catalogue.dart';
+import 'package:deskilo_task_recording/guide_destination.dart'
+    show guideStepControl;
 import 'package:deskilo_task_recording/page_catalogue.dart';
 import 'package:deskilo_task_recording/task_guide.dart' show GuideStep;
 
@@ -96,6 +98,7 @@ class AppPageCatalogue implements PageCatalogue {
 
   /// The page a guide can open by itself for a step on [page]: the page, or
   /// the list of a record that only the reader can choose.
+  @override
   String? entryOf(String page) => isPagePattern(page) ? listOf(page) : page;
 
   /// The page the surface [id] is on; null for a surface of no page.
@@ -107,16 +110,10 @@ class AppPageCatalogue implements PageCatalogue {
   String? pageOfAction(String? id) =>
       pageOfSurface(_registry.action(id)?.surface);
 
-  /// The key of the control the reader needs for [step]: the one its action
-  /// is done with, else the button its recorded command was started with.
-  /// Null when the step happens anywhere (the host then only says it).
-  String? controlOf(GuideStep step) {
-    final spec = _registry.action(step.action);
-    final target = step.target;
-    return spec?.control ??
-        (target == null ? null : spec?.controlOf?.call(target)) ??
-        step.anchor;
-  }
+  /// The key of the control the reader needs for [step], by the app's
+  /// registry; null when the step happens anywhere.
+  String? controlOf(GuideStep step) =>
+      guideStepControl(step, registry: _registry);
 
   /// The message key of the words that ask a reader to do the action [id];
   /// null for one that is only named.

@@ -4439,12 +4439,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String bankSupplierRefund(String supplier, String number) {
-    return 'Reembolso de $supplier, nota de crédito $number';
+    return 'Reembolso de $supplier, abono $number';
   }
 
   @override
   String get bankSupplierRefundBody =>
-      'Un proveedor debe dinero a la empresa por una nota de crédito. Si usted concilia el movimiento, salda lo que debe el proveedor; no se registra ningún gasto ni IVA.';
+      'Un proveedor debe dinero a la empresa por un abono. Si usted concilia el movimiento, salda lo que debe el proveedor; no se registra ningún gasto ni IVA.';
 
   @override
   String get bankSupplierRefundTitle => '¿Le devuelve dinero un proveedor?';
@@ -39808,16 +39808,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchasesCreditApplied =>
-      'Aplicado: la deuda se reduce con la nota de crédito';
+      'Aplicado: la deuda se reduce con el abono';
 
   @override
   String purchasesCreditLine(String amount, String reference) {
-    return 'Nota de crédito · $amount · $reference';
+    return 'Abono · $amount · $reference';
   }
 
   @override
   String get purchasesCreditRefused =>
-      'No se aplicó. Una nota de crédito se aplica a una factura aprobada del mismo proveedor que aún deba al menos ese importe, o tiene que aplicarlo otra persona.';
+      'No se aplicó. Un abono se aplica a una factura aprobada del mismo proveedor y devuelve como máximo lo que esta cobró; también puede que tenga que aplicarlo otra persona.';
 
   @override
   String get purchasesDecisionRefused =>
@@ -39925,7 +39925,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchasesKindBill => 'Factura de proveedor';
 
   @override
-  String get purchasesKindCreditNote => 'Nota de crédito';
+  String get purchasesKindCreditNote => 'Abono';
 
   @override
   String get purchasesKindReceipt => 'Recibo de miembro';
@@ -42516,7 +42516,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refusalSupplierCreditUsedUp =>
-      'No queda nada de esta nota de crédito: una factura u otro movimiento la ha utilizado entretanto. No se cambió nada.';
+      'No queda nada de este abono: una factura u otro movimiento lo ha utilizado entretanto. No se cambió nada.';
 
   @override
   String get refusalSupplierReferenceTaken =>
@@ -42524,7 +42524,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refusalSupplierRefundClosedPeriod =>
-      'Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con la nota de crédito. No se cambió nada; solo el propietario puede reabrir el periodo.';
+      'Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con el abono. No se cambió nada; solo el propietario puede reabrir el periodo.';
 
   @override
   String get refusalTillEnforceByCommand =>

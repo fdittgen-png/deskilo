@@ -40001,7 +40001,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesCreditRefused =>
-      'Il n\'a pas été appliqué. Un avoir s\'applique à une facture approuvée du même fournisseur dont le reste dû est au moins égal, ou une autre personne doit l\'appliquer.';
+      'Il n\'a pas été appliqué. Un avoir s\'applique à une facture approuvée du même fournisseur et reprend au plus ce qu\'elle a facturé ; ou une autre personne doit l\'appliquer.';
 
   @override
   String get purchasesDecisionRefused =>

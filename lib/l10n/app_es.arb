@@ -2039,8 +2039,8 @@
   "bankStatementsIntro": "Importe los archivos que genera su banco. Cada movimiento se lee una sola vez; los pagos se concilian con sus facturas cuando usted confirma.",
   "bankStatementsLoadFailed": "No se han podido cargar los extractos bancarios.",
   "bankStatementsTitle": "Extractos bancarios",
-  "bankSupplierRefund": "Reembolso de {supplier}, nota de crédito {number}",
-  "bankSupplierRefundBody": "Un proveedor debe dinero a la empresa por una nota de crédito. Si usted concilia el movimiento, salda lo que debe el proveedor; no se registra ningún gasto ni IVA.",
+  "bankSupplierRefund": "Reembolso de {supplier}, abono {number}",
+  "bankSupplierRefundBody": "Un proveedor debe dinero a la empresa por un abono. Si usted concilia el movimiento, salda lo que debe el proveedor; no se registra ningún gasto ni IVA.",
   "bankSupplierRefundTitle": "¿Le devuelve dinero un proveedor?",
   "bankSupplierRefundUndo": "Deshacer el reembolso",
   "bankTakeBackBody": "El pago se anula en la cuenta del cliente con una corrección y el movimiento vuelve a estar abierto. El motivo queda registrado.",
@@ -21574,11 +21574,11 @@
   },
   "purchasesClaimsTitleMixed": "Lo que se debe",
   "purchasesClaimsTitleSupplier": "Pagos al proveedor",
-  "purchasesCreditApplied": "Aplicado: la deuda se reduce con la nota de crédito",
+  "purchasesCreditApplied": "Aplicado: la deuda se reduce con el abono",
   "@purchasesCreditApplied": {
     "description": "#2574 supplier credit notes"
   },
-  "purchasesCreditLine": "Nota de crédito · {amount} · {reference}",
+  "purchasesCreditLine": "Abono · {amount} · {reference}",
   "@purchasesCreditLine": {
     "description": "#2574 supplier credit notes",
     "placeholders": {
@@ -21590,7 +21590,7 @@
       }
     }
   },
-  "purchasesCreditRefused": "No se aplicó. Una nota de crédito se aplica a una factura aprobada del mismo proveedor que aún deba al menos ese importe, o tiene que aplicarlo otra persona.",
+  "purchasesCreditRefused": "No se aplicó. Un abono se aplica a una factura aprobada del mismo proveedor y devuelve como máximo lo que esta cobró; también puede que tenga que aplicarlo otra persona.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
@@ -21663,7 +21663,7 @@
   "@purchasesKindBill": {
     "description": "#2573 purchases"
   },
-  "purchasesKindCreditNote": "Nota de crédito",
+  "purchasesKindCreditNote": "Abono",
   "@purchasesKindCreditNote": {
     "description": "#2573 purchases"
   },
@@ -22984,9 +22984,9 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
-  "refusalSupplierCreditUsedUp": "No queda nada de esta nota de crédito: una factura u otro movimiento la ha utilizado entretanto. No se cambió nada.",
+  "refusalSupplierCreditUsedUp": "No queda nada de este abono: una factura u otro movimiento lo ha utilizado entretanto. No se cambió nada.",
   "refusalSupplierReferenceTaken": "Este número de factura ya está registrado para este proveedor, aunque esa factura se haya anulado o abonado.",
-  "refusalSupplierRefundClosedPeriod": "Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con la nota de crédito. No se cambió nada; solo el propietario puede reabrir el periodo.",
+  "refusalSupplierRefundClosedPeriod": "Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con el abono. No se cambió nada; solo el propietario puede reabrir el periodo.",
   "refusalTillEnforceByCommand": "Solo el propietario activa la exigencia, desde la puesta en servicio de la caja.",
   "refusalTillEnforceRefused": "La puesta en servicio solo se puede exigir cuando las pruebas de la empresa y de cada caja, o una exención, están registradas.",
   "refusalTillNotCommissioned": "Esta caja no está puesta en servicio aquí: registre sus pruebas, o el propietario concede una exención.",

@@ -153,9 +153,9 @@ tapped just before the command, which the ring points at while the step waits. A
 guide with neither is written as schema 3; a file that states 4 and has neither
 is read all the same.
 
-What the player shows, its pane, its circle and its ring, comes from
-`packages/deskilo_task_guide_ui`; the app places it and gives it its words
-(`presentation/guide_host/`).
+What the player shows, its pane, its circle and its ring, and the layer that
+places them come from `packages/deskilo_task_guide_ui`; the app gives the layer
+its words, its pages, its router and its session (`presentation/guide_host/`).
 
 The player compares the pattern with the page on top. While a record of the kind
 is open, "Show me" stays on it, and another page of the same record opens for
