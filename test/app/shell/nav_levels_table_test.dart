@@ -345,6 +345,12 @@ void main() {
             ['members'],
           ),
           (
+            'who sees the pay only: the employees, without the members',
+            {WorkspacePermission.viewPay},
+            'people',
+            ['employees'],
+          ),
+          (
             'who configures payments only: the setup entries, directly',
             {WorkspacePermission.manageIntegrations},
             'sales',

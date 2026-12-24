@@ -18,11 +18,6 @@ import '../../tool/dead_code/scan.dart';
 
 /// `path::name` → why it stays, naming the issue that resolves it.
 const Map<String, String> _allowed = {
-  // The employment of a member before its page: the page and the Demo of the same issue read both.
-  'lib/features/members/data/in_memory_employment_repository.dart::InMemoryEmploymentRepository':
-      '#3856 — the Demo keeps the employment in it',
-  'lib/features/members/data/supabase_employment_repository.dart::SupabaseEmploymentRepository':
-      '#3856 — the employment page reads and writes through it',
   // The registry as JSON and the keys a rows block writes: the generator's own checks read them (feature_registry_sql,
   // feature_countries, feature_registry tests) while the registry moves to rows; #4396 removes them with its last table.
   'lib/features/workspace/domain/feature_registry_sql.dart::featureRegistryJson':

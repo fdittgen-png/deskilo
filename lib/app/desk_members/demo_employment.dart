@@ -1,0 +1,104 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The Demo's employees, in the reference business: Chiara with two terms and one to come, and Elise who has given no bank
+// account. Ada manages the pay, the accountant sees it, Chiara runs the day and sees only her own. Kept in memory under
+// the server's rules for as long as the Demo is open.
+import 'dart:async';
+
+import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter_riverpod/misc.dart' show Override;
+
+import '../../core/demo/demo_persona.dart';
+import '../../core/demo/demo_space_ids.dart';
+import '../../core/demo/seed/demo_session_facts.dart' show demoStudioDaliaMemberId;
+import '../../core/time/clock.dart';
+import '../../features/members/data/in_memory_employment_repository.dart';
+import '../../features/members/domain/employment.dart';
+import '../../features/members/domain/employment_overview.dart';
+import '../../features/members/domain/employment_repository.dart';
+import '../../features/members/providers/employment_providers.dart';
+import '../../features/workspace/domain/payment_details_check.dart';
+import '../../features/workspace/providers/workspace_providers.dart';
+
+/// The employee of the reference business whose terms change, and the one without a bank account.
+@visibleForTesting
+final String demoEmployee = DemoPersona.admin.memberId;
+@visibleForTesting
+const demoEmployeeWithoutAccount = 'member-5';
+
+/// The employment of the Demo in place of the server's: whoever looks at the Demo reads and writes with the rights they
+/// hold at that moment.
+final Override employmentFromDemo = employmentRepositoryProvider.overrideWith((ref) {
+  ref.keepAlive();
+  final clock = ref.read(clockProvider);
+  final dateOf = ref.read(businessDateOfProvider);
+  return demoEmployment(
+    now: clock.now,
+    today: () => dateOf(clock.now()),
+    currencyOf: (id) => ref.read(currentWorkspaceProvider).value?.currencyCode ?? '',
+    reach: (memberId) => ref.read(employmentReachProvider(memberId)),
+  );
+});
+
+/// The seeded employment, its days counted from [today].
+InMemoryEmploymentRepository demoEmployment({
+  required DateTime Function() now,
+  required DateTime Function() today,
+  required String Function(String workspaceId) currencyOf,
+  required EmploymentReach Function(String memberId) reach,
+}) {
+  var seeding = true;
+  final store = InMemoryEmploymentRepository(
+    now: now,
+    today: today,
+    currencyOf: currencyOf,
+    author: DemoPersona.owner.memberId,
+    ibanProblem: (iban) =>
+        paymentDetailProblems(PaymentInstructions(iban: iban), null).isEmpty ? null : 'iban_checksum',
+    // the seed is written before anybody looks
+    reach: (memberId) => seeding ? EmploymentReach.whole : reach(memberId),
+  );
+  _seed(store, today());
+  seeding = false;
+  return store;
+}
+
+/// Writes the terms of the two employees and one account. The store acts at once, before its answers are waited for, so
+/// the seed is whole when this returns.
+void _seed(InMemoryEmploymentRepository store, DateTime today) {
+  /// The first day of the month [months] from this one.
+  DateTime month(int months) => DateTime(today.year, today.month + months);
+  EmploymentChange change(String memberId, int follows, String what) =>
+      EmploymentChange(memberId: memberId, follows: follows, requestId: 'demo-employment-$memberId-$what');
+  void term(String memberId, int follows, DateTime from, int minor, String basis, String number) => unawaited(
+    store.saveTerm(
+      demoFirstSpaceId,
+      change(memberId, follows, '$follows'),
+      validFrom: from,
+      pay: EmploymentPay(
+        monthlyAmountMinor: minor,
+        currencyCode: 'EUR',
+        basis: basis,
+        dueDay: 28,
+        employeeNumber: number,
+      ),
+    ),
+  );
+
+  term(demoEmployee, 0, month(-14), 210000, '35 h', 'P-01');
+  term(demoEmployee, 1, month(-5), 225000, '35 h', 'P-01');
+  // the terms before were ended by these, which is a revision too
+  term(demoEmployee, 3, month(2), 240000, '35 h', 'P-01');
+  unawaited(
+    store.saveAccount(
+      demoFirstSpaceId,
+      change(demoEmployee, 0, 'account'),
+      holder: DemoPersona.admin.person.name,
+      iban: 'FR7630006000011234567890189',
+      bic: '',
+    ),
+  );
+  term(demoEmployeeWithoutAccount, 0, month(-9), 115000, '17.5 h', 'P-02');
+  // the studio's teacher was employed before anybody stated terms: since when is unknown, and so is the amount
+  store.carryOver(demoStudioSpaceId, demoStudioDaliaMemberId);
+}

@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../app/client_record_disposal_wiring.dart' show clientRecordDisposalFromDemo;
 import '../../app/desk_members/demo_client_records.dart' show clientRecordsFromDemo;
+import '../../app/desk_members/demo_employment.dart' show employmentFromDemo;
 import '../../app/session_wiring.dart' show placeClassSpansFromDemo, planClassInRoomFromApp, sessionRoomPlacesFromApp;
 import '../../app/space_rental/place_rate_card.dart' show openPlaceRateCardFromApp;
 import '../../app/space_rental/rentable_places.dart' show rentOutPlacesFromApp;
@@ -43,6 +44,7 @@ final List<Override> demoAppSeams = [
   rentOutPlacesFromApp, // the sites and places a rental is offered for
   // #4182 in place of clientRecordsFromApp: the client records in memory, seeded in the practice
   clientRecordsFromDemo,
+  employmentFromDemo, // in place of the server's: the employees in memory, seeded in the reference business
   clientRecordDisposalFromDemo, // in place of clientRecordDisposalFromApp: the disposal in memory
   tillSessionsFromApp,
   cashReasonsEditableFromApp,
