@@ -5418,6 +5418,32 @@ Si alguien cambió el expediente entretanto, la página lo dice y lo muestra de 
 - Lo que no abarca: las copias fuera de DesKilo, como archivos exportados e impresiones, y las copias de seguridad hasta que caduquen.
 - El negocio fija sus plazos y responde de ellos. DesKilo no propone ninguno.
 
+### Empleo y personal empleado
+
+**Público:** Propietario · Administrador/a
+Con la función «Personal empleado» activada, la ficha de un miembro tiene la sección **Empleo** en lugar del interruptor. Muestra las condiciones de hoy, el **próximo cambio**, el **historial** y si hay una **cuenta bancaria** indicada. Desde aquí no se paga ni se contabiliza nada, y la aplicación no calcula bruto, neto ni impuestos: el importe es el que indica la gestoría.
+
+**Quién lee qué**
+
+- Tú lees tus propias condiciones y tu propia cuenta bancaria.
+- «Ver sueldos» lee las condiciones de todos y si hay una cuenta indicada.
+- «Gestionar sueldos» lee las condiciones y las cuentas, y las cambia.
+- Un propietario cuyo rol no tiene ninguno de los dos derechos lee solo si hay una cuenta indicada.
+- Nadie más tiene la sección.
+
+**Cambiar un empleo** (con «Gestionar sueldos»)
+
+- **Añadir condiciones** a partir de un día. Las que siguen abiertas terminan el día anterior; el formulario lo dice antes de guardar.
+- **Corregir estas condiciones** cuando algo se indicó mal.
+- **Terminar el empleo** en su último día. Las condiciones que empezarían después se retiran; el formulario las nombra.
+- **Indicar la cuenta bancaria**, o decir que ya no hay. Una cuenta que no supera la comprobación se conserva y queda marcada.
+
+El historial conserva cada versión. Un importe que nadie indicó se lee «Importe no indicado» y nunca cuenta como cero. Si otra persona cambió el empleo mientras escribías, el formulario lo dice, lo vuelve a leer y conserva tus datos.
+
+**La página Personal empleado** está en el menú para quien tenga uno de los dos derechos. Muestra de cada persona desde cuándo, el importe, la base, el vencimiento, la cuenta y el próximo cambio, con un total por moneda. Quien no tiene importe aparece nombrado junto al total.
+
+**Las ausencias** están en la misma ficha para quien pueda gestionar miembros, con las ausencias activadas: pedir una ausencia para esta persona, comunicar que está ausente ahora y terminarla cuando vuelva. La persona lo ve en Yo. El motivo no se muestra en la ficha.
+
 ### Lista de asistencia
 
 **Público:** Administrador/a · Propietario

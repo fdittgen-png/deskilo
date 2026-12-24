@@ -29,7 +29,7 @@ begin
                 else '{}'::jsonb end
              || case when v_pay and l_m.member_id is not null then jsonb_build_object('member_id', l_m.member_id,
                   'employment', jsonb_build_object(
-                  'employed', coalesce((select me.employed from public.member_employment me where me.member_id = l_m.member_id), false)))
+                  'employed', public.employment_on(l_m.member_id, public.workspace_today(p_workspace_id))))
                 else '{}'::jsonb end
              order by e.practitioner_id, e.valid_from nulls first, e.kind)
       from public.session_practitioner_engagements e

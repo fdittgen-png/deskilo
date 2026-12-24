@@ -306,6 +306,7 @@ abstract final class HelpAnchor {
   static const sessionAppointments = 'user.sessions.appointments'; // #3637
   static const clientRecords = 'user.members.client-records'; // #4182
   static const clientRecordDisposal = 'user.members.client-record-disposal';
+  static const employment = 'user.members.employment';
   static const sessionRoster = 'user.sessions.roster'; // #3635
   /// Reserving a room, on the day page and in the planner.
   static const sessionRoomReserve = 'user.sessions.reserve-room';

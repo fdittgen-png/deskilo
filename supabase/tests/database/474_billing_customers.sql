@@ -65,7 +65,7 @@ end $f$;
 
 -- ── the catalog and the policy ──
 select ok('manageBillingCustomers' = any (public.role_permission_catalog()), 'the right is in the permission catalog');
-select is(cardinality(public.role_permission_catalog()), 52, 'and the catalog holds fifty-two rights (#4448 configureTill, #4476 overrideTillPrice, #4575 approveCounterDiscounts, #3635 viewRoster and checkInSessions, #4182 the four client record rights, #4356 bookOwnAppointments, reserveRooms, auditClientRecords)');
+select is(cardinality(public.role_permission_catalog()), 54, 'and the catalog holds fifty-four rights (#4448 configureTill, #4476 overrideTillPrice, #4575 approveCounterDiscounts, #3635 viewRoster and checkInSessions, #4182 the four client record rights, #4356 bookOwnAppointments, reserveRooms, auditClientRecords, viewPay, managePay)');
 select ok((select qual from pg_policies where tablename = 'members' and policyname = 'members_select') like '%customer%',
   'members_select leaves a customer-only row to those who read the billing customers');
 
@@ -130,8 +130,8 @@ select is(pg_temp.err(format($s$update public.members set max_active_reservation
   'nor a booking limit or a door');
 select is(pg_temp.err(format($s$update public.members set status = 'customer' where id = %L$s$, pg_temp.u(203))), 'DKU01',
   'and a member is not turned into a customer by an update');
-select is((select count(*) from pg_trigger t where t.tgname = 'customer_subject_refused' and not t.tgisinternal), 14::bigint,
-  'the fourteen grant tables carry the refusal');
+select is((select count(*) from pg_trigger t where t.tgname = 'customer_subject_refused' and not t.tgisinternal), 16::bigint,
+  'the sixteen tables carry the refusal');
 
 -- ── editing ──
 select is(pg_temp.q(1, format($s$select (public.billing_party_save_v1(%L, %L, '{"city": "Beziers"}'::jsonb, 1))->>'revision'$s$, pg_temp.u(101), (select id from made))),

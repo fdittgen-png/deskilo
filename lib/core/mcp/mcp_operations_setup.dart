@@ -97,7 +97,7 @@ const McpOperationSpec mcpOpMarkSetupStep = McpOperationSpec(
   fields: {
     'request_id': McpField(McpFieldType.uuid, required: true),
     'workspace_id': McpField(McpFieldType.uuid, required: true, param: 'p_workspace_id'),
-    'step': McpField(McpFieldType.enum_, required: true, values: ['invite', 'services', 'session_rooms', 'session_passes', 'session_rules', 'shared_roles', 'shared_room', 'space_rental', 'new_members', 'notifications', 'limits', 'kiosk', 'purchases', 'lease', 'assets', 'look', 'public_page', 'client_records', 'documents', 'reminders', 'recovery', 'assistant'], param: 'p_step'),
+    'step': McpField(McpFieldType.enum_, required: true, values: ['invite', 'services', 'session_rooms', 'session_passes', 'session_rules', 'shared_roles', 'shared_room', 'space_rental', 'new_members', 'notifications', 'limits', 'kiosk', 'purchases', 'lease', 'assets', 'look', 'public_page', 'client_records', 'employees', 'documents', 'reminders', 'recovery', 'assistant'], param: 'p_step'),
   },
   output: ['step', 'state', 'marked'], group: 'setup',
 );

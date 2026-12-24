@@ -90,6 +90,8 @@ void seedDemoRoles(FakeWorkspaceRoles roles) {
         WorkspacePermission.issueInvoices,
         WorkspacePermission.exportData,
         WorkspacePermission.viewAnalytics,
+        // sees what everybody employed is paid, and changes none of it
+        WorkspacePermission.viewPay,
       },
       sortOrder: 2,
     ),

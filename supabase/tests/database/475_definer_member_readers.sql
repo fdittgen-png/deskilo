@@ -36,6 +36,14 @@ insert into listed (sig, reason) values
    'names the client a held record is about, a customer without an account included, to whoever administers the records; who placed the hold was a member with that right'),
   ('client_record_reads_v1(uuid,uuid,uuid,jsonb)',
    'who read a client''s record, under auditClientRecords, which nobody but the owner holds by default: members are read only to name the reader, one who left too, whose id the read itself carries; the client stays an id'),
+  ('employee_bank_save_v1(uuid,uuid,uuid,integer,text,text,text)',
+   'a person''s bank account, under managePay: their row is only locked, against the erasure of their membership at the same moment, a customer without an account is refused, and nothing of the row is told'),
+  ('employment_end_v1(uuid,uuid,uuid,integer,date)',
+   'the end of a person''s employment, under managePay: their row is only locked, and a customer without an account is refused'),
+  ('employment_term_save_v1(uuid,uuid,uuid,integer,uuid,date,date,bigint,text,text,integer,text)',
+   'a person''s employment terms, under managePay: their row is only locked, and a customer without an account is refused'),
+  ('employment_terms_v1(uuid,uuid)',
+   'the employment of one member or of all: the caller''s own row, and whether the person named is of this business and no customer; everybody else finds the page closed, and a person is told by their id only'),
   ('customer_order_history_v1(uuid,uuid,integer,jsonb)',
    'who moved one order of the business, under the right to issue or to read finances (customer_orders_readable): members are read only to name the member who acted, whose id the order''s own rows already carry'),
   ('class_feed_v1(uuid,integer,uuid)',
@@ -295,7 +303,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 97, 'the list holds 97 reasoned exceptions');
+select ok((select count(*) from listed) = 101, 'the list holds 101 reasoned exceptions');
 
 select * from finish();
 rollback;
