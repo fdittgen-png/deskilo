@@ -2645,6 +2645,7 @@ Sie möchten eine Rechnung finden, sehen, ob sie bezahlt ist, und ihr PDF erhalt
 
 - Die Status sind **Offen**, **Wartet auf Bestätigung**, **Bezahlt**, **Teilweise bezahlt**, **Teilweise bezahlt · Restbetrag storniert** und **Erstattet**. Eine offene Rechnung nennt ihre Fälligkeit oder die Zahl der Tage, die sie überfällig ist, und wie viele Erinnerungen Sie erhalten haben. Am Fälligkeitstag selbst steht dort **Heute fällig**; überfällig ist sie ab dem Tag danach.
 - Tippen Sie bei einer offenen Rechnung auf das Zahlungssymbol, um zu **Zahlungen** zu gelangen.
+- Eine offene Rechnung in Euro lässt sich ohne Abtippen überweisen: Tippen Sie auf **Zahlungsdaten kopieren**, oder scannen Sie den Code mit Ihrer Banking-App. Der Code steht auch auf der Rechnung und auf einer Mahnung und verlangt, was noch zu zahlen ist.
 - Ist die Liste leer, hat der Workspace Ihnen noch nichts in Rechnung gestellt; er stellt einen Monat nach dem Abschluss in Rechnung.
 - Rechnungen lassen sich nicht bearbeiten. Eine falsche Rechnung wird als **Fehlerhaft** markiert und durch eine neue ersetzt; die fehlerhafte verschwindet aus Ihrer Liste. Werden Rechnungen zu einer zusammengefasst, ersetzt die zusammengefasste Rechnung sie in Ihrer Liste.
 - Eine Position nach Stunden, Tagen oder Gewicht (zum Beispiel *1.5 h zu 90 EUR* oder *0.75 kg zu 12.5 EUR je 10 kg*) zeigt unter ihrer Bezeichnung die genaue Menge, ihre Einheit und den erfassten Preis, so wie das PDF sie druckt; ihr Betrag ist der bei der Ausstellung festgelegte. Eine Position, die eine neuere Version der App erfasst hat, wird unverändert gezeigt und sagt, dass sie hier nicht verwendet werden kann: Aktualisieren Sie die App, um damit zu arbeiten.
@@ -8486,7 +8487,7 @@ Sie übergeben Ihrer Buchhaltung die Rechnungen und Zahlungen des Jahres.
 - Bei der Buchhaltungs-CSV gehen Abweichungen erst hinaus, wenn Sie angekreuzt haben, dass Sie sie gesehen haben. Haben sich die Bücher seit der Prüfung geändert, führen Sie sie erneut aus. Ihr Ergebnis liegt als `period-check.json` im Ordner.
 - Jedes Format sagt, was es beansprucht. „Zum Import und zur Prüfung durch Ihre Buchhaltung – keine Einreichung“ ist keine Steuererklärung.
 - DesKilo führt kein doppeltes Hauptbuch: Die Dateien werden aus Rechnungen und Zahlungen neu aufgebaut, und Ihre Buchhaltung vervollständigt sie.
-- Eine Datei ist gesperrt, bis Probleme in der Quelle behoben sind.
+- Eine Datei ist gesperrt, bis Probleme in der Quelle behoben sind. Die Meldung nennt, was fehlt, und ihre Schaltfläche öffnet die Seite, auf der Sie es eingeben. Gibt es keine Schaltfläche, sagt die Meldung, warum, zum Beispiel, dass die Seite für Sie geschlossen ist.
 - Bei einigen Formaten steht der Hinweis, dass DesKilo in Ihrem Land keine zertifizierte Software ist.
 - Die Dokumente im Jahresarchiv werden mit Ihrer eigenen Rechnungsvorlage gedruckt. Lässt sich die Vorlage nicht lesen, wird kein Archiv gespeichert, und **Erneut versuchen** beginnt noch einmal.
 

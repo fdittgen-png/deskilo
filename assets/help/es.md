@@ -2535,6 +2535,7 @@ Quiere encontrar una factura, ver si está pagada y obtener su PDF.
 
 - Los estados son **Abierta**, **Pendiente de validación**, **Pagada**, **Parcialmente pagada**, **Parcialmente pagada · saldo anulado** y **Reembolsada**. Una factura abierta indica cuándo vence o cuántos días lleva vencida, y cuántos recordatorios ha recibido. El mismo día del vencimiento indica **Vence hoy**; está vencida a partir del día siguiente.
 - Pulse el icono de pago en una factura abierta para ir a **Pagos**.
+- Una factura abierta en euros se paga por transferencia sin teclear nada: toque **Copiar los datos de pago** o escanee el código con la app de su banco. El código también figura en la factura y en un recordatorio, y pide lo que queda por pagar.
 - Si la lista está vacía, el espacio todavía no le ha facturado; factura un mes cuando lo cierra.
 - Las facturas no se pueden editar. Una factura equivocada se marca como **Errónea** y se sustituye por una nueva; la errónea desaparece de su lista. Cuando varias facturas se agrupan en una, la factura agrupada las sustituye en su lista.
 - Una línea facturada por horas, por días o por peso (por ejemplo *1.5 h a 90 EUR*, o *0.75 kg a 12.5 EUR por 10 kg*) muestra bajo su concepto la cantidad exacta, su unidad y el precio introducido, tal como los imprime el PDF; su importe es el fijado al emitir la factura. Una línea registrada por una versión más reciente de la aplicación se muestra tal cual e indica que no se puede usar aquí: actualice la aplicación para trabajar con ella.
@@ -8031,7 +8032,7 @@ Entrega a su gestor las facturas y los pagos del año.
 - Con el CSV contable, las diferencias solo salen después de marcar que las ha visto. Si los libros han cambiado desde la comprobación, repítala. Su resultado está en la carpeta como `period-check.json`.
 - Cada formato indica lo que pretende ser. «Para que su gestor lo importe y lo revise — no es una presentación» no es una declaración de impuestos.
 - DesKilo no lleva libro de contabilidad por partida doble: los archivos se reconstruyen a partir de las facturas y los pagos, y su gestor los completa.
-- Un archivo queda bloqueado hasta que se corrigen los problemas del origen.
+- Un archivo queda bloqueado hasta que se corrigen los problemas del origen. El mensaje indica lo que falta y su botón abre la página donde usted lo introduce. Si no hay botón, el mensaje dice por qué, por ejemplo que la página está cerrada para usted.
 - Algunos formatos señalan que DesKilo no es un programa certificado en su país.
 - Los documentos del archivo del ejercicio se imprimen con su propia plantilla de factura. Si la plantilla no se puede leer, no se guarda ningún archivo, y **Reintentar** empieza de nuevo.
 

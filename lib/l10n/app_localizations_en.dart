@@ -10411,11 +10411,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clientServicesNone => 'No service can be booked yet.';
 
   @override
+  String closedPageFunctionOff(String function) {
+    return '$function is switched off.';
+  }
+
+  @override
+  String closedPageFunctionOffAskOwner(String function) {
+    return '$function is switched off. Ask the owner.';
+  }
+
+  @override
+  String closedPageFunctionOffIn(String function, String business) {
+    return '$function is switched off in $business.';
+  }
+
+  @override
+  String closedPageFunctionOffInAskOwner(String function, String business) {
+    return '$function is switched off in $business. Ask the owner.';
+  }
+
+  @override
   String get closedPageNotOpen => 'This page isn\'t open to you.';
 
   @override
-  String get closedPageSwitchedOff =>
-      'This function is switched off in this business.';
+  String get closedPageSwitchOn => 'Switch it on';
 
   @override
   String closureDayImportedFrom(
@@ -12652,8 +12671,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get datevProfileNone => 'Type the numbers';
 
   @override
-  String get datevProfileNotKept =>
-      'The numbers were used for this export but not kept.';
+  String datevProfileNotKept(String why) {
+    return 'The numbers were used for this export but not kept. $why';
+  }
 
   @override
   String get datevVoucherLinks =>
@@ -12814,6 +12834,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get demoEntryFailed =>
       'The demo could not be opened. Your workspace is unchanged.';
+
+  @override
+  String get demoEntryNoStorage =>
+      'The demo could not be opened: this browser does not let the page keep a note that the demo is open. Allow site data for this page, then try again. Your workspace is unchanged.';
 
   @override
   String get demoEntryPreparing => 'Opening the demo…';
@@ -17491,6 +17515,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String exportDenmarkRegisteredSystem(String systems) {
     return 'Denmark: the law requires a registered digital bookkeeping system, and DesKilo is not one. Deliver your invoices to a registered system ($systems) or hand your accountant the SAF-T DK standard export it makes. No file here meets that duty by itself.';
   }
+
+  @override
+  String get exportFixAgain => 'Enter the details again';
+
+  @override
+  String exportFixClosed(String why) {
+    return '$why The page where this is entered is closed to you: its function is switched off, or it takes a right you do not hold.';
+  }
+
+  @override
+  String get exportFixCustomers => 'Open the billing customers';
+
+  @override
+  String exportFixNone(String why, String url, String email) {
+    return '$why Nothing you enter in the app changes this. Report it at $url or write to $email.';
+  }
+
+  @override
+  String get exportFixPaymentMethods => 'Open the payment instructions';
+
+  @override
+  String get exportFixPurchases => 'Open the purchases';
+
+  @override
+  String get exportFixSuppliers => 'Open the suppliers';
 
   @override
   String exportImportedVia(String products, int count, String format) {
@@ -34694,6 +34743,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payBackWayCredit => 'Keep as credit for the next invoice';
+
+  @override
+  String get payCodeCopied => 'Payment details copied';
+
+  @override
+  String get payCodeCopy => 'Copy payment details';
+
+  @override
+  String payCodeDetails(
+    String name,
+    String account,
+    String amount,
+    String number,
+  ) {
+    return 'Pay to: $name\nAccount: $account\nAmount: $amount\nReference: $number';
+  }
+
+  @override
+  String get payCodeScan => 'Scan with your bank app';
+
+  @override
+  String get payCodeShow => 'Show the code for your bank app';
 
   @override
   String get payConfigConfigured => 'Configured';

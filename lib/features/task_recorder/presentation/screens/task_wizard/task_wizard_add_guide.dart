@@ -124,23 +124,21 @@ Future<void> makeGuide(
     final id = await store.add(guide);
     providers.invalidate(myGuidesProvider);
     if (!app.mounted) return;
-    ScaffoldMessenger.of(app).showSnackBar(
-      SnackBar(
-        key: const ValueKey('task-wizard-guide-added'),
-        content: Text(l10n.taskWizardGuideAdded),
-        action: SnackBarAction(
-          key: const ValueKey('task-wizard-guide-added-edit'),
-          label: l10n.taskWizardEdit,
-          onPressed: () {
-            if (!app.mounted) return;
-            unawaited(
-              guideDraftPage.open<void>(
-                app,
-                GuideDraftScreen(guide: guide, libraryId: id),
-              ),
-            );
-          },
-        ),
+    AppSnack.success(
+      app,
+      l10n.taskWizardGuideAdded,
+      action: SnackBarAction(
+        key: const ValueKey('task-wizard-guide-added-edit'),
+        label: l10n.taskWizardEdit,
+        onPressed: () {
+          if (!app.mounted) return;
+          unawaited(
+            guideDraftPage.open<void>(
+              app,
+              GuideDraftScreen(guide: guide, libraryId: id),
+            ),
+          );
+        },
       ),
     );
   } on Object catch (e, st) {

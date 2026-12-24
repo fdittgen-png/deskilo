@@ -360,7 +360,7 @@ void main() {
     await tester.tap(_key('task-wizard-make-guide-$_recording'));
     h.router.go('/members');
     await tester.pumpAndSettle();
-    expect(_key('task-wizard-guide-added'), findsOneWidget);
+    expect(_key('task-wizard-guide-added-edit'), findsOneWidget);
     await tester.tap(find.byType(SnackBarAction));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);

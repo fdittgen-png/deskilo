@@ -13,6 +13,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
@@ -160,10 +161,10 @@ class _LaunchBody extends ConsumerWidget {
 }
 
 Future<void> _copy(BuildContext context, String text) async {
-  final messenger = ScaffoldMessenger.of(context);
+  final page = AppSnack.pageOf(context);
   final copied = context.l10n.setupLaunchCopied;
   await Clipboard.setData(ClipboardData(text: text));
-  messenger.showSnackBar(SnackBar(content: Text(copied)));
+  if (page.mounted) AppSnack.success(page, copied);
 }
 
 /// #3076 — which goal decides what stops opening, and the way to change it.

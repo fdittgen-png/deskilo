@@ -5622,8 +5622,12 @@
   "clientRecordsNew": "Neue Akte",
   "clientRecordsOpen": "Kundenakten öffnen",
   "clientServicesNone": "Es kann noch keine Leistung gebucht werden.",
+  "closedPageFunctionOff": "Die Funktion „{function}“ ist ausgeschaltet.",
+  "closedPageFunctionOffAskOwner": "Die Funktion „{function}“ ist ausgeschaltet. Fragen Sie den Inhaber.",
+  "closedPageFunctionOffIn": "Die Funktion „{function}“ ist in {business} ausgeschaltet.",
+  "closedPageFunctionOffInAskOwner": "Die Funktion „{function}“ ist in {business} ausgeschaltet. Fragen Sie den Inhaber.",
   "closedPageNotOpen": "Diese Seite ist für Sie nicht geöffnet.",
-  "closedPageSwitchedOff": "Diese Funktion ist in diesem Betrieb ausgeschaltet.",
+  "closedPageSwitchOn": "Einschalten",
   "closureDayImportedFrom": "Importiert aus {source} ({year}, {region}), zuletzt bestätigt am {date}",
   "@closureDayImportedFrom": {
     "description": "#5119 holiday re-import",
@@ -6867,7 +6871,7 @@
   "@datevProfileNone": {
     "description": "#4532 accounting export profiles: datevProfileNone"
   },
-  "datevProfileNotKept": "Die Nummern wurden für diesen Export verwendet, aber nicht festgehalten.",
+  "datevProfileNotKept": "Die Nummern wurden für diesen Export verwendet, aber nicht festgehalten. {why}",
   "@datevProfileNotKept": {
     "description": "#4532 accounting export profiles: datevProfileNotKept"
   },
@@ -6964,6 +6968,10 @@
   "demoEntryFailed": "Die Demo konnte nicht geöffnet werden. Ihr Bereich ist unverändert.",
   "@demoEntryFailed": {
     "description": "#3235 demo visit: demoEntryFailed"
+  },
+  "demoEntryNoStorage": "Die Demo konnte nicht geöffnet werden: Dieser Browser erlaubt der Seite nicht, sich zu merken, dass die Demo offen ist. Erlauben Sie Websitedaten für diese Seite und versuchen Sie es erneut. Ihr Bereich ist unverändert.",
+  "@demoEntryNoStorage": {
+    "description": "The demo did not start because the browser refuses the page its tab storage, without which a reload would show the live app behind the demo. Says what the person can change."
   },
   "demoEntryPreparing": "Die Demo wird geöffnet …",
   "demoEntrySignIn": "Anmelden",
@@ -9965,6 +9973,13 @@
   "exportColumnNameX": "X",
   "exportColumnNameY": "Y",
   "exportDenmarkRegisteredSystem": "Dänemark: Das Gesetz verlangt ein registriertes digitales Buchführungssystem, und DesKilo ist keines. Übermitteln Sie Ihre Rechnungen an ein registriertes System ({systems}) oder geben Sie Ihrer Buchhaltung dessen SAF-T-DK-Standardexport. Keine Datei hier erfüllt diese Pflicht allein.",
+  "exportFixAgain": "Angaben erneut eingeben",
+  "exportFixClosed": "{why} Die Seite, auf der dies eingegeben wird, ist für Sie geschlossen: Ihre Funktion ist ausgeschaltet, oder sie verlangt ein Recht, das Sie nicht haben.",
+  "exportFixCustomers": "Rechnungskunden öffnen",
+  "exportFixNone": "{why} Keine Eingabe in der App ändert das. Melden Sie es unter {url} oder schreiben Sie an {email}.",
+  "exportFixPaymentMethods": "Zahlungshinweise öffnen",
+  "exportFixPurchases": "Einkäufe öffnen",
+  "exportFixSuppliers": "Lieferanten öffnen",
   "exportImportedVia": "{products} {count, plural, one{importiert} other{importieren}} diese Datei: Wählen Sie unten „{format}“.",
   "exportLocalBookOnly": "Aus den Buchungen Ihrer lokalen Buchführung erstellt: Ihre vollständigen Bücher nur, wenn jeder Geschäftsvorfall über DesKilo läuft.",
   "exportNoCompleteBooks": "Aus Rechnungen und Zahlungen rekonstruiert — DesKilo führt keine doppelte Buchführung, dies sind also nicht Ihre vollständigen Bücher. Ihre Steuerberatung ergänzt sie.",
@@ -19349,6 +19364,11 @@
   "payBackWaits": "Diese Rückzahlung wartet auf eine zweite Person. Sie zählt, sobald sie freigegeben ist.",
   "payBackWay": "Art der Rückzahlung",
   "payBackWayCredit": "Als Guthaben für die nächste Rechnung behalten",
+  "payCodeCopied": "Zahlungsdaten kopiert",
+  "payCodeCopy": "Zahlungsdaten kopieren",
+  "payCodeDetails": "Empfänger: {name}\nKonto: {account}\nBetrag: {amount}\nReferenz: {number}",
+  "payCodeScan": "Mit der Banking-App scannen",
+  "payCodeShow": "Code für die Banking-App anzeigen",
   "payConfigConfigured": "Eingerichtet",
   "payConfigIntro": "Geben Sie jeden Zahlungsanbieter ein, den Sie anbieten wollen. Schlüssel werden sicher auf dem Server gespeichert und nie wieder angezeigt.",
   "payConfigNotConfigured": "Nicht eingerichtet",

@@ -449,7 +449,10 @@ void main() {
       await tester.ensureVisible(request);
       await tester.tap(request);
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('action-not-negotiated')), findsOneWidget);
+      expect(
+        find.text('This action is not available between this app and that server. Updating the app may help.'),
+        findsOneWidget,
+      );
       expect(repo.requests, isEmpty);
     },
   );

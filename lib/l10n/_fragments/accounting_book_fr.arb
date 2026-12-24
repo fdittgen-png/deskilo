@@ -114,5 +114,12 @@
   "booksFixAccounts": "Compléter les comptes",
   "journalBlockedDocuments": "Ces documents n’ont pas pu être comptabilisés : {documents}",
   "journalWithoutIssuer": "{count, plural, one{{count} document n’appartient à aucune adresse de votre entreprise : {first}. Rien n’a été écrit.} other{{count} documents n’appartiennent à aucune adresse de votre entreprise, le premier est {first}. Rien n’a été écrit.}}",
-  "journalNothingPosted": "{count, plural, one{{count} document de l’année n’est pas dans les comptes, aucun fichier n’a été créé.} other{{count} documents de l’année ne sont pas dans les comptes, aucun fichier n’a été créé.}}"
+  "journalNothingPosted": "{count, plural, one{{count} document de l’année n’est pas dans les comptes, aucun fichier n’a été créé.} other{{count} documents de l’année ne sont pas dans les comptes, aucun fichier n’a été créé.}}",
+  "exportFixSuppliers": "Ouvrir les fournisseurs",
+  "exportFixPurchases": "Ouvrir les achats",
+  "exportFixCustomers": "Ouvrir les clients facturés",
+  "exportFixPaymentMethods": "Ouvrir les instructions de paiement",
+  "exportFixAgain": "Saisir à nouveau les informations",
+  "exportFixClosed": "{why} La page où cela se saisit vous est fermée : sa fonction est désactivée, ou elle demande un droit que vous n'avez pas.",
+  "exportFixNone": "{why} Aucune saisie dans l'application n'y change rien. Signalez-le sur {url} ou écrivez à {email}."
 }

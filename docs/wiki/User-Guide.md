@@ -2645,6 +2645,7 @@ You want to find an invoice, see whether it is paid and get its PDF.
 
 - The statuses are **Open**, **Awaiting validation**, **Paid**, **Partially paid**, **Partially paid · remainder cancelled** and **Refunded**. An open invoice says when it is due or how many days it is overdue, and how many reminders you have received. On the due day itself it says **Due today**; it is overdue from the day after.
 - Tap the payment icon on an open invoice to go to **Payments**.
+- An open invoice in euros can be paid by bank transfer without typing: tap **Copy payment details**, or scan the code with your bank app. The code is also on the invoice and on a reminder, and asks for what is still to pay.
 - If the list is empty, the workspace has not invoiced you yet; it invoices a month once it closes.
 - Invoices cannot be edited. A wrong invoice is marked **Erroneous** and replaced by a new one, and the erroneous one leaves your list. When invoices are regrouped into one, the regrouped invoice replaces them in your list.
 - A line invoiced by the hour, the day or a weight (for example *1.5 h at 90 EUR*, or *0.75 kg at 12.5 EUR per 10 kg*) shows under its label the exact quantity, its unit and the price it was entered at, as the PDF prints them; its amount is the one fixed when the invoice was issued. A line recorded by a newer version of the app is shown as written and says it cannot be used here: update the app to work with it.
@@ -8486,7 +8487,7 @@ You hand the year's invoices and payments to your accountant.
 - With the accounting CSV, differences go out only after you tick that you have seen them. If the books changed since the check, run it again. Its result is in the folder as `period-check.json`.
 - Each format says what it claims. "For your accountant to import and review — not a filing" is not a tax return.
 - DesKilo keeps no double-entry ledger: the files are rebuilt from invoices and payments, and your accountant completes them.
-- A file is blocked until problems in the source are fixed.
+- A file is blocked until problems in the source are fixed. The message names what is missing, and its button opens the page where you enter it. When there is no button, the message says why, for example that the page is closed to you.
 - Some formats note that DesKilo is not certified software in your country.
 - The documents in the year archive are printed with your own invoice template. If the template cannot be read, no archive is saved, and **Try again** starts it once more.
 
