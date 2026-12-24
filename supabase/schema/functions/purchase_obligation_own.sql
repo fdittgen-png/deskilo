@@ -17,16 +17,16 @@ begin
    where m.workspace_id = p_ob.workspace_id and m.user_id = auth.uid() and m.status = 'active';
   if v_me is null then return null; end if;
   if p_ob.creditor_member_id = v_me then
-    v_amount := public.purchase_amount_functional(p_ob.purchase_id, p_ob.amount_cents); -- the whole claim: a payment in parts is judged as one
+    v_amount := public.purchase_amount_functional(p_ob.purchase_id, p_ob.amount_cents, v_me); -- the whole claim: a payment in parts is judged as one
   elsif p_ob.state = 'held' then
     if not exists (select 1 from public.purchase_documents d
                     where d.id = p_ob.purchase_id and v_me in (d.submitter_member_id, d.submitted_by_member_id)) then
       return null;
     end if;
     v_permission := 'approveExpenses';
-    v_amount := public.purchase_gross_functional(p_ob.purchase_id);
+    v_amount := public.purchase_gross_functional(p_ob.purchase_id, v_me);
   elsif p_ob.creditor_kind = 'supplier' then
-    if not public.purchase_needs_other_payer(p_ob)
+    if not public.purchase_needs_other_payer(p_ob, v_me)
        or not exists (select 1 from public.purchase_documents d
                        where d.id = p_ob.purchase_id and d.decided_by_member_id = v_me) then
       return null;

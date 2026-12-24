@@ -32,7 +32,7 @@ begin
   v_open := (d.kind = 'bill' and d.state = 'pending') or (d.kind = 'credit_note' and d.state = 'draft');
   v_own := coalesce(d.submitter_member_id = v_me, false) or coalesce(d.submitted_by_member_id = v_me, false);
   if v_open and v_own and v_decides then
-    v_gross := public.purchase_gross_functional(d.id);
+    v_gross := public.purchase_gross_functional(d.id, v_me);
     v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_gross);
   end if;
   v_approve := v_open and v_decides and (not v_own or v_rule is not null);

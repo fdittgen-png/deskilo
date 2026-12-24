@@ -2,10 +2,11 @@
 -- A limit in money means the same amount in every currency and at every step of a purchase. Olga owns three businesses,
 -- in euros, yen and dinars, and Marc may decide and pay there too. Every expected number is worked out by hand beside it:
 -- A the approval in yen; B a foreign bill, at a rate, at the edge and without a rate; C other decimals; D the other
--- person; E what is one's own after the approval; F who pays, in the three places that ask; G the credit note, from
--- which amount on it waits; H alone; I nobody calls the helpers.
+-- person; E what is one's own after the approval; F who pays, in the three places that ask; G the credit note; H alone;
+-- I nobody calls the helpers. A rate counts when another member than the one who decides or pays recorded it: unless a
+-- case says otherwise, Marc records the rates and Olga is measured.
 begin;
-select plan(59);
+select plan(67);
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-0000496601'||s)::uuid,'00000000-0000-0000-0000-000000000000','authenticated','authenticated',s||'@onelimit.test','',now(),now(),now()
   from unnest(array['a1','a2']) s;
@@ -55,23 +56,24 @@ $$;
 
 create temp table kept (n text, k text, v uuid, primary key (n, k));
 create function pg_temp.k(p text) returns uuid language sql security definer as $$ select v from kept where n = current_setting('t.n') and k = p $$;
-create function pg_temp.rate(p_doc uuid, p_rate numeric) returns void language sql security definer as $$
+-- the rate of p_doc, recorded by the member p_recorder: c Olga, d Marc, null nobody known; no rate when it is null
+create function pg_temp.rate(p_doc uuid, p_rate numeric, p_recorder text default 'd') returns void language sql security definer as $$
   delete from public.document_exchange_rates where document_id = p_doc;
-  insert into public.document_exchange_rates (workspace_id, document_kind, document_id, currency, functional_currency, rate, rate_date, source)
-  select d.workspace_id, 'purchase', d.id, d.currency, w.currency_code, p_rate, '2026-06-01', 'manual'
+  insert into public.document_exchange_rates (workspace_id, document_kind, document_id, currency, functional_currency, rate, rate_date, source, recorded_by_member_id)
+  select d.workspace_id, 'purchase', d.id, d.currency, w.currency_code, p_rate, '2026-06-01', 'manual', pg_temp.u(p_recorder || current_setting('t.n'))
     from public.purchase_documents d join public.workspaces w on w.id = d.workspace_id where d.id = p_doc and p_rate is not null;
 $$;
 -- a document of p_gross in the smallest unit of p_cur, recorded by the member p_by (c Olga, d Marc): a bill waits for its
 -- decision, a note is a draft
-create function pg_temp.doc(ref text, p_cur text, p_gross bigint, p_rate numeric default null, p_by text default 'c', p_bill text default null)
-returns void language plpgsql security definer as $$
+create function pg_temp.doc(ref text, p_cur text, p_gross bigint, p_rate numeric default null, p_by text default 'c', p_bill text default null,
+                            p_recorder text default 'd') returns void language plpgsql security definer as $$
 declare v uuid;
 begin
   insert into public.purchase_documents (workspace_id, kind, currency, supplier_id, original_reference, original_date, submitter_member_id, payer_kind, original_document_id)
   values (pg_temp.w(), case when p_bill is null then 'bill' else 'credit_note' end, p_cur, pg_temp.u('f' || current_setting('t.n')), ref,
           case when ref like 'undated%' then null else '2026-06-01'::date end, pg_temp.u(p_by || current_setting('t.n')), 'unpaid', pg_temp.k(p_bill)) returning id into v;
   perform public.purchase_write_lines(pg_temp.w(), v, jsonb_build_array(jsonb_build_object('description', 'Goods', 'gross_cents', p_gross)));
-  perform pg_temp.rate(v, p_rate);
+  perform pg_temp.rate(v, p_rate, p_recorder);
   if p_bill is null then update public.purchase_documents set state = 'pending' where id = v; end if;
   insert into kept values (current_setting('t.n'), ref, v);
 end $$;
@@ -156,8 +158,9 @@ do $s$ begin
   perform pg_temp.doc('edge under', 'USD', 9999, 1.00005), pg_temp.doc('edge over', 'USD', 9999, 1.0001);
   perform pg_temp.doc('no rate', 'USD', 100), pg_temp.doc('old rate', 'USD', 100);
   -- a rate into a currency the business does not keep its books in says nothing
-  insert into public.document_exchange_rates (workspace_id, document_kind, document_id, currency, functional_currency, rate, rate_date, source)
-  values (pg_temp.w(), 'purchase', pg_temp.k('old rate'), 'USD', 'CHF', 0.5, '2026-06-01', 'manual');
+  insert into public.document_exchange_rates (workspace_id, document_kind, document_id, currency, functional_currency, rate, rate_date, source, recorded_by_member_id)
+  values (pg_temp.w(), 'purchase', pg_temp.k('old rate'), 'USD', 'CHF', 0.5, '2026-06-01', 'manual', pg_temp.u('d1'));
+  perform pg_temp.doc('rate mine', 'USD', 10000, 0.95, 'c', null, 'c'), pg_temp.doc('rate nobody', 'USD', 10000, 0.95, 'c', null, null);
 end $s$;
 select is(pg_temp.approval('E9999'), 'done listed offered limit', '99.99 EUR are below 100');
 select is(pg_temp.approval('E10000'), 'DKX11 not listed not offered -', '100.00 EUR are not');
@@ -168,7 +171,17 @@ select is(pg_temp.approval('edge under'), 'done listed offered limit', '99.99 US
 select is(pg_temp.approval('edge over'), 'DKX11 not listed not offered -', '99.99 USD at 1.0001 are 99.999999 EUR, rounded 100.00: not below');
 select is(pg_temp.approval('no rate'), 'DKX11 not listed not offered -', '1.00 USD without a rate: nothing says how much it is, so another person decides');
 select is(pg_temp.approval('old rate'), 'DKX11 not listed not offered -', 'so it is with a rate into another currency than the one of the business');
-select is(pg_temp.state('a1', 'over') ->> 'may_set_limit', 'true', 'a higher limit would help a foreign bill with a rate, so the page offers it');
+select is(pg_temp.approval('rate mine'), 'DKX11 not listed not offered -', 'the same 95.00 EUR at a rate Olga recorded herself: another person decides');
+select is(pg_temp.approval('rate nobody'), 'DKX11 not listed not offered -', 'and at a rate nobody known recorded');
+-- the person p_user records p_rate for the bill ref, with the command of its page
+create function pg_temp.records(p_user text, ref text, p_rate numeric) returns text language sql as $$
+  select pg_temp.as_user(p_user, format('select public.record_purchase_exchange_rate_v1(%L, %L, %s, ''2026-06-01'', ''manual'')', pg_temp.w(), pg_temp.k(ref), p_rate)) ->> 'rate';
+$$;
+select is(pg_temp.records('a2', 'rate mine', 0.95)::numeric || ' ' || pg_temp.approval('rate mine'), '0.95 done listed offered limit', 'once Marc records it, the rate counts for Olga');
+select is(pg_temp.records('a1', 'rate mine', 0.94)::numeric || ' ' || pg_temp.approval('rate mine'), '0.94 DKX11 not listed not offered -', 'changed by Olga it stops counting for her');
+select is(pg_temp.approval('rate mine', 'a2'), 'done listed offered -', 'while Marc, whose bill it is not, approves it');
+select is(pg_temp.state('a1', 'rate mine') ->> 'may_set_limit', 'false', 'a higher limit would not help a bill at one''s own rate');
+select is(pg_temp.state('a1', 'over') ->> 'may_set_limit', 'true', 'it would help one at the rate of another person, so the page offers it');
 select is(pg_temp.state('a1', 'no rate') ->> 'may_set_limit', 'false', 'it would not help one without a rate');
 create function pg_temp.refusal(p_sql text) returns jsonb language plpgsql as $$
 declare v_detail text;
@@ -216,19 +229,22 @@ select is(pg_temp.approval('no rate', 'a2'), '22023 the purchase no rate in USD 
 -- ── E · one's own after the approval: the release, the tax and the claim ──
 do $s$ begin
   perform pg_temp.doc('undated under', 'USD', 10000, 0.95), pg_temp.doc('undated over', 'USD', 9600, 1.05), pg_temp.doc('undated lost', 'USD', 100, 0.95);
-  perform pg_temp.approve('undated under', 'a2'), pg_temp.approve('undated over', 'a2'), pg_temp.approve('undated lost', 'a2');
+  perform pg_temp.doc('undated mine', 'USD', 10000, 0.95, 'c', null, 'c');
+  perform pg_temp.approve('undated mine', 'a2'), pg_temp.approve('undated under', 'a2'), pg_temp.approve('undated over', 'a2'), pg_temp.approve('undated lost', 'a2');
   perform pg_temp.rate(pg_temp.k('undated lost'), null);
 end $s$;
 select is(pg_temp.would('a1', pg_temp.qualify('undated under')), 'done', 'the tax of a bill of 95.00 EUR is stated by who sent it');
 select is(pg_temp.would('a1', pg_temp.qualify('undated over')), 'DKX11', 'the one of a bill of 100.80 EUR is not');
 select is(pg_temp.would('a1', pg_temp.qualify('undated lost')), 'DKX11', 'nor the one of a bill without a rate');
-do $s$ begin perform pg_temp.hold('undated under'), pg_temp.hold('undated over'), pg_temp.hold('undated lost'); end $s$;
+select is(pg_temp.would('a1', pg_temp.qualify('undated mine')), 'DKX11', 'nor the one of a bill at one''s own rate');
+do $s$ begin perform pg_temp.hold('undated mine'), pg_temp.hold('undated under'), pg_temp.hold('undated over'), pg_temp.hold('undated lost'); end $s$;
 select is(pg_temp.would('a1', pg_temp.release('undated under')) || ', ' || pg_temp.own(pg_temp.k('undated under payable')), 'done, limit', 'a held bill of 95.00 EUR is released by who sent it');
 select is(pg_temp.would('a1', pg_temp.release('undated over')) || ', ' || pg_temp.own(pg_temp.k('undated over payable')), 'DKX11, waits for Marc', 'one of 100.80 EUR is not');
 select is(pg_temp.would('a1', pg_temp.release('undated lost')) || ', ' || pg_temp.own(pg_temp.k('undated lost payable')), 'DKX11, waits for Marc', 'nor one without a rate');
+select is(pg_temp.would('a1', pg_temp.release('undated mine')) || ', ' || pg_temp.own(pg_temp.k('undated mine payable')), 'DKX11, waits for Marc', 'nor one at one''s own rate');
 
 -- a claim in dollars: what the business owes Olga herself
-create function pg_temp.claim(ref text, p_gross bigint, p_rate numeric) returns void language plpgsql security definer as $$
+create function pg_temp.claim(ref text, p_gross bigint, p_rate numeric, p_recorder text default 'd') returns void language plpgsql security definer as $$
 declare v_doc uuid; v_event uuid := gen_random_uuid(); v_credit uuid;
 begin
   insert into public.events (id, workspace_id, type, action, actor_member_id, subject_member_id, payload, status, decided_at)
@@ -240,21 +256,25 @@ begin
   update public.purchase_documents set currency = 'USD' where id = v_doc;
   update public.purchase_obligations set currency = 'USD' where purchase_id = v_doc;
   set local session_replication_role = origin;
-  perform pg_temp.rate(v_doc, p_rate);
+  perform pg_temp.rate(v_doc, p_rate, p_recorder);
   insert into kept select current_setting('t.n'), ref, o.id from public.purchase_obligations o where o.purchase_id = v_doc;
 end $$;
 create function pg_temp.reimburse(ref text) returns text language sql as $$
   select format('select public.record_member_reimbursement_v1(%L, %L, 10, %s, %L, ''2026-06-02'', ''bank_transfer'', ''wire'')', pg_temp.w(), pg_temp.k(ref), pg_temp.rev(pg_temp.k(ref)), gen_random_uuid());
 $$;
-do $s$ begin perform pg_temp.claim('claim under', 10000, 0.95), pg_temp.claim('claim over', 9600, 1.05), pg_temp.claim('claim lost', 100, null); end $s$;
+do $s$ begin perform pg_temp.claim('claim under', 10000, 0.95), pg_temp.claim('claim over', 9600, 1.05), pg_temp.claim('claim lost', 100, null), pg_temp.claim('claim mine', 10000, 0.95, 'c'); end $s$;
 select is(pg_temp.would('a1', pg_temp.reimburse('claim under')) || ', ' || pg_temp.own(pg_temp.k('claim under')), 'done, limit', 'a part of a claim of 95.00 EUR is paid by whom it is owed to');
 select is(pg_temp.would('a1', pg_temp.reimburse('claim over')) || ', ' || pg_temp.own(pg_temp.k('claim over')), 'DKX11, waits for Marc', 'a part of one of 100.80 EUR is not: the whole claim counts');
 select is(pg_temp.would('a1', pg_temp.reimburse('claim lost')) || ', ' || pg_temp.own(pg_temp.k('claim lost')), 'DKX11, waits for Marc', 'nor one without a rate');
 
+select is(pg_temp.would('a1', pg_temp.reimburse('claim mine')) || ', ' || pg_temp.own(pg_temp.k('claim mine')), 'DKX11, waits for Marc', 'nor one at one''s own rate');
+
 -- ── F · who approved a bill does not pay it from 100 euros on ──
 do $s$ begin
   perform pg_temp.doc('P-E9999', 'EUR', 9999, null, 'd'), pg_temp.doc('P-E10000', 'EUR', 10000, null, 'd'), pg_temp.doc('P-under', 'USD', 10000, 0.95, 'd'),
-    pg_temp.doc('P-over', 'USD', 9600, 1.05, 'd'), pg_temp.doc('P-lost', 'USD', 100, 0.95, 'd');
+    pg_temp.doc('P-over', 'USD', 9600, 1.05, 'd'), pg_temp.doc('P-lost', 'USD', 100, 0.95, 'd'),
+    pg_temp.doc('P-mine', 'USD', 10000, 0.95, 'd', null, 'c'), pg_temp.doc('P-nobody', 'USD', 10000, 0.95, 'd', null, null);
+  perform pg_temp.approve('P-mine', 'a1'), pg_temp.approve('P-nobody', 'a1');
   perform pg_temp.approve('P-E9999', 'a1'), pg_temp.approve('P-E10000', 'a1'), pg_temp.approve('P-under', 'a1'), pg_temp.approve('P-over', 'a1'), pg_temp.approve('P-lost', 'a1');
   perform pg_temp.rate(pg_temp.k('P-lost'), null);
 end $s$;
@@ -276,35 +296,35 @@ select is(pg_temp.payer('P-E10000', 'credit EUR'), 'DKX11, DKX11, waits for Marc
 select is(pg_temp.payer('P-under', 'credit USD'), 'done, done, free', '100.00 USD at 0.95 are 95.00 EUR: the same person pays');
 select is(pg_temp.payer('P-over', 'credit USD'), 'DKX11, DKX11, waits for Marc', '96.00 USD at 1.05 are 100.80 EUR: another person pays');
 select is(pg_temp.payer('P-lost', 'credit USD'), 'DKX11, DKX11, waits for Marc', 'and so it is without a rate');
+select is(pg_temp.payer('P-mine', 'credit USD'), 'DKX11, DKX11, waits for Marc', 'at a rate the approver recorded, though it comes to 95.00 EUR');
+select is(pg_temp.payer('P-nobody', 'credit USD'), 'DKX11, DKX11, waits for Marc', 'and at a rate nobody known recorded');
 
--- ── G · a credit note: the page of the bill says from which amount on it waits ──
+-- ── G · a credit note: what its bill says before it exists, and what is decided once it does ──
 create function pg_temp.below(ref text) returns text language sql as $$
   select pg_temp.as_user('a1', format('select public.purchase_detail_v1(%L, %L)', pg_temp.w(), pg_temp.k(ref))) #>> '{credit_note_rule,below_cents}';
 $$;
 do $s$ begin
-  perform pg_temp.doc('F-USD', 'USD', 50000, 1.05), pg_temp.doc('F-KWD', 'KWD', 50000, 3), pg_temp.doc('F-JPY', 'JPY', 50000, 0.0062), pg_temp.doc('F-lost', 'USD', 50000, 1.05), pg_temp.doc('F-EUR', 'EUR', 50000);
-  perform pg_temp.approve('F-USD', 'a2'), pg_temp.approve('F-KWD', 'a2'), pg_temp.approve('F-JPY', 'a2'), pg_temp.approve('F-lost', 'a2'), pg_temp.approve('F-EUR', 'a2');
-  perform pg_temp.rate(pg_temp.k('F-lost'), null);
+  perform pg_temp.doc('F-USD', 'USD', 50000, 1.05), pg_temp.doc('F-KWD', 'KWD', 50000, 3), pg_temp.doc('F-EUR', 'EUR', 50000);
+  perform pg_temp.approve('F-USD', 'a2'), pg_temp.approve('F-KWD', 'a2'), pg_temp.approve('F-EUR', 'a2');
   perform pg_temp.doc('N-USD 9523', 'USD', 9523, 1.05, 'c', 'F-USD'), pg_temp.doc('N-USD 9524', 'USD', 9524, 1.05, 'c', 'F-USD'), pg_temp.doc('N-USD own rate', 'USD', 9000, 1.2, 'c', 'F-USD'),
-    pg_temp.doc('N-KWD 33331', 'KWD', 33331, 3, 'c', 'F-KWD'), pg_temp.doc('N-KWD 33332', 'KWD', 33332, 3, 'c', 'F-KWD'),
-    pg_temp.doc('N-JPY 16128', 'JPY', 16128, 0.0062, 'c', 'F-JPY'), pg_temp.doc('N-JPY 16129', 'JPY', 16129, 0.0062, 'c', 'F-JPY'), pg_temp.doc('N-lost', 'USD', 100, null, 'c', 'F-lost');
+    pg_temp.doc('N-KWD 33331', 'KWD', 33331, 3, 'c', 'F-KWD'), pg_temp.doc('N-KWD 33332', 'KWD', 33332, 3, 'c', 'F-KWD'), pg_temp.doc('N-lost', 'USD', 100, null, 'c', 'F-USD');
+  -- a note as its form saves it: Olga sends the rate of the bill with it, and so she is who recorded the note's rate
+  insert into kept select '1', 'N-saved', (pg_temp.as_user('a1', format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)', pg_temp.w(), gen_random_uuid(),
+    jsonb_build_object('kind', 'credit_note', 'supplier_id', pg_temp.u('f1'), 'original_document_id', pg_temp.k('F-USD'), 'original_reference', 'N-saved', 'payer_kind', 'unpaid',
+      'currency', 'USD', 'exchange_rate', '{"rate": "1.05", "rate_date": "2026-06-01", "source": "manual"}'::jsonb,
+      'lines', jsonb_build_array(jsonb_build_object('description', 'Returned', 'gross_cents', 1000))))) ->> 'purchase_id')::uuid;
 end $s$;
 create function pg_temp.note(ref text) returns text language sql as $$
   select pg_temp.would('a1', pg_temp.apply(ref)) || case when (pg_temp.state('a1', ref) ->> 'can_approve')::boolean then ' offered' else ' not offered' end;
 $$;
-select is(pg_temp.below('F-EUR'), '10000', 'in euros from 100.00 on');
-select is(pg_temp.below('F-USD'), '9524', 'in dollars at 1.05 from 95.24 on: 95.23 are 99.9915 EUR, rounded 99.99; 95.24 are 100.002');
-select is(pg_temp.note('N-USD 9523') || ', ' || pg_temp.note('N-USD 9524'), 'done offered, DKX11 not offered', 'and the application of the note draws the line there');
-select is(pg_temp.below('F-KWD'), '33332', 'in dinars at 3 from 33.332 on: 33.331 are 99.993 EUR, rounded 99.99; 33.332 are 99.996, rounded 100.00');
-select is(pg_temp.note('N-KWD 33331') || ', ' || pg_temp.note('N-KWD 33332'), 'done offered, DKX11 not offered', 'where the application draws it too');
-select is(pg_temp.below('F-JPY'), '16129', 'in yen at 0.0062 from 16,129 on: 16,128 are 99.9936 EUR, rounded 99.99; 16,129 are 99.9998, rounded 100.00');
-select is(pg_temp.note('N-JPY 16128') || ', ' || pg_temp.note('N-JPY 16129'), 'done offered, DKX11 not offered', 'and so does the application');
-select is(pg_temp.below('F-lost'), '0', 'without a rate no note of one''s own is applied');
-select is(pg_temp.note('N-lost'), 'DKX11 not offered', 'which the application says as well');
-select is(pg_temp.note('N-USD own rate'), 'DKX11 not offered', '90.00 USD at the 1.2 of the note itself are 108.00 EUR: its page does not offer what would be refused');
-select pg_temp.setting('single_approval_below_units', 0);
-select is(pg_temp.below('F-USD') || ', ' || pg_temp.below('F-EUR'), '0, 0', 'the limit 0 leaves every note to another person');
-select pg_temp.setting('single_approval_below_units', 100);
+select is(pg_temp.below('F-EUR'), '10000', 'a note in euros may be applied by who records it below 100.00');
+select is(pg_temp.below('F-USD'), '0', 'one in another currency carries the rate of who records it, so the bill promises nothing');
+select is(pg_temp.note('N-saved'), 'DKX11 not offered', 'and the note Olga saved is not hers to apply, on its page and in the command alike');
+select is(pg_temp.records('a2', 'N-saved', 1.05)::numeric || ' ' || pg_temp.note('N-saved'), '1.05 done offered', 'once Marc records its rate, 10.50 EUR are');
+select is(pg_temp.note('N-USD 9523') || ', ' || pg_temp.note('N-USD 9524'), 'done offered, DKX11 not offered', '95.23 USD at 1.05 are 99.9915 EUR, rounded 99.99: below; 95.24 USD are 100.002, rounded 100.00: not');
+select is(pg_temp.note('N-KWD 33331') || ', ' || pg_temp.note('N-KWD 33332'), 'done offered, DKX11 not offered', '33.331 KWD at 3 are 99.993 EUR, rounded 99.99: below; 33.332 KWD are 99.996, rounded 100.00: not');
+select is(pg_temp.note('N-lost'), 'DKX11 not offered', 'without a rate another person applies the note');
+select is(pg_temp.note('N-USD own rate'), 'DKX11 not offered', '90.00 USD at the 1.2 of the note are 108.00 EUR, though they are 94.50 at the rate of its bill: the note counts');
 
 -- ── H · alone, nothing waits for a second person ──
 update public.members set status = 'exited' where id = pg_temp.u('d1');
@@ -314,8 +334,8 @@ select is(pg_temp.payer('P-lost', 'credit USD'), 'done, done, sole', 'also witho
 select is(pg_temp.note('N-USD 9524'), 'done offered', 'and applies her own note');
 
 -- ── I · nobody signed in calls the helpers ──
-select is((select string_agg(f, ', ' order by f) from unnest(array['workspace_limit_minor(uuid, text)', 'money_at_rate(bigint, text, text, numeric)', 'purchase_amount_functional(uuid, bigint)',
-    'purchase_gross_functional(uuid)', 'purchase_own_limit_in_document(uuid)', 'purchase_needs_other_payer(public.purchase_obligations)']) f
+select is((select string_agg(f, ', ' order by f) from unnest(array['workspace_limit_minor(uuid, text)', 'money_at_rate(bigint, text, text, numeric)', 'purchase_amount_functional(uuid, bigint, uuid)',
+    'purchase_gross_functional(uuid, uuid)', 'rate_counts_for_limit(public.document_exchange_rates, uuid)', 'purchase_needs_other_payer(public.purchase_obligations, uuid)']) f
    where to_regprocedure('public.' || f) is null or has_function_privilege('authenticated', to_regprocedure('public.' || f), 'execute')
       or has_function_privilege('anon', to_regprocedure('public.' || f), 'execute')), null, 'the six helpers exist and are for the functions of the purchases alone');
 select * from finish();

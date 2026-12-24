@@ -40,7 +40,7 @@ begin
   if a.kind <> 'payment' and not (a.kind = 'credit' and a.supplier_credit_id is not null) then raise exception 'only a payment can be reversed'; end if;
   if o.creditor_member_id = v_me then
     -- the amount compared is the whole claim, so that a payment in parts is judged as one
-    v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, public.purchase_amount_functional(o.purchase_id, o.amount_cents));
+    v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, public.purchase_amount_functional(o.purchase_id, o.amount_cents, v_me));
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'recordOutgoingPayments', v_me,
         'another person must reverse the payment of your own claim');

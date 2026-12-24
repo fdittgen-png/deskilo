@@ -45,7 +45,7 @@ begin
   if o.state <> 'open' then
     perform public.refuse('DKD01', jsonb_build_object('state', o.state), 'this payable is not open');
   end if;
-  if public.purchase_needs_other_payer(o)
+  if public.purchase_needs_other_payer(o, v_me)
      and exists (select 1 from public.purchase_documents pd where pd.id = o.purchase_id and pd.decided_by_member_id = v_me) then
     v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me);
     if v_rule is null then

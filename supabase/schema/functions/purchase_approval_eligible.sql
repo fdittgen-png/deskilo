@@ -17,6 +17,7 @@ AS $function$
     left join public.document_exchange_rates x
       on x.workspace_id = d.workspace_id and x.document_kind = 'purchase' and x.document_id = d.id
      and x.currency = d.currency and x.functional_currency = w.currency_code
+     and public.rate_counts_for_limit(x, p_member_id)
     cross join lateral (select coalesce(sum(l.gross_cents), 0)::bigint as gross_cents
                           from public.purchase_lines l where l.purchase_id = d.id) totals
     cross join lateral (select coalesce(d.submitter_member_id = p_member_id, false)
