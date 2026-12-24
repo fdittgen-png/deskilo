@@ -30,6 +30,7 @@ import '../domain/personal_workspace_refs.dart';
 import '../domain/space_pairs.dart';
 import '../providers/me_providers.dart';
 import '../providers/space_prefs_provider.dart';
+import 'kit/me_menu.dart';
 import 'me_space_group_actions.dart';
 import 'personal_refs_section.dart';
 import 'space_row_controls.dart';
@@ -275,20 +276,22 @@ class _Review extends ConsumerWidget {
     final l10n = context.l10n;
     final key = 'my-space-review-$rowKey';
     final stars = rating;
-    return PopupMenuButton<int>(
+    return MeMenuButton<int>(
       key: ValueKey(key),
+      title: l10n.mySpacesReview,
       tooltip: l10n.mySpacesReview,
       onSelected: (n) => unawaited(
         ref.read(spacePrefsProvider.notifier).rate(rowKey, n == 0 ? null : n),
       ),
-      itemBuilder: (_) => [
+      entries: [
         for (var n = 5; n >= 1; n--)
-          PopupMenuItem(
+          MeMenuEntry(
             key: ValueKey('$key-$n'),
             value: n,
+            checked: n == stars,
             child: SpaceStars(n),
           ),
-        PopupMenuItem(
+        MeMenuEntry(
           key: ValueKey('$key-clear'),
           value: 0,
           child: Text(l10n.spaceRatingClear),

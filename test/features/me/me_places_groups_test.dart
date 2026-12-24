@@ -185,12 +185,8 @@ void main() {
     await tester.tap(_key('me-spaces-sort'));
     await tester.pumpAndSettle();
     expect(
-      tester
-          .widget<CheckedPopupMenuItem<SpaceSort>>(
-            _key('me-spaces-sort-alphabet'),
-          )
-          .checked,
-      isTrue,
+      tester.getSemantics(_key('me-spaces-sort-alphabet')),
+      isSemantics(isChecked: true),
     );
   });
 
