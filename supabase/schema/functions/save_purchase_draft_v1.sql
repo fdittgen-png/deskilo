@@ -84,7 +84,9 @@ begin
   end if;
 
   if v_id is null then
-    if coalesce(p_expected_revision, 0) <> 0 then raise exception 'stale revision'; end if;
+    if coalesce(p_expected_revision, 0) <> 0 then
+      raise exception 'stale revision' using errcode = 'DK409', detail = jsonb_build_object('revision', 0)::text;
+    end if;
     -- #5201: an open debit of this space with something left, which no other live bill names.
     if v_source_line is not null then
       -- The gate of the other bank writes: no assistant's token, the bank import on, and the right to read it.
@@ -124,7 +126,9 @@ begin
   else
     select * into v_doc from public.purchase_documents
      where id = v_id and workspace_id = p_workspace_id for update;
-    if v_doc.id is null then raise exception 'unknown purchase'; end if;
+    if v_doc.id is null then
+      perform public.refuse('DKG11', '{"field": "purchase", "reason": "unknown"}'::jsonb, 'unknown purchase');
+    end if;
     if v_doc.kind = 'member_receipt' and v_doc.submitter_member_id <> v_me then
       raise exception 'not your purchase';
     end if;
@@ -132,8 +136,12 @@ begin
       raise exception 'not allowed to capture supplier bills';
     end if;
     if v_doc.kind <> v_kind then raise exception 'the kind of a purchase does not change'; end if;
-    if v_doc.state <> 'draft' then raise exception 'only a draft can be edited'; end if;
-    if v_doc.revision <> coalesce(p_expected_revision, 0) then raise exception 'stale revision'; end if;
+    if v_doc.state <> 'draft' then
+      perform public.refuse('DKD01', jsonb_build_object('state', v_doc.state), 'only a draft can be edited');
+    end if;
+    if v_doc.revision <> coalesce(p_expected_revision, 0) then
+      raise exception 'stale revision' using errcode = 'DK409', detail = jsonb_build_object('revision', v_doc.revision)::text;
+    end if;
     if nullif(p_payload ->> 'category_id', '') is not null or v_cat_given is not null then
       -- the draft keeps a category retired since; a new pick is an active one
       select r.category_id, r.snapshot into v_cat_id, v_cat_text
@@ -147,11 +155,12 @@ begin
         supplier_id = v_supplier,
         original_reference = left(coalesce(p_payload ->> 'original_reference', ''), 200),
         original_date = nullif(p_payload ->> 'original_date', '')::date,
-        received_on = nullif(p_payload ->> 'received_on', '')::date,
-        service_from = nullif(p_payload ->> 'service_from', '')::date,
-        service_to = nullif(p_payload ->> 'service_to', '')::date,
+        received_on = case when p_payload ? 'received_on' then nullif(p_payload ->> 'received_on', '')::date else received_on end,
+        service_from = case when p_payload ? 'service_from' then nullif(p_payload ->> 'service_from', '')::date else service_from end,
+        service_to = case when p_payload ? 'service_to' then nullif(p_payload ->> 'service_to', '')::date else service_to end,
         due_on = nullif(p_payload ->> 'due_on', '')::date,
-        payer_kind = v_payer, payer_member_id = v_payer_member,
+        payer_kind = case when p_payload ? 'payer_kind' then v_payer else payer_kind end,
+        payer_member_id = case when p_payload ? 'payer_kind' then v_payer_member else payer_member_id end,
         original_document_id = v_original
       where id = v_doc.id
       returning * into v_doc;
