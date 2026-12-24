@@ -35764,6 +35764,238 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderStatusOpen => 'Open';
 
   @override
+  String orderSupplyAgainstEarlier(int count, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return '$price, $_temp0 earlier';
+  }
+
+  @override
+  String orderSupplyAgainstLater(int count, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return '$price, $_temp0 later';
+  }
+
+  @override
+  String orderSupplyAgainstSameDay(String price) {
+    return '$price, on the same day';
+  }
+
+  @override
+  String get orderSupplyArrivalUnknown => 'Arrival unknown';
+
+  @override
+  String orderSupplyArrives(String day) {
+    return 'Arrives $day';
+  }
+
+  @override
+  String orderSupplyArrivesEarly(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return 'Arrives $day, $_temp0 before the wanted day';
+  }
+
+  @override
+  String orderSupplyArrivesLate(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return 'Arrives $day, $_temp0 late';
+  }
+
+  @override
+  String orderSupplyArrivesOnTime(String day) {
+    return 'Arrives $day, on the wanted day';
+  }
+
+  @override
+  String orderSupplyBuys(String quantity, String total) {
+    return '$quantity for $total';
+  }
+
+  @override
+  String orderSupplyBuysUnpriced(String quantity) {
+    return '$quantity, no price recorded';
+  }
+
+  @override
+  String orderSupplyDraftsCreated(int count, String numbers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Draft orders $numbers created. Nothing was ordered or sent.',
+      one: 'Draft order $numbers created. Nothing was ordered or sent.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orderSupplyInDrafts(int count, String quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$quantity stand in a purchase draft already.',
+      one: '$quantity stands in a purchase draft already.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orderSupplyLess(String amount) {
+    return '$amount less';
+  }
+
+  @override
+  String orderSupplyMake(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Create $count purchase drafts',
+      one: 'Create purchase draft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orderSupplyMore(String amount) {
+    return '$amount more';
+  }
+
+  @override
+  String orderSupplyNeeded(String needed, String left) {
+    return '$needed of $left still needed';
+  }
+
+  @override
+  String orderSupplyNeededStock(String needed, String left, String stock) {
+    return '$needed of $left still needed: $stock in stock';
+  }
+
+  @override
+  String orderSupplyNeededStockWay(
+    int count,
+    String needed,
+    String left,
+    String stock,
+    String way,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$way on their way',
+      one: '$way on its way',
+    );
+    return '$needed of $left still needed: $stock in stock, $_temp0';
+  }
+
+  @override
+  String orderSupplyNeededStockWayDay(
+    int count,
+    String needed,
+    String left,
+    String stock,
+    String way,
+    String day,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$way on their way',
+      one: '$way on its way',
+    );
+    return '$needed of $left still needed: $stock in stock, $_temp0, first on $day';
+  }
+
+  @override
+  String orderSupplyNeededWay(
+    int count,
+    String needed,
+    String left,
+    String way,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$way on their way',
+      one: '$way on its way',
+    );
+    return '$needed of $left still needed: $_temp0';
+  }
+
+  @override
+  String orderSupplyNeededWayDay(
+    int count,
+    String needed,
+    String left,
+    String way,
+    String day,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$way on their way',
+      one: '$way on its way',
+    );
+    return '$needed of $left still needed: $_temp0, first on $day';
+  }
+
+  @override
+  String get orderSupplyNoItem =>
+      'No item is chosen for this line yet, so what is missing cannot be worked out.';
+
+  @override
+  String get orderSupplyNoSupplier => 'No supplier is recorded for this item.';
+
+  @override
+  String orderSupplyNotMade(String supplier, String why) {
+    return 'No purchase draft was made for $supplier: $why';
+  }
+
+  @override
+  String get orderSupplyNotRead => 'What is still needed could not be read.';
+
+  @override
+  String orderSupplyNoticeWith(String created, String unpriced) {
+    return '$created $unpriced.';
+  }
+
+  @override
+  String get orderSupplyOpenDraft => 'Open the draft';
+
+  @override
+  String get orderSupplyOpenItem => 'Open the item';
+
+  @override
+  String get orderSupplyOpenOrders => 'Open the purchase orders';
+
+  @override
+  String get orderSupplySamePrice => 'Same price';
+
+  @override
+  String get orderSupplyTitle => 'Still needed';
+
+  @override
+  String get orderSupplyUnread =>
+      'The stock of this item is counted in another unit, so what is missing cannot be worked out.';
+
+  @override
   String get orderTypeAll => 'All types';
 
   @override
@@ -47799,6 +48031,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get searchFunctionOff => 'off';
+
+  @override
+  String get searchFunctionOn => 'on';
+
+  @override
   String get searchHint => 'A page, an action, a member, an invoice…';
 
   @override
@@ -47829,7 +48067,269 @@ class AppLocalizationsEn extends AppLocalizations {
       'This record cannot be opened: it does not exist or you may not read it.';
 
   @override
+  String searchRecordWhere(String kind, String who) {
+    return '$kind · $who';
+  }
+
+  @override
+  String searchSettingSaved(String what) {
+    return 'Saved: $what';
+  }
+
+  @override
+  String searchSettingWhere(String value, String group) {
+    return '$value · $group';
+  }
+
+  @override
   String get searchTextClear => 'Clear the text';
+
+  @override
+  String get searchWordsFunctionAccountingBook =>
+      'bookkeeping, ledger, accountant';
+
+  @override
+  String get searchWordsFunctionAccountingExportProfiles => 'fec';
+
+  @override
+  String get searchWordsFunctionBadgeSignIn => 'card, key, access';
+
+  @override
+  String get searchWordsFunctionBankImport =>
+      'reconciliation, incoming payments';
+
+  @override
+  String get searchWordsFunctionBillingCustomers => 'client, address book';
+
+  @override
+  String get searchWordsFunctionCalendarFileExport => 'ical, outlook';
+
+  @override
+  String get searchWordsFunctionCounterReceipts => 'cash register, shop, sell';
+
+  @override
+  String get searchWordsFunctionCounterTillSessions => 'cash up, end of day';
+
+  @override
+  String get searchWordsFunctionCustomRoles => 'rights, who may';
+
+  @override
+  String get searchWordsFunctionCustomerQuotes => 'estimate';
+
+  @override
+  String get searchWordsFunctionDocuments => 'files, contracts, folder';
+
+  @override
+  String get searchWordsFunctionDunning => 'unpaid, overdue, chase';
+
+  @override
+  String get searchWordsFunctionEmployees =>
+      'staff, salary, wages, payroll, work contract';
+
+  @override
+  String get searchWordsFunctionInvoiceCreditNotes =>
+      'refund, cancel an invoice';
+
+  @override
+  String get searchWordsFunctionMemberDataExport => 'delete my data';
+
+  @override
+  String get searchWordsFunctionMultiSite => 'branch, second shop';
+
+  @override
+  String get searchWordsFunctionNfcBadges => 'key, access';
+
+  @override
+  String get searchWordsFunctionOnlinePayments => 'card, stripe, mollie';
+
+  @override
+  String get searchWordsFunctionParking => 'car';
+
+  @override
+  String get searchWordsFunctionPaymentReminders => 'unpaid, overdue, chase';
+
+  @override
+  String get searchWordsFunctionPromotions => 'sale, special offer';
+
+  @override
+  String get searchWordsFunctionPublicHolidays => 'bank holiday, closed days';
+
+  @override
+  String get searchWordsFunctionPurchaseOrders => 'buy, reorder';
+
+  @override
+  String get searchWordsFunctionRoleManagement =>
+      'rights, who may, permissions';
+
+  @override
+  String get searchWordsFunctionSalesOrders => 'order confirmation';
+
+  @override
+  String get searchWordsFunctionSessionAppointments =>
+      'consultation, treatment';
+
+  @override
+  String get searchWordsFunctionSessionPasses =>
+      'punch card, credits, ten classes';
+
+  @override
+  String get searchWordsFunctionSessionRoomHire => 'rent a room';
+
+  @override
+  String get searchWordsFunctionSessions => 'lesson, timetable, yoga';
+
+  @override
+  String get searchWordsFunctionSpaceRental => 'rent a room';
+
+  @override
+  String get searchWordsFunctionStockManagement =>
+      'inventory, warehouse, products';
+
+  @override
+  String get searchWordsFunctionStockReorder => 'low stock, run out';
+
+  @override
+  String get searchWordsFunctionSubscriptionInvoices =>
+      'recurring, every month';
+
+  @override
+  String get searchWordsFunctionSupplyExpenses => 'receipt, pay back';
+
+  @override
+  String get searchWordsFunctionWorkingHours => 'opening hours, closed';
+
+  @override
+  String get searchWordsFunctionWorkspaceBranding => 'logo, look';
+
+  @override
+  String get searchWordsSettingBookingCheckInLeewayMinutes => 'arrive early';
+
+  @override
+  String get searchWordsSettingCalendarHours => 'opening hours, day starts';
+
+  @override
+  String get searchWordsSettingCalendarWeekdays => 'weekend, saturday, sunday';
+
+  @override
+  String get searchWordsSettingClientRecordsAccessWindowMonths =>
+      'notes, health';
+
+  @override
+  String get searchWordsSettingCounterBlindCount =>
+      'cash up, close the till, end of day';
+
+  @override
+  String get searchWordsSettingCounterCustomerlessSales => 'walk-in, anonymous';
+
+  @override
+  String get searchWordsSettingCounterFiscalYearStartMonth =>
+      'financial year, accounting year';
+
+  @override
+  String get searchWordsSettingCounterMaxDiscountPercent =>
+      'rebate, cash register';
+
+  @override
+  String get searchWordsSettingCounterPaidOutLimitMinor =>
+      'petty cash, money out of the drawer';
+
+  @override
+  String get searchWordsSettingDunningFirstAfterDays =>
+      'unpaid, overdue, late payment, chase';
+
+  @override
+  String get searchWordsSettingLocaleDefaultCurrency => 'euro, pound, dollar';
+
+  @override
+  String get searchWordsSettingMenuMemberFirstActivity =>
+      'home page, start page';
+
+  @override
+  String get searchWordsSettingMenuStaffFirstActivity =>
+      'home page, start page';
+
+  @override
+  String get searchWordsSettingPurchaseItemCostMethod => 'profit';
+
+  @override
+  String get searchWordsSettingPurchasePaymentCheckerFromUnits =>
+      'four eyes, pay a supplier';
+
+  @override
+  String get searchWordsSettingPurchaseSingleApprovalBelowUnits =>
+      'sign, signature, four eyes';
+
+  @override
+  String get searchWordsSettingQuotesDefaultValidityDays =>
+      'offer, valid until';
+
+  @override
+  String get searchWordsSettingQuotesMaxValidityDays => 'valid until';
+
+  @override
+  String get searchWordsSettingSalesDefaultDeliveryMode =>
+      'pick up, collect, shipping';
+
+  @override
+  String get searchWordsSettingSalesDeliveryCharges => 'shipping, postage';
+
+  @override
+  String get searchWordsSettingSalesMaxOrderDiscountPercent =>
+      'rebate, price reduction';
+
+  @override
+  String get searchWordsSettingSalesPartialDelivery => 'back order, rest later';
+
+  @override
+  String get searchWordsSettingSecurityBadgeLockoutFailures => 'blocked';
+
+  @override
+  String get searchWordsSettingSecurityBadgePinMinLength => 'password, code';
+
+  @override
+  String get searchWordsSettingSecurityInvitationExpiryDays =>
+      'invite, link, new member';
+
+  @override
+  String get searchWordsSettingSessionsAppointmentDepositPercent =>
+      'down payment, prepayment';
+
+  @override
+  String get searchWordsSettingSessionsBookingOpensDays =>
+      'sign up, register, in advance';
+
+  @override
+  String get searchWordsSettingSessionsCancelDeadlineHours =>
+      'call off, cancellation';
+
+  @override
+  String get searchWordsSettingSessionsFeePeriod => 'coach, pay, salary';
+
+  @override
+  String get searchWordsSettingSessionsLateCancelCost => 'penalty, fee, absent';
+
+  @override
+  String get searchWordsSettingSessionsNoShowCost => 'penalty, fee, absent';
+
+  @override
+  String get searchWordsSettingSessionsReminderLeadMinutes =>
+      'alert, notification';
+
+  @override
+  String get searchWordsSettingSessionsSelfCheckInMinutes => 'arrive, presence';
+
+  @override
+  String get searchWordsSettingSessionsWaitingList => 'queue, sold out';
+
+  @override
+  String get searchWordsSettingStockAllowNegative =>
+      'sold out, oversell, minus';
+
+  @override
+  String get searchWordsSettingStockPriceRounding => 'cents, round up';
+
+  @override
+  String get searchWordsSettingStockWeighedGoods => 'scales';
 
   @override
   String get seatDayAhead => 'Ahead';
@@ -52719,6 +53219,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingServicePick => 'Choose a service';
 
   @override
+  String get settingSwitchOnAndChange => 'Switch on and change';
+
+  @override
+  String get settingSwitchedOff => 'Changing single values is switched off';
+
+  @override
+  String settingSwitchedOffWho(String right) {
+    return 'The owner of the business can switch it on, or a person with the right “$right”.';
+  }
+
+  @override
   String get settingUnitAttempts => 'attempts';
 
   @override
@@ -52798,6 +53309,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingUnitYears => 'years';
+
+  @override
+  String get settingUseStandard => 'Use the standard value';
+
+  @override
+  String settingValueWithUnit(String value, String unit) {
+    return '$value $unit';
+  }
 
   @override
   String settingVersionLine(String value, String unit, String from) {

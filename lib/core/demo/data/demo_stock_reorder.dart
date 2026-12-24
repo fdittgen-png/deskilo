@@ -53,17 +53,33 @@ class DemoStockOutlook {
   }
 }
 
-/// The preferred article of an item: its supplier, its reference and unit, and what an order takes from it. The price is
-/// per unit, in minor units of the currency.
-typedef _Article = ({
+/// What is bought when [quantity] is needed: at least [minimum], then up to the next whole [multiple], as the server
+/// does.
+ExactQuantity demoBought(ExactQuantity quantity, {double? minimum, double? multiple}) {
+  final least = minimum == null ? quantity : ExactQuantity.parse('$minimum');
+  final wanted = quantity > least ? quantity : least;
+  if (multiple == null) return wanted;
+  final step = ExactQuantity.parse('$multiple').micro;
+  final over = wanted.micro % step;
+  return over == BigInt.zero ? wanted : ExactQuantity.fromMicro(wanted.micro - over + step);
+}
+
+/// An article of an item: its supplier, its reference and unit, and what an order takes from it. The price is per unit,
+/// in minor units of the currency.
+typedef DemoArticle = ({
+  String id,
+  String itemId,
+  String? variantId,
   String supplierId,
   String supplierName,
   String ref,
   String unit,
+  bool inStockUnit,
   int? priceCents,
   String? currency,
-  ExactQuantity? multiple,
-  int leadDays,
+  double? minimum,
+  double? multiple,
+  int? leadDays,
 });
 
 /// The reorder points of a Demo business over its own ledger, and what they propose. Without [orders] (a test's bare
@@ -109,38 +125,43 @@ class DemoStockReorder implements StockReorder {
   int _next = 1;
 
   /// The articles that are preferred, by their ids. Everything else about them is said once, where the articles are kept.
-  static const _preferred = {'demo-map-beans'};
+  static const preferred = {'demo-map-beans'};
 
-  /// The preferred articles that are used, by their item: as the server, one that was stopped proposes nothing.
-  Future<Map<String, _Article>> _used() async {
+  /// The articles that are used: as the server, one that was stopped proposes nothing.
+  Future<List<DemoArticle>> articles() async {
     final names = {for (final s in await _config.suppliers(_workspaceId)) s.id: s.name};
-    return {
+    return [
       for (final m in await _config.mappings(_workspaceId))
-        if (m.active && _preferred.contains(m.id))
-          m.itemId: (
+        if (m.active)
+          (
+            id: m.id,
+            itemId: m.itemId,
+            variantId: m.variantId,
             supplierId: m.supplierId,
             supplierName: names[m.supplierId] ?? '',
             ref: m.articleRef,
             unit: m.purchaseUnit ?? (await _config.item(_workspaceId, m.itemId))?.inventoryUnit ?? '',
+            inStockUnit: m.purchaseUnit == null,
             priceCents: m.terms.netPriceCents,
             currency: m.terms.priceCurrency,
-            multiple: m.terms.orderMultiple == null ? null : ExactQuantity.parse('${m.terms.orderMultiple}'),
-            leadDays: m.terms.leadDays ?? 0,
+            minimum: m.terms.minOrderQuantity,
+            multiple: m.terms.orderMultiple,
+            leadDays: m.terms.leadDays,
           ),
-    };
+    ];
   }
+
+  /// The preferred ones of [articles], by their item.
+  static Map<String, DemoArticle> _preferredOf(List<DemoArticle> articles) => {
+    for (final a in articles)
+      if (preferred.contains(a.id)) a.itemId: a,
+  };
 
   /// Who [article] of [itemId] is bought from: whoever the business last ordered the item from, so a draft goes to one of
   /// its own suppliers; null when no article is preferred.
-  ({String id, String name})? _supplierOf(String itemId, _Article? article) {
+  ({String id, String name})? _supplierOf(String itemId, DemoArticle? article) {
     if (article == null) return null;
     return _orders?.lastSupplierOf(itemId) ?? (id: article.supplierId, name: article.supplierName);
-  }
-
-  /// [quantity] raised to the next whole multiple the article is ordered in.
-  static ExactQuantity _wholeMultiple(ExactQuantity quantity, ExactQuantity multiple) {
-    final over = quantity.micro % multiple.micro;
-    return over == BigInt.zero ? quantity : ExactQuantity.fromMicro(quantity.micro - over + multiple.micro);
   }
 
   final _drafts = <String, ReplenishmentDraft>{};
@@ -239,7 +260,7 @@ class DemoStockReorder implements StockReorder {
     final groups = <String, List<ReplenishmentLine>>{};
     final names = <String, String>{};
     final gaps = <ReplenishmentGap>[];
-    final used = await _used();
+    final used = _preferredOf(await articles());
     for (final r in rows) {
       final article = used[r.itemId];
       final supplier = _supplierOf(r.itemId, article);
@@ -299,9 +320,22 @@ class DemoStockReorder implements StockReorder {
     if (workspaceId != _workspaceId || lines.isEmpty) {
       throw const StockConfigRefused('lines', StockRefusal.malformed);
     }
-    final used = await _used();
-    final known = lines.every((l) => _supplierOf(l.itemId, used[l.itemId])?.id == supplierId);
-    if (!known) throw const StockConfigRefused('lines', StockRefusal.mappingUnknown);
+    final active = await articles();
+    final used = _preferredOf(active);
+    // the article that was chosen, which has to be this supplier's for this item, or the preferred one
+    DemoArticle? articleOf(ReplenishmentLine l) {
+      if (l.mappingId case final chosen?) {
+        return active
+            .where((a) => a.id == chosen && a.itemId == l.itemId && a.supplierId == supplierId)
+            .firstOrNull; // empty-ok: an article that is not found is refused below
+      }
+      final article = used[l.itemId];
+      return _supplierOf(l.itemId, article)?.id == supplierId ? article : null;
+    }
+
+    if (lines.any((l) => articleOf(l) == null)) {
+      throw const StockConfigRefused('lines', StockRefusal.mappingUnknown);
+    }
     final orders = _orders;
     if (orders == null) {
       return _drafts.putIfAbsent(
@@ -312,17 +346,17 @@ class DemoStockReorder implements StockReorder {
     var (without, lead) = (0, 0);
     final drafted = <DemoReplenishedLine>[];
     for (final l in lines) {
-      final article = used[l.itemId]!;
-      final (:priceCents, :multiple) = (priceCents: article.priceCents, multiple: article.multiple);
+      final article = articleOf(l)!;
+      final priceCents = article.priceCents;
       // a price in another currency than the order's is never read as an amount of it
       final priced = priceCents != null && article.currency == orders.currency;
       if (!priced) without++;
-      if (article.leadDays > lead) lead = article.leadDays;
+      if (article.leadDays case final days? when days > lead) lead = days;
       drafted.add((
         itemId: l.itemId,
         description: '${article.ref} ${l.itemName}',
         unit: article.unit,
-        quantity: multiple == null ? l.quantity : _wholeMultiple(l.quantity, multiple),
+        quantity: demoBought(l.quantity, minimum: article.minimum, multiple: article.multiple),
         unitPriceCents: priced ? priceCents : 0,
       ));
     }

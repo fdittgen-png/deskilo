@@ -154,6 +154,7 @@ class ReplenishmentLine {
     required this.quantity,
     this.variantId,
     this.articleRef,
+    this.mappingId,
   });
 
   final String pointId;
@@ -162,6 +163,9 @@ class ReplenishmentLine {
   final String? variantId;
   final String siteCode;
   final String? articleRef;
+
+  /// The article that was chosen for this line; null takes the item's preferred one.
+  final String? mappingId;
 
   /// The purchase unit of the preferred article (the inventory unit when it has none).
   final String unit;
