@@ -10,7 +10,9 @@ import 'package:deskilo/features/members/domain/employment_overview.dart';
 import 'package:deskilo/features/members/domain/employment_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -49,6 +51,7 @@ Future<GoRouter> _pump(
   CountingEmployment kept, {
   required double width,
   Set<WorkspacePermission> held = const {WorkspacePermission.managePay},
+  List<Override> more = const [],
 }) async {
   final router = GoRouter(
     initialLocation: Routes.membersEmployees,
@@ -77,6 +80,7 @@ Future<GoRouter> _pump(
           'member-6': 'Ada Kern',
         },
       ),
+      ...more,
     ],
   );
   await settle(t);
@@ -110,6 +114,33 @@ void main() {
       expect(t.takeException(), isNull);
     });
   }
+
+  testWidgets('somebody without terms is chosen from the members, and their employment opens to be stated', (t) async {
+    final router = await _pump(t, await _seeded(EmploymentReach.whole), width: 1440);
+    await t.tap(_key('employees-add'));
+    await settle(t);
+    final choices = find.byWidgetPredicate(
+      (w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('employees-add-'),
+    );
+    expect(choices, findsWidgets);
+    final chosen = (t.widget(choices.first).key! as ValueKey<String>).value.substring('employees-add-'.length);
+    await t.tap(choices.first);
+    await settle(t);
+    expect(router.state.uri.path, '${Routes.membersEmployees}/$chosen');
+    expect(_key('employment-add'), findsOneWidget);
+  });
+
+  testWidgets('members that cannot be read are said, and no empty menu opens', (t) async {
+    await _pump(
+      t,
+      await _seeded(EmploymentReach.whole),
+      width: 390,
+      more: [workspaceMembersProvider.overrideWith((ref) => throw StateError('unread'))],
+    );
+    await t.tap(_key('employees-add'));
+    await settle(t);
+    expect(find.text(lookupAppLocalizations(const Locale('en')).readStateFailed), findsOneWidget);
+  });
 
   testWidgets('whoever only sees the pay adds nobody and changes nothing', (t) async {
     await _pump(

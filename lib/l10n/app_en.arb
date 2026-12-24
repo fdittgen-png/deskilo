@@ -21519,15 +21519,11 @@
   },
   "employeesColDue": "Due day",
   "@employeesColDue": {
-    "description": "column"
-  },
-  "employeesColPerson": "Person",
-  "@employeesColPerson": {
-    "description": "column"
+    "description": "heading of the column of the employees' table that names the day of the month the pay is due"
   },
   "employeesColSince": "Since",
   "@employeesColSince": {
-    "description": "column"
+    "description": "heading of the column of the employees' table that names the first day of the terms in force"
   },
   "employeesGiven": "Given",
   "@employeesGiven": {
@@ -21543,7 +21539,7 @@
   },
   "employeesTotal": "{amount} a month in all",
   "@employeesTotal": {
-    "description": "the monthly amounts of everybody employed today in one currency, added",
+    "description": "the monthly amounts of everybody employed today in one currency, added; {amount} arrives formatted with its currency",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -21647,14 +21643,6 @@
   "@employmentAbsenceWithdrawLead": {
     "description": "the lead of the sheet that withdraws somebody else's absence"
   },
-  "employmentAbsences": "Absences",
-  "@employmentAbsences": {
-    "description": "heading of a person's absences on their record"
-  },
-  "employmentAccount": "Bank account",
-  "@employmentAccount": {
-    "description": "heading and column of the account"
-  },
   "employmentAccountEdit": "State the bank account",
   "@employmentAccountEdit": {
     "description": "button and title: state the account"
@@ -21738,7 +21726,7 @@
   },
   "employmentDueOn": "Due on day {day} of the month",
   "@employmentDueOn": {
-    "description": "the due day",
+    "description": "the day of the month the pay is due [not a count: day]",
     "placeholders": {
       "day": {
         "type": "int"
@@ -21771,10 +21759,6 @@
       }
     }
   },
-  "employmentFirstDay": "First day",
-  "@employmentFirstDay": {
-    "description": "form field"
-  },
   "employmentHistory": "History",
   "@employmentHistory": {
     "description": "every revision of the terms"
@@ -21804,17 +21788,9 @@
   "@employmentHolder": {
     "description": "form field"
   },
-  "employmentIban": "IBAN",
-  "@employmentIban": {
-    "description": "form field"
-  },
   "employmentIbanMissing": "State the IBAN",
   "@employmentIbanMissing": {
     "description": "the IBAN is required unless there is no account"
-  },
-  "employmentLastDay": "Last day",
-  "@employmentLastDay": {
-    "description": "form field"
   },
   "employmentLastDayHelper": "Leave it empty while nobody knows it.",
   "@employmentLastDayHelper": {
@@ -21826,7 +21802,7 @@
   },
   "employmentMonthly": "{amount} a month",
   "@employmentMonthly": {
-    "description": "the monthly amount",
+    "description": "the monthly amount of the terms in force; {amount} arrives formatted with its currency",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -21876,7 +21852,7 @@
   },
   "employmentNumberIs": "Employee number: {number}",
   "@employmentNumberIs": {
-    "description": "the number at the pay office",
+    "description": "the employee number the pay office uses; {number} is a reference, never counted",
     "placeholders": {
       "number": {
         "type": "String"

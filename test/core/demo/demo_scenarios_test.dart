@@ -79,6 +79,7 @@ import 'package:deskilo/core/demo/seed/demo_organisation_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_order_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_room_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_session_facts.dart' show demoStudioDaliaMemberId;
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show DemoAppointments, demoHireRules, demoPractitionerEngagements, demoSessionProducts, demoStudioHire, demoStudioZone, demoTreatmentRoomId;
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_valuation_seed.dart';
@@ -1932,7 +1933,14 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       final now = w.f.money.clock();
       final today = demoDateOf(now);
       InMemoryEmploymentRepository as(EmploymentReach reach) =>
-          demoEmployment(now: () => now, today: () => today, currencyOf: (_) => 'EUR', reach: (_) => reach);
+          demoEmployment(
+            now: () => now,
+            today: () => today,
+            currencyOf: (_) => 'EUR',
+            reach: (_) => reach,
+            currency: 'EUR',
+            longEmployed: demoStudioDaliaMemberId,
+          );
       final all = await as(EmploymentReach.whole).all(demoFirstSpaceId);
       final chiara = all.singleWhere((e) => e.memberId == demoEmployee);
       final elise = all.singleWhere((e) => e.memberId == demoEmployeeWithoutAccount);

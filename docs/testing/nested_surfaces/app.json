@@ -11,5 +11,7 @@
     "lib/app/shell/main_activity_device.dart::showAppDialog>_FirstActivityDialog": 1,
     "lib/app/space_rental/rate_card_task.dart::showTask>inline": 1
   },
-  "excluded": {}
+  "excluded": {
+    "lib/app/desk_members/employees_desk.dart::showChoiceMenu>inline": "the menu of the members is opened by its button and chosen from in test/app/desk_members/employees_desk_test.dart"
+  }
 }

@@ -4,6 +4,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/core/public_network/public_network_negotiator.dart';
 import 'package:deskilo/core/ui/kit/form_scroll.dart';
@@ -531,7 +532,7 @@ class _TermsKept extends FakeAccountContactRepository {
   @override
   Future<bool> employment(String member, {bool? employed}) => employed == null
       ? super.employment(member)
-      : throw const PostgrestException(message: 'employment', code: 'DKO01', details: 'employment_page');
+      : throw const PostgrestException(message: 'employment', code: DkCode.dko01, details: 'employment_page');
 }
 
 class _IncompatibleDirectory extends FakeDirectoryRepository {

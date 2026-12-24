@@ -6,46 +6,57 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/privacy/recording_privacy.dart';
 import '../../../core/privacy/recording_providers.dart';
-import '../../workspace/domain/member.dart';
-import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/domain/workspace_permission.dart';
-import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
-import '../../workspace/providers/workspace_providers.dart'
-    show enabledFeaturesSyncProvider, myMemberProvider, myPermissionsProvider;
-import '../data/supabase_employment_repository.dart';
+import '../application/employment_commands.dart';
 import '../domain/employment.dart';
 import '../domain/employment_overview.dart';
 import '../domain/employment_repository.dart';
 
-/// Where the employment is read and written: the server of the selected business; the Demo puts its own memory here.
+/// Where the employment is read and written: the app puts the server of the selected business here, the Demo its own memory.
 final employmentRepositoryProvider = Provider<EmploymentRepository>(
-  (ref) => SupabaseEmploymentRepository(ref.watch(selectedWorkspaceClientProvider)),
+  (ref) => throw UnimplementedError('the employment is wired by the app'),
   name: 'employmentRepositoryProvider',
+);
+
+/// The reader of an employment: whether the business keeps employees, the reader's own membership in it while it is
+/// active, the rights over pay they hold, and whether they act for its owners.
+typedef EmploymentReader = ({bool featureOn, String? memberId, bool viewPay, bool managePay, bool ownerSide});
+
+/// Who reads. Until the app says who it is, nobody does, and nothing is asked of the server.
+final employmentReaderProvider = Provider<EmploymentReader>(
+  (ref) => (featureOn: false, memberId: null, viewPay: false, managePay: false, ownerSide: false),
+  name: 'employmentReaderProvider',
 );
 
 /// How much the reader sees of the employment of one member.
 final employmentReachProvider = Provider.autoDispose.family<EmploymentReach, String>((ref, memberId) {
-  final me = ref.watch(myMemberProvider).value;
-  final held = ref.watch(myPermissionsProvider);
+  final reader = ref.watch(employmentReaderProvider);
   return employmentReach(
-    featureOn: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.employees),
-    isSelf: me?.id == memberId && me?.status == MemberStatus.active,
-    viewPay: held.contains(WorkspacePermission.viewPay),
-    managePay: held.contains(WorkspacePermission.managePay),
-    ownerSide: me?.actsAsOwner ?? false,
+    featureOn: reader.featureOn,
+    isSelf: reader.memberId == memberId,
+    viewPay: reader.viewPay,
+    managePay: reader.managePay,
+    ownerSide: reader.ownerSide,
   );
 }, name: 'employmentReachProvider');
 
 /// Whether the reader changes the employment of the business's people.
-final changesEmploymentProvider = Provider<bool>(
-  (ref) =>
-      ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.employees) &&
-      ref.watch(myPermissionsProvider).contains(WorkspacePermission.managePay),
-  name: 'changesEmploymentProvider',
-);
+final changesEmploymentProvider = Provider<bool>((ref) {
+  final reader = ref.watch(employmentReaderProvider);
+  return reader.featureOn && reader.managePay;
+}, name: 'changesEmploymentProvider');
 
 /// One member of one business.
 typedef EmploymentKey = ({String workspaceId, String memberId});
+
+/// The changes of one member's employment.
+final employmentCommandsProvider = Provider.autoDispose.family<EmploymentCommands, EmploymentKey>(
+  (ref, key) => EmploymentCommands(
+    ref.watch(employmentRepositoryProvider),
+    workspaceId: key.workspaceId,
+    memberId: key.memberId,
+  ),
+  name: 'employmentCommandsProvider',
+);
 
 /// The employment of one member with its history, as far as the reader sees it; null for whoever sees none.
 final employmentOfProvider = FutureProvider.autoDispose.family<Employment?, EmploymentKey>((ref, key) async {

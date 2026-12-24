@@ -16307,9 +16307,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get employeesColDue => 'Scadenza';
 
   @override
-  String get employeesColPerson => 'Persona';
-
-  @override
   String get employeesColSince => 'Dal';
 
   @override
@@ -16356,7 +16353,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get employmentAbsenceExtendOpenLead =>
-      'L’assenza non ha ancora una fine. Indica quando riguardarla.';
+      'L’assenza non ha ancora una fine. Indichi quando riguardarla.';
 
   @override
   String get employmentAbsenceNone => 'Nessuna assenza in corso o in attesa.';
@@ -16386,12 +16383,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questi giorni non contano più come assenza.';
 
   @override
-  String get employmentAbsences => 'Assenze';
-
-  @override
-  String get employmentAccount => 'Conto bancario';
-
-  @override
   String get employmentAccountEdit => 'Indica il conto bancario';
 
   @override
@@ -16405,7 +16396,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get employmentAccountUnchecked =>
-      'Questo conto non ha superato il controllo. Confrontalo con quanto indicato dalla persona.';
+      'Questo conto non ha superato il controllo. Lo confronti con quanto indicato dalla persona.';
 
   @override
   String get employmentAdd => 'Aggiungi condizioni';
@@ -16415,7 +16406,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get employmentAmountHelper =>
-      'Come lo indica l’ufficio paghe. Lascia vuoto se non è noto.';
+      'Come lo indica l’ufficio paghe. Lasci vuoto se non è noto.';
 
   @override
   String get employmentAmountMissing => 'Importo non indicato';
@@ -16436,7 +16427,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get employmentChanged =>
-      'Qualcuno l’ha modificato nel frattempo. È stato riletto e i tuoi dati restano: confrontali e salva di nuovo.';
+      'Qualcuno l’ha modificato nel frattempo. È stato riletto e i Suoi dati restano: li confronti e salvi di nuovo.';
 
   @override
   String get employmentCorrect => 'Correggi queste condizioni';
@@ -16445,7 +16436,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get employmentCurrency => 'Valuta';
 
   @override
-  String get employmentDayMissing => 'Indica il giorno';
+  String get employmentDayMissing => 'Indichi il giorno';
 
   @override
   String get employmentDueDay => 'Giorno di scadenza del mese';
@@ -16476,9 +16467,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get employmentFirstDay => 'Primo giorno';
-
-  @override
   String get employmentHistory => 'Cronologia';
 
   @override
@@ -16495,21 +16483,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get employmentHolder => 'Intestatario del conto';
 
   @override
-  String get employmentIban => 'IBAN';
-
-  @override
-  String get employmentIbanMissing => 'Indica l’IBAN';
-
-  @override
-  String get employmentLastDay => 'Ultimo giorno';
+  String get employmentIbanMissing => 'Indichi l’IBAN';
 
   @override
   String get employmentLastDayHelper =>
-      'Lascia vuoto finché nessuno lo conosce.';
+      'Lasci vuoto finché nessuno lo conosce.';
 
   @override
   String get employmentLost =>
-      'Non è arrivata risposta. Salva di nuovo: non viene scritto due volte.';
+      'Non è arrivata risposta. Salvi di nuovo: non viene scritto due volte.';
 
   @override
   String employmentMonthly(String amount) {
@@ -16560,7 +16542,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'L’importo non va bene. È zero o più, in una valuta.';
 
   @override
-  String get employmentRefusedClosed => 'Questa pagina è chiusa per te.';
+  String get employmentRefusedClosed => 'Questa pagina è chiusa per Lei.';
 
   @override
   String get employmentRefusedDates =>
@@ -16584,11 +16566,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get employmentRefusedRequest =>
-      'Questo è già stato inviato con altri dati. Chiudi il modulo, guarda lo stato attuale e ricomincia.';
+      'Questo è già stato inviato con altri dati. Chiuda il modulo, guardi lo stato attuale e ricominci.';
 
   @override
   String get employmentRefusedSwitch =>
-      'Questo impiego ha date o un importo. Modificalo nella pagina dell’impiego.';
+      'Questo impiego ha date o un importo. Lo modifichi nella pagina dell’impiego.';
 
   @override
   String get employmentRefusedTerm => 'Queste condizioni non esistono più.';
@@ -17002,11 +16984,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get erasureStoreEmployeeBankAccount =>
-      'Il conto bancario della tua paga, con tutti i precedenti';
+      'Il conto bancario della Sua paga, con tutti i precedenti';
 
   @override
   String get erasureStoreEmploymentTerms =>
-      'Le tue condizioni di impiego, che l’azienda conserva';
+      'Le Sue condizioni di impiego, che l’azienda conserva';
 
   @override
   String get erasureStoreHeldAnswers =>
@@ -52703,7 +52685,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get setupEmployeesNoRight =>
-      'Non hai ancora nessuno dei due diritti. La pagina dei dipendenti si apre appena il tuo ruolo ne ha uno.';
+      'Non ha ancora nessuno dei due diritti. La pagina dei dipendenti si apre appena il Suo ruolo ne ha uno.';
 
   @override
   String get setupEmployeesOpen => 'Apri i dipendenti';
@@ -54176,7 +54158,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get setupStepHintEmployees =>
-      'I proprietari e i comproprietari vedono e gestiscono le paghe. Decidi nella pagina dei ruoli chi altro può vederle o gestirle. Indica poi per ogni persona da quando è impiegata, a quali condizioni e su quale conto bancario.';
+      'I proprietari e i comproprietari vedono e gestiscono le paghe. Decida nella pagina dei ruoli chi altro può vederle o gestirle. Indichi poi per ogni persona da quando è impiegata, a quali condizioni e su quale conto bancario.';
 
   @override
   String get setupStepHintFirstBooking =>

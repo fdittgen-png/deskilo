@@ -10,7 +10,6 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../core/demo/demo_persona.dart';
 import '../../core/demo/demo_space_ids.dart';
-import '../../core/demo/seed/demo_session_facts.dart' show demoStudioDaliaMemberId;
 import '../../core/time/clock.dart';
 import '../../features/members/data/in_memory_employment_repository.dart';
 import '../../features/members/domain/employment.dart';
@@ -27,8 +26,10 @@ final String demoEmployee = DemoPersona.admin.memberId;
 const demoEmployeeWithoutAccount = 'member-5';
 
 /// The employment of the Demo in place of the server's: whoever looks at the Demo reads and writes with the rights they
-/// hold at that moment.
-final Override employmentFromDemo = employmentRepositoryProvider.overrideWith((ref) {
+/// hold at that moment. The amounts are in [currency]; [longEmployed] teaches in the studio and was employed before
+/// anybody stated terms.
+Override employmentFromDemo({required String currency, required String longEmployed}) =>
+    employmentRepositoryProvider.overrideWith((ref) {
   ref.keepAlive();
   final clock = ref.read(clockProvider);
   final dateOf = ref.read(businessDateOfProvider);
@@ -37,15 +38,20 @@ final Override employmentFromDemo = employmentRepositoryProvider.overrideWith((r
     today: () => dateOf(clock.now()),
     currencyOf: (id) => ref.read(currentWorkspaceProvider).value?.currencyCode ?? '',
     reach: (memberId) => ref.read(employmentReachProvider(memberId)),
+    currency: currency,
+    longEmployed: longEmployed,
   );
 });
 
 /// The seeded employment, its days counted from [today].
+@visibleForTesting
 InMemoryEmploymentRepository demoEmployment({
   required DateTime Function() now,
   required DateTime Function() today,
   required String Function(String workspaceId) currencyOf,
   required EmploymentReach Function(String memberId) reach,
+  required String currency,
+  required String longEmployed,
 }) {
   var seeding = true;
   final store = InMemoryEmploymentRepository(
@@ -58,16 +64,18 @@ InMemoryEmploymentRepository demoEmployment({
     // the seed is written before anybody looks
     reach: (memberId) => seeding ? EmploymentReach.whole : reach(memberId),
   );
-  _seed(store, today());
+  _seed(store, today(), currency);
+  // since when is unknown, and so is the amount
+  store.carryOver(demoStudioSpaceId, longEmployed);
   seeding = false;
   return store;
 }
 
 /// Writes the terms of the two employees and one account. The store acts at once, before its answers are waited for, so
 /// the seed is whole when this returns.
-void _seed(InMemoryEmploymentRepository store, DateTime today) {
+void _seed(InMemoryEmploymentRepository store, DateTime businessDay, String currency) {
   /// The first day of the month [months] from this one.
-  DateTime month(int months) => DateTime(today.year, today.month + months);
+  DateTime month(int months) => DateTime(businessDay.year, businessDay.month + months);
   EmploymentChange change(String memberId, int follows, String what) =>
       EmploymentChange(memberId: memberId, follows: follows, requestId: 'demo-employment-$memberId-$what');
   void term(String memberId, int follows, DateTime from, int minor, String basis, String number) => unawaited(
@@ -77,7 +85,7 @@ void _seed(InMemoryEmploymentRepository store, DateTime today) {
       validFrom: from,
       pay: EmploymentPay(
         monthlyAmountMinor: minor,
-        currencyCode: 'EUR',
+        currencyCode: currency,
         basis: basis,
         dueDay: 28,
         employeeNumber: number,
@@ -99,6 +107,4 @@ void _seed(InMemoryEmploymentRepository store, DateTime today) {
     ),
   );
   term(demoEmployeeWithoutAccount, 0, month(-9), 115000, '17.5 h', 'P-02');
-  // the studio's teacher was employed before anybody stated terms: since when is unknown, and so is the amount
-  store.carryOver(demoStudioSpaceId, demoStudioDaliaMemberId);
 }

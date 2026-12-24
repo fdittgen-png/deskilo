@@ -5614,7 +5614,7 @@ Si la réponse n’arrive pas, la page dit qu’elle ne connaît pas le résulta
 <!-- anchor: user.members.employment -->
 ### Emploi et salariés
 
-**Public :** Propriétaire · Administrateur·rice
+**Public:** Propriétaire · Administrateur·rice
 Quand la fonction « Salariés » est activée, la fiche d’un membre a la section **Emploi** à la place de l’interrupteur. Elle montre les conditions d’aujourd’hui, le **prochain changement**, l’**historique** et si un **compte bancaire** est indiqué. Rien n’est payé ni comptabilisé d’ici, et l’application ne calcule ni brut, ni net, ni impôt : le montant est celui qu’indique le bureau de paie.
 
 **Qui lit quoi**

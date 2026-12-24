@@ -5,6 +5,7 @@
 // somebody else wrote a revision in the meantime, the employment is read again and the next try follows that one.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/app_format.dart';
@@ -16,11 +17,13 @@ import '../../../../core/state/settled_value.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/currency_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/employment_commands.dart';
 import '../../domain/employment.dart';
 import '../../domain/employment_overview.dart';
-import '../../domain/employment_repository.dart';
+import '../../domain/employment_repository.dart' show EmploymentChange;
 import '../../providers/employment_providers.dart';
 import '../employment_words.dart';
 
@@ -29,7 +32,15 @@ const _termsTable = 'employment_terms';
 const _accountTable = 'employee_bank_revisions';
 
 /// One command, given what the change carries.
-typedef _Send = Future<int> Function(EmploymentRepository repository, EmploymentChange change);
+typedef _Send = Future<int> Function(EmploymentCommands commands, EmploymentChange change);
+
+/// The fields of the two forms by name: the same name finds the text and the place its problem is said at.
+enum _Field { first, last, amount, currency, basis, due, number, holder, iban, bic }
+
+/// The text typed in a field.
+extension on FormControllers {
+  TextEditingController of(_Field field) => this[field.name];
+}
 
 /// What one open sheet keeps across its tries: the employment as last read, the revision its change follows and the
 /// request id of what was typed.
@@ -59,10 +70,10 @@ class _Attempt {
       message: 'save employment failed',
       requestId: requestId,
       saves: SavedTables(ref, [table]),
-      action: () => send(
-        ref.read(employmentRepositoryProvider),
-        EmploymentChange(memberId: place.memberId, follows: follows, requestId: requestId),
-      ),
+      action: () {
+        final commands = ref.read(employmentCommandsProvider(place));
+        return send(commands, commands.change(follows: follows, requestId: requestId));
+      },
       problem: (error) {
         changed = employmentChangedMeanwhile(error);
         return employmentProblem(l10n, error);
@@ -88,14 +99,14 @@ class _TermDraft {
       first = term?.validFrom,
       last = term?.validUntil == null ? null : dayBefore(term!.validUntil!),
       fields = FormControllers({
-        'amount': switch (term?.pay.monthlyAmountMinor) {
+        _Field.amount.name: switch (term?.pay.monthlyAmountMinor) {
           null => '',
           final minor => amountInputText(minor, currency: currency, locale: appFormatOf(context).locale),
         },
-        'currency': currency,
-        'basis': term?.pay.basis ?? '',
-        'due': '${term?.pay.dueDay ?? ''}',
-        'number': term?.pay.employeeNumber ?? '',
+        _Field.currency.name: currency,
+        _Field.basis.name: term?.pay.basis ?? '',
+        _Field.due.name: '${term?.pay.dueDay ?? ''}',
+        _Field.number.name: term?.pay.employeeNumber ?? '',
       });
 
   /// The term that is corrected; null when one is added.
@@ -114,15 +125,15 @@ class _TermDraft {
 
   /// The currency the amount is read in: the one typed, or the one before while somebody is still typing it.
   String get currency {
-    final typed = fields['currency'].text.trim().toUpperCase();
+    final typed = fields.of(_Field.currency).text.trim().toUpperCase();
     return Currencies.isKnown(typed) ? _currency = typed : _currency;
   }
 
-  int? get _dueDay => int.tryParse(fields['due'].text.trim());
+  int? get _dueDay => int.tryParse(fields.of(_Field.due).text.trim());
 
   /// The amount typed, or null for an empty field and for one that is no amount.
   int? get _minor {
-    final text = fields['amount'].text.trim();
+    final text = fields.of(_Field.amount).text.trim();
     return text.isEmpty
         ? null
         : format.readAmount(text, currency: currency, allowNegative: false).minor;
@@ -132,22 +143,22 @@ class _TermDraft {
   EmploymentPay get pay => EmploymentPay(
     monthlyAmountMinor: _minor,
     currencyCode: _minor == null ? null : currency,
-    basis: fields['basis'].text.trim(),
+    basis: fields.of(_Field.basis).text.trim(),
     dueDay: _dueDay,
-    employeeNumber: fields['number'].text.trim(),
+    employeeNumber: fields.of(_Field.number).text.trim(),
   );
 
   /// What stands in the way of sending, by field.
   Map<String, String> problems() {
     final (from, to, due) = (first, last, _dueDay);
     return {
-      if (needsFirst && from == null) 'first': l10n.employmentDayMissing,
-      if (from != null && to != null && to.isBefore(from)) 'last': l10n.employmentRefusedDates,
-      if (fields['amount'].text.trim().isNotEmpty && _minor == null) 'amount': l10n.employmentRefusedAmount,
-      if (fields['amount'].text.trim().isNotEmpty && !Currencies.isKnown(fields['currency'].text))
-        'currency': l10n.employmentRefusedAmount,
-      if (fields['due'].text.trim().isNotEmpty && (due == null || due < 1 || due > 31))
-        'due': l10n.employmentDueDayWrong,
+      if (needsFirst && from == null) _Field.first.name: l10n.employmentDayMissing,
+      if (from != null && to != null && to.isBefore(from)) _Field.last.name: l10n.employmentRefusedDates,
+      if (fields.of(_Field.amount).text.trim().isNotEmpty && _minor == null) _Field.amount.name: l10n.employmentRefusedAmount,
+      if (fields.of(_Field.amount).text.trim().isNotEmpty && !Currencies.isKnown(fields.of(_Field.currency).text))
+        _Field.currency.name: l10n.employmentRefusedAmount,
+      if (fields.of(_Field.due).text.trim().isNotEmpty && (due == null || due < 1 || due > 31))
+        _Field.due.name: l10n.employmentDueDayWrong,
     };
   }
 
@@ -158,8 +169,8 @@ class _TermDraft {
     return [
       AppDateField(
         key: const ValueKey('employment-first'),
-        label: l10n.employmentFirstDay,
-        fieldKey: 'first',
+        label: l10n.bookPeriodsFrom,
+        fieldKey: _Field.first.name,
         value: first,
         isRequired: needsFirst,
         onChanged: (day) {
@@ -177,9 +188,9 @@ class _TermDraft {
       const FormGap(),
       AppDateField(
         key: const ValueKey('employment-last'),
-        label: l10n.employmentLastDay,
+        label: l10n.bookPeriodsTo,
         helper: l10n.employmentLastDayHelper,
-        fieldKey: 'last',
+        fieldKey: _Field.last.name,
         value: last,
         onChanged: (day) {
           last = day.date;
@@ -193,40 +204,41 @@ class _TermDraft {
   List<Widget> payFields(VoidCallback refresh) => [
     AppAmountField(
       key: const ValueKey('employment-amount'),
-      controller: fields['amount'],
+      controller: fields.of(_Field.amount),
       label: l10n.employmentAmount,
       helper: l10n.employmentAmountHelper,
-      fieldKey: 'amount',
+      fieldKey: _Field.amount.name,
       currency: currency,
       allowNegative: false,
     ),
     const FormGap(),
     CurrencyField(
-      controller: fields['currency'],
+      controller: fields.of(_Field.currency),
       label: l10n.employmentCurrency,
-      fieldKey: 'currency',
+      fieldKey: _Field.currency.name,
       textKey: const ValueKey('employment-currency'),
       onChanged: (_) => refresh(),
     ),
     const FormGap(),
     AppTextField(
       key: const ValueKey('employment-basis'),
-      controller: fields['basis'],
+      controller: fields.of(_Field.basis),
       label: l10n.employmentBasis,
       helper: l10n.employmentBasisHelper,
     ),
     const FormGap(),
     AppTextField(
       key: const ValueKey('employment-due'),
-      controller: fields['due'],
+      controller: fields.of(_Field.due),
       label: l10n.employmentDueDay,
-      fieldKey: 'due',
+      fieldKey: _Field.due.name,
       keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
     ),
     const FormGap(),
     AppTextField(
       key: const ValueKey('employment-number'),
-      controller: fields['number'],
+      controller: fields.of(_Field.number),
       label: l10n.employmentNumber,
     ),
   ];
@@ -251,17 +263,15 @@ Future<bool> showEmploymentTermSheet(
       onDispose: draft.fields.dispose,
       validate: draft.problems,
       onSubmit: () {
-        final (first, pay) = (draft.first, draft.pay);
-        final until = draft.last == null ? null : dayAfter(draft.last!);
+        final (first, last, pay) = (draft.first, draft.last, draft.pay);
         return attempt.submit(
           ref,
-          [term?.id, first, until, pay.monthlyAmountMinor, pay.currencyCode, pay.basis, pay.dueDay, pay.employeeNumber],
-          (repository, change) => repository.saveTerm(
-            place.workspaceId,
+          [term?.id, first, last, pay.monthlyAmountMinor, pay.currencyCode, pay.basis, pay.dueDay, pay.employeeNumber],
+          (commands, change) => commands.saveTerm(
             change,
             termId: term?.id,
-            validFrom: first,
-            validUntil: until,
+            firstDay: first,
+            lastDay: last,
             pay: pay,
           ),
           done: l10n.employmentSaved,
@@ -287,11 +297,11 @@ Future<bool> showEmploymentEndSheet(BuildContext context, {required EmploymentKe
       title: l10n.employmentEnd,
       submitLabel: l10n.employmentEnd,
       submitKey: const ValueKey('employment-end-save'),
-      validate: () => {if (last == null) 'last': l10n.employmentDayMissing},
+      validate: () => {if (last == null) _Field.last.name: l10n.employmentDayMissing},
       onSubmit: () => attempt.submit(
         ref,
         ['end', last],
-        (repository, change) => repository.end(place.workspaceId, change, until: dayAfter(last!)),
+        (commands, change) => commands.end(change, lastDay: last!),
         done: l10n.employmentSaved,
       ),
       builder: (context, refresh) {
@@ -301,8 +311,8 @@ Future<bool> showEmploymentEndSheet(BuildContext context, {required EmploymentKe
           const FormGap(),
           AppDateField(
             key: const ValueKey('employment-end-last'),
-            label: l10n.employmentLastDay,
-            fieldKey: 'last',
+            label: l10n.bookPeriodsTo,
+            fieldKey: _Field.last.name,
             value: last,
             isRequired: true,
             onChanged: (day) {
@@ -330,12 +340,12 @@ Future<bool> showEmployeeAccountSheet(BuildContext context, {required Employment
   final attempt = _Attempt(place, read, table: _accountTable, revisionOf: (e) => e.accountRevision);
   final account = read.account;
   final fields = FormControllers({
-    'holder': account?.holder ?? '',
-    'iban': account?.iban ?? '',
-    'bic': account?.bic ?? '',
+    _Field.holder.name: account?.holder ?? '',
+    _Field.iban.name: account?.iban ?? '',
+    _Field.bic.name: account?.bic ?? '',
   });
   var none = false;
-  String typed(String field) => none ? '' : fields[field].text.trim();
+  String typed(_Field field) => none ? '' : fields.of(field).text.trim();
   return showScopedFormSheet(
     context,
     (ref) => AppFormSheet(
@@ -344,40 +354,38 @@ Future<bool> showEmployeeAccountSheet(BuildContext context, {required Employment
       submitKey: const ValueKey('employment-account-save'),
       onDispose: fields.dispose,
       // three empty fields would say that there is no account: that is asked for by its own switch
-      validate: () => {if (!none && typed('iban').isEmpty) 'iban': l10n.employmentIbanMissing},
+      validate: () => {if (!none && typed(_Field.iban).isEmpty) _Field.iban.name: l10n.employmentIbanMissing},
       onSubmit: () => attempt.submit(
         ref,
-        ['account', typed('holder'), typed('iban'), typed('bic')],
-        (repository, change) => repository.saveAccount(
-          place.workspaceId,
+        ['account', typed(_Field.holder), typed(_Field.iban), typed(_Field.bic)],
+        (commands, change) => commands.saveAccount(
           change,
-          holder: typed('holder'),
-          iban: typed('iban'),
-          bic: typed('bic'),
+          holder: typed(_Field.holder),
+          iban: typed(_Field.iban),
+          bic: typed(_Field.bic),
         ),
         done: l10n.employmentAccountSaved,
       ),
       builder: (context, refresh) => [
         for (final (field, label) in [
-          ('holder', l10n.employmentHolder),
-          ('iban', l10n.employmentIban),
-          ('bic', l10n.employmentBic),
+          (_Field.holder, l10n.employmentHolder),
+          (_Field.iban, l10n.suppliersBankIban),
+          (_Field.bic, l10n.employmentBic),
         ]) ...[
           AppTextField(
-            key: ValueKey('employment-$field'),
-            controller: fields[field],
+            key: ValueKey('employment-${field.name}'),
+            controller: fields.of(field),
             label: label,
-            fieldKey: field,
+            fieldKey: field.name,
             enabled: !none,
           ),
           const FormGap(),
         ],
         if (attempt.read.accountGiven)
-          SwitchListTile(
+          AppSwitchRow(
             key: const ValueKey('employment-no-account'),
-            contentPadding: EdgeInsets.zero,
             value: none,
-            title: Text(l10n.employmentNoAccount),
+            title: l10n.employmentNoAccount,
             onChanged: (on) {
               none = on;
               refresh();

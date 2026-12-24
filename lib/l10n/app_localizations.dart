@@ -24864,19 +24864,13 @@ abstract class AppLocalizations {
   /// **'Add a person'**
   String get employeesAdd;
 
-  /// column
+  /// heading of the column of the employees' table that names the day of the month the pay is due
   ///
   /// In en, this message translates to:
   /// **'Due day'**
   String get employeesColDue;
 
-  /// column
-  ///
-  /// In en, this message translates to:
-  /// **'Person'**
-  String get employeesColPerson;
-
-  /// column
+  /// heading of the column of the employees' table that names the first day of the terms in force
   ///
   /// In en, this message translates to:
   /// **'Since'**
@@ -24900,7 +24894,7 @@ abstract class AppLocalizations {
   /// **'Nobody has terms of employment yet.'**
   String get employeesNone;
 
-  /// the monthly amounts of everybody employed today in one currency, added
+  /// the monthly amounts of everybody employed today in one currency, added; {amount} arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'{amount} a month in all'**
@@ -24983,18 +24977,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These days no longer count as an absence.'**
   String get employmentAbsenceWithdrawLead;
-
-  /// heading of a person's absences on their record
-  ///
-  /// In en, this message translates to:
-  /// **'Absences'**
-  String get employmentAbsences;
-
-  /// heading and column of the account
-  ///
-  /// In en, this message translates to:
-  /// **'Bank account'**
-  String get employmentAccount;
 
   /// button and title: state the account
   ///
@@ -25110,7 +25092,7 @@ abstract class AppLocalizations {
   /// **'A day from 1 to 31'**
   String get employmentDueDayWrong;
 
-  /// the due day
+  /// the day of the month the pay is due [not a count: day]
   ///
   /// In en, this message translates to:
   /// **'Due on day {day} of the month'**
@@ -25140,12 +25122,6 @@ abstract class AppLocalizations {
   /// **'The terms that run now end on {day}.'**
   String employmentEndsOpen(String day);
 
-  /// form field
-  ///
-  /// In en, this message translates to:
-  /// **'First day'**
-  String get employmentFirstDay;
-
   /// every revision of the terms
   ///
   /// In en, this message translates to:
@@ -25170,23 +25146,11 @@ abstract class AppLocalizations {
   /// **'Account holder'**
   String get employmentHolder;
 
-  /// form field
-  ///
-  /// In en, this message translates to:
-  /// **'IBAN'**
-  String get employmentIban;
-
   /// the IBAN is required unless there is no account
   ///
   /// In en, this message translates to:
   /// **'State the IBAN'**
   String get employmentIbanMissing;
-
-  /// form field
-  ///
-  /// In en, this message translates to:
-  /// **'Last day'**
-  String get employmentLastDay;
 
   /// helper of the last day
   ///
@@ -25200,7 +25164,7 @@ abstract class AppLocalizations {
   /// **'No answer came. Save again: it is not written twice.'**
   String get employmentLost;
 
-  /// the monthly amount
+  /// the monthly amount of the terms in force; {amount} arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'{amount} a month'**
@@ -25248,7 +25212,7 @@ abstract class AppLocalizations {
   /// **'Employee number'**
   String get employmentNumber;
 
-  /// the number at the pay office
+  /// the employee number the pay office uses; {number} is a reference, never counted
   ///
   /// In en, this message translates to:
   /// **'Employee number: {number}'**

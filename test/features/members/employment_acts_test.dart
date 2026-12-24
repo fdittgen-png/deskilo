@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The acts of whoever manages the pay: add and correct terms, end the employment, state the account; what a lost answer,
-// a change in the meantime and a refusal do to an open form.
+// a change in the meantime and a refusal do to an open form. The buttons of the section open showEmploymentTermSheet,
+// showEmploymentEndSheet and showEmployeeAccountSheet.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/members/domain/employment.dart';
 import 'package:deskilo/features/members/domain/employment_overview.dart';
 import 'package:deskilo/features/members/domain/employment_repository.dart';
@@ -20,7 +22,7 @@ Future<void> _open(WidgetTester t, CountingEmployment kept, String act, {Size si
   await pumpEmployment(
     t,
     kept,
-    scrolling(const EmploymentSection(workspaceId: space, memberId: person)),
+    scrolling(EmploymentSection(workspaceId: space, memberId: person, nameOf: (id) => 'Writer')),
     held: const {WorkspacePermission.managePay},
     size: size,
   );
@@ -155,11 +157,11 @@ void main() {
   });
 
   for (final (code, detail, words) in [
-    ('DKO01', 'employment_overlap', 'overlap other terms'),
-    ('DKO01', 'employment_nothing_to_end', 'last beyond that day'),
-    ('DKO01', 'account_erased', 'erased their membership'),
-    ('DKN01', 'x', 'closed to you'),
-    ('DKO01', 'something_new', 'That was not saved.'),
+    (DkCode.dko01, 'employment_overlap', 'overlap other terms'),
+    (DkCode.dko01, 'employment_nothing_to_end', 'last beyond that day'),
+    (DkCode.dko01, 'account_erased', 'erased their membership'),
+    (DkCode.dkn01, 'x', 'closed to you'),
+    (DkCode.dko01, 'something_new', 'That was not saved.'),
   ]) {
     testWidgets('the refusal $detail reads "$words" and keeps the form', (t) async {
       await _open(t, kept, 'employment-add');

@@ -29,6 +29,7 @@ import '../../app/till_wiring.dart'
         tillPrinterOnFromApp,
         tillSellingPlaceFromApp,
         tillSessionsFromApp;
+import 'seed/demo_session_facts.dart' show demoStudioDaliaMemberId;
 
 /// The till's policies: its sessions, cash reasons, selling place, passes, board places, drawer settings, receipt
 /// channel, printer, layouts and the business it prints for. The audience and the active settings are wired beside
@@ -44,7 +45,8 @@ final List<Override> demoAppSeams = [
   rentOutPlacesFromApp, // the sites and places a rental is offered for
   // #4182 in place of clientRecordsFromApp: the client records in memory, seeded in the practice
   clientRecordsFromDemo,
-  employmentFromDemo, // in place of the server's: the employees in memory, seeded in the reference business
+  // in place of employmentFromApp: the employees in memory, seeded in the reference business
+  employmentFromDemo(currency: 'EUR', longEmployed: demoStudioDaliaMemberId),
   clientRecordDisposalFromDemo, // in place of clientRecordDisposalFromApp: the disposal in memory
   tillSessionsFromApp,
   cashReasonsEditableFromApp,

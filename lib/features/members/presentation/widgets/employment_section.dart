@@ -9,7 +9,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
-import '../../../../core/i18n/app_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_banner.dart';
 import '../../../../core/privacy/recording_providers.dart';
@@ -18,20 +17,21 @@ import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../workspace/providers/workspace_providers.dart' show memberNamesProvider;
 import '../../domain/employment.dart';
 import '../../domain/employment_overview.dart';
 import '../../providers/employment_providers.dart';
 import '../employment_words.dart';
 import 'employment_sheets.dart';
-import 'shown_member_name.dart';
 
 /// The employment of [memberId]; it takes no room and asks nothing where the reader sees none of it.
 class EmploymentSection extends ConsumerWidget {
-  const EmploymentSection({super.key, required this.workspaceId, required this.memberId});
+  const EmploymentSection({super.key, required this.workspaceId, required this.memberId, required this.nameOf});
 
   final String workspaceId;
   final String memberId;
+
+  /// The name a member is shown under, for whoever wrote a change; null while the names are read.
+  final String? Function(String memberId) nameOf;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,20 +46,21 @@ class EmploymentSection extends ConsumerWidget {
       refusal: (error) => employmentReadProblem(context.l10n, error),
       data: (employment) => employment == null
           ? const SizedBox.shrink()
-          : _Employment(place: key, employment: employment, changes: ref.watch(changesEmploymentProvider)),
+          : _Employment(place: key, employment: employment, changes: ref.watch(changesEmploymentProvider), nameOf: nameOf),
     );
   }
 }
 
 /// The parts of an employment that was read.
 class _Employment extends ConsumerWidget {
-  const _Employment({required this.place, required this.employment, required this.changes});
+  const _Employment({required this.place, required this.employment, required this.changes, required this.nameOf});
 
   final EmploymentKey place;
   final Employment employment;
 
   /// Whether the reader changes it.
   final bool changes;
+  final String? Function(String memberId) nameOf;
 
   /// Opens a form, unless the app is being filmed: what the page shows then is invented and must not be saved.
   void _open(BuildContext context, WidgetRef ref, Future<bool> Function() form) {
@@ -121,7 +122,7 @@ class _Employment extends ConsumerWidget {
           ],
           const FormGap(),
         ],
-        _Heading(l10n.employmentAccount),
+        _Heading(l10n.bankPreviewAccount),
         _Account(employment: employment),
         // whoever reads the account's revision may state the next one
         if (changes && employment.accountRevision != null)
@@ -134,7 +135,7 @@ class _Employment extends ConsumerWidget {
               onPressed: () => _open(context, ref, () => showEmployeeAccountSheet(context, place: place, read: employment)),
             ),
           ),
-        if (employment.history case final history? when history.isNotEmpty) _History(history: history, words: words),
+        if (employment.history case final history? when history.isNotEmpty) _History(history: history, words: words, nameOf: nameOf),
       ],
     );
   }
@@ -211,17 +212,16 @@ class _Account extends StatelessWidget {
 }
 
 /// Every revision of the terms, the last first, folded until somebody opens it.
-class _History extends ConsumerWidget {
-  const _History({required this.history, required this.words});
+class _History extends StatelessWidget {
+  const _History({required this.history, required this.words, required this.nameOf});
 
   final List<EmploymentRevision> history;
   final EmploymentWords words;
+  final String? Function(String memberId) nameOf;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final names = ref.watch(memberNamesProvider);
-    final when = words.format.dates(DateShape.date);
     return ExpansionTile(
       key: const ValueKey('employment-history'),
       tilePadding: EdgeInsets.zero,
@@ -233,10 +233,10 @@ class _History extends ConsumerWidget {
             contentPadding: EdgeInsets.zero,
             title: Text(entry.withdrawn ? l10n.employmentTakenBack(words.line(entry.term)) : words.line(entry.term)),
             subtitle: Text(switch (entry.changedBy) {
-              null => l10n.employmentHistoryCarried(when.format(entry.changedAt.toLocal())),
+              null => l10n.employmentHistoryCarried(words.when(entry.changedAt)),
               final writer => l10n.employmentHistoryBy(
-                when.format(entry.changedAt.toLocal()),
-                shownMemberName(context, names, writer) ?? '',
+                words.when(entry.changedAt),
+                nameOf(writer) ?? '',
               ),
             }),
           ),

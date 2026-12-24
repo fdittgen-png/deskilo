@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'employment_kit.dart';
 
-const _section = EmploymentSection(workspaceId: space, memberId: person);
+final _section = EmploymentSection(workspaceId: space, memberId: person, nameOf: (id) => 'Writer');
 Finder _key(String key) => find.byKey(ValueKey(key));
 
 void main() {

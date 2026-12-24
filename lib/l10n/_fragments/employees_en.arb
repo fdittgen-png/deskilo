@@ -67,7 +67,7 @@
   },
   "employmentMonthly": "{amount} a month",
   "@employmentMonthly": {
-    "description": "the monthly amount",
+    "description": "the monthly amount of the terms in force; {amount} arrives formatted with its currency",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -89,7 +89,7 @@
   },
   "employmentDueOn": "Due on day {day} of the month",
   "@employmentDueOn": {
-    "description": "the due day",
+    "description": "the day of the month the pay is due [not a count: day]",
     "placeholders": {
       "day": {
         "type": "int"
@@ -98,7 +98,7 @@
   },
   "employmentNumberIs": "Employee number: {number}",
   "@employmentNumberIs": {
-    "description": "the number at the pay office",
+    "description": "the employee number the pay office uses; {number} is a reference, never counted",
     "placeholders": {
       "number": {
         "type": "String"
@@ -168,10 +168,6 @@
       }
     }
   },
-  "employmentAccount": "Bank account",
-  "@employmentAccount": {
-    "description": "heading and column of the account"
-  },
   "employmentAccountGiven": "Bank account given",
   "@employmentAccountGiven": {
     "description": "an account is given"
@@ -199,14 +195,6 @@
   "employmentAccountEdit": "State the bank account",
   "@employmentAccountEdit": {
     "description": "button and title: state the account"
-  },
-  "employmentFirstDay": "First day",
-  "@employmentFirstDay": {
-    "description": "form field"
-  },
-  "employmentLastDay": "Last day",
-  "@employmentLastDay": {
-    "description": "form field"
   },
   "employmentLastDayHelper": "Leave it empty while nobody knows it.",
   "@employmentLastDayHelper": {
@@ -264,10 +252,6 @@
   },
   "employmentHolder": "Account holder",
   "@employmentHolder": {
-    "description": "form field"
-  },
-  "employmentIban": "IBAN",
-  "@employmentIban": {
     "description": "form field"
   },
   "employmentBic": "BIC",
@@ -352,7 +336,7 @@
   },
   "employeesTotal": "{amount} a month in all",
   "@employeesTotal": {
-    "description": "the monthly amounts of everybody employed today in one currency, added",
+    "description": "the monthly amounts of everybody employed today in one currency, added; {amount} arrives formatted with its currency",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -372,17 +356,13 @@
   "@employeesNone": {
     "description": "the empty table"
   },
-  "employeesColPerson": "Person",
-  "@employeesColPerson": {
-    "description": "column"
-  },
   "employeesColSince": "Since",
   "@employeesColSince": {
-    "description": "column"
+    "description": "heading of the column of the employees' table that names the first day of the terms in force"
   },
   "employeesColDue": "Due day",
   "@employeesColDue": {
-    "description": "column"
+    "description": "heading of the column of the employees' table that names the day of the month the pay is due"
   },
   "employeesGiven": "Given",
   "@employeesGiven": {
@@ -391,10 +371,6 @@
   "employeesMissing": "Missing",
   "@employeesMissing": {
     "description": "the account is missing, in the table"
-  },
-  "employmentAbsences": "Absences",
-  "@employmentAbsences": {
-    "description": "heading of a person's absences on their record"
   },
   "employmentAbsenceAskFor": "Ask for time away for {name}",
   "@employmentAbsenceAskFor": {

@@ -3,16 +3,16 @@
 // How an employment reads: its days, its amounts, and why the server refused a change of it.
 import 'package:flutter/widgets.dart';
 
-import '../../../core/codes/dk_code.dart';
-import '../../../core/data/app_failure_from.dart';
-import '../../../core/failure/app_failure.dart';
+import '../../../core/failure/problem_report.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/privacy/private_values.dart' show privateValueMask;
+import '../../../core/trace/feature_refusals.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../l10n/app_localizations.dart';
+import '../application/employment_commands.dart';
 import '../domain/employment.dart';
 import '../domain/employment_overview.dart';
 
@@ -28,6 +28,9 @@ class EmploymentWords {
 
   /// A calendar day.
   String day(DateTime day) => format.dates(DateShape.date).format(day);
+
+  /// The day of an instant, on the clock the reader asked for.
+  String when(DateTime instant) => day(format.wall(instant));
 
   /// The monthly amount of [pay], or that it is not given.
   String amount(EmploymentPay pay) => switch ((pay.monthlyAmountMinor, pay.currencyCode)) {
@@ -70,39 +73,43 @@ class EmploymentWords {
 }
 
 /// Whether [error] says that another revision was written since the employment was read.
-bool employmentChangedMeanwhile(Object error) => switch (appFailureFrom(error)) {
-  Refusal(code: DkCode.dko05) => true,
-  _ => false,
-};
+bool employmentChangedMeanwhile(Object error) => EmploymentRefusal.of(error) == EmploymentRefusal.changed;
 
 /// What a page says when the server refused to show an employment; null for a failure worded by its kind.
-String? employmentReadProblem(AppLocalizations l10n, Object error) => switch (appFailureFrom(error)) {
-  Refusal(code: DkCode.dkn01) => l10n.employmentRefusedClosed,
-  _ => null,
-};
+String? employmentReadProblem(AppLocalizations l10n, Object error) =>
+    EmploymentRefusal.of(error) == EmploymentRefusal.closed ? l10n.employmentRefusedClosed : null;
 
 /// What a form says when a change of an employment failed with [error].
-String employmentProblem(AppLocalizations l10n, Object error) {
-  if (isTransientNetworkFailure(error)) return l10n.employmentLost;
-  return switch (appFailureFrom(error)) {
-    Refusal(code: DkCode.dko05) => l10n.employmentChanged,
-    Refusal(code: DkCode.dkn01) => l10n.employmentRefusedClosed,
-    Refusal(code: DkCode.dkg07 || DkCode.dkg31) => l10n.employmentRefusedRequest,
-    Refusal(code: DkCode.dko01, :final details) => switch (details) {
-      'employment_dates' => l10n.employmentRefusedDates,
-      'employment_overlap' => l10n.employmentRefusedOverlap,
-      'employment_amount' => l10n.employmentRefusedAmount,
-      'employment_details' => l10n.employmentRefusedDetails,
-      'employment_term_unknown' => l10n.employmentRefusedTerm,
-      'employment_nothing_to_end' => l10n.employmentRefusedEnd,
-      'account_details' => l10n.employmentRefusedAccount,
-      'account_erased' => l10n.employmentRefusedErased,
-      'employment_page' => l10n.employmentRefusedSwitch,
-      _ => l10n.employmentRefusedUnknown,
-    },
-    Refusal() => knownRefusalText(l10n, error) ?? l10n.employmentRefusedUnknown,
-    // the outcome is not known: the same request may be sent again
-    TransportFailure() => l10n.employmentLost,
-    _ => l10n.employmentRefusedUnknown,
-  };
-}
+String employmentProblem(AppLocalizations l10n, Object error) =>
+    _refusalText(l10n, isTransientNetworkFailure(error) ? EmploymentRefusal.unanswered : EmploymentRefusal.of(error)) ??
+    knownRefusalText(l10n, error) ??
+    causeUnknown(l10n, l10n.employmentRefusedUnknown);
+
+/// The sentence of [refusal]; null for what is not about an employment.
+String? _refusalText(AppLocalizations l10n, EmploymentRefusal refusal) => switch (refusal) {
+  EmploymentRefusal.changed => l10n.employmentChanged,
+  EmploymentRefusal.closed => l10n.employmentRefusedClosed,
+  EmploymentRefusal.otherRequest => l10n.employmentRefusedRequest,
+  EmploymentRefusal.unanswered => l10n.employmentLost,
+  EmploymentRefusal.dates => l10n.employmentRefusedDates,
+  EmploymentRefusal.overlap => l10n.employmentRefusedOverlap,
+  EmploymentRefusal.amount => l10n.employmentRefusedAmount,
+  EmploymentRefusal.details => l10n.employmentRefusedDetails,
+  EmploymentRefusal.termGone => l10n.employmentRefusedTerm,
+  EmploymentRefusal.nothingToEnd => l10n.employmentRefusedEnd,
+  EmploymentRefusal.account => l10n.employmentRefusedAccount,
+  EmploymentRefusal.accountErased => l10n.employmentRefusedErased,
+  EmploymentRefusal.hasTerms => l10n.employmentRefusedSwitch,
+  EmploymentRefusal.unnamed => causeUnknown(l10n, l10n.employmentRefusedUnknown),
+  EmploymentRefusal.other => null,
+};
+
+/// Gives the app the sentences of an employment's refusals, so that every place that meets one says the same.
+void registerEmploymentRefusals() => FeatureRefusals.register(_employmentWords);
+
+/// The sentence of the employment refusal [code] and [details] name, or null when they name none.
+String? _employmentWords(AppLocalizations l10n, String code, String? details) =>
+    switch (EmploymentRefusal.named(code, details)) {
+      null => null,
+      final refusal => _refusalText(l10n, refusal),
+    };

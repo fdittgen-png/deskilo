@@ -16282,9 +16282,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get employeesColDue => 'Vencimiento';
 
   @override
-  String get employeesColPerson => 'Persona';
-
-  @override
   String get employeesColSince => 'Desde';
 
   @override
@@ -16331,7 +16328,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get employmentAbsenceExtendOpenLead =>
-      'La ausencia aún no tiene fin. Indica cuándo volver a revisarla.';
+      'La ausencia aún no tiene fin. Indique cuándo volver a revisarla.';
 
   @override
   String get employmentAbsenceNone =>
@@ -16362,12 +16359,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Estos días ya no cuentan como ausencia.';
 
   @override
-  String get employmentAbsences => 'Ausencias';
-
-  @override
-  String get employmentAccount => 'Cuenta bancaria';
-
-  @override
   String get employmentAccountEdit => 'Indicar la cuenta bancaria';
 
   @override
@@ -16381,7 +16372,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get employmentAccountUnchecked =>
-      'Esta cuenta no ha superado la comprobación. Compárala con lo que indicó la persona.';
+      'Esta cuenta no ha superado la comprobación. Compárela con lo que indicó la persona.';
 
   @override
   String get employmentAdd => 'Añadir condiciones';
@@ -16391,7 +16382,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get employmentAmountHelper =>
-      'Como lo indica la gestoría. Déjalo vacío si no se conoce.';
+      'Como lo indica la gestoría. Déjelo vacío si no se conoce.';
 
   @override
   String get employmentAmountMissing => 'Importe no indicado';
@@ -16412,7 +16403,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get employmentChanged =>
-      'Alguien lo cambió mientras tanto. Se ha vuelto a leer y tus datos se conservan: compáralos y guarda de nuevo.';
+      'Alguien lo cambió mientras tanto. Se ha vuelto a leer y sus datos se conservan: compárelos y guarde de nuevo.';
 
   @override
   String get employmentCorrect => 'Corregir estas condiciones';
@@ -16421,7 +16412,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get employmentCurrency => 'Moneda';
 
   @override
-  String get employmentDayMissing => 'Indica el día';
+  String get employmentDayMissing => 'Indique el día';
 
   @override
   String get employmentDueDay => 'Día de vencimiento del mes';
@@ -16452,9 +16443,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get employmentFirstDay => 'Primer día';
-
-  @override
   String get employmentHistory => 'Historial';
 
   @override
@@ -16471,20 +16459,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get employmentHolder => 'Titular de la cuenta';
 
   @override
-  String get employmentIban => 'IBAN';
+  String get employmentIbanMissing => 'Indique el IBAN';
 
   @override
-  String get employmentIbanMissing => 'Indica el IBAN';
-
-  @override
-  String get employmentLastDay => 'Último día';
-
-  @override
-  String get employmentLastDayHelper => 'Déjalo vacío mientras nadie lo sepa.';
+  String get employmentLastDayHelper => 'Déjelo vacío mientras nadie lo sepa.';
 
   @override
   String get employmentLost =>
-      'No llegó respuesta. Guarda de nuevo: no se escribe dos veces.';
+      'No llegó respuesta. Guarde de nuevo: no se escribe dos veces.';
 
   @override
   String employmentMonthly(String amount) {
@@ -16535,7 +16517,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'El importe no encaja. Es cero o más, en una moneda.';
 
   @override
-  String get employmentRefusedClosed => 'Esta página está cerrada para ti.';
+  String get employmentRefusedClosed => 'Esta página está cerrada para usted.';
 
   @override
   String get employmentRefusedDates =>
@@ -16559,11 +16541,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get employmentRefusedRequest =>
-      'Esto ya se envió con otros datos. Cierra el formulario, mira el estado actual y empieza de nuevo.';
+      'Esto ya se envió con otros datos. Cierre el formulario, mire el estado actual y empiece de nuevo.';
 
   @override
   String get employmentRefusedSwitch =>
-      'Este empleo tiene fechas o un importe. Cámbialo en la página del empleo.';
+      'Este empleo tiene fechas o un importe. Cámbielo en la página del empleo.';
 
   @override
   String get employmentRefusedTerm => 'Estas condiciones ya no existen.';
@@ -16977,11 +16959,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get erasureStoreEmployeeBankAccount =>
-      'La cuenta bancaria de tu sueldo, con todas las anteriores';
+      'La cuenta bancaria de su sueldo, con todas las anteriores';
 
   @override
   String get erasureStoreEmploymentTerms =>
-      'Tus condiciones de empleo, que la empresa conserva';
+      'Sus condiciones de empleo, que la empresa conserva';
 
   @override
   String get erasureStoreHeldAnswers =>

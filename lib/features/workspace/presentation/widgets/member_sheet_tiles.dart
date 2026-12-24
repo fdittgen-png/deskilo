@@ -4,11 +4,12 @@
 // unchanged).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../directory/presentation/member_employment_tile.dart';
 import '../../../money/presentation/widgets/consumption_sheet.dart';
 import '../../../money/presentation/widgets/negotiation_card.dart';
@@ -54,7 +55,7 @@ class MemberSheetTiles {
         'members-action-employment',
         Icons.work_outline,
         l10n.employmentTitle,
-        () => context.push('/members/${member.id}'),
+        () => openRecord(context, Routes.members, member.id),
       )),
       MemberSheetAction.employment =>
         MemberEmploymentTile(member: member.id, editable: isOwner),

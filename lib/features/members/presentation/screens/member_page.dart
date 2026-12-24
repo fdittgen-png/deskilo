@@ -64,7 +64,8 @@ class MemberPage extends ConsumerWidget {
     final member = membersAsync.settled
         ?.where((m) => m.id == memberId)
         .firstOrNull;
-    final name = shownMemberName(context, ref.watch(memberNamesProvider), memberId);
+    final names = ref.watch(memberNamesProvider);
+    final name = shownMemberName(context, names, memberId);
     if (member == null && !membersAsync.isLoading) {
       final body = EmptyState(
         icon: Icons.person_off_outlined,
@@ -83,7 +84,12 @@ class MemberPage extends ConsumerWidget {
             )
           : const MemberPageSkeleton();
     }
-    return _MemberPageBody(member: member, name: name, framed: framed);
+    return _MemberPageBody(
+      member: member,
+      name: name,
+      framed: framed,
+      nameOf: (id) => shownMemberName(context, names, id),
+    );
   }
 }
 
@@ -92,11 +98,15 @@ class _MemberPageBody extends ConsumerWidget {
     required this.member,
     required this.name,
     required this.framed,
+    required this.nameOf,
   });
 
   final Member member;
   final String name;
   final bool framed;
+
+  /// The name another member is shown under, for whoever wrote a change of the employment.
+  final String? Function(String memberId) nameOf;
 
   /// What the cards decide on, gathered once: who looks, what they may
   /// do, and which features are on.
@@ -324,11 +334,11 @@ class _MemberPageBody extends ConsumerWidget {
             ),
           if (sections.contains(MemberPageSection.employment))
             _MemberSection('employment', l10n.employmentTitle, [
-              EmploymentSection(workspaceId: member.workspaceId, memberId: member.id),
+              EmploymentSection(workspaceId: member.workspaceId, memberId: member.id, nameOf: nameOf),
             ]),
           if (sections.contains(MemberPageSection.absences))
             if (ref.watch(memberAbsenceSectionProvider) case final absences?)
-              _MemberSection('absences', l10n.employmentAbsences, [absences(member.workspaceId, member.id, name)]),
+              _MemberSection('absences', l10n.featureMemberAbsencesTitle, [absences(member.workspaceId, member.id, name)]),
           if (sections.contains(MemberPageSection.paymentTerms))
             _MemberSection(
               'payment-terms',

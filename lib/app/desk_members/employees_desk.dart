@@ -18,6 +18,7 @@ import '../../core/state/settled_value.dart';
 import '../../core/storage/pane_width_store.dart';
 import '../../core/text/collation.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/trace/guarded.dart';
 import '../../core/ui/kit/bar_title.dart';
 import '../../core/ui/kit/choice_menu.dart';
 import '../../core/ui/kit/list_detail_scaffold.dart';
@@ -39,13 +40,23 @@ class EmployeesScreen extends ConsumerWidget {
 
   /// Lets the reader choose a member and opens their employment, also of somebody who has none yet.
   Future<void> _add(BuildContext context, WidgetRef ref) async {
-    final names = ref.read(memberNamesProvider).settled;
-    final members = ref.read(workspaceMembersProvider).settled;
-    if (names == null || members == null) return;
-    final people = [
-      for (final m in members)
-        if (!m.isKiosk && m.status == MemberStatus.active) (m.id, names[m.id] ?? context.l10n.memberRoleMember),
-    ]..sort((a, b) => compareNames(a.$2, b.$2));
+    var people = const <(String, String)>[];
+    final unnamed = context.l10n.memberRoleMember;
+    final read = await runGuarded(
+      context,
+      domain: 'members',
+      message: 'read the members to employ failed',
+      errorText: context.l10n.readStateFailed,
+      action: () async {
+        final names = await ref.read(memberNamesProvider.future);
+        final members = await ref.read(workspaceMembersProvider.future);
+        people = [
+          for (final m in members)
+            if (!m.isKiosk && m.status == MemberStatus.active) (m.id, names[m.id] ?? unnamed),
+        ]..sort((a, b) => compareNames(a.$2, b.$2));
+      },
+    );
+    if (!read || !context.mounted) return;
     final chosen = await showChoiceMenu<String>(context, [
       for (final (id, name) in people) MenuChoice<String>(key: ValueKey('employees-add-$id'), label: name, value: id),
     ]);
@@ -105,8 +116,9 @@ class _Employees extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final read = ref.watch(employeesProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider));
-    final names = ref.watch(memberNamesProvider);
+    final keep = ref.watch(keepsShownPeopleProvider);
+    final read = ref.watch(employeesProvider(workspaceId)).shownRead(keep: keep);
+    final names = ref.watch(memberNamesProvider).shownRead(keep: keep);
     final words = EmploymentWords(context, filmed: ref.watch(recordingPrivacyProvider));
     final rows = [
       for (final e in read.value ?? const <Employment>[]) // empty-ok: the table says loading or failed until it is read
@@ -164,7 +176,7 @@ class _Employees extends ConsumerWidget {
     return [
       RecordColumn(
         id: 'person',
-        label: l10n.employeesColPerson,
+        label: l10n.refFacetPerson,
         flex: 3,
         hideable: false,
         sortKey: (r) => r.name.toLowerCase(),
@@ -176,7 +188,7 @@ class _Employees extends ConsumerWidget {
       RecordColumn(id: 'due', label: l10n.employeesColDue, numeric: true, cell: (_, r) => Text('${_term(r.employment)?.pay.dueDay ?? ''}')),
       RecordColumn(
         id: 'account',
-        label: l10n.employmentAccount,
+        label: l10n.bankPreviewAccount,
         flex: 2,
         cell: (_, r) => Text(r.employment.accountGiven ? l10n.employeesGiven : l10n.employeesMissing),
       ),
@@ -252,7 +264,8 @@ class EmployeeRecord extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final name = shownMemberName(context, ref.watch(memberNamesProvider), memberId);
+    final names = ref.watch(memberNamesProvider).shownRead(keep: ref.watch(keepsShownPeopleProvider));
+    final name = shownMemberName(context, names, memberId);
     final workspace = ref.watch(currentWorkspaceProvider).value;
     return Scaffold(
       key: const ValueKey('employee-record'),
@@ -266,7 +279,11 @@ class EmployeeRecord extends ConsumerWidget {
           ? const SizedBox.shrink()
           : SingleChildScrollView(
               padding: AppSpacing.lgAll,
-              child: EmploymentSection(workspaceId: workspace.id, memberId: memberId),
+              child: EmploymentSection(
+                workspaceId: workspace.id,
+                memberId: memberId,
+                nameOf: (writer) => shownMemberName(context, names, writer),
+              ),
             ),
     );
   }

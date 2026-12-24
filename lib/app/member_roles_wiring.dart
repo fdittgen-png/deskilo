@@ -16,6 +16,7 @@ import '../features/sessions/presentation/widgets/session_room_hire_customer_car
 import '../features/sessions/presentation/widgets/teacher_role_tile.dart';
 import '../features/sessions/providers/practitioner_record_cards.dart';
 import 'employment_erasure_wiring.dart';
+import 'employment_wiring.dart';
 
 /// Puts the role lines and the teacher's business card in a scope's overrides (main.dart, the demo container, the
 /// test helpers).
@@ -25,6 +26,7 @@ final List<Override> memberRolesFromFeatures = [
     (workspaceId, memberId) => SupplierRoleTile(workspaceId: workspaceId, memberId: memberId),
   ]),
   erasureBesideProvider.overrideWithValue(employmentErasure),
+  employmentReaderFromApp,
   memberAbsenceSectionProvider.overrideWithValue(
     (workspaceId, memberId, name) =>
         PersonAbsences(workspaceId: workspaceId, person: (memberId: memberId, name: name)),

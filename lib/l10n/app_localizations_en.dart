@@ -16166,9 +16166,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get employeesColDue => 'Due day';
 
   @override
-  String get employeesColPerson => 'Person';
-
-  @override
   String get employeesColSince => 'Since';
 
   @override
@@ -16243,12 +16240,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get employmentAbsenceWithdrawLead =>
       'These days no longer count as an absence.';
-
-  @override
-  String get employmentAbsences => 'Absences';
-
-  @override
-  String get employmentAccount => 'Bank account';
 
   @override
   String get employmentAccountEdit => 'State the bank account';
@@ -16335,9 +16326,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get employmentFirstDay => 'First day';
-
-  @override
   String get employmentHistory => 'History';
 
   @override
@@ -16354,13 +16342,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get employmentHolder => 'Account holder';
 
   @override
-  String get employmentIban => 'IBAN';
-
-  @override
   String get employmentIbanMissing => 'State the IBAN';
-
-  @override
-  String get employmentLastDay => 'Last day';
 
   @override
   String get employmentLastDayHelper => 'Leave it empty while nobody knows it.';

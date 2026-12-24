@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// What a table and a page say of an employment is counted from its terms alone: an amount is added only within its own
+// currency, whoever has none is named and not counted as zero, and the next change is the nearest day after today.
 import 'package:deskilo/features/members/domain/employment.dart';
 import 'package:deskilo/features/members/domain/employment_overview.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -17,6 +17,7 @@ import '../../features/task_recorder/presentation/recorder_addresses.dart'
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../l10n/app_localizations.dart';
+import '../desk_members/employees_access.dart';
 import '../master_data/master_data_kinds.dart';
 import '../route_classes.dart' show placeOf;
 import '../space_rental/rate_card_access.dart';
@@ -115,11 +116,6 @@ class DrawerEntries {
   // #2137 — each entry asks the permission its route asks, so a member
   // given it through a role finds the way there.
   bool may(WorkspacePermission p) => permissions.contains(p);
-
-  /// The employees have a page, and the reader holds one of the two rights over pay.
-  bool get _readsPay =>
-      features.contains(WorkspaceFeature.employees) &&
-      (may(WorkspacePermission.viewPay) || may(WorkspacePermission.managePay));
 
   /// #3550 — a place entry: the places are on, [p] is held and, when named,
   /// [also] is on too.
@@ -313,7 +309,6 @@ class DrawerEntries {
 
   List<DrawerEntry> administration() {
     return <DrawerEntry>[
-
       if (may(WorkspacePermission.manageMembers))
         DrawerEntry(
           'drawer-members',
@@ -323,7 +318,7 @@ class DrawerEntries {
           route: '/members',
         ),
       // the employees, for whoever reads or manages the pay
-      if (_readsPay)
+      if (readsPay(features, permissions))
         DrawerEntry('drawer-employees', Icons.work_outline, l10n.featureEmployeesTitle,
             () => go(Routes.membersEmployees), route: Routes.membersEmployees),
       // #4485 — every kind of master data, for whoever may open one of them.
