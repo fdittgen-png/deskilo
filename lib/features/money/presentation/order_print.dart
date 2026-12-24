@@ -31,7 +31,6 @@ import 'quote_print.dart' show documentCustomerBlock;
 import 'quotes/quote_text.dart' show composerUnitQuantity;
 import 'report_actions.dart';
 import 'report_facts_of.dart';
-import 'report_layout_actions.dart';
 import 'report_strings_l10n.dart' show reportStringsOf;
 import 'widgets/document_handover_lines.dart' show handoverPrintWords;
 
@@ -112,15 +111,15 @@ class OrderPrint {
         null => null,
       }),
     };
-    final rendered = renderLetterDoc(
+    // a sales order prints as an order confirmation; another kind is titled by its kind
+    final letter = prepareLetter(
       context,
       ref,
-      docId: 'order',
+      letter: PrintedLetter(kind: 'order', title: orderDocumentTitle(l10n, order)),
       data: data,
       language: locale.language,
+      pageLabel: l10n.invoicePdfPage,
     );
-    // a sales order prints as an order confirmation; another kind is titled by its kind
-    final title = orderDocumentTitle(l10n, order);
     await runReportActions(
       context,
       ref,
@@ -128,26 +127,7 @@ class OrderPrint {
       logMessage: 'order pdf failed',
       // the order's contact first: the person the order says to talk to, else the customer's own address
       shareTo: shownOrderShareAddress(ref, revision.header, party),
-      render: () => rendered,
-      buildPdf: () async {
-        final pdf = await letterPdfOf(
-          ref,
-          (
-            report: rendered,
-            title: title,
-            layoutXml: letterLayoutXml(ref, docId: 'order', language: locale.language, l10n: l10n),
-            data: data,
-            images: const {},
-          ),
-          kind: 'order',
-          pageLabel: l10n.invoicePdfPage,
-          watermark: developmentMark(context, ref),
-        );
-        return (
-          bytes: pdf.bytes,
-          fileName: 'order-${order.reference ?? order.id}.pdf',
-        );
-      },
+      document: SheetDocument.letter(ref, letter, fileName: 'order-${order.reference ?? order.id}.pdf'),
     );
   });
 }

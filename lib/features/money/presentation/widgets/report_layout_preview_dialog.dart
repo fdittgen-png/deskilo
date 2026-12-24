@@ -21,10 +21,19 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_dialog.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/report_layout/layout_render.dart';
-import '../../providers/money_providers.dart';
+import '../report_layout_actions.dart' show layoutImage;
 import 'report_layout_preview.dart';
-import 'report_page_style.dart';
+import 'report_preview.dart' show PreviewName, ZoomablePages;
+import 'report_preview_glyph_gaps.dart';
 
+/// What a document adds to its layout on screen, as its file does: its own
+/// [images] by name, the [notices] under its body and the word before a page's
+/// number.
+typedef LayoutPreviewDetails = ({Map<String, Uint8List> images, List<String> notices, String pageLabel});
+
+/// Shows [layoutXml] filled with [data] as one sheet. [simulated] says that
+/// the data is a sample, and [named] names the document; both read as they do
+/// over bands ([showReportQuickPreview]).
 Future<void> showLayoutQuickPreview(
   BuildContext context,
   WidgetRef ref, {
@@ -33,12 +42,15 @@ Future<void> showLayoutQuickPreview(
 
   /// #4119 -- the paper the document is printed on; null keeps the design's own.
   Paper? paper,
+  bool simulated = false,
+  PreviewName? named,
+  LayoutPreviewDetails? details,
 }) async {
   final l10n = context.l10n;
   LayoutDocument document;
   try {
     final made = renderLayoutDocument(layoutXml, data);
-    document = paper == null ? made : made.onPaper(paper);
+    document = _withNotices(paper == null ? made : made.onPaper(paper), details?.notices ?? const []);
   } on LayoutException catch (e, st) {
     // trace-exempt: an unreadable layout is shown to the designer with
     // its element path — the same words `check` prints — not traced.
@@ -60,12 +72,12 @@ Future<void> showLayoutQuickPreview(
     );
     return;
   }
-  final images = <String, Uint8List>{};
-  for (final name in layoutImageNames(document)) {
+  final images = <String, Uint8List>{...?details?.images};
+  for (final name in layoutDocumentImageNames(document).difference(images.keys.toSet())) {
     // #2586 — a preview leaves a failed image out (its slot shows the
     // name); only a truly absent one is silent.
     try {
-      final bytes = await ref.read(reportImageBytesProvider(name).future);
+      final bytes = await layoutImage(ref, name);
       if (bytes != null) images[name] = bytes;
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'report image fetch failed',
@@ -90,33 +102,46 @@ Future<void> showLayoutQuickPreview(
                 right: AppSpacing.lg,
               ),
               child: Text(
-                l10n.reportLayoutPreview,
+                named?.title ?? (simulated ? l10n.reportPreviewSimulated : l10n.reportQuickView),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
+            PreviewGlyphGapNotice(reports: [layoutWords(document, data)]),
             Flexible(
-              child: Container(
-                color: ReportPage.backdrop,
-                padding: const EdgeInsets.all(AppSpacing.md),
-                child: InteractiveViewer(
-                  minScale: 0.4,
-                  constrained: false,
-                  child: LayoutPageView(
+              child: ZoomablePages(
+                paper: document.paper,
+                children: [
+                  LayoutPageView(
                     document: document,
                     data: data,
                     images: images,
+                    pageLabel: details?.pageLabel ?? l10n.invoicePdfPage,
                   ),
-                ),
+                ],
               ),
             ),
             Align(
               alignment: Alignment.centerRight,
               child: Padding(
                 padding: const EdgeInsets.all(AppSpacing.sm),
-                child: TextButton(
-                  key: ValueKey('report-layout-preview-dialog-close-2-$layoutXml'),
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: Text(l10n.commonClose),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    if (named?.download case final download?)
+                      TextButton(
+                        key: const ValueKey('report-preview-download'),
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                          download();
+                        },
+                        child: Text(l10n.invoiceDownload),
+                      ),
+                    TextButton(
+                      key: ValueKey('report-layout-preview-dialog-close-2-$layoutXml'),
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: Text(l10n.commonClose),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -126,6 +151,25 @@ Future<void> showLayoutQuickPreview(
     ),
   );
 }
+
+/// [document] with the [notices] under its body, where the file prints them.
+LayoutDocument _withNotices(LayoutDocument document, List<String> notices) => notices.isEmpty
+    ? document
+    : LayoutDocument(
+        page: document.page,
+        margin: document.margin,
+        marginTop: document.marginTop,
+        marginBottom: document.marginBottom,
+        header: document.header,
+        continuation: document.continuation,
+        body: LayoutZone(
+          children: [...document.body.children, for (final notice in notices) LayoutText(notice)],
+          height: document.body.height,
+          y: document.body.y,
+        ),
+        footer: document.footer,
+        recipient: document.recipient,
+      );
 
 /// The refusal, worded as `check` prints it: the error class, the
 /// element path, and the cause when there is one.

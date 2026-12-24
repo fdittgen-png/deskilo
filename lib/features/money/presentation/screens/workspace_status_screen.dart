@@ -26,7 +26,6 @@ import '../../providers/money_providers.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
 import '../invoice_documents.dart';
 import '../report_actions.dart';
-import '../report_layout_actions.dart';
 import '../status_report_data.dart';
 
 class WorkspaceStatusScreen extends ConsumerStatefulWidget {
@@ -74,25 +73,14 @@ class _State extends ConsumerState<WorkspaceStatusScreen> {
       return;
     }
     final data = workspaceStatusReportData(context, ref, status);
-    final report = renderLetterDoc(context, ref, docId: 'status', data: data);
-    final title = l10n.reportDocStatus;
+    final letter = prepareLetter(context, ref,
+        letter: PrintedLetter(kind: 'status', title: l10n.reportDocStatus), data: data);
     await runReportActions(
       context,
       ref,
       keyPrefix: 'status-doc',
       logMessage: 'status report pdf failed',
-      render: () => report,
-      buildPdf: () async {
-        final pdf = await letterDocPdf(
-          context,
-          ref,
-          report: report,
-          letter: PrintedLetter(kind: 'status', title: title),
-          layoutXml: letterLayoutXml(ref, docId: 'status', l10n: l10n),
-          data: data,
-        );
-        return (bytes: pdf.bytes, fileName: pdf.fileName);
-      },
+      document: SheetDocument.letter(ref, letter),
     );
   }
 

@@ -27,7 +27,6 @@ import '../providers/money_providers.dart';
 import 'invoice_actions.dart';
 import 'invoice_documents.dart';
 import 'report_actions.dart';
-import 'report_layout_actions.dart';
 import 'report_strings_l10n.dart';
 import 'vat_tax_point_labels.dart';
 
@@ -191,23 +190,14 @@ Future<void> showVatReport(
     await readDocumentPolicies(ref);
     if (!context.mounted) return;
     final data = _vatReportData(context, ref, report, reference);
-    final rendered =
-        renderLetterDoc(context, ref, docId: 'vat', data: data);
-    final title = l10n.reportDocVat;
+    final letter = prepareLetter(context, ref,
+        letter: PrintedLetter(kind: 'vat', title: l10n.reportDocVat), data: data);
     await runReportActions(
       context,
       ref,
       keyPrefix: 'vat-report',
       logMessage: 'vat report pdf failed',
-      render: () => rendered,
-      buildPdf: () async {
-        final pdf = await letterDocPdf(context, ref,
-            report: rendered,
-            letter: PrintedLetter(kind: 'vat', title: title),
-            layoutXml: letterLayoutXml(ref, docId: 'vat', l10n: l10n),
-            data: data);
-        return (bytes: pdf.bytes, fileName: '${_stem(report)}.pdf');
-      },
+      document: SheetDocument.letter(ref, letter, fileName: '${_stem(report)}.pdf'),
     );
     });
 

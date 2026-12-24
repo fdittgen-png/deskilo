@@ -5,7 +5,6 @@
 // window) when the letter standard is on, else its bands; quick view, save
 // or share like every document.
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,7 +15,6 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/print_or_retry.dart';
-import '../domain/invoice_report.dart';
 import '../domain/purchase_order.dart';
 import '../domain/purchase_order_report.dart';
 import '../domain/supplier_contact.dart';
@@ -24,7 +22,6 @@ import '../providers/supplier_providers.dart';
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
 import 'report_actions.dart';
-import 'report_layout_actions.dart';
 import 'screens/money_view_data.dart';
 import 'sent_purchase_order.dart';
 import 'widgets/purchase_labels.dart';
@@ -50,9 +47,9 @@ class PurchaseOrderPrint {
     }
   }
 
-  /// The data and the rendered bands of [order] under [letterhead]; null
+  /// The letter of [order] under [letterhead], and whom it is written to; null
   /// once the screen is gone.
-  Future<({Map<String, Object?> data, InvoiceReport rendered, String title, String contact})?>
+  Future<({PreparedLetter letter, String contact})?>
   _document(
     String workspaceId,
     PurchaseOrder order,
@@ -84,42 +81,20 @@ class PurchaseOrderPrint {
       letterhead: letterhead.data,
     );
     return (
-      data: data,
-      rendered: renderLetterDoc(
+      letter: prepareLetter(
         context,
         ref,
-        docId: 'purchase_order',
+        letter: PrintedLetter(kind: 'purchase_order', title: l10n.reportDocPurchaseOrderTitle(purchaseOrderNumberText(l10n, order))),
         data: data,
         language: locale.language,
+        pageLabel: l10n.invoicePdfPage,
       ),
-      title: l10n.reportDocPurchaseOrderTitle(purchaseOrderNumberText(l10n, order)),
       contact: contact?.name ?? '',
     );
   }
 
-  Future<({Uint8List bytes, String fileName})> _pdf(
-    PurchaseOrder order,
-    ({Map<String, Object?> data, InvoiceReport rendered, String title, String contact}) doc,
-  ) async {
-    final pdf = await letterPdfOf(
-      ref,
-      (
-        report: doc.rendered,
-        title: doc.title,
-        layoutXml: letterLayoutXml(ref, docId: 'purchase_order',
-            language: _locale.language, l10n: l10nForLanguage(_locale.language)),
-        data: doc.data,
-        images: const {},
-      ),
-      kind: 'purchase_order',
-      pageLabel: l10nForLanguage(_locale.language).invoicePdfPage,
-      watermark: developmentMark(context, ref),
-    );
-    return (
-      bytes: pdf.bytes,
-      fileName: 'purchase-order-${order.reference}.pdf',
-    );
-  }
+  /// What the file of [order] is called.
+  String _fileName(PurchaseOrder order) => 'purchase-order-${order.reference}.pdf';
 
   /// Opens [order]'s document under [letterhead] (the space's name and
   /// address): quick view, save or share. [order] is the one a page shows;
@@ -138,8 +113,7 @@ class PurchaseOrderPrint {
       ref,
       keyPrefix: 'purchase-order-print',
       logMessage: 'purchase order pdf failed',
-      render: () => doc.rendered,
-      buildPdf: () => _pdf(sent, doc),
+      document: SheetDocument.letter(ref, doc.letter, fileName: _fileName(sent)),
     );
   });
 
@@ -154,10 +128,10 @@ class PurchaseOrderPrint {
     final l10n = context.l10n;
     final doc = await _document(workspaceId, order, letterhead);
     if (doc == null || !context.mounted) return null;
-    final pdf = await _pdf(order, doc);
+    final pdf = await preparedLetterPdf(ref, doc.letter, fileName: _fileName(order));
     final who = doc.contact;
     return (
-      subject: doc.title,
+      subject: doc.letter.title,
       text: who.isEmpty ? l10n.purchaseOrderMailText(purchaseOrderNumberText(l10n, order), letterhead.name) : l10n.purchaseOrderMailTextTo(purchaseOrderNumberText(l10n, order), letterhead.name, who),
       pdfBase64: base64Encode(pdf.bytes),
       fileName: pdf.fileName,

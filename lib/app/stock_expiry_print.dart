@@ -15,7 +15,6 @@ import '../core/ui/print_or_retry.dart';
 import '../features/money/domain/stock_expiry_report.dart';
 import '../features/money/presentation/invoice_documents.dart';
 import '../features/money/presentation/report_actions.dart';
-import '../features/money/presentation/report_layout_actions.dart';
 import '../features/stock/domain/stock_expiry.dart';
 import '../features/stock/presentation/stock_expiry_printer.dart';
 import '../features/workspace/providers/workspace_providers.dart';
@@ -53,25 +52,15 @@ class MoneyStockExpiryPrinter implements StockExpiryPrinter {
           locale: locale,
           letter: (workspace: workspace?.name ?? '', address: '', issuedBy: '', issued: ref.read(clockProvider).now()),
         );
-        final rendered = renderLetterDoc(context, ref, docId: 'stock_expiry', data: data);
+        final letter = prepareLetter(context, ref,
+            letter: PrintedLetter(kind: 'stock_expiry', title: l10n.reportDocStockExpiry), data: data);
         final day = isoDay(asOf);
         await runReportActions(
           context,
           ref,
           keyPrefix: 'stock-expiry',
           logMessage: 'stock expiry report pdf failed',
-          render: () => rendered,
-          buildPdf: () async {
-            final pdf = await letterDocPdf(
-              context,
-              ref,
-              report: rendered,
-              letter: PrintedLetter(kind: 'stock_expiry', title: l10n.reportDocStockExpiry),
-              layoutXml: letterLayoutXml(ref, docId: 'stock_expiry', l10n: l10n),
-              data: data,
-            );
-            return (bytes: pdf.bytes, fileName: 'expiry-$day.pdf');
-          },
+          document: SheetDocument.letter(ref, letter, fileName: 'expiry-$day.pdf'),
         );
       });
 }

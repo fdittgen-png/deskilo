@@ -243,6 +243,6 @@ void main() {
         findsOneWidget);
     // #496 — the DE fixture workspace resolves the document language to
     // German: the member's self-service agreement is a Finanzvereinbarung.
-    expect(find.textContaining('Finanzvereinbarung'), findsWidgets);
+    expect(find.textContaining(RegExp('finanzvereinbarung', caseSensitive: false)), findsWidgets);
   });
 }

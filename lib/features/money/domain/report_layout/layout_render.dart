@@ -112,8 +112,8 @@ Future<Uint8List> buildLayoutPdf({
 }) => doc.buildLayoutPdf(
   document: document,
   // #886 — the full name, else the display name.
-  recipientName: '${_nonEmpty(data['client_name']) ?? data['member'] ?? ''}',
-  recipientAddress: '${data['client_address'] ?? ''}',
+  recipientName: layoutRecipientOf(data).name,
+  recipientAddress: layoutRecipientOf(data).address,
   documentTitle: documentTitle,
   pageLabel: pageLabel,
   baseFont: baseFont,
@@ -131,6 +131,13 @@ Future<Uint8List> buildLayoutPdf({
       doc.reportBlockWidgets(parseReportMarkup(source), images: images),
 );
 
+/// Whom a layout filled with [data] is addressed to, on paper and on screen.
+({String name, String address}) layoutRecipientOf(Map<String, Object?> data) => (
+  name: '${_nonEmpty(data['client_name']) ?? data['member'] ?? ''}',
+  address: '${data['client_address'] ?? ''}',
+);
+
+/// [v], or null where it says nothing.
 Object? _nonEmpty(Object? v) => v == null || '$v'.isEmpty ? null : v;
 
 /// #2898 — every image a rendered [document] names: its `<image>`

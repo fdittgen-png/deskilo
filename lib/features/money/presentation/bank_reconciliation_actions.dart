@@ -14,11 +14,9 @@ import '../domain/bank/reconciliation_report.dart';
 import '../domain/seller_address.dart';
 import '../providers/bank_statement_providers.dart';
 import '../providers/money_providers.dart';
-import 'bank_reconciliation_pdf.dart';
 import 'bank_reconciliation_words.dart';
 import 'invoice_documents.dart';
 import 'report_actions.dart';
-import 'report_layout_actions.dart';
 
 /// Fetches again through the authorized bank read path before opening a
 /// report. Workspace changes and read refusals do not become empty reports.
@@ -93,34 +91,26 @@ class BankReconciliationActions {
       ),
     };
     final notices = bankReconciliationNotices(words, report);
-    final l10n = context.l10n;
-    final rendered = renderLetterDoc(
+    final letter = prepareLetter(
       context,
       ref,
-      docId: 'bank_reconciliation',
+      letter: PrintedLetter(kind: 'bank_reconciliation', title: title),
       data: data,
+      mandatoryNotices: notices,
     );
     await runReportActions(
       context,
       ref,
       keyPrefix: 'bank-reconciliation-report',
-      render: () {
-        return sameScope()
-            ? withBankReconciliationNotices(rendered, notices)
-            : null;
-      },
-      buildPdf: () {
-        if (!sameScope()) {
-          throw StateError('workspace changed while opening bank report');
-        }
-        return BankReconciliationPdf(context, ref).build(
-          report: rendered,
-          title: title,
-          layoutXml: letterLayoutXml(ref, docId: 'bank_reconciliation', l10n: l10n),
-          data: data,
-          mandatoryNotices: notices,
-        );
-      },
+      document: SheetDocument(
+        view: () => sameScope() ? letter : null,
+        file: () {
+          if (!sameScope()) {
+            throw StateError('workspace changed while opening bank report');
+          }
+          return preparedLetterPdf(ref, letter);
+        },
+      ),
     );
   }
 }

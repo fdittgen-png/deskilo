@@ -24,6 +24,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../domain/address_window.dart';
 import '../../domain/invoice_report.dart';
+import '../../domain/report_layout/layout_render.dart' show layoutRecipientOf;
 import 'report_page_style.dart';
 import 'report_preview.dart';
 
@@ -76,8 +77,7 @@ class LayoutPageView extends StatelessWidget {
     final footerH = document.footer.height?.resolve(contentH);
     final pageOne = '$pageLabel 1';
     // The recipient reads the same two fields the PDF reads.
-    final recipientName = '${data['member'] ?? ''}';
-    final recipientAddress = '${data['client_address'] ?? ''}';
+    final (name: recipientName, address: recipientAddress) = layoutRecipientOf(data);
 
     final box = _Box(contentW, contentH, images);
     return Container(

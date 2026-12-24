@@ -148,14 +148,14 @@ Workspace letterBusiness({bool standard = false, bool development = false}) => W
   },
 );
 
-/// Opens the sheet of the letter [kind] for a business that designed
-/// [template], and answers what the sheet hands to the person's other apps.
-Future<List<({List<int> bytes, String name})>> openBusinessLetter(
-  WidgetTester tester,
-  String kind, {
+/// An empty page of a business that designed [template] and uploaded
+/// [pictures], and what it hands to the person's other apps.
+Future<({BuildContext context, WidgetRef ref, List<({List<int> bytes, String name})> shared})> pumpLetterBusiness(
+  WidgetTester tester, {
   InvoicePdfTemplate template = InvoicePdfTemplate.empty,
   bool standard = false,
   bool development = false,
+  Map<String, Uint8List> pictures = const {},
   List<Override> overrides = const [],
 }) async {
   final shared = <({List<int> bytes, String name})>[];
@@ -164,6 +164,8 @@ Future<List<({List<int> bytes, String name})>> openBusinessLetter(
     tester,
     Scaffold(body: Consumer(builder: (context, ref, _) {
       page = (context, ref);
+      // held as every page of the workspace holds it, so a document can ask for it
+      ref.watch(readyWorkspaceContextProvider);
       return const SizedBox();
     })),
     size: const Size(900, 1600),
@@ -185,8 +187,8 @@ Future<List<({List<int> bytes, String name})>> openBusinessLetter(
       suppliersProvider.overrideWith((ref, workspaceId) async => const []),
       billingCustomerRepositoryProvider.overrideWithValue(FakeBillingCustomerRepository()),
       customerStatementReaderProvider.overrideWithValue(_Statements()),
-      reportImagesProvider.overrideWith((ref) async => const []),
-      reportImageBytesProvider.overrideWith((ref, name) async => null),
+      reportImagesProvider.overrideWith((ref) async => [...pictures.keys]),
+      reportImageBytesProvider.overrideWith((ref, name) async => pictures[name]),
       ...overrides,
     ],
   );
@@ -194,6 +196,24 @@ Future<List<({List<int> bytes, String name})>> openBusinessLetter(
   final (context, ref) = page;
   await ref.read(currentWorkspaceProvider.future);
   await ref.read(invoicePdfTemplateProvider.future);
+  if (!context.mounted) throw StateError('the page is gone');
+  return (context: context, ref: ref, shared: shared);
+}
+
+/// Opens the sheet of the letter [kind] on the page of [pumpLetterBusiness],
+/// and answers what the sheet hands to the person's other apps.
+Future<List<({List<int> bytes, String name})>> openBusinessLetter(
+  WidgetTester tester,
+  String kind, {
+  InvoicePdfTemplate template = InvoicePdfTemplate.empty,
+  bool standard = false,
+  bool development = false,
+  Map<String, Uint8List> pictures = const {},
+  List<Override> overrides = const [],
+}) async {
+  final (:context, :ref, :shared) = await pumpLetterBusiness(tester,
+      template: template, standard: standard, development: development, pictures: pictures, overrides: overrides);
+  if (!context.mounted) throw StateError('the page is gone');
   final letter = businessLetters[kind]!;
   Object? failed;
   unawaited(letter.open(context, ref).onError<Object>((e, _) => failed = e));
