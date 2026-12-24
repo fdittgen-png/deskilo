@@ -34186,6 +34186,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newConversationTitle => 'New conversation';
 
   @override
+  String get newFromCodeAsk => 'Ask for the link';
+
+  @override
+  String get newFromCodeBad => 'This code does not work. Nothing was added.';
+
+  @override
+  String get newFromCodeField => 'Are they on DesKilo? Enter their code';
+
+  @override
+  String get newFromCodeHelp =>
+      'Their name comes with the code. The other details follow when they confirm the link.';
+
+  @override
+  String newFromCodeKnown(String name) {
+    return '$name is already here.';
+  }
+
+  @override
+  String get newFromCodeNoAnswer =>
+      'No answer came. The link may have been asked for. Please press again: nothing is added twice.';
+
+  @override
+  String newFromCodeWaits(String name) {
+    return '$name is added. The link waits for their answer.';
+  }
+
+  @override
   String get newGroupCreate => 'Create group';
 
   @override

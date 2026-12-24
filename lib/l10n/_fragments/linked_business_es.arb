@@ -59,5 +59,12 @@
   "linkedWriteFailed": "El mensaje no se ha enviado.",
   "linkedRentalsTitle": "Lo que alquila a empresas vinculadas",
   "linkedRentalsSpan": "Desde {from} hasta {until}",
-  "linkedRentalsNoCharge": "aún sin cargo"
+  "linkedRentalsNoCharge": "aún sin cargo",
+  "newFromCodeField": "¿Está en DesKilo? Introduzca su código",
+  "newFromCodeHelp": "El nombre llega con el código. Los demás datos siguen cuando la empresa confirma el vínculo.",
+  "newFromCodeAsk": "Solicitar el vínculo",
+  "newFromCodeBad": "Este código no funciona. No se ha añadido nada.",
+  "newFromCodeNoAnswer": "No llegó ninguna respuesta. Es posible que el vínculo esté solicitado. Pulse de nuevo: nada se añade dos veces.",
+  "newFromCodeWaits": "{name} se ha añadido. El vínculo espera respuesta.",
+  "newFromCodeKnown": "{name} ya está aquí."
 }

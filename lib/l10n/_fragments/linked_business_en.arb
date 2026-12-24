@@ -333,5 +333,43 @@
   "linkedRentalsNoCharge": "no charge yet",
   "@linkedRentalsNoCharge": {
     "description": "Stands where the charge of a rental would be while there is none."
+  },
+  "newFromCodeField": "Are they on DesKilo? Enter their code",
+  "@newFromCodeField": {
+    "description": "The first field of a new customer or supplier: the link code that business gave."
+  },
+  "newFromCodeHelp": "Their name comes with the code. The other details follow when they confirm the link.",
+  "@newFromCodeHelp": {
+    "description": "Under the code field of a new customer or supplier once a code is typed."
+  },
+  "newFromCodeAsk": "Ask for the link",
+  "@newFromCodeAsk": {
+    "description": "The button of a new customer or supplier while a code is typed, in place of Save."
+  },
+  "newFromCodeBad": "This code does not work. Nothing was added.",
+  "@newFromCodeBad": {
+    "description": "Under the code field: the code names no business that can be asked."
+  },
+  "newFromCodeNoAnswer": "No answer came. The link may have been asked for. Please press again: nothing is added twice.",
+  "@newFromCodeNoAnswer": {
+    "description": "Under the code field: the request got no answer."
+  },
+  "newFromCodeWaits": "{name} is added. The link waits for their answer.",
+  "@newFromCodeWaits": {
+    "description": "Told once a new customer or supplier was made from a code.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newFromCodeKnown": "{name} is already here.",
+  "@newFromCodeKnown": {
+    "description": "Told when the code is of a business that is already a customer or supplier.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

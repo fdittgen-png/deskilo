@@ -7,9 +7,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../domain/business_link.dart' show NewLinkedRecordKind;
 import '../../providers/supplier_providers.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
 import '../screens/money_view_data.dart';
+import 'new_from_code.dart';
 import 'supplier_dialogs.dart';
 import 'supplier_save_step.dart' show SuppliersCompared, supplierOwnLabel;
 
@@ -57,6 +59,7 @@ class WithNewSupplier extends ConsumerWidget {
       business: (country: MoneyViewData.homeCountry(ref), lookupWorkspaceId: lookupOn ? workspaceId : null),
       compared: compared,
       onSave: (draft) => command.save(workspaceId, draft),
+      fromCode: askByCode(ref, workspaceId, NewLinkedRecordKind.supplier),
     );
     if (!context.mounted) return;
     switch (result) {
@@ -64,6 +67,11 @@ class WithNewSupplier extends ConsumerWidget {
         return;
       case SupplierDialogOpenExisting(:final supplier):
         onMade(supplier.id);
+      case SupplierDialogLinked(:final record):
+        tellNewFromCode(context, ref, workspaceId, record);
+        ref.invalidate(suppliersProvider(workspaceId));
+        await ref.read(suppliersProvider(workspaceId).future);
+        if (context.mounted) onMade(record.recordId);
       case SupplierDialogSaved(:final id):
         ref.invalidate(suppliersProvider(workspaceId));
         await ref.read(suppliersProvider(workspaceId).future);

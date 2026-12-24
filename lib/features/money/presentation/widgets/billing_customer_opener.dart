@@ -9,12 +9,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/navigation/feature_sheets.dart' show openMemberProfile;
 import '../../../../core/privacy/recording_providers.dart';
 import '../../domain/billing_customer.dart';
+import '../../domain/business_link.dart' show NewLinkedRecord, NewLinkedRecordKind;
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/money_workspace_seam.dart';
 import '../../providers/recorded_billing_customers.dart';
 import '../../providers/sales_policy_providers.dart';
 import '../screens/money_view_data.dart';
 import 'billing_customer_sheet.dart';
+import 'new_from_code.dart';
 
 /// Opens the records of the customers of [workspaceId].
 class BillingCustomerFlow {
@@ -25,8 +27,8 @@ class BillingCustomerFlow {
 
   /// Edits [existing], or makes a new customer of [workspaceId]; the subject id of the customer saved, null when nothing
   /// was. The customer lists are read again after a save. While filming, the record of a customer is shown as an
-  /// invented person and nothing of it can be changed.
-  Future<String?> edit(BuildContext context, {BillingParty? existing}) async {
+  /// invented person and nothing of it can be changed. [onLinked] is told the customer that was made from a code.
+  Future<String?> edit(BuildContext context, {BillingParty? existing, ValueChanged<String>? onLinked}) async {
     final commands = _ref.read(billingCustomerCommandProvider);
     final canSetCapacity = MoneyViewData.mayIssueInvoices(_ref);
     final groups = await commands.groups.offered(workspaceId);
@@ -34,6 +36,7 @@ class BillingCustomerFlow {
     final gates = MoneyViewData.gates(_ref);
     final filming = existing != null && _ref.read(recordingPrivacyProvider);
     String? saved;
+    NewLinkedRecord? linked;
     await showBillingCustomerSheet(
       context,
       commands: commands,
@@ -52,12 +55,18 @@ class BillingCustomerFlow {
         // a record refused as changed or gone is read again
         onStale: (sheet) => sheet.invalidate(billingCustomersProvider(workspaceId)),
         onSaved: (subjectId) => saved = subjectId,
+        onLinked: (record) => linked = record,
       ),
+      fromCode: askByCode(_ref, workspaceId, NewLinkedRecordKind.customer),
     );
     if (saved != null && context.mounted) {
       _ref
         ..invalidate(billingCustomersProvider(workspaceId))
         ..invalidate(partialDeliveryProvider);
+      if (linked case final record?) {
+        tellNewFromCode(context, _ref, workspaceId, record);
+        onLinked?.call(record.recordId);
+      }
     }
     return saved;
   }

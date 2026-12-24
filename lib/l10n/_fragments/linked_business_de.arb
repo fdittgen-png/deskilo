@@ -59,5 +59,12 @@
   "linkedWriteFailed": "Die Nachricht wurde nicht gesendet.",
   "linkedRentalsTitle": "Was Sie bei verknüpften Unternehmen mieten",
   "linkedRentalsSpan": "Von {from} bis {until}",
-  "linkedRentalsNoCharge": "noch keine Kosten"
+  "linkedRentalsNoCharge": "noch keine Kosten",
+  "newFromCodeField": "Ist das Unternehmen bei DesKilo? Geben Sie seinen Code ein",
+  "newFromCodeHelp": "Der Name kommt mit dem Code. Die übrigen Angaben folgen, wenn das Unternehmen die Verknüpfung bestätigt.",
+  "newFromCodeAsk": "Verknüpfung anfragen",
+  "newFromCodeBad": "Dieser Code funktioniert nicht. Es wurde nichts angelegt.",
+  "newFromCodeNoAnswer": "Es kam keine Antwort. Die Verknüpfung ist vielleicht angefragt. Bitte drücken Sie erneut: Es wird nichts doppelt angelegt.",
+  "newFromCodeWaits": "{name} ist angelegt. Die Verknüpfung wartet auf Antwort.",
+  "newFromCodeKnown": "{name} ist bereits vorhanden."
 }

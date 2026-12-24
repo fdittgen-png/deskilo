@@ -59,5 +59,12 @@
   "linkedWriteFailed": "Il messaggio non è stato inviato.",
   "linkedRentalsTitle": "Che cosa noleggia dalle aziende collegate",
   "linkedRentalsSpan": "Dal {from} al {until}",
-  "linkedRentalsNoCharge": "ancora nessun addebito"
+  "linkedRentalsNoCharge": "ancora nessun addebito",
+  "newFromCodeField": "È su DesKilo? Inserisca il suo codice",
+  "newFromCodeHelp": "Il nome arriva con il codice. Gli altri dati seguono quando l’azienda conferma il collegamento.",
+  "newFromCodeAsk": "Chiedere il collegamento",
+  "newFromCodeBad": "Questo codice non funziona. Non è stato aggiunto nulla.",
+  "newFromCodeNoAnswer": "Non è arrivata alcuna risposta. Il collegamento potrebbe essere stato chiesto. Prema di nuovo: nulla viene aggiunto due volte.",
+  "newFromCodeWaits": "{name} è stato aggiunto. Il collegamento attende una risposta.",
+  "newFromCodeKnown": "{name} è già presente."
 }

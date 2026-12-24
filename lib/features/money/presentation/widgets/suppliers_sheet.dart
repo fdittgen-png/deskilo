@@ -19,12 +19,14 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/business_link.dart' show NewLinkedRecordKind;
 import '../../domain/purchase.dart';
 import '../../domain/supplier_standing.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
 import '../screens/money_view_data.dart';
+import 'new_from_code.dart';
 import 'new_supplier.dart' show suppliersToCompare;
 import 'supplier_balance_line.dart';
 import 'supplier_bank_dialog.dart';
@@ -103,6 +105,7 @@ class SuppliersView extends ConsumerWidget {
       ),
       compared: compared,
       onSave: (draft) => command.save(workspaceId, draft),
+      fromCode: askByCode(ref, workspaceId, NewLinkedRecordKind.supplier),
     );
     if (result == null || !context.mounted) return;
     switch (result) {
@@ -110,6 +113,15 @@ class SuppliersView extends ConsumerWidget {
       // one, create none.
       case SupplierDialogOpenExisting(:final supplier):
         return edit(context, ref, supplier);
+      // its record says that the link waits for the business
+      case SupplierDialogLinked(:final record):
+        _refresh(ref);
+        tellNewFromCode(context, ref, workspaceId, record);
+        if (onOpenPayables case final open?) {
+          open(record.recordId);
+        } else {
+          await _openSaved(context, ref, record.recordId);
+        }
       case SupplierDialogSaved(:final id):
         _refresh(ref);
         final l10n = context.l10n;

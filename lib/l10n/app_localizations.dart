@@ -53090,6 +53090,48 @@ abstract class AppLocalizations {
   /// **'New conversation'**
   String get newConversationTitle;
 
+  /// The button of a new customer or supplier while a code is typed, in place of Save.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for the link'**
+  String get newFromCodeAsk;
+
+  /// Under the code field: the code names no business that can be asked.
+  ///
+  /// In en, this message translates to:
+  /// **'This code does not work. Nothing was added.'**
+  String get newFromCodeBad;
+
+  /// The first field of a new customer or supplier: the link code that business gave.
+  ///
+  /// In en, this message translates to:
+  /// **'Are they on DesKilo? Enter their code'**
+  String get newFromCodeField;
+
+  /// Under the code field of a new customer or supplier once a code is typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Their name comes with the code. The other details follow when they confirm the link.'**
+  String get newFromCodeHelp;
+
+  /// Told when the code is of a business that is already a customer or supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is already here.'**
+  String newFromCodeKnown(String name);
+
+  /// Under the code field: the request got no answer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. The link may have been asked for. Please press again: nothing is added twice.'**
+  String get newFromCodeNoAnswer;
+
+  /// Told once a new customer or supplier was made from a code.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is added. The link waits for their answer.'**
+  String newFromCodeWaits(String name);
+
   /// #687 - messaging centre
   ///
   /// In en, this message translates to:

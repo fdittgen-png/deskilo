@@ -19068,6 +19068,13 @@
   "@newConversationTitle": {
     "description": "#687 - messaging centre"
   },
+  "newFromCodeAsk": "Verknüpfung anfragen",
+  "newFromCodeBad": "Dieser Code funktioniert nicht. Es wurde nichts angelegt.",
+  "newFromCodeField": "Ist das Unternehmen bei DesKilo? Geben Sie seinen Code ein",
+  "newFromCodeHelp": "Der Name kommt mit dem Code. Die übrigen Angaben folgen, wenn das Unternehmen die Verknüpfung bestätigt.",
+  "newFromCodeKnown": "{name} ist bereits vorhanden.",
+  "newFromCodeNoAnswer": "Es kam keine Antwort. Die Verknüpfung ist vielleicht angefragt. Bitte drücken Sie erneut: Es wird nichts doppelt angelegt.",
+  "newFromCodeWaits": "{name} ist angelegt. Die Verknüpfung wartet auf Antwort.",
   "newGroupCreate": "Gruppe erstellen",
   "@newGroupCreate": {
     "description": "#687 - messaging centre"

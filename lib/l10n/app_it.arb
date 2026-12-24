@@ -19068,6 +19068,13 @@
   "@newConversationTitle": {
     "description": "#687 - messaging centre"
   },
+  "newFromCodeAsk": "Chiedere il collegamento",
+  "newFromCodeBad": "Questo codice non funziona. Non è stato aggiunto nulla.",
+  "newFromCodeField": "È su DesKilo? Inserisca il suo codice",
+  "newFromCodeHelp": "Il nome arriva con il codice. Gli altri dati seguono quando l’azienda conferma il collegamento.",
+  "newFromCodeKnown": "{name} è già presente.",
+  "newFromCodeNoAnswer": "Non è arrivata alcuna risposta. Il collegamento potrebbe essere stato chiesto. Prema di nuovo: nulla viene aggiunto due volte.",
+  "newFromCodeWaits": "{name} è stato aggiunto. Il collegamento attende una risposta.",
   "newGroupCreate": "Crea gruppo",
   "@newGroupCreate": {
     "description": "#687 - messaging centre"

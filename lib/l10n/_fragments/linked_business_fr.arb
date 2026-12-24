@@ -59,5 +59,12 @@
   "linkedWriteFailed": "Le message n’a pas été envoyé.",
   "linkedRentalsTitle": "Ce que vous louez aux entreprises liées",
   "linkedRentalsSpan": "Du {from} au {until}",
-  "linkedRentalsNoCharge": "pas encore de frais"
+  "linkedRentalsNoCharge": "pas encore de frais",
+  "newFromCodeField": "Cette entreprise est-elle sur DesKilo ? Saisissez son code",
+  "newFromCodeHelp": "Le nom vient avec le code. Les autres informations suivent quand l’entreprise confirme le lien.",
+  "newFromCodeAsk": "Demander le lien",
+  "newFromCodeBad": "Ce code ne fonctionne pas. Rien n’a été ajouté.",
+  "newFromCodeNoAnswer": "Aucune réponse n’est arrivée. Le lien est peut-être demandé. Veuillez appuyer à nouveau : rien n’est ajouté deux fois.",
+  "newFromCodeWaits": "{name} est ajouté. Le lien attend une réponse.",
+  "newFromCodeKnown": "{name} est déjà présent."
 }

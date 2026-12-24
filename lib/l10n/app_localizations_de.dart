@@ -34538,6 +34538,35 @@ class AppLocalizationsDe extends AppLocalizations {
   String get newConversationTitle => 'Neue Unterhaltung';
 
   @override
+  String get newFromCodeAsk => 'Verknüpfung anfragen';
+
+  @override
+  String get newFromCodeBad =>
+      'Dieser Code funktioniert nicht. Es wurde nichts angelegt.';
+
+  @override
+  String get newFromCodeField =>
+      'Ist das Unternehmen bei DesKilo? Geben Sie seinen Code ein';
+
+  @override
+  String get newFromCodeHelp =>
+      'Der Name kommt mit dem Code. Die übrigen Angaben folgen, wenn das Unternehmen die Verknüpfung bestätigt.';
+
+  @override
+  String newFromCodeKnown(String name) {
+    return '$name ist bereits vorhanden.';
+  }
+
+  @override
+  String get newFromCodeNoAnswer =>
+      'Es kam keine Antwort. Die Verknüpfung ist vielleicht angefragt. Bitte drücken Sie erneut: Es wird nichts doppelt angelegt.';
+
+  @override
+  String newFromCodeWaits(String name) {
+    return '$name ist angelegt. Die Verknüpfung wartet auf Antwort.';
+  }
+
+  @override
   String get newGroupCreate => 'Gruppe erstellen';
 
   @override

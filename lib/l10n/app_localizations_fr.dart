@@ -34583,6 +34583,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String get newConversationTitle => 'Nouvelle conversation';
 
   @override
+  String get newFromCodeAsk => 'Demander le lien';
+
+  @override
+  String get newFromCodeBad =>
+      'Ce code ne fonctionne pas. Rien n’a été ajouté.';
+
+  @override
+  String get newFromCodeField =>
+      'Cette entreprise est-elle sur DesKilo ? Saisissez son code';
+
+  @override
+  String get newFromCodeHelp =>
+      'Le nom vient avec le code. Les autres informations suivent quand l’entreprise confirme le lien.';
+
+  @override
+  String newFromCodeKnown(String name) {
+    return '$name est déjà présent.';
+  }
+
+  @override
+  String get newFromCodeNoAnswer =>
+      'Aucune réponse n’est arrivée. Le lien est peut-être demandé. Veuillez appuyer à nouveau : rien n’est ajouté deux fois.';
+
+  @override
+  String newFromCodeWaits(String name) {
+    return '$name est ajouté. Le lien attend une réponse.';
+  }
+
+  @override
   String get newGroupCreate => 'Créer le groupe';
 
   @override

@@ -183,6 +183,7 @@ class AppFormSheet extends StatefulWidget {
     this.summary,
     this.pinned,
     this.refusedFields,
+    this.submitLabelNow,
   });
 
   final String title;
@@ -212,6 +213,9 @@ class AppFormSheet extends StatefulWidget {
 
   /// The per-field check, run before [onSubmit]; empty = valid.
   final FieldErrors Function()? validate;
+
+  /// The words of the button while the form holds something that changes what it does; null: [submitLabel].
+  final String? Function()? submitLabelNow;
 
   /// Asked after [onSubmit] answered a refusal: the fields the refusal
   /// names (a server detail that names one). When it names any, they are
@@ -443,7 +447,7 @@ class _AppFormSheetState extends State<AppFormSheet> {
                       onPressed: _saving || widget.submitWaits ? null : () => _submit(alternative: true),
                       child: _submitChild(other.label, runs: _saving && _alternativeRuns),
                     ),
-                    if (widget.submitLabel case final label?) FilledButton(
+                    if (widget.submitLabelNow?.call() ?? widget.submitLabel case final label?) FilledButton(
                       key: widget.submitKey,
                       onPressed: _saving || widget.submitWaits ? null : _submit,
                       child: _submitChild(label, runs: _saving && !_alternativeRuns),

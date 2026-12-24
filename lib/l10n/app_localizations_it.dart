@@ -34493,6 +34493,34 @@ class AppLocalizationsIt extends AppLocalizations {
   String get newConversationTitle => 'Nuova conversazione';
 
   @override
+  String get newFromCodeAsk => 'Chiedere il collegamento';
+
+  @override
+  String get newFromCodeBad =>
+      'Questo codice non funziona. Non è stato aggiunto nulla.';
+
+  @override
+  String get newFromCodeField => 'È su DesKilo? Inserisca il suo codice';
+
+  @override
+  String get newFromCodeHelp =>
+      'Il nome arriva con il codice. Gli altri dati seguono quando l’azienda conferma il collegamento.';
+
+  @override
+  String newFromCodeKnown(String name) {
+    return '$name è già presente.';
+  }
+
+  @override
+  String get newFromCodeNoAnswer =>
+      'Non è arrivata alcuna risposta. Il collegamento potrebbe essere stato chiesto. Prema di nuovo: nulla viene aggiunto due volte.';
+
+  @override
+  String newFromCodeWaits(String name) {
+    return '$name è stato aggiunto. Il collegamento attende una risposta.';
+  }
+
+  @override
   String get newGroupCreate => 'Crea gruppo';
 
   @override
