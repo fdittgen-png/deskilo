@@ -253,6 +253,8 @@ await test('a field is found by its whole name, then by a longer one, never by w
   assert.deepEqual(fieldsOf(all, 'Price').map((n) => n.y), [40]);
   assert.deepEqual(fieldsOf(all.slice(0, 2), 'Price').map((n) => n.y), [20]);
   assert.deepEqual(fieldsOf(all.slice(0, 1), 'Price'), []);
+  const noted = [node('Price', 0, { role: 'field' }), node('Price\nincl. VAT', 40, { role: 'field' })];
+  assert.deepEqual(fieldsOf(noted, 'Price').map((n) => n.y), [0, 40]);
 });
 
 await test('a failed journey reports the words on each page, not what stands in a field or out of view', () => {

@@ -195,12 +195,20 @@ void main() {
   });
 
   testWidgets('a closed line says at its price that the VAT is in it, and only then', (tester) async {
+    // a row of the table, as at a desk
+    tester.view.physicalSize = const Size(1440, 900) * tester.view.devicePixelRatio;
+    addTearDown(tester.view.reset);
     final form = await _pick(tester);
     await _show(tester, form);
     await tester.pump();
     final l = AppLocalizationsEn();
     expect(find.text(l.standaloneInvoiceLineGross), findsNothing, reason: 'the switch stands in the closed details');
     expect(find.text(l.standaloneInvoiceLineGrossMark), findsOneWidget);
+    expect(
+      tester.getSemantics(find.byKey(const ValueKey('standalone-line-0-price'))).getSemanticsData().label.split('\n'),
+      containsAllInOrder([l.standaloneInvoiceLinePrice, l.standaloneInvoiceLineGrossMark]),
+      reason: 'a screen reader hears it with the price',
+    );
     form.gross = false;
     await tester.pumpWidget(const SizedBox());
     await _show(tester, form);

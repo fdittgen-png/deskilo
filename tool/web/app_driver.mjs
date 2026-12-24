@@ -122,11 +122,14 @@ function pick(nodes, nth) {
   return one ? [one] : [];
 }
 
-/** The fields among [all] whose name is [label], else those whose name holds it. */
+/**
+ * The fields among [all] whose name is [label], else those whose name holds it. What stands under a field is said on a
+ * line of its own after the name ("Unit price", "incl. VAT"): the name is still one whole line.
+ */
 export function fieldsOf(all, label) {
   const lc = label.toLowerCase();
   const fields = all.filter((n) => n.role === 'field' && !n.typed && n.text.toLowerCase().includes(lc));
-  const exact = fields.filter((n) => n.text.toLowerCase() === lc);
+  const exact = fields.filter((n) => n.text.toLowerCase().split('\n').includes(lc));
   return exact.length ? exact : fields;
 }
 
