@@ -6,7 +6,8 @@
 //   node --test tool/web/site_builder_test.mjs
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -37,6 +38,30 @@ const plain = {
   'guide/setup-en.html': '<a href="Guide-de-demarrage#start">fr</a>',
   'guide/setup-fr.html': 'fr',
 };
+
+/// The files of a build that lie in its own folder when builds lie side by side.
+const ownFiles = ['main.dart.js', 'assets/assets/help/en.json', 'canvaskit/canvaskit.js'];
+
+/// The changes that turn the fake build into the layout with a folder for [name].
+const versioned = (name) => ({
+  ...Object.fromEntries(ownFiles.map((path) => [path, null])),
+  ...Object.fromEntries(ownFiles.map((path) => [`b/${name}/${path}`, plain[path]])),
+});
+
+/// A site of earlier with the builds [named], commit to time of publication.
+function earlierSite(dir, named) {
+  put(join(dir, 'public'), {
+    'gone.html': 'old',
+    'builds.json': JSON.stringify(Object.entries(named).map(([commit, time]) => ({commit, time}))),
+    ...Object.fromEntries(Object.keys(named).map((name) => [`b/${name}/main.dart.js`, `program of ${name}`])),
+  });
+}
+
+/// The builds in the site in [dir], by their folders.
+const folders = (dir) => readdirSync(join(dir, 'public/b')).sort();
+
+/// The SHA-256 of [data] in hex.
+const sha256 = (data) => createHash('sha256').update(data).digest('hex');
 
 /// Runs [body] with a temporary folder that holds the fake build in web/, removed afterwards.
 function withBuild(changes, body) {
@@ -115,4 +140,75 @@ test('the site is built new: a page of yesterday goes, and BUILD.txt names the c
   assert.equal(existsSync(join(dir, 'public/gone.html')), false);
   assert.match(served(dir, 'BUILD.txt'), new RegExp(`^source: fdittgen-png/deskilo@${commit}$`, 'm'));
   assert.match(served(dir, 'BUILD.txt'), /^mode: pages \+ web app$/m);
+}));
+
+const [first, second, third] = ['1', '2', '3'].map((digit) => digit.repeat(40));
+const threeBuilds = {[second]: '2026-12-02T08:00:00.000Z', [third]: '2026-12-03T08:00:00.000Z', [first]: '2026-12-01T08:00:00.000Z'};
+
+test('a build in its own folder is taken as it is', () => withBuild(versioned(commit), (dir) => {
+  const run = build(dir);
+  assert.equal(run.status, 0, run.stderr);
+  for (const path of ownFiles) assert.equal(served(dir, `b/${commit}/${path}`), plain[path], path);
+  const builds = JSON.parse(served(dir, 'builds.json'));
+  assert.deepEqual(builds.map((build) => build.commit), [commit]);
+  assert.ok(Date.now() - Date.parse(builds[0].time) < 60000);
+}));
+
+test('the folder of the newest build before stays, and nothing else of that site', () => withBuild(versioned(commit), (dir) => {
+  earlierSite(dir, threeBuilds);
+  const run = build(dir);
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(folders(dir), [commit, third].sort());
+  assert.equal(served(dir, `b/${third}/main.dart.js`), `program of ${third}`);
+  assert.equal(existsSync(join(dir, 'public/gone.html')), false);
+  assert.deepEqual(JSON.parse(served(dir, 'builds.json')).slice(1), [{commit: third, time: threeBuilds[third]}]);
+  assert.deepEqual(readdirSync(dir).sort(), ['public', 'web'], 'nothing is left beside the site');
+}));
+
+test('a commit published again replaces its own folder and keeps the newest other one', () => withBuild(versioned(third), (dir) => {
+  earlierSite(dir, threeBuilds);
+  assert.equal(build(dir, [], {SOURCE_SHA: third}).status, 0);
+  assert.deepEqual(folders(dir), [second, third]);
+  assert.equal(served(dir, `b/${third}/main.dart.js`), plain['main.dart.js']);
+}));
+
+test('--keep says how many builds stay, and only a number is taken', () => withBuild(versioned(commit), (dir) => {
+  earlierSite(dir, threeBuilds);
+  assert.equal(build(dir, ['--keep', 'all']).status, 2);
+  assert.deepEqual(folders(dir), [first, second, third], 'a wrong call changes nothing');
+  assert.equal(build(dir, ['--keep', '2']).status, 0);
+  assert.deepEqual(folders(dir), [commit, second, third].sort());
+  assert.equal(build(dir, ['--keep', '0']).status, 0);
+  assert.deepEqual(folders(dir), [commit]);
+}));
+
+test('without a readable list of builds nothing is kept', () => withBuild(versioned(commit), (dir) => {
+  for (const list of [null, 'not json', '{}', JSON.stringify([{commit: '../..', time: '2026-12-01'}, null])]) {
+    earlierSite(dir, threeBuilds);
+    rmSync(join(dir, 'public/builds.json'));
+    put(join(dir, 'public'), {'builds.json': list});
+    const run = build(dir);
+    assert.equal(run.status, 0, run.stderr);
+    assert.deepEqual(folders(dir), [commit], `${list}`);
+  }
+}));
+
+test('a build of another commit than the one named is refused', () => withBuild(versioned(first), (dir) => {
+  const run = build(dir);
+  assert.equal(run.status, 2);
+  assert.match(run.stderr, new RegExp(`${commit}.*${first}`));
+}));
+
+test('FILES.txt lists every served file with its digest, and BUILD.txt names the list', () => withBuild(versioned(commit), (dir) => {
+  earlierSite(dir, threeBuilds);
+  assert.equal(build(dir).status, 0);
+  const list = served(dir, 'FILES.txt');
+  const site = join(dir, 'public');
+  const expected = readdirSync(site, {recursive: true})
+    .filter((path) => statSync(join(site, path)).isFile() && path !== 'BUILD.txt' && path !== 'FILES.txt')
+    .sort()
+    .map((path) => `${sha256(readFileSync(join(site, path)))}  ${statSync(join(site, path)).size}  ${path}\n`);
+  assert.equal(list, expected.join(''));
+  assert.ok(list.includes(`  b/${third}/main.dart.js\n`), 'the kept build is served, so it is listed');
+  assert.ok(served(dir, 'BUILD.txt').includes(`\nfiles: ${expected.length} sha256:${sha256(list)}\n`));
 }));
