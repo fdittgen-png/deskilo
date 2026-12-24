@@ -76,7 +76,7 @@ abstract final class AppSnack {
         width: null,
       ),
       replace: replace,
-      action: action,
+      actions: [?action],
       wayOut: wayOut,
     );
   }
@@ -109,8 +109,7 @@ abstract final class AppSnack {
         width: narrow ? _narrowOn(context) : null,
       ),
       replace: replace,
-      action: action,
-      second: secondaryAction,
+      actions: [?secondaryAction, ?action],
     );
   }
 
@@ -125,7 +124,7 @@ abstract final class AppSnack {
     SnackBarAction? action,
     RefusalAction? wayOut,
   }) {
-    _show(context, text, replace: replace, action: action, wayOut: wayOut);
+    _show(context, text, replace: replace, actions: [?action], wayOut: wayOut);
   }
 
   /// Takes away what stands on the page of [context] and what still waits
@@ -133,16 +132,16 @@ abstract final class AppSnack {
   static void clear(BuildContext context) =>
       ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
 
+  /// Shows [text] with [actions], in the order they stand, or with [wayOut].
   static void _show(
     BuildContext context,
     String text, {
     _Look? look,
     required bool replace,
-    SnackBarAction? action,
-    SnackBarAction? second,
+    List<SnackBarAction> actions = const [],
     RefusalAction? wayOut,
   }) {
-    assert(action == null || wayOut == null, 'a way out is the only button of its notice');
+    assert(actions.isEmpty || wayOut == null, 'a way out is the only button of its notice');
     final messenger = ScaffoldMessenger.of(context);
     // `replace` keeps the pre-#209 `clearSnackBars` pattern of rapid-fire
     // sites (seat taps, placement refusals): the newest message wins
@@ -154,11 +153,11 @@ abstract final class AppSnack {
     // assistive technology on it never timed out: every notice closes by
     // itself; with a screen reader it stays longer and shows a close. Only a
     // refusal with its way out persists: there is something left to do.
-    final assisted = action != null && MediaQuery.accessibleNavigationOf(context);
+    final assisted = actions.isNotEmpty && MediaQuery.accessibleNavigationOf(context);
     final waits = wayOut != null;
     final said = _content(text, look);
     // what the bar's one slot cannot hold, or cannot wrap, stands with the sentence
-    final buttons = [if (waits) _button(context, wayOut, look?.foreground), if (second != null) ...[second, ?action]];
+    final buttons = waits ? [_button(context, wayOut, look?.foreground)] : [if (actions.length > 1) ...actions];
     final shown = messenger.showSnackBar(
       SnackBar(
         persist: waits,
@@ -173,7 +172,7 @@ abstract final class AppSnack {
         },
         width: look?.width,
         backgroundColor: look?.background,
-        action: buttons.isEmpty ? action : null,
+        action: buttons.isEmpty ? actions.firstOrNull : null,
         content: buttons.isEmpty ? said : _WithButtons(said, buttons),
       ),
     );
