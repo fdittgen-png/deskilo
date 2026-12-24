@@ -18,6 +18,7 @@ import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
+import 'package:deskilo/features/money/providers/invoice_book_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/projects/providers/project_providers.dart';
@@ -49,6 +50,37 @@ const _customer = BillingParty(
   draft: BillingPartyDraft(company: 'Atelier Lumi', countryCode: 'FR'),
 );
 
+/// A customer who has an invoice too, under the name the invoice was written for.
+const _invoiced = BillingParty(
+  subjectId: 'member-1',
+  revision: 1,
+  capacity: 'business',
+  draft: BillingPartyDraft(company: 'Nordlicht Studio', countryCode: 'DE'),
+);
+
+/// A customer whose person and town are known too.
+const _brewery = BillingParty(
+  subjectId: 'c-2',
+  revision: 1,
+  capacity: 'business',
+  draft: BillingPartyDraft(
+    company: 'Brasserie du Port',
+    firstName: 'Ana',
+    lastName: 'Ferrand',
+    city: 'Sète',
+    countryCode: 'FR',
+  ),
+);
+
+/// A customer of earlier days, taken out of use.
+const _former = BillingParty(
+  subjectId: 'c-0',
+  revision: 1,
+  capacity: 'business',
+  draft: BillingPartyDraft(company: 'Atelier Lumi Ancien', countryCode: 'FR'),
+  archived: true,
+);
+
 /// What is quoted and ordered.
 const _aprons = StandaloneLine(
   description: 'Linen apron',
@@ -78,6 +110,13 @@ class _NoQuotes extends FakeCustomerQuoteRepository {
   Future<List<CustomerQuote>> quotes(String workspaceId) => throw StateError('the quotes are out of reach');
 }
 
+/// Customers that cannot be read.
+class _NoCustomers extends FakeBillingCustomerRepository {
+  @override
+  Future<List<BillingParty>> fetch(String workspaceId, {bool includeOneTime = false}) =>
+      throw StateError('the customers are out of reach');
+}
+
 /// The widget with the value key [key].
 Finder _k(String key) => find.byKey(ValueKey(key));
 
@@ -85,13 +124,16 @@ Finder _k(String key) => find.byKey(ValueKey(key));
 typedef _App = ({ProviderContainer c, CustomerQuote quote, ({String id, String number}) order});
 
 /// Starts the app with one record of each kind, without the functions [off], for a person with the rights [rights]
-/// (all when null); [filmed]: while the app is recorded; [quotesFail]: with quotes that cannot be read.
+/// (all when null); [filmed]: while the app is recorded; [quotesFail]: with quotes that cannot be read; [invoiced]: with
+/// a second customer, who has an invoice; [customers]: the list the first two are added to, a new one when null.
 Future<_App> _pump(
   WidgetTester tester, {
   Set<WorkspaceFeature> off = const {},
   Set<WorkspacePermission>? rights,
   bool filmed = false,
   bool quotesFail = false,
+  bool invoiced = false,
+  FakeBillingCustomerRepository? customers,
 }) async {
   tester.view.physicalSize = const Size(1440, 900);
   tester.view.devicePixelRatio = 1;
@@ -121,6 +163,12 @@ Future<_App> _pump(
         lines: [],
       ),
     );
+  final money = DemoMoney();
+  final listed = (customers ?? FakeBillingCustomerRepository())..seed(_ws, _customer);
+  if (invoiced) {
+    listed.seed(_ws, _invoiced);
+    await money.invoiceCommands.createInvoice(workspaceId: _ws, memberId: _invoiced.subjectId, period: kTestPeriod);
+  }
   final recording = recordingSwitch(start: filmed);
   final on = {...WorkspaceFeature.values}
     ..remove(WorkspaceFeature.recordingPrivacy)
@@ -129,7 +177,7 @@ Future<_App> _pump(
     ProviderScope(
       overrides: [
         ...standardTestOverrides(
-          money: DemoMoney(),
+          money: money,
           workspace: FakeWorkspaceRepository.withWorkspace(
             featureFlags: {for (final f in WorkspaceFeature.values) f.name: on.contains(f)},
           ),
@@ -137,7 +185,7 @@ Future<_App> _pump(
         enabledFeaturesSyncProvider.overrideWithValue(on),
         myPermissionsProvider.overrideWithValue(rights ?? WorkspacePermission.values.toSet()),
         searchScopeProvider.overrideWithValue((account: 'u1', server: 'https://dev', workspace: _ws)),
-        billingCustomerRepositoryProvider.overrideWithValue(FakeBillingCustomerRepository()..seed(_ws, _customer)),
+        billingCustomerRepositoryProvider.overrideWithValue(listed),
         customerQuoteRepositoryProvider.overrideWithValue(quotesFail ? _NoQuotes() : quotes),
         customerOrderRepositoryProvider.overrideWithValue(orders),
         supplierRepositoryProvider.overrideWithValue(suppliers),
@@ -269,6 +317,69 @@ void main() {
     expect(_k('search-result-$id'), findsNothing);
     await _type(tester, app.quote.reference!);
     expect(_said(tester, id), [app.quote.reference, 'Quote · $invented']);
+  });
+
+  testWidgets('a customer without an invoice is found by name and opens on the customers page', (tester) async {
+    final app = await _pump(tester);
+    await _find(tester, 'atelier lumi');
+    expect(_said(tester, 'customer:c-1').first, 'Atelier Lumi');
+    expect(await _open(tester, app, 'customer:c-1'), '/money/customers');
+    expect(app.c.read(routerProvider).routeInformationProvider.value.uri.queryParameters, {'customer': 'c-1'});
+  });
+
+  testWidgets('a customer who is in the list and has an invoice is one answer', (tester) async {
+    final app = await _pump(tester, invoiced: true);
+    final invoice = (await app.c.read(invoicesProvider.future)).single;
+    await _find(tester, 'nordlicht');
+    expect(_k('search-result-customer:member-1'), findsOneWidget);
+    await _type(tester, invoice.clientName);
+    expect(_k('search-result-customer:member-1'), findsOneWidget, reason: 'by the name on the invoice as well');
+    expect(await _open(tester, app, 'customer:member-1'), '/money/customers');
+  });
+
+  testWidgets('with the customers page switched off who has an invoice opens at the address of the invoices', (tester) async {
+    final app = await _pump(tester, invoiced: true, off: {WorkspaceFeature.billingCustomers});
+    await _find(tester, 'atelier lumi');
+    expect(_k('search-result-customer:c-1'), findsNothing, reason: 'no page shows a customer without an invoice');
+    await _type(tester, (await app.c.read(invoicesProvider.future)).single.clientName);
+    expect(await _open(tester, app, 'customer:member-1'), '/invoices/customer/member-1');
+  });
+
+  testWidgets('when the list of customers cannot be read who has an invoice is still found', (tester) async {
+    final app = await _pump(tester, invoiced: true, customers: _NoCustomers());
+    await _find(tester, (await app.c.read(invoicesProvider.future)).single.clientName);
+    expect(await _open(tester, app, 'customer:member-1'), '/invoices/customer/member-1');
+  });
+
+  testWidgets('a customer is found by the name of the person and by the town', (tester) async {
+    await _pump(tester, customers: FakeBillingCustomerRepository()..seed(_ws, _brewery));
+    await _find(tester, 'ferrand');
+    expect(_said(tester, 'customer:c-2'), ['Brasserie du Port', 'Customer · Sète']);
+    await _type(tester, 'sète');
+    expect(_k('search-result-customer:c-2'), findsOneWidget);
+  });
+
+  testWidgets('a customer taken out of use is found after those in use', (tester) async {
+    await _pump(tester, customers: FakeBillingCustomerRepository()..seed(_ws, _former));
+    await _find(tester, 'atelier lumi');
+    double top(String customer) => tester.getTopLeft(_k('search-result-customer:$customer')).dy;
+    expect(top('c-1'), lessThan(top('c-0')));
+  });
+
+  testWidgets('who may not read the customers finds none', (tester) async {
+    await _pump(tester, invoiced: true, rights: const {WorkspacePermission.viewStock, WorkspacePermission.viewMyMoney});
+    await _find(tester, 'atelier lumi');
+    expect(_k('search-result-customer:c-1'), findsNothing);
+    await _type(tester, 'nordlicht');
+    expect(_k('search-result-customer:member-1'), findsNothing);
+  });
+
+  testWidgets('while the app is filmed a customer is found by the invented name only', (tester) async {
+    await _pump(tester, filmed: true);
+    await _find(tester, 'atelier lumi');
+    expect(_k('search-result-customer:c-1'), findsNothing);
+    await _type(tester, recordingName('c-1', 'Atelier Lumi'));
+    expect(_k('search-result-customer:c-1'), findsOneWidget);
   });
 
   testWidgets('quotes that cannot be read leave the orders standing', (tester) async {

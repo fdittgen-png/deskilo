@@ -521,7 +521,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings).
+1. Open [Workspace](app:/workspace-settings?section=business), section **Business**.
 2. Tap **What kind of business is it?**, choose a kind and, if the business is several things, tick further kinds below (optional).
 3. Read the lists **Comes on** and **Goes off**, untick what you do not want, then tap **Use this**.
 
@@ -545,14 +545,14 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **Audience:** Owner · Administrator with the permission
 
-You want the space to know where it is established. **Workspace** opens on **General details**.
+You want the space to know where it is established. **Workspace** lists its sections: on a computer the list stays beside the section you read, on a phone the list comes first and a section opens in its place.
 
 <p><img src="images/user-workspace-settings--country.en.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings).
-2. Under **General details**, pick the **Country**.
+1. Open [Workspace](app:/workspace-settings?section=general), section **General details**.
+2. Pick the **Country**.
 3. Tap **Save** at the bottom.
 
 **Good to know**
@@ -574,7 +574,7 @@ You want prices and days to be counted the way your space counts them.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **General details**, pick the **Currency**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, pick the **Currency**.
 2. Search for the **Time zone** and choose it.
 3. Tap **Save**.
 
@@ -596,7 +596,7 @@ You want invitations and documents to speak the language of your community.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **General details**, open **Workspace language**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, open **Workspace language**.
 2. Pick a language, or **Sender's app language**.
 3. Tap **Save**.
 
@@ -618,7 +618,7 @@ You want your invoices and letters printed on the paper your country uses.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **General details**, open **Paper of the documents**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, open **Paper of the documents**.
 2. Keep the paper usual in your country, or pick another one it allows.
 3. Tap **Save**.
 
@@ -642,7 +642,7 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Master data**, or choose **Master data** under **Workspace setup** in the menu.
+1. In [Workspace](app:/workspace-settings?section=appearance), open **Master data**, or choose **Master data** under **Workspace setup** in the menu.
 2. Type in **Search** to keep only the cards whose name matches.
 3. Tap a card and edit its records on the screen it opens.
 
@@ -723,7 +723,7 @@ You keep who gives your sessions, the services each one gives, and when they wor
 - The public page shows a practitioner only once they agreed to it themselves; changing the name or the lines asks again.
 - A practitioner is never deleted: retire them, and bring them back from the retired list.
 - **Account** links the person to their membership: open them and tap **Change**, then choose an active member who is no practitioner yet. They then find the classes they give under their own, and are told; **Take the link back** ends it, and statements confirmed for them stay theirs. It is written at once, not with **Save**, and asks for the right to manage the services and the right to manage the members.
-- A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Their own business** (see [Link a billing customer to its business](help:user.money.customers.link) for the code).
+- A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Linked business** (see [Work with a linked business](help:user.money.customers.link) for the code).
 
 <!-- anchor: user.sessions.practitioners.hours -->
 #### Hours and exceptions
@@ -1475,7 +1475,7 @@ Your business has sites abroad, in another country or another currency. Each of 
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Organisation**.
+1. In [Workspace](app:/workspace-settings?section=business), under **Business**, open **Organisation**.
 2. If the business is in no organisation yet, tap **Make this business the head of an organisation** and give it a name.
 3. Tap **Add one of my businesses** to make another business you own a house of the organisation.
 4. Tap **Take out of the organisation** beside a house to make it a business on its own again.
@@ -1530,7 +1530,7 @@ You want your postal address on the paper the space sends out.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **General details**, fill in **Workspace address**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, fill in **Workspace address**.
 2. Tap **Save**.
 
 **Good to know**
@@ -1551,7 +1551,7 @@ You want members to find your community's WhatsApp group.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Community & invitations**.
+1. In [Workspace](app:/workspace-settings?section=community), open **Community & invitations**.
 2. Paste the group's invite link into **WhatsApp group link**.
 3. Tap **Save**.
 
@@ -1573,7 +1573,7 @@ You want invitations to sound like you, in every language you use.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Community & invitations**.
+1. In [Workspace](app:/workspace-settings?section=community), open **Community & invitations**.
 2. Under **Message language**, choose which language's text you are editing.
 3. Write the text. Tap a tag such as {firstName} or {inviteLink} to insert it where the cursor is.
 4. Tap **Save**.
@@ -1597,7 +1597,7 @@ You want everyone who joins to begin with the same subscription and the same rul
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **New members**.
+1. In [Workspace](app:/workspace-settings?section=membership), open **New members**.
 2. Set the **Subscription** percentage with the minus and plus buttons.
 3. Choose **Blocked once used up**, **Pay as you go** or **Must buy a package**.
 4. Tap **Save**.
@@ -1644,7 +1644,7 @@ You want the app to use your words: another name for a seat, for a status on the
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Appearance & wording** and tap **Wording**.
+1. In [Workspace](app:/workspace-settings?section=appearance), open **Appearance & wording** and tap **Wording**.
 2. Find a word with **Search a word**, or tap **Changed only** to see what you renamed.
 3. Tap the pencil beside it and type your word, per language.
 
@@ -1668,7 +1668,7 @@ You want the app to wear your colour. Pick one and the app derives its light and
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Appearance & wording** and tap **Colours**. The row is there while **Workspace colours** is on in the features.
+1. In [Workspace](app:/workspace-settings?section=appearance), open **Appearance & wording** and tap **Colours**. The row is there while **Workspace colours** is on in the features.
 2. Tap one of the colours, or type a code such as #0F766E into **Colour**.
 3. Check **What it looks like**, in **Light** and **Dark**.
 4. Tap **Save**. **Product colours** removes yours.
@@ -1736,7 +1736,7 @@ You drew the plan over a photograph and want the room to show through the furnit
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Appearance & wording**.
+1. In [Workspace](app:/workspace-settings?section=appearance), open **Appearance & wording**.
 2. Drag the **Desk transparency** slider. The value shows as **Opacity**.
 3. Tap **Save**.
 
@@ -1760,7 +1760,7 @@ Choose **Facilities** and **Accessibility** only for facts you can confirm. Leav
 
 **Steps**
 
-1. Open [Public workspace page](app:/settings/public-page), or tap it at the top of **Workspace**.
+1. Open [Public workspace page](app:/settings/public-page), or tap it in **Workspace**, under **Business**.
 2. Switch on **Visible in the public directory**.
 3. Choose the kind of host, and complete **Description**, **Public address**, **Public email**, **Public phone** and **Website**.
 4. Tap **Save and preview the external view**.
@@ -2023,7 +2023,7 @@ You want a file with the floor plan and settings, to keep as a backup, to reuse 
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and go to **Templates & data**.
+1. Open [Workspace](app:/workspace-settings?section=tools) and go to **Templates & data**.
 2. Tap **Export workspace (XML)**.
 
 **Good to know**
@@ -2043,7 +2043,7 @@ You want to apply an exported file to a space.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **Templates & data**, tap **Import workspace (XML)**.
+1. In [Workspace](app:/workspace-settings?section=tools), under **Templates & data**, tap **Import workspace (XML)**.
 2. Choose the file and read the preview: levels, offices, desks, seats and configuration.
 3. Tap **Replace and import**.
 

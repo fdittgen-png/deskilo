@@ -3580,7 +3580,7 @@ Wählen Sie **Lieferantenverbindlichkeiten anzeigen**, um dessen Rechnungen und 
 
 Ein Lieferant, der auch eines Ihrer Mitglieder oder einer Ihrer Rechnungskunden ist (eine Lehrkraft, die Ihnen Matten verkauft, ein Unternehmen, dem Sie Rechnungen stellen und das Ihre Lampen repariert), kann damit als dieselbe Person verknüpft werden: Wählen Sie im Lieferantendatensatz **Mit Mitglied oder Kunde verknüpfen** und dann das Mitglied oder den Kunden; wer den Namen des Lieferanten trägt, steht zuerst. Der Datensatz zeigt dann **Auch Mitglied** oder **Auch Rechnungskunde**, der Datensatz des Mitglieds oder Kunden **Auch Lieferant**. Die Verknüpfung bewegt kein Geld: Was Sie dem Lieferanten schulden und was die Person Ihnen schuldet, bleiben zwei getrennte Beträge. Verknüpfen und Trennen brauchen die Rechte für Einkauf und Rechnungskunden; hat jemand die Verknüpfung inzwischen geändert, erfahren Sie es und sehen sie so, wie sie jetzt ist.
 
-Ein Lieferant oder eine Lehrkraft mit eigenem Unternehmen in der App kann auch mit diesem Unternehmen verknüpft werden, mit dessen Zustimmung: Bitten Sie das Unternehmen um einen Verknüpfungscode (sein Administrator erstellt ihn unter **Workspace**, **Verknüpfungscodes für Lieferanten**), geben Sie ihn dann im Lieferantendatensatz oder im Blatt der Lehrkraft unter **Eigenes Unternehmen** ein und wählen Sie **Unternehmen anfragen**. Ein Administrator dieses Unternehmens bestätigt oder lehnt ab, unter **Angefragte Kundenverknüpfungen**, in **Lehrkräfte und Lieferanten**; nach der Bestätigung zeigt der Datensatz **Verknüpft mit** und den Namen des Unternehmens. Die Verknüpfung sagt, wer der Lieferant oder die Lehrkraft ist, und gewährt keiner Seite etwas; jede Seite beendet sie mit **Verknüpfung beenden**. Fragen braucht für einen Lieferanten das Recht, Einkäufe zu verwalten, für eine Lehrkraft das Recht, Leistungen zu verwalten.
+Ein Lieferant oder eine Lehrkraft mit eigenem Unternehmen bei DesKilo kann auch mit diesem Unternehmen verknüpft werden, mit dessen Zustimmung. Der Datensatz oder das Blatt der Lehrkraft zeigt es dann unter **Verknüpftes Unternehmen**: siehe [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten).
 
 Ist die Verknüpfung einer Lehrkraft mit ihrem Unternehmen bestätigt, können Sie diesem Unternehmen auch erlauben, die von der Lehrkraft bei Ihnen gehaltenen Kurse zu lesen, um Ihnen Rechnungen zu stellen: Schalten Sie an der Verknüpfung der Lehrkraft **Gehaltene Kurse und ihre Stunden mit …** ein. Gelesen wird Monat für Monat jeder gehaltene Kurs (beendet und nicht abgesagt) mit Tag, Zeiten und Leistung sowie die Stunden insgesamt; sonst nichts von Ihrem Unternehmen: kein Raum, keine Teilnehmenden, kein Preis. Schalten Sie es aus, um die Freigabe zurückzunehmen. Im Unternehmen der Lehrkraft erscheinen die Kurse in Ihrem Datensatz als Rechnungskunde unter **Für diesen Kunden gehaltene Kurse**, sobald dieser Kunde mit Ihrem Unternehmen verknüpft ist.
 
@@ -3601,6 +3601,8 @@ Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wähl
 
 Ein Kunde kann auch einer Ihrer Lieferanten sein. Dürfen Sie Einkäufe und Rechnungskunden verwalten, fragt sein Datensatz **Ist dieser Kunde auch einer Ihrer Lieferanten?**: Wählen Sie **Mit Lieferant verknüpfen** und dann den Lieferanten; ein Lieferant mit dem Namen des Kunden steht zuerst. Der Datensatz zeigt dann **Auch Lieferant** und was Sie diesem Lieferanten schulden, eine Zeile je Währung; es wird nie von dem abgezogen, was der Kunde Ihnen schuldet. Wählen Sie die Zeile, um den Lieferanten zu öffnen, und gehen Sie zurück, um wieder beim Kunden zu sein. Nur wer Lieferanten öffnen darf, sieht etwas davon.
 
+Ein Kunde, der selbst DesKilo nutzt, kann mit seinem Unternehmen verknüpft werden: siehe [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten).
+
 <!-- anchor: user.money.customers.access -->
 ### Kontozugang für einen Rechnungskunden
 
@@ -3615,25 +3617,29 @@ Die Liste zeigt jede Einladung als eingeladen, liest, abgelaufen oder beendet. *
 **Siehe auch:** [Rechnungskunden](#rechnungskunden)
 
 <!-- anchor: user.money.customers.link -->
-### Einen Rechnungskunden mit seinem Unternehmen verknüpfen
+### Mit einem verknüpften Unternehmen arbeiten
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Wenn ein Kunde, dem Sie Rechnungen stellen, ein Unternehmen ist, das die App ebenfalls nutzt, können Sie es bitten zu bestätigen, dass Ihr Kundendatensatz dieses Unternehmen ist. Eine Verknüpfung sagt beiden Seiten, wer wer ist, und gewährt keiner etwas: Was der Kunde von Ihren Rechnungen liest, kommt weiterhin aus dem **Kontozugang**.
+Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist, das ebenfalls DesKilo nutzt, können Sie beide verknüpfen. Eine Verknüpfung sagt, wer wer ist, und gibt keiner Seite ein Recht im Unternehmen der anderen: Was ein Kunde von Ihren Rechnungen liest, kommt weiterhin aus dem **Kontozugang**.
 
 **Schritte**
 
-1. Bitten Sie den Kunden um einen Verknüpfungscode. Ein Administrator dieses Unternehmens öffnet **Workspace** und dann **Verknüpfungscodes für Lieferanten**, wählt **Code erstellen** und kopiert ihn mit **Code kopieren**. Der Code wird nur dann angezeigt; er gilt einmal, zwei Wochen lang.
-2. Öffnen Sie **Verkauf & Zahlungseingang** und dann **Rechnungskunden**, öffnen Sie den Kunden und wählen Sie **Verwalten** unter **Unternehmensverknüpfung**. Sie brauchen das Recht, Rechnungskunden zu verwalten.
-3. Geben Sie den Code ein oder fügen Sie ihn ein und wählen Sie **Unternehmen anfragen**. Sobald das Unternehmen bestätigt, zeigt der Kunde **Bestätigtes Unternehmen**.
-4. Im angefragten Unternehmen wird der Inhaber im Posteingang informiert. Ein Administrator öffnet **Workspace** und dann **Angefragte Kundenverknüpfungen**, liest, wer für welchen Kunden anfragt, und wählt **Bestätigen** oder **Ablehnen**.
+1. Bitten Sie das andere Unternehmen um einen Verknüpfungscode. Dessen Administrator öffnet **Workspace**, dann **Verknüpfungscodes für Lieferanten**, wählt **Code erstellen** und kopiert ihn mit **Code kopieren**. Der Code wird nur dann gezeigt; er gilt einmal, zwei Wochen lang.
+2. Bei einem Kunden oder Lieferanten, den Sie schon haben, wählen Sie **Verwalten** unter **Verknüpftes Unternehmen**, geben den Code ein und wählen **Unternehmen anfragen**. Bei einer Lehrkraft tun Sie dasselbe in ihrem Blatt.
+3. Haben Sie den Kunden oder Lieferanten noch nicht, beginnen Sie einen neuen, geben den Code unter **Ist das Unternehmen bei DesKilo? Geben Sie seinen Code ein** ein und wählen **Verknüpfung anfragen**. Der Datensatz entsteht nur mit dem Namen; die übrigen Angaben folgen mit der Bestätigung.
+4. Das andere Unternehmen erfährt es in seinem Posteingang. Sein Administrator öffnet **Workspace**, dann **Verknüpfte Unternehmen**, und wählt **Bestätigen** oder **Ablehnen**. Beim Bestätigen wird gefragt, ob Sie zu den eigenen Lieferanten oder Kunden hinzukommen: als neuer Datensatz, als ein vorhandener oder **Nicht hinzufügen**. Eine Antwort verknüpft dann beide Richtungen.
+5. Sie erfahren die Antwort. Der Datensatz sagt danach, mit welchem Unternehmen er verknüpft ist und seit wann.
 
 **Gut zu wissen**
 
-- Ein falsch eingegebener, verwendeter, abgelaufener oder widerrufener Code und ein Code Ihres eigenen Unternehmens werden mit denselben Worten abgelehnt: Ein Code verrät nie, ob es ihn gab. Leerzeichen, Bindestriche und Groß- oder Kleinschreibung spielen keine Rolle.
-- Das Unternehmen, das einen Code erstellt hat, sieht seine Codes auf demselben Bildschirm, mit dem Tag, an dem jeder abläuft, und widerruft einen nicht mehr gewünschten mit **Widerrufen**.
-- Wenn Sie nach einer verlorenen Antwort erneut **Unternehmen anfragen** wählen, wird nur einmal angefragt. Nach einer Ablehnung können Sie erneut anfragen: Das ist eine neue Anfrage.
-- Jede Seite beendet eine Verknüpfung mit **Verknüpfung beenden**. Nichts wird gelöscht: Die Anfrage und ihre Antwort bleiben erhalten.
+- **Deren Angaben.** Steht im Datensatz etwas anderes, als das Unternehmen über sich angibt, erscheint **Die eigenen Angaben des Unternehmens weichen ab**, mit beiden Angaben nebeneinander. **Deren Angaben übernehmen** speichert sie in Ihrem Datensatz; von selbst ändert sich nichts. Eine ausgestellte Rechnung behält, was sie sagte. Bankdaten kommen nie über eine Verknüpfung: Nehmen Sie sie von der Rechnung. Ein neuer Datensatz, den Sie beim Bestätigen einer Verknüpfung anlegen, enthält die Angaben sofort, wenn der Administrator des anderen Unternehmens angefragt hat; sonst enthält er nur den Namen, bis dieser Administrator zustimmt.
+- **Schreiben.** **Schreiben** im Datensatz schickt eine Nachricht an die Person, die der Verknüpfung zugestimmt hat. Auch das Menü einer Rechnung, eines Auftrags oder einer Lieferantenrechnung hat es; die Nachricht beginnt dann mit der Nummer des Dokuments.
+- **Geschäfte mit diesem Kunden.** Der Datensatz eines Kunden zeigt **Schuldet** (noch offen, vor nicht zugeordneten Zahlungen), **Offene Aufträge** (Entwürfe und bestätigte) und **Neu**; damit beginnen Sie ein Angebot, einen Auftrag oder eine Rechnung für diesen Kunden.
+- **Was Sie mieten.** Führt ein Unternehmen Sie als verknüpften Kunden, zeigt **Verknüpfte Unternehmen** unter **Was Sie bei verknüpften Unternehmen mieten** jeden Platz, die Zeit und was berechnet wurde. Dafür brauchen Sie das Recht, Einkäufe zu verwalten.
+- Zum Anfragen brauchen Sie für einen Kunden das Recht, Rechnungskunden zu verwalten, für einen Lieferanten das für Einkäufe und für eine Lehrkraft das für Leistungen.
+- Ein vertippter, benutzter, abgelaufener oder widerrufener Code wird mit denselben Worten abgelehnt. Eine erneute Anfrage nach einer verlorenen Antwort fragt nur einmal; nach einer Ablehnung nehmen Sie einen neuen Code.
+- Jede Seite beendet die Verknüpfung mit **Verknüpfung beenden**. Deren Angaben, das Schreiben aus dem Datensatz und die Liste des Gemieteten enden dann. Ihre Datensätze und Dokumente bleiben.
 
 **Siehe auch:** [Rechnungskunden](#rechnungskunden) · [Kontozugang für einen Rechnungskunden](#kontozugang-für-einen-rechnungskunden)
 
@@ -5126,7 +5132,7 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), Abschnitt **Betrieb**.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?**, wählen Sie eine Art und kreuzen Sie darunter weitere Arten an, wenn das Unternehmen mehreres ist (optional).
 3. Lesen Sie die Listen **Kommt dazu** und **Fällt weg**, nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten, und tippen Sie auf **Das nehmen**.
 
@@ -5150,14 +5156,14 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
-Sie möchten, dass der Space weiß, wo er seinen Sitz hat. **Workspace** öffnet sich bei **Allgemeine Angaben**.
+Sie möchten, dass der Space weiß, wo er seinen Sitz hat. **Workspace** zeigt die Liste seiner Abschnitte: Am Computer bleibt die Liste neben dem Abschnitt stehen, den Sie lesen; auf dem Telefon kommt zuerst die Liste, und ein Abschnitt öffnet sich an ihrer Stelle.
 
 <p><img src="images/user-workspace-settings--country.de.b8fa17aa9.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
-2. Wählen Sie unter **Allgemeine Angaben** das **Land**.
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), Abschnitt **Allgemeine Angaben**.
+2. Wählen Sie das **Land**.
 3. Tippen Sie unten auf **Speichern**.
 
 **Gut zu wissen**
@@ -5179,7 +5185,7 @@ Sie möchten, dass Preise und Tage so gezählt werden, wie Ihr Space zählt.
 
 **Schritte**
 
-1. Wählen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) unter **Allgemeine Angaben** die **Währung**.
+1. Wählen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) unter **Allgemeine Angaben** die **Währung**.
 2. Suchen Sie die **Zeitzone** und wählen Sie sie aus.
 3. Tippen Sie auf **Speichern**.
 
@@ -5201,7 +5207,7 @@ Sie möchten, dass Einladungen und Dokumente die Sprache Ihrer Gemeinschaft spre
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) unter **Allgemeine Angaben** die **Sprache des Arbeitsbereichs**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) unter **Allgemeine Angaben** die **Sprache des Arbeitsbereichs**.
 2. Wählen Sie eine Sprache oder **App-Sprache des Absenders**.
 3. Tippen Sie auf **Speichern**.
 
@@ -5223,7 +5229,7 @@ Sie möchten, dass Ihre Rechnungen und Briefe auf dem Papier gedruckt werden, da
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) unter **Allgemeine Angaben** das **Papier der Dokumente**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) unter **Allgemeine Angaben** das **Papier der Dokumente**.
 2. Behalten Sie das in Ihrem Land übliche Papier, oder wählen Sie ein anderes, das es erlaubt.
 3. Tippen Sie auf **Speichern**.
 
@@ -5247,7 +5253,7 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) die **Stammdaten**, oder wählen Sie im Menü unter **Workspace einrichten** die **Stammdaten**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance) die **Stammdaten**, oder wählen Sie im Menü unter **Workspace einrichten** die **Stammdaten**.
 2. Tippen Sie in **Suchen**, um nur die Karten zu behalten, deren Name passt.
 3. Tippen Sie auf eine Karte und bearbeiten Sie ihre Einträge auf dem Bildschirm, den sie öffnet.
 
@@ -5305,7 +5311,7 @@ Sie führen die Räume, in denen Ihre Sitzungen stattfinden: ihre Art und wie vi
 
 - Die Karte erscheint, wenn die Funktion **Kurse und Termine** eingeschaltet ist und Sie die Leistungen verwalten dürfen.
 - Zwei genutzte Räume tragen nie denselben Namen. Ein Raum wird nie gelöscht: Nehmen Sie ihn außer Betrieb und holen Sie ihn aus der Liste zurück.
-- Die **Raumart** wird mit der Raumart verglichen, die eine Leistung verlangt; leer gilt für jede Art. Wählen Sie eine aus der Liste oder legen Sie mit **Neue Raumart** eine weitere an; zwei Schreibweisen desselben Wortes sind eine Raumart.
+- Die **Raumart** wird mit der Raumart verglichen, die eine Leistung verlangt; leer gilt für jede Art.
 
 **Siehe auch:** [Fachkräfte](#fachkräfte)
 
@@ -5327,8 +5333,7 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 - Wählbar sind nur Leistungen, die als Sitzung angeboten werden: Gibt es keine, sagt es das Blatt.
 - Die öffentliche Seite zeigt eine Fachkraft erst, wenn sie selbst zugestimmt hat; ein geänderter Name oder Text fragt erneut.
 - Eine Fachkraft wird nie gelöscht: Nehmen Sie sie außer Betrieb und holen Sie sie aus der Liste zurück.
-- **Konto** verknüpft die Person mit ihrer Mitgliedschaft: Öffnen Sie sie, tippen Sie auf **Ändern** und wählen Sie ein aktives Mitglied, das noch keine Fachkraft ist. Die Person findet dann die Stunden, die sie gibt, unter ihren eigenen und wird benachrichtigt; **Verknüpfung aufheben** beendet das, und für sie bestätigte Abrechnungen bleiben ihre. Es wird sofort geschrieben, nicht mit **Speichern**, und verlangt das Recht, die Leistungen zu verwalten, und das Recht, die Mitglieder zu verwalten.
-- Eine Lehrkraft mit eigenem Unternehmen in der App kann mit diesem verknüpft werden, mit dessen Zustimmung: Öffnen Sie die Lehrkraft und nutzen Sie **Eigenes Unternehmen** (zum Code siehe [Einen Rechnungskunden mit seinem Unternehmen verknüpfen](#einen-rechnungskunden-mit-seinem-unternehmen-verknüpfen)).
+- Eine Lehrkraft mit eigenem Unternehmen in der App kann mit diesem verknüpft werden, mit dessen Zustimmung: Öffnen Sie die Lehrkraft und nutzen Sie **Verknüpftes Unternehmen** (zum Code siehe [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten)).
 
 <!-- anchor: user.sessions.practitioners.hours -->
 #### Zeiten und Ausnahmen
@@ -5640,7 +5645,7 @@ Bietet der Betrieb Termine an (eine Massage, eine Einzelstunde), buchen Sie eine
 - Ihr Termin erscheint danach unter **Kurse** wie ein Kurs für eine Person. Solange die kostenlose Stornierung läuft, öffnet **Verschieben** daneben die freien Zeiten derselben Leistung: wählen Sie eine und tippen Sie **Verschieben auf**. Eine Anzahlung, bezahlt oder noch reserviert, und der Preis gehen mit, und die alte Zeit ist wieder frei.
 - **Stornieren** gibt die Zeit frei. Rechtzeitig storniert, wird eine bezahlte Anzahlung per Gutschrift erstattet; eine unbezahlte wird per Gutschrift storniert, wie am Ende ihrer Reservierung. Nach Ende der kostenlosen Stornierung storniert, oder wenn Sie nicht kommen, können die Regeln der Leistung die Anzahlung einbehalten: der Betrieb behandelt sie so, wie seine Inhaberin oder sein Inhaber es gewählt hat.
 - Hat der Termin stattgefunden, wird Ihnen der Rest des Preises (der Preis abzüglich der Anzahlung) berechnet, mit Verweis auf die Anzahlungsrechnung; beide ergeben den Preis.
-- Für den Betrieb: unter **Einstellungswerte**, unterhalb der Einstellungen der Termine und solange eine Anzahlung verlangt wird (vom Betrieb oder von einer seiner Leistungen), legt **Einbehaltene Anzahlungen bei später Absage** fest, wie eine einbehaltene Anzahlung behandelt wird: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Die für Ihr Land vorgeschlagene Behandlung ist vorausgewählt; stimmen Sie sie mit Ihrer Steuerberatung ab und tippen Sie dann **Diese Wahl bestätigen**. Bis dahin wird jede Anzahlung erstattet. Der Verlauf der Einstellungen hält fest, wer wann gewählt hat. Eine Gutschrift wird mit der Person wie jede Gutschrift ausgeglichen (erstattet oder mit einer Rechnung verrechnet); nichts wird automatisch erstattet.
+- Für den Betrieb: auf der Seite **Leistungen** legt **Einbehaltene Anzahlungen bei später Absage** fest, wie eine einbehaltene Anzahlung behandelt wird: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Die für Ihr Land vorgeschlagene Behandlung ist vorausgewählt; stimmen Sie sie mit Ihrer Steuerberatung ab und tippen Sie dann **Diese Wahl bestätigen**. Bis dahin wird jede Anzahlung erstattet. Der Verlauf der Einstellungen hält fest, wer wann gewählt hat. Eine Gutschrift wird mit der Person wie jede Gutschrift ausgeglichen (erstattet oder mit einer Rechnung verrechnet); nichts wird automatisch erstattet.
 - Unter **Ich** erscheint ein Termin als Termin, neben Ihren Kursen und Plätzen. Ein verbundener Assistent kann für Sie einen Termin buchen, nach denselben Regeln.
 
 <!-- anchor: user.members.client-records -->
@@ -6080,7 +6085,7 @@ Ihr Unternehmen hat Standorte im Ausland, in einem anderen Land oder einer ander
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) die **Organisation**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) unter **Betrieb** die **Organisation**.
 2. Gehört das Unternehmen noch zu keiner Organisation, tippen Sie auf **Dieses Unternehmen zum Hauptsitz einer Organisation machen** und geben Sie ihr einen Namen.
 3. Tippen Sie auf **Eines meiner Unternehmen hinzufügen**, um ein anderes Unternehmen, dessen Inhaber Sie sind, zu einem Haus der Organisation zu machen.
 4. Tippen Sie neben einem Haus auf **Aus der Organisation nehmen**, um es wieder zu einem eigenständigen Unternehmen zu machen.
@@ -6135,7 +6140,7 @@ Sie möchten Ihre Postadresse auf dem Papier, das der Space verschickt.
 
 **Schritte**
 
-1. Füllen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) unter **Allgemeine Angaben** **Adresse des Workspace** aus.
+1. Füllen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) unter **Allgemeine Angaben** **Adresse des Workspace** aus.
 2. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
@@ -6156,7 +6161,7 @@ Sie möchten, dass Mitglieder die WhatsApp-Gruppe Ihrer Gemeinschaft finden.
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) **Gemeinschaft und Einladungen**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community) **Gemeinschaft und Einladungen**.
 2. Fügen Sie den Einladungslink der Gruppe bei **Link zur WhatsApp-Gruppe** ein.
 3. Tippen Sie auf **Speichern**.
 
@@ -6178,7 +6183,7 @@ Sie möchten, dass Einladungen nach Ihnen klingen, in jeder Sprache, die Sie nut
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) **Gemeinschaft und Einladungen**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community) **Gemeinschaft und Einladungen**.
 2. Wählen Sie unter **Sprache der Nachricht**, in welcher Sprache Sie den Text bearbeiten.
 3. Schreiben Sie den Text. Tippen Sie auf ein Etikett wie {firstName} oder {inviteLink}, um es dort einzufügen, wo der Cursor steht.
 4. Tippen Sie auf **Speichern**.
@@ -6202,7 +6207,7 @@ Sie möchten, dass alle, die beitreten, mit demselben Abonnement und derselben R
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) **Neue Mitglieder**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=membership) **Neue Mitglieder**.
 2. Stellen Sie den Prozentsatz **Abonnement** mit den Schaltflächen Minus und Plus ein.
 3. Wählen Sie **Gesperrt, sobald aufgebraucht**, **Nutzungsabhängig zahlen** oder **Muss ein Paket kaufen**.
 4. Tippen Sie auf **Speichern**.
@@ -6249,7 +6254,7 @@ Sie möchten, dass die App Ihre Wörter verwendet: einen anderen Namen für eine
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) **Darstellung und Bezeichnungen** und tippen Sie auf **Wortwahl**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance) **Darstellung und Bezeichnungen** und tippen Sie auf **Wortwahl**.
 2. Finden Sie ein Wort mit **Wort suchen** oder tippen Sie auf **Nur geänderte**, um zu sehen, was Sie umbenannt haben.
 3. Tippen Sie auf den Stift daneben und geben Sie Ihr Wort ein, je Sprache.
 
@@ -6273,7 +6278,7 @@ Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leit
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) **Darstellung und Bezeichnungen** und tippen Sie auf **Farben**. Die Zeile ist da, solange **Farben des Arbeitsbereichs** in den Funktionen eingeschaltet ist.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance) **Darstellung und Bezeichnungen** und tippen Sie auf **Farben**. Die Zeile ist da, solange **Farben des Arbeitsbereichs** in den Funktionen eingeschaltet ist.
 2. Tippen Sie auf eine der Farben oder geben Sie einen Code wie #0F766E bei **Farbe** ein.
 3. Prüfen Sie **So sieht es aus**, in **Hell** und **Dunkel**.
 4. Tippen Sie auf **Speichern**. **Produktfarben** entfernt Ihre.
@@ -6341,7 +6346,7 @@ Sie haben den Plan über ein Foto gezeichnet und möchten, dass der Raum durch d
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) **Darstellung und Bezeichnungen**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance) **Darstellung und Bezeichnungen**.
 2. Ziehen Sie den Regler **Tisch-Transparenz**. Der Wert erscheint als *Deckkraft*.
 3. Tippen Sie auf **Speichern**.
 
@@ -6365,7 +6370,7 @@ Wählen Sie **Ausstattung** und **Barrierefreiheit** nur für Angaben, die Sie b
 
 **Schritte**
 
-1. Öffnen Sie [Öffentliche Workspace-Seite](https://fdittgen-png.github.io/deskilo/#/settings/public-page) oder tippen Sie oben in **Workspace** darauf.
+1. Öffnen Sie [Öffentliche Workspace-Seite](https://fdittgen-png.github.io/deskilo/#/settings/public-page) oder tippen Sie in **Workspace** unter **Betrieb** darauf.
 2. Schalten Sie **Im öffentlichen Verzeichnis sichtbar** ein.
 3. Wählen Sie die Art des Gastgebers und füllen Sie **Beschreibung**, **Öffentliche Adresse**, **Öffentliche E-Mail**, **Öffentliche Telefonnummer** und **Website** aus.
 4. Tippen Sie auf **Speichern und externe Ansicht öffnen**.
@@ -6628,7 +6633,7 @@ Sie möchten eine Datei mit Etagenplan und Einstellungen, als Sicherung, zur Wie
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) und gehen Sie zu **Vorlagen und Daten**.
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools) und gehen Sie zu **Vorlagen und Daten**.
 2. Tippen Sie auf **Workspace exportieren (XML)**.
 
 **Gut zu wissen**
@@ -6648,7 +6653,7 @@ Sie möchten eine exportierte Datei auf einen Space anwenden.
 
 **Schritte**
 
-1. Tippen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) unter **Vorlagen und Daten** auf **Workspace importieren (XML)**.
+1. Tippen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools) unter **Vorlagen und Daten** auf **Workspace importieren (XML)**.
 2. Wählen Sie die Datei und lesen Sie die Vorschau: Etagen, Büros, Tische, Plätze und Konfiguration.
 3. Tippen Sie auf **Ersetzen und importieren**.
 
@@ -7227,7 +7232,7 @@ Sie möchten wählen, wann die beiden automatischen Rechnungen hinausgehen: das 
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) und die Gruppe **Zahlungen & Abrechnung**.
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) und die Gruppe **Zahlungen & Abrechnung**.
 2. Tippen Sie auf **Rechnungsplan**.
 3. Schalten Sie unter **Abo, im Voraus** **Automatisch erstellen** ein oder aus und wählen Sie **Tage vor Monatsbeginn**. Die Zeile darunter nennt das sich ergebende Datum.
 4. Schalten Sie unter **Der gerade beendete Monat** **Automatisch erstellen** ein oder aus. Schalten Sie **Auch wenn nichts zu zahlen ist** ein, um ein Dokument mit dem Betrag null zu senden.
@@ -7279,7 +7284,7 @@ Der Preis einer Einheit, brutto: Das Mitglied zahlt genau diesen Betrag, und die
 <!-- anchor: user.money.services.supply -->
 #### Leistungsort einer Leistung
 
-Wo die Umsatzsteuer auf diese Leistung geschuldet wird. **Mit den Räumlichkeiten verbunden**, die Voreinstellung eines Betriebs, der Plätze bucht, behält Ihre Umsatzsteuer für jeden Kunden: Ein Arbeitsplatz, ein Büro, ein Raum und alles, was vor Ort genutzt wird, werden dort besteuert, wo das Gebäude liegt. Wählen Sie **Allgemeine Dienstleistung (nicht mit den Räumlichkeiten verbunden)** nur für das, was nicht an das Gebäude gebunden ist, etwa Postbearbeitung oder ein virtuelles Büro: Für ein Unternehmen in einem anderen EU-Land fällt diese Position dann unter die Steuerschuldnerschaft des Empfängers, für ein Unternehmen außerhalb der EU ist sie nicht steuerbar; ein Verbraucher zahlt weiterhin Ihre Umsatzsteuer. Jede erfasste Leistung behält die Wahl, die bei ihrer Erfassung galt. Ein Betrieb, der keine Plätze bucht, beginnt eine neue Leistung dagegen als allgemeine Dienstleistung, eine Voreinstellung, die Sie bestätigen: Jede Wahl in der Liste sagt, wie sie besteuert wird. Eine bestehende Leistung behält ihre Klasse, wenn Sie die Platzbuchung ein- oder ausschalten. Das Feld erscheint, wenn Sie Umsatzsteuer berechnen und die Funktion **Leistungsort je Leistung** eingeschaltet ist oder Ihr Betrieb keine Plätze bucht. Es steht hinter **Mehr**, dessen Zeile die aktuelle Wahl nennt.
+Wo die Umsatzsteuer auf diese Leistung geschuldet wird. **Mit den Räumlichkeiten verbunden**, die Voreinstellung eines Betriebs, der Plätze bucht, behält Ihre Umsatzsteuer für jeden Kunden: Ein Arbeitsplatz, ein Büro, ein Raum und alles, was vor Ort genutzt wird, werden dort besteuert, wo das Gebäude liegt. Wählen Sie **Allgemeine Dienstleistung (nicht mit den Räumlichkeiten verbunden)** nur für das, was nicht an das Gebäude gebunden ist, etwa Postbearbeitung oder ein virtuelles Büro: Für ein Unternehmen in einem anderen EU-Land fällt diese Position dann unter die Steuerschuldnerschaft des Empfängers, für ein Unternehmen außerhalb der EU ist sie nicht steuerbar; ein Verbraucher zahlt weiterhin Ihre Umsatzsteuer. Jede erfasste Leistung behält die Wahl, die bei ihrer Erfassung galt. Ein Betrieb, der keine Plätze bucht, beginnt eine neue Leistung dagegen als allgemeine Dienstleistung, eine Voreinstellung, die Sie bestätigen: Jede Wahl in der Liste sagt, wie sie besteuert wird. Eine bestehende Leistung behält ihre Klasse, wenn Sie die Platzbuchung ein- oder ausschalten. Das Feld erscheint, wenn Sie Umsatzsteuer berechnen und die Funktion **Leistungsort je Leistung** eingeschaltet ist oder Ihr Betrieb keine Plätze bucht.
 
 <!-- anchor: user.money.services.active -->
 #### Aktiv
@@ -7289,7 +7294,7 @@ Beim Bearbeiten einer Leistung entscheidet der Schalter **Aktiv**, ob sie noch v
 <!-- anchor: user.money.services.session -->
 #### Als Sitzung angeboten
 
-Mit eingeschalteter Funktion **Kurse und Termine** sagt **Angeboten als**, ob die Leistung **Ein Kurs**, **Ein Termin** oder **Eine Kursreihe** ist, oder **Keine Sitzung**. Die Art des Unternehmens bestimmt, was zuerst steht: ein **Studio** nennt zuerst **Ein Kurs**, eine **Praxis** oder ein **Salon** **Ein Termin**. Eine Sitzung hat eine Dauer, und die **Übliche Teilnehmerzahl** liegt zwischen 1 und 1000. **Stufe**, **Raumart** und **Online gegeben** sind freiwillig. Eine Angebotsform, die diese Version nicht kennt, erscheint als **Anders angeboten** und bleibt, wie sie ist. Eine neue Leistung beginnt mit dieser Form; wählen Sie in der Liste eine andere. **Stufe** und **Raumart** wählen Sie aus den verwendeten, mit **Neue Stufe** und **Neue Raumart** am Ende der Liste; **Jeder Raum** verlangt keine Raumart. Hat kein benutzter Raum die Raumart, sagt es die Leistung in der Liste und im Formular, mit **Raumart wählen**: Ein Termin kann dann nicht gebucht werden, ein Kurs lässt sich weiterhin ohne Raum planen.
+Mit eingeschalteter Funktion **Kurse und Termine** sagt **Angeboten als**, ob die Leistung **Ein Kurs**, **Ein Termin** oder **Eine Kursreihe** ist, oder **Keine Sitzung**. Die Art des Unternehmens bestimmt, was zuerst steht: ein **Studio** nennt zuerst **Ein Kurs**, eine **Praxis** oder ein **Salon** **Ein Termin**. Eine Sitzung hat eine Dauer, und die **Übliche Teilnehmerzahl** liegt zwischen 1 und 1000. **Stufe**, **Raumart** und **Online gegeben** sind freiwillig. Eine Angebotsform, die diese Version nicht kennt, erscheint als **Anders angeboten** und bleibt, wie sie ist.
 
 Ein Kurs des Stundenplans kostet, was seine Leistung kostet, inklusive MwSt.: Eine Karte, eine Mitgliedschaft oder eine Probestunde bezahlt den Platz. Ein neuer Preis gilt für die kommenden Kurse, die niemand gebucht hat; ein gebuchter Kurs behält den Preis, zu dem er gebucht wurde. Ein Kurs zu 0 ist kostenlos, und eine Sitzung einer Kursreihe hat keinen eigenen Preis. Wer bucht, liest diesen Preis neben dem Kurs, mit seinem MwSt.-Satz, oder dass die eigene Karte ihn abdeckt. Die noch unbezahlten Plätze stehen unter **Was auf Sie wartet** für alle, die die Abrechnung verwalten.
 
@@ -7502,7 +7507,7 @@ Sie möchten, dass Ihre Rechnungen Sie richtig benennen: wer Sie sind, wie Sie e
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) und tippen Sie auf **Rechtliche Identität & E-Rechnung**, oder gehen Sie direkt zu [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) und tippen Sie auf **Rechtliche Identität & E-Rechnung**, oder gehen Sie direkt zu [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Arbeiten Sie von oben nach unten: zuerst das Steuerregime, dann die Kennungen, die Adresse und die **Rechnungsangaben**.
 3. Tippen Sie auf **Speichern**: Die Schaltfläche bleibt unter der Seite sichtbar und wird angeboten, sobald sich etwas geändert hat. In einem breiten Fenster steht der Name jedes Abschnitts neben seinen Feldern.
 

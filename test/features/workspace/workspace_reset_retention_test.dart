@@ -34,7 +34,7 @@ Future<void> _reset(
   WidgetTester tester,
   FakeWorkspaceRepository repository,
 ) async {
-  await pumpWorkspaceSettings(tester, repository: repository);
+  await pumpWorkspaceSettings(tester, section: 'danger', repository: repository);
   final resetTile = find.byKey(const Key('workspaceSettingsReset'));
   await tester.ensureVisible(resetTile);
   await tester.tap(resetTile);

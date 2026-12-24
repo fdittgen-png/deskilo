@@ -52,7 +52,7 @@ import 'demo_space_routing.dart' show kDemoInstallationId;
 import 'routing/demo_routing_features.dart' show goodsOnDeliveryProvider;
 import 'routing/demo_space_stock_ports.dart' show demoContributionOf, demoStockSeeded, demoSupplyOf;
 import 'seed/demo_business_link_seed.dart';
-import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks;
+import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks, demoTellWaitingLink;
 import 'seed/demo_party_link_seed.dart' show demoPartyLinks;
 import 'seed/demo_purchase_seed.dart';
 
@@ -73,6 +73,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
   // The rentals stand before the first page is drawn: laid down when a page first asks for them, the occupancy and the
   // calendar would say one figure before that page and another after it.
   demoSpaceRentals(fixture, DemoSpaceKey.home);
+  // so does the request of another business that waits for the owner
+  demoTellWaitingLink(fixture);
   final stores = fixture.stores;
   final DemoSpaces<DemoPurchasing> buying = demoMapSpaces(stores, (s) => s.buying);
   final DemoSpaces<DemoSpaceBooks> figures = demoMapSpaces(stores, (s) => s.figures);

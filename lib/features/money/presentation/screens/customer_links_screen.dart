@@ -6,7 +6,6 @@
 // which customer, the state and the dates, nothing else of the seller. A list
 // that could not be read says so: it is never shown as "nobody asked".
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
@@ -16,6 +15,8 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_privacy.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -28,6 +29,9 @@ import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../widgets/asked_party_links.dart';
 import '../widgets/billing_party_link_texts.dart';
+import '../widgets/business_link_sheet.dart';
+import '../widgets/link_code_dialog.dart';
+import '../widgets/linked_rentals_section.dart';
 import 'money_view_data.dart';
 
 class CustomerLinksScreen extends ConsumerStatefulWidget {
@@ -97,44 +101,12 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
     }
   }
 
+  /// Shows the code just made, the only time it can be read.
   Future<void> _showCode(String text, BillingPartyLinkCode code) {
-    final l10n = context.l10n;
     final until = personalFormatOf(context).dates(DateShape.date).format(code.expiresAt);
     return showAppDialog<void>(
       context: context,
-      builder: (dialog) => AlertDialog(
-        key: const ValueKey('customer-link-code-made'),
-        scrollable: true,
-        title: Text(l10n.businessLinkCodeMadeTitle),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.businessLinkCodeMadeBody(until)),
-            const SizedBox(height: AppSpacing.md),
-            SelectableText(
-              text,
-              key: const ValueKey('customer-link-code-value'),
-              style: Theme.of(dialog).textTheme.headlineSmall,
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            key: const ValueKey('customer-link-code-copy'),
-            onPressed: () async {
-              await Clipboard.setData(ClipboardData(text: text));
-              if (dialog.mounted) AppSnack.success(dialog, l10n.businessLinkCodeCopied);
-            },
-            child: Text(l10n.businessLinkCodeCopy),
-          ),
-          FilledButton(
-            key: const ValueKey('customer-link-code-close'),
-            onPressed: () => Navigator.of(dialog).pop(),
-            child: Text(MaterialLocalizations.of(dialog).closeButtonLabel),
-          ),
-        ],
-      ),
+      builder: (_) => LinkCodeDialog(code: text, until: until),
     );
   }
 
@@ -218,7 +190,7 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
           _codes(context, workspaceId),
           const Divider(),
           _Section(
-            title: l10n.businessLinksAskedTitle,
+            title: l10n.linkedBusinessAskedCustomers,
             intro: l10n.businessLinksAskedIntro,
             child: AsyncReadBody.part(
               value: asked,
@@ -233,6 +205,7 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
           ),
           const Divider(),
           AskedPartyLinks(workspaceId: workspaceId), // #4690 the teachers' and suppliers' links
+          LinkedRentalsSection(workspaceId: workspaceId),
         ],
       ),
     );
@@ -244,22 +217,28 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
     final l10n = context.l10n;
     final commands = ref.read(billingPartyLinkCommandProvider);
     final date = personalFormatOf(context).dates(DateShape.date).format;
-    String line(AskedBillingPartyLink link) => l10n.businessLinkAskedLine(link.seller, link.customer);
-    void decide(AskedBillingPartyLink link, {required bool accept}) =>
-        _run(workspaceId, () => commands.decide(link.id, accept: accept));
+    final filming = ref.watch(recordingPrivacyProvider);
+    String line(AskedBillingPartyLink link) =>
+        l10n.businessLinkAskedLine(filming ? recordingName(link.id, link.seller) : link.seller, link.customer);
     List<RecordAction<AskedBillingPartyLink>> actions(AskedBillingPartyLink link) => [
       if (link.state == BillingPartyLinkState.requested) ...[
         RecordAction(
           id: 'confirm',
           label: l10n.businessLinkConfirm,
           icon: Icons.check_circle_outline,
-          onRun: (link) => decide(link, accept: true),
+          // who asks as a seller may become a supplier here with the same yes
+          onRun: (link) => showBusinessLinkSheet(
+            context,
+            workspaceId: workspaceId,
+            question: (linkId: link.id, business: link.seller, record: OppositeRecord.supplier, match: link.match),
+            decide: (mirror) => commands.decide(link.id, accept: true, mirror: mirror),
+          ),
         ),
         RecordAction(
           id: 'refuse',
           label: l10n.businessLinkRefuse,
           icon: Icons.cancel_outlined,
-          onRun: (link) => decide(link, accept: false),
+          onRun: (link) => _run(workspaceId, () => commands.decide(link.id, accept: false)),
         ),
       ],
       if (link.state == BillingPartyLinkState.confirmed)

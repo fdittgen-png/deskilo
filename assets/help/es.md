@@ -3428,7 +3428,7 @@ Elija **Ver pagos pendientes del proveedor** para consultar sus facturas y los i
 
 Un proveedor que también es uno de sus miembros o clientes facturados (un profesor que le vende esterillas, una empresa a la que factura y que repara sus lámparas) puede vincularse a ellos como la misma persona: en la ficha del proveedor, elija **Vincular a un miembro o cliente** y después el miembro o el cliente; quien lleva el nombre del proveedor aparece primero. La ficha indica entonces **También miembro** o **También cliente facturado**, y la ficha del miembro o del cliente **También proveedor**. El vínculo no mueve dinero: lo que debe al proveedor y lo que la persona le debe siguen siendo dos importes separados. Vincular y desvincular requieren los permisos de compras y clientes facturados; si alguien cambió el vínculo mientras tanto, se le avisa y se muestra como está ahora.
 
-Un proveedor o un profesor con su propia empresa en la aplicación también puede vincularse a esa empresa, con su consentimiento: pida a la empresa un código de vínculo (su administrador lo crea en **Espacio de coworking**, **Códigos de vínculo para proveedores**) y, en la ficha del proveedor o en la del profesor, escríbalo en **Su propia empresa** y elija **Solicitar a la empresa**. Un administrador de esa empresa confirma o rechaza en **Vínculos de cliente solicitados a esta empresa**, en **Profesores y proveedores**; una vez confirmado, la ficha indica **Vinculado a** y el nombre de la empresa. El vínculo dice quién es el proveedor o el profesor y no concede nada a ninguna de las partes; cualquiera lo termina con **Terminar el vínculo**. Preguntar requiere el permiso de gestionar compras para un proveedor, y el de gestionar servicios para un profesor.
+Un proveedor o un profesor con su propia empresa en DesKilo también puede vincularse a esa empresa, con su consentimiento. Su ficha la muestra entonces en **Empresa vinculada**: vea [Trabajar con una empresa vinculada](help:user.money.customers.link).
 
 Una vez confirmado el vínculo de un profesor con su empresa, también puede permitir que esa empresa lea las clases que el profesor impartió para usted, para facturarle: en el vínculo del profesor, active **Compartir las clases impartidas y sus horas con …**. Lee, mes a mes, cada clase impartida (terminada y no cancelada) con su día, horario y servicio, y las horas en total; nada más de su empresa: ni sala, ni participantes, ni precio. Desactívelo para retirarlo. En la empresa del profesor, las clases aparecen en su ficha de cliente facturado, en **Clases impartidas para este cliente**, en cuanto ese cliente esté vinculado a su empresa.
 
@@ -3448,6 +3448,8 @@ Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras
 
 Un cliente también puede ser uno de sus proveedores. Si usted puede gestionar compras y clientes facturados, su ficha pregunta **¿Este cliente es también uno de sus proveedores?**: elija **Vincular a un proveedor** y después el proveedor; un proveedor con el nombre del cliente aparece primero. La ficha indica entonces **También proveedor** y lo que usted debe a ese proveedor, una línea por moneda; nunca se descuenta de lo que el cliente le debe. Elija la línea para abrir el proveedor y vuelva atrás para regresar al cliente. Solo quien puede abrir los proveedores ve algo de esto.
 
+Un cliente que también usa DesKilo puede vincularse a su empresa: vea [Trabajar con una empresa vinculada](help:user.money.customers.link).
+
 ### Acceso por cuenta de un cliente facturado
 
 **Público:** Administrador/a · Propietario
@@ -3460,25 +3462,29 @@ La lista muestra cada invitación como invitada, en lectura, caducada o terminad
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing)
 
-### Vincular un cliente facturado con su empresa
+### Trabajar con una empresa vinculada
 
 **Público:** Administrador/a · Propietario
 
-Cuando un cliente al que factura es una empresa que también usa la aplicación, puede pedirle que confirme que su ficha de cliente es esa empresa. Un vínculo dice a ambas partes quién es quién y no concede nada a ninguna: lo que el cliente lee de sus facturas sigue viniendo del **Acceso por cuenta**.
+Cuando un cliente, un proveedor o un profesor suyo es una empresa que también usa DesKilo, puede vincular ambas. Un vínculo dice quién es quién y no da a ninguna parte derechos en la empresa de la otra: lo que un cliente lee de sus facturas sigue viniendo del **Acceso por cuenta**.
 
 **Pasos**
 
-1. Pida al cliente un código de vínculo. Un administrador de esa empresa abre **Espacio de coworking** y después **Códigos de vínculo para proveedores**, elige **Crear un código** y lo copia con **Copiar el código**. El código solo se muestra entonces; sirve una vez, durante dos semanas.
-2. Abra **Ventas y cobros** y después **Clientes facturados**, abra el cliente y elija **Gestionar** en **Vínculo de empresa**. Necesita el derecho de gestionar los clientes facturados.
-3. Escriba o pegue el código y elija **Solicitar a la empresa**. Cuando la empresa confirma, el cliente muestra **Empresa verificada**.
-4. En la empresa solicitada, el propietario recibe un aviso en su bandeja de entrada. Un administrador abre **Espacio de coworking** y después **Vínculos de cliente solicitados a esta empresa**, lee quién solicita y para qué cliente, y elige **Confirmar** o **Rechazar**.
+1. Pida a la otra empresa un código de vínculo. Su administrador abre **Espacio de coworking**, después **Códigos de vínculo para proveedores**, elige **Crear un código** y lo copia con **Copiar el código**. El código solo se muestra entonces; sirve una vez, durante dos semanas.
+2. En un cliente o proveedor que ya tiene, elija **Gestionar** en **Empresa vinculada**, introduzca el código y elija **Solicitar a la empresa**. Para un profesor, haga lo mismo en su ficha.
+3. Si aún no lo tiene, empiece un cliente o proveedor nuevo, introduzca el código en **¿Está en DesKilo? Introduzca su código** y elija **Solicitar el vínculo**. La ficha se crea solo con el nombre; los demás datos llegan con la confirmación.
+4. La otra empresa recibe el aviso en su bandeja de entrada. Su administrador abre **Espacio de coworking**, después **Empresas vinculadas**, y elige **Confirmar** o **Rechazar**. Al confirmar se le pregunta si le añade a usted a sus proveedores o clientes: una ficha nueva, una que ya tiene o **No añadirla**. Una sola respuesta vincula entonces ambos sentidos.
+5. Usted recibe la respuesta. La ficha dice después con qué empresa está vinculada y desde cuándo.
 
 **Conviene saber**
 
-- Un código mal escrito, usado, caducado o revocado, y un código de su propia empresa, se rechazan con las mismas palabras: un código nunca dice si existió. Los espacios, los guiones y las mayúsculas o minúsculas no importan.
-- La empresa que creó un código ve sus códigos en la misma pantalla, con el día en que cada uno deja de servir, y revoca el que ya no quiere que se use con **Revocar**.
-- Elegir de nuevo **Solicitar a la empresa** tras una respuesta perdida solicita una sola vez. Tras un rechazo puede volver a solicitar: es una nueva solicitud.
-- Cualquiera de las partes termina un vínculo con **Terminar el vínculo**. No se borra nada: la solicitud y su respuesta quedan registradas.
+- **Sus datos.** Si la ficha dice algo distinto de lo que la empresa declara sobre sí misma, muestra **Sus propios datos son diferentes**, con ambos datos uno al lado del otro. **Usar los de la empresa** los guarda en su ficha; nada cambia por sí solo. Una factura ya emitida conserva lo que decía. Los datos bancarios nunca llegan por un vínculo: tómelos de la factura. Una ficha nueva creada al confirmar un vínculo tiene sus datos enseguida si lo pidió el administrador de la otra empresa; si no, tiene solo el nombre hasta que ese administrador esté de acuerdo.
+- **Escribir.** **Escribir** en la ficha envía un mensaje a la persona que aceptó el vínculo. También está en el menú de una factura, un pedido o una factura de proveedor; el mensaje empieza entonces con el número del documento.
+- **Negocios con este cliente.** La ficha de un cliente muestra **Debe** (lo pendiente, antes de los pagos aún sin asignar), **Pedidos abiertos** (borradores y confirmados) y **Nuevo**, que empieza un presupuesto, un pedido o una factura para ese cliente.
+- **Lo que alquila.** Si una empresa le tiene como cliente vinculado, **Empresas vinculadas** muestra en **Lo que alquila a empresas vinculadas** cada lugar, el horario y lo cobrado. Para leerlo necesita el permiso de gestionar compras.
+- Solicitar requiere el permiso de gestionar clientes facturados para un cliente, compras para un proveedor y servicios para un profesor.
+- Un código mal escrito, usado, caducado o revocado se rechaza con las mismas palabras. Repetir la solicitud tras una respuesta perdida pregunta una sola vez; después de un rechazo, use un código nuevo.
+- Cualquiera de las partes termina el vínculo con **Terminar el vínculo**. Entonces dejan de estar disponibles sus datos, los mensajes desde la ficha y la lista de lo alquilado. Sus fichas y documentos se conservan.
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Acceso por cuenta de un cliente facturado](help:user.money.customers.access)
 
@@ -4888,7 +4894,7 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 **Pasos**
 
-1. Abra [Espacio](app:/workspace-settings).
+1. Abra [Espacio](app:/workspace-settings?section=business), sección **Negocio**.
 2. Toque **¿Qué tipo de negocio es?**, elija un tipo y, si el negocio es varias cosas, marque otros tipos debajo (opcional).
 3. Lea las listas **Se activa** y **Se desactiva**, desmarque lo que no quiera y pulse **Usar esto**.
 
@@ -4911,14 +4917,14 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 **Público:** Propietario · Administrador/a con el permiso
 
-Usted quiere que el espacio sepa dónde está establecido. **Espacio** se abre en **Datos generales**.
+Usted quiere que el espacio sepa dónde está establecido. **Espacio** muestra la lista de sus secciones: en un ordenador, la lista queda junto a la sección que está leyendo; en un teléfono, primero viene la lista y una sección se abre en su lugar.
 
 ![](assets/help/images/user-workspace-settings--country.es.b8fa17aa9.jpg)
 
 **Pasos**
 
-1. Abra [Espacio](app:/workspace-settings).
-2. En **Datos generales**, elija el **País**.
+1. Abra [Espacio](app:/workspace-settings?section=general), sección **Datos generales**.
+2. Elija el **País**.
 3. Toque **Guardar** al pie.
 
 **Conviene saber**
@@ -4939,7 +4945,7 @@ Usted quiere que los precios y los días se cuenten como los cuenta su espacio.
 
 **Pasos**
 
-1. En [Espacio](app:/workspace-settings), bajo **Datos generales**, elija la **Moneda**.
+1. En [Espacio](app:/workspace-settings?section=general), bajo **Datos generales**, elija la **Moneda**.
 2. Busque la **Zona horaria** y elíjala.
 3. Toque **Guardar**.
 
@@ -4960,7 +4966,7 @@ Usted quiere que las invitaciones y los documentos hablen el idioma de su comuni
 
 **Pasos**
 
-1. En [Espacio](app:/workspace-settings), bajo **Datos generales**, abra **Idioma del espacio**.
+1. En [Espacio](app:/workspace-settings?section=general), bajo **Datos generales**, abra **Idioma del espacio**.
 2. Elija un idioma, o **Idioma de la app del remitente**.
 3. Toque **Guardar**.
 
@@ -4981,7 +4987,7 @@ Usted quiere que sus facturas y cartas se impriman en el papel que usa su país.
 
 **Pasos**
 
-1. En [Espacio](app:/workspace-settings), bajo **Datos generales**, abra **Papel de los documentos**.
+1. En [Espacio](app:/workspace-settings?section=general), bajo **Datos generales**, abra **Papel de los documentos**.
 2. Mantenga el papel habitual de su país, o elija otro que este permita.
 3. Toque **Guardar**.
 
@@ -5004,7 +5010,7 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 
 **Pasos**
 
-1. En [Espacio](app:/workspace-settings), abra **Datos maestros**, o elija **Datos maestros** en **Configurar el espacio** del menú.
+1. En [Espacio](app:/workspace-settings?section=appearance), abra **Datos maestros**, o elija **Datos maestros** en **Configurar el espacio** del menú.
 2. Escriba en **Buscar** para dejar solo las tarjetas cuyo nombre coincide.
 3. Pulse una tarjeta y edite sus registros en la pantalla que abre.
 
@@ -5056,7 +5062,7 @@ Lleva las salas donde se dan sus sesiones: su tipo y cuántas personas caben en 
 
 - La tarjeta aparece cuando la función **Clases y citas** está activa y puede gestionar los servicios.
 - Dos salas en uso nunca comparten nombre. Una sala nunca se borra: retírela y recupérela desde la lista de retiradas.
-- El **Tipo de sala** se compara con el tipo de sala que pide un servicio; déjelo vacío para cualquiera. Elija uno de la lista o cree otro con **Nuevo tipo**; dos formas de escribir la misma palabra son un solo tipo.
+- El **Tipo de sala** se compara con el tipo de sala que pide un servicio; déjelo vacío para cualquiera.
 
 **Véase también:** [Profesionales](help:user.sessions.practitioners)
 
@@ -5077,8 +5083,7 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 - Solo se pueden elegir servicios ofrecidos como sesión: si no hay ninguno, la ficha lo dice.
 - La página pública muestra a un profesional solo cuando él mismo lo ha aceptado; cambiar el nombre o las líneas lo vuelve a pedir.
 - Un profesional nunca se borra: retírelo y recupérelo desde la lista de retirados.
-- **Cuenta** vincula a la persona con su membresía: ábrala, toque **Cambiar** y elija un miembro activo que todavía no sea profesional. Encuentra entonces las clases que da entre las suyas y recibe un aviso; **Retirar el vínculo** lo termina, y las liquidaciones confirmadas para ella siguen siendo suyas. Se escribe al momento, no con **Guardar**, y pide el derecho de gestionar los servicios y el derecho de gestionar los miembros.
-- Un profesor con su propia empresa en la aplicación puede vincularse a ella, con su consentimiento: abra el profesor y use **Su propia empresa** (para el código, vea [Vincular un cliente facturado a su empresa](help:user.money.customers.link)).
+- Un profesor con su propia empresa en la aplicación puede vincularse a ella, con su consentimiento: abra el profesor y use **Empresa vinculada** (para el código, vea [Trabajar con una empresa vinculada](help:user.money.customers.link)).
 
 #### Horario y excepciones
 
@@ -5374,7 +5379,7 @@ Cuando el negocio ofrece citas (un masaje, una clase particular), usted reserva 
 - Su cita aparece después en **Clases** como una clase de una persona. Mientras dura la cancelación gratuita, **Mover** a su lado abre las horas libres del mismo servicio: elija una y toque **Mover al**. Un anticipo, pagado o aún retenido, y el precio siguen a la cita, y la hora anterior queda libre.
 - **Cancelar** libera la hora. Cancelada a tiempo, un anticipo pagado se devuelve con una factura rectificativa; uno sin pagar se anula con una rectificativa, como al terminar su retención. Cancelada después de la cancelación gratuita, o si no acude, las reglas del servicio pueden retener el anticipo: el negocio lo trata como su titular eligió.
 - Cuando la cita ha tenido lugar, se le factura el resto del precio (el precio menos el anticipo), citando la factura de anticipo; ambas suman el precio.
-- Para el negocio: en **Valores de los ajustes**, debajo de los ajustes de las citas y mientras se pida un anticipo (el negocio o uno de sus servicios), **Anticipos retenidos en una cancelación tardía** fija cómo se trata un anticipo retenido: retenido tal como se facturó, anulado con una rectificativa y una indemnización por cancelación no sujeta al IVA, o devuelto con una rectificativa. El tratamiento sugerido para su país viene preseleccionado; confírmelo con su asesor contable y toque **Confirmar esta elección**. Mientras no lo haga, todo anticipo se devuelve. El historial de ajustes guarda quién eligió y cuándo. Una rectificativa se liquida con la persona como cualquier otra (reembolsada o compensada con una factura); nada se reembolsa automáticamente.
+- Para el negocio: en la página **Servicios**, **Anticipos retenidos en una cancelación tardía** fija cómo se trata un anticipo retenido: retenido tal como se facturó, anulado con una rectificativa y una indemnización por cancelación no sujeta al IVA, o devuelto con una rectificativa. El tratamiento sugerido para su país viene preseleccionado; confírmelo con su asesor contable y toque **Confirmar esta elección**. Mientras no lo haga, todo anticipo se devuelve. El historial de ajustes guarda quién eligió y cuándo. Una rectificativa se liquida con la persona como cualquier otra (reembolsada o compensada con una factura); nada se reembolsa automáticamente.
 - En **Yo**, una cita aparece como tal, junto a sus clases y sus plazas. Un asistente que haya conectado puede pedir una cita por usted, con las mismas reglas.
 
 ### Llevar el expediente de un cliente
@@ -5798,7 +5803,7 @@ Su negocio tiene sedes en el extranjero, en otro país o en otra moneda. Cada un
 
 **Pasos**
 
-1. En [Espacio](app:/workspace-settings), abra **Organización**.
+1. En [Espacio](app:/workspace-settings?section=business), en **Negocio**, abra **Organización**.
 2. Si el negocio aún no está en ninguna organización, toque **Hacer de este negocio la sede de una organización** y dele un nombre.
 3. Toque **Añadir uno de mis negocios** para hacer de otro negocio del que es propietario una casa de la organización.
 4. Toque **Sacar de la organización** junto a una casa para que vuelva a ser un negocio independiente.
@@ -5851,7 +5856,7 @@ Usted quiere su dirección postal en el papel que envía el espacio.
 
 **Pasos**
 
-1. En [Espacio](app:/workspace-settings), bajo **Datos generales**, rellene **Dirección del espacio**.
+1. En [Espacio](app:/workspace-settings?section=general), bajo **Datos generales**, rellene **Dirección del espacio**.
 2. Toque **Guardar**.
 
 **Conviene saber**
@@ -5871,7 +5876,7 @@ Usted quiere que los miembros encuentren el grupo de WhatsApp de su comunidad.
 
 **Pasos**
 
-1. En [Espacio](app:/workspace-settings), abra **Comunidad e invitaciones**.
+1. En [Espacio](app:/workspace-settings?section=community), abra **Comunidad e invitaciones**.
 2. Pegue el enlace de invitación del grupo en **Enlace del grupo de WhatsApp**.
 3. Toque **Guardar**.
 
@@ -5892,7 +5897,7 @@ Usted quiere que las invitaciones suenen como usted, en cada idioma que use.
 
 **Pasos**
 
-1. En [Espacio](app:/workspace-settings), abra **Comunidad e invitaciones**.
+1. En [Espacio](app:/workspace-settings?section=community), abra **Comunidad e invitaciones**.
 2. En **Idioma del mensaje**, elija el idioma del texto que está editando.
 3. Escriba el texto. Toque una etiqueta como {firstName} o {inviteLink} para insertarla donde está el cursor.
 4. Toque **Guardar**.
@@ -5915,7 +5920,7 @@ Usted quiere que todos los que se unan empiecen con la misma suscripción y la m
 
 **Pasos**
 
-1. En [Espacio](app:/workspace-settings), abra **Nuevos miembros**.
+1. En [Espacio](app:/workspace-settings?section=membership), abra **Nuevos miembros**.
 2. Fije el porcentaje de **Suscripción** con los botones de menos y más.
 3. Elija **Bloqueado al agotarse**, **Pago por uso** o **Debe comprar un paquete**.
 4. Toque **Guardar**.
@@ -5960,7 +5965,7 @@ Usted quiere que la app use sus palabras: otro nombre para un asiento, para un e
 
 **Pasos**
 
-1. En [Espacio](app:/workspace-settings), abra **Apariencia y textos** y toque **Vocabulario**.
+1. En [Espacio](app:/workspace-settings?section=appearance), abra **Apariencia y textos** y toque **Vocabulario**.
 2. Encuentre una palabra con **Buscar una palabra**, o toque **Solo modificados** para ver lo que ha renombrado.
 3. Toque el lápiz que hay a su lado y escriba su palabra, para cada idioma.
 
@@ -5983,7 +5988,7 @@ Usted quiere que la app vista su color. Elija uno y la app deriva de él sus tem
 
 **Pasos**
 
-1. En [Espacio](app:/workspace-settings), abra **Apariencia y textos** y toque **Colores**. La fila está ahí mientras **Colores del espacio** esté activada en las funciones.
+1. En [Espacio](app:/workspace-settings?section=appearance), abra **Apariencia y textos** y toque **Colores**. La fila está ahí mientras **Colores del espacio** esté activada en las funciones.
 2. Toque uno de los colores, o escriba un código como #0F766E en **Color**.
 3. Compruebe **Cómo se ve**, en **Claro** y **Oscuro**.
 4. Toque **Guardar**. **Colores del producto** quita los suyos.
@@ -6048,7 +6053,7 @@ Usted dibujó el plano sobre una fotografía y quiere que la sala se transparent
 
 **Pasos**
 
-1. En [Espacio](app:/workspace-settings), abra **Apariencia y textos**.
+1. En [Espacio](app:/workspace-settings?section=appearance), abra **Apariencia y textos**.
 2. Arrastre el control deslizante de **Transparencia de mesas**. El valor se muestra como *Opacidad*.
 3. Toque **Guardar**.
 
@@ -6071,7 +6076,7 @@ Seleccione **Equipamiento** y **Accesibilidad** solo para datos que pueda confir
 
 **Pasos**
 
-1. Abra [Página pública del espacio](app:/settings/public-page), o tóquela en la parte superior de **Espacio**.
+1. Abra [Página pública del espacio](app:/settings/public-page), o tóquela en **Espacio**, en **Negocio**.
 2. Active **Visible en el directorio público**.
 3. Elija el tipo de anfitrión y complete **Descripción**, **Dirección pública**, **Correo público**, **Teléfono público** y **Sitio web**.
 4. Toque **Guardar y ver la vista externa**.
@@ -6321,7 +6326,7 @@ Usted quiere un archivo con el plano y los ajustes, para guardarlo como copia de
 
 **Pasos**
 
-1. Abra [Espacio](app:/workspace-settings) y vaya a **Plantillas y datos**.
+1. Abra [Espacio](app:/workspace-settings?section=tools) y vaya a **Plantillas y datos**.
 2. Toque **Exportar el espacio (XML)**.
 
 **Conviene saber**
@@ -6340,7 +6345,7 @@ Usted quiere aplicar a un espacio un archivo exportado.
 
 **Pasos**
 
-1. En [Espacio](app:/workspace-settings), bajo **Plantillas y datos**, toque **Importar el espacio (XML)**.
+1. En [Espacio](app:/workspace-settings?section=tools), bajo **Plantillas y datos**, toque **Importar el espacio (XML)**.
 2. Elija el archivo y lea la vista previa: plantas, oficinas, mesas, asientos y configuración.
 3. Toque **Sustituir e importar**.
 
@@ -6886,7 +6891,7 @@ Quiere elegir cuándo salen las dos facturas automáticas: la suscripción antes
 
 **Pasos**
 
-1. Abra [Espacio de coworking](app:/workspace-settings) y el grupo **Pagos y facturación**.
+1. Abra [Espacio de coworking](app:/workspace-settings?section=payments) y el grupo **Pagos y facturación**.
 2. Pulse **Calendario de facturación**.
 3. Bajo **Suscripción, por adelantado**, active o desactive **Emitir automáticamente** y elija **Días antes de que empiece el mes**. La línea de debajo le indica la fecha resultante.
 4. Bajo **El mes recién terminado**, active o desactive **Emitir automáticamente**. Active **También cuando no hay nada que pagar** para enviar un documento a cero.
@@ -6934,7 +6939,7 @@ El precio de una unidad, bruto: el miembro paga exactamente esto, y el IVA forma
 
 #### Lugar de prestación de un servicio
 
-Dónde se debe el IVA de este servicio. **Vinculado a los locales**, el valor por defecto de un negocio que reserva espacios, mantiene su IVA para cualquier cliente: un puesto, una oficina, una sala y lo que se usa en el lugar tributan donde se encuentra el inmueble. Elija **Servicio general (no vinculado a los locales)** solo para lo que no está ligado al edificio, como la gestión del correo o una oficina virtual: para una empresa de otro país de la UE esa línea aplica entonces la inversión del sujeto pasivo, y para una empresa fuera de la UE queda fuera del ámbito; un consumidor sigue pagando su IVA. Cada cargo registrado conserva la elección vigente en ese momento. Un negocio que no reserva espacios empieza en cambio un servicio nuevo como servicio general, un valor por defecto que usted confirma: cada opción de la lista dice cómo tributa. Un servicio existente conserva su clase cuando usted activa o desactiva la reserva de espacios. El campo aparece cuando usted cobra IVA y la función **Lugar de prestación por servicio** está activada, o cuando su negocio no reserva espacios. Está detrás de **Más**, cuya línea dice la opción actual.
+Dónde se debe el IVA de este servicio. **Vinculado a los locales**, el valor por defecto de un negocio que reserva espacios, mantiene su IVA para cualquier cliente: un puesto, una oficina, una sala y lo que se usa en el lugar tributan donde se encuentra el inmueble. Elija **Servicio general (no vinculado a los locales)** solo para lo que no está ligado al edificio, como la gestión del correo o una oficina virtual: para una empresa de otro país de la UE esa línea aplica entonces la inversión del sujeto pasivo, y para una empresa fuera de la UE queda fuera del ámbito; un consumidor sigue pagando su IVA. Cada cargo registrado conserva la elección vigente en ese momento. Un negocio que no reserva espacios empieza en cambio un servicio nuevo como servicio general, un valor por defecto que usted confirma: cada opción de la lista dice cómo tributa. Un servicio existente conserva su clase cuando usted activa o desactiva la reserva de espacios. El campo aparece cuando usted cobra IVA y la función **Lugar de prestación por servicio** está activada, o cuando su negocio no reserva espacios.
 
 #### Activo
 
@@ -6942,7 +6947,7 @@ Al editar un servicio, el interruptor **Activo** decide si todavía se puede ven
 
 #### Ofrecido como sesión
 
-Con la función **Clases y citas** activa, **Ofrecido como** indica si el servicio es **Una clase**, **Una cita** o **Un curso**, o **No es una sesión**. El tipo de negocio decide cuál aparece primero: un **Estudio** muestra primero **Una clase**, una **Consulta** o un **Salón** **Una cita**. Una sesión tiene una duración, y la **Capacidad habitual** va de 1 a 1000. **Nivel**, **Tipo de sala** y **Impartido en línea** son opcionales. Una forma de ofrecer que esta versión no conoce aparece como **Ofrecido de otra forma** y se conserva tal cual. Un servicio nuevo empieza con esa forma; elija otra en la lista. **Nivel** y **Tipo de sala** se eligen entre los que ya se usan, con **Nuevo nivel** y **Nuevo tipo** al final de la lista; **Cualquier sala** no pide ninguno. Cuando ninguna sala en uso es de ese tipo, el servicio lo dice, en la lista y en su formulario, con **Elegir un tipo de sala**: una cita no se puede reservar entonces, una clase se puede seguir planificando sin sala.
+Con la función **Clases y citas** activa, **Ofrecido como** indica si el servicio es **Una clase**, **Una cita** o **Un curso**, o **No es una sesión**. El tipo de negocio decide cuál aparece primero: un **Estudio** muestra primero **Una clase**, una **Consulta** o un **Salón** **Una cita**. Una sesión tiene una duración, y la **Capacidad habitual** va de 1 a 1000. **Nivel**, **Tipo de sala** y **Impartido en línea** son opcionales. Una forma de ofrecer que esta versión no conoce aparece como **Ofrecido de otra forma** y se conserva tal cual.
 
 Una clase del horario cuesta lo que cuesta su servicio, IVA incluido: un bono, una membresía o una prueba paga la plaza. Un precio nuevo vale para las clases futuras que nadie ha reservado; una clase reservada conserva el precio al que se reservó. Una clase a 0 es gratuita, y una sesión de un curso no tiene precio propio. Quien reserva lee este precio junto a la clase, con su tipo de IVA, o que su bono la cubre. Las plazas aún sin pagar están en **Lo que le espera** para quien gestiona la facturación.
 
@@ -7139,7 +7144,7 @@ Quiere que sus facturas le nombren correctamente: quién es, cómo está registr
 
 **Pasos**
 
-1. Abra [Espacio de coworking](app:/workspace-settings) y pulse **Identidad legal y facturación electrónica**, o vaya directamente a [Identidad legal y facturación electrónica](app:/legal-identity).
+1. Abra [Espacio de coworking](app:/workspace-settings?section=payments) y pulse **Identidad legal y facturación electrónica**, o vaya directamente a [Identidad legal y facturación electrónica](app:/legal-identity).
 2. Trabaje de arriba abajo: primero el régimen de IVA, después los identificadores, la dirección y las **Menciones de facturación**.
 3. Pulse **Guardar**: el botón sigue visible bajo la página y se ofrece en cuanto algo cambia. En una ventana ancha, el nombre de cada sección está junto a sus campos.
 
@@ -9464,7 +9469,7 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 
 **Pasos**
 
-1. Abra [Espacio](app:/workspace-settings), o dé el primer paso de la guía de configuración.
+1. Abra [Espacio](app:/workspace-settings?section=business), o dé el primer paso de la guía de configuración.
 2. Pulse **¿Qué tipo de negocio es?** y elija un tipo. Si el negocio es varias cosas, marque otros tipos en **También es… (opcional)**.
 3. Lea las dos listas, **Se activa** y **Se desactiva**. Todas las líneas están marcadas: desmarque lo que no quiera. Lo que una línea necesita, o lo que cae con ella, se indica debajo. Una **Tienda** elige aquí también su tipo. Después pulse **Usar esto**.
 
@@ -9759,7 +9764,7 @@ Usted quiere que el espacio sepa dónde vive. Estas cuatro elecciones determinan
 
 **Pasos**
 
-1. Abra [Espacio](app:/workspace-settings) y vaya a **Datos generales**.
+1. Abra [Espacio](app:/workspace-settings?section=general) y vaya a **Datos generales**.
 2. Elija el **País**; la **Moneda** y la **Zona horaria** se proponen solas y puede corregirlas. Para Atelier du Marché: Francia, EUR, Europe/Paris.
 3. Elija el **Idioma del espacio** y toque **Guardar**.
 
@@ -9863,7 +9868,7 @@ Usted quiere una prueba de que el espacio está listo antes de invitar a nadie. 
 
 **Pasos**
 
-1. Abra [Espacio](app:/workspace-settings): la tarjeta **Configuración de este espacio** enumera cada área con su estado, y el siguiente paso.
+1. Abra [Espacio](app:/workspace-settings?section=business): la tarjeta **Configuración de este espacio** enumera cada área con su estado, y el siguiente paso.
 2. Abra [Reservar](app:/reserve). Los propietarios y los administradores con el permiso de configuración ven la tarjeta **Primeros pasos en** su espacio. Si falta algo, dice **Antes de que alguien pueda reservar aquí**, con **Terminar la configuración**.
 3. Reserve usted mismo un asiento como prueba y cancélelo después.
 
@@ -10224,7 +10229,7 @@ Usted está a punto de cambiar una función y quiere ver el efecto antes de que 
 
 Una función está retenida cuando usted la eligió pero algo que necesita está desactivado. Su propio interruptor sigue activado, y por eso es fácil pasarlo por alto: la pantalla dice que la función está activada, y la aplicación no la ofrece. La tarjeta indica cuántas funciones están retenidas («… están activadas pero esperan un requisito desactivado») y qué requisito esperan, y se arregla en [Funciones](app:/features) mismo. [Lo que le necesita](help:user.collaborate.attention) muestra lo mismo en una línea por cada requisito desactivado.
 
-Otras cosas que una función puede esperar no están en esta pantalla. Una función puede estar activada y plenamente permitida mientras faltan sus datos: su identidad legal, una sede, un proveedor de pago. Esos aparecen en **Configuración de este espacio**, en lo alto de los ajustes del espacio: la identidad legal, con **Facturas** activada, como **La identidad legal y la dirección del espacio**, y lo demás en **Datos que necesitan sus funciones (identidad, banco, plataformas)**.
+Otras cosas que una función puede esperar no están en esta pantalla. Una función puede estar activada y plenamente permitida mientras faltan sus datos: su identidad legal, una sede, un proveedor de pago. Esos aparecen en **Configuración de este espacio**, en los ajustes del espacio, en **Negocio**: la identidad legal, con **Facturas** activada, como **La identidad legal y la dirección del espacio**, y lo demás en **Datos que necesitan sus funciones (identidad, banco, plataformas)**.
 
 **Conviene saber**
 
@@ -10581,7 +10586,7 @@ Usted quiere una invitación que suene a su espacio, en el idioma de quien la re
 
 **Pasos**
 
-1. Abra [Espacio](app:/workspace-settings) y vaya a **Comunidad e invitaciones**.
+1. Abra [Espacio](app:/workspace-settings?section=community) y vaya a **Comunidad e invitaciones**.
 2. En **Idioma del mensaje**, elija el idioma para el que escribe. La fila se abre en el idioma de su espacio.
 3. Escriba el texto. Toque una etiqueta para insertarla donde está el cursor. El límite es de 2000 caracteres.
 4. Repita para cada idioma que usen sus miembros y toque **Guardar**.
@@ -10721,7 +10726,7 @@ Usted quiere estar seguro de que toda solicitud para la que crea una regla puede
 
 1. Abra [Reglas de validación](app:/validation) y lea cada tarjeta personalizada: «Todos los admins — 2 cualesquiera» significa dos personas.
 2. Abra [Miembros y planes](app:/members). Cuente los propietarios y administradores activos. Las personas en pausa o que han salido no cuentan.
-3. Abra **Configuración de este espacio** en [Espacio](app:/workspace-settings). El área **Roles y quién valida las solicitudes** dice «Una regla pide más validadores de los que tiene este espacio» cuando cuenta pocos. El área pasa entonces a ser obligatoria, sea cual sea el tipo de solicitud, y [Lo que le necesita](help:user.collaborate.attention) la muestra.
+3. Abra **Configuración de este espacio** en [Espacio](app:/workspace-settings?section=business). El área **Roles y quién valida las solicitudes** dice «Una regla pide más validadores de los que tiene este espacio» cuando cuenta pocos. El área pasa entonces a ser obligatoria, sea cual sea el tipo de solicitud, y [Lo que le necesita](help:user.collaborate.attention) la muestra.
 4. Abra [Eventos](app:/events). **Por decidir** muestra lo que está esperando, y una fila muestra «1/2 validaciones».
 
 **Conviene saber**
@@ -11562,14 +11567,14 @@ Quiere saber cuáles de sus errores señalará la aplicación y dónde lo hará,
 |---|---|---|
 | Una función que necesita otra | Una función no puede funcionar sin la que necesita. Activar una función activa la función de la que depende y nombra lo que se ha activado. Desactivar la función de la que otras dependen retiene las dependientes y conserva su propia elección. | **Funciones**: el flujo de activación con su vista previa, **Requiere…** y *Esperando la función de arriba* |
 | Un proceso retenido | Una función que está activada pero espera algo que está desactivado. | **Funciones**, vista **Procesos**: el estado **Requiere atención** y su filtro |
-| La lista de preparación | Una línea por ámbito del espacio, con su estado, quién actúa y dónde se configura. Ámbitos: **Días de apertura, zona horaria y moneda**, **Puestos reservables en el plano**, **Planes de membresía y tarifas**, **Invitar a los primeros miembros**, **Cómo pagan los miembros**, **Roles y quién valida las solicitudes**, **Exportación y recuperación**, **Lo que pueden hacer los miembros**, **Datos que necesitan sus funciones (identidad, banco, plataformas)**, **Una primera reserva** y, cuando proceda, **La identidad legal y la dirección del espacio** (solo con **Facturas** activada), **Servidor y versión de la base de datos** y **Acceso de asistentes (opcional)** (este último solo con la interfaz MCP activada). | **Configuración de este espacio**, en la parte superior de [Espacio](app:/workspace-settings) |
+| La lista de preparación | Una línea por ámbito del espacio, con su estado, quién actúa y dónde se configura. Ámbitos: **Días de apertura, zona horaria y moneda**, **Puestos reservables en el plano**, **Planes de membresía y tarifas**, **Invitar a los primeros miembros**, **Cómo pagan los miembros**, **Roles y quién valida las solicitudes**, **Exportación y recuperación**, **Lo que pueden hacer los miembros**, **Datos que necesitan sus funciones (identidad, banco, plataformas)**, **Una primera reserva** y, cuando proceda, **La identidad legal y la dirección del espacio** (solo con **Facturas** activada), **Servidor y versión de la base de datos** y **Acceso de asistentes (opcional)** (este último solo con la interfaz MCP activada). | **Configuración de este espacio**, en la parte superior de [Espacio](app:/workspace-settings?section=business) |
 | La línea que impide una primera reserva | Los ámbitos que la lista marca como **Necesario para una primera reserva**: una zona horaria, una moneda, un día laborable abierto, un puesto, miembros que tengan **Reservar y usar las reservas** (un espacio nuevo no les concede nada) y, cuando una regla de validación de cualquier tipo pide más validadores de los que existen, esos validadores. Lo demás es opcional y se puede dejar a un lado con **Más adelante**. | *Antes de que nadie pueda reservar aquí*, en la tarjeta Primeros pasos de [Reservar](app:/reserve) |
 | La línea que impide una primera factura | Con **Facturas** activada, la identidad legal y la dirección del espacio. Sin ellas no se puede emitir ninguna factura, así que el ámbito no se puede dejar a un lado. | **Configuración de este espacio**: el ámbito **La identidad legal y la dirección del espacio**, marcado como **Necesario antes de facturar**; mientras es el paso siguiente, el titular de la tarjeta dice «Antes de facturar: …» |
 | Lo que sus funciones aún necesitan en local | Datos bancarios, un proveedor de pagos en línea, una cuenta de facturación electrónica, un sitio. La identidad legal no figura aquí: con **Facturas** activada es un ámbito propio (arriba). | La misma tarjeta, ámbito **Datos que necesitan sus funciones (identidad, banco, plataformas)**, con **Configurar** y **Recomendado** |
 | La protección de la factura | Una factura se rechaza hasta que está completa: la dirección del espacio, su número de IVA, un país para el que la aplicación emite facturas, un fundamento legal para una exención, el nombre, la dirección y el número de IVA del miembro cuando se aplica la inversión del sujeto pasivo, un tipo de IVA en vigor, una explicación para cada línea facturada al 0 %. Las facturas transfronterizas, con inversión del sujeto pasivo, de exportación o exentas se rechazan: emítalas fuera de la aplicación. | **Complete estos datos antes de emitir**, con los elementos que faltan |
 | La protección del pago en línea | Con **Pagos en línea** desactivado, el servidor rechaza un pago en línea nuevo. Uno ya abierto aún se liquida. | Las pantallas de pago (la fila de la función no lleva ninguna nota al respecto) |
 | La protección de la validación | **Validaciones requeridas** por encima de las personas disponibles, para cualquier tipo de solicitud. | **No hay suficientes validadores elegibles.** en el editor de reglas; «Una regla pide más validadores de los que tiene este espacio» en la lista de preparación, donde **Roles y quién valida las solicitudes** pasa entonces a ser obligatorio |
-| El bloqueo de la moneda y el país | En cuanto el espacio ha emitido un documento o registrado dinero, el servidor rechaza cualquier cambio de **Moneda** o de **País**, desde el formulario de ajustes, una importación o cualquier otro sitio. La zona horaria no queda bloqueada. | «La moneda y el país quedan fijados en cuanto el espacio ha emitido un documento o registrado dinero. No se ha guardado nada.» al guardar [Espacio](app:/workspace-settings) |
+| El bloqueo de la moneda y el país | En cuanto el espacio ha emitido un documento o registrado dinero, el servidor rechaza cualquier cambio de **Moneda** o de **País**, desde el formulario de ajustes, una importación o cualquier otro sitio. La zona horaria no queda bloqueada. | «La moneda y el país quedan fijados en cuanto el espacio ha emitido un documento o registrado dinero. No se ha guardado nada.» al guardar [Espacio](app:/workspace-settings?section=general) |
 | La bandeja del propietario | Lo que queda por configurar: una línea «Por configurar: …» por cada ámbito obligatorio de la lista de preparación que no está listo, y una línea «… funciones activadas esperan «…»» por cada función desactivada que retiene otras. | [Lo que le necesita](help:user.collaborate.attention); un toque abre la pantalla donde se configura, o **Funciones** |
 | La protección de la serie de numeración | Se rechaza un reinicio más frecuente que la fecha impresa en el número. | [Series de numeración](app:/settings/number-sequences), al guardar |
 | El control de madurez | Una función evaluada como **Alfa** o **Beta**. | Una confirmación antes de activarla y una insignia en cada interruptor |
@@ -11622,7 +11627,7 @@ Quiere pruebas, no una sensación, antes de abrir. Treinta y una comprobaciones,
 
 | N.º | Comprobación | Dónde | Qué aspecto tiene lo correcto |
 |---|---|---|---|
-| 1 | País, moneda, zona horaria | [Espacio](app:/workspace-settings), **Datos generales** | Atelier du Marché: Francia, EUR, Europe/Paris, fijados antes del primer documento o pago, tras el cual la moneda y el país quedan bloqueados |
+| 1 | País, moneda, zona horaria | [Espacio](app:/workspace-settings?section=general), **Datos generales** | Atelier du Marché: Francia, EUR, Europe/Paris, fijados antes del primer documento o pago, tras el cual la moneda y el país quedan bloqueados |
 | 2 | Idioma del espacio | La misma pantalla | El idioma en que están escritas sus invitaciones |
 | 3 | Días y horas de apertura | [Disponibilidad](app:/availability) | Los días en que abre están marcados; las horas encajan con el día |
 | 4 | Días de cierre | Disponibilidad, días de cierre | Los festivos y cierres de los próximos meses están introducidos, antes del primer fin de mes |
@@ -11962,7 +11967,7 @@ Las decisiones con las que se encontrará tienen nombre. Esto es lo que signific
 | Reinicio de numeración | Cada cuánto vuelve a empezar el número de factura. No puede ser más frecuente que la fecha impresa en la factura. |
 | Par de entornos | Un lado de prueba y un lado real de un mismo espacio. |
 | Plantilla | Una configuración guardada (plano, reglas, tarifas, roles) que puede aplicar a un espacio nuevo. Nunca incluye la identidad ni los datos de pago. |
-| Preparación | La lista de comprobación al principio de los ajustes del espacio que dice qué falta antes de que la gente pueda reservar, y antes de la primera factura. |
+| Preparación | La lista de comprobación de los ajustes del espacio, en **Negocio**, que dice qué falta antes de que la gente pueda reservar, y antes de la primera factura. |
 | Retenida | Una función que está activada pero espera a otra que está desactivada. |
 | Quiosco | Una pantalla compartida en la puerta donde los miembros registran su entrada y su salida. |
 | Credencial | Una tarjeta o etiqueta que un miembro muestra para registrarse en un quiosco. |
@@ -12003,7 +12008,7 @@ Toda la configuración en una página. *Reversible* indica si puede cambiar de o
 
 | Paso | Dónde en la aplicación | Cuánto dura | ¿Reversible? |
 |---|---|---|---|
-| 1. País, moneda, zona horaria, idioma | [Ajustes del espacio](app:/workspace-settings) | 5 minutos | Sí, hasta el primer documento o pago; después la moneda y el país quedan bloqueados |
+| 1. País, moneda, zona horaria, idioma | [Ajustes del espacio](app:/workspace-settings?section=general) | 5 minutos | Sí, hasta el primer documento o pago; después la moneda y el país quedan bloqueados |
 | 2. Plano | [Editor del espacio](app:/editor) | 30 minutos | Sí, hasta la primera reserva; después se edita un objeto cada vez |
 | 3. Reglas de apertura | Disponibilidad | 10 minutos | Sí |
 | 4. Funciones | [Funciones](app:/features) | 10 minutos | Sí. Desactivar detiene el uso nuevo y no borra nada |

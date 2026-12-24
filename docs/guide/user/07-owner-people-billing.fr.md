@@ -465,7 +465,7 @@ Vous voulez choisir quand partent les deux factures automatiques : l'abonnement 
 
 **Étapes**
 
-1. Ouvrez [Espace de coworking](app:/workspace-settings) et le groupe **Paiements et facturation**.
+1. Ouvrez [Espace de coworking](app:/workspace-settings?section=payments) et le groupe **Paiements et facturation**.
 2. Touchez **Calendrier de facturation**.
 3. Sous **Abonnement, à l’avance**, activez ou désactivez **Émettre automatiquement** et choisissez **Jours avant le début du mois**. La ligne en dessous indique la date obtenue.
 4. Sous **Le mois qui vient de finir**, activez ou désactivez **Émettre automatiquement**. Activez **Même s’il n’y a rien à payer** pour envoyer un document à zéro.

@@ -11,6 +11,7 @@ import 'package:deskilo/core/ui/async_read_body.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/workspace/domain/new_member_defaults.dart';
 import 'package:deskilo/features/workspace/domain/overage_policy.dart';
+import 'package:deskilo/features/workspace/presentation/screens/workspace_settings_screen.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -43,7 +44,33 @@ class _GatedDefaults extends FakeWorkspaceRepository {
 }
 
 
+/// The texts of the settings page from the top, without the list of the sections beside the one shown.
+List<String> _pageTexts(WidgetTester tester) {
+  final list = find.byKey(const ValueKey('workspace-sections'));
+  final edge = list.evaluate().isEmpty ? 0.0 : tester.getRect(list).right;
+  final texts = find.descendant(of: find.byType(WorkspaceSettingsScreen), matching: find.byType(Text));
+  final placed = [
+    for (final e in texts.evaluate())
+      if (tester.getRect(find.byWidget(e.widget)).left >= edge)
+        (tester.getRect(find.byWidget(e.widget)).top, (e.widget as Text).data ?? ''),
+  ]..sort((a, b) => a.$1.compareTo(b.$1));
+  return [for (final p in placed) p.$2];
+}
+
 void main() {
+  for (final width in [390.0, 768.0, 1440.0]) {
+    testWidgets('a chosen section starts at the top of the page at ${width.toInt()}', (tester) async {
+      await pumpWorkspaceSettings(tester, expand: false, size: Size(width, 900));
+      await tapSection(tester, 'workspace-section-payments');
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(_pageTexts(tester).take(2), ['Payments & billing', 'Payment instructions'],
+          reason: 'its title, then its first row');
+      for (final row in const ['business-kind-tile', 'workspace-settings-portal-publication']) {
+        expect(find.byKey(ValueKey(row)), findsNothing, reason: '$row belongs to Business');
+      }
+    });
+  }
+
   testWidgets('Reports opens the document designer and Back keeps its Templates tab', (tester) async {
     await pumpWorkspaceSettings(tester, reports: true);
     await tapSection(tester, 'workspace-section-templates');
@@ -56,15 +83,13 @@ void main() {
     expect(find.byKey(const ValueKey('reports-templates')), findsOneWidget);
   });
 
-  testWidgets('danger heading and shortcut stay red; reports leave configuration', (tester) async {
+  testWidgets('the dangerous section stays red in the list; reports leave configuration', (tester) async {
     await pumpWorkspaceSettings(tester, expand: false);
-    final danger = find.byKey(const ValueKey('workspace-group-danger'));
-    final tile = tester.widget<ExpansionTile>(danger);
-    final error = Theme.of(tester.element(danger)).colorScheme.error;
+    final row = find.byKey(const ValueKey('workspace-section-danger'));
+    final tile = tester.widget<ListTile>(row);
+    final error = Theme.of(tester.element(row)).colorScheme.error;
     expect(tile.textColor, error);
-    expect(tile.collapsedTextColor, error);
-    final shortcut = tester.widget<TextButton>(find.byKey(const ValueKey('workspace-section-danger')));
-    expect(shortcut.style?.foregroundColor?.resolve({}), error);
+    expect(tile.iconColor, error);
     await tapSection(tester, 'workspace-section-tools');
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('workspaceSettingsExportPdf')), findsNothing);
@@ -85,21 +110,19 @@ void main() {
     expect(find.text('Invoice register'), findsOneWidget);
   });
 
-  testWidgets('workspace tasks disclose fields while Save remains visible', (tester) async {
+  testWidgets('a field refused in a section that was left is brought back with it', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final workspace = await pumpWorkspaceSettings(tester, expand: false, size: const Size(320, 1100));
-    expect(find.byKey(const ValueKey('workspace-group-general')), findsOneWidget);
-    expect(find.byKey(const ValueKey('workspace-group-community')), findsOneWidget);
     expect(find.byKey(const Key('workspaceSettingsWhatsappGroup')), findsNothing);
-    expect(find.byKey(const Key('workspaceSettingsSave')), findsOneWidget);
-    expect(tester.getRect(find.byKey(const Key('workspaceSettingsSave'))).bottom, lessThanOrEqualTo(1100));
     await tapSection(tester, 'workspace-section-community');
     await tester.pumpAndSettle();
     final whatsapp = find.byKey(const Key('workspaceSettingsWhatsappGroup'));
     await tester.ensureVisible(whatsapp);
     await tester.pumpAndSettle();
     await tester.enterText(whatsapp, 'https://example.invalid/');
+    await tester.pump();
+    expect(tester.getRect(find.byKey(const Key('workspaceSettingsSave'))).bottom, lessThanOrEqualTo(1100));
     final invitation = find.byKey(const Key('workspaceSettingsInvitationTemplate'));
     await tester.ensureVisible(invitation);
     await tester.pumpAndSettle();
@@ -114,6 +137,7 @@ void main() {
     expect(workspace.settingsSaves, isEmpty);
     expect(tester.widget<TextField>(find.descendant(of: invitation, matching: find.byType(TextField), matchRoot: true)).controller!.text, 'Hello {firstname}');
     await tester.enterText(whatsapp, '');
+    await tester.pump();
     await tester.tap(find.byKey(const Key('workspaceSettingsSave')));
     await tester.pumpAndSettle();
     expect(workspace.settingsSaves, hasLength(1));
@@ -151,7 +175,7 @@ void main() {
   testWidgets(
       'the invitation template rides the same Save and a tag chip inserts '
       'its tag (0049)', (tester) async {
-    final workspace = await pumpWorkspaceSettings(tester);
+    final workspace = await pumpWorkspaceSettings(tester, section: 'community');
     await tester.enterText(
       find.byKey(const Key('workspaceSettingsInvitationTemplate')),
       'Join {workspaceName}: ',
@@ -174,7 +198,7 @@ void main() {
   testWidgets(
       'the language chips page through per-language drafts and every '
       'draft saves under its own key (#486)', (tester) async {
-    final workspace = await pumpWorkspaceSettings(tester);
+    final workspace = await pumpWorkspaceSettings(tester, section: 'community');
     await tester.enterText(
       find.byKey(const Key('workspaceSettingsInvitationTemplate')),
       'Hello {firstName}',
@@ -200,7 +224,7 @@ void main() {
   testWidgets(
       'the two language controls say which is which (#1269)',
       (tester) async {
-    await pumpWorkspaceSettings(tester);
+    await pumpWorkspaceSettings(tester, section: 'community');
     // The report: "Selecting the language (from English to French) and
     // save did not change the language. Closing the form and reopening
     // did display again English." What was selected was the chip row —
@@ -214,6 +238,7 @@ void main() {
 
     // And the workspace language names the thing it is NOT, because
     // that is the setting the reader was actually looking for.
+    await openWorkspaceSettingsGroups(tester);
     expect(find.textContaining('Your own app language is in Settings'),
         findsOneWidget);
   });
@@ -290,7 +315,7 @@ void main() {
   testWidgets(
       '#4647 a mistyped IBAN is refused under its field and nothing is saved; '
       'typed right, it is saved', (tester) async {
-    final workspace = await pumpWorkspaceSettings(tester);
+    final workspace = await pumpWorkspaceSettings(tester, section: 'payments');
     await _openPaymentMethods(tester);
     final iban = find.byKey(const Key('workspaceSettingsIban'));
     final save = find.byKey(const ValueKey('payment-methods-save'));
@@ -322,7 +347,7 @@ void main() {
 
   testWidgets('#4647 an IBAN the server refuses (its country\'s length) shows its problem under the field, '
       'and nothing says it was saved', (tester) async {
-    final workspace = await pumpWorkspaceSettings(tester);
+    final workspace = await pumpWorkspaceSettings(tester, section: 'payments');
     workspace.paymentInstructionsRefusal =
         const PostgrestException(message: 'not an IBAN of its country', code: DkCode.dkp03, details: '{"field": "iban"}');
     await _openPaymentMethods(tester);
@@ -346,7 +371,7 @@ void main() {
     // #4648 -- a French business: its payers use Lydia and Wero, so every field of the blob is offered
     final repository = FakeWorkspaceRepository.withWorkspace();
     repository.workspaces[0] = repository.workspaces[0].copyWith(countryCode: 'FR');
-    final workspace = await pumpWorkspaceSettings(tester, repository: repository);
+    final workspace = await pumpWorkspaceSettings(tester, section: 'payments', repository: repository);
     // The form links there — payments are a screen, not form fields.
     await tester.ensureVisible(
         find.byKey(const Key('workspaceSettingsPaymentMethods')));
@@ -397,11 +422,12 @@ void main() {
   testWidgets(
       'a valid WhatsApp group link rides the same Save through the '
       'repository (#231)', (tester) async {
-    final workspace = await pumpWorkspaceSettings(tester);
+    final workspace = await pumpWorkspaceSettings(tester, section: 'community');
     await tester.enterText(
       find.byKey(const Key('workspaceSettingsWhatsappGroup')),
       'https://chat.whatsapp.com/AbCdEf123456',
     );
+    await tester.pump();
     await tester.tap(find.byKey(const Key('workspaceSettingsSave')));
     await tester.pumpAndSettle();
 
@@ -521,7 +547,7 @@ void main() {
   testWidgets(
       'reset workspace is gated on typing the confirm phrase, then calls the '
       'repository', (tester) async {
-    final workspace = await pumpWorkspaceSettings(tester);
+    final workspace = await pumpWorkspaceSettings(tester, section: 'danger');
 
     // Open the destructive dialog from the Danger zone.
     final resetTile = find.byKey(const Key('workspaceSettingsReset'));
@@ -553,7 +579,7 @@ void main() {
 
   testWidgets('the desk transparency slider saves through the repository',
       (tester) async {
-    final workspace = await pumpWorkspaceSettings(tester);
+    final workspace = await pumpWorkspaceSettings(tester, section: 'appearance');
 
     final slider = find.byKey(const Key('workspaceSettingsDeskOpacity'));
     await tester.ensureVisible(slider);
@@ -585,7 +611,7 @@ void main() {
   });
 
   testWidgets('cancelling the reset dialog does nothing', (tester) async {
-    final workspace = await pumpWorkspaceSettings(tester);
+    final workspace = await pumpWorkspaceSettings(tester, section: 'danger');
     final resetTile = find.byKey(const Key('workspaceSettingsReset'));
     await tester.ensureVisible(resetTile);
     await tester.tap(resetTile);
@@ -621,7 +647,6 @@ void main() {
       final opened = workspace.workspaces.first.system.modifiedAt;
       expect(opened, isNotNull);
       // Seeded from ws-1 (DE / EUR / Europe/Berlin).
-      expect(find.text('Test Space'), findsOneWidget);
       expect(find.textContaining('EUR'), findsOneWidget);
       expect(find.text('Europe/Berlin'), findsOneWidget);
 
@@ -687,9 +712,11 @@ void main() {
     }
 
     Future<void> saveAnUnrelatedField(WidgetTester tester) async {
+      await openWorkspaceSettingsGroups(tester, ids: const ['community']);
       final field = find.byKey(const Key('workspaceSettingsWhatsappGroup'));
       await tester.ensureVisible(field);
       await tester.enterText(field, 'https://chat.whatsapp.com/abc123');
+      await tester.pump();
       await tester.tap(find.byKey(const Key('workspaceSettingsSave')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
@@ -698,6 +725,7 @@ void main() {
     testWidgets('a Save while the defaults read is in flight sends no '
         'defaults at all', (tester) async {
       final workspace = await open(tester);
+      await openWorkspaceSettingsGroups(tester, ids: const ['membership']);
       expect(find.byKey(const ValueKey('new-member-pct-down')), findsNothing,
           reason: 'nothing to change before the value has arrived');
 
@@ -718,6 +746,7 @@ void main() {
       final workspace = await open(tester);
       workspace.gate.completeError(Exception('offline'));
       await tester.pumpAndSettle();
+      await openWorkspaceSettingsGroups(tester, ids: const ['membership']);
       expect(find.byType(ReadFailureBanner), findsOneWidget);
 
       // Saving over a FAILED read sends nothing either.
@@ -725,6 +754,7 @@ void main() {
       expect(workspace.settingsSaves.single.newMemberDefaults, isNull);
       expect(workspace.newMemberDefaults['ws-1'], configured);
 
+      await openWorkspaceSettingsGroups(tester, ids: const ['membership']);
       // Try again: this time the server answers, and the controls appear
       // on the configured value rather than on the product fallback.
       workspace.gate = Completer<NewMemberDefaults>();
@@ -762,7 +792,7 @@ void main() {
           overagePolicy: OveragePolicy.payg,
           configured: true,
         ));
-      await pumpWorkspaceSettings(tester, repository: workspace);
+      await pumpWorkspaceSettings(tester, section: 'membership', repository: workspace);
       final down = find.byKey(const ValueKey('new-member-pct-down'));
       await tester.ensureVisible(down);
       await tester.tap(down);

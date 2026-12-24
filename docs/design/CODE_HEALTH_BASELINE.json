@@ -485,11 +485,11 @@
 
       "lib/features/workspace/presentation/screens/members_screen.dart": 1,
 
-      "lib/features/workspace/presentation/screens/workspace_settings_screen.dart": 1,
-
       "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 1,
 
-      "lib/features/workspace/presentation/widgets/feature_capability_list.dart": 1
+      "lib/features/workspace/presentation/widgets/feature_capability_list.dart": 1,
+
+      "lib/features/workspace/presentation/widgets/workspace_business_rows.dart": 1
     },
     "inlineRoute": {
       "lib/features/money/presentation/screens/vat_declarations_screen.dart": 1,

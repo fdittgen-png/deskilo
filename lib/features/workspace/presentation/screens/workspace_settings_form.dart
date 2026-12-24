@@ -94,8 +94,13 @@ class WorkspaceSettingsForm {
   String _snapshot() =>
       jsonEncode(toSave(countryCode ?? '').toSettings());
 
-  /// Whether the form holds edits that were not saved.
-  bool get isDirty => _saved.isNotEmpty && _snapshot() != _saved;
+  /// Whether what the Save would send differs from what is stored.
+  bool get _differs => _saved.isNotEmpty && _snapshot() != _saved;
+
+  /// Whether the form holds edits that were not saved. A country being typed
+  /// counts from its first letter: the Save settles it or refuses it.
+  bool get isDirty =>
+      _differs || (_saved.isNotEmpty && !holdsAcceptedCountry);
 
   /// The form now matches what is stored: loaded, or just saved.
   void markSaved() {
@@ -109,8 +114,8 @@ class WorkspaceSettingsForm {
   /// The typed fields and the marking, for a listener that must follow
   /// every keystroke and every Save.
   late final Listenable changes = Listenable.merge([
-    currency, timezone, whatsappGroup, workspaceAddress, invitationTemplate,
-    paper, _marks,
+    country, currency, timezone, whatsappGroup, workspaceAddress,
+    invitationTemplate, paper, _marks,
   ]);
 
   /// #1294 / #1563 — the defaults live in billing_rules, read separately;
@@ -118,7 +123,7 @@ class WorkspaceSettingsForm {
   void seedDefaultsOnce(NewMemberDefaults? loaded) {
     if (loaded == null || _seededDefaults) return;
     _seededDefaults = true;
-    final clean = !isDirty;
+    final clean = !_differs;
     newMemberDefaults = loaded;
     if (clean) _saved = _snapshot();
   }

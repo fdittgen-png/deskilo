@@ -38,6 +38,7 @@ void main() {
     await showWorkspaceSettings(tester);
     await revealInSettings(tester, find.text('Workspace'));
     await _tap(tester, find.text('Workspace'));
+    await _tapKey(tester, 'workspace-section-business');
     await _tapKey(tester, 'workspace-settings-organisation');
     await _tapKey(tester, 'organisation-add-house');
     await tester.enterText(

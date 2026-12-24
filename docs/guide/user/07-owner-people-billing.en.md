@@ -465,7 +465,7 @@ You want to choose when the two automatic invoices go out: the subscription befo
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and the **Payments & billing** group.
+1. Open [Workspace](app:/workspace-settings?section=payments) and the **Payments & billing** group.
 2. Tap **Invoice schedule**.
 3. Under **Subscription, in advance**, switch **Issue automatically** on or off and pick **Days before the month starts**. The line below tells you the resulting date.
 4. Under **The month just finished**, switch **Issue automatically** on or off. Switch on **Also when there is nothing to pay** to send a document reading zero.

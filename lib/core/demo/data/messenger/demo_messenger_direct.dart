@@ -26,6 +26,23 @@ class DemoMessengerDirect {
     return conversation;
   }
 
+  /// A message to [person], whom the inbox may not hold yet: the first one opens their conversation under [title].
+  String sendFirst(String person, String title, String body) {
+    final rows = _b.inboxRows;
+    if (!rows.any((r) => r['peer_id'] == person)) {
+      rows.add({
+        'context_kind': 'account',
+        'context_id': person,
+        'title': title,
+        'last_body': body,
+        'last_at': _b.now.toUtc().toIso8601String(),
+        'unread': 0,
+        'peer_id': person,
+      });
+    }
+    return sendAccount(person, body);
+  }
+
   void deleteAccount(String message) {
     _b.guard();
     _b.deleted.add(message);

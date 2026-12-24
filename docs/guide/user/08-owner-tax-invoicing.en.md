@@ -51,7 +51,7 @@ You want your invoices to name you correctly: who you are, how you are registere
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and tap **Legal identity & e-invoicing**, or go straight to [Legal identity & e-invoicing](app:/legal-identity).
+1. Open [Workspace](app:/workspace-settings?section=payments) and tap **Legal identity & e-invoicing**, or go straight to [Legal identity & e-invoicing](app:/legal-identity).
 2. Work from the top: the VAT regime first, then the identifiers, the address and the **Invoice mentions**.
 3. Tap **Save**: it stays in view under the page, and is offered once something changed. On a wide window each section's name stands beside its fields.
 

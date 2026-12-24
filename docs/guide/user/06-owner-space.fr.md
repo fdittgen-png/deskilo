@@ -521,7 +521,7 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings).
+1. Ouvrez [Espace](app:/workspace-settings?section=business), rubrique **Activité**.
 2. Touchez **Quel genre d’activité est-ce ?**, choisissez un genre et, si l’activité est plusieurs choses, cochez d’autres genres en dessous (facultatif).
 3. Lisez les listes **S’active** et **Se désactive**, décochez ce que vous ne voulez pas, puis touchez **Utiliser cela**.
 
@@ -545,14 +545,14 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 **Public:** Propriétaire · Administrateur·rice avec l'autorisation
 
-Vous voulez que l'espace sache où il est établi. **Espace** s'ouvre sur **Informations générales**.
+Vous voulez que l'espace sache où il est établi. **Espace** présente la liste de ses rubriques : sur un ordinateur, la liste reste à côté de la rubrique que vous lisez ; sur un téléphone, la liste vient d'abord et une rubrique s'ouvre à sa place.
 
 <p><img src="images/user-workspace-settings--country.fr.jpg" width="280"></p>
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings).
-2. Sous **Informations générales**, choisissez le **Pays**.
+1. Ouvrez [Espace](app:/workspace-settings?section=general), rubrique **Informations générales**.
+2. Choisissez le **Pays**.
 3. Touchez **Enregistrer** en bas.
 
 **Bon à savoir**
@@ -574,7 +574,7 @@ Vous voulez que les prix et les jours soient comptés comme votre espace les com
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), sous **Informations générales**, choisissez la **Devise**.
+1. Dans [Espace](app:/workspace-settings?section=general), sous **Informations générales**, choisissez la **Devise**.
 2. Recherchez le **Fuseau horaire** et choisissez-le.
 3. Touchez **Enregistrer**.
 
@@ -596,7 +596,7 @@ Vous voulez que les invitations et les documents parlent la langue de votre comm
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), sous **Informations générales**, ouvrez **Langue de l'espace**.
+1. Dans [Espace](app:/workspace-settings?section=general), sous **Informations générales**, ouvrez **Langue de l'espace**.
 2. Choisissez une langue, ou **Langue de l'app de l'expéditeur**.
 3. Touchez **Enregistrer**.
 
@@ -618,7 +618,7 @@ Vous voulez que vos factures et vos lettres s'impriment sur le papier qu'utilise
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), sous **Informations générales**, ouvrez **Papier des documents**.
+1. Dans [Espace](app:/workspace-settings?section=general), sous **Informations générales**, ouvrez **Papier des documents**.
 2. Gardez le papier usuel de votre pays, ou choisissez-en un autre qu'il permet.
 3. Touchez **Enregistrer**.
 
@@ -642,7 +642,7 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Données de base**, ou choisissez **Données de base** sous **Configurer l’espace** dans le menu.
+1. Dans [Espace](app:/workspace-settings?section=appearance), ouvrez **Données de base**, ou choisissez **Données de base** sous **Configurer l’espace** dans le menu.
 2. Tapez dans **Rechercher** pour ne garder que les cartes dont le nom correspond.
 3. Touchez une carte et modifiez ses enregistrements dans l’écran qu’elle ouvre.
 
@@ -723,7 +723,7 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 - La page publique ne montre un intervenant qu'une fois qu'il y a consenti lui-même ; changer le nom ou les lignes redemande son accord.
 - Un intervenant n'est jamais supprimé : retirez-le, et rétablissez-le depuis la liste des retirés.
 - **Compte** relie la personne à son adhésion : ouvrez sa fiche, touchez **Modifier**, puis choisissez un membre actif qui n’est pas encore intervenant. Elle retrouve alors les cours qu’elle donne parmi les siens et en est avertie ; **Retirer le lien** y met fin, et les relevés confirmés pour elle restent les siens. C’est écrit aussitôt, sans **Enregistrer**, et demande le droit de gérer les services et le droit de gérer les membres.
-- Un enseignant qui a sa propre entreprise dans l'application peut y être lié, avec son accord : ouvrez l'enseignant et utilisez **Son entreprise** (pour le code, voir [Lier un client facturé à son entreprise](help:user.money.customers.link)).
+- Un enseignant qui a sa propre entreprise dans l'application peut y être lié, avec son accord : ouvrez l'enseignant et utilisez **Entreprise liée** (pour le code, voir [Travailler avec une entreprise liée](help:user.money.customers.link)).
 
 <!-- anchor: user.sessions.practitioners.hours -->
 #### Horaires et exceptions
@@ -1475,7 +1475,7 @@ Votre entreprise a des sites à l'étranger, dans un autre pays ou une autre dev
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Organisation**.
+1. Dans [Espace](app:/workspace-settings?section=business), sous **Activité**, ouvrez **Organisation**.
 2. Si l'entreprise n'est encore dans aucune organisation, touchez **Faire de cette entreprise la tête d’une organisation** et donnez-lui un nom.
 3. Touchez **Ajouter une de mes entreprises** pour faire d'une autre entreprise dont vous êtes propriétaire une maison de l'organisation.
 4. Touchez **Retirer de l’organisation** à côté d'une maison pour en refaire une entreprise indépendante.
@@ -1530,7 +1530,7 @@ Vous voulez votre adresse postale sur le papier que l'espace envoie.
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), sous **Informations générales**, remplissez **Adresse de l'espace**.
+1. Dans [Espace](app:/workspace-settings?section=general), sous **Informations générales**, remplissez **Adresse de l'espace**.
 2. Touchez **Enregistrer**.
 
 **Bon à savoir**
@@ -1551,7 +1551,7 @@ Vous voulez que les membres trouvent le groupe WhatsApp de votre communauté.
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Communauté et invitations**.
+1. Dans [Espace](app:/workspace-settings?section=community), ouvrez **Communauté et invitations**.
 2. Collez le lien d'invitation du groupe dans **Lien du groupe WhatsApp**.
 3. Touchez **Enregistrer**.
 
@@ -1573,7 +1573,7 @@ Vous voulez que les invitations vous ressemblent, dans chaque langue que vous ut
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Communauté et invitations**.
+1. Dans [Espace](app:/workspace-settings?section=community), ouvrez **Communauté et invitations**.
 2. Sous **Langue du message**, choisissez la langue du texte que vous modifiez.
 3. Écrivez le texte. Touchez une balise comme {firstName} ou {inviteLink} pour l'insérer à l'endroit du curseur.
 4. Touchez **Enregistrer**.
@@ -1597,7 +1597,7 @@ Vous voulez que chaque personne qui rejoint l'espace commence avec le même abon
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Nouveaux membres**.
+1. Dans [Espace](app:/workspace-settings?section=membership), ouvrez **Nouveaux membres**.
 2. Réglez le pourcentage d'**Abonnement** avec les boutons moins et plus.
 3. Choisissez **Bloqué une fois épuisé**, **Paiement à l'usage** ou **Doit acheter un forfait**.
 4. Touchez **Enregistrer**.
@@ -1644,7 +1644,7 @@ Vous voulez que l'application emploie vos mots : un autre nom pour une place, po
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Apparence et libellés** et touchez **Vocabulaire**.
+1. Dans [Espace](app:/workspace-settings?section=appearance), ouvrez **Apparence et libellés** et touchez **Vocabulaire**.
 2. Trouvez un mot avec **Rechercher un mot**, ou touchez **Modifiés seulement** pour voir ce que vous avez renommé.
 3. Touchez le crayon à côté du mot et saisissez le vôtre, pour chaque langue.
 
@@ -1668,7 +1668,7 @@ Vous voulez que l'application porte votre couleur. Choisissez-en une et l'applic
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Apparence et libellés** et touchez **Couleurs**. La ligne est là tant que **Couleurs de l’espace** est activée dans les fonctionnalités.
+1. Dans [Espace](app:/workspace-settings?section=appearance), ouvrez **Apparence et libellés** et touchez **Couleurs**. La ligne est là tant que **Couleurs de l’espace** est activée dans les fonctionnalités.
 2. Touchez l'une des couleurs, ou saisissez un code comme #0F766E dans **Couleur**.
 3. Vérifiez **Ce que cela donne**, en **Clair** et en **Sombre**.
 4. Touchez **Enregistrer**. **Couleurs du produit** supprime les vôtres.
@@ -1736,7 +1736,7 @@ Vous avez dessiné le plan sur une photo et voulez que la pièce apparaisse à t
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Apparence et libellés**.
+1. Dans [Espace](app:/workspace-settings?section=appearance), ouvrez **Apparence et libellés**.
 2. Faites glisser le curseur **Transparence des tables**. La valeur s'affiche comme **Opacité**.
 3. Touchez **Enregistrer**.
 
@@ -1760,7 +1760,7 @@ Choisissez **Équipements** et **Accessibilité** uniquement pour des faits que 
 
 **Étapes**
 
-1. Ouvrez la [Page publique de l'espace](app:/settings/public-page), ou touchez-la en haut de **Espace**.
+1. Ouvrez la [Page publique de l'espace](app:/settings/public-page), ou touchez-la dans **Espace**, sous **Activité**.
 2. Activez **Visible dans l’annuaire public**.
 3. Choisissez le type d'hôte, et complétez **Description**, **Adresse publique**, **E-mail public**, **Téléphone public** et **Site internet**.
 4. Touchez **Enregistrer et voir la vue externe**.
@@ -2023,7 +2023,7 @@ Vous voulez un fichier contenant le plan et les réglages, pour le garder en sau
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings) et allez à **Modèles et données**.
+1. Ouvrez [Espace](app:/workspace-settings?section=tools) et allez à **Modèles et données**.
 2. Touchez **Exporter l'espace (XML)**.
 
 **Bon à savoir**
@@ -2043,7 +2043,7 @@ Vous voulez appliquer un fichier exporté à un espace.
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), sous **Modèles et données**, touchez **Importer l'espace (XML)**.
+1. Dans [Espace](app:/workspace-settings?section=tools), sous **Modèles et données**, touchez **Importer l'espace (XML)**.
 2. Choisissez le fichier et lisez l'aperçu : étages, bureaux, tables, places et configuration.
 3. Touchez **Remplacer et importer**.
 

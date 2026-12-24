@@ -3580,7 +3580,7 @@ Choose **View supplier payables** to see that supplier's bills and their remaini
 
 A supplier who is also one of your members or billing customers (a teacher who sells you mats, a company you invoice that repairs your lamps) can be linked to them as the same person: on the supplier's record, choose **Link to a member or customer** and pick them; one of the supplier's name is offered first. The record then reads **Also a member** or **Also a billing customer**, and the member's or the customer's record reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the person owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now.
 
-A supplier or a teacher that runs its own business on the app can also be linked to that business, with its consent: ask the business for a link code (its administrator makes one under **Workspace**, **Link codes for suppliers**), then, on the supplier's record or in the teacher's sheet, type it under **Their own business** and choose **Ask the business**. An administrator of that business confirms or refuses under **Customer links asked of this business**, in **Teachers and suppliers**; once it confirms, the record reads **Linked to** and the business's name. The link says who the supplier or teacher is and grants nothing to either side; either side ends it with **End the link**. Asking needs the right to manage purchases for a supplier, and the right to manage services for a teacher.
+A supplier or a teacher that runs its own business on DesKilo can also be linked to that business, with its consent. The record or the teacher's sheet then shows it under **Linked business**: see [Work with a linked business](#work-with-a-linked-business).
 
 Once a teacher's link to their business is confirmed, you may also let that business read the classes the teacher held for you, to invoice you: on the teacher's link, switch on **Share the classes held and their hours with …**. It reads, a month at a time, each class held (ended and not cancelled) with its day, times and service, and the hours in all; nothing else of your business: no room, no participant, no price. Switch it off to withdraw it. In the teacher's business, the classes show on your record as its billing customer, under **Classes held for this customer**, once that customer is linked to your business.
 
@@ -3601,6 +3601,8 @@ A customer added by mistake is never deleted: open it and choose **Archive**. Af
 
 A customer can also be one of your suppliers. If you may manage purchases and billing customers, its record asks **Is this customer also one of your suppliers?**: choose **Link to a supplier** and pick it; a supplier of the customer's name is offered first. The record then reads **Also a supplier**, with what you owe that supplier, a line per currency; it is never taken off what the customer owes you. Choose the line to open the supplier, and go back to return to the customer. Only someone who may open suppliers sees any of this.
 
+A customer that uses DesKilo itself can be linked to its business: see [Work with a linked business](#work-with-a-linked-business).
+
 <!-- anchor: user.money.customers.access -->
 ### Account access for a billing customer
 
@@ -3615,25 +3617,29 @@ The list shows each invitation as invited, reading, expired or ended. **End acce
 **See also:** [Billing customers](#billing-customers)
 
 <!-- anchor: user.money.customers.link -->
-### Link a billing customer to its business
+### Work with a linked business
 
 **Audience:** Administrator · Owner
 
-When a customer you invoice is a business that also uses the app, you can ask it to confirm that your customer record is that business. A link tells both sides who is who and grants nothing to either: what the customer reads of your invoices still comes from **Account access**.
+When a customer, a supplier or a teacher of yours is a business that also uses DesKilo, you can link the two. A link says who is who and gives neither side any right in the other's business: what a customer reads of your invoices still comes from **Account access**.
 
 **Steps**
 
-1. Ask the customer for a link code. An administrator of that business opens **Workspace**, then **Link codes for suppliers**, chooses **Make a code** and copies it with **Copy the code**. The code is shown only then; it works once, for two weeks.
-2. Open **Sales & collections**, then **Billing customers**, open the customer and choose **Manage** under **Business link**. You need the right to manage billing customers.
-3. Type or paste the code and choose **Ask the business**. Once the business confirms, the customer shows **Verified business**.
-4. In the business asked, the owner is told in the inbox. An administrator opens **Workspace**, then **Customer links asked of this business**, reads who asks and for which customer, and chooses **Confirm** or **Refuse**.
+1. Ask the other business for a link code. Its administrator opens **Workspace**, then **Link codes for suppliers**, chooses **Make a code** and copies it with **Copy the code**. The code is shown only then; it works once, for two weeks.
+2. On a customer or supplier you already have, choose **Manage** under **Linked business**, enter the code and choose **Ask the business**. For a teacher, do the same in the teacher's sheet.
+3. For one you do not have yet, start a new customer or supplier and enter the code under **Are they on DesKilo? Enter their code**, then choose **Ask for the link**. The record is made with their name alone; the other details follow when they confirm.
+4. The other business is told in its inbox. Its administrator opens **Workspace**, then **Linked businesses**, and chooses **Confirm** or **Refuse**. Confirming asks whether to add you to its own suppliers or customers: a new record, one it already has, or **Do not add it**. One answer then links both directions.
+5. You are told the answer. The record then says with which business it is linked and since when.
 
 **Good to know**
 
-- A code that is mistyped, used, expired or revoked, and a code of your own business, are refused with the same words: a code never tells whether it existed. Spaces, dashes and the case of the letters do not matter.
-- The business that made a code lists its codes on the same screen, with the day each stops working, and revokes one it no longer wants used with **Revoke**.
-- Pressing **Ask the business** again after a lost answer asks once. After a refusal you can ask again: that is a new request.
-- Either side ends a link with **End the link**. Nothing is erased: the request and its answer stay on record.
+- **Their details.** Where the record says something else than the business states about itself, it shows **Their own details are different**, with both side by side. **Use theirs** saves them in your record; nothing changes by itself. An invoice already issued keeps what it said. Bank details never come through a link: take them from the invoice. A new record you make when you confirm a link has their details at once if their administrator asked for the link; otherwise it has their name alone until their administrator agrees.
+- **Write.** **Write** on the record sends a message to the person who agreed to the link. The menu of an invoice, an order or a supplier's bill has it too, and the message then starts with the number of the document.
+- **Business with this customer.** A customer's record shows **Owes** (still due, before payments not yet matched), **Open orders** (drafts and confirmed ones) and **New**, which starts a quote, an order or an invoice for this customer.
+- **What you rent.** If a business holds you as its linked customer, **Linked businesses** shows under **What you rent from linked businesses** each place, the time and what was charged. Reading it needs the right to manage purchases.
+- Asking needs the right to manage billing customers for a customer, purchases for a supplier, and services for a teacher.
+- A code that is mistyped, used, expired or revoked is refused with the same words. Asking again after a lost answer asks once; after a refusal, use a new code.
+- Either side ends the link with **End the link**. Their details, writing from the record and the list of what is rented then stop. Your records and documents stay.
 
 **See also:** [Billing customers](#billing-customers) · [Account access for a billing customer](#account-access-for-a-billing-customer)
 
@@ -5126,7 +5132,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), section **Business**.
 2. Tap **What kind of business is it?**, choose a kind and, if the business is several things, tick further kinds below (optional).
 3. Read the lists **Comes on** and **Goes off**, untick what you do not want, then tap **Use this**.
 
@@ -5150,14 +5156,14 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **Audience:** Owner · Administrator with the permission
 
-You want the space to know where it is established. **Workspace** opens on **General details**.
+You want the space to know where it is established. **Workspace** lists its sections: on a computer the list stays beside the section you read, on a phone the list comes first and a section opens in its place.
 
 <p><img src="images/user-workspace-settings--country.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
-2. Under **General details**, pick the **Country**.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), section **General details**.
+2. Pick the **Country**.
 3. Tap **Save** at the bottom.
 
 **Good to know**
@@ -5179,7 +5185,7 @@ You want prices and days to be counted the way your space counts them.
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), under **General details**, pick the **Currency**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), under **General details**, pick the **Currency**.
 2. Search for the **Time zone** and choose it.
 3. Tap **Save**.
 
@@ -5201,7 +5207,7 @@ You want invitations and documents to speak the language of your community.
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), under **General details**, open **Workspace language**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), under **General details**, open **Workspace language**.
 2. Pick a language, or **Sender's app language**.
 3. Tap **Save**.
 
@@ -5223,7 +5229,7 @@ You want your invoices and letters printed on the paper your country uses.
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), under **General details**, open **Paper of the documents**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), under **General details**, open **Paper of the documents**.
 2. Keep the paper usual in your country, or pick another one it allows.
 3. Tap **Save**.
 
@@ -5247,7 +5253,7 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), open **Master data**, or choose **Master data** under **Workspace setup** in the menu.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), open **Master data**, or choose **Master data** under **Workspace setup** in the menu.
 2. Type in **Search** to keep only the cards whose name matches.
 3. Tap a card and edit its records on the screen it opens.
 
@@ -5305,7 +5311,7 @@ You keep the rooms your sessions are given in: their kind and how many people ea
 
 - The card shows when the **Classes and appointments** feature is on and you may manage the services.
 - Two rooms in use never share a name. A room is never deleted: retire it, and bring it back from the retired list.
-- **Kind of room** is matched with the kind of room a service asks for; leave it empty for any kind. Choose one from the list, or make another one with **New kind**; two spellings of the same word are one kind.
+- **Kind of room** is matched with the kind of room a service asks for; leave it empty for any kind.
 
 **See also:** [Practitioners](#practitioners)
 
@@ -5327,8 +5333,7 @@ You keep who gives your sessions, the services each one gives, and when they wor
 - Only services offered as a session can be chosen: with none, the sheet says so.
 - The public page shows a practitioner only once they agreed to it themselves; changing the name or the lines asks again.
 - A practitioner is never deleted: retire them, and bring them back from the retired list.
-- **Account** links the person to their membership: open them and tap **Change**, then choose an active member who is no practitioner yet. They then find the classes they give under their own, and are told; **Take the link back** ends it, and statements confirmed for them stay theirs. It is written at once, not with **Save**, and asks for the right to manage the services and the right to manage the members.
-- A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Their own business** (see [Link a billing customer to its business](#link-a-billing-customer-to-its-business) for the code).
+- A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Linked business** (see [Work with a linked business](#work-with-a-linked-business) for the code).
 
 <!-- anchor: user.sessions.practitioners.hours -->
 #### Hours and exceptions
@@ -5640,7 +5645,7 @@ When the business gives appointments (a massage, a private class), you book one 
 - Your appointment then appears in **Classes** like a class of one person. While its free cancellation lasts, **Move** beside it opens the free times of the same service: pick one and tap **Move to**. A deposit, paid or still held, and the price follow it to the new time, and the old time is free again.
 - **Cancel** frees the time. Cancelled in time, a paid deposit is returned by a credit note; an unpaid one is cancelled by a credit note, as when its hold ends. Cancelled after the free cancellation, or when you do not come, the service's rules may keep the deposit: the business treats it as its owner chose.
 - When the appointment took place, the rest of the price (the price less the deposit) is invoiced to you, naming the deposit invoice; the two add up to the price.
-- For the business: under **Settings values**, below the settings of the appointments and while a deposit is asked (by the business or by one of its services), **Deposits kept on a late cancellation** sets how a kept deposit is treated: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. The treatment your country suggests is preselected; confirm it with your accountant, then tap **Confirm this choice**. Until you do, every deposit is returned. The settings' history keeps who chose and when. A credit note is settled with the person as any credit note is (refunded, or set against an invoice); nothing is refunded automatically.
+- For the business: on the **Services** page, **Deposits kept on a late cancellation** sets how a kept deposit is treated: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. The treatment your country suggests is preselected; confirm it with your accountant, then tap **Confirm this choice**. Until you do, every deposit is returned. The settings' history keeps who chose and when. A credit note is settled with the person as any credit note is (refunded, or set against an invoice); nothing is refunded automatically.
 - In **Me**, an appointment shows as one, beside your classes and your places. An assistant you connected can book an appointment for you, under the same rules.
 
 <!-- anchor: user.members.client-records -->
@@ -6080,7 +6085,7 @@ Your business has sites abroad, in another country or another currency. Each of 
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), open **Organisation**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), under **Business**, open **Organisation**.
 2. If the business is in no organisation yet, tap **Make this business the head of an organisation** and give it a name.
 3. Tap **Add one of my businesses** to make another business you own a house of the organisation.
 4. Tap **Take out of the organisation** beside a house to make it a business on its own again.
@@ -6135,7 +6140,7 @@ You want your postal address on the paper the space sends out.
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), under **General details**, fill in **Workspace address**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), under **General details**, fill in **Workspace address**.
 2. Tap **Save**.
 
 **Good to know**
@@ -6156,7 +6161,7 @@ You want members to find your community's WhatsApp group.
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), open **Community & invitations**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community), open **Community & invitations**.
 2. Paste the group's invite link into **WhatsApp group link**.
 3. Tap **Save**.
 
@@ -6178,7 +6183,7 @@ You want invitations to sound like you, in every language you use.
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), open **Community & invitations**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community), open **Community & invitations**.
 2. Under **Message language**, choose which language's text you are editing.
 3. Write the text. Tap a tag such as {firstName} or {inviteLink} to insert it where the cursor is.
 4. Tap **Save**.
@@ -6202,7 +6207,7 @@ You want everyone who joins to begin with the same subscription and the same rul
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), open **New members**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=membership), open **New members**.
 2. Set the **Subscription** percentage with the minus and plus buttons.
 3. Choose **Blocked once used up**, **Pay as you go** or **Must buy a package**.
 4. Tap **Save**.
@@ -6249,7 +6254,7 @@ You want the app to use your words: another name for a seat, for a status on the
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), open **Appearance & wording** and tap **Wording**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), open **Appearance & wording** and tap **Wording**.
 2. Find a word with **Search a word**, or tap **Changed only** to see what you renamed.
 3. Tap the pencil beside it and type your word, per language.
 
@@ -6273,7 +6278,7 @@ You want the app to wear your colour. Pick one and the app derives its light and
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), open **Appearance & wording** and tap **Colours**. The row is there while **Workspace colours** is on in the features.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), open **Appearance & wording** and tap **Colours**. The row is there while **Workspace colours** is on in the features.
 2. Tap one of the colours, or type a code such as #0F766E into **Colour**.
 3. Check **What it looks like**, in **Light** and **Dark**.
 4. Tap **Save**. **Product colours** removes yours.
@@ -6341,7 +6346,7 @@ You drew the plan over a photograph and want the room to show through the furnit
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), open **Appearance & wording**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance), open **Appearance & wording**.
 2. Drag the **Desk transparency** slider. The value shows as **Opacity**.
 3. Tap **Save**.
 
@@ -6365,7 +6370,7 @@ Choose **Facilities** and **Accessibility** only for facts you can confirm. Leav
 
 **Steps**
 
-1. Open [Public workspace page](https://fdittgen-png.github.io/deskilo/#/settings/public-page), or tap it at the top of **Workspace**.
+1. Open [Public workspace page](https://fdittgen-png.github.io/deskilo/#/settings/public-page), or tap it in **Workspace**, under **Business**.
 2. Switch on **Visible in the public directory**.
 3. Choose the kind of host, and complete **Description**, **Public address**, **Public email**, **Public phone** and **Website**.
 4. Tap **Save and preview the external view**.
@@ -6628,7 +6633,7 @@ You want a file with the floor plan and settings, to keep as a backup, to reuse 
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) and go to **Templates & data**.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools) and go to **Templates & data**.
 2. Tap **Export workspace (XML)**.
 
 **Good to know**
@@ -6648,7 +6653,7 @@ You want to apply an exported file to a space.
 
 **Steps**
 
-1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), under **Templates & data**, tap **Import workspace (XML)**.
+1. In [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools), under **Templates & data**, tap **Import workspace (XML)**.
 2. Choose the file and read the preview: levels, offices, desks, seats and configuration.
 3. Tap **Replace and import**.
 
@@ -7227,7 +7232,7 @@ You want to choose when the two automatic invoices go out: the subscription befo
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) and the **Payments & billing** group.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) and the **Payments & billing** group.
 2. Tap **Invoice schedule**.
 3. Under **Subscription, in advance**, switch **Issue automatically** on or off and pick **Days before the month starts**. The line below tells you the resulting date.
 4. Under **The month just finished**, switch **Issue automatically** on or off. Switch on **Also when there is nothing to pay** to send a document reading zero.
@@ -7279,7 +7284,7 @@ The price of one unit, gross: the member pays exactly this, and VAT is part of i
 <!-- anchor: user.money.services.supply -->
 #### Place of supply of a service
 
-Where the VAT on this service is due. **Connected with the premises**, the default in a business that books places, keeps your VAT for every customer: a desk, an office, a room and whatever is used on the premises are taxed where the building stands. Choose **General service (not connected with the premises)** only for what is not tied to the building, such as mail handling or a virtual office: for a business in another EU country that line is then reverse-charged, and for a business outside the EU it is outside the scope; a consumer still pays your VAT. Each charge keeps the choice it was recorded with. A business that books no places starts a new service as a general service instead, a default you confirm: each choice in the list says how it is taxed. An existing service keeps its class when you switch place booking on or off. The field shows when you charge VAT and the **Place of supply per service** feature is on, or when your business books no places. It stands behind **More**, whose line says the present choice.
+Where the VAT on this service is due. **Connected with the premises**, the default in a business that books places, keeps your VAT for every customer: a desk, an office, a room and whatever is used on the premises are taxed where the building stands. Choose **General service (not connected with the premises)** only for what is not tied to the building, such as mail handling or a virtual office: for a business in another EU country that line is then reverse-charged, and for a business outside the EU it is outside the scope; a consumer still pays your VAT. Each charge keeps the choice it was recorded with. A business that books no places starts a new service as a general service instead, a default you confirm: each choice in the list says how it is taxed. An existing service keeps its class when you switch place booking on or off. The field shows when you charge VAT and the **Place of supply per service** feature is on, or when your business books no places.
 
 <!-- anchor: user.money.services.active -->
 #### Active
@@ -7289,7 +7294,7 @@ When editing a service, the **Active** switch decides whether it can still be so
 <!-- anchor: user.money.services.session -->
 #### Offered as a session
 
-With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. The kind of business sets which comes first: a **Studio** lists **A class** first, a **Practice** or a **Salon** **An appointment**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is. A new service starts with that way; choose another in the list. **Level** and **Kind of room** are chosen from those in use, with **New level** and **New kind** at the end of the list; **Any room** asks for no kind. When no room in use has the kind, the service says so, in the list and in its form, with **Choose a room kind**: an appointment cannot be booked then, a class can still be planned without a room.
+With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. The kind of business sets which comes first: a **Studio** lists **A class** first, a **Practice** or a **Salon** **An appointment**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
 
 A class of the timetable costs what its service costs, VAT included: a session pass, a membership or a trial pays for the place. A new price applies to the classes still to come that nobody booked; a booked one keeps the price it was booked at. A class at 0 is free, and a session of a course has no price of its own. Whoever books reads this price beside the class, with its VAT rate, or that their pass covers it. The places still unpaid stand in **What needs you** for whoever manages the billing.
 
@@ -7502,7 +7507,7 @@ You want your invoices to name you correctly: who you are, how you are registere
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) and tap **Legal identity & e-invoicing**, or go straight to [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) and tap **Legal identity & e-invoicing**, or go straight to [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Work from the top: the VAT regime first, then the identifiers, the address and the **Invoice mentions**.
 3. Tap **Save**: it stays in view under the page, and is offered once something changed. On a wide window each section's name stands beside its fields.
 

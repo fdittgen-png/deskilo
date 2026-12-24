@@ -2,7 +2,7 @@
 //
 // #4164 A2 -- the Demo's reference organisation invoices people and businesses
 // that have no account, through the Demo's own composition: its home space lists
-// three billing customers, a new one is created and edited under the server's
+// four billing customers, a new one is created and edited under the server's
 // rules (the revision check, the right), and another space starts with none --
 // each space reads its own customers.
 import 'package:deskilo/core/demo/demo_fixture.dart';
@@ -31,7 +31,7 @@ void main() {
     return workspace!.id;
   }
 
-  test('the home space lists its three billing customers, none of them a '
+  test('the home space lists its four billing customers, none of them a '
       'member', () async {
     final id = await enter();
     final customers = await container.read(billingCustomersProvider(id).future);
@@ -39,6 +39,7 @@ void main() {
       'Atelier Lumi',
       'Hanna Weiss',
       'Nordlicht GmbH',
+      'Kessler Conseil',
     ]);
     expect(customers.every((c) => c.status == 'customer'), isTrue);
     final members = await container.read(workspaceMembersProvider.future);

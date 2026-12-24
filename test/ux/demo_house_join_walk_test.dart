@@ -154,6 +154,7 @@ void main() {
     await showWorkspaceSettings(tester);
     await revealInSettings(tester, find.text('Workspace'));
     await _tap(tester, find.text('Workspace'));
+    await _tap(tester, find.byKey(const ValueKey('workspace-section-business')));
     await _tap(
       tester,
       find.byKey(const ValueKey('workspace-settings-organisation')),

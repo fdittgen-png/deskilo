@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 BusinessCard _cardOf(String id) => BusinessCard(
   legalName: 'Business $id',
-  street: '',
+  street: 'Street $id',
   postalCode: '',
   city: '',
   countryCode: 'DE',
@@ -26,6 +26,8 @@ void main() {
   late FakeBusinessLinkRepository pair;
   late Map<String, String> supplierNames;
   late List<String> told;
+  // the details the last new record was made from
+  BusinessCard? made;
   late bool askerIsAdmin, mayManage;
   // which side the signed-in person manages: an end by the other one takes the agreement back
   late String side;
@@ -46,6 +48,7 @@ void main() {
       nameOf: (_, id) => kept[id],
       taxIds: (_) => {for (final id in kept.keys) id: 'DE a'},
       create: (_, card) async {
+        made = card;
         kept['new'] = card.legalName;
         return 'new';
       },
@@ -112,6 +115,17 @@ void main() {
     final answer = await take(await ask('m1'));
     expect(answer.state, MirrorState.asked);
     expect((await suppliers.askedOf('a')).single.state, BillingPartyLinkState.requested);
+  });
+
+  test('a new record has the details once the asking business agrees, before that its name alone', () async {
+    final asked = await ask('m1');
+    askerIsAdmin = false;
+    final link = await ask('m2');
+    final proposed = {for (final l in await customers.askedOf('b')) l.id: l.match?.id};
+    expect(proposed, {asked: 's1', link: null}, reason: 'an own record is proposed only when an admin asked');
+    final answer = await customers.decide(link, accept: true, mirror: const MirrorChoice.newRecord());
+    expect(answer.state, MirrorState.asked, reason: 'a tax number that is taken is not told');
+    expect([made?.legalName, made?.street, made?.vatId, made?.countryCode], ['Business a', '', '', '']);
   });
 
   test('a record linked to another business is neither proposed nor taken', () async {

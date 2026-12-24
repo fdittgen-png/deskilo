@@ -298,7 +298,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(link, findsOneWidget);
       expect(find.byType(LegalIdentityScreen), findsNothing);
-      expect(find.byKey(const Key('workspaceSettingsSave')), findsOneWidget);
+      expect(find.byKey(const ValueKey('workspace-group-payments')), findsOneWidget);
     },
   );
 }
