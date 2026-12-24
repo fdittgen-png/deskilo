@@ -21400,7 +21400,17 @@
   "purchaseSettlementPartly": "Teilweise beglichen",
   "purchaseSettlementSettled": "Beglichen",
   "purchaseSettlementUnpaid": "Unbezahlt",
+  "purchaseTaxAlreadySent": "Dies wurde schon mit anderen Zahlen gesendet. Schließen Sie die Seite und öffnen Sie sie erneut, um zu sehen, was gespeichert wurde.",
+  "purchaseTaxDate": "Datum auf dem Beleg",
+  "purchaseTaxDateNeeded": "Geben Sie das Datum auf dem Beleg ein, nicht nach heute.",
+  "purchaseTaxFieldRefused": "Die Vorsteuer wurde nicht gespeichert. Prüfen Sie das Datum sowie Satz, Steuer und Anteil jeder Zeile.",
+  "purchaseTaxGrossStays": "Der Betrag des Belegs ändert sich nicht. Nur seine Vorsteuer wird angegeben.",
+  "purchaseTaxMissing": "Vorsteuer nicht angegeben. Wer Ausgaben genehmigt, kann sie angeben.",
+  "purchaseTaxMissingOpen": "Vorsteuer nicht angegeben. Sie kann angegeben werden, sobald der Beleg genehmigt ist.",
+  "purchaseTaxNoRight": "Sie dürfen die Vorsteuer dieses Belegs nicht angeben. Wer Ausgaben genehmigt, kann es.",
+  "purchaseTaxNotApproved": "Der Beleg ist nicht mehr genehmigt. Die Vorsteuer wurde nicht gespeichert.",
   "purchaseTaxNotQualified": "Steuer nicht qualifiziert",
+  "purchaseTaxState": "Vorsteuer angeben",
   "purchaseUnverified": "Ungeprüft (vor dem Einkauf abgelegt)",
   "purchasesAddBill": "Lieferantenrechnung hinzufügen",
   "@purchasesAddBill": {
@@ -35115,6 +35125,7 @@
   "@vatExigibilityTitle": {
     "description": "#896 vat exigibility: vatExigibilityTitle"
   },
+  "vatFileAnyway": "Trotzdem abgeben",
   "vatFilingFactsNotRecorded": "Diese Erklärung wurde abgegeben, bevor ihre Angaben gespeichert wurden: Bestätigen Sie sie für diese Datei.",
   "@vatFilingFactsNotRecorded": {
     "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
@@ -35221,6 +35232,10 @@
   },
   "vatIntro": "Preise in DesKilo sind Bruttopreise. Sätze anzulegen ändert nichts daran, was Mitglieder zahlen — die Steuer wird aus dem bestehenden Preis herausgerechnet und auf der Rechnung ausgewiesen.",
   "vatKeptRate": "Ein Satz, den eine Rechnung oder eine Leistung noch nutzt, bleibt erhalten und wird deaktiviert.",
+  "vatLeftOutCount": "{count, plural, =1{1 Rechnung fehlt in dieser Meldung: Vorsteuer {tax}} other{{count} Rechnungen fehlen in dieser Meldung: Vorsteuer {tax}}}",
+  "vatLeftOutReason": "{reason, select, input_vat_off{Der Vorsteuerabzug ist für diesen Betrieb ausgeschaltet.} no_rate{Es ist kein Steuersatz angegeben.} no_share{Der abziehbare Anteil ist nicht angegeben.} tax_not_rate{Die Steuer passt nicht zum Steuersatz.} no_exchange_rate{Der Wechselkurs fehlt.} no_date{Der Beleg hat kein Datum.} other{Die Vorsteuer ist nicht angegeben.}}",
+  "vatLeftOutUndated": "{count, plural, =1{1 Rechnung ohne Datum zählt am Tag ihrer Genehmigung} other{{count} Rechnungen ohne Datum zählen am Tag ihrer Genehmigung}}",
+  "vatLeftOutUnread": "Ob Rechnungen in dieser Meldung fehlen, konnte nicht gelesen werden.",
   "vatNeedsDefault": "Genau einen Satz als Standard markieren.",
   "vatNewPercent": "Neuer Satz %",
   "@vatNewPercent": {

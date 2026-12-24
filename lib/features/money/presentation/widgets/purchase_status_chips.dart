@@ -10,7 +10,9 @@ import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
 import '../../domain/purchase_status.dart';
+import '../../domain/purchase_tax_start.dart';
 import 'purchase_labels.dart';
+import 'purchase_tax_button.dart';
 
 String _settlement(AppLocalizations l10n, PurchaseSettlement s) => switch (s) {
   PurchaseSettlement.nothingOwed => l10n.purchaseSettlementNothingOwed,
@@ -28,9 +30,12 @@ String _qualification(AppLocalizations l10n, PurchaseQualification q) =>
       PurchaseQualification.unverified => l10n.purchaseUnverified,
     };
 
-/// Document, settlement and accounting of [detail], as three chips.
+/// Document, settlement and accounting of [detail], as three chips; a bill whose VAT is missing has the way to state it instead
+/// of the third.
 class PurchaseStatusChips extends StatelessWidget {
-  const PurchaseStatusChips({super.key, required this.detail});
+  const PurchaseStatusChips({super.key, required this.workspaceId, required this.detail});
+
+  final String workspaceId;
 
   final PurchaseDetail detail;
 
@@ -38,6 +43,7 @@ class PurchaseStatusChips extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final status = purchaseStatusOf(detail);
+    final taxMissing = purchaseTaxToState(detail) != null;
     Widget chip(String key, IconData icon, String label) => ReadOnlyChip(
       key: ValueKey(key),
       avatar: Icon(icon, size: 18),
@@ -63,11 +69,18 @@ class PurchaseStatusChips extends StatelessWidget {
           Icons.account_balance_wallet_outlined,
           _settlement(l10n, status.settlement),
         ),
-        chip(
-          'purchase-chip-qualification',
-          Icons.rule_outlined,
-          _qualification(l10n, status.qualification),
-        ),
+        if (!taxMissing || status.qualification == PurchaseQualification.needsReview)
+          chip(
+            'purchase-chip-qualification',
+            Icons.rule_outlined,
+            _qualification(l10n, status.qualification),
+          ),
+        if (taxMissing)
+          PurchaseTaxButton(
+            workspaceId: workspaceId,
+            purchaseId: detail.summary.id,
+            approved: status.approval == PurchaseApproval.approved,
+          ),
       ],
     );
   }

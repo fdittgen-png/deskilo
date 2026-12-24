@@ -25,6 +25,12 @@ final purchaseTaxRepositoryProvider = Provider<PurchaseTaxRepository>(
   (ref) => SupabasePurchaseTaxRepository(ref.watch(moneyClientProvider)),
 );
 
+/// The bills the VAT return of a period leaves out, and those it counts without a date.
+final vatLeftOutProvider = FutureProvider.autoDispose
+    .family<List<VatLeftOut>, ({String workspaceId, DateTime start, DateTime end})>(
+      (ref, key) => ref.watch(purchaseTaxRepositoryProvider).leftOut(key.workspaceId, key.start, key.end),
+    );
+
 /// Capturing a supplier bill or a member's receipt.
 final purchaseCommandProvider = Provider<PurchaseCommands>(
   (ref) => PurchaseCommands(ref.watch(purchaseRepositoryProvider)),

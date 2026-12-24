@@ -10,6 +10,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../domain/purchase.dart';
 import 'purchase_category_filter.dart';
 import 'purchase_labels.dart';
+import 'purchase_tax_button.dart';
 
 /// The purchases sheet's list of [purchases], with the category filter above it. Used by the purchases sheet once
 /// its read answered; a row opens its document through [onOpen].
@@ -55,7 +56,7 @@ class _PurchaseDocumentListState extends ConsumerState<PurchaseDocumentList> {
         if (widget.purchases.isEmpty) Text(l10n.purchasesEmpty),
         // A category with no document yet says so, rather than an empty space under the filter.
         if (widget.purchases.isNotEmpty && shown.isEmpty) Text(l10n.purchaseCategoryNone),
-        for (final p in shown)
+        for (final p in shown) ...[
           ListTile(
             key: ValueKey('purchase-${p.id}'),
             contentPadding: EdgeInsets.zero,
@@ -73,6 +74,12 @@ class _PurchaseDocumentListState extends ConsumerState<PurchaseDocumentList> {
             trailing: Text(appFormatOf(context).moneyIn(p.currency).formatMinor(p.grossCents)),
             onTap: () => widget.onOpen(p.id),
           ),
+          if (p.taxMissing)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: PurchaseTaxButton(workspaceId: widget.workspaceId, purchaseId: p.id, approved: p.state == PurchaseState.approved),
+            ),
+        ],
       ],
     );
   }

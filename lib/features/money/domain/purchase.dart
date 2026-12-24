@@ -6,6 +6,7 @@ import 'purchase_booking.dart';
 import 'purchase_draft.dart';
 import 'purchase_line.dart';
 import 'purchase_obligation.dart';
+import 'purchase_tax_points.dart';
 
 export 'document_exchange_rate.dart';
 export 'own_decision.dart';
@@ -110,6 +111,7 @@ class PurchaseSummary {
     this.netCents,
     this.taxCents,
     this.receipts = 0,
+    this.taxMissing = false,
   });
 
   /// A table row (lines embedded as `purchase_lines`) or a detail document
@@ -121,6 +123,7 @@ class PurchaseSummary {
     // an unstated part is never a zero.
     int? net = 0;
     int? tax = 0;
+    var taxMissing = false;
     for (final key in const ['purchase_lines', 'lines']) {
       for (final l in r.listOrAbsent(key)) {
         final line = JsonReader.of(l, context: 'purchase line');
@@ -129,6 +132,7 @@ class PurchaseSummary {
         final t = line.intOrNull('tax_cents');
         net = net == null || n == null ? null : net + n;
         tax = tax == null || t == null ? null : tax + t;
+        taxMissing |= (t ?? 0) > 0 && ((line.doubleOrNull('tax_rate_percent') ?? 0) <= 0 || line.intOrNull('recoverable_tax_cents') == null);
       }
     }
     return PurchaseSummary(
@@ -136,6 +140,7 @@ class PurchaseSummary {
       netCents: net,
       taxCents: tax,
       receipts: r.listOrAbsent('purchase_sources').length,
+      taxMissing: taxMissing && PurchaseKind.of(r.stringOrNull('kind')) != PurchaseKind.memberReceipt && r.stringOr('legacy_qualification', 'none') == 'none',
       id: r.string('id'),
       kind: PurchaseKind.of(r.stringOrNull('kind')),
       state: PurchaseState.of(r.stringOrNull('state')),
@@ -159,6 +164,9 @@ class PurchaseSummary {
 
   /// The supplier the document is filed under; null when it names none.
   final String? supplierId;
+
+  /// Whether a bill or credit note has a line with VAT whose rate or deductible share nobody stated.
+  final bool taxMissing;
   final PurchaseKind kind;
   final PurchaseState state;
 
@@ -206,6 +214,7 @@ class PurchaseSummary {
     netCents: netCents,
     taxCents: taxCents,
     receipts: receipts,
+    taxMissing: taxMissing,
   );
 
   /// The day the document is dated: the supplier's, else when it came in.
@@ -291,6 +300,7 @@ class PurchaseDetail {
           : null,
       taxCents: taxPartial ? null : taxCents,
       receipts: sources.length,
+      taxMissing: purchaseTaxProblem(this)?.blocksLedger ?? false,
     );
   }
 }

@@ -21400,7 +21400,17 @@
   "purchaseSettlementPartly": "Saldato in parte",
   "purchaseSettlementSettled": "Saldato",
   "purchaseSettlementUnpaid": "Non pagato",
+  "purchaseTaxAlreadySent": "Questo è già stato inviato con altri importi. Chiuda la pagina e la riapra per vedere che cosa è stato salvato.",
+  "purchaseTaxDate": "Data sul documento",
+  "purchaseTaxDateNeeded": "Inserisca la data del documento, non successiva a oggi.",
+  "purchaseTaxFieldRefused": "L'IVA non è stata salvata. Controlli la data, e l'aliquota, l'IVA e la quota di ogni riga.",
+  "purchaseTaxGrossStays": "L'importo del documento non cambia. Si indica solo la sua IVA.",
+  "purchaseTaxMissing": "IVA detraibile non indicata. Può indicarla chi approva le spese.",
+  "purchaseTaxMissingOpen": "IVA detraibile non indicata. Si potrà indicare quando il documento sarà approvato.",
+  "purchaseTaxNoRight": "Lei non può indicare l'IVA di questo documento. Può farlo chi approva le spese.",
+  "purchaseTaxNotApproved": "Il documento non è più approvato. La sua IVA non è stata salvata.",
   "purchaseTaxNotQualified": "Imposta non qualificata",
+  "purchaseTaxState": "Indicare l'IVA detraibile",
   "purchaseUnverified": "Non verificato (archiviato prima degli acquisti)",
   "purchasesAddBill": "Aggiungi fattura fornitore",
   "@purchasesAddBill": {
@@ -35115,6 +35125,7 @@
   "@vatExigibilityTitle": {
     "description": "#896 vat exigibility: vatExigibilityTitle"
   },
+  "vatFileAnyway": "Presentare comunque",
   "vatFilingFactsNotRecorded": "Questa dichiarazione è stata presentata prima che i suoi dati fossero registrati: li confermi per questo file.",
   "@vatFilingFactsNotRecorded": {
     "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
@@ -35221,6 +35232,10 @@
   },
   "vatIntro": "In DesKilo i prezzi sono IVA inclusa. Aggiungere aliquote non cambia nulla di ciò che i membri pagano: l'imposta viene estratta dal prezzo già applicato e mostrata in fattura.",
   "vatKeptRate": "Un'aliquota ancora usata da una fattura o da un servizio viene conservata, disattivata.",
+  "vatLeftOutCount": "{count, plural, =1{1 fattura non è in questa dichiarazione: IVA {tax}} other{{count} fatture non sono in questa dichiarazione: IVA {tax}}}",
+  "vatLeftOutReason": "{reason, select, input_vat_off{La detrazione dell'IVA è disattivata per questa attività.} no_rate{Non è indicata l'aliquota IVA.} no_share{Non è indicata la quota detraibile.} tax_not_rate{L'IVA non corrisponde alla sua aliquota.} no_exchange_rate{Manca il tasso di cambio.} no_date{Il documento non ha una data.} other{L'IVA non è indicata.}}",
+  "vatLeftOutUndated": "{count, plural, =1{1 fattura senza data conta nel giorno della sua approvazione} other{{count} fatture senza data contano nel giorno della loro approvazione}}",
+  "vatLeftOutUnread": "Non è stato possibile leggere se mancano fatture in questa dichiarazione.",
   "vatNeedsDefault": "Segni esattamente un'aliquota come predefinita.",
   "vatNewPercent": "Nuova aliquota %",
   "@vatNewPercent": {
