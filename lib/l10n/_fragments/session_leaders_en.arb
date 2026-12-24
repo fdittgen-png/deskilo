@@ -220,5 +220,14 @@
         "type": "String"
       }
     }
+  },
+  "sessionLeadersMore": "+{more}",
+  "@sessionLeadersMore": {
+    "description": "after the name of who leads a class, in a narrow block: how many more people lead it, a plus and the number with no word beside them [not a count: more]",
+    "placeholders": {
+      "more": {
+        "type": "int"
+      }
+    }
   }
 }

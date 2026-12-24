@@ -10,6 +10,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/storage/space_prefs_store.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_sheet.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/account_favorite.dart';
@@ -90,7 +91,7 @@ class MeSpaceGroupActions {
     required bool on,
   }) async {
     final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.maybeOf(context);
+    final page = AppSnack.pageOf(context);
     final kept = await ref
         .read(accountFavoriteCommandProvider)
         .set(
@@ -107,9 +108,7 @@ class MeSpaceGroupActions {
       FavoriteKept.deviceRefused => l10n.favoriteKeptOnDeviceRefused,
       FavoriteKept.deviceUnreachable => l10n.favoriteKeptOnDeviceUnreachable,
     };
-    if (message != null) {
-      messenger?.showSnackBar(SnackBar(content: Text(message)));
-    }
+    if (message != null && page.mounted) AppSnack.info(page, message);
   }
 
   /// #4921 S4 -- puts [row] in [groupId], the one result of a drag onto a group and of "Move to group…". Favorites

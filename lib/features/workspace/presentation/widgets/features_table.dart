@@ -8,13 +8,16 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/mouse_presence.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/feature_lifecycle.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_process.dart';
 import '../feature_copy.dart';
 import '../feature_names.dart';
+import 'feature_maturity_badge.dart';
 
 /// The features as a table; [onChanged] writes a switch.
 class FeaturesTable extends StatelessWidget {
@@ -25,11 +28,20 @@ class FeaturesTable extends StatelessWidget {
     required this.onChanged,
     this.schema,
     this.query = '',
+    this.assessments = featureAssessments,
+    this.asked,
     this.onQuery,
   });
 
+  /// What the mark beside each name reads: a switch no longer asks about beta, the mark says it.
+  final Map<WorkspaceFeature, FeatureAssessment> assessments;
+
   /// #4876 -- the search the table opens on: a feature's card names it.
   final String query;
+
+  /// The feature the page was opened for: listed even when the country does
+  /// not offer it, so that its row says why.
+  final WorkspaceFeature? asked;
 
   /// Told what is typed into the table's search.
   final ValueChanged<String>? onQuery;
@@ -53,7 +65,7 @@ class FeaturesTable extends StatelessWidget {
       // #4875 -- the features the processes count, no more.
       rows: [
         for (final e in featureManifest.values)
-          if (!notSelectableIn(country, raw).containsKey(e.feature)) e,
+          if (!notSelectableIn(country, raw, asked: asked).containsKey(e.feature)) e,
       ],
       keyOf: (e) => e.feature.name,
       searchText: (e) =>
@@ -86,7 +98,14 @@ class FeaturesTable extends StatelessWidget {
           flex: 3,
           hideable: false,
           sortKey: (e) => featureName(l, e.feature).toLowerCase(),
-          cell: (_, e) => Text(featureName(l, e.feature)),
+          cell: (_, e) => Wrap(
+            spacing: AppSpacing.sm,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(featureName(l, e.feature)),
+              FeatureMaturityBadge(assessment: featureAssessmentOf(e.feature, assessments: assessments)),
+            ],
+          ),
         ),
         RecordColumn(
           id: 'does',

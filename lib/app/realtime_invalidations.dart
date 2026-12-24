@@ -20,7 +20,9 @@ import '../features/members/providers/realtime_invalidations.dart';
 import '../features/money/providers/realtime_invalidations.dart';
 import '../features/plan/providers/floor_plan_providers.dart';
 import '../features/plan/providers/realtime_invalidations.dart';
+import '../features/projects/providers/realtime_invalidations.dart';
 import '../features/reservations/providers/realtime_invalidations.dart';
+import '../features/stock/providers/realtime_invalidations.dart';
 import '../features/workspace/providers/realtime_invalidations.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 
@@ -47,7 +49,9 @@ final InvalidationRegistry realtimeInvalidationRegistry = InvalidationRegistry([
   ...membersInvalidations,
   ...moneyInvalidations,
   ...planInvalidations,
+  ...projectsInvalidations,
   ...reservationsInvalidations,
+  ...stockInvalidations,
   ...workspaceInvalidations,
 ]);
 

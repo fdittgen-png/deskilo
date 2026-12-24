@@ -207,7 +207,7 @@ void main() {
       ),
     );
     expect(saved, isEmpty);
-    expect(find.text(l10n.fecContractFailed('dates')), findsOneWidget);
+    expect(find.textContaining(l10n.fecContractFailed('dates')), findsOneWidget);
   });
 
   group('the year archive', () {

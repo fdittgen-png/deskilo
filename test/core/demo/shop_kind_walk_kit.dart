@@ -52,10 +52,10 @@ Future<void> walkShopKind(WidgetTester tester, Size size) async {
   await _tap(tester, find.byKey(const ValueKey('business-kind-shop-type')));
   await tester.tap(find.text(_en.shopTypeBakery).last);
   await _frames(tester);
-  // the stock asks for consent: the owner reads it among the proposals and ticks it
-  final consent = find.byKey(const ValueKey('business-kind-consent-stockManagement'));
-  await tester.scrollUntilVisible(consent, 200, scrollable: find.byType(Scrollable).last);
-  await _tap(tester, consent);
+  // the owner reads the stock among what comes on, ticked already
+  final stock = find.byKey(const ValueKey('business-kind-on-stockManagement'));
+  await tester.scrollUntilVisible(stock, 200, scrollable: find.byType(Scrollable).last);
+  expect(tester.widget<CheckboxListTile>(stock).value, isTrue);
   await _tap(tester, find.byKey(const ValueKey('business-kind-save')));
 
   router.go('/stock');

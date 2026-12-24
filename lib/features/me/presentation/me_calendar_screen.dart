@@ -29,7 +29,6 @@ import '../../../core/time/personal_day.dart';
 import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
-import '../../../core/ui/calendar/calendar_group_style.dart';
 import '../../../core/ui/calendar/calendar_month_grid.dart';
 import '../../../core/ui/calendar/calendar_view.dart';
 import '../../../core/ui/calendar/calendar_view_bar.dart';
@@ -73,7 +72,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
   CalendarSelection? _selection;
   DateTime? _day;
   String? _business;
-  CalendarGroup? _group;
+  MeCalendarFilter? _group;
 
   /// At the desk: the key of the date shown beside the calendar (null: the day's dates).
   String? _picked;
@@ -105,7 +104,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
 
   void _today(CalendarSelection s, DateTime today) => _jump(s, today);
 
-  void _filter(String? business, CalendarGroup? group) => setState(() {
+  void _filter(String? business, MeCalendarFilter? group) => setState(() {
     _business = business;
     _group = group;
   });
@@ -407,10 +406,10 @@ class _MeCalendarBody extends StatelessWidget {
   final DateTime day;
   final List<MeCalendarItem> items;
   final String? business;
-  final CalendarGroup? group;
+  final MeCalendarFilter? group;
   final ValueChanged<DateTime> onDay;
-  /// The business and the group the dates are narrowed to (null: all).
-  final void Function(String? business, CalendarGroup? group) onFilter;
+  /// The business and the filter the dates are narrowed to (null: all).
+  final void Function(String? business, MeCalendarFilter? group) onFilter;
   final ValueChanged<MeCalendarItem> onOpen;
 
   @override
@@ -421,11 +420,11 @@ class _MeCalendarBody extends StatelessWidget {
     final groupsByDay = <DateTime, Set<CalendarGroup>>{};
     final countsByDay = <DateTime, int>{};
     for (final i in shown) {
-      final d = personalDateOf(i.at);
+      final d = i.shownOn;
       (groupsByDay[d] ??= {}).add(meCalendarGroupOf(i.kind));
       countsByDay[d] = (countsByDay[d] ?? 0) + 1;
     }
-    final listed = selection.view == CalendarView.agenda ? shown : [for (final i in shown) if (personalDateOf(i.at) == day) i];
+    final listed = selection.view == CalendarView.agenda ? shown : [for (final i in shown) if (i.shownOn == day) i];
     return ListView(
       key: const ValueKey('me-calendar'),
       padding: AppSpacing.smH,
@@ -435,10 +434,10 @@ class _MeCalendarBody extends StatelessWidget {
         Wrap(
           spacing: AppSpacing.sm,
           children: [
-            for (final g in CalendarGroup.values)
+            for (final g in MeCalendarFilter.offered(items, group))
               FilterChip(
                 key: ValueKey('me-calendar-group-${g.name}'),
-                label: Text(calendarGroupLabel(l10n, g)),
+                label: Text(g.label(l10n)),
                 selected: group == g,
                 onSelected: (on) => onFilter(business, on ? g : null),
               ),

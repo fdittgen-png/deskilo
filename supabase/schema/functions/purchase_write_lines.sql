@@ -44,6 +44,10 @@ begin
       raise exception 'the recoverable tax lies between 0 and the tax';
     end if;
     v_kind := coalesce(nullif(e ->> 'recognition_kind', ''), 'unresolved');
+    if coalesce((e ->> 'is_service')::boolean, false) and v_kind <> 'operating' then
+      perform public.refuse('DKG11', jsonb_build_object('field', format('lines[%s].is_service', n - 1), 'reason', 'not_operating'),
+        'a bought service is a day-to-day cost');
+    end if;
     -- Where the cost belongs: the space's own site and resource, never
     -- another space's; a resource alone names its site.
     v_site := nullif(e ->> 'cost_site_id', '')::uuid;
@@ -90,14 +94,14 @@ begin
       (workspace_id, purchase_id, line_no, description, quantity, unit, gross_cents,
        net_cents, tax_cents, tax_rate_percent, recoverable_tax_cents,
        nonrecoverable_tax_cents, tax_component_keys, supply, recognition_kind,
-       cost_site_id, resource_kind, resource_id, service_id)
+       cost_site_id, resource_kind, resource_id, service_id, is_service)
     values
       (p_workspace_id, p_purchase_id, n, left(coalesce(e ->> 'description', ''), 500),
        v_qty, left(coalesce(e ->> 'unit', ''), 20),
        v_gross, v_net, v_tax, nullif(e ->> 'tax_rate_percent', '')::numeric, v_rec,
        case when v_rec is null then null else v_tax - v_rec end,
        coalesce(array(select jsonb_array_elements_text(e -> 'tax_component_keys')), '{}'),
-       e -> 'supply', v_kind, v_site, v_rkind, v_rid, v_item);
+       e -> 'supply', v_kind, v_site, v_rkind, v_rid, v_item, coalesce((e ->> 'is_service')::boolean, false));
   end loop;
 end;
 $function$

@@ -49,6 +49,9 @@ abstract final class PgCode {
   /// `raise_exception`: a bare `raise exception`, never a refusal the app maps.
   static const raiseException = 'P0001';
 
+  /// PostgREST: a read embeds a table it finds no relationship to.
+  static const pgrstNoRelationship = 'PGRST200';
+
   /// PostgREST: the function is not in the schema cache.
   static const pgrstFunctionNotFound = 'PGRST202';
 

@@ -132,7 +132,7 @@ void main() {
     await tester.tap(find.byKey(const Key('demo-entry-start')));
     await tester.pumpAndSettle();
     expect(container.read(demoEntryProvider), isFalse);
-    expect(find.byType(SnackBar), findsOneWidget);
+    expect(find.textContaining('Allow site data for this page'), findsOneWidget);
   });
 
   testWidgets('normal Demo leave clears the tab marker', (tester) async {

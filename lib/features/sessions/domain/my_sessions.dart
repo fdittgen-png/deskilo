@@ -11,6 +11,7 @@ import 'package:meta/meta.dart';
 import '../../../core/data/host_composition.dart';
 import '../../../core/data/host_read.dart';
 import 'session_booking.dart' show SessionBookingState;
+import 'session_leaders.dart';
 
 const int _schemaVersion = 1;
 
@@ -36,6 +37,7 @@ class MySessionItem implements HostRow {
     this.offeredUntil,
     this.cancelDeadline,
     this.appointment = false,
+    this.leaders = const [],
   });
 
   factory MySessionItem.fromJson(Object? raw, {required String context}) {
@@ -64,6 +66,7 @@ class MySessionItem implements HostRow {
       cancelDeadline: r.dateTimeOrNull('cancel_deadline')?.toUtc(),
       // 1196: the session's origin; a host before it names none, and its sessions read as classes.
       appointment: r.stringOrNull('origin') == 'appointment',
+      leaders: sessionLeadersWithLead(r, r.string('practitioner_name')),
     );
   }
 
@@ -82,6 +85,13 @@ class MySessionItem implements HostRow {
   /// Who gives the session and where; empty when the host names none.
   final String practitionerName;
   final String roomName;
+
+  /// Who leads it, the lead first, as far as the host names them to this person; empty when it names [practitionerName]
+  /// alone.
+  final List<SessionLeader> leaders;
+
+  /// The names shown with it, the lead first; empty when the host names nobody.
+  List<String> get leaderNames => leaderNamesOf(leaders, lead: practitionerName);
   @override
   final DateTime startsAt;
   final DateTime endsAt;

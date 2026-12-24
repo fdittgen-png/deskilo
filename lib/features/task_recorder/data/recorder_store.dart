@@ -72,6 +72,14 @@ abstract interface class RecorderLogBackend {
   Future<void> delete(String key);
 }
 
+/// A storage that keeps one log in several places, so that parts can outlive
+/// the log they belong to.
+abstract interface class RecorderLogLeftovers {
+  /// Deletes the parts whose log no longer exists. Nobody can read them, and
+  /// their recording was deleted.
+  Future<void> removeLeftovers();
+}
+
 /// The log line format version.
 const int _recorderLogVersion = 1;
 
@@ -171,16 +179,41 @@ class RecorderStore implements RecordingSink {
     );
   }
 
-  /// Deletes recordings older than the retention period. Returns how
-  /// many went.
+  /// Deletes recordings older than the retention period, once after the
+  /// start of the app. Returns how many went. Only one that was read, with
+  /// a date that is past, goes: a file that could not be read just now may
+  /// be a good recording of today, so it stays until its owner deletes it.
+  /// One that cannot be deleted does not keep the others.
   Future<int> purgeExpired() async {
+    if (_backend case final RecorderLogLeftovers storage) {
+      try {
+        await storage.removeLeftovers();
+      } on Object catch (e, st) {
+        TraceLogger.instance.warn(
+          'recorder',
+          'parts of deleted recordings stay for now (${e.runtimeType})',
+          error: e, stackTrace: st,
+        );
+      }
+    }
     final cutoff = _clock.now().subtract(limits.retention);
     var purged = 0;
     for (final stored in await list()) {
       final created = stored.createdAt;
-      if (created == null || created.isBefore(cutoff)) {
+      if (stored.status == StoredStatus.unreadable ||
+          created == null ||
+          !created.isBefore(cutoff)) {
+        continue;
+      }
+      try {
         await _backend.delete(_key(stored.id));
         purged++;
+      } on Object catch (e, st) {
+        TraceLogger.instance.warn(
+          'recorder',
+          'an expired recording was not deleted (${e.runtimeType})',
+          error: e, stackTrace: st,
+        );
       }
     }
     return purged;

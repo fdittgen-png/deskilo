@@ -32,6 +32,7 @@ final suppliersProvider = FutureProvider.autoDispose
         ref.watch(supplierRepositoryProvider).fetchSuppliers(workspaceId),
         (suppliers, keys) => [for (final s in suppliers) recordingSupplier(s, keys)],
       ),
+      name: 'suppliersProvider',
     );
 
 /// What the invented name of each supplier is made from while the app is being filmed, for every record that names one:
@@ -87,6 +88,7 @@ final supplierReviewsProvider = FutureProvider.autoDispose
         if (!ref.watch(recordingPrivacyProvider)) return read;
         return read.then((reviews) => [for (final r in reviews) recordingSupplierReview(r)]);
       },
+      name: 'supplierReviewsProvider',
     );
 
 /// One supplier's bank-detail revisions, newest first (managers only); while the app is filmed, of the invented supplier.
@@ -101,4 +103,5 @@ final supplierBankHistoryProvider = FutureProvider.autoDispose
         ref.watch(supplierRepositoryProvider).fetchBankHistory(key.workspaceId, key.supplierId),
         (history, keys) => [for (final r in history) recordingSupplierBank(r, key.supplierId, keys)],
       ),
+      name: 'supplierBankHistoryProvider',
     );

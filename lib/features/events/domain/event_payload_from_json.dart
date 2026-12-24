@@ -100,6 +100,12 @@ extension EventPayloadValues on WorkspaceEvent {
   /// #4325 -- the e-invoice was prepared and never sent.
   bool get einvoicePreparedOnly => payload['phase'] == 'prepared';
 
+  /// The supplier's number on the bill the entry is about; empty where it had none.
+  String get billReference => switch (payload['reference']) {
+    final String reference => reference,
+    _ => '',
+  };
+
   /// A kiosk device was revoked, not enrolled.
   bool get kioskRevoked => payload['change'] == 'revoked';
 

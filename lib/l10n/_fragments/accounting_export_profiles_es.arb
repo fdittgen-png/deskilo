@@ -103,7 +103,7 @@
   "@datevKeepProfileHint": {
     "description": "#4532 accounting export profiles: datevKeepProfileHint"
   },
-  "datevProfileNotKept": "Los números se usaron en esta exportación pero no se guardaron.",
+  "datevProfileNotKept": "Los números se usaron en esta exportación pero no se guardaron. {why}",
   "@datevProfileNotKept": {
     "description": "#4532 accounting export profiles: datevProfileNotKept"
   }

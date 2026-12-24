@@ -22,6 +22,7 @@ import '../../features/money/providers/money_providers.dart' show allServicesPro
 import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/domain/session_room_reservations.dart';
+import '../../features/sessions/presentation/session_leader_words.dart';
 import '../../features/sessions/presentation/session_room_hold_sheet.dart';
 import '../../features/sessions/presentation/widgets/session_room_holds.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
@@ -83,7 +84,7 @@ class DeskPlannerWeek extends ConsumerWidget {
         open: (day) => _openDay(context, day),
         details: (s) => [
           if (s.roomId == null) online else ?names.rooms[s.roomId],
-          ?names.practitioners[s.practitionerId],
+          if (s.leaderNamesIn(names.practitioners) case final who when who.isNotEmpty) leaderNamesJoined(context.l10n, who),
         ].join(' · '),
       ),
     );
@@ -168,6 +169,7 @@ class DeskPlannerWeek extends ConsumerWidget {
         ),
         dayOf: calendar.dateOf,
         otherName: _otherName(read, context.l10n.sessionPlannerOnline),
+        leadersOf: _leadersOf(read),
         actions: editor?.actions,
       ),
     );
@@ -205,6 +207,12 @@ class DeskPlannerWeek extends ConsumerWidget {
       PlanColumnSource.rooms => names.practitioners[s.practitionerId] ?? '',
       PlanColumnSource.practitioners => s.roomId == null ? online : names.rooms[s.roomId] ?? '',
     };
+  }
+
+  /// The names of everybody who leads a class, the lead first, as far as the practitioners are read.
+  List<String> Function(PlannedSession) _leadersOf(_Read read) {
+    final names = _namesOf(read).practitioners;
+    return (s) => s.leaderNamesIn(names);
   }
 
   /// The draft beside or below the grid of the [visible] days, once all it needs is read.

@@ -41,7 +41,7 @@ final class DemoVisitProvider
   }
 }
 
-String _$demoVisitHash() => r'8fb536e1383e858ac9eb57892d75239822cc9874';
+String _$demoVisitHash() => r'45acbdef91f08feb589ea85390ada5fcbd2c5ae4';
 
 abstract class _$DemoVisit extends $Notifier<DemoOrigin?> {
   DemoOrigin? build();

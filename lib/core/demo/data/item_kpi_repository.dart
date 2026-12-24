@@ -27,7 +27,11 @@ class DemoItemKpiRepository implements ItemKpiRepository {
     required this.services,
     required this.now,
     this.currency = 'EUR',
+    this.ready,
   });
+
+  /// What the business's stock still writes into its money; the figures wait for it.
+  final Future<void>? ready;
 
   final FakePurchaseRepository purchases;
   final List<Invoice> Function() invoices;
@@ -54,6 +58,7 @@ class DemoItemKpiRepository implements ItemKpiRepository {
     required String fromMonth,
     required String toMonth,
   }) async {
+    await ready;
     bool inRange(String m) =>
         m.compareTo(fromMonth) >= 0 && m.compareTo(toMonth) <= 0;
     final names = {for (final s in services()) s.id: s.name};

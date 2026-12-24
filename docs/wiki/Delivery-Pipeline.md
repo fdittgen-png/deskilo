@@ -12,7 +12,7 @@ This page is the operating manual for how DesKilo's parallel development session
 |---|---|---|
 | **Owner** | the project's human owner | Priorities, desk walks (lists of issues found by using the app), product decisions that change meaning, spending, access rights, destructive database changes, production, board flashing. Talks only to the Coordinator. |
 | **Coordinator** | one session | The order of work, the packages, every question a lane has, design decisions the owner delegated, an item that turned red twice, the memory and disk of the machine, and the measurement every three hours. Builds items of its own beside that. |
-| **Lead** | one session (Dev1) | The machinery: the merge queue, the batches, routing every red to its owner, the steps after a merge, tidying the shared clone once a day. |
+| **Lead** | one session (Dev1) | The machinery: the merge queue, the batches, routing every red to its owner, the steps after a merge, tidying the shared clone twice a day. |
 | **Lanes** | two implementing sessions (Dev2, Dev3), a third one only while memory allows | One package each, with at most two helpers, each in its own worktree: code, tests, docs, Demo, setup; one check; one READY push. |
 
 The Coordinator decides design questions within the owner's delegation and records each decision on its issue. Only decisions that change what the product means, that cost money or that destroy data go to the owner.
@@ -53,7 +53,7 @@ flowchart LR
 4. A migration and its pgTAP files run on the development machine's own database while they are written (`db.py`, seconds), which also writes the contract, policies and function files to commit. No session runs SQL on a hosted database.
 5. The session that wrote the brief reads the whole difference once.
 6. When the item is done, merge the newest int, read what came in with it that touches the item's pages, and run **one** check on the result:
-   - an item with a migration, or one with more than 500 picked test files (*wide*): `check.sh` on the development machine, about six minutes. When the machine is busy, the command sends its tests to CI itself (`CHECK IN CI`) and names the run, whose green answer is the same evidence;
+   - an item with a migration, or one with more than 500 picked test files (*wide*): `check.sh` on the development machine, six to nine minutes. The source rules and the analyzer come first, and a red one ends it after three to five. When the machine is busy, the command sends its tests to CI itself (`CHECK IN CI`) and names the run, whose green answer is the same evidence;
    - every other item: `preview.sh`, the cheap looks here and then one run in CI.
 7. A red answer names everything it found; `red.py RUN` shows each failure of a run with its cause in one answer. Fix all of it, then ask once more. Exit 75 (no memory free), exit 99 (stopped by the guard) and a cancelled run are no verdict: run again, repair nothing.
 8. READY is a push to `refs/ready/<branch>` with a note: what it does, the evidence (`CHECK GREEN <sha>`, with `database green here` for a migration, or the lint preview's run id), Closes or Refs. A finished check is not repeated because int has moved since; the merge run decides.
@@ -165,7 +165,7 @@ Asked on 23 December what helped and what cost most, the Lead and the two implem
 ## Shared machine resources
 
 - **Memory.** All heavy jobs of all sessions share one budget of 7 GB on the machine's 16 (`ram.py`). Each tool books its share and waits until there is room; any other job over 1 GB runs as `ram.py run NAME MB -- COMMAND`. A hook refuses a bare `flutter test` or `dart analyze`. The guard stops a run that grows past its share.
-- **Git.** The automatic maintenance of the shared clone is off. Every fetch could start it, and several at once used up the memory. The Lead tidies the clone once a day while nothing else runs.
+- **Git.** The automatic maintenance of the shared clone is off. Every fetch could start it, and several at once used up the memory. The Lead tidies the clone twice a day while nothing else runs.
 - **Disk.** Worktrees and build output fill the disk fast. A worktree goes as soon as its item is merged. Below 15 GB of free disk, cleaning up comes before anything else.
 - **CI machines.** About 20 run at the same time for all sessions together. A run that nobody needs any more is cancelled, and a run that a later one repeats is not started.
 

@@ -20,7 +20,11 @@ class DemoFinanceKpiRepository implements FinanceKpiRepository {
     required this.money,
     required this.workspaces,
     required this.now,
+    this.ready,
   });
+
+  /// What the business's stock still writes into its money; the figures wait for it.
+  final Future<void>? ready;
 
   final DemoMoney money;
   final FakeWorkspaceRepository workspaces;
@@ -35,9 +39,9 @@ class DemoFinanceKpiRepository implements FinanceKpiRepository {
     required String fromMonth,
     required String toMonth,
   }) async {
+    await ready;
     final workspace = workspaces.workspaces
-        .where((w) => w.id == workspaceId)
-        .firstOrNull;
+        .where((w) => w.id == workspaceId).firstOrNull;
     final currency = workspace?.currencyCode.trim().toUpperCase() ?? '';
     if (currency.isEmpty) {
       throw const KpiUnavailable('the workspace has no currency');

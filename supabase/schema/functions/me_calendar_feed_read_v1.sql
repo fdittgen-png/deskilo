@@ -39,7 +39,7 @@ begin
     -- and one the person has not accepted stays out of it: only what they arranged or said yes to
     continue when v_item ->> 'kind' = 'meeting' and v_item ->> 'state' not in ('organiser', 'accepted');
     if v_row.detail = 'busy' then
-      -- busy: only what takes the person's time, with no word of what or where
+      -- busy: only what takes the person's time, with no word of what or where; a day without an hour takes none
       continue when v_item ->> 'until' is null;
       v_out := v_out || jsonb_build_object(
         'uid', encode(extensions.digest('deskilo-me|' || (v_item ->> 'key'), 'sha256'), 'hex') || '@deskilo.app',
@@ -47,7 +47,7 @@ begin
     else
       v_out := v_out || jsonb_build_object(
         'uid', encode(extensions.digest('deskilo-me|' || (v_item ->> 'key'), 'sha256'), 'hex') || '@deskilo.app',
-        'start', v_item -> 'at', 'end', v_item -> 'until', 'day', v_item -> 'day',
+        'start', v_item -> 'at', 'end', v_item -> 'until', 'day', v_item -> 'day', 'all_day', v_item -> 'all_day',
         'title', case when coalesce(v_item ->> 'title', '') = '' then v_item ->> 'kind' else v_item ->> 'title' end,
         'kind', v_item -> 'kind', 'business', v_item -> 'business', 'number', v_item -> 'number');
     end if;

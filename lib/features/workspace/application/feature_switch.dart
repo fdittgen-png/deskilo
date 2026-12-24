@@ -53,7 +53,7 @@ class FeatureSwitchPlan {
   /// own switches stay as they are and come back with it.
   final List<WorkspaceFeature> waiting;
 
-  /// Alpha or beta features this switch turns on, each needing a yes.
+  /// Alpha features this switch turns on, each needing a yes.
   final List<WorkspaceFeature> needsConsent;
 
   bool get isNoOp => flags.isEmpty;
@@ -98,6 +98,29 @@ FeatureSwitchPlan planFeatureSwitch({
       for (final f in changes.keys)
         if (changes[f]! && needsOptIn(f)) f,
     ],
+  );
+}
+
+/// The plan for switching [features] on together over the [raw] stored set: one delta, one read-set, with what each of
+/// them needs. The first of them stands as the plan's own feature.
+FeatureSwitchPlan planFeaturesTogether({
+  required Set<WorkspaceFeature> raw,
+  required List<WorkspaceFeature> features,
+  bool Function(WorkspaceFeature) needsOptIn = _needsOptIn,
+}) {
+  final plans = [
+    for (final f in features) planFeatureSwitch(raw: raw, feature: f, value: true, needsOptIn: needsOptIn),
+  ];
+  return FeatureSwitchPlan(
+    feature: features.first,
+    value: true,
+    flags: {for (final p in plans) ...p.flags},
+    expected: {for (final p in plans) ...p.expected},
+    alsoOn: [
+      for (final f in {for (final p in plans) ...p.alsoOn})
+        if (!features.contains(f)) f,
+    ],
+    needsConsent: {for (final p in plans) ...p.needsConsent}.toList(),
   );
 }
 

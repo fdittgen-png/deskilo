@@ -22,6 +22,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_error_summary.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -405,7 +406,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
     if (change.switchOff.isNotEmpty && !await _confirmOff(l10n)) return;
     if (!mounted) return;
     setState(() => _busy = true);
-    final messenger = ScaffoldMessenger.of(context);
+    final page = AppSnack.pageOf(context);
     await runGuarded(
       context,
       domain: 'workspace',
@@ -423,9 +424,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
             await saveSetupJourney(ref, workspaceId: workspace.id, answers: _answers, levels: vector,
                 expectedVersion: journeyVersion, provenance: provenance);
           }
-          messenger.showSnackBar(
-            SnackBar(content: Text(l10n.setupLevelsApplied)),
-          );
+          if (page.mounted) AppSnack.success(page, l10n.setupLevelsApplied);
           // The space now does what was chosen: the levels read from it.
           _answered = false;
           _touched.clear();
@@ -434,9 +433,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
           TraceLogger.instance.log(TraceLevel.info, 'workspace', 'setup_levels_screen: SetupJourneyConflict handled', error: e, stackTrace: st);
           // The answers someone else saved are shown instead of these, never overwritten (#3713: on a server that writes
           // the change whole, these features were not applied either).
-          messenger.showSnackBar(
-            SnackBar(content: Text(l10n.setupJourneyConflict)),
-          );
+          if (page.mounted) AppSnack.error(page, l10n.setupJourneyConflict);
           _restored = false;
           _answered = false;
           _touched.clear();
@@ -444,9 +441,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
         } on FeatureFlagsConflict catch (e, st) {
           TraceLogger.instance.log(TraceLevel.info, 'workspace', 'setup_levels_screen: FeatureFlagsConflict handled', error: e, stackTrace: st);
           // Nothing was written: the owner looks again at what is there.
-          messenger.showSnackBar(
-            SnackBar(content: Text(l10n.setupLevelsConflict)),
-          );
+          if (page.mounted) AppSnack.error(page, l10n.setupLevelsConflict);
           ref.invalidate(myWorkspacesProvider);
         }
       },

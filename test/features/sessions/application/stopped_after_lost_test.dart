@@ -2,7 +2,9 @@
 //
 // Every session command sent again after a lost answer, to a server that is too slow and undoes that second attempt:
 // the first may stand, so the command is still without an answer and keeps its request id. Stopped the first time, it
-// was not done, and the next one is a new request.
+// was not done, and the next one is a new request. An answer that did not come in time is lost, never a refusal.
+import 'dart:async' show TimeoutException;
+
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/trace/refusal_text.dart';
 import 'package:deskilo/features/sessions/application/appointment_reassign_commands.dart';
@@ -32,14 +34,12 @@ import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-/// A connection that dropped after the server may have acted.
-class _Lost implements Exception {}
-
 const _stopped = PostgrestException(message: 'canceling statement due to statement timeout', code: PgCode.queryCanceled);
 
 /// A server every command fails on with [error]; the request ids it was sent.
 class _Server {
-  Exception error = _Lost();
+  /// No answer in time: the server may have acted all the same.
+  Exception error = TimeoutException('no answer');
   final sent = <String>[];
 
   /// Records the request id of [call] and fails.
@@ -125,52 +125,50 @@ const _move = (sessionId: 's-1', practitionerId: 'p-1', roomId: null);
 /// One command of each kind over a server, to be sent as often as the test wants.
 final _commands = <String, Future<Object?> Function() Function(_Server server)>{
   'booking': (s) {
-    final c = SessionBookingCommands(_Bookings(s), isLost: _isLost);
+    final c = SessionBookingCommands(_Bookings(s));
     return () => c.book('ws-1', sessionId: 's-1', memberId: 'm-1');
   },
   'join request': (s) {
-    final c = SessionJoinRequestCommands(_Joins(s), isLost: _isLost);
+    final c = SessionJoinRequestCommands(_Joins(s));
     return () => c.withdraw('ws-1', joinRequestId: 'j-1');
   },
   'place settlement': (s) {
-    final c = PlaceSettleCommands(_Settlements(s), isLost: _isLost);
+    final c = PlaceSettleCommands(_Settlements(s));
     return () => c.settle('ws-1', bookingId: 'b-1', how: SettleHow.pass);
   },
   'cancellation by the business': (s) {
-    final c = BusinessCancelCommands(_Cancels(s), isLost: _isLost);
+    final c = BusinessCancelCommands(_Cancels(s));
     return () => c.cancel('ws-1', bookingId: 'b-1', compensationMinor: 0);
   },
   'room reservation': (s) {
-    final c = SessionRoomReservationCommands(_Rooms(s), isLost: _isLost);
+    final c = SessionRoomReservationCommands(_Rooms(s));
     return () => c.cancel('ws-1', reservationId: 'r-1');
   },
   'door': (s) {
-    final c = SessionDoorCommands(_Door(s), isLost: _isLost);
+    final c = SessionDoorCommands(_Door(s));
     return () => c.checkIn('ws-1', badgeToken: 'badge');
   },
   'roster': (s) {
-    final c = SessionRosterCommands(_Rosters(s), isLost: _isLost);
+    final c = SessionRosterCommands(_Rosters(s));
     return () => c.checkIn('ws-1', bookingId: 'b-1');
   },
   'publication': (s) {
-    final c = SessionPlanCommands(_Changes(s), isLost: _isLost);
+    final c = SessionPlanCommands(_Changes(s));
     return () => c.publish('ws-1', const SessionChangeSet(id: 'd-1', revision: 1));
   },
   'reassignment': (s) {
-    final c = AppointmentReassignCommands(_Reassigns(s), isLost: _isLost);
+    final c = AppointmentReassignCommands(_Reassigns(s));
     return () => c.send('ws-1', _move);
   },
   'desk task': (s) {
-    final c = DeskTaskCommands(_Tasks(s), isLost: _isLost);
+    final c = DeskTaskCommands(_Tasks(s));
     return () => c.send('ws-1', _task);
   },
   'booking for a client': (s) {
-    final c = ClientBookingCommands(_Clients(s), isLost: _isLost);
+    final c = ClientBookingCommands(_Clients(s));
     return () => c.book('ws-1', sessionId: 's-1', client: _clara);
   },
 };
-
-bool _isLost(Object error) => error is _Lost;
 
 void main() {
   for (final MapEntry(key: what, value: over) in _commands.entries) {

@@ -6,12 +6,10 @@
 // registry.
 import 'package:flutter/material.dart';
 
-import '../../../../core/calendar/calendar_item.dart' show CalendarGroup;
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/personal_day.dart';
 import '../../../../core/ui/calendar/calendar_group_style.dart';
 import '../../../../core/ui/calendar/calendar_view.dart';
 import '../../../../core/ui/date_field.dart';
@@ -22,7 +20,7 @@ import '../kit/me_tokens.dart';
 import '../me_calendar_style.dart';
 import 'me_calendar_desk_grid.dart';
 
-/// The filters' column: the businesses' names and the three groups.
+/// The filters' column: the businesses' names, the three groups and the projects.
 const double _filtersWidth = 260;
 
 /// How wide a meeting is drawn while it is carried.
@@ -177,12 +175,12 @@ class MeCalendarDeskBody extends StatelessWidget {
   final DateTime day;
   final List<MeCalendarItem> items;
   final String? business;
-  final CalendarGroup? group;
+  final MeCalendarFilter? group;
 
   /// The key of the date picked, shown in the pane (null: the day's dates).
   final String? picked;
   final ValueChanged<DateTime> onDay;
-  final void Function(String? business, CalendarGroup? group) onFilter;
+  final void Function(String? business, MeCalendarFilter? group) onFilter;
   final ValueChanged<MeCalendarItem?> onPick;
   final ValueChanged<MeCalendarItem> onOpen;
 
@@ -192,7 +190,7 @@ class MeCalendarDeskBody extends StatelessWidget {
     Color colorOf(String id) => meCalendarBusinessColor(context, id);
     final byDay = <DateTime, List<MeCalendarItem>>{};
     for (final i in meCalendarShown(items, business, group)) {
-      (byDay[personalDateOf(i.at)] ??= []).add(i);
+      (byDay[i.shownOn] ??= []).add(i);
     }
     Widget chip(MeCalendarItem i, {bool compact = false}) {
       final drawn = MeCalendarChip(
@@ -221,6 +219,7 @@ class MeCalendarDeskBody extends StatelessWidget {
       colorOf: colorOf,
       business: business,
       group: group,
+      offered: MeCalendarFilter.offered(items, group),
       onFilter: onFilter,
     );
     final grid = switch (selection.view) {
@@ -292,8 +291,12 @@ class _Filters extends StatelessWidget {
     required this.colorOf,
     required this.business,
     required this.group,
+    required this.offered,
     required this.onFilter,
   });
+
+  /// The filters shown as chips.
+  final List<MeCalendarFilter> offered;
 
   final Map<String, String> businesses;
   final Color Function(String id) colorOf;
@@ -302,10 +305,10 @@ class _Filters extends StatelessWidget {
   final bool inlined;
 
   _Filters inline() =>
-      _Filters(businesses: businesses, colorOf: colorOf, business: business, group: group, onFilter: onFilter, inlined: true);
+      _Filters(businesses: businesses, colorOf: colorOf, business: business, group: group, offered: offered, onFilter: onFilter, inlined: true);
   final String? business;
-  final CalendarGroup? group;
-  final void Function(String? business, CalendarGroup? group) onFilter;
+  final MeCalendarFilter? group;
+  final void Function(String? business, MeCalendarFilter? group) onFilter;
 
   @override
   Widget build(BuildContext context) {
@@ -329,12 +332,12 @@ class _Filters extends StatelessWidget {
         ),
     ];
     final groups = [
-      for (final g in CalendarGroup.values)
+      for (final g in offered)
         FilterChip(
           key: ValueKey('me-calendar-group-${g.name}'),
           showCheckmark: false,
-          avatar: Icon(calendarGroupIcon(g), size: MeSpace.s4, color: calendarGroupColor(Theme.of(context).colorScheme, g)),
-          label: Text(calendarGroupLabel(l10n, g)),
+          avatar: Icon(g.icon, size: MeSpace.s4, color: calendarGroupColor(Theme.of(context).colorScheme, g.group)),
+          label: Text(g.label(l10n)),
           selected: group == g,
           onSelected: (on) => onFilter(business, on ? g : null),
         ),
@@ -421,14 +424,14 @@ class _DatePane extends StatelessWidget {
     final l10n = context.l10n;
     final format = personalFormatOf(context);
     final text = Theme.of(context).textTheme;
-    final kind = meCalendarKindLabel(l10n, item.kind);
+    final kind = meCalendarItemKind(l10n, item);
     final amount = item.amountMinor;
     final number = item.number;
     final until = item.until;
     final when = [
-      format.dates(DateShape.weekdayDate).format(item.at),
-      format.time(item.at),
-      if (until != null) format.time(until),
+      format.dates(DateShape.weekdayDate).format(item.day ?? item.at),
+      meCalendarTimeOf(l10n, format, item),
+      if (until != null && !item.allDay) format.time(until),
     ].join(' · ');
     return ListView(
       key: ValueKey('me-calendar-date-pane-${item.key}'),

@@ -2,7 +2,6 @@
 
 import 'dart:async' show scheduleMicrotask;
 
-import 'package:flutter/widgets.dart' show WidgetsBinding;
 import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderListenableSelect;
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -11,6 +10,7 @@ import '../core/backend/app_floor.dart';
 import '../core/backend/schema_version.dart';
 import '../core/demo/demo_reload_marker.dart';
 import '../core/demo/demo_reload_marker_provider.dart';
+import '../core/navigation/routes.dart' show kHomeAddress;
 import '../core/trace/trace_place.dart';
 import '../features/auth/providers/auth_providers.dart';
 import '../features/kiosk/providers/kiosk_mode.dart';
@@ -23,8 +23,10 @@ import 'entry_intents.dart';
 import 'entry_resumption.dart';
 import 'format_surface_sync.dart';
 import 'not_found/not_found_page.dart';
+import 'opening_route.dart';
 import 'page_routes.dart';
 import 'resume_places.dart';
+import 'route_classes.dart' show kDefaultHome;
 import 'route_env.dart';
 import 'route_ownership.dart' show currentPatternOf;
 import 'route_redirect.dart';
@@ -55,6 +57,7 @@ import 'routes/vat_filing_profile_routes.dart';
 import 'routes/workspace_routes.dart';
 import 'shell/desk_frame.dart' show deskModalObserverProvider;
 import 'shell/shell_routes.dart';
+import 'start_page.dart';
 
 export 'shell/shell_destinations.dart' show ShellBranch;
 
@@ -79,7 +82,9 @@ GoRouter router(Ref ref) {
     scheduleMicrotask(() {
       asking = false;
       if (!ref.mounted) return;
+      final keeper = ref.read(resumeKeeperProvider)..reasking = true;
       reaskRedirect(router);
+      keeper.reasking = false;
       // Whoever may stay where they already are has arrived there only now.
       if (router.routerDelegate.currentConfiguration.isNotEmpty) spendOnArrival(router, ref);
     });
@@ -118,24 +123,25 @@ GoRouter router(Ref ref) {
     // the way to sign-in: its destination is where sign-in returns to.
     ..listen(entryIntentsProvider, (_, _) => reask())
     // Where a cold start goes, once it is known (resume_places.dart).
-    ..listen(startPlaceProvider, (_, _) => reask());
+    ..listen(startPlaceProvider, (_, _) => reask())
+    // The start page of whoever waits for it (route_env.dart).
+    ..listen(startPageProvider, (_, _) => reask());
 
   // #3065 — a screen opened with push shows its own address, so reload and
   // Back return to it and it can be shared.
   GoRouter.optionURLReflectsImperativeAPIs = true;
   final env = RouteEnv(ref);
   final marker = ref.read(demoReloadMarkerProvider);
-  final platformUri = Uri.tryParse(
-    WidgetsBinding.instance.platformDispatcher.defaultRouteName,
-  ) ?? Uri();
-  final route = platformUri.fragment.startsWith('/')
-      ? Uri.tryParse(platformUri.fragment) ?? platformUri
-      : platformUri;
+  final route = ref.read(openingRouteProvider);
   final recoverDemo = marker != null && needsDemoReloadEntry(marker.read(), route);
+  ref.read(resumeKeeperProvider)
+    ..awaitsHome = !recoverDemo && (route.path.isEmpty || route.path == kHomeAddress)
+    ..sentThere = true
+    ..openedByLink = route.path == kDefaultHome;
   router = GoRouter(
-    // The Reserve hub is the app's home (the centre button's form): it
-    // is what opens on start, after sign-in and after onboarding.
-    initialLocation: recoverDemo ? '/demo' : '/reserve',
+    // Before the business is read nobody's start page is known: the app opens
+    // on the default location and goes on from there (route_env.dart).
+    initialLocation: recoverDemo ? '/demo' : kDefaultHome,
     overridePlatformDefaultLocation: recoverDemo,
     // #2142 — tells a live task recording that a window opened or
     // closed; does nothing while none is live.
@@ -192,5 +198,11 @@ GoRouter router(Ref ref) {
   }
   router.routerDelegate.addListener(arrived);
   ref.onDispose(() => router.routerDelegate.removeListener(arrived));
+  // Somebody goes somewhere, also before the first page is drawn (a link into the Demo): not the app's own sending.
+  void asked() {
+    if (!keeper.reasking) keeper.sentThere = false;
+  }
+  router.routeInformationProvider.addListener(asked);
+  ref.onDispose(() => router.routeInformationProvider.removeListener(asked));
   return router;
 }

@@ -9,6 +9,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/l10n/context_l10n.dart';
+import '../../core/l10n/lexicon.dart';
 import '../../core/time/workspace_calendar.dart';
 import '../../core/ui/open_modal.dart';
 import '../../features/sessions/domain/session_change_set.dart';
@@ -47,7 +48,7 @@ Future<void> showKeptSessions(
           // #3636 -- with the session notices off, nobody was told
           if (!notified)
             Text(
-              l10n.sessionPlannerBookedNotNotified,
+              Lexicon.kindWord(l10n, 'sessionPlannerBookedNotNotified') ?? l10n.sessionPlannerBookedNotNotified,
               key: const ValueKey('planner-not-notified'),
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
