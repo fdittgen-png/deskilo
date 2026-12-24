@@ -1,0 +1,328 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The classes of one Demo business, from one timetable: the planner, the classes people book, the rosters and Me read the
+// sessions this walk makes, so they name the same ones by the same id, time, room, teacher, leaders and places. A closed
+// day has none, a date cancelled or moved is so for all of them, and a class added to the timetable can be booked.
+import 'package:timezone/timezone.dart' as tz;
+
+import '../../time/workspace_calendar.dart' show workspaceLocationOf;
+import '../demo_clock.dart' show demoDateOf;
+import '../demo_space_ids.dart';
+import '../seed/demo_class_bookings.dart';
+import '../seed/demo_course_features.dart';
+import '../seed/demo_session_seed.dart';
+import 'demo_money.dart';
+import 'demo_sessions.dart' show DemoSessionBooking;
+
+/// The timetable of a Demo business, which tells [changed] once an entry, a date or its people changed.
+class DemoClassTimetable extends InMemorySessionTimetable {
+  DemoClassTimetable({
+    required super.today,
+    required super.location,
+    required super.entries,
+    required super.booked,
+    required super.dates,
+  });
+
+  /// Told after every change, so that the classes people book follow at once.
+  Future<void> Function()? changed;
+
+  @override
+  Future<TimetableSaved> saveEntry(
+    String workspaceId,
+    TimetableEntryDraft draft, {
+    String? id,
+    int? expectedRevision,
+  }) async {
+    final saved = await super.saveEntry(workspaceId, draft, id: id, expectedRevision: expectedRevision);
+    await changed?.call();
+    return saved;
+  }
+
+  @override
+  Future<int> saveDate(
+    String workspaceId,
+    String entryId, {
+    required int expectedRevision,
+    required DateTime recurrenceDate,
+    required DateChange? change,
+  }) async {
+    final revision = await super.saveDate(
+      workspaceId,
+      entryId,
+      expectedRevision: expectedRevision,
+      recurrenceDate: recurrenceDate,
+      change: change,
+    );
+    await changed?.call();
+    return revision;
+  }
+}
+
+/// The weeks of classes of the business [workspaceId] whose money is [money].
+class DemoClassWeek implements SessionPlanReader {
+  DemoClassWeek(this.money, this.workspaceId, {DateTime Function()? clock}) : clock = clock ?? money.clock;
+
+  final DemoMoney money;
+  final String workspaceId;
+
+  /// The Demo's clock.
+  final DateTime Function() clock;
+
+  /// The business's time zone as its settings say; null keeps the one it starts with.
+  String? Function()? zoneName;
+
+  /// The days the business is closed, as they are now.
+  Iterable<DateTime> Function()? closedDays;
+
+  /// The rooms as they were changed since; null reads the ones the Demo starts with.
+  Future<List<SessionRoom>> Function()? roomsNow;
+
+  tz.Location get zone => workspaceLocationOf(
+    zoneName?.call() ?? (workspaceId == demoStudioSpaceId ? demoStudioZone : demoReferenceZone),
+  );
+
+  DateTime get _today => demoDateOf(clock());
+
+  /// The timetable, one for whoever looks at the business.
+  late final DemoClassTimetable timetable = DemoClassTimetable(
+    today: clock,
+    location: () => zone,
+    entries: demoSessionTimetable(_today, now: clock()),
+    booked: demoSessionBooked(_today),
+    dates: demoSessionDateChanges(_today),
+  );
+
+  Future<String> _serviceName(String ws, String id) async =>
+      (await money.commercialTerms.fetchServices(ws, includeInactive: true)).where((s) => s.id == id).firstOrNull?.name ??
+      '';
+
+  late final _plan = TimetableSessionPlan(
+    timetable: timetable,
+    location: () => zone,
+    serviceName: _serviceName,
+    dateChanges: timetable.dateChangesOf,
+    bookedDates: (id) => {...?timetable.booked[id]},
+  );
+
+  /// The same walk with the dates called off, for the bookings they had.
+  late final _withCancelled = TimetableSessionPlan(
+    timetable: timetable,
+    location: () => zone,
+    serviceName: _serviceName,
+    dateChanges: (id) => {
+      for (final e in timetable.dateChangesOf(id).entries)
+        if (e.value is! DateCancelled) e.key: e.value,
+    },
+  );
+
+  bool _open(PlannedSession s) {
+    final wall = tz.TZDateTime.from(s.startsAt, zone);
+    return !(closedDays?.call() ?? const <DateTime>[])
+        .any((d) => d.year == wall.year && d.month == wall.month && d.day == wall.day);
+  }
+
+  /// The planner's week, with the places taken in the book the classes page books into.
+  @override
+  Future<List<PlannedSession>> sessions(String workspaceId, {required DateTime from, required DateTime to}) async {
+    await book.refresh();
+    return [
+      for (final s in await _plan.sessions(workspaceId, from: from, to: to))
+        if (_open(s))
+          PlannedSession(
+            id: s.id, serviceId: s.serviceId, serviceName: s.serviceName, practitionerId: s.practitionerId,
+            startsAt: s.startsAt, endsAt: s.endsAt, capacity: s.capacity, roomId: s.roomId, state: s.state,
+            revision: s.revision, entryId: s.entryId, recurrenceDate: s.recurrenceDate, leaders: s.leaders,
+            booked: book.sessionOf(s.id)?.taken ?? s.booked,
+          ),
+    ];
+  }
+
+  /// The classes people book, from last week to as far ahead as the business plans, each said to be called off or not; a
+  /// course is booked whole and is not among them.
+  Future<List<({BookableSession session, bool off})>> classes() async {
+    final now = clock();
+    final rooms = await roomsNow?.call() ?? demoSessionRooms[workspaceId] ?? const <SessionRoom>[];
+    final courses = {for (final e in await timetable.entries(workspaceId)) if (e.course != null) e.id};
+    final weeks = await timetable.weeksAhead(workspaceId);
+    return [
+      for (final s in await _withCancelled.sessions(
+        workspaceId,
+        from: now.subtract(const Duration(days: DateTime.daysPerWeek)),
+        to: now.add(Duration(days: weeks * DateTime.daysPerWeek)),
+      ))
+        if (!courses.contains(s.entryId) && _open(s))
+          (
+            session: BookableSession(
+              id: s.id, serviceId: s.serviceId, serviceName: s.serviceName, startsAt: s.startsAt, endsAt: s.endsAt,
+              capacity: s.capacity, practitionerId: s.practitionerId,
+              roomName: rooms.where((r) => r.id == s.roomId).firstOrNull?.name ?? '',
+              level: demoClassLevels[s.serviceId] ?? '',
+              join: s.serviceId == demoInversionsServiceId ? SessionJoinMode.request : null,
+              leaders: s.leaders.length > 1 ? s.leaders : const [],
+            ),
+            off: timetable.dateChangesOf(s.entryId!)[s.recurrenceDate] is DateCancelled,
+          ),
+    ];
+  }
+
+  /// The book of its classes, made when it is first read.
+  late final DemoSessionBooking book = DemoSessionBooking.of(this);
+}
+
+final _weeks = Expando<DemoClassWeek>('demo classes');
+
+/// The classes of the business whose money is [money]; a money no business was named for is Studio Brighton's when its
+/// catalogue has the studio's course, else the reference business's.
+DemoClassWeek demoClassesOf(DemoMoney money) => _weeks[money] ??= DemoClassWeek(
+  money,
+  money.services.any((s) => s.id == demoBrightonCourse.id) ? demoStudioSpaceId : demoFirstSpaceId,
+);
+
+/// Says that [money] is that of the business [workspaceId], on the clock [zoneName] names and closed on [closedDays].
+void demoClassesAt(
+  DemoMoney money,
+  String workspaceId, {
+  required String? Function() zoneName,
+  required Iterable<DateTime> Function() closedDays,
+}) {
+  final known = _weeks[money];
+  if (known == null || known.workspaceId != workspaceId) _weeks[money] = DemoClassWeek(money, workspaceId);
+  _weeks[money]!
+    ..zoneName ??= zoneName
+    ..closedDays ??= closedDays;
+}
+
+/// The rosters of the classes in [book], beside those of its [courses]: who has a place there is who the book says, and
+/// what the desk marks is kept.
+class DemoClassRosters implements RosterCourses {
+  DemoClassRosters(this.book, this.courses, {required this.currency, required this.nameOf, required this.practitioners});
+
+  final DemoSessionBooking book;
+  final RosterCourses courses;
+  final String currency;
+
+  /// The name the business knows a member by.
+  final String Function(String memberId) nameOf;
+
+  /// Who gives the classes, for their names.
+  final List<SessionPractitioner> practitioners;
+
+  @override
+  Iterable<SessionRoster> get rosters => [
+    for (final s in book.offered)
+      if (!s.appointment && courses.rosterOf(s.id) == null) _of(s),
+    ...courses.rosters,
+  ];
+
+  @override
+  SessionRoster? rosterOf(String sessionId) {
+    final course = courses.rosterOf(sessionId);
+    if (course != null) return course;
+    final s = book.sessionOf(sessionId);
+    return s == null || s.appointment || !book.isOffered(sessionId) ? null : _of(s);
+  }
+
+  SessionRoster _of(BookableSession s) {
+    final names = {for (final p in practitioners) p.id: p.displayName};
+    final leaders = s.leaders.isEmpty ? [SessionLeader(s.practitionerId)] : s.leaders;
+    final now = book.now();
+    return SessionRoster(
+      sessionId: s.id, startsAt: s.startsAt, endsAt: s.endsAt, service: s.serviceName, room: s.roomName,
+      state: s.endsAt.isAfter(now) ? RosterSessionState.scheduled : RosterSessionState.completed,
+      practitioner: names[s.practitionerId] ?? '',
+      capacity: s.capacity,
+      places: book.placesOf(s, currency: currency, nameOf: nameOf),
+      leaders: [
+        for (final l in leaders) SessionLeader(l.practitionerId, role: l.role, name: names[l.practitionerId] ?? ''),
+      ],
+    );
+  }
+
+  @override
+  void keep(SessionRoster roster) =>
+      courses.rosterOf(roster.sessionId) == null ? book.keepPlaces(roster) : courses.keep(roster);
+
+  @override
+  Iterable<({SessionRoster session, PlacePayment payment})> get open => courses.open;
+
+  @override
+  bool holds(String bookingId) => courses.holds(bookingId);
+
+  @override
+  void dropped(String bookingId) => courses.dropped(bookingId);
+
+  @override
+  Future<PlacePaidBy> settle(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
+    required SettleHow how,
+  }) => courses.settle(workspaceId, requestId: requestId, bookingId: bookingId, how: how);
+}
+
+/// The Demo's day of rosters, over the classes as they are when it is read.
+class DemoSessionRoster extends InMemorySessionRoster {
+  DemoSessionRoster(
+    this.book, {
+    required super.sessions,
+    required super.now,
+    super.mine = const {},
+    super.badgeHolder,
+    super.payments,
+    super.tellsMoney,
+  });
+
+  final DemoSessionBooking book;
+
+  @override
+  Future<List<RosterDaySession>> day(
+    String workspaceId, {
+    required DateTime from,
+    required DateTime to,
+    bool mine = true,
+  }) async {
+    await book.refresh();
+    return super.day(workspaceId, from: from, to: to, mine: mine);
+  }
+
+  @override
+  Future<SessionRoster> roster(String workspaceId, String sessionId) async {
+    await book.refresh();
+    return super.roster(workspaceId, sessionId);
+  }
+}
+
+/// The person's bookings in every Demo business that holds classes, each in its own book.
+class DemoMyBookings implements SessionBookingPort {
+  const DemoMyBookings(this.bookOf);
+
+  final DemoSessionBooking Function(String workspaceId) bookOf;
+
+  @override
+  Future<List<BookableSession>> upcoming(String workspaceId, {required DateTime from, required DateTime to}) =>
+      bookOf(workspaceId).upcoming(workspaceId, from: from, to: to);
+
+  @override
+  Future<Map<String, SessionTeacher>> teachers(String workspaceId) => bookOf(workspaceId).teachers(workspaceId);
+
+  @override
+  Future<List<MySessionBooking>> bookingsOf(String workspaceId, String memberId) =>
+      bookOf(workspaceId).bookingsOf(workspaceId, memberId);
+
+  @override
+  Future<SessionBookingAnswer> book(
+    String workspaceId, {
+    required String requestId,
+    required String sessionId,
+    required String memberId,
+  }) => bookOf(workspaceId).book(workspaceId, requestId: requestId, sessionId: sessionId, memberId: memberId);
+
+  @override
+  Future<SessionBookingAnswer> cancel(String workspaceId, {required String requestId, required String bookingId}) =>
+      bookOf(workspaceId).cancel(workspaceId, requestId: requestId, bookingId: bookingId);
+
+  @override
+  Future<SessionBookingAnswer> checkIn(String workspaceId, {required String requestId, required String bookingId}) =>
+      bookOf(workspaceId).checkIn(workspaceId, requestId: requestId, bookingId: bookingId);
+}

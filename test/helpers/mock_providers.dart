@@ -220,6 +220,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 import 'package:timezone/timezone.dart' as tz;
 
+import 'class_book.dart';
 import 'demo_money.dart';
 import 'fake_accessory_repository.dart';
 import 'fake_calendar_repository.dart';
@@ -487,7 +488,7 @@ List<Override> standardTestOverrides({
       (ref) => sessionTimetable ?? InMemorySessionTimetable(today: () => DateTime(2026, 3, 2), location: () => tz.UTC),
     ),
     sessionProductRepositoryProvider.overrideWith((ref) => sessionProducts ?? InMemorySessionProducts()), // #3633
-    sessionBookingPortProvider.overrideWith((ref) => sessionBooking ?? DemoSessionBooking(() => kTestNow)),
+    sessionBookingPortProvider.overrideWith((ref) => sessionBooking ?? classBook(() => kTestNow)),
     classPricePortProvider.overrideWith(
       (ref) => classPrices ?? InMemoryClassPrices(ref.watch(sessionBookingPortProvider), (_, _) async => null),
     ),
@@ -496,7 +497,7 @@ List<Override> standardTestOverrides({
       (ref) => sessionJoinRequests ?? DemoSessionJoinRequests(
         switch (ref.watch(sessionBookingPortProvider)) {
           final DemoSessionBooking book => book,
-          _ => DemoSessionBooking(() => kTestNow),
+          _ => classBook(() => kTestNow),
         },
         me: () => ref.read(myMemberProvider).value?.id ?? '',
         decides: () => false,

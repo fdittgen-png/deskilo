@@ -7,6 +7,7 @@ import 'dart:convert';
 
 import 'package:deskilo/app/me_dates_wiring.dart';
 import 'package:deskilo/core/calendar/class_role.dart';
+import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
@@ -278,8 +279,8 @@ void main() {
       now.subtract(const Duration(days: 30)),
       now.add(const Duration(days: 30)),
     );
-    final led = items.where((i) => i.kind == MeCalendarKind.teaching).single;
-    expect((led.id, led.businessId, led.role), (demoStudioLedClassId, demoStudioSpaceId, ClassRole.organiser));
+    final led = items.where((i) => i.kind == MeCalendarKind.teaching && i.id == demoStudioLedClassId(demoDateOf(demoSeedNow))).single;
+    expect((led.id, led.businessId, led.role), (demoStudioLedClassId(demoDateOf(demoSeedNow)), demoStudioSpaceId, ClassRole.organiser));
     expect((led.title, led.business), ('Pilates Mat', 'Studio Brighton'));
   });
 }

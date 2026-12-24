@@ -84,6 +84,15 @@ List<Override> _mySessions(DemoFixture fixture) => demoMySessionsOverride(
     final key? => fixture.space(key).money,
     null => null,
   },
+  // who the persona is in another business of the Demo; null where they are no active member
+  memberIn: (id) {
+    final key = DemoSpaceKey.values.where((k) => k.id == id).firstOrNull;
+    if (key == null) return null;
+    final mine = fixture.space(key).workspaces.myMember;
+    return mine.userId == fixture.profiles.myUserId && mine.workspaceId == id && mine.status.name == 'active'
+        ? mine.id
+        : null;
+  },
 );
 
 DemoFinanceKpiRepository _cityKpi(DemoFixture fixture, DemoMoney money) =>

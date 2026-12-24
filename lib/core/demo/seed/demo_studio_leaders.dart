@@ -28,28 +28,21 @@ const demoStudioThursdayLeaders = [
   SessionLeader('demo-studio-ada', role: LeaderRole.organiser),
 ];
 
-/// Its next date among the classes that can be booked and on the rosters.
-@visibleForTesting
-const demoStudioLedClassId = 'demo-studio-thursday-mat';
-
 /// When it is, how long it lasts and how many places it has, as the timetable says.
 const demoStudioThursdayMat = (startMinute: 12 * 60 + 30, minutes: 45, places: 8);
 
-/// The leaders of the session [sessionId] of the Demo; empty for one its practitioner gives alone.
-List<SessionLeader> demoLeadersOfSession(String sessionId) =>
-    sessionId == demoStudioLedClassId ? demoStudioThursdayLeaders : const [];
-
-/// Who leads the session [sessionId] by the names of [practitioners], as the server names them: everybody to whoever runs
-/// the services ([everyone]), to a member the lead and who agreed to be shown. Empty for one its practitioner gives alone.
+/// Who leads a session, [leaders], by the names of [practitioners], as the server names them: everybody to whoever runs
+/// the services or books for anybody ([everyone]), to a member only who agreed to be shown, the lead as the others. Empty
+/// for one its practitioner gives alone.
 List<SessionLeader> demoNamedLeaders(
-  String sessionId,
+  Iterable<SessionLeader> leaders,
   Iterable<SessionPractitioner> practitioners, {
   required bool everyone,
 }) {
   final people = {for (final p in practitioners) p.id: p};
   return [
-    for (final (at, l) in demoLeadersOfSession(sessionId).indexed)
-      if (people[l.practitionerId] case final p? when at == 0 || everyone || p.publicConsent)
+    for (final l in leaders)
+      if (people[l.practitionerId] case final p? when everyone || p.publicConsent)
         SessionLeader(l.practitionerId, role: l.role, name: p.displayName),
   ];
 }
@@ -68,38 +61,12 @@ DateTime demoStudioLedClassStart(DateTime today) {
   ).toUtc();
 }
 
-/// That date as a class to book, seen on [today], under the name [service] the catalogue gives it, in the room [room].
-BookableSession demoStudioLedClass(DateTime today, {required String service, required String room}) {
-  final starts = demoStudioLedClassStart(today);
-  return BookableSession(
-    id: demoStudioLedClassId,
-    serviceName: service,
-    serviceId: demoStudioPilatesMatId,
-    startsAt: starts,
-    endsAt: starts.add(Duration(minutes: demoStudioThursdayMat.minutes)),
-    capacity: demoStudioThursdayMat.places,
-    roomName: room,
-    practitionerId: demoStudioThursdayLeaders.first.practitionerId,
-    leaders: demoStudioThursdayLeaders,
-  );
+/// The session of the timetable that date is, seen on [today].
+@visibleForTesting
+String demoStudioLedClassId(DateTime today) {
+  final at = tz.TZDateTime.from(demoStudioLedClassStart(today), workspaceLocationOf(demoStudioZone));
+  return 'demo-studio-$demoStudioPilatesMatId-${DateTime.thursday}@${DateTime.utc(at.year, at.month, at.day).toIso8601String().substring(0, 10)}';
 }
 
-/// The roster of [session], with the leaders by the names of [practitioners]; nobody is booked yet.
-SessionRoster demoStudioLedRoster(BookableSession session, List<SessionPractitioner> practitioners) {
-  final names = {for (final p in practitioners) p.id: p.displayName};
-  return SessionRoster(
-    sessionId: session.id,
-    startsAt: session.startsAt,
-    endsAt: session.endsAt,
-    state: RosterSessionState.scheduled,
-    service: session.serviceName,
-    practitioner: names[session.practitionerId] ?? '',
-    room: session.roomName,
-    capacity: session.capacity,
-    places: const [],
-    leaders: [
-      for (final l in demoStudioThursdayLeaders)
-        SessionLeader(l.practitionerId, role: l.role, name: names[l.practitionerId] ?? ''),
-    ],
-  );
-}
+/// Who holds the place an accepted request gave in the studio's class on request.
+const demoStudioInversionsMember = 'brighton-customer-hughes';

@@ -8,7 +8,6 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/core/demo/data/demo_sessions.dart' show DemoSessionBooking;
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/sessions/data/in_memory_client_booking.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_roster.dart';
@@ -25,6 +24,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/class_book.dart';
 import '../../helpers/mock_providers.dart';
 
 const _camille = SessionClient(memberId: 'm-camille', name: 'Camille Roux');
@@ -130,7 +130,7 @@ Future<void> _pump(WidgetTester tester, _Clients clients, {Size size = _desk, bo
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final book = DemoSessionBooking(() => kTestNow);
+  final book = classBook(() => kTestNow);
   if (appointments) book.put(_appointment);
   await tester.pumpWidget(
     ProviderScope(

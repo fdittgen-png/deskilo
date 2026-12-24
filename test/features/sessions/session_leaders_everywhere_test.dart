@@ -491,14 +491,14 @@ void main() {
 
       final offered = await demo.read(clientBookingPortProvider).options(workspace);
       expect(
-        [for (final c in offered.classes) for (final d in c.dates) if (d.sessionId == demoStudioLedClassId) d.leaderNames],
+        [for (final c in offered.classes) for (final d in c.dates) if (d.sessionId == demoStudioLedClassId(demoDateOf(demoSeedNow))) d.leaderNames],
         [names],
       );
 
       final book = demo.read(sessionBookingPortProvider);
       final me = demo.read(myMemberProvider).value!.id;
       final led = (await book.upcoming(workspace, from: demoSeedNow, to: demoSeedNow.add(const Duration(days: 14))))
-          .singleWhere((s) => s.id == demoStudioLedClassId);
+          .singleWhere((s) => s.id == demoStudioLedClassId(demoDateOf(demoSeedNow)));
       expect(led.leaders, demoStudioThursdayLeaders);
       await book.book(workspace, requestId: 'r-1', sessionId: led.id, memberId: me);
       final mine = (book as DemoSessionBooking).mineOf(me, workspaceId: workspace, workspaceName: 'Studio Brighton');

@@ -27,7 +27,7 @@ import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
 import 'package:deskilo/core/demo/data/demo_me_calendar.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_promotions.dart';
-import 'package:deskilo/core/demo/data/demo_sessions.dart' show DemoSessionBooking, DemoSessionJoinRequests, demoRoomHire, demoRoomReservations;
+import 'package:deskilo/core/demo/data/demo_sessions.dart' show DemoSessionJoinRequests, demoRoomHire, demoRoomReservations;
 import 'package:deskilo/core/demo/data/demo_stock_code_resolver.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_cycle_counts.dart';
@@ -152,8 +152,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/class_book.dart';
 import '../../helpers/demo_assistant_journeys.dart';
 import '../../helpers/demo_cash_reasons_journey.dart';
+import '../../helpers/demo_classes.dart';
 import '../../helpers/demo_credit_note_journey.dart';
 import '../../helpers/demo_documents_journeys.dart';
 import '../../helpers/demo_goods_delivery_journey.dart';
@@ -1821,13 +1823,13 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       final calledOff = mine.singleWhere((e) => e.type == EventType.sessionCalledOff);
       return told.length == 2 &&
           mine.where((e) => e.type == EventType.sessionPlaceOffered).single.payload['session_id'] ==
-              'demo-session-pilates-5' &&
-          calledOff.payload['session_id'] == 'demo-session-barre-4' && calledOff.payload['paid_back'] == true &&
+              demoGivenClass &&
+          calledOff.payload['session_id'] == demoCalledOffClass && calledOff.payload['paid_back'] == true &&
           ending.payload['entitlement_id'] == 'demo-held-five' && eventDestination(ending) == '/sessions/held' &&
           told.every((e) => e.subjectMemberId == 'member-1' && e.payloadStart != null) &&
           after.map((c) => '${c.raw}:${c.enabled}').join(',') == 'session_booked:true,session_reminder:false' &&
           late.subjectMemberId == 'member-3' &&
-          eventDestination(late) == '/sessions/roster/demo-session-yoga-1' &&
+          eventDestination(late) == '/sessions/roster/$demoLateClass' &&
           teacher.map((c) => c.kind).contains(SessionNoticeKind.cancelledLate);
     },
   ),
@@ -1839,7 +1841,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         'a quarter of its price; Clara, asking for the same time a moment later, is told it is taken and offered the next '
         'free times',
     (w) async {
-      final appointments = DemoAppointments(w.f.money, DemoSessionBooking(w.f.money.clock));
+      final appointments = DemoAppointments(w.f.money, classBook(w.f.money.clock));
       var day = demoDateOf(w.f.money.clock()).add(const Duration(days: 1));
       if (day.weekday == DateTime.sunday) day = day.add(const Duration(days: 1));
       const lea = 'demo-practitioner-lea';
@@ -1939,12 +1941,12 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         'request waits for the studio beside Tom\'s; Ada accepts it and Bruno\'s Me shows the class booked. Ellie\'s '
         'request was accepted, Priya\'s declined with a reason, and Sam\'s lapsed unanswered the Saturday before',
     (w) async {
-      final book = DemoSessionBooking(w.f.money.clock);
+      final book = classBook(w.f.money.clock);
       var me = 'member-2';
       var decides = false;
       final requests = DemoSessionJoinRequests(book, me: () => me, decides: () => decides, now: w.f.money.clock);
       final seeded = {for (final r in requests.all) r.person: r};
-      const id = DemoSessionBooking.demoInversionsId;
+      const id = classOnRequestId;
       final sent = await requests.send(demoFirstSpaceId, requestId: 'r-bruno', sessionId: id, memberId: me,
           message: 'I hold a headstand.');
       final waits = (await requests.mine(demoFirstSpaceId)).single.waits;

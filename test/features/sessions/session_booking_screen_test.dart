@@ -21,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/class_book.dart';
 import '../../helpers/mock_providers.dart';
 
 Future<DemoSessionBooking> _pump(WidgetTester tester, {Size size = const Size(800, 1400), _Moving? clock}) async {
@@ -28,7 +29,7 @@ Future<DemoSessionBooking> _pump(WidgetTester tester, {Size size = const Size(80
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final at = clock ?? _Moving(kTestNow);
-  final book = DemoSessionBooking(at.now);
+  final book = classBook(at.now);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
