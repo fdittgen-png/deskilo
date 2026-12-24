@@ -38,7 +38,7 @@ Future<void> walkShopKind(WidgetTester tester, Size size) async {
   final space = find.byKey(const ValueKey('me-space-ws-10'));
   await tester.scrollUntilVisible(space, 300, scrollable: find.byType(Scrollable).first);
   await _tap(tester, space);
-  router.go('/workspace-settings');
+  router.go('/workspace-settings?section=business');
   await _frames(tester);
   await _frames(tester);
   await _tap(tester, find.descendant(of: find.byKey(const ValueKey('business-kind-tile')), matching: find.text(_en.settingLabelBusinessKind)));

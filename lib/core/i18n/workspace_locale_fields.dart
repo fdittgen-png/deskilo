@@ -7,6 +7,7 @@ import '../l10n/context_l10n.dart';
 import '../time/clock.dart';
 import '../ui/dropdown_field.dart';
 import '../ui/form_kit.dart';
+import '../ui/kit/field_pair.dart';
 import 'money_format.dart';
 import 'time_zone_picker.dart';
 import 'time_zones.dart';
@@ -29,6 +30,7 @@ class WorkspaceLocaleFields extends ConsumerWidget {
     required this.enabled,
     required this.onTimezonePicked,
     this.currencyLocked = false,
+    this.beside = false,
   });
 
   final TextEditingController currency;
@@ -40,12 +42,16 @@ class WorkspaceLocaleFields extends ConsumerWidget {
   /// why.
   final bool currencyLocked;
 
+  /// Whether the two stand side by side where the window is wider than a
+  /// phone and both labels are read whole.
+  final bool beside;
+
   bool get _currencyOpen => enabled && !currencyLocked;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return Column(children: [
+    final currencyField =
       // #711 — a PICKER, not a text field. The field
       // accepted `EURO` and shipped it to invoices; this
       // offers the codes the app can format, each with its
@@ -77,13 +83,12 @@ class WorkspaceLocaleFields extends ConsumerWidget {
             validator: (value) => value == null ? l10n.taxRefRequired : null,
           ),
         ),
-      ),
-      const SizedBox(height: 12),
+      );
       // #711 — searchable over the IANA database the clock
       // installs from. `Europe/Pairs` used to save fine and
       // silently fall every booking window back to the
       // device clock.
-      AppTextField(
+    final timezoneField = AppTextField(
         key: const Key('workspaceSettingsTimezone'),
         controller: timezone,
         label: l10n.workspaceTimezoneLabel,
@@ -101,7 +106,13 @@ class WorkspaceLocaleFields extends ConsumerWidget {
         validator: (value) => TimeZones.isKnown(value?.trim() ?? '')
             ? null
             : (l10n.workspaceTimezoneUnknown),
-      ),
-    ]);
+      );
+    if (!beside) return Column(children: [currencyField, const SizedBox(height: 12), timezoneField]);
+    return FieldPair(
+      first: currencyField,
+      second: timezoneField,
+      labels: (l10n.workspaceCurrencyLabel, l10n.workspaceTimezoneLabel),
+      stackedOnPhone: true,
+    );
   }
 }

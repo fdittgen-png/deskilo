@@ -10,8 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Widget _app({ValueKey<String>? saveKey}) => MaterialApp(
-  home: Scaffold(
-    body: AddressedSections(
+  home: AddressedSections(
       id: 't',
       sections: [
         for (final id in ['a', 'b'])
@@ -24,13 +23,15 @@ Widget _app({ValueKey<String>? saveKey}) => MaterialApp(
             ),
           ),
       ],
-      footer: FilledButton(
-        key: saveKey ?? const ValueKey('save'),
-        onPressed: () {},
-        child: const Text('Save'),
+      builder: (context, view) => Scaffold(
+        body: view.body,
+        bottomNavigationBar: FilledButton(
+          key: saveKey ?? const ValueKey('save'),
+          onPressed: () {},
+          child: const Text('Save'),
+        ),
       ),
     ),
-  ),
 );
 
 Future<void> _pump(WidgetTester tester) async {

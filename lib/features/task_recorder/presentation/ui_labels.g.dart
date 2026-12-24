@@ -12211,6 +12211,7 @@ Map<String, _Getter> _part19() => {
   'useCatalogueTillKeyNone': (l) => l.useCatalogueTillKeyNone,
   'uxBookingResourceUnavailable': (l) => l.uxBookingResourceUnavailable,
   'uxManageResource': (l) => l.uxManageResource,
+  'uxWorkspaceBusiness': (l) => l.uxWorkspaceBusiness,
   'validationMinAmountDesc': (l) => l.validationMinAmountDesc,
   'valuationBasisBook': (l) => l.valuationBasisBook,
   'valuationManualReference': (l) => l.valuationManualReference,

@@ -66202,6 +66202,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get uxWorkspaceAppearance => 'Aspetto e diciture';
 
   @override
+  String get uxWorkspaceBusiness => 'Attività';
+
+  @override
   String get uxWorkspaceCommunity => 'Comunità e inviti';
 
   @override

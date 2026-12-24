@@ -30,6 +30,7 @@ Future<FakeWorkspaceRepository> pumpWorkspaceSettings(
   FakeDirectoryRepository? directory,
   bool settle = true,
   bool expand = true,
+  String section = 'general',
   bool reports = false,
   Size size = const Size(800, 4600),
   Locale? deviceLocale,
@@ -115,7 +116,7 @@ Future<FakeWorkspaceRepository> pumpWorkspaceSettings(
     }
   } else {
     expect(find.byType(WorkspaceSettingsScreen), findsOneWidget);
-    if (expand) await openWorkspaceSettingsGroups(tester);
+    if (expand) await openWorkspaceSettingsGroups(tester, ids: [section]);
   }
   return workspace;
 }

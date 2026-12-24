@@ -33,9 +33,14 @@ bool setAddressQuery(BuildContext context, Map<String, String?> values) {
     }
   }
   if (_same(query, uri.queryParameters)) return true;
-  context.replace(
-    uri.replace(queryParameters: query.isEmpty ? null : query).toString(),
+  // Built anew: `Uri.replace` reads a null query as "keep the old one", so
+  // the last key could never be removed.
+  final next = Uri(
+    path: uri.path,
+    queryParameters: query.isEmpty ? null : query,
+    fragment: uri.hasFragment ? uri.fragment : null,
   );
+  context.replace(next.toString());
   return true;
 }
 
