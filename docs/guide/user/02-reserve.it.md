@@ -24,7 +24,8 @@ In questo capitolo:
 - [Modificare o annullare una prenotazione](help:user.reserve.change)
 - [Quando una prenotazione è in attesa di conferma](help:user.reserve.awaiting)
 - [La scheda Calendario](help:user.reserve.calendar)
-- [Agenda, Settimana e Mese nel Calendario](help:user.reserve.calendar-views)
+- [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views)
+- [Spostare o prolungare una prenotazione nel Calendario](help:user.reserve.calendar-move)
 - [Le decisioni che la aspettano nel Calendario](help:user.reserve.calendar-decisions)
 - [Filtrare il Calendario](help:user.reserve.calendar-filters)
 - [Salvare una prenotazione nel proprio calendario](help:user.reserve.calendar-file)
@@ -399,7 +400,7 @@ Vuole sapere perché un giorno non può essere prenotato. Il suo spazio è chius
 1. Scelga il giorno in [Prenota](app:/reserve). Un giorno chiuso mostra un banner, **Chiuso in questo giorno**.
 2. Tocchi la scorciatoia nel banner, che indica « Mostra » e il successivo giorno di apertura, per andarci.
 3. In **Mese**, i giorni chiusi indicano **Chiuso**; in **Settimana** sono in grigio con un segno; in **Giorno** sono contrassegnati come chiusi, sotto la voce di legenda **Giorno chiuso**.
-4. Nel Calendario, i giorni chiusi sono barrati e l'elenco del giorno indica **Chiuso** con il motivo quando il proprietario ne ha dato uno.
+4. Nel Calendario, i giorni chiusi sono ombreggiati e un giorno che il proprietario ha chiuso per un motivo lo indica.
 
 **Da sapere**
 
@@ -471,7 +472,7 @@ I suoi piani sono cambiati. Può spostare una prenotazione, accorciarla, prolung
 **Passaggi**
 
 1. Apra la prenotazione: la tocchi nella vista **Giorno** o **Settimana**, nel Calendario, oppure tocchi **Dettagli** nel messaggio che segue una prenotazione.
-2. Per una prenotazione non ancora iniziata, tocchi **Modifica orario** per scegliere un altro periodo, oppure **Annulla prenotazione** per eliminarla.
+2. Per una prenotazione non ancora iniziata, tocchi **Modifica orario** per scegliere un altro periodo, oppure **Annulla prenotazione** per eliminarla. Nel Calendario può anche [trascinarla sul nuovo orario](help:user.reserve.calendar-move).
    Una prenotazione di un posto offre anche **Cambia posto**: tocchi un posto libero sulla pianta e la prenotazione vi viene spostata in un solo passaggio, con il suo orario. Non si annulla nulla, quindi il posto che aveva non va perso lungo la strada.
 3. Per una prenotazione ripetuta, scelga **Annulla questa occorrenza** o **Annulla questa e le successive**.
 4. Per una prenotazione in cui ha fatto il check-in, **Restare più a lungo** e **Terminare prima** compaiono quando le regole dello spazio consentono una fine più tarda o più precoce. L'inizio non si sposta.
@@ -497,8 +498,8 @@ Una prenotazione o una richiesta indica **in attesa di conferma**. Non significa
 
 **Passaggi**
 
-1. Guardi che cosa è in attesa: il Calendario lo elenca con le parole **in attesa di conferma**, e una decisione che Le è destinata sta in cima. La prenotazione stessa mostra **In attesa di una decisione** nel Calendario, nelle Sue prenotazioni e nella pagina del membro.
-2. Se spetta a Lei decidere, tocchi **Accetta** o la croce nel Calendario.
+1. Guardi che cosa è in attesa: il Calendario lo elenca con le parole **in attesa di conferma**, e una decisione che Le è destinata sta in **Avvisi**. La prenotazione stessa mostra **In attesa di una decisione** nel Calendario, nelle Sue prenotazioni e nella pagina del membro.
+2. Se spetta a Lei decidere, tocchi lì **Accetta** o la croce.
 3. Se sta aspettando qualcun altro, non Le serve fare nulla; la risposta arriva come notifica e nel Calendario.
 
 Che cosa attende una conferma:
@@ -519,70 +520,94 @@ Che cosa attende una conferma:
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Vuole tutto ciò che ha una data in un unico posto: le sue prenotazioni, i check-in, gli avvisi, i messaggi, i pagamenti in scadenza. La scheda Calendario li elenca per giorno e ogni riga apre la propria origine.
+Vuole tutto ciò che ha una data in un unico posto: le Sue prenotazioni, le lezioni, gli avvisi, i messaggi, i pagamenti in scadenza. Il Calendario mostra ogni cosa nel suo giorno e alla sua ora, e ogni voce apre la propria origine.
 
 <p><img src="images/user-reserve-calendar.it.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Apra [Calendario](app:/calendar). Si apre su **Agenda**: i prossimi 30 giorni, raggruppati sotto **Oggi**, **Domani** e i nomi dei giorni.
-2. Usi le frecce per avanzare di 30 giorni alla volta, oppure tocchi la data per un selettore di giorno. Il pulsante in alto a destra la riporta a **Oggi**.
-3. Tocchi una riga per aprirla: una prenotazione apre i suoi dettagli, un messaggio la sua conversazione, una fattura la sua scheda.
-4. Restringa l'elenco con i chip sottostanti, come descritto in [Filtrare il Calendario](help:user.reserve.calendar-filters).
+1. Apra [Calendario](app:/calendar). **Il mio calendario** contiene le Sue date; **Posti** mostra chi ha quale posto. Chi pianifica i corsi ha anche **Corsi**.
+2. Si sposti con le frecce, oppure scorra di lato sul telefono. **Oggi** La riporta al giorno di oggi.
+3. Tocchi una voce per aprirla: una prenotazione apre i suoi dettagli, un messaggio la sua conversazione, una fattura la sua scheda.
+4. Per prenotare, tocchi un orario libero in **Posti**: **Nuova prenotazione** si apre con il posto e l'ora.
 
 **Da sapere**
 
-- Le prenotazioni compaiono per tutti nello spazio, perché la piantina mostra l'occupazione a tutti. I messaggi e il denaro restano privati per Lei e per le persone che le regole dello spazio autorizzano.
-- Un membro con il permesso sulle finanze o sui membri può passare l'elenco a un altro membro con il chip **Io**. Ciò che il server non consente appare bloccato, non come un giorno vuoto.
-- Se emette fatture dalle Vendite, ogni giorno termina con una sezione **Progetti**: il lavoro di progetto che porta una data e un'ora, come il tempo registrato. Si presenta come la riga di un corso e apre il suo progetto. Il lavoro senza ora, e il progetto stesso, restano fuori dal Calendario, Nel Calendario di un altro membro la sezione mostra il lavoro che quel membro ha registrato, previsto o svolto. Scelga **Progetti** nei filtri, accanto a **Lezioni**, per mostrarla o nasconderla.
-- Se il suo spazio mantiene il calendario più semplice, scelga un giorno o un intervallo di giorni invece delle tre viste.
+- Tutti nello spazio vedono le prenotazioni in **Posti**, perché la piantina mostra l'occupazione a tutti. I messaggi e il denaro restano privati per Lei e per le persone che le regole dello spazio autorizzano.
+- Con il permesso sulle finanze o sui membri apre il calendario di un altro membro in **Filtri**. Ciò che il server non consente è nominato sopra i giorni e non sembra mai un giorno vuoto.
+- Se emette fatture dalle Vendite, il lavoro di progetto con una data e un'ora, come il tempo registrato, sta nel Calendario e apre il suo progetto. Il lavoro senza ora, e il progetto stesso, ne restano fuori.
+- Il Suo spazio può limitare il Calendario alle prenotazioni oppure a un elenco.
 
-**Vedi anche:** [Agenda, Settimana e Mese nel Calendario](help:user.reserve.calendar-views) · [Salvare una prenotazione nel proprio calendario](help:user.reserve.calendar-file)
+**Vedi anche:** [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views) · [Spostare o prolungare una prenotazione nel Calendario](help:user.reserve.calendar-move) · [Salvare una prenotazione nel proprio calendario](help:user.reserve.calendar-file)
 
 <!-- anchor: user.reserve.calendar-views -->
-### Agenda, Settimana e Mese nel Calendario
+### Giorno, settimana, mese ed elenco nel Calendario
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Vuole vedere una settimana o un mese a colpo d'occhio. Il Calendario offre tre modi di guardare.
+Vuole vedere un giorno, una settimana o un mese a colpo d'occhio, oppure leggerli come elenco.
 
 <p><img src="images/user-reserve-calendar-views.it.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Scelga **Agenda**, **Settimana** o **Mese** nella barra in alto. Il quarto pulsante, **Avvisi**, mostra i suoi avvisi quando il suo spazio li offre.
-2. In **Settimana**, tocchi uno dei sette giorni per leggerne l'elenco sotto.
-3. In **Mese**, tocchi un giorno nella griglia. Sotto ogni giorno fino a tre puntini mostrano che cosa contiene: prenotazioni e presenze, avvisi e messaggi, denaro. Oggi è cerchiato.
-4. I giorni chiusi sono in grigio e barrati.
+1. Scelga **Giorno**, **3 giorni**, **Settimana** o **Mese** sopra i giorni. Dove c'è poco spazio, le scelte stanno dietro il pulsante **Vista**.
+2. Scelga la forma: **Calendario** mette le voci sulle loro ore, **Elenco** le mette una sotto l'altra e, in **Posti**, **Per posto** dà una riga a ogni posto.
+3. In **Mese**, tocchi un giorno: sul telefono le sue voci stanno sotto il mese, sul computer si apre il giorno.
+4. I giorni e gli orari di chiusura sono ombreggiati; un giorno chiuso per un motivo lo indica.
 
 **Da sapere**
 
-- In **Mese** l'elenco sotto mostra solo il giorno selezionato; in **Settimana** elenca l'intera settimana.
-- Le frecce avanzano di una settimana o di un mese, secondo la vista.
+- Le voci della stessa ora stanno una accanto all'altra. Quando un giorno ne contiene più di quante ce ne stiano, un numero dice quante; lo tocchi per vederle tutte.
 - Il Calendario mostra anche la data di scadenza di un pagamento e ogni spesa programmata in scadenza.
+- Con la tastiera: T va a oggi, D, W e M scelgono giorno, settimana e mese, A l'elenco. Le frecce vanno da una voce all'altra e Invio ne apre una.
+- Tenga premuto Ctrl e giri la rotellina del mouse per ingrandire o ridurre le ore.
 
 **Vedi anche:** [La scheda Calendario](help:user.reserve.calendar) · [Giorni di chiusura e festivi](help:user.reserve.closed-days)
+
+<!-- anchor: user.reserve.calendar-move -->
+### Spostare o prolungare una prenotazione nel Calendario
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+I Suoi piani sono cambiati. Prenda la prenotazione nel Calendario e la metta dove deve stare; nel frattempo non viene annullato nulla.
+
+**Passaggi**
+
+1. Apra [Calendario](app:/calendar) e mostri i giorni che Le servono.
+2. Trascini la prenotazione sul nuovo giorno o sulla nuova ora. Sul telefono la tenga premuta finché si solleva, poi la sposti.
+3. Per allungarla o accorciarla, ne tiri la fine.
+4. Per un altro posto, scelga **Per posto** in **Posti** e trascini la prenotazione sulla riga di quel posto.
+5. Un messaggio conferma il nuovo orario. **Annulla** rimette la prenotazione al suo posto.
+
+**Da sapere**
+
+- Mentre la tiene, il Calendario dice se va bene. Se il posto è occupato o lo spazio è chiuso, non cambia nulla.
+- Lei sposta le Sue prenotazioni. Chi ha il diritto di gestire le prenotazioni sposta quelle di tutti; l'app chiede prima, perché il membro viene avvisato.
+- Una prenotazione già iniziata mantiene l'inizio e il posto. Quella in attesa di una decisione e quella in affitto restano come sono.
+- Con la tastiera: la barra spaziatrice prende la prenotazione, le frecce la portano, con Maiusc solo la fine, la barra spaziatrice la posa ed Esc la rimette a posto.
+
+**Vedi anche:** [Modificare o annullare una prenotazione](help:user.reserve.change) · [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views)
 
 <!-- anchor: user.reserve.calendar-decisions -->
 ### Le decisioni che la aspettano nel Calendario
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Le è stato chiesto di confermare qualcosa. Quando qualcosa richiede la sua risposta, viene fissato in cima al Calendario, sotto **Da decidere**.
+Le è stato chiesto di confermare qualcosa. Il numero su **Avvisi** nel Calendario dice quante decisioni La aspettano.
 
 <p><img src="images/user-reserve-calendar-decisions.it.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Apra [Calendario](app:/calendar). Ogni decisione in attesa è una scheda con un breve testo e la data di invio.
+1. Apra [Calendario](app:/calendar) e scelga **Avvisi**. Ogni decisione in attesa è una scheda con un breve testo e la data di invio.
 2. Legga la scheda. Può mostrare quante convalide ha, per esempio 1/2 convalide.
 3. Tocchi **Accetta** per approvare, oppure la croce per rifiutare.
-4. Apra la vista **Avvisi** per vedere l'intero elenco con la sua cronologia.
 
 **Da sapere**
 
-- Il pulsante **Avvisi** nella barra mostra quante decisioni la aspettano.
-- Una volta data la risposta, la decisione lascia la cima e compare nell'elenco con il suo esito.
+- Una volta data la risposta, la decisione resta nell'elenco con il suo esito.
+- Se il Suo Calendario non ha **Avvisi**, le decisioni stanno sopra **Il mio calendario**, sotto **Da decidere**.
 
 **Vedi anche:** [Quando una prenotazione è in attesa di conferma](help:user.reserve.awaiting) · [Regole di convalida](help:user.validation.overview)
 
@@ -591,46 +616,44 @@ Le è stato chiesto di confermare qualcosa. Quando qualcosa richiede la sua risp
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-L'elenco è lungo e Lei cerca solo prenotazioni. I chip sotto la barra lo restringono.
+Cerca solo prenotazioni, oppure una sola sala. **Filtri** mostra ciò che Le serve e lascia fuori il resto.
 
 <p><img src="images/user-reserve-calendar-filters.it.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Tocchi **Le mie prenotazioni** per tenere solo le Sue prenotazioni. Lo tocchi di nuovo per vedere tutto.
-2. Oppure scelga chip come **Prenotazioni**, **Presenze** e **Check-out**; **Tutti** mostra ogni tipo.
-3. Per annullare le sue scelte, tocchi **Reimposta filtri**, il pulsante a forma di imbuto.
-4. Una riga sopra i chip ripete ciò che vede, per esempio Io · Prenotazioni.
+1. Apra **Il mio calendario**, **Posti** o **Corsi** e tocchi **Filtri**.
+2. In **Il mio calendario** scelga uno o più tipi, come **Prenotazioni**, **Lezioni** o **Scadenze**; **Tutti** mostra ogni tipo. In **Posti** scelga il livello, il tipo di posto, il membro o lo stato; in **Corsi** la lezione, il professionista o la sala.
+3. Ciò che ha scelto sta sopra i giorni. Tocchi la sua croce per toglierlo.
 
 **Da sapere**
 
-- Più chip possono essere attivi insieme.
-- I chip offerti dipendono da ciò che il suo spazio ha attivato, per esempio le convalide.
-- Con le lezioni attive, il chip **Lezioni** mostra le lezioni che hai prenotato o attendi, con sala e orario; chi organizza le lezioni vede anche tutte quelle in programma. Una lezione apre l'elenco delle lezioni, o il calendario per chi le organizza.
+- I tipi offerti dipendono da ciò che il Suo spazio ha attivato, per esempio le convalide.
+- Con le lezioni attive, **Lezioni** mostra le lezioni che ha prenotato, che attende o che tiene, con sala e orario. Ne tocchi una per aprirla.
+- Un link alla pagina apre gli stessi giorni nella stessa vista.
 
-**Vedi anche:** [La scheda Calendario](help:user.reserve.calendar) · [Agenda, Settimana e Mese nel Calendario](help:user.reserve.calendar-views)
+**Vedi anche:** [La scheda Calendario](help:user.reserve.calendar) · [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views)
 
 <!-- anchor: user.reserve.calendar-file -->
 ### Salvare una prenotazione nel proprio calendario
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Vuole una prenotazione nel calendario del suo telefono o del suo computer. L'app scrive un file di calendario standard che Google, Outlook, Apple e altri importano.
+Vuole una prenotazione, o tutto ciò che è sullo schermo, nel calendario del Suo telefono o del Suo computer. L'app scrive un file di calendario standard che Google, Outlook, Apple e altri importano.
 
 <p><img src="images/user-reserve-calendar-file.it.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Apra una delle sue prenotazioni, nella vista **Giorno**, nella vista **Settimana** o nel Calendario.
-2. Tocchi **Salva file calendario**.
-3. Legga l'anteprima: l'**Evento**, **Quando**, **Luogo**, **Stato** e il nome del **File**. Apra **Contenuto del file** per leggere il file stesso.
-4. Tocchi **Salva**. L'app salva il file, di solito nella cartella dei download, e le dice dove; lo apra con il suo calendario.
+1. Per una prenotazione, la apra e tocchi **Salva file calendario**. Legga l'anteprima: l'**Evento**, **Quando**, **Luogo**, **Stato** e il nome del **File**. Apra **Contenuto del file** per leggere il file stesso.
+2. Tocchi **Salva**. L'app salva il file, di solito nella cartella dei download, e Le dice dove; lo apra con il Suo calendario.
+3. Per tutto ciò che è sullo schermo, apra il [Calendario](app:/calendar), scelga i giorni e i filtri e tocchi **Salva come file di calendario** nel menu sopra i giorni.
 
 **Da sapere**
 
-- Il file contiene l'orario, il posto, il nome dello spazio di lavoro e se la prenotazione è confermata o annullata. Nessun importo, nessun nome, nessun indirizzo e-mail.
-- È un'istantanea: se la prenotazione cambia più tardi, un file già salvato non cambia.
+- Il file di una prenotazione contiene l'orario, il posto, il nome dello spazio di lavoro e se la prenotazione è confermata o annullata. Nessun importo, nessun nome, nessun indirizzo e-mail. Il file del Calendario dice ciò che dice lo schermo, nomi e importi compresi.
+- È un'istantanea: se una prenotazione cambia più tardi, un file già salvato non cambia.
 - Se la prenotazione è cambiata tra l'anteprima e **Salva**, non viene scritto nulla e l'anteprima si aggiorna.
-- Il suo proprietario può disattivare questa funzione.
+- Il Suo proprietario può disattivare questa funzione.
 
 **Vedi anche:** [Modificare o annullare una prenotazione](help:user.reserve.change) · [La scheda Calendario](help:user.reserve.calendar)

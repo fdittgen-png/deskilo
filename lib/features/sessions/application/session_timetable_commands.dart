@@ -62,6 +62,15 @@ class SessionTimetableCommands {
     );
   }
 
+  /// [entry] as it stands, with everybody who leads it by name: what takes a change of its teacher back, because the server
+  /// lets the new one take the place of who led it, and knows afterwards only the others. Null when it could not be read.
+  Future<TimetableEntryDraft?> asLed(String workspaceId, TimetableEntry entry) => guardRead(
+    domain: 'sessions',
+    message: 'read who leads a class failed',
+    read: () async => entry.draft.copyWith(leaders: (await _repository.leadersOf(workspaceId, entry.id))?.leaders),
+    fallback: (_) => null,
+  );
+
   /// How many weeks ahead the sessions are made; null when it was not saved.
   Future<bool> setWeeksAhead(String workspaceId, int weeks) async =>
       await guardSave(

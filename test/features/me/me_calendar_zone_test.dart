@@ -4,17 +4,13 @@
 // business's time arrives as a TZDateTime in its zone); a date of a business on another clock also says its time
 // there; two dates at one hour are told apart by their business, seen and read out.
 import 'package:deskilo/core/i18n/app_format.dart';
-import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/time/personal_day.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
 import 'package:deskilo/features/me/domain/me_calendar_zone.dart';
-import 'package:deskilo/features/me/presentation/desk/me_calendar_desk_grid.dart';
-import 'package:deskilo/features/me/presentation/me_calendar_rows.dart';
-import 'package:deskilo/features/me/providers/me_calendar_providers.dart';
+import 'package:deskilo/features/me/presentation/me_calendar_board.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -84,51 +80,20 @@ void main() {
     });
   });
 
-  for (final width in [360.0, 1366.0]) {
-    testWidgets('two bookings at one hour are told apart; one on another clock says its time there ($width wide)',
-        (tester) async {
-      tester.view.physicalSize = Size(width, 900);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      final far = tz.getLocation(_far);
-      final at = tz.TZDateTime(far, 2026, 5, 14, 13);
-      final local = deviceWall(at);
-      final market = _booking('b-1', 'ws-paris', 'Atelier du Marché', local, local.add(const Duration(hours: 5)));
-      final island = _booking('b-2', 'ws-far', 'Island Cooperative', at, tz.TZDateTime(far, 2026, 5, 14, 21));
-      await tester.pumpWidget(ProviderScope(
-        overrides: [
-          personalFormatProvider.overrideWithValue(_format),
-          meCalendarZonesProvider.overrideWithValue(const {'ws-far': _far}),
-        ],
-        child: MaterialApp(
-          locale: const Locale('en'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(
-            body: ListView(children: [
-              if (width >= 1000) ...[
-                MeCalendarChip(item: market, color: Colors.teal, picked: false, onTap: () {}),
-                MeCalendarChip(item: island, color: Colors.indigo, picked: false, onTap: () {}),
-              ] else ...[
-                MeCalendarRow(item: market, color: Colors.teal, onOpen: (_) {}),
-                MeCalendarRow(item: island, color: Colors.indigo, onOpen: (_) {}),
-              ],
-            ]),
-          ),
-        ),
-      ));
-      await tester.pumpAndSettle();
-      expect(find.textContaining('Atelier du Marché'), findsOneWidget);
-      expect(find.textContaining('Island Cooperative'), findsOneWidget);
-      expect(find.textContaining('13:00 – 21:00 in Kiritimati'), findsOneWidget, reason: 'its own clock, said');
-      expect(find.textContaining('in Kiritimati'), findsOneWidget, reason: 'the business on the device clock says none');
-
-      final spoken = tester.semantics.find(find.textContaining('Island Cooperative')).label;
-      expect(spoken, contains(_format.time(at)));
-      expect(spoken, contains('Island Cooperative'));
-      expect(spoken, contains('13:00 – 21:00 in Kiritimati'));
-      expect(spoken, contains('Booking'));
-      expect(tester.takeException(), isNull);
-    });
-  }
+  test('two bookings at one hour are told apart; one on another clock says its time there', () {
+    final far = tz.getLocation(_far);
+    final at = tz.TZDateTime(far, 2026, 5, 14, 13);
+    final local = deviceWall(at);
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    String detail(MeCalendarItem item) => meBoardItem(l10n, _format, item, zones: const {'ws-far': _far}).detail;
+    expect(
+      detail(_booking('b-1', 'ws-paris', 'Atelier du Marché', local, local.add(const Duration(hours: 5)))),
+      'Atelier du Marché',
+      reason: 'the business on the device clock says none',
+    );
+    expect(
+      detail(_booking('b-2', 'ws-far', 'Island Cooperative', at, tz.TZDateTime(far, 2026, 5, 14, 21))),
+      'Island Cooperative, 13:00 – 21:00 in Kiritimati',
+    );
+  });
 }

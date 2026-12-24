@@ -1,0 +1,44 @@
+{
+  "@@locale": "en",
+  "classMoved": "Moved to {when}.",
+  "@classMoved": {
+    "description": "calendar: said after a booked class was moved to another of its dates; when is the new day and time",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "classOtherDates": "Other dates",
+  "@classOtherDates": {
+    "description": "calendar: heading of the other dates of the same class"
+  },
+  "classMoveStart": "Change date",
+  "@classMoveStart": {
+    "description": "calendar: button on a booked class: choose another of its dates"
+  },
+  "classMoveHere": "Move here",
+  "@classMoveHere": {
+    "description": "calendar: button beside a date of the class: the booking goes to it"
+  },
+  "classMoveWhich": "Which date instead?",
+  "@classMoveWhich": {
+    "description": "calendar: heading while a person chooses the date their booking goes to"
+  },
+  "classMoveKeep": "Keep this date",
+  "@classMoveKeep": {
+    "description": "calendar: button that ends choosing another date"
+  },
+  "classMoveNone": "No other date of this class has a place left. New dates appear here when they are planned.",
+  "@classMoveNone": {
+    "description": "calendar: shown while choosing another date when none can be chosen"
+  },
+  "refusalSessionOtherClass": "A place can only move to another date of the same class. To go to a different class, cancel this booking and book that one.",
+  "@refusalSessionOtherClass": {
+    "description": "calendar: why a booked place was not moved"
+  },
+  "refusalSessionPlaceInvoiced": "This place has its own invoice, so only the business can move it. Ask them to do it for you.",
+  "@refusalSessionPlaceInvoiced": {
+    "description": "calendar: why a booked place was not moved"
+  }
+}

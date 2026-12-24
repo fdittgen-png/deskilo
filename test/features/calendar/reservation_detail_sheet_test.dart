@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The reservation detail sheet names the booked space, jumps to it on the
-// plan, and survives a deleted plan object (#587).
+// plan, survives a deleted plan object (#587), and closed it gives back the
+// calendar it was opened from.
+import 'package:deskilo/app/calendar/my_calendar.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/plan/presentation/widgets/floor_plan_painter.dart';
 import 'package:deskilo/features/plan/presentation/widgets/seat_accessory_row.dart';
@@ -12,9 +14,7 @@ import 'package:intl/intl.dart';
 
 import '../../helpers/fake_accessory_repository.dart';
 import '../../helpers/mock_providers.dart';
-import '../../helpers/screens/reservation_detail_sheet.dart' show pumpCalendarApp, reservationAt;
-
-
+import '../../helpers/screens/reservation_detail_sheet.dart';
 
 /// The painter of the live plan canvas.
 ///
@@ -26,6 +26,13 @@ FloorPlanPainter planPainter(WidgetTester tester) {
   return paint.painter! as FloorPlanPainter;
 }
 
+/// A booking of today, from nine to eleven.
+Reservation _todayAtNine({String? seatId, String? officeId}) => reservationAt(
+  WorkspaceTime.at(kTestNow.year, kTestNow.month, kTestNow.day, 9),
+  seatId: seatId,
+  officeId: officeId,
+);
+
 void main() {
   // #490 — the fixture workspace is Europe/Berlin; anchor the SEEDS to
   // it too, so the suite passes on any device timezone.
@@ -34,22 +41,12 @@ void main() {
   testWidgets(
       'tapping a seat reservation opens the detail sheet with the full '
       'location chain and the seat accessories', (tester) async {
-    final now = kTestNow;
     final accessories = FakeAccessoryRepository()..seedSmallCatalog();
     accessories.seatAccessories['seat-4'] = {'accessory-1', 'accessory-2'};
-    await pumpCalendarApp(
-      tester,
-      seed: [
-        reservationAt(
-          WorkspaceTime.at(now.year, now.month, now.day, 9),
-          seatId: 'seat-4',
-        ),
-      ],
-      accessories: accessories,
-    );
+    final booking = _todayAtNine(seatId: 'seat-4');
+    await pumpCalendarApp(tester, seed: [booking], accessories: accessories);
 
-    await tester.tap(find.textContaining('09:00'));
-    await tester.pumpAndSettle();
+    await openFromCalendar(tester, booking);
 
     expect(
       find.text('Ground floor · Main room · Window desk · A1'),
@@ -59,23 +56,18 @@ void main() {
     expect(find.textContaining('Monitor'), findsOneWidget);
     expect(find.textContaining('Standing desk'), findsOneWidget);
     expect(find.text('Show on plan'), findsOneWidget);
+
+    Navigator.of(tester.element(find.text('Show on plan'))).pop();
+    await tester.pumpAndSettle();
+    expect(find.byType(MyCalendar), findsOneWidget, reason: 'the calendar it was opened from');
   });
 
   testWidgets('an office reservation shows level · office and no accessories',
       (tester) async {
-    final now = kTestNow;
-    await pumpCalendarApp(
-      tester,
-      seed: [
-        reservationAt(
-          WorkspaceTime.at(now.year, now.month, now.day, 9),
-          officeId: 'office-2',
-        ),
-      ],
-    );
+    final booking = _todayAtNine(officeId: 'office-2');
+    await pumpCalendarApp(tester, seed: [booking]);
 
-    await tester.tap(find.textContaining('09:00'));
-    await tester.pumpAndSettle();
+    await openFromCalendar(tester, booking);
 
     expect(find.text('Ground floor · Main room'), findsOneWidget);
     expect(find.byKey(SeatAccessoryRow.chipsKey), findsNothing);
@@ -85,21 +77,15 @@ void main() {
   testWidgets(
       'Show on plan jumps to the HUB on the seat\'s level, highlights '
       'the seat and does NOT persist the default level', (tester) async {
-    final now = kTestNow;
+    final booking = _todayAtNine(seatId: 'seat-4');
     final store = await pumpCalendarApp(
       tester,
-      seed: [
-        reservationAt(
-          WorkspaceTime.at(now.year, now.month, now.day, 9),
-          seatId: 'seat-4',
-        ),
-      ],
+      seed: [booking],
       twoLevels: true,
       storedLevelId: 'level-upper',
     );
 
-    await tester.tap(find.textContaining('09:00'));
-    await tester.pumpAndSettle();
+    await openFromCalendar(tester, booking);
     await tester.tap(find.text('Show on plan'));
     await tester.pumpAndSettle();
 
@@ -117,22 +103,10 @@ void main() {
       (tester) async {
     final now = kTestNow;
     final start = WorkspaceTime.at(now.year, now.month, now.day + 1, 9);
-    await pumpCalendarApp(
-      tester,
-      seed: [reservationAt(start, seatId: 'seat-4')],
-    );
+    final booking = reservationAt(start, seatId: 'seat-4');
+    await pumpCalendarApp(tester, seed: [booking]);
 
-    // Select tomorrow in the month grid (crossing into the next month
-    // via the chevron when needed).
-    if (start.month != now.month) {
-      await tester.tap(find.byIcon(Icons.chevron_right));
-      await tester.pumpAndSettle();
-    }
-    await tester.tap(find.text('${start.day}'));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.textContaining('09:00'));
-    await tester.pumpAndSettle();
+    await openFromCalendar(tester, booking);
     await tester.tap(find.text('Show on plan'));
     await tester.pumpAndSettle();
 
@@ -169,19 +143,14 @@ void main() {
     );
     await pumpCalendarApp(tester, seed: [substituted]);
 
-    // The calendar card labels the booking with the snapshot.
-    expect(
-      find.textContaining('Window desk · A1'),
-      findsWidgets,
-    );
+    // The calendar labels the booking with the snapshot.
+    expect(find.bySemanticsLabel(RegExp('Window desk · A1')), findsWidgets);
 
-    await tester.tap(find.textContaining('09:00'));
-    await tester.pumpAndSettle();
+    await openFromCalendar(tester, substituted);
     expect(
       find.byKey(const ValueKey('reservation-substitution')),
       findsOneWidget,
     );
-    // Once on the calendar card behind the sheet, once inside it.
     expect(
       find.text('Test Space · Ground floor · Main room · Window desk · A1'),
       findsWidgets,

@@ -49,6 +49,14 @@ class HostSessionBooking implements SessionBookingPort {
       _on((port) => port.cancel(workspaceId, requestId: requestId, bookingId: bookingId));
 
   @override
+  Future<SessionBookingAnswer> move(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
+    required String sessionId,
+  }) => _on((port) => port.move(workspaceId, requestId: requestId, bookingId: bookingId, sessionId: sessionId));
+
+  @override
   Future<SessionBookingAnswer> checkIn(String workspaceId, {required String requestId, required String bookingId}) =>
       _on((port) => port.checkIn(workspaceId, requestId: requestId, bookingId: bookingId));
 }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:schedule_board_core/schedule_board_core.dart' show ICalStatus;
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -13,7 +14,6 @@ import '../../../../core/ui/open_modal.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/save_calendar_file.dart';
 import '../../domain/reservation.dart';
-import '../../domain/reservation_calendar_file.dart';
 import '../../providers/reservation_providers.dart';
 import 'booking_range_text.dart';
 
@@ -157,22 +157,19 @@ class _CalendarFileDialogState extends State<_CalendarFileDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final snapshot = _preview.snapshot;
-    final start = appFormatOf(context).wall(snapshot.startUtc);
+    final event = _preview.event;
+    final start = appFormatOf(context).wall(event.start);
     final when = bookingDayAndRangeText(
       context,
       appFormatOf(context),
       l10n,
       day: appFormatOf(context).dates(DateShape.weekdayMonthDay).format(start),
-      start: snapshot.startUtc,
-      end: snapshot.endUtc,
+      start: event.start,
+      end: event.end,
     );
-    final status = switch (snapshot.status) {
-      CalendarEventStatus.confirmed =>
-        l10n.reservationCalendarFileStatusConfirmed,
-      CalendarEventStatus.cancelled =>
-        l10n.reservationCalendarFileStatusCancelled,
-    };
+    final status = event.status == ICalStatus.cancelled
+        ? l10n.reservationCalendarFileStatusCancelled
+        : l10n.reservationCalendarFileStatusConfirmed;
     final staleText = l10n.reservationCalendarFileStale;
     final noteText = l10n.reservationCalendarFileSnapshotNote;
     return AlertDialog(
@@ -192,11 +189,11 @@ class _CalendarFileDialogState extends State<_CalendarFileDialog> {
               const SizedBox(height: AppSpacing.md),
             ],
             _labeled(l10n.reservationCalendarFileEvent,
-                snapshot.summary),
+                event.title),
             _labeled(l10n.reservationCalendarFileWhen, when),
-            if (snapshot.location.isNotEmpty)
+            if (event.place.isNotEmpty)
               _labeled(l10n.reservationCalendarFileLocation,
-                  snapshot.location),
+                  event.place),
             _labeled(l10n.reservationCalendarFileStatus, status),
             _labeled(l10n.reservationCalendarFileName,
                 _preview.fileName),

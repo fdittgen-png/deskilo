@@ -4,8 +4,6 @@
 // the plan, on a phone, a tablet and a desk window: the same booking keeps its id, and the reader is back where the
 // booking was opened.
 import 'package:deskilo/app/app.dart';
-import 'package:deskilo/core/calendar/calendar_item.dart';
-import 'package:deskilo/core/demo/data/calendar_repository.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
@@ -21,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/desk_calendar.dart' show goTo;
 
@@ -32,6 +31,9 @@ const _widths = [390.0, 768.0, 1440.0];
 
 /// Where a booking is opened.
 enum _From { calendar, member, plan }
+
+/// The calendar of the places, where the desk sees everybody's bookings.
+const _places = '/calendar?board=places';
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
@@ -103,18 +105,6 @@ Future<FakeReservationRepository> _pump(
                 createdAt: _clock,
               ),
           ]),
-        calendar: FakeCalendarRepository()
-          ..items.add(
-            CalendarItem(
-              kind: CalendarKind.reservation,
-              id: 'ana',
-              at: booked.start,
-              memberId: 'member-2',
-              title: 'A1',
-              status: 'reserved',
-              link: const ReservationLink('res-ana'),
-            ),
-          ),
       ),
       child: const DeskiloApp(),
     ),
@@ -137,8 +127,8 @@ Future<void> _open(WidgetTester tester, _From from, double width) async {
     case _From.calendar when width >= 1200:
       await goTo(tester, '/calendar?view=week&day=2026-05-13&res=res-ana');
     case _From.calendar:
-      await goTo(tester, '/calendar');
-      await tester.tap(_key('calendar-item-ana'));
+      await goTo(tester, _places);
+      await tester.tap(boardItem('res-ana'));
     case _From.member:
       await goTo(tester, '/members/member-2');
       await tester.ensureVisible(_key('member-page-now-line'));
@@ -218,9 +208,16 @@ void main() {
       tester,
     ) async {
       final bookings = await _pump(tester, 390, waits: true);
-      await goTo(tester, from == _From.calendar ? '/calendar' : '/members/member-2');
-      final row = _key(from == _From.calendar ? 'calendar-item-ana' : 'member-page-now-line');
-      expect(find.descendant(of: row, matching: find.textContaining('Waiting for a decision')), findsOneWidget);
+      await goTo(tester, from == _From.calendar ? _places : '/members/member-2');
+      const waiting = 'Waiting for a decision';
+      if (from == _From.calendar) {
+        expect(tester.getSemantics(boardItem('res-ana')).label, contains(waiting), reason: 'for the eye it has a sign');
+      } else {
+        expect(
+          find.descendant(of: _key('member-page-now-line'), matching: find.textContaining(waiting)),
+          findsOneWidget,
+        );
+      }
 
       await _open(tester, from, 390);
       expect(_key('reservation-held'), findsOneWidget);

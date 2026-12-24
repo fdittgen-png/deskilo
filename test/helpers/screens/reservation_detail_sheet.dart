@@ -4,12 +4,17 @@
 // importing that test file (#2601). Moved verbatim.
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/calendar/calendar_item.dart';
 import 'package:deskilo/features/plan/domain/level.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
+import 'package:flutter/widgets.dart' show Axis, Scrollable;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:schedule_board/schedule_board.dart';
 
+import '../board_finders.dart';
 import '../fake_accessory_repository.dart';
+import '../fake_calendar_repository.dart';
 import '../fake_event_repository.dart';
 import '../fake_floor_plan_repository.dart';
 import '../fake_reservation_repository.dart';
@@ -31,10 +36,46 @@ Reservation reservationAt(DateTime start, {String? seatId, String? officeId}) {
   );
 }
 
+final _owner = FakeWorkspaceRepository.withWorkspace().myMember;
+
+/// Opens [booking] from the calendar on screen, whose day it goes to first.
+Future<void> openFromCalendar(WidgetTester tester, Reservation booking) async {
+  tester
+      .widget<ScheduleBoard<Object?>>(find.byWidgetPredicate((widget) => widget is ScheduleBoard))
+      .controller
+      .goTo(Day.fromDate(booking.startsAt));
+  await tester.pumpAndSettle();
+  final entry = boardItem('${CalendarKind.reservation.wire}-${booking.id}');
+  // an hour out of sight is not drawn: the hours are scrolled until it is
+  final hours = find.descendant(
+    of: find.byWidgetPredicate((widget) => widget is ScheduleBoard),
+    matching: find.byWidgetPredicate((widget) => widget is Scrollable && widget.axis == Axis.vertical),
+  );
+  await tester.scrollUntilVisible(entry, 120, scrollable: hours.first);
+  await tester.pumpAndSettle();
+  await tester.tap(entry);
+  await tester.pumpAndSettle();
+}
+
+/// What the calendar reads from a server that knows the bookings [seed].
+FakeCalendarRepository calendarOf(List<Reservation> seed) => FakeCalendarRepository()
+  ..items.addAll([
+    for (final booking in seed)
+      CalendarItem(
+        kind: CalendarKind.reservation,
+        id: booking.id,
+        at: booking.startsAt,
+        until: booking.endsAt,
+        memberId: booking.memberId,
+        title: booking.spaceLabel ?? '',
+        status: booking.status.name,
+        link: ReservationLink(booking.id),
+      ),
+  ]);
+
 /// Pumps the app with the small seeded plan (level-1 'Ground floor',
 /// office-2 'Main room', desk-3 'Window desk', seat-4 'A1') and switches
 /// to the Calendar tab.
-final _owner = FakeWorkspaceRepository.withWorkspace().myMember;
 
 Future<InMemoryDefaultLevelStore> pumpCalendarApp(
   WidgetTester tester, {
@@ -62,10 +103,9 @@ Future<InMemoryDefaultLevelStore> pumpCalendarApp(
   await tester.pumpWidget(
     ProviderScope(
       overrides: standardTestOverrides(
-        // #718 — the CLASSIC calendar is under test here.
-        workspace: FakeWorkspaceRepository.withWorkspace(
-          featureFlags: const {'calendarHub': false},
-        )..myMember = decides ? _owner : _owner.copyWith(isAdmin: false, isOwner: false),
+        workspace: FakeWorkspaceRepository.withWorkspace()
+          ..myMember = decides ? _owner : _owner.copyWith(isAdmin: false, isOwner: false),
+        calendar: calendarOf(seed),
         floorPlan: plans,
         reservations: FakeReservationRepository()..reservations.addAll(seed),
         accessories: accessories ?? FakeAccessoryRepository(),

@@ -4,7 +4,6 @@
 // and one line for each leader with their role where staff read it.
 import '../../../l10n/app_localizations.dart';
 import '../domain/session_leaders.dart';
-import '../domain/session_timetable.dart' show TimetableEntry;
 
 /// A name that begins with the sound of i ("Inès", "Hilario", "Yves"), before which Spanish says "e" and not "y"; one
 /// that begins with a diphthong ("Hiedra", "Yago") keeps "y".
@@ -45,8 +44,3 @@ String sessionWhereAndWho(
 }
 
 bool _said(String words) => words.isNotEmpty;
-
-/// Who gives [entry] of the timetable, by the [names] of the business's practitioners: its leaders where they were read
-/// with it, else its practitioner alone. Empty while their names are not known.
-String timetableLeaderNames(AppLocalizations l10n, TimetableEntry entry, Map<String, String> names) =>
-    leaderNamesJoined(l10n, leaderNamesBy(names, entry.leaders, practitionerId: entry.practitionerId));

@@ -81,10 +81,10 @@ void main() {
         await files.prepare(reservationId: 'res-1', memberId: 'member-1');
     final preview = (outcome as CalendarFileReady).preview;
     expect(preview.reservationId, 'res-1');
-    expect(preview.snapshot.summary, 'A1');
-    expect(preview.snapshot.location, 'Test Space');
-    expect(preview.snapshot.startUtc, DateTime.utc(2026, 6, 2, 7));
-    expect(preview.snapshot.endUtc, DateTime.utc(2026, 6, 2, 11));
+    expect(preview.event.title, 'A1');
+    expect(preview.event.place, 'Test Space');
+    expect(preview.event.start, DateTime.utc(2026, 6, 2, 7));
+    expect(preview.event.end, DateTime.utc(2026, 6, 2, 11));
     expect(preview.fileName, matches(RegExp(r'^deskilo-20260602-[0-9a-f]{8}\.ics$')));
     expect(preview.text, startsWith('BEGIN:VCALENDAR\r\n'));
     expect(utf8.decode(preview.bytes), preview.text);
@@ -181,8 +181,8 @@ void main() {
     final outcome = await files.save(preview, memberId: 'member-1');
     final stale = outcome as CalendarFileStale;
     expect(writer.calls, isEmpty);
-    expect(stale.fresh.snapshot.startUtc, DateTime.utc(2026, 6, 2, 12));
-    expect(stale.fresh.snapshot.uid, preview.snapshot.uid,
+    expect(stale.fresh.event.start, DateTime.utc(2026, 6, 2, 12));
+    expect(stale.fresh.event.uid, preview.event.uid,
         reason: 'a retime keeps the identity of the event');
     expect(stale.fresh.text, isNot(preview.text));
     // Saving the FRESH preview then goes through.
@@ -228,7 +228,7 @@ void main() {
     final b = (await _files(repo, _Writer(), installation: 'b.test')
             .prepare(reservationId: 'res-1', memberId: 'member-1'))
         as CalendarFileReady;
-    expect(a.preview.snapshot.uid, isNot(b.preview.snapshot.uid));
+    expect(a.preview.event.uid, isNot(b.preview.event.uid));
     expect(a.preview.fileName, isNot(b.preview.fileName));
   });
 

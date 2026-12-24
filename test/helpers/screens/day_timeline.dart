@@ -3,8 +3,8 @@
 // Shared pump/fixtures that used to live in day_timeline_test.dart and were borrowed by
 // importing that test file (#2601). Moved verbatim.
 
-import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
+import 'package:deskilo/features/calendar/presentation/widgets/day_timeline.dart';
 import 'package:deskilo/features/plan/domain/desk.dart';
 import 'package:deskilo/features/plan/domain/grid_geometry.dart';
 import 'package:deskilo/features/plan/domain/level.dart';
@@ -12,12 +12,11 @@ import 'package:deskilo/features/plan/domain/office.dart';
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../fake_floor_plan_repository.dart';
-import '../fake_reservation_repository.dart';
 import '../mock_providers.dart';
+import '../pump_app.dart';
 
 /// A reservation today from [startHour] to [startHour]+2 on the seeded
 /// seat ('seat-4' = A1) unless [seatId]/[officeId] say otherwise.
@@ -88,42 +87,34 @@ void addSecondLevel(FakeFloorPlanRepository plans) {
   );
 }
 
-/// Pumps the app on the Calendar tab and switches the selected-day area
-/// to the timeline view (#187). [mutatePlans] tweaks the seeded plan
-/// repository before pumping (e.g. an extra seat-less level for #221).
-Future<FakeReservationRepository> pumpTimeline(
+/// Shows the day's timeline as Reserve does, for member-1. [mutatePlans] tweaks the seeded plan before (e.g. an extra
+/// level without seats, #221). Gives back what was asked for: a booking by its id, a free hour as `seat hour`.
+Future<List<String>> pumpTimeline(
   WidgetTester tester, {
   List<Reservation> seed = const [],
   bool twoLevels = false,
   void Function(FakeFloorPlanRepository plans)? mutatePlans,
 }) async {
-  // Portrait: the timeline behaviour tests run the non-split layout (the
-  // 800×600 default is landscape and would engage the calendar side panel).
-  tester.view.physicalSize = const Size(800, 1400);
-  tester.view.devicePixelRatio = 1.0;
-  addTearDown(tester.view.reset);
-  final plans = FakeFloorPlanRepository()..seedSmallPlan();
+  final plans = FakeFloorPlanRepository()..seedSmallPlan(), asked = <String>[];
   if (twoLevels) addSecondLevel(plans);
   mutatePlans?.call(plans);
-  final reservations = FakeReservationRepository()..reservations.addAll(seed);
-  final workspace = FakeWorkspaceRepository.withWorkspace(
-    // #718 — these test the CLASSIC calendar; the hub has its own file.
-    featureFlags: const {'calendarHub': false},
-  )..memberNames = {'member-1': 'Flo', 'member-2': 'Ana'};
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: standardTestOverrides(
-        floorPlan: plans,
-        reservations: reservations,
-        workspace: workspace,
+  await pumpApp(
+    tester,
+    Scaffold(
+      body: DayTimeline(
+        day: kTestNow,
+        reservations: seed,
+        myMemberId: 'member-1',
+        onReservationTap: (reservation) => asked.add(reservation.id),
+        onFreeSeatTapAt: (seat, at) => asked.add('${seat.id} ${WorkspaceTime.wall(at).hour}'),
       ),
-      child: const DeskiloApp(),
     ),
+    overrides: standardTestOverrides(
+      floorPlan: plans,
+      workspace: FakeWorkspaceRepository.withWorkspace()..memberNames = {'member-1': 'Flo', 'member-2': 'Ana'},
+    ),
+    size: const Size(800, 1400),
   );
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Calendar'));
-  await tester.pumpAndSettle();
-  await tester.tap(find.byIcon(Icons.view_timeline_outlined));
-  await tester.pumpAndSettle();
-  return reservations;
+  return asked;
 }

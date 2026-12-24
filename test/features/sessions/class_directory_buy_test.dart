@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Buying a place in a class from the class directory. A priced class offers "Buy for this class" beside Book, a free
-// one does not. The purchase shows the seller, the pass, its total, the free cancellation and the hold time; bought, the
+// Buying a place in a class from the class directory. The details of a priced class offer "Buy for this class" beside
+// Book, those of a free one do not. The purchase shows the seller, the pass, its total, the free cancellation and the hold time; bought, the
 // place is held and the dialog shows the invoice, the total and the time left, with Pay and Release. A held place is
 // shown as awaiting payment after the page is read again, and its purchase resumes from the server. A refused purchase
 // says why and stays open, and the next try is a new request that can succeed. A class the person's pass pays for is
@@ -135,10 +135,10 @@ ClassBuyOutcome _held() => ClassBuyOutcome(
       totalMinor: 6000, currency: 'EUR', invoiceId: 'inv1', number: 'F-2026-0042', product: 'Cinq cours'),
 );
 
-Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(1200, 900)}) async {
+Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(1200, 900), bool details = true}) async {
   await pumpApp(
     tester,
-    const Scaffold(body: ClassDirectoryButton()),
+    const Scaffold(body: ClassDirectoryPanel()),
     overrides: [
       ...formatPinOverrides(),
       withdrawalPortProvider.overrideWith((ref, workspace) => const DemoWithdrawals()),
@@ -147,7 +147,13 @@ Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(1200
     ],
     size: size,
   );
-  await tester.tap(_key('discover-classes'));
+  await _frames(tester);
+  if (details) await _details(tester, 'c1');
+}
+
+/// Opens the details of the class [id] from its line.
+Future<void> _details(WidgetTester tester, String id) async {
+  await tester.tap(_key(id));
   await _frames(tester);
 }
 
@@ -161,11 +167,14 @@ Future<void> _frames(WidgetTester tester) async {
 void main() {
   testWidgets('a priced class offers Buy beside Book; the purchase holds the place and shows what to pay', (tester) async {
     final shop = _Shop(answers: [_held()]);
-    await _open(tester, shop);
-
-    expect(_key('class-buy-c1'), findsOneWidget);
+    await _open(tester, shop, details: false);
+    await _details(tester, 'c2');
+    expect(_key('session-book-c2'), findsWidgets);
     expect(_key('class-buy-c2'), findsNothing, reason: 'a free class books directly and sells nothing');
+    await tester.tap(find.byType(CloseButton).last);
+    await tester.pumpAndSettle();
 
+    await _details(tester, 'c1');
     await tester.tap(_key('class-buy-c1'));
     await _frames(tester);
     expect(find.byType(ClassBuyDialog), findsOneWidget);
@@ -188,8 +197,8 @@ void main() {
     await _frames(tester);
 
     expect(find.byType(ClassBuyDialog), findsNothing);
-    expect(find.text('Awaiting payment'), findsOneWidget, reason: 'the page read again shows the held place');
-    expect(_key('class-buy-resume-c1'), findsOneWidget);
+    expect(find.text('Awaiting payment'), findsWidgets, reason: 'the page read again shows the held place');
+    expect(_key('session-pay-c1'), findsWidgets);
   });
 
   // a guest whose profile holds a name and a country, and no address
@@ -264,7 +273,7 @@ void main() {
       ..pending = _held().purchase;
     await _open(tester, shop);
 
-    await tester.tap(_key('class-buy-resume-c1'));
+    await tester.tap(_key('session-pay-c1').last);
     await _frames(tester);
     expect(find.textContaining('25 minutes left'), findsOneWidget, reason: 'the pending purchase is the server\'s');
 

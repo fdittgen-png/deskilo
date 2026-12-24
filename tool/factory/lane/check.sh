@@ -55,10 +55,11 @@ if [[ $x == 1 || ( $x == 0 && $wrote == 1 ) ]]; then
   echo "check: commit what was written, then run this again"; exit 4
 fi
 [[ $x == 0 ]] || exit 1
-if [[ -n "$suite" ]]; then DB_PROCESSES=${DB_PROCESSES:-2} python3 "$T/db.py" --no-write > "$work/db" 2>&1 & suite=$!; trap 'kill $suite 2>/dev/null; rm -rf "$work"' EXIT; fi
+if [[ -n "$suite" ]]; then { DB_PROCESSES=${DB_PROCESSES:-2} python3 "$T/db.py" --no-write > "$work/db" 2>&1; echo $? > "$work/dbexit"; } & suite=$!; trap 'pkill -P $suite 2>/dev/null; kill $suite 2>/dev/null; rm -rf "$work"' EXIT; fi
 suite_said() { # waits for the pgTAP suite and keeps its verdict
   [[ -n "$suite" ]] || return 0
-  wait "$suite"; local x=$?; suite=""
+  # The exit comes from a file: this bash forgets a child that ended long ago ("not a child of this shell", 24 Dec, #4183).
+  wait "$suite" 2>/dev/null; local x; x=$(cat "$work/dbexit" 2>/dev/null || echo 75); suite=""
   if [[ $x == 0 ]]; then dbsaid="; database green here"
   elif [[ $x == 1 ]]; then red+=("database"); head -80 "$work/db"
   else dbsaid="; NO DATABASE VERDICT here ($(tail -1 "$work/db" | cut -c1-120)): it needs a green db-preview"; fi
@@ -81,6 +82,12 @@ fi
 races=$(sed -nE 's#^supabase/schema/functions/(.*)\.sql$#\1#p' "$work/changed" | while read -r f; do grep -lw -- "$f" scripts/*race*.sh; done | sort -u | sed 's#.*/##' | tr '\n' ' ')
 racesaid=""
 [[ -n "$races" ]] && racesaid="; RACES NOT RUN HERE, before READY: gh workflow run db-preview.yml --ref <pushed lane branch> -f race=\"${races% }\""
+
+# The journeys of the browser walk need a built app and a database, so they run in CI only. One that taps or reads a word this
+# change takes away or moves is named in the verdict (24 Dec: one item stopped four, seen hours after its merge).
+walks=$(python3 "$T/walk_picks.py" "$mb" "$sha" 2>/dev/null | cut -f1 | tr '\n' ' '); walks=${walks% }
+walksaid=""   # preview.sh, which a run in CI goes through, starts them itself
+[[ -n "$walks" ]] && walksaid="; JOURNEYS NOT WALKED HERE, before READY: gh workflow run browser-walk.yml --ref <pushed lane branch> -f journeys=\"$walks\" (not between 23:00 and 01:00 in Paris)"
 
 for pk in $(sed -nE 's#^packages/([^/]+)/.*#\1#p' "$work/changed" | sort -u); do
   [[ -d "packages/$pk/test" ]] || continue
@@ -153,6 +160,6 @@ if [[ ${#red[@]} -gt 0 ]]; then
 fi
 if [[ ${#none[@]} -gt 0 ]]; then
   printf 'CHECK NO VERDICT %s after %s:' "${sha:0:10}" "$took"; printf ' [%s]' "${none[@]}"
-  echo " stopped for lack of memory, nothing is red$dbsaid$racesaid. In CI instead: CHECK_LOCAL_FILES=1 before the same command"; exit 75
+  echo " stopped for lack of memory, nothing is red$dbsaid$racesaid$walksaid. In CI instead: CHECK_LOCAL_FILES=1 before the same command"; exit 75
 fi
-echo "CHECK GREEN ${sha:0:10} in $took (base $int)$dbsaid$racesaid"
+echo "CHECK GREEN ${sha:0:10} in $took (base $int)$dbsaid$racesaid$walksaid"

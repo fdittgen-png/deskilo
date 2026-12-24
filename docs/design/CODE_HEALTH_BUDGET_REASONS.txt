@@ -24,6 +24,7 @@ genericError lib/features/reservations/presentation/widgets/space_sheet_booking.
 genericError lib/features/reservations/presentation/seat_tap/blocked_seat_tap.dart // moved from reserve_seat_actions.dart (one library became several): its two seat-block calls are one helper now, so 3 uses there are 2 here
 genericError lib/features/reservations/presentation/seat_tap/my_seat_tap.dart // moved unchanged from reserve_seat_actions.dart (one library became several); the same refusal as before the split
 genericError lib/features/workspace/presentation/member_admin/member_command.dart // #4746 the 13 guarded writes of member_admin_actions.dart run through this one helper; the one generic refusal of every admin action on a member
+helpCards lib/app/calendar/my_calendar.dart // the calendar's one card: the hub's two and the calendar screen's one went with their files.
 pairBudget calendar -> events // #1306 S2 — the calendar carries the pending decisions when the events bell is off: one import of the events feature's widget.
 pairBudget calendar -> plan // #2276: feed rows reuse authorized location providers.
 pairBudget calendar -> reservations // #2276: feed rows reuse the month reservation cache.

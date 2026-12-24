@@ -13,18 +13,6 @@ import 'package:deskilo/features/sessions/domain/session_plan.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timezone/timezone.dart' as tz;
 
-PlannedSession _session(String id, {String? room = 'demo-room-studio', String practitioner = 'demo-practitioner-ines'}) =>
-    PlannedSession(
-      id: id,
-      serviceId: 'yoga',
-      serviceName: 'Yoga',
-      practitionerId: practitioner,
-      roomId: room,
-      startsAt: DateTime.utc(2026, 12, 8, 8, 30),
-      endsAt: DateTime.utc(2026, 12, 8, 9, 30),
-      capacity: 12,
-    );
-
 void main() {
   final rooms = demoSessionRooms['ws-1']!;
   final practitioners = demoSessionPractitioners['ws-1']!;
@@ -56,7 +44,7 @@ void main() {
       PlanColumnSource.rooms,
       rooms: rooms,
       practitioners: practitioners,
-      sessions: [_session('a')],
+      named: {'demo-room-studio'},
     );
     expect(columns.map((c) => c.name), ['Studio Lumière', 'Cabine 2']);
   });
@@ -66,23 +54,21 @@ void main() {
       PlanColumnSource.rooms,
       rooms: rooms,
       practitioners: practitioners,
-      sessions: [_session('a', room: 'demo-room-old'), _session('b', room: null)],
+      named: {'demo-room-old', null},
     );
     expect(columns.map((c) => c.id), ['demo-room-studio', 'demo-room-cabin', 'demo-room-old', null]);
     expect(columns.last.online, isTrue);
   });
 
-  test('by practitioner: one column each, no online column; a session stands in its practitioner\'s', () {
+  test('by practitioner: one column each, no online column', () {
     final columns = planColumnsOf(
       PlanColumnSource.practitioners,
       rooms: rooms,
       practitioners: practitioners,
-      sessions: [_session('b', room: null, practitioner: 'demo-practitioner-tom')],
+      named: {'demo-practitioner-tom'},
     );
     // #3637 -- Léa gives the Demo's massage as an appointment
     expect(columns.map((c) => c.id), ['demo-practitioner-ines', 'demo-practitioner-tom', 'demo-practitioner-lea']);
-    expect(planColumnIdOf(PlanColumnSource.practitioners, _session('b', practitioner: 'demo-practitioner-tom')),
-        'demo-practitioner-tom');
   });
 
   test('a session naming a resource the list does not hold still has a column', () {
@@ -90,7 +76,7 @@ void main() {
       PlanColumnSource.rooms,
       rooms: const [],
       practitioners: const [],
-      sessions: [_session('a', room: 'elsewhere')],
+      named: {'elsewhere'},
     );
     expect(columns.single.id, 'elsewhere');
   });

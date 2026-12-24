@@ -21,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../ux/experience_guards.dart' show guardProblems;
@@ -159,7 +160,7 @@ Future<_Page> _pump(
 /// The sheet of a new Yoga class, with [people] added in turn.
 Future<_Page> _new(WidgetTester tester, List<String> people, {int max = 6}) async {
   final page = await _pump(tester, max: max);
-  await _tap(tester, _key('add'));
+  await pressBoardTool(tester, 'new');
   await _tap(tester, _key('service-${page.yoga}'));
   for (final id in people) {
     await _tap(tester, _key('practitioner-$id'));
@@ -171,7 +172,7 @@ Future<List<SessionLeader>> _saved(_Page page) async => (await page.timetable.en
 
 /// Opens the sheet of the class the page holds.
 Future<void> _openHeld(WidgetTester tester, {bool settle = true}) async {
-  await tester.tap(_key('open-held'));
+  await tester.tap(boardItem('held'));
   if (settle) {
     await tester.pumpAndSettle();
     return;

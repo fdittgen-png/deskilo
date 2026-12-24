@@ -19,7 +19,7 @@
   "featureLess": "Meno",
   "featuresTitle": "Funzionalità",
   "featureCalendarTab": "Scheda Calendario",
-  "featureCalendarTabDesc": "Panoramica mensile di prenotazioni e giorni di chiusura.",
+  "featureCalendarTabDesc": "Prenotazioni e giorni di chiusura per ora, per posto o come elenco.",
   "featureEventsTab": "Scheda Eventi",
   "featureEventsTabDesc": "Cronologia delle attività e conferme in sospeso.",
   "featureMoneyTab": "Estratto e saldo",
@@ -141,7 +141,7 @@
   "@featureCalendarHubTitle": {
     "description": "#718/#719"
   },
-  "featureCalendarHubDesc": "Il calendario mostra tutto ciò che ha una data — prenotazioni, check-in, avvisi, messaggi, fatture, pagamenti, consumi, promemoria — per un giorno o un periodo, ogni riga apre la sua origine. Disattivato: solo prenotazioni.",
+  "featureCalendarHubDesc": "Il mio calendario mostra tutto ciò che ha una data — prenotazioni, check-in, avvisi, messaggi, fatture, pagamenti, consumi, promemoria — ogni voce apre la sua origine. Disattivato: solo prenotazioni.",
   "@featureCalendarHubDesc": {
     "description": "#718/#719"
   },
@@ -191,7 +191,7 @@
   "featureBookingGateTitle": "Controllo prenotazione",
   "featureBookingGateDesc": "Ogni superficie di prenotazione — piano, viste giorno, settimana e mese, foglio di prenotazione, chiosco, scansione QR o NFC — verifica i parametri di disponibilità prima di offrire una fascia e nomina il motivo quando non può; i giorni chiusi si mostrano chiusi in ogni vista, una legenda nomina gli stati dei posti, e gli admin possono fare il check-out di un membro dove la regola lo consente.",
   "featureCalendarViewsTitle": "Viste del calendario",
-  "featureCalendarViewsDesc": "La scheda Calendario come agenda, settimana e mese: indicatori per giorno secondo il tipo, giorni chiusi mostrati chiusi, intestazioni Oggi / Domani, scadenze di pagamento e spese programmate nel feed. Disattivato: il semplice selettore giorno o intervallo sopra il feed.",
+  "featureCalendarViewsDesc": "Il mio calendario per giorno, settimana, mese o come elenco: giorni di chiusura mostrati chiusi, scadenze di pagamento e spese programmate tra le voci. Disattivato: solo l'elenco.",
   "featureMessagesHubTitle": "Messaggi, rinnovati",
   "featureMessagesHubDesc": "Una sola barra della posta (Tutti / Non letti / Archiviati e ricerca), fissare, silenziare, archiviare e segnare come non letto un thread, la conversazione a pagina intera con separatori di data, un menu allega e una bozza conservata nel compositore, una persona aperta con un tocco. Disattivato: la posta a due barre e il thread in foglio.",
   "featureReportDesignerTitle": "Designer di report",

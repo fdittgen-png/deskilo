@@ -51,16 +51,8 @@
   "@uxAdvancedSection": {
     "description": "Shown as the text in me account tab (me)."
   },
-  "uxMyBookings": "My bookings",
-  "@uxMyBookings": {
-    "description": "Shown as the label in calendar kind chips (calendar)."
-  },
   "uxBookingResourceUnavailable": "Resource unavailable",
   "@uxBookingResourceUnavailable": {
     "description": "Shown as the text in calendar booking title (calendar)."
-  },
-  "uxResetFilters": "Reset filters",
-  "@uxResetFilters": {
-    "description": "Shown as the tooltip in calendar kind chips (calendar)."
   }
 }

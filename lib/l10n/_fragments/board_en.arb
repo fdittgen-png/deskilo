@@ -1,0 +1,236 @@
+{
+  "@@locale": "en",
+  "boardAllDay": "All day",
+  "@boardAllDay": {
+    "description": "calendar: beside what lasts whole days"
+  },
+  "boardWaiting": "Not confirmed yet",
+  "@boardWaiting": {
+    "description": "calendar: an entry nobody has confirmed yet"
+  },
+  "boardCancelled": "Cancelled",
+  "@boardCancelled": {
+    "description": "calendar: an entry that was called off"
+  },
+  "boardMoveEarlier": "Move earlier",
+  "@boardMoveEarlier": {
+    "description": "calendar: menu of an entry, moves it by one step"
+  },
+  "boardMoveLater": "Move later",
+  "@boardMoveLater": {
+    "description": "calendar: menu of an entry, moves it by one step"
+  },
+  "boardMakeLonger": "Make longer",
+  "@boardMakeLonger": {
+    "description": "calendar: menu of an entry, its end moves by one step"
+  },
+  "boardMakeShorter": "Make shorter",
+  "@boardMakeShorter": {
+    "description": "calendar: menu of an entry, its end moves by one step"
+  },
+  "boardRemove": "Remove",
+  "@boardRemove": {
+    "description": "calendar: menu of an entry, takes it off the board"
+  },
+  "boardAdded": "Added: {where}",
+  "@boardAdded": {
+    "description": "calendar: said after an entry was made; where is its place and time",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "boardNow": "Now {where}",
+  "@boardNow": {
+    "description": "calendar: said after an entry was moved; where is its new place and time",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "boardRemoved": "Removed",
+  "@boardRemoved": {
+    "description": "calendar: said after an entry was taken off"
+  },
+  "boardItems": "{count, plural, one{1 entry} other{{count} entries}}",
+  "@boardItems": {
+    "description": "calendar: how many entries a day holds, read out",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "boardThreeDays": "3 days",
+  "@boardThreeDays": {
+    "description": "calendar: how much time the calendar shows"
+  },
+  "boardFormTimes": "Calendar",
+  "@boardFormTimes": {
+    "description": "calendar: form of the calendar: time running down"
+  },
+  "boardFormResources": "By place",
+  "@boardFormResources": {
+    "description": "calendar: form of the calendar: one row for each place"
+  },
+  "boardFormList": "List",
+  "@boardFormList": {
+    "description": "calendar: form of the calendar: one line for each entry"
+  },
+  "boardNotAllowed": "You cannot change this",
+  "@boardNotAllowed": {
+    "description": "calendar: why an entry cannot be moved there"
+  },
+  "boardClosed": "Closed at this time",
+  "@boardClosed": {
+    "description": "calendar: why an entry cannot be moved there"
+  },
+  "boardTaken": "Taken at this time",
+  "@boardTaken": {
+    "description": "calendar: why an entry cannot be moved there"
+  },
+  "boardTakenBy": "Taken: {what}",
+  "@boardTakenBy": {
+    "description": "calendar: why an entry cannot be moved there; what is the entry in the way",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "boardTooShort": "Too short",
+  "@boardTooShort": {
+    "description": "calendar: why an entry cannot be that short"
+  },
+  "boardPast": "This time is over",
+  "@boardPast": {
+    "description": "calendar: why an entry cannot be moved there"
+  },
+  "boardCircle": "They would wait for each other",
+  "@boardCircle": {
+    "description": "calendar: why a task cannot follow another one"
+  },
+  "boardNotPossible": "Not possible",
+  "@boardNotPossible": {
+    "description": "calendar: a change that was refused without a reason"
+  },
+  "boardPlanChart": "Chart",
+  "@boardPlanChart": {
+    "description": "calendar: form of the project plan: bars"
+  },
+  "boardPlanDone": "Done",
+  "@boardPlanDone": {
+    "description": "calendar: legend: a finished task"
+  },
+  "boardPlanCritical": "Decides the end date",
+  "@boardPlanCritical": {
+    "description": "calendar: legend: a task that moves the end of the project when it is late"
+  },
+  "boardPlanSpare": "Days to spare",
+  "@boardPlanSpare": {
+    "description": "calendar: legend: how late a task may be without moving the end"
+  },
+  "boardPlanDeadline": "Deadline",
+  "@boardPlanDeadline": {
+    "description": "calendar: legend: the day the project must be finished"
+  },
+  "boardPlanPromised": "First promised",
+  "@boardPlanPromised": {
+    "description": "calendar: legend: the date first promised for a milestone"
+  },
+  "boardPlanEnds": "Ends {day}",
+  "@boardPlanEnds": {
+    "description": "calendar: headline of the plan",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "boardPlanLater": "{days, plural, one{1 day later} other{{days} days later}}",
+  "@boardPlanLater": {
+    "description": "calendar: how far a change moves the end of the project",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPlanEarlier": "{days, plural, one{1 day earlier} other{{days} days earlier}}",
+  "@boardPlanEarlier": {
+    "description": "calendar: how far a change moves the end of the project",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPlanAfterDeadline": "{days, plural, one{1 day after the deadline} other{{days} days after the deadline}}",
+  "@boardPlanAfterDeadline": {
+    "description": "calendar: how the end of the project compares with its deadline",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPlanBeforeDeadline": "{days, plural, one{1 day before the deadline} other{{days} days before the deadline}}",
+  "@boardPlanBeforeDeadline": {
+    "description": "calendar: how the end of the project compares with its deadline",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPlanStartsAfter": "Starts after {titles}",
+  "@boardPlanStartsAfter": {
+    "description": "calendar: what a task waits for; titles names the tasks",
+    "placeholders": {
+      "titles": {
+        "type": "String"
+      }
+    }
+  },
+  "boardPlanSlack": "{days, plural, one{1 day to spare} other{{days} days to spare}}",
+  "@boardPlanSlack": {
+    "description": "calendar: how late a task may be without moving the end",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPlanCircle": "These wait for one another: {titles}",
+  "@boardPlanCircle": {
+    "description": "calendar: tasks linked in a circle, so no date can be worked out",
+    "placeholders": {
+      "titles": {
+        "type": "String"
+      }
+    }
+  },
+  "boardRowsRoom": "By room",
+  "@boardRowsRoom": {
+    "description": "calendar: what the rows of a board stand for: one for each room"
+  },
+  "boardRowsPractitioner": "By practitioner",
+  "@boardRowsPractitioner": {
+    "description": "calendar: what the rows of a board stand for: one for each practitioner"
+  },
+  "boardRowsProject": "By project",
+  "@boardRowsProject": {
+    "description": "calendar: what the rows of a board stand for: one for each project"
+  },
+  "boardNextOn": "Next: {day}",
+  "@boardNextOn": {
+    "description": "calendar: shown where the chosen days hold no entry, a button to the next day that has one; day names that date",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  }
+}

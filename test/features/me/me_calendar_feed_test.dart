@@ -8,17 +8,24 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:deskilo/core/calendar/calendar_uid.dart';
 import 'package:deskilo/core/demo/data/demo_me_calendar_feed.dart';
 import 'package:deskilo/core/files/file_saver.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/ui/board/board_zones.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
 import 'package:deskilo/features/me/domain/me_calendar_feed.dart';
+import 'package:deskilo/features/me/presentation/me_calendar_board.dart';
 import 'package:deskilo/features/me/presentation/me_calendar_feed_sheet.dart';
 import 'package:deskilo/features/me/presentation/me_calendar_screen.dart';
 import 'package:deskilo/features/me/providers/me_calendar_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:schedule_board/schedule_board.dart';
 
 import '../../helpers/pump_app.dart';
 
@@ -99,11 +106,17 @@ String _address(WidgetTester tester) => tester
 
 void main() {
   test('the dates as one file: in full, a date without an end as a whole day, each with the feed\'s UID', () {
-    final text = meCalendarFileText(
-      _items,
-      now: _now,
-      titleOf: (i) => i.title,
-      dayOf: (at) => DateTime(at.year, at.month, at.day),
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    const format = AppFormat(locale: 'en_US', currencyCode: 'EUR', timeZoneMode: TimeZoneMode.device);
+    final text = writeICalendar(
+      eventsOf(
+        [for (final item in _items) meBoardItem(l10n, format, item)],
+        days: DayRange(Day.of(2026, 5, 1), Day.of(2026, 5, 31)),
+        zone: const PersonalZone(),
+        uid: (item) => meCalendarUid(item.data),
+      ),
+      productId: calendarProductId,
+      stamp: _now,
     );
     expect(
       text,

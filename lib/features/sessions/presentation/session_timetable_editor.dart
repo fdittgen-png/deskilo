@@ -26,24 +26,37 @@ import 'session_timetable_booked_note.dart';
 import 'session_timetable_course_fields.dart';
 import 'session_timetable_fields.dart';
 
-/// What the timetable's page does: the sheet of an entry, retiring one, and the weeks ahead.
+/// Where a new weekly class was drawn: its day and hour, its length where it was drawn and not tapped, and the room or the
+/// teacher in whose row.
+typedef NewTimetableEntry = ({
+  int weekday,
+  int startMinute,
+  int? minutes,
+  String? roomId,
+  String? practitionerId,
+});
+
+/// What the timetable's page does: the sheet of an entry, a change made by hand, and the weeks ahead.
 abstract final class TimetableEditor {
-  /// Says the outcome of a save, and reads the timetable again.
+  /// Says the outcome of a save, and reads the timetable again. What a hand did, its board says itself.
   static void _saved(
     BuildContext context,
     WidgetRef ref,
     String workspaceId,
-    TimetableSaved saved,
-  ) {
+    TimetableSaved saved, {
+    bool byHand = false,
+  }) {
     ref
       ..invalidate(sessionTimetableProvider(workspaceId))
       // a course is read with its title, its dates and its price as they are now
       ..invalidate(sessionCoursesProvider);
     if (context.mounted) {
-      AppSnack.success(
-        context,
-        context.l10n.sessionTimetableSaved(saved.made + saved.changed),
-      );
+      if (!byHand) {
+        AppSnack.success(
+          context,
+          context.l10n.sessionTimetableSaved(saved.made + saved.changed),
+        );
+      }
       // #4690 -- a class the run did not make, its room's place booked then, is said, never silent
       if (saved.skipped.isNotEmpty) {
         final date = appFormatOf(context).dates(DateShape.date);
@@ -82,30 +95,28 @@ abstract final class TimetableEditor {
       'practitioner': _refusalWords(l10n, refusal),
   };
 
-  /// Retires [entry] or brings it back.
-  static Future<void> setRetired(
+  /// Saves the entry [id] as [draft], over its [revision]: carried elsewhere, made longer, retired or brought back. What
+  /// was not saved says why not in words.
+  static Future<({TimetableSaved? saved, String? refusal})> change(
     BuildContext context,
     WidgetRef ref,
     String workspaceId,
-    TimetableEntry entry, {
-    required bool retired,
+    String id,
+    TimetableEntryDraft draft, {
+    required int revision,
   }) async {
-    final outcome = await ref
+    final l10n = context.l10n;
+    final (:saved, :refusal) = await ref
         .read(sessionTimetableCommandsProvider)
-        .saveEntry(
-          workspaceId,
-          entry.draft.retiredAs(retired: retired),
-          id: entry.id,
-          revision: entry.revision,
-        );
-    if (!context.mounted) return;
-    switch (outcome) {
-      case (saved: final saved?, refusal: _):
-        _saved(context, ref, workspaceId, saved);
-      case (saved: null, :final refusal):
+        .saveEntry(workspaceId, draft, id: id, revision: revision);
+    if (context.mounted) {
+      if (saved == null) {
         ref.invalidate(sessionTimetableProvider(workspaceId));
-        AppSnack.error(context, _refusalWords(context.l10n, refusal));
+      } else {
+        _saved(context, ref, workspaceId, saved, byHand: true);
+      }
     }
+    return (saved: saved, refusal: saved == null ? _refusalWords(l10n, refusal) : null);
   }
 
   /// The sheet of how many weeks ahead the sessions are made.
@@ -150,14 +161,14 @@ abstract final class TimetableEditor {
     );
   }
 
-  /// The sheet of a new entry ([held] null) or of [held]. #4709 -- a new entry asked from a day of the week board
-  /// starts on that day and hour ([at]).
-  static Future<void> open(
+  /// The sheet of a new entry ([held] null) or of [held]; true when it was saved. A new entry drawn on the board starts
+  /// where it was drawn ([at]).
+  static Future<bool> open(
     BuildContext context,
     WidgetRef ref,
     String workspaceId,
     TimetableEntry? held, {
-    ({int weekday, int startMinute})? at,
+    NewTimetableEntry? at,
   }) async {
     final l10n = context.l10n;
     final today = ref.read(businessDayProvider);
@@ -167,10 +178,12 @@ abstract final class TimetableEditor {
     if (held == null && at != null) {
       draft
         ..weekday = at.weekday
-        ..startMinute = at.startMinute;
+        ..startMinute = at.startMinute
+        ..roomId = at.roomId
+        ..practitionerId = at.practitionerId ?? '';
     }
     final fields = FormControllers({
-      'entryDuration': held == null ? '' : '${held.durationMinutes}',
+      'entryDuration': '${held?.durationMinutes ?? at?.minutes ?? ''}',
       'entryCapacity': held == null ? '' : '${held.capacity}',
       ...course.texts(held?.course),
     });
@@ -230,5 +243,6 @@ abstract final class TimetableEditor {
     if (done case final saved? when context.mounted) {
       _saved(context, ref, workspaceId, saved);
     }
+    return done != null;
   }
 }

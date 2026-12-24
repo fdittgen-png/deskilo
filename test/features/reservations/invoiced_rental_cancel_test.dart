@@ -2,13 +2,13 @@
 //
 // Cancelling a booking whose rental is on an invoice: the person reads which invoice it is and that it stays as it is, and can
 // cancel and go on to the credit note, which has that rental's line filled in and no other.
+import 'package:deskilo/app/desk_calendar/desk_booking_pane.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_rentals.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/core/time/business_day_providers.dart';
-import 'package:deskilo/features/calendar/presentation/screens/calendar_screen.dart';
 import 'package:deskilo/features/money/domain/space_rental.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -36,7 +36,7 @@ import '../../helpers/mock_providers.dart';
 const _customer = 'demo-customer-lumi';
 final _space = DemoSpaceKey.home.id;
 
-/// What the test's page holds: one button, or the calendar.
+/// What the test's page holds: one button, or the booking as it stands beside the calendar.
 typedef _Page = Widget Function(Reservation booking);
 
 Finder _key(String k) => find.byKey(ValueKey(k));
@@ -350,14 +350,20 @@ void main() {
       amenities: [],
     );
 
-    testWidgets('in the calendar', (tester) async {
-      final status = await _open(tester, (_) => const CalendarScreen(), width: 1440, tomorrow: true);
-      final day = DemoFixture.build().seededAt.day + 1;
-      await tester.tap(find.text('$day').first);
-      await _settle(tester);
-      await tester.tap(_key('calendar-reservation-actions'));
-      await _settle(tester);
-      await tester.tap(_key('calendar-plan-cancel-reservation-button'));
+    testWidgets('beside the calendar', (tester) async {
+      final status = await _open(
+        tester,
+        (booking) => DeskBookingPane(
+          bookingId: booking.id,
+          known: booking,
+          names: const {},
+          placeNames: const {},
+          onClose: () {},
+        ),
+        tomorrow: true,
+      );
+      await tester.ensureVisible(_key('desk-pane-cancel'));
+      await tester.tap(_key('desk-pane-cancel'));
       await _settle(tester);
       await credits(tester, status);
     });

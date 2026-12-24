@@ -14,8 +14,9 @@ import 'session_timetable.dart';
 class DateStand {
   const DateStand({required this.day, required this.minute, required this.practitionerId, this.roomId});
 
-  /// The date [recurrenceDate] of [entry] as [change] leaves it; null, as the timetable has it.
-  factory DateStand.of(TimetableEntry entry, DateTime recurrenceDate, DateChange? change) {
+  /// The date [recurrenceDate] of [entry], as the timetable has it or a draft leaves it, once [change] is made; null, as
+  /// the entry says.
+  factory DateStand.of(TimetableEntryDraft entry, DateTime recurrenceDate, DateChange? change) {
     final (day, minute) = switch (change) {
       DateMoved(:final date, :final startMinute) => (date, startMinute),
       _ => (recurrenceDate, entry.startMinute),
@@ -69,7 +70,7 @@ class DateStatement {
 /// here (a drop on the board, an older server): the change then leaves them as they are. [movedNow] tells that the date is
 /// one already moved.
 DateStatement? dateStatement({
-  required TimetableEntry entry,
+  required TimetableEntryDraft entry,
   required DateTime recurrenceDate,
   required DateStand now,
   required DateStand asked,
@@ -81,7 +82,10 @@ DateStatement? dateStatement({
 
   final planned = DateStand.of(entry, recurrenceDate, null);
   final room = asked.roomId == planned.roomId ? null : asked.roomId;
-  final lead = own?.asked.leaders?.leadId ?? (asked.practitionerId == planned.practitionerId ? null : asked.practitionerId);
+  // Whom the timetable names too goes without saying, unless the date may have somebody of its own who has to give way.
+  final named = asked.practitionerId != planned.practitionerId ||
+      (own == null && asked.practitionerId != now.practitionerId);
+  final lead = own?.asked.leaders?.leadId ?? (named ? asked.practitionerId : null);
   // absent keys keep the date's own leaders and places; named, they are stated both
   final stated = ownChanged ? own.asked : null;
 
@@ -102,7 +106,7 @@ DateStatement? dateStatement({
 /// on it: it is called off, or has another day, time, room or lead. Other places and other people beside the lead do not.
 bool dateTouchesPeople(
   DateChange? change, {
-  required TimetableEntry entry,
+  required TimetableEntryDraft entry,
   required DateTime recurrenceDate,
   required DateStand now,
 }) => change is DateCancelled || DateStand.of(entry, recurrenceDate, change) != now;

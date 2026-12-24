@@ -1,180 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3626 (desk M7) — the calendar at the desk, without a widget: which view and
-// day an address names, the days a view spans, what the filter row keeps and
-// the rows (places) a grid draws. Dates here are business-calendar dates
-// (date-only values); instants come from the business's calendar, never the
-// device's.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
-
-import '../../core/i18n/week_start.dart';
-import '../../features/calendar/providers/calendar_view_request.dart' show CalendarAddressWords, memberOfAddress;
+// The places of a business and their bookings, without a widget: what the
+// filter keeps and the places a board has a row for. Dates here are
+// business-calendar dates (date-only values); instants come from the
+// business's calendar, never the device's.
 import '../../features/plan/domain/floor_plan.dart';
 import '../../features/plan/domain/seat.dart';
 import '../../features/reservations/domain/reservation.dart';
 
-/// The three periods a desk calendar shows.
-enum DeskView { day, week, month }
-
-/// What the calendar page shows of the period.
-enum DeskMode {
-  /// The grid: places down, the period across (a month as cells).
-  grid,
-
-  /// All bookings of the period as a records table.
-  table,
-
-  /// The dated feed of everything (bookings, payments, alerts…), as on a
-  /// phone.
-  agenda,
-
-  /// #4056 — the workspace's alerts, a view of the desk's own choice.
-  alerts;
-
-  /// Whether the mode is one of the phone hub's feeds (no period, no grid).
-  bool get isFeed => this == agenda || this == alerts;
-}
-
-/// The address of the desk calendar: `/calendar?view=week&day=2026-11-12
-/// &res=BOOKING`. The booking open beside the grid is part of it, so a
-/// reload or a link opens the same thing.
-class DeskCalendarAddress {
-  const DeskCalendarAddress({
-    required this.view,
-    required this.day,
-    this.mode = DeskMode.grid,
-    this.reservationId,
-    this.memberId,
-  });
-
-  static const String path = '/calendar';
-
-  final DeskView view;
-
-  /// The day the period is anchored on (date-only).
-  final DateTime day;
-  final DeskMode mode;
-
-  /// The booking open beside the grid.
-  final String? reservationId;
-
-  /// #4069 — the member the calendar opens filtered to
-  /// (`/calendar?member=ID`, from a member's "All bookings"). It sets the
-  /// filter once; the address the calendar then keeps does not carry it.
-  final String? memberId;
-
-  /// The address [query] names; anything missing or malformed reads as the
-  /// default (a week around [today]).
-  factory DeskCalendarAddress.parse(
-    Map<String, String> query, {
-    required DateTime today,
-  }) {
-    final day = _dayOf(query['day']) ?? today;
-    final res = query['res'];
-    final member = memberOfAddress(query);
-    return DeskCalendarAddress(
-      view: DeskView.values.asNameMap()[query[CalendarAddressWords.view]] ?? DeskView.week,
-      day: day,
-      // `/calendar?view=alerts` (where /events lands) is the hub's feed.
-      mode: query[CalendarAddressWords.view] == CalendarAddressWords.alerts
-          ? DeskMode.alerts
-          : DeskMode.values.asNameMap()[query[CalendarAddressWords.mode]] ?? DeskMode.grid,
-      reservationId: res == null || res.isEmpty ? null : res,
-      memberId: member,
-    );
-  }
-
-  static DateTime? _dayOf(String? text) {
-    final m = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$').firstMatch(text ?? '');
-    if (m == null) return null;
-    final (y, mo, d) = (
-      int.parse(m.group(1)!),
-      int.parse(m.group(2)!),
-      int.parse(m.group(3)!),
-    );
-    final day = DateTime(y, mo, d);
-    // 2026-02-30 is not a day: a normalised date is not the one named.
-    return day.year == y && day.month == mo && day.day == d ? day : null;
-  }
-
-  DeskCalendarAddress copyWith({
-    DeskView? view,
-    DateTime? day,
-    DeskMode? mode,
-    String? reservationId,
-    bool closeReservation = false,
-  }) => DeskCalendarAddress(
-    view: view ?? this.view,
-    day: day ?? this.day,
-    mode: mode ?? this.mode,
-    reservationId: closeReservation ? null : reservationId ?? this.reservationId,
-  );
-
-  /// The address as a location of the app.
-  String get location {
-    final query = {
-      'view': view.name,
-      'day': isoDay(day),
-      if (mode != DeskMode.grid) 'mode': mode.name,
-      'res': ?reservationId,
-    };
-    return Uri(path: path, queryParameters: query).toString();
-  }
-}
-
-/// The days a view spans: [from] to [to], half-open, date-only.
+/// The days that are read: [from] to [to], half-open, date-only.
 typedef DeskSpan = ({DateTime from, DateTime to});
 
-DateTime _plusDays(DateTime day, int days) =>
-    DateTime(day.year, day.month, day.day + days);
-
-/// The days [view] spans around [anchor], in the reader's week
-/// ([firstWeekday]).
-DeskSpan deskSpanOf(DeskView view, DateTime anchor, int firstWeekday) =>
-    switch (view) {
-      DeskView.day => (from: anchor, to: _plusDays(anchor, 1)),
-      DeskView.week => () {
-        final first = startOfWeek(anchor, firstWeekday);
-        return (from: first, to: _plusDays(first, 7));
-      }(),
-      DeskView.month => (
-        from: DateTime(anchor.year, anchor.month),
-        to: DateTime(anchor.year, anchor.month + 1),
-      ),
-    };
-
-/// The anchor [steps] periods away: a day, a week, a month (the same day of
-/// month where the month has it, else its last).
-DateTime shiftDeskAnchor(DeskView view, DateTime anchor, int steps) =>
-    switch (view) {
-      DeskView.day => _plusDays(anchor, steps),
-      DeskView.week => _plusDays(anchor, 7 * steps),
-      DeskView.month => () {
-        final first = DateTime(anchor.year, anchor.month + steps);
-        final last = DateTime(first.year, first.month + 1, 0).day;
-        return DateTime(
-          first.year,
-          first.month,
-          anchor.day > last ? last : anchor.day,
-        );
-      }(),
-    };
-
-/// The weeks a month grid draws: whole weeks (of the reader's week) from the
-/// one holding the month's first day to the one holding its last.
-List<List<DateTime>> deskMonthWeeks(DateTime anchor, int firstWeekday) {
-  final first = DateTime(anchor.year, anchor.month);
-  final last = DateTime(anchor.year, anchor.month + 1, 0);
-  var week = startOfWeek(first, firstWeekday);
-  final weeks = <List<DateTime>>[];
-  while (!week.isAfter(last)) {
-    weeks.add([for (var i = 0; i < 7; i++) _plusDays(week, i)]);
-    week = _plusDays(week, 7);
-  }
-  return weeks;
-}
-
-/// The filter row's choices. A null field keeps everything.
+/// What the places are narrowed by. A null field keeps everything.
 class DeskFilter {
   const DeskFilter({this.levelId, this.kind, this.memberId, this.status});
 
@@ -182,9 +19,6 @@ class DeskFilter {
   final ResourceKind? kind;
   final String? memberId;
   final ReservationStatus? status;
-
-  bool get isEmpty =>
-      levelId == null && kind == null && memberId == null && status == null;
 
   DeskFilter withLevel(String? id) =>
       DeskFilter(levelId: id, kind: kind, memberId: memberId, status: status);
@@ -316,9 +150,3 @@ int _naturalCompare(String a, String b) {
   }
   return x.length.compareTo(y.length);
 }
-
-/// The bookings of [place] among [bookings].
-Iterable<Reservation> bookingsOfPlace(
-  DeskPlace place,
-  Iterable<Reservation> bookings,
-) => bookings.where((r) => bookingTargetId(r) == place.id);

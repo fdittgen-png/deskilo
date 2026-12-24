@@ -24,9 +24,12 @@ enum SessionBookingRefusal {
   depositUnsupported('deposit_unsupported'),
   depositTooLate('deposit_too_late'),
   depositPending('deposit_pending'),
-  // #3637 (1196) -- a move refused: not an appointment still to come; its free cancellation has ended
+  // #3637 (1196) -- a move refused: no booking still to come; its free cancellation has ended; for a class also a date of
+  // another class, or a place with an invoice of its own, which the desk moves
   notMovable('not_movable'),
   tooLate('too_late'),
+  otherClass('other_class'),
+  placeInvoiced('place_invoiced'),
   // #4356 -- a holder of bookOwnAppointments booking with another practitioner; #3635 and #4356 -- a new client
   // without a name
   ownOnly('own_only'),

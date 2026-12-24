@@ -15,8 +15,6 @@
 
       "lib/features/workspace/domain/workspace_feature.dart": 549,
 
-
-
       "packages/deskilo_tax_reference/lib/src/tax_value.dart": 545
     },
     "setState": {
@@ -25,8 +23,6 @@
       "lib/features/auth/presentation/widgets/badge_pin_tile.dart": 7,
 
       "lib/features/auth/presentation/widgets/badge_sign_in_sheet.dart": 6,
-
-      "lib/features/calendar/presentation/screens/calendar_hub_screen.dart": 9,
 
       "lib/features/directory/presentation/connect_with_identity_sheet.dart": 8,
 
@@ -88,7 +84,6 @@
 
       "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 6,
 
-
       "lib/features/workspace/presentation/widgets/holiday_import_sheet.dart": 10,
 
       "lib/features/workspace/presentation/widgets/invitation_join_panel.dart": 9,
@@ -107,8 +102,6 @@
     },
     "repositoryInWidgets": {
       "auth": 4,
-
-      "calendar": 1,
 
       "editor": 3,
 
@@ -129,16 +122,15 @@
       "workspace": 24
     },
     "pairBudget": {
-      "calendar -> events": 4,
+      "calendar -> events": 2,
 
       "calendar -> money": 6,
 
-      "calendar -> plan": 8,
+      "calendar -> plan": 5,
 
-      "calendar -> reservations": 6,
+      "calendar -> reservations": 3,
 
-
-      "calendar -> workspace": 16,
+      "calendar -> workspace": 6,
 
       "editor -> plan": 43,
 
@@ -147,7 +139,6 @@
       "events -> money": 3,
 
       "events -> plan": 2,
-
 
       "events -> workspace": 22,
 
@@ -162,7 +153,6 @@
       "kiosk -> workspace": 7,
 
       "me -> money": 2,
-
 
       "members -> money": 8,
 
@@ -206,7 +196,6 @@
 
       "reservations -> profile": 1,
 
-
       "reservations -> workspace": 72,
 
       "task_recorder -> workspace": 5,
@@ -222,14 +211,11 @@
       "workspace -> profile": 13,
 
       "workspace -> reservations": 9
-
     },
     "genericError": {
       "lib/core/trace/guarded.dart": 1,
 
       "lib/features/auth/presentation/screens/linked_accounts_screen.dart": 1,
-
-      "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
 
       "lib/features/editor/presentation/screens/editor_screen.dart": 1,
 
@@ -260,7 +246,6 @@
       "lib/features/money/presentation/accounting_export_fec.dart": 1,
 
       "lib/features/money/presentation/accounting_export_saft_audit.dart": 1,
-
 
       "lib/features/money/presentation/invoice_einvoice_actions.dart": 3,
 
@@ -422,9 +407,7 @@
       "lib/features/reservations/presentation/widgets/month_grid.dart": 1
     },
     "colorLiteral": {
-      "lib/features/calendar/presentation/screens/calendar_screen.dart": 6,
-
-      "lib/features/me/presentation/kit/me_tokens.dart": 44,
+      "lib/features/me/presentation/kit/me_tokens.dart": 28,
 
       "lib/features/money/presentation/widgets/report_page_designer.dart": 1,
 
@@ -437,8 +420,6 @@
       "lib/features/workspace/presentation/widgets/note_check.dart": 1
     },
     "fontWeight": {
-      "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
-
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 1,
 
       "lib/features/me/presentation/kit/me_tokens.dart": 3,
@@ -484,9 +465,7 @@
     "rawSpinner": {
     },
     "helpCards": {
-      "lib/features/calendar/presentation/screens/calendar_hub_screen.dart": 2,
-
-      "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
+      "lib/app/calendar/my_calendar.dart": 1,
 
       "lib/features/editor/presentation/screens/editor_screen.dart": 1,
 
@@ -608,19 +587,9 @@
       "lib/features/workspace/presentation/widgets/setup_choices_bar.dart": 1
     },
     "rawAlpha": {
-      "lib/app/desk_calendar/desk_day_grid.dart": 1,
-
-      "lib/app/desk_calendar/desk_month_grid.dart": 2,
-
-      "lib/app/desk_calendar/desk_week_grid.dart": 2,
-
       "lib/app/shell/shell_bottom_bar.dart": 3,
 
       "lib/app/shell/shell_swipe_coach_mark.dart": 1,
-
-      "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
-
-      "lib/features/calendar/presentation/widgets/calendar_item_row.dart": 1,
 
       "lib/features/calendar/presentation/widgets/day_timeline_axis.dart": 1,
 

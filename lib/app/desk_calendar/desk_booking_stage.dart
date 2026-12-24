@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4054 — where an open booking stands at the desk: beside the calendar
-// when the window holds the calendar's least width ([listMin]: a week's
-// seven readable days) and the narrowest pane; otherwise a page over the
-// calendar, which stays under it as it was (its week, its filters, its
+// when the window holds the calendar's least width ([listMin]) and the
+// narrowest pane; otherwise a page over the calendar, which stays under it as it was (its week, its filters, its
 // scroll), offstage and out of the keyboard's reach until the page closes.
 import 'package:flutter/material.dart';
 

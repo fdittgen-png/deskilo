@@ -17,6 +17,9 @@ import 'package:flutter_test/flutter_test.dart';
 const Map<String, String> _notCalledFromForms = {
   RecorderActions.recorderControl:
       'the recorder\'s own controls: registered so they can be refused',
+  RecorderActions.calendarCancelReservation:
+      'the calendar opens a booking, and the booking\'s own sheet records the '
+      'cancelling: kept so that an older recording still says what was done',
 };
 
 void main() {
