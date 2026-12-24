@@ -219,6 +219,24 @@ abstract interface class BankStatementRepository {
   /// statements.
   Future<PurchaseBankLines> fetchPurchaseLines(String workspaceId, String purchaseId);
 
+  /// Money in pays back what a supplier owes on [creditId]: the smaller of what
+  /// is left of the movement and of the credit. The same [requestId] again
+  /// changes nothing.
+  Future<BankLineStatus?> matchSupplierCredit(
+    String lineId, {
+    required String creditId,
+    required String requestId,
+  });
+
+  /// Undoes every refund of a supplier that money in carries, for [reason]: the
+  /// movement is open again and the credits are owed again. The same
+  /// [requestId] again changes nothing.
+  Future<BankLineStatus?> unmatchSupplierCredit(
+    String lineId, {
+    required String reason,
+    required String requestId,
+  });
+
   /// BK1 (#5204) -- undoes [reconcileRefund] for [reason]: the movement is open
   /// again and the refund stays recorded. The same [requestId] again changes
   /// nothing.

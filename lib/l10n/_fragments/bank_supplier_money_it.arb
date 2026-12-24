@@ -1,0 +1,13 @@
+{
+  "@@locale": "it",
+  "bankSupplierRefund": "Rimborso di {supplier}, nota di credito {number}",
+  "bankSupplierRefundTitle": "Un fornitore Le restituisce denaro?",
+  "bankSupplierRefundBody": "Un fornitore deve denaro all'azienda per una nota di credito. Se Lei riconcilia il movimento, questo salda quanto deve il fornitore; non viene registrato alcun costo né IVA.",
+  "bankSupplierRefundUndo": "Annulla il rimborso",
+  "bankUndoSupplierRefundBody": "Il movimento è di nuovo aperto e il fornitore deve di nuovo l'importo. L'annullamento resta registrato.",
+  "bankOutBillHeld": "{number}, {amount}, è bloccata: {reason}",
+  "bankOutBillWaits": "{number}, {amount}, attende l'approvazione",
+  "bankOutBillDraft": "{number}, {amount}, è ancora una bozza",
+  "bankOutHoldVariance": "differisce dalla merce accettata",
+  "bankOutHoldOther": "il motivo è sulla fattura"
+}

@@ -4,6 +4,7 @@
 // lib/app/realtime_invalidations.dart.
 import '../../../core/realtime/invalidation_map.dart' show kResyncSignal;
 import '../../../core/realtime/invalidation_registry.dart';
+import 'bank_statement_providers.dart';
 import 'billing_customer_providers.dart';
 import 'customer_order_providers.dart';
 import 'customer_quote_providers.dart';
@@ -82,6 +83,11 @@ final moneyInvalidations = [
       supplierPayablesPageProvider,
       purchaseExchangeRateProvider,
     ],
+  ),
+  // Money a supplier paid back changes what the credit note still has.
+  InvalidationContribution(
+    const ['purchase_supplier_refunds'],
+    [bankWorkListProvider, purchasesProvider, purchaseDetailProvider, supplierBalancesProvider],
   ),
   InvalidationContribution(
     const ['purchase_documents', 'purchase_orders'],

@@ -50,6 +50,7 @@ scripts/invoice_void_return_race.sh
 scripts/counter_return_race.sh
 scripts/reimbursement_offset_race.sh
 scripts/supplier_credit_race.sh
+scripts/supplier_refund_race.sh
 scripts/purchase_decision_race.sh
 scripts/credit_move_match_race.sh
 scripts/bank_refund_part_race.sh
