@@ -82,8 +82,8 @@ void main() {
       number: 'INV-2026-0045',
       issuedAt: DateTime.utc(2026, 9, 4),
       title: '2026-08', currency: 'EUR',
-      memberName: 'SASU KaloA',
-      memberAddress: '209 rue Jean Bart, Immeuble AGORA 1B\n31670 LABÈGE',
+      memberName: 'SASU Exemple',
+      memberAddress: '12 rue des Exemples, Bâtiment B 1\n34500 BÉZIERS',
       workspaceName: 'COWORKONTI',
       workspaceAddress: '4 avenue de Castelnau, 34120 Pézenas',
       issuerName: 'Flo', signature: 'a' * 64, totalCents: 10000,
@@ -108,7 +108,7 @@ void main() {
             'period': 'août 2026',
             // Deliberately NOT supplying bic/account_holder: the
             // probe must show them vanish, not print bare labels.
-            'iban': 'FR76 1027 8090 5300 0206 7120 122',
+            'iban': 'FR76 3000 6000 0112 3456 7890 189',
             'payment_terms': 'Paiement à réception, à 30 jours.',
             'lines': [
               {'label': 'Participation 100 %', 'qty': '1',

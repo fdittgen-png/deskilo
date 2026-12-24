@@ -153,7 +153,7 @@ Map<String, Object?> sampleReportData(AppLocalizations l10n) => {
       'status_net': '1 643,60 €',
       'status_members': [
         {'number': 'M-0001', 'name': 'Ma Petite Entreprise', 'pct': 50, 'invoiced': '300,00 €', 'paid': '300,00 €'},
-        {'number': 'M-0003', 'name': 'Guilhem MARTIN', 'pct': 100, 'invoiced': '600,00 €', 'paid': '500,00 €'},
+        {'number': 'M-0003', 'name': 'Gaspard MOREAU', 'pct': 100, 'invoiced': '600,00 €', 'paid': '500,00 €'},
       ],
       'vat_period_net': '1 000,00 €',
       'vat_period_vat': '200,00 €',
