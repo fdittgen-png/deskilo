@@ -369,6 +369,7 @@
   "user.money.vat.ch-return": "The Swiss return: Ziffern 205 and 383",
   "user.money.vat.change-by-law": "Change a rate by law",
   "user.money.vat.declaration": "Preparing the VAT return",
+  "user.money.vat.left-out": "Bills missing from the VAT return",
   "user.money.einvoice.overview": "The e-invoicing platform",
   "user.money.einvoice.endpoint": "Upload URL",
   "user.money.einvoice.token": "Token or credential",

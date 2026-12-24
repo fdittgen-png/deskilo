@@ -15,7 +15,7 @@ import 'package:deskilo/app/recorder_target_wiring.dart';
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/ui/form_choice_controls.dart';
-import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
+import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/domain/task_recording_codec.dart';

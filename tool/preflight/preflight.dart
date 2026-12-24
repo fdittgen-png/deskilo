@@ -228,6 +228,10 @@ List<Step> preflightSteps(
       select('dart run tool/l10n_audit.dart', p);
       select('dart run tool/recorder_vocabulary.dart', p);
     }
+    // The keys of what a running guide shows are in the vocabulary too.
+    if (p.startsWith('packages/deskilo_task_guide_ui/lib/')) {
+      select('dart run tool/recorder_vocabulary.dart', p);
+    }
     // #2121 — a test file selects nothing: the test inventory is printed
     // (`dart run tool/test_inventory.dart`) and published by CI, never
     // committed, so there is no output for a new test to put out of date.

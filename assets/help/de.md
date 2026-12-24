@@ -2858,7 +2858,7 @@ Vor Ihnen liegt der Beleg des Lieferanten, und Sie wollen erfassen, was er berec
 **Gut zu wissen**
 
 - **Was die App vorschlägt.** Der Steuersatz, der abziehbare Anteil und der Zweck kommen aus der Bestellung, dem Artikel, der letzten Rechnung dieses Lieferanten oder der Kategorie. Was Sie selbst wählen, bleibt, auch wenn Sie danach etwas anderes ändern. Bei einem Lieferanten im Ausland schlägt nur die Bestellung oder eine frühere Rechnung einen Satz vor; sonst wählen Sie ihn selbst.
-- **Was abgezogen wird.** Der Satz unter einer Zeile nennt ihren Steuersatz, ihre Steuer und wie viel davon abziehbar ist. Eine Rechnung, deren Zeile keinen Steuersatz hat, zieht nichts ab, bis ihre Umsatzsteuer angegeben ist.
+- **Was abgezogen wird.** Der Satz unter einer Zeile nennt ihren Steuersatz, ihre Steuer und wie viel davon abziehbar ist. Eine Rechnung, deren Zeile keinen Steuersatz hat, zieht nichts ab, bis ihre Umsatzsteuer angegeben ist: siehe [Rechnungen, die in der Voranmeldung fehlen](help:user.money.vat.left-out).
 - **Mehr zu dieser Zeile** enthält auch **Darin enthaltene Steuer**, für einen Beleg, der um einen Cent abweicht, die **Beschreibung**, den **Gekaufter Artikel** mit Menge und Einheit und **Wo die Kosten anfallen**. Die letzten beiden stehen dort, wenn das Unternehmen sie nutzt.
 - **Die Bestellung.** Die Beträge beginnen bei dem, was die angenommene Ware noch zu berechnen lässt, frühere Rechnungen abgezogen; solange nichts angenommen wurde, beim Gesamtbetrag der Bestellung. Korrigieren Sie sie auf das, was auf dem Beleg steht. Zeilen, die Sie vorher eingegeben haben, bleiben neben denen der Bestellung stehen: Entfernen Sie, was doppelt berechnet würde. Unter **Abgleich mit der Bestellung** bietet eine Zeile, die mehr berechnet als angenommen wurde, **Angenommene Menge übernehmen** an.
 - **Die Fälligkeit** wird aus dem Rechnungsdatum und dem Zahlungsziel des Lieferanten berechnet, sonst aus dem üblichen Zahlungsziel des Unternehmens. Ein Tag, den Sie selbst eingeben, bleibt.
@@ -3120,6 +3120,8 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 10. Geldausgang, der eine erstattete Gutschrift zurückbezahlt hat: Tippen Sie auf die Bewegung, wählen Sie die Gutschrift unter **Erstattungen auf Gutschriften** und tippen Sie auf die Schaltfläche, die den Betrag nennt. Eine in mehreren Teilen erstattete Gutschrift steht für jeden Teil einmal in der Liste: Jede Bewegung bezahlt einen Teil zurück, und DesKilo zeigt, was noch zu erstatten ist.
 11. Ein Übertrag zwischen eigenen Konten: Tippen Sie auf die Bewegung, die ein Konto verlassen hat. **Ein Übertrag zwischen eigenen Konten?** schlägt die Bewegungen Ihrer anderen Konten über denselben Betrag innerhalb der Tage des Zuordnungsfensters vor, die Überweisungen der Bank zuerst, die erste gewählt. Tippen Sie auf **Paaren** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
 12. Zurückgekommenes Geld: Tippen Sie auf die eingehende Bewegung. **Eine zurückgekommene Zahlung?** schlägt die Zahlungen vom selben Konto über denselben Betrag vor, den nächsten Tag zuerst, und kommt zuerst, wenn der Text der Bank eine zurückgegebene Lastschrift nennt. Füllen Sie **Warum sie zurückkam** aus und tippen Sie auf **Rückkehr bestätigen** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
+13. Geldeingang, mit dem ein Lieferant Geld zurückzahlt: Tippen Sie auf die Bewegung. **Zahlt ein Lieferant Geld zurück?** zeigt, was Ihre Lieferanten aus Gutschriften noch schulden, die des Zahlenden zuerst, jede mit ihrem Betrag: *Erstattung von Fibre Nord, Gutschrift GS-7*. Tippen Sie auf die Gutschrift, die zurückgezahlt wird, und die Bewegung ist zugeordnet, oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen. In einem breiten Fenster stehen dieselben Gutschriften neben der Bewegung, über den Rechnungen.
+14. Geldausgang für eine Rechnung, die noch nicht bezahlt werden kann: Tippen Sie auf die Bewegung. DesKilo nennt die Rechnung dieses Lieferanten über denselben Betrag und sagt, warum sie wartet, etwa *FN-9, 49,90 €, ist angehalten: sie weicht von der angenommenen Ware ab*. Tippen Sie auf **Rechnung öffnen**, um sie zu lesen. Geben Sie sie im [Einkauf](app:/money/purchases) frei, genehmigen oder vervollständigen Sie sie dort und bestätigen Sie dann hier die Zahlung. **Lieferantenrechnung erfassen** ist für eine Rechnung, die Sie noch nicht erfasst haben.
 
 **Gut zu wissen**
 
@@ -3141,6 +3143,7 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 - Eine Rechnung oder Erstattung, deren Nummer im Text der Bank steht, ist beim Öffnen der Bewegung schon gewählt: Prüfen Sie den Betrag, bevor Sie bestätigen. Passt nur der Betrag, steht **Vorgeschlagen** dabei, und Sie wählen selbst.
 - Auch die Bewegung einer Erstattung trägt nichts Neues ein: Die Erstattung ist auf der Gutschrift schon erfasst, und sie oder einer ihrer Teile muss über diesen Betrag bestätigt sein. Die Rücknahme öffnet die Bewegung mit einem Grund wieder; die Erstattung bleibt.
 - Eine Rechnung bezahlen oder diese Zahlung zurücknehmen erfordert **Zahlungen an Mitglieder erfassen**; einen Geldeingang zuordnen oder als Zahlung eines Kunden erfassen erfordert **Rechnungen ausstellen & Zahlungen zuordnen**.
+- Die Erstattung eines Lieferanten nimmt den kleineren Betrag: was von der Bewegung oder was von der Gutschrift übrig ist. Eine größere Bewegung bleibt mit dem Rest offen, für eine andere Gutschrift desselben Lieferanten. Kosten und Umsatzsteuer werden nicht gebucht: Das hat die Gutschrift schon getan. Zum Zurücknehmen tippen Sie auf die Bewegung, auf **Erstattung rückgängig machen**, falls ein Teil noch offen ist, und nennen den Grund: Der Lieferant schuldet den Betrag wieder. In einem abgeschlossenen Buchungszeitraum geht beides nicht. Beides erfordert **Zahlungen an Mitglieder erfassen**.
 
 ### Katalog der Mitgliedschaften und Karten
 
@@ -7398,6 +7401,7 @@ Sie möchten die Umsatzsteuer eines Zeitraums aus Ihren Rechnungen und Zahlungse
 
 **Gut zu wissen**
 
+- **In einer Voranmeldung können Rechnungen fehlen.** Sie nennt jede einzelne, und vor der Abgabe fragt die App nach: siehe [Rechnungen, die in der Voranmeldung fehlen](help:user.money.vat.left-out).
 - Es gibt sie nur beim Regime „umsatzsteuerpflichtig“. Der Hinweis oben sagt, wann die Umsatzsteuer des Zeitraums entsteht.
 - Der Server berechnet die Beträge aus den Rechnungen, den einzeln erfassten Zahlungseingängen und dem Steuerzeitpunkt jeder Rechnung. Jeder Steuersatz wird nach Kategorie aufgeteilt: Regelsatz, Reverse Charge, steuerfrei und Nullsatz bleiben getrennt. Sammelrechnungen bleiben außen vor; ihre Zahlung zählt für die zusammengefassten Rechnungen.
 - Eine Voranmeldung geht von **Entwurf** über **Vorbereitet** zu **Abgegeben**. Erneutes Vorbereiten ersetzt die Beträge; abgegeben ändert sie nichts mehr. Hat sich seit der Vorbereitung eine Rechnung oder Zahlung des Zeitraums geändert, verweigert die App das Markieren als abgegeben, bis Sie sie erneut vorbereiten.
@@ -7410,6 +7414,33 @@ Sie möchten die Umsatzsteuer eines Zeitraums aus Ihren Rechnungen und Zahlungse
 - Sie ist eine Hilfe zur Abgabe, keine Steuerberatung. Prüfen Sie sie vor der Abgabe anhand Ihrer Buchhaltung.
 
 **Siehe auch:** [Wann die Umsatzsteuer entsteht](help:user.money.vat.due) · [Buchhaltungsexporte](help:user.invoicing.accounting-export)
+
+### Rechnungen, die in der Voranmeldung fehlen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie möchten, dass jede genehmigte Lieferantenrechnung in der Umsatzsteuer-Voranmeldung zählt. DesKilo lässt eine Rechnung weg, solange ihre Vorsteuer nicht feststeht, nennt sie Ihnen und lässt Sie das Fehlende angeben.
+
+**Schritte**
+
+1. Öffnen Sie die [Umsatzsteuer-Voranmeldung](app:/vat-declarations) und tippen Sie auf **Erklärung öffnen**. Über den Feldern steht zum Beispiel: „1 Rechnung fehlt in dieser Meldung: Vorsteuer 444,00 €“. Darunter steht jede Rechnung mit Lieferant, Nummer und Grund.
+2. Tippen Sie neben der Rechnung auf **Vorsteuer angeben**.
+3. Prüfen Sie für jede Zeile den Steuersatz, die Steuer und das Feld **Abziehbarer Anteil (%)**, und schalten Sie **Eingekaufte Dienstleistung** ein, wo es eine ist. Hat die Rechnung kein Datum, geben Sie das **Datum auf dem Beleg** ein.
+4. Tippen Sie auf **Speichern**. Die Rechnung verschwindet aus der Liste.
+5. War die Voranmeldung schon vorbereitet, tippen Sie noch einmal auf **Vorbereiten**, damit ihre Zahlen die Rechnung enthalten.
+
+**Gut zu wissen**
+
+- **Warum eine Rechnung fehlt.** Sie weist Steuer aus, aber etwas fehlt oder passt nicht: „Es ist kein Steuersatz angegeben.“, „Der abziehbare Anteil ist nicht angegeben.“ oder „Die Steuer passt nicht zum Steuersatz.“ Das beheben Sie hier. Fehlt der Wechselkurs oder ist der Vorsteuerabzug für den Betrieb ausgeschaltet, hilft die Angabe der Vorsteuer nicht, und es gibt keine Schaltfläche.
+- **Eine Rechnung ohne Datum zählt**, und zwar am Tag ihrer Genehmigung. Sie wird für sich genannt, damit Sie das Datum vom Papier eintragen können.
+- **Wo Sie es noch finden.** **Vorsteuer angeben** steht auch auf der Seite der Rechnung und unter **Einkäufe**. In der Tabelle auf einem großen Bildschirm hat die Rechnung ein Zeichen neben dem Lieferanten, und die Schaltfläche steht in ihrer Zeile. Die Liste der fehlenden Rechnungen erscheint auch unter [Geht der Zeitraum auf?](help:user.money.accounting.period-check), sobald Sie den Zeitraum geprüft haben.
+- **Wer es darf.** Wer das Recht **Ausgaben genehmigen** hat. Alle anderen lesen, was fehlt und wer es angeben kann. Haben Sie die Rechnung selbst eingereicht, gibt eine andere Person mit diesem Recht die Vorsteuer an; die App nennt, wer es kann.
+- **Was bezahlt und geschuldet ist, bleibt gleich.** Nur die Vorsteuer wird angegeben. Der Betrag der Rechnung ändert sich nicht.
+- **Vor der Abgabe fragt die App nach.** Solange eine Rechnung fehlt oder die Liste nicht gelesen werden konnte, fragen **Als abgegeben markieren**, die Datei für das Finanzamt und **Über MTD einreichen** zuerst. **Abbrechen** gibt nichts ab. **Trotzdem abgeben** macht ohne die fehlenden Rechnungen weiter.
+- **Eine Rechnung aus einem schon abgegebenen Zeitraum** bleibt in der Liste späterer Voranmeldungen, bis ihre Vorsteuer angegeben ist. Die nächste Voranmeldung, die Sie vorbereiten, führt sie dann als Berichtigung.
+- Ein Betrieb, der keine Umsatzsteuer berechnet, zieht keine Vorsteuer ab: Seine Rechnungen verlangen nichts.
+
+**Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration) · [Eine Lieferantenrechnung ausfüllen](help:user.money.purchases.bill-form)
 
 ### Die E-Rechnungs-Plattform
 
@@ -11025,7 +11056,7 @@ Ein Dokument ist eine Seite aus mehreren Streifen, in der App **Bänder** genann
 | Bildbibliothek | Ein Logo, ein Stempel oder eine Unterschrift, die in mehreren Layouts verwendet werden | Sie haben ein Logo |
 | Layout-Austausch | Ein Layout wird in eine Datei geschrieben und wieder eingelesen | Eine Person oder ein Werkzeug außerhalb der App bearbeitet es |
 
-Zwei Tatsachen bewahren Sie vor Überraschungen. Der Briefstandard druckt den Empfänger im Fenster rechts für einen französischen Space und links für einen deutschen, sofern Sie das nicht ändern. Und ein Layout, das sich nicht darstellen lässt, blockiert nie ein Dokument: Dann übernimmt das eingebaute Layout.
+Zwei Tatsachen bewahren Sie vor Überraschungen. Der Briefstandard druckt den Empfänger im Fenster rechts für einen französischen Space und links für einen deutschen, sofern Sie das nicht ändern. Und ein Layout, das sich nicht darstellen lässt, blockiert nie ein Dokument: Dann übernimmt das eingebaute Layout. War es Ihr eigenes Layout, sagt die App es Ihnen; den Grund und die Stelle im Layout nennt das Protokoll auf dem Bildschirm [Entwickler](app:/developer).
 
 > **Achtung** Die Formulierungen in einem Layout sind keine Rechtsberatung. Aussehen und Übersetzung allein stellen weder rechtliche Konformität her noch erfüllen sie eine Pflicht zur elektronischen Rechnung. Was eine Rechnung enthalten muss, legen Sie unter [Ihre rechtliche Identität](help:user.money.legal.identity) fest; Ihr Steuerberater bestätigt es.
 

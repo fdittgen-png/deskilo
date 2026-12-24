@@ -2988,7 +2988,7 @@ Tiene delante el papel del proveedor y quiere registrar lo que cobra y el IVA qu
 **Conviene saber**
 
 - **Lo que propone la aplicación.** El tipo de IVA, la parte deducible y el uso vienen del pedido, del artículo, de la última factura de este proveedor o de la categoría. Lo que usted elige se queda, aunque después cambie otra cosa. Para un proveedor en el extranjero, solo el pedido o una factura anterior propone un tipo; si no, elíjalo usted.
-- **Lo que se deduce.** La frase debajo de una línea indica su tipo, su IVA y cuánto de ese IVA es deducible. Una factura con una línea sin tipo de IVA no deduce nada hasta que se indique su IVA.
+- **Lo que se deduce.** La frase debajo de una línea indica su tipo, su IVA y cuánto de ese IVA es deducible. Una factura con una línea sin tipo de IVA no deduce nada hasta que se indique su IVA: consulte [Facturas que faltan en la declaración de IVA](#facturas-que-faltan-en-la-declaración-de-iva).
 - **Más sobre esta línea** contiene también **Impuesto incluido**, para un papel que difiere en un céntimo, la **Descripción**, el **Artículo comprado** con su cantidad y su unidad, y **Dónde se imputa el coste**. Los dos últimos están ahí cuando la empresa los usa.
 - **El pedido.** Los importes parten de lo que la mercancía aceptada deja por facturar, descontadas las facturas anteriores; mientras no se haya aceptado nada, del total del pedido. Corríjalos según el papel. Las líneas que usted ya había escrito siguen junto a las del pedido: elimine lo que se cobraría dos veces. En **Comparación con el pedido**, una línea que factura más de lo aceptado ofrece **Tomar la cantidad aceptada**.
 - **El vencimiento** se calcula con la fecha de la factura y el plazo de pago del proveedor o, si no lo hay, el plazo habitual de la empresa. Un día que introduzca usted se queda.
@@ -3261,6 +3261,8 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 10. Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en **Reembolsos de facturas rectificativas** y toque el botón que indica el importe. Una rectificativa reembolsada en varias partes aparece una vez por cada parte: cada movimiento reembolsa una parte, y DesKilo muestra lo que queda por reembolsar.
 11. Una transferencia entre sus propias cuentas: toque el movimiento que salió de una cuenta. **¿Una transferencia entre sus propias cuentas?** propone los movimientos de sus otras cuentas del mismo importe dentro de los días de la ventana de conciliación, las transferencias del banco primero, la primera elegida. Toque **Emparejarlos**, o **Decidir de otro modo** para pasar a las demás opciones.
 12. Dinero devuelto: toque el movimiento de entrada. **¿Un pago devuelto?** propone los pagos salidos de la misma cuenta del mismo importe, el día más cercano primero, y aparece primero cuando la etiqueta del banco indica un adeudo devuelto. Rellene **Por qué se devolvió** y toque **Confirmar la devolución**, o **Decidir de otro modo** para pasar a las demás opciones.
+13. Dinero recibido que un proveedor le devuelve: toque el movimiento. **¿Le devuelve dinero un proveedor?** muestra lo que sus proveedores aún deben por sus notas de crédito, primero las de quien paga, cada una con su importe: *Reembolso de Fibre Nord, nota de crédito GS-7*. Toque la que se devuelve y el movimiento queda conciliado, o **Decidir de otro modo** para pasar a las demás opciones. En una ventana ancha, las mismas notas de crédito aparecen junto al movimiento, encima de las facturas.
+14. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](https://fdittgen-png.github.io/deskilo/#/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
 
 **Conviene saber**
 
@@ -3282,6 +3284,7 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 - Una factura o un reembolso cuyo número figura en el texto del banco ya está elegido al abrir el movimiento: compruebe el importe antes de confirmar. Si solo coincide el importe, aparece como **Propuesto** y elige usted.
 - El movimiento de un reembolso tampoco registra nada nuevo: el reembolso ya está registrado en la rectificativa, y él, o una de sus partes, debe estar confirmado por ese importe. Deshacerlo vuelve a abrir el movimiento con un motivo; el reembolso queda.
 - Pagar una factura o deshacer ese pago requiere **Registrar pagos a miembros**; conciliar dinero recibido o registrar el pago de un cliente requiere **Emitir facturas y conciliar pagos**.
+- El reembolso de un proveedor toma el menor de los dos importes: lo que queda del movimiento o lo que queda de la nota de crédito. Un movimiento mayor sigue abierto con el resto, para otra nota de crédito del mismo proveedor. No se registra ningún gasto ni IVA: ya lo hizo la nota de crédito. Para deshacerlo, toque el movimiento, luego **Deshacer el reembolso** si una parte sigue abierta, y diga por qué: el proveedor vuelve a deber el importe. Dentro de un periodo contable cerrado no es posible ninguna de las dos cosas. Ambas requieren **Registrar pagos a miembros**.
 
 <!-- anchor: user.money.use.catalogue -->
 ### Catálogo de abonos y bonos
@@ -7777,6 +7780,7 @@ Quiere el IVA de un periodo calculado a partir de sus facturas y cobros, listo p
 
 **Conviene saber**
 
+- **En una declaración pueden faltar facturas.** La declaración nombra cada una, y antes de presentar la aplicación le pregunta: consulte [Facturas que faltan en la declaración de IVA](#facturas-que-faltan-en-la-declaración-de-iva).
 - Solo existe con el régimen de sujeto a IVA. La nota de arriba indica cuándo se devenga el IVA del periodo.
 - El servidor calcula los importes a partir de las facturas, de los cobros registrados uno a uno y del devengo de cada factura. Cada tipo se desglosa por categoría: tipo general, inversión del sujeto pasivo, exenta y tipo cero quedan separadas. Las facturas de agrupación se excluyen; su cobro cuenta para las facturas que agrupan.
 - Una declaración pasa de **Borrador** a **Preparada** y luego a **Presentada**. Prepararla de nuevo sustituye los importes; una vez presentada, nada la modifica. Si una factura o un cobro del periodo ha cambiado desde la preparación, la aplicación se niega a marcarla como presentada hasta que la prepare de nuevo.
@@ -7789,6 +7793,34 @@ Quiere el IVA de un periodo calculado a partir de sus facturas y cobros, listo p
 - Es una ayuda para la presentación, no un asesoramiento fiscal. Verifíquela con su contabilidad antes de presentarla.
 
 **Véase también:** [Cuándo se devenga el IVA](#cuándo-se-devenga-el-iva) · [Exportaciones contables](#exportaciones-contables)
+
+<!-- anchor: user.money.vat.left-out -->
+### Facturas que faltan en la declaración de IVA
+
+**Público:** Administrador/a · Propietario
+
+Quiere que cada factura de proveedor aprobada cuente en la declaración de IVA. DesKilo deja fuera una factura mientras su IVA no es seguro, se la nombra y le permite indicar lo que falta.
+
+**Pasos**
+
+1. Abra [Declaración de IVA](https://fdittgen-png.github.io/deskilo/#/vat-declarations) y pulse **Abrir la declaración**. Encima de las casillas se lee, por ejemplo: «1 factura no está en esta declaración: IVA 444,00 €». Debajo está cada factura con su proveedor, su número y el motivo.
+2. Pulse **Indicar el IVA deducible** junto a la factura.
+3. Compruebe en cada línea el tipo de IVA, el IVA y la **Parte deducible (%)**, y active **Servicio comprado** si la línea lo es. Si la factura no tiene fecha, introduzca la **Fecha del documento**.
+4. Pulse **Guardar**. La factura desaparece de la lista.
+5. Si la declaración ya estaba preparada, pulse de nuevo **Preparar**, para que sus importes incluyan la factura.
+
+**Conviene saber**
+
+- **Por qué una factura queda fuera.** Lleva IVA, pero algo falta o no concuerda: «No se ha indicado el tipo de IVA.», «No se ha indicado la parte deducible.» o «El IVA no corresponde a su tipo.» Eso se corrige aquí. Si falta el tipo de cambio, o si la deducción del IVA está desactivada en la empresa, indicar el IVA no sirve y no se ofrece ningún botón.
+- **Una factura sin fecha sí cuenta**, el día de su aprobación. Se nombra aparte, para que pueda introducir la fecha del papel.
+- **Dónde más se encuentra.** **Indicar el IVA deducible** está también en la página de la factura y en **Compras**. En la tabla de una pantalla grande, la factura lleva una marca junto a su proveedor y el botón está en su fila. La lista de las facturas que faltan aparece también en [¿Cuadra el periodo?](#cuadra-el-periodo) una vez comprobado el periodo.
+- **Quién puede hacerlo.** Quien tiene el permiso **Aprobar gastos**. Los demás leen lo que falta y quién puede indicarlo. Si usted mismo presentó la factura, otra persona con ese permiso indica su IVA; la aplicación dice quién puede.
+- **Lo pagado y lo debido no cambia.** Solo se indica el IVA. El importe de la factura sigue igual.
+- **Antes de presentar, la aplicación pregunta.** Mientras falte una factura, o si no se ha podido leer la lista, **Marcar como presentada**, el archivo de presentación y **Presentar por MTD** preguntan primero. **Cancelar** no presenta nada. **Presentar de todos modos** continúa sin las facturas que faltan.
+- **Una factura de un periodo ya presentado** sigue en la lista de las declaraciones posteriores hasta que se indique su IVA. La siguiente declaración que prepare la recoge entonces como corrección.
+- Una empresa que no cobra IVA no lo deduce: sus facturas no piden nada.
+
+**Véase también:** [Preparar la declaración del IVA](#preparar-la-declaración-del-iva) · [Rellenar una factura de proveedor](#rellenar-una-factura-de-proveedor)
 
 <!-- anchor: user.money.einvoice.overview -->
 ### La plataforma de facturación electrónica

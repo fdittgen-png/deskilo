@@ -360,6 +360,14 @@ class BankImportCommands {
     );
   }
 
+  /// Money in [line] pays back the supplier's credit [creditId].
+  Future<BankLineStatus?> matchSupplierCredit(StoredBankLine line, {required String creditId, required String requestId}) =>
+      _repository.matchSupplierCredit(line.id, creditId: creditId, requestId: requestId);
+
+  /// The supplier's refunds that [line] carries, taken back for [reason].
+  Future<BankLineStatus?> unmatchSupplierCredit(StoredBankLine line, {required String reason, required String requestId}) =>
+      _repository.unmatchSupplierCredit(line.id, reason: reason, requestId: requestId);
+
   /// #5285 -- [line], open or set aside alone as a transfer between own
   /// accounts, and [other], one of the lines proposed for it, are the two
   /// sides of one transfer; null when nothing was sent: [line] is paired

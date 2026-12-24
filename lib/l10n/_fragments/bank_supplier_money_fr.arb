@@ -1,0 +1,15 @@
+{
+  "@@locale": "fr",
+  "bankSupplierRefund": "Remboursement de {supplier}, avoir {number}",
+  "bankSupplierRefundTitle": "Un fournisseur vous rembourse ?",
+  "bankSupplierRefundBody": "Un fournisseur doit de l'argent à l'entreprise à la suite d'un avoir. Si vous rapprochez le mouvement, il solde ce que le fournisseur doit ; aucune charge ni TVA n'est comptabilisée.",
+  "bankSupplierRefundUndo": "Annuler le remboursement",
+  "bankUndoSupplierRefundBody": "Le mouvement est de nouveau ouvert et le fournisseur doit de nouveau le montant. L'annulation reste enregistrée.",
+  "bankOutBillHeld": "{number}, {amount}, est bloquée : {reason}",
+  "bankOutBillWaits": "{number}, {amount}, attend une approbation",
+  "bankOutBillDraft": "{number}, {amount}, est encore un brouillon",
+  "bankOutHoldVariance": "elle diffère des marchandises acceptées",
+  "bankOutHoldOther": "le motif figure sur la facture",
+  "refusalSupplierCreditUsedUp": "Il ne reste rien de cet avoir : une facture ou un autre mouvement l'a utilisé entre-temps. Rien n'a été modifié.",
+  "refusalSupplierRefundClosedPeriod": "Ce mouvement est daté dans une période comptable clôturée : il ne peut pas être rapproché de l'avoir. Rien n'a été modifié ; seul le propriétaire peut rouvrir la période."
+}

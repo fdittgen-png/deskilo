@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2313 — the minimised guide's circle, tapped: a menu of what the pane
+// The minimised guide's circle, tapped: a menu of what the pane
 // offers (open the guide, show me, go to page, done, skip, back, resume,
 // stop), so the person can act without unfolding the pane first.
 //
@@ -9,12 +9,12 @@
 
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_radius.dart';
-import '../../../../core/theme/app_spacing.dart';
 import 'guide_bubble.dart';
+import 'src/guide_sizes.dart';
 
 /// One entry of the circle's menu.
 class GuideBubbleAction {
+  /// The entry [id]: [label] beside [icon], and what it does.
   const GuideBubbleAction({
     required this.id,
     required this.icon,
@@ -31,6 +31,7 @@ class GuideBubbleAction {
 
 /// The menu beside the circle at [bubble], kept on the layer.
 class GuideBubbleMenu extends StatelessWidget {
+  /// A menu of [actions] for the circle at [bubble].
   const GuideBubbleMenu({
     required this.bubble,
     required this.bounds,
@@ -45,6 +46,7 @@ class GuideBubbleMenu extends StatelessWidget {
   final List<GuideBubbleAction> actions;
   final VoidCallback onDismiss;
 
+  /// How wide the menu is, whatever it says.
   static const double width = 260;
 
   @override
@@ -53,9 +55,9 @@ class GuideBubbleMenu extends StatelessWidget {
     // half, below one in the upper half; its right edge on the circle's.
     final above = bubble.dy + guideBubbleSize / 2 > bounds.height / 2;
     final left = (bubble.dx + guideBubbleSize - width).clamp(
-      AppSpacing.sm,
-      (bounds.width - width - AppSpacing.sm).clamp(
-        AppSpacing.sm,
+      GuideSizes.gap,
+      (bounds.width - width - GuideSizes.gap).clamp(
+        GuideSizes.gap,
         double.infinity,
       ),
     );
@@ -72,21 +74,21 @@ class GuideBubbleMenu extends StatelessWidget {
         Positioned(
           left: left,
           width: width,
-          top: above ? null : bubble.dy + guideBubbleSize + AppSpacing.xs,
-          bottom: above ? bounds.height - bubble.dy + AppSpacing.xs : null,
+          top: above ? null : bubble.dy + guideBubbleSize + GuideSizes.tight,
+          bottom: above ? bounds.height - bubble.dy + GuideSizes.tight : null,
           child: ConstrainedBox(
             constraints: BoxConstraints(
               maxHeight:
                   ((above
                               ? bubble.dy
                               : bounds.height - bubble.dy - guideBubbleSize) -
-                          AppSpacing.md)
+                          GuideSizes.inset)
                       .clamp(48.0, double.infinity),
             ),
             child: Material(
               key: const ValueKey('guide-host-menu'),
               elevation: 8,
-              borderRadius: AppRadius.lgAll,
+              borderRadius: GuideSizes.ringCorners,
               clipBehavior: Clip.antiAlias,
               child: SingleChildScrollView(
                 child: Column(

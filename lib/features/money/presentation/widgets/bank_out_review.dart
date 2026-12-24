@@ -22,6 +22,7 @@ import '../../application/bank_import_commands.dart';
 import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_split_proposal.dart';
+import '../../domain/purchase_obligation.dart' show ObligationHold;
 import '../bank_labels.dart';
 import 'bank_invoice_list.dart';
 import 'bank_out_expected.dart';
@@ -31,8 +32,8 @@ import 'bank_review_sending.dart';
 /// bill recorded from it, undo one of its payments, or set the movement aside.
 enum BankOutNext { recordBill, openBill, undo, setAside }
 
-/// What the page asks next: the [next] act, or the bill of what a contract [expected].
-typedef BankOutAnswer = ({BankOutNext? next, ExpectedOccurrence? expected});
+/// What the page asks next: the [next] act, the bill of what a contract [expected], or a [waiting] bill opened.
+typedef BankOutAnswer = ({BankOutNext? next, ExpectedOccurrence? expected, WaitingBill? waiting});
 
 /// Opens the review of [item], open money out, as a task. [canRecordBill]: the person may record a supplier's bill.
 /// Null when the person left, or when the review booked the movement itself.
@@ -173,8 +174,43 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
   }
 
   /// Leaves the review with what the page asks next.
-  void _answer({BankOutNext? next, ExpectedOccurrence? expected}) =>
-      Navigator.of(context).pop<BankOutAnswer>((next: next, expected: expected));
+  void _answer({BankOutNext? next, ExpectedOccurrence? expected, WaitingBill? waiting}) =>
+      Navigator.of(context).pop<BankOutAnswer>((next: next, expected: expected, waiting: waiting));
+
+  /// The bills of this payee and amount that wait, each with why and the way to it.
+  List<Widget> _waiting({required bool enabled}) {
+    final l10n = context.l10n;
+    return [
+      for (final b in _line.supplierMoney.waitingBills) ...[
+        Text(_waitingWords(b), key: ValueKey('bank-out-waiting-${b.purchaseId}')),
+        const FormGap.small(),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: FilledButton(
+            key: ValueKey('bank-out-open-waiting-${b.purchaseId}'),
+            onPressed: enabled ? () => _answer(waiting: b) : null,
+            child: Text(l10n.bankOutOpenBill),
+          ),
+        ),
+        const FormGap.small(),
+      ],
+    ];
+  }
+
+  /// Which bill waits and for what.
+  String _waitingWords(WaitingBill b) {
+    final l10n = context.l10n;
+    final (name, amount) = (b.reference.isEmpty ? b.supplier : b.reference, _amount(b.amountCents));
+    return switch (b.state) {
+      WaitingBillState.held => l10n.bankOutBillHeld(
+        name,
+        amount,
+        b.holdReason == ObligationHold.variance ? l10n.bankOutHoldVariance : l10n.bankOutHoldOther,
+      ),
+      WaitingBillState.pending => l10n.bankOutBillWaits(name, amount),
+      WaitingBillState.draft => l10n.bankOutBillDraft(name, amount),
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -193,6 +229,7 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
             // A movement partly used already: how much of it is left.
             if (_line.isPartlyMapped)
               Text(l10n.bankLineLeftToMap(_amount(_line.leftCents), _amount(-_line.amountCents)), key: const ValueKey('bank-out-left')),
+            ..._waiting(enabled: idle),
             ..._chosenFacts(),
             ..._choices(enabled: idle),
             _nextActs(enabled: idle),
@@ -249,6 +286,7 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
       refundCandidates: _line.refundCandidates,
     );
     if (outgoingCandidates.isEmpty && billCandidates.isEmpty && refundCandidates.isEmpty && _expected.isEmpty) {
+      if (_line.supplierMoney.waitingBills.isNotEmpty) return const [];
       return [Text(l10n.bankOutNone, key: const ValueKey('bank-out-none'))];
     }
     final style = Theme.of(context).textTheme.titleSmall;

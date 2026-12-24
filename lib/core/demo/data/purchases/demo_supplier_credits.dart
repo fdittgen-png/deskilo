@@ -44,7 +44,10 @@ SupplierCredit? demoCreditOf(DemoPurchaseBook b, PurchaseDetail note) {
         .fold(0, (sum, e) => sum + e.part.amountCents),
     creditId: owed?.id,
     owedCents: owed?.amountCents ?? 0,
-    leftCents: uses.fold(owed?.amountCents ?? 0, (left, u) => left - u.amountCents),
+    // used by a bill or paid back by the bank, never both
+    leftCents: b.refunds
+        .where((r) => r.creditId == owed?.id)
+        .fold(uses.fold(owed?.amountCents ?? 0, (left, u) => left - u.amountCents), (left, r) => left - r.amountCents),
     uses: uses,
     supplierId: s.supplierId,
     supplierName: note.supplierName,

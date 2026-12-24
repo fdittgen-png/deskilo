@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 445,
-            "columns": 7148,
+            "columns": 7157,
             "domains": 0,
             "partitions": 0,
             "foreignKeys": 1222
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "3bc6e7f3c6e8f8f476ed45037f8ae4d9f71af2ddf0eaee457b392b841728dfc0",
+        "checksum": "aa10c20250df1eb9f6fd07dadae95e8fcfeb8b23e8376bbb723304c5965cc2da",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1337,
+        "schemaMarker": 1340,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -29269,6 +29269,51 @@
                     "comment": "The member who cancelled the order; null for an order not cancelled, or cancelled by an account that is no member.",
                     "notNull": false,
                     "position": 19
+                },
+                {
+                    "name": "closed_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "close_reason",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 21
+                },
+                {
+                    "name": "closed_by_member_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 22
+                },
+                {
+                    "name": "closed_revision",
+                    "type": "integer",
+                    "comment": "the revision that holds what was delivered when the rest was closed; the one before it keeps what was ordered",
+                    "notNull": false,
+                    "position": 23
+                },
+                {
+                    "name": "close_request_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 24
+                },
+                {
+                    "name": "closed_ordered",
+                    "type": "numeric",
+                    "comment": "the goods ordered when the rest was closed; empty when they are counted in several units",
+                    "notNull": false,
+                    "position": 25
+                },
+                {
+                    "name": "closed_delivered",
+                    "type": "numeric",
+                    "notNull": false,
+                    "position": 26
                 }
             ],
             "indexes": [
@@ -29350,6 +29395,31 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((status = 'cancelled'::text) = (cancelled_at IS NOT NULL)))"
+                },
+                {
+                    "name": "customer_orders_close_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "close_reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(close_reason) <= 500))"
+                },
+                {
+                    "name": "customer_orders_closed_rest",
+                    "type": "check",
+                    "columns": [
+                        "closed_at",
+                        "closed_revision",
+                        "close_request_id",
+                        "close_reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((closed_at IS NULL) = (closed_revision IS NULL)) AND ((closed_at IS NULL) = (close_request_id IS NULL)) AND ((closed_at IS NULL) = (close_reason = ''::text))))"
                 },
                 {
                     "name": "customer_orders_order_type_check",
@@ -74806,6 +74876,20 @@
                     "type": "text",
                     "notNull": false,
                     "position": 24
+                },
+                {
+                    "name": "closed_at",
+                    "type": "timestamp with time zone",
+                    "comment": "when the rest of a partly received order was closed: nothing more is expected and nothing more is received",
+                    "notNull": false,
+                    "position": 25
+                },
+                {
+                    "name": "close_reason",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 26
                 }
             ],
             "indexes": [
@@ -74886,6 +74970,30 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((state = 'cancelled'::text) = (cancelled_at IS NOT NULL)))"
+                },
+                {
+                    "name": "purchase_orders_close_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "close_reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(close_reason) <= 300))"
+                },
+                {
+                    "name": "purchase_orders_closed_rest",
+                    "type": "check",
+                    "columns": [
+                        "closed_at",
+                        "close_reason",
+                        "state"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((closed_at IS NULL) AND (close_reason = ''::text)) OR ((closed_at IS NOT NULL) AND (close_reason <> ''::text) AND (state = 'partly_received'::text))))"
                 },
                 {
                     "name": "purchase_orders_currency_check",

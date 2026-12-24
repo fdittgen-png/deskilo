@@ -111,7 +111,7 @@ final class RecorderStoreProvider
   }
 }
 
-String _$recorderStoreHash() => r'b913b1445aae08404b45c19c041ebe5ed0cd99c3';
+String _$recorderStoreHash() => r'b223c2662fac14c0abbb95e355d438d5cc8e44aa';
 
 /// The signed-in account's own guides on this device (the task wizard's
 /// library); null when signed out.
@@ -160,7 +160,7 @@ final class GuideStoreProvider
   }
 }
 
-String _$guideStoreHash() => r'5026c69597839b79589e9badebb0dfa54571cd2d';
+String _$guideStoreHash() => r'f8d1e309b90468bbd72cc95d8d7480891908ddff';
 
 /// The guides of the library, newest first.
 
@@ -253,7 +253,7 @@ final class RecorderScopeProvider
   }
 }
 
-String _$recorderScopeHash() => r'db39e3a272ae9cfda3e85eac6d0057bd4a270cba';
+String _$recorderScopeHash() => r'cabed9495c19114f4d57e025f75a282671fdcb17';
 
 /// Whether this workspace lets its people record a task here. Kept alive
 /// with the feature set it reads, so a running guide (#1867) can listen.

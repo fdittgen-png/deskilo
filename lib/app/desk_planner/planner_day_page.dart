@@ -29,7 +29,6 @@ import '../../core/ui/kit/skeleton.dart';
 import '../../core/ui/loading_view.dart';
 import '../../features/money/domain/service_item.dart';
 import '../../features/money/providers/money_providers.dart' show allServicesProvider;
-import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/presentation/session_leader_words.dart';
 import '../../features/sessions/presentation/widgets/session_room_holds.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';

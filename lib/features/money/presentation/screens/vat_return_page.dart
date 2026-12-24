@@ -22,8 +22,10 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/vat_return_documents.dart';
+import '../../providers/credit_providers.dart';
 import '../../providers/recorded_invoices.dart';
 import '../../providers/vat_declaration_providers.dart';
+import '../widgets/vat_left_out_section.dart';
 
 /// The return [declarationId] at its address.
 class VatReturnPage extends ConsumerStatefulWidget {
@@ -63,6 +65,11 @@ class _VatReturnPageState extends ConsumerState<VatReturnPage> {
         ),
       ),
       AsyncData(value: final r?) => _Boxes(
+        leading: VatLeftOutSection(
+          workspaceId: ref.watch(invoicingBusinessProvider).id,
+          start: r.declaration.periodStart,
+          end: r.declaration.periodEnd,
+        ),
         boxes: r.boxes,
         chosen: _chosen,
         currency: r.declaration.currency,
@@ -90,11 +97,14 @@ class _VatReturnPageState extends ConsumerState<VatReturnPage> {
 /// The form's boxes; a tap shows a box's documents.
 class _Boxes extends StatelessWidget {
   const _Boxes({
+    required this.leading,
     required this.boxes,
     required this.chosen,
     required this.currency,
   });
 
+  /// What stands above the boxes: the bills the return leaves out.
+  final Widget leading;
   final List<VatBoxDocuments> boxes;
   final ValueNotifier<String?> chosen;
   final String currency;
@@ -109,6 +119,7 @@ class _Boxes extends StatelessWidget {
         key: const ValueKey('vat-return-boxes'),
         padding: AppSpacing.mdAll,
         children: [
+          leading,
           for (final b in boxes)
             ListTile(
               key: ValueKey('vat-return-box-${b.box.code}'),

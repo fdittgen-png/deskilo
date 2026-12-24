@@ -38,6 +38,9 @@ begin
   if v_line.state = 'duplicate' then
     raise exception 'a duplicate movement is nobody''s payment' using errcode = 'DKB02';
   end if;
+  if public.bank_line_refunded_cents(v_line.id) > 0 then
+    raise exception 'this movement carries the refund of a supplier: undo that first' using errcode = 'DKB01';
+  end if;
   if v_line.amount_cents <= 0 then
     raise exception 'money out is no customer''s payment' using errcode = 'DKB02';
   end if;

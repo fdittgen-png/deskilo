@@ -3,7 +3,7 @@
 // #2313 — one task runs through Me and the spaces: a recording started in
 // one space goes on in Me, in another space and back, and only another
 // account (or installation) ends it.
-import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
+import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_task_recording/task_recording.dart';

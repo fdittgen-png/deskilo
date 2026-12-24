@@ -25,6 +25,7 @@ const _functions = <String, Set<WorkspaceFeature>>{
   Routes.moneySuppliers: {WorkspaceFeature.supplyExpenses},
   Routes.moneyPurchases: {WorkspaceFeature.purchases},
   Routes.moneyCustomers: {WorkspaceFeature.billingCustomers},
+  '/report-editor': {WorkspaceFeature.reportDesigner},
 };
 
 /// Whether the function that keeps the books is switched off.

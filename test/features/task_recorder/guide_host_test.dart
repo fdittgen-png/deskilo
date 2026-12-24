@@ -8,7 +8,7 @@
 // motion still shows the control; and tips yield while a guide is open.
 import 'package:deskilo/core/help/help_arbiter.dart';
 import 'package:deskilo/core/observe/task_observer.dart';
-import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
+import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/guide/app_guides.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';

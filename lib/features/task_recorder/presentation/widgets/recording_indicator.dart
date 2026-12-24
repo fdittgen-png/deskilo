@@ -29,7 +29,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/observe/task_observer.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../application/recorder_controller.dart';
+import '../../application/app_recorder.dart';
 import '../../application/recorder_listener.dart';
 import '../../domain/action_registry.dart' show uiRoutes;
 import '../../domain/page_catalogue.dart';

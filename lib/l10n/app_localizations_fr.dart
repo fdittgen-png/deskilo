@@ -3770,13 +3770,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankNoticeMap => 'Affecter ses mouvements';
 
   @override
+  String bankOutBillDraft(String number, String amount) {
+    return '$number, $amount, est encore un brouillon';
+  }
+
+  @override
   String bankOutBillDue(String day) {
     return 'échéance $day';
   }
 
   @override
+  String bankOutBillHeld(String number, String amount, String reason) {
+    return '$number, $amount, est bloquée : $reason';
+  }
+
+  @override
   String bankOutBillLeft(String what, String amount) {
     return '$what · reste $amount';
+  }
+
+  @override
+  String bankOutBillWaits(String number, String amount) {
+    return '$number, $amount, attend une approbation';
   }
 
   @override
@@ -3842,6 +3857,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String bankOutExpectedPeriod(String what, String month) {
     return '$what de $month';
   }
+
+  @override
+  String get bankOutHoldOther => 'le motif figure sur la facture';
+
+  @override
+  String get bankOutHoldVariance => 'elle diffère des marchandises acceptées';
 
   @override
   String get bankOutNone =>
@@ -4433,6 +4454,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankStatementsTitle => 'Relevés bancaires';
 
   @override
+  String bankSupplierRefund(String supplier, String number) {
+    return 'Remboursement de $supplier, avoir $number';
+  }
+
+  @override
+  String get bankSupplierRefundBody =>
+      'Un fournisseur doit de l\'argent à l\'entreprise à la suite d\'un avoir. Si vous rapprochez le mouvement, il solde ce que le fournisseur doit ; aucune charge ni TVA n\'est comptabilisée.';
+
+  @override
+  String get bankSupplierRefundTitle => 'Un fournisseur vous rembourse ?';
+
+  @override
+  String get bankSupplierRefundUndo => 'Annuler le remboursement';
+
+  @override
   String get bankTakeBackBody =>
       'Le paiement est annulé sur le compte du client par une correction et le mouvement est de nouveau ouvert. La raison reste consignée.';
 
@@ -4495,6 +4531,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bankUndoReverseBill =>
       'Annuler aussi le paiement de la facture : la facture est de nouveau ouverte';
+
+  @override
+  String get bankUndoSupplierRefundBody =>
+      'Le mouvement est de nouveau ouvert et le fournisseur doit de nouveau le montant. L\'annulation reste enregistrée.';
 
   @override
   String get bankUndoTitle => 'Annuler ce rapprochement ?';
@@ -17987,6 +18027,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get exportSheetNamePurchaseSupplierCredits =>
       'Dû par les fournisseurs';
+
+  @override
+  String get exportSheetNamePurchaseSupplierRefunds =>
+      'Remboursements des fournisseurs';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Extensions de quota';
@@ -39826,7 +39870,45 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseSettlementUnpaid => 'Non réglé';
 
   @override
+  String get purchaseTaxAlreadySent =>
+      'Ceci a déjà été envoyé avec d\'autres montants. Fermez la page et rouvrez-la pour voir ce qui a été enregistré.';
+
+  @override
+  String get purchaseTaxDate => 'Date figurant sur le document';
+
+  @override
+  String get purchaseTaxDateNeeded =>
+      'Saisissez la date du document, au plus tard aujourd\'hui.';
+
+  @override
+  String get purchaseTaxFieldRefused =>
+      'La TVA n\'a pas été enregistrée. Vérifiez la date, ainsi que le taux, la TVA et la part de chaque ligne.';
+
+  @override
+  String get purchaseTaxGrossStays =>
+      'Le montant du document ne change pas. Seule sa TVA est indiquée.';
+
+  @override
+  String get purchaseTaxMissing =>
+      'TVA déductible non indiquée. Une personne qui approuve les dépenses peut l\'indiquer.';
+
+  @override
+  String get purchaseTaxMissingOpen =>
+      'TVA déductible non indiquée. Elle pourra l\'être une fois le document approuvé.';
+
+  @override
+  String get purchaseTaxNoRight =>
+      'Vous ne pouvez pas indiquer la TVA de ce document. Une personne qui approuve les dépenses le peut.';
+
+  @override
+  String get purchaseTaxNotApproved =>
+      'Le document n\'est plus approuvé. Sa TVA n\'a pas été enregistrée.';
+
+  @override
   String get purchaseTaxNotQualified => 'TVA non qualifiée';
+
+  @override
+  String get purchaseTaxState => 'Indiquer la TVA déductible';
 
   @override
   String get purchaseUnverified => 'Non vérifié (classé avant les achats)';
@@ -42573,8 +42655,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce contact de fournisseur ne peut pas être enregistré : vérifiez son nom, son rôle et son e-mail, ou demandez au propriétaire de rétablir un rôle retiré.';
 
   @override
+  String get refusalSupplierCreditUsedUp =>
+      'Il ne reste rien de cet avoir : une facture ou un autre mouvement l\'a utilisé entre-temps. Rien n\'a été modifié.';
+
+  @override
   String get refusalSupplierReferenceTaken =>
       'Ce numéro de facture est déjà enregistré pour ce fournisseur, même si cette facture a été annulée ou créditée.';
+
+  @override
+  String get refusalSupplierRefundClosedPeriod =>
+      'Ce mouvement est daté dans une période comptable clôturée : il ne peut pas être rapproché de l\'avoir. Rien n\'a été modifié ; seul le propriétaire peut rouvrir la période.';
 
   @override
   String get refusalTillEnforceByCommand =>
@@ -43251,6 +43341,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportBadgesTitle => 'Badges des membres';
+
+  @override
+  String get reportBusinessDesignNotPrinted =>
+      'La mise en page propre à l\'entreprise n\'a pas pu être imprimée ; une autre a été utilisée.';
 
   @override
   String get reportCoaAccounts => 'Comptes suggérés';
@@ -44156,6 +44250,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportMarkupTable => 'Une ligne de tableau, une cellule par |';
+
+  @override
+  String get reportOpenEditor => 'Ouvrir l\'éditeur de rapports';
+
+  @override
+  String get reportOwnDesignNotPrinted =>
+      'Votre propre mise en page n\'a pas pu être imprimée ; une autre a été utilisée.';
 
   @override
   String get reportPaymentsPeriodTotal => 'Paiements de la période';
@@ -64245,6 +64346,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get vatExigibilityTitle => 'Exigibilité de la TVA';
 
   @override
+  String get vatFileAnyway => 'Déclarer quand même';
+
+  @override
   String get vatFilingFactsNotRecorded =>
       'Cette déclaration a été déposée avant que ses informations soient enregistrées : confirmez-les pour ce fichier.';
 
@@ -64333,6 +64437,48 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get vatKeptRate =>
       'Un taux encore utilisé par une facture ou un service est conservé, désactivé.';
+
+  @override
+  String vatLeftOutCount(int count, String tax) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count factures ne sont pas dans cette déclaration : TVA $tax',
+      one: '$count facture n\'est pas dans cette déclaration : TVA $tax',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vatLeftOutReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'input_vat_off':
+          'La déduction de la TVA est désactivée pour cette entreprise.',
+      'no_rate': 'Aucun taux de TVA n\'est indiqué.',
+      'no_share': 'La part déductible n\'est pas indiquée.',
+      'tax_not_rate': 'La TVA ne correspond pas à son taux.',
+      'no_exchange_rate': 'Le taux de change manque.',
+      'no_date': 'Le document n\'a pas de date.',
+      'other': 'La TVA n\'est pas indiquée.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String vatLeftOutUndated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count factures sans date sont comptées au jour de leur approbation',
+      one: '$count facture sans date est comptée au jour de son approbation',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get vatLeftOutUnread =>
+      'Impossible de lire si des factures manquent dans cette déclaration.';
 
   @override
   String get vatNeedsDefault =>

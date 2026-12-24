@@ -102,7 +102,7 @@ class PageFlow {
   }
 
   /// [body] so that each of its widgets either fits a page or goes on to the next one. [head] is the strip of the pages
-  /// after the first, [foot] the footer.
+  /// after the first, [foot] the footer. An empty body still gets its page.
   List<pw.Widget> fit(
     pw.Context context,
     List<pw.Widget> body, {
@@ -115,7 +115,8 @@ class PageFlow {
     if (_room < _leastRoom) throw _tooTall(below > above ? 'footer' : 'continuation');
     final fitting = [for (final widget in body) ..._fitted(context, widget, width, 'body', onPage: true)];
     _most = 20 + fitting.fold(0, (sum, widget) => sum + _weightOf(widget));
-    return fitting;
+    // without a widget the library opens no page at all, and the letterhead and the footer would be lost with it
+    return fitting.isEmpty ? [pw.SizedBox()] : fitting;
   }
 
   /// The height [widgets] take below each other.

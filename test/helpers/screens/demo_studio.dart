@@ -49,3 +49,13 @@ Future<ProviderContainer> pumpDemoStudio(WidgetTester tester, ProviderContainer 
   }
   return demo;
 }
+
+/// Brings the customer [name] of the desk's table into view: the years of the studio have more of them than a screen.
+Future<void> showDemoCustomer(WidgetTester tester, String name) async {
+  for (var n = 0; n < 40 && find.text(name).evaluate().isEmpty; n++) {
+    final list = find.byWidgetPredicate((w) => w is Scrollable && axisDirectionToAxis(w.axisDirection) == Axis.vertical);
+    await tester.drag(list.last, const Offset(0, -200), warnIfMissed: false);
+    await tester.pump(const Duration(milliseconds: 300));
+  }
+  printOnFailure([for (final t in find.byType(Text).evaluate()) (t.widget as Text).data].join(' | '));
+}

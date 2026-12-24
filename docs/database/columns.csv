@@ -1634,6 +1634,13 @@ public,customer_orders,table,16,returns_order_id,uuid,false,,,,false,public.cust
 public,customer_orders,table,17,project_id,uuid,false,,,,false,public.freelance_projects.id,
 public,customer_orders,table,18,ship_dates_version,integer,true,0,,,false,,
 public,customer_orders,table,19,cancelled_by_member_id,uuid,false,,,,false,,"The member who cancelled the order; null for an order not cancelled, or cancelled by an account that is no member."
+public,customer_orders,table,20,closed_at,timestamp with time zone,false,,,,false,,
+public,customer_orders,table,21,close_reason,text,true,''::text,,,false,,
+public,customer_orders,table,22,closed_by_member_id,uuid,false,,,,false,,
+public,customer_orders,table,23,closed_revision,integer,false,,,,false,,the revision that holds what was delivered when the rest was closed; the one before it keeps what was ordered
+public,customer_orders,table,24,close_request_id,uuid,false,,,,false,,
+public,customer_orders,table,25,closed_ordered,numeric,false,,,,false,,the goods ordered when the rest was closed; empty when they are counted in several units
+public,customer_orders,table,26,closed_delivered,numeric,false,,,,false,,
 public,customer_quote_conversions,table,1,quote_id,uuid,true,,,,true,public.customer_quotes.id,
 public,customer_quote_conversions,table,2,workspace_id,uuid,true,,,,false,public.invoices.workspace_id; public.customer_quotes.workspace_id; public.customer_quote_revisions.workspace_id,
 public,customer_quote_conversions,table,3,revision_id,uuid,true,,,,false,public.customer_quote_revisions.id,
@@ -4355,6 +4362,8 @@ public,purchase_orders,table,21,site_id,uuid,false,,,,false,,
 public,purchase_orders,table,22,created_by_user,uuid,false,,,,false,,
 public,purchase_orders,table,23,modified_by_user,uuid,false,,,,false,,
 public,purchase_orders,table,24,document_number,text,false,,,,false,,
+public,purchase_orders,table,25,closed_at,timestamp with time zone,false,,,,false,,when the rest of a partly received order was closed: nothing more is expected and nothing more is received
+public,purchase_orders,table,26,close_reason,text,true,''::text,,,false,,
 public,purchase_requests,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,purchase_requests,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id,
 public,purchase_requests,table,3,request_id,uuid,true,,,,false,,
