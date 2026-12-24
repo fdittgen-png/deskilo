@@ -107,7 +107,7 @@ Future<_World> _open(
       ),
       GoRoute(
         path: '/money/orders',
-        builder: (_, state) => CustomerOrdersScreen(customerId: Routes.customerOf(state.uri)),
+        builder: (_, state) => CustomerOrdersScreen(customerId: state.uri.queryParameters[customerQuery]),
       ),
       GoRoute(path: '/:a/:b', builder: (_, state) => Scaffold(body: Text('at ${state.uri}'))),
       GoRoute(path: '/:a/:b/:c', builder: (_, state) => Scaffold(body: Text('at ${state.uri}'))),

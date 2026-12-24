@@ -4,9 +4,9 @@
 // the people and businesses the business invoices, with or without an account,
 // as a table at the desk and cards on a phone. A customer opens as a record
 // everyone the page admits may read: beside the table on a large window, as the
-// page below it (the bar then leads back to the list). The record has no address
-// of its own: it is kept by the page, so a window dragged narrow and wide again
-// keeps it open. The add and edit doors need `manageBillingCustomers`. A list
+// page below it (the bar then leads back to the list). The address names
+// the open record (`?customer=`): a link opens it, and a window dragged narrow
+// and wide again keeps it. The add and edit doors need `manageBillingCustomers`. A list
 // that could not be read says so: it is never shown as "no customers".
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,7 +14,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/address_query.dart';
 import '../../../../core/navigation/list_detail_route.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
@@ -42,10 +44,18 @@ class BillingCustomersScreen extends ConsumerStatefulWidget {
 
 class _BillingCustomersScreenState
     extends ConsumerState<BillingCustomersScreen> {
-  /// The customer whose record is open, by its id; null when none is.
+  /// The customer whose record is open where the page has no address (a test pumping it alone).
   String? _open;
 
-  void _close() => setState(() => _open = null);
+  /// The customer whose record is open, by its id: the address names them, so a link opens the record; null when none is.
+  String? get _shownId => addressQuery(context, customerQuery) ?? _open;
+
+  /// Opens the record of the customer [id], or closes the one open.
+  void _show(String? id) {
+    if (!setAddressQuery(context, {customerQuery: id})) setState(() => _open = id);
+  }
+
+  void _close() => _show(null);
 
   /// The customers as this page shows them: invented people while filming, in the list, the record and all it opens.
   AsyncValue<List<BillingParty>> _shown(AsyncValue<List<BillingParty>> read) => ref.watch(recordingPrivacyProvider)
@@ -59,7 +69,7 @@ class _BillingCustomersScreenState
         existing: existing,
         // a customer from a code opens: its record says that the link waits
         onLinked: (id) {
-          if (mounted) setState(() => _open = id);
+          if (mounted) _show(id);
         },
       );
 
@@ -71,8 +81,9 @@ class _BillingCustomersScreenState
     final customers = workspace == null
         ? null
         : _shown(ref.watch(billingCustomersProvider(workspace.id)));
+    final shownId = _shownId;
     final open = customers?.value
-        ?.where((p) => p.subjectId == _open)
+        ?.where((p) => p.subjectId == shownId)
         .firstOrNull; // empty-ok: a customer no longer in the list closes its record
     // Below a large window the open record is the page: its bar leads back.
     final asPage = open != null && !recordBesideList(context);
@@ -134,7 +145,7 @@ class _BillingCustomersScreenState
                 open: open,
                 asPage: asPage,
                 canManage: canManage,
-                onOpen: (id) => setState(() => _open = id),
+                onOpen: _show,
                 onClose: _close,
                 onEdit: (p) => _edit(workspace.id, p),
               ),

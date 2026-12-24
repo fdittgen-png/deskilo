@@ -78,19 +78,6 @@ class RentalTakeOver {
     }, fireImmediately: true);
   }
 
-  /// Starts a draft that opens with its customer chosen: the rentals of the customer are offered as after a choice by
-  /// hand, as soon as the person's right to them is known.
-  void startChosen() {
-    var open = false;
-    _ref.listenManual(mayInvoiceRentalsProvider, (_, may) {
-      if (!may || _draft.subject == _customer) return;
-      customerSeen();
-      // while the page is being made nothing is drawn yet
-      if (open) edited();
-    }, fireImmediately: true);
-    open = true;
-  }
-
   /// Reads the rentals the invoice was opened for and fills the draft with them; also the way to try again.
   Future<void> open() async {
     final request = _request;

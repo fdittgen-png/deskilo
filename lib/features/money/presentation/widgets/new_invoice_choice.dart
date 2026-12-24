@@ -19,18 +19,28 @@ class NewInvoiceOpener {
 
   final WidgetRef _ref;
 
-  /// Starts a new invoice from [context]: asks which kind where the business can use both.
-  Future<void> open(BuildContext context) => _open(context, null);
+  /// Starts a new invoice from [context]: asks which kind where the business can use both. One for goods or services
+  /// starts for [customerId] when somebody is named.
+  Future<void> open(BuildContext context, {String? customerId}) => _open(
+    context,
+    goods: () async => context.go(Routes.invoicingStandaloneNewFor(customerId)),
+    month: () => showInvoiceIssueSheet(context, _ref),
+  );
 
-  /// Starts a new invoice of [customerId], who is chosen already; Back returns to [context]'s page. A customer the
-  /// business only invoices has no month to bill: with [customerOnly] the invoice for goods or services opens at once.
+  /// Starts a new invoice of [customerId] from their record; Back returns to it. A customer the business only invoices
+  /// has no month to bill: with [customerOnly] the invoice for goods or services opens at once.
   Future<void> openFor(BuildContext context, String customerId, {required bool customerOnly}) async {
-    if (!customerOnly) return _open(context, customerId);
-    await context.push(Routes.forCustomer(Routes.invoicingStandaloneNew, customerId));
+    Future<void> goods() => context.push(Routes.invoicingStandaloneNewFor(customerId));
+    if (customerOnly) return goods();
+    await _open(context, goods: goods, month: () => showInvoiceIssueSheet(context, _ref, memberId: customerId));
   }
 
-  /// Opens the kind asked for, for [customerId] when one is chosen.
-  Future<void> _open(BuildContext context, String? customerId) async {
+  /// Asks which kind where the business can use both, and opens it: [goods] or [month].
+  Future<void> _open(
+    BuildContext context, {
+    required Future<void> Function() goods,
+    required Future<void> Function() month,
+  }) async {
     final kinds = await _ref.read(newInvoiceKindsProvider).read();
     if (!context.mounted) return;
     final chosen = kinds.length == 1
@@ -39,10 +49,9 @@ class NewInvoiceOpener {
     if (!context.mounted) return;
     switch (chosen) {
       case NewInvoiceKind.goodsOrServices:
-        if (customerId == null) return context.go(Routes.invoicingStandaloneNew);
-        await context.push(Routes.forCustomer(Routes.invoicingStandaloneNew, customerId));
+        await goods();
       case NewInvoiceKind.memberMonth:
-        await showInvoiceIssueSheet(context, _ref, memberId: customerId);
+        await month();
       case null:
         break;
     }

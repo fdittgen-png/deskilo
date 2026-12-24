@@ -36382,6 +36382,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get ordersNew => 'Nuovo ordine';
 
   @override
+  String get ordersNewSales => 'Nuovo ordine cliente';
+
+  @override
   String ordersOfCustomer(String name) {
     return 'Ordini di $name';
   }
@@ -48559,6 +48562,39 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchTextClear => 'Cancella il testo';
+
+  @override
+  String get searchWordsActionInvite => 'nuova persona, collega, squadra';
+
+  @override
+  String get searchWordsActionNewCustomer =>
+      'acquirente, contatto, committente';
+
+  @override
+  String get searchWordsActionNewInvoice => 'conto, parcella, addebito';
+
+  @override
+  String get searchWordsActionNewItem => 'prodotto, merce, referenza';
+
+  @override
+  String get searchWordsActionNewOrder => 'vendita, vendere, commessa';
+
+  @override
+  String get searchWordsActionNewProject => 'incarico, commessa, lavoro';
+
+  @override
+  String get searchWordsActionNewPurchase => 'spesa, ricevuta, scontrino';
+
+  @override
+  String get searchWordsActionNewPurchaseOrder =>
+      'comprare, rifornire, ordinare';
+
+  @override
+  String get searchWordsActionNewQuote => 'offerta, stima, proposta';
+
+  @override
+  String get searchWordsActionNewSupplier =>
+      'venditore, creditore, distributore';
 
   @override
   String get searchWordsFunctionAccountingBook =>

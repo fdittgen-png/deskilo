@@ -20,6 +20,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/device_answers.dart';
 import '../helpers/mock_providers.dart';
 
 class _Tab implements DemoReloadMarkerStorage {
@@ -54,6 +55,9 @@ class _SlowWorkspace extends ActiveWorkspaceId {
 }
 
 void main() {
+  setUp(answerForTheDevice);
+  tearDown(noDeviceAnswers);
+
   testWidgets('a cold inner route opens guarded consent, then fresh Demo', (
     tester,
   ) async {

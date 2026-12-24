@@ -254,7 +254,7 @@ void main() {
   testWidgets('opened for a customer alone, the customer stands and their rentals are offered as after a choice', (
     tester,
   ) async {
-    final o = await _open(tester, at: (customer, _) => Routes.forCustomer(Routes.invoicingStandaloneNew, customer));
+    final o = await _open(tester, at: (customer, _) => Routes.invoicingStandaloneNewFor(customer));
     expect(find.descendant(of: _key('standalone-customer'), matching: find.text('Atelier Plume')), findsOneWidget);
     expect(_ticked(tester), isTrue);
     expect(_rentalLines(tester), 2);
@@ -268,7 +268,7 @@ void main() {
     final o = await _open(
       tester,
       manages: false,
-      at: (customer, _) => Routes.forCustomer(Routes.invoicingStandaloneNew, customer),
+      at: (customer, _) => Routes.invoicingStandaloneNewFor(customer),
     );
     expect(find.descendant(of: _key('standalone-customer'), matching: find.text('Atelier Plume')), findsOneWidget);
     expect(_key('rentals-take-over'), findsNothing);

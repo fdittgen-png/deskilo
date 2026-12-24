@@ -55,6 +55,7 @@ import '../standalone/line_pricing.dart';
 import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
 import '../standalone/standalone_line_form.dart' show StandaloneLineForm;
+import '../standalone/start_customer.dart';
 import 'money_view_data.dart';
 
 class CustomerOrderEditorScreen extends ConsumerStatefulWidget {
@@ -66,7 +67,7 @@ class CustomerOrderEditorScreen extends ConsumerStatefulWidget {
   /// Whether the editor opens at the first part the draft still lacks.
   final bool showMissing;
 
-  /// The customer a new order is for; null: the person chooses one.
+  /// Whom a new order starts for; null for nobody. An order already made is never changed by it.
   final String? customerId;
 
   @override
@@ -75,8 +76,7 @@ class CustomerOrderEditorScreen extends ConsumerStatefulWidget {
 
 
 class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
-  late final OrderEditorForm _form = OrderEditorForm(_isNew ? null : widget.orderId)
-    ..doc.subject = _isNew ? widget.customerId : null;
+  late final OrderEditorForm _form = OrderEditorForm(_isNew ? null : widget.orderId);
 
   bool get _isNew => widget.orderId == newOrderId;
 
@@ -111,6 +111,12 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     _pricing?.close();
     _form.dispose();
     super.dispose();
+  }
+
+  /// Makes the new order out to [customerId] as a choice by hand does.
+  void _startFor(String workspaceId, String customerId) {
+    _form.doc.subject = customerId;
+    _edited(workspaceId);
   }
 
   void _say(String? words, {bool busy = false}) => _form
@@ -263,6 +269,14 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
       form: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (id != null && _isNew)
+            StartCustomer(
+              workspaceId: id,
+              customerId: widget.customerId,
+              isFree: () => _form.doc.subject == null && !_form.oneTime.on,
+              // recorder-key-exempt: draws nothing
+              onChoose: (customer) => _startFor(id, customer),
+            ),
           Expanded(child: body),
           if (id != null) ListenableBuilder(listenable: _form, builder: (context, _) => _actions(context, id)),
         ],

@@ -48013,6 +48013,10 @@
   "@ordersNew": {
     "description": "sales orders: the orders list, editor and page (#4623)"
   },
+  "ordersNewSales": "New sales order",
+  "@ordersNewSales": {
+    "description": "the menu New and the search, where a purchase order stands beside it: starts a new order of a customer"
+  },
   "ordersOfCustomer": "Orders of {name}",
   "@ordersOfCustomer": {
     "description": "Above the order list while it shows one customer's orders only; it can be taken away.",
@@ -63485,6 +63489,46 @@
   "searchTextClear": "Clear the text",
   "@searchTextClear": {
     "description": "a records table or a search field"
+  },
+  "searchWordsActionInvite": "add person, colleague, team",
+  "@searchWordsActionInvite": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"Invite a member\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewCustomer": "client, contact, buyer",
+  "@searchWordsActionNewCustomer": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New customer\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewInvoice": "bill, charge",
+  "@searchWordsActionNewInvoice": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New invoice\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewItem": "product, article, goods",
+  "@searchWordsActionNewItem": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New item\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewOrder": "sell, job, commission",
+  "@searchWordsActionNewOrder": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New sales order\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewProject": "job, assignment, engagement",
+  "@searchWordsActionNewProject": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New project\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewPurchase": "bill, expense, receipt",
+  "@searchWordsActionNewPurchase": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New purchase\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewPurchaseOrder": "buy, restock, supplies",
+  "@searchWordsActionNewPurchaseOrder": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New purchase order\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewQuote": "offer, estimate, proposal",
+  "@searchWordsActionNewQuote": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New quote\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewSupplier": "vendor, seller, creditor",
+  "@searchWordsActionNewSupplier": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New supplier\"; words a person would type, not a translation"
   },
   "searchWordsFunctionAccountingBook": "bookkeeping, ledger, accountant",
   "@searchWordsFunctionAccountingBook": {

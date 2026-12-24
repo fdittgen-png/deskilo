@@ -72,5 +72,15 @@
   "searchWordsFunctionRoleManagement": "rechte, berechtigungen, wer darf",
   "searchWordsFunctionCustomRoles": "rechte, wer darf",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google kalender",
-  "searchWordsFunctionWorkspaceBranding": "logo, aussehen, design"
+  "searchWordsFunctionWorkspaceBranding": "logo, aussehen, design",
+  "searchWordsActionNewInvoice": "abrechnen, berechnen",
+  "searchWordsActionNewQuote": "offerte, kostenvoranschlag, preisvorschlag",
+  "searchWordsActionNewOrder": "verkauf, bestellung",
+  "searchWordsActionNewPurchase": "ausgabe, beleg, eingangsrechnung",
+  "searchWordsActionNewPurchaseOrder": "einkaufen, nachbestellen, ware",
+  "searchWordsActionNewCustomer": "klient, auftraggeber, käufer",
+  "searchWordsActionNewSupplier": "kreditor, verkäufer, händler",
+  "searchWordsActionNewItem": "produkt, ware, gegenstand",
+  "searchWordsActionNewProject": "vorhaben, mandat, einsatz",
+  "searchWordsActionInvite": "neue person, kollege, team"
 }

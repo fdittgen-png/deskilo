@@ -46,6 +46,7 @@ import '../standalone/line_asks.dart';
 import '../standalone/line_pricing.dart';
 import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
+import '../standalone/start_customer.dart';
 import '../widgets/document_handover_field.dart';
 import '../widgets/seller_facts_way.dart';
 import 'money_view_data.dart';
@@ -59,7 +60,7 @@ class CustomerQuoteEditorScreen extends ConsumerStatefulWidget {
   /// Whether the editor opens at the first part the draft still lacks.
   final bool showMissing;
 
-  /// The customer a new quote is for; null: the person chooses one.
+  /// Whom a new quote starts for; null for nobody. A quote already made is never changed by it.
   final String? customerId;
 
   @override
@@ -67,8 +68,7 @@ class CustomerQuoteEditorScreen extends ConsumerStatefulWidget {
 }
 
 class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
-  late final QuoteEditorForm _form = QuoteEditorForm(_isNew ? null : widget.quoteId)
-    ..doc.subject = _isNew ? widget.customerId : null;
+  late final QuoteEditorForm _form = QuoteEditorForm(_isNew ? null : widget.quoteId);
 
   bool get _isNew => widget.quoteId == newQuoteId;
 
@@ -89,16 +89,24 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     changed: _form.changed,
   );
 
+  /// Whether the form told of an edit before its first customer was chosen.
+  bool _touched = false;
+
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // a new quote that opens with its customer holds no edit yet: leaving it asks nothing
-    if (_isNew && !_form.loaded && !_opened) _form.markClean(context);
-    _opened = true;
+  void initState() {
+    super.initState();
+    _form.addListener(() => _touched = true);
   }
 
-  /// Whether the form was shown once.
-  bool _opened = false;
+  /// Makes the new quote out to [customerId] as a choice by hand does. A form nobody touched counts as unchanged after
+  /// it: closing it asks nothing.
+  void _startFor(String workspaceId, String customerId) {
+    final untouched = !_touched;
+    _form.doc.subject = customerId;
+    _pricesOf(workspaceId).documentChanged(_form.doc.lines);
+    if (untouched) _form.markClean(context);
+    _form.changed();
+  }
 
   @override
   void dispose() {
@@ -262,6 +270,14 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
         form: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (id != null && _isNew)
+              StartCustomer(
+                workspaceId: id,
+                customerId: widget.customerId,
+                isFree: () => _form.doc.subject == null,
+                // recorder-key-exempt: draws nothing
+                onChoose: (customer) => _startFor(id, customer),
+              ),
             Expanded(child: body),
             if (id != null) ListenableBuilder(listenable: _form, builder: (context, _) => _actions(context, id)),
           ],

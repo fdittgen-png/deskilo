@@ -4,6 +4,7 @@
   "ordersIntro": "Was Ihre Rechnungskunden bestellt haben, zwischen Angebot und Rechnung. Ein bestätigter Auftrag ändert sich nie; eine Änderung ist eine weitere Revision. Ein Auftrag ist keine Rechnung: Geschuldet ist erst, was Sie in Rechnung stellen.",
   "ordersEmpty": "Noch keine Aufträge. Nehmen Sie den ersten von einem Rechnungskunden auf.",
   "ordersNew": "Neuer Auftrag",
+  "ordersNewSales": "Neuer Kundenauftrag",
   "orderEditTitle": "Auftrag bearbeiten",
   "orderDocName": "Kundenauftrag",
   "orderPageTitle": "Auftrag {number}",

@@ -55940,6 +55940,12 @@ abstract class AppLocalizations {
   /// **'New order'**
   String get ordersNew;
 
+  /// the menu New and the search, where a purchase order stands beside it: starts a new order of a customer
+  ///
+  /// In en, this message translates to:
+  /// **'New sales order'**
+  String get ordersNewSales;
+
   /// Above the order list while it shows one customer's orders only; it can be taken away.
   ///
   /// In en, this message translates to:
@@ -74420,6 +74426,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear the text'**
   String get searchTextClear;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "Invite a member"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'add person, colleague, team'**
+  String get searchWordsActionInvite;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New customer"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'client, contact, buyer'**
+  String get searchWordsActionNewCustomer;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New invoice"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'bill, charge'**
+  String get searchWordsActionNewInvoice;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New item"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'product, article, goods'**
+  String get searchWordsActionNewItem;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New sales order"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'sell, job, commission'**
+  String get searchWordsActionNewOrder;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New project"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'job, assignment, engagement'**
+  String get searchWordsActionNewProject;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New purchase"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'bill, expense, receipt'**
+  String get searchWordsActionNewPurchase;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New purchase order"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'buy, restock, supplies'**
+  String get searchWordsActionNewPurchaseOrder;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New quote"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'offer, estimate, proposal'**
+  String get searchWordsActionNewQuote;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the action "New supplier"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'vendor, seller, creditor'**
+  String get searchWordsActionNewSupplier;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Accounting book"; words a person would type, not a translation
   ///

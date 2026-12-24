@@ -72,5 +72,15 @@
   "searchWordsFunctionRoleManagement": "droits, autorisations, qui peut",
   "searchWordsFunctionCustomRoles": "droits, autorisations",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google agenda",
-  "searchWordsFunctionWorkspaceBranding": "logo, apparence, charte graphique"
+  "searchWordsFunctionWorkspaceBranding": "logo, apparence, charte graphique",
+  "searchWordsActionNewInvoice": "note, addition, honoraires",
+  "searchWordsActionNewQuote": "offre, estimation, proposition",
+  "searchWordsActionNewOrder": "vente, vendre, bon",
+  "searchWordsActionNewPurchase": "dépense, reçu, ticket",
+  "searchWordsActionNewPurchaseOrder": "acheter, réapprovisionner, commander",
+  "searchWordsActionNewCustomer": "acheteur, contact, clientèle",
+  "searchWordsActionNewSupplier": "vendeur, prestataire, créancier",
+  "searchWordsActionNewItem": "produit, marchandise, référence",
+  "searchWordsActionNewProject": "mission, chantier, affaire",
+  "searchWordsActionInvite": "nouvelle personne, collègue, équipe"
 }

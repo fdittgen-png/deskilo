@@ -103,7 +103,7 @@ class CustomerFiguresSection extends ConsumerWidget {
       name: 'customer-figure-orders',
       label: context.l10n.customerFiguresOrders,
       values: ['${read.orders.where((o) => o.subjectId == _id && o.openForActions).length}'],
-      opens: () => unawaited(context.push(Routes.forCustomer(Routes.moneyOrders, _id))),
+      opens: () => unawaited(context.push(Routes.moneyOrdersOf(_id))),
     ),
   );
 
@@ -116,13 +116,13 @@ class CustomerFiguresSection extends ConsumerWidget {
         MenuChoice(
           key: const ValueKey('customer-new-quote'),
           label: l10n.quoteNewTitle,
-          onChosen: () => unawaited(context.push(Routes.forCustomer(Routes.moneyQuoteNew, _id))),
+          onChosen: () => unawaited(context.push(Routes.moneyQuoteNewFor(_id))),
         ),
       if (gates.salesOrdersOn)
         MenuChoice(
           key: const ValueKey('customer-new-order'),
           label: l10n.ordersNew,
-          onChosen: () => unawaited(context.push(Routes.forCustomer(Routes.moneyOrderNew, _id))),
+          onChosen: () => unawaited(context.push(Routes.moneyOrderNewFor(_id))),
         ),
       // a customer the business only invoices has no month to bill: its invoice is one for goods or services
       if (gates.invoicingOn && (gates.itemisedInvoicesOn || !customer.isCustomerOnly))

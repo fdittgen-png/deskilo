@@ -18,16 +18,19 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 /// that business, or with the page they asked for before. Whoever opens a business goes here and names no page of it.
 const kHomeAddress = '/';
 
-/// The locations the app opens, by name.
 /// #4418 -- the id a quote's editor is opened with for a quote not yet made (`Routes.moneyQuoteNew`).
 const newQuoteId = 'new';
 
 /// #4623 -- the id an order's editor is opened with for an order not yet made (`Routes.moneyOrderNew`).
 const newOrderId = 'new';
 
-/// The address parameter that names the customer a page is opened for.
-const _customerQuery = 'customer';
+/// The query that names, in the address of a page or of a new document, the customer it is about: an id, never a name.
+const customerQuery = 'customer';
 
+/// The query that names the supplier a new purchase order goes to: an id, never a name.
+const supplierQuery = 'supplier';
+
+/// The locations the app opens, by name.
 abstract final class Routes {
   /// The task wizard: guides, recordings and tools in one place.
   static const taskWizard = '/task-wizard';
@@ -87,6 +90,7 @@ abstract final class Routes {
   static const moneyOrders = '/money/orders';
   static const moneyOrderNew = '/money/orders/$newOrderId/edit';
   static const moneyProjects = '/money/projects'; // #5012
+  static const moneyProjectsAdd = '/money/projects?add=1'; // the page with a new project already asked
   static const moneyPurchases = '/money/purchases';
   static const purchaseOrderNew = '/money/purchase-orders/new';
   static const moneyQuotes = '/money/quotes';
@@ -240,15 +244,29 @@ abstract final class Routes {
     queryParameters: {'customer': customerId, 'rental': reservationIds.isEmpty ? 'due' : reservationIds},
   ).toString();
 
-  /// The page at [path] for [customerId]: a new quote, order or invoice of that customer, or its orders.
-  static String forCustomer(String path, String customerId) =>
-      Uri(path: path, queryParameters: {_customerQuery: customerId}).toString();
+  /// The customers with the record of [customerId] open.
+  static String moneyCustomer(String customerId) => _about(moneyCustomers, customerQuery, customerId);
 
-  /// The customer the address [uri] names; null when it names none.
-  static String? customerOf(Uri uri) => switch (uri.queryParameters[_customerQuery]) {
-    final id? when id.isNotEmpty => id,
-    _ => null,
-  };
+  /// The sales orders of [customerId] alone.
+  static String moneyOrdersOf(String customerId) => _about(moneyOrders, customerQuery, customerId);
+
+  /// A new quote, for [customerId] when somebody is named.
+  static String moneyQuoteNewFor(String? customerId) => _about(moneyQuoteNew, customerQuery, customerId);
+
+  /// A new sales order, for [customerId] when somebody is named.
+  static String moneyOrderNewFor(String? customerId) => _about(moneyOrderNew, customerQuery, customerId);
+
+  /// A new invoice for goods or services, for [customerId] when somebody is named.
+  static String invoicingStandaloneNewFor(String? customerId) =>
+      _about(invoicingStandaloneNew, customerQuery, customerId);
+
+  /// A new purchase order, to [supplierId] when one is named.
+  static String purchaseOrderNewFor(String? supplierId) => _about(purchaseOrderNew, supplierQuery, supplierId);
+
+  /// [path] with [id] under [key]; the plain path when nobody is named.
+  static String _about(String path, String key, String? id) =>
+      id == null ? path : Uri(path: path, queryParameters: {key: id}).toString();
+
   static String mcpConfirm(String id) =>
       '/mcp/confirm/${Uri.encodeComponent(id)}';
   static String member(String memberId) => '/member/$memberId';
@@ -270,6 +288,9 @@ abstract final class Routes {
 
   /// Whether [address] asks its editor to open at the first part the draft still lacks.
   static bool showsMissing(Uri address) => address.query == 'show=missing';
+
+  /// Whether [address] asks its page to open with the form of a new record.
+  static bool asksNew(Uri address) => address.query == 'add=1';
 
   /// #3636 -- the calendar's sessions board on [day].
   static String calendarSessionsOn(DateTime day) => '/calendar?day=${isoDay(day)}&board=sessions';
