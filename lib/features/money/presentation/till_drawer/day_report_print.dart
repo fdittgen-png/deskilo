@@ -21,6 +21,7 @@ import '../../domain/escpos_receipt.dart';
 import '../../domain/till_day.dart';
 import '../../domain/till_print_job.dart';
 import '../../providers/till_printer_providers.dart';
+import '../invoice_documents.dart' show developmentMark;
 import '../till_web_print.dart';
 import 'day_report_view.dart' show dayTenderName;
 
@@ -88,9 +89,10 @@ class DayReportPrintButton extends ConsumerWidget {
       icon: const Icon(Icons.print_outlined),
       onPressed: () async {
         final receipt = dayReportPrint(l10n: l10n, fmt: appFormatOf(context), business: ref.read(tillBusinessProvider).name, report: report, currency: currency);
+        final mark = developmentMark(context, ref);
         try {
           if (web) {
-            await printTillDocument(ref, kindId: 'till_day_report', receipt: receipt, settings: settings);
+            await printTillDocument(ref, kindId: 'till_day_report', receipt: receipt, settings: settings, watermark: mark);
           } else {
             await ref.read(receiptSenderProvider(settings)).send(tillPrintJob(receipt: receipt, settings: settings));
           }
@@ -120,8 +122,9 @@ class DayReportA4Button extends ConsumerWidget {
       icon: const Icon(Icons.description_outlined),
       onPressed: () async {
         final receipt = dayReportPrint(l10n: l10n, fmt: appFormatOf(context), business: ref.read(tillBusinessProvider).name, report: report, currency: currency);
+        final mark = developmentMark(context, ref);
         try {
-          final bytes = await dayReportA4Pdf(receipt);
+          final bytes = await dayReportA4Pdf(receipt, watermark: mark);
           if (!context.mounted) return;
           Future<void> deliver() async {
             final delivery = await deliverFile(context, ref, bytes: bytes, fileName: '${safeFileSlug(receipt.title)}.pdf');

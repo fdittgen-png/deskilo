@@ -13,6 +13,7 @@ declare
   v_reads_bills boolean;
   v_ws uuid;
   v_expects boolean;
+  v_opens_bills boolean;
 begin
   select s.workspace_id into v_ws from public.bank_statements s where s.id = p_statement_id;
   -- An unknown statement reads as one the caller may not read: the guard turns
@@ -30,6 +31,8 @@ begin
   -- #5201: the bill recorded from a debit, for who reads the payments, pays bills or manages purchases.
   v_reads_bills := v_sees_payments or v_pays_bills or public.has_permission(v_ws, 'managePurchases');
   -- #5203: what a contract expects, for the person who may match a bill to it, under the match's own gate.
+  v_opens_bills := public.is_owner_of(v_ws) or public.has_permission(v_ws, 'viewFinances')
+    or public.has_permission(v_ws, 'managePurchases');
   v_expects := public.has_permission(v_ws, 'managePurchases')
     and public.feature_effective(v_ws, 'purchases')
     and (public.feature_effective(v_ws, 'premisesLease') or public.feature_effective(v_ws, 'externalRooms')
@@ -294,12 +297,7 @@ begin
                      <= (public.setting_value(l.workspace_id, 'bank.match_window_days') #>> '{}')::int
                  and coalesce((select sum(x.allocated_cents) from public.purchase_commitment_matches x
                                 where x.occurrence_id = o.id), 0) = 0
-                 and (exists (select 1 from public.supplier_bank_revisions br
-                               where br.supplier_id = su.id and br.revision = su.bank_revision
-                                 and br.iban <> '' and br.iban = l.counterparty_iban)
-                      or (btrim(coalesce(l.counterparty_name, '')) <> ''
-                          and public.template_search_fold(btrim(l.counterparty_name))
-                              = public.template_search_fold(btrim(su.name))))
+                 and public.bank_line_names_supplier(l, su.id)
             ), f as (
               select c.*, p.id as partner_id, p.due_on as partner_due_on, p.amount_cents as partner_cents,
                      p.term_kind as partner_kind, p.label as partner_label,
@@ -327,6 +325,8 @@ begin
         else '[]'::jsonb end)
       -- where money in went: the invoices it paid and what is still credit
       || public.bank_line_money_in(l)
+      -- the money of a supplier: refunds carried, credits to match, bills that wait
+      || public.bank_line_supplier_money(l, v_pays_bills, v_reads_bills, v_opens_bills)
       order by l.position)
       from public.bank_statement_lines l where l.statement_id = p_statement_id), '[]'::jsonb);
 end;

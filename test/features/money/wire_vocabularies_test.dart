@@ -310,7 +310,8 @@ void main() {
       final defaults = InvoicePdfTemplate.placeholderDefaults;
       expect(defaults['proforma'], isFalse);
       expect(defaults['receipt_tenders'], isEmpty);
-      expect(defaults['status_members'], '');
+      expect(defaults['status_members'], isEmpty);
+      expect(defaults['status_members'], isA<List<Object?>>());
       for (final p in ReportPlaceholder.values) {
         expect(reportFieldMeaning(p.key, _en), isNot(p.key), reason: '${p.key} has a meaning');
         expect(reportFieldMarkup(p.key).startsWith('{% for'), p.fill == ReportPlaceholderFill.list, reason: p.key);

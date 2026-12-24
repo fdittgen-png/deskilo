@@ -3762,13 +3762,28 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankNoticeMap => 'Assegnare i suoi movimenti';
 
   @override
+  String bankOutBillDraft(String number, String amount) {
+    return '$number, $amount, è ancora una bozza';
+  }
+
+  @override
   String bankOutBillDue(String day) {
     return 'scade il $day';
   }
 
   @override
+  String bankOutBillHeld(String number, String amount, String reason) {
+    return '$number, $amount, è bloccata: $reason';
+  }
+
+  @override
   String bankOutBillLeft(String what, String amount) {
     return '$what · restano $amount';
+  }
+
+  @override
+  String bankOutBillWaits(String number, String amount) {
+    return '$number, $amount, attende l\'approvazione';
   }
 
   @override
@@ -3834,6 +3849,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String bankOutExpectedPeriod(String what, String month) {
     return '$what di $month';
   }
+
+  @override
+  String get bankOutHoldOther => 'il motivo è sulla fattura';
+
+  @override
+  String get bankOutHoldVariance => 'differisce dalla merce accettata';
 
   @override
   String get bankOutNone =>
@@ -4425,6 +4446,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankStatementsTitle => 'Estratti conto';
 
   @override
+  String bankSupplierRefund(String supplier, String number) {
+    return 'Rimborso di $supplier, nota di credito $number';
+  }
+
+  @override
+  String get bankSupplierRefundBody =>
+      'Un fornitore deve denaro all\'azienda per una nota di credito. Se Lei riconcilia il movimento, questo salda quanto deve il fornitore; non viene registrato alcun costo né IVA.';
+
+  @override
+  String get bankSupplierRefundTitle => 'Un fornitore Le restituisce denaro?';
+
+  @override
+  String get bankSupplierRefundUndo => 'Annulla il rimborso';
+
+  @override
   String get bankTakeBackBody =>
       'Il pagamento è annullato sul conto del cliente con una correzione e il movimento è di nuovo aperto. Il motivo resta registrato.';
 
@@ -4487,6 +4523,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get bankUndoReverseBill =>
       'Annulla anche il pagamento della fattura: la fattura torna aperta';
+
+  @override
+  String get bankUndoSupplierRefundBody =>
+      'Il movimento è di nuovo aperto e il fornitore deve di nuovo l\'importo. L\'annullamento resta registrato.';
 
   @override
   String get bankUndoTitle => 'Annullare questa riconciliazione?';
@@ -17931,6 +17971,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get exportSheetNamePurchaseSupplierCredits => 'Dovuto dai fornitori';
+
+  @override
+  String get exportSheetNamePurchaseSupplierRefunds => 'Rimborsi dai fornitori';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Estensioni di quota';
@@ -42505,8 +42548,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo contatto del fornitore non può essere salvato: controllare nome, ruolo ed e-mail, oppure chiedere al titolare di ripristinare un ruolo ritirato.';
 
   @override
+  String get refusalSupplierCreditUsedUp =>
+      'Di questa nota di credito non resta nulla: una fattura o un altro movimento l\'ha utilizzata nel frattempo. Nulla è stato modificato.';
+
+  @override
   String get refusalSupplierReferenceTaken =>
       'Questo numero di fattura è già registrato per questo fornitore, anche se quella fattura è stata annullata o stornata.';
+
+  @override
+  String get refusalSupplierRefundClosedPeriod =>
+      'Questo movimento ha una data compresa in un periodo contabile chiuso: non può essere abbinato alla nota di credito. Nulla è stato modificato; solo il proprietario può riaprire il periodo.';
 
   @override
   String get refusalTillEnforceByCommand =>
@@ -43178,6 +43229,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportBadgesTitle => 'Badge dei membri';
+
+  @override
+  String get reportBusinessDesignNotPrinted =>
+      'Non è stato possibile stampare il layout proprio dell\'attività; ne è stato usato un altro.';
 
   @override
   String get reportCoaAccounts => 'Conti suggeriti';
@@ -44083,6 +44138,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportMarkupTable => 'Una riga di tabella, una cella per |';
+
+  @override
+  String get reportOpenEditor => 'Apri l\'editor dei report';
+
+  @override
+  String get reportOwnDesignNotPrinted =>
+      'Non è stato possibile stampare il Suo layout; ne è stato usato un altro.';
 
   @override
   String get reportPaymentsPeriodTotal => 'Pagamenti del periodo';
