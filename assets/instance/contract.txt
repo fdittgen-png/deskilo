@@ -4976,12 +4976,13 @@ routine public.business_kind_setting_check() -> trigger | function | invoker | v
 routine public.business_kinds_profile_check() -> trigger | function | invoker | volatile | exec:service_role | body:ef13acf7a64a
 routine public.business_kinds_profile_version() -> trigger | function | invoker | volatile | exec:service_role | body:884d0ef1c153
 routine public.business_link_in_use(p_link_id uuid) -> TABLE(workspace_id uuid, target_workspace_id uuid, decided_by uuid) | function | definer | stable | exec:service_role | body:524b3744d398
-routine public.business_link_match(p_kind text, p_mine uuid, p_other uuid) -> jsonb | function | definer | stable | exec:service_role | body:93c45659b26f
-routine public.business_link_mirror(p_kind text, p_link_id uuid, p_mine uuid, p_other uuid, p_me uuid, p_asked_by uuid, p_mirror text, p_again boolean) -> jsonb | function | definer | volatile | exec:service_role | body:a70e1a043c8a
+routine public.business_link_match(p_kind text, p_mine uuid, p_other uuid) -> jsonb | function | definer | stable | exec:service_role | body:88a1b56e8859
+routine public.business_link_mirror(p_kind text, p_link_id uuid, p_mine uuid, p_other uuid, p_me uuid, p_asked_by uuid, p_asked_at timestamp with time zone, p_mirror text, p_again boolean) -> jsonb | function | definer | volatile | exec:service_role | body:8f184bf631f7
 routine public.business_link_mirror_asked(p_accept boolean, p_mirror text) -> text | function | invoker | immutable | exec:service_role | body:70f7af051317
-routine public.business_link_mirror_put(p_kind text, p_mine uuid, p_other uuid, p_record uuid, p_me uuid, p_asked_by uuid, p_request uuid) -> uuid | function | definer | volatile | exec:service_role | body:6c3dc7e4ad89
+routine public.business_link_mirror_put(p_kind text, p_mine uuid, p_other uuid, p_record uuid, p_me uuid, p_asked_by uuid, p_request uuid, p_confirm boolean) -> uuid | function | definer | volatile | exec:service_role | body:02bb9267e9a2
 routine public.business_link_pair_lock(p_a uuid, p_b uuid) -> void | function | definer | volatile | exec:service_role | body:769047082ccc
-routine public.business_link_tells_asker(p_type text, p_link_id uuid, p_workspace_id uuid, p_asked_by uuid, p_state text) -> void | function | definer | volatile | exec:service_role | body:79459ec36085
+routine public.business_link_tells_asker(p_type text, p_subject_kind text, p_link_id uuid, p_workspace_id uuid, p_asked_by uuid, p_state text) -> void | function | definer | volatile | exec:service_role | body:c514347610ef
+routine public.business_links_of(p_kind text, p_mine uuid) -> TABLE(link_id uuid, record_id uuid, target_id uuid, state text, request_id uuid, requested_at timestamp with time zone, decided_at timestamp with time zone, revoked_at timestamp with time zone, revoked_by uuid) | function | definer | stable | exec:service_role | body:3960539c17c0
 routine public.business_mail_key_resolved(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:5e0a7e8babe6
 routine public.business_mail_sender_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7a416bed362a
 routine public.business_payables_page_v1(p_workspace_id uuid, p_currency text, p_creditor_kind text, p_after_created timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7b7a2823cdb3
@@ -5345,11 +5346,11 @@ routine public.customer_statement_v1(p_workspace_id uuid, p_member_id uuid, p_as
 routine public.database_administrator_deleted() -> trigger | function | definer | volatile | exec:service_role | body:0c760eddc629
 routine public.database_authority_audit_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:4df85237f376
 routine public.decide_asset_v1(p_workspace_id uuid, p_asset_id uuid, p_revision integer, p_decision text, p_basis text, p_available_for_use_on date, p_site_id uuid, p_custodian_member_id uuid, p_external_asset_id text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e2f3cd833f95
-routine public.decide_billing_party_link_v1(p_link_id uuid, p_accept boolean, p_mirror text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c8ce4420520a
+routine public.decide_billing_party_link_v1(p_link_id uuid, p_accept boolean, p_mirror text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4a8f927fbc85
 routine public.decide_guest_visit(p_id uuid, p_accept boolean, p_host_note text, p_expected_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c57a6a11a14a
 routine public.decide_mcp_eligibility(p_subject uuid, p_decision_id uuid, p_approve boolean, p_expected_revision integer, p_valid_days integer, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:182c92ef19ef
 routine public.decide_member_join(p_member_id uuid, p_approve boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:b960ba2e966e
-routine public.decide_party_link_v1(p_link_id uuid, p_accept boolean, p_mirror text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c1b6e517c9c2
+routine public.decide_party_link_v1(p_link_id uuid, p_accept boolean, p_mirror text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6deb8530b970
 routine public.decide_purchase_v1(p_workspace_id uuid, p_purchase_id uuid, p_revision integer, p_approve boolean, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6055362cb5da
 routine public.decide_workspace_application(p_member_id uuid, p_approve boolean, p_comment text, p_expected_account uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:b39bd8e3de9e
 routine public.decision_holders(p_workspace_id uuid, p_permission text, p_except uuid, p_also text) -> TABLE(member_id uuid, name text) | function | definer | stable | exec:service_role | body:dceb89cc2b68

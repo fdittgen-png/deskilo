@@ -3,13 +3,13 @@
 -- apps: additive
 -- (no table and no column; two functions take one more parameter with a default, so the call of an app of the last
 --  release answers as before, with one more key; two lists carry one more key where there is something to say; three new
---  functions a person calls and six the server keeps to itself; the sending of a message keeps every rule it had)
+--  functions a person calls and nine the server keeps to itself; the sending of a message keeps every rule it had)
 --
 -- One decision links two businesses in both directions, and each can use the link.
 --
 --   * decide_billing_party_link_v1 and decide_party_link_v1 take p_mirror: 'none', 'new', or the id of a record of the
---     business that decides. With a record the opposite link is written as confirmed in the same transaction: whoever
---     asked agreed to the relation by asking, whoever decides agrees by deciding. 'new' makes the record from what the
+--     business that decides. With a record the opposite link is written in the same transaction: confirmed when
+--     whoever asked is an admin of the asking business, for they agreed by asking, and else asked of its admins. 'new' makes the record from what the
 --     other business prints on its invoices, through the function that saves such a record and with its rights. What was
 --     not made is said in the answer, and the decision stands all the same.
 --   * business_card_v1: what the linked business states about itself, while the link is confirmed.
@@ -72,7 +72,7 @@ grant execute on function public.business_card_v1(uuid) to authenticated;
 -- Tells the business that asked what was answered: once, to the person who asked, or to its owner when that person is no
 -- longer there. The link has its own key here, because the notice of the business asked is found by the key 'link'.
 create or replace function public.business_link_tells_asker(
-  p_type text, p_link_id uuid, p_workspace_id uuid, p_asked_by uuid, p_state text)
+  p_type text, p_subject_kind text, p_link_id uuid, p_workspace_id uuid, p_asked_by uuid, p_state text)
 returns void language plpgsql security definer set search_path = public as $fn$
 declare
   v_to uuid;
@@ -85,55 +85,60 @@ begin
   end if;
   insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
   values (p_workspace_id, p_type, 'created', v_to, v_to,
-          jsonb_build_object('answered_link', p_link_id, 'answer', p_state, 'ended', p_state, 'ended_at', now()), 'applied');
+          jsonb_build_object('answered_link', p_link_id, 'subject_kind', p_subject_kind, 'answer', p_state,
+                             'ended', p_state, 'ended_at', now()), 'applied');
 end;
 $fn$;
-revoke execute on function public.business_link_tells_asker(text, uuid, uuid, uuid, text) from public, anon, authenticated;
+revoke execute on function public.business_link_tells_asker(text, text, uuid, uuid, uuid, text) from public, anon, authenticated;
 
--- Writes the opposite link of one record as confirmed and answers its id; null when the one this link once made was
--- ended. A live link of the record to that business is used: a requested one is confirmed, a confirmed one is left.
+-- The links a business holds on its suppliers, or on its billing customers, in one shape.
+create or replace function public.business_links_of(p_kind text, p_mine uuid)
+returns table (link_id uuid, record_id uuid, target_id uuid, state text, request_id uuid, requested_at timestamptz,
+               decided_at timestamptz, revoked_at timestamptz, revoked_by uuid)
+language sql stable security definer set search_path = public as $fn$
+  select l.id, l.supplier_id, l.target_workspace_id, l.state, l.request_id, l.requested_at, l.decided_at, l.revoked_at, l.revoked_by
+    from public.party_links l where p_kind = 'supplier' and l.workspace_id = p_mine and l.subject_kind = 'supplier'
+  union all
+  select l.id, l.member_id, l.target_workspace_id, l.state, l.request_id, l.requested_at, l.decided_at, l.revoked_at, l.revoked_by
+    from public.billing_party_links l where p_kind = 'customer' and l.workspace_id = p_mine
+$fn$;
+revoke execute on function public.business_links_of(text, uuid) from public, anon, authenticated;
+
+-- Writes the opposite link of one record, or uses the one that waits. With p_confirm it stands at once and names who
+-- asked as the one who agreed; without it an admin of the asking business is asked, as for every link.
 create or replace function public.business_link_mirror_put(
-  p_kind text, p_mine uuid, p_other uuid, p_record uuid, p_me uuid, p_asked_by uuid, p_request uuid)
+  p_kind text, p_mine uuid, p_other uuid, p_record uuid, p_me uuid, p_asked_by uuid, p_request uuid, p_confirm boolean)
 returns uuid language plpgsql security definer set search_path = public as $fn$
 declare
   v_id uuid;
-  v_state text;
 begin
+  select o.link_id into v_id from public.business_links_of(p_kind, p_mine) o
+   where o.record_id = p_record and o.target_id = p_other and o.state = 'requested';
   if p_kind = 'supplier' then
-    select id, state into v_id, v_state from public.party_links
-     where supplier_id = p_record and target_workspace_id = p_other and state in ('requested', 'confirmed') for update;
-    if v_state = 'confirmed' then
-      return v_id;
-    end if;
-    if v_id is not null then
-      update public.party_links set state = 'confirmed', decided_at = now() where id = v_id;
-    else
+    if v_id is null then
       insert into public.party_links (workspace_id, subject_kind, supplier_id, target_workspace_id, state, request_id,
                                       requested_by, decided_at)
-      values (p_mine, 'supplier', p_record, p_other, 'confirmed', p_request, p_me, now())
-      on conflict (workspace_id, request_id) do nothing
+      values (p_mine, 'supplier', p_record, p_other, case when p_confirm then 'confirmed' else 'requested' end, p_request,
+              p_me, case when p_confirm then now() end)
       returning id into v_id;
+    elsif p_confirm then
+      update public.party_links set state = 'confirmed', decided_at = now() where id = v_id;
     end if;
-    if v_id is not null then
+    if p_confirm then
       insert into public.party_link_decisions (link_id, workspace_id, decided_by) values (v_id, p_other, p_asked_by)
       on conflict (link_id) do update set decided_by = excluded.decided_by;
     end if;
   else
-    select id, state into v_id, v_state from public.billing_party_links
-     where member_id = p_record and target_workspace_id = p_other and state in ('requested', 'confirmed') for update;
-    if v_state = 'confirmed' then
-      return v_id;
-    end if;
-    if v_id is not null then
-      update public.billing_party_links set state = 'confirmed', decided_at = now() where id = v_id;
-    else
+    if v_id is null then
       insert into public.billing_party_links (workspace_id, member_id, target_workspace_id, state, request_id,
                                               requested_by, decided_at)
-      values (p_mine, p_record, p_other, 'confirmed', p_request, p_me, now())
-      on conflict (workspace_id, request_id) do nothing
+      values (p_mine, p_record, p_other, case when p_confirm then 'confirmed' else 'requested' end, p_request,
+              p_me, case when p_confirm then now() end)
       returning id into v_id;
+    elsif p_confirm then
+      update public.billing_party_links set state = 'confirmed', decided_at = now() where id = v_id;
     end if;
-    if v_id is not null then
+    if p_confirm then
       insert into public.billing_party_link_decisions (link_id, workspace_id, decided_by) values (v_id, p_other, p_asked_by)
       on conflict (link_id) do update set decided_by = excluded.decided_by;
     end if;
@@ -141,21 +146,23 @@ begin
   return v_id;
 end;
 $fn$;
-revoke execute on function public.business_link_mirror_put(text, uuid, uuid, uuid, uuid, uuid, uuid) from public, anon, authenticated;
+revoke execute on function public.business_link_mirror_put(text, uuid, uuid, uuid, uuid, uuid, uuid, boolean) from public, anon, authenticated;
 
--- The opposite direction of a confirmed link, as the business that decided it (p_mine) asked for it: what was made or
--- linked, or why nothing was. p_kind is what the other business becomes here: a supplier or a customer. It never
--- refuses: the decision it belongs to stands.
+-- The opposite direction of a confirmed link, as the business that decided it (p_mine) wants it: what was made, linked or
+-- asked, or why nothing was. p_kind is what the other business becomes here: a supplier or a customer. It never refuses:
+-- the decision it belongs to stands. p_again: that decision was already taken before.
 create or replace function public.business_link_mirror(
-  p_kind text, p_link_id uuid, p_mine uuid, p_other uuid, p_me uuid, p_asked_by uuid, p_mirror text, p_again boolean)
+  p_kind text, p_link_id uuid, p_mine uuid, p_other uuid, p_me uuid, p_asked_by uuid, p_asked_at timestamptz,
+  p_mirror text, p_again boolean)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
   v_request uuid := md5('business-link-mirror:' || p_link_id)::uuid;
   v_card jsonb;
   v_record uuid;
+  v_state text;
   v_link uuid;
-  v_live text;
-  v_new boolean := p_mirror = 'new';
+  v_new boolean := false;
+  v_confirm boolean;
 begin
   if p_mirror = 'none' then
     return jsonb_build_object('state', 'none');
@@ -163,19 +170,18 @@ begin
   if not public.has_permission(p_mine, case p_kind when 'supplier' then 'managePurchases' else 'manageBillingCustomers' end) then
     return jsonb_build_object('state', 'not_made', 'reason', 'right');
   end if;
-  -- the two businesses may already be linked this way: the same decision again, and a new record, make no second one
+  -- whoever ends one of these links now waits, so what is read below stays true
   if p_kind = 'supplier' then
-    select supplier_id, state into v_record, v_live from public.party_links
-     where workspace_id = p_mine and target_workspace_id = p_other and subject_kind = 'supplier'
-       and state in ('requested', 'confirmed') order by state, requested_at, id limit 1;
+    perform 1 from public.party_links where workspace_id = p_mine and target_workspace_id = p_other for update;
   else
-    select member_id, state into v_record, v_live from public.billing_party_links
-     where workspace_id = p_mine and target_workspace_id = p_other
-       and state in ('requested', 'confirmed') order by state, requested_at, id limit 1;
+    perform 1 from public.billing_party_links where workspace_id = p_mine and target_workspace_id = p_other for update;
   end if;
-  if v_new and v_record is not null then
-    v_new := false;
-  elsif not v_new and not (p_again and v_live is not distinct from 'confirmed') then
+  -- the two businesses may already be linked this way: the same decision again, and a new record, make no second one
+  select o.record_id, o.state into v_record, v_state from public.business_links_of(p_kind, p_mine) o
+   where o.target_id = p_other and o.state in ('requested', 'confirmed') order by o.state, o.requested_at, o.link_id limit 1;
+  if p_mirror = 'new' then
+    v_new := v_record is null;
+  elsif not (p_again and v_state is not distinct from 'confirmed') then
     v_record := p_mirror::uuid;
     if (p_kind = 'supplier' and not exists (select 1 from public.suppliers s
                                              where s.id = v_record and s.workspace_id = p_mine))
@@ -184,9 +190,23 @@ begin
       return jsonb_build_object('state', 'not_made', 'reason', 'unknown_record');
     end if;
   end if;
-  if v_new and (exists (select 1 from public.party_links where workspace_id = p_mine and request_id = v_request)
-                or exists (select 1 from public.billing_party_links where workspace_id = p_mine and request_id = v_request)) then
+  select o.link_id into v_link from public.business_links_of(p_kind, p_mine) o
+   where o.record_id = v_record and o.target_id = p_other and o.state = 'confirmed';
+  if v_link is not null then
+    return jsonb_build_object('state', 'linked', 'link_id', v_link, 'record_id', v_record);
+  end if;
+  -- the agreement of the asking business counts while it was not taken back: it refused or ended such a link after it
+  -- asked (an end that names nobody of this business is the other one's). An opposite this link once made is not made twice.
+  if exists (select 1 from public.business_links_of(p_kind, p_mine) o
+              where o.target_id = p_other
+                and (o.state = 'refused' and o.decided_at > p_asked_at
+                     or o.state = 'revoked' and o.revoked_by is null and o.revoked_at > p_asked_at
+                     or o.request_id = v_request and o.state in ('refused', 'revoked'))) then
     return jsonb_build_object('state', 'not_made', 'reason', 'ended');
+  end if;
+  if exists (select 1 from public.business_links_of(p_kind, p_mine) o
+              where o.record_id = v_record and o.target_id <> p_other and o.state in ('requested', 'confirmed')) then
+    return jsonb_build_object('state', 'not_made', 'reason', 'linked_elsewhere');
   end if;
   if v_new then
     v_card := public.business_card_of(p_other);
@@ -196,35 +216,41 @@ begin
             and s.tax_identifier = public.supplier_tax_identifier(v_card ->> 'vat_id') ->> 'value') then
       return jsonb_build_object('state', 'not_made', 'reason', 'tax_id_taken');
     end if;
-    -- the record and its link together, or neither
-    begin
-      if p_kind = 'supplier' then
-        v_record := public.save_supplier(p_mine, null, v_card ->> 'legal_name', v_card ->> 'vat_id', 'vat',
-          v_card ->> 'street', v_card ->> 'postal_code', v_card ->> 'city', v_card ->> 'country_code', '', '');
-      else
-        v_record := public.billing_customer_create_v1(p_mine, jsonb_build_object(
-          'company', v_card ->> 'legal_name', 'street', v_card ->> 'street', 'postal_code', v_card ->> 'postal_code',
-          'city', v_card ->> 'city', 'country_code', v_card ->> 'country_code', 'vat_id', v_card ->> 'vat_id',
-          'legal_id', v_card ->> 'legal_id'));
-      end if;
-      v_link := public.business_link_mirror_put(p_kind, p_mine, p_other, v_record, p_me, p_asked_by, v_request);
-    exception when others then
-      -- a deadlock, a full disk or a stopped statement is no answer about the record
-      if left(sqlstate, 2) in ('40', '53', '55', '57', '58', 'XX') then
-        raise;
-      end if;
-      return jsonb_build_object('state', 'not_made', 'reason', case when sqlstate = 'DKN01' then 'right' else 'refused' end);
-    end;
-    return jsonb_build_object('state', 'made', 'link_id', v_link, 'record_id', v_record);
   end if;
-  v_link := public.business_link_mirror_put(p_kind, p_mine, p_other, v_record, p_me, p_asked_by, v_request);
-  if v_link is null then
-    return jsonb_build_object('state', 'not_made', 'reason', 'ended');
+  -- only an admin confirms a link: the person who asked agrees for the asking business when they are one now
+  v_confirm := exists (select 1 from public.members m
+                        where m.id = p_asked_by and m.workspace_id = p_other and m.status = 'active' and (m.is_admin or m.is_owner));
+  -- the record and its link together, or neither
+  begin
+    if v_new and p_kind = 'supplier' then
+      v_record := public.save_supplier(p_mine, null, v_card ->> 'legal_name', v_card ->> 'vat_id', 'vat',
+        v_card ->> 'street', v_card ->> 'postal_code', v_card ->> 'city', v_card ->> 'country_code', '', '');
+    elsif v_new then
+      v_record := public.billing_customer_create_v1(p_mine, jsonb_build_object(
+        'company', v_card ->> 'legal_name', 'street', v_card ->> 'street', 'postal_code', v_card ->> 'postal_code',
+        'city', v_card ->> 'city', 'country_code', v_card ->> 'country_code', 'vat_id', v_card ->> 'vat_id',
+        'legal_id', v_card ->> 'legal_id'));
+    end if;
+    v_link := public.business_link_mirror_put(p_kind, p_mine, p_other, v_record, p_me, p_asked_by, v_request, v_confirm);
+  exception when others then
+    -- a deadlock, a full disk or a stopped statement is no answer about the record
+    if left(sqlstate, 2) in ('40', '53', '55', '57', '58', 'XX') then
+      raise;
+    end if;
+    return jsonb_build_object('state', 'not_made', 'reason', case when sqlstate = 'DKN01' then 'right' else 'refused' end);
+  end;
+  -- made after the decision was told: the asking business hears of this link too
+  if p_again and v_confirm then
+    perform public.business_link_tells_asker(
+      case p_kind when 'supplier' then 'party_link_requested' else 'billing_party_link_requested' end,
+      'opposite', v_link, p_other, p_asked_by, 'confirmed');
   end if;
-  return jsonb_build_object('state', 'linked', 'link_id', v_link, 'record_id', v_record);
+  return jsonb_build_object('state', case when not v_confirm then 'asked' when v_new then 'made' else 'linked' end,
+                            'link_id', v_link, 'record_id', v_record);
 end;
 $fn$;
-revoke execute on function public.business_link_mirror(text, uuid, uuid, uuid, uuid, uuid, text, boolean) from public, anon, authenticated;
+revoke execute on function public.business_link_mirror(text, uuid, uuid, uuid, uuid, uuid, timestamptz, text, boolean)
+  from public, anon, authenticated;
 
 -- What a decision may ask of the opposite direction: nothing, a new record, or the id of one; a refusal asks nothing.
 create or replace function public.business_link_mirror_asked(p_accept boolean, p_mirror text)
@@ -294,10 +320,10 @@ begin
     insert into public.billing_party_link_decisions (link_id, workspace_id, decided_by)
     values (l.id, l.target_workspace_id, v_me)
     on conflict (link_id) do update set decided_by = excluded.decided_by;
-    perform public.business_link_tells_asker('billing_party_link_requested', l.id, l.workspace_id, l.requested_by, l.state);
+    perform public.business_link_tells_asker('billing_party_link_requested', 'customer', l.id, l.workspace_id, l.requested_by, l.state);
   end if;
   return public.billing_party_link_answer(l, v_again) || jsonb_build_object('mirror', public.business_link_mirror(
-    'supplier', l.id, l.target_workspace_id, l.workspace_id, v_me, l.requested_by, v_mirror, v_again));
+    'supplier', l.id, l.target_workspace_id, l.workspace_id, v_me, l.requested_by, l.requested_at, v_mirror, v_again));
 end;
 $fn$;
 revoke execute on function public.decide_billing_party_link_v1(uuid, boolean, text) from public, anon;
@@ -349,35 +375,40 @@ begin
     insert into public.party_link_decisions (link_id, workspace_id, decided_by)
     values (l.id, l.target_workspace_id, v_me)
     on conflict (link_id) do update set decided_by = excluded.decided_by;
-    perform public.business_link_tells_asker('party_link_requested', l.id, l.workspace_id, l.requested_by, l.state);
+    perform public.business_link_tells_asker('party_link_requested', l.subject_kind, l.id, l.workspace_id, l.requested_by, l.state);
   end if;
   return public.party_link_answer(l, v_again) || jsonb_build_object('mirror', public.business_link_mirror(
-    'customer', l.id, l.target_workspace_id, l.workspace_id, v_me, l.requested_by, v_mirror, v_again));
+    'customer', l.id, l.target_workspace_id, l.workspace_id, v_me, l.requested_by, l.requested_at, v_mirror, v_again));
 end;
 $fn$;
 revoke execute on function public.decide_party_link_v1(uuid, boolean, text) from public, anon;
 grant execute on function public.decide_party_link_v1(uuid, boolean, text) to authenticated;
 
--- The record of this business that carries the asking business's tax number: a supplier or a billing customer, for whoever
--- manages those; null when there is none. It says which record, never the number.
+-- The record of this business that carries the same tax number as the asking business: a supplier or a billing customer,
+-- for whoever manages those; null when there is none, or when that record is already linked to another business. The tax
+-- number is only what the other side says of itself, and nobody has checked it: so the record's name and the name the
+-- asking business states are given side by side, for a person to compare. The number itself is not given.
 create or replace function public.business_link_match(p_kind text, p_mine uuid, p_other uuid)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 declare
-  v_tax text := public.supplier_tax_identifier(public.business_card_of(p_other) ->> 'vat_id') ->> 'value';
+  v_card jsonb := public.business_card_of(p_other);
+  v_tax text := public.supplier_tax_identifier(v_card ->> 'vat_id') ->> 'value';
 begin
-  if coalesce(v_tax, '') = '' then
+  if coalesce(v_tax, '') = '' or not public.has_permission(p_mine,
+       case p_kind when 'supplier' then 'managePurchases' else 'manageBillingCustomers' end) then
     return null;
   end if;
-  if p_kind = 'supplier' and public.has_permission(p_mine, 'managePurchases') then
-    return (select jsonb_build_object('id', s.id, 'name', s.name) from public.suppliers s
-             where s.workspace_id = p_mine and s.tax_identifier = v_tax order by s.tax_id_kind, s.id limit 1);
-  elsif p_kind = 'customer' and public.has_permission(p_mine, 'manageBillingCustomers') then
-    return (select jsonb_build_object('id', b.member_id, 'name', public.billing_party_display_name(b.member_id))
-              from public.billing_parties b
-             where b.workspace_id = p_mine and b.archived_at is null and b.vat_id <> ''
-               and public.supplier_tax_identifier(b.vat_id) ->> 'value' = v_tax order by b.member_id limit 1);
-  end if;
-  return null;
+  return (
+    select jsonb_build_object('id', r.id, 'name', r.name, 'business', v_card ->> 'legal_name')
+      from (select s.id, s.name from public.suppliers s
+             where p_kind = 'supplier' and s.workspace_id = p_mine and s.tax_identifier = v_tax
+            union all
+            select b.member_id, public.billing_party_display_name(b.member_id) from public.billing_parties b
+             where p_kind = 'customer' and b.workspace_id = p_mine and b.archived_at is null and b.vat_id <> ''
+               and public.supplier_tax_identifier(b.vat_id) ->> 'value' = v_tax) r
+     where not exists (select 1 from public.business_links_of(p_kind, p_mine) o
+                        where o.record_id = r.id and o.target_id <> p_other and o.state in ('requested', 'confirmed'))
+     order by r.id limit 1);
 end;
 $fn$;
 revoke execute on function public.business_link_match(text, uuid, uuid) from public, anon, authenticated;

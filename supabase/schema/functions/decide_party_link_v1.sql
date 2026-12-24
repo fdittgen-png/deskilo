@@ -47,9 +47,9 @@ begin
     insert into public.party_link_decisions (link_id, workspace_id, decided_by)
     values (l.id, l.target_workspace_id, v_me)
     on conflict (link_id) do update set decided_by = excluded.decided_by;
-    perform public.business_link_tells_asker('party_link_requested', l.id, l.workspace_id, l.requested_by, l.state);
+    perform public.business_link_tells_asker('party_link_requested', l.subject_kind, l.id, l.workspace_id, l.requested_by, l.state);
   end if;
   return public.party_link_answer(l, v_again) || jsonb_build_object('mirror', public.business_link_mirror(
-    'customer', l.id, l.target_workspace_id, l.workspace_id, v_me, l.requested_by, v_mirror, v_again));
+    'customer', l.id, l.target_workspace_id, l.workspace_id, v_me, l.requested_by, l.requested_at, v_mirror, v_again));
 end;
 $function$

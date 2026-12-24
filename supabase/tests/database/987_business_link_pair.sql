@@ -5,7 +5,7 @@
 -- to the person who agreed to it, and to the customer what it rents: place, times and charge. An ended link gives none of
 -- them, and a third business reads nothing. The business that asked is told the answer once. Rolled back.
 begin;
-select plan(69);
+select plan(85);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -68,15 +68,15 @@ create or replace function pg_temp.answers(p_link text) returns jsonb language s
 $f$;
 grant execute on all functions in schema pg_temp to authenticated;
 
--- the asking business (101: owner 1, a coworker 4 for its billing customers), the business asked (102: owner 2, an admin 3
+-- the asking business (101: owner 1, an admin 6, a coworker 4 for its billing customers), the business asked (102: owner 2, an admin 3
 -- with no right on suppliers or customers), a third one (103: owner 5)
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'pair-' || n || '@deskilo.test', '',
-       now(), now(), now() from generate_series(1, 5) n;
+       now(), now(), now() from generate_series(1, 6) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, street, postal_code, city,
                                vat_regime, vat_id, legal_id, role_permissions, feature_flags) values
   (pg_temp.u(101), 'Coworkonti', 'DE', 'EUR', 'Europe/Berlin', pg_temp.u(1), 'Hauptstr. 1', '10115', 'Berlin',
-   'vat_registered', 'DE123456789', 'HRB 1', '{"member": ["manageBillingCustomers"]}',
+   'vat_registered', 'DE123456789', 'HRB 1', '{"admin": ["manageBillingCustomers"], "member": ["manageBillingCustomers"]}',
    '{"invoicing": true, "billingCustomers": true, "supplyExpenses": true, "purchases": true, "placeBooking": true, "spaceRental": true}'),
   (pg_temp.u(102), 'Atelier Plume', 'DE', 'EUR', 'Europe/Berlin', pg_temp.u(2), 'Marktstr. 2', '20095', 'Hamburg',
    'not_subject', 'DE987654321', 'HRB 2', '{"admin": ["viewFinances"], "member": []}',
@@ -88,6 +88,7 @@ insert into public.vat_rates (workspace_id, label, percent, is_default) values (
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
   (pg_temp.u(204), pg_temp.u(101), pg_temp.u(4), false, false, 'active', '2026-01-01'),
+  (pg_temp.u(206), pg_temp.u(101), pg_temp.u(6), false, true, 'active', '2026-01-01'),
   (pg_temp.u(202), pg_temp.u(102), pg_temp.u(2), true, true, 'active', '2026-01-01'),
   (pg_temp.u(203), pg_temp.u(102), pg_temp.u(3), false, true, 'active', '2026-01-01'),
   (pg_temp.u(205), pg_temp.u(103), pg_temp.u(5), true, true, 'active', '2026-01-01');
@@ -101,7 +102,7 @@ insert into public.suppliers (id, workspace_id, supplier_number, name) values
 insert into public.session_practitioners (id, workspace_id, display_name) values (pg_temp.u(451), pg_temp.u(101), 'Inès');
 
 -- ── one code, one decision, both directions ──
-select set_config('t.l1', pg_temp.ask_customer(4, 301, pg_temp.code(2, 102, 901), 801), false);
+select set_config('t.l1', pg_temp.ask_customer(6, 301, pg_temp.code(2, 102, 901), 801), false);
 select ok(not (pg_temp.j(pg_temp.as_user(2, format('select public.billing_party_links_asked_v1(%L)::text', pg_temp.u(102)))) -> 0 ? 'match'),
   'no supplier carries the asking business''s tax number: no record is proposed');
 select is(pg_temp.card(1, current_setting('t.l1')), 'ERR DKU04', 'a link only asked for shows no card');
@@ -113,17 +114,17 @@ select is(pg_temp.keys(pg_temp.j(current_setting('t.a1')) -> 'mirror'), 'link_id
 select set_config('t.m1', pg_temp.j(current_setting('t.a1')) #>> '{mirror,link_id}', false);
 select is((select concat_ws('|', l.workspace_id, l.target_workspace_id, l.subject_kind, l.state, l.requested_by, d.workspace_id, d.decided_by)
              from public.party_links l join public.party_link_decisions d on d.link_id = l.id where l.id = current_setting('t.m1')::uuid),
-  concat_ws('|', pg_temp.u(102), pg_temp.u(101), 'supplier', 'confirmed', pg_temp.u(202), pg_temp.u(101), pg_temp.u(204)),
+  concat_ws('|', pg_temp.u(102), pg_temp.u(101), 'supplier', 'confirmed', pg_temp.u(202), pg_temp.u(101), pg_temp.u(206)),
   'the opposite link is confirmed: asked by who decided, decided by who asked');
 select is((select concat_ws('|', name, street, postal_code, city, country_code, tax_identifier) from public.suppliers
             where workspace_id = pg_temp.u(102)), 'Coworkonti|Hauptstr. 1|10115|Berlin|DE|DE123456789',
   'the supplier is written from what the asking business states');
 select is((select count(*)::int from public.events where workspace_id = pg_temp.u(101) and type = 'party_link_requested'), 0,
   'the opposite link asks nothing of the asking business');
-select is(pg_temp.answers(current_setting('t.l1')), jsonb_build_array(jsonb_build_object('ws', pg_temp.u(101), 'to', pg_temp.u(204),
+select is(pg_temp.answers(current_setting('t.l1')), jsonb_build_array(jsonb_build_object('ws', pg_temp.u(101), 'to', pg_temp.u(206),
   'answer', 'confirmed', 'ended', 'confirmed', 'type', 'billing_party_link_requested')), 'who asked is told the answer, already ended');
-select is(pg_temp.as_user(4, format('select count(*)::text from public.events where payload ->> %L = %L', 'answered_link', current_setting('t.l1'))),
-  '1', 'and reads it without managing the members');
+select is(pg_temp.as_user(6, format('select count(*)::text from public.events where payload ->> %L = %L', 'answered_link', current_setting('t.l1'))),
+  '1', 'and reads it');
 select set_config('t.a2', pg_temp.decide_customer(2, current_setting('t.l1'), true, 'new'), false);
 select is(pg_temp.j(current_setting('t.a2')) -> 'mirror', jsonb_build_object('state', 'linked', 'link_id', current_setting('t.m1'),
   'record_id', pg_temp.j(current_setting('t.a1')) #>> '{mirror,record_id}'), 'the same decision again answers what stands');
@@ -163,10 +164,10 @@ select is((select jsonb_build_array(i.parties #> '{seller,name}', i.parties #> '
      from pg_temp.j(pg_temp.card(2, current_setting('t.m1'))) c), 'and its seller is the card, word for word');
 
 -- ── a message to the person who agreed ──
-select set_config('t.conv', pg_temp.write_to(4, current_setting('t.l1')), false);
+select set_config('t.conv', pg_temp.write_to(6, current_setting('t.l1')), false);
 select is((select request_state || '|' || (requested_by is null) from public.account_conversations where id::text = current_setting('t.conv')),
   'accepted|true', 'the first message to who confirmed is accepted and no request');
-select ok((select pg_temp.u(2) in (user_a, user_b) and pg_temp.u(4) in (user_a, user_b) from public.account_conversations
+select ok((select pg_temp.u(2) in (user_a, user_b) and pg_temp.u(6) in (user_a, user_b) from public.account_conversations
             where id::text = current_setting('t.conv')), 'it is between the one who asked and the one who confirmed');
 select is(pg_temp.write_to(2, current_setting('t.m1')), current_setting('t.conv'), 'and the answer over the opposite link is the same conversation');
 select is(pg_temp.write_to(5, current_setting('t.l1')), 'ERR DKU04', 'a third business writes to nobody');
@@ -180,9 +181,9 @@ select is(pg_temp.write_to(1, current_setting('t.l1')), 'ERR P0001 recipient una
 select pg_temp.as_user(2, format('select public.set_visibility(%L, %L)::text', 'reachability', 'my_spaces'));
 select pg_temp.as_user(2, format('select public.block_account(%L)::text', pg_temp.u(1)));
 select is(pg_temp.write_to(1, current_setting('t.l1')), 'ERR P0001 recipient unavailable', 'nor who blocked the sender');
-update public.members set status = 'paused' where id = pg_temp.u(204);
+update public.members set status = 'paused' where id = pg_temp.u(206);
 select is(pg_temp.write_to(2, current_setting('t.m1')), 'ERR P0001 recipient unavailable', 'nor who is no longer active there');
-update public.members set status = 'active' where id = pg_temp.u(204);
+update public.members set status = 'active' where id = pg_temp.u(206);
 
 -- ── what the linked customer rents ──
 insert into public.levels (id, workspace_id, name) values (pg_temp.u(501), pg_temp.u(101), 'Rez');
@@ -256,6 +257,77 @@ select set_config('t.l4', pg_temp.ask_customer(1, 303, pg_temp.code(2, 102, 905)
 select is(pg_temp.j(pg_temp.decide_customer(2, current_setting('t.l4'), true, 'new')) #>> '{mirror,link_id}', current_setting('t.wait'),
   'the opposite request that waits is the one confirmed');
 select is((select payload ->> 'ended' from public.events where payload ->> 'link' = current_setting('t.wait')), 'confirmed', 'and its notice ends');
+
+-- ── the agreement of the asking business: taken back, or not an admin's ──
+create or replace function pg_temp.supplier() returns text language sql as $f$
+  select id::text from public.suppliers where workspace_id = pg_temp.u(102)
+$f$;
+create or replace function pg_temp.end_supplier_links() returns void language sql as $f$
+  select pg_temp.as_user(2, format('select public.revoke_party_link_v1(%L)::text', id)) from public.party_links
+   where workspace_id = pg_temp.u(102) and state in ('requested', 'confirmed')
+$f$;
+-- business 102 asks the business of a code to be its supplier: the link's id
+create or replace function pg_temp.ask_back(p_code text, p_req int) returns text language sql as $f$
+  select pg_temp.j(pg_temp.as_user(2, format('select public.request_party_link_v1(%L, %L, %L, %L, %L)::text', pg_temp.u(102), 'supplier',
+    pg_temp.supplier(), p_code, pg_temp.u(p_req)))) ->> 'link_id'
+$f$;
+create or replace function pg_temp.match(p_link text) returns jsonb language sql as $f$
+  select e -> 'match' from jsonb_array_elements(pg_temp.j(pg_temp.as_user(2, format('select public.billing_party_links_asked_v1(%L)::text',
+    pg_temp.u(102))))) e where e ->> 'link_id' = p_link
+$f$;
+select pg_temp.end_supplier_links();
+select set_config('t.l7', pg_temp.ask_customer(1, 305, pg_temp.code(2, 102, 911), 811), false);
+select set_config('t.back', pg_temp.ask_back(pg_temp.code(1, 101, 912), 812), false);
+select pg_temp.decide_party(1, current_setting('t.back'), false, 'none');
+update public.party_links set decided_at = now() + interval '1 hour' where id = current_setting('t.back')::uuid;
+select is(pg_temp.j(pg_temp.decide_customer(2, current_setting('t.l7'), true, pg_temp.supplier())) -> 'mirror',
+  '{"state": "not_made", "reason": "ended"}'::jsonb, 'a refusal by the asking business after it asked: the opposite link is not made');
+select is((select count(*)::int from public.party_links where workspace_id = pg_temp.u(102) and state in ('requested', 'confirmed')), 0,
+  'and none stands');
+update public.party_links set decided_at = now() - interval '1 hour' where id = current_setting('t.back')::uuid;
+select set_config('t.a7', pg_temp.decide_customer(2, current_setting('t.l7'), true, pg_temp.supplier()), false);
+select is(pg_temp.j(current_setting('t.a7')) #>> '{mirror,state}', 'linked', 'a refusal from before it asked does not count');
+select is(pg_temp.answers(pg_temp.j(current_setting('t.a7')) #>> '{mirror,link_id}') -> 0 ->> 'ws', pg_temp.u(101)::text,
+  'an opposite link made later is told to the asking business');
+select pg_temp.decide_customer(2, current_setting('t.l7'), true, pg_temp.supplier());
+select is(jsonb_array_length(pg_temp.answers(pg_temp.j(current_setting('t.a7')) #>> '{mirror,link_id}')), 1, 'once');
+select pg_temp.as_user(1, format('select public.revoke_party_link_v1(%L)::text', pg_temp.j(current_setting('t.a7')) #>> '{mirror,link_id}'));
+update public.party_links set revoked_at = now() + interval '1 hour' where id::text = pg_temp.j(current_setting('t.a7')) #>> '{mirror,link_id}';
+select set_config('t.l8', pg_temp.ask_customer(4, 306, pg_temp.code(2, 102, 913), 813), false);
+select is(pg_temp.j(pg_temp.decide_customer(2, current_setting('t.l8'), true, pg_temp.supplier())) #>> '{mirror,reason}', 'ended',
+  'an end by the asking business after it asked counts the same');
+update public.party_links set revoked_at = now() - interval '1 hour' where id::text = pg_temp.j(current_setting('t.a7')) #>> '{mirror,link_id}';
+select set_config('t.a8', pg_temp.decide_customer(2, current_setting('t.l8'), true, pg_temp.supplier()), false);
+select is(pg_temp.j(current_setting('t.a8')) #>> '{mirror,state}', 'asked', 'who asked is no admin: the opposite link is asked');
+select is((select state from public.party_links where id::text = pg_temp.j(current_setting('t.a8')) #>> '{mirror,link_id}'), 'requested',
+  'it waits for a decision');
+select is((select count(*)::int from public.events where workspace_id = pg_temp.u(101) and type = 'party_link_requested'
+             and payload ->> 'link' = pg_temp.j(current_setting('t.a8')) #>> '{mirror,link_id}' and not (payload ? 'ended')), 1,
+  'and the asking business gets the notice that asks');
+select is(pg_temp.as_user(4, format('select count(*)::text from public.events where payload ->> %L = %L', 'answered_link', current_setting('t.l8'))),
+  '1', 'who asked reads the answer without managing the members');
+select is(pg_temp.j(pg_temp.decide_party(1, pg_temp.j(current_setting('t.a8')) #>> '{mirror,link_id}', true, 'none')) ->> 'state', 'confirmed',
+  'an admin of the asking business confirms it');
+select pg_temp.end_supplier_links();
+select set_config('t.l9', pg_temp.ask_customer(4, 304, pg_temp.code(2, 102, 914), 814), false);
+select ok(pg_temp.j(pg_temp.decide_customer(2, current_setting('t.l9'), true, 'none')) ->> 'state' = 'confirmed', 'a link of the coworker is confirmed alone');
+update public.members set is_admin = true where id = pg_temp.u(204);
+select is(pg_temp.j(pg_temp.decide_customer(2, current_setting('t.l9'), true, pg_temp.supplier())) #>> '{mirror,state}', 'linked',
+  'once who asked is an admin, the opposite link stands at once');
+update public.members set is_admin = false where id = pg_temp.u(204);
+
+-- ── a record that is linked to another business ──
+select pg_temp.end_supplier_links();
+update public.suppliers set name = 'Old name' where workspace_id = pg_temp.u(102);
+select pg_temp.as_user(1, format('select public.revoke_billing_party_link_v1(%L)::text', current_setting('t.l9')));
+select set_config('t.l10', pg_temp.ask_customer(1, 304, pg_temp.code(2, 102, 915), 815), false);
+select is(pg_temp.match(current_setting('t.l10')), jsonb_build_object('id', pg_temp.supplier(), 'name', 'Old name', 'business', 'Coworkonti'),
+  'a record that fits is given with its own name and the one the asking business states');
+select pg_temp.ask_back(pg_temp.code(5, 103, 916), 816);
+select ok(pg_temp.match(current_setting('t.l10')) is null, 'a record linked to another business is not proposed');
+select is(pg_temp.j(pg_temp.decide_customer(2, current_setting('t.l10'), true, pg_temp.supplier())) -> 'mirror',
+  '{"state": "not_made", "reason": "linked_elsewhere"}'::jsonb, 'and not taken');
+select pg_temp.as_user(1, format('select public.revoke_billing_party_link_v1(%L)::text', current_setting('t.l10')));
 
 -- ── refused, a teacher, an older app ──
 select set_config('t.l5', pg_temp.ask_customer(1, 304, pg_temp.code(2, 102, 906), 806), false);

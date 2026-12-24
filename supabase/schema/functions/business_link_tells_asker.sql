@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.business_link_tells_asker(p_type text, p_link_id uuid, p_workspace_id uuid, p_asked_by uuid, p_state text)
+CREATE OR REPLACE FUNCTION public.business_link_tells_asker(p_type text, p_subject_kind text, p_link_id uuid, p_workspace_id uuid, p_asked_by uuid, p_state text)
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -17,6 +17,7 @@ begin
   end if;
   insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
   values (p_workspace_id, p_type, 'created', v_to, v_to,
-          jsonb_build_object('answered_link', p_link_id, 'answer', p_state, 'ended', p_state, 'ended_at', now()), 'applied');
+          jsonb_build_object('answered_link', p_link_id, 'subject_kind', p_subject_kind, 'answer', p_state,
+                             'ended', p_state, 'ended_at', now()), 'applied');
 end;
 $function$
