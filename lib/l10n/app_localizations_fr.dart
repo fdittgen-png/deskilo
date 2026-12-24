@@ -43343,6 +43343,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportBadgesTitle => 'Badges des membres';
 
   @override
+  String get reportBusinessDesignNotPrinted =>
+      'La mise en page propre à l\'entreprise n\'a pas pu être imprimée ; une autre a été utilisée.';
+
+  @override
   String get reportCoaAccounts => 'Comptes suggérés';
 
   @override
@@ -44246,6 +44250,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportMarkupTable => 'Une ligne de tableau, une cellule par |';
+
+  @override
+  String get reportOpenEditor => 'Ouvrir l\'éditeur de rapports';
+
+  @override
+  String get reportOwnDesignNotPrinted =>
+      'Votre propre mise en page n\'a pas pu être imprimée ; une autre a été utilisée.';
 
   @override
   String get reportPaymentsPeriodTotal => 'Paiements de la période';

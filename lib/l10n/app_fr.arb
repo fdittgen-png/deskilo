@@ -23411,6 +23411,7 @@
   "@reportBadgesTitle": {
     "description": "#671 - report document text (reportBadgesTitle)"
   },
+  "reportBusinessDesignNotPrinted": "La mise en page propre à l'entreprise n'a pas pu être imprimée ; une autre a été utilisée.",
   "reportCoaAccounts": "Comptes suggérés",
   "@reportCoaAccounts": {
     "description": "#671 - report document text (reportCoaAccounts)"
@@ -24291,6 +24292,8 @@
   "@reportMarkupTable": {
     "description": "#966 report guide: reportMarkupTable"
   },
+  "reportOpenEditor": "Ouvrir l'éditeur de rapports",
+  "reportOwnDesignNotPrinted": "Votre propre mise en page n'a pas pu être imprimée ; une autre a été utilisée.",
   "reportPaymentsPeriodTotal": "Paiements de la période",
   "@reportPaymentsPeriodTotal": {
     "description": "#955/#956 audit follow-ups: reportPaymentsPeriodTotal"

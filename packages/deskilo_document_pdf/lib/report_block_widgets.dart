@@ -82,31 +82,7 @@ pw.Widget _reportBlockWidget(
       ReportSpacer() => pw.SizedBox(height: reportSpacerSize),
       ReportTableRow(:final cells, :final bold) => pw.Padding(
           padding: const pw.EdgeInsets.symmetric(vertical: 3),
-          child: pw.Row(
-            crossAxisAlignment: pw.CrossAxisAlignment.start,
-            children: [
-              for (var i = 0; i < cells.length; i++)
-                if (i == 0) pw.Expanded(
-                        child: PdfText(cells[i],
-                            style: pw.TextStyle(
-                                fontSize: reportBodySize,
-                                color: reportInk,
-                                fontWeight: bold
-                                    ? pw.FontWeight.bold
-                                    : pw.FontWeight.normal)),
-                      ) else pw.Padding(
-                        padding: const pw.EdgeInsets.only(left: 12),
-                        child: PdfText(cells[i],
-                            textAlign: pw.TextAlign.right,
-                            style: pw.TextStyle(
-                                fontSize: reportBodySize,
-                                color: reportInk,
-                                fontWeight: bold
-                                    ? pw.FontWeight.bold
-                                    : pw.FontWeight.normal)),
-                      ),
-            ],
-          ),
+          child: _tableRow(cells, bold: bold),
         ),
       // #482 — side-by-side columns: equal widths, top-aligned; an
       // empty first column pushes the second to the right.
@@ -137,3 +113,37 @@ pw.Widget _reportBlockWidget(
                 ),
               ),
     };
+
+/// How much of a row's width the cells after the first take together at most; the rest is the first cell's.
+const double _laterCellsShare = 0.7;
+
+/// The [cells] of one row of a band: the first takes the room the others leave, the others stand at the right, as wide as
+/// their words up to an equal part of [_laterCellsShare], and break their lines beyond it.
+pw.Widget _tableRow(List<String> cells, {required bool bold}) {
+  final style = pw.TextStyle(
+      fontSize: reportBodySize,
+      color: reportInk,
+      fontWeight: bold ? pw.FontWeight.bold : pw.FontWeight.normal);
+  return pw.LayoutBuilder(
+    builder: (context, constraints) {
+      // a row gives such a cell all the width it asks for, so the paper's edge has to be told here
+      final widest = constraints!.maxWidth * _laterCellsShare / math.max(1, cells.length - 1);
+      return pw.Row(
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        children: [
+          for (final (i, cell) in cells.indexed)
+            if (i == 0)
+              pw.Expanded(child: PdfText(cell, style: style))
+            else
+              pw.ConstrainedBox(
+                constraints: pw.BoxConstraints(maxWidth: widest),
+                child: pw.Padding(
+                  padding: const pw.EdgeInsets.only(left: 12),
+                  child: PdfText(cell, textAlign: pw.TextAlign.right, style: style),
+                ),
+              ),
+        ],
+      );
+    },
+  );
+}

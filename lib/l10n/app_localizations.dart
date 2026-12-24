@@ -66533,6 +66533,12 @@ abstract class AppLocalizations {
   /// **'Member badges'**
   String get reportBadgesTitle;
 
+  /// The same notice to someone who may not design: a fact about the business, without a button.
+  ///
+  /// In en, this message translates to:
+  /// **'The business\'s own design could not be printed; another one was used.'**
+  String get reportBusinessDesignNotPrinted;
+
   /// #671 - report document text (reportCoaAccounts)
   ///
   /// In en, this message translates to:
@@ -68086,6 +68092,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A table row, one cell per |'**
   String get reportMarkupTable;
+
+  /// Button of the notice reportOwnDesignNotPrinted: opens the page where reports are designed (reportEditorTitle).
+  ///
+  /// In en, this message translates to:
+  /// **'Open the report editor'**
+  String get reportOpenEditor;
+
+  /// Notice after a document was made, to someone who may design: the business's own report design was refused and another design printed in its place.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own design could not be printed; another one was used.'**
+  String get reportOwnDesignNotPrinted;
 
   /// #955/#956 audit follow-ups: reportPaymentsPeriodTotal
   ///

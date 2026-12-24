@@ -11056,7 +11056,7 @@ A document is a page made of **bands**. The *header* carries your letterhead and
 | Image library | A logo, a stamp or a signature reused across designs | You have a logo |
 | Design exchange | A design written to a file and read back | A person or a tool outside the app edits it |
 
-Two facts keep you from surprises. The letter standard prints a recipient in the window on the right for a French space and on the left for a German one, unless you override it. And a design that fails to render never blocks a document: the built-in layout takes over.
+Two facts keep you from surprises. The letter standard prints a recipient in the window on the right for a French space and on the left for a German one, unless you override it. And a design that fails to render never blocks a document: the built-in layout takes over. The app says so when it was your own design, and the trace on the [Developer](app:/developer) screen gives the reason with its place in the design.
 
 > **Careful** The wording in a design is not legal advice. Appearance and translation alone do not establish legal compliance or satisfy an electronic-invoicing obligation. What an invoice must say is decided under [Your legal identity](help:user.money.legal.identity), and confirmed by your accountant.
 

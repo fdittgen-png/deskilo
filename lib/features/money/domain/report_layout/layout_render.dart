@@ -77,6 +77,7 @@ Future<Uint8List> buildLayoutPdf({
   String watermark = '',
   String signatureLabel = '',
   String signature = '',
+  bool numberFirstPage = false,
   List<pw.Widget> leadingBody = const [],
   List<pw.Widget> additionalBody = const [],
   // the file the pages go into, when it is more than a title and pages
@@ -96,6 +97,7 @@ Future<Uint8List> buildLayoutPdf({
   watermark: watermark,
   signatureLabel: signatureLabel,
   signature: signature,
+  numberFirstPage: numberFirstPage,
   leadingBody: leadingBody,
   additionalBody: additionalBody,
   newDocument: newDocument,

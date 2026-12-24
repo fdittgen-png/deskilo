@@ -118,7 +118,7 @@ enum ReportPlaceholder {
   statusRepartitioned('status_repartitioned', ReportFieldGroup.status),
   statusCredits('status_credits', ReportFieldGroup.status),
   statusNet('status_net', ReportFieldGroup.status),
-  statusMembers('status_members', ReportFieldGroup.loops),
+  statusMembers('status_members', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list),
   declarationStatus('declaration_status', ReportFieldGroup.vat),
   declarationNote('declaration_note', ReportFieldGroup.vat),
   declarationInvoiceCount('declaration_invoice_count', ReportFieldGroup.vat),

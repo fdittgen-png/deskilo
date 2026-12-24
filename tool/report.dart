@@ -2,8 +2,8 @@
 //
 // #875 — THE LOCAL REPORT RUNNER.
 //
-//   dart run tool/report.dart render  layout.xml [--data d.json] [--out out.pdf] [--images dir]
-//   dart run tool/report.dart check   layout.xml [--data d.json] [--out out.pdf] [--images dir]
+//   dart run tool/report.dart render  layout.xml [--kind invoice] [--data d.json] [--out out.pdf] [--images dir]
+//   dart run tool/report.dart check   layout.xml [--kind invoice] [--data d.json] [--out out.pdf] [--images dir]
 //   dart run tool/report.dart sample  [--kind invoice] [--out d.json]
 //   dart run tool/report.dart describe
 //
@@ -20,6 +20,7 @@ import 'dart:typed_data';
 import 'package:deskilo/features/money/domain/address_window.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/report_conformance.dart';
+import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/domain/report_layout/layout_render.dart';
 import 'package:deskilo/features/money/domain/report_layout/pdf_geometry.dart';
 import 'package:deskilo/features/money/domain/report_letter_layouts.dart';
@@ -55,11 +56,12 @@ int _usage() {
   stdout.writeln('''
 usage: dart run tool/report.dart <command> [options]
 
-  render   <layout.xml> [--data d.json] [--out out.pdf] [--fonts dir] [--images dir]
-  check    <layout.xml> [--data d.json] [--out out.pdf] [--fonts dir] [--images dir]
+  render   <layout.xml> [--kind invoice] [--data d.json] [--out out.pdf] [--fonts dir] [--images dir]
+  check    <layout.xml> [--kind invoice] [--data d.json] [--out out.pdf] [--fonts dir] [--images dir]
            renders, then measures every zone in mm against the spec;
            exit 0 = CONFORMS, 1 = issues, 2 = the layout could not be read;
            --images: every .png/.jpg in dir, by its name without the extension
+           --kind: whose sample data and page numbers; a general ledger numbers its first page, an invoice does not
   sample   [--kind invoice] [--out d.json]     the data a design renders against
   describe                                     units, elements, attributes, placeholders
   default  --kind invoice|proforma|statement|agreement|payments|usage|r1…   the letter standard's default layout (#874)
@@ -70,12 +72,19 @@ usage: dart run tool/report.dart <command> [options]
 
 // ─── render / check ──────────────────────────────────────────────────
 
+/// Prints the layout [args] names, on its own paper and numbered as its kind asks for; with [check] it is measured too.
 Future<int> _render(_Args args, {required bool check}) async {
   final path = args.positional.firstOrNull;
   if (path == null) return _usage();
   final xml = File(path).readAsStringSync();
+  final kindId = args.option('kind') ?? 'invoice';
+  final kind = reportKindById(kindId, reminderLevels: kMaxReminderLevels);
+  if (kind == null) {
+    stderr.writeln('no report kind "$kindId"');
+    return 64;
+  }
   final data = args.option('data') == null
-      ? _sampleData('invoice')
+      ? _sampleData(kindId)
       : (jsonDecode(File(args.option('data')!).readAsStringSync()) as Map)
           .cast<String, Object?>();
   final fonts = args.option('fonts') ?? 'assets/fonts';
@@ -88,6 +97,7 @@ Future<int> _render(_Args args, {required bool check}) async {
     data: data,
     documentTitle: '${data['workspace'] ?? ''} ${data['number'] ?? ''}'.trim(),
     pageLabel: 'Page',
+    numberFirstPage: kind.numbersFirstPage,
     baseFont: font('Roboto-Regular.ttf'),
     boldFont: font('Roboto-Bold.ttf'),
     images: _images(args.option('images')),
