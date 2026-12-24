@@ -4,11 +4,11 @@
 -- opens nothing else; it is asked by client or by reader, newest first, in pages of fifty that lose and repeat no row
 -- among equal times, and carries no content. The export is the record administrator's: the record, its notes with every
 -- revision, the consents and the assignments of one client, with a reason, kept as an export and as a read, never with
--- its content. A repeat is built afresh for whoever may still have it, and hands over no more than the first one named.
+-- its content. A repeat is built afresh for whoever may still have it, and is a read of its own.
 -- And the text of a note stands in no invoice, money file, directory, public page, search, notice or event.
 -- Rolled back.
 begin;
-select plan(116);
+select plan(123);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00041830' || lpad(n::text, 4, '0'))::uuid;
@@ -245,11 +245,8 @@ select is((select jsonb_array_length(e -> 'records') || ',' || jsonb_array_lengt
 select is((select to_jsonb(x) - 'id' - 'exported_at' - public.system_column_names() from public.client_record_exports x),
           jsonb_build_object('workspace_id', pg_temp.u(101), 'request_id', pg_temp.u(950), 'member_id', pg_temp.u(205),
             'exported_by_member_id', pg_temp.u(202), 'reason', 'She asked for it',
-            'record_ids', jsonb_build_array(pg_temp.u(401)),
             'revision_ids', (select jsonb_agg(id order by note_id, revision) from public.client_record_note_revisions
-                              where record_id = pg_temp.u(401)),
-            'consent_ids', (select jsonb_agg(id) from public.client_record_consents where member_id = pg_temp.u(205)),
-            'assignment_ids', (select jsonb_agg(id) from public.client_record_assignments where member_id = pg_temp.u(205))),
+                              where record_id = pg_temp.u(401))),
           'who exported, for whom, why and which revisions is kept, and no content');
 select is((select jsonb_build_array(e -> 'reach', e -> 'reader_member_id', e -> 'record_id', jsonb_array_length(e -> 'revision_ids'))
              from jsonb_array_elements(pg_temp.run_as(3, pg_temp.reads_sql(205, null))::jsonb -> 'items') e
@@ -258,13 +255,20 @@ select is((select jsonb_build_array(e -> 'reach', e -> 'reader_member_id', e -> 
 select unalike((select string_agg(r::text, ' ') from public.purchase_requests r where r.workspace_id = pg_temp.u(101)), '%mark%',
                'no content is kept with a request');
 
--- a repeat
+-- a repeat: one export, and one more read each time content is handed out
+create function pg_temp.kept() returns text language sql as $f$
+  select (select count(*) from public.client_record_exports where member_id = pg_temp.u(205)) || ' export, reads of '
+         || (select string_agg(cardinality(revision_ids)::text, ',' order by cardinality(revision_ids))
+               from public.client_record_reads where member_id = pg_temp.u(205) and read_kind = 'export')
+$f$;
+select is(pg_temp.kept(), '1 export, reads of 2', 'the first call leaves one export and one read with its two revisions');
 select is((select pg_temp.run_as(2, pg_temp.export_sql(950, 205, 'She asked for it'))::jsonb), (select e || '{"replayed": true}' from handed),
           'the same request sent again answers the same export');
-select is((select count(*)::int from public.client_record_exports) || ','
-          || (select count(*) from public.client_record_reads where read_kind = 'export'), '1,1', 'and writes no second row');
+select is(pg_temp.kept(), '1 export, reads of 2,2', 'which stays one export and is a second read');
 select alike(pg_temp.run_as(2, pg_temp.export_sql(950, 206, 'She asked for it')), 'ERR DKG07%', 'the same request for another client is refused');
+select alike(pg_temp.run_as(2, pg_temp.export_sql(950, 205, 'Another reason')), 'ERR DKG07%', 'and the same request for another reason');
 select alike(pg_temp.run_as(1, pg_temp.export_sql(950, 205, 'She asked for it')), 'ERR DKG31%', 'and the same request sent by someone else');
+select is(pg_temp.kept(), '1 export, reads of 2,2', 'and none of them leaves a read');
 do $d$ begin
   perform pg_temp.run_as(1, format('select public.client_record_note_write_v1(%L, %L, %L, %L, 2, %L, %L)::text', pg_temp.u(101),
     pg_temp.u(906), pg_temp.u(401), pg_temp.u(451), 'operational', 'Zqmarkednote third'));
@@ -273,17 +277,23 @@ do $d$ begin
 end $d$;
 create temp table again as select pg_temp.run_as(2, pg_temp.export_sql(950, 205, 'She asked for it'))::jsonb as e;
 select is((select e -> 'records' -> 0 ->> 'state' from again), 'archived', 'a repeat is built afresh: it says what the record is now');
-select is((select jsonb_array_length(e -> 'notes') from again), 2, 'and hands over no revision the kept export does not name');
-select is(jsonb_array_length(pg_temp.run_as(2, pg_temp.export_sql(951, 205, 'She asked again'))::jsonb -> 'notes'), 3,
-          'a new request hands over the new revision too');
+select is((select jsonb_array_length(e -> 'notes') from again), 3, 'and hands over the revision written in between');
+select is(pg_temp.kept(), '1 export, reads of 2,2,3', 'still one export, and a read of its own');
+select is((select to_jsonb(revision_ids) from public.client_record_reads where read_kind = 'export' and cardinality(revision_ids) = 3),
+          (select jsonb_agg(n -> 'id' order by (n ->> 'revision')::int) from again, jsonb_array_elements(e -> 'notes') n),
+          'which names the revisions this very answer showed, the new one among them');
+select is((select cardinality(revision_ids) from public.client_record_exports), 2, 'the export keeps the revisions of the first answer');
 delete from public.workspace_role_members where member_id = pg_temp.u(202);
 select is(pg_temp.run_as(2, pg_temp.export_sql(950, 205, 'She asked for it')), pg_temp.closed(),
           'the right taken away, an answered request is refused');
+select is(pg_temp.kept(), '1 export, reads of 2,2,3', 'and leaves no row');
 insert into public.workspace_role_members (workspace_id, role_id, member_id) values (pg_temp.u(101), pg_temp.u(301), pg_temp.u(202));
 select alike(pg_temp.run_as(2, pg_temp.export_sql(950, 205, 'She asked for it')), '{%', 'and answered again once it is given back');
 update public.members set status = 'paused' where id = pg_temp.u(202);
 select is(pg_temp.run_as(2, pg_temp.export_sql(950, 205, 'She asked for it')), pg_temp.closed(), 'a member who is not active is refused');
 update public.members set status = 'active' where id = pg_temp.u(202);
+select is(jsonb_array_length(pg_temp.run_as(2, pg_temp.export_sql(951, 205, 'She asked again'))::jsonb -> 'notes'), 3,
+          'a new request is an export of its own');
 
 -- what is left out
 create temp table dan as select pg_temp.run_as(2, pg_temp.export_sql(952, 206, 'He asked'))::jsonb as e;
@@ -300,8 +310,8 @@ select is((select e -> 'left_out' from dan), (select e -> 'left_out' from again)
 create temp table own as select pg_temp.run_as(5, format('select public.export_my_data(%L)::text', pg_temp.u(101)))::jsonb as e;
 select is((select string_agg(x ->> 'reason', '|' order by x ->> 'reason') from own, jsonb_array_elements(e -> 'client_record_exports') x),
           'She asked again|She asked for it', 'Carla''s own export shows that her record was exported, and why');
-select is((select count(*)::int from own, jsonb_array_elements(e -> 'client_record_reads') x where x ->> 'read_kind' = 'export'), 2,
-          'and among who read it, the exports');
+select is((select count(*)::int from own, jsonb_array_elements(e -> 'client_record_reads') x where x ->> 'read_kind' = 'export'), 5,
+          'and among who read it, every time it was handed out');
 select is(jsonb_array_length((pg_temp.run_as(4, format('select public.export_my_data(%L)::text', pg_temp.u(101)))::jsonb) -> 'client_record_exports'),
           0, 'another person''s own export shows none of it');
 

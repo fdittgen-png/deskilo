@@ -5024,7 +5024,7 @@ routine public.client_record_assign_v1(p_workspace_id uuid, p_request_id uuid, p
 routine public.client_record_closed() -> void | function | invoker | immutable | exec:service_role | body:7970c2a7dbb5
 routine public.client_record_create_v1(p_workspace_id uuid, p_request_id uuid, p_member_id uuid, p_purpose text, p_category text, p_retention_policy_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4bd762f88ac1
 routine public.client_record_customer(p_workspace_id uuid, p_member_id uuid) -> TABLE(id uuid, workspace_id uuid) | function | definer | stable | exec:service_role | body:22e8879992df
-routine public.client_record_export_v1(p_workspace_id uuid, p_request_id uuid, p_member_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3f349c2f0ca5
+routine public.client_record_export_v1(p_workspace_id uuid, p_request_id uuid, p_member_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2f22e1f4182e
 routine public.client_record_held(p_workspace_id uuid, p_record_id uuid) -> boolean | function | definer | stable | exec:service_role | body:7d0587b7acd3
 routine public.client_record_hold_place_v1(p_workspace_id uuid, p_request_id uuid, p_record_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:483664e5a79e
 routine public.client_record_hold_release_v1(p_workspace_id uuid, p_request_id uuid, p_hold_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b6a9435e1892
