@@ -110,10 +110,15 @@ class RecorderSurface {
     this.id, {
     this.version = 1,
     this.recorderControl = false,
+    this.page,
   });
 
   final String id;
   final int version;
+
+  /// The page the surface is on, as the host's router registers it; null for
+  /// a surface that may be on any page.
+  final String? page;
 
   /// The recorder's own controls. Nothing on them is ever recorded, so a
   /// recording cannot describe itself being made.
@@ -131,6 +136,9 @@ class ActionSpec {
     this.targets = const <String>{},
     this.outcomes = const <String>{},
     this.softTargets = false,
+    this.control,
+    this.controlOf,
+    this.ask,
   });
 
   final String id;
@@ -151,6 +159,17 @@ class ActionSpec {
   /// The outcomes that may answer this action. Non-empty only for a
   /// [ActionKind.submit].
   final Set<String> outcomes;
+
+  /// The key of the control this action is done with, whatever its target is.
+  final String? control;
+
+  /// The key of the control behind a target, for an action that is done with
+  /// more than one.
+  final String? Function(String target)? controlOf;
+
+  /// The message key of the words that ask a reader to do this ("choose the
+  /// day"); null when the action's name is all there is.
+  final String? ask;
 
   bool get isCommand => kind == ActionKind.submit;
 }

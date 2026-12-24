@@ -187,7 +187,6 @@
 1 lib/features/task_recorder/guide/guide_replay.dart
 10 lib/features/task_recorder/package/storyboard_review.dart
 19 lib/features/task_recorder/package/task_package.dart
-1 lib/features/task_recorder/presentation/guide_host/guide_step_text.dart
 1 lib/features/task_recorder/presentation/recorder_labels.dart
 2 lib/features/task_recorder/presentation/widgets/recording_indicator.dart
 7 lib/features/visits/domain/guest_participation.dart

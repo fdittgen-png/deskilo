@@ -155,7 +155,10 @@ The player compares the pattern with the page on top. While a record of the kind
 is open, "Show me" stays on it, and another page of the same record opens for
 that record. While none is open, the pane asks for it ("Open the quote you
 mean.") and its button opens the list. The kind and, where the list does not lie
-above the page's address, the list come from the coverage manifest. Before the
+above the page's address, the list come from the page catalogue
+(`domain/page_catalogue.dart`), which reads the coverage manifest. It also says
+what a page is called, which page a surface is on and which control an action is
+done with. Before the
 player leaves a page it asks through `LeaveGuards.leave`, also on a page without
 a guard of its own when somebody typed in a field.
 
@@ -218,7 +221,10 @@ Back, Resume, Stop).
   `taskObserver.attempt` (`lib/core/observe/task_observer.dart`) at the
   callbacks that already exist, classify its route in
   `domain/coverage_manifest.dart` (recorded, excluded with its
-  protected category, or planned with its owner), and add words for the
+  protected category, or planned with its owner) with the message key of
+  the page's title, or a guide calls it "another page". Say there, in the
+  feature's `domain/`, the `page` of the surface and the `control` and
+  `ask` of an action a guide points at, and add words for the
   new identifiers in `presentation/recorder_labels.dart`; a seam wins
   over the generic layer for the same tap or command.
 * Offline: in a browser, the workbench's *Keep it on this device* card

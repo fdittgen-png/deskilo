@@ -214,7 +214,7 @@ class _GuideDecoder {
   String? _destination(Object? raw, String path) {
     if (raw == null) return null;
     if (raw is String &&
-        isGuideDestination(raw) &&
+        pageCatalogue.holds(raw) &&
         (_schema >= 4 || !isPagePattern(raw))) {
       return raw;
     }

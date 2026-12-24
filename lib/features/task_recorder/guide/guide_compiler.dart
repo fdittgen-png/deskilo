@@ -118,12 +118,12 @@ String? _anchorOf(List<RecordedStep> steps, int at) {
 String? _pageOf(RecordedStep step, String? before) {
   if (step.page case final page?) return page;
   if (step.action != RecorderActions.uiOpenScreen) {
-    return guideSurfaceRoutes[step.surface] ?? before;
+    return pageCatalogue.pageOfSurface(step.surface) ?? before;
   }
   final tab = '/me?tab=${step.payload.values['me_tab']}';
-  return step.target == '/me' && guideMeDestinations.contains(tab)
+  return step.target == '/me' && pageCatalogue.holds(tab)
       ? tab
-      : guidePageOf(step.target);
+      : pageCatalogue.pageOf(step.target);
 }
 
 /// What the reader does for the recorded action [step] of [spec]; a command

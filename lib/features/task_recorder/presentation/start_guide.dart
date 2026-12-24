@@ -57,7 +57,7 @@ Future<bool> startGuide(
   if (at != null) notifier.visit(at.id);
   final route = guideStepRoute(guide.steps, at ?? guide.steps.first);
   // Of a record page the list opens: the reader chooses the record.
-  final entry = route == null ? null : guideEntryOf(route);
+  final entry = route == null ? null : pageCatalogue.entryOf(route);
   final router = GoRouter.maybeOf(context);
   final navigator = Navigator.of(context);
   beforeLeaving?.call();

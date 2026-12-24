@@ -33,7 +33,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/action_registry.dart';
-import '../../domain/recording_reference.dart';
+import '../../domain/page_catalogue.dart';
 import '../../guide/guide_runner.dart';
 import '../../guide/guide_session.dart';
 import '../ui_capture.dart';
@@ -205,7 +205,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
       return;
     }
     if (step.id != run.current?.id) session.visit(step.id);
-    _follow(guideStepAnchor(step));
+    _follow(pageCatalogue.controlOf(step));
     setState(() {
       _showSteps = false;
       _attentionRevision++;
@@ -289,7 +289,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
         step != null && run.statusOf(step.id) == GuideStepStatus.waiting;
     final route = step == null ? null : guideStepRoute(steps, step);
     final entry = route != null && _recordClosed(step)
-        ? guideEntryOf(route)
+        ? pageCatalogue.entryOf(route)
         : route;
     return [
       GuideBubbleAction(
@@ -370,7 +370,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
     }
     final step = run.current;
     final live = run.state == GuideRunState.running;
-    _follow(live && step != null ? guideStepAnchor(step) : null);
+    _follow(live && step != null ? pageCatalogue.controlOf(step) : null);
     final blocked = ref.watch(helpSlotProvider) == HelpSlot.blocker;
     final target = _target;
     final ended =

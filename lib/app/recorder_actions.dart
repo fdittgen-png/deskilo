@@ -17,7 +17,7 @@ import '../core/observe/task_ids.dart';
 import '../features/calendar/domain/calendar_tasks.dart';
 import '../features/events/domain/decision_tasks.dart';
 import '../features/reservations/domain/booking_tasks.dart';
-import '../features/task_recorder/domain/recording_reference.dart';
+import '../features/task_recorder/domain/page_catalogue.dart';
 import '../features/task_recorder/domain/registry_ui.dart';
 import '../features/task_recorder/domain/safe_payload.dart';
 import '../features/workspace/domain/workspace_tasks.dart';
@@ -177,5 +177,5 @@ const ActionRegistry recorderRegistry = ActionRegistry(
     PrerequisiteSpec('bookable_place'),
   ],
   safeFields: safeFields,
-  acceptsPage: isGuideDestination,
+  acceptsPage: isCataloguePage,
 );

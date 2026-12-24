@@ -53,6 +53,9 @@ abstract final class ScreenOutcomes {
 /// A tapped control with no listed key.
 const String uiUnkeyed = 'unkeyed';
 
+/// The control a tap or a filled field names: the target is its key.
+String? _controlNamedByTarget(String target) => target;
+
 /// The surfaces, for the app's list of all.
 const List<RecorderSurface> uiSurfaces = [
   RecorderSurface(ScreenSurfaces.recorderControls, recorderControl: true),
@@ -74,6 +77,7 @@ const List<ActionSpec> uiActionSpecs = [
     ScreenActions.tap,
     surface: ScreenSurfaces.any,
     kind: ActionKind.select,
+    controlOf: _controlNamedByTarget,
     targets: {...uiKeys, ...uiKeyPatterns, uiUnkeyed},
     payloadFields: {'label'},
     softTargets: true,
@@ -82,6 +86,7 @@ const List<ActionSpec> uiActionSpecs = [
     ScreenActions.commitField,
     surface: ScreenSurfaces.any,
     kind: ActionKind.fieldCommit,
+    controlOf: _controlNamedByTarget,
     targets: {...uiKeys, ...uiKeyPatterns, uiUnkeyed},
     payloadFields: {'label'},
     softTargets: true,

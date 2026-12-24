@@ -102,8 +102,8 @@ const String validationDefaultRule = 'default';
 
 /// The surfaces, for the app's list of all.
 const List<RecorderSurface> eventSurfaces = [
-  RecorderSurface(EventSurfaces.decisions),
-  RecorderSurface(EventSurfaces.validationRules),
+  RecorderSurface(EventSurfaces.decisions, page: '/calendar'),
+  RecorderSurface(EventSurfaces.validationRules, page: '/validation'),
 ];
 
 /// What each action may say of itself and how it can end.

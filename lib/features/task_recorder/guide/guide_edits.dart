@@ -15,7 +15,7 @@ import 'guide_destination.dart';
 List<GuideStep> _pinnedSteps(List<GuideStep> steps) => [
   for (final step in steps)
     switch (guideStepRoute(steps, step)) {
-      final page? when step.destination == null && isGuideDestination(page) =>
+      final page? when step.destination == null && pageCatalogue.holds(page) =>
         step.copyWith(destination: page),
       _ => step,
     },
