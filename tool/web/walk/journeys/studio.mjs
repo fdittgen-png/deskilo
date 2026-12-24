@@ -111,7 +111,7 @@ async function openStudio(owner, t) {
     await app.tap(TEACHER);
     await app.tap(ROOM);
     await app.tap(entry.weekday);
-    await app.tap(fixedWords(t('sessionTimetableStarts')));
+    await app.tap(t('sessionTimetableStartTime'));
     await pickTime(app, entry.minute);
     await app.fill(t('sessionTimetableDuration'), entry.duration);
   };

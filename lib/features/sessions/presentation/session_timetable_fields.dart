@@ -142,7 +142,8 @@ class _WhoAndWhere extends ConsumerWidget {
         if ((!p.retired && (draft.serviceId.isEmpty || p.serviceIds.contains(draft.serviceId))) || p.id == draft.practitionerId) p,
     ];
     final chosen = giving.where((p) => p.id == draft.practitionerId).firstOrNull;
-    final outside = chosen != null &&
+    // nobody without hours of their own is outside them
+    final outside = chosen != null && chosen.hours.isNotEmpty &&
         !weeklyHoursHold(chosen.hours, weekday: draft.weekday, startMinute: draft.startMinute,
             durationMinutes: int.tryParse(f.fields.text('entryDuration')) ?? 0);
     if (services.isEmpty) {
@@ -302,35 +303,8 @@ class _WhenAndHow extends StatelessWidget {
           },
         ),
         const FormGap(),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: TextButton.icon(
-            key: const ValueKey('session-timetable-starts'),
-            icon: const Icon(Icons.schedule_outlined),
-            label: Text(
-              l10n.sessionTimetableStarts(
-                MaterialLocalizations.of(context).formatTimeOfDay(
-                  TimeOfDay(
-                    hour: draft.startMinute ~/ 60,
-                    minute: draft.startMinute % 60,
-                  ),
-                ),
-              ),
-            ),
-            onPressed: () async {
-              final picked = await showAppTimePicker(
-                context: context,
-                initialTime: TimeOfDay(
-                  hour: draft.startMinute ~/ 60,
-                  minute: draft.startMinute % 60,
-                ),
-              );
-              if (picked == null) return;
-              draft.startMinute = picked.hour * 60 + picked.minute;
-              refresh();
-            },
-          ),
-        ),
+        _StartTimeField(draft: draft, refresh: refresh),
+        const FormGap(),
         FieldPair(
           labels: (l10n.sessionTimetableDuration, l10n.sessionTimetableCapacity),
           first: AppTextField(
@@ -370,10 +344,66 @@ class _WhenAndHow extends StatelessWidget {
           ),
         ),
         const FormGap(),
-        Text(
-          l10n.sessionTimetableClockChange,
-          style: Theme.of(context).textTheme.titleSmall,
+        _MoreFields(draft: draft, refresh: refresh),
+      ],
+    );
+  }
+}
+
+/// The time the class starts at, as a field with its label; a tap opens the clock.
+class _StartTimeField extends StatelessWidget {
+  const _StartTimeField({required this.draft, required this.refresh});
+
+  final TimetableSheetDraft draft;
+  final VoidCallback refresh;
+
+  /// Asks for the time and takes what was picked.
+  Future<void> _pick(BuildContext context, TimeOfDay now) async {
+    final picked = await showAppTimePicker(context: context, initialTime: now);
+    if (picked == null) return;
+    draft.startMinute = picked.hour * 60 + picked.minute;
+    refresh();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final now = TimeOfDay(hour: draft.startMinute ~/ 60, minute: draft.startMinute % 60);
+    return Semantics(
+      button: true,
+      child: InkWell(
+        key: const ValueKey('session-timetable-starts'),
+        onTap: () => _pick(context, now),
+        child: InputDecorator(
+          decoration: InputDecoration(
+            labelText: context.l10n.sessionTimetableStartTime,
+            suffixIcon: const Icon(Icons.schedule_outlined),
+          ),
+          child: Text(MaterialLocalizations.of(context).formatTimeOfDay(now)),
         ),
+      ),
+    );
+  }
+}
+
+/// What is rarely needed, closed until it is asked for: what the class does on a day the clock changes. Open from the start
+/// where an entry holds another answer than the usual one, so that it is seen.
+class _MoreFields extends StatelessWidget {
+  const _MoreFields({required this.draft, required this.refresh});
+
+  final TimetableSheetDraft draft;
+  final VoidCallback refresh;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return ExpansionTile(
+      key: const ValueKey('session-timetable-more'),
+      title: Text(l10n.sessionTimetableMore),
+      tilePadding: EdgeInsets.zero,
+      initiallyExpanded: draft.dstPolicy != DstPolicy.earlier,
+      expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.sessionTimetableClockChange, style: Theme.of(context).textTheme.titleSmall),
         AppChoiceChips<DstPolicy>(
           key: const ValueKey('session-timetable-dst'),
           choices: [

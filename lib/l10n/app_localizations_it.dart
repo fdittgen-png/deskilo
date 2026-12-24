@@ -51495,6 +51495,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionTimetableFrom => 'Primo giorno';
 
   @override
+  String get sessionTimetableMore => 'Altro';
+
+  @override
   String get sessionTimetableNew => 'Nuova voce dell\'orario';
 
   @override
@@ -51562,6 +51565,9 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sessionTimetableStartTime => 'Ora di inizio';
 
   @override
   String sessionTimetableStarts(String time) {

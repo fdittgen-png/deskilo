@@ -27896,6 +27896,7 @@
   "sessionTimetableEdit": "Editar la entrada del horario",
   "sessionTimetableEmpty": "Aún no hay clases en el horario.",
   "sessionTimetableFrom": "Primer día",
+  "sessionTimetableMore": "Más",
   "sessionTimetableNew": "Nueva entrada del horario",
   "sessionTimetableNoClasses": "Ningún servicio se ofrece aún como clase: elíjalo en su ficha.",
   "sessionTimetableNoPractitionerGives": "Ningún profesional imparte aún esta clase: añádala primero a los servicios de un profesional.",
@@ -27919,6 +27920,7 @@
       }
     }
   },
+  "sessionTimetableStartTime": "Hora de inicio",
   "sessionTimetableStarts": "Empieza a las {time}",
   "sessionTimetableTitle": "Horario",
   "sessionTimetableUntil": "Último día (opcional)",

@@ -136,6 +136,8 @@
   "sessionTimetablePractitioner": "Professionista",
   "sessionTimetableRoom": "Sala",
   "sessionTimetableWeekday": "Giorno",
+  "sessionTimetableStartTime": "Ora di inizio",
+  "sessionTimetableMore": "Altro",
   "sessionTimetableStarts": "Inizia alle {time}",
   "sessionTimetableDuration": "Durata in minuti",
   "sessionTimetableCapacity": "Posti",

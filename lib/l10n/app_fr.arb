@@ -27896,6 +27896,7 @@
   "sessionTimetableEdit": "Modifier la ligne de l'emploi du temps",
   "sessionTimetableEmpty": "Aucun cours à l'emploi du temps pour l'instant.",
   "sessionTimetableFrom": "Premier jour",
+  "sessionTimetableMore": "Plus",
   "sessionTimetableNew": "Nouvelle ligne de l'emploi du temps",
   "sessionTimetableNoClasses": "Aucune prestation n'est encore proposée en cours collectif : choisissez-le dans sa fiche.",
   "sessionTimetableNoPractitionerGives": "Aucun intervenant ne donne encore ce cours : ajoutez-le d'abord aux prestations d'un intervenant.",
@@ -27919,6 +27920,7 @@
       }
     }
   },
+  "sessionTimetableStartTime": "Heure de début",
   "sessionTimetableStarts": "Commence à {time}",
   "sessionTimetableTitle": "Emploi du temps",
   "sessionTimetableUntil": "Dernier jour (facultatif)",

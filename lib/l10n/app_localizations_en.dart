@@ -51037,6 +51037,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionTimetableFrom => 'First day';
 
   @override
+  String get sessionTimetableMore => 'More';
+
+  @override
   String get sessionTimetableNew => 'New timetable entry';
 
   @override
@@ -51103,6 +51106,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sessionTimetableStartTime => 'Start time';
 
   @override
   String sessionTimetableStarts(String time) {

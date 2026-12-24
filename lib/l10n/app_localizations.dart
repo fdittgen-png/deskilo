@@ -78675,6 +78675,12 @@ abstract class AppLocalizations {
   /// **'First day'**
   String get sessionTimetableFrom;
 
+  /// the timetable's form: opens the choices rarely needed, what a class does on a day the clock changes
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get sessionTimetableMore;
+
   /// #3631 the timetable: sessionTimetableNew
   ///
   /// In en, this message translates to:
@@ -78746,6 +78752,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 class was not made: its room\'s place is booked on {dates}.} other{{count} classes were not made: their room\'s place is booked on {dates}.}}'**
   String sessionTimetableSkipped(int count, String dates);
+
+  /// the timetable's form: the label of the field with the time a class starts at
+  ///
+  /// In en, this message translates to:
+  /// **'Start time'**
+  String get sessionTimetableStartTime;
 
   /// #3631 the timetable: sessionTimetableStarts
   ///

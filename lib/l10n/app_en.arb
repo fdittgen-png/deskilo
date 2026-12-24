@@ -67345,6 +67345,10 @@
   "@sessionTimetableFrom": {
     "description": "#3631 the timetable: sessionTimetableFrom"
   },
+  "sessionTimetableMore": "More",
+  "@sessionTimetableMore": {
+    "description": "the timetable's form: opens the choices rarely needed, what a class does on a day the clock changes"
+  },
   "sessionTimetableNew": "New timetable entry",
   "@sessionTimetableNew": {
     "description": "#3631 the timetable: sessionTimetableNew"
@@ -67423,6 +67427,10 @@
         "type": "String"
       }
     }
+  },
+  "sessionTimetableStartTime": "Start time",
+  "@sessionTimetableStartTime": {
+    "description": "the timetable's form: the label of the field with the time a class starts at"
   },
   "sessionTimetableStarts": "Starts at {time}",
   "@sessionTimetableStarts": {
