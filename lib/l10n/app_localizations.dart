@@ -66788,7 +66788,7 @@ abstract class AppLocalizations {
   /// Report guide: meaning of invoiced_separately
   ///
   /// In en, this message translates to:
-  /// **'Charges that are on an invoice of their own, with its number; they are in no total of the month (monthly bill)'**
+  /// **'Charges on an invoice of their own, with its number; in no total of the month'**
   String get reportFieldMeaningInvoicedSeparately;
 
   /// #966 report guide: meaning of issued

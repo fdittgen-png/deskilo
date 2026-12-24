@@ -466,7 +466,7 @@
   "@reportFieldMeaningPaymentsCredits": {
     "description": "Report guide: meaning of payments_credits"
   },
-  "reportFieldMeaningInvoicedSeparately": "Gli addebiti che sono su una fattura propria, con il suo numero; non rientrano in alcun totale del mese (fattura mensile)",
+  "reportFieldMeaningInvoicedSeparately": "Addebiti su una fattura propria, con il suo numero; in nessun totale del mese",
   "@reportFieldMeaningInvoicedSeparately": {
     "description": "Report guide: meaning of invoiced_separately"
   },

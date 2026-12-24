@@ -43458,7 +43458,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportFieldMeaningInvoicedSeparately =>
-      'Les frais qui figurent sur une facture à part, avec son numéro ; ils ne comptent dans aucun total du mois (facture mensuelle)';
+      'Frais sur une facture à part, avec son numéro ; dans aucun total du mois';
 
   @override
   String get reportFieldMeaningIssued => 'La date d\'émission';

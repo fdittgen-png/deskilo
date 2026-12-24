@@ -23631,7 +23631,7 @@
     "description": "#966 report guide: meaning of insurance"
   },
   "reportFieldMeaningInvoiceReference": "La référence de paiement propre à la facture, fixée à son émission",
-  "reportFieldMeaningInvoicedSeparately": "Les frais qui figurent sur une facture à part, avec son numéro ; ils ne comptent dans aucun total du mois (facture mensuelle)",
+  "reportFieldMeaningInvoicedSeparately": "Frais sur une facture à part, avec son numéro ; dans aucun total du mois",
   "@reportFieldMeaningInvoicedSeparately": {
     "description": "Report guide: meaning of invoiced_separately"
   },

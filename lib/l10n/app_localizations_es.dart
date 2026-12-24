@@ -43264,7 +43264,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportFieldMeaningInvoicedSeparately =>
-      'Los cargos que figuran en una factura propia, con su número; no cuentan en ningún total del mes (factura mensual)';
+      'Cargos en una factura propia, con su número; no cuentan en ningún total del mes';
 
   @override
   String get reportFieldMeaningIssued => 'La fecha de emisión';

@@ -23631,7 +23631,7 @@
     "description": "#966 report guide: meaning of insurance"
   },
   "reportFieldMeaningInvoiceReference": "Il riferimento di pagamento proprio della fattura, fissato alla sua emissione",
-  "reportFieldMeaningInvoicedSeparately": "Gli addebiti che sono su una fattura propria, con il suo numero; non rientrano in alcun totale del mese (fattura mensile)",
+  "reportFieldMeaningInvoicedSeparately": "Addebiti su una fattura propria, con il suo numero; in nessun totale del mese",
   "@reportFieldMeaningInvoicedSeparately": {
     "description": "Report guide: meaning of invoiced_separately"
   },

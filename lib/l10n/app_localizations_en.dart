@@ -42979,7 +42979,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportFieldMeaningInvoicedSeparately =>
-      'Charges that are on an invoice of their own, with its number; they are in no total of the month (monthly bill)';
+      'Charges on an invoice of their own, with its number; in no total of the month';
 
   @override
   String get reportFieldMeaningIssued => 'The issue date';

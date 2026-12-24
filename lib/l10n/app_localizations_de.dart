@@ -43414,7 +43414,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportFieldMeaningInvoicedSeparately =>
-      'Posten, die auf einer eigenen Rechnung stehen, mit deren Nummer; sie sind in keiner Summe des Monats (Monatsrechnung)';
+      'Posten auf einer eigenen Rechnung, mit deren Nummer; in keiner Summe des Monats';
 
   @override
   String get reportFieldMeaningIssued => 'Das Ausstellungsdatum';

@@ -23631,7 +23631,7 @@
     "description": "#966 report guide: meaning of insurance"
   },
   "reportFieldMeaningInvoiceReference": "Die eigene Zahlungsreferenz der Rechnung, bei der Ausstellung festgelegt",
-  "reportFieldMeaningInvoicedSeparately": "Posten, die auf einer eigenen Rechnung stehen, mit deren Nummer; sie sind in keiner Summe des Monats (Monatsrechnung)",
+  "reportFieldMeaningInvoicedSeparately": "Posten auf einer eigenen Rechnung, mit deren Nummer; in keiner Summe des Monats",
   "@reportFieldMeaningInvoicedSeparately": {
     "description": "Report guide: meaning of invoiced_separately"
   },

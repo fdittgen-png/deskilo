@@ -23631,7 +23631,7 @@
     "description": "#966 report guide: meaning of insurance"
   },
   "reportFieldMeaningInvoiceReference": "La referencia de pago propia de la factura, fijada al emitirla",
-  "reportFieldMeaningInvoicedSeparately": "Los cargos que figuran en una factura propia, con su número; no cuentan en ningún total del mes (factura mensual)",
+  "reportFieldMeaningInvoicedSeparately": "Cargos en una factura propia, con su número; no cuentan en ningún total del mes",
   "@reportFieldMeaningInvoicedSeparately": {
     "description": "Report guide: meaning of invoiced_separately"
   },

@@ -43347,7 +43347,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportFieldMeaningInvoicedSeparately =>
-      'Gli addebiti che sono su una fattura propria, con il suo numero; non rientrano in alcun totale del mese (fattura mensile)';
+      'Addebiti su una fattura propria, con il suo numero; in nessun totale del mese';
 
   @override
   String get reportFieldMeaningIssued => 'La data di emissione';
