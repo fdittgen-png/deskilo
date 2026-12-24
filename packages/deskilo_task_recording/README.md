@@ -1,7 +1,8 @@
 # deskilo_task_recording
 
 The semantic task-recording core (#2593). Pure Dart, `publish_to: none`.
-The host supplies an `ActionRegistry`; nothing here knows an application.
+The host supplies an `ActionRegistry` and, for guides, a `PageCatalogue`;
+nothing here knows an application.
 
 ## What is in the package
 
@@ -11,11 +12,16 @@ The host supplies an `ActionRegistry`; nothing here knows an application.
 - The writer and sink contracts (`recording_sink.dart`).
 - The versioned catalogue types (`action_catalogue.dart`).
 - The guide model and its state machine (`task_guide.dart`, `guide_run.dart`).
-- `CapturePolicy` and `CataloguePolicy` (`capture_policy.dart`).
-- `ReplayAuthorizer`, `ActionExecutor` and `ReplayCoordinator` (`replay.dart`).
+- What makes, reads and changes a guide: the compiler from a recording
+  (`guide_compiler.dart`), the codec and validator (`guide_codec.dart`), the
+  page of a step (`guide_destination.dart`) and the author's edits
+  (`guide_edits.dart`).
+- The question which pages a guide may name, `PageCatalogue`
+  (`page_catalogue.dart`).
+- The question whether a guide's command may be done now, `ReplayAuthorizer`
+  (`replay.dart`).
 
-Not in the package: the guide codec and compiler (they need the app's
-destination registry), every surface, action, outcome and payload name, and
+Not in the package: every surface, action, outcome, page and payload name, and
 every user-facing string.
 
 ## Format and API versions
@@ -25,8 +31,8 @@ every user-facing string.
 | Recording format | `taskRecordingFormat` | `deskilo.task-recording` | marker every encoded recording starts with |
 | Recording schema | `taskRecordingSchemaVersion` | 3 | 3 = safe page reference on every step; 2 = opt-in typed values; 1 = legacy. Older schemas stay readable; the writer picks the lowest schema that holds the content (`schemaVersionOf`). |
 | Guide format | `taskGuideFormat` | `deskilo.task-guide` | marker of an encoded guide |
-| Guide schema | `taskGuideSchemaVersion` | 3 | newest version this build writes and reads; 1 and 2 read unchanged |
-| Action version | `ActionSpec.version` | per action, default 1 | a recording or guide names the version it was made against; replay refuses an unknown action or version |
+| Guide schema | `taskGuideSchemaVersion` | 4 | newest version this build writes and reads; 1 to 3 read unchanged, and a guide without anything new in 4 is written as 3 |
+| Action version | `ActionSpec.version` | per action, default 1 | a recording or guide names the version it was made against; an unknown action keeps a file readable but not runnable |
 | Package | `pubspec.yaml` | 0.1.0 | not published; a breaking change to a public type or a schema bump is a minor bump while 0.x |
 
 A schema is only ever raised, never reinterpreted. A new field is optional
@@ -38,23 +44,28 @@ A host that binds this package must:
 
 1. Build one `ActionRegistry` with every surface, action (with its version),
    outcome and payload vocabulary it records. Nothing outside the registry is
-   captured; an unknown name is dropped, never stored.
+   captured; an unknown name is dropped, never stored. Say of the actions any
+   screen may report what they stand for (`ActionSpec.generic`), and which
+   word stands for a control without a name (`unnamedControl`): a guide is
+   made from these.
 2. Provide a `RecordingWriter` that is bounded and never blocks the caller:
    a failed or stalled write costs completeness, never the user's action.
 3. Provide a `ReplayAuthorizer` that answers from the CURRENT account,
    membership, rights, feature and workspace at the moment of the question.
    A recording or a guide is never a permission.
-4. Provide an `ActionExecutor` that runs the existing command (with its own
-   confirmation and its own server-side checks), and reports the actual
-   outcome. An unknown outcome is never repeated.
-5. Keep the fixed replay order of `ReplayCoordinator`: known action and
-   version, current scope, authorize now, confirmation, execute, record the
-   outcome.
-6. Keep the guide codec/compiler (if any) decoding every schema the package
-   still reads.
+4. Let the person run the command itself, with its own confirmation and its
+   own server-side checks, and tell the `GuideRun` its actual outcome. The
+   package never runs a command, and an unknown outcome is never taken for a
+   success.
+5. Implement `PageCatalogue` from the list of its own pages, and hand it with
+   the registry to the codec, the compiler and the edits. A page it does not
+   hold is never written into a guide. A refused file is told to the host
+   (`onRefused`), which decides where to note it.
 
-The neutral host in `example/inspection_checklist.dart` implements all of
-the above with a fake writer; its tests are the executable form of this list.
+The neutral host in `example/inspection_checklist.dart` does 1, and its test
+2 with a writer in memory. That test, `test/guide_run_test.dart` (4) and
+`test/guide_logic_test.dart` (5) are the executable form of this list; for 3
+it is the app's `guide_replay_revalidation_test.dart`.
 
 ## Dependencies and licence
 

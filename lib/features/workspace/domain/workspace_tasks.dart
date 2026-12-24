@@ -87,8 +87,8 @@ const Set<String> workspacePermissionKeys = {
 
 /// The surfaces, for the app's list of all.
 const List<RecorderSurface> workspaceSurfaces = [
-  RecorderSurface(WorkspaceSurfaces.features),
-  RecorderSurface(WorkspaceSurfaces.roles),
+  RecorderSurface(WorkspaceSurfaces.features, page: '/features'),
+  RecorderSurface(WorkspaceSurfaces.roles, page: '/roles'),
 ];
 
 /// What each action may say of itself and how it can end.

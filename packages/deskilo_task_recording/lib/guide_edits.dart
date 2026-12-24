@@ -5,39 +5,61 @@
 // say or wait for something its action does not have, and none moves a step
 // that stays to another page.
 
-import 'package:deskilo_task_recording/task_guide.dart';
-
+import 'action_catalogue.dart';
 import 'guide_destination.dart';
+import 'page_catalogue.dart';
+import 'task_guide.dart';
 
 /// [steps] with each page written into its step. A step without a page of its
 /// own is on the page of the step before it, so taking that one away or
 /// moving it would silently send the step somewhere else.
-List<GuideStep> _pinnedSteps(List<GuideStep> steps) => [
+List<GuideStep> _pinnedSteps(
+  List<GuideStep> steps,
+  ActionRegistry registry,
+  PageCatalogue pages,
+) => [
   for (final step in steps)
-    switch (guideStepRoute(steps, step)) {
-      final page? when step.destination == null && isGuideDestination(page) =>
+    switch (guideStepRoute(steps, step, registry: registry, pages: pages)) {
+      final page? when step.destination == null && pages.holds(page) =>
         step.copyWith(destination: page),
       _ => step,
     },
 ];
 
 /// [steps] without the step [id].
-List<GuideStep> withoutStep(List<GuideStep> steps, String id) => [
-  for (final step in _pinnedSteps(steps))
+List<GuideStep> withoutStep(
+  List<GuideStep> steps,
+  String id, {
+  required ActionRegistry registry,
+  required PageCatalogue pages,
+}) => [
+  for (final step in _pinnedSteps(steps, registry, pages))
     if (step.id != id) step,
 ];
 
 /// [steps] with the step at [from] moved to [to]; unchanged at an end.
-List<GuideStep> movedStep(List<GuideStep> steps, int from, int to) {
+List<GuideStep> movedStep(
+  List<GuideStep> steps,
+  int from,
+  int to, {
+  required ActionRegistry registry,
+  required PageCatalogue pages,
+}) {
   if (to < 0 || to >= steps.length) return steps;
-  final moved = _pinnedSteps(steps);
+  final moved = _pinnedSteps(steps, registry, pages);
   return moved..insert(to, moved.removeAt(from));
 }
 
 /// [steps] with the author's [text] as a step of its own after the step at
 /// [index], on the same page.
-List<GuideStep> withNote(List<GuideStep> steps, int index, String text) {
-  final pinned = _pinnedSteps(steps);
+List<GuideStep> withNote(
+  List<GuideStep> steps,
+  int index,
+  String text, {
+  required ActionRegistry registry,
+  required PageCatalogue pages,
+}) {
+  final pinned = _pinnedSteps(steps, registry, pages);
   return pinned..insert(
     index + 1,
     GuideStep(
@@ -72,8 +94,14 @@ bool canJoin(GuideStep first, GuideStep second) =>
 /// [steps] with the step at [index] and the next one as a single step that
 /// says [text]. What the player waits for is kept: the command of the two,
 /// else the later thing to do.
-List<GuideStep> joinedSteps(List<GuideStep> steps, int index, String text) {
-  final pinned = _pinnedSteps(steps);
+List<GuideStep> joinedSteps(
+  List<GuideStep> steps,
+  int index,
+  String text, {
+  required ActionRegistry registry,
+  required PageCatalogue pages,
+}) {
+  final pinned = _pinnedSteps(steps, registry, pages);
   final first = pinned[index];
   final second = pinned.removeAt(index + 1);
   final performed = [second, first].where((s) => s.kind == GuideStepKind.perform);

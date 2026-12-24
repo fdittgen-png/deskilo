@@ -19,6 +19,9 @@ enum BookingField {
   /// The key of the sheet's control for this field.
   final String anchor;
 
+  /// The key of the control for the field a recording calls [wire].
+  static String? controlOf(String wire) => fromWire(wire)?.anchor;
+
   /// The field [raw] names; null for a name this app does not know.
   static BookingField? fromWire(String? raw) {
     for (final f in values) {

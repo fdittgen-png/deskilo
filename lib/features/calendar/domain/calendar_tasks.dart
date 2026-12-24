@@ -59,7 +59,7 @@ const String calendarAllKinds = 'all';
 
 /// The surfaces, for the app's list of all.
 const List<RecorderSurface> calendarSurfaces = [
-  RecorderSurface(CalendarSurfaces.view),
+  RecorderSurface(CalendarSurfaces.view, page: '/calendar'),
 ];
 
 /// What each action may say of itself and how it can end.

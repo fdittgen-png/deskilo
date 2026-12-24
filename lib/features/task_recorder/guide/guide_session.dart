@@ -12,7 +12,7 @@
 // to one business: the one in which its first step on a business page was
 // done. When one of them changes, or the workspace turns the task recorder
 // off, the run pauses with its reason; resuming rechecks them and a command
-// step that was waiting is asked again, never assumed (guide_runner.dart).
+// step that was waiting is asked again, never assumed (guide_run.dart in the package).
 // Nothing here enters a value or starts a command, so whether the person may
 // follow the guide is asked at the start and on resuming, not at each step:
 // the server decides about every command itself.
@@ -29,9 +29,8 @@ import '../../../core/help/help_arbiter.dart';
 import '../../../core/observe/task_observer.dart';
 import '../application/recorder_controller.dart' show RecorderScope;
 import '../providers/recorder_providers.dart';
-import 'guide_destination.dart';
+import 'app_guides.dart';
 import 'guide_replay.dart';
-import 'guide_runner.dart';
 
 part 'guide_session.g.dart';
 

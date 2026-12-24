@@ -32,7 +32,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../application/recorder_controller.dart';
 import '../../application/recorder_listener.dart';
 import '../../domain/action_registry.dart' show uiRoutes;
-import '../../domain/recording_reference.dart';
+import '../../domain/page_catalogue.dart';
 import '../../guide/guide_session.dart';
 import '../../providers/recorder_providers.dart';
 import '../guide_host/guide_host.dart';
@@ -155,7 +155,7 @@ class _LiveIndicatorState extends ConsumerState<_LiveIndicator> {
       // Opening the recorder to annotate a task must preserve the task's form.
       if (treatment is! RecorderScreen) {
         controller.setPage(
-          path == '/me' && guideMeDestinations.contains(location)
+          path == '/me' && pageCatalogue.holds(location)
               ? location
               : state.fullPath,
         );
@@ -165,7 +165,7 @@ class _LiveIndicatorState extends ConsumerState<_LiveIndicator> {
           final tab = base.uri.queryParameters['tab'] ?? 'home';
           controller.setPage(
             base.uri.path == '/me' &&
-                    guideMeDestinations.contains('/me?tab=$tab')
+                    pageCatalogue.holds('/me?tab=$tab')
                 ? '/me?tab=$tab'
                 : base.fullPath,
           );

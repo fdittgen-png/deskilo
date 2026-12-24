@@ -5,10 +5,9 @@
 import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
-import 'package:deskilo/features/task_recorder/guide/guide_codec.dart';
-import 'package:deskilo/features/task_recorder/guide/guide_compiler.dart';
+import 'package:deskilo/features/task_recorder/domain/page_catalogue.dart';
+import 'package:deskilo/features/task_recorder/guide/app_guides.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';
-import 'package:deskilo/features/task_recorder/presentation/guide_host/guide_step_text.dart';
 import 'package:deskilo_task_recording/task_guide.dart';
 import 'package:flutter/foundation.dart' show ValueKey;
 import 'package:flutter_test/flutter_test.dart';
@@ -109,9 +108,9 @@ void main() {
 
   test('R20 a command points at the control tapped just before it', () async {
     final guide = await compiled((r) => send(r, done));
-    expect(guideStepAnchor(guide.steps.last), buttonKey);
+    expect(pageCatalogue.controlOf(guide.steps.last), buttonKey);
     final read = decodeGuideText(encodeGuideText(guide)).guide!;
-    expect(guideStepAnchor(read.steps.last), buttonKey);
+    expect(pageCatalogue.controlOf(read.steps.last), buttonKey);
   });
 
   test('R20 a command without a tap before it points at nothing', () async {
@@ -124,7 +123,7 @@ void main() {
           done,
         );
     });
-    expect(guideStepAnchor(guide.steps.last), isNull);
+    expect(pageCatalogue.controlOf(guide.steps.last), isNull);
   });
 
   testWidgets('R20 the ring stands on the button of the waiting command', (

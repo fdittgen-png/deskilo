@@ -3,8 +3,8 @@
 // What a followed guide counts: whatever the person really did, in whichever
 // order, and nothing that nobody saw.
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
+import 'package:deskilo/features/task_recorder/guide/app_guides.dart';
 import 'package:deskilo/features/task_recorder/guide/builtin_guides.dart';
-import 'package:deskilo/features/task_recorder/guide/guide_runner.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_task_recording/task_guide.dart';

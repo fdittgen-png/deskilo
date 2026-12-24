@@ -7,6 +7,7 @@
 import 'package:deskilo_task_recording/action_catalogue.dart';
 
 import '../../../core/booking/reservation_outcomes.dart';
+import 'booking_field.dart';
 
 /// Where a place is booked and a reservation is looked after.
 abstract final class BookingSurfaces {
@@ -43,55 +44,66 @@ abstract final class BookingOutcomes {
   static const unknown = 'booking.unknown';
 }
 
-/// The surfaces, for the app's list of all.
+/// The surfaces and the page each is on, for the app's list of all.
 const List<RecorderSurface> bookingSurfaces = [
-  RecorderSurface(BookingSurfaces.reserve),
-  RecorderSurface(BookingSurfaces.bookingSheet),
-  RecorderSurface(BookingSurfaces.reservationDetail),
-  RecorderSurface(BookingSurfaces.myReservation),
+  RecorderSurface(BookingSurfaces.reserve, page: '/reserve'),
+  RecorderSurface(BookingSurfaces.bookingSheet, page: '/reserve'),
+  RecorderSurface(BookingSurfaces.reservationDetail, page: '/calendar'),
+  RecorderSurface(BookingSurfaces.myReservation, page: '/reserve'),
 ];
 
-/// What each action may say of itself and how it can end.
+/// What each action may say of itself, how it can end, and how a reader is
+/// asked for it: the control it is done with and the words.
 const List<ActionSpec> bookingActionSpecs = [
   ActionSpec(
     BookingActions.openReserve,
     surface: BookingSurfaces.reserve,
     kind: ActionKind.navigate,
+    ask: 'guideActionOpenReserve',
   ),
   ActionSpec(
     BookingActions.selectDate,
     surface: BookingSurfaces.reserve,
     kind: ActionKind.select,
+    control: 'reserve-date-button',
+    ask: 'guideActionSelectDate',
     payloadFields: {'date_relation'},
   ),
   ActionSpec(
     BookingActions.selectPeriod,
     surface: BookingSurfaces.reserve,
     kind: ActionKind.select,
+    control: 'reserve-window-controls',
+    ask: 'guideActionSelectPeriod',
     payloadFields: {'period'},
   ),
   ActionSpec(
     BookingActions.switchView,
     surface: BookingSurfaces.reserve,
     kind: ActionKind.select,
+    control: 'reserve-seat-view-switch',
     payloadFields: {'view_mode'},
   ),
   ActionSpec(
     BookingActions.selectResource,
     surface: BookingSurfaces.reserve,
     kind: ActionKind.select,
+    ask: 'guideActionSelectResource',
     payloadFields: {'view_mode', 'resource_kind'},
   ),
   ActionSpec(
     BookingActions.changeBookingField,
     surface: BookingSurfaces.bookingSheet,
     kind: ActionKind.fieldCommit,
+    controlOf: BookingField.controlOf,
     targets: {'for_whom', 'repeat', 'check_in', 'time', 'accessories'},
   ),
   ActionSpec(
     BookingActions.confirmBooking,
     surface: BookingSurfaces.bookingSheet,
     kind: ActionKind.submit,
+    control: 'booking-confirm',
+    ask: 'guideActionConfirmBooking',
     payloadFields: {'for_whom', 'repeat', 'check_in'},
     outcomes: {
       BookingOutcomes.confirmed,

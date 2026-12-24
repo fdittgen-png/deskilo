@@ -58,7 +58,7 @@ class _Pane extends ConsumerWidget {
   }) {
     final l10n = context.l10n;
     final steps = run.guide.steps;
-    final inRecovery = step != null && step.id.contains('r');
+    final inRecovery = step?.isAdvice ?? false;
     return [
       if (ended)
         _Notice(
@@ -108,7 +108,7 @@ class _Pane extends ConsumerWidget {
   /// choose the record from while that is not open.
   String? _entry(List<GuideStep> steps, GuideStep step) {
     final route = guideStepRoute(steps, step);
-    return route != null && recordClosed ? guideEntryOf(route) : route;
+    return route != null && recordClosed ? pageCatalogue.entryOf(route) : route;
   }
 
   Widget _header(

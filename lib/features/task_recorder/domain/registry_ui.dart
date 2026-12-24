@@ -22,6 +22,7 @@
 
 import 'package:deskilo_task_recording/action_catalogue.dart';
 
+import 'safe_payload.dart' show meTabField;
 import 'ui_vocabulary.g.dart';
 
 /// The surfaces that are no feature's own.
@@ -53,6 +54,9 @@ abstract final class ScreenOutcomes {
 /// A tapped control with no listed key.
 const String uiUnkeyed = 'unkeyed';
 
+/// The control a tap or a filled field names: the target is its key.
+String? _controlNamedByTarget(String target) => target;
+
 /// The surfaces, for the app's list of all.
 const List<RecorderSurface> uiSurfaces = [
   RecorderSurface(ScreenSurfaces.recorderControls, recorderControl: true),
@@ -65,15 +69,18 @@ const List<ActionSpec> uiActionSpecs = [
   ActionSpec(
     ScreenActions.openScreen,
     surface: ScreenSurfaces.any,
+    generic: GenericAction.openScreen,
     kind: ActionKind.navigate,
     targets: uiRoutes,
-    payloadFields: {'label', 'me_tab'},
+    payloadFields: {'label', meTabField},
     softTargets: true,
   ),
   ActionSpec(
     ScreenActions.tap,
     surface: ScreenSurfaces.any,
+    generic: GenericAction.tap,
     kind: ActionKind.select,
+    controlOf: _controlNamedByTarget,
     targets: {...uiKeys, ...uiKeyPatterns, uiUnkeyed},
     payloadFields: {'label'},
     softTargets: true,
@@ -81,7 +88,9 @@ const List<ActionSpec> uiActionSpecs = [
   ActionSpec(
     ScreenActions.commitField,
     surface: ScreenSurfaces.any,
+    generic: GenericAction.commitField,
     kind: ActionKind.fieldCommit,
+    controlOf: _controlNamedByTarget,
     targets: {...uiKeys, ...uiKeyPatterns, uiUnkeyed},
     payloadFields: {'label'},
     softTargets: true,
@@ -89,6 +98,7 @@ const List<ActionSpec> uiActionSpecs = [
   ActionSpec(
     ScreenActions.command,
     surface: ScreenSurfaces.any,
+    generic: GenericAction.command,
     kind: ActionKind.submit,
     targets: uiCommandMessages,
     softTargets: true,
@@ -102,11 +112,13 @@ const List<ActionSpec> uiActionSpecs = [
   ActionSpec(
     ScreenActions.openWindow,
     surface: ScreenSurfaces.any,
+    generic: GenericAction.openWindow,
     kind: ActionKind.open,
   ),
   ActionSpec(
     ScreenActions.closeWindow,
     surface: ScreenSurfaces.any,
+    generic: GenericAction.closeWindow,
     kind: ActionKind.cancel,
   ),
 ];

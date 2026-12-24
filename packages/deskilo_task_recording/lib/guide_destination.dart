@@ -1,18 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Which page a step of a guide is on.
 
-import 'package:deskilo_task_recording/task_guide.dart';
-
-import '../domain/action_registry.dart';
-import '../domain/recording_reference.dart';
-
-export '../domain/recording_reference.dart';
+import 'action_catalogue.dart';
+import 'page_catalogue.dart';
+import 'task_guide.dart';
 
 /// Explicit destinations win. Older guides still resolve from their screen
 /// steps. The page of one record stays its pattern; no record is guessed.
-String? guideStepRoute(List<GuideStep> steps, GuideStep step) {
+String? guideStepRoute(
+  List<GuideStep> steps,
+  GuideStep step, {
+  required ActionRegistry registry,
+  required PageCatalogue pages,
+}) {
   if (step.destination case final destination?) return destination;
-  final own = guideSurfaceRoutes[recorderRegistry.action(step.action)?.surface];
-  if (own != null) return own;
+  if (pages.pageOfAction(step.action) case final own?) return own;
   final holder = steps.indexWhere(
     (s) => s.id == step.id || s.recovery.any((r) => r.id == step.id),
   );
@@ -20,22 +23,29 @@ String? guideStepRoute(List<GuideStep> steps, GuideStep step) {
   for (var i = holder; i >= 0; i--) {
     final s = steps[i];
     if (s.destination != null) return s.destination;
-    if (s.action == RecorderActions.uiOpenScreen) {
-      return guidePageOf(s.target);
+    if (registry.action(s.action)?.generic == GenericAction.openScreen) {
+      return pages.pageOf(s.target);
     }
-    final named =
-        guideSurfaceRoutes[recorderRegistry.action(s.action)?.surface];
-    if (named != null) return named;
+    if (pages.pageOfAction(s.action) case final named?) return named;
   }
   return null;
 }
 
 /// Resolve legacy context once, before playback. A guide with even one
 /// unlinked main or recovery step is an editable draft, never a live guide.
-TaskGuide? linkedGuide(TaskGuide guide) {
+TaskGuide? linkedGuide(
+  TaskGuide guide, {
+  required ActionRegistry registry,
+  required PageCatalogue pages,
+}) {
   GuideStep? resolve(GuideStep step) {
-    final page = guideStepRoute(guide.steps, step);
-    if (page == null || !isGuideDestination(page)) return null;
+    final page = guideStepRoute(
+      guide.steps,
+      step,
+      registry: registry,
+      pages: pages,
+    );
+    if (page == null || !pages.holds(page)) return null;
     final recovery = <GuideStep>[];
     for (final child in step.recovery) {
       final resolved = resolve(child);
