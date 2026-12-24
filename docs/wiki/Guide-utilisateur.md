@@ -1121,7 +1121,7 @@ Ce qui attend une confirmation :
 
 Vous voulez tout ce qui est daté au même endroit : vos réservations, vos cours, vos alertes, vos messages, vos paiements à venir. Le Calendrier montre chaque élément à son jour et à son heure, et chacun ouvre sa source.
 
-<p><img src="images/user-reserve-calendar.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1146,7 +1146,7 @@ Vous voulez tout ce qui est daté au même endroit : vos réservations, vos cour
 
 Vous voulez voir un jour, une semaine ou un mois d'un coup d'œil, ou les lire en liste.
 
-<p><img src="images/user-reserve-calendar-views.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-views.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1195,7 +1195,7 @@ Vos plans ont changé. Prenez la réservation dans le Calendrier et posez-la là
 
 On vous a demandé de confirmer quelque chose. Le nombre sur **Alertes** dans le Calendrier indique combien de décisions vous attendent.
 
-<p><img src="images/user-reserve-calendar-decisions.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-decisions.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1217,7 +1217,7 @@ On vous a demandé de confirmer quelque chose. Le nombre sur **Alertes** dans le
 
 Vous ne cherchez que des réservations, ou une seule salle. **Filtres** montre ce qu'il vous faut et laisse le reste de côté.
 
-<p><img src="images/user-reserve-calendar-filters.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-filters.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1240,7 +1240,7 @@ Vous ne cherchez que des réservations, ou une seule salle. **Filtres** montre c
 
 Vous voulez une réservation, ou tout ce qui est à l'écran, dans le calendrier de votre téléphone ou de votre ordinateur. L'application écrit un fichier calendrier standard que Google, Outlook, Apple et d'autres savent importer.
 
-<p><img src="images/user-reserve-calendar-file.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-file.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -3024,7 +3024,7 @@ Un fournisseur a envoyé une facture et vous voulez que l'espace la doive, avec 
 - Une autre personne décide d'une facture que vous avez saisie ou envoyée : sa page montre **En attente de :** et les noms de celles qui le peuvent.
 - Si personne d'autre ne peut décider, c'est vous : le bouton indique **Approuver (vous êtes la seule personne à pouvoir le faire)**. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. La décision reste sur la page de la facture, sous **Décidé par la seule personne qui le pouvait**, et dans les événements. Dès qu'une deuxième personne peut décider, votre prochaine facture l'attend.
 - Sur un côté test qui n'a jamais été réel, le propriétaire approuve et paie seul sa propre facture, même si une autre personne le pouvait. La page dit qui déciderait du côté réel : voir [À quoi sert un espace de test](#à-quoi-sert-un-espace-de-test).
-- **Vous l'autoriser jusqu'à un montant**, sur une facture en attente, ouvre le réglage **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. En dessous, vous décidez de vos propres factures, avoirs et remboursements, si vous en avez le droit. 0 conserve la règle selon laquelle une autre personne décide. Refuser la vôtre demande toujours une autre personne, sauf si vous êtes la seule.
+- **Vous l'autoriser jusqu'à un montant**, sur une facture en attente, ouvre le réglage **Une seule personne peut approuver une facture de moins de**. En dessous, vous décidez de vos propres factures, avoirs et remboursements, si vous en avez le droit. 0 conserve la règle selon laquelle une autre personne décide. Refuser la vôtre demande toujours une autre personne, sauf si vous êtes la seule.
 - Un mot dit où en est la facture, sur sa page et dans la liste : voir [Où en est une facture fournisseur](#où-en-est-une-facture-fournisseur).
 - Une facture qui demande plus que les marchandises acceptées est **En attente** une fois approuvée. Quand le fournisseur la corrige, touchez **Enregistrer l'avoir** sur sa page : voir [Enregistrer l'avoir d'un fournisseur](#enregistrer-lavoir-dun-fournisseur).
 - Saisir une facture demande **Saisir les factures fournisseur**. La décider demande **Approuver les dépenses**.
@@ -3213,8 +3213,8 @@ Vous voulez voir ce que l'espace doit encore, et enregistrer ce qui a été pay�
 - N'enregistrez que de l'argent réellement versé. Le paiement est déclaré par vous ; il n'est pas confirmé par la banque.
 - Un paiement erroné n'est jamais supprimé. Touchez **Annuler** et donnez la raison. Un paiement déjà appliqué à une facture ne peut pas être annulé.
 - Une compensation garde les ventes et la TVA de la facture ; seul son paiement est expliqué.
-- Un avoir s'applique à une facture approuvée du même fournisseur, même en attente ou payée, et ne reprend jamais plus que ce qu'elle a facturé. Ce qui dépasse le montant ouvert, le fournisseur vous le doit: voir [Où en est une facture fournisseur](#où-en-est-une-facture-fournisseur). Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise n'y est pas comparé.
-- Dans les paramètres de l'espace, **Paiements enregistrés par une seconde personne à partir de (unités monétaires)** signifie qu'un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il paie. 0 désactive la règle. Si la personne qui a approuvé est la seule à pouvoir enregistrer des paiements, elle l'enregistre, et cela reste dans les événements.
+- Un avoir s'applique à une facture approuvée du même fournisseur, même en attente ou payée, et ne reprend jamais plus que ce qu'elle a facturé. Ce qui dépasse le montant ouvert, le fournisseur vous le doit: voir [Où en est une facture fournisseur](#où-en-est-une-facture-fournisseur). Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à celui du réglage **Une seule personne peut approuver une facture de moins de**. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise n'y est pas comparé.
+- Dans les paramètres de l'espace, **Une seconde personne enregistre les paiements à partir de** signifie qu'un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il paie. 0 désactive la règle. Si la personne qui a approuvé est la seule à pouvoir enregistrer des paiements, elle l'enregistre, et cela reste dans les événements.
 - Enregistrer un paiement demande **Enregistrer les paiements aux membres** ; une compensation demande **Émettre les factures et rapprocher les paiements**.
 
 **Voir aussi:** [La page Trésorerie](#la-page-trésorerie)
@@ -3625,10 +3625,10 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 
 **Étapes**
 
-1. Demandez à l’autre entreprise un code de liaison. Son administrateur ouvre **Espace de coworking**, puis **Codes de liaison pour les fournisseurs**, choisit **Créer un code** et le copie avec **Copier le code**. Le code n’est affiché qu’à ce moment ; il sert une fois, pendant deux semaines.
+1. Demandez à l’autre entreprise un code de liaison. Son administrateur ouvre **Espace**, puis **Codes de liaison pour les fournisseurs**, choisit **Créer un code** et le copie avec **Copier le code**. Le code n’est affiché qu’à ce moment ; il sert une fois, pendant deux semaines.
 2. Pour un client ou un fournisseur que vous avez déjà, choisissez **Gérer** sous **Entreprise liée**, saisissez le code et choisissez **Demander à l’entreprise**. Pour un enseignant, faites de même dans sa fiche.
 3. Si vous ne l’avez pas encore, commencez un nouveau client ou fournisseur, saisissez le code sous **Cette entreprise est-elle sur DesKilo ? Saisissez son code** et choisissez **Demander le lien**. La fiche est créée avec le seul nom ; les autres données suivent avec la confirmation.
-4. L’autre entreprise est prévenue dans sa boîte de réception. Son administrateur ouvre **Espace de coworking**, puis **Entreprises liées**, et choisit **Confirmer** ou **Refuser**. À la confirmation, il lui est demandé s’il vous ajoute à ses fournisseurs ou à ses clients : une nouvelle fiche, une fiche existante ou **Ne pas l’ajouter**. Une seule réponse lie alors les deux sens.
+4. L’autre entreprise est prévenue dans sa boîte de réception. Son administrateur ouvre **Espace**, puis **Entreprises liées**, et choisit **Confirmer** ou **Refuser**. À la confirmation, il lui est demandé s’il vous ajoute à ses fournisseurs ou à ses clients : une nouvelle fiche, une fiche existante ou **Ne pas l’ajouter**. Une seule réponse lie alors les deux sens.
 5. Vous recevez la réponse. La fiche dit ensuite avec quelle entreprise elle est liée et depuis quand.
 
 **Bon à savoir**
@@ -3790,9 +3790,9 @@ Si le client veut les articles pour un jour précis, indiquez **Souhaitée pour 
 
 Quand le client a répondu, choisissez **Enregistrer la réponse** sur un devis envoyé : vous enregistrez sa réponse comme émetteur (accepté ou refusé, la date, comment elle vous est parvenue) ; c'est votre trace, pas sa signature, et une offre dont la date est passée ne peut plus être acceptée. Pour un devis accepté, choisissez **Facturer ce devis**, fixez les dates et **Vérifier la facture** : la facture est prévisualisée d'après la révision acceptée et comparée à ce qui a été accepté. Si elle diffère (la date, les données du client ou les faits fiscaux ont changé), vous confirmez que vous l'avez revue ; ce qui ne peut pas encore être émis est nommé. Puis **Émettre la facture** : un devis donne une seule facture, quoi qu'il arrive ensuite à cette facture.
 
-La durée pendant laquelle un nouveau devis reste valable quand vous n’indiquez pas de date de fin, et la validité la plus longue que vous acceptez, sont vos propres réglages : **Validité par défaut d’un devis** (30 jours au départ) et **Validité maximale d’un devis** (365 jours au départ), dans les paramètres de l’espace. Une validité plus longue est refusée à l’enregistrement du devis.
+La durée pendant laquelle un nouveau devis reste valable quand vous n’indiquez pas de date de fin, et la validité la plus longue que vous acceptez, sont vos propres réglages : **Un nouveau devis est valable pendant** (30 jours au départ) et **Un devis peut être valable au maximum** (365 jours au départ), dans les paramètres de l’espace. Une validité plus longue est refusée à l’enregistrement du devis.
 
-**Numéros de ligne.** Chaque ligne d'un devis ou d'une commande client porte un numéro de quatre chiffres au plus, et les lignes se suivent dans l'ordre de leurs numéros. Un nouveau document numérote ses lignes 0010, 0020, 0030 ; une ligne ajoutée à la fin prend le dernier numéro plus 10. Les flèches à côté du numéro d'une ligne la montent ou la descendent : elle prend un numéro entre ses nouvelles voisines (la moitié du premier tout en haut) et les autres lignes gardent le leur. Seulement quand aucun numéro n'y est libre, les lignes suivantes avancent d'un, jusqu'au prochain écart, et une note nomme les lignes modifiées. Vous pouvez saisir un numéro vous-même, écrit comme vous le voulez (007 reste 007) : des chiffres uniquement, de 1 à 9999, et aucun numéro qu'une autre ligne porte déjà (007 et 0007 sont le même numéro). **Renuméroter les lignes** remet chaque ligne à 0010, 0020, …. Une commande faite d'un devis garde les numéros du devis, et le devis et la confirmation de commande imprimés les montrent. L'écart de 10 est votre réglage **Pas des numéros de ligne des devis et commandes**, dans les paramètres de l'espace.
+**Numéros de ligne.** Chaque ligne d'un devis ou d'une commande client porte un numéro de quatre chiffres au plus, et les lignes se suivent dans l'ordre de leurs numéros. Un nouveau document numérote ses lignes 0010, 0020, 0030 ; une ligne ajoutée à la fin prend le dernier numéro plus 10. Les flèches à côté du numéro d'une ligne la montent ou la descendent : elle prend un numéro entre ses nouvelles voisines (la moitié du premier tout en haut) et les autres lignes gardent le leur. Seulement quand aucun numéro n'y est libre, les lignes suivantes avancent d'un, jusqu'au prochain écart, et une note nomme les lignes modifiées. Vous pouvez saisir un numéro vous-même, écrit comme vous le voulez (007 reste 007) : des chiffres uniquement, de 1 à 9999, et aucun numéro qu'une autre ligne porte déjà (007 et 0007 sont le même numéro). **Renuméroter les lignes** remet chaque ligne à 0010, 0020, …. Une commande faite d'un devis garde les numéros du devis, et le devis et la confirmation de commande imprimés les montrent. L'écart de 10 est votre réglage **Les lignes des devis et commandes sont numérotées par pas de**, dans les paramètres de l'espace.
 
 Sur un devis envoyé, **Partager le PDF** ouvre l’offre comme un document : un devis, avec sa propre référence et sa durée de validité, le client, les lignes et ce qu’elles représentent telles qu’elles ont été figées à l’envoi (le net, la TVA par taux et le total). Ce n’est jamais une facture et il ne porte aucun numéro de facture. Vous pouvez le consulter, l’enregistrer ou le partager.
 
@@ -3833,7 +3833,7 @@ Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouv
 
 **Payée d'avance.** Quand de l'argent arrive avant la facture, ouvrez la commande confirmée et choisissez **Enregistrer un paiement** : le client est celui de la commande, le moyen de paiement celui qui y est convenu, et le montant ce qui reste de son total ; changez ce qui diffère. Les paiements d'une commande ne dépassent jamais son total. Comme tout paiement que vous enregistrez pour quelqu'un d'autre, il attend sa confirmation, et d'ici là la commande dit que le montant l'attend. Un client sans compte ne peut pas le confirmer, vos valideurs le font : quelqu'un d'autre que vous, ou vous en tant que propriétaire si la règle de validation des paiements dit **Le propriétaire peut valider le sien**. Ensuite la commande dit combien a été reçu d'avance, et l'argent est un crédit sur le compte du client. Ce n'est pas une facture et aucune TVA n'y est calculée : selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture. Une fois la commande facturée, elle propose **Affecter … à cette facture**, qui ouvre le paiement avec les factures ouvertes du client ; rien n'est affecté tout seul. Si vous annulez la commande, le crédit reste sur le compte du client. Une fois la commande facturée, un paiement s'enregistre sur sa facture, comme sur toute autre : ouvrez-la et touchez **Paiement reçu** ; le même moyen de paiement et ce qui reste dû sont déjà remplis, voir [Suivre une facture](#suivre-une-facture).
 
-**Une remise sur la commande.** Sous **Remise sur la commande** dans l'éditeur, donnez un pourcentage de 0 à 100 sur toute la commande. Chaque ligne qui vend un élément de votre catalogue coûte alors son prix catalogue moins ce pourcentage, et affiche **Remise sur la commande** avec le prix catalogue et le pourcentage à côté. Elle remplace ce qui est convenu avec le client et une promotion, même quand ceux-ci sont plus bas : à côté de la ligne, vous lisez toujours ce que **le prix négocié serait**. Les prix saisis à la main restent, tout comme les lignes qui ne vendent rien du catalogue, des frais de livraison par exemple, et les articles sans prix catalogue. La remise est toujours déduite du prix catalogue : elle compte une seule fois, quel que soit le nombre d'enregistrements. Videz le champ et enregistrez : les lignes reprennent leurs prix configurés. Une modification garde la remise et les prix confirmés ; changez-y la remise et ses lignes sont recalculées. La remise maximale autorisée est le réglage **Remise maximale sur une commande (%)**. Un devis n'a pas de telle remise.
+**Une remise sur la commande.** Sous **Remise sur la commande** dans l'éditeur, donnez un pourcentage de 0 à 100 sur toute la commande. Chaque ligne qui vend un élément de votre catalogue coûte alors son prix catalogue moins ce pourcentage, et affiche **Remise sur la commande** avec le prix catalogue et le pourcentage à côté. Elle remplace ce qui est convenu avec le client et une promotion, même quand ceux-ci sont plus bas : à côté de la ligne, vous lisez toujours ce que **le prix négocié serait**. Les prix saisis à la main restent, tout comme les lignes qui ne vendent rien du catalogue, des frais de livraison par exemple, et les articles sans prix catalogue. La remise est toujours déduite du prix catalogue : elle compte une seule fois, quel que soit le nombre d'enregistrements. Videz le champ et enregistrez : les lignes reprennent leurs prix configurés. Une modification garde la remise et les prix confirmés ; changez-y la remise et ses lignes sont recalculées. La remise maximale autorisée est le réglage **Remise maximale sur une commande**. Un devis n'a pas de telle remise.
 
 **À qui s'adresser.** La fiche d'un client liste, sous **Contacts**, les personnes que vous connaissez chez ce client (affichée tant que les commandes clients sont activées). Qui gère les clients en ajoute une avec **Nouveau contact** : un nom, une fonction, un e-mail, un téléphone et une note, et peut en faire le **Contact préféré**. **Retirer** garde un contact sur les commandes qui le nomment mais ne le propose plus pour rien de nouveau, et **Rétablir** l'annule ; **Effacer** retire les données de la personne du client, et une commande qui la nommait garde sa propre copie. Dans l'éditeur de commande, **Contact** propose les contacts du client, le préféré d'abord, puis, quand le client est lié à une autre entreprise, les personnes de la carte publiée de cette entreprise. Choisissez **Autre personne** pour saisir quelqu'un, et **Enregistrer comme contact** pour le garder comme contact du client. La commande garde une copie de la personne ; une fois la commande confirmée, cette copie est figée, si bien qu'un contact modifié ou effacé plus tard la laisse telle quelle. La page de la commande indique **Contact :**, et le partage de sa confirmation propose d'abord l'e-mail du contact, sinon celui du client.
 
@@ -4227,7 +4227,7 @@ En Allemagne, une vente en caisse est définitive dès qu'une TSE (dispositif te
 
 Chaque vente d'une caisse allemande a alors une transaction TSE dès sa première ligne : le premier article mis dans le panier la démarre, chaque modification du panier met à jour la même transaction, et le paiement la termine et signe la vente. Une fois le paiement demandé, le panier attend la réponse de la TSE : pour le modifier, le paiement de la vente est d'abord annulé, et une vente signée est finalisée telle qu'elle a été signée. Une vente abandonnée avant son paiement (panier vidé, ou laissé pour le client suivant) voit sa transaction annulée auprès de la TSE, et une vente encore ouverte à la clôture de la session de caisse est annulée à ce moment ; ce qui n'a pas pu atteindre la TSE y est annulé dès qu'elle répond de nouveau. Si la caisse n'a pas encore atteint la TSE, elle la sollicite une fois de plus avant de refuser la vente, jamais en boucle. Le ticket imprime la transaction TSE, son début et sa fin, le compteur de signatures, la signature, le numéro de série de la TSE et celui de la caisse, et le code QR de la TSE. Quand la TSE est injoignable, la vente reste définitive, la panne est enregistrée, et le ticket imprime **Panne de la TSE : ce ticket n'est pas signé par la TSE**. Une correction d'une vente allemande (un retour ou l'annulation de ses lignes) est signée de la même façon, comme sa propre transaction avec les montants qu'elle crédite, négatifs, et son ticket les imprime ; la TSE injoignable, elle est définitive avec sa panne. L'argent rendu pour une correction et les espèces entrées dans le tiroir ou sorties de celui-ci sont signés aussi, chacun comme sa propre transaction ; la TSE injoignable, ils sont enregistrés avec la panne. Dans la Démo, la caisse de la maison de Leipzig est allemande : une tasse signée par la TSE puis reprise, le retour signé lui aussi, et une seconde vendue pendant que la TSE était injoignable.
 
-**Mise en service.** Une caisse ne vend qu'une fois mise en service là où elle se trouve. La disponibilité de la caisse (le bouton liste de contrôle de la caisse) indique, sous **Mise en service**, ce que demande le pays : en France sous l'obligation de caisse le **Certificat ou attestation de la version de l'app** et l'**Identifiant d'installation de la caisse** ; en Allemagne la **Certification de la TSE** de la TSS connectée, l'**Enregistrement de la caisse comme client chez le fournisseur TSE** pour chaque caisse, et une TSE connectée en production (une TSS de test ne met rien en service). Le propriétaire enregistre chacune avec **Enregistrer une preuve** : sa référence, la version de l'app qu'elle couvre le cas échéant, et éventuellement sa date de fin de validité. Une preuve enregistrée pour une autre version, un autre site ou une autre TSS, ou échue, ne compte plus. Sans elle, le propriétaire peut **Accorder une exemption** avec son **Motif** et le jour où elle **Expire le**, tous deux obligatoires ; la disponibilité indique alors **Exemptée jusqu'au** ce jour, et ensuite la caisse n'est plus mise en service. La mise en service est vérifiée à nouveau à l'ouverture d'une caisse et avant que chaque vente soit numérotée. Un caissier voit l'état et ses dates ; les preuves, le motif de l'exemption et la raison d'une panne sont montrés au propriétaire et à qui gère les sites. En Allemagne, une caisse dont la TSE ne répond pas continue de vendre, chaque ticket imprimant l'échec de la TSE et le début de la panne ; une fois la panne plus ancienne que le **Délai de panne TSE (heures)** (un réglage du comptoir, 48 par défaut : une valeur du produit, pas un seuil légal, à faire confirmer par un conseiller fiscal), les nouvelles ventes sont refusées jusqu'à ce que la TSE réponde ou que le propriétaire choisisse **Rouvrir les ventes** avec un **Motif**, ce qui rouvre les ventes pour une période de plus. Par défaut, la mise en service ne fait qu'avertir : une caisse non mise en service continue d'ouvrir et de vendre sous un avis disant ce qui manque, chaque session et ticket l'enregistre, et le délai de panne ne fait qu'avertir lui aussi. Le propriétaire passe **Mise en service des caisses** à **Imposer** avec **Changer le mode de mise en service**, accepté seulement une fois les preuves ou une exemption en place ; les refus ci-dessus s'appliquent alors.
+**Mise en service.** Une caisse ne vend qu'une fois mise en service là où elle se trouve. La disponibilité de la caisse (le bouton liste de contrôle de la caisse) indique, sous **Mise en service**, ce que demande le pays : en France sous l'obligation de caisse le **Certificat ou attestation de la version de l'app** et l'**Identifiant d'installation de la caisse** ; en Allemagne la **Certification de la TSE** de la TSS connectée, l'**Enregistrement de la caisse comme client chez le fournisseur TSE** pour chaque caisse, et une TSE connectée en production (une TSS de test ne met rien en service). Le propriétaire enregistre chacune avec **Enregistrer une preuve** : sa référence, la version de l'app qu'elle couvre le cas échéant, et éventuellement sa date de fin de validité. Une preuve enregistrée pour une autre version, un autre site ou une autre TSS, ou échue, ne compte plus. Sans elle, le propriétaire peut **Accorder une exemption** avec son **Motif** et le jour où elle **Expire le**, tous deux obligatoires ; la disponibilité indique alors **Exemptée jusqu'au** ce jour, et ensuite la caisse n'est plus mise en service. La mise en service est vérifiée à nouveau à l'ouverture d'une caisse et avant que chaque vente soit numérotée. Un caissier voit l'état et ses dates ; les preuves, le motif de l'exemption et la raison d'une panne sont montrés au propriétaire et à qui gère les sites. En Allemagne, une caisse dont la TSE ne répond pas continue de vendre, chaque ticket imprimant l'échec de la TSE et le début de la panne ; une fois la panne plus ancienne que ne le permet **La caisse continue sans sa TSE pendant** (un réglage du comptoir, 48 heures par défaut : une valeur du produit, pas un seuil légal, à faire confirmer par un conseiller fiscal), les nouvelles ventes sont refusées jusqu'à ce que la TSE réponde ou que le propriétaire choisisse **Rouvrir les ventes** avec un **Motif**, ce qui rouvre les ventes pour une période de plus. Par défaut, la mise en service ne fait qu'avertir : une caisse non mise en service continue d'ouvrir et de vendre sous un avis disant ce qui manque, chaque session et ticket l'enregistre, et le délai de panne ne fait qu'avertir lui aussi. Le propriétaire passe **Mise en service des caisses** à **Imposer** avec **Changer le mode de mise en service**, accepté seulement une fois les preuves ou une exemption en place ; les refus ci-dessus s'appliquent alors.
 
 <!-- anchor: user.money.till-drawer.dsfinvk -->
 #### Export fiscal et fiche de déclaration (Allemagne)
@@ -4321,7 +4321,7 @@ Activez **Vendre hors ligne, en espèces seulement** (elle suppose la fonction d
 
 La caisse cherche d'elle-même sa connexion, et **Chercher la connexion maintenant** le fait aussitôt. Quand la connexion revient, les ventes sont envoyées dans l'ordre, chacune sous le numéro avec lequel elle a été faite : une vente déjà reçue n'est donc jamais comptée deux fois. La caisse indique alors combien ont été enregistrées et, pour chaque vente refusée par le serveur, pourquoi (par exemple le prix a changé au-delà de ce qui est permis, ou l'article n'est plus vendu) ; les espèces d'une vente refusée restent dans le comptage du tiroir. Si la session a été fermée entre-temps, la caisse dit : « La session a été fermée : ces ventes restent sur l'appareil pour un responsable. » Les ventes restent sur l'appareil jusqu'à ce qu'un responsable les ait traitées.
 
-Trois réglages de l'entreprise bornent ce qui est accepté : **Durée maximale hors ligne (minutes)**, **Nombre maximal de ventes hors ligne par session de caisse** et **Écart de prix toléré hors ligne (%)**. Si les données hors ligne de l'appareil sont illisibles, rien ne se vend hors ligne, et la caisse dit pourquoi. Des données écrites par une version plus récente de l'application attendent sa mise à jour : rien n'est supprimé. Si le stockage de l'appareil n'a pas répondu, **Relire** essaie à nouveau. Des données lisibles mais incohérentes sont réparées par un responsable avec **Réparer les données hors ligne** : chaque vente identifiable est gardée une fois et envoyée, et deux ventes différentes sous un même numéro sont retenues. Des données illisibles sont supprimées par un responsable avec **Supprimer les données hors ligne**, après un avertissement : leurs ventes ne sont pas envoyées. Avant une réparation ou une suppression, les données sont mises de côté sur l'appareil telles quelles, avec qui a décidé ; sans place pour cette copie, rien n'est supprimé. Seul qui peut configurer les caisses répare ou supprime ; un caissier apprend qu'un responsable décide.
+Trois réglages de l'entreprise bornent ce qui est accepté : **La caisse peut vendre sans connexion pendant**, **Ventes sans connexion par session de caisse, au plus** et **Le prix d'une vente sans connexion peut différer de**. Si les données hors ligne de l'appareil sont illisibles, rien ne se vend hors ligne, et la caisse dit pourquoi. Des données écrites par une version plus récente de l'application attendent sa mise à jour : rien n'est supprimé. Si le stockage de l'appareil n'a pas répondu, **Relire** essaie à nouveau. Des données lisibles mais incohérentes sont réparées par un responsable avec **Réparer les données hors ligne** : chaque vente identifiable est gardée une fois et envoyée, et deux ventes différentes sous un même numéro sont retenues. Des données illisibles sont supprimées par un responsable avec **Supprimer les données hors ligne**, après un avertissement : leurs ventes ne sont pas envoyées. Avant une réparation ou une suppression, les données sont mises de côté sur l'appareil telles quelles, avec qui a décidé ; sans place pour cette copie, rien n'est supprimé. Seul qui peut configurer les caisses répare ou supprime ; un caissier apprend qu'un responsable décide.
 
 <!-- anchor: user.money.till.receipts -->
 ### Tickets et réponses de carte à la caisse
@@ -5128,7 +5128,7 @@ Vous voulez activer ou désactiver une seule fonctionnalité.
 
 Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking, et voulez que l’application s’y adapte. Le guide de mise en place le demande à sa première étape ; vous pouvez le changer ici plus tard.
 
-<!-- image: user-workspace-settings--business-kind -->
+<p><img src="images/user-workspace-settings--business-kind.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -5158,7 +5158,7 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 Vous voulez que l'espace sache où il est établi. **Espace** présente la liste de ses rubriques : sur un ordinateur, la liste reste à côté de la rubrique que vous lisez ; sur un téléphone, la liste vient d'abord et une rubrique s'ouvre à sa place.
 
-<p><img src="images/user-workspace-settings--country.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--country.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -5181,7 +5181,7 @@ Vous voulez que l'espace sache où il est établi. **Espace** présente la liste
 
 Vous voulez que les prix et les jours soient comptés comme votre espace les compte.
 
-<p><img src="images/user-workspace-settings--currency-timezone.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--currency-timezone.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -5203,7 +5203,7 @@ Vous voulez que les prix et les jours soient comptés comme votre espace les com
 
 Vous voulez que les invitations et les documents parlent la langue de votre communauté.
 
-<p><img src="images/user-workspace-settings--language.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--language.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -5225,7 +5225,7 @@ Vous voulez que les invitations et les documents parlent la langue de votre comm
 
 Vous voulez que vos factures et vos lettres s'impriment sur le papier qu'utilise votre pays.
 
-<!-- image: user-workspace-settings--paper -->
+<p><img src="images/user-workspace-settings--paper.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -5768,9 +5768,9 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 **Bon à savoir**
 
 - Il faut les droits **Voir les listes de présence des cours** pour lire une liste et **Pointer les présences aux cours** pour pointer. Les administrateurs les ont par défaut ; les autres les reçoivent par la gestion des rôles.
-- L'équipe pointe à partir de 30 minutes avant le début par défaut (réglage **Cours : ouverture du pointage (minutes avant)**) ; une personne se pointe depuis l'app à partir de 15 minutes avant et jusqu'à la fin (**Cours : pointage par la personne (minutes avant)**, 0 le désactive), jamais sur une place que l'équipe a marquée comme absente. Qui se pointe trop tôt lit quand le pointage ouvre : **Le pointage ouvre à 12:00.**
+- L'équipe pointe à partir de 30 minutes avant le début par défaut (réglage **Cours : ouverture du pointage avant le début**) ; une personne se pointe depuis l'app à partir de 15 minutes avant et jusqu'à la fin (**Cours : pointage par la personne ouvert avant le début**, 0 le désactive), jamais sur une place que l'équipe a marquée comme absente. Qui se pointe trop tôt lit quand le pointage ouvre : **Le pointage ouvre à 12:00.**
 - À côté de l'heure d'arrivée, la feuille de présence dit comment la personne a été pointée quand ce n'est pas par l'équipe : **Pointé depuis l'app** pour une personne qui s'est pointée elle-même, **Pointé à l'accueil** pour un badge présenté à la tablette de l'entrée.
-- Les présences closent 30 minutes après la fin par défaut (réglage **Cours : clôture des présences (minutes après)**) : plus personne n'est pointé ni marqué ensuite, et qui n'est pas venu compte alors comme absent selon la règle d'absence de l'entreprise.
+- Les présences closent 30 minutes après la fin par défaut (réglage **Cours : les présences restent ouvertes après la fin pendant**) : plus personne n'est pointé ni marqué ensuite, et qui n'est pas venu compte alors comme absent selon la règle d'absence de l'entreprise.
 - Après la clôture, une personne marquée absente qui était bien là peut encore compter : touchez **Signaler un pointage tardif** sur sa ligne. C'est une demande que les validateurs décident (règle de validation **Pointage tardif à un cours**) ; la ligne reste **N'est pas venu** tant qu'elle n'est pas acceptée. Acceptée, la personne compte comme pointée et ce que sa place a consommé revient une fois ; refusée, rien ne change. Une place est examinée une seule fois, et la demande n'a pas de délai.
 - Sur une séance de **Les miennes** encore à venir, touchez **Demander un remplaçant** si vous ne pouvez pas l'assurer. Ajoutez une note si vous le souhaitez et touchez **Envoyer la demande** : les personnes qui planifient les séances la reçoivent une fois et en décident (règle de validation **Remplaçant pour une séance**). Vous restez l'intervenant de la séance jusqu'à ce que la planification le change ; tant qu'une demande est ouverte, une seconde pour la même séance est refusée.
 - Au-dessus des personnes d'une séance figure sa **Note de la séance** : une courte note logistique (la salle a changé, les tapis à apporter), de 500 caractères au plus. Touchez **Écrire une note** ou **Modifier la note**, puis **Enregistrer la note** ; la note indique qui l'a écrite en dernier et quand, et une note vide la supprime. L'intervenant de la séance et les personnes qui réservent pour tout intervenant la lisent et l'écrivent ; un autre intervenant n'en voit rien. La santé d'un client ou les détails de son dossier n'y figurent jamais : ils relèvent du dossier client.
@@ -5965,7 +5965,7 @@ Une entreprise peut tenir ses registres de confidentialité : ses **Politiques d
 
 Vos articles, devis et factures sont mesurés dans des unités, et certaines se convertissent en d’autres : 1 km vaut 1000 m. Chaque entreprise commence avec les unités usuelles (pièce, g, kg, ml, cl, l, mm, cm, m, km, m², min, h) ; vous ajoutez les vôtres, par exemple un touret de câble de 50 m.
 
-<!-- image: user-workspace-settings--units -->
+<p><img src="images/user-workspace-settings--units.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6010,7 +6010,7 @@ Un terminal de caisse est le petit écran du comptoir qui encaisse. Vous le reli
 - **Retrouvé de lui-même.** Un terminal relié par cet appareil est relié de nouveau de lui-même quand il revient : après que son câble a été débranché puis rebranché, après la veille de l'ordinateur, sur un autre port, ou quand DesKilo redémarre. Entre-temps, **Terminaux sur cet appareil** indique qu'il est recherché, avec le nombre d'essais ; une fois la recherche terminée, il indique que le terminal n'a pas été retrouvé, et **Oublier** arrête de le chercher. **Arrêter** sur un terminal met aussi fin à cela. Un terminal que vous venez d'installer depuis cet appareil est relié dès qu'il démarre, sans appuyer de nouveau sur **Connecter par cet appareil**. Chaque port indique ce qu'il est (le port d'installation du terminal, son USB propre, ou un port de type inconnu) et pourquoi il ne peut pas servir : une autre application l'utilise, l'ordinateur le refuse, ou le pilote de la puce USB du terminal n'est pas installé. Dans la même fenêtre **Délais d'attente**, **Retrouver un terminal** règle le premier essai (après 2 secondes), la pause la plus longue entre deux essais (60 secondes), quand arrêter de chercher (après 60 minutes) et combien de temps un port attend qu'un terminal se nomme (12 secondes). Ils sont gardés sur cet appareil seulement.
 - Un terminal à écran tactile réglé pour suivre l'application (son usage **auto**) affiche lui aussi un code QR qui change, et se connecte de lui-même comme un terminal sans écran tactile : touchez **Connecter**, rien à taper.
 - Un code présenté trop souvent par un mauvais terminal est épuisé (5 fois par défaut). Les deux nombres se trouvent dans les paramètres de l'entreprise : **Code de connexion d'un appareil : minutes** et **Code de connexion d'un appareil : essais**.
-- Un terminal ne vend que pour un caissier qui l'a autorisé, depuis sa propre connexion. **Caissier d'un appareil : minutes** (30 par défaut) fixe la durée d'une autorisation, jamais plus longue que la connexion du caissier ; se déconnecter y met fin.
+- Un terminal ne vend que pour un caissier qui l'a autorisé, depuis sa propre connexion. **Un caissier reste connecté à un terminal de caisse pendant** (30 minutes par défaut) fixe la durée d'une autorisation, jamais plus longue que la connexion du caissier ; se déconnecter y met fin.
 - **Vendre sur un terminal de caisse.** Dans **Caisses et tiroirs**, **Terminaux de caisse** liste les terminaux reliés pour toute personne qui peut vendre. Un terminal qui **Demande un caissier** propose **Vendre sur ce terminal en mon nom** : il vend dès lors à votre nom, jusqu'à l'heure indiquée (**Vous vendez dessus jusqu'à** …). **Terminer** l'arrête ; le terminal garde son panier et demande de nouveau un caissier. Dans **Appareils**, chaque terminal indique qui vend dessus et jusqu'à quand, et le propriétaire peut le **Terminer**.
 - Un terminal affiche au plus 6 pages de la disposition de sa caisse, et 24 touches par page. Quand la disposition publiée est plus grande, la fiche du terminal dans **Appareils** le dit, et le terminal garde la disposition qu'il avait.
 - **Aperçu sur le terminal** montre ce qu'un terminal affiche de la disposition publiée de sa caisse, avant de relier un terminal (une fois la caisse choisie) et sur la fiche de chaque terminal : chaque page aux proportions du terminal, les touches qu'il exécute, et celles qu'il grise avec la raison : un article qui n'est plus vendu, une touche de catégorie dont il n'affiche pas la page, ou une touche qu'il n'exécute pas encore (seulement à la caisse de l'application).
@@ -6136,17 +6136,17 @@ Vous gérez deux entreprises ou plus et voulez voir d'un coup d'œil où en est 
 
 Vous voulez votre adresse postale sur le papier que l'espace envoie.
 
-<p><img src="images/user-workspace-settings--address.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--address.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
-1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sous **Informations générales**, remplissez **Adresse de l'espace**.
-2. Touchez **Enregistrer**.
+1. Dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), sous **Informations générales**, touchez **Adresse de l'espace** : [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity) s'ouvre.
+2. Remplissez la rue, le code postal et la ville, puis touchez **Enregistrer**.
 
 **Bon à savoir**
 
-- C'est un texte libre, imprimé tel quel sur les courriers et les factures.
-- L'adresse structurée dont une facture électronique a besoin est une saisie distincte, sous l'identité juridique.
+- L'adresse se saisit une seule fois : les courriers, les factures et les factures électroniques la prennent là.
+- Seul un propriétaire peut la modifier. Les autres personnes qui ouvrent cette page la lisent.
 
 **Voir aussi:** [Pays](#pays)
 
@@ -6157,7 +6157,7 @@ Vous voulez votre adresse postale sur le papier que l'espace envoie.
 
 Vous voulez que les membres trouvent le groupe WhatsApp de votre communauté.
 
-<p><img src="images/user-workspace-settings-community--whatsapp-group.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-community--whatsapp-group.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6179,7 +6179,7 @@ Vous voulez que les membres trouvent le groupe WhatsApp de votre communauté.
 
 Vous voulez que les invitations vous ressemblent, dans chaque langue que vous utilisez.
 
-<p><img src="images/user-workspace-settings-community--invitation-message.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-community--invitation-message.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6203,7 +6203,7 @@ Vous voulez que les invitations vous ressemblent, dans chaque langue que vous ut
 
 Vous voulez que chaque personne qui rejoint l'espace commence avec le même abonnement et la même règle quand ses jours sont épuisés.
 
-<p><img src="images/user-workspace-settings-members--defaults.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-members--defaults.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6230,7 +6230,7 @@ Un studio planifie par pas de cinq minutes, un bureau réserve à la demi-journ�
 
 **Étapes**
 
-1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), touchez **Valeurs des réglages** et allez à **Calendrier**.
+1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), touchez **Activité** → **Valeurs des réglages** et allez à **Réservations**.
 2. Choisissez les **Heures affichées** et les **Jours d’une semaine**, puis ce qui s'ouvre d'abord : **Première vue sur ordinateur** et **Première vue sur téléphone**.
 3. Réglez **Pas de déplacement** et **Durée d’un nouvel élément** sur les minutes de votre entreprise.
 4. Sous **Ce que représente une couleur**, choisissez si une couleur désigne le cours, la personne ou la salle.
@@ -6250,7 +6250,7 @@ Un studio planifie par pas de cinq minutes, un bureau réserve à la demi-journ�
 
 Vous voulez que l'application emploie vos mots : un autre nom pour une place, pour un état sur le plan, pour un onglet.
 
-<p><img src="images/user-workspace-settings-wording.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-wording.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6274,7 +6274,7 @@ Vous voulez que l'application emploie vos mots : un autre nom pour une place, po
 
 Vous voulez que l'application porte votre couleur. Choisissez-en une et l'application en déduit ses thèmes clair et sombre.
 
-<p><img src="images/user-workspace-settings-colours--colours.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--colours.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6298,7 +6298,7 @@ Vous voulez que l'application porte votre couleur. Choisissez-en une et l'applic
 
 Vous voulez que votre espace se distingue facilement des autres auxquels une personne appartient.
 
-<p><img src="images/user-workspace-settings-colours--pattern.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--pattern.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6319,7 +6319,7 @@ Vous voulez que votre espace se distingue facilement des autres auxquels une per
 
 Vous voulez une petite marque qui représente l'espace : des lettres sur une couleur, ou votre propre logo.
 
-<p><img src="images/user-workspace-settings-colours--branding.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--branding.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6342,7 +6342,7 @@ Vous voulez une petite marque qui représente l'espace : des lettres sur une cou
 
 Vous avez dessiné le plan sur une photo et voulez que la pièce apparaisse à travers le mobilier.
 
-<p><img src="images/user-workspace-settings-appearance--desk-transparency.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-appearance--desk-transparency.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6366,7 +6366,7 @@ Vous voulez que les personnes extérieures à votre espace le trouvent et voient
 
 Choisissez **Équipements** et **Accessibilité** uniquement pour des faits que vous pouvez confirmer. Une case non cochée ne publie aucune information sur ce point ; elle ne signifie pas que l’entreprise est inaccessible. Les **Horaires d’ouverture** suivent les jours, les heures et le fuseau configurés pour une entreprise avec des places réservables. Utilisez **Modifier les disponibilités** pour les changer. Tant que ces horaires ne sont pas configurés, la page indique **Non publié**. Une entreprise sans places réservables peut rédiger une note sur ses horaires habituels dans son propre fuseau. Il ne s’agit ni d’une disponibilité en temps réel ni d’une liste de fermetures. Modifier un autre champ conserve ces faits ; décocher un choix le retire de la liste publiée.
 
-<p><img src="images/user-workspace-settings-public-page.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-public-page.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -6629,7 +6629,7 @@ Vous voulez certains documents pour tout le monde et d'autres pour le bureau seu
 
 Vous voulez un fichier contenant le plan et les réglages, pour le garder en sauvegarde, le réutiliser ou le déplacer vers un autre espace.
 
-<p><img src="images/user-workspace-settings-tools--tools.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-tools--tools.fr.b800f8256.jpg" width="280"></p>
 
 **Étapes**
 
@@ -7232,7 +7232,7 @@ Vous voulez choisir quand partent les deux factures automatiques : l'abonnement 
 
 **Étapes**
 
-1. Ouvrez [Espace de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) et le groupe **Paiements et facturation**.
+1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) et le groupe **Paiements et facturation**.
 2. Touchez **Calendrier de facturation**.
 3. Sous **Abonnement, à l’avance**, activez ou désactivez **Émettre automatiquement** et choisissez **Jours avant le début du mois**. La ligne en dessous indique la date obtenue.
 4. Sous **Le mois qui vient de finir**, activez ou désactivez **Émettre automatiquement**. Activez **Même s’il n’y a rien à payer** pour envoyer un document à zéro.
@@ -7507,7 +7507,7 @@ Vous voulez que vos factures vous désignent correctement : qui vous êtes, comm
 
 **Étapes**
 
-1. Ouvrez [Espace de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) et touchez **Identité légale et facturation électronique**, ou allez directement à [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) et touchez **Identité légale et facturation électronique**, ou allez directement à [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Avancez de haut en bas : le régime de TVA d'abord, puis les identifiants, l'adresse et les **Mentions de facturation**.
 3. Touchez **Enregistrer** : le bouton reste visible sous la page et n'est proposé qu'une fois quelque chose modifié. Dans une fenêtre large, le nom de chaque section se tient à côté de ses champs.
 
@@ -8694,14 +8694,14 @@ Un paiement est déjà sur le compte du client, par exemple depuis le relevé ba
 
 L'entreprise doit de l'argent à un client sur un avoir, et vous enregistrez qu'il a été remboursé.
 
-<p><img src="images/user-invoicing-refunds--refund.en.b37e2c0fb.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds--refund.en.b800f8256.jpg" width="280"></p>
 
 *L’entreprise doit ce remboursement*
 
 <details>
 <summary>Capture complète (en anglais)</summary>
 
-<p><img src="images/user-invoicing-refunds.en.b37e2c0fb.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds.en.b800f8256.jpg" width="280"></p>
 
 </details>
 
@@ -9337,7 +9337,7 @@ Vous exploitez une installation et une nouvelle version de l'application arrive.
 
 1. Mettez d'abord le serveur à jour : appliquez ses nouvelles migrations, puis ses fonctions. Rien ne change pour les membres : une application déjà installée continue de fonctionner, car le serveur ne fait qu'ajouter.
 2. Publiez l'application. Avant tout envoi, le train de publication lit l'installation qu'il dessert et s'arrête, en nommant les migrations manquantes, quand l'installation est en retard, refuse la nouvelle application ou ne peut pas être lue. Une fois l'application publiée, la version du serveur y indique *À jour*, et une ancienne application indique *Le serveur est plus récent que cette app — mettez l'app à jour dès que possible*.
-3. Enregistrez le jour où la nouvelle application est disponible sur chaque canal : [Profils](https://fdittgen-png.github.io/deskilo/#/profiles) → **Tous les espaces (opérateur de la plateforme)** → **Disponibilité des applications** → **Ajouter un justificatif**, un justificatif par canal, avec sa preuve. Les canaux comptés sont ceux promis sous **Réglages de la plateforme (valeurs par défaut)** → **Versions de l'application**.
+3. Enregistrez le jour où la nouvelle application est disponible sur chaque canal : [Profils](https://fdittgen-png.github.io/deskilo/#/profiles) → **Tous les espaces (opérateur de la plateforme)** → **Disponibilité des applications** → **Ajouter un justificatif**, un justificatif par canal, avec sa preuve. Les canaux comptés sont ceux promis sous **Réglages de la plateforme (valeurs par défaut)** → **Technique**.
 4. Lisez le relèvement au plus tôt dans **Disponibilité des applications** : le jour où l'application est devenue disponible sur le dernier canal promis, plus le **Délai de prise en charge des anciennes applications**. Tant qu'un canal promis n'a pas de justificatif, le numéro indique *Pas encore dû* avec les canaux qui manquent.
 5. À partir de ce jour, relevez l'application la plus ancienne acceptée par l'installation, dans une migration à part qui appelle d'abord `public.app_floor_raise_check(<numéro>)`. Avant ce jour, ou tant qu'un canal promis n'a pas de justificatif, la migration est refusée (DKY01) et rien n'en est appliqué. Une application sous le nouveau plancher affiche **Cette application doit être mise à jour** avec la façon de la mettre à jour sur sa plateforme ; rien de ce que le membre a saisi n'est perdu.
 
@@ -9371,7 +9371,7 @@ Vous exploitez l'installation et enregistrez depuis quand chaque application est
 - Seul le propriétaire de la plateforme lit et enregistre les justificatifs.
 - Le relèvement au plus tôt est le jour où une application de ce numéro ou d'un plus récent est devenue disponible sur le dernier canal promis, plus le délai de prise en charge.
 - Un justificatif n'est jamais modifié ni supprimé. Parmi les justificatifs d'un même numéro et d'un même canal, le jour le plus tardif compte : une correction n'avance jamais le relèvement.
-- Les canaux promis sont les réglages **Versions de l'application** sous **Réglages de la plateforme (valeurs par défaut)**. Sans canal promis, aucun jour n'est calculé et une migration qui relève le plancher est toujours refusée.
+- Les canaux promis sont les réglages **Technique** sous **Réglages de la plateforme (valeurs par défaut)**. Sans canal promis, aucun jour n'est calculé et une migration qui relève le plancher est toujours refusée.
 
 **Voir aussi:** [Publier une nouvelle version : le serveur d'abord](#publier-une-nouvelle-version--le-serveur-dabord)
 
