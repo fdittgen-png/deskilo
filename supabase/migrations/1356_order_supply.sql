@@ -10,10 +10,11 @@
 --
 --   * left = available + on_order + needed. Available is what is on hand in the real places of the business after what
 --     other orders were promised. On order is what suppliers were asked for, after what those other orders still take of
---     it. The rest is needed. A purchase draft brings nothing yet.
+--     it. The rest is needed. A purchase draft brings nothing yet: what drafts hold of the needed goods is told beside
+--     it (in_drafts), and the one draft that holds something of the order is named (draft_id).
 --   * Two lines of one item share what is there, in the order of the lines. Stock is counted per item.
 --   * A unit that cannot be converted makes the figures unknown: only what is left is told, in the unit of the line.
---   * Whoever may buy also reads the offers at a line that needs something: each active article of an active supplier,
+--   * Whoever may buy also reads the offers for what is needed and stands in no draft yet: each active article of an active supplier,
 --     with quantity, price, day of arrival and how that day stands to the day wanted. What is unknown is told as null.
 --     Another currency is told as it is, never converted.
 --
@@ -111,7 +112,7 @@ begin
         from need n where n.item_id is not null group by n.item_id
     ), pool as (
       select i.item_id, i.unread or coalesce(k.unread, 0) > draft.unread as unread, coming.expected_on,
-             coalesce(k.on_order, 0) as on_order,
+             coalesce(k.on_order, 0) as on_order, coalesce(k.in_drafts, 0) as in_drafts,
              -- below zero, it is what other orders still take of the goods on their way
              hand.quantity - (coalesce(k.promised, 0) - i.own) as free
         from item i
@@ -124,7 +125,7 @@ begin
            from public.purchase_orders o join public.purchase_order_lines l on l.order_id = o.id
           where o.workspace_id = p_workspace_id and o.state in ('sent', 'partly_received') and o.closed_at is null
             and l.service_id = i.item_id and l.quantity - l.received_quantity - l.rejected_quantity > 0) coming
-       -- purchase drafts count for nothing here, so one in a strange unit must not hide the figures
+       -- a purchase draft in a strange unit adds nothing to in_drafts, and must not hide the other figures
        cross join lateral (
          select count(*) as unread
            from public.purchase_orders o join public.purchase_order_lines l on l.order_id = o.id
@@ -134,7 +135,7 @@ begin
             and not exists (select 1 from public.unit_factor(p_workspace_id, s.id, nullif(btrim(l.unit), ''), s.inventory_unit))) draft
     ), shelf as (
       -- an earlier line of the same item takes first
-      select n.*, p.expected_on, p.on_order as coming, p.free, coalesce(p.unread, true) as unread,
+      select n.*, p.expected_on, p.on_order as coming, p.in_drafts as drafts, p.free, coalesce(p.unread, true) as unread,
              least(n.need, greatest(greatest(p.free, 0) - coalesce(sum(n.need) over earlier, 0), 0)) as available
         from need n left join pool p on p.item_id = n.item_id
       window earlier as (partition by n.item_id order by n.pos rows between unbounded preceding and 1 preceding)
@@ -143,19 +144,35 @@ begin
                - coalesce(sum(h.need - h.available) over earlier, 0), 0)) as on_order
         from shelf h
       window earlier as (partition by h.item_id order by h.pos rows between unbounded preceding and 1 preceding)
-    ), told as (
+    ), short as (
       select w.*, w.need - w.available - w.on_order as needed from way w
+    ), told as (
+      select s.*, least(s.needed, greatest(s.drafts - coalesce(sum(s.needed) over earlier, 0), 0)) as in_drafts
+        from short s
+      window earlier as (partition by s.item_id order by s.pos rows between unbounded preceding and 1 preceding)
+    ), holder as (
+      -- the purchase drafts whose lines in_drafts counts, for an item that is needed
+      select distinct o.id
+        from public.purchase_orders o join public.purchase_order_lines l on l.order_id = o.id
+        join public.services s on s.id = l.service_id
+       where o.workspace_id = p_workspace_id and o.state = 'draft' and o.closed_at is null
+         and l.service_id in (select t.item_id from told t where not t.unread and t.needed > 0)
+         and l.quantity - l.received_quantity - l.rejected_quantity > 0
+         and exists (select 1 from public.unit_factor(p_workspace_id, s.id, nullif(btrim(l.unit), ''), s.inventory_unit))
     )
-    select case when count(*) > 0 then jsonb_build_object('order_id', v_o.id, 'lines', jsonb_agg(
+    select case when count(*) > 0 then jsonb_build_object('order_id', v_o.id,
+             'draft_id', (select case when count(*) = 1 then min(h.id::text) end from holder h), 'lines', jsonb_agg(
              jsonb_build_object('line_id', t.line_id, 'item_id', t.item_id, 'variant_id', t.variant_id, 'unread', t.unread)
              || case when t.unread
                   then jsonb_build_object('unit', t.unit, 'left', trim_scale(t.quantity)::text, 'available', null,
-                                          'on_order', null, 'expected_on', null, 'needed', null)
+                                          'on_order', null, 'expected_on', null, 'needed', null, 'in_drafts', null)
                   else jsonb_build_object('unit', coalesce(t.inventory_unit, t.unit), 'left', trim_scale(t.need)::text,
                          'available', trim_scale(t.available)::text, 'on_order', trim_scale(t.on_order)::text,
-                         'expected_on', case when t.on_order > 0 then t.expected_on end, 'needed', trim_scale(t.needed)::text) end
-             || case when v_buys and not t.unread and t.needed > 0
-                  then jsonb_build_object('offers', public.order_supply_offers(p_workspace_id, t.item_id, t.variant_id, t.needed, t.wanted_on))
+                         'expected_on', case when t.on_order > 0 then t.expected_on end, 'needed', trim_scale(t.needed)::text,
+                         'in_drafts', trim_scale(t.in_drafts)::text) end
+             || case when v_buys and not t.unread and t.needed > t.in_drafts
+                  then jsonb_build_object('offers', public.order_supply_offers(p_workspace_id, t.item_id, t.variant_id,
+                                                                               t.needed - t.in_drafts, t.wanted_on))
                   else '{}'::jsonb end
              order by t.pos)) end
       from told t

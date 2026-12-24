@@ -23,8 +23,15 @@ import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../demo_table.dart';
 
-/// What a purchase order still brings of one item, in the line's own unit; [draft]: it is not ordered yet.
-typedef DemoOpenOrderLine = ({String itemId, String unit, ExactQuantity left, bool draft, DateTime? expectedOn});
+/// What the purchase order [orderId] still brings of one item, in the line's own unit; [draft]: it is not ordered yet.
+typedef DemoOpenOrderLine = ({
+  String orderId,
+  String itemId,
+  String unit,
+  ExactQuantity left,
+  bool draft,
+  DateTime? expectedOn,
+});
 
 /// A line of what is low, as a draft order takes it from the supplier's article.
 typedef DemoReplenishedLine = ({String itemId, String description, String unit, ExactQuantity quantity, int unitPriceCents});
@@ -65,6 +72,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
         final left = l.ordered - l.receivedQuantity - l.rejectedQuantity;
         if (l.serviceId case final item? when left > ExactQuantity.zero) {
           yield (
+            orderId: o.id,
             itemId: item,
             unit: l.unit,
             left: left,

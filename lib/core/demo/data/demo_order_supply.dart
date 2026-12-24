@@ -25,20 +25,26 @@ typedef DemoGoodsNeed = ({
 typedef DemoSupplyOf =
     Future<OrderSupply> Function(String orderId, List<DemoGoodsNeed> needs, {required bool promised});
 
-/// What the lines of one order may still take of an item: from the shelf, and from what is on its way.
+/// What the lines of one order may still take of an item: from the shelf, from what is on its way, and of what is needed
+/// beyond that from the purchase drafts.
 class _Pool {
-  _Pool(this.shelf, this.way);
+  _Pool(this.shelf, this.way, this.drafts);
 
   ExactQuantity shelf;
   ExactQuantity way;
+  ExactQuantity drafts;
 
-  /// Takes up to [need], first from the shelf: an earlier line of the order takes before a later one.
-  ({ExactQuantity available, ExactQuantity coming}) take(ExactQuantity need) {
+  /// Takes up to [need], first from the shelf: an earlier line of the order takes before a later one. What the drafts
+  /// hold is a part of what is needed.
+  ({ExactQuantity available, ExactQuantity coming, ExactQuantity needed, ExactQuantity drafted}) take(ExactQuantity need) {
     final available = _least(need, shelf);
     final coming = _least(need - available, way);
     shelf -= available;
     way -= coming;
-    return (available: available, coming: coming);
+    final needed = need - available - coming;
+    final drafted = _least(needed, drafts);
+    drafts -= drafted;
+    return (available: available, coming: coming, needed: needed, drafted: drafted);
   }
 
   static ExactQuantity _least(ExactQuantity a, ExactQuantity b) => a < b ? a : b;
@@ -68,10 +74,17 @@ class DemoOrderSupply {
     for (final item in {for (final n in needs) ?n.itemId}) {
       pools[item] = await _poolOf(item, [for (final n in needs) if (n.itemId == item) n], promised: promised);
     }
-    return OrderSupply(
-      orderId: orderId,
-      lines: [for (final n in needs) await _lineOf(n, pools[n.itemId], buys: buys)],
-    );
+    final lines = [for (final n in needs) await _lineOf(n, pools[n.itemId], buys: buys)];
+    return OrderSupply(orderId: orderId, draftId: _draftOf({for (final l in lines) if (l.lacks) l.itemId}), lines: lines);
+  }
+
+  /// The one purchase draft that holds something of [items]; null when none does, or several do.
+  String? _draftOf(Set<String?> items) {
+    final drafts = {
+      for (final l in _purchases.openLines)
+        if (l.draft && items.contains(l.itemId) && _inStock(l.itemId, l.unit, l.left) != null) l.orderId,
+    };
+    return drafts.length == 1 ? drafts.single : null;
   }
 
   /// What the lines [own] of the order may take of [item]; null when a line of the item, theirs or another order's,
@@ -89,7 +102,7 @@ class DemoOrderSupply {
     final free = _held(item) - others;
     // below zero, it is what the other orders still take of the goods on their way
     final way = free.isNegative ? outlook.onOrder + free : outlook.onOrder;
-    return _Pool(_atLeastZero(free), _atLeastZero(way));
+    return _Pool(_atLeastZero(free), _atLeastZero(way), outlook.inDrafts);
   }
 
   /// The line [n] with its part of [pool]; without one, only what is left of it is told, in its own unit.
@@ -99,8 +112,8 @@ class DemoOrderSupply {
     if (item == null || need == null || pool == null) {
       return OrderSupplyLine(lineId: n.lineId, itemId: item, variantId: n.variantId, unit: n.unit ?? '', left: n.left);
     }
-    final (:available, :coming) = pool.take(need);
-    final needed = need - available - coming;
+    final (:available, :coming, :needed, :drafted) = pool.take(need);
+    final toOrder = needed - drafted;
     return OrderSupplyLine(
       lineId: n.lineId,
       itemId: item,
@@ -111,7 +124,8 @@ class DemoOrderSupply {
       onOrder: coming,
       expectedOn: coming.isZero ? null : _expectedOn(item),
       needed: needed,
-      offers: buys && !needed.isZero ? await _offers(item, n, needed) : null,
+      inDrafts: drafted,
+      offers: buys && !toOrder.isZero ? await _offers(item, n, toOrder) : null,
     );
   }
 
@@ -132,7 +146,7 @@ class DemoOrderSupply {
     return held;
   }
 
-  /// The lines of purchase drafts for [item] in a unit that cannot be read: no draft counts, so they hide no figure.
+  /// The lines of purchase drafts for [item] in a unit that cannot be read: they add nothing and hide no figure.
   int _unreadDrafts(String item) => _purchases.openLines
       .where((l) => l.draft && l.itemId == item && _inStock(item, l.unit, l.left) == null)
       .length;

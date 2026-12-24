@@ -32,7 +32,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException,
 const _beans = 'demo-item-beans';
 ExactQuantity _q(String text) => ExactQuantity.parse(text);
 
-/// A line of the server's answer: 12 mugs, 4 there, 3 on their way, 5 needed.
+/// A line of the server's answer: 12 mugs, 4 there, 3 on their way, 5 needed, of which 2 stand in a draft.
 Map<String, Object?> _line([Map<String, Object?> over = const {}]) => {
   'line_id': 'l-1',
   'item_id': 'mug',
@@ -43,6 +43,7 @@ Map<String, Object?> _line([Map<String, Object?> over = const {}]) => {
   'on_order': '3',
   'expected_on': '2026-12-30',
   'needed': '5',
+  'in_drafts': '2',
   'unread': false,
   ...over,
 };
@@ -109,6 +110,7 @@ void main() {
       final sent = <({String path, Object? body})>[];
       final supply = (await _read({
         'order_id': 'o-1',
+        'draft_id': 'p-7',
         'lines': [
           _line({'offers': [_offer(), _offer({'unit_price_cents': null, 'total_cents': null, 'currency': null, 'arrives_on': null, 'days_late': null})]}),
         ],
@@ -117,6 +119,7 @@ void main() {
       expect(sent.single.body, {'p_workspace_id': 'ws-1', 'p_order_id': 'o-1'});
       final line = supply.lines.single;
       expect((_figures(line), line.unit, line.expectedOn, line.unread, supply.lacks), ('12 = 4 + 3 + 5', 'piece', DateTime(2026, 12, 30), false, true));
+      expect((line.inDrafts?.text, line.toOrder.text, supply.draftId), ('2', '3', 'p-7'));
       final [offer, unknown] = line.offers!;
       expect((offer.mappingId, offer.supplierName, offer.preferred, offer.quantity.text), ('m-1', 'Supplier A', true, '5'));
       expect((offer.unitPriceCents, offer.totalCents, offer.currency, offer.arrivesOn, offer.daysLate), (2500, 12500, 'EUR', DateTime(2026, 12, 26), -2));
@@ -132,9 +135,10 @@ void main() {
     test('a line whose unit cannot be read tells what is left and nothing else', () async {
       final supply = (await _read({
         'order_id': 'o-1',
-        'lines': [_line({'unit': 'crate', 'left': '2', 'available': null, 'on_order': null, 'expected_on': null, 'needed': null, 'unread': true})],
+        'lines': [_line({'unit': 'crate', 'left': '2', 'available': null, 'on_order': null, 'expected_on': null, 'needed': null, 'in_drafts': null, 'unread': true})],
       }))!;
       expect((_figures(supply.lines.single), supply.lines.single.unread, supply.lacks), ('2 = null + null + null', true, false));
+      expect((supply.lines.single.inDrafts, supply.lines.single.toOrder, supply.draftId), (null, ExactQuantity.zero, null));
     });
 
     test('no answer, and a server that does not know the question, say nothing', () async {
@@ -208,6 +212,34 @@ void main() {
       expect((await b.beans(['10'])).map(_figures), ['10 = 0 + 8.5 + 1.5']);
       // the promise is this very order's own
       expect((await b.beans(['20'], promised: true)).map(_figures), ['20 = 12.5 + 7.5 + 0']);
+    });
+
+    test('what stands in a purchase draft is told, shared by the lines and offered no more; two drafts name none', () async {
+      expect((await b.beans(['40'])).single.inDrafts?.text, '0');
+      Future<String> draft(String quantity, String request) async => (await b.reorder.createDraft(
+        b.key.id,
+        supplierId: (await b.beans(['40'])).single.offers!.single.supplierId,
+        lines: [ReplenishmentLine(pointId: '', itemId: _beans, itemName: 'Beans', siteCode: '', unit: 'kg', quantity: _q(quantity))],
+        requestId: request,
+      )).orderId!;
+      Future<OrderSupply> asked(List<String> needs) => b.supplies.of('o', [
+        for (final (i, q) in needs.indexed)
+          (lineId: '$i', itemId: _beans, variantId: null, unit: 'kg', left: _q(q), wantedOn: null),
+      ], promised: false, buys: true);
+
+      final first = await draft('5', 'r-1');
+      final held = b.purchases.orders.last.lines.single.ordered;
+      final part = await asked(['80']);
+      expect((_figures(part.lines.single), part.lines.single.inDrafts, part.draftId), ('80 = 12.5 + 16 + 51.5', held, first));
+      expect(part.lines.single.toOrder, _q('51.5') - held);
+      expect(part.lines.single.offers!.single.quantity >= part.lines.single.toOrder, isTrue);
+      final shared = await asked(['30', '40']);
+      expect([for (final l in shared.lines) l.inDrafts!.text], ['1.5', (held - _q('1.5')).text]);
+      expect((shared.lines.first.offers, shared.lines.first.lacks), (null, true));
+      // enough on the shelf: the draft is not of this order
+      expect((await asked(['10'])).draftId, isNull);
+      await draft('5', 'r-2');
+      expect((await asked(['80'])).draftId, isNull);
     });
 
     test('a unit that cannot be read, a reader who may not buy, an order without goods', () async {

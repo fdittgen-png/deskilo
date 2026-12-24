@@ -16,16 +16,23 @@ abstract interface class OrderSupplyReader {
 /// What the goods lines of one order still need, in the order of the lines.
 @immutable
 class OrderSupply {
-  const OrderSupply({required this.orderId, required this.lines});
+  const OrderSupply({required this.orderId, required this.lines, this.draftId});
 
   /// Reads the server's answer; null when it says nothing about the order.
   static OrderSupply? read(Object? json) {
     if (json == null) return null;
     final r = JsonReader.of(json, context: 'order_supply_v1');
-    return OrderSupply(orderId: r.string('order_id'), lines: r.objects('lines', OrderSupplyLine.fromJson));
+    return OrderSupply(
+      orderId: r.string('order_id'),
+      draftId: r.stringOrNull('draft_id'),
+      lines: r.objects('lines', OrderSupplyLine.fromJson),
+    );
   }
 
   final String orderId;
+
+  /// The one purchase draft that holds something the order needs; null when none does, or several do.
+  final String? draftId;
   final List<OrderSupplyLine> lines;
 
   /// Whether something of the order has still to be got.
@@ -45,6 +52,7 @@ class OrderSupplyLine {
     this.onOrder,
     this.expectedOn,
     this.needed,
+    this.inDrafts,
     this.offers,
   });
 
@@ -62,6 +70,7 @@ class OrderSupplyLine {
       onOrder: known ? ExactQuantity.parse(r.string('on_order')) : null,
       expectedOn: r.dateTimeOrNull('expected_on'),
       needed: known ? ExactQuantity.parse(r.string('needed')) : null,
+      inDrafts: known ? ExactQuantity.parse(r.string('in_drafts')) : null,
       offers: r.raw('offers') == null ? null : r.objects('offers', SupplyOffer.fromJson),
     );
   }
@@ -90,12 +99,18 @@ class OrderSupplyLine {
   /// What nobody was asked for yet; null when the line is [unread].
   final ExactQuantity? needed;
 
-  /// Who can bring it, the preferred article first. Null when nothing is needed or the reader may not buy; empty when
-  /// no supplier's article is recorded.
+  /// What of [needed] stands in a purchase draft already; null when the line is [unread].
+  final ExactQuantity? inDrafts;
+
+  /// Who can bring what is [toOrder], the preferred article first. Null when nothing is or the reader may not buy; empty
+  /// when no supplier's article is recorded.
   final List<SupplyOffer>? offers;
 
   /// Whether a unit could not be converted, so that only [left] is known.
   bool get unread => needed == null;
+
+  /// What still has to be put on a purchase order: [needed] less what stands in drafts. Zero when the line is [unread].
+  ExactQuantity get toOrder => (needed ?? ExactQuantity.zero) - (inDrafts ?? ExactQuantity.zero);
 
   /// Whether something of this line has still to be got.
   bool get lacks => (needed ?? ExactQuantity.zero) > ExactQuantity.zero;

@@ -2,10 +2,10 @@
 -- What an order still needs and who can bring it (order_supply_v1). Twelve mugs ordered with four on hand and nothing
 -- coming are 4 and 8. What is on its way and what other orders were promised are counted, two lines of one item share,
 -- and a draft says what the confirmed order says. Whoever buys sees the recorded offers with their day and their total;
--- a seller without that right sees the figures alone. The purchase draft takes the article that was chosen. Nothing is
--- written by asking. Rolled back.
+-- a seller without that right sees the figures alone. The purchase draft takes the article that was chosen, and what a
+-- draft holds is told and offered no more. Nothing is written by asking. Rolled back.
 begin;
-select plan(51);
+select plan(62);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00054060' || lpad(n::text, 4, '0'))::uuid;
@@ -121,6 +121,11 @@ create function pg_temp.says(p_order uuid, n int default 1) returns text languag
   select string_agg(format('%s = %s + %s + %s', l ->> 'left', l ->> 'available', l ->> 'on_order', l ->> 'needed'), ', ' order by i)
     from jsonb_array_elements(pg_temp.supply(n, p_order)::jsonb -> 'lines') with ordinality x (l, i)
 $$;
+-- what of each line stands in purchase drafts, and the one draft the order may be sent to
+create function pg_temp.drafted(p_order uuid, n int default 1) returns text language sql as $$
+  select string_agg(coalesce(l ->> 'in_drafts', 'unknown'), ', ' order by i) || ' ' || coalesce(min(a.s ->> 'draft_id'), 'none')
+    from (select pg_temp.supply(n, p_order)::jsonb as s) a, jsonb_array_elements(a.s -> 'lines') with ordinality x (l, i)
+$$;
 -- the offers of the first line
 create function pg_temp.offers(p_order uuid) returns jsonb language sql as $$
   select pg_temp.supply(1, p_order)::jsonb #> '{lines,0,offers}'
@@ -146,6 +151,7 @@ select is(pg_temp.supply(1, current_setting('t.o1')::uuid)::jsonb #> '{lines,0,e
 select is(pg_temp.supply(1, current_setting('t.o1')::uuid)::jsonb #>> '{lines,0,line_id}',
   (select r.lines #>> '{0,line_id}' from public.customer_order_revisions r where r.order_id = current_setting('t.o1')::uuid and r.status = 'confirmed'),
   'the line is the line of the order');
+select is(pg_temp.drafted(current_setting('t.o1')::uuid), '0 none', 'and nothing stands in a purchase draft');
 
 do $$ begin
   perform pg_temp.coming(1, 3, pg_temp.today() + 6);
@@ -209,10 +215,12 @@ do $$ begin
   perform set_config('t.o9', pg_temp.order_of(jsonb_build_array(pg_temp.line(9, '9')), true)::text, false);
 end $$;
 select is((pg_temp.supply(1, current_setting('t.o7')::uuid)::jsonb #> '{lines,0}') - 'line_id' - 'item_id',
-  '{"variant_id": null, "unit": "crate", "left": "2", "available": null, "on_order": null, "expected_on": null, "needed": null, "unread": true}'::jsonb,
+  '{"variant_id": null, "unit": "crate", "left": "2", "available": null, "on_order": null, "expected_on": null, "needed": null, "in_drafts": null,
+    "unread": true}'::jsonb,
   'a unit that cannot be read: only what is left is told, in the unit of the line');
 select is(pg_temp.supply(1, current_setting('t.o8')::uuid)::jsonb #>> '{lines,0,unread}', 'true', 'goods on their way in such a unit make the figures unknown too');
-select is(pg_temp.says(current_setting('t.o9')::uuid), '9 = 5 + 0 + 4', 'a purchase draft in such a unit changes nothing, since no draft counts');
+select is(pg_temp.says(current_setting('t.o9')::uuid), '9 = 5 + 0 + 4', 'a purchase draft in such a unit hides no figure');
+select is(pg_temp.drafted(current_setting('t.o9')::uuid), '0 none', 'and adds nothing to what stands in drafts');
 
 -- ── who can bring it ──
 create function pg_temp.article(n int, p_supplier int, p_item int, p_price bigint, p_lead int, p_currency text default 'EUR',
@@ -342,11 +350,35 @@ select is((select string_agg(format('%s %s %s', trim_scale(l.quantity), l.unit_p
             where o.id = (current_setting('t.b1')::jsonb ->> 'id')::uuid), '8 2300 t', 'the draft buys the article that was named, which is not the preferred one');
 select is((select count(*)::text from public.purchase_orders), ((current_setting('t.before'))::int + 1)::text, 'made twice with one request it is one order');
 select is(pg_temp.says(current_setting('t.o10')::uuid), '12 = 4 + 0 + 8', 'a draft brings nothing yet, so the order still needs 8');
+select is(pg_temp.drafted(current_setting('t.o10')::uuid), '8 ' || (current_setting('t.b1')::jsonb ->> 'id'), 'but all 8 stand in that draft, which the answer names');
+select ok(not (pg_temp.supply(1, current_setting('t.o10')::uuid)::jsonb #> '{lines,0}') ? 'offers', 'so nothing is offered a second time');
+select is(pg_temp.drafted(current_setting('t.o10')::uuid, 2), pg_temp.drafted(current_setting('t.o10')::uuid), 'a seller reads it too');
 select is(pg_temp.draft(961, 2, pg_temp.want(10, '8', null)), 'ERR DKG11 {"field": "lines[0]", "reason": "mapping_unknown"}', 'without a named article only the preferred one counts, as before');
 select alike(pg_temp.draft(962, 1, pg_temp.want(10, '8', null)), '{%', 'and it is found, as before');
+select is(pg_temp.drafted(current_setting('t.o10')::uuid), '8 none', 'two drafts: never more than is needed, and none of them is named');
 select is(pg_temp.draft(963, 1, pg_temp.want(10, '8', 2)), 'ERR DKG11 {"field": "lines[0]", "reason": "mapping_unknown"}', 'an article of another supplier is refused');
 select is(pg_temp.draft(964, 1, pg_temp.want(10, '8', 3)), 'ERR DKG11 {"field": "lines[0]", "reason": "mapping_unknown"}', 'and one of another item');
 select is(pg_temp.draft(965, 2, pg_temp.want(13, '2', 11)), 'ERR DKG11 {"field": "lines[0]", "reason": "mapping_unknown"}', 'and one put away');
+
+-- a draft that holds a part, one that two lines share, and one of an order that is sent
+do $$ begin
+  perform pg_temp.article(20, 1, 17, 1000, 1, p_preferred => true);
+  perform set_config('t.part', pg_temp.order_of(jsonb_build_array(pg_temp.line(17, '8')), false)::text, false);
+  perform set_config('t.p17', pg_temp.coming(17, 3, null, 'draft')::text, false);
+  perform pg_temp.article(21, 1, 16, 1000, 1, p_preferred => true);
+  perform set_config('t.share', pg_temp.order_of(jsonb_build_array(pg_temp.line(16, '4'), pg_temp.line(16, '8')), true)::text, false);
+  perform set_config('t.p16', pg_temp.coming(16, 6, null, 'draft')::text, false);
+end $$;
+select is(pg_temp.drafted(current_setting('t.part')::uuid), '3 ' || current_setting('t.p17'), 'a draft of 3 holds 3 of the 8, for a draft order too');
+select is(pg_temp.offered(current_setting('t.part')::uuid), 'Supplier A 5 piece 5000 EUR -', 'and the offers are for the other 5');
+select is(pg_temp.drafted(current_setting('t.share')::uuid), '4, 2 ' || current_setting('t.p16'), 'two lines of one item share the draft, in their order');
+select is((select string_agg(coalesce(l #>> '{offers,0,quantity}', '-'), ', ' order by i)
+             from jsonb_array_elements(pg_temp.supply(1, current_setting('t.share')::uuid)::jsonb -> 'lines') with ordinality x (l, i)), '-, 6', 'and only the second still has an offer');
+do $$ begin
+  update public.purchase_orders set state = 'sent', sent_at = now(), sent_via = 'print' where id = current_setting('t.p17')::uuid;
+end $$;
+select is(pg_temp.says(current_setting('t.part')::uuid) || ' / ' || pg_temp.drafted(current_setting('t.part')::uuid), '8 = 0 + 3 + 5 / 0 none',
+  'once it is sent the goods are on their way and stand in no draft');
 
 -- an article of one variant: offered to a line that names it or names none, never to a line of another one
 do $$ begin
