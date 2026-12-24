@@ -43996,6 +43996,22 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un choix déjà fait ne peut être ni supprimé ni renommé : retirez-le plutôt, il reste sur les réponses qui le portent.';
 
   @override
+  String get refusalClassMalformed =>
+      'Le cours n\'a pas pu être lu. Rechargez l\'application et enregistrez à nouveau.';
+
+  @override
+  String get refusalClassOwnNameMissing =>
+      'Votre compte n\'a pas encore de nom. Indiquez-le dans votre profil, puis enregistrez à nouveau.';
+
+  @override
+  String get refusalClassTeacherUnknown =>
+      'Cette personne ne donne plus de cours ici. Choisissez-en une autre.';
+
+  @override
+  String get refusalClassWeekdays =>
+      'Choisissez chaque jour de la semaine une seule fois.';
+
+  @override
   String get refusalCounterCashEntry =>
       'Cette écriture d\'espèces n\'est pas acceptée : le motif n\'est pas dans la liste, le montant dépasse votre limite, ou les nombres ne correspondent pas.';
 
@@ -49965,6 +49981,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce que rend cette annulation n\'a pas pu être lu. Veuillez réessayer.';
 
   @override
+  String get sessionClassName => 'Nom du cours';
+
+  @override
+  String get sessionClassNew => 'Nouveau cours';
+
+  @override
   String get sessionClientChange => 'Changer';
 
   @override
@@ -50780,6 +50802,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionNameRequired => 'Donnez-lui un nom.';
+
+  @override
+  String get sessionNoRoomYet => 'Pas encore de salle';
 
   @override
   String get sessionNoteEdit => 'Modifier la note';
@@ -52094,6 +52119,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'D\'ici là, les clients lisent que l\'intervenant n\'est pas communiqué.';
 
   @override
+  String sessionTeacherYou(String name) {
+    return 'Vous ($name)';
+  }
+
+  @override
+  String get sessionTeacherYouAlone => 'Vous';
+
+  @override
   String get sessionTimetableAdd => 'Ajouter un cours à la semaine';
 
   @override
@@ -52129,6 +52162,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String sessionTimetableCapacityRange(String max) {
     return 'Places de 1 à $max.';
   }
+
+  @override
+  String get sessionTimetableChooseDay => 'Choisissez au moins un jour.';
 
   @override
   String get sessionTimetableChoosePractitioner => 'Choisissez un intervenant.';
@@ -52234,6 +52270,9 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sessionTimetableStartTime => 'Heure de début';
 
   @override
   String sessionTimetableStarts(String time) {
@@ -67119,6 +67158,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get uxWorkspaceAppearance => 'Apparence et libellés';
+
+  @override
+  String get uxWorkspaceBusiness => 'Activité';
 
   @override
   String get uxWorkspaceCommunity => 'Communauté et invitations';

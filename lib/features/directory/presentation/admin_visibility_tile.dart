@@ -19,6 +19,7 @@ class AdminVisibilityTile extends ConsumerWidget {
     final visible = ref.watch(adminVisibilityProvider(member.workspaceId));
     return SwitchListTile(
       key: const ValueKey('admin-visibility-tile-portal-admin-visible'),
+      contentPadding: EdgeInsets.zero,
       value: visible.value ?? false,
       title: Text(l.portalAdminVisible),
       onChanged: visible.hasValue

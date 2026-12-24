@@ -43500,6 +43500,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'A choice that has been made cannot be removed or renamed: retire it instead, and it stays on the answers that hold it.';
 
   @override
+  String get refusalClassMalformed =>
+      'The class could not be read. Reload the app and save again.';
+
+  @override
+  String get refusalClassOwnNameMissing =>
+      'Your account has no name yet. Enter it in your profile, then save again.';
+
+  @override
+  String get refusalClassTeacherUnknown =>
+      'This person no longer gives classes here. Choose somebody else.';
+
+  @override
+  String get refusalClassWeekdays => 'Choose each day of the week once.';
+
+  @override
   String get refusalCounterCashEntry =>
       'This cash entry is not accepted: the reason is not on the list, the amount is above the limit for you, or the counts do not add up.';
 
@@ -49379,6 +49394,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'What this cancellation returns could not be read. Please try again.';
 
   @override
+  String get sessionClassName => 'Name of the class';
+
+  @override
+  String get sessionClassNew => 'New class';
+
+  @override
   String get sessionClientChange => 'Change';
 
   @override
@@ -50184,6 +50205,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionNameRequired => 'Give it a name.';
+
+  @override
+  String get sessionNoRoomYet => 'No room yet';
 
   @override
   String get sessionNoteEdit => 'Edit the note';
@@ -51483,6 +51507,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Until then, clients read that the teacher is not named.';
 
   @override
+  String sessionTeacherYou(String name) {
+    return 'You ($name)';
+  }
+
+  @override
+  String get sessionTeacherYouAlone => 'You';
+
+  @override
   String get sessionTimetableAdd => 'Add a class to the week';
 
   @override
@@ -51517,6 +51549,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionTimetableCapacityRange(String max) {
     return 'Places from 1 to $max.';
   }
+
+  @override
+  String get sessionTimetableChooseDay => 'Choose at least one day.';
 
   @override
   String get sessionTimetableChoosePractitioner => 'Choose a practitioner.';
@@ -51621,6 +51656,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sessionTimetableStartTime => 'Start time';
 
   @override
   String sessionTimetableStarts(String time) {
@@ -66290,6 +66328,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uxWorkspaceAppearance => 'Appearance & wording';
+
+  @override
+  String get uxWorkspaceBusiness => 'Business';
 
   @override
   String get uxWorkspaceCommunity => 'Community & invitations';

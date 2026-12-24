@@ -4896,7 +4896,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings).
+1. Open [Workspace](app:/workspace-settings?section=business), section **Business**.
 2. Tap **What kind of business is it?**, choose a kind and, if the business is several things, tick further kinds below (optional).
 3. Read the lists **Comes on** and **Goes off**, untick what you do not want, then tap **Use this**.
 
@@ -4919,14 +4919,14 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **Audience:** Owner · Administrator with the permission
 
-You want the space to know where it is established. **Workspace** opens on **General details**.
+You want the space to know where it is established. **Workspace** lists its sections: on a computer the list stays beside the section you read, on a phone the list comes first and a section opens in its place.
 
 ![](assets/help/images/user-workspace-settings--country.en.b8fa17aa9.jpg)
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings).
-2. Under **General details**, pick the **Country**.
+1. Open [Workspace](app:/workspace-settings?section=general), section **General details**.
+2. Pick the **Country**.
 3. Tap **Save** at the bottom.
 
 **Good to know**
@@ -4947,7 +4947,7 @@ You want prices and days to be counted the way your space counts them.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **General details**, pick the **Currency**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, pick the **Currency**.
 2. Search for the **Time zone** and choose it.
 3. Tap **Save**.
 
@@ -4968,7 +4968,7 @@ You want invitations and documents to speak the language of your community.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **General details**, open **Workspace language**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, open **Workspace language**.
 2. Pick a language, or **Sender's app language**.
 3. Tap **Save**.
 
@@ -4989,7 +4989,7 @@ You want your invoices and letters printed on the paper your country uses.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **General details**, open **Paper of the documents**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, open **Paper of the documents**.
 2. Keep the paper usual in your country, or pick another one it allows.
 3. Tap **Save**.
 
@@ -5012,7 +5012,7 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Master data**, or choose **Master data** under **Workspace setup** in the menu.
+1. In [Workspace](app:/workspace-settings?section=appearance), open **Master data**, or choose **Master data** under **Workspace setup** in the menu.
 2. Type in **Search** to keep only the cards whose name matches.
 3. Tap a card and edit its records on the screen it opens.
 
@@ -5112,7 +5112,7 @@ You put your classes on the week once; their sessions are made for the coming we
 **Steps**
 
 1. Open **Master data** and tap **Timetable**.
-2. Tap **Add a class to the week**, choose the **Class**, the **Teachers and organisers** (the **Practitioner**, where one person leads each class), the **Room** and the **Day**, and set the time.
+2. Tap **Add a class to the week**, choose the **Class** or **New class** (see [Your first class](help:user.sessions.timetable.first)), the **Teachers and organisers** (the **Practitioner**, where one person leads each class), the **Room** or **No room yet**, and the **Day**. Set the **Start time**.
 3. Check **Duration in minutes** and **Places** (they start from the class's own) and the **First day**, then save: the page says how many sessions were made.
 
 **Good to know**
@@ -5122,11 +5122,27 @@ You put your classes on the week once; their sessions are made for the coming we
 - A session is never made on a closure day or a public holiday; a Saturday or Sunday class is made like any other.
 - Tap the line at the top that says how many weeks ahead sessions are made, then **Weeks ahead**, to change how many weeks ahead the sessions are made; every hour the next ones are added.
 - A practitioner or a room already busy at that time is refused, and the message names the day.
-- **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
+- Under **More**, **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is. **Retired** lists such classes, to bring them back.
 - When you plan a class you give yourself and have not agreed to be named, the class form asks once: **Show my name to clients**. Only you can agree.
 
 **See also:** [Plan classes in the Calendar](help:user.sessions.planner) · [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
+
+#### Your first class
+
+A studio with no classes, teachers or rooms yet puts its first class on the timetable in one form.
+
+1. In **Timetable**, tap **Add a class to the week**. **New class**, **You** and **No room yet** are already chosen.
+2. Fill in the **Name of the class** and its **Price**. Under the price stands what a customer pays.
+3. Tap each **Day** the class is given on, and set the **Start time**.
+4. Check **Duration in minutes** (60) and **Places** (12, or as many as the room holds when it holds fewer), then tap **Save**.
+
+- Several days are saved at once, each with the same time. Each day then stands on the timetable by itself: open it to change that day alone.
+- The class is then one of your **Services**, and whoever gives it one of your **Practitioners**. **You** links your own account; customers read your name only once you agree to it.
+- A class with **No room yet** can be booked: the timetable and the Calendar say so, and customers read no place. Open it later and choose the **Room**.
+- When a day cannot be saved, because the teacher or the room is taken, nothing is saved and the form keeps what you typed.
+
+**See also:** [Offered as a session](help:user.money.services.session) · [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
 
 #### A course on the timetable
 
@@ -5789,7 +5805,7 @@ Your business has sites abroad, in another country or another currency. Each of 
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Organisation**.
+1. In [Workspace](app:/workspace-settings?section=business), under **Business**, open **Organisation**.
 2. If the business is in no organisation yet, tap **Make this business the head of an organisation** and give it a name.
 3. Tap **Add one of my businesses** to make another business you own a house of the organisation.
 4. Tap **Take out of the organisation** beside a house to make it a business on its own again.
@@ -5842,7 +5858,7 @@ You want your postal address on the paper the space sends out.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **General details**, fill in **Workspace address**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, fill in **Workspace address**.
 2. Tap **Save**.
 
 **Good to know**
@@ -5862,7 +5878,7 @@ You want members to find your community's WhatsApp group.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Community & invitations**.
+1. In [Workspace](app:/workspace-settings?section=community), open **Community & invitations**.
 2. Paste the group's invite link into **WhatsApp group link**.
 3. Tap **Save**.
 
@@ -5883,7 +5899,7 @@ You want invitations to sound like you, in every language you use.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Community & invitations**.
+1. In [Workspace](app:/workspace-settings?section=community), open **Community & invitations**.
 2. Under **Message language**, choose which language's text you are editing.
 3. Write the text. Tap a tag such as {firstName} or {inviteLink} to insert it where the cursor is.
 4. Tap **Save**.
@@ -5906,7 +5922,7 @@ You want everyone who joins to begin with the same subscription and the same rul
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **New members**.
+1. In [Workspace](app:/workspace-settings?section=membership), open **New members**.
 2. Set the **Subscription** percentage with the minus and plus buttons.
 3. Choose **Blocked once used up**, **Pay as you go** or **Must buy a package**.
 4. Tap **Save**.
@@ -5951,7 +5967,7 @@ You want the app to use your words: another name for a seat, for a status on the
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Appearance & wording** and tap **Wording**.
+1. In [Workspace](app:/workspace-settings?section=appearance), open **Appearance & wording** and tap **Wording**.
 2. Find a word with **Search a word**, or tap **Changed only** to see what you renamed.
 3. Tap the pencil beside it and type your word, per language.
 
@@ -5974,7 +5990,7 @@ You want the app to wear your colour. Pick one and the app derives its light and
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Appearance & wording** and tap **Colours**. The row is there while **Workspace colours** is on in the features.
+1. In [Workspace](app:/workspace-settings?section=appearance), open **Appearance & wording** and tap **Colours**. The row is there while **Workspace colours** is on in the features.
 2. Tap one of the colours, or type a code such as #0F766E into **Colour**.
 3. Check **What it looks like**, in **Light** and **Dark**.
 4. Tap **Save**. **Product colours** removes yours.
@@ -6039,7 +6055,7 @@ You drew the plan over a photograph and want the room to show through the furnit
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Appearance & wording**.
+1. In [Workspace](app:/workspace-settings?section=appearance), open **Appearance & wording**.
 2. Drag the **Desk transparency** slider. The value shows as **Opacity**.
 3. Tap **Save**.
 
@@ -6062,7 +6078,7 @@ Choose **Facilities** and **Accessibility** only for facts you can confirm. Leav
 
 **Steps**
 
-1. Open [Public workspace page](app:/settings/public-page), or tap it at the top of **Workspace**.
+1. Open [Public workspace page](app:/settings/public-page), or tap it in **Workspace**, under **Business**.
 2. Switch on **Visible in the public directory**.
 3. Choose the kind of host, and complete **Description**, **Public address**, **Public email**, **Public phone** and **Website**.
 4. Tap **Save and preview the external view**.
@@ -6312,7 +6328,7 @@ You want a file with the floor plan and settings, to keep as a backup, to reuse 
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and go to **Templates & data**.
+1. Open [Workspace](app:/workspace-settings?section=tools) and go to **Templates & data**.
 2. Tap **Export workspace (XML)**.
 
 **Good to know**
@@ -6331,7 +6347,7 @@ You want to apply an exported file to a space.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **Templates & data**, tap **Import workspace (XML)**.
+1. In [Workspace](app:/workspace-settings?section=tools), under **Templates & data**, tap **Import workspace (XML)**.
 2. Choose the file and read the preview: levels, offices, desks, seats and configuration.
 3. Tap **Replace and import**.
 
@@ -6877,7 +6893,7 @@ You want to choose when the two automatic invoices go out: the subscription befo
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and the **Payments & billing** group.
+1. Open [Workspace](app:/workspace-settings?section=payments) and the **Payments & billing** group.
 2. Tap **Invoice schedule**.
 3. Under **Subscription, in advance**, switch **Issue automatically** on or off and pick **Days before the month starts**. The line below tells you the resulting date.
 4. Under **The month just finished**, switch **Issue automatically** on or off. Switch on **Also when there is nothing to pay** to send a document reading zero.
@@ -7130,7 +7146,7 @@ You want your invoices to name you correctly: who you are, how you are registere
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and tap **Legal identity & e-invoicing**, or go straight to [Legal identity & e-invoicing](app:/legal-identity).
+1. Open [Workspace](app:/workspace-settings?section=payments) and tap **Legal identity & e-invoicing**, or go straight to [Legal identity & e-invoicing](app:/legal-identity).
 2. Work from the top: the VAT regime first, then the identifiers, the address and the **Invoice mentions**.
 3. Tap **Save**: it stays in view under the page, and is offered once something changed. On a wide window each section's name stands beside its fields.
 
@@ -9455,7 +9471,7 @@ You want the app to match your business before you set anything up. The first st
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings), or take the first step of the setup guide.
+1. Open [Workspace](app:/workspace-settings?section=business), or take the first step of the setup guide.
 2. Tap **What kind of business is it?** and choose a kind. If the business is several things, tick further kinds under **It is also… (optional)**.
 3. Read the two lists, **Comes on** and **Goes off**. Every line is ticked: untick what you do not want. What a line needs, or what falls with it, is named under it. A **Shop** also chooses its type here. Then tap **Use this**.
 
@@ -9750,7 +9766,7 @@ You want the space to know where it lives. These four choices drive more than th
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and go to **General details**.
+1. Open [Workspace](app:/workspace-settings?section=general) and go to **General details**.
 2. Pick the **Country**; the **Currency** and **Time zone** follow, and you can correct them. For Atelier du Marché: France, EUR, Europe/Paris.
 3. Pick the **Workspace language**, then tap **Save**.
 
@@ -9854,7 +9870,7 @@ You want proof that the space is ready, before you invite anyone. Two cards say 
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings): the card **Setting up this space** lists each area with its state, and the next step.
+1. Open [Workspace](app:/workspace-settings?section=business): the card **Setting up this space** lists each area with its state, and the next step.
 2. Open [Reserve](app:/reserve). Owners and administrators with the configuration permission see the card **Get started in** your space. If something is missing it says **Before anyone can book here**, with **Finish setting up**.
 3. Book one seat yourself as a test, then cancel it.
 
@@ -10215,7 +10231,7 @@ You are about to change a feature and you want to see the effect before it exist
 
 A feature is held back when you chose it but something it needs is off. Its own switch stays on, which is why it is easy to miss: the screen says the feature is on, and the app does not offer it. The card says how many features are held back ("… on but wait for a switched-off prerequisite") and which prerequisite they wait for, and you fix it in [Features](app:/features) itself. [What needs you](help:user.collaborate.attention) shows the same thing as one line per switched-off prerequisite.
 
-Other things a feature can wait for are not on this screen. A feature can be on and fully allowed while its details are missing: your legal identity, a site, a payment provider. Those appear in **Setting up this space**, at the top of the workspace settings: the legal identity, with **Invoices** on, as **The space's legal identity and address**, the rest under **Details your features need (identity, bank, platforms)**.
+Other things a feature can wait for are not on this screen. A feature can be on and fully allowed while its details are missing: your legal identity, a site, a payment provider. Those appear in **Setting up this space**, in the workspace settings, under **Business**: the legal identity, with **Invoices** on, as **The space's legal identity and address**, the rest under **Details your features need (identity, bank, platforms)**.
 
 **Good to know**
 
@@ -10572,7 +10588,7 @@ You want an invitation that sounds like your space, in the language of the perso
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and go to **Community & invitations**.
+1. Open [Workspace](app:/workspace-settings?section=community) and go to **Community & invitations**.
 2. Under **Message language** choose the language you write for. The row opens on your workspace language.
 3. Write the text. Tap a tag to insert it where the cursor is. The limit is 2000 characters.
 4. Repeat for each language your members use, then tap **Save**.
@@ -10712,7 +10728,7 @@ You want to be sure that every request you create a rule for can be answered. A 
 
 1. Open [Validation rules](app:/validation) and read each customised card: "All admins — any 2" means two people.
 2. Open [Members & plans](app:/members). Count the active owners and administrators. Paused and exited people do not count.
-3. Open **Setting up this space** in [Workspace](app:/workspace-settings). The area **Roles and who validates requests** says "A policy asks for more validators than this space has" when it counts too few. The area then becomes required, whatever the kind of request, and [What needs you](help:user.collaborate.attention) raises it.
+3. Open **Setting up this space** in [Workspace](app:/workspace-settings?section=business). The area **Roles and who validates requests** says "A policy asks for more validators than this space has" when it counts too few. The area then becomes required, whatever the kind of request, and [What needs you](help:user.collaborate.attention) raises it.
 4. Open [Events](app:/events). **To decide** shows what is waiting, and a row shows "1/2 validations".
 
 **Good to know**
@@ -11553,14 +11569,14 @@ You want to know which of your mistakes the app will point out, and where it wil
 |---|---|---|
 | A feature that needs another | A feature cannot work without the one it needs. Switching a feature on switches its parent on and names what came on. Switching a parent off holds its children back and keeps their own choice. | **Features**: the switch flow with its preview, **Requires…** and **Waiting on the feature above** |
 | A process held back | A feature that is on but waits for something that is off. | **Features**, **Processes** view: the state **Needs attention** and its filter chip |
-| The readiness list | One line per area of the space, with its state, who acts and where to set it. Areas: **Opening days, time zone and currency**, **Bookable places on the floor plan**, **Membership plans and tariffs**, **Invite the first members**, **How members pay**, **Roles and who validates requests**, **Export and recovery**, **What members may do**, **Details your features need (identity, bank, platforms)**, **A first booking** and, when relevant, **The space's legal identity and address** (only with **Invoices** on), **Server and database version** and **Assistant access (optional)** (the latter only with the MCP interface on). | **Setting up this space**, at the top of [Workspace](app:/workspace-settings) |
+| The readiness list | One line per area of the space, with its state, who acts and where to set it. Areas: **Opening days, time zone and currency**, **Bookable places on the floor plan**, **Membership plans and tariffs**, **Invite the first members**, **How members pay**, **Roles and who validates requests**, **Export and recovery**, **What members may do**, **Details your features need (identity, bank, platforms)**, **A first booking** and, when relevant, **The space's legal identity and address** (only with **Invoices** on), **Server and database version** and **Assistant access (optional)** (the latter only with the MCP interface on). | **Setting up this space**, at the top of [Workspace](app:/workspace-settings?section=business) |
 | The line that stops a first booking | The areas the list marks **Needed for a first booking**: a time zone, a currency, an open weekday, one seat, members who hold **Book and use reservations** (a new space grants them nothing), and, when a validation rule of any kind asks for more validators than exist, those validators. The rest is optional and can be set aside with **Later**. | **Before anyone can book here**, on the Get started card of [Reserve](app:/reserve) |
 | The line that stops a first invoice | With **Invoices** on, the space's legal identity and address. No invoice can be issued without them, so the area cannot be set aside. | **Setting up this space**: the area **The space's legal identity and address**, marked **Needed before invoicing**; while it is the next step, the card's headline reads "Before invoicing: …" |
 | What your features still need locally | Bank details, an online payment provider, an e-invoicing account, a site. The legal identity is not listed here: with **Invoices** on it is an area of its own (above). | The same card, area **Details your features need (identity, bank, platforms)**, with **Set up** and **Recommended** |
 | The invoice guard | An invoice is refused until it is complete: the workspace address, its VAT number, a country the app issues invoices for, a legal basis for an exemption, the member's name, address and VAT number when reverse charge applies, a VAT rate in force, an explanation for every line billed at 0 %. Cross-border, reverse-charge, export and exempt invoices are refused: issue them outside the app. | **Complete these details before issuing**, with the missing items listed |
 | The online payment guard | With **Online payments** off, the server refuses a new online payment. One already open still settles. | The payment screens (the feature row carries no note about it) |
 | The validation guard | **Required validations** above the people available, for any kind of request. | **Not enough eligible validators.** in the rule editor; "A policy asks for more validators than this space has" in the readiness list, where **Roles and who validates requests** then becomes required |
-| The currency and country lock | Once the space has issued a document or recorded money, the server refuses any change of **Currency** or **Country**, from the settings form, an import or anywhere else. The time zone is not locked. | "The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved." when you save [Workspace](app:/workspace-settings) |
+| The currency and country lock | Once the space has issued a document or recorded money, the server refuses any change of **Currency** or **Country**, from the settings form, an import or anywhere else. The time zone is not locked. | "The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved." when you save [Workspace](app:/workspace-settings?section=general) |
 | The owner inbox | What is still to configure: one line "Set up: …" for each required area of the readiness list that is not ready, and one line "… switched-on features wait for “…”" for each switched-off feature that holds others back. | [What needs you](help:user.collaborate.attention); a tap opens the screen where it is set up, or **Features** |
 | The number sequence guard | A reset more frequent than the date printed in the number is refused. | [Number sequences](app:/settings/number-sequences), when you save |
 | The maturity check | A feature reviewed as **Alpha** or **Beta**. | A confirmation before you switch it on, and a badge on every switch |
@@ -11613,7 +11629,7 @@ You want proof, not a feeling, before you open. Thirty-one checks, in three leve
 
 | # | Check | Where | Good looks like |
 |---|---|---|---|
-| 1 | Country, currency, time zone | [Workspace](app:/workspace-settings), **General details** | Atelier du Marché: France, EUR, Europe/Paris, set before the first document or payment, after which the currency and the country are locked |
+| 1 | Country, currency, time zone | [Workspace](app:/workspace-settings?section=general), **General details** | Atelier du Marché: France, EUR, Europe/Paris, set before the first document or payment, after which the currency and the country are locked |
 | 2 | Workspace language | Same screen | The language your invitations are written in |
 | 3 | Open weekdays and hours | [Availability](app:/availability) | The days you open are ticked; the hours match the day |
 | 4 | Closure days | Availability, closure days | Holidays and closures for the next months are in, before the first month-end |
@@ -11953,7 +11969,7 @@ The decisions you will meet have names. This is what each one means in DesKilo.
 | Numbering reset | How often the invoice number starts again. It cannot be more frequent than the date printed on the invoice. |
 | Environment pair | A test side and a real side of one space. |
 | Template | A saved setup (plan, rules, tariffs, roles) you can apply to a new space. It never carries identity or payment details. |
-| Readiness | The checklist at the top of the workspace settings that says what is missing before people can book, and before the first invoice. |
+| Readiness | The checklist in the workspace settings, under **Business**, that says what is missing before people can book, and before the first invoice. |
 | Held back | A feature that is on but waits for another one that is off. |
 | Kiosk | A shared screen at the door where members check in and out. |
 | Badge | A card or tag a member shows to check in at a kiosk. |
@@ -11994,7 +12010,7 @@ The whole setup on one page. *Reversible* tells you whether you can change your 
 
 | Step | Where in the app | How long | Reversible? |
 |---|---|---|---|
-| 1. Country, currency, time zone, language | [Workspace settings](app:/workspace-settings) | 5 minutes | Yes, until the first document or payment; then the currency and the country are locked |
+| 1. Country, currency, time zone, language | [Workspace settings](app:/workspace-settings?section=general) | 5 minutes | Yes, until the first document or payment; then the currency and the country are locked |
 | 2. Floor plan | [Space editor](app:/editor) | 30 minutes | Yes, until the first reservation; then edit one object at a time |
 | 3. Opening rules | Availability | 10 minutes | Yes |
 | 4. Features | [Features](app:/features) | 10 minutes | Yes. Switching off stops new use and deletes nothing |

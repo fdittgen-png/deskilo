@@ -116,8 +116,8 @@ select is(pg_temp.session(606, 101, 301, 501, 401, '2026-12-07 09:00+01', '2026-
           'a draft occupies nothing');
 select is(pg_temp.session(607, 101, 303, 501, 0, '2026-12-08 09:00+01', '2026-12-08 10:00+01'), 'ok',
           'an online class needs no room');
-select is(pg_temp.session(608, 101, 301, 501, 0, '2026-12-08 11:00+01', '2026-12-08 12:00+01'), 'ERR DKO01 room_required',
-          'a class on site does');
+select is(pg_temp.session(608, 101, 302, 501, 0, '2026-12-08 11:00+01', '2026-12-08 12:00+01', 'scheduled', 1), 'ERR DKO01 room_required',
+          'an appointment on site does');
 select is(pg_temp.session(609, 101, 302, 501, 401, '2026-12-09 09:00+01', '2026-12-09 10:00+01', 'scheduled', 2),
           'ERR DKO01 appointment_capacity', 'an appointment holds one person');
 

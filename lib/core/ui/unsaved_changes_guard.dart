@@ -23,6 +23,7 @@ class UnsavedChangesGuard extends StatefulWidget {
     required this.child,
     this.refreshOn,
     this.onDiscard,
+    this.stepBack,
     super.key,
   });
 
@@ -33,6 +34,10 @@ class UnsavedChangesGuard extends StatefulWidget {
   /// Called once the person chose to drop the edits, for a screen that
   /// remembers them somewhere else as well.
   final VoidCallback? onDiscard;
+
+  /// Where Back leads inside the screen (from one part of it to another);
+  /// null where Back leaves it. Such a step drops nothing and asks nothing.
+  final VoidCallback? stepBack;
   final Widget child;
 
   /// #4795 -- whether [context] is inside a guard. A task inside one (a long
@@ -93,16 +98,25 @@ abstract final class LeaveGuards {
     List<_UnsavedChangesGuardState> dirty,
   ) async {
     if (!await asked) return false;
-    for (final guard in dirty) {
+    await _goReleased(go, dirty);
+    return true;
+  }
+
+  /// Runs [go], which changes the address of the page on screen and stays on it (another part of the same form). The
+  /// router may take the new address of a pushed page for a way out and ask; nothing is lost here, so nothing is asked.
+  static Future<void> stay(VoidCallback go) => _goReleased(go, _dirty.toList());
+
+  /// Runs [go] while [guards] ask nothing, until the router has followed it.
+  static Future<void> _goReleased(VoidCallback go, List<_UnsavedChangesGuardState> guards) async {
+    for (final guard in guards) {
       guard._released = true;
     }
     go();
     await WidgetsBinding.instance.endOfFrame;
     await WidgetsBinding.instance.endOfFrame;
-    for (final guard in dirty) {
+    for (final guard in guards) {
       guard._released = false;
     }
-    return true;
   }
 }
 
@@ -141,9 +155,14 @@ class _UnsavedChangesGuardState extends State<UnsavedChangesGuard> {
   bool isDirty() => widget.isDirty();
 
   Widget _scope(BuildContext context, Widget? child) => PopScope<Object?>(
-    canPop: !isDirty(),
+    canPop: widget.stepBack == null && !isDirty(),
     onPopInvokedWithResult: (didPop, result) async {
       if (didPop) return;
+      final stepBack = widget.stepBack;
+      if (stepBack != null) {
+        stepBack();
+        return;
+      }
       final navigator = Navigator.of(context);
       if (await confirmDiscardChanges(context) && navigator.mounted) {
         _released = true;

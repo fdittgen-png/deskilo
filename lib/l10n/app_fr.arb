@@ -23369,6 +23369,10 @@
   "@refusalChoiceInUse": {
     "description": "#4498 a choice an answer holds"
   },
+  "refusalClassMalformed": "Le cours n'a pas pu être lu. Rechargez l'application et enregistrez à nouveau.",
+  "refusalClassOwnNameMissing": "Votre compte n'a pas encore de nom. Indiquez-le dans votre profil, puis enregistrez à nouveau.",
+  "refusalClassTeacherUnknown": "Cette personne ne donne plus de cours ici. Choisissez-en une autre.",
+  "refusalClassWeekdays": "Choisissez chaque jour de la semaine une seule fois.",
   "refusalCounterCashEntry": "Cette écriture d'espèces n'est pas acceptée : le motif n'est pas dans la liste, le montant dépasse votre limite, ou les nombres ne correspondent pas.",
   "refusalCounterChanged": "Ce ticket a changé entre-temps : rouvrez-le.",
   "refusalCounterCorrectionBeyond": "Une correction ne peut pas dépasser ce qu'il reste de la ligne d'origine.",
@@ -27141,6 +27145,8 @@
   "sessionBusinessCancelSubmit": "Annuler la réservation",
   "sessionBusinessCancelTitle": "Annuler cette réservation au nom de l'établissement",
   "sessionBusinessCancelUnreadable": "Ce que rend cette annulation n'a pas pu être lu. Veuillez réessayer.",
+  "sessionClassName": "Nom du cours",
+  "sessionClassNew": "Nouveau cours",
   "sessionClientChange": "Changer",
   "sessionClientChosen": "Client : {name}",
   "sessionClientLastWithMe": "Dernière séance avec vous : {date}",
@@ -27438,6 +27444,7 @@
     "description": "button: the week before"
   },
   "sessionNameRequired": "Donnez-lui un nom.",
+  "sessionNoRoomYet": "Pas encore de salle",
   "sessionNoteEdit": "Modifier la note",
   "sessionNoteField": "Contenu de la note",
   "sessionNoteHelper": "Logistique uniquement : la salle, le matériel, ce qu'il faut savoir pour cette séance. La santé d'un client ou les détails de son dossier relèvent du dossier client. Laissez le champ vide pour supprimer la note.",
@@ -28019,6 +28026,8 @@
   "sessionTeacherNameShown": "Les clients voient maintenant votre nom.",
   "sessionTeacherShowName": "Montrer mon nom aux clients",
   "sessionTeacherShowNameNote": "D'ici là, les clients lisent que l'intervenant n'est pas communiqué.",
+  "sessionTeacherYou": "Vous ({name})",
+  "sessionTeacherYouAlone": "Vous",
   "sessionTimetableAdd": "Ajouter un cours à la semaine",
   "sessionTimetableAddShort": "Ajouter",
   "sessionTimetableBookedKept": "{count, plural, one{{count} séance réservée à venir garde son heure et sa salle.} other{{count} séances réservées à venir gardent leur heure et leur salle.}}",
@@ -28033,6 +28042,7 @@
   "sessionTimetableCapacity": "Nombre de places",
   "sessionTimetableCapacityAboveRoom": "{capacity, plural, one{La salle accueille {capacity} personne} other{La salle accueille {capacity} personnes}} : pas plus de places que cela.",
   "sessionTimetableCapacityRange": "Places de 1 à {max}.",
+  "sessionTimetableChooseDay": "Choisissez au moins un jour.",
   "sessionTimetableChoosePractitioner": "Choisissez un intervenant.",
   "sessionTimetableChooseRoom": "Choisissez une salle.",
   "sessionTimetableChooseService": "Choisissez un cours.",
@@ -28067,6 +28077,7 @@
       }
     }
   },
+  "sessionTimetableStartTime": "Heure de début",
   "sessionTimetableStarts": "Commence à {time}",
   "sessionTimetableTitle": "Emploi du temps",
   "sessionTimetableUntil": "Dernier jour (facultatif)",
@@ -35918,6 +35929,7 @@
   "uxTestSpace": "Espace de test",
   "uxTestSpaceHint": "Espace de test : réservations et factures d’essai",
   "uxWorkspaceAppearance": "Apparence et libellés",
+  "uxWorkspaceBusiness": "Activité",
   "uxWorkspaceCommunity": "Communauté et invitations",
   "uxWorkspaceGeneral": "Informations générales",
   "uxWorkspaceTime": "Heure de l’espace",
