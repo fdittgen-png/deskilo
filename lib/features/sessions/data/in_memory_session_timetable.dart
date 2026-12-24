@@ -13,6 +13,7 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/settings/setting_defaults.g.dart';
 import '../domain/session_change_set.dart';
+import '../domain/session_date_statement.dart';
 import '../domain/session_leader_refusal.dart';
 import '../domain/session_leaders.dart';
 import '../domain/session_resources.dart' show SessionPractitioner;
@@ -231,14 +232,14 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
       (await bookedOf(workspaceId, entryId)).length;
 
   /// The booked sessions of [entryId] a change would keep as they are, as the entry stands now, in the order they start:
-  /// its booked dates from today, or only [on].
-  Future<List<KeptSession>> bookedOf(String workspaceId, String entryId, {DateTime? on}) async {
+  /// its booked dates from today or from [from], or only [on].
+  Future<List<KeptSession>> bookedOf(String workspaceId, String entryId, {DateTime? on, DateTime? from}) async {
     final entry = (_entries[workspaceId] ?? const <TimetableEntry>[]).where((e) => e.id == entryId).firstOrNull;
     if (entry == null) return const [];
-    final from = today();
+    final day = today(), first = from ?? DateTime(day.year, day.month, day.day);
     final dates = [
       for (final d in booked[entryId] ?? const <DateTime>{})
-        if (on == null ? !d.isBefore(DateTime(from.year, from.month, from.day)) : d == on) d,
+        if (on == null ? !d.isBefore(first) : d == on) d,
     ]..sort();
     return [
       for (final d in dates)
@@ -256,6 +257,33 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
 
   /// The dates of [entryId] that changed, by recurrence date.
   Map<DateTime, DateChange> dateChangesOf(String entryId) => {...?_dates[entryId]};
+
+  /// The dates of [entryId] before [from] keep what they are when the entry changes (session_entry_hold): each gets a
+  /// change of its own that names all of it, the people who lead it too. [from] itself follows the entry again, but for
+  /// places of its own.
+  void holdBefore(String workspaceId, String entryId, DateTime from) {
+    final entry = _entries[workspaceId]!.firstWhere((e) => e.id == entryId), day = today();
+    final dates = _dates.putIfAbsent(entryId, () => {});
+    for (final occurrence in occurrencesOf(
+      entry.draft,
+      location: location(),
+      from: DateTime(day.year, day.month, day.day),
+      until: DateTime(from.year, from.month, from.day - 1),
+    )) {
+      final on = occurrence.recurrenceDate, held = dates[on];
+      if (held is DateCancelled) continue;
+      final at = DateStand.of(entry.draft, on, held);
+      dates[on] = DateMoved(
+        date: at.day,
+        startMinute: at.minute,
+        practitionerId: at.practitionerId,
+        roomId: at.roomId,
+        own: DateOwn(leaders: dateLeadersOf(entry, held, booked: 0).leaders, capacity: held?.own?.capacity),
+      );
+    }
+    final places = dates.remove(from)?.own?.capacity;
+    if (places != null) dates[from] = DatePlacesSet(places);
+  }
 
   /// One date of [entryId] changed ([change]) or given back ([change] null), from [expectedRevision]; the entry's
   /// revision rises (session_exception_save).

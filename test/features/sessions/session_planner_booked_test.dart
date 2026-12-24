@@ -5,7 +5,6 @@
 // moved and called off; the command keeps the answer on its change; the Demo's drafts move or cancel only what the
 // answer says, refuse a removed class that would move (applying nothing), and answer a retry after a lost answer with
 // the first publication, letting nobody go twice. The refusals are said in their words.
-import 'package:deskilo/app/desk_planner/desk_planner_booked.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart'
@@ -17,7 +16,6 @@ import 'package:deskilo/features/sessions/data/in_memory_session_timetable.dart'
 import 'package:deskilo/features/sessions/data/supabase_session_change_sets.dart'
     show changeSetOf;
 import 'package:deskilo/features/sessions/domain/session_change_set.dart';
-import 'package:deskilo/features/sessions/domain/session_plan.dart';
 import 'package:deskilo/features/sessions/presentation/session_refusal_words.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -109,11 +107,6 @@ void main() {
     }, reason: 'the answer changes nothing else');
     expect(cancel.removes, isTrue);
     expect(keep.removes, isFalse);
-    expect(bookedAnswersFor(cancel), [
-      BookedAnswer.keep,
-      BookedAnswer.cancel,
-    ], reason: 'a removed class never moves');
-    expect(bookedAnswersFor(keep), BookedAnswer.values);
   });
 
   test('the server\'s answer names the classes moved and called off; one before 1167 names none', () {
@@ -145,29 +138,6 @@ void main() {
     });
     expect(old.moved, isEmpty);
     expect(old.calledOff, isEmpty);
-  });
-
-  test('a change touches a booked class when the date or the entry it changes is booked', () {
-    PlannedSession session(int booked) => PlannedSession(
-      id: 's',
-      serviceId: 'svc',
-      serviceName: 'Yoga',
-      practitionerId: 'p',
-      startsAt: DateTime.utc(2026, 12, 17, 17, 30),
-      endsAt: DateTime.utc(2026, 12, 17, 18, 30),
-      capacity: 12,
-      entryId: _thursday,
-      recurrenceDate: _booked,
-      booked: booked,
-    );
-    expect(plannerTouchesBooked(_date(_later), [session(2)]), isTrue);
-    expect(plannerTouchesBooked(_date(_later), [session(0)]), isFalse);
-    expect(
-      plannerTouchesBooked(_date(_later, on: DateTime(2026, 12, 24)), [
-        session(2),
-      ]),
-      isFalse,
-    );
   });
 
   test('the command keeps the answer on its change', () async {

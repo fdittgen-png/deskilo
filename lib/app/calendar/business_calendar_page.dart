@@ -24,6 +24,7 @@ import '../../core/ui/loading_view.dart';
 import '../../features/calendar/domain/calendar_tasks.dart';
 import '../../features/calendar/providers/calendar_view_request.dart' show calendarAlertsRequestProvider;
 import '../../features/events/presentation/widgets/calendar_decisions.dart' show pendingAlertCount;
+import '../../features/sessions/domain/session_plan.dart' show PlanColumnSource;
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/business_board.dart';
@@ -31,9 +32,9 @@ import '../../features/workspace/presentation/screens/inbox_screen.dart' show In
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../desk_calendar/desk_calendar.dart' show DeskFilter;
-import '../desk_planner/desk_planner_page.dart';
-import '../desk_planner/planner_day_page.dart';
 import 'calendar_address.dart';
+import 'class_filters.dart';
+import 'classes_calendar.dart';
 import 'my_calendar.dart';
 import 'my_calendar_filters.dart';
 import 'places_calendar.dart';
@@ -85,8 +86,7 @@ class _Calendar extends ConsumerStatefulWidget {
 typedef _Seen = ({Day anchor, BoardPeriod period, BoardForm form, String? rows});
 
 class _CalendarState extends ConsumerState<_Calendar> {
-  /// A board for each tab that draws one, all on the same days; each keeps the form it was left in. The classes have the
-  /// planner, which reads its days from the address and writes them there.
+  /// A board for each tab that draws one, all on the same days; each keeps the form it was left in.
   late final Map<CalendarTab, BoardController> _boards;
   bool _made = false;
 
@@ -96,6 +96,7 @@ class _CalendarState extends ConsumerState<_Calendar> {
   String? _booking;
   var _mine = const MyCalendarFilter();
   var _places = const DeskFilter();
+  var _classes = const ClassFilter();
 
   /// What was shown before the step a board tells of, and whether that step is the page's own.
   late _Seen _before;
@@ -116,11 +117,12 @@ class _CalendarState extends ConsumerState<_Calendar> {
     _tabs = _tabsOf(features, ref.read(myPermissionsProvider));
     _asked = _first(wide: wide);
     _boards = {
-      for (final tab in const [CalendarTab.mine, CalendarTab.places])
+      for (final tab in const [CalendarTab.mine, CalendarTab.places, CalendarTab.sessions])
         tab: BoardController(
           anchor: address.day ?? _today,
           period: address.period ?? ref.read(boardPreferencesProvider).first(wide: wide),
           form: _usualForm(tab, features),
+          rows: tab == CalendarTab.sessions ? PlanColumnSource.rooms.wire : null,
           firstWeekday: widget.board.options.firstWeekday,
         )..addListener(_stepped),
     };
@@ -294,9 +296,13 @@ class _CalendarState extends ConsumerState<_Calendar> {
       bookingId: _booking,
       onBooking: _openBooking,
     ),
-    CalendarTab.sessions => WindowClass.of(context).atLeast(WindowClass.expanded)
-        ? DeskPlannerPage(query: widget.query)
-        : PlannerDayPage(query: widget.query),
+    CalendarTab.sessions => ClassesCalendar(
+      workspaceId: widget.business,
+      controller: _board,
+      board: widget.board,
+      filter: _classes,
+      onFilter: (next) => setState(() => _classes = next),
+    ),
     CalendarTab.alerts => const InboxFace(key: ValueKey('calendar-alerts-view')),
   };
 }

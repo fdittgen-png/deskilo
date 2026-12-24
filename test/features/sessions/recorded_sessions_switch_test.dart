@@ -4,7 +4,7 @@
 // the second read is slow or fails, and nothing can be opened from them.
 import 'dart:async';
 
-import 'package:deskilo/app/desk_planner/desk_planner_page.dart';
+import 'package:deskilo/app/calendar/business_calendar_page.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/core/ui/async_read_body.dart' show ReadFailureBanner;
 import 'package:deskilo/features/sessions/domain/session_room_reservations.dart';
@@ -201,10 +201,11 @@ void main() {
     expect(tester.widget<EditableText>(field).controller.text, 'Ana Vraie');
   });
 
-  testWidgets('the planner drops who holds a room when the read for the filmed page fails', (tester) async {
+  testWidgets('the calendar of classes drops who holds a room when the read for the filmed page fails', (tester) async {
     final filming = recordingSwitch();
     final holds = _Holds();
-    await _open(tester, const DeskPlannerPage(query: {}), filming: filming, resources: _Resources(), holds: holds);
+    const page = BusinessCalendarPage(query: {'board': 'sessions'});
+    await _open(tester, page, filming: filming, resources: _Resources(), holds: holds);
     expect(find.textContaining('Ana Vraie'), findsWidgets);
 
     holds.fails = true;

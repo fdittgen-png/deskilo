@@ -1,279 +1,466 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4709 -- the timetable at the desk: the week as a board, a column per day in the reader's week order. Each class is a
-// card -- its time span, the class, who gives it and where, its places -- that opens its sheet; each day ends with Add,
-// which opens the sheet on that day after its last class. From [_fullWidth] the seven days share the room;
-// below it the board scrolls sideways with columns of [_columnWidth]. The retired classes follow the board.
-//
-// #4803 -- Add on an empty day starts the class when the business's working day starts (its working hours), not at a
-// fixed hour. #4951 -- each card's Retire (or Bring back) names its class to a screen reader: the class, its day and
-// time, its teacher and room, in its tooltip.
+// The timetable as a week that stands for every week: each weekly class at its hour by day, by room or by teacher, or as a
+// list. A class carried elsewhere or made longer is saved at once, and Undo takes it back; free time drawn or tapped opens
+// the form of a new class there. What is no longer given is kept aside, to be brought back.
+import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:schedule_board/schedule_board.dart';
 
+import '../../../core/i18n/app_format.dart' show DateShape;
 import '../../../core/i18n/format_controller.dart';
-import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_radius.dart';
+import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/ui/form_kit.dart';
-import '../domain/session_timetable.dart';
-import 'session_leader_words.dart';
+import '../../../core/time/business_calendar.dart';
+import '../../../core/time/clock.dart';
+import '../../../core/ui/adaptive/task_choice.dart';
+import '../../../core/ui/adaptive/task_surface.dart';
+import '../../../core/ui/adaptive/window_class.dart';
+import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/board/app_board.dart';
+import '../../../core/ui/board/board_preferences.dart';
+import '../../../core/ui/board/board_tools.dart';
+import '../../../core/ui/board/board_words.dart';
+import '../../../core/ui/edge_fade_scroll.dart';
+import '../../workspace/presentation/business_board.dart';
+import '../domain/session_plan.dart' show PlanColumnSource;
+import '../domain/session_timetable.dart' show TimetableEntryDraft;
+import '../domain/weekly_pattern.dart';
+import '../providers/session_providers.dart';
+import 'class_rows.dart';
+import 'class_verdicts.dart';
 import 'session_timetable_editor.dart';
 import 'session_timetable_fields.dart' show timetableDayStart;
 
-/// The room from which the seven days share the width rather than scroll.
-const double _fullWidth = 960;
+/// A week that stands for every week, in the words of the timetable.
+class _TimetableWords extends EveryWeekWords {
+  const _TimetableWords(super.l10n, super.format, super.dates);
 
-/// A day's column where the board scrolls sideways.
-const double _columnWidth = 168;
-
-/// The names the board shows: the classes, the teachers and the rooms, by id.
-typedef TimetableNames = ({Map<String, String> services, Map<String, String> practitioners, Map<String, String> rooms});
-
-class SessionTimetableBoard extends ConsumerWidget {
-  const SessionTimetableBoard({
-    super.key,
-    required this.workspaceId,
-    required this.entries,
-    required this.names,
-  });
-
-  final String workspaceId;
-  final List<TimetableEntry> entries;
-  final TimetableNames names;
+  static BoardWords of(BuildContext context) =>
+      _TimetableWords(context.l10n, appFormatOf(context), MaterialLocalizations.of(context));
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final format = appFormatOf(context);
-    final first = weekStartOf(format);
-    final headers = weekdayHeaders(format);
-    final active = [for (final e in entries) if (!e.retired) e]
-      ..sort((a, b) => a.startMinute.compareTo(b.startMinute));
-    final retired = [for (final e in entries) if (e.retired) e];
-    final days = [
-      for (var i = 0; i < 7; i++)
-        (weekday: (first - 1 + i) % 7 + 1, name: headers[i].full),
+  String get nothing => l10n.sessionTimetableEmpty;
+
+  @override
+  String told(ChangeKind kind, String where) =>
+      kind == ChangeKind.remove ? l10n.sessionRetiredSection : super.told(kind, where);
+}
+
+class SessionTimetableBoard extends ConsumerStatefulWidget {
+  const SessionTimetableBoard({required this.workspaceId, required this.board, super.key});
+
+  final String workspaceId;
+  final BusinessBoard board;
+
+  @override
+  ConsumerState<SessionTimetableBoard> createState() => _SessionTimetableBoardState();
+}
+
+class _SessionTimetableBoardState extends ConsumerState<SessionTimetableBoard> {
+  static const _clock = UtcZone();
+
+  late final _controller = BoardController.everyWeek(period: _first(), firstWeekday: widget.board.options.firstWeekday)
+    ..addListener(() => setState(() {}));
+  late final _editing = BoardEditing<TimetableEntry>(apply: _apply, rules: [withinRights, _judge]);
+
+  /// For each step back the board keeps: the class as it will be, and as it stands before that step.
+  final _steps = Expando<({TimetableEntryDraft to, TimetableEntryDraft from})>();
+
+  /// The revision each class was left with by this page.
+  final _left = <String, int>{};
+
+  /// What the board draws, which a hand is judged by.
+  Timetable? _drawn;
+
+  PlanColumnSource? get _rows => _controller.form == BoardForm.resources ? PlanColumnSource.of(_controller.rows) : null;
+
+  DateTime get _today => businessDayOf(ref.read(businessCalendarProvider), ref.read(clockProvider).now());
+
+  /// The days the business is closed, which put off the end of a course.
+  Set<DateTime> get _closed => {for (final closure in widget.board.zone.calendar.closures) closure.day};
+
+  Day _dayOf(int weekday) => _controller.weeks.days.firstWhere((day) => day.weekday == weekday);
+
+  String _date(DateTime day) => appFormatOf(context).dates(DateShape.date).format(day);
+
+  /// The view the business chose; a week that stands for every week has no month.
+  BoardPeriod _first() {
+    final wide = WindowClass.of(context).atLeast(WindowClass.expanded);
+    final first = ref.read(boardPreferencesProvider).first(wide: wide);
+    return first == BoardPeriod.month ? BoardPeriod.week : first;
+  }
+
+  @override
+  void dispose() {
+    _editing.dispose();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n, today = _today;
+    final (:read, :timetable) = ref.watch(timetableProvider(widget.workspaceId));
+    _drawn = timetable;
+    final entries = [
+      for (final entry in timetable?.entries ?? const <TimetableEntry>[])
+        if (entry.isWeekly) entry,
     ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        LayoutBuilder(
-          builder: (context, constraints) {
-            // content-fit: seven day columns stay readable side by side from this room; below it they scroll
-            final full = constraints.maxWidth >= _fullWidth;
-            final columns = [
-              for (final (i, day) in days.indexed) ...[
-                if (i > 0) const SizedBox(width: AppSpacing.sm),
-                _sized(
-                  full,
-                  _DayColumn(
-                    workspaceId: workspaceId,
-                    weekday: day.weekday,
-                    name: day.name,
-                    entries: [for (final e in active) if (e.weekday == day.weekday) e],
-                    names: names,
-                  ),
-                ),
+    final closed = _closed;
+    final given = [
+      for (final entry in entries)
+        if (!entry.isOverOn(today, closed: closed)) entry,
+    ];
+    final rows = _rows;
+    return AppBoard<TimetableEntry>(
+      key: const ValueKey('session-timetable-board'),
+      controller: _controller,
+      read: read,
+      items: timetable == null ? null : [for (final entry in given) _item(timetable, entry, today)],
+      onRetry: () => retryTimetable(ref, widget.workspaceId),
+      zone: _clock,
+      words: _TimetableWords.of,
+      compact: widget.board.compact,
+      options: widget.board.options,
+      hours: widget.board.hours,
+      resources: rows == null || timetable == null
+          ? const []
+          : classRows(
+              l10n,
+              rows,
+              rooms: timetable.rooms,
+              practitioners: timetable.practitioners,
+              named: [
+                for (final entry in given) classRowOf(rows, roomId: entry.roomId, practitionerId: entry.practitionerId),
               ],
-            ];
-            final row = Row(crossAxisAlignment: CrossAxisAlignment.start, children: columns);
-            return full
-                ? row
-                : Scrollbar(
-                    child: SingleChildScrollView(
-                      key: const ValueKey('session-timetable-board-scroll'),
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                      child: row,
-                    ),
-                  );
-          },
+            ),
+      resourceHours: rows == PlanColumnSource.practitioners && timetable != null
+          ? teacherHours(timetable.practitioners)
+          : const {},
+      editing: _editing,
+      onOpen: (item) => unawaited(TimetableEditor.open(context, ref, widget.workspaceId, item.data)),
+      onNew: () => unawaited(_add()),
+      action: (context, item) => IconButton(
+        key: ValueKey('session-timetable-retire-${item.id}'),
+        tooltip: l10n.sessionActOn(l10n.sessionRetire, _words(timetable!, item.data, titled: true)),
+        icon: const Icon(Icons.archive_outlined),
+        onPressed: () => unawaited(_editing.session.remove(item)),
+      ),
+      periods: const [BoardPeriod.day, BoardPeriod.threeDays, BoardPeriod.week],
+      forms: BoardForm.values,
+      rows: classRowChoices(l10n),
+      filters: _Facts(workspaceId: widget.workspaceId, isEmpty: timetable != null && given.isEmpty),
+      tools: [
+        BoardTool(
+          toolKey: 'new',
+          icon: Icons.add,
+          label: l10n.sessionTimetableAdd,
+          onPressed: () => unawaited(_add()),
+          place: BoardToolPlace.primary,
         ),
-        if (retired.isNotEmpty) ...[
-          const FormGap.large(),
-          Text(context.l10n.sessionRetiredSection, style: Theme.of(context).textTheme.titleSmall),
-          const FormGap.small(),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              for (final e in retired)
-                SizedBox(
-                  width: _columnWidth * 1.5,
-                  child: TimetableClassCard(workspaceId: workspaceId, entry: e, names: names, showDay: true),
-                ),
-            ],
+        if (given.length < entries.length)
+          BoardTool(
+            toolKey: 'former',
+            icon: Icons.inventory_2_outlined,
+            label: l10n.sessionRetiredSection,
+            onPressed: () => unawaited(_openFormer()),
           ),
-        ],
       ],
     );
   }
 
-  static Widget _sized(bool full, Widget column) =>
-      full ? Expanded(child: column) : SizedBox(width: _columnWidth, child: column);
+  String _leaders(Timetable timetable, TimetableEntry entry, [PlanColumnSource? rows]) => classLeaders(
+    context.l10n,
+    rows,
+    practitioners: timetable.practitioners,
+    leaders: entry.leaders,
+    practitionerId: entry.practitionerId,
+  );
+
+  BoardItem<TimetableEntry> _item(Timetable timetable, TimetableEntry entry, DateTime today) {
+    final l10n = context.l10n, rows = _rows, online = entry.roomId == null, day = _dayOf(entry.weekday);
+    return BoardItem(
+      id: entry.id,
+      title: timetable.service(entry.serviceId),
+      detail: [
+        entry.course?.title ?? '',
+        _leaders(timetable, entry, rows),
+        if (rows != PlanColumnSource.rooms)
+          if (online) l10n.sessionPlannerOnline else timetable.room(entry.roomId)?.name ?? '',
+        l10n.sessionTimetablePlaces(entry.capacity),
+        if (entry.validFrom.isAfter(today)) l10n.classFrom(_date(entry.validFrom)),
+        if (entry.lastDay(closed: _closed) case final until?) l10n.scheduleUntil(_date(until)),
+      ].where((part) => part.isNotEmpty).join(' · '),
+      placement: Placement(
+        start: _clock.instantOf(day, entry.startMinute),
+        end: _clock.instantOf(day, entry.startMinute + entry.durationMinutes),
+        resourceId: classRowOf(rows, roomId: entry.roomId, practitionerId: entry.practitionerId),
+      ),
+      data: entry,
+      tone: classTone(
+        widget.board.colour,
+        serviceId: entry.serviceId,
+        practitionerId: entry.practitionerId,
+        roomId: entry.roomId,
+      ),
+      acts: {
+        ItemAct.move,
+        ItemAct.resize,
+        ItemAct.remove,
+        // a class given online has no room to be carried to
+        if (!online || rows != PlanColumnSource.rooms) ItemAct.reassign,
+      },
+    );
+  }
+
+  /// [draft] put down at [after] on the board.
+  TimetableEntryDraft _at(TimetableEntryDraft draft, Placement after) {
+    final wall = _clock.wallOf(after.start), row = after.resourceId, rows = _rows;
+    return draft.copyWith(
+      slot: (
+        weekday: wall.day.weekday,
+        startMinute: wall.minute,
+        durationMinutes: after.length.inMinutes,
+        practitionerId: row != null && rows == PlanColumnSource.practitioners ? row : draft.practitionerId,
+        roomId: rows == PlanColumnSource.rooms && row != onlineRow ? row : draft.roomId,
+      ),
+    );
+  }
+
+  Verdict _judge(BoardChange<TimetableEntry> change, BoardFacts<TimetableEntry> facts) {
+    final entry = change.item?.data, after = change.after, timetable = _drawn;
+    if (entry == null || after == null || timetable == null) return const Fits();
+    final l10n = context.l10n, carried = change.changesResource;
+    if (carried && after.resourceId == onlineRow) return Blocks(BoardIssue.other, l10n.sessionTimetableChooseRoom);
+    final draft = _at(entry.draft, after), teacher = timetable.teacher(draft.practitionerId);
+    final service = timetable.service(draft.serviceId);
+    if (entryInTheWay(draft, timetable.entries, id: entry.id, today: _today, closed: _closed) case final other?) {
+      final name = timetable.service(other.serviceId);
+      // a class of a single date is not on the board: its date says where to look
+      return Blocks(
+        BoardIssue.taken,
+        other.isWeekly ? name : l10n.sessionTimetableRefusedOn(name, _date(other.validFrom)),
+      );
+    }
+    final unfit = carried
+        ? judgeRoom(l10n, timetable.room(draft.roomId), capacity: draft.capacity, once: false) ??
+              judgeTeacher(l10n, teacher, serviceId: draft.serviceId, service: service)
+        : null;
+    return unfit ??
+        judgeHours(
+          l10n,
+          teacher,
+          weekday: draft.weekday,
+          startMinute: draft.startMinute,
+          minutes: draft.durationMinutes,
+        ) ??
+        const Fits();
+  }
+
+  /// What a hand did is saved at once. A step back puts back the whole class as it was, whatever the rows stand for by
+  /// then, with everybody who led it, and only over what this page left: somebody else's change in between is not
+  /// overwritten.
+  Future<ChangeResult<TimetableEntry>> _apply(BoardChange<TimetableEntry> change) async {
+    final item = change.item;
+    if (item == null) return await _new(change.after!) ? const Applied() : const Declined();
+    final entry = item.data, step = _steps[change], after = change.after, left = _left[entry.id] ?? 0;
+    final to = step?.to ?? (after == null ? entry.draft.retiredAs(retired: true) : _at(entry.draft, after));
+    final from =
+        step?.from ??
+        (to.practitionerId == entry.practitionerId
+            ? entry.draft
+            : await ref.read(sessionTimetableCommandsProvider).asLed(widget.workspaceId, entry));
+    if (!mounted) return const Declined();
+    if (from == null) return Refused(words: context.l10n.sessionSaveFailed);
+    final (:saved, :refusal) = await TimetableEditor.change(
+      context,
+      ref,
+      widget.workspaceId,
+      entry.id,
+      to,
+      revision: step == null ? math.max(entry.revision, left) : left,
+    );
+    if (saved == null) return Refused(words: refusal);
+    _left[entry.id] = saved.revision;
+    final undo = change.inverse;
+    _steps[undo] = (to: from, from: to);
+    return Applied(undo: undo);
+  }
+
+  /// The form of a new class where free time was drawn; a tap leaves its length to the class that is chosen.
+  Future<bool> _new(Placement at) {
+    final wall = _clock.wallOf(at.start), row = at.resourceId, minutes = at.length.inMinutes, rows = _rows;
+    return TimetableEditor.open(
+      context,
+      ref,
+      widget.workspaceId,
+      null,
+      at: (
+        weekday: wall.day.weekday,
+        startMinute: wall.minute,
+        minutes: minutes == widget.board.options.newItemMinutes ? null : minutes,
+        roomId: rows == PlanColumnSource.rooms && row != onlineRow ? row : null,
+        practitionerId: rows == PlanColumnSource.practitioners ? row : null,
+      ),
+    );
+  }
+
+  /// A new class by its button: where one day is shown, on that day after its last class.
+  Future<bool> _add() {
+    final weekday = _controller.anchor.weekday;
+    if (_controller.period != BoardPeriod.day) return TimetableEditor.open(context, ref, widget.workspaceId, null);
+    final ends = [
+      for (final entry in _drawn?.entries ?? const <TimetableEntry>[])
+        if (entry.isWeekly && !entry.isOverOn(_today, closed: _closed) && entry.weekday == weekday)
+          entry.startMinute + entry.durationMinutes,
+    ];
+    final next = ends.isEmpty ? timetableDayStart(ref) : ends.reduce(math.max) % minutesPerDay;
+    return TimetableEditor.open(
+      context,
+      ref,
+      widget.workspaceId,
+      null,
+      at: (weekday: weekday, startMinute: next, minutes: null, roomId: null, practitionerId: null),
+    );
+  }
+
+  /// When [entry] is given, by whom and where; [titled] with what it is, for whoever does not see it.
+  String _words(Timetable timetable, TimetableEntry entry, {bool titled = false}) {
+    final words = _TimetableWords.of(context);
+    return [
+      if (titled) timetable.service(entry.serviceId),
+      entry.course?.title ?? '',
+      words.day(_dayOf(entry.weekday)),
+      words.times((from: entry.startMinute, to: entry.startMinute + entry.durationMinutes)),
+      _leaders(timetable, entry),
+      timetable.room(entry.roomId)?.name ?? '',
+      if (entry.lastDay(closed: _closed) case final until?) context.l10n.scheduleUntil(_date(until)),
+    ].where((part) => part.isNotEmpty).join(', ');
+  }
+
+  /// The classes no longer given: one that was retired is brought back, one that ended is opened.
+  Future<void> _openFormer() async {
+    final open = await showTask<TimetableEntry>(
+      context,
+      size: TaskSize.short,
+      builder: (_) => _Former(
+        workspaceId: widget.workspaceId,
+        isOver: (entry) => entry.isWeekly && entry.isOverOn(_today, closed: _closed),
+        words: _words,
+      ),
+    );
+    if (open != null && mounted) await TimetableEditor.open(context, ref, widget.workspaceId, open);
+  }
 }
 
-class _DayColumn extends ConsumerWidget {
-  const _DayColumn({
-    required this.workspaceId,
-    required this.weekday,
-    required this.name,
-    required this.entries,
-    required this.names,
-  });
+/// What decides which dates the timetable makes, each one tap from being changed: how many weeks ahead, and the days on
+/// which the business is closed.
+class _Facts extends ConsumerWidget {
+  const _Facts({required this.workspaceId, required this.isEmpty});
 
   final String workspaceId;
-  final int weekday;
-  final String name;
-  final List<TimetableEntry> entries;
-  final TimetableNames names;
+  final bool isEmpty;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    // a new class of the day starts when its last one ends, on an empty day when the working day starts (read on the tap)
-    int next() => entries.isEmpty
-        ? timetableDayStart(ref)
-        : entries.map((e) => e.startMinute + e.durationMinutes).reduce((a, b) => a > b ? a : b);
-    return DecoratedBox(
-      key: ValueKey('session-timetable-column-$weekday'),
-      decoration: BoxDecoration(
-        color: entries.isEmpty ? theme.colorScheme.surface : theme.colorScheme.surfaceContainerLow,
-        borderRadius: AppRadius.lgAll,
-        border: Border.all(color: theme.colorScheme.outlineVariant),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.sm),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs, vertical: AppSpacing.xs),
-              child: Text(name, style: theme.textTheme.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-              child: Text(
-                l10n.sessionTimetableDayCount(entries.length),
-                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+    final l10n = context.l10n, weeks = ref.watch(sessionWeeksAheadProvider(workspaceId)).value;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        EdgeFadeScroll(
+          padding: AppSpacing.lgH,
+          child: Row(
+            children: [
+              if (weeks != null)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+                  child: ActionChip(
+                    key: const ValueKey('session-timetable-weeks'),
+                    avatar: const Icon(Icons.event_repeat_outlined),
+                    label: Text(l10n.sessionTimetableWeeksAhead(weeks)),
+                    onPressed: () => unawaited(TimetableEditor.openWeeks(context, ref, workspaceId, weeks)),
+                  ),
+                ),
+              ActionChip(
+                key: const ValueKey('session-timetable-closures'),
+                avatar: const Icon(Icons.event_busy_outlined),
+                label: Text(l10n.availabilityClosureDays),
+                onPressed: () => unawaited(context.push(Routes.openingDays)),
               ),
-            ),
-            const FormGap.small(),
-            for (final e in entries) ...[
-              TimetableClassCard(workspaceId: workspaceId, entry: e, names: names),
-              const SizedBox(height: AppSpacing.sm),
             ],
-            TextButton.icon(
-              key: ValueKey('session-timetable-add-day-$weekday'),
-              onPressed: () => TimetableEditor.open(
-                context,
-                ref,
-                workspaceId,
-                null,
-                at: (weekday: weekday, startMinute: next() % (24 * 60)),
-              ),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.sessionTimetableAddShort, semanticsLabel: l10n.sessionTimetableAddOn(name)),
-            ),
-          ],
+          ),
         ),
-      ),
+        if (isEmpty)
+          Padding(
+            padding: AppSpacing.lgH,
+            child: Text(l10n.sessionTimetableEmpty, key: const ValueKey('session-timetable-none')),
+          ),
+      ],
     );
   }
 }
 
-/// One class of the timetable as a card: its time span, the class, who gives it and where, its places. A tap opens its
-/// sheet; its corner retires it or brings it back.
-class TimetableClassCard extends ConsumerWidget {
-  const TimetableClassCard({
-    super.key,
-    required this.workspaceId,
-    required this.entry,
-    required this.names,
-    this.showDay = false,
-  });
+class _Former extends ConsumerWidget {
+  const _Former({required this.workspaceId, required this.isOver, required this.words});
 
   final String workspaceId;
-  final TimetableEntry entry;
-  final TimetableNames names;
-
-  /// Whether the card names its day (a retired class, out of its column).
-  final bool showDay;
+  final bool Function(TimetableEntry entry) isOver;
+  final String Function(Timetable timetable, TimetableEntry entry, {bool titled}) words;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final format = businessClockFormatOf(context);
-    String clock(int minute) => format.wallTime(DateTime(2000, 1, 1, 0, minute));
-    final e = entry;
-    final span = '${clock(e.startMinute)} – ${clock(e.startMinute + e.durationMinutes)}';
-    final weekday = weekdayHeaders(appFormatOf(context))[(e.weekday - weekStartOf(appFormatOf(context)) + 7) % 7].full;
-    final day = showDay ? '$weekday · ' : '';
-    final leaders = timetableLeaderNames(l10n, e, names.practitioners);
-    final who = [leaders, ?names.rooms[e.roomId]].join(' · ');
-    final act = e.retired ? l10n.sessionRestore : l10n.sessionRetire;
-    final spoken = [names.services[e.serviceId] ?? '', weekday, span, leaders, ?names.rooms[e.roomId]]
-        .where((part) => part.isNotEmpty)
-        .join(', ');
-    return Card(
-      key: ValueKey('session-timetable-entry-${e.id}'),
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
-      color: e.retired ? theme.colorScheme.surfaceContainerHighest : theme.colorScheme.surface,
-      child: InkWell(
-        key: ValueKey('session-timetable-open-${e.id}'),
-        onTap: () => TimetableEditor.open(context, ref, workspaceId, e),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            border: BorderDirectional(start: BorderSide(color: e.retired ? theme.colorScheme.outline : theme.colorScheme.primary, width: AppSpacing.xs)),
-          ),
-          child: Padding(
-            padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm, top: AppSpacing.sm),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-                  child: Text(
-                    '$day$span',
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      color: e.retired ? theme.colorScheme.onSurfaceVariant : theme.colorScheme.primary,
-                    ),
-                  ),
+    final l10n = context.l10n, timetable = ref.watch(timetableProvider(workspaceId)).timetable;
+    return TaskChoice(
+      title: l10n.sessionRetiredSection,
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (timetable != null)
+            for (final entry in timetable.entries)
+              if (isOver(entry))
+                ListTile(
+                  key: ValueKey('session-timetable-former-${entry.id}'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(timetable.service(entry.serviceId)),
+                  subtitle: Text(words(timetable, entry)),
+                  onTap: () => Navigator.of(context).pop(entry),
+                  trailing: entry.retired
+                      ? IconButton(
+                          key: ValueKey('session-timetable-restore-${entry.id}'),
+                          tooltip: l10n.sessionActOn(l10n.sessionRestore, words(timetable, entry, titled: true)),
+                          icon: const Icon(Icons.unarchive_outlined),
+                          onPressed: () => unawaited(_bringBack(context, ref, entry)),
+                        )
+                      : null,
                 ),
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-                  child: Text(names.services[e.serviceId] ?? '', style: theme.textTheme.titleSmall),
-                ),
-                if (who.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-                    child: Text(
-                      who,
-                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                    ),
-                  ),
-                Row(
-                  children: [
-                    Expanded(child: Text(l10n.sessionTimetablePlaces(e.capacity), style: theme.textTheme.bodySmall)),
-                    // the act and the class it acts on, on hover and to a screen reader
-                    IconButton(
-                      key: ValueKey('session-timetable-retire-${e.id}'),
-                      tooltip: l10n.sessionActOn(act, spoken),
-                      icon: Icon(e.retired ? Icons.unarchive_outlined : Icons.archive_outlined, size: 20),
-                      onPressed: () =>
-                          TimetableEditor.setRetired(context, ref, workspaceId, e, retired: !e.retired),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
+        ],
       ),
+      actions: [
+        TextButton(
+          key: const ValueKey('session-timetable-former-close'),
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(MaterialLocalizations.of(context).closeButtonLabel),
+        ),
+      ],
     );
+  }
+
+  Future<void> _bringBack(BuildContext context, WidgetRef ref, TimetableEntry entry) async {
+    final (saved: _, :refusal) = await TimetableEditor.change(
+      context,
+      ref,
+      workspaceId,
+      entry.id,
+      entry.draft.retiredAs(retired: false),
+      revision: entry.revision,
+    );
+    if (refusal != null && context.mounted) AppSnack.error(context, refusal);
   }
 }

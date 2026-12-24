@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The desk reassigns an appointment (1440 wide): Emil's appointment opened beside the grid is handed to Dalia, who gives
+// The desk reassigns an appointment (1440 wide): Emil's appointment opened beside the board is handed to Dalia, who gives
 // the service, at the same time, through the panel's AppointmentReassignSheet.open. Only the practitioners who give the service are offered, the one who has it left out;
 // the room is kept or another of the same kind is taken. A refusal is said in the desk's words, naming the practitioner,
 // the service and the time, with the next free time; nothing is sent twice for one intent. A practitioner who books for
@@ -24,11 +24,13 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/class_book.dart';
 import '../../helpers/mock_providers.dart';
 
@@ -122,7 +124,7 @@ Future<void> _pump(WidgetTester tester, _Reassign port, {Set<WorkspacePermission
         enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy)),
         myPermissionsProvider.overrideWithValue(held ?? {WorkspacePermission.manageReservations}),
         sessionClientsPortProvider.overrideWithValue(_Clients()),
-        // no classes: the page is the appointments' grid
+        // no classes: the page is the appointments' board
         clientBookingPortProvider.overrideWithValue(
           InMemoryClientBooking(
             InMemorySessionRoster(sessions: const [], mine: const {}, now: () => kTestNow),
@@ -138,9 +140,11 @@ Future<void> _pump(WidgetTester tester, _Reassign port, {Set<WorkspacePermission
   await tester.pumpAndSettle();
   unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push(Routes.sessionAppointmentForClient));
   await tester.pumpAndSettle();
-  await _tap(tester, find.descendant(of: _key('appointment-desk-view'), matching: find.text('Day')));
-  await _tap(tester, _key('appointment-desk-next'));
-  await _tap(tester, _key('planner-session-appt-1'));
+  await tester.sendKeyEvent(LogicalKeyboardKey.keyD);
+  await tester.pumpAndSettle();
+  await tester.tap(find.byTooltip('Next'));
+  await tester.pumpAndSettle();
+  await _tap(tester, boardItem('appt-1'));
 }
 
 Finder _key(String k) => find.byKey(ValueKey(k));

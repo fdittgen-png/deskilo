@@ -4,65 +4,12 @@
 // filter keeps and the places a board has a row for. Dates here are
 // business-calendar dates (date-only values); instants come from the
 // business's calendar, never the device's.
-import '../../core/i18n/week_start.dart';
 import '../../features/plan/domain/floor_plan.dart';
 import '../../features/plan/domain/seat.dart';
 import '../../features/reservations/domain/reservation.dart';
 
-/// The three periods the planner of the classes shows.
-enum DeskView { day, week, month }
-
 /// The days that are read: [from] to [to], half-open, date-only.
 typedef DeskSpan = ({DateTime from, DateTime to});
-
-DateTime _plusDays(DateTime day, int days) =>
-    DateTime(day.year, day.month, day.day + days);
-
-/// The days [view] spans around [anchor], in the reader's week
-/// ([firstWeekday]).
-DeskSpan deskSpanOf(DeskView view, DateTime anchor, int firstWeekday) =>
-    switch (view) {
-      DeskView.day => (from: anchor, to: _plusDays(anchor, 1)),
-      DeskView.week => () {
-        final first = startOfWeek(anchor, firstWeekday);
-        return (from: first, to: _plusDays(first, 7));
-      }(),
-      DeskView.month => (
-        from: DateTime(anchor.year, anchor.month),
-        to: DateTime(anchor.year, anchor.month + 1),
-      ),
-    };
-
-/// The anchor [steps] periods away: a day, a week, a month (the same day of
-/// month where the month has it, else its last).
-DateTime shiftDeskAnchor(DeskView view, DateTime anchor, int steps) =>
-    switch (view) {
-      DeskView.day => _plusDays(anchor, steps),
-      DeskView.week => _plusDays(anchor, 7 * steps),
-      DeskView.month => () {
-        final first = DateTime(anchor.year, anchor.month + steps);
-        final last = DateTime(first.year, first.month + 1, 0).day;
-        return DateTime(
-          first.year,
-          first.month,
-          anchor.day > last ? last : anchor.day,
-        );
-      }(),
-    };
-
-/// The weeks a month grid draws: whole weeks (of the reader's week) from the
-/// one holding the month's first day to the one holding its last.
-List<List<DateTime>> deskMonthWeeks(DateTime anchor, int firstWeekday) {
-  final first = DateTime(anchor.year, anchor.month);
-  final last = DateTime(anchor.year, anchor.month + 1, 0);
-  var week = startOfWeek(first, firstWeekday);
-  final weeks = <List<DateTime>>[];
-  while (!week.isAfter(last)) {
-    weeks.add([for (var i = 0; i < 7; i++) _plusDays(week, i)]);
-    week = _plusDays(week, 7);
-  }
-  return weeks;
-}
 
 /// What the places are narrowed by. A null field keeps everything.
 class DeskFilter {

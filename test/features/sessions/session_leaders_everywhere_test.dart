@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Every place that names who leads a class names all of them, the lead first: the booking page with its filter by teacher,
-// a person's own classes and commitments, the classes the desk books a client into, the planner's blocks and its day. A
+// a person's own classes and commitments, the classes the desk books a client into, the calendar of the classes. A
 // member is named only who agreed to be shown; a class with one leader reads as one; a server without the leaders leaves
 // the lead alone; and while the app is filmed every name is an invented one, in labels and tooltips too.
 import 'dart:convert';
@@ -66,7 +66,7 @@ const _ids = [
 const _phone = Size(390, 1600);
 const _desk = Size(1440, 900);
 
-/// What the planner calls the Demo's class of three.
+/// What the calendar calls the Demo's class of three.
 const _demoAll = 'Dalia Okafor, Emil Brandt and Ada Lindqvist';
 
 Finder _key(String k) => find.byKey(ValueKey(k));
@@ -106,7 +106,7 @@ class _Book implements SessionBookingPort {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-/// The planner's one class, led by three.
+/// The one class of the calendar, led by three.
 class _Plan implements SessionPlanReader {
   @override
   Future<List<PlannedSession>> sessions(String workspaceId, {required DateTime from, required DateTime to}) async => [
@@ -240,7 +240,7 @@ void main() {
       expect(class_.leaders, isEmpty);
       expect(class_.teacherIds, ['p-ana']);
       expect(planned.leaders, isEmpty);
-      expect(planned.leaderNamesIn(const {'p-ana': 'Ana'}), ['Ana']);
+      expect(planned.leaderIds, {'p-ana'});
     });
 
     test('a person\'s own class names everybody the server names, or the lead alone', () {
@@ -438,14 +438,14 @@ void main() {
   }
 
   group('the Demo\'s class of three', () {
-    /// The planner of the week or the day of that class.
+    /// The classes' calendar on the week or the day of that class.
     String planner(String view, {String columns = ''}) {
       final starts = demoStudioLedClassStart(demoDateOf(demoSeedNow));
       final day = tz.TZDateTime.from(starts, workspaceLocationOf(demoStudioZone)).toIso8601String().substring(0, 10);
       return '/calendar?board=sessions&day=$day&view=$view$columns';
     }
 
-    testWidgets('its planner block shows the lead and how many more, and says all of them', (tester) async {
+    testWidgets('its entry in the calendar names all of them, and stands once in the rows of the teachers', (tester) async {
       tester.view.physicalSize = _desk;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -453,20 +453,14 @@ void main() {
       final outer = await enterDemoStudio(tester);
       final demo = await pumpDemoStudio(tester, outer, location: planner('day'));
 
-      final block = find.byWidgetPredicate((w) => w is Semantics && (w.properties.label ?? '').contains(_demoAll));
-      expect(block, findsOneWidget);
-      expect(find.descendant(of: block, matching: find.text('Dalia Okafor')), findsOneWidget);
-      expect(find.descendant(of: block, matching: find.text('+2')), findsOneWidget);
-      expect(
-        tester.widget<Tooltip>(find.descendant(of: block, matching: find.byType(Tooltip))).message,
-        contains(_demoAll),
-      );
-      expect(find.text('+0'), findsNothing, reason: 'a class with one leader shows the one name');
+      expect(find.textContaining(_demoAll), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp(_demoAll)), findsOneWidget);
 
-      // by practitioner it stands in the column of its lead alone
+      // in the row of its lead alone, which says who leads it with them
       demo.read(routerProvider).go(planner('day', columns: '&cols=practitioners'));
       await tester.pumpAndSettle();
-      expect(block, findsOneWidget);
+      expect(find.textContaining('with Emil Brandt and Ada Lindqvist'), findsOneWidget);
+      expect(find.textContaining(_demoAll), findsNothing);
       expect(tester.takeException(), isNull);
       semantics.dispose();
     });

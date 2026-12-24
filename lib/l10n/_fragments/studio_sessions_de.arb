@@ -125,7 +125,6 @@
     "description": "#3632 a session booking refused"
   },
   "sessionTimetableTitle": "Stundenplan",
-  "sessionTimetableSubtitle": "Die wöchentlichen Kurse und die Sitzungen, die sie für die kommenden Wochen anlegen.",
   "sessionTimetableAdd": "Kurs zur Woche hinzufügen",
   "sessionTimetableOpenCalendar": "Kurskalender öffnen",
   "sessionBookingTeacherNotNamed": "Fachkraft nicht genannt",
@@ -368,11 +367,6 @@
   "sessionPlannerTitle": "Wochenplanung",
   "sessionPlannerOnline": "Online-Kurse",
   "sessionPlannerRoomBooked": "Raum gebucht",
-  "sessionPlannerLoading": "Die Kurse werden geladen…",
-  "@sessionPlannerLoading": {
-    "description": "Said by a screen reader while the planner reads its classes"
-  },
-  "sessionPlannerEmpty": "Noch keine Räume oder Fachkräfte zum Planen.",
   "sessionPlannerCancelled": "Abgesagt",
   "calendarBoardPlaces": "Plätze",
   "calendarBoardSessions": "Kurse",
@@ -404,7 +398,6 @@
   "sessionPlannerCopied": "{count, plural, one{{count} Kurs in den Entwurf kopiert} other{{count} Kurse in den Entwurf kopiert}}",
   "sessionPlannerNothingToCopy": "Die letzte Woche hat keinen Kurs, den ihr Stundenplan nicht ohnehin wiederbringt.",
   "sessionPlannerChangeCopied": "Kopiert: {service}, {date} {time}",
-  "sessionPlannerDayEmpty": "An diesem Tag kein Kurs.",
   "sessionBookingColumnDay": "Tag",
   "@sessionBookingColumnDay": {
     "description": "#4689 the classes table at the desk: the column of the day"
@@ -462,13 +455,10 @@
       }
     }
   },
-  "sessionTimetableDayCount": "{count, plural, =0{Kein Kurs} one{{count} Kurs} other{{count} Kurse}}",
   "sessionTimetableAddShort": "Hinzufügen",
-  "sessionTimetableAddOn": "Einen Kurs am {day} hinzufügen",
   "sessionPlannerKeptTitle": "Gebuchte Termine unverändert",
   "sessionPlannerKeptBody": "Jemand hat diese Termine gebucht, daher behalten sie ihre alte Uhrzeit, ihren Raum und ihre Fachkraft. Ändern Sie sie einzeln, wenn sie sich auch ändern sollen.",
   "sessionPlannerPublishedCount": "{count, plural, =0{Kein Kurs an diesen Tagen veröffentlicht} one{1 Kurs an diesen Tagen veröffentlicht} other{{count} Kurse an diesen Tagen veröffentlicht}}",
-  "sessionPlannerAllColumns": "Alle",
   "sessionResourceChanged": "Jemand anderes hat dies inzwischen geändert; nichts wurde gespeichert. Schließen Sie es und öffnen Sie es erneut, um den aktuellen Stand zu sehen.",
   "sessionHoursEndOfDay": "Mitternacht",
   "sessionHoursUntilEndOfDay": "Bis zum Ende des Tages",

@@ -1,0 +1,20 @@
+{
+  "@@locale": "it",
+  "classDateRoster": "Elenco presenze ({booked}/{places})",
+  "classOnce": "Solo {day}",
+  "classWeekly": "Ogni settimana da {day}",
+  "classBookedMove": "{count, plural, one{1 persona ha prenotato e si sposta con la lezione.} other{{count} persone hanno prenotato e si spostano con la lezione.}}",
+  "classBookedStay": "Le date già prenotate restano come sono.",
+  "classCancelTitle": "Annullare {service}, {day}?",
+  "classCancelBooked": "{count, plural, one{1 persona ha prenotato e riceve indietro quanto pagato.} other{{count} persone hanno prenotato e ricevono indietro quanto pagato.}}",
+  "classDraftReview": "Rivedi",
+  "classChangeUntil": "{service}, {day} {time}: ultima volta {date}",
+  "classChangeFrom": "{service}: {day} {time} da {date}",
+  "classNotGiven": "Non applicato, perché la sala è occupata in quel momento:",
+  "classChangeEnded": "{service}, {day} {time}: non si tiene più",
+  "classNotGivenTitle": "Alcune date non sono state modificate",
+  "classFrom": "dal {date}",
+  "classPlacesWeekly": "Il numero di posti per ogni settimana si cambia nell’orario.",
+  "refusalSessionFromChangesMore": "Da una data in poi una lezione può cambiare ora, sala e insegnante. Modifichi il resto nell’orario.",
+  "classNotPublished": "Non ancora pubblicato"
+}

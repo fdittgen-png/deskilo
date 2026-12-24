@@ -24,6 +24,7 @@ const calendarGuardPages = [
   ('mine', PageKind.dashboard, '?board=mine&view=week'),
   ('month', PageKind.dashboard, '?board=places&view=month'),
   ('bookings', PageKind.records, '?board=places&view=week&mode=list'),
+  ('classes', PageKind.dashboard, '?board=sessions&view=week'),
 ];
 
 /// The boards on screen: like the rows of a table they are worked with a mouse and with the keys.

@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The places of a business without a widget: the filter's rules, the rows a
-// board has and their order, the days a view of the planner spans, and the
-// file of the bookings.
+// board has and their order, and the file of the bookings.
 import 'package:deskilo/app/desk_calendar/bookings_csv.dart';
 import 'package:deskilo/app/desk_calendar/desk_calendar.dart';
 import 'package:deskilo/features/plan/domain/floor_plan.dart';
@@ -46,35 +45,6 @@ Seat _seat(String id, {ResourceKind kind = ResourceKind.seat, String? name}) => 
 );
 
 void main() {
-  group('the span', () {
-    test('a day, a week in the reader\'s week, a month', () {
-      final d = DateTime(2026, 11, 12); // a Thursday
-      expect(deskSpanOf(DeskView.day, d, DateTime.monday), (
-        from: d,
-        to: DateTime(2026, 11, 13),
-      ));
-      expect(deskSpanOf(DeskView.week, d, DateTime.monday).from, DateTime(2026, 11, 9));
-      expect(deskSpanOf(DeskView.week, d, DateTime.sunday).from, DateTime(2026, 11, 8));
-      expect(deskSpanOf(DeskView.month, d, DateTime.monday), (
-        from: DateTime(2026, 11),
-        to: DateTime(2026, 12),
-      ));
-    });
-
-    test('the arrows step by the view; a month keeps the day or its last', () {
-      expect(shiftDeskAnchor(DeskView.day, DateTime(2026, 11, 30), 1), DateTime(2026, 12));
-      expect(shiftDeskAnchor(DeskView.week, DateTime(2026, 11, 12), -1), DateTime(2026, 11, 5));
-      expect(shiftDeskAnchor(DeskView.month, DateTime(2026, 1, 31), 1), DateTime(2026, 2, 28));
-    });
-
-    test('a month grid is whole weeks from the first to the last day', () {
-      final weeks = deskMonthWeeks(DateTime(2026, 11, 12), DateTime.monday);
-      expect(weeks.first.first, DateTime(2026, 10, 26));
-      expect(weeks.last.last, DateTime(2026, 12, 6));
-      expect(weeks.every((w) => w.length == 7), isTrue);
-    });
-  });
-
   group('the filter', () {
     final from = DateTime.utc(2026, 11, 12);
     final to = DateTime.utc(2026, 11, 13);

@@ -1,0 +1,20 @@
+{
+  "@@locale": "de",
+  "classDateRoster": "Teilnehmerliste ({booked}/{places})",
+  "classOnce": "Nur {day}",
+  "classWeekly": "Jede Woche ab {day}",
+  "classBookedMove": "{count, plural, one{1 Person ist gebucht und zieht mit um.} other{{count} Personen sind gebucht und ziehen mit um.}}",
+  "classBookedStay": "Schon gebuchte Termine bleiben, wie sie sind.",
+  "classCancelTitle": "{service} am {day} absagen?",
+  "classCancelBooked": "{count, plural, one{1 Person ist gebucht und bekommt ihr Geld zurück.} other{{count} Personen sind gebucht und bekommen ihr Geld zurück.}}",
+  "classDraftReview": "Prüfen",
+  "classChangeUntil": "{service}, {day} {time}: zuletzt am {date}",
+  "classChangeFrom": "{service}: {day} {time} ab {date}",
+  "classNotGiven": "Nicht umgesetzt, weil der Raum dann belegt ist:",
+  "classChangeEnded": "{service}, {day} {time}: findet nicht mehr statt",
+  "classNotGivenTitle": "Einige Termine wurden nicht geändert",
+  "classFrom": "ab {date}",
+  "classPlacesWeekly": "Die Zahl der Plätze für jede Woche ändern Sie im Stundenplan.",
+  "refusalSessionFromChangesMore": "Ab einem Datum können sich Uhrzeit, Raum und Leitung eines Kurses ändern. Den Rest ändern Sie im Stundenplan.",
+  "classNotPublished": "Noch nicht veröffentlicht"
+}

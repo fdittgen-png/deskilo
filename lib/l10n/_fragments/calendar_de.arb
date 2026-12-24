@@ -149,7 +149,6 @@
   "calendarEventStatusExpired": "abgelaufen",
   "accessKindNegotiations": "Preisverhandlungen",
   "accessRuleNegotiations": "Sie, die Inhaber und die Finanz-Admins: {people}. Jeder Zugriff durch jemand anderen steht unten im Protokoll.",
-  "calendarViewAgenda": "Agenda",
   "calendarViewWeek": "Woche",
   "calendarToday": "Heute",
   "calendarTomorrow": "Morgen",

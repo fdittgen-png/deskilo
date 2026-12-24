@@ -1,9 +1,5 @@
 {
   "@@locale": "en",
-  "resourceAgendaOpen": "Resource reservations",
-  "@resourceAgendaOpen": {
-    "description": "Tooltip of the icon button that opens the day's resource agenda (reservations and classes of every place and room)."
-  },
   "resourceAgendaOpenWide": "Reservations & classes",
   "@resourceAgendaOpenWide": {
     "description": "Label of the button that opens the day's resource agenda."

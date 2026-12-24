@@ -3,11 +3,10 @@
 // The one calendar of a business: its tabs are what the business has and the person may do, the days are shared by all of
 // them, the address says what is shown, and whatever the business has, the bell leads to the decision it counts.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/app/calendar/classes_calendar.dart';
 import 'package:deskilo/app/calendar/my_calendar.dart';
 import 'package:deskilo/app/calendar/my_calendar_entries.dart';
 import 'package:deskilo/app/calendar/places_calendar.dart';
-import 'package:deskilo/app/desk_planner/desk_planner_page.dart';
-import 'package:deskilo/app/desk_planner/planner_day_page.dart';
 import 'package:deskilo/app/shell/shell_bottom_bar.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
@@ -110,24 +109,14 @@ void main() {
     expect(_tabs(tester), isNot(contains('sessions')));
   });
 
-  testWidgets('the classes keep their planner, a day on a phone, and it moves the days of every tab', (tester) async {
-    await _pumpApp(
+  testWidgets('a link to the classes by teacher opens them so, whenever the rights are read', (tester) async {
+    await pumpBusinessCalendar(
       tester,
-      _kinds['books places and plans classes']!.$1,
-      query: '?board=sessions&day=2026-08-12&cols=practitioners',
+      flags: const {'sessions': true},
+      query: '?board=sessions&view=day&cols=practitioners',
     );
-    expect(tester.widget<DeskPlannerPage>(find.byType(DeskPlannerPage)).query['cols'], 'practitioners');
-    await _tap(tester, find.byKey(const ValueKey('planner-next')));
-    expect(Uri.parse(locationOf(tester)).queryParameters, containsPair('day', '2026-08-19'));
-    await _tap(tester, _tab('places'));
-    final places = tester.widget<PlacesCalendar>(find.byType(PlacesCalendar)).controller;
-    expect(places.anchor, Day.of(2026, 8, 19));
-
-    tester.view.physicalSize = _phone;
-    await tester.pump();
-    await _tap(tester, _tab('sessions'));
-    expect(find.byType(PlannerDayPage), findsOneWidget);
-    expect(tester.takeException(), isNull);
+    final classes = tester.widget<ClassesCalendar>(find.byType(ClassesCalendar)).controller;
+    expect((classes.form, classes.rows, classes.period), (BoardForm.resources, 'practitioners', BoardPeriod.day));
   });
 
   testWidgets('a desk opens on the places as rows, a phone on the person\'s own day', (tester) async {

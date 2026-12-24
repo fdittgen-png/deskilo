@@ -48,7 +48,8 @@ final practitionerWalks = [
     'a class of the week',
     row: 'lib/features/sessions/presentation/session_timetable_editor.dart::TimetableEditor.open::showScopedFormSheet>TimetableBookedNote',
     page: '/sessions/timetable',
-    taps: const ['session-timetable-open-demo-timetable-yoga-tuesday'],
+    // a phone shows one day at a time
+    taps: const ['?text:Tue', 'entry:demo-timetable-yoga-tuesday'],
     facts: (app) async => [
       for (final p in await app.app.read(sessionResourceRepositoryProvider).rooms(app.workspace.id))
         if (!p.retired) p.name,

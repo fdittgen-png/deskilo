@@ -55,15 +55,6 @@
   "@calendarDeskZoomOut": {
     "description": "#3626 Tooltip of the button that narrows the hours of the day grid"
   },
-  "calendarDeskRepeatedHour": "{time}, second time: the clocks went back",
-  "@calendarDeskRepeatedHour": {
-    "description": "#3626 Accessibility label of an hour mark of the day grid that is the second time the clock shows that hour (the clocks went back). Placeholders: {time}",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "calendarDeskColumnPrice": "Price",
   "@calendarDeskColumnPrice": {
     "description": "#3843 Column title of the desk calendar's bookings table and its export: what a booking was or will be charged"
