@@ -1,0 +1,183 @@
+{
+  "recurringCostsTitle": "Recurring costs",
+  "@recurringCostsTitle": {
+    "description": "Name of the page, of its menu entry and of its button: what the business pays its suppliers again and again."
+  },
+  "recurringCostNew": "New recurring cost",
+  "@recurringCostNew": {
+    "description": "Button and form title: enters a cost the business pays regularly."
+  },
+  "recurringCostsIntro": "Enter here what the business pays its suppliers regularly, such as the internet or an insurance, and see what is expected each period.",
+  "@recurringCostsIntro": {
+    "description": "Said on the page while it lists nothing: what the page is for."
+  },
+  "recurringCostsRentElsewhere": "Rents are not listed here. You find them under \"{lease}\" and with the rented rooms.",
+  "@recurringCostsRentElsewhere": {
+    "description": "Under the list when the business rents: where the rents are. {lease} is the name of the lease page.",
+    "placeholders": {
+      "lease": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostsOff": "To enter what the business pays regularly, switch on \"{feature}\".",
+  "@recurringCostsOff": {
+    "description": "Shown to an owner among the purchases while the function is off. {feature} is the name of the function.",
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostRunning": "Running",
+  "@recurringCostRunning": {
+    "description": "State and filter: the recurring cost goes on."
+  },
+  "recurringCostEndedChip": "Ended",
+  "@recurringCostEndedChip": {
+    "description": "State and filter: the recurring cost has ended."
+  },
+  "recurringCostEndsOn": "Ends on {day}",
+  "@recurringCostEndsOn": {
+    "description": "State: the recurring cost still runs and its last day is known.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostEndedOn": "Ended on {day}",
+  "@recurringCostEndedOn": {
+    "description": "State: the recurring cost ended on that day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostColWhat": "What for",
+  "@recurringCostColWhat": {
+    "description": "Column of the list: the title of the recurring cost."
+  },
+  "recurringCostColNext": "Next expected",
+  "@recurringCostColNext": {
+    "description": "Column of the list: the day of the next expected period."
+  },
+  "recurringCostNext": "Next expected on {day}",
+  "@recurringCostNext": {
+    "description": "The day of the next expected period.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostSince": "Since {day}",
+  "@recurringCostSince": {
+    "description": "The first day of the recurring cost.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostPrices": "Prices",
+  "@recurringCostPrices": {
+    "description": "Heading over the prices a recurring cost had."
+  },
+  "recurringCostPriceFrom": "{amount} from {day}",
+  "@recurringCostPriceFrom": {
+    "description": "One price and the first day it counts from; {amount} arrives formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostNewPrice": "New price",
+  "@recurringCostNewPrice": {
+    "description": "Button and form title: gives a recurring cost another price from a day on."
+  },
+  "recurringCostNewPriceFrom": "Counts from",
+  "@recurringCostNewPriceFrom": {
+    "description": "Date field: the first day the new price counts from."
+  },
+  "recurringCostNewPriceCounts": "The new price counts from the period of {day}.",
+  "@recurringCostNewPriceCounts": {
+    "description": "Under the date: the first period that will have the new price.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostNoPeriodLeft": "Nothing is expected any more from this day on.",
+  "@recurringCostNoPeriodLeft": {
+    "description": "Under the date of a new price: the contract ends before."
+  },
+  "recurringCostPriceSave": "Save the new price",
+  "@recurringCostPriceSave": {
+    "description": "Button that saves a new price."
+  },
+  "recurringCostPriceSaved": "The new price counts from {day}.",
+  "@recurringCostPriceSaved": {
+    "description": "Confirmation of a new price.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostAmountRefused": "Enter an amount above zero that differs from the price it has.",
+  "@recurringCostAmountRefused": {
+    "description": "Refusal under the amount of a new price."
+  },
+  "recurringCostFromRefused": "A period on or after this day is already matched to a bill or has its own price. Choose a later day.",
+  "@recurringCostFromRefused": {
+    "description": "Refusal under the day of a new price."
+  },
+  "recurringCostSamePriceLive": "Another running contract of this supplier already has this amount and rhythm.",
+  "@recurringCostSamePriceLive": {
+    "description": "Refusal under the amount of a new price: it would repeat another contract."
+  },
+  "recurringCostRefused": "This contract cannot be changed here. Nothing was changed.",
+  "@recurringCostRefused": {
+    "description": "Refusal of a new price or an end that is about no single field."
+  },
+  "recurringCostNotSaved": "This could not be saved. What you typed is still here: try again.",
+  "@recurringCostNotSaved": {
+    "description": "Said when the server was not reached; the form stays open."
+  },
+  "recurringCostEnd": "End",
+  "@recurringCostEnd": {
+    "description": "Button: ends a recurring cost."
+  },
+  "recurringCostEndTitle": "End this recurring cost",
+  "@recurringCostEndTitle": {
+    "description": "Title of the form that ends a recurring cost."
+  },
+  "recurringCostEndHint": "What is expected after the last day goes away. Periods matched to a bill stay.",
+  "@recurringCostEndHint": {
+    "description": "What ending does, said before it is confirmed."
+  },
+  "recurringCostEndReason": "Reason (optional)",
+  "@recurringCostEndReason": {
+    "description": "Field: why the recurring cost ends; may stay empty."
+  },
+  "recurringCostReasonTooLong": "{max, plural, one{At most one character.} other{At most {max} characters.}}",
+  "@recurringCostReasonTooLong": {
+    "description": "Refusal under the reason of an end.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "recurringCostEndSaved": "The last day is saved.",
+  "@recurringCostEndSaved": {
+    "description": "Confirmation of an end."
+  }
+}

@@ -105,6 +105,8 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/money/suppliers/:id': {_P.viewFinances, _P.managePurchases},
   '/money/fee-statements': {_P.managePurchases}, // the page's guard asks for the finances beside it
   '/money/fee-statements/:supplierId': {_P.managePurchases},
+  '/money/recurring-costs': {_P.managePurchases},
+  '/money/recurring-costs/:id': {_P.managePurchases},
   '/money/purchase-orders': {_P.viewFinances, _P.managePurchases},
   '/money/purchase-orders/order/:id': {_P.viewFinances, _P.managePurchases},
   '/suppliers': {_P.viewFinances, _P.manageBilling, _P.managePurchases},

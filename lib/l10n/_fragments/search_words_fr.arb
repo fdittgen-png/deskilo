@@ -77,6 +77,8 @@
   "searchWordsActionNewQuote": "offre, estimation, proposition",
   "searchWordsActionNewOrder": "vente, vendre, bon",
   "searchWordsActionNewPurchase": "dépense, reçu, ticket",
+  "searchWordsActionNewRecurringCost": "abonnement, internet, téléphone, assurance, contrat",
+  "searchWordsFunctionScheduledExpenses": "abonnement, internet, téléphone, assurance, facture récurrente",
   "searchWordsActionNewPurchaseOrder": "acheter, réapprovisionner, commander",
   "searchWordsActionNewCustomer": "acheteur, contact, clientèle",
   "searchWordsActionNewSupplier": "vendeur, prestataire, créancier",

@@ -9,10 +9,12 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/keeps_shown_people.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../providers/expense_schedule_providers.dart';
 import '../../providers/supplier_providers.dart';
+import 'new_supplier.dart';
 
 /// The supplier a new schedule pays: the workspace's ACTIVE suppliers, or
 /// none. Nothing is shown while the suppliers are switched off or when no
@@ -23,8 +25,13 @@ class ScheduleSupplierField extends ConsumerWidget {
     required this.workspaceId,
     required this.value,
     required this.onChanged,
+    this.forBusiness = false,
     super.key,
   });
+
+  /// Whether the business pays: the supplier is then needed, so a new one can be entered from here, and the suppliers
+  /// are offered whichever function opens their own page.
+  final bool forBusiness;
 
   final String workspaceId;
   final String? value;
@@ -35,10 +42,29 @@ class ScheduleSupplierField extends ConsumerWidget {
     final offered = ref.watch(scheduleSuppliersProvider(workspaceId));
     // read again with every change of the suppliers: the choice stays meanwhile, unless the app is filmed
     final shown = ref.watch(keepsShownPeopleProvider) ? offered : offered.settledRead;
-    final active = shown.value ?? const <Supplier>[]; // empty-ok: without suppliers the field is left out
-    if (active.isEmpty) return const SizedBox.shrink();
+    final keep = ref.watch(keepsShownPeopleProvider);
+    final all = ref.watch(suppliersProvider(workspaceId)).shownRead(keep: keep);
+    // a contract needs its supplier: a read that failed is said, or the one already there would be entered again
+    if (forBusiness && all.hasError && !all.hasValue) {
+      return ReadFailureBanner(error: all.error!, onRetry: () => ref.invalidate(suppliersProvider(workspaceId)));
+    }
+    final active = forBusiness
+        ? [for (final s in all.value ?? const <Supplier>[]) if (s.isActive) s] // empty-ok: loading, a failure is said above
+        : shown.value ?? const <Supplier>[]; // empty-ok: without suppliers the field is left out
     final l10n = context.l10n;
-    return Padding(
+    final add = forBusiness
+        ? TextButton.icon(
+            key: const ValueKey('schedule-supplier-new'),
+            icon: const Icon(Icons.add),
+            label: Text(l10n.projectsNewSupplier),
+            onPressed: () async {
+              final id = await NewSupplierFlow(ref, workspaceId: workspaceId).add(context);
+              if (id != null) onChanged(id);
+            },
+          )
+        : null;
+    if (active.isEmpty) return add ?? const SizedBox.shrink();
+    final choice = Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),
       child: AppDropdownField<String?>(
         key: const ValueKey('schedule-supplier'),
@@ -51,6 +77,7 @@ class ScheduleSupplierField extends ConsumerWidget {
         onChanged: onChanged,
       ),
     );
+    return add == null ? choice : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [choice, add]);
   }
 }
 

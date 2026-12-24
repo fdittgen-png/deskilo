@@ -122,6 +122,8 @@ signed-out on  /money/purchases/doc/:id -> /auth
 signed-out on  /money/quotes -> /auth
 signed-out on  /money/quotes/:id -> /auth
 signed-out on  /money/quotes/:id/edit -> /auth
+signed-out on  /money/recurring-costs -> /auth
+signed-out on  /money/recurring-costs/:id -> /auth
 signed-out on  /money/repartition -> /auth
 signed-out on  /money/repartition-wizard -> /auth
 signed-out on  /money/sales -> /auth
@@ -360,6 +362,8 @@ signed-out off /money/purchases/doc/:id -> /auth
 signed-out off /money/quotes -> /auth
 signed-out off /money/quotes/:id -> /auth
 signed-out off /money/quotes/:id/edit -> /auth
+signed-out off /money/recurring-costs -> /auth
+signed-out off /money/recurring-costs/:id -> /auth
 signed-out off /money/repartition -> /auth
 signed-out off /money/repartition-wizard -> /auth
 signed-out off /money/sales -> /auth
@@ -598,6 +602,8 @@ no-space on  /money/purchases/doc/:id -> /me
 no-space on  /money/quotes -> /me
 no-space on  /money/quotes/:id -> /me
 no-space on  /money/quotes/:id/edit -> /me
+no-space on  /money/recurring-costs -> /me
+no-space on  /money/recurring-costs/:id -> /me
 no-space on  /money/repartition -> /me
 no-space on  /money/repartition-wizard -> /me
 no-space on  /money/sales -> /me
@@ -836,6 +842,8 @@ no-space off /money/purchases/doc/:id -> /me
 no-space off /money/quotes -> /me
 no-space off /money/quotes/:id -> /me
 no-space off /money/quotes/:id/edit -> /me
+no-space off /money/recurring-costs -> /me
+no-space off /money/recurring-costs/:id -> /me
 no-space off /money/repartition -> /me
 no-space off /money/repartition-wizard -> /me
 no-space off /money/sales -> /me
@@ -1074,6 +1082,8 @@ member on  /money/purchases/doc/:id -> /money
 member on  /money/quotes -> /reserve
 member on  /money/quotes/:id -> /reserve
 member on  /money/quotes/:id/edit -> /reserve
+member on  /money/recurring-costs -> /reserve
+member on  /money/recurring-costs/:id -> /reserve
 member on  /money/repartition -> (open)
 member on  /money/repartition-wizard -> /reserve
 member on  /money/sales -> /reserve
@@ -1312,6 +1322,8 @@ member off /money/purchases/doc/:id -> /messages
 member off /money/quotes -> /messages
 member off /money/quotes/:id -> /messages
 member off /money/quotes/:id/edit -> /messages
+member off /money/recurring-costs -> /messages
+member off /money/recurring-costs/:id -> /messages
 member off /money/repartition -> /messages
 member off /money/repartition-wizard -> /messages
 member off /money/sales -> /messages
@@ -1550,6 +1562,8 @@ admin on  /money/purchases/doc/:id -> /money
 admin on  /money/quotes -> /money
 admin on  /money/quotes/:id -> /money
 admin on  /money/quotes/:id/edit -> /calendar
+admin on  /money/recurring-costs -> /calendar
+admin on  /money/recurring-costs/:id -> /calendar
 admin on  /money/repartition -> (open)
 admin on  /money/repartition-wizard -> /calendar
 admin on  /money/sales -> /invoices
@@ -1789,6 +1803,8 @@ admin off /money/purchases/doc/:id -> /messages
 admin off /money/quotes -> /messages
 admin off /money/quotes/:id -> /messages
 admin off /money/quotes/:id/edit -> /messages
+admin off /money/recurring-costs -> /messages
+admin off /money/recurring-costs/:id -> /messages
 admin off /money/repartition -> /messages
 admin off /money/repartition-wizard -> /messages
 admin off /money/sales -> /messages
@@ -2027,6 +2043,8 @@ owner on  /money/purchases/doc/:id -> /money
 owner on  /money/quotes -> /money
 owner on  /money/quotes/:id -> /money
 owner on  /money/quotes/:id/edit -> /money
+owner on  /money/recurring-costs -> /money
+owner on  /money/recurring-costs/:id -> /money
 owner on  /money/repartition -> (open)
 owner on  /money/repartition-wizard -> /money
 owner on  /money/sales -> /invoices
@@ -2266,6 +2284,8 @@ owner off /money/purchases/doc/:id -> /messages
 owner off /money/quotes -> /messages
 owner off /money/quotes/:id -> /messages
 owner off /money/quotes/:id/edit -> /messages
+owner off /money/recurring-costs -> /messages
+owner off /money/recurring-costs/:id -> /messages
 owner off /money/repartition -> /messages
 owner off /money/repartition-wizard -> /messages
 owner off /money/sales -> /messages

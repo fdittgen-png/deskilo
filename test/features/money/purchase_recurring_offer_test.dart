@@ -15,6 +15,7 @@ import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
 import 'package:deskilo/features/money/providers/expense_category_providers.dart';
 import 'package:deskilo/features/money/providers/expense_schedule_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
@@ -101,6 +102,7 @@ Future<void> _pump(
         expenseRepositoryProvider.overrideWithValue(money.expenses),
         expenseCategoryRepositoryProvider.overrideWith((ref) => InMemoryExpenseCategories()),
         scheduleSuppliersProvider(workspace.id).overrideWith((ref) async => const [_phone]),
+        suppliersProvider(workspace.id).overrideWith((ref) async => const [_phone]),
         purchaseBankLinesProvider.overrideWith((ref, key) async => lines ?? _debit),
       ],
       child: MaterialApp(

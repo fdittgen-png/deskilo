@@ -77,6 +77,8 @@
   "searchWordsActionNewQuote": "oferta, cotización, propuesta",
   "searchWordsActionNewOrder": "venta, vender, encargo",
   "searchWordsActionNewPurchase": "gasto, recibo, ticket",
+  "searchWordsActionNewRecurringCost": "suscripción, internet, teléfono, seguro, contrato",
+  "searchWordsFunctionScheduledExpenses": "suscripción, internet, teléfono, seguro, factura recurrente",
   "searchWordsActionNewPurchaseOrder": "comprar, reponer, encargar",
   "searchWordsActionNewCustomer": "comprador, contacto, clientela",
   "searchWordsActionNewSupplier": "vendedor, acreedor, distribuidor",

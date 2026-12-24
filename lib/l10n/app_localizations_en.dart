@@ -43278,6 +43278,136 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordsTryAgain => 'Try again';
 
   @override
+  String get recurringCostAmountRefused =>
+      'Enter an amount above zero that differs from the price it has.';
+
+  @override
+  String get recurringCostColNext => 'Next expected';
+
+  @override
+  String get recurringCostColWhat => 'What for';
+
+  @override
+  String get recurringCostEnd => 'End';
+
+  @override
+  String get recurringCostEndHint =>
+      'What is expected after the last day goes away. Periods matched to a bill stay.';
+
+  @override
+  String get recurringCostEndReason => 'Reason (optional)';
+
+  @override
+  String get recurringCostEndSaved => 'The last day is saved.';
+
+  @override
+  String get recurringCostEndTitle => 'End this recurring cost';
+
+  @override
+  String get recurringCostEndedChip => 'Ended';
+
+  @override
+  String recurringCostEndedOn(String day) {
+    return 'Ended on $day';
+  }
+
+  @override
+  String recurringCostEndsOn(String day) {
+    return 'Ends on $day';
+  }
+
+  @override
+  String get recurringCostFromRefused =>
+      'A period on or after this day is already matched to a bill or has its own price. Choose a later day.';
+
+  @override
+  String get recurringCostNew => 'New recurring cost';
+
+  @override
+  String get recurringCostNewPrice => 'New price';
+
+  @override
+  String recurringCostNewPriceCounts(String day) {
+    return 'The new price counts from the period of $day.';
+  }
+
+  @override
+  String get recurringCostNewPriceFrom => 'Counts from';
+
+  @override
+  String recurringCostNext(String day) {
+    return 'Next expected on $day';
+  }
+
+  @override
+  String get recurringCostNoPeriodLeft =>
+      'Nothing is expected any more from this day on.';
+
+  @override
+  String get recurringCostNotSaved =>
+      'This could not be saved. What you typed is still here: try again.';
+
+  @override
+  String recurringCostPriceFrom(String amount, String day) {
+    return '$amount from $day';
+  }
+
+  @override
+  String get recurringCostPriceSave => 'Save the new price';
+
+  @override
+  String recurringCostPriceSaved(String day) {
+    return 'The new price counts from $day.';
+  }
+
+  @override
+  String get recurringCostPrices => 'Prices';
+
+  @override
+  String recurringCostReasonTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'At most $max characters.',
+      one: 'At most one character.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurringCostRefused =>
+      'This contract cannot be changed here. Nothing was changed.';
+
+  @override
+  String get recurringCostRunning => 'Running';
+
+  @override
+  String get recurringCostSamePriceLive =>
+      'Another running contract of this supplier already has this amount and rhythm.';
+
+  @override
+  String recurringCostSince(String day) {
+    return 'Since $day';
+  }
+
+  @override
+  String get recurringCostsIntro =>
+      'Enter here what the business pays its suppliers regularly, such as the internet or an insurance, and see what is expected each period.';
+
+  @override
+  String recurringCostsOff(String feature) {
+    return 'To enter what the business pays regularly, switch on \"$feature\".';
+  }
+
+  @override
+  String recurringCostsRentElsewhere(String lease) {
+    return 'Rents are not listed here. You find them under \"$lease\" and with the rented rooms.';
+  }
+
+  @override
+  String get recurringCostsTitle => 'Recurring costs';
+
+  @override
   String get refFacetPerson => 'Person';
 
   @override
@@ -48349,6 +48479,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsActionNewQuote => 'offer, estimate, proposal';
 
   @override
+  String get searchWordsActionNewRecurringCost =>
+      'subscription, internet, phone, insurance, contract';
+
+  @override
   String get searchWordsActionNewSupplier => 'vendor, seller, creditor';
 
   @override
@@ -48434,6 +48568,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSalesOrders => 'order confirmation';
+
+  @override
+  String get searchWordsFunctionScheduledExpenses =>
+      'subscription, internet, phone, insurance, recurring bill';
 
   @override
   String get searchWordsFunctionSessionAppointments =>

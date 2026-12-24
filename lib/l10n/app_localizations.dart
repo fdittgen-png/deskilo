@@ -67139,6 +67139,198 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get recordsTryAgain;
 
+  /// Refusal under the amount of a new price.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero that differs from the price it has.'**
+  String get recurringCostAmountRefused;
+
+  /// Column of the list: the day of the next expected period.
+  ///
+  /// In en, this message translates to:
+  /// **'Next expected'**
+  String get recurringCostColNext;
+
+  /// Column of the list: the title of the recurring cost.
+  ///
+  /// In en, this message translates to:
+  /// **'What for'**
+  String get recurringCostColWhat;
+
+  /// Button: ends a recurring cost.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get recurringCostEnd;
+
+  /// What ending does, said before it is confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'What is expected after the last day goes away. Periods matched to a bill stay.'**
+  String get recurringCostEndHint;
+
+  /// Field: why the recurring cost ends; may stay empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get recurringCostEndReason;
+
+  /// Confirmation of an end.
+  ///
+  /// In en, this message translates to:
+  /// **'The last day is saved.'**
+  String get recurringCostEndSaved;
+
+  /// Title of the form that ends a recurring cost.
+  ///
+  /// In en, this message translates to:
+  /// **'End this recurring cost'**
+  String get recurringCostEndTitle;
+
+  /// State and filter: the recurring cost has ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get recurringCostEndedChip;
+
+  /// State: the recurring cost ended on that day.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on {day}'**
+  String recurringCostEndedOn(String day);
+
+  /// State: the recurring cost still runs and its last day is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on {day}'**
+  String recurringCostEndsOn(String day);
+
+  /// Refusal under the day of a new price.
+  ///
+  /// In en, this message translates to:
+  /// **'A period on or after this day is already matched to a bill or has its own price. Choose a later day.'**
+  String get recurringCostFromRefused;
+
+  /// Button and form title: enters a cost the business pays regularly.
+  ///
+  /// In en, this message translates to:
+  /// **'New recurring cost'**
+  String get recurringCostNew;
+
+  /// Button and form title: gives a recurring cost another price from a day on.
+  ///
+  /// In en, this message translates to:
+  /// **'New price'**
+  String get recurringCostNewPrice;
+
+  /// Under the date: the first period that will have the new price.
+  ///
+  /// In en, this message translates to:
+  /// **'The new price counts from the period of {day}.'**
+  String recurringCostNewPriceCounts(String day);
+
+  /// Date field: the first day the new price counts from.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts from'**
+  String get recurringCostNewPriceFrom;
+
+  /// The day of the next expected period.
+  ///
+  /// In en, this message translates to:
+  /// **'Next expected on {day}'**
+  String recurringCostNext(String day);
+
+  /// Under the date of a new price: the contract ends before.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is expected any more from this day on.'**
+  String get recurringCostNoPeriodLeft;
+
+  /// Said when the server was not reached; the form stays open.
+  ///
+  /// In en, this message translates to:
+  /// **'This could not be saved. What you typed is still here: try again.'**
+  String get recurringCostNotSaved;
+
+  /// One price and the first day it counts from; {amount} arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} from {day}'**
+  String recurringCostPriceFrom(String amount, String day);
+
+  /// Button that saves a new price.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the new price'**
+  String get recurringCostPriceSave;
+
+  /// Confirmation of a new price.
+  ///
+  /// In en, this message translates to:
+  /// **'The new price counts from {day}.'**
+  String recurringCostPriceSaved(String day);
+
+  /// Heading over the prices a recurring cost had.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices'**
+  String get recurringCostPrices;
+
+  /// Refusal under the reason of an end.
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{At most one character.} other{At most {max} characters.}}'**
+  String recurringCostReasonTooLong(int max);
+
+  /// Refusal of a new price or an end that is about no single field.
+  ///
+  /// In en, this message translates to:
+  /// **'This contract cannot be changed here. Nothing was changed.'**
+  String get recurringCostRefused;
+
+  /// State and filter: the recurring cost goes on.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get recurringCostRunning;
+
+  /// Refusal under the amount of a new price: it would repeat another contract.
+  ///
+  /// In en, this message translates to:
+  /// **'Another running contract of this supplier already has this amount and rhythm.'**
+  String get recurringCostSamePriceLive;
+
+  /// The first day of the recurring cost.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {day}'**
+  String recurringCostSince(String day);
+
+  /// Said on the page while it lists nothing: what the page is for.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter here what the business pays its suppliers regularly, such as the internet or an insurance, and see what is expected each period.'**
+  String get recurringCostsIntro;
+
+  /// Shown to an owner among the purchases while the function is off. {feature} is the name of the function.
+  ///
+  /// In en, this message translates to:
+  /// **'To enter what the business pays regularly, switch on \"{feature}\".'**
+  String recurringCostsOff(String feature);
+
+  /// Under the list when the business rents: where the rents are. {lease} is the name of the lease page.
+  ///
+  /// In en, this message translates to:
+  /// **'Rents are not listed here. You find them under \"{lease}\" and with the rented rooms.'**
+  String recurringCostsRentElsewhere(String lease);
+
+  /// Name of the page, of its menu entry and of its button: what the business pays its suppliers again and again.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring costs'**
+  String get recurringCostsTitle;
+
   /// Shown as the text in note record choices (workspace), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -74715,6 +74907,12 @@ abstract class AppLocalizations {
   /// **'offer, estimate, proposal'**
   String get searchWordsActionNewQuote;
 
+  /// Everyday words that find the action that enters a recurring cost of the business.
+  ///
+  /// In en, this message translates to:
+  /// **'subscription, internet, phone, insurance, contract'**
+  String get searchWordsActionNewRecurringCost;
+
   /// never shown: everyday words, separated by commas, that lead the search to the action "New supplier"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -74876,6 +75074,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'order confirmation'**
   String get searchWordsFunctionSalesOrders;
+
+  /// Everyday words that find the function of recurring costs.
+  ///
+  /// In en, this message translates to:
+  /// **'subscription, internet, phone, insurance, recurring bill'**
+  String get searchWordsFunctionScheduledExpenses;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Appointments"; words a person would type, not a translation
   ///

@@ -18,6 +18,7 @@ const recordLists = {
   '/money/purchase-orders/order',
   '/money/purchases/doc',
   '/money/quotes',
+  '/money/recurring-costs',
   '/money/suppliers',
 };
 

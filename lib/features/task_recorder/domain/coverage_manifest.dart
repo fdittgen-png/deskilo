@@ -247,6 +247,8 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/money/engagements', CoverageStatus.planned, owner: '#1884', title: 'engagementsTitle'),
   RouteCoverage('/money/engagements/:id', CoverageStatus.planned, owner: '#1884', record: RecordKind.engagement),
   RouteCoverage('/money/guest-passes', CoverageStatus.planned, owner: '#1884', title: 'guestPassesTitle'),
+  RouteCoverage('/money/recurring-costs', CoverageStatus.planned, owner: '#1884', title: 'recurringCostsTitle'),
+  RouteCoverage('/money/recurring-costs/:id', CoverageStatus.planned, owner: '#1884', title: 'recurringCostsTitle'),
   RouteCoverage('/money/fee-statements', CoverageStatus.planned, owner: '#1884', title: 'sessionFeesTitle'),
   RouteCoverage('/money/fee-statements/:supplierId', CoverageStatus.planned, owner: '#1884', record: RecordKind.supplier),
   RouteCoverage('/money/purchase-orders', CoverageStatus.planned, owner: '#1884', title: 'purchaseOrdersTitle'),

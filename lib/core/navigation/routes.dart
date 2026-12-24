@@ -99,6 +99,9 @@ abstract final class Routes {
   static const moneyStatus = '/money/status';
   static const moneySuppliers = '/money/suppliers';
 
+  /// What the business pays its suppliers again and again.
+  static const moneyRecurringCosts = '/money/recurring-costs';
+
   /// What the business owes its freelance teachers, by month.
   static const moneyFeeStatements = '/money/fee-statements';
   /// #4496 -- the bank accounts statements are imported into.

@@ -43773,6 +43773,136 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recordsTryAgain => 'Réessayer';
 
   @override
+  String get recurringCostAmountRefused =>
+      'Saisissez un montant supérieur à zéro et différent du prix actuel.';
+
+  @override
+  String get recurringCostColNext => 'Prochaine échéance';
+
+  @override
+  String get recurringCostColWhat => 'Pour quoi';
+
+  @override
+  String get recurringCostEnd => 'Terminer';
+
+  @override
+  String get recurringCostEndHint =>
+      'Ce qui est attendu après le dernier jour disparaît. Les échéances rapprochées d’une facture restent.';
+
+  @override
+  String get recurringCostEndReason => 'Motif (facultatif)';
+
+  @override
+  String get recurringCostEndSaved => 'Le dernier jour est enregistré.';
+
+  @override
+  String get recurringCostEndTitle => 'Terminer ce coût récurrent';
+
+  @override
+  String get recurringCostEndedChip => 'Terminés';
+
+  @override
+  String recurringCostEndedOn(String day) {
+    return 'Terminé le $day';
+  }
+
+  @override
+  String recurringCostEndsOn(String day) {
+    return 'Se termine le $day';
+  }
+
+  @override
+  String get recurringCostFromRefused =>
+      'Une échéance à cette date ou après est déjà rapprochée d’une facture ou a son propre prix. Choisissez un jour plus tardif.';
+
+  @override
+  String get recurringCostNew => 'Nouveau coût récurrent';
+
+  @override
+  String get recurringCostNewPrice => 'Nouveau prix';
+
+  @override
+  String recurringCostNewPriceCounts(String day) {
+    return 'Le nouveau prix s’applique à partir de l’échéance du $day.';
+  }
+
+  @override
+  String get recurringCostNewPriceFrom => 'Valable à partir du';
+
+  @override
+  String recurringCostNext(String day) {
+    return 'Prochaine échéance le $day';
+  }
+
+  @override
+  String get recurringCostNoPeriodLeft =>
+      'Plus rien n’est attendu à partir de ce jour.';
+
+  @override
+  String get recurringCostNotSaved =>
+      'L’enregistrement a échoué. Votre saisie est conservée : réessayez.';
+
+  @override
+  String recurringCostPriceFrom(String amount, String day) {
+    return '$amount à partir du $day';
+  }
+
+  @override
+  String get recurringCostPriceSave => 'Enregistrer le nouveau prix';
+
+  @override
+  String recurringCostPriceSaved(String day) {
+    return 'Le nouveau prix s’applique à partir du $day.';
+  }
+
+  @override
+  String get recurringCostPrices => 'Prix';
+
+  @override
+  String recurringCostReasonTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max caractères au plus.',
+      one: '$max caractère au plus.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurringCostRefused =>
+      'Ce contrat ne peut pas être modifié ici. Rien n’a été changé.';
+
+  @override
+  String get recurringCostRunning => 'En cours';
+
+  @override
+  String get recurringCostSamePriceLive =>
+      'Un autre contrat en cours de ce fournisseur a déjà ce montant et ce rythme.';
+
+  @override
+  String recurringCostSince(String day) {
+    return 'Depuis le $day';
+  }
+
+  @override
+  String get recurringCostsIntro =>
+      'Saisissez ici ce que l’entreprise paie régulièrement à ses fournisseurs, comme l’internet ou une assurance, et voyez ce qui est attendu à chaque période.';
+
+  @override
+  String recurringCostsOff(String feature) {
+    return 'Pour saisir ce que l’entreprise paie régulièrement, activez « $feature ».';
+  }
+
+  @override
+  String recurringCostsRentElsewhere(String lease) {
+    return 'Les loyers ne figurent pas ici. Vous les trouvez sous « $lease » et avec les pièces louées.';
+  }
+
+  @override
+  String get recurringCostsTitle => 'Coûts récurrents';
+
+  @override
   String get refFacetPerson => 'Personne';
 
   @override
@@ -48898,6 +49028,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchWordsActionNewQuote => 'offre, estimation, proposition';
 
   @override
+  String get searchWordsActionNewRecurringCost =>
+      'abonnement, internet, téléphone, assurance, contrat';
+
+  @override
   String get searchWordsActionNewSupplier => 'vendeur, prestataire, créancier';
 
   @override
@@ -48993,6 +49127,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get searchWordsFunctionSalesOrders =>
       'bon de commande, confirmation, précommande';
+
+  @override
+  String get searchWordsFunctionScheduledExpenses =>
+      'abonnement, internet, téléphone, assurance, facture récurrente';
 
   @override
   String get searchWordsFunctionSessionAppointments =>

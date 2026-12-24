@@ -50,7 +50,14 @@ class _ScheduleDraft {
   bool invalid = false;
   String? supplierId;
   SchedulePayer payer = SchedulePayer.person;
-  final requestId = newRequestId();
+
+  /// Whether the payer was decided where the form was opened: the choice is then not shown.
+  bool payerDecided = false;
+
+  /// One id per content: a repeated send of the same entries is the same request, changed entries are another one.
+  String requestId = newRequestId();
+  String? _sent;
+
   final everyFocus = FocusNode();
   final timesFocus = FocusNode();
 
@@ -149,6 +156,9 @@ class _ScheduleDraft {
       endsOn: endsOn,
       description: description.text,
     );
+    final content = '${draft.toJson()}';
+    if (_sent != null && _sent != content) requestId = newRequestId();
+    _sent = content;
     var outcome = BusinessContractOutcome.incomplete;
     final ok = await runGuarded(
       context,
@@ -181,13 +191,15 @@ class _ScheduleDraft {
 typedef ScheduleTarget = ({String id, String vatRegime, String countryCode});
 
 /// The creation form: what, how much, from when, how often, how long. #5203 PR 3 -- [proposal]: a contract of the
-/// business proposed by an approved bill recorded from a debit, its fields filled in.
+/// business proposed by an approved bill recorded from a debit, its fields filled in. [businessPays]: opened where only
+/// the business can be the payer, so nobody is asked who pays.
 Future<bool> showCreateExpenseScheduleSheet(
   BuildContext context,
   WidgetRef ref,
   MoneyFormat currency,
   ScheduleTarget workspace, {
   BusinessContractDraft? proposal,
+  bool businessPays = false,
 }) async {
   final l10n = context.l10n;
   final draft = _ScheduleDraft(ref.read(clockProvider).now());
@@ -204,13 +216,14 @@ Future<bool> showCreateExpenseScheduleSheet(
   // #5203 -- the business pays a contract itself only where its bills are captured: purchases on, managePurchases held
   final mayContract = ref.read(mayCapturePurchasesProvider);
   if (proposal != null && mayContract) draft.propose(proposal);
+  draft.payerDecided = businessPays && mayContract;
 
-  final submitted = await showTask<bool>(
+  Future<bool?> ask() => showTask<bool>(
     context,
     size: TaskSize.standard,
     builder: (context) => StatefulBuilder(
       builder: (context, setSheetState) => SheetShell(
-        title: l10n.scheduleNew,
+        title: draft.payerDecided ? l10n.recurringCostNew : l10n.scheduleNew,
         children: [
           Align(
             alignment: Alignment.centerRight,
@@ -239,7 +252,7 @@ Future<bool> showCreateExpenseScheduleSheet(
             controller: draft.description,
             label: l10n.moneyDescriptionLabel,
           ),
-          if (mayContract) ..._payerFields(context, draft, setSheetState),
+          if (mayContract && !draft.payerDecided) ..._payerFields(context, draft, setSheetState),
           // the VAT of a contract of the business is on its supplier's bills
           if (draft.payer == SchedulePayer.person)
             ...expenseVatFields(
@@ -253,6 +266,7 @@ Future<bool> showCreateExpenseScheduleSheet(
           ScheduleSupplierField(
             key: const ValueKey('schedule-supplier-field'),
             workspaceId: workspaceId,
+            forBusiness: draft.payer == SchedulePayer.business,
             value: draft.supplierId,
             onChanged: (v) => setSheetState(() => draft.supplierId = v),
           ),
@@ -272,10 +286,13 @@ Future<bool> showCreateExpenseScheduleSheet(
       ),
     ),
   );
-  if (submitted != true || !context.mounted) return false;
-  return draft.payer == SchedulePayer.business
-      ? draft.contract(context, ref, workspaceId)
-      : draft.create(context, ref, workspaceId, vat);
+  while (true) {
+    if (await ask() != true || !context.mounted) return false;
+    if (draft.payer == SchedulePayer.person) return draft.create(context, ref, workspaceId, vat);
+    if (await draft.contract(context, ref, workspaceId)) return true;
+    if (!context.mounted) return false;
+    // refused or not reached: the form comes back with everything that was typed
+  }
 }
 
 /// #5203 -- who pays: the person, who is paid back, or the business, whose supplier's bills are matched.
@@ -369,11 +386,14 @@ List<Widget> _cadenceFields(
         repeatCount: draft.timesRead.value,
         endsOn: draft.endsOn,
       ),
-    const SizedBox(height: AppSpacing.sm),
-    Text(
-      l10n.scheduleValidationHint,
-      style: Theme.of(context).textTheme.bodySmall,
-    ),
+    // a contract of the business is not sent to the validators
+    if (draft.payer == SchedulePayer.person) ...[
+      const SizedBox(height: AppSpacing.sm),
+      Text(
+        l10n.scheduleValidationHint,
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+    ],
     const SizedBox(height: AppSpacing.md),
     FilledButton(
       key: const ValueKey('schedule-submit'),

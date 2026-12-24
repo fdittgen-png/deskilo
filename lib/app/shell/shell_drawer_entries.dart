@@ -171,6 +171,7 @@ class DrawerEntries {
         DrawerEntry('drawer-suppliers', Icons.storefront_outlined,
             l10n.bookRoleSuppliers, () => go('/money/suppliers'),
             route: '/money/suppliers'),
+      ..._recurringCosts(),
       // what the freelance teachers earn, beside the suppliers it is owed to
       if (feePageFeatures.every(features.contains) && mayManageFees(permissions))
         DrawerEntry('drawer-fee-statements', Icons.request_quote_outlined, l10n.sessionFeesTitle,
@@ -202,6 +203,16 @@ class DrawerEntries {
             route: '/money/cash'),
     ];
   }
+
+  /// What the business pays its suppliers again and again, for whoever manages the purchases.
+  List<DrawerEntry> _recurringCosts() => [
+    if (features.contains(WorkspaceFeature.purchases) &&
+        features.contains(WorkspaceFeature.scheduledExpenses) &&
+        may(WorkspacePermission.managePurchases))
+      DrawerEntry('drawer-recurring-costs', Icons.event_repeat_outlined, l10n.recurringCostsTitle,
+          () => go(Routes.moneyRecurringCosts),
+          route: Routes.moneyRecurringCosts),
+  ];
 
   /// #3307 — the space's orders to its suppliers, for a buyer or a
   /// finance reader.
