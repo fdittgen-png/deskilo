@@ -149,7 +149,7 @@ class _GuideDraftScreenState extends ConsumerState<GuideDraftScreen> {
     _remember();
     if (said == null) {
       // An older "Undo" would take back this change instead of its own.
-      ScaffoldMessenger.of(context).clearSnackBars();
+      AppSnack.clear(context);
       return;
     }
     AppSnack.info(
@@ -167,7 +167,7 @@ class _GuideDraftScreenState extends ConsumerState<GuideDraftScreen> {
   /// Takes the latest change of the steps back.
   void _undo() {
     if (!mounted || _before.isEmpty) return;
-    ScaffoldMessenger.of(context).clearSnackBars();
+    AppSnack.clear(context);
     setState(() => _steps = _before.removeLast());
     _remember();
   }
