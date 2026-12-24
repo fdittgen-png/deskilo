@@ -61,10 +61,9 @@
   "overviewCounterTodayDefinition": "Les ventes terminées aujourd’hui à la caisse. Une correction n’est pas une vente.",
   "overviewOpenQuotes": "Devis en attente",
   "overviewOpenQuotesDefinition": "Les devis envoyés, encore valables et sans réponse.",
-  "overviewOpenPayables": "À payer",
   "overviewOpenPayablesDefinition": "Ce que l’entreprise doit encore sur ses achats, aux fournisseurs et à ses propres membres.",
   "overviewAppointmentsTitle": "Rendez-vous à venir",
-  "overviewAppointmentsAhead": "{days, plural, one{Rendez-vous du jour} other{Rendez-vous, {days} prochains jours}}",
+  "overviewAppointmentsAhead": "{days, plural, one{Rendez-vous, {days} jour} other{Rendez-vous, {days} prochains jours}}",
   "overviewAppointmentsDefinition": "Les rendez-vous d’aujourd’hui et des jours suivants. Un rendez-vous annulé ne compte pas.",
   "overviewStockBelowMinimum": "Articles à recommander",
   "overviewStockBelowMinimumDefinition": "Les articles au niveau de réapprovisionnement ou en dessous."

@@ -17842,7 +17842,6 @@ const Set<String> uiLabelKeys = {
   'overviewNew',
   'overviewNewBooking',
   'overviewNoPinned',
-  'overviewOpenPayables',
   'overviewOpenPayablesDefinition',
   'overviewOpenQuotes',
   'overviewOpenQuotesDefinition',

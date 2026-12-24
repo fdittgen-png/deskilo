@@ -19771,7 +19771,7 @@
     "description": "#2583 C2 overview layout"
   },
   "overviewAllIndicators": "Tous les indicateurs",
-  "overviewAppointmentsAhead": "{days, plural, one{Rendez-vous du jour} other{Rendez-vous, {days} prochains jours}}",
+  "overviewAppointmentsAhead": "{days, plural, one{Rendez-vous, {days} jour} other{Rendez-vous, {days} prochains jours}}",
   "overviewAppointmentsDefinition": "Les rendez-vous d’aujourd’hui et des jours suivants. Un rendez-vous annulé ne compte pas.",
   "overviewAppointmentsTitle": "Rendez-vous à venir",
   "overviewAttentionAll": "{count, plural, one{Tout ({count})} other{Tout ({count})}}",
@@ -19859,7 +19859,6 @@
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"
   },
-  "overviewOpenPayables": "À payer",
   "overviewOpenPayablesDefinition": "Ce que l’entreprise doit encore sur ses achats, aux fournisseurs et à ses propres membres.",
   "overviewOpenQuotes": "Devis en attente",
   "overviewOpenQuotesDefinition": "Les devis envoyés, encore valables et sans réponse.",

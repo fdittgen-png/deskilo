@@ -35946,9 +35946,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'No tile is pinned: pin the figures you want to see here first.';
 
   @override
-  String get overviewOpenPayables => 'To pay';
-
-  @override
   String get overviewOpenPayablesDefinition =>
       'What the business still owes on its purchases, to suppliers and to its own people.';
 

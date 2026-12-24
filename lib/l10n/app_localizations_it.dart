@@ -36260,9 +36260,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessun riquadro fissato: fissi gli indicatori che vuole vedere qui per primi.';
 
   @override
-  String get overviewOpenPayables => 'Da pagare';
-
-  @override
   String get overviewOpenPayablesDefinition =>
       'Quanto l’impresa deve ancora per i suoi acquisti, ai fornitori e alle proprie persone.';
 

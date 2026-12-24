@@ -36187,9 +36187,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'No hay ningún mosaico fijado: fije las cifras que quiere ver aquí primero.';
 
   @override
-  String get overviewOpenPayables => 'Por pagar';
-
-  @override
   String get overviewOpenPayablesDefinition =>
       'Lo que la empresa aún debe por sus compras, a proveedores y a su propia gente.';
 

@@ -47817,10 +47817,6 @@
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"
   },
-  "overviewOpenPayables": "To pay",
-  "@overviewOpenPayables": {
-    "description": "A figure the Overview puts first for a kind of business"
-  },
   "overviewOpenPayablesDefinition": "What the business still owes on its purchases, to suppliers and to its own people.",
   "@overviewOpenPayablesDefinition": {
     "description": "A figure the Overview puts first for a kind of business"

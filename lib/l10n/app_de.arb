@@ -19859,7 +19859,6 @@
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"
   },
-  "overviewOpenPayables": "Zu zahlen",
   "overviewOpenPayablesDefinition": "Was das Unternehmen für seine Einkäufe noch schuldet, an Lieferanten und an die eigenen Leute.",
   "overviewOpenQuotes": "Offene Angebote",
   "overviewOpenQuotesDefinition": "Die gesendeten Angebote, die noch gelten und noch nicht beantwortet sind.",

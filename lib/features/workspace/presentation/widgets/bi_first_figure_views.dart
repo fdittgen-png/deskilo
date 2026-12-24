@@ -58,7 +58,7 @@ BiModuleView _countView(
 final firstFigureViews = <String, BiModuleView>{
   openReceivablesKpiId: _amountView((l10n) => l10n.overviewOpenReceivables, (l10n) => l10n.overviewOpenReceivablesDefinition),
   counterTodayKpiId: _amountView((l10n) => l10n.overviewCounterToday, (l10n) => l10n.overviewCounterTodayDefinition),
-  openPayablesKpiId: _amountView((l10n) => l10n.overviewOpenPayables, (l10n) => l10n.overviewOpenPayablesDefinition),
+  openPayablesKpiId: _amountView((l10n) => l10n.cashHubToPay, (l10n) => l10n.overviewOpenPayablesDefinition),
   openQuotesKpiId: _countView((l10n) => l10n.overviewOpenQuotes, (l10n) => l10n.overviewOpenQuotesDefinition),
   appointmentsAheadKpiId: _countView(
     (l10n) => l10n.overviewAppointmentsTitle,

@@ -36302,9 +36302,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Keine Kachel angeheftet: Heften Sie die Kennzahlen an, die Sie hier zuerst sehen möchten.';
 
   @override
-  String get overviewOpenPayables => 'Zu zahlen';
-
-  @override
   String get overviewOpenPayablesDefinition =>
       'Was das Unternehmen für seine Einkäufe noch schuldet, an Lieferanten und an die eigenen Leute.';
 

@@ -19859,7 +19859,6 @@
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"
   },
-  "overviewOpenPayables": "Por pagar",
   "overviewOpenPayablesDefinition": "Lo que la empresa aún debe por sus compras, a proveedores y a su propia gente.",
   "overviewOpenQuotes": "Presupuestos abiertos",
   "overviewOpenQuotesDefinition": "Los presupuestos enviados que siguen siendo válidos y aún no tienen respuesta.",

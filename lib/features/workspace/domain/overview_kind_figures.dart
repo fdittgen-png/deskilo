@@ -6,6 +6,8 @@
 // Pure Dart.
 library;
 
+import 'package:meta/meta.dart';
+
 import 'bi_modules.dart';
 import 'known_business_kind.dart';
 import 'kpi_overview.dart';
@@ -41,6 +43,7 @@ const _byOrder = [
 ];
 
 /// The figures of each kind, the most telling first.
+@visibleForTesting
 const overviewKindFigures = <KnownBusinessKind, List<String>>{
   KnownBusinessKind.coworking: [
     _placesUsed,

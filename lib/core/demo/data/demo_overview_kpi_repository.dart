@@ -30,7 +30,6 @@ import '../../../features/workspace/domain/kpi_overview.dart';
 import '../../../features/workspace/domain/member.dart';
 import '../demo_clock.dart';
 import '../seed/demo_course_features.dart' show ClassAhead;
-import 'demo_first_figures.dart';
 import 'demo_money.dart';
 import 'demo_session_analysis.dart';
 import 'event_repository.dart';
@@ -296,4 +295,86 @@ class DemoOverviewKpiRepository implements OverviewKpiRepository {
       computedAt: now,
     );
   }
+}
+
+/// Counts the figures the Overview puts first from the Demo's own lists, so that a tile and the list it opens say the
+/// same number. Each list is asked for only when its figure is, so a space without a
+/// till or a stock never builds one.
+class DemoFirstFigures {
+  const DemoFirstFigures({
+    required this.receivables,
+    required this.payables,
+    required this.sales,
+    required this.openQuotes,
+    required this.toReorder,
+  });
+
+  final Future<List<OverviewAmount>> Function(String workspaceId) receivables;
+  final Future<List<OverviewAmount>> Function(String workspaceId) payables;
+
+  /// The finished sales of the till, each with the instant it was finished.
+  final Future<List<({String currency, int minor, DateTime at})>> Function(String workspaceId) sales;
+  final Future<int> Function(String workspaceId) openQuotes;
+  final Future<int> Function(String workspaceId) toReorder;
+
+  /// The figure [kpiId] of [workspaceId], whose own currency is [currency], read at [now]; [current] is false for a
+  /// past period, which gets today's value and says so.
+  Future<OverviewFigure> figure(
+    String workspaceId,
+    String kpiId, {
+    required DemoSessionAnalysis analysis,
+    required String currency,
+    required DateTime now,
+    required bool current,
+  }) async {
+    OverviewFigure count(int n, {int? days}) =>
+        _figure(value: n, count: n, days: days, read: (now: now, current: current));
+    OverviewFigure money(Iterable<OverviewAmount> parts) {
+      final sums = <String, int>{};
+      for (final p in parts) {
+        if (p.minor != 0) sums.update(p.currency, (s) => s + p.minor, ifAbsent: () => p.minor);
+      }
+      return _figure(
+        value: sums.length > 1 ? null : sums.values.firstOrNull ?? 0,
+        count: parts.length,
+        currency: sums.length == 1 ? sums.keys.single : currency,
+        amounts: [for (final c in sums.keys.toList()..sort()) (currency: c, minor: sums[c]!)],
+        read: (now: now, current: current),
+      );
+    }
+
+    return switch (kpiId) {
+      openReceivablesKpiId => money(await receivables(workspaceId)),
+      openPayablesKpiId => money(await payables(workspaceId)),
+      counterTodayKpiId => money([
+        for (final s in await sales(workspaceId))
+          if (analysis.isToday(workspaceId, s.at)) (currency: s.currency, minor: s.minor),
+      ]),
+      openQuotesKpiId => count(await openQuotes(workspaceId)),
+      appointmentsAheadKpiId => switch (await analysis.appointmentsAhead(workspaceId)) {
+        (count: final n, :final days) => count(n, days: days),
+      },
+      stockBelowMinimumKpiId => count(await toReorder(workspaceId)),
+      _ => throw KpiUnavailable('no overview figure $kpiId'),
+    };
+  }
+
+  /// One answer in the server's words; [read] says when it was read and whether the period asked for is running.
+  OverviewFigure _figure({
+    required int? value,
+    required int count,
+    required ({DateTime now, bool current}) read,
+    String currency = '',
+    int? days,
+    List<OverviewAmount> amounts = const [],
+  }) => OverviewFigure(
+    value: value,
+    count: count,
+    currency: currency,
+    days: days,
+    amounts: amounts,
+    quality: {if (value == null) KpiQuality.unavailable, if (!read.current) KpiQuality.notRecorded},
+    reasons: [if (value == null) 'several_currencies', if (!read.current) 'current_state'],
+    computedAt: read.now,
+  );
 }

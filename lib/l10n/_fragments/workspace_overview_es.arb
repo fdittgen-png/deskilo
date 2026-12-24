@@ -61,7 +61,6 @@
   "overviewCounterTodayDefinition": "Las ventas terminadas hoy en la caja. Una corrección no es una venta.",
   "overviewOpenQuotes": "Presupuestos abiertos",
   "overviewOpenQuotesDefinition": "Los presupuestos enviados que siguen siendo válidos y aún no tienen respuesta.",
-  "overviewOpenPayables": "Por pagar",
   "overviewOpenPayablesDefinition": "Lo que la empresa aún debe por sus compras, a proveedores y a su propia gente.",
   "overviewAppointmentsTitle": "Próximas citas",
   "overviewAppointmentsAhead": "{days, plural, one{Citas de hoy} other{Citas, próximos {days} días}}",

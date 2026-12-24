@@ -19859,7 +19859,6 @@
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"
   },
-  "overviewOpenPayables": "Da pagare",
   "overviewOpenPayablesDefinition": "Quanto l’impresa deve ancora per i suoi acquisti, ai fornitori e alle proprie persone.",
   "overviewOpenQuotes": "Preventivi aperti",
   "overviewOpenQuotesDefinition": "I preventivi inviati, ancora validi e senza risposta.",

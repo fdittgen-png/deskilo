@@ -36205,7 +36205,7 @@ class AppLocalizationsFr extends AppLocalizations {
       days,
       locale: localeName,
       other: 'Rendez-vous, $days prochains jours',
-      one: 'Rendez-vous du jour',
+      one: 'Rendez-vous, $days jour',
     );
     return '$_temp0';
   }
@@ -36347,9 +36347,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get overviewNoPinned =>
       'Aucune tuile épinglée : épinglez les indicateurs que vous voulez voir ici en premier.';
-
-  @override
-  String get overviewOpenPayables => 'À payer';
 
   @override
   String get overviewOpenPayablesDefinition =>

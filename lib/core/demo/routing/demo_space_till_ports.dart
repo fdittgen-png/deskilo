@@ -132,3 +132,10 @@ DemoSpaces<DemoTill> demoTills(
     _ => till,
   };
 });
+
+/// The finished sales in the receipts of [workspaceId], each with the instant it was finished.
+Future<List<({String currency, int minor, DateTime at})>> demoCounterSales(Ref ref, String workspaceId) async => [
+  for (final r in (await ref.read(counterBookPortProvider).book(workspaceId)).receipts)
+    if (r.finalized && r.isSale)
+      if (r.finalizedAt case final at?) (currency: r.currency, minor: r.totalMinor, at: at),
+];

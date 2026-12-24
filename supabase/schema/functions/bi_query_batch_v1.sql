@@ -99,7 +99,7 @@ begin
               else jsonb_build_object('metric_version', v_def -> 'version', 'unit', v_def -> 'unit',
                                       'date_basis', v_def -> 'date_basis', 'coverage', v_def -> 'coverage') end;
     begin
-      -- the time bound: once the batch has computed for its budget,
+      -- #2578 -- the time bound: once the batch has computed for its budget,
       -- the figures not reached yet are answered as over budget (54000; a
       -- handler never catches 57014), each named, so the page shows what it has
       -- and never waits for the server's request timeout to drop the read.

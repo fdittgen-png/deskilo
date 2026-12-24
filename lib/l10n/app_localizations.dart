@@ -55888,12 +55888,6 @@ abstract class AppLocalizations {
   /// A figure the Overview puts first for a kind of business
   ///
   /// In en, this message translates to:
-  /// **'To pay'**
-  String get overviewOpenPayables;
-
-  /// A figure the Overview puts first for a kind of business
-  ///
-  /// In en, this message translates to:
   /// **'What the business still owes on its purchases, to suppliers and to its own people.'**
   String get overviewOpenPayablesDefinition;
 

@@ -11,11 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../features/money/providers/asset_valuation_providers.dart';
-import '../../features/money/providers/business_receivables_providers.dart';
-import '../../features/money/providers/counter_book_providers.dart';
-import '../../features/money/providers/customer_quote_providers.dart';
 import '../../features/money/providers/premises_lease_providers.dart';
-import '../../features/stock/providers/stock_providers.dart';
 import '../../features/workspace/domain/workspace.dart';
 import '../../features/workspace/providers/cost_allocation_providers.dart';
 import '../../features/workspace/providers/kpi_providers.dart';
@@ -24,7 +20,6 @@ import '../../features/workspace/providers/workspace_providers.dart';
 import 'data/asset_valuation_repository.dart';
 import 'data/demo_cost_allocation_repository.dart';
 import 'data/demo_cost_kpi_repository.dart';
-import 'data/demo_first_figures.dart';
 import 'data/demo_overview_kpi_repository.dart';
 import 'data/demo_session_analysis.dart';
 import 'data/lease_commitment_repository.dart';
@@ -37,6 +32,9 @@ import 'demo_space_pick.dart';
 import 'seed/demo_course_features.dart'
     show deskCustomersPortProvider, sessionAnalysisPortProvider, sessionBookingPortProvider;
 import 'seed/demo_purchase_seed.dart';
+import 'demo_city_commerce_overrides.dart' show demoOpenPayables, demoOpenQuotes, demoOpenReceivables;
+import 'routing/demo_space_stock_ports.dart' show demoGoodsToReorder;
+import 'routing/demo_space_till_ports.dart' show demoCounterSales;
 
 /// A field of the space's workspace record, by its id.
 String Function(String) _recordOf(
@@ -114,11 +112,11 @@ Override _overviewOverride(
       timezoneOf: timezoneOf,
       analysis: _analysisOf(ref, space.money.clock, timezoneOf),
       firstFigures: DemoFirstFigures(
-        receivables: () => ref.read(businessReceivablesRepositoryProvider),
-        payables: () => ref.read(businessPayablesRepositoryProvider),
-        receipts: () => ref.read(counterBookPortProvider),
-        quotes: () => ref.read(customerQuoteRepositoryProvider),
-        reorder: () => ref.read(stockReorderProvider),
+        receivables: (id) => demoOpenReceivables(ref, id),
+        payables: (id) => demoOpenPayables(ref, id),
+        sales: (id) => demoCounterSales(ref, id),
+        openQuotes: (id) => demoOpenQuotes(ref, id),
+        toReorder: (id) => demoGoodsToReorder(ref, id),
       ),
     );
   });
