@@ -152,6 +152,7 @@ mixin FakeWorkspaceLifecycle on FakeWorkspaceState
     lastEnvironment = environment.wire;
     final index = workspaces.indexWhere((w) => w.id == workspaceId);
     if (index >= 0) {
+      if (!workspaces[index].isDevelopment) onceLive.add(workspaceId);
       workspaces[index] = workspaces[index].copyWith(
         environment: environment.wire,
       );

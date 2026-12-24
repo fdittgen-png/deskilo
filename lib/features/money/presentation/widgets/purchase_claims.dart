@@ -68,6 +68,8 @@ class PurchaseClaimsSection extends ConsumerWidget {
   /// step waits when it is a decision on the reader's own.
   List<Widget> _claimHead(BuildContext context, WidgetRef ref, PurchaseObligation o) {
     final l10n = context.l10n;
+    final filming = ref.watch(recordingPrivacyProvider);
+    final live = payableLiveText(l10n, o, filming: filming);
     return [
       ListTile(
         key: ValueKey('purchase-claim-${o.id}'),
@@ -78,9 +80,10 @@ class PurchaseClaimsSection extends ConsumerWidget {
       ),
       if (payableWaits(o))
         Text(
-          decisionWaitingText(l10n, o.own!.waits, filming: ref.watch(recordingPrivacyProvider)),
+          decisionWaitingText(l10n, o.own!.waits, filming: filming),
           key: ValueKey('purchase-claim-waiting-${o.id}'),
         ),
+      if (live != null) Text(live, key: ValueKey('purchase-claim-live-${o.id}')),
       if (canRelease && o.releasable && o.stepAllowed)
         Align(
           alignment: AlignmentDirectional.centerStart,

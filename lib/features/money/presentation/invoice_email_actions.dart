@@ -37,6 +37,7 @@ import 'invoice_original_document.dart';
 import 'invoice_pdf_actions.dart';
 import 'mail_refusal_text.dart';
 import 'sent_invoice.dart';
+import 'widgets/test_side_mail_note.dart';
 
 /// Builds [invoice]'s document in [language] for the e-mail: by default
 /// the builder share and download use, with their options.
@@ -308,7 +309,8 @@ class InvoiceEmailPanel extends ConsumerWidget {
               ),
             ],
           )
-        else if (view.available)
+        else if (view.available) ...[
+          TestSideMailNote(name: invoice.clientName),
           FilledButton.tonal(
             key: ValueKey(
               left == null ? 'invoice-email-send' : 'invoice-email-again',
@@ -323,6 +325,7 @@ class InvoiceEmailPanel extends ConsumerWidget {
                   : l10n.invoiceEmailSendAgain,
             ),
           ),
+        ],
       ],
     );
   }

@@ -153,7 +153,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
       (ref) => demoServiceFulfilments(fixture, demoOpenSpace(ref)),
     ),
     // #3307 — the orders to their suppliers.
-    ...demoPurchaseOrderOverrides(orderSpaces),
+    ...demoPurchaseOrderOverrides(fixture, orderSpaces),
     // #3866 — every space reads its own books and accounting connection.
     bookProfileRepositoryProvider.overrideWith(
       (ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.books)),

@@ -44,8 +44,11 @@ FakePurchaseOrderRepository demoPurchaseOrders(
   return repo;
 }
 
-List<Override> demoPurchaseOrderOverrides(DemoPurchaseOrderSpaces spaces) => [
-  purchaseOrderRepositoryProvider.overrideWith(
-    (ref) => demoPickSpace(ref, spaces),
-  ),
+/// The orders of the space being looked at; an e-mail from its test side goes to the signed-in person of [fixture].
+List<Override> demoPurchaseOrderOverrides(DemoFixture fixture, DemoPurchaseOrderSpaces spaces) => [
+  purchaseOrderRepositoryProvider.overrideWith((ref) {
+    final space = demoOpenSpace(ref);
+    return spaces.at(space)
+      ..mailGoesTo = (address) => fixture.workspaces.mailGoesTo(space.id, address, fixture.activeMemberId);
+  }),
 ];

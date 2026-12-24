@@ -77,6 +77,9 @@ Vous allez changer des prix, des règles ou le plan et vous voulez d'abord voir 
 - L'interrupteur **Type d’espace** dans [Réglages](app:/settings) (sous **Gouvernance**) indique de quel type est un espace. Seuls les propriétaires le voient.
 - Déclarer un espace en production demande **Déclarer cet espace en production ?** — la bannière disparaît et les documents perdent leur filigrane. Les factures déjà émises gardent le filigrane qu'elles avaient.
 - Ne déclarez la production que lorsque les factures qui quittent l'espace sont vraiment dues.
+- **Décider comme deuxième personne (côté test)** : sur un côté test qui n'a jamais été réel, son propriétaire prend les décisions qui attendent une deuxième personne : une demande, une facture de fournisseur, un paiement, une créance, un avoir. La page nomme qui déciderait du côté réel, et l'historique indique que la décision a été prise seul du côté test. Un espace qui a été réel continue de demander à sa deuxième personne, même après son passage en test.
+- Une facture, une relance ou une commande que vous envoyez par e-mail depuis le côté test vous parvient à vous, jamais au client ni au fournisseur. Son objet commence par [Test], et la page le dit avant l'envoi. Une notification du côté test dit dès le début qu'il s'agit d'un test.
+- Sous l'interrupteur **Type d’espace**, le côté test d'une paire dit ce qu'il contient. **Afficher ici des noms inventés** remplace à l'écran les noms, les adresses et les photos par des inventés, de ce côté seulement ; rien de ce qui est enregistré ne change.
 - Quand vous invitez quelqu'un, vous pouvez choisir s'il accède aussi à l'espace de production : **Espace de test** ou **Espace de production**. Dans les deux cas, il rejoint l'espace de test.
 
 **Voir aussi:** [Un espace a deux côtés](help:user.advanced.environments)

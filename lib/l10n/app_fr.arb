@@ -21191,6 +21191,10 @@
   "purchaseMatchWhole": "Cette facture n'est comparée à aucune commande : {reason}.",
   "purchaseNeedsReview": "À revoir",
   "purchaseOrderAddLine": "Ajouter une ligne",
+  "purchaseOrderAlreadyHere": "Déjà là",
+  "@purchaseOrderAlreadyHere": {
+    "description": "Order form: the button beside Save, for goods bought and already here (purchaseOrderAlreadyHere)"
+  },
   "purchaseOrderBadEmail": "Une adresse e-mail, ou laissez vide pour imprimer",
   "purchaseOrderBadVatRate": "Un taux de TVA de 0 à 99",
   "purchaseOrderCancel": "Annuler la commande",
@@ -21207,7 +21211,24 @@
   "purchaseOrderEmail": "Adresse e-mail d’envoi",
   "purchaseOrderExpected": "Livraison prévue",
   "purchaseOrderFreeText": "Texte libre",
+  "purchaseOrderHereNotSent": "La commande est enregistrée, mais elle n'est pas marquée comme envoyée. Marquez-la comme envoyée ici, puis enregistrez la livraison.",
+  "@purchaseOrderHereNotSent": {
+    "description": "Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)"
+  },
   "purchaseOrderItem": "Article du catalogue",
+  "purchaseOrderLastPaid": "Dernier prix payé : {amount} le {date}",
+  "@purchaseOrderLastPaid": {
+    "description": "Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the price, arrives formatted with its currency"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderLine": "Ligne {n}",
   "purchaseOrderLineReceived": "{description} : {received} reçus sur {ordered}",
   "purchaseOrderMailInvalid": "Une adresse d’expédition, un nom sans < > ni guillemets, et au premier enregistrement la clé d’API",
@@ -21282,6 +21303,19 @@
     }
   },
   "purchaseOrderRefused": "La commande n’a pas été modifiée. Vérifiez les saisies et réessayez.",
+  "purchaseOrderRemember": "Retenir pour ce fournisseur",
+  "@purchaseOrderRemember": {
+    "description": "Order line: a tick that keeps the new price as the supplier's article (purchaseOrderRemember)"
+  },
+  "purchaseOrderRememberFailed": "La commande est envoyée. Le prix de ces articles n'a pas pu être retenu pour le fournisseur : {items}. Saisissez-le dans l'article du fournisseur.",
+  "@purchaseOrderRememberFailed": {
+    "description": "After an order was sent: the supplier articles that could not be written (purchaseOrderRememberFailed)",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderRemoveLine": "Retirer la ligne",
   "purchaseOrderSave": "Enregistrer le brouillon",
   "purchaseOrderSendArrived": "Il est arrivé",
@@ -25699,6 +25733,9 @@
   "sessionClientNone": "Aucun client de ce nom.",
   "sessionClientSearch": "Nom du client",
   "sessionClientSearchHint": "Saisissez au moins deux lettres.",
+  "sessionDatePlacesAsTimetable": "Reprendre les places du planning",
+  "sessionDatePlacesBooked": "{count, plural, =0{Aucune place n’est encore réservée.} one{{count} place est réservée.} other{{count} places sont réservées.}}",
+  "sessionDatePlacesFull": "Toutes les places sont réservées : personne d’autre ne peut réserver, et ceux qui le demandent attendent une place.",
   "sessionEngagementAdd": "Ajouter un engagement",
   "sessionEngagementAlsoEmployee": "Aussi salarié",
   "sessionEngagementAlsoSupplier": "Aussi fournisseur",
@@ -25948,6 +25985,21 @@
   "sessionJoinModeFollows": "Comme le prévoit sa prestation ({mode})",
   "sessionJoinModeSaved": "Manière de participer : {mode}",
   "sessionJoinModeSession": "Manière de participer à cette séance",
+  "sessionLeadersAsOrganiser": "{name} comme organisateur",
+  "sessionLeadersAsTimetable": "Reprendre les enseignants et organisateurs du planning",
+  "sessionLeadersLast": "{before} et {last}",
+  "sessionLeadersLastBeforeI": "{before} et {last}",
+  "sessionLeadersLead": "Mène le cours",
+  "sessionLeadersMoveDown": "Descendre {name}",
+  "sessionLeadersMoveUp": "Monter {name}",
+  "sessionLeadersNameOrganiser": "{name}, organisateur",
+  "sessionLeadersNameTeacher": "{name}, enseignant",
+  "sessionLeadersNext": "{before}, {next}",
+  "sessionLeadersOrganiser": "Organisateur",
+  "sessionLeadersTakeOut": "Retirer {name}",
+  "sessionLeadersTeacher": "Enseignant",
+  "sessionLeadersTitle": "Enseignants et organisateurs",
+  "sessionLeadersWith": "avec {names}",
   "sessionMyRoomsGone": "Cette réservation n’est plus là : elle a été annulée ou déplacée à une autre semaine.",
   "@sessionMyRoomsGone": {
     "description": "the reservation a notice leads to is not there any more"
@@ -26006,8 +26058,10 @@
   "sessionPlannerChangeCancelled": "{service} du {date} : annulé",
   "sessionPlannerChangeCopied": "Copié : {service}, {date} {time}",
   "sessionPlannerChangeEntry": "Modifié : {service}, {day} {time}",
+  "sessionPlannerChangeLeaders": "{service} du {date} : d’autres enseignants ou organisateurs",
   "sessionPlannerChangeMoved": "{service} du {date} : au {day} {time}",
   "sessionPlannerChangeNew": "Nouveau : {service}, {day} {time}",
+  "sessionPlannerChangePlaces": "{service} le {date} : {count, plural, one{{count} place} other{{count} places}}",
   "sessionPlannerChangeRestaffed": "{service} du {date} : une autre salle ou un autre intervenant",
   "sessionPlannerChangeRestored": "{service} du {date} : comme au planning",
   "sessionPlannerConflictChange": "Modification {position} : {what}",
@@ -32566,6 +32620,104 @@
   "templateWidenCount": "{count, plural, one{{count} réglage devient lisible, tel que le modèle le contient maintenant.} other{{count} réglages deviennent lisibles, tels que le modèle les contient maintenant.}}",
   "templateWidenExcluded": "{count, plural, one{{count} type de valeur ne part jamais avec lui (coordonnées bancaires, sites, adresses…).} other{{count} types de valeurs ne partent jamais avec lui (coordonnées bancaires, sites, adresses…).}}",
   "templateWidenTitle": "Rendre ce modèle lisible par : {audience} ?",
+  "testSideAction": "{action} comme deuxième personne (côté test)",
+  "@testSideAction": {
+    "description": "A decision on one's own on the test side; action is the button's word (Approve, Release)",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideDecide": "Décider comme deuxième personne (côté test)",
+  "@testSideDecide": {
+    "description": "Button: the owner decides their own request on the test side"
+  },
+  "testSideDecidedAlone": "décidé seul côté test",
+  "@testSideDecidedAlone": {
+    "description": "Mark beside a decision in the history of a document"
+  },
+  "testSideEventSoleDecision": "{actor} a décidé seul côté test : {what} · {amount}",
+  "@testSideEventSoleDecision": {
+    "description": "Line of the event of a decision taken alone on the test side (amount arrives formatted)",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideEventSoleDecisionPlain": "{actor} a décidé seul côté test : {what}",
+  "@testSideEventSoleDecisionPlain": {
+    "description": "The same line without an amount",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideHistoryTitle": "Décidé seul",
+  "@testSideHistoryTitle": {
+    "description": "Heading of the decisions taken alone on a document of the test side"
+  },
+  "testSideHoldsNobodyElse": "Aucun client, aucun fournisseur et personne sans compte",
+  "@testSideHoldsNobodyElse": {
+    "description": "Third line"
+  },
+  "testSideHoldsPeople": "Les mêmes personnes ayant un compte, sous leur vrai nom",
+  "@testSideHoldsPeople": {
+    "description": "Second line"
+  },
+  "testSideHoldsSetup": "Les réglages du jour où ce côté a été créé, avec les coordonnées de paiement imprimées sur les factures",
+  "@testSideHoldsSetup": {
+    "description": "First line"
+  },
+  "testSideHoldsTitle": "Ce que contient le côté test",
+  "@testSideHoldsTitle": {
+    "description": "Heading of what the test side of a business holds"
+  },
+  "testSideInventedNames": "Afficher ici des noms inventés",
+  "@testSideInventedNames": {
+    "description": "Switch: filming mode of the test side"
+  },
+  "testSideInventedNamesFailed": "Les noms n’ont pas pu être changés. Réessayez.",
+  "@testSideInventedNamesFailed": {
+    "description": "Shown when switching the invented names of the test side failed; the switch goes back."
+  },
+  "testSideInventedNamesHint": "Mode tournage du côté test : les noms, adresses et photos à l’écran sont inventés. Rien de ce qui est enregistré ne change.",
+  "@testSideInventedNamesHint": {
+    "description": "Below that switch"
+  },
+  "testSideLiveDecides": "Côté réel, une autre personne décide : {who}",
+  "@testSideLiveDecides": {
+    "description": "Who would take the decision on the live side; who is one or more names",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideMailToYou": "Côté test : cet envoi vous est adressé, pas à {name}.",
+  "@testSideMailToYou": {
+    "description": "One mail from the test side; name is the customer or supplier",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "testSideMailsToYou": "Côté test : ces e-mails vous sont adressés, pas aux clients.",
+  "@testSideMailsToYou": {
+    "description": "Several mails from the test side in one press"
+  },
   "themeDark": "Sombre",
   "themeLight": "Clair",
   "themeSystem": "Par défaut du système",
@@ -35492,6 +35644,27 @@
   "withdrawalUpdated": "Avis mis à jour.",
   "withdrawalsIntro": "Avis concernant des abonnements achetés en ligne. Les remboursements se font hors de l’application ; indiquez ici ce qu’est devenue la somme.",
   "withdrawalsTitle": "Avis de rétractation",
+  "withoutAccountInvite": "Les inviter",
+  "@withoutAccountInvite": {
+    "description": "Button: opens the list of these people"
+  },
+  "withoutAccountLine": "{count, plural, one{{count} personne n’a pas de compte et ne reçoit aucun message ici.} other{{count} personnes n’ont pas de compte et ne reçoivent aucun message ici.}}",
+  "@withoutAccountLine": {
+    "description": "People of a business who have no account",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withoutAccountMail": "Écrire un e-mail",
+  "@withoutAccountMail": {
+    "description": "Button: opens the person's own mail program with the addresses as blind copies"
+  },
+  "withoutAccountNoAddress": "Aucune de ces personnes n’a d’adresse e-mail enregistrée.",
+  "@withoutAccountNoAddress": {
+    "description": "Shown instead of an e-mail when none of these people has an address"
+  },
   "wizardBack": "Retour",
   "wizardCloseHint": "Un client avec plusieurs factures ouvertes peut n'en payer QU'UNE ; le reste d'une facture partiellement payée peut être abandonné ; un avoir est remboursé. Chacun passe par la validation.",
   "wizardCloseNone": "Rien à regrouper, abandonner ou rembourser.",

@@ -38960,6 +38960,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseOrderAddLine => 'Añadir una línea';
 
   @override
+  String get purchaseOrderAlreadyHere => 'Ya está aquí';
+
+  @override
   String get purchaseOrderBadEmail =>
       'Una dirección de correo, o déjelo vacío para imprimir';
 
@@ -39025,7 +39028,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseOrderFreeText => 'Texto libre';
 
   @override
+  String get purchaseOrderHereNotSent =>
+      'El pedido está guardado, pero no se marcó como enviado. Márquelo aquí como enviado y registre después la entrega.';
+
+  @override
   String get purchaseOrderItem => 'Artículo del catálogo';
+
+  @override
+  String purchaseOrderLastPaid(String amount, String date) {
+    return 'Último pago: $amount el $date';
+  }
 
   @override
   String purchaseOrderLine(String n) {
@@ -39184,6 +39196,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get purchaseOrderRefused =>
       'El pedido no se modificó. Revise los datos e inténtelo de nuevo.';
+
+  @override
+  String get purchaseOrderRemember => 'Recordar para este proveedor';
+
+  @override
+  String purchaseOrderRememberFailed(String items) {
+    return 'El pedido está enviado. No se pudo recordar el precio de estos artículos para el proveedor: $items. Introdúzcalo en el artículo del proveedor.';
+  }
 
   @override
   String get purchaseOrderRemoveLine => 'Quitar la línea';
@@ -46118,6 +46138,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionClientSearchHint => 'Escriba al menos dos letras.';
 
   @override
+  String get sessionDatePlacesAsTimetable => 'Usar las plazas del horario';
+
+  @override
+  String sessionDatePlacesBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hay $count plazas reservadas.',
+      one: 'Hay 1 plaza reservada.',
+      zero: 'Aún no hay plazas reservadas.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionDatePlacesFull =>
+      'Todas las plazas están reservadas: nadie más puede reservar, y quien lo pida espera una plaza.';
+
+  @override
   String get sessionEngagementAdd => 'Añadir un vínculo';
 
   @override
@@ -46792,6 +46831,72 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionJoinModeSession => 'Forma de participar en esta sesión';
 
   @override
+  String sessionLeadersAsOrganiser(String name) {
+    return '$name como organizador';
+  }
+
+  @override
+  String get sessionLeadersAsTimetable =>
+      'Usar los docentes y organizadores del horario';
+
+  @override
+  String sessionLeadersLast(String before, String last) {
+    return '$before y $last';
+  }
+
+  @override
+  String sessionLeadersLastBeforeI(String before, String last) {
+    return '$before e $last';
+  }
+
+  @override
+  String get sessionLeadersLead => 'Dirige la clase';
+
+  @override
+  String sessionLeadersMoveDown(String name) {
+    return 'Bajar a $name';
+  }
+
+  @override
+  String sessionLeadersMoveUp(String name) {
+    return 'Subir a $name';
+  }
+
+  @override
+  String sessionLeadersNameOrganiser(String name) {
+    return '$name, organizador';
+  }
+
+  @override
+  String sessionLeadersNameTeacher(String name) {
+    return '$name, docente';
+  }
+
+  @override
+  String sessionLeadersNext(String before, String next) {
+    return '$before, $next';
+  }
+
+  @override
+  String get sessionLeadersOrganiser => 'Organizador';
+
+  @override
+  String sessionLeadersTakeOut(String name) {
+    return 'Quitar a $name';
+  }
+
+  @override
+  String get sessionLeadersTeacher => 'Docente';
+
+  @override
+  String get sessionLeadersTitle => 'Docentes y organizadores';
+
+  @override
+  String sessionLeadersWith(String names) {
+    return 'con $names';
+  }
+
+  @override
   String get sessionMyRoomsGone =>
       'Esta reserva ya no está: se canceló o se movió a otra semana.';
 
@@ -46946,6 +47051,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String sessionPlannerChangeLeaders(String service, String date) {
+    return '$service del $date: otros docentes u organizadores';
+  }
+
+  @override
   String sessionPlannerChangeMoved(
     String service,
     String date,
@@ -46958,6 +47068,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String sessionPlannerChangeNew(String service, String day, String time) {
     return 'Nuevo: $service, $day $time';
+  }
+
+  @override
+  String sessionPlannerChangePlaces(String service, String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plazas',
+      one: 'una plaza',
+    );
+    return '$service el $date: $_temp0';
   }
 
   @override
@@ -59297,6 +59418,71 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String testSideAction(String action) {
+    return '$action como segunda persona (lado de prueba)';
+  }
+
+  @override
+  String get testSideDecide => 'Decidir como segunda persona (lado de prueba)';
+
+  @override
+  String get testSideDecidedAlone =>
+      'decidido en solitario en el lado de prueba';
+
+  @override
+  String testSideEventSoleDecision(String actor, String what, String amount) {
+    return '$actor decidió en solitario en el lado de prueba: $what · $amount';
+  }
+
+  @override
+  String testSideEventSoleDecisionPlain(String actor, String what) {
+    return '$actor decidió en solitario en el lado de prueba: $what';
+  }
+
+  @override
+  String get testSideHistoryTitle => 'Decidido en solitario';
+
+  @override
+  String get testSideHoldsNobodyElse =>
+      'Ni clientes, ni proveedores, ni personas sin cuenta';
+
+  @override
+  String get testSideHoldsPeople =>
+      'Las mismas personas con cuenta, con su nombre real';
+
+  @override
+  String get testSideHoldsSetup =>
+      'La configuración del día en que se creó este lado, con los datos de pago que se imprimen en las facturas';
+
+  @override
+  String get testSideHoldsTitle => 'Qué contiene el lado de prueba';
+
+  @override
+  String get testSideInventedNames => 'Mostrar aquí nombres inventados';
+
+  @override
+  String get testSideInventedNamesFailed =>
+      'No se pudieron cambiar los nombres. Inténtelo de nuevo.';
+
+  @override
+  String get testSideInventedNamesHint =>
+      'Modo de grabación del lado de prueba: los nombres, direcciones y fotos en pantalla son inventados. Nada de lo guardado cambia.';
+
+  @override
+  String testSideLiveDecides(String who) {
+    return 'En el lado real decide otra persona: $who';
+  }
+
+  @override
+  String testSideMailToYou(String name) {
+    return 'Lado de prueba: esto le llega a usted, no a $name.';
+  }
+
+  @override
+  String get testSideMailsToYou =>
+      'Lado de prueba: estos correos le llegan a usted, no a los clientes.';
+
+  @override
   String get themeDark => 'Oscuro';
 
   @override
@@ -64320,6 +64506,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get withdrawalsTitle => 'Avisos de desistimiento';
+
+  @override
+  String get withoutAccountInvite => 'Invitarlas';
+
+  @override
+  String withoutAccountLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personas no tienen cuenta y no reciben mensajes aquí.',
+      one: '1 persona no tiene cuenta y no recibe mensajes aquí.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withoutAccountMail => 'Escribir un correo';
+
+  @override
+  String get withoutAccountNoAddress =>
+      'Ninguna de estas personas tiene un correo registrado.';
 
   @override
   String get wizardBack => 'Atrás';

@@ -432,7 +432,11 @@ List<Override> _demoContacts(DemoFixture fixture) => [
           ? () => demoReachablePeople(fixture.actor.memberId)
           : null,
   ),
-  demoPersonalDirectory(() => demoReachablePeople(fixture.actor.memberId), demoDirectoryGroups), // (P)
+  demoPersonalDirectory(
+    () => demoReachablePeople(fixture.actor.memberId),
+    demoDirectoryGroups,
+    testSides: () => fixture.workspaces.testSideIds,
+  ), // (P)
 ];
 
 /// The visitor's personal context: the demonstration's persona at its one

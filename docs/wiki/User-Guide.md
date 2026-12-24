@@ -1332,6 +1332,7 @@ Somebody asked you to confirm something, and you want to answer.
 - Nobody confirms their own request: it waits for another person, or for the rule's exception. The one other exception: an owner who is the only person able to decide decides it ([validation rules](#validation-rules-domain-by-domain)).
 - Your own waiting request says what was proposed and **Waiting for:** with the names. Where it shows **Withdraw**, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking or an expense is taken back where you made it; a booking you cancel takes its request with it.
 - If you are the owner and nobody else can decide, the request offers **Decide it yourself**, and **What needs you** lists it. The decision is recorded as taken alone. Somebody who was invited but has not joined, a paused member and a member without a login do not count. As soon as a second person can decide, your next request waits for them.
+- On a test side that was never live, the owner decides their own request even when somebody else could: see [What a test space is for](#what-a-test-space-is-for).
 - A booking, a payment, a service or a removed usage record that you enter for a person with an account waits for that person, also while they are paused or after they left. The request says so, and you can take it back.
 - After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion or a charge expires instead.
 - A row can show progress such as "1/2 validations" when the rule asks for several.
@@ -1596,6 +1597,8 @@ You want to write to someone new, or to several people at once.
 - You find people who chose to be reachable: each person decides under **Who can start a conversation with me**.
 - In a group, tap its name to see the members; an administrator can add or remove people, rename it or allow only administrators to post (**Only admins can post**). Anyone can **Leave group**.
 - A long message is limited to 4000 characters.
+- A space is listed once. When you share only its test side, its name carries the mark **DEV**, and so does every conversation inside it.
+- Whoever manages the members also reads how many people of the space have no account: they get no messages. **Invite them** lists them, **Write an e-mail** opens your own mail program with their addresses as blind copies.
 
 **See also:** [Message requests](#message-requests)
 
@@ -2952,6 +2955,7 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 - Choose the **Purchase order** the bill is for and its amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Under **Compared with the order**, a line that charges more than was accepted offers **Take the accepted quantity** while you enter the bill.
 - Somebody else decides a bill you captured or sent: its page shows **Waiting for:** and the names of those who can.
 - If nobody else can decide, you do: the button says **Approve (you are the only one who can)**. Somebody who was invited but has not joined, a paused member and a member without a login do not count. The decision is kept on the page of the bill, under **Decided by the only person who could**, and under **Events**. As soon as a second person can decide, the next bill of yours waits for them.
+- On a test side that was never live, the owner approves and pays their own bill alone, even when somebody else could. The page says who would decide on the live side: see [What a test space is for](#what-a-test-space-is-for).
 - **Allow yourself up to an amount** on a waiting bill opens the setting **Amount below which one person may decide their own bills and reimbursements (currency units)**. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.
 - Each document shows its approval, its settlement (**Unpaid**, **Partly settled**, **Settled**, **Nothing owed**) and its accounting state apart.
 - Capturing a bill needs **Capture supplier bills**. Deciding one needs **Approve expenses**.
@@ -2974,6 +2978,8 @@ The goods of an order have come and you want to say what arrived, and have it in
 
 **Good to know**
 
+- **Goods you bought and brought back yourself** need no order beforehand: under **New order** choose the supplier, the items and the quantities, then tap **Already here**. The order is saved and marked as sent, without a mail, and this form opens. Close it and the order waits for its delivery.
+- A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. **Last paid** shows the price of the latest bill. When you change the price, **Remember for this supplier** keeps it for the next order once this one is sent.
 - What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
 - **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
 - **Place for the whole delivery** sends every line to one place. With a single place it is not shown.
@@ -5125,7 +5131,7 @@ You put your classes on the week once; their sessions are made for the coming we
 **Steps**
 
 1. Open **Master data** and tap **Timetable**.
-2. Tap **Add a class to the week**, choose the **Class**, the **Practitioner**, the **Room** and the **Day**, and set the time.
+2. Tap **Add a class to the week**, choose the **Class**, the **Teachers and organisers** (the **Practitioner**, where one person leads each class), the **Room** and the **Day**, and set the time.
 3. Check **Duration in minutes** and **Places** (they start from the class's own) and the **First day**, then save: the page says how many sessions were made.
 
 **Good to know**
@@ -5164,6 +5170,23 @@ A course is a run of sessions that people book and owe as one thing: six Monday 
 - A new price applies to whoever books from then on. Who has booked keeps the amount they agreed to.
 
 **See also:** [Book a course](#book-a-course) · [Roster](#roster)
+
+<!-- anchor: user.sessions.timetable.leaders -->
+#### Teachers and organisers
+
+Several people can lead a class together: teachers, who give it, and organisers, who welcome the people and check them in.
+
+1. In **Timetable**, open the class and go to **Teachers and organisers**.
+2. Under **Add**, tap the person. Who gives this class joins as a teacher, anyone else as an organiser.
+3. Choose **Teacher** or **Organiser** beside each name, and set the order with the arrows. The first in the list is a teacher and **Leads the class**.
+4. Save.
+
+- People who book read the names in this order, of those who agreed to be named.
+- An organiser finds the class among their own, reads its roster and checks people in. The note of the class and the records of its clients stay with the teachers.
+- One date can have its own people and places: tap the class in the **Week planner**, change **Teachers and organisers** or **Places**, tap **Add to the draft**, then **Publish**. **Use the teachers and organisers of the timetable** and **Use the places of the timetable** give the date back what the timetable says.
+- To close a date for booking, set its **Places** to the number already booked. Nobody else can book, and whoever asks waits for a place.
+
+**See also:** [Practitioners](#practitioners) · [Roster](#roster)
 
 <!-- anchor: user.sessions.products -->
 ### Passes and memberships
@@ -8157,6 +8180,7 @@ You open an invoice and see where it stands, what happened and the one thing to 
 **Good to know**
 
 - **By e-mail** sends the invoice to the customer's contact e-mail, and **Send again** sends it once more. An e-mail the provider accepted is not proof it was read.
+- From the test side the invoice goes to you, not to the customer, and the page says so before you send it: see [What a test space is for](#what-a-test-space-is-for).
 - On hold, no reminder goes out until you release it.
 - A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited.
 - A customer who says they paid waits for you: check your bank, then **Confirm payment** or **Not received**. Only a person who may decide it now has these buttons; everybody else reads **Waits for a second approval**.
@@ -8758,6 +8782,9 @@ You are about to change prices, rules or the plan and want to see the effect fir
 - The **Workspace type** switch in [Settings](https://fdittgen-png.github.io/deskilo/#/settings) (under **Governance**) says which kind a space is. Only owners see it.
 - Declaring a space production asks **Declare this workspace production?** — the banner goes away and documents lose their watermark. Invoices already issued keep the watermark they had.
 - Declare production only when the invoices leaving the space are really owed.
+- **Decide as the second person (test side)**: on a test side that was never live, its owner takes the decisions that wait for a second person: a request, a supplier bill, a payment, a claim, a credit note. The page names who would decide on the live side, and the history says it was decided alone on the test side. A space that was live keeps asking its second person, also after it was switched to test.
+- An invoice, a reminder or a purchase order you e-mail from the test side goes to you, never to the customer or the supplier. Its subject starts with [Test], and the page says so before you send it. A notification from the test side says at its start that it is a test.
+- Under the **Workspace type** switch, the test side of a pair says what it holds. **Show invented names here** replaces the names, addresses and photos on the screen with invented ones, on this side only; nothing stored changes.
 - When you invite someone, you can choose whether they also reach the production space: **Test workspace** or **Production workspace**. They join the test space either way.
 
 **See also:** [A space has two sides](#a-space-has-two-sides)

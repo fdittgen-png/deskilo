@@ -12,6 +12,7 @@ class RequestWaits {
   const RequestWaits({
     required this.eventId,
     this.alone = false,
+    this.testSide = false,
     this.short = false,
     this.required = 1,
     this.able = 0,
@@ -23,6 +24,7 @@ class RequestWaits {
   factory RequestWaits.fromJson(JsonReader row) => RequestWaits(
     eventId: row.string('event_id'),
     alone: row.boolOr('alone', fallback: false),
+    testSide: row.boolOr('test_side', fallback: false),
     short: row.boolOr('short', fallback: false),
     required: row.intOrNull('required') ?? 1,
     able: row.intOrNull('able') ?? 0,
@@ -33,8 +35,11 @@ class RequestWaits {
 
   final String eventId;
 
-  /// Whoever asked is the owner and the only person who can decide it.
+  /// Whoever asked is the owner and decides it alone: nobody else can, or they try it on the test side.
   final bool alone;
+
+  /// It is [alone] on the test side; [waits] then names who would decide it on the live side, if anybody.
+  final bool testSide;
 
   /// The rule asks for more than the people who can decide now can give.
   final bool short;

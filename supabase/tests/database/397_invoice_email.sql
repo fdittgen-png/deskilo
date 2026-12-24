@@ -6,9 +6,11 @@
 -- first. A voided invoice is never e-mailed; no attempt opens while one has
 -- no outcome; an old pending attempt is never sent again. An e-mailed
 -- invoice adds no event and no push. The sender may be set when only
--- invoices by e-mail are on. Rolled back.
+-- invoices by e-mail are on. From the test side of a business an invoice, a
+-- reminder and an order go to whoever sends them; an attempt already begun
+-- keeps its address when the business changes its side. Rolled back.
 begin;
-select plan(17);
+select plan(30);
 
 do $seed$
 declare ws uuid := '00000000-0000-4000-8000-0000036731b1';
@@ -22,9 +24,10 @@ begin
     ('00000000-0000-4000-8000-0000036731a2', 'a2@invoice.test'),
     ('00000000-0000-4000-8000-0000036731a3', '')
   on conflict (id) do update set email = excluded.email;
-  insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags)
-  values (ws, 'Invoice', 'FR', 'EUR', 'Europe/Paris', '00000000-0000-4000-8000-0000036731a1',
-          '{"moneyTab": true, "invoicing": true, "invoiceEmail": false, "purchaseOrders": false, "reminderEmail": false}');
+  insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags, dunning_rules)
+  values (ws, 'Invoice', 'FR', 'EUR', 'Europe/Paris', '00000000-0000-4000-8000-0000036731a1', 'prod',
+          '{"moneyTab": true, "invoicing": true, "invoiceEmail": false, "purchaseOrders": false, "reminderEmail": false}',
+          '{"levels": 3, "first_after_days": 1, "between_days": 14, "automatic": false}');
   insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
     ('00000000-0000-4000-8000-0000036731c1', ws, '00000000-0000-4000-8000-0000036731a1', true, true, 'active'),
     ('00000000-0000-4000-8000-0000036731c2', ws, '00000000-0000-4000-8000-0000036731a2', false, false, 'active'),
@@ -37,7 +40,7 @@ begin
               else '00000000-0000-4000-8000-0000036731c2'::uuid end,
          '00000000-0000-4000-8000-0000036731c1', 'IE-' || k, 'T', '[]'::jsonb, 12000, 'EUR', 'A', 'Invoice',
          'Owner', 'sig', now() - interval '5 days'
-    from unnest(array['f1', 'f2', 'f3', 'f4', 'f5']) k;
+    from unnest(array['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8', 'f9']) k;
   alter table public.invoices disable trigger user;
   update public.invoices set voided_at = now() where id = '00000000-0000-4000-8000-0000036731f5';
   alter table public.invoices enable trigger user;
@@ -166,6 +169,71 @@ update public.invoice_email_sends set created_datetime = now() - interval '20 mi
 alter table public.invoice_email_sends enable trigger zz_system_columns_stamp;
 select is(pg_temp.j(pg_temp.begin_('1a1', 'f2', 'first', '6')) ->> 'sendable', 'false',
           'an old pending attempt is never sent again: its replay says so');
+
+-- ── from the test side everything comes back to whoever sends it ────
+create or replace function pg_temp.side(p_environment text) returns void language sql as $f$
+  update public.workspaces set environment = p_environment where id = '00000000-0000-4000-8000-0000036731b1'
+$f$;
+-- to whom an answered attempt goes, and whether that replaced the address of the customer or supplier
+create or replace function pg_temp.goes(p text) returns text language sql as $f$
+  select coalesce(pg_temp.j(p) ->> 'error', concat_ws(' ', pg_temp.j(p) ->> 'recipient', pg_temp.j(p) ->> 'recipient_replaced'))
+$f$;
+select is(pg_temp.goes(pg_temp.begin_('1a1', 'f6', 'first', 'a')), 'a2@invoice.test false',
+          'from the live side the invoice goes to its customer');
+select pg_temp.side('dev');
+-- 1a1@ is the address this person signs in with; the address on their profile is another
+select is(pg_temp.goes(pg_temp.begin_('1a1', 'f7', 'first', 'b')), '1a1@invoice.test true',
+          'from the test side the same kind of invoice goes to whoever sends it, and the answer says so');
+select is(pg_temp.goes(pg_temp.begin_('1a1', 'f6', 'first', 'a')), 'a2@invoice.test false',
+          'an e-mail begun on the live side keeps its address when the business becomes a test side');
+select is(pg_temp.begin_('1a1', 'f3', 'first', 'c'), 'ERROR: the customer has no e-mail address on file',
+          'practice shows what live would do: a customer without an address is refused there too');
+select pg_temp.side('prod');
+select is(pg_temp.goes(pg_temp.begin_('1a1', 'f7', 'first', 'b')), '1a1@invoice.test true',
+          'an e-mail begun on the test side keeps its address and its mark when the business goes live');
+do $s$ begin perform pg_temp.finish('b', 'accepted'); end $s$;
+select is(pg_temp.goes(pg_temp.begin_('1a1', 'f7', 'resend', 'd')), 'a2@invoice.test false',
+          'and the next one goes to the customer');
+
+-- the reminder, and the order to a supplier
+create or replace function pg_temp.remind(p_invoice text, p_attempt text) returns text language sql as $f$
+  select pg_temp.as_user('1a1', format(
+    'select public.begin_reminder_email_v1(''00000000-0000-4000-8000-0000036731b1'', %L, 1, ''fr'', %L)::text',
+    '00000000-0000-4000-8000-0000036731' || p_invoice, '00000000-0000-4000-8000-0000036732e' || p_attempt))
+$f$;
+create or replace function pg_temp.order_(p_attempt text) returns text language plpgsql as $f$
+declare v_order jsonb;
+begin
+  v_order := pg_temp.as_user('1a1', format('select public.save_purchase_order_v1(%L, %L, 0, %L::jsonb)::text',
+    '00000000-0000-4000-8000-0000036731b1', gen_random_uuid(), jsonb_build_object(
+      'supplier_id', '00000000-0000-4000-8000-0000036731d1', 'recipient_email', 'orders@supplier.test',
+      'lines', jsonb_build_array(jsonb_build_object('description', 'Paper', 'quantity', 2, 'unit_price_cents', 500)))))::jsonb;
+  perform set_config('t.order', format('select public.begin_purchase_order_send_v1(%L, %L, %s, %L)::text',
+    '00000000-0000-4000-8000-0000036731b1', v_order ->> 'id', v_order ->> 'revision',
+    '00000000-0000-4000-8000-0000036733e' || p_attempt), false);
+  return pg_temp.as_user('1a1', current_setting('t.order'));
+end
+$f$;
+update public.workspaces
+   set feature_flags = feature_flags || '{"dunning": true, "paymentReminders": true, "reminderEmail": true, "services": true, "purchases": true, "purchaseOrders": true}'
+ where id = '00000000-0000-4000-8000-0000036731b1';
+insert into public.suppliers (id, workspace_id, supplier_number, name, status) values
+  ('00000000-0000-4000-8000-0000036731d1', '00000000-0000-4000-8000-0000036731b1', '1', 'Alpha', 'active');
+select is(pg_temp.goes(pg_temp.remind('f8', '1')), 'a2@invoice.test false', 'from the live side a reminder goes to the customer');
+select is(pg_temp.goes(pg_temp.order_('1')), 'orders@supplier.test false', 'and an order to the supplier');
+select pg_temp.side('dev');
+select is(pg_temp.goes(pg_temp.remind('f9', '2')), '1a1@invoice.test true', 'from the test side a reminder goes to whoever sends it');
+select is(pg_temp.goes(pg_temp.order_('2')), '1a1@invoice.test true', 'and so does an order');
+select pg_temp.side('prod');
+select is(pg_temp.goes(pg_temp.remind('f9', '2')) || ', ' || pg_temp.goes(pg_temp.as_user('1a1', current_setting('t.order'))),
+          '1a1@invoice.test true, 1a1@invoice.test true', 'both keep it when the business goes live before they are repeated');
+
+-- somebody who signs in without an address
+select pg_temp.side('dev');
+update auth.users set email = null where id = '00000000-0000-4000-8000-0000036731a1';
+select is(pg_temp.begin_('1a1', 'f4', 'resend', 'f'), 'ERROR: the customer has no e-mail address on file',
+          'without an address of their own nothing leaves, least of all to the customer');
+select is(pg_temp.order_('3'), 'ERROR: the order names no address to e-mail it to', 'nor does an order');
 
 select * from finish();
 rollback;

@@ -8,6 +8,7 @@ import 'package:meta/meta.dart';
 
 import 'roster_payment.dart';
 import 'session_clients.dart' show ClientChoice;
+import 'session_leaders.dart';
 
 /// The longest span a day list covers, as the server allows (session_my_day_v1).
 const Duration rosterDaySpan = Duration(days: 14);
@@ -80,6 +81,7 @@ class RosterDaySession {
     required this.booked,
     required this.attended,
     this.room,
+    this.leaders = const [],
   });
 
   factory RosterDaySession.fromJson(Object? json) {
@@ -95,6 +97,7 @@ class RosterDaySession {
       capacity: r.intOrNull('capacity') ?? 0,
       booked: r.intOrNull('booked') ?? 0,
       attended: r.intOrNull('attended') ?? 0,
+      leaders: sessionLeadersOf(r),
     );
   }
 
@@ -108,6 +111,9 @@ class RosterDaySession {
   final int capacity;
   final int booked;
   final int attended;
+
+  /// Who leads the session, in their order, each with their role; empty from a server that names the [practitioner] alone.
+  final List<SessionLeader> leaders;
 }
 
 /// One person's place in a session.
@@ -192,6 +198,7 @@ class SessionRoster {
     this.room,
     this.closesAt,
     this.courseOwed = const [],
+    this.leaders = const [],
   });
 
   factory SessionRoster.fromJson(Object? json) {
@@ -212,6 +219,7 @@ class SessionRoster {
         if (r.json.containsKey('course_owed'))
           for (final o in r.list('course_owed')) CourseOwed.fromJson(o),
       ],
+      leaders: sessionLeadersOf(r),
     );
   }
 
@@ -223,6 +231,9 @@ class SessionRoster {
   final String practitioner;
   final String? room;
   final int capacity;
+
+  /// Who leads the session, in their order, each with their role; empty from a server that names the [practitioner] alone.
+  final List<SessionLeader> leaders;
 
   /// When the attendance closes; null when the server did not say.
   final DateTime? closesAt;
@@ -257,6 +268,7 @@ class SessionRoster {
     closesAt: closesAt,
     places: next,
     courseOwed: courseOwed ?? this.courseOwed,
+    leaders: leaders,
   );
 }
 
@@ -292,7 +304,8 @@ class RosterAnswer {
 
 /// Where rosters are read and attendance is written: the server, or the Demo.
 abstract interface class SessionRosterPort {
-  /// The sessions starting in [from] .. [to] (at most 14 days); [mine] only those of the caller's practitioner.
+  /// The sessions starting in [from] .. [to] (at most 14 days); [mine] only those the caller leads, as teacher
+  /// or organiser.
   Future<List<RosterDaySession>> day(
     String workspaceId, {
     required DateTime from,

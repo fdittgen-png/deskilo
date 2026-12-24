@@ -31,9 +31,9 @@ class WithdrawRequestDialog extends StatelessWidget {
   }
 }
 
-/// Asks the owner for the decision nobody else can give: true to accept, false to decline, null to leave it waiting.
+/// Asks the owner for the decision nobody else can give, or that they try on the test side: true to accept, false to decline, null to leave it waiting.
 class DecideOwnRequestDialog extends StatelessWidget {
-  const DecideOwnRequestDialog({required this.line, this.proposal, super.key});
+  const DecideOwnRequestDialog({required this.line, this.proposal, this.live, super.key});
 
   /// The request in one sentence.
   final String line;
@@ -41,12 +41,15 @@ class DecideOwnRequestDialog extends StatelessWidget {
   /// What it would change; null when [line] says all of it.
   final String? proposal;
 
+  /// Who would decide it on the live side, as a sentence, when the owner may only because this is the test side.
+  final String? live;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return AlertDialog(
-      title: Text(l10n.requestDecideYourself),
-      content: Text([line, ?proposal, l10n.requestDecideYourselfHint].join('\n\n')),
+      title: Text(live == null ? l10n.requestDecideYourself : l10n.testSideDecide),
+      content: Text([line, ?proposal, live ?? l10n.requestDecideYourselfHint].join('\n\n')),
       actions: [
         TextButton(
           key: const ValueKey('request-decide-cancel'),

@@ -17,7 +17,9 @@ class InMemorySessionSubstitute implements SessionSubstitutePort {
 
   final InMemorySessionRoster _roster;
   final Map<String, ({String digest, SubstituteAnswer answer})> _answers = {};
-  final Map<String, String> _open = {};
+
+  /// The open requests, one for each person and session: a second leader who cannot come is heard as well.
+  final Set<({String sessionId, String? practitionerId})> _open = {};
 
   /// The sessions a substitute was asked for, with the note, in the order they were asked.
   final List<({String sessionId, String note})> asked = [];
@@ -42,9 +44,10 @@ class InMemorySessionSubstitute implements SessionSubstitutePort {
       throw _refused(DkCode.dko14, SessionRosterRefusal.notScheduled.wire);
     }
     if (!session.startsAt.isAfter(_roster.now())) throw _refused(DkCode.dko14, SessionRosterRefusal.started.wire);
-    if (_open.containsKey(sessionId)) throw _refused(DkCode.dko14, SessionRosterRefusal.asked.wire);
+    final asks = (sessionId: sessionId, practitionerId: _roster.practitionerId);
+    if (_open.contains(asks)) throw _refused(DkCode.dko14, SessionRosterRefusal.asked.wire);
     final answer = SubstituteAnswer(sessionId: sessionId, eventId: 'substitute-$requestId');
-    _open[sessionId] = answer.eventId;
+    _open.add(asks);
     _answers[requestId] = (digest: digest, answer: answer);
     asked.add((sessionId: sessionId, note: text));
     return answer;

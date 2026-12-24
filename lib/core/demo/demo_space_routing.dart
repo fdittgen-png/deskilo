@@ -80,6 +80,10 @@ List<Override> _mySessions(DemoFixture fixture) => demoMySessionsOverride(
   demoFirstSpaceId,
   nameOf: (id) => fixture.workspaces.workspaces.where((w) => w.id == id).firstOrNull?.name ?? id,
   zoneOf: (id) => fixture.workspaces.workspaces.where((w) => w.id == id).firstOrNull?.timezone,
+  moneyOf: (id) => switch (DemoSpaceKey.values.where((k) => k.id == id).firstOrNull) {
+    final key? => fixture.space(key).money,
+    null => null,
+  },
 );
 
 DemoFinanceKpiRepository _cityKpi(DemoFixture fixture, DemoMoney money, Future<void>? ready) =>
