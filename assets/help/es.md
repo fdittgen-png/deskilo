@@ -5329,6 +5329,41 @@ El expediente de un cliente guarda notas sobre él para una finalidad, y los con
 - El administrador de expedientes puede **Exportar el expediente para el cliente**, por ejemplo cuando el cliente lo pide. Indique el motivo: se guarda, y el cliente puede leerlo en la exportación de sus propios datos. El archivo (JSON) contiene los expedientes, cada versión de las notas, los consentimientos y las asignaciones. Deja fuera, y lo dice, si la empresa tiene que guardar un expediente más tiempo y quién lo leyó. Cada exportación figura en la lista de quién leyó.
 - Un archivo exportado, impreso o entregado queda fuera de DesKilo: lo que se cambie o elimine aquí más tarde no cambia esas copias.
 
+### Eliminar expedientes de clientes
+
+**Público:** Administrador/a · Propietario
+
+La página es para quien administra los expedientes de clientes, mientras estén activados. La línea «Expedientes que han llegado al final de su política» está en la página de miembros y en la página de privacidad.
+
+Un expediente que ha llegado al final de su política de retención está **vencido**. La página muestra lo que ha vencido hoy, según el día del negocio: de quién es el expediente, su tipo, cuándo se creó, con qué política y versión se conserva, qué se hará con él y desde cuándo está vencido. Nunca muestra lo que dice un expediente. Cuando se borró una membresía, también vencen los expedientes sobre esa persona.
+
+**Qué hace cada acción**
+
+- **Hecho anónimo:** se quitan el contenido y el vínculo con el cliente. De un expediente hecho anónimo quedan su tipo, la política bajo la que se conservaba y el día en que se creó el expediente.
+- **Borrado:** el expediente se quita con todo lo que contiene.
+- **Archivado:** el expediente queda y se puede leer, y ya no cambia.
+
+Hacer anónimo y borrar no se pueden deshacer.
+
+**Pasos**
+
+1. Abrir la página. No hay nada elegido de antemano.
+2. Marcar los expedientes, o elegir todos los que se muestran y pueden irse.
+3. Tocar el botón. La pregunta dice para cada acción cuántos expedientes son. Confirmar.
+4. Leer qué fue de cada expediente: hecho, dejado como está con el motivo, o fallido. Cada expediente se examina de nuevo en ese momento: el que cambió desde entonces, está retenido o ya no está vencido queda como está.
+
+Si la respuesta no llega, la página dice que no conoce el resultado. Preguntar otra vez: es la misma eliminación y nada se hace dos veces.
+
+**Conviene saber**
+
+- Nada se elimina solo. Una eliminación empieza siempre con una persona en esta página.
+- Un día posterior muestra lo que habrá vencido para entonces. Esa vista solo mira hacia delante; desde ella no se puede eliminar nada.
+- Un expediente con una **retención** se muestra y lo dice. No se puede elegir y queda mientras dure la retención.
+- **Por revisar** muestra los expedientes que ninguna política elimina, cada uno con su motivo: no nombra ninguna política, su política está retirada, aún no está en vigor, cambió desde entonces o no fija ningún plazo.
+- Lo que queda tras una eliminación: los consentimientos, la lista de quién abrió un expediente y la constancia de que se eliminó.
+- Lo que no abarca: las copias fuera de DesKilo, como archivos exportados e impresiones, y las copias de seguridad hasta que caduquen.
+- El negocio fija sus plazos y responde de ellos. DesKilo no propone ninguno.
+
 ### Lista de asistencia
 
 **Público:** Administrador/a · Propietario
@@ -11166,6 +11201,8 @@ Quiere una carta que se parezca a la suya sin aprender un lenguaje de marcado.
 
 Un documento es una página hecha de **bandas**. La *cabecera* lleva su membrete y el destinatario. El *cuerpo* lleva las líneas. La franja de *continuación* empieza en la segunda página, y el *pie* se repite en cada página con sus condiciones de pago y sus menciones legales. Las edita en **Diseño** y las comprueba en **Vista previa**; **Marcado** muestra las mismas bandas como texto para el día en que lo necesite.
 
+El diseñador se abre con lo que se imprime hoy. Un documento que nadie ha diseñado muestra el diseño estándar, y una línea encima lo dice. Su primer cambio se añade a ese diseño y lo convierte en el suyo; hasta entonces no se guarda nada. Un idioma sin diseño propio muestra del mismo modo el del idioma predeterminado, y una proforma el de la factura. Cuando la carta estándar imprime un documento, su primer cambio sustituye la carta. **Restablecer al modelo por defecto** retira su propio diseño: el documento vuelve al estándar y un idioma, al idioma predeterminado. Solo pregunta si hay un diseño propio que perder, y Deshacer lo recupera.
+
 | Pieza | Qué le da | Elíjala cuando |
 |---|---|---|
 | Ajustes preestablecidos (**Profesional**, **Clásico**, **Sencillo**, **Detallado**, **Carta formal**) | Un diseño terminado para empezar. Los ajustes difieren para facturas, proformas, extractos, acuerdos y recordatorios; los documentos estructurales tienen un único diseño incluido | Siempre: empiece por **Profesional** y cambie poco |
@@ -11176,6 +11213,8 @@ Un documento es una página hecha de **bandas**. La *cabecera* lleva su membrete
 | Intercambio de diseños | Un diseño escrito en un archivo y leído de nuevo | Una persona o una herramienta ajena a la aplicación lo edita |
 
 Dos datos le evitan sorpresas. La norma de la carta imprime el destinatario en la ventana de la derecha para un espacio francés y en la de la izquierda para uno alemán, salvo que usted lo modifique. Y un diseño que no se consigue generar nunca bloquea un documento: entra en su lugar el diseño incorporado. Si era su propio diseño, la aplicación se lo dice; el registro de la pantalla [Desarrollador](app:/developer) indica el motivo y el lugar del diseño.
+
+**Quién puede diseñar.** El propietario y toda persona que tenga el permiso **Diseñar los documentos** en la página [Roles](app:/roles). El permiso incluye las imágenes: quien lo tiene añade imágenes a la biblioteca y las sustituye. **Gestionar la biblioteca de documentos** es otro permiso: se refiere a los enlaces de la biblioteca de documentos y no abre el editor de informes.
 
 > **Atención** El texto de un diseño no es asesoramiento jurídico. El aspecto y la traducción por sí solos no establecen el cumplimiento legal ni satisfacen una obligación de facturación electrónica. Lo que debe decir una factura se decide en [Su identidad legal](help:user.money.legal.identity) y lo confirma su gestor.
 
@@ -11329,6 +11368,8 @@ Una persona técnica le ayuda y hay que editar o comprobar un diseño fuera de l
 **Conviene saber**
 
 - El intercambio de diseños es una función (**Exportar e importar diseños de informe**), entre las funciones de informes de [Funciones](app:/features). Actívela primero.
+- Una maqueta posicionada tiene su propio archivo: **Exportar XML** e **Importar XML**. Sin maqueta propia, un documento entrega su carta estándar como punto de partida. El archivo vuelve exactamente como se escribió, con sus bucles y condiciones. Una maqueta que no se puede leer se rechaza, y la aplicación indica el lugar del error.
+- Un archivo de diseño y un archivo de maqueta indican su idioma. Si no es el idioma en pantalla, la aplicación pregunta una sola vez, abre ese idioma e importa allí el archivo. Un idioma que el editor no ofrece se rechaza. El archivo de diseño contiene también la franja superior de la página 2.
 - La herramienta necesita el código fuente de la aplicación; es para la persona que gestiona su instalación, no para el uso diario.
 
 **Véase también:** [El editor de informes](help:user.money.reports.editor) · [La plantilla PDF de factura](help:user.money.reports.invoice-template)

@@ -223,4 +223,33 @@ void main() {
       expect(months, hasLength(city.months), reason: city.id);
     }
   });
+
+  test('no invoice line of any business shows a stored month', () {
+    final fixture = DemoFixture.build(now: DateTime.utc(2026, 11, 2, 10));
+    final month = RegExp(r'\d{4}-\d{2}(?!\d)');
+    final shown = {
+      for (final key in DemoSpaceKey.values)
+        for (final invoice in fixture.spaceMoney.at(key).invoices)
+          for (final line in invoice.lines)
+            if (month.hasMatch(line.label)) '${key.label} ${invoice.number}: ${line.label}',
+    };
+    expect(shown, isEmpty);
+  });
+
+  test('a membership line of London and Leipzig says the share its member has', () {
+    final fixture = DemoFixture.build(now: DateTime.utc(2026, 11, 2, 10));
+    for (final key in [DemoSpaceKey.london, DemoSpaceKey.leipzig]) {
+      final space = fixture.space(key);
+      final shares = {
+        for (final m in [space.workspaces.myMember, ...space.workspaces.otherMembers]) m.id: '${m.subscriptionPct}',
+      };
+      final memberships = [
+        for (final invoice in space.money.invoices)
+          for (final line in invoice.lines)
+            if (line.kind == 'subscription') (invoice.memberId, line.label),
+      ];
+      expect(memberships, isNotEmpty, reason: key.label);
+      expect(memberships, everyElement(predicate<(String, String)>((m) => shares[m.$1] == m.$2)), reason: '${key.label}: $shares');
+    }
+  });
 }

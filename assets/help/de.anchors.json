@@ -256,6 +256,7 @@
   "user.sessions.notices": "Meine Hinweise",
   "user.sessions.appointments": "Termin buchen",
   "user.members.client-records": "Die Kundenakte eines Kunden führen",
+  "user.members.client-record-disposal": "Kundenakten aussondern",
   "user.sessions.roster": "Teilnehmerliste",
   "user.sessions.reserve-room": "Raum reservieren",
   "user.sessions.room-hire": "Einen Raum für eigene Kunden mieten",

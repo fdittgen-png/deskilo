@@ -16,16 +16,16 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/invoice_pdf_template.dart';
-import '../../domain/report_template_assembly.dart';
 import '../../providers/money_providers.dart';
-import '../invoice_documents.dart';
-import '../report_defaults.dart';
 import '../report_design_actions.dart' show ReportDesignDropZone;
-import '../report_edit_history.dart';
 import '../report_layout_design_actions.dart' show ReportLayoutDropZone;
 import '../screens/report_editor_screen.dart';
 import 'invoice_template_editor_actions.dart';
+import 'report_design_notice.dart';
+import 'report_draft_actions.dart';
+import 'report_draft_documents.dart';
 import 'report_editor_dialogs.dart';
+import 'report_file_editor_actions.dart';
 import 'report_history_controls.dart';
 import 'report_layout_panel.dart';
 import 'report_markup_guide.dart';
@@ -88,7 +88,7 @@ class ReportTemplateEditor extends ConsumerStatefulWidget {
 }
 
 class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
-    with ReportTemplateEditorActions {
+    with ReportDraftActions, ReportDesignSources, ReportDraftDocuments, ReportTemplateEditorActions, ReportFileEditorActions {
   @override
   late final TextEditingController editorHeader;
   @override
@@ -122,24 +122,6 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
   @override
   String editorLang = '';
 
-  /// Unsaved edits per language|document, so switching loses nothing.
-  @override
-  final Map<String, ReportBands> editorDrafts = {};
-
-  /// #875 — positioned layouts edited this session, by kind id; ''
-  /// means "remove, fall back to the bands". Saved with the bands.
-  @override
-  final Map<String, String> editorLayoutDrafts = {};
-
-  /// #880 — the owner's texts per language ('' = the default language),
-  /// edited in the Texts panel; absent = untouched, read from the
-  /// stored template.
-  @override
-  final Map<String, Map<String, String>> editorTextDrafts = {};
-
-  /// #822 — one undo history per language|document.
-  final Map<String, ReportEditHistory> _histories = {};
-
   /// True while undo/redo/switch writes the controllers, so the
   /// listener does not record the restore as an edit.
   @override
@@ -159,9 +141,9 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
   @override
   void initState() {
     super.initState();
-    editorHeader = TextEditingController(text: widget.initial.header);
-    editorBody = TextEditingController(text: widget.initial.body);
-    editorFooter = TextEditingController(text: widget.initial.footer);
+    editorHeader = TextEditingController();
+    editorBody = TextEditingController();
+    editorFooter = TextEditingController();
     for (final c in [editorHeader, editorBody, editorFooter]) {
       c.addListener(editorRecord);
     }
@@ -190,26 +172,6 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
             if (e.value.isNotEmpty) e.key: e.value,
       };
 
-  @override
-  String? get editorLayoutOfDoc {
-    final draft = editorLayoutDrafts[editorDoc];
-    if (draft != null) return draft.isEmpty ? null : draft;
-    return widget.initial.layoutFor(editorDoc);
-  }
-
-  @override
-  ReportBands get editorCurrentBands => ReportBands(
-        header: editorHeader.text.trim(),
-        body: editorBody.text.trim(),
-        footer: editorFooter.text.trim(),
-      );
-
-  @override
-  ReportEditHistory get editorHistory => _histories.putIfAbsent(
-        reportDraftKey(editorLang, editorDoc),
-        () => ReportEditHistory(editorStoredBands(editorDoc)),
-      );
-
   /// The reminder levels this workspace has configured; 0 when dunning
   /// is off, and then the reminder kinds simply do not exist.
   @override
@@ -232,6 +194,7 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
         return standIn;
       }
     }
+    editorOpen();
     final content = _content(context);
     if (!widget.asPage) {
       return SafeArea(
@@ -288,7 +251,7 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
         ReportTemplateLanguageChips(
           selected: editorLang,
           overridden: editorOverridden,
-          canClear: editorCurrentBands.hasBands,
+          canClear: editorHasOwnBands(editorDraft),
           onSelect: editorSwitchLang,
           onClear: () => editorApply(ReportBands.empty),
         ),
@@ -303,6 +266,7 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
         const SizedBox(height: AppSpacing.sm),
         // #488 — markup or WYSIWYG, same underlying bands.
         _modeButton(l10n),
+        if (editorDesignSource case final source?) ReportDesignNotice(source: source),
         // #3818 — a design file dropped on the editor is imported like
         // the picked one, replace confirmation included.
         ReportDesignDropZone(
@@ -357,15 +321,14 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
         showSave: !widget.asPage,
         onPreset: (preset) async {
           if (!await editorConfirmReplace() || !mounted) return;
-          editorApply(preset.bands);
+          editorApplyPreset(preset.bands);
         },
         onInsertImage: editorInsertImage,
         onQuickPreview: editorQuickPreview,
         onPdf: (download) => editorPdf(download: download),
         onReset: () async {
           if (!await editorConfirmReplace() || !mounted) return;
-          editorApply(defaultBandsForDoc(
-              editorDoc, editorLang.isEmpty ? l10n : l10nForLanguage(editorLang)));
+          editorApply(ReportBands.empty);
         },
         onSave: editorSave,
         // #864 — the design exchange, when the workspace has it.
@@ -374,19 +337,18 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
       ),
       // #875 — last in the column on purpose: the panel adds height
       // below every existing control, and moves none of them.
-      if (features.contains(WorkspaceFeature.reportLayouts)) ...[
+      if (features.contains(WorkspaceFeature.reportLayouts) && editorKind.takesLayout) ...[
         const SizedBox(height: AppSpacing.sm),
         ReportLayoutDropZone(
           enabled: !editorBusy,
           onFile: editorImportLayout,
           child: ReportLayoutPanel(
             hasLayout: editorLayoutOfDoc != null,
+            inherited: editorDraft.layout.isEmpty && editorLayoutOfDoc != null,
             busy: editorBusy,
-            onExport: editorExportLayout,
+            onExport: editorLayoutToExport == null ? null : editorExportLayout,
             onImport: editorImportLayout,
-            onRemove: () =>
-                editorUpdate(() => editorLayoutDrafts[editorDoc] = ''),
-            onPreview: editorPreviewLayout,
+            onRemove: editorRemoveLayout,
           ),
         ),
       ],
@@ -395,7 +357,7 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
       if (features.contains(WorkspaceFeature.reportTexts)) ...[
         const SizedBox(height: AppSpacing.sm),
         ReportTextsPanel(
-          key: ValueKey('report-texts-$editorLang'),
+          key: ValueKey('report-texts-$editorLang-$editorTextsEpoch'),
           language: editorLang,
           texts: editorTextsFor(editorLang),
           inherited: editorLang.isEmpty ? const {} : editorTextsFor(''),

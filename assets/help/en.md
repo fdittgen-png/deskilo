@@ -5329,6 +5329,41 @@ A customer's client record keeps notes about them for one purpose, and the conse
 - The record administrator can **Export the record for the client**, for example when the client asks for it. Say why: the reason is kept, and the client can read it in the export of their own data. The file (JSON) holds the records, every version of the notes, the consents and the assignments. It leaves out, and says so, whether the business has to keep a record longer and who read it. Every export stands in the list of who read.
 - A file that was exported, printed or passed on lies outside DesKilo: what is changed or removed here later does not change those copies.
 
+### Dispose of client records
+
+**Audience:** Administrator · Owner
+
+The page is there for whoever administers the client records, while the client records are on. The line "Client records that have reached the end of their policy" stands on the members' page and on the privacy desk.
+
+A record that has reached the end of its retention policy is **due**. The page lists what is due today, by the day of the business: whose record it is, its kind, when it was created, under which policy and version it is kept, what will be done with it and since when it is due. It never shows what a record says. When somebody's membership was erased, the records about them are due as well.
+
+**What each action does**
+
+- **Made anonymous:** the content and the link to the client are removed. What stays of a record made anonymous is its kind, the policy it was kept under and the day the record was created.
+- **Erased:** the record is removed with everything in it.
+- **Archived:** the record stays and can be read, and no longer changes.
+
+Making anonymous and erasing cannot be taken back.
+
+**Steps**
+
+1. Open the page. Nothing is chosen beforehand.
+2. Tick the records, or choose all that are shown and can go.
+3. Tap the button. The question says for each action how many records it concerns. Confirm.
+4. Read what became of each record: done, left as it is with the reason, or failed. Every record is judged again at that moment: one that changed since, is held or is no longer due stays as it is.
+
+If the answer does not arrive, the page says that it does not know the outcome. Ask again: it is the same disposal and nothing is done twice.
+
+**Good to know**
+
+- Nothing is disposed of by itself. A disposal always starts with a person on this page.
+- Choose a later day to see what will be due by then. That view only looks ahead; nothing can be disposed of from it.
+- A record kept by a **hold** is shown and says so. It cannot be chosen and stays as long as the hold does.
+- **To review** lists the records no policy disposes of, each with its reason: it names no policy, its policy is retired, not in force yet, was changed since, or sets no period.
+- What stays after a disposal: the consents, the list of who opened a record, and the entry that the disposal was done.
+- What is not covered: copies outside DesKilo, such as exported files and printouts, and backups until they run out.
+- The business sets its periods and answers for them. DesKilo suggests none.
+
 ### Roster
 
 **Audience:** Administrator · Owner
@@ -11166,6 +11201,8 @@ You want a letter that looks like yours without learning a language of markup.
 
 A document is a page made of **bands**. The *header* carries your letterhead and the recipient. The *body* carries the lines. The *continuation* strip starts on page two, and the *footer* repeats on every page with your payment terms and legal mentions. You edit them in **Design** and check them in **Preview**; **Markup** shows the same bands as text for the day you need it.
 
+The designer opens on what prints today. A document nobody has designed shows the standard design, with a line above it that says so. Your first change is added to that design and makes it your own; until then nothing is stored. A language without a design of its own shows the one of the default language in the same way, a proforma the one of the invoice. Where the standard letter prints a document, your first change replaces the letter. **Reset to default** takes your own design away again: the document goes back to the standard, a language to the default language. It asks first when there is something of your own to lose, and Undo brings it back.
+
 | Piece | What it gives you | Choose it when |
 |---|---|---|
 | Presets (**Professional**, **Classic**, **Simple**, **Detailed**, **Formal letter**) | A finished design to start from. The presets differ for invoices, proformas, statements, agreements and reminders; structural documents have one shipped layout | Always: start from **Professional** and change little |
@@ -11176,6 +11213,8 @@ A document is a page made of **bands**. The *header* carries your letterhead and
 | Design exchange | A design written to a file and read back | A person or a tool outside the app edits it |
 
 Two facts keep you from surprises. The letter standard prints a recipient in the window on the right for a French space and on the left for a German one, unless you override it. And a design that fails to render never blocks a document: the built-in layout takes over. The app says so when it was your own design, and the trace on the [Developer](app:/developer) screen gives the reason with its place in the design.
+
+**Who may design.** The owner, and everyone who holds the right **Design the documents** on the page [Roles](app:/roles). The right includes the pictures: whoever holds it adds images to the library and replaces them. **Manage the document library** is a different right: it is about the links of the document library and does not open the designer.
 
 > **Careful** The wording in a design is not legal advice. Appearance and translation alone do not establish legal compliance or satisfy an electronic-invoicing obligation. What an invoice must say is decided under [Your legal identity](help:user.money.legal.identity), and confirmed by your accountant.
 
@@ -11329,6 +11368,8 @@ Someone technical is helping you, and a design must be edited or proved outside 
 **Good to know**
 
 - The design exchange is a feature (**Export and import report designs**), under the report features of [Features](app:/features). Switch it on first.
+- A positioned layout has a file of its own: **Export XML** and **Import XML**. Without a layout of its own, a document gives its standard letter to start from. The file comes back exactly as it was written, with its loops and conditions. A layout that cannot be read is refused, and the app names the place of the fault.
+- A design file and a layout file name their language. When that is not the language on the screen, the app asks once, opens that language and imports the file there. A language the editor does not offer is refused. The design file also carries the strip at the top of page 2.
 - The tool needs the source code of the app; it is for the person who runs your installation, not for daily use.
 
 **See also:** [The report editor](help:user.money.reports.editor) · [The invoice PDF template](help:user.money.reports.invoice-template)

@@ -5329,6 +5329,41 @@ Die Kundenakte eines Kunden hält Notizen zu ihm für einen Zweck fest, und die 
 - Die Aktenverwaltung kann die **Akte für den Kunden exportieren**, zum Beispiel wenn der Kunde darum bittet. Geben Sie den Grund an: Er wird aufbewahrt, und der Kunde kann ihn im Export seiner eigenen Daten lesen. Die Datei (JSON) enthält die Akten, jede Fassung der Notizen, die Einwilligungen und die Zuweisungen. Sie lässt weg und sagt es auch: ob das Unternehmen eine Akte länger aufbewahren muss und wer sie gelesen hat. Jeder Export steht in der Liste, wer gelesen hat.
 - Eine exportierte, gedruckte oder weitergegebene Datei liegt außerhalb von DesKilo: Was hier später geändert oder entfernt wird, ändert diese Kopien nicht.
 
+### Kundenakten aussondern
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Die Seite ist für alle da, die die Kundenakten verwalten, solange die Kundenakten eingeschaltet sind. Die Zeile „Kundenakten, deren Aufbewahrungsrichtlinie abgelaufen ist“ steht auf der Mitgliederseite und auf der Datenschutzseite.
+
+Eine Akte, die das Ende ihrer Aufbewahrungsrichtlinie erreicht hat, ist **fällig**. Die Seite führt auf, was heute nach dem Tag des Betriebs fällig ist: um wessen Akte es geht, ihre Art, wann sie angelegt wurde, nach welcher Richtlinie und Fassung sie aufbewahrt wird, was mit ihr geschieht und seit wann sie fällig ist. Was in einer Akte steht, zeigt sie nie. Wurde eine Mitgliedschaft gelöscht, sind auch die Akten über diese Person fällig.
+
+**Was jede Handlung tut**
+
+- **Anonym gemacht:** der Inhalt und die Verbindung zum Kunden werden entfernt. Von einer anonym gemachten Akte bleiben ihre Art, die Richtlinie, nach der sie aufbewahrt wurde, und der Tag, an dem sie angelegt wurde.
+- **Gelöscht:** die Akte wird mit allem, was darin steht, entfernt.
+- **Archiviert:** die Akte bleibt und ist lesbar, wird aber nicht mehr geändert.
+
+Anonym machen und Löschen lassen sich nicht zurücknehmen.
+
+**Schritte**
+
+1. Seite öffnen. Vorab ist nichts gewählt.
+2. Akten ankreuzen oder alle wählen, die gezeigt werden und gehen können.
+3. Auf die Schaltfläche tippen. Die Rückfrage nennt für jede Handlung die Zahl der Akten. Bestätigen.
+4. Lesen, was aus jeder Akte wurde: erledigt, unverändert mit dem Grund, oder fehlgeschlagen. Jede Akte wird in diesem Moment noch einmal geprüft: eine, die sich seither geändert hat, gesperrt oder nicht mehr fällig ist, bleibt, wie sie ist.
+
+Kommt keine Antwort an, sagt die Seite, dass sie das Ergebnis nicht kennt. Noch einmal fragen: es ist dieselbe Aussonderung, und nichts geschieht zweimal.
+
+**Gut zu wissen**
+
+- Nichts wird von selbst ausgesondert. Eine Aussonderung beginnt immer mit einem Menschen auf dieser Seite.
+- Ein späterer Tag zeigt, was bis dahin fällig wird. Diese Ansicht blickt nur voraus; aussondern lässt sich aus ihr nichts.
+- Eine Akte, die eine **Aufbewahrungssperre** bewahrt, wird gezeigt und sagt das. Sie lässt sich nicht wählen und bleibt, solange die Sperre besteht.
+- **Zu prüfen** führt die Akten auf, die keine Richtlinie aussondert, jede mit ihrem Grund: sie nennt keine Richtlinie, ihre Richtlinie ist zurückgezogen, noch nicht in Kraft, wurde seither geändert oder nennt keine Frist.
+- Was nach einer Aussonderung bleibt: die Einwilligungen, die Liste, wer eine Akte geöffnet hat, und der Eintrag, dass ausgesondert wurde.
+- Was nicht erfasst ist: Kopien außerhalb von DesKilo, etwa exportierte Dateien und Ausdrucke, und Sicherungen, bis sie ablaufen.
+- Der Betrieb legt seine Fristen fest und steht für sie ein. DesKilo schlägt keine vor.
+
 ### Teilnehmerliste
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -11166,6 +11201,8 @@ Sie möchten einen Brief, der nach Ihnen aussieht, ohne eine Auszeichnungssprach
 
 Ein Dokument ist eine Seite aus mehreren Streifen, in der App **Bänder** genannt. Der *Kopf* trägt Ihren Briefkopf und den Empfänger. Der *Rumpf* trägt die Zeilen. Der *Fortsetzungsstreifen* beginnt auf Seite zwei, und der *Fuß* wiederholt sich auf jeder Seite mit Ihren Zahlungsbedingungen und rechtlichen Angaben. Sie bearbeiten sie unter **Entwurf** und prüfen sie in der **Vorschau**; **Markup** zeigt dieselben Bänder als Text für den Tag, an dem Sie das brauchen.
 
+Der Designer öffnet mit dem, was heute gedruckt wird. Ein Dokument, das niemand gestaltet hat, zeigt die Standardgestaltung, und eine Zeile darüber sagt es. Ihre erste Änderung kommt zu dieser Gestaltung hinzu und macht sie zu Ihrer eigenen; bis dahin wird nichts gespeichert. Eine Sprache ohne eigene Gestaltung zeigt ebenso die der Standardsprache, eine Proforma die der Rechnung. Wo der Standardbrief ein Dokument druckt, ersetzt Ihre erste Änderung den Brief. **Auf Standard zurücksetzen** nimmt Ihre eigene Gestaltung wieder weg: Das Dokument kehrt zum Standard zurück, eine Sprache zur Standardsprache. Gefragt wird nur, wenn Sie etwas Eigenes verlieren würden, und Rückgängig holt es zurück.
+
 | Baustein | Was er Ihnen bringt | Wählen Sie ihn, wenn |
 |---|---|---|
 | Vorlagen (**Professionell**, **Klassisch**, **Einfach**, **Ausführlich**, **Formeller Brief**) | Ein fertiges Layout als Ausgangspunkt. Die Vorlagen unterscheiden sich für Rechnungen, Proforma-Rechnungen, Kontoauszüge, Vereinbarungen und Mahnungen; Dokumente mit fester Struktur haben ein einziges mitgeliefertes Layout | Immer: Beginnen Sie mit **Professionell** und ändern Sie wenig |
@@ -11176,6 +11213,8 @@ Ein Dokument ist eine Seite aus mehreren Streifen, in der App **Bänder** genann
 | Layout-Austausch | Ein Layout wird in eine Datei geschrieben und wieder eingelesen | Eine Person oder ein Werkzeug außerhalb der App bearbeitet es |
 
 Zwei Tatsachen bewahren Sie vor Überraschungen. Der Briefstandard druckt den Empfänger im Fenster rechts für einen französischen Space und links für einen deutschen, sofern Sie das nicht ändern. Und ein Layout, das sich nicht darstellen lässt, blockiert nie ein Dokument: Dann übernimmt das eingebaute Layout. War es Ihr eigenes Layout, sagt die App es Ihnen; den Grund und die Stelle im Layout nennt das Protokoll auf dem Bildschirm [Entwickler](app:/developer).
+
+**Wer gestalten darf.** Der Inhaber und alle, die auf der Seite [Rollen](app:/roles) das Recht **Dokumente gestalten** haben. Die Bilder gehören dazu: Wer das Recht hat, fügt der Bildbibliothek Bilder hinzu und ersetzt sie. **Dokumentbibliothek verwalten** ist ein anderes Recht: Es betrifft die Links der Dokumentbibliothek und öffnet den Berichtseditor nicht.
 
 > **Achtung** Die Formulierungen in einem Layout sind keine Rechtsberatung. Aussehen und Übersetzung allein stellen weder rechtliche Konformität her noch erfüllen sie eine Pflicht zur elektronischen Rechnung. Was eine Rechnung enthalten muss, legen Sie unter [Ihre rechtliche Identität](help:user.money.legal.identity) fest; Ihr Steuerberater bestätigt es.
 
@@ -11329,6 +11368,8 @@ Jemand Technisches hilft Ihnen, und ein Layout muss außerhalb der App bearbeite
 **Gut zu wissen**
 
 - Der Layout-Austausch ist eine Funktion (**Berichtsvorlagen exportieren und importieren**) unter den Berichtsfunktionen in [Funktionen](app:/features). Schalten Sie sie zuerst ein.
+- Ein positioniertes Layout hat eine eigene Datei: **XML exportieren** und **XML importieren**. Ohne eigenes Layout gibt ein Dokument seinen Standardbrief als Ausgangspunkt aus. Die Datei kommt genau so zurück, wie sie geschrieben wurde, mit ihren Schleifen und Bedingungen. Ein Layout, das nicht lesbar ist, wird abgelehnt, und die App nennt die Stelle des Fehlers.
+- Eine Vorlagendatei und eine Layoutdatei nennen ihre Sprache. Ist es nicht die Sprache auf dem Bildschirm, fragt die App einmal, öffnet diese Sprache und importiert die Datei dort. Eine Sprache, die der Editor nicht anbietet, wird abgelehnt. Die Vorlagendatei enthält auch den Streifen oben auf Seite 2.
 - Das Werkzeug braucht den Quellcode der App; es ist für die Person gedacht, die Ihre Installation betreibt, nicht für den täglichen Gebrauch.
 
 **Siehe auch:** [Der Berichtseditor](help:user.money.reports.editor) · [Die PDF-Vorlage der Rechnung](help:user.money.reports.invoice-template)

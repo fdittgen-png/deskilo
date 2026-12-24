@@ -26608,10 +26608,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Introduzione (sopra il blocco del destinatario)';
 
   @override
-  String get invoiceTemplateNoPreview =>
-      'Emetta prima una fattura — l\'anteprima usa la più recente.';
-
-  @override
   String get invoiceTemplatePresets => 'Modelli';
 
   @override
@@ -41720,6 +41716,359 @@ class AppLocalizationsIt extends AppLocalizations {
   String get recapEmpty => 'Nessuna inversione contabile in questo periodo.';
 
   @override
+  String recordDisposalAhead(String day) {
+    return 'Questo è solo uno sguardo al $day. Da qui non si può eliminare nulla.';
+  }
+
+  @override
+  String get recordDisposalAskAgain => 'Chiedi di nuovo';
+
+  @override
+  String recordDisposalChooseAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Scegli tutte le $count schede che possono andare',
+      one: 'Scegli la scheda che può andare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalConfirmAnonymise(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count schede vengono rese anonime.',
+      one: '$count scheda viene resa anonima.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalConfirmArchive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count schede vengono archiviate.',
+      one: '$count scheda viene archiviata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalConfirmErase(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count schede vengono cancellate.',
+      one: '$count scheda viene cancellata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalConfirmFinal =>
+      'Rendere anonimo e cancellare non si possono annullare.';
+
+  @override
+  String get recordDisposalConfirmLeaves =>
+      'Di una scheda resa anonima restano il tipo, la politica sotto cui era conservata e il giorno in cui la scheda è stata creata.';
+
+  @override
+  String get recordDisposalConfirmStays =>
+      'Restano: i consensi, l’elenco di chi ha letto le schede e il fatto che questo è stato fatto.';
+
+  @override
+  String recordDisposalConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Eliminare $count schede clienti?',
+      one: 'Eliminare $count scheda cliente?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalDay => 'Scadute il';
+
+  @override
+  String get recordDisposalDayHelper =>
+      'Oggi, o un giorno successivo per guardare avanti.';
+
+  @override
+  String get recordDisposalDayRefused =>
+      'Quel giorno è passato. Scelga oggi o un giorno successivo.';
+
+  @override
+  String get recordDisposalDoneAnonymise => 'Resa anonima';
+
+  @override
+  String get recordDisposalDoneArchive => 'Archiviata';
+
+  @override
+  String get recordDisposalDoneErase => 'Cancellata';
+
+  @override
+  String get recordDisposalDoneOther =>
+      'Fatta, in un modo che questa versione dell’app non conosce';
+
+  @override
+  String recordDisposalDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Scadute: $count schede',
+      one: 'Scaduta: $count scheda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalDueFrom(String day) {
+    return 'In scadenza dal $day';
+  }
+
+  @override
+  String get recordDisposalDueNone =>
+      'Nessuna scheda cliente è scaduta in questo giorno.';
+
+  @override
+  String recordDisposalDueSince(String day) {
+    return 'Scaduta dal $day';
+  }
+
+  @override
+  String get recordDisposalErasedMember =>
+      'Scaduta perché il cliente ha cancellato la sua iscrizione';
+
+  @override
+  String get recordDisposalFailed =>
+      'Non riuscita: la scheda è rimasta com’era';
+
+  @override
+  String get recordDisposalHeld => 'Un blocco conserva questa scheda';
+
+  @override
+  String get recordDisposalIntro =>
+      'Qui vede quali schede clienti sono arrivate al termine della loro politica di conservazione. Nulla avviene da solo: Lei sceglie e conferma.';
+
+  @override
+  String recordDisposalKindOrdinary(String day) {
+    return 'Scheda ordinaria, creata il $day';
+  }
+
+  @override
+  String recordDisposalKindOther(String day) {
+    return 'Scheda creata il $day';
+  }
+
+  @override
+  String recordDisposalKindSensitive(String day) {
+    return 'Scheda sensibile, creata il $day';
+  }
+
+  @override
+  String get recordDisposalLeftChanged =>
+      'Lasciata com’è: è stata modificata nel frattempo';
+
+  @override
+  String get recordDisposalLeftGone =>
+      'Nulla di fatto: la scheda non c’era più';
+
+  @override
+  String get recordDisposalLeftHeld => 'Lasciata com’è: un blocco la conserva';
+
+  @override
+  String get recordDisposalLeftNotDue => 'Lasciata com’è: non è scaduta';
+
+  @override
+  String get recordDisposalLeftOther =>
+      'Lasciata com’è, per un motivo che questa versione dell’app non conosce';
+
+  @override
+  String get recordDisposalLeftReview => 'Lasciata com’è: ora è da rivedere';
+
+  @override
+  String get recordDisposalLink =>
+      'Schede arrivate al termine della loro politica';
+
+  @override
+  String get recordDisposalNoName => 'Cliente senza nome';
+
+  @override
+  String get recordDisposalNoPeriod =>
+      'La sua politica non indica nessun periodo.';
+
+  @override
+  String get recordDisposalNoPolicy => 'Non è sotto nessuna politica.';
+
+  @override
+  String get recordDisposalNotCovered =>
+      'Le copie fuori da DesKilo e i backup non sono compresi.';
+
+  @override
+  String get recordDisposalNotDone =>
+      'Non è stato eliminato nulla. Riguardi l’elenco e riprovi.';
+
+  @override
+  String get recordDisposalNotDoneClosed =>
+      'Questa pagina Le è chiusa. Non è stato eliminato nulla.';
+
+  @override
+  String get recordDisposalOpen =>
+      'La risposta non è arrivata. Non si sa ancora se le schede sono state eliminate. Chieda di nuovo: nulla viene fatto due volte.';
+
+  @override
+  String get recordDisposalOpenClosed =>
+      'Questa pagina ora Le è chiusa. Non è stato risposto se le schede sono state eliminate.';
+
+  @override
+  String get recordDisposalOpenRow => 'Non ancora noto';
+
+  @override
+  String recordDisposalOutcome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Che cosa è stato delle $count schede',
+      one: 'Che cosa è stato della scheda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalPolicy(String name, int version) {
+    return 'Politica: $name, versione $version';
+  }
+
+  @override
+  String get recordDisposalPolicyChanged =>
+      'La sua politica ha una versione più recente di quella indicata nella scheda.';
+
+  @override
+  String get recordDisposalPolicyNotInForce =>
+      'La sua politica non è ancora in vigore in questo giorno.';
+
+  @override
+  String get recordDisposalPolicyRetired => 'La sua politica è ritirata.';
+
+  @override
+  String recordDisposalReview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Da rivedere: $count schede',
+      one: 'Da rivedere: $count scheda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalReviewIntro =>
+      'Nessuna politica elimina queste schede così come sono. Restano come sono.';
+
+  @override
+  String get recordDisposalReviewNone =>
+      'Nessuna scheda cliente è da rivedere.';
+
+  @override
+  String get recordDisposalReviewOther =>
+      'Qualcuno deve guardarla. Questa versione dell’app non conosce il motivo.';
+
+  @override
+  String recordDisposalRun(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Elimina $count schede',
+      one: 'Elimina $count scheda',
+      zero: 'Scelga prima le schede',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalRunning => 'Le schede scelte vengono eliminate…';
+
+  @override
+  String get recordDisposalSeeDue => 'Vedi che cosa è scaduto ora';
+
+  @override
+  String recordDisposalShown(int shown, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      shown,
+      locale: localeName,
+      other: '$shown mostrate',
+      one: '$shown mostrata',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total',
+      one: '$total',
+    );
+    return '$_temp0 su $_temp1.';
+  }
+
+  @override
+  String get recordDisposalTitle => 'Eliminare schede clienti';
+
+  @override
+  String get recordDisposalToday => 'Torna a oggi';
+
+  @override
+  String recordDisposalTotalUntold(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count schede non sono nella risposta.',
+      one: '$count scheda non è nella risposta.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalTotals(int done, int left, int failed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done schede',
+      one: '$done scheda',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left schede',
+      one: '$left scheda',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      failed,
+      locale: localeName,
+      other: '$failed schede',
+      one: '$failed scheda',
+    );
+    return 'Fatte: $_temp0. Lasciate come sono: $_temp1. Non riuscite: $_temp2.';
+  }
+
+  @override
+  String get recordDisposalUntold => 'La risposta non nomina questa scheda';
+
+  @override
+  String get recordDisposalWillAnonymise => 'Sarà resa anonima';
+
+  @override
+  String get recordDisposalWillArchive => 'Sarà archiviata';
+
+  @override
+  String get recordDisposalWillErase => 'Sarà cancellata';
+
+  @override
+  String get recordDisposalWillOther =>
+      'Questa versione dell’app non sa dire che cosa verrebbe fatto. Qui non si può scegliere.';
+
+  @override
   String get recordedPaymentsColMatched => 'Abbinato il';
 
   @override
@@ -44024,6 +44373,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo file non è un modello di report DesKilo.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'Questo documento viene sempre stampato a partire dalle sue bande. Un layout non può essere usato.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'Questo modello riguarda un report che questo spazio non ha.';
 
@@ -44039,6 +44392,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportDesignExport => 'Esporta questo modello';
 
   @override
+  String reportDesignFileLanguageBody(String language) {
+    return 'Questo file è il modello per la lingua «$language». Vuole importarlo in quella lingua?';
+  }
+
+  @override
+  String get reportDesignFileLanguageReplaces =>
+      'Il modello presente lì viene sostituito. Annulla lo riporta.';
+
+  @override
   String get reportDesignFileTypeLabel => 'JSON';
 
   @override
@@ -44047,6 +44409,30 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get reportDesignImported =>
       'Modello importato. Salvi per conservarlo.';
+
+  @override
+  String get reportDesignNoticeEmptied =>
+      'Tutte le bande sono vuote. Il documento viene stampato come se non avesse un modello proprio.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'La proforma stampa il modello della fattura. La Sua prima modifica le dà un modello proprio.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'Questa lingua stampa il modello della lingua predefinita. La Sua prima modifica crea un modello per questa lingua.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'Il layout di questo documento lo stampa. Queste bande standard vengono stampate solo se il layout non è utilizzabile.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'La lettera standard stampa questo documento. La Sua prima modifica la sostituisce con il Suo modello.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'Questo è il modello standard. La Sua prima modifica lo rende Suo.';
 
   @override
   String get reportDesignerDesign => 'Progetto';
@@ -44682,6 +45068,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'indirizzo dello spazio, o quello della sede del documento';
 
   @override
+  String get reportFileLanguageConfirm => 'Importa in quella lingua';
+
+  @override
+  String reportFileLanguageNotOffered(String language) {
+    return 'Questo file è per la lingua «$language». L’editor dei report non offre questa lingua.';
+  }
+
+  @override
+  String get reportFileLanguageTitle => 'Importare in un’altra lingua?';
+
+  @override
   String get reportGuideInsertField => 'Inserisci un campo…';
 
   @override
@@ -44748,6 +45145,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportImageUpload => 'Carica immagine';
 
   @override
+  String reportImageUploadForbidden(String right) {
+    return 'L\'immagine non è stata salvata. Serve il permesso «$right»; un proprietario dello spazio può concederlo in Gestione dei ruoli.';
+  }
+
+  @override
   String reportImagesBringFailed(String names) {
     return 'Queste immagini non sono state modificate e restano salvate come prima: $names';
   }
@@ -44790,7 +45192,66 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportLayoutBands => 'Bande';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'Il layout non è leggibile: in «$place» un attributo è sconosciuto, manca o ha un valore errato.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'Il layout non è leggibile: «$place» può comparire una sola volta.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'Il layout non è leggibile: «$place» non è un elemento di un layout.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'Il layout non è leggibile: il segnaposto o la condizione «$place» non è corretto.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'Il layout non è leggibile: questo testo sta fuori da ogni elemento e non verrebbe stampato: «$place».';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'Il layout non è leggibile: il suo XML non è corretto vicino a «$place».';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'Il file non contiene un layout. Inizia con «$place».';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'Il layout non si può stampare: «$place» è più alto di una pagina.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'Il layout non è leggibile: «$place» non è una lunghezza. Usi mm, cm, px, pt o %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'Il layout non è leggibile: la versione «$place» non è conosciuta qui. Aggiorni DesKilo e lo importi di nuovo.';
+  }
+
+  @override
   String get reportLayoutExport => 'Esporta XML';
+
+  @override
+  String reportLayoutFileLanguageBody(String language) {
+    return 'Questo file è il layout per la lingua «$language». Vuole importarlo in quella lingua?';
+  }
+
+  @override
+  String get reportLayoutFileLanguageReplaces =>
+      'Il layout presente lì viene sostituito. Annulla lo riporta.';
 
   @override
   String get reportLayoutFileTypeLabel => 'XML';
@@ -44802,10 +45263,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportLayoutImported => 'Layout importato. Salvi per conservarlo.';
 
   @override
-  String get reportLayoutPreview => 'Anteprima pagina';
+  String get reportLayoutInherited =>
+      'Questa lingua non ha un layout proprio: viene stampato il layout della lingua predefinita.';
 
   @override
   String get reportLayoutRemove => 'Rimuovi il layout (bande)';
+
+  @override
+  String get reportLayoutRemoveBody =>
+      'Questo documento viene poi stampato senza questo layout. Annulla lo riporta.';
+
+  @override
+  String get reportLayoutRemoveConfirm => 'Rimuovi';
+
+  @override
+  String get reportLayoutRemoveTitle => 'Rimuovere il layout?';
+
+  @override
+  String get reportLayoutReplaceBody =>
+      'Il layout di questo documento viene sostituito. Annulla lo riporta.';
 
   @override
   String get reportLayoutSubtitle =>

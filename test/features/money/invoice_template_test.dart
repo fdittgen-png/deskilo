@@ -18,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/demo_money.dart';
 import '../../helpers/navigation.dart' show tapInvoicingTool;
 import '../../helpers/screens/invoices.dart' show openInvoice, openInvoicePageMore, pumpInvoices, seededMoney;
+import '../../helpers/screens/report_designer.dart' show pickPreset;
 
 const _data = <String, Object?>{
   'number': 'INV-1',
@@ -234,10 +235,10 @@ void main() {
     await pumpInvoices(tester, money: DemoMoney());
 
     await tapInvoicingTool(tester, 'invoice-template-button');
-    await tester.tap(find.byKey(const ValueKey('invoice-template-reset')));
-    await tester.pump();
+    await pickPreset(tester, 'simple');
     await tester.ensureVisible(
         find.byKey(const ValueKey('invoice-template-quick-preview')));
+    await tester.pump();
     await tester.tap(
         find.byKey(const ValueKey('invoice-template-quick-preview')));
     await tester.pumpAndSettle();
@@ -375,8 +376,7 @@ void main() {
     await tester
         .tap(find.byKey(const ValueKey('invoice-template-doc-statement')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('invoice-template-reset')));
-    await tester.pump();
+    await pickPreset(tester, 'simple');
     await tester.ensureVisible(
         find.byKey(const ValueKey('invoice-template-save')));
     await tester.tap(find.byKey(const ValueKey('invoice-template-save')));

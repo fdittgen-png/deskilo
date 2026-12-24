@@ -5329,6 +5329,41 @@ Le dossier client d’un client garde des notes sur lui pour une finalité, et l
 - L’administrateur des dossiers peut **Exporter le dossier pour le client**, par exemple quand le client le demande. Indiquez le motif : il est conservé, et le client peut le lire dans l’export de ses propres données. Le fichier (JSON) contient les dossiers, chaque version des notes, les consentements et les attributions. Il laisse de côté, en le disant, si l’entreprise doit garder un dossier plus longtemps et qui l’a lu. Chaque export figure dans la liste de qui a lu.
 - Un fichier exporté, imprimé ou transmis se trouve hors de DesKilo : ce qui est modifié ou supprimé ici plus tard ne change pas ces copies.
 
+### Éliminer des dossiers clients
+
+**Public:** Administrateur·rice · Propriétaire
+
+La page s’adresse à la personne qui administre les dossiers clients, tant que ces dossiers sont activés. La ligne « Dossiers clients arrivés au terme de leur politique » se trouve sur la page des membres et sur la page de confidentialité.
+
+Un dossier arrivé au terme de sa politique de conservation est **échu**. La page liste ce qui l’est aujourd’hui, selon le jour de l’établissement : de qui parle le dossier, son type, sa date de création, la politique et la version sous lesquelles il est conservé, ce qui en sera fait et depuis quand il est échu. Elle ne montre jamais le contenu d’un dossier. Quand une adhésion a été effacée, les dossiers sur cette personne sont échus eux aussi.
+
+**Ce que fait chaque action**
+
+- **Rendu anonyme :** le contenu et le lien avec le client sont retirés. D’un dossier rendu anonyme, il reste son type, la politique sous laquelle il était conservé et le jour où il a été créé.
+- **Effacé :** le dossier est retiré avec tout ce qu’il contient.
+- **Archivé :** le dossier reste lisible et ne change plus.
+
+Rendre anonyme et effacer sont irréversibles.
+
+**Étapes**
+
+1. Ouvrir la page. Rien n’est choisi d’avance.
+2. Cocher les dossiers, ou choisir tous ceux qui sont affichés et peuvent partir.
+3. Appuyer sur le bouton. La question indique pour chaque action le nombre de dossiers. Confirmer.
+4. Lire ce qu’est devenu chaque dossier : fait, laissé tel quel avec la raison, ou échoué. Chaque dossier est examiné de nouveau à ce moment : celui qui a changé depuis, qui fait l’objet d’une conservation imposée ou qui n’est plus échu reste tel quel.
+
+Si la réponse n’arrive pas, la page dit qu’elle ne connaît pas le résultat. Demander de nouveau : c’est la même élimination et rien n’est fait deux fois.
+
+**Bon à savoir**
+
+- Rien n’est éliminé tout seul. Une élimination commence toujours par une personne sur cette page.
+- Un jour ultérieur montre ce qui sera échu d’ici là. Cette vue regarde seulement en avant ; rien ne peut y être éliminé.
+- Un dossier sous **conservation imposée** est affiché et le dit. Il ne peut pas être choisi et reste aussi longtemps qu’elle dure.
+- **À revoir** liste les dossiers qu’aucune politique n’élimine, chacun avec sa raison : il ne nomme aucune politique, sa politique est retirée, pas encore en vigueur, a changé depuis, ou ne fixe aucune durée.
+- Ce qui reste après une élimination : les consentements, la liste des personnes qui ont ouvert un dossier et la mention que l’élimination a eu lieu.
+- Ce qui n’est pas couvert : les copies hors de DesKilo, comme les fichiers exportés et les impressions, et les sauvegardes jusqu’à leur expiration.
+- L’établissement fixe ses durées et en répond. DesKilo n’en propose aucune.
+
 ### Liste d'appel
 
 **Public:** Administrateur·rice · Propriétaire
@@ -11166,6 +11201,8 @@ Vous voulez un courrier qui vous ressemble sans apprendre un langage de balisage
 
 Un document est une page faite de **bandes**. L'*en-tête* porte votre papier à en-tête et le destinataire. Le *corps* porte les lignes. Le bandeau de *suite* commence à la page deux, et le *pied de page* se répète sur chaque page avec vos conditions de paiement et vos mentions légales. Vous les modifiez dans **Conception** et les vérifiez dans **Aperçu** ; **Balisage** montre les mêmes bandes sous forme de texte, pour le jour où vous en avez besoin.
 
+L'éditeur s'ouvre sur ce qui s'imprime aujourd'hui. Un document que personne n'a conçu montre le modèle standard, avec une ligne au-dessus qui le dit. Votre première modification s'ajoute à ce modèle et en fait le vôtre ; d'ici là, rien n'est enregistré. Une langue sans modèle propre montre de la même façon celui de la langue par défaut, une proforma celui de la facture. Quand la lettre standard imprime un document, votre première modification remplace la lettre. **Réinitialiser au modèle par défaut** retire votre propre modèle : le document revient au standard, une langue revient à la langue par défaut. La question est posée seulement si vous avez un modèle propre à perdre, et Annuler le ramène.
+
 | Élément | Ce qu'il vous apporte | À choisir quand |
 |---|---|---|
 | Modèles prêts à l'emploi (**Professionnel**, **Classique**, **Simple**, **Détaillé**, **Lettre formelle**) | Une conception terminée pour démarrer. Les modèles diffèrent pour les factures, proformas, relevés, accords et relances ; les documents structurels ont une seule mise en page fournie | Toujours : partez de **Professionnel** et changez peu de choses |
@@ -11176,6 +11213,8 @@ Un document est une page faite de **bandes**. L'*en-tête* porte votre papier à
 | Échange de conceptions | Une conception écrite dans un fichier puis relue | Une personne ou un outil extérieur à l'app la modifie |
 
 Deux faits vous évitent les surprises. La norme de courrier imprime le destinataire dans la fenêtre à droite pour un espace français et à gauche pour un espace allemand, sauf si vous la modifiez. Et une conception qui ne s'affiche pas ne bloque jamais un document : la mise en page intégrée prend le relais. Si c'était votre propre mise en page, l'application vous le dit ; le journal de l'écran [Développeur](app:/developer) donne la raison et l'endroit dans la mise en page.
+
+**Qui peut concevoir.** Le propriétaire, et toute personne qui a le droit **Concevoir les documents** sur la page [Rôles](app:/roles). Ce droit comprend les images : qui l'a ajoute des images à la bibliothèque et les remplace. **Gérer la bibliothèque de documents** est un autre droit : il concerne les liens de la bibliothèque de documents et n'ouvre pas l'éditeur de rapports.
 
 > **Attention** Les termes d'une conception ne sont pas un conseil juridique. L'apparence et la traduction ne suffisent pas à établir la conformité légale ni à satisfaire une obligation de facturation électronique. Ce qu'une facture doit mentionner se décide sous [Votre identité légale](help:user.money.legal.identity), et se confirme avec votre expert-comptable.
 
@@ -11329,6 +11368,8 @@ Une personne technique vous aide, et une conception doit être modifiée ou épr
 **Bon à savoir**
 
 - L'échange de conceptions est une fonction (**Exporter et importer les maquettes**), parmi les fonctions de rapports de [Fonctionnalités](app:/features). Activez-la d'abord.
+- Une maquette positionnée a son propre fichier : **Exporter le XML** et **Importer un XML**. Sans maquette propre, un document donne sa lettre standard comme point de départ. Le fichier revient exactement comme il a été écrit, avec ses boucles et ses conditions. Une maquette illisible est refusée, et l'app nomme l'endroit de l'erreur.
+- Un fichier de maquette, en JSON comme en XML, nomme sa langue. Quand ce n'est pas la langue à l'écran, l'application pose une seule question, ouvre cette langue et y importe le fichier. Une langue que l'éditeur ne propose pas est refusée. Le fichier JSON contient aussi le bandeau en haut de la page 2.
 - L'outil a besoin du code source de l'app ; il est destiné à la personne qui fait tourner votre installation, pas à un usage quotidien.
 
 **Voir aussi:** [L'éditeur de rapports](help:user.money.reports.editor) · [Le modèle PDF de facture](help:user.money.reports.invoice-template)

@@ -28,7 +28,6 @@ import '../invoice_actions.dart' show requireWorkspaceTaxReference;
 import '../invoice_documents.dart';
 import '../report_actions.dart';
 import '../report_facts_of.dart';
-import '../report_layout_actions.dart';
 import '../report_strings_l10n.dart';
 import '../usage_report_data.dart';
 import '../widgets/bill_view.dart';
@@ -95,29 +94,20 @@ class MoneyMemberDocuments {
         (id: me.id, name: names[me.id] ?? '', pct: me.subscriptionPct),
         agreement: agreement,
         payments: payments);
-    final report = renderLetterDoc(_context, _ref,
-        docId: docId, data: data, language: language);
     final title = switch (document) {
       ReportDocument.agreement => docL10n.reportDocAgreement,
       ReportDocument.usage => docL10n.reportDocUsage,
       _ => docL10n.reportDocPayments,
     };
+    final letter = prepareLetter(_context, _ref,
+        letter: PrintedLetter(kind: docId, title: title), data: data, language: language);
     // #514 — the shared triad: quick view / save / share.
     await runReportActions(
       _context,
       _ref,
       keyPrefix: 'member-doc',
       logMessage: 'member report pdf failed',
-      render: () => report,
-      buildPdf: () async {
-        final pdf = await letterDocPdf(_context, _ref,
-            report: report,
-            letter: PrintedLetter(kind: docId, title: title),
-            layoutXml:
-                letterLayoutXml(_ref, docId: docId, language: language, l10n: docL10n),
-            data: data);
-        return (bytes: pdf.bytes, fileName: pdf.fileName);
-      },
+      document: SheetDocument.letter(_ref, letter),
     );
   }
 
@@ -202,21 +192,14 @@ class MoneyMemberDocuments {
     );
     final docId = ReportDocument.statement.id;
     final language = l10n.localeName;
-    final report = renderLetterDoc(context, _ref, docId: docId, data: data, language: language);
+    final letter = prepareLetter(context, _ref,
+        letter: PrintedLetter(kind: docId, title: l10n.billPdfTitle), data: data, language: language);
     await runReportActions(
       context,
       _ref,
       keyPrefix: 'bill-export',
       logMessage: 'bill PDF export failed',
-      render: () => report,
-      buildPdf: () async {
-        final pdf = await letterDocPdf(_context, _ref,
-            report: report,
-            letter: PrintedLetter(kind: docId, title: l10n.billPdfTitle),
-            layoutXml: letterLayoutXml(_ref, docId: docId, language: language, l10n: l10n),
-            data: data);
-        return (bytes: pdf.bytes, fileName: 'deskilo-bill-${statement.period}.pdf');
-      },
+      document: SheetDocument.letter(_ref, letter, fileName: 'deskilo-bill-${statement.period}.pdf'),
     );
   }
 }

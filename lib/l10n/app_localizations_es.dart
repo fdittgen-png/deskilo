@@ -26565,10 +26565,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Introducción (sobre el bloque del destinatario)';
 
   @override
-  String get invoiceTemplateNoPreview =>
-      'Emita primero una factura — la vista previa usa la más reciente.';
-
-  @override
   String get invoiceTemplatePresets => 'Plantillas';
 
   @override
@@ -41646,6 +41642,358 @@ class AppLocalizationsEs extends AppLocalizations {
       'No hubo inversión del sujeto pasivo en este periodo.';
 
   @override
+  String recordDisposalAhead(String day) {
+    return 'Esto solo mira adelante, al $day. Desde aquí no se puede eliminar nada.';
+  }
+
+  @override
+  String get recordDisposalAskAgain => 'Preguntar de nuevo';
+
+  @override
+  String recordDisposalChooseAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Elegir los $count expedientes que pueden irse',
+      one: 'Elegir el expediente que puede irse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalConfirmAnonymise(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expedientes se hacen anónimos.',
+      one: '$count expediente se hace anónimo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalConfirmArchive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expedientes se archivan.',
+      one: '$count expediente se archiva.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalConfirmErase(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expedientes se borran.',
+      one: '$count expediente se borra.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalConfirmFinal =>
+      'Hacer anónimo y borrar no se pueden deshacer.';
+
+  @override
+  String get recordDisposalConfirmLeaves =>
+      'De un expediente hecho anónimo quedan su tipo, la política bajo la que se conservaba y el día en que se creó el expediente.';
+
+  @override
+  String get recordDisposalConfirmStays =>
+      'Se quedan: los consentimientos, la lista de quién leyó los expedientes y que esto se hizo.';
+
+  @override
+  String recordDisposalConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '¿Eliminar $count expedientes?',
+      one: '¿Eliminar $count expediente?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalDay => 'Vencidos el';
+
+  @override
+  String get recordDisposalDayHelper =>
+      'Hoy, o un día posterior para mirar adelante.';
+
+  @override
+  String get recordDisposalDayRefused =>
+      'Ese día ya ha pasado. Elija hoy o un día posterior.';
+
+  @override
+  String get recordDisposalDoneAnonymise => 'Hecho anónimo';
+
+  @override
+  String get recordDisposalDoneArchive => 'Archivado';
+
+  @override
+  String get recordDisposalDoneErase => 'Borrado';
+
+  @override
+  String get recordDisposalDoneOther =>
+      'Hecho, de una forma que esta versión de la aplicación no conoce';
+
+  @override
+  String recordDisposalDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vencidos: $count expedientes',
+      one: 'Vencido: $count expediente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalDueFrom(String day) {
+    return 'Vence el $day';
+  }
+
+  @override
+  String get recordDisposalDueNone => 'Ningún expediente vence ese día.';
+
+  @override
+  String recordDisposalDueSince(String day) {
+    return 'Vencido desde el $day';
+  }
+
+  @override
+  String get recordDisposalErasedMember =>
+      'Vencido porque el cliente borró su membresía';
+
+  @override
+  String get recordDisposalFailed => 'Falló: el expediente sigue como estaba';
+
+  @override
+  String get recordDisposalHeld => 'Una retención conserva este expediente';
+
+  @override
+  String get recordDisposalIntro =>
+      'Aquí ve qué expedientes de clientes han llegado al final de su política de conservación. Nada ocurre por sí solo: usted elige y confirma.';
+
+  @override
+  String recordDisposalKindOrdinary(String day) {
+    return 'Expediente ordinario, creado el $day';
+  }
+
+  @override
+  String recordDisposalKindOther(String day) {
+    return 'Expediente creado el $day';
+  }
+
+  @override
+  String recordDisposalKindSensitive(String day) {
+    return 'Expediente sensible, creado el $day';
+  }
+
+  @override
+  String get recordDisposalLeftChanged =>
+      'Dejado como está: se cambió desde que lo miró';
+
+  @override
+  String get recordDisposalLeftGone =>
+      'No se hizo nada: el expediente ya no estaba';
+
+  @override
+  String get recordDisposalLeftHeld =>
+      'Dejado como está: una retención lo conserva';
+
+  @override
+  String get recordDisposalLeftNotDue => 'Dejado como está: no ha vencido';
+
+  @override
+  String get recordDisposalLeftOther =>
+      'Dejado como está, por un motivo que esta versión de la aplicación no conoce';
+
+  @override
+  String get recordDisposalLeftReview =>
+      'Dejado como está: ahora está por revisar';
+
+  @override
+  String get recordDisposalLink =>
+      'Expedientes que han llegado al final de su política';
+
+  @override
+  String get recordDisposalNoName => 'Cliente sin nombre';
+
+  @override
+  String get recordDisposalNoPeriod => 'Su política no indica ningún plazo.';
+
+  @override
+  String get recordDisposalNoPolicy => 'No está bajo ninguna política.';
+
+  @override
+  String get recordDisposalNotCovered =>
+      'Las copias fuera de DesKilo y las copias de seguridad no están incluidas.';
+
+  @override
+  String get recordDisposalNotDone =>
+      'No se eliminó nada. Mire de nuevo la lista e inténtelo otra vez.';
+
+  @override
+  String get recordDisposalNotDoneClosed =>
+      'Esta página está cerrada para usted. No se eliminó nada.';
+
+  @override
+  String get recordDisposalOpen =>
+      'La respuesta no llegó. Aún no se sabe si los expedientes se eliminaron. Pregunte de nuevo: nada se hace dos veces.';
+
+  @override
+  String get recordDisposalOpenClosed =>
+      'Esta página ahora está cerrada para usted. No se respondió si los expedientes se eliminaron.';
+
+  @override
+  String get recordDisposalOpenRow => 'Aún no se sabe';
+
+  @override
+  String recordDisposalOutcome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Qué pasó con los $count expedientes',
+      one: 'Qué pasó con el expediente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalPolicy(String name, int version) {
+    return 'Política: $name, versión $version';
+  }
+
+  @override
+  String get recordDisposalPolicyChanged =>
+      'Su política tiene una versión más nueva que la que indica el expediente.';
+
+  @override
+  String get recordDisposalPolicyNotInForce =>
+      'Su política aún no está en vigor ese día.';
+
+  @override
+  String get recordDisposalPolicyRetired => 'Su política está retirada.';
+
+  @override
+  String recordDisposalReview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Por revisar: $count expedientes',
+      one: 'Por revisar: $count expediente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalReviewIntro =>
+      'Ninguna política elimina estos expedientes tal como están. Se quedan como están.';
+
+  @override
+  String get recordDisposalReviewNone => 'No hay expedientes por revisar.';
+
+  @override
+  String get recordDisposalReviewOther =>
+      'Alguien tiene que verlo. Esta versión de la aplicación no conoce el motivo.';
+
+  @override
+  String recordDisposalRun(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Eliminar $count expedientes',
+      one: 'Eliminar $count expediente',
+      zero: 'Elija primero expedientes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalRunning =>
+      'Se están eliminando los expedientes elegidos…';
+
+  @override
+  String get recordDisposalSeeDue => 'Ver lo que vence ahora';
+
+  @override
+  String recordDisposalShown(int shown, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      shown,
+      locale: localeName,
+      other: 'Se muestran $shown',
+      one: 'Se muestra $shown',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total',
+      one: '$total',
+    );
+    return '$_temp0 de $_temp1.';
+  }
+
+  @override
+  String get recordDisposalTitle => 'Eliminar expedientes de clientes';
+
+  @override
+  String get recordDisposalToday => 'Volver a hoy';
+
+  @override
+  String recordDisposalTotalUntold(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expedientes no están en la respuesta.',
+      one: '$count expediente no está en la respuesta.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalTotals(int done, int left, int failed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done expedientes',
+      one: '$done expediente',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left expedientes',
+      one: '$left expediente',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      failed,
+      locale: localeName,
+      other: '$failed expedientes',
+      one: '$failed expediente',
+    );
+    return 'Hechos: $_temp0. Dejados como están: $_temp1. Fallidos: $_temp2.';
+  }
+
+  @override
+  String get recordDisposalUntold => 'La respuesta no menciona este expediente';
+
+  @override
+  String get recordDisposalWillAnonymise => 'Se hará anónimo';
+
+  @override
+  String get recordDisposalWillArchive => 'Se archivará';
+
+  @override
+  String get recordDisposalWillErase => 'Se borrará';
+
+  @override
+  String get recordDisposalWillOther =>
+      'Esta versión de la aplicación no sabe decir qué se haría. No se puede elegir aquí.';
+
+  @override
   String get recordedPaymentsColMatched => 'Conciliado el';
 
   @override
@@ -43947,6 +44295,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ese archivo no es un diseño de informe de DesKilo.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'Este documento se imprime siempre a partir de sus bandas. No se le puede aplicar una maqueta.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'Ese diseño es de un informe que este espacio no tiene.';
 
@@ -43962,6 +44314,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportDesignExport => 'Exportar este diseño';
 
   @override
+  String reportDesignFileLanguageBody(String language) {
+    return 'Este archivo es el diseño para el idioma «$language». ¿Importarlo en ese idioma?';
+  }
+
+  @override
+  String get reportDesignFileLanguageReplaces =>
+      'El diseño que hay allí se reemplaza. Deshacer lo recupera.';
+
+  @override
   String get reportDesignFileTypeLabel => 'JSON';
 
   @override
@@ -43970,6 +44331,30 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reportDesignImported =>
       'Diseño importado. Guarde para conservarlo.';
+
+  @override
+  String get reportDesignNoticeEmptied =>
+      'Todas las bandas están vacías. El documento se imprime como si no tuviera un diseño propio.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'La proforma imprime el diseño de la factura. Su primer cambio le da un diseño propio.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'Este idioma imprime el diseño del idioma predeterminado. Su primer cambio crea un diseño para este idioma.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'La maqueta de este documento lo imprime. Estas bandas estándar solo se imprimen si la maqueta no se puede usar.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'La carta estándar imprime este documento. Su primer cambio la sustituye por su propio diseño.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'Este es el diseño estándar. Su primer cambio lo convierte en el suyo.';
 
   @override
   String get reportDesignerDesign => 'Diseño';
@@ -44601,6 +44986,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'La dirección del espacio, o la de la sede del documento';
 
   @override
+  String get reportFileLanguageConfirm => 'Importar en ese idioma';
+
+  @override
+  String reportFileLanguageNotOffered(String language) {
+    return 'Este archivo es para el idioma «$language». El editor de informes no ofrece ese idioma.';
+  }
+
+  @override
+  String get reportFileLanguageTitle => '¿Importar en otro idioma?';
+
+  @override
   String get reportGuideInsertField => 'Insertar un campo…';
 
   @override
@@ -44665,6 +45061,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportImageUpload => 'Subir imagen';
 
   @override
+  String reportImageUploadForbidden(String right) {
+    return 'La imagen no se ha guardado. Para ello hace falta el permiso «$right»; un propietario del espacio puede concederlo en Gestión de roles.';
+  }
+
+  @override
   String reportImagesBringFailed(String names) {
     return 'Estas imágenes no se cambiaron y siguen guardadas como estaban: $names';
   }
@@ -44707,7 +45108,66 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportLayoutBands => 'Bandas';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'La maqueta no se puede leer: en «$place» un atributo es desconocido, falta o tiene un valor incorrecto.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'La maqueta no se puede leer: «$place» solo puede aparecer una vez.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'La maqueta no se puede leer: «$place» no es un elemento de una maqueta.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'La maqueta no se puede leer: el marcador o la condición «$place» no es correcto.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'La maqueta no se puede leer: este texto está fuera de todo elemento y no se imprimiría: «$place».';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'La maqueta no se puede leer: su XML no es correcto cerca de «$place».';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'El archivo no contiene una maqueta. Empieza por «$place».';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'La maqueta no se puede imprimir: «$place» es más alto que una página.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'La maqueta no se puede leer: «$place» no es una longitud. Use mm, cm, px, pt o %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'La maqueta no se puede leer: la versión «$place» no se conoce aquí. Actualice DesKilo e impórtela de nuevo.';
+  }
+
+  @override
   String get reportLayoutExport => 'Exportar XML';
+
+  @override
+  String reportLayoutFileLanguageBody(String language) {
+    return 'Este archivo es la maqueta para el idioma «$language». ¿Importarla en ese idioma?';
+  }
+
+  @override
+  String get reportLayoutFileLanguageReplaces =>
+      'La maqueta que hay allí se reemplaza. Deshacer la recupera.';
 
   @override
   String get reportLayoutFileTypeLabel => 'XML';
@@ -44720,10 +45180,25 @@ class AppLocalizationsEs extends AppLocalizations {
       'Maqueta importada. Guarde para conservarla.';
 
   @override
-  String get reportLayoutPreview => 'Vista de página';
+  String get reportLayoutInherited =>
+      'Este idioma no tiene maqueta propia: se imprime la maqueta del idioma predeterminado.';
 
   @override
   String get reportLayoutRemove => 'Quitar la maqueta (bandas)';
+
+  @override
+  String get reportLayoutRemoveBody =>
+      'Este documento se imprimirá entonces sin esta maqueta. Deshacer la recupera.';
+
+  @override
+  String get reportLayoutRemoveConfirm => 'Quitar';
+
+  @override
+  String get reportLayoutRemoveTitle => '¿Quitar la maqueta?';
+
+  @override
+  String get reportLayoutReplaceBody =>
+      'La maqueta de este documento se reemplaza. Deshacer la recupera.';
 
   @override
   String get reportLayoutSubtitle =>

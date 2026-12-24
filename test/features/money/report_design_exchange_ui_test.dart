@@ -45,6 +45,8 @@ void main() {
     );
     await openEditor(tester);
 
+    await tester.ensureVisible(find.byKey(const ValueKey('report-design-export')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('report-design-export')));
     await tester.pumpAndSettle();
 
@@ -71,6 +73,8 @@ void main() {
     );
     await openEditor(tester);
 
+    await tester.ensureVisible(find.byKey(const ValueKey('report-design-import')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('report-design-import')));
     await tester.pumpAndSettle();
 
@@ -79,6 +83,7 @@ void main() {
     // …and NOT in the workspace: no save happened.
     expect(money.pdfTemplate.invoiceBands.header, isNot(contains('Imported')));
 
+    await tester.ensureVisible(find.byKey(const ValueKey('invoice-template-save')));
     await tester.tap(find.byKey(const ValueKey('invoice-template-save')));
     await tester.pumpAndSettle();
     expect(money.pdfTemplate.invoiceBands.header, contains('Imported'));
@@ -97,6 +102,8 @@ void main() {
     );
     await openEditor(tester);
 
+    await tester.ensureVisible(find.byKey(const ValueKey('report-design-import')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('report-design-import')));
     await tester.pumpAndSettle();
 
@@ -117,6 +124,8 @@ void main() {
       ),
     );
     await openEditor(tester);
+    await tester.ensureVisible(find.byKey(const ValueKey('report-design-import')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('report-design-import')));
     await tester.pumpAndSettle();
     expect(find.textContaining('not readable JSON'), findsOneWidget);

@@ -71,6 +71,7 @@ abstract final class Routes {
   static const members = '/members';
   static const membersManaged = '/members/managed';
   static const membersPrivacy = '/members/privacy';
+  static const membersRecordDisposal = '/members/client-records/disposal';
   static const messages = '/messages';
   static const money = '/money';
   static const moneyAccounting = '/money/accounting';

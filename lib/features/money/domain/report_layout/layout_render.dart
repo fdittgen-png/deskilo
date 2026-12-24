@@ -20,11 +20,11 @@ import 'package:deskilo_document_model/layout_units.dart';
 import 'package:deskilo_document_model/layout_xml.dart';
 import 'package:deskilo_document_model/markup_guard.dart';
 import 'package:deskilo_document_pdf/deskilo_document_pdf.dart' as doc;
-import 'package:liquify/liquify.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../invoice_pdf_template.dart';
 import '../invoice_report.dart';
+import 'bounded_template.dart';
 
 export 'package:deskilo_document_pdf/deskilo_document_pdf.dart'
     show layoutImageNames;
@@ -36,21 +36,46 @@ export 'package:deskilo_document_pdf/deskilo_document_pdf.dart'
 /// is no longer XML. The template itself is never escaped: it IS the
 /// XML. Placeholders are seeded first (#875), so an absent one is empty
 /// rather than nil and a guarded element vanishes cleanly.
+///
+/// [strict] is for checking a design, never for printing one: see [parseLayoutXml] and [boundedTemplate], which refuses a
+/// design that asks for endless work either way.
 LayoutDocument renderLayoutDocument(
   String xml,
-  Map<String, Object?> data,
-) {
+  Map<String, Object?> data, {
+  bool strict = false,
+}) {
   final seeded = mapReportTexts({
     ...InvoicePdfTemplate.placeholderDefaults,
     ...data,
   }, (value) => _escaped(guardMarkup(value)), wording: _escaped)! as Map<String, Object?>;
+  final fill = boundedTemplate(xml, strict: strict);
   final String rendered;
   try {
-    rendered = Template.parse(xml, data: seeded).render();
+    rendered = fill(seeded);
+  } on LayoutException {
+    // a design that asks for endless work is refused with its own place, and no tag of it is tried by itself
+    rethrow;
   } catch (e, st) {
-    throw LayoutException(LayoutError.liquid, '$e', cause: e, stackTrace: st);
+    throw LayoutException(LayoutError.liquid, '$e', place: _brokenTag(xml, seeded), cause: e, stackTrace: st);
   }
-  return parseLayoutXml(rendered);
+  return parseLayoutXml(rendered, strict: strict);
+}
+
+/// Every placeholder and condition of a layout; one that is not closed runs to the end of its line.
+final RegExp _tags = RegExp(r'\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}|\{[{%][^\n]*');
+
+/// The first placeholder or condition of [xml] that Liquid cannot read. The engine names line 1 for every fault, so each
+/// one is tried by itself.
+String _brokenTag(String xml, Map<String, Object?> data) {
+  for (final tag in _tags.allMatches(xml)) {
+    try {
+      boundedTemplate(tag[0]!)(data);
+    } on Object {
+      // trace-exempt: the failure is the answer; the engine's own error travels with the refusal.
+      return layoutExcerpt(tag[0]!);
+    }
+  }
+  return LayoutXml.root;
 }
 
 /// [text] as the text of an element or of a quoted attribute.
@@ -87,8 +112,8 @@ Future<Uint8List> buildLayoutPdf({
 }) => doc.buildLayoutPdf(
   document: document,
   // #886 — the full name, else the display name.
-  recipientName: '${_nonEmpty(data['client_name']) ?? data['member'] ?? ''}',
-  recipientAddress: '${data['client_address'] ?? ''}',
+  recipientName: layoutRecipientOf(data).name,
+  recipientAddress: layoutRecipientOf(data).address,
   documentTitle: documentTitle,
   pageLabel: pageLabel,
   baseFont: baseFont,
@@ -106,6 +131,13 @@ Future<Uint8List> buildLayoutPdf({
       doc.reportBlockWidgets(parseReportMarkup(source), images: images),
 );
 
+/// Whom a layout filled with [data] is addressed to, on paper and on screen.
+({String name, String address}) layoutRecipientOf(Map<String, Object?> data) => (
+  name: '${_nonEmpty(data['client_name']) ?? data['member'] ?? ''}',
+  address: '${data['client_address'] ?? ''}',
+);
+
+/// [v], or null where it says nothing.
 Object? _nonEmpty(Object? v) => v == null || '$v'.isEmpty ? null : v;
 
 /// #2898 — every image a rendered [document] names: its `<image>`

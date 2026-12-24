@@ -16,6 +16,7 @@ import 'package:xml/xml.dart';
 import 'invoice_pdf_template.dart';
 import 'report_design_file.dart' show ReportDesignError, ReportDesignException;
 import 'report_kind.dart';
+import 'report_layout/layout_render.dart' show renderLayoutDocument;
 
 /// The envelope around a `<report-layout>`.
 abstract final class _ReportLayoutSchema {
@@ -37,24 +38,21 @@ abstract final class _ReportLayoutSchema {
   static const String attrExportedAt = 'exported-at';
 }
 
-/// What a parsed file carries. The layout is kept as its XML text —
-/// that is what the template stores and the Liquid pass reads — with
-/// the parsed tree beside it as proof it is well-formed vocabulary.
+/// What a file carries. The layout is its text exactly as it stands in the file: that is what the template stores and the
+/// Liquid pass reads, and its loops and conditions are no XML a tree could keep.
 class ReportLayoutFile {
   const ReportLayoutFile({
     required this.kindId,
     required this.language,
     required this.layoutXml,
-    required this.document,
     this.texts = const {},
   });
 
   final String kindId;
 
-  /// '' for the base design, otherwise the language it overlays.
-  final String language;
+  /// '' for the base design, otherwise the language it overlays; null when the file names none.
+  final String? language;
   final String layoutXml;
-  final LayoutDocument document;
 
   /// #880 — the owner's texts of the exported language, so the file
   /// renders on its own and an import brings the wording along.
@@ -68,7 +66,8 @@ HOW TO EDIT THIS FILE
 
 Only the <report-layout> element and the optional <texts> element are
 read on import; this comment and the envelope's attributes are
-documentation regenerated on export.
+documentation regenerated on export. The layout is kept exactly as it
+stands here, with its loops, conditions, comments and blank lines.
 
 TEXTS — the owner's own wording (#880), reachable as {{ text.<key> }}:
   <texts><text key="greeting">Merci de votre confiance</text></texts>
@@ -101,7 +100,7 @@ UNITS: ${LengthUnit.values.map((u) => u == LengthUnit.percent ? '%' : u.name).jo
   a bare number is millimetres; px is the CSS pixel (1/96 inch);
   % is of the parent box — its width for x/w, its height for y/h.
 
-LIQUID runs over the whole file before it is read as XML:
+LIQUID runs over the layout before it is read as XML:
   {{ field }}  {% if field != "" %}…{% endif %}  {% for line in lines %}…{% endfor %}
   values are XML-escaped for you; an absent field is empty, never nil.
 
@@ -112,12 +111,42 @@ PLACEHOLDERS: ${InvoicePdfTemplate.placeholders.join(', ')}
 
 RULES
   A file exported from one report cannot be imported into another: the
-  kind must match. An element or unit outside this vocabulary is refused
-  on import with its path — never silently skipped. A layout that fails
-  at render time falls back to the document's bands and is traced.
+  kind must match. An import fills the layout twice, with sample data and
+  with none, and refuses it with the place when it cannot be read: an
+  element, attribute or unit outside this vocabulary, text outside every
+  element, a second zone of the same name. A layout that fails when a
+  document is printed falls back to its bands and is traced.
   Prove it before importing: dart run tool/report.dart check this-file.xml
 ''';
 
+/// Where the layout stands in [content]: from the first `<report-layout` that is an element, not a word of a comment, to
+/// the last `</report-layout>`. A layout without its end runs to the end of the envelope, so that one that was broken
+/// off is refused as a layout, with its place. Null when no layout stands there.
+({int start, int end})? _layoutSpan(String content) {
+  final start = _layoutStart.allMatches(content).where((m) => m[0] == '<${LayoutXml.root}').firstOrNull?.start;
+  if (start == null) return null;
+  final end = _layoutEnd.allMatches(content).lastOrNull?.end;
+  if (end != null && end > start) return (start: start, end: end);
+  final envelope = content.lastIndexOf('</${_ReportLayoutSchema.root}');
+  final rest = content.substring(start, envelope > start ? envelope : content.length);
+  return (start: start, end: start + rest.trimRight().length);
+}
+
+/// The start of a layout, or a passage in which its name would be a word: a comment, a CDATA section, an instruction.
+final RegExp _layoutStart = RegExp(
+    '<!--[\\s\\S]*?-->|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>|<\\?[\\s\\S]*?\\?>|<${LayoutXml.root}(?=[\\s/>])');
+final RegExp _layoutEnd = RegExp('</${LayoutXml.root}\\s*>');
+
+/// The layout inside [content], a file of [buildReportLayoutFile] or a layout by itself, exactly as it stands there; null
+/// when there is none.
+String? layoutTextOf(String content) {
+  final span = _layoutSpan(content);
+  return span == null ? null : content.substring(span.start, span.end);
+}
+
+/// Writes [layoutXml], the design of a document of [kind], into a file of its own, with the instructions for editing it
+/// and the owner's [texts] of the [language]. The layout stands in it as it is stored and is not read: one that cannot be
+/// read can still be exported and repaired.
 String buildReportLayoutFile({
   required ReportKind kind,
   required String language,
@@ -126,9 +155,6 @@ String buildReportLayoutFile({
   required DateTime exportedAt,
   Map<String, String> texts = const {},
 }) {
-  // Re-serialise through the model so the export is canonical — a bare
-  // "12" comes back as "12mm" — and provably readable.
-  final document = parseLayoutXml(layoutXml);
   final b = XmlBuilder()
     ..processing('xml', 'version="1.0" encoding="UTF-8"');
   b.element(_ReportLayoutSchema.root, nest: () {
@@ -152,23 +178,48 @@ String buildReportLayoutFile({
         }
       });
     }
-    b.xml(layoutToXml(document));
   });
-  return '${b.buildDocument().toXmlString(pretty: true, indent: '  ')}\n';
+  final envelope = b.buildDocument().toXmlString(pretty: true, indent: '  ');
+  final end = envelope.lastIndexOf('</${_ReportLayoutSchema.root}');
+  final layout = layoutTextOf(layoutXml) ?? layoutXml.trim();
+  return '${envelope.substring(0, end)}$layout\n${envelope.substring(end)}\n';
 }
 
-/// Reads a file back. Errors reuse [ReportDesignError] so the import UI
-/// speaks one language for both formats; a vocabulary error inside the
-/// layout surfaces as [ReportDesignError.invalidDesign] with the
-/// element path in the message.
+/// The file [content] with an empty element in place of its layout at [span], so that where the layout stands is still
+/// checked.
+XmlDocument _envelopeOf(String content, ({int start, int end})? span) => XmlDocument.parse(
+    span == null ? content : content.replaceRange(span.start, span.end, '<${LayoutXml.root}/>'));
+
+/// Refuses text that stands in the file [content] beside its layout, for a check that reads the layout alone. A layout
+/// without a file around it has none. A file that is no XML is an [XmlException].
+void refuseTextBesideLayout(String content) => _refuseTextBeside(_envelopeOf(content, _layoutSpan(content)).rootElement);
+
+/// Refuses text or a condition that stands straight in the envelope [root]: only the layout is stored, so an import would
+/// lose it without a word.
+void _refuseTextBeside(XmlElement root) {
+  for (final node in root.children) {
+    if (node is! XmlText && node is! XmlCDATA) continue;
+    final text = layoutExcerpt(node.value ?? '');
+    if (text.isNotEmpty) throw LayoutException(LayoutError.looseText, '${root.name.local}: $text');
+  }
+}
+
+/// Reads a file back. What is wrong with the file itself is a [ReportDesignException], so the import speaks one language
+/// for both formats; what is wrong with the layout inside is a [LayoutException] with its place.
+///
+/// The layout is taken out as text and never written anew. It is checked by filling it twice and reading it strictly:
+/// with [sample], the full sample data in the reader's words, and with no data, because a condition may hide its fault
+/// from either.
 ReportLayoutFile parseReportLayoutFile(
   String content, {
+  required Map<String, Object?> sample,
   ReportKind? expectedKind,
   int reminderLevels = 0,
 }) {
+  final span = _layoutSpan(content);
   final XmlDocument doc;
   try {
-    doc = XmlDocument.parse(content);
+    doc = _envelopeOf(content, span);
   } on XmlException catch (e, st) {
     // trace-exempt: re-thrown as ReportDesignException with the
     // original stack attached — a malformed export is usually a tool's
@@ -198,43 +249,35 @@ ReportLayoutFile parseReportLayoutFile(
     throw ReportDesignException(
         ReportDesignError.wrongKind, '${kind.id} into ${expectedKind.id}');
   }
-  final layout = root.childElements
-      .where((e) => e.name.local == LayoutXml.root)
-      .firstOrNull;
-  if (layout == null) {
+  if (!kind.takesLayout) throw ReportDesignException(ReportDesignError.takesNoLayout, kind.id);
+  if (span == null || !root.childElements.any((e) => e.name.local == LayoutXml.root)) {
     throw ReportDesignException(
         ReportDesignError.invalidDesign, 'no <report-layout> inside');
   }
-  final layoutXml = layout.toXmlString(pretty: true, indent: '  ');
-  final LayoutDocument document;
-  try {
-    document = parseLayoutXml(layoutXml);
-  } on LayoutException catch (e, st) {
-    // trace-exempt: re-thrown as ReportDesignException; the layout's
-    // own stack (or this one) travels with it.
-    Error.throwWithStackTrace(
-        ReportDesignException(
-            ReportDesignError.invalidDesign, '${e.error.name}: ${e.detail}'),
-        e.stackTrace ?? st);
-  }
+  _refuseTextBeside(root);
+  final layoutXml = content.substring(span.start, span.end);
   final textsElement = root.childElements
       .where((e) => e.name.local == _ReportLayoutSchema.texts)
       .firstOrNull;
+  final texts = {
+    if (textsElement != null)
+      for (final t in textsElement.childElements)
+        if (t.name.local == _ReportLayoutSchema.text &&
+            (t.getAttribute(_ReportLayoutSchema.attrKey) ?? '').isNotEmpty)
+          t.getAttribute(_ReportLayoutSchema.attrKey)!: t.innerText,
+  };
+  for (final data in [withOwnerTexts(sample, texts), const <String, Object?>{}]) {
+    renderLayoutDocument(layoutXml, data, strict: true);
+  }
   return ReportLayoutFile(
     kindId: kind.id,
-    language: root.getAttribute(_ReportLayoutSchema.attrLanguage) ?? '',
+    language: root.getAttribute(_ReportLayoutSchema.attrLanguage),
     layoutXml: layoutXml,
-    document: document,
-    texts: {
-      if (textsElement != null)
-        for (final t in textsElement.childElements)
-          if (t.name.local == _ReportLayoutSchema.text &&
-              (t.getAttribute(_ReportLayoutSchema.attrKey) ?? '').isNotEmpty)
-            t.getAttribute(_ReportLayoutSchema.attrKey)!: t.innerText,
-    },
+    texts: texts,
   );
 }
 
+/// The name of the file: the document, the language when it is not the base design, and the workspace.
 String reportLayoutFileName({
   required String kindId,
   required String language,

@@ -26375,10 +26375,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceTemplateIntroLabel => 'Intro (above the billed-to block)';
 
   @override
-  String get invoiceTemplateNoPreview =>
-      'Issue an invoice first — the preview renders your newest one.';
-
-  @override
   String get invoiceTemplatePresets => 'Templates';
 
   @override
@@ -41357,6 +41353,355 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recapEmpty => 'Nothing was reverse-charged in this period.';
 
   @override
+  String recordDisposalAhead(String day) {
+    return 'This only looks ahead to $day. Nothing can be disposed of from here.';
+  }
+
+  @override
+  String get recordDisposalAskAgain => 'Ask again';
+
+  @override
+  String recordDisposalChooseAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Choose all $count that can go',
+      one: 'Choose the $count that can go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalConfirmAnonymise(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records are made anonymous.',
+      one: '$count record is made anonymous.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalConfirmArchive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records are archived.',
+      one: '$count record is archived.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalConfirmErase(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records are erased.',
+      one: '$count record is erased.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalConfirmFinal =>
+      'Making anonymous and erasing cannot be taken back.';
+
+  @override
+  String get recordDisposalConfirmLeaves =>
+      'What stays of a record made anonymous is its kind, the policy it was kept under and the day the record was created.';
+
+  @override
+  String get recordDisposalConfirmStays =>
+      'What stays: the consents, the list of who read the records, and that this was done.';
+
+  @override
+  String recordDisposalConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dispose of $count client records?',
+      one: 'Dispose of $count client record?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalDay => 'Due on';
+
+  @override
+  String get recordDisposalDayHelper => 'Today, or a later day to look ahead.';
+
+  @override
+  String get recordDisposalDayRefused =>
+      'That day is over. Choose today or a later day.';
+
+  @override
+  String get recordDisposalDoneAnonymise => 'Made anonymous';
+
+  @override
+  String get recordDisposalDoneArchive => 'Archived';
+
+  @override
+  String get recordDisposalDoneErase => 'Erased';
+
+  @override
+  String get recordDisposalDoneOther =>
+      'Done, in a way this version of the app does not know';
+
+  @override
+  String recordDisposalDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Due: $count records',
+      one: 'Due: $count record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalDueFrom(String day) {
+    return 'Due from $day';
+  }
+
+  @override
+  String get recordDisposalDueNone => 'No client record is due on this day.';
+
+  @override
+  String recordDisposalDueSince(String day) {
+    return 'Due since $day';
+  }
+
+  @override
+  String get recordDisposalErasedMember =>
+      'Due because the client erased their membership';
+
+  @override
+  String get recordDisposalFailed => 'Failed: the record is as it was';
+
+  @override
+  String get recordDisposalHeld => 'A hold keeps this record';
+
+  @override
+  String get recordDisposalIntro =>
+      'Here you see which client records have reached the end of their retention policy. Nothing goes by itself: you choose, and you confirm.';
+
+  @override
+  String recordDisposalKindOrdinary(String day) {
+    return 'Ordinary record, created on $day';
+  }
+
+  @override
+  String recordDisposalKindOther(String day) {
+    return 'Record created on $day';
+  }
+
+  @override
+  String recordDisposalKindSensitive(String day) {
+    return 'Sensitive record, created on $day';
+  }
+
+  @override
+  String get recordDisposalLeftChanged =>
+      'Left as it is: it was changed since you looked';
+
+  @override
+  String get recordDisposalLeftGone =>
+      'Nothing done: the record was no longer there';
+
+  @override
+  String get recordDisposalLeftHeld => 'Left as it is: a hold keeps it';
+
+  @override
+  String get recordDisposalLeftNotDue => 'Left as it is: it is not due';
+
+  @override
+  String get recordDisposalLeftOther =>
+      'Left as it is, for a reason this version of the app does not know';
+
+  @override
+  String get recordDisposalLeftReview => 'Left as it is: it is to review now';
+
+  @override
+  String get recordDisposalLink =>
+      'Client records that have reached the end of their policy';
+
+  @override
+  String get recordDisposalNoName => 'Client without a name';
+
+  @override
+  String get recordDisposalNoPeriod => 'Its policy names no period.';
+
+  @override
+  String get recordDisposalNoPolicy => 'It is kept under no policy.';
+
+  @override
+  String get recordDisposalNotCovered =>
+      'Copies outside DesKilo and backups are not covered.';
+
+  @override
+  String get recordDisposalNotDone =>
+      'Nothing was disposed of. Look at the list again, then try once more.';
+
+  @override
+  String get recordDisposalNotDoneClosed =>
+      'This page is closed to you. Nothing was disposed of.';
+
+  @override
+  String get recordDisposalOpen =>
+      'The answer did not come. It is not known yet whether the records were disposed of. Ask again: nothing is done twice.';
+
+  @override
+  String get recordDisposalOpenClosed =>
+      'This page is closed to you now. Whether the records were disposed of was not answered.';
+
+  @override
+  String get recordDisposalOpenRow => 'Not known yet';
+
+  @override
+  String recordDisposalOutcome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'What became of the $count records',
+      one: 'What became of the record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalPolicy(String name, int version) {
+    return 'Policy: $name, version $version';
+  }
+
+  @override
+  String get recordDisposalPolicyChanged =>
+      'Its policy has a newer version than the one the record names.';
+
+  @override
+  String get recordDisposalPolicyNotInForce =>
+      'Its policy is not in force yet on this day.';
+
+  @override
+  String get recordDisposalPolicyRetired => 'Its policy is retired.';
+
+  @override
+  String recordDisposalReview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'To review: $count records',
+      one: 'To review: $count record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalReviewIntro =>
+      'No policy disposes of these records as they stand. They stay as they are.';
+
+  @override
+  String get recordDisposalReviewNone => 'No client record is to review.';
+
+  @override
+  String get recordDisposalReviewOther =>
+      'Someone has to look at it. This version of the app does not know the reason.';
+
+  @override
+  String recordDisposalRun(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dispose of $count records',
+      one: 'Dispose of $count record',
+      zero: 'Choose records first',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordDisposalRunning =>
+      'The chosen records are being disposed of…';
+
+  @override
+  String get recordDisposalSeeDue => 'See what is due now';
+
+  @override
+  String recordDisposalShown(int shown, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      shown,
+      locale: localeName,
+      other: '$shown are shown',
+      one: '$shown is shown',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total',
+      one: '$total',
+    );
+    return '$_temp0 of $_temp1.';
+  }
+
+  @override
+  String get recordDisposalTitle => 'Dispose of client records';
+
+  @override
+  String get recordDisposalToday => 'Back to today';
+
+  @override
+  String recordDisposalTotalUntold(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records are not in the answer.',
+      one: '$count record is not in the answer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordDisposalTotals(int done, int left, int failed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done records',
+      one: '$done record',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left records',
+      one: '$left record',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      failed,
+      locale: localeName,
+      other: '$failed records',
+      one: '$failed record',
+    );
+    return 'Done: $_temp0. Left as they are: $_temp1. Failed: $_temp2.';
+  }
+
+  @override
+  String get recordDisposalUntold => 'The answer does not name this record';
+
+  @override
+  String get recordDisposalWillAnonymise => 'Will be made anonymous';
+
+  @override
+  String get recordDisposalWillArchive => 'Will be archived';
+
+  @override
+  String get recordDisposalWillErase => 'Will be erased';
+
+  @override
+  String get recordDisposalWillOther =>
+      'This version of the app cannot tell what would be done. It cannot be chosen here.';
+
+  @override
   String get recordedPaymentsColMatched => 'Matched on';
 
   @override
@@ -43655,6 +44000,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'That file is not a DesKilo report design.';
 
   @override
+  String get reportDesignErrorTakesNoLayout =>
+      'This document is always printed from its bands. A layout cannot be used for it.';
+
+  @override
   String get reportDesignErrorUnknownKind =>
       'That design is for a report this workspace does not have.';
 
@@ -43670,6 +44019,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportDesignExport => 'Export this design';
 
   @override
+  String reportDesignFileLanguageBody(String language) {
+    return 'This file is the design for $language. Import it there?';
+  }
+
+  @override
+  String get reportDesignFileLanguageReplaces =>
+      'The design that stands there is replaced. Undo brings it back.';
+
+  @override
   String get reportDesignFileTypeLabel => 'JSON';
 
   @override
@@ -43677,6 +44035,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportDesignImported => 'Design imported. Save to keep it.';
+
+  @override
+  String get reportDesignNoticeEmptied =>
+      'Every band is empty. The document prints as if it had no design of its own.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'The proforma prints the design of the invoice. Your first change makes a design of its own.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'This language prints the design of the default language. Your first change makes a design for this language.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'The layout of this document prints it. These standard bands print only when the layout cannot be used.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'The standard letter prints this document. Your first change replaces it by your own design.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'This is the standard design. Your first change makes it your own.';
 
   @override
   String get reportDesignerDesign => 'Design';
@@ -44302,6 +44684,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'The workspace\'s address, or the document site\'s';
 
   @override
+  String get reportFileLanguageConfirm => 'Import there';
+
+  @override
+  String reportFileLanguageNotOffered(String language) {
+    return 'This file is for $language. The report editor does not offer that language.';
+  }
+
+  @override
+  String get reportFileLanguageTitle => 'Import into another language?';
+
+  @override
   String get reportGuideInsertField => 'Insert a field…';
 
   @override
@@ -44365,6 +44758,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportImageUpload => 'Upload image';
 
   @override
+  String reportImageUploadForbidden(String right) {
+    return 'The picture was not stored. That takes the right “$right”; an owner of the space can grant it in Role management.';
+  }
+
+  @override
   String reportImagesBringFailed(String names) {
     return 'These pictures were not changed and are stored as they were: $names';
   }
@@ -44406,7 +44804,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportLayoutBands => 'Bands';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'The layout cannot be read: at \"$place\" an attribute is unknown, missing or has a wrong value.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'The layout cannot be read: \"$place\" may stand in it only once.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'The layout cannot be read: \"$place\" is not an element of a layout.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'The layout cannot be read: the placeholder or condition \"$place\" is not correct.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'The layout cannot be read: this text stands outside every element and would not print: \"$place\".';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'The layout cannot be read: its XML is not correct near \"$place\".';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'The file does not hold a layout. It begins with \"$place\".';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'The layout cannot be printed: \"$place\" is taller than a page.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'The layout cannot be read: \"$place\" is not a length. Use mm, cm, px, pt or %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'The layout cannot be read: version \"$place\" is not known here. Update DesKilo, then import it again.';
+  }
+
+  @override
   String get reportLayoutExport => 'Export XML';
+
+  @override
+  String reportLayoutFileLanguageBody(String language) {
+    return 'This file is the layout for $language. Import it there?';
+  }
+
+  @override
+  String get reportLayoutFileLanguageReplaces =>
+      'The layout that stands there is replaced. Undo brings it back.';
 
   @override
   String get reportLayoutFileTypeLabel => 'XML';
@@ -44418,10 +44875,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportLayoutImported => 'Layout imported. Save to keep it.';
 
   @override
-  String get reportLayoutPreview => 'Page preview';
+  String get reportLayoutInherited =>
+      'This language has no layout of its own: the layout of the default language is printed.';
 
   @override
   String get reportLayoutRemove => 'Remove layout (use bands)';
+
+  @override
+  String get reportLayoutRemoveBody =>
+      'This document is then printed without this layout. Undo brings it back.';
+
+  @override
+  String get reportLayoutRemoveConfirm => 'Remove';
+
+  @override
+  String get reportLayoutRemoveTitle => 'Remove the layout?';
+
+  @override
+  String get reportLayoutReplaceBody =>
+      'The layout of this document is replaced. Undo brings it back.';
 
   @override
   String get reportLayoutSubtitle =>

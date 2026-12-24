@@ -22,7 +22,7 @@ bool _joins(String line) =>
 /// Files that keep such a join, and why.
 const _allowed = <String, String>{
   'lib/features/money/presentation/bank_reconciliation_words.dart': "a document: the reconciliation report's own word bundle, printed in the report's language",
-  'lib/features/money/presentation/widgets/report_layout_preview_dialog.dart': 'a layout error for the person who edits the layout: the error code beside its technical detail',
+  'lib/features/money/presentation/report_layout_actions.dart': 'a layout error for the person who edits the layout: the error code beside its technical detail',
   'lib/features/workspace/presentation/screens/template_compare_screen.dart':
       "a template's raw configuration: a machine key beside its stored value",
 };

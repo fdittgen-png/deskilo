@@ -14709,7 +14709,6 @@
   "invoiceTemplateHeaderLabel": "Banda de cabecera",
   "invoiceTemplateHint": "Tres bandas de informe renderizadas en el PDF — el XML de la factura electrónica nunca se toca. Condiciones y bucles Liquid, luego marcado de líneas:",
   "invoiceTemplateIntroLabel": "Introducción (sobre el bloque del destinatario)",
-  "invoiceTemplateNoPreview": "Emita primero una factura — la vista previa usa la más reciente.",
   "invoiceTemplatePresets": "Plantillas",
   "invoiceTemplatePreview": "Vista previa",
   "invoiceTemplateQuickPreview": "Vista rápida",
@@ -22829,6 +22828,72 @@
     }
   },
   "recapEmpty": "No hubo inversión del sujeto pasivo en este periodo.",
+  "recordDisposalAhead": "Esto solo mira adelante, al {day}. Desde aquí no se puede eliminar nada.",
+  "recordDisposalAskAgain": "Preguntar de nuevo",
+  "recordDisposalChooseAll": "{count, plural, one{Elegir el expediente que puede irse} other{Elegir los {count} expedientes que pueden irse}}",
+  "recordDisposalConfirmAnonymise": "{count, plural, one{{count} expediente se hace anónimo.} other{{count} expedientes se hacen anónimos.}}",
+  "recordDisposalConfirmArchive": "{count, plural, one{{count} expediente se archiva.} other{{count} expedientes se archivan.}}",
+  "recordDisposalConfirmErase": "{count, plural, one{{count} expediente se borra.} other{{count} expedientes se borran.}}",
+  "recordDisposalConfirmFinal": "Hacer anónimo y borrar no se pueden deshacer.",
+  "recordDisposalConfirmLeaves": "De un expediente hecho anónimo quedan su tipo, la política bajo la que se conservaba y el día en que se creó el expediente.",
+  "recordDisposalConfirmStays": "Se quedan: los consentimientos, la lista de quién leyó los expedientes y que esto se hizo.",
+  "recordDisposalConfirmTitle": "{count, plural, one{¿Eliminar {count} expediente?} other{¿Eliminar {count} expedientes?}}",
+  "recordDisposalDay": "Vencidos el",
+  "recordDisposalDayHelper": "Hoy, o un día posterior para mirar adelante.",
+  "recordDisposalDayRefused": "Ese día ya ha pasado. Elija hoy o un día posterior.",
+  "recordDisposalDoneAnonymise": "Hecho anónimo",
+  "recordDisposalDoneArchive": "Archivado",
+  "recordDisposalDoneErase": "Borrado",
+  "recordDisposalDoneOther": "Hecho, de una forma que esta versión de la aplicación no conoce",
+  "recordDisposalDue": "{count, plural, one{Vencido: {count} expediente} other{Vencidos: {count} expedientes}}",
+  "recordDisposalDueFrom": "Vence el {day}",
+  "recordDisposalDueNone": "Ningún expediente vence ese día.",
+  "recordDisposalDueSince": "Vencido desde el {day}",
+  "recordDisposalErasedMember": "Vencido porque el cliente borró su membresía",
+  "recordDisposalFailed": "Falló: el expediente sigue como estaba",
+  "recordDisposalHeld": "Una retención conserva este expediente",
+  "recordDisposalIntro": "Aquí ve qué expedientes de clientes han llegado al final de su política de conservación. Nada ocurre por sí solo: usted elige y confirma.",
+  "recordDisposalKindOrdinary": "Expediente ordinario, creado el {day}",
+  "recordDisposalKindOther": "Expediente creado el {day}",
+  "recordDisposalKindSensitive": "Expediente sensible, creado el {day}",
+  "recordDisposalLeftChanged": "Dejado como está: se cambió desde que lo miró",
+  "recordDisposalLeftGone": "No se hizo nada: el expediente ya no estaba",
+  "recordDisposalLeftHeld": "Dejado como está: una retención lo conserva",
+  "recordDisposalLeftNotDue": "Dejado como está: no ha vencido",
+  "recordDisposalLeftOther": "Dejado como está, por un motivo que esta versión de la aplicación no conoce",
+  "recordDisposalLeftReview": "Dejado como está: ahora está por revisar",
+  "recordDisposalLink": "Expedientes que han llegado al final de su política",
+  "recordDisposalNoName": "Cliente sin nombre",
+  "recordDisposalNoPeriod": "Su política no indica ningún plazo.",
+  "recordDisposalNoPolicy": "No está bajo ninguna política.",
+  "recordDisposalNotCovered": "Las copias fuera de DesKilo y las copias de seguridad no están incluidas.",
+  "recordDisposalNotDone": "No se eliminó nada. Mire de nuevo la lista e inténtelo otra vez.",
+  "recordDisposalNotDoneClosed": "Esta página está cerrada para usted. No se eliminó nada.",
+  "recordDisposalOpen": "La respuesta no llegó. Aún no se sabe si los expedientes se eliminaron. Pregunte de nuevo: nada se hace dos veces.",
+  "recordDisposalOpenClosed": "Esta página ahora está cerrada para usted. No se respondió si los expedientes se eliminaron.",
+  "recordDisposalOpenRow": "Aún no se sabe",
+  "recordDisposalOutcome": "{count, plural, one{Qué pasó con el expediente} other{Qué pasó con los {count} expedientes}}",
+  "recordDisposalPolicy": "Política: {name}, versión {version}",
+  "recordDisposalPolicyChanged": "Su política tiene una versión más nueva que la que indica el expediente.",
+  "recordDisposalPolicyNotInForce": "Su política aún no está en vigor ese día.",
+  "recordDisposalPolicyRetired": "Su política está retirada.",
+  "recordDisposalReview": "{count, plural, one{Por revisar: {count} expediente} other{Por revisar: {count} expedientes}}",
+  "recordDisposalReviewIntro": "Ninguna política elimina estos expedientes tal como están. Se quedan como están.",
+  "recordDisposalReviewNone": "No hay expedientes por revisar.",
+  "recordDisposalReviewOther": "Alguien tiene que verlo. Esta versión de la aplicación no conoce el motivo.",
+  "recordDisposalRun": "{count, plural, =0{Elija primero expedientes} one{Eliminar {count} expediente} other{Eliminar {count} expedientes}}",
+  "recordDisposalRunning": "Se están eliminando los expedientes elegidos…",
+  "recordDisposalSeeDue": "Ver lo que vence ahora",
+  "recordDisposalShown": "{shown, plural, one{Se muestra {shown}} other{Se muestran {shown}}} de {total, plural, one{{total}} other{{total}}}.",
+  "recordDisposalTitle": "Eliminar expedientes de clientes",
+  "recordDisposalToday": "Volver a hoy",
+  "recordDisposalTotalUntold": "{count, plural, one{{count} expediente no está en la respuesta.} other{{count} expedientes no están en la respuesta.}}",
+  "recordDisposalTotals": "Hechos: {done, plural, one{{done} expediente} other{{done} expedientes}}. Dejados como están: {left, plural, one{{left} expediente} other{{left} expedientes}}. Fallidos: {failed, plural, one{{failed} expediente} other{{failed} expedientes}}.",
+  "recordDisposalUntold": "La respuesta no menciona este expediente",
+  "recordDisposalWillAnonymise": "Se hará anónimo",
+  "recordDisposalWillArchive": "Se archivará",
+  "recordDisposalWillErase": "Se borrará",
+  "recordDisposalWillOther": "Esta versión de la aplicación no sabe decir qué se haría. No se puede elegir aquí.",
   "recordedPaymentsColMatched": "Conciliado el",
   "recordedPaymentsEmpty": "Ningún pago se asignó a una factura en este periodo.",
   "recordedPaymentsMore": "Mostrar más pagos",
@@ -23880,13 +23945,54 @@
   "reportDesignErrorInvalidDesign": "Ese archivo no contiene ningún diseño legible.",
   "reportDesignErrorMalformed": "Ese archivo no es JSON legible.",
   "reportDesignErrorNotADesign": "Ese archivo no es un diseño de informe de DesKilo.",
+  "reportDesignErrorTakesNoLayout": "Este documento se imprime siempre a partir de sus bandas. No se le puede aplicar una maqueta.",
+  "@reportDesignErrorTakesNoLayout": {
+    "description": "Refusal of a file that brings a layout for a document printed from its bands only"
+  },
   "reportDesignErrorUnknownKind": "Ese diseño es de un informe que este espacio no tiene.",
   "reportDesignErrorVersion": "Ese diseño se escribió con una versión más nueva de DesKilo.",
   "reportDesignErrorWrongKind": "Ese diseño pertenece a otro informe. Ábralo e impórtelo allí.",
   "reportDesignExport": "Exportar este diseño",
+  "reportDesignFileLanguageBody": "Este archivo es el diseño para el idioma «{language}». ¿Importarlo en ese idioma?",
+  "@reportDesignFileLanguageBody": {
+    "description": "Question before a design file is imported into another language than the one on the screen: {language} is the one the file names",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignFileLanguageReplaces": "El diseño que hay allí se reemplaza. Deshacer lo recupera.",
+  "@reportDesignFileLanguageReplaces": {
+    "description": "Second paragraph of the question before a design file is imported into another language, when that language has a design"
+  },
   "reportDesignFileTypeLabel": "JSON",
   "reportDesignImport": "Importar un diseño",
   "reportDesignImported": "Diseño importado. Guarde para conservarlo.",
+  "reportDesignNoticeEmptied": "Todas las bandas están vacías. El documento se imprime como si no tuviera un diseño propio.",
+  "@reportDesignNoticeEmptied": {
+    "description": "Report editor, when every band of the open document was emptied"
+  },
+  "reportDesignNoticeInvoice": "La proforma imprime el diseño de la factura. Su primer cambio le da un diseño propio.",
+  "@reportDesignNoticeInvoice": {
+    "description": "Report editor, above a proforma without a design of its own"
+  },
+  "reportDesignNoticeLanguage": "Este idioma imprime el diseño del idioma predeterminado. Su primer cambio crea un diseño para este idioma.",
+  "@reportDesignNoticeLanguage": {
+    "description": "Report editor, above a document in a language that has no design of its own"
+  },
+  "reportDesignNoticeLayout": "La maqueta de este documento lo imprime. Estas bandas estándar solo se imprimen si la maqueta no se puede usar.",
+  "@reportDesignNoticeLayout": {
+    "description": "Report editor, above the bands of a document whose own layout prints it"
+  },
+  "reportDesignNoticeLetter": "La carta estándar imprime este documento. Su primer cambio la sustituye por su propio diseño.",
+  "@reportDesignNoticeLetter": {
+    "description": "Report editor, above a document that the shipped letter layout prints"
+  },
+  "reportDesignNoticeStandard": "Este es el diseño estándar. Su primer cambio lo convierte en el suyo.",
+  "@reportDesignNoticeStandard": {
+    "description": "Report editor, above a document nobody has designed yet"
+  },
   "reportDesignerDesign": "Diseño",
   "@reportDesignerDesign": {
     "description": "Report page designer: the editable-fields mode (#548)"
@@ -24507,6 +24613,23 @@
   "@reportFieldMeaningWorkspaceAddress": {
     "description": "#966 report guide: meaning of workspace_address"
   },
+  "reportFileLanguageConfirm": "Importar en ese idioma",
+  "@reportFileLanguageConfirm": {
+    "description": "Button of the question before a file is imported into the language it names"
+  },
+  "reportFileLanguageNotOffered": "Este archivo es para el idioma «{language}». El editor de informes no ofrece ese idioma.",
+  "@reportFileLanguageNotOffered": {
+    "description": "Refusal of a design or layout file: {language} is the language it names, which the report editor does not have",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportFileLanguageTitle": "¿Importar en otro idioma?",
+  "@reportFileLanguageTitle": {
+    "description": "Title of the question before a design or layout file is imported into the language it names, which is not the one on the screen"
+  },
   "reportGuideInsertField": "Insertar un campo…",
   "@reportGuideInsertField": {
     "description": "#966 report guide: reportGuideInsertField"
@@ -24584,6 +24707,17 @@
   "@reportImageUpload": {
     "description": "Report WYSIWYG editor + image library (#488)"
   },
+  "reportImageUploadForbidden": "La imagen no se ha guardado. Para ello hace falta el permiso «{right}»; un propietario del espacio puede concederlo en Gestión de roles.",
+  "@reportImageUploadForbidden": {
+    "description": "Notice when the server refuses to store a picture of the image library of the reports.",
+    "placeholders": {
+      "right": {
+        "type": "String",
+        "example": "Design the documents",
+        "description": "The name of the right that is missing, as the page of the roles shows it (permDesignDocuments)."
+      }
+    }
+  },
   "reportImagesBringFailed": "Estas imágenes no se cambiaron y siguen guardadas como estaban: {names}",
   "reportImagesBringToPrint": "Llevar al tamaño de impresión",
   "reportImagesBringing": "Llevando las imágenes al tamaño de impresión…",
@@ -24609,9 +24743,112 @@
   "@reportLayoutBands": {
     "description": "Chip: this document is drawn by its bands (#875)"
   },
+  "reportLayoutErrorAttribute": "La maqueta no se puede leer: en «{place}» un atributo es desconocido, falta o tiene un valor incorrecto.",
+  "@reportLayoutErrorAttribute": {
+    "description": "Refusal of a layout import: {place} is the path of an attribute that is unknown, missing or wrong",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorDoubled": "La maqueta no se puede leer: «{place}» solo puede aparecer una vez.",
+  "@reportLayoutErrorDoubled": {
+    "description": "Refusal of a layout import: {place} is the path of the zone that stands there twice",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorElement": "La maqueta no se puede leer: «{place}» no es un elemento de una maqueta.",
+  "@reportLayoutErrorElement": {
+    "description": "Refusal of a layout import: {place} is the path of an element no layout has",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorLiquid": "La maqueta no se puede leer: el marcador o la condición «{place}» no es correcto.",
+  "@reportLayoutErrorLiquid": {
+    "description": "Refusal of a layout import: {place} is the placeholder or condition Liquid cannot read",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorLooseText": "La maqueta no se puede leer: este texto está fuera de todo elemento y no se imprimiría: «{place}».",
+  "@reportLayoutErrorLooseText": {
+    "description": "Refusal of a layout import: {place} is the path and the text that stands outside every element",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorMalformed": "La maqueta no se puede leer: su XML no es correcto cerca de «{place}».",
+  "@reportLayoutErrorMalformed": {
+    "description": "Refusal of a layout import: the XML of the layout stops being XML; {place} is the line",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorNotALayout": "El archivo no contiene una maqueta. Empieza por «{place}».",
+  "@reportLayoutErrorNotALayout": {
+    "description": "Refusal of a layout import: the file holds another element than a layout; {place} is its name",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorTooTall": "La maqueta no se puede imprimir: «{place}» es más alto que una página.",
+  "@reportLayoutErrorTooTall": {
+    "description": "Refusal of a layout import: {place} is the element that is taller than a page",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorUnit": "La maqueta no se puede leer: «{place}» no es una longitud. Use mm, cm, px, pt o %.",
+  "@reportLayoutErrorUnit": {
+    "description": "Refusal of a layout import: {place} is the attribute with a length that cannot be read",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutErrorVersion": "La maqueta no se puede leer: la versión «{place}» no se conoce aquí. Actualice DesKilo e impórtela de nuevo.",
+  "@reportLayoutErrorVersion": {
+    "description": "Refusal of a layout import: the layout is of a version this app does not read; {place} is the version",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "reportLayoutExport": "Exportar XML",
   "@reportLayoutExport": {
     "description": "Button: export the layout as XML (#875)"
+  },
+  "reportLayoutFileLanguageBody": "Este archivo es la maqueta para el idioma «{language}». ¿Importarla en ese idioma?",
+  "@reportLayoutFileLanguageBody": {
+    "description": "Question before a layout file is imported into another language than the one on the screen: {language} is the one the file names",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reportLayoutFileLanguageReplaces": "La maqueta que hay allí se reemplaza. Deshacer la recupera.",
+  "@reportLayoutFileLanguageReplaces": {
+    "description": "Second paragraph of the question before a layout file is imported into another language, when that language has a layout"
   },
   "reportLayoutFileTypeLabel": "XML",
   "@reportLayoutFileTypeLabel": {
@@ -24625,13 +24862,29 @@
   "@reportLayoutImported": {
     "description": "Snack after a successful import; save is still required (#875)"
   },
-  "reportLayoutPreview": "Vista de página",
-  "@reportLayoutPreview": {
-    "description": "Button: open the page-true preview of the layout (#875)"
+  "reportLayoutInherited": "Este idioma no tiene maqueta propia: se imprime la maqueta del idioma predeterminado.",
+  "@reportLayoutInherited": {
+    "description": "Layout panel of the report editor, in a language that has no layout of its own: whose layout is printed"
   },
   "reportLayoutRemove": "Quitar la maqueta (bandas)",
   "@reportLayoutRemove": {
     "description": "Button: remove the layout so the bands print again (#875)"
+  },
+  "reportLayoutRemoveBody": "Este documento se imprimirá entonces sin esta maqueta. Deshacer la recupera.",
+  "@reportLayoutRemoveBody": {
+    "description": "Question before a layout is removed: what happens then"
+  },
+  "reportLayoutRemoveConfirm": "Quitar",
+  "@reportLayoutRemoveConfirm": {
+    "description": "Button of the question before a layout is removed"
+  },
+  "reportLayoutRemoveTitle": "¿Quitar la maqueta?",
+  "@reportLayoutRemoveTitle": {
+    "description": "Title of the question before a layout is removed"
+  },
+  "reportLayoutReplaceBody": "La maqueta de este documento se reemplaza. Deshacer la recupera.",
+  "@reportLayoutReplaceBody": {
+    "description": "Question before an imported layout replaces the one that stands there"
   },
   "reportLayoutSubtitle": "Una maqueta indica dónde se sitúa cada elemento, en mm, cm, px o %. Expórtela, edítela, compruébela con `dart run tool/report.dart check`, vuelva a importarla. Cuando existe una maqueta es la que se imprime; elimínela y vuelven a imprimirse las bandas.",
   "@reportLayoutSubtitle": {

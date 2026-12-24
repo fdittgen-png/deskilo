@@ -17,6 +17,7 @@ import {readFile, stat, writeFile} from 'node:fs/promises';
 import {gzipSync} from 'node:zlib';
 import {extname, join, normalize, resolve} from 'node:path';
 import {chromium} from 'playwright';
+import {traceGroup} from './build_layout.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
@@ -128,12 +129,7 @@ const before = log.filter((r) => r.atMs <= firstFrameAt);
 const group = (rows) => {
   const g = {};
   for (const r of rows) {
-    const key = r.path.startsWith('/assets/assets/help/images/') ? 'help_images'
-      : r.path.startsWith('/assets/assets/help/') ? 'help_text'
-      : r.path.startsWith('/assets/assets/instance/') ? 'instance_bundle'
-      : r.path.startsWith('/assets/') ? 'other_assets'
-      : r.path.startsWith('/canvaskit/') ? 'engine'
-      : r.path.endsWith('.js') ? 'scripts' : 'other';
+    const key = traceGroup(r.path);
     g[key] = (g[key] ?? 0) + r.bytes;
   }
   return g;

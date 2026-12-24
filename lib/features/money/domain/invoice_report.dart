@@ -34,11 +34,11 @@
 // in-repository callers keep working.
 import 'package:deskilo_document_model/markup_guard.dart';
 import 'package:deskilo_document_model/report_blocks.dart';
-import 'package:liquify/liquify.dart';
 
 import '../../../core/trace/trace_logger.dart';
 import 'invoice_pdf_template.dart';
 import 'report_kind.dart';
+import 'report_layout/bounded_template.dart';
 
 export 'package:deskilo_document_model/report_blocks.dart';
 
@@ -86,7 +86,7 @@ RenderedReport? renderReportBands({
       ...data,
     }, guardMarkup)! as Map<String, Object?>;
     List<ReportBlock> band(String source) => parseReportMarkup(
-          Template.parse(source, data: Map.of(seeded)).render(),
+          boundedTemplate(source)(Map.of(seeded)),
         );
     return RenderedReport(
       header: band(bands.header),
@@ -114,9 +114,10 @@ String? reportBandsError({
     ('header', bands.header),
     ('body', bands.body),
     ('footer', bands.footer),
+    ('continuation', bands.continuation),
   ]) {
     try {
-      Template.parse(source, data: Map.of(data)).render();
+      boundedTemplate(source)(Map.of(data));
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'report band $name failed',
           error: e, stackTrace: st);
