@@ -294,7 +294,7 @@ void main() {
   testWidgets('on a large window a row opens the record beside the table, '
       'with its groups and its doors, and the cross closes it', (tester) async {
     // high enough that the whole record is built: its list builds only what is near the window
-    await _open(tester, const Size(1440, 1200), record: 'c-1');
+    await _open(tester, const Size(1440, 1800), record: 'c-1');
     final header = find.byType(RecordsHeader<BillingParty>);
     expect(header, findsOneWidget);
     expect(
@@ -488,6 +488,8 @@ void main() {
   testWidgets('a code typed for the link is not dropped by a click beside '
       'the task', (tester) async {
     await _open(tester, const Size(1440, 900), record: 'c-3');
+    await tester.ensureVisible(_key('billing-customer-link-c-3'));
+    await _settle(tester);
     await tester.tap(_key('billing-customer-link-c-3'));
     await _settle(tester);
     await tester.tap(_key('billing-link-code'));

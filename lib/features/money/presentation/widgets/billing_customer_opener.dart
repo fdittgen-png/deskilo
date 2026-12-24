@@ -40,7 +40,7 @@ class BillingCustomerFlow {
     await showBillingCustomerSheet(
       context,
       commands: commands,
-      business: (id: workspaceId, country: gates.workspace?.countryCode ?? ''),
+      business: (id: workspaceId, country: gates.workspace?.countryCode ?? '', byCode: askByCode(_ref, workspaceId, NewLinkedRecordKind.customer)),
       existing: filming ? recordingBillingParty(existing) : existing,
       // how the customer usually pays: only an order reads it
       may: (
@@ -57,7 +57,6 @@ class BillingCustomerFlow {
         onSaved: (subjectId) => saved = subjectId,
         onLinked: (record) => linked = record,
       ),
-      fromCode: askByCode(_ref, workspaceId, NewLinkedRecordKind.customer),
     );
     if (saved != null && context.mounted) {
       _ref

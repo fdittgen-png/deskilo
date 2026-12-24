@@ -24,7 +24,7 @@ List<RouteBase> customerOrderRoutes(RouteEnv env) {
     GoRoute(
       path: '/money/orders',
       redirect: guard,
-      builder: (context, state) => const CustomerOrdersScreen(),
+      builder: (context, state) => CustomerOrdersScreen(customerId: Routes.customerOf(state.uri)),
       // #4795 -- an order is a child of its list: beside it on a large window, a page of its own over it below that
       routes: [
         GoRoute(
@@ -40,6 +40,7 @@ List<RouteBase> customerOrderRoutes(RouteEnv env) {
       builder: (context, state) => CustomerOrderEditorScreen(
         orderId: state.pathParameters[_orderIdParam]!,
         showMissing: Routes.showsMissing(state.uri),
+        customerId: Routes.customerOf(state.uri),
       ),
     ),
   ];

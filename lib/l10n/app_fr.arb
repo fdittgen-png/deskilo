@@ -6689,6 +6689,9 @@
   "customerContactStale": "Quelqu'un a modifié ce contact entre-temps. Il a été relu : réessayez.",
   "customerContactTooLong": "La fonction, le téléphone ou la note est trop long.",
   "customerContactsNone": "Aucun contact pour l'instant.",
+  "customerFiguresNew": "Nouveau",
+  "customerFiguresOrders": "Commandes en cours",
+  "customerFiguresTitle": "Affaires avec ce client",
   "customerGroupAdd": "Nouveau groupe",
   "customerGroupArchivedRefused": "Ce groupe de clients est archivé : aucun autre client ne peut y être placé.",
   "customerGroupCode": "Code du groupe",
@@ -19639,6 +19642,7 @@
     "description": "#5077 sales orders: the filter chip of the orders list that keeps the late orders (goods left to deliver past their day)"
   },
   "ordersNew": "Nouvelle commande",
+  "ordersOfCustomer": "Commandes de {name}",
   "ordersRemainingEmpty": "Il ne reste rien à livrer.",
   "ordersRemainingLeft": "Reste",
   "ordersRemainingLine": "Ligne",

@@ -19021,6 +19021,24 @@ abstract class AppLocalizations {
   /// **'No contact yet.'**
   String get customerContactsNone;
 
+  /// Button on a customer's record: opens a new quote, order or invoice for that customer.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get customerFiguresNew;
+
+  /// Label of the number of a customer's orders that are not yet invoiced or cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Open orders'**
+  String get customerFiguresOrders;
+
+  /// Heading on a customer's record over what it owes, its open orders and New.
+  ///
+  /// In en, this message translates to:
+  /// **'Business with this customer'**
+  String get customerFiguresTitle;
+
   /// the page of the customer groups: a label, a hint or a refusal
   ///
   /// In en, this message translates to:
@@ -54901,6 +54919,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New order'**
   String get ordersNew;
+
+  /// Above the order list while it shows one customer's orders only; it can be taken away.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders of {name}'**
+  String ordersOfCustomer(String name);
 
   /// the view of what is left to deliver, when there is nothing
   ///

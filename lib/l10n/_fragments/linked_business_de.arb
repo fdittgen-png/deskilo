@@ -66,5 +66,9 @@
   "newFromCodeBad": "Dieser Code funktioniert nicht. Es wurde nichts angelegt.",
   "newFromCodeNoAnswer": "Es kam keine Antwort. Die Verknüpfung ist vielleicht angefragt. Bitte drücken Sie erneut: Es wird nichts doppelt angelegt.",
   "newFromCodeWaits": "{name} ist angelegt. Die Verknüpfung wartet auf Antwort.",
-  "newFromCodeKnown": "{name} ist bereits vorhanden."
+  "newFromCodeKnown": "{name} ist bereits vorhanden.",
+  "customerFiguresTitle": "Geschäfte mit diesem Kunden",
+  "customerFiguresOrders": "Offene Aufträge",
+  "customerFiguresNew": "Neu",
+  "ordersOfCustomer": "Aufträge von {name}"
 }

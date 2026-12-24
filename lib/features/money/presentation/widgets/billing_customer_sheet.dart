@@ -39,7 +39,7 @@ import 'new_from_code.dart';
 Future<bool> showBillingCustomerSheet(
   BuildContext context, {
   required BillingCustomerCommands commands,
-  required ({String id, String country}) business,
+  required ({String id, String country, AskByCode? byCode}) business,
   BillingParty? existing,
   required ({
     bool change,
@@ -50,7 +50,6 @@ Future<bool> showBillingCustomerSheet(
     OfferedCustomerGroups groups,
   }) may,
   ({ValueChanged<WidgetRef> onStale, ValueChanged<String> onSaved, ValueChanged<NewLinkedRecord> onLinked})? heard,
-  AskByCode? fromCode,
 }) async {
   final l10n = context.l10n;
   final workspaceId = business.id;
@@ -68,7 +67,10 @@ Future<bool> showBillingCustomerSheet(
     onStale: heard?.onStale,
     onSaved: heard?.onSaved,
     onLinked: heard?.onLinked,
-    code: existing == null && fromCode != null ? NewFromCode(fromCode) : null,
+    code: switch (business.byCode) {
+      final ask? when existing == null => NewFromCode(ask),
+      _ => null,
+    },
     readOnly: readOnly,
   );
   final submitLabel = readOnly ? MaterialLocalizations.of(context).closeButtonLabel : l10n.commonSave;

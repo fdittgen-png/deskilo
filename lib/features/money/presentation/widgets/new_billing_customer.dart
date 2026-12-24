@@ -37,7 +37,7 @@ class WithNewBillingCustomer extends ConsumerWidget {
     final saved = await showBillingCustomerSheet(
       context,
       commands: commands,
-      business: (id: workspaceId, country: MoneyViewData.homeCountry(ref)),
+      business: (id: workspaceId, country: MoneyViewData.homeCountry(ref), byCode: askByCode(ref, workspaceId, NewLinkedRecordKind.customer)),
       may: (
         // a new customer is typed here, so there is nobody to hide while filming
         change: true,
@@ -48,7 +48,6 @@ class WithNewBillingCustomer extends ConsumerWidget {
         groups: groups,
       ),
       heard: (onStale: (_) {}, onSaved: (_) {}, onLinked: (record) => linked = record),
-      fromCode: askByCode(ref, workspaceId, NewLinkedRecordKind.customer),
     );
     if (!saved || !context.mounted) return;
     ref.invalidate(billingCustomersProvider(workspaceId));

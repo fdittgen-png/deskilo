@@ -55,15 +55,18 @@ import 'standalone_line_form.dart';
 import 'standalone_missing_text.dart';
 
 class StandaloneInvoiceScreen extends ConsumerStatefulWidget {
-  const StandaloneInvoiceScreen({super.key, this.engagementId, this.projectDraft, this.rentals});
+  const StandaloneInvoiceScreen({super.key, this.engagementId, this.projectDraft, this.rentals, this.customerId});
 
   /// The invoice the address [uri] asks for. Another address is another invoice, also when this page is already open.
   StandaloneInvoiceScreen.at(Uri uri)
     : engagementId = uri.queryParameters[engagementQuery],
       rentals = RentalInvoiceRequest.of(uri.queryParametersAll),
+      customerId = uri.queryParameters.containsKey(RentalInvoiceRequest.rentalQuery) ? null : Routes.customerOf(uri),
       projectDraft = null,
       super(key: ValueKey(uri.query));
   final Map<String, Object?>? projectDraft;
+  /// The customer an empty invoice is for; null: the person chooses one.
+  final String? customerId;
 
   /// #4636 -- the direct engagement this invoice bills: its customer and its line are written in, and the issued line is
   /// linked to it.
@@ -81,7 +84,7 @@ class StandaloneInvoiceScreen extends ConsumerStatefulWidget {
 
 class _State extends ConsumerState<StandaloneInvoiceScreen> {
   StandaloneSaved? _projectBasis;
-  final _doc = CommercialDocumentDraft();
+  late final _doc = CommercialDocumentDraft()..subject = widget.customerId;
 
   /// The one issue attempt: the checked invoice, what is missing, the request, an answer that did not come.
   late final IssueAttempt<StandaloneSaved, StandaloneIssued> _attempt = IssueAttempt(
@@ -149,7 +152,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
       return;
     }
     final id = widget.engagementId;
-    if (id == null) return _rentals.start(widget.rentals);
+    if (id == null) return widget.customerId == null ? _rentals.start(widget.rentals) : _rentals.startChosen();
     _waiting = true;
     final workspaceId = ref.read(invoicingBusinessProvider).id;
     ref.listenManual(serviceFulfilmentProvider((workspaceId: workspaceId, fulfilmentId: id)), (_, next) {

@@ -51,7 +51,7 @@ import '../widgets/seller_facts_way.dart';
 import 'money_view_data.dart';
 
 class CustomerQuoteEditorScreen extends ConsumerStatefulWidget {
-  const CustomerQuoteEditorScreen({super.key, required this.quoteId, this.showMissing = false});
+  const CustomerQuoteEditorScreen({super.key, required this.quoteId, this.showMissing = false, this.customerId});
 
   /// The quote being edited, or `new`.
   final String quoteId;
@@ -59,12 +59,16 @@ class CustomerQuoteEditorScreen extends ConsumerStatefulWidget {
   /// Whether the editor opens at the first part the draft still lacks.
   final bool showMissing;
 
+  /// The customer a new quote is for; null: the person chooses one.
+  final String? customerId;
+
   @override
   ConsumerState<CustomerQuoteEditorScreen> createState() => _EditorState();
 }
 
 class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
-  late final QuoteEditorForm _form = QuoteEditorForm(_isNew ? null : widget.quoteId);
+  late final QuoteEditorForm _form = QuoteEditorForm(_isNew ? null : widget.quoteId)
+    ..doc.subject = _isNew ? widget.customerId : null;
 
   bool get _isNew => widget.quoteId == newQuoteId;
 
@@ -84,6 +88,17 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     currency: ref.read(invoicingBusinessProvider).currency,
     changed: _form.changed,
   );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // a new quote that opens with its customer holds no edit yet: leaving it asks nothing
+    if (_isNew && !_form.loaded && !_opened) _form.markClean(context);
+    _opened = true;
+  }
+
+  /// Whether the form was shown once.
+  bool _opened = false;
 
   @override
   void dispose() {

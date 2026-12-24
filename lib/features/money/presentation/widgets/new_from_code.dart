@@ -94,5 +94,7 @@ void tellNewFromCode(BuildContext context, WidgetRef ref, String workspaceId, Ne
     ..invalidate(billingPartyLinksProvider(workspaceId))
     ..invalidate(partyLinksProvider((workspaceId, PartyLinkKind.supplier)));
   final l10n = context.l10n;
-  AppSnack.success(context, record.replayed ? l10n.newFromCodeKnown(record.name) : l10n.newFromCodeWaits(record.name));
+  // while the screen is filmed a real business keeps its invented name here too
+  final name = filmedName(ref, record.recordId, record.name);
+  AppSnack.success(context, record.replayed ? l10n.newFromCodeKnown(name) : l10n.newFromCodeWaits(name));
 }

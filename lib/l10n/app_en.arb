@@ -16743,6 +16743,18 @@
   "@customerContactsNone": {
     "description": "said in a customer's contacts section when the customer has no contact"
   },
+  "customerFiguresNew": "New",
+  "@customerFiguresNew": {
+    "description": "Button on a customer's record: opens a new quote, order or invoice for that customer."
+  },
+  "customerFiguresOrders": "Open orders",
+  "@customerFiguresOrders": {
+    "description": "Label of the number of a customer's orders that are not yet invoiced or cancelled."
+  },
+  "customerFiguresTitle": "Business with this customer",
+  "@customerFiguresTitle": {
+    "description": "Heading on a customer's record over what it owes, its open orders and New."
+  },
   "customerGroupAdd": "New group",
   "@customerGroupAdd": {
     "description": "the page of the customer groups: a label, a hint or a refusal"
@@ -46911,6 +46923,15 @@
   "ordersNew": "New order",
   "@ordersNew": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "ordersOfCustomer": "Orders of {name}",
+  "@ordersOfCustomer": {
+    "description": "Above the order list while it shows one customer's orders only; it can be taken away.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "ordersRemainingEmpty": "Nothing is left to deliver.",
   "@ordersRemainingEmpty": {

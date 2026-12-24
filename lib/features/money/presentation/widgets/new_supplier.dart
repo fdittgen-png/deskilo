@@ -56,10 +56,9 @@ class WithNewSupplier extends ConsumerWidget {
       context,
       null,
       reference: reference,
-      business: (country: MoneyViewData.homeCountry(ref), lookupWorkspaceId: lookupOn ? workspaceId : null),
+      business: (country: MoneyViewData.homeCountry(ref), lookupWorkspaceId: lookupOn ? workspaceId : null, byCode: askByCode(ref, workspaceId, NewLinkedRecordKind.supplier)),
       compared: compared,
       onSave: (draft) => command.save(workspaceId, draft),
-      fromCode: askByCode(ref, workspaceId, NewLinkedRecordKind.supplier),
     );
     if (!context.mounted) return;
     switch (result) {

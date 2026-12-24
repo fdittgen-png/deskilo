@@ -58,7 +58,7 @@ import '../standalone/standalone_line_form.dart' show StandaloneLineForm;
 import 'money_view_data.dart';
 
 class CustomerOrderEditorScreen extends ConsumerStatefulWidget {
-  const CustomerOrderEditorScreen({super.key, required this.orderId, this.showMissing = false});
+  const CustomerOrderEditorScreen({super.key, required this.orderId, this.showMissing = false, this.customerId});
 
   /// The order being edited, or `new`.
   final String orderId;
@@ -66,13 +66,17 @@ class CustomerOrderEditorScreen extends ConsumerStatefulWidget {
   /// Whether the editor opens at the first part the draft still lacks.
   final bool showMissing;
 
+  /// The customer a new order is for; null: the person chooses one.
+  final String? customerId;
+
   @override
   ConsumerState<CustomerOrderEditorScreen> createState() => _EditorState();
 }
 
 
 class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
-  late final OrderEditorForm _form = OrderEditorForm(_isNew ? null : widget.orderId);
+  late final OrderEditorForm _form = OrderEditorForm(_isNew ? null : widget.orderId)
+    ..doc.subject = _isNew ? widget.customerId : null;
 
   bool get _isNew => widget.orderId == newOrderId;
 

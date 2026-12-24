@@ -66,5 +66,9 @@
   "newFromCodeBad": "Ce code ne fonctionne pas. Rien n’a été ajouté.",
   "newFromCodeNoAnswer": "Aucune réponse n’est arrivée. Le lien est peut-être demandé. Veuillez appuyer à nouveau : rien n’est ajouté deux fois.",
   "newFromCodeWaits": "{name} est ajouté. Le lien attend une réponse.",
-  "newFromCodeKnown": "{name} est déjà présent."
+  "newFromCodeKnown": "{name} est déjà présent.",
+  "customerFiguresTitle": "Affaires avec ce client",
+  "customerFiguresOrders": "Commandes en cours",
+  "customerFiguresNew": "Nouveau",
+  "ordersOfCustomer": "Commandes de {name}"
 }

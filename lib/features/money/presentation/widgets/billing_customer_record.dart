@@ -31,6 +31,7 @@ import 'billing_party_link_dialog.dart';
 import 'billing_party_link_texts.dart';
 import 'customer_addresses_section.dart';
 import 'customer_contacts_section.dart';
+import 'customer_figures_section.dart';
 import 'held_classes_card.dart';
 import 'linked_business_details.dart';
 import 'linked_business_write.dart';
@@ -138,6 +139,7 @@ class BillingCustomerRecord extends ConsumerWidget {
             child: Text(l10n.billingCustomerArchivedNote, key: const ValueKey('billing-customer-archived-note')),
           ),
         if (canManage) _actions(context, ref),
+        CustomerFiguresSection(workspaceId: workspaceId, customer: customer),
         _Section(
           title: l10n.billingCustomerIdentity,
           fields: [

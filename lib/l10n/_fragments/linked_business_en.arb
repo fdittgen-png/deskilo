@@ -371,5 +371,26 @@
         "type": "String"
       }
     }
+  },
+  "customerFiguresTitle": "Business with this customer",
+  "@customerFiguresTitle": {
+    "description": "Heading on a customer's record over what it owes, its open orders and New."
+  },
+  "customerFiguresOrders": "Open orders",
+  "@customerFiguresOrders": {
+    "description": "Label of the number of a customer's orders that are not yet invoiced or cancelled."
+  },
+  "customerFiguresNew": "New",
+  "@customerFiguresNew": {
+    "description": "Button on a customer's record: opens a new quote, order or invoice for that customer."
+  },
+  "ordersOfCustomer": "Orders of {name}",
+  "@ordersOfCustomer": {
+    "description": "Above the order list while it shows one customer's orders only; it can be taken away.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -59,15 +59,15 @@ class SupplierDialogLinked extends SupplierDialogResult {
 /// the person's own: a new supplier starts in its `country`, and with
 /// `lookupWorkspaceId` the form offers Find by VAT number, which fills the
 /// fields from a registry for review. [compared] is what the duplicate checks
-/// read and how a message names one of them. With [fromCode] a new supplier can be made from the code of its business.
+/// read and how a message names one of them. With a [business] that can ask by code, a new supplier can be made from the
+/// code of its business.
 Future<SupplierDialogResult?> showSupplierDialog(
   BuildContext context,
   Supplier? supplier, {
   required Future<String?> Function(SupplierDraft draft) onSave,
   required TaxReferenceSet reference,
-  required ({String country, String? lookupWorkspaceId}) business,
+  required ({String country, String? lookupWorkspaceId, AskByCode? byCode}) business,
   SuppliersCompared compared = (existing: const [], labelOf: supplierOwnLabel),
-  AskByCode? fromCode,
 }) => showTask<SupplierDialogResult>(
   context,
   size: TaskSize.standard,
@@ -79,7 +79,7 @@ Future<SupplierDialogResult?> showSupplierDialog(
     existing: compared.existing,
     labelOf: compared.labelOf,
     reference: reference,
-    fromCode: fromCode,
+    fromCode: business.byCode,
   ),
 );
 

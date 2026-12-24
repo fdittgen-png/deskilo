@@ -12696,6 +12696,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get customerContactsNone => 'Aucun contact pour l\'instant.';
 
   @override
+  String get customerFiguresNew => 'Nouveau';
+
+  @override
+  String get customerFiguresOrders => 'Commandes en cours';
+
+  @override
+  String get customerFiguresTitle => 'Affaires avec ce client';
+
+  @override
   String get customerGroupAdd => 'Nouveau groupe';
 
   @override
@@ -35695,6 +35704,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ordersNew => 'Nouvelle commande';
+
+  @override
+  String ordersOfCustomer(String name) {
+    return 'Commandes de $name';
+  }
 
   @override
   String get ordersRemainingEmpty => 'Il ne reste rien à livrer.';

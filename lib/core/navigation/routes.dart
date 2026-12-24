@@ -235,6 +235,19 @@ abstract final class Routes {
     path: invoicingStandaloneNew,
     queryParameters: {'customer': customerId, 'rental': reservationIds.isEmpty ? 'due' : reservationIds},
   ).toString();
+
+  /// The address parameter that names the customer a page is opened for.
+  static const customerQuery = 'customer';
+
+  /// The page at [path] for [customerId]: a new quote, order or invoice of that customer, or its orders.
+  static String forCustomer(String path, String customerId) =>
+      Uri(path: path, queryParameters: {customerQuery: customerId}).toString();
+
+  /// The customer the address [uri] names; null when it names none.
+  static String? customerOf(Uri uri) => switch (uri.queryParameters[customerQuery]) {
+    final id? when id.isNotEmpty => id,
+    _ => null,
+  };
   static String mcpConfirm(String id) =>
       '/mcp/confirm/${Uri.encodeComponent(id)}';
   static String member(String memberId) => '/member/$memberId';

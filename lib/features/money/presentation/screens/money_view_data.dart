@@ -148,6 +148,10 @@ class MoneyViewData {
   /// The permission names used by the purchase entry points.
   /// #4643 -- the rights a money page asks, by their enum behind one door.
   static bool mayIssueInvoices(WidgetRef ref) => ref.watch(mayIssueInvoicesProvider);
+
+  /// Whether the person reads what customers owe and what they ordered: who issues invoices or reads the finances does.
+  static bool mayReadCustomerMoney(WidgetRef ref) =>
+      mayIssueInvoices(ref) || purchasePermissionNames(ref).contains('viewFinances');
   static bool mayManageBillingCustomers(WidgetRef ref) => ref.watch(mayManageBillingCustomersProvider);
 
   /// Whether the person may add to the business's own lists: a service category, for one.
@@ -207,6 +211,9 @@ class MoneyViewData {
 
   /// Whether the project book is available: its pages are shown, and an order may be a project order.
   bool get projectBookOn => features.contains(WorkspaceFeature.standaloneInvoicing);
+
+  /// Whether the business writes invoices for goods or services.
+  bool get itemisedInvoicesOn => features.contains(WorkspaceFeature.standaloneInvoicing);
 
   bool _on(WorkspaceFeature f) => features.contains(f);
 
