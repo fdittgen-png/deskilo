@@ -22,18 +22,21 @@ String reportDraftKey(String lang, String doc) =>
 /// [drafts] are the bands by [reportDraftKey], each with its strip of
 /// page 2, which is stored as the draft has it: an empty one takes the
 /// stored one away. They come with [layoutDrafts], layouts by the same key,
-/// '' removing the layout of that language; [textDrafts] the owner's
-/// texts by language, '' being the default language.
+/// '' removing the layout of that language; [textDrafts] are the changed
+/// texts of the owner by language, '' being the default language, each by
+/// its key and null when it was taken away ([textChanges]).
 ///
 /// A draft whose bands say what would print without them is stored as no
 /// bands at all, so that the document goes on following the design that
-/// stands in its place: [standardOf] gives the shipped one.
+/// stands in its place ([shipped]). Where a layout would print without them
+/// they are stored all the same: they are what makes the document print from
+/// bands.
 InvoicePdfTemplate assembleReportTemplate({
   required InvoicePdfTemplate stored,
   required Map<String, ReportBands> drafts,
   Map<String, String> layoutDrafts = const {},
-  Map<String, Map<String, String>> textDrafts = const {},
-  required StandardBandsOf standardOf,
+  Map<String, Map<String, String?>> textDrafts = const {},
+  required ShippedDesigns shipped,
   required int reminderLevels,
 }) {
   final kinds = reportKinds(reminderLevels: reminderLevels);
@@ -54,13 +57,13 @@ InvoicePdfTemplate assembleReportTemplate({
 
   var template = fold(stored, '');
   final defaultTexts = textDrafts[''];
-  if (defaultTexts != null) template = template.copyWith(texts: defaultTexts);
+  if (defaultTexts != null) template = template.copyWith(texts: _withTexts(template.texts, defaultTexts));
   for (final lang in reportTemplateLanguages) {
     final edited = [...drafts.keys, ...layoutDrafts.keys].any((key) => key.startsWith('$lang|'));
     final texts = textDrafts[lang];
     if (!edited && texts == null) continue;
     var overlay = fold(stored.translations[lang] ?? InvoicePdfTemplate.empty, lang);
-    if (texts != null) overlay = overlay.copyWith(texts: texts);
+    if (texts != null) overlay = overlay.copyWith(texts: _withTexts(overlay.texts, texts));
     template = template.withTranslation(lang, overlay);
   }
   // The default language first, and each kind after the one that lends it its design: a design is compared with what is
@@ -69,8 +72,9 @@ InvoicePdfTemplate assembleReportTemplate({
     for (final kind in kinds) {
       final draft = drafts[reportDraftKey(lang, kind.id)];
       if (draft == null || !draft.hasBands) continue;
-      if (sameBands(draft, bandsInPlaceOf(template, kind, lang, standardOf: standardOf))) {
-        template = _withBandsIn(template, kind, lang, ReportBands.empty);
+      if (sameBands(draft, bandsInPlaceOf(template, kind, lang, standardOf: shipped.standardOf))) {
+        final without = withoutBandsOf(template, kind, lang);
+        if (!shipped.layoutPrints(without, kind, lang)) template = without;
       }
     }
   }
@@ -81,6 +85,38 @@ InvoicePdfTemplate assembleReportTemplate({
 /// template language [lang].
 typedef StandardBandsOf = ReportBands Function(String lang, String doc);
 
+/// Whether a layout, the business's own or the standard letter, prints the
+/// document [kind] in the language [lang] of [template].
+typedef LayoutPrints = bool Function(InvoicePdfTemplate template, ReportKind kind, String lang);
+
+/// What prints a document that has no design of its own.
+class ShippedDesigns {
+  const ShippedDesigns(this.standardOf, {this.layoutPrints = _noLayout});
+
+  /// Gives the bands the app ships.
+  final StandardBandsOf standardOf;
+
+  /// Says where a layout comes before them; without a word about it, nowhere.
+  final LayoutPrints layoutPrints;
+
+  /// The answer of a business whose documents all print from bands.
+  static bool _noLayout(InvoicePdfTemplate template, ReportKind kind, String lang) => false;
+}
+
+/// What makes [after] of [before], text by text: the ones that are new or say
+/// something else, and null for the ones that are gone.
+Map<String, String?> textChanges(Map<String, String> before, Map<String, String> after) => {
+      for (final MapEntry(:key, :value) in after.entries)
+        if (before[key] != value) key: value,
+      for (final key in before.keys)
+        if (!after.containsKey(key)) key: null,
+    };
+
+/// [texts] with the [changes] that [textChanges] found.
+Map<String, String> _withTexts(Map<String, String> texts, Map<String, String?> changes) => {
+      for (final MapEntry(:key, :value) in {...texts, ...changes}.entries) key: ?value,
+    };
+
 /// The bands that stand in the place of own ones of [kind] in [lang]: what
 /// [template] has for it without them. That is the design of the default
 /// language, for a proforma the invoice's, and else the standard.
@@ -90,13 +126,17 @@ ReportBands bandsInPlaceOf(
   String lang, {
   required StandardBandsOf standardOf,
 }) {
-  final seen = _withBandsIn(template, kind, lang, ReportBands.empty).forLocale(lang);
+  final seen = withoutBandsOf(template, kind, lang).forLocale(lang);
   for (final id in kind.designedBy) {
     final bands = bandsOf(seen, reportKindById(id, reminderLevels: kMaxReminderLevels)!);
     if (bands.hasBands) return bands;
   }
   return standardOf(lang, kind.id);
 }
+
+/// [template] without the bands that [kind] has of its own in [lang].
+InvoicePdfTemplate withoutBandsOf(InvoicePdfTemplate template, ReportKind kind, String lang) =>
+    _withBandsIn(template, kind, lang, ReportBands.empty);
 
 /// [template] with the [bands] of [kind] in the language [lang].
 InvoicePdfTemplate _withBandsIn(InvoicePdfTemplate template, ReportKind kind, String lang, ReportBands bands) {

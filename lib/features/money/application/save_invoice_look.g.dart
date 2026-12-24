@@ -53,4 +53,4 @@ final class SaveInvoiceLookProvider
   }
 }
 
-String _$saveInvoiceLookHash() => r'b3a4f939a037016968f72e553bb2f2e583405361';
+String _$saveInvoiceLookHash() => r'28646e9bb8dd45665960e94c5ad61c86b7b5185d';

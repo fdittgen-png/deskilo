@@ -107,16 +107,17 @@ void main() {
         reason: 'identity and mentions in the same row update (#1532)');
   });
 
-  test('the template is read-modify-written, not replaced', () async {
-    final money = DemoMoney();
+  test('a moved window goes into the designs as they are stored now', () async {
+    final money = DemoMoney()
+      ..pdfTemplate = const InvoicePdfTemplate(header: 'Association Pézenas');
     final workspace = FakeWorkspaceRepository.withWorkspace();
 
     // #869 — a design saved from the report editor must survive a screen
-    // that only means to move the envelope window.
-    const existing = InvoicePdfTemplate(header: 'Association Pézenas');
+    // that only means to move the envelope window, and that opened before.
+    const shown = InvoicePdfTemplate(header: 'Before');
 
     await LegalIdentity(money.reportTemplates, workspace, money.taxReporting)
-        .save(_request, currentTemplate: existing);
+        .save(_request, currentTemplate: shown);
 
     final written = money.pdfTemplate;
     expect(written.addressWindow, AddressWindow.left);

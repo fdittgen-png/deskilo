@@ -44445,6 +44445,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportBadgesTitle => 'Badge dei membri';
 
   @override
+  String reportBandErrorLiquid(String place) {
+    return 'Il segnaposto o la condizione «$place» non è corretto.';
+  }
+
+  @override
   String get reportBusinessDesignNotPrinted =>
       'Non è stato possibile stampare il layout proprio dell\'attività; ne è stato usato un altro.';
 
@@ -44492,6 +44497,24 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get reportCoversVat =>
       'Le dichiarazioni IVA di ogni periodo, preparate dalle fatture emesse.';
+
+  @override
+  String reportDesignCannotPrint(
+    String document,
+    String language,
+    String cause,
+  ) {
+    return 'Non salvato. $document ($language) non può essere stampato. $cause';
+  }
+
+  @override
+  String reportDesignCauseIn(String place, String cause) {
+    return '$place: $cause';
+  }
+
+  @override
+  String get reportDesignCauseUnknown =>
+      'Con questo modello non si può comporre la pagina.';
 
   @override
   String get reportDesignEmpty => 'Banda vuota — aggiunga un elemento sotto.';
@@ -44546,6 +44569,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Modello importato. Salvi per conservarlo.';
 
   @override
+  String get reportDesignNotSaved =>
+      'Non salvato. Le Sue modifiche sono ancora aperte qui. Riprovi.';
+
+  @override
   String get reportDesignNoticeEmptied =>
       'Tutte le bande sono vuote. Il documento viene stampato come se non avesse un modello proprio.';
 
@@ -44568,6 +44595,18 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get reportDesignNoticeStandard =>
       'Questo è il modello standard. La Sua prima modifica lo rende Suo.';
+
+  @override
+  String get reportDesignPlaceBody => 'Corpo';
+
+  @override
+  String get reportDesignPlaceFooter => 'Piè di pagina';
+
+  @override
+  String get reportDesignPlaceHeader => 'Intestazione';
+
+  @override
+  String get reportDesignPlaceStrip => 'Striscia di pagina 2';
 
   @override
   String get reportDesignerDesign => 'Progetto';

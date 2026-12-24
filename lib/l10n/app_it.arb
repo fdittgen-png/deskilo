@@ -23936,6 +23936,15 @@
   "@reportBadgesTitle": {
     "description": "#671 - report document text (reportBadgesTitle)"
   },
+  "reportBandErrorLiquid": "Il segnaposto o la condizione «{place}» non è corretto.",
+  "@reportBandErrorLiquid": {
+    "description": "Why a band of a design cannot be filled, after the name of the band: {place} is the placeholder or condition at fault",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "reportBusinessDesignNotPrinted": "Non è stato possibile stampare il layout proprio dell'attività; ne è stato usato un altro.",
   "reportCoaAccounts": "Conti suggeriti",
   "@reportCoaAccounts": {
@@ -23977,6 +23986,37 @@
   "reportCoversOverview": "Ciò che la attende, poi le cifre che può leggere.",
   "reportCoversRegister": "Ogni fattura su una riga: data, nome, importo e stato.",
   "reportCoversVat": "Le dichiarazioni IVA di ogni periodo, preparate dalle fatture emesse.",
+  "reportDesignCannotPrint": "Non salvato. {document} ({language}) non può essere stampato. {cause}",
+  "@reportDesignCannotPrint": {
+    "description": "Refusal of Save in the report editor: {document} is the document, {language} the language of its design, {cause} the sentence that names the place and the reason",
+    "placeholders": {
+      "document": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignCauseIn": "{place}: {cause}",
+  "@reportDesignCauseIn": {
+    "description": "Where a band of a design is at fault: {place} is the band, {cause} the reason as a sentence",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "cause": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDesignCauseUnknown": "Con questo modello non si può comporre la pagina.",
+  "@reportDesignCauseUnknown": {
+    "description": "Reason why a design cannot be printed when no place in it is known"
+  },
   "reportDesignEmpty": "Banda vuota — aggiunga un elemento sotto.",
   "@reportDesignEmpty": {
     "description": "True WYSIWYG design surface (#498)"
@@ -24008,6 +24048,10 @@
   "reportDesignFileTypeLabel": "JSON",
   "reportDesignImport": "Importa un modello",
   "reportDesignImported": "Modello importato. Salvi per conservarlo.",
+  "reportDesignNotSaved": "Non salvato. Le Sue modifiche sono ancora aperte qui. Riprovi.",
+  "@reportDesignNotSaved": {
+    "description": "Said when Save in the report editor failed for a reason the app does not know: nothing was stored, the draft is still on the page"
+  },
   "reportDesignNoticeEmptied": "Tutte le bande sono vuote. Il documento viene stampato come se non avesse un modello proprio.",
   "@reportDesignNoticeEmptied": {
     "description": "Report editor, when every band of the open document was emptied"
@@ -24031,6 +24075,22 @@
   "reportDesignNoticeStandard": "Questo è il modello standard. La Sua prima modifica lo rende Suo.",
   "@reportDesignNoticeStandard": {
     "description": "Report editor, above a document nobody has designed yet"
+  },
+  "reportDesignPlaceBody": "Corpo",
+  "@reportDesignPlaceBody": {
+    "description": "The body band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceFooter": "Piè di pagina",
+  "@reportDesignPlaceFooter": {
+    "description": "The footer band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceHeader": "Intestazione",
+  "@reportDesignPlaceHeader": {
+    "description": "The header band, as the place of a fault in a design"
+  },
+  "reportDesignPlaceStrip": "Striscia di pagina 2",
+  "@reportDesignPlaceStrip": {
+    "description": "The strip at the top of every page after the first, as the place of a fault in a design"
   },
   "reportDesignerDesign": "Progetto",
   "@reportDesignerDesign": {

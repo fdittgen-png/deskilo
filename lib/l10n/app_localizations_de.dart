@@ -44521,6 +44521,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportBadgesTitle => 'Mitglieder-Badges';
 
   @override
+  String reportBandErrorLiquid(String place) {
+    return 'Der Platzhalter oder die Bedingung „$place“ stimmt nicht.';
+  }
+
+  @override
   String get reportBusinessDesignNotPrinted =>
       'Das eigene Layout des Unternehmens konnte nicht gedruckt werden; ein anderes wurde verwendet.';
 
@@ -44568,6 +44573,24 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reportCoversVat =>
       'Die Umsatzsteuererklärungen jedes Zeitraums, aus den ausgestellten Rechnungen erstellt.';
+
+  @override
+  String reportDesignCannotPrint(
+    String document,
+    String language,
+    String cause,
+  ) {
+    return 'Nicht gespeichert. $document ($language) lässt sich nicht drucken. $cause';
+  }
+
+  @override
+  String reportDesignCauseIn(String place, String cause) {
+    return '$place: $cause';
+  }
+
+  @override
+  String get reportDesignCauseUnknown =>
+      'Aus diesem Design lässt sich keine Seite machen.';
 
   @override
   String get reportDesignEmpty =>
@@ -44624,6 +44647,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vorlage importiert. Zum Behalten speichern.';
 
   @override
+  String get reportDesignNotSaved =>
+      'Nicht gespeichert. Ihre Änderungen sind hier noch offen. Versuchen Sie es noch einmal.';
+
+  @override
   String get reportDesignNoticeEmptied =>
       'Alle Bänder sind leer. Das Dokument wird gedruckt, als hätte es keine eigene Gestaltung.';
 
@@ -44646,6 +44673,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reportDesignNoticeStandard =>
       'Das ist die Standardgestaltung. Ihre erste Änderung macht sie zu Ihrer eigenen.';
+
+  @override
+  String get reportDesignPlaceBody => 'Hauptteil';
+
+  @override
+  String get reportDesignPlaceFooter => 'Fuß';
+
+  @override
+  String get reportDesignPlaceHeader => 'Kopf';
+
+  @override
+  String get reportDesignPlaceStrip => 'Streifen ab Seite 2';
 
   @override
   String get reportDesignerDesign => 'Entwurf';

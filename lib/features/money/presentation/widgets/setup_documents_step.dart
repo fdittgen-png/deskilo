@@ -101,7 +101,7 @@ class _DocumentsPageState extends ConsumerState<_DocumentsPage> {
       errorText: l10n.setupGrowSaveFailed,
       action: () => ref
           .read(saveInvoiceLookProvider)
-          .apply(widget.workspaceId, widget.stored, look.bands),
+          .apply(widget.workspaceId, look.bands),
     );
     ref.invalidate(invoicePdfTemplateProvider);
     if (!mounted) return;

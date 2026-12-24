@@ -11216,6 +11216,10 @@ Un documento es una página hecha de **bandas**. La *cabecera* lleva su membrete
 
 El diseñador se abre con lo que se imprime hoy. Un documento que nadie ha diseñado muestra el diseño estándar, y una línea encima lo dice. Su primer cambio se añade a ese diseño y lo convierte en el suyo; hasta entonces no se guarda nada. Un idioma sin diseño propio muestra del mismo modo el del idioma predeterminado, y una proforma el de la factura. Cuando la carta estándar imprime un documento, su primer cambio sustituye la carta. **Restablecer al modelo por defecto** retira su propio diseño: el documento vuelve al estándar y un idioma, al idioma predeterminado. Solo pregunta si hay un diseño propio que perder, y Deshacer lo recupera.
 
+Dos personas pueden trabajar en los diseños al mismo tiempo. Guardar cambia solo lo que usted ha cambiado: lo que otra persona guardó mientras su página estaba abierta se conserva. Si las dos cambiaron el mismo documento en el mismo idioma, vale lo último que se guardó. Si no se pueden leer los diseños guardados, no se guarda nada y su trabajo sigue abierto en la página.
+
+Antes de guardar, el diseñador imprime como prueba cada diseño que usted ha cambiado: con su documento más reciente de ese tipo, si lo hay, con un ejemplo que tiene todos los campos llenos y sin datos. Si uno no se puede imprimir, no se guarda nada. El mensaje nombra el documento, el idioma, el lugar y la causa, y se abre ese documento. Un diseño que usted no ha cambiado no se comprueba y nunca le impide guardar. Las imágenes no forman parte de la prueba.
+
 | Pieza | Qué le da | Elíjala cuando |
 |---|---|---|
 | Ajustes preestablecidos (**Profesional**, **Clásico**, **Sencillo**, **Detallado**, **Carta formal**) | Un diseño terminado para empezar. Los ajustes difieren para facturas, proformas, extractos, acuerdos y recordatorios; los documentos estructurales tienen un único diseño incluido | Siempre: empiece por **Profesional** y cambie poco |
