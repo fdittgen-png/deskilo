@@ -27,6 +27,7 @@ import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/customer_quote.dart';
+import '../../domain/order_next_step.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_quote_providers.dart';
 import '../quotes/quote_text.dart';
@@ -193,7 +194,7 @@ class _QuotesTable extends StatelessWidget {
           keeps: (q) => stands(q, QuoteStatus.accepted),
         ),
       ],
-      amountOf: (q) => switch (q.shown?.totals) {
+      amountOf: (q) => switch (q.saidTotals) {
         final totals? => (currency: totals.currency, minor: totals.totalCents),
         null => null,
       },
@@ -225,7 +226,7 @@ class _QuotesTable extends StatelessWidget {
           sortKey: (q) => q.status.index,
           cell: (_, q) => Align(
             alignment: AlignmentDirectional.centerStart,
-            child: quoteStatusChip(l10n, q),
+            child: quoteRowChip(l10n, q),
           ),
         ),
         RecordColumn(
@@ -241,7 +242,7 @@ class _QuotesTable extends StatelessWidget {
           label: l10n.invoiceRegisterTotal,
           numeric: true,
           flex: 3,
-          sortKey: (q) => q.shown?.totals?.totalCents ?? 0,
+          sortKey: (q) => q.saidTotals?.totalCents ?? 0,
           cell: (_, q) => Text(amount(q)),
         ),
       ],
@@ -258,7 +259,7 @@ class _QuotesTable extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               if (amount(q).isNotEmpty) Text(amount(q)),
-              quoteStatusChip(l10n, q),
+              quoteRowChip(l10n, q),
             ],
           ),
         );

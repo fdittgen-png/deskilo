@@ -43,8 +43,11 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   ({DocumentHandover handover, Map<String, HandoverAddress> to})? Function(String workspaceId, String id) destinations =
       (_, _) => null;
 
-  /// Told when the carrier of a delivery of [orderId] was said.
-  void Function(String orderId) onTracked = (_) {};
+  /// Told when the delivery [deliveryId] of [orderId] was made.
+  void Function(String orderId, String deliveryId, DateTime at) onDelivered = (_, _, _) {};
+
+  /// Told when the carrier of the delivery [deliveryId] of [orderId] was said.
+  void Function(String orderId, String deliveryId) onTracked = (_, _) {};
 
   /// How the goods of [lines] change hands from the document [id] and the one address they go to, as a delivery keeps it.
   DocumentHandover _went(String workspaceId, String id, Iterable<String> lines) {
@@ -166,6 +169,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
         handover: _went(workspaceId, orderId, lines.keys),
       ),
     ));
+    onDelivered(orderId, id, at);
     return _requests[requestId] = DeliveryMade(deliveryId: id, replayed: false);
   }
 
@@ -239,7 +243,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
         carriage: carriage,
       ),
     );
-    if (destinations(workspaceId, sourceId) != null) onTracked(sourceId);
+    if (destinations(workspaceId, sourceId) != null) onTracked(sourceId, delivery.id);
   }
 
   /// The line's number on [invoice], counted from 1.
