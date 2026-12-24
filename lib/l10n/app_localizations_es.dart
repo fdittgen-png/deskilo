@@ -57473,6 +57473,128 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get supplierCreditNoteAmount => 'Importe devuelto, con IVA';
+
+  @override
+  String supplierCreditNoteAtMost(String most) {
+    return 'Como máximo $most';
+  }
+
+  @override
+  String supplierCreditNoteBillOwes(String amount) {
+    return 'Quedarán $amount por pagar de la factura';
+  }
+
+  @override
+  String get supplierCreditNoteBillPick => '¿Qué factura corrige?';
+
+  @override
+  String supplierCreditNoteBilled(String what) {
+    return 'En la factura: $what';
+  }
+
+  @override
+  String supplierCreditNoteCorrects(String reference) {
+    return 'Corrige la factura $reference';
+  }
+
+  @override
+  String get supplierCreditNoteDate => 'Fecha del abono';
+
+  @override
+  String supplierCreditNoteDateBefore(String date) {
+    return 'Es anterior a la fecha de la factura, $date.';
+  }
+
+  @override
+  String supplierCreditNoteForBill(String reference) {
+    return 'Para la factura $reference';
+  }
+
+  @override
+  String get supplierCreditNoteHint =>
+      'El proveedor anula parte de una factura';
+
+  @override
+  String get supplierCreditNoteLines => 'Lo que se devuelve';
+
+  @override
+  String get supplierCreditNoteListed => 'Abonos de esta factura';
+
+  @override
+  String get supplierCreditNoteNoBills =>
+      'No hay ninguna factura aprobada que corregir. Un abono siempre nombra la factura que corrige.';
+
+  @override
+  String get supplierCreditNoteNothing =>
+      'Todavía no se devuelve nada. Indíquelo al menos en una línea.';
+
+  @override
+  String get supplierCreditNoteNothingLeft => 'Ya abonado';
+
+  @override
+  String get supplierCreditNoteNumber => 'Número del abono';
+
+  @override
+  String get supplierCreditNoteNumberMissing =>
+      'Introduzca el número impreso en el abono';
+
+  @override
+  String get supplierCreditNoteOpenBills => 'Facturas abiertas y retenidas';
+
+  @override
+  String get supplierCreditNoteOpenDraft => 'Abrir el borrador del abono';
+
+  @override
+  String get supplierCreditNoteOtherBill => 'Elegir otra factura';
+
+  @override
+  String get supplierCreditNotePaidBills => 'Facturas pagadas';
+
+  @override
+  String get supplierCreditNoteQuantity => 'Cantidad devuelta';
+
+  @override
+  String get supplierCreditNoteRecord => 'Registrar el abono';
+
+  @override
+  String get supplierCreditNoteRefused =>
+      'El abono no se guardó. Sus datos siguen aquí; inténtelo de nuevo.';
+
+  @override
+  String get supplierCreditNoteSaveApply => 'Guardar y aplicar';
+
+  @override
+  String get supplierCreditNoteStateApplied => 'Aplicado';
+
+  @override
+  String get supplierCreditNoteStateWaiting => 'Aún no aplicado';
+
+  @override
+  String get supplierCreditNoteStateWithdrawn => 'Retirado';
+
+  @override
+  String supplierCreditNoteSupplierOwes(String amount) {
+    return 'El proveedor le deberá $amount';
+  }
+
+  @override
+  String get supplierCreditNoteTitle => 'Abono de un proveedor';
+
+  @override
+  String get supplierCreditNoteUnreadable =>
+      'Introduzca un número, por ejemplo 5';
+
+  @override
+  String get supplierCreditNoteWaits =>
+      'Se guarda como borrador. Otra persona que apruebe gastos debe aplicarlo.';
+
+  @override
+  String supplierCreditNoteWaitsWho(String who) {
+    return 'Se guarda como borrador. Puede aplicarlo: $who.';
+  }
+
+  @override
   String get supplierFieldEdited => 'Editado por usted';
 
   @override
