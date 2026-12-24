@@ -175,7 +175,8 @@ class DemoClassWeek {
             e.draft,
             location: zone,
             from: DateTime(today.year, today.month, today.day - DateTime.daysPerWeek),
-            until: to.add(const Duration(days: 1)),
+            // a week past the end, which the times below cut
+            until: to.add(const Duration(days: DateTime.daysPerWeek)),
           ))
             if (changes[e.id]?[o.recurrenceDate] case final change
                 when change is! DateMoved &&
