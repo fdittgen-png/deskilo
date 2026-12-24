@@ -376,7 +376,7 @@
   "@setupLevelOutcomeMoneyStatements": {
     "description": "#3283 the setup review: what the level money_statements lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeMoneyInvoices": "You will be able to issue numbered invoices for memberships and usage, send payment reminders and design your documents.",
+  "setupLevelOutcomeMoneyInvoices": "You will be able to issue numbered invoices to your customers, send them by e-mail and follow them until they are paid.",
   "@setupLevelOutcomeMoneyInvoices": {
     "description": "#3283 the setup review: what the level money_invoices lets the business do, one truthful sentence."
   },
@@ -404,11 +404,11 @@
   "@setupLevelOutcomePurchasesNone": {
     "description": "#3283 the setup review: what the level purchases_none lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomePurchasesExpenses": "You will be able to record your expenses, repeat them each month and share them among members.",
+  "setupLevelOutcomePurchasesExpenses": "You will be able to record your expenses by category and supplier, and repeat them each month.",
   "@setupLevelOutcomePurchasesExpenses": {
     "description": "#3283 the setup review: what the level purchases_expenses lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomePurchasesFull": "You will be able to order from suppliers, record bills and leases, keep an asset register and analyse what you buy.",
+  "setupLevelOutcomePurchasesFull": "You will be able to order from suppliers, record their bills, also in another currency, and analyse what you buy.",
   "@setupLevelOutcomePurchasesFull": {
     "description": "#3283 the setup review: what the level purchases_full lets the business do, one truthful sentence."
   },

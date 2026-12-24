@@ -54049,6 +54049,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupAdditionGuestPassesDesc => 'Pässe für Gäste von Mitgliedern.';
 
   @override
+  String get setupAdditionMemberInvoices => 'Mitgliedschaften auf Rechnung';
+
+  @override
+  String get setupAdditionMemberInvoicesDesc =>
+      'Die Mitgliedschaft wird im Voraus berechnet und die Nutzung darüber hinaus am Monatsende, mit den Aufzeichnungen dazu; Kosten lassen sich unter den Mitgliedern aufteilen.';
+
+  @override
+  String get setupAdditionOrders => 'Kundenaufträge';
+
+  @override
+  String get setupAdditionOrdersDesc =>
+      'Was ein Kunde bestellt hat, auf einmal oder in mehreren Schritten geliefert und berechnet.';
+
+  @override
   String get setupAdditionPaymentReminders => 'Zahlungserinnerungen';
 
   @override
@@ -54056,11 +54070,46 @@ class AppLocalizationsDe extends AppLocalizations {
       'Erinnerungen für unbezahlte Rechnungen, nach Plan, per E-Mail.';
 
   @override
+  String get setupAdditionPremises => 'Mietvertrag und Anlagen';
+
+  @override
+  String get setupAdditionPremisesDesc =>
+      'Der Mietvertrag Ihrer Räume mit seinen Zahlungen und ein Verzeichnis dessen, was dem Unternehmen gehört.';
+
+  @override
+  String get setupAdditionProjects => 'Projekte';
+
+  @override
+  String get setupAdditionProjectsDesc =>
+      'Eine beauftragte Leistung, vom Anfang bis zum Ende verfolgt, mit Aufgaben und Meilensteinen.';
+
+  @override
+  String get setupAdditionQuotes => 'Angebote';
+
+  @override
+  String get setupAdditionQuotesDesc =>
+      'Ein Angebot für einen Kunden, das nach der Annahme zur Rechnung wird.';
+
+  @override
   String get setupAdditionReportDesign => 'Dokumentgestaltung';
 
   @override
   String get setupAdditionReportDesignDesc =>
       'Eigene Layouts und Texte für Rechnungen und Briefe.';
+
+  @override
+  String get setupAdditionSessions => 'Kurse und Termine';
+
+  @override
+  String get setupAdditionSessionsDesc =>
+      'Kurse nach Stundenplan und Termine zu freien Zeiten, von Ihren Kunden gebucht, und die Karten, mit denen sie bezahlt werden.';
+
+  @override
+  String get setupAdditionSites => 'Mehrere Adressen';
+
+  @override
+  String get setupAdditionSitesDesc =>
+      'Jede Adresse mit eigenen Angaben und eigener Registrierung, und Dokumente, die die betreffende Adresse nennen.';
 
   @override
   String get setupAdditionStock => 'Lager';
@@ -54071,7 +54120,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupAdditionSuggested =>
-      'Mit Ihren Rechnungen vorgeschlagen: Schalten Sie es ein, wenn Sie es brauchen.';
+      'Nach Ihren Antworten vorgeschlagen: Schalten Sie es ein, wenn Sie es brauchen.';
+
+  @override
+  String get setupAdditionTeachers => 'Räume und Honorare der Lehrkräfte';
+
+  @override
+  String get setupAdditionTeachersDesc =>
+      'Lehrkräfte reservieren einen Raum, auch für ihre eigene Arbeit, und was eine freie Lehrkraft verdient, wird zu einer Abrechnung im Monat.';
+
+  @override
+  String get setupAdditionTill => 'Verkauf an der Kasse';
+
+  @override
+  String get setupAdditionTillDesc =>
+      'Verkaufen Sie an der Theke: Belege, Bargeld, Tagesabschluss und Drucker.';
 
   @override
   String get setupAdditionUnsupported =>
@@ -55013,7 +55076,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeMoneyInvoices =>
-      'Sie können nummerierte Rechnungen für Mitgliedschaften und Nutzung ausstellen, Zahlungserinnerungen senden und Ihre Dokumente gestalten.';
+      'Sie können Ihren Kunden nummerierte Rechnungen ausstellen, sie per E-Mail senden und bis zur Zahlung verfolgen.';
 
   @override
   String get setupLevelOutcomeMoneyNone =>
@@ -55057,11 +55120,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLevelOutcomePurchasesExpenses =>
-      'Sie können Ihre Ausgaben erfassen, monatlich wiederholen und unter den Mitgliedern aufteilen.';
+      'Sie können Ihre Ausgaben nach Kategorie und Lieferant erfassen und monatlich wiederholen.';
 
   @override
   String get setupLevelOutcomePurchasesFull =>
-      'Sie können bei Lieferanten bestellen, Rechnungen und Mietverträge erfassen, ein Anlagenverzeichnis führen und Ihre Einkäufe auswerten.';
+      'Sie können bei Lieferanten bestellen, deren Rechnungen auch in anderer Währung erfassen und Ihre Einkäufe auswerten.';
 
   @override
   String get setupLevelOutcomePurchasesNone =>

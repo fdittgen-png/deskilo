@@ -174,7 +174,7 @@ final List<_Row> _table = [
     check: null,
     evidence: (
       file: 'test/features/workspace/setup_additions_test.dart',
-      test: 'for every level vector, the levels and their earlier additions switch on what the levels did before',
+      test: 'an addition that is on stays on when a level is applied again',
     ),
   ),
   (

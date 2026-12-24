@@ -182,7 +182,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
       country: country,
       additions: requested,
     );
-    final gaps = setupVectorGaps(vector);
+    final gaps = setupChangeGaps(current: current, vector: vector);
     final nothingToApply = _nothingToApply(change, saved, vector);
     return Column(
       children: [
@@ -238,7 +238,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
                   recommended: recommended,
                   busy: _busy,
                   chosenAny: _chosen.isNotEmpty,
-                  onPreset: _choose,
+                  onPreset: (preset) => _choose(preset, booksPlaces: books),
                   onLevel: (p, level) => _edit(() => _chosen[p] = level),
                   onSeeDemo: (route) => _seeDemo(route, workspace.id),
                   additions: currentSetupAdditions(stored, country: country),
@@ -280,16 +280,18 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
     if (!_busy) setState(change);
   }
 
-  void _choose(SetupLevelVector? levels) => setState(() {
+  /// Takes a quick start over, its levels and its additions, as it fits a business that books places or none
+  /// ([booksPlaces]); null goes back to the recommendation and drops what was switched by hand.
+  void _choose(SetupPreset? preset, {required bool booksPlaces}) => setState(() {
+    final start = preset == null ? null : setupQuickStart(preset, booksPlaces: booksPlaces);
     _chosen
       ..clear()
-      ..addAll(levels ?? {});
-    // #3704 -- a preset keeps the additions its levels carried; the way back drops the switched ones
+      ..addAll(start?.levels ?? {});
     _additions
       ..clear()
-      ..addAll({if (levels != null) for (final id in setupLegacyAdditionsOf(levels)) id: true});
-    if (levels == null) _answered = true;
-    if (levels == null) _touched.addAll(setupQuestions);
+      ..addAll({for (final id in start?.additions ?? const <String>{}) id: true});
+    if (start == null) _answered = true;
+    if (start == null) _touched.addAll(setupQuestions);
   });
 
   /// The saved journey; its answers are taken over once loaded, and again

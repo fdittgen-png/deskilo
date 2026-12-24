@@ -94,6 +94,18 @@ void main() {
     }
   });
 
+  test('a gap the business already has does not stand in the way of another choice; a new one does', () {
+    final lowest = {for (final p in SetupProcess.values) p: setupLevels[p]!.first.id};
+    final current = {...lowest, SetupProcess.purchases: 'expenses'};
+    expect(setupVectorGaps(current), isNotEmpty, reason: 'expenses without the money page');
+    expect(setupChangeGaps(current: current, vector: {...current, SetupProcess.presentation: 'public'}), isEmpty);
+    expect(
+      setupChangeGaps(current: current, vector: {...current, SetupProcess.purchases: 'full'}),
+      ['purchases.full → money.statements'],
+    );
+    expect(setupChangeGaps(current: lowest, vector: current), ['purchases.expenses → money.statements']);
+  });
+
   test('Essentiel keeps statements and never invoices or VAT', () {
     final delta = setupFeatureDelta(setupPresets[SetupPreset.essentiel]!);
     expect(delta.on, contains(WorkspaceFeature.moneyTab));

@@ -53474,6 +53474,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupAdditionGuestPassesDesc => 'Passes for guests of members.';
 
   @override
+  String get setupAdditionMemberInvoices => 'Memberships on invoices';
+
+  @override
+  String get setupAdditionMemberInvoicesDesc =>
+      'The membership is invoiced ahead and the use beyond it at the end of the month, with the records behind it; a cost can be shared among the members.';
+
+  @override
+  String get setupAdditionOrders => 'Orders from customers';
+
+  @override
+  String get setupAdditionOrdersDesc =>
+      'What a customer ordered, delivered and invoiced at once or in several steps.';
+
+  @override
   String get setupAdditionPaymentReminders => 'Payment reminders';
 
   @override
@@ -53481,11 +53495,46 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reminders for unpaid invoices, on a schedule, by e-mail.';
 
   @override
+  String get setupAdditionPremises => 'Lease and assets';
+
+  @override
+  String get setupAdditionPremisesDesc =>
+      'The lease of your premises with its payments, and a register of what the business owns.';
+
+  @override
+  String get setupAdditionProjects => 'Projects';
+
+  @override
+  String get setupAdditionProjectsDesc =>
+      'An ordered service followed from its start to its end, with tasks and milestones.';
+
+  @override
+  String get setupAdditionQuotes => 'Quotes';
+
+  @override
+  String get setupAdditionQuotesDesc =>
+      'An offer for a customer that becomes an invoice once it is accepted.';
+
+  @override
   String get setupAdditionReportDesign => 'Report design';
 
   @override
   String get setupAdditionReportDesignDesc =>
       'Your own layouts and texts for invoices and letters.';
+
+  @override
+  String get setupAdditionSessions => 'Classes and appointments';
+
+  @override
+  String get setupAdditionSessionsDesc =>
+      'Classes on a timetable and appointments at free times, booked by your customers, and the passes that pay for them.';
+
+  @override
+  String get setupAdditionSites => 'Several addresses';
+
+  @override
+  String get setupAdditionSitesDesc =>
+      'Each address with its own details and registration, and documents that name the one they concern.';
 
   @override
   String get setupAdditionStock => 'Stock';
@@ -53496,7 +53545,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupAdditionSuggested =>
-      'Suggested with your invoices: switch it on if you need it.';
+      'Suggested by your answers: switch it on if you need it.';
+
+  @override
+  String get setupAdditionTeachers => 'Teachers’ rooms and fees';
+
+  @override
+  String get setupAdditionTeachersDesc =>
+      'Teachers reserve a room, also for their own work, and what a freelance teacher earns becomes one statement a month.';
+
+  @override
+  String get setupAdditionTill => 'Sales at a till';
+
+  @override
+  String get setupAdditionTillDesc =>
+      'Sell at the counter: receipts, cash, the day\'s closing and the printer.';
 
   @override
   String get setupAdditionUnsupported =>
@@ -54429,7 +54492,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeMoneyInvoices =>
-      'You will be able to issue numbered invoices for memberships and usage, send payment reminders and design your documents.';
+      'You will be able to issue numbered invoices to your customers, send them by e-mail and follow them until they are paid.';
 
   @override
   String get setupLevelOutcomeMoneyNone =>
@@ -54473,11 +54536,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupLevelOutcomePurchasesExpenses =>
-      'You will be able to record your expenses, repeat them each month and share them among members.';
+      'You will be able to record your expenses by category and supplier, and repeat them each month.';
 
   @override
   String get setupLevelOutcomePurchasesFull =>
-      'You will be able to order from suppliers, record bills and leases, keep an asset register and analyse what you buy.';
+      'You will be able to order from suppliers, record their bills, also in another currency, and analyse what you buy.';
 
   @override
   String get setupLevelOutcomePurchasesNone =>

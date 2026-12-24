@@ -53982,6 +53982,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get setupAdditionGuestPassesDesc => 'Pass per gli ospiti dei membri.';
 
   @override
+  String get setupAdditionMemberInvoices => 'Abbonamenti in fattura';
+
+  @override
+  String get setupAdditionMemberInvoicesDesc =>
+      'L\'abbonamento è fatturato in anticipo e l\'utilizzo oltre l\'abbonamento a fine mese, con le registrazioni che lo giustificano; una spesa può essere ripartita tra i membri.';
+
+  @override
+  String get setupAdditionOrders => 'Ordini clienti';
+
+  @override
+  String get setupAdditionOrdersDesc =>
+      'Quanto un cliente ha ordinato, consegnato e fatturato in una o più volte.';
+
+  @override
   String get setupAdditionPaymentReminders => 'Solleciti di pagamento';
 
   @override
@@ -53989,11 +54003,46 @@ class AppLocalizationsIt extends AppLocalizations {
       'Solleciti per le fatture non pagate, secondo un calendario, via e-mail.';
 
   @override
+  String get setupAdditionPremises => 'Locazione e attrezzature';
+
+  @override
+  String get setupAdditionPremisesDesc =>
+      'Il contratto di locazione dei Suoi locali con i suoi pagamenti, e un registro di ciò che l\'azienda possiede.';
+
+  @override
+  String get setupAdditionProjects => 'Progetti';
+
+  @override
+  String get setupAdditionProjectsDesc =>
+      'Un servizio ordinato, seguito dall\'inizio alla fine, con attività e tappe.';
+
+  @override
+  String get setupAdditionQuotes => 'Preventivi';
+
+  @override
+  String get setupAdditionQuotesDesc =>
+      'Un\'offerta per un cliente che diventa una fattura una volta accettata.';
+
+  @override
   String get setupAdditionReportDesign => 'Impaginazione dei documenti';
 
   @override
   String get setupAdditionReportDesignDesc =>
       'I Suoi layout e testi per fatture e lettere.';
+
+  @override
+  String get setupAdditionSessions => 'Lezioni e appuntamenti';
+
+  @override
+  String get setupAdditionSessionsDesc =>
+      'Lezioni secondo un orario e appuntamenti nelle ore libere, prenotati dai Suoi clienti, e i carnet con cui si pagano.';
+
+  @override
+  String get setupAdditionSites => 'Più indirizzi';
+
+  @override
+  String get setupAdditionSitesDesc =>
+      'Ogni indirizzo con i propri dati e la propria registrazione, e documenti che indicano quello a cui si riferiscono.';
 
   @override
   String get setupAdditionStock => 'Magazzino';
@@ -54004,7 +54053,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get setupAdditionSuggested =>
-      'Proposto con le Sue fatture: lo attivi se Le serve.';
+      'Proposto in base alle Sue risposte: lo attivi se Le serve.';
+
+  @override
+  String get setupAdditionTeachers => 'Sale e compensi degli insegnanti';
+
+  @override
+  String get setupAdditionTeachersDesc =>
+      'Gli insegnanti prenotano una sala, anche per il proprio lavoro, e quanto guadagna un insegnante autonomo diventa un rendiconto al mese.';
+
+  @override
+  String get setupAdditionTill => 'Vendita alla cassa';
+
+  @override
+  String get setupAdditionTillDesc =>
+      'Venda al banco: scontrini, contanti, chiusura della giornata e stampante.';
 
   @override
   String get setupAdditionUnsupported =>
@@ -54943,7 +55006,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeMoneyInvoices =>
-      'Potrà emettere fatture numerate per abbonamenti e utilizzo, inviare solleciti di pagamento e progettare i suoi documenti.';
+      'Potrà emettere fatture numerate ai Suoi clienti, inviarle via e-mail e seguirle fino al pagamento.';
 
   @override
   String get setupLevelOutcomeMoneyNone =>
@@ -54987,11 +55050,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get setupLevelOutcomePurchasesExpenses =>
-      'Potrà registrare le sue spese, ripeterle ogni mese e ripartirle tra i membri.';
+      'Potrà registrare le Sue spese per categoria e fornitore, e ripeterle ogni mese.';
 
   @override
   String get setupLevelOutcomePurchasesFull =>
-      'Potrà ordinare ai fornitori, registrare fatture e locazioni, tenere un registro dei cespiti e analizzare ciò che acquista.';
+      'Potrà ordinare ai fornitori, registrarne le fatture, anche in un\'altra valuta, e analizzare ciò che acquista.';
 
   @override
   String get setupLevelOutcomePurchasesNone =>

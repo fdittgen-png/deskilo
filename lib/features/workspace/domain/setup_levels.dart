@@ -39,6 +39,16 @@ const _rules = SetupLevelRules(setupLevels);
 /// does not meet, as `process.level → process.minimum`.
 List<String> setupVectorGaps(SetupLevelVector vector) => _rules.gaps(vector);
 
+/// What choosing [vector] over [current] would lack anew. A business whose stored features already leave a gap is not
+/// kept from every other choice by it: the change neither makes it nor widens it.
+List<String> setupChangeGaps({required SetupLevelVector current, required SetupLevelVector vector}) {
+  final before = setupVectorGaps(current).toSet();
+  return [
+    for (final gap in setupVectorGaps(vector))
+      if (!before.contains(gap)) gap,
+  ];
+}
+
 /// #3702 — [candidate] with the [recomputed] processes never below what a kept level needs; see
 /// [SetupLevelRules.holdRecomputedAtNeeds].
 ({

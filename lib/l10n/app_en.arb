@@ -70225,6 +70225,22 @@
   "@setupAdditionGuestPassesDesc": {
     "description": "#3704 its sentence"
   },
+  "setupAdditionMemberInvoices": "Memberships on invoices",
+  "@setupAdditionMemberInvoices": {
+    "description": "setup additions: the name of 'Memberships on invoices'"
+  },
+  "setupAdditionMemberInvoicesDesc": "The membership is invoiced ahead and the use beyond it at the end of the month, with the records behind it; a cost can be shared among the members.",
+  "@setupAdditionMemberInvoicesDesc": {
+    "description": "setup additions: what 'Memberships on invoices' lets the business do"
+  },
+  "setupAdditionOrders": "Orders from customers",
+  "@setupAdditionOrders": {
+    "description": "setup additions: the name of 'Orders from customers'"
+  },
+  "setupAdditionOrdersDesc": "What a customer ordered, delivered and invoiced at once or in several steps.",
+  "@setupAdditionOrdersDesc": {
+    "description": "setup additions: what 'Orders from customers' lets the business do"
+  },
   "setupAdditionPaymentReminders": "Payment reminders",
   "@setupAdditionPaymentReminders": {
     "description": "#3704 the payment reminders addition's name"
@@ -70232,6 +70248,30 @@
   "setupAdditionPaymentRemindersDesc": "Reminders for unpaid invoices, on a schedule, by e-mail.",
   "@setupAdditionPaymentRemindersDesc": {
     "description": "#3704 its sentence"
+  },
+  "setupAdditionPremises": "Lease and assets",
+  "@setupAdditionPremises": {
+    "description": "setup additions: the name of 'Lease and assets'"
+  },
+  "setupAdditionPremisesDesc": "The lease of your premises with its payments, and a register of what the business owns.",
+  "@setupAdditionPremisesDesc": {
+    "description": "setup additions: what 'Lease and assets' lets the business do"
+  },
+  "setupAdditionProjects": "Projects",
+  "@setupAdditionProjects": {
+    "description": "setup additions: the name of 'Projects'"
+  },
+  "setupAdditionProjectsDesc": "An ordered service followed from its start to its end, with tasks and milestones.",
+  "@setupAdditionProjectsDesc": {
+    "description": "setup additions: what 'Projects' lets the business do"
+  },
+  "setupAdditionQuotes": "Quotes",
+  "@setupAdditionQuotes": {
+    "description": "setup additions: the name of 'Quotes'"
+  },
+  "setupAdditionQuotesDesc": "An offer for a customer that becomes an invoice once it is accepted.",
+  "@setupAdditionQuotesDesc": {
+    "description": "setup additions: what 'Quotes' lets the business do"
   },
   "setupAdditionReportDesign": "Report design",
   "@setupAdditionReportDesign": {
@@ -70241,6 +70281,22 @@
   "@setupAdditionReportDesignDesc": {
     "description": "#3704 its sentence"
   },
+  "setupAdditionSessions": "Classes and appointments",
+  "@setupAdditionSessions": {
+    "description": "setup additions: the name of 'Classes and appointments'"
+  },
+  "setupAdditionSessionsDesc": "Classes on a timetable and appointments at free times, booked by your customers, and the passes that pay for them.",
+  "@setupAdditionSessionsDesc": {
+    "description": "setup additions: what 'Classes and appointments' lets the business do"
+  },
+  "setupAdditionSites": "Several addresses",
+  "@setupAdditionSites": {
+    "description": "setup additions: the name of 'Several addresses'"
+  },
+  "setupAdditionSitesDesc": "Each address with its own details and registration, and documents that name the one they concern.",
+  "@setupAdditionSitesDesc": {
+    "description": "setup additions: what 'Several addresses' lets the business do"
+  },
   "setupAdditionStock": "Stock",
   "@setupAdditionStock": {
     "description": "#3704 the stock addition's name"
@@ -70249,9 +70305,25 @@
   "@setupAdditionStockDesc": {
     "description": "#3704 its sentence"
   },
-  "setupAdditionSuggested": "Suggested with your invoices: switch it on if you need it.",
+  "setupAdditionSuggested": "Suggested by your answers: switch it on if you need it.",
   "@setupAdditionSuggested": {
-    "description": "#3704 an addition suggested by the invoices, left off"
+    "description": "#3704 an addition the answers suggest, left off"
+  },
+  "setupAdditionTeachers": "Teachers’ rooms and fees",
+  "@setupAdditionTeachers": {
+    "description": "setup additions: the name of 'Teachers’ rooms and fees'"
+  },
+  "setupAdditionTeachersDesc": "Teachers reserve a room, also for their own work, and what a freelance teacher earns becomes one statement a month.",
+  "@setupAdditionTeachersDesc": {
+    "description": "setup additions: what 'Teachers’ rooms and fees' lets the business do"
+  },
+  "setupAdditionTill": "Sales at a till",
+  "@setupAdditionTill": {
+    "description": "setup additions: the name of 'Sales at a till'"
+  },
+  "setupAdditionTillDesc": "Sell at the counter: receipts, cash, the day's closing and the printer.",
+  "@setupAdditionTillDesc": {
+    "description": "setup additions: what 'Sales at a till' lets the business do"
   },
   "setupAdditionUnsupported": "Not known to this version of the app: kept as it is.",
   "@setupAdditionUnsupported": {
@@ -71402,7 +71474,7 @@
   "@setupLevelOutcomeCommunityOrganised": {
     "description": "#3283 the setup review: what the level community_organised lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeMoneyInvoices": "You will be able to issue numbered invoices for memberships and usage, send payment reminders and design your documents.",
+  "setupLevelOutcomeMoneyInvoices": "You will be able to issue numbered invoices to your customers, send them by e-mail and follow them until they are paid.",
   "@setupLevelOutcomeMoneyInvoices": {
     "description": "#3283 the setup review: what the level money_invoices lets the business do, one truthful sentence."
   },
@@ -71446,11 +71518,11 @@
   "@setupLevelOutcomePresentationPublic": {
     "description": "#3283 the setup review: what the level presentation_public lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomePurchasesExpenses": "You will be able to record your expenses, repeat them each month and share them among members.",
+  "setupLevelOutcomePurchasesExpenses": "You will be able to record your expenses by category and supplier, and repeat them each month.",
   "@setupLevelOutcomePurchasesExpenses": {
     "description": "#3283 the setup review: what the level purchases_expenses lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomePurchasesFull": "You will be able to order from suppliers, record bills and leases, keep an asset register and analyse what you buy.",
+  "setupLevelOutcomePurchasesFull": "You will be able to order from suppliers, record their bills, also in another currency, and analyse what you buy.",
   "@setupLevelOutcomePurchasesFull": {
     "description": "#3283 the setup review: what the level purchases_full lets the business do, one truthful sentence."
   },

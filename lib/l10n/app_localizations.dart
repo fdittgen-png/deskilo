@@ -82545,6 +82545,30 @@ abstract class AppLocalizations {
   /// **'Passes for guests of members.'**
   String get setupAdditionGuestPassesDesc;
 
+  /// setup additions: the name of 'Memberships on invoices'
+  ///
+  /// In en, this message translates to:
+  /// **'Memberships on invoices'**
+  String get setupAdditionMemberInvoices;
+
+  /// setup additions: what 'Memberships on invoices' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'The membership is invoiced ahead and the use beyond it at the end of the month, with the records behind it; a cost can be shared among the members.'**
+  String get setupAdditionMemberInvoicesDesc;
+
+  /// setup additions: the name of 'Orders from customers'
+  ///
+  /// In en, this message translates to:
+  /// **'Orders from customers'**
+  String get setupAdditionOrders;
+
+  /// setup additions: what 'Orders from customers' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'What a customer ordered, delivered and invoiced at once or in several steps.'**
+  String get setupAdditionOrdersDesc;
+
   /// #3704 the payment reminders addition's name
   ///
   /// In en, this message translates to:
@@ -82556,6 +82580,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminders for unpaid invoices, on a schedule, by e-mail.'**
   String get setupAdditionPaymentRemindersDesc;
+
+  /// setup additions: the name of 'Lease and assets'
+  ///
+  /// In en, this message translates to:
+  /// **'Lease and assets'**
+  String get setupAdditionPremises;
+
+  /// setup additions: what 'Lease and assets' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'The lease of your premises with its payments, and a register of what the business owns.'**
+  String get setupAdditionPremisesDesc;
+
+  /// setup additions: the name of 'Projects'
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get setupAdditionProjects;
+
+  /// setup additions: what 'Projects' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'An ordered service followed from its start to its end, with tasks and milestones.'**
+  String get setupAdditionProjectsDesc;
+
+  /// setup additions: the name of 'Quotes'
+  ///
+  /// In en, this message translates to:
+  /// **'Quotes'**
+  String get setupAdditionQuotes;
+
+  /// setup additions: what 'Quotes' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'An offer for a customer that becomes an invoice once it is accepted.'**
+  String get setupAdditionQuotesDesc;
 
   /// #3704 the report design addition's name
   ///
@@ -82569,6 +82629,30 @@ abstract class AppLocalizations {
   /// **'Your own layouts and texts for invoices and letters.'**
   String get setupAdditionReportDesignDesc;
 
+  /// setup additions: the name of 'Classes and appointments'
+  ///
+  /// In en, this message translates to:
+  /// **'Classes and appointments'**
+  String get setupAdditionSessions;
+
+  /// setup additions: what 'Classes and appointments' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'Classes on a timetable and appointments at free times, booked by your customers, and the passes that pay for them.'**
+  String get setupAdditionSessionsDesc;
+
+  /// setup additions: the name of 'Several addresses'
+  ///
+  /// In en, this message translates to:
+  /// **'Several addresses'**
+  String get setupAdditionSites;
+
+  /// setup additions: what 'Several addresses' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'Each address with its own details and registration, and documents that name the one they concern.'**
+  String get setupAdditionSitesDesc;
+
   /// #3704 the stock addition's name
   ///
   /// In en, this message translates to:
@@ -82581,11 +82665,35 @@ abstract class AppLocalizations {
   /// **'Goods kept in stock: lots, counts, labels and deliveries.'**
   String get setupAdditionStockDesc;
 
-  /// #3704 an addition suggested by the invoices, left off
+  /// #3704 an addition the answers suggest, left off
   ///
   /// In en, this message translates to:
-  /// **'Suggested with your invoices: switch it on if you need it.'**
+  /// **'Suggested by your answers: switch it on if you need it.'**
   String get setupAdditionSuggested;
+
+  /// setup additions: the name of 'Teachers’ rooms and fees'
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers’ rooms and fees'**
+  String get setupAdditionTeachers;
+
+  /// setup additions: what 'Teachers’ rooms and fees' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers reserve a room, also for their own work, and what a freelance teacher earns becomes one statement a month.'**
+  String get setupAdditionTeachersDesc;
+
+  /// setup additions: the name of 'Sales at a till'
+  ///
+  /// In en, this message translates to:
+  /// **'Sales at a till'**
+  String get setupAdditionTill;
+
+  /// setup additions: what 'Sales at a till' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'Sell at the counter: receipts, cash, the day\'s closing and the printer.'**
+  String get setupAdditionTillDesc;
 
   /// #3704 an addition id this app version does not know: kept
   ///
@@ -83945,7 +84053,7 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level money_invoices lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to issue numbered invoices for memberships and usage, send payment reminders and design your documents.'**
+  /// **'You will be able to issue numbered invoices to your customers, send them by e-mail and follow them until they are paid.'**
   String get setupLevelOutcomeMoneyInvoices;
 
   /// #3283 the setup review: what the level money_none lets the business do, one truthful sentence.
@@ -84011,13 +84119,13 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level purchases_expenses lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to record your expenses, repeat them each month and share them among members.'**
+  /// **'You will be able to record your expenses by category and supplier, and repeat them each month.'**
   String get setupLevelOutcomePurchasesExpenses;
 
   /// #3283 the setup review: what the level purchases_full lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to order from suppliers, record bills and leases, keep an asset register and analyse what you buy.'**
+  /// **'You will be able to order from suppliers, record their bills, also in another currency, and analyse what you buy.'**
   String get setupLevelOutcomePurchasesFull;
 
   /// #3283 the setup review: what the level purchases_none lets the business do, one truthful sentence.

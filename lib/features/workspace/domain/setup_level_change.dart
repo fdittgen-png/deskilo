@@ -81,14 +81,20 @@ _additionsInto(
   }
   final after = {...stored, ...delta.on}..removeAll(delta.off);
   final conflicts = <String, List<WorkspaceFeature>>{};
-  for (final a in [
-    for (final MapEntry(key: a, value: want) in asked.entries)
-      if (want) a,
-  ]) {
-    final missing = _missingParents(a, after, country: country);
-    if (missing.isEmpty) continue;
-    conflicts[a.id] = missing;
-    delta.on.removeAll(a.features.where((f) => !stored.contains(f)));
+  // an addition may rest on another one (the teachers' rooms on the classes): one that is refused can refuse the next,
+  // so the round is repeated until it finds nothing new
+  for (var found = true; found;) {
+    found = false;
+    for (final MapEntry(key: a, value: want) in asked.entries) {
+      if (!want || conflicts.containsKey(a.id)) continue;
+      final missing = _missingParents(a, after, country: country);
+      if (missing.isEmpty) continue;
+      conflicts[a.id] = missing;
+      final refused = a.features.where((f) => !stored.contains(f)).toSet();
+      delta.on.removeAll(refused);
+      after.removeAll(refused);
+      found = true;
+    }
   }
   return (asked: asked, conflicts: conflicts);
 }

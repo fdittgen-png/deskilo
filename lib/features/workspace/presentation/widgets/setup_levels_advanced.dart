@@ -40,8 +40,8 @@ class SetupLevelsAdvanced extends StatelessWidget {
   /// Whether the owner chose a level by hand: the way back to the recommendation shows.
   final bool chosenAny;
 
-  /// A preset's levels, or null to go back to the recommendation.
-  final ValueChanged<SetupLevelVector?> onPreset;
+  /// A quick start, or null to go back to the recommendation.
+  final ValueChanged<SetupPreset?> onPreset;
   final void Function(SetupProcess process, String level) onLevel;
   final Future<void> Function(String route) onSeeDemo;
 
@@ -73,7 +73,7 @@ class SetupLevelsAdvanced extends StatelessWidget {
               ActionChip(
                 key: ValueKey('setup-preset-${preset.name}'),
                 label: Text(l10n.setupPresetName(preset.name)),
-                onPressed: busy ? null : () => onPreset(setupPresets[preset]),
+                onPressed: busy ? null : () => onPreset(preset),
               ),
           ],
         ),
@@ -143,6 +143,15 @@ final Map<String, (String Function(AppLocalizations) name, String Function(AppLo
   'guest_passes': ((l) => l.setupAdditionGuestPasses, (l) => l.setupAdditionGuestPassesDesc),
   'report_design': ((l) => l.setupAdditionReportDesign, (l) => l.setupAdditionReportDesignDesc),
   'stock': ((l) => l.setupAdditionStock, (l) => l.setupAdditionStockDesc),
+  'sessions': ((l) => l.setupAdditionSessions, (l) => l.setupAdditionSessionsDesc),
+  'teachers': ((l) => l.setupAdditionTeachers, (l) => l.setupAdditionTeachersDesc),
+  'member_invoices': ((l) => l.setupAdditionMemberInvoices, (l) => l.setupAdditionMemberInvoicesDesc),
+  'quotes': ((l) => l.setupAdditionQuotes, (l) => l.setupAdditionQuotesDesc),
+  'orders': ((l) => l.setupAdditionOrders, (l) => l.setupAdditionOrdersDesc),
+  'projects': ((l) => l.setupAdditionProjects, (l) => l.setupAdditionProjectsDesc),
+  'till': ((l) => l.setupAdditionTill, (l) => l.setupAdditionTillDesc),
+  'premises': ((l) => l.setupAdditionPremises, (l) => l.setupAdditionPremisesDesc),
+  'sites': ((l) => l.setupAdditionSites, (l) => l.setupAdditionSitesDesc),
 };
 
 String _name(AppLocalizations l10n, String id) => _words[id]?.$1(l10n) ?? l10n.setupAdditionUnsupported;

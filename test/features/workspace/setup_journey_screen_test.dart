@@ -158,6 +158,8 @@ void main() {
         const SetupAnswers(issueInvoices: true),
       ).entries)
         key: value.level,
+      // the fixture notes its expenses already: a process no answer names stays at what the business does
+      SetupProcess.purchases: 'expenses',
     });
 
     await _pump(tester, local, workspace);

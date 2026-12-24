@@ -54132,6 +54132,20 @@ class AppLocalizationsFr extends AppLocalizations {
       'Des pass pour les invités des membres.';
 
   @override
+  String get setupAdditionMemberInvoices => 'Abonnements sur facture';
+
+  @override
+  String get setupAdditionMemberInvoicesDesc =>
+      'L\'abonnement est facturé d\'avance et l\'usage au-delà en fin de mois, avec les relevés qui le justifient ; une dépense peut être répartie entre les membres.';
+
+  @override
+  String get setupAdditionOrders => 'Commandes clients';
+
+  @override
+  String get setupAdditionOrdersDesc =>
+      'Ce qu\'un client a commandé, livré et facturé en une ou plusieurs fois.';
+
+  @override
   String get setupAdditionPaymentReminders => 'Relances de paiement';
 
   @override
@@ -54139,11 +54153,46 @@ class AppLocalizationsFr extends AppLocalizations {
       'Des relances pour les factures impayées, selon un calendrier, par e-mail.';
 
   @override
+  String get setupAdditionPremises => 'Bail et équipements';
+
+  @override
+  String get setupAdditionPremisesDesc =>
+      'Le bail de vos locaux avec ses paiements, et un registre de ce que possède l\'entreprise.';
+
+  @override
+  String get setupAdditionProjects => 'Projets';
+
+  @override
+  String get setupAdditionProjectsDesc =>
+      'Une prestation commandée, suivie du début à la fin, avec des tâches et des jalons.';
+
+  @override
+  String get setupAdditionQuotes => 'Devis';
+
+  @override
+  String get setupAdditionQuotesDesc =>
+      'Une offre pour un client, qui devient une facture une fois acceptée.';
+
+  @override
   String get setupAdditionReportDesign => 'Mise en page des documents';
 
   @override
   String get setupAdditionReportDesignDesc =>
       'Vos propres mises en page et textes pour les factures et les lettres.';
+
+  @override
+  String get setupAdditionSessions => 'Cours et rendez-vous';
+
+  @override
+  String get setupAdditionSessionsDesc =>
+      'Des cours selon un planning et des rendez-vous aux heures libres, réservés par vos clients, et les cartes qui les paient.';
+
+  @override
+  String get setupAdditionSites => 'Plusieurs adresses';
+
+  @override
+  String get setupAdditionSitesDesc =>
+      'Chaque adresse avec ses propres coordonnées et son immatriculation, et des documents qui nomment celle qu\'ils concernent.';
 
   @override
   String get setupAdditionStock => 'Stock';
@@ -54154,7 +54203,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupAdditionSuggested =>
-      'Proposé avec vos factures : activez-le si vous en avez besoin.';
+      'Proposé d\'après vos réponses : activez-le si vous en avez besoin.';
+
+  @override
+  String get setupAdditionTeachers => 'Salles et honoraires des professeurs';
+
+  @override
+  String get setupAdditionTeachersDesc =>
+      'Les professeurs réservent une salle, aussi pour leur propre activité, et ce que gagne un professeur indépendant devient un relevé par mois.';
+
+  @override
+  String get setupAdditionTill => 'Vente en caisse';
+
+  @override
+  String get setupAdditionTillDesc =>
+      'Vendez au comptoir : tickets, espèces, clôture de la journée et imprimante.';
 
   @override
   String get setupAdditionUnsupported =>
@@ -55100,7 +55163,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeMoneyInvoices =>
-      'Vous pourrez émettre des factures numérotées pour les abonnements et l\'usage, envoyer des relances et concevoir vos documents.';
+      'Vous pourrez émettre des factures numérotées pour vos clients, les envoyer par e-mail et les suivre jusqu\'au paiement.';
 
   @override
   String get setupLevelOutcomeMoneyNone =>
@@ -55144,11 +55207,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupLevelOutcomePurchasesExpenses =>
-      'Vous pourrez enregistrer vos dépenses, les répéter chaque mois et les répartir entre les membres.';
+      'Vous pourrez enregistrer vos dépenses par catégorie et par fournisseur, et les répéter chaque mois.';
 
   @override
   String get setupLevelOutcomePurchasesFull =>
-      'Vous pourrez commander auprès de fournisseurs, enregistrer factures et baux, tenir un registre des immobilisations et analyser vos achats.';
+      'Vous pourrez commander auprès de fournisseurs, enregistrer leurs factures, même dans une autre devise, et analyser vos achats.';
 
   @override
   String get setupLevelOutcomePurchasesNone =>

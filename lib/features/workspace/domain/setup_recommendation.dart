@@ -171,8 +171,7 @@ const Map<SetupProcess, List<SetupRule>> setupRecommendationRules = {
       'issues_invoices',
       anyOf: {'issue_invoices', 'vat_registered', 'keep_books'},
     ),
-    // Tracking purchases shares their costs on invoices
-    // (expenseRepartition).
+    // More than the purchases levels need: a business that tracks what it buys is taken to sell by invoice.
     SetupRule('invoices', 'tracks_purchases', anyOf: {'tracks_purchases'}),
     SetupRule(
       'statements',
@@ -240,7 +239,8 @@ setupQuestionEvidence = {
   'pay_online': (process: SetupProcess.payments, level: 'online'),
   'vat_registered': (process: SetupProcess.tax, level: 'vat'),
   'keep_books': (process: SetupProcess.tax, level: 'books'),
-  'tracks_purchases': (process: SetupProcess.purchases, level: 'expenses'),
+  // the level a yes asks for: noting an expense is not yet tracking what is bought
+  'tracks_purchases': (process: SetupProcess.purchases, level: 'full'),
   'several_rooms_or_sites': (
     process: SetupProcess.bookings,
     level: 'resources',
@@ -265,12 +265,13 @@ SetupAnswers setupAnswersFromLevels(SetupLevelVector now) {
 
 /// #3704 -- the additions [answers] ask for (switched on with the levels) and those they suggest beside [levels] (shown
 /// with their own switch, left off until the owner switches them): a tablet at the door asks for `door_tablet`; money at
-/// `invoices` suggests the reminders, the carnets, the guest passes and the report design. Stock is never implied.
+/// `invoices` suggests the reminders, the carnets, the guest passes and the report design, and, where members owe
+/// money, their memberships on invoices. The other additions are never implied.
 ({Set<String> asked, Set<String> suggested}) recommendSetupAdditions(SetupAnswers answers, SetupLevelVector levels) {
   int rank(SetupProcess p, String? level) => setupLevels[p]!.indexWhere((l) => l.id == level);
   final invoices = rank(SetupProcess.money, levels[SetupProcess.money]) >= rank(SetupProcess.money, 'invoices');
   return (
     asked: {if (answers.doorTablet) 'door_tablet'},
-    suggested: {if (invoices) ...{'payment_reminders', 'carnets', 'guest_passes', 'report_design'}},
+    suggested: {if (invoices) ...{'payment_reminders', 'carnets', 'guest_passes', 'report_design', if (answers.membersOweMoney) 'member_invoices'}},
   );
 }
