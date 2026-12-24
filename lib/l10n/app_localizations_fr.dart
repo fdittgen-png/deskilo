@@ -29773,12 +29773,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get linkedBusinessNewCustomer => 'Nouveau client';
-
-  @override
-  String get linkedBusinessNewSupplier => 'Nouveau fournisseur';
-
-  @override
   String get linkedBusinessNoHit => 'Aucune fiche ne porte ce nom.';
 
   @override
@@ -29854,15 +29848,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce fournisseur a été modifié entre-temps. Comparez à nouveau les données.';
 
   @override
-  String linkedDetailsCurrency(String currency) {
-    return 'Devise : $currency';
-  }
-
-  @override
   String get linkedDetailsDiffer => 'Ses propres données sont différentes';
-
-  @override
-  String get linkedDetailsName => 'Nom';
 
   @override
   String get linkedDetailsNoVat => 'Ne facture pas la TVA';

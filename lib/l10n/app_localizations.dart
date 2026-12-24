@@ -45470,18 +45470,6 @@ abstract class AppLocalizations {
   /// **'Your supplier: {name}'**
   String linkedBusinessMineSupplier(String name);
 
-  /// Choice: make a customer from the other business's details.
-  ///
-  /// In en, this message translates to:
-  /// **'New customer'**
-  String get linkedBusinessNewCustomer;
-
-  /// Choice: make a supplier from the other business's details.
-  ///
-  /// In en, this message translates to:
-  /// **'New supplier'**
-  String get linkedBusinessNewSupplier;
-
   /// The search by name found no supplier or customer.
   ///
   /// In en, this message translates to:
@@ -45602,23 +45590,11 @@ abstract class AppLocalizations {
   /// **'This supplier was changed in the meantime. Compare the details again.'**
   String get linkedDetailsChanged;
 
-  /// The currency of the other business, for reading only.
-  ///
-  /// In en, this message translates to:
-  /// **'Currency: {currency}'**
-  String linkedDetailsCurrency(String currency);
-
   /// Heading over the lines where the record and the other business differ.
   ///
   /// In en, this message translates to:
   /// **'Their own details are different'**
   String get linkedDetailsDiffer;
-
-  /// The name of the business in the comparison.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get linkedDetailsName;
 
   /// The other business charges no VAT.
   ///

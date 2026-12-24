@@ -6,13 +6,14 @@
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_billing_party_links.dart';
 import 'package:deskilo/core/demo/data/fake_party_links.dart';
+import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
-import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
-import 'package:deskilo/features/money/domain/business_link.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_links_screen.dart';
 import 'package:deskilo/features/money/presentation/widgets/billing_customer_record.dart';
+import 'package:deskilo/features/money/presentation/widgets/billing_party_link_texts.dart';
+import 'package:deskilo/features/money/presentation/widgets/business_link_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/party_link_card.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
@@ -228,7 +229,7 @@ void main() {
       await _tap(tester, 'business-link-confirm');
       expect(asked.sent, ['s-plume']);
       expect(_outcome(tester), contains(_en.linkedBusinessLinkedSupplier));
-      expect(_outcome(tester), contains(_en.linkedBusinessConfirmed('Atelier Plume')));
+      expect(find.text(_en.linkedBusinessConfirmed('Atelier Plume')), findsOneWidget);
       expect(_key('business-link-confirm'), findsNothing, reason: 'nothing is left to decide');
     });
   }
@@ -298,7 +299,8 @@ void main() {
       await tapRowAction(tester, 'customer-link', 'confirm', 'link-1');
       await _frames(tester);
       await _tap(tester, 'business-link-confirm');
-      expect(_outcome(tester), '${_en.linkedBusinessConfirmed('Atelier Plume')} $words');
+      expect(find.text(_en.linkedBusinessConfirmed('Atelier Plume')), findsOneWidget);
+      expect(_outcome(tester), words);
       expect(find.text(_en.linkedBusinessAgain), findsOneWidget);
       asked.answer = MirrorOutcome.none;
       await _tap(tester, 'business-link-none');
@@ -309,11 +311,26 @@ void main() {
   }
 
   testWidgets('the opposite direction that waits says who still has to agree', (tester) async {
-    await _page(tester, _Asked(answer: const MirrorOutcome(MirrorState.asked, linkId: 'l', recordId: 'r')));
-    await tapRowAction(tester, 'customer-link', 'confirm', 'link-1');
+    await pumpApp(
+      tester,
+      Builder(
+        builder: (context) => TextButton(
+          onPressed: () => showBusinessLinkSheet(
+            context,
+            workspaceId: 'ws-1',
+            question: (linkId: 'link-1', business: 'Atelier Plume', record: OppositeRecord.supplier, match: null),
+            decide: (_) async => const CommandDone(MirrorOutcome(MirrorState.asked, linkId: 'l', recordId: 'r')),
+          ),
+          child: const Text('ask'),
+        ),
+      ),
+      overrides: [...standardTestOverrides(), mayManagePurchasesProvider.overrideWithValue(true)],
+    );
+    await tester.pump();
+    await tester.tap(find.text('ask'));
     await _frames(tester);
     await _tap(tester, 'business-link-confirm');
-    expect(_outcome(tester), contains(_en.linkedBusinessAskedBack('Atelier Plume')));
+    expect(_outcome(tester), _en.linkedBusinessAskedBack('Atelier Plume'));
   });
 
   testWidgets('without the right there is no choice; a refused decision is said and can be sent again', (tester) async {

@@ -43,7 +43,7 @@ class _LinkCodeDialogState extends State<LinkCodeDialog> {
           Text(l10n.businessLinkCodeMadeBody(widget.until)),
           const SizedBox(height: AppSpacing.md),
           Semantics(
-            label: spelledCode(widget.code),
+            label: _spelled(widget.code),
             excludeSemantics: true,
             child: SelectableText(
               widget.code,
@@ -78,4 +78,4 @@ class _LinkCodeDialogState extends State<LinkCodeDialog> {
 }
 
 /// The letters and digits of [code] apart, so that a screen reader says each one.
-String spelledCode(String code) => code.replaceAll(RegExp('[^A-Za-z0-9]'), '').split('').join(' ');
+String _spelled(String code) => code.replaceAll(RegExp('[^A-Za-z0-9]'), '').split('').join(' ');

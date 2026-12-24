@@ -37,10 +37,15 @@ class SupplierCommands {
   }
 
   /// Saves the differences [taken] from the linked business in [seen], through the normal save. A supplier has no
-  /// revision, so it is read again first: one that changed since [seen] was shown is refused, never overwritten.
-  Future<CommandOutcome<void>> takeTheirs(String workspaceId, Supplier seen, List<DetailDifference> taken) => runCommand(
+  /// revision, so [readAgain] reads the suppliers first: one that changed since [seen] was shown is refused, never overwritten.
+  Future<CommandOutcome<void>> takeTheirs(
+    String workspaceId,
+    Supplier seen,
+    List<DetailDifference> taken, {
+    required Future<List<Supplier>> Function() readAgain,
+  }) => runCommand(
     () async {
-      final now = await _repository.fetchSuppliers(workspaceId);
+      final now = await readAgain();
       final current = now.where((s) => s.id == seen.id).firstOrNull;
       if (current == null || _content(current) != _content(seen)) {
         throw const TakeDetailsRefusal(TakeDetailsRefusalKind.changed);

@@ -77,14 +77,6 @@
   "@linkedBusinessMatchNote": {
     "description": "Why a record is suggested, and what the person should look at."
   },
-  "linkedBusinessNewSupplier": "New supplier",
-  "@linkedBusinessNewSupplier": {
-    "description": "Choice: make a supplier from the other business's details."
-  },
-  "linkedBusinessNewCustomer": "New customer",
-  "@linkedBusinessNewCustomer": {
-    "description": "Choice: make a customer from the other business's details."
-  },
   "linkedBusinessOtherSupplier": "Another of your suppliers",
   "@linkedBusinessOtherSupplier": {
     "description": "Choice: link a supplier found by name."
@@ -218,10 +210,6 @@
   "@linkedDetailsTheirs": {
     "description": "Column: what the other business states about itself."
   },
-  "linkedDetailsName": "Name",
-  "@linkedDetailsName": {
-    "description": "The name of the business in the comparison."
-  },
   "linkedDetailsUse": "Use theirs",
   "@linkedDetailsUse": {
     "description": "Button that saves the other business's details in the record."
@@ -240,15 +228,6 @@
     "description": "Said before Use theirs when the address moves and the record has a region.",
     "placeholders": {
       "region": {
-        "type": "String"
-      }
-    }
-  },
-  "linkedDetailsCurrency": "Currency: {currency}",
-  "@linkedDetailsCurrency": {
-    "description": "The currency of the other business, for reading only.",
-    "placeholders": {
-      "currency": {
         "type": "String"
       }
     }

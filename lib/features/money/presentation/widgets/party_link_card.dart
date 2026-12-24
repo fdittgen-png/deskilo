@@ -63,7 +63,10 @@ class PartyLinkCard extends ConsumerWidget {
   /// Saves the details [taken] from the linked business in [seen]; the suppliers are read again either way.
   Future<String?> _useTheirs(BuildContext context, WidgetRef ref, Supplier seen, List<DetailDifference> taken) async {
     final l10n = context.l10n;
-    final outcome = await ref.read(supplierCommandProvider).takeTheirs(workspaceId, seen, taken);
+    // the page's own list: were it filmed from now on, the invented supplier would differ and nothing would be saved
+    final outcome = await ref
+        .read(supplierCommandProvider)
+        .takeTheirs(workspaceId, seen, taken, readAgain: () => ref.refresh(suppliersProvider(workspaceId).future));
     if (context.mounted) ref.invalidate(suppliersProvider(workspaceId));
     return switch (outcome) {
       CommandDone() => null,
@@ -111,7 +114,7 @@ class PartyLinkCard extends ConsumerWidget {
       ),
         if ((live, supplier) case (PartyLink(state: BillingPartyLinkState.confirmed, :final id), final mine?))
           Padding(
-            padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md),
+            padding: const EdgeInsetsDirectional.only(start: AppSpacing.md, end: AppSpacing.md, bottom: AppSpacing.md),
             child: LinkedBusinessDetails(
               key: ValueKey('linked-business-$id'),
               linkId: id,

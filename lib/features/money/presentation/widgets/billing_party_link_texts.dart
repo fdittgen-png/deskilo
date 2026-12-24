@@ -49,10 +49,11 @@ String? billingPartyLinkProblemText<T>(
 /// The record that the opposite direction of a link needs here.
 enum OppositeRecord { supplier, customer }
 
-/// What came of a confirmed link with [business]: that it stands, and what was added here or why not.
+/// What came of the opposite direction of a confirmed link with [business]: what was added here, or why nothing was. That
+/// the link itself is confirmed is a sentence of its own before it.
 String mirrorOutcomeText(AppLocalizations l10n, OppositeRecord record, String business, MirrorOutcome outcome) {
   final supplier = record == OppositeRecord.supplier;
-  final then = switch (outcome.state) {
+  return switch (outcome.state) {
     MirrorState.none => l10n.linkedBusinessNothing,
     MirrorState.made => supplier ? l10n.linkedBusinessMadeSupplier(business) : l10n.linkedBusinessMadeCustomer(business),
     MirrorState.linked => supplier ? l10n.linkedBusinessLinkedSupplier : l10n.linkedBusinessLinkedCustomer,
@@ -66,7 +67,6 @@ String mirrorOutcomeText(AppLocalizations l10n, OppositeRecord record, String bu
       MirrorReason.refused || null => l10n.linkedBusinessRefused,
     },
   };
-  return '${l10n.linkedBusinessConfirmed(business)} $then';
 }
 
 /// Where a live link stands: with whom and since when once it is confirmed, else its state and the day it was asked.

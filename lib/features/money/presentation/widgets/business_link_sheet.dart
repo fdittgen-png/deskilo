@@ -9,10 +9,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
+import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/business_link.dart';
 import '../../domain/party_link.dart';
@@ -38,7 +42,7 @@ Future<void> showBusinessLinkSheet(
   context,
   size: TaskSize.question,
   sessionKey: ('business-link', question.linkId),
-  builder: (_) => BusinessLinkSheet(workspaceId: workspaceId, question: question, decide: decide),
+  builder: (_) => _BusinessLinkSheet(workspaceId: workspaceId, question: question, decide: decide),
 );
 
 /// The choices of the question.
@@ -48,18 +52,18 @@ enum _Pick { match, fresh, other, none }
 typedef _Record = ({String id, String name, bool linked});
 
 /// The body of the question: the sentence, one choice, and after the decision what came of it.
-class BusinessLinkSheet extends ConsumerStatefulWidget {
-  const BusinessLinkSheet({super.key, required this.workspaceId, required this.question, required this.decide});
+class _BusinessLinkSheet extends ConsumerStatefulWidget {
+  const _BusinessLinkSheet({required this.workspaceId, required this.question, required this.decide});
 
   final String workspaceId;
   final LinkQuestion question;
   final DecideLink decide;
 
   @override
-  ConsumerState<BusinessLinkSheet> createState() => _BusinessLinkSheetState();
+  ConsumerState<_BusinessLinkSheet> createState() => _BusinessLinkSheetState();
 }
 
-class _BusinessLinkSheetState extends ConsumerState<BusinessLinkSheet> {
+class _BusinessLinkSheetState extends ConsumerState<_BusinessLinkSheet> {
   final _search = TextEditingController();
   late _Pick _pick = widget.question.match == null ? _Pick.fresh : _Pick.match;
 
@@ -154,15 +158,23 @@ class _BusinessLinkSheetState extends ConsumerState<BusinessLinkSheet> {
               _bold(
                 _supplier ? l10n.linkedBusinessAskSupplier(business) : l10n.linkedBusinessAskCustomer(business),
                 business,
+                theme.textTheme.titleMedium,
               ),
               key: const ValueKey('business-link-question'),
             )
           else
             Semantics(
               liveRegion: true,
-              child: Text(
-                mirrorOutcomeText(l10n, _question.record, business, outcome),
-                key: const ValueKey('business-link-outcome'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(l10n.linkedBusinessConfirmed(business), key: const ValueKey('business-link-confirmed')),
+                  const FormGap.small(),
+                  Text(
+                    mirrorOutcomeText(l10n, _question.record, business, outcome),
+                    key: const ValueKey('business-link-outcome'),
+                  ),
+                ],
               ),
             ),
           if (open) ...[
@@ -209,48 +221,41 @@ class _BusinessLinkSheetState extends ConsumerState<BusinessLinkSheet> {
   Widget _choices(BuildContext context, String business) {
     final l10n = context.l10n;
     final match = _question.match;
-    return RadioGroup<_Pick>(
-      groupValue: _pick,
-      onChanged: (pick) {
-        if (_busy || pick == null) return;
-        setState(() {
-          _pick = pick;
-          _problem = null;
-        });
-      },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (match != null)
-            RadioListTile<_Pick>(
-              key: const ValueKey('business-link-match'),
-              contentPadding: EdgeInsets.zero,
-              value: _Pick.match,
-              title: _matchNames(context, match),
-              subtitle: Text(l10n.linkedBusinessMatchNote),
-            ),
-          RadioListTile<_Pick>(
-            key: const ValueKey('business-link-new'),
-            contentPadding: EdgeInsets.zero,
-            value: _Pick.fresh,
-            title: Text(_supplier ? l10n.linkedBusinessNewSupplier : l10n.linkedBusinessNewCustomer),
+    return AppRadioRows<_Pick>(
+      key: const ValueKey('business-link-choices'),
+      selected: _pick,
+      onSelected: _busy
+          ? null
+          : (pick) => setState(() {
+              _pick = pick;
+              _problem = null;
+            }),
+      rows: [
+        if (match != null)
+          AppRadioRow(
+            value: _Pick.match,
+            key: const ValueKey('business-link-match'),
+            title: _matchNames(context, match),
+            subtitle: Text(l10n.linkedBusinessMatchNote),
           ),
-          RadioListTile<_Pick>(
-            key: const ValueKey('business-link-other'),
-            contentPadding: EdgeInsets.zero,
-            value: _Pick.other,
-            title: Text(_supplier ? l10n.linkedBusinessOtherSupplier : l10n.linkedBusinessOtherCustomer),
-            subtitle: _found == null ? null : Text(_found!.name, key: const ValueKey('business-link-found')),
-          ),
-          if (_pick == _Pick.other) _finder(context),
-          RadioListTile<_Pick>(
-            key: const ValueKey('business-link-none'),
-            contentPadding: EdgeInsets.zero,
-            value: _Pick.none,
-            title: Text(l10n.linkedBusinessNone),
-          ),
-        ],
-      ),
+        AppRadioRow(
+          value: _Pick.fresh,
+          key: const ValueKey('business-link-new'),
+          title: Text(_supplier ? l10n.projectsNewSupplier : l10n.documentCustomerNew),
+        ),
+        AppRadioRow(
+          value: _Pick.other,
+          key: const ValueKey('business-link-other'),
+          title: Text(_supplier ? l10n.linkedBusinessOtherSupplier : l10n.linkedBusinessOtherCustomer),
+          subtitle: _found == null ? null : Text(_found!.name, key: const ValueKey('business-link-found')),
+          below: _pick == _Pick.other ? _finder(context) : null,
+        ),
+        AppRadioRow(
+          value: _Pick.none,
+          key: const ValueKey('business-link-none'),
+          title: Text(l10n.linkedBusinessNone),
+        ),
+      ],
     );
   }
 
@@ -273,19 +278,20 @@ class _BusinessLinkSheetState extends ConsumerState<BusinessLinkSheet> {
   /// leave that to the server's answer.
   AsyncValue<List<_Record>> _records() {
     final id = widget.workspaceId;
+    final keep = ref.watch(keepsShownPeopleProvider);
     if (_supplier) {
-      final links = ref.watch(partyLinksProvider((id, PartyLinkKind.supplier))).value ?? const [];
-      final linked = {for (final l in links) if (l.isLive) l.subjectId};
-      return ref.watch(suppliersProvider(id)).whenData((all) => [
+      final links = ref.watch(partyLinksProvider((id, PartyLinkKind.supplier))).value;
+      bool linked(String record) => links?.any((l) => l.isLive && l.subjectId == record) ?? false;
+      return ref.watch(suppliersProvider(id)).shownRead(keep: keep).whenData((all) => [
         for (final s in all)
-          if (s.status == SupplierStatus.active) (id: s.id, name: s.name, linked: linked.contains(s.id)),
+          if (s.status == SupplierStatus.active) (id: s.id, name: s.name, linked: linked(s.id)),
       ]);
     }
-    final links = ref.watch(billingPartyLinksProvider(id)).value ?? const [];
-    final linked = {for (final l in links) if (l.isLive) l.subjectId};
-    return ref.watch(billingCustomersProvider(id)).whenData((all) => [
+    final links = ref.watch(billingPartyLinksProvider(id)).value;
+    bool linked(String record) => links?.any((l) => l.isLive && l.subjectId == record) ?? false;
+    return ref.watch(billingCustomersProvider(id)).shownRead(keep: keep).whenData((all) => [
       for (final c in all)
-        if (!c.archived && !c.oneTime) (id: c.subjectId, name: c.displayName, linked: linked.contains(c.subjectId)),
+        if (!c.archived && !c.oneTime) (id: c.subjectId, name: c.displayName, linked: linked(c.subjectId)),
     ]);
   }
 
@@ -301,7 +307,6 @@ class _BusinessLinkSheetState extends ConsumerState<BusinessLinkSheet> {
             key: const ValueKey('business-link-search'),
             controller: _search,
             label: l10n.linkedBusinessSearch,
-            onChanged: (_) => setState(() {}),
           ),
           const FormGap.small(),
           AsyncReadBody.part(
@@ -310,23 +315,29 @@ class _BusinessLinkSheetState extends ConsumerState<BusinessLinkSheet> {
             onRetry: () => ref.invalidate(
               _supplier ? suppliersProvider(widget.workspaceId) : billingCustomersProvider(widget.workspaceId),
             ),
-            data: (all) {
-              final wanted = _search.text.trim().toLowerCase();
-              if (wanted.isEmpty) return const SizedBox.shrink();
-              final hits = [for (final r in all) if (r.name.toLowerCase().contains(wanted)) r];
-              if (hits.isEmpty) return Text(l10n.linkedBusinessNoHit, key: const ValueKey('business-link-no-hit'));
-              // a list of its own: a business with hundreds of records draws only the rows in sight
-              return ConstrainedBox(
-                constraints: const BoxConstraints(maxHeight: _hitsHeight),
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: hits.length,
-                  itemBuilder: (context, i) => _hit(context, hits[i]),
-                ),
-              );
-            },
+            data: (all) => ListenableBuilder(
+              listenable: _search,
+              builder: (context, _) => _hits(context, all),
+            ),
           ),
         ],
+      ),
+    );
+  }
+
+  /// The records of [all] whose name holds what is typed; nothing before anything is.
+  Widget _hits(BuildContext context, List<_Record> all) {
+    final wanted = foldForSearch(_search.text.trim());
+    if (wanted.isEmpty) return const SizedBox.shrink();
+    final hits = [for (final r in all) if (foldForSearch(r.name).contains(wanted)) r];
+    if (hits.isEmpty) return Text(context.l10n.linkedBusinessNoHit, key: const ValueKey('business-link-no-hit'));
+    // a list of its own: a business with hundreds of records draws only the rows in sight
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxHeight: _hitsHeight),
+      child: ListView.builder(
+        shrinkWrap: true,
+        itemCount: hits.length,
+        itemBuilder: (context, i) => _hit(context, hits[i]),
       ),
     );
   }
@@ -349,14 +360,14 @@ class _BusinessLinkSheetState extends ConsumerState<BusinessLinkSheet> {
 /// How much of the page the records found by name take before they scroll.
 const double _hitsHeight = 240;
 
-/// [sentence] with the name in it in bold.
-TextSpan _bold(String sentence, String name) {
+/// [sentence] with the name in it set in [strong].
+TextSpan _bold(String sentence, String name, TextStyle? strong) {
   final at = name.isEmpty ? -1 : sentence.indexOf(name);
   if (at < 0) return TextSpan(text: sentence);
   return TextSpan(
     children: [
       TextSpan(text: sentence.substring(0, at)),
-      TextSpan(text: name, style: const TextStyle(fontWeight: FontWeight.bold)),
+      TextSpan(text: name, style: strong),
       TextSpan(text: sentence.substring(at + name.length)),
     ],
   );

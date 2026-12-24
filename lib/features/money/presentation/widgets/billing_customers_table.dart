@@ -39,7 +39,7 @@ String billingCountryName(AppLocalizations l10n, BillingParty customer) =>
     };
 
 /// Where a customer's link to its business stands, on its tint, in the column "Linked business".
-StatusChip billingLinkChip(
+StatusChip _linkChip(
   AppLocalizations l10n,
   BillingPartyLinkState state, {
   Key? key,
@@ -222,7 +222,7 @@ class BillingCustomersTable extends StatelessWidget {
       cell: (_, p) => switch (links[p.subjectId]) {
         final state? => Align(
           alignment: AlignmentDirectional.centerStart,
-          child: billingLinkChip(l10n, state, key: _verifiedKey(p)),
+          child: _linkChip(l10n, state, key: _verifiedKey(p)),
         ),
         null => const SizedBox.shrink(),
       },

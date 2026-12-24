@@ -14,10 +14,10 @@
 //   * the way to the codes and the requests is shown to an admin only.
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_billing_party_links.dart';
-import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_links_screen.dart';
+import 'package:deskilo/features/money/presentation/widgets/link_code_dialog.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/business_link_tiles.dart';
@@ -107,9 +107,9 @@ void main() {
         // the question first: this business makes no supplier of it
         await tester.tap(find.byKey(const ValueKey('business-link-none')));
         await tester.tap(find.byKey(const ValueKey('business-link-confirm')));
-        await tester.pumpAndSettle();
+        await _frames(tester);
         await tester.tap(find.byKey(const ValueKey('business-link-close')));
-        await tester.pumpAndSettle();
+        await _frames(tester);
         expect(links.calls, contains('decide'));
         expect(find.textContaining(_en.businessLinkStateConfirmed), findsOneWidget);
         expect(await rowOffers(tester, 'customer-link', 'confirm', 'link-1'), isFalse);
@@ -195,6 +195,7 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('customer-link-code-make')));
         await _frames(tester);
         expect(links.calls, contains('makeCode'));
+        expect(find.byType(LinkCodeDialog), findsOneWidget);
         final shown = tester
             .widget<SelectableText>(find.byKey(const ValueKey('customer-link-code-value')))
             .data!;

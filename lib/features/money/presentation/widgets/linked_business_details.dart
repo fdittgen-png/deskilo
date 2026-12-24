@@ -138,7 +138,7 @@ class _LinkedBusinessDetailsState extends ConsumerState<LinkedBusinessDetails> {
           const FormGap.small(),
         ],
         Text(
-          '${l10n.linkedDetailsCurrency(card.currency)} · ${card.chargesVat ? l10n.linkedDetailsVat : l10n.linkedDetailsNoVat}',
+          '${l10n.orderCurrencyLine(card.currency)} · ${card.chargesVat ? l10n.linkedDetailsVat : l10n.linkedDetailsNoVat}',
           key: const ValueKey('linked-details-terms'),
           style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
         ),
@@ -186,7 +186,7 @@ class _LinkedBusinessDetailsState extends ConsumerState<LinkedBusinessDetails> {
 
 /// The name of [detail], as the record's own form names it.
 String _label(AppLocalizations l10n, LinkedDetail detail) => switch (detail) {
-  LinkedDetail.name => l10n.linkedDetailsName,
+  LinkedDetail.name => l10n.suppliersFieldName,
   LinkedDetail.street => l10n.billingCustomerStreet,
   LinkedDetail.postalCode => l10n.personalInfoPostalCode,
   LinkedDetail.city => l10n.billingCustomerCity,

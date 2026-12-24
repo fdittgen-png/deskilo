@@ -39130,14 +39130,6 @@
       }
     }
   },
-  "linkedBusinessNewCustomer": "New customer",
-  "@linkedBusinessNewCustomer": {
-    "description": "Choice: make a customer from the other business's details."
-  },
-  "linkedBusinessNewSupplier": "New supplier",
-  "@linkedBusinessNewSupplier": {
-    "description": "Choice: make a supplier from the other business's details."
-  },
   "linkedBusinessNoHit": "Nothing has this name.",
   "@linkedBusinessNoHit": {
     "description": "The search by name found no supplier or customer."
@@ -39236,22 +39228,9 @@
   "@linkedDetailsChanged": {
     "description": "Use theirs was refused: somebody changed the supplier since it was read."
   },
-  "linkedDetailsCurrency": "Currency: {currency}",
-  "@linkedDetailsCurrency": {
-    "description": "The currency of the other business, for reading only.",
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      }
-    }
-  },
   "linkedDetailsDiffer": "Their own details are different",
   "@linkedDetailsDiffer": {
     "description": "Heading over the lines where the record and the other business differ."
-  },
-  "linkedDetailsName": "Name",
-  "@linkedDetailsName": {
-    "description": "The name of the business in the comparison."
   },
   "linkedDetailsNoVat": "Does not charge VAT",
   "@linkedDetailsNoVat": {
