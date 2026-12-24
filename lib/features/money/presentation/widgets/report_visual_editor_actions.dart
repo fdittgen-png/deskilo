@@ -17,6 +17,8 @@ import '../../domain/invoice_report.dart';
 import '../../providers/money_providers.dart';
 import 'report_field_picker.dart';
 import 'report_image_notice.dart';
+import 'report_line_drag.dart';
+import 'report_line_pairs.dart';
 import 'report_page_style.dart';
 import 'report_visual_editor.dart' show ReportVisualEditor;
 import 'report_visual_line.dart';
@@ -32,12 +34,11 @@ mixin ReportVisualEditorActions on ConsumerState<ReportVisualEditor> {
   /// image after the selection of the band that has one).
   bool get visualHasSelectionImpl => visualEditing != null;
 
-  /// #822 — inserts [line] after the selection, or at the end.
+  /// Inserts [line] after the selection, or at the end. It goes to the end too when it carries a tag that would part a pair
+  /// around the selection.
   void visualInsertLineImpl(ReportVisualLine line) {
-    visualMutate(() {
-      visualAdopt(visualEdit.insertAfterSelection(line));
-      visualEditController.text = line.content;
-    });
+    final next = visualEdit.insertAfterSelection(line);
+    _visualPlace(_keepsPairs(next) ? next : visualEdit.insertBelow(visualLines.length - 1, line));
   }
 
   /// The elements and the selection as the package's value.
@@ -85,24 +86,60 @@ mixin ReportVisualEditorActions on ConsumerState<ReportVisualEditor> {
     visualSync();
   }
 
-  void visualMove(int index, int delta) {
-    final next = visualEdit.moveBy(index, delta);
-    if (identical(next, visualEdit)) return;
-    visualMutate(() {
-      visualAdopt(next);
-      visualEditController.text = visualLines[next.selected!].content;
-    });
+  /// Whether this band keeps its pairs when [next] takes the place of its lines.
+  bool _keepsPairs(ElementEdit<ReportVisualLine> next) =>
+      reportMoveKeepsPairs(before: [visualLines], after: [next.items]);
+
+  /// Whether the arrows may move the line at [index] by [delta]: it stays in the band and no pair is parted.
+  bool visualCanMove(int index, int delta) {
+    final to = index + delta;
+    return to >= 0 && to < visualLines.length && _keepsPairs(visualEdit.moveBy(index, delta));
   }
 
-  /// #822 — a drag: the element at [from] lands BEFORE the element at
-  /// [before] (the drop target).
-  void visualMoveBefore(int from, int before) {
-    final next = visualEdit.moveBefore(from, before);
-    if (identical(next, visualEdit)) return;
-    visualMutate(() {
-      visualAdopt(next);
-      visualEditController.text = visualLines[next.selected!].content;
-    });
+  /// Moves the line at [index] by [delta] and keeps it open for editing.
+  void visualMove(int index, int delta) {
+    if (visualCanMove(index, delta)) _visualPlace(visualEdit.moveBy(index, delta));
+  }
+
+  /// Takes [next], whose selected line has just come to its place, and opens that line for editing.
+  void _visualPlace(ElementEdit<ReportVisualLine> next) => visualMutate(() {
+        visualAdopt(next);
+        visualEditController.text = visualLines[next.selected!].content;
+      });
+
+  /// Whether [drag] may land before the line at [before], or at the end of the band when no line stands there: it comes to
+  /// another place than its own, and neither band is left with half a pair.
+  bool visualCanDrop(ReportLineDrag drag, int before) {
+    final source = drag.from;
+    final index = drag.index;
+    if (!source.mounted || index >= source.visualLines.length) return false;
+    if (drag.band == widget.bandKey) {
+      return before != index && before != index + 1 && _keepsPairs(visualEdit.moveBefore(index, before));
+    }
+    return reportMoveKeepsPairs(
+      before: [source.visualLines, visualLines],
+      after: [
+        source.visualEdit.remove(index).items,
+        visualEdit.insertBelow(before - 1, source.visualLines[index]).items,
+      ],
+    );
+  }
+
+  /// Puts the line of [drag] before the line at [before]; a line of another band leaves that band.
+  void visualDrop(ReportLineDrag drag, int before) {
+    if (!visualCanDrop(drag, before)) return;
+    _visualPlace(
+      drag.band == widget.bandKey
+          ? visualEdit.moveBefore(drag.index, before)
+          : visualEdit.insertBelow(before - 1, drag.from.visualGiveAway(drag.index)),
+    );
+  }
+
+  /// Takes the line at [index] out of this band and answers it, for the band it goes to.
+  ReportVisualLine visualGiveAway(int index) {
+    final line = visualLines[index];
+    visualMutate(() => visualAdopt(visualEdit.remove(index)));
+    return line;
   }
 
   void visualInsertBelow(int index, ReportLineKind kind) {
@@ -116,10 +153,15 @@ mixin ReportVisualEditorActions on ConsumerState<ReportVisualEditor> {
     visualMutate(() => visualAdopt(visualEdit.remove(index)));
   }
 
+  /// Whether the line at [index] may leave for another band: it is no half of a pair that stays here.
+  bool visualCanLeave(int index) => reportMoveKeepsPairs(
+        before: [visualLines],
+        after: [visualEdit.remove(index).items, [visualLines[index]]],
+      );
+
+  /// Sends the line at [index] to [band], where the host puts it.
   void visualSendTo(int index, String band) {
-    final line = visualLines[index];
-    visualMutate(() => visualAdopt(visualEdit.remove(index)));
-    widget.onMoveToBand?.call(line, band);
+    if (visualCanLeave(index)) widget.onMoveToBand?.call(visualGiveAway(index), band);
   }
 
   /// Inserts [token] at the cursor of the active editor.

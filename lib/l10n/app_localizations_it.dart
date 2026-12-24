@@ -26923,10 +26923,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Introduzione (sopra il blocco del destinatario)';
 
   @override
-  String get invoiceTemplateNoPreview =>
-      'Emetta prima una fattura — l\'anteprima usa la più recente.';
-
-  @override
   String get invoiceTemplatePresets => 'Modelli';
 
   @override
@@ -40855,6 +40851,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchasesApprovedDone => 'Approvata: ora è dovuta al fornitore';
 
   @override
+  String get purchasesApprovedHeld =>
+      'Approvata. Non è ancora da pagare: differisce dalla merce accettata';
+
+  @override
   String purchasesClaimApplied(String number) {
     return 'Applicato alla fattura $number';
   }
@@ -44778,6 +44778,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportBadgesTitle => 'Badge dei membri';
 
   @override
+  String reportBandErrorLiquid(String place) {
+    return 'Il segnaposto o la condizione «$place» non è corretto.';
+  }
+
+  @override
   String get reportBusinessDesignNotPrinted =>
       'Non è stato possibile stampare il layout proprio dell\'attività; ne è stato usato un altro.';
 
@@ -44827,6 +44832,24 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le dichiarazioni IVA di ogni periodo, preparate dalle fatture emesse.';
 
   @override
+  String reportDesignCannotPrint(
+    String document,
+    String language,
+    String cause,
+  ) {
+    return 'Non salvato. $document ($language) non può essere stampato. $cause';
+  }
+
+  @override
+  String reportDesignCauseIn(String place, String cause) {
+    return '$place: $cause';
+  }
+
+  @override
+  String get reportDesignCauseUnknown =>
+      'Con questo modello non si può comporre la pagina.';
+
+  @override
   String get reportDesignEmpty => 'Banda vuota — aggiunga un elemento sotto.';
 
   @override
@@ -44839,6 +44862,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get reportDesignErrorNotADesign =>
       'Questo file non è un modello di report DesKilo.';
+
+  @override
+  String get reportDesignErrorTakesNoLayout =>
+      'Questo documento viene sempre stampato a partire dalle sue bande. Un layout non può essere usato.';
 
   @override
   String get reportDesignErrorUnknownKind =>
@@ -44856,6 +44883,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportDesignExport => 'Esporta questo modello';
 
   @override
+  String reportDesignFileLanguageBody(String language) {
+    return 'Questo file è il modello per la lingua «$language». Vuole importarlo in quella lingua?';
+  }
+
+  @override
+  String get reportDesignFileLanguageReplaces =>
+      'Il modello presente lì viene sostituito. Annulla lo riporta.';
+
+  @override
   String get reportDesignFileTypeLabel => 'JSON';
 
   @override
@@ -44864,6 +44900,46 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get reportDesignImported =>
       'Modello importato. Salvi per conservarlo.';
+
+  @override
+  String get reportDesignNotSaved =>
+      'Non salvato. Le Sue modifiche sono ancora aperte qui. Riprovi.';
+
+  @override
+  String get reportDesignNoticeEmptied =>
+      'Tutte le bande sono vuote. Il documento viene stampato come se non avesse un modello proprio.';
+
+  @override
+  String get reportDesignNoticeInvoice =>
+      'La proforma stampa il modello della fattura. La Sua prima modifica le dà un modello proprio.';
+
+  @override
+  String get reportDesignNoticeLanguage =>
+      'Questa lingua stampa il modello della lingua predefinita. La Sua prima modifica crea un modello per questa lingua.';
+
+  @override
+  String get reportDesignNoticeLayout =>
+      'Il layout di questo documento lo stampa. Queste bande standard vengono stampate solo se il layout non è utilizzabile.';
+
+  @override
+  String get reportDesignNoticeLetter =>
+      'La lettera standard stampa questo documento. La Sua prima modifica la sostituisce con il Suo modello.';
+
+  @override
+  String get reportDesignNoticeStandard =>
+      'Questo è il modello standard. La Sua prima modifica lo rende Suo.';
+
+  @override
+  String get reportDesignPlaceBody => 'Corpo';
+
+  @override
+  String get reportDesignPlaceFooter => 'Piè di pagina';
+
+  @override
+  String get reportDesignPlaceHeader => 'Intestazione';
+
+  @override
+  String get reportDesignPlaceStrip => 'Striscia di pagina 2';
 
   @override
   String get reportDesignerDesign => 'Progetto';
@@ -45499,6 +45575,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'indirizzo dello spazio, o quello della sede del documento';
 
   @override
+  String get reportFileLanguageConfirm => 'Importa in quella lingua';
+
+  @override
+  String reportFileLanguageNotOffered(String language) {
+    return 'Questo file è per la lingua «$language». L’editor dei report non offre questa lingua.';
+  }
+
+  @override
+  String get reportFileLanguageTitle => 'Importare in un’altra lingua?';
+
+  @override
   String get reportGuideInsertField => 'Inserisci un campo…';
 
   @override
@@ -45565,6 +45652,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportImageUpload => 'Carica immagine';
 
   @override
+  String reportImageUploadForbidden(String right) {
+    return 'L\'immagine non è stata salvata. Serve il permesso «$right»; un proprietario dello spazio può concederlo in Gestione dei ruoli.';
+  }
+
+  @override
   String reportImagesBringFailed(String names) {
     return 'Queste immagini non sono state modificate e restano salvate come prima: $names';
   }
@@ -45607,7 +45699,66 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportLayoutBands => 'Bande';
 
   @override
+  String reportLayoutErrorAttribute(String place) {
+    return 'Il layout non è leggibile: in «$place» un attributo è sconosciuto, manca o ha un valore errato.';
+  }
+
+  @override
+  String reportLayoutErrorDoubled(String place) {
+    return 'Il layout non è leggibile: «$place» può comparire una sola volta.';
+  }
+
+  @override
+  String reportLayoutErrorElement(String place) {
+    return 'Il layout non è leggibile: «$place» non è un elemento di un layout.';
+  }
+
+  @override
+  String reportLayoutErrorLiquid(String place) {
+    return 'Il layout non è leggibile: il segnaposto o la condizione «$place» non è corretto.';
+  }
+
+  @override
+  String reportLayoutErrorLooseText(String place) {
+    return 'Il layout non è leggibile: questo testo sta fuori da ogni elemento e non verrebbe stampato: «$place».';
+  }
+
+  @override
+  String reportLayoutErrorMalformed(String place) {
+    return 'Il layout non è leggibile: il suo XML non è corretto vicino a «$place».';
+  }
+
+  @override
+  String reportLayoutErrorNotALayout(String place) {
+    return 'Il file non contiene un layout. Inizia con «$place».';
+  }
+
+  @override
+  String reportLayoutErrorTooTall(String place) {
+    return 'Il layout non si può stampare: «$place» è più alto di una pagina.';
+  }
+
+  @override
+  String reportLayoutErrorUnit(String place) {
+    return 'Il layout non è leggibile: «$place» non è una lunghezza. Usi mm, cm, px, pt o %.';
+  }
+
+  @override
+  String reportLayoutErrorVersion(String place) {
+    return 'Il layout non è leggibile: la versione «$place» non è conosciuta qui. Aggiorni DesKilo e lo importi di nuovo.';
+  }
+
+  @override
   String get reportLayoutExport => 'Esporta XML';
+
+  @override
+  String reportLayoutFileLanguageBody(String language) {
+    return 'Questo file è il layout per la lingua «$language». Vuole importarlo in quella lingua?';
+  }
+
+  @override
+  String get reportLayoutFileLanguageReplaces =>
+      'Il layout presente lì viene sostituito. Annulla lo riporta.';
 
   @override
   String get reportLayoutFileTypeLabel => 'XML';
@@ -45619,10 +45770,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportLayoutImported => 'Layout importato. Salvi per conservarlo.';
 
   @override
-  String get reportLayoutPreview => 'Anteprima pagina';
+  String get reportLayoutInherited =>
+      'Questa lingua non ha un layout proprio: viene stampato il layout della lingua predefinita.';
 
   @override
   String get reportLayoutRemove => 'Rimuovi il layout (bande)';
+
+  @override
+  String get reportLayoutRemoveBody =>
+      'Questo documento viene poi stampato senza questo layout. Annulla lo riporta.';
+
+  @override
+  String get reportLayoutRemoveConfirm => 'Rimuovi';
+
+  @override
+  String get reportLayoutRemoveTitle => 'Rimuovere il layout?';
+
+  @override
+  String get reportLayoutReplaceBody =>
+      'Il layout di questo documento viene sostituito. Annulla lo riporta.';
 
   @override
   String get reportLayoutSubtitle =>
@@ -55708,6 +55874,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get standaloneInvoiceLineGross => 'Il prezzo include l’imposta';
 
   @override
+  String get standaloneInvoiceLineGrossMark => 'IVA inclusa';
+
+  @override
   String get standaloneInvoiceLineNewUnit => 'Nuova unità…';
 
   @override
@@ -56801,7 +56970,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockEmpty => 'Non c’è ancora nulla in magazzino.';
 
   @override
+  String get stockEmptyCount => 'Inserisci ciò che è sui suoi scaffali';
+
+  @override
   String get stockEmptyFiltered => 'Nulla corrisponde a questi filtri.';
+
+  @override
+  String get stockEmptyOrder => 'Nuovo ordine di acquisto';
 
   @override
   String get stockEnteredLabel => 'Inserito';
@@ -56926,13 +57101,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockItemAttentionLow => 'Scorta bassa';
 
   @override
-  String get stockItemAttentionNoPlace => 'Senza ubicazione';
-
-  @override
   String get stockItemAttentionNoPrice => 'Senza prezzo';
 
   @override
-  String get stockItemEditDetails => 'Modifica nome, prezzo e IVA';
+  String get stockItemEditDetails => 'Modifica l’articolo';
 
   @override
   String get stockItemEditGroup => 'Modifica il gruppo';
@@ -56968,6 +57140,38 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockItemFilterNoHome => 'Senza ubicazione abituale';
 
   @override
+  String stockItemFormBeforeVat(String net, String rate) {
+    return '$net IVA esclusa · IVA $rate';
+  }
+
+  @override
+  String stockItemFormMoved(String stored) {
+    return 'Nel frattempo qualcun altro ha modificato questo articolo. Ora è salvato: $stored. Controlli i campi e salvi di nuovo.';
+  }
+
+  @override
+  String stockItemFormPartly(String saved, String open, String reason) {
+    return 'Salvato: $saved. Non salvato: $open. $reason';
+  }
+
+  @override
+  String get stockItemFormPriceVat => 'Prezzo IVA inclusa';
+
+  @override
+  String get stockItemFormServiceSettings =>
+      'Categoria, promozione e pagina pubblica';
+
+  @override
+  String stockItemFormServicesBy(String permission) {
+    return 'Nome, prezzo, aliquota IVA e descrizione sono modificati da chi ha il permesso «$permission».';
+  }
+
+  @override
+  String stockItemFormStockBy(String permission) {
+    return 'Unità, codice a barre, ubicazione e unità di vendita sono modificati da chi ha il permesso «$permission».';
+  }
+
+  @override
   String get stockItemNewBarcode => 'Codice a barre (facoltativo)';
 
   @override
@@ -56984,11 +57188,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockItemNewOption => 'Crea un nuovo articolo';
-
-  @override
-  String stockItemNewPrice(String currency) {
-    return 'Prezzo ($currency)';
-  }
 
   @override
   String get stockItemNewPriceInvalid => 'Inserisca un prezzo o lasci vuoto.';
@@ -57013,6 +57212,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockItemNothingOnHand => 'Non ce n’è nulla in magazzino.';
 
   @override
+  String get stockItemPartHome => 'ubicazione';
+
+  @override
+  String get stockItemPartItem => 'il nuovo articolo';
+
+  @override
+  String get stockItemPartSaleUnit => 'unità di vendita';
+
+  @override
+  String get stockItemPartService => 'nome, prezzo, aliquota IVA e descrizione';
+
+  @override
+  String get stockItemPartSettings => 'unità e codice a barre';
+
+  @override
   String get stockItemPlacesTitle => 'Dove si trova';
 
   @override
@@ -57035,15 +57249,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockItemsEmpty =>
-      'Nessun articolo per ora. Un articolo è un servizio che tiene in magazzino: scelga Aggiungi un articolo.';
+      'Nessun articolo per ora. Aggiunga ciò che vende o tiene in magazzino.';
 
   @override
   String get stockItemsIntro =>
       'Gli articoli che l\'azienda tiene e vende: le impostazioni, le varianti e gli articoli del fornitore di ciascuno.';
 
   @override
-  String get stockItemsSelectHint =>
-      'Selezioni un articolo per agire su di esso';
+  String get stockItemsSelectHint => 'Spunti un articolo per agire su di esso';
 
   @override
   String get stockItemsTitle => 'Articoli';
@@ -57265,7 +57478,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockMovementTitle => 'Movimento';
 
   @override
-  String get stockMovementsEmpty => 'Ancora nessun movimento.';
+  String get stockMovementsEmpty =>
+      'Qui comparirà ogni consegna, trasferimento, vendita e correzione della sua merce.';
 
   @override
   String get stockNoLot => 'Senza lotto';
@@ -57287,7 +57501,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockPlaceEditTitle => 'Ubicazione';
 
   @override
-  String get stockPlaceInTransit => 'In transito';
+  String get stockPlaceInTransit => 'In viaggio';
 
   @override
   String get stockPlaceKind => 'Tipo di ubicazione';
@@ -57300,6 +57514,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockPlaceKindBin => 'Cassetto';
+
+  @override
+  String get stockPlaceKindOther => 'Altro tipo di ubicazione';
 
   @override
   String get stockPlaceKindShelf => 'Scaffale';
@@ -57979,7 +58196,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockRegistryMore => 'Mostra altri';
 
   @override
-  String get stockRegistryNoHome => 'nessuna ubicazione abituale';
+  String get stockRegistryNoHome => 'Nessuna ubicazione abituale';
 
   @override
   String stockRegistryOnHand(String quantity) {

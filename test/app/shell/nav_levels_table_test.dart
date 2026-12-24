@@ -64,7 +64,6 @@ const _keysBefore = <String>{
   'drawer-purchase-approvals',
   'drawer-purchases-to-pay',
   'drawer-stock',
-  'drawer-stock-movements',
   'drawer-stock-transfers',
   'drawer-stock-counts',
   'drawer-stock-reorder',
@@ -363,7 +362,6 @@ void main() {
             {
               'stock': [
                 'stock',
-                'stock-movements',
                 'stock-transfers',
                 'stock-counts',
                 'stock-reorder',

@@ -15,6 +15,7 @@ import '../../helpers/demo_money.dart' show demoDueOn;
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
 import '../../helpers/screens/invoices.dart' show openInvoice, owedBucketShown, pumpInvoices, seededMoney;
+import '../../helpers/screens/report_designer.dart' show pickPreset;
 
 void main() {
   final issued = DateTime.utc(2026, 7);
@@ -191,8 +192,8 @@ void main() {
   });
 
   testWidgets('the report editor edits reminder level 1 as its own '
-      'document: Reset inserts the Zahlungserinnerung template and Save '
-      'stores it per level (#472)', (tester) async {
+      'document: a preset of the Zahlungserinnerung is stored '
+      'per level on Save (#472)', (tester) async {
     final money = await pumpInvoices(tester, money: await seededMoney());
 
     await tapInvoicingTool(tester, 'invoice-template-button');
@@ -202,8 +203,7 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('invoice-template-doc-r1')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('invoice-template-reset')));
-    await tester.pump();
+    await pickPreset(tester, 'simple');
     await tester.ensureVisible(
         find.byKey(const ValueKey('invoice-template-save')));
     await tester.tap(find.byKey(const ValueKey('invoice-template-save')));
@@ -212,7 +212,7 @@ void main() {
     final level1 = money.pdfTemplate.reminderBands(1);
     expect(level1, isNotNull);
     expect(level1!.header, contains('Payment reminder'));
-    expect(level1.body, contains('{{ reminder_level }}'));
+    expect(level1.body, contains('{{ days_open_text }}'));
     // The invoice's own bands stayed untouched.
     expect(money.pdfTemplate.invoiceBands.hasBands, isFalse);
   });

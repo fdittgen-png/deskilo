@@ -792,7 +792,7 @@ You sell goods or keep stock, and want to find where to put items, places, deliv
 
 | # | Do this | Where it is afterwards |
 |---|---|---|
-| 1 | Switch on **Stock: items, places, deliveries, moves** (under **Services**). | A **Stock** group appears in the menu: Stock, Movements, Transfers and Items at once, Places and Stock settings under **Setup**. |
+| 1 | Switch on **Stock: items, places, deliveries, moves** (under **Services**). | A **Stock** group appears in the menu: Stock (with its tab Movements), Transfers and Items at once, Places and Stock settings under **Setup**. |
 | 2 | Add your first place: **Stock → Setup → Places → Add a place** (for example the main store, then the shelves inside it). | **Stock → Setup → Places** |
 | 3 | Add your first item: **Stock → Items → Add an item**. An item is a service you keep in stock: choose it and its stock settings open with the setting already on (its unit, package units, codes). Add the service first under **Services** if it does not exist. | **Stock → Items** |
 | 4 | Switch on **Purchases** and **Order from suppliers** to order goods, then **Receiving into stock** to put a delivery away from its order. | **Purchases & suppliers → Purchase orders**, then **Record delivery** |
@@ -2040,6 +2040,12 @@ You want a letter that looks like yours without learning a language of markup.
 
 A document is a page made of **bands**. The *header* carries your letterhead and the recipient. The *body* carries the lines. The *continuation* strip starts on page two, and the *footer* repeats on every page with your payment terms and legal mentions. You edit them in **Design** and check them in **Preview**; **Markup** shows the same bands as text for the day you need it.
 
+The designer opens on what prints today. A document nobody has designed shows the standard design, with a line above it that says so. Your first change is added to that design and makes it your own; until then nothing is stored. A language without a design of its own shows the one of the default language in the same way, a proforma the one of the invoice. Where the standard letter prints a document, your first change replaces the letter. **Reset to default** takes your own design away again: the document goes back to the standard, a language to the default language. It asks first when there is something of your own to lose, and Undo brings it back.
+
+Two people can work on the designs at the same time. Save changes only what you changed: what somebody else saved while your page was open stays. When both changed the same document in the same language, the one who saves last wins. When the stored designs cannot be read, nothing is saved, and your work stays open on the page.
+
+Before it stores anything, Save prints every design you changed as a trial: with your newest document of that kind where there is one, with a sample that has every field filled, and with no data. When one cannot print, nothing is saved. The message names the document, the language, the place and the cause, and the designer opens that document. A design you did not change is not checked and never stops you. Pictures are not part of the trial.
+
 | Piece | What it gives you | Choose it when |
 |---|---|---|
 | Presets (**Professional**, **Classic**, **Simple**, **Detailed**, **Formal letter**) | A finished design to start from. The presets differ for invoices, proformas, statements, agreements and reminders; structural documents have one shipped layout | Always: start from **Professional** and change little |
@@ -2050,6 +2056,8 @@ A document is a page made of **bands**. The *header* carries your letterhead and
 | Design exchange | A design written to a file and read back | A person or a tool outside the app edits it |
 
 Two facts keep you from surprises. The letter standard prints a recipient in the window on the right for a French space and on the left for a German one, unless you override it. And a design that fails to render never blocks a document: the built-in layout takes over. The app says so when it was your own design, and the trace on the [Developer](https://fdittgen-png.github.io/deskilo/#/developer) screen gives the reason with its place in the design.
+
+**Who may design.** The owner, and everyone who holds the right **Design the documents** on the page [Roles](https://fdittgen-png.github.io/deskilo/#/roles). The right includes the pictures: whoever holds it adds images to the library and replaces them. **Manage the document library** is a different right: it is about the links of the document library and does not open the designer.
 
 > **Careful** The wording in a design is not legal advice. Appearance and translation alone do not establish legal compliance or satisfy an electronic-invoicing obligation. What an invoice must say is decided under [Your legal identity](User-Guide#your-legal-identity), and confirmed by your accountant.
 
@@ -2208,6 +2216,8 @@ Someone technical is helping you, and a design must be edited or proved outside 
 **Good to know**
 
 - The design exchange is a feature (**Export and import report designs**), under the report features of [Features](https://fdittgen-png.github.io/deskilo/#/features). Switch it on first.
+- A positioned layout has a file of its own: **Export XML** and **Import XML**. Without a layout of its own, a document gives its standard letter to start from. The file comes back exactly as it was written, with its loops and conditions. A layout that cannot be read is refused, and the app names the place of the fault.
+- A design file and a layout file name their language. When that is not the language on the screen, the app asks once, opens that language and imports the file there. A language the editor does not offer is refused. The design file also carries the strip at the top of page 2.
 - The tool needs the source code of the app; it is for the person who runs your installation, not for daily use.
 
 **See also:** [The report editor](User-Guide#the-report-editor) · [The invoice PDF template](User-Guide#the-invoice-pdf-template)

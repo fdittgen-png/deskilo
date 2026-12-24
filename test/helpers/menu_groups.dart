@@ -149,7 +149,6 @@ Map<String, Object> menuTargetTree({required bool desk}) => {
   'stock': {
     'stock': [
       'stock',
-      'stock-movements',
       'stock-transfers',
       'stock-counts',
       'stock-cycle-counts',

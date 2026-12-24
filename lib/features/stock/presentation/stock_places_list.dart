@@ -44,7 +44,14 @@ String _placeAddress(StockPlaceConfig p, String separator) => p.virtual ? stockP
 /// A place no longer in use is struck through, in the table as on a phone.
 TextStyle? _placeStyle(StockPlaceConfig p) => p.active ? null : const TextStyle(decoration: TextDecoration.lineThrough);
 
-String _placeKind(AppLocalizations l10n, StockPlaceConfig p) => p.virtual ? l10n.stockPlaceVirtual : stockPlaceKindLabel(l10n, p.kind);
+/// What kind of place [p] is, in words for every kind the server knows: its own places, the road between two places, and
+/// the places of the business.
+@visibleForTesting
+String stockPlaceKindShown(AppLocalizations l10n, StockPlaceConfig p) => p.virtual
+    ? l10n.stockPlaceVirtual
+    : p.inTransit
+    ? l10n.stockPlaceInTransit
+    : stockPlaceKindLabel(l10n, p.kind);
 
 /// What a place is used for: whether a site receives from suppliers, and the role of a place below one.
 String _placeUse(AppLocalizations l10n, StockPlaceConfig p) {
@@ -65,7 +72,7 @@ Widget _placeCard(AppLocalizations l10n, StockPlaceConfig p, String separator, {
     title: Text(_placeAddress(p, separator), style: _placeStyle(p)),
     subtitle: Text(
       [
-        _placeKind(l10n, p),
+        stockPlaceKindShown(l10n, p),
         if (!p.virtual && p.name.isNotEmpty) p.name,
         if (use.isNotEmpty) use,
       ].join(' · '),
@@ -302,8 +309,8 @@ class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
           id: 'kind',
           label: l10n.stockPlacesColKind,
           flex: 2,
-          sortKey: (p) => _placeKind(l10n, p),
-          cell: (_, p) => Text(_placeKind(l10n, p)),
+          sortKey: (p) => stockPlaceKindShown(l10n, p),
+          cell: (_, p) => Text(stockPlaceKindShown(l10n, p)),
         ),
         RecordColumn(
           id: 'use',

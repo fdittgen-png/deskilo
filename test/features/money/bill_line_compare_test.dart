@@ -373,7 +373,13 @@ void main() {
     expect(find.byKey(const ValueKey('purchase-match-order')), findsOneWidget);
     expect(orders.reads, greaterThan(0));
 
+    // covered to the last unit, and dearer than ordered: the price is told, never "0 not covered"
     final orderId = (await theOrder(f)).id;
+    await pump(PurchaseBillEntryMatch(workspaceId: 'ws-1', orderId: orderId, currency: 'EUR', proposed: [_line(6, 3600)]));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('purchase-match-price-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('purchase-match-unmatched-1')), findsNothing);
+
     await pump(PurchaseBillEntryMatch(workspaceId: 'ws-1', orderId: orderId, currency: 'EUR', proposed: [_line(6, 3000)]));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('purchase-match-ok')), findsOneWidget);

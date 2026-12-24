@@ -24,6 +24,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../domain/address_window.dart';
 import '../../domain/invoice_report.dart';
+import '../../domain/report_layout/layout_render.dart' show layoutRecipientOf;
 import 'report_page_style.dart';
 import 'report_preview.dart';
 
@@ -76,8 +77,7 @@ class LayoutPageView extends StatelessWidget {
     final footerH = document.footer.height?.resolve(contentH);
     final pageOne = '$pageLabel 1';
     // The recipient reads the same two fields the PDF reads.
-    final recipientName = '${data['member'] ?? ''}';
-    final recipientAddress = '${data['client_address'] ?? ''}';
+    final (name: recipientName, address: recipientAddress) = layoutRecipientOf(data);
 
     final box = _Box(contentW, contentH, images);
     return Container(
@@ -227,15 +227,19 @@ class _Box {
 
   _Box inner(double? w, double? h) => _Box(w ?? this.w, h ?? this.h, images);
 
+  /// The elements of [zone], in a place of [height] where the design states one.
   Widget zone(LayoutZone zone, {double? height}) {
     if (zone.isEmpty) return SizedBox(height: height ?? 0);
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: children(zone.children, height: height ?? h),
+    );
+    if (height == null) return content;
+    // What is taller than its place runs on below it, as it does on the paper.
     return SizedBox(
       height: height,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: children(zone.children, height: height ?? h),
-      ),
+      child: OverflowBox(alignment: Alignment.topLeft, minHeight: 0, maxHeight: double.infinity, child: content),
     );
   }
 

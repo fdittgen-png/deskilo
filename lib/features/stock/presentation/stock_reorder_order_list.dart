@@ -5,7 +5,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/list_detail_route.dart';
@@ -20,6 +19,7 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_reorder.dart';
 import '../providers/stock_providers.dart';
 import 'stock_config_text.dart';
+import 'stock_place_text.dart';
 import 'stock_read_failed.dart';
 import 'stock_reorder_figures.dart';
 
@@ -69,7 +69,7 @@ class StockReorderOrderList extends ConsumerWidget {
                 contentPadding: EdgeInsets.zero,
                 title: Text(g.itemName),
                 subtitle: Text(
-                  l10n.stockReorderGapRow(g.siteCode, l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(g.quantity), g.unit)),
+                  l10n.stockReorderGapRow(g.siteCode, stockQuantityShown(context, g.quantity, g.unit)),
                 ),
               ),
           ],
@@ -148,7 +148,7 @@ class _GroupCardState extends ConsumerState<_GroupCard> {
               Text(
                 l10n.stockReorderGroupLine(
                   line.itemName,
-                  l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(line.quantity), line.unit),
+                  stockQuantityShown(context, line.quantity, line.unit),
                   line.siteCode,
                 ),
                 key: ValueKey('stock-order-line-${line.pointId}'),

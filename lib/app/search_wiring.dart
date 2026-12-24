@@ -98,23 +98,31 @@ List<SearchOffer> _pages(BuildContext context, WidgetRef ref, GoRouter router) {
   );
   final fixed = <SearchOffer>[];
   final seen = <String>{};
-  void page(DrawerEntry e, String? group) {
-    if (!seen.add(e.key)) return;
-    final route = e.route;
+  void offer(String key, String title, String? group, VoidCallback open) {
+    if (!seen.add(key)) return;
     fixed.add(
       SearchOffer(
         SearchResult(
-          id: 'page:${e.key}',
+          id: 'page:$key',
           kind: SearchKind.page,
           source: 'pages',
-          title: e.label,
+          title: title,
           where: group == null
               ? l10n.searchKindPage
               : '${l10n.searchKindPage} · $group',
         ),
-        route == null ? e.onTap : () => unawaited(router.push(route)),
+        open,
       ),
     );
+  }
+
+  void page(DrawerEntry e, String? group) {
+    final route = e.route;
+    offer(e.key, e.label, group, route == null ? e.onTap : () => unawaited(router.push(route)));
+    // a tab with an address of its own is no menu entry, but still found by its name
+    for (final t in e.tabs) {
+      offer(t.key, t.label, group, () => unawaited(router.push(t.route)));
+    }
   }
 
   // A page is found under its group's name, whichever second level holds it.

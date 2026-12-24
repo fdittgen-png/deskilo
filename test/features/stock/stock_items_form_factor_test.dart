@@ -36,6 +36,14 @@ final _en = AppLocalizationsEn();
 const _longName =
     'Organic fair-trade single-origin Ethiopian Yirgacheffe coffee beans, whole, light roast, 1 kg bag';
 
+/// An item nobody gave a price: what it needs stands on its row.
+final _unpriced = StockRegistryRow(
+  itemId: 'i-Filter',
+  itemName: 'Filter paper',
+  unit: 'piece',
+  onHand: ExactQuantity.parse('1'),
+);
+
 final _longRow = StockRegistryRow(
   itemId: 'i-Coffee',
   itemName: _longName,
@@ -114,7 +122,7 @@ Future<void> _open(
         stockQueriesProvider.overrideWithValue(FakeItemQueries()),
         stockConfigCommandsProvider.overrideWithValue(FakeItemConfig()),
         stockRegistryProvider.overrideWithValue(
-          FakeItemRegistry(money: services, extra: [_longRow]),
+          FakeItemRegistry(money: services, extra: [_longRow, _unpriced]),
         ),
         stockCodeResolverProvider.overrideWithValue(FakeItemResolver()),
         itemGroupsProvider.overrideWithValue(_Groups()),
@@ -150,10 +158,9 @@ Finder _tool(String key) => find.descendant(
 bool _enabled(WidgetTester tester, Finder button) =>
     tester.widget<ButtonStyleButton>(button).onPressed != null;
 
-Future<void> _click(WidgetTester tester, String key) async {
-  await tester.tap(_row(key));
-  await settleStock(tester);
-}
+/// Whether the row [key] of the grid is ticked.
+bool _ticked(WidgetTester tester, String key) =>
+    tester.widget<Checkbox>(find.descendant(of: _row(key), matching: find.byType(Checkbox))).value ?? false;
 
 void main() {
   for (final width in [390.0, 820.0, 1024.0, 1440.0, 1920.0]) {
@@ -208,11 +215,12 @@ void main() {
             expect(
               find.descendant(
                 of: _row('i-Coffee'),
-                matching: find.text(_en.stockItemAttentionNoPlace),
+                matching: find.byKey(const ValueKey('stock-item-badge-i-Coffee')),
               ),
-              findsOneWidget,
-              reason: 'the badge says what it needs',
+              findsNothing,
+              reason: 'no home place is nothing an item needs',
             );
+            expect(find.text(_en.stockItemAttentionNoPrice), findsWidgets, reason: 'the badge says what an item needs');
             final said = tester
                 .widgetList<Text>(
                   find.descendant(
@@ -223,7 +231,8 @@ void main() {
                 .map((t) => t.data ?? '')
                 .join(' · ');
             expect(said, contains('€24.90'));
-            expect(said, contains(_en.stockQuantityWithUnit('7', 'piece')));
+            expect(said, contains('7 pieces'));
+            expect(said, contains(_en.stockRegistryNoHome));
             if (desk) {
               expect(
                 find.byKey(const ValueKey('stock-items-select-hint')),
@@ -291,13 +300,13 @@ void main() {
               );
               await settleStock(tester);
               await tester.enterText(
-                find.byKey(const ValueKey('services-price')),
+                find.byKey(const ValueKey('stock-new-item-price')),
                 '4',
               );
               await tester.ensureVisible(
-                find.byKey(const ValueKey('services-save')),
+                find.byKey(const ValueKey('stock-new-item-save')),
               );
-              await tester.tap(find.byKey(const ValueKey('services-save')));
+              await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
               await settleStock(tester);
               expect(
                 tester
@@ -328,12 +337,13 @@ void main() {
           });
 
           testWidgets(
-            'who manages the stock but not the services has no price chip; a reader has no chips',
+            'who manages the stock but not the services may change the item; a reader has no chips',
             (tester) async {
               await _open(tester, width, dark: dark, held: _manage);
               expect(
                 find.byKey(const ValueKey('stock-item-edit-i-Wine')),
-                findsNothing,
+                findsOneWidget,
+                reason: 'unit, barcode and place are the stock\'s part of the form',
               );
               expect(
                 find.byKey(const ValueKey('stock-home-i-Wine')),
@@ -360,15 +370,11 @@ void main() {
           );
         } else {
           testWidgets(
-            'a click selects a row, and the toolbar enables its actions by the rights',
+            'the tick box selects a row, and the toolbar enables its actions by the rights',
             (tester) async {
               await _open(tester, width, dark: dark, held: _manage);
-              await _click(tester, 'i-Wine');
-              expect(
-                find.byKey(const ValueKey('stock-item-check-i-Wine')),
-                findsOneWidget,
-                reason: 'the row is marked',
-              );
+              await tickStockItem(tester, 'i-Wine');
+              expect(_ticked(tester, 'i-Wine'), isTrue, reason: 'the row is marked');
               expect(
                 find.byKey(const ValueKey('stock-items-select-hint')),
                 findsNothing,
@@ -384,8 +390,8 @@ void main() {
               );
               expect(
                 _enabled(tester, _tool('stock-item-edit-i-Wine')),
-                isFalse,
-                reason: 'no right to the services',
+                isTrue,
+                reason: 'unit, barcode and place are the stock\'s part of the form',
               );
               for (final key in [
                 'stock-home-i-Wine',
@@ -401,7 +407,7 @@ void main() {
               expect(
                 find.byType(StockItemPage),
                 findsNothing,
-                reason: 'a click selects, it does not open',
+                reason: 'a tick selects, it opens nothing',
               );
               await tester.tap(
                 find.byKey(const ValueKey('stock-items-clear-selection')),
@@ -411,16 +417,13 @@ void main() {
                 find.byKey(const ValueKey('stock-items-select-hint')),
                 findsOneWidget,
               );
-              expect(
-                find.byKey(const ValueKey('stock-item-check-i-Wine')),
-                findsNothing,
-              );
+              expect(_ticked(tester, 'i-Wine'), isFalse);
               expect(tester.takeException(), isNull);
             },
           );
 
           testWidgets(
-            'a reader may select and open, and no action is enabled',
+            'a reader may tick and open, and no action is enabled',
             (tester) async {
               await _open(
                 tester,
@@ -433,7 +436,7 @@ void main() {
                 findsNothing,
                 reason: 'a reader adds nothing',
               );
-              await _click(tester, 'i-Wine');
+              await tickStockItem(tester, 'i-Wine');
               for (final key in [
                 'stock-item-edit-i-Wine',
                 'stock-home-i-Wine',
@@ -450,27 +453,23 @@ void main() {
             (tester) async {
               final money = _money();
               await _open(tester, width, dark: dark, money: money);
-              await _click(tester, 'i-Tea');
+              await tickStockItem(tester, 'i-Tea');
               await tester.tap(_tool('stock-item-edit-i-Tea'));
               await settleStock(tester);
               await tester.enterText(
-                find.byKey(const ValueKey('services-price')),
+                find.byKey(const ValueKey('stock-new-item-price')),
                 '4',
               );
               await tester.ensureVisible(
-                find.byKey(const ValueKey('services-save')),
+                find.byKey(const ValueKey('stock-new-item-save')),
               );
-              await tester.tap(find.byKey(const ValueKey('services-save')));
+              await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
               await settleStock(tester);
               expect(
                 money.services.singleWhere((s) => s.id == 'i-Tea').priceCents,
                 400,
               );
-              expect(
-                find.byKey(const ValueKey('stock-item-check-i-Tea')),
-                findsOneWidget,
-                reason: 'still selected',
-              );
+              expect(_ticked(tester, 'i-Tea'), isTrue, reason: 'still selected');
               expect(
                 find.descendant(
                   of: _row('i-Tea'),
@@ -490,56 +489,28 @@ void main() {
             },
           );
 
-          testWidgets(
-            'the arrows move the selection, Enter and a double click open the item beside the grid',
-            (tester) async {
-              await _open(tester, width, dark: dark);
-              await _click(tester, 'i-Wine');
-              await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-              await settleStock(tester);
-              expect(
-                find.byKey(const ValueKey('stock-item-check-i-Tea')),
-                findsOneWidget,
-                reason: 'down: the next row',
-              );
-              await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
-              await settleStock(tester);
-              expect(
-                find.byKey(const ValueKey('stock-item-check-i-Wine')),
-                findsOneWidget,
-                reason: 'up: back',
-              );
-              await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-              await settleStock(tester);
-              expect(
-                find.byKey(const ValueKey('stock-item-page-i-Wine')),
-                findsOneWidget,
-                reason: 'Enter opens',
-              );
-              expect(
-                find.byKey(const ValueKey('stock-items-grid')),
-                findsOneWidget,
-                reason: 'beside the grid',
-              );
-              await tester.tap(find.byKey(const ValueKey('stock-item-close')));
-              await settleStock(tester);
-              expect(
-                find.byType(StockItemPage),
-                findsNothing,
-                reason: 'closable',
-              );
-              await tester.tap(_row('i-Tea'));
-              await tester.pump();
-              await tester.tap(_row('i-Tea'));
-              await settleStock(tester);
-              expect(
-                find.byKey(const ValueKey('stock-item-page-i-Tea')),
-                findsOneWidget,
-                reason: 'a double click opens',
-              );
-              expect(tester.takeException(), isNull);
-            },
-          );
+          testWidgets('the arrows walk the rows, Space ticks and Enter opens the item beside the grid', (tester) async {
+            await _open(tester, width, dark: dark);
+            await openStockItem(tester, 'i-Wine');
+            expect(find.byKey(const ValueKey('stock-item-page-i-Wine')), findsOneWidget, reason: 'one click opens');
+            expect(find.byKey(const ValueKey('stock-items-grid')), findsOneWidget, reason: 'beside the grid');
+            expect(_ticked(tester, 'i-Wine'), isFalse, reason: 'and ticks nothing');
+            await tester.tap(find.byKey(const ValueKey('stock-item-close')));
+            await settleStock(tester);
+            expect(find.byType(StockItemPage), findsNothing, reason: 'closable');
+            Focus.of(tester.element(find.byKey(const ValueKey('stock-items-grid-rows')))).requestFocus();
+            await tester.pump();
+            await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+            await settleStock(tester);
+            expect(find.byType(StockItemPage), findsNothing, reason: 'the arrows open nothing');
+            await tester.sendKeyEvent(LogicalKeyboardKey.space);
+            await settleStock(tester);
+            expect(_ticked(tester, 'i-Tea'), isTrue, reason: 'down: the next row');
+            await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+            await settleStock(tester);
+            expect(find.byKey(const ValueKey('stock-item-page-i-Tea')), findsOneWidget, reason: 'Enter opens');
+            expect(tester.takeException(), isNull);
+          });
 
           testWidgets(
             'a click on the price heading sorts by price, a second reverses it',

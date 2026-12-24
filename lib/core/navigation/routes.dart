@@ -85,6 +85,7 @@ abstract final class Routes {
   static const moneyOrderNew = '/money/orders/$newOrderId/edit';
   static const moneyProjects = '/money/projects'; // #5012
   static const moneyPurchases = '/money/purchases';
+  static const purchaseOrderNew = '/money/purchase-orders/new';
   static const moneyQuotes = '/money/quotes';
   static const moneyQuoteNew = '/money/quotes/$newQuoteId/edit';
   static const moneyRepartitionWizard = '/money/repartition-wizard';
@@ -199,6 +200,7 @@ abstract final class Routes {
   static const stockPlaces = '/stock/places';
   static const stockPlacesAdd = '/stock/places?add=1';
   static const stockSettings = '/stock/settings';
+  static const stockCountsAdd = '/stock/counts?add=1'; // the page with a new count already asked
   static const stockTransfers = '/stock/transfers'; // #5225 -- the loads on the road, from "Where is it"
   static const tillReceipts = '/till/receipts';
   static const tillDrawer = '/till/drawer';

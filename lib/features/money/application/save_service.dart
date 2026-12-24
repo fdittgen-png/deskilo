@@ -138,6 +138,64 @@ class SaveService {
     return _create(workspaceId, draft, vat: vat, supplyClass: known!, requestId: requestId);
   }
 
+  /// Changes what the form for goods shows of [service] and nothing else: a null field is not sent, so the duration, the
+  /// place of supply, the promotion and all the rest stay as they are stored. The server takes a service's own words
+  /// together, so a new [description] is sent with the stored ones beside it.
+  Future<ServiceItem> changeGoods(
+    ServiceItem service, {
+    String? name,
+    int? priceCents,
+    String? vatRateId,
+    String? description,
+  }) {
+    if ((name != null && name.trim().isEmpty) || (priceCents != null && priceCents < 0)) {
+      throw ArgumentError('goods have a name and a price of nothing or more');
+    }
+    final held = ServiceDetails.of(service);
+    return _terms.updateService(
+      service.id,
+      ServiceChange(
+        name: name?.trim(),
+        priceCents: priceCents,
+        vatRateId: vatRateId,
+        details: description == null
+            ? null
+            : ServiceDetails(
+                description: description,
+                durationMinutes: held.durationMinutes,
+                category: held.category,
+                categoryId: held.categoryId,
+                isPublic: held.isPublic,
+                offerTerms: held.offerTerms,
+              ),
+      ),
+    );
+  }
+
+  /// Changes of [service], whose stock is kept, what the form for goods does not hold: its category, the public page with
+  /// its terms, its promotion and whether it is active. All the rest stays as [service] has it.
+  Future<ServiceItem> changeBesideGoods(ServiceItem service, ServiceDraft draft) {
+    if (serviceProblems(draft).isNotEmpty) {
+      throw ArgumentError('the service draft has problems');
+    }
+    final held = ServiceDetails.of(service);
+    return _terms.updateService(
+      service.id,
+      ServiceChange(
+        active: draft.active,
+        promotion: draft.promotion,
+        details: ServiceDetails(
+          description: held.description,
+          durationMinutes: held.durationMinutes,
+          category: draft.details.category,
+          categoryId: draft.details.categoryId,
+          isPublic: draft.details.isPublic,
+          offerTerms: draft.details.offerTerms,
+        ),
+      ),
+    );
+  }
+
   /// A new service, then (#3630) how it is offered as a session: the create keeps its replayed request id, and the session
   /// facts are one update of the service it answered.
   Future<ServiceItem> _create(String workspaceId, ServiceDraft draft,

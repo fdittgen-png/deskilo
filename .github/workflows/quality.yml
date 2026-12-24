@@ -444,6 +444,16 @@ jobs:
         run: dart pub get && dart analyze --fatal-infos && dart test
         working-directory: packages/deskilo_accounting_interchange
 
+      # The boards of everything that has a time (docs/decisions/0056): the model in pure Dart, the widgets on Flutter
+      # alone. Both resolve and test without the app.
+      - name: Tests of the schedule board model package
+        run: dart pub get && dart analyze --fatal-infos && dart test
+        working-directory: packages/schedule_board_core
+
+      - name: Tests of the schedule board package
+        run: flutter pub get && flutter analyze --fatal-infos && flutter test
+        working-directory: packages/schedule_board
+
       # #3329 — every jurisdiction add-on package that has tests is
       # analyzed and tested with coverage, without a step of its own to
       # remember. test/lint/package_quality_test.dart pins that every

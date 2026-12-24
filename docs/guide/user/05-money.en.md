@@ -1194,7 +1194,7 @@ Open **Sales & collections** and then **Quotes**. This is where you make an offe
 
 Choose **New quote**, pick the customer, set the dates and add the lines. **Save draft** keeps it; **Send** freezes that revision, takes the next reference from the quote series and works the amounts out from your own tax settings. A draft shows no amounts: they exist only once it is sent. A sent quote never changes: **Amend** makes another revision, and **Cancel the quote** withdraws it. An offer past its date reads as expired. Nothing is invoiced, booked or paid by a quote; invoicing an accepted one comes next.
 
-**The lines are a table.** On a computer or a tablet each line is one row: **Description**, **Quantity**, **Unit**, **Unit price**, **VAT rate** and **Total**; **Wanted by** is a column only while the lines have days of their own. On a phone each line is a card. A line you have not begun offers its item and its service at once. What else a line can have (its item, service and variant, where the goods go, **The price includes tax**, how many units the price is for, where the price comes from) opens under it with the button **More about this line**; a mark on the button says that something is set there, and a line that lacks one of these opens by itself. Tab goes through a row as you read it, and Enter in the unit price of the last line, or in its number, begins the next line. An order and an invoice without a month are written the same way.
+**The lines are a table.** On a computer or a tablet each line is one row: **Description**, **Quantity**, **Unit**, **Unit price**, **VAT rate** and **Total**; **Wanted by** is a column only while the lines have days of their own. On a phone each line is a card. A line you have not begun offers its item and its service at once. What else a line can have (its item, service and variant, where the goods go, **The price includes tax**, how many units the price is for, where the price comes from) opens under it with the button **More about this line**; a mark on the button says that something is set there, and a line that lacks one of these opens by itself. A unit price that has the VAT in it says **incl. VAT** under it. Tab goes through a row as you read it, and Enter in the unit price of the last line, or in its number, begins the next line. An order and an invoice without a month are written the same way.
 
 **A draft may wait unfinished.** **Save draft** also keeps a quote whose lines still lack a text, an item, a variant, a quantity, a price or a unit. Nothing is filled in for you: a price you leave out stays empty, it is not 0, and an item whose variants have prices of their own has no price until you choose the variant. In place of the total the quote then reads **Total once every line has a price**. The page names the first line with something missing and says what to do there; **Go to the field** takes you to it. **Send** sends nothing while a part is missing, neither in the editor nor on the quote's own page, where **Go to the field** opens the editor at that field.
 
@@ -1317,12 +1317,13 @@ If a step is refused because the engagement moved on meanwhile, it is read again
 
 Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything about items and stock is reached there, and only there is it set up. Its daily pages stand directly under its name; **Reports** holds the stock value and the expiry report, and **Setup** the places, the handling units, the item groups and the stock settings.
 
-- **Stock** shows what is on hand by item, variant, lot and place, with the exact quantity.
-- **Movements** is the log of every movement; open one to see what moved, as stored and as entered.
+- **Stock** shows what is on hand by item, variant, lot and place, with the exact quantity. The page has two tabs, **On hand** and **Movements**. **Movements** is the log of every movement; open one to see what moved, as stored and as entered.
 - **Transfers** shows the goods that are on their way between two sites, and is where you move goods, receive what arrived and take goods out.
 - **Items** is the item registry: each item's stock settings, its variants and its supplier articles.
 - **Places** holds the sites, zones, shelves and bins with their addresses.
 - **Stock settings** keeps every stock parameter on one page: the stock features with their switches, and the stock rules. A stock setting you find elsewhere links here. Each rule is changed by whoever holds its own right (most by **Edit workspace settings**, the count and expiry rules by **Move goods in and out of stock**); a rule you may not change shows its value and says which right changes it.
+
+**When nothing is in stock yet.** Without a place or an item, the page **Stock** offers **Add your first place** and **Add your first item**. With both, it says *Nothing is in stock yet.* and offers two ways to begin. **Enter what is on your shelves** opens a new stock count: choose the item and the place, type how much lies there and record it. Once the count is applied, the goods are in stock. An item kept by lot or with variants comes in with a delivery instead. **New purchase order** orders goods from a supplier. Each button appears only where its feature is on (*Stock counts*, *Order from suppliers*) and your role allows it. The empty tab **Movements** says *Every delivery, transfer, sale and correction of your goods will stand here.*
 
 **Moving goods.** On **Transfers**, **Move goods** takes an item from one place to another. Two places of the same site move the goods at once; places of different sites load them onto the way, and they stay on the way, visible on **Transfers**, until the other site receives them. **Receive** on a load takes all or part of it onto a place of the destination site; what you leave out stays on the way. A quantity is exact as you type it, and a request that asks for more than is on hand is refused whole: nothing moves.
 
@@ -1374,11 +1375,12 @@ Open **Stock → Reorder** (the feature *Reorder points* must be on). The page h
 
 You want one list that says, for every item and variant, what it is, what it costs and sells for, where it belongs and how much there is.
 
-Open **Stock → Items**. Each item shows its name, then its price, what is on hand and its home place, and a badge when the item needs something: *Low stock*, *No price* or *No place*. On a phone each item is a card; on a tablet held sideways or a computer the items are a table with the columns **Name**, **Price**, **On hand**, **Home place**, **Group** and **Status**, sorted by a click on **Name**, **Price** or **On hand**. Open an item to see and change everything about it ([An item's page](help:user.money.stock.item)), or act on it from the list ([Acting on an item from the list](help:user.money.stock.actions)).
+Open **Stock → Items**. Each item shows its name, its price, what is on hand and its home place, and a badge when the item needs something: *Low stock* or *No price*. On a phone each item is a card; on a tablet held sideways or a computer the items are a table with the columns **Name**, **Price incl. VAT**, **VAT**, **On hand**, **Home place**, **Group** and **Status**, sorted by a click on **Name**, **Price incl. VAT** or **On hand**. A business that charges no VAT sees **Price** and no column **VAT**. One click on an item opens it, to see and change everything about it ([An item's page](help:user.money.stock.item)); you can also act on it from the list ([Acting on an item from the list](help:user.money.stock.actions)).
 
-- **Filter** by a place to see what is homed in it and in the places below it, or choose the chip *Without a home place* to see what still needs one.
+- **Filter** by a place to see what is homed in it and in the places below it, or choose the chip *Without a home place* to see what has none. The chip appears only while you have more than one place, and so does the grey *No home place* on an item: it is no warning.
 - **Search** by name, barcode or address. Typing or scanning a barcode into the search and confirming opens that item.
 - Long lists load by pages: choose *Show more*.
+- While there is no item, the page says *No items yet. Add what you sell or keep in stock.* and offers **Add an item**.
 - The last known cost appears on the item's page only if your role may see finances or manage purchases; otherwise it says *cost not shown*. A cost that no delivery has given yet stays *cost unknown*, never zero.
 
 <!-- anchor: user.money.stock.actions -->
@@ -1389,13 +1391,13 @@ Open **Stock → Items**. Each item shows its name, then its price, what is on h
 You want to change one thing about an item — its price, its place, its group — without opening its page.
 
 - **On a phone**, each card ends with a row of chips, each an icon and a word: **Edit** (name, price and VAT), **Place**, **Group**, **Tags**, **Settings**, **Variants** and **Suppliers**. Swipe the row sideways when it does not fit. A chip opens the same editor as the item's page; tap the card itself to open the page.
-- **On a tablet held sideways or a computer**, click a line to select it: it is highlighted and marked with a tick. The bar above the table then names the item and offers **Edit name, price and VAT**, **Place**, **Group**, **Tags**, **Stock settings**, **Variants**, **Supplier items** and **Open**. The arrow keys move the selection; Enter or a double click opens the item beside the list; **Clear the selection** lets go of it.
-- With nothing selected, the bar says *Select an item to act on it* and offers **Add an item**. The search, the place and *Without a home place* sit at its left.
+- **On a tablet held sideways or a computer**, tick the box at the start of a line. The bar above the table then names the item and offers **Edit item**, **Place**, **Group**, **Tags**, **Stock settings**, **Variants**, **Supplier items** and **Open**. The box only chooses the item for the bar; a click anywhere else on the line opens the item beside the list. The arrow keys walk the lines, Space ticks one and Enter opens it; **Clear the selection** takes the tick away. The same actions stand in the menu of each line: click its three dots, or right-click the line.
+- With nothing ticked, the bar says *Tick an item to act on it* and offers **Add an item**. The search, the place and *Without a home place* sit at its left.
 
 **Good to know**
 
-- Only what your role allows is offered: on a phone the other chips are not shown, so whoever may only see the stock has none; on a computer they are greyed out. **Edit name, price and VAT** needs the right to manage services, the rest the right to manage the stock.
-- After a save the list reads the item again: the line stays selected and shows its new values.
+- Only what your role allows is offered: on a phone and in the menu of a line the other actions are not shown, so whoever may only see the stock has none; in the bar on a computer they are greyed out. **Edit item** needs the right to manage services or the right to manage the stock, the rest the right to manage the stock.
+- After a save the list reads the item again: the line stays ticked and shows its new values.
 - **Group** and **Tags** appear where the business uses item groups and tags.
 
 **See also:** [The item registry](help:user.money.stock.registry) · [An item's page](help:user.money.stock.item)
@@ -1407,17 +1409,25 @@ You want to change one thing about an item — its price, its place, its group �
 
 You want everything about one item in one place, and to change each part where you read it.
 
-Tap an item's card in **Stock → Items** on a phone: it opens as a page of its own. On a tablet held sideways or a computer, double-click its line, press Enter on it or choose **Open**: it opens beside the list, which keeps its search, filters and selection. Each part of the page has its own action, named for what it changes:
+Tap an item's card in **Stock → Items** on a phone: it opens as a page of its own. On a tablet held sideways or a computer, click its line or press Enter on it: it opens beside the list, which keeps its search, filters and tick. The address names the item that is open: a link or a reload opens the same one, and going back closes it. Each part of the page has its own action, named for what it changes:
 
-- **Overview**: the price, the VAT, the unit, the barcode and the last known cost. **Edit name, price and VAT** opens the service's editor.
+- **Overview**: the price, the VAT, the unit, the barcode and the last known cost. **Edit item** opens the form of the same name.
 - **Stock**: what is on hand and the home place, of the item or of each variant, and **Where it is**: the first places that hold it (**See every place** lists them all). **Change home place** says where the item belongs: its aisle, shelf or bin. It is advice for putting away, counting and picking: stock may sit elsewhere, and changing it moves nothing. **Edit units, codes and tracking** opens the item's stock settings.
 - **Group and tags**, where the business uses them: the group the item is in. **Change group** moves it and shows where each setting comes from; **Edit tags** binds or retires its tags.
 - **Variants**: the variants on sale, with their own prices. **Edit variants** adds or changes them.
 - **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group. **What to order** and the draft order made from it buy in that unit, in whole units. The price stands in the currency of the supplier's orders, else in your business's own; **Other currency** changes it. The list says what each supplier charges, for example **Atelier Plume · AP-204 · €215.00 per piece · 5 days**. **Stop using this article** takes effect at once, and **Undo** takes it back: a stopped article stands under **No longer used**, proposes no price and no order, and **Use this article again** brings it back.
 
+**New item** and **Edit item** are one form. It asks the name, the **Price incl. VAT** with the **VAT rate** beside it, what the item is **Counted in**, its barcode and its home place. Under the price stands what is left before VAT, worked out as you type; a business that charges no VAT sees a price and no rate. A new item starts with the rate of the item made last, and with the only place where there is just one.
+
+- **More** shows the **Description** and the **Sale unit**, which follows the unit until you choose another. For an item already kept, **Category, promotion and public page** opens the rest of it over the form: what you typed stays, and is saved when you save the form.
+- **When only a part was saved**, the form stays open, names what is saved and what is not, and why. Press save again: only the rest is sent.
+- **When somebody else changed the item in the meantime**, the form says what is stored now. A field you had not touched takes the new value. Check the fields and save again.
+- **When the VAT rates or the places cannot be read**, the form says so and offers **Try again**.
+- **Who may change what.** Name, price, rate and description need the right to manage services, the rest the right to manage the stock. What you may not change is shown greyed out, with the right it needs.
+
 **Good to know**
 
-- **Edit name, price and VAT** needs the right to manage services; every other action needs the right to manage the stock. Whoever may only see the stock reads the overview, the stock and the variants, without any action.
+- **Edit item** needs the right to manage services or the right to manage the stock; every other action needs the right to manage the stock. Whoever may only see the stock reads the overview, the stock and the variants, without any action.
 - **Sale unit** and **Purchase unit** in the item's editor are the units a line starts in. Left empty they follow the item's group, live: the field reads *Group: <unit>*. One you pick is the item's own, and **Use the group's** gives it back. The inventory unit is fixed once the stock has moved in it.
 - The badges at the top of the page name what the item still needs.
 - After a save the page shows the new value at once, and so does the list.

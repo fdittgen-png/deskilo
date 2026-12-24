@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4161 (B), #4299 -- the Stock group's entries: the goods ledger's balances and
-// movements, the item registry, the places and the stock settings, each for
+// movements (two tabs of one page, one entry), the item registry, the places and the stock settings, each for
 // whoever may use its page, in a space that keeps stock. Each asks what its
 // route asks (route_access.dart), so the entry, the link and the read agree.
 // A leaf that has not shipped its page has no entry here: no empty pages.
@@ -18,13 +18,14 @@ extension StockEntries on DrawerEntries {
     final reads = may(WorkspacePermission.viewStock) || may(WorkspacePermission.manageStock);
     return [
       if (reads) ...[
-        DrawerEntry('drawer-stock', Icons.inventory_2_outlined, l10n.permModuleStock, () => go('/stock'), route: '/stock'),
         DrawerEntry(
-          'drawer-stock-movements',
-          Icons.swap_horiz_outlined,
-          l10n.stockTabMovements,
-          () => go('/stock/movements'),
-          route: '/stock/movements',
+          'drawer-stock',
+          Icons.inventory_2_outlined,
+          l10n.permModuleStock,
+          () => go('/stock'),
+          route: '/stock',
+          // the key it had as an entry of its own, so a recent search still finds it
+          tabs: [(key: 'drawer-stock-movements', label: l10n.stockTabMovements, route: '/stock/movements')],
         ),
         DrawerEntry(
           'drawer-stock-transfers',

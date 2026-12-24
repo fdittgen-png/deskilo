@@ -3579,7 +3579,7 @@ Abra **Ventas y cobros** y luego **Presupuestos**. Aquí hace una oferta a un cl
 
 Elija **Nuevo presupuesto**, el cliente, las fechas y añada las líneas. **Guardar borrador** lo conserva; **Enviar** congela esa revisión, toma la siguiente referencia de la serie de presupuestos y calcula los importes según su propia configuración fiscal. Un borrador no muestra importes: existen solo cuando se envía. Un presupuesto enviado nunca cambia: **Modificar** crea otra revisión y **Cancelar el presupuesto** lo retira. Una oferta pasada de fecha se lee como caducada. Un presupuesto no factura, no contabiliza ni cobra nada; facturar uno aceptado viene después.
 
-**Las líneas forman una tabla.** En un ordenador o una tableta cada línea es una fila: **Descripción**, **Cantidad**, **Unidad**, **Precio unitario**, **Tipo de IVA** y **Total**; **Deseado para el** es una columna solo mientras las líneas tienen días propios. En un teléfono cada línea es una tarjeta. Una línea que aún no ha empezado ofrece enseguida su artículo y su servicio. Lo demás que puede tener una línea (su artículo, su servicio y su variante, adónde va la mercancía, **El precio incluye el impuesto**, para cuántas unidades es el precio, de dónde viene el precio) se abre debajo con el botón **Más sobre esta línea**; una marca en el botón dice que ahí hay algo indicado, y una línea a la que le falta algo de esto se abre sola. El tabulador recorre la fila en el orden de lectura, y la tecla Intro en el precio unitario de la última línea, o en su número, empieza la siguiente. Un pedido y una factura sin mes se escriben igual.
+**Las líneas forman una tabla.** En un ordenador o una tableta cada línea es una fila: **Descripción**, **Cantidad**, **Unidad**, **Precio unitario**, **Tipo de IVA** y **Total**; **Deseado para el** es una columna solo mientras las líneas tienen días propios. En un teléfono cada línea es una tarjeta. Una línea que aún no ha empezado ofrece enseguida su artículo y su servicio. Lo demás que puede tener una línea (su artículo, su servicio y su variante, adónde va la mercancía, **El precio incluye el impuesto**, para cuántas unidades es el precio, de dónde viene el precio) se abre debajo con el botón **Más sobre esta línea**; una marca en el botón dice que ahí hay algo indicado, y una línea a la que le falta algo de esto se abre sola. Debajo de un precio unitario que incluye el impuesto pone **IVA incluido**. El tabulador recorre la fila en el orden de lectura, y la tecla Intro en el precio unitario de la última línea, o en su número, empieza la siguiente. Un pedido y una factura sin mes se escriben igual.
 
 **Un borrador puede esperar sin terminar.** **Guardar borrador** conserva también un presupuesto a cuyas líneas aún les falta un texto, un artículo, una variante, una cantidad, un precio o una unidad. Nada se rellena por usted: un precio que deja sin indicar queda vacío, no es 0, y un artículo cuyas variantes tienen precios propios no tiene precio hasta que elija la variante. En lugar del total, el presupuesto dice entonces **Total cuando cada línea tenga un precio**. La página nombra la primera línea en la que falta algo y dice qué hacer allí; **Ir al campo** le lleva hasta él. **Enviar** no envía nada mientras falte una parte, ni en el editor ni en la página del presupuesto, donde **Ir al campo** abre el editor en ese campo.
 
@@ -3698,12 +3698,13 @@ Si un paso se rechaza porque el servicio ha cambiado entretanto, se vuelve a lee
 
 Abra **Existencias** en el menú, justo debajo de **Compras y proveedores**. Todo lo relativo a artículos y existencias se alcanza allí, y solo allí se configura. Sus páginas de cada día están directamente bajo su nombre; **Informes** reúne el valor de las existencias y el informe de caducidad, y **Configuración** las ubicaciones, las unidades de manipulación, los grupos de artículos y los ajustes de existencias.
 
-- **Existencias** muestra lo que hay por artículo, variante, lote y ubicación, con la cantidad exacta.
-- **Movimientos** es el registro de cada movimiento; abra uno para ver qué se movió, tal como se guardó y tal como se introdujo.
+- **Existencias** muestra lo que hay por artículo, variante, lote y ubicación, con la cantidad exacta. La página tiene dos pestañas, **En existencias** y **Movimientos**. **Movimientos** es el registro de cada movimiento; abra uno para ver qué se movió, tal como se guardó y tal como se introdujo.
 - **Traslados** muestra la mercancía que está en camino entre dos sedes; desde allí mueve mercancía, recibe lo que llegó y retira mercancía.
 - **Artículos** es el registro de artículos: los ajustes de existencias de cada uno, sus variantes y sus artículos de proveedor.
 - **Ubicaciones** reúne los sitios, zonas, estantes y cajones con sus direcciones.
 - **Ajustes de existencias** guarda cada parámetro de existencias en una página: las funciones de existencias con sus interruptores y las reglas de existencias. Un ajuste de existencias que encuentre en otro lugar enlaza aquí. Cada regla la cambia quien tiene su propio derecho (la mayoría **Editar la configuración del espacio**, las reglas de recuento y caducidad **Entrar y sacar mercancías del almacén**); una regla que no puede cambiar muestra su valor y dice qué derecho la cambia.
+
+**Cuando todavía no hay nada en existencias.** Sin una ubicación o sin un artículo, la página **Existencias** ofrece **Añadir su primera ubicación** y **Añadir su primer artículo**. Con ambos, dice *Todavía no hay nada en existencias.* y ofrece dos formas de empezar. **Introducir lo que hay en sus estanterías** abre un nuevo recuento de stock: elija el artículo y la ubicación, escriba cuánto hay allí y regístrelo. Una vez aplicado el recuento, la mercancía está en existencias. Un artículo que se lleva por lotes o con variantes entra en cambio con una entrega. **Nuevo pedido de compra** pide mercancía a un proveedor. Cada botón aparece solo donde su función está activada (*Recuentos de stock*, *Pedir a los proveedores*) y su rol lo permite. La pestaña **Movimientos**, vacía, dice *Aquí aparecerá cada entrega, traslado, venta y corrección de su mercancía.*
 
 **Mover mercancía.** En **Traslados**, **Mover mercancía** lleva un artículo de un lugar a otro. Dos lugares de una misma sede mueven la mercancía de inmediato; lugares de sedes distintas la cargan «en camino», y allí queda, visible en **Traslados**, hasta que la otra sede la reciba. **Recibir** en una carga toma todo o parte en un lugar de la sede de destino; lo que deje fuera sigue en camino. Una cantidad es exacta tal como la escribe, y una solicitud de más de lo disponible se rechaza entera: nada se mueve.
 
@@ -3753,11 +3754,12 @@ Los **puntos de reposición** (bajo las dos listas) hacen que un artículo esté
 
 Quiere una sola lista que diga, de cada artículo y variante, qué es, cuánto cuesta y se vende, dónde va y cuánto hay.
 
-Abra **Existencias → Artículos**. Cada artículo muestra su nombre, luego su precio, lo que hay disponible y su ubicación habitual, y una insignia cuando al artículo le falta algo: *Existencias bajas*, *Sin precio* o *Sin ubicación*. En un teléfono cada artículo es una tarjeta; en una tableta en horizontal o un ordenador los artículos forman una tabla con las columnas **Nombre**, **Precio**, **En existencias**, **Ubicación habitual**, **Grupo** y **Estado**, ordenada con un clic en **Nombre**, **Precio** o **En existencias**. Abra un artículo para verlo y cambiarlo todo ([La página de un artículo](help:user.money.stock.item)), o actúe desde la lista ([Actuar sobre un artículo desde la lista](help:user.money.stock.actions)).
+Abra **Existencias → Artículos**. Cada artículo muestra su nombre, su precio, lo que hay disponible y su ubicación habitual, y una insignia cuando al artículo le falta algo: *Existencias bajas* o *Sin precio*. En un teléfono cada artículo es una tarjeta; en una tableta en horizontal o un ordenador los artículos forman una tabla con las columnas **Nombre**, **Precio con IVA**, **IVA**, **En existencias**, **Ubicación habitual**, **Grupo** y **Estado**, ordenada con un clic en **Nombre**, **Precio con IVA** o **En existencias**. Un negocio que no cobra IVA ve **Precio** y ninguna columna **IVA**. Un solo clic en un artículo lo abre, para verlo y cambiarlo todo ([La página de un artículo](help:user.money.stock.item)); también puede actuar desde la lista ([Actuar sobre un artículo desde la lista](help:user.money.stock.actions)).
 
-- **Filtre** por una ubicación para ver lo que tiene allí y en las ubicaciones de debajo, o elija el chip *Sin ubicación habitual* para ver lo que aún la necesita.
+- **Filtre** por una ubicación para ver lo que tiene allí y en las ubicaciones de debajo, o elija el chip *Sin ubicación habitual* para ver lo que no tiene ninguna. El chip aparece solo mientras tiene más de una ubicación, igual que el *Sin ubicación habitual* en gris de un artículo: no es una advertencia.
 - **Busque** por nombre, código de barras o dirección. Escribir o escanear un código de barras en la búsqueda y confirmar abre ese artículo.
 - Las listas largas se cargan por páginas: elija *Mostrar más*.
+- Mientras no hay ningún artículo, la página dice *Todavía no hay artículos. Añada lo que vende o mantiene en existencias.* y ofrece **Añadir un artículo**.
 - El último coste conocido aparece en la página del artículo solo si su rol puede ver las finanzas o gestionar las compras; si no, dice *coste no mostrado*. Un coste que ninguna entrega ha dado aún sigue como *coste desconocido*, nunca cero.
 
 ### Actuar sobre un artículo desde la lista
@@ -3767,13 +3769,13 @@ Abra **Existencias → Artículos**. Cada artículo muestra su nombre, luego su 
 Quiere cambiar una cosa de un artículo —su precio, su ubicación, su grupo— sin abrir su página.
 
 - **En un teléfono**, cada tarjeta termina con una fila de chips, cada uno un icono y una palabra: **Editar** (nombre, precio e IVA), **Ubicación**, **Grupo**, **Etiquetas**, **Ajustes**, **Variantes** y **Proveedores**. Deslice la fila de lado cuando no cabe. Un chip abre el mismo editor que la página del artículo; toque la tarjeta para abrir la página.
-- **En una tableta en horizontal o un ordenador**, haga clic en una línea para seleccionarla: queda resaltada y marcada. La barra sobre la tabla nombra entonces el artículo y ofrece **Editar nombre, precio e IVA**, **Ubicación**, **Grupo**, **Etiquetas**, **Ajustes de existencias**, **Variantes**, **Artículos del proveedor** y **Abrir**. Las flechas mueven la selección; Intro o un doble clic abre el artículo junto a la lista; **Borrar la selección** lo suelta.
-- Sin nada seleccionado, la barra dice *Seleccione un artículo para actuar sobre él* y ofrece **Añadir un artículo**. La búsqueda, la ubicación y *Sin ubicación habitual* están a su izquierda.
+- **En una tableta en horizontal o un ordenador**, marque la casilla al principio de una línea. La barra sobre la tabla nombra entonces el artículo y ofrece **Editar el artículo**, **Ubicación**, **Grupo**, **Etiquetas**, **Ajustes de existencias**, **Variantes**, **Artículos del proveedor** y **Abrir**. La casilla solo elige el artículo para la barra; un clic en cualquier otro punto de la línea abre el artículo junto a la lista. Las flechas recorren las líneas, Espacio marca una e Intro la abre; **Borrar la selección** quita la marca. Las mismas acciones están en el menú de cada línea: haga clic en sus tres puntos, o con el botón derecho en la línea.
+- Sin nada marcado, la barra dice *Marque un artículo para actuar sobre él* y ofrece **Añadir un artículo**. La búsqueda, la ubicación y *Sin ubicación habitual* están a su izquierda.
 
 **Conviene saber**
 
-- Solo se ofrece lo que su rol permite: en un teléfono los demás chips no aparecen, así que quien solo puede ver las existencias no tiene ninguno; en un ordenador aparecen atenuados. **Editar nombre, precio e IVA** requiere el derecho de gestionar servicios; lo demás, el de gestionar las existencias.
-- Tras guardar, la lista vuelve a leer el artículo: la línea sigue seleccionada y muestra sus nuevos valores.
+- Solo se ofrece lo que su rol permite: en un teléfono y en el menú de una línea las demás acciones no aparecen, así que quien solo puede ver las existencias no tiene ninguna; en la barra de un ordenador aparecen atenuadas. **Editar el artículo** requiere el derecho de gestionar servicios o el de gestionar las existencias; lo demás, el de gestionar las existencias.
+- Tras guardar, la lista vuelve a leer el artículo: la línea sigue marcada y muestra sus nuevos valores.
 - **Grupo** y **Etiquetas** aparecen donde el negocio usa grupos de artículos y etiquetas.
 
 **Véase también:** [El registro de artículos](help:user.money.stock.registry) · [La página de un artículo](help:user.money.stock.item)
@@ -3784,17 +3786,25 @@ Quiere cambiar una cosa de un artículo —su precio, su ubicación, su grupo—
 
 Quiere todo lo de un artículo en un solo sitio, y cambiar cada parte donde la lee.
 
-En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículos**: se abre como una página propia. En una tableta en horizontal o un ordenador, haga doble clic en su línea, pulse Intro sobre ella o elija **Abrir**: se abre junto a la lista, que conserva su búsqueda, sus filtros y su selección. Cada parte de la página tiene su propia acción, nombrada por lo que cambia:
+En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículos**: se abre como una página propia. En una tableta en horizontal o un ordenador, haga clic en su línea o pulse Intro sobre ella: se abre junto a la lista, que conserva su búsqueda, sus filtros y la marca. La dirección nombra el artículo abierto: un enlace o una recarga abre el mismo, y volver atrás lo cierra. Cada parte de la página tiene su propia acción, nombrada por lo que cambia:
 
-- **Resumen**: el precio, el IVA, la unidad, el código de barras y el último coste conocido. **Editar nombre, precio e IVA** abre el editor del servicio.
+- **Resumen**: el precio, el IVA, la unidad, el código de barras y el último coste conocido. **Editar el artículo** abre el formulario del mismo nombre.
 - **Existencias**: lo que hay disponible y la ubicación habitual, del artículo o de cada variante, y **Dónde está**: las primeras ubicaciones que lo tienen (**Ver todas las ubicaciones** las muestra todas). **Cambiar la ubicación habitual** dice dónde va el artículo: su pasillo, estante o cajón. Es una indicación para colocar, contar y preparar: el stock puede estar en otro sitio, y cambiarla no mueve nada. **Editar unidades, códigos y seguimiento** abre los ajustes de existencias del artículo.
 - **Grupo y etiquetas**, donde el negocio los usa: el grupo del artículo. **Cambiar de grupo** lo mueve y muestra de dónde viene cada ajuste; **Editar etiquetas** vincula o retira sus etiquetas.
 - **Variantes**: las variantes a la venta, con sus propios precios. **Editar variantes** añade o cambia variantes.
 - **Artículos del proveedor**: los artículos de proveedores que designan este artículo. **Editar artículos del proveedor** asocia otro. Un artículo sin unidad propia sigue la unidad en la que el grupo de su artículo lo compra; la primera opción de la lista, **Del grupo del artículo**, vuelve al grupo. **Qué pedir** y el pedido borrador que se hace con la lista compran en esa unidad, en unidades enteras. El precio está en la moneda de los pedidos a ese proveedor, si no en la de su empresa; **Otra moneda** la cambia. La lista dice lo que cobra cada proveedor, por ejemplo **Atelier Plume · AP-204 · 215,00 € por pieza · 5 días**. **Dejar de usar este artículo** vale de inmediato, y **Deshacer** lo revierte: un artículo así figura en **Ya no se usan**, no propone precio ni pedido, y **Volver a usar este artículo** lo recupera.
 
+**Nuevo artículo** y **Editar el artículo** son un mismo formulario. Pide el nombre, el **Precio con IVA** con el **Tipo de IVA** al lado, la unidad en que se **cuenta** el artículo, su código de barras y su ubicación habitual. Debajo del precio figura lo que queda antes del IVA, calculado mientras escribe; una empresa que no cobra IVA ve un precio y ningún tipo. Un artículo nuevo empieza con el tipo del último artículo creado y, si solo hay una ubicación, con esa.
+
+- **Más** muestra la **Descripción** y la **Unidad de venta**, que sigue a la unidad hasta que usted elija otra. En un artículo existente, **Categoría, promoción y página pública** abre el resto encima del formulario: lo que ha escrito se queda y se guarda con el formulario.
+- **Si solo se guardó una parte**, el formulario sigue abierto e indica qué está guardado, qué no y por qué. Guarde de nuevo: solo se envía el resto.
+- **Si otra persona cambió el artículo mientras tanto**, el formulario indica lo que está guardado ahora. Un campo que usted no ha tocado toma el valor nuevo. Compruebe los campos y guarde de nuevo.
+- **Si no se pueden leer los tipos de IVA o las ubicaciones**, el formulario lo dice y ofrece **Reintentar**.
+- **Quién puede cambiar qué.** El nombre, el precio, el tipo y la descripción requieren el derecho a gestionar los servicios; lo demás, el derecho a gestionar las existencias. Lo que usted no puede cambiar aparece en gris, con el derecho que hace falta.
+
 **Conviene saber**
 
-- **Editar nombre, precio e IVA** necesita el derecho de gestionar los servicios; cualquier otra acción, el de gestionar las existencias. Quien solo puede ver las existencias lee el resumen, las existencias y las variantes, sin ninguna acción.
+- **Editar el artículo** necesita el derecho de gestionar los servicios o el de gestionar las existencias; cualquier otra acción, el de gestionar las existencias. Quien solo puede ver las existencias lee el resumen, las existencias y las variantes, sin ninguna acción.
 - **Unidad de venta** y **Unidad de compra**, en el editor del artículo, son las unidades en las que empieza una línea. Si se dejan vacías, siguen al grupo del artículo en directo: el campo muestra *Grupo: <unidad>*. La que se elige es la del artículo, y **Usar la del grupo** la devuelve. La unidad de stock queda fija cuando el stock ya se ha movido en ella.
 - Las insignias de arriba dicen lo que aún le falta al artículo.
 - Tras guardar, la página muestra el nuevo valor enseguida, y la lista también.
@@ -10023,7 +10033,7 @@ Vende mercancías o lleva existencias y quiere saber dónde están los artículo
 
 | # | Haga esto | Dónde está después |
 |---|---|---|
-| 1 | Active **Existencias: artículos, ubicaciones, entregas, movimientos** (bajo **Servicios**). | Aparece un grupo **Existencias** en el menú: Existencias, Movimientos, Traspasos y Artículos de inmediato, Ubicaciones y Ajustes de existencias en **Configuración**. |
+| 1 | Active **Existencias: artículos, ubicaciones, entregas, movimientos** (bajo **Servicios**). | Aparece un grupo **Existencias** en el menú: Existencias (con su pestaña Movimientos), Traspasos y Artículos de inmediato, Ubicaciones y Ajustes de existencias en **Configuración**. |
 | 2 | Añada su primera ubicación: **Existencias → Configuración → Ubicaciones → Añadir una ubicación** (por ejemplo el almacén principal, luego las estanterías dentro). | **Existencias → Configuración → Ubicaciones** |
 | 3 | Añada su primer artículo: **Existencias → Artículos → Añadir un artículo**. Un artículo es un servicio que mantiene en existencias: elíjalo y sus ajustes de existencias se abren con el ajuste ya activado (su unidad, unidades de embalaje, códigos). Añada antes el servicio en **Servicios** si no existe. | **Existencias → Artículos** |
 | 4 | Active **Compras** y **Pedir a proveedores** para pedir mercancías, luego **Recepción en existencias** para guardar una entrega desde su pedido. | **Compras y proveedores → Pedidos**, luego **Registrar la entrega** |
@@ -11232,6 +11242,12 @@ Quiere una carta que se parezca a la suya sin aprender un lenguaje de marcado.
 
 Un documento es una página hecha de **bandas**. La *cabecera* lleva su membrete y el destinatario. El *cuerpo* lleva las líneas. La franja de *continuación* empieza en la segunda página, y el *pie* se repite en cada página con sus condiciones de pago y sus menciones legales. Las edita en **Diseño** y las comprueba en **Vista previa**; **Marcado** muestra las mismas bandas como texto para el día en que lo necesite.
 
+El diseñador se abre con lo que se imprime hoy. Un documento que nadie ha diseñado muestra el diseño estándar, y una línea encima lo dice. Su primer cambio se añade a ese diseño y lo convierte en el suyo; hasta entonces no se guarda nada. Un idioma sin diseño propio muestra del mismo modo el del idioma predeterminado, y una proforma el de la factura. Cuando la carta estándar imprime un documento, su primer cambio sustituye la carta. **Restablecer al modelo por defecto** retira su propio diseño: el documento vuelve al estándar y un idioma, al idioma predeterminado. Solo pregunta si hay un diseño propio que perder, y Deshacer lo recupera.
+
+Dos personas pueden trabajar en los diseños al mismo tiempo. Guardar cambia solo lo que usted ha cambiado: lo que otra persona guardó mientras su página estaba abierta se conserva. Si las dos cambiaron el mismo documento en el mismo idioma, vale lo último que se guardó. Si no se pueden leer los diseños guardados, no se guarda nada y su trabajo sigue abierto en la página.
+
+Antes de guardar, el diseñador imprime como prueba cada diseño que usted ha cambiado: con su documento más reciente de ese tipo, si lo hay, con un ejemplo que tiene todos los campos llenos y sin datos. Si uno no se puede imprimir, no se guarda nada. El mensaje nombra el documento, el idioma, el lugar y la causa, y se abre ese documento. Un diseño que usted no ha cambiado no se comprueba y nunca le impide guardar. Las imágenes no forman parte de la prueba.
+
 | Pieza | Qué le da | Elíjala cuando |
 |---|---|---|
 | Ajustes preestablecidos (**Profesional**, **Clásico**, **Sencillo**, **Detallado**, **Carta formal**) | Un diseño terminado para empezar. Los ajustes difieren para facturas, proformas, extractos, acuerdos y recordatorios; los documentos estructurales tienen un único diseño incluido | Siempre: empiece por **Profesional** y cambie poco |
@@ -11242,6 +11258,8 @@ Un documento es una página hecha de **bandas**. La *cabecera* lleva su membrete
 | Intercambio de diseños | Un diseño escrito en un archivo y leído de nuevo | Una persona o una herramienta ajena a la aplicación lo edita |
 
 Dos datos le evitan sorpresas. La norma de la carta imprime el destinatario en la ventana de la derecha para un espacio francés y en la de la izquierda para uno alemán, salvo que usted lo modifique. Y un diseño que no se consigue generar nunca bloquea un documento: entra en su lugar el diseño incorporado. Si era su propio diseño, la aplicación se lo dice; el registro de la pantalla [Desarrollador](app:/developer) indica el motivo y el lugar del diseño.
+
+**Quién puede diseñar.** El propietario y toda persona que tenga el permiso **Diseñar los documentos** en la página [Roles](app:/roles). El permiso incluye las imágenes: quien lo tiene añade imágenes a la biblioteca y las sustituye. **Gestionar la biblioteca de documentos** es otro permiso: se refiere a los enlaces de la biblioteca de documentos y no abre el editor de informes.
 
 > **Atención** El texto de un diseño no es asesoramiento jurídico. El aspecto y la traducción por sí solos no establecen el cumplimiento legal ni satisfacen una obligación de facturación electrónica. Lo que debe decir una factura se decide en [Su identidad legal](help:user.money.legal.identity) y lo confirma su gestor.
 
@@ -11395,6 +11413,8 @@ Una persona técnica le ayuda y hay que editar o comprobar un diseño fuera de l
 **Conviene saber**
 
 - El intercambio de diseños es una función (**Exportar e importar diseños de informe**), entre las funciones de informes de [Funciones](app:/features). Actívela primero.
+- Una maqueta posicionada tiene su propio archivo: **Exportar XML** e **Importar XML**. Sin maqueta propia, un documento entrega su carta estándar como punto de partida. El archivo vuelve exactamente como se escribió, con sus bucles y condiciones. Una maqueta que no se puede leer se rechaza, y la aplicación indica el lugar del error.
+- Un archivo de diseño y un archivo de maqueta indican su idioma. Si no es el idioma en pantalla, la aplicación pregunta una sola vez, abre ese idioma e importa allí el archivo. Un idioma que el editor no ofrece se rechaza. El archivo de diseño contiene también la franja superior de la página 2.
 - La herramienta necesita el código fuente de la aplicación; es para la persona que gestiona su instalación, no para el uso diario.
 
 **Véase también:** [El editor de informes](help:user.money.reports.editor) · [La plantilla PDF de factura](help:user.money.reports.invoice-template)

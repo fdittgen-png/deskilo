@@ -175,7 +175,6 @@ List<_GroupSpec> _groupSpecs(AppLocalizations labels) {
       Icons.inventory_2_outlined,
       operations: [
         'drawer-stock',
-        'drawer-stock-movements',
         'drawer-stock-transfers',
         'drawer-stock-counts',
         'drawer-stock-cycle-counts',

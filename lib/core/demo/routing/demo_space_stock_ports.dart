@@ -5,14 +5,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
-import '../data/demo_stock_cycle_counts.dart';
 import '../data/demo_stock_queries.dart';
-import '../data/demo_stock_receiving_commands.dart';
 import '../data/demo_stock_trace.dart';
 import '../data/demo_stock_trace_chain.dart';
 import '../data/demo_stock_track_find.dart';
 import '../data/demo_stock_where_is.dart';
-import '../data/demo_till.dart';
 import '../data/demo_till_lots.dart' show DemoTillStock;
 import '../data/purchase_order_repository.dart';
 import '../data/purchase_repository.dart';
@@ -20,6 +17,7 @@ import '../demo_space_pick.dart';
 import '../demo_unit_overrides.dart';
 import 'demo_routing_features.dart';
 import 'demo_space_stock_kit.dart';
+import 'demo_space_till_ports.dart' show DemoTills;
 
 /// What a figure over the open business's money waits for: opening its stock writes the sales and credits it is seeded
 /// with, and a business may open on its overview, before any page read the stock. Null where a business keeps none.
@@ -32,8 +30,8 @@ Future<void>? demoStockSeeded(Ref ref) {
 }
 
 /// #4161 — the reference business keeps a small shop stock, and so does the shop (#4365): each its own goods ledger in
-/// memory, made when first read and kept for the session; the reference business's purchase orders, deliveries and
-/// cycle counts stay its own.
+/// memory, made when first read and kept for the session, whoever the visitor looks as; its deliveries put away and its
+/// cycle counts are parts of that same kit.
 List<Override> demoStockPortOverrides(DemoStocks stocks) => [
   stockQueriesProvider.overrideWith(
     (ref) =>
@@ -54,6 +52,8 @@ List<Override> demoStockPortOverrides(DemoStocks stocks) => [
   stockTagsStoreProvider.overrideWith((ref) => stocks.of(ref).tags),
   // #4442
   ...demoUnitOverrides(
+    stocks.units,
+    stocks.conversions,
     (ref) => stocks.of(ref).ledger.itemList.map((i) => i.unit),
     (ref, ws, code) => stocks.of(ref).config.packages(ws, code),
   ),
@@ -62,32 +62,19 @@ List<Override> demoStockPortOverrides(DemoStocks stocks) => [
   // #4431 — the expiry report answers from the lots the Demo keeps with their dates.
   stockExpiryProvider.overrideWith((ref) => stocks.of(ref).expiry),
   // #4171 — and receives the deliveries of its orders into that stock.
-  stockReceivingCommandsProvider.overrideWith(
-    (ref) => DemoStockReceivingCommands(
-      stocks.of(ref).id,
-      ref.watch(purchaseOrderRepositoryProvider) as FakePurchaseOrderRepository,
-      stocks.of(ref).config,
-      stocks.of(ref).ledger,
-      tags: stocks.of(ref).tags,
-    ),
-  ),
+  stockReceivingCommandsProvider.overrideWith((ref) => stocks.of(ref).receiving),
   // #4173 — and traces its goods to the orders they were put away from, and values them.
   stockTraceReaderProvider.overrideWith(
     (ref) => DemoStockTrace(
       stocks.of(ref).id,
       stocks.of(ref).ledger,
       ref.watch(purchaseOrderRepositoryProvider) as FakePurchaseOrderRepository,
-      ref.watch(stockReceivingCommandsProvider) as DemoStockReceivingCommands,
+      stocks.of(ref).receiving,
       ref.watch(purchaseRepositoryProvider) as FakePurchaseRepository,
     ),
   ),
   // #4170 — and moves, transfers between its sites and takes out of that same stock.
-  stockOperationsProvider.overrideWith((ref) {
-    // #4871 -- the ledger follows the business's own setting: stock may go below zero when it says so
-    stocks.of(ref).ledger.core.allowNegative = () =>
-        ref.read(currentSettingsProvider).value?.read<bool>('stock.allow_negative') ?? false;
-    return stocks.of(ref).operations;
-  }),
+  stockOperationsProvider.overrideWith((ref) => stocks.of(ref).operations),
   // #4172 — and returns, corrects and counts on that same stock.
   stockReversalsProvider.overrideWith((ref) => stocks.of(ref).reversals),
   // #4361 — and keeps item groups: drinks (with hot drinks beneath) and homeware, the syrup keeping its own shelf life.
@@ -98,26 +85,14 @@ List<Override> demoStockPortOverrides(DemoStocks stocks) => [
     (ref) => DemoStockWhereIs(stocks.of(ref).ledger, stocks.of(ref).tags),
   ),
   // #4295 — and keeps a cycle count plan for its high-value shelf, whose task counts into those same counts.
-  stockCycleCountsProvider.overrideWith(
-    (ref) => DemoStockCycleCounts(
-      stocks.of(ref).id,
-      stocks.of(ref).ledger,
-      stocks.of(ref).reversals,
-      stocks.of(ref).registry,
-      stocks.of(ref).tags,
-      () => ref.read(myPermissionsProvider),
-      (ref.watch(
-        purchaseOrderRepositoryProvider,
-      ) as FakePurchaseOrderRepository).now,
-    ),
-  ),
+  stockCycleCountsProvider.overrideWith((ref) => stocks.of(ref).cycleCounts),
 ];
 
 /// #4432 — the whole chain of a lot, from the business's own ledger; #4436 — and of a line its till sold, read
 /// backwards, and what carries a track ID: the lots, the pieces and those sales.
 List<Override> demoStockTraceOverrides(
   DemoStocks stocks,
-  DemoSpaces<DemoTill> tills,
+  DemoTills tills,
 ) => [
   // #4520 the stock from the ledger
   tillStockPortProvider.overrideWith(
@@ -126,7 +101,7 @@ List<Override> demoStockTraceOverrides(
   stockTraceChainReaderProvider.overrideWith(
     (ref) => DemoStockTraceChain(
       stocks.of(ref).ledger,
-      sold: () => demoPickSpace(ref, tills).soldLines,
+      sold: () => tills.of(ref).soldLines,
     ),
   ),
   stockTrackFinderProvider.overrideWith(
@@ -134,7 +109,7 @@ List<Override> demoStockTraceOverrides(
       stocks.of(ref).ledger,
       stocks.of(ref).expiry,
       stocks.of(ref).tags,
-      sold: () => demoPickSpace(ref, tills).soldLines,
+      sold: () => tills.of(ref).soldLines,
       held: () => ref.read(myPermissionsProvider),
     ),
   ),

@@ -32,7 +32,7 @@
       }
     }
   },
-  "stockRegistryNoHome": "no home place",
+  "stockRegistryNoHome": "No home place",
   "@stockRegistryNoHome": {
     "description": "#4293 the registry of the stock: a label or a message"
   },
@@ -70,7 +70,7 @@
   "@stockReasonHomeInvalid": {
     "description": "#4293 the registry of the stock: a label or a message"
   },
-  "stockItemEditDetails": "Edit name, price and VAT",
+  "stockItemEditDetails": "Edit item",
   "@stockItemEditDetails": {
     "description": "#4470 Stock items: tooltip of the button that opens the service editor for the item"
   }
