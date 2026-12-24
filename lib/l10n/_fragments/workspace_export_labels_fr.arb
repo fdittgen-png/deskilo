@@ -37,6 +37,7 @@
   "exportSheetNameTaxExemptionCertificates": "Attestations d'exonération",
   "exportSheetNamePurchaseDocuments": "Pièces d'achat",
   "exportSheetNamePurchaseLines": "Lignes d'achat",
+  "exportSheetNamePurchaseSupplierCredits": "Dû par les fournisseurs",
   "exportSheetNamePurchaseObligations": "Montants à payer",
   "exportSheetNamePurchaseOrders": "Bons de commande",
   "exportSheetNamePurchaseOrderLines": "Lignes de commande",

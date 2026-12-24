@@ -16590,6 +16590,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventPurchaseHoldEnded(String credit, String bill) {
+    return 'La nota de crédito $credit terminó la retención de la factura $bill.';
+  }
+
+  @override
   String eventPurchaseTaxQualified(String actor, String reference) {
     return '$actor ha indicado el IVA de la factura $reference';
   }
@@ -16946,6 +16951,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Incidente de privacidad';
+
+  @override
+  String get eventTypePurchaseHoldEnded => 'Retención de una factura terminada';
 
   @override
   String get eventTypePurchaseTaxQualified => 'IVA de una factura indicado';
@@ -17867,6 +17875,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get exportSheetNamePurchaseOrders => 'Pedidos de compra';
+
+  @override
+  String get exportSheetNamePurchaseSupplierCredits =>
+      'Adeudado por proveedores';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Ampliaciones de cuota';

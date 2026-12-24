@@ -9453,6 +9453,7 @@
       }
     }
   },
+  "eventPurchaseHoldEnded": "La nota di credito {credit} ha tolto il blocco alla fattura {bill}.",
   "eventPurchaseTaxQualified": "{actor} ha indicato l'IVA della fattura {reference}",
   "eventQuotaRequested": "{actor} richiede {halfDays, plural, one{1 mezza giornata extra} other{{halfDays} mezze giornate extra}} per {period}",
   "eventReject": "Rifiuta",
@@ -9629,6 +9630,7 @@
   },
   "eventTypePriceNegotiation": "Negoziazione di prezzo",
   "eventTypePrivacyIncident": "Incidente sulla privacy",
+  "eventTypePurchaseHoldEnded": "Blocco di una fattura terminato",
   "eventTypePurchaseTaxQualified": "IVA della fattura indicata",
   "eventTypeQuota": "Mezze giornate extra",
   "eventTypeRefund": "Rimborso",
@@ -10046,6 +10048,7 @@
   "exportSheetNamePurchaseOrderReceipts": "Ricevimenti merce",
   "exportSheetNamePurchaseOrderSends": "Invii degli ordini",
   "exportSheetNamePurchaseOrders": "Ordini di acquisto",
+  "exportSheetNamePurchaseSupplierCredits": "Dovuto dai fornitori",
   "exportSheetNameQuotaExtensions": "Estensioni di quota",
   "exportSheetNameRightsRequests": "Richieste privacy",
   "exportSheetNameRoomRentalFees": "Tariffe di affitto",

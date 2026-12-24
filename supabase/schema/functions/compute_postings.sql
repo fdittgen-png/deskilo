@@ -337,8 +337,10 @@ begin
                                where o.purchase_id = pd.id and o.creditor_kind = 'supplier'))
               -- a credit note is not owed: it is set against its bill
               or (pd.kind = 'credit_note'
-                  and exists (select 1 from public.purchase_settlement_allocations a
-                               where a.credit_document_id = pd.id)))
+                  and (exists (select 1 from public.purchase_settlement_allocations a
+                                where a.credit_document_id = pd.id)
+                       or exists (select 1 from public.purchase_supplier_credits c
+                                   where c.credit_document_id = pd.id))))
          and public.purchase_day(pd, v_tz) between p_from and p_to
        order by public.purchase_day(pd, v_tz), pd.original_reference
     loop

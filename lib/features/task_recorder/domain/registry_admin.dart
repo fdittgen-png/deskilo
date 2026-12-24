@@ -139,6 +139,7 @@ const Set<String> validationRuleKeys = {
   'session_join_request',
   'sole_decision',
   'purchase_tax_qualified',
+  'purchase_hold_ended',
 };
 
 /// The validation rule that applies when a type has none of its own.

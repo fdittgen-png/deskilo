@@ -9453,6 +9453,7 @@
       }
     }
   },
+  "eventPurchaseHoldEnded": "Die Gutschrift {credit} hat die Zurückhaltung der Rechnung {bill} beendet.",
   "eventPurchaseTaxQualified": "{actor} hat die Umsatzsteuer der Rechnung {reference} angegeben",
   "eventQuotaRequested": "{actor} beantragt {halfDays, plural, one{1 zusätzlichen halben Tag} other{{halfDays} zusätzliche halbe Tage}} für {period}",
   "eventReject": "Ablehnen",
@@ -9629,6 +9630,7 @@
   },
   "eventTypePriceNegotiation": "Preisverhandlung",
   "eventTypePrivacyIncident": "Datenschutzvorfall",
+  "eventTypePurchaseHoldEnded": "Zurückhaltung einer Rechnung beendet",
   "eventTypePurchaseTaxQualified": "Umsatzsteuer einer Rechnung angegeben",
   "eventTypeQuota": "Zusätzliche halbe Tage",
   "eventTypeRefund": "Erstattung",
@@ -10046,6 +10048,7 @@
   "exportSheetNamePurchaseOrderReceipts": "Wareneingänge",
   "exportSheetNamePurchaseOrderSends": "Bestellversand",
   "exportSheetNamePurchaseOrders": "Bestellungen",
+  "exportSheetNamePurchaseSupplierCredits": "Von Lieferanten geschuldet",
   "exportSheetNameQuotaExtensions": "Kontingenterweiterungen",
   "exportSheetNameRightsRequests": "Datenschutzanfragen",
   "exportSheetNameRoomRentalFees": "Mietgebühren",
