@@ -14,6 +14,7 @@ import '../../../../core/shortcuts/app_shortcuts.dart';
 import '../../../../core/shortcuts/shortcut_scope.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -203,7 +204,10 @@ class _NothingYet extends StatelessWidget {
     child: Column(
       key: const ValueKey('recurring-costs-empty'),
       children: [
-        EmptyState(icon: Icons.event_repeat_outlined, title: context.l10n.recurringCostsIntro),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: kMessageColumnWidth),
+          child: EmptyState(icon: Icons.event_repeat_outlined, title: context.l10n.recurringCostsIntro),
+        ),
         if (onAdd != null)
           FilledButton(
             key: const ValueKey('recurring-cost-first'),
