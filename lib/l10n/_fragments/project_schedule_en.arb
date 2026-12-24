@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "featureProjectScheduleTitle": "Project schedule",
+  "@featureProjectScheduleTitle": {
+    "description": "the name of the feature switch projectSchedule"
+  },
+  "featureProjectScheduleDesc": "Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.",
+  "@featureProjectScheduleDesc": {
+    "description": "what the feature switch projectSchedule does, on the features page"
+  }
+}

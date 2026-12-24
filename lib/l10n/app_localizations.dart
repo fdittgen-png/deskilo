@@ -31147,6 +31147,18 @@ abstract class AppLocalizations {
   /// **'Privacy records'**
   String get featurePrivacyRecordsTitle;
 
+  /// what the feature switch projectSchedule does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.'**
+  String get featureProjectScheduleDesc;
+
+  /// the name of the feature switch projectSchedule
+  ///
+  /// In en, this message translates to:
+  /// **'Project schedule'**
+  String get featureProjectScheduleTitle;
+
   /// #4681 promotional prices: featurePromotionsDesc
   ///
   /// In en, this message translates to:

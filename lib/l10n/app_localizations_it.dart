@@ -20144,6 +20144,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featurePrivacyRecordsTitle => 'Registri della privacy';
 
   @override
+  String get featureProjectScheduleDesc =>
+      'Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.';
+
+  @override
+  String get featureProjectScheduleTitle => 'Project schedule';
+
+  @override
   String get featurePromotionsDesc =>
       'Un articolo può avere un prezzo promozionale con una data di inizio e di fine. Finché la data dell’attività è compresa tra le due, la cassa, una riga di preventivo o di fattura e l’etichetta del prezzo applicano il prezzo promozionale; uno scontrino o una fattura mantiene il prezzo addebitato.';
 

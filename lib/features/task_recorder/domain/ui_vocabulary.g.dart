@@ -14503,6 +14503,8 @@ const Set<String> uiLabelKeys = {
   'featurePriceNegotiationsTitle',
   'featurePrivacyRecordsDesc',
   'featurePrivacyRecordsTitle',
+  'featureProjectScheduleDesc',
+  'featureProjectScheduleTitle',
   'featurePromotionsDesc',
   'featurePromotionsTitle',
   'featurePublicHolidaysDesc',

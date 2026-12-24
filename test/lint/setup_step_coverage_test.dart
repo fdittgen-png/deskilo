@@ -187,6 +187,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.environmentPairs,
   WorkspaceFeature.deployments,
   WorkspaceFeature.instanceWizard,
+  // Project schedule: nothing to set up.
+  WorkspaceFeature.projectSchedule,
 };
 
 Set<WorkspaceFeature> _levelled() => {

@@ -20181,6 +20181,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featurePrivacyRecordsTitle => 'Datenschutzverzeichnisse';
 
   @override
+  String get featureProjectScheduleDesc =>
+      'Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.';
+
+  @override
+  String get featureProjectScheduleTitle => 'Project schedule';
+
+  @override
   String get featurePromotionsDesc =>
       'Ein Artikel kann einen Aktionspreis mit Beginn und Ende tragen. Solange das Datum des Unternehmens dazwischen liegt, nehmen die Kasse, eine Angebots- oder Rechnungszeile und das Preisschild den Aktionspreis; ein Beleg oder eine Rechnung behält den berechneten Preis.';
 

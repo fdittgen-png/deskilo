@@ -274,6 +274,7 @@ const workspaceProcesses = <WorkspaceProcess>[
             WorkspaceFeature.oneTimeCustomers,
             // #4178 — after the offer and the invoice: the work that is delivered.
             WorkspaceFeature.serviceFulfilment,
+      WorkspaceFeature.projectSchedule,
     ]),
     WorkspaceSubprocess('collection', [
       WorkspaceFeature.onlinePayments,
