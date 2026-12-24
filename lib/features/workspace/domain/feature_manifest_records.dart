@@ -39,6 +39,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.standaloneInvoicing,
     defaultOn: false,
-    since: 1358,
+    since: 1360,
   ),
 };

@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../time/clock.dart';
 import '../data/demo_item_groups.dart';
+import '../data/demo_order_supply.dart';
 import '../data/demo_stock_candidates.dart';
 import '../data/demo_stock_code_resolver.dart';
 import '../data/demo_stock_config_commands.dart';
@@ -124,16 +125,13 @@ class DemoStock {
         requestId: request,
       ),
     );
-    reorder = DemoStockReorder(
-      id,
-      ledger,
-      config,
-      orders: orders,
-      promised: () async {
-        await seeded; // what the seed delivers is no longer promised
-        return demoPromisedGoods(fixture, key, money, ledger);
-      },
-    );
+    Future<List<DemoPromisedLine>> promised() async {
+      await seeded; // what the seed delivers is no longer promised
+      return demoPromisedGoods(fixture, key, money, ledger);
+    }
+
+    reorder = DemoStockReorder(id, ledger, config, orders: orders, promised: promised);
+    supply = DemoOrderSupply(ledger, config, reorder, orders, promised, now);
     operations = DemoStockOperations(ledger);
     reversals = DemoStockReversals(ledger);
     itemGroups = DemoItemGroups(id, config, now);
@@ -186,6 +184,9 @@ class DemoStock {
   late final Future<void> seeded;
   late final DemoStockRegistry registry;
   late final DemoStockReorder reorder;
+
+  /// What the business's customer orders still need, and who can bring it.
+  late final DemoOrderSupply supply;
   late final DemoStockOperations operations;
   late final DemoStockReversals reversals;
   late final DemoItemGroups itemGroups;
