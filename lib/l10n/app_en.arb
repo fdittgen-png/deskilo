@@ -4741,6 +4741,18 @@
   "@bankNoticeMap": {
     "description": "#5136 Button under the confirmation of an import: opens the movements of the statement just imported, to map them."
   },
+  "bankOutBillDraft": "{number}, {amount}, is still a draft",
+  "@bankOutBillDraft": {
+    "description": "Money out: the bill of the payee and the amount is a draft. number is the reference of the bill, amount arrives formatted.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutBillDue": "due {day}",
   "@bankOutBillDue": {
     "description": "#5136 4a Money-out dialog: a bill's due day.",
@@ -4750,11 +4762,38 @@
       }
     }
   },
+  "bankOutBillHeld": "{number}, {amount}, is on hold: {reason}",
+  "@bankOutBillHeld": {
+    "description": "Money out: the bill of the payee and the amount is on hold. number is the reference of the bill, amount arrives formatted, reason is bankOutHoldVariance or bankOutHoldOther.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutBillLeft": "{what} · {amount} left",
   "@bankOutBillLeft": {
     "description": "#5136 4a Money-out dialog: what remains of a bill, after its reference and due day; {amount} arrives formatted in the line's currency.",
     "placeholders": {
       "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutBillWaits": "{number}, {amount}, waits for approval",
+  "@bankOutBillWaits": {
+    "description": "Money out: the bill of the payee and the amount is not approved yet. number is the reference of the bill, amount arrives formatted.",
+    "placeholders": {
+      "number": {
         "type": "String"
       },
       "amount": {
@@ -4890,6 +4929,14 @@
         "type": "String"
       }
     }
+  },
+  "bankOutHoldOther": "the reason is on the bill",
+  "@bankOutHoldOther": {
+    "description": "Reason of a hold inside bankOutBillHeld that has no words of its own."
+  },
+  "bankOutHoldVariance": "it differs from the goods accepted",
+  "@bankOutHoldVariance": {
+    "description": "Reason of a hold inside bankOutBillHeld: the bill and the accepted goods differ."
   },
   "bankOutNone": "No payment of this amount is recorded as made.",
   "@bankOutNone": {
@@ -5687,6 +5734,30 @@
   "@bankStatementsTitle": {
     "description": "#2380 Money: the bank statements button and sheet title."
   },
+  "bankSupplierRefund": "Refund of {supplier}, credit note {number}",
+  "@bankSupplierRefund": {
+    "description": "Offer and status of money in: a supplier pays back what is left of a credit note. supplier is the name, number the reference of the credit note.",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankSupplierRefundBody": "A supplier owes the business money from a credit note. Matched, the movement settles what the supplier owes; it books no cost and no VAT.",
+  "@bankSupplierRefundBody": {
+    "description": "Body of the dialog that offers to match money in to a supplier credit."
+  },
+  "bankSupplierRefundTitle": "Money a supplier pays back?",
+  "@bankSupplierRefundTitle": {
+    "description": "Title of the dialog that offers to match money in to a supplier credit."
+  },
+  "bankSupplierRefundUndo": "Undo the refund",
+  "@bankSupplierRefundUndo": {
+    "description": "Button: take back the refunds a movement carries."
+  },
   "bankTakeBackBody": "The payment is reversed on the customer's account by a correction and the movement is open again. Why it was taken back stays on record.",
   "@bankTakeBackBody": {
     "description": "#5136 4a Undo dialog text: what taking back a customer's payment does."
@@ -5770,6 +5841,10 @@
   "bankUndoReverseBill": "Also reverse the payment of the bill: the bill is open again",
   "@bankUndoReverseBill": {
     "description": "#5136 4a Undo dialog switch: also reverse the payment of the bill the movement paid."
+  },
+  "bankUndoSupplierRefundBody": "The movement is open again and the supplier owes the amount again. The undoing stays on record.",
+  "@bankUndoSupplierRefundBody": {
+    "description": "Body of the undo dialog for a supplier refund, above the reason field."
   },
   "bankUndoTitle": "Undo this reconciliation?",
   "@bankUndoTitle": {
@@ -23864,6 +23939,10 @@
   "exportSheetNamePurchaseSupplierCredits": "Owed by suppliers",
   "@exportSheetNamePurchaseSupplierCredits": {
     "description": "exportSheetName: the label for case 'purchase_supplier_credits'."
+  },
+  "exportSheetNamePurchaseSupplierRefunds": "Refunds from suppliers",
+  "@exportSheetNamePurchaseSupplierRefunds": {
+    "description": "exportSheetName: the label for case 'purchase_supplier_refunds'."
   },
   "exportSheetNameQuotaExtensions": "Quota extensions",
   "@exportSheetNameQuotaExtensions": {
@@ -55583,9 +55662,17 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditUsedUp": "Nothing is left of this credit note: a bill or another movement used it meanwhile. Nothing was changed.",
+  "@refusalSupplierCreditUsedUp": {
+    "description": "Refusal DKB02, nothing_left: money in is matched to a supplier credit that has nothing left."
+  },
   "refusalSupplierReferenceTaken": "This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.",
   "@refusalSupplierReferenceTaken": {
     "description": "#4968 purchase controls"
+  },
+  "refusalSupplierRefundClosedPeriod": "This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.",
+  "@refusalSupplierRefundClosedPeriod": {
+    "description": "Refusal DKB08 of a supplier refund: the value day of the movement lies inside a closed period of the books."
   },
   "refusalTillEnforceByCommand": "Only the owner turns the enforcement on, from the till's commissioning.",
   "@refusalTillEnforceByCommand": {
@@ -56388,6 +56475,10 @@
   "reportBadgesTitle": "Member badges",
   "@reportBadgesTitle": {
     "description": "#671 - report document text (reportBadgesTitle)"
+  },
+  "reportBusinessDesignNotPrinted": "The business's own design could not be printed; another one was used.",
+  "@reportBusinessDesignNotPrinted": {
+    "description": "The same notice to someone who may not design: a fact about the business, without a button."
   },
   "reportCoaAccounts": "Suggested accounts",
   "@reportCoaAccounts": {
@@ -57482,6 +57573,14 @@
   "reportMarkupTable": "A table row, one cell per |",
   "@reportMarkupTable": {
     "description": "#966 report guide: reportMarkupTable"
+  },
+  "reportOpenEditor": "Open the report editor",
+  "@reportOpenEditor": {
+    "description": "Button of the notice reportOwnDesignNotPrinted: opens the page where reports are designed (reportEditorTitle)."
+  },
+  "reportOwnDesignNotPrinted": "Your own design could not be printed; another one was used.",
+  "@reportOwnDesignNotPrinted": {
+    "description": "Notice after a document was made, to someone who may design: the business's own report design was refused and another design printed in its place."
   },
   "reportPaymentsPeriodTotal": "Payments this period",
   "@reportPaymentsPeriodTotal": {

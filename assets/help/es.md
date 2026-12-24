@@ -3120,6 +3120,8 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 10. Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en **Reembolsos de facturas rectificativas** y toque el botón que indica el importe. Una rectificativa reembolsada en varias partes aparece una vez por cada parte: cada movimiento reembolsa una parte, y DesKilo muestra lo que queda por reembolsar.
 11. Una transferencia entre sus propias cuentas: toque el movimiento que salió de una cuenta. **¿Una transferencia entre sus propias cuentas?** propone los movimientos de sus otras cuentas del mismo importe dentro de los días de la ventana de conciliación, las transferencias del banco primero, la primera elegida. Toque **Emparejarlos**, o **Decidir de otro modo** para pasar a las demás opciones.
 12. Dinero devuelto: toque el movimiento de entrada. **¿Un pago devuelto?** propone los pagos salidos de la misma cuenta del mismo importe, el día más cercano primero, y aparece primero cuando la etiqueta del banco indica un adeudo devuelto. Rellene **Por qué se devolvió** y toque **Confirmar la devolución**, o **Decidir de otro modo** para pasar a las demás opciones.
+13. Dinero recibido que un proveedor le devuelve: toque el movimiento. **¿Le devuelve dinero un proveedor?** muestra lo que sus proveedores aún deben por sus notas de crédito, primero las de quien paga, cada una con su importe: *Reembolso de Fibre Nord, nota de crédito GS-7*. Toque la que se devuelve y el movimiento queda conciliado, o **Decidir de otro modo** para pasar a las demás opciones. En una ventana ancha, las mismas notas de crédito aparecen junto al movimiento, encima de las facturas.
+14. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](app:/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
 
 **Conviene saber**
 
@@ -3141,6 +3143,7 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 - Una factura o un reembolso cuyo número figura en el texto del banco ya está elegido al abrir el movimiento: compruebe el importe antes de confirmar. Si solo coincide el importe, aparece como **Propuesto** y elige usted.
 - El movimiento de un reembolso tampoco registra nada nuevo: el reembolso ya está registrado en la rectificativa, y él, o una de sus partes, debe estar confirmado por ese importe. Deshacerlo vuelve a abrir el movimiento con un motivo; el reembolso queda.
 - Pagar una factura o deshacer ese pago requiere **Registrar pagos a miembros**; conciliar dinero recibido o registrar el pago de un cliente requiere **Emitir facturas y conciliar pagos**.
+- El reembolso de un proveedor toma el menor de los dos importes: lo que queda del movimiento o lo que queda de la nota de crédito. Un movimiento mayor sigue abierto con el resto, para otra nota de crédito del mismo proveedor. No se registra ningún gasto ni IVA: ya lo hizo la nota de crédito. Para deshacerlo, toque el movimiento, luego **Deshacer el reembolso** si una parte sigue abierta, y diga por qué: el proveedor vuelve a deber el importe. Dentro de un periodo contable cerrado no es posible ninguna de las dos cosas. Ambas requieren **Registrar pagos a miembros**.
 
 ### Catálogo de abonos y bonos
 
@@ -11053,7 +11056,7 @@ Un documento es una página hecha de **bandas**. La *cabecera* lleva su membrete
 | Biblioteca de imágenes | Un logotipo, un sello o una firma que se reutiliza en varios diseños | Tiene un logotipo |
 | Intercambio de diseños | Un diseño escrito en un archivo y leído de nuevo | Una persona o una herramienta ajena a la aplicación lo edita |
 
-Dos datos le evitan sorpresas. La norma de la carta imprime el destinatario en la ventana de la derecha para un espacio francés y en la de la izquierda para uno alemán, salvo que usted lo modifique. Y un diseño que no se consigue generar nunca bloquea un documento: entra en su lugar el diseño incorporado.
+Dos datos le evitan sorpresas. La norma de la carta imprime el destinatario en la ventana de la derecha para un espacio francés y en la de la izquierda para uno alemán, salvo que usted lo modifique. Y un diseño que no se consigue generar nunca bloquea un documento: entra en su lugar el diseño incorporado. Si era su propio diseño, la aplicación se lo dice; el registro de la pantalla [Desarrollador](app:/developer) indica el motivo y el lugar del diseño.
 
 > **Atención** El texto de un diseño no es asesoramiento jurídico. El aspecto y la traducción por sí solos no establecen el cumplimiento legal ni satisfacen una obligación de facturación electrónica. Lo que debe decir una factura se decide en [Su identidad legal](help:user.money.legal.identity) y lo confirma su gestor.
 

@@ -38,6 +38,7 @@
   "exportSheetNamePurchaseDocuments": "Pièces d'achat",
   "exportSheetNamePurchaseLines": "Lignes d'achat",
   "exportSheetNamePurchaseSupplierCredits": "Dû par les fournisseurs",
+  "exportSheetNamePurchaseSupplierRefunds": "Remboursements des fournisseurs",
   "exportSheetNamePurchaseObligations": "Montants à payer",
   "exportSheetNamePurchaseOrders": "Bons de commande",
   "exportSheetNamePurchaseOrderLines": "Lignes de commande",

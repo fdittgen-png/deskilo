@@ -19,6 +19,7 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -43,6 +44,7 @@ import 'bank_line_decisions.dart';
 import 'bank_reconciliation_button.dart';
 import 'bank_review_sending.dart';
 import 'bank_split_review.dart';
+import 'bank_supplier_refund_dialog.dart';
 
 /// The share of the screen's height the work list sheet takes: room for a
 /// long list that scrolls within it.
@@ -144,6 +146,9 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
   }
 
   bool _actionable(StoredBankLine line) => switch (line.status) {
+    // A supplier's refund is matched and undone by who records outgoing payments.
+    _ when line.supplierMoney.refunds.isNotEmpty => widget.canReconcile,
+    BankLineStatus.open when line.supplierMoney.credits.isNotEmpty && widget.canReconcile => true,
     BankLineStatus.review => widget.canMatch,
     BankLineStatus.open =>
       line.isMoneyIn ? widget.canMatch : widget.canReconcile,
@@ -163,6 +168,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
   bool _matchable(StoredBankLine line) =>
       widget.canMatch &&
       line.isMoneyIn &&
+      line.supplierMoney.refunds.isEmpty &&
       (line.status == BankLineStatus.open ||
           line.status == BankLineStatus.recorded);
 
@@ -185,7 +191,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
   Future<void> _carryOn(String lineId) async {
     final fresh = await ref.read(bankWorkListProvider(_statementId).future);
     if (!mounted || !widget.canReconcile) return;
-    final again = fresh.items.where((i) => i.line.id == lineId && i.line.isPartlyMapped).firstOrNull;
+    final again = fresh.items.where((i) => i.line.id == lineId && (i.line.isPartlyMapped || i.line.supplierMoney.goesOn)).firstOrNull;
     if (again != null) await _decide(fresh, again);
   }
 
@@ -193,6 +199,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     BankWorkList list,
     BankWorkItem item, {
     String? proposed,
+    SupplierRefund? credit,
   }) async {
     final action = await askBankLineDecision(
       context,
@@ -207,13 +214,20 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
           answerWait: widget.answerWait,
         ),
         proposed: proposed,
+        credit: credit,
+        canMatch: widget.canMatch,
         names: ref.read(memberNamesProvider).value ?? const {}, // empty-ok: names are labels, never a figure
         bills: (workspaceId: widget.workspaceId, canRecordBill: widget.canRecordBill),
       ),
     );
     if (action == null) return;
     if (!mounted) return;
+    final supplier = item.line.supplierMoney;
+    final saves = supplier.credits.isEmpty && supplier.refunds.isEmpty
+        ? null
+        : SavedTables(ref, const ['purchase_supplier_refunds']);
     final ok = await _guarded('bank line decision failed', action);
+    await saves?.readAgain();
     if (!ok || !mounted) return;
     AppSnack.success(context, context.l10n.billingSaved);
     await _carryOn(item.line.id);
@@ -359,6 +373,14 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
                   key: const ValueKey('bank-candidates'),
                   children: [
                     BankMovementFacts(line: item.line),
+                    // What a supplier owes, before any invoice: one click matches the movement.
+                    for (final c in item.line.supplierMoney.credits)
+                      BankSupplierRefundTile(
+                        tileKey: ValueKey('bank-refund-credit-${c.creditId}'),
+                        refund: c,
+                        currency: item.line.currency,
+                        onTap: _busy ? null : () => _decide(list, item, credit: c),
+                      ),
                     // #5136 -- money in that pays no invoice: a customer's payment, a payout, set aside.
                     if (item.line.status == BankLineStatus.open)
                       ListTile(

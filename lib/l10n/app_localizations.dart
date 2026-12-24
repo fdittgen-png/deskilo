@@ -5532,17 +5532,35 @@ abstract class AppLocalizations {
   /// **'Map its movements'**
   String get bankNoticeMap;
 
+  /// Money out: the bill of the payee and the amount is a draft. number is the reference of the bill, amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{number}, {amount}, is still a draft'**
+  String bankOutBillDraft(String number, String amount);
+
   /// #5136 4a Money-out dialog: a bill's due day.
   ///
   /// In en, this message translates to:
   /// **'due {day}'**
   String bankOutBillDue(String day);
 
+  /// Money out: the bill of the payee and the amount is on hold. number is the reference of the bill, amount arrives formatted, reason is bankOutHoldVariance or bankOutHoldOther.
+  ///
+  /// In en, this message translates to:
+  /// **'{number}, {amount}, is on hold: {reason}'**
+  String bankOutBillHeld(String number, String amount, String reason);
+
   /// #5136 4a Money-out dialog: what remains of a bill, after its reference and due day; {amount} arrives formatted in the line's currency.
   ///
   /// In en, this message translates to:
   /// **'{what} · {amount} left'**
   String bankOutBillLeft(String what, String amount);
+
+  /// Money out: the bill of the payee and the amount is not approved yet. number is the reference of the bill, amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{number}, {amount}, waits for approval'**
+  String bankOutBillWaits(String number, String amount);
 
   /// #5136 4a Money-out dialog heading: the open bills it may pay.
   ///
@@ -5627,6 +5645,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{what} of {month}'**
   String bankOutExpectedPeriod(String what, String month);
+
+  /// Reason of a hold inside bankOutBillHeld that has no words of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'the reason is on the bill'**
+  String get bankOutHoldOther;
+
+  /// Reason of a hold inside bankOutBillHeld: the bill and the accepted goods differ.
+  ///
+  /// In en, this message translates to:
+  /// **'it differs from the goods accepted'**
+  String get bankOutHoldVariance;
 
   /// #2380 Reconcile dialog: no recorded payment of this amount.
   ///
@@ -6498,6 +6528,30 @@ abstract class AppLocalizations {
   /// **'Bank statements'**
   String get bankStatementsTitle;
 
+  /// Offer and status of money in: a supplier pays back what is left of a credit note. supplier is the name, number the reference of the credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund of {supplier}, credit note {number}'**
+  String bankSupplierRefund(String supplier, String number);
+
+  /// Body of the dialog that offers to match money in to a supplier credit.
+  ///
+  /// In en, this message translates to:
+  /// **'A supplier owes the business money from a credit note. Matched, the movement settles what the supplier owes; it books no cost and no VAT.'**
+  String get bankSupplierRefundBody;
+
+  /// Title of the dialog that offers to match money in to a supplier credit.
+  ///
+  /// In en, this message translates to:
+  /// **'Money a supplier pays back?'**
+  String get bankSupplierRefundTitle;
+
+  /// Button: take back the refunds a movement carries.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo the refund'**
+  String get bankSupplierRefundUndo;
+
   /// #5136 4a Undo dialog text: what taking back a customer's payment does.
   ///
   /// In en, this message translates to:
@@ -6587,6 +6641,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Also reverse the payment of the bill: the bill is open again'**
   String get bankUndoReverseBill;
+
+  /// Body of the undo dialog for a supplier refund, above the reason field.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is open again and the supplier owes the amount again. The undoing stays on record.'**
+  String get bankUndoSupplierRefundBody;
 
   /// #2380 Undo dialog: the title, asking to undo a reconciliation of money out.
   ///
@@ -27504,6 +27564,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Owed by suppliers'**
   String get exportSheetNamePurchaseSupplierCredits;
+
+  /// exportSheetName: the label for case 'purchase_supplier_refunds'.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds from suppliers'**
+  String get exportSheetNamePurchaseSupplierRefunds;
 
   /// #3485 exportSheetName: the label for case 'quota_extensions'.
   ///
@@ -65477,11 +65543,23 @@ abstract class AppLocalizations {
   /// **'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.'**
   String get refusalSupplierContact;
 
+  /// Refusal DKB02, nothing_left: money in is matched to a supplier credit that has nothing left.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left of this credit note: a bill or another movement used it meanwhile. Nothing was changed.'**
+  String get refusalSupplierCreditUsedUp;
+
   /// #4968 purchase controls
   ///
   /// In en, this message translates to:
   /// **'This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.'**
   String get refusalSupplierReferenceTaken;
+
+  /// Refusal DKB08 of a supplier refund: the value day of the movement lies inside a closed period of the books.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.'**
+  String get refusalSupplierRefundClosedPeriod;
 
   /// #4932 till commissioning
   ///
@@ -66454,6 +66532,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Member badges'**
   String get reportBadgesTitle;
+
+  /// The same notice to someone who may not design: a fact about the business, without a button.
+  ///
+  /// In en, this message translates to:
+  /// **'The business\'s own design could not be printed; another one was used.'**
+  String get reportBusinessDesignNotPrinted;
 
   /// #671 - report document text (reportCoaAccounts)
   ///
@@ -68008,6 +68092,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A table row, one cell per |'**
   String get reportMarkupTable;
+
+  /// Button of the notice reportOwnDesignNotPrinted: opens the page where reports are designed (reportEditorTitle).
+  ///
+  /// In en, this message translates to:
+  /// **'Open the report editor'**
+  String get reportOpenEditor;
+
+  /// Notice after a document was made, to someone who may design: the business's own report design was refused and another design printed in its place.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own design could not be printed; another one was used.'**
+  String get reportOwnDesignNotPrinted;
 
   /// #955/#956 audit follow-ups: reportPaymentsPeriodTotal
   ///

@@ -18,6 +18,7 @@ import 'bank_line_parts.dart';
 import 'bank_line_targets.dart';
 import 'bank_refund_part.dart';
 import 'bank_statement.dart';
+import 'bank_supplier_money.dart';
 
 export 'bank_account_records.dart';
 export 'bank_allocation.dart';
@@ -28,6 +29,7 @@ export 'bank_line_targets.dart';
 export 'bank_refund_part.dart';
 export 'bank_statement_records.dart';
 export 'bank_statement_store.dart';
+export 'bank_supplier_money.dart';
 
 /// The private original could not be found or accessed. Storage intentionally
 /// does not distinguish a missing object from a concealed permission refusal.
@@ -166,6 +168,7 @@ class StoredBankLine implements StoredBankLineFacts {
     this.allocations = const [],
     this.creditLeftCents,
     this.refund,
+    this.supplierMoney = const BankSupplierMoney(),
   });
 
   /// A row of `bank_statement_lines_v1`; null when its status is one this
@@ -238,6 +241,7 @@ class StoredBankLine implements StoredBankLineFacts {
       allocations: [for (final a in r.list('allocations')) BankAllocation.fromJson(a)],
       creditLeftCents: r.intOrNull('credit_left_cents'),
       refund: BankRefundPart.fromJson(r.raw('refund')),
+      supplierMoney: BankSupplierMoney.fromJson(r),
     );
   }
 
@@ -338,6 +342,9 @@ class StoredBankLine implements StoredBankLineFacts {
   /// What of money in is still credit; null for money out and from a server before 1281.
   final int? creditLeftCents;
 
+  /// What the movement has to do with a supplier's money: refunds, credits, bills that wait.
+  final BankSupplierMoney supplierMoney;
+
   bool get isMoneyIn => amountCents > 0;
 
   /// What the invoices took of money in, together.
@@ -389,6 +396,7 @@ class StoredBankLine implements StoredBankLineFacts {
     List<ExpectedOccurrence>? expectedCandidates,
     ({List<BankAllocation> parts, int? creditLeft})? allocated,
     ({BankRefundPart? part})? refunded,
+    BankSupplierMoney? supplierMoney,
   }) => StoredBankLine(
     id: id,
     position: position,
@@ -427,6 +435,7 @@ class StoredBankLine implements StoredBankLineFacts {
     allocations: allocated == null ? allocations : allocated.parts,
     creditLeftCents: allocated == null ? creditLeftCents : allocated.creditLeft,
     refund: refunded == null ? refund : refunded.part,
+    supplierMoney: supplierMoney ?? this.supplierMoney,
   );
 
   /// #5136 L3 -- a customer's payment with no invoice yet: it waits in

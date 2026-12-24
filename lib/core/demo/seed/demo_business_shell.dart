@@ -60,13 +60,15 @@ DemoBusinessRow demoBusinessRow(DemoBusinessFacts facts, Map<String, bool> profi
 }
 
 /// [owner] owns the business [workspaceId] (ownership is the membership of THIS business), and each of [customers]
-/// (id, name) is a member of it with no account: a space is never one person.
+/// (id, name) is a member of it with no account: a space is never one person. [dates] says of a customer when they joined,
+/// and whether they have left since.
 void seedDemoBusinessPeople(
   FakeWorkspaceRepository space,
   String workspaceId,
   DemoPerson owner,
-  List<(String id, String name)> customers,
-) {
+  List<(String id, String name)> customers, {
+  Map<String, ({DateTime joined, bool left})> dates = const {},
+}) {
   space
     ..myMember = Member(
       id: owner.memberId,
@@ -89,7 +91,8 @@ void seedDemoBusinessPeople(
           userId: '',
           isAdmin: false,
           isOwner: false,
-          status: MemberStatus.active,
+          status: dates[id]?.left ?? false ? MemberStatus.exited : MemberStatus.active,
+          joinedAt: dates[id]?.joined,
           subscriptionPct: 0,
         ),
       )

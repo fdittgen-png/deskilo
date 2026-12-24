@@ -132,9 +132,9 @@ void main() {
         header: parseReportMarkup('![logo]'),
         body: parseReportMarkup(':::\n![a|l]\n|||\n![b]\n:::'),
         footer: parseReportMarkup('![stamp]'),
-        continuation: parseReportMarkup('![never-counted]'),
+        continuation: parseReportMarkup('![strip]'),
       );
-      expect(reportImageRefs(report), {'logo', 'a', 'b', 'stamp'});
+      expect(reportImageRefs(report), {'logo', 'a', 'b', 'stamp', 'strip'});
     });
   });
 

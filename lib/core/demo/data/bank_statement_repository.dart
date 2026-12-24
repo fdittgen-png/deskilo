@@ -10,6 +10,7 @@ import '../../../features/money/domain/bank/bank_statement.dart';
 import 'bank_accounts_and_returns.dart';
 import 'bank_line_ends.dart';
 import 'bank_statement_demo_seed.dart' show DemoBankLinePairs;
+import 'bank_supplier_refunds.dart';
 import 'bank_unmatch_in.dart';
 import 'demo_money.dart';
 
@@ -26,7 +27,7 @@ export 'bank_accounts_and_returns.dart' show FakeBankAccountRepository, demoBank
 /// once, with a reason, giving the payment back to the candidates.
 class FakeBankStatementRepository
     with DemoBankLineParts, DemoBankLineEnds, DemoBankLineCloses, DemoBankLineLinks, DemoBankLinePairs,
-        DemoBankLineReturns, DemoBankLineExpected, DemoBankLineSplit
+        DemoBankLineReturns, DemoBankLineExpected, DemoBankLineSplit, DemoBankSupplierRefunds
     implements BankStatementRepository {
   FakeBankStatementRepository({required this.money, required this.today});
 
@@ -94,6 +95,7 @@ class FakeBankStatementRepository
         .map(withPairCandidates)
         .map(withReturnCandidates)
         .map(withExpectedCandidates)
+        .map(withSupplierMoney)
         .map((l) => demoWithAllocations(money, l, paymentsByLine[l.id] ?? l.declaredPayment?.id)))
       if (l.status != BankLineStatus.open)
         withRefundLeft(l)
@@ -324,6 +326,7 @@ class FakeBankStatementRepository
     required MatchResolution resolution,
     required String note,
   }) async {
+    requireNoRefund(lineId);
     final line = lineOf(lineId);
     if (!mayMatch(lineId)) {
       throw StateError('this movement already settles an invoice');
