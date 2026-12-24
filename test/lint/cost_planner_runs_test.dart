@@ -67,6 +67,7 @@ void main() {
     ('site_builder_test.mjs', 13),
     ('site_smoke_test.mjs', 7),
     ('check_files_test.mjs', 8),
+    ('live_site_check_test.mjs', 4),
   ]) {
     test('the web builds side by side: $script', () {
       final node = Process.runSync('node', ['--version']);

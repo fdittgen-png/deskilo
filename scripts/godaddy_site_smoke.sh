@@ -4,6 +4,8 @@
 # The last step asks for every file FILES.txt of the package lists and compares its digest.
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# shellcheck source=scripts/site_entry_scripts.sh
+. "$here/site_entry_scripts.sh"
 site=${1:?usage: godaddy_site_smoke.sh site-dir source-sha}
 source_sha=${2:?usage: godaddy_site_smoke.sh site-dir source-sha}
 [[ "$source_sha" =~ ^[0-9a-f]{40}$ ]] || { echo 'invalid source SHA' >&2; exit 1; }
@@ -52,9 +54,7 @@ if ! grep -Fq '<base href="/app/">' "$scratch/index.html"; then
 fi
 # The host lets browsers keep a script or a stylesheet for 31 days: only an address
 # that carries the build brings a returning visitor the new one.
-tr '\n' ' ' < "$scratch/index.html" | grep -oE '<(script|link)[[:space:]][^>]*>' \
-  | sed -nE "s/.*[[:space:]](src|href)=[\"']([^\"']+)[\"'].*/\2/p" \
-  | grep -E '^[^?#]*\.(css|m?js)([?#]|$)' > "$scratch/named.txt" || true
+entry_scripts "$scratch/index.html" > "$scratch/named.txt"
 [ -s "$scratch/named.txt" ] || { echo 'the app entry names no script' >&2; exit 1; }
 while IFS= read -r name; do
   [[ "$name" == *"?v=$source_sha" ]] || { echo "$name: the app entry names it without the commit $source_sha" >&2; exit 1; }
