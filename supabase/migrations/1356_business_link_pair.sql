@@ -572,4 +572,4 @@ revoke execute on function public.link_new_record_by_code_v1(uuid, text, text, u
 grant execute on function public.link_new_record_by_code_v1(uuid, text, text, uuid) to authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1353);
+select public.set_deskilo_schema_version(1356);
