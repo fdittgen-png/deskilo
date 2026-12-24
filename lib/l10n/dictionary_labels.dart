@@ -377,26 +377,7 @@ extension DictionaryLabels on AppLocalizations {
     _ => key,
   };
 
-  /// #4223 — the setup question [key] in the words of a business without
-  /// places: only the question about rooms and sites speaks of places.
-  String setupQuestionFor(String key, {required bool hasPlaces}) =>
-      !hasPlaces && key == 'several_rooms_or_sites'
-      ? noPlacesSetupQuestionSeveralSites
-      : setupQuestion(key);
-
-  /// #4223 — the example under setup question [key] for a business without
-  /// places: three examples spoke of a meeting room, a desk and an open space.
-  String businessExampleFor(String key, {required bool hasPlaces}) =>
-      hasPlaces
-      ? businessExample(key)
-      : switch (key) {
-          'approve_bookings' => noPlacesBusinessExampleApproveBookings,
-          'several_rooms_or_sites' => noPlacesBusinessExampleSeveralSites,
-          'public_page' => noPlacesBusinessExamplePublicPage,
-          _ => businessExample(key),
-        };
-
-  /// #3283 — a business example under setup question [key].
+  /// The example under the setup question [key]; it holds for every kind of business that is asked it.
   String businessExample(String key) => switch (key) {
     'approve_bookings' => businessExampleApproveBookings,
     'several_rooms_or_sites' => businessExampleSeveralRoomsOrSites,
@@ -409,6 +390,16 @@ extension DictionaryLabels on AppLocalizations {
     'keep_books' => businessExampleKeepBooks,
     'tracks_purchases' => businessExampleTracksPurchases,
     'door_tablet' => businessExampleDoorTablet,
+    'books_places' => businessExampleBooksPlaces,
+    'gives_sessions' => businessExampleGivesSessions,
+    'sells_at_counter' => businessExampleSellsAtCounter,
+    'makes_quotes' => businessExampleMakesQuotes,
+    'takes_orders' => businessExampleTakesOrders,
+    'runs_projects' => businessExampleRunsProjects,
+    'keeps_stock' => businessExampleKeepsStock,
+    'several_sites' => businessExampleSeveralSites,
+    'keeps_client_records' => businessExampleKeepsClientRecords,
+    'employs_people' => businessExampleEmploysPeople,
     'organised' => businessExampleOrganised,
     _ => '',
   };
@@ -472,7 +463,7 @@ extension DictionaryLabels on AppLocalizations {
     _ => key,
   };
 
-  /// The `setupQuestion` label for [key].
+  /// The setup question [key], said as a fact about the business; one text for every kind that is asked it.
   String setupQuestion(String key) => switch (key) {
     'association' => setupQuestionAssociation,
     'approve_bookings' => setupQuestionApproveBookings,
@@ -485,14 +476,26 @@ extension DictionaryLabels on AppLocalizations {
     'several_rooms_or_sites' => setupQuestionSeveralRoomsOrSites,
     'door_tablet' => setupQuestionDoorTablet,
     'public_page' => setupQuestionPublicPage,
+    'books_places' => setupQuestionBooksPlaces,
+    'gives_sessions' => setupQuestionGivesSessions,
+    'sells_at_counter' => setupQuestionSellsAtCounter,
+    'makes_quotes' => setupQuestionMakesQuotes,
+    'takes_orders' => setupQuestionTakesOrders,
+    'runs_projects' => setupQuestionRunsProjects,
+    'keeps_stock' => setupQuestionKeepsStock,
+    'several_sites' => setupQuestionSeveralSites,
+    'keeps_client_records' => setupQuestionKeepsClientRecords,
+    'employs_people' => setupQuestionEmploysPeople,
     'organised' => setupQuestionOrganised,
     _ => key,
   };
 
-  /// The `setupReason` label for [key].
+  /// Why the setup suggests a level, for the reason [key] of its rule.
   String setupReason(String key) => switch (key) {
-    'door_tablet' => setupReasonDoorTablet,
     'books_no_places' => setupReasonBooksNoPlaces,
+    'sells_to_customers' => setupReasonSellsToCustomers,
+    'keeps_stock' => setupReasonKeepsStock,
+    'gives_sessions' => setupReasonGivesSessions,
     'keeps_books' => setupReasonKeepsBooks,
     'later' => setupReasonLater,
     'members_only' => setupReasonMembersOnly,

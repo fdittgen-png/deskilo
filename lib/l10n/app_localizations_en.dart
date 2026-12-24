@@ -9361,23 +9361,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessExampleApproveBookings =>
-      'For example: a member asks for Thursday\'s meeting room and the manager confirms it.';
+      'For example: somebody asks for Thursday at 10:00 and the manager confirms it.';
 
   @override
   String get businessExampleAssociation =>
       'For example: the members elect a board and hold a general meeting each year.';
 
   @override
+  String get businessExampleBooksPlaces =>
+      'For example: a member takes desk A3 for Thursday morning.';
+
+  @override
   String get businessExampleDoorTablet =>
       'For example: members tap their badge on a tablet by the entrance as they arrive.';
 
   @override
+  String get businessExampleEmploysPeople =>
+      'For example: a receptionist since March, with their contract and their holidays.';
+
+  @override
+  String get businessExampleGivesSessions =>
+      'For example: a yoga class on Tuesday at 18:00 or a haircut on Friday at 10:00.';
+
+  @override
   String get businessExampleIssueInvoices =>
-      'For example: a company member needs a numbered invoice for its accounts each month.';
+      'For example: a customer needs a numbered invoice for their accounts.';
 
   @override
   String get businessExampleKeepBooks =>
       'For example: your accountant asks for the year\'s books and the bank statements.';
+
+  @override
+  String get businessExampleKeepsClientRecords =>
+      'For example: what was agreed with a client last time, for those who may read it.';
+
+  @override
+  String get businessExampleKeepsStock =>
+      'For example: how many mugs are left, and when to order more.';
+
+  @override
+  String get businessExampleMakesQuotes =>
+      'For example: a customer asks what the work costs before they say yes.';
 
   @override
   String get businessExampleMembersOweMoney =>
@@ -9385,23 +9409,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessExampleOrganised =>
-      'For example: an expense over a set amount needs the approval of two board members.';
+      'For example: an expense over a set amount needs the approval of two people.';
 
   @override
   String get businessExamplePayOnline =>
-      'For example: a member pays this month\'s statement by card from their phone.';
+      'For example: an invoice is paid by card from a phone.';
 
   @override
   String get businessExamplePublicPage =>
-      'For example: someone looking for a desk nearby finds your page and writes to you.';
+      'For example: somebody nearby finds your page and writes to you.';
+
+  @override
+  String get businessExampleRunsProjects =>
+      'For example: a new kitchen, with its tasks and the day it is finished.';
+
+  @override
+  String get businessExampleSellsAtCounter =>
+      'For example: a customer pays for a coffee and takes the receipt.';
 
   @override
   String get businessExampleSeveralRoomsOrSites =>
-      'For example: an open space, two meeting rooms and a second address across town.';
+      'For example: an open space and two meeting rooms.';
+
+  @override
+  String get businessExampleSeveralSites =>
+      'For example: a main address and a second one across town.';
+
+  @override
+  String get businessExampleTakesOrders =>
+      'For example: twenty chairs are ordered, eight are delivered today and the rest next week.';
 
   @override
   String get businessExampleTracksPurchases =>
-      'For example: the rent, the cleaning and the coffee machine you buy for the space.';
+      'For example: the rent, the cleaning, the coffee machine.';
 
   @override
   String get businessExampleVatRegistered =>
@@ -34581,27 +34621,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nfcConfigTitle => 'RFID / NFC badges';
 
   @override
-  String get noPlacesBusinessExampleApproveBookings =>
-      'For example: a client asks for Thursday and the manager confirms it.';
-
-  @override
-  String get noPlacesBusinessExamplePublicPage =>
-      'For example: someone looking for a consultation nearby finds your page and writes to you.';
-
-  @override
-  String get noPlacesBusinessExampleSeveralSites =>
-      'For example: a main address and a second one across town.';
-
-  @override
   String get noPlacesSetupHoursHint =>
       'The days your business is open, and its closures.';
 
   @override
   String get noPlacesSetupPricingHint =>
       'What your offer costs: prices and plans.';
-
-  @override
-  String get noPlacesSetupQuestionSeveralSites => 'Several sites or addresses';
 
   @override
   String get noPlacesSetupServicesHint =>
@@ -55104,20 +55129,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupQuestionApproveBookings =>
-      'Bookings wait for an approval; members do not book directly';
+      'Bookings wait until somebody approves them';
 
   @override
   String get setupQuestionAssociation =>
       'The space is run by an association, a cooperative or a club';
 
   @override
+  String get setupQuestionBooksPlaces => 'People book a place with you';
+
+  @override
   String get setupQuestionDoorTablet => 'A tablet at the door checks people in';
+
+  @override
+  String get setupQuestionEmploysPeople => 'You employ people';
+
+  @override
+  String get setupQuestionGivesSessions => 'You give classes or appointments';
 
   @override
   String get setupQuestionIssueInvoices => 'You issue invoices';
 
   @override
   String get setupQuestionKeepBooks => 'You keep accounting books';
+
+  @override
+  String get setupQuestionKeepsClientRecords =>
+      'You keep a record for each client';
+
+  @override
+  String get setupQuestionKeepsStock => 'You keep goods in stock';
+
+  @override
+  String get setupQuestionMakesQuotes => 'You make quotes';
 
   @override
   String get setupQuestionMembersOweMoney =>
@@ -55128,20 +55172,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'Committees, own roles or approvals by several people';
 
   @override
-  String get setupQuestionPayOnline => 'Members pay online';
+  String get setupQuestionPayOnline => 'People pay you online';
 
   @override
-  String get setupQuestionPublicPage => 'A public page shows the space';
+  String get setupQuestionPublicPage => 'A public page shows your business';
+
+  @override
+  String get setupQuestionRunsProjects => 'You run projects for customers';
+
+  @override
+  String get setupQuestionSellsAtCounter => 'You sell at the counter';
 
   @override
   String get setupQuestionSeveralRoomsOrSites =>
-      'Several rooms, a meeting room or several sites';
+      'Several rooms or a meeting room';
 
   @override
-  String get setupQuestionTracksPurchases => 'You track what the space buys';
+  String get setupQuestionSeveralSites => 'You work at several addresses';
 
   @override
-  String get setupQuestionVatRegistered => 'The space is registered for VAT';
+  String get setupQuestionTakesOrders => 'You take orders';
+
+  @override
+  String get setupQuestionTracksPurchases => 'You track what you buy';
+
+  @override
+  String get setupQuestionVatRegistered => 'The business is registered for VAT';
 
   @override
   String get setupReasonApproveBookings =>
@@ -55156,8 +55212,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Because this business books no places';
 
   @override
-  String get setupReasonDoorTablet =>
-      'Because a tablet at the door checks people in';
+  String get setupReasonGivesSessions =>
+      'Because you give classes or appointments';
 
   @override
   String get setupReasonIssuesInvoices => 'Because you issue invoices';
@@ -55166,10 +55222,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupReasonKeepsBooks => 'Because you keep accounting books';
 
   @override
+  String get setupReasonKeepsStock => 'Because you keep goods in stock';
+
+  @override
   String get setupReasonLater => 'Because an assistant can come later';
 
   @override
-  String get setupReasonMembersOnly => 'Because only members see the space';
+  String get setupReasonMembersOnly => 'Because there is no public page';
 
   @override
   String get setupReasonMembersOwe => 'Because members owe the space money';
@@ -55178,27 +55237,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupReasonNoMoney => 'Because no money changes hands';
 
   @override
-  String get setupReasonNoPurchases =>
-      'Because the space buys nothing it tracks';
+  String get setupReasonNoPurchases => 'Because you do not track what you buy';
 
   @override
-  String get setupReasonNoVat => 'Because the space is not registered for VAT';
+  String get setupReasonNoVat =>
+      'Because the business is not registered for VAT';
 
   @override
   String get setupReasonOrganised => 'Because several people decide together';
 
   @override
-  String get setupReasonPayByTransfer => 'Because members pay by transfer';
+  String get setupReasonPayByTransfer =>
+      'Because people pay you by transfer or in cash';
 
   @override
-  String get setupReasonPayOnline => 'Because members pay online';
+  String get setupReasonPayOnline => 'Because people pay you online';
 
   @override
-  String get setupReasonPublicPage => 'Because the space has a public page';
+  String get setupReasonPublicPage => 'Because the business has a public page';
 
   @override
-  String get setupReasonSeveralRooms =>
-      'Because there are several rooms or sites';
+  String get setupReasonSellsToCustomers => 'Because you sell to customers';
+
+  @override
+  String get setupReasonSeveralRooms => 'Because there are several rooms';
 
   @override
   String get setupReasonSharedPlaces => 'Because members share the places';
@@ -55210,12 +55272,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupReasonStartSimple => 'Because you want to start simple';
 
   @override
-  String get setupReasonTracksPurchases =>
-      'Because you track what the space buys';
+  String get setupReasonTracksPurchases => 'Because you track what you buy';
 
   @override
   String get setupReasonVatRegistered =>
-      'Because the space is registered for VAT';
+      'Because the business is registered for VAT';
 
   @override
   String get setupRightsApplied => 'Members already hold these rights.';

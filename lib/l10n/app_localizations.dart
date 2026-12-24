@@ -14017,7 +14017,7 @@ abstract class AppLocalizations {
   /// #3283 a business example under the setup question approve_bookings.
   ///
   /// In en, this message translates to:
-  /// **'For example: a member asks for Thursday\'s meeting room and the manager confirms it.'**
+  /// **'For example: somebody asks for Thursday at 10:00 and the manager confirms it.'**
   String get businessExampleApproveBookings;
 
   /// #3283 a business example under the setup question association.
@@ -14026,16 +14026,34 @@ abstract class AppLocalizations {
   /// **'For example: the members elect a board and hold a general meeting each year.'**
   String get businessExampleAssociation;
 
+  /// The example under the setup question 'books_places'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: a member takes desk A3 for Thursday morning.'**
+  String get businessExampleBooksPlaces;
+
   /// #3283 a business example under the setup question door_tablet.
   ///
   /// In en, this message translates to:
   /// **'For example: members tap their badge on a tablet by the entrance as they arrive.'**
   String get businessExampleDoorTablet;
 
+  /// The example under the setup question 'employs_people'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: a receptionist since March, with their contract and their holidays.'**
+  String get businessExampleEmploysPeople;
+
+  /// The example under the setup question 'gives_sessions'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: a yoga class on Tuesday at 18:00 or a haircut on Friday at 10:00.'**
+  String get businessExampleGivesSessions;
+
   /// #3283 a business example under the setup question issue_invoices.
   ///
   /// In en, this message translates to:
-  /// **'For example: a company member needs a numbered invoice for its accounts each month.'**
+  /// **'For example: a customer needs a numbered invoice for their accounts.'**
   String get businessExampleIssueInvoices;
 
   /// #3283 a business example under the setup question keep_books.
@@ -14043,6 +14061,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For example: your accountant asks for the year\'s books and the bank statements.'**
   String get businessExampleKeepBooks;
+
+  /// The example under the setup question 'keeps_client_records'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: what was agreed with a client last time, for those who may read it.'**
+  String get businessExampleKeepsClientRecords;
+
+  /// The example under the setup question 'keeps_stock'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: how many mugs are left, and when to order more.'**
+  String get businessExampleKeepsStock;
+
+  /// The example under the setup question 'makes_quotes'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: a customer asks what the work costs before they say yes.'**
+  String get businessExampleMakesQuotes;
 
   /// #3283 a business example under the setup question members_owe_money.
   ///
@@ -14053,31 +14089,55 @@ abstract class AppLocalizations {
   /// #3283 a business example under the setup question organised.
   ///
   /// In en, this message translates to:
-  /// **'For example: an expense over a set amount needs the approval of two board members.'**
+  /// **'For example: an expense over a set amount needs the approval of two people.'**
   String get businessExampleOrganised;
 
   /// #3283 a business example under the setup question pay_online.
   ///
   /// In en, this message translates to:
-  /// **'For example: a member pays this month\'s statement by card from their phone.'**
+  /// **'For example: an invoice is paid by card from a phone.'**
   String get businessExamplePayOnline;
 
   /// #3283 a business example under the setup question public_page.
   ///
   /// In en, this message translates to:
-  /// **'For example: someone looking for a desk nearby finds your page and writes to you.'**
+  /// **'For example: somebody nearby finds your page and writes to you.'**
   String get businessExamplePublicPage;
+
+  /// The example under the setup question 'runs_projects'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: a new kitchen, with its tasks and the day it is finished.'**
+  String get businessExampleRunsProjects;
+
+  /// The example under the setup question 'sells_at_counter'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: a customer pays for a coffee and takes the receipt.'**
+  String get businessExampleSellsAtCounter;
 
   /// #3283 a business example under the setup question several_rooms_or_sites.
   ///
   /// In en, this message translates to:
-  /// **'For example: an open space, two meeting rooms and a second address across town.'**
+  /// **'For example: an open space and two meeting rooms.'**
   String get businessExampleSeveralRoomsOrSites;
+
+  /// The example under the setup question 'several_sites'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: a main address and a second one across town.'**
+  String get businessExampleSeveralSites;
+
+  /// The example under the setup question 'takes_orders'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: twenty chairs are ordered, eight are delivered today and the rest next week.'**
+  String get businessExampleTakesOrders;
 
   /// #3283 a business example under the setup question tracks_purchases.
   ///
   /// In en, this message translates to:
-  /// **'For example: the rent, the cleaning and the coffee machine you buy for the space.'**
+  /// **'For example: the rent, the cleaning, the coffee machine.'**
   String get businessExampleTracksPurchases;
 
   /// #3283 a business example under the setup question vat_registered.
@@ -53696,24 +53756,6 @@ abstract class AppLocalizations {
   /// **'RFID / NFC badges'**
   String get nfcConfigTitle;
 
-  /// #4223 the example under the approve-bookings question, for a business without places
-  ///
-  /// In en, this message translates to:
-  /// **'For example: a client asks for Thursday and the manager confirms it.'**
-  String get noPlacesBusinessExampleApproveBookings;
-
-  /// #4223 the example under the public-page question, for a business without places
-  ///
-  /// In en, this message translates to:
-  /// **'For example: someone looking for a consultation nearby finds your page and writes to you.'**
-  String get noPlacesBusinessExamplePublicPage;
-
-  /// #4223 the example under the several-sites question, for a business without places
-  ///
-  /// In en, this message translates to:
-  /// **'For example: a main address and a second one across town.'**
-  String get noPlacesBusinessExampleSeveralSites;
-
   /// #4223 setupStepHint: the label for case 'hours' of a business without bookable places.
   ///
   /// In en, this message translates to:
@@ -53725,12 +53767,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What your offer costs: prices and plans.'**
   String get noPlacesSetupPricingHint;
-
-  /// #4223 the several rooms or sites question, for a business without places
-  ///
-  /// In en, this message translates to:
-  /// **'Several sites or addresses'**
-  String get noPlacesSetupQuestionSeveralSites;
 
   /// #3547 setupStepHint: the label for case 'services' of a business without bookable places.
   ///
@@ -84935,7 +84971,7 @@ abstract class AppLocalizations {
   /// #3485 setupQuestion: the label for case 'approve_bookings'.
   ///
   /// In en, this message translates to:
-  /// **'Bookings wait for an approval; members do not book directly'**
+  /// **'Bookings wait until somebody approves them'**
   String get setupQuestionApproveBookings;
 
   /// #3485 setupQuestion: the label for case 'association'.
@@ -84944,11 +84980,29 @@ abstract class AppLocalizations {
   /// **'The space is run by an association, a cooperative or a club'**
   String get setupQuestionAssociation;
 
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'books_places'.
+  ///
+  /// In en, this message translates to:
+  /// **'People book a place with you'**
+  String get setupQuestionBooksPlaces;
+
   /// #3485 setupQuestion: the label for case 'door_tablet'.
   ///
   /// In en, this message translates to:
   /// **'A tablet at the door checks people in'**
   String get setupQuestionDoorTablet;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'employs_people'.
+  ///
+  /// In en, this message translates to:
+  /// **'You employ people'**
+  String get setupQuestionEmploysPeople;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'gives_sessions'.
+  ///
+  /// In en, this message translates to:
+  /// **'You give classes or appointments'**
+  String get setupQuestionGivesSessions;
 
   /// #3485 setupQuestion: the label for case 'issue_invoices'.
   ///
@@ -84961,6 +85015,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You keep accounting books'**
   String get setupQuestionKeepBooks;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'keeps_client_records'.
+  ///
+  /// In en, this message translates to:
+  /// **'You keep a record for each client'**
+  String get setupQuestionKeepsClientRecords;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'keeps_stock'.
+  ///
+  /// In en, this message translates to:
+  /// **'You keep goods in stock'**
+  String get setupQuestionKeepsStock;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'makes_quotes'.
+  ///
+  /// In en, this message translates to:
+  /// **'You make quotes'**
+  String get setupQuestionMakesQuotes;
 
   /// #3485 setupQuestion: the label for case 'members_owe_money'.
   ///
@@ -84977,31 +85049,55 @@ abstract class AppLocalizations {
   /// #3485 setupQuestion: the label for case 'pay_online'.
   ///
   /// In en, this message translates to:
-  /// **'Members pay online'**
+  /// **'People pay you online'**
   String get setupQuestionPayOnline;
 
   /// #3485 setupQuestion: the label for case 'public_page'.
   ///
   /// In en, this message translates to:
-  /// **'A public page shows the space'**
+  /// **'A public page shows your business'**
   String get setupQuestionPublicPage;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'runs_projects'.
+  ///
+  /// In en, this message translates to:
+  /// **'You run projects for customers'**
+  String get setupQuestionRunsProjects;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'sells_at_counter'.
+  ///
+  /// In en, this message translates to:
+  /// **'You sell at the counter'**
+  String get setupQuestionSellsAtCounter;
 
   /// #3485 setupQuestion: the label for case 'several_rooms_or_sites'.
   ///
   /// In en, this message translates to:
-  /// **'Several rooms, a meeting room or several sites'**
+  /// **'Several rooms or a meeting room'**
   String get setupQuestionSeveralRoomsOrSites;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'several_sites'.
+  ///
+  /// In en, this message translates to:
+  /// **'You work at several addresses'**
+  String get setupQuestionSeveralSites;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'takes_orders'.
+  ///
+  /// In en, this message translates to:
+  /// **'You take orders'**
+  String get setupQuestionTakesOrders;
 
   /// #3485 setupQuestion: the label for case 'tracks_purchases'.
   ///
   /// In en, this message translates to:
-  /// **'You track what the space buys'**
+  /// **'You track what you buy'**
   String get setupQuestionTracksPurchases;
 
   /// #3485 setupQuestion: the label for case 'vat_registered'.
   ///
   /// In en, this message translates to:
-  /// **'The space is registered for VAT'**
+  /// **'The business is registered for VAT'**
   String get setupQuestionVatRegistered;
 
   /// #3485 setupReason: the label for case 'approve_bookings'.
@@ -85022,11 +85118,11 @@ abstract class AppLocalizations {
   /// **'Because this business books no places'**
   String get setupReasonBooksNoPlaces;
 
-  /// #3485 setupReason: the label for case 'door_tablet'.
+  /// Why the setup suggests a level, as a whole sentence: 'gives_sessions'.
   ///
   /// In en, this message translates to:
-  /// **'Because a tablet at the door checks people in'**
-  String get setupReasonDoorTablet;
+  /// **'Because you give classes or appointments'**
+  String get setupReasonGivesSessions;
 
   /// #3485 setupReason: the label for case 'issues_invoices'.
   ///
@@ -85040,6 +85136,12 @@ abstract class AppLocalizations {
   /// **'Because you keep accounting books'**
   String get setupReasonKeepsBooks;
 
+  /// Why the setup suggests a level, as a whole sentence: 'keeps_stock'.
+  ///
+  /// In en, this message translates to:
+  /// **'Because you keep goods in stock'**
+  String get setupReasonKeepsStock;
+
   /// #3485 setupReason: the label for case 'later'.
   ///
   /// In en, this message translates to:
@@ -85049,7 +85151,7 @@ abstract class AppLocalizations {
   /// #3485 setupReason: the label for case 'members_only'.
   ///
   /// In en, this message translates to:
-  /// **'Because only members see the space'**
+  /// **'Because there is no public page'**
   String get setupReasonMembersOnly;
 
   /// #3485 setupReason: the label for case 'members_owe'.
@@ -85067,13 +85169,13 @@ abstract class AppLocalizations {
   /// #3485 setupReason: the label for case 'no_purchases'.
   ///
   /// In en, this message translates to:
-  /// **'Because the space buys nothing it tracks'**
+  /// **'Because you do not track what you buy'**
   String get setupReasonNoPurchases;
 
   /// #3485 setupReason: the label for case 'no_vat'.
   ///
   /// In en, this message translates to:
-  /// **'Because the space is not registered for VAT'**
+  /// **'Because the business is not registered for VAT'**
   String get setupReasonNoVat;
 
   /// #3485 setupReason: the label for case 'organised'.
@@ -85085,25 +85187,31 @@ abstract class AppLocalizations {
   /// #3485 setupReason: the label for case 'pay_by_transfer'.
   ///
   /// In en, this message translates to:
-  /// **'Because members pay by transfer'**
+  /// **'Because people pay you by transfer or in cash'**
   String get setupReasonPayByTransfer;
 
   /// #3485 setupReason: the label for case 'pay_online'.
   ///
   /// In en, this message translates to:
-  /// **'Because members pay online'**
+  /// **'Because people pay you online'**
   String get setupReasonPayOnline;
 
   /// #3485 setupReason: the label for case 'public_page'.
   ///
   /// In en, this message translates to:
-  /// **'Because the space has a public page'**
+  /// **'Because the business has a public page'**
   String get setupReasonPublicPage;
+
+  /// Why the setup suggests a level, as a whole sentence: 'sells_to_customers'.
+  ///
+  /// In en, this message translates to:
+  /// **'Because you sell to customers'**
+  String get setupReasonSellsToCustomers;
 
   /// #3485 setupReason: the label for case 'several_rooms'.
   ///
   /// In en, this message translates to:
-  /// **'Because there are several rooms or sites'**
+  /// **'Because there are several rooms'**
   String get setupReasonSeveralRooms;
 
   /// #3485 setupReason: the label for case 'shared_places'.
@@ -85127,13 +85235,13 @@ abstract class AppLocalizations {
   /// #3485 setupReason: the label for case 'tracks_purchases'.
   ///
   /// In en, this message translates to:
-  /// **'Because you track what the space buys'**
+  /// **'Because you track what you buy'**
   String get setupReasonTracksPurchases;
 
   /// #3485 setupReason: the label for case 'vat_registered'.
   ///
   /// In en, this message translates to:
-  /// **'Because the space is registered for VAT'**
+  /// **'Because the business is registered for VAT'**
   String get setupReasonVatRegistered;
 
   /// #2870 setup steps: setupRightsApplied

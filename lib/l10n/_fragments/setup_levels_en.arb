@@ -3,7 +3,7 @@
   "@setupQuestionAssociation": {
     "description": "#3485 setupQuestion: the label for case 'association'."
   },
-  "setupQuestionApproveBookings": "Bookings wait for an approval; members do not book directly",
+  "setupQuestionApproveBookings": "Bookings wait until somebody approves them",
   "@setupQuestionApproveBookings": {
     "description": "#3485 setupQuestion: the label for case 'approve_bookings'."
   },
@@ -15,11 +15,11 @@
   "@setupQuestionIssueInvoices": {
     "description": "#3485 setupQuestion: the label for case 'issue_invoices'."
   },
-  "setupQuestionPayOnline": "Members pay online",
+  "setupQuestionPayOnline": "People pay you online",
   "@setupQuestionPayOnline": {
     "description": "#3485 setupQuestion: the label for case 'pay_online'."
   },
-  "setupQuestionVatRegistered": "The space is registered for VAT",
+  "setupQuestionVatRegistered": "The business is registered for VAT",
   "@setupQuestionVatRegistered": {
     "description": "#3485 setupQuestion: the label for case 'vat_registered'."
   },
@@ -27,11 +27,11 @@
   "@setupQuestionKeepBooks": {
     "description": "#3485 setupQuestion: the label for case 'keep_books'."
   },
-  "setupQuestionTracksPurchases": "You track what the space buys",
+  "setupQuestionTracksPurchases": "You track what you buy",
   "@setupQuestionTracksPurchases": {
     "description": "#3485 setupQuestion: the label for case 'tracks_purchases'."
   },
-  "setupQuestionSeveralRoomsOrSites": "Several rooms, a meeting room or several sites",
+  "setupQuestionSeveralRoomsOrSites": "Several rooms or a meeting room",
   "@setupQuestionSeveralRoomsOrSites": {
     "description": "#3485 setupQuestion: the label for case 'several_rooms_or_sites'."
   },
@@ -39,13 +39,65 @@
   "@setupQuestionDoorTablet": {
     "description": "#3485 setupQuestion: the label for case 'door_tablet'."
   },
-  "setupQuestionPublicPage": "A public page shows the space",
+  "setupQuestionPublicPage": "A public page shows your business",
   "@setupQuestionPublicPage": {
     "description": "#3485 setupQuestion: the label for case 'public_page'."
   },
   "setupQuestionOrganised": "Committees, own roles or approvals by several people",
   "@setupQuestionOrganised": {
     "description": "#3485 setupQuestion: the label for case 'organised'."
+  },
+  "setupQuestionBooksPlaces": "People book a place with you",
+  "@setupQuestionBooksPlaces": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'books_places'."
+  },
+  "setupQuestionGivesSessions": "You give classes or appointments",
+  "@setupQuestionGivesSessions": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'gives_sessions'."
+  },
+  "setupQuestionSellsAtCounter": "You sell at the counter",
+  "@setupQuestionSellsAtCounter": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'sells_at_counter'."
+  },
+  "setupQuestionMakesQuotes": "You make quotes",
+  "@setupQuestionMakesQuotes": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'makes_quotes'."
+  },
+  "setupQuestionTakesOrders": "You take orders",
+  "@setupQuestionTakesOrders": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'takes_orders'."
+  },
+  "setupQuestionRunsProjects": "You run projects for customers",
+  "@setupQuestionRunsProjects": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'runs_projects'."
+  },
+  "setupQuestionKeepsStock": "You keep goods in stock",
+  "@setupQuestionKeepsStock": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'keeps_stock'."
+  },
+  "setupQuestionSeveralSites": "You work at several addresses",
+  "@setupQuestionSeveralSites": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'several_sites'."
+  },
+  "setupQuestionKeepsClientRecords": "You keep a record for each client",
+  "@setupQuestionKeepsClientRecords": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'keeps_client_records'."
+  },
+  "setupQuestionEmploysPeople": "You employ people",
+  "@setupQuestionEmploysPeople": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'employs_people'."
+  },
+  "setupReasonSellsToCustomers": "Because you sell to customers",
+  "@setupReasonSellsToCustomers": {
+    "description": "Why the setup suggests a level, as a whole sentence: 'sells_to_customers'."
+  },
+  "setupReasonKeepsStock": "Because you keep goods in stock",
+  "@setupReasonKeepsStock": {
+    "description": "Why the setup suggests a level, as a whole sentence: 'keeps_stock'."
+  },
+  "setupReasonGivesSessions": "Because you give classes or appointments",
+  "@setupReasonGivesSessions": {
+    "description": "Why the setup suggests a level, as a whole sentence: 'gives_sessions'."
   },
   "setupProcessNameCommunity": "Community",
   "@setupProcessNameCommunity": {
@@ -167,10 +219,6 @@
   "@setupLevelNameAssistantOn": {
     "description": "#3485 setupLevelName: the label for case 'assistant_on'."
   },
-  "setupReasonDoorTablet": "Because a tablet at the door checks people in",
-  "@setupReasonDoorTablet": {
-    "description": "#3485 setupReason: the label for case 'door_tablet'."
-  },
   "setupReasonKeepsBooks": "Because you keep accounting books",
   "@setupReasonKeepsBooks": {
     "description": "#3485 setupReason: the label for case 'keeps_books'."
@@ -179,7 +227,7 @@
   "@setupReasonLater": {
     "description": "#3485 setupReason: the label for case 'later'."
   },
-  "setupReasonMembersOnly": "Because only members see the space",
+  "setupReasonMembersOnly": "Because there is no public page",
   "@setupReasonMembersOnly": {
     "description": "#3485 setupReason: the label for case 'members_only'."
   },
@@ -191,11 +239,11 @@
   "@setupReasonNoMoney": {
     "description": "#3485 setupReason: the label for case 'no_money'."
   },
-  "setupReasonNoPurchases": "Because the space buys nothing it tracks",
+  "setupReasonNoPurchases": "Because you do not track what you buy",
   "@setupReasonNoPurchases": {
     "description": "#3485 setupReason: the label for case 'no_purchases'."
   },
-  "setupReasonNoVat": "Because the space is not registered for VAT",
+  "setupReasonNoVat": "Because the business is not registered for VAT",
   "@setupReasonNoVat": {
     "description": "#3485 setupReason: the label for case 'no_vat'."
   },
@@ -203,19 +251,19 @@
   "@setupReasonOrganised": {
     "description": "#3485 setupReason: the label for case 'organised'."
   },
-  "setupReasonPayByTransfer": "Because members pay by transfer",
+  "setupReasonPayByTransfer": "Because people pay you by transfer or in cash",
   "@setupReasonPayByTransfer": {
     "description": "#3485 setupReason: the label for case 'pay_by_transfer'."
   },
-  "setupReasonPayOnline": "Because members pay online",
+  "setupReasonPayOnline": "Because people pay you online",
   "@setupReasonPayOnline": {
     "description": "#3485 setupReason: the label for case 'pay_online'."
   },
-  "setupReasonPublicPage": "Because the space has a public page",
+  "setupReasonPublicPage": "Because the business has a public page",
   "@setupReasonPublicPage": {
     "description": "#3485 setupReason: the label for case 'public_page'."
   },
-  "setupReasonSeveralRooms": "Because there are several rooms or sites",
+  "setupReasonSeveralRooms": "Because there are several rooms",
   "@setupReasonSeveralRooms": {
     "description": "#3485 setupReason: the label for case 'several_rooms'."
   },
@@ -235,11 +283,11 @@
   "@setupReasonStartSimple": {
     "description": "#3485 setupReason: the label for case 'start_simple'."
   },
-  "setupReasonTracksPurchases": "Because you track what the space buys",
+  "setupReasonTracksPurchases": "Because you track what you buy",
   "@setupReasonTracksPurchases": {
     "description": "#3485 setupReason: the label for case 'tracks_purchases'."
   },
-  "setupReasonVatRegistered": "Because the space is registered for VAT",
+  "setupReasonVatRegistered": "Because the business is registered for VAT",
   "@setupReasonVatRegistered": {
     "description": "#3485 setupReason: the label for case 'vat_registered'."
   },
