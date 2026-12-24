@@ -43,6 +43,7 @@ scripts/session_place_settle_race.sh
 scripts/session_course_race.sh
 scripts/session_fee_race.sh
 scripts/session_leaders_race.sh
+scripts/member_absence_race.sh
 scripts/session_room_reservation_race.sh
 scripts/session_room_hire_race.sh
 scripts/invoice_void_return_race.sh

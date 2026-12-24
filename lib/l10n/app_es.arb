@@ -9243,6 +9243,7 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureStoreAbsences": "Sus ausencias y solicitudes de ausencia",
   "erasureStoreAccounts": "Facturas y libro — prueba contable, conservada durante el plazo legal; los documentos emitidos no se reescriben",
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
@@ -9411,6 +9412,7 @@
   },
   "eventLineForSubject": "{line} para {name}",
   "eventLineRepeated": "{line} ×{count}",
+  "eventMemberAbsenceLine": "{person} estará ausente",
   "eventMemberRolesLeft": "{actor} se ha ido: {roles}. Siguen sin esa persona.",
   "eventOpenSource": "Abrir el documento de compra",
   "eventOutcomeApplied": "Hecho",
@@ -9611,6 +9613,7 @@
   "@eventTypeMatrixChange": {
     "description": "#982 validation domains: eventTypeMatrixChange"
   },
+  "eventTypeMemberAbsence": "Ausencia de un miembro",
   "eventTypeMemberJoin": "Nuevo miembro",
   "eventTypeMemberRolesLeft": "Funciones sin su persona",
   "eventTypeMemberStatusChange": "Cambio de membresía",
@@ -10602,6 +10605,8 @@
   "@featureMeetingRoomsTitle": {
     "description": "#2631 meeting rooms: featureMeetingRoomsTitle"
   },
+  "featureMemberAbsencesDesc": "Una persona pide tiempo libre o avisa de una ausencia urgente. Deciden las personas que indica la regla de validación. Las clases y las citas muestran quién no está, y nadie más sabe por qué.",
+  "featureMemberAbsencesTitle": "Ausencias",
   "featureMemberAccountMenuDesc": "Un miembro que no administra nada encuentra Mi cuenta en lugar de Ajustes — la misma pantalla, que ya solo le muestra su cuenta, su membresía y sus preferencias, con el nombre que lo dice. Quien tenga administración por su rol conserva Ajustes y todo lo que abre. Esto renombra una entrada; no concede ni retira nada.",
   "@featureMemberAccountMenuDesc": {
     "description": "#1598 member account menu: featureMemberAccountMenuDesc"
@@ -22484,6 +22489,19 @@
   "refStatusPaid": "Pagada",
   "refStatusRefunded": "Reembolsada",
   "refTypeCreditNote": "Nota de crédito",
+  "refusalAbsenceAsked": "Ya se han pedido más días. Espere primero la respuesta.",
+  "refusalAbsenceAway": "Esta persona está ausente a esa hora. Elija otra hora u otra persona.",
+  "refusalAbsenceBegun": "Esta ausencia ya ha empezado. Termínela indicando el regreso.",
+  "refusalAbsenceClassAssigned": "Mientras tanto se asignó una clase a esta persona. Mire las clases afectadas y decida de nuevo.",
+  "refusalAbsenceEarlier": "Elija un día posterior.",
+  "refusalAbsenceNoHours": "Ese día no hay horas de trabajo, así que no hay medio día. Pida el día entero.",
+  "refusalAbsenceNotBegun": "Esta ausencia no ha empezado. Retírela en su lugar.",
+  "refusalAbsenceNotSaved": "La ausencia no se ha guardado.",
+  "refusalAbsenceOver": "Esta ausencia ya ha terminado.",
+  "refusalAbsencePast": "Ese tiempo ya ha pasado.",
+  "refusalAbsenceSettled": "Esta ausencia ya no se puede cambiar así.",
+  "refusalAbsenceShape": "Elija un motivo y los días, del primero al último.",
+  "refusalAbsenceUnknown": "Esa ausencia no existe.",
   "refusalAccountingClosed": "Esta conexión ya no lo admite: se revocó o ya ha enviado documentos. Revóquela y vuelva a conectarse. No se ha guardado nada.",
   "refusalAccountingExportProfile": "Este perfil de exportación no puede usarse: elija uno que el negocio guarde, o pida al propietario que lo recupere.",
   "@refusalAccountingExportProfile": {

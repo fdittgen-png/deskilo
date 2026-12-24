@@ -7,10 +7,9 @@ import 'dart:convert';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/domain/coverage_manifest.dart';
-import 'package:deskilo/features/task_recorder/domain/recording_reference.dart';
+import 'package:deskilo/features/task_recorder/domain/page_catalogue.dart';
 import 'package:deskilo/features/task_recorder/domain/task_recording_codec.dart';
-import 'package:deskilo/features/task_recorder/guide/guide_codec.dart';
-import 'package:deskilo/features/task_recorder/guide/guide_compiler.dart';
+import 'package:deskilo/features/task_recorder/guide/app_guides.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/l10n/app_localizations_de.dart';
@@ -65,7 +64,7 @@ void main() {
   test('R10 the app has pages of one record, each with its kind', () {
     expect(recordPages.length, greaterThanOrEqualTo(27));
     for (final page in recordPages) {
-      expect(recordKindOf(page), isNotNull, reason: page);
+      expect(pageCatalogue.recordOf(page), isNotNull, reason: page);
     }
     for (final l10n in [
       AppLocalizationsEn(),

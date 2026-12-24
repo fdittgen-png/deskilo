@@ -13,7 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 LedgerEntry _entry(
   String id,
   int amount, {
-  String member = 'kalo',
+  String member = 'exemple',
   LedgerKind kind = LedgerKind.credit,
   LedgerCategory category = LedgerCategory.payment,
   int day = 1,
@@ -36,7 +36,7 @@ String? _pick(
   String invoiceCurrency = 'CHF',
 }) => confirmedPaymentFor(
   ledger,
-  customerId: 'kalo',
+  customerId: 'exemple',
   amountCents: 42000,
   invoiceCurrency: invoiceCurrency,
   accountCurrency: 'CHF',

@@ -34,8 +34,8 @@ const _layout = '''
 final _data = <String, Object?>{
   'workspace': 'COWORKONTI',
   'number': 'INV-2026-0050',
-  'member': 'SASU KaloA',
-  'client_address': '31670 LABÈGE',
+  'member': 'SASU Exemple',
+  'client_address': '34500 BÉZIERS',
 };
 
 /// A 1×1 PNG the engine can decode — hand-rolled bytes fail the codec
@@ -70,7 +70,7 @@ Future<void> _pump(WidgetTester tester, {Map<String, Uint8List> images = const {
 void main() {
   testWidgets('the recipient sits at 110 mm across and 45 mm down', (tester) async {
     await _pump(tester);
-    final name = tester.getTopLeft(find.text('SASU KaloA'));
+    final name = tester.getTopLeft(find.text('SASU Exemple'));
     expect(name.dx, closeTo(110 * _mm, 1.0), reason: 'x = 110 mm');
     expect(name.dy, closeTo(45 * _mm, 1.0), reason: 'y = 45 mm');
   });

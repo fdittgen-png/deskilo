@@ -163,7 +163,7 @@ class ReservePlanView extends ConsumerWidget {
         // the ring goes with it.
         host.clearFocus();
         ref.read(browsedLevelProvider.notifier).select(id);
-        ReserveHubRecorder(ref).selectedLevel(); // #1881
+        const ReserveHubRecorder().selectedLevel(); // #1881
         // #687/#159 — and it STICKS. Choosing a floor used to be browsing-
         // only here because the Plan tab owned the stored default; with
         // that tab gone, a member who works on the second floor would have
@@ -310,7 +310,7 @@ class ReservePlanView extends ConsumerWidget {
     Seat seat,
     List<Reservation> reservations,
   ) {
-    ReserveHubRecorder(ref).selectedSeat(viewMode, seat.name); // #1865
+    const ReserveHubRecorder().selectedSeat(viewMode, seat.name); // #1865
     unawaited(host.onSeatTap(plan, seat, reservations, window));
   }
 

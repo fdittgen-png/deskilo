@@ -55,13 +55,13 @@ Receivable _r(
 
 /// The prototype's sample space, in Swiss francs.
 final _sample = [
-  _r('0063', 'SASU KaloA', due: '2026-09-21', sent: 1, dueLevel: 2),
+  _r('0063', 'SASU Exemple', due: '2026-09-21', sent: 1, dueLevel: 2),
   _r('0064', 'Ma Petite Entreprise', due: '2026-09-23', sent: 1, dueLevel: 2),
   _r('0071', 'Atelier Nord', due: '2026-10-12', amount: 42000, declared: true),
   _r('0077', 'L. Moreau', due: '2026-10-20', amount: 5000, dueLevel: 1),
   _r('0079', 'Studio Sud', due: '2026-10-22', amount: 21000, dueLevel: 1),
   _r('0080', 'Kontor GmbH', due: '2026-11-01', amount: 98100, hold: true),
-  _r('0086', 'SASU KaloA', due: '2026-10-21'),
+  _r('0086', 'SASU Exemple', due: '2026-10-21'),
   _r('0090', 'Praxis am See', due: '2026-11-20', amount: 64000),
   _r('0091', 'Linea Design', due: '2026-11-25', amount: 48000),
   _r(

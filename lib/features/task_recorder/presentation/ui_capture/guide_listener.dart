@@ -12,9 +12,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/semantics.dart';
 
+import '../../../../core/observe/task_observer.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../domain/action_registry.dart';
-import '../../guide/guide_session.dart';
 import '../toggle_capture.dart';
 import 'ui_key_names.dart';
 import 'ui_tree.dart';
@@ -41,7 +41,7 @@ class GuideListener {
   late final ActionDispatcher dispatcher = _ActivationDispatcher(_activated);
 
   /// Null while no guide runs or the screen is none of its business.
-  GuideEventSink? get _guide => protectedNow() ? null : GuideEvents.sink;
+  TaskAudience? get _guide => protectedNow() ? null : taskObserver.followers;
 
   /// Starts hearing what a screen reader does.
   void attach() =>
@@ -115,11 +115,8 @@ class GuideListener {
     if (isRecorderControlKey(key)) return;
     _fieldLeftFor(control);
     final guide = _guide;
-    void tell() {
-      if (guide != null && identical(GuideEvents.sink, guide)) {
-        guide.action(RecorderActions.uiTap, target: nameOfUiKey(key));
-      }
-    }
+    void tell() =>
+        guide?.step(RecorderActions.uiTap, target: nameOfUiKey(key));
 
     final toggle = toggleAbove(control);
     if (toggle == null) {
@@ -175,7 +172,7 @@ class GuideListener {
     final key = keyedAncestor(context, control: false)?.key;
     if (isRecorderControlKey(key)) return;
     _told = (node, text);
-    _guide?.action(RecorderActions.uiCommitField, target: nameOfUiKey(key));
+    _guide?.step(RecorderActions.uiCommitField, target: nameOfUiKey(key));
   }
 
   /// A guide that cannot hear must never stop the control from working.

@@ -3,52 +3,13 @@
 // R19: a guide calls a page by the page's own title in the reader's language,
 // never by its address.
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
-import 'package:deskilo/features/task_recorder/domain/recording_reference.dart';
+import 'package:deskilo/features/task_recorder/domain/page_catalogue.dart';
 import 'package:deskilo/features/task_recorder/presentation/guide_host/guide_step_text.dart';
 import 'package:deskilo/features/task_recorder/presentation/ui_label_words.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-/// Pages whose title is no single message of the app (it carries a name, or
-/// is made of parts). A guide says "another page" there; this list only
-/// shrinks.
-const _unnamed = {
-  '/me/spaces',
-  '/me/spaces/manage',
-  '/me/data',
-  '/me/account',
-  '/me/account/connections',
-  '/connections',
-  '/settings/public-page',
-  '/auth',
-  '/demo',
-  '/app-update',
-  '/server-update',
-  '/discover/workspace',
-  '/account-messages/thread',
-  '/me/messages/thread',
-  '/me/messages/inquiries',
-  '/me/messages/starred',
-  '/me/messages/new-group',
-  '/me/messages/new',
-  '/templates/detail',
-  '/task-recorder/guide',
-  '/task-recorder/recording',
-  '/task-workbench/storyboard',
-  '/money/settlement',
-  '/account-activity/history',
-  '/help/support-bundle',
-  '/server/new-instance/first-start',
-  '/kiosk-gate',
-  '/till/reasons',
-  '/till/receipts',
-  '/money/purchase-orders/new',
-  '/members/managed',
-  '/members/privacy',
-  '/members/plans',
-};
 
 /// The name the address of [page] would give, as guides once had it.
 String _address(String page) => page
@@ -61,7 +22,7 @@ String _address(String page) => page
     .join(' › ');
 
 void main() {
-  final pages = uiRoutes.where((p) => isGuideDestination(p) && !p.contains(':'));
+  final pages = uiRoutes.where((p) => !p.contains(':'));
   setUpAll(() async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
@@ -83,12 +44,15 @@ void main() {
     );
   });
 
-  test('R19 every other page has its own title', () {
+  test('R19 "another page" is only the page without a title', () {
     final l10n = lookupAppLocalizations(const Locale('de'));
-    final unnamed = [
-      for (final page in pages)
-        if (guideDestinationLabel(l10n, page) == l10n.guidePageUnnamed) page,
-    ];
-    expect(unnamed.toSet().difference(_unnamed), isEmpty);
+    // page_catalogue_test.dart names them.
+    for (final page in pages) {
+      expect(
+        guideDestinationLabel(l10n, page) == l10n.guidePageUnnamed,
+        pageCatalogue.titleOf(page) == null,
+        reason: page,
+      );
+    }
   });
 }

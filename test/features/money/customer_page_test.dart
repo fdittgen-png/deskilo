@@ -20,7 +20,7 @@ final _today = DateTime(2026, 11, 10);
 
 Receivable _inv(
   String id, {
-  String customer = 'kalo',
+  String customer = 'exemple',
   String currency = 'EUR',
   int open = 12000,
   ReceivableStage stage = ReceivableStage.open,
@@ -33,7 +33,7 @@ Receivable _inv(
 }) => Receivable(
   invoiceId: id,
   customerId: customer,
-  customerName: customer == 'kalo' ? 'SASU KaloA' : 'Other',
+  customerName: customer == 'exemple' ? 'SASU Exemple' : 'Other',
   number: '2026-$id',
   currency: currency,
   totalMinor: 12000,
@@ -55,7 +55,7 @@ CustomerStatement _statementOf(
 ) {
   final lines = {
     for (final c in customerStatementOfPage(
-      customerId: 'kalo',
+      customerId: 'exemple',
       asOf: _today,
       receivables: all,
       unassigned: const [],
@@ -64,7 +64,7 @@ CustomerStatement _statementOf(
       c.currency: c.lines,
   };
   return CustomerStatement(
-    memberId: 'kalo',
+    memberId: 'exemple',
     asOf: _today,
     currencies: statementCurrencies(
       lines: lines,
@@ -95,7 +95,7 @@ Future<void> _pump(
   await pumpApp(
     tester,
     CustomerPage(
-      customerId: 'kalo',
+      customerId: 'exemple',
       receivables: all,
       today: _today,
       mode: mode,
@@ -130,7 +130,7 @@ void main() {
     tester,
   ) async {
     await _pump(tester, invoices);
-    expect(find.text('SASU KaloA'), findsOneWidget);
+    expect(find.text('SASU Exemple'), findsOneWidget);
     expect(_key('customer-page-owed-EUR'), findsOneWidget);
     expect(_key('customer-page-owed-CHF'), findsOneWidget);
     expect(find.textContaining('€120.00'), findsWidgets);
@@ -179,7 +179,7 @@ void main() {
     Future<void> show({required bool credited}) => _pump(
       tester,
       invoices,
-      statement: CustomerStatement(memberId: 'kalo', asOf: _today, currencies: [owed(credited: credited)]),
+      statement: CustomerStatement(memberId: 'exemple', asOf: _today, currencies: [owed(credited: credited)]),
     );
     final late = find.descendant(of: _key('customer-page-owed'), matching: find.textContaining('1 invoice'));
     await show(credited: false);
@@ -243,7 +243,7 @@ void main() {
       'what is left of it (#3671)', (tester) async {
     final entry = LedgerEntry(
       id: 'p1',
-      memberId: 'kalo',
+      memberId: 'exemple',
       kind: LedgerKind.credit,
       category: LedgerCategory.payment,
       amountCents: 12000,
@@ -269,7 +269,7 @@ void main() {
       'and is not offered: the customer is reminded', (tester) async {
     final entry = LedgerEntry(
       id: 'kept',
-      memberId: 'kalo',
+      memberId: 'exemple',
       kind: LedgerKind.credit,
       category: LedgerCategory.adjustment,
       amountCents: 5000,

@@ -486,3 +486,28 @@ void seedDemoSubstituteRequest(FakeEventRepository events, DateTime now) {
     ),
   );
 }
+
+/// Adds Chiara's request for a morning off, in a week from [now], to the Demo's [events]. It waits for whoever decides, and
+/// says when she will be away and not why.
+void seedDemoAbsenceRequest(FakeEventRepository events, DateTime now) {
+  final day = demoDateOf(now);
+  final from = demoAt(day.year, day.month, day.day + 7), to = demoAt(day.year, day.month, day.day + 7, 13);
+  events.events.add(
+    WorkspaceEvent(
+      id: 'demo-absence',
+      workspaceId: 'ws-1',
+      type: EventType.memberAbsence,
+      action: EventAction.submitted,
+      actorMemberId: 'member-3',
+      subjectMemberId: 'member-3',
+      payload: {
+        'absence_id': 'demo-absence-chiara',
+        'starts_at': from.toUtc().toIso8601String(),
+        'ends_at': to.toUtc().toIso8601String(),
+        'extends': false,
+      },
+      status: EventStatus.pending,
+      createdAt: now.subtract(const Duration(hours: 3)),
+    ),
+  );
+}

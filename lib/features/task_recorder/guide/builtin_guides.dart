@@ -12,7 +12,7 @@ import 'package:deskilo_task_recording/task_guide.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../domain/action_registry.dart';
-import 'guide_compiler.dart';
+import 'app_guides.dart';
 
 /// The built-in guides, by id.
 enum BuiltinGuide { bookAPlace }
