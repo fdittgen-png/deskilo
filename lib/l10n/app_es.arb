@@ -11035,8 +11035,8 @@
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
-  "featureProjectScheduleDesc": "Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.",
-  "featureProjectScheduleTitle": "Project schedule",
+  "featureProjectScheduleDesc": "Planifique las tareas de un proyecto y qué depende de qué. El diagrama muestra los hitos, el final y el camino que lo determina.",
+  "featureProjectScheduleTitle": "Planificación de proyectos",
   "featurePromotionsDesc": "Un artículo puede llevar un precio promocional con una fecha de inicio y de fin. Mientras la fecha del negocio esté entre ambas, la caja, una línea de presupuesto o de factura y la etiqueta de precio toman el precio promocional; un tique o una factura conserva el precio cobrado.",
   "@featurePromotionsDesc": {
     "description": "#4681 promotional prices: featurePromotionsDesc"
@@ -21568,6 +21568,22 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Perfiles",
+  "projectScheduleChangeTask": "Modificar tarea",
+  "projectScheduleDaysProblem": "Introduzca un número entero de 0 a 2000.",
+  "projectScheduleDoneProblem": "Indique ambos días, el final no antes del comienzo.",
+  "projectScheduleFieldAfter": "Empieza después de",
+  "projectScheduleFieldDays": "Días laborables",
+  "projectScheduleFieldDaysHelp": "0 la convierte en un hito.",
+  "projectScheduleFieldDoneFrom": "Empezó realmente el",
+  "projectScheduleFieldDoneTo": "Terminó realmente el",
+  "projectScheduleFieldNotBefore": "No antes del",
+  "projectScheduleFieldPhase": "Fase",
+  "projectScheduleFieldPromised": "Prometido para el",
+  "projectScheduleFieldTitle": "Qué hay que hacer",
+  "projectScheduleNewTask": "Nueva tarea",
+  "projectScheduleNone": "Todavía no hay tareas. Con las primeras verá cuándo puede terminar el proyecto.",
+  "projectScheduleRemove": "Quitar tarea",
+  "projectScheduleTitle": "Planificación",
   "projectsAddKind": "+ {kind}",
   "projectsAmount": "Use un importe positivo con dos decimales como máximo",
   "projectsCategoryNotListed": "{category} · no es una categoría",

@@ -149,6 +149,9 @@ Future<void> pumpProjects(
           GoRoute(
             path: ':id',
             pageBuilder: (context, state) => recordPage(context, state, (id) => ProjectRecordScreen(projectId: id)),
+            routes: [
+              GoRoute(path: 'schedule', builder: (_, s) => Text('schedule-${s.pathParameters['id']}')),
+            ],
           ),
         ],
       ),

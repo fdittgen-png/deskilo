@@ -169,6 +169,7 @@ import '../../helpers/demo_outbox_journeys.dart';
 import '../../helpers/demo_pass_einvoice_journeys.dart';
 import '../../helpers/demo_payment_journeys.dart';
 import '../../helpers/demo_plan_booking_journeys.dart';
+import '../../helpers/demo_project_schedule_journey.dart';
 import '../../helpers/demo_receipt_printer_journey.dart';
 import '../../helpers/demo_settings_shell_journeys.dart';
 import '../../helpers/demo_standalone_journey.dart';
@@ -2526,6 +2527,14 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'request never issues twice, and its customer declares it paid in one '
     'declaration apart from the monthly ones',
     (_) => standaloneInvoiceJourney(),
+  ),
+  // The plan of a project: nothing calculated is kept, so what waits for what decides the end each time it is read.
+  WorkspaceFeature.projectSchedule: _action(
+    _owner,
+    'Ada plans a new meeting room: painted, carpeted, opened, the lamps beside the carpet. The plan says the day it opens '
+    'and that the lamps have three days to spare; two more days of carpet open it two working days later, and taken back '
+    'it opens as before',
+    (_) => projectScheduleJourney(),
   ),
   // #4561 — goods leave on a delivery of their own: the mugs invoice keeps eight to deliver after its first delivery.
   WorkspaceFeature.goodsDelivery: _action(

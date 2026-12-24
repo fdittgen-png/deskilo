@@ -20211,10 +20211,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureProjectScheduleDesc =>
-      'Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.';
+      'Planifiez les tâches d\'un projet et ce qui dépend de quoi. Le diagramme montre les jalons, la fin et le chemin qui la détermine.';
 
   @override
-  String get featureProjectScheduleTitle => 'Project schedule';
+  String get featureProjectScheduleTitle => 'Planning de projet';
 
   @override
   String get featurePromotionsDesc =>
@@ -39889,6 +39889,57 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get profilesTitle => 'Profils';
+
+  @override
+  String get projectScheduleChangeTask => 'Modifier la tâche';
+
+  @override
+  String get projectScheduleDaysProblem =>
+      'Saisissez un nombre entier de 0 à 2000.';
+
+  @override
+  String get projectScheduleDoneProblem =>
+      'Indiquez les deux jours, la fin n\'étant pas avant le début.';
+
+  @override
+  String get projectScheduleFieldAfter => 'Commence après';
+
+  @override
+  String get projectScheduleFieldDays => 'Jours ouvrés';
+
+  @override
+  String get projectScheduleFieldDaysHelp => '0 en fait un jalon.';
+
+  @override
+  String get projectScheduleFieldDoneFrom => 'Réellement commencé le';
+
+  @override
+  String get projectScheduleFieldDoneTo => 'Réellement terminé le';
+
+  @override
+  String get projectScheduleFieldNotBefore => 'Pas avant';
+
+  @override
+  String get projectScheduleFieldPhase => 'Phase';
+
+  @override
+  String get projectScheduleFieldPromised => 'Promis pour le';
+
+  @override
+  String get projectScheduleFieldTitle => 'Ce qu\'il y a à faire';
+
+  @override
+  String get projectScheduleNewTask => 'Nouvelle tâche';
+
+  @override
+  String get projectScheduleNone =>
+      'Aucune tâche pour l\'instant. Dès les premières, vous voyez quand le projet peut se terminer.';
+
+  @override
+  String get projectScheduleRemove => 'Retirer la tâche';
+
+  @override
+  String get projectScheduleTitle => 'Planning';
 
   @override
   String projectsAddKind(String kind) {

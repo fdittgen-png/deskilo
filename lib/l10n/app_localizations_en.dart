@@ -39449,6 +39449,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilesTitle => 'Profiles';
 
   @override
+  String get projectScheduleChangeTask => 'Change task';
+
+  @override
+  String get projectScheduleDaysProblem =>
+      'Enter a whole number from 0 to 2000.';
+
+  @override
+  String get projectScheduleDoneProblem =>
+      'Give both days, the end not before the beginning.';
+
+  @override
+  String get projectScheduleFieldAfter => 'Starts after';
+
+  @override
+  String get projectScheduleFieldDays => 'Working days';
+
+  @override
+  String get projectScheduleFieldDaysHelp => '0 makes it a milestone.';
+
+  @override
+  String get projectScheduleFieldDoneFrom => 'Really began on';
+
+  @override
+  String get projectScheduleFieldDoneTo => 'Really ended on';
+
+  @override
+  String get projectScheduleFieldNotBefore => 'Not before';
+
+  @override
+  String get projectScheduleFieldPhase => 'Phase';
+
+  @override
+  String get projectScheduleFieldPromised => 'Promised for';
+
+  @override
+  String get projectScheduleFieldTitle => 'What is to be done';
+
+  @override
+  String get projectScheduleNewTask => 'New task';
+
+  @override
+  String get projectScheduleNone =>
+      'No task yet. With the first ones you see when the project can end.';
+
+  @override
+  String get projectScheduleRemove => 'Remove task';
+
+  @override
+  String get projectScheduleTitle => 'Schedule';
+
+  @override
   String projectsAddKind(String kind) {
     return '+ $kind';
   }
