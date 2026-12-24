@@ -24,6 +24,8 @@
   "moneyExpensePending": "Ausgabe eingereicht — wartet auf Freigabe.",
   "expenseCategoryCoffee": "Kaffee & Küche",
   "expenseCategorySupplies": "Verbrauchsmaterial",
+  "expenseCategoryRent": "Miete",
+  "expenseCategorySubscriptions": "Abonnements",
   "expenseCategoryEquipment": "Ausstattung",
   "expenseCategoryOther": "Sonstiges",
   "plansEditorTitle": "Tarife",

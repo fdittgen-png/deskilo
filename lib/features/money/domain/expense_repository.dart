@@ -3,7 +3,15 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'business_contract.dart';
 import 'expense_schedule.dart';
 
-export 'business_contract.dart' show BusinessContractDraft, businessContractProblem, repeatsLiveContract;
+export 'business_contract.dart'
+    show
+        BusinessContractChanged,
+        BusinessContractDraft,
+        BusinessContractEnded,
+        businessContractProblem,
+        contractEndReasonMax,
+        repeatsLiveContract;
+export 'schedule_cadence.dart' show scheduleDueOn, scheduleIndexOn;
 
 /// #2591 C4 — the narrow adapter the expense and schedule commands use
 /// until the purchase repository (#2573) takes their source bridge:
@@ -53,7 +61,27 @@ abstract interface class ExpenseRepository {
     required String requestId,
   });
 
-  /// Ends a schedule (the member's own, or with approveExpenses).
+  /// Gives a contract the business pays another price from the first period on or after [effectiveFrom]
+  /// (`change_business_contract_v1`). Replayed by [requestId]. Refused DKX13 with its field in the detail, DKX14.
+  Future<BusinessContractChanged> changeBusinessContract(
+    String workspaceId, {
+    required String scheduleId,
+    required int amountCents,
+    required DateTime effectiveFrom,
+    required String requestId,
+  });
+
+  /// Ends a contract the business pays on [endsOn] (`end_business_contract_v1`): matched periods stay. Replayed by
+  /// [requestId]. Refused DKX13 with its field in the detail.
+  Future<BusinessContractEnded> endBusinessContract(
+    String workspaceId, {
+    required String scheduleId,
+    required DateTime endsOn,
+    required String reason,
+    required String requestId,
+  });
+
+  /// Ends a person's schedule (the member's own, or with approveExpenses); a contract is refused.
   Future<void> cancelExpenseSchedule(String scheduleId);
 
   /// #2357 — the VAT every occurrence of a schedule carries ({percent,

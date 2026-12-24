@@ -88,6 +88,7 @@ begin
   values (v_id, p_workspace_id, v_me, v_supplier, v_title, left(btrim(coalesce(p_contract ->> 'description', '')), 500),
           v_amount::int, v_starts, v_ends, v_unit, v_every, v_count, 'active', v_starts,
           'workspace_contract', v_id);
+  perform public.expense_schedule_run(v_id, public.workspace_today(p_workspace_id));
   return public.purchase_request_end(p_workspace_id, p_request_id, 'business_contract_save', v_digest,
     jsonb_build_object('id', v_id, 'contract_id', v_id));
 end;
