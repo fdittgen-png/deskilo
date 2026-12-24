@@ -73515,6 +73515,120 @@ abstract class AppLocalizations {
   /// **'{amount} incl. VAT'**
   String salesAtOnceWithVat(String amount);
 
+  /// Goods that already left, how many at what cost of one, and the product; everything arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered: {quantity} at {each} = {total}'**
+  String salesContributionDelivered(String quantity, String each, String total);
+
+  /// In place of the estimate: how many lines lack a cost or a price
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Not complete: {count} line lacks a cost or a price.} other{Not complete: {count} lines lack a cost or a price.}}'**
+  String salesContributionGaps(int count);
+
+  /// Under the name of a line: the part whose cost is in another currency; quantity arrives formatted, with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity}: cost in another currency'**
+  String salesContributionLineCurrencyFor(String quantity);
+
+  /// Under the name of a line without a recorded cost
+  ///
+  /// In en, this message translates to:
+  /// **'No cost recorded'**
+  String get salesContributionLineNoCost;
+
+  /// Under the name of a line: the part without a recorded cost; quantity arrives formatted, with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity}: no cost recorded'**
+  String salesContributionLineNoCostFor(String quantity);
+
+  /// Under the name of a line of a draft that is not finished
+  ///
+  /// In en, this message translates to:
+  /// **'Not finished yet'**
+  String get salesContributionLineOpen;
+
+  /// Under the name of a line whose unit cannot be converted
+  ///
+  /// In en, this message translates to:
+  /// **'A unit cannot be converted'**
+  String get salesContributionLineUnit;
+
+  /// In place of the estimate: goods without a recorded cost; quantity arrives formatted, with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete: no cost is recorded for {quantity} of {item}.'**
+  String salesContributionMissing(String item, String quantity);
+
+  /// In place of the estimate: a line without a recorded cost, such as a service
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete: no cost is recorded for {item}.'**
+  String salesContributionMissingItem(String item);
+
+  /// The net sale the estimate starts from; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Net sale {amount}'**
+  String salesContributionNet(String amount);
+
+  /// Small text under the title
+  ///
+  /// In en, this message translates to:
+  /// **'Without freight, labour and tax. Only people who may see costs read this.'**
+  String get salesContributionNote;
+
+  /// Goods whose origin the app does not know yet, how many at what cost of one, and the product; everything arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} at {each} = {total}'**
+  String salesContributionOther(String quantity, String each, String total);
+
+  /// In place of the estimate: goods whose cost is in another currency; quantity arrives formatted, with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete: the cost of {quantity} of {item} is in another currency.'**
+  String salesContributionOtherCurrency(String item, String quantity);
+
+  /// Goods taken from the stock, how many at what cost of one, and the product; everything arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'On hand: {quantity} at {each} = {total}'**
+  String salesContributionStock(String quantity, String each, String total);
+
+  /// The estimate; both arrive formatted, percent with its sign
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}, {percent} of the net sale'**
+  String salesContributionSum(String amount, String percent);
+
+  /// Goods still to buy from the supplier, how many at what cost of one, and the product; everything arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'To buy: {quantity} at {each} = {total}'**
+  String salesContributionSupplier(String quantity, String each, String total);
+
+  /// Title of the closed line on a quote and an order that says what it is estimated to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated contribution'**
+  String get salesContributionTitle;
+
+  /// In place of the estimate: a line of a draft that lacks its quantity, price, unit or item
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete: the line {item} is not finished yet.'**
+  String salesContributionUnfinished(String item);
+
+  /// In place of the estimate: a unit that cannot be converted
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete: a unit of {item} cannot be converted.'**
+  String salesContributionUnread(String item);
+
   /// button: opens the editor on the draft of an amended quote or order
   ///
   /// In en, this message translates to:

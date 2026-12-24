@@ -47532,6 +47532,102 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String salesContributionDelivered(
+    String quantity,
+    String each,
+    String total,
+  ) {
+    return 'Delivered: $quantity at $each = $total';
+  }
+
+  @override
+  String salesContributionGaps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Not complete: $count lines lack a cost or a price.',
+      one: 'Not complete: $count line lacks a cost or a price.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String salesContributionLineCurrencyFor(String quantity) {
+    return '$quantity: cost in another currency';
+  }
+
+  @override
+  String get salesContributionLineNoCost => 'No cost recorded';
+
+  @override
+  String salesContributionLineNoCostFor(String quantity) {
+    return '$quantity: no cost recorded';
+  }
+
+  @override
+  String get salesContributionLineOpen => 'Not finished yet';
+
+  @override
+  String get salesContributionLineUnit => 'A unit cannot be converted';
+
+  @override
+  String salesContributionMissing(String item, String quantity) {
+    return 'Not complete: no cost is recorded for $quantity of $item.';
+  }
+
+  @override
+  String salesContributionMissingItem(String item) {
+    return 'Not complete: no cost is recorded for $item.';
+  }
+
+  @override
+  String salesContributionNet(String amount) {
+    return 'Net sale $amount';
+  }
+
+  @override
+  String get salesContributionNote =>
+      'Without freight, labour and tax. Only people who may see costs read this.';
+
+  @override
+  String salesContributionOther(String quantity, String each, String total) {
+    return '$quantity at $each = $total';
+  }
+
+  @override
+  String salesContributionOtherCurrency(String item, String quantity) {
+    return 'Not complete: the cost of $quantity of $item is in another currency.';
+  }
+
+  @override
+  String salesContributionStock(String quantity, String each, String total) {
+    return 'On hand: $quantity at $each = $total';
+  }
+
+  @override
+  String salesContributionSum(String amount, String percent) {
+    return '$amount, $percent of the net sale';
+  }
+
+  @override
+  String salesContributionSupplier(String quantity, String each, String total) {
+    return 'To buy: $quantity at $each = $total';
+  }
+
+  @override
+  String get salesContributionTitle => 'Estimated contribution';
+
+  @override
+  String salesContributionUnfinished(String item) {
+    return 'Not complete: the line $item is not finished yet.';
+  }
+
+  @override
+  String salesContributionUnread(String item) {
+    return 'Not complete: a unit of $item cannot be converted.';
+  }
+
+  @override
   String get salesGoOnEditing => 'Go on editing';
 
   @override

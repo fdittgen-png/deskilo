@@ -6790,6 +6790,9 @@ routine public.room_rental_json(r room_rentals) -> jsonb | function | definer | 
 routine public.room_rentals_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:94f61bb6ec11
 routine public.room_use_units(p_unit text, p_start timestamp with time zone, p_end timestamp with time zone, p_tz text, p_bound integer, p_gran text, p_half_minutes numeric) -> integer | function | invoker | stable | exec:authenticated,service_role | body:8b71a4076198
 routine public.room_visible(p_office uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:561c070caad2
+routine public.sales_contribution_draft_net(p_workspace_id uuid, p_line jsonb, p_currency text, p_on date) -> bigint | function | definer | stable | exec:service_role | body:0ff6f2420ba0
+routine public.sales_contribution_left(p_workspace_id uuid, p_quote_id uuid, p_order_id uuid) -> TABLE(line_id text, quantity numeric, known numeric, cost numeric) | function | definer | stable | exec:service_role | body:d91fa48920ee
+routine public.sales_contribution_v1(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b9fab071a901
 routine public.sales_policies_clean(p_policies jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:4af84213c0cd
 routine public.sales_policies_json(p_workspace_id uuid, p_scope text, p_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:4ac5bf5dc2a9
 routine public.sales_policies_v1(p_workspace_id uuid, p_scope text, p_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e97ca5a07898

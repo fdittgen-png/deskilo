@@ -1,0 +1,22 @@
+{
+  "@@locale": "de",
+  "salesContributionTitle": "Geschätzter Deckungsbeitrag",
+  "salesContributionNote": "Ohne Fracht, Arbeit und Steuer. Nur wer Kosten sehen darf, liest das.",
+  "salesContributionSum": "{amount}, {percent} vom Nettoverkauf",
+  "salesContributionNet": "Nettoverkauf {amount}",
+  "salesContributionDelivered": "Geliefert: {quantity} zu je {each} = {total}",
+  "salesContributionStock": "Auf Lager: {quantity} zu je {each} = {total}",
+  "salesContributionSupplier": "Einzukaufen: {quantity} zu je {each} = {total}",
+  "salesContributionOther": "{quantity} zu je {each} = {total}",
+  "salesContributionMissing": "Nicht vollständig: Für {quantity} von {item} sind keine Kosten erfasst.",
+  "salesContributionMissingItem": "Nicht vollständig: Für {item} sind keine Kosten erfasst.",
+  "salesContributionOtherCurrency": "Nicht vollständig: Die Kosten für {quantity} von {item} sind in einer anderen Währung.",
+  "salesContributionUnread": "Nicht vollständig: Eine Einheit von {item} lässt sich nicht umrechnen.",
+  "salesContributionUnfinished": "Nicht vollständig: Die Zeile {item} ist noch nicht fertig.",
+  "salesContributionGaps": "{count, plural, one{Nicht vollständig: In {count} Zeile fehlen Kosten oder ein Preis.} other{Nicht vollständig: In {count} Zeilen fehlen Kosten oder ein Preis.}}",
+  "salesContributionLineNoCost": "Keine Kosten erfasst",
+  "salesContributionLineNoCostFor": "{quantity}: keine Kosten erfasst",
+  "salesContributionLineCurrencyFor": "{quantity}: Kosten in einer anderen Währung",
+  "salesContributionLineUnit": "Eine Einheit lässt sich nicht umrechnen",
+  "salesContributionLineOpen": "Noch nicht fertig"
+}

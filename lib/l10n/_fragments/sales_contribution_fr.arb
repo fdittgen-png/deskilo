@@ -1,0 +1,22 @@
+{
+  "@@locale": "fr",
+  "salesContributionTitle": "Marge estimée",
+  "salesContributionNote": "Sans transport, main-d’œuvre ni taxes. Seules les personnes qui peuvent voir les coûts lisent ceci.",
+  "salesContributionSum": "{amount}, {percent} de la vente nette",
+  "salesContributionNet": "Vente nette {amount}",
+  "salesContributionDelivered": "Livré : {quantity} à {each} = {total}",
+  "salesContributionStock": "En stock : {quantity} à {each} = {total}",
+  "salesContributionSupplier": "À acheter : {quantity} à {each} = {total}",
+  "salesContributionOther": "{quantity} à {each} = {total}",
+  "salesContributionMissing": "Incomplet : aucun coût n’est enregistré pour {quantity} de {item}.",
+  "salesContributionMissingItem": "Incomplet : aucun coût n’est enregistré pour {item}.",
+  "salesContributionOtherCurrency": "Incomplet : le coût de {quantity} de {item} est dans une autre devise.",
+  "salesContributionUnread": "Incomplet : une unité de {item} ne peut pas être convertie.",
+  "salesContributionUnfinished": "Incomplet : la ligne {item} n’est pas encore terminée.",
+  "salesContributionGaps": "{count, plural, one{Incomplet : il manque un coût ou un prix à {count} ligne.} other{Incomplet : il manque un coût ou un prix à {count} lignes.}}",
+  "salesContributionLineNoCost": "Aucun coût enregistré",
+  "salesContributionLineNoCostFor": "{quantity} : aucun coût enregistré",
+  "salesContributionLineCurrencyFor": "{quantity} : coût dans une autre devise",
+  "salesContributionLineUnit": "Une unité ne peut pas être convertie",
+  "salesContributionLineOpen": "Pas encore terminée"
+}
