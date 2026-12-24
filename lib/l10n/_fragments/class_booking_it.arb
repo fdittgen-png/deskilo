@@ -1,0 +1,12 @@
+{
+  "@@locale": "it",
+  "classMoved": "Spostata a {when}.",
+  "classOtherDates": "Altre date",
+  "classMoveStart": "Cambia data",
+  "classMoveHere": "Scegli questa",
+  "classMoveWhich": "Quale data invece?",
+  "classMoveKeep": "Mantieni questa data",
+  "classMoveNone": "Nessun’altra data di questa lezione ha posti liberi. Le nuove date compaiono qui appena vengono programmate.",
+  "refusalSessionOtherClass": "Un posto può passare solo a un’altra data della stessa lezione. Per un’altra lezione, annulli questa prenotazione e prenoti quella.",
+  "refusalSessionPlaceInvoiced": "Questo posto ha una fattura propria, quindi solo l’attività può spostarlo. Lo chieda a loro."
+}

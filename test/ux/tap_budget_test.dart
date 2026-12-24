@@ -289,7 +289,7 @@ void main() {
       final taps = Taps();
 
       await taps.on(tester, find.byKey(const ValueKey('me-discover-classes')));
-      await taps.inList(tester, find.byKey(ValueKey('class-book-$demoFreeClass')));
+      await taps.inList(tester, find.byKey(ValueKey('session-book-$demoFreeClass')));
 
       expect(find.byKey(const ValueKey('class-booked')), findsOneWidget, reason: 'the booking was made and said');
       expect(taps.count, lessThanOrEqualTo(classBookingBudget),
@@ -303,12 +303,12 @@ void main() {
 
       await taps.on(tester, find.byKey(const ValueKey('me-discover-classes')));
       // Bruno holds a place in the Demo's second yoga class
-      await taps.inList(tester, find.byKey(ValueKey('class-cancel-$demoBookedClass')));
+      await taps.inList(tester, find.byKey(ValueKey('session-cancel-$demoBookedClass')));
       expect(find.byKey(const ValueKey('class-cancel-what')), findsOneWidget, reason: 'what is cancelled is said first');
       await taps.on(tester, find.byKey(const ValueKey('class-cancel-confirm')));
 
-      await showInClasses(tester, find.byKey(ValueKey('class-book-$demoBookedClass')), up: true);
-      expect(find.byKey(ValueKey('class-book-$demoBookedClass')), findsOneWidget, reason: 'the place was given back');
+      await showInClasses(tester, find.byKey(ValueKey('session-book-$demoBookedClass')), up: true);
+      expect(find.byKey(ValueKey('session-book-$demoBookedClass')), findsOneWidget, reason: 'the place was given back');
       expect(taps.count, lessThanOrEqualTo(classCancelBudget),
           reason: 'cancelling a class from Me took ${taps.count} taps at ${size.width.toInt()}, budget $classCancelBudget '
               '(#3634): Classes, Cancel, confirm.');
@@ -331,7 +331,7 @@ void main() {
     final taps = Taps();
 
     await taps.on(tester, find.byKey(const ValueKey('me-discover-classes')));
-    await taps.on(tester, find.byKey(const ValueKey('class-book-paid')));
+    await taps.on(tester, find.byKey(const ValueKey('session-book-paid')));
 
     expect(directory.booked, isFalse);
     expect(find.byKey(const ValueKey('class-booked')), findsNothing);

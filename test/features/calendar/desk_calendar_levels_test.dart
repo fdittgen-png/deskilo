@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4847 — the desk calendar groups its places by level id: a booked office
+// #4847 — the places' calendar groups its places by level id: a booked office
 // stands with the seats of its level (it used to come after every level and
-// open a second group of the same name), a place on no known level is drawn
-// last under its own heading, and two levels of one name are told apart the
-// same way Reserve's level menu tells them apart.
+// open a second group of the same name), a place on no known level comes
+// last, and two levels of one name are told apart the same way Reserve's
+// level menu tells them apart.
 import 'package:deskilo/app/desk_calendar/desk_calendar.dart';
-import 'package:deskilo/app/desk_calendar/desk_grid_rows.dart';
 import 'package:deskilo/features/plan/domain/floor_plan.dart';
 import 'package:deskilo/features/plan/domain/level.dart';
 import 'package:deskilo/features/plan/domain/seat.dart';
@@ -45,10 +44,13 @@ Reservation _office(String id, String office) => Reservation(
 Level _level(String id, String name, int order) =>
     Level(id: id, workspaceId: 'ws', name: name, sortOrder: order);
 
-/// What the grid's place column says, top to bottom.
-List<String> _column(List<DeskGridEntry> entries) => [
-  for (final e in entries)
-    if (e.header != null) '# ${e.header}' else e.place!.name,
+/// The places top to bottom, under the level each group of them begins with.
+List<String> _column(List<DeskPlace> rows, Map<String, String> levels) => [
+  for (final (i, place) in rows.indexed) ...[
+    if (i == 0 || rows[i - 1].levelId != place.levelId && levels[rows[i - 1].levelId] != levels[place.levelId])
+      '# ${levels[place.levelId] ?? 'Without a level'}',
+    place.name,
+  ],
 ];
 
 void main() {
@@ -71,8 +73,7 @@ void main() {
       names: const {'room-studio': 'Studio', 'office-meeting': 'Meeting room'},
       levelOf: const {'room-studio': 'annex', 'office-meeting': 'first'},
     );
-    final entries = deskGridEntries(rows, levelLabels(levels), noLevel: 'Without a level');
-    expect(_column(entries), [
+    expect(_column(rows, levelLabels(levels)), [
       '# Ground floor',
       'A1',
       '# First floor',
@@ -92,8 +93,7 @@ void main() {
       names: const {'office-lost': 'Lost room', 'office-gone': 'Gone room'},
       levelOf: const {'office-gone': 'a-level-deleted'},
     );
-    final entries = deskGridEntries(rows, levelLabels(levels), noLevel: 'Without a level');
-    expect(_column(entries).skip(5), ['# Without a level', 'Lost room', 'Gone room']);
+    expect(_column(rows, levelLabels(levels)).skip(5), ['# Without a level', 'Lost room', 'Gone room']);
   });
 
   test('two levels of one name are told apart, the same on every surface', () {
@@ -115,7 +115,7 @@ void main() {
       levelOf: const {},
     );
     expect(
-      _column(deskGridEntries(rows, levelLabels(twins), noLevel: '')),
+      _column(rows, levelLabels(twins)),
       ['# First floor (1)', 'S1', '# First floor (2)', 'G1'],
     );
   });

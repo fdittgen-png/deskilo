@@ -11776,6 +11776,24 @@ abstract class AppLocalizations {
   /// **'Unnamed person'**
   String get blockedUnnamed;
 
+  /// calendar: said after an entry was made; where is its place and time
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {where}'**
+  String boardAdded(String where);
+
+  /// calendar: beside what lasts whole days
+  ///
+  /// In en, this message translates to:
+  /// **'All day'**
+  String get boardAllDay;
+
+  /// calendar: an entry that was called off
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get boardCancelled;
+
   /// #4517 a cashier authorizes a till board
   ///
   /// In en, this message translates to:
@@ -11877,6 +11895,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Till boards'**
   String get boardCashierTitle;
+
+  /// calendar: why a task cannot follow another one
+  ///
+  /// In en, this message translates to:
+  /// **'They would wait for each other'**
+  String get boardCircle;
+
+  /// calendar: why an entry cannot be moved there
+  ///
+  /// In en, this message translates to:
+  /// **'Closed at this time'**
+  String get boardClosed;
+
+  /// calendar: form of the calendar: one line for each entry
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get boardFormList;
+
+  /// calendar: form of the calendar: one row for each place
+  ///
+  /// In en, this message translates to:
+  /// **'By place'**
+  String get boardFormResources;
+
+  /// calendar: form of the calendar: time running down
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get boardFormTimes;
 
   /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
   ///
@@ -12154,6 +12202,180 @@ abstract class AppLocalizations {
   /// **'What was written did not read back, so the board was not restarted on it. Try again.'**
   String get boardInstallVerifyFailed;
 
+  /// calendar: how many entries a day holds, read out
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 entry} other{{count} entries}}'**
+  String boardItems(int count);
+
+  /// calendar: menu of an entry, its end moves by one step
+  ///
+  /// In en, this message translates to:
+  /// **'Make longer'**
+  String get boardMakeLonger;
+
+  /// calendar: menu of an entry, its end moves by one step
+  ///
+  /// In en, this message translates to:
+  /// **'Make shorter'**
+  String get boardMakeShorter;
+
+  /// calendar: menu of an entry, moves it by one step
+  ///
+  /// In en, this message translates to:
+  /// **'Move earlier'**
+  String get boardMoveEarlier;
+
+  /// calendar: menu of an entry, moves it by one step
+  ///
+  /// In en, this message translates to:
+  /// **'Move later'**
+  String get boardMoveLater;
+
+  /// calendar: shown where the chosen days hold no entry, a button to the next day that has one; day names that date
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {day}'**
+  String boardNextOn(String day);
+
+  /// calendar: why an entry cannot be moved there
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot change this'**
+  String get boardNotAllowed;
+
+  /// calendar: a change that was refused without a reason
+  ///
+  /// In en, this message translates to:
+  /// **'Not possible'**
+  String get boardNotPossible;
+
+  /// calendar: said after an entry was moved; where is its new place and time
+  ///
+  /// In en, this message translates to:
+  /// **'Now {where}'**
+  String boardNow(String where);
+
+  /// calendar: why an entry cannot be moved there
+  ///
+  /// In en, this message translates to:
+  /// **'This time is over'**
+  String get boardPast;
+
+  /// calendar: how the end of the project compares with its deadline
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day after the deadline} other{{days} days after the deadline}}'**
+  String boardPlanAfterDeadline(int days);
+
+  /// calendar: how the end of the project compares with its deadline
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day before the deadline} other{{days} days before the deadline}}'**
+  String boardPlanBeforeDeadline(int days);
+
+  /// calendar: form of the project plan: bars
+  ///
+  /// In en, this message translates to:
+  /// **'Chart'**
+  String get boardPlanChart;
+
+  /// calendar: tasks linked in a circle, so no date can be worked out
+  ///
+  /// In en, this message translates to:
+  /// **'These wait for one another: {titles}'**
+  String boardPlanCircle(String titles);
+
+  /// calendar: legend: a task that moves the end of the project when it is late
+  ///
+  /// In en, this message translates to:
+  /// **'Decides the end date'**
+  String get boardPlanCritical;
+
+  /// calendar: legend: the day the project must be finished
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline'**
+  String get boardPlanDeadline;
+
+  /// calendar: legend: a finished task
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get boardPlanDone;
+
+  /// calendar: how far a change moves the end of the project
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day earlier} other{{days} days earlier}}'**
+  String boardPlanEarlier(int days);
+
+  /// calendar: headline of the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {day}'**
+  String boardPlanEnds(String day);
+
+  /// calendar: how far a change moves the end of the project
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day later} other{{days} days later}}'**
+  String boardPlanLater(int days);
+
+  /// calendar: legend: the date first promised for a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'First promised'**
+  String get boardPlanPromised;
+
+  /// calendar: how late a task may be without moving the end
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day to spare} other{{days} days to spare}}'**
+  String boardPlanSlack(int days);
+
+  /// calendar: legend: how late a task may be without moving the end
+  ///
+  /// In en, this message translates to:
+  /// **'Days to spare'**
+  String get boardPlanSpare;
+
+  /// calendar: what a task waits for; titles names the tasks
+  ///
+  /// In en, this message translates to:
+  /// **'Starts after {titles}'**
+  String boardPlanStartsAfter(String titles);
+
+  /// calendar: menu of an entry, takes it off the board
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get boardRemove;
+
+  /// calendar: said after an entry was taken off
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get boardRemoved;
+
+  /// calendar: what the rows of a board stand for: one for each practitioner
+  ///
+  /// In en, this message translates to:
+  /// **'By practitioner'**
+  String get boardRowsPractitioner;
+
+  /// calendar: what the rows of a board stand for: one for each project
+  ///
+  /// In en, this message translates to:
+  /// **'By project'**
+  String get boardRowsProject;
+
+  /// calendar: what the rows of a board stand for: one for each room
+  ///
+  /// In en, this message translates to:
+  /// **'By room'**
+  String get boardRowsRoom;
+
   /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
   ///
   /// In en, this message translates to:
@@ -12369,6 +12591,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The version this board runs is not known, so an update cannot tell that the package is newer. Connect the board first, or install it.'**
   String get boardSetupVersionUnknown;
+
+  /// calendar: why an entry cannot be moved there
+  ///
+  /// In en, this message translates to:
+  /// **'Taken at this time'**
+  String get boardTaken;
+
+  /// calendar: why an entry cannot be moved there; what is the entry in the way
+  ///
+  /// In en, this message translates to:
+  /// **'Taken: {what}'**
+  String boardTakenBy(String what);
+
+  /// calendar: how much time the calendar shows
+  ///
+  /// In en, this message translates to:
+  /// **'3 days'**
+  String get boardThreeDays;
+
+  /// calendar: why an entry cannot be that short
+  ///
+  /// In en, this message translates to:
+  /// **'Too short'**
+  String get boardTooShort;
+
+  /// calendar: an entry nobody has confirmed yet
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed yet'**
+  String get boardWaiting;
 
   /// #4645 chart of accounts page
   ///
@@ -14402,18 +14654,6 @@ abstract class AppLocalizations {
   /// **'GST/HST and QST (Canada)'**
   String get caTaxTitle;
 
-  /// Shown as a text in calendar hub screen (calendar). Placeholders: {days} (int).
-  ///
-  /// In en, this message translates to:
-  /// **'{days, plural, one{Nothing planned in the next day.} other{Nothing planned in the next {days} days.}}'**
-  String calendarAgendaEmpty(int days);
-
-  /// Shown as a text in calendar hub screen (calendar). Placeholders: {days} (int).
-  ///
-  /// In en, this message translates to:
-  /// **'{days, plural, one{Next day} other{Next {days} days}}'**
-  String calendarAgendaRange(int days);
-
   /// #4017 — the name of the calendar's Alerts mark when the number of decisions waiting could not be read (no number is shown).
   ///
   /// In en, this message translates to:
@@ -14431,6 +14671,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All levels'**
   String get calendarAllLevels;
+
+  /// calendar: question before an entry is moved; title names it, where is its new place and time
+  ///
+  /// In en, this message translates to:
+  /// **'{title}: {where}. The people concerned are told.'**
+  String calendarAskMoveText(String title, String where);
+
+  /// calendar: question before an entry is moved
+  ///
+  /// In en, this message translates to:
+  /// **'Move this?'**
+  String get calendarAskMoveTitle;
 
   /// #3636 the week planner at the desk
   ///
@@ -14456,13 +14708,13 @@ abstract class AppLocalizations {
   /// **'Cancel this occurrence'**
   String get calendarCancelOccurrence;
 
-  /// Shown as a text in calendar feed (calendar), and 1 other place.
+  /// on the calendar, of a day the business is closed without a reason given
   ///
   /// In en, this message translates to:
   /// **'Closed'**
   String get calendarClosedDay;
 
-  /// Shown as a text in calendar feed (calendar). Placeholders: {reason} (String).
+  /// on the calendar, of a day the business is closed. Placeholder: {reason}, what the owner wrote.
   ///
   /// In en, this message translates to:
   /// **'Closed — {reason}'**
@@ -14473,18 +14725,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Day'**
   String get calendarDay;
-
-  /// Shown as a text in calendar hub screen (calendar), and 1 other place.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing on this day.'**
-  String get calendarDayEmpty;
-
-  /// #4055 — on a phone, the pending decisions as one row that opens the Alerts view: calendarDecisionsEntry.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{Decisions ({count})} other{Decisions ({count})}}'**
-  String calendarDecisionsEntry(int count);
 
   /// #3626 The desk calendar's filter choice that keeps everything (every level, kind, member or state)
   ///
@@ -14558,42 +14798,6 @@ abstract class AppLocalizations {
   /// **'Level'**
   String get calendarDeskFilterLevel;
 
-  /// #4075 — the desk calendar's one filter control where the four filters do not fit the line, with the number in use.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{Filters} one{Filters · {count}} other{Filters · {count}}}'**
-  String calendarDeskFiltersCount(int count);
-
-  /// #3626 Accessibility label of a free day cell of a place in the week grid: a click opens New booking. Placeholders: {place}, {day} (a date)
-  ///
-  /// In en, this message translates to:
-  /// **'{place}: free on {day}, new booking'**
-  String calendarDeskFreeDay(String place, String day);
-
-  /// #3626 Accessibility label of a free stretch of a place in the day grid: a click opens New booking. Placeholders: {place}, {from} and {to} (times)
-  ///
-  /// In en, this message translates to:
-  /// **'{place}: free from {from} to {to}, new booking'**
-  String calendarDeskFreeSlot(String place, String from, String to);
-
-  /// #3626 Accessibility label of the mark where the day grid skips an hour that does not exist (the clocks went forward). Placeholders: {from} and {to} (times)
-  ///
-  /// In en, this message translates to:
-  /// **'The clocks go forward: {from} to {to} does not exist on this day'**
-  String calendarDeskMissingHour(String from, String to);
-
-  /// #3626 Choice of the desk calendar: all bookings of the period as a table
-  ///
-  /// In en, this message translates to:
-  /// **'All bookings'**
-  String get calendarDeskModeTable;
-
-  /// #3626 A month cell's line when it cannot list every booking of the day. Placeholders: {count} (int), the bookings left out
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{{count} more} other{{count} more}}'**
-  String calendarDeskMore(int count);
-
   /// #3626 The desk calendar's button that opens New booking beside the grid
   ///
   /// In en, this message translates to:
@@ -14605,18 +14809,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Without a level'**
   String get calendarDeskNoLevel;
-
-  /// #4056 — the desk calendar's choice of range (day, week, month): calendarDeskRangeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Range'**
-  String get calendarDeskRangeLabel;
-
-  /// #3626 Accessibility label of an hour mark of the day grid that is the second time the clock shows that hour (the clocks went back). Placeholders: {time}
-  ///
-  /// In en, this message translates to:
-  /// **'{time}, second time: the clocks went back'**
-  String calendarDeskRepeatedHour(String time);
 
   /// #4056 — the desk calendar's choice of view (grid, list, agenda, alerts): calendarDeskViewLabel.
   ///
@@ -14641,6 +14833,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment due · {number}'**
   String calendarDueTitle(String number);
+
+  /// calendar: beside a booking, when its member was reminded of it
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder sent at {time}'**
+  String calendarEntryRemindedAt(String time);
 
   /// Shown as a text in calendar item row (calendar).
   ///
@@ -14714,23 +14912,11 @@ abstract class AppLocalizations {
   /// **'Alert: {label}'**
   String calendarEventTitle(String label);
 
-  /// Calendar filter for admins showing all reservations
-  ///
-  /// In en, this message translates to:
-  /// **'Everyone'**
-  String get calendarEveryoneTab;
-
   /// #4021 — the calendar's control that holds its secondary filters (the kinds) on a phone, and the title of their sheet.
   ///
   /// In en, this message translates to:
   /// **'Filters'**
   String get calendarFilters;
-
-  /// #4021 — clears the kinds chosen in the calendar's filters sheet.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear'**
-  String get calendarFiltersClear;
 
   /// Shown as a text in calendar item row (calendar).
   ///
@@ -14840,12 +15026,6 @@ abstract class AppLocalizations {
   /// **'{level}, expanded'**
   String calendarLevelExpanded(String level);
 
-  /// Tooltip of the calendar toggle switching the selected-day area to the plain reservation list (#187)
-  ///
-  /// In en, this message translates to:
-  /// **'List view'**
-  String get calendarListView;
-
   /// #718/#719 - calendar hub
   ///
   /// In en, this message translates to:
@@ -14858,29 +15038,11 @@ abstract class AppLocalizations {
   /// **'Me'**
   String get calendarMemberMe;
 
-  /// Calendar filter showing only the user's reservations
-  ///
-  /// In en, this message translates to:
-  /// **'Mine'**
-  String get calendarMineTab;
-
   /// #718/#719 - calendar hub
   ///
   /// In en, this message translates to:
   /// **'Next'**
   String get calendarNext;
-
-  /// Tooltip of the forward arrow in the month header
-  ///
-  /// In en, this message translates to:
-  /// **'Next month'**
-  String get calendarNextMonth;
-
-  /// Empty state under the month grid
-  ///
-  /// In en, this message translates to:
-  /// **'No reservations on this day.'**
-  String get calendarNoReservations;
 
   /// #718/#719 - calendar hub
   ///
@@ -14894,23 +15056,11 @@ abstract class AppLocalizations {
   /// **'Previous'**
   String get calendarPrevious;
 
-  /// Tooltip of the back arrow in the month header
-  ///
-  /// In en, this message translates to:
-  /// **'Previous month'**
-  String get calendarPreviousMonth;
-
   /// #718/#719 - calendar hub
   ///
   /// In en, this message translates to:
   /// **'Range'**
   String get calendarRange;
-
-  /// Tooltip of the per-reservation overflow button
-  ///
-  /// In en, this message translates to:
-  /// **'Reservation actions'**
-  String get calendarReservationActions;
 
   /// Shown as a text in calendar item row (calendar). Placeholders: {name} (String).
   ///
@@ -14942,23 +15092,11 @@ abstract class AppLocalizations {
   /// **'Show on plan'**
   String get calendarShowOnPlan;
 
-  /// Empty state of the day timeline in all-levels mode: no level has seats with a visible reservation that day (#221)
+  /// calendar: the tab with the reader own dates in this business
   ///
   /// In en, this message translates to:
-  /// **'No reservations on any level for this day.'**
-  String get calendarTimelineAllEmpty;
-
-  /// Empty state of the day timeline: the selected level has no seats or no visible reservations that day (#187)
-  ///
-  /// In en, this message translates to:
-  /// **'No reservations on this level for this day.'**
-  String get calendarTimelineEmpty;
-
-  /// Tooltip of the calendar toggle switching the selected-day area to the per-seat 24h timeline (#187)
-  ///
-  /// In en, this message translates to:
-  /// **'Timeline view'**
-  String get calendarTimelineView;
+  /// **'My calendar'**
+  String get calendarTabMine;
 
   /// Shown as a text in calendar feed (calendar), and 3 other places.
   ///
@@ -14987,12 +15125,6 @@ abstract class AppLocalizations {
   /// Shown as a text in calendar view bar (calendar), and 1 other place.
   ///
   /// In en, this message translates to:
-  /// **'Agenda'**
-  String get calendarViewAgenda;
-
-  /// Shown as a text in calendar view bar (calendar), and 1 other place.
-  ///
-  /// In en, this message translates to:
   /// **'Alerts'**
   String get calendarViewAlerts;
 
@@ -15002,23 +15134,11 @@ abstract class AppLocalizations {
   /// **'Week'**
   String get calendarViewWeek;
 
-  /// Shown as a text in calendar hub screen (calendar).
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing this week.'**
-  String get calendarWeekEmpty;
-
   /// #718/#719 - calendar hub
   ///
   /// In en, this message translates to:
   /// **'Who can see this'**
   String get calendarWhoCanSee;
-
-  /// Shown as a text in calendar feed (calendar).
-  ///
-  /// In en, this message translates to:
-  /// **'Yesterday'**
-  String get calendarYesterday;
 
   /// #1660 template_why_match
   ///
@@ -15644,6 +15764,18 @@ abstract class AppLocalizations {
   /// **'All Deskilo accounts'**
   String get classAudienceRegistered;
 
+  /// calendar: before a class is moved: how many people booked it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person booked it and moves along.} other{{count} people booked it and move along.}}'**
+  String classBookedMove(int count);
+
+  /// calendar: before a weekly class goes to another weekday
+  ///
+  /// In en, this message translates to:
+  /// **'Dates that are already booked stay as they are.'**
+  String get classBookedStay;
+
   /// #3634 the title of the confirmation once a class is booked.
   ///
   /// In en, this message translates to:
@@ -15806,11 +15938,53 @@ abstract class AppLocalizations {
   /// **'Total: {amount}'**
   String classBuyTotal(String amount);
 
+  /// calendar: before a class is called off: how many people booked it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person booked it and gets back what they paid.} other{{count} people booked it and get back what they paid.}}'**
+  String classCancelBooked(int count);
+
+  /// calendar: question before a class with bookings is called off
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel {service} on {day}?'**
+  String classCancelTitle(String service, String day);
+
+  /// calendar: a change of the draft: a weekly class that is taken off the timetable
+  ///
+  /// In en, this message translates to:
+  /// **'{service}, {day} {time}: no longer given'**
+  String classChangeEnded(String service, String day, String time);
+
+  /// calendar: a change of the draft: a weekly class changed from a date on
+  ///
+  /// In en, this message translates to:
+  /// **'{service}: {day} {time} from {date}'**
+  String classChangeFrom(String service, String day, String time, String date);
+
+  /// calendar: a change of the draft: a weekly class that ends
+  ///
+  /// In en, this message translates to:
+  /// **'{service}, {day} {time}: last on {date}'**
+  String classChangeUntil(String service, String day, String time, String date);
+
+  /// calendar: button in the form of one date of a class: to its roster; in brackets the places booked of all its places [not a count: booked, places]
+  ///
+  /// In en, this message translates to:
+  /// **'Roster ({booked}/{places})'**
+  String classDateRoster(int booked, int places);
+
   /// #4993 the class directory when no class is coming.
   ///
   /// In en, this message translates to:
   /// **'No upcoming classes here.'**
   String get classDirectoryEmpty;
+
+  /// calendar: button: look at the changes of the draft before they are published
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get classDraftReview;
 
   /// #3634 a class filter chip once a value is chosen: the filter's name and the chosen value.
   ///
@@ -15824,11 +15998,89 @@ abstract class AppLocalizations {
   /// **'No class matches these filters.'**
   String get classFilterNone;
 
+  /// calendar: a weekly class that has not begun, beside its name
+  ///
+  /// In en, this message translates to:
+  /// **'from {date}'**
+  String classFrom(String date);
+
+  /// calendar: button beside a date of the class: the booking goes to it
+  ///
+  /// In en, this message translates to:
+  /// **'Move here'**
+  String get classMoveHere;
+
+  /// calendar: button that ends choosing another date
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this date'**
+  String get classMoveKeep;
+
+  /// calendar: shown while choosing another date when none can be chosen
+  ///
+  /// In en, this message translates to:
+  /// **'No other date of this class has a place left. New dates appear here when they are planned.'**
+  String get classMoveNone;
+
+  /// calendar: button on a booked class: choose another of its dates
+  ///
+  /// In en, this message translates to:
+  /// **'Change date'**
+  String get classMoveStart;
+
+  /// calendar: heading while a person chooses the date their booking goes to
+  ///
+  /// In en, this message translates to:
+  /// **'Which date instead?'**
+  String get classMoveWhich;
+
+  /// calendar: said after a booked class was moved to another of its dates; when is the new day and time
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {when}.'**
+  String classMoved(String when);
+
   /// #4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs.
   ///
   /// In en, this message translates to:
   /// **'Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.'**
   String get classNeedsConsent;
+
+  /// calendar: after publishing: the dates the server could not change
+  ///
+  /// In en, this message translates to:
+  /// **'Not carried out, because the room is taken then:'**
+  String get classNotGiven;
+
+  /// calendar: title after publishing, when only dates are named that the server could not change
+  ///
+  /// In en, this message translates to:
+  /// **'Some dates were not changed'**
+  String get classNotGivenTitle;
+
+  /// calendar: on a class of the calendar that so far stands in the draft alone: nobody sees it before Publish
+  ///
+  /// In en, this message translates to:
+  /// **'Not published yet'**
+  String get classNotPublished;
+
+  /// calendar: button: change one date of a weekly class; day names the date
+  ///
+  /// In en, this message translates to:
+  /// **'Only {day}'**
+  String classOnce(String day);
+
+  /// calendar: heading of the other dates of the same class
+  ///
+  /// In en, this message translates to:
+  /// **'Other dates'**
+  String get classOtherDates;
+
+  /// calendar: in the form of one date, once the change is for every week: where the number of places is changed
+  ///
+  /// In en, this message translates to:
+  /// **'The number of places for every week is changed on the timetable.'**
+  String get classPlacesWeekly;
 
   /// Classes: the action beside a booking refused because nothing pays for it; opens the purchase of a place
   ///
@@ -15877,6 +16129,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allow my classes to be offered to all Deskilo accounts'**
   String get classTeacherConsent;
+
+  /// calendar: button: change a weekly class from a date on; day names the date
+  ///
+  /// In en, this message translates to:
+  /// **'Every week from {day}'**
+  String classWeekly(String day);
 
   /// #4993 the business switch allowing its classes to be public for registered users.
   ///
@@ -28858,7 +29116,7 @@ abstract class AppLocalizations {
   /// #718/#719
   ///
   /// In en, this message translates to:
-  /// **'The calendar shows everything dated — bookings, check-ins, alerts, messages, invoices, payments, consumption, reminders — for a day or a range, each row opening its source. Off: reservations only.'**
+  /// **'My calendar shows everything dated — bookings, check-ins, alerts, messages, invoices, payments, consumption, reminders — each entry opening its source. Off: bookings only.'**
   String get featureCalendarHubDesc;
 
   /// #718/#719
@@ -28876,7 +29134,7 @@ abstract class AppLocalizations {
   /// One-line description under the Calendar tab switch
   ///
   /// In en, this message translates to:
-  /// **'Monthly overview of bookings and closed days.'**
+  /// **'Bookings and closed days by hour, by place or as a list.'**
   String get featureCalendarTabDesc;
 
   /// #843 - feature description
@@ -28894,7 +29152,7 @@ abstract class AppLocalizations {
   /// Shown as a text in feature copy (workspace).
   ///
   /// In en, this message translates to:
-  /// **'The Calendar tab as agenda, week and month: per-day markers by kind, closed days drawn as closed, Today / Tomorrow headers, payment due dates and scheduled expenses in the feed. Off: the plain day-or-range selector over the feed.'**
+  /// **'My calendar as day, week, month or list: closed days shown as closed, payment due dates and scheduled expenses among the entries. Off: the list only.'**
   String get featureCalendarViewsDesc;
 
   /// Shown as a text in feature names (workspace).
@@ -34659,7 +34917,7 @@ abstract class AppLocalizations {
   /// #718/#719 - help hints
   ///
   /// In en, this message translates to:
-  /// **'Pick a day or a range: everything dated that you may see, in one list, each row opening its source.'**
+  /// **'Your dates in this business. Tap one to open it, drag a booking to move it, and choose a day, a week or a month at the top.'**
   String get helpHintCalendar;
 
   /// Shown as a text in help tips (core).
@@ -48038,18 +48296,6 @@ abstract class AppLocalizations {
   /// **'Class you teach'**
   String get meCalendarKindTeaching;
 
-  /// #4735 a month's cell at the desk: how many more dates the day has than it shows
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{{count} more} other{{count} more}}'**
-  String meCalendarMore(int count);
-
-  /// Name of the empty part of a day on the Me › Calendar week: tapping it sets a new meeting that day (#4921).
-  ///
-  /// In en, this message translates to:
-  /// **'New meeting on {day}'**
-  String meCalendarNewOn(String day);
-
   /// #4735 the date pane at the desk: open the business the date belongs to
   ///
   /// In en, this message translates to:
@@ -48079,12 +48325,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calendar'**
   String get meCalendarTitle;
-
-  /// Action on a Me › Calendar notice: takes the last move back (#4921).
-  ///
-  /// In en, this message translates to:
-  /// **'Undo'**
-  String get meCalendarUndo;
 
   /// #4921 the command bar's field: what it finds
   ///
@@ -48967,12 +49207,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only its organiser can move this meeting'**
   String get meMeetingMoveNotYours;
-
-  /// Notice after a meeting was dragged to another day of Me › Calendar; offers Undo (#4921).
-  ///
-  /// In en, this message translates to:
-  /// **'Moved to {day}'**
-  String meMeetingMoved(String day);
 
   /// #4735 M3 the calendar's action and the form's title: set a new meeting
   ///
@@ -66176,7 +66410,7 @@ abstract class AppLocalizations {
   /// #3637 a move refused: not an appointment to come
   ///
   /// In en, this message translates to:
-  /// **'Only an appointment still to come can be moved.'**
+  /// **'Only a booking still to come can be moved.'**
   String get refusalSessionAppointmentNotMovable;
 
   /// #3631 a refusal of the timetable: refusalSessionAppointmentNotTimetabled
@@ -66194,7 +66428,7 @@ abstract class AppLocalizations {
   /// #3637 a move refused: too late
   ///
   /// In en, this message translates to:
-  /// **'Its free cancellation has ended: this appointment can no longer be moved.'**
+  /// **'Its free cancellation has ended, so this booking can no longer be moved.'**
   String get refusalSessionAppointmentTooLate;
 
   /// #3631 a refusal of the timetable: refusalSessionBookedChangeWaits
@@ -66473,6 +66707,12 @@ abstract class AppLocalizations {
   /// **'This pass cannot be frozen for these dates.'**
   String get refusalSessionFreezeRefused;
 
+  /// calendar: a change of a weekly class from a date on that also changes something a single date cannot keep, such as its length
+  ///
+  /// In en, this message translates to:
+  /// **'From a date on, a class can change its time, its room and who gives it. Change the rest on the timetable.'**
+  String get refusalSessionFromChangesMore;
+
   /// a give-back refused: the session was already given back
   ///
   /// In en, this message translates to:
@@ -66605,11 +66845,23 @@ abstract class AppLocalizations {
   /// **'The place held for you has gone to the next person.'**
   String get refusalSessionOfferExpired;
 
+  /// calendar: why a booked place was not moved
+  ///
+  /// In en, this message translates to:
+  /// **'A place can only move to another date of the same class. To go to a different class, cancel this booking and book that one.'**
+  String get refusalSessionOtherClass;
+
   /// #4356 refusal: only one's own appointments
   ///
   /// In en, this message translates to:
   /// **'You can book only your own appointments.'**
   String get refusalSessionOwnOnly;
+
+  /// calendar: why a booked place was not moved
+  ///
+  /// In en, this message translates to:
+  /// **'This place has its own invoice, so only the business can move it. Ask them to do it for you.'**
+  String get refusalSessionPlaceInvoiced;
 
   /// a change of who leads a class, or of one date's places, refused: refusalSessionPlacesBooked
   ///
@@ -70815,12 +71067,6 @@ abstract class AppLocalizations {
   /// **'All resources'**
   String get resourceAgendaAll;
 
-  /// Tooltip of the icon button that opens the day's resource agenda (reservations and classes of every place and room).
-  ///
-  /// In en, this message translates to:
-  /// **'Resource reservations'**
-  String get resourceAgendaOpen;
-
   /// Label of the button that opens the day's resource agenda.
   ///
   /// In en, this message translates to:
@@ -73705,24 +73951,6 @@ abstract class AppLocalizations {
   /// **'Class'**
   String get sessionBookingColumnClass;
 
-  /// #4689 the classes table at the desk: the column of the day
-  ///
-  /// In en, this message translates to:
-  /// **'Day'**
-  String get sessionBookingColumnDay;
-
-  /// #4689 the classes table at the desk: the column of the places left or where the person stands
-  ///
-  /// In en, this message translates to:
-  /// **'Places'**
-  String get sessionBookingColumnPlaces;
-
-  /// #4689 the classes table at the desk: the column of the start and end time
-  ///
-  /// In en, this message translates to:
-  /// **'Time'**
-  String get sessionBookingColumnTime;
-
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
@@ -73777,12 +74005,6 @@ abstract class AppLocalizations {
   /// **'Cancel this late?'**
   String get sessionBookingLateTitle;
 
-  /// the last day chip of the class list: every class after the next two weeks
-  ///
-  /// In en, this message translates to:
-  /// **'Later'**
-  String get sessionBookingLater;
-
   /// #4816 the booking page: the class (name, day, time, room) and what leaving the list does
   ///
   /// In en, this message translates to:
@@ -73824,12 +74046,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send again'**
   String get sessionBookingSendAgain;
-
-  /// #3632 the booking page
-  ///
-  /// In en, this message translates to:
-  /// **'{weeks, plural, one{The classes of the next week.} other{The classes of the next {weeks} weeks.}} Book a place, join the waiting list of a full class, or cancel.'**
-  String sessionBookingSubtitle(int weeks);
 
   /// #3632 the booking page
   ///
@@ -75053,12 +75269,6 @@ abstract class AppLocalizations {
   /// **'Leads the class'**
   String get sessionLeadersLead;
 
-  /// after the name of who leads a class, in a narrow block: how many more people lead it, a plus and the number with no word beside them [not a count: more]
-  ///
-  /// In en, this message translates to:
-  /// **'+{more}'**
-  String sessionLeadersMore(int more);
-
   /// Button: this person one place further down in the list of who leads the class.
   ///
   /// In en, this message translates to:
@@ -75281,12 +75491,6 @@ abstract class AppLocalizations {
   /// **'Add to the draft'**
   String get sessionPlannerAddToDraft;
 
-  /// #4837 the week planner: the chip that shows every room or practitioner
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get sessionPlannerAllColumns;
-
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
@@ -75448,12 +75652,6 @@ abstract class AppLocalizations {
   /// **'Copy last week'**
   String get sessionPlannerCopyWeek;
 
-  /// #3636 the planner on a phone: a day without classes
-  ///
-  /// In en, this message translates to:
-  /// **'No class this day.'**
-  String get sessionPlannerDayEmpty;
-
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
@@ -75472,12 +75670,6 @@ abstract class AppLocalizations {
   /// **'No change in the draft. Click a free time, drag a class or press N.'**
   String get sessionPlannerDraftEmpty;
 
-  /// #3636 the week planner at the desk
-  ///
-  /// In en, this message translates to:
-  /// **'No rooms or practitioners to plan with yet.'**
-  String get sessionPlannerEmpty;
-
   /// #3636 the week planner after Publish: why the listed booked dates did not move
   ///
   /// In en, this message translates to:
@@ -75489,12 +75681,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booked dates kept as they were'**
   String get sessionPlannerKeptTitle;
-
-  /// Said by a screen reader while the planner reads its classes
-  ///
-  /// In en, this message translates to:
-  /// **'Loading the classes…'**
-  String get sessionPlannerLoading;
 
   /// #3636 the week planner at the desk: its draft and its publication
   ///
@@ -77037,13 +77223,7 @@ abstract class AppLocalizations {
   /// **'Add a class to the week'**
   String get sessionTimetableAdd;
 
-  /// What a screen reader says for that button; {day} is the weekday's name.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a class on {day}'**
-  String sessionTimetableAddOn(String day);
-
-  /// The short button at the end of a day of the timetable's week board that adds a class on that day.
+  /// The button that adds a row to a list, beside a plus sign: one short word.
   ///
   /// In en, this message translates to:
   /// **'Add'**
@@ -77108,12 +77288,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When the clock changes on that day'**
   String get sessionTimetableClockChange;
-
-  /// Under a day of the timetable's week board: how many classes that day has; {count} the number.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No class} one{{count} class} other{{count} classes}}'**
-  String sessionTimetableDayCount(int count);
 
   /// #3631 the timetable: sessionTimetableDuration
   ///
@@ -77223,12 +77397,6 @@ abstract class AppLocalizations {
   /// **'Starts at {time}'**
   String sessionTimetableStarts(String time);
 
-  /// #3631 the timetable: sessionTimetableSubtitle
-  ///
-  /// In en, this message translates to:
-  /// **'The weekly classes, and the sessions they make for the coming weeks.'**
-  String get sessionTimetableSubtitle;
-
   /// #3631 the timetable: sessionTimetableTitle
   ///
   /// In en, this message translates to:
@@ -77282,6 +77450,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add and check in'**
   String get sessionWalkInSubmit;
+
+  /// calendar: calendar.ask_before
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get settingChoiceCalendarAskBeforeAlways;
+
+  /// calendar: calendar.ask_before
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get settingChoiceCalendarAskBeforeNever;
+
+  /// calendar: calendar.ask_before
+  ///
+  /// In en, this message translates to:
+  /// **'When it concerns others'**
+  String get settingChoiceCalendarAskBeforeOthers;
+
+  /// calendar: calendar.colour
+  ///
+  /// In en, this message translates to:
+  /// **'The class or the kind of place'**
+  String get settingChoiceCalendarColourWhat;
+
+  /// calendar: calendar.colour
+  ///
+  /// In en, this message translates to:
+  /// **'The room or the place'**
+  String get settingChoiceCalendarColourWhere;
+
+  /// calendar: calendar.colour
+  ///
+  /// In en, this message translates to:
+  /// **'The person: who teaches or who booked'**
+  String get settingChoiceCalendarColourWho;
+
+  /// calendar: calendar.density
+  ///
+  /// In en, this message translates to:
+  /// **'Compact'**
+  String get settingChoiceCalendarDensityCompact;
+
+  /// calendar: calendar.density
+  ///
+  /// In en, this message translates to:
+  /// **'Roomy'**
+  String get settingChoiceCalendarDensityRoomy;
+
+  /// calendar: calendar.hours
+  ///
+  /// In en, this message translates to:
+  /// **'The whole day'**
+  String get settingChoiceCalendarHoursDay;
+
+  /// calendar: calendar.hours
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours, with one hour before and after'**
+  String get settingChoiceCalendarHoursOpening;
+
+  /// calendar: calendar.weekdays
+  ///
+  /// In en, this message translates to:
+  /// **'All seven days'**
+  String get settingChoiceCalendarWeekdaysAll;
+
+  /// calendar: calendar.weekdays
+  ///
+  /// In en, this message translates to:
+  /// **'Only the days you are open'**
+  String get settingChoiceCalendarWeekdaysOpen;
 
   /// #4932 till commissioning
   ///
@@ -77480,6 +77720,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Business'**
   String get settingGroupBusiness;
+
+  /// calendar: heading of the calendar's settings
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get settingGroupCalendar;
 
   /// #3732 Settings group: how long older app versions stay accepted by this installation
   ///
@@ -77727,11 +77973,71 @@ abstract class AppLocalizations {
   /// **'Grocery, bakery, butcher, florist, corner shop, wholesale or another shop. It changes the words and examples the app shows, never what it does.'**
   String get settingHintBusinessShopType;
 
+  /// calendar: calendar.ask_before
+  ///
+  /// In en, this message translates to:
+  /// **'Every move can be taken back. A question first helps where other people are told of it.'**
+  String get settingHintCalendarAskBefore;
+
+  /// calendar: calendar.colour
+  ///
+  /// In en, this message translates to:
+  /// **'Entries that share it have the same colour. The words on an entry always say it too.'**
+  String get settingHintCalendarColour;
+
+  /// calendar: calendar.density
+  ///
+  /// In en, this message translates to:
+  /// **'Compact shows more of the day at once. Everybody can still zoom.'**
+  String get settingHintCalendarDensity;
+
+  /// calendar: calendar.edit_on_board
+  ///
+  /// In en, this message translates to:
+  /// **'Off, an entry is opened to be changed and nothing moves by hand.'**
+  String get settingHintCalendarEditOnBoard;
+
+  /// calendar: calendar.hours
+  ///
+  /// In en, this message translates to:
+  /// **'The hours a day shows. An entry outside them is always shown too.'**
+  String get settingHintCalendarHours;
+
+  /// calendar: calendar.new_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'How long an entry is when it is made with one tap on a free time.'**
+  String get settingHintCalendarNewMinutes;
+
   /// #2487 settings: Setting hint.
   ///
   /// In en, this message translates to:
   /// **'Fixed by the platform: the longest range one calendar request may ask for. It bounds the query.'**
   String get settingHintCalendarRangeDays;
+
+  /// calendar: calendar.step_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'The minutes an entry jumps by while it is moved or made longer.'**
+  String get settingHintCalendarStepMinutes;
+
+  /// calendar: calendar.view_narrow
+  ///
+  /// In en, this message translates to:
+  /// **'What the calendar opens with on a phone. Everybody can switch.'**
+  String get settingHintCalendarViewNarrow;
+
+  /// calendar: calendar.view_wide
+  ///
+  /// In en, this message translates to:
+  /// **'What the calendar opens with on a wide screen. Everybody can switch.'**
+  String get settingHintCalendarViewWide;
+
+  /// calendar: calendar.weekdays
+  ///
+  /// In en, this message translates to:
+  /// **'Which days a week shows. A single day shows any day.'**
+  String get settingHintCalendarWeekdays;
 
   /// #4182 the setting's hint
   ///
@@ -78897,11 +79203,71 @@ abstract class AppLocalizations {
   /// **'Type of shop'**
   String get settingLabelBusinessShopType;
 
+  /// calendar: calendar.ask_before
+  ///
+  /// In en, this message translates to:
+  /// **'Ask before moving'**
+  String get settingLabelCalendarAskBefore;
+
+  /// calendar: calendar.colour
+  ///
+  /// In en, this message translates to:
+  /// **'What a colour stands for'**
+  String get settingLabelCalendarColour;
+
+  /// calendar: calendar.density
+  ///
+  /// In en, this message translates to:
+  /// **'Room for each hour'**
+  String get settingLabelCalendarDensity;
+
+  /// calendar: calendar.edit_on_board
+  ///
+  /// In en, this message translates to:
+  /// **'Change entries on the calendar itself'**
+  String get settingLabelCalendarEditOnBoard;
+
+  /// calendar: calendar.hours
+  ///
+  /// In en, this message translates to:
+  /// **'Hours shown'**
+  String get settingLabelCalendarHours;
+
+  /// calendar: calendar.new_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Length of a new entry'**
+  String get settingLabelCalendarNewMinutes;
+
   /// #2487 settings: Setting label.
   ///
   /// In en, this message translates to:
   /// **'Calendar range'**
   String get settingLabelCalendarRangeDays;
+
+  /// calendar: calendar.step_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Step when moving'**
+  String get settingLabelCalendarStepMinutes;
+
+  /// calendar: calendar.view_narrow
+  ///
+  /// In en, this message translates to:
+  /// **'First view on a phone'**
+  String get settingLabelCalendarViewNarrow;
+
+  /// calendar: calendar.view_wide
+  ///
+  /// In en, this message translates to:
+  /// **'First view on a computer'**
+  String get settingLabelCalendarViewWide;
+
+  /// calendar: calendar.weekdays
+  ///
+  /// In en, this message translates to:
+  /// **'Days of a week'**
+  String get settingLabelCalendarWeekdays;
 
   /// #4182 the setting: the window after a practitioner's last appointment
   ///
@@ -98789,17 +99155,17 @@ abstract class AppLocalizations {
   /// **'To handle alerts and decisions waiting for you: open “Alerts”.'**
   String get tipCalendarAlerts;
 
-  /// Tip (#2313) on the calendar surface: a scenario "To …: …".
+  /// Tip on the calendar surface: a scenario "To …: …"; quotes the button meCalendarDownload.
   ///
   /// In en, this message translates to:
-  /// **'To see one kind of item only: tap its chip — bookings, invoices, payments…; “Reset filters” shows everything again.'**
-  String get tipCalendarKinds;
+  /// **'To have these dates in the calendar of your phone or computer: “Save as calendar file”.'**
+  String get tipCalendarFile;
 
   /// Tip (#2313) on the calendar surface: a scenario "To …: …".
   ///
   /// In en, this message translates to:
-  /// **'To see only your own bookings: tap “My bookings”.'**
-  String get tipCalendarMine;
+  /// **'To see only some entries, such as bookings: open “Filters”. Each choice stands above the days as a chip; its cross drops it.'**
+  String get tipCalendarKinds;
 
   /// Tip (#2313) on the calendar surface: a scenario "To …: …". Links to /money.
   ///
@@ -98810,7 +99176,13 @@ abstract class AppLocalizations {
   /// Tip (#2313) on the calendar surface: a scenario "To …: …".
   ///
   /// In en, this message translates to:
-  /// **'To see a week or a month at once: tap “Week” or “Month”; “Today” brings you back.'**
+  /// **'To move a booking: drag it to its new time; on a phone, hold it first. Pull its end to make it longer. “Undo” takes it back.'**
+  String get tipCalendarMove;
+
+  /// Tip (#2313) on the calendar surface: a scenario "To …: …".
+  ///
+  /// In en, this message translates to:
+  /// **'To see a week or a month at once: choose “Week” or “Month” above the calendar; “Today” brings you back.'**
   String get tipCalendarViews;
 
   /// Tip (#2313) on the editor surface: a scenario "To …: …". Links to /accessories.
@@ -100019,12 +100391,6 @@ abstract class AppLocalizations {
   /// **'Workspace finance tools'**
   String get uxMoneyWorkspaceTools;
 
-  /// Shown as the label in calendar kind chips (calendar).
-  ///
-  /// In en, this message translates to:
-  /// **'My bookings'**
-  String get uxMyBookings;
-
   /// Shown as the text in shell drawer (app).
   ///
   /// In en, this message translates to:
@@ -100132,12 +100498,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Workspace documents'**
   String get uxReportsWorkspace;
-
-  /// Shown as the tooltip in calendar kind chips (calendar).
-  ///
-  /// In en, this message translates to:
-  /// **'Reset filters'**
-  String get uxResetFilters;
 
   /// Shown as the text in settings screen (profile).
   ///

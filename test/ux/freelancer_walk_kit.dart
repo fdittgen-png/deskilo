@@ -106,15 +106,11 @@ Future<void> walkKessler(WidgetTester tester, Size size) async {
   router.go('/money/projects');
   await _settle(tester);
   expect(_text('Vineyard website'), isTrue, reason: 'the project stands in Sales');
-  router.go('/calendar');
+  router.go('/calendar?board=mine&view=month&mode=list');
   await _settle(tester);
-  expect(
-    find.byKey(const ValueKey('calendar-item-project-entry-kessler-entry-review'), skipOffstage: false),
-    findsOneWidget,
-    reason: 'the review planned tomorrow at 09:00 is on the calendar',
-  );
-  expect(find.byKey(const ValueKey('calendar-item-project-entry-kessler-entry-hosting'), skipOffstage: false), findsNothing,
-      reason: 'a sale with no hour stays off');
+  expect(find.bySemanticsLabel(RegExp('^Review')), findsWidgets,
+      reason: 'the review planned tomorrow at 09:00 is on the calendar');
+  expect(find.bySemanticsLabel(RegExp('^Hosting')), findsNothing, reason: 'a sale with no hour stays off');
   router.go('/money/projects/kessler-project-website');
   await _settle(tester);
   final invoice = find.byKey(const ValueKey('project-invoice'));

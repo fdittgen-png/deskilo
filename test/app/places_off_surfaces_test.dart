@@ -8,7 +8,7 @@
 // carnet and a member's page shows none (a carnet is spent by place bookings,
 // so nothing could spend it). With places on, each is there as before.
 import 'package:deskilo/app/app.dart';
-import 'package:deskilo/app/desk_calendar/desk_calendar_page.dart';
+import 'package:deskilo/app/calendar/places_calendar.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/app/shell/shell_drawer_tiles.dart';
 import 'package:deskilo/features/money/presentation/widgets/carnets_editor.dart';
@@ -71,7 +71,7 @@ void main() {
       final router = await _pump(tester, places: places);
       await _visit(tester, router, '/calendar');
       expect(
-        find.byType(DeskCalendarPage),
+        find.byType(PlacesCalendar),
         places ? findsOneWidget : findsNothing,
       );
     });

@@ -861,16 +861,10 @@
      "wait": 3500
     },
     {
-     "hash": "#/calendar"
+     "hash": "#/calendar?board=mine&view=day"
     }
    ],
-   "clip": [
-    0,
-    0,
-    390,
-    398
-   ],
-   "shows": "the Calendar tab: decisions on top, views, filters"
+   "shows": "the Calendar tab: the person's own day, with the tabs, the views and the days of the week"
   },
   {
    "id": "user-reserve-calendar-decisions",
@@ -884,16 +878,10 @@
      "wait": 3500
     },
     {
-     "hash": "#/calendar"
+     "hash": "#/calendar?view=alerts"
     }
    ],
-   "clip": [
-    0,
-    0,
-    390,
-    195
-   ],
-   "shows": "a decision waiting for the member, pinned at the top of the Calendar"
+   "shows": "a decision waiting for the member, under the Calendar's Alerts"
   },
   {
    "id": "user-reserve-calendar-views",
@@ -907,19 +895,10 @@
      "wait": 3500
     },
     {
-     "hash": "#/calendar"
-    },
-    {
-     "click": "@calendarViewMonth"
+     "hash": "#/calendar?board=mine&view=month"
     }
    ],
-   "clip": [
-    0,
-    0,
-    390,
-    545
-   ],
-   "shows": "the Calendar month view with markers and closed days"
+   "shows": "the Calendar's month with its markers and closed days, and the entries of one day below"
   },
   {
    "id": "user-reserve-calendar-filters",
@@ -933,14 +912,14 @@
      "wait": 3500
     },
     {
-     "hash": "#/calendar"
+     "hash": "#/calendar?board=mine&view=week&mode=list"
     },
     {
-     "click": "@uxMyBookings",
+     "click": "@calendarFilters",
      "wait": 1800
     }
    ],
-   "shows": "the Calendar filtered to bookings"
+   "shows": "the kinds the person's calendar can be narrowed to"
   },
   {
    "id": "user-reserve-calendar-file",

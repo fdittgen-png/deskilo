@@ -758,23 +758,16 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 
 **Bon à savoir**
 
-- Sur un grand écran, l'emploi du temps est la semaine en tableau : une colonne par jour avec ses cours dans l'ordre des heures. Un appui sur un cours l'ouvre ; **Ajouter** au bas d'un jour ajoute un cours ce jour-là, qui commence à la fin du dernier, ou, un jour sans cours, au début de la journée de travail de l'entreprise (ses heures de travail). Les semaines à l'avance et les jours de fermeture se trouvent au-dessus du tableau. Sur un téléphone, c'est la liste par jour.
+- L'emploi du temps est une semaine qui vaut pour toutes. Affichez-le en calendrier, **Par salle**, **Par intervenant** ou en **Liste**. Un appui sur un cours l'ouvre, un appui sur un créneau libre y ajoute un cours. Les semaines à l'avance et les jours de fermeture figurent au-dessus.
+- Faites glisser un cours vers un autre jour ou une autre heure, tirez sur sa fin, ou faites-le glisser vers une autre salle ou un autre intervenant. C'est enregistré aussitôt pour toutes les dates à venir, et **Annuler** le défait. Un cours donné à une seule date figure dans le Calendrier, sous **Cours**.
 - Aucune séance n'est créée un jour de fermeture ni un jour férié ; un cours du samedi ou du dimanche est créé comme les autres.
 - Touchez la ligne du haut qui dit combien de semaines à l'avance, puis **Semaines à l'avance**, pour changer combien de semaines à l'avance les séances sont créées ; chaque heure, les suivantes s'ajoutent.
 - Un intervenant ou une salle déjà occupés à cette heure sont refusés, et le message nomme le jour.
 - **Quand l'heure change ce jour-là** décide d'une heure que le changement d'heure saute ou répète : **Heure d'avant le changement** ou **Heure d'après le changement**.
-- Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle.
-- Sur un grand écran, **Planning de la semaine** dans **Cours et rendez-vous** montre les séances de la semaine avec les **Salles des séances** ou les **Intervenants** en colonnes et les heures vers le bas ; les flèches et **Aujourd'hui** changent de semaine. Une entreprise qui réserve aussi des places passe de l'un à l'autre avec **Emplacements** et **Cours** en haut du **Calendrier**.
-- Avec **Cours** dans le **Calendrier**, **Alertes** se trouve à côté des vues et compte ce qui attend votre décision, lorsque votre espace propose des alertes. Elles s'affichent à la place des séances ; choisissez une vue pour revenir au jour où vous étiez.
-- Dans le **Planning de la semaine**, **Projets** à côté de **Intervenants** montre le travail de projet daté à la place des cours, une colonne par jour, chaque travail comme la ligne d'un cours ; un toucher ouvre son projet. Il est proposé à qui émet des factures depuis les Ventes.
-- Dans le **Planning de la semaine**, un clic sur un créneau libre (ou N) ajoute un nouveau cours, un cours déplacé vers un autre jour, une autre heure ou une autre colonne déplace cette date, et un appui sur un cours le déplace, lui donne une autre salle ou un autre intervenant, ou annule cette date. Chaque modification va dans le **Brouillon** à côté de la semaine, où elle peut être retirée ; rien n'atteint le planning ni les personnes qui réservent avant **Publier**, qui applique toutes les modifications ou aucune. Quand une modification ne peut plus être appliquée (le cours a changé entre-temps, une salle ou un intervenant est pris), le brouillon reste tel quel et le planning nomme cette modification, pour que vous puissiez la retirer ou revenir au brouillon.
-- Après **Publier**, une date que quelqu'un avait réservée garde son ancienne heure, sa salle et son intervenant, pour qu'aucune réservation ne bouge sous les pieds de personne. Le planning liste alors ces dates sous **Dates réservées gardées telles quelles**, chacune avec son cours, son jour et son heure ; modifiez-les une à une si elles doivent changer aussi.
-- Quand un changement du brouillon touche un cours que quelqu'un a réservé, il pose la question sous sa ligne dans le **Brouillon** (et dans le formulaire de cette date) : **Garder le cours tel quel**, **Le déplacer avec les personnes inscrites** ou **L’annuler pour les personnes inscrites**. La réponse est gardée avec le changement et appliquée à **Publier**, avec le reste ou pas du tout. Déplacer garde la place de chacun et le prévient une fois, dans son compte et par notification ; annuler libère les personnes, rend ce qui a payé leur place (le cours revient sur leur carnet) et prévient chacune une fois. Un **Publier** relancé ne prévient personne deux fois et ne rembourse personne deux fois. Une date retirée du planning est gardée ou annulée, jamais déplacée. Les deux réponses fonctionnent toujours. Avec les **Avis de séance** désactivés, le déplacement ou l’annulation est appliqué quand même et personne n’est prévenu : la liste après **Publier**, qui nomme les cours gardés, déplacés et annulés, indique alors **Les membres ne sont pas prévenus : les avis sont désactivés.**
-- Sur un téléphone, le **Planning de la semaine** montre un jour sous forme de liste ; les flèches mènent au jour précédent ou suivant. Un appui sur un cours ouvre les mêmes choix (une autre heure, salle ou un autre intervenant, un autre jour de sa semaine, ou cette date annulée), qui vont dans le brouillon ; **Publier** se trouve sous la liste. Les nouveaux cours et la copie d'une semaine se font au bureau.
-- **Copier la semaine dernière** ajoute au brouillon chaque cours de la semaine précédente que le planning ne ramène pas de lui-même (un cours donné à une seule date), à l'heure et dans la salle où il a eu lieu ; chaque copie nomme le cours dont elle vient, et un cours déjà copié sur ce jour ne l'est pas une seconde fois. Les cours hebdomadaires sont laissés de côté : ils reviennent d'eux-mêmes.
+- Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle. **Retirés** liste ces cours, pour les rétablir.
 - Quand vous planifiez un cours que vous donnez et que vous n'avez pas encore accepté d'être nommé, le formulaire du cours le demande une fois : **Montrer mon nom aux clients**. Vous seul pouvez accepter.
 
-**Voir aussi:** [Intervenants](help:user.sessions.practitioners) · [Salles des séances](help:user.sessions.rooms)
+**Voir aussi:** [Planifier les cours dans le Calendrier](help:user.sessions.planner) · [Intervenants](help:user.sessions.practitioners) · [Salles des séances](help:user.sessions.rooms)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### Un cycle dans l'emploi du temps
@@ -804,12 +797,35 @@ Plusieurs personnes peuvent mener un cours ensemble : des enseignants, qui le do
 4. Enregistrez.
 
 - Les personnes qui réservent lisent les noms dans cet ordre, ceux des personnes qui ont accepté d'être nommées.
-- Dans le **Planning de la semaine**, un cours montre qui le dirige et combien d'autres personnes l'animent, par exemple **+2**. Pointez-le pour lire tous les noms.
+- Dans le Calendrier, sous **Cours**, un cours nomme toutes les personnes qui l'animent, la personne responsable en premier.
 - Un organisateur trouve le cours parmi les siens, lit sa liste d'appel et pointe les arrivées. La note du cours et les fiches des clients restent aux enseignants.
-- Une date peut avoir ses propres personnes et ses propres places : touchez le cours dans le **Planning de la semaine**, changez **Enseignants et organisateurs** ou **Nombre de places**, touchez **Ajouter au brouillon**, puis **Publier**. **Reprendre les enseignants et organisateurs du planning** et **Reprendre les places du planning** rendent à la date ce que dit l'emploi du temps.
+- Une date peut avoir ses propres personnes et ses propres places : touchez le cours dans le Calendrier, sous **Cours**, changez **Enseignants et organisateurs** ou **Nombre de places**, touchez **Ajouter au brouillon**, puis **Publier**. **Reprendre les enseignants et organisateurs du planning** et **Reprendre les places du planning** rendent à la date ce que dit l'emploi du temps.
 - Pour fermer une date à la réservation, mettez son **Nombre de places** au nombre déjà réservé. Personne d'autre ne peut réserver, et qui le demande attend une place.
 
 **Voir aussi:** [Intervenants](help:user.sessions.practitioners) · [Liste d'appel](help:user.sessions.roster)
+
+<!-- anchor: user.sessions.planner -->
+### Planifier les cours dans le Calendrier
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une semaine n'est pas comme les autres : un enseignant est absent, une salle est prise, un cours s'ajoute. Modifiez-la dans le Calendrier ; qui réserve n'en voit rien avant votre publication.
+
+**Étapes**
+
+1. Ouvrez le [Calendrier](app:/calendar) et choisissez **Cours**. Affichez les jours en calendrier, **Par salle**, **Par intervenant** ou en **Liste**.
+2. Faites glisser un cours vers son nouveau jour, sa nouvelle heure, sa nouvelle salle ou son nouvel intervenant. Le Calendrier demande si seule cette date change, ou chaque semaine à partir d'elle.
+3. Touchez un créneau libre, ou **Nouveau cours**, pour en ajouter un. Touchez un cours pour changer ses personnes ou ses places à cette date, ou pour choisir **Annuler cette date**.
+4. Chaque modification figure dans le brouillon, sous les jours. Touchez **Vérifier** pour lire les modifications ou en retirer une, puis **Publier**.
+
+**Bon à savoir**
+
+- Qui a réservé la date que vous déplacez suit le cours et en est informé une fois, sauf si les **Avis de séance** sont désactivés. Sous **Vérifier**, vous pouvez choisir autrement : **Garder le cours tel quel**, **Le déplacer avec les personnes inscrites** ou **L’annuler pour les personnes inscrites**, ce qui rend ce qui a payé leur place. Une modification pour chaque semaine laisse telles quelles les dates déjà réservées.
+- **Publier** applique toutes les modifications ou aucune : si l'une ne convient plus, le brouillon reste et la nomme. Ensuite, une liste nomme les cours réservés qui ont été gardés, déplacés ou annulés, et chaque date qui n'a pas été modifiée parce que sa salle est prise.
+- **Copier la semaine dernière** ajoute chaque cours de la semaine précédente que l'emploi du temps ne ramène pas de lui-même. Un cours déjà copié n'est pas copié de nouveau.
+- **Par projet** donne à chaque projet une ligne avec son travail daté ; un appui ouvre le projet. C'est proposé à qui émet des factures depuis les Ventes.
+
+**Voir aussi:** [Emploi du temps](help:user.sessions.timetable) · [Réserver une salle](help:user.sessions.reserve-room) · [Jour, semaine, mois et liste dans le Calendrier](help:user.reserve.calendar-views)
 
 <!-- anchor: user.sessions.products -->
 ### Cartes et abonnements
@@ -847,14 +863,16 @@ Vous réservez une place dans les cours des prochaines semaines (8, sauf si l'en
 
 **Étapes**
 
-1. Ouvrez **Cours**. Chaque cours indique son jour et son heure, et le nombre de places restantes ou de personnes en attente. Sur un ordinateur, ils forment un tableau — le jour, l'heure, le cours, la salle, qui l'anime et les places —, et sur un téléphone chaque cours est une carte. Un cours animé par plusieurs personnes nomme toutes celles qui ont accepté d'être nommées, la personne responsable en premier ; si aucune ne l'a accepté, vous lisez **Intervenant non communiqué**. Les jours des deux prochaines semaines ont chacun leur bouton, et **Plus tard** montre les cours suivants. Une fois votre place prise, les places restantes restent affichées, avec votre propre place sur la ligne en dessous. Un cours payant affiche son prix avec sa TVA, ou **Couvert par votre carte** quand quelque chose que vous possédez le paie ; un cours gratuit ne dit rien sur l'argent.
-2. Touchez **Réserver** pour une place, ou **Liste d'attente** quand le cours est complet.
-3. Pour rendre une place, touchez **Annuler la réservation** ; sur la liste d'attente, **Quitter la liste**.
+1. Ouvrez **Cours**. Les cours à venir figurent en liste, jour par jour ; choisissez **Semaine** ou **Mois** et **Calendrier** pour les voir sur leurs heures. Chacun nomme sa salle, qui l'anime et le nombre de places restantes, ou de personnes en attente. Un cours animé par plusieurs personnes nomme toutes celles qui ont accepté d'être nommées, la personne responsable en premier ; si aucune ne l'a accepté, vous lisez **Intervenant non communiqué**. **Filtres** réduit la liste à un cours, un intervenant ou un niveau. Un cours payant affiche son prix avec sa TVA, ou **Couvert par votre carte** quand quelque chose que vous possédez le paie ; un cours gratuit ne dit rien sur l'argent.
+2. Touchez **Réserver** pour une place, ou **Liste d'attente** quand le cours est complet. Le message qui suit propose **Annuler** tant que rendre la place ne coûte rien.
+3. Pour venir à une autre date, touchez le cours, puis **Changer de date**, puis **Choisir cette date** à côté de celle que vous voulez.
+4. Pour rendre une place, touchez **Annuler la réservation** ; sur la liste d'attente, **Quitter la liste**.
 
 **Bon à savoir**
 
 - Si rien de ce que vous possédez ne paie le cours, la réservation est refusée et le message dit ce que coûte le cours. Tant que l'entreprise vend une carte pour ce cours, **Acheter cette place** se trouve à côté du message. Quand les prix n'ont pas pu être lus, la page le dit et n'en affiche aucun ; vous pouvez réserver quand même.
 - Quand une place se libère, la première personne en attente la prend. S'il faut d'abord payer, la place lui est réservée un moment : **Prendre la place** la réserve ; passé ce délai, elle va à la personne suivante.
+- **Changer de date** mène à une autre date du même cours où il reste une place, et emporte ce qui l'a payée. Votre place reste la vôtre jusqu'à ce que la nouvelle le soit. C'est proposé tant que l'annulation est sans frais.
 - Une annulation après le délai de l'entreprise est tardive : on vous le demande d'abord, et selon la règle de l'entreprise la séance utilisée peut rester décomptée. Une réservation garde la règle sous laquelle elle a été faite.
 - Si la réponse n'arrive pas, **Renvoyer** est sans risque : rien n'est réservé deux fois.
 - **Annuler la réservation** et **Quitter la liste** demandent d'abord et nomment le cours ; **Garder ma place** ne change rien.
@@ -1118,10 +1136,10 @@ Un intervenant garde une salle pour un moment, et personne d'autre n'y reçoit d
 
 **Étapes**
 
-1. Ouvrez **Liste d'appel** ou le **Planning de la semaine**, allez au jour voulu et touchez **Réserver une salle**.
+1. Ouvrez **Liste d'appel**, ou **Cours** dans le [Calendrier](app:/calendar), allez au jour voulu et touchez **Réserver une salle**.
 2. Dites à quoi sert la salle : **Séances de l’entreprise** ou **Les clients de l’intervenant lui-même**. Rien n'est choisi à votre place. La personne qui gère les services choisit aussi l'intervenant, ou **Ménage ou entretien** pour bloquer la salle sans personne.
 3. Réglez le jour et les heures. Toutes les salles sont listées : les libres se choisissent, les autres sont grisées avec la raison (ce qui occupe la salle et jusqu'à quand, ou une règle de l'entreprise).
-4. Choisissez une salle et touchez **Réserver**. Elle figure alors sous **Salles réservées** ce jour-là, dans le **Planning de la semaine**, et pour l'intervenant sous **Mes salles cette semaine** dans **Les miennes**.
+4. Choisissez une salle et touchez **Réserver**. Elle figure alors sous **Salles réservées** ce jour-là, dans le Calendrier sous **Cours**, et pour l'intervenant sous **Mes salles cette semaine** dans **Les miennes**.
 5. Touchez une réservation pour l'ouvrir. **Déplacer la réservation** lui donne une autre salle, un autre jour ou une autre heure ; **Annuler la réservation** libère la salle.
 6. Dans une réservation pour les séances de l'entreprise, la personne qui planifie touche **Planifier un cours ici** : le formulaire s'ouvre avec la salle, le jour, l'heure et l'intervenant déjà remplis.
 
@@ -1214,7 +1232,7 @@ L'équipe inscrit n'importe quel client à un cours à venir, ou réserve un ren
 - Une réservation que vous faites pour un client, à laquelle il n'est pas venu et qu'il n'a pas confirmée, ne vous ouvre aucun dossier client.
 - Les créneaux libres, l'acompte et les **Créneaux libres suivants** suivent les mêmes règles qu'un rendez-vous qu'une personne réserve pour elle-même.
 - Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion.
-- Au comptoir, sur une grande fenêtre, touchez un rendez-vous à venir puis **Réattribuer** pour le confier à un autre praticien à la même heure : choisissez le **Praticien** parmi ceux qui donnent le service, gardez la salle ou choisissez-en une autre libre du même type sous **Salle**, puis touchez **Réattribuer**. Le client garde la même réservation.
+- Au comptoir, sur une grande fenêtre, touchez un rendez-vous à venir puis **Réattribuer** pour le confier à un autre praticien à la même heure : choisissez le **Praticien** parmi ceux qui donnent le service, gardez la salle ou choisissez-en une autre libre du même type sous **Salle**, puis touchez **Réattribuer**. Le client garde la même réservation. Vous pouvez aussi faire glisser le rendez-vous sur la ligne de l'autre praticien.
 - Réattribuer demande **Gérer les réservations des autres** ou **Gérer les services et forfaits**. Le serveur refuse un praticien qui ne donne pas le service, qui ne travaille pas ou n'est pas libre à cette heure (il indique son prochain créneau libre), et une salle qui n'est pas libre ; rien ne change quand il refuse.
 
 <!-- anchor: user.sessions.customers -->
@@ -1547,6 +1565,28 @@ Vous voulez que chaque personne qui rejoint l'espace commence avec le même abon
 - L'abonnement propre à un membre se règle plus tard, sur la page du membre.
 
 **Voir aussi:** [L'abonnement d'un membre](help:user.members.subscription)
+
+<!-- anchor: user.workspace.settings.calendar -->
+### Régler les calendriers
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Un studio planifie par pas de cinq minutes, un bureau réserve à la demi-journée. Dites une fois à quoi ressemblent les calendriers de votre entreprise et quand ils demandent. Cela vaut pour le Calendrier, l'emploi du temps, les rendez-vous et les cours à réserver.
+
+**Étapes**
+
+1. Ouvrez [Espace](app:/workspace-settings), touchez **Valeurs des réglages** et allez à **Calendrier**.
+2. Choisissez les **Heures affichées** et les **Jours d’une semaine**, puis ce qui s'ouvre d'abord : **Première vue sur ordinateur** et **Première vue sur téléphone**.
+3. Réglez **Pas de déplacement** et **Durée d’un nouvel élément** sur les minutes de votre entreprise.
+4. Sous **Ce que représente une couleur**, choisissez si une couleur désigne le cours, la personne ou la salle.
+
+**Bon à savoir**
+
+- **Demander avant de déplacer** est d'abord sur **Quand cela concerne d’autres** : votre propre réservation se déplace aussitôt, celle d'une autre personne après une question. **Annuler** défait un déplacement.
+- Quand **Modifier les éléments sur le calendrier même** est désactivé, un élément s'ouvre pour être modifié et rien ne se déplace à la main.
+- **Place pour chaque heure** peut montrer davantage de la journée d'un coup. Sur un ordinateur, Ctrl et la molette agrandissent ou réduisent les heures pour vous seul.
+
+**Voir aussi:** [Jour, semaine, mois et liste dans le Calendrier](help:user.reserve.calendar-views) · [Emploi du temps](help:user.sessions.timetable)
 
 <!-- anchor: user.workspace.settings.wording -->
 ### Vocabulaire

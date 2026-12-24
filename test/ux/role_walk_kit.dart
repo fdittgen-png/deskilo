@@ -118,7 +118,15 @@ class RoleApp {
     final last = path.last;
     return find.descendant(
       of: within,
-      matching: last.startsWith('text:') ? find.text(last.substring(5)) : find.byKey(ValueKey(last)),
+      matching: switch (last.split(':').first) {
+        'text' => find.text(last.substring(5)),
+        // drawn among the hours or a line of the list
+        'entry' => find.byWidgetPredicate((w) {
+          final id = last.substring(6);
+          return w.key == ValueKey((id, true)) || w.key == ValueKey(id);
+        }),
+        _ => find.byKey(ValueKey(last)),
+      },
     );
   }
 

@@ -34,22 +34,34 @@ void main() {
       );
       router.go('/sessions/book');
       await _settle(tester);
-      String? said(String id) {
-        final line = find.byKey(ValueKey('session-price-$id'));
-        return tester.any(line) ? tester.widget<Text>(line).data : null;
-      }
+      Finder line(String id) => find.byKey(ValueKey(id));
+      bool says(String id, String price) =>
+          tester.any(find.descendant(of: line(id), matching: find.text(price)));
 
       final prices = container
           .read(classPricesProvider(demoStudioSpaceId))
           .value!;
-      final covered = prices.values
-          .where((p) => p.covered)
-          .map((p) => said(p.sessionId))
-          .nonNulls;
+      // of a class the owner has a place in, the line says that instead
+      final covered = [
+        for (final price in prices.values)
+          if (price.covered &&
+              tester.any(
+                find.descendant(
+                  of: line(price.sessionId),
+                  matching: find.byKey(
+                    ValueKey('session-book-${price.sessionId}'),
+                  ),
+                ),
+              ))
+            price.sessionId,
+      ];
       expect(covered, isNotEmpty);
-      expect(covered, everyElement('Covered by your pass'));
+      expect(
+        covered.where((id) => !says(id, 'Covered by your pass')),
+        isEmpty,
+      );
       // the workshop no pass covers; Studio Brighton charges no VAT, so no VAT is said
-      expect(said(demoInversionsNext(demoDateOf(demoSeedNow)).sessionId), '£25.00');
+      expect(says(demoInversionsNext(demoDateOf(demoSeedNow)).sessionId, '£25.00'), isTrue);
     },
   );
 

@@ -19,6 +19,6 @@
   "appointmentMoveTo": "Spostare a {when}",
   "appointmentMoved": "Il suo appuntamento è stato spostato. Il suo acconto e il suo prezzo lo seguono.",
   "meCommitmentKindAppointment": "Appuntamento",
-  "refusalSessionAppointmentNotMovable": "Si può spostare solo un appuntamento ancora da venire.",
-  "refusalSessionAppointmentTooLate": "La cancellazione gratuita è terminata: questo appuntamento non può più essere spostato."
+  "refusalSessionAppointmentNotMovable": "Si può spostare solo una prenotazione ancora da venire.",
+  "refusalSessionAppointmentTooLate": "La cancellazione gratuita è terminata: questa prenotazione non può più essere spostata."
 }

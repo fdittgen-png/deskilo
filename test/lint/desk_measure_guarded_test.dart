@@ -35,7 +35,7 @@ const _notGuardedYet = <String, String>{
   '/absences/sessions': '#5110 the sessions without a teacher; a form column; member_absence_test renders it at 390 and 1440',
   '/absences/:absenceId': '#5110 one absence; a form column; member_absence_test renders it at 390 and 1440',
   '/sessions/roster/:sessionId': '#3635 a list of people with their actions: session_roster_screen_test renders it at phone and tablet widths, and beside its day at the desk',
-  '/sessions/appointment/client': '#4356 a form: session_clients_screen_test renders it at phone and desk widths; joins the guards with the sessions guard',
+  '/sessions/appointment/client': '#4356 a board with a panel beside it, a form on a phone: appointment_desk_test and session_clients_screen_test render it at phone and desk widths; joins the guards with the sessions guard',
   '/sessions/held': '#3633 a list: session_holdings_screen_test renders it at desk width and on a phone; joins the guards with the sessions guard (S2)',
   '/settings/devices': '#4466 a form: its widget tests measure it at phone and desk widths; joins the guards with the till guard',
   // A record at its address under a guarded list.

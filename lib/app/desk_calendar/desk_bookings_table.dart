@@ -19,10 +19,10 @@ import '../../core/ui/kit/records_table.dart';
 import '../../features/events/providers/waiting_bookings.dart';
 import '../../features/reservations/domain/booking_price.dart';
 import '../../features/reservations/domain/reservation.dart';
+import '../../features/reservations/presentation/widgets/booking_range_text.dart';
 import '../../features/reservations/presentation/widgets/my_reservations_layout.dart' show myReservationStatusWords;
 import '../../features/reservations/providers/reservation_providers.dart';
 import '../../l10n/app_localizations.dart';
-import 'desk_booking_chip.dart';
 import 'desk_calendar.dart';
 
 /// The key of the records table of the desk calendar.
@@ -86,11 +86,13 @@ class _DeskBookingsTableState extends ConsumerState<DeskBookingsTable> {
   String _place(Reservation r) =>
       widget.placeNames[bookingTargetId(r)] ?? r.spaceLabel ?? '';
 
+  /// The member's name, or '' while the names are not read.
+  String _who(Reservation r) => widget.names[r.memberId] ?? '';
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    final names = widget.names;
     final period = widget.period;
     final prices = period == null || !_drawn
         ? const <String, BookingPrice>{}
@@ -104,7 +106,7 @@ class _DeskBookingsTableState extends ConsumerState<DeskBookingsTable> {
       rows: widget.bookings,
       keyOf: (r) => r.id,
       initialQuery: const RecordsQuery(sortColumn: 'from'),
-      searchText: (r) => '${deskBookingWho(names, r)} ${_place(r)}',
+      searchText: (r) => '${_who(r)} ${_place(r)}',
       onOpen: widget.onOpen,
       amountOf: (r) => switch (prices[r.id]) {
         final p? when p.isCharge => (currency: p.currency!, minor: p.amountCents!),
@@ -122,9 +124,9 @@ class _DeskBookingsTableState extends ConsumerState<DeskBookingsTable> {
           label: l10n.calendarDeskColumnMember,
           flex: 3,
           hideable: false,
-          sortKey: (r) => deskBookingWho(names, r).toLowerCase(),
+          sortKey: (r) => _who(r).toLowerCase(),
           cell: (_, r) => Text(
-            deskBookingWho(names, r),
+            _who(r),
             overflow: TextOverflow.ellipsis,
           ),
         ),
@@ -184,8 +186,8 @@ class _DeskBookingsTableState extends ConsumerState<DeskBookingsTable> {
       ],
       cardBuilder: (context, r) => Card(
         child: ListTile(
-          title: Text(deskBookingWho(names, r)),
-          subtitle: Text('${_place(r)} · ${deskBookingRange(context, r)}'),
+          title: Text(_who(r)),
+          subtitle: Text('${_place(r)} · ${bookingRangeText(context, format, l10n, r.startsAt, r.endsAt)}'),
           onTap: () => widget.onOpen(r),
         ),
       ),

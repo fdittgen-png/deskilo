@@ -138,46 +138,66 @@ class _ReassignForm {
     ],
   );
 
-  /// Sends the reassignment; null when done, else the refusal (or the lost answer) in the desk's words. The room is
-  /// named only when another one was chosen: none named keeps the appointment's own.
+  /// Sends the reassignment. The room is named only when another one was chosen: none named keeps the appointment's own.
   Future<String?> _send(AppointmentReassignCommands commands, AppLocalizations l10n) async {
-    final room = _room == rooms.firstOrNull?.id ? null : _room;
+    final to = candidates.firstWhere((p) => p.id == _practitioner), kept = rooms.firstOrNull;
     final refused = await commands.send(workspaceId, (
       sessionId: session.id,
-      practitionerId: _practitioner!,
-      roomId: room,
+      practitionerId: to.id,
+      roomId: _room == kept?.id ? null : _room,
     ));
-    if (refused == null) return null;
-    return _refusalWords(l10n, refused) ??
-        serverAnswerText(l10n, refused) ??
-        knownRefusalText(l10n, refused) ??
-        l10n.sessionSaveFailed;
+    return refused == null
+        ? null
+        : reassignRefusalText(l10n, format, refused, session, to.name, roomKind: kept?.kind.trim() ?? '');
   }
+}
 
-  /// A refusal the desk names in its own words: the practitioner who does not give the service, who is not free then
-  /// (with their next free time), or no room free then; null for any other.
-  String? _refusalWords(AppLocalizations l10n, Object error) {
-    final (:code, :details) = refusalCodeOf(error);
-    if (code != DkCode.dko08) return null;
-    final at = format.time(session.startsAt);
-    return switch (SessionRefusal.of(code, details).reason) {
-      SessionBookingRefusal.notDelivered => l10n.appointmentReassignNotDelivered(chosenName, session.serviceName),
-      SessionBookingRefusal.practitionerBusy => switch (reassignNextFree(details)) {
-        final next? => l10n.appointmentReassignBusyNext(chosenName, at, _when(next)),
-        null => l10n.appointmentReassignBusy(chosenName, at),
-      },
-      SessionBookingRefusal.noRoom => switch (rooms.firstOrNull?.kind.trim() ?? '') {
-        '' => l10n.appointmentReassignNoRoom(at),
-        final kind => l10n.appointmentReassignNoRoomOfKind(kind.toLowerCase(), at),
-      },
-      _ => null,
-    };
-  }
+/// Why [session] did not go to the practitioner [name], in the desk's words; [roomKind] is the kind of room it needs, where
+/// that is known.
+String reassignRefusalText(
+  AppLocalizations l10n,
+  AppFormat format,
+  Object refused,
+  BookableSession session,
+  String name, {
+  String roomKind = '',
+}) =>
+    _refusalWords(l10n, format, refused, session, name, roomKind) ??
+    serverAnswerText(l10n, refused) ??
+    knownRefusalText(l10n, refused) ??
+    l10n.sessionSaveFailed;
 
-  /// A next free time: its hour on the appointment's own day, its day and hour on another.
-  String _when(DateTime next) {
-    final day = format.dates(DateShape.weekdayMonthDay);
-    final sameDay = day.format(format.wall(next)) == day.format(format.wall(session.startsAt));
-    return sameDay ? format.time(next) : '${day.format(format.wall(next))} ${format.time(next)}';
-  }
+/// A refusal the desk names in its own words: the practitioner [name] who does not give the service, who is not free then
+/// (with their next free time), or no room free then; null for any other.
+String? _refusalWords(
+  AppLocalizations l10n,
+  AppFormat format,
+  Object error,
+  BookableSession session,
+  String name,
+  String roomKind,
+) {
+  final (:code, :details) = refusalCodeOf(error);
+  if (code != DkCode.dko08) return null;
+  final at = format.time(session.startsAt);
+  return switch (SessionRefusal.of(code, details).reason) {
+    SessionBookingRefusal.notDelivered => l10n.appointmentReassignNotDelivered(name, session.serviceName),
+    SessionBookingRefusal.practitionerBusy => switch (reassignNextFree(details)) {
+      final next? => l10n.appointmentReassignBusyNext(name, at, _when(format, next, session)),
+      null => l10n.appointmentReassignBusy(name, at),
+    },
+    SessionBookingRefusal.noRoom when roomKind.isNotEmpty => l10n.appointmentReassignNoRoomOfKind(
+      roomKind.toLowerCase(),
+      at,
+    ),
+    SessionBookingRefusal.noRoom => l10n.appointmentReassignNoRoom(at),
+    _ => null,
+  };
+}
+
+/// A next free time: its hour on the appointment's own day, its day and hour on another.
+String _when(AppFormat format, DateTime next, BookableSession session) {
+  final day = format.dates(DateShape.weekdayMonthDay);
+  final sameDay = day.format(format.wall(next)) == day.format(format.wall(session.startsAt));
+  return sameDay ? format.time(next) : '${day.format(format.wall(next))} ${format.time(next)}';
 }

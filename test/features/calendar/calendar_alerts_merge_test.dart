@@ -2,9 +2,8 @@
 //
 // Invariant: the calendar is where alerts and events live. With the calendar
 // hub on there is no Alerts destination; the Calendar carries the pending
-// count, offers an Alerts view beside Agenda · Week · Month, the bell and the
-// /events path land on that view, and the feed in it is the same one the
-// inbox showed (decisions on top, filters below).
+// count. What its Alerts tab holds, and who opens it, is proven with the
+// calendar's page.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/shell/shell_bottom_bar.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
@@ -14,7 +13,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_event_repository.dart';
 import '../../helpers/mock_providers.dart';
-import '../../helpers/navigation.dart';
 
 WorkspaceEvent _pending(String id) => WorkspaceEvent(
   id: id,
@@ -63,48 +61,6 @@ void main() {
       findsNothing,
     );
     expect(find.descendant(of: bar, matching: find.text('2')), findsOneWidget);
-  });
-
-  testWidgets('the Alerts view sits beside Agenda, Week and Month', (
-    tester,
-  ) async {
-    await _pump(tester);
-    await tapNavIcon(tester, Icons.calendar_month_outlined);
-    final switcher = find.byKey(const ValueKey('calendar-view-switch'));
-    expect(
-      find.descendant(
-        of: switcher,
-        matching: find.byIcon(Icons.notifications_outlined),
-      ),
-      findsOneWidget,
-    );
-    expect(find.byKey(const ValueKey('calendar-alerts-view')), findsNothing);
-
-    // The icon wears the pending-count badge: the segment is tapped by its
-    // tooltip, which is the whole segment.
-    await tester.tap(
-      find.descendant(of: switcher, matching: find.byTooltip('Alerts')),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('calendar-alerts-view')), findsOneWidget);
-    expect(find.byKey(const ValueKey('inbox-messenger-door')), findsOneWidget);
-    // Back to a date view leaves the alerts.
-    await tester.tap(
-      find.descendant(
-        of: switcher,
-        matching: find.byIcon(Icons.view_agenda_outlined),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('calendar-alerts-view')), findsNothing);
-  });
-
-  testWidgets('the bell lands on the calendar\'s Alerts view', (tester) async {
-    await _pump(tester);
-    await tester.tap(find.byKey(const ValueKey('shell-events-bell')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('calendar-alerts-view')), findsOneWidget);
-    expect(find.byType(ShellBottomBar), findsOneWidget);
   });
 
   testWidgets('without the calendar hub the inbox destination remains', (

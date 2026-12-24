@@ -343,8 +343,8 @@ bool Function(DateTime day)? _dayOpenPredicate(WidgetRef ref) {
   return (day) => isWorkspaceOpenOn(day, openWeekdays, closures);
 }
 
-/// Day view: the selected day's per-seat timeline in everyone mode — see who
-/// else is booked; own blocks open the detail sheet.
+/// Day view: the selected day's per-seat timeline — see who else is booked and
+/// what is free; own blocks open the detail sheet.
 class ReserveDayView extends ConsumerWidget {
   const ReserveDayView({super.key, required this.host});
 
@@ -367,20 +367,11 @@ class ReserveDayView extends ConsumerWidget {
     return DayTimeline(
       day: selectedDay,
       reservations: active,
-      everyone: true,
       myMemberId: myMemberId,
       onReservationTap: host.openReservation,
-      // The hub's Day view is an AVAILABILITY surface: every seat row
-      // renders, and tapping a row's free area books the selected window on
-      // that seat (no more look-but-can't-book).
-      showFreeSeats: true,
       dayOpen: _dayOpenPredicate(ref)?.call(selectedDay) ?? true,
-      onFreeSeatTap: (seat) => host.bookingSheet(
-        seat,
-        active,
-        host.bookingWindow,
-      ),
-      // #2631 — a room is booked at the hour that was tapped.
+      // A tap on a row's free area books the selected window on that seat;
+      // a room is booked at the hour that was tapped (#2631).
       onFreeSeatTapAt: (seat, at) => host.bookingSheet(
         seat,
         active,
