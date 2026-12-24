@@ -7,6 +7,7 @@
 import '../../../core/codes/dk_code.dart';
 import 'client_consent.dart';
 import 'client_record.dart';
+import 'client_record_reads.dart';
 
 /// Why the server refused a client record command, read from its code and detail.
 enum ClientRecordRefusal {
@@ -66,9 +67,28 @@ class ClientNoteDraft {
       body.trim().isNotEmpty && body.length <= ClientRecordLimits.noteBody && category != ClientRecordCategory.unknown;
 }
 
+/// The rights on the client records that open something to read, as the store kept in memory asks for them.
+enum ClientRecordRight { read, administer, recordConsent, audit }
+
 /// What the person may do on a customer's client records, as their rights say; the server decides again.
 class ClientRecordRights {
-  const ClientRecordRights({required this.canWrite, required this.canRecordConsent, required this.isCustomer});
+  const ClientRecordRights({
+    required this.canWrite,
+    required this.canRecordConsent,
+    required this.isCustomer,
+    this.seesRecords = true,
+    this.canAudit = false,
+    this.canExport = false,
+  });
+
+  /// Reads the records and the consents. False for a person who may only see who read: nothing of a record is asked.
+  final bool seesRecords;
+
+  /// Sees who read the client's record (auditClientRecords).
+  final bool canAudit;
+
+  /// Exports the record for the client (administerClientRecords).
+  final bool canExport;
 
   /// Opens records and writes notes (writeClientRecords).
   final bool canWrite;
@@ -109,6 +129,19 @@ abstract interface class ClientRecordRepository {
     String memberId,
     ConsentDraft draft, {
     required int expectedVersion,
+    required String requestId,
+  });
+
+  /// One page of who read the record of the client [id], or of what the reader [id] read, newest first. [after] is the
+  /// key the page before gave, null for the first. Asking for the list is no read of a record.
+  Future<ClientRecordReadsPage> reads(String workspaceId, ClientRecordReadsBy by, String id, {Object? after});
+
+  /// Exports the record of the client [memberId] for the client, with the [reason]. The same [requestId] is the same
+  /// export; every answer is a read of its own.
+  Future<ClientRecordExport> export(
+    String workspaceId, {
+    required String memberId,
+    required String reason,
     required String requestId,
   });
 }

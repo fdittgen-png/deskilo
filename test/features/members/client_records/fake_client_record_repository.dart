@@ -9,6 +9,7 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/members/domain/client_consent.dart';
 import 'package:deskilo/features/members/domain/client_record.dart';
+import 'package:deskilo/features/members/domain/client_record_reads.dart';
 import 'package:deskilo/features/members/domain/client_record_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -158,4 +159,17 @@ class FakeClientRecordRepository implements ClientRecordRepository {
       return latest + 1;
     },
   );
+
+  /// The list of reads and the export are proved on the store that keeps them (InMemoryClientRecords).
+  @override
+  Future<ClientRecordReadsPage> reads(String workspaceId, ClientRecordReadsBy by, String id, {Object? after}) =>
+      throw UnimplementedError();
+
+  @override
+  Future<ClientRecordExport> export(
+    String workspaceId, {
+    required String memberId,
+    required String reason,
+    required String requestId,
+  }) => throw UnimplementedError();
 }
