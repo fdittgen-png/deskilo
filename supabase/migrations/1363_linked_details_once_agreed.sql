@@ -122,6 +122,8 @@ begin
                             'link_id', v_link, 'record_id', v_record);
 end;
 $fn$;
+revoke execute on function public.business_link_mirror(text, uuid, uuid, uuid, uuid, uuid, timestamptz, text, boolean)
+  from public, anon, authenticated;
 
 -- The links asked of this business as a customer, each with its own supplier record that fits (match), if there is one.
 -- restates 1357
@@ -144,6 +146,8 @@ begin
      where l.target_workspace_id = p_workspace_id), '[]'::jsonb);
 end;
 $fn$;
+revoke execute on function public.billing_party_links_asked_v1(uuid) from public, anon;
+grant execute on function public.billing_party_links_asked_v1(uuid) to authenticated;
 
 -- The links asked of this business as a teacher or a supplier; a supplier's with its own customer that fits (match).
 -- restates 1357
@@ -166,6 +170,8 @@ begin
      where l.target_workspace_id = p_workspace_id), '[]'::jsonb);
 end;
 $fn$;
+revoke execute on function public.party_links_asked_v1(uuid) from public, anon;
+grant execute on function public.party_links_asked_v1(uuid) to authenticated;
 
 notify pgrst, 'reload schema';
 select public.set_deskilo_schema_version(1363);
