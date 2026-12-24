@@ -11,7 +11,11 @@ import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_session.dart';
 import 'package:deskilo/features/money/domain/customer_statement.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_quote_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/suppliers_desk.dart';
+import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
 import 'package:deskilo/features/money/providers/customer_statement_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_balance_provider.dart';
@@ -19,10 +23,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
-import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
-import 'package:deskilo/features/money/presentation/screens/customer_quote_editor_screen.dart';
-import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
 import '../../helpers/demo_journey.dart';
 
 const _customer = 'demo-customer-lumi', _supplier = 'demo-supplier-lumi';
