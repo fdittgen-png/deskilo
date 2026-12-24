@@ -57635,6 +57635,99 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get supplierCreditNoteAmount => 'Montant repris, TVA comprise';
+
+  @override
+  String supplierCreditNoteAtMost(String most) {
+    return 'Au plus $most';
+  }
+
+  @override
+  String supplierCreditNoteBillOwes(String amount) {
+    return 'Il restera $amount à payer sur la facture';
+  }
+
+  @override
+  String get supplierCreditNoteBillPick => 'Quelle facture corrige-t-il ?';
+
+  @override
+  String supplierCreditNoteBilled(String what) {
+    return 'Sur la facture : $what';
+  }
+
+  @override
+  String get supplierCreditNoteDate => 'Date de l\'avoir';
+
+  @override
+  String supplierCreditNoteDateBefore(String date) {
+    return 'C\'est avant la date de la facture, $date.';
+  }
+
+  @override
+  String supplierCreditNoteForBill(String reference) {
+    return 'Pour la facture $reference';
+  }
+
+  @override
+  String get supplierCreditNoteHint =>
+      'Le fournisseur annule une partie d\'une facture';
+
+  @override
+  String get supplierCreditNoteLines => 'Ce qui est repris';
+
+  @override
+  String get supplierCreditNoteNoBills =>
+      'Aucune facture approuvée à corriger. Un avoir nomme toujours la facture qu\'il corrige.';
+
+  @override
+  String get supplierCreditNoteNothing =>
+      'Rien n\'est encore repris. Indiquez-le sur au moins une ligne.';
+
+  @override
+  String get supplierCreditNoteNothingLeft => 'Déjà crédité';
+
+  @override
+  String get supplierCreditNoteNumber => 'Numéro de l\'avoir';
+
+  @override
+  String get supplierCreditNoteNumberMissing =>
+      'Saisissez le numéro imprimé sur l\'avoir';
+
+  @override
+  String get supplierCreditNoteOpenBills => 'Factures ouvertes et bloquées';
+
+  @override
+  String get supplierCreditNoteOtherBill => 'Choisir une autre facture';
+
+  @override
+  String get supplierCreditNotePaidBills => 'Factures payées';
+
+  @override
+  String get supplierCreditNoteQuantity => 'Quantité reprise';
+
+  @override
+  String get supplierCreditNoteRecord => 'Enregistrer l\'avoir';
+
+  @override
+  String get supplierCreditNoteRefused =>
+      'L\'avoir n\'a pas été enregistré. Vos saisies sont toujours là ; réessayez.';
+
+  @override
+  String get supplierCreditNoteSaveDraft => 'Enregistrer le brouillon';
+
+  @override
+  String supplierCreditNoteSupplierOwes(String amount) {
+    return 'Le fournisseur vous devra $amount';
+  }
+
+  @override
+  String get supplierCreditNoteTitle => 'Avoir d\'un fournisseur';
+
+  @override
+  String get supplierCreditNoteUnreadable =>
+      'Saisissez un nombre, par exemple 5';
+
+  @override
   String get supplierFieldEdited => 'Modifié par vous';
 
   @override

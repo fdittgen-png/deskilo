@@ -5,6 +5,7 @@
 // (managePurchases for a bill, purchases on); this refuses only what cannot
 // be a document at all.
 import '../domain/purchase.dart';
+import '../domain/supplier_credit_note.dart';
 
 class PurchaseCommands {
   const PurchaseCommands(this._repository);
@@ -23,6 +24,11 @@ class PurchaseCommands {
     if (draft.lines.any((l) => l.taxCents != null && (l.taxCents! < 0 || l.taxCents! > l.grossCents))) return null;
     return _repository.saveDraft(workspaceId, requestId, draft);
   }
+
+  /// Saves [draft], a credit note of a supplier for its bill, as a draft under [requestId] (the same id retries the same
+  /// save). Null, nothing sent, when it takes nothing back.
+  Future<String?> saveCreditNote(String workspaceId, String requestId, SupplierCreditNoteDraft draft) async =>
+      draft.grossCents <= 0 ? null : _repository.saveDraft(workspaceId, requestId, draft);
 
   /// Files the draft bill [change] names under its new category, and changes nothing else, under [requestId] (the same
   /// id retries the same change). Returns the bill's next revision and category; null, nothing sent, for a document

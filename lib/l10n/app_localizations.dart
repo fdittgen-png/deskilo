@@ -88302,6 +88302,156 @@ abstract class AppLocalizations {
   /// **'Contacts of {supplier}'**
   String supplierContactsTitle(String supplier);
 
+  /// Field of a line of a credit note that has no quantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount taken back, with VAT'**
+  String get supplierCreditNoteAmount;
+
+  /// Refuses more than what is left of a line of the bill.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {most}'**
+  String supplierCreditNoteAtMost(String most);
+
+  /// Under the total of a credit note for an unpaid bill.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill then owes {amount}'**
+  String supplierCreditNoteBillOwes(String amount);
+
+  /// Heading over the bills a credit note can name.
+  ///
+  /// In en, this message translates to:
+  /// **'Which bill does it correct?'**
+  String get supplierCreditNoteBillPick;
+
+  /// Quantity and amount the bill charges for a line.
+  ///
+  /// In en, this message translates to:
+  /// **'On the bill: {what}'**
+  String supplierCreditNoteBilled(String what);
+
+  /// Field for the date printed on the credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of the credit note'**
+  String get supplierCreditNoteDate;
+
+  /// Said under the date of a credit note that is earlier than its bill; it may be saved all the same.
+  ///
+  /// In en, this message translates to:
+  /// **'This is before the date of the bill, {date}.'**
+  String supplierCreditNoteDateBefore(String date);
+
+  /// The bill a credit note corrects.
+  ///
+  /// In en, this message translates to:
+  /// **'For bill {reference}'**
+  String supplierCreditNoteForBill(String reference);
+
+  /// Under the entry of a supplier's credit note in Add purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier takes back part of a bill'**
+  String get supplierCreditNoteHint;
+
+  /// Heading over the lines of a credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'What is taken back'**
+  String get supplierCreditNoteLines;
+
+  /// Said in the form of a credit note when there is no bill to choose.
+  ///
+  /// In en, this message translates to:
+  /// **'No approved bill to correct. A credit note always names the bill it corrects.'**
+  String get supplierCreditNoteNoBills;
+
+  /// Refuses a credit note whose lines are all at zero.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is taken back yet. Enter it on at least one line.'**
+  String get supplierCreditNoteNothing;
+
+  /// In place of the field of a line that earlier credit notes took back whole.
+  ///
+  /// In en, this message translates to:
+  /// **'Already credited'**
+  String get supplierCreditNoteNothingLeft;
+
+  /// Field for the number printed on the credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of the credit note'**
+  String get supplierCreditNoteNumber;
+
+  /// Under the empty number field of a credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the number printed on the credit note'**
+  String get supplierCreditNoteNumberMissing;
+
+  /// Heading over the unpaid bills a credit note can name.
+  ///
+  /// In en, this message translates to:
+  /// **'Open and held bills'**
+  String get supplierCreditNoteOpenBills;
+
+  /// Button beside the chosen bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another bill'**
+  String get supplierCreditNoteOtherBill;
+
+  /// Heading over the paid bills a credit note can name.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid bills'**
+  String get supplierCreditNotePaidBills;
+
+  /// Field of one line of a credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity taken back'**
+  String get supplierCreditNoteQuantity;
+
+  /// Button on a supplier's bill and on an order whose rejected goods were billed.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the credit note'**
+  String get supplierCreditNoteRecord;
+
+  /// A credit note was refused by the server; the form stays open.
+  ///
+  /// In en, this message translates to:
+  /// **'The credit note was not saved. Your entries are still here; try again.'**
+  String get supplierCreditNoteRefused;
+
+  /// Button of the form of a credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get supplierCreditNoteSaveDraft;
+
+  /// Under the total of a credit note that goes beyond what the bill still owes.
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier then owes you {amount}'**
+  String supplierCreditNoteSupplierOwes(String amount);
+
+  /// Title of the form that records a supplier's credit note, and its entry in Add purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note of a supplier'**
+  String get supplierCreditNoteTitle;
+
+  /// Refuses a quantity that cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number, for example 5'**
+  String get supplierCreditNoteUnreadable;
+
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:
