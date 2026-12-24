@@ -89,7 +89,7 @@ Future<Uint8List> buildLayoutPdf({
           pageFormat: format,
           theme: theme,
           margin: pw.EdgeInsets.fromLTRB(margin, marginTop, margin, marginBottom),
-          build: (context) => _rollColumn(document, ctx, place, contentH, leadingBody, [
+          build: (context) => _rollColumn(document, ctx, place, leadingBody, [
             ...under,
             ..._signatureOf(signatureLabel, signature),
           ], watermark),
@@ -149,8 +149,8 @@ List<pw.Widget> _signatureOf(String label, String signature) => signature.isEmpt
 
 /// #4481 -- a till roll is one page as long as what it carries: its header, the body and its footer in one column, and
 /// the [watermark] as a line above and below them. Across a strip of any length no diagonal word could be read.
-pw.Widget _rollColumn(LayoutDocument document, _Box ctx, RecipientPlacement place, double contentH,
-        List<pw.Widget> leadingBody, List<pw.Widget> additionalBody, String watermark) =>
+pw.Widget _rollColumn(LayoutDocument document, _Box ctx, RecipientPlacement place, List<pw.Widget> leadingBody,
+        List<pw.Widget> additionalBody, String watermark) =>
     pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.stretch,
       children: [
@@ -158,7 +158,7 @@ pw.Widget _rollColumn(LayoutDocument document, _Box ctx, RecipientPlacement plac
         ctx.zone(document.header),
         ...place.recipientInFlow(),
         ...leadingBody,
-        ...ctx.children(document.body.children, height: contentH),
+        ...ctx.children(document.body.children, height: ctx.h),
         ...additionalBody,
         ctx.zone(document.footer, bottomAligned: true),
         ..._rollMark(watermark),

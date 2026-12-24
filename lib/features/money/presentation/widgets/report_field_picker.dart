@@ -215,7 +215,7 @@ const _loopMarkup = <ReportPlaceholder, String>{
   ReportPlaceholder.bookRows:
       '{% for row in book_rows %}{{ row.label }} | {{ row.debit }} | {{ row.credit }} | {{ row.balance }}{% endfor %}',
   ReportPlaceholder.statusMembers:
-      '{% for m in status_members %}{{ m.number }} {{ m.name }} ({{ m.pct }} %) | {{ m.invoiced }} / {{ m.paid }}{% endfor %}',
+      '{% for m in status_members %}{{ m.number }} {{ m.name }} | {{ m.invoiced }} / {{ m.paid }}{% endfor %}',
   ReportPlaceholder.receiptTenders:
       '{% for t in receipt_tenders %}{{ t.label }} | {{ t.amount }}{% endfor %}',
   ReportPlaceholder.taxRules:
