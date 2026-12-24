@@ -19,6 +19,12 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers/screens/demo_journeys.dart';
 import '../helpers/screens/desk_calendar.dart' show goTo;
 
+/// What scrolls the rows of the services' table.
+Finder _rows() => find.descendant(
+  of: find.byKey(const ValueKey('records-rows')),
+  matching: find.byWidgetPredicate((w) => w is Scrollable && w.axis == Axis.vertical),
+);
+
 void main() {
   testWidgets('the owner publishes a service; the page shows it; a stranger '
       'finds it by name and by kind, Zurich beside it in francs', (
@@ -29,6 +35,9 @@ void main() {
     // Services: the owner marks each service public.
     Future<void> markPublic(String name) async {
       await goTo(tester, '/services');
+      // the business's classes stand in the same list, so a service further down is scrolled to
+      await tester.scrollUntilVisible(find.text(name), 200, scrollable: _rows());
+      await tester.pumpAndSettle();
       await tester.tap(find.text(name));
       await tester.pumpAndSettle();
       final public = find.byKey(const ValueKey('services-public'));
@@ -42,7 +51,8 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    for (final name in ['Coffee', 'Printing', 'Locker']) {
+    // in the order of the table, so each one is found by scrolling down
+    for (final name in ['Coffee', 'Locker', 'Printing']) {
       await markPublic(name);
     }
 

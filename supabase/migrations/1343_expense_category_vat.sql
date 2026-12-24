@@ -282,4 +282,4 @@ end;
 $function$;
 revoke execute on function public.save_purchase_draft_v1(uuid, uuid, integer, jsonb) from public, anon;
 
-select public.set_deskilo_schema_version(1342);
+select public.set_deskilo_schema_version(1343);

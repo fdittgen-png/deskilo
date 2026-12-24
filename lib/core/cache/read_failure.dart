@@ -26,6 +26,15 @@ enum ReadFailure {
   other,
 }
 
+/// Whether the server says that THIS person may not read it, so that what a page showed before must go. A login that ran
+/// out is not that: a device that wakes up after an hour asks with the old one, renews it and is answered again.
+bool refusesTheReader(Object error) {
+  if (classifyReadFailure(error) != ReadFailure.denied) return false;
+  if (isAuthError(error)) return authStatusCode(error) == 403;
+  return const {PgCode.insufficientPrivilege, '403'}.contains(serverErrorCode(error));
+}
+
+/// Which kind of failure [error] is, for the words a page says about it.
 ReadFailure classifyReadFailure(Object error) {
   if (error is SocketException ||
       error is TimeoutException ||

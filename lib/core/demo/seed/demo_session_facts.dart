@@ -8,6 +8,7 @@
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 import 'package:meta/meta.dart' show visibleForTesting;
 
+import '../demo_clock.dart' show demoDateOf;
 import 'demo_session_seed.dart'
     show demoSessionPractitioners, demoSessionProducts, demoSessionRooms, demoSessionRosters, demoSessionTimetable;
 import 'demo_studio_course.dart' show demoStudioCourseDates, demoStudioCourseEntryId;
@@ -44,6 +45,15 @@ const demoStudioEmilMemberId = 'brighton-teacher-emil';
 /// The clock Studio Brighton keeps.
 const demoStudioZone = 'Europe/London';
 
+/// The clock the reference business keeps.
+const demoReferenceZone = 'Europe/Paris';
+
+/// The day of [instant] on that clock.
+DateTime demoReferenceDateOf(DateTime instant) => demoDateOf(instant);
+
+/// The timetable's entry for the one date the class of the roster [rosterId] is held on.
+String demoTodayEntryId(String rosterId) => rosterId.replaceFirst('demo-roster-session-', 'demo-timetable-today-');
+
 /// Studio Brighton's two rooms: where its classes are given, and where Emil gives his massages.
 const demoStudioARoomId = 'demo-studio-room-a';
 const demoTreatmentRoomId = 'demo-studio-room-treatment';
@@ -65,6 +75,15 @@ const demoStudioDaliaSupplier = Supplier(
   name: 'Dalia Okafor Coaching',
   contact: 'Dalia Okafor',
   city: 'Brighton',
+);
+
+/// The supplier Tom's own studio is, whom his engagement in the reference business names.
+const demoReferenceTomSupplier = Supplier(
+  id: 'demo-supplier-tom',
+  number: '90',
+  name: 'Tom Vidal Pilates',
+  contact: 'Tom Vidal',
+  city: 'Pézenas',
 );
 
 /// #5348 -- the customer Studio Brighton's appointments are booked for: its regular, Ellie Hughes.
@@ -95,12 +114,6 @@ DateTime demoStudioMovedSaturday(DateTime today) =>
 
 /// How many next free times a refusal names (as 1176's session_next_free_times is asked for).
 const demoNextFreeCount = 5;
-
-/// The room a Demo class is held in and the teacher who gives it.
-typedef DemoClassWhere = ({String room, String practitionerId});
-
-const DemoClassWhere demoLumiereClass = (room: 'Studio Lumière', practitionerId: 'demo-practitioner-ines');
-const DemoClassWhere demoCabineClass = (room: 'Cabine 2', practitionerId: 'demo-practitioner-tom');
 
 /// Hours before a class its booking is cancelled in time (the default of `sessions.cancel_deadline_hours`).
 const demoSessionCancelHours = 12;

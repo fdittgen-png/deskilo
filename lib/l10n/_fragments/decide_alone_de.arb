@@ -9,6 +9,8 @@
   "decideHistoryLine": "{what} · {amount}",
   "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} billTaxStated{Umsatzsteuer einer Rechnung angegeben} requestAccepted{Eigene Anfrage angenommen} requestDeclined{Eigene Anfrage abgelehnt} other{Entschieden}}",
   "eventTypeSoleDecision": "Allein entschieden",
+  "eventTypePurchaseHoldEnded": "Zurückhaltung einer Rechnung beendet",
+  "eventPurchaseHoldEnded": "Die Gutschrift {credit} hat die Zurückhaltung der Rechnung {bill} beendet.",
   "eventTypePurchaseTaxQualified": "Umsatzsteuer einer Rechnung angegeben",
   "eventPurchaseTaxQualified": "{actor} hat die Umsatzsteuer der Rechnung {reference} angegeben",
   "eventSoleDecision": "{actor} hat als einzige dazu berechtigte Person entschieden: {what} · {amount}",

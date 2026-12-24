@@ -41,7 +41,10 @@ Matcher _refused(String code, [String? reason]) => isA<PostgrestException>()
 
 /// The first answer is lost on the way back; the request ids it was asked with are kept.
 class _LosesFirst implements SessionSubstitutePort {
-  _LosesFirst(this.inner);
+  _LosesFirst(this.inner, this.lost);
+
+  /// How the first answer is lost.
+  final Object lost;
 
   final SessionSubstitutePort inner;
   final List<String> ids = [];
@@ -51,7 +54,8 @@ class _LosesFirst implements SessionSubstitutePort {
       required String note}) async {
     ids.add(requestId);
     final answer = await inner.ask(workspaceId, requestId: requestId, sessionId: sessionId, note: note);
-    if (ids.length == 1) throw Exception('SocketException: connection reset');
+    // ignore: only_throw_errors -- each way an answer is lost
+    if (ids.length == 1) throw lost;
     return answer;
   }
 }
@@ -159,10 +163,15 @@ void main() {
     expect(_key('roster-substitute-$_barre'), findsNothing);
   });
 
-  testWidgets('a lost answer is sent again under the same request id, and the request is made once', (tester) async {
+  for (final lost in [
+    Exception('SocketException: connection reset'),
+    TimeoutException('no answer'),
+    const PostgrestException(message: 'Bad Gateway', code: '502'),
+  ]) {
+  testWidgets('a lost answer is sent again under the same request id, and the request is made once (${lost.runtimeType})', (tester) async {
     final roster = _roster();
     final inner = InMemorySessionSubstitute(roster);
-    final port = _LosesFirst(inner);
+    final port = _LosesFirst(inner, lost);
     await _pump(tester, roster, port);
     await _ask(tester, _pilates);
     expect(find.textContaining('Sending it again is safe'), findsOneWidget);
@@ -173,4 +182,5 @@ void main() {
     expect(inner.asked, hasLength(1));
     expect(_key('substitute-send'), findsNothing);
   });
+  }
 }

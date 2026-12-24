@@ -220,6 +220,9 @@ enum EventType {
   /// The tax of an approved supplier's bill was stated afterwards. A notice, never waiting.
   purchaseTaxQualified('purchase_tax_qualified'),
 
+  /// A supplier's credit note made a held bill agree with the accepted goods, which ended its hold.
+  purchaseHoldEnded('purchase_hold_ended'),
+
   /// #1088 — a wire word THIS build does not know. The `events.type`
   /// constraint has been widened six times; a client that has not been
   /// updated yet must still show the rest of the feed, and must still

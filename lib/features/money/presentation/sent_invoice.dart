@@ -11,6 +11,7 @@ import '../../../core/privacy/recording_providers.dart';
 import '../../../core/trace/guarded.dart';
 import '../providers/billing_customer_providers.dart';
 import '../providers/invoice_book_providers.dart';
+import '../providers/invoice_by_id_provider.dart';
 import '../providers/recorded_billing_customers.dart';
 import '../providers/recorded_invoices.dart';
 import 'quotes/quote_text.dart';
@@ -90,7 +91,10 @@ class SentInvoice {
       action: () async {
         final archive = {for (final i in await ref.read(invoicesProvider.future)) i.id: i};
         // one that is not there stops the action: a document never carries an invented name
-        sent = [for (final i in shown) archive[i.id] ?? (throw InvoiceNotInArchive(i.id))];
+        sent = [
+          for (final i in shown)
+            archive[i.id] ?? await ref.read(invoiceByIdProvider(i.id).future) ?? (throw InvoiceNotInArchive(i.id)),
+        ];
       },
     );
     return context.mounted ? sent : null;

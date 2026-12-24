@@ -79,6 +79,29 @@ PurchaseObligation demoRestate(
   hold: hold ?? o.hold,
 );
 
+/// [o] at the same revision, with the credit [notes] applied to its bill.
+PurchaseObligation demoWithNotes(PurchaseObligation o, List<SupplierCredit> notes) => PurchaseObligation(
+  id: o.id,
+  purchaseId: o.purchaseId,
+  creditorKind: o.creditorKind,
+  creditorId: o.creditorId,
+  creditorName: o.creditorName,
+  amountCents: o.amountCents,
+  currency: o.currency,
+  state: o.state,
+  dueOn: o.dueOn,
+  paidCents: o.paidCents,
+  appliedCents: o.appliedCents,
+  remainingCents: o.remainingCents,
+  revision: o.revision,
+  mine: o.mine,
+  own: o.own,
+  allocations: o.allocations,
+  appliedInvoice: o.appliedInvoice,
+  hold: o.hold,
+  creditNotes: notes,
+);
+
 /// #4968 -- [o] held for a variance, [expectedCents] being what the accepted goods came to.
 PurchaseObligation demoHeld(PurchaseObligation o, int expectedCents) => demoRestate(
   o,
@@ -126,14 +149,17 @@ PurchaseDetail _restated(
     supplierName: d.supplierName,
     supplierNumber: d.supplierNumber,
     dueOn: d.dueOn,
+    originalDocumentId: d.originalDocumentId,
   );
 }
 
-/// [d] as its detail reads, with the [obligations] it gave rise to and what the books take from it ([booking]).
+/// [d] as its detail reads, with the [obligations] it gave rise to, what the books take from it ([booking]) and, for an
+/// applied credit note, what it did ([credit]).
 PurchaseDetail demoWithObligations(
   PurchaseDetail d,
   List<PurchaseObligation> obligations, {
   PurchaseBooking booking = const PurchaseBooking(),
+  SupplierCredit? credit,
 }) => PurchaseDetail(
   summary: d.summary,
   revision: d.revision,
@@ -144,6 +170,8 @@ PurchaseDetail demoWithObligations(
   supplierNumber: d.supplierNumber,
   dueOn: d.dueOn,
   booking: booking,
+  originalDocumentId: d.originalDocumentId,
+  credit: credit,
 );
 
 /// What the approved bill [bill] owes its supplier [supplierId] in [currency], [paid] of it through [payments].
@@ -184,11 +212,13 @@ List<SettlementAllocation> demoReversed(
       SettlementAllocation(
         id: x.id,
         isReversal: false,
+        isCredit: x.isCredit,
         amountCents: x.amountCents,
         method: x.method,
         reference: x.reference,
         paidOn: x.paidOn,
         reversed: true,
+        supplierCreditId: x.supplierCreditId,
       )
     else
       x,
@@ -198,11 +228,13 @@ List<SettlementAllocation> demoReversed(
     amountCents: -a.amountCents,
     method: a.method,
     reference: reason,
+    supplierCreditId: a.supplierCreditId,
   ),
 ];
 
-/// #4968 -- a refusal of the Demo's purchases, coded as the server codes it.
-PostgrestException demoRefused(String code, String message) => PostgrestException(message: message, code: code);
+/// A refusal of the Demo's purchases, coded as the server codes it, with the server's [details] when it sends any.
+PostgrestException demoRefused(String code, String message, [Map<String, Object?>? details]) =>
+    PostgrestException(message: message, code: code, details: details == null ? null : jsonEncode(details));
 
 /// Refuses the supplier's document [d] whose tax is more than a cent off a line's rate, naming the line, as the server
 /// does when a bill is sent or a credit note is set against its bill.
@@ -214,12 +246,14 @@ void demoRefuseTaxOffRate(PurchaseDetail d) {
   }
 }
 
-/// The refusal of [field] for [reason], with the server's code and detail for a named field.
-PostgrestException demoFieldRefused(String field, String reason, String message) => PostgrestException(
-  message: message,
-  code: DkCode.dkg11,
-  details: jsonEncode({'field': field, 'reason': reason}),
-);
+/// The refusal of [field] for [reason], with the server's code and detail for a named field and what else it says
+/// there ([more], such as the most that is possible).
+PostgrestException demoFieldRefused(
+  String field,
+  String reason,
+  String message, [
+  Map<String, Object?> more = const {},
+]) => demoRefused(DkCode.dkg11, message, {'field': field, 'reason': reason, ...more});
 
 /// Refuses a [draft] whose own kind is a supplier bill or credit note when the actor [mayCapture] none, as
 /// `save_purchase_draft_v1` does (DKN01) before it looks for the document the draft names: a new

@@ -45,6 +45,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/demo_classes.dart';
 import '../../helpers/screens/demo_studio.dart';
 
 const _ws = demoStudioSpaceId;
@@ -497,14 +498,14 @@ void main() {
         isNull,
         reason: 'the studio is registered for no VAT',
       );
-      // three places of its classes are owed too, 53.00 together, in the same currency
+      // the one place of the course that is owed; nobody owes a class of the studio
       Future<(int, int)> open() async {
         final all = (await demo.read(openPlacesPortProvider).open(_ws)).single;
         expect(all.currency, 'GBP');
         return (all.places, all.openMinor);
       }
 
-      expect(await open(), (4, 14300));
+      expect(await open(), (1, 9000));
 
       final done = await demo
           .read(sessionCourseCommandsProvider)
@@ -527,7 +528,7 @@ void main() {
             how: SettleHow.invoice,
           );
       expect(paid.number, isNot(anyOf(isNull, demoStudioCourseInvoiceNumber)));
-      expect(await open(), (4, 14300));
+      expect(await open(), (1, 9000));
       final timetable = demo.read(sessionTimetableRepositoryProvider);
       final entry = (await timetable.entries(_ws))
           .singleWhere((e) => e.id == demoStudioCourseEntryId);
@@ -572,7 +573,7 @@ void main() {
             bookingId: priya.bookingId,
             how: SettleHow.invoice,
           );
-      expect(await open(), (3, 5300), reason: 'its classes alone');
+      expect(await demo.read(openPlacesPortProvider).open(_ws), isEmpty, reason: 'nobody owes a class of the studio');
       expect(tester.takeException(), isNull);
     },
   );

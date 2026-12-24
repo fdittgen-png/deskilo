@@ -16,6 +16,8 @@ import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/class_book.dart';
+
 void main() {
   // Monday 14 December 2026, 09:00 in Paris; the massages are looked for on the Tuesday
   final now = DateTime.utc(2026, 12, 14, 8);
@@ -39,7 +41,7 @@ void main() {
           appointment: AppointmentTimes(bufferAfter: 15, step: 30),
         ),
       ));
-    book = DemoSessionBooking(() => now);
+    book = classBook(() => now);
     appointments = DemoAppointments(money, book);
   });
 

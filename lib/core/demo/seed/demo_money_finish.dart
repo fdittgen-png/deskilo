@@ -31,7 +31,9 @@ void _orderDemoRegister(DemoMoney money, {String owner = 'member-1'}) {
 /// register's order and the plan prices the live statement charges (#3601).
 void finishDemoMoney(DemoMoney money, DateTime now) {
   seedDemoYearOfMoney(money, now);
-  if (!money.services.any((s) => s.id == demoStudioClassId)) money.services.add(demoStudioClass);
+  for (final offered in [demoStudioClass, ...demoStudioClasses]) {
+    if (!money.services.any((s) => s.id == offered.id)) money.services.add(offered);
+  }
   if (!money.services.any((s) => s.id == demoStudioMassageId)) money.services.add(demoStudioMassage); // #3637
   for (final pass in [...demoStudioPasses, ...demoCoworkingPasses]) { // #4578, #4718 P4
     if (!money.services.any((s) => s.id == pass.id)) money.services.add(pass);

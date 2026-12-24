@@ -16608,6 +16608,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String eventPurchaseHoldEnded(String credit, String bill) {
+    return 'La nota di credito $credit ha tolto il blocco alla fattura $bill.';
+  }
+
+  @override
   String eventPurchaseTaxQualified(String actor, String reference) {
     return '$actor ha indicato l\'IVA della fattura $reference';
   }
@@ -16970,6 +16975,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Incidente sulla privacy';
+
+  @override
+  String get eventTypePurchaseHoldEnded => 'Blocco di una fattura terminato';
 
   @override
   String get eventTypePurchaseTaxQualified => 'IVA della fattura indicata';
@@ -17909,6 +17917,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get exportSheetNamePurchaseOrders => 'Ordini di acquisto';
+
+  @override
+  String get exportSheetNamePurchaseSupplierCredits => 'Dovuto dai fornitori';
 
   @override
   String get exportSheetNameQuotaExtensions => 'Estensioni di quota';

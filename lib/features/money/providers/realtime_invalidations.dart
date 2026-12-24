@@ -52,7 +52,7 @@ final moneyInvalidations = [
     const ['events', 'ledger_entries', 'quota_extensions'],
     [memberStatementProvider, heldUsesProvider],
   ),
-  InvalidationContribution(const ['invoices'], [invoicesProvider]),
+  InvalidationContribution(const ['invoices'], [invoicesProvider, invoiceByIdProvider]),
   // A member's bill for the month is asked again when it is no longer what is left to invoice (the overview compares),
   // not at each change of an invoice; after changes that may have been missed, always.
   InvalidationContribution(const [kResyncSignal], [monthBillsProvider]),

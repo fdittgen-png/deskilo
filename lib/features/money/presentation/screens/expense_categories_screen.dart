@@ -88,12 +88,12 @@ abstract final class _Editor {
 
   /// The usual VAT as it is typed, and which of the two is no number.
   static ({CategoryVat vat, bool rateUnread, bool deductibleUnread}) _vatOf(FormControllers fields) {
-    double? read(String key) => parseDecimalInput(fields.text(key).trim(), grouping: false)?.toDouble();
-    bool unread(String key) => fields.text(key).trim().isNotEmpty && read(key) == null;
+    double? percentIn(String key) => parseDecimalInput(fields.text(key).trim(), grouping: false)?.toDouble();
+    bool notANumber(String key) => fields.text(key).trim().isNotEmpty && percentIn(key) == null;
     return (
-      vat: (ratePercent: read(_vatRate), deductiblePercent: read(_deductible)),
-      rateUnread: unread(_vatRate),
-      deductibleUnread: unread(_deductible),
+      vat: (ratePercent: percentIn(_vatRate), deductiblePercent: percentIn(_deductible)),
+      rateUnread: notANumber(_vatRate),
+      deductibleUnread: notANumber(_deductible),
     );
   }
 
