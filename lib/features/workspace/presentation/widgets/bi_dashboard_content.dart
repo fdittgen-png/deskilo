@@ -298,7 +298,11 @@ class _DashboardBuilder {
       chips: chipList,
       bars: bars(),
       compositions: compositions(),
-      notes: view.notes(result.total.current, l10n, locale),
+      // paper has nothing to open: it prints both sorts of note
+      notes: [
+        ?view.note(result.total.current, l10n, locale),
+        ...view.counted(result.total.current, l10n, locale),
+      ],
       narrative: narrative(),
       provisionalNote: chipList.isNotEmpty && provisional
           ? l10n.biProvisionalNote

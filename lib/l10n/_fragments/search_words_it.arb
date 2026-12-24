@@ -65,11 +65,22 @@
   "searchWordsFunctionEmployees": "personale, stipendio, salario, contratto di lavoro",
   "searchWordsFunctionSubscriptionInvoices": "ricorrente, ogni mese, mensile",
   "searchWordsFunctionPromotions": "saldi, offerta speciale, sconto",
+  "searchWordsFunctionProjectSchedule": "gantt, cronoprogramma, scadenza, calendario",
   "searchWordsFunctionParking": "auto, macchina, garage",
   "searchWordsFunctionMultiSite": "filiale, succursale, secondo negozio",
   "searchWordsFunctionDocuments": "file, contratti, cartella",
   "searchWordsFunctionRoleManagement": "diritti, permessi, chi può",
   "searchWordsFunctionCustomRoles": "diritti, chi può",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google calendar",
-  "searchWordsFunctionWorkspaceBranding": "logo, aspetto, grafica"
+  "searchWordsFunctionWorkspaceBranding": "logo, aspetto, grafica",
+  "searchWordsActionNewInvoice": "conto, parcella, addebito",
+  "searchWordsActionNewQuote": "offerta, stima, proposta",
+  "searchWordsActionNewOrder": "vendita, vendere, commessa",
+  "searchWordsActionNewPurchase": "spesa, ricevuta, scontrino",
+  "searchWordsActionNewPurchaseOrder": "comprare, rifornire, ordinare",
+  "searchWordsActionNewCustomer": "acquirente, contatto, committente",
+  "searchWordsActionNewSupplier": "venditore, creditore, distributore",
+  "searchWordsActionNewItem": "prodotto, merce, referenza",
+  "searchWordsActionNewProject": "incarico, commessa, lavoro",
+  "searchWordsActionInvite": "nuova persona, collega, squadra"
 }

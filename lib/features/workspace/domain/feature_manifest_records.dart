@@ -31,4 +31,14 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     defaultOn: false,
     since: 1356,
   ),
+  // Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that
+  // decides it. Asked for.
+  WorkspaceFeature.projectSchedule: FeatureManifestEntry(
+    feature: WorkspaceFeature.projectSchedule,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.standaloneInvoicing,
+    defaultOn: false,
+    since: 1360,
+  ),
 };

@@ -27,6 +27,7 @@ import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/overview_more.dart';
 import '../../helpers/pump_app.dart';
 
 const _computed = '2026-05-15T10:00:00Z';
@@ -171,6 +172,7 @@ Future<_Overview> _open(
   for (var i = 0; i < 6; i++) {
     await tester.pump(const Duration(milliseconds: 50));
   }
+  await openMoreFigures(tester);
   return overview;
 }
 

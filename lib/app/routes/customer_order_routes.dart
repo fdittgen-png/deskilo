@@ -40,6 +40,7 @@ List<RouteBase> customerOrderRoutes(RouteEnv env) {
       builder: (context, state) => CustomerOrderEditorScreen(
         orderId: state.pathParameters[_orderIdParam]!,
         showMissing: Routes.showsMissing(state.uri),
+        customerId: state.uri.queryParameters[customerQuery],
       ),
     ),
   ];

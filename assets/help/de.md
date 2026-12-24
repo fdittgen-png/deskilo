@@ -502,14 +502,24 @@ Sie öffnen den Raum und möchten zuerst sehen, was auf Sie wartet, dann die Zah
 
 1. Öffnen Sie [Überblick](app:/workspace-overview).
 2. Lesen Sie **Zu erledigen**: was auf Sie wartet, und eine Zeile, die die Anfragen zählt, über die im Raum noch niemand entschieden hat. „Nichts wartet auf Sie“ heißt, dass nichts ansteht.
-3. Lesen Sie **Kennzahlen**, gruppiert nach **Kapazität**, **Verkauf**, **Einkauf**, **Geld** und **Personen**. Tippen Sie auf eine Kachel, um zu öffnen, woher ihre Zahl kommt.
-4. Tippen Sie auf **Anpassen**, um die gewünschten Kacheln in Ihrer Reihenfolge anzuheften.
-5. Tippen Sie auf **Alle Kennzahlen** für die vollständige Analyseseite.
+3. Lesen Sie **Kennzahlen**: Die vier Zahlen, die über Ihre Art von Geschäft am meisten sagen, stehen zuerst. Tippen Sie auf eine Kachel, um zu öffnen, woher ihre Zahl kommt.
+4. Tippen Sie auf **Weitere Zahlen** für die übrigen, gruppiert nach **Kapazität**, **Verkauf**, **Einkauf**, **Geld** und **Personen**.
+5. Tippen Sie auf **Anpassen**, um die gewünschten Kacheln in Ihrer Reihenfolge anzuheften.
+6. Tippen Sie auf **Alle Kennzahlen** für die vollständige Analyseseite.
 
 **Gut zu wissen**
 
 - In einem Geschäft ohne Orte beginnt die Seite mit **Ihr Geschäft**: **Einem Kunden eine Rechnung stellen**, **Angebote**, **Kunden**, **Rechnungen** und **Me**, jeweils nur, wenn die Funktion eingeschaltet ist und Ihre Rolle sie nutzen darf.
 - Sie sehen nur die Zahlen, die Ihre Rolle lesen darf. Eine Zahl, die nicht gelesen werden konnte, sagt es und bietet **Erneut versuchen** an; eine, die der Raum nicht kennen kann, zeigt **Nicht verfügbar**. Keine davon ist je null.
+- Welche vier zuerst stehen, hängt von der gewählten Art des Geschäfts ab:
+  - Studio: **Gebuchte Plätze der nächsten Tage**, **Bald endende Karten**, **Fakturiert**, **Noch zu bezahlen**.
+  - Praxis und Salon: **Kommende Termine**, **Noch zu bezahlen**, **Fakturiert**, **Zu zahlen**.
+  - Laden: **Verkäufe heute**, **Waren zum Nachbestellen**, **Zu zahlen**, **Noch zu bezahlen**.
+  - Freiberufler:in und Dienstleistungsunternehmen: **Fakturiert**, **Noch zu bezahlen**, **Offene Angebote**, **Zu zahlen**.
+  - Coworking-Space und ein Geschäft ohne gewählte Art: **Platzauslastung**, **Aktive Mitgliedschaften**, **Fakturiert**, **Noch zu bezahlen**.
+- Eine Zahl, deren Funktion ausgeschaltet ist, die Ihre Rolle nicht lesen darf oder die keine Antwort hat, gehört nicht zu den vier: Die nächste für Ihre Art von Geschäft rückt nach. Die ohne Antwort steht unter **Weitere Zahlen** und sagt, warum.
+- Die Kacheln, die Sie anheften, stehen vor den vier, und jede steht dort nur einmal.
+- Wie eine Zahl gezählt wird, steht auf der Analyseseite unter **So wird gezählt**.
 - **Aktive Mitgliedschaften** zählt die aktiven Personen mit einem Plan über 0 oder einer laufenden Mitgliedschaft des Studios, jede einmal; die Zahl der aktiven Personen steht darunter. **Überfällige Forderungen** lässt Rechnungen ohne nachgewiesene Fälligkeit oder in der Warteschleife weg und zählt sie getrennt. Beides sind Zahlen von heute: Es wird kein Verlauf aufbewahrt.
 - **Eingänge auf der Bank** und **Ausgänge von der Bank** addieren die Konten einer Währung. Bei mehreren Konten bleiben Überträge zwischen Ihren eigenen Konten außen vor, und die Kachel sagt es. Zwei Währungen stehen in zwei Zeilen und werden nie addiert. **Unvollständig** heißt, dass für einige Tage ein Kontoauszug fehlt.
 - **Gebuchte Plätze, nächste 7 Tage** zählt die belegten Plätze der Kurse ab heute, ohne abgesagte Kurse und Termine. **Bald endende Karten** zählt die laufenden Karten, von denen wenige Kurse oder wenige Tage übrig sind; die Kachel sagt, wie viele. Jede öffnet ihre Liste und ist nur da, wenn Ihre Rolle diese Liste öffnen darf und die Funktion eingeschaltet ist.
@@ -3638,6 +3648,8 @@ Ein bestätigter Auftrag ändert sich nie. Unter **Korrekturen** öffnet **Ände
 **Vom angenommenen Angebot zur bezahlten Rechnung.** Die Seite eines Angebots und eines Auftrags bietet den nächsten Schritt als gefüllte Schaltfläche an und daneben einen weiteren Schritt, den Sie gehen können. Ein gesendetes Angebot bietet **Antwort festhalten** an. Ein angenommenes Angebot mit Waren bietet **Auftrag anlegen** an, solange Aufträge eingeschaltet sind, und daneben **Dieses Angebot berechnen**; eines nur mit Dienstleistungen bietet zuerst **Dieses Angebot berechnen** an. Ein bestätigter Auftrag, von dem noch Waren zu liefern sind, bietet zum Beispiel **Liefern · noch 12 von 20** an und daneben **Diesen Auftrag berechnen**; ist nichts mehr zu liefern oder enthält er nur Dienstleistungen, bietet er **Diesen Auftrag berechnen** an. Ein berechneter und gelieferter Auftrag bietet **Rechnung öffnen** an. Wer keine Rechnungen ausstellen darf, findet für diese Schritte keine Schaltfläche: die Seite nennt den nächsten Schritt und sagt, wer ihn gehen kann.
 
 **Wenn Ware fehlt.** Verlangt ein Auftrag mehr, als Sie haben, zeigt seine Seite unter den Zeilen die Karte **Fehlt noch**, auch bei einem Entwurf: Sie sehen es, bevor Sie bestätigen. Für jede Zeile, der etwas fehlt, sagt sie, was noch zu liefern ist und wie viel davon im Lager liegt oder unterwegs ist, zum Beispiel **8 von 12 fehlen noch: 4 im Lager**. Was anderen Aufträgen zugesagt ist, wird zuerst abgezogen. Wer einkaufen darf, sieht außerdem zu jedem am Artikel hinterlegten Lieferanten, wie viel zu kaufen ist, was es kostet und an welchem Tag es käme, verglichen mit dem gewünschten Tag; bei den weiteren steht, was sie mehr oder weniger kosten als der erste und wie viele Tage früher oder später sie liefern. Wählen Sie je Zeile einen und drücken Sie **Bestellentwurf erstellen**: Für jeden gewählten Lieferanten entsteht ein Entwurf, nichts wird bestellt oder gesendet, und die Karte sagt danach, was schon in einem Bestellentwurf steht. Wer nicht einkaufen darf, liest nur die Mengen, keinen Lieferanten und keinen Preis. Nichts wird reserviert, und der Auftrag lässt sich trotzdem bestätigen. Die Karte sieht, wer den Bestand sehen oder einkaufen darf, solange **Lager: Artikel, Orte, Lieferungen, Bewegungen** eingeschaltet ist; für den Entwurf braucht es auch **Bei Lieferanten bestellen** und **Meldebestände**.
+
+**Was ein Angebot oder ein Auftrag einbringen würde.** Wer Kosten sehen darf, findet auf der Seite eines Angebots und eines Auftrags mit Ware die geschlossene Zeile **Geschätzter Deckungsbeitrag**. Geschlossen zeigt sie keine Zahl, und sie ist bei jedem Öffnen der Seite wieder geschlossen, weil ein Kunde neben Ihnen stehen kann. Geöffnet sagt sie zum Beispiel **252,00 €, 46,7 % vom Nettoverkauf** und darunter den Nettoverkauf, was aus Ihrem Lager kommt und zu welchen Kosten, was schon geliefert ist und was beim bevorzugten Lieferanten noch einzukaufen ist. Fracht, Arbeit und Steuer sind nicht enthalten. Fehlen Kosten, steht dort **Nicht vollständig** mit dem Namen der Ware; dann gibt es weder eine Summe noch einen Prozentsatz. Erfassen Sie die Kosten beim Wareneingang oder einen Preis am Artikel des Lieferanten, und die Zeile ist vollständig. Sie wird nie gedruckt oder gesendet, und wer keine Kosten sehen darf, findet sie nicht.
 
 **Liefern, dann berechnen.** Das Formular der Lieferung beginnt mit dem Tag und dem Ort, von dem die Waren abgehen, zum Beispiel **Heute · ab MAIN**: eine Lieferung geschieht heute, ab dem Ort, von dem Ihr Betrieb verkauft (eine Einstellung des Betriebs). Sobald alles geliefert ist, stehen die Waren unter **Geliefert** statt unter **Zu liefern**. Sie dürfen auch zuerst berechnen: **Rechnung prüfen** sagt dann unter der vereinbarten Summe, was noch nicht abgegangen ist, zum Beispiel **126 von 126 noch zu liefern**. Das hält Sie nicht auf.
 
@@ -8108,6 +8120,28 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 **Siehe auch:** [Eine Rechnung ausstellen](help:user.invoicing.new-invoice)
 
+### Ein Projekt planen
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie möchten wissen, wann ein Projekt enden kann und welche Aufgabe das bestimmt. Der Zeitplan zeichnet die Aufgaben, was worauf wartet, und die Meilensteine.
+
+**Schritte**
+
+1. Öffnen Sie ein Projekt und tippen Sie auf **Zeitplan**.
+2. Tippen Sie auf **Neue Aufgabe**. Sagen Sie, **Was zu tun ist** und wie viele **Arbeitstage** es dauert; 0 macht daraus einen Meilenstein. Unter **Beginnt nach** wählen Sie die Aufgaben, auf die sie wartet.
+3. Lesen Sie über dem Diagramm, wann das Projekt endet. Eine Aufgabe mit **Bestimmt das Enddatum** verschiebt das Ende mit jedem Tag, den sie länger dauert; die anderen zeigen ihre **Tage Spielraum**.
+4. Ziehen Sie eine Aufgabe auf einen anderen Tag, ziehen Sie an ihrem Ende oder ziehen Sie sie auf eine andere Aufgabe, damit sie nach dieser beginnt. Alles, was auf sie wartet, folgt, solange Sie sie halten. **Rückgängig** nimmt die Änderung zurück.
+
+**Gut zu wissen**
+
+- Gearbeitet wird an den Tagen, an denen Ihr Unternehmen geöffnet ist. **Nicht vor** verhindert, dass eine Aufgabe zu früh beginnt.
+- Ein Meilenstein kann den Tag tragen, den Sie zugesagt haben: **Zugesagt für**. Rückt er nach hinten, zeigt das Diagramm diesen Tag weiter. Das **Ende** des Projekts ist im Diagramm sein **Termin**.
+- Ist eine Aufgabe erledigt, geben Sie **Wirklich begonnen am** und **Wirklich beendet am** ein: Was auf sie wartet, wird von diesen Tagen an geplant.
+- Den Zeitplan gibt es, sobald **Projektzeitplan** unter [Funktionen](app:/features) eingeschaltet ist. **Als Kalenderdatei speichern** gibt seine Tage an Outlook, Apple Kalender oder Google Kalender weiter.
+
+**Siehe auch:** [Ein Kundenprojekt führen](help:user.invoicing.projects) · [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views)
+
 ### Eine Rechnung verfolgen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
@@ -8583,6 +8617,8 @@ Sie sehen sich an, wie der Workspace abschneidet.
 - Sie sehen nur Analysen, die Sie lesen dürfen.
 - Eingenommen sind Zahlungen, die Rechnungen zugeordnet sind. Es ist kein Gewinn: Es sind keine Kosten in der Zahl.
 - Der laufende Zeitraum ist unvollständig; seine Zahlen ändern sich noch.
+- Unter einer Zahl steht höchstens eine Zeile: die, die ihre Bedeutung ändert, etwa dass der Zeitraum noch läuft oder dass etwas nicht mitgezählt ist.
+- **So wird gezählt** am Ende der Seite öffnet alles Übrige: zuerst, einmal, was die Zahlen gemeinsam haben, dann die eigenen Hinweise jeder Zahl unter ihrem Namen. Das PDF druckt die Hinweise bei jeder Zahl.
 
 **Siehe auch:** [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub)
 

@@ -502,14 +502,24 @@ You open the space and want to see first what needs you, then the figures you ma
 
 1. Open [Overview](app:/workspace-overview).
 2. Read **Needs attention**: what waits for you, and a line counting the requests nobody in the space has decided yet. "Nothing needs you" means there is nothing.
-3. Read **Key indicators**, grouped as **Capacity**, **Sales**, **Purchases**, **Cash** and **People**. Tap a tile to open where its figure comes from.
-4. Tap **Customize** to pin the tiles you want, in your order.
-5. Tap **All indicators** for the full analytics page.
+3. Read **Key indicators**: the four figures that tell most about your kind of business stand first. Tap a tile to open where its figure comes from.
+4. Tap **More figures** for the others, grouped as **Capacity**, **Sales**, **Purchases**, **Cash** and **People**.
+5. Tap **Customize** to pin the tiles you want, in your order.
+6. Tap **All indicators** for the full analytics page.
 
 **Good to know**
 
 - In a business without places, the page begins with **Your business**: **Invoice a customer**, **Quotes**, **Customers**, **Invoices** and **Me**, each only when its feature is on and your role may use it.
 - You see only the figures your role may read. A figure that could not be read says so and offers **Try again**; one the business cannot know shows **Not available**. Neither is ever zero.
+- The first four depend on the kind of business you chose:
+  - Studio: **Places booked in the coming days**, **Passes ending soon**, **Invoiced**, **Still to be paid**.
+  - Practice and salon: **Appointments ahead**, **Still to be paid**, **Invoiced**, **To pay**.
+  - Shop: **Sales today**, **Goods to order again**, **To pay**, **Still to be paid**.
+  - Freelancer and service business: **Invoiced**, **Still to be paid**, **Open quotes**, **To pay**.
+  - Coworking space, and a business that chose no kind: **Seat utilisation**, **Active memberships**, **Invoiced**, **Still to be paid**.
+- A figure whose feature is off, that your role may not read or that has no answer is not among the four: the next one of your kind of business moves up. The one without an answer stands under **More figures** and says why.
+- The tiles you pin stand before the four, and each stands there only once.
+- How a figure is counted stands on the analytics page, under **How this is counted**.
 - **Active memberships** counts the active people with a plan above 0 or a running membership of the studio, each once; the number of active people stands under it. **Overdue receivables** leaves out invoices with no proven due date or on hold and counts them apart. Both are today's figures: no history is kept.
 - **Into the bank** and **Out of the bank** add the accounts of one currency. With several accounts, transfers between your own accounts are left out, and the tile says so. Two currencies stand on two lines and are never added. **Partial** means that some days have no statement.
 - **Places booked, next 7 days** counts the places taken of the classes from today on, without cancelled classes and appointments. **Passes ending soon** counts the running passes with few classes or few days left; the tile says how many. Each opens its list, and each is there only when your role may open that list and the feature is on.
@@ -3638,6 +3648,8 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 **From the accepted quote to the paid invoice.** The page of a quote and of an order offers the step that comes next as its filled button, and another step you may take beside it. A sent quote offers **Record the answer**. An accepted quote with goods offers **Create the order** while sales orders are on, with **Invoice this quote** beside it; one with services alone offers **Invoice this quote** first. A confirmed order with goods left offers, for example, **Deliver · 12 of 20 left**, with **Invoice this order** beside it; with nothing left, or with services alone, it offers **Invoice this order**. An order invoiced and delivered offers **Open the invoice**. Who may not issue invoices finds no button for these steps: the page names the next one and says who can do it.
 
 **When goods are missing.** When an order asks for more than you have, its page shows the card **Still needed** under the lines, on a draft too, so you see it before you confirm. For each line that lacks something it says what is left to deliver and how much of it is in stock or on its way, for example **8 of 12 still needed: 4 in stock**. What other orders were promised is taken off first. Whoever may buy also sees, for each supplier recorded at the item, how much has to be bought, for how much, and the day it would arrive against the day wanted; for the others it says what they cost more or less than the first, and how many days earlier or later they come. Choose one for each line and press **Create purchase draft**: one draft is made for each supplier you chose, nothing is ordered or sent, and from then on the card says what stands in a purchase draft already. Who may not buy reads the quantities only, no supplier and no price. Nothing is reserved, and the order can be confirmed all the same. The card is for whoever may see the stock or buy, while **Stock: items, places, deliveries, moves** is on; making the draft also needs **Order from suppliers** and **Reorder points**.
+
+**What a quote or an order would earn.** Whoever may see costs finds a closed line **Estimated contribution** on the page of a quote and of an order that sells goods. Closed it shows no figure, and it is closed again each time you open the page, because a customer may stand beside you. Opened, it says for example **€252.00, 46.7 % of the net sale**, and under it the net sale, what comes from your stock and at what cost, what already left, and what is still to buy from the preferred supplier. Freight, labour and tax are not in it. Where a cost is missing it says **Not complete** and names the goods; then it gives neither a sum nor a percentage. Record the cost at the goods receipt or a price at the supplier's article, and the line is complete. It is never printed or sent, and whoever may not see costs does not find it.
 
 **Deliver, then invoice.** The delivery sheet starts with the day and the place the goods leave from, for example **Today · from MAIN**: a delivery is made today, from the place your business sells from (a workspace setting). Once everything has left, the goods stand under **Delivered** instead of **To deliver**. You may invoice first: **Check the invoice** then says under the agreed total what has not left yet, for example **126 of 126 still to deliver**. It does not stop you.
 
@@ -8108,6 +8120,28 @@ You make a project for a customer, record the work done on it, and see what it s
 
 **See also:** [Issue an invoice](help:user.invoicing.new-invoice)
 
+### Plan a project
+
+**Audience:** Owner · Billing administrator
+
+You want to know when a project can end, and which task decides it. The schedule draws the tasks, what waits for what, and the milestones.
+
+**Steps**
+
+1. Open a project and tap **Schedule**.
+2. Tap **New task**. Say **What is to be done** and how many **Working days** it takes; 0 makes it a milestone. Under **Starts after**, choose the tasks it waits for.
+3. Read above the chart when the project ends. A task marked **Decides the end date** moves the end with every day it takes longer; the others show their **Days to spare**.
+4. Drag a task to another day, pull its end, or drag it onto another task to start after that one. Everything that waits for it follows while you hold it. **Undo** takes the change back.
+
+**Good to know**
+
+- Work is planned on the days your business is open. **Not before** keeps a task from starting too early.
+- A milestone can carry the day you **Promised for**; when it moves later, the chart keeps showing that day. The **End** of the project is its **Deadline** in the chart.
+- When a task is done, enter **Really began on** and **Really ended on**: what waits for it is planned from these days.
+- The schedule is there once **Project schedule** is on, under [Features](app:/features). **Save as calendar file** hands its days to Outlook, Apple Calendar or Google Calendar.
+
+**See also:** [Run a customer project](help:user.invoicing.projects) · [Day, week, month and list in the Calendar](help:user.reserve.calendar-views)
+
 ### Follow one invoice
 
 **Audience:** Owner · Billing administrator
@@ -8583,6 +8617,8 @@ You look at how the workspace performs.
 - You only see analyses you are allowed to read.
 - Collected is payments matched to invoices. It is not a profit: no costs are in the figure.
 - The current period is partial; its figures still change.
+- Under a figure stands at most one line: the one that changes its meaning, for example that the period is not over or that something is left out.
+- **How this is counted**, at the end of the page, opens everything else: what the figures share first, once, then each figure's own notes under its name. The PDF prints the notes with each figure.
 
 **See also:** [The Invoicing screen](help:user.invoicing.hub)
 

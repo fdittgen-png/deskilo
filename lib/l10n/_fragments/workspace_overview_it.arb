@@ -53,5 +53,18 @@
   "passesEndingClassesLeft": "{count, plural, one{{count} lezione rimasta} other{{count} lezioni rimaste}}",
   "passesEndingNotCounted": "Non contato in lezioni",
   "passesEndingNoLastDay": "Nessun ultimo giorno",
-  "passesEndingEmpty": "Nessun carnet scade a breve."
+  "passesEndingEmpty": "Nessun carnet scade a breve.",
+  "overviewMoreFigures": "Altre cifre",
+  "overviewOpenReceivables": "Ancora da incassare",
+  "overviewOpenReceivablesDefinition": "Quanto i clienti devono oggi su tutte le fatture aperte, scadute o no. Ciò che rimborsate non è compreso.",
+  "overviewCounterToday": "Vendite di oggi",
+  "overviewCounterTodayDefinition": "Le vendite concluse oggi alla cassa. Una correzione non è una vendita.",
+  "overviewOpenQuotes": "Preventivi aperti",
+  "overviewOpenQuotesDefinition": "I preventivi inviati, ancora validi e senza risposta.",
+  "overviewOpenPayablesDefinition": "Quanto l’impresa deve ancora per i suoi acquisti, ai fornitori e alle proprie persone.",
+  "overviewAppointmentsTitle": "Prossimi appuntamenti",
+  "overviewAppointmentsAhead": "{days, plural, one{Appuntamenti di oggi} other{Appuntamenti, prossimi {days} giorni}}",
+  "overviewAppointmentsDefinition": "Gli appuntamenti di oggi e dei giorni successivi. Uno annullato non conta.",
+  "overviewStockBelowMinimum": "Articoli da riordinare",
+  "overviewStockBelowMinimumDefinition": "Gli articoli al livello di riordino o al di sotto."
 }

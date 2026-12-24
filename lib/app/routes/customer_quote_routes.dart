@@ -40,7 +40,11 @@ List<RouteBase> customerQuoteRoutes(RouteEnv env) {
       redirect: guard,
       onExit: (_, _) => LeaveGuards.mayLeave(), // #4817 any way out asks as Back does
       builder: (context, state) =>
-          CustomerQuoteEditorScreen(quoteId: state.pathParameters['id']!, showMissing: Routes.showsMissing(state.uri)),
+          CustomerQuoteEditorScreen(
+            quoteId: state.pathParameters['id']!,
+            showMissing: Routes.showsMissing(state.uri),
+            customerId: state.uri.queryParameters[customerQuery],
+          ),
     ),
   ];
 }

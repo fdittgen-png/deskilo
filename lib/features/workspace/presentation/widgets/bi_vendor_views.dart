@@ -10,6 +10,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_vendors.dart';
 import 'bi_module_section.dart';
+import 'bi_notes.dart';
 
 VendorQualityKpi? _kpi(BiMeasure m) => m.detail as VendorQualityKpi?;
 
@@ -21,12 +22,21 @@ String _days(num? v, String locale, String? currency) => v == null
         decimalDigits: 1,
       ).format(v);
 
-/// What every vendor card says about its period and its amounts.
-List<String> _notes(BiMeasure m, AppLocalizations l10n) => [
-  if (m.reasons.contains('currency_mix')) l10n.biFinanceCurrencyMix,
-  if (m.reasons.contains('amount_not_exact')) l10n.biFinanceNotExact,
-  if (m.reasons.contains('period_not_over')) l10n.biFinancePartial,
-  if (m.reasons.contains('nothing_to_share')) l10n.biVendorNothingToMeasure,
+/// What changes the meaning of a vendor figure, the weightiest first.
+List<String> _meaning(BiMeasure m, AppLocalizations l10n) => biMeaning(
+  m,
+  l10n,
+  dash: [
+    if (m.reasons.contains('purchase_orders_off')) l10n.biVendorDeliveryOff,
+    if (m.reasons.contains('nothing_to_share')) l10n.biVendorNothingToMeasure,
+  ],
+);
+
+/// The billing lag also leaves out the bills without both dates.
+List<String> _lagMeaning(BiMeasure m, AppLocalizations l10n) => [
+  ..._meaning(m, l10n),
+  if (_kpi(m) case final k? when k.lagUndated > 0)
+    l10n.biVendorLagUndated(k.lagUndated),
 ];
 
 String _cohortName(PayableCohort c, AppLocalizations l10n) => switch (c) {
@@ -65,7 +75,8 @@ final vendorModuleViews = <String, BiModuleView>{
             ),
             null => '',
           },
-    notes: (m, l10n, locale) => _notes(m, l10n),
+    note: (m, l10n, locale) => _meaning(m, l10n).firstOrNull,
+    counted: (m, l10n, locale) => _meaning(m, l10n).skip(1).toList(),
     details: (m, l10n, format) => switch (_kpi(m)) {
       final k? => [
         l10n.biVendorSpendDefinition,
@@ -89,7 +100,8 @@ final vendorModuleViews = <String, BiModuleView>{
       final k? => l10n.biVendorCategoryBasis(k.categoryCount),
       null => '',
     },
-    notes: (m, l10n, locale) => _notes(m, l10n),
+    note: (m, l10n, locale) => _meaning(m, l10n).firstOrNull,
+    counted: (m, l10n, locale) => _meaning(m, l10n).skip(1).toList(),
     details: (m, l10n, format) => [l10n.biVendorSpendDefinition],
     rowLabel: (row, l10n, locale) =>
         row.key == 'category-' ? l10n.biVendorNoCategory : null,
@@ -104,7 +116,8 @@ final vendorModuleViews = <String, BiModuleView>{
       ),
       null => '',
     },
-    notes: (m, l10n, locale) => _notes(m, l10n),
+    note: (m, l10n, locale) => _meaning(m, l10n).firstOrNull,
+    counted: (m, l10n, locale) => _meaning(m, l10n).skip(1).toList(),
     details: (m, l10n, format) => switch (_kpi(m)) {
       final k? => [
         l10n.biVendorPunctualityDefinition,
@@ -152,11 +165,8 @@ final vendorModuleViews = <String, BiModuleView>{
       ),
       null => '',
     },
-    notes: (m, l10n, locale) => [
-      ..._notes(m, l10n),
-      if (_kpi(m) case final k? when k.lagUndated > 0)
-        l10n.biVendorLagUndated(k.lagUndated),
-    ],
+    note: (m, l10n, locale) => _lagMeaning(m, l10n).firstOrNull,
+    counted: (m, l10n, locale) => _lagMeaning(m, l10n).skip(1).toList(),
     details: (m, l10n, format) => [l10n.biVendorLagDefinition],
   ),
   'vendors.delivery': BiModuleView(
@@ -169,10 +179,8 @@ final vendorModuleViews = <String, BiModuleView>{
       ),
       null => '',
     },
-    notes: (m, l10n, locale) => [
-      ..._notes(m, l10n),
-      if (m.reasons.contains('purchase_orders_off')) l10n.biVendorDeliveryOff,
-    ],
+    note: (m, l10n, locale) => _meaning(m, l10n).firstOrNull,
+    counted: (m, l10n, locale) => _meaning(m, l10n).skip(1).toList(),
     details: (m, l10n, format) => switch (_kpi(m)) {
       final k? => [
         l10n.biVendorDeliveryDefinition,

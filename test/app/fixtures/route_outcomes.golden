@@ -111,6 +111,7 @@ signed-out on  /money/payment-term-profiles -> /auth
 signed-out on  /money/payments -> /auth
 signed-out on  /money/projects -> /auth
 signed-out on  /money/projects/:id -> /auth
+signed-out on  /money/projects/:id/schedule -> /auth
 signed-out on  /money/purchase-orders -> /auth
 signed-out on  /money/purchase-orders/:id/edit -> /auth
 signed-out on  /money/purchase-orders/new -> /auth
@@ -348,6 +349,7 @@ signed-out off /money/payment-term-profiles -> /auth
 signed-out off /money/payments -> /auth
 signed-out off /money/projects -> /auth
 signed-out off /money/projects/:id -> /auth
+signed-out off /money/projects/:id/schedule -> /auth
 signed-out off /money/purchase-orders -> /auth
 signed-out off /money/purchase-orders/:id/edit -> /auth
 signed-out off /money/purchase-orders/new -> /auth
@@ -585,6 +587,7 @@ no-space on  /money/payment-term-profiles -> /me
 no-space on  /money/payments -> /me
 no-space on  /money/projects -> /me
 no-space on  /money/projects/:id -> /me
+no-space on  /money/projects/:id/schedule -> /me
 no-space on  /money/purchase-orders -> /me
 no-space on  /money/purchase-orders/:id/edit -> /me
 no-space on  /money/purchase-orders/new -> /me
@@ -822,6 +825,7 @@ no-space off /money/payment-term-profiles -> /me
 no-space off /money/payments -> /me
 no-space off /money/projects -> /me
 no-space off /money/projects/:id -> /me
+no-space off /money/projects/:id/schedule -> /me
 no-space off /money/purchase-orders -> /me
 no-space off /money/purchase-orders/:id/edit -> /me
 no-space off /money/purchase-orders/new -> /me
@@ -1059,6 +1063,7 @@ member on  /money/payment-term-profiles -> /reserve
 member on  /money/payments -> /reserve
 member on  /money/projects -> /reserve
 member on  /money/projects/:id -> /reserve
+member on  /money/projects/:id/schedule -> /reserve
 member on  /money/purchase-orders -> /reserve
 member on  /money/purchase-orders/:id/edit -> /money
 member on  /money/purchase-orders/new -> /money
@@ -1296,6 +1301,7 @@ member off /money/payment-term-profiles -> /messages
 member off /money/payments -> /messages
 member off /money/projects -> /messages
 member off /money/projects/:id -> /messages
+member off /money/projects/:id/schedule -> /messages
 member off /money/purchase-orders -> /messages
 member off /money/purchase-orders/:id/edit -> /messages
 member off /money/purchase-orders/new -> /messages
@@ -1533,6 +1539,7 @@ admin on  /money/payment-term-profiles -> /calendar
 admin on  /money/payments -> (open)
 admin on  /money/projects -> /calendar
 admin on  /money/projects/:id -> /calendar
+admin on  /money/projects/:id/schedule -> /calendar
 admin on  /money/purchase-orders -> /money
 admin on  /money/purchase-orders/:id/edit -> /money
 admin on  /money/purchase-orders/new -> /money
@@ -1771,6 +1778,7 @@ admin off /money/payment-term-profiles -> /messages
 admin off /money/payments -> /messages
 admin off /money/projects -> /messages
 admin off /money/projects/:id -> /messages
+admin off /money/projects/:id/schedule -> /messages
 admin off /money/purchase-orders -> /messages
 admin off /money/purchase-orders/:id/edit -> /messages
 admin off /money/purchase-orders/new -> /messages
@@ -2008,6 +2016,7 @@ owner on  /money/payment-term-profiles -> (open)
 owner on  /money/payments -> (open)
 owner on  /money/projects -> /money
 owner on  /money/projects/:id -> /money
+owner on  /money/projects/:id/schedule -> /money
 owner on  /money/purchase-orders -> /money
 owner on  /money/purchase-orders/:id/edit -> /money
 owner on  /money/purchase-orders/new -> /money
@@ -2246,6 +2255,7 @@ owner off /money/payment-term-profiles -> /messages
 owner off /money/payments -> /messages
 owner off /money/projects -> /messages
 owner off /money/projects/:id -> /messages
+owner off /money/projects/:id/schedule -> /messages
 owner off /money/purchase-orders -> /messages
 owner off /money/purchase-orders/:id/edit -> /messages
 owner off /money/purchase-orders/new -> /messages

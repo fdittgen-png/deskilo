@@ -1,0 +1,182 @@
+{
+  "@@locale": "en",
+  "salesContributionTitle": "Estimated contribution",
+  "@salesContributionTitle": {
+    "description": "Title of the closed line on a quote and an order that says what it is estimated to earn"
+  },
+  "salesContributionNote": "Without freight, labour and tax. Only people who may see costs read this.",
+  "@salesContributionNote": {
+    "description": "Small text under the title"
+  },
+  "salesContributionSum": "{amount}, {percent} of the net sale",
+  "@salesContributionSum": {
+    "description": "The estimate; both arrive formatted, percent with its sign",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionNet": "Net sale {amount}",
+  "@salesContributionNet": {
+    "description": "The net sale the estimate starts from; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionDelivered": "Delivered: {quantity} at {each} = {total}",
+  "@salesContributionDelivered": {
+    "description": "Goods that already left, how many at what cost of one, and the product; everything arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "each": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionStock": "On hand: {quantity} at {each} = {total}",
+  "@salesContributionStock": {
+    "description": "Goods taken from the stock, how many at what cost of one, and the product; everything arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "each": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionSupplier": "To buy: {quantity} at {each} = {total}",
+  "@salesContributionSupplier": {
+    "description": "Goods still to buy from the supplier, how many at what cost of one, and the product; everything arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "each": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionOther": "{quantity} at {each} = {total}",
+  "@salesContributionOther": {
+    "description": "Goods whose origin the app does not know yet, how many at what cost of one, and the product; everything arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "each": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionMissing": "Not complete: no cost is recorded for {quantity} of {item}.",
+  "@salesContributionMissing": {
+    "description": "In place of the estimate: goods without a recorded cost; quantity arrives formatted, with its unit",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionMissingItem": "Not complete: no cost is recorded for {item}.",
+  "@salesContributionMissingItem": {
+    "description": "In place of the estimate: a line without a recorded cost, such as a service",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionOtherCurrency": "Not complete: the cost of {quantity} of {item} is in another currency.",
+  "@salesContributionOtherCurrency": {
+    "description": "In place of the estimate: goods whose cost is in another currency; quantity arrives formatted, with its unit",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionUnread": "Not complete: a unit of {item} cannot be converted.",
+  "@salesContributionUnread": {
+    "description": "In place of the estimate: a unit that cannot be converted",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionUnfinished": "Not complete: the line {item} is not finished yet.",
+  "@salesContributionUnfinished": {
+    "description": "In place of the estimate: a line of a draft that lacks its quantity, price, unit or item",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionGaps": "{count, plural, one{Not complete: {count} line lacks a cost or a price.} other{Not complete: {count} lines lack a cost or a price.}}",
+  "@salesContributionGaps": {
+    "description": "In place of the estimate: how many lines lack a cost or a price",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "salesContributionLineNoCost": "No cost recorded",
+  "@salesContributionLineNoCost": {
+    "description": "Under the name of a line without a recorded cost"
+  },
+  "salesContributionLineNoCostFor": "{quantity}: no cost recorded",
+  "@salesContributionLineNoCostFor": {
+    "description": "Under the name of a line: the part without a recorded cost; quantity arrives formatted, with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionLineCurrencyFor": "{quantity}: cost in another currency",
+  "@salesContributionLineCurrencyFor": {
+    "description": "Under the name of a line: the part whose cost is in another currency; quantity arrives formatted, with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "salesContributionLineUnit": "A unit cannot be converted",
+  "@salesContributionLineUnit": {
+    "description": "Under the name of a line whose unit cannot be converted"
+  },
+  "salesContributionLineOpen": "Not finished yet",
+  "@salesContributionLineOpen": {
+    "description": "Under the name of a line of a draft that is not finished"
+  }
+}

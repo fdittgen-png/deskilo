@@ -53,5 +53,18 @@
   "passesEndingClassesLeft": "{count, plural, one{Noch {count} Kurs} other{Noch {count} Kurse}}",
   "passesEndingNotCounted": "Nicht nach Kursen gezählt",
   "passesEndingNoLastDay": "Kein letzter Tag",
-  "passesEndingEmpty": "Keine Karte endet bald."
+  "passesEndingEmpty": "Keine Karte endet bald.",
+  "overviewMoreFigures": "Weitere Zahlen",
+  "overviewOpenReceivables": "Noch zu bezahlen",
+  "overviewOpenReceivablesDefinition": "Was Kundinnen und Kunden heute auf alle offenen Rechnungen schulden, fällig oder nicht. Was Sie zurückzahlen, gehört nicht dazu.",
+  "overviewCounterToday": "Verkäufe heute",
+  "overviewCounterTodayDefinition": "Die heute an der Kasse abgeschlossenen Verkäufe. Eine Korrektur ist kein Verkauf.",
+  "overviewOpenQuotes": "Offene Angebote",
+  "overviewOpenQuotesDefinition": "Die gesendeten Angebote, die noch gelten und noch nicht beantwortet sind.",
+  "overviewOpenPayablesDefinition": "Was das Unternehmen für seine Einkäufe noch schuldet, an Lieferanten und an die eigenen Leute.",
+  "overviewAppointmentsTitle": "Kommende Termine",
+  "overviewAppointmentsAhead": "{days, plural, one{Termine heute} other{Termine, nächste {days} Tage}}",
+  "overviewAppointmentsDefinition": "Die Termine, die heute und an den Tagen danach stattfinden. Ein abgesagter zählt nicht.",
+  "overviewStockBelowMinimum": "Waren zum Nachbestellen",
+  "overviewStockBelowMinimumDefinition": "Die Waren, die den Bestand erreicht oder unterschritten haben, ab dem Sie nachbestellen."
 }

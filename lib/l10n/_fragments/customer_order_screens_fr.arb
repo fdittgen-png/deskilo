@@ -4,6 +4,7 @@
   "ordersIntro": "Ce que vos clients facturés ont commandé, entre l'offre et la facture. Une commande confirmée ne change jamais ; une modification est une autre révision. Une commande n'est pas une facture : rien n'est dû avant que vous la facturiez.",
   "ordersEmpty": "Aucune commande pour l'instant. Prenez la première d'un client facturé.",
   "ordersNew": "Nouvelle commande",
+  "ordersNewSales": "Nouvelle commande client",
   "orderEditTitle": "Modifier la commande",
   "orderDocName": "Commande client",
   "orderPageTitle": "Commande {number}",
