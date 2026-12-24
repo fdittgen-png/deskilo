@@ -18,7 +18,3 @@ final ControlNames uiControlNames = ControlNames(
 
 /// A key as the recorder may name it: listed, its pattern, or a gap.
 String nameOfUiKey(String? key) => uiControlNames.nameOf(key);
-
-/// The recorder's own controls (its indicator, its workbench, a guide's card):
-/// what is done with them is never noted.
-bool isRecorderControlKey(String? key) => uiControlNames.isOwn(key);
