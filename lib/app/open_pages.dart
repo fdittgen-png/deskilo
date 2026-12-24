@@ -7,20 +7,28 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
 import 'package:go_router/go_router.dart';
 
+import 'resume_places.dart';
 import 'router.dart';
 
 /// What the app gives Flutter's Router: the parts of its [GoRouter], the
 /// parser replaced by [_OpenPagesParser]. Kept, one for each router: Router
 /// takes a new parser for a new start and drops what it was doing.
 final appRouterConfigProvider = Provider<RouterConfig<RouteMatchList>>(
-  (ref) => openPagesConfig(ref.watch(routerProvider)),
+  (ref) => openPagesConfig(
+    ref.watch(routerProvider),
+    onRead: ref.watch(resumeKeeperProvider).reads,
+  ),
 );
 
-/// The parts of [router] with an [_OpenPagesParser] for its parser.
+/// The parts of [router] with an [_OpenPagesParser] for its parser, which
+/// tells [onRead] every address it reads.
 @visibleForTesting
-RouterConfig<RouteMatchList> openPagesConfig(GoRouter router) => RouterConfig(
+RouterConfig<RouteMatchList> openPagesConfig(
+  GoRouter router, {
+  ValueChanged<RouteInformation>? onRead,
+}) => RouterConfig(
   routeInformationProvider: router.routeInformationProvider,
-  routeInformationParser: _OpenPagesParser(router),
+  routeInformationParser: _OpenPagesParser(router, onRead),
   routerDelegate: router.routerDelegate,
   backButtonDispatcher: router.backButtonDispatcher,
 );
@@ -38,9 +46,13 @@ RouterConfig<RouteMatchList> openPagesConfig(GoRouter router) => RouterConfig(
 /// as ever, and what the app wants asked again goes through `reaskRedirect`.
 class _OpenPagesParser extends RouteInformationParser<RouteMatchList> {
   /// The parser for the pages of one router.
-  _OpenPagesParser(this._router);
+  _OpenPagesParser(this._router, this._onRead);
 
   final GoRouter _router;
+
+  /// Hears each address before its page and the redirects on the way there
+  /// are worked out.
+  final ValueChanged<RouteInformation>? _onRead;
 
   /// The open pages for a report made here, else what the router reads.
   @override
@@ -52,6 +64,7 @@ class _OpenPagesParser extends RouteInformationParser<RouteMatchList> {
     if (routeInformation is _OpenPagesReport && open.isNotEmpty) {
       return SynchronousFuture(open);
     }
+    _onRead?.call(routeInformation);
     return _router.routeInformationParser.parseRouteInformationWithDependencies(
       routeInformation,
       context,
