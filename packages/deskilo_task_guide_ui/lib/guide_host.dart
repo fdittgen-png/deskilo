@@ -87,6 +87,8 @@ class GuideHost extends StatefulWidget {
   State<GuideHost> createState() => _GuideHostState();
 }
 
+/// Knows how the pane lies on the app: folded or not, with its list or not,
+/// and which control is being shown.
 class _GuideHostState extends State<GuideHost> {
   /// Follows the control of the step and says when it is not to be found.
   late final ControlWatch _watch = ControlWatch(

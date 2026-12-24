@@ -25,6 +25,7 @@ import 'app_guide_words.dart';
 
 /// The layer above the navigator that shows the running guide of this app.
 class GuideHostLayer extends ConsumerStatefulWidget {
+  /// The layer over the pages of [router].
   const GuideHostLayer({super.key, this.router});
 
   /// The app's router: what the "Go to page" button opens a step's page
@@ -35,6 +36,7 @@ class GuideHostLayer extends ConsumerStatefulWidget {
   ConsumerState<GuideHostLayer> createState() => _GuideHostLayerState();
 }
 
+/// Holds what the package's layer listens to for as long as the app runs.
 class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
   /// What the session says, for a layer that knows no provider.
   late final ValueNotifier<GuideSessionState> _session;
