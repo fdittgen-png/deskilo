@@ -13059,15 +13059,6 @@
   "@calendarDeskNoLevel": {
     "description": "#4847 The desk calendar's heading over the places whose level is not known (a booking of a place on no level)"
   },
-  "calendarDeskRepeatedHour": "{time}, second time: the clocks went back",
-  "@calendarDeskRepeatedHour": {
-    "description": "#3626 Accessibility label of an hour mark of the day grid that is the second time the clock shows that hour (the clocks went back). Placeholders: {time}",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "calendarDeskViewLabel": "View",
   "@calendarDeskViewLabel": {
     "description": "#4056 — the desk calendar's choice of view (grid, list, agenda, alerts): calendarDeskViewLabel."
@@ -13338,10 +13329,6 @@
         "type": "String"
       }
     }
-  },
-  "calendarViewAgenda": "Agenda",
-  "@calendarViewAgenda": {
-    "description": "Shown as a text in calendar view bar (calendar), and 1 other place."
   },
   "calendarViewAlerts": "Alerts",
   "@calendarViewAlerts": {
@@ -13876,6 +13863,19 @@
   "@classAudienceRegistered": {
     "description": "#4993 a class audience: shown to every DesKilo account."
   },
+  "classBookedMove": "{count, plural, one{1 person booked it and moves along.} other{{count} people booked it and move along.}}",
+  "@classBookedMove": {
+    "description": "calendar: before a class is moved: how many people booked it",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classBookedStay": "Dates that are already booked stay as they are.",
+  "@classBookedStay": {
+    "description": "calendar: before a weekly class goes to another weekday"
+  },
   "classBookedTitle": "You are booked",
   "@classBookedTitle": {
     "description": "#3634 the title of the confirmation once a class is booked."
@@ -14031,9 +14031,97 @@
       }
     }
   },
+  "classCancelBooked": "{count, plural, one{1 person booked it and gets back what they paid.} other{{count} people booked it and get back what they paid.}}",
+  "@classCancelBooked": {
+    "description": "calendar: before a class is called off: how many people booked it",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classCancelTitle": "Cancel {service} on {day}?",
+  "@classCancelTitle": {
+    "description": "calendar: question before a class with bookings is called off",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "classChangeEnded": "{service}, {day} {time}: no longer given",
+  "@classChangeEnded": {
+    "description": "calendar: a change of the draft: a weekly class that is taken off the timetable",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "classChangeFrom": "{service}: {day} {time} from {date}",
+  "@classChangeFrom": {
+    "description": "calendar: a change of the draft: a weekly class changed from a date on",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "classChangeUntil": "{service}, {day} {time}: last on {date}",
+  "@classChangeUntil": {
+    "description": "calendar: a change of the draft: a weekly class that ends",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "classDateRoster": "Roster ({booked}/{places})",
+  "@classDateRoster": {
+    "description": "calendar: button in the form of one date of a class: to its roster; in brackets the places booked of all its places [not a count: booked, places]",
+    "placeholders": {
+      "booked": {
+        "type": "int"
+      },
+      "places": {
+        "type": "int"
+      }
+    }
+  },
   "classDirectoryEmpty": "No upcoming classes here.",
   "@classDirectoryEmpty": {
     "description": "#4993 the class directory when no class is coming."
+  },
+  "classDraftReview": "Review",
+  "@classDraftReview": {
+    "description": "calendar: button: look at the changes of the draft before they are published"
   },
   "classFilterChosen": "{filter}: {value}",
   "@classFilterChosen": {
@@ -14051,9 +14139,43 @@
   "@classFilterNone": {
     "description": "#3634 the class list when no class matches the chosen filters."
   },
+  "classFrom": "from {date}",
+  "@classFrom": {
+    "description": "calendar: a weekly class that has not begun, beside its name",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "classNeedsConsent": "Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.",
   "@classNeedsConsent": {
     "description": "#4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs."
+  },
+  "classNotGiven": "Not carried out, because the room is taken then:",
+  "@classNotGiven": {
+    "description": "calendar: after publishing: the dates the server could not change"
+  },
+  "classNotGivenTitle": "Some dates were not changed",
+  "@classNotGivenTitle": {
+    "description": "calendar: title after publishing, when only dates are named that the server could not change"
+  },
+  "classNotPublished": "Not published yet",
+  "@classNotPublished": {
+    "description": "calendar: on a class of the calendar that so far stands in the draft alone: nobody sees it before Publish"
+  },
+  "classOnce": "Only {day}",
+  "@classOnce": {
+    "description": "calendar: button: change one date of a weekly class; day names the date",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "classPlacesWeekly": "The number of places for every week is changed on the timetable.",
+  "@classPlacesWeekly": {
+    "description": "calendar: in the form of one date, once the change is for every week: where the number of places is changed"
   },
   "classPriceBuyPlace": "Buy this place",
   "@classPriceBuyPlace": {
@@ -14102,6 +14224,15 @@
   "classTeacherConsent": "Allow my classes to be offered to all Deskilo accounts",
   "@classTeacherConsent": {
     "description": "#4993 a teacher switch offering their classes to every DesKilo account."
+  },
+  "classWeekly": "Every week from {day}",
+  "@classWeekly": {
+    "description": "calendar: button: change a weekly class from a date on; day names the date",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "classWorkspacePublic": "Allow public classes for registered users",
   "@classWorkspacePublic": {
@@ -56492,6 +56623,10 @@
   "@refusalSessionFreezeRefused": {
     "description": "#3633 the words of a session entitlement's refusal (1074)"
   },
+  "refusalSessionFromChangesMore": "From a date on, a class can change its time, its room and who gives it. Change the rest on the timetable.",
+  "@refusalSessionFromChangesMore": {
+    "description": "calendar: a change of a weekly class from a date on that also changes something a single date cannot keep, such as its length"
+  },
   "refusalSessionGiveBackDone": "This session has already been given back.",
   "@refusalSessionGiveBackDone": {
     "description": "a give-back refused: the session was already given back"
@@ -59673,10 +59808,6 @@
   "resourceAgendaAll": "All resources",
   "@resourceAgendaAll": {
     "description": "Dropdown entry of the resource agenda that shows every place and room."
-  },
-  "resourceAgendaOpen": "Resource reservations",
-  "@resourceAgendaOpen": {
-    "description": "Tooltip of the icon button that opens the day's resource agenda (reservations and classes of every place and room)."
   },
   "resourceAgendaOpenWide": "Reservations & classes",
   "@resourceAgendaOpenWide": {
@@ -63551,15 +63682,6 @@
   "@sessionLeadersLead": {
     "description": "Under the first name of the list: this teacher leads the class."
   },
-  "sessionLeadersMore": "+{more}",
-  "@sessionLeadersMore": {
-    "description": "after the name of who leads a class, in a narrow block: how many more people lead it, a plus and the number with no word beside them [not a count: more]",
-    "placeholders": {
-      "more": {
-        "type": "int"
-      }
-    }
-  },
   "sessionLeadersMoveDown": "Move {name} down",
   "@sessionLeadersMoveDown": {
     "description": "Button: this person one place further down in the list of who leads the class.",
@@ -63758,10 +63880,6 @@
   "sessionPlannerAddToDraft": "Add to the draft",
   "@sessionPlannerAddToDraft": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
-  },
-  "sessionPlannerAllColumns": "All",
-  "@sessionPlannerAllColumns": {
-    "description": "#4837 the week planner: the chip that shows every room or practitioner"
   },
   "sessionPlannerBackToDraft": "Back to the draft",
   "@sessionPlannerBackToDraft": {
@@ -63970,10 +64088,6 @@
   "@sessionPlannerCopyWeek": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
-  "sessionPlannerDayEmpty": "No class this day.",
-  "@sessionPlannerDayEmpty": {
-    "description": "#3636 the planner on a phone: a day without classes"
-  },
   "sessionPlannerDiscard": "Discard the draft",
   "@sessionPlannerDiscard": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
@@ -63991,10 +64105,6 @@
   "@sessionPlannerDraftEmpty": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
-  "sessionPlannerEmpty": "No rooms or practitioners to plan with yet.",
-  "@sessionPlannerEmpty": {
-    "description": "#3636 the week planner at the desk"
-  },
   "sessionPlannerKeptBody": "Somebody booked these dates, so they keep their old time, room and practitioner. Change them one by one if they should move too.",
   "@sessionPlannerKeptBody": {
     "description": "#3636 the week planner after Publish: why the listed booked dates did not move"
@@ -64002,10 +64112,6 @@
   "sessionPlannerKeptTitle": "Booked dates kept as they were",
   "@sessionPlannerKeptTitle": {
     "description": "#3636 the week planner after Publish: the booked sessions the publication left as they were (1131)"
-  },
-  "sessionPlannerLoading": "Loading the classes…",
-  "@sessionPlannerLoading": {
-    "description": "Said by a screen reader while the planner reads its classes"
   },
   "sessionPlannerNew": "New class",
   "@sessionPlannerNew": {
@@ -65449,18 +65555,9 @@
   "@sessionTimetableAdd": {
     "description": "#3631 the timetable: sessionTimetableAdd"
   },
-  "sessionTimetableAddOn": "Add a class on {day}",
-  "@sessionTimetableAddOn": {
-    "description": "What a screen reader says for that button; {day} is the weekday's name.",
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
   "sessionTimetableAddShort": "Add",
   "@sessionTimetableAddShort": {
-    "description": "The short button at the end of a day of the timetable's week board that adds a class on that day."
+    "description": "The button that adds a row to a list, beside a plus sign: one short word."
   },
   "sessionTimetableBookedKept": "{count, plural, one{1 booked session ahead keeps its time and place.} other{{count} booked sessions ahead keep their time and place.}}",
   "@sessionTimetableBookedKept": {
@@ -65516,15 +65613,6 @@
   "sessionTimetableClockChange": "When the clock changes on that day",
   "@sessionTimetableClockChange": {
     "description": "#3631 the timetable: sessionTimetableClockChange"
-  },
-  "sessionTimetableDayCount": "{count, plural, =0{No class} one{{count} class} other{{count} classes}}",
-  "@sessionTimetableDayCount": {
-    "description": "Under a day of the timetable's week board: how many classes that day has; {count} the number.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "sessionTimetableDuration": "Duration in minutes",
   "@sessionTimetableDuration": {
@@ -65641,10 +65729,6 @@
         "type": "String"
       }
     }
-  },
-  "sessionTimetableSubtitle": "The weekly classes, and the sessions they make for the coming weeks.",
-  "@sessionTimetableSubtitle": {
-    "description": "#3631 the timetable: sessionTimetableSubtitle"
   },
   "sessionTimetableTitle": "Timetable",
   "@sessionTimetableTitle": {

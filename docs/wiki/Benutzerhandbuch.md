@@ -5345,23 +5345,16 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 
 **Gut zu wissen**
 
-- Auf einem breiten Bildschirm ist der Stundenplan die Woche als Tafel: eine Spalte je Tag mit ihren Kursen nach Uhrzeit. Ein Tippen auf einen Kurs öffnet ihn; **Hinzufügen** am Ende eines Tages fügt an diesem Tag einen Kurs hinzu, der beginnt, wenn der letzte endet, an einem leeren Tag zu Beginn des Arbeitstags des Unternehmens (seine Arbeitszeiten). Die Wochen im Voraus und die Schließtage stehen über der Tafel. Auf einem Telefon ist es die Liste nach Tagen.
+- Der Stundenplan ist eine Woche, die für jede Woche steht. Zeigen Sie ihn als Kalender, **Nach Raum**, **Nach Fachkraft** oder als **Liste**. Ein Tippen auf einen Kurs öffnet ihn, ein Tippen auf freie Zeit fügt dort einen Kurs hinzu. Die Wochen im Voraus und die Schließtage stehen darüber.
+- Ziehen Sie einen Kurs auf einen anderen Tag oder eine andere Uhrzeit, ziehen Sie an seinem Ende oder ziehen Sie ihn zu einem anderen Raum oder einer anderen Fachkraft. Das wird sofort für alle kommenden Termine gespeichert, und **Rückgängig** nimmt es zurück. Ein Kurs mit nur einem Termin steht im Kalender unter **Kurse**.
 - An einem Schließtag oder Feiertag wird keine Sitzung angelegt; ein Kurs am Samstag oder Sonntag wird wie jeder andere angelegt.
 - Tippen Sie oben auf die Zeile mit den Wochen im Voraus, dann auf **Wochen im Voraus**, um zu ändern, wie viele Wochen im Voraus Sitzungen angelegt werden; jede Stunde kommen die nächsten hinzu.
 - Eine Fachkraft oder ein Raum, die zu der Zeit schon belegt sind, werden abgelehnt, und die Meldung nennt den Tag.
 - **Wenn an dem Tag die Uhr umgestellt wird** entscheidet über eine Uhrzeit, die die Umstellung überspringt oder wiederholt: **Zeit vor der Umstellung** oder **Zeit nach der Umstellung**.
-- Wird ein Eintrag außer Betrieb genommen, entfallen seine Sitzungen ohne Buchung; eine gebuchte Sitzung bleibt, wie sie ist.
-- Auf einem breiten Bildschirm zeigt **Wochenplanung** unter **Kurse und Termine** die Kurse der Woche mit den **Kursräumen** oder den **Fachkräften** als Spalten und den Stunden nach unten; die Pfeile und **Heute** wechseln die Woche. Ein Betrieb, der auch Plätze bucht, wechselt oben im **Kalender** mit **Plätze** und **Kurse** zwischen beiden.
-- Mit **Kurse** im **Kalender** steht **Hinweise** neben den Ansichten und zählt, was auf Ihre Entscheidung wartet, wenn Ihr Space Hinweise anbietet. Sie erscheinen anstelle der Kurse; wählen Sie eine Ansicht, um zu dem Tag zurückzukehren, an dem Sie waren.
-- In der **Wochenplanung** zeigt **Projekte** neben **Fachkräfte** statt der Kurse die datierte Projektarbeit, eine Spalte pro Tag, jede Arbeit als Kurszeile; ein Tippen öffnet ihr Projekt. Angeboten wird es allen, die im Verkauf Rechnungen ausstellt.
-- In der **Wochenplanung** fügt ein Klick auf eine freie Zeit (oder N) einen neuen Kurs hinzu, ein auf einen anderen Tag, eine andere Stunde oder Spalte gezogener Kurs verschiebt diesen Termin, und ein Tippen auf einen Kurs verschiebt ihn, gibt ihm einen anderen Raum oder eine andere Fachkraft oder sagt diesen Termin ab. Jede Änderung kommt in den **Entwurf** neben der Woche, wo Sie sie wieder entfernen können; nichts erreicht den Stundenplan oder die Buchenden vor **Veröffentlichen**, das alle Änderungen anwendet oder keine. Lässt sich eine Änderung nicht mehr anwenden (der Kurs wurde inzwischen geändert, ein Raum oder eine Fachkraft ist belegt), bleibt der Entwurf, wie er war, und die Planung nennt diese Änderung, damit Sie sie entfernen oder zum Entwurf zurückkehren können.
-- Nach **Veröffentlichen** behält ein Termin, den jemand gebucht hatte, seine alte Uhrzeit, seinen Raum und seine Fachkraft, damit sich keine Buchung unbemerkt verschiebt. Die Planung listet diese Termine dann unter **Gebuchte Termine unverändert**, jeweils mit Kurs, Tag und Uhrzeit; ändern Sie sie einzeln, wenn sie sich auch ändern sollen.
-- Berührt eine Änderung im Entwurf einen Kurs, den jemand gebucht hat, fragt sie unter ihrer Zeile im **Entwurf** (und im Formular dieses Termins): **Kurs unverändert lassen**, **Mit den Gebuchten verlegen** oder **Für die Gebuchten absagen**. Die Antwort bleibt bei der Änderung und wird beim **Veröffentlichen** angewandt, mit allem anderen oder gar nicht. Verlegen behält jedem seinen Platz und benachrichtigt ihn einmal, im Konto und per Push; Absagen gibt die Gebuchten frei, erstattet, was ihren Platz bezahlt hat (der Kurs kommt auf ihre Karte zurück), und benachrichtigt jede Person einmal. Ein wiederholtes **Veröffentlichen** benachrichtigt niemanden zweimal und erstattet niemandem zweimal. Ein aus dem Stundenplan genommener Termin wird beibehalten oder abgesagt, nie verlegt. Beide Antworten funktionieren immer. Sind die **Hinweise zu Einheiten** ausgeschaltet, wird das Verlegen oder Absagen trotzdem angewandt und niemand benachrichtigt: Die Liste nach dem **Veröffentlichen**, die die unveränderten, verlegten und abgesagten Kurse nennt, sagt dann **Die Mitglieder werden nicht benachrichtigt: Die Hinweise sind ausgeschaltet.**
-- Auf einem Telefon zeigt die **Wochenplanung** einen Tag als Liste; die Pfeile führen zum Tag davor oder danach. Ein Tippen auf einen Kurs öffnet dieselben Möglichkeiten (eine andere Stunde, ein anderer Raum oder eine andere Fachkraft, ein anderer Tag seiner Woche oder dieser Termin abgesagt), die in den Entwurf kommen; **Veröffentlichen** steht unter der Liste. Neue Kurse und das Kopieren einer Woche erledigen Sie am Schreibtisch.
-- **Letzte Woche kopieren** fügt dem Entwurf jeden Kurs der Vorwoche hinzu, den der Stundenplan nicht von selbst wiederbringt (einen Kurs nur an einem Datum), zur Stunde und im Raum, in dem er stattfand; jede Kopie nennt den Kurs, von dem sie stammt, und ein bereits auf diesen Tag kopierter Kurs wird nicht noch einmal kopiert. Die wöchentlichen Kurse bleiben außen vor: sie kommen von selbst wieder.
+- Wird ein Eintrag außer Betrieb genommen, entfallen seine Sitzungen ohne Buchung; eine gebuchte Sitzung bleibt, wie sie ist. **Ausgemustert** listet solche Kurse, um sie zurückzuholen.
 - Planen Sie einen Kurs, den Sie selbst geben, und haben Sie Ihrer Nennung noch nicht zugestimmt, fragt das Kursformular einmal: **Meinen Namen den Kunden zeigen**. Nur Sie selbst können zustimmen.
 
-**Siehe auch:** [Fachkräfte](#fachkräfte) · [Kursräume](#kursräume)
+**Siehe auch:** [Kurse im Kalender planen](#kurse-im-kalender-planen) · [Fachkräfte](#fachkräfte) · [Kursräume](#kursräume)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### Eine Kursreihe im Stundenplan
@@ -5391,12 +5384,35 @@ Einen Kurs können mehrere Personen gemeinsam leiten: Lehrende, die ihn geben, u
 4. Speichern Sie.
 
 - Wer bucht, liest die Namen in dieser Reihenfolge, von allen, die ihrer Nennung zugestimmt haben.
-- In der **Wochenplanung** zeigt ein Kurs, wer ihn leitet und wie viele weitere Personen es sind, etwa **+2**. Zeigen Sie darauf, um alle Namen zu lesen.
+- Im Kalender unter **Kurse** nennt ein Kurs alle, die ihn leiten, die leitende Person zuerst.
 - Wer organisiert, findet den Kurs unter den eigenen, liest die Teilnehmerliste und checkt die Personen ein. Die Notiz zum Kurs und die Akten der Kundschaft bleiben bei den Lehrenden.
-- Ein einzelner Termin kann eigene Personen und Plätze haben: Tippen Sie in der **Wochenplanung** auf den Kurs, ändern Sie **Lehrende und Organisierende** oder **Plätze**, tippen Sie auf **Zum Entwurf hinzufügen** und dann auf **Veröffentlichen**. **Lehrende und Organisierende des Stundenplans übernehmen** und **Plätze des Stundenplans übernehmen** geben dem Termin zurück, was der Stundenplan sagt.
+- Ein einzelner Termin kann eigene Personen und Plätze haben: Tippen Sie im Kalender unter **Kurse** auf den Kurs, ändern Sie **Lehrende und Organisierende** oder **Plätze**, tippen Sie auf **Zum Entwurf hinzufügen** und dann auf **Veröffentlichen**. **Lehrende und Organisierende des Stundenplans übernehmen** und **Plätze des Stundenplans übernehmen** geben dem Termin zurück, was der Stundenplan sagt.
 - Um einen Termin für Buchungen zu schließen, setzen Sie seine **Plätze** auf die Zahl der schon gebuchten. Niemand kann mehr buchen, und wer anfragt, wartet auf einen Platz.
 
 **Siehe auch:** [Fachkräfte](#fachkräfte) · [Teilnehmerliste](#teilnehmerliste)
+
+<!-- anchor: user.sessions.planner -->
+### Kurse im Kalender planen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Woche ist nicht wie die anderen: Eine Lehrkraft fehlt, ein Raum ist belegt, ein Kurs kommt dazu. Ändern Sie sie im Kalender; wer bucht, sieht nichts davon, bis Sie veröffentlichen.
+
+**Schritte**
+
+1. Öffnen Sie den [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar) und wählen Sie **Kurse**. Zeigen Sie die Tage als Kalender, **Nach Raum**, **Nach Fachkraft** oder als **Liste**.
+2. Ziehen Sie einen Kurs auf seinen neuen Tag, seine neue Uhrzeit, seinen neuen Raum oder seine neue Fachkraft. Der Kalender fragt, ob sich nur dieser Termin ändert oder jede Woche ab ihm.
+3. Tippen Sie auf freie Zeit oder auf **Neuer Kurs**, um einen hinzuzufügen. Tippen Sie auf einen Kurs, um seine Personen oder Plätze an diesem Termin zu ändern oder **Diesen Termin absagen** zu wählen.
+4. Jede Änderung steht im Entwurf unter den Tagen. Tippen Sie auf **Prüfen**, um die Änderungen zu lesen oder eine herauszunehmen, und dann auf **Veröffentlichen**.
+
+**Gut zu wissen**
+
+- Wer den Termin gebucht hat, den Sie verlegen, zieht mit um und wird einmal informiert, außer die **Hinweise zu Einheiten** sind ausgeschaltet. Unter **Prüfen** können Sie es anders wählen: **Kurs unverändert lassen**, **Mit den Gebuchten verlegen** oder **Für die Gebuchten absagen**, was zurückgibt, womit der Platz bezahlt wurde. Eine Änderung für jede Woche lässt gebuchte Termine, wie sie sind.
+- **Veröffentlichen** wendet alle Änderungen an oder keine: Passt eine nicht mehr, bleibt der Entwurf und nennt sie. Danach nennt eine Liste die gebuchten Kurse, die geblieben, verlegt oder abgesagt sind, und jeden Termin, der nicht geändert wurde, weil sein Raum belegt ist.
+- **Letzte Woche kopieren** fügt jeden Kurs der Vorwoche hinzu, den der Stundenplan nicht von selbst wiederbringt. Ein schon kopierter Kurs wird nicht noch einmal kopiert.
+- **Nach Projekt** gibt jedem Projekt eine Zeile mit seiner datierten Arbeit; ein Tippen öffnet das Projekt. Angeboten wird es, wer Rechnungen im Verkauf ausstellt.
+
+**Siehe auch:** [Stundenplan](#stundenplan) · [Einen Raum reservieren](#raum-reservieren) · [Tag, Woche, Monat und Liste im Kalender](#tag-woche-monat-und-liste-im-kalender)
 
 <!-- anchor: user.sessions.products -->
 ### Karten und Mitgliedschaften
@@ -5690,10 +5706,10 @@ Eine Fachkraft hält einen Raum für eine Zeit, und niemand sonst erhält dort e
 
 **Schritte**
 
-1. Öffnen Sie **Teilnehmerliste** oder die **Wochenplanung**, gehen Sie zum Tag und tippen Sie auf **Raum reservieren**.
+1. Öffnen Sie **Teilnehmerliste** oder im [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar) **Kurse**, gehen Sie zum Tag und tippen Sie auf **Raum reservieren**.
 2. Sagen Sie, wofür der Raum ist: **Einheiten des Betriebs** oder **Eigene Kunden der Fachkraft**. Nichts ist für Sie vorgewählt. Wer die Leistungen verwaltet, wählt auch die Fachkraft, oder **Reinigung oder Wartung**, um den Raum für niemanden zu sperren.
 3. Stellen Sie Tag und Zeiten ein. Alle Räume stehen in der Liste: Freie lassen sich wählen, die anderen sind grau und nennen den Grund (was den Raum belegt und bis wann, oder eine Regel des Betriebs).
-4. Wählen Sie einen Raum und tippen Sie auf **Reservieren**. Er steht dann an diesem Tag unter **Reservierte Räume**, in der **Wochenplanung** und für die Fachkraft unter **Meine Räume diese Woche** in **Meine**.
+4. Wählen Sie einen Raum und tippen Sie auf **Reservieren**. Er steht dann an diesem Tag unter **Reservierte Räume**, im Kalender unter **Kurse** und für die Fachkraft unter **Meine Räume diese Woche** in **Meine**.
 5. Tippen Sie auf eine Reservierung, um sie zu öffnen. **Reservierung verschieben** gibt ihr einen anderen Raum, Tag oder eine andere Zeit; **Reservierung stornieren** gibt den Raum frei.
 6. In einer Reservierung für die Einheiten des Betriebs tippt die Planung auf **Hier einen Kurs planen**: Das Formular öffnet sich mit Raum, Tag, Zeit und Fachkraft.
 
@@ -5786,7 +5802,7 @@ Das Team bucht jeden Kunden in einen kommenden Kurs oder einen Termin mit jedem 
 - Eine Buchung, die Sie für einen Kunden anlegen und die der Kunde weder wahrgenommen noch bestätigt hat, öffnet Ihnen keine Kundenakte.
 - Die freien Zeiten, die Anzahlung und die **Nächste freie Zeiten** folgen denselben Regeln wie ein Termin, den eine Person für sich selbst bucht.
 - Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft.
-- Am Empfang, auf einem großen Fenster, tippen Sie auf einen kommenden Termin und dann auf **Neu zuweisen**, um ihn zur selben Zeit einem anderen Behandler zu geben: Wählen Sie den **Behandler** unter denen, die den Service anbieten, behalten Sie den Raum oder wählen Sie unter **Raum** einen anderen freien derselben Art, und tippen Sie auf **Neu zuweisen**. Der Kunde behält dieselbe Buchung.
+- Am Empfang, auf einem großen Fenster, tippen Sie auf einen kommenden Termin und dann auf **Neu zuweisen**, um ihn zur selben Zeit einem anderen Behandler zu geben: Wählen Sie den **Behandler** unter denen, die den Service anbieten, behalten Sie den Raum oder wählen Sie unter **Raum** einen anderen freien derselben Art, und tippen Sie auf **Neu zuweisen**. Der Kunde behält dieselbe Buchung. Sie können den Termin auch in die Zeile der anderen Fachkraft ziehen.
 - Neu zuweisen erfordert **Reservierungen anderer verwalten** oder **Services & Pakete verwalten**. Der Server lehnt einen Behandler ab, der den Service nicht anbietet, der zu dieser Zeit nicht arbeitet oder nicht frei ist (er nennt seine nächste freie Zeit), und einen Raum, der dann nicht frei ist; bei einer Ablehnung ändert sich nichts.
 
 <!-- anchor: user.sessions.customers -->

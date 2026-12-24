@@ -10031,11 +10031,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get calendarDeskNoLevel => 'Sans niveau';
 
   @override
-  String calendarDeskRepeatedHour(String time) {
-    return '$time, une seconde fois : les horloges ont reculé';
-  }
-
-  @override
   String get calendarDeskViewLabel => 'Vue';
 
   @override
@@ -10214,9 +10209,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String calendarValidationValidated(String what) {
     return 'Validé : $what';
   }
-
-  @override
-  String get calendarViewAgenda => 'Agenda';
 
   @override
   String get calendarViewAlerts => 'Alertes';
@@ -10630,6 +10622,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classAudienceRegistered => 'Tous les comptes Deskilo';
 
   @override
+  String classBookedMove(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personnes sont inscrites et suivent le cours.',
+      one: '$count personne est inscrite et suit le cours.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classBookedStay =>
+      'Les dates déjà réservées restent telles quelles.';
+
+  @override
   String get classBookedTitle => 'Votre place est réservée';
 
   @override
@@ -10754,7 +10761,51 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String classCancelBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personnes sont inscrites et seront remboursées.',
+      one: '$count personne est inscrite et sera remboursée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classCancelTitle(String service, String day) {
+    return 'Annuler $service, $day ?';
+  }
+
+  @override
+  String classChangeEnded(String service, String day, String time) {
+    return '$service, $day $time : n’a plus lieu';
+  }
+
+  @override
+  String classChangeFrom(String service, String day, String time, String date) {
+    return '$service : $day $time à partir de $date';
+  }
+
+  @override
+  String classChangeUntil(
+    String service,
+    String day,
+    String time,
+    String date,
+  ) {
+    return '$service, $day $time : dernier cours $date';
+  }
+
+  @override
+  String classDateRoster(int booked, int places) {
+    return 'Liste d\'appel ($booked/$places)';
+  }
+
+  @override
   String get classDirectoryEmpty => 'Aucun cours à venir.';
+
+  @override
+  String get classDraftReview => 'Vérifier';
 
   @override
   String classFilterChosen(String filter, String value) {
@@ -10765,8 +10816,32 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classFilterNone => 'Aucun cours ne correspond à ces filtres.';
 
   @override
+  String classFrom(String date) {
+    return 'à partir du $date';
+  }
+
+  @override
   String get classNeedsConsent =>
       'Accès public soumis à l’accord de l’espace et de l’enseignant dans Mon espace → Découvrir → Cours.';
+
+  @override
+  String get classNotGiven =>
+      'Non appliqué, car la salle est prise à ce moment :';
+
+  @override
+  String get classNotGivenTitle => 'Certaines dates n’ont pas été modifiées';
+
+  @override
+  String get classNotPublished => 'Pas encore publié';
+
+  @override
+  String classOnce(String day) {
+    return 'Seulement $day';
+  }
+
+  @override
+  String get classPlacesWeekly =>
+      'Le nombre de places pour chaque semaine se modifie dans l’emploi du temps.';
 
   @override
   String get classPriceBuyPlace => 'Acheter cette place';
@@ -10796,6 +10871,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get classTeacherConsent =>
       'Ouvrir mes cours à tous les comptes Deskilo';
+
+  @override
+  String classWeekly(String day) {
+    return 'Chaque semaine à partir de $day';
+  }
 
   @override
   String get classWorkspacePublic =>
@@ -43167,6 +43247,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette carte ne peut pas être gelée pour ces dates.';
 
   @override
+  String get refusalSessionFromChangesMore =>
+      'À partir d’une date, un cours peut changer d’heure, de salle et d’intervenant. Modifiez le reste dans l’emploi du temps.';
+
+  @override
   String get refusalSessionGiveBackDone => 'Cette séance a déjà été rendue.';
 
   @override
@@ -45863,9 +45947,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get resourceAgendaAll => 'Toutes les ressources';
-
-  @override
-  String get resourceAgendaOpen => 'Réservations des ressources';
 
   @override
   String get resourceAgendaOpenWide => 'Réservations et cours';
@@ -48791,11 +48872,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionLeadersLead => 'Mène le cours';
 
   @override
-  String sessionLeadersMore(int more) {
-    return '+$more';
-  }
-
-  @override
   String sessionLeadersMoveDown(String name) {
     return 'Descendre $name';
   }
@@ -48933,9 +49009,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionPlannerAddToDraft => 'Ajouter au brouillon';
 
   @override
-  String get sessionPlannerAllColumns => 'Tous';
-
-  @override
   String get sessionPlannerBackToDraft => 'Retour au brouillon';
 
   @override
@@ -49061,9 +49134,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionPlannerCopyWeek => 'Copier la semaine dernière';
 
   @override
-  String get sessionPlannerDayEmpty => 'Aucun cours ce jour-là.';
-
-  @override
   String get sessionPlannerDiscard => 'Abandonner le brouillon';
 
   @override
@@ -49082,19 +49152,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune modification dans le brouillon. Cliquez sur un créneau libre, déplacez un cours ou appuyez sur N.';
 
   @override
-  String get sessionPlannerEmpty =>
-      'Aucune salle ni aucun intervenant pour planifier pour l\'instant.';
-
-  @override
   String get sessionPlannerKeptBody =>
       'Quelqu\'un a réservé ces dates : elles gardent leur ancienne heure, leur salle et leur intervenant. Modifiez-les une à une si elles doivent changer aussi.';
 
   @override
   String get sessionPlannerKeptTitle =>
       'Dates réservées gardées telles quelles';
-
-  @override
-  String get sessionPlannerLoading => 'Chargement des cours…';
 
   @override
   String get sessionPlannerNew => 'Nouveau cours';
@@ -50187,11 +50250,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionTimetableAdd => 'Ajouter un cours à la semaine';
 
   @override
-  String sessionTimetableAddOn(String day) {
-    return 'Ajouter un cours le $day';
-  }
-
-  @override
   String get sessionTimetableAddShort => 'Ajouter';
 
   @override
@@ -50242,18 +50300,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionTimetableClockChange => 'Quand l\'heure change ce jour-là';
-
-  @override
-  String sessionTimetableDayCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count cours',
-      one: '$count cours',
-      zero: 'Aucun cours',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get sessionTimetableDuration => 'Durée en minutes';
@@ -50346,10 +50392,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String sessionTimetableStarts(String time) {
     return 'Commence à $time';
   }
-
-  @override
-  String get sessionTimetableSubtitle =>
-      'Les cours de la semaine, et les séances qu\'ils créent pour les semaines à venir.';
 
   @override
   String get sessionTimetableTitle => 'Emploi du temps';

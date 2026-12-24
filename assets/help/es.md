@@ -5091,23 +5091,16 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 
 **Conviene saber**
 
-- En una pantalla ancha, el horario es la semana como tablero: una columna por día con sus clases por hora. Un toque en una clase la abre; **Añadir** al final de un día añade una clase ese día, que empieza cuando termina la última o, en un día vacío, cuando empieza la jornada de la empresa (su horario de trabajo). Las semanas de antelación y los días de cierre están encima del tablero. En un teléfono es la lista por días.
+- El horario es una semana que vale para todas. Muéstrelo como calendario, **Por sala**, **Por profesional** o como **Lista**. Un toque en una clase la abre, un toque en un hueco libre añade allí una clase. Las semanas de antelación y los días de cierre están encima.
+- Arrastre una clase a otro día u otra hora, tire de su final o arrástrela a otra sala u otro profesional. Se guarda al momento para todas las fechas futuras, y **Deshacer** lo revierte. Una clase de una sola fecha está en el Calendario, bajo **Clases**.
 - No se crea ninguna sesión en un día de cierre ni en un festivo; una clase de sábado o domingo se crea como cualquier otra.
 - Toque la línea de arriba que dice con cuántas semanas de antelación, y luego **Semanas de antelación**, para cambiar con cuántas semanas de antelación se crean las sesiones; cada hora se añaden las siguientes.
 - Un profesional o una sala ya ocupados a esa hora se rechazan, y el mensaje dice el día.
 - **Cuando cambia la hora ese día** decide una hora que el cambio de hora salta o repite: **Hora de antes del cambio** o **Hora de después del cambio**.
-- Retirar una entrada quita sus sesiones sin reservas; una sesión reservada se queda como está.
-- En una pantalla ancha, **Planificador semanal** en **Clases y citas** muestra las sesiones de la semana con las **Salas de sesiones** o los **Profesionales** como columnas y las horas hacia abajo; las flechas y **Hoy** cambian de semana. Un negocio que también reserva plazas pasa de uno a otro con **Plazas** y **Clases** arriba del **Calendario**.
-- Con **Clases** en el **Calendario**, **Avisos** está junto a las vistas y cuenta lo que espera su decisión, cuando su espacio ofrece avisos. Se muestran en lugar de las sesiones; elija una vista para volver al día en que estaba.
-- En el **Planificador semanal**, **Proyectos** junto a **Profesionales** muestra el trabajo de proyecto con fecha en lugar de las clases, una columna por día, cada trabajo como la fila de una clase; un toque abre su proyecto. Se ofrece a quien emite facturas desde Ventas.
-- En el **Planificador semanal**, un clic en un hueco libre (o N) añade una clase nueva, una clase arrastrada a otro día, otra hora u otra columna mueve esa fecha, y un toque en una clase la mueve, le da otra sala u otro profesional, o cancela esa fecha. Cada cambio va al **Borrador** junto a la semana, donde puede quitarse; nada llega al horario ni a quienes reservan antes de **Publicar**, que aplica todos los cambios o ninguno. Cuando un cambio ya no puede aplicarse (la clase cambió entretanto, una sala o un profesional está ocupado), el borrador queda como estaba y el planificador nombra ese cambio, para que pueda quitarlo o volver al borrador.
-- Después de **Publicar**, una fecha que alguien había reservado conserva su hora, su sala y su profesional anteriores, para que ninguna reserva cambie sin aviso. El planificador lista entonces esas fechas en **Fechas reservadas sin cambios**, cada una con su clase, su día y su hora; cámbielas una a una si también deben cambiar.
-- Cuando un cambio del borrador toca una clase que alguien reservó, pregunta bajo su línea en el **Borrador** (y en el formulario de esa fecha): **Mantener la clase como estaba**, **Moverla con las personas inscritas** o **Cancelarla para las personas inscritas**. La respuesta se guarda con el cambio y se aplica al **Publicar**, con el resto o nada. Mover conserva la plaza de cada persona y la avisa una vez, en su cuenta y por notificación; cancelar libera a las personas, devuelve lo que pagó su plaza (la clase vuelve a su bono) y avisa a cada una una vez. Un **Publicar** repetido no avisa a nadie dos veces ni reembolsa a nadie dos veces. Una fecha retirada del horario se mantiene o se cancela, nunca se mueve. Las dos respuestas funcionan siempre. Con los **Avisos de sesión** desactivados, el cambio o la cancelación se aplica igualmente y nadie recibe aviso: la lista después de **Publicar**, que nombra las clases mantenidas, movidas y canceladas, indica entonces **Los miembros no reciben aviso: los avisos están desactivados.**
-- En un teléfono, el **Planificador semanal** muestra un día como lista; las flechas llevan al día anterior o al siguiente. Un toque en una clase abre las mismas opciones (otra hora, sala o profesional, otro día de su semana, o esa fecha cancelada), que van al borrador; **Publicar** está debajo de la lista. Las clases nuevas y la copia de una semana se hacen en el escritorio.
-- **Copiar la semana pasada** añade al borrador cada clase de la semana anterior que el horario no repite por sí mismo (una clase de una sola fecha), a la hora y en la sala en que tuvo lugar; cada copia nombra la clase de la que procede, y una clase ya copiada en ese día no se copia otra vez. Las clases semanales se dejan fuera: vuelven por sí mismas.
+- Retirar una entrada quita sus sesiones sin reservas; una sesión reservada se queda como está. **Retirados** enumera esas clases, para recuperarlas.
 - Cuando planifica una clase que da usted y aún no ha aceptado mostrarse, el formulario de la clase lo pregunta una vez: **Mostrar mi nombre a los clientes**. Solo usted puede aceptarlo.
 
-**Véase también:** [Profesionales](help:user.sessions.practitioners) · [Salas de sesiones](help:user.sessions.rooms)
+**Véase también:** [Planificar las clases en el Calendario](help:user.sessions.planner) · [Profesionales](help:user.sessions.practitioners) · [Salas de sesiones](help:user.sessions.rooms)
 
 #### Un curso en el horario
 
@@ -5135,12 +5128,34 @@ Varias personas pueden dirigir una clase juntas: docentes, que la dan, y organiz
 4. Guarde.
 
 - Quien reserva lee los nombres en este orden, los de quienes aceptaron ser nombrados.
-- En el **Planificador semanal**, una clase muestra quién la dirige y cuántas personas más lo hacen, por ejemplo **+2**. Señálela para leer todos los nombres.
+- En el Calendario, bajo **Clases**, una clase nombra a todas las personas que la dirigen, primero la responsable.
 - Un organizador encuentra la clase entre las suyas, lee su lista de asistencia y registra las llegadas. La nota de la clase y las fichas de los clientes quedan para los docentes.
-- Una fecha puede tener sus propias personas y plazas: toque la clase en el **Planificador semanal**, cambie **Docentes y organizadores** o **Plazas**, toque **Añadir al borrador** y luego **Publicar**. **Usar los docentes y organizadores del horario** y **Usar las plazas del horario** devuelven a la fecha lo que dice el horario.
+- Una fecha puede tener sus propias personas y plazas: toque la clase en el Calendario, bajo **Clases**, cambie **Docentes y organizadores** o **Plazas**, toque **Añadir al borrador** y luego **Publicar**. **Usar los docentes y organizadores del horario** y **Usar las plazas del horario** devuelven a la fecha lo que dice el horario.
 - Para cerrar una fecha a las reservas, ponga en **Plazas** el número de las ya reservadas. Nadie más puede reservar, y quien lo pida espera una plaza.
 
 **Véase también:** [Profesionales](help:user.sessions.practitioners) · [Lista de asistencia](help:user.sessions.roster)
+
+### Planificar las clases en el Calendario
+
+**Público:** Administrador/a · Propietario
+
+Una semana no es como las demás: falta un docente, una sala está ocupada, se añade una clase. Cámbiela en el Calendario; quien reserva no ve nada hasta que usted publique.
+
+**Pasos**
+
+1. Abra el [Calendario](app:/calendar) y elija **Clases**. Muestre los días como calendario, **Por sala**, **Por profesional** o como **Lista**.
+2. Arrastre una clase a su nuevo día, su nueva hora, su nueva sala o su nuevo profesional. El Calendario pregunta si cambia solo esta fecha o cada semana desde ella.
+3. Toque un hueco libre, o **Nueva clase**, para añadir una. Toque una clase para cambiar sus personas o sus plazas en esa fecha, o para elegir **Cancelar esta fecha**.
+4. Cada cambio está en el borrador, debajo de los días. Toque **Revisar** para leer los cambios o quitar uno, y luego **Publicar**.
+
+**Conviene saber**
+
+- Quien reservó la fecha que usted mueve se cambia con la clase y recibe un aviso, salvo que los **Avisos de sesión** estén desactivados. En **Revisar** puede elegir otra cosa: **Mantener la clase como estaba**, **Moverla con las personas inscritas** o **Cancelarla para las personas inscritas**, que devuelve lo que pagó su plaza. Un cambio para cada semana deja como están las fechas ya reservadas.
+- **Publicar** aplica todos los cambios o ninguno: si uno ya no encaja, el borrador se conserva y lo nombra. Después, una lista nombra las clases reservadas que se mantuvieron, se movieron o se cancelaron, y cada fecha que no se cambió porque su sala está ocupada.
+- **Copiar la semana pasada** añade cada clase de la semana anterior que el horario no repite por sí mismo. Una clase ya copiada no se copia de nuevo.
+- **Por proyecto** da a cada proyecto una fila con su trabajo fechado; un toque abre el proyecto. Se ofrece a quien emite facturas desde Ventas.
+
+**Véase también:** [Horario](help:user.sessions.timetable) · [Reservar una sala](help:user.sessions.reserve-room) · [Día, semana, mes y lista en el Calendario](help:user.reserve.calendar-views)
 
 ### Bonos y membresías
 
@@ -5422,10 +5437,10 @@ Un profesional guarda una sala durante un tiempo, y nadie más recibe allí una 
 
 **Pasos**
 
-1. Abra **Lista de asistencia** o el **Planificador semanal**, vaya al día y toque **Reservar una sala**.
+1. Abra **Lista de asistencia**, o **Clases** en el [Calendario](app:/calendar), vaya al día y toque **Reservar una sala**.
 2. Diga para qué es la sala: **Sesiones de la empresa** o **Clientes propios del profesional**. No hay nada elegido de antemano. Quien gestiona los servicios elige también al profesional, o **Limpieza o mantenimiento** para bloquear la sala sin nadie.
 3. Fije el día y las horas. Se muestran todas las salas: las libres se pueden elegir, las demás están en gris con el motivo (qué ocupa la sala y hasta cuándo, o una regla de la empresa).
-4. Elija una sala y toque **Reservar**. Aparece ese día en **Salas reservadas**, en el **Planificador semanal** y, para el profesional, en **Mis salas de esta semana** dentro de **Las mías**.
+4. Elija una sala y toque **Reservar**. Aparece ese día en **Salas reservadas**, en el Calendario bajo **Clases** y, para el profesional, en **Mis salas de esta semana** dentro de **Las mías**.
 5. Toque una reserva para abrirla. **Mover la reserva** le da otra sala, otro día u otra hora; **Cancelar la reserva** deja libre la sala.
 6. En una reserva para las sesiones de la empresa, quien planifica toca **Planificar una clase aquí**: el formulario se abre con la sala, el día, la hora y el profesional ya rellenos.
 
@@ -5515,7 +5530,7 @@ El equipo reserva para cualquier cliente una clase próxima, o una cita con cual
 - Una reserva que usted hace para un cliente, a la que el cliente no asistió ni confirmó, no le abre ningún expediente del cliente.
 - Las horas libres, el depósito y las **Siguientes horas libres** siguen las mismas reglas que una cita que una persona reserva para sí misma.
 - Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación.
-- En el mostrador, en una ventana grande, toque una cita próxima y luego **Reasignar** para darla a otro profesional a la misma hora: elija el **Profesional** entre quienes ofrecen el servicio, mantenga la sala o elija otra libre del mismo tipo en **Sala**, y toque **Reasignar**. El cliente conserva la misma reserva.
+- En el mostrador, en una ventana grande, toque una cita próxima y luego **Reasignar** para darla a otro profesional a la misma hora: elija el **Profesional** entre quienes ofrecen el servicio, mantenga la sala o elija otra libre del mismo tipo en **Sala**, y toque **Reasignar**. El cliente conserva la misma reserva. También puede arrastrar la cita a la fila del otro profesional.
 - Reasignar requiere **Gestionar reservas de otros** o **Gestionar servicios y paquetes**. El servidor rechaza un profesional que no ofrece el servicio, que no trabaja o no está libre a esa hora (indica su siguiente hora libre), y una sala que no está libre; nada cambia cuando lo rechaza.
 
 ### Clientes

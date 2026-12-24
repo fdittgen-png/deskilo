@@ -4,7 +4,6 @@
 // the second read is slow or fails, and nothing can be opened from them.
 import 'dart:async';
 
-import 'package:deskilo/app/calendar/business_calendar_page.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/core/ui/async_read_body.dart' show ReadFailureBanner;
 import 'package:deskilo/features/sessions/domain/session_room_reservations.dart';
@@ -16,11 +15,13 @@ import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/recording_switch.dart';
+import '../../helpers/screens/business_calendar.dart';
 
 /// The practitioner of the business, a member of it.
 const _ana = SessionPractitioner(id: 'p-ana', displayName: 'Ana Vraie', memberId: 'm-ana', linkedToMember: true);
@@ -118,13 +119,21 @@ class _Directory implements ClassDirectory {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+/// Every feature but the filming, which [filming] switches, for somebody who may do everything.
+List<Override> _everythingBut(RecordingOverride filming) => [
+  filming.override,
+  enabledFeaturesSyncProvider.overrideWithValue(
+    WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy),
+  ),
+  myPermissionsProvider.overrideWithValue(WorkspacePermission.values.toSet()),
+];
+
 /// Opens [page] over [resources] with every feature but the filming, which [filming] switches.
 Future<void> _open(
   WidgetTester tester,
   Widget page, {
   required RecordingOverride filming,
   required _Resources resources,
-  _Holds? holds,
   _Directory? directory,
 }) async {
   await pumpApp(
@@ -132,14 +141,9 @@ Future<void> _open(
     Scaffold(body: page),
     size: const Size(1440, 1200),
     overrides: [
-      ...standardTestOverrides(sessionResources: resources, sessionRoomReservations: holds),
-      filming.override,
-      sessionPlanReaderProvider.overrideWithValue(const _NoClasses()),
+      ...standardTestOverrides(sessionResources: resources),
+      ..._everythingBut(filming),
       if (directory != null) classDirectoryProvider.overrideWith((ref, _) => directory),
-      enabledFeaturesSyncProvider.overrideWithValue(
-        WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy),
-      ),
-      myPermissionsProvider.overrideWithValue(WorkspacePermission.values.toSet()),
     ],
   );
   await _settle(tester);
@@ -204,8 +208,13 @@ void main() {
   testWidgets('the calendar of classes drops who holds a room when the read for the filmed page fails', (tester) async {
     final filming = recordingSwitch();
     final holds = _Holds();
-    const page = BusinessCalendarPage(query: {'board': 'sessions'});
-    await _open(tester, page, filming: filming, resources: _Resources(), holds: holds);
+    await pumpBusinessCalendar(
+      tester,
+      query: '?board=sessions&mode=list',
+      sessionResources: _Resources(),
+      sessionRoomReservations: holds,
+      overrides: [..._everythingBut(filming), sessionPlanReaderProvider.overrideWithValue(const _NoClasses())],
+    );
     expect(find.textContaining('Ana Vraie'), findsWidgets);
 
     holds.fails = true;

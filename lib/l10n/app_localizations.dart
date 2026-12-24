@@ -14810,12 +14810,6 @@ abstract class AppLocalizations {
   /// **'Without a level'**
   String get calendarDeskNoLevel;
 
-  /// #3626 Accessibility label of an hour mark of the day grid that is the second time the clock shows that hour (the clocks went back). Placeholders: {time}
-  ///
-  /// In en, this message translates to:
-  /// **'{time}, second time: the clocks went back'**
-  String calendarDeskRepeatedHour(String time);
-
   /// #4056 — the desk calendar's choice of view (grid, list, agenda, alerts): calendarDeskViewLabel.
   ///
   /// In en, this message translates to:
@@ -15127,12 +15121,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Validated: {what}'**
   String calendarValidationValidated(String what);
-
-  /// Shown as a text in calendar view bar (calendar), and 1 other place.
-  ///
-  /// In en, this message translates to:
-  /// **'Agenda'**
-  String get calendarViewAgenda;
 
   /// Shown as a text in calendar view bar (calendar), and 1 other place.
   ///
@@ -15776,6 +15764,18 @@ abstract class AppLocalizations {
   /// **'All Deskilo accounts'**
   String get classAudienceRegistered;
 
+  /// calendar: before a class is moved: how many people booked it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person booked it and moves along.} other{{count} people booked it and move along.}}'**
+  String classBookedMove(int count);
+
+  /// calendar: before a weekly class goes to another weekday
+  ///
+  /// In en, this message translates to:
+  /// **'Dates that are already booked stay as they are.'**
+  String get classBookedStay;
+
   /// #3634 the title of the confirmation once a class is booked.
   ///
   /// In en, this message translates to:
@@ -15938,11 +15938,53 @@ abstract class AppLocalizations {
   /// **'Total: {amount}'**
   String classBuyTotal(String amount);
 
+  /// calendar: before a class is called off: how many people booked it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person booked it and gets back what they paid.} other{{count} people booked it and get back what they paid.}}'**
+  String classCancelBooked(int count);
+
+  /// calendar: question before a class with bookings is called off
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel {service} on {day}?'**
+  String classCancelTitle(String service, String day);
+
+  /// calendar: a change of the draft: a weekly class that is taken off the timetable
+  ///
+  /// In en, this message translates to:
+  /// **'{service}, {day} {time}: no longer given'**
+  String classChangeEnded(String service, String day, String time);
+
+  /// calendar: a change of the draft: a weekly class changed from a date on
+  ///
+  /// In en, this message translates to:
+  /// **'{service}: {day} {time} from {date}'**
+  String classChangeFrom(String service, String day, String time, String date);
+
+  /// calendar: a change of the draft: a weekly class that ends
+  ///
+  /// In en, this message translates to:
+  /// **'{service}, {day} {time}: last on {date}'**
+  String classChangeUntil(String service, String day, String time, String date);
+
+  /// calendar: button in the form of one date of a class: to its roster; in brackets the places booked of all its places [not a count: booked, places]
+  ///
+  /// In en, this message translates to:
+  /// **'Roster ({booked}/{places})'**
+  String classDateRoster(int booked, int places);
+
   /// #4993 the class directory when no class is coming.
   ///
   /// In en, this message translates to:
   /// **'No upcoming classes here.'**
   String get classDirectoryEmpty;
+
+  /// calendar: button: look at the changes of the draft before they are published
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get classDraftReview;
 
   /// #3634 a class filter chip once a value is chosen: the filter's name and the chosen value.
   ///
@@ -15956,11 +15998,47 @@ abstract class AppLocalizations {
   /// **'No class matches these filters.'**
   String get classFilterNone;
 
+  /// calendar: a weekly class that has not begun, beside its name
+  ///
+  /// In en, this message translates to:
+  /// **'from {date}'**
+  String classFrom(String date);
+
   /// #4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs.
   ///
   /// In en, this message translates to:
   /// **'Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.'**
   String get classNeedsConsent;
+
+  /// calendar: after publishing: the dates the server could not change
+  ///
+  /// In en, this message translates to:
+  /// **'Not carried out, because the room is taken then:'**
+  String get classNotGiven;
+
+  /// calendar: title after publishing, when only dates are named that the server could not change
+  ///
+  /// In en, this message translates to:
+  /// **'Some dates were not changed'**
+  String get classNotGivenTitle;
+
+  /// calendar: on a class of the calendar that so far stands in the draft alone: nobody sees it before Publish
+  ///
+  /// In en, this message translates to:
+  /// **'Not published yet'**
+  String get classNotPublished;
+
+  /// calendar: button: change one date of a weekly class; day names the date
+  ///
+  /// In en, this message translates to:
+  /// **'Only {day}'**
+  String classOnce(String day);
+
+  /// calendar: in the form of one date, once the change is for every week: where the number of places is changed
+  ///
+  /// In en, this message translates to:
+  /// **'The number of places for every week is changed on the timetable.'**
+  String get classPlacesWeekly;
 
   /// Classes: the action beside a booking refused because nothing pays for it; opens the purchase of a place
   ///
@@ -16009,6 +16087,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allow my classes to be offered to all Deskilo accounts'**
   String get classTeacherConsent;
+
+  /// calendar: button: change a weekly class from a date on; day names the date
+  ///
+  /// In en, this message translates to:
+  /// **'Every week from {day}'**
+  String classWeekly(String day);
 
   /// #4993 the business switch allowing its classes to be public for registered users.
   ///
@@ -66371,6 +66455,12 @@ abstract class AppLocalizations {
   /// **'This pass cannot be frozen for these dates.'**
   String get refusalSessionFreezeRefused;
 
+  /// calendar: a change of a weekly class from a date on that also changes something a single date cannot keep, such as its length
+  ///
+  /// In en, this message translates to:
+  /// **'From a date on, a class can change its time, its room and who gives it. Change the rest on the timetable.'**
+  String get refusalSessionFromChangesMore;
+
   /// a give-back refused: the session was already given back
   ///
   /// In en, this message translates to:
@@ -70480,12 +70570,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All resources'**
   String get resourceAgendaAll;
-
-  /// Tooltip of the icon button that opens the day's resource agenda (reservations and classes of every place and room).
-  ///
-  /// In en, this message translates to:
-  /// **'Resource reservations'**
-  String get resourceAgendaOpen;
 
   /// Label of the button that opens the day's resource agenda.
   ///
@@ -74719,12 +74803,6 @@ abstract class AppLocalizations {
   /// **'Leads the class'**
   String get sessionLeadersLead;
 
-  /// after the name of who leads a class, in a narrow block: how many more people lead it, a plus and the number with no word beside them [not a count: more]
-  ///
-  /// In en, this message translates to:
-  /// **'+{more}'**
-  String sessionLeadersMore(int more);
-
   /// Button: this person one place further down in the list of who leads the class.
   ///
   /// In en, this message translates to:
@@ -74947,12 +75025,6 @@ abstract class AppLocalizations {
   /// **'Add to the draft'**
   String get sessionPlannerAddToDraft;
 
-  /// #4837 the week planner: the chip that shows every room or practitioner
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get sessionPlannerAllColumns;
-
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
@@ -75114,12 +75186,6 @@ abstract class AppLocalizations {
   /// **'Copy last week'**
   String get sessionPlannerCopyWeek;
 
-  /// #3636 the planner on a phone: a day without classes
-  ///
-  /// In en, this message translates to:
-  /// **'No class this day.'**
-  String get sessionPlannerDayEmpty;
-
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
@@ -75138,12 +75204,6 @@ abstract class AppLocalizations {
   /// **'No change in the draft. Click a free time, drag a class or press N.'**
   String get sessionPlannerDraftEmpty;
 
-  /// #3636 the week planner at the desk
-  ///
-  /// In en, this message translates to:
-  /// **'No rooms or practitioners to plan with yet.'**
-  String get sessionPlannerEmpty;
-
   /// #3636 the week planner after Publish: why the listed booked dates did not move
   ///
   /// In en, this message translates to:
@@ -75155,12 +75215,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booked dates kept as they were'**
   String get sessionPlannerKeptTitle;
-
-  /// Said by a screen reader while the planner reads its classes
-  ///
-  /// In en, this message translates to:
-  /// **'Loading the classes…'**
-  String get sessionPlannerLoading;
 
   /// #3636 the week planner at the desk: its draft and its publication
   ///
@@ -76703,13 +76757,7 @@ abstract class AppLocalizations {
   /// **'Add a class to the week'**
   String get sessionTimetableAdd;
 
-  /// What a screen reader says for that button; {day} is the weekday's name.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a class on {day}'**
-  String sessionTimetableAddOn(String day);
-
-  /// The short button at the end of a day of the timetable's week board that adds a class on that day.
+  /// The button that adds a row to a list, beside a plus sign: one short word.
   ///
   /// In en, this message translates to:
   /// **'Add'**
@@ -76774,12 +76822,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When the clock changes on that day'**
   String get sessionTimetableClockChange;
-
-  /// Under a day of the timetable's week board: how many classes that day has; {count} the number.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No class} one{{count} class} other{{count} classes}}'**
-  String sessionTimetableDayCount(int count);
 
   /// #3631 the timetable: sessionTimetableDuration
   ///
@@ -76888,12 +76930,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Starts at {time}'**
   String sessionTimetableStarts(String time);
-
-  /// #3631 the timetable: sessionTimetableSubtitle
-  ///
-  /// In en, this message translates to:
-  /// **'The weekly classes, and the sessions they make for the coming weeks.'**
-  String get sessionTimetableSubtitle;
 
   /// #3631 the timetable: sessionTimetableTitle
   ///
