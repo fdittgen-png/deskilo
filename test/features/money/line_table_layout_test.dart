@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Where the lines of a quote stand on the page: rows of a table while there is room for them, cards on a phone. Positions
+// Where the lines of a quote, an order and an invoice stand on the page: rows of a table while there is room for them, cards on a phone. Positions
 // are measured, no picture is compared.
+import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../ux/experience_guards.dart' show loadRealFonts;
+import 'support/four_line_invoice.dart';
 import 'support/four_line_quote.dart';
+import 'support/order_editor.dart';
 
 /// Whether the fields of line [i] stand side by side, in the order a person reads them.
 void _expectRow(WidgetTester tester, int i) {
@@ -17,6 +20,34 @@ void _expectRow(WidgetTester tester, int i) {
   }
 }
 
+/// Four lines of two days at 450.00 are whole above [foot], one row each, and so is the way to add one, [add].
+void _expectFourLinesAbove(WidgetTester tester, double foot, {required String add}) {
+  for (var i = 0; i < 4; i++) {
+    _expectRow(tester, i);
+    expect(tester.getRect(find.byKey(ValueKey('standalone-line-$i'))).bottom, lessThanOrEqualTo(foot));
+    expect(tester.widget<Text>(lineAt(i, 'total')).data, contains('900.00'));
+  }
+  expect(tester.getRect(find.byKey(ValueKey(add))).bottom, lessThanOrEqualTo(foot));
+}
+
+/// Opens an order of four lines for a customer's project on a page of [size], read in [locale] at the text [scale].
+Future<void> _openFourLineOrder(WidgetTester tester, Size size, {String locale = 'en', double scale = 1}) => openOrderEditor(
+  tester,
+  size: size,
+  locale: locale,
+  scale: scale,
+  book: TestProjectBook([projectOf('c-1', id: 'p-1', title: 'Shop fitting')]),
+  saved: OrderDraftInput(
+    subjectId: 'c-1',
+    orderedOn: DateTime(2026, 11, 21),
+    lines: [
+      for (var i = 1; i <= 4; i++)
+        StandaloneLine(description: 'Consulting $i', quantity: '2', unitCode: 'day', unitLabel: 'day', unitPrice: '450.00', lineNo: '${i}0'),
+    ],
+    header: const CustomerOrderHeader().withKind(OrderType.project, projectId: 'p-1'),
+  ),
+);
+
 void main() {
   // words are measured in the app's font: every letter of the test font is a square
   setUpAll(loadRealFonts);
@@ -25,13 +56,67 @@ void main() {
     await openFourLineQuote(tester, const Size(1440, 900));
     // the actions of the page stand at its foot, over whatever is below them
     final foot = tester.getRect(find.byKey(const ValueKey('quote-save-draft'))).top;
-    for (var i = 0; i < 4; i++) {
-      _expectRow(tester, i);
-      expect(tester.getRect(find.byKey(ValueKey('standalone-line-$i'))).bottom, lessThanOrEqualTo(foot));
-      expect(tester.widget<Text>(lineAt(i, 'total')).data, contains('900.00'));
-    }
-    expect(tester.getRect(find.byKey(const ValueKey('quote-add-line'))).bottom, lessThanOrEqualTo(foot));
+    _expectFourLinesAbove(tester, foot, add: 'quote-add-line');
     expect(find.byKey(const ValueKey('quote-lines-head')), findsOneWidget, reason: 'the headings stand once');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('an order of four lines shows them all at 1440 x 900, with its type and its project in the first card', (tester) async {
+    await _openFourLineOrder(tester, const Size(1440, 900));
+    for (final key in const ['order-type', 'order-project']) {
+      expect(tester.getRect(find.byKey(ValueKey(key))).bottom, lessThan(tester.getRect(find.byKey(const ValueKey('order-lines-head'))).top));
+    }
+    final foot = tester.getRect(find.byKey(const ValueKey('order-save-draft'))).top;
+    _expectFourLinesAbove(tester, foot, add: 'order-add-line');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('an invoice of four lines shows them all, and the way to add one, without scrolling at 1440 x 900', (tester) async {
+    await openFourLineInvoice(tester, const Size(1440, 900));
+    _expectFourLinesAbove(tester, 900, add: 'standalone-add-line');
+    expect(find.byKey(const ValueKey('standalone-lines-head')), findsOneWidget, reason: 'the headings stand once');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('an order has rows on a tablet, and its type beside the customer', (tester) async {
+    await _openFourLineOrder(tester, const Size(768, 1024));
+    _expectRow(tester, 0);
+    expect(tester.getRect(find.byKey(const ValueKey('order-type'))).left, greaterThan(tester.getRect(find.byKey(const ValueKey('order-customer'))).right));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('an invoice has rows on a tablet', (tester) async {
+    await openFourLineInvoice(tester, const Size(768, 1024));
+    _expectRow(tester, 0);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a phone has the customer, the type and the project of an order one under the other, and cards for its lines', (tester) async {
+    await _openFourLineOrder(tester, const Size(390, 844));
+    final parts = [for (final key in const ['order-customer', 'order-type', 'order-project', 'order-ordered-on']) tester.getRect(find.byKey(ValueKey(key)))];
+    for (var p = 1; p < parts.length; p++) {
+      expect(parts[p].top, greaterThanOrEqualTo(parts[p - 1].bottom));
+    }
+    expect(find.byKey(const ValueKey('order-lines-head')), findsNothing);
+    expect(tester.getRect(lineAt(0, 'quantity')).top, greaterThanOrEqualTo(tester.getRect(lineAt(0, 'description')).bottom));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a phone has a card for each line of an invoice', (tester) async {
+    await openFourLineInvoice(tester, const Size(390, 844));
+    await tester.ensureVisible(lineAt(0, 'quantity'));
+    expect(find.byKey(const ValueKey('standalone-lines-head')), findsNothing);
+    expect(tester.getRect(lineAt(0, 'quantity')).top, greaterThanOrEqualTo(tester.getRect(lineAt(0, 'description')).bottom));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('German at twice the size of text keeps the first card of an order inside a phone', (tester) async {
+    await _openFourLineOrder(tester, const Size(390, 844), locale: 'de', scale: 2);
+    for (final key in const ['order-type', 'order-project']) {
+      final field = tester.getRect(find.byKey(ValueKey(key)));
+      expect(field.left, greaterThanOrEqualTo(0));
+      expect(field.right, lessThanOrEqualTo(390));
+    }
     expect(tester.takeException(), isNull);
   });
 
