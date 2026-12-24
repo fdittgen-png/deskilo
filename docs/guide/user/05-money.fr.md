@@ -1041,7 +1041,7 @@ La liste montre chaque invitation comme invitée, en lecture, expirée ou termin
 
 **Public:** Administrateur·rice · Propriétaire
 
-Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utilise aussi DesKilo, vous pouvez lier les deux. Un lien dit qui est qui et ne donne à aucune des parties un droit dans l’entreprise de l’autre : ce qu’un client lit de vos factures vient toujours de l’**Accès au compte**.
+Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utilise aussi DesKilo, vous pouvez lier les deux. Un lien dit qui est qui et ne donne à aucune des parties un droit dans l’entreprise de l’autre : ce qu’un client lit de vos factures vient toujours de l’**Accès par compte**.
 
 **Étapes**
 

@@ -3611,7 +3611,7 @@ Die Liste zeigt jede Einladung als eingeladen, liest, abgelaufen oder beendet. *
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist, das ebenfalls DesKilo nutzt, können Sie beide verknüpfen. Eine Verknüpfung sagt, wer wer ist, und gibt keiner Seite ein Recht im Unternehmen der anderen: Was ein Kunde von Ihren Rechnungen liest, kommt weiterhin aus dem **Kontozugriff**.
+Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist, das ebenfalls DesKilo nutzt, können Sie beide verknüpfen. Eine Verknüpfung sagt, wer wer ist, und gibt keiner Seite ein Recht im Unternehmen der anderen: Was ein Kunde von Ihren Rechnungen liest, kommt weiterhin aus dem **Kontozugang**.
 
 **Schritte**
 

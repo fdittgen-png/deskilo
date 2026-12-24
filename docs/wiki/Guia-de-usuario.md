@@ -3611,7 +3611,7 @@ La lista muestra cada invitación como invitada, en lectura, caducada o terminad
 
 **Público:** Administrador/a · Propietario
 
-Cuando un cliente, un proveedor o un profesor suyo es una empresa que también usa DesKilo, puede vincular ambas. Un vínculo dice quién es quién y no da a ninguna parte derechos en la empresa de la otra: lo que un cliente lee de sus facturas sigue viniendo del **Acceso a la cuenta**.
+Cuando un cliente, un proveedor o un profesor suyo es una empresa que también usa DesKilo, puede vincular ambas. Un vínculo dice quién es quién y no da a ninguna parte derechos en la empresa de la otra: lo que un cliente lee de sus facturas sigue viniendo del **Acceso por cuenta**.
 
 **Pasos**
 

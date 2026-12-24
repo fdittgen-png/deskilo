@@ -1041,7 +1041,7 @@ L'elenco mostra ogni invito come invitato, in lettura, scaduto o terminato. **Te
 
 **Destinatari:** Amministratore · Proprietario
 
-Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’essa DesKilo, può collegare le due. Un collegamento dice chi è chi e non dà a nessuna delle parti diritti nell’azienda dell’altra: ciò che un cliente legge delle Sue fatture viene sempre dall’**Accesso all’account**.
+Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’essa DesKilo, può collegare le due. Un collegamento dice chi è chi e non dà a nessuna delle parti diritti nell’azienda dell’altra: ciò che un cliente legge delle Sue fatture viene sempre dall’**Accesso con account**.
 
 **Passaggi**
 
