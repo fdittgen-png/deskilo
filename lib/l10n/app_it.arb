@@ -21940,6 +21940,10 @@
   "@purchasesApprovedDone": {
     "description": "#2574 supplier bills"
   },
+  "purchasesApprovedHeld": "Approvata. Non è ancora da pagare: differisce dalla merce accettata",
+  "@purchasesApprovedHeld": {
+    "description": "The notice after approving a supplier bill that waits because it differs from the goods accepted for its order"
+  },
   "purchasesClaimApplied": "Applicato alla fattura {number}",
   "@purchasesClaimApplied": {
     "description": "#2574 purchase payables",

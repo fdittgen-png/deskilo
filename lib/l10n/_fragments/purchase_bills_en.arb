@@ -32,6 +32,10 @@
   "@purchasesApprovedDone": {
     "description": "#2574 supplier bills"
   },
+  "purchasesApprovedHeld": "Approved. It is not to be paid yet: it differs from the goods accepted",
+  "@purchasesApprovedHeld": {
+    "description": "The notice after approving a supplier bill that waits because it differs from the goods accepted for its order"
+  },
   "purchasesRejectedDone": "Rejected",
   "@purchasesRejectedDone": {
     "description": "#2574 supplier bills"

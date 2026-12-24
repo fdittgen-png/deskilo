@@ -21940,6 +21940,10 @@
   "@purchasesApprovedDone": {
     "description": "#2574 supplier bills"
   },
+  "purchasesApprovedHeld": "Genehmigt. Sie ist noch nicht zu zahlen: sie weicht von der angenommenen Ware ab",
+  "@purchasesApprovedHeld": {
+    "description": "The notice after approving a supplier bill that waits because it differs from the goods accepted for its order"
+  },
   "purchasesClaimApplied": "Auf Rechnung {number} angewendet",
   "@purchasesClaimApplied": {
     "description": "#2574 purchase payables",
