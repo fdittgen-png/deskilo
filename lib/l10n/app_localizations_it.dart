@@ -38791,6 +38791,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Proposta dall\'ultima fattura di questo fornitore';
 
   @override
+  String get purchaseBillChanged =>
+      'Qualcuno ha modificato questa bozza nel frattempo. Non è stato salvato nulla e i Suoi dati sono ancora qui.';
+
+  @override
+  String get purchaseBillDateMissing =>
+      'Questa fattura non ha ancora una data. Le serve la data riportata sul documento prima di poter essere inviata.';
+
+  @override
+  String get purchaseBillEditTitle => 'Modificare la fattura del fornitore';
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Ordine di acquisto $reference';
   }
@@ -38798,6 +38809,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get purchaseBillLinesKept =>
       'Le righe inserite da Lei restano accanto a quelle dell’ordine. Rimuova ciò che sarebbe addebitato due volte.';
+
+  @override
+  String get purchaseBillLoadAgain => 'Ricaricare e scartare i miei dati';
 
   @override
   String get purchaseBillMore => 'Altro su questa riga';

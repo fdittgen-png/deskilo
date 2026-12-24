@@ -21138,11 +21138,15 @@
   "purchaseBankFrom": "Erfasst aus der Bankbuchung vom {day}: {amount}",
   "purchaseBankPaidBy": "Bezahlt mit der Bankbuchung vom {day}: {amount}",
   "purchaseBillCategoryProposed": "Vorgeschlagen aus der letzten Rechnung dieses Lieferanten",
+  "purchaseBillChanged": "Dieser Entwurf wurde inzwischen von jemandem geändert. Es wurde nichts gespeichert, und Ihre Eingaben sind noch da.",
+  "purchaseBillDateMissing": "Diese Rechnung hat noch kein Datum. Sie braucht das Datum, das auf dem Papier steht, bevor sie gesendet werden kann.",
+  "purchaseBillEditTitle": "Lieferantenrechnung bearbeiten",
   "purchaseBillForOrder": "Bestellung {reference}",
   "purchaseBillLinesKept": "Ihre eingegebenen Zeilen stehen weiter neben denen der Bestellung. Entfernen Sie, was doppelt berechnet würde.",
   "@purchaseBillLinesKept": {
     "description": "The form of a supplier's bill"
   },
+  "purchaseBillLoadAgain": "Neu laden und meine Eingaben verwerfen",
   "purchaseBillMore": "Mehr zu dieser Zeile",
   "@purchaseBillMore": {
     "description": "The form of a supplier's bill"

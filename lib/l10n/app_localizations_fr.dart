@@ -38892,6 +38892,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Proposée d\'après la dernière facture de ce fournisseur';
 
   @override
+  String get purchaseBillChanged =>
+      'Quelqu\'un a modifié ce brouillon entre-temps. Rien n\'a été enregistré, et vos saisies sont toujours là.';
+
+  @override
+  String get purchaseBillDateMissing =>
+      'Cette facture n\'a pas encore de date. Il lui faut la date inscrite sur le papier avant de pouvoir être envoyée.';
+
+  @override
+  String get purchaseBillEditTitle => 'Modifier la facture du fournisseur';
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Bon de commande $reference';
   }
@@ -38899,6 +38910,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get purchaseBillLinesKept =>
       'Les lignes que vous avez saisies restent à côté de celles de la commande. Supprimez ce qui serait compté deux fois.';
+
+  @override
+  String get purchaseBillLoadAgain => 'Recharger et abandonner mes saisies';
 
   @override
   String get purchaseBillMore => 'Plus de détails sur cette ligne';

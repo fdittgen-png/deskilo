@@ -38447,6 +38447,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Proposed from this supplier\'s last bill';
 
   @override
+  String get purchaseBillChanged =>
+      'Somebody changed this draft meanwhile. Nothing was saved, and your entries are still here.';
+
+  @override
+  String get purchaseBillDateMissing =>
+      'This bill has no date yet. It needs the date that stands on the paper before it can be sent.';
+
+  @override
+  String get purchaseBillEditTitle => 'Edit the supplier\'s bill';
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Purchase order $reference';
   }
@@ -38454,6 +38465,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get purchaseBillLinesKept =>
       'The lines you typed were kept beside those of the order. Remove what would be charged twice.';
+
+  @override
+  String get purchaseBillLoadAgain => 'Load it again and drop my entries';
 
   @override
   String get purchaseBillMore => 'More about this line';

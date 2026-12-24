@@ -21138,11 +21138,15 @@
   "purchaseBankFrom": "Saisie depuis la ligne bancaire du {day} : {amount}",
   "purchaseBankPaidBy": "Payée par la ligne bancaire du {day} : {amount}",
   "purchaseBillCategoryProposed": "Proposée d'après la dernière facture de ce fournisseur",
+  "purchaseBillChanged": "Quelqu'un a modifié ce brouillon entre-temps. Rien n'a été enregistré, et vos saisies sont toujours là.",
+  "purchaseBillDateMissing": "Cette facture n'a pas encore de date. Il lui faut la date inscrite sur le papier avant de pouvoir être envoyée.",
+  "purchaseBillEditTitle": "Modifier la facture du fournisseur",
   "purchaseBillForOrder": "Bon de commande {reference}",
   "purchaseBillLinesKept": "Les lignes que vous avez saisies restent à côté de celles de la commande. Supprimez ce qui serait compté deux fois.",
   "@purchaseBillLinesKept": {
     "description": "The form of a supplier's bill"
   },
+  "purchaseBillLoadAgain": "Recharger et abandonner mes saisies",
   "purchaseBillMore": "Plus de détails sur cette ligne",
   "@purchaseBillMore": {
     "description": "The form of a supplier's bill"

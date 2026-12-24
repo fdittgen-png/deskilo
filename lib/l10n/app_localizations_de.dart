@@ -38842,6 +38842,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vorgeschlagen aus der letzten Rechnung dieses Lieferanten';
 
   @override
+  String get purchaseBillChanged =>
+      'Dieser Entwurf wurde inzwischen von jemandem geändert. Es wurde nichts gespeichert, und Ihre Eingaben sind noch da.';
+
+  @override
+  String get purchaseBillDateMissing =>
+      'Diese Rechnung hat noch kein Datum. Sie braucht das Datum, das auf dem Papier steht, bevor sie gesendet werden kann.';
+
+  @override
+  String get purchaseBillEditTitle => 'Lieferantenrechnung bearbeiten';
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Bestellung $reference';
   }
@@ -38849,6 +38860,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get purchaseBillLinesKept =>
       'Ihre eingegebenen Zeilen stehen weiter neben denen der Bestellung. Entfernen Sie, was doppelt berechnet würde.';
+
+  @override
+  String get purchaseBillLoadAgain => 'Neu laden und meine Eingaben verwerfen';
 
   @override
   String get purchaseBillMore => 'Mehr zu dieser Zeile';

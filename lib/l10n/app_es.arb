@@ -21138,11 +21138,15 @@
   "purchaseBankFrom": "Registrada desde el movimiento bancario del {day}: {amount}",
   "purchaseBankPaidBy": "Pagada con el movimiento bancario del {day}: {amount}",
   "purchaseBillCategoryProposed": "Propuesta a partir de la última factura de este proveedor",
+  "purchaseBillChanged": "Alguien ha cambiado este borrador entretanto. No se ha guardado nada y sus datos siguen aquí.",
+  "purchaseBillDateMissing": "Esta factura todavía no tiene fecha. Necesita la fecha que figura en el papel antes de poder enviarse.",
+  "purchaseBillEditTitle": "Editar la factura del proveedor",
   "purchaseBillForOrder": "Pedido de compra {reference}",
   "purchaseBillLinesKept": "Las líneas que usted escribió siguen junto a las del pedido. Elimine lo que se cobraría dos veces.",
   "@purchaseBillLinesKept": {
     "description": "The form of a supplier's bill"
   },
+  "purchaseBillLoadAgain": "Volver a cargar y descartar mis datos",
   "purchaseBillMore": "Más sobre esta línea",
   "@purchaseBillMore": {
     "description": "The form of a supplier's bill"

@@ -59788,6 +59788,24 @@ abstract class AppLocalizations {
   /// **'Proposed from this supplier\'s last bill'**
   String get purchaseBillCategoryProposed;
 
+  /// Shown in the form when the draft was saved by someone else since it was opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody changed this draft meanwhile. Nothing was saved, and your entries are still here.'**
+  String get purchaseBillChanged;
+
+  /// Said when a draft bill without a date is sent for approval; a button Edit stands beside it.
+  ///
+  /// In en, this message translates to:
+  /// **'This bill has no date yet. It needs the date that stands on the paper before it can be sent.'**
+  String get purchaseBillDateMissing;
+
+  /// Title of the form of a supplier's bill when a saved draft is changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the supplier\'s bill'**
+  String get purchaseBillEditTitle;
+
   /// #3307 goods receipts
   ///
   /// In en, this message translates to:
@@ -59799,6 +59817,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The lines you typed were kept beside those of the order. Remove what would be charged twice.'**
   String get purchaseBillLinesKept;
+
+  /// Button beside that message: fills the form with the draft as it is now.
+  ///
+  /// In en, this message translates to:
+  /// **'Load it again and drop my entries'**
+  String get purchaseBillLoadAgain;
 
   /// The form of a supplier's bill
   ///
