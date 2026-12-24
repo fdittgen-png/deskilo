@@ -1669,4 +1669,4 @@ revoke execute on function public.vat_input_left_out_v1(uuid, date, date) from p
 grant execute on function public.vat_input_left_out_v1(uuid, date, date) to authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1335);
+select public.set_deskilo_schema_version(1334);

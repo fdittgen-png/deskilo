@@ -7,8 +7,8 @@
 # rates and the codes of its refusals, the second is_service on a line. pgTAP 215 and 979 run the first, 206 the second.
 # accounting_source_snapshot_v1 comes from its snapshot too, with the patches of 0453 to 1317 in it: three lines differ
 # (the day the purchases are chosen by and its key), and its three refusals carry the app's own codes. pgTAP 979 compares its documents with the ledger's.
-compute_postings@1335
-accounting_source_snapshot_v1@1335
-period_check_postings@1335
-apply_supplier_credit_note_v1@1335
-purchase_detail_v1@1335
+compute_postings@1334
+accounting_source_snapshot_v1@1334
+period_check_postings@1334
+apply_supplier_credit_note_v1@1334
+purchase_detail_v1@1334
