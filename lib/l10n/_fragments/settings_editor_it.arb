@@ -217,5 +217,38 @@
     }
   },
   "settingHistoryOf": "Cronologia di {setting}",
-  "settingEditOf": "Modifica {setting}"
+  "settingEditOf": "Modifica {setting}",
+  "settingValueWithUnit": "{value} {unit}",
+  "@settingValueWithUnit": {
+    "description": "a setting's value with its unit",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "settingUseStandard": "Usare il valore standard",
+  "@settingUseStandard": {
+    "description": "button in the sheet of one setting: puts the standard value into the field"
+  },
+  "settingSwitchedOff": "La modifica dei singoli valori è disattivata",
+  "@settingSwitchedOff": {
+    "description": "one setting opened while the function that changes single values is off"
+  },
+  "settingSwitchOnAndChange": "Attivare e modificare",
+  "@settingSwitchOnAndChange": {
+    "description": "button: switches the function on and goes on to the value"
+  },
+  "settingSwitchedOffWho": "Può attivarla il titolare dell’attività o una persona con il diritto «{right}».",
+  "@settingSwitchedOffWho": {
+    "description": "who can switch the changing of single values on; right = the name of the right",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  }
 }

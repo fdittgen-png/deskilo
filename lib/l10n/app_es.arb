@@ -26447,6 +26447,14 @@
   "searchActionInvite": "Invitar a un miembro",
   "searchActionNewPurchase": "Nueva compra",
   "searchFieldName": "Buscar ({shortcut})",
+  "searchFunctionOff": "desactivada",
+  "@searchFunctionOff": {
+    "description": "a found function: it is switched off"
+  },
+  "searchFunctionOn": "activada",
+  "@searchFunctionOn": {
+    "description": "a found function: it is switched on"
+  },
   "searchHint": "Una página, una acción, un miembro, una factura…",
   "searchKindAction": "Acción",
   "searchKindBookingToday": "Reserva de hoy",
@@ -26456,7 +26464,113 @@
   "searchNothing": "No se encontró nada para «{query}».",
   "searchRecent": "Recientes",
   "searchRecordUnreadable": "Este registro no se puede abrir: no existe o no puede leerlo.",
+  "searchRecordWhere": "{kind} · {who}",
+  "@searchRecordWhere": {
+    "description": "a found record: what it is, then the customer or the supplier it is for (Quote · Atelier Lumi)",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSettingSaved": "Guardado: {what}",
+  "@searchSettingSaved": {
+    "description": "a value changed from the search was saved: its name and new value",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSettingWhere": "{value} · {group}",
+  "@searchSettingWhere": {
+    "description": "a found setting: its value, then its group",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
   "searchTextClear": "Borrar el texto",
+  "searchWordsFunctionAccountingBook": "gestoría, libro mayor",
+  "searchWordsFunctionAccountingExportProfiles": "gestoría, asesor fiscal, contabilidad",
+  "searchWordsFunctionBadgeSignIn": "tarjeta, llave, acceso",
+  "searchWordsFunctionBankImport": "cuenta bancaria, transferencia",
+  "searchWordsFunctionBillingCustomers": "agenda, libreta, fichero de clientes",
+  "searchWordsFunctionCalendarFileExport": "ical, outlook, google calendar",
+  "searchWordsFunctionCounterReceipts": "tienda, vender, caja registradora",
+  "searchWordsFunctionCounterTillSessions": "cuadrar la caja, arqueo, cerrar la caja",
+  "searchWordsFunctionCustomRoles": "derechos, quién puede",
+  "searchWordsFunctionCustomerQuotes": "cotización, estimación",
+  "searchWordsFunctionDocuments": "archivos, contratos, carpeta",
+  "searchWordsFunctionDunning": "vencido, impagado, moroso",
+  "searchWordsFunctionEmployees": "trabajador, nómina, salario, contrato de trabajo",
+  "searchWordsFunctionInvoiceCreditNotes": "devolución, reembolso, anular una factura, abono",
+  "searchWordsFunctionMemberDataExport": "borrar mis datos, eliminar mi cuenta",
+  "searchWordsFunctionMultiSite": "sucursal, filial, segunda tienda",
+  "searchWordsFunctionNfcBadges": "llave, acceso",
+  "searchWordsFunctionOnlinePayments": "tarjeta, stripe, mollie",
+  "searchWordsFunctionParking": "coche, garaje, estacionar",
+  "searchWordsFunctionPaymentReminders": "vencido, impagado, moroso",
+  "searchWordsFunctionPromotions": "rebajas, oferta, descuento",
+  "searchWordsFunctionPublicHolidays": "feriado, puente, navidad, cerrado",
+  "searchWordsFunctionPurchaseOrders": "comprar, compra, reponer",
+  "searchWordsFunctionRoleManagement": "derechos, permisos, quién puede",
+  "searchWordsFunctionSalesOrders": "confirmación, encargo, reservar mercancía",
+  "searchWordsFunctionSessionAppointments": "consulta, tratamiento, masaje",
+  "searchWordsFunctionSessionPasses": "bono de diez, diez clases, créditos, paquete",
+  "searchWordsFunctionSessionRoomHire": "alquilar una sala, alquilar, estudio",
+  "searchWordsFunctionSessions": "horario, yoga, taller",
+  "searchWordsFunctionSpaceRental": "alquilar una sala, alquilar, arrendar",
+  "searchWordsFunctionStockManagement": "inventario, almacén, productos",
+  "searchWordsFunctionStockReorder": "stock mínimo, agotado, reponer",
+  "searchWordsFunctionSubscriptionInvoices": "recurrente, cada mes, mensual",
+  "searchWordsFunctionSupplyExpenses": "recibo, tique, reembolso",
+  "searchWordsFunctionWorkingHours": "horario de apertura, abierto, cerrado",
+  "searchWordsFunctionWorkspaceBranding": "logotipo, aspecto, diseño",
+  "searchWordsSettingBookingCheckInLeewayMinutes": "llegar antes, llegar temprano",
+  "searchWordsSettingCalendarHours": "horario, apertura, inicio del día",
+  "searchWordsSettingCalendarWeekdays": "fin de semana, sábado, domingo",
+  "searchWordsSettingClientRecordsAccessWindowMonths": "notas, salud, historial, paciente",
+  "searchWordsSettingCounterBlindCount": "cuadrar la caja, cerrar la caja, arqueo, fin del día",
+  "searchWordsSettingCounterCustomerlessSales": "cliente de paso, anónimo, venta de mostrador",
+  "searchWordsSettingCounterFiscalYearStartMonth": "año fiscal, año contable",
+  "searchWordsSettingCounterMaxDiscountPercent": "rebaja, reducción, caja registradora",
+  "searchWordsSettingCounterPaidOutLimitMinor": "caja chica, sacar dinero, efectivo, retirada",
+  "searchWordsSettingDunningFirstAfterDays": "vencido, impagado, moroso",
+  "searchWordsSettingLocaleDefaultCurrency": "euro, dólar, libra, divisa",
+  "searchWordsSettingMenuMemberFirstActivity": "página de inicio, pantalla inicial, portada",
+  "searchWordsSettingMenuStaffFirstActivity": "página de inicio, pantalla inicial, portada",
+  "searchWordsSettingPurchaseItemCostMethod": "coste medio, beneficio, ganancia",
+  "searchWordsSettingPurchasePaymentCheckerFromUnits": "doble firma, aprobar un pago, pagar a un proveedor, transferencia",
+  "searchWordsSettingPurchaseSingleApprovalBelowUnits": "firma, firmar, visto bueno",
+  "searchWordsSettingQuotesDefaultValidityDays": "oferta, cotización, válido hasta",
+  "searchWordsSettingQuotesMaxValidityDays": "cotización, válido hasta",
+  "searchWordsSettingSalesDefaultDeliveryMode": "recogida en tienda, recoger, envío",
+  "searchWordsSettingSalesDeliveryCharges": "gastos de envío, portes, mensajería",
+  "searchWordsSettingSalesMaxOrderDiscountPercent": "rebaja, reducción, bonificación",
+  "searchWordsSettingSalesPartialDelivery": "entrega parcial, pendiente de entrega, resto más tarde",
+  "searchWordsSettingSecurityBadgeLockoutFailures": "pin incorrecto, código erróneo, bloqueado",
+  "searchWordsSettingSecurityBadgePinMinLength": "contraseña, clave, código",
+  "searchWordsSettingSecurityInvitationExpiryDays": "invitar, enlace, nuevo miembro",
+  "searchWordsSettingSessionsAppointmentDepositPercent": "señal, depósito, adelanto",
+  "searchWordsSettingSessionsBookingOpensDays": "inscribirse, inscripción, apuntarse, con antelación",
+  "searchWordsSettingSessionsCancelDeadlineHours": "anular, darse de baja",
+  "searchWordsSettingSessionsFeePeriod": "profesor, monitor, sueldo, nómina",
+  "searchWordsSettingSessionsLateCancelCost": "penalización, multa, anular tarde, última hora",
+  "searchWordsSettingSessionsNoShowCost": "ausente, falta, penalización, multa",
+  "searchWordsSettingSessionsReminderLeadMinutes": "aviso, alerta, avisar",
+  "searchWordsSettingSessionsSelfCheckInMinutes": "asistencia, llegada, fichar",
+  "searchWordsSettingSessionsWaitingList": "cola, sin plazas, lleno",
+  "searchWordsSettingStockAllowNegative": "agotado, sin stock, sobreventa",
+  "searchWordsSettingStockPriceRounding": "redondear, céntimos, precio redondo",
+  "searchWordsSettingStockWeighedGoods": "balanza, báscula, pesar, a granel",
   "seatDayAhead": "Por venir",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"
@@ -28859,6 +28973,23 @@
   "settingServiceGone": "El servicio elegido ya no se ofrece. Elija otro.",
   "settingServiceNone": "Ningún servicio elegido",
   "settingServicePick": "Elegir un servicio",
+  "settingSwitchOnAndChange": "Activar y modificar",
+  "@settingSwitchOnAndChange": {
+    "description": "button: switches the function on and goes on to the value"
+  },
+  "settingSwitchedOff": "La modificación de valores sueltos está desactivada",
+  "@settingSwitchedOff": {
+    "description": "one setting opened while the function that changes single values is off"
+  },
+  "settingSwitchedOffWho": "Puede activarla el propietario del negocio o una persona con el permiso «{right}».",
+  "@settingSwitchedOffWho": {
+    "description": "who can switch the changing of single values on; right = the name of the right",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "settingUnitAttempts": "intentos",
   "@settingUnitAttempts": {
     "description": "#2485 settings: Unit."
@@ -28933,6 +29064,22 @@
   "settingUnitYears": "años",
   "@settingUnitYears": {
     "description": "#2571 retention settings"
+  },
+  "settingUseStandard": "Usar el valor estándar",
+  "@settingUseStandard": {
+    "description": "button in the sheet of one setting: puts the standard value into the field"
+  },
+  "settingValueWithUnit": "{value} {unit}",
+  "@settingValueWithUnit": {
+    "description": "a setting's value with its unit",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "settingVersionLine": "{value} {unit} · desde {from}",
   "@settingVersionLine": {
