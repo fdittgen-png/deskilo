@@ -2,11 +2,24 @@
 // Actual service-worker/browser storage: first install -> offline reopening,
 // failed update, evicted asset, backend exclusion and explicit removal. The
 // page names its script with the commit of the build, as the published one does.
+//
+//   node tool/web/task_offline_probe.mjs                          a small page of its own
+//   node tool/web/task_offline_probe.mjs --site DIR --base /app/  the web build in DIR
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
 import {chromium} from 'playwright';
+import {option} from './build_layout.mjs';
+import {probeSite} from './offline_site_probe.mjs';
+
+const site = option(process.argv, '--site');
+if (site || process.argv.includes('--site')) {
+  if (!site) throw new Error('--site takes the folder of a web build');
+  await probeSite(resolve(site), option(process.argv, '--base') ?? undefined);
+  process.exit();
+}
 
 const worker = await readFile(new URL('../../web/task_tool_sw.js', import.meta.url));
 const assets = new Map([
