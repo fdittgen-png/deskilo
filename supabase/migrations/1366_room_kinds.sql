@@ -453,4 +453,4 @@ grant execute on function public.session_practitioner_account_v1(uuid, uuid, uui
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1365);
+select public.set_deskilo_schema_version(1366);

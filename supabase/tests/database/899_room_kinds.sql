@@ -70,7 +70,7 @@ create temp table before as
   select id, modified_datetime, modified_by_user, revision from public.session_rooms where workspace_id in (pg_temp.u(101), pg_temp.u(102))
   union all select id, modified_datetime, modified_by_user, 0 from public.services where workspace_id = pg_temp.u(101);
 
--- BEGIN UPGRADE 1365_room_kinds.sql
+-- BEGIN UPGRADE 1366_room_kinds.sql
 -- one kind of each spelling in use, letter case and blanks at the ends aside: the spelling most rooms and services have, then
 -- the oldest. The rows take the list's spelling; nobody changed them, so their stamps and revisions stay
 alter table public.session_rooms disable trigger user;

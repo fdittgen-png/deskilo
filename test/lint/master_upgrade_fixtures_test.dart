@@ -95,7 +95,7 @@ final class _Owed extends _Proof {
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
   // the kinds of rooms typed on rooms and services become a list, and each keeps its kind
-  '1365_room_kinds.sql': _Fixture(
+  '1366_room_kinds.sql': _Fixture(
     'supabase/tests/database/899_room_kinds.sql',
   ),
   // whoever was marked as employed is employed since a day nobody knows

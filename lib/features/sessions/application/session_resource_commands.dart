@@ -95,7 +95,7 @@ class SessionResourceCommands {
   }
 }
 
-/// What the server's detail says of an account that cannot be linked (1365).
+/// What the server's detail says of an account that cannot be linked (1366).
 const _accountProblems = {
   'account_taken': SessionResourceProblem.memberTaken,
   'account_unknown': SessionResourceProblem.accountUnknown,
