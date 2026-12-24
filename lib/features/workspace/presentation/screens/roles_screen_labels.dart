@@ -117,6 +117,7 @@ String _clientRecordLabel(AppLocalizations l10n, WorkspacePermission permission)
       WorkspacePermission.writeClientRecords => l10n.permWriteClientRecords,
       WorkspacePermission.recordClientConsent => l10n.permRecordClientConsent,
       WorkspacePermission.administerClientRecords => l10n.permAdministerClientRecords,
+      WorkspacePermission.auditClientRecords => l10n.permAuditClientRecords,
       _ => permission.name,
     };
 
@@ -175,6 +176,7 @@ final Map<WorkspacePermission, String Function(AppLocalizations)> _allows = {
   WorkspacePermission.administerClientRecords: (l10n) => l10n.permAllowsAdministerClientRecords,
   WorkspacePermission.bookOwnAppointments: (l10n) => l10n.permAllowsBookOwnAppointments,
   WorkspacePermission.reserveRooms: (l10n) => l10n.permAllowsReserveRooms,
+  WorkspacePermission.auditClientRecords: (l10n) => l10n.permAllowsAuditClientRecords,
 };
 
 /// The line of what [permission] allows.

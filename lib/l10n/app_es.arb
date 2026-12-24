@@ -20311,6 +20311,7 @@
   "permAllowsApproveCounterDiscounts": "Dar a una línea de caja un descuento por encima del límite del negocio, o aprobarlo para otro cajero con su PIN.",
   "permAllowsApproveExpenses": "Aprobar los gastos que presentan los miembros.",
   "permAllowsApproveStockAdjustments": "Aprobar el ajuste que propone un recuento.",
+  "permAllowsAuditClientRecords": "Ver quién leyó el expediente de un cliente, cuándo, con qué motivo y qué versiones. No abre ningún expediente ni ninguna nota.",
   "permAllowsBookOwnAppointments": "Reservar una cita para un cliente con uno mismo como profesional, y encontrar a sus clientes por su nombre. No se muestra ningún saldo ni expediente del cliente.",
   "permAllowsCheckInSessions": "Registrar a una persona en una sesión y marcar quién no vino, hasta el cierre de la asistencia.",
   "permAllowsConfigureTill": "Crear, publicar, copiar y restablecer el diseño de una caja: sus teclas, páginas y herramientas. Los cajeros usan el diseño publicado sin este derecho.",
@@ -20363,6 +20364,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Aprobar ajustes de existencias",
+  "permAuditClientRecords": "Ver quién leyó los expedientes",
   "permBookOwnAppointments": "Reservar citas para mis clientes",
   "permCheckInSessions": "Registrar la asistencia a las clases",
   "permConfigureTill": "Organizar las cajas",

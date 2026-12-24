@@ -36955,6 +36955,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Approvare la rettifica proposta da un inventario.';
 
   @override
+  String get permAllowsAuditClientRecords =>
+      'Vedere chi ha letto la scheda di un cliente, quando, a che titolo e quali versioni. Non apre alcuna scheda né alcuna nota.';
+
+  @override
   String get permAllowsBookOwnAppointments =>
       'Prenotare un appuntamento per un cliente con sé stessi come professionista e trovare i propri clienti per nome. Non viene mostrato alcun saldo né alcuna scheda cliente.';
 
@@ -37145,6 +37149,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get permApproveStockAdjustments =>
       'Approvare le rettifiche di magazzino';
+
+  @override
+  String get permAuditClientRecords => 'Vedere chi ha letto le schede clienti';
 
   @override
   String get permBookOwnAppointments =>

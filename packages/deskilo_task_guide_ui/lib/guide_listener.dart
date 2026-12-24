@@ -55,6 +55,9 @@ class GuideListener {
   /// The switches whose change is being waited for.
   final Set<Element> _watched = {};
 
+  /// Tells of the press whose handlers are running; null when none waits.
+  VoidCallback? _pressInHand;
+
   /// Sees every activation by keyboard; the app's root [Actions] carries it.
   late final ActionDispatcher dispatcher = _ActivationDispatcher(_activated);
 
@@ -74,7 +77,7 @@ class GuideListener {
   /// A pointer was released over [hit], before the controls react to it.
   void onPointer(HitTestResult hit) => _safely(() {
     if (_guide == null) return;
-    final control = tappedElement(hit) ?? toggleElementAt(hit);
+    final control = controlAt(hit);
     if (control != null) _pressed(control);
   });
 
@@ -127,7 +130,7 @@ class GuideListener {
 
   /// [control] is used now. The field the person comes from is told first,
   /// then the press: a switch once it changed, anything else after its own
-  /// handlers ran, as the recorder orders them.
+  /// handlers ran or before the command they start, as the recorder orders them.
   void _pressed(Element control) {
     final key = keyedAncestor(control)?.key;
     if (names.isOwn(key)) return;
@@ -138,9 +141,29 @@ class GuideListener {
 
     final toggle = toggleAbove(control);
     if (toggle == null) {
-      scheduleMicrotask(() => _safely(tell));
+      _pressInHand = tell;
+      scheduleMicrotask(_tellPress);
     } else {
       _whenChanged(toggle, tell);
+    }
+  }
+
+  /// Tells of the press in hand, once.
+  void _tellPress() {
+    final tell = _pressInHand;
+    _pressInHand = null;
+    if (tell != null) _safely(tell);
+  }
+
+  /// A command is about to be told, and what the person did for it comes first:
+  /// the press that starts it or, when the key of the keyboard sent what they
+  /// [typed], the field they are still in.
+  void beforeCommand({required bool typed}) {
+    if (_pressInHand != null) return _tellPress();
+    final node = FocusManager.instance.primaryFocus;
+    final context = node?.context;
+    if (typed && node != null && context is Element && context.mounted) {
+      _safely(() => _fieldDone(node, context));
     }
   }
 
@@ -170,9 +193,7 @@ class GuideListener {
     final node = FocusManager.instance.primaryFocus;
     final context = node?.context;
     if (node == null || context is! Element || !context.mounted) return;
-    var itself = false;
-    context.visitAncestorElements((e) => !(itself = identical(e, next)));
-    if (!itself) _fieldDone(node, context);
+    if (!isWithin(context, next)) _fieldDone(node, context);
   }
 
   /// The focus left the field of [node], shown at [context].
