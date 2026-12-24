@@ -196,11 +196,16 @@ for (const lang of langs) {
     const box = await locate(Array.isArray(label) ? label.map(txt) : txt(label));
     return Math.max(0, Math.floor(box.y - top - pad));
   }
+  // Where a part ends that closes with a control: the lower edge of what says [label], relative to the app.
+  async function below(label, top, pad = 10) {
+    const box = await locate(Array.isArray(label) ? label.map(txt) : txt(label));
+    return Math.min(h - top, Math.ceil(box.y + box.height - top + pad));
+  }
   async function part(file, p, top) {
     if (p.steps) await run(p.steps);
-    if (p.from || p.to) {
+    if (p.from || p.to || p.below) {
       const y0 = p.from ? await yOf(p.from, top, p.pad ?? 10) : 0;
-      const y1 = p.to ? await yOf(p.to, top, p.pad ?? 10) : h - top;
+      const y1 = p.below ? await below(p.below, top, p.pad ?? 10) : p.to ? await yOf(p.to, top, p.pad ?? 10) : h - top;
       await shoot(file, [0, y0, w, Math.max(40, y1 - y0)], true);
     } else await shoot(file, p.clip, true);
   }

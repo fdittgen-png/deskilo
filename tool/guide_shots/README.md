@@ -15,7 +15,8 @@ dart run tool/build_user_guide.dart && dart run tool/build_help.dart && dart run
 - Files: `docs/wiki/images/<id>[--part].<lang>.b<commit>.jpg`; a re-shoot from a newer build writes the new name and
   removes the old one. `docs/wiki/images/_shots.<lang>.json` records build, version and date.
 - A shot waits until the screen stopped moving and no spinner is left, clicks tip bubbles away (`keepTips` keeps one),
-  and grows the window until a long form no longer scrolls; `parts` cut out one control (`from`/`to` labels).
+  and grows the window until a long form no longer scrolls; `parts` cut out one control (from the label `from` to the
+  label `to`, or to the lower edge of the control `below`).
 - Steps: `hash`, `click` (text, `@arbKey`, `@arbKey|name=value`, or a list of alternatives; `via` for a tab behind the
   overflow button), `at`, `viewport` (`[width, height]`), `type`, `fill`, `scroll`, `press`, `css`, `eval`, `wait`. A `url` shot photographs a static
   page of the build (the setup wizard) without entering the demo.

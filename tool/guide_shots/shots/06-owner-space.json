@@ -266,45 +266,30 @@
    "shows": "general details of the workspace",
    "steps": [
     {
-     "hash": "#/workspace-settings"
+     "hash": "#/workspace-settings?section=general",
+     "wait": 5000
     }
    ],
    "parts": [
     {
      "id": "country",
-     "clip": [
-      0,
-      252,
-      390,
-      82
-     ]
+     "from": "@workspaceCountryLabel",
+     "to": "@workspaceCurrencyLabel"
     },
     {
      "id": "currency-timezone",
-     "clip": [
-      0,
-      316,
-      390,
-      148
-     ]
+     "from": "@workspaceCurrencyLabel",
+     "to": "@workspaceLanguageLabel"
     },
     {
      "id": "language",
-     "clip": [
-      0,
-      436,
-      390,
-      125
-     ]
+     "from": "@workspaceLanguageLabel",
+     "to": "@workspacePaperLabel"
     },
     {
      "id": "address",
-     "clip": [
-      0,
-      548,
-      390,
-      95
-     ]
+     "from": "@workspaceAddressLabel",
+     "below": "@workspaceAddressLabel"
     }
    ]
   },
@@ -314,42 +299,21 @@
    "shows": "community and invitations group",
    "steps": [
     {
-     "hash": "#/workspace-settings",
+     "hash": "#/workspace-settings?section=community",
      "wait": 5000
-    },
-    {
-     "click": "@helpHintDismiss"
-    },
-    {
-     "scroll": 700,
-     "wait": 1500
-    },
-    {
-     "click": "@uxWorkspaceCommunity"
-    },
-    {
-     "wait": 1500
     }
    ],
    "clip": false,
    "parts": [
     {
      "id": "whatsapp-group",
-     "clip": [
-      0,
-      792,
-      390,
-      165
-     ]
+     "from": "@workspaceWhatsappGroupTitle",
+     "to": "@invitationTemplateTitle"
     },
     {
      "id": "invitation-message",
-     "clip": [
-      0,
-      962,
-      390,
-      440
-     ]
+     "from": "@invitationTemplateTitle",
+     "below": "0/2000"
     }
    ]
   },
@@ -359,33 +323,15 @@
    "shows": "appearance and wording group",
    "steps": [
     {
-     "hash": "#/workspace-settings",
+     "hash": "#/workspace-settings?section=appearance",
      "wait": 5000
-    },
-    {
-     "click": "@helpHintDismiss"
-    },
-    {
-     "scroll": 700,
-     "wait": 1500
-    },
-    {
-     "click": "@uxWorkspaceAppearance"
-    },
-    {
-     "wait": 1500
     }
    ],
    "clip": false,
    "parts": [
     {
      "id": "desk-transparency",
-     "clip": [
-      0,
-      1203,
-      390,
-      160
-     ]
+     "from": "@workspaceDeskTransparencyTitle"
     }
    ]
   },
@@ -395,33 +341,16 @@
    "shows": "new members group",
    "steps": [
     {
-     "hash": "#/workspace-settings",
+     "hash": "#/workspace-settings?section=membership",
      "wait": 5000
-    },
-    {
-     "click": "@helpHintDismiss"
-    },
-    {
-     "scroll": 700,
-     "wait": 1500
-    },
-    {
-     "click": "@newMemberDefaultsTitle"
-    },
-    {
-     "wait": 1500
     }
    ],
    "clip": false,
    "parts": [
     {
      "id": "defaults",
-     "clip": [
-      0,
-      922,
-      390,
-      280
-     ]
+     "from": "@newMemberDefaultsUnset",
+     "below": "@newMemberOveragePackage"
     }
    ]
   },
@@ -431,33 +360,14 @@
    "shows": "templates and data group",
    "steps": [
     {
-     "hash": "#/workspace-settings",
+     "hash": "#/workspace-settings?section=tools",
      "wait": 5000
-    },
-    {
-     "click": "@helpHintDismiss"
-    },
-    {
-     "scroll": 700,
-     "wait": 1500
-    },
-    {
-     "click": "@uxWorkspaceTools"
-    },
-    {
-     "wait": 1500
     }
    ],
    "clip": false,
    "parts": [
     {
-     "id": "tools",
-     "clip": [
-      0,
-      982,
-      390,
-      310
-     ]
+     "id": "tools"
     }
    ]
   },

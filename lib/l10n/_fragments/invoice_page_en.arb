@@ -10,7 +10,7 @@
   },
   "creditNotePageTitle": "Credit note {number}",
   "@creditNotePageTitle": {
-    "description": "the title of the page of one credit note, with its number",
+    "description": "the title of the page of one credit note; number is its number, a reference",
     "placeholders": {
       "number": {
         "type": "String"
