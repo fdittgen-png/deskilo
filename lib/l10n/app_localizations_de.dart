@@ -36761,6 +36761,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die von einer Inventur vorgeschlagene Korrektur genehmigen.';
 
   @override
+  String get permAllowsAuditClientRecords =>
+      'Sehen, wer eine Kundenakte gelesen hat, wann, aus welchem Grund und in welchen Fassungen. Öffnet keine Akte und keine Notiz.';
+
+  @override
   String get permAllowsBookOwnAppointments =>
       'Einen Termin für einen Kunden mit sich selbst als Behandler buchen und die eigenen Kunden nach Namen finden. Weder Saldo noch Kundenakte werden angezeigt.';
 
@@ -36951,6 +36955,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get permApproveStockAdjustments => 'Bestandskorrekturen genehmigen';
+
+  @override
+  String get permAuditClientRecords => 'Zugriffe auf Kundenakten einsehen';
 
   @override
   String get permBookOwnAppointments => 'Termine für meine Kunden buchen';

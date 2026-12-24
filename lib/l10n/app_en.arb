@@ -48409,6 +48409,10 @@
   "@permAllowsApproveStockAdjustments": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
+  "permAllowsAuditClientRecords": "See who read a client's record, when, on what ground and which revisions. It opens no record and no note.",
+  "@permAllowsAuditClientRecords": {
+    "description": "the roles page: what the right to the list of who read a client's record allows"
+  },
   "permAllowsBookOwnAppointments": "Book an appointment for a client with oneself as the practitioner, and find one's clients by name. No balance and no client record is shown.",
   "@permAllowsBookOwnAppointments": {
     "description": "#4356 the roles page: what booking for one's clients allows"
@@ -48604,6 +48608,10 @@
   "permApproveStockAdjustments": "Approve stock adjustments",
   "@permApproveStockAdjustments": {
     "description": "a permission in the role matrix (#3824)"
+  },
+  "permAuditClientRecords": "See who read client records",
+  "@permAuditClientRecords": {
+    "description": "the roles page: the right to the list of who read a client's record"
   },
   "permBookOwnAppointments": "Book appointments for my clients",
   "@permBookOwnAppointments": {

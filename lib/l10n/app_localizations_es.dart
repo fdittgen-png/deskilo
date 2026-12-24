@@ -36640,6 +36640,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aprobar el ajuste que propone un recuento.';
 
   @override
+  String get permAllowsAuditClientRecords =>
+      'Ver quién leyó el expediente de un cliente, cuándo, con qué motivo y qué versiones. No abre ningún expediente ni ninguna nota.';
+
+  @override
   String get permAllowsBookOwnAppointments =>
       'Reservar una cita para un cliente con uno mismo como profesional, y encontrar a sus clientes por su nombre. No se muestra ningún saldo ni expediente del cliente.';
 
@@ -36830,6 +36834,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permApproveStockAdjustments => 'Aprobar ajustes de existencias';
+
+  @override
+  String get permAuditClientRecords => 'Ver quién leyó los expedientes';
 
   @override
   String get permBookOwnAppointments => 'Reservar citas para mis clientes';

@@ -20132,6 +20132,7 @@
   "permAllowsApproveCounterDiscounts": "Dare a una riga di cassa uno sconto oltre il limite dell'attività, o approvarlo per un altro cassiere con il proprio PIN.",
   "permAllowsApproveExpenses": "Approvare le spese presentate dai membri.",
   "permAllowsApproveStockAdjustments": "Approvare la rettifica proposta da un inventario.",
+  "permAllowsAuditClientRecords": "Vedere chi ha letto la scheda di un cliente, quando, a che titolo e quali versioni. Non apre alcuna scheda né alcuna nota.",
   "permAllowsBookOwnAppointments": "Prenotare un appuntamento per un cliente con sé stessi come professionista e trovare i propri clienti per nome. Non viene mostrato alcun saldo né alcuna scheda cliente.",
   "permAllowsCheckInSessions": "Registrare una persona a una sessione e segnare chi non è venuto, fino alla chiusura delle presenze.",
   "permAllowsConfigureTill": "Creare, pubblicare, copiare e ripristinare il layout di una cassa: tasti, pagine e strumenti. I cassieri usano il layout pubblicato senza questo diritto.",
@@ -20184,6 +20185,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Approvare le rettifiche di magazzino",
+  "permAuditClientRecords": "Vedere chi ha letto le schede clienti",
   "permBookOwnAppointments": "Prenotare appuntamenti per i miei clienti",
   "permCheckInSessions": "Registrare le presenze alle lezioni",
   "permConfigureTill": "Organizzare le casse",
