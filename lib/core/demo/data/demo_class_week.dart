@@ -175,7 +175,7 @@ class DemoClassWeek {
             e.draft,
             location: zone,
             from: DateTime(today.year, today.month, today.day - DateTime.daysPerWeek),
-            until: DateTime(today.year, today.month, today.day + timetable.productWeeksAhead * DateTime.daysPerWeek + 1),
+            until: to.add(const Duration(days: 1)),
           ))
             if (changes[e.id]?[o.recurrenceDate] case final change
                 when change is! DateMoved &&
