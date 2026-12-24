@@ -122,7 +122,6 @@
     "description": "#3632 a session booking refused"
   },
   "sessionTimetableTitle": "Orario",
-  "sessionTimetableSubtitle": "Le lezioni della settimana e le sessioni che creano per le prossime settimane.",
   "sessionTimetableAdd": "Aggiungi una lezione alla settimana",
   "sessionTimetableOpenCalendar": "Apri il calendario dei corsi",
   "sessionBookingTeacherNotNamed": "Professionista non indicato",
@@ -365,11 +364,6 @@
   "sessionPlannerTitle": "Pianificazione settimanale",
   "sessionPlannerOnline": "A distanza",
   "sessionPlannerRoomBooked": "Sala prenotata",
-  "sessionPlannerLoading": "Caricamento delle lezioni…",
-  "@sessionPlannerLoading": {
-    "description": "Said by a screen reader while the planner reads its classes"
-  },
-  "sessionPlannerEmpty": "Non ci sono ancora sale o professionisti da pianificare.",
   "sessionPlannerCancelled": "Annullata",
   "calendarBoardPlaces": "Posti",
   "calendarBoardSessions": "Corsi",
@@ -398,7 +392,6 @@
   "sessionPlannerCopied": "{count, plural, one{{count} lezione copiata nella bozza} other{{count} lezioni copiate nella bozza}}",
   "sessionPlannerNothingToCopy": "La settimana scorsa non ha lezioni che il suo orario non riporti già.",
   "sessionPlannerChangeCopied": "Copiata: {service}, {date} {time}",
-  "sessionPlannerDayEmpty": "Nessuna lezione in questo giorno.",
   "sessionBookingColumnDay": "Giorno",
   "@sessionBookingColumnDay": {
     "description": "#4689 the classes table at the desk: the column of the day"
@@ -456,13 +449,10 @@
       }
     }
   },
-  "sessionTimetableDayCount": "{count, plural, =0{Nessuna lezione} one{{count} lezione} other{{count} lezioni}}",
   "sessionTimetableAddShort": "Aggiungi",
-  "sessionTimetableAddOn": "Aggiungi una lezione il {day}",
   "sessionPlannerKeptTitle": "Date prenotate lasciate com’erano",
   "sessionPlannerKeptBody": "Qualcuno ha prenotato queste date, quindi mantengono l’orario, la sala e il professionista di prima. Modificale una alla volta se devono cambiare anche loro.",
   "sessionPlannerPublishedCount": "{count, plural, =0{Nessun corso pubblicato in questi giorni} one{1 corso pubblicato in questi giorni} other{{count} corsi pubblicati in questi giorni}}",
-  "sessionPlannerAllColumns": "Tutti",
   "sessionResourceChanged": "Qualcun altro l’ha modificato nel frattempo; non è stato salvato nulla. Lo chiuda e lo riapra per vedere cosa contiene ora.",
   "sessionHoursEndOfDay": "mezzanotte",
   "sessionHoursUntilEndOfDay": "Fino alla fine della giornata",

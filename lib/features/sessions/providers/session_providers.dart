@@ -5,7 +5,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/devices/device_board.dart' show TillBoardPlace;
+import '../../../core/state/keeps_shown_people.dart';
+import '../../../core/state/kept_unless_refused.dart';
+import '../../../core/state/reads.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/time/clock.dart';
+import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../money/providers/supplier_providers.dart' show shownWithSuppliers;
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../application/session_engagement_commands.dart';
@@ -22,6 +27,7 @@ import '../domain/session_leaders.dart';
 import '../domain/session_plan.dart';
 import '../domain/session_resources.dart';
 import '../domain/session_timetable.dart';
+import '../domain/weekly_pattern.dart';
 import 'recorded_session_providers.dart';
 import 'recorded_sessions.dart';
 import 'session_resource_providers.dart';
@@ -171,6 +177,37 @@ final sessionTimetableProvider = FutureProvider.family<List<TimetableEntry>, Str
   (ref, workspaceId) => ref.watch(sessionTimetableRepositoryProvider).entries(workspaceId),
 );
 
+/// The timetable of a business with the names of its services, teachers and rooms as they were read last, null until all of
+/// them are; how the reads stand together.
+final timetableProvider = Provider.autoDispose
+    .family<({AsyncValue<Object?> read, Timetable? timetable}), String>((ref, workspaceId) {
+      final entries = keptUnlessRefused(ref.watch(sessionTimetableProvider(workspaceId)));
+      final services = keptUnlessRefused(ref.watch(allServicesProvider));
+      final rooms = keptUnlessRefused(ref.watch(sessionRoomsProvider(workspaceId)));
+      final teachers = ref
+          .watch(sessionPractitionersProvider(workspaceId))
+          .shownRead(keep: ref.watch(keepsShownPeopleProvider));
+      return (
+        read: asOneRead([entries, services, rooms, teachers]),
+        timetable: switch ((entries.value, services.value, rooms.value, teachers.value)) {
+          (final entries?, final services?, final rooms?, final teachers?) => Timetable(
+            entries: entries,
+            services: {for (final service in services) service.id: service.name},
+            practitioners: teachers,
+            rooms: rooms,
+          ),
+          _ => null,
+        },
+      );
+    });
+
+/// Reads again what of the timetable could not be read or, where nothing failed, all of it.
+void retryTimetable(WidgetRef ref, String workspaceId) => repeatReads(ref, [
+  sessionTimetableProvider(workspaceId),
+  allServicesProvider,
+  sessionPractitionersProvider(workspaceId),
+  sessionRoomsProvider(workspaceId),
+]);
 /// Who leads an entry, and with `on` one date of it with its places; null from a server that knows the lead only. Read again
 /// with the timetable.
 final sessionEntryLeadersProvider = FutureProvider.autoDispose

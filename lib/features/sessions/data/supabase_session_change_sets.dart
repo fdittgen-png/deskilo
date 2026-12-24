@@ -110,6 +110,10 @@ PlanChange _changeOf(JsonReader item) {
       ),
       entryId: item.stringOrNull('entry_id'),
       expectedRevision: item.intOrNull('expected_revision'),
+      from: switch (item.stringOrNull('from')) {
+        final d? => DateTime.parse(d),
+        null => null,
+      },
       booked: BookedAnswer.of(item.stringOrNull('booked')),
     );
   }

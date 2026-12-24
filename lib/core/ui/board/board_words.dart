@@ -146,3 +146,17 @@ class AppBoardWords extends BoardWords {
 
   String _date(DateShape shape, Day day) => format.dates(shape).format(day.date);
 }
+
+/// On a week that stands for every week: its days have a name and no date.
+class EveryWeekWords extends AppBoardWords {
+  const EveryWeekWords(super.l10n, super.format, super.dates);
+
+  @override
+  String dayNumber(Day day) => '';
+
+  @override
+  String day(Day day) => _date(DateShape.weekdayLong, day);
+
+  @override
+  String range(DayRange range) => range.length == 1 ? day(range.first) : '${day(range.first)} – ${day(range.last)}';
+}

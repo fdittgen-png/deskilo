@@ -124,15 +124,15 @@
       "workspace": 24
     },
     "pairBudget": {
-      "calendar -> events": 4,
+      "calendar -> events": 2,
 
       "calendar -> money": 6,
 
-      "calendar -> plan": 7,
+      "calendar -> plan": 5,
 
-      "calendar -> reservations": 4,
+      "calendar -> reservations": 3,
 
-      "calendar -> workspace": 7,
+      "calendar -> workspace": 6,
 
       "editor -> plan": 43,
 
@@ -606,8 +606,6 @@
       "lib/app/shell/shell_bottom_bar.dart": 3,
 
       "lib/app/shell/shell_swipe_coach_mark.dart": 1,
-
-      "lib/features/calendar/presentation/widgets/calendar_item_row.dart": 1,
 
       "lib/features/calendar/presentation/widgets/day_timeline_axis.dart": 1,
 

@@ -221,10 +221,6 @@
       }
     }
   },
-  "calendarViewAgenda": "Agenda",
-  "@calendarViewAgenda": {
-    "description": "Shown as a text in calendar view bar (calendar), and 1 other place."
-  },
   "calendarViewWeek": "Week",
   "@calendarViewWeek": {
     "description": "Shown as a text in calendar view bar (calendar), and 1 other place."

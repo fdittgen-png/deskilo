@@ -149,7 +149,6 @@
   "calendarEventStatusExpired": "caducado",
   "accessKindNegotiations": "Negociaciones de precios",
   "accessRuleNegotiations": "Usted, los propietarios y los admins de finanzas: {people}. Cada lectura por otra persona queda registrada abajo.",
-  "calendarViewAgenda": "Agenda",
   "calendarViewWeek": "Semana",
   "calendarToday": "Hoy",
   "calendarTomorrow": "Mañana",

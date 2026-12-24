@@ -112,6 +112,9 @@ void main() {
     expect(find.textContaining(named), findsOneWidget);
 
     await pumpDemoStudio(tester, outer, location: Routes.sessionTimetable);
+    // a phone shows one day of the week
+    await tester.tap(find.text('Thu'));
+    await tester.pumpAndSettle();
     expect(find.textContaining('Dalia Okafor, Emil Brandt and Ada Lindqvist'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

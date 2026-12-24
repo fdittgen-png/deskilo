@@ -3,7 +3,9 @@
 // What one date of a class becomes, stated whole against its entry: a moved date stays moved, a room or a practitioner of
 // its own is sent again, places alone are places alone, nothing of its own left gives the date back, and a change made
 // without knowing the date's own leaders and places never takes them away. And which of these changes touch the people booked.
-import 'package:deskilo/app/desk_planner/desk_planner_booked.dart';
+import 'package:deskilo/core/time/work_hours.dart';
+import 'package:deskilo/core/time/workspace_calendar.dart';
+import 'package:deskilo/features/sessions/domain/class_plan.dart';
 import 'package:deskilo/features/sessions/domain/session_change_set.dart';
 import 'package:deskilo/features/sessions/domain/session_date_statement.dart';
 import 'package:deskilo/features/sessions/domain/session_leaders.dart';
@@ -35,7 +37,7 @@ DateStand _stand({DateTime? day, int minute = 570, String lead = 'ana', String? 
     DateStand(day: day ?? _tuesday, minute: minute, practitionerId: lead, roomId: room);
 
 DateStatement? _state({DateStand? now, DateStand? asked, DateOwn? ownNow, DateOwn? own, bool moved = false}) => dateStatement(
-  entry: _entry,
+  entry: _entry.draft,
   recurrenceDate: _tuesday,
   now: now ?? _stand(),
   asked: asked ?? now ?? _stand(),
@@ -128,6 +130,17 @@ void main() {
     });
   });
 
+  test('a date dropped back to its usual teacher names them, or the server would keep who stands in', () {
+    final now = _stand(day: _wednesday, lead: 'ben');
+    expect(_payload(_state(now: now, asked: _stand())), {
+      'kind': 'restaffed',
+      'practitioner_id': 'ana',
+      'room_id': null,
+    });
+    final elsewhere = _state(now: now, asked: _stand(day: _wednesday));
+    expect((elsewhere!.change! as DateMoved).practitionerId, 'ana');
+  });
+
   test('nothing of its own left gives the date back; other places left stay', () {
     final back = _state(ownNow: const DateOwn(leaders: [_ana, _tom]), own: _nothing);
     expect(back, isNotNull);
@@ -149,7 +162,7 @@ void main() {
 
   group('the people booked', () {
     bool touches(DateChange? change, {DateStand? now}) =>
-        dateTouchesPeople(change, entry: _entry, recurrenceDate: _tuesday, now: now ?? _stand());
+        dateTouchesPeople(change, entry: _entry.draft, recurrenceDate: _tuesday, now: now ?? _stand());
 
     test('are touched by a cancelled date, another day, time, room or lead', () {
       expect(touches(const DateCancelled()), isTrue);
@@ -177,19 +190,32 @@ void main() {
         serviceName: 'Yoga',
         practitionerId: 'ana',
         roomId: 'studio',
-        startsAt: DateTime.utc(2026, 3, 10, 9, 30),
-        endsAt: DateTime.utc(2026, 3, 10, 10, 30),
+        startsAt: DateTime.utc(2026, 3, 10, 8, 30),
+        endsAt: DateTime.utc(2026, 3, 10, 9, 30),
         capacity: 12,
         entryId: 'e',
         recurrenceDate: _tuesday,
         booked: 2,
       );
-      bool asks(DateChange? change) => plannerTouchesBooked(
-        DatePlanned(entryId: 'e', expectedRevision: 1, recurrenceDate: _tuesday, change: change),
-        [session],
+      final facts = (
         entries: {'e': _entry},
-        wall: (dateOf: (at) => DateTime(at.year, at.month, at.day), minuteOf: (at) => at.hour * 60 + at.minute),
+        services: const {'yoga': 'Yoga'},
+        capacities: const {'studio': 14, 'cabin': 1},
+        from: DateTime(2026, 3, 9),
+        last: DateTime(2026, 3, 15),
+        today: DateTime(2026, 3, 9),
+        calendar: WorkspaceCalendar(
+          timezone: 'Europe/Paris',
+          openWeekdays: const [1, 2, 3, 4, 5],
+          workHours: WorkHours.defaults,
+          closures: const [],
+        ),
       );
+      bool asks(DateChange? change) => changesTouchingBooked(
+        [session],
+        [DatePlanned(entryId: 'e', expectedRevision: 1, recurrenceDate: _tuesday, change: change)],
+        facts,
+      ).isNotEmpty;
       expect(asks(const DatePlacesSet(8)), isFalse);
       expect(asks(const DateRestaffed(practitionerId: 'ana', own: DateOwn(leaders: [_ana, _tom]))), isFalse);
       expect(asks(const DateRestaffed(practitionerId: 'ben')), isTrue);

@@ -53,19 +53,26 @@ class SessionPlanCommands {
     (changes) => [...changes]..[position] = changes[position].withBooked(answer),
   );
 
+  /// The draft [seen] with [changes] in place of its own: what a hand on the board does, and what takes it back. Refused
+  /// when somebody changed the draft since it was read.
+  Future<PlanOutcome> replace(String workspaceId, SessionChangeSet? seen, List<PlanChange> changes) =>
+      _guarded(() => _save(workspaceId, seen, changes));
+
   /// Every change taken out of the draft.
   Future<PlanOutcome> discard(String workspaceId) => _edit(workspaceId, (_) => const []);
 
-  Future<PlanOutcome> _edit(String workspaceId, List<PlanChange> Function(List<PlanChange> changes) edit) async {
+  Future<PlanOutcome> _edit(String workspaceId, List<PlanChange> Function(List<PlanChange> changes) edit) =>
+      _guarded(() async {
+        final held = await _port.draft(workspaceId);
+        return _save(workspaceId, held, edit(held?.changes ?? const []));
+      });
+
+  Future<SessionChangeSet> _save(String workspaceId, SessionChangeSet? held, List<PlanChange> changes) =>
+      _port.save(workspaceId, changes, id: held?.id, revision: held?.revision);
+
+  Future<PlanOutcome> _guarded(Future<SessionChangeSet> Function() save) async {
     try {
-      final held = await _port.draft(workspaceId);
-      final saved = await _port.save(
-        workspaceId,
-        edit(held?.changes ?? const []),
-        id: held?.id,
-        revision: held?.revision,
-      );
-      return (draft: saved, refusal: null);
+      return (draft: await save(), refusal: null);
     } on Object catch (e, st) {
       TraceLogger.instance.warn('sessions', 'the planner could not save its draft', error: e, stackTrace: st);
       return (draft: null, refusal: _refusalOf(e));

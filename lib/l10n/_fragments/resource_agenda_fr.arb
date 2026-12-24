@@ -1,6 +1,5 @@
 {
   "@@locale": "fr",
-  "resourceAgendaOpen": "Réservations des ressources",
   "resourceAgendaOpenWide": "Réservations et cours",
   "resourceAgendaTitle": "Agenda des ressources · {day}",
   "resourceAgendaResource": "Place ou salle de cours",

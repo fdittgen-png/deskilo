@@ -16,7 +16,7 @@ import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/state/keeps_shown_people.dart';
 import '../../core/state/settled_value.dart';
-import '../../core/time/workspace_calendar.dart';
+import '../../core/ui/adaptive/page_measure.dart';
 import '../../core/ui/adaptive/window_class.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/kit/list_detail_scaffold.dart' show ListDetailMetrics;
@@ -27,6 +27,7 @@ import '../../features/sessions/domain/client_booking.dart';
 import '../../features/sessions/presentation/appointment_picker.dart';
 import '../../features/sessions/presentation/client_service_list.dart';
 import '../../features/sessions/providers/client_booking_providers.dart';
+import '../../features/workspace/presentation/business_board.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import 'appointment_desk_board.dart';
 import 'appointment_desk_panes.dart';
@@ -60,31 +61,31 @@ class _BookForClientPageState extends ConsumerState<BookForClientPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
-    final calendar = ref.watch(readyWorkspaceContextProvider)?.calendar;
+    final board = businessBoardOf(ref);
     return Scaffold(
       appBar: pageBar(
         context,
         title: l10n.appointmentForClientAction,
         actions: [HelpDot(l10n.appointmentForClientAction, anchor: HelpAnchor.sessionBookForClient)],
       ),
-      body: workspaceId == null || calendar == null
+      body: workspaceId == null || board == null
           ? const LoadingView()
           : AsyncReadBody(
               value: ref.watch(clientBookingOptionsProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
               onRetry: () => ref.invalidate(clientBookingOptionsProvider(workspaceId)),
-              data: (options) => _body(context, workspaceId, calendar, options),
+              data: (options) => _body(context, workspaceId, board, options),
             ),
     );
   }
 
-  Widget _body(BuildContext context, String workspaceId, WorkspaceCalendar calendar, ClientBookingOptions options) {
+  Widget _body(BuildContext context, String workspaceId, BusinessBoard board, ClientBookingOptions options) {
     if (options.isEmpty) return const NoClientServices();
     final window = WindowClass.of(context);
     if (options.appointments.isNotEmpty && window.atLeast(WindowClass.large)) {
-      return _grid(workspaceId, calendar, options);
+      return _grid(workspaceId, board, options);
     }
     // appointments only: nothing to choose between, the booking opens at once
-    if (options.classes.isEmpty) return _picker(workspaceId, options.appointments, null);
+    if (options.classes.isEmpty) return FormColumn(child: _picker(workspaceId, options.appointments, null));
     if (!window.atLeast(WindowClass.medium)) {
       return widget.serviceId == null
           ? ClientServiceList(options: options, onOpen: _open)
@@ -96,18 +97,18 @@ class _BookForClientPageState extends ConsumerState<BookForClientPage> {
       children: [
         if (window.atLeast(WindowClass.large)) SizedBox(width: ListDetailMetrics.pane, child: list) else Expanded(child: list),
         const VerticalDivider(),
-        Expanded(child: _service(workspaceId, options, _chosen)),
+        Expanded(child: FormColumn(child: _service(workspaceId, options, _chosen))),
       ],
     );
   }
 
   /// The desk: the appointments by practitioner, and beside them the classes and the services, or the dates of the class
   /// chosen; the panel that books an appointment takes their place while it is open.
-  Widget _grid(String workspaceId, WorkspaceCalendar calendar, ClientBookingOptions options) {
+  Widget _grid(String workspaceId, BusinessBoard board, ClientBookingOptions options) {
     final chosen = options.classes.where((c) => c.id == _chosen).firstOrNull;
     return AppointmentDeskBoard(
       workspaceId: workspaceId,
-      calendar: calendar,
+      board: board,
       services: options.appointments,
       first: options.appointments.where((s) => s.id == widget.serviceId).firstOrNull,
       aside: options.classes.isEmpty

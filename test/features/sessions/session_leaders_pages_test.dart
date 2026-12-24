@@ -18,8 +18,10 @@ import 'package:deskilo/features/members/domain/client_record.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_note.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_substitute.dart';
 import 'package:deskilo/features/sessions/domain/class_feed_from_json.dart';
+import 'package:deskilo/features/sessions/domain/session_plan.dart' show PlanColumnSource;
 import 'package:deskilo/features/sessions/presentation/class_booked_dialog.dart';
 import 'package:deskilo/features/sessions/presentation/class_directory_panel.dart';
+import 'package:deskilo/features/sessions/presentation/class_rows.dart';
 import 'package:deskilo/features/sessions/presentation/session_leader_words.dart';
 import 'package:deskilo/features/sessions/presentation/session_leaders_field.dart';
 import 'package:deskilo/features/sessions/providers/session_note_providers.dart';
@@ -247,22 +249,22 @@ void main() {
     });
   });
 
-  test('a class of the timetable names its leaders where they were read with it, else its practitioner', () {
-    const names = {'p-ana': 'Ana', 'p-tom': 'Tom', 'p-zoe': 'Zoé'};
-    TimetableEntry entry(List<SessionLeader> leaders) => TimetableEntry(
-      id: 'e1',
-      serviceId: 's1',
-      practitionerId: 'p-ana',
-      weekday: DateTime.monday,
-      startMinute: 600,
-      durationMinutes: 60,
-      capacity: 8,
-      validFrom: DateTime(2026, 12),
-      leaders: leaders,
-    );
-    expect(timetableLeaderNames(_words('en'), entry(_all), names), 'Ana, Tom and Zoé');
-    expect(timetableLeaderNames(_words('en'), entry(const []), names), 'Ana');
-    expect(timetableLeaderNames(_words('en'), entry(_all), const {}), isEmpty);
+  test('a class on a board names its leaders where they were read with it, else its practitioner; in a teacher\'s row only '
+      'the others', () {
+    const practitioners = [
+      SessionPractitioner(id: 'p-ana', displayName: 'Ana'),
+      SessionPractitioner(id: 'p-tom', displayName: 'Tom'),
+      SessionPractitioner(id: 'p-zoe', displayName: 'Zoé'),
+    ];
+    String said(List<SessionLeader> leaders, {PlanColumnSource? rows, List<SessionPractitioner> known = practitioners}) =>
+        classLeaders(_words('en'), rows, practitioners: known, leaders: leaders, practitionerId: 'p-ana');
+    expect(said(_all), 'Ana, Tom and Zoé');
+    expect(said(_all, rows: PlanColumnSource.rooms), 'Ana, Tom and Zoé');
+    expect(said(const []), 'Ana');
+    expect(said(_all, known: const []), isEmpty);
+    expect(said(_all, rows: PlanColumnSource.practitioners), 'with Tom and Zoé');
+    expect(said(const [_ana], rows: PlanColumnSource.practitioners), isEmpty);
+    expect(said(const [], rows: PlanColumnSource.practitioners), isEmpty);
   });
 
   testWidgets('the confirmation of a booking names everybody the class is with', (tester) async {

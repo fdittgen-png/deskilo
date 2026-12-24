@@ -13,7 +13,6 @@
   "calendarDeskBooking": "Détails de la réservation",
   "calendarDeskZoomIn": "Agrandir",
   "calendarDeskZoomOut": "Réduire",
-  "calendarDeskRepeatedHour": "{time}, une seconde fois : les horloges ont reculé",
   "calendarDeskColumnPrice": "Prix",
   "bookingPriceCharge": "Tarif {amount}",
   "bookingPricePass": "Pass",
