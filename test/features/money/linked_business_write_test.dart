@@ -4,6 +4,8 @@
 // conversation that opens, every refusal in words with the text kept, and no door where there is nobody to write to.
 import 'dart:async';
 
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/fake_billing_party_links.dart';
 import 'package:deskilo/core/demo/data/fake_party_links.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
@@ -11,6 +13,7 @@ import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_page_parts.dart';
+import 'package:deskilo/features/money/presentation/widgets/linked_business_write.dart';
 import 'package:deskilo/features/money/presentation/widgets/party_link_card.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -144,11 +147,15 @@ final _send = find.byKey(const ValueKey('linked-write-send'));
 String _written(WidgetTester tester) =>
     tester.widget<EditableText>(find.descendant(of: _field, matching: find.byType(EditableText))).controller.text;
 
+/// Presses what [target] finds and waits until the page rests.
+Future<void> _tap(WidgetTester tester, Finder target) async {
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
 Future<void> _openFromInvoice(WidgetTester tester) async {
-  await tester.tap(_more);
-  await tester.pumpAndSettle();
-  await tester.tap(_menuDoor);
-  await tester.pumpAndSettle();
+  await _tap(tester, _more);
+  await _tap(tester, _menuDoor);
 }
 
 void main() {
@@ -156,13 +163,13 @@ void main() {
     final links = _Links();
     await _pump(tester, _invoiceMenu, links);
     await _openFromInvoice(tester);
+    expect(find.byType(LinkedWriteTask), findsOneWidget);
     expect(find.text('Write to Agence Numa'), findsOneWidget);
     expect(_written(tester), 'Invoice 2026-012: ');
     final controller = tester.widget<EditableText>(find.descendant(of: _field, matching: find.byType(EditableText))).controller;
     expect(controller.selection.baseOffset, controller.text.length);
     await tester.enterText(_field, 'Invoice 2026-012: when will you pay?');
-    await tester.tap(_send);
-    await tester.pumpAndSettle();
+    await _tap(tester, _send);
     expect(links.sent, ['link-1|Invoice 2026-012: when will you pay?']);
     expect(find.text('talk |account|talk-1'), findsOneWidget);
   });
@@ -172,26 +179,23 @@ void main() {
     await _pump(tester, _supplierCard, links, textScale: 2);
     await tester.ensureVisible(_cardDoor);
     expect(tester.getSize(_cardDoor).height, greaterThanOrEqualTo(48));
-    await tester.tap(_cardDoor);
-    await tester.pumpAndSettle();
+    await _tap(tester, _cardDoor);
     expect(_written(tester), isEmpty);
-    await tester.tap(_send);
-    await tester.pumpAndSettle();
+    await _tap(tester, _send);
     expect(links.sent, isEmpty);
     expect(find.text('Please write a message first.'), findsOneWidget);
     await tester.enterText(_field, 'Good morning');
-    await tester.tap(_send);
-    await tester.pumpAndSettle();
+    await _tap(tester, _send);
     expect(links.sent, ['link-2|Good morning']);
   });
 
   final refusals = <String, (Exception, String)>{
     'blocked, or nobody may write': (
-      const PostgrestException(code: 'P0001', message: 'recipient unavailable'),
+      const PostgrestException(code: PgCode.raiseException, message: 'recipient unavailable'),
       'This person cannot be written to. Nothing was sent.',
     ),
     'the link ended': (
-      const PostgrestException(code: 'DKU04', message: 'unknown link subject'),
+      const PostgrestException(code: DkCode.dku04, message: 'unknown link subject'),
       'The link with this business has ended. Nothing was sent.',
     ),
     'the link ended in the Demo': (
@@ -199,7 +203,7 @@ void main() {
       'The link with this business has ended. Nothing was sent.',
     ),
     'the person left': (
-      const PostgrestException(code: 'DKU04', message: 'nobody of the linked business to write to'),
+      const PostgrestException(code: DkCode.dku04, message: 'nobody of the linked business to write to'),
       'The person who agreed to the link has left this business. Nothing was sent.',
     ),
   };
@@ -209,8 +213,7 @@ void main() {
       await _pump(tester, _invoiceMenu, links);
       await _openFromInvoice(tester);
       await tester.enterText(_field, 'Invoice 2026-012: hello');
-      await tester.tap(_send);
-      await tester.pumpAndSettle();
+      await _tap(tester, _send);
       expect(find.text(words), findsOneWidget);
       expect(_written(tester), 'Invoice 2026-012: hello');
       expect(find.textContaining('talk '), findsNothing);
@@ -228,16 +231,14 @@ void main() {
     expect(links.sent, hasLength(1));
     // the person sends it again after looking
     links.refusal = null;
-    await tester.tap(_send);
-    await tester.pumpAndSettle();
+    await _tap(tester, _send);
     expect(find.text('talk |account|talk-1'), findsOneWidget);
   });
 
   for (final state in [null, BillingPartyLinkState.requested, BillingPartyLinkState.revoked]) {
     testWidgets('no door on an invoice whose link is ${state?.name ?? 'not there'}', (tester) async {
       await _pump(tester, _invoiceMenu, _Links(), state: state);
-      await tester.tap(_more);
-      await tester.pumpAndSettle();
+      await _tap(tester, _more);
       expect(find.byKey(const ValueKey('invoice-more-payment')), findsOneWidget);
       expect(_menuDoor, findsNothing);
     });

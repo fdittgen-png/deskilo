@@ -33,11 +33,12 @@ class WithNewBillingCustomer extends ConsumerWidget {
     final groups = await commands.groups.offered(workspaceId);
     if (!context.mounted) return;
     final gates = MoneyViewData.gates(ref);
+    final byCode = NewByCode(ref, workspaceId: workspaceId, kind: NewLinkedRecordKind.customer);
     NewLinkedRecord? linked;
     final saved = await showBillingCustomerSheet(
       context,
       commands: commands,
-      business: (id: workspaceId, country: MoneyViewData.homeCountry(ref), byCode: askByCode(ref, workspaceId, NewLinkedRecordKind.customer)),
+      business: (id: workspaceId, country: MoneyViewData.homeCountry(ref), byCode: byCode.ask),
       may: (
         // a new customer is typed here, so there is nobody to hide while filming
         change: true,
@@ -58,7 +59,7 @@ class WithNewBillingCustomer extends ConsumerWidget {
     final made = after
         .where((c) => fromCode == null ? !known.contains(c.subjectId) : c.subjectId == fromCode.recordId)
         .firstOrNull;
-    if (fromCode != null && context.mounted) tellNewFromCode(context, ref, workspaceId, fromCode);
+    if (fromCode != null && context.mounted) byCode.tell(context, fromCode);
     if (made != null && context.mounted) onMade(made);
   }
 }

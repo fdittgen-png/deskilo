@@ -140,19 +140,8 @@ Future<FakeAsker?> _whoAsks(DemoFixture fixture, String id) async {
 
 /// Writes [body] to the person of the business [id] who agreed to the link. A first message opens the conversation, which
 /// then stands among the person's messages under the name of that business.
-Future<String> _writeTo(DemoFixture fixture, String id, String body) {
-  final person = 'demo-business-$id';
-  final rows = fixture.messenger.inboxRows;
-  if (!rows.any((r) => r['peer_id'] == person)) {
-    rows.add({
-      'context_kind': 'account',
-      'context_id': person,
-      'title': _cardOf(fixture, id).legalName,
-      'last_body': body,
-      'last_at': DateTime.now().toUtc().toIso8601String(),
-      'unread': 0,
-      'peer_id': person,
-    });
-  }
-  return fixture.messenger.sendAccountMessage(person, body);
-}
+Future<String> _writeTo(DemoFixture fixture, String id, String body) => fixture.messenger.sendFirstMessage(
+  'demo-business-$id',
+  title: _cardOf(fixture, id).legalName,
+  body: body,
+);

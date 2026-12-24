@@ -95,6 +95,7 @@ class SuppliersView extends ConsumerWidget {
     // compared with what is typed, never shown as a list: the true suppliers, filmed or not
     final compared = await suppliersToCompare(ref, workspaceId);
     if (!context.mounted) return;
+    final byCode = NewByCode(ref, workspaceId: workspaceId, kind: NewLinkedRecordKind.supplier);
     final result = await showSupplierDialog(
       context,
       supplier,
@@ -102,7 +103,7 @@ class SuppliersView extends ConsumerWidget {
       business: (
         country: MoneyViewData.homeCountry(ref),
         lookupWorkspaceId: lookupOn ? workspaceId : null,
-        byCode: askByCode(ref, workspaceId, NewLinkedRecordKind.supplier),
+        byCode: byCode.ask,
       ),
       compared: compared,
       onSave: (draft) => command.save(workspaceId, draft),
@@ -116,7 +117,7 @@ class SuppliersView extends ConsumerWidget {
       // its record says that the link waits for the business
       case SupplierDialogLinked(:final record):
         _refresh(ref);
-        tellNewFromCode(context, ref, workspaceId, record);
+        byCode.tell(context, record);
         if (onOpenPayables case final open?) {
           open(record.recordId);
         } else {

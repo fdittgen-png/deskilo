@@ -72,10 +72,10 @@ class CustomerFiguresSection extends ConsumerWidget {
     retryKey: const ValueKey('customer-figure-owes-retry'),
     onRetry: () => ref.invalidate(customerStatementProvider(_id)),
     data: (statement) => _Figure(
-      key: const ValueKey('customer-figure-owes'),
+      name: 'customer-figure-owes',
       label: context.l10n.customerPageOwes,
       values: _owed(context, statement),
-      onTap: () => openRecordOver(context, '$customersPath/${Uri.encodeComponent(_id)}'),
+      opens: () => openRecordOver(context, '$customersPath/${Uri.encodeComponent(_id)}'),
     ),
   );
 
@@ -100,10 +100,10 @@ class CustomerFiguresSection extends ConsumerWidget {
     onRetry: () => ref.invalidate(customerOrdersProvider(workspaceId)),
     refusal: (error) => error is OrderRefusal ? orderRefusalText(context.l10n, error) : null,
     data: (read) => _Figure(
-      key: const ValueKey('customer-figure-orders'),
+      name: 'customer-figure-orders',
       label: context.l10n.customerFiguresOrders,
       values: ['${read.orders.where((o) => o.subjectId == _id && o.openForActions).length}'],
-      onTap: () => unawaited(context.push(Routes.forCustomer(Routes.moneyOrders, _id))),
+      opens: () => unawaited(context.push(Routes.forCustomer(Routes.moneyOrders, _id))),
     ),
   );
 
@@ -138,14 +138,19 @@ class CustomerFiguresSection extends ConsumerWidget {
 
 /// One figure of a customer: what it is, its values each on a line of its own, and what a press opens.
 class _Figure extends StatelessWidget {
-  const _Figure({required this.label, required this.values, required this.onTap, super.key});
+  const _Figure({required this.name, required this.label, required this.values, required this.opens});
 
+  /// What the line is called where it is tapped by name.
+  final String name;
   final String label;
   final List<String> values;
-  final VoidCallback onTap;
+
+  /// Opens what stands behind the figure.
+  final VoidCallback opens;
 
   @override
   Widget build(BuildContext context) => ListTile(
+    key: ValueKey(name),
     contentPadding: EdgeInsets.zero,
     title: Text(label),
     subtitle: Column(
@@ -153,7 +158,7 @@ class _Figure extends StatelessWidget {
       children: [for (final value in values) Text(value, style: Theme.of(context).textTheme.titleMedium)],
     ),
     trailing: const Icon(Icons.chevron_right),
-    onTap: onTap,
+    onTap: opens,
   );
 }
 

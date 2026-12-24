@@ -25,10 +25,11 @@ class LinkedRentalsSection extends ConsumerWidget {
     if (!MoneyViewData.mayManagePurchases(ref)) return const SizedBox.shrink();
     final read = ref.watch(linkedRentalsProvider(workspaceId));
     final rented = [
-      for (final l in read.value ?? const <LinkedRentals>[])
+      for (final l in read.value ?? const <LinkedRentals>[]) // empty-ok: a failed read is said below, with Try again
         if (l.rentals.isNotEmpty) l,
     ];
     // nothing stands here while the page still asks: most businesses rent nothing this way
+    // #4414 kept: a failure is said below by the shared view
     if (rented.isEmpty && !read.hasError) return const SizedBox.shrink();
     return Column(
       key: const ValueKey('linked-rentals'),

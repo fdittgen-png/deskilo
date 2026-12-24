@@ -25,6 +25,9 @@ class BillingCustomerFlow {
   final WidgetRef _ref;
   final String workspaceId;
 
+  /// The way to a new customer from the code of its business.
+  NewByCode get _byCode => NewByCode(_ref, workspaceId: workspaceId, kind: NewLinkedRecordKind.customer);
+
   /// Edits [existing], or makes a new customer of [workspaceId]; the subject id of the customer saved, null when nothing
   /// was. The customer lists are read again after a save. While filming, the record of a customer is shown as an
   /// invented person and nothing of it can be changed. [onLinked] is told the customer that was made from a code.
@@ -40,7 +43,7 @@ class BillingCustomerFlow {
     await showBillingCustomerSheet(
       context,
       commands: commands,
-      business: (id: workspaceId, country: gates.workspace?.countryCode ?? '', byCode: askByCode(_ref, workspaceId, NewLinkedRecordKind.customer)),
+      business: (id: workspaceId, country: gates.workspace?.countryCode ?? '', byCode: _byCode.ask),
       existing: filming ? recordingBillingParty(existing) : existing,
       // how the customer usually pays: only an order reads it
       may: (
@@ -63,7 +66,7 @@ class BillingCustomerFlow {
         ..invalidate(billingCustomersProvider(workspaceId))
         ..invalidate(partialDeliveryProvider);
       if (linked case final record?) {
-        tellNewFromCode(context, _ref, workspaceId, record);
+        _byCode.tell(context, record);
         onLinked?.call(record.recordId);
       }
     }

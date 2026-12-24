@@ -20,12 +20,35 @@ import 'billing_party_link_texts.dart';
 /// Makes the record of the business behind a typed code, under a request id.
 typedef AskByCode = Future<CommandOutcome<NewLinkedRecord>> Function(String code, String requestId);
 
-/// The way to a new [kind] of [workspaceId] from a code, for a form that has no reader of its own.
-AskByCode askByCode(WidgetRef ref, String workspaceId, NewLinkedRecordKind kind) {
-  // read when it is asked: the form opens for typing by hand without it, and may outlive the page below it
-  final container = ProviderScope.containerOf(ref.context, listen: false);
-  return (code, requestId) =>
-      container.read(businessLinkCommandProvider).newRecord(workspaceId, kind, code, requestId);
+/// The way to a new [kind] of [workspaceId] from a code: how a form asks for it, and what is said once it was made.
+class NewByCode {
+  const NewByCode(this._ref, {required this.workspaceId, required this.kind});
+
+  final WidgetRef _ref;
+  final String workspaceId;
+  final NewLinkedRecordKind kind;
+
+  /// Asks for the record. The commands are read when it is asked: the form opens for typing by hand without them, and may
+  /// outlive the page below it.
+  AskByCode get ask {
+    final container = ProviderScope.containerOf(_ref.context, listen: false);
+    return (code, requestId) =>
+        container.read(businessLinkCommandProvider).newRecord(workspaceId, kind, code, requestId);
+  }
+
+  /// Reads the links again and says what became of the code: [record] waits for its business, or was here before.
+  void tell(BuildContext context, NewLinkedRecord record) {
+    switch (kind) {
+      case NewLinkedRecordKind.customer:
+        _ref.invalidate(billingPartyLinksProvider(workspaceId));
+      case NewLinkedRecordKind.supplier:
+        _ref.invalidate(partyLinksProvider((workspaceId, PartyLinkKind.supplier)));
+    }
+    final l10n = context.l10n;
+    // while the screen is filmed a real business keeps its invented name here too
+    final name = filmedName(_ref, record.recordId, record.name);
+    AppSnack.success(context, record.replayed ? l10n.newFromCodeKnown(name) : l10n.newFromCodeWaits(name));
+  }
 }
 
 /// The code of one open form: what is typed, the request it belongs to and what was wrong with it.
@@ -86,15 +109,4 @@ class NewFromCode {
   ];
 
   void dispose() => _code.dispose();
-}
-
-/// Reads the links again and says what became of the code: the record waits for its business, or was here before.
-void tellNewFromCode(BuildContext context, WidgetRef ref, String workspaceId, NewLinkedRecord record) {
-  ref
-    ..invalidate(billingPartyLinksProvider(workspaceId))
-    ..invalidate(partyLinksProvider((workspaceId, PartyLinkKind.supplier)));
-  final l10n = context.l10n;
-  // while the screen is filmed a real business keeps its invented name here too
-  final name = filmedName(ref, record.recordId, record.name);
-  AppSnack.success(context, record.replayed ? l10n.newFromCodeKnown(name) : l10n.newFromCodeWaits(name));
 }

@@ -52,11 +52,12 @@ class WithNewSupplier extends ConsumerWidget {
     final compared = await suppliersToCompare(ref, workspaceId);
     if (!context.mounted) return;
     final lookupOn = MoneyViewData.gates(ref).supplierLookupOn;
+    final byCode = NewByCode(ref, workspaceId: workspaceId, kind: NewLinkedRecordKind.supplier);
     final result = await showSupplierDialog(
       context,
       null,
       reference: reference,
-      business: (country: MoneyViewData.homeCountry(ref), lookupWorkspaceId: lookupOn ? workspaceId : null, byCode: askByCode(ref, workspaceId, NewLinkedRecordKind.supplier)),
+      business: (country: MoneyViewData.homeCountry(ref), lookupWorkspaceId: lookupOn ? workspaceId : null, byCode: byCode.ask),
       compared: compared,
       onSave: (draft) => command.save(workspaceId, draft),
     );
@@ -67,7 +68,7 @@ class WithNewSupplier extends ConsumerWidget {
       case SupplierDialogOpenExisting(:final supplier):
         onMade(supplier.id);
       case SupplierDialogLinked(:final record):
-        tellNewFromCode(context, ref, workspaceId, record);
+        byCode.tell(context, record);
         ref.invalidate(suppliersProvider(workspaceId));
         await ref.read(suppliersProvider(workspaceId).future);
         if (context.mounted) onMade(record.recordId);

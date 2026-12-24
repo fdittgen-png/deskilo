@@ -87,7 +87,7 @@ Future<_Codes> _pump(WidgetTester tester, Widget page, {double width = 390, doub
   await pumpApp(
     tester,
     page,
-    size: Size(width, 1400),
+    size: Size(width, 3000), // the whole record, also with large text
     textScale: textScale,
     overrides: [
       ...standardTestOverrides(),
@@ -110,6 +110,13 @@ Future<_Codes> _newCustomer(WidgetTester tester, {double width = 390, double? te
   return codes;
 }
 
+/// Types [text] in what [field] finds and waits until the form rests.
+Future<void> _type(WidgetTester tester, Finder field, String text) async {
+  await tester.enterText(field, text);
+  await tester.pumpAndSettle();
+}
+
+/// Brings the control named [key] into view and presses it.
 Future<void> _press(WidgetTester tester, String key) async {
   await tester.ensureVisible(_key(key));
   await tester.pumpAndSettle();
@@ -124,8 +131,7 @@ void main() {
     testWidgets('a customer from a code at $width px: the record opens and says that the link waits', (tester) async {
       final codes = await _newCustomer(tester, width: width, textScale: scale);
       expect(company, findsOneWidget);
-      await tester.enterText(_code, _typed);
-      await tester.pumpAndSettle();
+      await _type(tester, _code, _typed);
       expect(company, findsNothing);
       expect(find.text('Ask for the link'), findsOneWidget);
       await _press(tester, 'billing-customer-save');
@@ -139,11 +145,9 @@ void main() {
   testWidgets('clearing the code brings the fields back with what was typed', (tester) async {
     await _newCustomer(tester);
     await tester.enterText(company, 'Typed by hand');
-    await tester.enterText(_code, _typed);
-    await tester.pumpAndSettle();
+    await _type(tester, _code, _typed);
     expect(company, findsNothing);
-    await tester.enterText(_code, '');
-    await tester.pumpAndSettle();
+    await _type(tester, _code, '');
     expect(find.text('Typed by hand'), findsOneWidget);
     expect(find.text('Ask for the link'), findsNothing);
   });
@@ -151,8 +155,7 @@ void main() {
   testWidgets('a code that does not work says so under the field, and nothing is made', (tester) async {
     final codes = await _newCustomer(tester);
     codes.failure = const BillingPartyLinkRefusal(BillingPartyLinkRefusalKind.unknownBusiness);
-    await tester.enterText(_code, _typed);
-    await tester.pumpAndSettle();
+    await _type(tester, _code, _typed);
     await _press(tester, 'billing-customer-save');
     expect(find.descendant(of: _code, matching: find.text('This code does not work. Nothing was added.')), findsOneWidget);
     expect(find.text(_typed), findsOneWidget);
@@ -162,13 +165,11 @@ void main() {
   testWidgets('pressed again after a lost answer it is the same request; another code is another one', (tester) async {
     final codes = await _newCustomer(tester);
     codes.failure = TimeoutException('gone');
-    await tester.enterText(_code, _typed);
-    await tester.pumpAndSettle();
+    await _type(tester, _code, _typed);
     await _press(tester, 'billing-customer-save');
     expect(find.textContaining('nothing is added twice'), findsOneWidget);
     await _press(tester, 'billing-customer-save');
-    await tester.enterText(_code, 'ZZZZZ-FGH12');
-    await tester.pumpAndSettle();
+    await _type(tester, _code, 'ZZZZZ-FGH12');
     await _press(tester, 'billing-customer-save');
     final ids = [for (final r in codes.requests) r.$3];
     expect(ids[0], ids[1]);
@@ -178,8 +179,7 @@ void main() {
   testWidgets('a business that is already here is said, and its record opens', (tester) async {
     final codes = await _newCustomer(tester);
     codes.replayed = true;
-    await tester.enterText(_code, _typed);
-    await tester.pumpAndSettle();
+    await _type(tester, _code, _typed);
     await _press(tester, 'billing-customer-save');
     expect(find.text('Agence Numa is already here.'), findsOneWidget);
     expect(_key('billing-customer-title'), findsOneWidget);
@@ -187,8 +187,7 @@ void main() {
 
   testWidgets('leaving with a typed code asks first', (tester) async {
     await _newCustomer(tester);
-    await tester.enterText(_code, _typed);
-    await tester.pumpAndSettle();
+    await _type(tester, _code, _typed);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsOneWidget);
@@ -200,8 +199,7 @@ void main() {
       body: SuppliersView(workspaceId: 'ws-1', onOpenPayables: (id) => opened = id),
     ));
     await _press(tester, 'supplier-add');
-    await tester.enterText(_code, _typed);
-    await tester.pumpAndSettle();
+    await _type(tester, _code, _typed);
     await _press(tester, 'supplier-save');
     expect(opened, 's-numa');
     expect(find.text('Agence Numa is added. The link waits for their answer.'), findsOneWidget);
@@ -219,8 +217,7 @@ void main() {
     await tester.tap(find.text('add'));
     await tester.pumpAndSettle();
     expect(_key('supplier-name'), findsOneWidget);
-    await tester.enterText(_code, _typed);
-    await tester.pumpAndSettle();
+    await _type(tester, _code, _typed);
     expect(_key('supplier-name'), findsNothing);
     expect(_key('supplier-number'), findsNothing);
     codes.failure = const BillingPartyLinkRefusal(BillingPartyLinkRefusalKind.unknownBusiness);

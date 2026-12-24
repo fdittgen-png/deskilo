@@ -123,7 +123,7 @@ class QuoteEditorForm extends ChangeNotifier {
           {...l.toDatedWire()}
             ..remove('line_id')
             // the empty line a quote starts with is numbered by the app, not by the person
-            ..removeWhere((key, _) => key == 'line_no' && doc.lines[at].isUntouched),
+            ..remove(doc.lines[at].isUntouched ? 'line_no' : null),
       ],
     });
   }

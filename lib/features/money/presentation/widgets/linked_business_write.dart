@@ -29,20 +29,20 @@ import '../screens/money_view_data.dart';
 typedef LinkedParty = ({String workspaceId, NewLinkedRecordKind kind, String recordId});
 
 /// A link a message can go over, and the name of the business behind it.
-typedef WritableLink = ({String linkId, String business});
+typedef _WritableLink = ({String linkId, String business});
 
 /// The confirmed link of [party]; null while there is none, while messages are switched off, or for whoever may not read
 /// the link. A read that fails gives no door either: the record itself says that it failed.
-WritableLink? writableLinkOf(WidgetRef ref, LinkedParty party) {
+_WritableLink? _writableLinkOf(WidgetRef ref, LinkedParty party) {
   if (!MoneyViewData.mayWriteToLinked(ref, party.kind)) return null;
   final (:workspaceId, :kind, :recordId) = party;
   switch (kind) {
     case NewLinkedRecordKind.customer:
-      for (final l in ref.watch(billingPartyLinksProvider(workspaceId)).value ?? const <BillingPartyLink>[]) {
+      for (final l in ref.watch(billingPartyLinksProvider(workspaceId)).value ?? const <BillingPartyLink>[]) { // empty-ok: the record itself says that its link was not read; there is no door then
         if (l.subjectId == recordId && l.state == BillingPartyLinkState.confirmed) return (linkId: l.id, business: l.business);
       }
     case NewLinkedRecordKind.supplier:
-      for (final l in ref.watch(partyLinksProvider((workspaceId, PartyLinkKind.supplier))).value ?? const <PartyLink>[]) {
+      for (final l in ref.watch(partyLinksProvider((workspaceId, PartyLinkKind.supplier))).value ?? const <PartyLink>[]) { // empty-ok: as above
         if (l.subjectId == recordId && l.state == BillingPartyLinkState.confirmed) return (linkId: l.id, business: l.business);
       }
   }
@@ -51,29 +51,29 @@ WritableLink? writableLinkOf(WidgetRef ref, LinkedParty party) {
 
 /// The line under More that writes about [document] to the linked business of [party]; none where there is no door.
 List<PageMoreEntry> linkedWriteEntries(BuildContext context, WidgetRef ref, LinkedParty party, String document) {
-  final link = writableLinkOf(ref, party);
+  final link = _writableLinkOf(ref, party);
   if (link == null) return const [];
   return [
     PageMoreEntry(
       key: const ValueKey('linked-write-entry'),
       label: _doorWords(context.l10n, ref, link),
-      onSelected: () => writeToLinkedBusiness(context, link, document: document),
+      onSelected: () => _writeToLinkedBusiness(context, link, document: document),
     ),
   ];
 }
 
 /// "Write to Agence Numa"; without the name while the app is being filmed.
-String _doorWords(AppLocalizations l10n, WidgetRef ref, WritableLink link) =>
+String _doorWords(AppLocalizations l10n, WidgetRef ref, _WritableLink link) =>
     ref.watch(recordingPrivacyProvider) || link.business.isEmpty ? l10n.linkedWriteDoor : l10n.linkedWriteTo(link.business);
 
 /// Opens the task that writes over [link], starting with [document] when it is written about one, and then the
 /// conversation the message went to.
-Future<void> writeToLinkedBusiness(BuildContext context, WritableLink link, {String? document}) async {
+Future<void> _writeToLinkedBusiness(BuildContext context, _WritableLink link, {String? document}) async {
   final conversation = await showTask<String>(
     context,
     size: TaskSize.short,
     sessionKey: ('linked-write', link.linkId, document),
-    builder: (_) => _LinkedWriteTask(link: link, document: document),
+    builder: (_) => LinkedWriteTask(linkId: link.linkId, business: link.business, document: document),
   );
   if (conversation != null && context.mounted) context.go(accountConversationAddress(conversation));
 }
@@ -86,7 +86,7 @@ class LinkedWriteButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final link = writableLinkOf(ref, party);
+    final link = _writableLinkOf(ref, party);
     if (link == null) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.sm),
@@ -94,7 +94,7 @@ class LinkedWriteButton extends ConsumerWidget {
         alignment: AlignmentDirectional.centerStart,
         child: OutlinedButton.icon(
           key: const ValueKey('linked-write-door'),
-          onPressed: () => writeToLinkedBusiness(context, link),
+          onPressed: () => _writeToLinkedBusiness(context, link),
           icon: const Icon(Icons.chat_outlined),
           label: Text(_doorWords(context.l10n, ref, link)),
         ),
@@ -104,17 +104,19 @@ class LinkedWriteButton extends ConsumerWidget {
 }
 
 /// The task: one field and Send. It closes with the conversation, or stays with the text and says why nothing was sent.
-class _LinkedWriteTask extends ConsumerStatefulWidget {
-  const _LinkedWriteTask({required this.link, this.document});
+@visibleForTesting
+class LinkedWriteTask extends ConsumerStatefulWidget {
+  const LinkedWriteTask({required this.linkId, required this.business, this.document});
 
-  final WritableLink link;
+  final String linkId;
+  final String business;
   final String? document;
 
   @override
-  ConsumerState<_LinkedWriteTask> createState() => _LinkedWriteTaskState();
+  ConsumerState<LinkedWriteTask> createState() => _LinkedWriteTaskState();
 }
 
-class _LinkedWriteTaskState extends ConsumerState<_LinkedWriteTask> {
+class _LinkedWriteTaskState extends ConsumerState<LinkedWriteTask> {
   TextEditingController? _text;
   bool _busy = false;
   String? _problem;
@@ -145,7 +147,7 @@ class _LinkedWriteTaskState extends ConsumerState<_LinkedWriteTask> {
       _busy = true;
       _problem = null;
     });
-    final outcome = await ref.read(businessLinkCommandProvider).write(widget.link.linkId, body);
+    final outcome = await ref.read(businessLinkCommandProvider).write(widget.linkId, body);
     if (!mounted) return;
     if (outcome case CommandDone(value: final conversation)) {
       TaskSession.maybeOf(context)?.completed();
@@ -175,7 +177,7 @@ class _LinkedWriteTaskState extends ConsumerState<_LinkedWriteTask> {
     final l10n = context.l10n;
     return TaskChoice(
       key: const ValueKey('linked-write-task'),
-      title: _doorWords(l10n, ref, widget.link),
+      title: _doorWords(l10n, ref, (linkId: widget.linkId, business: widget.business)),
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
