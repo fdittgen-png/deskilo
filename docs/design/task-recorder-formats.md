@@ -15,7 +15,7 @@ a token, a request id or a value somebody typed.
 
 A recording is a list of steps, each naming a **registered** surface,
 action and (for a command) outcome from
-`domain/action_registry.dart` (`action_contract_version` 1). Payload
+`lib/app/recorder_actions.dart` (`action_contract_version` 1). Payload
 values are categories from the finite vocabulary in
 `domain/safe_payload.dart`; anything else is the placeholder
 `withheld`. Times are milliseconds since the recording started. A
@@ -212,9 +212,10 @@ Back, Resume, Stop).
 * Recording a new form: give every control a `ValueKey<String>` and
   guard its commands with `runGuarded`: the generic layer then records
   it (below). For precise steps (categories such as a period or a
-  refusal reason), register its surface, actions and outcomes in
-  `domain/action_registry.dart`, call `recordTaskStep` /
-  `recordTaskAttempt` (`presentation/recorder_seam.dart`) at the
+  refusal reason), name its surface, actions and outcomes in the
+  feature's own `domain/`, add them to the list of all in
+  `lib/app/recorder_actions.dart`, call `taskObserver.step` /
+  `taskObserver.attempt` (`lib/core/observe/task_observer.dart`) at the
   callbacks that already exist, classify its route in
   `domain/coverage_manifest.dart` (recorded, excluded with its
   protected category, or planned with its owner), and add words for the

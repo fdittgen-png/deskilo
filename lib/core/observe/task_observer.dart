@@ -262,7 +262,7 @@ void _answer(
 }
 
 /// Runs [hear] while [listening] is active. What it throws is a fault of the
-/// listener: it is logged without its words, which may name what was typed.
+/// listener: it is logged, and whoever reported goes on.
 void _safely(_Listening listening, void Function() hear) {
   if (!listening.active) return;
   try {
@@ -270,7 +270,8 @@ void _safely(_Listening listening, void Function() hear) {
   } on Object catch (e, st) {
     TraceLogger.instance.warn(
       'observe',
-      'a listener did not hear (${e.runtimeType})',
+      'a listener did not hear',
+      error: e,
       stackTrace: st,
     );
   }

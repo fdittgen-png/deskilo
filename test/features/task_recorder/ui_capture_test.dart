@@ -17,7 +17,6 @@ import 'package:deskilo/features/task_recorder/application/recorder_controller.d
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/domain/task_recording_codec.dart';
-import 'package:deskilo/features/task_recorder/presentation/recorder_seam.dart';
 import 'package:deskilo/features/task_recorder/presentation/ui_capture.dart';
 import 'package:deskilo/features/task_recorder/presentation/ui_labels.g.dart';
 import 'package:deskilo/features/task_recorder/presentation/widgets/recording_indicator.dart';
@@ -80,7 +79,7 @@ class _Home extends ConsumerWidget {
           ),
           FilledButton(
             key: const ValueKey('me-privacy'),
-            onPressed: () => recordTaskStep(ref, RecorderActions.selectLevel),
+            onPressed: () => taskObserver.step(RecorderActions.selectLevel),
             child: const Text('seam'),
           ),
           TextButton(

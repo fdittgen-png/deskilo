@@ -8,6 +8,8 @@ import '../../../../core/help/help_hint.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/week_start.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/observe/chosen_values.dart';
+import '../../../../core/observe/task_observer.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/workspace_time.dart';
 import '../../../../core/ui/app_date_picker.dart';
@@ -20,15 +22,12 @@ import '../../../../core/ui/controls_feed_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/presentation/widgets/calendar_decisions.dart';
-import '../../../task_recorder/application/booking_observation.dart'
-    show dateRelation;
-import '../../../task_recorder/application/calendar_observation.dart';
-import '../../../task_recorder/domain/action_registry.dart';
-import '../../../task_recorder/presentation/recorder_seam.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/presentation/screens/inbox_screen.dart' show InboxFace;
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/calendar_observation.dart';
+import '../../domain/calendar_tasks.dart';
 import '../../providers/calendar_providers.dart';
 import '../../providers/calendar_view_request.dart';
 import '../widgets/calendar_feed.dart';
@@ -180,8 +179,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
   }
 
   // #1881 B — the task recorder: a day's distance from today, never it.
-  void _recordDay(DateTime day) => recordTaskStep(ref,
-      RecorderActions.calendarSelectDay,
+  void _recordDay(DateTime day) => taskObserver.step(CalendarActions.selectDay,
       payload: {'date_relation': dateRelation(day, _today)});
 
   Future<void> _pickRange() async {
@@ -232,8 +230,8 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
   CalendarViewBar? _viewBar(bool alertsOffered) => widget.deskAlerts != null ? null : CalendarViewBar(
       view: _selection.view, alertsAvailable: alertsOffered, alertsSelected: _alerts && alertsOffered,
       alertsCount: pendingAlertCount(ref),
-      onAlerts: () { recordTaskStep(ref, RecorderActions.calendarSwitchView, payload: {'view_mode': 'alerts'}); _show(alerts: true); },
-      onView: (CalendarView v) { recordTaskStep(ref, RecorderActions.calendarSwitchView, payload: {'view_mode': v.name}); // #1881 B
+      onAlerts: () { taskObserver.step(CalendarActions.switchView, payload: {'view_mode': 'alerts'}); _show(alerts: true); },
+      onView: (CalendarView v) { taskObserver.step(CalendarActions.switchView, payload: {'view_mode': v.name}); // #1881 B
         _show(alerts: false, view: v); },
       onToday: () => _move('today', () => _selection = _selection.withAnchor(_today)));
 
@@ -248,7 +246,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
       });
 
   void _move(String direction, VoidCallback change) {
-    recordTaskStep(ref, RecorderActions.calendarMove,
+    taskObserver.step(CalendarActions.move,
         payload: {'direction': direction}); // #1881 B
     setState(change);
   }
@@ -258,7 +256,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
   Future<void> _open(CalendarItem item) async {
     final opened = calendarOpenedKind(item); // #1881 B
     if (opened != null) {
-      recordTaskStep(ref, RecorderActions.calendarOpenItem,
+      taskObserver.step(CalendarActions.openItem,
           payload: {'item_kind': opened});
     }
     await openCalendarItem(item,
@@ -304,7 +302,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
       onKinds: (next) {
         final change = calendarKindChange(_kinds, next); // #1881 B
         if (change != null) {
-          recordTaskStep(ref, RecorderActions.calendarFilterKind,
+          taskObserver.step(CalendarActions.filterKind,
               target: change.target, payload: {'switch_to': change.switchTo});
         }
         setState(() => _kinds = next);
@@ -395,7 +393,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
         onShift: _shift,
         onPick: _range ? _pickRange : _pickDay,
         onRange: (range) {
-          recordTaskStep(ref, RecorderActions.calendarSwitchView,
+          taskObserver.step(CalendarActions.switchView,
               payload: {'view_mode': range ? 'range' : 'day'});
           setState(() {
             _range = range;
@@ -463,7 +461,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
   Future<void> _pickMember(BuildContext chip, Map<String, String> names, String? myId) async {
     final picked = await pickCalendarMember(chip, names, myId);
     if (picked == null) return;
-    recordTaskStep(ref, RecorderActions.calendarChooseWhose, payload: {
+    taskObserver.step(CalendarActions.chooseWhose, payload: {
       'calendar_of': picked == myId ? 'mine' : 'someone_else',
     }); // #1881 B
     _whose(picked == myId ? null : picked, _kinds);

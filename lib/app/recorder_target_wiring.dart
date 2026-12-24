@@ -7,9 +7,9 @@
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../features/events/domain/decision_tasks.dart';
 import '../features/events/domain/workspace_event.dart';
 import '../features/events/presentation/event_labels.dart' show eventTypeLabel;
-import '../features/task_recorder/domain/action_registry.dart';
 import '../features/task_recorder/presentation/recorder_target_vocabulary.dart';
 import '../l10n/app_localizations.dart';
 
@@ -20,7 +20,7 @@ class EventTargetVocabulary implements RecorderTargetVocabulary {
 
   @override
   String? labelOf(AppLocalizations l10n, String action, String target) {
-    if (action != RecorderActions.saveValidationRule) return null;
+    if (action != EventActions.saveValidationRule) return null;
     for (final type in EventType.values) {
       if (type != EventType.unknown && type.dbName == target) {
         return eventTypeLabel(l10n, type);

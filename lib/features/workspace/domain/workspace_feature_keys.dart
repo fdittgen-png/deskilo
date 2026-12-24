@@ -5,7 +5,7 @@
 // recorder's action registry is a compile-time constant, so the set is one too: it reads the enum when it is asked.
 import 'dart:collection';
 
-import '../../workspace/domain/workspace_feature.dart';
+import 'workspace_feature.dart';
 
 /// #1884 A — the workspace feature keys a feature switch may name: the public product identifiers of
 /// [WorkspaceFeature], as `workspaces.feature_flags` stores them.

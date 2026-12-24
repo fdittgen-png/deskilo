@@ -7,6 +7,8 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/observe/command_outcome.dart';
+import '../../../../core/observe/task_observer.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
@@ -15,13 +17,12 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../task_recorder/domain/action_registry.dart';
-import '../../../task_recorder/presentation/recorder_seam.dart';
 import '../../domain/role_assignment.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_permission.dart';
 import '../../domain/workspace_role.dart';
+import '../../domain/workspace_tasks.dart';
 import '../../providers/workspace_providers.dart';
 import '../../providers/workspace_roles_providers.dart';
 import '../widgets/role_editor_sheet.dart';
@@ -72,7 +73,7 @@ class RolesScreen extends ConsumerWidget {
     final enabled = !current.contains(permission);
     // #1884 B — the task recorder: which permission, for which built-in
     // role, which way; the attempt first, the real result after.
-    final attempt = recordTaskAttempt(ref, RecorderActions.togglePermission,
+    final attempt = taskObserver.attempt(WorkspaceActions.togglePermission,
         target: permission.wireName,
         payload: {'role_kind': role.wireName, 'switch_to': enabled ? 'on' : 'off'});
     await runGuarded(
@@ -81,7 +82,7 @@ class RolesScreen extends ConsumerWidget {
       message: 'role permissions update failed',
       errorText: l10n.workspaceGenericError,
       action: () async {
-        await observeTaskSetting(
+        await observeSetting(
             attempt,
             () => ref.read(workspaceRepositoryProvider).setRolePermission(
                   workspace.id,
@@ -117,16 +118,16 @@ class RolesScreen extends ConsumerWidget {
         onSave: (d) async => Navigator.of(sheetContext).pop(d),
       ),
     );
-    if (draft == null) recordTaskStep(ref, RecorderActions.cancelRoleEdit);
+    if (draft == null) taskObserver.step(WorkspaceActions.cancelRoleEdit);
     if (draft == null || !context.mounted) return;
-    final attempt = recordTaskAttempt(ref, RecorderActions.saveRole,
+    final attempt = taskObserver.attempt(WorkspaceActions.saveRole,
         payload: {'role_change': 'renamed'}); // #1884 B
     final ok = await runGuarded(
       context,
       domain: 'workspace',
       message: 'administrator rename failed',
       errorText: l10n.roleEditorSaveFailed,
-      action: () => observeTaskSetting(
+      action: () => observeSetting(
           attempt,
           () => ref
               .read(workspaceRolesRepositoryProvider)

@@ -29,11 +29,11 @@ import 'package:deskilo_task_recording/step_values.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/observe/command_outcome.dart';
 import '../../../core/observe/task_observer.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../../l10n/app_localizations.dart';
-import '../application/booking_observation.dart' show errorObservation;
 import '../application/recorder_controller.dart';
 import '../domain/action_registry.dart';
 import 'guided_command.dart';

@@ -3,8 +3,8 @@
 // #4418 -- the booking fields a recording names are the attempt's payload
 // keys, plus the time the sheet reports.
 
-import 'package:deskilo/features/task_recorder/application/booking_observation.dart';
-import 'package:deskilo/features/task_recorder/domain/booking_field.dart';
+import 'package:deskilo/features/reservations/application/booking_observation.dart';
+import 'package:deskilo/features/reservations/domain/booking_field.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
