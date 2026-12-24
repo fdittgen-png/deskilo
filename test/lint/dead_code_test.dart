@@ -18,16 +18,6 @@ import '../../tool/dead_code/scan.dart';
 
 /// `path::name` → why it stays, naming the issue that resolves it.
 const Map<String, String> _allowed = {
-  'lib/features/money/domain/purchase_bill_amounts.dart::billTaxFits':
-      '#5440 — the bill form reads it; the entry goes when the form is wired',
-  'lib/features/money/domain/purchase_bill_due.dart::BillDue':
-      '#5440 — the bill form reads it; the entry goes when the form is wired',
-  'lib/features/money/domain/purchase_bill_presets.dart::proposeBillVat':
-      '#5440 — the bill form reads it; the entry goes when the form is wired',
-  'lib/features/money/domain/purchase_bill_presets.dart::proposeBillPurpose':
-      '#5440 — the bill form reads it; the entry goes when the form is wired',
-  'lib/features/money/domain/purchase_line_match.dart::billLinesOf':
-      '#5440 — the bill form reads it; the entry goes when the form is wired',
   // The registry as JSON and the keys a rows block writes: the generator's own checks read them (feature_registry_sql,
   // feature_countries, feature_registry tests) while the registry moves to rows; #4396 removes them with its last table.
   'lib/features/workspace/domain/feature_registry_sql.dart::featureRegistryJson':

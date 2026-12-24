@@ -13,11 +13,11 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/keeps_shown_people.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
-import '../../../../core/ui/form_error_summary.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/purchase_order_commands.dart';
@@ -33,6 +33,7 @@ import 'purchase_bill_category_field.dart';
 import 'purchase_bill_line_fields.dart';
 import 'purchase_bill_lines.dart';
 import 'purchase_bill_order_field.dart';
+import 'purchase_bill_problems.dart';
 import 'purchase_bill_start.dart';
 import 'purchase_bill_supplier_field.dart';
 import 'purchase_bill_totals.dart';
@@ -73,9 +74,6 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
   String? _orderId;
   String? _categoryId;
   PurchaseOrder? _order;
-
-  /// Whether typed lines stayed beside those of the order picked last.
-  bool _linesKept = false;
 
   /// The presets being read; a save waits for them.
   Future<void> _following = Future.value();
@@ -140,7 +138,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
 
   /// The names of the fields the bill is refused for, in the form's order: the summary names them, and nothing is saved
   /// while any remains.
-  List<({String field, String label})> _problems(AppLocalizations l10n) {
+  List<BillFieldProblem> _problems(AppLocalizations l10n) {
     final format = appFormatOf(context);
     final withVat = ref.read(businessChargesVatProvider);
     String labelOf(BillLineProblem p) => switch (p) {
@@ -192,7 +190,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     final withItems = _lines.all.any((l) => l.item.value.itemId != null);
     final reads = await BillPresetReads.read(ref, widget.workspaceId, _supplierId, withItems: withItems);
     if (!mounted || turn != _followTurn) return;
-    setState(() {
+    _lines.change(() {
       for (final l in _lines.all) {
         final itemId = l.item.value.itemId;
         if (!l.purposeTouched) {
@@ -212,7 +210,6 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       l.item.addListener(_itemChanged);
     }
     _gone.addAll(_lines.replaceUntouched(next));
-    _linesKept = next.isNotEmpty && _lines.all.length > next.length;
     if (next.isEmpty) _lines.all.last.item.addListener(_itemChanged);
   }
 
@@ -259,8 +256,8 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     _order = order;
     _orderId = order?.id;
     if (order == null) {
-      setState(() => _replaceLines(const []));
-      unawaited(_follow());
+      _replaceLines(const []);
+      _pickSupplier(_supplierId);
       return;
     }
     _pickSupplier(order.supplierId);
@@ -280,8 +277,8 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
         entries.addAll([for (final d in only) BillLineEntry(orderLine: l)..fill(d)]);
       }
     }
-    setState(() {
-      _replaceLines(entries);
+    _replaceLines(entries);
+    _lines.change(() {
       if (entries.isEmpty) _lines.all.last.propose(text: context.l10n.purchaseBillForOrder(purchaseOrderNumberText(context.l10n, order)));
     });
     await _readPresets(++_followTurn);
@@ -318,31 +315,6 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
   /// The same entries: what the server would be sent is the same.
   static bool _same(PurchaseBillDraft a, PurchaseBillDraft b) => jsonEncode(a.toPayload()) == jsonEncode(b.toPayload());
 
-  /// #4065 — what is in error, at the top: each field named, a link to it.
-  List<Widget> _summary(AppLocalizations l10n) {
-    if (!_invalid) return const [];
-    final problems = _problems(l10n);
-    return [
-      FormErrorSummary(
-        count: problems.length,
-        onGoToFirst: () => _nodeFor(problems.first.field).requestFocus(),
-        problems: [
-          for (final p in problems)
-            (
-              key: ValueKey('purchase-problem-${p.field}'),
-              label: p.label,
-              onGo: () => _nodeFor(p.field).requestFocus(),
-            ),
-        ],
-      ),
-      Text(
-        l10n.purchasesInvalid,
-        key: const ValueKey('purchase-invalid'),
-        style: TextStyle(color: Theme.of(context).colorScheme.error),
-      ),
-    ];
-  }
-
   /// #4065 — one heading of the form and its fields, the kit's gap between.
   Widget _section(String title, List<Widget> fields) => FormSection(
     title: title,
@@ -353,6 +325,64 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       ],
     ],
   );
+
+  /// The currency, the lines with their totals, and the category of the whole bill.
+  Widget _amountSection(AppLocalizations l10n) =>
+      _section(l10n.purchaseBillSectionAmount, [
+        // A bill in another currency, with its rate (when switched on);
+        // otherwise each amount names the space's currency.
+        PurchaseCurrencyFields(
+          // recorder-key-exempt: a data callback; the fields are keyed.
+          onChanged: (m) => setState(() => _money = m),
+        ),
+        ListenableBuilder(
+          listenable: _lines,
+          builder: (context, _) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.md,
+            children: [
+              if (_lines.kept) Text(l10n.purchaseBillLinesKept, key: const ValueKey('purchase-lines-kept')),
+              for (final (i, line) in _lines.all.indexed)
+                PurchaseBillLineFields(
+                  key: ObjectKey(line),
+                  workspaceId: widget.workspaceId,
+                  line: line,
+                  index: i,
+                  currency: _currency,
+                  withVat: ref.watch(businessChargesVatProvider),
+                  rates: ref.watch(vatRatesProvider).value ?? const [], // empty-ok: without the rates none is named
+                  showProblems: _invalid,
+                  // recorder-key-exempt: a data callback; the fields are keyed.
+                  onChanged: _follow,
+                  onRemove: _lines.all.length < 2 ? null : () => _gone.add(_lines.removeAt(i)),
+                ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  key: const ValueKey('purchase-add-line'),
+                  onPressed: () {
+                    _lines.add();
+                    _lines.all.last.item.addListener(_itemChanged);
+                    unawaited(_follow());
+                  },
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.purchaseOrderAddLine),
+                ),
+              ),
+              PurchaseBillTotals(lines: _lines.all, currency: _currency, withVat: ref.watch(businessChargesVatProvider)),
+            ],
+          ),
+        ),
+        PurchaseBillCategoryField(
+          workspaceId: widget.workspaceId,
+          supplierId: _supplierId,
+          // recorder-key-exempt: a data callback; the dropdown is keyed.
+          onChanged: (c) {
+            _categoryId = c;
+            unawaited(_follow());
+          },
+        ),
+      ]);
 
   @override
   Widget build(BuildContext context) {
@@ -374,7 +404,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            ..._summary(l10n),
+            if (_invalid) PurchaseBillProblems(problems: _problems(l10n), onGo: (field) => _nodeFor(field).requestFocus()),
             _section(l10n.purchaseBillSectionSupplier, [
               PurchaseBillSupplierField(
                 key: ValueKey('purchase-supplier-of-${_supplierId ?? ''}'), // an order picked below sets it: rebuilt with it
@@ -413,62 +443,20 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
               // #4964 -- the bill as entered, compared with the order's lines.
               if (_orderId case final order?)
                 ListenableBuilder(
-                  listenable: Listenable.merge([for (final l in _lines.all) l.changes]),
-                  builder: (context, _) => PurchaseBillEntryMatch(
+                  listenable: _lines,
+                  builder: (context, _) => ListenableBuilder(
+                    listenable: Listenable.merge([for (final l in _lines.all) l.changes]),
+                    builder: (context, _) => PurchaseBillEntryMatch(
                     workspaceId: widget.workspaceId,
                     orderId: order,
                     currency: _currency,
                     proposed: [for (final l in _entered()) MatchBillLine.ofDraft(l)],
                     onTakeAccepted: _takeAccepted,
                   ),
+                  ),
                 ),
             ]),
-            _section(l10n.purchaseBillSectionAmount, [
-              // A bill in another currency, with its rate (when switched on);
-              // otherwise each amount names the space's currency.
-              PurchaseCurrencyFields(
-                // recorder-key-exempt: a data callback; the fields are keyed.
-                onChanged: (m) => setState(() => _money = m),
-              ),
-              if (_linesKept) Text(l10n.purchaseBillLinesKept, key: const ValueKey('purchase-lines-kept')),
-              for (final (i, line) in _lines.all.indexed)
-                PurchaseBillLineFields(
-                  key: ObjectKey(line),
-                  workspaceId: widget.workspaceId,
-                  line: line,
-                  index: i,
-                  currency: _currency,
-                  withVat: ref.watch(businessChargesVatProvider),
-                  rates: ref.watch(vatRatesProvider).value ?? const [], // empty-ok: without the rates none is named
-                  showProblems: _invalid,
-                  // recorder-key-exempt: a data callback; the fields are keyed.
-                  onChanged: _follow,
-                  onRemove: _lines.all.length < 2 ? null : () => setState(() => _gone.add(_lines.removeAt(i))),
-                ),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
-                  key: const ValueKey('purchase-add-line'),
-                  onPressed: () {
-                    setState(_lines.add);
-                    _lines.all.last.item.addListener(_itemChanged);
-                    unawaited(_follow());
-                  },
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.purchaseOrderAddLine),
-                ),
-              ),
-              PurchaseBillTotals(lines: _lines.all, currency: _currency, withVat: ref.watch(businessChargesVatProvider)),
-              PurchaseBillCategoryField(
-                workspaceId: widget.workspaceId,
-                supplierId: _supplierId,
-                // recorder-key-exempt: a data callback; the dropdown is keyed.
-                onChanged: (c) {
-                  _categoryId = c;
-                  unawaited(_follow());
-                },
-              ),
-            ]),
+            _amountSection(l10n),
             _section(l10n.invoicePageMorePayment, [
               KeyedSubtree(
                 key: ValueKey('purchase-due-proposed-$_dueProposed'),

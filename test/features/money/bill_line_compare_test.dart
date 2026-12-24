@@ -47,6 +47,12 @@ Future<void> _approve(PartialDelivery f, String id) =>
 MatchBillLine _line(double quantity, int net, {String? item = 'demo-item-beans', String unit = 'pcs', String text = 'Goods'}) =>
     MatchBillLine(serviceId: item, description: text, quantity: orderQuantityOf(quantity), unit: unit, netCents: net);
 
+/// What the lines a new bill against the order of [of] starts with come to.
+BillAmounts _startOf(OrderBills of) {
+  final lines = billLinesOf(of, useOf: (_) => (purpose: PurchasePurpose.stock, isService: false, deductiblePct: 100));
+  return (grossCents: lines.fold(0, (s, l) => s + l.grossCents), taxCents: lines.fold(0, (s, l) => s + (l.taxCents ?? 0)));
+}
+
 void main() {
   group('a bill that takes the lines of its order', () {
     BillLineUse use(PurchaseOrderLine _) => (purpose: PurchasePurpose.stock, isService: false, deductiblePct: 100);
@@ -88,7 +94,7 @@ void main() {
       final of = _threeLines(received: const [8, 2, 1.5], bills: [unnamed]);
       final lines = billLinesOf(of, useOf: use);
       expect(lines, hasLength(2), reason: 'the earlier bill took the first line whole');
-      expect(lines.fold(0, (s, l) => s + l.grossCents), billStartOf(of)!.grossCents);
+      expect(lines.fold(0, (s, l) => s + l.grossCents), _startOf(of).grossCents);
     });
   });
 
@@ -242,12 +248,12 @@ void main() {
   group('what a new bill starts at', () {
     test('nothing accepted: the order total, which the dialog takes', () async {
       final f = await _tenAtFive();
-      expect(billStartOf((await f.orders.fetchOrderBills('ws-1', (await theOrder(f)).id))!), isNull);
+      expect(_startOf((await f.orders.fetchOrderBills('ws-1', (await theOrder(f)).id))!), (grossCents: 5000, taxCents: 0));
     });
 
     test('the accepted goods, less what approved bills charged; nothing once all of it is billed', () async {
       final f = await _tenAtFive();
-      Future<BillAmounts?> start() async => billStartOf((await f.orders.fetchOrderBills('ws-1', (await theOrder(f)).id))!);
+      Future<BillAmounts> start() async => _startOf((await f.orders.fetchOrderBills('ws-1', (await theOrder(f)).id))!);
       await deliver(f, '6');
       expect(await start(), (grossCents: 3000, taxCents: 0));
       await _bill(f, 'waiting', 2, 1000);
@@ -264,7 +270,7 @@ void main() {
       await billOrder(f, 'plain', quantity: 1, netCents: 1200, state: PurchaseState.approved,
           line: (kind: PurchaseKind.bill, item: null, unit: ''));
       final of = (await f.orders.fetchOrderBills('ws-1', (await theOrder(f)).id))!;
-      expect(billStartOf(of), (grossCents: 1800, taxCents: 0));
+      expect(_startOf(of), (grossCents: 1800, taxCents: 0));
     });
   });
 

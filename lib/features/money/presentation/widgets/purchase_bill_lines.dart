@@ -175,15 +175,28 @@ class BillLineEntry {
   }
 }
 
-/// The lines of a bill, at least one.
-class BillLines {
+/// The lines of a bill, at least one. Tells its listeners when a line comes, goes or takes a preset.
+class BillLines extends ChangeNotifier {
   final List<BillLineEntry> all = [BillLineEntry()];
 
+  /// Whether typed lines stayed beside those of the order picked last.
+  bool kept = false;
+
+  /// Runs [what] on the lines and tells it.
+  void change(VoidCallback what) {
+    what();
+    notifyListeners();
+  }
+
   /// Adds an empty line.
-  void add() => all.add(BillLineEntry());
+  void add() => change(() => all.add(BillLineEntry()));
 
   /// Removes line [index] and answers it, for its owner to dispose of once the fields are gone.
-  BillLineEntry removeAt(int index) => all.removeAt(index);
+  BillLineEntry removeAt(int index) {
+    final gone = all.removeAt(index);
+    notifyListeners();
+    return gone;
+  }
 
   /// Puts [next] in place of the lines nobody touched and answers those; the touched ones stay in front. An empty line
   /// stands there where nothing else would.
@@ -192,7 +205,9 @@ class BillLines {
     all
       ..removeWhere(gone.contains)
       ..addAll(next);
-    if (all.isEmpty) add();
+    kept = next.isNotEmpty && all.length > next.length;
+    if (all.isEmpty) all.add(BillLineEntry());
+    notifyListeners();
     return gone;
   }
 
@@ -202,9 +217,11 @@ class BillLines {
       all.where((e) => l.serviceId != null && e.item.value.itemId == l.serviceId).firstOrNull ??
       all.first;
 
+  @override
   void dispose() {
     for (final l in all) {
       l.dispose();
     }
+    super.dispose();
   }
 }

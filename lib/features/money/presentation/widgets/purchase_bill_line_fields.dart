@@ -3,6 +3,7 @@
 // The lines of a supplier's bill on the page: a row each where there is room, a card each on a phone.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -18,8 +19,8 @@ import 'purchase_item_fields.dart';
 import 'purchase_labels.dart';
 import 'purchase_place_field.dart';
 
-/// The width from which the lines are a table.
-const double billTableWidth = 700;
+// content-fit: amount, rate and purpose beside each other hold their words from here; a window of 768 leaves the form more
+const double _tableMinWidth = 640;
 
 /// One line of the bill with all its fields.
 class PurchaseBillLineFields extends StatefulWidget {
@@ -190,6 +191,7 @@ class _PurchaseBillLineFieldsState extends State<PurchaseBillLineFields> {
           helper: l10n.expenseVatDeductibleHint,
           error: _refused(BillLineProblem.share) ? l10n.expenseInvalidDeductible : null,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
         ),
         const FormGap(),
       ],
@@ -215,6 +217,44 @@ class _PurchaseBillLineFieldsState extends State<PurchaseBillLineFields> {
     ];
   }
 
+  /// The amount and the rate, on a row of the table also the purpose, in the [width] of the line. Beside each other, but with
+  /// large text or before a rate is chosen below each other: their words would be cut.
+  Widget _amounts(double width, {required bool wide}) {
+    final fields = [_gross(), if (widget.withVat) _vat(), if (wide) _purpose()];
+    final beside = MediaQuery.textScalerOf(context).scale(1) < 1.5 && !(widget.withVat && _line.percent == null);
+    final room = width - (wide ? AppSpacing.xl * 2 + AppSpacing.sm : AppSpacing.md * 2 + AppSpacing.sm);
+    final share = (room - AppSpacing.sm * (fields.length - 1)) / fields.length;
+    // one parent in every arrangement: a field keeps its focus when the rate arrives
+    return Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.md,
+      children: [
+        for (final field in fields) SizedBox(width: beside ? share : double.infinity, child: field),
+        if (wide && widget.onRemove != null) _remove(),
+      ],
+    );
+  }
+
+  /// Opens and closes the rarely used fields.
+  Widget _moreButton({required bool open}) => Align(
+    alignment: AlignmentDirectional.centerStart,
+    child: TextButton.icon(
+      key: ValueKey(_key('purchase-line-more')),
+      onPressed: () => setState(() => _open = !_open),
+      icon: Icon(open ? Icons.expand_less : Icons.expand_more),
+      label: Text(context.l10n.purchaseBillMore),
+    ),
+  );
+
+  /// The number of a card and the way to remove it.
+  Widget _cardHead() => Row(
+    children: [
+      Expanded(child: Text(context.l10n.purchaseOrderLine('${widget.index + 1}'), style: Theme.of(context).textTheme.titleSmall)),
+      _remove(),
+    ],
+  );
+
+  /// Removes the line.
   Widget _remove() => IconButton(
     key: ValueKey('purchase-remove-line-${widget.index}'),
     tooltip: context.l10n.purchaseOrderRemoveLine,
@@ -225,45 +265,17 @@ class _PurchaseBillLineFieldsState extends State<PurchaseBillLineFields> {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final wide = box.maxWidth >= billTableWidth;
+      final wide = box.maxWidth >= _tableMinWidth;
       // a refused field is never hidden
-      final open = _open || _refused(BillLineProblem.tax) || _refused(BillLineProblem.share) || _refused(BillLineProblem.quantity);
-      // with large text, or before a rate is chosen, two fields beside each other on a phone would cut their words
-      final undecided = widget.withVat && _line.percent == null;
-      final pair = wide || (MediaQuery.textScalerOf(context).scale(1) < 1.5 && !undecided);
-      final amounts = [_gross(), if (widget.withVat) _vat(), if (wide) _purpose()];
-      final room = box.maxWidth - (wide ? AppSpacing.xl * 2 + AppSpacing.sm : AppSpacing.md * 2 + AppSpacing.sm);
-      final half = (room - AppSpacing.sm * (amounts.length - 1)) / amounts.length;
+      final open = _open || const [BillLineProblem.tax, BillLineProblem.share, BillLineProblem.quantity].any(_refused);
       final fields = Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (!wide && widget.onRemove != null)
-            Row(
-              children: [
-                Expanded(child: Text(context.l10n.purchaseOrderLine('${widget.index + 1}'), style: Theme.of(context).textTheme.titleSmall)),
-                _remove(),
-              ],
-            ),
-          // one parent in every arrangement: a field keeps its focus when the rate arrives
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.md,
-            children: [
-              for (final field in amounts) SizedBox(width: pair ? half : double.infinity, child: field),
-              if (wide && widget.onRemove != null) _remove(),
-            ],
-          ),
+          if (!wide && widget.onRemove != null) _cardHead(),
+          _amounts(box.maxWidth, wide: wide),
           if (widget.withVat) _sentence(),
           if (!wide) ...[const FormGap(), _purpose()],
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton.icon(
-              key: ValueKey(_key('purchase-line-more')),
-              onPressed: () => setState(() => _open = !_open),
-              icon: Icon(open ? Icons.expand_less : Icons.expand_more),
-              label: Text(context.l10n.purchaseBillMore),
-            ),
-          ),
+          _moreButton(open: open),
           if (open) ..._more(),
         ],
       );

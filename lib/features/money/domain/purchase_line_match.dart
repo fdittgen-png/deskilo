@@ -290,19 +290,6 @@ List<({PurchaseOrderLine line, ExactQuantity quantity, int netCents})>? _leftToC
   return out;
 }
 
-/// What a new bill against the order of [of] starts at: what its accepted goods leave to charge, each line with its VAT.
-/// Null while nothing was accepted: the bill then starts at the order's total.
-BillAmounts? billStartOf(OrderBills of, {UnitStep? unitStep}) {
-  final left = _leftToCharge(of, unitStep: unitStep);
-  if (left == null) return null;
-  var (gross, tax) = (0, 0);
-  for (final l in left) {
-    tax += l.line.vatOn(l.netCents);
-    gross += l.netCents + l.line.vatOn(l.netCents);
-  }
-  return (grossCents: gross, taxCents: tax);
-}
-
 /// What the lines of a bill say beside what the order says of them: what each was bought for, whether it is a bought
 /// service, and the percent of its VAT that may be deducted.
 typedef BillLineUse = ({PurchasePurpose purpose, bool isService, double deductiblePct});
