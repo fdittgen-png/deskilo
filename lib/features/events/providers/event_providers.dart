@@ -17,6 +17,7 @@ import '../domain/event_decision.dart';
 import '../domain/event_repository.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
+import 'decided_here_provider.dart';
 
 // #3587 — a decision on an event, for the screens that already read events
 // through these providers (the invoice page confirms a declared payment).
@@ -119,6 +120,8 @@ Future<List<ValidationPolicy>> validationPolicies(Ref ref) async {
 /// this one list. Same decider rule as the pending cards (#107, #130).
 @riverpod
 Future<List<WorkspaceEvent>> myPendingEvents(Ref ref) async {
+  ref.watch(decidedHereProvider);
+  final decided = ref.read(decidedHereProvider.notifier);
   final member = await ref.watch(myMemberProvider.future);
   if (member == null) return const [];
   final policies = await ref.watch(validationPoliciesProvider.future);
@@ -128,7 +131,11 @@ Future<List<WorkspaceEvent>> myPendingEvents(Ref ref) async {
   final alone = mayDecideAlone(member, all)
       ? (await ref.watch(decisionOverviewProvider.future)).alone
       : const <String>{};
-  return eventsAwaitingDecisionBy(member, all, policies: policies, decisions: decisions, alone: alone);
+  return [
+    for (final e in eventsAwaitingDecisionBy(member, all, policies: policies, decisions: decisions, alone: alone))
+      // decided here, and the lists do not show it yet
+      if (!decided.holds(e.id, all, decisions)) e,
+  ];
 }
 
 /// For whom each waiting request of the feed waits, and which ones only whoever asked can decide. The server is asked
