@@ -7,7 +7,7 @@
 --     session_exception_save refuses a date or a person put onto a time away.
 --   * The kind is answered by absence_kind_v1 and by the person's own export, and by nothing else. Rolled back.
 begin;
-select plan(84);
+select plan(91);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00051100' || lpad(n::text, 4, '0'))::uuid;
@@ -229,6 +229,21 @@ select is(pg_temp.got('early', 'state'), 'ERR DKO19 not_begun', 'nobody returns 
 -- ── longer than approved ────────────────────────────────────────────────────────────────────────────────────────────
 select pg_temp.extend('more', 2, 925, 'half', pg_temp.d('monday') + 1);
 select ok(pg_temp.got('more', 'state') = 'approved' and pg_temp.open(pg_temp.d('monday') + 1, '10:00', '11:00'), 'more days are asked for, not taken');
+-- a class on the day only asked for; while it waits, a member may plan the timetable without managing the members
+do $$ begin
+  insert into public.sessions (id, workspace_id, service_id, practitioner_id, starts_at, ends_at, capacity, origin, state)
+  values (pg_temp.u(706), pg_temp.u(101), pg_temp.u(301), pg_temp.u(501), pg_temp.at(pg_temp.d('monday') + 1, '10:00'),
+          pg_temp.at(pg_temp.d('monday') + 1, '11:00'), 12, 'single', 'scheduled');
+  update public.workspaces set role_permissions = '{"member": ["makeReservations", "viewRoster", "manageServices"]}' where id = pg_temp.u(101);
+end $$;
+select is(pg_temp.each(pg_temp.touched(3, 'half'), 'session_id'), pg_temp.u(701)::text, 'a planner sees the classes of the approved time, not of days only asked for');
+select is((pg_temp.touched(3, 'half')::jsonb ->> 'ends_at')::timestamptz, (select a.ends_at from public.member_absences a where a.id = pg_temp.got('half', 'absence_id')::uuid), 'and the approved end');
+select ok(pg_temp.each(pg_temp.touched(2, 'half'), 'session_id') like '%' || pg_temp.u(706)
+          and (pg_temp.touched(2, 'half')::jsonb ->> 'ends_at')::timestamptz > (pg_temp.touched(3, 'half')::jsonb ->> 'ends_at')::timestamptz, 'she sees both, as whoever decides does');
+do $$ begin
+  update public.workspaces set role_permissions = '{"member": ["makeReservations", "viewRoster"]}' where id = pg_temp.u(101);
+  delete from public.sessions where id = pg_temp.u(706);
+end $$;
 select is(pg_temp.decide(5, 'more', true), '', 'Paul approves them');
 select ok(not pg_temp.open(pg_temp.d('monday') + 1, '10:00', '11:00'), 'then they are hers');
 select pg_temp.act('stay', 2, 926, 'withdraw', 'half');
@@ -307,6 +322,8 @@ select ok(pg_temp.reads(1, '{"client_id": "assistant"}') !~* '"(sick|leave)"' an
 select is(pg_temp.run_as(3, format('select jsonb_array_length(public.absences_v1(%L, current_setting(''t.today'')::date, current_setting(''t.today'')::date + 40))::text', pg_temp.u(101))), '0', 'a colleague reads no absence of hers');
 select ok(pg_temp.run_as(2, format('select public.export_my_data(%L)::text', pg_temp.u(101))) ~ '"sick"', 'her own export carries it');
 
+select pg_temp.ask('gone', 2, 990, 'leave', pg_temp.d('monday') + 28, pg_temp.d('monday') + 29);
+
 -- ── turned off ──────────────────────────────────────────────────────────────────────────────────────────────────────
 do $$ begin
   update public.workspaces set feature_flags = feature_flags || '{"sessions": false}' where id = pg_temp.u(101);
@@ -316,6 +333,15 @@ do $$ begin
   update public.workspaces set feature_flags = feature_flags || '{"sessions": true, "memberAbsences": false}' where id = pg_temp.u(101);
 end $$;
 select ok(pg_temp.open(pg_temp.d('monday'), '10:00', '11:00'), 'without the feature nobody is away');
+
+-- ── a membership erased, also where the feature is off ──────────────────────────────────────────────────────────────
+select is(pg_temp.run_as(2, format('select x ->> ''count'' from jsonb_array_elements(public.preview_my_erasure(%L) -> ''removed'') x where x ->> ''store'' = ''absences''', pg_temp.u(101))),
+          (select count(*)::text from public.member_absences a where a.member_id = pg_temp.u(202)), 'the preview counts her absences among what goes');
+select is(pg_temp.state('gone') || pg_temp.run_as(2, format('select public.erase_my_membership(%L)::text', pg_temp.u(101))), 'requested', 'she erases her membership while a request waits');
+select is((select e.status from public.events e where e.id = pg_temp.got('gone', 'event_id')::uuid) || (select count(*) from public.member_absences a where a.member_id = pg_temp.u(202))
+          || (select count(*) from public.command_request r where r.command like 'absence%' and r.outcome ->> 'member_id' = pg_temp.u(202)::text), 'withdrawn00',
+          'the request is withdrawn, and no absence and no answer about one is left');
+select is(pg_temp.state('rosa'), 'in_force', 'the absence of somebody else stays');
 
 select * from finish();
 rollback;

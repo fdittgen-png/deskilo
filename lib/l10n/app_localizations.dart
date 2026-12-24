@@ -24816,6 +24816,12 @@ abstract class AppLocalizations {
   /// **'What erasing does here'**
   String get erasurePreviewTitle;
 
+  /// an erasure preview: the absences of the person, which go
+  ///
+  /// In en, this message translates to:
+  /// **'Your absences and requests for time away'**
+  String get erasureStoreAbsences;
+
   /// #1915 rights requests: erasureStoreAccounts
   ///
   /// In en, this message translates to:

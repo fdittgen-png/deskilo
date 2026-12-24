@@ -72,5 +72,9 @@
   "refusalAbsenceNotSaved": "The absence was not saved.",
   "@refusalAbsenceNotSaved": {
     "description": "an absence refused for a reason this build does not know"
+  },
+  "erasureStoreAbsences": "Your absences and requests for time away",
+  "@erasureStoreAbsences": {
+    "description": "an erasure preview: the absences of the person, which go"
   }
 }

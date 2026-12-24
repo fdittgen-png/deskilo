@@ -661,14 +661,18 @@ declare
   v_me uuid := public.absence_caller(p_workspace_id);
   v_people boolean := public.has_permission(p_workspace_id, 'viewRoster') or public.has_permission(p_workspace_id, 'manageServices');
   v_ends timestamptz;
+  v_reader text;
   a public.member_absences;
 begin
   select * into a from public.member_absences x where x.workspace_id = p_workspace_id and x.id = p_absence_id;
-  if a.id is null or public.absence_reader(a, v_me) is null then
+  v_reader := public.absence_reader(a, v_me);
+  if a.id is null or v_reader is null then
     perform public.refuse('DKO19', '{"reason": "unknown"}'::jsonb, 'no such absence');
   end if;
-  v_ends := coalesce((select (e.payload ->> 'ends_at')::timestamptz from public.events e
-                       where e.id = a.event_id and e.status = 'pending'), a.ends_at);
+  -- more days that are only asked for belong to the whole absence; the interval is the approved one
+  v_ends := coalesce(case when v_reader = 'whole' then
+                       (select (e.payload ->> 'ends_at')::timestamptz from public.events e
+                         where e.id = a.event_id and e.status = 'pending') end, a.ends_at);
   return jsonb_build_object('absence_id', a.id, 'starts_at', a.starts_at, 'ends_at', v_ends, 'sessions', (
     select coalesce(jsonb_agg(jsonb_build_object('session_id', s.id,
              'what', case when s.origin = 'appointment' then 'appointment' when s.course_series_id is not null then 'course' else 'class' end,
@@ -827,6 +831,134 @@ begin
 end;
 $function$;
 revoke execute on function public.session_exception_save(uuid, uuid, integer, date, jsonb, text) from public, anon;
+
+-- ── a membership erased ─────────────────────────────────────────────────────────────────────────────────────────────
+
+-- The absences of a person whose membership is erased: the open request is withdrawn, the rows and the answers kept for a
+-- retry go. Nothing about them has to be kept.
+create function public.member_absences_erase(p_workspace_id uuid, p_member uuid)
+returns void language plpgsql security definer set search_path = public as $fn$
+begin
+  perform public.absence_unask(a.id, p_member)
+     from public.member_absences a where a.workspace_id = p_workspace_id and a.member_id = p_member;
+  delete from public.member_absences where workspace_id = p_workspace_id and member_id = p_member;
+  delete from public.command_request
+   where workspace_id = p_workspace_id and outcome ->> 'member_id' = p_member::text
+     and command in ('absence_request', 'absence_withdraw', 'absence_report', 'absence_extend', 'absence_return');
+end;
+$fn$;
+revoke execute on function public.member_absences_erase(uuid, uuid) from public, anon, authenticated;
+
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if p_def is null or (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then return null; end if;
+  return replace(p_def, p_old, p_new);
+end;
+$f$;
+revoke execute on function pg_temp.anchor_replace(text, text, text) from public, anon;
+
+-- erase_my_membership: the absences go with the addresses
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(
+    pg_get_functiondef('public.erase_my_membership(uuid)'::regprocedure),
+    $o$  perform public.customer_addresses_erase(p_workspace_id, v_me.id);$o$,
+    $n$  perform public.customer_addresses_erase(p_workspace_id, v_me.id);
+  perform public.member_absences_erase(p_workspace_id, v_me.id);$n$);
+  if v_def is null then
+    raise exception '1341: erase_my_membership anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- What the person reads before: the absences are counted among what goes.
+-- restates 0327: 2 of 81 lines change
+create or replace function public.preview_my_erasure(p_workspace_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_me public.members;
+  v_country text;
+  v_last boolean;
+begin
+  v_me := public.my_active_member(p_workspace_id);
+  select w.country_code into v_country from public.workspaces w where w.id = p_workspace_id;
+  v_last := not exists (select 1 from public.members
+                         where user_id = v_me.user_id and status = 'active'
+                           and id <> v_me.id);
+  return jsonb_build_object(
+    'removed', jsonb_build_array(
+      jsonb_build_object('store', 'messages_sent', 'count',
+        (select count(*) from public.member_notes where from_member_id = v_me.id)),
+      jsonb_build_object('store', 'custom_answers', 'count',
+        (select count(*) from public.workspace_field_values v
+          where v.member_id = v_me.id and v.held_until is null
+            and not exists (select 1 from public.workspace_field_retention_holds h
+                             where h.definition_id = v.definition_id))),
+      jsonb_build_object('store', 'absences', 'count',
+        (select count(*) from public.member_absences where member_id = v_me.id)),
+      jsonb_build_object('store', 'profile', 'count', case when v_last then 1 else 0 end,
+        'note', case when v_last then 'name, contact and identity details, address, birthday, photo, WhatsApp, status and VAT id are cleared'
+                     else 'kept while you are a member of another space' end)),
+    'restricted', jsonb_build_array(
+      jsonb_build_object('store', 'open_reservations', 'count',
+        (select count(*) from public.reservations
+          where member_id = v_me.id and status in ('reserved', 'checked_in')),
+        'note', 'cancelled')),
+    'retained', jsonb_build_array(
+      jsonb_build_object('store', 'invoices', 'count',
+        (select count(*) from public.invoices where member_id = v_me.id),
+        'basis', 'accounting evidence the space must keep; issued documents are not rewritten',
+        'period', coalesce((public.retention_rule_for(p_workspace_id, 'invoice') ->> 'years') || ' years'
+                           || case when public.retention_rule_for(p_workspace_id, 'invoice') ->> 'from' = 'fiscal_year_end'
+                                   then ' from the end of the fiscal year' else ' from the document date' end
+                           || ' (' || (case when public.retention_rule_for(p_workspace_id, 'invoice') ->> 'country' = '*' then 'default rule'
+                                            else public.retention_rule_for(p_workspace_id, 'invoice') ->> 'country' end) || ')',
+                           'the statutory accounting period of ' || coalesce(v_country, 'the workspace''s country')),
+        'until', public.retention_member_records(p_workspace_id, v_me.id, 'invoices') ->> 'retain_until',
+        'retention', public.retention_member_records(p_workspace_id, v_me.id, 'invoices')),
+      jsonb_build_object('store', 'ledger_entries', 'count',
+        (select count(*) from public.ledger_entries where member_id = v_me.id),
+        'basis', 'the space''s accounts',
+        'period', coalesce((public.retention_rule_for(p_workspace_id, 'books') ->> 'years') || ' years'
+                           || case when public.retention_rule_for(p_workspace_id, 'books') ->> 'from' = 'fiscal_year_end'
+                                   then ' from the end of the fiscal year' else ' from the document date' end
+                           || ' (' || (case when public.retention_rule_for(p_workspace_id, 'books') ->> 'country' = '*' then 'default rule'
+                                            else public.retention_rule_for(p_workspace_id, 'books') ->> 'country' end) || ')',
+                           'the statutory accounting period of ' || coalesce(v_country, 'the workspace''s country')),
+        'until', public.retention_member_records(p_workspace_id, v_me.id, 'ledger_entries') ->> 'retain_until',
+        'retention', public.retention_member_records(p_workspace_id, v_me.id, 'ledger_entries')),
+      jsonb_build_object('store', 'past_reservations', 'count',
+        (select count(*) from public.reservations
+          where member_id = v_me.id and status not in ('reserved', 'checked_in')),
+        'basis', 'the space''s occupancy record',
+        'period', 'the workspace''s booking-history limit'),
+      jsonb_build_object('store', 'membership_row', 'count', 1,
+        'basis', 'links the retained records above; pseudonymous (a UUID), not anonymous',
+        'period', 'the life of the space'),
+      jsonb_build_object('store', 'custom_answers_under_hold', 'count',
+        (select count(*) from public.workspace_field_values v
+          join public.workspace_field_retention_holds h on h.definition_id = v.definition_id
+          where v.member_id = v_me.id),
+        'basis', 'a retention hold the owner documented for that question',
+        'period', 'the hold''s own period, then deleted')),
+    'pending_external', jsonb_build_array(
+      jsonb_build_object('store', 'other_installations',
+        'note', 'another DesKilo installation is a separate controller; ask it directly'),
+      jsonb_build_object('store', 'device_caches',
+        'note', 'cleared when you sign out of each device'),
+      jsonb_build_object('store', 'operator_backups',
+        'note', 'expire on the operator''s backup rotation'))
+  );
+end $function$;
+revoke execute on function public.preview_my_erasure(uuid) from public, anon;
 
 -- ── the feature ─────────────────────────────────────────────────────────────────────────────────────────────────────
 

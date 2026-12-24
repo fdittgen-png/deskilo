@@ -13360,6 +13360,7 @@ const Set<String> uiLabelKeys = {
   'erasurePreviewOutside',
   'erasurePreviewRemoved',
   'erasurePreviewTitle',
+  'erasureStoreAbsences',
   'erasureStoreAccounts',
   'erasureStoreAnswers',
   'erasureStoreBackups',

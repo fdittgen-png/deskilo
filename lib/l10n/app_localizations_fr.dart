@@ -16310,6 +16310,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get erasurePreviewTitle => 'Ce que l\'effacement fait ici';
 
   @override
+  String get erasureStoreAbsences => 'Vos absences et demandes d’absence';
+
+  @override
   String get erasureStoreAccounts =>
       'Factures et grand livre — pièces comptables, conservées pendant la durée légale ; les documents émis ne sont pas réécrits';
 

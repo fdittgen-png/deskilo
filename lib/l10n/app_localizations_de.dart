@@ -16289,6 +16289,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get erasurePreviewTitle => 'Was die Löschung hier bewirkt';
 
   @override
+  String get erasureStoreAbsences =>
+      'Ihre Abwesenheiten und Anträge auf freie Zeit';
+
+  @override
   String get erasureStoreAccounts =>
       'Rechnungen und Buchungen — Buchhaltungsbelege, für die gesetzliche Frist aufbewahrt; ausgestellte Dokumente werden nicht geändert';
 

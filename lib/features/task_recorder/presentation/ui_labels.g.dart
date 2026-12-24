@@ -3140,6 +3140,7 @@ Map<String, _Getter> _part5() => {
   'engagementRefusedDenied': (l) => l.engagementRefusedDenied,
   'entitlementPackageFull': (l) => l.entitlementPackageFull,
   'environmentProdConfirmTitle': (l) => l.environmentProdConfirmTitle,
+  'erasureStoreAbsences': (l) => l.erasureStoreAbsences,
   'erasureStoreHeldAnswers': (l) => l.erasureStoreHeldAnswers,
   'erasureStorePastBookings': (l) => l.erasureStorePastBookings,
   'eventSessionBooked': (l) => l.eventSessionBooked,

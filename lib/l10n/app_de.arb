@@ -9243,6 +9243,7 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureStoreAbsences": "Ihre Abwesenheiten und Anträge auf freie Zeit",
   "erasureStoreAccounts": "Rechnungen und Buchungen — Buchhaltungsbelege, für die gesetzliche Frist aufbewahrt; ausgestellte Dokumente werden nicht geändert",
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"

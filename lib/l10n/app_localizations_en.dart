@@ -16118,6 +16118,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get erasurePreviewTitle => 'What erasing does here';
 
   @override
+  String get erasureStoreAbsences => 'Your absences and requests for time away';
+
+  @override
   String get erasureStoreAccounts =>
       'Invoices and ledger — accounting evidence, kept for the statutory period; issued documents are not rewritten';
 

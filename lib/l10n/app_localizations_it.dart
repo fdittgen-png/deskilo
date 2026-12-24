@@ -16257,6 +16257,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get erasurePreviewTitle => 'Cosa fa qui la cancellazione';
 
   @override
+  String get erasureStoreAbsences => 'Le sue assenze e richieste di assenza';
+
+  @override
   String get erasureStoreAccounts =>
       'Fatture e registro — prova contabile, conservata per il periodo di legge; i documenti emessi non vengono riscritti';
 

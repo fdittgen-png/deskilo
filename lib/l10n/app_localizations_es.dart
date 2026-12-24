@@ -16231,6 +16231,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get erasurePreviewTitle => 'Qué hace la supresión aquí';
 
   @override
+  String get erasureStoreAbsences => 'Sus ausencias y solicitudes de ausencia';
+
+  @override
   String get erasureStoreAccounts =>
       'Facturas y libro — prueba contable, conservada durante el plazo legal; los documentos emitidos no se reescriben';
 

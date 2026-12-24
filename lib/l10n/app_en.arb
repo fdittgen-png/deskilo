@@ -21431,6 +21431,10 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureStoreAbsences": "Your absences and requests for time away",
+  "@erasureStoreAbsences": {
+    "description": "an erasure preview: the absences of the person, which go"
+  },
   "erasureStoreAccounts": "Invoices and ledger — accounting evidence, kept for the statutory period; issued documents are not rewritten",
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"

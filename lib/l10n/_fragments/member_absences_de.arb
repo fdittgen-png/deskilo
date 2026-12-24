@@ -16,5 +16,6 @@
   "refusalAbsenceEarlier": "Wählen Sie einen späteren Tag.",
   "refusalAbsenceSettled": "Diese Abwesenheit lässt sich so nicht mehr ändern.",
   "refusalAbsenceShape": "Wählen Sie einen Grund und die Tage, vom ersten bis zum letzten.",
-  "refusalAbsenceNotSaved": "Die Abwesenheit wurde nicht gespeichert."
+  "refusalAbsenceNotSaved": "Die Abwesenheit wurde nicht gespeichert.",
+  "erasureStoreAbsences": "Ihre Abwesenheiten und Anträge auf freie Zeit"
 }

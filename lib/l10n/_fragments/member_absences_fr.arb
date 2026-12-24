@@ -16,5 +16,6 @@
   "refusalAbsenceEarlier": "Choisissez un jour plus tard.",
   "refusalAbsenceSettled": "Cette absence ne peut plus être modifiée ainsi.",
   "refusalAbsenceShape": "Choisissez un motif et les jours, du premier au dernier.",
-  "refusalAbsenceNotSaved": "L’absence n’a pas été enregistrée."
+  "refusalAbsenceNotSaved": "L’absence n’a pas été enregistrée.",
+  "erasureStoreAbsences": "Vos absences et demandes d’absence"
 }

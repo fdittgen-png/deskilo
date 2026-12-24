@@ -2,3 +2,6 @@
 # answers, compared line by line, and four lines more after the exception of the date is written. A date moved to, or a person
 # put onto, a time they are away is refused. pgTAP 978 runs the earlier rules, 980 the new one.
 session_exception_save@1341
+# Restates preview_my_erasure from the live definition, with the retention rules of 0480, 0481 and 0604 and the birthday of
+# 0668, compared line by line: two lines more, the absences counted among what goes. pgTAP 350 and 980 run it.
+preview_my_erasure@1341

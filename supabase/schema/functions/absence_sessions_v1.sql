@@ -10,14 +10,18 @@ declare
   v_me uuid := public.absence_caller(p_workspace_id);
   v_people boolean := public.has_permission(p_workspace_id, 'viewRoster') or public.has_permission(p_workspace_id, 'manageServices');
   v_ends timestamptz;
+  v_reader text;
   a public.member_absences;
 begin
   select * into a from public.member_absences x where x.workspace_id = p_workspace_id and x.id = p_absence_id;
-  if a.id is null or public.absence_reader(a, v_me) is null then
+  v_reader := public.absence_reader(a, v_me);
+  if a.id is null or v_reader is null then
     perform public.refuse('DKO19', '{"reason": "unknown"}'::jsonb, 'no such absence');
   end if;
-  v_ends := coalesce((select (e.payload ->> 'ends_at')::timestamptz from public.events e
-                       where e.id = a.event_id and e.status = 'pending'), a.ends_at);
+  -- more days that are only asked for belong to the whole absence; the interval is the approved one
+  v_ends := coalesce(case when v_reader = 'whole' then
+                       (select (e.payload ->> 'ends_at')::timestamptz from public.events e
+                         where e.id = a.event_id and e.status = 'pending') end, a.ends_at);
   return jsonb_build_object('absence_id', a.id, 'starts_at', a.starts_at, 'ends_at', v_ends, 'sessions', (
     select coalesce(jsonb_agg(jsonb_build_object('session_id', s.id,
              'what', case when s.origin = 'appointment' then 'appointment' when s.course_series_id is not null then 'course' else 'class' end,

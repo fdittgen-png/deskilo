@@ -9243,6 +9243,7 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureStoreAbsences": "Sus ausencias y solicitudes de ausencia",
   "erasureStoreAccounts": "Facturas y libro — prueba contable, conservada durante el plazo legal; los documentos emitidos no se reescriben",
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
