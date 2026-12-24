@@ -88,6 +88,9 @@ class _Pages implements PageCatalogue {
   @override
   String? pageOfAction(String? id) =>
       pageOfSurface(_workshop.action(id)?.surface);
+
+  @override
+  String? entryOf(String page) => page == '/order/:id' ? '/store' : page;
 }
 
 const _pages = _Pages();
@@ -236,6 +239,46 @@ void main() {
       expect(refused.accepted, isFalse);
       expect(refused.issues.single.path, path);
     }
+  });
+
+  test('the control of a step: its action\'s, its target\'s, its anchor', () {
+    final registry = ActionRegistry(
+      contractVersion: 1,
+      surfaces: const [RecorderSurface('shop.any')],
+      actions: [
+        const ActionSpec(
+          'fixed',
+          surface: 'shop.any',
+          kind: ActionKind.select,
+          control: 'lever',
+        ),
+        ActionSpec(
+          'chosen',
+          surface: 'shop.any',
+          kind: ActionKind.select,
+          controlOf: (target) => target == 'saw' ? 'saw-button' : null,
+        ),
+      ],
+      outcomes: const [],
+      prerequisites: const [],
+      safeFields: const {},
+      acceptsPage: _isPage,
+    );
+    String? control(String? action, {String? target}) => guideStepControl(
+      GuideStep(
+        id: 'g1',
+        kind: GuideStepKind.perform,
+        action: action,
+        target: target,
+        anchor: 'anchor',
+      ),
+      registry: registry,
+    );
+    expect(control('fixed', target: 'saw'), 'lever');
+    expect(control('chosen', target: 'saw'), 'saw-button');
+    expect(control('chosen', target: 'drill'), 'anchor');
+    expect(control('chosen'), 'anchor');
+    expect(control(null), 'anchor');
   });
 
   group('pages and edits', () {

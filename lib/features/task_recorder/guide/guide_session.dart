@@ -17,8 +17,11 @@
 // follow the guide is asked at the start and on resuming, not at each step:
 // the server decides about every command itself.
 
+import 'package:deskilo_task_guide_ui/guide_commands.dart';
+import 'package:deskilo_task_guide_ui/guide_session_state.dart';
 import 'package:deskilo_task_recording/deskilo_task_recording.dart'
     show ReplayRequest, ReplayVerdict;
+import 'package:deskilo_task_recording/guide_run.dart' as core show GuideRun;
 import 'package:deskilo_task_recording/task_guide.dart';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter_riverpod/flutter_riverpod.dart'
@@ -29,62 +32,20 @@ import '../../../app/route_classes.dart' show isPersonalLayer;
 import '../../../core/help/help_arbiter.dart';
 import '../../../core/observe/task_observer.dart';
 import '../application/app_recorder.dart' show RecorderScope;
+import '../domain/action_registry.dart' show RecorderActions;
 import '../providers/recorder_providers.dart';
 import 'app_guides.dart';
 import 'guide_replay.dart';
 
+export 'package:deskilo_task_guide_ui/guide_session_state.dart';
+
 part 'guide_session.g.dart';
-
-/// Why a run is paused.
-enum GuidePauseReason {
-  /// The account or installation changed under the guide.
-  scopeChanged,
-
-  /// The person went to another business than the one the guide belongs to.
-  businessChanged,
-
-  /// The workspace turned the task recorder off.
-  featureOff,
-}
-
-class GuideSessionState {
-  const GuideSessionState({
-    this.run,
-    this.pauseReason,
-    this.revision = 0,
-    this.business,
-    this.elsewhere,
-  });
-
-  final GuideRun? run;
-  final GuidePauseReason? pauseReason;
-
-  /// The name of the business the run belongs to; null until its first step
-  /// on a business page.
-  final String? business;
-
-  /// While paused for it: the name of the other business the person is in.
-  /// Null once they are back in [business], where the guide can go on.
-  final String? elsewhere;
-
-  /// Whether going on is worth offering while the run is paused.
-  bool get canResume =>
-      pauseReason != GuidePauseReason.businessChanged || elsewhere == null;
-
-  /// Bumps on every change of what a person sees: the run itself is mutable.
-  final int revision;
-
-  bool get active =>
-      run != null &&
-      (run!.state == GuideRunState.running ||
-          run!.state == GuideRunState.paused);
-
-  TaskGuide? get guide => run?.guide;
-}
 
 /// Holds the running guide and feeds it what the person really does.
 @Riverpod(keepAlive: true)
-class GuideSession extends _$GuideSession with TaskListener {
+class GuideSession extends _$GuideSession
+    with TaskListener
+    implements GuideCommands {
   RecorderScope? _startScope;
   late DeskiloReplayAuthorizer _authorizer;
 
@@ -255,7 +216,7 @@ class GuideSession extends _$GuideSession with TaskListener {
 
   /// After the person did a step: the first one on a business page decides
   /// which business the run belongs to.
-  void _bindBusiness(GuideRun run) {
+  void _bindBusiness(core.GuideRun run) {
     final page = run.lastTouched?.destination;
     if (_bound || page == null || isPersonalLayer(Uri.parse(page).path)) return;
     _bound = true;
@@ -265,16 +226,23 @@ class GuideSession extends _$GuideSession with TaskListener {
   // ── what the person chose ─────────────────────────────────────────────
 
   /// The person read or did the current step, which nobody can observe.
+  @override
   void acknowledge() => _change((run) => run.acknowledge());
 
   /// The person goes on without the current step.
+  @override
   void skip() => _change((run) => run.skip());
 
+  /// The person goes to the step before; nothing they did is undone.
+  @override
   void back() => _change((run) => run.back());
 
+  /// The person goes to the step [id].
+  @override
   void visit(String id) => _change((run) => run.visit(id));
 
   /// Resumes only where it paused: the same scope, the feature on.
+  @override
   bool resume() {
     final run = state.run;
     if (run == null || run.state != GuideRunState.paused) return false;
@@ -290,6 +258,8 @@ class GuideSession extends _$GuideSession with TaskListener {
     return true;
   }
 
+  /// The person ends the guide before its last step.
+  @override
   void stop() {
     final run = state.run;
     if (run == null) return;
@@ -299,6 +269,7 @@ class GuideSession extends _$GuideSession with TaskListener {
   }
 
   /// Closes a finished or stopped guide.
+  @override
   void close() {
     _release();
     if (state.run == null) return;
@@ -307,6 +278,20 @@ class GuideSession extends _$GuideSession with TaskListener {
     _tellArbiter();
   }
 
+  /// [page] is open because the person asked for the page of [step]: a step
+  /// that waits for just that has happened, on the page it names only.
+  @override
+  void opened(GuideStep step, {required String page}) {
+    final path = Uri.parse(page).path;
+    if (step.action == RecorderActions.uiOpenScreen && path == step.target) {
+      action(RecorderActions.uiOpenScreen, target: step.target);
+    } else if (step.action == RecorderActions.openReserve &&
+        path == '/reserve') {
+      action(RecorderActions.openReserve);
+    }
+  }
+
+  /// Pauses a guide that runs, for [reason].
   void _pause(GuidePauseReason reason) {
     final run = state.run;
     if (run == null || run.state != GuideRunState.running) return;
@@ -314,7 +299,8 @@ class GuideSession extends _$GuideSession with TaskListener {
     _set(run, pauseReason: reason);
   }
 
-  void _change(void Function(GuideRun run) apply) {
+  /// Does [apply] to the run and tells what came of it.
+  void _change(void Function(core.GuideRun run) apply) {
     final run = state.run;
     if (run == null) return;
     apply(run);
@@ -327,7 +313,7 @@ class GuideSession extends _$GuideSession with TaskListener {
   /// of what a person does is no part of the guide: that makes no new state,
   /// so nothing is built for it.
   void _set(
-    GuideRun run, {
+    core.GuideRun run, {
     required GuidePauseReason? pauseReason,
     String? elsewhere,
   }) {
@@ -352,7 +338,7 @@ class GuideSession extends _$GuideSession with TaskListener {
   }
 
   /// All that is shown of [run], to compare it with what it was before.
-  List<Object?> _standOf(GuideRun run) => [
+  List<Object?> _standOf(core.GuideRun run) => [
     run,
     run.state,
     run.current?.id,
