@@ -7152,7 +7152,7 @@ routine public.session_subscription_change_v1(p_workspace_id uuid, p_request_id 
 routine public.session_subscription_open_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_start date, p_policy text, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bd3b7f36cc56
 routine public.session_subscriptions_bill_due(p_workspace_id uuid) -> integer | function | definer | volatile | exec:authenticated,service_role | body:06221f711da2
 routine public.session_substitute_request_v1(p_workspace_id uuid, p_session_id uuid, p_request_id uuid, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d7538b013590
-routine public.session_teacher_moved(p_from_booking_id uuid, p_to_session_id uuid) -> void | function | definer | volatile | exec:service_role | body:6447b59b837a
+routine public.session_teacher_moved(p_from_booking_id uuid, p_to_session_id uuid) -> void | function | definer | volatile | exec:service_role | body:99a91eda9d3c
 routine public.session_teacher_placed() -> trigger | function | definer | volatile | exec:service_role | body:356ea4f95567
 routine public.session_teachers_v1(p_workspace_id uuid) -> TABLE(practitioner_id uuid, name text, agreed boolean) | function | definer | stable | exec:authenticated,service_role | body:c1f548ea4fa7
 routine public.session_timetable_guard(p_workspace_id uuid) -> void | function | invoker | stable | exec:service_role | body:2b08b98bb991

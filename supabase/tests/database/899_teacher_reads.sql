@@ -4,7 +4,7 @@
 -- server's functions alone read it. An appointment has one leader (978: appointment_one_leader), so there is no co-teacher here.
 -- Rolled back.
 begin;
-select plan(64);
+select plan(66);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00546620' || lpad(n::text, 4, '0'))::uuid;
@@ -111,10 +111,10 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 
 -- 1 the owner; 2 Rita and 9 Nils, managers who may read records and administer none; 3 Sam, a manager at the desk;
 -- 8 Ana, a teacher; 4 Clara, 5 Bea, 6 Dan, 7 Eva, 10 Fay, 11 Gil, 12 Hal, 13 Ivy, 14 Jon, 15 Kim, 16 Leo, 17 Max, 18 Noa,
--- 19 Ola and 20 Pam, customers
+-- 19 Ola, 20 Pam and 21 Quin, customers
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'reads5466-' || n || '@example.test',
-       '', now(), now(), now() from generate_series(1, 20) n;
+       '', now(), now(), now() from generate_series(1, 21) n;
 insert into public.profiles (id, display_name) values (pg_temp.u(9), 'Nils')
 on conflict (id) do update set display_name = excluded.display_name;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
@@ -123,7 +123,7 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
    '{"member": ["makeReservations", "readClientRecords"], "admin": ["manageServices", "readClientRecords"]}');
 update public.workspaces set vat_regime_confirmed_at = now() where id = pg_temp.u(101);
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
-select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n in (2, 3, 9), 'active', '2026-01-01' from generate_series(1, 20) n;
+select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n in (2, 3, 9), 'active', '2026-01-01' from generate_series(1, 21) n;
 insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery,
                              session_step_minutes) values
   (pg_temp.u(301), pg_temp.u(101), 'Consultation', 0, 60, 'appointment', 1, 'online', 60);
@@ -195,8 +195,9 @@ select is(pg_temp.way(2, 11), 'appointment_upcoming', 'Rita led it when it was b
 select is(pg_temp.placed(11), 'Rita by 11', 'and stands there by his booking');
 
 select is(concat_ws(' ', pg_temp.book(13, 501, 33), pg_temp.book(14, 501, 34), pg_temp.book(15, 501, 35), pg_temp.book(16, 502, 36),
-                    pg_temp.book(17, 501, 38), pg_temp.book(18, 501, 40), pg_temp.book(19, 501, 42), pg_temp.book(20, 501, 43)),
-          'booked booked booked booked booked booked booked booked', 'eight more customers book themselves, Leo with Rita, the others with Ana');
+                    pg_temp.book(17, 501, 38), pg_temp.book(18, 501, 40), pg_temp.book(19, 501, 42), pg_temp.book(20, 501, 43),
+                    pg_temp.book(21, 501, 36, null, 970)),
+          'booked booked booked booked booked booked booked booked booked', 'nine more customers book themselves, Leo with Rita, the others with Ana');
 select is(pg_temp.move(2, 951, 13, 502, 33), 'Rita', 'Rita moves Ivy''s appointment with Ana to herself');
 do $$ begin perform pg_temp.attends(13); end $$;
 select is(pg_temp.way(2, 13), null, 'Ivy comes and checks in herself: Rita taught her and was not booked, she does not read');
@@ -217,6 +218,12 @@ select is(coalesce(pg_temp.way(2, 17), 'null') || ' ' || pg_temp.placed(17), 'nu
 select is(pg_temp.move(2, 957, 18, 502, 40) || ' ' || pg_temp.move(2, 958, 18, 502, 41), 'Rita Rita', 'Rita moves Noa''s to herself, and once more');
 do $$ begin perform pg_temp.attends(18); end $$;
 select is(coalesce(pg_temp.way(2, 18), 'null') || ' ' || pg_temp.placed(18), 'null Rita by 2, taken over', 'the second move changes nothing in it');
+
+select is(pg_temp.hand(3, 962, 21, pg_temp.u(502)) || ' ' || pg_temp.move(2, 963, 21, 502, 38), 'Rita Rita',
+          'Sam puts Rita on Quin''s appointment, then she moves it');
+do $$ begin perform pg_temp.attends(21); end $$;
+select is(coalesce(pg_temp.way(2, 21), 'null') || ' ' || pg_temp.placed(21), 'appointment_upcoming Rita by 2',
+          'Quin comes and checks in: Rita was put there by somebody else before the move and reads');
 
 -- ── cancelled with one teacher, booked with another ──
 do $$ begin perform pg_temp.an_hour_passes(); end $$;

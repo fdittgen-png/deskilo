@@ -11,5 +11,5 @@ AS $function$
    where b.id = p_from_booking_id and t.session_id = p_to_session_id
      and not exists (select 1 from public.session_teacher_placements o
                       where o.session_id = b.session_id and o.practitioner_id = t.practitioner_id
-                        and not o.taken_over and o.placed_at <= b.created_datetime);
+                        and (not o.taken_over and o.placed_at <= b.created_datetime or o.placed_by <> t.placed_by));
 $function$

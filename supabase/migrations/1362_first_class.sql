@@ -217,8 +217,8 @@ revoke execute on function public.session_teacher_placed() from public, anon, au
 create trigger session_teacher_placed after insert or update or delete on public.session_leaders
   for each row execute function public.session_teacher_placed();
 
--- After a move: the teacher of the new session is the one the moved booking was made with, or has taken it over. A move
--- books anew, so the new booking's own time says nothing of that.
+-- After a move: the teacher of the new session is the one the moved booking was made with, or was put there before by somebody
+-- else than the one who moves it, or has taken it over. A move books anew, so the new booking's own time says nothing of that.
 create function public.session_teacher_moved(p_from_booking_id uuid, p_to_session_id uuid)
 returns void language sql volatile security definer set search_path = public as $fn$
   update public.session_teacher_placements t set taken_over = true
@@ -226,7 +226,7 @@ returns void language sql volatile security definer set search_path = public as 
    where b.id = p_from_booking_id and t.session_id = p_to_session_id
      and not exists (select 1 from public.session_teacher_placements o
                       where o.session_id = b.session_id and o.practitioner_id = t.practitioner_id
-                        and not o.taken_over and o.placed_at <= b.created_datetime);
+                        and (not o.taken_over and o.placed_at <= b.created_datetime or o.placed_by <> t.placed_by));
 $fn$;
 revoke execute on function public.session_teacher_moved(uuid, uuid) from public, anon, authenticated;
 
