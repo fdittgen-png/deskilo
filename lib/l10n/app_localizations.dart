@@ -66869,6 +66869,30 @@ abstract class AppLocalizations {
   /// **'A choice that has been made cannot be removed or renamed: retire it instead, and it stays on the answers that hold it.'**
   String get refusalChoiceInUse;
 
+  /// The server could not read the class
+  ///
+  /// In en, this message translates to:
+  /// **'The class could not be read. Reload the app and save again.'**
+  String get refusalClassMalformed;
+
+  /// The account of the person who would give the class has no name
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has no name yet. Enter it in your profile, then save again.'**
+  String get refusalClassOwnNameMissing;
+
+  /// The server does not know who should give the class
+  ///
+  /// In en, this message translates to:
+  /// **'This person no longer gives classes here. Choose somebody else.'**
+  String get refusalClassTeacherUnknown;
+
+  /// The server refused the days of a class
+  ///
+  /// In en, this message translates to:
+  /// **'Choose each day of the week once.'**
+  String get refusalClassWeekdays;
+
   /// #4367 setting label/hint or refusal
   ///
   /// In en, this message translates to:
@@ -75511,6 +75535,18 @@ abstract class AppLocalizations {
   /// **'What this cancellation returns could not be read. Please try again.'**
   String get sessionBusinessCancelUnreadable;
 
+  /// The name of the class that is made
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the class'**
+  String get sessionClassName;
+
+  /// The choice that opens the fields of a class to be made with its first weekly time
+  ///
+  /// In en, this message translates to:
+  /// **'New class'**
+  String get sessionClassNew;
+
   /// #3635 #4356 the client picker: choose another client
   ///
   /// In en, this message translates to:
@@ -76720,6 +76756,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Give it a name.'**
   String get sessionNameRequired;
+
+  /// What the board, the calendar and the form say of a class on site that has no room
+  ///
+  /// In en, this message translates to:
+  /// **'No room yet'**
+  String get sessionNoRoomYet;
 
   /// #5253 the roster: opens the sheet to change the session's note
   ///
@@ -78573,6 +78615,18 @@ abstract class AppLocalizations {
   /// **'Until then, clients read that the teacher is not named.'**
   String get sessionTeacherShowNameNote;
 
+  /// Who gives the class: the person filling in the form, by name
+  ///
+  /// In en, this message translates to:
+  /// **'You ({name})'**
+  String sessionTeacherYou(String name);
+
+  /// Who gives the class: the person filling in the form, while no name may be shown
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get sessionTeacherYouAlone;
+
   /// #3631 the timetable: sessionTimetableAdd
   ///
   /// In en, this message translates to:
@@ -78608,6 +78662,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Places from 1 to {max}.'**
   String sessionTimetableCapacityRange(String max);
+
+  /// A new class with no day of the week chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day.'**
+  String get sessionTimetableChooseDay;
 
   /// #3631 the timetable: sessionTimetableChoosePractitioner
   ///

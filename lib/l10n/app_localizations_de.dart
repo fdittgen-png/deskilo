@@ -43550,6 +43550,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine bereits gewählte Auswahl kann nicht entfernt oder umbenannt werden: Stellen Sie sie stattdessen ein, dann bleibt sie bei den Antworten erhalten, die sie enthalten.';
 
   @override
+  String get refusalClassMalformed =>
+      'Der Kurs konnte nicht gelesen werden. Laden Sie die App neu und speichern Sie noch einmal.';
+
+  @override
+  String get refusalClassOwnNameMissing =>
+      'Ihr Konto hat noch keinen Namen. Tragen Sie ihn in Ihrem Profil ein und speichern Sie noch einmal.';
+
+  @override
+  String get refusalClassTeacherUnknown =>
+      'Diese Person gibt hier keine Kurse mehr. Wählen Sie jemand anderen.';
+
+  @override
+  String get refusalClassWeekdays => 'Wählen Sie jeden Wochentag nur einmal.';
+
+  @override
   String get refusalCounterCashEntry =>
       'Diese Bargeldbuchung wird nicht angenommen: Der Grund steht nicht auf der Liste, der Betrag liegt über Ihrer Grenze, oder die Zahlen ergeben nicht den Betrag.';
 
@@ -49386,6 +49401,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Was diese Stornierung erstattet, konnte nicht gelesen werden. Bitte versuchen Sie es erneut.';
 
   @override
+  String get sessionClassName => 'Name des Kurses';
+
+  @override
+  String get sessionClassNew => 'Neuer Kurs';
+
+  @override
   String get sessionClientChange => 'Ändern';
 
   @override
@@ -50203,6 +50224,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionNameRequired => 'Geben Sie einen Namen ein.';
+
+  @override
+  String get sessionNoRoomYet => 'Noch kein Raum';
 
   @override
   String get sessionNoteEdit => 'Notiz bearbeiten';
@@ -51508,6 +51532,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Bis dahin lesen Kunden, dass die Fachkraft nicht genannt ist.';
 
   @override
+  String sessionTeacherYou(String name) {
+    return 'Sie ($name)';
+  }
+
+  @override
+  String get sessionTeacherYouAlone => 'Sie';
+
+  @override
   String get sessionTimetableAdd => 'Kurs zur Woche hinzufügen';
 
   @override
@@ -51542,6 +51574,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String sessionTimetableCapacityRange(String max) {
     return 'Plätze von 1 bis $max.';
   }
+
+  @override
+  String get sessionTimetableChooseDay => 'Wählen Sie mindestens einen Tag.';
 
   @override
   String get sessionTimetableChoosePractitioner => 'Wählen Sie eine Fachkraft.';

@@ -10,6 +10,7 @@ import '../../../core/state/kept_unless_refused.dart';
 import '../../../core/state/reads.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/time/clock.dart';
+import '../../money/domain/service_item.dart' show onlineServiceIds;
 import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../money/providers/supplier_providers.dart' show shownWithSuppliers;
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
@@ -196,6 +197,7 @@ final timetableProvider = Provider.autoDispose
           (final entries?, final services?, final rooms?, final teachers?) => Timetable(
             entries: entries,
             services: {for (final service in services) service.id: service.name},
+            onlineServices: onlineServiceIds(services),
             practitioners: teachers,
             rooms: rooms,
           ),

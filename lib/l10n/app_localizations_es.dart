@@ -43414,6 +43414,22 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una opción ya elegida no se puede eliminar ni renombrar: retírela, y seguirá en las respuestas que la contienen.';
 
   @override
+  String get refusalClassMalformed =>
+      'No se pudo leer la clase. Recargue la aplicación y guarde de nuevo.';
+
+  @override
+  String get refusalClassOwnNameMissing =>
+      'Su cuenta aún no tiene nombre. Indíquelo en su perfil y guarde de nuevo.';
+
+  @override
+  String get refusalClassTeacherUnknown =>
+      'Esta persona ya no da clases aquí. Elija a otra.';
+
+  @override
+  String get refusalClassWeekdays =>
+      'Elija cada día de la semana una sola vez.';
+
+  @override
   String get refusalCounterCashEntry =>
       'Este apunte de efectivo no se acepta: el motivo no está en la lista, el importe supera su límite, o las cuentas no suman.';
 
@@ -49223,6 +49239,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se ha podido leer lo que devuelve esta cancelación. Inténtelo de nuevo.';
 
   @override
+  String get sessionClassName => 'Nombre de la clase';
+
+  @override
+  String get sessionClassNew => 'Clase nueva';
+
+  @override
   String get sessionClientChange => 'Cambiar';
 
   @override
@@ -50032,6 +50054,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionNameRequired => 'Dale un nombre.';
+
+  @override
+  String get sessionNoRoomYet => 'Aún sin sala';
 
   @override
   String get sessionNoteEdit => 'Modificar la nota';
@@ -51334,6 +51359,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Hasta entonces, los clientes leen que el profesional no está indicado.';
 
   @override
+  String sessionTeacherYou(String name) {
+    return 'Usted ($name)';
+  }
+
+  @override
+  String get sessionTeacherYouAlone => 'Usted';
+
+  @override
   String get sessionTimetableAdd => 'Añadir una clase a la semana';
 
   @override
@@ -51368,6 +51401,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String sessionTimetableCapacityRange(String max) {
     return 'Plazas de 1 a $max.';
   }
+
+  @override
+  String get sessionTimetableChooseDay => 'Elija al menos un día.';
 
   @override
   String get sessionTimetableChoosePractitioner => 'Elija un profesional.';
