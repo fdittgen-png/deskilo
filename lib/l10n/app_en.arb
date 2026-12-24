@@ -14148,6 +14148,35 @@
       }
     }
   },
+  "classMoveHere": "Move here",
+  "@classMoveHere": {
+    "description": "calendar: button beside a date of the class: the booking goes to it"
+  },
+  "classMoveKeep": "Keep this date",
+  "@classMoveKeep": {
+    "description": "calendar: button that ends choosing another date"
+  },
+  "classMoveNone": "No other date of this class has a place left. New dates appear here when they are planned.",
+  "@classMoveNone": {
+    "description": "calendar: shown while choosing another date when none can be chosen"
+  },
+  "classMoveStart": "Change date",
+  "@classMoveStart": {
+    "description": "calendar: button on a booked class: choose another of its dates"
+  },
+  "classMoveWhich": "Which date instead?",
+  "@classMoveWhich": {
+    "description": "calendar: heading while a person chooses the date their booking goes to"
+  },
+  "classMoved": "Moved to {when}.",
+  "@classMoved": {
+    "description": "calendar: said after a booked class was moved to another of its dates; when is the new day and time",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "classNeedsConsent": "Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.",
   "@classNeedsConsent": {
     "description": "#4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs."
@@ -14172,6 +14201,10 @@
         "type": "String"
       }
     }
+  },
+  "classOtherDates": "Other dates",
+  "@classOtherDates": {
+    "description": "calendar: heading of the other dates of the same class"
   },
   "classPlacesWeekly": "The number of places for every week is changed on the timetable.",
   "@classPlacesWeekly": {
@@ -56571,7 +56604,7 @@
   "@refusalSessionAppointmentCapacity": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionAppointmentCapacity"
   },
-  "refusalSessionAppointmentNotMovable": "Only an appointment still to come can be moved.",
+  "refusalSessionAppointmentNotMovable": "Only a booking still to come can be moved.",
   "@refusalSessionAppointmentNotMovable": {
     "description": "#3637 a move refused: not an appointment to come"
   },
@@ -56583,7 +56616,7 @@
   "@refusalSessionAppointmentTaken": {
     "description": "#3637 an appointment's time taken meanwhile"
   },
-  "refusalSessionAppointmentTooLate": "Its free cancellation has ended: this appointment can no longer be moved.",
+  "refusalSessionAppointmentTooLate": "Its free cancellation has ended, so this booking can no longer be moved.",
   "@refusalSessionAppointmentTooLate": {
     "description": "#3637 a move refused: too late"
   },
@@ -56874,9 +56907,17 @@
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionOtherClass": "A place can only move to another date of the same class. To go to a different class, cancel this booking and book that one.",
+  "@refusalSessionOtherClass": {
+    "description": "calendar: why a booked place was not moved"
+  },
   "refusalSessionOwnOnly": "You can book only your own appointments.",
   "@refusalSessionOwnOnly": {
     "description": "#4356 refusal: only one's own appointments"
+  },
+  "refusalSessionPlaceInvoiced": "This place has its own invoice, so only the business can move it. Ask them to do it for you.",
+  "@refusalSessionPlaceInvoiced": {
+    "description": "calendar: why a booked place was not moved"
   },
   "refusalSessionPlacesBooked": "{count, plural, one{One place is already booked on that date. Set at least one place.} other{{count} places are already booked on that date. Set at least that many.}}",
   "@refusalSessionPlacesBooked": {
@@ -62774,18 +62815,6 @@
   "@sessionBookingColumnClass": {
     "description": "#4689 the classes table at the desk: the column of the class"
   },
-  "sessionBookingColumnDay": "Day",
-  "@sessionBookingColumnDay": {
-    "description": "#4689 the classes table at the desk: the column of the day"
-  },
-  "sessionBookingColumnPlaces": "Places",
-  "@sessionBookingColumnPlaces": {
-    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
-  },
-  "sessionBookingColumnTime": "Time",
-  "@sessionBookingColumnTime": {
-    "description": "#4689 the classes table at the desk: the column of the start and end time"
-  },
   "sessionBookingFailed": "That did not work. Try again.",
   "@sessionBookingFailed": {
     "description": "#3632 the booking page"
@@ -62837,10 +62866,6 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingLater": "Later",
-  "@sessionBookingLater": {
-    "description": "the last day chip of the class list: every class after the next two weeks"
-  },
   "sessionBookingLeaveBody": "{session}\n\nYou give up your turn on the list.",
   "@sessionBookingLeaveBody": {
     "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
@@ -62883,15 +62908,6 @@
   "sessionBookingSendAgain": "Send again",
   "@sessionBookingSendAgain": {
     "description": "#3632 the booking page"
-  },
-  "sessionBookingSubtitle": "{weeks, plural, one{The classes of the next week.} other{The classes of the next {weeks} weeks.}} Book a place, join the waiting list of a full class, or cancel.",
-  "@sessionBookingSubtitle": {
-    "description": "#3632 the booking page",
-    "placeholders": {
-      "weeks": {
-        "type": "int"
-      }
-    }
   },
   "sessionBookingTakePlace": "Take the place",
   "@sessionBookingTakePlace": {

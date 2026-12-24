@@ -16004,6 +16004,42 @@ abstract class AppLocalizations {
   /// **'from {date}'**
   String classFrom(String date);
 
+  /// calendar: button beside a date of the class: the booking goes to it
+  ///
+  /// In en, this message translates to:
+  /// **'Move here'**
+  String get classMoveHere;
+
+  /// calendar: button that ends choosing another date
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this date'**
+  String get classMoveKeep;
+
+  /// calendar: shown while choosing another date when none can be chosen
+  ///
+  /// In en, this message translates to:
+  /// **'No other date of this class has a place left. New dates appear here when they are planned.'**
+  String get classMoveNone;
+
+  /// calendar: button on a booked class: choose another of its dates
+  ///
+  /// In en, this message translates to:
+  /// **'Change date'**
+  String get classMoveStart;
+
+  /// calendar: heading while a person chooses the date their booking goes to
+  ///
+  /// In en, this message translates to:
+  /// **'Which date instead?'**
+  String get classMoveWhich;
+
+  /// calendar: said after a booked class was moved to another of its dates; when is the new day and time
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {when}.'**
+  String classMoved(String when);
+
   /// #4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs.
   ///
   /// In en, this message translates to:
@@ -16033,6 +16069,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only {day}'**
   String classOnce(String day);
+
+  /// calendar: heading of the other dates of the same class
+  ///
+  /// In en, this message translates to:
+  /// **'Other dates'**
+  String get classOtherDates;
 
   /// calendar: in the form of one date, once the change is for every week: where the number of places is changed
   ///
@@ -66362,7 +66404,7 @@ abstract class AppLocalizations {
   /// #3637 a move refused: not an appointment to come
   ///
   /// In en, this message translates to:
-  /// **'Only an appointment still to come can be moved.'**
+  /// **'Only a booking still to come can be moved.'**
   String get refusalSessionAppointmentNotMovable;
 
   /// #3631 a refusal of the timetable: refusalSessionAppointmentNotTimetabled
@@ -66380,7 +66422,7 @@ abstract class AppLocalizations {
   /// #3637 a move refused: too late
   ///
   /// In en, this message translates to:
-  /// **'Its free cancellation has ended: this appointment can no longer be moved.'**
+  /// **'Its free cancellation has ended, so this booking can no longer be moved.'**
   String get refusalSessionAppointmentTooLate;
 
   /// #3631 a refusal of the timetable: refusalSessionBookedChangeWaits
@@ -66797,11 +66839,23 @@ abstract class AppLocalizations {
   /// **'The place held for you has gone to the next person.'**
   String get refusalSessionOfferExpired;
 
+  /// calendar: why a booked place was not moved
+  ///
+  /// In en, this message translates to:
+  /// **'A place can only move to another date of the same class. To go to a different class, cancel this booking and book that one.'**
+  String get refusalSessionOtherClass;
+
   /// #4356 refusal: only one's own appointments
   ///
   /// In en, this message translates to:
   /// **'You can book only your own appointments.'**
   String get refusalSessionOwnOnly;
+
+  /// calendar: why a booked place was not moved
+  ///
+  /// In en, this message translates to:
+  /// **'This place has its own invoice, so only the business can move it. Ask them to do it for you.'**
+  String get refusalSessionPlaceInvoiced;
 
   /// a change of who leads a class, or of one date's places, refused: refusalSessionPlacesBooked
   ///
@@ -73833,24 +73887,6 @@ abstract class AppLocalizations {
   /// **'Class'**
   String get sessionBookingColumnClass;
 
-  /// #4689 the classes table at the desk: the column of the day
-  ///
-  /// In en, this message translates to:
-  /// **'Day'**
-  String get sessionBookingColumnDay;
-
-  /// #4689 the classes table at the desk: the column of the places left or where the person stands
-  ///
-  /// In en, this message translates to:
-  /// **'Places'**
-  String get sessionBookingColumnPlaces;
-
-  /// #4689 the classes table at the desk: the column of the start and end time
-  ///
-  /// In en, this message translates to:
-  /// **'Time'**
-  String get sessionBookingColumnTime;
-
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
@@ -73905,12 +73941,6 @@ abstract class AppLocalizations {
   /// **'Cancel this late?'**
   String get sessionBookingLateTitle;
 
-  /// the last day chip of the class list: every class after the next two weeks
-  ///
-  /// In en, this message translates to:
-  /// **'Later'**
-  String get sessionBookingLater;
-
   /// #4816 the booking page: the class (name, day, time, room) and what leaving the list does
   ///
   /// In en, this message translates to:
@@ -73952,12 +73982,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send again'**
   String get sessionBookingSendAgain;
-
-  /// #3632 the booking page
-  ///
-  /// In en, this message translates to:
-  /// **'{weeks, plural, one{The classes of the next week.} other{The classes of the next {weeks} weeks.}} Book a place, join the waiting list of a full class, or cancel.'**
-  String sessionBookingSubtitle(int weeks);
 
   /// #3632 the booking page
   ///

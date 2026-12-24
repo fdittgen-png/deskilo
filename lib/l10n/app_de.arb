@@ -5679,11 +5679,18 @@
   "classFilterChosen": "{filter}: {value}",
   "classFilterNone": "Kein Kurs passt zu diesen Filtern.",
   "classFrom": "ab {date}",
+  "classMoveHere": "Hierhin wechseln",
+  "classMoveKeep": "Diesen Termin behalten",
+  "classMoveNone": "Kein anderer Termin dieses Kurses hat noch einen Platz. Neue Termine erscheinen hier, sobald sie geplant sind.",
+  "classMoveStart": "Termin wechseln",
+  "classMoveWhich": "Auf welchen Termin wechseln?",
+  "classMoved": "Verlegt auf {when}.",
   "classNeedsConsent": "Öffentlich nur mit Freigabe des Betriebs und der Lehrkraft unter Mein Bereich → Entdecken → Kurse.",
   "classNotGiven": "Nicht umgesetzt, weil der Raum dann belegt ist:",
   "classNotGivenTitle": "Einige Termine wurden nicht geändert",
   "classNotPublished": "Noch nicht veröffentlicht",
   "classOnce": "Nur {day}",
+  "classOtherDates": "Weitere Termine",
   "classPlacesWeekly": "Die Zahl der Plätze für jede Woche ändern Sie im Stundenplan.",
   "classPriceBuyPlace": "Diesen Platz kaufen",
   "classPriceCovered": "Von Ihrer Karte abgedeckt",
@@ -23236,10 +23243,10 @@
   "refusalSession": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an und versuchen Sie es dann noch einmal.",
   "refusalSessionAlreadyCopied": "Dieser Kurs wurde bereits auf diesen Tag kopiert.",
   "refusalSessionAppointmentCapacity": "Ein Termin ist für eine Person.",
-  "refusalSessionAppointmentNotMovable": "Nur ein bevorstehender Termin kann verschoben werden.",
+  "refusalSessionAppointmentNotMovable": "Nur eine bevorstehende Buchung kann verschoben werden.",
   "refusalSessionAppointmentNotTimetabled": "Ein Termin kommt nicht in den Stundenplan: Er wird in der freien Zeit der Fachkraft vereinbart.",
   "refusalSessionAppointmentTaken": "Diese Zeit ist nicht mehr frei. Wählen Sie eine der nächsten freien Zeiten.",
-  "refusalSessionAppointmentTooLate": "Die kostenlose Stornierung ist vorbei: dieser Termin kann nicht mehr verschoben werden.",
+  "refusalSessionAppointmentTooLate": "Die kostenlose Stornierung ist vorbei, deshalb kann diese Buchung nicht mehr verschoben werden.",
   "refusalSessionBookedChangeWaits": "Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.",
   "refusalSessionBookedMoveRemoved": "Ein aus dem Stundenplan genommener Kurs kann nicht mit den Gebuchten verlegt werden: Lassen Sie ihn bestehen oder sagen Sie ihn für sie ab.",
   "refusalSessionBookedUnknown": "Ein gebuchter Kurs wird beibehalten, verlegt oder abgesagt: Wählen Sie eine der drei Antworten.",
@@ -23345,7 +23352,9 @@
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionOtherClass": "Ein Platz kann nur auf einen anderen Termin desselben Kurses wechseln. Für einen anderen Kurs stornieren Sie diese Buchung und buchen Sie jenen.",
   "refusalSessionOwnOnly": "Sie können nur Ihre eigenen Termine buchen.",
+  "refusalSessionPlaceInvoiced": "Für diesen Platz gibt es eine eigene Rechnung, deshalb kann ihn nur das Unternehmen verlegen. Bitten Sie es darum.",
   "refusalSessionPlacesBooked": "{count, plural, one{An diesem Tag ist schon ein Platz gebucht. Geben Sie mindestens einen Platz an.} other{An diesem Tag sind schon {count} Plätze gebucht. Geben Sie mindestens so viele an.}}",
   "refusalSessionPractitionerBusy": "Dieser Behandler ist zu dieser Zeit nicht frei.",
   "@refusalSessionPractitionerBusy": {
@@ -26541,18 +26550,6 @@
   "@sessionBookingColumnClass": {
     "description": "#4689 the classes table at the desk: the column of the class"
   },
-  "sessionBookingColumnDay": "Tag",
-  "@sessionBookingColumnDay": {
-    "description": "#4689 the classes table at the desk: the column of the day"
-  },
-  "sessionBookingColumnPlaces": "Plätze",
-  "@sessionBookingColumnPlaces": {
-    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
-  },
-  "sessionBookingColumnTime": "Uhrzeit",
-  "@sessionBookingColumnTime": {
-    "description": "#4689 the classes table at the desk: the column of the start and end time"
-  },
   "sessionBookingFailed": "Das hat nicht geklappt. Versuchen Sie es erneut.",
   "@sessionBookingFailed": {
     "description": "#3632 the booking page"
@@ -26601,7 +26598,6 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingLater": "Später",
   "sessionBookingLeaveBody": "{session}\n\nSie geben Ihren Platz auf der Liste auf.",
   "@sessionBookingLeaveBody": {
     "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
@@ -26638,10 +26634,6 @@
   },
   "sessionBookingSendAgain": "Erneut senden",
   "@sessionBookingSendAgain": {
-    "description": "#3632 the booking page"
-  },
-  "sessionBookingSubtitle": "{weeks, plural, one{Die Kurse der nächsten Woche.} other{Die Kurse der nächsten {weeks} Wochen.}} Buchen Sie einen Platz, setzen Sie sich auf die Warteliste eines vollen Kurses oder stornieren Sie.",
-  "@sessionBookingSubtitle": {
     "description": "#3632 the booking page"
   },
   "sessionBookingTakePlace": "Platz nehmen",

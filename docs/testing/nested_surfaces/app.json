@@ -3,7 +3,6 @@
     "lib/app/desk_members/member_change_task.dart::showTask>_MemberChangeTask": 1,
     "lib/app/desk_members/member_roles_task.dart::showTask>MemberRolesCard": 1,
     "lib/app/desk_members/member_roles_task.dart::showTask>_GiveRole": 1,
-    "lib/app/house/house_prices.dart::showTask>HousePricesPage": 1,
     "lib/app/shell/main_activity_device.dart::showAppDialog>_FirstActivityDialog": 1,
     "lib/app/space_rental/rate_card_task.dart::showTask>inline": 1
   },

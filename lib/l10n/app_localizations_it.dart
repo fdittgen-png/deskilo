@@ -10787,6 +10787,27 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get classMoveHere => 'Scegli questa';
+
+  @override
+  String get classMoveKeep => 'Mantieni questa data';
+
+  @override
+  String get classMoveNone =>
+      'Nessun’altra data di questa lezione ha posti liberi. Le nuove date compaiono qui appena vengono programmate.';
+
+  @override
+  String get classMoveStart => 'Cambia data';
+
+  @override
+  String get classMoveWhich => 'Quale data invece?';
+
+  @override
+  String classMoved(String when) {
+    return 'Spostata a $when.';
+  }
+
+  @override
   String get classNeedsConsent =>
       'Serve il consenso dello spazio e del docente in Il mio spazio → Scopri → Corsi.';
 
@@ -10804,6 +10825,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String classOnce(String day) {
     return 'Solo $day';
   }
+
+  @override
+  String get classOtherDates => 'Altre date';
 
   @override
   String get classPlacesWeekly =>
@@ -43064,7 +43088,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalSessionAppointmentNotMovable =>
-      'Si può spostare solo un appuntamento ancora da venire.';
+      'Si può spostare solo una prenotazione ancora da venire.';
 
   @override
   String get refusalSessionAppointmentNotTimetabled =>
@@ -43076,7 +43100,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalSessionAppointmentTooLate =>
-      'La cancellazione gratuita è terminata: questo appuntamento non può più essere spostato.';
+      'La cancellazione gratuita è terminata: questa prenotazione non può più essere spostata.';
 
   @override
   String get refusalSessionBookedChangeWaits =>
@@ -43364,8 +43388,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il posto tenuto per lei è passato alla persona successiva.';
 
   @override
+  String get refusalSessionOtherClass =>
+      'Un posto può passare solo a un’altra data della stessa lezione. Per un’altra lezione, annulli questa prenotazione e prenoti quella.';
+
+  @override
   String get refusalSessionOwnOnly =>
       'Lei può prenotare solo i propri appuntamenti.';
+
+  @override
+  String get refusalSessionPlaceInvoiced =>
+      'Questo posto ha una fattura propria, quindi solo l’attività può spostarlo. Lo chieda a loro.';
 
   @override
   String refusalSessionPlacesBooked(int count) {
@@ -48058,15 +48090,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionBookingColumnClass => 'Corso';
 
   @override
-  String get sessionBookingColumnDay => 'Giorno';
-
-  @override
-  String get sessionBookingColumnPlaces => 'Posti';
-
-  @override
-  String get sessionBookingColumnTime => 'Ora';
-
-  @override
   String get sessionBookingFailed => 'Non ha funzionato. Riprovi.';
 
   @override
@@ -48117,9 +48140,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionBookingLateTitle => 'Annullare così tardi?';
 
   @override
-  String get sessionBookingLater => 'Più tardi';
-
-  @override
   String sessionBookingLeaveBody(String session) {
     return '$session\n\nRinuncia al suo turno nella lista.';
   }
@@ -48158,17 +48178,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionBookingSendAgain => 'Invia di nuovo';
-
-  @override
-  String sessionBookingSubtitle(int weeks) {
-    String _temp0 = intl.Intl.pluralLogic(
-      weeks,
-      locale: localeName,
-      other: 'Le lezioni delle prossime $weeks settimane.',
-      one: 'Le lezioni della prossima settimana.',
-    );
-    return '$_temp0 Prenoti un posto, si iscriva alla lista d\'attesa di una lezione al completo o annulli.';
-  }
 
   @override
   String get sessionBookingTakePlace => 'Prendere il posto';

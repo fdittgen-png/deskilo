@@ -144,7 +144,6 @@
     "lib/features/money/presentation/widgets/rented_room_dialog.dart::showTask>_RentedRoomDialog": 1,
     "lib/features/money/presentation/widgets/report_editor_dialogs.dart::showAppDialog>inline": 2,
     "lib/features/money/presentation/widgets/report_field_picker.dart::showTask>_FieldPickerSheet": 1,
-    "lib/features/money/presentation/widgets/report_layout_preview_dialog.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/report_texts_panel.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/retention_clocks_tile.dart::showTask>RetentionHoldsSection": 1,
     "lib/features/money/presentation/widgets/retention_holds_section.dart::showAppFormSheet>inline": 2,

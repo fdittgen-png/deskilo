@@ -5679,11 +5679,18 @@
   "classFilterChosen": "{filter}: {value}",
   "classFilterNone": "Ninguna clase coincide con estos filtros.",
   "classFrom": "desde el {date}",
+  "classMoveHere": "Cambiar a esta",
+  "classMoveKeep": "Mantener esta fecha",
+  "classMoveNone": "Ninguna otra fecha de esta clase tiene plazas libres. Las fechas nuevas aparecen aquí en cuanto se programan.",
+  "classMoveStart": "Cambiar de fecha",
+  "classMoveWhich": "¿Qué fecha en su lugar?",
+  "classMoved": "Cambiada a {when}.",
   "classNeedsConsent": "Se requiere permiso del espacio y del docente en Mi espacio → Descubrir → Clases.",
   "classNotGiven": "No aplicado, porque la sala está ocupada entonces:",
   "classNotGivenTitle": "Algunas fechas no se cambiaron",
   "classNotPublished": "Aún sin publicar",
   "classOnce": "Solo {day}",
+  "classOtherDates": "Otras fechas",
   "classPlacesWeekly": "El número de plazas de cada semana se cambia en el horario.",
   "classPriceBuyPlace": "Comprar esta plaza",
   "classPriceCovered": "Cubierta por su bono",
@@ -23236,10 +23243,10 @@
   "refusalSession": "Su sesión ha terminado. Vuelva a iniciar sesión e inténtelo de nuevo.",
   "refusalSessionAlreadyCopied": "Esta clase ya se copió en ese día.",
   "refusalSessionAppointmentCapacity": "Una cita es para una sola persona.",
-  "refusalSessionAppointmentNotMovable": "Solo se puede mover una cita que aún no ha pasado.",
+  "refusalSessionAppointmentNotMovable": "Solo se puede cambiar una reserva que aún no ha pasado.",
   "refusalSessionAppointmentNotTimetabled": "Una cita no va en el horario: se toma en el tiempo libre del profesional.",
   "refusalSessionAppointmentTaken": "Esta hora ya no está libre. Elija una de las siguientes horas libres.",
-  "refusalSessionAppointmentTooLate": "La cancelación gratuita ha terminado: esta cita ya no se puede mover.",
+  "refusalSessionAppointmentTooLate": "La cancelación gratuita ha terminado: esta reserva ya no se puede cambiar.",
   "refusalSessionBookedChangeWaits": "Las sesiones reservadas se mantienen por ahora: moverlas o cancelarlas llegará con los mensajes a quienes reservaron.",
   "refusalSessionBookedMoveRemoved": "Una clase retirada del horario no puede moverse con las personas inscritas: manténgala o cancélela para ellas.",
   "refusalSessionBookedUnknown": "Una clase reservada se mantiene, se mueve o se cancela: elija una de las tres respuestas.",
@@ -23345,7 +23352,9 @@
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionOtherClass": "Una plaza solo puede pasar a otra fecha de la misma clase. Para otra clase, cancele esta reserva y reserve aquella.",
   "refusalSessionOwnOnly": "Solo puede reservar sus propias citas.",
+  "refusalSessionPlaceInvoiced": "Esta plaza tiene su propia factura, por eso solo la empresa puede cambiarla. Pídaselo.",
   "refusalSessionPlacesBooked": "{count, plural, one{Ya hay una plaza reservada en esa fecha. Indique al menos una plaza.} other{Ya hay {count} plazas reservadas en esa fecha. Indique al menos esas.}}",
   "refusalSessionPractitionerBusy": "Este profesional no está libre a esa hora.",
   "@refusalSessionPractitionerBusy": {
@@ -26541,18 +26550,6 @@
   "@sessionBookingColumnClass": {
     "description": "#4689 the classes table at the desk: the column of the class"
   },
-  "sessionBookingColumnDay": "Día",
-  "@sessionBookingColumnDay": {
-    "description": "#4689 the classes table at the desk: the column of the day"
-  },
-  "sessionBookingColumnPlaces": "Plazas",
-  "@sessionBookingColumnPlaces": {
-    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
-  },
-  "sessionBookingColumnTime": "Hora",
-  "@sessionBookingColumnTime": {
-    "description": "#4689 the classes table at the desk: the column of the start and end time"
-  },
   "sessionBookingFailed": "No ha funcionado. Inténtelo de nuevo.",
   "@sessionBookingFailed": {
     "description": "#3632 the booking page"
@@ -26601,7 +26598,6 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingLater": "Más tarde",
   "sessionBookingLeaveBody": "{session}\n\nRenuncia a su turno en la lista.",
   "@sessionBookingLeaveBody": {
     "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
@@ -26638,10 +26634,6 @@
   },
   "sessionBookingSendAgain": "Enviar de nuevo",
   "@sessionBookingSendAgain": {
-    "description": "#3632 the booking page"
-  },
-  "sessionBookingSubtitle": "{weeks, plural, one{Las clases de la próxima semana.} other{Las clases de las próximas {weeks} semanas.}} Reserve una plaza, apúntese a la lista de espera de una clase completa o cancele.",
-  "@sessionBookingSubtitle": {
     "description": "#3632 the booking page"
   },
   "sessionBookingTakePlace": "Tomar la plaza",
