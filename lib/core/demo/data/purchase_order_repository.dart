@@ -10,6 +10,8 @@
 // whose e-mail may be on its way is frozen. A delivery
 // follows 0684: only a sent or partly received order at its revision, no
 // line beyond what was ordered, never dated after today.
+import 'dart:convert';
+
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -112,6 +114,13 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   PurchaseOrderMailSettings? mail;
   final Map<String, PurchaseOrder> _requests = {};
 
+  /// The server's refusal of a closing, or of a command on a closed order, for [reason].
+  static PostgrestException _restRefused(String reason) => PostgrestException(
+    message: 'the rest is not closed, or the order is closed: $reason',
+    code: DkCode.dkg32,
+    details: jsonEncode({'reason': reason}),
+  );
+
   static PostgrestException _refused(String message, [String code = PgCode.invalidParameterValue]) =>
       PostgrestException(message: message, code: code);
 
@@ -139,7 +148,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     PurchaseOrderState? state,
     ({DateTime at, String via})? sent,
     DateTime? cancelledAt,
-    String? cancelReason,
+    String? reason,
     List<PurchaseOrderLine>? lines,
   }) => PurchaseOrder(
     id: o.id,
@@ -156,7 +165,9 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     sentAt: sent?.at ?? o.sentAt,
     sentVia: sent?.via ?? o.sentVia,
     cancelledAt: cancelledAt ?? o.cancelledAt,
-    cancelReason: cancelReason ?? o.cancelReason,
+    // the reason belongs to the state it brings
+    cancelReason: state == PurchaseOrderState.cancelled ? reason ?? '' : o.cancelReason,
+    closeReason: state == PurchaseOrderState.closed ? reason ?? '' : o.closeReason,
     createdAt: o.createdAt,
     // #5002 -- as the server's trigger: a draft leaving for its supplier takes the next number of its series
     documentNumber: o.documentNumber ??
@@ -282,6 +293,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     final i = _index(orderId);
     if (i < 0) throw _refused('unknown purchase order');
     final o = orders[i];
+    if (o.state == PurchaseOrderState.closed) throw _restRefused(RestRefusalWords.closed);
     if (!o.state.open || o.state == PurchaseOrderState.received) {
       throw _refused('a ${o.state.wire} purchase order is not cancelled');
     }
@@ -291,8 +303,35 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
       o,
       state: PurchaseOrderState.cancelled,
       cancelledAt: now(),
-      cancelReason: reason.trim(),
+      reason: reason.trim(),
     );
+  }
+
+  /// Closes the rest as the server does: once per request, only of an order of which a part was kept.
+  @override
+  Future<PurchaseOrder> closeRest(
+    String workspaceId,
+    String orderId,
+    int revision,
+    String reason,
+    String requestId,
+  ) async {
+    if (_requests[requestId] case final done?) return done;
+    if (reason.trim().isEmpty) throw _restRefused(RestRefusalWords.noReason);
+    final i = _index(orderId);
+    if (i < 0) throw _restRefused(RestRefusalWords.unknown);
+    final o = orders[i];
+    if (!o.restClosable) {
+      throw _restRefused(switch (o.state) {
+        PurchaseOrderState.closed => RestRefusalWords.closed,
+        PurchaseOrderState.received => RestRefusalWords.nothingLeft,
+        PurchaseOrderState.cancelled => RestRefusalWords.cancelled,
+        _ => RestRefusalWords.nothingReceived,
+      });
+    }
+    if (o.revision != revision) throw _refused('stale revision', PgCode.serializationFailure);
+    _noSendInFlight(o.id);
+    return _requests[requestId] = orders[i] = _with(o, state: PurchaseOrderState.closed, reason: reason.trim());
   }
 
   @override
@@ -425,6 +464,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
       rejected: draft.rejected,
       note: draft.note,
     ).problemsOn(now());
+    if (o.state == PurchaseOrderState.closed) throw _restRefused(RestRefusalWords.closed);
     if (problems.contains(PurchaseOrderReceiptProblem.notReceivable)) {
       throw _refused('only a sent order receives its goods');
     }

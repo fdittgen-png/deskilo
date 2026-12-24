@@ -1,0 +1,20 @@
+{
+  "@@locale": "it",
+  "orderRestClose": "Chiudi il resto",
+  "orderRestReason": "Perché si chiude il resto?",
+  "orderRestHintPurchase": "Non si attende altro e non si può ricevere altro. L’ordine conserva ciò che è stato ordinato e ciò che è arrivato.",
+  "orderRestHintSales": "Non si consegna altro. La fattura riprende ciò che è stato consegnato.",
+  "orderRestClosed": "Chiuso",
+  "orderRestClosedReceived": "Chiuso · {done} di {ordered} ricevuti",
+  "orderRestClosedDelivered": "Chiuso · {done} di {ordered} consegnati",
+  "orderRestClosedBecause": "Resto chiuso: {reason}",
+  "orderRestStale": "L’ordine è cambiato da quando Lei lo ha aperto. Lo riapra per vedere a che punto è.",
+  "orderRestRefusedClosed": "Il resto di questo ordine è già chiuso.",
+  "orderRestRefusedNothingLeft": "L’ordine è completo: non c’è un resto da chiudere.",
+  "orderRestRefusedNothingReceived": "Non è ancora arrivato nulla. Annulli invece l’ordine.",
+  "orderRestRefusedNothingDelivered": "Non è ancora stato consegnato nulla. Annulli invece l’ordine.",
+  "orderRestRefusedCancelled": "L’ordine è annullato: non c’è un resto da chiudere.",
+  "orderRestRefusedInvoiced": "Tutto l’ordine è fatturato, perciò conserva il suo resto.",
+  "orderRestRefusedAdvance": "Il cliente ha versato in anticipo {amount} in più del costo della merce consegnata. Rimborsi prima la differenza.",
+  "orderEventClosed": "Resto chiuso"
+}
