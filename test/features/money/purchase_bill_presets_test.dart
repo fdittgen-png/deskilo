@@ -137,7 +137,7 @@ void main() {
   });
 
   test('the due day follows the date after the supplier\'s term, else the business\'s, until one is typed', () {
-    const net30 = PaymentTermProfile(id: 'd', code: 'net_30', dueDays: 30, isDefault: true);
+    const net30 = PaymentTermProfile(id: 'd', code: 'net_30', isDefault: true);
     const net10 = PaymentTermProfile(id: 's', code: 'net_10', dueDays: 10);
     final day = DateTime(2026, 5, 4);
     expect(proposeBillDue(day, supplierProfileId: 's', supplierDays: 7, profiles: const [net30, net10]), DateTime(2026, 5, 14));

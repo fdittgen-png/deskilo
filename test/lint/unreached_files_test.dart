@@ -15,6 +15,8 @@ import '../../tool/dead_code/scan.dart';
 
 /// Path → who reads it, or the issue that wires it in or removes it.
 const Map<String, String> _reviewed = {
+  'lib/features/money/domain/purchase_bill_presets.dart':
+      '#5440 — the bill form reads it; the entry goes when the form is wired',
   'lib/core/diagnostics/doctor_support.dart':
       'tool/instance/support_doctor.dart',
   'lib/core/instance/mcp_auth_checks.dart':

@@ -17,6 +17,12 @@ import '../../tool/dead_code/scan.dart';
 
 /// `path::name` → why it stays public, naming the issue that resolves it.
 const Map<String, String> _allowed = {
+  'lib/features/money/domain/purchase_bill_presets.dart::BillVatSource':
+      '#5440 — the bill form reads it; the entry goes when the form is wired',
+  'lib/features/money/domain/purchase_bill_presets.dart::ItemVatRates':
+      '#5440 — the bill form reads it; the entry goes when the form is wired',
+  'lib/features/money/domain/purchase_line_match.dart::BillLineUse':
+      '#5440 — the bill form reads it; the entry goes when the form is wired',
   // #5210 (held for the owner): the one condition an exact reference match
   // is, named so a later caller reads it here and never states a second one.
   'lib/features/money/domain/bank/bank_match.dart::exactReferenceMatch': '#5210',

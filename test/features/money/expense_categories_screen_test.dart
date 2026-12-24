@@ -85,7 +85,7 @@ void main() {
         await _tap(tester, const ValueKey('expense-category-add'));
         await _name(tester, 'Fuel');
         await _type(tester, 'expense-category-vat-rate', '120');
-        await _type(tester, 'expense-category-deductible', '-');
+        await _type(tester, 'expense-category-deductible', '101');
         await _tap(tester, const ValueKey('expense-category-save'));
         expect(find.text('Enter a rate between 0 and 100.'), findsOneWidget);
         expect(find.text('Enter a share between 0 and 100.'), findsOneWidget);

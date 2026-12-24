@@ -4,6 +4,7 @@
 // The owner adds one, renames one, puts them in order and retires one that is no longer used (it stays on what was filed under
 // it, and can be brought back). Nothing is deleted.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/format/decimal_input.dart';
@@ -114,6 +115,7 @@ abstract final class _Editor {
     label: label,
     helper: helper,
     keyboardType: const TextInputType.numberWithOptions(decimal: true),
+    inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))],
   );
 
   /// Opens the task of [category], or of a new one: its name and, where the business charges VAT, the VAT its bills usually have.
