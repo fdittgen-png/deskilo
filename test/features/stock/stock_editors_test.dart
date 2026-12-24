@@ -125,7 +125,7 @@ void main() {
           expect(text.contains(part), true, reason: part);
         }
         expect(said('i-Tea').contains(_en.stockRegistryNoHome), true, reason: 'an item with no home place says so');
-        expect(find.byKey(const ValueKey('stock-item-badge-i-Tea')), findsOneWidget, reason: 'and carries the badge');
+        expect(find.byKey(const ValueKey('stock-item-badge-i-Tea')), findsNothing, reason: 'which is no warning');
         expect(find.byKey(const ValueKey('stock-item-badge-i-Wine')), findsNothing);
         await openStockItem(tester, 'i-Wine');
         final overview = find.byKey(const ValueKey('stock-item-section-overview'));

@@ -52,6 +52,7 @@ import 'stock_item_actions.dart';
 import 'stock_item_add.dart';
 import 'stock_item_card.dart';
 import 'stock_item_page.dart';
+import 'stock_item_price.dart';
 import 'stock_items_grid.dart';
 import 'stock_items_toolbar.dart';
 import 'stock_read_failed.dart';
@@ -390,6 +391,8 @@ class _ItemsState extends ConsumerState<_Items> {
     Widget? more,
   ) {
     final low = ref.watch(stockLowKeysProvider(widget.workspaceId));
+    final prices = StockItemPrices.watch(ref);
+    final several = ref.watch(stockSeveralPlacesProvider(widget.workspaceId));
     return ListView.separated(
       key: const ValueKey('stock-items-list'),
       padding: AppSpacing.mdAll,
@@ -401,7 +404,8 @@ class _ItemsState extends ConsumerState<_Items> {
         return StockItemCard(
           row: r,
           attention: stockAttentionOf(r, low),
-          separator: separator,
+          price: prices.sentence(context, r),
+          home: stockItemHome(context, r, separator, several: several),
           actions: actionsOf(r),
           onOpen: () => _open(r),
         );

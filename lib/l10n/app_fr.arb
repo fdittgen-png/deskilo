@@ -30342,7 +30342,6 @@
   "stockItemAddOpenServices": "Ouvrir les services",
   "stockItemAddTitle": "Ajouter un article",
   "stockItemAttentionLow": "Stock bas",
-  "stockItemAttentionNoPlace": "Sans emplacement",
   "stockItemAttentionNoPrice": "Sans prix",
   "stockItemEditDetails": "Modifier l’article",
   "stockItemEditGroup": "Changer de groupe",
@@ -30387,7 +30386,7 @@
   "stockItemSectionSuppliers": "Articles fournisseur",
   "stockItemSectionVariants": "Variantes",
   "stockItemSeeWhere": "Voir tous les emplacements",
-  "stockItemsEmpty": "Aucun article pour l’instant. Un article est un service que vous tenez en stock : choisissez Ajouter un article.",
+  "stockItemsEmpty": "Aucun article pour l’instant. Ajoutez ce que vous vendez ou tenez en stock.",
   "@stockItemsEmpty": {
     "description": "the stock pages and group (#4299)"
   },
@@ -30395,7 +30394,7 @@
   "@stockItemsIntro": {
     "description": "the stock pages and group (#4299)"
   },
-  "stockItemsSelectHint": "Sélectionnez un article pour agir dessus",
+  "stockItemsSelectHint": "Cochez un article pour agir dessus",
   "stockItemsTitle": "Articles",
   "@stockItemsTitle": {
     "description": "the stock pages and group (#4299)"
@@ -30554,7 +30553,7 @@
   "@stockPlaceEditTitle": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockPlaceInTransit": "En transit",
+  "stockPlaceInTransit": "En route",
   "stockPlaceKind": "Type d’emplacement",
   "@stockPlaceKind": {
     "description": "#4169 the stock editors: a label or message"
@@ -31107,7 +31106,7 @@
   "stockRegistryHomePlace": "Emplacement de rangement",
   "stockRegistryHomeTitle": "Emplacement de rangement de {item}",
   "stockRegistryMore": "Afficher plus",
-  "stockRegistryNoHome": "pas d’emplacement de rangement",
+  "stockRegistryNoHome": "Pas d’emplacement de rangement",
   "stockRegistryOnHand": "{quantity} en stock",
   "stockRegistryPlaceFilter": "Emplacement de rangement",
   "stockRegistrySearch": "Trouver un article par nom, code-barres ou adresse",

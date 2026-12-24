@@ -21,8 +21,7 @@
   "stockItemEditSuppliers": "Editar artículos del proveedor",
   "stockItemAttentionLow": "Existencias bajas",
   "stockItemAttentionNoPrice": "Sin precio",
-  "stockItemAttentionNoPlace": "Sin ubicación",
   "stockItemFilterAll": "Todos los artículos",
   "stockItemFilterNoHome": "Sin ubicación habitual",
-  "stockItemsSelectHint": "Seleccione un artículo para actuar sobre él"
+  "stockItemsSelectHint": "Marque un artículo para actuar sobre él"
 }

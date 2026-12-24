@@ -30342,7 +30342,6 @@
   "stockItemAddOpenServices": "Apri servizi",
   "stockItemAddTitle": "Aggiungi un articolo",
   "stockItemAttentionLow": "Scorta bassa",
-  "stockItemAttentionNoPlace": "Senza ubicazione",
   "stockItemAttentionNoPrice": "Senza prezzo",
   "stockItemEditDetails": "Modifica l’articolo",
   "stockItemEditGroup": "Modifica il gruppo",
@@ -30387,7 +30386,7 @@
   "stockItemSectionSuppliers": "Articoli del fornitore",
   "stockItemSectionVariants": "Varianti",
   "stockItemSeeWhere": "Tutte le ubicazioni",
-  "stockItemsEmpty": "Nessun articolo per ora. Un articolo è un servizio che tiene in magazzino: scelga Aggiungi un articolo.",
+  "stockItemsEmpty": "Nessun articolo per ora. Aggiunga ciò che vende o tiene in magazzino.",
   "@stockItemsEmpty": {
     "description": "the stock pages and group (#4299)"
   },
@@ -30395,7 +30394,7 @@
   "@stockItemsIntro": {
     "description": "the stock pages and group (#4299)"
   },
-  "stockItemsSelectHint": "Selezioni un articolo per agire su di esso",
+  "stockItemsSelectHint": "Spunti un articolo per agire su di esso",
   "stockItemsTitle": "Articoli",
   "@stockItemsTitle": {
     "description": "the stock pages and group (#4299)"
@@ -30554,7 +30553,7 @@
   "@stockPlaceEditTitle": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockPlaceInTransit": "In transito",
+  "stockPlaceInTransit": "In viaggio",
   "stockPlaceKind": "Tipo di ubicazione",
   "@stockPlaceKind": {
     "description": "#4169 the stock editors: a label or message"
@@ -31107,7 +31106,7 @@
   "stockRegistryHomePlace": "Ubicazione abituale",
   "stockRegistryHomeTitle": "Ubicazione abituale di {item}",
   "stockRegistryMore": "Mostra altri",
-  "stockRegistryNoHome": "nessuna ubicazione abituale",
+  "stockRegistryNoHome": "Nessuna ubicazione abituale",
   "stockRegistryOnHand": "{quantity} disponibili",
   "stockRegistryPlaceFilter": "Ubicazione abituale",
   "stockRegistrySearch": "Cerchi un articolo per nome, codice a barre o indirizzo",

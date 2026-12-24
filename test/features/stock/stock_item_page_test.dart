@@ -249,12 +249,7 @@ void main() {
           (tester) async {
             await _open(tester, width, dark: dark);
             await openStockItem(tester, 'i-Tea');
-            expect(
-              _inPage(
-                find.byKey(const ValueKey('stock-item-attention-noPlace')),
-              ),
-              findsOneWidget,
-            );
+            expect(_inPage(find.textContaining(_en.stockRegistryNoHome)), findsOneWidget, reason: 'said, and no warning');
             await tapItemAction(tester, 'stock-home-i-Tea');
             await tester.tap(find.byKey(const ValueKey('stock-home-place')));
             await settleStock(tester);
@@ -268,13 +263,7 @@ void main() {
               ),
               findsOneWidget,
             );
-            expect(
-              _inPage(
-                find.byKey(const ValueKey('stock-item-attention-noPlace')),
-              ),
-              findsNothing,
-              reason: 'nothing is missing any more',
-            );
+            expect(_inPage(find.textContaining(_en.stockRegistryNoHome)), findsNothing, reason: 'nothing is missing any more');
           },
         );
 

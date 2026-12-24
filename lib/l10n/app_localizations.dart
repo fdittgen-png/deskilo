@@ -85656,12 +85656,6 @@ abstract class AppLocalizations {
   /// #4480 Stock items: the badge on an item's row and page for something the item needs
   ///
   /// In en, this message translates to:
-  /// **'No place'**
-  String get stockItemAttentionNoPlace;
-
-  /// #4480 Stock items: the badge on an item's row and page for something the item needs
-  ///
-  /// In en, this message translates to:
   /// **'No price'**
   String get stockItemAttentionNoPrice;
 
@@ -85926,7 +85920,7 @@ abstract class AppLocalizations {
   /// the stock pages and group (#4299)
   ///
   /// In en, this message translates to:
-  /// **'No items yet. An item is a service you keep in stock: choose Add an item.'**
+  /// **'No items yet. Add what you sell or keep in stock.'**
   String get stockItemsEmpty;
 
   /// the stock pages and group (#4299)
@@ -85938,7 +85932,7 @@ abstract class AppLocalizations {
   /// #4483 the desk's toolbar above the items grid while no row is selected: how to act on an item
   ///
   /// In en, this message translates to:
-  /// **'Select an item to act on it'**
+  /// **'Tick an item to act on it'**
   String get stockItemsSelectHint;
 
   /// the stock pages and group (#4299)
@@ -86280,7 +86274,7 @@ abstract class AppLocalizations {
   /// #4812 a place of the server or the road, as the stock lists name it
   ///
   /// In en, this message translates to:
-  /// **'In transit'**
+  /// **'On the way'**
   String get stockPlaceInTransit;
 
   /// #4169 the stock editors: a label or message
@@ -87318,7 +87312,7 @@ abstract class AppLocalizations {
   /// #4293 the registry of the stock: a label or a message
   ///
   /// In en, this message translates to:
-  /// **'no home place'**
+  /// **'No home place'**
   String get stockRegistryNoHome;
 
   /// #4293 the registry of the stock: a label or a message

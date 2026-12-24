@@ -101,7 +101,7 @@
   "@stockPlaceLoss": {
     "description": "#4812 a place of the server or the road, as the stock lists name it"
   },
-  "stockPlaceInTransit": "In transit",
+  "stockPlaceInTransit": "On the way",
   "@stockPlaceInTransit": {
     "description": "#4812 a place of the server or the road, as the stock lists name it"
   }

@@ -36,6 +36,14 @@ final _en = AppLocalizationsEn();
 const _longName =
     'Organic fair-trade single-origin Ethiopian Yirgacheffe coffee beans, whole, light roast, 1 kg bag';
 
+/// An item nobody gave a price: what it needs stands on its row.
+final _unpriced = StockRegistryRow(
+  itemId: 'i-Filter',
+  itemName: 'Filter paper',
+  unit: 'piece',
+  onHand: ExactQuantity.parse('1'),
+);
+
 final _longRow = StockRegistryRow(
   itemId: 'i-Coffee',
   itemName: _longName,
@@ -114,7 +122,7 @@ Future<void> _open(
         stockQueriesProvider.overrideWithValue(FakeItemQueries()),
         stockConfigCommandsProvider.overrideWithValue(FakeItemConfig()),
         stockRegistryProvider.overrideWithValue(
-          FakeItemRegistry(money: services, extra: [_longRow]),
+          FakeItemRegistry(money: services, extra: [_longRow, _unpriced]),
         ),
         stockCodeResolverProvider.overrideWithValue(FakeItemResolver()),
         itemGroupsProvider.overrideWithValue(_Groups()),
@@ -208,11 +216,12 @@ void main() {
             expect(
               find.descendant(
                 of: _row('i-Coffee'),
-                matching: find.text(_en.stockItemAttentionNoPlace),
+                matching: find.byKey(const ValueKey('stock-item-badge-i-Coffee')),
               ),
-              findsOneWidget,
-              reason: 'the badge says what it needs',
+              findsNothing,
+              reason: 'no home place is nothing an item needs',
             );
+            expect(find.text(_en.stockItemAttentionNoPrice), findsWidgets, reason: 'the badge says what an item needs');
             final said = tester
                 .widgetList<Text>(
                   find.descendant(
@@ -224,6 +233,7 @@ void main() {
                 .join(' · ');
             expect(said, contains('€24.90'));
             expect(said, contains('7 pieces'));
+            expect(said, contains(_en.stockRegistryNoHome));
             if (desk) {
               expect(
                 find.byKey(const ValueKey('stock-items-select-hint')),

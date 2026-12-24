@@ -72372,10 +72372,6 @@
   "@stockItemAttentionLow": {
     "description": "#4480 Stock items: the badge on an item's row and page for something the item needs"
   },
-  "stockItemAttentionNoPlace": "No place",
-  "@stockItemAttentionNoPlace": {
-    "description": "#4480 Stock items: the badge on an item's row and page for something the item needs"
-  },
   "stockItemAttentionNoPrice": "No price",
   "@stockItemAttentionNoPrice": {
     "description": "#4480 Stock items: the badge on an item's row and page for something the item needs"
@@ -72581,7 +72577,7 @@
   "@stockItemSeeWhere": {
     "description": "#4480 the page of one stock item: a line or a message"
   },
-  "stockItemsEmpty": "No items yet. An item is a service you keep in stock: choose Add an item.",
+  "stockItemsEmpty": "No items yet. Add what you sell or keep in stock.",
   "@stockItemsEmpty": {
     "description": "the stock pages and group (#4299)"
   },
@@ -72589,7 +72585,7 @@
   "@stockItemsIntro": {
     "description": "the stock pages and group (#4299)"
   },
-  "stockItemsSelectHint": "Select an item to act on it",
+  "stockItemsSelectHint": "Tick an item to act on it",
   "@stockItemsSelectHint": {
     "description": "#4483 the desk's toolbar above the items grid while no row is selected: how to act on an item"
   },
@@ -72837,7 +72833,7 @@
   "@stockPlaceEditTitle": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockPlaceInTransit": "In transit",
+  "stockPlaceInTransit": "On the way",
   "@stockPlaceInTransit": {
     "description": "#4812 a place of the server or the road, as the stock lists name it"
   },
@@ -73644,7 +73640,7 @@
   "@stockRegistryMore": {
     "description": "#4293 the registry of the stock: a label or a message"
   },
-  "stockRegistryNoHome": "no home place",
+  "stockRegistryNoHome": "No home place",
   "@stockRegistryNoHome": {
     "description": "#4293 the registry of the stock: a label or a message"
   },

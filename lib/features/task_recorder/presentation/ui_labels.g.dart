@@ -6504,7 +6504,6 @@ Map<String, _Getter> _part10() => {
   'stockEnteredLabel': (l) => l.stockEnteredLabel,
   'stockExpiryDate': (l) => l.stockExpiryDate,
   'stockFirstRunBody': (l) => l.stockFirstRunBody,
-  'stockItemAttentionNoPlace': (l) => l.stockItemAttentionNoPlace,
   'stockLossNoteRow': (l) => l.stockLossNoteRow,
   'stockMappingPrice': (l) => l.stockMappingPrice,
   'stockMovementsEmpty': (l) => l.stockMovementsEmpty,

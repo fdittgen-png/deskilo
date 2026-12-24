@@ -55979,9 +55979,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockItemAttentionLow => 'Stock bas';
 
   @override
-  String get stockItemAttentionNoPlace => 'Sans emplacement';
-
-  @override
   String get stockItemAttentionNoPrice => 'Sans prix';
 
   @override
@@ -56126,14 +56123,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockItemsEmpty =>
-      'Aucun article pour l’instant. Un article est un service que vous tenez en stock : choisissez Ajouter un article.';
+      'Aucun article pour l’instant. Ajoutez ce que vous vendez ou tenez en stock.';
 
   @override
   String get stockItemsIntro =>
       'Les articles que l\'entreprise tient et vend : les réglages, les variantes et les articles fournisseur de chacun.';
 
   @override
-  String get stockItemsSelectHint => 'Sélectionnez un article pour agir dessus';
+  String get stockItemsSelectHint => 'Cochez un article pour agir dessus';
 
   @override
   String get stockItemsTitle => 'Articles';
@@ -56320,7 +56317,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockPlaceEditTitle => 'Emplacement';
 
   @override
-  String get stockPlaceInTransit => 'En transit';
+  String get stockPlaceInTransit => 'En route';
 
   @override
   String get stockPlaceKind => 'Type d’emplacement';
@@ -57009,7 +57006,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockRegistryMore => 'Afficher plus';
 
   @override
-  String get stockRegistryNoHome => 'pas d’emplacement de rangement';
+  String get stockRegistryNoHome => 'Pas d’emplacement de rangement';
 
   @override
   String stockRegistryOnHand(String quantity) {

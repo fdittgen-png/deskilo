@@ -55892,9 +55892,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemAttentionLow => 'Niedriger Bestand';
 
   @override
-  String get stockItemAttentionNoPlace => 'Kein Lagerort';
-
-  @override
   String get stockItemAttentionNoPrice => 'Kein Preis';
 
   @override
@@ -56040,7 +56037,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockItemsEmpty =>
-      'Noch keine Artikel. Ein Artikel ist eine Leistung, die Sie im Lager führen: Wählen Sie Artikel hinzufügen.';
+      'Noch keine Artikel. Fügen Sie hinzu, was Sie verkaufen oder auf Lager halten.';
 
   @override
   String get stockItemsIntro =>
@@ -56048,7 +56045,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockItemsSelectHint =>
-      'Wählen Sie einen Artikel aus, um ihn zu bearbeiten';
+      'Haken Sie einen Artikel an, um ihn zu bearbeiten';
 
   @override
   String get stockItemsTitle => 'Artikel';
@@ -56926,7 +56923,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockRegistryMore => 'Mehr anzeigen';
 
   @override
-  String get stockRegistryNoHome => 'kein fester Lagerort';
+  String get stockRegistryNoHome => 'Kein fester Lagerort';
 
   @override
   String stockRegistryOnHand(String quantity) {

@@ -11,7 +11,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -29,6 +28,7 @@ import '../domain/stock_item_attention.dart';
 import '../domain/stock_registry.dart';
 import '../providers/stock_item_providers.dart';
 import 'stock_item_card.dart';
+import 'stock_item_price.dart';
 import 'stock_item_view.dart';
 
 /// [rows] in the order [sort] asks for, by the sort key of its column among [columns]; equal keys keep their order.
@@ -157,8 +157,10 @@ class _StockItemsGridState extends ConsumerState<StockItemsGrid> {
 
   List<RecordColumn<StockRegistryRow>> _columns(BuildContext context) {
     final l10n = context.l10n;
-    final format = appFormatOf(context);
+    final prices = StockItemPrices.watch(ref);
+    final several = ref.watch(stockSeveralPlacesProvider(widget.workspaceId));
     final scheme = Theme.of(context).colorScheme;
+    final quiet = TextStyle(color: scheme.onSurfaceVariant);
     final groupsOn = ref
         .watch(enabledFeaturesSyncProvider)
         .contains(WorkspaceFeature.stockItemGroups);
@@ -197,13 +199,21 @@ class _StockItemsGridState extends ConsumerState<StockItemsGrid> {
       ),
       RecordColumn(
         id: 'price',
-        label: l10n.servicesPrice,
+        label: prices.label(l10n),
         numeric: true,
         staysBeside: false,
         sortKey: (r) => r.priceCents ?? -1,
-        cell: (context, r) =>
-            Text(r.priceCents == null ? '' : format.money(r.priceCents!)),
+        cell: (context, r) => Text(prices.price(context, r), style: r.priceCents == null ? quiet : null),
       ),
+      if (prices.chargesVat)
+        RecordColumn(
+          id: 'vat',
+          label: l10n.stockItemFactVat,
+          numeric: true,
+          staysBeside: false,
+          shownFrom: WindowClass.medium,
+          cell: (context, r) => Text(prices.vat(context, r) ?? '', key: ValueKey('stock-item-vat-${r.key}')),
+        ),
       RecordColumn(
         id: 'onHand',
         label: l10n.stockTabOnHand,
@@ -218,7 +228,8 @@ class _StockItemsGridState extends ConsumerState<StockItemsGrid> {
         staysBeside: false,
         shownFrom: WindowClass.medium,
         cell: (context, r) => Text(
-          stockItemHome(context, r, widget.separator),
+          stockItemHome(context, r, widget.separator, several: several) ?? '',
+          style: r.homeAddressPath == null ? quiet : null,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),

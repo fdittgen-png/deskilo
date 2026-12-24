@@ -20,5 +20,5 @@
   "stockQuantityPieces": "{count, plural, =0{{quantity} pièce} one{{quantity} pièce} other{{quantity} pièces}}",
   "stockLotTitle": "Lot",
   "stockPlaceLoss": "Perte",
-  "stockPlaceInTransit": "En transit"
+  "stockPlaceInTransit": "En route"
 }
