@@ -20,6 +20,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/lexicon.dart';
 import '../../../../core/navigation/navigation_style.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/navigation/start_page_menu.dart';
 import '../../../../core/phone/phone_entry.dart';
 import '../../../../core/privacy/recording_banner.dart';
 import '../../../../core/text/text_limits.dart';
@@ -32,6 +33,7 @@ import '../../../../core/ui/app_tab_bar.dart';
 import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/help_row.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -130,10 +132,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         stackTrace: st,
       );
       if (!context.mounted) return;
-      AppSnack.error(
-        context,
-        l10n.workspaceGenericError,
-      );
+      AppSnack.error(context, l10n.workspaceGenericError);
       return;
     }
     ref
@@ -151,8 +150,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final l10n = context.l10n;
     final myProfile = ref.watch(myProfileProvider).value;
     final myMember = ref.watch(myMemberProvider).value;
-    final canAdminister =
-        ref.watch(myMemberProvider).value?.canAdminister ?? false;
+    final canAdminister = myMember?.canAdminister ?? false;
     // #982/#1307 — the matrix decides what the sections show, never
     // `isOwner || canAdminister`.
     final perms = ref.watch(myPermissionsProvider);
@@ -170,15 +168,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         members: widget.membersEntry?.call(l10n, features, perms),
       ));
     final scope = workspaceTiles.isEmpty ? 0 : _scope;
+    // Where a person starts here on a phone, nothing lies below: the menu is their way on, not a back that ends here.
+    final menu = PageBackButton.fallback(context) == null ? null : ref.watch(startPageMenuProvider('/settings'));
     return DefaultTabController(key: ValueKey(workspaceTiles.isNotEmpty),
       length: workspaceTiles.isEmpty ? 1 : 2, initialIndex: scope, child: Scaffold(
-      // #1598 — the screen answers to the name the entry used. It is the
-      // same screen and the same route either way: the sections below
-      // have asked the permission matrix since #1307, so a member who
-      // administers nothing was always shown their account alone — this
-      // stops calling that page Settings.
+      drawer: menu,
+      // #1598 — the screen answers to the name the entry used: one screen and
+      // one route, "Account" for a member who administers nothing.
       // #4795 -- the kit's page bar: the desk's crumbs and window title read its name.
       appBar: pageBar(context,
+        leading: menu == null ? null : const DrawerButton(key: ValueKey('settings-menu-button')),
         title: showsMemberAccountMenu(
                 features: features, permissions: perms)
             ? (l10n.memberAccountTitle)

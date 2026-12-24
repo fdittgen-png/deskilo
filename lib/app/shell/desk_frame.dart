@@ -102,6 +102,29 @@ int _branchOf(List<List<String>> tabs, String path) =>
 String _branchLocation(List<List<String>> tabs, int branch) =>
     tabs[branch].first;
 
+/// The shell's tabs as a page at [path] offers them, inside the shell or not:
+/// what the menu is built from.
+ShellTabs shellTabsAt(
+  BuildContext context,
+  WidgetRef ref,
+  GoRouter router,
+  String path,
+) {
+  final navs = shellNavFor(
+    ref.watch(enabledFeaturesSyncProvider),
+    ref.watch(myPermissionsProvider),
+    lead: ref.watch(mainActivityLeadProvider),
+  );
+  final paths = _tabPaths(router);
+  return (
+    tabTitles: shellTabTitles(context, context.l10n),
+    visibleBranches: [for (final n in navs) n.branch],
+    navs: navs,
+    currentIndex: _branchOf(paths, path),
+    onBranch: (b) => router.go(_branchLocation(paths, b)),
+  );
+}
+
 /// #3605 — where [path] sits in the business's navigation, as the desk's
 /// breadcrumb and the window's title name it, and the tabs as the desk offers
 /// them. A tab whose place is not a destination here (the overview of a
@@ -114,21 +137,9 @@ String _branchLocation(List<List<String>> tabs, int branch) =>
   String path,
 ) {
   final l10n = context.l10n;
-  final tabTitles = shellTabTitles(context, l10n);
-  final navs = shellNavFor(
-    ref.watch(enabledFeaturesSyncProvider),
-    ref.watch(myPermissionsProvider),
-    lead: ref.watch(mainActivityLeadProvider),
-  );
-  final paths = _tabPaths(router);
-  final branch = _branchOf(paths, path);
-  final ShellTabs tabs = (
-    tabTitles: tabTitles,
-    visibleBranches: [for (final n in navs) n.branch],
-    navs: navs,
-    currentIndex: branch,
-    onBranch: (b) => router.go(_branchLocation(paths, b)),
-  );
+  final tabs = shellTabsAt(context, ref, router, path);
+  final tabTitles = tabs.tabTitles;
+  final branch = tabs.currentIndex;
   // #4821 — named by the route-ownership map, for the route shown now.
   final crumbs = ShellMenu.of(
     context,
@@ -197,24 +208,15 @@ class _Desk extends ConsumerWidget {
     final shown = withPageName(crumbs, PageNameScope.nameOf(context));
     // #4019 — where the role decides the page, the breadcrumb names it.
     final role = chromeRoleFor(context, ref, path);
-    final tabTitles = tabs.tabTitles;
-    final visibleBranches = tabs.visibleBranches;
-    final navs = tabs.navs;
-    final branch = tabs.currentIndex;
-    final onBranch = tabs.onBranch;
     final pendingEvents = ref.watch(myPendingEventCountProvider).value ?? 0;
     return ValueListenableBuilder(
       valueListenable: ref.watch(deskModalObserverProvider).scrim,
       builder: (context, scrim, _) => DeskScaffold(
-        navigation: ({required rail}) => ShellDrawer(
+        navigation: ({required rail}) => ShellDrawer.of(
+          tabs,
+          pendingEvents: pendingEvents,
           permanent: true,
           rail: rail,
-          tabTitles: tabTitles,
-          visibleBranches: visibleBranches,
-          navs: navs,
-          currentIndex: branch,
-          pendingEvents: pendingEvents,
-          onBranch: onBranch,
         ),
         title: ({required wraps}) =>
             DeskBreadcrumb(
@@ -224,7 +226,7 @@ class _Desk extends ConsumerWidget {
               role: role,
             ),
         titleWidth: crumbsWidth(context, shown),
-        controls: shellBarControls(context, ref, currentIndex: branch),
+        controls: shellBarControls(context, ref, currentIndex: tabs.currentIndex),
         path: path,
         scrim: scrim,
         // #3789 — the selected entry's name, so a page's own bar does not
