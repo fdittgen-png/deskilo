@@ -8,15 +8,17 @@ CREATE OR REPLACE FUNCTION public.client_record_dispose(p_record client_records,
 AS $function$
 begin
   perform set_config('deskilo.record_disposal', p_record.id::text, true);
-  if p_action = 'erase' then
+  if p_action in ('erase', 'anonymise') then
     -- the notes and the released holds go with it, by their foreign keys
     delete from public.client_records where id = p_record.id;
-  elsif p_action = 'anonymise' then
-    delete from public.client_record_note_revisions where record_id = p_record.id;
-    delete from public.client_record_holds where record_id = p_record.id;
-    update public.client_records
-       set state = 'anonymised', member_id = null, purpose = null, author_member_id = null, revision = p_record.revision + 1
-     where id = p_record.id;
+    if p_action = 'anonymise' then
+      -- a row under an id nobody is told; the creation as its day, for the hour would find it again in what was seen before
+      insert into public.client_records (workspace_id, category, retention_policy_id, retention_policy_version, state, created_at)
+      select w.id, p_record.category, p_record.retention_policy_id, p_record.retention_policy_version, 'anonymised',
+             date_trunc('day', p_record.created_at at time zone z.name) at time zone z.name
+        from public.workspaces w cross join lateral (select coalesce(nullif(w.timezone, ''), 'UTC') as name) z
+       where w.id = p_record.workspace_id;
+    end if;
   elsif p_action = 'archive' then
     update public.client_records set state = 'archived', revision = p_record.revision + 1 where id = p_record.id;
   else

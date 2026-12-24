@@ -26,8 +26,12 @@ insert into listed (sig, reason) values
    'the classes one absence touches, for whoever reads that absence: the name of each person booked, a customer too, under viewRoster or manageServices, who see the bookings of a class; everybody else reads their number'),
   ('absences_v1(uuid,date,date)',
    'the absences the caller reads, each with the name of whoever is away: only an active member is away, never a customer-only subject'),
+  ('client_record_create_v1(uuid,uuid,uuid,text,text,uuid)',
+   'a new client record, under writeClientRecords and the reach to the client: the client''s row is only locked, against the erasure of their membership at the same moment, and nothing of it is told'),
   ('client_record_disposal_preview_v1(uuid,date)',
    'which client records are due, under administerClientRecords, which reads every client record: members are read only to name the client of each'),
+  ('client_record_disposal_run_v1(uuid,uuid,jsonb)',
+   'the disposal of previewed client records, under administerClientRecords: the client''s row is only locked before the record, in the order of the erasure of a membership, and nothing of it is told'),
   ('client_record_reads_v1(uuid,uuid,uuid,jsonb)',
    'who read a client''s record, under auditClientRecords, which nobody but the owner holds by default: members are read only to name the reader, one who left too, whose id the read itself carries; the client stays an id'),
   ('customer_order_history_v1(uuid,uuid,integer,jsonb)',
@@ -289,7 +293,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 94, 'the list holds 94 reasoned exceptions');
+select ok((select count(*) from listed) = 96, 'the list holds 96 reasoned exceptions');
 
 select * from finish();
 rollback;

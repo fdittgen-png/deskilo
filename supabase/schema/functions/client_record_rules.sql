@@ -20,11 +20,13 @@ begin
   end if;
   -- each table's own columns are read only in its own branch: a row of another table has none of them
   if tg_table_name = 'client_records' then
-    if (new.workspace_id, new.category, new.created_at) is not distinct from (old.workspace_id, old.category, old.created_at)
-       and (v_disposal
-            or (old.state = 'active' and new.state <> 'anonymised'
-                and (new.member_id, new.author_member_id, new.erase_asked_at)
-                    is not distinct from (old.member_id, old.author_member_id, old.erase_asked_at))) then
+    if (new.workspace_id, new.member_id, new.author_member_id, new.category, new.created_at)
+         is not distinct from (old.workspace_id, old.member_id, old.author_member_id, old.category, old.created_at)
+       and 'anonymised' not in (old.state, new.state)
+       and (new.erase_asked_at is not distinct from old.erase_asked_at or v_disposal)
+       and (old.state = 'active' or v_disposal
+            or (to_jsonb(new) - 'retention_policy_id' - 'retention_policy_version' - 'revision' - v_kept)
+               is not distinct from (to_jsonb(old) - 'retention_policy_id' - 'retention_policy_version' - 'revision' - v_kept)) then
       return new;
     end if;
   elsif tg_table_name = 'client_record_assignments' then

@@ -7,7 +7,7 @@
 -- note, and a disposal touches no invoice. Erasing a membership takes the records along but the held ones, and deleting
 -- the business takes them all. Two sessions at once are scripts/client_record_disposal_race.sh. Rolled back.
 begin;
-select plan(106);
+select plan(130);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00041831' || lpad(n::text, 4, '0'))::uuid;
@@ -193,6 +193,7 @@ do $d$ begin
    where record_id = pg_temp.u(401) and released_at is null;
   perform pg_temp.run_as(5, format('select public.client_consent_record_v1(%L, %L, %L, %L, %L, %L, 0, null)::text',
     pg_temp.u(101), pg_temp.u(904), pg_temp.u(205), 'Photos', 'v1', 'given'));
+  perform pg_temp.run_as(2, format('select public.client_record_assign_v1(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(905), pg_temp.u(205), pg_temp.u(204)));
   perform pg_temp.run_as(2, format('select public.client_record_read_v1(%L, %L)::text', pg_temp.u(101), pg_temp.u(401)));
 end $d$;
 
@@ -266,6 +267,8 @@ begin
   return old;
 end $f$;
 create trigger aa_fails after delete on public.client_records for each row execute function pg_temp.fails();
+-- every id and time of the record before it is anonymised
+create temp table before as select e.value as v from public.client_records r, jsonb_each_text(to_jsonb(r)) e where r.id = pg_temp.u(401);
 create temp table ran as select pg_temp.run_as(2, pg_temp.run_sql(920, (select l from shown))) as a;
 select is((select pg_temp.words(a, 'done', 'outcome') from ran), '401 anonymised, 403 erased, 404 archived',
           'done: each due record by the action of its policy');
@@ -280,11 +283,22 @@ select is((select count(*) from public.client_records where id = pg_temp.u(415))
           'nothing of the failed one is half done: the record and its note are there, and no act is kept');
 drop trigger aa_fails on public.client_records;
 
-select is((select to_jsonb(r) - public.system_column_names() from public.client_records r where r.id = pg_temp.u(401)),
-          jsonb_build_object('id', pg_temp.u(401), 'workspace_id', pg_temp.u(101), 'member_id', null, 'purpose', null, 'category', 'operational',
+select ok(not exists (select 1 from public.client_records where id = pg_temp.u(401)), 'the anonymised record is gone');
+select is((select jsonb_agg(to_jsonb(r) - public.system_column_names() - 'id') from public.client_records r where r.workspace_id = pg_temp.u(101) and r.state = 'anonymised'),
+          jsonb_build_array(jsonb_build_object('workspace_id', pg_temp.u(101), 'member_id', null, 'purpose', null, 'category', 'operational',
             'retention_policy_id', pg_temp.u(501), 'retention_policy_version', 1, 'state', 'anonymised', 'author_member_id', null,
-            'revision', 2, 'created_at', pg_temp.noon(pg_temp.year_ago()), 'erase_asked_at', null),
-          'anonymised: the category, the dates, the policy and its version remain, and no client, purpose or author');
+            'revision', 1, 'created_at', pg_temp.year_ago()::timestamp at time zone 'Europe/Paris', 'erase_asked_at', null)),
+          'in its place stands one row: the category, the policy with its version and the day of creation, no client, purpose or author');
+-- a value that is an id or a time, in the old record, the acts or the reads
+insert into before select e.value from public.client_record_disposals d, jsonb_each_text(to_jsonb(d)) e where d.workspace_id = pg_temp.u(101);
+insert into before select e.value from public.client_record_reads d, jsonb_each_text(to_jsonb(d)) e where d.workspace_id = pg_temp.u(101);
+select is((select string_agg(e.key, ',' order by e.key) from public.client_records r, jsonb_each_text(to_jsonb(r)) e
+            where r.workspace_id = pg_temp.u(101) and r.state = 'anonymised' and e.value ~ '^[0-9a-f]{4}([0-9a-f]{4})?-' and e.value in (select v from before)),
+          'company_id,created_by_user,modified_by_user,retention_policy_id,workspace_id',
+          'nothing of that row leads back: no id and no time of the record, the acts or the reads but the business, the policy and who disposed');
+select is((select pg_temp.n(created_by_user) || ',' || pg_temp.n(modified_by_user) from public.client_records where workspace_id = pg_temp.u(101) and state = 'anonymised'), '2,2',
+          'who disposed stands there, not who wrote the record');
+select ok((select position(r.id::text in a) = 0 from ran, public.client_records r where r.workspace_id = pg_temp.u(101) and r.state = 'anonymised'), 'and the answer does not say which row it is');
 select is((select count(*)::int from public.client_record_note_revisions where record_id in (pg_temp.u(401), pg_temp.u(403))), 0,
           'no revision of a note is kept of an anonymised or an erased record');
 select is((select count(*)::int from public.client_record_holds where record_id = pg_temp.u(401)), 0,
@@ -351,6 +365,8 @@ select is(pg_temp.direct(format(s, pg_temp.u(r))), 'history_kept', 'a direct cha
 do $d$ begin perform set_config('deskilo.record_disposal', pg_temp.u(402)::text, true); end $d$;
 select is(pg_temp.direct(format('delete from public.client_records where id = %L', pg_temp.u(410))), 'history_kept',
           'the disposal of one record opens no other');
+select is(pg_temp.direct(format('update public.client_records set state = ''anonymised'', purpose = null, member_id = null, author_member_id = null where id = %L', pg_temp.u(402))),
+          'history_kept', 'and none empties a record in its place');
 do $d$ begin perform set_config('deskilo.record_disposal', '', true); end $d$;
 select is(coalesce(current_setting('deskilo.record_disposal', true), ''), '', 'and a run leaves nothing open behind it');
 
@@ -365,6 +381,37 @@ select is(pg_temp.version_after(1, '{"purpose": "Purposemark kept"}'), '2,1', 'a
 select is(pg_temp.version_after(2, jsonb_build_object('retention_policy_id', pg_temp.u(507))), '3,2',
           'naming the policy again takes the record over to its version now');
 select is(pg_temp.words(pg_temp.run_as(2, pg_temp.preview_sql()), 'due', 'policy_version'), '405 1, 410 2', 'and it is due by the newer terms');
+
+-- ── an archived record whose policy moved on or was retired ─────────────────────────────────────────────────────────
+insert into public.retention_policies (id, workspace_id, name, period_months, basis, category, clock_start, end_action) values
+  (pg_temp.u(523), pg_temp.u(101), 'Moves on', 120, 'Our rule', 'operational', 'record_date', 'erase');
+-- person [p_who] changes the record 418, read at [p_revision]
+create function pg_temp.change(p_who int, p_revision int, p_changes jsonb) returns text language sql as $f$
+  select pg_temp.run_as(p_who, format('select public.client_record_update_v1(%L, gen_random_uuid(), %L, %s, %L)::text', pg_temp.u(101), pg_temp.u(418), p_revision, p_changes))
+$f$;
+create function pg_temp.policy(p int) returns jsonb language sql immutable as $$ select jsonb_build_object('retention_policy_id', pg_temp.u(p)) $$;
+do $d$ begin perform pg_temp.record(418, 205, 523, pg_temp.year_ago() - 1); end $d$;
+select is(pg_temp.change(2, 1, pg_temp.policy(502)), pg_temp.closed(), 'whoever administers the records and may not write them changes no active one');
+do $d$ begin perform pg_temp.change(1, 1, '{"state": "archived"}'); end $d$;
+update public.retention_policies set period_months = 1 where id = pg_temp.u(523);
+select is(pg_temp.row_of(pg_temp.run_as(2, pg_temp.preview_sql()), 'to_review', 418) ->> 'reason', 'policy_changed', 'an archived record whose policy moved on is to review');
+select is(pg_temp.change(2, 2, pg_temp.policy(523) || '{"purpose": "x"}'), pg_temp.closed(), 'its purpose is not hers to change, also beside the policy');
+select is(pg_temp.change(1, 2, pg_temp.policy(523) || c), 'ERR DKO01 an archived record is no longer changed record_archived', 'nor is ' || what || ' changed by the owner beside the policy')
+  from (values ('{"purpose": "x"}'::jsonb, 'the purpose'), ('{"state": "active"}', 'the state'), ('{"category": "sensitive"}', 'the category')) x(c, what);
+select is(pg_temp.change(4, 2, pg_temp.policy(523)), 'ERR DKO01 an archived record is no longer changed record_archived', 'a practitioner who writes names no policy on an archived record');
+select matches(pg_temp.change(2, 2, pg_temp.policy(p)), '^ERR DKX06 .* policy$', what || ' does not fit, as on an active record')
+  from (values (509, 'a policy for sensitive records'), (504, 'a retired policy')) x(p, what);
+select matches(pg_temp.change(2, 1, pg_temp.policy(523)), '^ERR DKO05', 'a change over an older revision is refused');
+select is(pg_temp.j(pg_temp.change(2, 2, pg_temp.policy(523))) ->> 'revision', '3', 'the record administrator names the policy again');
+select is((select state || ',' || purpose || ',' || retention_policy_version from public.client_records where id = pg_temp.u(418)), 'archived,Purposemark 418,2',
+          'the record is as it was, under the version of now');
+select is(pg_temp.row_of(pg_temp.run_as(2, pg_temp.preview_sql()), 'due', 418) ->> 'action', 'erase', 'and is judged by it: due');
+update public.retention_policies set retired_at = now() where id = pg_temp.u(523);
+select is(pg_temp.row_of(pg_temp.run_as(2, pg_temp.preview_sql()), 'to_review', 418) ->> 'reason', 'policy_retired', 'its policy retired, it is to review again');
+select is(pg_temp.j(pg_temp.change(2, 3, pg_temp.policy(502))) ->> 'revision', '4', 'another policy is named');
+select is(pg_temp.direct(format('update public.client_records set retention_policy_id = null, retention_policy_version = null, state = ''active'' where id = %L', pg_temp.u(418))),
+          'history_kept', 'a direct change of more than the policy stays refused');
+select is(pg_temp.words(pg_temp.run_as(2, pg_temp.run_sql(925, pg_temp.list(418))), 'done', 'outcome'), '418 erased', 'and the record goes as the policy named says');
 
 -- ── who reads the acts ──────────────────────────────────────────────────────────────────────────────────────────────
 select is((select required_permission from public.export_tables where table_name = 'client_record_disposals'), 'auditClientRecords',
@@ -418,6 +465,9 @@ select is((select count(*)::int from public.client_record_note_revisions where m
 select is((select string_agg(distinct d.cause || ' ' || d.action || ' ' || pg_temp.n(d.disposed_by_member_id), ',') from public.client_record_disposals d
             where d.member_id = pg_temp.u(205) and d.request_id is null), 'membership_erasure erase 205', 'each act says that the membership was erased');
 select ok(exists (select 1 from public.client_records where id = pg_temp.u(411)), 'another client''s record stays');
+select is(pg_temp.run_as(1, format('select public.client_record_create_v1(%L, gen_random_uuid(), %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(m), 'x', 'operational')) like 'ERR DKN01 this page is closed to you',
+          gone, 'a new record ' || what)
+  from (values (205, true, 'for who has erased their membership is refused, like for nobody'), (206, false, 'for who is there is written')) x(m, gone, what);
 select is(pg_temp.words(pg_temp.run_as(2, pg_temp.run_sql(950, pg_temp.list(404, 405))), 'left_out', 'reason'), '404 held, 405 held',
           'while the hold is in place no run takes them');
 do $d$ begin
@@ -427,7 +477,7 @@ end $d$;
 select is(pg_temp.words(pg_temp.run_as(2, pg_temp.preview_sql()), 'due', 'cause'), '404 membership_erasure, 405 membership_erasure',
           'once released they are due, the archived one too, because the membership was erased');
 select is(pg_temp.words(pg_temp.run_as(2, pg_temp.run_sql(951, pg_temp.list(404, 405))), 'done', 'outcome'), '404 erased, 405 erased', 'and are erased');
-select ok(exists (select 1 from public.client_records where id = pg_temp.u(401) and state = 'anonymised'), 'what was anonymised before stays: it is nobody''s');
+select ok((select count(*) from public.client_records where workspace_id = pg_temp.u(101) and state = 'anonymised') > 0, 'what was anonymised before stays: it is nobody''s');
 
 -- ── the business deleted ────────────────────────────────────────────────────────────────────────────────────────────
 -- a business without an active owner, the only one that can be deleted

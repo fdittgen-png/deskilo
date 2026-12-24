@@ -10,6 +10,8 @@ declare
   v_r public.client_records;
 begin
   perform pg_advisory_xact_lock_shared(hashtextextended('client_record_holds:' || p_workspace_id::text, 0));
+  -- a record being created for this client is written before this, and goes too, or waits and finds that they have left
+  perform 1 from public.members m where m.workspace_id = p_workspace_id and m.id = p_member for update;
   for v_r in select * from public.client_records r
               where r.workspace_id = p_workspace_id and r.member_id = p_member order by r.id for update loop
     if public.client_record_held(p_workspace_id, v_r.id) then

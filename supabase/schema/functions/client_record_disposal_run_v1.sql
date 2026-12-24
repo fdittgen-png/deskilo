@@ -15,6 +15,7 @@ declare
   v_whole boolean;
   v_today date := public.workspace_today(p_workspace_id);
   v_item record;
+  v_member uuid;
   v_r public.client_records;
   v_j record;
   v_reason text;
@@ -46,6 +47,10 @@ begin
   loop
     begin
       v_reason := null;
+      -- the client's row before the record, in the order of the erasure of a membership, so that the two never wait for
+      -- each other crosswise (the act that is kept refers to that row)
+      select r.member_id into v_member from public.client_records r where r.id = v_item.record_id and r.workspace_id = p_workspace_id;
+      perform 1 from public.members m where m.workspace_id = p_workspace_id and m.id = v_member for key share;
       select * into v_r from public.client_records r
        where r.id = v_item.record_id and r.workspace_id = p_workspace_id for update;
       if v_r.id is null or v_r.state = 'anonymised' then
@@ -69,8 +74,10 @@ begin
       else
         v_left := v_left || jsonb_build_object('record_id', v_item.record_id, 'reason', v_reason);
       end if;
-    exception when others then
-      -- this record's part is undone whole; why is not told, a message of the machine may carry content
+    exception when integrity_constraint_violation or data_exception or transaction_rollback or lock_not_available
+                or raise_exception or sqlstate 'DKO01' or sqlstate 'DKX06' then
+      -- what a record, its rules or a lock can answer: this record's part is undone whole; why is not told, a message of
+      -- the machine may carry content. A fault of the server beyond these ends the run, with nothing done
       v_failed := v_failed || jsonb_build_object('record_id', v_item.record_id, 'reason', 'failed');
     end;
   end loop;

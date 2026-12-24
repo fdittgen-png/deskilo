@@ -17,6 +17,8 @@ AS $function$
               when p.effective_from > p_day then 'policy_not_in_force'
               -- the terms of the version the record names are not kept, so those of now are not taken for them
               when p.version <> r.retention_policy_version then 'policy_changed'
+              -- archived as its policy ends it: nothing is left to do
+              when r.state = 'archived' and p.end_action = 'archive' then 'not_due'
               when p.period_months is null then 'no_period'
               when p.clock_start = 'last_contact' and s.to_come then 'not_due'
               when d.due_on <= p_day then 'due'
@@ -43,5 +45,4 @@ AS $function$
                                    else (c.start_on + make_interval(months => p.period_months))::date end as due_on) d
    where r.workspace_id = p_workspace_id and (p_record_id is null or r.id = p_record_id)
      and r.state <> 'anonymised'
-     and not (r.state = 'archived' and r.erase_asked_at is null and p.end_action is not distinct from 'archive')
 $function$
