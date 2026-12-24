@@ -3954,11 +3954,19 @@ Vous voulez tout ce qui concerne un article au même endroit, et modifier chaque
 
 Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** : il s’ouvre comme une page à part. Sur une tablette tenue à l’horizontale ou un ordinateur, double-cliquez sa ligne, appuyez sur Entrée ou choisissez **Ouvrir** : il s’ouvre à côté de la liste, qui garde sa recherche, ses filtres et sa sélection. Chaque partie de la page a sa propre action, nommée d’après ce qu’elle modifie :
 
-- **Aperçu** : le prix, la TVA, l’unité, le code-barres et le dernier coût connu. **Modifier le nom, le prix et la TVA** ouvre l’éditeur du service.
+- **Aperçu** : le prix, la TVA, l’unité, le code-barres et le dernier coût connu. **Modifier le nom, le prix et la TVA** ouvre le formulaire **Modifier l’article**.
 - **Stock** : ce qui est en stock et l’emplacement de rangement, de l’article ou de chaque variante, et **Où il se trouve** : les premiers emplacements qui le contiennent (**Voir tous les emplacements** les montre tous). **Changer l’emplacement de rangement** dit où l’article est rangé : son allée, son étagère ou son bac. C’est un conseil pour le rangement, l’inventaire et le prélèvement : le stock peut être ailleurs, et le changer ne déplace rien. **Modifier les unités, les codes et le suivi** ouvre les réglages du stock de l’article.
 - **Groupe et puces**, là où l’entreprise les utilise : le groupe de l’article. **Changer de groupe** le déplace et montre d’où vient chaque réglage ; **Modifier les puces** lie ou retire ses puces.
 - **Variantes** : les variantes en vente, avec leurs propres prix. **Modifier les variantes** en ajoute ou les change.
 - **Articles fournisseur** : les articles de fournisseurs qui désignent cet article. **Modifier les articles fournisseur** en associe un autre. Un article qui ne nomme pas d'unité propre suit l'unité dans laquelle le groupe de son article l'achète ; le premier choix de la liste, **Du groupe de l'article**, ramène au groupe. **Que commander** et la commande brouillon qui en est tirée achètent dans cette unité, en unités entières. Le prix est dans la devise des commandes à ce fournisseur, sinon dans celle de votre entreprise ; **Autre devise** la change. La liste dit ce que demande chaque fournisseur, par exemple **Atelier Plume · AP-204 · 215,00 € par pièce · 5 jours**. **Ne plus utiliser cet article** prend effet aussitôt, et **Annuler** revient en arrière : un article arrêté figure sous **Plus utilisés**, ne propose ni prix ni commande, et **Utiliser de nouveau cet article** le remet en usage.
+
+**Nouvel article** et **Modifier l’article** sont un seul formulaire. Il demande le nom, le **Prix TTC** avec le **Taux de TVA** à côté, l’unité dans laquelle l’article est **compté**, son code-barres et son emplacement d’origine. Sous le prix figure ce qui reste hors TVA, calculé pendant la saisie ; une entreprise qui ne facture pas de TVA voit un prix et aucun taux. Un nouvel article commence avec le taux du dernier article créé et, s’il n’y a qu’un emplacement, avec celui-ci.
+
+- **Plus** affiche la **Description** et l’**Unité de vente**, qui suit l’unité tant que vous n’en choisissez pas une autre. Pour un article existant, **Catégorie, promotion et page publique** ouvre le reste par-dessus le formulaire : ce que vous avez saisi reste en place et est enregistré avec le formulaire.
+- **Si une partie seulement a été enregistrée**, le formulaire reste ouvert et indique ce qui est enregistré, ce qui ne l’est pas et pourquoi. Enregistrez à nouveau : seul le reste est envoyé.
+- **Si quelqu’un d’autre a modifié l’article entre-temps**, le formulaire indique ce qui est enregistré maintenant. Un champ que vous n’avez pas touché prend la nouvelle valeur. Vérifiez les champs et enregistrez à nouveau.
+- **Si les taux de TVA ou les emplacements ne peuvent pas être lus**, le formulaire le dit et propose **Réessayer**.
+- **Qui peut modifier quoi.** Le nom, le prix, le taux et la description demandent le droit de gérer les services, le reste celui de gérer le stock. Ce que vous ne pouvez pas modifier est grisé, avec le droit nécessaire.
 
 **Bon à savoir**
 

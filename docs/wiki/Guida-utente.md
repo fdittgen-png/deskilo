@@ -3954,11 +3954,19 @@ Lei vuole tutto ciò che riguarda un articolo in un solo posto, e modificare ogn
 
 Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: si apre come una pagina a sé. Su un tablet tenuto in orizzontale o su un computer, faccia doppio clic sulla sua riga, prema Invio su di essa o scelga **Apri**: si apre accanto alla lista, che conserva la sua ricerca, i suoi filtri e la sua selezione. Ogni parte della pagina ha la sua azione, che porta il nome di ciò che modifica:
 
-- **Panoramica**: il prezzo, l’IVA, l’unità, il codice a barre e l’ultimo costo noto. **Modifica nome, prezzo e IVA** apre l’editor del servizio.
+- **Panoramica**: il prezzo, l’IVA, l’unità, il codice a barre e l’ultimo costo noto. **Modifica nome, prezzo e IVA** apre il modulo **Modifica l’articolo**.
 - **Magazzino**: ciò che è disponibile e l’ubicazione abituale, dell’articolo o di ogni variante, e **Dove si trova**: le prime ubicazioni che lo contengono (**Tutte le ubicazioni** le mostra tutte). **Modifica l’ubicazione abituale** dice dove va l’articolo: la sua corsia, scaffale o cassetto. È un’indicazione per sistemare, contare e prelevare: la merce può stare altrove e cambiarla non sposta nulla. **Modifica unità, codici e tracciamento** apre le impostazioni di magazzino dell’articolo.
 - **Gruppo e tag**, dove l’attività li usa: il gruppo dell’articolo. **Modifica il gruppo** lo sposta e mostra da dove viene ogni impostazione; **Modifica i tag** associa o ritira i suoi tag.
 - **Varianti**: le varianti in vendita, con i loro prezzi. **Modifica le varianti** ne aggiunge o le cambia.
 - **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro. Un articolo senza unità propria segue l'unità in cui il gruppo del suo articolo lo acquista; la prima scelta dell'elenco, **Dal gruppo dell'articolo**, riporta al gruppo. **Cosa ordinare** e l'ordine in bozza che ne nasce acquistano in quell'unità, in unità intere. Il prezzo è nella valuta degli ordini a quel fornitore, altrimenti in quella della Sua attività; **Altra valuta** la cambia. L'elenco dice che cosa chiede ciascun fornitore, per esempio **Atelier Plume · AP-204 · 215,00 € per pezzo · 5 giorni**. **Non usare più questo articolo** vale subito, e **Annulla** torna indietro: un articolo così sta sotto **Non più usati**, non propone né prezzo né ordine, e **Usare di nuovo questo articolo** lo riporta in uso.
+
+**Nuovo articolo** e **Modifica l’articolo** sono un unico modulo. Chiede il nome, il **Prezzo IVA inclusa** con l’**Aliquota IVA** accanto, l’unità in cui l’articolo è **contato**, il codice a barre e la posizione abituale. Sotto il prezzo c’è quanto resta prima dell’IVA, calcolato mentre scrive; un’azienda che non applica l’IVA vede un prezzo e nessuna aliquota. Un nuovo articolo parte dall’aliquota dell’ultimo articolo creato e, se c’è una sola posizione, da quella.
+
+- **Altro** mostra la **Descrizione** e l’**Unità di vendita**, che segue l’unità finché Lei non ne sceglie un’altra. Per un articolo esistente, **Categoria, promozione e pagina pubblica** apre il resto sopra il modulo: ciò che ha scritto rimane e viene salvato con il modulo.
+- **Se è stata salvata solo una parte**, il modulo resta aperto e indica che cosa è salvato, che cosa no e perché. Salvi di nuovo: viene inviato solo il resto.
+- **Se nel frattempo qualcun altro ha modificato l’articolo**, il modulo indica che cosa è salvato ora. Un campo che Lei non ha toccato prende il nuovo valore. Controlli i campi e salvi di nuovo.
+- **Se le aliquote IVA o le posizioni non si possono leggere**, il modulo lo dice e propone **Riprova**.
+- **Chi può modificare che cosa.** Nome, prezzo, aliquota e descrizione richiedono il diritto di gestire i servizi, il resto quello di gestire le scorte. Ciò che Lei non può modificare è in grigio, con il diritto necessario.
 
 **Da sapere**
 

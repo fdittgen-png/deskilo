@@ -93,22 +93,25 @@ void main() {
         expect(tester.getSize(edit).shortestSide, greaterThanOrEqualTo(48));
         expect(find.descendant(of: edit, matching: find.text(_en.stockItemEditDetails)), findsOneWidget, reason: 'the edit says what it edits');
         await tapItemAction(tester, 'stock-item-edit-i-Tea');
-        await tester.enterText(find.byKey(const ValueKey('services-price')), '15');
-        await tester.ensureVisible(find.byKey(const ValueKey('services-save')));
-        await tester.tap(find.byKey(const ValueKey('services-save')));
+        await tester.enterText(find.byKey(const ValueKey('stock-new-item-price')), '15');
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-new-item-save')));
+        await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
         await _settle(tester);
         expect(money.services.singleWhere((s) => s.id == 'i-Tea').priceCents, 1500);
         final overview = find.byKey(const ValueKey('stock-item-section-overview'));
         expect(find.descendant(of: overview, matching: find.text('€15.00')), findsOneWidget, reason: 'back on the item, the new price');
       });
 
-      testWidgets('a member who manages the stock but not the services has no Edit for the price (#4470)', (tester) async {
+      testWidgets('a member who manages the stock but not the services opens the form and cannot change the price', (tester) async {
         final money = DemoMoney()
           ..services.add(const ServiceItem(id: 'i-Tea', workspaceId: 'ws-1', name: 'Tea', priceCents: 300, active: true));
         await _open(tester, FakeItemConfig(), size, held: _manage, money: money, registry: FakeItemRegistry(money: money));
         await openStockItem(tester, 'i-Tea');
-        expect(itemAction('stock-item-edit-i-Tea'), findsNothing);
         expect(itemAction('stock-edit-item-i-Tea'), findsOneWidget, reason: 'the stock settings stay');
+        await tapItemAction(tester, 'stock-item-edit-i-Tea');
+        expect(find.byKey(const ValueKey('stock-item-form-services-by')), findsOneWidget, reason: 'it says who changes the price');
+        final price = find.descendant(of: find.byKey(const ValueKey('stock-new-item-price')), matching: find.byType(TextField));
+        expect(tester.widget<TextField>(price).enabled, isFalse);
       });
 
       testWidgets('a row shows price, what is on hand and the home address; the item shows barcode and cost', (tester) async {

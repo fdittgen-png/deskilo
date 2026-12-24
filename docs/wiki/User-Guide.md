@@ -3954,11 +3954,19 @@ You want everything about one item in one place, and to change each part where y
 
 Tap an item's card in **Stock → Items** on a phone: it opens as a page of its own. On a tablet held sideways or a computer, double-click its line, press Enter on it or choose **Open**: it opens beside the list, which keeps its search, filters and selection. Each part of the page has its own action, named for what it changes:
 
-- **Overview**: the price, the VAT, the unit, the barcode and the last known cost. **Edit name, price and VAT** opens the service's editor.
+- **Overview**: the price, the VAT, the unit, the barcode and the last known cost. **Edit name, price and VAT** opens the form **Edit item**.
 - **Stock**: what is on hand and the home place, of the item or of each variant, and **Where it is**: the first places that hold it (**See every place** lists them all). **Change home place** says where the item belongs: its aisle, shelf or bin. It is advice for putting away, counting and picking: stock may sit elsewhere, and changing it moves nothing. **Edit units, codes and tracking** opens the item's stock settings.
 - **Group and tags**, where the business uses them: the group the item is in. **Change group** moves it and shows where each setting comes from; **Edit tags** binds or retires its tags.
 - **Variants**: the variants on sale, with their own prices. **Edit variants** adds or changes them.
 - **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group. **What to order** and the draft order made from it buy in that unit, in whole units. The price stands in the currency of the supplier's orders, else in your business's own; **Other currency** changes it. The list says what each supplier charges, for example **Atelier Plume · AP-204 · €215.00 per piece · 5 days**. **Stop using this article** takes effect at once, and **Undo** takes it back: a stopped article stands under **No longer used**, proposes no price and no order, and **Use this article again** brings it back.
+
+**New item** and **Edit item** are one form. It asks the name, the **Price incl. VAT** with the **VAT rate** beside it, what the item is **Counted in**, its barcode and its home place. Under the price stands what is left before VAT, worked out as you type; a business that charges no VAT sees a price and no rate. A new item starts with the rate of the item made last, and with the only place where there is just one.
+
+- **More** shows the **Description** and the **Sale unit**, which follows the unit until you choose another. For an item already kept, **Category, promotion and public page** opens the rest of it over the form: what you typed stays, and is saved when you save the form.
+- **When only a part was saved**, the form stays open, names what is saved and what is not, and why. Press save again: only the rest is sent.
+- **When somebody else changed the item in the meantime**, the form says what is stored now. A field you had not touched takes the new value. Check the fields and save again.
+- **When the VAT rates or the places cannot be read**, the form says so and offers **Try again**.
+- **Who may change what.** Name, price, rate and description need the right to manage services, the rest the right to manage the stock. What you may not change is shown greyed out, with the right it needs.
 
 **Good to know**
 

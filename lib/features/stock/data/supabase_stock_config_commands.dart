@@ -32,7 +32,7 @@ class SupabaseStockConfigCommands implements StockConfigCommands {
             'default_purchase_unit, default_purchase_factor_num, default_purchase_factor_den, '
             'default_receive_unit, default_receive_factor_num, default_receive_factor_den, '
             'item_units!item_units_workspace_id_item_id_fkey(unit, factor_num, factor_den, default_purchase, default_sale, price_cents), '
-            'item_codes!item_codes_workspace_id_item_id_fkey(code, kind, unit), '
+            'item_codes!item_codes_workspace_id_item_id_fkey(code, kind, unit, variant_id), '
             'stock_movements!stock_movements_workspace_id_item_id_fkey(id)',
           )
           .eq('workspace_id', workspaceId)

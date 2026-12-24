@@ -56622,7 +56622,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockItemAttentionNoPrice => 'Sans prix';
 
   @override
-  String get stockItemEditDetails => 'Modifier le nom, le prix et la TVA';
+  String get stockItemEditDetails => 'Modifier l’article';
 
   @override
   String get stockItemEditGroup => 'Changer de groupe';
@@ -56659,6 +56659,38 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockItemFilterNoHome => 'Sans emplacement de rangement';
 
   @override
+  String stockItemFormBeforeVat(String net, String rate) {
+    return '$net HT · TVA $rate';
+  }
+
+  @override
+  String stockItemFormMoved(String stored) {
+    return 'Quelqu’un d’autre a modifié cet article entre-temps. Enregistré maintenant : $stored. Vérifiez les champs et enregistrez à nouveau.';
+  }
+
+  @override
+  String stockItemFormPartly(String saved, String open, String reason) {
+    return 'Enregistré : $saved. Non enregistré : $open. $reason';
+  }
+
+  @override
+  String get stockItemFormPriceVat => 'Prix TTC';
+
+  @override
+  String get stockItemFormServiceSettings =>
+      'Catégorie, promotion et page publique';
+
+  @override
+  String stockItemFormServicesBy(String permission) {
+    return 'Le nom, le prix, le taux de TVA et la description sont modifiés par une personne qui a le droit « $permission ».';
+  }
+
+  @override
+  String stockItemFormStockBy(String permission) {
+    return 'L’unité, le code-barres, l’emplacement et l’unité de vente sont modifiés par une personne qui a le droit « $permission ».';
+  }
+
+  @override
   String get stockItemNewBarcode => 'Code-barres (facultatif)';
 
   @override
@@ -56675,11 +56707,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockItemNewOption => 'Créer un nouvel article';
-
-  @override
-  String stockItemNewPrice(String currency) {
-    return 'Prix ($currency)';
-  }
 
   @override
   String get stockItemNewPriceInvalid => 'Saisissez un prix, ou laissez vide.';
@@ -56702,6 +56729,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockItemNothingOnHand => 'Aucun n’est en stock.';
+
+  @override
+  String get stockItemPartHome => 'emplacement';
+
+  @override
+  String get stockItemPartItem => 'le nouvel article';
+
+  @override
+  String get stockItemPartSaleUnit => 'unité de vente';
+
+  @override
+  String get stockItemPartService => 'nom, prix, taux de TVA et description';
+
+  @override
+  String get stockItemPartSettings => 'unité et code-barres';
 
   @override
   String get stockItemPlacesTitle => 'Où il se trouve';

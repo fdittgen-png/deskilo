@@ -3786,11 +3786,19 @@ Quiere todo lo de un artículo en un solo sitio, y cambiar cada parte donde la l
 
 En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículos**: se abre como una página propia. En una tableta en horizontal o un ordenador, haga doble clic en su línea, pulse Intro sobre ella o elija **Abrir**: se abre junto a la lista, que conserva su búsqueda, sus filtros y su selección. Cada parte de la página tiene su propia acción, nombrada por lo que cambia:
 
-- **Resumen**: el precio, el IVA, la unidad, el código de barras y el último coste conocido. **Editar nombre, precio e IVA** abre el editor del servicio.
+- **Resumen**: el precio, el IVA, la unidad, el código de barras y el último coste conocido. **Editar nombre, precio e IVA** abre el formulario **Editar el artículo**.
 - **Existencias**: lo que hay disponible y la ubicación habitual, del artículo o de cada variante, y **Dónde está**: las primeras ubicaciones que lo tienen (**Ver todas las ubicaciones** las muestra todas). **Cambiar la ubicación habitual** dice dónde va el artículo: su pasillo, estante o cajón. Es una indicación para colocar, contar y preparar: el stock puede estar en otro sitio, y cambiarla no mueve nada. **Editar unidades, códigos y seguimiento** abre los ajustes de existencias del artículo.
 - **Grupo y etiquetas**, donde el negocio los usa: el grupo del artículo. **Cambiar de grupo** lo mueve y muestra de dónde viene cada ajuste; **Editar etiquetas** vincula o retira sus etiquetas.
 - **Variantes**: las variantes a la venta, con sus propios precios. **Editar variantes** añade o cambia variantes.
 - **Artículos del proveedor**: los artículos de proveedores que designan este artículo. **Editar artículos del proveedor** asocia otro. Un artículo sin unidad propia sigue la unidad en la que el grupo de su artículo lo compra; la primera opción de la lista, **Del grupo del artículo**, vuelve al grupo. **Qué pedir** y el pedido borrador que se hace con la lista compran en esa unidad, en unidades enteras. El precio está en la moneda de los pedidos a ese proveedor, si no en la de su empresa; **Otra moneda** la cambia. La lista dice lo que cobra cada proveedor, por ejemplo **Atelier Plume · AP-204 · 215,00 € por pieza · 5 días**. **Dejar de usar este artículo** vale de inmediato, y **Deshacer** lo revierte: un artículo así figura en **Ya no se usan**, no propone precio ni pedido, y **Volver a usar este artículo** lo recupera.
+
+**Nuevo artículo** y **Editar el artículo** son un mismo formulario. Pide el nombre, el **Precio con IVA** con el **Tipo de IVA** al lado, la unidad en que se **cuenta** el artículo, su código de barras y su ubicación habitual. Debajo del precio figura lo que queda antes del IVA, calculado mientras escribe; una empresa que no cobra IVA ve un precio y ningún tipo. Un artículo nuevo empieza con el tipo del último artículo creado y, si solo hay una ubicación, con esa.
+
+- **Más** muestra la **Descripción** y la **Unidad de venta**, que sigue a la unidad hasta que usted elija otra. En un artículo existente, **Categoría, promoción y página pública** abre el resto encima del formulario: lo que ha escrito se queda y se guarda con el formulario.
+- **Si solo se guardó una parte**, el formulario sigue abierto e indica qué está guardado, qué no y por qué. Guarde de nuevo: solo se envía el resto.
+- **Si otra persona cambió el artículo mientras tanto**, el formulario indica lo que está guardado ahora. Un campo que usted no ha tocado toma el valor nuevo. Compruebe los campos y guarde de nuevo.
+- **Si no se pueden leer los tipos de IVA o las ubicaciones**, el formulario lo dice y ofrece **Reintentar**.
+- **Quién puede cambiar qué.** El nombre, el precio, el tipo y la descripción requieren el derecho a gestionar los servicios; lo demás, el derecho a gestionar las existencias. Lo que usted no puede cambiar aparece en gris, con el derecho que hace falta.
 
 **Conviene saber**
 

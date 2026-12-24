@@ -55956,7 +55956,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockItemAttentionNoPrice => 'No price';
 
   @override
-  String get stockItemEditDetails => 'Edit name, price and VAT';
+  String get stockItemEditDetails => 'Edit item';
 
   @override
   String get stockItemEditGroup => 'Change group';
@@ -55992,6 +55992,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockItemFilterNoHome => 'Without a home place';
 
   @override
+  String stockItemFormBeforeVat(String net, String rate) {
+    return '$net before VAT · VAT $rate';
+  }
+
+  @override
+  String stockItemFormMoved(String stored) {
+    return 'Somebody else changed this item in the meantime. Stored now: $stored. Check the fields and save again.';
+  }
+
+  @override
+  String stockItemFormPartly(String saved, String open, String reason) {
+    return 'Saved: $saved. Not saved: $open. $reason';
+  }
+
+  @override
+  String get stockItemFormPriceVat => 'Price incl. VAT';
+
+  @override
+  String get stockItemFormServiceSettings =>
+      'Category, promotion and public page';
+
+  @override
+  String stockItemFormServicesBy(String permission) {
+    return 'Name, price, VAT rate and description are changed by someone with the permission “$permission”.';
+  }
+
+  @override
+  String stockItemFormStockBy(String permission) {
+    return 'Unit, barcode, home place and sale unit are changed by someone with the permission “$permission”.';
+  }
+
+  @override
   String get stockItemNewBarcode => 'Barcode (optional)';
 
   @override
@@ -56008,11 +56040,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockItemNewOption => 'Create a new item';
-
-  @override
-  String stockItemNewPrice(String currency) {
-    return 'Price ($currency)';
-  }
 
   @override
   String get stockItemNewPriceInvalid => 'Enter a price, or leave it empty.';
@@ -56034,6 +56061,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockItemNothingOnHand => 'None of it is in stock.';
+
+  @override
+  String get stockItemPartHome => 'home place';
+
+  @override
+  String get stockItemPartItem => 'the new item';
+
+  @override
+  String get stockItemPartSaleUnit => 'sale unit';
+
+  @override
+  String get stockItemPartService => 'name, price, VAT rate and description';
+
+  @override
+  String get stockItemPartSettings => 'unit and barcode';
 
   @override
   String get stockItemPlacesTitle => 'Where it is';
