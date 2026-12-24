@@ -43,6 +43,8 @@ void main() {
       ).allMatches(text)) {
         final uri = m.group(1)!;
         if (uri.contains(':') &&
+            // Dart's own timer; files and the network stay out.
+            uri != 'dart:async' &&
             !uri.startsWith('package:flutter/') &&
             !uri.startsWith('package:deskilo_task_recording/')) {
           bad.add('${f.path}: $uri');

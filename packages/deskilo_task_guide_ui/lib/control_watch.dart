@@ -7,7 +7,7 @@
 // Two things are done after a frame. Reading the place of the control that is
 // known already is cheap and happens each time, so the ring keeps up with a
 // page that scrolls. Searching the element tree is not: an animation draws
-// sixty frames a second, so a search waits until [AppDurations.controlSearch] has
+// sixty frames a second, so a search waits until [controlSearchPause] has
 // passed since the last one, and one that had to wait is made up for. Only
 // while a person who asked to be shown the control waits for its page to open
 // is it searched for after every frame, until it is there.
@@ -16,21 +16,30 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-import '../../../../core/ui/app_durations.dart';
-import '../ui_capture/ui_tree.dart';
+import 'control_names.dart';
+import 'ui_tree.dart';
+
+/// The least time between two searches of the page for the control a step
+/// names, while the app keeps drawing.
+const Duration controlSearchPause = Duration(milliseconds: 500);
 
 /// Keeps an eye on one control of the page that is open: where it is, that it
 /// is missing, or that there are several of its name.
 class ControlWatch {
-  /// [layerOf] is the layer that [place] is measured in, [isHere] whether the
+  /// [names] is how the host names its controls, [layerOf] the layer that
+  /// [place] is measured in, [isHere] whether the
   /// page of the control is open, [isAwaited] whether the person waits for it
   /// to be shown, and [onLooked] is told after each search.
   ControlWatch({
+    required this.names,
     required this.layerOf,
     required this.isHere,
     required this.isAwaited,
     required this.onLooked,
   });
+
+  /// How the host names its controls.
+  final ControlNames names;
 
   /// The layer the ring is drawn on; null while it is not laid out.
   final RenderObject? Function() layerOf;
@@ -91,7 +100,7 @@ class ControlWatch {
 
   /// The controls of the name on the page that is open, searched for now.
   List<Element> find() => switch (_name) {
-    final name? when isHere() => controlsNamed(name),
+    final name? when isHere() => controlsNamed(name, names),
     _ => const [],
   };
 
@@ -140,13 +149,13 @@ class ControlWatch {
     }
   }
 
-  /// Lets [AppDurations.controlSearch] pass before the next search; [due] says that there is
-  /// something to search for already.
+  /// Lets [controlSearchPause] pass before the next search; [due] says that
+  /// there is something to search for already.
   void _waitWith({required bool due}) {
     _due = due;
     _rest?.cancel();
     if (_name == null) return;
-    _rest = Timer(AppDurations.controlSearch, () {
+    _rest = Timer(controlSearchPause, () {
       if (_due) look();
     });
   }
