@@ -33,16 +33,41 @@ if ! grep -qi '^Location: /welcome/#top$' "$scratch/root.normalized"; then
   echo 'root redirect does not target the welcome page' >&2
   exit 1
 fi
-for path in /welcome/ /guide/en.html /guide/setup-en.html /app/ /app/main.dart.js /app/money /healthz /BUILD.txt; do
-  code=$(curl -sS --max-time 5 -o /dev/null -w '%{http_code}' "$base$path")
-  echo "$path -> $code"
-  [ "$code" = 200 ] || { echo "$path: expected 200, got $code" >&2; exit 1; }
+# Asks the server for one path and stops unless it answers with a file.
+answers() {
+  local code
+  code=$(curl -sS --max-time 5 -o /dev/null -w '%{http_code}' "$base$1")
+  echo "$1 -> $code"
+  [ "$code" = 200 ] || { echo "$1: expected 200, got $code" >&2; exit 1; }
+}
+for path in /welcome/ /guide/en.html /guide/setup-en.html /app/ /app/money /healthz /BUILD.txt; do
+  answers "$path"
 done
 curl -fsS --max-time 5 "$base/app/" > "$scratch/index.html"
 if ! grep -Fq '<base href="/app/">' "$scratch/index.html"; then
   echo 'app base href is not /app/' >&2
   exit 1
 fi
+# The host lets browsers keep a script or a stylesheet for 31 days: only an address
+# that carries the build brings a returning visitor the new one.
+tr '\n' ' ' < "$scratch/index.html" | grep -oE '<(script|link)[[:space:]][^>]*>' \
+  | sed -nE "s/.*[[:space:]](src|href)=[\"']([^\"']+)[\"'].*/\2/p" \
+  | grep -E '^[^?#]*\.(css|m?js)([?#]|$)' > "$scratch/named.txt" || true
+[ -s "$scratch/named.txt" ] || { echo 'the app entry names no script' >&2; exit 1; }
+while IFS= read -r name; do
+  [[ "$name" == *"?v=$source_sha" ]] || { echo "$name: the app entry names it without the commit $source_sha" >&2; exit 1; }
+  case "$name" in
+    /*) answers "$name" ;;
+    *) answers "/app/$name" ;;
+  esac
+done < "$scratch/named.txt"
+# The program, a part it loads later and an asset lie in the folder of the build.
+folder="b/$source_sha"
+part=$(find "$site/public/$folder" -maxdepth 1 -name 'main.dart.js_*.part.js' 2>/dev/null | sort | sed -n '1s|.*/||p' || true)
+[ -n "$part" ] || { echo "no part of the program in $folder/" >&2; exit 1; }
+for path in main.dart.js "$part" assets/FontManifest.json; do
+  answers "/app/$folder/$path"
+done
 curl -fsS --max-time 5 "$base/app/money" > "$scratch/deep-link.html"
 cmp -s "$scratch/index.html" "$scratch/deep-link.html" || { echo 'app deep link did not return the app entry' >&2; exit 1; }
 curl -fsS --max-time 5 "$base/BUILD.txt" > "$scratch/build.txt"
