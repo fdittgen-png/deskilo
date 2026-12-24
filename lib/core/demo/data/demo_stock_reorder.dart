@@ -11,7 +11,6 @@ import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_ledger_rules.dart';
 import 'package:deskilo/features/stock/domain/stock_reorder.dart';
-import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'demo_stock_ids.dart';
@@ -54,8 +53,18 @@ class DemoStockOutlook {
   }
 }
 
-/// The preferred article of an item with the name of its supplier and the unit it is bought in.
-typedef _Article = ({SupplierItemMapping mapping, String supplierName, String unit});
+/// The preferred article of an item: its supplier, its reference and unit, and what an order takes from it. The price is
+/// per unit, in minor units of the currency.
+typedef _Article = ({
+  String supplierId,
+  String supplierName,
+  String ref,
+  String unit,
+  int? priceCents,
+  String? currency,
+  ExactQuantity? multiple,
+  int leadDays,
+});
 
 /// The reorder points of a Demo business over its own ledger, and what they propose. Without [orders] (a test's bare
 /// ledger) nothing is on its way and a draft is only counted here.
@@ -109,9 +118,14 @@ class DemoStockReorder implements StockReorder {
       for (final m in await _config.mappings(_workspaceId))
         if (m.active && _preferred.contains(m.id))
           m.itemId: (
-            mapping: m,
+            supplierId: m.supplierId,
             supplierName: names[m.supplierId] ?? '',
+            ref: m.articleRef,
             unit: m.purchaseUnit ?? (await _config.item(_workspaceId, m.itemId))?.inventoryUnit ?? '',
+            priceCents: m.terms.netPriceCents,
+            currency: m.terms.priceCurrency,
+            multiple: m.terms.orderMultiple == null ? null : ExactQuantity.parse('${m.terms.orderMultiple}'),
+            leadDays: m.terms.leadDays ?? 0,
           ),
     };
   }
@@ -120,7 +134,7 @@ class DemoStockReorder implements StockReorder {
   /// its own suppliers; null when no article is preferred.
   ({String id, String name})? _supplierOf(String itemId, _Article? article) {
     if (article == null) return null;
-    return _orders?.lastSupplierOf(itemId) ?? (id: article.mapping.supplierId, name: article.supplierName);
+    return _orders?.lastSupplierOf(itemId) ?? (id: article.supplierId, name: article.supplierName);
   }
 
   /// [quantity] raised to the next whole multiple the article is ordered in.
@@ -248,7 +262,7 @@ class DemoStockReorder implements StockReorder {
           itemId: r.itemId,
           itemName: r.itemName,
           siteCode: r.siteCode,
-          articleRef: article.mapping.articleRef,
+          articleRef: article.ref,
           unit: article.unit,
           quantity: r.proposed!,
         ),
@@ -298,22 +312,18 @@ class DemoStockReorder implements StockReorder {
     var (without, lead) = (0, 0);
     final drafted = <DemoReplenishedLine>[];
     for (final l in lines) {
-      final (:mapping, supplierName: _, :unit) = used[l.itemId]!;
-      final terms = mapping.terms;
-      final price = terms.netPriceCents;
+      final article = used[l.itemId]!;
+      final (:priceCents, :multiple) = (priceCents: article.priceCents, multiple: article.multiple);
       // a price in another currency than the order's is never read as an amount of it
-      final priced = price != null && terms.priceCurrency == orders.currency;
+      final priced = priceCents != null && article.currency == orders.currency;
       if (!priced) without++;
-      if ((terms.leadDays ?? 0) > lead) lead = terms.leadDays!;
+      if (article.leadDays > lead) lead = article.leadDays;
       drafted.add((
         itemId: l.itemId,
-        description: '${mapping.articleRef} ${l.itemName}',
-        unit: unit,
-        quantity: switch (terms.orderMultiple) {
-          final multiple? => _wholeMultiple(l.quantity, ExactQuantity.parse('$multiple')),
-          null => l.quantity,
-        },
-        unitPriceCents: priced ? price : 0,
+        description: '${article.ref} ${l.itemName}',
+        unit: article.unit,
+        quantity: multiple == null ? l.quantity : _wholeMultiple(l.quantity, multiple),
+        unitPriceCents: priced ? priceCents : 0,
       ));
     }
     final saved = await orders.saveReplenishment(

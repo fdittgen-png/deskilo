@@ -4,11 +4,14 @@
 // the list says it in one line; and an article that is not bought any more is stopped and used again, and overwrites nothing.
 import 'dart:async';
 
+import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/features/money/data/in_memory_supplier_contact_repository.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart';
+import 'package:deskilo/features/stock/application/stock_reads.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_drafts.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
+import 'package:deskilo/features/stock/presentation/stock_mapping_form.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -172,6 +175,26 @@ void main() {
       await tapArticle(tester, 'stock-mapping-demo-map-1');
       expect(find.text('Mugs at Atelier Lumi'), findsOneWidget);
     });
+  });
+
+  testWidgets('a form whose suppliers cannot be named keeps the supplier of the article', (tester) async {
+    final config = RecordedArticles();
+    final read = await StockReads(config).mappingsOf('ws-1', 'demo-item-mugs');
+    await openArticles(tester, config);
+    unawaited(
+      showStockMappingForm(
+        tester.element(find.byKey(const ValueKey('stock-mapping-add'))),
+        workspaceId: 'ws-1',
+        itemName: 'Mugs',
+        data: (item: read.item, mappings: read.mappings, suppliers: const [], variants: read.variants, inheritedUnit: null),
+        mapping: read.mappings.single,
+        format: AppFormat.fallback.copyWith(currencyCode: 'EUR'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(_en.stockMappingNewFor('Mugs')), findsOneWidget);
+    await tapArticle(tester, 'stock-mapping-save');
+    expect(config.sent.single.body['supplier_id'], 'demo-supplier-lumi');
   });
 
   group('an article that is not used any more', () {
