@@ -2,7 +2,7 @@
 //
 // The price of an item of the stock and the VAT inside it, as the list, the card and the item's page say it: a price a
 // customer pays, so a business that charges VAT reads "Price incl. VAT" and the rate; any other business reads "Price".
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate, VatRegime, vatRegimeFromWire;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -22,7 +22,7 @@ class StockItemPrices {
 
   /// The prices of the current business; a page that asks is drawn again when a rate or a service changes.
   factory StockItemPrices.watch(WidgetRef ref) => StockItemPrices(
-    chargesVat: ref.watch(currentWorkspaceProvider).value?.vatRegime == 'vat_registered',
+    chargesVat: vatRegimeFromWire(ref.watch(currentWorkspaceProvider).value?.vatRegime) == VatRegime.vatRegistered,
     rates: ref.watch(vatRatesProvider).value ?? const [], // empty-ok: an unread rate names no VAT, never a wrong one
     services: {for (final s in ref.watch(allServicesProvider).value ?? const <ServiceItem>[]) s.id: s}, // empty-ok: as above
   );

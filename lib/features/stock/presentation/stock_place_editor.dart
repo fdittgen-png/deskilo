@@ -21,8 +21,7 @@ import '../domain/stock_drafts.dart';
 import '../domain/stock_vocabularies.dart';
 import 'stock_config_text.dart';
 
-/// The kind of a place in the reader's language, for every kind the server knows, the road between two places included; a
-/// kind of a newer server is said in words too, never by its code.
+/// The kind of a place in the reader's language; a kind of a newer server is said in words too, never by its code.
 String stockPlaceKindLabel(AppLocalizations l10n, String kind) => switch (StockPlaceKind.of(kind)) {
   StockPlaceKind.site => l10n.stockPlaceKindSite,
   StockPlaceKind.warehouse => l10n.stockPlaceKindWarehouse,
@@ -31,7 +30,7 @@ String stockPlaceKindLabel(AppLocalizations l10n, String kind) => switch (StockP
   StockPlaceKind.bay => l10n.stockPlaceKindBay,
   StockPlaceKind.shelf => l10n.stockPlaceKindShelf,
   StockPlaceKind.bin => l10n.stockPlaceKindBin,
-  StockPlaceKind.unknown => kind == 'in_transit' ? l10n.stockPlaceInTransit : l10n.stockPlaceKindOther,
+  StockPlaceKind.unknown => l10n.stockPlaceKindOther,
 };
 
 /// What a place below a site is used for: picking or reserve.

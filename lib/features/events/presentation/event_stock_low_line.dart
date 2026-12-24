@@ -6,8 +6,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/i18n/app_format.dart' show AppFormat;
+import '../../../core/i18n/stock_quantity_text.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../stock/presentation/stock_place_text.dart' show stockQuantityText;
 import '../domain/workspace_event.dart';
 
 /// #5002 -- a quantity as the stock screens show it: at most [AppFormat.shownDecimals] decimals, rounded half away
