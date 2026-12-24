@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1364: a recurring supplier cost falls on the right days, changes its price from a day on, and ends. Days are given to
+-- 1365: a recurring supplier cost falls on the right days, changes its price from a day on, and ends. Days are given to
 -- the core by hand, so the expected values below hold on any day the file runs. Money: 24.99 a month from 22 June is
 -- six periods by 21 December, 149.94, the next on 22 December.
 begin;
@@ -288,7 +288,7 @@ do $j$ begin
     from unnest(array['2026-01-31', '2026-02-28', '2026-03-28']::date[]) d;
   update public.expense_schedules set occurrences_done = 3, next_due = '2026-04-28' where id = pg_temp.u(9011);
 end $j$;
--- BEGIN UPGRADE 1364_recurring_cost_dates.sql
+-- BEGIN UPGRADE 1365_recurring_cost_dates.sql
 -- The next day of every live schedule, worked out again by the number of periods it has written: a contract from
 -- 31 January that has written 31 January, 28 February and 28 March continues on 30 April. "The first date after the
 -- last one" would give it a second March, on the 31st. What is written stays. Only a day within the month is ever lost

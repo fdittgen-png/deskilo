@@ -99,7 +99,7 @@ void main() {
       scheduleFirstDates(startsOn: DateTime(2026, 1, 31), unit: ScheduleUnit.month, every: 1),
       [DateTime(2026, 1, 31), DateTime(2026, 2, 28), DateTime(2026, 3, 31)],
     );
-    // the same cases as supabase/tests/database/1364_recurring_cost_dates.sql
+    // the same cases as supabase/tests/database/1365_recurring_cost_dates.sql
     expect(
       scheduleFirstDates(startsOn: DateTime(2026, 1, 31), unit: ScheduleUnit.month, every: 1, count: 4).last,
       DateTime(2026, 4, 30),

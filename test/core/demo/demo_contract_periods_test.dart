@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The Demo runs a contract of the business as the server does: 24.99 a month from 22 June, read on 21 December, is six
-// periods, 149.94, the next on 22 December. The cases are those of supabase/tests/database/1364_recurring_cost_dates.sql.
+// periods, 149.94, the next on 22 December. The cases are those of supabase/tests/database/1365_recurring_cost_dates.sql.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/lease_commitment_repository.dart';
 import 'package:deskilo/core/demo/data/money/demo_contract_periods.dart';

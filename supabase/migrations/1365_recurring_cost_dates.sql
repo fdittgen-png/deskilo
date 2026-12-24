@@ -178,7 +178,7 @@ $fn$;
 revoke execute on function public.sweep_expense_schedules(uuid) from public, anon;
 grant execute on function public.sweep_expense_schedules(uuid) to authenticated;
 
--- BEGIN UPGRADE 1364_recurring_cost_dates.sql
+-- BEGIN UPGRADE 1365_recurring_cost_dates.sql
 -- The next day of every live schedule, worked out again by the number of periods it has written: a contract from
 -- 31 January that has written 31 January, 28 February and 28 March continues on 30 April. "The first date after the
 -- last one" would give it a second March, on the 31st. What is written stays. Only a day within the month is ever lost
@@ -211,7 +211,7 @@ begin
     $o$  return public.purchase_request_end(p_workspace_id, p_request_id, 'business_contract_save', v_digest,$o$,
     $n$  perform public.expense_schedule_run(v_id, public.workspace_today(p_workspace_id));
   return public.purchase_request_end(p_workspace_id, p_request_id, 'business_contract_save', v_digest,$n$);
-  if v_def is null then raise exception '1364: save_business_contract_v1 anchor missing' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1365: save_business_contract_v1 anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
 
   v_def := pg_temp.anchor_replace(
@@ -219,7 +219,7 @@ begin
     $o$    returning id into v_schedule;$o$,
     $n$    returning id into v_schedule;
     perform public.expense_schedule_run(v_schedule, public.workspace_today(l.workspace_id));$n$);
-  if v_def is null then raise exception '1364: settle_lease_charges_v1 anchor missing' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1365: settle_lease_charges_v1 anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- The charge replaced expects nothing from the new one's first day on. A lease needs the scheduled expenses, but a
@@ -236,7 +236,7 @@ begin
     perform public.expense_schedule_run(v_prev.schedule_id, public.workspace_today(l.workspace_id));
     perform public.expense_schedule_run(v_schedule, public.workspace_today(l.workspace_id));
   end if;$n$);
-  if v_def is null then raise exception '1364: add_lease_term_v1 anchor missing' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1365: add_lease_term_v1 anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- a lease that ended before today has its later periods written already: they go
@@ -245,7 +245,7 @@ begin
     $o$   where es.id in (select t.schedule_id from public.lease_terms t where t.lease_id = l.id);$o$,
     $n$   where es.id in (select t.schedule_id from public.lease_terms t where t.lease_id = l.id);
   perform public.expense_schedule_cut(t.schedule_id, p_effective_end) from public.lease_terms t where t.lease_id = l.id;$n$);
-  if v_def is null then raise exception '1364: give_lease_notice_v1 anchor missing' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1365: give_lease_notice_v1 anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- a rented room does not need the scheduled expenses, so its periods are written only while they are switched on
@@ -258,7 +258,7 @@ begin
        from public.expense_schedules es
       where es.contract_id = new.id and es.origin = 'workspace_contract' and es.status = 'active';
   end if;$n$);
-  if v_def is null then raise exception '1364: room_rental_commitment_sync anchor missing' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1365: room_rental_commitment_sync anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- a period no longer expected (its contract ended before it, its match was reversed) is not listed as open
@@ -266,7 +266,7 @@ begin
     pg_get_functiondef('public.purchase_commitment_page_v1(uuid, uuid, date, integer)'::regprocedure),
     $o$       and o.workspace_id = p_workspace_id$o$,
     $n$       and o.workspace_id = p_workspace_id and o.status <> 'rejected'$n$);
-  if v_def is null then raise exception '1364: purchase_commitment_page_v1 anchor missing' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1365: purchase_commitment_page_v1 anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $migration$;
@@ -577,4 +577,4 @@ select public.expense_categories_seed(w.id) from public.workspaces w;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1364);
+select public.set_deskilo_schema_version(1365);
