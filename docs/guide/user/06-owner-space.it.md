@@ -758,23 +758,16 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 
 **Da sapere**
 
-- Su uno schermo largo l'orario è la settimana come tabellone: una colonna per giorno con le sue lezioni in ordine di ora. Un tocco su una lezione la apre; **Aggiungi** in fondo a un giorno aggiunge una lezione quel giorno, che inizia quando finisce l'ultima o, in un giorno vuoto, quando inizia la giornata di lavoro dell'attività (il suo orario di lavoro). Le settimane di anticipo e i giorni di chiusura sono sopra il tabellone. Su un telefono è l'elenco per giorno.
+- L'orario è una settimana che vale per tutte. Lo mostri come calendario, **Per sala**, **Per professionista** o come **Elenco**. Un tocco su una lezione la apre, un tocco su un orario libero vi aggiunge una lezione. Le settimane di anticipo e i giorni di chiusura stanno sopra.
+- Trascini una lezione su un altro giorno o un'altra ora, ne tiri la fine, oppure la trascini su un'altra sala o un altro professionista. Viene salvata subito per tutte le date future, e **Annulla** la riporta com'era. Una lezione di una sola data sta nel Calendario, sotto **Corsi**.
 - Nessuna sessione si crea in un giorno di chiusura o festivo; una lezione del sabato o della domenica si crea come le altre.
 - Tocca la riga in alto che dice con quante settimane di anticipo, poi **Settimane di anticipo**, per cambiare con quante settimane di anticipo si creano le sessioni; ogni ora si aggiungono le successive.
 - Un professionista o una sala già occupati a quell'ora vengono rifiutati, e il messaggio dice il giorno.
 - **Quando l'ora cambia quel giorno** decide un'ora che il cambio d'ora salta o ripete: **Ora prima del cambio** o **Ora dopo il cambio**.
-- Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è.
-- Su uno schermo ampio, **Pianificazione settimanale** in **Lezioni e appuntamenti** mostra le sessioni della settimana con le **Sale delle sessioni** o i **Professionisti** in colonna e le ore verso il basso; le frecce e **Oggi** cambiano settimana. Se la Sua attività prenota anche dei posti, **Posti** e **Corsi** in alto nel **Calendario** passano dall'uno all'altro.
-- Con **Corsi** nel **Calendario**, **Avvisi** si trova accanto alle viste e conta ciò che attende la Sua decisione, quando il Suo spazio offre gli avvisi. Prendono il posto delle sessioni; scelga una vista per tornare al giorno in cui era.
-- Nella **Pianificazione settimanale**, **Progetti** accanto a **Professionisti** mostra il lavoro di progetto datato al posto delle lezioni, una colonna al giorno, ogni lavoro come la riga di una lezione; un tocco apre il suo progetto. È offerto a chi emette fatture dalle Vendite.
-- Nella **Pianificazione settimanale**, un clic su un orario libero (o N) aggiunge un nuovo corso, un corso trascinato su un altro giorno, un'altra ora o un'altra colonna sposta quella data, e un tocco su un corso lo sposta, gli assegna un'altra sala o un altro professionista, o annulla quella data. Ogni modifica va nella **Bozza** accanto alla settimana, dove può essere tolta; nulla raggiunge l'orario o chi prenota prima di **Pubblica**, che applica tutte le modifiche o nessuna. Quando una modifica non può più essere applicata (il corso è cambiato nel frattempo, una sala o un professionista è occupato), la bozza resta com'era e la pianificazione indica quella modifica, perché Lei possa toglierla o tornare alla bozza.
-- Dopo **Pubblica**, una data che qualcuno aveva prenotato mantiene l’orario, la sala e il professionista di prima, così nessuna prenotazione si sposta a sua insaputa. La pianificazione elenca allora queste date sotto **Date prenotate lasciate com’erano**, ciascuna con il suo corso, il giorno e l’ora; modificale una alla volta se devono cambiare anche loro.
-- Quando una modifica della bozza tocca una lezione che qualcuno ha prenotato, chiede sotto la sua riga nella **Bozza** (e nel modulo di quella data): **Lasciare la lezione com’era**, **Spostarla con le persone iscritte** o **Annullarla per le persone iscritte**. La risposta resta con la modifica e si applica a **Pubblica**, con il resto o per niente. Spostare lascia a ciascuno il suo posto e lo avvisa una volta, nel suo account e con una notifica; annullare libera le persone, restituisce ciò che ha pagato il loro posto (la lezione torna sul loro carnet) e avvisa ciascuna una volta. Un **Pubblica** ripetuto non avvisa nessuno due volte e non rimborsa nessuno due volte. Una data tolta dall’orario si lascia o si annulla, mai si sposta. Le due risposte funzionano sempre. Con gli **Avvisi di sessione** disattivati, lo spostamento o l’annullamento si applica comunque e nessuno viene avvisato: l’elenco dopo **Pubblica**, che nomina le lezioni lasciate, spostate e annullate, indica allora **I membri non vengono avvisati: gli avvisi sono disattivati.**
-- Su un telefono, la **Pianificazione settimanale** mostra un giorno come elenco; le frecce portano al giorno prima o dopo. Un tocco su una lezione apre le stesse scelte (un'altra ora, sala o professionista, un altro giorno della sua settimana, o quella data annullata), che vanno nella bozza; **Pubblica** si trova sotto l'elenco. Le nuove lezioni e la copia di una settimana si fanno alla scrivania.
-- **Copia la settimana scorsa** aggiunge alla bozza ogni lezione della settimana precedente che l'orario non riporta da sé (una lezione di una sola data), all'ora e nella sala in cui si è svolta; ogni copia indica la lezione da cui proviene, e una lezione già copiata in quel giorno non viene copiata di nuovo. Le lezioni settimanali restano fuori: tornano da sole.
+- Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è. **Ritirati** elenca queste lezioni, per ripristinarle.
 - Quando pianifica una lezione che tiene Lei e non ha ancora accettato di essere mostrato, il modulo della lezione lo chiede una volta: **Mostrare il mio nome ai clienti**. Solo Lei può accettare.
 
-**Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
+**Vedi anche:** [Pianificare le lezioni nel Calendario](help:user.sessions.planner) · [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### Un corso nell'orario
@@ -804,12 +797,35 @@ Più persone possono guidare insieme una lezione: insegnanti, che la danno, e or
 4. Salvi.
 
 - Chi prenota legge i nomi in quest'ordine, quelli di chi ha accettato di essere nominato.
-- Nella **Pianificazione settimanale** una lezione mostra chi la conduce e quante altre persone lo fanno, per esempio **+2**. La indichi per leggere tutti i nomi.
+- Nel Calendario, sotto **Corsi**, una lezione nomina tutti quelli che la conducono, prima la persona responsabile.
 - Un organizzatore trova la lezione tra le proprie, legge l'elenco presenze e registra gli arrivi. La nota della lezione e le schede dei clienti restano agli insegnanti.
-- Una data può avere persone e posti propri: tocchi la lezione nella **Pianificazione settimanale**, cambi **Insegnanti e organizzatori** o **Posti**, tocchi **Aggiungi alla bozza**, poi **Pubblica**. **Usa gli insegnanti e gli organizzatori dell’orario** e **Usa i posti dell’orario** ridanno alla data ciò che dice l'orario.
+- Una data può avere persone e posti propri: tocchi la lezione nel Calendario, sotto **Corsi**, cambi **Insegnanti e organizzatori** o **Posti**, tocchi **Aggiungi alla bozza**, poi **Pubblica**. **Usa gli insegnanti e gli organizzatori dell’orario** e **Usa i posti dell’orario** ridanno alla data ciò che dice l'orario.
 - Per chiudere una data alle prenotazioni, metta in **Posti** il numero di quelli già prenotati. Nessun altro può prenotare, e chi lo chiede attende un posto.
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Elenco presenze](help:user.sessions.roster)
+
+<!-- anchor: user.sessions.planner -->
+### Pianificare le lezioni nel Calendario
+
+**Destinatari:** Amministratore · Proprietario
+
+Una settimana non è come le altre: manca un insegnante, una sala è occupata, si aggiunge una lezione. La cambi nel Calendario; chi prenota non vede nulla finché Lei non pubblica.
+
+**Passaggi**
+
+1. Apra il [Calendario](app:/calendar) e scelga **Corsi**. Mostri i giorni come calendario, **Per sala**, **Per professionista** o come **Elenco**.
+2. Trascini una lezione sul nuovo giorno, sulla nuova ora, sulla nuova sala o sul nuovo professionista. Il Calendario chiede se cambia solo questa data o ogni settimana a partire da essa.
+3. Tocchi un orario libero, oppure **Nuovo corso**, per aggiungerne una. Tocchi una lezione per cambiarne le persone o i posti in quella data, oppure per scegliere **Annulla questa data**.
+4. Ogni modifica sta nella bozza, sotto i giorni. Tocchi **Rivedi** per leggere le modifiche o toglierne una, poi **Pubblica**.
+
+**Da sapere**
+
+- Chi ha prenotato la data che Lei sposta segue la lezione e viene avvisato una volta, a meno che gli **Avvisi di sessione** siano disattivati. In **Rivedi** può scegliere altrimenti: **Lasciare la lezione com’era**, **Spostarla con le persone iscritte** o **Annullarla per le persone iscritte**, che restituisce ciò che ha pagato il loro posto. Una modifica per ogni settimana lascia come sono le date già prenotate.
+- **Pubblica** applica tutte le modifiche o nessuna: se una non va più bene, la bozza resta e la nomina. Dopo, un elenco nomina le lezioni prenotate che sono rimaste, spostate o annullate, e ogni data che non è stata modificata perché la sua sala è occupata.
+- **Copia la settimana scorsa** aggiunge ogni lezione della settimana precedente che l'orario non riporta da sé. Una lezione già copiata non viene copiata di nuovo.
+- **Per progetto** dà a ogni progetto una riga con il suo lavoro datato; un tocco apre il progetto. È offerto a chi emette fatture dalle Vendite.
+
+**Vedi anche:** [Orario](help:user.sessions.timetable) · [Prenotare una sala](help:user.sessions.reserve-room) · [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views)
 
 <!-- anchor: user.sessions.products -->
 ### Carnet e abbonamenti
@@ -847,14 +863,16 @@ Prenota un posto nelle lezioni delle prossime settimane (8, se l'attività non i
 
 **Passaggi**
 
-1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, chi lo conduce e i posti — e su un telefono ogni corso è una scheda. Una lezione condotta da più persone nomina tutte quelle che hanno accettato di essere mostrate, prima la responsabile; se nessuna ha accettato, si legge **Professionista non indicato**. I giorni delle prossime due settimane hanno un pulsante ciascuno, e **Più tardi** mostra le lezioni successive. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto. Una lezione con un prezzo lo mostra con la sua IVA, oppure **Coperta dal Suo carnet** quando qualcosa che possiede la paga; una lezione gratuita non dice nulla di denaro.
-2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo.
-3. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
+1. Apra **Lezioni**. Le prossime lezioni stanno in un elenco per giorno; scelga **Settimana** o **Mese** e **Calendario** per vederle sulle loro ore. Ognuna nomina la sua sala, chi la conduce e quanti posti restano o quante persone attendono. Una lezione condotta da più persone nomina tutte quelle che hanno accettato di essere mostrate, prima la responsabile; se nessuna ha accettato, si legge **Professionista non indicato**. **Filtri** restringe l'elenco a una lezione, un professionista o un livello. Una lezione con un prezzo lo mostra con la sua IVA, oppure **Coperta dal Suo carnet** quando qualcosa che possiede la paga; una lezione gratuita non dice nulla di denaro.
+2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo. Il messaggio che segue offre **Annulla** finché restituire il posto non costa nulla.
+3. Per venire in un'altra data, tocchi la lezione, poi **Cambia data**, poi **Scegli questa** accanto alla data che vuole.
+4. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
 
 **Da sapere**
 
 - Se nulla di ciò che possiede paga la lezione, la prenotazione viene rifiutata e il messaggio dice quanto costa. Finché l'attività vende un carnet per quella lezione, **Acquista questo posto** compare accanto al messaggio. Se non è stato possibile leggere i prezzi, la pagina lo dice e non ne mostra nessuno; può prenotare comunque.
 - Quando si libera un posto, lo prende la prima persona in attesa. Se prima bisogna pagare, il posto le è tenuto per un po': **Prendere il posto** lo prenota; trascorso quel tempo, passa alla persona successiva.
+- **Cambia data** porta a un'altra data della stessa lezione che ha ancora un posto e porta con sé ciò che l'ha pagata. Il Suo posto resta Suo finché non lo è il nuovo. È offerto finché l'annullamento è gratuito.
 - Un annullamento dopo il termine dell'attività è tardivo: le viene chiesto prima, e secondo la regola dell'attività la sessione usata può restare consumata. Una prenotazione mantiene la regola con cui è stata fatta.
 - Se la risposta non arriva, **Invia di nuovo** è sicuro: niente viene prenotato due volte.
 - **Annullare la prenotazione** e **Lasciare la lista** chiedono prima e indicano la lezione; **Tenere il posto** non cambia nulla.
@@ -1145,10 +1163,10 @@ Un professionista tiene una sala per un certo tempo, e nessun altro vi riceve un
 
 **Passaggi**
 
-1. Apra **Elenco presenze** o la **Pianificazione settimanale**, vada al giorno e tocchi **Prenota una sala**.
+1. Apra **Elenco presenze**, oppure **Corsi** nel [Calendario](app:/calendar), vada al giorno e tocchi **Prenota una sala**.
 2. Dica a cosa serve la sala: **Sessioni dell’attività** o **Clienti propri del professionista**. Nulla è scelto al posto suo. Chi gestisce i servizi sceglie anche il professionista, oppure **Pulizia o manutenzione** per bloccare la sala senza nessuno.
 3. Imposti il giorno e gli orari. Sono elencate tutte le sale: quelle libere si possono scegliere, le altre sono in grigio con il motivo (che cosa occupa la sala e fino a quando, o una regola dell'attività).
-4. Scelga una sala e tocchi **Prenota**. Compare quel giorno sotto **Sale prenotate**, nella **Pianificazione settimanale** e, per il professionista, sotto **Le mie sale questa settimana** in **Le mie**.
+4. Scelga una sala e tocchi **Prenota**. Compare quel giorno sotto **Sale prenotate**, nel Calendario sotto **Corsi** e, per il professionista, sotto **Le mie sale questa settimana** in **Le mie**.
 5. Tocchi una prenotazione per aprirla. **Sposta la prenotazione** le dà un'altra sala, un altro giorno o un'altra ora; **Annulla la prenotazione** libera la sala.
 6. In una prenotazione per le sessioni dell'attività, chi pianifica tocca **Pianifica una lezione qui**: il modulo si apre con sala, giorno, ora e professionista già compilati.
 
@@ -1241,7 +1259,7 @@ Il personale prenota per qualsiasi cliente una lezione in arrivo, o un appuntame
 - Una prenotazione che fa per un cliente, a cui il cliente non ha partecipato né l'ha confermata, non Le apre alcuna scheda cliente.
 - Gli orari liberi, l'acconto e gli **Orari liberi successivi** seguono le stesse regole di un appuntamento che una persona prenota per sé.
 - Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione.
-- Al banco, su una finestra grande, tocchi un appuntamento futuro e poi **Riassegna** per affidarlo a un altro professionista alla stessa ora: scelga il **Professionista** tra quelli che offrono il servizio, mantenga la sala o ne scelga un'altra libera dello stesso tipo in **Sala**, e tocchi **Riassegna**. Il cliente mantiene la stessa prenotazione.
+- Al banco, su una finestra grande, tocchi un appuntamento futuro e poi **Riassegna** per affidarlo a un altro professionista alla stessa ora: scelga il **Professionista** tra quelli che offrono il servizio, mantenga la sala o ne scelga un'altra libera dello stesso tipo in **Sala**, e tocchi **Riassegna**. Il cliente mantiene la stessa prenotazione. Può anche trascinare l'appuntamento sulla riga dell'altro professionista.
 - Riassegnare richiede **Gestire le prenotazioni degli altri** o **Gestire servizi e pacchetti**. Il server rifiuta un professionista che non offre il servizio, che non lavora o non è libero a quell'ora (indica il suo prossimo orario libero), e una sala che non è libera; quando rifiuta, non cambia nulla.
 
 <!-- anchor: user.sessions.customers -->
@@ -1574,6 +1592,28 @@ Vuole che chiunque si unisca inizi con lo stesso abbonamento e con la stessa reg
 - L'abbonamento di un singolo membro si imposta in seguito, nella pagina del membro.
 
 **Vedi anche:** [L'abbonamento di un membro](help:user.members.subscription)
+
+<!-- anchor: user.workspace.settings.calendar -->
+### Impostare i calendari
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Uno studio pianifica a passi di cinque minuti, un ufficio prenota mezze giornate. Dica una volta come appaiono i calendari della Sua attività e quando chiedono. Vale per il Calendario, l'orario, gli appuntamenti e le lezioni da prenotare.
+
+**Passaggi**
+
+1. Apra [Spazio di lavoro](app:/workspace-settings), tocchi **Valori delle impostazioni** e vada a **Calendario**.
+2. Scelga le **Ore mostrate** e i **Giorni di una settimana**, e con che cosa si apre il Calendario: **Prima vista al computer** e **Prima vista sul telefono**.
+3. Imposti **Passo di spostamento** e **Durata di una nuova voce** sui minuti con cui lavora la Sua attività.
+4. In **Cosa rappresenta un colore** scelga se un colore indica la lezione, la persona o la sala.
+
+**Da sapere**
+
+- **Chiedere prima di spostare** parte da **Quando riguarda altri**: la Sua prenotazione si sposta subito, quella di un'altra persona dopo una domanda. **Annulla** riporta indietro uno spostamento.
+- Con **Modificare le voci sul calendario stesso** disattivato, una voce si apre per essere modificata e nulla si sposta a mano.
+- **Spazio per ogni ora** può mostrare più ore in una volta. Al computer, Ctrl e la rotella del mouse ingrandiscono o riducono le ore solo per Lei.
+
+**Vedi anche:** [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views) · [Orario](help:user.sessions.timetable)
 
 <!-- anchor: user.workspace.settings.wording -->
 ### Terminologia

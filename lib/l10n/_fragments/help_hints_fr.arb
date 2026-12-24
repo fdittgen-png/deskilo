@@ -10,7 +10,7 @@
   "helpHintReserveTip4Topic": "Comment la réservation se comporte",
   "helpHintPlan": "Le plan en direct : touchez une place libre pour réserver, touchez votre réservation pour pointer votre arrivée.",
   "helpHintPlanTopic": "Le plan",
-  "helpHintCalendar": "Choisissez un jour ou une période : tout ce qui est daté et que vous pouvez voir, en une liste, chaque ligne ouvrant sa source.",
+  "helpHintCalendar": "Vos dates dans cette entreprise. Touchez-en une pour l’ouvrir, faites glisser une réservation pour la déplacer et choisissez en haut un jour, une semaine ou un mois.",
   "helpHintCalendarTopic": "Calendrier",
   "helpHintEvents": "Tout ce qui s'est passé, dans un seul fil. Les décisions qui vous attendent sont en haut ; les filtres affinent le reste.",
   "helpHintEventsTopic": "Événements",

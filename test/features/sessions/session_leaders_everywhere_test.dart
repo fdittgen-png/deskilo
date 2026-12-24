@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Every place that names who leads a class names all of them, the lead first: the booking page with its filter by teacher,
-// a person's own classes and commitments, the classes the desk books a client into, the planner's blocks and its day. A
+// a person's own classes and commitments, the classes the desk books a client into, the calendar of the classes. A
 // member is named only who agreed to be shown; a class with one leader reads as one; a server without the leaders leaves
 // the lead alone; and while the app is filmed every name is an invented one, in labels and tooltips too.
 import 'dart:convert';
@@ -45,6 +45,7 @@ import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/demo_classes.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
@@ -66,7 +67,7 @@ const _ids = [
 const _phone = Size(390, 1600);
 const _desk = Size(1440, 900);
 
-/// What the planner calls the Demo's class of three.
+/// What the calendar calls the Demo's class of three.
 const _demoAll = 'Dalia Okafor, Emil Brandt and Ada Lindqvist';
 
 Finder _key(String k) => find.byKey(ValueKey(k));
@@ -106,7 +107,7 @@ class _Book implements SessionBookingPort {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-/// The planner's one class, led by three.
+/// The one class of the calendar, led by three.
 class _Plan implements SessionPlanReader {
   @override
   Future<List<PlannedSession>> sessions(String workspaceId, {required DateTime from, required DateTime to}) async => [
@@ -152,10 +153,12 @@ Future<void> _pumpBooking(
   await tester.pumpAndSettle();
 }
 
-/// What the class [id] says on the booking page: its card on a phone, its teacher's cell at the desk.
-String _said(WidgetTester tester, Size size, String id) => size == _desk
-    ? tester.widget<Text>(_key('session-teacher-$id')).data!
-    : (tester.widget<ListTile>(_key('session-$id')).subtitle! as Text).data!.split('\n')[1].split(' · ').last;
+/// Whom the line of the class [id] names on the booking page, before its room.
+String _said(WidgetTester tester, String id) {
+  const room = ', Studio A';
+  final texts = tester.widgetList<Text>(find.descendant(of: _key(id), matching: find.byType(Text)));
+  return texts.map((text) => text.data ?? '').singleWhere((words) => words.endsWith(room)).replaceFirst(room, '');
+}
 
 Map<String, Object?> _mineJson({Object? leaders}) => {
   'id': 'b-1',
@@ -240,7 +243,7 @@ void main() {
       expect(class_.leaders, isEmpty);
       expect(class_.teacherIds, ['p-ana']);
       expect(planned.leaders, isEmpty);
-      expect(planned.leaderNamesIn(const {'p-ana': 'Ana'}), ['Ana']);
+      expect(planned.leaderIds, {'p-ana'});
     });
 
     test('a person\'s own class names everybody the server names, or the lead alone', () {
@@ -285,36 +288,39 @@ void main() {
     final at = size.width.toInt();
     testWidgets('at $at the booking page names everybody to the desk, the lead first', (tester) async {
       await _pumpBooking(tester, size, _everybody);
-      expect(_said(tester, size, 'led'), 'Ana, Tom and Zoé');
-      expect(_said(tester, size, 'alone'), 'Tom', reason: 'one leader reads as one');
-      expect(_said(tester, size, 'old'), 'Ana', reason: 'a server without the leaders');
+      expect(_said(tester, 'led'), 'Ana, Tom and Zoé');
+      expect(_said(tester, 'alone'), 'Tom', reason: 'one leader reads as one');
+      expect(_said(tester, 'old'), 'Ana', reason: 'a server without the leaders');
       expect(tester.takeException(), isNull);
     });
 
     testWidgets('at $at a member is named only who agreed to be shown', (tester) async {
       await _pumpBooking(tester, size, const {'p-tom': SessionTeacher(name: 'Tom')});
-      expect(_said(tester, size, 'led'), 'Tom');
-      expect(_said(tester, size, 'old'), 'Teacher not named');
+      expect(_said(tester, 'led'), 'Tom');
+      expect(_said(tester, 'old'), 'Teacher not named');
       expect(find.textContaining('Ana'), findsNothing);
       expect(find.textContaining('Zoé'), findsNothing);
     });
 
     testWidgets('at $at a class is found by each of its teachers, and by no organiser', (tester) async {
       await _pumpBooking(tester, size, _everybody);
-      final prefix = size == _desk ? 'session-class-' : 'session-';
-      expect(_key('records-chip-practitioner-p-zoe'), findsNothing);
-      await tester.ensureVisible(_key('records-chip-practitioner-p-tom'));
-      await tester.tap(_key('records-chip-practitioner-p-tom'));
+      await pressBoardTool(tester, 'filters');
+      await tester.tap(_key('board-choice-practitioner'));
       await tester.pumpAndSettle();
-      expect(_key('${prefix}led'), findsOneWidget, reason: 'Tom teaches it beside the lead');
-      expect(_key('${prefix}alone'), findsOneWidget);
-      expect(_key('${prefix}old'), findsNothing);
+      expect(find.text('Zoé'), findsNothing);
+      await tester.tap(find.text('Tom').last);
+      await tester.pumpAndSettle();
+      await tester.tap(_key('board-filters-close'));
+      await tester.pumpAndSettle();
+      expect(_key('led'), findsOneWidget, reason: 'Tom teaches it beside the lead');
+      expect(_key('alone'), findsOneWidget);
+      expect(_key('old'), findsNothing);
     });
 
     testWidgets('at $at the filmed booking page shows no true name, nor says one', (tester) async {
       final semantics = tester.ensureSemantics();
       await _pumpBooking(tester, size, _everybody, filming: true);
-      final said = _said(tester, size, 'led');
+      final said = _said(tester, 'led');
       expect(said, contains(' and '), reason: 'three invented names');
       for (final name in const ['Ana', 'Tom', 'Zoé']) {
         expect(said, isNot(contains(name)));
@@ -438,14 +444,14 @@ void main() {
   }
 
   group('the Demo\'s class of three', () {
-    /// The planner of the week or the day of that class.
+    /// The classes' calendar on the week or the day of that class.
     String planner(String view, {String columns = ''}) {
       final starts = demoStudioLedClassStart(demoDateOf(demoSeedNow));
       final day = tz.TZDateTime.from(starts, workspaceLocationOf(demoStudioZone)).toIso8601String().substring(0, 10);
       return '/calendar?board=sessions&day=$day&view=$view$columns';
     }
 
-    testWidgets('its planner block shows the lead and how many more, and says all of them', (tester) async {
+    testWidgets('its entry in the calendar names all of them, and stands once in the rows of the teachers', (tester) async {
       tester.view.physicalSize = _desk;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -453,20 +459,14 @@ void main() {
       final outer = await enterDemoStudio(tester);
       final demo = await pumpDemoStudio(tester, outer, location: planner('day'));
 
-      final block = find.byWidgetPredicate((w) => w is Semantics && (w.properties.label ?? '').contains(_demoAll));
-      expect(block, findsOneWidget);
-      expect(find.descendant(of: block, matching: find.text('Dalia Okafor')), findsOneWidget);
-      expect(find.descendant(of: block, matching: find.text('+2')), findsOneWidget);
-      expect(
-        tester.widget<Tooltip>(find.descendant(of: block, matching: find.byType(Tooltip))).message,
-        contains(_demoAll),
-      );
-      expect(find.text('+0'), findsNothing, reason: 'a class with one leader shows the one name');
+      expect(find.textContaining(_demoAll), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp(_demoAll)), findsOneWidget);
 
-      // by practitioner it stands in the column of its lead alone
+      // in the row of its lead alone, which says who leads it with them
       demo.read(routerProvider).go(planner('day', columns: '&cols=practitioners'));
       await tester.pumpAndSettle();
-      expect(block, findsOneWidget);
+      expect(find.textContaining('with Emil Brandt and Ada Lindqvist'), findsOneWidget);
+      expect(find.textContaining(_demoAll), findsNothing);
       expect(tester.takeException(), isNull);
       semantics.dispose();
     });

@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "classMoved": "Verlegt auf {when}.",
+  "classOtherDates": "Weitere Termine",
+  "classMoveStart": "Termin wechseln",
+  "classMoveHere": "Hierhin wechseln",
+  "classMoveWhich": "Auf welchen Termin wechseln?",
+  "classMoveKeep": "Diesen Termin behalten",
+  "classMoveNone": "Kein anderer Termin dieses Kurses hat noch einen Platz. Neue Termine erscheinen hier, sobald sie geplant sind.",
+  "refusalSessionOtherClass": "Ein Platz kann nur auf einen anderen Termin desselben Kurses wechseln. Für einen anderen Kurs stornieren Sie diese Buchung und buchen Sie jenen.",
+  "refusalSessionPlaceInvoiced": "Für diesen Platz gibt es eine eigene Rechnung, deshalb kann ihn nur das Unternehmen verlegen. Bitten Sie es darum."
+}

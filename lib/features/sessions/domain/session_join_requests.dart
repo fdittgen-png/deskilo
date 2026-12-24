@@ -158,6 +158,18 @@ class JoinRequest {
       (courseSeriesId != null && this.courseSeriesId == courseSeriesId);
 }
 
+/// The request sent last for [sessionId], or for the course [courseSeriesId] it belongs to, among [requests]; null when
+/// there is none.
+JoinRequest? latestJoinRequest(List<JoinRequest> requests, String sessionId, String? courseSeriesId) {
+  JoinRequest? latest;
+  for (final request in requests) {
+    if (!request.concerns(sessionId, courseSeriesId)) continue;
+    final sent = request.sentAt, before = latest?.sentAt;
+    if (latest == null || (sent != null && before != null && sent.isAfter(before))) latest = request;
+  }
+  return latest;
+}
+
 /// The server's answer to a request sent, decided or withdrawn. [replayed] when the same request id was answered before.
 @immutable
 class JoinRequestAnswer {

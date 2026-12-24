@@ -76,7 +76,7 @@
   "@featureCalendarTab": {
     "description": "Feature switch: the Calendar bottom tab"
   },
-  "featureCalendarTabDesc": "Monthly overview of bookings and closed days.",
+  "featureCalendarTabDesc": "Bookings and closed days by hour, by place or as a list.",
   "@featureCalendarTabDesc": {
     "description": "One-line description under the Calendar tab switch"
   },
@@ -389,7 +389,7 @@
   "@featureCalendarHubTitle": {
     "description": "#718/#719"
   },
-  "featureCalendarHubDesc": "The calendar shows everything dated — bookings, check-ins, alerts, messages, invoices, payments, consumption, reminders — for a day or a range, each row opening its source. Off: reservations only.",
+  "featureCalendarHubDesc": "My calendar shows everything dated — bookings, check-ins, alerts, messages, invoices, payments, consumption, reminders — each entry opening its source. Off: bookings only.",
   "@featureCalendarHubDesc": {
     "description": "#718/#719"
   },
@@ -539,7 +539,7 @@
   "@featureCalendarViewsTitle": {
     "description": "Shown as a text in feature names (workspace)."
   },
-  "featureCalendarViewsDesc": "The Calendar tab as agenda, week and month: per-day markers by kind, closed days drawn as closed, Today / Tomorrow headers, payment due dates and scheduled expenses in the feed. Off: the plain day-or-range selector over the feed.",
+  "featureCalendarViewsDesc": "My calendar as day, week, month or list: closed days shown as closed, payment due dates and scheduled expenses among the entries. Off: the list only.",
   "@featureCalendarViewsDesc": {
     "description": "Shown as a text in feature copy (workspace)."
   },

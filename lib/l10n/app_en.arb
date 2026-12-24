@@ -10380,6 +10380,23 @@
   "@blockedUnnamed": {
     "description": "#4810 a blocked person whose name is unknown, instead of their id."
   },
+  "boardAdded": "Added: {where}",
+  "@boardAdded": {
+    "description": "calendar: said after an entry was made; where is its place and time",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "boardAllDay": "All day",
+  "@boardAllDay": {
+    "description": "calendar: beside what lasts whole days"
+  },
+  "boardCancelled": "Cancelled",
+  "@boardCancelled": {
+    "description": "calendar: an entry that was called off"
+  },
   "boardCashierAsks": "Asks for a cashier",
   "@boardCashierAsks": {
     "description": "#4517 a cashier authorizes a till board"
@@ -10470,6 +10487,26 @@
   "boardCashierTitle": "Till boards",
   "@boardCashierTitle": {
     "description": "#4517 a cashier authorizes a till board"
+  },
+  "boardCircle": "They would wait for each other",
+  "@boardCircle": {
+    "description": "calendar: why a task cannot follow another one"
+  },
+  "boardClosed": "Closed at this time",
+  "@boardClosed": {
+    "description": "calendar: why an entry cannot be moved there"
+  },
+  "boardFormList": "List",
+  "@boardFormList": {
+    "description": "calendar: form of the calendar: one line for each entry"
+  },
+  "boardFormResources": "By place",
+  "@boardFormResources": {
+    "description": "calendar: form of the calendar: one row for each place"
+  },
+  "boardFormTimes": "Calendar",
+  "@boardFormTimes": {
+    "description": "calendar: form of the calendar: time running down"
   },
   "boardInstallBoardRefused": "The board refused a step of the install. Unplug it, plug it in again and try again.",
   "@boardInstallBoardRefused": {
@@ -10698,6 +10735,177 @@
   "@boardInstallVerifyFailed": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
   },
+  "boardItems": "{count, plural, one{1 entry} other{{count} entries}}",
+  "@boardItems": {
+    "description": "calendar: how many entries a day holds, read out",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "boardMakeLonger": "Make longer",
+  "@boardMakeLonger": {
+    "description": "calendar: menu of an entry, its end moves by one step"
+  },
+  "boardMakeShorter": "Make shorter",
+  "@boardMakeShorter": {
+    "description": "calendar: menu of an entry, its end moves by one step"
+  },
+  "boardMoveEarlier": "Move earlier",
+  "@boardMoveEarlier": {
+    "description": "calendar: menu of an entry, moves it by one step"
+  },
+  "boardMoveLater": "Move later",
+  "@boardMoveLater": {
+    "description": "calendar: menu of an entry, moves it by one step"
+  },
+  "boardNextOn": "Next: {day}",
+  "@boardNextOn": {
+    "description": "calendar: shown where the chosen days hold no entry, a button to the next day that has one; day names that date",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "boardNotAllowed": "You cannot change this",
+  "@boardNotAllowed": {
+    "description": "calendar: why an entry cannot be moved there"
+  },
+  "boardNotPossible": "Not possible",
+  "@boardNotPossible": {
+    "description": "calendar: a change that was refused without a reason"
+  },
+  "boardNow": "Now {where}",
+  "@boardNow": {
+    "description": "calendar: said after an entry was moved; where is its new place and time",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "boardPast": "This time is over",
+  "@boardPast": {
+    "description": "calendar: why an entry cannot be moved there"
+  },
+  "boardPlanAfterDeadline": "{days, plural, one{1 day after the deadline} other{{days} days after the deadline}}",
+  "@boardPlanAfterDeadline": {
+    "description": "calendar: how the end of the project compares with its deadline",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPlanBeforeDeadline": "{days, plural, one{1 day before the deadline} other{{days} days before the deadline}}",
+  "@boardPlanBeforeDeadline": {
+    "description": "calendar: how the end of the project compares with its deadline",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPlanChart": "Chart",
+  "@boardPlanChart": {
+    "description": "calendar: form of the project plan: bars"
+  },
+  "boardPlanCircle": "These wait for one another: {titles}",
+  "@boardPlanCircle": {
+    "description": "calendar: tasks linked in a circle, so no date can be worked out",
+    "placeholders": {
+      "titles": {
+        "type": "String"
+      }
+    }
+  },
+  "boardPlanCritical": "Decides the end date",
+  "@boardPlanCritical": {
+    "description": "calendar: legend: a task that moves the end of the project when it is late"
+  },
+  "boardPlanDeadline": "Deadline",
+  "@boardPlanDeadline": {
+    "description": "calendar: legend: the day the project must be finished"
+  },
+  "boardPlanDone": "Done",
+  "@boardPlanDone": {
+    "description": "calendar: legend: a finished task"
+  },
+  "boardPlanEarlier": "{days, plural, one{1 day earlier} other{{days} days earlier}}",
+  "@boardPlanEarlier": {
+    "description": "calendar: how far a change moves the end of the project",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPlanEnds": "Ends {day}",
+  "@boardPlanEnds": {
+    "description": "calendar: headline of the plan",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "boardPlanLater": "{days, plural, one{1 day later} other{{days} days later}}",
+  "@boardPlanLater": {
+    "description": "calendar: how far a change moves the end of the project",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPlanPromised": "First promised",
+  "@boardPlanPromised": {
+    "description": "calendar: legend: the date first promised for a milestone"
+  },
+  "boardPlanSlack": "{days, plural, one{1 day to spare} other{{days} days to spare}}",
+  "@boardPlanSlack": {
+    "description": "calendar: how late a task may be without moving the end",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPlanSpare": "Days to spare",
+  "@boardPlanSpare": {
+    "description": "calendar: legend: how late a task may be without moving the end"
+  },
+  "boardPlanStartsAfter": "Starts after {titles}",
+  "@boardPlanStartsAfter": {
+    "description": "calendar: what a task waits for; titles names the tasks",
+    "placeholders": {
+      "titles": {
+        "type": "String"
+      }
+    }
+  },
+  "boardRemove": "Remove",
+  "@boardRemove": {
+    "description": "calendar: menu of an entry, takes it off the board"
+  },
+  "boardRemoved": "Removed",
+  "@boardRemoved": {
+    "description": "calendar: said after an entry was taken off"
+  },
+  "boardRowsPractitioner": "By practitioner",
+  "@boardRowsPractitioner": {
+    "description": "calendar: what the rows of a board stand for: one for each practitioner"
+  },
+  "boardRowsProject": "By project",
+  "@boardRowsProject": {
+    "description": "calendar: what the rows of a board stand for: one for each project"
+  },
+  "boardRowsRoom": "By room",
+  "@boardRowsRoom": {
+    "description": "calendar: what the rows of a board stand for: one for each room"
+  },
   "boardSetupBackupFailed": "The backup of the board could not be kept on this device, so nothing was written. Free some space and try again.",
   "@boardSetupBackupFailed": {
     "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
@@ -10922,6 +11130,31 @@
   "boardSetupVersionUnknown": "The version this board runs is not known, so an update cannot tell that the package is newer. Connect the board first, or install it.",
   "@boardSetupVersionUnknown": {
     "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardTaken": "Taken at this time",
+  "@boardTaken": {
+    "description": "calendar: why an entry cannot be moved there"
+  },
+  "boardTakenBy": "Taken: {what}",
+  "@boardTakenBy": {
+    "description": "calendar: why an entry cannot be moved there; what is the entry in the way",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "boardThreeDays": "3 days",
+  "@boardThreeDays": {
+    "description": "calendar: how much time the calendar shows"
+  },
+  "boardTooShort": "Too short",
+  "@boardTooShort": {
+    "description": "calendar: why an entry cannot be that short"
+  },
+  "boardWaiting": "Not confirmed yet",
+  "@boardWaiting": {
+    "description": "calendar: an entry nobody has confirmed yet"
   },
   "bookAccountAdd": "Add an account",
   "@bookAccountAdd": {
@@ -12696,24 +12929,6 @@
   "@caTaxTitle": {
     "description": "#2361: caTaxTitle"
   },
-  "calendarAgendaEmpty": "{days, plural, one{Nothing planned in the next day.} other{Nothing planned in the next {days} days.}}",
-  "@calendarAgendaEmpty": {
-    "description": "Shown as a text in calendar hub screen (calendar). Placeholders: {days} (int).",
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "calendarAgendaRange": "{days, plural, one{Next day} other{Next {days} days}}",
-  "@calendarAgendaRange": {
-    "description": "Shown as a text in calendar hub screen (calendar). Placeholders: {days} (int).",
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
   "calendarAlertsCountUnknown": "Alerts: the number waiting could not be read",
   "@calendarAlertsCountUnknown": {
     "description": "#4017 — the name of the calendar's Alerts mark when the number of decisions waiting could not be read (no number is shown)."
@@ -12730,6 +12945,22 @@
   "calendarAllLevels": "All levels",
   "@calendarAllLevels": {
     "description": "First chip of the timeline level selector: stacks every level's rows under level-name headers on one shared axis (#221)"
+  },
+  "calendarAskMoveText": "{title}: {where}. The people concerned are told.",
+  "@calendarAskMoveText": {
+    "description": "calendar: question before an entry is moved; title names it, where is its new place and time",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarAskMoveTitle": "Move this?",
+  "@calendarAskMoveTitle": {
+    "description": "calendar: question before an entry is moved"
   },
   "calendarBoardPlaces": "Places",
   "@calendarBoardPlaces": {
@@ -12749,11 +12980,11 @@
   },
   "calendarClosedDay": "Closed",
   "@calendarClosedDay": {
-    "description": "Shown as a text in calendar feed (calendar), and 1 other place."
+    "description": "on the calendar, of a day the business is closed without a reason given"
   },
   "calendarClosedDayReason": "Closed — {reason}",
   "@calendarClosedDayReason": {
-    "description": "Shown as a text in calendar feed (calendar). Placeholders: {reason} (String).",
+    "description": "on the calendar, of a day the business is closed. Placeholder: {reason}, what the owner wrote.",
     "placeholders": {
       "reason": {
         "type": "String"
@@ -12763,19 +12994,6 @@
   "calendarDay": "Day",
   "@calendarDay": {
     "description": "#718/#719 - calendar hub"
-  },
-  "calendarDayEmpty": "Nothing on this day.",
-  "@calendarDayEmpty": {
-    "description": "Shown as a text in calendar hub screen (calendar), and 1 other place."
-  },
-  "calendarDecisionsEntry": "{count, plural, one{Decisions ({count})} other{Decisions ({count})}}",
-  "@calendarDecisionsEntry": {
-    "description": "#4055 — on a phone, the pending decisions as one row that opens the Alerts view: calendarDecisionsEntry.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "calendarDeskAll": "All",
   "@calendarDeskAll": {
@@ -12833,67 +13051,6 @@
   "@calendarDeskFilterLevel": {
     "description": "#3626 The desk calendar's filter by level"
   },
-  "calendarDeskFiltersCount": "{count, plural, =0{Filters} one{Filters · {count}} other{Filters · {count}}}",
-  "@calendarDeskFiltersCount": {
-    "description": "#4075 — the desk calendar's one filter control where the four filters do not fit the line, with the number in use.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "calendarDeskFreeDay": "{place}: free on {day}, new booking",
-  "@calendarDeskFreeDay": {
-    "description": "#3626 Accessibility label of a free day cell of a place in the week grid: a click opens New booking. Placeholders: {place}, {day} (a date)",
-    "placeholders": {
-      "place": {
-        "type": "String"
-      },
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "calendarDeskFreeSlot": "{place}: free from {from} to {to}, new booking",
-  "@calendarDeskFreeSlot": {
-    "description": "#3626 Accessibility label of a free stretch of a place in the day grid: a click opens New booking. Placeholders: {place}, {from} and {to} (times)",
-    "placeholders": {
-      "place": {
-        "type": "String"
-      },
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
-  "calendarDeskMissingHour": "The clocks go forward: {from} to {to} does not exist on this day",
-  "@calendarDeskMissingHour": {
-    "description": "#3626 Accessibility label of the mark where the day grid skips an hour that does not exist (the clocks went forward). Placeholders: {from} and {to} (times)",
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
-  "calendarDeskModeTable": "All bookings",
-  "@calendarDeskModeTable": {
-    "description": "#3626 Choice of the desk calendar: all bookings of the period as a table"
-  },
-  "calendarDeskMore": "{count, plural, one{{count} more} other{{count} more}}",
-  "@calendarDeskMore": {
-    "description": "#3626 A month cell's line when it cannot list every booking of the day. Placeholders: {count} (int), the bookings left out",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "calendarDeskNew": "New booking",
   "@calendarDeskNew": {
     "description": "#3626 The desk calendar's button that opens New booking beside the grid"
@@ -12901,19 +13058,6 @@
   "calendarDeskNoLevel": "Without a level",
   "@calendarDeskNoLevel": {
     "description": "#4847 The desk calendar's heading over the places whose level is not known (a booking of a place on no level)"
-  },
-  "calendarDeskRangeLabel": "Range",
-  "@calendarDeskRangeLabel": {
-    "description": "#4056 — the desk calendar's choice of range (day, week, month): calendarDeskRangeLabel."
-  },
-  "calendarDeskRepeatedHour": "{time}, second time: the clocks went back",
-  "@calendarDeskRepeatedHour": {
-    "description": "#3626 Accessibility label of an hour mark of the day grid that is the second time the clock shows that hour (the clocks went back). Placeholders: {time}",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
   },
   "calendarDeskViewLabel": "View",
   "@calendarDeskViewLabel": {
@@ -12932,6 +13076,15 @@
     "description": "Shown as a text in calendar item row (calendar). Placeholders: {number} (String).",
     "placeholders": {
       "number": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarEntryRemindedAt": "Reminder sent at {time}",
+  "@calendarEntryRemindedAt": {
+    "description": "calendar: beside a booking, when its member was reminded of it",
+    "placeholders": {
+      "time": {
         "type": "String"
       }
     }
@@ -12989,17 +13142,9 @@
       }
     }
   },
-  "calendarEveryoneTab": "Everyone",
-  "@calendarEveryoneTab": {
-    "description": "Calendar filter for admins showing all reservations"
-  },
   "calendarFilters": "Filters",
   "@calendarFilters": {
     "description": "#4021 — the calendar's control that holds its secondary filters (the kinds) on a phone, and the title of their sheet."
-  },
-  "calendarFiltersClear": "Clear",
-  "@calendarFiltersClear": {
-    "description": "#4021 — clears the kinds chosen in the calendar's filters sheet."
   },
   "calendarGroupActivity": "Alerts & messages",
   "@calendarGroupActivity": {
@@ -13093,10 +13238,6 @@
       }
     }
   },
-  "calendarListView": "List view",
-  "@calendarListView": {
-    "description": "Tooltip of the calendar toggle switching the selected-day area to the plain reservation list (#187)"
-  },
   "calendarLockedKinds": "Not visible to you for this member: {kinds}",
   "@calendarLockedKinds": {
     "description": "#718/#719 - calendar hub",
@@ -13110,21 +13251,9 @@
   "@calendarMemberMe": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarMineTab": "Mine",
-  "@calendarMineTab": {
-    "description": "Calendar filter showing only the user's reservations"
-  },
   "calendarNext": "Next",
   "@calendarNext": {
     "description": "#718/#719 - calendar hub"
-  },
-  "calendarNextMonth": "Next month",
-  "@calendarNextMonth": {
-    "description": "Tooltip of the forward arrow in the month header"
-  },
-  "calendarNoReservations": "No reservations on this day.",
-  "@calendarNoReservations": {
-    "description": "Empty state under the month grid"
   },
   "calendarNothingHere": "Nothing on these dates.",
   "@calendarNothingHere": {
@@ -13134,17 +13263,9 @@
   "@calendarPrevious": {
     "description": "#718/#719 - calendar hub"
   },
-  "calendarPreviousMonth": "Previous month",
-  "@calendarPreviousMonth": {
-    "description": "Tooltip of the back arrow in the month header"
-  },
   "calendarRange": "Range",
   "@calendarRange": {
     "description": "#718/#719 - calendar hub"
-  },
-  "calendarReservationActions": "Reservation actions",
-  "@calendarReservationActions": {
-    "description": "Tooltip of the per-reservation overflow button"
   },
   "calendarScheduledTitle": "Scheduled expense · {name}",
   "@calendarScheduledTitle": {
@@ -13179,17 +13300,9 @@
   "@calendarShowOnPlan": {
     "description": "Reservation detail sheet button jumping to the Plan tab with the seat's level shown and the seat highlighted (#182)"
   },
-  "calendarTimelineAllEmpty": "No reservations on any level for this day.",
-  "@calendarTimelineAllEmpty": {
-    "description": "Empty state of the day timeline in all-levels mode: no level has seats with a visible reservation that day (#221)"
-  },
-  "calendarTimelineEmpty": "No reservations on this level for this day.",
-  "@calendarTimelineEmpty": {
-    "description": "Empty state of the day timeline: the selected level has no seats or no visible reservations that day (#187)"
-  },
-  "calendarTimelineView": "Timeline view",
-  "@calendarTimelineView": {
-    "description": "Tooltip of the calendar toggle switching the selected-day area to the per-seat 24h timeline (#187)"
+  "calendarTabMine": "My calendar",
+  "@calendarTabMine": {
+    "description": "calendar: the tab with the reader own dates in this business"
   },
   "calendarToday": "Today",
   "@calendarToday": {
@@ -13217,10 +13330,6 @@
       }
     }
   },
-  "calendarViewAgenda": "Agenda",
-  "@calendarViewAgenda": {
-    "description": "Shown as a text in calendar view bar (calendar), and 1 other place."
-  },
   "calendarViewAlerts": "Alerts",
   "@calendarViewAlerts": {
     "description": "Shown as a text in calendar view bar (calendar), and 1 other place."
@@ -13229,17 +13338,9 @@
   "@calendarViewWeek": {
     "description": "Shown as a text in calendar view bar (calendar), and 1 other place."
   },
-  "calendarWeekEmpty": "Nothing this week.",
-  "@calendarWeekEmpty": {
-    "description": "Shown as a text in calendar hub screen (calendar)."
-  },
   "calendarWhoCanSee": "Who can see this",
   "@calendarWhoCanSee": {
     "description": "#718/#719 - calendar hub"
-  },
-  "calendarYesterday": "Yesterday",
-  "@calendarYesterday": {
-    "description": "Shown as a text in calendar feed (calendar)."
   },
   "capabilityBrowserPrefer": "Prefer",
   "@capabilityBrowserPrefer": {
@@ -13762,6 +13863,19 @@
   "@classAudienceRegistered": {
     "description": "#4993 a class audience: shown to every DesKilo account."
   },
+  "classBookedMove": "{count, plural, one{1 person booked it and moves along.} other{{count} people booked it and move along.}}",
+  "@classBookedMove": {
+    "description": "calendar: before a class is moved: how many people booked it",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classBookedStay": "Dates that are already booked stay as they are.",
+  "@classBookedStay": {
+    "description": "calendar: before a weekly class goes to another weekday"
+  },
   "classBookedTitle": "You are booked",
   "@classBookedTitle": {
     "description": "#3634 the title of the confirmation once a class is booked."
@@ -13917,9 +14031,97 @@
       }
     }
   },
+  "classCancelBooked": "{count, plural, one{1 person booked it and gets back what they paid.} other{{count} people booked it and get back what they paid.}}",
+  "@classCancelBooked": {
+    "description": "calendar: before a class is called off: how many people booked it",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classCancelTitle": "Cancel {service} on {day}?",
+  "@classCancelTitle": {
+    "description": "calendar: question before a class with bookings is called off",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "classChangeEnded": "{service}, {day} {time}: no longer given",
+  "@classChangeEnded": {
+    "description": "calendar: a change of the draft: a weekly class that is taken off the timetable",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "classChangeFrom": "{service}: {day} {time} from {date}",
+  "@classChangeFrom": {
+    "description": "calendar: a change of the draft: a weekly class changed from a date on",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "classChangeUntil": "{service}, {day} {time}: last on {date}",
+  "@classChangeUntil": {
+    "description": "calendar: a change of the draft: a weekly class that ends",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "classDateRoster": "Roster ({booked}/{places})",
+  "@classDateRoster": {
+    "description": "calendar: button in the form of one date of a class: to its roster; in brackets the places booked of all its places [not a count: booked, places]",
+    "placeholders": {
+      "booked": {
+        "type": "int"
+      },
+      "places": {
+        "type": "int"
+      }
+    }
+  },
   "classDirectoryEmpty": "No upcoming classes here.",
   "@classDirectoryEmpty": {
     "description": "#4993 the class directory when no class is coming."
+  },
+  "classDraftReview": "Review",
+  "@classDraftReview": {
+    "description": "calendar: button: look at the changes of the draft before they are published"
   },
   "classFilterChosen": "{filter}: {value}",
   "@classFilterChosen": {
@@ -13937,9 +14139,76 @@
   "@classFilterNone": {
     "description": "#3634 the class list when no class matches the chosen filters."
   },
+  "classFrom": "from {date}",
+  "@classFrom": {
+    "description": "calendar: a weekly class that has not begun, beside its name",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "classMoveHere": "Move here",
+  "@classMoveHere": {
+    "description": "calendar: button beside a date of the class: the booking goes to it"
+  },
+  "classMoveKeep": "Keep this date",
+  "@classMoveKeep": {
+    "description": "calendar: button that ends choosing another date"
+  },
+  "classMoveNone": "No other date of this class has a place left. New dates appear here when they are planned.",
+  "@classMoveNone": {
+    "description": "calendar: shown while choosing another date when none can be chosen"
+  },
+  "classMoveStart": "Change date",
+  "@classMoveStart": {
+    "description": "calendar: button on a booked class: choose another of its dates"
+  },
+  "classMoveWhich": "Which date instead?",
+  "@classMoveWhich": {
+    "description": "calendar: heading while a person chooses the date their booking goes to"
+  },
+  "classMoved": "Moved to {when}.",
+  "@classMoved": {
+    "description": "calendar: said after a booked class was moved to another of its dates; when is the new day and time",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "classNeedsConsent": "Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.",
   "@classNeedsConsent": {
     "description": "#4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs."
+  },
+  "classNotGiven": "Not carried out, because the room is taken then:",
+  "@classNotGiven": {
+    "description": "calendar: after publishing: the dates the server could not change"
+  },
+  "classNotGivenTitle": "Some dates were not changed",
+  "@classNotGivenTitle": {
+    "description": "calendar: title after publishing, when only dates are named that the server could not change"
+  },
+  "classNotPublished": "Not published yet",
+  "@classNotPublished": {
+    "description": "calendar: on a class of the calendar that so far stands in the draft alone: nobody sees it before Publish"
+  },
+  "classOnce": "Only {day}",
+  "@classOnce": {
+    "description": "calendar: button: change one date of a weekly class; day names the date",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "classOtherDates": "Other dates",
+  "@classOtherDates": {
+    "description": "calendar: heading of the other dates of the same class"
+  },
+  "classPlacesWeekly": "The number of places for every week is changed on the timetable.",
+  "@classPlacesWeekly": {
+    "description": "calendar: in the form of one date, once the change is for every week: where the number of places is changed"
   },
   "classPriceBuyPlace": "Buy this place",
   "@classPriceBuyPlace": {
@@ -13988,6 +14257,15 @@
   "classTeacherConsent": "Allow my classes to be offered to all Deskilo accounts",
   "@classTeacherConsent": {
     "description": "#4993 a teacher switch offering their classes to every DesKilo account."
+  },
+  "classWeekly": "Every week from {day}",
+  "@classWeekly": {
+    "description": "calendar: button: change a weekly class from a date on; day names the date",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "classWorkspacePublic": "Allow public classes for registered users",
   "@classWorkspacePublic": {
@@ -25373,7 +25651,7 @@
   "@featureCalendarFileExportTitle": {
     "description": "#1643 calendar file: featureCalendarFileExportTitle"
   },
-  "featureCalendarHubDesc": "The calendar shows everything dated — bookings, check-ins, alerts, messages, invoices, payments, consumption, reminders — for a day or a range, each row opening its source. Off: reservations only.",
+  "featureCalendarHubDesc": "My calendar shows everything dated — bookings, check-ins, alerts, messages, invoices, payments, consumption, reminders — each entry opening its source. Off: bookings only.",
   "@featureCalendarHubDesc": {
     "description": "#718/#719"
   },
@@ -25385,7 +25663,7 @@
   "@featureCalendarTab": {
     "description": "Feature switch: the Calendar bottom tab"
   },
-  "featureCalendarTabDesc": "Monthly overview of bookings and closed days.",
+  "featureCalendarTabDesc": "Bookings and closed days by hour, by place or as a list.",
   "@featureCalendarTabDesc": {
     "description": "One-line description under the Calendar tab switch"
   },
@@ -25397,7 +25675,7 @@
   "@featureCalendarValidationsTitle": {
     "description": "#843 - feature title"
   },
-  "featureCalendarViewsDesc": "The Calendar tab as agenda, week and month: per-day markers by kind, closed days drawn as closed, Today / Tomorrow headers, payment due dates and scheduled expenses in the feed. Off: the plain day-or-range selector over the feed.",
+  "featureCalendarViewsDesc": "My calendar as day, week, month or list: closed days shown as closed, payment due dates and scheduled expenses among the entries. Off: the list only.",
   "@featureCalendarViewsDesc": {
     "description": "Shown as a text in feature copy (workspace)."
   },
@@ -30100,7 +30378,7 @@
   "@helpHintBadgesTopic": {
     "description": "Shown as a text in help tips (core), and 2 other places."
   },
-  "helpHintCalendar": "Pick a day or a range: everything dated that you may see, in one list, each row opening its source.",
+  "helpHintCalendar": "Your dates in this business. Tap one to open it, drag a booking to move it, and choose a day, a week or a month at the top.",
   "@helpHintCalendar": {
     "description": "#718/#719 - help hints"
   },
@@ -41479,25 +41757,6 @@
   "@meCalendarKindTeaching": {
     "description": "#4735 an item's kind"
   },
-  "meCalendarMore": "{count, plural, one{{count} more} other{{count} more}}",
-  "@meCalendarMore": {
-    "description": "#4735 a month's cell at the desk: how many more dates the day has than it shows",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "meCalendarNewOn": "New meeting on {day}",
-  "@meCalendarNewOn": {
-    "description": "Name of the empty part of a day on the Me › Calendar week: tapping it sets a new meeting that day (#4921).",
-    "placeholders": {
-      "day": {
-        "type": "String",
-        "example": "Tue, Dec 16"
-      }
-    }
-  },
   "meCalendarOpenBusiness": "Open {business}",
   "@meCalendarOpenBusiness": {
     "description": "#4735 the date pane at the desk: open the business the date belongs to",
@@ -41532,10 +41791,6 @@
   "meCalendarTitle": "Calendar",
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"
-  },
-  "meCalendarUndo": "Undo",
-  "@meCalendarUndo": {
-    "description": "Action on a Me › Calendar notice: takes the last move back (#4921)."
   },
   "meCommandHint": "Places, people, a day, an action",
   "@meCommandHint": {
@@ -42301,16 +42556,6 @@
   "meMeetingMoveNotYours": "Only its organiser can move this meeting",
   "@meMeetingMoveNotYours": {
     "description": "Notice when a meeting the person is only a guest of is dragged: only the organiser moves it (#4921)."
-  },
-  "meMeetingMoved": "Moved to {day}",
-  "@meMeetingMoved": {
-    "description": "Notice after a meeting was dragged to another day of Me › Calendar; offers Undo (#4921).",
-    "placeholders": {
-      "day": {
-        "type": "String",
-        "example": "Tue, Dec 16"
-      }
-    }
   },
   "meMeetingNew": "New meeting",
   "@meMeetingNew": {
@@ -56835,7 +57080,7 @@
   "@refusalSessionAppointmentCapacity": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionAppointmentCapacity"
   },
-  "refusalSessionAppointmentNotMovable": "Only an appointment still to come can be moved.",
+  "refusalSessionAppointmentNotMovable": "Only a booking still to come can be moved.",
   "@refusalSessionAppointmentNotMovable": {
     "description": "#3637 a move refused: not an appointment to come"
   },
@@ -56847,7 +57092,7 @@
   "@refusalSessionAppointmentTaken": {
     "description": "#3637 an appointment's time taken meanwhile"
   },
-  "refusalSessionAppointmentTooLate": "Its free cancellation has ended: this appointment can no longer be moved.",
+  "refusalSessionAppointmentTooLate": "Its free cancellation has ended, so this booking can no longer be moved.",
   "@refusalSessionAppointmentTooLate": {
     "description": "#3637 a move refused: too late"
   },
@@ -57045,6 +57290,10 @@
   "@refusalSessionFreezeRefused": {
     "description": "#3633 the words of a session entitlement's refusal (1074)"
   },
+  "refusalSessionFromChangesMore": "From a date on, a class can change its time, its room and who gives it. Change the rest on the timetable.",
+  "@refusalSessionFromChangesMore": {
+    "description": "calendar: a change of a weekly class from a date on that also changes something a single date cannot keep, such as its length"
+  },
   "refusalSessionGiveBackDone": "This session has already been given back.",
   "@refusalSessionGiveBackDone": {
     "description": "a give-back refused: the session was already given back"
@@ -57138,9 +57387,17 @@
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionOtherClass": "A place can only move to another date of the same class. To go to a different class, cancel this booking and book that one.",
+  "@refusalSessionOtherClass": {
+    "description": "calendar: why a booked place was not moved"
+  },
   "refusalSessionOwnOnly": "You can book only your own appointments.",
   "@refusalSessionOwnOnly": {
     "description": "#4356 refusal: only one's own appointments"
+  },
+  "refusalSessionPlaceInvoiced": "This place has its own invoice, so only the business can move it. Ask them to do it for you.",
+  "@refusalSessionPlaceInvoiced": {
+    "description": "calendar: why a booked place was not moved"
   },
   "refusalSessionPlacesBooked": "{count, plural, one{One place is already booked on that date. Set at least one place.} other{{count} places are already booked on that date. Set at least that many.}}",
   "@refusalSessionPlacesBooked": {
@@ -60475,10 +60732,6 @@
   "@resourceAgendaAll": {
     "description": "Dropdown entry of the resource agenda that shows every place and room."
   },
-  "resourceAgendaOpen": "Resource reservations",
-  "@resourceAgendaOpen": {
-    "description": "Tooltip of the icon button that opens the day's resource agenda (reservations and classes of every place and room)."
-  },
   "resourceAgendaOpenWide": "Reservations & classes",
   "@resourceAgendaOpenWide": {
     "description": "Label of the button that opens the day's resource agenda."
@@ -63102,18 +63355,6 @@
   "@sessionBookingColumnClass": {
     "description": "#4689 the classes table at the desk: the column of the class"
   },
-  "sessionBookingColumnDay": "Day",
-  "@sessionBookingColumnDay": {
-    "description": "#4689 the classes table at the desk: the column of the day"
-  },
-  "sessionBookingColumnPlaces": "Places",
-  "@sessionBookingColumnPlaces": {
-    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
-  },
-  "sessionBookingColumnTime": "Time",
-  "@sessionBookingColumnTime": {
-    "description": "#4689 the classes table at the desk: the column of the start and end time"
-  },
   "sessionBookingFailed": "That did not work. Try again.",
   "@sessionBookingFailed": {
     "description": "#3632 the booking page"
@@ -63165,10 +63406,6 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingLater": "Later",
-  "@sessionBookingLater": {
-    "description": "the last day chip of the class list: every class after the next two weeks"
-  },
   "sessionBookingLeaveBody": "{session}\n\nYou give up your turn on the list.",
   "@sessionBookingLeaveBody": {
     "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
@@ -63211,15 +63448,6 @@
   "sessionBookingSendAgain": "Send again",
   "@sessionBookingSendAgain": {
     "description": "#3632 the booking page"
-  },
-  "sessionBookingSubtitle": "{weeks, plural, one{The classes of the next week.} other{The classes of the next {weeks} weeks.}} Book a place, join the waiting list of a full class, or cancel.",
-  "@sessionBookingSubtitle": {
-    "description": "#3632 the booking page",
-    "placeholders": {
-      "weeks": {
-        "type": "int"
-      }
-    }
   },
   "sessionBookingTakePlace": "Take the place",
   "@sessionBookingTakePlace": {
@@ -64352,15 +64580,6 @@
   "@sessionLeadersLead": {
     "description": "Under the first name of the list: this teacher leads the class."
   },
-  "sessionLeadersMore": "+{more}",
-  "@sessionLeadersMore": {
-    "description": "after the name of who leads a class, in a narrow block: how many more people lead it, a plus and the number with no word beside them [not a count: more]",
-    "placeholders": {
-      "more": {
-        "type": "int"
-      }
-    }
-  },
   "sessionLeadersMoveDown": "Move {name} down",
   "@sessionLeadersMoveDown": {
     "description": "Button: this person one place further down in the list of who leads the class.",
@@ -64559,10 +64778,6 @@
   "sessionPlannerAddToDraft": "Add to the draft",
   "@sessionPlannerAddToDraft": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
-  },
-  "sessionPlannerAllColumns": "All",
-  "@sessionPlannerAllColumns": {
-    "description": "#4837 the week planner: the chip that shows every room or practitioner"
   },
   "sessionPlannerBackToDraft": "Back to the draft",
   "@sessionPlannerBackToDraft": {
@@ -64771,10 +64986,6 @@
   "@sessionPlannerCopyWeek": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
-  "sessionPlannerDayEmpty": "No class this day.",
-  "@sessionPlannerDayEmpty": {
-    "description": "#3636 the planner on a phone: a day without classes"
-  },
   "sessionPlannerDiscard": "Discard the draft",
   "@sessionPlannerDiscard": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
@@ -64792,10 +65003,6 @@
   "@sessionPlannerDraftEmpty": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
-  "sessionPlannerEmpty": "No rooms or practitioners to plan with yet.",
-  "@sessionPlannerEmpty": {
-    "description": "#3636 the week planner at the desk"
-  },
   "sessionPlannerKeptBody": "Somebody booked these dates, so they keep their old time, room and practitioner. Change them one by one if they should move too.",
   "@sessionPlannerKeptBody": {
     "description": "#3636 the week planner after Publish: why the listed booked dates did not move"
@@ -64803,10 +65010,6 @@
   "sessionPlannerKeptTitle": "Booked dates kept as they were",
   "@sessionPlannerKeptTitle": {
     "description": "#3636 the week planner after Publish: the booked sessions the publication left as they were (1131)"
-  },
-  "sessionPlannerLoading": "Loading the classes…",
-  "@sessionPlannerLoading": {
-    "description": "Said by a screen reader while the planner reads its classes"
   },
   "sessionPlannerNew": "New class",
   "@sessionPlannerNew": {
@@ -66250,18 +66453,9 @@
   "@sessionTimetableAdd": {
     "description": "#3631 the timetable: sessionTimetableAdd"
   },
-  "sessionTimetableAddOn": "Add a class on {day}",
-  "@sessionTimetableAddOn": {
-    "description": "What a screen reader says for that button; {day} is the weekday's name.",
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
   "sessionTimetableAddShort": "Add",
   "@sessionTimetableAddShort": {
-    "description": "The short button at the end of a day of the timetable's week board that adds a class on that day."
+    "description": "The button that adds a row to a list, beside a plus sign: one short word."
   },
   "sessionTimetableBookedKept": "{count, plural, one{1 booked session ahead keeps its time and place.} other{{count} booked sessions ahead keep their time and place.}}",
   "@sessionTimetableBookedKept": {
@@ -66317,15 +66511,6 @@
   "sessionTimetableClockChange": "When the clock changes on that day",
   "@sessionTimetableClockChange": {
     "description": "#3631 the timetable: sessionTimetableClockChange"
-  },
-  "sessionTimetableDayCount": "{count, plural, =0{No class} one{{count} class} other{{count} classes}}",
-  "@sessionTimetableDayCount": {
-    "description": "Under a day of the timetable's week board: how many classes that day has; {count} the number.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "sessionTimetableDuration": "Duration in minutes",
   "@sessionTimetableDuration": {
@@ -66443,10 +66628,6 @@
       }
     }
   },
-  "sessionTimetableSubtitle": "The weekly classes, and the sessions they make for the coming weeks.",
-  "@sessionTimetableSubtitle": {
-    "description": "#3631 the timetable: sessionTimetableSubtitle"
-  },
   "sessionTimetableTitle": "Timetable",
   "@sessionTimetableTitle": {
     "description": "#3631 the timetable: sessionTimetableTitle"
@@ -66500,6 +66681,54 @@
   "sessionWalkInSubmit": "Add and check in",
   "@sessionWalkInSubmit": {
     "description": "#3635 the walk-in sheet: book and check in"
+  },
+  "settingChoiceCalendarAskBeforeAlways": "Always",
+  "@settingChoiceCalendarAskBeforeAlways": {
+    "description": "calendar: calendar.ask_before"
+  },
+  "settingChoiceCalendarAskBeforeNever": "Never",
+  "@settingChoiceCalendarAskBeforeNever": {
+    "description": "calendar: calendar.ask_before"
+  },
+  "settingChoiceCalendarAskBeforeOthers": "When it concerns others",
+  "@settingChoiceCalendarAskBeforeOthers": {
+    "description": "calendar: calendar.ask_before"
+  },
+  "settingChoiceCalendarColourWhat": "The class or the kind of place",
+  "@settingChoiceCalendarColourWhat": {
+    "description": "calendar: calendar.colour"
+  },
+  "settingChoiceCalendarColourWhere": "The room or the place",
+  "@settingChoiceCalendarColourWhere": {
+    "description": "calendar: calendar.colour"
+  },
+  "settingChoiceCalendarColourWho": "The person: who teaches or who booked",
+  "@settingChoiceCalendarColourWho": {
+    "description": "calendar: calendar.colour"
+  },
+  "settingChoiceCalendarDensityCompact": "Compact",
+  "@settingChoiceCalendarDensityCompact": {
+    "description": "calendar: calendar.density"
+  },
+  "settingChoiceCalendarDensityRoomy": "Roomy",
+  "@settingChoiceCalendarDensityRoomy": {
+    "description": "calendar: calendar.density"
+  },
+  "settingChoiceCalendarHoursDay": "The whole day",
+  "@settingChoiceCalendarHoursDay": {
+    "description": "calendar: calendar.hours"
+  },
+  "settingChoiceCalendarHoursOpening": "Opening hours, with one hour before and after",
+  "@settingChoiceCalendarHoursOpening": {
+    "description": "calendar: calendar.hours"
+  },
+  "settingChoiceCalendarWeekdaysAll": "All seven days",
+  "@settingChoiceCalendarWeekdaysAll": {
+    "description": "calendar: calendar.weekdays"
+  },
+  "settingChoiceCalendarWeekdaysOpen": "Only the days you are open",
+  "@settingChoiceCalendarWeekdaysOpen": {
+    "description": "calendar: calendar.weekdays"
   },
   "settingChoiceCounterCommissioningModeEnforce": "Enforce",
   "@settingChoiceCounterCommissioningModeEnforce": {
@@ -66658,6 +66887,10 @@
   "settingGroupBusiness": "Business",
   "@settingGroupBusiness": {
     "description": "Settings editor: the name of the group holding the business settings (#3549)."
+  },
+  "settingGroupCalendar": "Calendar",
+  "@settingGroupCalendar": {
+    "description": "calendar: heading of the calendar's settings"
   },
   "settingGroupCompatibility": "App versions",
   "@settingGroupCompatibility": {
@@ -66823,9 +67056,49 @@
   "@settingHintBusinessShopType": {
     "description": "#4365 G16 the shop business kind"
   },
+  "settingHintCalendarAskBefore": "Every move can be taken back. A question first helps where other people are told of it.",
+  "@settingHintCalendarAskBefore": {
+    "description": "calendar: calendar.ask_before"
+  },
+  "settingHintCalendarColour": "Entries that share it have the same colour. The words on an entry always say it too.",
+  "@settingHintCalendarColour": {
+    "description": "calendar: calendar.colour"
+  },
+  "settingHintCalendarDensity": "Compact shows more of the day at once. Everybody can still zoom.",
+  "@settingHintCalendarDensity": {
+    "description": "calendar: calendar.density"
+  },
+  "settingHintCalendarEditOnBoard": "Off, an entry is opened to be changed and nothing moves by hand.",
+  "@settingHintCalendarEditOnBoard": {
+    "description": "calendar: calendar.edit_on_board"
+  },
+  "settingHintCalendarHours": "The hours a day shows. An entry outside them is always shown too.",
+  "@settingHintCalendarHours": {
+    "description": "calendar: calendar.hours"
+  },
+  "settingHintCalendarNewMinutes": "How long an entry is when it is made with one tap on a free time.",
+  "@settingHintCalendarNewMinutes": {
+    "description": "calendar: calendar.new_minutes"
+  },
   "settingHintCalendarRangeDays": "Fixed by the platform: the longest range one calendar request may ask for. It bounds the query.",
   "@settingHintCalendarRangeDays": {
     "description": "#2487 settings: Setting hint."
+  },
+  "settingHintCalendarStepMinutes": "The minutes an entry jumps by while it is moved or made longer.",
+  "@settingHintCalendarStepMinutes": {
+    "description": "calendar: calendar.step_minutes"
+  },
+  "settingHintCalendarViewNarrow": "What the calendar opens with on a phone. Everybody can switch.",
+  "@settingHintCalendarViewNarrow": {
+    "description": "calendar: calendar.view_narrow"
+  },
+  "settingHintCalendarViewWide": "What the calendar opens with on a wide screen. Everybody can switch.",
+  "@settingHintCalendarViewWide": {
+    "description": "calendar: calendar.view_wide"
+  },
+  "settingHintCalendarWeekdays": "Which days a week shows. A single day shows any day.",
+  "@settingHintCalendarWeekdays": {
+    "description": "calendar: calendar.weekdays"
   },
   "settingHintClientRecordsAccessWindowMonths": "For how many months after their last appointment with a customer a practitioner still reads the customer's client record. 0: only while an appointment is to come. Outside it, only an assignment by the record administrator opens the record.",
   "@settingHintClientRecordsAccessWindowMonths": {
@@ -67608,9 +67881,49 @@
   "@settingLabelBusinessShopType": {
     "description": "#4365 G16 the shop business kind"
   },
+  "settingLabelCalendarAskBefore": "Ask before moving",
+  "@settingLabelCalendarAskBefore": {
+    "description": "calendar: calendar.ask_before"
+  },
+  "settingLabelCalendarColour": "What a colour stands for",
+  "@settingLabelCalendarColour": {
+    "description": "calendar: calendar.colour"
+  },
+  "settingLabelCalendarDensity": "Room for each hour",
+  "@settingLabelCalendarDensity": {
+    "description": "calendar: calendar.density"
+  },
+  "settingLabelCalendarEditOnBoard": "Change entries on the calendar itself",
+  "@settingLabelCalendarEditOnBoard": {
+    "description": "calendar: calendar.edit_on_board"
+  },
+  "settingLabelCalendarHours": "Hours shown",
+  "@settingLabelCalendarHours": {
+    "description": "calendar: calendar.hours"
+  },
+  "settingLabelCalendarNewMinutes": "Length of a new entry",
+  "@settingLabelCalendarNewMinutes": {
+    "description": "calendar: calendar.new_minutes"
+  },
   "settingLabelCalendarRangeDays": "Calendar range",
   "@settingLabelCalendarRangeDays": {
     "description": "#2487 settings: Setting label."
+  },
+  "settingLabelCalendarStepMinutes": "Step when moving",
+  "@settingLabelCalendarStepMinutes": {
+    "description": "calendar: calendar.step_minutes"
+  },
+  "settingLabelCalendarViewNarrow": "First view on a phone",
+  "@settingLabelCalendarViewNarrow": {
+    "description": "calendar: calendar.view_narrow"
+  },
+  "settingLabelCalendarViewWide": "First view on a computer",
+  "@settingLabelCalendarViewWide": {
+    "description": "calendar: calendar.view_wide"
+  },
+  "settingLabelCalendarWeekdays": "Days of a week",
+  "@settingLabelCalendarWeekdays": {
+    "description": "calendar: calendar.weekdays"
   },
   "settingLabelClientRecordsAccessWindowMonths": "Client records: months after the last appointment",
   "@settingLabelClientRecordsAccessWindowMonths": {
@@ -83938,19 +84251,23 @@
   "@tipCalendarAlerts": {
     "description": "Tip (#2313) on the calendar surface: a scenario \"To …: …\"."
   },
-  "tipCalendarKinds": "To see one kind of item only: tap its chip — bookings, invoices, payments…; “Reset filters” shows everything again.",
-  "@tipCalendarKinds": {
-    "description": "Tip (#2313) on the calendar surface: a scenario \"To …: …\"."
+  "tipCalendarFile": "To have these dates in the calendar of your phone or computer: “Save as calendar file”.",
+  "@tipCalendarFile": {
+    "description": "Tip on the calendar surface: a scenario \"To …: …\"; quotes the button meCalendarDownload."
   },
-  "tipCalendarMine": "To see only your own bookings: tap “My bookings”.",
-  "@tipCalendarMine": {
+  "tipCalendarKinds": "To see only some entries, such as bookings: open “Filters”. Each choice stands above the days as a chip; its cross drops it.",
+  "@tipCalendarKinds": {
     "description": "Tip (#2313) on the calendar surface: a scenario \"To …: …\"."
   },
   "tipCalendarMoney": "To see the money behind a payment: tap its row — your finances open on that payment.",
   "@tipCalendarMoney": {
     "description": "Tip (#2313) on the calendar surface: a scenario \"To …: …\". Links to /money."
   },
-  "tipCalendarViews": "To see a week or a month at once: tap “Week” or “Month”; “Today” brings you back.",
+  "tipCalendarMove": "To move a booking: drag it to its new time; on a phone, hold it first. Pull its end to make it longer. “Undo” takes it back.",
+  "@tipCalendarMove": {
+    "description": "Tip (#2313) on the calendar surface: a scenario \"To …: …\"."
+  },
+  "tipCalendarViews": "To see a week or a month at once: choose “Week” or “Month” above the calendar; “Today” brings you back.",
   "@tipCalendarViews": {
     "description": "Tip (#2313) on the calendar surface: a scenario \"To …: …\"."
   },
@@ -84923,10 +85240,6 @@
   "@uxMoneyWorkspaceTools": {
     "description": "Shown as the title in money faces view (money)."
   },
-  "uxMyBookings": "My bookings",
-  "@uxMyBookings": {
-    "description": "Shown as the label in calendar kind chips (calendar)."
-  },
   "uxNavFinance": "Cash & accounting",
   "@uxNavFinance": {
     "description": "Shown as the text in shell drawer (app)."
@@ -84998,10 +85311,6 @@
   "uxReportsWorkspace": "Workspace documents",
   "@uxReportsWorkspace": {
     "description": "Shown as the text in help tips (core), and 2 other places."
-  },
-  "uxResetFilters": "Reset filters",
-  "@uxResetFilters": {
-    "description": "Shown as the tooltip in calendar kind chips (calendar)."
   },
   "uxSettingsPersonal": "My settings",
   "@uxSettingsPersonal": {

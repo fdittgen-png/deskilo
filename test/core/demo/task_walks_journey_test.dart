@@ -180,7 +180,7 @@ void main() {
     final (journey, container) = await _open(tester, persona: DemoPersona.admin, to: '/calendar');
     expect(_path(container), '/calendar');
     const request = 'demo-room-request-event';
-    await tester.tap(find.byKey(const ValueKey('calendar-alerts-count')));
+    await tester.tap(find.byKey(const ValueKey('calendar-tab-alerts')));
     await _settle(tester);
     final accept = find.byKey(const ValueKey('pending-decisions-section-event-accept-$request'));
     expect(accept, findsOneWidget, reason: "Bruno's request waits for a decision");

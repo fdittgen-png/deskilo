@@ -21,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/pump_app.dart';
 
 final _now = DateTime(2026, 5, 13, 8);
@@ -241,7 +242,7 @@ void main() {
   testWidgets('a guest opens the meeting and accepts it; the others are named only where they may be', (tester) async {
     final meetings = _Meetings(_meeting());
     await _screen(tester, meetings);
-    await tester.tap(find.byKey(const ValueKey('me-calendar-item-meeting:m-1')));
+    await tester.tap(boardEntry('Coffee and planning'));
     await _settle(tester);
     expect(find.text('Organised by Ana Weber'), findsOneWidget);
     expect(find.text('Ben Koch'), findsOneWidget);
@@ -256,7 +257,7 @@ void main() {
   testWidgets('a guest accepts with E and declines with X', (tester) async {
     final meetings = _Meetings(_meeting());
     await _screen(tester, meetings);
-    await tester.tap(find.byKey(const ValueKey('me-calendar-item-meeting:m-1')));
+    await tester.tap(boardEntry('Coffee and planning'));
     await _settle(tester);
     await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
     await _settle(tester);
@@ -269,7 +270,7 @@ void main() {
   testWidgets('its organiser calls it off once they said so', (tester) async {
     final meetings = _Meetings(_meeting(mine: true));
     await _screen(tester, meetings);
-    await tester.tap(find.byKey(const ValueKey('me-calendar-item-meeting:m-1')));
+    await tester.tap(boardEntry('Coffee and planning'));
     await _settle(tester);
     expect(find.byKey(const ValueKey('me-meeting-accept')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('me-meeting-call-off')));

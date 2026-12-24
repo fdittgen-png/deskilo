@@ -10,7 +10,6 @@ import '../../features/sessions/domain/studio_pages.dart' show mayReadDeskCustom
 import '../../features/sessions/presentation/session_my_rooms_screen.dart' show sessionMyRoomsTitle;
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
-import '../desk_planner/desk_planner.dart';
 import 'shell_drawer_entries.dart';
 
 /// The studio group's entries.
@@ -38,13 +37,13 @@ extension SessionEntries on DrawerEntries {
       if (mayReadDeskCustomers(permissions))
         page('drawer-session-customers', Icons.people_alt_outlined, l10n.deskCustomersTitle, Routes.sessionCustomers),
       if (staff) ...[
-        // #3636 -- the week planner, at the calendar's address
+        // the calendar on its classes
         if (features.contains(WorkspaceFeature.calendarTab))
           page(
             'drawer-session-planner',
             Icons.calendar_view_week_outlined,
             l10n.sessionPlannerTitle,
-            calendarBoardLocation(CalendarBoard.sessions),
+            Routes.calendarSessions,
           ),
         page(
           'drawer-session-timetable',

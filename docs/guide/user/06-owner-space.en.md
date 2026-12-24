@@ -758,23 +758,16 @@ You put your classes on the week once; their sessions are made for the coming we
 
 **Good to know**
 
-- On a wide screen the timetable is the week as a board: a column per day with its classes in time order. A tap on a class opens it; **Add** at the end of a day adds a class on that day, starting when its last class ends, or on an empty day when the business's working day starts (its working hours). The weeks ahead and the closure days stand above the board. On a phone it is the list by day.
+- The timetable is one week that stands for every week. Show it as a calendar, **By room**, **By practitioner** or as a **List**. A tap on a class opens it, a tap on free time adds a class there. The weeks ahead and the closure days stand above it.
+- Drag a class to another day or hour, pull its end, or drag it to another room or practitioner. It is saved at once for every date to come, and **Undo** takes it back. A class given on one date only stands in the Calendar, under **Classes**.
 - A session is never made on a closure day or a public holiday; a Saturday or Sunday class is made like any other.
 - Tap the line at the top that says how many weeks ahead sessions are made, then **Weeks ahead**, to change how many weeks ahead the sessions are made; every hour the next ones are added.
 - A practitioner or a room already busy at that time is refused, and the message names the day.
 - **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
-- Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
-- On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
-- With **Classes** on the **Calendar**, **Alerts** stands beside the views and counts what awaits your decision, when your space offers alerts. It shows them in place of the sessions; choose a view to go back to the day you were on.
-- In the **Week planner**, **Projects** beside **Practitioners** shows the projects' dated work instead of the classes, one column a day, each piece of work as a class row; a tap opens its project. It is offered to who issues invoices from Sales.
-- In the **Week planner**, a click on a free time (or N) adds a new class, a class dragged to another day, hour or column moves that date, and a tap on a class moves it, gives it another room or practitioner, or cancels that date. Each change goes into the **Draft** beside the week, where it can be taken out; nothing reaches the timetable or the people who book until **Publish**, which applies every change or none. When one change can no longer be applied (the class changed meanwhile, a room or a practitioner is taken), the draft stays as it was and the planner names that change, so you can take it out or go back to the draft.
-- After **Publish**, a date somebody had booked keeps its old time, room and practitioner, so nobody's booking moves under them. The planner then lists those dates under **Booked dates kept as they were**, each with its class, its day and its time; change them one by one if they should move too.
-- When a change in the draft touches a class somebody booked, it asks under its line in the **Draft** (and in the form of that date): **Keep the class as it was**, **Move it with the people booked** or **Cancel it for the people booked**. The answer is kept with the change and applied at **Publish**, with the rest or not at all. Moving keeps each person's place and tells them once, in their account and by push; cancelling lets them go, gives back what paid for their place (the class comes back to their pass) and tells each of them once. A retried **Publish** tells nobody twice and pays nobody back twice. A date taken off the timetable is kept or cancelled, never moved. Both answers always work. With **Session notices** off, the move or the cancel is applied all the same and nobody is told: the list after **Publish**, which names the classes kept, moved and cancelled, then says **Members are not notified: notices are off.**
-- On a phone, the **Week planner** shows one day as a list; the arrows go to the day before or after. A tap on a class opens the same choices (another hour, room or practitioner, another day of its week, or that date cancelled), which go into the draft; **Publish** stands below the list. New classes and copying a week are done at the desk.
-- **Copy last week** adds to the draft each class of the week before that the timetable does not bring back by itself (a class given on one date only), at the hour and in the room it ran; each copy names the class it was copied from, and a class already copied into that day is not copied again. The weekly classes are left out: they come back on their own.
+- Retiring an entry takes away its sessions nobody booked; a booked session stays as it is. **Retired** lists such classes, to bring them back.
 - When you plan a class you give yourself and have not agreed to be named, the class form asks once: **Show my name to clients**. Only you can agree.
 
-**See also:** [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
+**See also:** [Plan classes in the Calendar](help:user.sessions.planner) · [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### A course on the timetable
@@ -804,12 +797,35 @@ Several people can lead a class together: teachers, who give it, and organisers,
 4. Save.
 
 - People who book read the names in this order, of those who agreed to be named.
-- In the **Week planner** a class shows who leads it and how many more people do, such as **+2**. Point at it to read all the names.
+- In the Calendar, under **Classes**, a class names everyone who leads it, the lead first.
 - An organiser finds the class among their own, reads its roster and checks people in. The note of the class and the records of its clients stay with the teachers.
-- One date can have its own people and places: tap the class in the **Week planner**, change **Teachers and organisers** or **Places**, tap **Add to the draft**, then **Publish**. **Use the teachers and organisers of the timetable** and **Use the places of the timetable** give the date back what the timetable says.
+- One date can have its own people and places: tap the class in the Calendar, under **Classes**, change **Teachers and organisers** or **Places**, tap **Add to the draft**, then **Publish**. **Use the teachers and organisers of the timetable** and **Use the places of the timetable** give the date back what the timetable says.
 - To close a date for booking, set its **Places** to the number already booked. Nobody else can book, and whoever asks waits for a place.
 
 **See also:** [Practitioners](help:user.sessions.practitioners) · [Roster](help:user.sessions.roster)
+
+<!-- anchor: user.sessions.planner -->
+### Plan classes in the Calendar
+
+**Audience:** Administrator · Owner
+
+One week is not like the others: a teacher is away, a room is taken, a class is added. Change it in the Calendar; nobody who books sees anything until you publish.
+
+**Steps**
+
+1. Open the [Calendar](app:/calendar) and choose **Classes**. Show the days as a calendar, **By room**, **By practitioner** or as a **List**.
+2. Drag a class to its new day, hour, room or practitioner. The Calendar asks whether only this date changes or every week from it.
+3. Tap free time, or **New class**, to add one. Tap a class to change its people or its places on that date, or to choose **Cancel this date**.
+4. Every change stands in the draft below the days. Tap **Review** to read the changes or take one out, then **Publish**.
+
+**Good to know**
+
+- Who booked the date you move comes along and is told once, unless **Session notices** are off. In **Review** you can choose otherwise: **Keep the class as it was**, **Move it with the people booked** or **Cancel it for the people booked**, which gives back what paid for their place. A change for every week leaves the dates somebody booked as they are.
+- **Publish** applies every change or none: if one no longer fits, the draft stays and names it. Afterwards a list names the booked classes that were kept, moved or cancelled, and each date that was not changed because its room is taken.
+- **Copy last week** adds each class of the week before that the timetable does not bring back by itself. A class already copied is not copied again.
+- **By project** gives each project a row with its dated work; a tap opens the project. It is offered to who issues invoices from Sales.
+
+**See also:** [Timetable](help:user.sessions.timetable) · [Reserve a room](help:user.sessions.reserve-room) · [Day, week, month and list in the Calendar](help:user.reserve.calendar-views)
 
 <!-- anchor: user.sessions.products -->
 ### Passes and memberships
@@ -847,14 +863,16 @@ You book a place in the business's classes of the coming weeks (8 unless the bus
 
 **Steps**
 
-1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, who leads it and the places — and on a phone each class is a card. A class that several people lead names all of them who agreed to be shown, the lead first; when nobody did, it reads **Teacher not named**. The days of the next two weeks have a button each, and **Later** shows the classes after them. Once you hold a place, the places left are still shown, with your own place on the line below. A class with a price shows it with its VAT, or **Covered by your pass** when something you hold pays for it; a free class says nothing about money.
-2. Tap **Book** for a place, or **Join the waiting list** when the class is full.
-3. To give a place back, tap **Cancel booking**; on the waiting list, **Leave the list**.
+1. Open **Classes**. The classes to come stand in a list by day; choose **Week** or **Month** and **Calendar** to see them on their hours. Each names its room, who leads it and how many places are left, or how many people wait. Of several people who lead a class, those who agreed to be shown are named, the lead first; when nobody did, it reads **Teacher not named**. **Filters** narrows the list to a class, a practitioner or a level. A class with a price shows it with its VAT, or **Covered by your pass** when something you hold pays for it; a free class says nothing about money.
+2. Tap **Book** for a place, or **Join the waiting list** when the class is full. The message that follows offers **Undo** as long as giving the place back costs nothing.
+3. To come on another date instead, tap the class, then **Change date**, then **Move here** beside the date you want.
+4. To give a place back, tap **Cancel booking**; on the waiting list, **Leave the list**.
 
 **Good to know**
 
 - If nothing you hold pays for a class, the booking is refused and the message says what the class costs. While the business sells a pass for it, **Buy this place** stands beside the message. When the prices could not be read, the page says so and shows none; you can still book.
 - When a place frees up, the first person waiting takes it. If something must be paid first, the place is held for them for a while: **Take the place** books it; after that time it goes to the next person.
+- **Change date** goes to another date of the same class that has a place left, and takes along what paid for it. Your place stays yours until the new one is. It is offered as long as cancelling is free.
 - A cancellation after the business's deadline is late: you are asked first, and under the business's rule the session the booking used may stay spent. A booking keeps the rule it was made under.
 - If the answer does not arrive, **Send again** is safe: nothing is booked twice.
 - **Cancel booking** and **Leave the list** ask first and name the class; **Keep my place** changes nothing.
@@ -1145,10 +1163,10 @@ A practitioner holds a room for a time, and nobody else is given a class, an app
 
 **Steps**
 
-1. Open **Roster** or the **Week planner**, go to the day, and tap **Reserve a room**.
+1. Open **Roster**, or **Classes** in the [Calendar](app:/calendar), go to the day, and tap **Reserve a room**.
 2. Say what the room is for: **Sessions of the business**, or **The practitioner’s own clients**. Nothing is chosen for you. Whoever manages the services also chooses the practitioner, or **Cleaning or maintenance** to block the room for nobody.
 3. Set the day and the hours. Every room is listed: the free ones can be chosen, the others are greyed with the reason (what takes the room and until when, or a rule of the business).
-4. Choose a room and tap **Reserve**. It then stands under **Rooms reserved** on that day, in the **Week planner**, and for the practitioner under **My rooms this week** in **Mine**.
+4. Choose a room and tap **Reserve**. It then stands under **Rooms reserved** on that day, in the Calendar under **Classes**, and for the practitioner under **My rooms this week** in **Mine**.
 5. Tap a reservation to open it. **Move the reservation** gives it another room, day or time; **Cancel the reservation** frees the room.
 6. In a reservation for the sessions of the business, a planner taps **Plan a class here**: the class form opens with the room, the day, the time and the practitioner filled in.
 
@@ -1241,7 +1259,7 @@ Staff book any client into a coming class, or an appointment with any practition
 - A booking you make for a client, which the client neither attended nor confirmed, opens no client record to you.
 - The free times, the deposit and the **Next free times** follow the same rules as an appointment a person books for themselves.
 - A new client is kept with a name only: no sign-in, no subscription, no membership.
-- At the desk, on a large window, tap an appointment still to come and **Reassign** to hand it to another practitioner at the same time: pick the **Practitioner** among those who give the service, keep the room or pick another free one of the same kind under **Room**, and tap **Reassign**. The client keeps the same booking.
+- At the desk, on a large window, tap an appointment still to come and **Reassign** to hand it to another practitioner at the same time: pick the **Practitioner** among those who give the service, keep the room or pick another free one of the same kind under **Room**, and tap **Reassign**. You can also drag the appointment to the row of the other practitioner. The client keeps the same booking.
 - Reassigning needs **Manage reservations of others** or **Manage services & packages**. The server refuses a practitioner who does not give the service, one who is not working or not free then (it names their next free time), and a room that is not free then; nothing changes when it refuses.
 
 <!-- anchor: user.sessions.customers -->
@@ -1574,6 +1592,28 @@ You want everyone who joins to begin with the same subscription and the same rul
 - A member's own subscription is set later, on the member's page.
 
 **See also:** [A member's subscription](help:user.members.subscription)
+
+<!-- anchor: user.workspace.settings.calendar -->
+### Set up the calendars
+
+**Audience:** Owner · Administrator with the permission
+
+A studio plans in steps of five minutes, an office books by the half day. Say once how the calendars of your business look and when they ask. It holds for the Calendar, the timetable, the appointments and the classes to book.
+
+**Steps**
+
+1. Open [Workspace](app:/workspace-settings), tap **Settings values** and go to **Calendar**.
+2. Choose the **Hours shown** and the **Days of a week**, and what the Calendar opens with: **First view on a computer** and **First view on a phone**.
+3. Set **Step when moving** and **Length of a new entry** to the minutes your business works in.
+4. Under **What a colour stands for**, choose whether a colour means the class, the person or the room.
+
+**Good to know**
+
+- **Ask before moving** starts at **When it concerns others**: your own booking moves at once, the booking of somebody else after a question. **Undo** takes a move back.
+- With **Change entries on the calendar itself** off, an entry is opened to be changed, and nothing moves by hand.
+- **Room for each hour** can show more of the day at once. On a computer, Ctrl and the mouse wheel make the hours larger or smaller for yourself.
+
+**See also:** [Day, week, month and list in the Calendar](help:user.reserve.calendar-views) · [Timetable](help:user.sessions.timetable)
 
 <!-- anchor: user.workspace.settings.wording -->
 ### Wording

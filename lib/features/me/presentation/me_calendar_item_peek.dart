@@ -1,47 +1,47 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4921 S9 -- a class the person took or a session they taught, looked at in Me's peek (ME_DESIGN_LANGUAGE.md §7.3):
-// its kind with its glyph, the place, the time, and at most one action -- the roster of a session they teach. It
-// replaces the plain alert dialog #4993 opened, so a calendar item is seen as every other Me item is.
+// #4921 S9 -- a date of the person's calendar looked at in Me's peek (ME_DESIGN_LANGUAGE.md §7.3): what it is, where, when
+// (also on its business's clock, when that differs), a document's number and amount, and at most one button, which opens
+// it where it belongs.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../domain/me_calendar.dart';
+import '../providers/me_calendar_providers.dart';
 import 'kit/me_tokens.dart';
 import 'me_calendar_style.dart';
 
-class MeCalendarItemPeek extends StatelessWidget {
-  const MeCalendarItemPeek({super.key, required this.item, this.onRoster});
+class MeCalendarItemPeek extends ConsumerWidget {
+  const MeCalendarItemPeek({super.key, required this.item, this.onOpen});
 
   final MeCalendarItem item;
 
-  /// Opens the session's roster; null when there is none to open (a class taken, not taught).
-  final VoidCallback? onRoster;
+  /// Opens the date where it belongs; null when it has no page of its own.
+  final VoidCallback? onOpen;
 
   @override
-  Widget build(BuildContext context) {
-    final t = MeTokens.of(context);
-    final theme = Theme.of(context);
-    final l10n = context.l10n;
-    final format = personalFormatOf(context);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = MeTokens.of(context), text = Theme.of(context).textTheme, l10n = context.l10n;
+    final format = personalFormatOf(context), taught = item.kind == MeCalendarKind.teaching;
+    final hue = item.businessId.isEmpty ? t.accent : t.sourceHueOf(item.businessId);
+    final until = item.allDay ? null : item.until;
     final when = [
-      format.dateTime(item.at),
-      if (item.until case final end?) format.time(end),
+      if (item.allDay)
+        '${format.dates(DateShape.weekdayDate).format(item.shownOn)}, ${meCalendarTimeOf(l10n, format, item)}'
+      else
+        format.dateTime(item.at),
+      if (until != null) format.time(until),
     ].join(' – ');
-    Widget line(IconData icon, String text, String key) => Padding(
+    Widget line(IconData icon, String said, String key) => Padding(
       padding: const EdgeInsets.only(bottom: MeSpace.s3),
       child: Row(
         children: [
           Icon(icon, color: t.secondaryText),
           const SizedBox(width: MeSpace.s3),
-          Expanded(
-            child: Text(
-              text,
-              key: ValueKey(key),
-              style: theme.textTheme.bodyLarge,
-            ),
-          ),
+          Expanded(child: Text(said, key: ValueKey(key), style: text.bodyLarge)),
         ],
       ),
     );
@@ -58,46 +58,42 @@ class MeCalendarItemPeek extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     backgroundColor: t.accentTint,
-                    foregroundColor: t.accent,
+                    foregroundColor: hue,
                     child: Icon(meDateIcon(item.kind)),
                   ),
                   const SizedBox(width: MeSpace.s3),
-                  Expanded(
-                    child: Text(
-                      meCalendarTitleOf(l10n, item),
-                      style: theme.textTheme.titleLarge,
-                    ),
-                  ),
+                  Expanded(child: Text(meCalendarTitleOf(l10n, item), style: text.titleLarge)),
                   IconButton(
                     key: const ValueKey('me-calendar-peek-close'),
-                    tooltip: MaterialLocalizations.of(context)
-                        .closeButtonTooltip,
+                    tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                     icon: const Icon(Icons.close),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
               ),
               const SizedBox(height: MeSpace.s5),
-              line(
-                Icons.label_outline,
-                meCalendarItemKind(l10n, item),
-                'me-calendar-peek-kind',
-              ),
-              line(
-                Icons.storefront_outlined,
-                item.business,
-                'me-calendar-peek-place',
-              ),
+              line(Icons.label_outline, meCalendarItemKind(l10n, item), 'me-calendar-peek-kind'),
+              if (item.business.isNotEmpty) line(Icons.storefront_outlined, item.business, 'me-calendar-peek-place'),
               line(Icons.schedule, when, 'me-calendar-peek-when'),
-              if (onRoster case final roster?) ...[
+              if (meCalendarSiteTimeText(l10n, format, item, ref.watch(meCalendarZonesProvider)) case final there?)
+                line(Icons.public, there, 'me-calendar-peek-there'),
+              if (meCalendarDocumentText(l10n, format, item) case final document?)
+                line(Icons.receipt_long_outlined, document, 'me-calendar-peek-document'),
+              if (onOpen case final open?) ...[
                 const Spacer(),
                 FilledButton.icon(
-                  key: const ValueKey('me-calendar-peek-roster'),
-                  icon: const Icon(Icons.groups_outlined),
-                  label: Text(l10n.sessionRosterTitle),
+                  key: taught ? const ValueKey('me-calendar-peek-roster') : const ValueKey('me-calendar-peek-open'),
+                  icon: Icon(taught ? Icons.groups_outlined : Icons.open_in_new),
+                  label: Text(
+                    taught
+                        ? l10n.sessionRosterTitle
+                        : item.kind.received
+                        ? l10n.meCalendarOpenReceived
+                        : l10n.meCalendarOpenBusiness(item.business),
+                  ),
                   onPressed: () {
                     Navigator.of(context).pop();
-                    roster();
+                    open();
                   },
                 ),
               ],

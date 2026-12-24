@@ -5,6 +5,7 @@
 // stored value and how it is typed do not change.
 import '../../../core/settings/settings.dart';
 import '../../../l10n/app_localizations.dart';
+import 'calendar_setting_words.dart';
 import 'session_request_setting_words.dart';
 import 'session_room_setting_words.dart';
 import 'settings_labels.dart';
@@ -36,7 +37,11 @@ String settingChoiceLabel(AppLocalizations l10n, String key, String value) => sw
   ('sales.default_delivery_mode', 'counter') => l10n.handoverModeCounter,
   ('sales.default_delivery_mode', 'pickup') => l10n.handoverModePickup,
   ('sales.default_delivery_mode', 'delivered') => l10n.handoverModeDelivered,
-  _ => sessionRequestChoiceLabel(l10n, key, value) ?? sessionRoomChoiceLabel(l10n, key, value) ?? value,
+  _ =>
+    sessionRequestChoiceLabel(l10n, key, value) ??
+        sessionRoomChoiceLabel(l10n, key, value) ??
+        calendarChoiceLabel(l10n, key, value) ??
+        value,
 };
 
 /// "Now: …" of [d]: an amount as money, a choice by its name, anything else as [shown] with its unit.

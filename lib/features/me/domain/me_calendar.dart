@@ -40,6 +40,21 @@ enum MeCalendarKind {
   bool get received => this == invoice || this == invoiceDue || this == reminder;
 }
 
+/// How a date stands, read from the server's word for it; a word this app does not know leaves it settled.
+enum MeCalendarStanding {
+  settled,
+
+  /// Somebody's word is awaited: an invitation not answered, a waiting list, a request.
+  open,
+  calledOff;
+
+  static MeCalendarStanding of(String state) => switch (state) {
+    'pending' || 'waiting' || 'offered' => open,
+    'cancelled' => calledOff,
+    _ => settled,
+  };
+}
+
 /// Which date of a project a project's item is.
 enum MeProjectDate {
   /// Work of the project: a time, a sale, a task.
@@ -93,6 +108,8 @@ class MeCalendarItem {
   final DateTime at;
   final DateTime? until;
   final String title;
+
+  /// The server's word: see [standing] and [mine].
   final String state;
 
   /// Only on a document the person received.
@@ -119,6 +136,11 @@ class MeCalendarItem {
 
   /// Its place in the order of the calendar, after its time.
   final String key;
+
+  MeCalendarStanding get standing => MeCalendarStanding.of(state);
+
+  /// A meeting the person organises: the only date they move from their own calendar.
+  bool get mine => kind == MeCalendarKind.meeting && state == 'organiser';
 }
 
 /// One page of the calendar, and where the next one starts (null: it was the last).

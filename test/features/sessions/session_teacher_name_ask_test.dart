@@ -78,7 +78,7 @@ Future<InMemorySessionResources> _formWithAna(WidgetTester tester, {required boo
   expect(container.read(myMemberProvider).value?.id, _me, reason: 'the reader of the tests');
   unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push('/sessions/timetable'));
   await tester.pumpAndSettle();
-  await tester.tap(_key('session-timetable-add'));
+  await tester.tap(_key('board-tool-new'));
   await tester.pumpAndSettle();
   expect(_ask, findsNothing, reason: 'nobody is chosen yet');
   await _tap(tester, _key('session-timetable-service-${yoga.id}'));

@@ -25,7 +25,16 @@ import '../../domain/reservation.dart';
 import '../../domain/reservation_repository.dart';
 import '../booking_error_text.dart';
 // The plan's and the workspace's providers and types, through the seat actions' one door to the other features.
-import '../seat_tap/seat_tap_features.dart' show BookingGranularity, HalfDayWindow, HalfDayWindows, myMemberProvider;
+import '../seat_tap/seat_tap_features.dart'
+    show
+        BookingActions,
+        BookingGranularity,
+        HalfDayWindow,
+        HalfDayWindows,
+        ReservationOutcomes,
+        errorObservation,
+        myMemberProvider,
+        taskObserver;
 import 'cancel_question.dart';
 import 'rental_invoiced_dialog.dart';
 import 'reservation_detail_sheet.dart';
@@ -169,11 +178,21 @@ class ReservationDetailActions {
         ? CancelScope.thisOne
         : await _askScope(context, repeats: repeats, question: question);
     if (choice == null || !context.mounted) return;
+    // the task recorder: the attempt before, its answer after, wherever this sheet was opened from
+    final recorded = taskObserver.attempt(BookingActions.cancelReservation);
     try {
       // #1234 — which occurrences a cancellation touches is a decision,
       // and it lives in application/ where a test can reach it.
       await _run((repo) => cancelReservation(repo, r, scope: choice));
+      recorded?.resolve(ReservationOutcomes.cancelled);
     } on Object catch (e, st) {
+      recorded?.resolveWith(
+        errorObservation(
+          e,
+          refused: ReservationOutcomes.refused,
+          unknown: ReservationOutcomes.unknown,
+        ),
+      );
       debugPrint('cancel failed: $e\n$st');
       TraceLogger.instance.error(
         'reservations',

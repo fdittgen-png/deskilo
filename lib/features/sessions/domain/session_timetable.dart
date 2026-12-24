@@ -158,6 +158,9 @@ class TimetableEntry {
   );
 }
 
+/// Where an entry stands in its week: when, for how long, given by whom and in which room; no room for one held online.
+typedef TimetableSlot = ({int weekday, int startMinute, int durationMinutes, String practitionerId, String? roomId});
+
 /// What a person writes of an entry.
 @immutable
 class TimetableEntryDraft {
@@ -206,23 +209,35 @@ class TimetableEntryDraft {
   final List<SessionLeader>? leaders;
 
   /// The same entry, retired or brought back.
-  TimetableEntryDraft retiredAs({required bool retired}) => TimetableEntryDraft(
+  TimetableEntryDraft retiredAs({required bool retired}) => copyWith(retired: retired);
+
+  /// The same entry at another place of the week, for other people or other dates. [validUntil] comes as a function, since
+  /// null is one of its values. The practitioner of a [slot] given without [leaders] takes the place of the lead.
+  TimetableEntryDraft copyWith({
+    TimetableSlot? slot,
+    List<SessionLeader>? leaders,
+    int? capacity,
+    DateTime? validFrom,
+    DateTime? Function()? validUntil,
+    bool? retired,
+  }) => TimetableEntryDraft(
     serviceId: serviceId,
-    practitionerId: practitionerId,
-    roomId: roomId,
+    practitionerId: slot?.practitionerId ?? practitionerId,
+    roomId: slot == null ? roomId : slot.roomId,
     courseSeriesId: courseSeriesId,
-    weekday: weekday,
-    startMinute: startMinute,
-    durationMinutes: durationMinutes,
+    weekday: slot?.weekday ?? weekday,
+    startMinute: slot?.startMinute ?? startMinute,
+    durationMinutes: slot?.durationMinutes ?? durationMinutes,
     bufferBeforeMinutes: bufferBeforeMinutes,
     bufferAfterMinutes: bufferAfterMinutes,
-    capacity: capacity,
-    validFrom: validFrom,
-    validUntil: validUntil,
+    capacity: capacity ?? this.capacity,
+    validFrom: validFrom ?? this.validFrom,
+    validUntil: validUntil == null ? this.validUntil : validUntil(),
     dstPolicy: dstPolicy,
-    retired: retired,
+    retired: retired ?? this.retired,
     copiedFrom: copiedFrom,
-    leaders: leaders,
+    course: course,
+    leaders: leaders ?? (slot == null ? this.leaders : this.leaders?.ledBy(slot.practitionerId)),
   );
 
   /// What the server's command reads (session_entry_save's p_entry).

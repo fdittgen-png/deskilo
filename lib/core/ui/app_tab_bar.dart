@@ -61,12 +61,15 @@ abstract final class AppTabStyle {
 
 /// One tab of an [AppTabBar].
 class AppTab {
-  const AppTab(this.label, {this.key, this.badge = 0});
+  const AppTab(this.label, {this.key, this.badge = 0, this.badgeWords});
   final String label;
   final Key? key;
 
-  /// A count shown beside the label (0: none).
-  final int badge;
+  /// A count shown beside the label. 0: none; null: it could not be read, which is a mark without a number.
+  final int? badge;
+
+  /// What a screen reader says in place of the label where there is such a count: both, in words.
+  final String? badgeWords;
 }
 
 /// What a badge adds to a pill's width.
@@ -131,7 +134,7 @@ class AppTabBar extends StatelessWidget implements PreferredSizeWidget {
         for (final t in tabs) {
           final width =
               AppTabStyle.pillWidth(context, t.label) +
-              (t.badge > 0 ? _badgeWidth : 0);
+              (t.badge != 0 ? _badgeWidth : 0);
           if (width > widest) widest = width;
         }
         // Two or three tabs always share the width (Material's fixed
@@ -168,23 +171,30 @@ class AppTabBar extends StatelessWidget implements PreferredSizeWidget {
                   key: t.key,
                   // Two lines of a fixed tab need the room of two lines.
                   height: tabHeight(context, tabs.length),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          t.label,
-                          maxLines: fixed ? 2 : 1,
-                          softWrap: fixed,
-                          textAlign: TextAlign.center,
-                          overflow: TextOverflow.ellipsis,
+                  child: Semantics(
+                    label: t.badge == 0 ? null : t.badgeWords,
+                    excludeSemantics: t.badge != 0 && t.badgeWords != null,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            t.label,
+                            maxLines: fixed ? 2 : 1,
+                            softWrap: fixed,
+                            textAlign: TextAlign.center,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                      ),
-                      if (t.badge > 0) ...[
-                        const SizedBox(width: AppSpacing.xs),
-                        Badge.count(count: t.badge),
+                        if (t.badge != 0) ...[
+                          const SizedBox(width: AppSpacing.xs),
+                          switch (t.badge) {
+                            final count? => Badge.count(count: count),
+                            null => const Badge(),
+                          },
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
             ],

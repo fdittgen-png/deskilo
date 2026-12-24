@@ -191,10 +191,7 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
   Future<void> _classes() async {
     await MePeek.show<void>(
       context,
-      builder: (_) => classDirectoryBody(
-        workspace: null,
-        title: context.l10n.sessionBookingTitle,
-      ),
+      builder: (_) => const ClassDirectoryPanel(),
     );
     if (mounted) ref.invalidate(meCalendarProvider);
   }

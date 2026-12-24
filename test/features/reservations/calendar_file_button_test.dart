@@ -24,7 +24,7 @@ import '../../helpers/fake_reservation_repository.dart';
 import '../../helpers/in_memory_default_level_store.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
-import '../../helpers/screens/reservation_detail_sheet.dart' show reservationAt;
+import '../../helpers/screens/reservation_detail_sheet.dart' show calendarOf, openFromCalendar, reservationAt;
 
 /// The captured local save.
 class Saves {
@@ -52,11 +52,9 @@ Future<FakeReservationRepository> pump(
       overrides: [
         ...standardTestOverrides(
           workspace: FakeWorkspaceRepository.withWorkspace(
-            featureFlags: {
-              'calendarHub': false,
-              if (!featureOn) 'calendarFileExport': false,
-            },
+            featureFlags: {if (!featureOn) 'calendarFileExport': false},
           ),
+          calendar: calendarOf(seed),
           floorPlan: FakeFloorPlanRepository()..seedSmallPlan(),
           reservations: reservations,
           accessories: FakeAccessoryRepository(),
@@ -85,10 +83,8 @@ Reservation todayAt23() {
   );
 }
 
-Future<void> _openSheet(WidgetTester tester) async {
-  await tester.tap(find.textContaining('23:00'));
-  await tester.pumpAndSettle();
-}
+/// Opens the seeded booking from the calendar on screen.
+Future<void> _openSheet(WidgetTester tester) => openFromCalendar(tester, todayAt23());
 
 final _button = find.byKey(const ValueKey('reservation-calendar-file'));
 final _preview = find.byKey(const ValueKey('calendar-file-preview'));

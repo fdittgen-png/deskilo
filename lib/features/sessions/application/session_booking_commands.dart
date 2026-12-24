@@ -140,6 +140,12 @@ class SessionBookingCommands {
   Future<SessionCommandOutcome> cancel(String workspaceId, {required String bookingId}) =>
       _run('cancel:$bookingId', (id) => _port.cancel(workspaceId, requestId: id, bookingId: bookingId));
 
+  /// The place [bookingId] moved to [sessionId], another date of the same class: one intent per place and date.
+  Future<SessionCommandOutcome> move(String workspaceId, {required String bookingId, required String sessionId}) => _run(
+    'move:$bookingId:$sessionId',
+    (id) => _port.move(workspaceId, requestId: id, bookingId: bookingId, sessionId: sessionId),
+  );
+
   /// #3635 -- the person checks themselves in to their own [bookingId].
   Future<SessionCommandOutcome> checkIn(String workspaceId, {required String bookingId}) =>
       _run('in:$bookingId', (id) => _port.checkIn(workspaceId, requestId: id, bookingId: bookingId));

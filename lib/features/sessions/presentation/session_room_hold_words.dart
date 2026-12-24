@@ -48,7 +48,3 @@ List<String> roomHoldLines(AppLocalizations l10n, RoomHold hold) => switch (hold
     if (d.state == RoomReservationState.requested) l10n.sessionRoomHoldWaits,
   ],
 };
-
-/// A hold as a screen reader says it: the room, what it is to the reader, and its hours.
-String roomHoldSpoken(AppLocalizations l10n, RoomHold hold, String hours) =>
-    [hold.room, roomHoldTitle(l10n, hold), hours, ...roomHoldLines(l10n, hold)].join(', ');

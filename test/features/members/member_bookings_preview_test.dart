@@ -2,10 +2,10 @@
 //
 // #4069 — a member's page shows their next bookings up to the kit's limit
 // (`KitMetrics.previewRows`), then "All bookings (14 upcoming)", which opens the
-// calendar filtered to that member: the desk calendar and the phone hub
-// both read `/calendar?member=ID`. A member with no booking gets nothing
+// calendar of that member: on a phone and at the desk it reads
+// `/calendar?member=ID`. A member with no booking gets nothing
 // extra.
-import 'package:deskilo/app/desk_calendar/desk_calendar.dart';
+import 'package:deskilo/app/calendar/calendar_address.dart';
 import 'package:deskilo/core/ui/kit/kit_metrics.dart';
 import 'package:deskilo/features/members/domain/directory_status.dart';
 import 'package:deskilo/features/members/presentation/widgets/member_header_cards.dart';
@@ -97,21 +97,9 @@ void main() {
     );
   });
 
-  test('the desk calendar reads the member its address names', () {
-    final today = DateTime(2026, 11, 15);
-    expect(
-      DeskCalendarAddress.parse({'member': 'member-3'}, today: today).memberId,
-      'member-3',
-    );
-    expect(DeskCalendarAddress.parse(const {}, today: today).memberId, isNull);
-    expect(
-      DeskCalendarAddress.parse({'member': ''}, today: today).memberId,
-      isNull,
-    );
-    // The filter it sets is not carried on the address the calendar keeps.
-    expect(
-      DeskCalendarAddress.parse({'member': 'member-3'}, today: today).location,
-      isNot(contains('member')),
-    );
+  test('the calendar reads the member its address names', () {
+    expect(CalendarAddress.parse(const {'member': 'member-3'}).memberId, 'member-3');
+    expect(CalendarAddress.parse(const {}).memberId, isNull);
+    expect(CalendarAddress.parse(const {'member': ''}).memberId, isNull);
   });
 }

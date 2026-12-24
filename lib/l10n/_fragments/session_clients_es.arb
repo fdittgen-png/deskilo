@@ -39,7 +39,6 @@
   "clientClassDates": "{count, plural, =0{Ninguna fecha próxima} one{{count} fecha próxima} other{{count} fechas próximas}}",
   "clientClassNoDates": "Esta clase no tiene ninguna fecha próxima.",
   "clientClassTaken": "Plazas ocupadas: {taken} de {capacity}",
-  "sessionBookingLater": "Más tarde",
   "sessionTeacherShowName": "Mostrar mi nombre a los clientes",
   "sessionTeacherShowNameNote": "Hasta entonces, los clientes leen que el profesional no está indicado.",
   "sessionTeacherNameShown": "Los clientes ven ahora su nombre.",
