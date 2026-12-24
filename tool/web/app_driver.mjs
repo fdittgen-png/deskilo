@@ -602,14 +602,13 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
 
   /**
    * Where the person is: the [page], its address without its query, and the [sheet] that lies over it, null without one.
-   * A sheet is known by the id of what closes it from outside, or of the sheet itself when nothing does. An open list
-   * has such a place around it too, and is no sheet. The words are Flutter's own, in English.
+   * A sheet is what a screen reader is told is a dialog, the last one when they lie over each other; one that comes up
+   * from below says so by its name, in Flutter's own English word. An open list is none.
    */
   function view() {
     return current().evaluate((node) => {
-      const all = [...document.querySelectorAll(node)];
-      const around = (e) => ['Dismiss', 'Scrim'].includes(e.getAttribute('aria-label')) && !e.querySelector('[role^=menu]');
-      const over = all.filter(around).at(-1) ?? all.filter((e) => e.getAttribute('aria-modal') === 'true').at(-1);
+      const isSheet = (e) => e.getAttribute('aria-modal') === 'true' || e.getAttribute('aria-label') === 'Dialog';
+      const over = [...document.querySelectorAll(node)].filter(isSheet).at(-1);
       return { page: location.pathname + location.hash.split('?')[0], sheet: over?.id ?? null };
     }, NODE);
   }
