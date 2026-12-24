@@ -11,7 +11,7 @@
 // #4623 SO5 -- the Demo delivers from orders too: four of the telephone
 // order's six mugs leave the store on the Thursday of its week, two are left
 // to deliver (seedDemoOrderDelivery).
-// Nordlicht ordered more coffee today than the store has and expects: that order says what it still needs.
+// Atelier Lumi ordered more coffee today than the store has and expects: that order says what it still needs.
 import '../time/calendar_days.dart';
 import 'data/demo_document_handover.dart' show DemoDocumentHandover;
 import 'data/demo_money.dart';
@@ -79,7 +79,7 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
         ..seedConfirmedFromQuote(key.id, quotes.seededId(key.id, demoQuoteWithOrder), on: addCalendarDays(today, -7))
         ..seedConfirmed(
           key.id,
-          subjectId: 'demo-customer-nordlicht',
+          subjectId: 'demo-customer-lumi',
           lines: [_beansOrdered],
           orderedOn: today,
           extras: (requestedOn: addCalendarDays(today, 2), buyerReference: '', notes: ''),
