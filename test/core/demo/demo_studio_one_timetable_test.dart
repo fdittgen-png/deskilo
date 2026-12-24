@@ -105,9 +105,8 @@ void main() {
         final walked = {for (final c in await week.classes()) said(c)};
         final first = {for (final c in week.starting()) said(c)};
         expect(first, isNotEmpty);
-        expect(first.difference(walked), isEmpty);
-        // a date moved to another day comes with the walk
-        expect(walked.difference(first), hasLength(key == DemoSpaceKey.studio ? 1 : 0));
+        // a date moved to another day is there from the first look, on its new day
+        expect(first, walked);
       });
 
       test('every teacher gives the service and works then, no class is larger than its room, nothing overlaps', () async {
@@ -251,9 +250,13 @@ void main() {
     final studio = at(DemoSpaceKey.studio);
     final id = demoStudioLedClassId(demoDateOf(studio.now));
     final book = studio.week.book;
-    await book.book(demoStudioSpaceId, requestId: 'r', sessionId: id, memberId: 'brighton-customer-shah');
+    // a customer who has no place in it yet
+    final years = studio.week.history!;
+    final booked = {for (final c in years.coming) if (c.held.id == id) c.customerId};
+    final who = years.customers.firstWhere((c) => c.left == null && !booked.contains(c.id)).id;
+    await book.book(demoStudioSpaceId, requestId: 'r', sessionId: id, memberId: who);
     MySessionItem mine() =>
-        book.mineOf('brighton-customer-shah', workspaceId: demoStudioSpaceId, workspaceName: 'S').singleWhere((i) => i.sessionId == id);
+        book.mineOf(who, workspaceId: demoStudioSpaceId, workspaceName: 'S').singleWhere((i) => i.sessionId == id);
     expect(mine().practitionerName, 'Dalia Okafor');
     expect(mine().leaders.map((l) => l.name), ['Dalia Okafor', 'Emil Brandt']);
 

@@ -498,14 +498,14 @@ void main() {
         isNull,
         reason: 'the studio is registered for no VAT',
       );
-      // the one place of the course that is owed; nobody owes a class of the studio
+      // the one place of the course that is owed, beside the twelve places in classes of the coming fortnight no pass pays for
       Future<(int, int)> open() async {
         final all = (await demo.read(openPlacesPortProvider).open(_ws)).single;
         expect(all.currency, 'GBP');
         return (all.places, all.openMinor);
       }
 
-      expect(await open(), (1, 9000));
+      expect(await open(), (13, 24400));
 
       final done = await demo
           .read(sessionCourseCommandsProvider)
@@ -528,7 +528,7 @@ void main() {
             how: SettleHow.invoice,
           );
       expect(paid.number, isNot(anyOf(isNull, demoStudioCourseInvoiceNumber)));
-      expect(await open(), (1, 9000));
+      expect(await open(), (13, 24400));
       final timetable = demo.read(sessionTimetableRepositoryProvider);
       final entry = (await timetable.entries(_ws))
           .singleWhere((e) => e.id == demoStudioCourseEntryId);
@@ -573,7 +573,7 @@ void main() {
             bookingId: priya.bookingId,
             how: SettleHow.invoice,
           );
-      expect(await demo.read(openPlacesPortProvider).open(_ws), isEmpty, reason: 'nobody owes a class of the studio');
+      expect(await open(), (12, 15400), reason: 'nobody owes the course; the classes of the fortnight stay open');
       expect(tester.takeException(), isNull);
     },
   );

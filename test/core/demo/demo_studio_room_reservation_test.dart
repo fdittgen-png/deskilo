@@ -57,7 +57,7 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 /// The studio as Emil opens it: he is the member his practitioner is.
 FakeWorkspaceRepository _emilsStudio() {
   final studio = FakeWorkspaceRepository(workspaces: [demoStudioSpace()]);
-  seedStudioPeople(studio);
+  seedStudioPeople(studio, kTestNow);
   return studio
     ..serverDefaultWorkspaceId = demoStudioSpaceId
     ..myMember = studio.otherMembers.singleWhere((m) => m.id == demoStudioEmilMemberId);

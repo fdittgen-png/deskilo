@@ -11,6 +11,8 @@ import '../demo_space_ids.dart';
 import '../seed/demo_class_bookings.dart';
 import '../seed/demo_course_features.dart';
 import '../seed/demo_session_seed.dart';
+import '../seed/demo_studio_history_money.dart' show demoStudioHistoryOf;
+import '../seed/demo_studio_history_seed.dart' show DemoStudioHistory;
 import 'demo_money.dart';
 import 'demo_sessions.dart' show DemoSessionBooking;
 
@@ -163,11 +165,17 @@ class DemoClassWeek {
     ];
   }
 
-  /// The classes the Demo starts with, for a reader who cannot wait for the first walk; a date moved to another day comes with
-  /// that walk.
+  /// The classes the Demo starts with, for a reader who cannot wait for the first walk: the same as that walk finds, a date
+  /// moved to another day among them.
   List<({BookableSession session, bool off})> starting() {
     final today = _today, closed = _closed, changes = demoSessionDateChanges(today);
     final (:from, :to) = _span(timetable.productWeeksAhead);
+    // when the date of [change] begins: where it was moved to, else as the timetable has it
+    DateTime at(DateChange? change, DateTime planned) => switch (change) {
+      DateMoved(:final date, :final startMinute) =>
+        tz.TZDateTime(zone, date.year, date.month, date.day, 0, startMinute),
+      _ => planned,
+    };
     return [
       for (final e in demoSessionTimetable(today, now: clock())[workspaceId] ?? const <TimetableEntry>[])
         if (e.course == null)
@@ -179,21 +187,49 @@ class DemoClassWeek {
             until: to.add(const Duration(days: DateTime.daysPerWeek)),
           ))
             if (changes[e.id]?[o.recurrenceDate] case final change
-                when change is! DateMoved &&
-                    !closed.contains(o.recurrenceDate) &&
-                    !o.startsAt.isBefore(from) &&
-                    o.startsAt.isBefore(to))
+                when !closed.contains(change is DateMoved ? change.date : o.recurrenceDate))
+              if (at(change, o.startsAt) case final startsAt when !startsAt.isBefore(from) && startsAt.isBefore(to))
               (
                 session: BookableSession(
                   id: demoSessionIdOf(e.id, o.recurrenceDate), serviceId: e.serviceId,
                   serviceName: money.services.where((s) => s.id == e.serviceId).firstOrNull?.name ?? '',
-                  startsAt: o.startsAt.toUtc(), endsAt: o.startsAt.add(Duration(minutes: e.durationMinutes)).toUtc(),
+                  startsAt: startsAt.toUtc(), endsAt: startsAt.add(Duration(minutes: e.durationMinutes)).toUtc(),
                   capacity: e.capacity, practitionerId: e.practitionerId, leaders: _several(e.leaders),
                   level: demoClassLevels[e.serviceId] ?? '', join: _joined(e.serviceId),
                   roomName: demoSessionRooms[workspaceId]?.where((r) => r.id == e.roomId).firstOrNull?.name ?? '',
                 ),
                 off: change is DateCancelled,
               ),
+    ];
+  }
+
+  /// The years behind the business; null where it has none.
+  DemoStudioHistory? get history => demoStudioHistoryOf(money);
+
+  /// The classes the business gave in the years behind it, in their order, with the places that were taken to the end. The
+  /// last of them are on the timetable's walk too, under the same ids.
+  List<BookableSession> past() {
+    final years = history;
+    if (years == null) return const [];
+    final entries = {
+      for (final e in demoSessionTimetable(_today)[workspaceId] ?? const <TimetableEntry>[]) e.id: e,
+    };
+    final names = {for (final s in money.services) s.id: s.name};
+    final rooms = {for (final r in demoSessionRooms[workspaceId] ?? const <SessionRoom>[]) r.id: r.name};
+    final taken = <String, int>{};
+    for (final b in years.bookings) {
+      if (!b.outcome.isCancelled) taken[b.held.id] = (taken[b.held.id] ?? 0) + 1;
+    }
+    return [
+      for (final c in years.classes)
+        if (entries[c.entryId] case final e?)
+          if (tz.TZDateTime(zone, c.day.year, c.day.month, c.day.day, 0, c.startMinute) case final at)
+            BookableSession(
+              id: c.id, serviceId: c.serviceId, serviceName: names[c.serviceId] ?? '', startsAt: at.toUtc(),
+              endsAt: at.add(Duration(minutes: c.minutes)).toUtc(), capacity: c.places,
+              practitionerId: e.practitionerId, leaders: _several(e.leaders),
+              level: demoClassLevels[c.serviceId] ?? '', roomName: rooms[e.roomId] ?? '',
+            ).withPlaces(taken: taken[c.id] ?? 0, waiting: 0, priced: true),
     ];
   }
 
@@ -267,7 +303,23 @@ class DemoClassRosters implements RosterCourses {
     return s == null || s.appointment || !book.isOffered(sessionId) ? null : _of(s);
   }
 
+  /// The rosters of the classes that are over, each with the places it was made from: years of them are read at once, and
+  /// one is made again only when the desk corrected it.
+  final _over = <String, ({List<RosterPlace> places, SessionRoster roster})>{};
+
+  /// The roster of [s]; one that is over is kept.
   SessionRoster _of(BookableSession s) {
+    final kept = s.endsAt.isAfter(book.now()) ? null : book.keptPlacesOf(s.id);
+    if (kept == null) return _made(s);
+    final known = _over[s.id];
+    if (known != null && identical(known.places, kept)) return known.roster;
+    final roster = _made(s);
+    _over[s.id] = (places: kept, roster: roster);
+    return roster;
+  }
+
+  /// The roster of [s] as the book has its places now.
+  SessionRoster _made(BookableSession s) {
     final names = {for (final p in practitioners) p.id: p.displayName};
     final leaders = s.leaders.isEmpty ? [SessionLeader(s.practitionerId)] : s.leaders;
     final now = book.now();

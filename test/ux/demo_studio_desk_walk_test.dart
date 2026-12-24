@@ -9,17 +9,21 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/demo/data/demo_sessions.dart' show DemoDeskStore;
 import 'package:deskilo/core/demo/demo_clock.dart' show demoDateOf;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
-import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoStudioEmilMemberId;
+import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoStudioEmilMemberId, demoStudioUseId;
+import 'package:deskilo/core/demo/seed/demo_studio_history_seed.dart';
 import 'package:deskilo/features/money/domain/invoice_payment.dart';
 import 'package:deskilo/features/money/domain/payment_method.dart';
 import 'package:deskilo/features/money/providers/invoice_book_providers.dart';
+import 'package:deskilo/features/sessions/domain/roster_outbox.dart';
 import 'package:deskilo/features/sessions/domain/session_desk_tasks.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
+import 'package:deskilo/features/sessions/providers/session_roster_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -29,10 +33,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../helpers/in_memory_roster_outbox_store.dart';
 import '../helpers/screens/demo_studio.dart';
 
 const _jade = 'demo-roster-member-jade', _camille = 'demo-roster-member-camille', _nina = 'demo-roster-member-nina';
 const _hugo = 'demo-roster-member-hugo', _louis = 'demo-roster-member-louis';
+const _leonard = 'brighton-customer-ferris';
 const _camillesPass = 'demo-held-ten-camille';
 
 /// What a teacher of a studio may do: read their rosters, check their people in, book their own appointments.
@@ -41,6 +47,41 @@ const _teacher = {
   WorkspacePermission.checkInSessions,
   WorkspacePermission.bookOwnAppointments,
 };
+
+/// The places of the Demo's classes, whose changes are lost while the teacher is [offline].
+class _LostChanges implements RosterCourses {
+  _LostChanges(this._kept);
+
+  final RosterCourses _kept;
+  bool offline = false;
+
+  @override
+  void keep(SessionRoster roster) =>
+      offline ? throw Exception('ClientException: connection closed') : _kept.keep(roster);
+
+  @override
+  Iterable<SessionRoster> get rosters => _kept.rosters;
+
+  @override
+  SessionRoster? rosterOf(String sessionId) => _kept.rosterOf(sessionId);
+
+  @override
+  Iterable<({SessionRoster session, PlacePayment payment})> get open => _kept.open;
+
+  @override
+  bool holds(String bookingId) => _kept.holds(bookingId);
+
+  @override
+  void dropped(String bookingId) => _kept.dropped(bookingId);
+
+  @override
+  Future<PlacePaidBy> settle(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
+    required SettleHow how,
+  }) => _kept.settle(workspaceId, requestId: requestId, bookingId: bookingId, how: how);
+}
 
 /// Every feature but filming, which would hide the names.
 final _features = WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy);
@@ -59,7 +100,10 @@ Future<void> _press(WidgetTester tester, Finder finder) async {
 Future<void> _tap(WidgetTester tester, String key) => _press(tester, _key(key));
 
 /// Opens the customer [name] in the table, a card on a phone and a row at the desk.
-Future<void> _open(WidgetTester tester, String name) => _press(tester, find.text(name));
+Future<void> _open(WidgetTester tester, String name) async {
+  await showDemoCustomer(tester, name);
+  await _press(tester, find.text(name));
+}
 
 /// Goes to [location] once the notice of the act before has gone.
 Future<void> _go(WidgetTester tester, ProviderContainer demo, String location) async {
@@ -307,13 +351,13 @@ void main() {
       final demo = await pumpDemoStudio(tester, outer, location: '/sessions/customers');
       expect(demo.read(currentWorkspaceProvider).value?.id, demoStudioSpaceId);
 
-      await _open(tester, 'Jade Perrin');
+      await _open(tester, 'Leonard Ferris');
       await _tap(tester, 'desk-customer-sell');
       await _tap(tester, 'desk-task-sell-choice');
       await _tap(tester, 'desk-task-choice-demo-studio-product-ten');
       await _tap(tester, 'desk-task-sell-submit');
       Future<HeldEntitlement> pass() async =>
-          (await demo.read(sessionHoldingsPortProvider).holdingsOf(demoStudioSpaceId, _jade)).entitlements.single;
+          (await demo.read(sessionHoldingsPortProvider).holdingsOf(demoStudioSpaceId, _leonard)).entitlements.single;
       expect((await pass()).state, HeldState.pending);
       final id = (await pass()).id;
       await _tap(tester, 'desk-customer-tab-holds');
@@ -321,7 +365,7 @@ void main() {
 
       // the invoice of the sale is the newest one of the studio
       final invoices = await demo.read(invoicesProvider.future);
-      final invoice = invoices.firstWhere((i) => i.memberId == _jade);
+      final invoice = invoices.firstWhere((i) => i.memberId == _leonard);
       await _go(tester, demo, '/invoices/${invoice.id}');
       expect(_key('demo-bar-date'), findsOneWidget, reason: 'the page of the payment says that this is the Demo');
       await _tap(tester, 'invoice-page-receive');
@@ -329,7 +373,7 @@ void main() {
       expect((await pass()).state, HeldState.active);
 
       await _go(tester, demo, '/sessions/customers');
-      await _open(tester, 'Jade Perrin');
+      await _open(tester, 'Leonard Ferris');
       await _tap(tester, 'desk-customer-tab-holds');
       final end = (await pass()).validUntil!;
       await _tap(tester, 'desk-held-freeze-$id');
@@ -343,15 +387,26 @@ void main() {
 
       await _go(tester, demo, '/invoices');
       await _go(tester, demo, '/sessions/customers');
-      await _open(tester, 'Camille Roux');
+      // a customer of the years behind the studio whose pass paid for a class they came to
+      final years = demoStudioHistory((demo.read(deskTasksPortProvider) as DemoDeskStore).today());
+      final past = years.bookings.lastWhere((b) => b.used > 0 && b.paidBy!.kind == DemoStudioSaleKind.pass &&
+          !b.paidBy!.validUntil.isBefore(years.today) && years.leftToBook(b.paidBy!)! < 9);
+      final held = 'demo-held-${past.paidBy!.id}';
+      Future<int> left() async => (await demo.read(sessionHoldingsPortProvider)
+          .holdingsOf(demoStudioSpaceId, past.customerId)).entitlements.singleWhere((e) => e.id == held).sessionsLeft!;
+      final before = await left();
+      await _open(tester, years.customers.singleWhere((c) => c.id == past.customerId).name);
       await _tap(tester, 'desk-customer-tab-holds');
-      await _tap(tester, 'desk-held-giveBack-$_camillesPass');
+      await _tap(tester, 'desk-held-giveBack-$held');
+      if (_key('desk-task-giveBack-choice').evaluate().isNotEmpty) {
+        await _tap(tester, 'desk-task-giveBack-choice');
+        await _tap(tester, 'desk-task-choice-${demoStudioUseId(past.held.id, past.customerId)}');
+      }
       await tester.enterText(_key('desk-task-giveBack-reason'), 'The teacher was ill');
       await _tap(tester, 'desk-task-giveBack-submit');
       expect(find.textContaining('No money was refunded'), findsOneWidget);
-      final camille = (await demo.read(sessionHoldingsPortProvider).holdingsOf(demoStudioSpaceId, _camille)).entitlements;
-      expect(camille.single.sessionsLeft, 10);
-      final row = find.descendant(of: _key('desk-customer-held-$_camillesPass'), matching: find.textContaining('10 sessions left'));
+      expect(await left(), before + 1);
+      final row = find.descendant(of: _key('desk-customer-held-$held'), matching: find.textContaining('${before + 1} session'));
       expect(row, findsWidgets, reason: 'the pass on the pane counts the session given back');
       expect(tester.takeException(), isNull);
     });
@@ -379,6 +434,62 @@ void main() {
         expect(_key('desk-held-${act.name}-$_camillesPass'), findsNothing);
       }
       expect(find.textContaining(RegExp('[€£]')), findsNothing, reason: 'no amount is a teacher\'s to read');
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('$at: a teacher checks a class in, one of them offline, and it is sent when the connection is back', (tester) async {
+      _window(tester, size);
+      final kept = InMemoryRosterOutboxStore();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            ...demoOverrides(DemoFixture.build()),
+            enabledFeaturesSyncProvider.overrideWith((ref) => _features),
+            myPermissionsProvider.overrideWithValue(_teacher),
+            rosterOutboxStoreProvider.overrideWithValue(kept),
+            // the Demo keeps no queue of its own: the walk gives it the one the app keeps for a real business
+            rosterOutboxOwnerProvider.overrideWithValue(
+              (ws) => RosterOutboxOwner(installation: 'demo', account: 'teacher', workspaceId: ws),
+            ),
+          ],
+          child: const DeskiloApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final demo = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+      final roster = demo.read(sessionRosterPortProvider) as InMemorySessionRoster;
+      final now = roster.now();
+      final running = roster.sessions.firstWhere((s) => !s.startsAt.isAfter(now) && s.endsAt.isAfter(now));
+      // the desk books one more person into it, so that two are to be checked in
+      roster.courses!.keep(running.withPlaces([
+        ...running.places,
+        const RosterPlace(bookingId: 'walk-booking', memberId: 'demo-regular-alice', person: 'Alice Morin',
+            state: RosterPlaceState.booked, payment: PlacePayment(currency: 'EUR')),
+      ]));
+      final booked = [for (final p in roster.sessions.singleWhere((s) => s.sessionId == running.sessionId).places) if (p.state == RosterPlaceState.booked) p.bookingId];
+      RosterPlaceState stateOf(String id) =>
+          roster.sessions.expand((s) => s.places).singleWhere((p) => p.bookingId == id).state;
+      await _go(tester, demo, '/sessions/roster/${running.sessionId}');
+
+      await _tap(tester, 'roster-checkin-${booked.first}');
+      expect(stateOf(booked.first), RosterPlaceState.attended);
+
+      // the notice of the check-in goes before the next tap
+      await tester.pump(const Duration(seconds: 12));
+      await tester.pumpAndSettle();
+      // the port the page reads now: it was made again once the person's rights were read
+      final port = demo.read(sessionRosterPortProvider) as InMemorySessionRoster;
+      final line = _LostChanges(port.courses!)..offline = true;
+      port.courses = line;
+      await _tap(tester, 'roster-checkin-${booked[1]}');
+      expect(_key('roster-not-sent-${booked[1]}'), findsOneWidget);
+      expect(stateOf(booked[1]), RosterPlaceState.booked, reason: 'nothing arrived yet');
+      expect(kept.value, contains(booked[1]));
+
+      line.offline = false;
+      await _tap(tester, 'roster-send-queued');
+      expect(_key('roster-not-sent-${booked[1]}'), findsNothing);
+      expect(stateOf(booked[1]), RosterPlaceState.attended);
       expect(tester.takeException(), isNull);
     });
   }
