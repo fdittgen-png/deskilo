@@ -20,10 +20,10 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <table><tbody>
 <tr><th>Source</th><td>PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay</td></tr>
 <tr><th>Application schema</th><td>public</td></tr>
-<tr><th>Schema marker (last migration)</th><td>1337</td></tr>
+<tr><th>Schema marker (last migration)</th><td>1340</td></tr>
 <tr><th>PostgreSQL major version</th><td>17</td></tr>
-<tr><th>Counts</th><td>0 enums, 0 views, 445 tables, 7148 columns, 0 domains, 0 partitions, 1222 foreignKeys</td></tr>
-<tr><th>Catalogue checksum (sha-256)</th><td>3bc6e7f3c6e8f8f476ed45037f8ae4d9f71af2ddf0eaee457b392b841728dfc0</td></tr>
+<tr><th>Counts</th><td>0 enums, 0 views, 445 tables, 7157 columns, 0 domains, 0 partitions, 1222 foreignKeys</td></tr>
+<tr><th>Catalogue checksum (sha-256)</th><td>aa10c20250df1eb9f6fd07dadae95e8fcfeb8b23e8376bbb723304c5965cc2da</td></tr>
 <tr><th>Not in this document</th><td>pg_catalog; information_schema; pg_toast; objects owned by an extension; managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations; row values, function bodies, view definitions</td></tr>
 </tbody></table>
 <input id="q" type="search" placeholder="Search tables and columns" aria-label="Search tables and columns"></header><main>
@@ -5074,7 +5074,7 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="96" viewBox="0 0 720 96" aria-label="Relations of public.customer_order_ship_dates"><rect x="245.0" y="36.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="53.0" font-size="12" fill="currentColor">public.customer_order_ship_dates</text><a href="#t-public__customer_orders"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.customer_orders</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="48.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspaces"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="48.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
-<section class="obj" id="t-public__customer_orders" data-s="public.customer_orders table  id uuid workspace_id uuid subject_member_id uuid reference text status text origin_quote_id uuid cancelled_at timestamp with time zone cancel_reason text created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid order_type text returns_order_id uuid project_id uuid ship_dates_version integer cancelled_by_member_id uuid">
+<section class="obj" id="t-public__customer_orders" data-s="public.customer_orders table  id uuid workspace_id uuid subject_member_id uuid reference text status text origin_quote_id uuid cancelled_at timestamp with time zone cancel_reason text created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid order_type text returns_order_id uuid project_id uuid ship_dates_version integer cancelled_by_member_id uuid closed_at timestamp with time zone close_reason text closed_by_member_id uuid closed_revision integer close_request_id uuid closed_ordered numeric closed_delivered numeric">
 <h2>public.customer_orders <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
 <tr id="c-public__customer_orders__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code>gen_random_uuid()</code></td><td></td></tr>
@@ -5096,11 +5096,20 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <tr id="c-public__customer_orders__project_id"><td>17</td><td><code>project_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__customer_orders__ship_dates_version"><td>18</td><td><code>ship_dates_version</code></td><td>integer</td><td>NOT NULL</td><td><code>0</code></td><td></td></tr>
 <tr id="c-public__customer_orders__cancelled_by_member_id"><td>19</td><td><code>cancelled_by_member_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td>The member who cancelled the order; null for an order not cancelled, or cancelled by an account that is no member.</td></tr>
+<tr id="c-public__customer_orders__closed_at"><td>20</td><td><code>closed_at</code></td><td>timestamp with time zone</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__customer_orders__close_reason"><td>21</td><td><code>close_reason</code></td><td>text</td><td>NOT NULL</td><td><code>''::text</code></td><td></td></tr>
+<tr id="c-public__customer_orders__closed_by_member_id"><td>22</td><td><code>closed_by_member_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__customer_orders__closed_revision"><td>23</td><td><code>closed_revision</code></td><td>integer</td><td>null</td><td><code></code></td><td>the revision that holds what was delivered when the rest was closed; the one before it keeps what was ordered</td></tr>
+<tr id="c-public__customer_orders__close_request_id"><td>24</td><td><code>close_request_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__customer_orders__closed_ordered"><td>25</td><td><code>closed_ordered</code></td><td>numeric</td><td>null</td><td><code></code></td><td>the goods ordered when the rest was closed; empty when they are counted in several units</td></tr>
+<tr id="c-public__customer_orders__closed_delivered"><td>26</td><td><code>closed_delivered</code></td><td>numeric</td><td>null</td><td><code></code></td><td></td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
 <tr><td><code>customer_orders_cancel_reason_check</code></td><td>check</td><td><code>CHECK ((char_length(cancel_reason) &lt;= 500))</code></td></tr>
 <tr><td><code>customer_orders_check</code></td><td>check</td><td><code>CHECK (((status = 'draft'::text) OR (reference IS NOT NULL)))</code></td></tr>
 <tr><td><code>customer_orders_check1</code></td><td>check</td><td><code>CHECK (((status = 'cancelled'::text) = (cancelled_at IS NOT NULL)))</code></td></tr>
+<tr><td><code>customer_orders_close_reason_check</code></td><td>check</td><td><code>CHECK ((char_length(close_reason) &lt;= 500))</code></td></tr>
+<tr><td><code>customer_orders_closed_rest</code></td><td>check</td><td><code>CHECK ((((closed_at IS NULL) = (closed_revision IS NULL)) AND ((closed_at IS NULL) = (close_request_id IS NULL)) AND ((closed_at IS NULL) = (close_reason = ''::text))))</code></td></tr>
 <tr><td><code>customer_orders_order_type_check</code></td><td>check</td><td><code>CHECK ((order_type = ANY (ARRAY['sales'::text, 'return'::text, 'project'::text, 'retail'::text])))</code></td></tr>
 <tr><td><code>customer_orders_pkey</code></td><td>primary key</td><td><code>PRIMARY KEY (id)</code></td></tr>
 <tr><td><code>customer_orders_project_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id, project_id) REFERENCES freelance_projects(workspace_id, id) ON DELETE RESTRICT</code></td></tr>
@@ -12811,7 +12820,7 @@ END)))</code></td></tr>
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="124" viewBox="0 0 720 124" aria-label="Relations of public.purchase_order_sends"><rect x="245.0" y="50.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="67.0" font-size="12" fill="currentColor">public.purchase_order_sends</text><a href="#t-public__members"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.members</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__purchase_orders"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.purchase_orders</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspaces"><rect x="485.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="93.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="88.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
-<section class="obj" id="t-public__purchase_orders" data-s="public.purchase_orders table  id uuid workspace_id uuid year integer number integer reference text supplier_id uuid state text currency text expected_on date note text recipient_email text revision integer created_by_member_id uuid sent_at timestamp with time zone sent_via text cancelled_at timestamp with time zone cancel_reason text created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid document_number text">
+<section class="obj" id="t-public__purchase_orders" data-s="public.purchase_orders table  id uuid workspace_id uuid year integer number integer reference text supplier_id uuid state text currency text expected_on date note text recipient_email text revision integer created_by_member_id uuid sent_at timestamp with time zone sent_via text cancelled_at timestamp with time zone cancel_reason text created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid document_number text closed_at timestamp with time zone close_reason text">
 <h2>public.purchase_orders <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
 <tr id="c-public__purchase_orders__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code>gen_random_uuid()</code></td><td></td></tr>
@@ -12838,12 +12847,16 @@ END)))</code></td></tr>
 <tr id="c-public__purchase_orders__created_by_user"><td>22</td><td><code>created_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__purchase_orders__modified_by_user"><td>23</td><td><code>modified_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__purchase_orders__document_number"><td>24</td><td><code>document_number</code></td><td>text</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__purchase_orders__closed_at"><td>25</td><td><code>closed_at</code></td><td>timestamp with time zone</td><td>null</td><td><code></code></td><td>when the rest of a partly received order was closed: nothing more is expected and nothing more is received</td></tr>
+<tr id="c-public__purchase_orders__close_reason"><td>26</td><td><code>close_reason</code></td><td>text</td><td>NOT NULL</td><td><code>''::text</code></td><td></td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
 <tr><td><code>purchase_orders_cancel_reason_check</code></td><td>check</td><td><code>CHECK ((char_length(cancel_reason) &lt;= 300))</code></td></tr>
 <tr><td><code>purchase_orders_check</code></td><td>check</td><td><code>CHECK ((((state = 'draft'::text) = ((sent_at IS NULL) AND (cancelled_at IS NULL))) OR (state = 'cancelled'::text)))</code></td></tr>
 <tr><td><code>purchase_orders_check1</code></td><td>check</td><td><code>CHECK (((sent_at IS NULL) = (sent_via IS NULL)))</code></td></tr>
 <tr><td><code>purchase_orders_check2</code></td><td>check</td><td><code>CHECK (((state = 'cancelled'::text) = (cancelled_at IS NOT NULL)))</code></td></tr>
+<tr><td><code>purchase_orders_close_reason_check</code></td><td>check</td><td><code>CHECK ((char_length(close_reason) &lt;= 300))</code></td></tr>
+<tr><td><code>purchase_orders_closed_rest</code></td><td>check</td><td><code>CHECK ((((closed_at IS NULL) AND (close_reason = ''::text)) OR ((closed_at IS NOT NULL) AND (close_reason &lt;&gt; ''::text) AND (state = 'partly_received'::text))))</code></td></tr>
 <tr><td><code>purchase_orders_currency_check</code></td><td>check</td><td><code>CHECK ((currency ~ '^[A-Z]{3}$'::text))</code></td></tr>
 <tr><td><code>purchase_orders_document_number_check</code></td><td>check</td><td><code>CHECK (((document_number IS NULL) OR ((char_length(document_number) &gt;= 1) AND (char_length(document_number) &lt;= 64))))</code></td></tr>
 <tr><td><code>purchase_orders_note_check</code></td><td>check</td><td><code>CHECK ((char_length(note) &lt;= 1000))</code></td></tr>
