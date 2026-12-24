@@ -18862,6 +18862,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'E-invoice delivery to customers';
 
   @override
+  String get featureEmployeesDesc =>
+      'Keeps since when somebody is employed, on what monthly terms and to which bank account, with every change. Who sees pay is a right of its own. Nothing is paid from here.';
+
+  @override
+  String get featureEmployeesTitle => 'Employees';
+
+  @override
   String get featureEnvironmentPairs => 'Environment pairs';
 
   @override
@@ -36763,6 +36770,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Propose or change a member\'s commercial agreement.';
 
   @override
+  String get permAllowsManagePay =>
+      'State, correct and end the employment terms of everybody employed, and see and change their bank accounts.';
+
+  @override
   String get permAllowsManagePrivacy =>
       'Decide members\' data rights requests and be told of a privacy incident.';
 
@@ -36851,6 +36862,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Read a member\'s commercial agreement.';
 
   @override
+  String get permAllowsViewPay =>
+      'See the employment terms of everybody employed, with the amounts, and whether a bank account is given. It does not show the account.';
+
+  @override
   String get permAllowsViewPersonalData =>
       'Read members\' e-mails, managed identities and postal data.';
 
@@ -36936,6 +36951,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permManageNegotiations => 'Manage commercial agreements';
+
+  @override
+  String get permManagePay => 'Manage pay';
 
   @override
   String get permManagePrivacy => 'Handle personal data and rights requests';
@@ -37029,6 +37047,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permViewNegotiations => 'View commercial agreements';
+
+  @override
+  String get permViewPay => 'See pay';
 
   @override
   String get permViewPersonalData => 'Read members\' personal data';
@@ -42466,6 +42487,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionDepositUnsupported =>
       'This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.';
+
+  @override
+  String get refusalSessionEmployeeWithoutTerms =>
+      'This person has no terms of employment on the first day of the engagement';
 
   @override
   String get refusalSessionEngagementDates =>

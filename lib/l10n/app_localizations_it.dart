@@ -19030,6 +19030,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Recapito delle fatture al cliente';
 
   @override
+  String get featureEmployeesDesc =>
+      'Conserva da quando una persona è dipendente, a quali condizioni mensili e su quale conto bancario, con ogni modifica. Vedere la paga è un diritto a parte. Da qui non si paga nulla.';
+
+  @override
+  String get featureEmployeesTitle => 'Dipendenti';
+
+  @override
   String get featureEnvironmentPairs => 'Coppie di ambienti';
 
   @override
@@ -37082,6 +37089,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Proporre o modificare l\'accordo commerciale di un membro.';
 
   @override
+  String get permAllowsManagePay =>
+      'Registrare, correggere e terminare le condizioni di impiego di tutti i dipendenti, e vedere e modificare i loro conti bancari.';
+
+  @override
   String get permAllowsManagePrivacy =>
       'Decidere le richieste sui dati dei membri ed essere avvisati di un incidente.';
 
@@ -37171,6 +37182,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Consultare l\'accordo commerciale di un membro.';
 
   @override
+  String get permAllowsViewPay =>
+      'Vedere le condizioni di impiego di tutti i dipendenti, con gli importi, e se è indicato un conto bancario. Il conto non viene mostrato.';
+
+  @override
   String get permAllowsViewPersonalData =>
       'Consultare e-mail, identità gestite e dati postali dei membri.';
 
@@ -37258,6 +37273,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get permManageNegotiations => 'Gestire gli accordi commerciali';
+
+  @override
+  String get permManagePay => 'Gestire le paghe';
 
   @override
   String get permManagePrivacy =>
@@ -37353,6 +37371,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get permViewNegotiations => 'Consultare gli accordi commerciali';
+
+  @override
+  String get permViewPay => 'Vedere le paghe';
 
   @override
   String get permViewPersonalData => 'Consultare i dati personali dei membri';
@@ -42833,6 +42854,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionDepositUnsupported =>
       'Questo appuntamento chiede un acconto e qui non se ne può fatturare. Prenoti un servizio senza acconto o si rivolga all’azienda.';
+
+  @override
+  String get refusalSessionEmployeeWithoutTerms =>
+      'Questa persona non ha condizioni di impiego in vigore il primo giorno dell’incarico';
 
   @override
   String get refusalSessionEngagementDates =>

@@ -25280,6 +25280,14 @@
   "@featureEinvoiceCustomerDeliveryTitle": {
     "description": "Features screen: e-invoice customer delivery flag name (#568)"
   },
+  "featureEmployeesDesc": "Keeps since when somebody is employed, on what monthly terms and to which bank account, with every change. Who sees pay is a right of its own. Nothing is paid from here.",
+  "@featureEmployeesDesc": {
+    "description": "what the feature does"
+  },
+  "featureEmployeesTitle": "Employees",
+  "@featureEmployeesTitle": {
+    "description": "the feature's name: dated employment terms and bank details"
+  },
   "featureEnvironmentPairs": "Environment pairs",
   "@featureEnvironmentPairs": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairs"
@@ -48854,6 +48862,10 @@
   "@permAllowsManageNegotiations": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
+  "permAllowsManagePay": "State, correct and end the employment terms of everybody employed, and see and change their bank accounts.",
+  "@permAllowsManagePay": {
+    "description": "one line of what the right allows"
+  },
   "permAllowsManagePrivacy": "Decide members' data rights requests and be told of a privacy incident.",
   "@permAllowsManagePrivacy": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
@@ -48945,6 +48957,10 @@
   "permAllowsViewNegotiations": "Read a member's commercial agreement.",
   "@permAllowsViewNegotiations": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
+  },
+  "permAllowsViewPay": "See the employment terms of everybody employed, with the amounts, and whether a bank account is given. It does not show the account.",
+  "@permAllowsViewPay": {
+    "description": "one line of what the right allows"
   },
   "permAllowsViewPersonalData": "Read members' e-mails, managed identities and postal data.",
   "@permAllowsViewPersonalData": {
@@ -49053,6 +49069,10 @@
   "permManageNegotiations": "Manage commercial agreements",
   "@permManageNegotiations": {
     "description": "Shown as the text in roles screen labels (workspace)."
+  },
+  "permManagePay": "Manage pay",
+  "@permManagePay": {
+    "description": "the right to write employment terms and bank accounts"
   },
   "permManagePrivacy": "Handle personal data and rights requests",
   "@permManagePrivacy": {
@@ -49177,6 +49197,10 @@
   "permViewNegotiations": "View commercial agreements",
   "@permViewNegotiations": {
     "description": "Shown as the text in roles screen labels (workspace)."
+  },
+  "permViewPay": "See pay",
+  "@permViewPay": {
+    "description": "the right to read employment terms"
   },
   "permViewPersonalData": "Read members' personal data",
   "@permViewPersonalData": {
@@ -56186,6 +56210,10 @@
   "refusalSessionDepositUnsupported": "This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.",
   "@refusalSessionDepositUnsupported": {
     "description": "#3637 a booking refused: no deposit can be invoiced here (the country, or the invoices it needs are off)"
+  },
+  "refusalSessionEmployeeWithoutTerms": "This person has no terms of employment on the first day of the engagement",
+  "@refusalSessionEmployeeWithoutTerms": {
+    "description": "a practitioner's engagement as an employee needs employment terms in force on its first day"
   },
   "refusalSessionEngagementDates": "An engagement ends after it starts",
   "@refusalSessionEngagementDates": {

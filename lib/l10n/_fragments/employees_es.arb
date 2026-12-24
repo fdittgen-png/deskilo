@@ -1,0 +1,10 @@
+{
+  "@@locale": "es",
+  "featureEmployeesTitle": "Personal empleado",
+  "featureEmployeesDesc": "Guarda desde cuándo está empleada una persona, con qué condiciones mensuales y en qué cuenta bancaria, con cada cambio. Ver el sueldo es un permiso aparte. Desde aquí no se paga nada.",
+  "permViewPay": "Ver sueldos",
+  "permAllowsViewPay": "Ver las condiciones de empleo de todo el personal, con los importes, y si hay una cuenta bancaria indicada. La cuenta no se muestra.",
+  "permManagePay": "Gestionar sueldos",
+  "permAllowsManagePay": "Registrar, corregir y terminar las condiciones de empleo de todo el personal, y ver y cambiar sus cuentas bancarias.",
+  "refusalSessionEmployeeWithoutTerms": "Esta persona no tiene condiciones de empleo vigentes el primer día de la relación"
+}

@@ -1,0 +1,31 @@
+{
+  "@@locale": "en",
+  "featureEmployeesTitle": "Employees",
+  "@featureEmployeesTitle": {
+    "description": "the feature's name: dated employment terms and bank details"
+  },
+  "featureEmployeesDesc": "Keeps since when somebody is employed, on what monthly terms and to which bank account, with every change. Who sees pay is a right of its own. Nothing is paid from here.",
+  "@featureEmployeesDesc": {
+    "description": "what the feature does"
+  },
+  "permViewPay": "See pay",
+  "@permViewPay": {
+    "description": "the right to read employment terms"
+  },
+  "permAllowsViewPay": "See the employment terms of everybody employed, with the amounts, and whether a bank account is given. It does not show the account.",
+  "@permAllowsViewPay": {
+    "description": "one line of what the right allows"
+  },
+  "permManagePay": "Manage pay",
+  "@permManagePay": {
+    "description": "the right to write employment terms and bank accounts"
+  },
+  "permAllowsManagePay": "State, correct and end the employment terms of everybody employed, and see and change their bank accounts.",
+  "@permAllowsManagePay": {
+    "description": "one line of what the right allows"
+  },
+  "refusalSessionEmployeeWithoutTerms": "This person has no terms of employment on the first day of the engagement",
+  "@refusalSessionEmployeeWithoutTerms": {
+    "description": "a practitioner's engagement as an employee needs employment terms in force on its first day"
+  }
+}

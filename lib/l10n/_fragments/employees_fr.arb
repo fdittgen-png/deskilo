@@ -1,0 +1,10 @@
+{
+  "@@locale": "fr",
+  "featureEmployeesTitle": "Salariés",
+  "featureEmployeesDesc": "Conserve depuis quand une personne est salariée, à quelles conditions mensuelles et sur quel compte bancaire, avec chaque modification. Voir la paie est un droit à part. Rien n’est payé d’ici.",
+  "permViewPay": "Voir la paie",
+  "permAllowsViewPay": "Voir les conditions d’emploi de tous les salariés, avec les montants, et si un compte bancaire est indiqué. Le compte lui-même n’est pas montré.",
+  "permManagePay": "Gérer la paie",
+  "permAllowsManagePay": "Saisir, corriger et terminer les conditions d’emploi de tous les salariés, et voir et modifier leurs comptes bancaires.",
+  "refusalSessionEmployeeWithoutTerms": "Cette personne n’a pas de conditions d’emploi en vigueur le premier jour de l’engagement"
+}

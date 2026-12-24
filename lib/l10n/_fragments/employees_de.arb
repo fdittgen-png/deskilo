@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "featureEmployeesTitle": "Beschäftigte",
+  "featureEmployeesDesc": "Hält fest, seit wann jemand angestellt ist, zu welchen monatlichen Bedingungen und mit welchem Bankkonto, mit jeder Änderung. Wer den Lohn sieht, ist ein eigenes Recht. Von hier aus wird nichts gezahlt.",
+  "permViewPay": "Lohn einsehen",
+  "permAllowsViewPay": "Die Anstellungsbedingungen aller Beschäftigten mit den Beträgen sehen und ob ein Bankkonto angegeben ist. Das Konto selbst wird nicht gezeigt.",
+  "permManagePay": "Lohn verwalten",
+  "permAllowsManagePay": "Die Anstellungsbedingungen aller Beschäftigten festhalten, berichtigen und beenden sowie ihre Bankkonten sehen und ändern.",
+  "refusalSessionEmployeeWithoutTerms": "Für diese Person gelten am ersten Tag des Einsatzes keine Anstellungsbedingungen"
+}

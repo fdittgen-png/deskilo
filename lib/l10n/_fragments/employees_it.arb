@@ -1,0 +1,10 @@
+{
+  "@@locale": "it",
+  "featureEmployeesTitle": "Dipendenti",
+  "featureEmployeesDesc": "Conserva da quando una persona è dipendente, a quali condizioni mensili e su quale conto bancario, con ogni modifica. Vedere la paga è un diritto a parte. Da qui non si paga nulla.",
+  "permViewPay": "Vedere le paghe",
+  "permAllowsViewPay": "Vedere le condizioni di impiego di tutti i dipendenti, con gli importi, e se è indicato un conto bancario. Il conto non viene mostrato.",
+  "permManagePay": "Gestire le paghe",
+  "permAllowsManagePay": "Registrare, correggere e terminare le condizioni di impiego di tutti i dipendenti, e vedere e modificare i loro conti bancari.",
+  "refusalSessionEmployeeWithoutTerms": "Questa persona non ha condizioni di impiego in vigore il primo giorno dell’incarico"
+}

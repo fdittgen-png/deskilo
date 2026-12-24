@@ -10537,6 +10537,8 @@
   "@featureEinvoiceCustomerDeliveryTitle": {
     "description": "Features screen: e-invoice customer delivery flag name (#568)"
   },
+  "featureEmployeesDesc": "Hält fest, seit wann jemand angestellt ist, zu welchen monatlichen Bedingungen und mit welchem Bankkonto, mit jeder Änderung. Wer den Lohn sieht, ist ein eigenes Recht. Von hier aus wird nichts gezahlt.",
+  "featureEmployeesTitle": "Beschäftigte",
   "featureEnvironmentPairs": "Umgebungspaare",
   "@featureEnvironmentPairs": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairs"
@@ -20345,6 +20347,7 @@
   "permAllowsManageLease": "Den Mietvertrag der Räume erfassen: Bedingungen, ihre Geschichte und das Ende.",
   "permAllowsManageMembers": "Mitglieder einladen, pausieren und entfernen und ihre Abos ändern.",
   "permAllowsManageNegotiations": "Die kaufmännische Vereinbarung eines Mitglieds vorschlagen oder ändern.",
+  "permAllowsManagePay": "Die Anstellungsbedingungen aller Beschäftigten festhalten, berichtigen und beenden sowie ihre Bankkonten sehen und ändern.",
   "permAllowsManagePrivacy": "Über Datenschutzanfragen der Mitglieder entscheiden und bei einem Vorfall benachrichtigt werden.",
   "permAllowsManagePurchases": "Lieferantenrechnungen des Space erfassen und verknüpfen.",
   "permAllowsManageReservations": "Für andere buchen, stornieren, ein- und auschecken und Plätze sperren.",
@@ -20368,6 +20371,7 @@
   "permAllowsViewFinances": "Die Finanzen des Space lesen: Hauptbuch und Rechnungsstellung.",
   "permAllowsViewMyMoney": "Das eigene Konto, die Abrechnung und die Rechnungen sehen.",
   "permAllowsViewNegotiations": "Die kaufmännische Vereinbarung eines Mitglieds lesen.",
+  "permAllowsViewPay": "Die Anstellungsbedingungen aller Beschäftigten mit den Beträgen sehen und ob ein Bankkonto angegeben ist. Das Konto selbst wird nicht gezeigt.",
   "permAllowsViewPersonalData": "E-Mails, verwaltete Identitäten und Postdaten der Mitglieder lesen.",
   "permAllowsViewRoster": "Lesen, wer für jede Sitzung des Tages gebucht ist und wer gekommen ist.",
   "permAllowsViewStock": "Das Lager sehen: was wo ist, Chargen und Bewegungen.",
@@ -20434,6 +20438,7 @@
     "description": "Permission label (#513)"
   },
   "permManageNegotiations": "Geschäftsvereinbarungen verwalten",
+  "permManagePay": "Lohn verwalten",
   "permManagePrivacy": "Personenbezogene Daten und Betroffenenanfragen bearbeiten",
   "permManagePurchases": "Lieferantenrechnungen erfassen",
   "@permManagePurchases": {
@@ -20513,6 +20518,7 @@
     "description": "everyday permission"
   },
   "permViewNegotiations": "Geschäftsvereinbarungen einsehen",
+  "permViewPay": "Lohn einsehen",
   "permViewPersonalData": "Persönliche Daten der Mitglieder lesen",
   "@permViewPersonalData": {
     "description": "#982 permission catalog: permViewPersonalData"
@@ -23220,6 +23226,7 @@
   "refusalSessionDepositPending": "Sie halten bereits {n, plural, one{1 Termin} other{{n} Termine}} mit unbezahlter Anzahlung. Bezahlen Sie eine Anzahlung oder warten Sie, bis ihre Reservierung endet, um einen weiteren zu buchen.",
   "refusalSessionDepositTooLate": "Diese Zeit ist zu nah, um die Anzahlung vor dem Ende der kostenlosen Stornierung zu bezahlen. Wählen Sie eine spätere Zeit.",
   "refusalSessionDepositUnsupported": "Dieser Termin verlangt eine Anzahlung, und hier kann keine Anzahlung in Rechnung gestellt werden. Buchen Sie eine Leistung ohne Anzahlung oder wenden Sie sich an das Unternehmen.",
+  "refusalSessionEmployeeWithoutTerms": "Für diese Person gelten am ersten Tag des Einsatzes keine Anstellungsbedingungen",
   "refusalSessionEngagementDates": "Ein Tätigkeitsverhältnis endet nach seinem Beginn",
   "refusalSessionEngagementFrozen": "Ein abgeschlossener Termin behält das Tätigkeitsverhältnis, in dem er gegeben wurde",
   "refusalSessionEngagementLink": "Angestellte sind mit einem Mitglied verknüpft, Freiberufliche und Gestellte mit einem Lieferanten",

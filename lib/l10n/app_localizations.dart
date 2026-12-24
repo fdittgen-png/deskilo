@@ -29365,6 +29365,18 @@ abstract class AppLocalizations {
   /// **'E-invoice delivery to customers'**
   String get featureEinvoiceCustomerDeliveryTitle;
 
+  /// what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps since when somebody is employed, on what monthly terms and to which bank account, with every change. Who sees pay is a right of its own. Nothing is paid from here.'**
+  String get featureEmployeesDesc;
+
+  /// the feature's name: dated employment terms and bank details
+  ///
+  /// In en, this message translates to:
+  /// **'Employees'**
+  String get featureEmployeesTitle;
+
   /// #987/#989 environment pairs: featureEnvironmentPairs
   ///
   /// In en, this message translates to:
@@ -57131,6 +57143,12 @@ abstract class AppLocalizations {
   /// **'Propose or change a member\'s commercial agreement.'**
   String get permAllowsManageNegotiations;
 
+  /// one line of what the right allows
+  ///
+  /// In en, this message translates to:
+  /// **'State, correct and end the employment terms of everybody employed, and see and change their bank accounts.'**
+  String get permAllowsManagePay;
+
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
@@ -57268,6 +57286,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read a member\'s commercial agreement.'**
   String get permAllowsViewNegotiations;
+
+  /// one line of what the right allows
+  ///
+  /// In en, this message translates to:
+  /// **'See the employment terms of everybody employed, with the amounts, and whether a bank account is given. It does not show the account.'**
+  String get permAllowsViewPay;
 
   /// #3628 roles at the desk: one line of what the permission allows
   ///
@@ -57430,6 +57454,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Manage commercial agreements'**
   String get permManageNegotiations;
+
+  /// the right to write employment terms and bank accounts
+  ///
+  /// In en, this message translates to:
+  /// **'Manage pay'**
+  String get permManagePay;
 
   /// Shown as the text in roles screen labels (workspace).
   ///
@@ -57616,6 +57646,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View commercial agreements'**
   String get permViewNegotiations;
+
+  /// the right to read employment terms
+  ///
+  /// In en, this message translates to:
+  /// **'See pay'**
+  String get permViewPay;
 
   /// #982 permission catalog: permViewPersonalData
   ///
@@ -66016,6 +66052,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.'**
   String get refusalSessionDepositUnsupported;
+
+  /// a practitioner's engagement as an employee needs employment terms in force on its first day
+  ///
+  /// In en, this message translates to:
+  /// **'This person has no terms of employment on the first day of the engagement'**
+  String get refusalSessionEmployeeWithoutTerms;
 
   /// #4352 practitioner engagements: the server refused an engagement that ends before it starts
   ///

@@ -253,14 +253,20 @@ String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
   _closedDay => l10n.refusalSessionClosedDay,
   _alreadyCopied => l10n.refusalSessionAlreadyCopied,
   _bookedUnknown => l10n.refusalSessionBookedUnknown,
+  _ => _engagementWords(l10n, details) ?? courseRuleWords(l10n, details) ?? l10n.refusalSessionRule,
+};
+
+/// Why the engagement of a practitioner is refused, or null for another rule.
+String? _engagementWords(AppLocalizations l10n, String? details) => switch (details) {
   _memberNotEmployee => l10n.refusalSessionNotAnEmployee,
+  _employeeWithoutTerms => l10n.refusalSessionEmployeeWithoutTerms,
   _supplierElsewhere => l10n.refusalSessionSupplierElsewhere,
   _engagementOverlap => l10n.refusalSessionEngagementOverlap,
   _engagementLink => l10n.refusalSessionEngagementLink,
   _engagementDates => l10n.refusalSessionEngagementDates,
   _engagementNotInForce => l10n.refusalSessionEngagementNotInForce,
   _engagementFrozen => l10n.refusalSessionEngagementFrozen,
-  _ => courseRuleWords(l10n, details) ?? l10n.refusalSessionRule,
+  _ => null,
 };
 
 /// The reason a refusal's detail names (`{"reason": "..."}`, 1073), or null.
@@ -305,6 +311,8 @@ const _bookedMoveRemoved = 'booked_move_removed';
 const _bookedUnknown = 'booked_unknown';
 // #4352 -- and 1184: a practitioner's engagement refused, the detail naming why
 const _memberNotEmployee = 'member_not_employee';
+// and with the employees feature on: no terms of employment in force on the engagement's first day
+const _employeeWithoutTerms = 'employee_without_terms';
 const _supplierElsewhere = 'supplier_elsewhere';
 const _engagementOverlap = 'engagement_overlap';
 const _engagementLink = 'engagement_link';

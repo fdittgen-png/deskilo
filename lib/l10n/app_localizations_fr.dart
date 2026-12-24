@@ -19093,6 +19093,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Remise des factures au client';
 
   @override
+  String get featureEmployeesDesc =>
+      'Conserve depuis quand une personne est salariée, à quelles conditions mensuelles et sur quel compte bancaire, avec chaque modification. Voir la paie est un droit à part. Rien n’est payé d’ici.';
+
+  @override
+  String get featureEmployeesTitle => 'Salariés';
+
+  @override
   String get featureEnvironmentPairs => 'Paires d\'environnements';
 
   @override
@@ -37176,6 +37183,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Proposer ou modifier l\'accord commercial d\'un membre.';
 
   @override
+  String get permAllowsManagePay =>
+      'Saisir, corriger et terminer les conditions d’emploi de tous les salariés, et voir et modifier leurs comptes bancaires.';
+
+  @override
   String get permAllowsManagePrivacy =>
       'Traiter les demandes de droits sur les données et être informé d\'un incident.';
 
@@ -37266,6 +37277,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Consulter l\'accord commercial d\'un membre.';
 
   @override
+  String get permAllowsViewPay =>
+      'Voir les conditions d’emploi de tous les salariés, avec les montants, et si un compte bancaire est indiqué. Le compte lui-même n’est pas montré.';
+
+  @override
   String get permAllowsViewPersonalData =>
       'Consulter les e-mails, identités gérées et adresses postales des membres.';
 
@@ -37354,6 +37369,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get permManageNegotiations => 'Gérer les accords commerciaux';
+
+  @override
+  String get permManagePay => 'Gérer la paie';
 
   @override
   String get permManagePrivacy =>
@@ -37450,6 +37468,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get permViewNegotiations => 'Consulter les accords commerciaux';
+
+  @override
+  String get permViewPay => 'Voir la paie';
 
   @override
   String get permViewPersonalData =>
@@ -42942,6 +42963,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionDepositUnsupported =>
       'Ce rendez-vous demande un acompte, et aucun acompte ne peut être facturé ici. Réservez une prestation sans acompte, ou contactez l’entreprise.';
+
+  @override
+  String get refusalSessionEmployeeWithoutTerms =>
+      'Cette personne n’a pas de conditions d’emploi en vigueur le premier jour de l’engagement';
 
   @override
   String get refusalSessionEngagementDates =>

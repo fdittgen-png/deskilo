@@ -10537,6 +10537,8 @@
   "@featureEinvoiceCustomerDeliveryTitle": {
     "description": "Features screen: e-invoice customer delivery flag name (#568)"
   },
+  "featureEmployeesDesc": "Conserve depuis quand une personne est salariée, à quelles conditions mensuelles et sur quel compte bancaire, avec chaque modification. Voir la paie est un droit à part. Rien n’est payé d’ici.",
+  "featureEmployeesTitle": "Salariés",
   "featureEnvironmentPairs": "Paires d'environnements",
   "@featureEnvironmentPairs": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairs"
@@ -20345,6 +20347,7 @@
   "permAllowsManageLease": "Enregistrer le bail des locaux : ses conditions, leur historique et sa fin.",
   "permAllowsManageMembers": "Inviter, suspendre et retirer des membres, et changer leurs abonnements.",
   "permAllowsManageNegotiations": "Proposer ou modifier l'accord commercial d'un membre.",
+  "permAllowsManagePay": "Saisir, corriger et terminer les conditions d’emploi de tous les salariés, et voir et modifier leurs comptes bancaires.",
   "permAllowsManagePrivacy": "Traiter les demandes de droits sur les données et être informé d'un incident.",
   "permAllowsManagePurchases": "Saisir et rattacher les factures fournisseurs de l'espace.",
   "permAllowsManageReservations": "Réserver pour d'autres, annuler, enregistrer arrivées et départs, bloquer des places.",
@@ -20368,6 +20371,7 @@
   "permAllowsViewFinances": "Consulter les finances de l'espace : le grand livre et la facturation.",
   "permAllowsViewMyMoney": "Voir son compte, son relevé et ses factures.",
   "permAllowsViewNegotiations": "Consulter l'accord commercial d'un membre.",
+  "permAllowsViewPay": "Voir les conditions d’emploi de tous les salariés, avec les montants, et si un compte bancaire est indiqué. Le compte lui-même n’est pas montré.",
   "permAllowsViewPersonalData": "Consulter les e-mails, identités gérées et adresses postales des membres.",
   "permAllowsViewRoster": "Lire qui est inscrit à chaque séance du jour et qui est venu.",
   "permAllowsViewStock": "Voir le stock : quoi est où, ses lots et ses mouvements.",
@@ -20434,6 +20438,7 @@
     "description": "Permission label (#513)"
   },
   "permManageNegotiations": "Gérer les accords commerciaux",
+  "permManagePay": "Gérer la paie",
   "permManagePrivacy": "Gérer les données personnelles et les demandes de droits",
   "permManagePurchases": "Saisir les factures fournisseur",
   "@permManagePurchases": {
@@ -20513,6 +20518,7 @@
     "description": "everyday permission"
   },
   "permViewNegotiations": "Consulter les accords commerciaux",
+  "permViewPay": "Voir la paie",
   "permViewPersonalData": "Consulter les données personnelles des membres",
   "@permViewPersonalData": {
     "description": "#982 permission catalog: permViewPersonalData"
@@ -23220,6 +23226,7 @@
   "refusalSessionDepositPending": "Vous avez déjà {n, plural, one{{n} rendez-vous} other{{n} rendez-vous}} dont l’acompte n’est pas payé. Payez un acompte, ou attendez la fin de sa réservation, pour en réserver un autre.",
   "refusalSessionDepositTooLate": "Ce créneau est trop proche pour payer son acompte avant la fin de l’annulation gratuite. Choisissez un créneau plus tard.",
   "refusalSessionDepositUnsupported": "Ce rendez-vous demande un acompte, et aucun acompte ne peut être facturé ici. Réservez une prestation sans acompte, ou contactez l’entreprise.",
+  "refusalSessionEmployeeWithoutTerms": "Cette personne n’a pas de conditions d’emploi en vigueur le premier jour de l’engagement",
   "refusalSessionEngagementDates": "Un engagement se termine après son début",
   "refusalSessionEngagementFrozen": "Une séance terminée garde l’engagement sous lequel elle a été donnée",
   "refusalSessionEngagementLink": "Un salarié est lié à un membre, un indépendant ou une personne mise à disposition à un fournisseur",

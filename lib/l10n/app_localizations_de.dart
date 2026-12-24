@@ -19067,6 +19067,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'E-Rechnungszustellung an Kunden';
 
   @override
+  String get featureEmployeesDesc =>
+      'Hält fest, seit wann jemand angestellt ist, zu welchen monatlichen Bedingungen und mit welchem Bankkonto, mit jeder Änderung. Wer den Lohn sieht, ist ein eigenes Recht. Von hier aus wird nichts gezahlt.';
+
+  @override
+  String get featureEmployeesTitle => 'Beschäftigte';
+
+  @override
   String get featureEnvironmentPairs => 'Umgebungspaare';
 
   @override
@@ -37130,6 +37137,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die kaufmännische Vereinbarung eines Mitglieds vorschlagen oder ändern.';
 
   @override
+  String get permAllowsManagePay =>
+      'Die Anstellungsbedingungen aller Beschäftigten festhalten, berichtigen und beenden sowie ihre Bankkonten sehen und ändern.';
+
+  @override
   String get permAllowsManagePrivacy =>
       'Über Datenschutzanfragen der Mitglieder entscheiden und bei einem Vorfall benachrichtigt werden.';
 
@@ -37220,6 +37231,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die kaufmännische Vereinbarung eines Mitglieds lesen.';
 
   @override
+  String get permAllowsViewPay =>
+      'Die Anstellungsbedingungen aller Beschäftigten mit den Beträgen sehen und ob ein Bankkonto angegeben ist. Das Konto selbst wird nicht gezeigt.';
+
+  @override
   String get permAllowsViewPersonalData =>
       'E-Mails, verwaltete Identitäten und Postdaten der Mitglieder lesen.';
 
@@ -37305,6 +37320,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get permManageNegotiations => 'Geschäftsvereinbarungen verwalten';
+
+  @override
+  String get permManagePay => 'Lohn verwalten';
 
   @override
   String get permManagePrivacy =>
@@ -37402,6 +37420,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get permViewNegotiations => 'Geschäftsvereinbarungen einsehen';
+
+  @override
+  String get permViewPay => 'Lohn einsehen';
 
   @override
   String get permViewPersonalData => 'Persönliche Daten der Mitglieder lesen';
@@ -42901,6 +42922,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionDepositUnsupported =>
       'Dieser Termin verlangt eine Anzahlung, und hier kann keine Anzahlung in Rechnung gestellt werden. Buchen Sie eine Leistung ohne Anzahlung oder wenden Sie sich an das Unternehmen.';
+
+  @override
+  String get refusalSessionEmployeeWithoutTerms =>
+      'Für diese Person gelten am ersten Tag des Einsatzes keine Anstellungsbedingungen';
 
   @override
   String get refusalSessionEngagementDates =>
