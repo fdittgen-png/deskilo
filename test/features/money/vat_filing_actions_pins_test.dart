@@ -20,6 +20,8 @@ import 'package:go_router/go_router.dart';
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
+import 'purchase_tax_kit.dart';
+
 VatDeclaration _prepared() => VatDeclaration(
   id: 'd1',
   workspaceId: 'ws-1',
@@ -91,7 +93,7 @@ void main() {
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.pumpWidget(
         ProviderScope(
-          overrides: standardTestOverrides(money: money, workspace: workspace),
+          overrides: [...standardTestOverrides(money: money, workspace: workspace), noBillLeftOut()],
           child: const DeskiloApp(),
         ),
       );
@@ -125,7 +127,7 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(money: money, workspace: workspace),
+        overrides: [...standardTestOverrides(money: money, workspace: workspace), noBillLeftOut()],
         child: const DeskiloApp(),
       ),
     );

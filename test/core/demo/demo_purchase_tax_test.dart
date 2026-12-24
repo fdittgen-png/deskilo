@@ -118,6 +118,17 @@ void main() {
     );
   });
 
+  test('a bill of 2,664.00 goes from left out to 444.00 in the return', () async {
+    purchases.held.add(supplierBill('B', _day, [billLine(266400, 44400, null, null)]));
+    final before = (await purchases.taxes.leftOut(_ws, _start, _end)).single;
+    expect((before.number, before.reason, before.taxCents), ('B', VatLeftOutReason.noRate, 44400));
+    expect(await theReturn(), '[] 0', reason: 'the return does not count what nobody stated');
+    await purchases.taxes.stateTax(_ws, 'B', lines: [_line(44400, 44400)], requestId: 'q');
+    expect(await purchases.taxes.leftOut(_ws, _start, _end), isEmpty);
+    expect(await theReturn(), '[44400] -44400');
+    expect(purchases.held.single.grossCents, 266400, reason: 'what is paid and owed stays as it is');
+  });
+
   test('every refusal of a statement names its field and changes nothing', () async {
     purchases.held.addAll([
       supplierBill('B', _day, [billLine(12000, 2000, null, null)]),

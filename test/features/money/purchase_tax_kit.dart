@@ -74,13 +74,18 @@ List<Override> purchaseTaxOverrides(
   vatRatesProvider.overrideWith((ref) async => const [VatRate(id: 'n', label: 'Standard', percent: 20, isDefault: true)]),
 ];
 
-/// Shows [child] alone in a window of [width] with text at [scale]; a failed read stays failed until it is asked again.
+/// The standard answer of a test about something else: no bill is missing from the return, so filing asks nothing.
+Override noBillLeftOut() => purchaseTaxRepositoryProvider.overrideWithValue(purchasesWithoutDocument().taxes);
+
+/// Shows [child] alone in a window of [width] with text at [scale]; one that is a whole [page] scrolls by itself. A failed
+/// read stays failed until it is asked again.
 Future<void> pumpPurchaseTax(
   WidgetTester tester,
   Widget child, {
   required List<Override> overrides,
   double width = 1440,
   double scale = 1,
+  bool page = false,
 }) async {
   tester.view.physicalSize = Size(width, 1400);
   tester.view.devicePixelRatio = 1;
@@ -96,7 +101,7 @@ Future<void> pumpPurchaseTax(
           data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
           child: child!,
         ),
-        home: Scaffold(body: SingleChildScrollView(child: child)),
+        home: page ? child : Scaffold(body: SingleChildScrollView(child: child)),
       ),
     ),
   );
