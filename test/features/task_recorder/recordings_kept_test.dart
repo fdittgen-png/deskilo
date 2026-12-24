@@ -233,6 +233,56 @@ void main() {
       expect(await backend.read(key(_other)), 'a\nb\n');
     });
 
+    /// Another tab of the browser: the same stored values, its own copy of
+    /// them in memory.
+    Future<({SharedPreferences prefs, PrefsRecorderLogBackend backend})>
+    otherTab() async {
+      SharedPreferences.resetStatic();
+      final own = await SharedPreferences.getInstance();
+      return (
+        prefs: own,
+        backend: PrefsRecorderLogBackend(prefs: Future.value(own)),
+      );
+    }
+
+    /// What the browser holds now, whatever a tab remembers.
+    Future<Set<String>> stored() async => (await otherTab()).prefs.getKeys();
+
+    test('deleting takes what another tab wrote in the meantime', () async {
+      await backend.append(key(_id), 'a\n');
+      final tab = await otherTab();
+      await tab.backend.append(key(_id), 'b\n');
+      await backend.delete(key(_id));
+      expect(await stored(), isEmpty);
+    });
+
+    test('replacing takes what another tab wrote in the meantime', () async {
+      await backend.append(key(_id), 'a\n');
+      final tab = await otherTab();
+      await tab.backend.append(key(_id), 'b\n');
+      await backend.replace(key(_id), 'new\n');
+      final after = await otherTab();
+      expect(await after.backend.read(key(_id)), 'new\n');
+      expect(await stored(), hasLength(1));
+    });
+
+    test('the start takes parts whose recording is gone, and no others',
+        () async {
+      await backend.append(key(_id), log(_id, DateTime.utc(2026, 12, 20)));
+      await backend.append(key(_other), 'not a recording\n');
+      await backend.append(key(_other), 'nor this\n');
+      final tab = await otherTab();
+      await backend.delete(key(_id));
+      // The other tab still believes in the recording and writes on.
+      await tab.backend.append(key(_id), 'late\n');
+      expect(await stored(), hasLength(3));
+      expect(await storeOn(backend).purgeExpired(), 0);
+      expect(await stored(), {
+        'task_recorder.${key(_other)}',
+        'task_recorder.${key(_other)}/1',
+      });
+    });
+
     test('a replaced value stands alone', () async {
       await backend.append(key(_id), 'a\n');
       await backend.append(key(_id), 'b\n');

@@ -90,7 +90,10 @@ class FileRecorderLogBackend implements RecorderLogBackend {
 /// recording costs no more for its next step than a short one. A log written
 /// before that is one value under the recording's key: it reads the same and
 /// goes on with numbered steps.
-class PrefsRecorderLogBackend implements RecorderLogBackend {
+///
+/// Another tab writes to the same storage, and this one keeps a copy of it in
+/// memory: whatever deletes reads the stored values anew first.
+class PrefsRecorderLogBackend implements RecorderLogBackend, RecorderLogLeftovers {
   PrefsRecorderLogBackend({Future<SharedPreferences>? prefs})
     : _prefs = prefs ?? SharedPreferences.getInstance();
 
@@ -145,6 +148,7 @@ class PrefsRecorderLogBackend implements RecorderLogBackend {
   @override
   Future<void> replace(String key, String text) async {
     final prefs = await _prefs;
+    await prefs.reload();
     await _set(prefs, '$_prefix$key', text);
     await _removeParts(prefs, key);
   }
@@ -176,8 +180,30 @@ class PrefsRecorderLogBackend implements RecorderLogBackend {
   @override
   Future<void> delete(String key) async {
     final prefs = await _prefs;
+    await prefs.reload();
     await _removeParts(prefs, key);
     await _remove(prefs, '$_prefix$key');
+  }
+
+  /// Deletes every further append whose log is gone: a tab that did not know
+  /// of the deletion wrote it. The first line of a log is written before and
+  /// deleted after all others, so none of a living recording is taken.
+  @override
+  Future<void> removeLeftovers() async {
+    final prefs = await _prefs;
+    await prefs.reload();
+    final kept = prefs.getKeys();
+    for (final k in kept.toList()) {
+      final slash = k.lastIndexOf('/');
+      if (!k.startsWith(_prefix) || slash < 0) continue;
+      final log = k.substring(0, slash);
+      if (!recorderKeyPattern.hasMatch(log.substring(_prefix.length)) ||
+          int.tryParse(k.substring(slash + 1)) == null ||
+          kept.contains(log)) {
+        continue;
+      }
+      await _remove(prefs, k);
+    }
   }
 
   /// Deletes the further appends of [key], the last one first.
