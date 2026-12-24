@@ -342,6 +342,15 @@ class RouteAccess {
     this.to,
   });
 
+  /// The access to a page that several functions share: it opens while one of [anyOf] is on, together with every one
+  /// of [and].
+  factory RouteAccess.sharedBy(List<WorkspaceFeature> anyOf, {List<WorkspaceFeature> and = const [], String? to}) =>
+      RouteAccess(
+        features: [anyOf.first, ...and],
+        to: to,
+        or: anyOf.length == 1 ? null : RouteAccess.sharedBy(anyOf.sublist(1), and: and, to: to),
+      );
+
   /// Every one of these must be enabled.
   final List<WorkspaceFeature> features;
 
