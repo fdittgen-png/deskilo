@@ -21,20 +21,19 @@ declare
   v_saved jsonb;
   v_entries jsonb := '[]'::jsonb;
 begin
-  if public.mcp_is_delegated() then
-    raise exception 'an assistant does not put a class on the timetable' using errcode = 'DKN01', detail = 'not_allowed';
-  end if;
-  perform public.session_timetable_guard(p_workspace_id);
-  if p_request_id is null or coalesce(jsonb_typeof(v_given), '') <> 'object' or coalesce(jsonb_typeof(v_entry), '') <> 'object'
+  perform public.command_actor(p_workspace_id, 'manageServices', 'sessions',
+    p_refusal => 'the timetable is written by whoever manages the services, never by an assistant',
+    p_off_refusal => 'the sessions are off', p_off_code => 'DKN01');
+  if coalesce(jsonb_typeof(v_given), '') <> 'object' or coalesce(jsonb_typeof(v_entry), '') <> 'object'
      or coalesce(jsonb_typeof(p_class -> 'weekdays'), '') <> 'array' then
-    raise exception 'a first class names its request, its service, its entry and its weekdays' using errcode = '22023';
+    raise exception 'a first class names its request, its service, its entry and its weekdays' using errcode = 'DKO01', detail = 'class_malformed';
   end if;
   select array_agg(d::int order by d::int) into v_days from jsonb_array_elements_text(p_class -> 'weekdays') d;
   if v_days is null or not v_days <@ array[1, 2, 3, 4, 5, 6, 7]
      or cardinality(v_days) <> (select count(distinct d) from unnest(v_days) d) then
-    raise exception 'the weekdays are days of the week, each once' using errcode = '22023';
+    raise exception 'the weekdays are days of the week, each once' using errcode = 'DKO01', detail = 'weekdays_malformed';
   end if;
-  v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'first_class', v_digest);
+  v_done := public.request_begin(p_workspace_id, p_request_id, 'first_class', v_digest);
   if v_done is not null then return v_done; end if;
   -- held from here on, so that two first classes sent at once do not make the caller a practitioner twice
   perform public.session_timetable_lock(p_workspace_id);
@@ -97,7 +96,7 @@ begin
       v_entry || jsonb_build_object('service_id', v_service, 'weekday', v_day));
     v_entries := v_entries || jsonb_build_array(v_saved || jsonb_build_object('weekday', v_day));
   end loop;
-  return public.purchase_request_end(p_workspace_id, p_request_id, 'first_class', v_digest, jsonb_build_object(
+  return public.request_finish(p_workspace_id, p_request_id, 'first_class', v_digest, jsonb_build_object(
     'service_id', v_service, 'service_made', not v_given ? 'id', 'practitioner_id', v_entry -> 'practitioner_id',
     'practitioner_made', v_made, 'entries', v_entries));
 end;

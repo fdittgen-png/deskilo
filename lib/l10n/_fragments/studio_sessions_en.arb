@@ -458,10 +458,6 @@
   "@sessionTimetableStartTime": {
     "description": "the timetable's form: the label of the field with the time a class starts at"
   },
-  "sessionTimetableMore": "More",
-  "@sessionTimetableMore": {
-    "description": "the timetable's form: opens the choices rarely needed, what a class does on a day the clock changes"
-  },
   "sessionTimetableStarts": "Starts at {time}",
   "@sessionTimetableStarts": {
     "description": "#3631 the timetable: sessionTimetableStarts",

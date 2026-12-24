@@ -398,7 +398,7 @@ class _MoreFields extends StatelessWidget {
     final l10n = context.l10n;
     return ExpansionTile(
       key: const ValueKey('session-timetable-more'),
-      title: Text(l10n.sessionTimetableMore),
+      title: Text(l10n.featureMore),
       tilePadding: EdgeInsets.zero,
       initiallyExpanded: draft.dstPolicy != DstPolicy.earlier,
       expandedCrossAxisAlignment: CrossAxisAlignment.stretch,

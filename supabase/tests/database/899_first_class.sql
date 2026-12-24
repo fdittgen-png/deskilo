@@ -28,7 +28,8 @@ begin
 end $f$;
 -- the Tuesday after today: eight of them lie within the eight weeks the sessions are made ahead
 create function pg_temp.tuesday() returns date language sql stable as $$
-  select current_date + (case when extract(isodow from current_date)::int < 2 then 1 else 9 - extract(isodow from current_date)::int end);
+  select d + (case when extract(isodow from d)::int < 2 then 1 else 9 - extract(isodow from d)::int end)
+    from public.workspace_today('00000000-0000-4000-8000-000054660101'::uuid) d;
 $$;
 create function pg_temp.entry(p_teacher text, p_room uuid, p_more jsonb default '{}') returns jsonb language sql stable as $$
   select jsonb_build_object('practitioner_id', p_teacher, 'room_id', p_room, 'starts_local', '18:30', 'duration_minutes', 60,
@@ -106,7 +107,7 @@ select is((select count(*)::int from public.sessions where workspace_id = pg_tem
 select is(pg_temp.call(1, 101, 901, pg_temp.fresh('Vinyasa flow'), '[2]', pg_temp.entry('me', null)), (select a from answers where n = 1),
           'the same request answers the same');
 select is(pg_temp.held(101), '1 1 1 8', 'and makes nothing');
-select is(pg_temp.call(1, 101, 901, pg_temp.fresh('Another name'), '[2]', pg_temp.entry('me', null)), 'ERR DKG30 {"reason": "request_changed"}',
+select is(pg_temp.call(1, 101, 901, pg_temp.fresh('Another name'), '[2]', pg_temp.entry('me', null)), 'ERR DKG07',
           'the same request with other content is refused');
 insert into answers select 2, pg_temp.call(1, 101, 902, pg_temp.fresh('Yin'), '[4]', pg_temp.entry('me', null));
 select is(pg_temp.held(101), '2 1 2 15', 'the second class of the caller makes no second practitioner');
@@ -126,8 +127,8 @@ select is(pg_temp.call(4, 104, 905, pg_temp.fresh('Nameless'), '[2]', pg_temp.en
           'an account without a name gives no class');
 select is(pg_temp.held(104), '1 1 0 0', 'and leaves no service');
 select is(pg_temp.call(1, 101, 906, pg_temp.fresh(' '), '[1]', pg_temp.entry('me', null)), 'ERR 22023', 'a class has a name');
-select is(pg_temp.call(1, 101, 907, pg_temp.fresh('Twice'), '[1, 1]', pg_temp.entry('me', null)), 'ERR 22023', 'a weekday is named once');
-select is(pg_temp.call(1, 101, 908, pg_temp.fresh('Never'), '[]', pg_temp.entry('me', null)), 'ERR 22023', 'and at least one is named');
+select is(pg_temp.call(1, 101, 907, pg_temp.fresh('Twice'), '[1, 1]', pg_temp.entry('me', null)), 'ERR DKO01 weekdays_malformed', 'a weekday is named once');
+select is(pg_temp.call(1, 101, 908, pg_temp.fresh('Never'), '[]', pg_temp.entry('me', null)), 'ERR DKO01 weekdays_malformed', 'and at least one is named');
 
 -- ── a teacher and a class that exist ──
 select isnt(left(pg_temp.call(1, 102, 911, jsonb_build_object('id', pg_temp.u(302)), '[2, 4]', pg_temp.entry(pg_temp.u(501)::text, pg_temp.u(401))), 3), 'ERR',
@@ -151,9 +152,9 @@ select is((select count(*)::int from public.session_practitioner_services ps joi
 select is((select count(*)::int from public.session_practitioners where workspace_id = pg_temp.u(102)), 2, 'nobody is made twice');
 
 -- ── refused ──
-select is(pg_temp.call(4, 101, 921, pg_temp.fresh('No'), '[1]', pg_temp.entry('me', null)), 'ERR DKN01 not_allowed', 'a stranger');
-select is(pg_temp.call(2, 101, 922, pg_temp.fresh('No'), '[1]', pg_temp.entry('me', null)), 'ERR DKN01 not_allowed', 'a member without the right');
-select is(pg_temp.call(1, 101, 923, pg_temp.fresh('No'), '[1]', pg_temp.entry('me', null), true), 'ERR DKN01 not_allowed', 'the assistant');
+select is(pg_temp.call(4, 101, 921, pg_temp.fresh('No'), '[1]', pg_temp.entry('me', null)), 'ERR DKN01', 'a stranger');
+select is(pg_temp.call(2, 101, 922, pg_temp.fresh('No'), '[1]', pg_temp.entry('me', null)), 'ERR DKN01', 'a member without the right');
+select is(pg_temp.call(1, 101, 923, pg_temp.fresh('No'), '[1]', pg_temp.entry('me', null), true), 'ERR DKN01', 'the assistant');
 select is(pg_temp.call(1, 103, 924, pg_temp.fresh('No'), '[1]', pg_temp.entry('me', null)), 'ERR DKN01', 'the sessions are off');
 select is(pg_temp.call(1, 102, 925, jsonb_build_object('id', pg_temp.u(303)), '[1]', pg_temp.entry('me', null)), 'ERR DKO01 service_not_offered',
           'a service that is no class');

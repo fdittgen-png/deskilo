@@ -137,7 +137,6 @@
   "sessionTimetableRoom": "Salle",
   "sessionTimetableWeekday": "Jour",
   "sessionTimetableStartTime": "Heure de début",
-  "sessionTimetableMore": "Plus",
   "sessionTimetableStarts": "Commence à {time}",
   "sessionTimetableDuration": "Durée en minutes",
   "sessionTimetableCapacity": "Nombre de places",

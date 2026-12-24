@@ -12,12 +12,12 @@
 --     `practitioner_id`, and that of each of its `leaders`, is a practitioner or `"me"`, the caller.
 --   * p_class.weekdays: the days of the week, each once. Every day becomes an entry of its own.
 -- The caller becomes a practitioner under the name of their account when they are none yet. They are found by the member a
--- practitioner is linked to, or by the practitioner this function made for them before. The new practitioner is NOT linked
+-- practitioner is linked to, or as the practitioner they wrote down under their own name before. The new practitioner is NOT linked
 -- to the member: that link opens the records of clients, and no manager of services writes it (session_practitioners_consent_rule).
 -- A teacher who does not give the service yet gives it from now on; their hours, engagements and other services stay.
--- Refusals: DKN01 (no right, an assistant, the sessions are off); 22023 (malformed); DKO01 practitioner_unknown,
--- practitioner_name_missing; and those of create_service_v1, session_practitioner_save_v1, session_entry_save and
--- purchase_request_begin as they are.
+-- Refusals: DKN01 (no right, an assistant, the sessions are off); DKO01 class_malformed, weekdays_malformed,
+-- practitioner_unknown, practitioner_name_missing; DKG07 (the request id was used for something else); and those of
+-- create_service_v1, session_practitioner_save_v1 and session_entry_save as they are.
 
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
 returns text language plpgsql as $f$
@@ -39,25 +39,24 @@ begin
     raise exception 'a session on site has its room'$o$,
     $n$  if new.room_id is null and v_service.offered_as = 'appointment' and coalesce(v_service.delivery, 'on_site') <> 'online' then
     raise exception 'an appointment on site has its room'$n$);
-  if v_def is null then raise exception 'sessions_rules: the rule of the room is not where it was'; end if;
+  if v_def is null then raise exception 'sessions_rules: the rule of the room is not where it was' using errcode = 'DKG07'; end if;
   execute v_def;
 end;
 $do$;
 
 -- ── one write ──
--- The practitioner the caller is in this business: the one linked to their membership, else the one a first class made for
--- them; null when they are none.
+-- The practitioner the caller is in this business: the one linked to their membership, else the one they wrote
+-- down themselves under the name of their own account; null when they are none.
 create function public.session_practitioner_of_caller(p_workspace_id uuid)
 returns uuid language sql stable security definer set search_path = public as $fn$
   select coalesce(
     (select p.id from public.session_practitioners p
        join public.members m on m.workspace_id = p.workspace_id and m.id = p.member_id and m.status = 'active'
       where p.workspace_id = p_workspace_id and m.user_id = auth.uid() and p.retired_at is null),
-    (select p.id from public.purchase_requests r
-       join public.session_practitioners p on p.workspace_id = r.workspace_id and p.id = (r.result ->> 'practitioner_made')::uuid
-      where r.workspace_id = p_workspace_id and r.operation = 'first_class' and r.created_by_user = auth.uid()
-        and p.member_id is null and p.retired_at is null
-      order by p.created_datetime desc limit 1));
+    (select p.id from public.session_practitioners p
+      where p.workspace_id = p_workspace_id and p.created_by_user = auth.uid() and p.member_id is null and p.retired_at is null
+        and p.display_name = btrim(left(public.account_display_name(auth.uid()), 80))
+      order by p.created_datetime limit 1));
 $fn$;
 revoke execute on function public.session_practitioner_of_caller(uuid) from public, anon, authenticated;
 
@@ -78,20 +77,19 @@ declare
   v_saved jsonb;
   v_entries jsonb := '[]'::jsonb;
 begin
-  if public.mcp_is_delegated() then
-    raise exception 'an assistant does not put a class on the timetable' using errcode = 'DKN01', detail = 'not_allowed';
-  end if;
-  perform public.session_timetable_guard(p_workspace_id);
-  if p_request_id is null or coalesce(jsonb_typeof(v_given), '') <> 'object' or coalesce(jsonb_typeof(v_entry), '') <> 'object'
+  perform public.command_actor(p_workspace_id, 'manageServices', 'sessions',
+    p_refusal => 'the timetable is written by whoever manages the services, never by an assistant',
+    p_off_refusal => 'the sessions are off', p_off_code => 'DKN01');
+  if coalesce(jsonb_typeof(v_given), '') <> 'object' or coalesce(jsonb_typeof(v_entry), '') <> 'object'
      or coalesce(jsonb_typeof(p_class -> 'weekdays'), '') <> 'array' then
-    raise exception 'a first class names its request, its service, its entry and its weekdays' using errcode = '22023';
+    raise exception 'a first class names its request, its service, its entry and its weekdays' using errcode = 'DKO01', detail = 'class_malformed';
   end if;
   select array_agg(d::int order by d::int) into v_days from jsonb_array_elements_text(p_class -> 'weekdays') d;
   if v_days is null or not v_days <@ array[1, 2, 3, 4, 5, 6, 7]
      or cardinality(v_days) <> (select count(distinct d) from unnest(v_days) d) then
-    raise exception 'the weekdays are days of the week, each once' using errcode = '22023';
+    raise exception 'the weekdays are days of the week, each once' using errcode = 'DKO01', detail = 'weekdays_malformed';
   end if;
-  v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'first_class', v_digest);
+  v_done := public.request_begin(p_workspace_id, p_request_id, 'first_class', v_digest);
   if v_done is not null then return v_done; end if;
   -- held from here on, so that two first classes sent at once do not make the caller a practitioner twice
   perform public.session_timetable_lock(p_workspace_id);
@@ -154,7 +152,7 @@ begin
       v_entry || jsonb_build_object('service_id', v_service, 'weekday', v_day));
     v_entries := v_entries || jsonb_build_array(v_saved || jsonb_build_object('weekday', v_day));
   end loop;
-  return public.purchase_request_end(p_workspace_id, p_request_id, 'first_class', v_digest, jsonb_build_object(
+  return public.request_finish(p_workspace_id, p_request_id, 'first_class', v_digest, jsonb_build_object(
     'service_id', v_service, 'service_made', not v_given ? 'id', 'practitioner_id', v_entry -> 'practitioner_id',
     'practitioner_made', v_made, 'entries', v_entries));
 end;

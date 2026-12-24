@@ -51642,9 +51642,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionTimetableFrom => 'Premier jour';
 
   @override
-  String get sessionTimetableMore => 'Plus';
-
-  @override
   String get sessionTimetableNew => 'Nouvelle ligne de l\'emploi du temps';
 
   @override

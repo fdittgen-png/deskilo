@@ -51495,9 +51495,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionTimetableFrom => 'Primo giorno';
 
   @override
-  String get sessionTimetableMore => 'Altro';
-
-  @override
   String get sessionTimetableNew => 'Nuova voce dell\'orario';
 
   @override

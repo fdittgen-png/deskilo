@@ -78675,12 +78675,6 @@ abstract class AppLocalizations {
   /// **'First day'**
   String get sessionTimetableFrom;
 
-  /// the timetable's form: opens the choices rarely needed, what a class does on a day the clock changes
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get sessionTimetableMore;
-
   /// #3631 the timetable: sessionTimetableNew
   ///
   /// In en, this message translates to:

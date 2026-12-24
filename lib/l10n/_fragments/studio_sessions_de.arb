@@ -137,7 +137,6 @@
   "sessionTimetableRoom": "Raum",
   "sessionTimetableWeekday": "Tag",
   "sessionTimetableStartTime": "Beginn",
-  "sessionTimetableMore": "Mehr",
   "sessionTimetableStarts": "Beginnt um {time}",
   "sessionTimetableDuration": "Dauer in Minuten",
   "sessionTimetableCapacity": "Plätze",

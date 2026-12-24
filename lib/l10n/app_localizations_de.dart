@@ -51580,9 +51580,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionTimetableFrom => 'Erster Tag';
 
   @override
-  String get sessionTimetableMore => 'Mehr';
-
-  @override
   String get sessionTimetableNew => 'Neuer Eintrag im Stundenplan';
 
   @override

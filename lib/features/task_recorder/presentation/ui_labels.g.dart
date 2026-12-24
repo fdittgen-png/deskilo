@@ -12069,6 +12069,7 @@ Map<String, _Getter> _part19() => {
   'sessionRoomPurposeOwnWork': (l) => l.sessionRoomPurposeOwnWork,
   'sessionRosterStateNoShow': (l) => l.sessionRosterStateNoShow,
   'sessionSaveFailed': (l) => l.sessionSaveFailed,
+  'sessionTimetableStartTime': (l) => l.sessionTimetableStartTime,
   'settingChoiceCounterFiscalObligationRegister': (l) => l.settingChoiceCounterFiscalObligationRegister,
   'settingChoiceSessionsJoinModeRequest': (l) => l.settingChoiceSessionsJoinModeRequest,
   'settingHintCalendarHours': (l) => l.settingHintCalendarHours,
