@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_task_recording/task_guide.dart';
 
-/// One guide of the library.
 /// A guide of the library that this build cannot read: from another version,
 /// or damaged. It is listed so its owner can delete it.
 class UnreadableGuide {
@@ -19,6 +18,7 @@ class GuideLibrary {
   final List<UnreadableGuide> unreadable;
 }
 
+/// One guide of the library.
 class StoredGuide {
   const StoredGuide({required this.id, required this.guide, this.createdAt});
 
