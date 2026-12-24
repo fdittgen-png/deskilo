@@ -12,8 +12,6 @@ import '../../core/l10n/lexicon.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/shortcuts/shortcut_scope.dart';
 import '../../features/sessions/domain/studio_pages.dart' show feePageFeatures, mayManageFees;
-import '../../features/task_recorder/presentation/route_classification.dart'
-    show businessTaskWizardRoute;
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../l10n/app_localizations.dart';
@@ -463,8 +461,8 @@ class DrawerEntries {
           'drawer-task-wizard',
           Icons.assistant_navigation,
           l10n.taskWizardTitle,
-          () => go(businessTaskWizardRoute),
-          route: businessTaskWizardRoute,
+          () => go('/business-task-wizard'),
+          route: '/business-task-wizard',
         ),
       if (features.contains(WorkspaceFeature.documents) &&
           (may(WorkspacePermission.viewDocuments) ||

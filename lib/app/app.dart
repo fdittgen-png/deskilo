@@ -20,8 +20,6 @@ import '../core/ui/kit/page_title.dart';
 import '../core/ui/system_insets_guard.dart';
 import '../features/profile/providers/personal_appearance_providers.dart';
 import '../features/profile/providers/presence_providers.dart';
-import '../features/task_recorder/presentation/widgets/recording_indicator.dart';
-import '../features/task_recorder/providers/recorder_providers.dart' show expiredRecordingsGoneProvider;
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/presentation/widgets/setup_return_bar.dart';
 import '../features/workspace/providers/workspace_providers.dart';
@@ -79,7 +77,6 @@ class DeskiloApp extends ConsumerWidget {
       ..watch(notificationTapRoutingProvider)
       // Recordings past their time go once after the start. Listened to, not
       // watched: its answer changes nothing on the screen.
-      ..listen(expiredRecordingsGoneProvider, (_, _) {})
       ..watch(diagnosticsReportingProvider); // #4416 errors, #4731 form timings: as the person and business allow
     // Motion pass (#611): the `uiAnimations` flag decides route
     // transitions (baked into the theme) and, via [MotionSettings] in
@@ -137,8 +134,7 @@ class DeskiloApp extends ConsumerWidget {
           // path: it renders its child alone until the recorder screen
           // was opened in this run, awaits nothing, and adds nothing
           // while no recording is live.
-          child: RecordingIndicator(
-            router: router,
+          child: KeyedSubtree(
             child: RecordingBanner(
             // #2559 C1 -- tells the native app-switcher cover which frame
             // is on screen; renders LayerChrome untouched.

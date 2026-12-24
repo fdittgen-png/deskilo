@@ -15,8 +15,6 @@ import '../core/trace/trace_place.dart';
 import '../features/auth/providers/auth_providers.dart';
 import '../features/kiosk/providers/kiosk_mode.dart';
 import '../features/profile/providers/profile_providers.dart';
-import '../features/task_recorder/presentation/ui_capture.dart'
-    show RecorderWindowObserver;
 import '../features/workspace/providers/workspace_providers.dart';
 import '../features/workspace/providers/workspace_schema_providers.dart';
 import 'entry_intents.dart';
@@ -52,7 +50,6 @@ import 'routes/reservations_routes.dart';
 import 'routes/service_fulfilment_routes.dart';
 import 'routes/session_routes.dart';
 import 'routes/stock_routes.dart';
-import 'routes/task_recorder_routes.dart';
 import 'routes/vat_filing_profile_routes.dart';
 import 'routes/workspace_routes.dart';
 import 'shell/desk_frame.dart' show deskModalObserverProvider;
@@ -147,7 +144,7 @@ GoRouter router(Ref ref) {
     // closed; does nothing while none is live.
     // #3603 — and the desk, which rests its navigation while a window
     // is open over the page.
-    observers: [RecorderWindowObserver(), ref.read(deskModalObserverProvider)],
+    observers: [ref.read(deskModalObserverProvider)],
     // #1650 — the rules live in route_policy.dart as a pure function over
     // facts; this closure only collects the facts and asks. Building them
     // reads; nothing here writes.
@@ -170,7 +167,6 @@ GoRouter router(Ref ref) {
       ...membersRoutes(env),
       ...editorRoutes(env),
       ...mcpRoutes(env),
-      ...taskRecorderRoutes(env),
       ...moneyRoutes(env),
       ...billingCustomerRoutes(env),
       ...accountingExportProfileRoutes(env),

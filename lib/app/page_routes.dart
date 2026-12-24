@@ -11,7 +11,6 @@ import '../features/money/presentation/screens/my_finances_screen.dart'
     show accountActivityPage;
 import '../features/profile/presentation/screens/server_choice_screen.dart'
     show newInstanceFromChoicePage;
-import '../features/task_recorder/presentation/recorder_pages.dart';
 import '../features/workspace/presentation/workspace_pages.dart';
 
 /// Every page opened over another screen. A page a feature owns is
@@ -20,7 +19,6 @@ import '../features/workspace/presentation/workspace_pages.dart';
 final List<PageSpec<Object?>> openedPages = [
   ...directoryPages,
   ...workspacePages,
-  ...recorderPages,
   accountActivityPage,
   supportBundlePage,
   newInstanceFromChoicePage,
