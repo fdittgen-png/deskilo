@@ -54109,6 +54109,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Des carnets de visites prépayés, vendus et utilisés.';
 
   @override
+  String get setupAdditionClientRecordsDesc =>
+      'Des notes sur un client dans son propre dossier, avec les consentements qu\'il a donnés, lues seulement par les personnes autorisées.';
+
+  @override
   String setupAdditionConflict(String features) {
     return 'Il faut d\'abord : $features';
   }
@@ -54190,6 +54194,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get setupAdditionSitesDesc =>
       'Chaque adresse avec ses propres coordonnées et son immatriculation, et des documents qui nomment celle qu\'ils concernent.';
+
+  @override
+  String get setupAdditionStaff => 'Personnel';
+
+  @override
+  String get setupAdditionStaffDesc =>
+      'Qui est salarié depuis quand et à quelles conditions, et qui est absent.';
 
   @override
   String get setupAdditionStock => 'Stock';

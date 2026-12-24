@@ -54027,6 +54027,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vorausbezahlte Karten für Besuche, verkauft und genutzt.';
 
   @override
+  String get setupAdditionClientRecordsDesc =>
+      'Notizen zu einem Kunden in seiner eigenen Akte, mit seinen Einwilligungen, nur für Berechtigte lesbar.';
+
+  @override
   String setupAdditionConflict(String features) {
     return 'Zuerst nötig: $features';
   }
@@ -54107,6 +54111,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get setupAdditionSitesDesc =>
       'Jede Adresse mit eigenen Angaben und eigener Registrierung, und Dokumente, die die betreffende Adresse nennen.';
+
+  @override
+  String get setupAdditionStaff => 'Personal';
+
+  @override
+  String get setupAdditionStaffDesc =>
+      'Wer seit wann und zu welchen Bedingungen beschäftigt ist und wer gerade fehlt.';
 
   @override
   String get setupAdditionStock => 'Lager';

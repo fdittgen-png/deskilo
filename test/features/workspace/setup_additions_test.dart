@@ -112,6 +112,13 @@ void main() {
       'sites': {
         WorkspaceFeature.multiSite,
       },
+      'client_records': {
+        WorkspaceFeature.clientRecords,
+      },
+      'staff': {
+        WorkspaceFeature.employees,
+        WorkspaceFeature.memberAbsences,
+      },
     };
     final levelled = {
       for (final levels in setupLevels.values)
@@ -121,7 +128,7 @@ void main() {
       expect(setupAdditionOf(id)?.features, features, reason: id);
       expect(levelled.intersection(features), isEmpty, reason: id);
     }
-    expect(setupAdditions, hasLength(15));
+    expect(setupAdditions, hasLength(17));
     expect(
       [for (final a in setupAdditions) ...a.features].length,
       {for (final a in setupAdditions) ...a.features}.length,
@@ -153,6 +160,33 @@ void main() {
     }
   });
 
+  test('a business with a board gets no client records and no staff list', () {
+    const answers = SetupAnswers(organised: true);
+    final vector = {
+      for (final MapEntry(key: p, value: r) in recommendSetupLevels(answers).entries) p: r.level,
+    };
+    expect(vector[SetupProcess.community], 'organised');
+    final change = planSetupLevels(stored: const {}, current: _lowest(), chosen: vector);
+    expect(change.switchOn, contains(WorkspaceFeature.validationChain));
+    for (final f in [WorkspaceFeature.clientRecords, WorkspaceFeature.employees, WorkspaceFeature.memberAbsences]) {
+      expect(change.switchOn, isNot(contains(f)), reason: f.name);
+    }
+    // each of the two is one switch beside the lowest level and rests on nothing else, not even on every feature of that
+    // level: here none is on
+    final asked = planSetupLevels(
+      stored: const {},
+      current: _lowest(),
+      chosen: _lowest(),
+      additions: const {'client_records': true, 'staff': true},
+    );
+    expect(asked.conflicts, isEmpty);
+    expect(asked.switchOn.toSet(), {
+      WorkspaceFeature.clientRecords,
+      WorkspaceFeature.employees,
+      WorkspaceFeature.memberAbsences,
+    });
+  });
+
   group('a quick start', () {
     /// What [preset] plans for a new business that books places or none, as the levels page asks it.
     SetupLevelChange start(SetupPreset preset, {required bool booksPlaces}) {
@@ -182,12 +216,26 @@ void main() {
       }
     });
 
+    test('the quick start Complete names them: client records and staff, the others neither', () {
+      const both = {'client_records', 'staff'};
+      for (final booksPlaces in [true, false]) {
+        for (final preset in SetupPreset.values) {
+          final named = setupQuickStart(preset, booksPlaces: booksPlaces).additions.intersection(both);
+          expect(named, preset == SetupPreset.complet ? both : isEmpty, reason: '${preset.name}, places $booksPlaces');
+        }
+      }
+      expect(
+        start(SetupPreset.complet, booksPlaces: false).switchOn,
+        containsAll([WorkspaceFeature.clientRecords, WorkspaceFeature.employees, WorkspaceFeature.memberAbsences]),
+      );
+    });
+
     test('names its additions, and applies every one of them where places are booked', () {
       const standard = {'payment_reminders', 'carnets', 'guest_passes', 'report_design', 'member_invoices'};
       const expected = {
         SetupPreset.essentiel: <String>{},
         SetupPreset.standard: standard,
-        SetupPreset.complet: {...standard, 'door_tablet', 'stock', 'sites'},
+        SetupPreset.complet: {...standard, 'door_tablet', 'stock', 'sites', 'client_records', 'staff'},
       };
       for (final MapEntry(key: preset, value: additions) in expected.entries) {
         final change = start(preset, booksPlaces: true);
@@ -303,6 +351,19 @@ void main() {
       ]) {
         final change = planSetupLevels(stored: stored, current: invoices, chosen: chosen);
         if (chosen == invoices) expect(change.isEmpty, isTrue, reason: 'applied untouched, nothing changes');
+        expect(change.switchOff.toSet().intersection(held), isEmpty, reason: '$chosen');
+      }
+    });
+
+    test('client records and staff that are on stay on, whatever the community level', () {
+      final held = {...setupAdditionOf('client_records')!.features, ...setupAdditionOf('staff')!.features};
+      final organised = {..._lowest(), SetupProcess.community: 'organised'};
+      final stored = {
+        for (final level in setupLevels[SetupProcess.community]!) ...level.features,
+        ...held,
+      };
+      for (final chosen in [organised, _lowest()]) {
+        final change = planSetupLevels(stored: stored, current: organised, chosen: chosen);
         expect(change.switchOff.toSet().intersection(held), isEmpty, reason: '$chosen');
       }
     });

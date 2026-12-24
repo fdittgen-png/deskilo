@@ -53872,6 +53872,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Bonos de visitas prepagados, vendidos y usados.';
 
   @override
+  String get setupAdditionClientRecordsDesc =>
+      'Notas sobre un cliente en su propio expediente, con los consentimientos que dio, legibles solo para quien tiene permiso.';
+
+  @override
   String setupAdditionConflict(String features) {
     return 'Necesita antes: $features';
   }
@@ -53953,6 +53957,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get setupAdditionSitesDesc =>
       'Cada dirección con sus propios datos y su registro, y documentos que nombran la que les corresponde.';
+
+  @override
+  String get setupAdditionStaff => 'Personal';
+
+  @override
+  String get setupAdditionStaffDesc =>
+      'Quién está empleado desde cuándo y en qué condiciones, y quién está ausente.';
 
   @override
   String get setupAdditionStock => 'Existencias';

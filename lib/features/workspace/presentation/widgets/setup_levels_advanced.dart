@@ -152,6 +152,8 @@ final Map<String, (String Function(AppLocalizations) name, String Function(AppLo
   'till': ((l) => l.setupAdditionTill, (l) => l.setupAdditionTillDesc),
   'premises': ((l) => l.setupAdditionPremises, (l) => l.setupAdditionPremisesDesc),
   'sites': ((l) => l.setupAdditionSites, (l) => l.setupAdditionSitesDesc),
+  'client_records': ((l) => l.featureClientRecordsTitle, (l) => l.setupAdditionClientRecordsDesc),
+  'staff': ((l) => l.setupAdditionStaff, (l) => l.setupAdditionStaffDesc),
 };
 
 String _name(AppLocalizations l10n, String id) => _words[id]?.$1(l10n) ?? l10n.setupAdditionUnsupported;

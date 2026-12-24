@@ -53452,6 +53452,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Prepaid carnets of visits, sold and used.';
 
   @override
+  String get setupAdditionClientRecordsDesc =>
+      'Notes on a customer in their own record, with the consents they gave, read only by those with the right to.';
+
+  @override
   String setupAdditionConflict(String features) {
     return 'It needs first: $features';
   }
@@ -53532,6 +53536,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get setupAdditionSitesDesc =>
       'Each address with its own details and registration, and documents that name the one they concern.';
+
+  @override
+  String get setupAdditionStaff => 'Staff';
+
+  @override
+  String get setupAdditionStaffDesc =>
+      'Who is employed since when and on what terms, and who is away.';
 
   @override
   String get setupAdditionStock => 'Stock';

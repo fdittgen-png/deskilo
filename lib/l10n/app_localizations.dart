@@ -82509,6 +82509,12 @@ abstract class AppLocalizations {
   /// **'Prepaid carnets of visits, sold and used.'**
   String get setupAdditionCarnetsDesc;
 
+  /// setup additions: what 'Client records' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'Notes on a customer in their own record, with the consents they gave, read only by those with the right to.'**
+  String get setupAdditionClientRecordsDesc;
+
   /// #3704 an addition switched on whose parent feature is off: what it needs first
   ///
   /// In en, this message translates to:
@@ -82646,6 +82652,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Each address with its own details and registration, and documents that name the one they concern.'**
   String get setupAdditionSitesDesc;
+
+  /// setup additions: the name of 'Staff'
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get setupAdditionStaff;
+
+  /// setup additions: what 'Staff' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'Who is employed since when and on what terms, and who is away.'**
+  String get setupAdditionStaffDesc;
 
   /// #3704 the stock addition's name
   ///

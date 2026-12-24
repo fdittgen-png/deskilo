@@ -53960,6 +53960,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Carnet di visite prepagati, venduti e usati.';
 
   @override
+  String get setupAdditionClientRecordsDesc =>
+      'Note su un cliente nella sua scheda, con i consensi che ha dato, leggibili solo da chi ne ha il diritto.';
+
+  @override
   String setupAdditionConflict(String features) {
     return 'Serve prima: $features';
   }
@@ -54040,6 +54044,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get setupAdditionSitesDesc =>
       'Ogni indirizzo con i propri dati e la propria registrazione, e documenti che indicano quello a cui si riferiscono.';
+
+  @override
+  String get setupAdditionStaff => 'Personale';
+
+  @override
+  String get setupAdditionStaffDesc =>
+      'Chi è dipendente da quando e a quali condizioni, e chi è assente.';
 
   @override
   String get setupAdditionStock => 'Magazzino';

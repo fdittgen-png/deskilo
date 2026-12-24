@@ -101,7 +101,8 @@ _additionsInto(
 
 /// The parents outside [a] its features need that [after] leaves off, and the features of the level of its process
 /// that [a] needs (and of the levels below it) that [after] leaves off, unless [after] keeps its
-/// [SetupAddition.orFeature] on. Returns them in that order; empty when the addition can be applied.
+/// [SetupAddition.orFeature] on. The lowest level of a process is no condition: no business stands below it. Returns
+/// them in that order; empty when the addition can be applied.
 List<WorkspaceFeature> _missingParents(
   SetupAddition a,
   Set<WorkspaceFeature> after, {
@@ -113,12 +114,15 @@ List<WorkspaceFeature> _missingParents(
   final standsIn = a.orFeature != null && after.contains(a.orFeature);
   final levels = standsIn ? const <SetupLevel>[] : setupLevels[a.process] ?? const <SetupLevel>[];
   final upTo = levels.indexWhere((l) => l.id == a.needs);
+  // a business that switched one feature of the lowest level off (forwarding a message) still stands at that level, for
+  // the server too: asking for it here would refuse client records for a reason that has nothing to do with them
+  final asked = upTo < 1 ? const <SetupLevel>[] : levels.take(upTo + 1);
   return {
     for (final f in a.features)
       if (featureManifest[f]?.requires case final parent?
           when !a.features.contains(parent) && !after.contains(parent))
         parent,
-    for (final level in levels.take(upTo + 1))
+    for (final level in asked)
       for (final f in level.features)
         if (!after.contains(f) && !a.features.contains(f) && _offered(f, country)) f,
   }.toList();

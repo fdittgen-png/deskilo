@@ -29,6 +29,9 @@
   "setupAdditionPremisesDesc": "The lease of your premises with its payments, and a register of what the business owns.",
   "setupAdditionSites": "Several addresses",
   "setupAdditionSitesDesc": "Each address with its own details and registration, and documents that name the one they concern.",
+  "setupAdditionClientRecordsDesc": "Notes on a customer in their own record, with the consents they gave, read only by those with the right to.",
+  "setupAdditionStaff": "Staff",
+  "setupAdditionStaffDesc": "Who is employed since when and on what terms, and who is away.",
   "setupAdditionCustom": "Custom: some of its features are on, some off; it stays as it is until you switch it.",
   "setupAdditionSuggested": "Suggested by your answers: switch it on if you need it.",
   "setupAdditionConflict": "It needs first: {features}",
@@ -122,6 +125,15 @@
   },
   "@setupAdditionSitesDesc": {
     "description": "setup additions: what 'Several addresses' lets the business do"
+  },
+  "@setupAdditionClientRecordsDesc": {
+    "description": "setup additions: what 'Client records' lets the business do"
+  },
+  "@setupAdditionStaff": {
+    "description": "setup additions: the name of 'Staff'"
+  },
+  "@setupAdditionStaffDesc": {
+    "description": "setup additions: what 'Staff' lets the business do"
   },
   "@setupAdditionCustom": {
     "description": "#3704 an addition with some of its features on: kept as it is"

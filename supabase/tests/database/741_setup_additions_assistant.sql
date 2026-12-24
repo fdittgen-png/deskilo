@@ -5,7 +5,7 @@
 -- places without them, and gives way to what the caller names. A gap the business already has blocks nothing.
 -- Rolled back.
 begin;
-select plan(26);
+select plan(29);
 
 -- its own business, never one found by name: the replay starts empty
 create temp table t_ws on commit drop as select '00000000-0000-4000-8000-000000370401'::uuid as id;
@@ -68,9 +68,15 @@ select ok(not pg_temp.on_of('412', '{"money": "invoices"}')
               ?| array['sessions', 'sessionPasses', 'counterReceipts', 'customerQuotes', 'salesOrders', 'subscriptionInvoices'],
           'and no class, no till, no quote, no order and no membership');
 select ok(pg_temp.on_of('412', '{"money": "invoices", "till": true}') ? 'counterReceipts', 'the till is switched on by its name');
+select ok(not pg_temp.on_of('412', '{"community": "organised"}') ?| array['clientRecords', 'employees', 'memberAbsences'],
+          'a business with a board gets no client records and no staff');
+select ok(pg_temp.on_of('412', '{"client_records": true, "staff": true}') ?& array['clientRecords', 'employees', 'memberAbsences'],
+          'each is switched on by its name');
+select is(pg_temp.gaps_of('412', '{"client_records": true, "staff": true}'), '[]'::jsonb, 'and neither needs anything first');
 select ok(not pg_temp.on_of('412', '{"preset": "complet"}') ?| array['placeBooking', 'kioskMode', 'carnets', 'guestPasses'],
           'a quick start on a business without places plans no places and nothing for them');
-select ok(pg_temp.on_of('412', '{"preset": "complet"}') ?& array['stockManagement', 'subscriptionInvoices', 'multiSite'],
+select ok(pg_temp.on_of('412', '{"preset": "complet"}') ?& array['stockManagement', 'subscriptionInvoices', 'multiSite',
+                                                                  'clientRecords', 'employees', 'memberAbsences'],
           'and its other additions');
 select is(pg_temp.gaps_of('412', '{"preset": "complet"}'), '[]'::jsonb, 'without a gap');
 select ok(pg_temp.on_of('412', '{"preset": "complet", "carnets": true}') ? 'carnets', 'an addition the caller names wins there');

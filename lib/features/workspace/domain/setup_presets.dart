@@ -65,6 +65,8 @@ const Map<SetupPreset, Set<String>> setupPresetAdditions = {
     'door_tablet',
     'stock',
     'sites',
+    'client_records',
+    'staff',
   },
 };
 

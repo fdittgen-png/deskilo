@@ -198,6 +198,21 @@ final List<SetupAddition> setupAdditions = [
     needs: 'basic',
     features: {WorkspaceFeature.multiSite},
   ),
+  const SetupAddition(
+    'client_records',
+    process: SetupProcess.community,
+    needs: 'basic',
+    features: {WorkspaceFeature.clientRecords},
+  ),
+  const SetupAddition(
+    'staff',
+    process: SetupProcess.community,
+    needs: 'basic',
+    features: {
+      WorkspaceFeature.employees,
+      WorkspaceFeature.memberAbsences,
+    },
+  ),
 ];
 
 /// The stock addition: `stockManagement` and every feature whose parent chain reaches it, read from the manifest (a
