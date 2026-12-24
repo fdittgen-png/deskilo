@@ -21,6 +21,7 @@ import { askedOf, countOf } from './calls.mjs';
 import { assertLocal, endOf, failureReport, stackOf, wordsFrom } from './guard.mjs';
 import { Person, StepFailure } from './person.mjs';
 import { measureForm, SIZES, sizeLines, sizesVerdict } from './sizes.mjs';
+import { ALLOWED, taskLines, turnsVerdict } from './turns.mjs';
 import { arrive, enterBusiness } from './ways.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -88,7 +89,7 @@ async function open(browser, stack, base, { who, login, tablet = false }) {
   }, [stack.api, stack.anon, tablet ? TABLET.platform : null]);
   await context.tracing.start({ screenshots: true, snapshots: true });
   const page = await context.newPage();
-  const person = new Person({ who, ...login, app: appDriver(() => page) });
+  const person = new Person({ who, ...login, app: appDriver(() => page, { did: (turn) => person.did(turn) }) });
   person.listen(page, stack.api, { live: stack.live });
   await load(page, person.app, base);
   return { person, context, page };
@@ -202,8 +203,9 @@ async function walk(browser, stack, base, journey, words, { out, goOn }) {
     if (failures.length < ENOUGH) await report(e);
   }
   const sizes = sizesVerdict(measured);
-  // a form that does not fit needs its picture as much as a step that failed
-  const failed = failures.length > 0 || sizes.faults.length > 0;
+  const turns = turnsVerdict(opened.flatMap((o) => o.person.tasks), ALLOWED[journey.name], { ended: !failures.length });
+  // a form that does not fit, or a task that costs more, needs its pictures as much as a step that failed
+  const failed = failures.length > 0 || sizes.faults.length > 0 || turns.faults.length > 0;
   if (failed) fs.mkdirSync(dir, { recursive: true });
   for (const { person, context } of [...opened, ...tablets]) {
     if (failed) {
@@ -219,7 +221,7 @@ async function walk(browser, stack, base, journey, words, { out, goOn }) {
     console.log('     form "' + m.form + '" (' + m.seconds + ' s): ' + m.names.length + ' controls, ' + m.faults.length + ' faults' + cut);
   }
   if (failed) fs.writeFileSync(path.join(dir, 'sizes.json'), JSON.stringify(measured, null, 1) + '\n');
-  return { ...endOf(journey, failures, sizes, measured.length), asked: askedOf(opened.map((o) => o.person)) };
+  return { ...endOf(journey, failures, sizes, measured.length, turns), asked: askedOf(opened.map((o) => o.person)) };
 }
 
 async function main() {
@@ -258,6 +260,7 @@ async function main() {
     console.log('     server calls: ' + countOf(end.asked) + ', stopped by the time limit: ' + (end.asked.stopped.join('; ') || 'none'));
     for (const text of end.later) console.log('     then: ' + text.split('\n')[0]);
     for (const line of [...sizeLines(end.sizes.faults), ...sizeLines(end.sizes.open)]) console.log('     size: ' + line);
+    for (const line of taskLines(end.turns)) console.log('     ' + line);
     for (const mark of end.sizes.over) console.log('     size: the fault of issue ' + mark.issue + ' in "' + mark.form + '" is gone: take the mark off');
     fs.mkdirSync(out, { recursive: true });
     fs.writeFileSync(path.join(out, journey.name + '.json'), JSON.stringify({ journey: journey.name, seconds, ...end }, null, 1) + '\n');

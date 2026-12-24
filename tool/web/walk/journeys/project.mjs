@@ -5,8 +5,8 @@
 // the bills it expects from the two suppliers. Nothing asks it about VAT before the invoice, and there it answers.
 import { fixedWords } from '../guard.mjs';
 import {
-  addCustomer, clock, createBusiness, open, registerWhileInvoicing, SAVE, signIn, switchOn, typeCustomer,
-  typedDate,
+  addCustomer, addSupplier, clock, createBusiness, open, registerWhileInvoicing, SAVE, signIn, switchOn, typeCustomer,
+  typedDate, typeSupplier,
 } from '../ways.mjs';
 
 const CUSTOMER = 'Librairie Sillage';
@@ -66,20 +66,8 @@ async function prepare(owner, t) {
     await app.tap(SAVE);
     await app.see(CATEGORY);
   });
-  const typeSupplier = async (app, name) => {
-    await open(app, [t('navPurchasesGroup')], t('bookRoleSuppliers'));
-    await app.tap(t('suppliersAdd'));
-    await app.fill(t('billingCustomerCompany'), name); // the form of a customer asks for it by the same name
-  };
-  await owner.measure('Supplier', { fill: (app) => typeSupplier(app, FREELANCER), button: SAVE });
-  for (const name of [FREELANCER, PRINTER]) {
-    await owner.step('adds the supplier "' + name + '"', async (app) => {
-      await typeSupplier(app, name);
-      await app.tap(SAVE);
-      await app.see(t('suppliersSaved'));
-      await app.see(name);
-    });
-  }
+  await owner.measure('Supplier', { fill: (app) => typeSupplier(app, t, FREELANCER), button: SAVE });
+  for (const name of [FREELANCER, PRINTER]) await addSupplier(owner, t, name);
 }
 
 /** Makes the project. It began ten days ago, so that work of today lies in it on any day of the year. */
