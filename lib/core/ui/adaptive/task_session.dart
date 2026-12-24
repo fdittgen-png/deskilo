@@ -43,6 +43,9 @@ enum TaskSize {
   /// from the medium class on, the page behind it readable.
   review,
 
+  /// One question with a choice and what came of it: a page on a phone, a centred dialog from the medium class on.
+  question,
+
   /// More than a panel holds: a page of its own with the form in its column
   /// and a summary beside it (a deep link, the browser's back).
   long,

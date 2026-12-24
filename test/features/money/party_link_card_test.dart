@@ -72,7 +72,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(tester.widget<Text>(_key('party-link-state')).data, l10n.businessLinkStateRequested,
+    expect(tester.widget<Text>(_key('party-link-state')).data, startsWith(l10n.businessLinkStateRequested),
         reason: 'the record says the link waits');
     expect(r.told, ['ws-ines:party-link-1']);
   });
@@ -97,7 +97,7 @@ void main() {
     await r.links.decide(link.id, accept: true);
     await _pump(tester, r.links, _card);
     final l10n = lookupAppLocalizations(const Locale('en'));
-    expect(find.text(l10n.billingCustomerLinkedTo('Inès Yoga')), findsOneWidget);
+    expect(tester.widget<Text>(_key('party-link-state')).data, startsWith('Linked with Inès Yoga since '));
 
     await _open(tester);
     await tester.tap(_key('party-link-end'));

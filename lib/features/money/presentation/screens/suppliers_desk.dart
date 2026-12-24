@@ -262,7 +262,7 @@ class SupplierRecord extends ConsumerWidget {
                 // #4690 -- the DesKilo business this supplier is, with that business's consent
                 if (supplier != null && held.contains(purchaseManagePermission))
                   PartyLinkCard(workspaceId: workspaceId, kind: PartyLinkKind.supplier, subjectId: supplier.id,
-                      subjectName: supplier.name),
+                      subjectName: supplier.name, supplier: supplier),
                 SupplierPayablesView(
                   workspaceId: workspaceId,
                   supplierId: supplierId,

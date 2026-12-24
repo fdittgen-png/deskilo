@@ -7539,9 +7539,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingCustomerLegalId => 'Número de registro mercantil';
 
   @override
-  String get billingCustomerLinkAction => 'Vincular con su empresa';
-
-  @override
   String get billingCustomerLinkCodeField => 'El código de vínculo que le dio';
 
   @override
@@ -7550,18 +7547,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String billingCustomerLinkEndAsk(String name) {
-    return '¿Terminar el vínculo entre $name y su empresa? El cliente deja de figurar como empresa verificada. Las facturas y el acceso por cuenta siguen como están.';
+    return '¿Terminar el vínculo entre $name y su empresa? El cliente deja de estar marcado como empresa vinculada. Las facturas y el acceso a la cuenta no cambian.';
   }
 
   @override
   String get billingCustomerLinkIntro =>
-      'Si el cliente es una empresa que usa esta aplicación, pídale un código de vínculo: ella confirma o rechaza. Un vínculo no concede nada a ninguna de las partes.';
+      'Si el cliente es una empresa que usa esta aplicación, pídale un código de vínculo: ella confirma o rechaza. Después, cada parte ve los datos que la otra imprime en sus facturas, nada más.';
 
   @override
   String get billingCustomerLinkNone => 'No vinculado a una empresa.';
-
-  @override
-  String get billingCustomerLinkSection => 'Vínculo de empresa';
 
   @override
   String get billingCustomerLinkSend => 'Solicitar a la empresa';
@@ -7569,14 +7563,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get billingCustomerLinkTarget =>
       'Este código no abre ninguna solicitud: puede estar mal escrito, usado, caducado o revocado, o ser el de su propia empresa. Pida un código nuevo a la empresa. No se ha guardado nada.';
-
-  @override
-  String get billingCustomerLinkVerified => 'Empresa verificada';
-
-  @override
-  String billingCustomerLinkedTo(String business) {
-    return 'Vinculado a $business';
-  }
 
   @override
   String get billingCustomerManage => 'Gestionar';
@@ -9463,7 +9449,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get businessLinkCodesSubtitle =>
-      'Cree un código para un proveedor que le factura: con él, el proveedor pide vincular su ficha de cliente a esta empresa. Un código sirve una vez, dura dos semanas y puede revocarse. Usted confirma o rechaza cada solicitud, y un vínculo no concede nada aquí.';
+      'Cree un código para un proveedor que le factura: con él, el proveedor pide vincular su ficha de cliente a esta empresa. Un código sirve una vez, dura dos semanas y puede revocarse. Usted confirma o rechaza cada solicitud, y un vínculo muestra al proveedor los datos que usted imprime en sus facturas, nada más.';
 
   @override
   String get businessLinkCodesTitle => 'Códigos de vínculo para proveedores';
@@ -9508,11 +9494,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get businessLinksAskedIntro =>
-      'Una empresa que le factura pide confirmar que su cliente es esta empresa. Confirmar no le concede nada aquí.';
+      'Una empresa que le factura pide confirmar que su cliente es esta empresa. Al confirmar, ve los datos que usted imprime en sus facturas, nada más.';
 
   @override
-  String get businessLinksAskedTitle =>
-      'Vínculos de cliente solicitados a esta empresa';
+  String get businessLinksAskedTitle => 'Empresas vinculadas';
 
   @override
   String get businessMailSenderSubtitle =>
@@ -29588,6 +29573,200 @@ class AppLocalizationsEs extends AppLocalizations {
   String get linkedAccountsUnlink => 'Desvincular';
 
   @override
+  String get linkedBusinessAgain => 'Confirmar de nuevo';
+
+  @override
+  String linkedBusinessAskCustomer(String business) {
+    return '$business quiere añadirle como proveedor. Le compra a usted: ¿desea añadirla a sus clientes?';
+  }
+
+  @override
+  String linkedBusinessAskSupplier(String business) {
+    return '$business quiere añadirle como cliente. Usted le compra: ¿desea añadirla a sus proveedores?';
+  }
+
+  @override
+  String linkedBusinessAskedBack(String business) {
+    return '$business aún debe aceptar esta dirección: su administrador encuentra allí la solicitud.';
+  }
+
+  @override
+  String get linkedBusinessAskedCustomers =>
+      'Solicitudes que le hacen como cliente';
+
+  @override
+  String linkedBusinessConfirmed(String business) {
+    return 'El vínculo con $business está confirmado.';
+  }
+
+  @override
+  String get linkedBusinessElsewhere =>
+      'No se ha añadido: el que eligió ya está vinculado.';
+
+  @override
+  String linkedBusinessEnded(String business) {
+    return 'No se ha añadido: $business ha retirado su acuerdo para esta dirección. Pídale un nuevo código de vínculo.';
+  }
+
+  @override
+  String get linkedBusinessLinkedCustomer =>
+      'Su cliente está vinculado con ella.';
+
+  @override
+  String get linkedBusinessLinkedSupplier =>
+      'Su proveedor está vinculado con ella.';
+
+  @override
+  String linkedBusinessMadeCustomer(String business) {
+    return '$business ya es uno de sus clientes.';
+  }
+
+  @override
+  String linkedBusinessMadeSupplier(String business) {
+    return '$business ya es uno de sus proveedores.';
+  }
+
+  @override
+  String get linkedBusinessMatchNote =>
+      'Mismo número fiscal. Nadie lo ha comprobado: compare los dos nombres.';
+
+  @override
+  String linkedBusinessMineCustomer(String name) {
+    return 'Su cliente: $name';
+  }
+
+  @override
+  String linkedBusinessMineSupplier(String name) {
+    return 'Su proveedor: $name';
+  }
+
+  @override
+  String get linkedBusinessNewCustomer => 'Nuevo cliente';
+
+  @override
+  String get linkedBusinessNewSupplier => 'Nuevo proveedor';
+
+  @override
+  String get linkedBusinessNoHit => 'Nada tiene este nombre.';
+
+  @override
+  String get linkedBusinessNoRightCustomer =>
+      'No se ha añadido: no puede gestionar clientes.';
+
+  @override
+  String get linkedBusinessNoRightSupplier =>
+      'No se ha añadido: no puede gestionar proveedores.';
+
+  @override
+  String get linkedBusinessNone => 'No añadirla';
+
+  @override
+  String get linkedBusinessNothing => 'No se ha añadido nada.';
+
+  @override
+  String get linkedBusinessOnlyCustomer =>
+      'No puede gestionar clientes: solo se confirma el vínculo.';
+
+  @override
+  String get linkedBusinessOnlySupplier =>
+      'No puede gestionar proveedores: solo se confirma el vínculo.';
+
+  @override
+  String get linkedBusinessOtherCustomer => 'Otro de sus clientes';
+
+  @override
+  String get linkedBusinessOtherSupplier => 'Otro de sus proveedores';
+
+  @override
+  String get linkedBusinessPick => 'Elija primero uno de la lista.';
+
+  @override
+  String get linkedBusinessRefused =>
+      'No se ha añadido: sus datos no forman una ficha válida, por ejemplo porque falta el nombre.';
+
+  @override
+  String get linkedBusinessSearch => 'Buscar por nombre';
+
+  @override
+  String linkedBusinessSince(String business, String date) {
+    return 'Vinculada con $business desde el $date';
+  }
+
+  @override
+  String get linkedBusinessTaken => 'Ya vinculado';
+
+  @override
+  String get linkedBusinessTaxTaken =>
+      'No se ha añadido: otro de sus proveedores tiene su número fiscal. Elija ese proveedor.';
+
+  @override
+  String linkedBusinessTheirName(String name) {
+    return 'Su propio nombre: $name';
+  }
+
+  @override
+  String get linkedBusinessTitle => 'Empresa vinculada';
+
+  @override
+  String get linkedBusinessUnknown =>
+      'No se ha añadido: no se ha encontrado el que eligió.';
+
+  @override
+  String linkedBusinessWith(String business) {
+    return 'Vinculada con $business';
+  }
+
+  @override
+  String get linkedDetailsChanged =>
+      'Este proveedor se ha modificado entretanto. Compare los datos de nuevo.';
+
+  @override
+  String linkedDetailsCurrency(String currency) {
+    return 'Moneda: $currency';
+  }
+
+  @override
+  String get linkedDetailsDiffer => 'Sus propios datos son diferentes';
+
+  @override
+  String get linkedDetailsName => 'Nombre';
+
+  @override
+  String get linkedDetailsNoVat => 'No cobra IVA';
+
+  @override
+  String get linkedDetailsNotSaved => 'Los datos no se han guardado.';
+
+  @override
+  String linkedDetailsRegion(String region) {
+    return 'La región «$region» se elimina: sus datos no indican ninguna.';
+  }
+
+  @override
+  String linkedDetailsSaved(String fields) {
+    return 'Guardado: $fields';
+  }
+
+  @override
+  String get linkedDetailsTaxTaken =>
+      'Otro de sus proveedores ya tiene este número fiscal.';
+
+  @override
+  String get linkedDetailsTheirs => 'Los de la empresa';
+
+  @override
+  String get linkedDetailsUnread => 'No se han podido leer sus propios datos.';
+
+  @override
+  String get linkedDetailsUse => 'Usar los de la empresa';
+
+  @override
+  String get linkedDetailsVat => 'Cobra IVA';
+
+  @override
+  String get linkedDetailsYours => 'Los suyos';
+
+  @override
   String listCoversSeats(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -35775,7 +35954,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get partyLinkIntroSupplier =>
-      'Un proveedor con su propia empresa en DesKilo: escriba el código de vínculo que esa empresa le dio; su administrador confirma. El vínculo dice quién es el proveedor; no lee nada ni concede nada.';
+      'Un proveedor con su propia empresa en DesKilo: escriba el código de vínculo que esa empresa le dio; su administrador confirma. Después, cada parte ve los datos que la otra imprime en sus facturas, nada más.';
 
   @override
   String get partyLinkIntroTeacher =>
@@ -35785,9 +35964,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String partyLinkShareHours(String business) {
     return 'Compartir las clases impartidas y sus horas con $business';
   }
-
-  @override
-  String get partyLinkTitle => 'Su propia empresa';
 
   @override
   String get partyLinksAskedTitle => 'Profesores y proveedores';

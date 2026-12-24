@@ -11,11 +11,11 @@
   "@eventBillingPartyLinkEnded": {
     "description": "#4168 suffix of a link notice whose request was answered or withdrawn."
   },
-  "businessLinksAskedTitle": "Customer links asked of this business",
+  "businessLinksAskedTitle": "Linked businesses",
   "@businessLinksAskedTitle": {
     "description": "#4168 title of the screen where an admin answers link requests."
   },
-  "businessLinksAskedIntro": "A business that bills you asks to confirm that its customer is this business. Confirming grants it nothing here.",
+  "businessLinksAskedIntro": "A business that bills you asks to confirm that its customer is this business. Confirming shows it the details you print on your invoices, nothing else.",
   "@businessLinksAskedIntro": {
     "description": "#4168 introduction of the link requests screen."
   },
@@ -92,11 +92,7 @@
   "@businessLinkFailed": {
     "description": "The server refused a link for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
-  "billingCustomerLinkAction": "Link to its business",
-  "@billingCustomerLinkAction": {
-    "description": "#4168 tooltip and title: link a billing customer to the business it is."
-  },
-  "billingCustomerLinkIntro": "When the customer is a business that uses this app, ask it for a link code: it confirms or refuses. A link grants nothing to either side.",
+  "billingCustomerLinkIntro": "When the customer is a business that uses this app, ask it for a link code: it confirms or refuses. Each side then sees the details the other prints on its invoices, nothing else.",
   "@billingCustomerLinkIntro": {
     "description": "#4168 explains the link dialog."
   },
@@ -104,15 +100,11 @@
   "@billingCustomerLinkSend": {
     "description": "#4168 sends the link request."
   },
-  "billingCustomerLinkVerified": "Verified business",
-  "@billingCustomerLinkVerified": {
-    "description": "#4168 marks a customer whose business confirmed the link."
-  },
   "billingCustomerLinkNone": "Not linked to a business.",
   "@billingCustomerLinkNone": {
     "description": "#4168 the customer has no live link."
   },
-  "billingCustomerLinkEndAsk": "End the link between {name} and its business? The customer is no longer marked as a verified business. Invoices and account access stay as they are.",
+  "billingCustomerLinkEndAsk": "End the link between {name} and its business? The customer is no longer marked as a linked business. Invoices and account access stay as they are.",
   "@billingCustomerLinkEndAsk": {
     "description": "#4168, #4625 the question asked before the link of a customer to its business is ended; {name} is the customer",
     "placeholders": {
@@ -125,7 +117,7 @@
   "@businessLinkCodesTitle": {
     "description": "#4565 title of the settings tile and the screen part where an admin makes link codes for suppliers."
   },
-  "businessLinkCodesSubtitle": "Make a code for a supplier who bills you: with it, the supplier asks to link its customer record to this business. A code works once, lasts two weeks and can be revoked. You confirm or refuse each request, and a link grants nothing here.",
+  "businessLinkCodesSubtitle": "Make a code for a supplier who bills you: with it, the supplier asks to link its customer record to this business. A code works once, lasts two weeks and can be revoked. You confirm or refuse each request, and a link shows the supplier the details you print on your invoices, nothing else.",
   "@businessLinkCodesSubtitle": {
     "description": "#4565 explains link codes on the settings tile."
   },
@@ -198,16 +190,6 @@
   "@billingCustomerLinkCodeField": {
     "description": "#4565 the field where the seller types the link code a business gave it."
   },
-  "billingCustomerLinkedTo": "Linked to {business}",
-  "@billingCustomerLinkedTo": {
-    "description": "#4640 a customer's link to the business that confirmed it, naming that business.",
-    "placeholders": {
-      "business": {
-        "type": "String",
-        "example": "Nordlicht GmbH"
-      }
-    }
-  },
   "eventTypeSupplierPartyLink": "Supplier linked to a member",
   "@eventTypeSupplierPartyLink": {
     "description": "#3855/#4690 the events feed"
@@ -257,15 +239,11 @@
       }
     }
   },
-  "partyLinkTitle": "Their own business",
-  "@partyLinkTitle": {
-    "description": "Heading of the card on a teacher's or supplier's record that links it to the DesKilo business it is."
-  },
   "partyLinkIntroTeacher": "A teacher who runs their own business on DesKilo: type the link code that business gave you, and its administrator confirms. The link says who the teacher is; it reads nothing and grants nothing.",
   "@partyLinkIntroTeacher": {
     "description": "Explains, on a teacher's record, how to link the teacher to their own DesKilo business with a link code."
   },
-  "partyLinkIntroSupplier": "A supplier that runs its own business on DesKilo: type the link code that business gave you, and its administrator confirms. The link says who the supplier is; it reads nothing and grants nothing.",
+  "partyLinkIntroSupplier": "A supplier that runs its own business on DesKilo: type the link code that business gave you, and its administrator confirms. Each side then sees the details the other prints on its invoices, nothing else.",
   "@partyLinkIntroSupplier": {
     "description": "Explains, on a supplier's record, how to link the supplier to its own DesKilo business with a link code."
   },

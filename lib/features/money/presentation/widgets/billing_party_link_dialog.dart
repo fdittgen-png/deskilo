@@ -16,8 +16,6 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/privacy/recording_privacy.dart';
-import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
@@ -151,14 +149,13 @@ class _BillingPartyLinkDialogState
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final dates = personalFormatOf(context).dates(DateShape.date);
     final links = ref.watch(billingPartyLinksProvider(widget.workspaceId));
     final live = links.value
         ?.where((l) => l.subjectId == widget.customer.subjectId && l.isLive)
         .firstOrNull;
     return TaskChoice(
       key: const ValueKey('billing-link-dialog'),
-      title: l10n.billingCustomerLinkAction,
+      title: l10n.linkedBusinessTitle,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -172,7 +169,7 @@ class _BillingPartyLinkDialogState
                 ),
               ),
               HelpDot(
-                l10n.billingCustomerLinkAction,
+                l10n.linkedBusinessTitle,
                 anchor: MoneyHelpAnchor.moneyBillingLink,
               ),
             ],
@@ -199,22 +196,15 @@ class _BillingPartyLinkDialogState
                     key: ValueKey('billing-link-live-${live.id}'),
                     contentPadding: EdgeInsets.zero,
                     title: Text(
-                      switch (live) {
-                        // #4640 -- a confirmed link names the business (1101)
-                        BillingPartyLink(state: BillingPartyLinkState.confirmed, :final business)
-                            when business.isNotEmpty =>
-                          l10n.billingCustomerLinkedTo(
-                            ref.watch(recordingPrivacyProvider)
-                                ? recordingName(widget.customer.subjectId, business)
-                                : business,
-                          ),
-                        BillingPartyLink(state: BillingPartyLinkState.confirmed) => l10n.billingCustomerLinkVerified,
-                        _ => billingPartyLinkStateText(l10n, live.state),
-                      },
+                      liveLinkText(
+                        l10n,
+                        personalFormatOf(context).dates(DateShape.date).format,
+                        state: live.state,
+                        business: filmedName(ref, widget.customer.subjectId, live.business),
+                        requestedAt: live.requestedAt,
+                        decidedAt: live.decidedAt,
+                      ),
                       key: const ValueKey('billing-link-live-title'),
-                    ),
-                    subtitle: Text(
-                      l10n.businessLinkAskedOn(dates.format(live.requestedAt)),
                     ),
                     trailing: TextButton(
                       key: const ValueKey('billing-link-end'),

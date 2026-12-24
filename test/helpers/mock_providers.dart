@@ -318,6 +318,9 @@ List<Override> standardTestOverrides({
   SupplierContactRepository? supplierContacts,
   // the persons known at the customers; none unless a test gives some
   CustomerContactRepository? customerContacts,
+
+  /// The links of the teachers and suppliers; none unless a test brings its own.
+  FakePartyLinkRepository? partyLinks,
   // #3630 -- the rooms and practitioners; none unless a test gives some
   SessionResourceRepository? sessionResources,
   // the sessions waiting for their engagement; none unless a test gives some
@@ -856,7 +859,9 @@ List<Override> standardTestOverrides({
     ...overviewTodayFromFeatures, // #4935
     ...attentionFromFeatures, // what needs you, from the features that own the work
     // #4690 step 3 -- the teachers' and suppliers' business links, none asked
-    partyLinkRepositoryProvider.overrideWithValue(FakePartyLinkRepository(businesses: const {}, useCode: (_, _) => null)),
+    partyLinkRepositoryProvider.overrideWithValue(
+      partyLinks ?? FakePartyLinkRepository(businesses: const {}, useCode: (_, _) => null),
+    ),
   ];
 }
 

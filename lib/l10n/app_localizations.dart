@@ -11218,12 +11218,6 @@ abstract class AppLocalizations {
   /// **'Company registration number'**
   String get billingCustomerLegalId;
 
-  /// #4168 tooltip and title: link a billing customer to the business it is.
-  ///
-  /// In en, this message translates to:
-  /// **'Link to its business'**
-  String get billingCustomerLinkAction;
-
   /// #4565 the field where the seller types the link code a business gave it.
   ///
   /// In en, this message translates to:
@@ -11239,13 +11233,13 @@ abstract class AppLocalizations {
   /// #4168, #4625 the question asked before the link of a customer to its business is ended; {name} is the customer
   ///
   /// In en, this message translates to:
-  /// **'End the link between {name} and its business? The customer is no longer marked as a verified business. Invoices and account access stay as they are.'**
+  /// **'End the link between {name} and its business? The customer is no longer marked as a linked business. Invoices and account access stay as they are.'**
   String billingCustomerLinkEndAsk(String name);
 
   /// #4168 explains the link dialog.
   ///
   /// In en, this message translates to:
-  /// **'When the customer is a business that uses this app, ask it for a link code: it confirms or refuses. A link grants nothing to either side.'**
+  /// **'When the customer is a business that uses this app, ask it for a link code: it confirms or refuses. Each side then sees the details the other prints on its invoices, nothing else.'**
   String get billingCustomerLinkIntro;
 
   /// #4168 the customer has no live link.
@@ -11253,12 +11247,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not linked to a business.'**
   String get billingCustomerLinkNone;
-
-  /// the billing customers table and record (#4625): the title of the column and of the group saying whether the customer is linked to the business it is
-  ///
-  /// In en, this message translates to:
-  /// **'Business link'**
-  String get billingCustomerLinkSection;
 
   /// #4168 sends the link request.
   ///
@@ -11271,18 +11259,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This code opens no request: it may be mistyped, used, expired or revoked, or your own business\'s. Ask the business for a new code. Nothing was saved.'**
   String get billingCustomerLinkTarget;
-
-  /// #4168 marks a customer whose business confirmed the link.
-  ///
-  /// In en, this message translates to:
-  /// **'Verified business'**
-  String get billingCustomerLinkVerified;
-
-  /// #4640 a customer's link to the business that confirmed it, naming that business.
-  ///
-  /// In en, this message translates to:
-  /// **'Linked to {business}'**
-  String billingCustomerLinkedTo(String business);
 
   /// the billing customer record (#4625): the button of the Business link and Account access groups; it opens the task where the link or the access is asked for, read and ended
   ///
@@ -14119,7 +14095,7 @@ abstract class AppLocalizations {
   /// #4565 explains link codes on the settings tile.
   ///
   /// In en, this message translates to:
-  /// **'Make a code for a supplier who bills you: with it, the supplier asks to link its customer record to this business. A code works once, lasts two weeks and can be revoked. You confirm or refuse each request, and a link grants nothing here.'**
+  /// **'Make a code for a supplier who bills you: with it, the supplier asks to link its customer record to this business. A code works once, lasts two weeks and can be revoked. You confirm or refuse each request, and a link shows the supplier the details you print on your invoices, nothing else.'**
   String get businessLinkCodesSubtitle;
 
   /// #4565 title of the settings tile and the screen part where an admin makes link codes for suppliers.
@@ -14203,13 +14179,13 @@ abstract class AppLocalizations {
   /// #4168 introduction of the link requests screen.
   ///
   /// In en, this message translates to:
-  /// **'A business that bills you asks to confirm that its customer is this business. Confirming grants it nothing here.'**
+  /// **'A business that bills you asks to confirm that its customer is this business. Confirming shows it the details you print on your invoices, nothing else.'**
   String get businessLinksAskedIntro;
 
   /// #4168 title of the screen where an admin answers link requests.
   ///
   /// In en, this message translates to:
-  /// **'Customer links asked of this business'**
+  /// **'Linked businesses'**
   String get businessLinksAskedTitle;
 
   /// #3673 the business's one e-mail sender
@@ -45404,6 +45380,306 @@ abstract class AppLocalizations {
   /// **'Unlink'**
   String get linkedAccountsUnlink;
 
+  /// Button after a record was not made: tries with the choice shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm again'**
+  String get linkedBusinessAgain;
+
+  /// The question when a business that buys from this one asks for a link.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} wants to add you as its supplier. It buys from you: add it to your customers?'**
+  String linkedBusinessAskCustomer(String business);
+
+  /// The question when a business that sells to this one asks for a link.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} wants to add you as its customer. You buy from it: add it to your suppliers?'**
+  String linkedBusinessAskSupplier(String business);
+
+  /// The opposite link waits for an admin of the other business.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} still has to agree to this direction: its admin finds the request there.'**
+  String linkedBusinessAskedBack(String business);
+
+  /// Heading of the link requests of businesses that hold this one as their customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked of you as a customer'**
+  String get linkedBusinessAskedCustomers;
+
+  /// First sentence after every confirmation; what became of the record follows it.
+  ///
+  /// In en, this message translates to:
+  /// **'The link with {business} is confirmed.'**
+  String linkedBusinessConfirmed(String business);
+
+  /// Not made: the record has a link; never says to whom.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not added: the one you chose is already linked.'**
+  String get linkedBusinessElsewhere;
+
+  /// Not made: the other business refused or ended such a link.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not added: {business} has taken back its agreement to this direction. Ask it for a new link code.'**
+  String linkedBusinessEnded(String business);
+
+  /// A customer that existed is linked with the other business.
+  ///
+  /// In en, this message translates to:
+  /// **'Your customer is linked with it.'**
+  String get linkedBusinessLinkedCustomer;
+
+  /// A supplier that existed is linked with the other business.
+  ///
+  /// In en, this message translates to:
+  /// **'Your supplier is linked with it.'**
+  String get linkedBusinessLinkedSupplier;
+
+  /// A new customer was made and linked.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} is now one of your customers.'**
+  String linkedBusinessMadeCustomer(String business);
+
+  /// A new supplier was made and linked.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} is now one of your suppliers.'**
+  String linkedBusinessMadeSupplier(String business);
+
+  /// Why a record is suggested, and what the person should look at.
+  ///
+  /// In en, this message translates to:
+  /// **'Same tax number. Nobody has checked it: compare the two names.'**
+  String get linkedBusinessMatchNote;
+
+  /// The choice of a customer that has the same tax number.
+  ///
+  /// In en, this message translates to:
+  /// **'Your customer: {name}'**
+  String linkedBusinessMineCustomer(String name);
+
+  /// The choice of a supplier that has the same tax number.
+  ///
+  /// In en, this message translates to:
+  /// **'Your supplier: {name}'**
+  String linkedBusinessMineSupplier(String name);
+
+  /// Choice: make a customer from the other business's details.
+  ///
+  /// In en, this message translates to:
+  /// **'New customer'**
+  String get linkedBusinessNewCustomer;
+
+  /// Choice: make a supplier from the other business's details.
+  ///
+  /// In en, this message translates to:
+  /// **'New supplier'**
+  String get linkedBusinessNewSupplier;
+
+  /// The search by name found no supplier or customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has this name.'**
+  String get linkedBusinessNoHit;
+
+  /// Not made: the right to manage customers is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not added: you may not manage customers.'**
+  String get linkedBusinessNoRightCustomer;
+
+  /// Not made: the right to manage suppliers is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not added: you may not manage suppliers.'**
+  String get linkedBusinessNoRightSupplier;
+
+  /// Choice: confirm the link alone.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not add it'**
+  String get linkedBusinessNone;
+
+  /// After a confirmation that asked for no record.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was added.'**
+  String get linkedBusinessNothing;
+
+  /// In place of the choice, for a person without the right to manage customers.
+  ///
+  /// In en, this message translates to:
+  /// **'You may not manage customers: only the link is confirmed.'**
+  String get linkedBusinessOnlyCustomer;
+
+  /// In place of the choice, for a person without the right to manage suppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'You may not manage suppliers: only the link is confirmed.'**
+  String get linkedBusinessOnlySupplier;
+
+  /// Choice: link a customer found by name.
+  ///
+  /// In en, this message translates to:
+  /// **'Another of your customers'**
+  String get linkedBusinessOtherCustomer;
+
+  /// Choice: link a supplier found by name.
+  ///
+  /// In en, this message translates to:
+  /// **'Another of your suppliers'**
+  String get linkedBusinessOtherSupplier;
+
+  /// Shown when another record is wanted and none was chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one from the list first.'**
+  String get linkedBusinessPick;
+
+  /// Not made: the record's own rules refused it.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not added: its details do not make a valid record, for instance because the name is missing.'**
+  String get linkedBusinessRefused;
+
+  /// Field that finds a supplier or customer by its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get linkedBusinessSearch;
+
+  /// A confirmed link: the other business and the day it was confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked with {business} since {date}'**
+  String linkedBusinessSince(String business, String date);
+
+  /// A supplier or customer that has a link and cannot take a second one; never says to whom.
+  ///
+  /// In en, this message translates to:
+  /// **'Already linked'**
+  String get linkedBusinessTaken;
+
+  /// Not made: the tax number is another supplier's.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not added: another of your suppliers has its tax number. Choose that supplier.'**
+  String get linkedBusinessTaxTaken;
+
+  /// The name the other business states, under the name this business has for it.
+  ///
+  /// In en, this message translates to:
+  /// **'They call themselves: {name}'**
+  String linkedBusinessTheirName(String name);
+
+  /// The one name of the link between a customer, supplier or teacher and the DesKilo business it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked business'**
+  String get linkedBusinessTitle;
+
+  /// Not made: the record is none of this business.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not added: the one you chose was not found.'**
+  String get linkedBusinessUnknown;
+
+  /// A confirmed link whose day is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked with {business}'**
+  String linkedBusinessWith(String business);
+
+  /// Use theirs was refused: somebody changed the supplier since it was read.
+  ///
+  /// In en, this message translates to:
+  /// **'This supplier was changed in the meantime. Compare the details again.'**
+  String get linkedDetailsChanged;
+
+  /// The currency of the other business, for reading only.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency: {currency}'**
+  String linkedDetailsCurrency(String currency);
+
+  /// Heading over the lines where the record and the other business differ.
+  ///
+  /// In en, this message translates to:
+  /// **'Their own details are different'**
+  String get linkedDetailsDiffer;
+
+  /// The name of the business in the comparison.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get linkedDetailsName;
+
+  /// The other business charges no VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not charge VAT'**
+  String get linkedDetailsNoVat;
+
+  /// Use theirs failed for a reason the app does not know; the sentence that the cause is not known follows.
+  ///
+  /// In en, this message translates to:
+  /// **'The details were not saved.'**
+  String get linkedDetailsNotSaved;
+
+  /// Said before Use theirs when the address moves and the record has a region.
+  ///
+  /// In en, this message translates to:
+  /// **'The region “{region}” is removed: their details name none.'**
+  String linkedDetailsRegion(String region);
+
+  /// After Use theirs: the names of the fields that were saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved: {fields}'**
+  String linkedDetailsSaved(String fields);
+
+  /// Use theirs was refused: the tax number is another supplier's.
+  ///
+  /// In en, this message translates to:
+  /// **'Another of your suppliers already has this tax number.'**
+  String get linkedDetailsTaxTaken;
+
+  /// Column: what the other business states about itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Theirs'**
+  String get linkedDetailsTheirs;
+
+  /// The server refused the read of the other business's details.
+  ///
+  /// In en, this message translates to:
+  /// **'Their own details could not be read.'**
+  String get linkedDetailsUnread;
+
+  /// Button that saves the other business's details in the record.
+  ///
+  /// In en, this message translates to:
+  /// **'Use theirs'**
+  String get linkedDetailsUse;
+
+  /// The other business charges VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'Charges VAT'**
+  String get linkedDetailsVat;
+
+  /// Column: what this business has on the record.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours'**
+  String get linkedDetailsYours;
+
   /// #1825 — what a whole-space reservation includes: its seats
   ///
   /// In en, this message translates to:
@@ -55282,7 +55558,7 @@ abstract class AppLocalizations {
   /// Explains, on a supplier's record, how to link the supplier to its own DesKilo business with a link code.
   ///
   /// In en, this message translates to:
-  /// **'A supplier that runs its own business on DesKilo: type the link code that business gave you, and its administrator confirms. The link says who the supplier is; it reads nothing and grants nothing.'**
+  /// **'A supplier that runs its own business on DesKilo: type the link code that business gave you, and its administrator confirms. Each side then sees the details the other prints on its invoices, nothing else.'**
   String get partyLinkIntroSupplier;
 
   /// Explains, on a teacher's record, how to link the teacher to their own DesKilo business with a link code.
@@ -55296,12 +55572,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share the classes held and their hours with {business}'**
   String partyLinkShareHours(String business);
-
-  /// Heading of the card on a teacher's or supplier's record that links it to the DesKilo business it is.
-  ///
-  /// In en, this message translates to:
-  /// **'Their own business'**
-  String get partyLinkTitle;
 
   /// Heading of the list of teacher and supplier links other businesses asked of this one.
   ///
