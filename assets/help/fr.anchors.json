@@ -369,6 +369,7 @@
   "user.money.vat.ch-return": "Le décompte suisse : chiffres 205 et 383",
   "user.money.vat.change-by-law": "Changer un taux par la loi",
   "user.money.vat.declaration": "Préparer la déclaration de TVA",
+  "user.money.vat.left-out": "Les factures absentes de la déclaration de TVA",
   "user.money.einvoice.overview": "La plateforme de facturation électronique",
   "user.money.einvoice.endpoint": "URL de dépôt",
   "user.money.einvoice.token": "Jeton ou identifiant",

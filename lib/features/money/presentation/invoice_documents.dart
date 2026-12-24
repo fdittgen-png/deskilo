@@ -8,6 +8,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:deskilo_document_model/layout_units.dart' show LayoutException;
 import 'package:deskilo_document_model/paper.dart';
 import 'package:deskilo_document_pdf/named_drawing.dart' show NamedDrawing;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -41,6 +42,7 @@ import '../domain/seller_address.dart';
 import '../providers/money_providers.dart';
 import '../providers/money_workspace_seam.dart';
 import '../providers/usage_providers.dart';
+import 'design_fallbacks.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference, workspaceTaxReference;
 import 'invoice_document_locale.dart';
 import 'invoice_factur_x_xml.dart';
@@ -189,7 +191,7 @@ void refreshLetterDocSources(WidgetRef ref, String docId) {
 
 /// Renders letter document [docId] through the workspace's template
 /// bands (or the shipped default — a broken template never blocks, the
-/// #470 contract).
+/// #470 contract; own bands that do not render are reported to the person).
 InvoiceReport renderLetterDoc(
   BuildContext context,
   WidgetRef ref, {
@@ -202,10 +204,16 @@ InvoiceReport renderLetterDoc(
       ? context.l10n
       : l10nForLanguage(language);
   final template = invoicePdfTemplateFor(ref).forLocale(language);
-  final bands = template.docBands(docId) ?? defaultBandsForDoc(docId, l10n);
+  final own = template.docBands(docId);
   // #880 — the owner's texts ride beside the data for every document.
   final texted = withOwnerTexts(data, template.texts);
-  return (renderReportBands(bands: bands, data: texted) ?? renderReportBands(
+  final printed = own == null ? null : renderReportBands(bands: own, data: texted);
+  // Bands behind a layout are only its substitute: which design the paper then
+  // lost is known where the layout is printed, and is reported there.
+  if (own != null && printed == null && letterLayoutXml(ref, docId: docId, language: language, l10n: l10n) == null) {
+    designFallbacks.add();
+  }
+  return (printed ?? renderReportBands(
       bands: defaultBandsForDoc(docId, l10n), data: texted)!).numberedFor(docId);
 }
 
@@ -235,6 +243,9 @@ Future<({List<int> bytes, String fileName})> buildInvoicePdfFile(
   return pdfPageCount(coded.bytes) > pdfPageCount(plain.bytes) ? plain : coded;
 });
 
+/// The invoice's file, with the payment [code] when it is given one. Its own
+/// design never holds it back: one that is refused is reported to the person,
+/// and the built-in sheet stands behind it.
 Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   BuildContext context,
   Invoice invoice,
@@ -248,7 +259,6 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
       locale: workspace?.defaultLocale ?? '', reference: options.reference);
   final language = locale.language;
   final l10n = l10nForLanguage(language);
-  final localeName = language;
   final proforma = options.proforma;
   final template = options.template.forLocale(language);
   final formatLocale = locale.formatLocale;
@@ -284,20 +294,22 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     settledIn: options.settledIn,
     development: workspace?.isDevelopment ?? false,
     l10n: l10n,
-    localeName: localeName,
+    localeName: language,
   );
   final stem = _invoiceFileStem(invoice, proforma: proforma, periodLabel: periodLabel, l10n: l10n);
+  // Not the file's name: it holds the customer's, which has no place in a trace.
+  final what = invoice.number.isEmpty ? 'a proforma of $periodLabel' : invoice.number;
   final layoutXml = invoiceLayoutXmlOf(invoice, options, template, features, l10n);
   // #3852 — the paper frozen at issue; an invoice issued before it, A4.
   final paper = Paper.fromWire(invoice.paper) ?? Paper.a4;
-  final dateFormat = DateFormat.yMMMd(localeName);
+  final dateFormat = DateFormat.yMMMd(language);
   final annexes = invoiceAnnexesOf(
     context,
     invoice,
     options.annexInvoices,
     dateFormat,
     l10n: l10n,
-    localeName: localeName,
+    localeName: language,
   );
   // #2360 — a Swiss seller's invoice ends on the QR-bill its customer pays with.
   final qrPage = await swissQrPageFor(
@@ -349,16 +361,11 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     final bytes = await tryLayoutPdf(
       layoutXml: layoutXml,
       data: withOwnerTexts(reportData, template.texts),
-      what: invoice.number.isEmpty ? stem : invoice.number,
+      what: what,
       print: LayoutPrint(
         documentTitle: strings.titleLine(invoice.number),
         pageLabel: strings.page,
-        watermark: invoiceWatermark(
-          strings,
-          proforma: proforma,
-          voided: invoice.isVoided,
-          copy: options.copy,
-        ),
+        watermark: invoiceWatermark(strings, proforma: proforma, voided: invoice.isVoided, copy: options.copy),
         signatureLabel: strings.signature,
         signature: proforma ? '' : invoice.signature,
         lastPage: qrPage,
@@ -373,10 +380,30 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
       image: options.reportImage,
     );
     if (bytes != null) return (bytes: bytes, fileName: '$stem.pdf');
+    if (template.ownsLayout(layoutXml)) designFallbacks.add();
   }
   final report = renderReportBands(bands: bands, data: withOwnerTexts(reportData, template.texts));
-  final bytes = await buildInvoicePdf(printedWith(report, await reportImagesOf(report, options.reportImage)));
-  return (bytes: bytes, fileName: '$stem.pdf');
+  if (report == null && bands.hasBands) designFallbacks.add();
+  final request = printedWith(report, await reportImagesOf(report, options.reportImage));
+  return (bytes: await _bandedInvoicePdf(request, what: what, builtIn: () => printedWith(null)), fileName: '$stem.pdf');
+}
+
+/// The PDF of [banded]. Own bands that the page has no room for are traced
+/// under what the document is called in a trace ([what]) and reported, and the invoice comes out on
+/// the [builtIn] sheet, which breaks where it has to.
+Future<List<int>> _bandedInvoicePdf(
+  InvoicePdfRequest banded, {
+  required String what,
+  required InvoicePdfRequest Function() builtIn,
+}) async {
+  try {
+    return await buildInvoicePdf(banded);
+  } on LayoutException catch (e, st) {
+    if (banded.report == null) rethrow;
+    traceRefusedDesign('report bands for $what', e, st, instead: 'printing the built-in sheet');
+    designFallbacks.add();
+    return buildInvoicePdf(builtIn());
+  }
 }
 
 /// The name of an invoice's file, without its ending. A proforma is named after what it covers — it has no number to be

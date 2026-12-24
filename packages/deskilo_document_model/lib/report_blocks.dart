@@ -191,7 +191,8 @@ class RenderedReport {
       );
 }
 
-/// Every image name a rendered report references (#488) — what the
+/// Every image name a rendered report references (#488), the strip of
+/// the pages after the first included — what the
 /// PDF builders must resolve to bytes before rendering.
 Set<String> reportImageRefs(RenderedReport report) {
   final refs = <String>{};
@@ -205,6 +206,7 @@ Set<String> reportImageRefs(RenderedReport report) {
   walk(report.header);
   walk(report.body);
   walk(report.footer);
+  walk(report.continuation);
   return refs;
 }
 

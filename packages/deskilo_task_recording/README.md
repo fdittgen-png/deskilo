@@ -9,6 +9,9 @@ nothing here knows an application.
 - Immutable step, segment and completeness models, the bounded codec and
   decoder, the minimization mechanism (`task_recording*.dart`,
   `safe_payload.dart`, `step_values.dart`, `recording_edit.dart`).
+- The recorder's lifecycle, `RecorderController` (`recorder_controller.dart`):
+  start, pause, resume, stop, discard, the limits, and one ordered queue of
+  writes. It observes and never governs.
 - The writer and sink contracts (`recording_sink.dart`).
 - The versioned catalogue types (`action_catalogue.dart`).
 - The guide model and its state machine (`task_guide.dart`, `guide_run.dart`).
@@ -20,6 +23,7 @@ nothing here knows an application.
   (`page_catalogue.dart`).
 - The question whether a guide's command may be done now, `ReplayAuthorizer`
   (`replay.dart`).
+- The log a fault of the recorder is noted in, `TaskLog` (`task_log.dart`).
 
 Not in the package: every surface, action, outcome, page and payload name, and
 every user-facing string.
@@ -58,13 +62,17 @@ A host that binds this package must:
    package never runs a command, and an unknown outcome is never taken for a
    success.
 5. Implement `PageCatalogue` from the list of its own pages, and hand it with
-   the registry to the codec, the compiler and the edits. A page it does not
+   the registry to the recorder, the codec, the compiler and the edits. A page it does not
    hold is never written into a guide. A refused file is told to the host
    (`onRefused`), which decides where to note it.
+6. Make the `RecorderScope` of an account itself, as a digest and never an id,
+   and tell the recorder when it changes (`scopeChanged`). Hand in a `TaskLog`
+   to see what went wrong; without one the recorder keeps silent.
 
 The neutral host in `example/inspection_checklist.dart` does 1, and its test
-2 with a writer in memory. That test, `test/guide_run_test.dart` (4) and
-`test/guide_logic_test.dart` (5) are the executable form of this list; for 3
+2 with a writer in memory. That test, `test/guide_run_test.dart` (4),
+`test/guide_logic_test.dart` (5) and `test/recorder_controller_test.dart` (2,
+5 and 6) are the executable form of this list; for 3
 it is the app's `guide_replay_revalidation_test.dart`.
 
 ## Dependencies and licence

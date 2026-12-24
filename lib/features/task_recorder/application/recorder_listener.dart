@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import '../../../core/observe/task_observer.dart';
-import 'recorder_controller.dart';
+import 'app_recorder.dart';
 
 /// Writes what the features report into the live recording. What a person
 /// does with a single control is not among it: the capture notes that itself,

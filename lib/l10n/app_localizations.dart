@@ -61325,11 +61325,71 @@ abstract class AppLocalizations {
   /// **'Unpaid'**
   String get purchaseSettlementUnpaid;
 
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxAlreadySent
+  ///
+  /// In en, this message translates to:
+  /// **'This was already sent with other figures. Close the page and open it again to see what was saved.'**
+  String get purchaseTaxAlreadySent;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxDate
+  ///
+  /// In en, this message translates to:
+  /// **'Date on the document'**
+  String get purchaseTaxDate;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxDateNeeded
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the date on the document, not after today.'**
+  String get purchaseTaxDateNeeded;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxFieldRefused
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT was not saved. Check the date, and the rate, the VAT and the share of each line.'**
+  String get purchaseTaxFieldRefused;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxGrossStays
+  ///
+  /// In en, this message translates to:
+  /// **'The amount of the document does not change. Only its VAT is stated.'**
+  String get purchaseTaxGrossStays;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxMissing
+  ///
+  /// In en, this message translates to:
+  /// **'VAT to deduct not stated. Somebody who approves expenses can state it.'**
+  String get purchaseTaxMissing;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxMissingOpen
+  ///
+  /// In en, this message translates to:
+  /// **'VAT to deduct not stated. It can be stated once the document is approved.'**
+  String get purchaseTaxMissingOpen;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxNoRight
+  ///
+  /// In en, this message translates to:
+  /// **'You may not state the VAT of this document. Somebody who approves expenses can.'**
+  String get purchaseTaxNoRight;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxNotApproved
+  ///
+  /// In en, this message translates to:
+  /// **'The document is no longer approved. Its VAT was not saved.'**
+  String get purchaseTaxNotApproved;
+
   /// #2577 the three status chips of a purchase document
   ///
   /// In en, this message translates to:
   /// **'Tax not qualified'**
   String get purchaseTaxNotQualified;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: purchaseTaxState
+  ///
+  /// In en, this message translates to:
+  /// **'State the VAT to deduct'**
+  String get purchaseTaxState;
 
   /// #2577 the three status chips of a purchase document
   ///
@@ -65483,11 +65543,23 @@ abstract class AppLocalizations {
   /// **'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.'**
   String get refusalSupplierContact;
 
+  /// Refusal DKB02, nothing_left: money in is matched to a supplier credit that has nothing left.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left of this credit note: a bill or another movement used it meanwhile. Nothing was changed.'**
+  String get refusalSupplierCreditUsedUp;
+
   /// #4968 purchase controls
   ///
   /// In en, this message translates to:
   /// **'This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.'**
   String get refusalSupplierReferenceTaken;
+
+  /// Refusal DKB08 of a supplier refund: the value day of the movement lies inside a closed period of the books.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.'**
+  String get refusalSupplierRefundClosedPeriod;
 
   /// #4932 till commissioning
   ///
@@ -66460,6 +66532,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Member badges'**
   String get reportBadgesTitle;
+
+  /// The same notice to someone who may not design: a fact about the business, without a button.
+  ///
+  /// In en, this message translates to:
+  /// **'The business\'s own design could not be printed; another one was used.'**
+  String get reportBusinessDesignNotPrinted;
 
   /// #671 - report document text (reportCoaAccounts)
   ///
@@ -68014,6 +68092,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A table row, one cell per |'**
   String get reportMarkupTable;
+
+  /// Button of the notice reportOwnDesignNotPrinted: opens the page where reports are designed (reportEditorTitle).
+  ///
+  /// In en, this message translates to:
+  /// **'Open the report editor'**
+  String get reportOpenEditor;
+
+  /// Notice after a document was made, to someone who may design: the business's own report design was refused and another design printed in its place.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own design could not be printed; another one was used.'**
+  String get reportOwnDesignNotPrinted;
 
   /// #955/#956 audit follow-ups: reportPaymentsPeriodTotal
   ///
@@ -99061,6 +99151,12 @@ abstract class AppLocalizations {
   /// **'VAT falls due'**
   String get vatExigibilityTitle;
 
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatFileAnyway
+  ///
+  /// In en, this message translates to:
+  /// **'File all the same'**
+  String get vatFileAnyway;
+
   /// #4533 VAT filing profiles: vatFilingFactsNotRecorded
   ///
   /// In en, this message translates to:
@@ -99216,6 +99312,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A rate still used by an invoice or a service is kept, deactivated.'**
   String get vatKeptRate;
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutCount
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} bill is not in this return: VAT {tax}} other{{count} bills are not in this return: VAT {tax}}}'**
+  String vatLeftOutCount(int count, String tax);
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutReason
+  ///
+  /// In en, this message translates to:
+  /// **'{reason, select, input_vat_off{Deducting VAT is switched off for this business.} no_rate{No VAT rate is stated.} no_share{The deductible share is not stated.} tax_not_rate{The VAT does not match its rate.} no_exchange_rate{The exchange rate is missing.} no_date{The document has no date.} other{The VAT is not stated.}}'**
+  String vatLeftOutReason(String reason);
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutUndated
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} bill is counted without a date, on the day it was approved} other{{count} bills are counted without a date, on the day they were approved}}'**
+  String vatLeftOutUndated(int count);
+
+  /// Stating the VAT of a supplier's bill afterwards, or what the VAT return leaves out: vatLeftOutUnread
+  ///
+  /// In en, this message translates to:
+  /// **'Whether bills are missing from this return could not be read.'**
+  String get vatLeftOutUnread;
 
   /// Validation: exactly one default is required
   ///

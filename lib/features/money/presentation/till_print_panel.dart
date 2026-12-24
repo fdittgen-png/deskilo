@@ -29,6 +29,7 @@ import '../domain/till_print_job.dart';
 import '../domain/till_printer_settings.dart';
 import '../providers/till_printer_providers.dart';
 import '../providers/till_providers.dart';
+import 'invoice_documents.dart' show developmentMark;
 import 'till_printer_dialog.dart';
 import 'till_receipt.dart';
 import 'till_web_print.dart';
@@ -114,7 +115,9 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
     }
   }
 
+  /// Prints the receipt, or a counted copy once it was printed; the sale stands whatever becomes of the paper.
   Future<void> _print() async {
+    final mark = developmentMark(context, ref);
     final settings = await ref.read(tillPrinterSettingsProvider.future);
     if (!mounted) return;
     final web = ref.read(pdfPrintAvailableProvider);
@@ -150,7 +153,7 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
           ? offlineReceiptOf(l10n: l10n, fmt: format, till: (business: business.name, currency: widget.sold.totals.currency), sale: offline, copy: copy)
           : await _frozenReceipt(business, copy);
       if (web) {
-        await printTillDocument(ref, kindId: 'till_receipt', receipt: receipt, settings: settings);
+        await printTillDocument(ref, kindId: 'till_receipt', receipt: receipt, settings: settings, watermark: mark);
       } else {
         await ref.read(receiptSenderProvider(settings)).send(tillPrintJob(receipt: receipt, settings: settings, kickDrawer: widget.cash && !_drawerKicked && printerOpensDrawer(widget.drawer, settings)));
       }

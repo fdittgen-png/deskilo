@@ -37,7 +37,7 @@ import 'seed/demo_trade_city_seed.dart';
     house: DemoHouseData.list(home: home),
     freelancer: DemoFreelancerData.list(home: home),
     shop: DemoShopData.list(home: home),
-    studio: DemoStudioData.list(home: home),
+    studio: DemoStudioData.list(home: home, now: today),
     pilates: DemoPilatesData.list(home: home),
   );
   final twin = DemoTwinData.list(home: home, productionPlan: floorPlan, productionRoles: roles);

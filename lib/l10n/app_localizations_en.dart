@@ -39420,7 +39420,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseSettlementUnpaid => 'Unpaid';
 
   @override
+  String get purchaseTaxAlreadySent =>
+      'This was already sent with other figures. Close the page and open it again to see what was saved.';
+
+  @override
+  String get purchaseTaxDate => 'Date on the document';
+
+  @override
+  String get purchaseTaxDateNeeded =>
+      'Enter the date on the document, not after today.';
+
+  @override
+  String get purchaseTaxFieldRefused =>
+      'The VAT was not saved. Check the date, and the rate, the VAT and the share of each line.';
+
+  @override
+  String get purchaseTaxGrossStays =>
+      'The amount of the document does not change. Only its VAT is stated.';
+
+  @override
+  String get purchaseTaxMissing =>
+      'VAT to deduct not stated. Somebody who approves expenses can state it.';
+
+  @override
+  String get purchaseTaxMissingOpen =>
+      'VAT to deduct not stated. It can be stated once the document is approved.';
+
+  @override
+  String get purchaseTaxNoRight =>
+      'You may not state the VAT of this document. Somebody who approves expenses can.';
+
+  @override
+  String get purchaseTaxNotApproved =>
+      'The document is no longer approved. Its VAT was not saved.';
+
+  @override
   String get purchaseTaxNotQualified => 'Tax not qualified';
+
+  @override
+  String get purchaseTaxState => 'State the VAT to deduct';
 
   @override
   String get purchaseUnverified => 'Unverified (filed before purchases)';
@@ -42147,8 +42185,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.';
 
   @override
+  String get refusalSupplierCreditUsedUp =>
+      'Nothing is left of this credit note: a bill or another movement used it meanwhile. Nothing was changed.';
+
+  @override
   String get refusalSupplierReferenceTaken =>
       'This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.';
+
+  @override
+  String get refusalSupplierRefundClosedPeriod =>
+      'This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.';
 
   @override
   String get refusalTillEnforceByCommand =>
@@ -42817,6 +42863,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportBadgesTitle => 'Member badges';
+
+  @override
+  String get reportBusinessDesignNotPrinted =>
+      'The business\'s own design could not be printed; another one was used.';
 
   @override
   String get reportCoaAccounts => 'Suggested accounts';
@@ -43707,6 +43757,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportMarkupTable => 'A table row, one cell per |';
+
+  @override
+  String get reportOpenEditor => 'Open the report editor';
+
+  @override
+  String get reportOwnDesignNotPrinted =>
+      'Your own design could not be printed; another one was used.';
 
   @override
   String get reportPaymentsPeriodTotal => 'Payments this period';
@@ -63638,6 +63695,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatExigibilityTitle => 'VAT falls due';
 
   @override
+  String get vatFileAnyway => 'File all the same';
+
+  @override
   String get vatFilingFactsNotRecorded =>
       'This return was filed before its facts were recorded: confirm them for this file.';
 
@@ -63725,6 +63785,47 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get vatKeptRate =>
       'A rate still used by an invoice or a service is kept, deactivated.';
+
+  @override
+  String vatLeftOutCount(int count, String tax) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bills are not in this return: VAT $tax',
+      one: '$count bill is not in this return: VAT $tax',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vatLeftOutReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'input_vat_off': 'Deducting VAT is switched off for this business.',
+      'no_rate': 'No VAT rate is stated.',
+      'no_share': 'The deductible share is not stated.',
+      'tax_not_rate': 'The VAT does not match its rate.',
+      'no_exchange_rate': 'The exchange rate is missing.',
+      'no_date': 'The document has no date.',
+      'other': 'The VAT is not stated.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String vatLeftOutUndated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count bills are counted without a date, on the day they were approved',
+      one: '$count bill is counted without a date, on the day it was approved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get vatLeftOutUnread =>
+      'Whether bills are missing from this return could not be read.';
 
   @override
   String get vatNeedsDefault => 'Mark exactly one rate as the default.';

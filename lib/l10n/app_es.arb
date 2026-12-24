@@ -21497,7 +21497,17 @@
   "purchaseSettlementPartly": "Saldado en parte",
   "purchaseSettlementSettled": "Saldado",
   "purchaseSettlementUnpaid": "Sin pagar",
+  "purchaseTaxAlreadySent": "Esto ya se envió con otros importes. Cierre la página y vuelva a abrirla para ver lo que se guardó.",
+  "purchaseTaxDate": "Fecha del documento",
+  "purchaseTaxDateNeeded": "Introduzca la fecha del documento, no posterior a hoy.",
+  "purchaseTaxFieldRefused": "El IVA no se ha guardado. Compruebe la fecha, y el tipo, el IVA y la parte de cada línea.",
+  "purchaseTaxGrossStays": "El importe del documento no cambia. Solo se indica su IVA.",
+  "purchaseTaxMissing": "IVA deducible sin indicar. Puede indicarlo quien aprueba los gastos.",
+  "purchaseTaxMissingOpen": "IVA deducible sin indicar. Se podrá indicar cuando el documento esté aprobado.",
+  "purchaseTaxNoRight": "Usted no puede indicar el IVA de este documento. Puede hacerlo quien aprueba los gastos.",
+  "purchaseTaxNotApproved": "El documento ya no está aprobado. Su IVA no se ha guardado.",
   "purchaseTaxNotQualified": "Impuesto no cualificado",
+  "purchaseTaxState": "Indicar el IVA deducible",
   "purchaseUnverified": "Sin verificar (archivado antes de las compras)",
   "purchasesAddBill": "Añadir factura de proveedor",
   "@purchasesAddBill": {
@@ -22963,7 +22973,9 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditUsedUp": "No queda nada de esta nota de crédito: una factura u otro movimiento la ha utilizado entretanto. No se cambió nada.",
   "refusalSupplierReferenceTaken": "Este número de factura ya está registrado para este proveedor, aunque esa factura se haya anulado o abonado.",
+  "refusalSupplierRefundClosedPeriod": "Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con la nota de crédito. No se cambió nada; solo el propietario puede reabrir el periodo.",
   "refusalTillEnforceByCommand": "Solo el propietario activa la exigencia, desde la puesta en servicio de la caja.",
   "refusalTillEnforceRefused": "La puesta en servicio solo se puede exigir cuando las pruebas de la empresa y de cada caja, o una exención, están registradas.",
   "refusalTillNotCommissioned": "Esta caja no está puesta en servicio aquí: registre sus pruebas, o el propietario concede una exención.",
@@ -23399,6 +23411,7 @@
   "@reportBadgesTitle": {
     "description": "#671 - report document text (reportBadgesTitle)"
   },
+  "reportBusinessDesignNotPrinted": "El diseño propio de la empresa no se pudo imprimir; se usó otro.",
   "reportCoaAccounts": "Cuentas sugeridas",
   "@reportCoaAccounts": {
     "description": "#671 - report document text (reportCoaAccounts)"
@@ -24279,6 +24292,8 @@
   "@reportMarkupTable": {
     "description": "#966 report guide: reportMarkupTable"
   },
+  "reportOpenEditor": "Abrir el editor de informes",
+  "reportOwnDesignNotPrinted": "Su propio diseño no se pudo imprimir; se usó otro.",
   "reportPaymentsPeriodTotal": "Pagos del periodo",
   "@reportPaymentsPeriodTotal": {
     "description": "#955/#956 audit follow-ups: reportPaymentsPeriodTotal"
@@ -35306,6 +35321,7 @@
   "@vatExigibilityTitle": {
     "description": "#896 vat exigibility: vatExigibilityTitle"
   },
+  "vatFileAnyway": "Presentar de todos modos",
   "vatFilingFactsNotRecorded": "Esta declaración se presentó antes de que se guardaran sus datos: confírmelos para este fichero.",
   "@vatFilingFactsNotRecorded": {
     "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
@@ -35412,6 +35428,10 @@
   },
   "vatIntro": "En DesKilo los precios incluyen IVA. Añadir tipos no cambia nada de lo que pagan los miembros: el impuesto se extrae del precio que ya cobra y se muestra en la factura.",
   "vatKeptRate": "Un tipo que todavía usa una factura o un servicio se conserva, desactivado.",
+  "vatLeftOutCount": "{count, plural, one{{count} factura no está en esta declaración: IVA {tax}} other{{count} facturas no están en esta declaración: IVA {tax}}}",
+  "vatLeftOutReason": "{reason, select, input_vat_off{La deducción del IVA está desactivada en esta empresa.} no_rate{No se ha indicado el tipo de IVA.} no_share{No se ha indicado la parte deducible.} tax_not_rate{El IVA no corresponde a su tipo.} no_exchange_rate{Falta el tipo de cambio.} no_date{El documento no tiene fecha.} other{No se ha indicado el IVA.}}",
+  "vatLeftOutUndated": "{count, plural, one{{count} factura sin fecha cuenta el día de su aprobación} other{{count} facturas sin fecha cuentan el día de su aprobación}}",
+  "vatLeftOutUnread": "No se ha podido leer si faltan facturas en esta declaración.",
   "vatNeedsDefault": "Marque exactamente un tipo como predeterminado.",
   "vatNewPercent": "Nuevo tipo %",
   "@vatNewPercent": {

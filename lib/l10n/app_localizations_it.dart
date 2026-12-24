@@ -39767,7 +39767,45 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseSettlementUnpaid => 'Non pagato';
 
   @override
+  String get purchaseTaxAlreadySent =>
+      'Questo è già stato inviato con altri importi. Chiuda la pagina e la riapra per vedere che cosa è stato salvato.';
+
+  @override
+  String get purchaseTaxDate => 'Data sul documento';
+
+  @override
+  String get purchaseTaxDateNeeded =>
+      'Inserisca la data del documento, non successiva a oggi.';
+
+  @override
+  String get purchaseTaxFieldRefused =>
+      'L\'IVA non è stata salvata. Controlli la data, e l\'aliquota, l\'IVA e la quota di ogni riga.';
+
+  @override
+  String get purchaseTaxGrossStays =>
+      'L\'importo del documento non cambia. Si indica solo la sua IVA.';
+
+  @override
+  String get purchaseTaxMissing =>
+      'IVA detraibile non indicata. Può indicarla chi approva le spese.';
+
+  @override
+  String get purchaseTaxMissingOpen =>
+      'IVA detraibile non indicata. Si potrà indicare quando il documento sarà approvato.';
+
+  @override
+  String get purchaseTaxNoRight =>
+      'Lei non può indicare l\'IVA di questo documento. Può farlo chi approva le spese.';
+
+  @override
+  String get purchaseTaxNotApproved =>
+      'Il documento non è più approvato. La sua IVA non è stata salvata.';
+
+  @override
   String get purchaseTaxNotQualified => 'Imposta non qualificata';
+
+  @override
+  String get purchaseTaxState => 'Indicare l\'IVA detraibile';
 
   @override
   String get purchaseUnverified =>
@@ -42510,8 +42548,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo contatto del fornitore non può essere salvato: controllare nome, ruolo ed e-mail, oppure chiedere al titolare di ripristinare un ruolo ritirato.';
 
   @override
+  String get refusalSupplierCreditUsedUp =>
+      'Di questa nota di credito non resta nulla: una fattura o un altro movimento l\'ha utilizzata nel frattempo. Nulla è stato modificato.';
+
+  @override
   String get refusalSupplierReferenceTaken =>
       'Questo numero di fattura è già registrato per questo fornitore, anche se quella fattura è stata annullata o stornata.';
+
+  @override
+  String get refusalSupplierRefundClosedPeriod =>
+      'Questo movimento ha una data compresa in un periodo contabile chiuso: non può essere abbinato alla nota di credito. Nulla è stato modificato; solo il proprietario può riaprire il periodo.';
 
   @override
   String get refusalTillEnforceByCommand =>
@@ -43183,6 +43229,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportBadgesTitle => 'Badge dei membri';
+
+  @override
+  String get reportBusinessDesignNotPrinted =>
+      'Non è stato possibile stampare il layout proprio dell\'attività; ne è stato usato un altro.';
 
   @override
   String get reportCoaAccounts => 'Conti suggeriti';
@@ -44088,6 +44138,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportMarkupTable => 'Una riga di tabella, una cella per |';
+
+  @override
+  String get reportOpenEditor => 'Apri l\'editor dei report';
+
+  @override
+  String get reportOwnDesignNotPrinted =>
+      'Non è stato possibile stampare il Suo layout; ne è stato usato un altro.';
 
   @override
   String get reportPaymentsPeriodTotal => 'Pagamenti del periodo';
@@ -64226,6 +64283,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get vatExigibilityTitle => 'Esigibilità dell’IVA';
 
   @override
+  String get vatFileAnyway => 'Presentare comunque';
+
+  @override
   String get vatFilingFactsNotRecorded =>
       'Questa dichiarazione è stata presentata prima che i suoi dati fossero registrati: li confermi per questo file.';
 
@@ -64315,6 +64375,48 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get vatKeptRate =>
       'Un\'aliquota ancora usata da una fattura o da un servizio viene conservata, disattivata.';
+
+  @override
+  String vatLeftOutCount(int count, String tax) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fatture non sono in questa dichiarazione: IVA $tax',
+      one: '$count fattura non è in questa dichiarazione: IVA $tax',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vatLeftOutReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'input_vat_off':
+          'La detrazione dell\'IVA è disattivata per questa attività.',
+      'no_rate': 'Non è indicata l\'aliquota IVA.',
+      'no_share': 'Non è indicata la quota detraibile.',
+      'tax_not_rate': 'L\'IVA non corrisponde alla sua aliquota.',
+      'no_exchange_rate': 'Manca il tasso di cambio.',
+      'no_date': 'Il documento non ha una data.',
+      'other': 'L\'IVA non è indicata.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String vatLeftOutUndated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count fatture senza data contano nel giorno della loro approvazione',
+      one: '$count fattura senza data conta nel giorno della sua approvazione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get vatLeftOutUnread =>
+      'Non è stato possibile leggere se mancano fatture in questa dichiarazione.';
 
   @override
   String get vatNeedsDefault =>

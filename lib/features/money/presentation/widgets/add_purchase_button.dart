@@ -99,39 +99,39 @@ class _WhoPaid extends StatelessWidget {
     return SafeArea(
       child: SingleChildScrollView(
         child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ListTile(
-            title: Text(
-              l10n.purchaseEntryWhoPaid,
-              style: Theme.of(context).textTheme.titleMedium,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              title: Text(
+                l10n.purchaseEntryWhoPaid,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
             ),
-          ),
-          answer(
-            PurchasePayer.me,
-            Icons.person_outline,
-            l10n.purchaseEntryMe,
-            l10n.purchaseEntryMeHint,
-          ),
-          answer(
-            PurchasePayer.unpaid,
-            Icons.receipt_long_outlined,
-            l10n.purchaseEntryUnpaid,
-            l10n.purchaseEntryUnpaidHint,
-          ),
-          answer(
-            PurchasePayer.space,
-            Icons.account_balance_outlined,
-            l10n.purchaseEntryPaid,
-            l10n.purchaseEntryPaidHint,
-          ),
-          answer(
-            PurchasePayer.credit,
-            Icons.assignment_return_outlined,
-            l10n.supplierCreditNoteTitle,
-            l10n.supplierCreditNoteHint,
-          ),
-        ],
+            answer(
+              PurchasePayer.me,
+              Icons.person_outline,
+              l10n.purchaseEntryMe,
+              l10n.purchaseEntryMeHint,
+            ),
+            answer(
+              PurchasePayer.unpaid,
+              Icons.receipt_long_outlined,
+              l10n.purchaseEntryUnpaid,
+              l10n.purchaseEntryUnpaidHint,
+            ),
+            answer(
+              PurchasePayer.space,
+              Icons.account_balance_outlined,
+              l10n.purchaseEntryPaid,
+              l10n.purchaseEntryPaidHint,
+            ),
+            answer(
+              PurchasePayer.credit,
+              Icons.assignment_return_outlined,
+              l10n.supplierCreditNoteTitle,
+              l10n.supplierCreditNoteHint,
+            ),
+          ],
         ),
       ),
     );

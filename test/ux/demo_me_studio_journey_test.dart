@@ -8,17 +8,25 @@
 // what he cancels, and the place is given back. A full class offers no booking. In Me's own list his classes stand under
 // his place bookings: the booked one with its free cancellation, the waiting place with its rank; cancelling it there
 // moves it to Cancelled.
+import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/data/host_read.dart' show PersonalSource;
+import 'package:deskilo/core/demo/data/demo_sessions.dart' show DemoSessionBooking;
 import 'package:deskilo/core/demo/data/my_reservations_repository.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/seed/demo_course_features.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/sessions/providers/my_sessions_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 import '../helpers/demo_classes.dart';
+import '../helpers/screens/demo_studio.dart';
 import '../helpers/screens/studio_in_me.dart';
+
+const _leonard = 'brighton-customer-ferris', _leonardName = 'Leonard Ferris';
 
 Finder _key(String k) => find.byKey(ValueKey(k));
 
@@ -28,6 +36,13 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
   await _show(tester, finder);
   await tester.tap(finder);
   await tester.pumpAndSettle();
+}
+
+/// Gives a page the time its reads and its movements take, whether it comes to rest or not.
+Future<void> _rest(WidgetTester tester) async {
+  for (var n = 0; n < 10; n++) {
+    await tester.pump(const Duration(milliseconds: 200));
+  }
 }
 
 void main() {
@@ -110,6 +125,95 @@ void main() {
       expect(_key('my-session-card-$row'), findsNothing, reason: 'a cancelled class leaves Upcoming');
       await _tap(tester, _key('my-reservations-tab-cancelled'));
       expect(_key('my-session-card-$row'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final size in const [Size(390, 844), Size(1440, 900)]) {
+    testWidgets('at ${size.width.toInt()}: a first class on a trial; cancelled in time the trial has it again, late it has not',
+        (tester) async {
+      tester.view
+        ..physicalSize = size
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final demo = await pumpDemoStudio(tester, await enterDemoStudio(tester), location: '/sessions/customers');
+      Future<void> press(String key) async {
+        await tester.ensureVisible(_key(key).first);
+        await tester.pump();
+        await tester.tap(_key(key).first);
+        await _rest(tester);
+      }
+
+      // the desk sells the trial, which waits for its payment, simulated as every payment of the Demo
+      await showDemoCustomer(tester, _leonardName);
+      await tester.ensureVisible(find.text(_leonardName).first);
+      await tester.tap(find.text(_leonardName).first);
+      await _rest(tester);
+      await press('desk-customer-sell');
+      await press('desk-task-sell-choice');
+      await press('desk-task-choice-demo-studio-product-trial');
+      await press('desk-task-sell-submit');
+      final invoice = (await demo.read(invoicesProvider.future)).firstWhere((i) => i.memberId == _leonard);
+      // the notice of the sale goes first
+      await tester.pump(const Duration(seconds: 12));
+      await _rest(tester);
+      demo.read(routerProvider).go('/invoices/${invoice.id}');
+      await _rest(tester);
+      expect(_key('demo-bar-date'), findsOneWidget, reason: 'the payment is taken in the Demo, and the page says so');
+      await press('invoice-page-receive');
+      await press('invoice-payment-save');
+
+      final book = demo.read(sessionBookingPortProvider) as DemoSessionBooking;
+      Future<HeldEntitlement> trial() async => (await demo.read(sessionHoldingsPortProvider)
+          .holdingsOf(demoStudioSpaceId, _leonard)).entitlements.singleWhere((e) => e.kind == SessionProductKind.trial);
+      expect(((await trial()).state, (await trial()).sessionsLeft), (HeldState.active, 1));
+
+      /// The desk opens the customer: their page lists the trial with its one class, or not.
+      Future<void> showsHeld(Matcher matcher) async {
+        await tester.pump(const Duration(seconds: 12));
+        await _rest(tester);
+        for (final page in ['/invoices', '/sessions/customers']) {
+          demo.read(routerProvider).go(page);
+          await _rest(tester);
+        }
+        await showDemoCustomer(tester, _leonardName);
+        await tester.ensureVisible(find.text(_leonardName).first);
+        await tester.tap(find.text(_leonardName).first);
+        await _rest(tester);
+        await press('desk-customer-tab-holds');
+        final held = _key('desk-customer-held-${(await trial()).id}');
+        expect(find.descendant(of: held, matching: find.textContaining('1 session')), matcher);
+      }
+
+      final now = book.now();
+      final mine = {for (final b in await book.bookingsOf(demoStudioSpaceId, _leonard)) b.sessionId};
+      final free = [
+        for (final s in await book.upcoming(demoStudioSpaceId, from: now.add(const Duration(days: 3)),
+            to: now.add(const Duration(days: 14))))
+          if (!s.appointment && s.courseSeriesId == null && s.join != SessionJoinMode.request &&
+              s.placesLeft > 0 && !mine.contains(s.id)) s,
+      ];
+      final first = await book.book(demoStudioSpaceId, requestId: 'b1', sessionId: free.first.id, memberId: _leonard);
+      expect((await trial()).sessionsLeft, 0, reason: 'the first class is on the trial');
+      final inTime = await book.cancel(demoStudioSpaceId, requestId: 'c1', bookingId: first.bookingId);
+      expect((inTime.late, (await trial()).sessionsLeft), (false, 1));
+      await showsHeld(findsWidgets);
+
+      // the next one is moved to three hours from now, so that its last hour to cancel is over
+      final next = free[1];
+      final second = await book.book(demoStudioSpaceId, requestId: 'b2', sessionId: next.id, memberId: _leonard);
+      final week = book.week!;
+      final at = next.id.lastIndexOf('@');
+      final entry = (await week.timetable.entries(demoStudioSpaceId)).singleWhere((e) => e.id == next.id.substring(0, at));
+      final soon = tz.TZDateTime.from(now.add(const Duration(hours: 3)), week.zone);
+      await week.timetable.saveDate(demoStudioSpaceId, entry.id, expectedRevision: entry.revision,
+          recurrenceDate: DateTime.parse(next.id.substring(at + 1)),
+          change: DateMoved(date: DateTime(soon.year, soon.month, soon.day), startMinute: soon.hour * 60 + soon.minute));
+      final late = await book.cancel(demoStudioSpaceId, requestId: 'c2', bookingId: second.bookingId);
+      expect((late.late, (await trial()).sessionsLeft), (true, 0));
+
+      // a trial used up pays for nothing more and leaves what they hold
+      await showsHeld(findsNothing);
       expect(tester.takeException(), isNull);
     });
   }

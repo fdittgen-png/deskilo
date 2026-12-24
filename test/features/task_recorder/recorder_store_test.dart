@@ -9,7 +9,7 @@
 import 'dart:io';
 
 import 'package:deskilo/core/time/clock.dart';
-import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
+import 'package:deskilo/features/task_recorder/application/app_recorder.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_log_backends.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
@@ -128,7 +128,7 @@ void main() {
     final mine = RecorderStore(backend: backend, namespace: canaryNamespace);
     final theirs = RecorderStore(
         backend: backend,
-        namespace: RecorderScope.accountNamespace(
+        namespace: recorderAccountNamespace(
             backendUrl: kCanaryUrl, userId: 'somebody-else'));
     final c = fixtureController(mine, StepClock());
     await c.start(scope: canaryScope);

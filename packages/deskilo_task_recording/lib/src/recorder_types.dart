@@ -1,33 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #1865 — the values the recorder controller hands out: its scope, its
+// The values the recorder controller hands out: its scope, its
 // status for the indicator, the operation token, and the small helpers
 // it relies on.
-part of 'recorder_controller.dart';
+part of '../recorder_controller.dart';
 
-/// The account, workspace and installation a recording belongs to, as
-/// one digest. Two accounts on two installations that happen to share a
-/// workspace id are two scopes.
+/// Whom a recording belongs to, as one digest the host makes. Two digests that
+/// differ are two scopes, and a recording never goes from one to the other.
+@immutable
 class RecorderScope {
-  const RecorderScope._(this.digest);
+  /// The scope the host names with [digest].
+  const RecorderScope(this.digest);
 
-  /// The account on one installation. The active workspace is NOT part of
-  /// it (#2313): a recording follows the person from Me into a space,
-  /// from one space into another and back, as one task. Steps name pages
-  /// and controls, never a workspace, so nothing of a space travels.
-  factory RecorderScope.of({
-    required String backendUrl,
-    required String userId,
-  }) => RecorderScope._(
-    cacheDigest('task-recorder-scope-v2', [backendUrl, userId], 32),
-  );
-
-  /// The account part alone: names the private store's namespace.
-  static String accountNamespace({
-    required String backendUrl,
-    required String userId,
-  }) => cacheDigest('task-recorder-account-v1', [backendUrl, userId], 32);
-
+  /// The host's digest; never an id a reader could trace back.
   final String digest;
 
   @override
@@ -43,6 +28,7 @@ enum RecorderState { idle, recording, paused, ended }
 
 /// A snapshot for the indicator and the controls.
 class RecorderStatus {
+  /// The recorder in [state], with [stepCount] steps kept.
   const RecorderStatus({
     required this.state,
     required this.epoch,
@@ -68,6 +54,7 @@ class OperationToken {
 /// A monotonic millisecond clock. Wall time never enters a recording.
 typedef MonotonicMs = int Function();
 
+/// A clock that starts at zero now.
 MonotonicMs stopwatchClock() {
   final watch = Stopwatch()..start();
   return () => watch.elapsedMilliseconds;
@@ -75,6 +62,7 @@ MonotonicMs stopwatchClock() {
 
 final _random = Random.secure();
 
+/// A random name for a recording's file.
 String _randomId() => List.generate(
   16,
   (_) => _random.nextInt(256).toRadixString(16).padLeft(2, '0'),

@@ -68,6 +68,8 @@ DemoMyReservationsRepository _myReservations(DemoFixture fixture) =>
 
 Iterable<DemoReservationSource> _everySpace(DemoFixture fixture) sync* {
   for (final key in DemoSpaceKey.values) {
+    // one the Demo has not opened yet holds nothing of theirs, and reading it would build it
+    if (!fixture.workspaces.workspaces.any((w) => w.id == key.id)) continue;
     final space = fixture.space(key);
     yield (floorPlan: space.floorPlan, reservations: space.reservations);
   }
@@ -80,7 +82,8 @@ List<Override> _mySessions(DemoFixture fixture) => demoMySessionsOverride(
   (id) {
     if (id == demoFirstSpaceId) return fixture.actor.memberId;
     final key = DemoSpaceKey.values.where((k) => k.id == id).firstOrNull;
-    if (key == null) return null;
+    // a business the Demo has not opened to them is not in their list, and asking it would build it
+    if (key == null || !fixture.workspaces.workspaces.any((w) => w.id == id)) return null;
     final mine = fixture.space(key).workspaces.myMember;
     return mine.userId == fixture.profiles.myUserId && mine.workspaceId == id && mine.status.name == 'active'
         ? mine.id

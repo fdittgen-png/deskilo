@@ -9,5 +9,7 @@
   "bankOutBillWaits": "{number}, {amount}, attende l'approvazione",
   "bankOutBillDraft": "{number}, {amount}, è ancora una bozza",
   "bankOutHoldVariance": "differisce dalla merce accettata",
-  "bankOutHoldOther": "il motivo è sulla fattura"
+  "bankOutHoldOther": "il motivo è sulla fattura",
+  "refusalSupplierCreditUsedUp": "Di questa nota di credito non resta nulla: una fattura o un altro movimento l'ha utilizzata nel frattempo. Nulla è stato modificato.",
+  "refusalSupplierRefundClosedPeriod": "Questo movimento ha una data compresa in un periodo contabile chiuso: non può essere abbinato alla nota di credito. Nulla è stato modificato; solo il proprietario può riaprire il periodo."
 }

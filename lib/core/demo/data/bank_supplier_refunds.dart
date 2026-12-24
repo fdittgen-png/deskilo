@@ -116,6 +116,14 @@ mixin DemoBankSupplierRefunds
     return lineOf(lineId).status;
   }
 
+  /// The refusal [code] of a refund on [line] that the closed books keep as it is, with the server's detail.
+  PostgrestException _closedPeriod(String code, StoredBankLine line) => _refusal(
+    code,
+    'this refund is dated inside a closed period of the books',
+    '{"day": "${line.valueDate.toIso8601String().substring(0, 10)}", "what": "refund"}',
+  );
+
+  /// Whether [line] is dated inside a closed period of the books.
   bool _closed(StoredBankLine line) => switch (booksClosedThrough) {
     null => false,
     final last => !line.valueDate.isAfter(DateTime.utc(last.year, last.month, last.day)),
@@ -159,7 +167,7 @@ mixin DemoBankSupplierRefunds
     if (credit.leftCents <= 0) {
       throw _refusal(DkCode.dkb02, 'nothing is left of this credit', '{"field": "credit", "reason": "nothing_left"}');
     }
-    if (_closed(line)) throw _refusal(DkCode.dkb08, 'this refund is dated inside a closed period of the books');
+    if (_closed(line)) throw _closedPeriod(DkCode.dkb08, line);
     final left = _left(line);
     final cents = credit.leftCents < left ? credit.leftCents : left;
     _money!.refund(lineId, creditId, cents);
@@ -205,7 +213,7 @@ mixin DemoBankSupplierRefunds
         '{"field": "line", "reason": "no_refund"}',
       );
     }
-    if (_closed(line)) throw _refusal(DkCode.dkb06, 'this refund is dated inside a closed period of the books');
+    if (_closed(line)) throw _closedPeriod(DkCode.dkb06, line);
     _money?.takeBack(lineId);
     _refundRequests[requestId] = asked;
     return changeLine(lineId, (l) => l.copyWith(status: BankLineStatus.open, supplierMoney: const BankSupplierMoney()));

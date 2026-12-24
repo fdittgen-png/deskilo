@@ -19,6 +19,7 @@ import 'supplier_balance_provider.dart';
 import 'supplier_item_terms_provider.dart';
 import 'supplier_providers.dart';
 import 'use_catalogue_providers.dart';
+import 'vat_declaration_providers.dart';
 
 final moneyInvalidations = [
   // Membership/feature changes and the existing resume resync clear both
@@ -28,6 +29,12 @@ final moneyInvalidations = [
     purchaseApprovalDetailProvider,
     // somebody who joins, leaves or gets a right changes who decides
     purchaseDecisionProvider,
+  ]),
+  // the VAT of a bill, stated afterwards: what the VAT return and the check of a period show
+  InvalidationContribution(const ['purchase_documents'], [
+    vatLeftOutProvider,
+    vatDeclarationsProvider,
+    vatReturnBoxesProvider,
   ]),
   InvalidationContribution(
     const ['ledger_entries', 'payment_intents', 'quota_extensions'],

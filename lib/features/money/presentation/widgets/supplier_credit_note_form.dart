@@ -38,15 +38,15 @@ import 'supplier_order_defaults.dart';
 /// A credit note that was recorded: its [id], and in words why it was not applied where that was asked and refused.
 typedef RecordedCreditNote = ({String id, String? refusal});
 
-/// Records a supplier's credit note, applies it when that was chosen, and says which; null when the form was left. [billId] is the bill it
-/// corrects, for a form opened from that bill or its order; without one the supplier and the bill are chosen. A refused save
-/// keeps the form and every entry, and a retry of the same entries never records a second note.
+/// Records a supplier's credit note, applies it when that was chosen, and says which; null when the form was left. [billId]
+/// is the bill it corrects, for a form opened from that bill or its order; without one the supplier and the bill are chosen.
+/// A refused save keeps the form and every entry, and a retry of the same entries never records a second note.
 Future<RecordedCreditNote?> showSupplierCreditNoteForm(BuildContext context, String workspaceId, {String? billId}) =>
     showTask<RecordedCreditNote>(
-  context,
-  size: TaskSize.wide,
-  builder: (_) => _CreditNoteForm(workspaceId: workspaceId, billId: billId),
-);
+      context,
+      size: TaskSize.wide,
+      builder: (_) => _CreditNoteForm(workspaceId: workspaceId, billId: billId),
+    );
 
 class _CreditNoteForm extends ConsumerStatefulWidget {
   const _CreditNoteForm({required this.workspaceId, this.billId});
